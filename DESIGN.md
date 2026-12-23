@@ -226,6 +226,14 @@ random, so gear keeps improving between drops and there's a reason to keep every
 - The Artisan also breaks unwanted loot gear into Shard Dust, more for higher tiers and more bonuses, and trades the
   dust for shards. It gives every drop some worth, and it never takes anything worn, favorited, refined, re-forged or
   carded.
+- Crafting trades (npc/custom/trades.txt, #231): the materials the classes craft with, as six trades (Brewing, Poisons,
+  Runes, Elements, Cooking and Forging), each a weighted list. Rich spots are maps whose monsters also drop one of a
+  trade's materials, from 8% in the Rotwood Den to 20% in Soulfall, less for over-leveled characters like the other
+  crafting materials (F_OverLevel). A character can also ask for a materials crate, at a camp guide or on the portal,
+  which every act instance, Venture and Waystone chest then holds for them on top of its share. Before, Elder Branches,
+  which nearly every rune takes, and five of the six poison herbs came only from a few monsters in the Memory Rifts. The
+  item pages list both sources (deploy/items/build.py), and deploy/test_trades.py checks that every material the crafts
+  take can be found. Traps are sold only: nobody crafts them.
 
 ## Refining
 

@@ -19,10 +19,15 @@ export type ItemRow = {
   note?: string;
 };
 
-/** Each item's rows, by item ID: what asks for it, and where it comes from besides monsters' drop lists. */
+/** A crafting trade a materials crate can be for, and the crafting it serves (npc/custom/trades.txt). */
+export type Trade = { name: string; for: string };
+
+/** Each item's rows, by item ID: what asks for it, and where it comes from besides monsters' drop lists; and the
+ * crafting trades, the first of them trade 1. */
 export type ItemUses = {
   uses: Record<string, ItemRow[]>;
   sources: Record<string, ItemRow[]>;
+  trades: Trade[];
 };
 
 /** items.json, written by deploy/items/build.py. */

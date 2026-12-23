@@ -35,14 +35,15 @@ Monsters that give no experience, such as plants and eggs, drop nothing extra. E
 and the event's own loot instead.
 
 Crafting materials and the better keys come less often once you're well above a monster's level, even from elites and
-MVPs: every crafting shard, every Tempering Stone, Warding Seals, catalysts, and Silver and Gold Keys. They drop 90% as
-often from 4 levels above the monster, 80% from 7, 70% from 10, 60% from 13, 50% from 16, 25% from 25, 10% from 40, 5%
-from 60 and 2% from 80. In a party, the highest level among the members sharing the kill counts. Everything else drops
-as usual, including coins, supplies, gear, uniques, set items and Bronze Keys. Instance and Venture chests follow the
-same steps, counted from the top of the act's level range or, for a Venture, its own: their shards from the Ascension
-Shard up, Warding Seals, Gold Keys and gear come up less often, and Awakening Shards fill the gap. Waystone runs and
-Empowered Ventures keep full chances in their chests, but their monsters follow the steps above, counted from the level
-the run raises them to. Instance and Venture chests hold no Corruption Shards before Act 3.
+MVPs: every crafting shard, every Tempering Stone, Warding Seals, catalysts, the class materials from rich spots, and
+Silver and Gold Keys. They drop 90% as often from 4 levels above the monster, 80% from 7, 70% from 10, 60% from 13, 50%
+from 16, 25% from 25, 10% from 40, 5% from 60 and 2% from 80. In a party, the highest level among the members sharing
+the kill counts. Everything else drops as usual, including coins, supplies, gear, uniques, set items and Bronze Keys.
+Instance and Venture chests follow the same steps, counted from the top of the act's level range or, for a Venture, its
+own: their shards from the Ascension Shard up, Warding Seals, Gold Keys and gear come up less often, and Awakening
+Shards fill the gap. Waystone runs and Empowered Ventures keep full chances in their chests, but their monsters follow
+the steps above, counted from the level the run raises them to. Instance and Venture chests hold no Corruption Shards
+before Act 3.
 
 Act instances, Ventures and Memory Instances also pay less once you're past their levels, counted from the act's highest
 level, a Venture's own highest level or a Memory Instance's last boss's level. That covers everything in the chest, a
@@ -65,6 +66,21 @@ In a party, a kill's drops are rolled once, with the Item Find of the member who
 the members who did the most damage can pick up the monster's own drops, and the killer the extra loot. If the party
 shares item pickup, whatever a member picks up goes to a random member on the map. Drops stay on the ground for five
 minutes.
+
+## Crafting materials for your class
+
+Materials for class crafting, such as poison herbs, Elder Branches for runes and Blank Scrolls, come in six trades:
+Brewing, Poisons, Runes, Elements, Cooking and Forging. There are two good ways to stock up:
+
+- **Rich spots:** on some maps, every monster can also drop a material from one particular trade. The chance runs from
+  8% in the Rotwood Den to 20% in Soulfall, and falls off as it does for other crafting materials when you're well above
+  the monster's level. To find a spot, look up the material in the [item database](/database): its page names the maps.
+- **The materials crate:** tell the guide who takes you into your act's instance what you craft, or pick it on your
+  character's page on this site. From then on, the chest of every act instance, Venture and Waystone run you clear also
+  holds a crate of that trade's materials: 16 in Act 1 and 4 more in each later act, up to 32 in Act 5. Runs at a
+  Waystone tier hold 32, plus 2 for each tier: Waystone runs, Empowered Ventures and the endgame Ventures (in the
+  Labyrinth, only the last chest has a crate). You still get a crate when the day's bonus rewards are used up. In act
+  instances and ordinary Ventures, it shrinks like the rest of the chest once you're past the run's levels.
 
 ## Gear and bonuses
 

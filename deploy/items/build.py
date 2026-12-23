@@ -573,6 +573,22 @@ def loot(tables):
             tables.sources[item].append(row('Monsters', 'Any map', note=note))
 
 
+def trades(tables, names):
+    """Each crafting trade's rich spots and materials crate (trades.txt), and the trades for the portal's crate card."""
+    body = bodies('trades.txt')['Trades']
+    shown = array(body, '$@TradeName$')
+    spots = list(zip(*(array(body, name) for name in ('$@RichMap$', '$@RichTrade', '$@RichChance'))))
+    for trade, trade_name in enumerate(shown[1:], start=1):
+        items, odds = (array(body, f'$@{name}_{trade}') for name in ('TradeItem', 'TradeOdds'))
+        for item, weight in zip(items, odds, strict=True):
+            for map_name, _, chance in (spot for spot in spots if spot[1] == trade):
+                tables.sources[item].append(row('Monsters', place_name(names, map_name),
+                                                note=f'{chance * weight / sum(odds):.2g}% from any monster there'))
+            tables.sources[item].append(row('Materials crate', 'Act instances, Ventures and Waystone runs',
+                                            note=f'in the crate for {trade_name.lower()}'))
+    return [{'name': name, 'for': uses} for name, uses in zip(shown[1:], array(body, '$@TradeFor$')[1:], strict=True)]
+
+
 def cash_shop(tables):
     _, ids = hunt.item_table()
     shop = yaml.safe_load((ROOT / 'db/import/item_cash.yml').read_text(encoding='utf-8'))
@@ -608,9 +624,10 @@ def render():
     magnifier(tables)
     shops(tables, names, buy)
     loot(tables)
+    crates = trades(tables, names)
     cash_shop(tables)
     data = {'uses': {str(k): v for k, v in sorted(tables.uses.items())},
-            'sources': {str(k): v for k, v in sorted(tables.sources.items())}}
+            'sources': {str(k): v for k, v in sorted(tables.sources.items())}, 'trades': crates}
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n'
 
 

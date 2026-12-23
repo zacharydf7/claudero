@@ -2,6 +2,7 @@ import { html, raw } from "hono/html";
 import { type AffixFamily, gearStepName } from "./crafting.ts";
 import type { Database } from "./database.ts";
 import { facts, itemIcon, itemLink } from "./databaseViews.ts";
+import type { Trade } from "./items.ts";
 import { jobName } from "./jobs.ts";
 import { bitCount } from "./journal.ts";
 import { meter } from "./journalViews.ts";
@@ -374,7 +375,33 @@ function learnText(data: SkillData, arg: string) {
   return `Learn ${data.skills[id] ?? `Skill ${id}`} ${level}${steps.length > 1 ? " and the skills it needs" : ""}`;
 }
 
-function requestText(data: SkillData, request: WebRequest) {
+/** The trade the character's materials crate will be for once the game applies the request that waits, 0 for none. */
+export function currentCrate(saved: number, requests: WebRequest[]) {
+  const waiting = requests.find((request) => request.kind === "Crate" && request.state === "pending");
+  return waiting ? Number(waiting.arg) : saved;
+}
+
+/** The crafting trade a character's runs give a crate of materials for (#231), and the trades to choose from. */
+export type CrateView = { trade: number; trades: Trade[] };
+
+function crateCard(character: AccountCharacter, { trade, trades }: CrateView) {
+  return html`<div class="card" id="crate">
+    <h2>Materials crate</h2>
+    <p class="muted">Pick what ${character.name} crafts, and the chest of every act instance, Venture and Waystone run
+      they clear also holds a crate of materials for it. Later acts and higher Waystone tiers give bigger crates. The camp
+      guides who take you into the instances can change it too.</p>
+    <form method="post" action="/characters/${character.charId}/crate" class="row">
+      <select name="trade" aria-label="Materials for">
+        <option value="0">No crate</option>
+        ${trades.map((entry, i) => html`<option value="${i + 1}"${trade === i + 1 ? raw(" selected") : ""}>${
+          entry.name} - ${entry.for}</option>`)}
+      </select>
+      <button type="submit">Save</button>
+    </form>
+  </div>`;
+}
+
+function requestText(data: SkillData, trades: Trade[], request: WebRequest) {
   const [first, second] = request.arg.split(",").map(Number);
   return request.kind === "StatUp" ? `Raise ${STAT_NAMES[first]} by ${second}`
     : request.kind === "SkillUp" ? `Raise ${data.skills[first] ?? `Skill ${first}`} by 1`
@@ -383,6 +410,8 @@ function requestText(data: SkillData, request: WebRequest) {
       ? (first ? "Turn on buying from the shops" : "Turn off buying from the shops")
     : request.kind === "LootKeep" ? lootKeepRequestText(request.arg)
     : request.kind === "Repair" ? "Repair broken gear"
+    : request.kind === "Crate" ? (first ? `Get a materials crate for ${trades[first - 1].name.toLowerCase()}`
+      : "Turn off the materials crate")
     : `Reset ${RESETS[first]} for ${count(second)} zeny`;
 }
 
@@ -507,15 +536,17 @@ function buyingText(purchases: RestockPurchase[] | null) {
     ${purchases.map(({ item, price }, i) => html`${i ? ", " : ""}${item.name} (${count(price)} zeny each)`)}.</p>`;
 }
 
-/** A character's facts, the stat and skill changes sent to the game (`requests`), its stats, skills, equipment,
+/**
+ * A character's facts, the stat and skill changes sent to the game (`requests`), its stats, skills, equipment,
  * inventory, Restock list (`restock`, with the stacks in `storage` it can take from, and `restockBuys`, what it buys
- * from the Tool Dealer and Alchemy Supplier, null while that's off), loot filter keep list (`lootKeep`), Market stall
- * (`market`, the card from marketCard) and cart, the refusal of a change just sent (`error`), and the skills tab to
- * show (`skillView`). */
+ * from the Tool Dealer and Alchemy Supplier, null while that's off), loot filter keep list (`lootKeep`), materials
+ * crate (`crate`), Market stall (`market`, the card from marketCard) and cart, the refusal of a change just sent
+ * (`error`), and the skills tab to show (`skillView`).
+ */
 export function characterPage(character: AccountCharacter, inventory: ItemStack[], cart: ItemStack[],
   database: Database, skills: SkillData, learned: Map<number, number>, looks: LooksData, requests: WebRequest[],
   error: string | null, restock: RestockEntry[], storage: ItemStack[], restockBuys: RestockPurchase[] | null,
-  lootKeep: LootKeepView, market: unknown, skillView?: string) {
+  lootKeep: LootKeepView, crate: CrateView, market: unknown, skillView?: string) {
   const equipped = inventory.filter((stack) => stack.equip).sort((a, b) => slotOrder(a.equip) - slotOrder(b.equip));
   const carried = shown(inventory.filter((stack) => !stack.equip));
   return html`<div class="card">
@@ -535,8 +566,8 @@ export function characterPage(character: AccountCharacter, inventory: ItemStack[
       + "through Dec 13. " : ""}Everything here is as the game last saved it.</p>
   </div>
   ${error || requests.length ? html`<div class="card" id="requests">${error ? html`<p class="error">${error}</p>` : ""}
-    ${requestLog("Sent to the game", requests, (request) => requestText(skills, request), character.online,
-      `Waiting for ${character.name} to log in.`, `/characters/${character.charId}/cancel`)}</div>` : ""}
+    ${requestLog("Sent to the game", requests, (request) => requestText(skills, crate.trades, request),
+      character.online, `Waiting for ${character.name} to log in.`, `/characters/${character.charId}/cancel`)}</div>` : ""}
   ${statsCard(character, skills)}
   ${skillsCard(character, skills, learned, skillView)}
   ${resetCard(character, skills)}
@@ -554,6 +585,7 @@ export function characterPage(character: AccountCharacter, inventory: ItemStack[
   </div>
   ${restockCard(character, database, restock, inventory, storage, restockBuys)}
   ${lootKeepCard(character, database, lootKeep)}
+  ${crateCard(character, crate)}
   ${market}
   ${shown(cart).length ? html`<div class="card"><h2>Cart</h2>${stackTable(database, shown(cart))}</div>` : ""}`;
 }

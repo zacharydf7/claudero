@@ -1405,6 +1405,7 @@ OnInstanceInit:
 	}
 	if ('Payout$ != "" && !.@spent)
 		callfunc 'Payout$, .@id, .@amount;
+	callfunc "F_CrateRoom", .@pay, .@id, .@amount;
 	if (!checkweight2(.@id, .@amount) || !callfunc("F_WayRoom", .@m)) {
 		mes "You're carrying too much to take your share. Make some room and come back.";
 		close;
@@ -1488,6 +1489,7 @@ OnInstanceInit:
 		callfunc 'Payout$;
 	if ('Venture)
 		callfunc "F_VenRecord", .@first, .@empfirst;
+	callfunc "F_CrateGive";
 	mes "^0000FFYou'll be back in " + 'Home$ + " in a moment.^000000";
 	close2;
 	sleep2 3000;
@@ -1502,14 +1504,15 @@ OnInstanceInit:
 
 // F_GuideMenu <act>, "<guide>", "<offer>", "<option>": a camp guide's first menu, between its act's instance, the
 // act's Memory Rift, the Tidefall's for those who can enter it (in Act 3), and its Memory Instances
-// (memory_instances.txt). It returns when the player picks the instance; the others and "Not now" end the conversation.
+// (memory_instances.txt), and the character's materials crate (trades.txt). It returns when the player picks the
+// instance; the others and "Not now" end the conversation.
 function	script	F_GuideMenu	{
 	mes "[" + getarg(1) + "]";
 	mes getarg(2);
 	next;
 	.@tide = getarg(0) == 3 && !callfunc("F_ActLocked", 3, inarray($@A3Maps$, "a3_tide01"));
 	switch (select(getarg(3) + ":Step into the Memory Rift:" + (.@tide ? "Step into the Tidefall's Memory Rift" : "")
-		+ ":Memory Instances:Not now")) {
+		+ ":Memory Instances:Choose a materials crate:Not now")) {
 	case 1:
 		return;
 	case 2:
@@ -1521,6 +1524,9 @@ function	script	F_GuideMenu	{
 	case 4:
 		clear;
 		callfunc "F_MemInst", getarg(0), getarg(1);
+	case 5:
+		clear;
+		callfunc "F_CrateChoose", getarg(1);
 	}
 	close;
 }

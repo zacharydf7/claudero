@@ -1,0 +1,168 @@
+//===== rAthena Script =======================================
+//= Crafting trades
+//===== Description: =========================================
+//= The materials the classes craft with, by trade (#231), so players can farm what their class needs instead of
+//= buying it. Two things give them:
+//= - Rich spots: on some maps every monster has a chance to drop one of a trade's materials as extra loot (loot.txt),
+//=   higher in later acts. A character well above the monster finds them less often (F_OverLevel).
+//= - The materials crate: a character picks a trade at a camp guide or on the portal, and from then on the chest of
+//=   every act instance, Venture and Waystone run also holds a crate of it for them (DeepChest in instances.txt).
+//= deploy/items/build.py lists both on the item pages, and deploy/test_trades.py checks that nothing a trade's recipes
+//= take is out of reach.
+//============================================================
+
+-	script	Trades	-1,{
+OnInit:
+	setarray $@TradeName$[1], "Brewing", "Poisons", "Runes", "Elements", "Cooking", "Forging";
+	setarray $@TradeFor$[1],
+		"Prepare Potion and Special Pharmacy",
+		"Create Deadly Poison and Research New Poison",
+		"Rune Mastery",
+		"Elemental Converters, traps, insignias and acid bottles",
+		"Mixed Cooking and Special Pharmacy",
+		"Weapons, elemental stones and Meister devices";
+
+	// Each trade's materials and their weights in a pick (F_TradePick)
+	// Brewing: herbs, and what Prepare Potion and Special Pharmacy need that few monsters drop. The Embryo's Seed of
+	// Life, Morning Dew of Yggdrasil and Glass Tube are the rarest.
+	setarray $@TradeItem_1[0],  509, 510, 708, 704, 1044, 7126, 929, 11621, 11622, 11623, 11624, 656, 6217, 7140, 7141, 7143;
+	setarray $@TradeOdds_1[0],   20,  20,   8,   8,   10,    8,   8,     8,     6,     6,     6,   4,    3,    2,    2,    2;
+	// Poisons: Poison Kits, the six poison herbs, and what a Poison Bottle takes
+	setarray $@TradeItem_2[0], 7931, 7932, 7933, 7934, 7935, 7936, 7937, 709, 657, 937, 939, 952, 972;
+	setarray $@TradeOdds_2[0],   16,   10,    7,    7,    7,    7,    7,   6,  10,   8,   8,   8,   8;
+	// Runes: Elder Branches, which every rune but Lux Anima takes, Light Granules, and what single runes take
+	setarray $@TradeItem_3[0], 7939, 7938, 7069, 7099, 716, 7210, 7097, 7002, 1048, 1034, 7030, 1035, 7221, 1096, 7123;
+	setarray $@TradeOdds_3[0],   40,   20,    4,    4,   2,    5,    4,    5,    5,    4,    5,    3,    5,    4,    3;
+	// Elements: Blank Scrolls, the four points and the four elemental ores
+	setarray $@TradeItem_4[0], 7433, 6360, 6361, 6362, 6363, 990, 991, 992, 993;
+	setarray $@TradeOdds_4[0],   25,   10,   10,   10,   10,   9,   9,   9,   9;
+	// Cooking: what Mixed Cooking takes, and the sauces and Gun Powder of Special Pharmacy
+	setarray $@TradeItem_5[0], 6249, 6252, 6253, 6254, 6256, 6257, 6258, 6259, 6260, 7455, 7453, 6244;
+	setarray $@TradeOdds_5[0],    6,    6,    5,    6,    6,    6,    6,    6,    6,    8,    8,    8;
+	// Forging: metals, the elemental stones, what a few weapons take and no act's monster drops, and Oridecon Hammers
+	// for the Meister's devices
+	setarray $@TradeItem_6[0], 998, 999, 1003, 1001, 994, 995, 996, 997, 984, 1000, 718, 726, 922, 923, 968, 615;
+	setarray $@TradeOdds_6[0],  20,  14,   14,    8,   4,   4,   4,   4,   8,    2,   2,   1,   2,   2,   1,   3;
+
+	// Rich spots: the map, its trade, and the chance out of 100 that a kill there drops one of the trade's materials
+	setarray $@RichMap$,
+		"a1_den", "a2_fild04", "a2_fild05", "a3_nest", "a3_fild02", "a4_shore", "a4_abbey01", "a5_forge", "a5_tem01",
+		"a1_ember01", "a1_ember02", "a1_ember03", "a2_glass01", "a2_glass02", "a2_sealed", "a3_tide01", "a3_tide02",
+		"a3_shrine", "a4_soul01", "a4_soul02", "a4_soul03", "a4_crypt01", "a4_crypt02";
+	setarray $@RichTrade,
+		6, 1, 4, 2, 5, 1, 4, 6, 3,
+		3, 2, 4, 6, 4, 2, 3, 5,
+		1, 3, 5, 1, 2, 4;
+	setarray $@RichChance,
+		8, 9, 9, 10, 10, 11, 11, 12, 12,
+		14, 14, 14, 16, 16, 16, 18, 18,
+		18, 20, 20, 20, 20, 20;
+
+	// A crate holds this many materials, and this many more for each act or each Waystone tier.
+	$@CrateSize = 12;
+	$@CratePerAct = 4;
+	$@CratePerTier = 2;
+	end;
+}
+
+// F_TradePick <trade>: a random material of the trade, by weight.
+function	script	F_TradePick	{
+	.@n = getarraysize(getd("$@TradeItem_" + getarg(0)));
+	for (.@i = 0; .@i < .@n; .@i++)
+		.@total += getd("$@TradeOdds_" + getarg(0) + "[" + .@i + "]");
+	.@roll = rand(.@total);
+	for (.@i = 0; .@i < .@n - 1; .@i++) {
+		.@roll -= getd("$@TradeOdds_" + getarg(0) + "[" + .@i + "]");
+		if (.@roll < 0)
+			break;
+	}
+	return getd("$@TradeItem_" + getarg(0) + "[" + .@i + "]");
+}
+
+// F_CrateChoose "<speaker>": a camp guide's menu for the character's materials crate.
+function	script	F_CrateChoose	{
+	mes "[" + getarg(0) + "]";
+	mes "Tell me what you craft. I'll have a crate of materials for it put in the chest of every act instance, " +
+		"Venture and Waystone run you clear.";
+	mes RunCrate ? "Right now you get a crate for ^0000FF" + $@TradeName$[RunCrate] + "^000000."
+		: "You're not getting one right now.";
+	next;
+	for (.@i = 1; .@i < getarraysize($@TradeName$); .@i++)
+		.@menu$ += $@TradeName$[.@i] + " - " + $@TradeFor$[.@i] + ":";
+	.@pick = select(.@menu$ + "No crate:Never mind");
+	mes "[" + getarg(0) + "]";
+	if (.@pick > .@i) {
+		mes "As you like.";
+		return;
+	}
+	mes callfunc("F_CrateSet", .@pick % .@i);
+	return;
+}
+
+// F_CrateSet <trade>: sets the attached character's crate to the trade, 0 for none, and returns what to tell them.
+function	script	F_CrateSet	{
+	RunCrate = getarg(0);
+	@CrateRun = 0;	// a chest that was too heavy rolls the new choice
+	if (!RunCrate)
+		return "Your runs' chests hold no materials crate now.";
+	return "Your runs' chests now also hold a crate of materials for " + strtolower($@TradeName$[RunCrate]) + ".";
+}
+
+// F_WebCrate "<trade>": the portal's materials crate choice (webrequests.txt).
+function	script	F_WebCrate	{
+	.@trade = atoi(getarg(0));
+	if (.@trade < 0 || .@trade >= getarraysize($@TradeName$))
+		return "There's no such crate.";
+	@web_ok = 1;
+	return callfunc("F_CrateSet", .@trade);
+}
+
+// F_CrateRoom <percent>, <item array>, <amount array>: rolls that percent of the attached character's crate for this
+// run, and adds it to a chest's room check. Coming back with more room finds the same crate (@CrateRun).
+function	script	F_CrateRoom	{
+	// A high tier's picks run past the engine's loop limit.
+	freeloop(1);
+	if (@CrateRun != 'StartTick) {
+		@CrateRun = 'StartTick;
+		deletearray @CrateItem;
+		deletearray @CrateMany;
+		// The Labyrinth pays like a Waystone run, and a Waystone run like Act 5.
+		.@n = $@CrateSize + $@CratePerAct * ('WayTier ? 5 : 'Tier) + $@CratePerTier * 'WayTier;
+		.@n = RunCrate ? .@n * getarg(0) / 100 : 0;
+		for (.@i = 0; .@i < .@n; .@i++) {
+			.@item = callfunc("F_TradePick", RunCrate);
+			.@at = inarray(@CrateItem, .@item);
+			if (.@at < 0) {
+				.@at = getarraysize(@CrateItem);
+				@CrateItem[.@at] = .@item;
+			}
+			@CrateMany[.@at]++;
+		}
+	}
+	.@n = getarraysize(getarg(1));
+	for (.@i = 0; .@i < getarraysize(@CrateItem); .@i++) {
+		set getelementofarray(getarg(1), .@n + .@i), @CrateItem[.@i];
+		set getelementofarray(getarg(2), .@n + .@i), @CrateMany[.@i];
+	}
+	return;
+}
+
+// F_CrateGive: gives the attached character the crate F_CrateRoom rolled, or tells them once a login that they can ask
+// for one. It takes none of the day's bonus rewards.
+function	script	F_CrateGive	{
+	if (!RunCrate) {
+		if (!@CrateTold)
+			mes "^777777(Want crafting materials in these chests too? Ask a camp guide for a crate, or pick one on " +
+				"your character's page on the portal.)^000000";
+		@CrateTold = 1;
+	}
+	for (.@i = 0; .@i < getarraysize(@CrateItem); .@i++) {
+		getitem @CrateItem[.@i], @CrateMany[.@i];
+		.@n += @CrateMany[.@i];
+	}
+	if (.@n)
+		mes "^0000FFMaterials crate:^000000 " + .@n + (.@n == 1 ? " material." : " materials.");
+	deletearray @CrateItem;
+	deletearray @CrateMany;
+	return;
+}

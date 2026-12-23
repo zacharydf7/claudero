@@ -5,8 +5,8 @@ import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import {
-  characterPage, charactersPage, learnConfirmPage, lootKeepChoices, resetConfirmPage, resetPrice, restockCopyPage,
-  STAT_STEPS, storagePage,
+  characterPage, charactersPage, currentCrate, learnConfirmPage, lootKeepChoices, resetConfirmPage, resetPrice,
+  restockCopyPage, STAT_STEPS, storagePage,
 } from "./accountViews.ts";
 import { albumCardId, albumCards, albumCopies, albumRequest, cardRank, sparesTaken } from "./album.ts";
 import type { BonusData } from "./bonuses.ts";
@@ -151,7 +151,7 @@ const PARAGON_KINDS: WebRequest["kind"][] = ["ParagonSpend", "ParagonReset"];
 const LOCKER_REQUESTS: WebRequest["kind"][] = ["LockerBuy", "LockerGrow", "LockerName", "LockerKinds"];
 /** The requests the character page sends, shows and takes back. */
 const TRAINING_KINDS: WebRequest["kind"][] = ["Reset", "StatUp", "SkillUp", "SkillPlan", "RestockBuy", "LootKeep",
-  "Repair"];
+  "Repair", "Crate"];
 /** The requests the Journal's Album tab sends, shows and takes back. */
 const ALBUM_KINDS: WebRequest["kind"][] = ["AlbumRegister", "AlbumRank", "AlbumTrade", "AlbumSalvage"];
 /** The game saves a character just after it marks a request done, so the page reloads this long after. */
@@ -681,7 +681,7 @@ export function createApp(options: AppOptions): Hono<Env> {
       store.characterItems(accountId, charId, "inventory"), store.characterItems(accountId, charId, "cart"),
       store.characterSkills(accountId, charId), store.webRequests(accountId, REQUESTS_READ),
       store.restockList(accountId, charId), store.storageItems(accountId), store.accountLockers(accountId),
-      store.characterNumbers(accountId, charId, ["RestockBuy"]),
+      store.characterNumbers(accountId, charId, ["RestockBuy", "RunCrate"]),
       store.characterMarket(accountId, charId, SALES_SHOWN), store.characterArrays(accountId, charId, LOOT_KEEP_KEYS)]);
     const inLockers = await Promise.all(lockers.filter((locker) => locker.kinds & RESTOCK_KINDS)
       .map(async (locker) => ({ kinds: locker.kinds, stored: await store.storageItems(accountId, locker.id) })));
@@ -693,6 +693,7 @@ export function createApp(options: AppOptions): Hono<Env> {
       requests, error, restock, restockSources(database, storage, inLockers),
       numbers.get("RestockBuy") === 1 ? restockPurchases(database, itemUses, restock) : null,
       { list: keepList, waiting: keepList !== saved, choices: keepChoices },
+      { trade: currentCrate(numbers.get("RunCrate") ?? 0, requests), trades: itemUses.trades },
       marketCard(character, database, market.listings, market.sales, now()), c.req.query("skills")),
       error ? 400 : 200, reload);
   };
@@ -844,6 +845,18 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (typeof changed === "string") return showCharacter(c, changed);
     await store.cancelWebRequests(accountId, character.charId, null, ["LootKeep"]);
     return sendTraining(c, character, "LootKeep", lootKeepArg(changed));
+  });
+
+  // The Materials crate card's form: the trade the character's runs give a crate for, 0 for none.
+  app.post("/characters/:char/crate", async (c) => {
+    const character = await pathCharacter(c);
+    if (!character) return notFound(c);
+    const trade = wholeNumber((await c.req.parseBody()).trade);
+    if (trade === null || trade > itemUses.trades.length) {
+      return showCharacter(c, "That crate isn't valid. Reload the page and try again.");
+    }
+    await store.cancelWebRequests(me(c).accountId, character.charId, null, ["Crate"]);
+    return sendTraining(c, character, "Crate", String(trade));
   });
 
   // The Market stall card's forms: take a listing back to the clerk, or lower its price. The game claims a listing

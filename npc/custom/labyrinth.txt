@@ -984,7 +984,7 @@ S_Bargain:
 
 // S_Chest: the floor's share: EXP like a Waystone of the tier (F_WayStart's), zeny, gear, shards and Threads. The
 // last floor's adds a better find, keeps the Venture's records (F_VenRecord: on the account's first clear, its gift
-// and a unique) and sends the player back to the Guild Hall.
+// and a unique), gives the player's materials crate (trades.txt) and sends the player back to the Guild Hall.
 S_Chest:
 	.@last = 'Floor == 3;
 	.@first = .@last && !#Ven3Clears;
@@ -999,6 +999,8 @@ S_Chest:
 		setarray .@id[getarraysize(.@id)], callfunc("F_QuestRoom", true), 'FirstGift;
 		setarray .@amount[getarraysize(.@amount)], 1, 1;
 	}
+	if (.@last)
+		callfunc "F_CrateRoom", 100, .@id, .@amount;
 	if (!checkweight2(.@id, .@amount)) {
 		mes "You're carrying too much. Make some room first.";
 		close;
@@ -1018,6 +1020,7 @@ S_Chest:
 	if (!.@last)
 		return;
 	callfunc "F_VenRecord", .@first, false;
+	callfunc "F_CrateGive";
 	mes "^0000FFYou've beaten the Labyrinth. You'll be back in the Guild Hall in a moment.^000000";
 	close2;
 	sleep2 3000;

@@ -238,8 +238,9 @@ OnNPCKillEvent:
 // S_Roll <monster>, <level>, <x>, <y>, <elite>, <modifiers>, <exorcised>, <drop rate>, <rare>, <vows>: rolls the kill's
 // loot for the attached player. <drop rate> is the percent of its chances the monster keeps (UMOB_DROPRATE: an Echo's
 // 50, #99), and <rare> the percent its rare loot keeps for an over-leveled party (F_OverLevel): crafting shards,
-// Tempering Stones, Warding Seals, catalysts and Silver and Gold Keys. The materials roll out of 1000000, so what's left
-// of a small chance isn't rounded away. <vows> is the percent of their chances it drops its own uniques at.
+// Tempering Stones, Warding Seals, catalysts, a rich spot's materials and Silver and Gold Keys. The materials roll out
+// of 1000000, so what's left of a small chance isn't rounded away. <vows> is the percent of their chances it drops its
+// own uniques at.
 S_Roll:
 	.@mob = getarg(0);
 	.@level = getarg(1);
@@ -344,6 +345,14 @@ S_Roll:
 			.@chance = .SupplyChance[.@i] * .@shardboost / 100 * .@rare;
 		if (.@level >= .SupplyMinLevel[.@i] && .@level <= .SupplyMaxLevel[.@i] && rand(1000000) < .@chance)
 			makeitem .Supplies[.@i], 1, "this", .@x, .@y, true, .@owner, .SupplyChance[.@i];
+	}
+
+	// A rich spot's crafting materials (trades.txt, #231)
+	.@i = inarray($@RichMap$, strcharinfo(3));
+	if (.@i >= 0) {
+		.@chance = $@RichChance[.@i] * 100;
+		if (rand(1000000) < .@chance * .@boost * .@rare / 100)
+			makeitem callfunc("F_TradePick", $@RichTrade[.@i]), 1, "this", .@x, .@y, true, .@owner, .@chance;
 	}
 
 	// Album Pages (album.txt, #158), from custom monsters only (IDs 31000 and up: the acts' monsters).

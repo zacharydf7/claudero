@@ -17,7 +17,7 @@ const DB = indexDatabase({ items: [], monsters: [], maps: [], options: {}, mapNa
 // Tuesday, December 15, 2026: the week from Monday the 14th opens Act 1's maps 0 to 4 and 20 to 24, and Act 3's 5 to
 // 14.
 const NOW = Date.UTC(2026, 11, 15, 12);
-const NO_USES: ItemUses = { uses: {}, sources: {} };
+const NO_USES: ItemUses = { uses: {}, sources: {}, trades: [] };
 
 test("riftState_ShouldSayUntilTheNextMonday_WhenGivenAMapOpenOnlyThisWeek", () => {
   assert.deepEqual(riftState(DB, "a1_rift0", NOW), { owner: "Act 1", open: "now", until: new Date(Date.UTC(2026, 11, 21)) });

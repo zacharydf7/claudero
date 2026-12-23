@@ -91,6 +91,7 @@ const ITEM_USES: ItemUses = {
     { how: "Guild Hall", where: "Quartermaster, Guild Hall", name: "Alchemy Lab", note: "worth 1 Supply each" }] },
   sources: { 1201: [{ how: "Hatter", where: "Act 1 camp", cost: [[909, 30], [4001, 2]], zeny: 20000 },
     { how: "Quest", where: "Camp Elder, Hunter's Rest", name: "The Road Out", amount: 2 }] },
+  trades: [{ name: "Brewing", for: "Prepare Potion" }, { name: "Runes", for: "Rune Mastery" }],
 };
 
 const QUEST: ActQuest = { id: 90001, title: "The Road Out", kind: "main", daily: false, giver: "Camp Elder",
@@ -3595,6 +3596,25 @@ test("bonuses_ShouldListPlaceBoundBonusesApartAndTotalTrophyRaces_WhenSignedIn",
   assert.match(body,
     /<strong>Greenwood Road<\/strong>,\s*300 kills: drops \+6%, 50 minutes\s*left, paused while logged out/);
   assert.doesNotMatch(body, /Spore Hollow<\/strong>,\s*\d+ kills?:/);
+});
+
+test("character_ShouldShowAndSendTheMaterialsCrate_WhenGivenATrade", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, online: false, accountId: 2000000 }];
+  store.numbers.set(150000, new Map([["RunCrate", 1]]));
+  assert.match(await (await get("/characters/150000", cookie)).text(),
+    /<option value="1" selected>Brewing - Prepare Potion<\/option>/);
+  const sent = await post("/characters/150000/crate", { trade: "2" }, cookie);
+  assert.equal(sent.headers.get("location"), "/characters/150000#requests");
+  const waiting = await (await get("/characters/150000", cookie)).text();
+  assert.match(waiting, /<option value="2" selected>Runes/);
+  assert.match(waiting, /Get a materials crate for runes/);
+  // A new choice replaces the one still waiting.
+  await post("/characters/150000/crate", { trade: "0" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[150000, "Crate", "0"]]);
+  assert.equal((await post("/characters/150000/crate", { trade: "3" }, cookie)).status, 400);
+  assert.equal(store.requests.length, 1);
 });
 
 test("character_ShouldShowAndSendTheLootKeepList_WhenGivenEachForm", async () => {

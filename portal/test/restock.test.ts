@@ -63,7 +63,7 @@ test("restockPurchases_ShouldListWhatTheToolDealerAndAlchemySupplierSellAtTheirP
   // Another shop sells Red Potions, but neither the Tool Dealer nor the Alchemy Supplier does.
   const shop = (name: string, zeny: number) => [{ how: "Shop", where: "Every camp", name, zeny }];
   const uses = { uses: {}, sources: { 501: shop("Armory", 50), 601: shop("Tool Dealer", 60),
-    717: shop("Alchemy Supplier", 30), 60010: shop("Tool Dealer", 45) } };
+    717: shop("Alchemy Supplier", 30), 60010: shop("Tool Dealer", 45) }, trades: [] };
   const list = [{ itemId: 501, amount: 5 }, { itemId: 601, amount: 10 }, { itemId: 717, amount: 3 },
     { itemId: 60010, amount: 20 }];
   assert.deepEqual(restockPurchases(DATABASE, uses, list).map(({ item, price }) => [item.id, price]),
