@@ -27985,8 +27985,9 @@ Body:
     Script: |
       bonus bInt,25; bonus bDex,20;
       bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"SO_CLOUD_KILL",150;
       autobonus3 "{}",1000,1,"SO_CLOUD_KILL","{ callfunc \"F_UniqueEvent\",61521; }";
-      bonus bAllStats,3; // Tier bonus
+      bonus bAllStats,1; // Tier bonus
   - Id: 61512
     AegisName: Glassmaw_Shroud
     Name: Glassmaw Shroud
@@ -67546,8 +67547,9 @@ Body:
     Script: |
       bonus bInt,25; bonus bDex,20;
       bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"SO_CLOUD_KILL",150;
       autobonus3 "{}",1000,1,"SO_CLOUD_KILL","{ callfunc \"F_UniqueEvent\",61521; }";
-      bonus bAllStats,3; // Tier bonus
+      bonus bAllStats,1; // Tier bonus
   - Id: 685212
     AegisName: Miasma_Censer_S2
     Original: Miasma_Censer
@@ -67568,8 +67570,9 @@ Body:
     Script: |
       bonus bInt,25; bonus bDex,20;
       bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"SO_CLOUD_KILL",150;
       autobonus3 "{}",1000,1,"SO_CLOUD_KILL","{ callfunc \"F_UniqueEvent\",61521; }";
-      bonus bAllStats,3; // Tier bonus
+      bonus bAllStats,1; // Tier bonus
   - Id: 685121
     AegisName: Glassmaw_Shroud_S1
     Original: Glassmaw_Shroud

@@ -568,6 +568,24 @@ function	script	F_ListReward	{
 	return;
 }
 
+// F_ListCenser: gives a Sorcerer a Miasma Censer, once an account. Soulfall's dead halve the poison their Cloud Kill
+// deals, and its bonus makes up for most of that.
+function	script	F_ListCenser	{
+	if (#SoulCenser || (eaclass() != EAJ_SORCERER && eaclass() != EAJ_SORCERER_T))
+		return;
+	next;
+	mes "[Ingrid Vael]";
+	if (!checkweight(61521, 1)) {
+		mes "There's something else, only your hands are full. Come back when they aren't.";
+		return;
+	}
+	#SoulCenser = 1;
+	getitem 61521, 1;	// Miasma Censer
+	mes "There's this too. It came rolling down after the paper, still smoking. The dead go quiet when it's near. " +
+		"You know what to do with smoke, don't you?";
+	return;
+}
+
 // F_OonaFreed <how>: the Broker has let Oona's name go: 1 beaten, 2 bought off for the attached player.
 function	script	F_OonaFreed	{
 	if (checkquest(94012) != 1 || A4Oona < 0)
@@ -807,6 +825,8 @@ a4_soul01,60,330,4	script	Ingrid Vael	4_F_NFLOSTGIRL,{
 	if (checkquest(94009) != 1) {
 		mes checkquest(94009) == 2 ? "I went looking for my name on it. Then I stopped. I don't mind not knowing, " +
 			"for one more night." : "You can hear them calling names, if you listen. It's only the wind. I've checked.";
+		if (checkquest(94009) == 2)
+			callfunc "F_ListCenser";
 		close;
 	}
 	if (A4Strips < 5) {
@@ -831,6 +851,7 @@ a4_soul01,60,330,4	script	Ingrid Vael	4_F_NFLOSTGIRL,{
 	completequest 94009;
 	setquest 94010;
 	callfunc "F_ListReward";
+	callfunc "F_ListCenser";
 	close;
 
 OnInit:

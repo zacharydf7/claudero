@@ -4069,6 +4069,7 @@ percentheal 2 * .@n, 0;'''),
     # Sorcerer
     Unique(61521, 'Miasma Censer', 2611, 105, ['SO_CLOUD_KILL'], 'Swing it once. The smoke does the rest.',
            fixed('accessory', 'INT', 'DEX') + [
+        ('Cloud Kill damage +150%', 'bonus2 bSkillAtk,"SO_CLOUD_KILL",150;'),
         ('For 10 seconds after you cast Cloud Kill, a monster you kill leaves Cloud Kill Lv 2 where it falls, once '
          'every 3 seconds', on_skills(['SO_CLOUD_KILL'])),
     ], step='Cloud Kill Lv 5', event='@miasma = gettimetick(0) + 10000;',

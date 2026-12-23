@@ -1438,7 +1438,8 @@ OnInstanceInit:
 			"Look for a place nearer your level.";
 	else if (.@pay < 100)
 		mes "^0000FFYou're past this place's levels:^000000 the chest gives you about " + .@pay + "% of its rewards.";
-	getexp 'RewardExp * .@len / 10 * .@pay / 100, 'RewardJobExp * .@len / 10 * .@pay / 100;
+	.@times = 1 + callfunc("F_WayGuardDay");
+	getexp 'RewardExp * .@times * .@len / 10 * .@pay / 100, 'RewardJobExp * .@times * .@len / 10 * .@pay / 100;
 	Zeny += 'RewardZeny * .@len / 10 / (.@spent ? 4 : 1) * .@pay / 100;
 	// Shard Dust, which grows with the act (#79)
 	.@dust = max(1, rand(2, 8) * 'Tier * .@len / 10 / (.@spent ? 4 : 1)) * .@pay / 100;

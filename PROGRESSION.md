@@ -451,9 +451,9 @@ discount, and a gear step for each band past tier 4. Masterworks go first.
 - [x] Affixes keep their place in the new step's range
 - [ ] The client and the portal show an item's band (the portal does; the client's badge needs a look in the game)
 - [x] Pace: a fresh build re-forged one band reaches the fresh-duo target. One class needs a unique as well: the
-  Sorcerer takes 6.6 seconds in the Tidefall without one and 5.7 with the Miasma Censer, and 7.7 and 5.9 in Soulfall,
-  whose dead resist its poison. Re-forged gear also killed too fast in Emberfall Hollow and the Glasstorm Wastes, so
-  their monsters have 20% and 50% more HP.
+  Sorcerer takes 7.2 seconds in the Tidefall without one and 4.5 with the Miasma Censer, and 7.7 and 4.4 in Soulfall,
+  whose dead resist its poison, so Soulfall's first quest gives a Sorcerer one. Re-forged gear also killed too fast in
+  Emberfall Hollow and the Glasstorm Wastes, so their monsters have 20% and 50% more HP.
 
 Playtest: the owner re-forges a favorite item into the next band. Does keeping it feel better than replacing it?
 

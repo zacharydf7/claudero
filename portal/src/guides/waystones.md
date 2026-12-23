@@ -97,11 +97,11 @@ them for later, choose **Save my Fortune charges for later** at the Atlas.
 
 ## The Dread guardian
 
-Once your account has cleared Tier 5, you can use a Tier 5 Waystone to face Dreadmare, the Dread guardian, instead
-of the run's objective: choose **Face the Dread guardian with it** when the Atlas opens it. At 75% of its HP it
-calls the run's monsters. At 50% it raises four Dread Shards, each healing it until broken. At 25% it calls more
-monsters and gets faster. Its chest's EXP is doubled, it always gives a Tier 5 Waystone back, and beating it earns your
-account an Honor and opens the Hell band.
+Once your account has cleared Tier 5, you can use a Tier 5 Waystone to face Dreadmare, the Dread guardian, instead of
+the run's objective: choose **Face the Dread guardian with it** when the Atlas opens it. At 75% of its HP it calls the
+run's monsters. At 50% it raises four Dread Shards, each healing it until broken. At 25% it calls more monsters and gets
+faster. The first time your account beats it each day, its chest gives twice the EXP. The chest always gives a Tier 5
+Waystone back, and beating Dreadmare earns your account an Honor and opens the Hell band.
 
 ## The Hell band
 
@@ -129,8 +129,8 @@ choose **Face the Hell guardian with it** when the Atlas opens it. The run's Hel
 that take 3 seconds to cast, so step out of their circles on the ground before they fall. At 75% of its HP it calls the
 run's monsters and turns from Fire to Ghost. At 50% it lights four Hellfire Braziers, and while any of them burns,
 Hellmaw takes only a tenth of the damage dealt to it, so put them out. At 25% it calls more monsters, gets faster and
-turns to Wind. Its chest's EXP is doubled, it always gives a Tier 10 Waystone back, and beating it earns your account an
-Honor and opens the Inferno band.
+turns to Wind. The first time your account beats it each day, its chest gives twice the EXP. The chest always gives a
+Tier 10 Waystone back, and beating Hellmaw earns your account an Honor and opens the Inferno band.
 
 ## The Inferno band
 
@@ -164,7 +164,7 @@ its HP. The run warns you when it turns white-hot.
 Four Frost Wells stand around the place where it waits. Once it has heated up for a few seconds, lead it within 3 cells
 of one and the well puts it out: its heat starts over, and it takes twice the damage for 6 seconds. A used well needs 30
 seconds to fill again. At 50% of its HP it boils two of them dry for good, and at 75% and 25% it calls the run's
-monsters. Its chest's EXP is doubled, it always gives a Tier 15 Waystone back, and beating it earns your account an
-Honor.
+monsters. The first time your account beats it each day, its chest gives twice the EXP. The chest always gives a Tier 15
+Waystone back, and beating Pyrehowl earns your account an Honor.
 
 Once you're signed in, the [Ranking](/records) page lists the best Waystone clears.

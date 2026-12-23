@@ -592,13 +592,18 @@ test("middleSeconds_ShouldReachTheDuoTarget_WhenAFreshBuildsGearIsReforgedOneBan
       // benchmarks.json keeps two decimals.
       const [before, now] = [fresh.power.seconds, Math.round(after.power.seconds * 100) / 100];
       assert.ok(now <= before, `${band.name} ${fresh.job} ${before} to ${now}`);
-      if (now / 2 > 6) slow.push(`${band.key} ${fresh.job}`);
+      if (now / 2 > 6) {
+        slow.push(`${band.key} ${fresh.job}`);
+        const worn = equipment.map((piece) => piece.slot === "EQI_ACC_L" ? { slot: piece.slot, item: 61521 } : piece);
+        const { seconds } = power(game, { ...fresh.build, equipment: worn }, mix, ASSUMPTIONS.accountLayer.fresh);
+        assert.ok(seconds / 2 <= 6, `${band.name} ${fresh.job} with the Miasma Censer ${seconds / 2}`);
+      }
       return after;
     });
     const middle = middleSeconds(reforged, band.key, "fresh") / 2;
     assert.ok(middle <= 2, `${band.name} ${middle}`);
   }
-  // The benchmarks wear no uniques, and the Miasma Censer brings these to 5.7 and 5.9 seconds (PROGRESSION.md, phase 5).
+  // The benchmarks wear no uniques, and the Miasma Censer brings these under 6 seconds (PROGRESSION.md, phase 5).
   assert.deepEqual(slow, ["tidefall Sorcerer", "soulfall Sorcerer"]);
 });
 
@@ -638,6 +643,23 @@ function investedAt(): (level: number) => Status[] {
       computeStatus(game, withSelfBuffs(game, { ...build, caps: capsFor(build.baseLevel) }, skill))) }));
   return (level) => bands.find(({ maxLevel }) => level <= maxLevel + 0.5)!.statuses;
 }
+
+test("power_ShouldTakeInvestedBuildsOverSixSecondsOnlyInKnownCases_WhenGivenEachThirdClassMap", () => {
+  const benchmarks: Benchmark[] = readJson("./benchmarks.json").filter((b: Benchmark) => b.kind === "invested");
+  const slow: string[] = [];
+  for (const [map, mix] of fieldMaps()) {
+    const band = BANDS.find(({ classes, minLevel, maxLevel }) => classes === "third"
+      && mix.every(({ monster }) => monster.level! >= minLevel && monster.level! <= maxLevel));
+    assert.ok(band || mix.some(({ monster }) => monster.level! < 105), `${map} is in no band`);
+    for (const { job, build } of benchmarks.filter((b) => b.band === band?.key)) {
+      const { seconds } = power(game, build, mix, ASSUMPTIONS.accountLayer.invested);
+      if (seconds > WINDOW.invested.maxSeconds) slow.push(`${map} ${job}`);
+    }
+  }
+  // The benchmarks wear no uniques, and each of these maps has a monster that resists what the class deals.
+  assert.deepEqual(slow, ["a1_ember03 Sorcerer", "a2_sealed Sorcerer", "a3_tide01 Sorcerer", "a3_tide01 Arch_Bishop",
+    "a4_soul01 Sorcerer", "a4_soul02 Sorcerer", "a4_soul02 Wanderer"]);
+});
 
 test("secondsToDie_ShouldStayAboveFifteenOrBarelyDrop_WhenFieldMonstersHaveGuidedAttack", () => {
   const mixes = fieldMaps();

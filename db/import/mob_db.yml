@@ -9496,7 +9496,7 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
-    Element: Holy
+    Element: Neutral
     ElementLevel: 2
     WalkSpeed: 180
     AttackDelay: 1100
@@ -9576,7 +9576,7 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Angel
-    Element: Holy
+    Element: Neutral
     ElementLevel: 3
     WalkSpeed: 130
     AttackDelay: 1000

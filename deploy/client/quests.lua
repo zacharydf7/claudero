@@ -2021,7 +2021,7 @@ QuestInfoList[97008] = {
 QuestInfoList[97009] = {
 	Title = "Where Next: Soulfall",
 	Description = {
-		"With the Valkyrie Queen gone, nobody chooses where the dead go. In Act 4, a portal has opened on Gallows Heath, north of the road just outside Lanternhold. It leads to Soulfall, for levels 140 to 151."
+		"With the Valkyrie Queen gone, nobody chooses where the dead go. In Act 4, a portal has opened on Gallows Heath, north of the road just outside Lanternhold. It leads to Soulfall, for levels 140 to 160."
 	},
 	Summary = "Gallows Heath"
 }

@@ -742,9 +742,10 @@ S_Pack:
 
 // The band guardians (ENDGAME.md, section 8), each faced with its band's last Waystone (Tier 5, 10 or 15) once the
 // account has cleared that tier. The guardian of band 'Guard ($@WayGuardian) comes as the run's boss (F_DeepBoss),
-// raised like the run's monsters and with the boss's party scaling, and the chest's EXP is doubled. Only it carries
-// the run's label, so any "dead" is its. At 75% of its HP it calls the run's monsters, and at 25% it calls more and
-// moves and attacks faster. At 50% the first two raise four of their band's objects around them ('Shard, $@WayShard):
+// raised like the run's monsters and with the boss's party scaling, and an account's first chest from it each day
+// pays twice the EXP (F_WayGuardDay). Only it carries the run's label, so any "dead" is its. At 75% of its HP it calls
+// the run's monsters, and at 25% it calls more and moves and attacks faster. At 50% the first two raise four of their
+// band's objects around them ('Shard, $@WayShard):
 // - Dreadmare, the Dread guardian: Dread Shards, each mending it by 1% of its HP every 2 seconds until broken.
 // - Hellmaw, the Hell guardian: Hellfire Braziers, and while any burns it takes a tenth of the damage dealt to it. It
 //   turns from Fire to Ghost 2 at 75% and to Wind at 25%, so its foes change elements too; none of the three is
@@ -762,8 +763,6 @@ function	script	F_WayGuardian	{
 	else if (.@do$ == "start") {
 		'BossId = $@WayGuardian[.@g];
 		callfunc "F_DeepBoss", "start";
-		'RewardExp *= 2;
-		'RewardJobExp *= 2;
 		'Phase = 0;
 		if (.@g == 3)
 			callfunc "F_WayHeat", "start";
@@ -919,6 +918,19 @@ function	script	F_WayRoom	{
 	.@m = getarg(0);
 	return checkweight($@WayItem[5], 2, 60001, 40 * .@m, 60002, 8 * .@m, 60003, 8 * .@m, 60004, 8 * .@m,
 		60005, 8 * .@m, 60186, 8 * .@m, 60538, 'WayTier > 10 ? $@WayInfernoStones['WayTier] : 1);
+}
+
+// F_WayGuardDay: whether the run was against a band guardian the attached account hasn't had doubled EXP for today, and
+// records that it now has. Every guardian's chest gives a Waystone back, so doubling each one would never run out.
+function	script	F_WayGuardDay	{
+	if ('ObjFunc$ != "F_WayGuardian")
+		return false;
+	.@day$ = $@WayGuardVar$['Guard] + "Day";
+	if (getd(.@day$) == gettime(DT_YYYYMMDD))
+		return false;
+	setd .@day$, gettime(DT_YYYYMMDD);
+	mes "^0000FFToday's first " + $@WayGuardBand$['Guard] + " guardian:^000000 twice the EXP.";
+	return true;
 }
 
 // F_WayChest <cache>: a Waystone run's extras in each player's share of the chest (DeepChest): a find for each modifier

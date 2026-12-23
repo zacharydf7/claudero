@@ -529,12 +529,12 @@ than inventing an "ultimate" boss, and it never runs out.
 - SP-draining auras.
 - Optional side objectives that weaken the boss.
 
-**Built (phase 1): the Dread guardian.** Dreadmare (db/import/mob_db.yml, on the Nightmare Terror's sprite) is
-faced at the Star Atlas with a Tier 5 Waystone once the account has cleared Tier 5, so the Waystone's map and
-modifiers apply (F_WayGuardian in npc/custom/waystones.txt). It calls the run's monsters at 75%, raises four Dread
-Shards at 50% that mend it until broken (the healing crystals above), and enrages at 25%. Its chest doubles the EXP
-and always gives a Tier 5 Waystone, and each share records the kill for the account (#WayGuardian, with the classes
-that made it in #WayGuardianJob$ for the class Honors) and earns the first Honor. It drops its own card. Mythic
+**Built (phase 1): the Dread guardian.** Dreadmare (db/import/mob_db.yml, on the Nightmare Terror's sprite) is faced at
+the Star Atlas with a Tier 5 Waystone once the account has cleared Tier 5, so the Waystone's map and modifiers apply
+(F_WayGuardian in npc/custom/waystones.txt). It calls the run's monsters at 75%, raises four Dread Shards at 50% that
+mend it until broken (the healing crystals above), and enrages at 25%. Its chest doubles the EXP once a day for each
+account and always gives a Tier 5 Waystone, and each share records the kill for the account (#WayGuardian, with the
+classes that made it in #WayGuardianJob$ for the class Honors) and earns the first Honor. It drops its own card. Mythic
 chances and opening Hell come with phase 2.
 
 **Built (phase 2): the Hell guardian.** Hellmaw (on Beelzebub's sprite) is faced the same way with a Tier 10 Waystone

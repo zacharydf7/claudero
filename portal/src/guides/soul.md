@@ -100,7 +100,8 @@ Everybody on the floor shares the scales, and they empty when nobody's left.
 - **The east wing:** Condemned Butchers.
 - **The rooms in the north:** Pardoned Choristers. They cast from range and silence you.
 
-The Pardoned are Holy, so Dark damage hurts them most. The Condemned are Dark, so Holy hurts them most.
+The Condemned are Dark, so Holy damage hurts them most. The Pardoned are Neutral, except the Choristers: they're Holy, so
+Dark hurts them most.
 
 **The False Chooser** comes down to the dais in the middle when there are 40 in each pan and they're level. She takes 10%
 more damage while the pans are even, and 8% less for each one they're apart. Every 25 seconds she adds 4 to one pan, and
@@ -117,6 +118,8 @@ decide what happens to the list:
 - **Nib keeps it:** she gives you 25 Ferry Pennies a day. Collect them from her on Pale Crypt F2.
 - **You burn it:** the Ferryman's prices drop by a fifth.
 - **The Ferryman gets it:** he pays you 15 Ferry Pennies for every Soulfall boss you beat.
+
+If you're a Sorcerer, Ingrid Vael also gives you a Miasma Censer when you finish the first part, the torn strips.
 
 There are three side quests too: Six Fires on the Wakeful Heath, Roll Call on the Listening Shore and Paid in Full on the
 crypt's first floor.
