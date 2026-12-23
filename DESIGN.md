@@ -901,10 +901,11 @@ to the next, so a new player always knows where to go and never has to look up a
   Fallowfield Farms and the Weaver where the Briar Spiders start, so the fields feel lived in. The Forager waits at
   Mossgate Gardens' waypoint, near the Nutthieves. The Game Warden and the Stonecutter stand beside the Fletcher in
   Wolfrun Hills.
-- Side quests that send players looking for things (crates, journal pages, cairns, stones, lanterns and the like) mark
-  each one still to find, overhead and in purple on the minimap, while the quest is active, so a search means walking
-  to the marks, not combing whole maps. Where the right spot is one of several, or the spots must be used in the right
-  order, all of them stay marked until that step is done. Act 2's tomb robber trail marks only the next tomb.
+- Quests that send players looking for things (crates, journal pages, cairns, stones, lanterns and the like) mark each
+  one still to find, overhead and in purple on the minimap, while the quest is active, so a search means walking to the
+  marks, not combing whole maps. Where the right spot is one of several, or the spots must be used in the right order,
+  all of them stay marked until that step is done. Act 2's tomb robber trail marks only the next tomb. Quests whose
+  puzzle is finding the place (the lost rope team, the Hermit's riddles, the torn strips and the like) mark nothing.
 - Side quests should take about one sweep of their map, not a farm. A kill quest asks for about as many of a monster
   as spawn there, and a fetch quest for about what that many kills drop at the server's rates. When the item comes
   from a rare monster, the quest asks for just one.

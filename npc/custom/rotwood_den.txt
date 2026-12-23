@@ -753,6 +753,10 @@ a1_den,66,116,4	script	Shift Bell#rd	4_ENERGY_YELLOW,{
 	close2;
 	donpcevent "RotwoodDen::OnRing";
 	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "getvariableofnpc(.Holding, \"RotwoodDen\")";
+	end;
 }
 
 //===== The Last Shift =======================================
@@ -924,10 +928,11 @@ OnInit:
 		"Three of us left, and the foreman. He says dig on. I can hear them in the wall, right beside me.",
 		"First bell. We broke through, and it's hollow behind. Something's humming. I'm going in with the lamp.",
 		"I saw what took Odda. It carried her like a crumb. My lamp's going out.";
-	// A mark over each one still to find (the template itself has no place on a map)
+	// A mark over each one still to find, and over all of them while The Ledger (91076) needs them read again (the
+	// template itself has no place on a map)
 	if (strnpcinfo(2) != "")
 		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91075) == 1 && !(A1Tags & " +
-			(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+			(1 << atoi(charat(strnpcinfo(2), 2))) + ") || checkquest(91076) == 1";
 	end;
 }
 a1_den,36,153,4	duplicate(CrewTag)	Crew Tag#rd0	4_SKULL_MUD

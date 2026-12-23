@@ -118,6 +118,10 @@ OnTouch:
 	}
 	warp "a2_glass01", 50, 294;
 	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(97007) == 1";	// F_WhereNext, acts.txt
+	end;
 }
 a2_glass01,50,298,0	warp	a2_glass01_fild01	1,1,a2_fild01,50,294
 a2_glass01,371,206,0	warp	a2_glass01_glass02	1,1,a2_glass02,183,24

@@ -248,9 +248,10 @@ OnRise:
 		"it'll wait for you.", bc_map, 0x88CCBB;
 	end;
 
-// S_Lights: a light sets off once somebody's within 4 cells, and goes about 6 cells every other second. One that can be
-// trusted, .Route's first .TrueLights, only goes on while somebody's within 6 cells, and ends over a sunken cache. The
-// others never wait, and end in an ambush.
+// S_Lights: every light is marked on the minimap, and then the cache it leaves, until that's opened. A light sets off
+// once somebody's within 4 cells, and goes about 6 cells every other second. One that can be trusted, .Route's first
+// .TrueLights, only goes on while somebody's within 6 cells, and ends over a sunken cache. The others never wait, and
+// end in an ambush.
 S_Lights:
 	if (!$@FenLights)
 		return;
@@ -259,11 +260,13 @@ S_Lights:
 		return;
 	}
 	for (.@i = 0; .@i < .Lights; .@i++) {
-		if (.Out[.@i] || (gettimetick(2) + .@i) % 2)
-			continue;
 		.@r = .Route[.@i] * .Steps + .At[.@i];
 		.@x = .RouteX[.@r];
 		.@y = .RouteY[.@r];
+		.@gone = .Out[.@i] && (.@i >= .TrueLights || $@FenOpened[.@i] == $@FenLights);
+		viewpointmap .Map$, .@gone ? 2 : 1, .@x, .@y, 90 + .@i, 0x88CCBB;
+		if (.Out[.@i] || (gettimetick(2) + .@i) % 2)
+			continue;
 		.@range = .Woke[.@i] ? 6 : 4;
 		.@n = getareaunits(BL_PC, .Map$, .@x - .@range, .@y - .@range, .@x + .@range, .@y + .@range, .@aids);
 		if (!.@n && (!.Woke[.@i] || .@i < .TrueLights))
@@ -311,8 +314,10 @@ S_Lift:
 	// Every map's bexp is 100 unless set, and 0 would mean no base EXP at all.
 	setmapflag .Map$, MF_BEXP, 100;
 	removemapflag .Map$, MF_DROPBONUS;
-	for (.@i = 0; .@i < .Lights; .@i++)
+	for (.@i = 0; .@i < .Lights; .@i++) {
 		disablenpc "Mirelight#fl" + .@i;
+		viewpointmap .Map$, 2, 0, 0, 90 + .@i, 0;
+	}
 	for (.@i = 0; .@i < .TrueLights; .@i++)
 		disablenpc "Sunken Cache#fs" + .@i;
 	for (.@i = 0; .@i < getarraysize(.Eels); .@i++) {
@@ -604,6 +609,12 @@ a1_fild08,1,1,0	duplicate(#fdring0)	#fdshell	HIDDEN_NPC
 	specialeffect EF_BASH;
 	dispbottom "You slit the skin from side to side. Nobody's beating that for 5 minutes.", 0x88CCBB;
 	end;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91105) == 1 && checkquest(91105, HUNTING) != 2 && " +
+			"$@FenCut[" + charat(strnpcinfo(2), 2) + "] <= gettimetick(2)";
+	end;
 }
 a1_fild08,152,226,4	duplicate(DrumPost)	Drum Post#fd0	BARRICADE
 a1_fild08,164,244,4	duplicate(DrumPost)	Drum Post#fd1	BARRICADE
@@ -804,6 +815,9 @@ OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91105) == 2 && checkquest(91106) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91102) == 1 && A1Doors == 7";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91103) == 1 && A1Toll";
+	// Where to walk Old Toll
+	questinfo QTYPE_CLICKME, QMARK_PURPLE,
+		"checkquest(91103) == 1 && getvariableofnpc(.Toll, \"FenWatch\") == getcharid(3)";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91104) == 1 && checkquest(91104, HUNTING) == 2";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91105) == 1 && checkquest(91105, HUNTING) == 2";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91106) == 1 && A1Village";
@@ -862,7 +876,8 @@ a1_fild08,200,236,4	script	Reed Cage	4_WOODBOX,{
 	end;
 
 OnInit:
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91103) == 1 && !A1Toll";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE,
+		"checkquest(91103) == 1 && !A1Toll && getvariableofnpc(.Toll, \"FenWatch\") != getcharid(3)";
 	end;
 }
 
@@ -1106,5 +1121,7 @@ OnInit:
 	setarray .Need, 967, 905, 963, 1023;
 	setarray .Many, 6, 15, 6, 8;
 	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91109) == -1 && F_FenSide()";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91109) == 1 && F_Have(967, 1) >= 6 && F_Have(905, 1) >= 15 && " +
+		"F_Have(963, 1) >= 6 && F_Have(1023, 1) >= 8";
 	end;
 }

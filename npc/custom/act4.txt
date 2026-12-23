@@ -145,6 +145,10 @@ OnTouch:
 	}
 	warp "a4_soul01", 359, 266;
 	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(97009) == 1";	// F_WhereNext, acts.txt
+	end;
 }
 a4_soul01,362,262,0	warp	a4_soul01_fild01	1,1,a4_fild01,359,266
 a4_soul01,21,312,0	warp	a4_soul01_soul02	1,1,a4_soul02,343,322

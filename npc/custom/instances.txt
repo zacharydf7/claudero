@@ -535,6 +535,7 @@ function	script	F_DeepClear	{
 		.@y = getarg(1) + .@dy[.@i];
 		if (checkcell(.@map$, .@x, .@y, cell_chkpass)) {
 			movenpc .@chest$, .@x, .@y;
+			viewpointmap .@map$, 1, .@x, .@y, 1, 0x00FF00;
 			break;
 		}
 	}
@@ -1109,6 +1110,9 @@ function	script	F_DeepEscort	{
 		close;
 	case 2:
 		mes 'Done$;
+		// For whoever comes back in, since the client drops its marks on a map change
+		getmapxy .@m$, .@x, .@y, BL_NPC, instance_npcname('Chest$);
+		viewpoint 1, .@x, .@y, 1, 0x00FF00;
 		break;
 	case 4:
 		mes "Catch your breath. The next part is about to start.";

@@ -775,6 +775,7 @@ a1_fild03,232,262,4	script	Wounded Matriarch#wh	1092,{
 
 OnInit:
 	cloakonnpc strnpcinfo(0);
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "WolfPackDown && !WolfChoice";
 	end;
 }
 
@@ -800,6 +801,13 @@ OnInit:
 	dispbottom "The cage door swings open and the pup tumbles out and away into the grass.", 0xDDCC88;
 	callfunc "F_WolfPup";
 	end;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91061) == 1 && A1Pups < 5 && " +
+			"$@WolfCampOpen >= gettimetick(2) && !(WolfCage == $@WolfCampOpen && WolfCaged & " +
+			(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
 }
 a1_fild03,214,126,4	duplicate(PupCage)	Pup Cage#wh0	4_DESERTWOLF_B
 a1_fild03,222,118,4	duplicate(PupCage)	Pup Cage#wh1	4_DESERTWOLF_B
@@ -820,6 +828,12 @@ a1_fild03,230,126,4	duplicate(PupCage)	Pup Cage#wh2	4_DESERTWOLF_B
 	A1SnareAt[.@i] = gettimetick(2) + 3600;
 	dispbottom "You cut the snare and kick it into the brush.", 0xDDCC88;
 	callfunc "F_WolfSnare";
+	end;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91060) == 1 && A1Snares < 15 && " +
+			"A1SnareAt[" + charat(strnpcinfo(2), 3) + "] <= gettimetick(2)";
 	end;
 }
 a1_fild03,170,188,4	duplicate(PoacherSnare)	Poacher's Snare#whs0	4_NPC_TRAP
@@ -854,8 +868,14 @@ a1_fild03,95,160,4	duplicate(PoacherSnare)	Poacher's Snare#whs5	4_NPC_TRAP
 	end;
 
 OnInit:
-	if (strnpcinfo(2) != "")
-		disablenpc strnpcinfo(0);
+	if (strnpcinfo(2) == "")
+		end;
+	disablenpc strnpcinfo(0);
+	.@bit = 1 << (atoi(substr(strnpcinfo(2), 2, getstrlen(strnpcinfo(2)) - 1))
+		+ (compare(strnpcinfo(1), "Snare") ? 5 : 0));
+	.@moon$ = "getvariableofnpc(.MoonEnd, \"WolfrunHills\")";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE,
+		.@moon$ + " && !(WolfMoon == " + .@moon$ + " && WolfMoonDone & " + .@bit + ")";
 	end;
 }
 a1_fild03,218,130,4	duplicate(MoonCage)	Moon Cage#wh0	4_DESERTWOLF_B

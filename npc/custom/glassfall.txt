@@ -197,6 +197,7 @@ S_Maw:
 		callsub S_Trace;
 		mapannounce .Map$, "Glassmaw shakes the ground, and the mirror north of its lair slips. Turn it back!", bc_map,
 			0xFFCC44;
+		viewpointmap .Map$, 0, $@GlassMirrorX[4], $@GlassMirrorY[4], 90, 0xFFCC44;	// for 15 seconds
 		return;
 	}
 	if (++.Dark < .StaysFor)
@@ -252,6 +253,7 @@ OnInit:
 	if (strnpcinfo(2) != "") {
 		.@k = atoi(charat(strnpcinfo(2), 2));
 		getmapxy .@m$, $@GlassMirrorX[.@k], $@GlassMirrorY[.@k], BL_NPC, strnpcinfo(3);
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92012) == 1 && A2Panes != 7";
 	}
 	end;
 }
@@ -760,7 +762,8 @@ a2_sealed,192,24,4	duplicate(GlassSlab)	Black Glass Slab#sl2	4_RUNESTONE
 // the light is on it), Catching Lightning (92013, A2Bolts counts the strikes taken with her rod), He Talks to Himself
 // (92014, A2Heard counts the seconds near the walking Sealed King) and A King's Reflection (92015, A2Mirror once he's
 // been led over the last slab). A2Ruya lets those who finish send the mirrors' light anywhere (SunMirror). Nadim gives
-// the first one (act2_side.txt), and Ruya, by the Sealed Door, takes it and gives the rest.
+// the first one (act2_side.txt), and Ruya, by the Sealed Door, takes it and gives the rest. The king himself stays
+// unmarked in 92014, since players find him by his voice.
 -	script	GlassPane	-1,{
 	.@k = atoi(charat(strnpcinfo(2), 2));
 	mes "[Glass Pane]";

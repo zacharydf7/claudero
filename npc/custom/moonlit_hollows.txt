@@ -1140,6 +1140,12 @@ OnInit:
 	dispbottom "The lantern catches, and a blue light spreads over the water. " + callfunc("F_BitCount", A1Lamps) +
 		" of 5 lit.", 0xAACCFF;
 	end;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, 
+			"checkquest(91066) == 1 && !(A1Lamps & " + (1 << atoi(charat(strnpcinfo(2), 1))) + ")";
+	end;
 }
 a1_dun01,44,36,4	duplicate(HollowsLantern)	Dead Lantern#l0	4_NFWISP
 a1_dun01,60,65,4	duplicate(HollowsLantern)	Dead Lantern#l1	4_NFWISP
@@ -1164,6 +1170,10 @@ a1_dun01,66,158,4	script	Pilgrims' Cache#hl	4_TREASURE_BOX,{
 	getitem 60022, 1;	// Bronze Chest Key
 	getitem 505, 3;	// Blue Potion
 	dispbottom "The pilgrims' cache: a Bronze Chest Key and three Blue Potions, kept dry all these years.", 0xAACCFF;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "A1Lamps == 31 && !A1HollowsCache";
 	end;
 }
 
@@ -1389,7 +1399,8 @@ OnInit:
 }
 
 // The Hermit's Riddles. Each riddle's answer is on the floor: the Moon Statues, the Cracked Bell and the Censer.
-// A1Riddles has a bit for each riddle solved; solving all three starts the hunt for 10 Moon Hermits (quest_db.yml).
+// A1Riddles has a bit for each riddle solved; solving all three starts the hunt for 10 Moon Hermits (quest_db.yml). The
+// answers stay unmarked, since finding them is the puzzle.
 a1_dun03,187,220,4	script	Old Hermit	4_M_EINOLD,{
 	mes "[Old Hermit]";
 	if (checkquest(91071) == 1) {
@@ -1775,6 +1786,7 @@ OnTimeUp:
 	end;
 
 OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "F_Have(60470, 1)";
 	.Stay = 600;
 	end;
 }

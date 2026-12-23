@@ -2352,6 +2352,8 @@ private:
 	struct script_state* running;
 	struct script_state* interrupted = nullptr;
 	int32 interrupted_npcid = 0;
+	t_tick idle_tick = 0;
+	bool fake_npc = false;
 };
 
 void run_script_main(struct script_state *st);

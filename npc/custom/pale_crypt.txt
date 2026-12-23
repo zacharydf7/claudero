@@ -58,6 +58,9 @@ OnInit:
 	setarray .Takes$, "25% of your Max HP", "15% more damage from everything", "300 zeny with every kill",
 		"your peace: two more monsters come for you every 10 kills", "your natural HP and SP recovery",
 		"50% more SP for every skill";
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(94012) == 1 && A4Oona >= 0 && A4Oona < 40 && " +
+			"F_BitCount(@Deals) < 3 && !(@Deals & " + (1 << atoi(charat(strnpcinfo(2), 2))) + ")";
 	end;
 }
 a4_crypt01,84,212,4	duplicate(PaleAltar)	Ledger of Breath#pa0	4_VR_BOOK_WHITE
@@ -756,7 +759,8 @@ OnInit:
 	end;
 }
 
-// The torn strips, in the order the wind left them (the number after "ls").
+// The torn strips, in the order the wind left them (the number after "ls"). They stay unmarked, since each one's wind
+// is the clue to the next.
 -	script	ListStrip	-1,{
 	.@k = atoi(replacestr(strnpcinfo(2), "ls", ""));
 	mes "^777777A strip of paper, held down by a stone.^000000";
@@ -1138,6 +1142,9 @@ OnInit:
 	setarray .Says$, "Fisk hung back till there was nobody left behind him.",
 		"Abel went in on Maud's heels, holding her coat.",
 		"Tull wouldn't go until he'd seen Corrin do it.", "Corrin wasn't first, whatever he tells you.";
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(94015) == 1 && !(A4Muster & " +
+			(1 << atoi(replacestr(strnpcinfo(2), "ms", ""))) + ")";
 	end;
 }
 a4_soul03,251,148,4	duplicate(MusterStone)	Scratched Stone#ms0	4_RUNESTONE

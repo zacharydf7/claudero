@@ -363,6 +363,7 @@ a1_fild09,172,332,4	script	The Gallows	1503,{
 OnInit:
 	.Ropes = 5;
 	.Hoods = 3;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91117) == 1 && checkquest(91117, HUNTING) != 2";
 	end;
 }
 
@@ -693,6 +694,13 @@ function	script	F_LastWalk	{
 OnTouch:
 	callfunc "F_LastWalk", atoi(charat(strnpcinfo(2), 2));
 	end;
+
+OnInit:
+	// Only the next point is marked.
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE,
+			"@grovewalk % 10 == " + charat(strnpcinfo(2), 2) + " && gettimetick(2) < @grovewalk / 10";
+	end;
 }
 a1_fild09,165,234,0	duplicate(LastWalk)	#gw1	HIDDEN_WARP_NPC,45,2
 a1_fild09,145,266,0	duplicate(LastWalk)	#gw2	HIDDEN_WARP_NPC,50,2
@@ -827,8 +835,7 @@ OnInit:
 		"The branches are crooked, and there's a nest in every fork. Some of them must be older than you are. " +
 			"Nobody's ever disturbed them.";
 	if (strnpcinfo(2) != "")
-		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91119) == 1 && !A1Swing && F_Have(7218, 1) >= 4 && " +
-			"F_Have(60525, 1) >= 5";
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91119) == 1 && !A1Swing";
 	end;
 }
 a1_fild09,104,84,4	duplicate(GroveTree)	Dead Tree#gt0	1010

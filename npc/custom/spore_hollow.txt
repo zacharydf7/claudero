@@ -633,8 +633,13 @@ a1_fild02,1,1,4	duplicate(Fairy Ring#sh)	Giant Puffball#sh	1084
 	end;
 
 OnInit:
-	if (strnpcinfo(2) != "")
-		disablenpc strnpcinfo(0);
+	if (strnpcinfo(2) == "")
+		end;
+	disablenpc strnpcinfo(0);
+	// Bloom Chaser needs one patch from each bloom.
+	.@bloom$ = "getvariableofnpc(.BloomEnd, \"SporeHollow\")";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91047) == 1 && A1Blooms < 3 && " + .@bloom$ +
+		" && A1BloomLast != " + .@bloom$;
 	end;
 }
 a1_fild02,164,260,4	duplicate(GlowcapPatch)	Glowcaps#sh0	1085

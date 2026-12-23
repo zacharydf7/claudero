@@ -147,6 +147,10 @@ OnTouch:
 	}
 	warp "a3_tide01", 210, 358;
 	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(97008) == 1";	// F_WhereNext, acts.txt
+	end;
 }
 a3_tide01,210,362,0	warp	a3_tide01_fild02	1,1,a3_fild02,210,358
 a3_tide01,373,148,0	warp	a3_tide01_tide02	1,1,a3_tide02,74,363

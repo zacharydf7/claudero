@@ -300,6 +300,7 @@ function	script	F_RecClear	{
 	}
 	if (strcharinfo(3) == .@map$)
 		cloakonnpcself $@RecNpc$[.@k];
+	viewpoint 2, 0, 0, 80 + .@i, 0;
 	#ExpRecMap$[.@i] = "";
 	#ExpRecDone[.@i] = 0;
 	#ExpRecWait[.@i] = 0;
@@ -326,6 +327,7 @@ function	script	F_RecShow	{
 		setnpcdisplay .@npc$, #ExpRecName$[.@i],
 			getelementofarray(getvariableofnpc(.Sprite, "Expedition Table"), #ExpRecClass[.@i]);
 		cloakoffnpcself .@npc$;
+		viewpoint 1, #ExpRecX[.@i], #ExpRecY[.@i], 80 + .@i, 0x66DDBB;
 	}
 	return;
 }

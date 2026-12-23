@@ -225,6 +225,7 @@ a1_fild04,42,220,4	script	Woods Hermit	4_M_EINOLD,{
 	close;
 
 // S_Candles: Follow the Candles, a side quest. The candle paths count in WoodsScares' S_Candles.
+// The candles stay unmarked: they only light close by, and following them is the quest.
 S_Candles:
 	mes "[Woods Hermit]";
 	switch (checkquest(91050)) {
@@ -331,7 +332,11 @@ OnTimer2000:
 		callsub S_Procession;
 	if (.ChestUntil && .@now >= .ChestUntil) {
 		.ChestUntil = 0;
+		viewpointmap .Map$, 2, 0, 0, 90, 0;
 		disablenpc "Spirit Chest#hw";
+	} else if (.ChestUntil) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, "Spirit Chest#hw";
+		viewpointmap .Map$, 1, .@x, .@y, 90, 0xB0A0FF;
 	}
 	initnpctimer;
 	end;
@@ -434,6 +439,7 @@ S_Procession:
 		return;
 	.@x = .@unit[UMOB_X];
 	.@y = .@unit[UMOB_Y];
+	viewpointmap .Map$, 1, .@x, .@y, 90, 0xB0A0FF;
 	if (distance(.@x, .@y, .RouteX[.Leg], .RouteY[.Leg]) <= 3 || ++.Stuck >= 10) {
 		.Leg = (.Leg + 1) % getarraysize(.RouteX);
 		.Stuck = 0;
@@ -460,6 +466,8 @@ S_Chest:
 
 S_End:
 	.Active = 0;
+	if (!.ChestUntil)
+		viewpointmap .Map$, 2, 0, 0, 90, 0;
 	mapannounce .Map$, "Dawn breaks through the trees. The spirits fade.", bc_map, 0xB0A0FF;
 	removemapflag .Map$, MF_DARK;
 	// Every map's bexp is 100 unless set, and 0 would mean no base EXP at all.

@@ -852,6 +852,7 @@ OnInit:
 	.@quest$ = "checkquest(" + (90006 + .@act * 1000) + ")";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, .@quest$ + " == -1 && Power >= " + .MarkPower[.@act];
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, .@quest$ + " == 1 && " + .Won$[.@act];
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, .@quest$ + " == 1 && !" + .Won$[.@act];
 	end;
 }
 

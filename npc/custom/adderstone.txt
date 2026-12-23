@@ -551,6 +551,9 @@ OnInit:
 	.@k = atoi(charat(strnpcinfo(2), 2));
 	if (strnpcinfo(2) != "" && .@k < 4)
 		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91095) == 1 && !(A1Fires & " + (1 << .@k) + ")";
+	else if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91098) == 1 && checkquest(91098, HUNTING) != 2 && " +
+			"!$@GulchFire[" + .@k + "]";
 	end;
 }
 a1_fild07,104,142,4	duplicate(GulchFire)	Brazier#gf0	4_WOODBOX
@@ -650,6 +653,8 @@ OnInit:
 		"If my sister asks, I was only out here for ten minutes.",
 		"I have a letter for Whiteface. He won't sign for it.",
 		"Fascinating. The left ear goes first.";
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "$@GulchBuried[" + replacestr(strnpcinfo(2), "gd", "") + "]";
 	end;
 }
 a1_fild07,70,160,4	duplicate(GulchDrift)	Snowman#gd0	4_M_SNOWMAN
@@ -968,6 +973,7 @@ OnInit:
 	end;
 }
 
+// The tokens stay unmarked, since the climbers' notes are the puzzle.
 // The Lost Rope Team (91101): four climbers' tokens (A1Rope). Whiteface has one (F_GulchKill), and the other three are
 // at the Climber's Tokens below.
 a1_fild07,152,264,4	script	Climbers' Cairn	1_JOURNEY_STONE_D,{

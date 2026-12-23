@@ -331,6 +331,17 @@ S_Step:
 	.@x = .Path[.At] / 1000;
 	.@y = .Path[.At] % 1000;
 	movenpc "Walking Fire#" + (.At % .Flames), .@x, .@y;
+	// The fire is marked for whoever has to follow it: with Brandr's plate to temper (91111) or for Eir's roots (91020).
+	// Nobody is attached, since that would keep an idle dialog open.
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@cid = convertpcinfo(.@aids[.@i], CPC_CHAR);
+		.@marked = (isbegin_quest(91111, .@cid) == 1 && !getvar(A1Temper, .@cid)) ||
+			(isbegin_quest(91020, .@cid) == 1 && getvar(A1Roots, .@cid) < 8);
+		if (.@marked || getvar(@FireMark, .@cid))
+			viewpoint .@marked ? 1 : 2, .@x, .@y, 90, 0xFF6622, .@cid;
+		set @FireMark, .@marked, .@cid;
+	}
 	.@now = gettimetick(2);
 	// Whatever has been Charred for long enough, or has died, is itself again.
 	for (.@i = getarraysize(.Charred) - 1; .@i >= 0; .@i--) {
@@ -649,6 +660,12 @@ OnFed:
 	specialeffect EF_FIREPILLARBOMB;
 	donpcevent "EmberCrater::OnFed";
 	close;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91113) == 1 && checkquest(91113, HUNTING) != 2 && " +
+			"$@EmberHeart && !$@EmberFed[" + charat(strnpcinfo(2), 2) + "]";
+	end;
 }
 a1_ember03,74,174,4	duplicate(FurnaceMouth)	Furnace Mouth#ef0	4_ENERGY_BLACK
 a1_ember03,207,214,4	duplicate(FurnaceMouth)	Furnace Mouth#ef1	4_ENERGY_BLACK

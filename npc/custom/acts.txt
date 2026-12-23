@@ -113,6 +113,22 @@ OnPCBaseLvUpEvent:
 	end;
 }
 
+// QuestMarks checks every player's quest marks again every two seconds, so a questinfo condition can depend on the time
+// or on what other players do (a drum that's cut, a bed that's in bloom). The engine only checks them when a player's
+// items, level, quests or map change.
+-	script	QuestMarks	-1,{
+OnInit:
+	initnpctimer;
+	end;
+
+OnTimer2000:
+	initnpctimer;
+	.@n = getunits(BL_PC, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		questinfo_refresh convertpcinfo(.@aids[.@i], CPC_CHAR);
+	end;
+}
+
 // F_PiecesLeft <quest id>: where a collection side quest's unfound pieces are, as "A", "A and B" or "A, B and C".
 // Both the quest-giver and the pieces call it. Each quest lists its places in bit order (the number after each
 // piece's #).

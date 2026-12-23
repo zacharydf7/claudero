@@ -235,6 +235,8 @@ OnInit:
 	if (strnpcinfo(2) != "") {
 		.@k = atoi(replacestr(strnpcinfo(2), "rr", ""));
 		getmapxy .@m$, $@RotX[.@k], $@RotY[.@k], BL_NPC, strnpcinfo(3);
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93013) == 1 && F_BitCount(A3Planks) < 3 && " +
+			"$@RotRings & " + (1 << .@k) + " && !(A3Planks & " + (1 << .@k) + ")";
 	}
 	end;
 
@@ -411,9 +413,9 @@ function	script	F_TideLine	{
 	end;
 
 OnInit:
-	// A mark over the one with the sail in it.
+	// A mark over the one with the sail in it, until it's on its way to Tidewatcher Aldous (act3_side.txt).
 	if (strnpcinfo(2) == "tw3")
-		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93014) == 1";
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93014) == 1 && @tidesail != $@TideTurn";
 	end;
 
 OnPCLoadMapEvent:

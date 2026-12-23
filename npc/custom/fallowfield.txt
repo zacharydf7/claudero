@@ -578,8 +578,11 @@ a1_fild05,1,1,0	duplicate(#ffpepper)	#ffdig3	HIDDEN_NPC
 	end;
 
 OnInit:
-	if (strnpcinfo(2) != "")
-		disablenpc strnpcinfo(0);
+	if (strnpcinfo(2) == "")
+		end;
+	disablenpc strnpcinfo(0);
+	questinfo QTYPE_CLICKME, QMARK_PURPLE,
+		"getvariableofnpc(.RaidEnd, \"FallowFarm\") && $@FarmSacks[" + charat(strnpcinfo(2), 2) + "]";
 	end;
 }
 a1_fild05,198,257,4	duplicate(HarvestCart)	Harvest Cart#ff0	4_WOODBOX

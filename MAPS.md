@@ -268,6 +268,12 @@ new area).
   log entry, so nobody has to walk back or take notes. If the clues are gathered during the quest, finding the last one
   gives a second entry that lists them, and finishing the quest removes it. Clues that change from run to run may live
   on the object players have to visit anyway, as the Coral Sanctum's bells list its song.
+- Everything a quest sends players across a map to interact with is marked on the minimap while it's still to do, and
+  the mark goes when it's done. An NPC or object gets a `questinfo QTYPE_CLICKME, QMARK_PURPLE` line, whose condition
+  can depend on the time or on other players (QuestMarks in acts.txt checks it every two seconds). A bare spot or
+  something that moves gets `viewpoint` or `viewpointmap`, sent again for players who load the map later. Only a quest
+  whose puzzle is finding the place leaves it unmarked, and it says so in a comment. A map event's objects and rewards
+  are marked the same way, for everyone, while the event lasts.
 - Before reusing a shape, check the Format registry for the act and the one before it, and prefer the shapes they used
   least.
 - New names, art or story on a repeated shape don't count as variety.
@@ -368,5 +374,6 @@ choosing (Vary what the player does). Act 1 shares one row, from its overhaul sk
 - [ ] No low-count rare spawns outside bosses.
 - [ ] Loot per hour is within about 10% of the old map or a similar-level neighbor.
 - [ ] NPCs follow the placement rules, placed from the minimap.
+- [ ] Every quest objective on the map is marked on the minimap until it's done.
 - [ ] Drops, names and quests pass the audits.
 - [ ] The Variety and Format registries have a new row for this map.

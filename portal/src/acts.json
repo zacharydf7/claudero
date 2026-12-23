@@ -2322,7 +2322,24 @@
      "area": "Mirefen",
      "description": "Bring 6 Turtle Shells, 15 Stems, 6 Sharp Scales and 8 Fish Tails to the broken shrine on the southeast shore of Mirefen, and build another. Items in your Kafra storage count too.",
      "targets": [],
-     "items": [],
+     "items": [
+      [
+       967,
+       6
+      ],
+      [
+       905,
+       15
+      ],
+      [
+       963,
+       6
+      ],
+      [
+       1023,
+       8
+      ]
+     ],
      "counters": []
     },
     {

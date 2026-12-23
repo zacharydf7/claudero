@@ -115,6 +115,8 @@ OnInit:
 	if (strnpcinfo(2) != "") {
 		.@k = atoi(replacestr(strnpcinfo(2), "py", ""));
 		getmapxy .@m$, $@PyreX[.@k], $@PyreY[.@k], BL_NPC, strnpcinfo(3);
+		questinfo QTYPE_CLICKME, QMARK_PURPLE,
+			"checkquest(94014) == 1 && @Torched != 63 && !(gettimetick(2) < @TorchUntil && @Torched & " + (1 << .@k) + ")";
 	}
 	end;
 }
@@ -417,6 +419,12 @@ function	script	F_FieldsKill	{
 	specialeffect2 EF_SOULLIGHT;
 	soundeffect "se_prtchbell_02.wav", 0;
 	dispbottom .@n + " souls step off you, one by one, and sit down to wait for the boat.", 0xAACCEE;
+	end;
+
+OnInit:
+	// Marked for whoever's carrying souls, unless they're for Sergeant Crane (94010, pale_crypt.txt).
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "@Souls && checkquest(94010) != 1";
 	end;
 }
 a4_soul02,313,259,4	duplicate(CrossingStone)	Crossing Stone#0	4_RUNESTONE

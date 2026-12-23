@@ -283,6 +283,10 @@ a3_fild04,260,250,4	script	Hunters' Camp	4_BONFIRE,{
 	$@A3ManEater = $@mobid[0];
 	message strcharinfo(0), "A huge old tiger slinks out of the ruins!";
 	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93004) == 1 && !F_Have(1029, 1)";
+	end;
 }
 
 //===== Wanted: Elites =======================================
@@ -640,6 +644,7 @@ a3_tide02,72,359,4	script	Tidewatcher Aldous	4_M_SEAMAN,{
 	}
 
 OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93014) == 1 && @tidesail == $@TideTurn";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(93010) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93010) == 1 && A3Perches == 7";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93010) == 2 && checkquest(93011) == -1";

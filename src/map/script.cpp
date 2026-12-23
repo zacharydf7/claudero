@@ -13497,6 +13497,12 @@ ScriptPause::ScriptPause(map_session_data& sd) : sd(sd), running(sd.st) {
 	if (running == nullptr)
 		return;
 
+#ifdef SECURE_NPCTIMEOUT
+	idle_tick = sd.npc_idle_tick;
+#endif
+	// Detaching would take away the NPC that stands in for a dialog's own when that has no place on the map.
+	fake_npc = sd.state.using_fake_npc;
+	sd.state.using_fake_npc = 0;
 	script_detach_rid(running);
 	interrupted = sd.st;
 	interrupted_npcid = sd.npc_id;
@@ -13513,6 +13519,11 @@ ScriptPause::~ScriptPause() {
 	// Detaching removed the rid.
 	running->rid = sd.id;
 	script_attach_state(running);
+	sd.state.using_fake_npc = fake_npc;
+#ifdef SECURE_NPCTIMEOUT
+	// Attaching counts as activity, and a paused dialog has to keep timing out.
+	sd.npc_idle_tick = idle_tick;
+#endif
 }
 
 /*=========================================================================

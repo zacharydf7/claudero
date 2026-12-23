@@ -494,6 +494,17 @@ a1_fild06,1,1,0	duplicate(#mgheart)	#mgnut4	HIDDEN_NPC
 	dispbottom "The " + $@MossSeed$[.@seed] + " takes. It's up to your knee before you've stood back.", 0x99DD77;
 	donpcevent "MossGarden::OnPlanted";
 	end;
+
+OnInit:
+	// Full Bloom (91092) needs all five planted, and Flowers for the Lady (91094) one cut from each in bloom.
+	if (strnpcinfo(2) == "")
+		end;
+	.@b$ = charat(strnpcinfo(2), 2);
+	questinfo QTYPE_CLICKME, QMARK_PURPLE,
+		"checkquest(91092) == 1 && !A1Gardens && !$@MossRest && !$@MossBed[" + .@b$ + "]";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91094) == 1 && $@MossBloom && " +
+		"!(A1Flowers & 1 << $@MossNeed[" + .@b$ + "])";
+	end;
 }
 a1_fild06,130,272,4	duplicate(GardenBed)	Garden Bed#mg0	4_EP18_HALFFLOWER
 a1_fild06,236,314,4	duplicate(GardenBed)	Garden Bed#mg1	4_EP18_HALFFLOWER
