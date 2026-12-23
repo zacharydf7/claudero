@@ -23,7 +23,8 @@ OnInit:
 		"F_ActBossKill", "F_A1BowKill", "F_MasteryKill", "F_WayKill", "F_LabKill", "F_MercKill",
 		"F_HerbKill", "F_RebirthBossKill", "F_RebirthSphere", "F_MemKill",
 		"F_GreenKill", "F_HollowKill", "F_WoodsKill", "F_WolfKill", "F_DenKill", "F_FarmKill", "F_MossKill",
-		"F_GulchKill", "F_FenKill", "F_HollowsKill", "F_EmberKill", "F_TideKill", "F_SoulKill", "F_CryptKill";
+		"F_GulchKill", "F_FenKill", "F_HollowsKill", "F_EmberKill", "F_TideKill", "F_SoulKill", "F_CryptKill",
+		"F_GardenKill";
 	end;
 
 OnNPCKillEvent:

@@ -70,7 +70,7 @@ minutes.
 ## Crafting materials for your class
 
 Materials for class crafting, such as poison herbs, Elder Branches for runes and Blank Scrolls, come in six trades:
-Brewing, Poisons, Runes, Elements, Cooking and Forging. There are two good ways to stock up:
+Brewing, Poisons, Runes, Elements, Cooking and Forging. There are three good ways to stock up:
 
 - **Rich spots:** on some maps, every monster can also drop a material from one particular trade. The chance runs from
   8% in the Rotwood Den to 20% in Soulfall, and falls off as it does for other crafting materials when you're well above
@@ -81,6 +81,8 @@ Brewing, Poisons, Runes, Elements, Cooking and Forging. There are two good ways 
   Waystone tier hold 32, plus 2 for each tier: Waystone runs, Empowered Ventures and the endgame Ventures (in the
   Labyrinth, only the last chest has a crate). You still get a crate when the day's bonus rewards are used up. In act
   instances and ordinary Ventures, it shrinks like the rest of the chest once you're past the run's levels.
+- **The Gathering Garden:** plant exactly the material you need in Fennel's greenhouse in the Market Square. The
+  [garden guide](/guide/garden) explains how to make it grow.
 
 ## Gear and bonuses
 

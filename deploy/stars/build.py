@@ -73,6 +73,23 @@ def map_cells(name):
     raise SystemExit('%s is in no map cache' % name)
 
 
+def walk_steps(name, start):
+    """{cell: steps} for every cell of the map that can be walked to from start."""
+    width, _, cells = map_cells(name)
+
+    def walkable(x, y):
+        return cells[y * width + x] in (0, 3, 6)
+    found, queue = {start: 0}, deque([start])
+    while queue:
+        x, y = queue.popleft()
+        for i in (x - 1, x, x + 1):
+            for j in (y - 1, y, y + 1):
+                if (i, j) not in found and walkable(i, j) and walkable(i, y) and walkable(x, j):
+                    found[i, j] = found[x, y] + 1
+                    queue.append((i, j))
+    return found
+
+
 def act_areas():
     """[(map, name, region, waypoint)] for every act area but the camps, in the acts' order (the region is the act's),
     then Lutie's (region 6), then the third-class areas a quest unlocks (UNLOCKED_REGIONS). They come last so that

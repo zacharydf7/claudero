@@ -6756,8 +6756,8 @@ Body:
   # Spore Hollow's bats drop it, and no Red Bat lives here (#200).
   - Id: 7006
     Name: Bat Wing
-  # Rich spots and materials crates give these (npc/custom/trades.txt, #231), so they sell to NPCs for little: they're
-  # for crafting, not for zeny.
+  # Rich spots, materials crates and the Gathering Garden give these (npc/custom/trades.txt, #231), so they sell to NPCs
+  # for little: they're for crafting, not for zeny.
   - Id: 7140
     Sell: 250
   - Id: 7141
@@ -6770,6 +6770,10 @@ Body:
     Sell: 750
   - Id: 615
     Sell: 750
+  - Id: 657
+    Sell: 150
+  - Id: 972
+    Sell: 100
   # Every HP potion heals half again as much as the official one (DESIGN.md). The ones Alchemists brew (Red, Yellow,
   # White and Blue Potions and the Slim ones) heal more again and weigh less, so brewing is worth it (#140). Their
   # client descriptions are in tbl_override in client-patch/SystemEN/itemInfo_C.lua. Red, Yellow, White and Blue

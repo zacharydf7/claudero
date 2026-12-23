@@ -1,10 +1,9 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import re
 import unittest
-from collections import deque
 from pathlib import Path
 
-from stars.build import map_cells
+from stars.build import map_cells, walk_steps
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'npc/custom/rotwood_den.txt'
 WALKABLE = 0, 3, 6
@@ -26,15 +25,7 @@ class ShiftBellTests(unittest.TestCase):
 
         def walks(start):
             """How many cells each cell within LONGEST_WALK of `start` is from it."""
-            found, queue = {start: 0}, deque([start])
-            while queue:
-                x, y = queue.popleft()
-                for i, j in around(x, y, 1):
-                    corners_free = all(cells[b * width + a] in WALKABLE for a, b in ((i, y), (x, j)))
-                    if (i, j) not in found and corners_free and found[x, y] < LONGEST_WALK:
-                        found[i, j] = found[x, y] + 1
-                        queue.append((i, j))
-            return found
+            return {cell: steps for cell, steps in walk_steps('a1_den', start).items() if steps <= LONGEST_WALK}
 
         [bell_x], [bell_y], [dig_x], [dig_y] = (numbers(r'\t\.%s = (\d+);' % n)
                                                 for n in ('BellX', 'BellY', 'DigX', 'DigY'))

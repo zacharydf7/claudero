@@ -1,0 +1,528 @@
+//===== The Gathering Garden =================================
+//= Crafting materials grown to order (#231): Fennel, beside the Catalyst Supplier, sends a player or their party into a
+//= greenhouse of six beds. In each bed every player picks one material of a trade (trades.txt) to grow for them.
+//= Plants there eat what pests leave behind, so a bed grows only from the pests that fall within .Reach cells of it,
+//= and pests that reach a bed first eat from it. Past ripe, a bed keeps growing and gives more, but each meal may make
+//= it get up: then it has to be beaten before it makes off with the harvest.
+//= The pests come in at the highest level inside, raised as a Waystone's monsters are (F_WayScale in waystones.txt),
+//= and the harvests grow with that level (F_GardenYield). Pests give no EXP and drop nothing. Each bed is good for one
+//= harvest, and a run is six.
+//= It's a run of its own beside the act instances (instances.txt), with their entrance (F_DeepOpen reads 'Map$ and
+//= 'State): 'State is 0 until the first seed, 1 while something can still be harvested and 2 afterward.
+//= Each bed's 'Bed is 0 while bare or growing, 1 once harvested, 2 when lost and 3 while its plant is up and about, and
+//= its 'Food how grown it is, 1000 when ripe. 'Who, 'Where, 'What and 'Got are the plantings: whose, in which bed,
+//= which material ('Trade_ and 'At say where trades.txt lists it) and how many it gave.
+//============================================================
+
+// F_GardenLevel: the level the garden's pests come in at.
+function	script	F_GardenLevel	{
+	if ('State)
+		return 'WayLevel;
+	.@n = getmapunits(BL_PC, instance_mapname("garden"), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@lv = readparam(BaseLevel, convertpcinfo(.@aids[.@i], CPC_CHAR));
+		if (.@lv > .@top)
+			.@top = .@lv;
+	}
+	return cap_value(.@top, $@GardenLow, getarraysize($@PowerCurve) - 1);
+}
+
+// F_GardenYield <trade>, <place in its list>, <level>: what a ripe bed gives of the material, in hundredths: its
+// $@TradeGrow_ (trades.txt) at level 160, more above it and less below.
+function	script	F_GardenYield	{
+	return getd("$@TradeGrow_" + getarg(0) + "[" + getarg(1) + "]") * 100 * (getarg(2) + 10) / 170;
+}
+
+// F_GardenAbout <hundredths>: "about 12", or "40% chance of 1".
+function	script	F_GardenAbout	{
+	if (getarg(0) < 100)
+		return getarg(0) + "% chance of 1";
+	return "about " + (getarg(0) + 50) / 100;
+}
+
+// F_GardenMine <bed>: the attached player's planting in the bed, or -1.
+function	script	F_GardenMine	{
+	for (.@i = 0; .@i < getarraysize('Who); .@i++)
+		if ('Who[.@i] == getcharid(0) && 'Where[.@i] == getarg(0))
+			return .@i;
+	return -1;
+}
+
+// F_GardenPlant <bed>, <trade>, <place in its list>: plants the material for the attached player, instead of what they
+// had growing there. The first seed starts the run.
+function	script	F_GardenPlant	{
+	.@b = getarg(0);
+	if (!'State) {
+		'WayLevel = callfunc("F_GardenLevel");
+		if ('WayLevel >= 100) {
+			// Third-class areas' monsters are this much tougher than the power curve alone makes them.
+			'WayHp = $@GardenThirdHp;
+			'WayAtk = $@GardenThirdAtk;
+		}
+		'State = 1;
+		'Start = gettimetick(2);
+	}
+	.@i = callfunc("F_GardenMine", .@b);
+	if (.@i < 0)
+		.@i = getarraysize('Who);
+	'Who[.@i] = getcharid(0);
+	'Where[.@i] = .@b;
+	'Trade_[.@i] = getarg(1);
+	'At[.@i] = getarg(2);
+	'What[.@i] = getd("$@TradeItem_" + getarg(1) + "[" + getarg(2) + "]");
+	if (!'Trade[.@b]) {
+		'Trade[.@b] = getarg(1);
+		setnpcdisplay instance_npcname("Planting Bed#" + .@b), $@GardenSprout;
+	}
+	return;
+}
+
+// F_GardenCut <bed>: harvests the bed for everyone who planted in it. They pick up their share by clicking it.
+function	script	F_GardenCut	{
+	.@b = getarg(0);
+	'Bed[.@b] = 1;
+	setnpcdisplay instance_npcname("Planting Bed#" + .@b), 4_SOIL;
+	for (.@i = 0; .@i < getarraysize('Who); .@i++) {
+		if ('Where[.@i] != .@b)
+			continue;
+		.@part = callfunc("F_GardenYield", 'Trade_[.@i], 'At[.@i], 'WayLevel) * 'Food[.@b] / 1000;
+		'Got[.@i] = .@part / 100 + (rand(100) < .@part % 100);
+	}
+	callfunc "F_GardenDone";
+	return;
+}
+
+// F_GardenDone: ends the run once every bed is harvested or lost.
+function	script	F_GardenDone	{
+	for (.@b = 0; .@b < 6; .@b++)
+		if ('Bed[.@b] != 1 && 'Bed[.@b] != 2)
+			return;
+	'State = 2;
+	killmonster instance_mapname("garden"), "All";
+	instance_announce 0, "That was the last bed. Pick up your harvests, then talk to Fennel to leave.", bc_map,
+		0x99DD77;
+	for (.@b = 0; .@b < 6; .@b++) {
+		.@beds$ += " " + ('Bed[.@b] == 2 ? "lost" : 'Food[.@b] / 10 + "%");
+		viewpointmap instance_mapname("garden"), 2, 0, 0, .@b + 1, 0;
+	}
+	logmes "Garden: level " + 'WayLevel + ", " + (gettimetick(2) - 'Start) + " s, beds" + .@beds$;
+	return;
+}
+
+// F_GardenKill (a kill hook, killhook.txt): tells the garden where one of its pests or plants fell.
+function	script	F_GardenKill	{
+	if (getarg(0) < 31598 || getarg(0) > 31603)
+		return;
+	setarray .@modes, IM_CHAR, IM_PARTY;
+	for (.@i = 0; .@i < 2; .@i++) {
+		.@id = instance_id(.@modes[.@i]);
+		if (.@id <= 0)
+			continue;
+		if (getinstancevar('Map$, .@id) != "garden")
+			continue;
+		if (instance_mapname("garden", .@id) != strcharinfo(3))
+			continue;
+		setinstancevar 'FellMob, getarg(0), .@id;
+		setinstancevar 'FellX, getarg(1), .@id;
+		setinstancevar 'FellY, getarg(2), .@id;
+		setinstancevar 'FellGid, killedgid, .@id;
+		donpcevent instance_npcname("Fennel#garden", .@id) + "::OnFell";
+		return;
+	}
+	return;
+}
+
+// F_GardenHelp: how the garden works.
+function	script	F_GardenHelp	{
+	mes "[Fennel]";
+	mes "There are six beds. Click one and choose what it should grow for you. The common things grow thick, and the " +
+		"rare ones a few at a time.";
+	mes "Everyone inside chooses for themselves, even in the same bed.";
+	next;
+	mes "[Fennel]";
+	mes "My plants eat pests. ^0000FFKill a pest right beside a bed and that bed grows.^000000 Kill it anywhere else " +
+		"and it's wasted, so lead them where you want them.";
+	mes "The pests are hungry too. Leave one at a bed and it eats what you've grown.";
+	next;
+	mes "[Fennel]";
+	mes "A ripe bed is yours to harvest. It'll keep growing if you keep feeding it, up to twice the harvest.";
+	mes "But it might get up. Then you have a minute to beat it, or it walks off with everything.";
+	return;
+}
+
+// Fennel in the Market Square, beside the Catalyst Supplier.
+market,154,99,2	script	Fennel	4_M_ALCHE_B,{
+	mes "[Fennel]";
+	mes "Short of something for your craft? I've got a greenhouse out back that grows all of it: herbs, poisons, " +
+		"ore, even scrolls. Don't ask me how the scrolls work.";
+	mes "It costs nothing, but you'll have to feed the beds yourself.";
+	next;
+	switch (select("Enter the Gathering Garden:How does it work?:Leave")) {
+	case 1:
+		if (BaseLevel < $@GardenLow) {
+			mes "[Fennel]";
+			mes "The pests in there would eat you too. Come back at level " + $@GardenLow + ".";
+			close;
+		}
+		callfunc "F_DeepEnter", "garden", "The Gathering Garden", "Fennel";
+		end;
+	case 2:
+		callfunc "F_GardenHelp";
+	}
+	close;
+}
+
+// Fennel in the garden, who runs it, one second at a time.
+garden,45,51,4	script	Fennel#garden	4_M_ALCHE_B,{
+	for (.@i = 0; .@i < getarraysize('Who); .@i++)
+		if ('Who[.@i] == getcharid(0) && 'Bed['Where[.@i]] == 1 && 'Got[.@i])
+			.@left++;
+	mes "[Fennel]";
+	if ('State == 2)
+		mes "That's all six beds done. By the time you're back, they'll be ready for planting again.";
+	else if ('State)
+		mes "Mind the ripe ones. They get ideas.";
+	else
+		mes "Six beds, all yours. Click one to plant it.";
+	if (.@left)
+		mes "^0000FFYou haven't picked up your harvest from " + .@left + (.@left == 1 ? " bed" : " beds") +
+			" yet.^000000";
+	next;
+	switch (select("Stay:How does it work?:Go back to the Market Square")) {
+	case 2:
+		callfunc "F_GardenHelp";
+		break;
+	case 3:
+		if ('State == 1 || .@left) {
+			mes "[Fennel]";
+			mes 'State == 2 ? "Whatever you haven't picked up is gone once you leave." :
+				"Once everyone's out, the garden closes in 5 minutes, and whatever's still in the beds is gone.";
+			if (select("Stay:Leave") == 1)
+				close;
+		}
+		close2;
+		warp "market", 153, 97;
+		end;
+	}
+	close;
+
+OnInit:
+	$@GardenLow = 15;	// the lowest level, for players and pests: the pests' own (db/import/mob_db.yml)
+	$@GardenThirdHp = 120;
+	$@GardenThirdAtk = 40;
+	$@GardenSprout = 1080;	// Green Plant
+	setarray .BedX, 22, 10, 11, 24, 37, 22;
+	setarray .BedY, 64, 60, 49, 53, 43, 41;
+	// The two holes each bed's pests come from. A monster can't be sent farther than 17 steps (max_walk_path).
+	setarray .HoleX, 15, 20, 17, 7, 9, 18, 31, 20, 31, 44, 14, 26;
+	setarray .HoleY, 65, 58, 60, 58, 54, 51, 50, 57, 38, 46, 42, 37;
+	// What each trade's beds look like ripe: Yggdrasil's red flower, Black Mushroom, blue flower, crystal, Red
+	// Mushroom and crystal
+	setarray .Ripe[1], 4_RED_FLOWER, 1084, 4_BLUE_FLOWER, 1915, 1085, 1914;
+	.Reach = 4;	// cells from a bed within which a kill feeds it
+	.Meal = 100;	// what a kill feeds a bed, for one player; a Gluttonbug is worth three
+	.Bite = 10;	// what a pest eats: little enough that even the slowest classes outpace the rest of a bed's pests
+	.BiteEvery = 8;	// seconds
+	.Leash = 14;	// cells from its bed at which a pest that isn't fighting gives up
+	.Roused = 3;	// seconds a pest that was hit has to find who did it, before it's sent on
+	.Pests = 3;	// at once for each growing bed, and one more for each player past the first
+	.PestIn = 3;	// seconds from one to the next at a bed, on average
+	.Escape = 60;	// seconds to beat a plant that got up
+	end;
+
+OnInstanceInit:
+	'Map$ = "garden";
+	'State = 0;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	if ('State == 2)
+		end;
+	initnpctimer;
+	freeloop(1);
+	.@map$ = instance_mapname("garden");
+	.@players = getmapusers(.@map$);
+	if (!.@players)
+		end;
+	'Tick++;
+	// With more players, more pests come and each feeds the beds less, so a run takes about as long.
+	.@crowd = 10 + 6 * (.@players - 1);
+	'Meal = .Meal * 10 / .@crowd;
+	for (.@b = 0; .@b < 6; .@b++) {
+		if ('Bed[.@b] == 3)
+			callsub S_Astray, .@b;
+		else if (!'Bed[.@b] && 'Trade[.@b])
+			.@growing[.@b] = true;
+		if ('Tick % 3 == 1) {
+			// Bare or growing, ripe, or up and about
+			if ('Bed[.@b] == 0 || 'Bed[.@b] == 3)
+				viewpointmap .@map$, 1, .BedX[.@b], .BedY[.@b], .@b + 1,
+					'Bed[.@b] ? 0xFF4444 : 'Food[.@b] >= 1000 ? 0x44FF44 : 'Trade[.@b] ? 0xFFDD44 : 0xFFFFFF;
+			else
+				viewpointmap .@map$, 2, 0, 0, .@b + 1, 0;
+		}
+	}
+	callsub S_Pests;
+	for (.@i = 0; .@i < getarraysize('Pest); .@i++)
+		.@at['PestBed[.@i]]++;
+	for (.@b = 0; .@b < 6; .@b++) {
+		if (!.@growing[.@b] || .@at[.@b] >= .Pests + .@players - 1 || rand(.PestIn * 10) >= .@crowd)
+			continue;
+		.@roll = rand(100);
+		.@hole = .@b * 2 + rand(2);
+		monster .@map$, .HoleX[.@hole], .HoleY[.@hole], "--ja--",
+			.@roll < 45 ? 31598 : .@roll < 75 ? 31599 : .@roll < 90 ? 31600 : 31601, 1;
+		.@k = getarraysize('Pest);
+		'Pest[.@k] = $@mobid[0];
+		'PestBed[.@k] = .@b;
+		callfunc "F_WayScale", 1;
+	}
+	end;
+
+// S_Pests: each pest that isn't fighting walks to its bed and eats there. It leaves when that bed's done or too far.
+// unitwalk holds a monster to its walk: until that's over it neither looks for a target nor fights back, even when a
+// hit has stopped it. So the walk is ended for a pest that's been hit ('PestHp is each pest's HP a second ago and
+// 'PestRoused how long it still has to find its target) and for one that's there.
+S_Pests:
+	for (.@i = getarraysize('Pest) - 1; .@i >= 0; .@i--) {
+		.@gid = 'Pest[.@i];
+		.@b = 'PestBed[.@i];
+		deletearray .@pest;
+		if (unitexists(.@gid))
+			getunitdata .@gid, .@pest;
+		.@far = distance(.@pest[UMOB_X], .@pest[UMOB_Y], .BedX[.@b], .BedY[.@b]);
+		if (.@pest[UMOB_HP] > 0 && !.@pest[UMOB_TARGETID] && ('Bed[.@b] || .@far > .Leash)) {
+			removemonster .@gid;
+			.@pest[UMOB_HP] = 0;
+		}
+		if (.@pest[UMOB_HP] <= 0) {
+			deletearray 'Pest[.@i], 1;
+			deletearray 'PestBed[.@i], 1;
+			deletearray 'PestSat[.@i], 1;
+			deletearray 'PestAt[.@i], 1;
+			deletearray 'PestHp[.@i], 1;
+			deletearray 'PestRoused[.@i], 1;
+			continue;
+		}
+		if (.@pest[UMOB_HP] < 'PestHp[.@i])
+			'PestRoused[.@i] = .Roused;
+		else if ('PestRoused[.@i])
+			'PestRoused[.@i]--;
+		'PestHp[.@i] = .@pest[UMOB_HP];
+		if ('PestAt[.@i] && ('PestRoused[.@i] || .@pest[UMOB_TARGETID] || .@far <= 2)) {
+			unitstopwalk .@gid, USW_FORCE_STOP;
+			'PestAt[.@i] = 0;
+		}
+		if ('PestRoused[.@i] || .@pest[UMOB_TARGETID]) {
+			'PestSat[.@i] = 0;
+			continue;
+		}
+		if (.@far > 2) {
+			'PestSat[.@i] = 0;
+			// It's sent on once it stands still. A walk that was cut short has to be ended first (F_HWWalk in
+			// haunted_woods.txt).
+			.@was = 'PestAt[.@i];
+			'PestAt[.@i] = .@pest[UMOB_X] * 1000 + .@pest[UMOB_Y];
+			if ('PestAt[.@i] == .@was) {
+				unitstopwalk .@gid, USW_FORCE_STOP;
+				unitwalk .@gid, .BedX[.@b] + rand(-1, 1), .BedY[.@b] + rand(-1, 1);
+			}
+			continue;
+		}
+		'PestSat[.@i]++;
+		if ('PestSat[.@i] % .BiteEvery)
+			continue;
+		// A ripe bed stays ripe.
+		.@floor = 'Food[.@b] >= 1000 ? 1000 : 0;
+		if ('Food[.@b] > .@floor) {
+			'Food[.@b] = max(.@floor, 'Food[.@b] - .Bite);
+			showscript "Munch!", .@gid;
+		}
+	}
+	return;
+
+// S_Astray <bed>: a plant that got up leaves with its harvest when its time is up.
+S_Astray:
+	.@b = getarg(0);
+	if (!unitexists('Astray[.@b])) {
+		callfunc "F_GardenCut", .@b;
+		return;
+	}
+	'AstrayLeft[.@b]--;
+	if ('AstrayLeft[.@b] > 0)
+		return;
+	removemonster 'Astray[.@b];
+	'Bed[.@b] = 2;
+	instance_announce 0, "The " + getmonsterinfo('AstrayMob[.@b], MOB_NAME) + " walks off with your harvest.", bc_map,
+		0xFF9966;
+	callfunc "F_GardenDone";
+	return;
+
+// OnFell: a pest or a plant has been beaten (F_GardenKill).
+OnFell:
+	if ('State != 1)
+		end;
+	if ('FellMob > 31601) {
+		.@b = inarray('Astray, 'FellGid);
+		if (.@b < 0)
+			end;
+		if ('Bed[.@b] != 3)
+			end;
+		instance_announce 0, "The " + getmonsterinfo('FellMob, MOB_NAME) + " lies down again. Click its bed to pick " +
+			"up your harvest.", bc_map, 0x99DD77;
+		callfunc "F_GardenCut", .@b;
+		end;
+	}
+	.@near = .Reach + 1;
+	for (.@i = 0; .@i < 6; .@i++) {
+		if ('Bed[.@i] || !'Trade[.@i])
+			continue;
+		.@far = distance('FellX, 'FellY, .BedX[.@i], .BedY[.@i]);
+		if (.@far < .@near) {
+			.@near = .@far;
+			.@b = .@i;
+		}
+	}
+	if (.@near > .Reach)
+		end;
+	.@was = 'Food[.@b];
+	'Food[.@b] = min(2000, .@was + 'Meal * ('FellMob == 31601 ? 3 : 1));
+	.@bed$ = instance_npcname("Planting Bed#" + .@b);
+	showscript 'Food[.@b] / 10 + "%", getnpcid(0, .@bed$);
+	if (.@was < 1000 && 'Food[.@b] >= 1000) {
+		setnpcdisplay .@bed$, .Ripe['Trade[.@b]];
+		specialeffect EF_BLESSING, AREA, .@bed$;
+		instance_announce 0, "A bed is ripe. Harvest it, or feed it more if you dare.", bc_map, 0x99DD77;
+	} else if (.@was >= 1000 && rand(1000 * .Meal) < ('Food[.@b] - 1000) / 5 * 'Meal) {
+		// It gets up: for one player, once in 50 meals at first and once in 5 at twice its size.
+		'Bed[.@b] = 3;
+		'AstrayMob[.@b] = 'Trade[.@b] == 4 || 'Trade[.@b] == 6 ? 31603 : 31602;
+		'AstrayLeft[.@b] = .Escape;
+		monster instance_mapname("garden"), .BedX[.@b], .BedY[.@b], "--ja--", 'AstrayMob[.@b], 1;
+		'Astray[.@b] = $@mobid[0];
+		callfunc "F_WayScale", 1;
+		setnpcdisplay .@bed$, 4_SOIL;
+		instance_announce 0, "A bed gets up! Beat the " + getmonsterinfo('AstrayMob[.@b], MOB_NAME) + " within "
+			+ .Escape + " seconds, or it walks off with your harvest.", bc_map, 0xFF9966;
+	}
+	end;
+}
+
+garden,22,64,4	script	Planting Bed#0	4_SOIL,{
+	.@b = atoi(strnpcinfo(2));
+	.@i = callfunc("F_GardenMine", .@b);
+	mes "[Planting Bed]";
+	switch ('Bed[.@b]) {
+	case 1:
+		callsub S_Collect, .@i;
+		close;
+	case 2:
+		mes "Nothing left but a hole and some footprints.";
+		close;
+	case 3:
+		mes "Its plant is up and about. Beat it before it leaves with the harvest.";
+		close;
+	}
+	if (.@i < 0) {
+		if ('Food[.@b] >= 1000) {
+			mes "It's ripe, and nothing in it is yours.";
+			close;
+		}
+		mes 'Trade[.@b] ? "Something's growing here for someone else. There's room to plant your own." : "Bare soil.";
+		callsub S_Plant, .@b;
+		close;
+	}
+	mes "Your ^0000FF" + getitemname('What[.@i]) + "^000000 is " + 'Food[.@b] / 10 + "% grown.";
+	.@ripe = callfunc("F_GardenYield", 'Trade_[.@i], 'At[.@i], 'WayLevel);
+	if ('Food[.@b] < 1000) {
+		mes "When it's ripe: " + callfunc("F_GardenAbout", .@ripe) + ".";
+		if (select("Let it grow:Plant something else here") == 2)
+			callsub S_Plant, .@b;
+		close;
+	}
+	mes "If you harvest it now: " + callfunc("F_GardenAbout", .@ripe * 'Food[.@b] / 1000) + ".";
+	if (select("Harvest it:Let it grow") == 2)
+		close;
+	if (!'Bed[.@b])
+		callfunc "F_GardenCut", .@b;
+	next;
+	mes "[Planting Bed]";
+	if ('Bed[.@b] == 1)
+		callsub S_Collect, .@i;
+	else
+		mes "Too late. It just got up.";
+	close;
+
+// S_Collect <planting>: gives the attached player their share of the harvest.
+S_Collect:
+	.@i = getarg(0);
+	if (.@i < 0) {
+		mes "This one's been harvested.";
+		return;
+	}
+	.@n = 'Got[.@i];
+	if (!.@n) {
+		mes "You've had your share, or nothing came of it this time.";
+		return;
+	}
+	if (!checkweight('What[.@i], .@n)) {
+		mes "Your " + .@n + " " + getitemname('What[.@i]) + " won't fit. Make some room, then click the bed again.";
+		return;
+	}
+	'Got[.@i] = 0;
+	getitem 'What[.@i], .@n;
+	mes "You harvest ^0000FF" + .@n + " " + getitemname('What[.@i]) + "^000000.";
+	return;
+
+// S_Plant <bed>: asks the attached player what to grow in the bed. The last choice comes first, for this bed or for
+// every bed they haven't planted.
+S_Plant:
+	.@lv = callfunc("F_GardenLevel");
+	if (GardenTrade) {
+		.@last$ = getitemname(getd("$@TradeItem_" + GardenTrade + "[" + GardenAt + "]"));
+		.@pick = select("Plant " + .@last$ + ":Plant " + .@last$ + " in every bed you haven't used:Plant something " +
+			"else:Leave it");
+		if (.@pick == 4)
+			return;
+	} else
+		.@pick = 3;
+	if (.@pick == 3) {
+		.@menu$ = "";
+		.@trades = getarraysize($@TradeName$);
+		for (.@t = 1; .@t < .@trades; .@t++)
+			.@menu$ += $@TradeName$[.@t] + " - " + $@TradeFor$[.@t] + ":";
+		.@t = select(.@menu$ + "Leave it");
+		if (.@t == .@trades)
+			return;
+		.@menu$ = "";
+		.@n = getarraysize(getd("$@TradeItem_" + .@t));
+		for (.@k = 0; .@k < .@n; .@k++)
+			.@menu$ += getitemname(getd("$@TradeItem_" + .@t + "[" + .@k + "]")) + " - "
+				+ callfunc("F_GardenAbout", callfunc("F_GardenYield", .@t, .@k, .@lv)) + ":";
+		.@k = select(.@menu$ + "Leave it") - 1;
+		if (.@k == .@n)
+			return;
+		GardenTrade = .@t;
+		GardenAt = .@k;
+	}
+	for (.@bed = 0; .@bed < 6; .@bed++) {
+		// Someone may have harvested it, or it may have ripened, while the menu was open.
+		if ('Bed[.@bed] || 'Food[.@bed] >= 1000)
+			continue;
+		if (.@bed == getarg(0) || (.@pick == 2 && callfunc("F_GardenMine", .@bed) < 0)) {
+			callfunc "F_GardenPlant", .@bed, GardenTrade, GardenAt;
+			.@planted++;
+		}
+	}
+	clear;
+	mes "[Planting Bed]";
+	mes .@planted ? "Planted. Now for something to feed it." : "Too late to plant here now.";
+	return;
+}
+
+garden,10,60,4	duplicate(Planting Bed#0)	Planting Bed#1	4_SOIL
+garden,11,49,4	duplicate(Planting Bed#0)	Planting Bed#2	4_SOIL
+garden,24,53,4	duplicate(Planting Bed#0)	Planting Bed#3	4_SOIL
+garden,37,43,4	duplicate(Planting Bed#0)	Planting Bed#4	4_SOIL
+garden,22,41,4	duplicate(Planting Bed#0)	Planting Bed#5	4_SOIL

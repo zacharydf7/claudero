@@ -233,8 +233,16 @@ random, so gear keeps improving between drops and there's a reason to keep every
   crafting materials (F_OverLevel). A character can also ask for a materials crate, at a camp guide or on the portal,
   which every act instance, Venture and Waystone chest then holds for them on top of its share. Before, Elder Branches,
   which nearly every rune takes, and five of the six poison herbs came only from a few monsters in the Memory Rifts. The
-  item pages list both sources (deploy/items/build.py), and deploy/test_trades.py checks that every material the crafts
+  item pages list the sources (deploy/items/build.py), and deploy/test_trades.py checks that every material the crafts
   take can be found. Traps are sold only: nobody crafts them.
+- The Gathering Garden (npc/custom/garden.txt, #231) grows one material exactly: a free instance of six beds, entered
+  from the Market Square. In each bed every player plants a material, and only pests killed beside a bed feed it; pests
+  left at a bed eat from it. A ripe bed can be harvested or overfed for up to twice as much, with a rising chance that
+  it gets up and has to be beaten within a minute. The pests are raised to the highest level inside as a Waystone's
+  monsters are, give no EXP and drop nothing, and a ripe bed's harvest at level 160 sells to NPCs for 8,000 zeny at
+  most, so the garden is for crafting and not for income. With it, the Catalyst Supplier stopped selling what players
+  craft or gather for it: Poison Bottles, Blank Scrolls, Poison Kits and Amoena. It keeps the elemental points, since
+  skills use those up as they are.
 
 ## Refining
 
@@ -390,18 +398,17 @@ to the next, so a new player always knows where to go and never has to look up a
   no zeny. Its Herb Pouch (1,500 zeny) gives each kill by its user's party an 8% chance of an herb for the monster's
   level, for an hour. Its Catalyst Supplier sells what the classes' skills use up or need on hand that the official
   towns' shops sell (cannonballs, Magic Gear Fuel and Mado Gear parts, Special Alloy Traps, paints, the ninja and
-  Rebellion catalysts and more), plus the elemental points, Blank Scrolls, Poison Kits, the Warlock's spell books, the
-  fourth classes' catalysts and the others nothing on our maps drops. Its Homunculus Researcher grows a Geneticist's
-  evolved homunculus at level 99 into the Homunculus S they pick for 50,000 zeny, or a random one for free, as the
-  official quest does.
-  Players sell their own items there through the Consignment Clerk (npc/custom/consign.txt): any class, up to 10
-  listings per character, each on sale for 7 days for a fee of 2% of its price, whether the seller is online or not.
-  Twelve stalls go to the sellers with something on sale, first come first served, each taking on its seller's name,
-  looks and chosen sign; the clerk and the portal's Market page show every seller. A sale's zeny goes straight to the
-  selling character if it's online and otherwise waits at the clerk, as do listings that run out or are taken back.
-  Prices can be lowered and listings taken back at the clerk or on the character's portal page, but raising a price
-  costs 2% of the raise and happens only at the clerk. Equipped, favorite, broken, bound, rental and untradable items
-  and pet eggs can't be listed.
+  Rebellion catalysts and more), plus the elemental points, the Warlock's spell books, the fourth classes' catalysts and
+  the others nothing on our maps drops. Its Homunculus Researcher grows a Geneticist's evolved homunculus at level 99
+  into the Homunculus S they pick for 50,000 zeny, or a random one for free, as the official quest does. Players sell
+  their own items there through the Consignment Clerk (npc/custom/consign.txt): any class, up to 10 listings per
+  character, each on sale for 7 days for a fee of 2% of its price, whether the seller is online or not. Twelve stalls go
+  to the sellers with something on sale, first come first served, each taking on its seller's name, looks and chosen
+  sign; the clerk and the portal's Market page show every seller. A sale's zeny goes straight to the selling character
+  if it's online and otherwise waits at the clerk, as do listings that run out or are taken back. Prices can be lowered
+  and listings taken back at the clerk or on the character's portal page, but raising a price costs 2% of the raise and
+  happens only at the clerk. Equipped, favorite, broken, bound, rental and untradable items and pet eggs can't be
+  listed.
 - Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
   the Kafra, Healer, Job Master, shops and the Artisan, who does every gear job, in small groups around its fire, and
   leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.

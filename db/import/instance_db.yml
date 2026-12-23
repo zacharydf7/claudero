@@ -261,3 +261,11 @@ Body:
       Map: a4_ring
       X: 55
       Y: 41
+  - Id: 139
+    Name: The Gathering Garden
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: garden
+      X: 45
+      Y: 49

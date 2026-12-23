@@ -4085,4 +4085,8 @@ a4_ring.rsw#1@pop3.rsw#
 a4_ring.gat#1@pop3.gat#
 a4_ring.gnd#1@pop3.gnd#
 유저인터페이스\map\a4_ring.bmp#유저인터페이스\map\1@pop3.bmp#
+garden.rsw#job3_gen01.rsw#
+garden.gat#job3_gen01.gat#
+garden.gnd#job3_gen01.gnd#
+유저인터페이스\map\garden.bmp#유저인터페이스\map\job3_gen01.bmp#
 // --- End of custom maps ---

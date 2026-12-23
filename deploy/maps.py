@@ -313,6 +313,9 @@ CLONES += [
 # The Reckoning Ring (npc/custom/reckoning.txt, #205): the round ruin an official instance fights its last boss in, for
 # fights with the bosses called back there, with the original's music. Last so that the maps before it keep their IDs.
 CLONES += [("a4_ring", "1@pop3", "The Reckoning Ring", None)]
+# The Gathering Garden (npc/custom/garden.txt, #231): the Geneticists' greenhouse, for growing crafting materials, with
+# the original's music. Last for the same reason.
+CLONES += [("garden", "job3_gen01", "The Gathering Garden", None)]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"

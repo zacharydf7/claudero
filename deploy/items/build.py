@@ -574,18 +574,22 @@ def loot(tables):
 
 
 def trades(tables, names):
-    """Each crafting trade's rich spots and materials crate (trades.txt), and the trades for the portal's crate card."""
+    """Each crafting trade's rich spots, materials crate and garden harvests (trades.txt), and the trades for the
+    portal's crate card."""
     body = bodies('trades.txt')['Trades']
     shown = array(body, '$@TradeName$')
     spots = list(zip(*(array(body, name) for name in ('$@RichMap$', '$@RichTrade', '$@RichChance'))))
     for trade, trade_name in enumerate(shown[1:], start=1):
-        items, odds = (array(body, f'$@{name}_{trade}') for name in ('TradeItem', 'TradeOdds'))
-        for item, weight in zip(items, odds, strict=True):
+        items, odds, grown = (array(body, f'$@{name}_{trade}') for name in ('TradeItem', 'TradeOdds', 'TradeGrow'))
+        for item, weight, harvest in zip(items, odds, grown, strict=True):
             for map_name, _, chance in (spot for spot in spots if spot[1] == trade):
                 tables.sources[item].append(row('Monsters', place_name(names, map_name),
                                                 note=f'{chance * weight / sum(odds):.2g}% from any monster there'))
             tables.sources[item].append(row('Materials crate', 'Act instances, Ventures and Waystone runs',
                                             note=f'in the crate for {trade_name.lower()}'))
+            tables.sources[item].append(row('Gathering Garden', 'Fennel, Market Square',
+                                            note=f'about {harvest} from a ripe bed at level 160, more above and fewer '
+                                                 'below'))
     return [{'name': name, 'for': uses} for name, uses in zip(shown[1:], array(body, '$@TradeFor$')[1:], strict=True)]
 
 

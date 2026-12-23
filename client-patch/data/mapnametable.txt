@@ -1761,4 +1761,5 @@ a4_soul03.rsw#Listening Shore#
 a4_crypt01.rsw#Pale Crypt F1#
 a4_crypt02.rsw#Pale Crypt F2#
 a4_ring.rsw#The Reckoning Ring#
+garden.rsw#The Gathering Garden#
 // --- End of custom maps ---
