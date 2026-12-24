@@ -1,0 +1,205 @@
+# This file is a part of rAthena.
+#   Copyright(C) 2021 rAthena Development Team
+#   https://rathena.org - https://github.com/rathena
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+###########################################################################
+# Job Database
+###########################################################################
+
+Header:
+  Type: JOB_STATS
+  Version: 4
+
+# Custom: the EXP a fourth class needs for each level from 200 up (#237): 1.1 billion, and 6% more each level. The
+# official table goes from 200 to 215 in about 9 hours and then takes 190 for the last 15 levels.
+Body:
+  - Jobs:
+      Dragon_Knight: true
+      Meister: true
+      Shadow_Cross: true
+      Arch_Mage: true
+      Cardinal: true
+      Windhawk: true
+      Imperial_Guard: true
+      Biolo: true
+      Abyss_Chaser: true
+      Elemental_Master: true
+      Inquisitor: true
+      Troubadour: true
+      Trouvere: true
+      Windhawk2: true
+      Meister2: true
+      Dragon_Knight2: true
+      Imperial_Guard2: true
+      Sky_Emperor: true
+      Soul_Ascetic: true
+      Shinkiro: true
+      Shiranui: true
+      Night_Watch: true
+      Hyper_Novice: true
+      Spirit_Handler: true
+      Sky_Emperor2: true
+    BaseExp:
+      - Level: 200
+        Exp: 1100000000
+      - Level: 201
+        Exp: 1166000000
+      - Level: 202
+        Exp: 1236000000
+      - Level: 203
+        Exp: 1310000000
+      - Level: 204
+        Exp: 1389000000
+      - Level: 205
+        Exp: 1472000000
+      - Level: 206
+        Exp: 1560000000
+      - Level: 207
+        Exp: 1654000000
+      - Level: 208
+        Exp: 1753000000
+      - Level: 209
+        Exp: 1858000000
+      - Level: 210
+        Exp: 1970000000
+      - Level: 211
+        Exp: 2088000000
+      - Level: 212
+        Exp: 2213000000
+      - Level: 213
+        Exp: 2346000000
+      - Level: 214
+        Exp: 2487000000
+      - Level: 215
+        Exp: 2636000000
+      - Level: 216
+        Exp: 2794000000
+      - Level: 217
+        Exp: 2962000000
+      - Level: 218
+        Exp: 3140000000
+      - Level: 219
+        Exp: 3328000000
+      - Level: 220
+        Exp: 3528000000
+      - Level: 221
+        Exp: 3740000000
+      - Level: 222
+        Exp: 3964000000
+      - Level: 223
+        Exp: 4202000000
+      - Level: 224
+        Exp: 4454000000
+      - Level: 225
+        Exp: 4721000000
+      - Level: 226
+        Exp: 5004000000
+      - Level: 227
+        Exp: 5305000000
+      - Level: 228
+        Exp: 5623000000
+      - Level: 229
+        Exp: 5960000000
+      - Level: 230
+        Exp: 6318000000
+      - Level: 231
+        Exp: 6697000000
+      - Level: 232
+        Exp: 7099000000
+      - Level: 233
+        Exp: 7525000000
+      - Level: 234
+        Exp: 7976000000
+      - Level: 235
+        Exp: 8455000000
+      - Level: 236
+        Exp: 8962000000
+      - Level: 237
+        Exp: 9500000000
+      - Level: 238
+        Exp: 10070000000
+      - Level: 239
+        Exp: 10674000000
+      - Level: 240
+        Exp: 11314000000
+      - Level: 241
+        Exp: 11993000000
+      - Level: 242
+        Exp: 12713000000
+      - Level: 243
+        Exp: 13476000000
+      - Level: 244
+        Exp: 14284000000
+      - Level: 245
+        Exp: 15141000000
+      - Level: 246
+        Exp: 16050000000
+      - Level: 247
+        Exp: 17013000000
+      - Level: 248
+        Exp: 18033000000
+      - Level: 249
+        Exp: 19115000000
+      - Level: 250
+        Exp: 20262000000
+      - Level: 251
+        Exp: 21478000000
+      - Level: 252
+        Exp: 22767000000
+      - Level: 253
+        Exp: 24133000000
+      - Level: 254
+        Exp: 25581000000
+      - Level: 255
+        Exp: 27115000000
+      - Level: 256
+        Exp: 28742000000
+      - Level: 257
+        Exp: 30467000000
+      - Level: 258
+        Exp: 32295000000
+      - Level: 259
+        Exp: 34233000000
+      - Level: 260
+        Exp: 36286000000
+      - Level: 261
+        Exp: 38464000000
+      - Level: 262
+        Exp: 40771000000
+      - Level: 263
+        Exp: 43218000000
+      - Level: 264
+        Exp: 45811000000
+      - Level: 265
+        Exp: 48559000000
+      - Level: 266
+        Exp: 51473000000
+      - Level: 267
+        Exp: 54561000000
+      - Level: 268
+        Exp: 57835000000
+      - Level: 269
+        Exp: 61305000000
+      - Level: 270
+        Exp: 64984000000
+      - Level: 271
+        Exp: 68883000000
+      - Level: 272
+        Exp: 73015000000
+      - Level: 273
+        Exp: 77396000000
+      - Level: 274
+        Exp: 82040000000

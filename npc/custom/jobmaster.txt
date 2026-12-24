@@ -16,6 +16,41 @@
 //= 2.0 Added 4th class [Lemongrass]
 //============================================================
 
+// F_FourthClass <eaclass>: whether a class is a fourth class or stands in for one: a Night Watch's, Shinkiro's,
+// Shiranui's and Spirit Handler's ID has no fourth class bit (pc_is_trait_job in pc.cpp).
+function	script	F_FourthClass	{
+	.@class = getarg(0);
+	if (.@class & EAJL_FOURTH || (.@class & EAJ_UPPERMASK) == EAJ_SPIRIT_HANDLER)
+		return true;
+	.@class &= EAJ_THIRDMASK;
+	return .@class == EAJ_NIGHT_WATCH || .@class == EAJ_SHINKIROSHIRANUI;
+}
+
+// F_FourthJob: the fourth class the attached character's class turns into, or -1 if it has none: a third class that was
+// reborn, or a class that can't be. Its level (F_FourthJobLevel, $@FourthLevel) and Reforged (forges_heart.txt) aren't
+// checked here.
+function	script	F_FourthJob	{
+	.@class = eaclass();
+	if (.@class & (EAJL_FOURTH | EAJL_BABY))
+		return -1;
+	// A fourth class's constant leaves out the transcendent bit its third class has.
+	if ((.@class & (EAJL_THIRD | EAJL_UPPER)) == (EAJL_THIRD | EAJL_UPPER))
+		return roclass((.@class & ~EAJL_UPPER) | EAJL_FOURTH);
+	setarray .@from, EAJ_REBELLION, EAJ_KAGEROUOBORO, EAJ_SUPER_NOVICE_E, EAJ_STAR_EMPEROR, EAJ_SOUL_REAPER,
+		EAJ_SUMMONER;
+	setarray .@to, EAJ_NIGHT_WATCH, EAJ_SHINKIROSHIRANUI, EAJ_HYPER_NOVICE, EAJ_STAR_EMPEROR | EAJL_FOURTH,
+		EAJ_SOUL_REAPER | EAJL_FOURTH, EAJ_SPIRIT_HANDLER;
+	.@i = inarray(.@from, .@class);
+	if (.@i < 0)
+		return -1;
+	return roclass(.@to[.@i]);
+}
+
+// F_FourthJobLevel: the job level the attached character's class needs for it, its highest.
+function	script	F_FourthJobLevel	{
+	return eaclass() == EAJ_SUMMONER ? 60 : 70;
+}
+
 // callfunc("F_ResetTraining", <1 stats, 2 skills, 3 both>): resets the attached character's stats, skills or both for
 // the Job Master's price (.ResetCost zeny per base level for each), so the points can be spent again, and returns the
 // zeny taken, or -1 if the character can't pay. The Job Master and the portal (F_WebReset) both use it.
@@ -61,15 +96,31 @@ function	script	F_WebReset	{
 	return .@what$[.@pick] + " reset for " + callfunc("F_InsertComma", .@paid) + " zeny.";
 }
 
-// F_WebStatUp "<0 STR to 5 LUK>,<points>": raises the stat as the status window's button does, as far as the
-// character's status points and the stat's cap allow.
+// F_WebStatUp "<0 STR to 5 LUK, 6 POW to 11 CRT>,<points>": raises the stat or trait as the status window's button
+// does, as far as the character's points and the cap allow.
 function	script	F_WebStatUp	{
 	explode .@arg$, getarg(0), ",";
 	.@stat = atoi(.@arg$[0]);
 	.@amount = atoi(.@arg$[1]);
-	if (.@stat < 0 || .@stat > 5 || .@amount < 1 || .@amount > 99)
+	if (.@stat < 0 || .@stat > 11 || .@amount < 1 || .@amount > 99)
 		return "The game doesn't know that stat.";
-	setarray .@names$, "STR", "AGI", "VIT", "INT", "DEX", "LUK";
+	setarray .@names$, "STR", "AGI", "VIT", "INT", "DEX", "LUK", "POW", "STA", "WIS", "SPL", "CON", "CRT";
+	if (.@stat > 5) {
+		if (!callfunc("F_FourthClass", eaclass()))
+			return "Only a fourth class has traits.";
+		.@trait = bPow + .@stat - 6;
+		for (.@raised = 0; .@raised < .@amount; .@raised++) {
+			.@points = TraitPoint;
+			traitstatusup .@trait;
+			if (TraitPoint == .@points)
+				break;
+		}
+		if (!.@raised)
+			return TraitPoint ? .@names$[.@stat] + " is already as high as it goes." : "No trait points left.";
+		@web_ok = 1;
+		return .@names$[.@stat] + " raised by " + .@raised + " to " + readparam(.@trait)
+			+ (.@raised < .@amount ? ", as far as it could go." : ".");
+	}
 	for (.@raised = 0; .@raised < .@amount; .@raised++) {
 		.@points = StatusPoint;
 		statusup bStr + .@stat;
@@ -166,23 +217,6 @@ function Is_Baby	{
 	return ((getarg(0, eaclass())&EAJL_BABY)>0);
 }
 
-// Checks if the player can change to fourth class.
-// Note: This does not include the level checks.
-function	Can_Change_Fourth	{
-	// To change to fourth class you need to be:
-	// * Transcendent Third Class
-	// * On an account that has finished Reforged (#Reforged)
-	if( !.FourthClass || !#Reforged )
-		return false; // Fourth job change disabled
-	if( (eaclass()&(EAJL_THIRD|EAJL_UPPER)) != (EAJL_THIRD|EAJL_UPPER) )
-		return false; // Not Transcendent Third Class
-	if( eaclass()&EAJL_FOURTH )
-		return false; // Already Fourth Class
-	if( roclass((eaclass()&(~EAJL_UPPER))|EAJL_FOURTH) < 0 )
-		return false; // Job has no Fourth Class
-	return true;
-}
-
 // Checks if the player can change to third class.
 // Note: This does not include the level checks.
 function	Can_Change_Third	{
@@ -275,8 +309,7 @@ function	Job_Options	{
 
 	// initialisation
 	.@eac = eaclass();
-	.@fourth_possible = Can_Change_Fourth();
-	.@fourth_expanded = .FourthExpanded && #Reforged;	// The account has finished Reforged (Can_Change_Fourth)
+	.@fourth = callfunc("F_FourthJob");
 	.@third_possible = Can_Change_Third();
 	.@rebirth_possible = Can_Rebirth();
 	.@first_eac = .@eac&EAJ_BASEMASK;
@@ -300,11 +333,16 @@ function	Job_Options	{
 		Require_Level(.Req_Third[0], .Req_Third[1]);
 		Job_Options(.@job_opt, roclass(.@eac|EAJL_THIRD));
 	}
-	if( .@fourth_possible ) {
-		// Fourth Job change (displayed below rebirth)
-		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
-		// A fourth class's constant leaves out the transcendent bit its third class has.
-		Job_Options(.@job_opt, roclass((.@eac&(~EAJL_UPPER))|EAJL_FOURTH));
+	if (.@fourth > 0) {
+		if (!#Reforged) {
+			mes "There's one more change ahead of you, to a fourth class, but it isn't mine to give. It happens in " +
+				"the west chamber of the Forge's Heart, far below the Einherjar Forge, at ^0000FFbase level " +
+				$@FourthLevel + " and job level " + callfunc("F_FourthJobLevel") + "^000000. Finish Nobody's Hammer, " +
+				"and then ask whoever has the hammer there.";
+			close;
+		}
+		Require_Level($@FourthLevel, callfunc("F_FourthJobLevel"));
+		Job_Options(.@job_opt, .@fourth);
 	}
 	 
 	if (.SecondExpanded && 
@@ -316,32 +354,6 @@ function	Job_Options	{
 			Require_Level(.Req_Exp_SNOVI[0], .Req_Exp_SNOVI[1]);
 			Job_Options(.@job_opt,roclass(.@eac|EAJL_THIRD)); // Expanded SN is "third" cls
 		}
-	}
-
-	// babies don't get to become 4th jobs
-	if (.@fourth_expanded && .@eac == EAJ_REBELLION) {
-		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
-		Job_Options(.@job_opt, roclass(EAJ_NIGHT_WATCH));
-	}
-
-	if (.@fourth_expanded && .@eac == EAJ_KAGEROUOBORO) {
-		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
-		Job_Options(.@job_opt, roclass(EAJ_SHINKIROSHIRANUI));
-	}
-
-	if (.@fourth_expanded && .@eac == EAJ_SUPER_NOVICE_E) {
-		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
-		Job_Options(.@job_opt, roclass(EAJ_HYPER_NOVICE));
-	}
-
-	if (.@fourth_expanded && (.@eac == EAJ_STAR_EMPEROR || .@eac == EAJ_SOUL_REAPER)) {
-		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
-		Job_Options(.@job_opt, roclass(.@eac|EAJL_FOURTH));
-	}
-	
-	if (.@fourth_expanded && .@eac == EAJ_SUMMONER) {
-		Require_Level(.Req_SHandler[0], .Req_SHandler[1]);
-		Job_Options(.@job_opt, roclass(EAJ_SPIRIT_HANDLER));
 	}
 
 	if (.SecondExpanded && 
@@ -424,13 +436,6 @@ function	Job_Options	{
 	
 	// Displaying the Job Menu defined by .@job_opt.
 	// .@job_opt should not be changed below this line.
-	if (!#Reforged && !getarraysize(.@job_opt) && !(.@eac & EAJL_FOURTH) && ((.@eac & (EAJL_THIRD | EAJL_UPPER))
-		== (EAJL_THIRD | EAJL_UPPER) || .@eac == EAJ_REBELLION || .@eac == EAJ_KAGEROUOBORO
-		|| .@eac == EAJ_SUPER_NOVICE_E || .@eac == EAJ_STAR_EMPEROR || .@eac == EAJ_SOUL_REAPER || .@eac == EAJ_SUMMONER)) {
-		mes "There's one more change ahead of you, to a fourth class, but it isn't mine to give. It happens at level " +
-			.Req_Fourth[0] + " in the Forge's Heart, far below the Einherjar Forge. That part of it isn't open yet.";
-		close;
-	}
 	function Job_Menu;
 	Job_Menu(.@job_opt);
 	close;
@@ -498,6 +503,12 @@ function	Job_Change	{
 	if (.@to_cls == Job_Novice_High && .LastJob)
 		lastJob = Class; // Saves the lastJob for rebirth
 	jobchange .@to_cls;
+	// Svava has nothing left to do for them, whether they had started Reforged (forges_heart.txt) or not.
+	if (callfunc("F_FourthClass", eaclass())) {
+		if (checkquest(95030) == -1)
+			setquest 95030;
+		completequest 95030;
+	}
 	// Rebirth and the Baby change reset stat points, so F_QuestRebirth (boons.txt) gives back the ones quests gave.
 	if (.@to_cls == Job_Novice_High) {
 		resetlvl(1);
@@ -535,7 +546,7 @@ function	Confirm_Change	{
 	callfunc "F_TrainingWarn", .@class;
 	if (eaclass(.@class) & EAJL_THIRD && Can_Rebirth()) {
 		mes "^FF0000You haven't been reborn yet, and you can't be once you're a third class. Only a reborn character " +
-			"can take a fourth class at level " + .Req_Fourth[0] + ".^000000";
+			"can take a fourth class at level " + $@FourthLevel + ".^000000";
 		next;
 		mes .NPCName$;
 	}
@@ -559,10 +570,9 @@ function	Get_Job_Equip	{
 	// Note: The item is dropping, when the player can't hold it.
 	// But that's better than not giving the item at all.
 	.@eac = eaclass();
-	if( .@eac&EAJL_FOURTH ) {
-		// Fourth Class Items
-		getitem 490087,1; // Hourglass Necklace
-	} else if( .@eac&EAJL_THIRD ) {
+	if (callfunc("F_FourthClass", .@eac))
+		return;	// a fourth class gets none
+	if( .@eac&EAJL_THIRD ) {
 		// Third Class Items
 		getitem 2795,1;	//	Green Apple Ring for every 3rd Class
 		switch(BaseJob) {
@@ -668,6 +678,8 @@ function	Reset_Menu	{
 	.@cost = .ResetCost * BaseLevel;
 	mes "I can make you forget your training, so you can spend the points again. Points you earned from quests come "
 		+ "back too, and your quest skills and bonuses stay.";
+	if (callfunc("F_FourthClass", eaclass()))
+		mes "A stat reset gives back your trait points too.";
 	mes "At your level, a stat or skill reset costs ^0055FF" + callfunc("F_InsertComma", .@cost) + "^000000 zeny, "
 		+ "and resetting both costs ^0055FF" + callfunc("F_InsertComma", 2 * .@cost) + "^000000.";
 	next;
@@ -691,8 +703,6 @@ OnInit:
 	.NPCName$ = "[Job Master]";
 	
 	// Settings
-	.FourthClass = true;				// Enable fourth classes?
-	.FourthExpanded = true;				// Enable new expanded fourth classes: Ex. Hyper Novice, Rebellion, Shinkiro/Shiranui?
 	.ThirdClass = true;					// Enable third classes?
 	.RebirthClass = true;				// Enable rebirth classes?
 	.SecondExpanded = true;				// Enable new expanded second classes: Ex. Super Novice, Kagerou/Oboro, Rebellion?
@@ -712,10 +722,9 @@ OnInit:
 	setarray .Req_Second[0],1,40; 		// Minimum base level, job level to turn into 2nd class
 	setarray .Req_Rebirth[0],99,50;		// Minimum base level, job level to rebirth
 	setarray .Req_Third[0],99,50;		// Minimum base level, job level to change to third class
-	setarray .Req_Fourth[0],200,70;		// Minimum base level, job level to change to fourth class
+	$@FourthLevel = 200;					// Minimum base level to change to fourth class (F_FourthJobLevel)
 	setarray .Req_Exp_NJ_GS[0],99,70; 	// Minimum base level, job level to turn into Expanded Ninja and Gunslinger
 	setarray .Req_Exp_SNOVI[0],99,99; 	// Minimum base level, job level to turn into Expanded Super Novice
-	setarray .Req_SHandler[0],200,60;	// Minimum base level, job level to turn into Spirit Handler
 	.SNovice = 45;						// Minimum base level to turn into Super Novice
 	
 	// Setting adjustments by PACKETVER

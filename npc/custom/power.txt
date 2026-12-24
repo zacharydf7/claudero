@@ -19166,7 +19166,7 @@ OnInit:
 
 OnPower:
 	.@total = callfunc("F_Power", 1);
-	.@lv = min(BaseLevel, 150);
+	.@lv = min(BaseLevel, 250);
 	dispbottom "Power: " + .@total + ", a match for areas of about that power. It's the average of your attack ("
 		+ @power_attack + ") and defense (" + @power_defense + ").";
 	dispbottom "Against a typical level " + .@lv + " monster you deal about " + @power_dps + " damage a second and can "
@@ -19209,7 +19209,7 @@ S_Skill:
 // gear score.
 function	script	F_Power	{
 	getpermanentstats;
-	.@lv = min(BaseLevel, 150);
+	.@lv = min(BaseLevel, 250);
 	// Physical: a swing's ATK, cut by the monster's DEF, when it lands, or 1.4 times as much on a critical, which
 	// always lands, times attacks a second. Crit and perfect dodge are in tenths.
 	.@crit = min(@perm_cri / 10, 100);
@@ -19260,7 +19260,7 @@ function	script	F_Power	{
 // PowerNextDef, with the skill attack came from (empty for plain swings) in PowerNextSkill$, until it's checked
 // against players' characters.
 function	script	F_PowerNext	{
-	.@lv = min(BaseLevel, 150);
+	.@lv = min(BaseLevel, 250);
 	.@best = getarg(0);
 	.@land = cap_value(@perm_hit - $@RefFlee[.@lv], 5, 100) * callfunc("F_DefLeft", $@RefDef[.@lv]);
 	.@mdef = (1000 + $@RefMdef[.@lv]) * 100 / (1000 + 10 * $@RefMdef[.@lv]);

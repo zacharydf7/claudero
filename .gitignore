@@ -85,6 +85,7 @@ Thumbs.db
 !/db/import/mercenary_db.yml
 !/db/import/achievement_db.yml
 !/db/import/level_penalty.yml
+!/db/import/job_stats.yml
 
 # /conf/
 /conf/import/*

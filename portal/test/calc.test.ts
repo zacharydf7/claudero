@@ -5,7 +5,7 @@ import { critChance, expectedDamage, magicDamage, type SkillModel, targetOf, wea
 import {
   affixCandidates, ASSUMPTIONS, ATTACKS, attackSkills, bandCaps, BANDS, bandRefine, bandStep, type Benchmark, canWear,
   capBuild, capFor, capsFor, castCycle, fieldMix, MAX_TOGETHER, median, middleSeconds, type Mix, monsterHit, power,
-  type Power, RARE_DELAY_MS, readJson, secondsToDie, UNCAPPED, usableSkills, WINDOW, windowMisses,
+  type Power, RARE_DELAY_MS, readJson, secondsToDie, usableSkills, WINDOW, windowMisses,
 } from "../src/calc/benchmark.ts";
 import { type mythicPowers, MYTHICS } from "../src/calc/mythics.ts";
 import { selfBuffs, withSelfBuffs } from "../src/calc/buffs.ts";
@@ -40,6 +40,8 @@ function novice(extra: BonusCall[] = [], knife = false): Build {
     equipment: knife ? [{ slot: "EQI_HAND_R", item: 1201 }] : [],
   };
 }
+
+const NO_TRAITS = [0, 0, 0, 0, 0, 0];
 
 const bonus = (name: string, ...args: Array<string | number>): BonusCall => ({ command: args.length, name, args });
 
@@ -106,8 +108,29 @@ test("weaponDamage_ShouldMultiplyCardLayersInOrder_WhenGivenRaceAndClassBonuses"
   assert.equal(damage, Math.trunc((148 + 148 + 150) / 3));
 });
 
+test("computeStatus_ShouldCountTraitBonuses_WhenTheClassHasTraits", () => {
+  // Dragon Knight, Night Watch and Spirit Handler have traits; Novice, Rune Knight, Rebellion and Summoner don't.
+  const status = (job: number) => computeStatus(game, { ...novice([bonus("bPAtk", 10), bonus("bPow", 9)]), job });
+  for (const job of [4252, 4306, 4308]) assert.equal(status(job).patk, 13, String(job));
+  for (const job of [0, 4054, 4215, 4218]) assert.equal(status(job).patk, 0, String(job));
+});
+
+test("computeStatus_ShouldCapGearsPAtk_WhenGivenMoreThanTheCap", () => {
+  const build = { ...novice([bonus("bPAtk", 50)]), job: 4252, caps: { patk: 40 } };
+  const status = computeStatus(game, { ...build, stats: { ...build.stats, pow: 30 } });
+  assert.equal(status.patk, 50);  // 40 from gear and 10 from POW
+});
+
+test("characterBuild_ShouldTakeTheTraits_WhenGivenAFourthClass", () => {
+  const build = characterBuild(game, { classId: 4252, baseLevel: 201, jobLevel: 5, stats: [1, 2, 3, 4, 5, 6],
+    traits: [7, 8, 9, 10, 11, 12], items: [], skills: new Map(), jobTrained: 0, mastery: [], uniqueRanks: [] });
+  assert.deepEqual(build.stats, { str: 1, agi: 2, vit: 3, int: 4, dex: 5, luk: 6, pow: 7, sta: 8, wis: 9, spl: 10,
+    con: 11, crt: 12 });
+});
+
 test("weaponDamage_ShouldRaiseDamageByPAtk_WhenGivenPAtk", () => {
-  assert.equal(weaponDamage(game, computeStatus(game, novice([bonus("bPAtk", 10)])), DUMMY_10).damage, 142);
+  const status = computeStatus(game, novice());
+  assert.equal(weaponDamage(game, { ...status, patk: 10 }, DUMMY_10).damage, 142);
 });
 
 test("weaponDamage_ShouldMultiplyBy1Point4_WhenTheHitIsCritical", () => {
@@ -221,7 +244,7 @@ test("bandCaps_ShouldKeepTheFloorsAndFixedCaps_WhenNoInvestedBuildNeedsMore", ()
   const invested = { kind: "invested", power: { layers: { race: 50, size: 10, melee: 60 } } } as unknown as Benchmark;
   const caps = bandCaps([invested]);
   assert.deepEqual([caps.race, caps.size, caps.boss, caps.skill, caps.melee], [75, 40, 30, 100, 40]);
-  assert.equal(caps.patk, undefined);
+  assert.deepEqual([caps.patk, caps.smatk], [40, 40]);
 });
 
 test("bandCaps_ShouldNeverFall_WhenThePreviousBandsCapIsHigher", () => {
@@ -705,7 +728,7 @@ test("fieldMix_ShouldThrow_WhenGivenAMonsterNoMapSpawns", () => {
 test("capBuild_ShouldReachEachCapAgainstEveryTarget_WhenTheBuildHasBonusesAgainstOne", () => {
   const build = novice([bonus("bAddEle", "Ele_Fire", 30), bonus("bMagicAddRace", "RC_Angel", 20),
     bonus("bMagicAtkEle", "Ele_Fire", 10), bonus("bSkillAtk", "AC_DOUBLE", 25)]);
-  const caps = Object.fromEntries(LAYERS.filter(({ key }) => !UNCAPPED.has(key)).map(({ key }) => [key, 40]));
+  const caps = Object.fromEntries(LAYERS.map(({ key }) => [key, 40]));
   const status = computeStatus(game, capBuild(game, build, "NV_BASIC", caps));
   for (const target of [{ race: "Angel", size: "Small", element: "Fire" },
     { race: "Demon", size: "Large", element: "Earth" }]) {
@@ -1099,6 +1122,7 @@ test("characterBuild_ShouldRaiseAUniquesOwnBonuses_WhenTheAccountHasRankedItUp",
   // The Toadskin Sandals give Max HP +200.
   const maxHp = (uniqueRanks: number[], itemId = 61288, refine = 0) => {
     const build = characterBuild(game, { classId: 7, baseLevel: 60, jobLevel: 50, stats: [30, 30, 30, 30, 30, 30],
+      traits: NO_TRAITS,
       items: [{ itemId, equip: 0x40, refine, step: 0, broken: false, cards: [0, 0, 0, 0], options: [] }],
       skills: new Map(), jobTrained: 1, mastery: [], uniqueRanks });
     return collectBonuses(game, build, {}).sums.get("bMaxHP");
@@ -1116,7 +1140,7 @@ test("characterBuild_ShouldRaiseAUniquesOwnBonuses_WhenTheAccountHasRankedItUp",
 test("collectBonuses_ShouldCompleteASet_WhenAPieceIsASocketedCopy", () => {
   const critical = (dagger: number) => {
     const build = characterBuild(game, { classId: 12, baseLevel: 60, jobLevel: 50, stats: [30, 30, 30, 30, 30, 30],
-      items: [[dagger, 2], [62005, 32]].map(([itemId, equip]) =>
+      traits: NO_TRAITS, items: [[dagger, 2], [62005, 32]].map(([itemId, equip]) =>
         ({ itemId, equip, refine: 0, step: 0, broken: false, cards: [0, 0, 0, 0], options: [] })),
       skills: new Map(), jobTrained: 1, mastery: [], uniqueRanks: [] });
     return collectBonuses(game, build, {}).sums.get("bCritical");
@@ -1135,7 +1159,7 @@ test("collectBonuses_ShouldCompleteACardSet_WhenAFoilStandsInForACard", () => {
   const foil = foilOf(set.items[0])!;
   const total = (...worn: number[]) => {
     const build = characterBuild(game, { classId: 7, baseLevel: 60, jobLevel: 50, stats: [30, 30, 30, 30, 30, 30],
-      items: [{ itemId: 1108, equip: 2, refine: 0, step: 0, broken: false, options: [],
+      traits: NO_TRAITS, items: [{ itemId: 1108, equip: 2, refine: 0, step: 0, broken: false, options: [],
         cards: [0, 1, 2, 3].map((slot) => worn[slot] ?? 0) }],
       skills: new Map(), jobTrained: 1, mastery: [], uniqueRanks: [] });
     return [...collectBonuses(game, build, {}).sums.values()].reduce((sum, value) => sum + value, 0);
@@ -1147,12 +1171,20 @@ test("collectBonuses_ShouldCompleteACardSet_WhenAFoilStandsInForACard", () => {
   assert.equal(together(foil), together(cards[0]));
 });
 
+test("buildCheck_ShouldListThePAtkAndSMatkCaps_WhenTheClassHasTraits", () => {
+  const trait = (classId: number) => buildCheck(game, { classId, baseLevel: 200, jobLevel: 1,
+    stats: [30, 30, 30, 30, 30, 30], traits: NO_TRAITS, items: [], skills: new Map(), jobTrained: 1,
+    mastery: [], uniqueRanks: [] }).layers.map((l) => l.layer.key).filter((key) => key === "patk" || key === "smatk");
+  assert.deepEqual(trait(4252), ["patk", "smatk"]);
+  assert.deepEqual(trait(4054), []);
+});
+
 test("buildCheck_ShouldMeasureTheCharacterAndItsBenchmarks_WhenGivenEveryPlayableClass", () => {
   for (const job of game.jobs.values()) {
     const band = characterBand(game, job.id, 60);
     const check = buildCheck(game, { classId: job.id, baseLevel: band.maxLevel, jobLevel: 50,
-      stats: [30, 30, 30, 30, 30, 30], items: [], skills: new Map(), jobTrained: 1, mastery: [],
-      uniqueRanks: [] });
+      stats: [30, 30, 30, 30, 30, 30], traits: NO_TRAITS, items: [], skills: new Map(), jobTrained: 1,
+      mastery: [], uniqueRanks: [] });
     for (const row of [...check.entry, ...check.reference]) {
       assert.ok(row.power.dps > 0 && row.power.ehp > 0 && Number.isFinite(row.power.ehp), `${job.name} ${row.label}`);
     }

@@ -1780,4 +1780,5 @@ a5_heart.rsw#The Forge's Heart#
 a2_fild06.rsw#Whistling Spires#
 a2_fild07.rsw#The Bitter Wells#
 a2_fild08.rsw#The Kings' Road#
+a5_cast.rsw#The West Chamber#
 // --- End of custom maps ---

@@ -9,7 +9,7 @@ import { buildFromRows, type InventoryRow } from "./character.ts";
 import type { Game } from "./game.ts";
 import { LAYERS, type Layer, layerValues } from "./layers.ts";
 import { withSelfBuffs } from "./buffs.ts";
-import { type AccountLayer, type Build, computeStatus } from "./status.ts";
+import { type AccountLayer, type Build, computeStatus, hasTraits } from "./status.ts";
 
 /** A character as the portal's store reads it: the char row's numbers, its bag and its learned skills. */
 export type SavedCharacter = {
@@ -18,6 +18,8 @@ export type SavedCharacter = {
   jobLevel: number;
   /** STR, AGI, VIT, INT, DEX and LUK, without gear. */
   stats: number[];
+  /** POW, STA, WIS, SPL, CON and CRT, without gear. */
+  traits: number[];
   /** Its inventory, with what it wears marked by `equip`. */
   items: Array<{ itemId: number; equip: number; refine: number; step: number; broken: boolean;
     cards: number[]; options: [number, number][] }>;
@@ -60,8 +62,9 @@ let benchmarks: Benchmark[] | undefined;
 /** The saved character as a calculator build. Broken gear gives nothing, so it's left out. */
 export function characterBuild(game: Game, character: SavedCharacter): Build {
   const [str, agi, vit, int, dex, luk] = character.stats;
+  const [pow, sta, wis, spl, con, crt] = character.traits;
   const row = { class: character.classId, base_level: character.baseLevel, job_level: character.jobLevel, str, agi,
-    vit, int, dex, luk, pow: 0, sta: 0, wis: 0, spl: 0, con: 0, crt: 0 };
+    vit, int, dex, luk, pow, sta, wis, spl, con, crt };
   const inventory: InventoryRow[] = character.items.filter((item) => item.equip && !item.broken).map((item) => {
     const row: InventoryRow = { nameid: item.itemId, equip: item.equip, refine: item.refine,
       enchantgrade: item.step, card0: item.cards[0] ?? 0, card1: item.cards[1] ?? 0, card2: item.cards[2] ?? 0,
@@ -121,7 +124,9 @@ export function buildCheck(game: Game, character: SavedCharacter): BuildCheck {
     referenceMaps: spawnMaps(game, reference),
     layers: LAYERS.map((layer) => ({ layer, you: uncapped[layer.key] ?? 0,
       invested: ending[1]?.power.layers[layer.key], cap: build.caps?.[layer.key] }))
-      .filter((l) => l.you || l.invested || l.cap),
+      // A class without traits hardly gets P.ATK or S.MATK, so their caps are left out until its gear has some.
+      .filter((l) => l.you || l.invested
+        || (l.cap && (hasTraits(game, game.job(character.classId).eaclass) || !["patk", "smatk"].includes(l.layer.key)))),
     account: character.account,
   };
 }

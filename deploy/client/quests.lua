@@ -1899,6 +1899,13 @@ QuestInfoList[95029] = {
 	},
 	Summary = "The Forge's Heart"
 }
+QuestInfoList[95030] = {
+	Title = "Reforged",
+	Description = {
+		"Svava can make you over as a fourth class. The forge had already started on a casting of you, and that has to go first. Talk to her in the west chamber of the Forge's Heart, then fight the casting alone. Losing costs nothing. Then spend all your skill points, put away your mount, falcon and cart, and lie down on the anvil."
+	},
+	Summary = "The Forge's Heart"
+}
 
 -- Act 2 (npc/custom/act2_quests.txt)
 QuestInfoList[90101] = {

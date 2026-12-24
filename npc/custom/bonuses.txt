@@ -562,7 +562,7 @@ function	script	F_SkillFits	{
 	if (.@class < 0)
 		return 0;
 	if (.@want[0] == -2)
-		return (.@class & EAJL_FOURTH) != 0;
+		return callfunc("F_FourthClass", .@class);
 	for (.@w = 0; .@w < 2; .@w++)
 		if ((.@class & EAJ_BASEMASK) == .@want[.@w] || (.@class & EAJ_UPPERMASK) == .@want[.@w]
 			|| (.@class & EAJ_THIRDMASK) == .@want[.@w] || (.@class & EAJ_FOURTHMASK) == .@want[.@w])

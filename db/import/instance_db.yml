@@ -269,3 +269,11 @@ Body:
       Map: garden
       X: 45
       Y: 49
+  - Id: 140
+    Name: Reforged
+    TimeLimit: 0
+    IdleTimeOut: 60
+    Enter:
+      Map: a5_cast
+      X: 128
+      Y: 155

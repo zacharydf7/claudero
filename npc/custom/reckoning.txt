@@ -72,9 +72,10 @@ function	script	F_ReckonBreak	{
 // The Reckoner in Lanternhold, near the Turnkey.
 a4_camp,212,196,4	script	Reckoner	4_F_VALKYRIE,{
 	mes "[Reckoner]";
-	if (checkquest(90404) != 2 || !(eaclass() & EAJL_THIRD)) {
+	if (checkquest(90404) != 2 || !callfunc("F_ParagonReady")) {
 		mes "I used to choose the dead. Now I only settle their accounts.";
-		mes "Come back as a third class who has beaten the Valkyrie Queen, and I'll have one for you.";
+		mes "Come back when you've beaten the Valkyrie Queen and you're a third class, or another class that levels " +
+			"past 99, and I'll have one for you.";
 		close;
 	}
 	mes "I used to choose the dead. Now I only settle their accounts.";

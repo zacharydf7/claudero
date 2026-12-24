@@ -594,7 +594,7 @@ const std::string LayerCapDatabase::getDefaultLocation() {
  */
 uint64 LayerCapDatabase::parseBodyNode(const ryml::NodeRef& node) {
 	static const std::array<const char*, LAYER_MAX> names = { "Race", "Size", "Element", "Class", "Skill", "AtkRate",
-		"Range", "CritDamage", "MagicRace", "MagicSize", "MagicElement", "MagicClass", "MagicSkillElement", "MatkRate",
+		"Range", "CritDamage", "Patk", "MagicRace", "MagicSize", "MagicElement", "MagicClass", "MagicSkillElement", "MatkRate", "Smatk",
 		"SubRace", "SubElement", "SubSize", "SubClass", "Melee", "Ranged", "MagicReduction",
 		"AccountDamage", "AccountToughness" };
 	uint16 level;
@@ -1915,6 +1915,7 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
  * @param hap: How much AP to heal
  * @param flag:	Whether it's Forced(&1), gives HP/SP/AP(&2) heal effect,
  *      or gives HP(&4) heal effect with 0 heal
+ *		Custom: &8 is setunitdata setting a monster's HP, the only thing that raises a player's clone's
  *		Forced healing overrides heal impedement statuses (Berserk)
  * @return hp+sp+ap
  */
@@ -1948,6 +1949,10 @@ int32 status_heal(block_list *bl,int64 hhp,int64 hsp, int64 hap, int32 flag)
 			else
 				hp = 0;
 		}
+
+		// Custom: only setunitdata raises a clone's HP, or a healer's clone would never fall (#237).
+		if (!(flag&8) && bl->type == BL_MOB && reinterpret_cast<mob_data*>(bl)->special_state.clone)
+			hp = 0;
 
 		if((uint32)hp > status->max_hp - status->hp)
 			hp = status->max_hp - status->hp;
@@ -2939,7 +2944,8 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 		flag |= 64;
 
 	if (!flag) { // No special status required.
-		if (md->base_status) {
+		// Custom: a player's clone keeps what setunitdata gave it when it buffs itself (#237).
+		if (md->base_status && !md->special_state.clone) {
 			aFree(md->base_status);
 			md->base_status = nullptr;
 		}
@@ -4053,6 +4059,10 @@ static void status_cap_layers(map_session_data& sd) {
 
 	capRate(LAYER_MATK_RATE, matk);
 	sd.matk_rate = 100 + matk;
+
+	// What stats give isn't in yet, so this is gear's P.ATK and S.MATK, a level 5 weapon's refine included.
+	sd.base_status.patk = std::min<int32>(sd.base_status.patk, row->caps[LAYER_PATK]);
+	sd.base_status.smatk = std::min<int32>(sd.base_status.smatk, row->caps[LAYER_SMATK]);
 }
 
 /**

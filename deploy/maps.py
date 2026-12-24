@@ -366,6 +366,12 @@ CLONES += [
     ("a2_fild08", "moc_fild16", "The Kings' Road", None),
 ]
 
+# Reforged (npc/custom/forges_heart.txt, #237): a copy of the Forge's Heart, whose west chamber each player gets to
+# themselves for the change to a fourth class. Last for the same reason.
+CLONES += [
+    ("a5_cast", "bl_lava", "The West Chamber", 106),
+]
+
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
 MINIMAP = "유저인터페이스\\map\\{}.bmp"

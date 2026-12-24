@@ -82,9 +82,10 @@ const JOURNAL: JournalData = { bestiary: { ...GAME.bestiary, monsters: [] },
     monsters: [], bosses: [] }] } };
 const NOW = Date.UTC(2026, 11, 15, 12) / 1000;
 const SUYIN: AccountCharacter = { charId: 150000, name: "Suyin", classId: 4010, baseLevel: 99, jobLevel: 70, zeny: 0,
-  map: "a1_rift3", online: true, power: 2450, stats: [1, 1, 1, 1, 1, 1], maxHp: 1, maxSp: 1, statusPoints: 0,
-  skillPoints: 0, changeLevel: 0, playMinutes: 0, baseExp: 0, jobExp: 0, look: { sex: "F", hair: 1, hairColor: 0, clothesColor: 0,
-  riding: false, top: 0, middle: 0, bottom: 0 } };
+  map: "a1_rift3", online: true, power: 2450, stats: [1, 1, 1, 1, 1, 1],
+  traits: [0, 0, 0, 0, 0, 0], maxHp: 1, maxSp: 1, statusPoints: 0, traitPoints: 0, skillPoints: 0, changeLevel: 0,
+  strokes: 0, playMinutes: 0, baseExp: 0, jobExp: 0, look: { sex: "F", hair: 1, hairColor: 0, clothesColor: 0,
+    riding: false, top: 0, middle: 0, bottom: 0 } };
 const STREAK: Streak = { name: "Suyin", map: "a1_rift3", kills: 100, last: new Date((NOW - 600) * 1000),
   loggedOut: null, online: true };
 

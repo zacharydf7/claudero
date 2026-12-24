@@ -9,9 +9,8 @@ It reads:
   points leave out (quest skills, and wedding skills other than the Soul Linker's spirits, as pc.cpp's
   pc_calc_skillpoint counts), and which no skill point can teach from level 0 (quest skills, which come with the
   class, and wedding and spirit skills, as pc_calc_skilltree has it);
-- db/re/job_exp.yml and db/import/job_exp.yml: each job's max job level, and the EXP each base and job level
-  takes to the next (each distinct table once, in expTables). An entry's EXP list is taken whole, so an import entry
-  replaces a job's table rather than changing single levels as pc.cpp's loader does;
+- db/re/job_exp.yml and db/import/job_stats.yml: each job's max job level, and the EXP each base and job level takes to
+  the next (each distinct table once, in expTables);
 - db/re/job_stats.yml and db/import/job_stats.yml: the stats each job level adds (the job bonus);
 - conf/battle/player.conf and conf/import/battle_conf.txt: the highest a stat can be raised to, for baby,
   transcendent and other classes (as pc.cpp's job database load sets it; no job in job_stats.yml sets its own
@@ -106,22 +105,24 @@ def render():
                              'maxJobLevel': 0}
     tables = []
 
-    def table(steps):
-        """The index in tables of the EXP each level takes to the next, from level 1, adding it if it's new."""
-        exp = [step['Exp'] for step in sorted(steps, key=lambda step: step['Level'])]
+    def table(steps, old):
+        """The index in tables of the EXP each level takes to the next, from level 1, adding it if it's new. The steps
+        change single levels of the job's old table, if it has one."""
+        levels = dict(enumerate(tables[old], 1)) if old is not None else {}
+        levels |= {step['Level']: step['Exp'] for step in steps}
+        exp = [levels[level] for level in sorted(levels)]
         if exp not in tables:
             tables.append(exp)
         return tables.index(exp)
-    for entry in body(ROOT / 'db/re/job_exp.yml', ROOT / 'db/import/job_exp.yml'):
+    for entry in body(ROOT / 'db/re/job_exp.yml', ROOT / 'db/import/job_stats.yml'):
         for job, on in entry['Jobs'].items():
             if not on or job_id(job) not in jobs:
                 continue
             if 'MaxJobLevel' in entry:
                 jobs[job_id(job)]['maxJobLevel'] = entry['MaxJobLevel']
-            if 'BaseExp' in entry:
-                jobs[job_id(job)]['baseExp'] = table(entry['BaseExp'])
-            if 'JobExp' in entry:
-                jobs[job_id(job)]['jobExp'] = table(entry['JobExp'])
+            for field, key in (('BaseExp', 'baseExp'), ('JobExp', 'jobExp')):
+                if field in entry:
+                    jobs[job_id(job)][key] = table(entry[field], jobs[job_id(job)].get(key))
     for entry in body(ROOT / 'db/re/job_stats.yml', ROOT / 'db/import/job_stats.yml'):
         if 'BonusStats' not in entry:
             continue
@@ -130,14 +131,19 @@ def render():
         for job, on in entry['Jobs'].items():
             if on:
                 jobs[job_id(job)]['bonus'] = bonus
+    # An import entry leaves behind the tables it changed.
+    used = sorted({job[key] for job in jobs.values() for key in ('baseExp', 'jobExp') if key in job})
+    for job in jobs.values():
+        job.update({key: used.index(job[key]) for key in ('baseExp', 'jobExp') if key in job})
     data = {
         'skills': dict(sorted(names.values())),
         'unspent': unspent,
         'unlearnable': unlearnable,
         'resetCost': int(re.search(r'^\s*\.ResetCost = (\d+);', (ROOT / 'npc/custom/jobmaster.txt')
                                    .read_text(encoding='utf-8'), re.M)[1]),
+        'traitCap': cap('max_trait_parameter'),
         'jobs': jobs,
-        'expTables': tables,
+        'expTables': [tables[i] for i in used],
     }
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n'
 

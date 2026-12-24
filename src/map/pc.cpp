@@ -3755,6 +3755,10 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 
 	status = &sd->base_status;
 
+	// Custom: trait bonuses work only for the classes that have traits (#237).
+	if( ( ( type >= SP_POW && type <= SP_CRATE ) || ( type >= SP_PATK_RATE && type <= SP_ALL_TRAIT_STATS ) ) && !pc_is_trait_job( sd->class_ ) )
+		return;
+
 	switch(type){
 		case SP_STR:
 		case SP_AGI:

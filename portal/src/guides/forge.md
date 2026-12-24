@@ -210,6 +210,12 @@ What your answer pays:
 
 Whichever it was, a crack between the West and the East chamber lets you through from then on.
 
+**Reforged** is how a character takes its fourth class. Svava asks you at the anvil in the west chamber, once
+you've finished Nobody's Hammer and reached base level 200 and job level 70 (60 for a Summoner). Your character has to
+have been reborn, or be in a class that can't be. You fight one more thing the forge made, alone, and losing costs you
+nothing. Spend every skill point before you lie down on the anvil. It takes about ten minutes, and it can't be undone.
+After your account's first, the Job Master can change your other characters too.
+
 **Brokka's Hoist** is a side quest. Brokka needs a chain from any treasure chest in the works, a wheel from anything you
 finish at the crucible, and a hook from Piecework. When it's done, every character on your account can ride the hoist
 between the entrance and the far side.

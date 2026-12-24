@@ -4155,4 +4155,8 @@ a2_fild08.rsw#moc_fild16.rsw#
 a2_fild08.gat#moc_fild16.gat#
 a2_fild08.gnd#moc_fild16.gnd#
 유저인터페이스\map\a2_fild08.bmp#유저인터페이스\map\moc_fild16.bmp#
+a5_cast.rsw#bl_lava.rsw#
+a5_cast.gat#bl_lava.gat#
+a5_cast.gnd#bl_lava.gnd#
+유저인터페이스\map\a5_cast.bmp#유저인터페이스\map\bl_lava.bmp#
 // --- End of custom maps ---

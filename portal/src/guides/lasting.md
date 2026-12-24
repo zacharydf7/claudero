@@ -48,7 +48,7 @@ Oboros, Rebellions and baby classes.
 
 **Decide before you take your third class.** Once you're a third class you can't be reborn anymore, and only a reborn
 character can take a fourth class at level 200. The Job Master warns you before you choose. Classes that can't be
-reborn, except baby classes, have their own way to a fourth class.
+reborn, except baby classes, can take a fourth class without rebirth.
 
 A reborn character keeps these for good, including in its transcendent third class:
 

@@ -459,16 +459,20 @@ export class MariaDbStore implements Store {
 
   async accountCharacters(accountId: number): Promise<AccountCharacter[]> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
-      "SELECT c.*, r.value AS power, p.value AS play_minutes, j.value AS change_level FROM `char` c "
+      "SELECT c.*, r.value AS power, p.value AS play_minutes, j.value AS change_level, s.value AS strokes "
+      + "FROM `char` c "
       + "LEFT JOIN char_reg_num r ON r.char_id = c.char_id AND r.`key` = 'Power' AND r.`index` = 0 "
       + "LEFT JOIN char_reg_num p ON p.char_id = c.char_id AND p.`key` = 'PlayMinutes' AND p.`index` = 0 "
       + "LEFT JOIN char_reg_num j ON j.char_id = c.char_id AND j.`key` = 'jobchange_level' AND j.`index` = 0 "
+      + "LEFT JOIN char_reg_num s ON s.char_id = c.char_id AND s.`key` = 'A5Strokes' AND s.`index` = 0 "
       + "WHERE c.account_id = ? ORDER BY c.char_num", [accountId]);
     return rows.map((row) => ({
       charId: row.char_id, name: row.name, classId: row.class, baseLevel: row.base_level, jobLevel: row.job_level,
       zeny: row.zeny, map: row.last_map, online: row.online === 1, power: row.power === null ? null : Number(row.power),
-      stats: [row.str, row.agi, row.vit, row.int, row.dex, row.luk], maxHp: row.max_hp, maxSp: row.max_sp,
-      statusPoints: row.status_point, skillPoints: row.skill_point, changeLevel: Number(row.change_level ?? 0),
+      stats: [row.str, row.agi, row.vit, row.int, row.dex, row.luk],
+      traits: [row.pow, row.sta, row.wis, row.spl, row.con, row.crt], maxHp: row.max_hp, maxSp: row.max_sp,
+      statusPoints: row.status_point, traitPoints: row.trait_point, skillPoints: row.skill_point,
+      changeLevel: Number(row.change_level ?? 0), strokes: Number(row.strokes ?? 0),
       playMinutes: Number(row.play_minutes ?? 0), baseExp: Number(row.base_exp), jobExp: Number(row.job_exp),
       look: { sex: row.sex, hair: row.hair, hairColor: row.hair_color, clothesColor: row.clothes_color,
         riding: (row.option & MOUNTED_OPTIONS) !== 0, top: row.head_top, middle: row.head_mid, bottom: row.head_bottom },

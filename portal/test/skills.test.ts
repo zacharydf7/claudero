@@ -9,7 +9,7 @@ const DATA: SkillData = {
     142: "First Aid" },
   unspent: [142],
   unlearnable: [142],
-  resetCost: 500,
+  resetCost: 500, traitCap: 110,
   jobs: {
     0: { trees: [[0, [[1, 9, [], 0], [142, 1, [], 0]]]], bonus: [], statCap: 99, maxJobLevel: 10, baseExp: 0,
       jobExp: 1 },

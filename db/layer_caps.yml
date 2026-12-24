@@ -22,12 +22,14 @@ Body:
     AtkRate: 40
     Range: 95
     CritDamage: 60
+    Patk: 40
     MagicRace: 60
     MagicSize: 40
     MagicElement: 40
     MagicClass: 30
     MagicSkillElement: 115
     MatkRate: 40
+    Smatk: 40
     SubRace: 40
     SubElement: 40
     SubSize: 40
@@ -47,12 +49,14 @@ Body:
     AtkRate: 40
     Range: 95
     CritDamage: 60
+    Patk: 40
     MagicRace: 60
     MagicSize: 95
     MagicElement: 65
     MagicClass: 30
     MagicSkillElement: 125
     MatkRate: 40
+    Smatk: 40
     SubRace: 40
     SubElement: 40
     SubSize: 40
@@ -72,12 +76,14 @@ Body:
     AtkRate: 40
     Range: 95
     CritDamage: 60
+    Patk: 40
     MagicRace: 60
     MagicSize: 120
     MagicElement: 65
     MagicClass: 30
     MagicSkillElement: 125
     MatkRate: 40
+    Smatk: 40
     SubRace: 40
     SubElement: 40
     SubSize: 40
@@ -97,12 +103,14 @@ Body:
     AtkRate: 40
     Range: 95
     CritDamage: 60
+    Patk: 40
     MagicRace: 60
     MagicSize: 120
     MagicElement: 80
     MagicClass: 30
     MagicSkillElement: 160
     MatkRate: 40
+    Smatk: 40
     SubRace: 40
     SubElement: 40
     SubSize: 40
@@ -122,12 +130,14 @@ Body:
     AtkRate: 40
     Range: 110
     CritDamage: 60
+    Patk: 40
     MagicRace: 165
     MagicSize: 120
     MagicElement: 80
     MagicClass: 30
     MagicSkillElement: 165
     MatkRate: 40
+    Smatk: 40
     SubRace: 40
     SubElement: 45
     SubSize: 40
@@ -147,12 +157,14 @@ Body:
     AtkRate: 40
     Range: 110
     CritDamage: 60
+    Patk: 40
     MagicRace: 165
     MagicSize: 135
     MagicElement: 135
     MagicClass: 30
     MagicSkillElement: 205
     MatkRate: 40
+    Smatk: 40
     SubRace: 40
     SubElement: 45
     SubSize: 40
@@ -172,12 +184,14 @@ Body:
     AtkRate: 40
     Range: 110
     CritDamage: 60
+    Patk: 40
     MagicRace: 165
     MagicSize: 140
     MagicElement: 205
     MagicClass: 30
     MagicSkillElement: 205
     MatkRate: 40
+    Smatk: 40
     SubRace: 40
     SubElement: 45
     SubSize: 40
@@ -197,12 +211,14 @@ Body:
     AtkRate: 40
     Range: 110
     CritDamage: 60
+    Patk: 40
     MagicRace: 165
     MagicSize: 140
     MagicElement: 215
     MagicClass: 30
     MagicSkillElement: 215
     MatkRate: 40
+    Smatk: 40
     SubRace: 40
     SubElement: 45
     SubSize: 40
@@ -222,12 +238,14 @@ Body:
     AtkRate: 40
     Range: 110
     CritDamage: 60
+    Patk: 40
     MagicRace: 165
     MagicSize: 225
     MagicElement: 215
     MagicClass: 30
     MagicSkillElement: 225
     MatkRate: 40
+    Smatk: 40
     SubRace: 40
     SubElement: 45
     SubSize: 40
@@ -247,12 +265,14 @@ Body:
     AtkRate: 40
     Range: 110
     CritDamage: 60
+    Patk: 40
     MagicRace: 165
     MagicSize: 225
     MagicElement: 215
     MagicClass: 30
     MagicSkillElement: 235
     MatkRate: 40
+    Smatk: 40
     SubRace: 40
     SubElement: 45
     SubSize: 40
@@ -272,12 +292,14 @@ Body:
     AtkRate: 40
     Range: 110
     CritDamage: 60
+    Patk: 40
     MagicRace: 165
     MagicSize: 225
     MagicElement: 215
     MagicClass: 30
     MagicSkillElement: 235
     MatkRate: 40
+    Smatk: 40
     SubRace: 40
     SubElement: 45
     SubSize: 40

@@ -8985,6 +8985,19 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 95030,
+     "title": "Reforged",
+     "kind": "side",
+     "daily": null,
+     "giver": "Smith",
+     "place": "The Forge's Heart",
+     "area": "The Forge's Heart",
+     "description": "Svava can make you over as a fourth class. The forge had already started on a casting of you, and that has to go first. Talk to her in the west chamber of the Forge's Heart, then fight the casting alone. Losing costs nothing. Then spend all your skill points, put away your mount, falcon and cart, and lie down on the anvil.",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [

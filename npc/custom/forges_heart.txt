@@ -3,8 +3,9 @@
 //= forge's biggest anvil. Two of the five valves between them are always shut, and a stroke on any chamber's anvil
 //= turns them over and brings monsters from the next chamber at whoever struck it (HeartValves). The Last Order can be
 //= fought or struck down with its own anvil (LastOrder). Parts 5 and 6 of Nobody's Hammer (95027, 95028) and Cold
-//= Footprints (95029) are here too. What the area's trail, story and legacy keep: A5Queen (1 if the player told her
-//= whose orders they were, 2 if not), A5Bonds (her nine strokes are done), A5Cold (footprints found) and #ForgeLegacy.
+//= Footprints (95029) are here too, and so is Reforged (95030), the change to a fourth class. What the area's
+//= trail, story and legacy keep: A5Queen (1 if the player told her whose orders they were, 2 if not), A5Bonds (her nine
+//= strokes are done), A5Cold (footprints found) and #ForgeLegacy.
 //============================================================
 
 //===== The valves ===========================================
@@ -707,6 +708,7 @@ a5_heart,125,163,5	script	Smith#fh	4_F_VALKYRIE2,{
 		}
 		callsub S_End, .@name$;
 	}
+	callfunc "F_Reforged";
 	if (A5Queen == 2 && !rand(3)) {
 		mes "The raven was here. Not the one with the hat, his brother. He told me. He cried all over my anvil.";
 		mes "You knew, didn't you? ^777777She thinks about it.^000000 You should've said. ... I'd have done the same.";
@@ -759,7 +761,9 @@ OnInit:
 		"checkquest(95028, HUNTING) == 2)";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "(checkquest(95024) == 2 && checkquest(95027) == -1) || (checkquest(95027) " +
 		"== 2 && checkquest(95028) == -1)";
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95027) == 1 && !A5Bonds";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "(checkquest(95027) == 1 && !A5Bonds) || checkquest(95030) == 1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95028) == 2 && checkquest(95030) == -1 && " +
+		"callfunc(\"F_ReforgeReady\")";
 	end;
 }
 
@@ -856,6 +860,304 @@ a5_heart,170,18,4	script	Nib#fh	20939,{
 	mes "You've got to breathe out first. Brokka can't do it. We tried. He's all right.";
 	close;
 }
+
+//===== Reforged =============================================
+// The change to a fourth class (95030), for whoever has finished Nobody's Hammer: Svava asks, the player beats a
+// casting of themselves in a copy of the west chamber (a5_cast, an instance of their own), and she makes them over in
+// three strokes. A5Cast is 1 once the casting is beaten, so nobody has to fight it twice. A5Strokes keeps what they
+// answered, a digit for each stroke, for their page on the portal. The account's first sets #Reforged, and then the Job
+// Master changes its other characters without any of this (jobmaster.txt).
+
+// F_ReforgeReady: whether the attached character is far enough for it.
+function	script	F_ReforgeReady	{
+	return callfunc("F_FourthJob") > 0 && BaseLevel >= $@FourthLevel && JobLevel >= callfunc("F_FourthJobLevel");
+}
+
+// F_Reforged: what Svava says about it, in the dialog that's open. It returns if she has nothing to say.
+function	script	F_Reforged	{
+	if (callfunc("F_FourthClass", eaclass())) {
+		if (rand(3))
+			return;
+		mes "^777777She lifts the hammer and brings it down. A chain falls off somebody who isn't in the room, and " +
+			"you don't hear a thing.^000000";
+		mes "You've stopped hearing it, haven't you? Good. That's what being finished is like.";
+		close;
+	}
+	.@to = callfunc("F_FourthJob");
+	if (.@to < 0) {
+		// A third class that could have been reborn first.
+		if ((eaclass() & (EAJL_THIRD | EAJL_UPPER | EAJL_BABY)) != EAJL_THIRD || rand(3))
+			return;
+		mes "I could make people over, if they asked me to. Not you, though. ^0000FFYou've only been folded " +
+			"once.^000000 Steel like that cracks in there.";
+		mes "^777777(Only a third class that was reborn first can take a fourth class.)^000000";
+		close;
+	}
+	if (!callfunc("F_ReforgeReady")) {
+		mes "There's something I want to ask you. Not yet, you'd come apart. ^0000FFCome back at base level " +
+			$@FourthLevel + " and job level " + callfunc("F_FourthJobLevel") + ".^000000";
+		close;
+	}
+	.@job$ = jobname(.@to);
+	if (checkquest(95030) == -1) {
+		mes "That order's still on the board. ^0000FF\"One, to whoever put her down.\"^000000 Nib won't wipe it. She " +
+			"says it's not hers to wipe.";
+		mes "Everyone this forge ever made, it made without asking. ^0000FFI'm asking.^000000";
+		next;
+		mes "[Svava]";
+		mes "I can put you back in the fire and make you over, as ^0000FF" + (strpos("AEIOU", charat(.@job$, 0)) > -1 ?
+			"an " : "a ") + .@job$ + "^000000. " + (eaclass() & EAJL_UPPER ? "Steel that's been folded once cracks " +
+			"in there. You've been folded twice." : "You were never cast in the first place. There's nothing in you " +
+			"for it to undo.");
+		mes "^777777(You can't change back. You keep your base level, stats and skills, and start again at job level " +
+			"1. You won't be stronger right away: the strength comes from your new skills. It takes about " +
+			"ten minutes.)^000000";
+		next;
+		if (select("Make me over:Not now") == 2) {
+			mes "[Svava]";
+			mes "Good. I mean it. That's how I know it was a question.";
+			close;
+		}
+		setquest 95030;
+		questinfo_refresh;
+		mes "[Svava]";
+		mes "It heard you. ^777777Behind her, something that was only slag puts one hand on the floor, and then the " +
+			"other.^000000";
+		mes "So it had started on that order after all. ^0000FFIt's wearing your face.^000000 It has to go before you " +
+			"can lie where it was lying.";
+		next;
+		mes "[Svava]";
+	}
+	if (A5Cast)
+		mes "The anvil's free. Lie down when you're ready.";
+	else
+		mes "It fights like you do, with your skills, in what you're wearing now. It hasn't cooled yet, so it " +
+			"can't heal. ^0000FFIf it wins, get up and try again. It costs you nothing.^000000 You go in alone.";
+	next;
+	if (select("I'm ready:Not yet") == 2)
+		close;
+	callfunc "F_CastEnter";
+	end;
+}
+
+// F_CastEnter: sends the attached player into a copy of the west chamber. $@CastOf is each character's, by ID.
+function	script	F_CastEnter	{
+	.@id = $@CastOf[getcharid(0)];
+	if (instance_live_info(ILI_MODE, .@id) != IM_NONE || instance_live_info(ILI_OWNER, .@id) != getcharid(0))
+		.@id = 0;
+	if (!.@id) {
+		.@id = instance_create("Reforged", IM_NONE, getcharid(0));
+		if (.@id > 0)
+			$@CastOf[getcharid(0)] = .@id;
+	}
+	if (.@id <= 0 || instance_enter("Reforged", -1, -1, getcharid(0), .@id) != IE_OK) {
+		mes "[Svava]";
+		mes "Somebody's in the way. Give me a moment.";
+		close;
+	}
+	return;
+}
+
+a5_cast,125,163,5	script	Svava#cast	4_F_VALKYRIE2,{
+	mes "[Svava]";
+	if ('Foe) {
+		mes "Don't look at me. Look at yourself.";
+		close;
+	}
+	if (A5Cast)
+		callsub S_Strokes;
+	mes "There it is. ^777777It's lying on the anvil, wearing your face, and its eyes are shut.^000000 ^0000FFGet " +
+		"yourself ready, and tell me when to wake it.^000000";
+	next;
+	switch (select("Wake it up:I need a moment:Take me out of here")) {
+	case 1:
+		close2;
+		if (!'Foe && !isdead()) {
+			'Who = getcharid(3);
+			donpcevent instance_npcname("#cast") + "::OnWake";
+		}
+		end;
+	case 2:
+		close;
+	}
+	callsub S_Leave;
+
+S_Leave:
+	warp "a5_heart", 128, 158;
+	end;
+
+// Three strokes and the change. The questions change nothing but the character's page.
+S_Strokes:
+	if (checkfalcon() || checkcart() || checkriding() || ismounting()) {
+		mes "Not with all that. I'm making over one of you. ^0000FFPut away your mount, your falcon and your " +
+			"cart.^000000";
+		close;
+	}
+	if (SkillPoint) {
+		mes "You've got ^0000FF" + SkillPoint + " skill point" + (SkillPoint == 1 ? "" : "s") + "^000000 lying " +
+			"around loose. Spend them first, or they'll burn off.";
+		close;
+	}
+	.@to = callfunc("F_FourthJob");
+	if (!callfunc("F_ReforgeReady"))
+		callsub S_Leave;
+	mes "Lie down. It's warm. ^777777It is. It's still got the shape of you in it.^000000";
+	mes "Three strokes. I ask you something at each one, and you don't have to be clever. ^0000FFHold still.^000000";
+	next;
+	if (select("Lie down:Not yet") == 2)
+		close;
+	setarray .@ask$, "The first one takes the chill off. ^0000FFWhat do you keep?^000000",
+		"The second's for the shape. ^0000FFWhat do you leave?^000000",
+		"The last one lets go of you. ^0000FFWhose hand was it?^000000";
+	setarray .@pick$, "My name:My scars:The people I came with", "The orders:The fear:Whoever I was at the start",
+		"Mine:Yours:Nobody's";
+	setarray .@say$, "Then I'll go around it.", "I wasn't going to touch those.",
+		"They're upstairs. They're eating all the bread.", "So did I. It took me longer.",
+		"It goes out with the smoke. Smell that?", "They did well. You can tell them that.",
+		"Yes. I only held the iron.", "Then I'm glad it was this one.",
+		"Ha. Nobody's hammer. Nib will want that on a board.";
+	for (.@i = 0; .@i < 3; .@i++) {
+		specialeffect EF_HIT5, AREA, instance_npcname("Anvil#cast");
+		specialeffect2 EF_FIRESPLASHHIT;
+		mes "[Svava]";
+		mes .@ask$[.@i];
+		next;
+		.@answer = select(.@pick$[.@i]);
+		.@strokes = .@strokes * 10 + .@answer;
+		mes "[Svava]";
+		mes .@say$[.@i * 3 + .@answer - 1];
+		next;
+	}
+	// They could have done anything while the questions were open.
+	if (.@to != callfunc("F_FourthJob") || !callfunc("F_ReforgeReady") || SkillPoint || checkfalcon() || checkcart() ||
+		checkriding() || ismounting())
+		callsub S_Leave;
+	jobchange .@to;
+	callfunc "F_ActSkillPoints";
+	A5Strokes = .@strokes;
+	completequest 95030;
+	.@first = !#Reforged;
+	#Reforged = 1;
+	percentheal 100, 100;
+	specialeffect2 EF_ANGEL2;
+	specialeffect2 EF_ELECTRIC;
+	mes "[Svava]";
+	mes "Up you get, ^0000FF" + jobname(.@to) + "^000000. ^777777You step down. They're the same hands. They feel " +
+		"like yours, and you're not sure they did before.^000000";
+	next;
+	mes "[Svava]";
+	mes "^777777She turns back to the anvil and brings the hammer down on somebody else's chain. You see it land. " +
+		"You don't hear a thing.^000000";
+	mes "That's how you know it's done.";
+	if (.@first)
+		mes "^777777(From now on, the Job Master can change your account's other characters, once they're far " +
+			"enough. Svava will too, if they'd rather ask her. The portal's Guide has a new page on fourth classes.)^000000";
+	close2;
+	callsub S_Leave;
+
+OnInstanceInit:
+	questinfo QTYPE_CLICKME, QMARK_YELLOW, "checkquest(95030) == 1";
+	end;
+}
+
+a5_cast,127,161,4	script	Anvil#cast	31675,{
+	end;
+}
+
+// The casting ('Foe): the player over again, by the clone command, with .HP and a normal attack a second; none of
+// its hits takes more than a twentieth of their HP (battle_absorb_damage), and it can't heal (status_heal).
+a5_cast,1,1,0	script	#cast	HIDDEN_NPC,{
+	end;
+
+OnInit:
+	.HP = 4000000;
+	setarray .Say$, "I'd have gone where they sent me.", "You keep stopping to think. I was made without that.",
+		"One of us has a mother.", "I don't get tired. I think that's what's wrong with me.",
+		"Do I always stand like this?";
+	end;
+
+OnWake:
+	if (!attachrid('Who))
+		end;
+	// Without a mode of its own, a clone has a player's, which counts as unable to cast.
+	'Foe = clone(instance_mapname("a5_cast"), 129, 160, instance_npcname("#cast") + "::OnDown", getcharid(0), 0,
+		MD_CANMOVE | MD_CANATTACK | MD_AGGRESSIVE | MD_CASTSENSORCHASE | MD_CHANGECHASE);
+	if (!'Foe)
+		end;
+	setunitdata 'Foe, UMOB_MAXHP, .HP;
+	setunitdata 'Foe, UMOB_HP, .HP;
+	setunitdata 'Foe, UMOB_ADELAY, 1000;
+	'Beat = 0;
+	npctalk "Go on, then. One of you gets up.", instance_npcname("Svava#cast");
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!'Foe || !unitexists('Foe)) {
+		'Foe = 0;
+		stopnpctimer;
+		end;
+	}
+	// It glows, since it hasn't cooled yet.
+	getunitdata 'Foe, .@mob;
+	movenpc instance_npcname("#castglow"), .@mob[UMOB_X], .@mob[UMOB_Y];
+	specialeffect EF_FIREHIT, AREA, instance_npcname("#castglow");
+	if ('Beat++ % 6 == 3)
+		unittalk 'Foe, .Say$['Beat / 6 % getarraysize(.Say$)];
+	end;
+
+OnDown:
+	if (!'Foe)
+		end;
+	'Foe = 0;
+	stopnpctimer;
+	if (!attachrid('Who))
+		end;
+	A5Cast = 1;
+	percentheal 100, 100;
+	questinfo_refresh;
+	npctalk "That was the only one it ever made of you. Come here.", instance_npcname("Svava#cast");
+	dispbottom "It goes back to slag. Talk to Svava.", 0xFFE070;
+	end;
+
+// The player fell: the casting lies down again, and they get up where they came in.
+OnFell:
+	'Foe = 0;
+	stopnpctimer;
+	killmonster instance_mapname("a5_cast"), "All";
+	npctalk "Up. It cheats, it's had less to carry. Again, whenever you like.", instance_npcname("Svava#cast");
+	end;
+}
+a5_cast,1,1,0	script	#castglow	HIDDEN_NPC,{
+	end;
+}
+
+-	script	CastFall	-1,{
+OnPCDieEvent:
+	.@id = $@CastOf[getcharid(0)];
+	if (.@id <= 0 || instance_mapname("a5_cast", .@id) != strcharinfo(3))
+		end;
+	donpcevent instance_npcname("#cast", .@id) + "::OnFell";
+	addtimer 1500, strnpcinfo(3) + "::OnUp";
+	end;
+
+OnUp:
+	if (!isdead() || instance_mapname("a5_cast", $@CastOf[getcharid(0)]) != strcharinfo(3))
+		end;
+	recovery 0, getcharid(0);
+	percentheal 100, 100;
+	warp strcharinfo(3), 128, 155;
+	end;
+}
+
+a5_cast	mapflag	noteleport
+a5_cast	mapflag	monster_noteleport
+a5_cast	mapflag	noreturn
+a5_cast	mapflag	nomemo
+a5_cast	mapflag	nosave	a5_heart,128,158
+a5_cast	mapflag	nobranch
+a5_cast	mapflag	noexppenalty
 
 //===== The way in, once in a while ==========================
 // Whoever let her think so and finished Nobody's Hammer: once an hour (ForgeWatch), or every 30 minutes for those who

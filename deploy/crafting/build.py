@@ -155,7 +155,10 @@ def skill_jobs():
         want = [eaj[name] for name in (call['lines'] or call['line']).split(', ')]
         add(numbers((call['power'] or call['kinds']).replace(',', ' ')),
             lambda mapid: any(mapid & mask in want for mask in masks))
-    add(numbers(TRAIT.search(body)[1]), lambda mapid: mapid & eaj['EAJL_FOURTH'])
+    # Fourth classes and what stands in for one (F_FourthClass in jobmaster.txt).
+    add(numbers(TRAIT.search(body)[1]), lambda mapid: mapid & eaj['EAJL_FOURTH']
+        or mapid & eaj['EAJ_UPPERMASK'] == eaj['EAJ_SPIRIT_HANDLER']
+        or mapid & eaj['EAJ_THIRDMASK'] in (eaj['EAJ_NIGHT_WATCH'], eaj['EAJ_SHINKIROSHIRANUI']))
     return lines, options
 
 

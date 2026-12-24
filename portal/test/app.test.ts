@@ -2233,8 +2233,9 @@ test("recordsAndParagon_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
 });
 
 const CHARACTER = { charId: 150000, name: "Suyin", classId: 4010, baseLevel: 99, jobLevel: 70, zeny: 1234567,
-  map: "a1_rift3", online: true, power: 2450, stats: [1, 80, 30, 99, 60, 5], maxHp: 5000, maxSp: 1200,
-  statusPoints: 3, skillPoints: 0, changeLevel: 0, playMinutes: 3192, baseExp: 0, jobExp: 0,
+  map: "a1_rift3", online: true, power: 2450, stats: [1, 80, 30, 99, 60, 5],
+  traits: [0, 0, 0, 0, 0, 0], maxHp: 5000, maxSp: 1200, statusPoints: 3, traitPoints: 0, skillPoints: 0,
+  changeLevel: 0, strokes: 0, playMinutes: 3192, baseExp: 0, jobExp: 0,
   look: { sex: "F" as const, hair: 2, hairColor: 3, clothesColor: 1, riding: false, top: 1, middle: 0, bottom: 0 } };
 const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, step: 0, broken: false,
   cards: [0, 0, 0, 0],
@@ -2370,7 +2371,7 @@ test("character_ShouldOfferRaisesOnlyWhereTheGameAllowsThem_WhenGivenPointsToSpe
   // Call Baby is a wedding skill, which no skill point teaches.
   assert.doesNotMatch(body, /Raise Call Baby by/);
   assert.match(body, /<td>Fire Pillar<\/td>\s*<td>0 of 10<\/td><td>Needs Fire Wall 1<\/td>/);
-  assert.match(body, /a stat or skill reset costs 49,500 zeny, and resetting both costs\s*99,000/);
+  assert.match(body, /a stat or skill reset costs 49,500 zeny, and\s*resetting both costs 99,000/);
 });
 
 test("character_ShouldShowATreesSkillsWhereTheSkillWindowDoes_WhenGivenATreeTab", async () => {
@@ -2451,6 +2452,28 @@ test("character_ShouldSendStatAndSkillRaisesToTheGame_WhenGivenAllowedOnes", asy
   const body = await (await get("/characters/150000", cookie)).text();
   assert.match(body, /Raise STR by 10<\/span>\s*<span class="muted">Waiting for Suyin to log in\./);
   assert.match(body, /Raise Cold Bolt by 1<\/span>/);
+});
+
+test("character_ShouldShowAndRaiseTraits_WhenTheCharacterIsAFourthClass", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, classId: 4252, traits: [110, 0, 0, 0, 0, 4], traitPoints: 3,
+    strokes: 123 }];
+  const body = await (await get("/characters/150000", cookie)).text();
+  assert.match(body, /<td>POW<\/td><td>110<\/td><td>Maxed at 110<\/td>/);
+  assert.match(body, /aria-label="Raise CRT by 1"/);
+  assert.match(body, /3 trait points left to spend/);
+  assert.match(body, /They kept\s+their name, and left the fear behind\. The hand on the hammer was nobody&#39;s\./);
+  await post("/characters/150000/stat", { stat: "11", amount: "1" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["StatUp", "11,1"]]);
+  assert.match(await (await get("/characters/150000", cookie)).text(), /Raise CRT by 1<\/span>/);
+});
+
+test("character_ShouldLeaveOutTraits_WhenTheClassHasNone", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  const body = await (await get("/characters/150000", await signIn())).text();
+  assert.doesNotMatch(body, /Trait|reforged/);
 });
 
 test("character_ShouldRefuseTheRaise_WhenGivenAStepOrSkillThePageDoesntOffer", async () => {

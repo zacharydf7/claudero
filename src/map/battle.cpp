@@ -1321,10 +1321,11 @@ int32 battle_calc_cardfix(int32 attack_type, block_list *src, block_list *target
 
 /**
 * Absorb damage based on criteria
+* @param src
 * @param bl
 * @param d Damage
 **/
-static void battle_absorb_damage(block_list *bl, struct Damage *d) {
+static void battle_absorb_damage(const block_list *src, block_list *bl, struct Damage *d) {
 	int64 dmg_ori = 0, dmg_new = 0;
 
 	nullpo_retv(bl);
@@ -1351,6 +1352,10 @@ static void battle_absorb_damage(block_list *bl, struct Damage *d) {
 						dmg_new = hp;
 					}
 				}
+				// Custom: a hit by a player's clone takes at most a twentieth of Max HP, since many skills would kill their
+				// own caster in one hit (#237).
+				if (src->type == BL_MOB && reinterpret_cast<const mob_data*>(src)->special_state.clone)
+					dmg_new = std::min<int64>(dmg_new, status_get_max_hp(bl) / 20);
 			}
 			break;
 	}
@@ -5960,7 +5965,7 @@ static struct Damage battle_calc_weapon_attack(block_list *src, block_list *targ
 
 	battle_calc_weapon_final_atk_modifiers(&wd, src, target, skill_id, skill_lv);
 
-	battle_absorb_damage(target, &wd);
+	battle_absorb_damage(src, target, &wd);
 
 	battle_do_reflect(BF_WEAPON,&wd, src, target, skill_id, skill_lv); //WIP [lighta]
 
@@ -6456,7 +6461,7 @@ struct Damage battle_calc_magic_attack(block_list *src,block_list *target,uint16
 	if ((skill_damage = battle_skill_damage(src,target,skill_id)) != 0)
 		MATK_ADDRATE(skill_damage);
 
-	battle_absorb_damage(target, &ad);
+	battle_absorb_damage(src, target, &ad);
 
 	//battle_do_reflect(BF_MAGIC,&ad, src, target, skill_id, skill_lv); //WIP [lighta] Magic skill has own handler at skill_attack
 	return ad;
@@ -6879,7 +6884,7 @@ struct Damage battle_calc_misc_attack(block_list *src,block_list *target,uint16 
 	if ((skill_damage = battle_skill_damage(src,target,skill_id)) != 0)
 		md.damage += (int64)md.damage * skill_damage / 100;
 
-	battle_absorb_damage(target, &md);
+	battle_absorb_damage(src, target, &md);
 
 	battle_do_reflect(BF_MISC,&md, src, target, skill_id, skill_lv); //WIP [lighta]
 

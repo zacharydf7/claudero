@@ -1,6 +1,8 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import importlib.util
 import json
+import re
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -71,6 +73,20 @@ class SkillsTests(unittest.TestCase):
         self.assertEqual(tables[swordman['jobExp']][0], 60)
         self.assertEqual(novice['baseExp'], swordman['baseExp'])
         self.assertEqual(len(tables), len({tuple(table) for table in tables}))
+
+    def test_render_should_give_fourth_classes_the_servers_exp_when_given_job_stats(self):
+        # From level 200, 1.1 billion and 6% more for each level (#237). Dragon Knight (4252) up to Spirit Handler.
+        for job in ('4252', '4306', '4308'):
+            exp = self.DATA['expTables'][self.DATA['jobs'][job]['baseExp']]
+            self.assertEqual(exp[199:274], [round(1100 * 1.06 ** n) * 10 ** 6 for n in range(75)], job)
+            self.assertLess(exp[198], exp[199])
+
+    def test_import_databases_should_be_tracked_when_they_have_entries(self):
+        # .gitignore leaves db/import out but for the files it names, so a new one would never reach the server.
+        db = Path(__file__).resolve().parents[1] / 'db/import'
+        tracked = subprocess.run(['git', 'ls-files', '.'], cwd=db, capture_output=True, text=True, check=True).stdout
+        untracked = [path.name for path in db.glob('*.yml') if path.name not in tracked.split()]
+        self.assertEqual([name for name in untracked if re.search(r'^Body:', (db / name).read_text('utf-8'), re.M)], [])
 
     def test_render_should_match_skills_json_when_called(self):
         self.assertEqual(skills.OUT.read_text(encoding='utf-8'), skills.render(),

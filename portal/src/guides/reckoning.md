@@ -1,7 +1,8 @@
 # The Reckoning Ring
 
 Fight a third-class boss again whenever you like. The Reckoner stands near the Turnkey in Lanternhold, and lets in third
-classes who have beaten the Valkyrie Queen. Go alone or with your party.
+and fourth classes, Kagerous, Oboros, Rebellions and Summoners who have beaten the Valkyrie Queen. Go alone or with your
+party.
 
 She can call back any rare monster or field boss of Emberfall, the Glassfall, the Tidefall, Soulfall and Skyfall that
 your account has already killed. It takes **twice the materials its gravestone would**, and she counts your Kafra

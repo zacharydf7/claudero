@@ -151,12 +151,18 @@ export interface AccountCharacter {
   power: number | null;
   /** STR, AGI, VIT, INT, DEX and LUK, without gear. */
   stats: number[];
+  /** POW, STA, WIS, SPL, CON and CRT, without gear: 0 but for the fourth classes. */
+  traits: number[];
   maxHp: number;
   maxSp: number;
   statusPoints: number;
+  traitPoints: number;
   skillPoints: number;
   /** The job level it changed to its second class at, as the game records it (jobchange_level), or 0. */
   changeLevel: number;
+  /** What it answered at each of Reforged's three strokes (A5Strokes, npc/custom/forges_heart.txt), a digit from 1 to
+   * 3 each, or 0. */
+  strokes: number;
   /** Minutes of active play that npc/custom/playtime.txt has counted, or 0. */
   playMinutes: number;
   /** The EXP earned toward the next base and job level. */

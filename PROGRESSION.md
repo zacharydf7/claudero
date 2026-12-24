@@ -121,7 +121,8 @@ contradicts it, and then the decision rules pick the change.
   stay fixed for a release. Until phase 1 has numbers, the test server uses race 60%, size 40%, element 40%, Boss 30%
   and skill damage 100% for each skill. Melee and ranged reduction stays at 40% (#185). Critical damage is an exception
   to the rule and stays at 60%: only the Priest builds on it, with plain attacks, and following the rule would raise
-  every class's cap to about 250%.
+  every class's cap to about 250%. P.ATK and S.MATK from gear are another: 40 each in every band, what a +20 level 5
+  weapon already gives. Points from traits don't count toward it.
 - **The account layer adds instead of multiplying.** Its combat part stops at 20% of the invested build's DPS and EHP
   for the band. If fresh characters miss the fresh-duo target, it rises, up to 33%. Past the cap, account progress pays
   in EXP, Item Find and conveniences.

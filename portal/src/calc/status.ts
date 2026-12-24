@@ -75,6 +75,17 @@ export const ACCOUNT_CAP = 20;
 /** The bonuses the account layer takes from the account's systems. Their other bonuses stay ordinary ones. */
 const ACCOUNT_RATES = new Set([...Object.keys(LAYER_OF).filter((name) => name !== "bSkillAtk"), "bMaxHPrate"]);
 
+/** The bonuses only a class with traits gets (pc_bonus in src/map/pc.cpp). */
+const TRAIT_BONUSES = new Set(["bPow", "bSta", "bWis", "bSpl", "bCon", "bCrt", "bAllTraitStats", "bPAtk", "bSMatk", "bRes",
+  "bMRes", "bHPlus", "bCRate", "bPAtkRate", "bSMatkRate", "bResRate", "bMResRate", "bHPlusRate", "bCRateRate"]);
+
+/** Whether a class has traits: the fourth classes and what stands in for one (pc_is_trait_job). */
+export function hasTraits(game: Game, eaclass: number): boolean {
+  const eaj = game.data.scriptConstants;
+  return (eaclass & eaj.EAJL_FOURTH) !== 0 || (eaclass & eaj.EAJ_UPPERMASK) === eaj.EAJ_SPIRIT_HANDLER ||
+    [eaj.EAJ_NIGHT_WATCH, eaj.EAJ_SHINKIROSHIRANUI].includes(eaclass & eaj.EAJ_THIRDMASK);
+}
+
 /** The renewal weapon types that use DEX for ATK and count as ranged. */
 export const RANGED_WEAPONS = new Set(["Bow", "Musical", "Whip", "Revolver", "Rifle", "Gatling", "Shotgun", "Grenade"]);
 
@@ -352,6 +363,10 @@ function accountBonuses(game: Game, build: Build): Bonuses {
  */
 export function collectBonuses(game: Game, build: Build, params: Record<string, number>): Bonuses {
   const bonuses = new Bonuses();
+  const traits = hasTraits(game, game.job(build.job).eaclass);
+  const add = (call: BonusCall, scale?: number, arrow?: boolean) => {
+    if (traits || !TRAIT_BONUSES.has(call.name)) bonuses.add(call, scale, arrow);
+  };
   const equipRefines: Record<string, number> = {};
   const equipIds: Record<string, number> = {};
   for (const piece of build.equipment) {
@@ -369,7 +384,7 @@ export function collectBonuses(game: Game, build: Build, params: Record<string, 
   };
   const run = (script: string | undefined, ctx: ScriptContext, scale: number, arrow: boolean) => {
     const result = runScript(script, ctx);
-    for (const call of result.bonuses) bonuses.add(call, scale, arrow);
+    for (const call of result.bonuses) add(call, scale, arrow);
     bonuses.mechanics.push(...result.mechanics);
     bonuses.unscored.push(...result.unscored);
   };
@@ -402,9 +417,13 @@ export function collectBonuses(game: Game, build: Build, params: Record<string, 
     if (combo.items.every((aegis) => worn.has(aegis))) run(combo.script, base, 0, false);
   }
   for (const call of [...trainingBonuses(game, build), ...masteryBonuses(build)]) {
-    if (!ACCOUNT_RATES.has(call.name)) bonuses.add(call);
+    if (!ACCOUNT_RATES.has(call.name)) add(call);
   }
-  for (const call of build.extra ?? []) bonuses.add(call);
+  for (const call of build.extra ?? []) add(call);
+  // A level 5 weapon's refine gives P.ATK and S.MATK to any class.
+  if (base.weaponLevel === 5) {
+    for (const name of ["bPAtk", "bSMatk"]) bonuses.add({ command: 1, name, args: [2 * (weapon!.refine ?? 0)] });
+  }
   for (const [name, layer] of Object.entries(LAYER_OF)) {
     if (build.caps?.[layer] !== undefined) bonuses.limits[name] = build.caps[layer];
   }
@@ -513,10 +532,6 @@ export function computeStatus(game: Game, build: Build): Status {
 
   let patk = bonuses.get("bPAtk");
   let smatk = bonuses.get("bSMatk");
-  if (weaponLevel === 5) {
-    patk += weaponRefine * 2;
-    smatk += weaponRefine * 2;
-  }
   let res = bonuses.get("bRes");
   let mres = bonuses.get("bMRes");
 

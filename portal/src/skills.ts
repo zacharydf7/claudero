@@ -15,6 +15,8 @@ export interface SkillData {
   unlearnable: number[];
   /** The zeny a stat or skill reset costs per base level, twice that for both. */
   resetCost: number;
+  /** The highest a fourth class can raise a trait to. */
+  traitCap: number;
   /** By class ID: its trees, the inherited ones first, each as [the class whose tree it is, its skills]; the stats its
    * job levels add, as [job level, stat] with stat 0 (STR) to 5 (LUK); the highest a stat can be raised to; its
    * max job level; and its base and job EXP tables, by place in expTables (none for a class the game gives none). */

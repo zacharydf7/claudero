@@ -220,10 +220,28 @@ export function charactersPage(characters: AccountCharacter[], progress: Account
   ${progressCard(progress, database, now)}`;
 }
 
-const STAT_NAMES = ["STR", "AGI", "VIT", "INT", "DEX", "LUK"];
+/** The stats and then the traits, as F_WebStatUp numbers them (npc/custom/jobmaster.txt). */
+export const STAT_NAMES = ["STR", "AGI", "VIT", "INT", "DEX", "LUK", "POW", "STA", "WIS", "SPL", "CON", "CRT"];
+const TRAITS_FROM = 6;
 
 /** The stat raises a Raise button offers. */
 export const STAT_STEPS = [1, 10];
+
+const raiseForm = (character: AccountCharacter, stat: number) => html`<form method="post"
+  action="/characters/${character.charId}/stat" class="raise"><input type="hidden" name="stat" value="${stat}">${
+  STAT_STEPS.map((step) => html`<button type="submit" name="amount" value="${step}"
+    aria-label="Raise ${STAT_NAMES[stat]} by ${step}">+${step}</button>`)}</form>`;
+
+/** A fourth class's traits and the trait points left, a point each. */
+function traitsTable(character: AccountCharacter, cap: number) {
+  if (!character.traitPoints && character.traits.every((value) => !value)) return "";
+  return html`<h3>Traits</h3>
+    <table class="data"><thead><tr><th>Trait</th><th>Base</th><th></th></tr></thead><tbody>${character.traits.map(
+      (value, i) => html`<tr><td>${STAT_NAMES[TRAITS_FROM + i]}</td><td>${value}</td><td>${value >= cap
+        ? `Maxed at ${cap}` : character.traitPoints ? raiseForm(character, TRAITS_FROM + i) : ""}</td></tr>`)}</tbody>
+    </table>
+    <p>${count(character.traitPoints)} trait point${character.traitPoints === 1 ? "" : "s"} left to spend.</p>`;
+}
 
 /** Each stat with the job level's bonus to it and what raising it costs, and the status points left. */
 function statsCard(character: AccountCharacter, data: SkillData) {
@@ -231,10 +249,7 @@ function statsCard(character: AccountCharacter, data: SkillData) {
   const cap = data.jobs[character.classId]?.statCap;
   // The game raises a stat as far as the points and the cap allow, so a step needs only the first point affordable.
   const raise = (value: number, i: number) => value < (cap ?? 0) && character.statusPoints >= statCost(value)
-    ? html`<form method="post" action="/characters/${character.charId}/stat" class="raise">
-      <input type="hidden" name="stat" value="${i}">${STAT_STEPS.map((step) => html`<button type="submit"
-        name="amount" value="${step}" aria-label="Raise ${STAT_NAMES[i]} by ${step}">+${step}</button>`)}</form>`
-    : "";
+    ? raiseForm(character, i) : "";
   return html`<div class="card">
     <h2>Stats</h2>
     <table class="data"><thead><tr><th>Stat</th><th>Base</th><th>Job bonus</th><th>To raise by 1</th><th></th></tr>
@@ -242,6 +257,7 @@ function statsCard(character: AccountCharacter, data: SkillData) {
         <td>${bonus[i] ? `+${bonus[i]}` : ""}</td><td>${cap !== undefined && value >= cap ? `Maxed at ${cap}`
           : `${statCost(value)} status points`}</td><td>${raise(value, i)}</td></tr>`)}</tbody></table>
     <p>${count(character.statusPoints)} status point${character.statusPoints === 1 ? "" : "s"} left to spend.</p>
+    ${traitsTable(character, data.traitCap)}
     <p class="muted">The job bonus is what job level ${character.jobLevel} adds. Gear and card bonuses aren't shown:
       the game works them out only while the character is online.</p>
   </div>`;
@@ -347,9 +363,9 @@ function resetCard(character: AccountCharacter, data: SkillData) {
   return html`<div class="card" id="reset">
     <h2>Reset training</h2>
     <p>Like the Job Master, this resets ${character.name}'s stats, skills or both, so the points can be spent
-      again. Points from quests come back too, and quest skills and bonuses stay. At base level
-      ${character.baseLevel}, a stat or skill reset costs ${count(price)} zeny, and resetting both costs
-      ${count(2 * price)}. ${character.name} has ${count(character.zeny)} zeny.</p>
+      again. Points from quests come back too, and quest skills and bonuses stay. A stat reset also gives back any
+      trait points. At base level ${character.baseLevel}, a stat or skill reset costs ${count(price)} zeny, and
+      resetting both costs ${count(2 * price)}. ${character.name} has ${count(character.zeny)} zeny.</p>
     <form method="post" action="/characters/${character.charId}/reset" class="actions">${[1, 2, 3].map((pick) =>
       html`<button type="submit" name="pick" value="${pick}">Reset ${RESETS[pick]}</button>`)}</form>
   </div>`;
@@ -540,6 +556,18 @@ function buyingText(purchases: RestockPurchase[] | null) {
       there: ${names(ammo)}. The higher your Marksman rank, the lower the price.` : ""}</p>`;
 }
 
+const KEPT = ["their name", "their scars", "the people they came with"];
+const LEFT = ["the orders", "the fear", "whoever they were at the start"];
+const HANDS = ["their own", "Svava's", "nobody's"];
+
+/** What the character answered at Reforged's three strokes, for whoever became a fourth class that way. */
+function reforgedText(character: AccountCharacter) {
+  if (!character.strokes) return "";
+  const [kept, left, hand] = [...String(character.strokes)].map((digit) => Number(digit) - 1);
+  return html`<p>${character.name} lay down on an anvil in the Forge's Heart and got up again, reforged. They kept
+    ${KEPT[kept]}, and left ${LEFT[left]} behind. The hand on the hammer was ${HANDS[hand]}.</p>`;
+}
+
 /**
  * A character's facts, the stat and skill changes sent to the game (`requests`), its stats, skills, equipment,
  * inventory, Restock list (`restock`, with the stacks in `storage` it can take from, and `restockBuys`, what it buys
@@ -564,6 +592,7 @@ export function characterPage(character: AccountCharacter, inventory: ItemStack[
       ["Time played", character.playMinutes ? playLength(character.playMinutes) : undefined],
       ["Max HP", count(character.maxHp)], ["Max SP", count(character.maxSp)]])}
     ${expMeters(skills, character)}
+    ${reforgedText(character)}
     <p><a href="/characters/${character.charId}/build">Build check</a>: how hard this character hits and how much
       damage it takes, compared with its band's benchmarks.</p>
     <p class="muted">${character.playMinutes ? "Time played counts active time since launch on Dec 9, 2026, estimated "

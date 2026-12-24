@@ -6,7 +6,7 @@ import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import {
   characterPage, charactersPage, currentCrate, learnConfirmPage, lootKeepChoices, resetConfirmPage, resetPrice,
-  restockCopyPage, STAT_STEPS, storagePage,
+  restockCopyPage, STAT_NAMES, STAT_STEPS, storagePage,
 } from "./accountViews.ts";
 import { albumCardId, albumCards, albumCopies, albumRequest, cardRank, sparesTaken } from "./album.ts";
 import type { BonusData } from "./bonuses.ts";
@@ -846,7 +846,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (!character) return notFound(c);
     const form = await c.req.parseBody();
     const [stat, amount] = [form.stat, form.amount].map(wholeNumber);
-    if (stat === null || stat > 5 || amount === null || !STAT_STEPS.includes(amount)) {
+    if (stat === null || stat >= STAT_NAMES.length || amount === null || !STAT_STEPS.includes(amount)) {
       return showCharacter(c, "That stat change isn't valid. Reload the page and try again.");
     }
     return sendTraining(c, character, "StatUp", `${stat},${amount}`);

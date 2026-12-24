@@ -68,11 +68,10 @@ const CAP_FLOOR = 40;
 const MAX_ATTACK_DEF_RATE = 40;
 /**
  * Caps that don't follow the cap rule. Only the Priest's plain attacks use critical damage, which by the rule would cap
- * every class's at about 250.
+ * every class's at about 250. P.ATK and S.MATK stop at what a level 5 weapon at +20 gives by itself (#237).
  */
-const FIXED_CAPS: Record<string, number> = { melee: MAX_ATTACK_DEF_RATE, ranged: MAX_ATTACK_DEF_RATE, critDamage: 60 };
-/** Layers the game doesn't cap: gear gives no P.ATK or S.MATK before the fourth classes. */
-export const UNCAPPED = new Set(["patk", "smatk"]);
+const FIXED_CAPS: Record<string, number> = { melee: MAX_ATTACK_DEF_RATE, ranged: MAX_ATTACK_DEF_RATE, critDamage: 60,
+  patk: 40, smatk: 40 };
 
 /** The cap rule: 1.5 times the invested build's value, rounded to the nearest 5. */
 export function capFor(invested: number): number {
@@ -652,12 +651,14 @@ function layerBonus(key: string, skill: string | undefined, ranged: boolean): Bo
     case "atkRate": return one("bAtkRate");
     case "range": return one(ranged ? "bLongAtkRate" : "bShortAtkRate");
     case "critDamage": return one("bCritAtkRate");
+    case "patk": return one("bPAtk");
     case "magicRace": return two("bMagicAddRace", "RC_All");
     case "magicSize": return two("bMagicAddSize", "Size_All");
     case "magicElement": return two("bMagicAddEle", "Ele_All");
     case "magicBoss": return two("bMagicAddClass", "Class_All");
     case "magicSkillElement": return two("bMagicAtkEle", "Ele_All");
     case "matkRate": return one("bMatkRate");
+    case "smatk": return one("bSMatk");
     case "subRace": return two("bSubRace", "RC_All");
     case "subElement": return two("bSubEle", "Ele_All");
     case "subSize": return two("bSubSize", "Size_All");
@@ -741,7 +742,6 @@ export function bandCaps(benchmarks: Benchmark[], previous: Record<string, numbe
   const caps: Record<string, number> = {};
   const invested = benchmarks.filter((b) => b.kind === "invested");
   for (const { key } of LAYERS) {
-    if (UNCAPPED.has(key)) continue;
     const top = Math.max(0, ...invested.map((b) => b.power.layers[key] ?? 0));
     caps[key] = FIXED_CAPS[key] ?? Math.max(capFor(top), CAP_FLOORS[key] ?? CAP_FLOOR, previous[key] ?? 0);
   }

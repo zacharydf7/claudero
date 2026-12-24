@@ -71,7 +71,8 @@ class CraftingTests(unittest.TestCase):
         # Every Skill Catalyst option has its line, and the traits are the fourth classes'.
         self.assertLessEqual({str(n) for _, group in self.DATA['catalysts'][-2:] for n in group}, set(options))
         self.assertNotIn(4055, lines[options['981'][0]])
-        self.assertIn(4255, lines[options['981'][0]])
+        # A Night Watch (4306) and a Spirit Handler (4308) count as fourth classes without having the bit for it.
+        self.assertLessEqual({4255, 4306, 4308}, set(lines[options['981'][0]]))
 
     def test_render_should_read_the_card_removers_fees_when_given_pull_cards_txt(self):
         pull = self.DATA['pull']
