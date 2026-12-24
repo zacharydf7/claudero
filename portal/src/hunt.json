@@ -1295,7 +1295,7 @@
        "map": "a1_rift079",
        "name": "Memory Rift: Ida Plane",
        "act": 1,
-       "power": 2772
+       "power": 2773
       }
      ],
      "total": 5
@@ -3430,7 +3430,7 @@
        "map": "a1_rift079",
        "name": "Memory Rift: Ida Plane",
        "act": 1,
-       "power": 2772
+       "power": 2773
       }
      ],
      "total": 1
@@ -3445,13 +3445,13 @@
        "map": "a1_rift079",
        "name": "Memory Rift: Ida Plane",
        "act": 1,
-       "power": 2772
+       "power": 2773
       },
       {
        "map": "a2_rift012",
        "name": "Memory Rift: Ida Plane",
        "act": 2,
-       "power": 2772
+       "power": 2773
       }
      ],
      "total": 2
@@ -3556,7 +3556,7 @@
        "map": "a2_rift071",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 2,
-       "power": 3132
+       "power": 3133
       }
      ],
      "total": 2
@@ -4365,7 +4365,7 @@
        "map": "a1_rift127",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 1,
-       "power": 2772
+       "power": 2773
       }
      ],
      "total": 2
@@ -5216,7 +5216,7 @@
        "map": "a2_rift039",
        "name": "Memory Rift: Clock Tower B4",
        "act": 2,
-       "power": 1614
+       "power": 1615
       },
       {
        "map": "a3_rift014",
@@ -5228,7 +5228,7 @@
        "map": "a2_rift049",
        "name": "Memory Rift: Inside Ancient Shrine",
        "act": 2,
-       "power": 1701
+       "power": 1702
       },
       {
        "map": "a2_rift010",
@@ -6043,7 +6043,7 @@
        "map": "a2_rift039",
        "name": "Memory Rift: Clock Tower B4",
        "act": 2,
-       "power": 1614
+       "power": 1615
       }
      ],
      "total": 1
@@ -6064,7 +6064,7 @@
        "map": "a2_rift039",
        "name": "Memory Rift: Clock Tower B4",
        "act": 2,
-       "power": 1614
+       "power": 1615
       }
      ],
      "total": 2
@@ -6638,7 +6638,7 @@
        "map": "a2_rift039",
        "name": "Memory Rift: Clock Tower B4",
        "act": 2,
-       "power": 1614
+       "power": 1615
       }
      ],
      "total": 1
@@ -6690,7 +6690,7 @@
        "map": "a3_rift042",
        "name": "Memory Rift: Geffenia F3",
        "act": 3,
-       "power": 2501
+       "power": 2502
       },
       {
        "map": "a3_rift015",
@@ -7561,7 +7561,7 @@
        "map": "a2_rift047",
        "name": "Memory Rift: Luanda, the North Cave",
        "act": 2,
-       "power": 939
+       "power": 940
       },
       {
        "map": "a3_rift024",
@@ -8726,7 +8726,7 @@
        "map": "a2_rift047",
        "name": "Memory Rift: Luanda, the North Cave",
        "act": 2,
-       "power": 939
+       "power": 940
       }
      ],
      "total": 1
@@ -8853,7 +8853,7 @@
        "map": "a3_rift042",
        "name": "Memory Rift: Geffenia F3",
        "act": 3,
-       "power": 2501
+       "power": 2502
       }
      ],
      "total": 5
@@ -9015,7 +9015,7 @@
        "map": "a3_rift042",
        "name": "Memory Rift: Geffenia F3",
        "act": 3,
-       "power": 2501
+       "power": 2502
       },
       {
        "map": "a3_rift015",
@@ -9119,7 +9119,7 @@
        "map": "a3_rift042",
        "name": "Memory Rift: Geffenia F3",
        "act": 3,
-       "power": 2501
+       "power": 2502
       }
      ],
      "total": 1
@@ -9167,7 +9167,7 @@
        "map": "a3_rift042",
        "name": "Memory Rift: Geffenia F3",
        "act": 3,
-       "power": 2501
+       "power": 2502
       }
      ],
      "total": 4
@@ -9455,7 +9455,7 @@
        "map": "a3_rift042",
        "name": "Memory Rift: Geffenia F3",
        "act": 3,
-       "power": 2501
+       "power": 2502
       }
      ],
      "total": 4
@@ -9586,7 +9586,7 @@
        "map": "a2_rift047",
        "name": "Memory Rift: Luanda, the North Cave",
        "act": 2,
-       "power": 939
+       "power": 940
       }
      ],
      "total": 1
@@ -9601,7 +9601,7 @@
        "map": "a2_rift047",
        "name": "Memory Rift: Luanda, the North Cave",
        "act": 2,
-       "power": 939
+       "power": 940
       }
      ],
      "total": 1
@@ -10447,7 +10447,7 @@
        "map": "a3_rift039",
        "name": "Memory Rift: Turtle Palace",
        "act": 3,
-       "power": 2040
+       "power": 2041
       }
      ],
      "total": 1
@@ -10462,13 +10462,13 @@
        "map": "a3_rift039",
        "name": "Memory Rift: Turtle Palace",
        "act": 3,
-       "power": 2040
+       "power": 2041
       },
       {
        "map": "a3_rift038",
        "name": "Memory Rift: Turtle Village",
        "act": 3,
-       "power": 2040
+       "power": 2041
       }
      ],
      "total": 2
@@ -10598,7 +10598,7 @@
        "map": "a3_rift042",
        "name": "Memory Rift: Geffenia F3",
        "act": 3,
-       "power": 2501
+       "power": 2502
       }
      ],
      "total": 4
@@ -10803,7 +10803,7 @@
        "map": "a3_rift042",
        "name": "Memory Rift: Geffenia F3",
        "act": 3,
-       "power": 2501
+       "power": 2502
       },
       {
        "map": "a3_rift015",
@@ -11397,7 +11397,7 @@
        "map": "a3_rift042",
        "name": "Memory Rift: Geffenia F3",
        "act": 3,
-       "power": 2501
+       "power": 2502
       }
      ],
      "total": 4
@@ -12304,7 +12304,7 @@
        "map": "a2_rift049",
        "name": "Memory Rift: Inside Ancient Shrine",
        "act": 2,
-       "power": 1701
+       "power": 1702
       }
      ],
      "total": 3
@@ -12568,7 +12568,7 @@
        "map": "a2_rift049",
        "name": "Memory Rift: Inside Ancient Shrine",
        "act": 2,
-       "power": 1701
+       "power": 1702
       }
      ],
      "total": 1
@@ -12583,7 +12583,7 @@
        "map": "a2_rift049",
        "name": "Memory Rift: Inside Ancient Shrine",
        "act": 2,
-       "power": 1701
+       "power": 1702
       }
      ],
      "total": 1
@@ -12605,7 +12605,7 @@
        "map": "a3_rift039",
        "name": "Memory Rift: Turtle Palace",
        "act": 3,
-       "power": 2040
+       "power": 2041
       }
      ],
      "total": 1
@@ -12722,7 +12722,7 @@
        "map": "a2_rift047",
        "name": "Memory Rift: Luanda, the North Cave",
        "act": 2,
-       "power": 939
+       "power": 940
       }
      ],
      "total": 1
@@ -12815,13 +12815,13 @@
        "map": "a3_rift039",
        "name": "Memory Rift: Turtle Palace",
        "act": 3,
-       "power": 2040
+       "power": 2041
       },
       {
        "map": "a3_rift038",
        "name": "Memory Rift: Turtle Village",
        "act": 3,
-       "power": 2040
+       "power": 2041
       }
      ],
      "total": 4
@@ -13045,7 +13045,7 @@
        "map": "a3_rift042",
        "name": "Memory Rift: Geffenia F3",
        "act": 3,
-       "power": 2501
+       "power": 2502
       }
      ],
      "total": 4
@@ -13111,7 +13111,7 @@
        "map": "a3_rift038",
        "name": "Memory Rift: Turtle Village",
        "act": 3,
-       "power": 2040
+       "power": 2041
       }
      ],
      "total": 1
@@ -13132,13 +13132,13 @@
        "map": "a3_rift039",
        "name": "Memory Rift: Turtle Palace",
        "act": 3,
-       "power": 2040
+       "power": 2041
       },
       {
        "map": "a3_rift038",
        "name": "Memory Rift: Turtle Village",
        "act": 3,
-       "power": 2040
+       "power": 2041
       }
      ],
      "total": 3
@@ -13184,7 +13184,7 @@
        "map": "a3_rift042",
        "name": "Memory Rift: Geffenia F3",
        "act": 3,
-       "power": 2501
+       "power": 2502
       },
       {
        "map": "a3_rift003",
@@ -13387,7 +13387,7 @@
        "map": "a2_rift021",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 2,
-       "power": 2772
+       "power": 2773
       }
      ],
      "total": 5
@@ -13576,13 +13576,13 @@
        "map": "a3_rift039",
        "name": "Memory Rift: Turtle Palace",
        "act": 3,
-       "power": 2040
+       "power": 2041
       },
       {
        "map": "a3_rift038",
        "name": "Memory Rift: Turtle Village",
        "act": 3,
-       "power": 2040
+       "power": 2041
       }
      ],
      "total": 2
@@ -14075,7 +14075,7 @@
        "map": "a2_rift021",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 2,
-       "power": 2772
+       "power": 2773
       },
       {
        "map": "a1_rift071",
@@ -14204,19 +14204,19 @@
        "map": "a1_rift127",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 1,
-       "power": 2772
+       "power": 2773
       },
       {
        "map": "a1_rift079",
        "name": "Memory Rift: Ida Plane",
        "act": 1,
-       "power": 2772
+       "power": 2773
       },
       {
        "map": "a2_rift012",
        "name": "Memory Rift: Ida Plane",
        "act": 2,
-       "power": 2772
+       "power": 2773
       }
      ],
      "total": 9
@@ -14238,7 +14238,7 @@
        "map": "a1_rift127",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 1,
-       "power": 2772
+       "power": 2773
       }
      ],
      "total": 1
@@ -14253,7 +14253,7 @@
        "map": "a2_rift012",
        "name": "Memory Rift: Ida Plane",
        "act": 2,
-       "power": 2772
+       "power": 2773
       }
      ],
      "total": 1
@@ -14268,25 +14268,25 @@
        "map": "a1_rift127",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 1,
-       "power": 2772
+       "power": 2773
       },
       {
        "map": "a2_rift021",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 2,
-       "power": 2772
+       "power": 2773
       },
       {
        "map": "a1_rift079",
        "name": "Memory Rift: Ida Plane",
        "act": 1,
-       "power": 2772
+       "power": 2773
       },
       {
        "map": "a2_rift012",
        "name": "Memory Rift: Ida Plane",
        "act": 2,
-       "power": 2772
+       "power": 2773
       }
      ],
      "total": 4
@@ -15151,7 +15151,7 @@
        "map": "a2_rift049",
        "name": "Memory Rift: Inside Ancient Shrine",
        "act": 2,
-       "power": 1701
+       "power": 1702
       }
      ],
      "total": 1
@@ -15228,7 +15228,7 @@
        "map": "a3_rift040",
        "name": "Memory Rift: Abyss Lakes Underground Cave F3",
        "act": 3,
-       "power": 7256
+       "power": 7257
       }
      ],
      "total": 2
@@ -15250,7 +15250,7 @@
        "map": "a3_rift040",
        "name": "Memory Rift: Abyss Lakes Underground Cave F3",
        "act": 3,
-       "power": 7256
+       "power": 7257
       }
      ],
      "total": 1
@@ -15286,7 +15286,7 @@
        "map": "a3_rift040",
        "name": "Memory Rift: Abyss Lakes Underground Cave F3",
        "act": 3,
-       "power": 7256
+       "power": 7257
       }
      ],
      "total": 2
@@ -15314,7 +15314,7 @@
        "map": "a3_rift040",
        "name": "Memory Rift: Abyss Lakes Underground Cave F3",
        "act": 3,
-       "power": 7256
+       "power": 7257
       },
       {
        "map": "a3_rift013",
@@ -15357,7 +15357,7 @@
        "map": "a3_rift040",
        "name": "Memory Rift: Abyss Lakes Underground Cave F3",
        "act": 3,
-       "power": 7256
+       "power": 7257
       },
       {
        "map": "a3_rift013",
@@ -15567,7 +15567,7 @@
        "map": "a3_rift040",
        "name": "Memory Rift: Abyss Lakes Underground Cave F3",
        "act": 3,
-       "power": 7256
+       "power": 7257
       }
      ],
      "total": 1
@@ -15619,7 +15619,7 @@
        "map": "a3_rift040",
        "name": "Memory Rift: Abyss Lakes Underground Cave F3",
        "act": 3,
-       "power": 7256
+       "power": 7257
       },
       {
        "map": "a3_rift013",
@@ -15647,7 +15647,7 @@
        "map": "a3_rift040",
        "name": "Memory Rift: Abyss Lakes Underground Cave F3",
        "act": 3,
-       "power": 7256
+       "power": 7257
       }
      ],
      "total": 1
@@ -17456,7 +17456,7 @@
        "map": "a2_rift021",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 2,
-       "power": 2772
+       "power": 2773
       }
      ],
      "total": 8
@@ -17715,13 +17715,13 @@
        "map": "a1_rift127",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 1,
-       "power": 2772
+       "power": 2773
       },
       {
        "map": "a2_rift012",
        "name": "Memory Rift: Ida Plane",
        "act": 2,
-       "power": 2772
+       "power": 2773
       }
      ],
      "total": 5
@@ -17771,7 +17771,7 @@
        "map": "a2_rift071",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 2,
-       "power": 3132
+       "power": 3133
       },
       {
        "map": "a4_rift012",
@@ -17805,7 +17805,7 @@
        "map": "a2_rift071",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 2,
-       "power": 3132
+       "power": 3133
       },
       {
        "map": "a4_rift012",
@@ -17854,7 +17854,7 @@
        "map": "a2_rift071",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 2,
-       "power": 3132
+       "power": 3133
       },
       {
        "map": "a4_rift012",
@@ -17974,7 +17974,7 @@
        "map": "a2_rift071",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 2,
-       "power": 3132
+       "power": 3133
       },
       {
        "map": "a4_rift012",
@@ -18002,7 +18002,7 @@
        "map": "a2_rift071",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 2,
-       "power": 3132
+       "power": 3133
       },
       {
        "map": "a4_rift012",
@@ -18030,7 +18030,7 @@
        "map": "a2_rift071",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 2,
-       "power": 3132
+       "power": 3133
       }
      ],
      "total": 1
@@ -18045,7 +18045,7 @@
        "map": "a2_rift071",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 2,
-       "power": 3132
+       "power": 3133
       }
      ],
      "total": 1
@@ -18488,13 +18488,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3577
+       "power": 3578
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3577
+       "power": 3578
       },
       {
        "map": "a5_rift006",
@@ -18583,13 +18583,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3577
+       "power": 3578
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3577
+       "power": 3578
       },
       {
        "map": "a5_rift002",
@@ -19455,7 +19455,7 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3577
+       "power": 3578
       }
      ],
      "total": 1
@@ -19470,13 +19470,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3577
+       "power": 3578
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3577
+       "power": 3578
       }
      ],
      "total": 2
@@ -19498,7 +19498,7 @@
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3577
+       "power": 3578
       }
      ],
      "total": 1
@@ -19513,13 +19513,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3577
+       "power": 3578
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3577
+       "power": 3578
       }
      ],
      "total": 2
@@ -19541,13 +19541,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3577
+       "power": 3578
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3577
+       "power": 3578
       }
      ],
      "total": 2
@@ -19569,13 +19569,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3577
+       "power": 3578
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3577
+       "power": 3578
       }
      ],
      "total": 2
@@ -20762,7 +20762,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -22994,7 +22994,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -23020,7 +23020,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      },
      {
       "map": "a1_rift121",
@@ -23118,7 +23118,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -23180,7 +23180,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -23242,7 +23242,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -23304,7 +23304,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -23428,7 +23428,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -23552,7 +23552,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -23614,7 +23614,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -23676,7 +23676,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -23738,7 +23738,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -23764,7 +23764,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      },
      {
       "map": "a1_rift121",
@@ -24110,7 +24110,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -25970,7 +25970,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -26032,7 +26032,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -26094,7 +26094,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -28512,7 +28512,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -28574,7 +28574,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -31925,7 +31925,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -31951,7 +31951,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      },
      {
       "map": "a1_rift121",
@@ -32013,7 +32013,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      },
      {
       "map": "a1_rift121",
@@ -32726,7 +32726,7 @@
        "map": "a1_fild01",
        "name": "Greenwood Road",
        "act": 1,
-       "power": 250
+       "power": 251
       }
      ],
      "total": 1
@@ -32749,7 +32749,7 @@
        "map": "a1_fild01",
        "name": "Greenwood Road",
        "act": 1,
-       "power": 250
+       "power": 251
       }
      ],
      "total": 1
@@ -32772,7 +32772,7 @@
        "map": "a1_fild01",
        "name": "Greenwood Road",
        "act": 1,
-       "power": 250
+       "power": 251
       }
      ],
      "total": 1
@@ -32795,7 +32795,7 @@
        "map": "a1_fild01",
        "name": "Greenwood Road",
        "act": 1,
-       "power": 250
+       "power": 251
       }
      ],
      "total": 1
@@ -36640,7 +36640,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1191
+       "power": 1192
       }
      ],
      "total": 2
@@ -36692,7 +36692,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1191
+       "power": 1192
       }
      ],
      "total": 2
@@ -36715,7 +36715,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1191
+       "power": 1192
       }
      ],
      "total": 1
@@ -36738,7 +36738,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1191
+       "power": 1192
       }
      ],
      "total": 1
@@ -36784,7 +36784,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1191
+       "power": 1192
       }
      ],
      "total": 1
@@ -41893,7 +41893,7 @@
        "map": "a4_soul03",
        "name": "Listening Shore",
        "act": 4,
-       "power": 3771
+       "power": 3772
       },
       {
        "map": "a4_ring",
@@ -42242,7 +42242,7 @@
        "map": "a4_soul03",
        "name": "Listening Shore",
        "act": 4,
-       "power": 3771
+       "power": 3772
       },
       {
        "map": "a4_ring",
@@ -44756,7 +44756,7 @@
        "map": "a3_shrine",
        "name": "The Coral Sanctum",
        "act": 3,
-       "power": 3484
+       "power": 3485
       },
       {
        "map": "a4_ring",
@@ -45111,7 +45111,7 @@
        "map": "a4_soul03",
        "name": "Listening Shore",
        "act": 4,
-       "power": 3771
+       "power": 3772
       },
       {
        "map": "a4_ring",
@@ -47123,6 +47123,12 @@
    ]
   },
   {
+   "id": 61625,
+   "name": "Hierophant's Standard",
+   "kind": "unique",
+   "tier": 3
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",
@@ -47487,7 +47493,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -47549,7 +47555,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -47611,7 +47617,7 @@
       "map": "a2_rift047",
       "name": "Memory Rift: Luanda, the North Cave",
       "act": 2,
-      "power": 939
+      "power": 940
      }
     ],
     "total": 267
@@ -50005,7 +50011,7 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3132
+      "power": 3133
      },
      {
       "map": "a5_rift2_01",
@@ -50068,7 +50074,7 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3132
+      "power": 3133
      },
      {
       "map": "a5_rift2_01",
@@ -50131,7 +50137,7 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3132
+      "power": 3133
      },
      {
       "map": "a5_rift2_01",
@@ -50194,7 +50200,7 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3132
+      "power": 3133
      },
      {
       "map": "a5_rift2_01",
@@ -50257,7 +50263,7 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3132
+      "power": 3133
      },
      {
       "map": "a5_rift2_01",
@@ -50320,7 +50326,7 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3132
+      "power": 3133
      },
      {
       "map": "a5_rift2_01",
@@ -50383,7 +50389,7 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3132
+      "power": 3133
      },
      {
       "map": "a5_rift2_01",
@@ -50446,7 +50452,7 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3132
+      "power": 3133
      },
      {
       "map": "a5_rift2_01",
@@ -50509,7 +50515,7 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3132
+      "power": 3133
      },
      {
       "map": "a5_rift2_01",
@@ -50572,7 +50578,7 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3132
+      "power": 3133
      },
      {
       "map": "a5_rift2_01",
@@ -50635,7 +50641,7 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3132
+      "power": 3133
      },
      {
       "map": "a5_rift2_01",
@@ -50698,7 +50704,7 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3132
+      "power": 3133
      },
      {
       "map": "a5_rift2_01",
@@ -51829,7 +51835,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1191
+       "power": 1192
       }
      ],
      "total": 2
@@ -51879,7 +51885,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1191
+       "power": 1192
       }
      ],
      "total": 2
@@ -51907,7 +51913,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1191
+       "power": 1192
       }
      ],
      "total": 2
@@ -51929,7 +51935,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1191
+       "power": 1192
       }
      ],
      "total": 1
@@ -51951,7 +51957,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1191
+       "power": 1192
       }
      ],
      "total": 1
@@ -51973,7 +51979,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1191
+       "power": 1192
       }
      ],
      "total": 1
@@ -52001,7 +52007,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1191
+       "power": 1192
       }
      ],
      "total": 2
@@ -52045,7 +52051,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1191
+       "power": 1192
       }
      ],
      "total": 1
@@ -56029,7 +56035,7 @@
        "map": "a3_shrine",
        "name": "The Coral Sanctum",
        "act": 3,
-       "power": 3484
+       "power": 3485
       }
      ],
      "total": 1
@@ -56051,7 +56057,7 @@
        "map": "a3_shrine",
        "name": "The Coral Sanctum",
        "act": 3,
-       "power": 3484
+       "power": 3485
       }
      ],
      "total": 1
@@ -56073,7 +56079,7 @@
        "map": "a3_shrine",
        "name": "The Coral Sanctum",
        "act": 3,
-       "power": 3484
+       "power": 3485
       }
      ],
      "total": 1
@@ -56095,7 +56101,7 @@
        "map": "a3_shrine",
        "name": "The Coral Sanctum",
        "act": 3,
-       "power": 3484
+       "power": 3485
       }
      ],
      "total": 1
@@ -56117,7 +56123,7 @@
        "map": "a3_shrine",
        "name": "The Coral Sanctum",
        "act": 3,
-       "power": 3484
+       "power": 3485
       },
       {
        "map": "a4_ring",
@@ -56751,7 +56757,7 @@
        "map": "a4_soul03",
        "name": "Listening Shore",
        "act": 4,
-       "power": 3771
+       "power": 3772
       }
      ],
      "total": 1
@@ -56773,7 +56779,7 @@
        "map": "a4_soul03",
        "name": "Listening Shore",
        "act": 4,
-       "power": 3771
+       "power": 3772
       }
      ],
      "total": 1
@@ -56795,7 +56801,7 @@
        "map": "a4_soul03",
        "name": "Listening Shore",
        "act": 4,
-       "power": 3771
+       "power": 3772
       }
      ],
      "total": 1
@@ -56817,7 +56823,7 @@
        "map": "a4_soul03",
        "name": "Listening Shore",
        "act": 4,
-       "power": 3771
+       "power": 3772
       }
      ],
      "total": 1
@@ -56839,7 +56845,7 @@
        "map": "a4_soul03",
        "name": "Listening Shore",
        "act": 4,
-       "power": 3771
+       "power": 3772
       }
      ],
      "total": 1
@@ -56861,7 +56867,7 @@
        "map": "a4_soul03",
        "name": "Listening Shore",
        "act": 4,
-       "power": 3771
+       "power": 3772
       },
       {
        "map": "a4_ring",
@@ -58735,7 +58741,7 @@
        "map": "a1_fild01",
        "name": "Greenwood Road",
        "act": 1,
-       "power": 250
+       "power": 251
       }
      ],
      "total": 1
@@ -58779,7 +58785,7 @@
        "map": "a1_fild01",
        "name": "Greenwood Road",
        "act": 1,
-       "power": 250
+       "power": 251
       }
      ],
      "total": 1
@@ -58801,7 +58807,7 @@
        "map": "a1_fild01",
        "name": "Greenwood Road",
        "act": 1,
-       "power": 250
+       "power": 251
       }
      ],
      "total": 1
@@ -58867,7 +58873,7 @@
        "map": "a1_fild01",
        "name": "Greenwood Road",
        "act": 1,
-       "power": 250
+       "power": 251
       }
      ],
      "total": 1
@@ -58933,7 +58939,7 @@
        "map": "a1_fild01",
        "name": "Greenwood Road",
        "act": 1,
-       "power": 250
+       "power": 251
       }
      ],
      "total": 1
@@ -58955,7 +58961,7 @@
        "map": "a1_fild01",
        "name": "Greenwood Road",
        "act": 1,
-       "power": 250
+       "power": 251
       }
      ],
      "total": 1
@@ -58977,7 +58983,7 @@
        "map": "a1_fild01",
        "name": "Greenwood Road",
        "act": 1,
-       "power": 250
+       "power": 251
       }
      ],
      "total": 1
@@ -58999,7 +59005,7 @@
        "map": "a1_fild01",
        "name": "Greenwood Road",
        "act": 1,
-       "power": 250
+       "power": 251
       }
      ],
      "total": 1
@@ -59021,7 +59027,7 @@
        "map": "a1_fild01",
        "name": "Greenwood Road",
        "act": 1,
-       "power": 250
+       "power": 251
       }
      ],
      "total": 1

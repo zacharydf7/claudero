@@ -713,6 +713,25 @@ Body:
   # The Bitter Wells (npc/custom/bitter_wells.txt).
   - Id: 92053
     Title: Sweet Water
+  # The Valley of Kings (npc/custom/valley_of_kings.txt). The Robbed Tombs starts with The Tomb Robber (92004).
+  - Id: 92054
+    Title: What He Knows
+  - Id: 92055
+    Title: The Stolen Seal
+    Targets:
+      - Mob: A2_TOMB_CHAMPION
+        Count: 1
+  - Id: 92056
+    Title: What Stirs
+    Targets:
+      - Mob: A2_PHARAOHS_SHADE
+        Count: 1
+  - Id: 92057
+    Title: Broken Formation
+  - Id: 92058
+    Title: "Don't Look"
+  - Id: 92059
+    Title: Charting the Dead
   # Act 3's side quests (npc/custom/act3_side.txt).
   - Id: 93001
     Title: The Antivenom
@@ -1155,6 +1174,12 @@ Body:
     Title: "A Warm Coin"
   - Id: 97026
     Title: "The Sun Road: Six Plates"
+  - Id: 97036
+    Title: "The Cold Lantern"
+  - Id: 97035
+    Title: "What He Knows: The Buyer"
+  - Id: 97034
+    Title: "The Tomb Robber: Four Clues"
   - Id: 97033
     Title: "Sweet Water: Yusra's Signs"
   - Id: 97032

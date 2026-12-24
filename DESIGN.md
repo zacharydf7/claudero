@@ -1177,11 +1177,11 @@ to the next, so a new player always knows where to go and never has to look up a
   act feels new. The Sheriff's quests send players after the act's four bosses, each with a unique of its own: the
   Embalmer for a skill point, the Hive Regent for a unique, Old Sawtooth for a set item, and the Sun King.
 - Act 2's side quests (npc/custom/act2_side.txt) follow Act 1's, harder and better paid: grit and hair for the Well
-  Digger (potions and wings), hides for the Tanner (gear with bonuses), a tomb robber tracked from tomb to tomb (better gear), a daily bounty on five Act 2
+  Digger (potions and wings), hides for the Tanner (gear with bonuses), a daily bounty on five Act 2
   elites from Dunewatch's own Bounty Board, three waves and the Oasis Lurker at the Mirage Oasis (Turmoil and Radiant
   Shards), four survey cairns across the fields (zeny and a Socket Shard) and the Sun King's chronicle tablets, which
-  lead to his sealed vault (a unique, once per account). The Well Digger, Tanner, Cartographer and Tomb
-  Warden stand by their maps' waypoints.
+  lead to his sealed vault (a unique, once per account). The Well Digger, Tanner and Cartographer
+  stand by their maps' waypoints.
 - Act 2's own coin is the Sun Coin (#217, npc/custom/mirage_oasis.txt): Sunscorched elites pay it on the six maps the Sun
   King's fire still reaches (sunscorched.txt), and so does the Mirage Oasis's bounty board, three jobs a day picked by
   the date from three lists, so they lead to three different maps and one always suits a new arrival. Trademistress Ayla
@@ -1354,21 +1354,32 @@ to the next, so a new player always knows where to go and never has to look up a
   monsters also drop Mire Venom, Viper Fangs and Leech Oil. Four uniques drop only here: Toadskin Sandals from the Mire
   Toads, the Miasma Mask from the Miasma Clouds, Viperskin Boots from the Gravel Vipers and Deepdrinker's Gall from
   Deepdrinker. Yusra makes the last and the mask from its pearls.
-- The Valley of Kings (levels 47 to 52) has eight monsters of its own, each with a card: Tomb Legionnaires that stun,
-  Bone Archers that shoot twice, Burial Dolls that cast Soul Strike and blind, Obelisk Golems that strike with earth and
-  stun, Tomb Wraiths that curse and strike with darkness, Tomb Chargers that strike with darkness and put their foes to
-  sleep, Gorgons that poison their foes and turn them to stone, and Royal Guards that strike twice and pierce armor.
-  Tomb Chargers drop the Hatter's Horseshoes. The Gorgon and Royal Guard cards are the Valley's chase cards, and the
-  Tomb Legionnaire, Bone Archer and Tomb Wraith cards make the Valley Delver set. The Valley's monsters also drop Grave
-  Linen, Puppet Strings and Obelisk Shards, which Arrow Crafting turns into Holy Arrows, Immaterial Arrows and Oridecon
-  Arrows. Two rare monsters respawn slowly: the Tomb Champion every 10 minutes and the Tomb Hierophant every 15. The
-  Tomb Champion stuns, strikes hard and calls Tomb Legionnaires at half HP, and the Tomb Hierophant casts Soul
-  Strike, curses and calls Tomb Wraiths at half HP. The Valley's boss, Pharaoh's Shade, comes every 22 to 30 minutes,
-  strikes with darkness, casts Soul Strike, curses, turns its foes to stone and calls Royal Guards at half HP. Each of
-  the three has a card of its own. Seven uniques drop only in the
-  Valley: Gravebone Gloves from the Tomb Legionnaires, the Bonestring Bow from the Bone Archers, the Obelisk Brooch from
-  the Obelisk Golems, Charger's Horseshoes from the Tomb Chargers, the Champion's Flamberge from the Tomb Champion, the
-  Hierophant's Rod from the Tomb Hierophant and the Pharaoh's Diadem from Pharaoh's Shade.
+- The Valley of Kings (levels 47 to 52, npc/custom/valley_of_kings.txt) is about its patrols. Eight squads of four Tomb
+  Legionnaires and a Bone Archer walk five roads (.Road$ and .RouteA to E of the Valley script), and whoever hits one has
+  all of them to fight. Two Legionnaires side by side take 30% less damage. A squad that fell is back 20 seconds later, at
+  the point of its road farthest from everybody. The Tomb Hierophant, every 15 minutes, leads one of them: his squad takes
+  20% less, and gets up again unless all six fall within 30 seconds of the first.
+- Every hour at :40 is the Race to the Tomb: Vex's crew digs for 8 minutes at one of four tombs, in turn, and whoever puts
+  its nine guardians down first gets the Hoard. The Tomb Champion, every 10 minutes, cleaves what's in front of him.
+  Pharaoh's Shade, every 22 to 30, has three stages: lights to stand in, a court, and two false pharaohs that heal him when
+  they're hit. The Labyrinth's second floor has him too, with less HP and EXP (SHORTER of deploy/labyrinth.py).
+- Inspector Farrow's The Robbed Tombs (92004 and 92054 to 92056) is the Valley's story quest: four clues, the robber behind
+  the last coffin, a questioning that ends with a choice (A2Robber: 1 handed over, 2 let go), the Champion and the Shade. It
+  leads on to the Sun King's Descent, which is open to everybody either way. The robber's buyer pays in old, wet coins, and
+  the boat's name, the Cold Lantern, is only for those who let him go. Broken Formation (92057), Don't Look (92058) and the
+  Cartographer's Charting the Dead (92059) are the side quests. No quest here starts over: counts are kept, and being
+  turned to stone takes two Gorgons off, not all of them. The Patrol Map and the Robber's Lockpick work while they're in the
+  bag.
+- The Valley has eight monsters of its own, each with a card. Obelisk Golems wake up 3 cells away, and a Gorgon's gaze
+  turns whoever stays in front of her to stone. Burial Dolls and Tomb Chargers, which drop the Hatter's Horseshoes, are here
+  until they have a map of their own. The Gorgon and Royal Guard cards are the Valley's chase cards, and the Tomb
+  Legionnaire, Bone Archer and Tomb Wraith cards make the Valley Delver set. The monsters also drop Tarnished Legion Badges,
+  Gorgon Scales, Grave Linen, Puppet Strings and Obelisk Shards, which Arrow Crafting turns into Silver, Stone, Holy,
+  Immaterial and Oridecon Arrows. Each of the three bosses has a card too. Seven uniques drop only in the Valley: Gravebone
+  Gloves from the Tomb Legionnaires, the Bonestring Bow from the Bone Archers, the Obelisk Brooch from the Obelisk Golems,
+  Charger's Horseshoes from the Tomb Chargers, the Champion's Flamberge from the Tomb Champion, the Hierophant's Rod from the
+  Tomb Hierophant and the Pharaoh's Diadem from Pharaoh's Shade. Farrow has the last three made from what the bosses always
+  drop, and the Hierophant's Standard too.
 - The Sun King's Descent (levels 49 to 54) has eight monsters of its own over its three floors, each with a card: Ember
   Wisps that strike with fire, Cinder Scorpions that poison and strike with fire, Furnace Hounds that strike twice and
   strike with fire, Sun Djinns that cast Fire Bolt, Ash Drakes that breathe fire and stun, Pyre Spirits that cast Fire

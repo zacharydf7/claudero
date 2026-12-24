@@ -976,7 +976,7 @@ QuestInfoList[92003] = {
 QuestInfoList[92004] = {
 	Title = "The Tomb Robber",
 	Description = {
-		"A robber looted a tomb in the Valley of Kings. Follow his trail from tomb to tomb, take back the Broken Pharaoh Emblem and return it to the Tomb Warden."
+		"Somebody is opening tombs in the Valley of Kings. Search the four robbed ones, which your minimap marks, in any order. The robber hides behind the coffin of the last. Take the Broken Pharaoh Emblem from him and bring it to Inspector Farrow, at his tent in the middle of the valley."
 	},
 	Summary = "Valley of Kings"
 }
@@ -1339,6 +1339,49 @@ QuestInfoList[92053] = {
 		"One of the five Bitter Wells still has sweet water at the bottom. Yusra gave you four signs to find it by, and they're in this log. Fill her jar there and carry it to Trademistress Ayla at the Mirage Oasis, on foot. A hit spills one of its five cups. If you teleport or fall, the jar stays where you were, and your minimap shows it. If it runs dry, fill it again at the same well."
 	},
 	Summary = "The Bitter Wells"
+}
+-- The Valley of Kings (npc/custom/valley_of_kings.txt)
+QuestInfoList[92054] = {
+	Title = "What He Knows",
+	Description = {
+		"Question the robber behind Inspector Farrow's tent. He answers three questions at a time, and two good ones get him talking. Ask about what you found in the tombs: it's in this log, under The Tomb Robber: Four Clues. What he has already told you counts the next time you talk to him."
+	},
+	Summary = "Valley of Kings"
+}
+QuestInfoList[92055] = {
+	Title = "The Stolen Seal",
+	Description = {
+		"The Tomb Champion took the crew's map of the seals. Defeat him in his court in the southwest of the valley, which your minimap marks. When he plants his blade, get to his side. He's back 10 minutes after he falls. Take the map to Inspector Farrow."
+	},
+	Summary = "Valley of Kings"
+}
+QuestInfoList[92056] = {
+	Title = "What Stirs",
+	Description = {
+		"Pharaoh's Shade knows why the tombs are being robbed. Defeat him in the far south of the valley, which your minimap marks, and listen to what he says at the end. He's back 22 to 30 minutes after he falls. Then go back to Inspector Farrow."
+	},
+	Summary = "Valley of Kings"
+}
+QuestInfoList[92057] = {
+	Title = "Broken Formation",
+	Description = {
+		"The Tomb Hierophant marches with four Tomb Legionnaires and a Bone Archer on the valley's eastern road. Defeat all six within 30 seconds of the first, or those who fell get up again. The count shows on your screen, and your minimap shows where they are. Then go back to Inspector Farrow."
+	},
+	Summary = "Valley of Kings"
+}
+QuestInfoList[92058] = {
+	Title = "Don't Look",
+	Description = {
+		"Defeat 10 Gorgons in the middle of the valley, which your minimap marks, for Inspector Farrow. Every time one of them turns you to stone, you lose two from your count. When her eyes glow you have two seconds to get behind her. The count stays when you leave or fall."
+	},
+	Summary = "Valley of Kings"
+}
+QuestInfoList[92059] = {
+	Title = "Charting the Dead",
+	Description = {
+		"The Cartographer wants all eight tombs of the valley on the map. Walk up to each one: your minimap marks those that are left. Then go back to the Cartographer, by the western way out to the Windswept Wastes."
+	},
+	Summary = "Valley of Kings"
 }
 
 -- Act 3's side quests (npc/custom/act3_side.txt)
@@ -2724,4 +2767,32 @@ QuestInfoList[97033] = {
 		"- \"No well is further west.\""
 	},
 	Summary = "The Bitter Wells"
+}
+QuestInfoList[97034] = {
+	Title = "The Tomb Robber: Four Clues",
+	Description = {
+		"What was in the four robbed tombs of the Valley of Kings:",
+		"- The seal over the door is broken straight through. You press the pieces together: seven rings around a sun. It's the same seal as on the plates of the Sun Road.",
+		"- The lid's off, and the soldier's gone. His gold is still here, rings, collar and all. Whoever broke in took the seal from the door, and nothing else.",
+		"- There's a coin on the floor, old and green, and the sand under it is wet. You taste your finger. Salt. The nearest sea is a week from here.",
+		"- Somebody dropped a list, in very neat writing. \"Flats, done. Wastes, done. Valley, nearly. Then DOWN.\" At the bottom there's a small drawing of a man in goggles, winking."
+	},
+	Summary = "Valley of Kings"
+}
+QuestInfoList[97035] = {
+	Title = "What He Knows: The Buyer",
+	Description = {
+		"What the robber told you:",
+		"- \"It's Calloway's job. He opens the tombs, takes the seal, and leaves the rest. And he sells the seals to somebody who pays in old, wet coins and never comes ashore.\"",
+		"- \"I don't know who. Vex doesn't either, and it's starting to bother him.\"",
+		"- \"There's a map of the seals, too. There was. That big dead one with the sword took it off me. The Champion.\""
+	},
+	Summary = "Valley of Kings"
+}
+QuestInfoList[97036] = {
+	Title = "The Cold Lantern",
+	Description = {
+		"The robber told you the name of a boat before you looked at the sky: the ^0000FFCold Lantern^000000. It belongs to whoever is buying the seals. There was nobody on board, and it was turning around."
+	},
+	Summary = "Valley of Kings"
 }

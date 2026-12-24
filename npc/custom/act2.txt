@@ -283,24 +283,25 @@ a2_fild07,270,150,30,30	monster	Bitter Leech	31703,12,15000
 a2_fild07,205,105,20,18	monster	Bitter Leech	31703,6,15000
 a2_fild07,330,250,28,40	monster	Bitter Leech	31703,10,15000
 
-// Valley of Kings (47-52): its own monsters (db/import/mob_db.yml), the dead and the guardians of the
-// royal tombs. Tomb Legionnaires stun, Bone Archers shoot twice, Burial Dolls cast Soul Strike and blind,
-// Obelisk Golems strike with earth and stun, Tomb Wraiths curse and strike with darkness, Tomb Chargers strike
-// with darkness and put their prey to sleep, Gorgons poison their prey and turn them to stone, and Royal Guards
-// strike twice and pierce armor.
-a2_fild05,0,0	monster	Tomb Legionnaire	31231,15
-a2_fild05,0,0	monster	Bone Archer	31232,12
+// Valley of Kings (47-52, #221): its own monsters (db/import/mob_db.yml), the dead and the guardians of the royal tombs,
+// and what happens here is in valley_of_kings.txt. That's also where the eight squads come from, 32 Tomb Legionnaires,
+// which stun, and 8 Bone Archers, which shoot twice. The ones below are on their own. Tomb Wraiths, which curse, strike
+// with darkness and drain SP, are in the hollows in the west and the northwest, Obelisk Golems, which strike with earth
+// and stun, on the northeast plateau, Gorgons, which poison, in the sunken court in the middle, and Royal Guards, which
+// strike twice and pierce armor, before the Royal Tomb. Burial Dolls cast Soul Strike and blind, and Tomb Chargers strike
+// with darkness and put their prey to sleep.
+a2_fild05,0,0	monster	Tomb Legionnaire	31231,20
+a2_fild05,0,0	monster	Bone Archer	31232,6,20000
+a2_fild05,112,168,24,18	monster	Tomb Wraith	31235,10,15000
+a2_fild05,75,362,45,12	monster	Tomb Wraith	31235,10,15000
+a2_fild05,322,300,30,26	monster	Obelisk Golem	31234,15,30000
+a2_fild05,250,205,34,40	monster	Gorgon	31237,12,30000
+a2_fild05,143,85,28,26	monster	Royal Guard	31238,12,25000
 a2_fild05,0,0	monster	Burial Doll	31233,12
-a2_fild05,0,0	monster	Obelisk Golem	31234,10
-a2_fild05,0,0	monster	Tomb Wraith	31235,12
 a2_fild05,0,0	monster	Tomb Charger	31236,12
-a2_fild05,0,0	monster	Gorgon	31237,8
-a2_fild05,0,0	monster	Royal Guard	31238,8
-// Two rare ones respawn slowly: the Tomb Champion every 10 minutes and the Tomb Hierophant every 15. The Valley's
-// boss, Pharaoh's Shade, comes every 22 to 30 minutes.
-a2_fild05,0,0	boss_monster	Tomb Champion	31239,1,600000
-a2_fild05,0,0	boss_monster	Tomb Hierophant	31240,1,900000
-a2_fild05,0,0	boss_monster	Pharaoh's Shade	31241,1,1350000,450000
+// The Tomb Champion guards the way to the Royal Tomb, and Pharaoh's Shade is inside. The Tomb Hierophant leads a squad.
+a2_fild05,150,100,5,5	boss_monster	Tomb Champion	31239,1,600000
+a2_fild05,120,30,5,5	boss_monster	Pharaoh's Shade	31241,1,1350000,450000
 
 // Sun King's Descent (49-54): its own monsters (db/import/mob_db.yml), the fire that guards the way down.
 // Ember Wisps strike with fire, Cinder Scorpions poison and strike with fire, Furnace Hounds strike twice and strike

@@ -74,10 +74,9 @@ OnInit:
 	// a2_fild04: Toad Throat Sac, Sawtooth Fang
 	setarray .Cost31229, 60645, 2;	// Grand Toad
 	setarray .Cost31005, 60643, 3;	// Old Sawtooth
-	// a2_fild05: Grave Linen, Puppet String, Obelisk Shard
-	setarray .Cost31239, 60093, 10;	// Tomb Champion
-	setarray .Cost31240, 60094, 15;	// Tomb Hierophant
-	setarray .Cost31241, 60095, 20;	// Pharaoh's Shade
+	// a2_fild05: Dented Gauntlet, Cracked Death Mask
+	setarray .Cost31239, 60655, 2;	// Tomb Champion
+	setarray .Cost31241, 60657, 3;	// Pharaoh's Shade
 	// a2_dun02: Ashen Scale
 	setarray .Cost31250, 60097, 10;	// Molten Salamander
 	// a2_dun03: Ashen Scale

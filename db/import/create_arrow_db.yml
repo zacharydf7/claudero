@@ -512,3 +512,11 @@ Body:
     Make:
       - Item: Fire_Arrow
         Amount: 15
+  - Source: Tarnished_Legion_Badge
+    Make:
+      - Item: Silver_Arrow
+        Amount: 15
+  - Source: Gorgon_Scale
+    Make:
+      - Item: Stone_Arrow
+        Amount: 30

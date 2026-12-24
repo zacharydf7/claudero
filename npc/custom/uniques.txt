@@ -1764,6 +1764,7 @@ OnInit:
 	.Rolls$[61299] = "3 9 18 18 22 44 24 8 16";
 	.Rolls$[61300] = "6 9 18 2 100 200 170 11 17";
 	.Rolls$[61301] = "6 9 18 1 550 1100 21 8 12";
+	.Rolls$[61625] = "5 7 14 1 440 880 20 30 50";
 	.Rolls$[61302] = "4 9 18 24 8 16 18 22 44";
 	.Rolls$[61303] = "4 8 16 22 20 40 1 495 990";
 	.Rolls$[61304] = "6 9 18 2 100 200 170 11 17";
@@ -2806,6 +2807,18 @@ function	script	F_UniqueEvent	{
 		if (@uniquecast)
 			break;
 		callfunc "F_UniqueSummon", "@wardenmourner", 1, 31071, 20000;
+		break;
+	case 61625:	// Hierophant's Standard
+		if (@uniquecast)
+			break;
+		.@close = callfunc("F_UniqueAllies", 2, .@ally) > 1;
+		getmapxy .@map$, .@x, .@y, BL_PC;
+		setarray .@kind, BL_PET, BL_HOM, BL_MER;
+		for (.@i = 0; .@i < 3; .@i++)
+			if (!getmapxy(.@m$, .@ax, .@ay, .@kind[.@i]) && .@m$ == .@map$ && distance(.@x, .@y, .@ax, .@ay) <= 2)
+				.@close = true;
+		if (.@close)
+			bonus_script "{ bonus2 bSubRace,RC_All,10; }", 3, 1|8|1024, 1;
 		break;
 	case 61465:	// Poring King's Signet
 		if (@uniquecast)

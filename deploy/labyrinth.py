@@ -29,6 +29,9 @@ INSTANCE_END = '  # --- End of the Labyrinth ---'
 ROOMS = 6  # the start, four rooms and the boss's room
 # The last floor's boss is the Labyrinth's own, the Memory Eater (db/import/mob_db.yml), so its uniques drop only here.
 LAST_BOSS = 31440
+# A floor's boss whose own map gives it more HP than a floor's fight should last: its HP here, and the percent of its EXP
+# that so much less of a fight pays.
+SHORTER = {31241: (46000, 17)}
 # Where a room's doors and feature go, as offsets from its middle: the nearest open cell to each is taken.
 DOOR_AT = [(-4, 4), (0, 5), (4, 4)]
 FEATURE_AT = (0, -3)
@@ -78,6 +81,7 @@ def main():
                   f'\t\t\'Map$ = "{name}";',
                   f'\t\tsetarray \'Mobs, {", ".join(map(str, pool))};',
                   f'\t\t\'BossId = {boss};\t// {mobs[boss]["Name"]}',
+                  '\t\t\'BossHp = {};\n\t\t\'BossPays = {};'.format(*SHORTER.get(boss, (0, 0))),
                   f'\t\tsetarray \'RoomX, {", ".join(str(x) for x, _ in rooms)};',
                   f'\t\tsetarray \'RoomY, {", ".join(str(y) for _, y in rooms)};',
                   f'\t\tsetarray \'DoorX, {", ".join(str(x) for x, _ in doors)};',

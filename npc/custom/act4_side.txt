@@ -157,7 +157,7 @@ OnInit:
 // character (A4SoulSpot, the number after the light's #). Every other light says which way the crying comes
 // from. Finding him brings out his Soul Jailer, which the quest counts (db/import/quest_db.yml). Only one Soul Jailer
 // is out on the server at a time. If it's already out and not fighting anyone, the boy's light calls it back, as the
-// Tomb Robber's last tomb does (act2_side.txt).
+// Tomb Robber's last tomb does (valley_of_kings.txt).
 
 a4_dun02,198,39,4	script	Grieving Grandmother	4_F_HUGRANMA,{
 	mes "[Grieving Grandmother]";

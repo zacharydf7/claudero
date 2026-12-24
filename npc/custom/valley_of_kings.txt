@@ -1,0 +1,1486 @@
+//===== The Valley of Kings ==================================
+//= What happens in the Valley of Kings (a2_fild05, act2.txt, #221):
+//= - Eight squads on patrol, one led by the Tomb Hierophant, and Legionnaires who take less damage side by side.
+//= - Obelisk Golems that only wake up close, and the Gorgons' gaze.
+//= - The Tomb Champion and Pharaoh's Shade.
+//= - Race to the Tomb, every hour at :40.
+//= - Inspector Farrow: The Robbed Tombs (92004, 92054 to 92056), Broken Formation (92057) and Don't Look (92058). The
+//=   Cartographer's Charting the Dead (92059), and two caches.
+//============================================================
+
+-	script	Valley	-1,{
+OnInit:
+	.Map$ = "a2_fild05";
+	// The squads: the road each one walks, and which one the Hierophant leads. The roads' points are x * 1000 + y, 12
+	// cells apart at most: unitwalk doesn't go much farther. A and B are loops, the others are walked there and back.
+	setarray .Road$, "A", "B", "B", "A", "C", "D", "E", "E";
+	.Captain = 1;
+	setarray .RouteA, 130316, 140314, 150314, 160314, 170314, 180314, 190318, 196316, 203306, 213306, 223306, 233307,
+		243302, 237300, 227294, 217286, 208277, 207267, 207257, 206247, 199238, 189230, 179230, 169230, 159230, 149221,
+		140222, 130232, 120240, 126250, 126260, 126270, 122280, 127289, 129299, 129309;
+	setarray .RouteB, 310235, 310225, 310215, 305205, 298195, 292185, 292175, 287165, 277155, 269145, 263136, 256126,
+		246116, 236116, 230114, 230124, 226134, 216144, 216154, 209160, 200167, 193177, 193187, 193197, 200207, 200217,
+		199227, 197237, 201247, 206257, 207267, 207277, 217279, 227288, 237297, 247300, 257300, 267300, 277301, 287304,
+		297299, 307289, 315279, 321269, 321259, 321249, 315240;
+	setarray .RouteC, 120358, 130358, 140358, 150358, 160358, 170358, 180358, 190356, 200356, 210356, 220356, 230357,
+		240357, 250357, 260357, 270347, 275347;
+	setarray .RouteD, 204053, 214060, 219070, 217080, 223088, 233098, 236108, 245115, 252125, 262131, 270130;
+	setarray .RouteE, 96250, 87246, 77246, 67247, 63249, 73246, 83246, 93243, 103233, 109223, 117218, 127215, 137211,
+		146201, 138192, 129182, 129172, 123164, 115156, 110158;
+	.Pace = 250;	// ms a cell
+	.FormEvery = 20;	// seconds until a squad that fell is back, and the Hierophant's
+	.CaptainEvery = 900;
+	.RiseAfter = 30;	// seconds until those of his squad who fell get up again, while he stands
+	.CaptainTakes = 80;	// percent of the damage his squad takes while he stands
+	.WallTakes = 70;	// and two Legionnaires side by side
+	.CurseEvery = 12;
+	.WakeAt = 3;	// cells from which an Obelisk Golem notices you
+	.GazeAt = 5;	// and a Gorgon, which looks once in .GazeEvery seconds
+	.GazeEvery = 45;
+	// Percent of Max HP
+	.CleaveHurt = 14;
+	.DecreeHurt = 12;
+	// Pharaoh's Shade: the HP percent each stage ends at and how long one lasts at least
+	setarray .Mark, 60, 30, 0;
+	.StageFor = 12;
+	.IdleFor = 60;	// seconds without losing HP before a boss's fight starts over
+	.DecreeEvery = 20;
+	.DecreeReach = 14;	// cells
+	// Race to the Tomb: a tomb in the north, the west, the east and the south
+	.RaceLasts = 480;
+	.HoardFor = 180;
+	setarray .TombX, 71, 62, 330, 120;
+	setarray .TombY, 354, 192, 310, 60;
+	setarray .Tomb$, "northern", "western", "eastern", "southern";
+	setarray .Crew$, "Vex Calloway#vk", "Crewman#vk", "Crewwoman#vk";
+	setarray .Dig$, "Dig, dig, dig! We've got ages.", "A quarter of the way! Who brought the cookies?",
+		"Is it hot in here? It's a tomb. It's supposed to be cool in a tomb.", "Halfway! And nobody's been bitten!",
+		"Somebody's been bitten. Keep digging.", "Three quarters! I can hear something. I think it's gold.",
+		"It isn't gold. It's breathing. DIG FASTER!";
+	for (.@i = 0; .@i < 3; .@i++)
+		disablenpc .Crew$[.@i];
+	disablenpc "Sarcophagus Hoard#vk";
+	for (.@k = 0; .@k < 8; .@k++)
+		.BackAt[.@k] = 1;	// they march from the first second
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.Now = gettimetick(2);
+	callsub S_Race;
+	if (!getmapusers(.Map$))
+		end;
+	callsub S_Near;
+	callsub S_Gazes;
+	for (.@k = 0; .@k < 8; .@k++)
+		callsub S_Squad, .@k;
+	callsub S_Hierophant;
+	callsub S_Champion;
+	callsub S_Shade;
+	if (.Now % 5 == 0)
+		callsub S_Map;
+	end;
+
+//===== What wakes and what looks
+// S_Near: a second for the monsters around the players. Two Legionnaires side by side raise their shields, squad or no
+// squad: a shield flashes over them every other second, and they take .WallTakes percent of the damage, on top of what
+// the Hierophant spares his squad, its Archer too. An Obelisk Golem wakes up .WakeAt cells away, and a Gorgon looks at whoever comes
+// within .GazeAt.
+S_Near:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (isdead(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		.@m = getareaunits(BL_MOB, .Map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@gids);
+		for (.@j = 0; .@j < .@m; .@j++) {
+			.@g = .@gids[.@j];
+			getunitdata .@g, .@mob;
+			if (.@mob[UMOB_HP] <= 0)
+				continue;
+			.@away = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
+			switch (.@mob[UMOB_MOBID]) {
+			case 31231:
+			case 31232:
+				if (.@seen[.@g])
+					break;
+				.@seen[.@g] = true;
+				.@shield[.@l] = .@mob[UMOB_MOBID] == 31231;
+				.@lx[.@l] = .@mob[UMOB_X];
+				.@ly[.@l] = .@mob[UMOB_Y];
+				.@lg[.@l] = .@g;
+				.@l++;
+				break;
+			case 31234:
+				if (.@mob[UMOB_TARGETID] || .@away > .WakeAt)
+					break;
+				unittalk .@g, "Obelisk Golem : *one of the obelisks turns its head*";
+				unitattack .@g, .@aids[.@i];
+				break;
+			case 31237:
+				if (.Now < .GazeNext[.@g] || .@away > .GazeAt)
+					break;
+				.GazeNext[.@g] = .Now + .GazeEvery;
+				callfunc "F_BossHold", .@g;
+				setunitdata .@g, UMOB_LOOKDIR, callfunc("F_Dir", .@x - .@mob[UMOB_X], .@y - .@mob[UMOB_Y]);
+				unittalk .@g, "Gorgon : *her eyes begin to glow*";
+				.@k = getarraysize(.GazeGid);
+				.GazeGid[.@k] = .@g;
+				.GazeDue[.@k] = .Now + 2;
+				break;
+			}
+		}
+	}
+	for (.@i = 0; .@i < .@l; .@i++) {
+		.@at = inarray(.Man, .@lg[.@i]);
+		.@takes = .Hierophant && .@at >= .Captain * 5 && .@at < .Captain * 5 + 5 ? .CaptainTakes : 100;
+		for (.@j = 0; .@shield[.@i] && .@j < .@l; .@j++)
+			if (.@i != .@j && .@shield[.@j] && distance(.@lx[.@i], .@ly[.@i], .@lx[.@j], .@ly[.@j]) <= 1) {
+				.@takes = .@takes * .WallTakes / 100;
+				if (.Now % 2) {
+					movenpc "#vkwall", .@lx[.@i], .@ly[.@i];
+					specialeffect EF_GUARD, AREA, "#vkwall";
+				}
+				break;
+			}
+		setunitdata .@lg[.@i], UMOB_DAMAGETAKEN, .@takes;
+	}
+	return;
+
+// S_Gazes: a Gorgon's look turns whoever is still in front of her to stone for 2 seconds, or for 1 if they wear Gorgon-
+// Glass Goggles.
+S_Gazes:
+	while (.GazeGid[0] && .Now >= .GazeDue[0]) {
+		.@g = .GazeGid[0];
+		deletearray .GazeGid[0], 1;
+		deletearray .GazeDue[0], 1;
+		if (!unitexists(.@g))
+			continue;
+		getunitdata .@g, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		.@n = callfunc("F_Facing", .@g, .Map$, .GazeAt, false, .@aids);
+		setunitdata .@g, UMOB_MODE, getmonsterinfo(31237, MOB_MODE);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			attachrid .@aids[.@i];
+			sc_start SC_STONE, isequipped(60660) ? 1000 : 2000, 0, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF;
+			dispbottom "She looks right at you, and your legs turn to stone. When her eyes glow, get behind her.",
+				0xFFAA66;
+			callfunc "F_GorgonSeen", -2;
+			detachrid;
+		}
+		if (.@n)
+			unitattack .@g, .@aids[0];
+	}
+	return;
+
+//===== The squads
+// S_Squad <squad>: a second for squad .@k: four Legionnaires and their Bone Archer, .Man[.@k * 5] to + 4, and one squad
+// has the Hierophant. They walk from point to point of their road together: .Stop[.@k] is the point they're headed for,
+// .Way[.@k] is 1 or -1, and .Wait[.@k] is how long they've been on their way to it. The Archer keeps a point behind
+// (.Last[.@k]). Whoever hits one of them has all of them to fight.
+S_Squad:
+	.@k = getarg(0);
+	for (.@j = 0; .@j < 6; .@j++) {
+		.@g = .@j < 5 ? .Man[.@k * 5 + .@j] : (.@k == .Captain ? .Hierophant : 0);
+		if (!.@g || !unitexists(.@g))
+			continue;
+		getunitdata .@g, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		.@gid[.@n] = .@g;
+		.@x[.@n] = .@mob[UMOB_X];
+		.@y[.@n] = .@mob[UMOB_Y];
+		.@slot[.@n] = .@j;
+		.@idle[.@n] = !.@mob[UMOB_TARGETID];
+		if (.@mob[UMOB_TARGETID])
+			.@target = .@mob[UMOB_TARGETID];
+		.@n++;
+	}
+	.At[.@k] = .@n ? .@x[0] * 1000 + .@y[0] : 0;
+	if (.@k == .Captain)
+		callsub S_Captain, .@n, .@x[0], .@y[0];
+	if (!.@n) {
+		if (!.BackAt[.@k])
+			.BackAt[.@k] = .Now + .FormEvery;
+		else if (.Now >= .BackAt[.@k])
+			callsub S_Form, .@k;
+		return;
+	}
+	if (.@target) {
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (.@idle[.@i])
+				unitattack .@gid[.@i], .@target;
+			if (.@slot[.@i] > 3)
+				continue;
+			.@one = .@gid[.@i];
+			for (.@j = 0; .@j < .@n; .@j++)
+				if (.@j != .@i && .@slot[.@j] < 4 && distance(.@x[.@i], .@y[.@i], .@x[.@j], .@y[.@j]) <= 1)
+					.@tight = true;
+		}
+		if (.Tight[.@k] && !.@tight && .@one)
+			unittalk .@one, "Tomb Legionnaire : Close ranks!";
+		.Tight[.@k] = .@tight;
+		.Wait[.@k] = 0;
+		return;
+	}
+	.@road$ = ".Route" + .Road$[.@k];
+	.@size = getarraysize(getd(.@road$));
+	.@to = getd(.@road$ + "[" + .Stop[.@k] + "]");
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (.@slot[.@i] != 4)
+			.@slow = max(.@slow, distance(.@x[.@i], .@y[.@i], .@to / 1000, .@to % 1000));
+	.Wait[.@k] = .Wait[.@k] + 1;
+	if (.@slow <= 3) {
+		.@next = .Stop[.@k] + .Way[.@k];
+		if (.@next < 0 || .@next >= .@size) {
+			if (.@k < 4) {	// roads A and B are loops
+				.@next = 0;
+			} else {
+				.Way[.@k] = -.Way[.@k];
+				.@next = .Stop[.@k] + .Way[.@k];
+			}
+		}
+		.Last[.@k] = .@to;
+		.Stop[.@k] = .@next;
+		.Wait[.@k] = 0;
+		.@to = getd(.@road$ + "[" + .@next + "]");
+	}
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@s = .@slot[.@i];
+		.@p = .@s == 4 ? .Last[.@k] : .@to;
+		.@tx = .@p / 1000 + (.@s == 5 ? 2 : .@s % 2);
+		.@ty = .@p % 1000 + (.@s < 4 ? .@s / 2 : 0);
+		.@d = distance(.@x[.@i], .@y[.@i], .@tx, .@ty);
+		if (!.@d)
+			continue;
+		if (.Wait[.@k] > 20 && .@d > 3) {
+			unitwarp .@gid[.@i], .Map$, .@tx, .@ty;
+			continue;
+		}
+		if (.@d > 12) {
+			// Too far for one walk: by way of the road's point closest to where the others are, of those it can reach
+			for (.@j = 0; .@j < .@size; .@j++) {
+				.@q = getd(.@road$ + "[" + .@j + "]");
+				.@left = distance(.@q / 1000, .@q % 1000, .@p / 1000, .@p % 1000);
+				if (.@left < .@d && distance(.@x[.@i], .@y[.@i], .@q / 1000, .@q % 1000) <= 12) {
+					.@d = .@left;
+					.@tx = .@q / 1000;
+					.@ty = .@q % 1000;
+				}
+			}
+		}
+		callfunc "F_HWWalk", .@gid[.@i], .@tx, .@ty;
+	}
+	return;
+
+// S_Form <squad>: the squad's back, at the point of its road farthest from everybody and not on top of another squad.
+S_Form:
+	.@k = getarg(0);
+	.@road$ = ".Route" + .Road$[.@k];
+	.@size = getarraysize(getd(.@road$));
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		getmapxy .@m$, .@px[.@i], .@py[.@i], BL_PC, .@aids[.@i];
+	.@best = -1;
+	for (.@i = 0; .@i < .@size; .@i++) {
+		.@p = getd(.@road$ + "[" + .@i + "]");
+		.@near = 400;
+		for (.@j = 0; .@j < .@n; .@j++)
+			.@near = min(.@near, distance(.@p / 1000, .@p % 1000, .@px[.@j], .@py[.@j]));
+		for (.@j = 0; .@j < 8; .@j++)
+			if (.@j != .@k && .Last[.@j] && distance(.@p / 1000, .@p % 1000, .Last[.@j] / 1000, .Last[.@j] % 1000) < 25)
+				.@near = 0;
+		if (.@near > .@best) {
+			.@best = .@near;
+			.@at = .@i;
+		}
+	}
+	.Stop[.@k] = .@at;
+	.Way[.@k] = 1;
+	.BackAt[.@k] = .Wait[.@k] = 0;
+	.@p = .Last[.@k] = getd(.@road$ + "[" + .@at + "]");
+	for (.@j = 0; .@j < 5; .@j++)
+		callsub S_Muster, .@k, .@j, .@p / 1000, .@p % 1000;
+	return;
+
+// S_Muster <squad>, <place in it>, <x>, <y>: that one of the squad comes up there: a Legionnaire (0 to 3), the Archer
+// (4) or the Hierophant (5).
+S_Muster:
+	.@j = getarg(1);
+	.@id = .@j < 4 ? 31231 : (.@j == 4 ? 31232 : 31240);
+	monster .Map$, getarg(2), getarg(3), "--ja--", .@id, 1;
+	.@g = $@mobid[0];
+	setunitdata .@g, UMOB_SPEED, .Pace;
+	setunitdata .@g, UMOB_MODE, (getmonsterinfo(.@id, MOB_MODE) | MD_NORANDOMWALK) & ~MD_AGGRESSIVE;
+	if (.@j == 5) {
+		.Hierophant = .@g;
+		return;
+	}
+	.@at = getarg(0) * 5 + .@j;
+	$@HWWalking[.Man[.@at]] = $@HWWalkPos[.Man[.@at]] = 0;	// F_HWWalk's notes on the last one
+	.Man[.@at] = .@g;
+	return;
+
+//===== The Tomb Hierophant
+// He leads squad .Captain, and when he falls a plain squad walks its road until he's back, .CaptainEvery seconds later
+// (.HighAt). While he stands his squad takes .CaptainTakes percent of the damage, and those who fell get up again
+// .RiseAfter seconds after the first of them (.FellAt). Broken Formation (92057) is for whoever's there when all six of
+// them are down sooner than that. .Led is whether the squad has had him with it.
+
+// S_Captain <how many of them stand>, <x>, <y>
+S_Captain:
+	.@n = getarg(0);
+	if (.@n) {
+		.CapX = getarg(1);
+		.CapY = getarg(2);
+	}
+	if (.Hierophant) {
+		if (unitexists(.Hierophant))
+			getunitdata .Hierophant, .@high;
+		if (.@high[UMOB_HP] <= 0) {
+			.Hierophant = 0;
+			.HighAt = .Now + .CaptainEvery;
+		}
+	} else if (.@n && .Now >= .HighAt && !callfunc("F_Living", .Map$, .CapX, .CapY, 16)) {
+		callsub S_Muster, .Captain, 5, .CapX, .CapY;
+		.Led = true;
+		return;
+	}
+	if (!.Led)
+		return;
+	if (!.@n) {
+		callsub S_Standard, true;
+		.Led = false;
+		.FellAt = 0;
+		return;
+	}
+	if (.@n == 6)
+		return;
+	if (!.FellAt)
+		.FellAt = .Now;
+	if (.Now < .FellAt + .RiseAfter) {
+		callsub S_Standard, false, 6 - .@n;
+		return;
+	}
+	.FellAt = 0;
+	if (!.Hierophant) {
+		.Led = false;
+		return;
+	}
+	unittalk .Hierophant, "Tomb Hierophant : Stand. The king hasn't dismissed you.";
+	for (.@j = 0; .@j < 5; .@j++) {
+		.@g = .Man[.Captain * 5 + .@j];
+		deletearray .@mob;
+		if (.@g && unitexists(.@g))
+			getunitdata .@g, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			callsub S_Muster, .Captain, .@j, .@high[UMOB_X], .@high[UMOB_Y];
+	}
+	return;
+
+// S_Standard <all down>{, <how many are down>}: Broken Formation's count, for everybody on the quest within 20 cells.
+S_Standard:
+	.@n = getareaunits(BL_PC, .Map$, .CapX - 20, .CapY - 20, .CapX + 20, .CapY + 20, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (checkquest(92057) == 1 && !A2Standard) {
+			if (getarg(0)) {
+				A2Standard = true;
+				questinfo_refresh;
+				dispbottom "All six of them, and the standard's in the sand. Take it to Inspector Farrow.", 0xE8D090;
+			} else
+				showscript "Standard: " + getarg(1) + " of 6 down, " + (.FellAt + .RiseAfter - .Now) + " s",
+					.@aids[.@i], SELF;
+		}
+		detachrid;
+	}
+	return;
+
+// S_Hierophant: every .CurseEvery seconds of a fight he chants for a second, and someone hits 15% less hard for 5.
+S_Hierophant:
+	if (!.Hierophant || !unitexists(.Hierophant))
+		return;
+	getunitdata .Hierophant, .@mob;
+	if (!.@mob[UMOB_TARGETID])
+		return;
+	.Chant = (.Chant + 1) % .CurseEvery;
+	if (.Chant == 5)
+		unittalk .Hierophant, "Tomb Hierophant : Your hands were made to carry stone...";
+	if (.Chant != 6)
+		return;
+	.@aid = callfunc("F_Living", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 12);
+	if (!.@aid)
+		return;
+	attachrid .@aid;
+	specialeffect2 EF_CURSEATTACK;
+	bonus_script "{ bonus bAtkRate,-15; bonus bMatkRate,-15; }", 5, 1|8|1024, 1;
+	dispbottom "The Hierophant's words sit on your arms like stone. You hit 15% less hard for 5 seconds.", 0xFFAA66;
+	detachrid;
+	return;
+
+//===== The Tomb Champion
+// Every 15 seconds of a fight he plants his blade, and two seconds later cleaves everything in front of him. At half
+// his HP four Legionnaires march to his court, once a fight.
+S_Champion:
+	.@last = .Champion;
+	.Champion = callfunc("F_Boss", .Map$, 31239, .@last);
+	if (.Champion)
+		getunitdata .Champion, .@mob;
+	if (.@mob[UMOB_HP] <= 0) {
+		if (.@last)
+			callfunc "F_BroodLeft", .@last, true;
+		.Champion = .CleaveAt = .Blade = .Called = 0;
+		return;
+	}
+	if (.Champion != .@last)
+		.CleaveAt = .Blade = 0;
+	if (.Champion != .@last || .@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+		.Called = false;
+	if (.CleaveAt) {
+		if (.Now < .CleaveAt)
+			return;
+		.CleaveAt = 0;
+		.@n = callfunc("F_Facing", .Champion, .Map$, 5, false, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			callfunc "F_Struck", .@aids[.@i], .CleaveHurt, "The great blade comes around in front of him. Get to his " +
+				"side when he plants it.";
+		setunitdata .Champion, UMOB_MODE, getmonsterinfo(31239, MOB_MODE);
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID])
+		return;
+	if (!.Called && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2) {
+		.Called = true;
+		unittalk .Champion, "Tomb Champion : To me! For the king!";
+		callfunc "F_BroodCall", .Champion, .Map$, 31231, 4;
+	}
+	.Blade = (.Blade + 1) % 15;
+	if (.Blade != 8)
+		return;
+	.CleaveAt = .Now + 2;
+	callfunc "F_BossHold", .Champion;
+	unittalk .Champion, "Tomb Champion : *plants his blade in the sand*";
+	return;
+
+//===== Pharaoh's Shade
+// No hit takes him below .Mark percent of his HP until a stage has lasted .StageFor seconds (UMOB_HPMARK).
+// - Every .DecreeEvery seconds he passes judgment: three squares light up near whoever's there, and three seconds later
+//   everyone else within .DecreeReach cells of him pays for it.
+// - In the second stage his court comes, once: two Royal Guards and four Legionnaires.
+// - In the third there are three of him. Only the real one throws a shadow, and a hit on a false one (31706) heals him.
+S_Shade:
+	.@last = .Shade;
+	.Shade = callfunc("F_Boss", .Map$, 31241, .@last);
+	if (.Shade)
+		getunitdata .Shade, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Shade = 0;
+	if (.Shade != .@last) {
+		if (.@last)
+			callfunc "F_BroodLeft", .@last, true;
+		callsub S_ShadeRested;
+	}
+	if (!.Shade)
+		return;
+	if (.JudgeAt) {
+		callsub S_Judge;
+		return;
+	}
+	if (.@mob[UMOB_HP] != .ShadeHp) {
+		.ShadeHp = .@mob[UMOB_HP];
+		.ShadeIdle = 0;
+	} else if (.@mob[UMOB_HP] < .@mob[UMOB_MAXHP] && ++.ShadeIdle >= .IdleFor) {
+		setunitdata .Shade, UMOB_HP, .@mob[UMOB_MAXHP];
+		callfunc "F_BroodLeft", .Shade, true;
+		callsub S_ShadeRested;
+		return;
+	}
+	if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] || !.StageAt)
+		.StageAt = .Now;
+	if (.Now >= .StageAt + .StageFor && .@mob[UMOB_HP] <= max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.Stage])) {
+		if (.Stage == 2) {
+			setunitdata .Shade, UMOB_HPMARK, 0;
+			return;
+		}
+		.Stage++;
+		.StageAt = .Now;
+		callsub S_ShadeHold;
+		if (.Stage == 1) {
+			unittalk .Shade, "Pharaoh's Shade : Where is my court?";
+			callfunc "F_BroodCall", .Shade, .Map$, 31238, 2;
+			callfunc "F_BroodCall", .Shade, .Map$, 31231, 4;
+			return;
+		}
+		unittalk .Shade, "Pharaoh's Shade : Which of us will you bury?";
+		callfunc "F_BroodCall", .Shade, .Map$, 31706, 2;
+		.@n = getarraysize($@BroodGid);
+		.False[0] = $@BroodGid[.@n - 2];
+		.False[1] = $@BroodGid[.@n - 1];
+		.FalseHp[0] = .FalseHp[1] = 0;
+		setunitname .False[0], "Pharaoh's Shade";
+		setunitname .False[1], "Pharaoh's Shade";
+		mapannounce .Map$, "Three pharaohs stand in the court, and only one of them throws a shadow.", bc_map, 0xE8D090;
+		return;
+	}
+	if (.Stage == 2) {
+		callsub S_Shadows, .@mob[UMOB_X], .@mob[UMOB_Y];
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID])
+		return;
+	.Decree = (.Decree + 1) % .DecreeEvery;
+	if (.Decree == 8)
+		callsub S_Decree, .@mob[UMOB_X], .@mob[UMOB_Y];
+	return;
+
+// S_ShadeHold: the HP this stage's hits stop at. The last one's is 1, so he can't die before his time.
+S_ShadeHold:
+	getunitdata .Shade, .@mob;
+	setunitdata .Shade, UMOB_HPMARK, max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.Stage]);
+	return;
+
+// S_ShadeRested: a new fight, from the first stage.
+S_ShadeRested:
+	.Stage = .StageAt = .JudgeAt = .Decree = .ShadeIdle = 0;
+	deletearray .False;
+	if (.Shade) {
+		callsub S_ShadeHold;
+		setunitdata .Shade, UMOB_MODE, getmonsterinfo(31241, MOB_MODE);
+	}
+	return;
+
+// S_Decree <x>, <y>: he stands still, and the squares (.SquareX, .SquareY) light up, each within 7 cells of somebody.
+S_Decree:
+	for (.@i = 0; .@i < 3; .@i++) {
+		.@aid = callfunc("F_Living", .Map$, getarg(0), getarg(1), .DecreeReach);
+		if (!.@aid)
+			return;
+		getmapxy .@m$, .@px, .@py, BL_PC, .@aid;
+		.SquareX[.@i] = .@px;
+		.SquareY[.@i] = .@py;
+		for (.@try = 0; .@try < 30; .@try++) {
+			.@x = .@px + rand(-7, 7);
+			.@y = .@py + rand(-7, 7);
+			if (distance(.@x, .@y, .@px, .@py) >= 3 && checkcell(.Map$, .@x - 1, .@y - 1, cell_chkpass) &&
+				checkcell(.Map$, .@x + 1, .@y - 1, cell_chkpass) && checkcell(.Map$, .@x - 1, .@y + 1, cell_chkpass) &&
+				checkcell(.Map$, .@x + 1, .@y + 1, cell_chkpass) && checkcell(.Map$, .@x, .@y, cell_chkpass)) {
+				.SquareX[.@i] = .@x;
+				.SquareY[.@i] = .@y;
+				break;
+			}
+		}
+		movenpc "#vkdecree" + .@i, .SquareX[.@i], .SquareY[.@i];
+	}
+	.JudgeAt = .Now + 3;
+	callfunc "F_BossHold", .Shade;
+	unittalk .Shade, "Pharaoh's Shade : Stand in my light, or be judged!";
+	callsub S_Light;
+	return;
+
+S_Light:
+	for (.@i = 0; .@i < 3; .@i++)
+		specialeffect EF_MAGNUS, AREA, "#vkdecree" + .@i;
+	return;
+
+S_Judge:
+	if (.Now < .JudgeAt) {
+		callsub S_Light;
+		return;
+	}
+	.JudgeAt = 0;
+	getunitdata .Shade, .@mob;
+	setunitdata .Shade, UMOB_MODE, getmonsterinfo(31241, MOB_MODE);
+	.@n = getareaunits(BL_PC, .Map$, .@mob[UMOB_X] - .DecreeReach, .@mob[UMOB_Y] - .DecreeReach,
+		.@mob[UMOB_X] + .DecreeReach, .@mob[UMOB_Y] + .DecreeReach, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		.@lit = false;
+		for (.@j = 0; .@j < 3; .@j++)
+			if (distance(.@x, .@y, .SquareX[.@j], .SquareY[.@j]) <= 1)
+				.@lit = true;
+		if (!.@lit)
+			callfunc "F_Struck", .@aids[.@i], .DecreeHurt, "Judged. Stand in one of the three lights when he speaks.";
+	}
+	return;
+
+// S_Shadows <x>, <y>: the shadow under the real one, every other second, and what a hit on a false one gives him.
+S_Shadows:
+	if (.Now % 2) {
+		movenpc "#vkshadow", getarg(0), getarg(1);
+		specialeffect EF_DARKCASTING, AREA, "#vkshadow";
+	}
+	for (.@i = 0; .@i < 2; .@i++) {
+		deletearray .@false;
+		if (.False[.@i] && unitexists(.False[.@i]))
+			getunitdata .False[.@i], .@false;
+		.@hit = .FalseHp[.@i] && .@false[UMOB_HP] < .FalseHp[.@i];
+		.FalseHp[.@i] = .@false[UMOB_HP];
+		if (!.@hit)
+			continue;
+		getunitdata .Shade, .@mob;
+		.@most = .@mob[UMOB_MAXHP] / 100 * .Mark[1];
+		.@hp = .@mob[UMOB_HP] + .@mob[UMOB_MAXHP] / 50;
+		setunitdata .Shade, UMOB_HP, min(.@hp, .@most);
+		unittalk .Shade, "Pharaoh's Shade : *a wound of his closes*";
+	}
+	return;
+
+//===== Race to the Tomb ======================================
+// Every hour at :40 Vex's crew breaks into one of four tombs, in turn, and is through in .RaceLasts seconds (.RaceEnd
+// is when, or 0). Nine of the dead stand in the way (.Guard), of the crew and of everybody else: once they're down, the
+// Hoard is open until .HoardTill for whoever helped (.Helped, by account ID, is the race they helped in; F_ValleyKill).
+// Everybody who helped in a race that's lost gets a Sun Coin.
+OnMinute40:
+	if (.RaceEnd)
+		end;
+	callsub S_HoardShut;
+	.Now = gettimetick(2);
+	.RaceEnd = .Now + .RaceLasts;
+	.Tomb = gettime(DT_HOUR) % 4;
+	.Dug = 0;
+	.@x = .TombX[.Tomb];
+	.@y = .TombY[.Tomb];
+	setarray .@dx, 2, -2, -1;
+	setarray .@dy, 0, 1, -2;
+	for (.@i = 0; .@i < 3; .@i++) {
+		movenpc .Crew$[.@i], .@x + .@dx[.@i], .@y + .@dy[.@i];
+		enablenpc .Crew$[.@i];
+	}
+	areamonster .Map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", 31231, 5;
+	copyarray .Guard[0], $@mobid[0], 5;
+	areamonster .Map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "--ja--", 31235, 4;
+	copyarray .Guard[5], $@mobid[0], 4;
+	for (.@i = 0; .@i < 9; .@i++) {
+		getunitdata .Guard[.@i], .@mob;
+		setunitdata .Guard[.@i], UMOB_MODE, .@mob[UMOB_MODE] | MD_NORANDOMWALK;
+	}
+	mapannounce .Map$, "Vex Calloway's crew is digging into the " + .Tomb$[.Tomb] + " tomb, and its dead are up in " +
+		"arms! Put them down and take the Hoard before the crew's in.", bc_map, 0xFFD27F;
+	viewpointmap .Map$, 1, .@x, .@y, 255, 0xFFD27F;
+	end;
+
+// S_Race: a second of the race.
+S_Race:
+	if (.HoardTill && .Now >= .HoardTill)
+		callsub S_HoardShut;
+	if (!.RaceEnd)
+		return;
+	for (.@i = 0; .@i < 9; .@i++) {
+		deletearray .@mob;
+		if (unitexists(.Guard[.@i]))
+			getunitdata .Guard[.@i], .@mob;
+		if (.@mob[UMOB_HP] > 0)
+			.@left++;
+	}
+	if (!.@left) {
+		mapannounce .Map$, "Vex Calloway : That was MY tomb! ... Fine. Fine! Next hour. Bring a snack.", bc_map,
+			0xFFD27F;
+		.HoardTill = .Now + .HoardFor;
+		movenpc "Sarcophagus Hoard#vk", .TombX[.Tomb], .TombY[.Tomb] + 2;
+		enablenpc "Sarcophagus Hoard#vk";
+		callsub S_CrewGone;
+		return;
+	}
+	.@done = 100 - (.RaceEnd - .Now) * 100 / .RaceLasts;
+	if (.Now >= .RaceEnd) {
+		mapannounce .Map$, "Vex Calloway : And we're in! Thanks for keeping them busy. I mean that. I'm not sharing, " +
+			"but I mean it.", bc_map, 0xFFD27F;
+		callsub S_RaceLost;
+		callsub S_CrewGone;
+		viewpointmap .Map$, 2, 0, 0, 255, 0xFFD27F;
+		return;
+	}
+	if (.Now % 5 == 0)
+		showscript "Tomb: " + .@done + "% open", getnpcid(0, .Crew$[0]);
+	if (.@done >= (.Dug + 1) * 100 / 8 && .Dug < 7)
+		npctalk .Dig$[.Dug++], .Crew$[0];
+	return;
+
+// S_RaceLost: a Sun Coin for everybody here who helped.
+S_RaceLost:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.Helped[.@aids[.@i]] != .RaceEnd)
+			continue;
+		attachrid .@aids[.@i];
+		if (checkweight(60594, 1)) {
+			getitem 60594, 1;	// Sun Coin
+			dispbottom "One of the crew throws you a Sun Coin on the way out. \"For the trouble.\"", 0xFFD27F;
+		} else
+			dispbottom "One of the crew throws you a Sun Coin, but you don't have room for it.", 0xFFD27F;
+		detachrid;
+	}
+	return;
+
+// S_CrewGone: the crew leaves, and the guardians who are still up lie down again.
+S_CrewGone:
+	for (.@i = 0; .@i < 3; .@i++)
+		disablenpc .Crew$[.@i];
+	for (.@i = 0; .@i < 9; .@i++)
+		if (unitexists(.Guard[.@i]))
+			removemonster .Guard[.@i];
+	deletearray .Guard;
+	.LastRace = .RaceEnd;
+	.RaceEnd = 0;
+	return;
+
+S_HoardShut:
+	if (!.HoardTill)
+		return;
+	.HoardTill = 0;
+	disablenpc "Sarcophagus Hoard#vk";
+	viewpointmap .Map$, 2, 0, 0, 255, 0xFFD27F;
+	return;
+
+//===== The Patrol Map =======================================
+// S_Map: every 5 seconds, where the squads are for whoever has the Patrol Map (60661), and where the Hierophant's is
+// for whoever is on Broken Formation. .At[<squad>] is x * 1000 + y, or 0 while it's down.
+S_Map:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		.@all = countitem(60661);
+		.@quest = checkquest(92057) == 1;
+		if (.@all || .@quest)
+			for (.@k = 0; .@k < 8; .@k++) {
+				if (!.@all && .@k != .Captain)
+					continue;
+				.@high = .@k == .Captain && .Hierophant;
+				viewpoint .At[.@k] && (.@all || .@high && !A2Standard) ? 1 : 2, .At[.@k] / 1000, .At[.@k] % 1000,
+					247 + .@k, .@high ? 0xFF8060 : 0xE8D090;
+			}
+		detachrid;
+	}
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	callfunc "F_ValleyShow";
+	callfunc "F_ValleyMarks";
+	if (.RaceEnd || .HoardTill)
+		viewpoint 1, .TombX[.Tomb], .TombY[.Tomb], 255, 0xFFD27F;
+	if (@valley)
+		end;
+	@valley = true;
+	addtimer rand(240, 420) * 1000, "Valley::OnMoment";
+	end;
+
+// OnMoment: a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@valley = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "Valley::OnMoment";
+	if (!Hp)
+		end;
+	switch (rand(5)) {
+	case 0:
+		dispbottom "Marching feet, somewhere out of sight. They stop when you stop.", 0xE8D090;
+		break;
+	case 1:
+		dispbottom "Behind you, a tomb door grinds open. Then it grinds shut again.", 0xE8D090;
+		break;
+	case 2:
+		dispbottom "Something glints in the sand: a pry bar, brand new. Somebody left in a hurry.", 0xE8D090;
+		break;
+	case 3:
+		dispbottom "You're sure that obelisk was on the left a minute ago.", 0xE8D090;
+		break;
+	case 4:
+		dispbottom "A voice counts under the sand, slowly. It's somewhere past nine thousand.", 0xE8D090;
+		break;
+	}
+	end;
+}
+a2_fild05,1,1,0	script	#vkshadow	HIDDEN_NPC,{
+	end;
+}
+a2_fild05,1,1,0	duplicate(#vkshadow)	#vkwall	HIDDEN_NPC
+a2_fild05,1,1,0	duplicate(#vkshadow)	#vkdecree0	HIDDEN_NPC
+a2_fild05,1,1,0	duplicate(#vkshadow)	#vkdecree1	HIDDEN_NPC
+a2_fild05,1,1,0	duplicate(#vkshadow)	#vkdecree2	HIDDEN_NPC
+
+// F_GorgonSeen <change>: Don't Look (92058): A2Gorgons counts up with every Gorgon the attached player beats, and being
+// turned to stone costs two.
+function	script	F_GorgonSeen	{
+	if (checkquest(92058) != 1 || A2Gorgons >= 10)
+		return;
+	.@now = A2Gorgons + getarg(0);
+	A2Gorgons = max(0, .@now);
+	showscript "Gorgons: " + A2Gorgons + " of 10", getcharid(3), SELF;
+	if (A2Gorgons < 10)
+		return;
+	questinfo_refresh;
+	callfunc "F_ValleyMarks";
+	dispbottom "Ten Gorgons, and you still blink. Go and tell Inspector Farrow.", 0xE8D090;
+	return;
+}
+
+//===== The race's crew and the Hoard ========================
+a2_fild05,1,1,2	script	Vex Calloway#vk	4_M_YOYOROGUE,{
+	mes "[Vex Calloway]";
+	if (!A2Vex)
+		mes "Do I know you? No? Then you don't know me either, and nobody saw anything. ^0000FFVex Calloway^000000, " +
+			"since you ask.";
+	else if (A2Vex == 1)
+		mes "Oh, it's you! Good. It's no fun robbing a tomb when nobody minds.";
+	else
+		mes "You again! That's " + A2Vex + " I owe you. I'm keeping count. I'm not going to do anything about it, " +
+			"but I'm keeping count.";
+	mes "The rules are easy. If we're in first, it's ours. If ^0000FFthat lot^000000 is dead first, dead again I " +
+		"mean, you can have it, because I'm not standing where they stood.";
+	close;
+}
+a2_fild05,1,1,6	script	Crewman#vk	4_M_DST_TOUGH,{
+	mes "[Crewman]";
+	mes "Can't talk. Digging. If you want to help, there's a spare shovel. If you don't, there's still a spare shovel.";
+	close;
+}
+a2_fild05,1,1,0	script	Crewwoman#vk	4_F_ROGUE,{
+	mes "[Crewwoman]";
+	mes "Thirty tombs with that man, and he's never once held the lamp. He says he's ^0000FFthe vision^000000.";
+	close;
+}
+a2_fild05,1,1,4	script	Sarcophagus Hoard#vk	4_TREASURE_BOX,{
+	mes "[Sarcophagus Hoard]";
+	if (getvariableofnpc(.Helped[getcharid(3)], "Valley") != getvariableofnpc(.LastRace, "Valley")) {
+		mes "It belongs to whoever put its guardians down.";
+		close;
+	}
+	setarray .@from, 60653, 60654, 60093, 60095;	// Tarnished Legion Badge, Gorgon Scale, Grave Linen, Obelisk Shard
+	if (!checkweight(60594, 3, 60653, 4, 60654, 4, 60093, 4, 60095, 4, 60023, 1)) {
+		mes "You couldn't carry what's in it. Make some room, and be quick. The lid's already sliding shut.";
+		close;
+	}
+	set getvariableofnpc(.Helped[getcharid(3)], "Valley"), 0;
+	getitem 60594, 3;	// Sun Coin
+	for (.@i = 0; .@i < 4; .@i++)
+		getitem .@from[rand(4)], 1;
+	if (rand(10) == 0)
+		getitem 60023, 1;	// Silver Key
+	A2Vex++;
+	mes "You were faster. Under the lid there's a note, very neatly written: \"IOU one hoard. V. C.\"";
+	close;
+}
+
+//===== The tombs ============================================
+// Eight tombs. The first four are robbed: each has a clue for The Tomb Robber (92004), a bit of A2Tombs, and the last
+// one a character finds is where the robber waits (A2RobTomb is its number, plus 1). Walking up to any of the eight
+// draws it on the map for Charting the Dead (92059, A2Chart).
+//
+// Only one robber is out on the server at a time ($@VkRobber), and he drops the Broken Pharaoh Emblem for a character
+// on the quest. If he's already out and not fighting anyone, he's called back to the tomb.
+-	script	KingsTomb	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	.@bit = 1 << .@k;
+	mes "[Old Tomb]";
+	if (checkquest(92004) != 1 || .@k > 3) {
+		mes .Epitaph$[.@k];
+		close;
+	}
+	if (!(A2Tombs & .@bit)) {
+		A2Tombs |= .@bit;
+		if (A2Tombs == 15) {
+			A2RobTomb = .@k + 1;
+			callfunc "F_ClueNotes", 97034, true;
+		}
+		questinfo_refresh;
+		dispbottom "Robbed tombs searched: " + callfunc("F_BitCount", A2Tombs) + " of 4." + (A2Tombs == 15 ? " The " +
+			"clues are in your quest log." : " Still to search: " + callfunc("F_PiecesLeft", 92004) + "."), 0xE8D090;
+	}
+	mes .Clue$[.@k];
+	if (A2RobTomb != .@k + 1 || F_Have(7113))
+		close;
+	next;
+	mes "[Old Tomb]";
+	if ($@VkRobber && unitexists($@VkRobber))
+		getunitdata $@VkRobber, .@robber;
+	if (.@robber[UMOB_HP] > 0 && .@robber[UMOB_TARGETID]) {
+		mes "Fresh tracks lead away from here. The ^0000FFrobber^000000 is out in the valley, and he's already in a " +
+			"fight.";
+		close;
+	}
+	mes "^777777Something scrapes behind the coffin. Somebody is trying very hard to breathe quietly.^000000";
+	next;
+	if (select("Look behind the coffin:Leave") == 2)
+		close;
+	close2;
+	getmapxy .@map$, .@x, .@y, BL_NPC;
+	// Somebody else could have found him while the menu was open.
+	deletearray .@robber;
+	if ($@VkRobber && unitexists($@VkRobber))
+		getunitdata $@VkRobber, .@robber;
+	if (.@robber[UMOB_HP] > 0) {
+		if (!.@robber[UMOB_TARGETID])
+			unitwarp $@VkRobber, .@map$, .@x, .@y;
+	} else {
+		monster .@map$, .@x, .@y, "--ja--", 31084, 1;
+		$@VkRobber = $@mobid[0];
+	}
+	unittalk $@VkRobber, "Tomb Robber : I was here first! Finders keepers!";
+	end;
+
+OnTouch:
+	.@bit = 1 << atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(92059) != 1 || A2Chart & .@bit)
+		end;
+	A2Chart |= .@bit;
+	questinfo_refresh;
+	dispbottom "Tombs on the chart: " + callfunc("F_BitCount", A2Chart) + " of 8." + (A2Chart == 255 ? " The " +
+		"Cartographer will want to see this." : " Still to visit: " + callfunc("F_PiecesLeft", 92059) + "."), 0xE8D090;
+	end;
+
+OnInit:
+	setarray .Epitaph$,
+		"\"Here lies the royal cupbearer, who tasted everything first. It was the soup.\"",
+		"\"Here lies the queen's hairdresser. Do not look her clients in the eye.\"",
+		"\"Here lie two brothers who shared everything. They would like you to know that it was the older one's " +
+		"idea.\"",
+		"\"Here lies the keeper of the west gate. It is still shut.\"",
+		"\"Here lies a general who never lost a battle. He was late to all of them.\"",
+		"\"Here lies the man who raised the obelisks. He asks that you leave them where they are, for once.\"",
+		"\"Here lies the king's food. The king lies further south, and he is hungry.\"",
+		"\"Here lies nobody yet. Inquire within.\"";
+	setarray .Clue$,
+		"^777777The seal over the door is broken straight through. You press the pieces together: ^0000FFseven rings " +
+			"around a sun^777777. It's the same seal as on the plates of the Sun Road.^000000",
+		"^777777The lid's off, and the soldier's gone. His ^0000FFgold is still here^777777, rings, collar and all. " +
+			"Whoever broke in took the seal from the door, and nothing else.^000000",
+		"^777777There's a ^0000FFcoin^777777 on the floor, old and green, and the sand under it is " +
+			"^0000FFwet^777777. You taste your finger. Salt. The nearest sea is a week from here.^000000",
+		"^777777Somebody dropped a ^0000FFlist^777777, in very neat writing. \"Flats, done. Wastes, done. Valley, " +
+			"nearly. Then DOWN.\" At the bottom there's a small drawing of a man in goggles, winking.^000000";
+	// The template itself has no place on a map.
+	if (strnpcinfo(2) == "")
+		end;
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	.@mark$ = "checkquest(92059) == 1 && !(A2Chart & " + (1 << .@k) + ")";
+	if (.@k < 4)
+		.@mark$ += " || checkquest(92004) == 1 && (!(A2Tombs & " + (1 << .@k) + ") || A2RobTomb == " + (.@k + 1) +
+			" && !F_Have(7113, 1))";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, .@mark$;
+	end;
+}
+a2_fild05,150,300,4	duplicate(KingsTomb)	Robbed Tomb#vk0	4_NFCOFFIN,2,2
+a2_fild05,255,195,4	duplicate(KingsTomb)	Robbed Tomb#vk1	4_NFCOFFIN,2,2
+a2_fild05,292,103,4	duplicate(KingsTomb)	Robbed Tomb#vk2	4_NFCOFFIN,2,2
+a2_fild05,62,192,4	duplicate(KingsTomb)	Robbed Tomb#vk3	4_NFCOFFIN,2,2
+a2_fild05,71,354,4	duplicate(KingsTomb)	Old Tomb#vk4	4_NFCOFFIN,2,2
+a2_fild05,330,310,4	duplicate(KingsTomb)	Old Tomb#vk5	4_NFCOFFIN,2,2
+a2_fild05,120,60,4	duplicate(KingsTomb)	Old Tomb#vk6	4_NFCOFFIN,2,2
+a2_fild05,100,18,4	duplicate(KingsTomb)	Old Tomb#vk7	4_NFCOFFIN,2,2
+
+//===== Inspector Farrow =====================================
+// The Robbed Tombs is four quests: The Tomb Robber (92004), What He Knows (92054, the robber's own dialog below), The
+// Stolen Seal (92055) and What Stirs (92056). Someone who finished The Tomb Robber before the story was here goes on
+// from there. Broken Formation (92057, A2Standard) and Don't Look (92058, A2Gorgons) are his side quests, and he has
+// what the bosses leave made into something better.
+a2_fild05,165,212,4	script	Inspector Farrow#vk	4_M_MANAGER,{
+	mes "[Inspector Farrow]";
+	if (checkquest(92004) == 1 && F_Have(7113)) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		F_Take(7113, 1);	// Broken Pharaoh Emblem
+		completequest 92004;
+		callfunc "F_SideGear", 3;
+		getexp 55000, 40000;
+		Zeny += 20000;
+		callfunc "F_ValleyShow";
+		questinfo_refresh;
+		mes "The royal emblem. And one robber, slightly used. He's sitting ^0000FFbehind my tent^000000. I've tied " +
+			"his boots together, which I find is enough.";
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		next;
+		mes "[Inspector Farrow]";
+		mes "I've asked him three questions, and he's told me three different names. He doesn't talk to the Archive. " +
+			"He might ^0000FFtalk to you^000000.";
+		close;
+	}
+	if (checkquest(92055) == 1 && checkquest(92055, HUNTING) == 2) {
+		completequest 92055;
+		getexp 36000, 30000;
+		callfunc "F_ValleyMarks";
+		questinfo_refresh;
+		mes "^777777Farrow unrolls the map on the sand, and lights his pipe, and forgets to smoke it.^000000";
+		mes "Seven seals. Six are crossed out. The seventh isn't in this valley. It's ^0000FFunder^000000 it.";
+		close;
+	}
+	if (checkquest(92056) == 1 && checkquest(92056, HUNTING) == 2)
+		callsub S_End;
+	if (checkquest(92057) == 1 && A2Standard) {
+		callfunc "F_SideDone", 92057, "#ValleyLegacy", 2, 100, "Broken Formation";
+		callfunc "F_GetUnique", 61625;	// Hierophant's Standard
+		getexp 36000, 30000;
+		questinfo_refresh;
+		mes "Six down, and the standard with them. I watched through the glass. I may have clapped.";
+		mes "Keep it. I had it fitted with a ^0000FFgrip^000000. It's still a standard: it works best with ^0000FF" +
+			"somebody next to you^000000.";
+		close;
+	}
+	if (checkquest(92058) == 1 && A2Gorgons >= 10) {
+		callfunc "F_SideDone", 92058, "#ValleyLegacy", 4, 100, "Don't Look";
+		getitem 60660, 1;	// Gorgon-Glass Goggles
+		getexp 34000, 28000;
+		callfunc "F_ValleyMarks";
+		questinfo_refresh;
+		mes "Ten. And you can still bend your knees. Go on, show me. ... Thank you.";
+		mes "These are ^0000FFGorgon-Glass Goggles^000000. The Archive ground them out of an eye. I didn't ask " +
+			"whose. Her look will still catch you, but only for ^0000FFhalf as long^000000.";
+		close;
+	}
+	if (checkquest(92004) == -1 && checkquest(92045) == 2)
+		mes "You're the one ^0000FFCaptain Zenna^000000 wrote about. Four soldiers, a long way from home. I've got " +
+			"their addresses. Nobody's in.";
+	else if (checkquest(92056) == 2)
+		mes A2Robber == 2 ? "The valley's quiet. As quiet as it gets with that much marching. My report says you " +
+			"tripped, by the way, and he ran. Both of you signed it." : "The valley's quiet. As quiet as it gets " +
+			"with that much marching. Your robber's cataloging jars for the Archive. He's good at it. It's upsetting.";
+	else
+		mes "Inspector Farrow, Dunewatch Archive. One: mind the patrols. Two: don't sit on anything with a face.";
+	next;
+	switch (select(checkquest(92056) == 2 ? "" : "The Robbed Tombs", checkquest(92057) == 2 ? "" : "Broken Formation",
+		checkquest(92058) == 2 ? "" : "Don't Look", "How do I get past the squads?", "Can you have something made?",
+		"Goodbye")) {
+	case 1:
+		callsub S_Tombs;
+	case 2:
+		callsub S_Formation;
+	case 3:
+		callsub S_Look;
+	case 4:
+		mes "[Inspector Farrow]";
+		mes "You don't. You watch them go by. Eight squads, always on the same roads. Pick the one you want, and " +
+			"pick ^0000FFwhere^000000.";
+		mes "One: hit one and you've hit all five. Two: when two of them stand ^0000FFshoulder to shoulder^000000 " +
+			"a shield flashes over them, and they take ^0000FF30% less^000000. Pull them apart. Three: when a squad's " +
+			"gone, there's another on that road in twenty seconds. The dead are never short of dead.";
+		next;
+		mes "[Inspector Farrow]";
+		mes "And one squad has a ^0000FFpriest^000000 at the front. While he stands, his men take less still, and " +
+			"they get up again. I've written \"unfair\" in the margin.";
+		close;
+	case 5:
+		mes "[Inspector Farrow]";
+		mes "The Archive has a man for that. He never asks where I get it, and I never ask how he does it.";
+		next;
+		.@n = checkquest(92057) != 2 ? 3 : 4;
+		copyarray .@gear, .Gear, .@n;
+		copyarray .@recipe$, .Recipe$, .@n;
+		.@g = callfunc("F_TradeFor", "Inspector Farrow", .@gear, .@recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Inspector Farrow]";
+		mes "Sign here. And here. That one says you found it like this.";
+		close;
+	}
+	close;
+
+S_Tombs:
+	mes "[Inspector Farrow]";
+	if (checkquest(92004) == 1) {
+		if (A2RobTomb)
+			mes "Four tombs, four clues, and he was ^0000FFstill in the last one^000000? Go back and look behind the " +
+				"coffin. They always hide behind the coffin.";
+		else
+			mes "Four tombs have been opened. Still to search: ^0000FF" + callfunc("F_PiecesLeft", 92004) +
+				"^000000. Look at what's ^0000FFthere^000000, not only at what's gone.";
+		close;
+	}
+	if (checkquest(92054) == 1) {
+		mes "He's ^0000FFbehind the tent^000000. Ask him about ^0000FFwhat you found^000000 in the tombs. People " +
+			"will tell you anything once they think you know it already.";
+		close;
+	}
+	if (checkquest(92055) == 1) {
+		mes "The ^0000FFTomb Champion^000000 has the map. He holds court in the southwest. When he plants his blade, " +
+			"get to his ^0000FFside^000000. I've drawn the place on your map.";
+		close;
+	}
+	if (checkquest(92056) == 1) {
+		mes "^0000FFPharaoh's Shade^000000, in the far south. When he passes judgment, stand ^0000FFin the light" +
+			"^000000. I don't make the rules. He does, that's the trouble.";
+		close;
+	}
+	if (checkquest(92004) == -1) {
+		mes "Somebody is opening tombs. Four so far. Good locks, too. And a pharaoh's emblem is missing, and he's " +
+			"been very vocal about it.";
+		mes "Search the ^0000FFfour robbed tombs^000000, in any order. Whoever it is gets careless when he's in a " +
+			"hurry, and he's been in a hurry four times.";
+		mes "^777777(" + callfunc("F_PowerLine", 47, 52) + " He won't be alone when you find him.)^000000";
+		next;
+		if (select("I'll look into it:Not now") == 2)
+			close;
+		setquest 92004;
+		A2Tombs = A2RobTomb = 0;
+		mes "[Inspector Farrow]";
+		mes "I've marked them on your map. Touch everything. I'm supposed to say the opposite.";
+	} else if (checkquest(92054) == -1) {
+		mes "The robber you caught won't talk to me. I've been polite. I've been quiet. I've been quiet for " +
+			"^0000FFtwo hours^000000, and that usually does it.";
+		mes "Ask him about ^0000FFwhat you found in the tombs^000000. It's in your notes.";
+		next;
+		if (select("I'll question him:Not now") == 2)
+			close;
+		setquest 92054;
+		A2Asked = 0;
+		callfunc "F_ClueNotes", 97034, true;
+		callfunc "F_ValleyShow";
+		mes "[Inspector Farrow]";
+		mes "He gets bored after ^0000FFthree questions^000000. So do I, but I hide it.";
+	} else if (checkquest(92055) == -1) {
+		mes A2Robber == 2 ? "He got away? Tied by the boots? ^777777Farrow writes something down, slowly.^000000 I'm " +
+			"going to write that you tripped. Both of you." : "He's asked for a cell with a window. I've told him " +
+			"it's a desert. He's asked for one without.";
+		mes "So they had a ^0000FFmap of the seals^000000, and the ^0000FFTomb Champion^000000 took it off them. I'd " +
+			"like it before somebody asks him for it nicely.";
+		next;
+		if (select("I'll get the map:Not now") == 2)
+			close;
+		setquest 92055;
+		mes "[Inspector Farrow]";
+		mes "He keeps his court in the southwest. At half his health he calls for his men. I'd stand somewhere else.";
+	} else {
+		mes "Seven seals, six of them broken. And it's all in one hand, the notes, the drawings, everything. " +
+			"^0000FFCalloway^000000 isn't robbing tombs. He's ^0000FFopening a door^000000, and I don't think he " +
+			"knows it.";
+		mes "Somebody down there might. ^0000FFPharaoh's Shade^000000, in the far south. He was the king's own " +
+			"blood. He doesn't take visitors, so you'll have to insist.";
+		next;
+		if (select("I'll insist:Not now") == 2)
+			close;
+		setquest 92056;
+		mes "[Inspector Farrow]";
+		mes "Listen to what he says ^0000FFat the end^000000. People are very honest at the end.";
+	}
+	callfunc "F_ValleyMarks";
+	questinfo_refresh;
+	close;
+
+// S_End: What Stirs is done, and so is the story.
+S_End:
+	callfunc "F_SideDone", 92056, "#ValleyLegacy", 1, 300, "The Robbed Tombs";
+	callfunc "F_QuestReward", 92056, 45, 52;
+	getexp 40000, 33000;
+	callfunc "F_ClueNotes", 97035, false;
+	callfunc "F_ValleyMarks";
+	questinfo_refresh;
+	mes "\"He calls for what is his.\" ^777777Farrow writes it down, and then looks at it for a long time.^000000";
+	mes "One: the king was never buried. Two: he was prepared, for coming back. Three: somebody's been taking the " +
+		"locks off, one tomb at a time, for money. I don't have a four. I don't want one.";
+	next;
+	mes "[Inspector Farrow]";
+	mes "The way down is in the ^0000FFfar north^000000 of the valley. It's called the ^0000FFSun King's Descent" +
+		"^000000, and the last seal's at the bottom of it.";
+	mes "I'd come with you. I have a knee. ^777777He points at it. It looks fine.^000000 Take this instead, it's " +
+		"from the evidence room. I'll say it was moths.";
+	close;
+
+S_Formation:
+	mes "[Inspector Farrow]";
+	if (checkquest(92057) == 1) {
+		mes "The priest, his four soldiers and their archer, ^0000FFall six within 30 seconds^000000 of the first. " +
+			"Too slow, and he stands them up again. You don't lose anything by that but your temper.";
+		mes "His squad walks the eastern road, and your map shows where. If there's no priest with it, he's fallen, " +
+			"and he'll be back within a quarter of an hour.";
+		close;
+	}
+	mes "There's a priest out there who marches with his men. The ^0000FFTomb Hierophant^000000. You cut one down, " +
+		"and he tells it to get up, and it ^0000FFdoes^000000. I've seen sergeants who'd weep.";
+	mes "He carries the regiment's ^0000FFstandard^000000. Put down ^0000FFall six of them^000000, him, four " +
+		"soldiers and the archer, within ^0000FF30 seconds^000000, and there's nobody left to pick it up.";
+	next;
+	if (select("Consider it broken:Not now") == 2)
+		close;
+	setquest 92057;
+	A2Standard = false;
+	questinfo_refresh;
+	mes "[Inspector Farrow]";
+	mes "Thin them out evenly, and drop them together. That's from the manual. I've never done it. I've read it, " +
+		"though.";
+	close;
+
+S_Look:
+	mes "[Inspector Farrow]";
+	if (checkquest(92058) == 1) {
+		mes "You've put down ^0000FF" + A2Gorgons + " of 10^000000. Every time one of them turns you to stone, I take " +
+			"two off.";
+		mes "When her eyes ^0000FFglow^000000 you've got two seconds. ^0000FFGet behind her^000000.";
+		close;
+	}
+	mes "You'll have seen the statues, in the middle of the valley. Good work. Very lifelike. That one on the left " +
+		"used to be my assistant.";
+	mes "Put down ^0000FF10 Gorgons^000000 for me. Every time one of them ^0000FFturns you to stone^000000, I take " +
+		"two off the count. I want to know that it can be done. I'd like to tell his mother something.";
+	next;
+	if (select("I won't look:Not now") == 2)
+		close;
+	setquest 92058;
+	A2Gorgons = 0;
+	callfunc "F_ValleyMarks";
+	questinfo_refresh;
+	mes "[Inspector Farrow]";
+	mes "Her eyes glow first. ^0000FFTwo seconds^000000. Be behind her by then, or out of her reach.";
+	close;
+
+OnInit:
+	// What the bosses leave makes their own uniques, and another standard after Broken Formation.
+	setarray .Gear, 61299, 61300, 61301, 61625;
+	setarray .Recipe$, "60655 5 60095 10", "60656 5 60093 10", "60657 5 60654 10", "60656 5 60653 25";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 47 && (checkquest(92004) == -1 || checkquest(92057) == -1 || " +
+		"checkquest(92058) == -1 || checkquest(92004) == 2 && checkquest(92054) == -1 || checkquest(92054) == 2 && " +
+		"checkquest(92055) == -1 || checkquest(92055) == 2 && checkquest(92056) == -1)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92004) == 1 && F_Have(7113, 1) >= 1 || checkquest(92055) == 1 " +
+		"&& checkquest(92055, HUNTING) == 2 || checkquest(92056) == 1 && checkquest(92056, HUNTING) == 2 || " +
+		"checkquest(92057) == 1 && A2Standard || checkquest(92058) == 1 && A2Gorgons >= 10";
+	end;
+}
+
+//===== The captured robber ==================================
+// What He Knows (92054): three questions to a talk out of six, and three of the six are about what's in the tombs. Two
+// of those (a bit each in A2Asked, kept between talks) and he tells it all. Then he's handed over (A2Robber 1) or let
+// go (2). Only characters who've caught him see him, and nobody who has let him go (F_ValleyShow).
+a2_fild05,170,212,3	script	The Robber#vk	4_M_LGTPOOR,{
+	mes "[The Robber]";
+	if (checkquest(92054) != 1) {
+		mes A2Robber ? "It's not so bad. There's soup. Don't tell the Inspector I said that, he thinks I'm suffering." :
+			"I've got nothing to say. And I've said it to three people already.";
+		close;
+	}
+	for (.@asked = 0; .@asked < 3 && callfunc("F_BitCount", A2Asked) < 2; .@asked++) {
+		mes .@asked ? "Is that all?" : A2Asked ? "You again. Where were we? No, don't tell me." :
+			"I want it written down that I was ^0000FFhit^000000. With a ^0000FFweapon^000000.";
+		mes "^777777(" + (3 - .@asked) + " question" + (.@asked == 2 ? "" : "s") + " left before he gets " +
+			"bored.)^000000";
+		next;
+		.@menu$ = "";
+		for (.@i = 0; .@i < 6; .@i++)
+			.@menu$ += (.@i ? ":" : "") + (.@i < 3 && A2Asked & 1 << .@i ? "" : .Ask$[.@i]);
+		.@q = select(.@menu$) - 1;
+		mes "[The Robber]";
+		mes .Answer$[.@q];
+		if (.@q < 3)
+			A2Asked |= 1 << .@q;
+		next;
+		mes "[The Robber]";
+	}
+	if (callfunc("F_BitCount", A2Asked) < 2) {
+		mes "That's three. I'm bored now. Come back when you've got a ^0000FFgood one^000000.";
+		close;
+	}
+	mes "All right! All right. You know most of it anyway. It's ^0000FFCalloway's^000000 job. He opens the tombs, " +
+		"takes the seal, and leaves the rest. And he sells the seals to somebody who pays in ^0000FFold, wet " +
+		"coins^000000 and ^0000FFnever comes ashore^000000.";
+	mes "I don't know who. Vex doesn't either, and it's starting to bother him. You can tell. He hums.";
+	next;
+	mes "[The Robber]";
+	mes "There's a ^0000FFmap of the seals^000000, too. There was. That big dead one with the sword took it off me. " +
+		"The ^0000FFChampion^000000. I threw it at him and ran. I'd do it again.";
+	mes "So. You could hand me over. Or you could look at the sky for a minute, because it's a ^0000FFvery^000000 " +
+		"nice sky, and I could tell you the name of a boat.";
+	next;
+	.@choice = select("Hand him over to Farrow:Look at the sky:Not yet");
+	mes "[The Robber]";
+	if (.@choice == 3) {
+		mes "Take your time. I'm not going anywhere. I've tried.";
+		close;
+	}
+	if (!checkweight(60657 + .@choice, 1)) {
+		mes "Your bag's full. I notice bags. Make some room first, and then do this properly.";
+		close;
+	}
+	completequest 92054;
+	A2Robber = .@choice;
+	getexp 24000, 20000;
+	callfunc "F_ClueNotes", 97034, false;
+	callfunc "F_ClueNotes", 97035, true;
+	if (.@choice == 1) {
+		getitem 60658, 1;	// Royal Archive Seal
+		questinfo_refresh;
+		mes "Worth a try. Nobody ever looks at the sky.";
+		next;
+		mes "[Inspector Farrow]";
+		mes "I heard that. All of it. This tent's very thin. Here, the ^0000FFRoyal Archive Seal^000000. It means " +
+			"you're one of us. The dead ^0000FFhate^000000 it.";
+		close;
+	}
+	callfunc "F_ClueNotes", 97036, true;
+	getitem 60659, 1;	// Robber's Lockpick
+	mes "The ^0000FFCold Lantern^000000. That's the boat. I only saw it once, a long way out, and there wasn't " +
+		"anybody on it, and it was ^0000FFturning around^000000.";
+	mes "And here. My lucky ^0000FFpick^000000. I'm giving it up. The job, I mean. Look, a cloud!";
+	next;
+	mes "^777777You look. There's no cloud. When you look down again there's a pair of boots, tied together, and " +
+		"nobody in them.^000000";
+	close2;
+	callfunc "F_ValleyShow";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	setarray .Ask$, "Why did you leave the gold?", "Who pays you in wet coins?", "Whose list is this?",
+		"What's your name?", "Aren't you ashamed?", "Do you know what they do to robbers?";
+	setarray .Answer$,
+		"You noticed that? Nobody notices that. Gold's ^0000FFheavy^000000. We don't get paid for gold. We get paid " +
+			"for the ^0000FFseal on the door^000000, and it has to be in one piece, and I dropped mine.",
+		"Where did you- ... It's always wet. The money. Old, and green, out of a bucket. I put some in my boot once, " +
+			"and it was ^0000FFstill wet^000000 a week later.",
+		"That's not mine. My writing's terrible. He puts that little drawing on ^0000FFeverything^000000. He signed " +
+			"my wages with it.",
+		"Lord Pemberton the Third. No? Hassan. Hassan Smith. All right, what name have you got ^0000FFdown^000000? " +
+			"That one. I'm that one.",
+		"Constantly. It's exhausting. Ask me something else.",
+		"Yes. He's told me. Twice, and with dates. It's not the threat you think it is, it's just very ^0000FFlong" +
+			"^000000.";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92054) == 1";
+	end;
+}
+
+// F_ValleyShow: whether the attached player sees the captured robber.
+function	script	F_ValleyShow	{
+	if (strcharinfo(3) != "a2_fild05")
+		return;
+	if (checkquest(92004) == 2 && A2Robber != 2)
+		cloakoffnpcself "The Robber#vk";
+	else
+		cloakonnpcself "The Robber#vk";
+	return;
+}
+
+// F_ValleyMarks: marks on the attached player's minimap where The Stolen Seal, What Stirs and Don't Look happen.
+function	script	F_ValleyMarks	{
+	if (strcharinfo(3) != "a2_fild05")
+		return;
+	setarray .@on, checkquest(92055) == 1 && checkquest(92055, HUNTING) != 2, checkquest(92056) == 1 &&
+		checkquest(92056, HUNTING) != 2, checkquest(92058) == 1 && A2Gorgons < 10;
+	setarray .@x, 150, 120, 250;	// the Champion's court, the Shade's and the Gorgons'
+	setarray .@y, 100, 30, 205;
+	for (.@i = 0; .@i < 3; .@i++)
+		viewpoint .@on[.@i] ? 1 : 2, .@x[.@i], .@y[.@i], 244 + .@i, 0xFFD27F;
+	return;
+}
+
+// F_ValleyKill (a kill hook, killhook.txt): who helped with the tomb's guardians in the race, Don't Look's Gorgons,
+// what Pharaoh's Shade says at the end of What Stirs, and, all over Act 2, the Robber's Lockpick, which finds a Bronze
+// Key on an elite now and then.
+function	script	F_ValleyKill	{
+	.@map$ = strcharinfo(3);
+	.@valley = .@map$ == "a2_fild05";
+	.@race = getvariableofnpc(.RaceEnd, "Valley");
+	if (!.@valley || !.@race || inarray(getvariableofnpc(.Guard, "Valley"), killedgid) < 0)
+		.@race = 0;
+	.@pick = getarg(3) == 1 && inarray($@A2Maps$, .@map$) >= 0;
+	if (!.@valley && !.@pick)
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		.@aid = getelementofarray(getarg(4), .@i);
+		attachrid .@aid;
+		if (.@race)
+			set getvariableofnpc(.Helped[.@aid], "Valley"), .@race;
+		if (getarg(0) == 31237)
+			callfunc "F_GorgonSeen", 1;
+		if (getarg(0) == 31239 || getarg(0) == 31241)
+			callfunc "F_ValleyMarks";
+		if (getarg(0) == 31241 && checkquest(92056) == 1)
+			dispbottom "Pharaoh's Shade : He wakes. Under us, he wakes, and he calls for what is his. Who has been " +
+				"giving away his locks?", 0xE8D090;
+		if (!.@pick || !countitem(60659) || rand(100) >= 3)
+			continue;
+		if (rand(100) >= callfunc("F_OverLevel", BaseLevel - getarg(6)) || !checkweight(60022, 1))
+			continue;
+		getitem 60022, 1;	// Bronze Key
+		dispbottom "The Robber's Lockpick twitches in your bag. There was a Bronze Key on that one.", 0xFFD27F;
+	}
+	return;
+}
+
+//===== Charting the Dead ====================================
+// The Cartographer's second spot, once The Surveyor's Cairns (92007) is done. A visit to each of the eight tombs
+// (A2Chart).
+a2_fild05,42,255,5	script	Cartographer#vk	4_M_MIDDLE1,{
+	mes "[Cartographer]";
+	if (checkquest(92007) != 2) {
+		mes "I'm not here. I'm in the Windswept Wastes, waiting for somebody to check my ^0000FFcairns^000000. This " +
+			"is my lunch break.";
+		close;
+	}
+	if (checkquest(92059) == 2) {
+		mes "The chart's selling well. People don't buy it to find the tombs, mind you. They buy it to walk ^0000FF" +
+			"around^000000 them.";
+		close;
+	}
+	if (checkquest(92059) == 1) {
+		if (A2Chart != 255) {
+			mes "That's " + callfunc("F_BitCount", A2Chart) + " of the 8 tombs. Still to visit: ^0000FF" +
+				callfunc("F_PiecesLeft", 92059) + "^000000.";
+			close;
+		}
+		if (!checkweight(60661, 1, 60022, 1)) {
+			mes "You couldn't carry what I've got for you. Make some room first.";
+			close;
+		}
+		callfunc "F_SideDone", 92059, "#ValleyLegacy", 8, 100, "Charting the Dead";
+		getitem 60661, 1;	// Patrol Map
+		getitem 60022, 1;	// Bronze Key
+		getexp 30000, 25000;
+		questinfo_refresh;
+		mes "All eight! And your handwriting's better than mine. Here, I've made you a copy with something extra on " +
+			"it.";
+		mes "I've been sitting here for a week, watching those squads. They always walk the same roads. Keep this " +
+			"^0000FFPatrol Map^000000 in your bag, and your minimap shows you ^0000FFwhere every squad is^000000.";
+		close;
+	}
+	mes "You found my cairns! Then you can find tombs. They're bigger.";
+	mes "There are ^0000FFeight^000000 of them in this valley, and the last map of it was drawn by somebody who only " +
+		"ever found five. We think he's in one of the others. Walk up to ^0000FFall eight^000000, and I'll put them " +
+		"where they belong.";
+	mes "^777777(" + callfunc("F_PowerLine", 47, 52) + ")^000000";
+	next;
+	if (select("I'll find all eight:Not now") == 2)
+		close;
+	setquest 92059;
+	A2Chart = 0;
+	questinfo_refresh;
+	mes "[Cartographer]";
+	mes "They're marked on your minimap, roughly. ^0000FFVery^000000 roughly. That's why I'm asking.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 47 && checkquest(92007) == 2 && checkquest(92059) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92059) == 1 && A2Chart == 255";
+	end;
+}
+
+//===== The caches ===========================================
+// Two chests that open once for each character (A2ValleyCache, a bit for each, the number after #vk).
+-	script	ValleyCache	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[Old Cache]";
+	if (A2ValleyCache & 1 << .@k) {
+		mes "Empty. You check again anyway.";
+		close;
+	}
+	if (!checkweight(60022 + .@k, 1, 60594, 2, 1766, 200)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A2ValleyCache |= 1 << .@k;
+	getitem 60022 + .@k, 1;	// Bronze Key, and in the far southwest a Silver Key
+	getitem 60594, 2;	// Sun Coin
+	getitem 1766, 200;	// Undead-slaying arrows
+	mes .@k ? "Somebody's life savings, and a note: \"If I'm not back by the flood, share it.\" It hasn't flooded " +
+		"here in a thousand years." : "A robber's bag, packed in a hurry and hidden in a worse one. There's half a " +
+		"sandwich in it. It's older than you are.";
+	close;
+}
+a2_fild05,57,198,4	duplicate(ValleyCache)	Old Cache#vk0	4_WOODBOX
+a2_fild05,107,12,4	duplicate(ValleyCache)	Old Cache#vk1	4_WOODBOX

@@ -17,7 +17,7 @@ def lines(quest):
 class ClueTests(unittest.TestCase):
     def test_notes_should_quote_the_scripts_word_for_word_when_given_every_notes_entry(self):
         scripts = ''.join(path.read_text(encoding='utf-8') for path in (ROOT / 'npc/custom').glob('*.txt'))
-        scripts = re.sub(r'"\s*\+\s*"', '', scripts)
+        scripts = re.sub(r'"\s*\+\s*"|\^[0-9A-Fa-f]{6}', '', scripts)
         notes = re.findall(r'^  - Id: (97\d{3})$', (ROOT / 'db/import/quest_db.yml').read_text(encoding='utf-8'), re.M)
         self.assertGreaterEqual(len(notes), 5)
         for quest in notes:

@@ -2,8 +2,8 @@
 
 The only water for miles, for levels 45 to 50. Not all of it is real.
 
-The road in comes down from the [Windswept Wastes](/guide/wastes) in the north, and the way east leads to the Valley of
-Kings. A gate in the south goes to the [Bitter Wells](/guide/wells). The camp is where the road ends. Trademistress Ayla takes [Sun Coins](/guide/sun-coins) there, and the Bounty
+The road in comes down from the [Windswept Wastes](/guide/wastes) in the north, and the way east leads to the [Valley
+of Kings](/guide/valley). A gate in the south goes to the [Bitter Wells](/guide/wells). The camp is where the road ends. Trademistress Ayla takes [Sun Coins](/guide/sun-coins) there, and the Bounty
 Board next to her has three jobs a day.
 
 ## The pools

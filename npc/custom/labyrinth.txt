@@ -689,6 +689,10 @@ OnRoomStart:
 		.@label$ = instance_npcname(strnpcinfo(0)) + "::OnBossKill";
 		monster instance_mapname('Map$), 'RoomX[5], 'RoomY[5], "--ja--", 'BossId, 1, .@label$;
 		'Boss = $@mobid[0];
+		if ('BossHp) {	// a field boss whose fight is shorter here
+			setunitdata 'Boss, UMOB_MAXHP, 'BossHp;
+			setunitdata 'Boss, UMOB_EXPRATE, 'BossPays;
+		}
 		callfunc "F_WayScale", 1;
 		getunitdata $@mobid[0], .@b;
 		setunitdata $@mobid[0], UMOB_MAXHP, .@b[UMOB_MAXHP] * 'BossMult / 10;

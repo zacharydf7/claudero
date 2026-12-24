@@ -12,6 +12,8 @@ function	script	F_LabFloor	{
 		'Map$ = "lab_f1";
 		setarray 'Mobs, 31262, 31263, 31264, 31265;
 		'BossId = 31270;	// Elder Rootworm
+		'BossHp = 0;
+		'BossPays = 0;
 		setarray 'RoomX, 151, 274, 276, 165, 171, 40;
 		setarray 'RoomY, 150, 244, 73, 47, 236, 31;
 		setarray 'DoorX, 149, 151, 155, 270, 274, 278, 272, 276, 280, 161, 165, 169, 167, 171, 175, 36, 40, 44;
@@ -21,8 +23,10 @@ function	script	F_LabFloor	{
 		break;
 	case 2:	// The Labyrinth F2 (a2_fild05)
 		'Map$ = "lab_f2";
-		setarray 'Mobs, 31231, 31232, 31233, 31235, 31236, 31234;
+		setarray 'Mobs, 31231, 31235, 31234, 31237, 31238, 31233;
 		'BossId = 31241;	// Pharaoh's Shade
+		'BossHp = 46000;
+		'BossPays = 17;
 		setarray 'RoomX, 200, 64, 336, 179, 58, 26;
 		setarray 'RoomY, 200, 10, 364, 356, 245, 390;
 		setarray 'DoorX, 196, 200, 204, 60, 64, 68, 332, 336, 340, 175, 179, 183, 54, 58, 62, 22, 26, 30;
@@ -34,6 +38,8 @@ function	script	F_LabFloor	{
 		'Map$ = "lab_f3";
 		setarray 'Mobs, 31378, 31379, 31380, 1268;
 		'BossId = 31440;	// Memory Eater
+		'BossHp = 0;
+		'BossPays = 0;
 		setarray 'RoomX, 152, 282, 156, 134, 57, 15;
 		setarray 'RoomY, 152, 85, 23, 270, 172, 266;
 		setarray 'DoorX, 148, 151, 153, 278, 282, 286, 152, 156, 160, 130, 134, 138, 53, 57, 61, 11, 15, 19;

@@ -199,7 +199,7 @@ OnInit:
 // after each stone's #). A5Runes counts the stones touched in order so far; a wrong stone resets it and wakes two Rime
 // Giants, unless any it woke before are still alive. The fourth wakes the Rune Warden, which the quest counts
 // (db/import/quest_db.yml). Only one Rune Warden is out on the server at a time. If it's already out and not fighting
-// anyone, the stones call it back, as the Tomb Robber's last tomb does (act2_side.txt).
+// anyone, the stones call it back, as the Tomb Robber's last tomb does (valley_of_kings.txt).
 
 a5_ice03,156,30,4	script	Rune-Reader	4_M_SAGE_A,{
 	mes "[Rune-Reader]";

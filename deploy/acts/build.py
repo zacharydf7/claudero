@@ -81,7 +81,7 @@ AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_h
                     'wolfrun_hills.txt', 'adderstone.txt', 'mirefen.txt', 'hangmans_grove.txt', 'rotwood_den.txt', 'moonlit_hollows.txt',
                     'emberfall.txt'),
                 2: ('mirage_oasis.txt', 'glassfall.txt', 'sunscorch.txt', 'whistling_spires.txt', 'bitter_wells.txt',
-                    'embalmers_crypt.txt', 'canyon.txt', 'burrow.txt', 'wastes.txt'),
+                    'embalmers_crypt.txt', 'canyon.txt', 'burrow.txt', 'wastes.txt', 'valley_of_kings.txt'),
                 3: ('tidefall.txt',),
                 4: ('soulfall.txt', 'pale_crypt.txt'),
                 5: ('windscar_adrift.txt', 'cloudbreak_coil.txt', 'rimeholt_asunder.txt', 'allfathers_vault.txt',

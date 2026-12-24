@@ -14252,6 +14252,8 @@ Body:
     DamageMotion: 432
     Ai: 04
     Drops:
+      - Item: Tarnished_Legion_Badge
+        Rate: 1200
       - Item: Skel_Bone
         Rate: 5000
       - Item: Mementos
@@ -14546,6 +14548,8 @@ Body:
     DamageMotion: 360
     Ai: 04
     Drops:
+      - Item: Gorgon_Scale
+        Rate: 3000
       - Item: Slender_Snake
         Rate: 5000
       - Item: Turtle_Shell
@@ -14609,17 +14613,15 @@ Body:
       - Item: Royal_Guard_Card
         Rate: 1
         StealProtected: true
-  # The Valley of Kings' rare monsters and boss (npc/custom/act2.txt). The Tomb Champion stuns, strikes
-  # hard and calls Tomb Legionnaires at half HP; the Tomb Hierophant casts Soul Strike, curses and calls Tomb
-  # Wraiths at half HP; Pharaoh's Shade strikes with darkness, casts Soul Strike, curses, turns its foes to
-  # stone and calls Royal Guards at half HP (mob_skill_db.txt).
+  # The Valley of Kings' bosses, whose fights are in npc/custom/valley_of_kings.txt. The Tomb Hierophant only comes with
+  # his squad, and the False Pharaohs (31706) with Pharaoh's Shade.
   - Id: 31239
     AegisName: A2_TOMB_CHAMPION
     Name: Tomb Champion
     Level: 50
-    Hp: 14700
-    BaseExp: 490
-    JobExp: 755
+    Hp: 115000
+    BaseExp: 1470
+    JobExp: 2265
     Attack: 92
     Attack2: 16
     Defense: 79
@@ -14644,6 +14646,10 @@ Body:
     DamageMotion: 396
     Ai: 04
     Drops:
+      - Item: Dented_Gauntlet
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 2500
       - Item: Skel_Bone
         Rate: 5000
       - Item: Oridecon_Stone
@@ -14661,9 +14667,9 @@ Body:
     AegisName: A2_TOMB_HIEROPHANT
     Name: Tomb Hierophant
     Level: 51
-    Hp: 15400
-    BaseExp: 500
-    JobExp: 775
+    Hp: 120000
+    BaseExp: 1500
+    JobExp: 2325
     Attack: 89
     Attack2: 65
     Defense: 70
@@ -14688,6 +14694,10 @@ Body:
     DamageMotion: 476
     Ai: 04
     Drops:
+      - Item: Hierophants_Ankh
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 2500
       - Item: Old_Magic_Book
         Rate: 5000
       - Item: Elunium_Stone
@@ -14705,9 +14715,9 @@ Body:
     AegisName: A2_PHARAOHS_SHADE
     Name: Pharaoh's Shade
     Level: 52
-    Hp: 46000
-    BaseExp: 1000
-    JobExp: 2290
+    Hp: 450000
+    BaseExp: 6000
+    JobExp: 13740
     Attack: 98
     Attack2: 58
     Defense: 87
@@ -14733,6 +14743,12 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
+      - Item: Cracked_Death_Mask
+        Rate: 10000
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Sun_Coin
+        Rate: 10000
       - Item: Elunium
         Rate: 1500
       - Item: Old_Violet_Box
@@ -14748,6 +14764,35 @@ Body:
         StealProtected: true
       - Item: Pharaohs_Diadem
         Rate: 150
+  - Id: 31706
+    AegisName: A2_FALSE_PHARAOH
+    Name: False Pharaoh
+    Level: 52
+    Hp: 40000
+    Attack: 49
+    Attack2: 29
+    Defense: 87
+    MagicDefense: 22
+    Str: 1
+    Agi: 30
+    Vit: 38
+    Int: 30
+    Dex: 47
+    Luk: 25
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 160
+    AttackDelay: 1500
+    AttackMotion: 768
+    ClientAttackMotion: 576
+    DamageMotion: 288
+    Ai: 21
+    Class: Boss
   # The Sun King's Descent (npc/custom/act2.txt): its own monsters for levels 49 to 54, the fire that
   # guards the way down to the Sun King (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31242

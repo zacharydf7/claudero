@@ -203,7 +203,7 @@ a3_nest,230,90,4	duplicate(GrottoCocoon)	Cocoon#3	4_DRAGON_EGG
 //===== The Man-Eater ========================================
 // An old tiger feeds at a hunters' camp deep in the Overgrown Ruins. Five Meat laid out there draw it out, and it
 // drops a Tiger Skin for a player on the quest. Only one Man-Eater is out on the server at a time. If it's already out
-// and not fighting anyone, the camp calls it back, as the Tomb Robber's last tomb does (act2_side.txt).
+// and not fighting anyone, the camp calls it back, as the Tomb Robber's last tomb does (valley_of_kings.txt).
 
 a3_fild04,45,144,4	script	Big-Game Hunter	4_M_JOB_HUNTER,{
 	mes "[Big-Game Hunter]";

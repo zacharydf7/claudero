@@ -3725,6 +3725,102 @@ Body:
     Weight: 5
     Flags:
       BuyingStore: true
+  # The Valley of Kings (#221, npc/custom/valley_of_kings.txt)
+  - Id: 60653
+    AegisName: Tarnished_Legion_Badge
+    Name: Tarnished Legion Badge
+    Type: Etc
+    Buy: 660
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60654
+    AegisName: Gorgon_Scale
+    Name: Gorgon Scale
+    Type: Etc
+    Buy: 700
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60655
+    AegisName: Dented_Gauntlet
+    Name: Dented Gauntlet
+    Type: Etc
+    Buy: 6000
+    Weight: 20
+    Flags:
+      BuyingStore: true
+  - Id: 60656
+    AegisName: Hierophants_Ankh
+    Name: "Hierophant's Ankh"
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60657
+    AegisName: Cracked_Death_Mask
+    Name: Cracked Death Mask
+    Type: Etc
+    Buy: 6000
+    Weight: 20
+    Flags:
+      BuyingStore: true
+  - Id: 60658
+    AegisName: Royal_Archive_Seal
+    Name: Royal Archive Seal
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus2 bAddRace,RC_Undead,6;
+      bonus2 bMagicAddRace,RC_Undead,6;
+      bonus2 bSubRace,RC_Undead,6;
+  - Id: 60659
+    AegisName: Robbers_Lockpick
+    Name: "Robber's Lockpick"
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60660
+    AegisName: Gorgon_Glass_Goggles
+    Name: Gorgon-Glass Goggles
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 2
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 10
+    Script: |
+      bonus bVit,2;
+      bonus2 bResEff,Eff_Stone,5000;
+  - Id: 60661
+    AegisName: Patrol_Map
+    Name: Patrol Map
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 60535
     AegisName: Grief_Knot
     Name: Grief Knot
@@ -23687,6 +23783,43 @@ Body:
       bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Undead,10;
       bonus bMaxHPrate,15;
       bonus2 bAddEffWhenHit,Eff_Curse,1000;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61625
+    AegisName: Hierophants_Standard
+    Name: Hierophant's Standard
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 70
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 51
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bMaxHPrate,8;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61625; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -57455,6 +57588,123 @@ Body:
       bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Undead,10;
       bonus bMaxHPrate,15;
       bonus2 bAddEffWhenHit,Eff_Curse,1000;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686251
+    AegisName: Hierophants_Standard_S1
+    Original: Hierophants_Standard
+    Name: Hierophant's Standard
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 70
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 51
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bMaxHPrate,8;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61625; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686252
+    AegisName: Hierophants_Standard_S2
+    Original: Hierophants_Standard
+    Name: Hierophant's Standard
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 70
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 51
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bMaxHPrate,8;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61625; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686253
+    AegisName: Hierophants_Standard_S3
+    Original: Hierophants_Standard
+    Name: Hierophant's Standard
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 70
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 51
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bMaxHPrate,8;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61625; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

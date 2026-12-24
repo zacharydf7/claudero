@@ -4658,10 +4658,10 @@
      "title": "The Tomb Robber",
      "kind": "side",
      "daily": null,
-     "giver": "Tomb Warden",
+     "giver": "Inspector Farrow",
      "place": "Valley of Kings",
      "area": "Valley of Kings",
-     "description": "A robber looted a tomb in the Valley of Kings. Follow his trail from tomb to tomb, take back the Broken Pharaoh Emblem and return it to the Tomb Warden.",
+     "description": "Somebody is opening tombs in the Valley of Kings. Search the four robbed ones, which your minimap marks, in any order. The robber hides behind the coffin of the last. Take the Broken Pharaoh Emblem from him and bring it to Inspector Farrow, at his tent in the middle of the valley.",
      "targets": [
       {
        "count": 1,
@@ -5670,6 +5670,108 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 92054,
+     "title": "What He Knows",
+     "kind": "side",
+     "daily": null,
+     "giver": "Inspector Farrow",
+     "place": "Valley of Kings",
+     "area": "Valley of Kings",
+     "description": "Question the robber behind Inspector Farrow's tent. He answers three questions at a time, and two good ones get him talking. Ask about what you found in the tombs: it's in this log, under The Tomb Robber: Four Clues. What he has already told you counts the next time you talk to him.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92055,
+     "title": "The Stolen Seal",
+     "kind": "side",
+     "daily": null,
+     "giver": "Inspector Farrow",
+     "place": "Valley of Kings",
+     "area": "Valley of Kings",
+     "description": "The Tomb Champion took the crew's map of the seals. Defeat him in his court in the southwest of the valley, which your minimap marks. When he plants his blade, get to his side. He's back 10 minutes after he falls. Take the map to Inspector Farrow.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31239
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92056,
+     "title": "What Stirs",
+     "kind": "side",
+     "daily": null,
+     "giver": "Inspector Farrow",
+     "place": "Valley of Kings",
+     "area": "Valley of Kings",
+     "description": "Pharaoh's Shade knows why the tombs are being robbed. Defeat him in the far south of the valley, which your minimap marks, and listen to what he says at the end. He's back 22 to 30 minutes after he falls. Then go back to Inspector Farrow.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31241
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92057,
+     "title": "Broken Formation",
+     "kind": "side",
+     "daily": null,
+     "giver": "Inspector Farrow",
+     "place": "Valley of Kings",
+     "area": "Valley of Kings",
+     "description": "The Tomb Hierophant marches with four Tomb Legionnaires and a Bone Archer on the valley's eastern road. Defeat all six within 30 seconds of the first, or those who fell get up again. The count shows on your screen, and your minimap shows where they are. Then go back to Inspector Farrow.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92058,
+     "title": "Don't Look",
+     "kind": "side",
+     "daily": null,
+     "giver": "Inspector Farrow",
+     "place": "Valley of Kings",
+     "area": "Valley of Kings",
+     "description": "Defeat 10 Gorgons in the middle of the valley, which your minimap marks, for Inspector Farrow. Every time one of them turns you to stone, you lose two from your count. When her eyes glow you have two seconds to get behind her. The count stays when you leave or fall.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Gorgons",
+       "count": 10,
+       "label": "gorgons",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 92059,
+     "title": "Charting the Dead",
+     "kind": "side",
+     "daily": null,
+     "giver": "Cartographer",
+     "place": "Valley of Kings",
+     "area": "Valley of Kings",
+     "description": "The Cartographer wants all eight tombs of the valley on the map. Walk up to each one: your minimap marks those that are left. Then go back to the Cartographer, by the western way out to the Windswept Wastes.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Chart",
+       "count": 8,
+       "label": "chart",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [
@@ -6251,16 +6353,6 @@
      "minutes": [
       10,
       10
-     ]
-    },
-    {
-     "map": "a2_fild05",
-     "place": "Valley of Kings",
-     "mob": 31240,
-     "amount": 1,
-     "minutes": [
-      15,
-      15
      ]
     },
     {

@@ -87,51 +87,51 @@ OnInit:
 		61580, 61581, 61582, 61583, 61584, 61585, 61586, 61587, 61588, 61589, 61590, 61591, 61592, 61593,
 		61594, 61595, 61596, 61597, 61598, 61599, 61600, 61601, 61602, 61603, 61604, 61605, 61606, 61607,
 		61608, 61609, 61610, 61611, 61612, 61613, 61614, 61615, 61616, 61617, 61618, 61619, 61620, 61621,
-		61622, 61623, 61624, 62001, 62002, 62003, 62004, 62005, 62006, 62007, 62008, 62009, 62010, 62011,
-		62012, 62013, 62014, 62015, 62016, 62017, 62018, 62019, 62020, 62021, 62022, 62023, 62024, 62025,
-		62026, 62027, 62028, 62029, 62030, 62031, 62032, 62033, 62034, 62035, 62036, 62037, 62038, 62039,
-		62040, 62041, 62042, 62043, 62044, 62045, 62046, 62047, 62048, 62049, 62050, 62051, 62052, 62053,
-		62054, 62055, 62056, 62057, 62058, 63001, 63002, 63003, 63004, 63005, 63006, 63007, 63008, 63009,
-		63010, 63011, 63012, 63013, 63014, 63015, 63016, 63017, 63018, 63019, 63020, 63021, 63022, 63023,
-		63024, 63025, 63026, 63027, 63028, 63029, 63030, 63031, 63032, 63033, 63034, 63035, 63036, 63037,
-		63038, 63039, 63040, 63041, 63042, 63043, 63044, 63045, 63046, 63047, 63048, 63049, 63050, 63051,
-		63052, 63053, 63054, 63055, 63056, 63057, 63058, 63059, 63060, 63061, 63062, 63063, 63064, 63065,
-		63066, 63067, 63068, 63069, 63070, 63071, 63072, 63073, 63074, 63075, 63076, 63077, 63078, 63079,
-		63080, 63081, 63082, 63083, 63084, 63085, 63086, 63087, 63088, 63089, 63090, 63091, 63092, 63093,
-		63094, 63095, 63096, 63097, 63098, 63099, 63100, 63101, 63102, 63103, 63104, 63105, 63106, 63107,
-		63108, 63109, 63110, 63111, 63112, 63113, 63114, 63115, 63116, 63117, 63118, 63119, 63120, 63121,
-		63122, 63123, 63124, 63125, 63126, 63127, 63128, 63129, 63130, 63131, 63132, 63133, 63134, 63135,
-		63136, 63137, 63138, 63139, 63140, 63141, 63142, 63143, 63144, 63145, 63146, 63147, 63148, 63149,
-		63150, 63151, 63152, 63153, 63154, 63155, 63156, 63157, 63158, 63159, 63160, 63161, 63162, 63163,
-		63164, 63165, 63166, 63167, 63168, 63169, 63171, 63172, 63173, 63174, 63175, 63176, 63177, 63178,
-		63179, 63180, 63181, 63182, 63183, 63184, 63185, 63186, 63187, 63188, 63189, 63190, 63191, 63192,
-		63193, 63194, 63195, 63196, 63197, 63198, 63199, 63200, 63201, 63202, 63203, 63204, 63205, 63206,
-		63207, 63208, 63209, 63210, 63211, 63212, 63213, 63214, 63215, 63216, 63217, 63218, 63219, 63220,
-		63221, 63222, 63223, 63224, 63225, 63226, 63227, 63228, 63229, 63230, 63231, 63232, 63234, 63235,
-		63236, 63237, 63238, 63239, 63240, 63241, 63242, 63243, 63244, 63245, 63246, 63247, 63248, 63249,
-		63250, 63251, 63252, 63253, 63254, 63255, 63256, 63257, 63258, 63259, 63260, 63261, 63262, 63263,
-		63264, 63265, 63266, 63267, 63268, 63269, 63270, 63271, 63272, 63273, 63274, 63275, 63276, 63277,
-		63278, 63280, 63281, 63282, 63283, 63284, 63285, 63286, 63287, 63288, 63289, 63290, 63291, 63292,
-		63293, 63294, 63295, 63296, 63297, 63298, 63299, 63300, 63301, 63302, 63303, 63304, 63305, 63306,
-		63307, 63308, 63309, 63310, 63312, 63313, 63314, 63315, 63316, 63317, 63318, 63319, 63320, 63321,
-		63322, 63323, 63324, 63325, 63326, 63327, 63328, 63329, 63330, 63331, 63332, 63333, 63334, 63335,
-		63786, 63787, 63788, 63789, 63790, 63791, 63792, 63793, 63794, 63795, 63796, 63797, 63798, 63799,
-		63800, 63801, 63802, 63803, 63804, 63805, 63806, 63807, 63808, 63809, 63810, 63811, 63812, 63813,
-		63814, 63815, 63816, 63817, 63818, 63819, 63820, 63821, 63822, 63823, 63824, 63825, 63826, 63827,
-		63828, 63829, 63830, 63831, 63832, 63833, 63834, 63835, 63836, 63837, 63838, 63839, 63840, 63841,
-		63842, 63843, 63844, 63845, 63846, 63847, 63848, 63849, 63850, 63851, 63852, 63853, 63854, 63855,
-		63856, 63857, 63858, 63859, 63860, 63861, 63862, 63863, 63864, 63865, 63866, 63867, 63868, 63869,
-		63870, 63871, 63872, 63873, 63874, 63875, 63876, 63877, 63878, 63879, 63880, 63881, 63882, 63883,
-		63884, 63885, 63886, 63887, 63888, 63889, 63890, 63891, 63892, 63893, 63894, 63895, 63896, 63897,
-		63898, 63899, 63900, 63901, 63902, 63903, 63904, 63905, 63906, 63907, 63908, 63909, 63910, 63911,
-		63912, 63913, 63914, 63915, 63916, 63917, 63918, 63919, 63920, 63921, 63922, 63923, 63924, 63925,
-		63926, 63927, 63928, 63929, 63930, 63931, 63932, 63933, 63934, 63935, 63936, 63937, 63938, 63939,
-		63940, 63941, 63942, 63943, 63944, 63945, 63946, 63947, 63948, 63949, 63950, 63951, 63952, 63953,
-		63954, 63955, 63956, 63957, 63958, 63959, 63960, 63961, 63962, 63963, 63964, 63965, 63966, 63967,
-		63968, 63969, 63970, 63971, 63972, 63973, 63974, 63975, 63976, 63977, 63978, 63979, 63980, 63981,
-		63982, 63983, 63984, 63985, 63986, 63987, 63988, 63989, 63990, 63991, 63992, 63993, 63994, 63995,
-		63996, 63997, 63998, 63999, 300076, 300077, 300101, 300104, 300105, 300106, 300107, 300118, 300119, 300120,
-		300121, 300122, 300123, 300124, 300125;
+		61622, 61623, 61624, 61625, 62001, 62002, 62003, 62004, 62005, 62006, 62007, 62008, 62009, 62010,
+		62011, 62012, 62013, 62014, 62015, 62016, 62017, 62018, 62019, 62020, 62021, 62022, 62023, 62024,
+		62025, 62026, 62027, 62028, 62029, 62030, 62031, 62032, 62033, 62034, 62035, 62036, 62037, 62038,
+		62039, 62040, 62041, 62042, 62043, 62044, 62045, 62046, 62047, 62048, 62049, 62050, 62051, 62052,
+		62053, 62054, 62055, 62056, 62057, 62058, 63001, 63002, 63003, 63004, 63005, 63006, 63007, 63008,
+		63009, 63010, 63011, 63012, 63013, 63014, 63015, 63016, 63017, 63018, 63019, 63020, 63021, 63022,
+		63023, 63024, 63025, 63026, 63027, 63028, 63029, 63030, 63031, 63032, 63033, 63034, 63035, 63036,
+		63037, 63038, 63039, 63040, 63041, 63042, 63043, 63044, 63045, 63046, 63047, 63048, 63049, 63050,
+		63051, 63052, 63053, 63054, 63055, 63056, 63057, 63058, 63059, 63060, 63061, 63062, 63063, 63064,
+		63065, 63066, 63067, 63068, 63069, 63070, 63071, 63072, 63073, 63074, 63075, 63076, 63077, 63078,
+		63079, 63080, 63081, 63082, 63083, 63084, 63085, 63086, 63087, 63088, 63089, 63090, 63091, 63092,
+		63093, 63094, 63095, 63096, 63097, 63098, 63099, 63100, 63101, 63102, 63103, 63104, 63105, 63106,
+		63107, 63108, 63109, 63110, 63111, 63112, 63113, 63114, 63115, 63116, 63117, 63118, 63119, 63120,
+		63121, 63122, 63123, 63124, 63125, 63126, 63127, 63128, 63129, 63130, 63131, 63132, 63133, 63134,
+		63135, 63136, 63137, 63138, 63139, 63140, 63141, 63142, 63143, 63144, 63145, 63146, 63147, 63148,
+		63149, 63150, 63151, 63152, 63153, 63154, 63155, 63156, 63157, 63158, 63159, 63160, 63161, 63162,
+		63163, 63164, 63165, 63166, 63167, 63168, 63169, 63171, 63172, 63173, 63174, 63175, 63176, 63177,
+		63178, 63179, 63180, 63181, 63182, 63183, 63184, 63185, 63186, 63187, 63188, 63189, 63190, 63191,
+		63192, 63193, 63194, 63195, 63196, 63197, 63198, 63199, 63200, 63201, 63202, 63203, 63204, 63205,
+		63206, 63207, 63208, 63209, 63210, 63211, 63212, 63213, 63214, 63215, 63216, 63217, 63218, 63219,
+		63220, 63221, 63222, 63223, 63224, 63225, 63226, 63227, 63228, 63229, 63230, 63231, 63232, 63234,
+		63235, 63236, 63237, 63238, 63239, 63240, 63241, 63242, 63243, 63244, 63245, 63246, 63247, 63248,
+		63249, 63250, 63251, 63252, 63253, 63254, 63255, 63256, 63257, 63258, 63259, 63260, 63261, 63262,
+		63263, 63264, 63265, 63266, 63267, 63268, 63269, 63270, 63271, 63272, 63273, 63274, 63275, 63276,
+		63277, 63278, 63280, 63281, 63282, 63283, 63284, 63285, 63286, 63287, 63288, 63289, 63290, 63291,
+		63292, 63293, 63294, 63295, 63296, 63297, 63298, 63299, 63300, 63301, 63302, 63303, 63304, 63305,
+		63306, 63307, 63308, 63309, 63310, 63312, 63313, 63314, 63315, 63316, 63317, 63318, 63319, 63320,
+		63321, 63322, 63323, 63324, 63325, 63326, 63327, 63328, 63329, 63330, 63331, 63332, 63333, 63334,
+		63335, 63786, 63787, 63788, 63789, 63790, 63791, 63792, 63793, 63794, 63795, 63796, 63797, 63798,
+		63799, 63800, 63801, 63802, 63803, 63804, 63805, 63806, 63807, 63808, 63809, 63810, 63811, 63812,
+		63813, 63814, 63815, 63816, 63817, 63818, 63819, 63820, 63821, 63822, 63823, 63824, 63825, 63826,
+		63827, 63828, 63829, 63830, 63831, 63832, 63833, 63834, 63835, 63836, 63837, 63838, 63839, 63840,
+		63841, 63842, 63843, 63844, 63845, 63846, 63847, 63848, 63849, 63850, 63851, 63852, 63853, 63854,
+		63855, 63856, 63857, 63858, 63859, 63860, 63861, 63862, 63863, 63864, 63865, 63866, 63867, 63868,
+		63869, 63870, 63871, 63872, 63873, 63874, 63875, 63876, 63877, 63878, 63879, 63880, 63881, 63882,
+		63883, 63884, 63885, 63886, 63887, 63888, 63889, 63890, 63891, 63892, 63893, 63894, 63895, 63896,
+		63897, 63898, 63899, 63900, 63901, 63902, 63903, 63904, 63905, 63906, 63907, 63908, 63909, 63910,
+		63911, 63912, 63913, 63914, 63915, 63916, 63917, 63918, 63919, 63920, 63921, 63922, 63923, 63924,
+		63925, 63926, 63927, 63928, 63929, 63930, 63931, 63932, 63933, 63934, 63935, 63936, 63937, 63938,
+		63939, 63940, 63941, 63942, 63943, 63944, 63945, 63946, 63947, 63948, 63949, 63950, 63951, 63952,
+		63953, 63954, 63955, 63956, 63957, 63958, 63959, 63960, 63961, 63962, 63963, 63964, 63965, 63966,
+		63967, 63968, 63969, 63970, 63971, 63972, 63973, 63974, 63975, 63976, 63977, 63978, 63979, 63980,
+		63981, 63982, 63983, 63984, 63985, 63986, 63987, 63988, 63989, 63990, 63991, 63992, 63993, 63994,
+		63995, 63996, 63997, 63998, 63999, 300076, 300077, 300101, 300104, 300105, 300106, 300107, 300118, 300119,
+		300120, 300121, 300122, 300123, 300124, 300125;
 	setarray $@HuntName$,
 		"Poring Card",
 		"Fabre Card",
@@ -1242,6 +1242,7 @@ OnInit:
 		"Leviathan Shield",
 		"Grand Toad Pouch",
 		"Deepdrinker's Gall",
+		"Hierophant's Standard",
 		"Wanderer's Hat",
 		"Wanderer's Hood",
 		"Wanderer's Shoes",
@@ -2090,8 +2091,8 @@ OnInit:
 		"Cornutus, 0.1%, in Memory Rift: Undersea Tunnel B2 (Act 1, power 643), Memory Rift: Undersea Tunnel B3 (Act 1, power 660).";
 	setarray $@Hunt_4062$,
 		"Card",
-		"Furious Anacondaq, 0.5%, in Memory Rift: Ida Plane (Act 1, power 2772).",
-		"Anacondaq, 0.1%, in Memory Rift: Ida Plane (Act 1, power 2772), Memory Rift: Ida Plane (Act 2, power 2772).";
+		"Furious Anacondaq, 0.5%, in Memory Rift: Ida Plane (Act 1, power 2773).",
+		"Anacondaq, 0.1%, in Memory Rift: Ida Plane (Act 1, power 2773), Memory Rift: Ida Plane (Act 2, power 2773).";
 	setarray $@Hunt_4063$,
 		"Card",
 		"Swift Caramel, 0.5%, in Memory Rift: Mt.Mjolnir North Area (Act 1, power 467).",
@@ -2101,7 +2102,7 @@ OnInit:
 		"Zerom, 0.1%, in Memory Rift: Morroc Sphinx B1 (Act 1, power 1535), Memory Rift: Morroc Sphinx B2 (Act 1, power 1535).";
 	setarray $@Hunt_4065$,
 		"Card",
-		"Kaho, 0.1%, in Memory Rift: Nogg Road Dungeon F1 (Act 3, power 1401), Memory Rift: Thor Volcano Dungeon (Act 2, power 3132).";
+		"Kaho, 0.1%, in Memory Rift: Nogg Road Dungeon F1 (Act 3, power 1401), Memory Rift: Thor Volcano Dungeon (Act 2, power 3133).";
 	setarray $@Hunt_4066$,
 		"Card",
 		"Furious Orc Warrior, 0.5%, in Memory Rift: Geffen Field 10 (Act 1, power 769).",
@@ -2165,7 +2166,7 @@ OnInit:
 		"Hode, 0.1%, in Memory Rift: Sograt Desert F16 (Act 1, power 927), Memory Rift: Sograt Desert F17 (Act 1, power 927).";
 	setarray $@Hunt_4082$,
 		"Card",
-		"Desert Wolf, 0.1%, in Memory Rift: Audumra Grass Land (Act 2, power 1752), Memory Rift: Audumra Grass Land (Act 1, power 2772).";
+		"Desert Wolf, 0.1%, in Memory Rift: Audumra Grass Land (Act 2, power 1752), Memory Rift: Audumra Grass Land (Act 1, power 2773).";
 	setarray $@Hunt_4083$,
 		"Card",
 		"Swift Rafflesia, 0.5%, in Memory Rift: Lighthalzen Field 1 (Act 1, power 1937).",
@@ -2237,7 +2238,7 @@ OnInit:
 	setarray $@Hunt_4102$,
 		"Card",
 		"Solid Whisper, 0.5%, in Memory Rift: Glastheim Underground Waterway B1 (Act 2, power 1953).",
-		"Whisper, 0.1%, in Memory Rift: Sunken Ship B2 (Act 2, power 702), Memory Rift: Ancient Shrine Maze (Act 2, power 864), Memory Rift: Clock Tower B4 (Act 2, power 1614).";
+		"Whisper, 0.1%, in Memory Rift: Sunken Ship B2 (Act 2, power 702), Memory Rift: Ancient Shrine Maze (Act 2, power 864), Memory Rift: Clock Tower B4 (Act 2, power 1615).";
 	setarray $@Hunt_4103$,
 		"Card",
 		"Horong, 0.1%, in Memory Rift: Payon Cave F5 (Act 1, power 1120), Memory Rift: Battle Field in the Underground Forest (Act 2, power 1441), Memory Rift: The Royal Tomb (Act 2, power 3157).";
@@ -2303,8 +2304,8 @@ OnInit:
 		"Petite, 0.1%, in Memory Rift: Geffen Field 6 (Act 1, power 925), Memory Rift: Hugel Field 7 (Act 2, power 2403).";
 	setarray $@Hunt_4119$,
 		"Card",
-		"Furious Bathory, 0.5%, in Memory Rift: Clock Tower B4 (Act 2, power 1614).",
-		"Bathory, 0.1%, in Memory Rift: Clock Tower F1 (Act 2, power 1262), Memory Rift: Clock Tower B4 (Act 2, power 1614).";
+		"Furious Bathory, 0.5%, in Memory Rift: Clock Tower B4 (Act 2, power 1615).",
+		"Bathory, 0.1%, in Memory Rift: Clock Tower F1 (Act 2, power 1262), Memory Rift: Clock Tower B4 (Act 2, power 1615).";
 	setarray $@Hunt_4120$,
 		"Card",
 		"Petite, 0.1%, in Memory Rift: Geffen Field 8 (Act 1, power 974), Memory Rift: Hugel Field 7 (Act 2, power 2403).";
@@ -2367,7 +2368,7 @@ OnInit:
 		"Anubis, 0.1%, in Memory Rift: Morroc Sphinx B5 (Act 2, power 1535), Memory Rift: Morroc Sphinx B4 (Act 3, power 2529).";
 	setarray $@Hunt_4139$,
 		"Card",
-		"Joker, 0.1%, in Memory Rift: Clock Tower B4 (Act 2, power 1614).";
+		"Joker, 0.1%, in Memory Rift: Clock Tower B4 (Act 2, power 1615).";
 	setarray $@Hunt_4140$,
 		"Card",
 		"Abysmal Knight, 0.1%, in Memory Rift: Glastheim (Act 1, power 1832), Memory Rift: Inside Glastheim Chivalry F1 (Act 2, power 1899), Memory Rift: Geffenia F1 (Act 3, power 2261).";
@@ -2454,7 +2455,7 @@ OnInit:
 		"Nightmare Terror, 0.1%, in Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1805).";
 	setarray $@Hunt_4167$,
 		"Card",
-		"Nereid, 0.1%, in Memory Rift: Mao, the East Cave (Act 1, power 521), Memory Rift: Luanda, the North Cave (Act 2, power 939), Memory Rift: Karu, the West Cave (Act 3, power 1807).";
+		"Nereid, 0.1%, in Memory Rift: Mao, the East Cave (Act 1, power 521), Memory Rift: Luanda, the North Cave (Act 2, power 940), Memory Rift: Karu, the West Cave (Act 3, power 1807).";
 	setarray $@Hunt_4168$,
 		"Card",
 		"Dark Lord, 1%, in Memory Rift: Glastheim Underground Churchyard (Act 2, power 2078).";
@@ -2562,7 +2563,7 @@ OnInit:
 		"Merman, 0.1%, in Memory Rift: Undersea Tunnel B3 (Act 1, power 660), Memory Rift: Undersea Tunnel B4 (Act 1, power 798), Memory Rift: Undersea Tunnel B5 (Act 2, power 987).";
 	setarray $@Hunt_4200$,
 		"Card",
-		"Megalith, 0.1%, in Memory Rift: Luanda, the North Cave (Act 2, power 939).";
+		"Megalith, 0.1%, in Memory Rift: Luanda, the North Cave (Act 2, power 940).";
 	setarray $@Hunt_4201$,
 		"Card",
 		"Furious Majoruros, 0.5%, in Memory Rift: The Lowest Cave in Glastheim B2 (Act 3, power 1858).",
@@ -2594,7 +2595,7 @@ OnInit:
 	setarray $@Hunt_4209$,
 		"Card",
 		"Elusive Violy, 0.5%, in Memory Rift: Geffenia F4 (Act 3, power 2446).",
-		"Swift Violy, 0.5%, in Memory Rift: Geffenia F3 (Act 3, power 2501).",
+		"Swift Violy, 0.5%, in Memory Rift: Geffenia F3 (Act 3, power 2502).",
 		"Solid Violy, 0.5%, in Memory Rift: Geffenia F2 (Act 4, power 2261).";
 	setarray $@Hunt_4210$,
 		"Card",
@@ -2640,8 +2641,8 @@ OnInit:
 		"Skeleton Prisoner, 0.1%, in Memory Rift: Glastheim Underground Prison B2 (Act 2, power 1819).";
 	setarray $@Hunt_4223$,
 		"Card",
-		"Furious Stalactic Golem, 0.5%, in Memory Rift: Luanda, the North Cave (Act 2, power 939).",
-		"Stalactic Golem, 0.1%, in Memory Rift: Luanda, the North Cave (Act 2, power 939).";
+		"Furious Stalactic Golem, 0.5%, in Memory Rift: Luanda, the North Cave (Act 2, power 940).",
+		"Stalactic Golem, 0.1%, in Memory Rift: Luanda, the North Cave (Act 2, power 940).";
 	setarray $@Hunt_4224$,
 		"Card",
 		"Swift Stem Worm, 0.5%, in Memory Rift: Lighthalzen Field 2 (Grim Reaper's Valley) (Act 1, power 3767).",
@@ -2716,8 +2717,8 @@ OnInit:
 		"Am Mut, 0.1%, in Memory Rift: Payon Cave F5 (Act 1, power 1120).";
 	setarray $@Hunt_4246$,
 		"Card",
-		"Assaulter Ringleader, 0.5%, in Memory Rift: Turtle Palace (Act 3, power 2040).",
-		"Assaulter, 0.1%, in Memory Rift: Turtle Palace (Act 3, power 2040), Memory Rift: Turtle Village (Act 3, power 2040).";
+		"Assaulter Ringleader, 0.5%, in Memory Rift: Turtle Palace (Act 3, power 2041).",
+		"Assaulter, 0.1%, in Memory Rift: Turtle Palace (Act 3, power 2041), Memory Rift: Turtle Village (Act 3, power 2041).";
 	setarray $@Hunt_4247$,
 		"Card",
 		"Aster, 0.1%, in Memory Rift: Kokomo Beach (Act 1, power 880), Memory Rift: Beacon Island, Pharos (Act 1, power 895), Memory Rift: Hugel Field (Act 1, power 895).";
@@ -2883,7 +2884,7 @@ OnInit:
 		"Quve, 0.1%, in Memory Rift: Niflheim, Realm of the Dead (Act 2, power 2156), Memory Rift: Skellington, a Solitary Village in Niflheim (Act 2, power 2390).";
 	setarray $@Hunt_4295$,
 		"Card",
-		"Kraben, 0.1%, in Memory Rift: Ancient Shrine Maze (Act 2, power 864), Memory Rift: Ayothaya Field 2 (Act 1, power 864), Memory Rift: Inside Ancient Shrine (Act 2, power 1701).";
+		"Kraben, 0.1%, in Memory Rift: Ancient Shrine Maze (Act 2, power 864), Memory Rift: Ayothaya Field 2 (Act 1, power 864), Memory Rift: Inside Ancient Shrine (Act 2, power 1702).";
 	setarray $@Hunt_4296$,
 		"Card",
 		"Cramp, 0.1%, in Memory Rift: Mjolnir Dead Pit F3 (Act 1, power 691), Memory Rift: Prontera Culvert F4 (Act 1, power 797), Memory Rift: Clock Tower B3 (Act 2, power 1724).";
@@ -2912,11 +2913,11 @@ OnInit:
 		"Giant Whisper, 0.1%, in Memory Rift: Payon Cave F4 (Act 1, power 635), Memory Rift: Inside Glastheim Chivalry F1 (Act 2, power 1899).";
 	setarray $@Hunt_4304$,
 		"Card",
-		"Furious Tamruan, 0.5%, in Memory Rift: Inside Ancient Shrine (Act 2, power 1701).",
-		"Tamruan, 0.1%, in Memory Rift: Inside Ancient Shrine (Act 2, power 1701).";
+		"Furious Tamruan, 0.5%, in Memory Rift: Inside Ancient Shrine (Act 2, power 1702).",
+		"Tamruan, 0.1%, in Memory Rift: Inside Ancient Shrine (Act 2, power 1702).";
 	setarray $@Hunt_4305$,
 		"Card",
-		"Turtle General, 1%, in Memory Rift: Turtle Palace (Act 3, power 2040).";
+		"Turtle General, 1%, in Memory Rift: Turtle Palace (Act 3, power 2041).";
 	setarray $@Hunt_4306$,
 		"Card",
 		"Toad, 0.5%, in Memory Rift: Geffen Field 1 (Act 1, power 302), Memory Rift: Zenhai Marsh (Act 2, power 974).";
@@ -2926,7 +2927,7 @@ OnInit:
 		"Beetle King, 0.1%, in Memory Rift: Payon Forest F10 (Act 1, power 805), Memory Rift: Mt.Mjolnir South Area (Act 1, power 974), Memory Rift: Mt.Mjolnir South Area (Act 1, power 974).";
 	setarray $@Hunt_4308$,
 		"Card",
-		"Tri Joint, 0.1%, in Memory Rift: Luanda, the North Cave (Act 2, power 939).";
+		"Tri Joint, 0.1%, in Memory Rift: Luanda, the North Cave (Act 2, power 940).";
 	setarray $@Hunt_4309$,
 		"Card",
 		"Solid Parasite, 0.5%, in Memory Rift: Kalala Swamp (Act 2, power 1511).",
@@ -2936,7 +2937,7 @@ OnInit:
 		"Panzer Goblin, 0.1%, in Memory Rift: Prontera Field 11 (Act 1, power 1142).";
 	setarray $@Hunt_4311$,
 		"Card",
-		"Permeter, 0.1%, in Memory Rift: Turtle Island (Act 2, power 1807), Memory Rift: Turtle Island Dungeon (Act 3, power 1807), Memory Rift: Turtle Palace (Act 3, power 2040).";
+		"Permeter, 0.1%, in Memory Rift: Turtle Island (Act 2, power 1807), Memory Rift: Turtle Island Dungeon (Act 3, power 1807), Memory Rift: Turtle Palace (Act 3, power 2041).";
 	setarray $@Hunt_4312$,
 		"Card",
 		"Swift Seal, 0.5%, in Memory Rift: Kokomo Beach (Act 1, power 895).",
@@ -2964,8 +2965,8 @@ OnInit:
 		"Stormy Knight, 1%, in Memory Rift: Toy Monitoring Room (Act 1, power 725).";
 	setarray $@Hunt_4319$,
 		"Card",
-		"Freezer Ringleader, 0.5%, in Memory Rift: Turtle Village (Act 3, power 2040).",
-		"Freezer, 0.1%, in Memory Rift: Turtle Island Dungeon (Act 3, power 1807), Memory Rift: Turtle Palace (Act 3, power 2040), Memory Rift: Turtle Village (Act 3, power 2040).";
+		"Freezer Ringleader, 0.5%, in Memory Rift: Turtle Village (Act 3, power 2041).",
+		"Freezer, 0.1%, in Memory Rift: Turtle Island Dungeon (Act 3, power 1807), Memory Rift: Turtle Palace (Act 3, power 2041), Memory Rift: Turtle Village (Act 3, power 2041).";
 	setarray $@Hunt_4320$,
 		"Card",
 		"Bloody Knight, 0.1%, in Pale Throne (Act 4, power 1734), Memory Rift: Geffenia F1 (Act 3, power 2261), Memory Rift: Geffenia F2 (Act 4, power 2261).";
@@ -3007,7 +3008,7 @@ OnInit:
 		"Evil Snake Lord, 1%, in Memory Rift: The Peach Blossom Land (Act 2, power 2880).";
 	setarray $@Hunt_4331$,
 		"Card",
-		"Heater, 0.1%, in Memory Rift: Turtle Palace (Act 3, power 2040), Memory Rift: Turtle Village (Act 3, power 2040).";
+		"Heater, 0.1%, in Memory Rift: Turtle Palace (Act 3, power 2041), Memory Rift: Turtle Village (Act 3, power 2041).";
 	setarray $@Hunt_4332$,
 		"Card",
 		"Old Stove, 0.1%, in Memory Rift: Einbech Mine F1 (Act 2, power 1636), Memory Rift: Einbech Mine F2 (Act 3, power 1882).";
@@ -3059,9 +3060,9 @@ OnInit:
 		"Anopheles, 0.1%, in Memory Rift: Audumra Grass Land (Act 2, power 1542), Memory Rift: Ida Plane (Act 1, power 1608), Memory Rift: Fortu Luna (Act 2, power 1623).";
 	setarray $@Hunt_4345$,
 		"Card",
-		"Elusive Hill Wind, 0.5%, in Memory Rift: Audumra Grass Land (Act 1, power 2772).",
-		"Swift Hill Wind, 0.5%, in Memory Rift: Ida Plane (Act 2, power 2772).",
-		"Hill Wind, 0.1%, in Memory Rift: Audumra Grass Land (Act 1, power 2772), Memory Rift: Audumra Grass Land (Act 2, power 2772), Memory Rift: Ida Plane (Act 1, power 2772).";
+		"Elusive Hill Wind, 0.5%, in Memory Rift: Audumra Grass Land (Act 1, power 2773).",
+		"Swift Hill Wind, 0.5%, in Memory Rift: Ida Plane (Act 2, power 2773).",
+		"Hill Wind, 0.1%, in Memory Rift: Audumra Grass Land (Act 1, power 2773), Memory Rift: Audumra Grass Land (Act 2, power 2773), Memory Rift: Ida Plane (Act 1, power 2773).";
 	setarray $@Hunt_4346$,
 		"Card",
 		"Egnigem Cenia, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4034), Memory Rift: Somatology Laboratory F2 (Act 3, power 4968).";
@@ -3143,26 +3144,26 @@ OnInit:
 		"Orc Baby, 0.1%, in Memory Rift: Geffen Field 3 (Act 1, power 694), Memory Rift: Geffen Field 10 (Act 1, power 769).";
 	setarray $@Hunt_4376$,
 		"Card",
-		"Lady Tanee, 1%, in Memory Rift: Inside Ancient Shrine (Act 2, power 1701).";
+		"Lady Tanee, 1%, in Memory Rift: Inside Ancient Shrine (Act 2, power 1702).";
 	setarray $@Hunt_4377$,
 		"Card",
 		"Elusive Grove, 0.5%, in Memory Rift: Papuchicha Forest (Act 1, power 974).",
 		"Grove, 0.1%, in Memory Rift: Papuchicha Forest (Act 1, power 974), Memory Rift: Hugel Field 7 (Act 2, power 2403), Memory Rift: Hunting Ground (Act 2, power 3455).";
 	setarray $@Hunt_4378$,
 		"Card",
-		"Acidus, 0.1%, in Memory Rift: Abyss Lakes Underground Cave F2 (Act 3, power 7114), Memory Rift: Abyss Lakes Underground Cave F3 (Act 3, power 7256).";
+		"Acidus, 0.1%, in Memory Rift: Abyss Lakes Underground Cave F2 (Act 3, power 7114), Memory Rift: Abyss Lakes Underground Cave F3 (Act 3, power 7257).";
 	setarray $@Hunt_4379$,
 		"Card",
-		"Solid Acidus, 0.5%, in Memory Rift: Abyss Lakes Underground Cave F3 (Act 3, power 7256).",
+		"Solid Acidus, 0.5%, in Memory Rift: Abyss Lakes Underground Cave F3 (Act 3, power 7257).",
 		"Acidus Ringleader, 0.5%, in Memory Rift: Abyss Lakes Underground Cave F2 (Act 3, power 7114).",
-		"Acidus, 0.1%, in Memory Rift: Abyss Lakes Underground Cave F2 (Act 3, power 7114), Memory Rift: Abyss Lakes Underground Cave F3 (Act 3, power 7256).";
+		"Acidus, 0.1%, in Memory Rift: Abyss Lakes Underground Cave F2 (Act 3, power 7114), Memory Rift: Abyss Lakes Underground Cave F3 (Act 3, power 7257).";
 	setarray $@Hunt_4380$,
 		"Card",
-		"Ferus, 0.1%, in Memory Rift: Abyss Lakes Underground Cave F2 (Act 3, power 7114), Memory Rift: Abyss Lakes Underground Cave F3 (Act 3, power 7256), Memory Rift: Abyss Lakes Underground Cave F1 (Act 3, power 7261).";
+		"Ferus, 0.1%, in Memory Rift: Abyss Lakes Underground Cave F2 (Act 3, power 7114), Memory Rift: Abyss Lakes Underground Cave F3 (Act 3, power 7257), Memory Rift: Abyss Lakes Underground Cave F1 (Act 3, power 7261).";
 	setarray $@Hunt_4381$,
 		"Card",
 		"Furious Ferus, 0.5%, in Memory Rift: Abyss Lakes Underground Cave F1 (Act 3, power 7261).",
-		"Ferus, 0.1%, in Memory Rift: Abyss Lakes Underground Cave F3 (Act 3, power 7256), Memory Rift: Abyss Lakes Underground Cave F1 (Act 3, power 7261).";
+		"Ferus, 0.1%, in Memory Rift: Abyss Lakes Underground Cave F3 (Act 3, power 7257), Memory Rift: Abyss Lakes Underground Cave F1 (Act 3, power 7261).";
 	setarray $@Hunt_4382$,
 		"Card",
 		"Novus, 0.1%, in Memory Rift: Hugel Field 7 (Act 2, power 2403), Memory Rift: Hugel Abyss Lake (Act 2, power 3455), Memory Rift: Hugel Field (Act 2, power 3455).";
@@ -3173,13 +3174,13 @@ OnInit:
 		"Solid Novus, 0.5%, in Memory Rift: Hugel Field (Act 2, power 3455).";
 	setarray $@Hunt_4384$,
 		"Card",
-		"Hydrolancer, 0.1%, in Memory Rift: Abyss Lakes Underground Cave F3 (Act 3, power 7256).";
+		"Hydrolancer, 0.1%, in Memory Rift: Abyss Lakes Underground Cave F3 (Act 3, power 7257).";
 	setarray $@Hunt_4385$,
 		"Card",
 		"Dragon Egg, 0.1%, in Memory Rift: Hugel Abyss Lake (Act 2, power 3455), Memory Rift: Hugel Field (Act 2, power 3455), Memory Rift: Hugel Field 1 (Act 2, power 3455).";
 	setarray $@Hunt_4386$,
 		"Card",
-		"Detardeurus, 1%, in Memory Rift: Abyss Lakes Underground Cave F3 (Act 3, power 7256).";
+		"Detardeurus, 1%, in Memory Rift: Abyss Lakes Underground Cave F3 (Act 3, power 7257).";
 	setarray $@Hunt_4387$,
 		"Card",
 		"Ancient Mimic Ringleader, 0.5%, in Memory Rift: Thanatos Tower Lower Level - Museum (Act 3, power 3882).",
@@ -3325,14 +3326,14 @@ OnInit:
 		"Byrogue, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 4, power 9941), Memory Rift: Thor Volcano Dungeon (Act 5, power 10103).";
 	setarray $@Hunt_4427$,
 		"Card",
-		"Sword Guardian, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3132), Memory Rift: Thor Volcano Dungeon (Act 4, power 9941), Memory Rift: Thor Volcano Dungeon (Act 5, power 10103).";
+		"Sword Guardian, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3133), Memory Rift: Thor Volcano Dungeon (Act 4, power 9941), Memory Rift: Thor Volcano Dungeon (Act 5, power 10103).";
 	setarray $@Hunt_4428$,
 		"Card",
-		"Bow Guardian, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3132), Memory Rift: Thor Volcano Dungeon (Act 4, power 9941), Memory Rift: Thor Volcano Dungeon (Act 5, power 10103).";
+		"Bow Guardian, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3133), Memory Rift: Thor Volcano Dungeon (Act 4, power 9941), Memory Rift: Thor Volcano Dungeon (Act 5, power 10103).";
 	setarray $@Hunt_4429$,
 		"Card",
 		"Elusive Salamander, 0.5%, in Memory Rift: Thor Volcano Dungeon (Act 5, power 10103).",
-		"Salamander, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3132), Memory Rift: Thor Volcano Dungeon (Act 4, power 9941), Memory Rift: Thor Volcano Dungeon (Act 5, power 10103).";
+		"Salamander, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3133), Memory Rift: Thor Volcano Dungeon (Act 4, power 9941), Memory Rift: Thor Volcano Dungeon (Act 5, power 10103).";
 	setarray $@Hunt_4430$,
 		"Card",
 		"Ifrit, 1%, in Memory Rift: Thor Volcano Dungeon (Act 5, power 10103).";
@@ -3343,14 +3344,14 @@ OnInit:
 	setarray $@Hunt_4432$,
 		"Card",
 		"Swift Magmaring, 0.5%, in Memory Rift: Veins Field 3 (Act 1, power 2459).",
-		"Magmaring, 0.1%, in Memory Rift: Veins Field 3 (Act 1, power 2459), Memory Rift: Thor Volcano Dungeon (Act 2, power 3132), Memory Rift: Thor Volcano Dungeon (Act 4, power 9941).";
+		"Magmaring, 0.1%, in Memory Rift: Veins Field 3 (Act 1, power 2459), Memory Rift: Thor Volcano Dungeon (Act 2, power 3133), Memory Rift: Thor Volcano Dungeon (Act 4, power 9941).";
 	setarray $@Hunt_4433$,
 		"Card",
-		"Imp, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3132), Memory Rift: Thor Volcano Dungeon (Act 4, power 9941).";
+		"Imp, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3133), Memory Rift: Thor Volcano Dungeon (Act 4, power 9941).";
 	setarray $@Hunt_4434$,
 		"Card",
-		"Knocker Ringleader, 0.5%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3132).",
-		"Knocker, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3132).";
+		"Knocker Ringleader, 0.5%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3133).",
+		"Knocker, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3133).";
 	setarray $@Hunt_4435$,
 		"Card",
 		"Swift Zombie Slaughter, 0.5%, in Memory Rift: Cursed Abbey Dungeon F2 (Act 4, power 2874).",
@@ -3390,14 +3391,14 @@ OnInit:
 	setarray $@Hunt_4445$,
 		"Card",
 		"Elusive Luciola Vespa, 0.5%, in Memory Rift: Splendide Field 3 (Act 5, power 3818).",
-		"Luciola Vespa, 0.1%, in Memory Rift: Splendide Field 2 (Act 4, power 2812), Memory Rift: Bifrost Bridge (Act 3, power 3577), Memory Rift: Bifrost Bridge (Act 3, power 3577).";
+		"Luciola Vespa, 0.1%, in Memory Rift: Splendide Field 2 (Act 4, power 2812), Memory Rift: Bifrost Bridge (Act 3, power 3578), Memory Rift: Bifrost Bridge (Act 3, power 3578).";
 	setarray $@Hunt_4447$,
 		"Card",
 		"Swift Centipede, 0.5%, in Memory Rift: Outskirts of Kamidal Mountain F1 (Act 3, power 4760).",
 		"Centipede, 0.1%, in Memory Rift: Manuk Field 2 (Act 5, power 2938), Memory Rift: Manuk Field 1 (Act 4, power 3172), Memory Rift: Manuk Field 3 (Act 5, power 4325).";
 	setarray $@Hunt_4448$,
 		"Card",
-		"Cornus, 0.1%, in Memory Rift: Bifrost Bridge (Act 3, power 3577), Memory Rift: Bifrost Bridge (Act 3, power 3577), Memory Rift: Splendide Field 1 (Act 5, power 3818).";
+		"Cornus, 0.1%, in Memory Rift: Bifrost Bridge (Act 3, power 3578), Memory Rift: Bifrost Bridge (Act 3, power 3578), Memory Rift: Splendide Field 1 (Act 5, power 3818).";
 	setarray $@Hunt_4450$,
 		"Card",
 		"Elusive Banshee Master, 0.5%, in Memory Rift: Arunafeltz Guild Dungeon (Act 4, power 3285).",
@@ -3486,18 +3487,18 @@ OnInit:
 		"Gold Queen Scaraba, 1%, in Memory Rift: Scaraba Hole - Nightmare Mode (Act 3, power 4906).";
 	setarray $@Hunt_4510$,
 		"Card",
-		"Miming Ringleader, 0.5%, in Memory Rift: Bifrost Bridge (Act 3, power 3577).",
-		"Miming, 0.1%, in Memory Rift: Bifrost Bridge (Act 3, power 3577), Memory Rift: Bifrost Bridge (Act 3, power 3577).";
+		"Miming Ringleader, 0.5%, in Memory Rift: Bifrost Bridge (Act 3, power 3578).",
+		"Miming, 0.1%, in Memory Rift: Bifrost Bridge (Act 3, power 3578), Memory Rift: Bifrost Bridge (Act 3, power 3578).";
 	setarray $@Hunt_4511$,
 		"Card",
-		"Furious Little Fatum, 0.5%, in Memory Rift: Bifrost Bridge (Act 3, power 3577).",
-		"Little Fatum, 0.1%, in Memory Rift: Bifrost Bridge (Act 3, power 3577), Memory Rift: Bifrost Bridge (Act 3, power 3577).";
+		"Furious Little Fatum, 0.5%, in Memory Rift: Bifrost Bridge (Act 3, power 3578).",
+		"Little Fatum, 0.1%, in Memory Rift: Bifrost Bridge (Act 3, power 3578), Memory Rift: Bifrost Bridge (Act 3, power 3578).";
 	setarray $@Hunt_4513$,
 		"Card",
-		"Angra Mantis, 0.1%, in Memory Rift: Bifrost Bridge (Act 3, power 3577), Memory Rift: Bifrost Bridge (Act 3, power 3577).";
+		"Angra Mantis, 0.1%, in Memory Rift: Bifrost Bridge (Act 3, power 3578), Memory Rift: Bifrost Bridge (Act 3, power 3578).";
 	setarray $@Hunt_4514$,
 		"Card",
-		"Pom Spider, 0.1%, in Memory Rift: Bifrost Bridge (Act 3, power 3577), Memory Rift: Bifrost Bridge (Act 3, power 3577).";
+		"Pom Spider, 0.1%, in Memory Rift: Bifrost Bridge (Act 3, power 3578), Memory Rift: Bifrost Bridge (Act 3, power 3578).";
 	setarray $@Hunt_4545$,
 		"Card",
 		"Little Poring, 10%, in Memory Rift: Prontera Field 8 (Act 1, power 200).";
@@ -3808,7 +3809,7 @@ OnInit:
 	setarray $@Hunt_61045$,
 		"Tier 4 Legendary unique",
 		"Any monster of level 65 and up.",
-		"Easiest: Memory Rift: Geffen Field 6 (Act 1, power 925), Memory Rift: Luanda, the North Cave (Act 2, power 939), Memory Rift: Amatsu Field (Act 1, power 948).",
+		"Easiest: Memory Rift: Geffen Field 6 (Act 1, power 925), Memory Rift: Luanda, the North Cave (Act 2, power 940), Memory Rift: Amatsu Field (Act 1, power 948).",
 		"Also in the Cash Shop for 375 Marks.";
 	setarray $@Hunt_61046$,
 		"Tier 4 Legendary unique",
@@ -3868,7 +3869,7 @@ OnInit:
 	setarray $@Hunt_61057$,
 		"Tier 4 Legendary unique",
 		"Any monster of level 65 and up.",
-		"Easiest: Memory Rift: Geffen Field 6 (Act 1, power 925), Memory Rift: Luanda, the North Cave (Act 2, power 939), Memory Rift: Amatsu Field (Act 1, power 948).",
+		"Easiest: Memory Rift: Geffen Field 6 (Act 1, power 925), Memory Rift: Luanda, the North Cave (Act 2, power 940), Memory Rift: Amatsu Field (Act 1, power 948).",
 		"Also in the Cash Shop for 375 Marks.";
 	setarray $@Hunt_61058$,
 		"Tier 4 Legendary unique",
@@ -4550,12 +4551,12 @@ OnInit:
 	setarray $@Hunt_61201$,
 		"Tier 4 Legendary unique",
 		"Any monster of level 65 and up.",
-		"Easiest: Memory Rift: Geffen Field 6 (Act 1, power 925), Memory Rift: Luanda, the North Cave (Act 2, power 939), Memory Rift: Amatsu Field (Act 1, power 948).",
+		"Easiest: Memory Rift: Geffen Field 6 (Act 1, power 925), Memory Rift: Luanda, the North Cave (Act 2, power 940), Memory Rift: Amatsu Field (Act 1, power 948).",
 		"Also in the Cash Shop for 375 Marks.";
 	setarray $@Hunt_61202$,
 		"Tier 4 Legendary unique",
 		"Any monster of level 68 and up.",
-		"Easiest: Memory Rift: Geffen Field 6 (Act 1, power 925), Memory Rift: Luanda, the North Cave (Act 2, power 939), Memory Rift: Amatsu Field (Act 1, power 948).",
+		"Easiest: Memory Rift: Geffen Field 6 (Act 1, power 925), Memory Rift: Luanda, the North Cave (Act 2, power 940), Memory Rift: Amatsu Field (Act 1, power 948).",
 		"Also in the Cash Shop for 390 Marks.";
 	setarray $@Hunt_61203$,
 		"Tier 4 Legendary unique",
@@ -4629,16 +4630,16 @@ OnInit:
 		"Roadside Cutpurse, 0.1%, in Fallowfield Farms (Act 1, power 211).";
 	setarray $@Hunt_61222$,
 		"Tier 1 Wayfarer unique",
-		"Grove Monkey, 0.1%, in Greenwood Road (Act 1, power 250).";
+		"Grove Monkey, 0.1%, in Greenwood Road (Act 1, power 251).";
 	setarray $@Hunt_61223$,
 		"Tier 1 Wayfarer unique",
-		"Lucky Hare, 0.1%, in Greenwood Road (Act 1, power 250).";
+		"Lucky Hare, 0.1%, in Greenwood Road (Act 1, power 251).";
 	setarray $@Hunt_61224$,
 		"Tier 1 Wayfarer unique",
-		"Old Tusker, 1.4%, in Greenwood Road (Act 1, power 250).";
+		"Old Tusker, 1.4%, in Greenwood Road (Act 1, power 251).";
 	setarray $@Hunt_61225$,
 		"Tier 1 Wayfarer unique",
-		"Briar Matron, 1.5%, in Greenwood Road (Act 1, power 250).";
+		"Briar Matron, 1.5%, in Greenwood Road (Act 1, power 251).";
 	setarray $@Hunt_61226$,
 		"Tier 1 Wayfarer unique",
 		"Capspore, 0.1%, in Spore Hollow (Act 1, power 342).";
@@ -5108,25 +5109,25 @@ OnInit:
 		"Faithless Templar, 0.1%, in Drowned Isle (Act 3, power 1155).";
 	setarray $@Hunt_61376$,
 		"Tier 4 Legendary unique",
-		"Drowned Chorister, 0.1%, in Drowned Temple F1 (Act 3, power 1030), Drowned Temple F2 (Act 3, power 1191).";
+		"Drowned Chorister, 0.1%, in Drowned Temple F1 (Act 3, power 1030), Drowned Temple F2 (Act 3, power 1192).";
 	setarray $@Hunt_61377$,
 		"Tier 4 Legendary unique",
 		"Bell-Bound Penitent, 0.1%, in Drowned Temple F1 (Act 3, power 1030).";
 	setarray $@Hunt_61378$,
 		"Tier 4 Legendary unique",
-		"Ossuary Hopper, 0.1%, in Drowned Temple F1 (Act 3, power 1030), Drowned Temple F2 (Act 3, power 1191).";
+		"Ossuary Hopper, 0.1%, in Drowned Temple F1 (Act 3, power 1030), Drowned Temple F2 (Act 3, power 1192).";
 	setarray $@Hunt_61379$,
 		"Tier 4 Legendary unique",
-		"Abyssal Deacon, 0.1%, in Drowned Temple F2 (Act 3, power 1191).";
+		"Abyssal Deacon, 0.1%, in Drowned Temple F2 (Act 3, power 1192).";
 	setarray $@Hunt_61380$,
 		"Tier 4 Legendary unique",
-		"Reliquary Doll, 0.1%, in Drowned Temple F2 (Act 3, power 1191).";
+		"Reliquary Doll, 0.1%, in Drowned Temple F2 (Act 3, power 1192).";
 	setarray $@Hunt_61381$,
 		"Tier 4 Legendary unique",
 		"Belfry Gremlin, 2%, in Drowned Temple F1 (Act 3, power 1030).";
 	setarray $@Hunt_61382$,
 		"Tier 4 Legendary unique",
-		"Font Devourer, 2%, in Drowned Temple F2 (Act 3, power 1191).";
+		"Font Devourer, 2%, in Drowned Temple F2 (Act 3, power 1192).";
 	setarray $@Hunt_61383$,
 		"Tier 4 Legendary unique",
 		"Shell Vanguard, 0.1%, in Tyrant's Throne (Act 3, power 1162).";
@@ -5650,7 +5651,7 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1623), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1790), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1805).",
-		"Captain Hark, 1.5%, in Listening Shore (Act 4, power 3771), The Reckoning Ring (Act 4).",
+		"Captain Hark, 1.5%, in Listening Shore (Act 4, power 3772), The Reckoning Ring (Act 4).",
 		"Ashwing, 1.4%, in Forgefall Crater (Act 1, power 2412), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61530$,
@@ -5675,7 +5676,7 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1623), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1790), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1805).",
-		"Captain Hark, 1.5%, in Listening Shore (Act 4, power 3771), The Reckoning Ring (Act 4).",
+		"Captain Hark, 1.5%, in Listening Shore (Act 4, power 3772), The Reckoning Ring (Act 4).",
 		"Molten Hare, 0.1%, in Emberfall Road (Act 1, power 2265).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61534$,
@@ -5863,7 +5864,7 @@ OnInit:
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61566$,
 		"Tier 5 Celestial unique",
-		"The Gorgon Matriarch, 1.5%, in The Coral Sanctum (Act 3, power 3484), The Reckoning Ring (Act 4).";
+		"The Gorgon Matriarch, 1.5%, in The Coral Sanctum (Act 3, power 3485), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61567$,
 		"Tier 5 Celestial unique",
 		"Buwaya, 2%, in Buwaya Cave.";
@@ -5906,7 +5907,7 @@ OnInit:
 		"The Toll-Taker, 1.5%, in Burdened Fields (Act 4, power 3751), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61580$,
 		"Tier 5 Celestial unique",
-		"Captain Hark, 1.5%, in Listening Shore (Act 4, power 3771), The Reckoning Ring (Act 4).";
+		"Captain Hark, 1.5%, in Listening Shore (Act 4, power 3772), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61581$,
 		"Tier 5 Celestial unique",
 		"The Black Broker, 1.5%, in Pale Crypt F1 (Act 4, power 3788), The Reckoning Ring (Act 4).";
@@ -6089,6 +6090,8 @@ OnInit:
 	setarray $@Hunt_61624$,
 		"Tier 3 Heroic unique",
 		"Deepdrinker, 1.5%, in The Bitter Wells (Act 2, power 684).";
+	setarray $@Hunt_61625$,
+		"Tier 3 Heroic unique";
 	setarray $@Hunt_62001$,
 		"Tier 1 Wayfarer set piece",
 		"Any monster of level 1 to 40.",
@@ -6528,34 +6531,34 @@ OnInit:
 		"Tyrant's Hound, 0.1%, in Drowned Isle (Act 3, power 1155).";
 	setarray $@Hunt_63050$,
 		"Card",
-		"Drowned Chorister, 0.1%, in Drowned Temple F1 (Act 3, power 1030), Drowned Temple F2 (Act 3, power 1191).";
+		"Drowned Chorister, 0.1%, in Drowned Temple F1 (Act 3, power 1030), Drowned Temple F2 (Act 3, power 1192).";
 	setarray $@Hunt_63051$,
 		"Card",
 		"Bell-Bound Penitent, 0.1%, in Drowned Temple F1 (Act 3, power 1030).";
 	setarray $@Hunt_63052$,
 		"Card",
-		"Ossuary Hopper, 0.1%, in Drowned Temple F1 (Act 3, power 1030), Drowned Temple F2 (Act 3, power 1191).";
+		"Ossuary Hopper, 0.1%, in Drowned Temple F1 (Act 3, power 1030), Drowned Temple F2 (Act 3, power 1192).";
 	setarray $@Hunt_63053$,
 		"Card",
-		"Font Horror, 0.1%, in Drowned Temple F1 (Act 3, power 1030), Drowned Temple F2 (Act 3, power 1191).";
+		"Font Horror, 0.1%, in Drowned Temple F1 (Act 3, power 1030), Drowned Temple F2 (Act 3, power 1192).";
 	setarray $@Hunt_63054$,
 		"Card",
-		"Abyssal Deacon, 0.1%, in Drowned Temple F2 (Act 3, power 1191).";
+		"Abyssal Deacon, 0.1%, in Drowned Temple F2 (Act 3, power 1192).";
 	setarray $@Hunt_63055$,
 		"Card",
-		"Reliquary Doll, 0.1%, in Drowned Temple F2 (Act 3, power 1191).";
+		"Reliquary Doll, 0.1%, in Drowned Temple F2 (Act 3, power 1192).";
 	setarray $@Hunt_63056$,
 		"Card",
-		"Tidebound Knight, 0.1%, in Drowned Temple F2 (Act 3, power 1191).";
+		"Tidebound Knight, 0.1%, in Drowned Temple F2 (Act 3, power 1192).";
 	setarray $@Hunt_63057$,
 		"Card",
-		"Drowned Abbess, 0.1%, in Drowned Temple F1 (Act 3, power 1030), Drowned Temple F2 (Act 3, power 1191).";
+		"Drowned Abbess, 0.1%, in Drowned Temple F1 (Act 3, power 1030), Drowned Temple F2 (Act 3, power 1192).";
 	setarray $@Hunt_63058$,
 		"Card",
 		"Belfry Gremlin, 0.1%, in Drowned Temple F1 (Act 3, power 1030).";
 	setarray $@Hunt_63059$,
 		"Card",
-		"Font Devourer, 0.1%, in Drowned Temple F2 (Act 3, power 1191).";
+		"Font Devourer, 0.1%, in Drowned Temple F2 (Act 3, power 1192).";
 	setarray $@Hunt_63060$,
 		"Card",
 		"Shell Vanguard, 0.1%, in Tyrant's Throne (Act 3, power 1162).";
@@ -7059,19 +7062,19 @@ OnInit:
 		"Keelbreaker, 0.5%, in Stormtide Coast (Act 3, power 2950), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63228$,
 		"Card",
-		"Drowned Templar, 0.1%, in The Coral Sanctum (Act 3, power 3484).";
+		"Drowned Templar, 0.1%, in The Coral Sanctum (Act 3, power 3485).";
 	setarray $@Hunt_63229$,
 		"Card",
-		"Shrine Gorgon, 0.1%, in The Coral Sanctum (Act 3, power 3484).";
+		"Shrine Gorgon, 0.1%, in The Coral Sanctum (Act 3, power 3485).";
 	setarray $@Hunt_63230$,
 		"Card",
-		"Tide Oracle, 0.1%, in The Coral Sanctum (Act 3, power 3484).";
+		"Tide Oracle, 0.1%, in The Coral Sanctum (Act 3, power 3485).";
 	setarray $@Hunt_63231$,
 		"Card",
-		"Coral Colossus, 0.1%, in The Coral Sanctum (Act 3, power 3484).";
+		"Coral Colossus, 0.1%, in The Coral Sanctum (Act 3, power 3485).";
 	setarray $@Hunt_63232$,
 		"Card",
-		"The Gorgon Matriarch, 0.5%, in The Coral Sanctum (Act 3, power 3484), The Reckoning Ring (Act 4).";
+		"The Gorgon Matriarch, 0.5%, in The Coral Sanctum (Act 3, power 3485), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63234$,
 		"Card",
 		"Poacher Trapper, 0.1%, in Wolfrun Hills (Act 1, power 430).";
@@ -7155,22 +7158,22 @@ OnInit:
 		"The Toll-Taker, 0.5%, in Burdened Fields (Act 4, power 3751), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63261$,
 		"Card",
-		"Sandsworn Blade, 0.1%, in Listening Shore (Act 4, power 3771).";
+		"Sandsworn Blade, 0.1%, in Listening Shore (Act 4, power 3772).";
 	setarray $@Hunt_63262$,
 		"Card",
-		"Sandsworn Archer, 0.1%, in Listening Shore (Act 4, power 3771).";
+		"Sandsworn Archer, 0.1%, in Listening Shore (Act 4, power 3772).";
 	setarray $@Hunt_63263$,
 		"Card",
-		"Deaf Drowned, 0.1%, in Listening Shore (Act 4, power 3771).";
+		"Deaf Drowned, 0.1%, in Listening Shore (Act 4, power 3772).";
 	setarray $@Hunt_63264$,
 		"Card",
-		"Bone Angler, 0.1%, in Listening Shore (Act 4, power 3771).";
+		"Bone Angler, 0.1%, in Listening Shore (Act 4, power 3772).";
 	setarray $@Hunt_63265$,
 		"Card",
-		"Breaker Brute, 0.1%, in Listening Shore (Act 4, power 3771).";
+		"Breaker Brute, 0.1%, in Listening Shore (Act 4, power 3772).";
 	setarray $@Hunt_63266$,
 		"Card",
-		"Captain Hark, 0.5%, in Listening Shore (Act 4, power 3771), The Reckoning Ring (Act 4).";
+		"Captain Hark, 0.5%, in Listening Shore (Act 4, power 3772), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63267$,
 		"Card",
 		"Burning Debt, 0.1%, in Pale Crypt F1 (Act 4, power 3788).";
@@ -7419,16 +7422,16 @@ OnInit:
 		"Hollow King, 1%, in Haunted Woods (Act 1, power 576).";
 	setarray $@Hunt_63801$,
 		"Card",
-		"Dew Slime, 0.1%, in Greenwood Road (Act 1, power 250).";
+		"Dew Slime, 0.1%, in Greenwood Road (Act 1, power 251).";
 	setarray $@Hunt_63802$,
 		"Card",
 		"Clover Grub, 0.1%, in Fallowfield Farms (Act 1, power 211).";
 	setarray $@Hunt_63803$,
 		"Card",
-		"Hedge Piglet, 0.1%, in Greenwood Road (Act 1, power 250).";
+		"Hedge Piglet, 0.1%, in Greenwood Road (Act 1, power 251).";
 	setarray $@Hunt_63804$,
 		"Card",
-		"Dust Moth, 0.1%, in Greenwood Road (Act 1, power 250).";
+		"Dust Moth, 0.1%, in Greenwood Road (Act 1, power 251).";
 	setarray $@Hunt_63805$,
 		"Card",
 		"Brook Toad, 0.1%, in Fallowfield Farms (Act 1, power 211).";
@@ -7437,7 +7440,7 @@ OnInit:
 		"Thornback Beetle, 0.1%, in Fallowfield Farms (Act 1, power 211).";
 	setarray $@Hunt_63807$,
 		"Card",
-		"Nettle Wasp, 0.1%, in Greenwood Road (Act 1, power 250).";
+		"Nettle Wasp, 0.1%, in Greenwood Road (Act 1, power 251).";
 	setarray $@Hunt_63808$,
 		"Card",
 		"Roadside Cutpurse, 0.1%, in Fallowfield Farms (Act 1, power 211).";
@@ -7446,19 +7449,19 @@ OnInit:
 		"Burrow Mole, 0.1%, in Fallowfield Farms (Act 1, power 211).";
 	setarray $@Hunt_63810$,
 		"Card",
-		"Grove Monkey, 0.1%, in Greenwood Road (Act 1, power 250).";
+		"Grove Monkey, 0.1%, in Greenwood Road (Act 1, power 251).";
 	setarray $@Hunt_63811$,
 		"Card",
-		"Briar Spider, 0.1%, in Greenwood Road (Act 1, power 250).";
+		"Briar Spider, 0.1%, in Greenwood Road (Act 1, power 251).";
 	setarray $@Hunt_63812$,
 		"Card",
-		"Lucky Hare, 0.1%, in Greenwood Road (Act 1, power 250).";
+		"Lucky Hare, 0.1%, in Greenwood Road (Act 1, power 251).";
 	setarray $@Hunt_63813$,
 		"Card",
-		"Old Tusker, 0.1%, in Greenwood Road (Act 1, power 250).";
+		"Old Tusker, 0.1%, in Greenwood Road (Act 1, power 251).";
 	setarray $@Hunt_63814$,
 		"Card",
-		"Briar Matron, 0.5%, in Greenwood Road (Act 1, power 250).";
+		"Briar Matron, 0.5%, in Greenwood Road (Act 1, power 251).";
 	setarray $@Hunt_63815$,
 		"Card",
 		"Capspore, 0.1%, in Spore Hollow (Act 1, power 342).";

@@ -283,8 +283,8 @@ function	script	F_DeepSetup	{
 		// The Valley of Kings' tomb monsters: Tomb Legionnaire, Bone Archer, Burial Doll, Tomb Wraith and Tomb Charger
 		setarray 'Mobs, 31231, 31232, 31233, 31235, 31236;
 		// Two kinds per wave: Legionnaires and Bone Archers, Burial Dolls and Tomb Wraiths, Tomb Chargers and Bone
-		// Archers, Tomb Wraiths and Tomb Champions
-		setarray 'WaveMob, 31231, 31232, 31233, 31235, 31236, 31232, 31235, 31239;
+		// Archers, Tomb Wraiths and Royal Guards
+		setarray 'WaveMob, 31231, 31232, 31233, 31235, 31236, 31232, 31235, 31238;
 		setarray 'WaveCount, 4, 3, 4, 4, 4, 3, 4, 2;
 		setarray 'Rune$, "Sun", "Jackal", "Asp", "Ibis";
 		setarray 'Goal$, "Hold the sun seal!", "Bring back " + 'RelicCount + " canopic jars!",

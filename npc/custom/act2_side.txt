@@ -1,14 +1,13 @@
 //===== Act 2 side quests ====================================
 //= Optional quests around Dunewatch (act2.txt), once per character except the daily bounty, each paying a different
 //= mix of EXP, zeny, gear, shards and potions, scaled up from Act 1's (act1_side.txt). Their text is in
-//= deploy/client/quests.lua, and the Tomb Robber's kill and drop are in db/import/quest_db.yml. The Sun King's vault
-//= gives a unique once per account (F_QuestReward in acts.txt). The Well Digger, the Tanner, the Cartographer,
-//= the Tomb Warden and, in the Glassfall, the Glasswright and the Stormwatcher wait by the waypoints of
-//= their maps; the Archivist and the Bounty Board are in Dunewatch.
+//= deploy/client/quests.lua. The Sun King's vault gives a unique once per account (F_QuestReward in acts.txt). The Well
+//= Digger, the Tanner, the Cartographer and, in the Glassfall, the Glasswright and the Stormwatcher wait by the
+//= waypoints of their maps; the Archivist and the Bounty Board are in Dunewatch.
 //=
-//= The Silted Well (Well Digger, Sunscorch Flats), The Tanner's Hides (Tanner, Chittering Canyon), The Tomb Robber (Tomb Warden, Valley of Kings), Wanted: Elites (Bounty Board,
-//= daily), Hold the Oasis (Mirage Oasis), The Surveyor's Cairns (Cartographer, Windswept Wastes and the fields around
-//= it), The Sun King's Chronicle (Archivist, Sun King's Descent), Glass From the Sky (Glasswright Nadim, Glassrain
+//= The Silted Well (Well Digger, Sunscorch Flats), The Tanner's Hides (Tanner, Chittering Canyon), Wanted: Elites
+//= (Bounty Board, daily), Hold the Oasis (Mirage Oasis), The Surveyor's Cairns (Cartographer, Windswept Wastes and the
+//= fields around it), The Sun King's Chronicle (Archivist, Sun King's Descent), Glass From the Sky (Glasswright Nadim, Glassrain
 //= Flats), and Eye of the Storm and The Sealed Door (Stormwatcher Samira, Glasstorm Wastes)
 //============================================================
 
@@ -110,119 +109,6 @@ OnInit:
 		"checkquest(92003) == 1 && F_Have(919, 1) >= 10 && F_Have(7012, 1) >= 8 && F_Have(943, 1) >= 10";
 	end;
 }
-
-//===== The Tomb Robber ======================================
-// The robber's trail runs through three looted tombs in the Valley of Kings, in order: each tomb points to the next,
-// and A2Trail counts the tombs found. At the last he waits with three hired Minorous (db/import/mob_skill_db.txt).
-// Only one robber is out on the server at a time, and he drops the Broken Pharaoh Emblem for a player on the quest. If
-// he's already out and not fighting anyone, the last tomb warps him and his guards back to it, as the Den Thief's
-// stash does.
-
-a2_fild05,44,257,1	script	Tomb Warden	4_M_MOC_SOLDIER,{
-	mes "[Tomb Warden]";
-	switch (checkquest(92004)) {
-	case -1:
-		mes "Somebody broke into a pharaoh's tomb last night and walked off with the royal emblem. Left a trail a " +
-			"child could follow, too.";
-		mes "It starts at the first tomb east of here, up the valley. Follow his tracks and bring that emblem back.";
-		mes "^777777(" + callfunc("F_PowerLine", 47, 52) + " He won't be alone at the end.)^000000";
-		next;
-		if (select("I'll track him:Not now") == 2)
-			close;
-		setquest 92004;
-		A2Trail = 0;
-		mes "[Tomb Warden]";
-		mes "Read the ground at each tomb. He'll have left more than footprints.";
-		close;
-	case 1:
-		if (!F_Have(7113)) {
-			mes "Any sign of him? Follow the trail from tomb to tomb. You've found " + A2Trail + " of the 3 tombs.";
-			close;
-		}
-		if (!callfunc("F_QuestRoom")) {
-			mes "You're carrying too much to take your reward. Make some room and come back.";
-			close;
-		}
-		F_Take(7113, 1);	// Broken Pharaoh Emblem
-		completequest 92004;
-		mes "The emblem! Cracked, but whole enough to go back where it belongs. The tomb's keepers left a reward for " +
-			"whoever brought it home.";
-		callfunc "F_SideGear", 3;
-		getexp 55000, 40000;
-		Zeny += 20000;
-		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
-		close;
-	default:
-		mes "The emblem's back in its tomb, and the valley's quiet. Thank you.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92004) == -1 && Power >= 940";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92004) == 1 && F_Have(7113, 1) >= 1";
-	end;
-}
-
--	script	LootedTomb	-1,{
-	.@n = atoi(strnpcinfo(2));
-	if (checkquest(92004) != 1 || F_Have(7113)) {
-		mes "An old tomb, its door pried open. Whatever was inside is long gone.";
-		close;
-	}
-	if (.@n > A2Trail) {
-		mes "An old tomb, its door pried open. The tracks here are cold. The trail must start somewhere else.";
-		close;
-	}
-	setarray .@clue$, "The tracks lead southeast, deeper into the valley.",
-		"Dropped coins, then more tracks, turning south toward the far tombs.";
-	if (.@n < 2) {
-		if (.@n < A2Trail) {
-			mes "You've already searched this tomb. ^555555" + .@clue$[.@n] + "^000000";
-			close;
-		}
-		A2Trail++;
-		questinfo_refresh;
-		mes "An old tomb, its door pried open, with fresh boot prints in the sand.";
-		mes "^555555" + .@clue$[.@n] + "^000000";
-		dispbottom "Tombs on the robber's trail: " + A2Trail + " of 3.";
-		close;
-	}
-	A2Trail = 3;
-	if ($@A2Robber && unitexists($@A2Robber)) {
-		getunitdata $@A2Robber, .@robber;
-		if (.@robber[UMOB_TARGETID]) {
-			mes "Fresh tracks everywhere. The robber is out in the valley and already in a fight.";
-			close;
-		}
-		mes "Fresh tracks everywhere, and footsteps hurrying back. The robber is coming for his loot!";
-		close2;
-		getmapxy(.@map$, .@x, .@y, BL_NPC);
-		unitwarp $@A2Robber, .@map$, .@x, .@y;
-		end;
-	}
-	mes "The last tomb on the trail. Sacks of loot are piled inside, ready to carry off, and the tracks are fresh.";
-	next;
-	if (select("Wait for the robber:Leave") == 2)
-		close;
-	close2;
-	getmapxy(.@map$, .@x, .@y, BL_NPC);
-	monster .@map$, .@x, .@y, "--ja--", 31084, 1;
-	$@A2Robber = $@mobid[0];
-	unittalk $@A2Robber, "Tomb Robber : Finders keepers!";
-	end;
-
-OnInit:
-	// A mark over the next tomb on the robber's trail. The last one, where he hides, stays marked until the emblem
-	// is found (the template itself has no place on a map).
-	if (strnpcinfo(2) != "")
-		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92004) == 1 && !F_Have(7113, 1) && A2Trail "
-			+ (strnpcinfo(2) == "2" ? ">= 2" : "== " + strnpcinfo(2));
-	end;
-}
-
-a2_fild05,150,300,4	duplicate(LootedTomb)	Looted Tomb#0	4_NFCOFFIN
-a2_fild05,255,195,4	duplicate(LootedTomb)	Looted Tomb#1	4_NFCOFFIN
-a2_fild05,292,103,4	duplicate(LootedTomb)	Looted Tomb#2	4_NFCOFFIN
 
 //===== Wanted: Elites =======================================
 // The Bounty Board template is in act1_side.txt.

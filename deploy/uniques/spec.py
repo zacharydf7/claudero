@@ -2223,6 +2223,22 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(6, 9, 18), (1, 550, 1100), (21, 8, 12)],
         kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueAreaCast", "MG_NAPALMBEAT", 5, .@x, .@y, 5, 3, killedgid;',
         exclusive=True),
+    # The Tomb Hierophant's standard is Inspector Farrow's, for Broken Formation (npc/custom/valley_of_kings.txt).
+    Unique(61625, "Hierophant's Standard", 2103, 51, [], "It means the same as it always did: don't stand alone.", [
+        ('VIT +2, DEF +2', 'bonus bVit,2; bonus bDef,2;'),
+        ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
+        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+        ('When hit while a party member, pet, homunculus or mercenary is within 2 cells: damage taken -10% for 3 seconds',
+         'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+    ], [(5, 7, 14), (1, 440, 880), (20, 30, 50)],
+        event='.@close = callfunc("F_UniqueAllies", 2, .@ally) > 1;\n'
+              'getmapxy .@map$, .@x, .@y, BL_PC;\n'
+              'setarray .@kind, BL_PET, BL_HOM, BL_MER;\n'
+              'for (.@i = 0; .@i < 3; .@i++)\n'
+              '\tif (!getmapxy(.@m$, .@ax, .@ay, .@kind[.@i]) && .@m$ == .@map$ && distance(.@x, .@y, .@ax, .@ay) <= 2)\n'
+              '\t\t.@close = true;\n'
+              'if (.@close)\n\tbonus_script "{ bonus2 bSubRace,RC_All,10; }", 3, 1|8|1024, 1;',
+        exclusive=True),
     # The Sun King's Descent (npc/custom/act2.txt): the Cinder Scorpions drop the katar, the Furnace Hounds the boots,
     # the Sun Djinns the earring, the Ash Drakes the guard, the Molten Salamander the muffler, and the Ember Wyrm drops
     # the lance.
