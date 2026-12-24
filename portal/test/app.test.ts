@@ -64,6 +64,8 @@ const DATABASE = indexDatabase({
     { id: 61010, name: "Brawler's Club", type: "Weapon", sub: "Mace", attack: 30, weaponLevel: 1, level: 1, weight: 40,
       locations: ["Right_Hand"],
       description: ["^C47A00Knocks the wind out of anyone^000000", "^C47A00STR +5~10^000000"] },
+    // Its copy with a card slot, which crafting.json's originals pair with it.
+    { id: 680101, name: "Brawler's Club", type: "Weapon", sub: "Mace", slots: 1, weight: 40, description: [] },
     { id: 61011, name: "Hunter's Recurve", type: "Weapon", sub: "Bow", attack: 40, weaponLevel: 1, level: 1, weight: 50,
       locations: ["Both_Hand"], description: [] },
     // A Celestial unique and a piece whose bonuses fuse into it.
@@ -689,7 +691,7 @@ test("database_ShouldListItemsWithTheLinesThatMatched_WhenSearchingEffects", asy
   const { get } = setup();
   const body = await (await get("/database?kind=items&in=effects&q=maxhp")).text();
   assert.match(body, /<option value="effects" selected>Effects<\/option>/);
-  assert.match(body, /Poring Card<\/a>.*?<div class="muted"><mark>MaxHP<\/mark> \+100<\/div><\/td><td>Card/);
+  assert.match(body, /Poring Card<\/a>.*?<div class="muted"><mark>MaxHP<\/mark> \+100<\/div><\/td>\s*<td>Card/);
   assert.match(body, /1 item matches\./);
   const none = await (await get("/database?kind=items&in=effects&q=knife")).text();
   assert.match(none, /No items have &quot;knife&quot; in their effects\./);
@@ -701,10 +703,21 @@ test("databaseEntry_ShouldOfferASearchOfItsKind_WhenGivenAnItemMonsterOrMap", as
     ["/database/maps/a1_rift3", "maps"]]) {
     const body = await (await get(path)).text();
     assert.match(body, new RegExp(`<a\\s+href="/database\\?kind=${kind}" class="here" aria-current="true">`));
-    assert.match(body, new RegExp(`<form method="get" action="/database" class="row">\\s*<input type="hidden" `
+    assert.match(body, new RegExp(`<form method="get" action="/database"><div class="row">\\s*<input type="hidden" `
       + `name="kind" value="${kind}">\\s*<input name="q" value="" [^>]*?width: auto;">`));
   }
   assert.match(await (await get("/database")).text(), /<input name="q" value="" [^>]*?width: auto;" autofocus>/);
+});
+
+test("database_ShouldKeepThePickedFilters_WhenListingWithoutASearch", async () => {
+  const { get } = setup();
+  const body = await (await get("/database?kind=items&q=&in=&type=weapon&slot=weapon&from=&to=10")).text();
+  assert.match(body, /<option value="weapon" selected>Weapons<\/option>/);
+  assert.match(body, /<input type="number" name="to" [^>]*?value="10"/);
+  assert.match(body, /2 items match\./);  // the Knife can't be had
+  assert.match(body, /Brawler&#39;s Club<\/a><\/td>\s*<td>Mace \(weapon\)<div class="muted">Weapon<\/div><\/td>/);
+  assert.match(await (await get("/database?type=ammo")).text(), /No items match these filters\./);
+  assert.doesNotMatch(await (await get("/database?kind=maps")).text(), /aria-label="Lowest/);
 });
 
 test("database_ShouldSearchMonsters_WhenGivenMonstersKind", async () => {
@@ -805,6 +818,15 @@ test("databaseItem_ShouldSayWhereTheAccountKeepsIt_WhenSignedIn", async () => {
   assert.match(body, /<strong>You have 1,220:<\/strong> 7 in Kafra storage, 4 in the Gear Locker, /);
   assert.match(body, /4 in the Gear Locker, 6 in your locker "Loot", 3 on Suyin \(1 equipped\), 1,200 in Kestrel's cart\./);
   assert.doesNotMatch(body, /Stranger/);
+});
+
+test("databaseItem_ShouldCountCopiesWithOtherSlots_WhenTheAccountHasThem", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.storages.set(2000000, [{ ...STACK, itemId: 680101 }]);
+  store.inventories.set(150000, [{ ...STACK, itemId: 61010 }, { ...STACK, itemId: 680101, equip: 2 }]);
+  const body = await (await get("/database/items/61010", await signIn())).text();
+  assert.match(body, /<strong>You have 3:<\/strong> 2 on Suyin \(1 equipped\), 1 in Kafra storage\./);
 });
 
 test("databaseItem_ShouldSayYouHaveNone_WhenSignedInWithoutIt", async () => {
@@ -934,7 +956,7 @@ test("crafting_ShouldPlaceTheWornGearAroundTheCharacter_WhenGivenThePaperDoll", 
   assert.deepEqual([...doll.matchAll(/(?:label for="(gear-\d+)"|class="slot") title="([^"]+)"/g)]
     .map((m) => `${m[1] ?? "empty"} ${m[2]}`), ["gear-768 Upper headgear: item 2101",
     "gear-768 Middle headgear: item 2101", "empty Lower headgear: nothing", "gear-34 Weapon: +4 Knife",
-    "empty Accessory: nothing", "empty Garment: nothing", "empty Body: nothing", "gear-34 Shield: +4 Knife",
+    "empty Accessory: nothing", "empty Garment: nothing", "empty Armor: nothing", "gear-34 Shield: +4 Knife",
     "empty Footgear: nothing", "empty Accessory: nothing"]);
 });
 

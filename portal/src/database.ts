@@ -119,6 +119,9 @@ export function indexDatabase(data: Omit<Database, "item" | "monster" | "place">
   };
 }
 
+/** A race as players know it. */
+export const raceName = (race: string) => (/^demihuman$/i.test(race) ? "Demi-Human" : race);
+
 /** An item and the lines of its description that matched a search by effect. */
 export type EffectMatch = { item: DbItem; lines: string[] };
 

@@ -1,5 +1,8 @@
 import { html, raw } from "hono/html";
-import { type Database, type DbItem, type DbMap, type DbMonster, effectPattern, type EffectMatch } from "./database.ts";
+import { type Database, type DbItem, type DbMap, type DbMonster, effectPattern, raceName } from "./database.ts";
+import {
+  type DatabaseFound, type DatabaseKind, type DatabasePick, FILTERS, isFiltered, pickAddress, picksAny,
+} from "./databaseSearch.ts";
 import { alsoFound, DROPS_COUNTED_FROM, type DropRow, type MonsterYou } from "./drops.ts";
 import type { HuntItem } from "./hunt.ts";
 import type { ItemRow, ItemUses } from "./items.ts";
@@ -12,8 +15,7 @@ import { count, huntPlace, time } from "./views.ts";
 /** How many matches a search shows. */
 export const DATABASE_RESULTS = 50;
 
-export type DatabaseKind = "items" | "monsters" | "maps";
-export const DATABASE_KINDS: { kind: DatabaseKind; label: string }[] = [
+const DATABASE_KINDS: { kind: DatabaseKind; label: string }[] = [
   { kind: "items", label: "Items" }, { kind: "monsters", label: "Monsters" }, { kind: "maps", label: "Maps" }];
 
 const TYPES: Record<string, string> = {
@@ -28,23 +30,19 @@ const SUBTYPES: Record<string, string> = {
   Throwweapon: "Throwing weapon", Enchant: "Enchantment",
 };
 const LOCATIONS: Record<string, string> = {
-  Head_Top: "Upper headgear", Head_Mid: "Middle headgear", Head_Low: "Lower headgear", Armor: "Body",
+  Head_Top: "Upper headgear", Head_Mid: "Middle headgear", Head_Low: "Lower headgear", Armor: "Armor",
   Right_Hand: "Weapon", Left_Hand: "Shield", Both_Hand: "Both hands", Garment: "Garment", Shoes: "Footgear",
   Both_Accessory: "Accessory", Right_Accessory: "Accessory", Left_Accessory: "Accessory", Ammo: "Ammunition",
   Costume_Head_Top: "Costume upper headgear", Costume_Head_Mid: "Costume middle headgear",
-  Costume_Head_Low: "Costume lower headgear", Shadow_Weapon: "Shadow weapon", Shadow_Armor: "Shadow armor",
-  Shadow_Shield: "Shadow shield", Shadow_Shoes: "Shadow footgear", Shadow_Right_Accessory: "Shadow accessory",
-  Shadow_Left_Accessory: "Shadow accessory",
+  Costume_Head_Low: "Costume lower headgear", Costume_Garment: "Costume garment", Shadow_Weapon: "Shadow weapon",
+  Shadow_Armor: "Shadow armor", Shadow_Shield: "Shadow shield", Shadow_Shoes: "Shadow footgear",
+  Shadow_Right_Accessory: "Shadow accessory", Shadow_Left_Accessory: "Shadow accessory",
 };
 const KINDS = { normal: "", boss: "Boss", mvp: "MVP" };
 
 function itemType(item: DbItem) {
   const type = TYPES[item.type] ?? item.type;
   return item.sub ? `${SUBTYPES[item.sub] ?? item.sub} (${type.toLowerCase()})` : type;
-}
-
-function race(name: string) {
-  return /^demihuman$/i.test(name) ? "Demi-Human" : name;
 }
 
 /** "Fire 2": a monster's element and its level. */
@@ -122,26 +120,46 @@ export function facts(rows: [string, unknown][]) {
     .map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>`;
 }
 
-/** The kinds to search, with `kind` picked, and a box holding `search`; for items, a choice of searching names or
- * effects (`byEffect`). On the search page itself the picked tab is the current page and the box takes the focus; on
- * an entry's page, neither. */
-const searchBar = (kind: DatabaseKind, search: string, searchPage: boolean, byEffect = false) => html`<nav class="tabs"
+/** A choice in a <select>. */
+export const option = (value: string, label: string, picked: boolean) =>
+  html`<option value="${value}"${picked ? raw(" selected") : ""}>${label}</option>`;
+
+/** The filters of a kind's search, and a level range: a monster's own, or the one an item needs. */
+function filterBar(pick: DatabasePick) {
+  const level = pick.kind === "items" ? "required level" : "level";
+  return html`<div class="row" style="margin-top: .5rem;">
+      ${FILTERS[pick.kind].map(({ name, label, any, choices }) => html`<select name="${name}" aria-label="${label}"
+        style="width: auto;">${option("", any, false)}${choices.map((choice) =>
+          option(choice.value, choice.label, pick.filters.get(name) === choice.value))}</select>`)}
+      <label>${pick.kind === "items" ? "Required level" : "Level"}
+        <input type="number" name="from" min="0" max="999" value="${pick.from ?? ""}" placeholder="any"
+        aria-label="Lowest ${level}" style="width: 5rem;"></label>
+      <label>to <input type="number" name="to" min="0" max="999" value="${pick.to ?? ""}" placeholder="any"
+        aria-label="Highest ${level}" style="width: 5rem;"></label>
+      ${picksAny(pick) ? html`<a href="/database?kind=${pick.kind}">Clear</a>` : ""}
+    </div>`;
+}
+
+/** The kinds to search and a box for the name; for items, a choice of searching names or effects. The search page
+ * passes its `pick`: its tab is the current page, the box holds its search and takes the focus, and the filters show.
+ * An entry's page passes none. */
+const searchBar = (kind: DatabaseKind, pick?: DatabasePick) => html`<nav class="tabs"
     aria-label="What to search">${DATABASE_KINDS.map((k) => html`<a
-      href="/database?kind=${k.kind}${search ? `&q=${encodeURIComponent(search)}` : ""}"${
-      k.kind === kind ? html` class="here" aria-current="${searchPage ? "page" : "true"}"` : ""}>${k.label}</a>`)}</nav>
-    <form method="get" action="/database" class="row">
+      href="/database?kind=${k.kind}${pick?.search ? `&q=${encodeURIComponent(pick.search)}` : ""}"${
+      k.kind === kind ? html` class="here" aria-current="${pick ? "page" : "true"}"` : ""}>${k.label}</a>`)}</nav>
+    <form method="get" action="/database"><div class="row">
       <input type="hidden" name="kind" value="${kind}">
-      <input name="q" value="${search}" placeholder="${kind === "items" ? "Part of a name, or whole words from an effect"
-        : "Part of a name"}" aria-label="${kind === "items" ? "Search for" : "Name"}" style="flex: 1; width: auto;"${
-        searchPage ? raw(" autofocus") : ""}>
+      <input name="q" value="${pick?.search ?? ""}" placeholder="${kind === "items"
+        ? "Part of a name, or whole words from an effect" : "Part of a name"}" aria-label="${
+        kind === "items" ? "Search for" : "Name"}" style="flex: 1; width: auto;"${pick ? raw(" autofocus") : ""}>
       ${kind === "items" ? html`<select name="in" aria-label="Search in" style="width: auto;">
-        <option value="">Names</option><option value="effects"${byEffect ? raw(" selected") : ""}>Effects</option>
-      </select>` : ""}
-      <button type="submit">Search</button>
+        ${option("", "Names", false)}${option("effects", "Effects", !!pick?.effects)}</select>` : ""}
+      <button type="submit">Search</button></div>
+      ${pick && kind !== "maps" ? filterBar(pick) : ""}
     </form>`;
 
 /** The search bar atop an entry's page, set to the entry's kind. */
-const entrySearch = (kind: DatabaseKind) => html`<div class="card">${searchBar(kind, "", false)}</div>`;
+const entrySearch = (kind: DatabaseKind) => html`<div class="card">${searchBar(kind)}</div>`;
 
 /** A line with each match of `pattern` marked. */
 function marked(line: string, pattern: RegExp) {
@@ -155,60 +173,81 @@ function marked(line: string, pattern: RegExp) {
   return parts;
 }
 
-/** The search page: a box, the kinds to search and what matched. Items found by their effects show the lines that
- * matched. */
-export function databasePage(db: Database, kind: DatabaseKind, search: string, found: { items?: DbItem[];
-  effects?: EffectMatch[]; monsters?: DbMonster[]; maps?: DbMap[] }, seen: (kind: ObtainableKind, id: number) => Seen) {
-  const matches = (found.items ?? found.effects ?? found.monsters ?? found.maps ?? []).length;
+/** The slots a card goes into or gear is worn on, as "Shield, Garment". */
+const slotNames = (item: DbItem) => [...new Set(item.locations?.map((l) => LOCATIONS[l] ?? l))].join(", ");
+
+/** Links to the pages before and after the pick's, when there are more `pages` than one. */
+function pager(pick: DatabasePick, pages: number) {
+  if (pages < 2) return "";
+  return html`<nav class="row" aria-label="Result pages">
+    ${pick.page > 1 ? html`<a href="${pickAddress(pick, pick.page - 1)}">Previous</a>` : ""}
+    <span class="muted">Page ${pick.page} of ${pages}</span>
+    ${pick.page < pages ? html`<a href="${pickAddress(pick, pick.page + 1)}">Next</a>` : ""}</nav>`;
+}
+
+/** The search page: a box, the kinds to search, their filters and what matched, a page at a time. Items found by their
+ * effects show the lines that matched. */
+export function databasePage(db: Database, asked: DatabasePick, found: DatabaseFound,
+  seen: (kind: ObtainableKind, id: number) => Seen) {
+  const { kind, search } = asked;
+  const matches = (found.items ?? found.monsters ?? found.maps ?? []).length;
+  const pages = Math.max(1, Math.ceil(matches / DATABASE_RESULTS));
+  const pick = { ...asked, page: Math.min(asked.page, pages) };
   const label = DATABASE_KINDS.find((k) => k.kind === kind)!.label.toLowerCase();
-  const pattern = found.effects && effectPattern(search);
+  const pattern = found.lines && effectPattern(search);
+  const shown = <T>(entries: T[] | undefined) =>
+    (entries ?? []).slice((pick.page - 1) * DATABASE_RESULTS, pick.page * DATABASE_RESULTS);
+  const items = shown(found.items);
+  const monsters = shown(found.monsters);
+  const maps = shown(found.maps);
   return html`<div class="card">
-    ${searchBar(kind, search, true, !!found.effects)}
-    ${search
+    ${searchBar(kind, pick)}
+    ${picksAny(pick)
       ? html`<p class="muted">${matches === 0
-          ? `No ${label} have "${search}" in their ${found.effects ? "effects" : "names"}.`
-          : matches > DATABASE_RESULTS
-          ? `${count(matches)} ${label} match. Showing the first ${DATABASE_RESULTS}: ${found.effects
-            ? "add more words" : "type more of the name"} to narrow it down.`
+          ? search ? `No ${label}${isFiltered(pick) ? " with these filters" : ""} have "${search}" in their ${
+            pick.effects ? "effects" : "names"}.` : `No ${label} match these filters.`
           : `${count(matches)} ${matches === 1 ? label.replace(/s$/, "") + " matches" : label + " match"}.`}</p>`
       : html`<p class="muted">Every item players can get, every monster they can meet and every map with monsters:
           stats, the client's descriptions, this server's drop chances and where each monster spawns.</p>`}
   </div>
-  ${found.items?.length ? html`<div class="card"><table class="data">
-      <thead><tr><th></th><th>Name</th><th>Type</th><th>ID</th></tr></thead>
-      <tbody>${found.items.slice(0, DATABASE_RESULTS).map((item) => html`<tr><td class="pic">${itemIcon(item)}</td>
-        <td>${itemLink(item)}${eventPill(seen("items", item.id))}</td><td>${itemType(item)}</td><td>${item.id}</td>
-        </tr>`)}</tbody></table></div>` : ""}
-  ${found.effects?.length && pattern ? html`<div class="card"><table class="data">
-      <thead><tr><th></th><th>Name</th><th>Type</th><th>ID</th></tr></thead>
-      <tbody>${found.effects.slice(0, DATABASE_RESULTS).map(({ item, lines }) => html`<tr>
-        <td class="pic">${itemIcon(item)}</td>
-        <td>${itemLink(item)}${eventPill(seen("items", item.id))}${lines.map((line) => html`<div class="muted">${
-          marked(line, pattern)}</div>`)}</td><td>${itemType(item)}</td><td>${item.id}</td>
-        </tr>`)}</tbody></table></div>` : ""}
-  ${found.monsters?.length ? html`<div class="card"><table class="data">
+  ${items.length ? html`<div class="card"><table class="data">
+      <thead><tr><th></th><th>Name</th><th>Type</th><th>Required level</th><th>ID</th></tr></thead>
+      <tbody>${items.map((item) => html`<tr><td class="pic">${itemIcon(item)}</td>
+        <td>${itemLink(item)}${eventPill(seen("items", item.id))}${pattern && found.lines!.get(item.id)!.map((line) =>
+          html`<div class="muted">${marked(line, pattern)}</div>`)}</td>
+        <td>${itemType(item)}${slotNames(item) ? html`<div class="muted">${slotNames(item)}</div>` : ""}</td>
+        <td>${item.level ?? ""}</td><td>${item.id}</td></tr>`)}</tbody></table>${pager(pick, pages)}</div>` : ""}
+  ${monsters.length ? html`<div class="card"><table class="data">
       <thead><tr><th></th><th>Name</th><th>Level</th><th>Element</th><th>Race</th><th>Size</th><th></th></tr></thead>
-      <tbody>${found.monsters.slice(0, DATABASE_RESULTS).map((monster) => html`<tr>
+      <tbody>${monsters.map((monster) => html`<tr>
         <td class="pic">${monsterPicture(monster, "small")}</td>
         <td>${monsterLink(monster)}${eventPill(seen("monsters", monster.id))}</td>
         <td>${monster.level}</td>
-        <td>${element(monster)}</td><td>${race(monster.race)}</td><td>${monster.size}</td>
-        <td>${KINDS[monster.kind]}</td></tr>`)}</tbody></table></div>` : ""}
-  ${found.maps?.length ? html`<div class="card"><table class="data">
+        <td>${element(monster)}</td><td>${raceName(monster.race)}</td><td>${monster.size}</td>
+        <td>${KINDS[monster.kind]}</td></tr>`)}</tbody></table>${pager(pick, pages)}</div>` : ""}
+  ${maps.length ? html`<div class="card"><table class="data">
       <thead><tr><th>Map</th><th>Act</th><th>Power</th><th>Monsters</th></tr></thead>
-      <tbody>${found.maps.slice(0, DATABASE_RESULTS).map((place) => html`<tr>
+      <tbody>${maps.map((place) => html`<tr>
         <td><a href="/database/maps/${place.map}">${place.name}</a>${riftPill(db, place.map)}</td>
         <td>${place.act ?? ""}</td>
         <td>${place.power ?? ""}</td><td>${place.monsters.some(([, n]) => n)
           ? count(place.monsters.reduce((sum, [, n]) => sum + n, 0)) : "Instance"}</td></tr>`)}
-      </tbody></table></div>` : ""}`;
+      </tbody></table>${pager(pick, pages)}</div>` : ""}`;
 }
 
 /** Where the account keeps an item, as "You have 5: 3 in Kafra storage, 2 on Suyin (1 equipped)". */
 function holdingsLine(holdings: ItemHolding[]) {
+  // The item and its copies with other card slots come as holdings of their own, so add up those in one place.
+  const places = new Map<string, ItemHolding>();
+  for (const { place, tab, character, ...holding } of holdings) {
+    const key = `${place} ${tab} ${character}`;
+    const other = places.get(key);
+    places.set(key, { place, tab, character, ...holding, amount: holding.amount + (other?.amount ?? 0),
+      equipped: holding.equipped + (other?.equipped ?? 0) });
+  }
   const total = holdings.reduce((sum, holding) => sum + holding.amount, 0);
   if (!total) return html`<p class="muted">You have none.</p>`;
-  return html`<p><strong>You have ${count(total)}:</strong> ${holdingPlaces(holdings)}.
+  return html`<p><strong>You have ${count(total)}:</strong> ${holdingPlaces([...places.values()])}.
     <span class="muted">Counts are as the game last saved them.</span></p>`;
 }
 
@@ -328,8 +367,7 @@ export function itemPage(db: Database, uses: ItemUses, item: DbItem, found: Hunt
         <h1>${item.name}${item.slots ? ` [${item.slots}]` : ""}${eventPill(seen)}</h1>
         <p class="muted">${itemType(item)} · ID ${item.id}</p>
         ${hiddenNote(seen, "Nothing in the game gives this item")}
-        ${facts([[item.type === "Card" ? "Goes into" : "Equips on", item.locations
-          ? [...new Set(item.locations.map((l) => LOCATIONS[l] ?? l))].join(", ") : undefined],
+        ${facts([[item.type === "Card" ? "Goes into" : "Equips on", slotNames(item)],
           ["Attack", item.attack], ["Defense", item.defense], ["Weapon level", item.weaponLevel],
           ["Range", item.type === "Weapon" ? item.range : undefined], ["Required level", item.level],
           ["Weight", item.weight], ["Price", item.buy ? `${count(item.buy)} zeny` : undefined],
@@ -456,7 +494,7 @@ export function monsterPage(db: Database, monster: DbMonster, you: MonsterYou | 
       ${monsterPicture(monster, "large")}
       <div>
         <h1>${monster.name}${eventPill(seen)}</h1>
-        <p class="muted">Level ${monster.level} · ${element(monster)} · ${race(monster.race)} · ${monster.size}${
+        <p class="muted">Level ${monster.level} · ${element(monster)} · ${raceName(monster.race)} · ${monster.size}${
           monster.kind === "normal" ? "" : ` · ${KINDS[monster.kind]}`} · ID ${monster.id}</p>
         ${hiddenNote(seen, "This monster doesn't appear anywhere in the game")}
         ${facts([["HP", count(monster.hp)], ["SP", count(monster.sp)], ["Base experience", count(monster.exp)],

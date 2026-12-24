@@ -5,16 +5,13 @@ import { html, raw } from "hono/html";
 import { optionText } from "./accountViews.ts";
 import { UNIQUE_RANKS } from "./calc/status.ts";
 import { type RankSpare, spareKey } from "./crafting.ts";
-import { DATABASE_RESULTS, descriptionLine, itemIcon, itemLink } from "./databaseViews.ts";
+import { DATABASE_RESULTS, descriptionLine, itemIcon, itemLink, option } from "./databaseViews.ts";
 import type { Database, DbItem } from "./database.ts";
 import type { AccountCharacter } from "./store.ts";
 import {
   ENDGAME_TIER, type ShadowSet, UNIQUE_TIERS, type UniqueData, type UniquePick, type UniqueRow,
 } from "./uniques.ts";
 import { count } from "./views.ts";
-
-const option = (value: string, label: string, picked: boolean) =>
-  html`<option value="${value}"${picked ? raw(" selected") : ""}>${label}</option>`;
 
 /** Where a unique comes from besides the monsters on its database page, and its price. */
 function price(row: UniqueRow, canBuy: boolean) {

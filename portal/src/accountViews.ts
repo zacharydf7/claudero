@@ -80,7 +80,7 @@ const NOT_CARDS = [0x00ff, 0x00fe, PET_EGG];
 
 // Equipment slots in the equipment window's order, by rAthena's EQP_ bit.
 const SLOTS: [number, string][] = [
-  [0x100, "Upper headgear"], [0x200, "Middle headgear"], [0x1, "Lower headgear"], [0x10, "Body"], [0x2, "Weapon"],
+  [0x100, "Upper headgear"], [0x200, "Middle headgear"], [0x1, "Lower headgear"], [0x10, "Armor"], [0x2, "Weapon"],
   [0x20, "Shield"], [0x4, "Garment"], [0x40, "Footgear"], [0x80, "Accessory"], [0x8, "Accessory"],
   [0x8000, "Ammunition"], [0x400, "Costume upper headgear"], [0x800, "Costume middle headgear"],
   [0x1000, "Costume lower headgear"], [0x2000, "Costume garment"], [0x10000, "Shadow armor"],

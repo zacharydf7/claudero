@@ -29,13 +29,14 @@ import { QUEST_SHOWS, questsPage, questZones } from "./questsViews.ts";
 import { CALENDAR, calendarEvents, eventState, type EventsData } from "./events.ts";
 import { eventsPage, gameDay } from "./eventsViews.ts";
 import type { AdventureData } from "./adventures.ts";
-import { searchByEffect, searchByName, type Database, type DbMonster } from "./database.ts";
+import { searchByName, type Database, type DbMonster } from "./database.ts";
+import { databasePick, searchDatabase } from "./databaseSearch.ts";
 import { monsterYou } from "./drops.ts";
 import type { ItemUses } from "./items.ts";
 import type { Obtainable } from "./obtainable.ts";
 import { ENDGAME_TIER, findUniques, shadowSetRows, UNIQUE_TIERS, type UniqueData, uniquePrice } from "./uniques.ts";
 import { uniqueBuyPage, uniqueRankPage, uniquesPage } from "./uniquesViews.ts";
-import { DATABASE_KINDS, databasePage, itemPage, mapPage, monsterPage } from "./databaseViews.ts";
+import { databasePage, itemPage, mapPage, monsterPage } from "./databaseViews.ts";
 import {
   decodeSession, encodeSession, FailedLoginLimiter, generatePassword, GM_GROUP, md5Hex, passwordMatches,
   passwordProblem, sessionIsValid, SESSION_MAX_AGE_SECONDS, useridProblem,
@@ -179,6 +180,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     events, obtainable, crafting, bonuses, skills, looks, relics, atlas, uniques, runs, guides, wiki, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
+  const originals = new Map(crafting.originals);
   const copies = albumCopies(bonuses.album, crafting.originals);
   const elites = new Set([...copies.values()].filter((copy) => copy.rank === 5).map((copy) => copy.card));
   const keepGroups = lootKeepGroups(database, crafting.families);
@@ -273,16 +275,9 @@ export function createApp(options: AppOptions): Hono<Env> {
   });
 
   app.get("/database", (c) => {
-    const search = (c.req.query("q") ?? "").trim();
-    const kind = DATABASE_KINDS.find((k) => k.kind === c.req.query("kind"))?.kind ?? "items";
-    const items = () => database.items.filter((i) => !obtainable.isHidden("items", i.id));
-    const found = kind === "items" && c.req.query("in") === "effects" ? { effects: searchByEffect(items(), search) }
-      : kind === "items" ? { items: searchByName(items(), search) }
-      : kind === "monsters"
-      ? { monsters: searchByName(database.monsters.filter((m) => !obtainable.isHidden("monsters", m.id)), search) }
-      : { maps: searchByName(database.maps, search) };
-    return page(c, "Database", databasePage(database, kind, search, found,
-      (seenKind, id) => obtainable.seen(seenKind, id, now())));
+    const pick = databasePick((name) => c.req.query(name));
+    const found = searchDatabase(database, pick, (kind, id) => obtainable.isHidden(kind, id), originals);
+    return page(c, "Database", databasePage(database, pick, found, (kind, id) => obtainable.seen(kind, id, now())));
   });
 
   // Signed in, an item's page also says where the account keeps any of it.
@@ -290,7 +285,10 @@ export function createApp(options: AppOptions): Hono<Env> {
     const item = database.item.get(Number(c.req.param("id")));
     if (!item) return page(c, "Not found", messagePage("Not found", "There's no item with that ID."), 404);
     const account = c.get("account");
-    const holdings = account ? await store.itemHoldings(account.accountId, [item.id]) : null;
+    // Search leaves out an item's copies under the same name (searchDatabase), so its page counts them too.
+    const copyIds = crafting.originals.filter(([copy, original]) => original === item.id
+      && database.item.get(copy)?.name === item.name).map(([copy]) => copy);
+    const holdings = account ? await store.itemHoldings(account.accountId, [item.id, ...copyIds]) : null;
     const found = hunt.items.find((entry) => entry.id === item.id);
     return page(c, item.name, itemPage(database, itemUses, item, found, holdings,
       obtainable.seen("items", item.id, now())));
