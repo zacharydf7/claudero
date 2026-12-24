@@ -6,6 +6,8 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
+import yaml
+
 _spec = importlib.util.spec_from_file_location('items_build', Path(__file__).resolve().parent / 'items' / 'build.py')
 items = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(items)
@@ -124,6 +126,32 @@ class ItemDbTests(unittest.TestCase):
             elif parent in read and parent not in ('Jobs', 'Classes') and key not in read[parent]:
                 unread.add('%s.%s' % (parent, key))
         self.assertEqual(unread, set())
+
+    def test_item_db_should_let_only_classes_with_a_speed_for_its_type_wield_a_weapon_when_players_can_get_it(self):
+        # A class with no speed for a weapon type attacks with it at 3 ASPD (#246). A second class's later jobs have at
+        # least its weapon types, so it stands for them.
+        def body(name):
+            return yaml.load((self.ROOT / 'db' / name).read_text(encoding='utf-8'), yaml.CSafeLoader)['Body']
+        types = {}
+        for entry in body('re/job_aspd.yml'):
+            for job in entry['Jobs']:
+                types.setdefault(job.replace('_', ''), set()).update(entry['BaseASPD'])
+        # No weapon type is every class's.
+        types.update({'BardDancer': types['Bard'] | types['Dancer'], 'KagerouOboro': types['Kagerou'], 'All': set()})
+        weapons = {}
+        for entry in body('re/item_db_equip.yml') + body('import/item_db.yml'):
+            weapons.setdefault(entry['Id'], {}).update(entry)
+        hidden = json.loads((self.ROOT / 'portal/src/obtainable.json').read_text(encoding='utf-8'))['hidden']['items']
+        wrong = {}
+        for item in set(weapons) - set(hidden):
+            weapon = weapons[item]
+            if weapon.get('Type') != 'Weapon':
+                continue
+            unable = {job for job, wields in weapon.get('Jobs', {'All': True}).items()
+                      if wields and weapon['SubType'] not in types[job.replace('_', '')]}
+            if unable:
+                wrong[item] = unable
+        self.assertEqual(wrong, {})
 
     def test_import_item_db_should_define_each_id_once_when_given_the_import_item_db(self):
         # A second entry with the same ID replaces the first one.

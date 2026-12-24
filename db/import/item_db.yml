@@ -674,8 +674,6 @@ Body:
   - Id: 13041
     Name: Adventurer's Main Gauche
     Buy: 20
-    Jobs:
-      All: true
     EquipLevelMin: 1
     Refineable: true
     Trade:
@@ -16081,7 +16079,6 @@ Body:
       Knight: true
       Merchant: true
       Novice: true
-      Rogue: true
       SuperNovice: true
       Swordman: true
       Thief: true
@@ -40777,7 +40774,6 @@ Body:
       Knight: true
       Merchant: true
       Novice: true
-      Rogue: true
       SuperNovice: true
       Swordman: true
       Thief: true
