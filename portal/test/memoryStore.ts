@@ -3,7 +3,7 @@ import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
   Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, ItemHolding, ItemStack,
-  Listing, Locker, OnlineCharacter, OwnParagonCharacter, RespawnTimer, RestockEntry, Sale, ServerCounts, Store,
+  Listing, Locker, LootFilter, OnlineCharacter, OwnParagonCharacter, RespawnTimer, RestockEntry, Sale, ServerCounts, Store,
   Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 import { monsterRecord } from "../src/drops.ts";
@@ -60,6 +60,9 @@ export class MemoryStore implements Store {
   storages = new Map<number, ItemStack[]>();
   /** Characters' Restock lists, by character id. */
   restocks = new Map<number, RestockEntry[]>();
+  /** Every account's loot filters, and the one each character that has picked one uses, by character id. */
+  filters: (Omit<LootFilter, "characters"> & { accountId: number })[] = [];
+  filterUses = new Map<number, number>();
   /** The Consignment Clerk's listings on sale or back at the clerk, oldest first, and sales, oldest first, each with
    * its seller. */
   listings: Listing[] = [];
@@ -261,6 +264,44 @@ export class MemoryStore implements Store {
   async restockList(accountId: number, charId: number) {
     if (!this.characters.some((c) => c.accountId === accountId && c.charId === charId)) return [];
     return [...this.restocks.get(charId) ?? []].sort((a, b) => a.itemId - b.itemId);
+  }
+
+  async lootFilters(accountId: number) {
+    const own = this.filters.filter((filter) => filter.accountId === accountId);
+    if (!own.some((filter) => filter.isDefault)) {
+      own.push({ accountId, id: this.filters.length + 1, name: "Basic", isDefault: true, settings: "" });
+      this.filters.push(own.at(-1)!);
+    }
+    const ids = this.characters.filter((c) => c.accountId === accountId).map((c) => c.charId);
+    const fallback = own.find((filter) => filter.isDefault)!.id;
+    return own.sort((a, b) => a.name.localeCompare(b.name)).map(({ accountId: _, ...filter }): LootFilter =>
+      ({ ...filter, characters: ids.filter((id) => (this.filterUses.get(id) ?? fallback) === filter.id) }));
+  }
+
+  async addLootFilter(accountId: number, name: string, settings: string) {
+    const id = this.filters.length + 1;
+    this.filters.push({ accountId, id, name, isDefault: false, settings });
+    return id;
+  }
+
+  async changeLootFilter(accountId: number, id: number, change: { name: string } | { settings: string }) {
+    Object.assign(this.filters.find((filter) => filter.accountId === accountId && filter.id === id) ?? {}, change);
+  }
+
+  async setDefaultLootFilter(accountId: number, id: number) {
+    for (const filter of this.filters) if (filter.accountId === accountId) filter.isDefault = filter.id === id;
+  }
+
+  async deleteLootFilter(accountId: number, id: number) {
+    this.filters = this.filters.filter((filter) => filter.accountId !== accountId || filter.id !== id);
+    for (const [charId, used] of this.filterUses) if (used === id) this.filterUses.delete(charId);
+  }
+
+  async useLootFilters(accountId: number, uses: Map<number, number>) {
+    for (const [charId, id] of uses) {
+      if (this.characters.some((c) => c.accountId === accountId && c.charId === charId)
+        && this.filters.some((filter) => filter.accountId === accountId && filter.id === id)) this.filterUses.set(charId, id);
+    }
   }
 
   async saveRestock(accountId: number, charId: number, entries: RestockEntry[]) {

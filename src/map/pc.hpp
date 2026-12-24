@@ -1509,6 +1509,7 @@ int32 pc_cartitem_amount(map_session_data *sd,int32 idx,int32 amount);
 bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance = false, block_list *picker = nullptr);
 e_additem_result pc_addloot(map_session_data& sd, struct item& loot, bool keep, bool& salvaged);
 bool pc_loot_leaves(const map_session_data& sd, const struct item& item);
+bool pc_loot_hidden(const map_session_data& sd, const flooritem_data& fitem);
 void pc_takeitem_area(map_session_data *sd, int16 m, int16 x, int16 y);
 void pc_homforage(map_session_data &sd, int32 range);
 void pc_rareloot_notice(map_session_data& sd, t_itemid nameid, uint32 drop_rate);

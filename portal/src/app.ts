@@ -5,7 +5,7 @@ import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import {
-  characterPage, charactersPage, currentCrate, learnConfirmPage, lootKeepChoices, resetConfirmPage, resetPrice,
+  characterPage, charactersPage, currentCrate, learnConfirmPage, resetConfirmPage, resetPrice,
   restockCopyPage, STAT_NAMES, STAT_STEPS, storagePage,
 } from "./accountViews.ts";
 import { albumCardId, albumCards, albumCopies, albumRequest, cardRank, sparesTaken } from "./album.ts";
@@ -64,7 +64,10 @@ import { ATLAS_KINDS, type AtlasData, atlasKeys, atlasOffer, atlasProgress, tree
 import { atlasPage } from "./atlasViews.ts";
 import { bootsUpgrades, CANDY_CANE, isBoots, isRelicTrade, MAX_RELIC_TRADE, type RelicInstance } from "./relics.ts";
 import { relicsPage } from "./relicsViews.ts";
-import { currentLootKeep, LOOT_KEEP_KEYS, lootKeepArg, lootKeepChange, lootKeepList } from "./lootKeep.ts";
+import { loadLootItems, lootFilterName, lootSettingsChange, lootSettingsText, MAX_LOOT_FILTERS, parseLootSettings }
+  from "./lootFilter.ts";
+import { lootFilterCard, lootFilterDeletePage, lootFilterPage, lootFiltersPage, lootKeepChoices }
+  from "./lootFilterViews.ts";
 import { marketCard, marketPage, SALES_SHOWN } from "./marketViews.ts";
 import type { ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
@@ -161,8 +164,8 @@ const PARAGON_KINDS: WebRequest["kind"][] = ["ParagonSpend", "ParagonReset"];
 /** The requests the Storage page sends, shows and takes back. */
 const LOCKER_REQUESTS: WebRequest["kind"][] = ["LockerBuy", "LockerGrow", "LockerName", "LockerKinds"];
 /** The requests the character page sends, shows and takes back. */
-const TRAINING_KINDS: WebRequest["kind"][] = ["Reset", "StatUp", "SkillUp", "SkillPlan", "RestockBuy", "LootKeep",
-  "Repair", "Crate"];
+const TRAINING_KINDS: WebRequest["kind"][] = ["Reset", "StatUp", "SkillUp", "SkillPlan", "RestockBuy", "Repair",
+  "Crate"];
 /** The requests the Journal's Album tab sends, shows and takes back. */
 const ALBUM_KINDS: WebRequest["kind"][] = ["AlbumRegister", "AlbumRank", "AlbumTrade", "AlbumSalvage"];
 /** The requests the Almanac's garden page sends, shows and takes back. */
@@ -179,6 +182,7 @@ export function createApp(options: AppOptions): Hono<Env> {
   const copies = albumCopies(bonuses.album, crafting.originals);
   const elites = new Set([...copies.values()].filter((copy) => copy.rank === 5).map((copy) => copy.card));
   const keepChoices = lootKeepChoices(database, crafting.families);
+  const lootItems = loadLootItems(database);
   const limiter = options.limiter ?? new FailedLoginLimiter();
   const app = new Hono<Env>();
 
@@ -776,6 +780,82 @@ export function createApp(options: AppOptions): Hono<Env> {
       database, looks, skills, now()));
   });
 
+  // The account's loot filters. The game reads them itself, so nothing here waits for it.
+  const showLootFilters = async (c: Context<Env>, error: string | null = null) => {
+    const { accountId } = me(c);
+    const [filters, characters] = await Promise.all([store.lootFilters(accountId), store.accountCharacters(accountId)]);
+    return page(c, "Loot filters", lootFiltersPage(filters, characters, error), error ? 400 : 200);
+  };
+
+  app.get("/lootfilters", (c) => showLootFilters(c));
+
+  // Makes a filter: one that picks everything up, or a copy of the filter `from` names.
+  app.post("/lootfilters", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const filters = await store.lootFilters(accountId);
+    if (filters.length >= MAX_LOOT_FILTERS) {
+      return showLootFilters(c, `You can have ${MAX_LOOT_FILTERS} filters at most.`);
+    }
+    const named = lootFilterName(form.name, filters);
+    if (typeof named === "string") return showLootFilters(c, named);
+    const from = filters.find((filter) => filter.id === Number(form.from));
+    return c.redirect(`/lootfilters/${await store.addLootFilter(accountId, named.name, from?.settings ?? "")}`);
+  });
+
+  // Has characters use filters: every one on the Loot filters page, or one from its own page, which `back` names.
+  app.post("/lootfilters/use", async (c) => {
+    const form = await c.req.parseBody();
+    const uses = Object.entries(form).flatMap(([field, value]): [number, number][] => {
+      const charId = /^filter-(\d+)$/.exec(field)?.[1];
+      return charId ? [[Number(charId), Number(value)]] : [];
+    });
+    await store.useLootFilters(me(c).accountId, new Map(uses));
+    return c.redirect(wholeNumber(form.back) ? `/characters/${form.back}#lootfilter` : "/lootfilters#characters");
+  });
+
+  const showLootFilter = async (c: Context<Env>, error: string | null = null) => {
+    const { accountId } = me(c);
+    const [filters, characters] = await Promise.all([store.lootFilters(accountId), store.accountCharacters(accountId)]);
+    const filter = filters.find(({ id }) => id === Number(c.req.param("filter")));
+    if (!filter) return notFound(c);
+    return page(c, filter.name, lootFilterPage(filter, characters, database, keepChoices, lootItems, error),
+      error ? 400 : 200);
+  };
+
+  app.get("/lootfilters/:filter", (c) => showLootFilter(c));
+
+  // The forms on a filter's page: its name, making it the default, deleting it, which asks first, and its settings
+  // (lootSettingsChange).
+  app.post("/lootfilters/:filter", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const filters = await store.lootFilters(accountId);
+    const filter = filters.find(({ id }) => id === Number(c.req.param("filter")));
+    if (!filter) return notFound(c);
+    if (form.do === "delete") {
+      if (filter.isDefault) return showLootFilter(c, "Make another filter the default before you delete this one.");
+      if (form.confirm !== "1") {
+        return page(c, "Delete a loot filter", lootFilterDeletePage(filter, await store.accountCharacters(accountId),
+          filters.find(({ isDefault }) => isDefault)!));
+      }
+      await store.deleteLootFilter(accountId, filter.id);
+      return c.redirect("/lootfilters");
+    }
+    if (form.do === "default") await store.setDefaultLootFilter(accountId, filter.id);
+    else if (form.do === "name") {
+      const named = lootFilterName(form.name, filters, filter);
+      if (typeof named === "string") return showLootFilter(c, named);
+      await store.changeLootFilter(accountId, filter.id, named);
+    } else {
+      const changed = lootSettingsChange(parseLootSettings(filter.settings), keepChoices, lootItems, form);
+      if (typeof changed === "string") return showLootFilter(c, changed);
+      await store.changeLootFilter(accountId, filter.id, { settings: lootSettingsText(changed) });
+    }
+    const card = { gear: "#gear", item: "#items", unitem: "#items", keep: "#keep", unkeep: "#keep" }[String(form.do)] ?? "";
+    return c.redirect(`/lootfilters/${filter.id}${card}`);
+  });
+
   // The account's character the path names, if it has it.
   const pathCharacter = async (c: Context<Env>) => (await store.accountCharacters(me(c).accountId))
     .find((ch) => ch.charId === Number(c.req.param("char")));
@@ -787,22 +867,20 @@ export function createApp(options: AppOptions): Hono<Env> {
     const character = await pathCharacter(c);
     if (!character) return notFound(c);
     const { charId } = character;
-    const [inventory, cart, learned, all, restock, storage, lockers, numbers, market, keepArrays] = await Promise.all([
+    const [inventory, cart, learned, all, restock, storage, lockers, numbers, market, lootFilters] = await Promise.all([
       store.characterItems(accountId, charId, "inventory"), store.characterItems(accountId, charId, "cart"),
       store.characterSkills(accountId, charId), store.webRequests(accountId, REQUESTS_READ),
       store.restockList(accountId, charId), store.storageItems(accountId), store.accountLockers(accountId),
       store.characterNumbers(accountId, charId, ["RestockBuy", "RunCrate"]),
-      store.characterMarket(accountId, charId, SALES_SHOWN), store.characterArrays(accountId, charId, LOOT_KEEP_KEYS)]);
+      store.characterMarket(accountId, charId, SALES_SHOWN), store.lootFilters(accountId)]);
     const inLockers = await Promise.all(lockers.filter((locker) => locker.kinds & RESTOCK_KINDS)
       .map(async (locker) => ({ kinds: locker.kinds, stored: await store.storageItems(accountId, locker.id) })));
     const requests = all.filter((r) => TRAINING_KINDS.includes(r.kind) && r.charId === charId);
     const reload = !error && character.online && requests.some(settling) ? PENDING_REFRESH_SECONDS : 0;
-    const saved = lootKeepList(keepArrays);
-    const keepList = currentLootKeep(saved, requests);
     return page(c, character.name, characterPage(character, inventory, cart, database, skills, learned, looks,
       requests, error, restock, restockSources(database, storage, inLockers),
       numbers.get("RestockBuy") === 1 ? restockPurchases(database, itemUses, restock) : null,
-      { list: keepList, waiting: keepList !== saved, choices: keepChoices },
+      lootFilterCard(character, lootFilters),
       { trade: currentCrate(numbers.get("RunCrate") ?? 0, requests), trades: itemUses.trades },
       marketCard(character, database, market.listings, market.sales, now()), c.req.query("skills")),
       error ? 400 : 200, reload);
@@ -940,21 +1018,6 @@ export function createApp(options: AppOptions): Hono<Env> {
     }
     await store.saveRestock(accountId, charId, changed);
     return c.redirect(`/characters/${charId}#restock`);
-  });
-
-  // The Loot filter keep list card's forms. Each sends the whole new list, made from the newest one still waiting for
-  // the game, so changes made while the character is offline add up, and replaces the requests still waiting.
-  app.post("/characters/:char/lootkeep", async (c) => {
-    const character = await pathCharacter(c);
-    if (!character) return notFound(c);
-    const { accountId } = me(c);
-    const [arrays, all] = await Promise.all([store.characterArrays(accountId, character.charId, LOOT_KEEP_KEYS),
-      store.webRequests(accountId, REQUESTS_READ)]);
-    const list = currentLootKeep(lootKeepList(arrays), all.filter((r) => r.charId === character.charId));
-    const changed = lootKeepChange(list, keepChoices, await c.req.parseBody());
-    if (typeof changed === "string") return showCharacter(c, changed);
-    await store.cancelWebRequests(accountId, character.charId, null, ["LootKeep"]);
-    return sendTraining(c, character, "LootKeep", lootKeepArg(changed));
   });
 
   // The Materials crate card's form: the trade the character's runs give a crate for, 0 for none.

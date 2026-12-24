@@ -16272,6 +16272,18 @@ BUILDIN_FUNC(homforage)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+// Custom: refreshloot; shows the attached player the loot around them by their @lootfilter settings, after a script
+// changes them (clif_refreshloot).
+BUILDIN_FUNC(refreshloot)
+{
+	map_session_data *sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+	clif_refreshloot(*sd);
+	return SCRIPT_CMD_SUCCESS;
+}
+
 // Custom: homactive(); 1 while the attached player's homunculus is out and alive, 0 when it's resting, dead or there
 // is none. checkhomcall can't tell a dead one, and getunitdata's UHOM_HP is the last saved value.
 BUILDIN_FUNC(homactive)
@@ -28943,6 +28955,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(gethominfo,"i?"),
 	BUILDIN_DEF(addhomintimacy,"i?"),
 	BUILDIN_DEF(homforage,"i"),
+	BUILDIN_DEF(refreshloot,""),
 	BUILDIN_DEF(homactive,""),
 	BUILDIN_DEF(homheal,"ii"),
 	BUILDIN_DEF(homskilllv,"s"),

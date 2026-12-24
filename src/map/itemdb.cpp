@@ -236,7 +236,9 @@ uint64 ItemDatabase::parseBodyNode(const ryml::NodeRef& node) {
 		}
 	}
 
-	hasPriceValue[item->nameid] = { has_buy, has_sell };
+	// Custom: an import entry with no price keeps the item's, so it still gets a selling price in loadingFinished.
+	if (!exists || has_buy || has_sell)
+		hasPriceValue[item->nameid] = { has_buy, has_sell };
 
 	if (this->nodeExists(node, "Weight")) {
 		uint32 weight;

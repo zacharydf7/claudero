@@ -47,7 +47,7 @@ NUMBER = re.compile(r'\b(\d{5,6})\b')
 SPAWNS = re.compile(r'\b(?:area)?monster\b[^;"]*"[^"]*",(\d+),')
 OPENS = re.compile(r'\bget(?:rand)?groupitem\s*\(?\s*(IG_\w+)')
 # Scripts that list items as data, not as rewards.
-DATA_TABLES = {'sockets.txt', 'uniques.txt', 'power.txt', 'area_power.txt', 'hunt_data.txt', 'tombs.txt'}
+DATA_TABLES = {'sockets.txt', 'uniques.txt', 'power.txt', 'area_power.txt', 'hunt_data.txt', 'tombs.txt', 'loot_filter.txt'}
 GROUP_DBS = ['db/re/item_group_db.yml', 'db/import/item_group_db.yml']
 NORMAL = ''
 

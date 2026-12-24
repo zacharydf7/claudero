@@ -6301,6 +6301,8 @@ enum e_loot_gear : int64 {
 	LOOTGEAR_PICKUP = 0,
 	LOOTGEAR_SALVAGE,
 	LOOTGEAR_LEAVE,
+	LOOTGEAR_HIDE,	///< Left on the ground, and out of the player's sight (pc_loot_hidden)
+	LOOTGEAR_SELL,	///< Sold for LOOT_SELL_PERCENT of what a shop pays
 };
 
 /// How many random bonuses an item has.
@@ -6443,15 +6445,95 @@ static bool pc_loot_wanted(const map_session_data& sd, const struct item& item)
 	return false;
 }
 
+/// The most items and groups of items a player's @lootfilter settings list (LootItemId, #249).
+constexpr int32 LOOT_ITEM_MOST = 50;
+/// A LootItemDo setting is how many of the item to keep in the bag times this, plus what to do with the rest: 0 to pick
+/// it up, 1 to hide it and 2 to sell it.
+constexpr int64 LOOT_ITEM_DO = 4;
+/// The percentage of what a shop pays for an item that it sells for as it's picked up.
+constexpr int64 LOOT_SELL_PERCENT = 50;
+/// How many items each quest has room for in $@QuestItem (npc/custom/loot_filter.txt).
+constexpr int32 QUEST_ITEM_MOST = 8;
+
+/// Whether an open quest of the player's asks for an item ($@QuestItem, by quest).
+static bool pc_quest_wants(const map_session_data& sd, t_itemid nameid)
+{
+	int32 items = add_str("$@QuestItem");
+
+	for (int32 i = 0; i < sd.avail_quests; i++) {
+		if (sd.quest_log[i].state != Q_ACTIVE)
+			continue;
+		for (int32 k = 0; k < QUEST_ITEM_MOST; k++) {
+			int64 item = mapreg_readreg(reference_uid(items, sd.quest_log[i].quest_id * QUEST_ITEM_MOST + k));
+
+			if (item == 0)
+				break;
+			if (item == nameid)
+				return true;
+		}
+	}
+	return false;
+}
+
 /**
- * What a player's @lootfilter settings do with a piece of loot (#187). A piece they click is only salvaged
+ * What a player's @lootfilter settings do with an item that isn't gear (#249). $@LootGroup
+ * (npc/custom/loot_filter.txt) has the items they can filter, each with its group: 1 for monster materials, 2 for
+ * consumables and 3 for the ones that are only filtered by name. Up to LOOT_ITEM_MOST settings pair LootItemId, an item
+ * or the number of a group, which ends at the first 0, with LootItemDo. An item's own setting goes before its group's.
+ * Whatever they say, the player picks up what an open quest asks for, and nothing shops don't buy ($@LootUnsold) sells.
+ */
+static int64 pc_lootitem(const map_session_data& sd, const struct item& item)
+{
+	int64 group = mapreg_readreg(reference_uid(add_str("$@LootGroup"), item.nameid));
+
+	if (group == 0)
+		return LOOTGEAR_PICKUP;
+
+	int32 ids = add_str("LootItemId");
+	int32 found = -1;
+
+	for (int32 i = 0; i < LOOT_ITEM_MOST; i++) {
+		int64 id = pc_readglobalreg(&sd, reference_uid(ids, i));
+
+		if (id == 0)
+			break;
+		if (id == group)
+			found = i;
+		if (id == item.nameid) {
+			found = i;
+			break;
+		}
+	}
+	if (found < 0)
+		return LOOTGEAR_PICKUP;
+
+	int64 setting = pc_readglobalreg(&sd, reference_uid(add_str("LootItemDo"), found));
+
+	if (setting % LOOT_ITEM_DO == 0 || pc_quest_wants(sd, item.nameid))
+		return LOOTGEAR_PICKUP;
+
+	int16 held = pc_search_inventory(&sd, item.nameid);
+
+	if ((held < 0 ? 0 : sd.inventory.u.items_inventory[held].amount) < setting / LOOT_ITEM_DO)
+		return LOOTGEAR_PICKUP;
+	if (setting % LOOT_ITEM_DO == 1)
+		return LOOTGEAR_HIDE;
+	if (itemdb_value_sell(item.nameid) == 0
+		|| mapreg_readreg(reference_uid(add_str("$@LootUnsold"), item.nameid)) != 0)
+		return LOOTGEAR_PICKUP;
+	return LOOTGEAR_SELL;
+}
+
+/**
+ * What a player's @lootfilter settings do with a piece of loot (#187). A piece they click is only salvaged or sold
  * (pc_takeitem), never left on the ground, and not even that if they keep the pieces they click (LootClickKeep).
  * The gear the monster loot rolls (LootGear), charms (LootCharm), Masterworks (LootMasterwork) and other official gear
  * (LootOther) each keep pieces with at least Loot<kind>Keep bonuses (LOOT_KEEP_NONE for none) or a bonus on the keep
- * list (pc_loot_wanted), and salvage the rest or, with Loot<kind>Rest set, leave them on the ground. With LootUnique
- * set, uniques at their highest rank and set items the account has logged at the Collector are salvaged, and the rest
- * picked up. Mythics are always picked up, and so is a piece that was refined or carded before a monster looted it. A
- * player's own gear that a monster looted can't be told from its drops, so it follows the settings too.
+ * list (pc_loot_wanted), and salvage the rest or, with Loot<kind>Rest at 1, leave them on the ground, or at 2, hide
+ * them there. Everything that isn't gear goes by pc_lootitem. With LootUnique set, uniques at their highest rank and
+ * set items the account has logged at the Collector are salvaged, and the rest picked up. Mythics are always picked up,
+ * and so is a piece that was refined or carded before a monster looted it. A player's own gear that a monster looted
+ * can't be told from its drops, so it follows the settings too.
  */
 static int64 pc_lootgear(const map_session_data& sd, const struct item& item)
 {
@@ -6490,7 +6572,7 @@ static int64 pc_lootgear(const map_session_data& sd, const struct item& item)
 				keep = "LootOtherKeep";
 				rest = "LootOtherRest";
 			} else
-				return LOOTGEAR_PICKUP;
+				return pc_lootitem(sd, item);
 			break;
 		default:
 			return LOOTGEAR_PICKUP;
@@ -6503,7 +6585,15 @@ static int64 pc_lootgear(const map_session_data& sd, const struct item& item)
 
 	if (from != LOOT_KEEP_NONE && pc_item_bonuses(item) >= from)
 		return LOOTGEAR_PICKUP;
-	return pc_readglobalreg(&sd, add_str(rest)) != 0 ? LOOTGEAR_LEAVE : LOOTGEAR_SALVAGE;
+
+	switch (pc_readglobalreg(&sd, add_str(rest))) {
+		case 0:
+			return LOOTGEAR_SALVAGE;
+		case 1:
+			return LOOTGEAR_LEAVE;
+		default:
+			return LOOTGEAR_HIDE;
+	}
 }
 
 /// The Shard Dust a piece of loot salvages into: what the Salvager gives (F_SalvageYield, npc/custom/crafting.txt),
@@ -6529,21 +6619,53 @@ static struct item pc_loot_dust(const struct item& item)
 /// Whether a player's @lootfilter settings leave a piece of loot on the ground, which autoloot heeds too (#178).
 bool pc_loot_leaves(const map_session_data& sd, const struct item& item)
 {
-	return pc_lootgear(sd, item) == LOOTGEAR_LEAVE;
+	int64 lootgear = pc_lootgear(sd, item);
+
+	return lootgear == LOOTGEAR_LEAVE || lootgear == LOOTGEAR_HIDE;
+}
+
+/// Puts an item first in @LootRecent, the last LOOT_RECENT_MOST kinds the player looted that @lootfilter can filter,
+/// newest first (npc/custom/commands.txt lists them).
+static void pc_loot_recent(map_session_data& sd, t_itemid nameid)
+{
+	constexpr int32 LOOT_RECENT_MOST = 20;
+
+	if (mapreg_readreg(reference_uid(add_str("$@LootGroup"), nameid)) == 0)
+		return;
+
+	int32 recent = add_str("@LootRecent");
+	int64 moved = nameid;
+
+	for (int32 i = 0; i < LOOT_RECENT_MOST && moved != 0; i++) {
+		int64 was = pc_readreg(&sd, reference_uid(recent, i));
+
+		pc_setreg(&sd, reference_uid(recent, i), moved);
+		moved = was == nameid ? 0 : was;
+	}
 }
 
 /**
- * Gives a player a piece of loot, or the Shard Dust it salvages into.
+ * Gives a player a piece of loot, the Shard Dust it salvages into or the zeny it sells for.
  * @param sd: Player who gets it
  * @param loot: The item
  * @param keep: Whether to give the item as it is: an item a player dropped, or a piece a player who keeps the pieces
  * they click (LootClickKeep) picked up by hand
- * @param salvaged: Set to true if the player got the dust
+ * @param salvaged: Set to true if the player got the dust or the zeny
  * @return ADDITEM_SUCCESS, or why the player can't take the item
  */
 e_additem_result pc_addloot(map_session_data& sd, struct item& loot, bool keep, bool& salvaged)
 {
-	if (!keep && pc_lootgear(sd, loot) == LOOTGEAR_SALVAGE) {
+	int64 lootgear = keep ? LOOTGEAR_PICKUP : pc_lootgear(sd, loot);
+
+	pc_loot_recent(sd, loot.nameid);
+	if (lootgear == LOOTGEAR_SELL) {
+		int64 zeny = static_cast<int64>(itemdb_value_sell(loot.nameid)) * loot.amount * LOOT_SELL_PERCENT / 100;
+
+		pc_getzeny(&sd, static_cast<int32>(std::clamp<int64>(zeny, 1, MAX_ZENY)), LOG_TYPE_PICKDROP_PLAYER);
+		salvaged = true;
+		return ADDITEM_SUCCESS;
+	}
+	if (lootgear == LOOTGEAR_SALVAGE) {
 		struct item dust = pc_loot_dust(loot);
 
 		if (pc_additem(&sd, &dust, dust.amount, LOG_TYPE_PICKDROP_PLAYER) == ADDITEM_SUCCESS) {
@@ -6559,6 +6681,12 @@ e_additem_result pc_addloot(map_session_data& sd, struct item& loot, bool keep, 
 static bool pc_is_loot(const flooritem_data& fitem)
 {
 	return fitem.mob_id != 0 || fitem.first_get_charid != 0;
+}
+
+/// Whether a player's @lootfilter settings hide an item on the floor (#249), so their client isn't told of it.
+bool pc_loot_hidden(const map_session_data& sd, const flooritem_data& fitem)
+{
+	return pc_is_loot(fitem) && pc_lootgear(sd, fitem.item) == LOOTGEAR_HIDE;
 }
 
 /*==========================================
@@ -6683,7 +6811,7 @@ static int32 pc_takeitem_area_sub(block_list *bl, va_list ap)
 	map_session_data *sd = va_arg(ap, map_session_data *);
 	flooritem_data *fitem = reinterpret_cast<flooritem_data *>(bl);
 
-	if (!pc_is_loot(*fitem) || pc_lootgear(*sd, fitem->item) != LOOTGEAR_LEAVE)
+	if (!pc_is_loot(*fitem) || !pc_loot_leaves(*sd, fitem->item))
 		pc_takeitem(sd, fitem, true);
 	return 0;
 }
@@ -6692,7 +6820,7 @@ static int32 pc_takeitem_area_sub(block_list *bl, va_list ap)
  * Area loot: picks up the items within area_loot_range cells of an item the player just picked up at (x, y).
  * Items the player may not take yet, such as another player's loot, stay on the floor.
  * Players turn it off with @arealoot (npc/custom/commands.txt), which sets AreaLootOff, and choose what it does with
- * gear with @lootfilter.
+ * each kind of loot with @lootfilter.
  *------------------------------------------*/
 void pc_takeitem_area(map_session_data *sd, int16 m, int16 x, int16 y)
 {
@@ -6713,7 +6841,7 @@ static int32 pc_homforage_sub(block_list *bl, va_list ap)
 
 	int64 lootgear = pc_lootgear(*sd, fitem->item);
 
-	if (lootgear == LOOTGEAR_LEAVE)
+	if (lootgear == LOOTGEAR_LEAVE || lootgear == LOOTGEAR_HIDE)
 		return 0;
 
 	struct item gets = lootgear == LOOTGEAR_SALVAGE ? pc_loot_dust(fitem->item) : fitem->item;
@@ -6721,10 +6849,11 @@ static int32 pc_homforage_sub(block_list *bl, va_list ap)
 	char fits = pc_checkadditem(sd, nameid, gets.amount);
 
 	// Leave what doesn't fit on the floor without a word, as pc_takeitem would tell the player every time, and stop
-	// short of 90% weight, where the player can no longer attack. Coins go straight into zeny (pc_additem), so they
-	// always fit.
-	bool coins = battle_config.zeny_item_id != 0 && nameid == static_cast<t_itemid>(battle_config.zeny_item_id);
-	if (!coins && (fits == CHKADDITEM_OVERAMOUNT || (fits == CHKADDITEM_NEW && pc_inventoryblank(sd) == 0)
+	// short of 90% weight, where the player can no longer attack. Coins go straight into zeny (pc_additem), and so does
+	// what @lootfilter sells, so they always fit.
+	bool zeny = lootgear == LOOTGEAR_SELL
+		|| (battle_config.zeny_item_id != 0 && nameid == static_cast<t_itemid>(battle_config.zeny_item_id));
+	if (!zeny && (fits == CHKADDITEM_OVERAMOUNT || (fits == CHKADDITEM_NEW && pc_inventoryblank(sd) == 0)
 		|| (sd->weight + itemdb_search(nameid)->weight * gets.amount) * 10 >= sd->max_weight * 9))
 		return 0;
 	pc_takeitem(sd, fitem, true, sd->hd);
@@ -6735,7 +6864,7 @@ static int32 pc_homforage_sub(block_list *bl, va_list ap)
  * Custom: the player's homunculus picks up the loot within range cells of it that the player may take, for
  * the player, like area loot (homforage in script.cpp, for the Forager's Harness). Drops that don't fit in the bag or
  * would bring it to 90% weight stay on the floor, and so does everything for players who turned area loot off with
- * @arealoot. Gear follows @lootfilter.
+ * @arealoot. It follows @lootfilter.
  *------------------------------------------*/
 void pc_homforage(map_session_data &sd, int32 range)
 {

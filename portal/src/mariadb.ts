@@ -5,7 +5,7 @@ import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
   Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, ItemHolding, ItemStack,
-  Listing, Locker, OnlineCharacter, MonsterRecord, OwnParagonCharacter, ParagonCharacter, RespawnTimer, RestockEntry,
+  Listing, Locker, LootFilter, OnlineCharacter, MonsterRecord, OwnParagonCharacter, ParagonCharacter, RespawnTimer, RestockEntry,
   Sale, ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
 import { monsterRecord } from "./drops.ts";
@@ -578,6 +578,56 @@ export class MariaDbStore implements Store {
           [entries.map((entry) => [charId, entry.itemId, entry.amount])]);
       }
     });
+  }
+
+  // npc/custom/commands.txt creates loot_filter and loot_filter_use, and reads a character's filter again once it's marked
+  // stale. Its F_LootLoad makes the same default filter.
+  async lootFilters(accountId: number): Promise<LootFilter[]> {
+    await this.pool.query("INSERT IGNORE INTO loot_filter (account_id, name, is_default, settings) "
+      + "SELECT ?, 'Basic', 1, '' FROM DUAL WHERE NOT EXISTS "
+      + "(SELECT 1 FROM loot_filter WHERE account_id = ? AND is_default = 1)", [accountId, accountId]);
+    const [[filters], [uses]] = await Promise.all([
+      this.pool.query<RowDataPacket[]>("SELECT * FROM loot_filter WHERE account_id = ? ORDER BY name", [accountId]),
+      this.pool.query<RowDataPacket[]>("SELECT c.char_id, u.filter_id FROM `char` c "
+        + "LEFT JOIN loot_filter_use u ON u.char_id = c.char_id WHERE c.account_id = ?", [accountId])]);
+    // A character that hasn't logged in yet has no filter, and will get the default.
+    return filters.map((row) => ({ id: row.id, name: row.name, isDefault: row.is_default === 1, settings: row.settings,
+      characters: uses.filter((use) => use.filter_id === row.id || (use.filter_id === null && row.is_default === 1))
+        .map((use) => use.char_id) }));
+  }
+
+  async addLootFilter(accountId: number, name: string, settings: string): Promise<number> {
+    const [result] = await this.pool.query<mysql.ResultSetHeader>(
+      "INSERT INTO loot_filter (account_id, name, settings) VALUES (?, ?, ?)", [accountId, name, settings]);
+    return result.insertId;
+  }
+
+  async changeLootFilter(accountId: number, id: number, change: { name: string } | { settings: string }): Promise<void> {
+    await this.pool.query("UPDATE loot_filter SET ? WHERE id = ? AND account_id = ?", [change, id, accountId]);
+    await this.pool.query("UPDATE loot_filter_use SET stale = 1 WHERE filter_id = ?", [id]);
+  }
+
+  async setDefaultLootFilter(accountId: number, id: number): Promise<void> {
+    await this.pool.query("UPDATE loot_filter SET is_default = (id = ?) WHERE account_id = ?", [id, accountId]);
+  }
+
+  async deleteLootFilter(accountId: number, id: number): Promise<void> {
+    await this.transaction(async (connection) => {
+      const [result] = await connection.query<mysql.ResultSetHeader>(
+        "DELETE FROM loot_filter WHERE id = ? AND account_id = ? AND is_default = 0", [id, accountId]);
+      if (!result.affectedRows) return;
+      await connection.query("UPDATE loot_filter_use u JOIN loot_filter f ON f.account_id = ? AND f.is_default = 1 "
+        + "SET u.filter_id = f.id, u.stale = 1 WHERE u.filter_id = ?", [accountId, id]);
+    });
+  }
+
+  async useLootFilters(accountId: number, uses: Map<number, number>): Promise<void> {
+    for (const [charId, filterId] of uses) {
+      await this.pool.query("INSERT INTO loot_filter_use (char_id, filter_id, stale) SELECT c.char_id, f.id, 1 "
+        + "FROM `char` c JOIN loot_filter f ON f.account_id = c.account_id "
+        + "WHERE c.account_id = ? AND c.char_id = ? AND f.id = ? "
+        + "ON DUPLICATE KEY UPDATE filter_id = f.id, stale = 1", [accountId, charId, filterId]);
+    }
   }
 
   async characterSkills(accountId: number, charId: number): Promise<Map<number, number>> {

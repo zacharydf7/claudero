@@ -3769,28 +3769,76 @@ test("character_ShouldShowAndSendTheMaterialsCrate_WhenGivenATrade", async () =>
   assert.equal(store.requests.length, 1);
 });
 
-test("character_ShouldShowAndSendTheLootKeepList_WhenGivenEachForm", async () => {
+test("lootFilters_ShouldCreateCopyEquipAndDeleteFilters_WhenGivenEachForm", async () => {
   const { get, post, signIn, store } = setup();
   const cookie = await signIn();
-  store.characters = [{ ...CHARACTER, online: false, accountId: 2000000 },
+  store.characters = [{ ...CHARACTER, accountId: 2000000 },
     { ...CHARACTER, charId: 150001, name: "Stranger", accountId: 2000001 }];
-  store.characterArrayVars.set(150000, new Map([["LootKeepOpt", [9]], ["LootKeepMin", [10]]]));
-  const shown = await (await get("/characters/150000", cookie)).text();
+  const first = await (await get("/lootfilters", cookie)).text();
+  assert.match(first, /Basic<\/a> <span class="pill">Default<\/span>[^]*Keeps all gear/);
+  assert.match(first, new RegExp(`<td>${CHARACTER.name}</td>`));
+  assert.doesNotMatch(first, /Stranger/);
+
+  assert.equal((await post("/lootfilters", { name: "Endgame", from: "0" }, cookie)).headers.get("location"),
+    "/lootfilters/2");
+  assert.equal((await post("/lootfilters", { name: "endgame", from: "0" }, cookie)).status, 400);
+  await post("/lootfilters/2", { do: "item", item: "jellopy", does: "2", keep: "25" }, cookie);
+  await post("/lootfilters", { name: "Spare", from: "2" }, cookie);
+  assert.deepEqual(store.filters.map((filter) => [filter.name, filter.settings]), [["Basic", ""],
+    ["Endgame", "LootItemId:0:909,LootItemDo:0:102"], ["Spare", "LootItemId:0:909,LootItemDo:0:102"]]);
+
+  // A character of another account keeps its filter.
+  const used = await post("/lootfilters/use", { "filter-150000": "2", "filter-150001": "2", back: "150000" }, cookie);
+  assert.equal(used.headers.get("location"), "/characters/150000#lootfilter");
+  assert.deepEqual([...store.filterUses], [[150000, 2]]);
+  assert.match(await (await get("/characters/150000", cookie)).text(),
+    /<option value="2" selected>Endgame<\/option>[^]*Use this filter/);
+
+  const asked = await (await post("/lootfilters/2", { do: "delete" }, cookie)).text();
+  assert.match(asked, new RegExp(`${CHARACTER.name} will use Basic, your default filter, instead`));
+  assert.equal(store.filters.length, 3);
+  await post("/lootfilters/2", { do: "delete", confirm: "1" }, cookie);
+  assert.deepEqual([store.filters.length, store.filterUses.size], [2, 0]);
+  assert.equal((await post("/lootfilters/1", { do: "delete", confirm: "1" }, cookie)).status, 400);
+  await post("/lootfilters/3", { do: "default" }, cookie);
+  assert.deepEqual(store.filters.filter((filter) => filter.isDefault).map((filter) => filter.id), [3]);
+});
+
+test("lootFilter_ShouldShowAndChangeOnlyItsAccountsFilter_WhenGivenItsPagesForms", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.filters = [
+    { accountId: 2000000, id: 1, name: "Endgame", isDefault: true, settings: "LootKeepOpt:0:9,LootKeepMin:0:10" },
+    { accountId: 2000001, id: 2, name: "Theirs", isDefault: true, settings: "" }];
+  const shown = await (await get("/lootfilters/1", cookie)).text();
   assert.match(shown, /<td>MaxHP \+n%<\/td>\s*<td>10<\/td>[^]*name="option" value="9">Remove/);
   assert.match(shown, /<option value="ATK \+n% against Formless monster">/);
-  const added = await post("/characters/150000/lootkeep", { do: "add", bonus: "maxhp +n", least: "0" }, cookie);
-  assert.equal(added.headers.get("location"), "/characters/150000#requests");
-  // The second change builds on the first, which still waits for the game, and replaces it.
-  await post("/characters/150000/lootkeep", { do: "remove", option: "9" }, cookie);
-  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[150000, "LootKeep", "1:0"]]);
-  const waiting = await (await get("/characters/150000", cookie)).text();
-  assert.match(waiting, /<td>MaxHP \+n<\/td>\s*<td>Any<\/td>[^]*still waiting for the game/);
-  assert.match(waiting, /Set the loot filter keep list to 1 bonus<\/span>/);
-  const refused = await post("/characters/150000/lootkeep", { do: "add", bonus: "Cart", least: "0" }, cookie);
+  assert.match(shown, /<option value="All monster materials">/);
+  const added = await post("/lootfilters/1", { do: "keep", bonus: "maxhp +n", least: "0" }, cookie);
+  assert.equal(added.headers.get("location"), "/lootfilters/1#keep");
+  await post("/lootfilters/1", { do: "unkeep", option: "9" }, cookie);
+  await post("/lootfilters/1", { do: "name", name: " Main " }, cookie);
+  assert.deepEqual([store.filters[0].name, store.filters[0].settings], ["Main", "LootKeepOpt:0:1"]);
+  const refused = await post("/lootfilters/1", { do: "keep", bonus: "Cart", least: "0" }, cookie);
   assert.equal(refused.status, 400);
   assert.match(await refused.text(), /Pick a bonus from the list the search box shows\./);
-  assert.equal((await post("/characters/150001/lootkeep", { do: "remove", option: "9" }, cookie)).status, 404);
-  assert.equal(store.requests.length, 1);
+  const forms: Record<string, string>[] = [{ do: "name", name: "Mine" }, { do: "delete", confirm: "1" },
+    { do: "unkeep", option: "9" }];
+  for (const form of forms) {
+    assert.equal((await post("/lootfilters/2", form, cookie)).status, 404);
+  }
+  assert.equal((await get("/lootfilters/2", cookie)).status, 404);
+  assert.equal(store.filters[1].name, "Theirs");
+});
+
+test("lootFilters_ShouldRefuseAnother_WhenTheAccountHasTen", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  for (let i = 1; i < 10; i++) await post("/lootfilters", { name: `Filter ${i}`, from: "0" }, cookie);
+  assert.equal(store.filters.length, 10);
+  assert.match(await (await get("/lootfilters", cookie)).text(), /You have 10 filters, the most an account can have/);
+  assert.equal((await post("/lootfilters", { name: "Eleventh", from: "0" }, cookie)).status, 400);
+  assert.equal(store.filters.length, 10);
 });
 
 test("atlas_ShouldQueueSeveralNodesOfABranch_WhenThePointsAllowThem", async () => {

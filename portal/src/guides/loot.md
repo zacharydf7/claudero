@@ -226,23 +226,39 @@ chance.
 ## Salvaging
 
 The Artisan breaks the gear and charms monsters drop into Shard Dust, which buys crafting shards. The [Crafting
-guide](/guide/crafting) has what it takes and what it gives. With `@lootfilter`, area loot can turn gear into
-dust as it picks it up.
+guide](/guide/crafting) has what it takes and what it gives. A [loot filter](#loot-filters) can turn
+gear into dust as you pick it up.
+
+## Loot filters
+
+A loot filter decides which of the loot monsters drop you pick up, and what happens to the rest. It covers area loot,
+`@autoloot`, a homunculus that gathers loot for you and what you click yourself. Your account can have up to 10
+filters, which you make, name and copy on the [Loot filters](/lootfilters) page. Each character uses one, and several can
+share it. Pick a character's filter on that page, on the character's own page or with `@lootfilter`. Changing a filter
+changes it for every character that uses it, within a few seconds. New characters start on your default filter.
+
+- **Gear:** loot gear, charms, Masterworks and other gear each have their own setting. Keep all of it, only the pieces
+  with at least 1 to 4 bonuses, or none, and turn the rest into Shard Dust, leave it on the ground or hide it. Loot gear
+  is the Normal, Magic and Rare gear monsters drop, and other gear is the rest, rare official drops included.
+- **Uniques and sets:** a filter can turn the uniques your account has at rank 5 and the set items it has logged at the
+  Collector into Shard Dust, 20 for each tier.
+- **Keep list:** up to 20 bonuses you're hunting, such as Cart Cannon damage, each with an optional minimum value. Gear
+  and charms with one of them are picked up whatever the setting for their kind says.
+- **Potions, materials and other loot:** pick up, hide or sell an item, or all monster materials or other consumables at
+  once. Selling pays half of what a shop would, as you pick it up. You can keep some first: if you set 50, the filter
+  sells or hides it only while you carry 50 or more. Some items only follow a setting of
+  their own, not their group's: crafting shards, catalysts, Tempering Stones, Oridecon, Elunium, Health and Mana
+  Potions, Fly Wings, boss trophies, boxes and the like, and anything with a shop price of 3,000 zeny or more. What shops don't buy, such as crafting shards, can't be sold.
+- **Clicked loot:** a piece of gear you click is turned into Shard Dust instead of left behind, unless your filter always
+  picks up what you click.
+
+Hidden loot is still on the ground, and your party can see it and pick it up. Mythics, refined or carded gear, cards,
+treasure keys, coins and whatever your open quests ask for are always picked up.
 
 ## Useful commands
 
 - `@arealoot`: picking up an item also picks up the loot within 2 cells of it. This turns that off or back on.
-- `@lootfilter`: chooses what area loot, `@autoloot` and a homunculus that gathers loot for you do with the loot
-  monsters drop. Loot gear, charms, Masterworks and other gear each have their own setting: keep them all (the default),
-  keep only the pieces with at least 1 to 4 bonuses, or keep none, and turn the rest into Shard Dust or leave it on the
-  ground. Loot gear is the Normal, Magic and Rare gear monsters drop; other gear is the rest, rare official drops
-  included. **Everything** sets all four at once. **Uniques & sets** can turn the uniques your account has at rank 5 and
-  the set items it has logged at the Collector into Shard Dust, 20 for each tier, and keep the rest. Pieces you click
-  yourself follow these settings too, but are turned into Shard Dust instead of left behind, unless you set **Clicked
-  loot** to keep them. The **Keep list** holds up to 20 bonuses you're hunting, such as Cart Cannon damage, each with an
-  optional minimum value. Loot gear, charms, Masterworks and other gear with one of them are picked up whatever their
-  kind's setting says. You can also change the list on your character's page on this site. Mythics and refined or carded
-  gear are always picked up. Each character has its own settings.
+- `@lootfilter`: changes the [loot filter](/guide/loot#loot-filters) this character uses, or switches to another.
 - `@rareloot`: turns on or off a chat line for each item you get that drops less than 1% of the time, with its chance.
 - `@magnify`: identifies everything you carry, using a Magnifier each and paying zeny for any you're short of.
 - `@drops`: what raises your drops on this map, and your card luck for the monster you last killed.

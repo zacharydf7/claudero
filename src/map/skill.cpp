@@ -11201,7 +11201,9 @@ int32 skill_greed(block_list *bl, va_list ap)
 	nullpo_ret(src = va_arg(ap, block_list *));
 
 	if(src->type == BL_PC && (sd = (map_session_data *)src) && bl->type == BL_ITEM && (fitem = (flooritem_data *)bl))
-		pc_takeitem(sd, fitem, true);	// Salvages by @lootfilter like area loot (#178)
+		// Salvages and sells by @lootfilter like area loot (#178), and leaves what it hides (#249)
+		if (!pc_loot_hidden(*sd, *fitem))
+			pc_takeitem(sd, fitem, true);
 
 	return 0;
 }

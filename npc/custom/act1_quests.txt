@@ -88,8 +88,8 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 			next;
 			mes "[Camp Elder]";
 			mes "Picking up an item picks up everything else lying close by too. If you'd rather it didn't, " +
-				"@arealoot turns that off and back on. @lootfilter lets you choose which gear nearby is picked " +
-				"up, and whether the rest is left behind or turned into Shard Dust.";
+				"@arealoot turns that off and back on. @lootfilter lets you choose which loot is picked up " +
+				"and what happens to the rest.";
 			next;
 			mes "[Camp Elder]";
 			mes "If the pickup messages crowd your chat, hide them in the chat window's settings and use " +

@@ -56,7 +56,7 @@ function	script	F_WebApply	{
 	setarray .@kinds$, "ParagonSpend", "ParagonReset", "ShardBuy", "ShardUp", "StoneSell", "StoneMarks",
 		"Refine", "Reforge", "Fuse", "PullCards", "Salvage", "SalvageOne", "Craft", "CraftKeep", "Reset", "StatUp", "SkillUp",
 		"SkillPlan", "AlbumRegister", "AlbumRank", "AlbumTrade", "AlbumSalvage", "LockerBuy", "LockerGrow", "LockerName",
-		"LockerKinds", "RestockBuy", "LootKeep", "RelicBuy", "RelicDust", "RelicBoots",
+		"LockerKinds", "RestockBuy", "RelicBuy", "RelicDust", "RelicBoots",
 		"CaneDust", "UniqueBuy", "UniqueRank", "Repair", "Crate", "AtlasTake", "AtlasDrop", "Garden";
 	@web_ok = 0;
 	if (inarray(.@kinds$, .@kind$) < 0)

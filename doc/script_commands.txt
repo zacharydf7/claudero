@@ -8883,6 +8883,13 @@ OnTouch areas at the cell run as if a player had walked there. Returns true, or 
 
 ---------------------------------------
 
+*refreshloot;
+
+This command shows the attached player the items on the ground around them again, less the ones their @lootfilter hides.
+Use it after a script changes the filter's settings (npc/custom/commands.txt).
+
+---------------------------------------
+
 *unitdamage <GID>,<damage>;
 
 This command deals the damage to a unit in the attached player's name, so the kill, its EXP and its loot are theirs.

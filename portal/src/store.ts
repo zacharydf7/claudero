@@ -57,7 +57,7 @@ export interface WebRequest {
     | "UniqueBuy" | "Refine" | "Reforge" | "Fuse" | "PullCards" | "Salvage" | "SalvageOne" | "Craft" | "CraftKeep" | "Reset"
     | "StatUp"
     | "SkillUp" | "SkillPlan" | "AlbumRegister" | "AlbumRank" | "AlbumTrade" | "AlbumSalvage"
-    | "LockerBuy" | "LockerGrow" | "LockerName" | "LockerKinds" | "RestockBuy" | "LootKeep" | "RelicBuy" | "RelicDust"
+    | "LockerBuy" | "LockerGrow" | "LockerName" | "LockerKinds" | "RestockBuy" | "RelicBuy" | "RelicDust"
     | "RelicBoots" | "CaneDust" | "UniqueRank" | "Repair" | "Crate"
     | "AtlasTake" | "AtlasDrop" | "Garden";
   arg: string;
@@ -183,6 +183,18 @@ export interface CharacterLook {
   top: number;
   middle: number;
   bottom: number;
+}
+
+/** One of an account's loot filters (npc/custom/commands.txt, #249). */
+export interface LootFilter {
+  id: number;
+  name: string;
+  /** Whether it's the one new characters start on. Each account has one. */
+  isDefault: boolean;
+  /** Its settings, as parseLootSettings reads them. */
+  settings: string;
+  /** The char_ids of the account's characters that use it. */
+  characters: number[];
 }
 
 /** An item a character keeps on hand: Restock (npc/custom/stash.txt) tops it up to `amount` from Kafra storage. */
@@ -372,6 +384,18 @@ export interface Store {
   restockList(accountId: number, charId: number): Promise<RestockEntry[]>;
   /** Replaces a character's Restock list, if the character is the account's. */
   saveRestock(accountId: number, charId: number, entries: RestockEntry[]): Promise<void>;
+  /** The account's loot filters by name. An account that has none gets the default one, which picks everything up. */
+  lootFilters(accountId: number): Promise<LootFilter[]>;
+  /** Adds a loot filter and returns its id. */
+  addLootFilter(accountId: number, name: string, settings: string): Promise<number>;
+  /** Renames one of the account's loot filters, or changes its settings. The game loads what it plays by within seconds. */
+  changeLootFilter(accountId: number, id: number, change: { name: string } | { settings: string }): Promise<void>;
+  /** Makes one of the account's loot filters its default. */
+  setDefaultLootFilter(accountId: number, id: number): Promise<void>;
+  /** Deletes one of the account's loot filters, unless it's the default, which its characters then use. */
+  deleteLootFilter(accountId: number, id: number): Promise<void>;
+  /** Has the account's characters use its loot filters, by char_id. */
+  useLootFilters(accountId: number, uses: Map<number, number>): Promise<void>;
   /** Every listing on sale at the Consignment Clerk, by seller, then oldest first. */
   marketListings(): Promise<Listing[]>;
   /** The character's listings on sale or back at the clerk, and its latest sales (at most `limit`, plus every one whose

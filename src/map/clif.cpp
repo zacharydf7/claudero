@@ -863,6 +863,19 @@ void clif_charselectok(int32 id, uint8 ok)
 	clif_send( &packet, sizeof( packet ), sd, SELF );
 }
 
+/// Custom: tells one player about an item that fell, unless their @lootfilter hides it (#249).
+static int32 clif_dropflooritem_sub( block_list* bl, va_list ap ){
+	const map_session_data* sd = reinterpret_cast<map_session_data*>( bl );
+	const flooritem_data* fitem = va_arg( ap, const flooritem_data* );
+	const void* packet = va_arg( ap, const void* );
+	int32 length = va_arg( ap, int32 );
+
+	if( !pc_loot_hidden( *sd, *fitem ) ){
+		clif_send( packet, length, bl, SELF );
+	}
+	return 0;
+}
+
 /// Makes an item appear on the ground.
 /// 009E <id>.L <name id>.W <identified>.B <x>.W <y>.W <subX>.B <subY>.B <amount>.W (ZC_ITEM_FALL_ENTRY)
 /// 084B <id>.L <name id>.W <type>.W <identified>.B <x>.W <y>.W <subX>.B <subY>.B <amount>.W (ZC_ITEM_FALL_ENTRY4)
@@ -925,7 +938,9 @@ void clif_dropflooritem( const flooritem_data* fitem, bool canShowEffect ){
 		p.dropeffectmode = DROPEFFECT_NONE;
 	}
 #endif
-	clif_send( &p, sizeof(p), fitem, AREA );
+	// Custom: to each player around it but those whose @lootfilter hides it (#249).
+	map_foreachinallarea( clif_dropflooritem_sub, fitem->m, fitem->x - AREA_SIZE, fitem->y - AREA_SIZE,
+		fitem->x + AREA_SIZE, fitem->y + AREA_SIZE, BL_PC, fitem, &p, static_cast<int32>( sizeof( p ) ) );
 }
 
 
@@ -5388,6 +5403,11 @@ void clif_changemapcell( int16 m, int16 x, int16 y, int16 type, send_target targ
 /// Notifies the client about an item on floor.
 /// 009d <id>.L <name id>.W <identified>.B <x>.W <y>.W <amount>.W <subX>.B <subY>.B (ZC_ITEM_ENTRY)
 void clif_getareachar_item( map_session_data& sd, flooritem_data& fitem ){
+	// Custom: @lootfilter can hide loot from a player (#249).
+	if( pc_loot_hidden( sd, fitem ) ){
+		return;
+	}
+
 	PACKET_ZC_ITEM_ENTRY p = {};
 
 	p.packetType = HEADER_ZC_ITEM_ENTRY;
@@ -5401,6 +5421,21 @@ void clif_getareachar_item( map_session_data& sd, flooritem_data& fitem ){
 	p.subY = fitem.suby;
 
 	clif_send( &p, sizeof( p ), &sd, SELF );
+}
+
+/// Custom: shows a player the loot around them again, less what their @lootfilter hides now (#249).
+static int32 clif_refreshloot_sub( block_list* bl, va_list ap ){
+	flooritem_data* fitem = reinterpret_cast<flooritem_data*>( bl );
+	map_session_data* sd = va_arg( ap, map_session_data* );
+
+	clif_clearflooritem( *fitem, sd );
+	clif_getareachar_item( *sd, *fitem );
+	return 0;
+}
+
+void clif_refreshloot( map_session_data& sd ){
+	map_foreachinallarea( clif_refreshloot_sub, sd.m, sd.x - AREA_SIZE, sd.y - AREA_SIZE, sd.x + AREA_SIZE,
+		sd.y + AREA_SIZE, BL_ITEM, &sd );
 }
 
 /// Notifes client about Graffiti

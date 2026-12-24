@@ -573,7 +573,7 @@ export function layout(serverName: string, title: string, userid: string | null,
   // Board items live under /issues.
   const section = path.startsWith("/issues/") ? "/board" : path.startsWith("/database/") ? "/database"
     : path.startsWith("/guide/") ? "/guide" : path.startsWith("/wiki/") ? "/wiki"
-    : path.startsWith("/characters/") || path === "/storage" ? "/characters" : path;
+    : path.startsWith("/characters/") || path.startsWith("/lootfilters") || path === "/storage" ? "/characters" : path;
   const own = NAV.find((item) => item.href === path);
   const within = NAV.find((item) => item.href === section);
   const here = (href: string) => section === href || within?.parent === href;
