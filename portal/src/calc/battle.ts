@@ -176,8 +176,9 @@ function raceKey(race: string): string {
   return `RC_${race}`;
 }
 
-/** battle_calc_cardfix for an attacking player's weapon (renewal: applied to weapon and equipment ATK). */
-function weaponCardfix(status: Status, target: Target, damage: number, ignoreElement: boolean, arrows: boolean,
+/** What battle_calc_cardfix multiplies an attacking player's weapon and equipment ATK by (on renewal), in tenths of a
+ * percent. */
+function weaponCardfix(status: Status, target: Target, ignoreElement: boolean, arrows: boolean,
   layers: Record<string, number>): number {
   const b = status.bonuses;
   const pick = (name: string, key: string, all: string) =>
@@ -191,7 +192,7 @@ function weaponCardfix(status: Status, target: Target, damage: number, ignoreEle
   let fix = 1000;
   for (const value of [race, ele, size, ...race2, cls, byId]) fix = Math.trunc(fix * (100 + value) / 100);
   Object.assign(layers, { race, element: ele, size, class: cls });
-  return damage - Math.trunc(damage * (1000 - Math.max(0, fix)) / 1000);
+  return Math.max(0, fix);
 }
 
 function magicCardfix(status: Status, target: Target, damage: number, element: string, ignoreElement: boolean,
@@ -365,6 +366,14 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
     status.bonuses.get("bSkillAtk", String(data?.id)) : 0;
 
   const account = accountDamage(status, target, { ranged, crit });
+  // The bonuses are the same for every roll, and there can be hundreds.
+  const cardfix = flags.has("IgnoreAtkCard") ? 1000 : weaponCardfix(status, target, ignoreElement, arrows, layers);
+  const withCards = (atk: number) => atk - Math.trunc(atk * (1000 - cardfix) / 1000);
+  const critRate = status.bonuses.get("bCritAtkRate");
+  const nonCritRate = status.bonuses.get("bNonCritAtkRate");
+  const rangeRate = status.bonuses.get(ranged ? "bLongAtkRate" : "bShortAtkRate");
+  const ignore = Math.min(100, status.bonuses.with("bIgnoreDefRaceRate", raceKey(target.race), ALL.race) +
+    status.bonuses.with("bIgnoreDefClassRate", target.boss ? "Class_Boss" : "Class_Normal", ALL.class));
   const one = (roll: number, overrefine: number): number => {
     const weaponRaw = base ?? Math.trunc((roll + overrefine) * sizeFix / 100);
     // Enchant Deadly Poison adds 25% of weapon ATK as Poison damage (SC_SUB_WEAPONPROPERTY).
@@ -378,10 +387,8 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
     if (skill?.name === "HW_MAGICCRASHER") {
       weaponAtk += Math.trunc((status.matkMin + Math.max(status.matkMin, status.matkMax - 1)) / 2);
     }
-    if (!flags.has("IgnoreAtkCard")) {
-      weaponAtk = weaponCardfix(status, target, weaponAtk, ignoreElement, arrows, layers);
-      equipAtk = weaponCardfix(status, target, equipAtk, ignoreElement, arrows, layers);
-    }
+    weaponAtk = withCards(weaponAtk);
+    equipAtk = withCards(equipAtk);
     // Buffs to weapon and equipment ATK come after cards (battle_attack_sc_bonus).
     if (sc.SC_GATLINGFEVER) equipAtk += 20 + 10 * sc.SC_GATLINGFEVER;
     if (sc.SC_EDP && !NO_EDP.has(skill?.name ?? "")) {
@@ -391,14 +398,11 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
     let damage = statusAtk + weaponAtk + equipAtk + percentAtk;
     damage = Math.floor(damage * (100 + status.patk) / 100);
     damage += masteryAtk;
-    if (crit) damage += Math.floor(damage * status.bonuses.get("bCritAtkRate") / (skill ? 200 : 100));
+    if (crit) damage += Math.floor(damage * critRate / (skill ? 200 : 100));
     else if (!data?.flags?.includes("IgnoreNonCritAtkBonus")) {
-      damage += Math.trunc(damage * status.bonuses.get("bNonCritAtkRate") / 100);
+      damage += Math.trunc(damage * nonCritRate / 100);
     }
-    if (!ranged) damage += Math.trunc(damage * status.bonuses.get("bShortAtkRate") / 100);
-    else if (!WUG_ATTACKS.has(skill?.name ?? "")) {
-      damage += Math.trunc(damage * status.bonuses.get("bLongAtkRate") / 100);
-    }
+    if (!ranged || !WUG_ATTACKS.has(skill?.name ?? "")) damage += Math.trunc(damage * rangeRate / 100);
     damage = Math.trunc(damage * ratio / 100);
     damage += constant;
     if (w.type === "Katar" && status.build.skills.ASC_KATAR) {
@@ -406,8 +410,6 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
     }
     if (target.res > 0) damage -= Math.trunc(target.res / (target.res + 400) * 0.8 * damage);
     if (!ignoreDef) {
-      const ignore = Math.min(100, status.bonuses.with("bIgnoreDefRaceRate", raceKey(target.race), ALL.race) +
-        status.bonuses.with("bIgnoreDefClassRate", target.boss ? "Class_Boss" : "Class_Normal", ALL.class));
       // Expiatio cuts what the bonuses leave.
       const left = (def: number) =>
         Math.trunc((def - Math.trunc(def * ignore / 100)) * (100 - 5 * (sc.SC_EXPIATIO ?? 0)) / 100);
@@ -434,8 +436,7 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
   let damage = div > 0 ? perHit * div : perHit;
   damage = Math.max(1, Math.trunc(damage * target.damageTaken / 100));
   Object.assign(layers, { atkRate: status.atkRate, patk: status.patk, ratio, skillAtk,
-    critAtkRate: crit ? status.bonuses.get("bCritAtkRate") : 0,
-    rangeRate: ranged ? status.bonuses.get("bLongAtkRate") : status.bonuses.get("bShortAtkRate") });
+    critAtkRate: crit ? critRate : 0, rangeRate });
   return { damage, hits, hitChance: hitChance(status, target, crit, flags.has("IgnoreFlee")),
     critChance: canCrit ? critChance(status, target, skill?.name, level) : 0, layers };
 }
