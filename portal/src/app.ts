@@ -45,7 +45,7 @@ import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./f
 import type { HuntData } from "./hunt.ts";
 import { GUIDE_OPENS, type Guide } from "./guides.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
-import { compostLots, GARDEN_KEYS, type GardenData, gardenOpen, gardenRequest } from "./garden.ts";
+import { compostLots, GARDEN_KEYS, type GardenData, gardenOpen, gardenRequest, giantChance } from "./garden.ts";
 import { ALMANAC_PAGES, almanacTab } from "./gardenViews.ts";
 import type { JournalData } from "./journal.ts";
 import {
@@ -623,7 +623,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const reload = !error && characters.some((ch) => ch.online) && requests.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     const body = almanacTab({ page: error ? "garden" : ALMANAC_PAGES.find((p) => p === c.req.query("view")) ?? "plants",
       data: garden, record: plots, points: numbers.get("#Compost") ?? [], given: numbers.get("#GardenGiven")?.[0] ?? 0,
-      misses: numbers.get("#CrossTries") ?? [],
+      misses: numbers.get("#CrossTries") ?? [], giantChance: giantChance(garden, numbers),
       characters, requests, error, plant: wholeNumber(c.req.query("plant")), item: wholeNumber(c.req.query("item")),
       now: now() }, database);
     return page(c, "Journal", journalFrame(journal, database, record, streaks, { tab: "almanac", gardenOpen: true }, now(),

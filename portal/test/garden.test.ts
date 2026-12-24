@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  bookTiers, compostLots, crossChance, gardenLevel, gardenOpen, gardenRequest, growHours, grownBy, likesMet, loadGarden,
+  bookTiers, compostLots, crossChance, gardenLevel, gardenOpen, gardenRequest, giantChance, growHours, grownBy, likesMet, loadGarden,
   nextPlot, parentsOf, perfectHarvest, plantTier, type GardenRecord, type PlantRecord, type Plot,
 } from "../src/garden.ts";
 
@@ -45,6 +45,12 @@ test("nextPlot_ShouldAskForMoreEachTimeUntilEveryPlotIsClear_WhenGivenThePlots",
   assert.equal(nextPlot(DATA, 8, 0), null);
 });
 
+test("giantChance_ShouldGrowWithEachMissUntilItIsCertain_WhenTheFirstGiantIsGrown", () => {
+  const chance = (features: number, misses: number) => giantChance(DATA, new Map([["#Features", [features]],
+    ["#GiantMisses", [misses]]]));
+  assert.deepEqual([chance(3, 0), chance(7, 0), chance(7, 1), chance(7, 38), chance(7, 39)], [100, 2, 2.25, 11.5, 100]);
+});
+
 test("gardenOpen_ShouldReadTheGardensBit_WhenGivenTheAccountsFeatures", () => {
   assert.equal(gardenOpen(new Map()), false);
   assert.equal(gardenOpen(new Map([["#Features", [2]]])), false);
@@ -71,7 +77,7 @@ test("crossChance_ShouldGrowWithEachMissAfterTheFirstCross_WhenGivenTheRecord", 
 
 test("gardenRequest_ShouldGiveTheGamesRequest_WhenGivenEachForm", () => {
   const garden: GardenRecord = { plots: [plot({}), plot({ plot: 3, plant: TWINWORT, ripe: NOW - 1 })],
-    plants: [record({}), record({ plant: KITWEED })] };
+    plants: [record({}), record({ plant: KITWEED })], giants: [] };
   const lots = compostLots(DATA, [0, 4, 10]);
   const ask = (form: Record<string, string>) => gardenRequest(DATA, garden, lots, form, NOW);
   assert.deepEqual(ask({ do: "plant", plot: "2", plant: String(KITWEED), compost: "2" }),
@@ -84,7 +90,7 @@ test("gardenRequest_ShouldGiveTheGamesRequest_WhenGivenEachForm", () => {
 
 test("gardenRequest_ShouldRefuse_WhenGivenAFormTheGardenCannotDo", () => {
   const garden: GardenRecord = { plots: [plot({}), plot({ plot: 3, plant: TWINWORT, ripe: NOW + 60 }),
-    plot({ plot: 6, plant: TWINWORT, ripe: NOW, rest: 12 })], plants: [record({})] };
+    plot({ plot: 6, plant: TWINWORT, ripe: NOW, rest: 12 })], plants: [record({})], giants: [] };
   const lots = compostLots(DATA, [0, 4, 10]);
   for (const [form, why] of [
     [{ do: "plant", plot: "2", plant: String(TWINWORT), compost: "1" }, /out of metal compost/],

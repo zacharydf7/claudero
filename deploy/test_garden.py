@@ -22,6 +22,7 @@ _spec.loader.exec_module(garden)
 
 SCRIPT = (ROOT / 'npc/custom/garden.txt').read_text(encoding='utf-8')
 FINDS = (ROOT / 'npc/custom/garden_finds.txt').read_text(encoding='utf-8')
+GIANTS = (ROOT / 'npc/custom/garden_giants.txt').read_text(encoding='utf-8')
 QUEST = (ROOT / 'npc/custom/under_gardener.txt').read_text(encoding='utf-8')
 GUIDE = ' '.join((ROOT / 'portal/src/guides/garden.md').read_text(encoding='utf-8').split())
 PLANTS = garden.plants()
@@ -49,7 +50,7 @@ class GardenTests(unittest.TestCase):
         entrance = next(entry['Enter'] for entry in yaml.safe_load(
             (ROOT / 'db/import/instance_db.yml').read_text(encoding='utf-8'))['Body'] if entry['Enter']['Map'] == 'garden')
         walk = walk_steps('garden', (entrance['X'], entrance['Y']))
-        for x, y, name in re.findall(r'^garden,(\d+),(\d+),\d\t[^\t]+\t([^\t]+)\t', SCRIPT + QUEST, re.M):
+        for x, y, name in re.findall(r'^garden,(\d+),(\d+),\d\t[^\t]+\t([^\t]+)\t', SCRIPT + GIANTS + QUEST, re.M):
             near = [(int(x) + i, int(y) + j) for i in range(-2, 3) for j in range(-2, 3)]
             self.assertTrue(any(cell in walk for cell in near), name)
 
@@ -109,6 +110,8 @@ class GardenTests(unittest.TestCase):
         known, _ = items.hunt.item_table()
         pick = re.search(r'\tF_GardenPick\t\{\n(.*?)\n\}', SCRIPT, re.S)[1] + FINDS
         misses = '. Compost: not what it wanted. Picking: not what it wanted.'
+        for part in ('It weighs ', ", the server's biggest. "):
+            self.assertIn(part, GIANTS)
         self.assertIn('if (!getarg(2, 0) && $@TierMore[.@tier])', SCRIPT)  # the site's messages leave the perks out
         for part in ('"You pick ', '"They go") + " into the Garden Chest."', '"The harvest goes to the greenhouse. "',
                      'A perfect harvest!', '" Neighbor: "', '". Compost: "', '". Picking: "', '"not what it wanted"',
@@ -121,10 +124,10 @@ class GardenTests(unittest.TestCase):
             item = max((known[row['Item']]['Name'] for row in plant['Harvest']), key=len)
             says = [max(f' No cross with the {mate}. Next try: 100%.', f' Something new by the {mate}: {cross}!', key=len)
                     for cross, mate in tries]
-            for start in (f'You pick 99 {item}. They go into the Garden Chest.',
+            for start in (f'You pick 999 {item}. They go into the Garden Chest.',
                           "The harvest goes to the greenhouse. That's enough for the next plot."):
                 for harvest in (f'{start} Neighbor: happy{misses} {picked}: Studied.',
-                                f'A perfect harvest! {start} {picked}: Mastery III.'):
+                                f"A giant! It weighs 530.0 pounds, the server's biggest. {start} {picked}: Mastery III."):
                     self.assertLessEqual(len(harvest + ''.join(says)), MESSAGE_MOST, harvest)
 
     def test_web_requests_should_lift_the_loop_guard_when_many_wait(self):
@@ -170,6 +173,22 @@ class GardenTests(unittest.TestCase):
             self.assertTrue(any(all(BY_NAME[name]['From'] == 'Fennel' or maps.get(str(BY_NAME[name]['From']), '')[:2] in ('a1', 'a2')
                                     for name in cross['From']) for cross in CROSSES if cross['Trade'] == trade), trade)
 
+    def test_giants_should_come_about_once_in_19_and_never_after_the_40th_try_when_perfect_harvests_go_on(self):
+        chances = [min(1, (RULES['giantFirst'] + RULES['giantMore'] * misses) / 10000) for misses in range(RULES['giantSure'] - 1)]
+        left, tries, half = 1, 0, None
+        for n, chance in enumerate([*chances, 1], start=1):
+            tries += left
+            left *= 1 - chance
+            half = half or (n if left <= .5 else None)
+        self.assertEqual((round(tries), half, RULES['giantSure']), (19, 17, 40))
+        self.assertIn('#GiantMisses >= $@GiantSure - 1', GIANTS)
+
+    def test_giants_should_weigh_mostly_under_67_pounds_and_at_most_530_when_rolled(self):
+        least, top, spread, flat = (int(n) for n in re.search(
+            r'return (\d+) \+ (\d+) / \(rand\((\d+)\) \+ (\d+)\);', GIANTS).groups())
+        weigh = lambda roll: least + top // (roll + flat)
+        self.assertEqual((weigh(0), weigh(spread // 100), weigh(spread // 2)), (5300, 4300, 670))
+
     def test_guide_should_say_the_rules_when_called(self):
         tiers = [f'**{name}:** {perfect} perfect harvests. {more}% more, and {save}% saved.' for name, perfect, more, save in
                  zip(*(RULES[key][3:] for key in ('tierNames', 'tierPerfect', 'tierMore', 'tierSave')))]
@@ -177,7 +196,10 @@ class GardenTests(unittest.TestCase):
                      f"each like adds {RULES['like']}%", f"{RULES['tierMore'][2]}% more of its materials",
                      f"takes {RULES['plotTiers']} tiers in your Almanac",
                      f"has a {RULES['crossFirst']}% chance, and each miss adds {RULES['crossMore']}% to the next",
-                     f"A cross takes {RULES['cross']} hours to ripen", *tiers):
+                     f"A cross takes {RULES['cross']} hours to ripen", f"gives {RULES['giantTimes']} times as much",
+                     f"starts at {RULES['giantFirst'] // 100}%", f"adds {RULES['giantMore'] / 100}%",
+                     f"The {RULES['giantSure']}th try always works", f"counts as {RULES['giantTimes']} harvests",
+                     f"At **{RULES['sprinklerTiers']} tiers** in your Almanac", *tiers):
             self.assertIn(text, GUIDE)
 
     def test_crafts_should_not_sell_for_more_than_they_cost_when_shops_sell_everything_they_take(self):

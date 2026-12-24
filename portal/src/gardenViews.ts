@@ -23,6 +23,8 @@ export interface AlmanacView {
   given: number;
   /** The misses of each cross, by plant (#CrossTries). */
   misses: number[];
+  /** The percent chance that the next perfect harvest from Mastery I on is a giant. */
+  giantChance: number;
   characters: AccountCharacter[];
   /** The changes sent to the game, newest first. */
   requests: WebRequest[];
@@ -112,6 +114,22 @@ function unfoundText(plant: GardenPlant) {
       tree</a>). Fennel's note says:</p><p><em>"${plant.hint}"</em></p>`;
 }
 
+/** A giant's weight, which the game keeps in tenths of a pound. */
+const pounds = (size: number) => `${(size / 10).toFixed(1)} pounds`;
+
+/** A plant's biggest giants: the account's and the server's, or what it takes to grow one. */
+function giantText(view: AlmanacView, plant: GardenPlant, tier: number) {
+  const { giantTimes, tierNames } = view.data.rules;
+  const giant = view.record.giants.find((one) => one.plant === plant.id);
+  return html`<h3>Giants</h3>
+    ${giant ? html`<p>${giant.mine ? `Your biggest weighs ${pounds(giant.mine)}. ` : ""}${giant.mine === giant.best
+      ? "It's the server's biggest." : `The server's biggest weighs ${pounds(giant.best)}, by ${giant.by ?? "somebody"}.`}</p>`
+      : ""}
+    <p class="muted">${tier < 3 ? `From ${tierNames[3]} on, a perfect harvest can be a giant, with ${giantTimes} times as much.`
+      : view.giantChance === 100 ? `Your next perfect harvest is sure to be a giant, with ${giantTimes} times as much.`
+      : `Chance of a giant, with ${giantTimes} times as much, from your next perfect harvest: ${view.giantChance}%.`}</p>`;
+}
+
 /** The page of the plant picked: its harvest, its likes, its line and its next tier. */
 function plantPage(view: AlmanacView, plant: GardenPlant, database: Database) {
   const { rules, trades } = view.data;
@@ -141,6 +159,7 @@ function plantPage(view: AlmanacView, plant: GardenPlant, database: Database) {
     ${tier === 1 ? html`<p class="muted">Work out all three likes to study it.</p>`
       : needed ? html`${meter(record.perfect, needed, `${record.perfect} of ${needed} perfect harvests`)}
         <p class="muted">${record.perfect} of ${needed} perfect harvests for ${rules.tierNames[tier + 1]}.</p>` : ""}
+    ${giantText(view, plant, tier)}
   </section>`;
 }
 
@@ -271,6 +290,7 @@ function gardenPage(view: AlmanacView, database: Database) {
   const lots = compostLots(data, view.points);
   const next = nextPlot(data, record.plots.length, view.given);
   const dry = record.plots.some((plot) => plot.plant && !plot.water);
+  const tiers = bookTiers(data, record.plants);
   const order = [...plotX.keys()].sort((a, b) => plotY[b] - plotY[a] || plotX[a] - plotX[b]);
   return html`${view.error || view.requests.length ? html`<section class="card" id="requests">${view.error
       ? html`<p class="error">${view.error}</p>` : ""}${requestLog("Garden changes", view.requests,
@@ -283,12 +303,14 @@ function gardenPage(view: AlmanacView, database: Database) {
         next?.harvests ?? 0, database))}</div>
       <p class="muted">Neighbors are up, down and sideways. Corners don't count. Harvests go into your <a
         href="/storage?tab=10">Garden Chest</a>, and ripe plants never go bad.</p>
+      <p>${tiers >= data.rules.sprinklerTiers ? "Fennel's sprinkler waters every plot."
+        : `Fennel's sprinkler runs once your Almanac has ${data.rules.sprinklerTiers} tiers. You have ${tiers}.`}</p>
       <h3>Compost</h3>
       <ul class="lots">${data.composts.map((name, k) => html`<li>${name[0].toUpperCase()}${name.slice(1)}: ${
         count(lots[k + 1])} ${lots[k + 1] === 1 ? "lot" : "lots"}</li>`)}</ul>
       <p class="muted">Fennel makes it from what monsters drop, and swaps three lots of one kind for one of another.</p>
       ${next ? html`<h3>The next plot</h3>
-        <ul><li>${next.tiers} tiers in your Almanac. You have ${bookTiers(data, record.plants)}.</li>
+        <ul><li>${next.tiers} tiers in your Almanac. You have ${tiers}.</li>
           <li>${next.harvests ? `${next.harvests} more ${next.harvests === 1 ? "harvest" : "harvests"} for the greenhouse.`
             : "The greenhouse has all the harvests it needs."}</li>
           <li>${count(next.zeny)} zeny.</li></ul>

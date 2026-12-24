@@ -82,6 +82,19 @@ Each plant climbs through six tiers as you grow it:
 **More** counts in the garden, at rich spots and in materials crates ([the loot guide](/guide/loot) has both), but not for
 ordinary monster drops. **Saved** is the chance, for each of those materials, that crafting doesn't use it up.
 
+## Giants
+
+From Mastery I on, any perfect harvest can turn out to be a **giant**, which gives 3 times as much. The first one on your
+account is certain. After each giant the chance starts at 2%, and every perfect harvest from Mastery I on that isn't one adds
+0.25%. The 40th try always works. A giant you give to the greenhouse counts as 3 harvests.
+
+The Almanac keeps the weight of your biggest giant of each plant, and the server hears when somebody beats the record. The
+board beside the show bench lists the server's biggest of each plant you've found, next to your own.
+
+## The sprinkler
+
+At **40 tiers** in your Almanac, the sprinkler by the plots starts to run, and you never have to water again.
+
 ## More plots
 
 You start with four plots, and four more are under the weeds. The first of those takes 12 tiers in your Almanac, and

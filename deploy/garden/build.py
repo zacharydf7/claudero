@@ -60,8 +60,9 @@ KINDS = {
 
 # The rules in garden.txt that the site needs, by their names in garden.json
 SINGLE_RULES = {'grow': 'GardenGrow', 'cross': 'GardenCross', 'crossFirst': 'CrossFirst', 'crossMore': 'CrossMore',
-                'base': 'GardenBase', 'water': 'GardenWater',
-                'like': 'GardenLike', 'plotTiers': 'PlotTiers', 'plotZeny': 'PlotZeny'}
+                'giantFirst': 'GiantFirst', 'giantMore': 'GiantMore', 'giantSure': 'GiantSure', 'giantTimes': 'GiantTimes',
+                'sprinklerTiers': 'SprinklerTiers', 'base': 'GardenBase', 'water': 'GardenWater', 'like': 'GardenLike',
+                'plotTiers': 'PlotTiers', 'plotZeny': 'PlotZeny'}
 LIST_RULES = {'plotX': 'PlotX', 'plotY': 'PlotY', 'tierNames': 'TierName$', 'tierPerfect': 'TierPerfect',
               'tierMore': 'TierMore', 'tierSave': 'TierSave', 'compostNeed': 'CompostNeed'}
 

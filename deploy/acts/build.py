@@ -47,7 +47,7 @@ OASIS_BOARD = 92016
 # act they start in: each part's giver and where they stand, and the feature's bit of #Features. They start by themselves.
 FEATURES = {1: {98001: ('Groundskeeper Bryony', 'a1_fild06', 1), 98002: ('Groundskeeper Bryony', 'a1_fild06', 1),
                 98003: ('Fennel', 'market', 1), 98004: ('Fennel', 'market', 1), 98005: ('Bryony', 'market', 1),
-                98006: ('Fennel', 'market', 2)}}
+                98006: ('Fennel', 'market', 2), 98007: ('Fennel', 'market', 4)}}
 WYRM_BOUNTY = 92024
 CANYON_CULL = 92034
 # The bounty's counter, A<act>Elites, and the elites it asks for (BountyBoard in npc/custom/act1_side.txt).

@@ -122,16 +122,9 @@ function	script	F_CrossReady	{
 // F_CrossQuest: gives the attached character A New Plant (98006), Fennel's lesson about crosses, once their account has
 // studied two plants that can be crossed, and takes it away once the account has its first cross (bit 2 of #Features).
 function	script	F_CrossQuest	{
-	.@has = checkquest(98006);
-	if (#Features & 2) {
-		if (.@has == 1)
-			erasequest 98006;
-		return;
-	}
 	.@c = callfunc("F_CrossReady");
-	if (.@has != -1 || !.@c)
+	if (!callfunc("F_GardenLesson", 98006, 2, .@c))
 		return;
-	setquest 98006;
 	copyarray .@from, getd("$@PlantFrom_" + .@c + "[0]"), 2;
 	dispbottom "Fennel has an idea about " + $@Plant$[.@from[0]] + " and " + $@Plant$[.@from[1]] + ". Your quest log has more.",
 		0x99DD77;

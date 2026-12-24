@@ -12,7 +12,7 @@
 //= The account's own character keeps its plants in memory (@Book...), and its plots are read anew for each action, since
 //= the portal shows both tables.
 //= Account variables: #Features (bit 1: the garden is open), #Compost[kind] in points, #GardenGiven, the harvests given
-//= for the next plot.
+//= for the next plot. garden_finds.txt has the wild plants and the crosses, and garden_giants.txt the giants.
 //============================================================
 
 -	script	Garden	-1,{
@@ -41,6 +41,12 @@ OnInit:
 	// The percent chance of a cross at the first try, and how much more after each miss
 	$@CrossFirst = 10;
 	$@CrossMore = 10;
+	// The chance of a giant per 10,000: at first, how much more after each miss, and the try that's certain
+	$@GiantFirst = 200;
+	$@GiantMore = 25;
+	$@GiantSure = 40;
+	$@GiantTimes = 3;	// how much more a giant gives
+	$@SprinklerTiers = 40;	// the tiers in the Almanac that Fennel's sprinkler takes
 	// Percent of a full harvest: always, for water and for each like met
 	$@GardenBase = 45;
 	$@GardenWater = 10;
@@ -274,8 +280,8 @@ function	script	F_GardenPlant	{
 	}
 	callfunc "F_GardenSet", .@plot, "`plant` = " + .@plant + ", `compost` = " + .@compost + ", `ripe` = "
 		+ (gettimetick(2) + callfunc("F_GardenHours", .@grow) + callfunc("F_GardenHours", .@rest)) + ", `rest` = " + .@rest
-		+ ", `water` = 0, `beside` = " + .@beside + ", `last_plant` = " + .@plant + ", `last_compost` = " + .@compost
-		+ ", `crossed` = 0";
+		+ ", `water` = " + callfunc("F_Sprinkler") + ", `beside` = " + .@beside + ", `last_plant` = " + .@plant
+		+ ", `last_compost` = " + .@compost + ", `crossed` = 0";
 	callfunc "F_GardenBell";
 	callfunc "F_GardenDone";
 	return "You plant " + $@Plant$[.@plant] + ".";
@@ -321,6 +327,7 @@ function	script	F_GardenLevel	{
 function	script	F_GardenPick	{
 	@GardenDone = 0;
 	@GardenNew = 0;
+	@GardenGiant = 0;
 	.@plot = getarg(0);
 	.@k = getarg(1);
 	callfunc "F_GardenPlots";
@@ -348,8 +355,14 @@ function	script	F_GardenPick	{
 	// How many: $@PlantGives_ is in tenths at level 200, and what's left of one is a chance. The quest rounds instead.
 	.@many = getd("$@PlantGives_" + .@plant + "[" + max(0, .@k) + "]") * (callfunc("F_GardenLevel") + 10) * .@pct
 		* (100 + @GardenMore[.@item]);
-	.@one = 10 * 210 * 100 * 100;
 	.@open = callfunc("F_GardenOpen");
+	.@was = callfunc("F_BookTier", .@plant);
+	.@tries = .@open && .@met == 7 && .@was >= 3;	// from Mastery I on, a perfect harvest can be a giant
+	if (.@tries)
+		.@giant = callfunc("F_GiantRoll");
+	if (.@giant)
+		.@many *= $@GiantTimes;
+	.@one = 10 * 210 * 100 * 100;
 	.@roll = .@one / 2;
 	if (.@open)
 		.@roll = rand(.@one);
@@ -362,7 +375,7 @@ function	script	F_GardenPick	{
 	}
 	callfunc "F_GardenSet", .@plot, "`plant` = 0, `beside` = 0";
 	if (.@k < 0) {
-		#GardenGiven++;
+		#GardenGiven += .@giant ? $@GiantTimes : 1;
 		.@short = callfunc("F_PlotShort");
 		.@say$ = "The harvest goes to the greenhouse. " + (.@short ? .@short + " more for the next plot." :
 			"That's enough for the next plot.");
@@ -377,7 +390,6 @@ function	script	F_GardenPick	{
 		callfunc "F_BookSave", .@plant;
 		return .@say$;
 	}
-	.@was = callfunc("F_BookTier", .@plant);
 	.@new = .@met & ~@BookKnown[.@plant];
 	@BookKnown[.@plant] = @BookKnown[.@plant] | .@met;
 	if (!(.@met & 1))
@@ -391,7 +403,9 @@ function	script	F_GardenPick	{
 		@BookPerfect[.@plant] = @BookPerfect[.@plant] + 1;
 	callfunc "F_BookSave", .@plant;
 
-	if (.@met == 7)
+	if (.@giant)
+		.@say$ = callfunc("F_GiantKeep", .@plant, .@giant) + .@say$;
+	else if (.@met == 7)
 		.@say$ = "^008800A perfect harvest!^000000 " + .@say$;
 	else
 		.@say$ += " Neighbor: " + (.@met & 1 ? "happy" : .@trades ? "not what it wanted" : "none") +
@@ -408,11 +422,18 @@ function	script	F_GardenPick	{
 				.@say$ += ", and " + $@TierSave[.@tier] + "% of it saved when you craft";
 			.@say$ += ".";
 		}
+		.@tiers = callfunc("F_BookTiers");
+		if (.@tiers >= $@SprinklerTiers && .@tiers - .@tier + .@was < $@SprinklerTiers) {
+			callfunc "F_GardenWaterAll";
+			dispbottom "The sprinkler in Fennel's greenhouse starts to turn. It waters every plot from now on.", 0x99DD77;
+		}
 	}
+	if (.@tries && !.@giant)
+		#GiantMisses++;
 	for (.@i = 0; .@i < .@pairs; .@i++)
 		.@say$ += callfunc("F_GardenBreed", @PairCross[.@i], @PairPlot[.@i], .@plant);
-	if (.@new)
-		callfunc "F_FeatureQuests";	// two studied plants can bring Fennel's lesson
+	if (.@tier > .@was)
+		callfunc "F_FeatureQuests";	// Fennel's lessons come with the tiers
 	return .@say$;
 }
 
@@ -717,7 +738,8 @@ market,154,99,2	script	Fennel	4_M_ALCHE_B,{
 		end;
 	}
 	mes "[Fennel]";
-	mes checkquest(98006) == 1 ? callfunc("F_CrossIdea") : callfunc("F_UnderAfter", "Fennel");
+	mes checkquest(98006) == 1 ? callfunc("F_CrossIdea") : checkquest(98007) == 1 ? callfunc("F_GiantIdea") :
+		callfunc("F_UnderAfter", "Fennel");
 	switch (select("Enter the garden:Make compost:Open the Garden Chest:How does it work?:Leave")) {
 	case 1:
 		callfunc "F_GardenEnter";
@@ -737,7 +759,7 @@ market,154,99,2	script	Fennel	4_M_ALCHE_B,{
 	close;
 
 OnInit:
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "callfunc(\"F_UnderPart\") > 1 || checkquest(98006) == 1";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "callfunc(\"F_UnderPart\") > 1 || checkquest(98006) == 1 || checkquest(98007) == 1";
 	end;
 }
 
@@ -745,6 +767,7 @@ OnInit:
 garden	mapflag	loadevent
 
 garden,45,51,4	script	Fennel#garden	4_M_ALCHE_B,{
+	freeloop(1);	// planting every plot counts the Almanac's tiers each time
 	if (!callfunc("F_GardenOpen")) {
 		callfunc "F_UnderFennel";
 		end;
@@ -776,6 +799,8 @@ garden,45,51,4	script	Fennel#garden	4_M_ALCHE_B,{
 	}
 	if (checkquest(98006) == 1)
 		mes callfunc("F_CrossIdea");
+	if (checkquest(98007) == 1)
+		mes callfunc("F_GiantIdea");
 	next;
 	switch (select(.@dry ? "Water every plot" : "", .@bare ? "Plant every bare plot as before" : "", "Make compost",
 		"Swap compost", "How does it work?", "Go back to the Market Square", "Never mind")) {
@@ -856,6 +881,7 @@ OnShow:
 }
 
 garden,17,47,4	script	Planting Bed#gp0	4_SOIL,{
+	freeloop(1);	// a harvest looks through the whole Almanac a few times
 	.@p = atoi(substr(strnpcinfo(2), 2, 2));
 	if (!callfunc("F_GardenOpen") && checkquest(98003) != 1) {
 		callfunc "F_UnderPlot", .@p;
@@ -918,6 +944,12 @@ garden,17,47,4	script	Planting Bed#gp0	4_SOIL,{
 			$@Plant$[@GardenNew] + "^000000.";
 		callfunc "F_Page", "Fennel", "The first one always works. After this it's one chance in ten, and better every time it " +
 			"doesn't.";
+	}
+	if (@GardenGiant) {
+		callfunc "F_Page", "Fennel", "Look at the size of it! They do that once they trust you. Not often, so write it down " +
+			"when it happens.";
+		callfunc "F_Page", "Fennel", "Trust pays in other ways, too. You'll get more of what it grows, here, at rich spots " +
+			"and in materials crates, and sometimes crafting won't use it up.";
 	}
 	callfunc "F_GardenPlots";
 	mes "[Planting Bed]";
@@ -1001,7 +1033,7 @@ garden,47,46,4	script	Garden Chest#garden	4_TREASURE_BOX,{
 }
 
 // The show bench, empty until its plants can be bred.
-garden,40,46,4	script	Show Bench#garden	4_EP17_TABLET,{
+garden,40,46,4	script	Show Bench#garden	4_BRICKPILE,{
 	mes "[Show Bench]";
 	mes "Six empty stands, each with a brass plate:";
 	mes "^0000FFLullaby Lily^000000, of a brew and a poison. ^0000FFWidow's Lantern^000000, of a poison and a rune. " +

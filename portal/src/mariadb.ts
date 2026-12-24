@@ -605,17 +605,21 @@ export class MariaDbStore implements Store {
     return byIndex(rows);
   }
 
-  // npc/custom/garden.txt creates garden_plot and garden_plant.
+  // npc/custom/garden.txt creates garden_plot and garden_plant, and garden_giants.txt garden_giant.
   async accountGarden(accountId: number): Promise<GardenRecord> {
-    const [[plots], [plants]] = await Promise.all([
+    const [[plots], [plants], [giants]] = await Promise.all([
       this.pool.query<RowDataPacket[]>("SELECT * FROM garden_plot WHERE account_id = ? ORDER BY plot", [accountId]),
-      this.pool.query<RowDataPacket[]>("SELECT * FROM garden_plant WHERE account_id = ? ORDER BY plant", [accountId])]);
+      this.pool.query<RowDataPacket[]>("SELECT * FROM garden_plant WHERE account_id = ? ORDER BY plant", [accountId]),
+      this.pool.query<RowDataPacket[]>("SELECT t.plant, t.best, t.mine, (SELECT c.name FROM garden_giant g JOIN `char` c "
+        + "ON c.char_id = g.char_id WHERE g.plant = t.plant AND g.size = t.best LIMIT 1) AS `by` FROM (SELECT plant, "
+        + "MAX(size) AS best, MAX(IF(account_id = ?, size, 0)) AS mine FROM garden_giant GROUP BY plant) t", [accountId])]);
     return {
       plots: plots.map((row) => ({ plot: row.plot, plant: row.plant, compost: row.compost, ripe: row.ripe,
         rest: row.rest, water: row.water > 0, beside: setBits(row.beside), lastPlant: row.last_plant,
         lastCompost: row.last_compost })),
       plants: plants.map((row) => ({ plant: row.plant, known: row.known, notBeside: row.not_beside,
         notCompost: row.not_compost, notRest: row.not_rest, harvests: row.harvests, perfect: row.perfect })),
+      giants: giants.map((row) => ({ plant: row.plant, mine: Number(row.mine), best: row.best, by: row.by })),
     };
   }
 

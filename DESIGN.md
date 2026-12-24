@@ -250,6 +250,11 @@ random, so gear keeps improving between drops and there's a reason to keep every
   plants of its trade that grow side by side and have each had the neighbor they like: one try each time the two grow
   together, at 10% and 10 points more after each miss. An account's first cross always works, and A New Plant (98006)
   teaches it once two such plants are studied.
+- From Mastery I on, a perfect harvest can be a giant (npc/custom/garden_giants.txt): three times as much, at 2% and a
+  quarter point more after each miss, counted over all plants, and certain by the 40th. That adds about 11% to what a
+  garden gives. The account's first is certain, and A Good Eye (98007) leads to it. garden_giant keeps the biggest of each
+  plant on each account for the board, the site and the announcements of a new record. At 40 tiers in the Almanac the
+  sprinkler waters every plot. #Features has a bit for each first: 2 for a cross and 4 for a giant.
 - The Under-Gardener (npc/custom/under_gardener.txt) opens the garden. It's the first quest that opens a feature: it
   starts by itself, teaches each step once at high speed, and is over for the whole account when one character finishes
   it. #Features has a bit for each such feature.

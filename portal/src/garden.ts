@@ -26,8 +26,9 @@ export interface GardenData {
   trades: string[];
   composts: string[];
   plants: GardenPlant[];
-  rules: { grow: number; cross: number; crossFirst: number; crossMore: number; base: number; water: number; like: number; plotTiers: number; plotZeny: number;
-    plotX: number[]; plotY: number[]; tierNames: (string | null)[]; tierPerfect: (number | null)[];
+  rules: { grow: number; cross: number; crossFirst: number; crossMore: number; giantFirst: number;
+    giantMore: number; giantSure: number; giantTimes: number; sprinklerTiers: number; base: number; water: number;
+    like: number; plotTiers: number; plotZeny: number; plotX: number[]; plotY: number[]; tierNames: (string | null)[]; tierPerfect: (number | null)[];
     tierMore: (number | null)[]; tierSave: (number | null)[]; compostNeed: (number | null)[]; };
 }
 
@@ -58,18 +59,29 @@ export interface PlantRecord {
   perfect: number;
 }
 
+/** The biggest giants of a plant (garden_giant), in tenths of a pound: the account's own, or 0, and the server's, with who
+ * grew it, or null for a character that's gone. */
+export interface GiantRecord {
+  plant: number;
+  mine: number;
+  best: number;
+  by: string | null;
+}
+
 /** Everything the account has in the garden. */
 export interface GardenRecord {
   plots: Plot[];
   plants: PlantRecord[];
+  giants: GiantRecord[];
 }
 
 /** The account variables the Almanac reads: whether it's open, the compost in points, the harvests given for the next
- * plot and the misses of each cross. */
-export const GARDEN_KEYS = ["#Features", "#Compost", "#GardenGiven", "#CrossTries"];
-/** The garden's bit of #Features, which The Under-Gardener sets for the whole account. */
-const GARDEN_FEATURE = 1;
-export const gardenOpen = (numbers: Map<string, number[]>) => ((numbers.get("#Features")?.[0] ?? 0) & GARDEN_FEATURE) > 0;
+ * plot, the misses of each cross and the perfect harvests since the last giant. */
+export const GARDEN_KEYS = ["#Features", "#Compost", "#GardenGiven", "#CrossTries", "#GiantMisses"];
+/** The bits of #Features for the garden, which The Under-Gardener sets, and for the account's first giant. */
+const [GARDEN_FEATURE, GIANT_FEATURE] = [1, 4];
+const hasFeature = (numbers: Map<string, number[]>, bit: number) => ((numbers.get("#Features")?.[0] ?? 0) & bit) > 0;
+export const gardenOpen = (numbers: Map<string, number[]>) => hasFeature(numbers, GARDEN_FEATURE);
 
 export function loadGarden(): GardenData {
   return JSON.parse(readFileSync(new URL("./garden.json", import.meta.url), "utf8")) as GardenData;
@@ -91,6 +103,13 @@ export const growHours = (data: GardenData, plant: GardenPlant) =>
 export function crossChance(data: GardenData, plants: PlantRecord[], misses: number) {
   const first = !plants.some((record) => parentsOf(data, data.plants[record.plant - 1]));
   return first ? 100 : Math.min(100, data.rules.crossFirst + data.rules.crossMore * misses);
+}
+
+/** The percent chance that the account's next perfect harvest from Mastery I on is a giant (F_GiantChance). */
+export function giantChance({ rules }: GardenData, numbers: Map<string, number[]>) {
+  const misses = numbers.get("#GiantMisses")?.[0] ?? 0;
+  if (!hasFeature(numbers, GIANT_FEATURE) || misses >= rules.giantSure - 1) return 100;
+  return (rules.giantFirst + rules.giantMore * misses) / 100;
 }
 
 /** A plant's tier on the account, from 0, not harvested yet (F_BookTier). */

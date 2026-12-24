@@ -2955,3 +2955,11 @@ QuestInfoList[98006] = {
 	},
 	Summary = "The Gathering Garden"
 }
+QuestInfoList[98007] = {
+	Title = "A Good Eye",
+	Description = {
+		"Fennel wants to see a plant you've mastered. Grow one more perfect harvest of it in the garden. Any plant at Mastery I or above will do.",
+		"A perfect harvest gives the plant all three things it likes: its neighbor, its compost and its way of picking. Fennel in the ^0000FFMarket Square^000000 can suggest a plant."
+	},
+	Summary = "The Gathering Garden"
+}

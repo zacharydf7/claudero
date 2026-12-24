@@ -2830,21 +2830,25 @@ test("almanac_ShouldShowPlantsPlotsAndMaterials_WhenTheGardenIsOpen", async () =
   store.gardens.set(2000000, { plots: [{ ...plot, plot: 2, plant: 1, ripe: DECEMBER - 5 },
     { ...plot, plot: 3, plant: 26, water: false, ripe: DECEMBER + 4800 }, { ...plot, plot: 6, plant: 0, ripe: 0 }],
   plants: [{ plant: 1, known: 7, notBeside: 0, notCompost: 0, notRest: 0, harvests: 9, perfect: 3 },
-    { plant: 26, known: 0, notBeside: 0, notCompost: 0b100, notRest: 0, harvests: 1, perfect: 0 }] });
+    { plant: 26, known: 0, notBeside: 0, notCompost: 0b100, notRest: 0, harvests: 1, perfect: 0 }],
+  giants: [{ plant: 1, mine: 0, best: 1234, by: "Rival" }] });
   assert.match(await (await get("/journal", cookie)).text(), /tab=almanac">Almanac<\/a>/);
 
   const plants = await (await get("/journal?tab=almanac&plant=1", cookie)).text();
   assert.match(plants, /2 of 38 plants found, and 4 of 228 tiers/);
   assert.match(plants, /<h2>Twinwort<\/h2>[^]*Mastery I<\/strong>[^]*10% more of its materials[^]*3 of 10 perfect harvests/);
+  assert.match(plants, /The server&#39;s biggest weighs 123\.4 pounds, by Rival\.[^]*is sure to be a giant, with 3 times as much/);
   assert.match(plants, /class="unseen"[^]*?<span class="name">\?<\/span>/);
   const rumproot = await (await get("/journal?tab=almanac&plant=26", cookie)).text();
   assert.match(rumproot, /Compost: <span class="muted">not known yet\. Not plant<\/span>/);
+  assert.match(rumproot, /From Mastery I on, a perfect harvest can be a giant/);
 
   const garden = await (await get("/journal?tab=almanac&view=garden", cookie)).text();
   assert.match(garden, /<strong>Ripe<\/strong>[^]*?Neighbor: <span class="met">happy<\/span>/);
   assert.match(garden, /Ripe in 1 hour 20 minutes, dry/);
   assert.match(garden, /Water every plot<\/button>/);
   assert.match(garden, /Scraps: 3 lots/);
+  assert.match(garden, /sprinkler runs once your Almanac has 40 tiers\. You have 4\./);
   // A plant the account hasn't worked out shows question marks, whatever it has.
   assert.match(garden, /Rumproot<\/a><\/h3>[^]*?Neighbor: <span class="muted">\?<\/span>/);
 
@@ -2856,7 +2860,8 @@ test("almanac_ShouldGiveCluesWithoutNames_WhenAPlantHasNotBeenFound", async () =
   const cookie = await signIn();
   const studied = { known: 7, notBeside: 0, notCompost: 0, notRest: 0, harvests: 4, perfect: 0 };
   store.accountNumberVars.set(2000000, new Map([["#Features", [3]], ["#CrossTries", [0, 0, 0, 0, 0, 2]]]));
-  store.gardens.set(2000000, { plots: [], plants: [{ ...studied, plant: 1 }, { ...studied, plant: 19 }] });
+  store.gardens.set(2000000, { plots: [], plants: [{ ...studied, plant: 1 }, { ...studied, plant: 19 }],
+    giants: [] });
   const page = async (query: string) => (await get(`/journal?tab=almanac&${query}`, cookie)).text();
 
   const jellycap = await page("plant=3");

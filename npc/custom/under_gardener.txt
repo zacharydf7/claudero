@@ -26,11 +26,27 @@ function	script	F_FeatureQuests	{
 			erasequest .@q;
 	}
 	callfunc "F_CrossQuest";
+	callfunc "F_GiantQuest";
 	if (.@has || callfunc("F_GardenOpen") || (BaseLevel < 20 && checkquest(90002) != 2))
 		return;
 	setquest 98001;
 	dispbottom "A packet of seeds is waiting in Mossgate Gardens. Your quest log says where.", 0x99DD77;
 	return;
+}
+
+// F_GardenLesson <quest>, <bit of #Features>, <ready>: gives the attached character one of Fennel's lessons, once, when
+// <ready> and the garden is open, and takes it away again once the account has learned it. Returns 1 if they just got it.
+function	script	F_GardenLesson	{
+	.@has = checkquest(getarg(0));
+	if (#Features & getarg(1)) {
+		if (.@has == 1)
+			erasequest getarg(0);
+		return 0;
+	}
+	if (.@has != -1 || !getarg(2) || !callfunc("F_GardenOpen"))
+		return 0;
+	setquest getarg(0);
+	return 1;
 }
 
 // F_Page "<name>", "<text>"{, <last>}: one page of dialog. <last> 1 leaves it open for what follows.

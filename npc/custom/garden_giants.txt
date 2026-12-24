@@ -1,0 +1,131 @@
+//===== Giants, the sprinkler and A Good Eye =================
+//= From Mastery I on, a perfect harvest in the Gathering Garden (garden.txt) can be a giant, which gives three times as
+//= much (#242). Every such harvest that isn't one makes the next more likely, whatever plant it is, and #GiantMisses
+//= counts them. The account's first is certain, and Fennel's lesson A Good Eye (98007) leads to it: bit 4 of #Features.
+//= garden_giant has a row for each plant's biggest giant on an account, in tenths of a pound, and who picked it.
+//============================================================
+
+-	script	Giants	-1,{
+	end;
+
+OnInit:
+	query_sql "CREATE TABLE IF NOT EXISTS `garden_giant` (`account_id` INT UNSIGNED NOT NULL, `plant` TINYINT UNSIGNED NOT NULL, "
+		+ "`size` SMALLINT UNSIGNED NOT NULL, `char_id` INT UNSIGNED NOT NULL, PRIMARY KEY (`account_id`, `plant`))";
+	end;
+}
+
+// F_GiantChance: the chance that the next perfect harvest is a giant, per 10,000.
+function	script	F_GiantChance	{
+	if (!(#Features & 4) || #GiantMisses >= $@GiantSure - 1)
+		return 10000;
+	return $@GiantFirst + $@GiantMore * #GiantMisses;
+}
+
+// F_GiantRoll: the size of the giant that a perfect harvest turned out to be, in tenths of a pound, or 0. Half of them
+// weigh under 67 pounds, one in a hundred more than 430, and none more than 530.
+function	script	F_GiantRoll	{
+	if (rand(10000) >= callfunc("F_GiantChance"))
+		return 0;
+	return 300 + 200000000 / (rand(1000000) + 40000);
+}
+
+// F_GiantText <size>: "67.3 pounds".
+function	script	F_GiantText	{
+	return getarg(0) / 10 + "." + getarg(0) % 10 + " pounds";
+}
+
+// F_GiantKeep <plant>, <size>: remembers a giant that the attached player has just picked. Returns what to tell them. The
+// account's first is in @GardenGiant too, for Fennel to explain.
+function	script	F_GiantKeep	{
+	.@plant = getarg(0);
+	.@size = getarg(1);
+	#GiantMisses = 0;
+	if (!(#Features & 4)) {
+		@GardenGiant = 1;
+		#Features |= 4;
+		if (checkquest(98007) == 1)
+			completequest 98007;
+	}
+	query_sql "SELECT COALESCE(MAX(`size`), 0), COALESCE(MAX(IF(`account_id` = " + getcharid(3) + ", `size`, 0)), 0) FROM "
+		+ "`garden_giant` WHERE `plant` = " + .@plant, .@best, .@mine;
+	.@say$ = "^0000FFA giant!^000000 It weighs " + callfunc("F_GiantText", .@size);
+	if (.@size <= .@mine)
+		return .@say$ + ". ";
+	query_sql "REPLACE INTO `garden_giant` (`account_id`, `plant`, `size`, `char_id`) VALUES (" + getcharid(3) + ", "
+		+ .@plant + ", " + .@size + ", " + getcharid(0) + ")";
+	if (.@size <= .@best)
+		return .@say$ + ", your biggest yet. ";
+	announce strcharinfo(0) + " has grown the server's biggest " + $@Plant$[.@plant] + ": " + callfunc("F_GiantText", .@size)
+		+ "!", bc_all, 0x99DD77;
+	return .@say$ + ", the server's biggest. ";
+}
+
+//===== A Good Eye ===========================================
+// F_GiantReady: a plant at Mastery I or above on the account, or 0.
+function	script	F_GiantReady	{
+	for (.@p = 1; .@p <= $@Plants; .@p++)
+		if (callfunc("F_BookTier", .@p) >= 3)
+			return .@p;
+	return 0;
+}
+
+// F_GiantQuest: gives the attached character A Good Eye once their account has a plant at Mastery I.
+function	script	F_GiantQuest	{
+	.@plant = callfunc("F_GiantReady");
+	if (callfunc("F_GardenLesson", 98007, 4, .@plant))
+		dispbottom "Fennel wants to see your " + $@Plant$[.@plant] + ". Your quest log has more.", 0x99DD77;
+	return;
+}
+
+// F_GiantIdea: what Fennel wants to see, for the attached character on A Good Eye.
+function	script	F_GiantIdea	{
+	return "Your ^0000FF" + $@Plant$[callfunc("F_GiantReady")] + "^000000 is coming along nicely. Grow me one more perfect " +
+		"harvest of it. There's something I want you to see.";
+}
+
+//===== The greenhouse =======================================
+// The board of the biggest giants, beside the show bench.
+garden,37,46,4	script	Giants#garden	4_BOARD3,{
+	.@n = query_sql("SELECT t.`plant`, t.`best`, t.`mine`, COALESCE((SELECT c.`name` FROM `garden_giant` g JOIN `char` c "
+		+ "ON c.`char_id` = g.`char_id` WHERE g.`plant` = t.`plant` AND g.`size` = t.`best` LIMIT 1), 'somebody') FROM "
+		+ "(SELECT `plant`, MAX(`size`) AS `best`, MAX(IF(`account_id` = " + getcharid(3) + ", `size`, 0)) AS `mine` FROM "
+		+ "`garden_giant` GROUP BY `plant`) t ORDER BY t.`plant`", .@plant, .@best, .@mine, .@by$);
+	mes "[The Biggest Giants]";
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!@BookFound[.@plant[.@i]])
+			continue;
+		mes "^0000FF" + $@Plant$[.@plant[.@i]] + "^000000: " + callfunc("F_GiantText", .@best[.@i]) + ", by " + .@by$[.@i] +
+			(.@mine[.@i] == .@best[.@i] ? "" : .@mine[.@i] ? ". Yours: " + callfunc("F_GiantText", .@mine[.@i]) :
+			". You have none yet") + ".";
+		.@shown++;
+	}
+	if (!.@shown)
+		mes "Nothing yet. The chalk's still new.";
+	if (callfunc("F_GiantReady")) {
+		.@chance = callfunc("F_GiantChance");
+		if (.@chance >= 10000)
+			mes "^777777Your next perfect harvest of a plant at Mastery I or above is sure to be a giant.^000000";
+		else
+			mes "^777777Chance of a giant from your next perfect harvest at Mastery I or above: " + .@chance / 100 + "." +
+				.@chance % 100 / 10 + .@chance % 10 + "%.^000000";
+	} else
+		mes "^777777Plants start to grow giants at Mastery I.^000000";
+	close;
+}
+
+// F_Sprinkler: whether the account's sprinkler runs, which takes $@SprinklerTiers tiers in the Almanac.
+function	script	F_Sprinkler	{
+	return callfunc("F_BookTiers") >= $@SprinklerTiers;
+}
+
+garden,29,48,4	script	Sprinkler#garden	4_MACHINE_DEVICE,{
+	mes "[Sprinkler]";
+	if (callfunc("F_Sprinkler"))
+		mes "It ticks around in a circle and waters every plot, and anybody who stands too close.";
+	else {
+		mes "It's rusted solid. A tag on it says: ^0000FFFor whoever fills " + $@SprinklerTiers + " tiers of the almanac. " +
+			"It'll water everything.^000000";
+		mes "^777777You have " + callfunc("F_BookTiers") + " of " + $@SprinklerTiers + " tiers.^000000";
+	}
+	close;
+}
