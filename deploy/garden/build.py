@@ -1,4 +1,6 @@
-"""Writes the Gathering Garden's data (#242): the plants of plants.yml, and what each monster drop is worth as compost.
+"""Writes the Gathering Garden's data (#242): the plants of plants.yml, the showpieces of showpieces.yml, and what each
+monster drop is worth as compost.
+
 npc/custom/garden_data.txt has it for the scripts, and portal/src/garden.json for the site, with the garden's rules from
 npc/custom/garden.txt.
 
@@ -7,7 +9,7 @@ plant grows. Its points come from its best drop rate on those monsters, before t
 or more, 5 from 1%, 25 from 0.1%, and 100 below that or when only bosses drop it. KINDS sorts the drops, and the rest
 are scraps.
 
-Rerun it after changing plants.yml, garden.txt's rules, spawns, monsters' drops or KINDS, from anywhere:
+Rerun it after changing plants.yml, showpieces.yml, garden.txt's rules, spawns, monsters' drops or KINDS, from anywhere:
 python deploy/garden/build.py
 """
 import importlib.util
@@ -64,7 +66,8 @@ SINGLE_RULES = {'grow': 'GardenGrow', 'cross': 'GardenCross', 'crossFirst': 'Cro
                 'sprinklerTiers': 'SprinklerTiers', 'barrowEvery': 'BarrowEvery', 'barrowTank': 'BarrowTank',
                 'barrowPlants': 'BarrowPlants', 'base': 'GardenBase', 'water': 'GardenWater', 'like': 'GardenLike',
                 'plotTiers': 'PlotTiers', 'plotZeny': 'PlotZeny', 'plotWest': 'PlotWest', 'plotLoam': 'PlotLoam',
-                'loamMore': 'LoamMore', 'plotDeep': 'PlotDeep', 'deepTimes': 'DeepTimes'}
+                'loamMore': 'LoamMore', 'plotDeep': 'PlotDeep', 'deepTimes': 'DeepTimes', 'showPlot': 'ShowPlot',
+                'showHours': 'ShowHours', 'hearthMore': 'HearthMore', 'rindTimes': 'RindTimes'}
 LIST_RULES = {'plotX': 'PlotX', 'plotY': 'PlotY', 'tierNames': 'TierName$', 'tierPerfect': 'TierPerfect',
               'tierMore': 'TierMore', 'tierSave': 'TierSave', 'compostNeed': 'CompostNeed'}
 
@@ -81,6 +84,12 @@ def plants():
     return {plant['Id']: plant for plant in listed}
 
 
+def showpieces():
+    """showpieces.yml's showpieces, by Id."""
+    listed = yaml.safe_load((ROOT / 'deploy/garden/showpieces.yml').read_text(encoding='utf-8'))
+    return {show['Id']: show for show in listed}
+
+
 def trades():
     """The crafting trades' names, in the order trades.txt numbers them from 1."""
     script = (ROOT / 'npc/custom/trades.txt').read_text(encoding='utf-8')
@@ -90,7 +99,8 @@ def trades():
 def rules():
     """The garden's rules as garden.txt sets them, with its arrays from index 0 (so a list that starts at 1 opens with a
     null)."""
-    script = ''.join((ROOT / f'npc/custom/{name}.txt').read_text(encoding='utf-8') for name in ('garden', 'garden_barrow'))
+    script = ''.join((ROOT / f'npc/custom/{name}.txt').read_text(encoding='utf-8')
+                     for name in ('garden', 'garden_barrow', 'showpieces'))
     single = {key: int(re.search(r'\$@%s = (\d+);' % name, script)[1]) for key, name in SINGLE_RULES.items()}
     lists = {}
     for key, name in LIST_RULES.items():
@@ -137,12 +147,12 @@ def rows(values, width=16):
     return ',\n\t\t'.join(', '.join(map(str, values[k:k + width])) for k in range(0, len(values), width))
 
 
-def render_script(listed, drops):
+def render_script(listed, shows, drops):
     """garden_data.txt's text."""
     names, by_name = trades(), {plant['Name']: plant['Id'] for plant in listed.values()}
     lines = ['//===== The Gathering Garden\'s data ===========================',
-             "//= Written by deploy/garden/build.py from deploy/garden/plants.yml and the monsters' drops (#242). Don't edit it;",
-             '//= rerun the script after changing either.',
+             "//= Written by deploy/garden/build.py from its plants.yml and showpieces.yml and the monsters' drops (#242). Don't",
+             "//= edit it; rerun the script after changing any of them.",
              '//============================================================', '',
              '-\tscript\tGarden Data\t-1,{', '\tend;', '', 'OnInit:',
              '\t// By plant, from 1: its name, its trade (trades.txt), what it can be harvested for and how many tenths of',
@@ -161,6 +171,14 @@ def render_script(listed, drops):
             lines.append(f'\tsetarray $@PlantFrom_{key}[0], {rows([by_name[name] for name in plant["From"]])};')
     crosses = [key for key, plant in listed.items() if isinstance(plant['From'], list)]
     wild = [key for key, plant in listed.items() if plant['From'] != 'Fennel' and key not in crosses]
+    lines += ["\t// By showpiece, from 1: its name, the trades of its parents, its costume, what it does and Fennel's line. It's",
+              f"\t// also plant {rules()['showPlot']} and its number, while it grows (npc/custom/showpieces.txt)."]
+    for key, show in shows.items():
+        first, second = (names.index(trade) + 1 for trade in show['Trades'])
+        lines += [f'\t$@Show$[{key}] = $@Plant$[{rules()["showPlot"] + key}] = {json.dumps(show["Name"])};',
+                  f'\t$@ShowFirst[{key}] = {first};', f'\t$@ShowSecond[{key}] = {second};',
+                  f'\t$@ShowCostume[{key}] = {show["Costume"]};', f'\t$@ShowAura$[{key}] = {json.dumps(show["Aura"])};',
+                  f'\t$@ShowLine$[{key}] = {json.dumps(show["Line"])};']
     lines += ['\t// The wild plants and the crosses',
               f'\tsetarray $@WildPlants[0], {rows(wild)};', f'\tsetarray $@Crosses[0], {rows(crosses)};',
               f'\tsetarray $@Compost$[1], {", ".join(json.dumps(name.capitalize()) for name in COMPOSTS)};',
@@ -171,7 +189,7 @@ def render_script(listed, drops):
     return '\n'.join([*lines, '\tend;', '}', ''])
 
 
-def render_json(listed):
+def render_json(listed, shows):
     """garden.json's text."""
     names, by_name = trades(), {plant['Name']: plant['Id'] for plant in listed.values()}
     data = {'trades': names, 'composts': list(COMPOSTS), 'plants': [
@@ -182,15 +200,17 @@ def render_json(listed):
                    plant['Likes']['Rest']],
          'line': plant['Line'], **{key.lower(): plant[key] for key in ('Clue', 'Hint') if key in plant}}
         for key, plant in listed.items()],
+        'shows': [{'id': key, 'name': show['Name'], 'trades': [names.index(trade) + 1 for trade in show['Trades']],
+                   'aura': show['Aura'], 'line': show['Line']} for key, show in shows.items()],
         'rules': rules()}
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n'
 
 
 def main():
-    listed, drops = plants(), compost()
-    OUT.write_text(render_script(listed, drops), encoding='utf-8', newline='\n')
-    JSON_OUT.write_text(render_json(listed), encoding='utf-8', newline='\n')
-    print(f'{len(listed)} plants and {len(drops)} drops for compost written')
+    listed, shows, drops = plants(), showpieces(), compost()
+    OUT.write_text(render_script(listed, shows, drops), encoding='utf-8', newline='\n')
+    JSON_OUT.write_text(render_json(listed, shows), encoding='utf-8', newline='\n')
+    print(f'{len(listed)} plants, {len(shows)} showpieces and {len(drops)} drops for compost written')
 
 
 if __name__ == '__main__':

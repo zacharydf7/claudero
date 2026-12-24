@@ -146,7 +146,7 @@ function	script	F_BoxTake	{
 	.@p = #BoxAt - 1;
 	#BoxAt = 0;
 	callfunc "F_LodgersShow";
-	if (!@PlotPlant[.@p] || @PlotRipe[.@p] <= gettimetick(2))
+	if (!@PlotPlant[.@p] || @PlotRipe[.@p] <= gettimetick(2) || callfunc("F_ShowGrown", .@p))
 		return "";
 	callfunc "F_GardenSet", .@p, "`beside` = `beside` & ~1";
 	return " The " + $@Plant$[@PlotPlant[.@p]] + " here loses it as a neighbor.";

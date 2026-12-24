@@ -307,7 +307,7 @@ export class MemoryStore implements Store {
   }
 
   async accountGarden(accountId: number) {
-    return this.gardens.get(accountId) ?? { plots: [], plants: [], giants: [] };
+    return this.gardens.get(accountId) ?? { plots: [], plants: [], giants: [], chestCoal: 0 };
   }
 
   async accountNumbers(accountId: number, keys: string[]) {

@@ -1,6 +1,6 @@
 //===== The Gathering Garden's data ===========================
-//= Written by deploy/garden/build.py from deploy/garden/plants.yml and the monsters' drops (#242). Don't edit it;
-//= rerun the script after changing either.
+//= Written by deploy/garden/build.py from its plants.yml and showpieces.yml and the monsters' drops (#242). Don't
+//= edit it; rerun the script after changing any of them.
 //============================================================
 
 -	script	Garden Data	-1,{
@@ -215,6 +215,44 @@ OnInit:
 	setarray $@PlantGives_38[0], 19, 29;
 	setarray $@PlantLikes_38[0], 2, 5, 24;
 	setarray $@PlantFrom_38[0], 36, 37;
+	// By showpiece, from 1: its name, the trades of its parents, its costume, what it does and Fennel's line. It's
+	// also plant 100 and its number, while it grows (npc/custom/showpieces.txt).
+	$@Show$[1] = $@Plant$[101] = "Lullaby Lily";
+	$@ShowFirst[1] = 1;
+	$@ShowSecond[1] = 2;
+	$@ShowCostume[1] = 60670;
+	$@ShowAura$[1] = "Plants rest in half the time.";
+	$@ShowLine$[1] = "It hums. Don't sit down next to it unless you've got nowhere to be.";
+	$@Show$[2] = $@Plant$[102] = "Widow's Lantern";
+	$@ShowFirst[2] = 2;
+	$@ShowSecond[2] = 3;
+	$@ShowCostume[2] = 60671;
+	$@ShowAura$[2] = "Every second planting uses no compost.";
+	$@ShowLine$[2] = "It only glows when nobody's looking. The others eat less with it around. I don't ask.";
+	$@Show$[3] = $@Plant$[103] = "Prism Rose";
+	$@ShowFirst[3] = 3;
+	$@ShowSecond[3] = 4;
+	$@ShowCostume[3] = 60672;
+	$@ShowAura$[3] = "Plots that touch at a corner count as neighbors.";
+	$@ShowLine$[3] = "Everybody in the greenhouse thinks it's looking at them.";
+	$@Show$[4] = $@Plant$[104] = "Hearthflower";
+	$@ShowFirst[4] = 4;
+	$@ShowSecond[4] = 5;
+	$@ShowCostume[4] = 60673;
+	$@ShowAura$[4] = "Every harvest gives 10% more.";
+	$@ShowLine$[4] = "Warm as a stove. I've dried my socks on it.";
+	$@Show$[5] = $@Plant$[105] = "Goldenrind";
+	$@ShowFirst[5] = 5;
+	$@ShowSecond[5] = 6;
+	$@ShowCostume[5] = 60674;
+	$@ShowAura$[5] = "Giants weigh a third more and give 4 times a harvest instead of 3.";
+	$@ShowLine$[5] = "It isn't gold. I bit it to check, and now it has a tooth mark.";
+	$@Show$[6] = $@Plant$[106] = "Bell Tulip";
+	$@ShowFirst[6] = 6;
+	$@ShowSecond[6] = 1;
+	$@ShowCostume[6] = 60675;
+	$@ShowAura$[6] = "Ring it once a day, and a plant you choose is ripe at once.";
+	$@ShowLine$[6] = "One ring and they wake up. Only once a day, or they stop believing you.";
 	// The wild plants and the crosses
 	setarray $@WildPlants[0], 3, 4, 10, 11, 16, 17, 23, 24, 28, 29, 34, 35;
 	setarray $@Crosses[0], 5, 6, 7, 12, 13, 18, 19, 20, 25, 30, 31, 36, 37, 38;

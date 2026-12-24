@@ -46,8 +46,8 @@ import type { HuntData } from "./hunt.ts";
 import { GUIDE_OPENS, type Guide } from "./guides.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
 import {
-  barrowOf, barrowRounds, compostLots, eastOf, GARDEN_KEYS, type GardenData, gardenLevel, gardenOpen, type GardenRecord,
-  gardenRequest, giantChance,
+  barrowRounds, compostLots, GARDEN_KEYS, type GardenData, gardenLevel, gardenOpen, type GardenRecord, gardenRequest,
+  gardenState, giantChance,
 } from "./garden.ts";
 import { ALMANAC_PAGES, almanacTab } from "./gardenViews.ts";
 import type { JournalData } from "./journal.ts";
@@ -616,11 +616,11 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   // The account's garden as the Wheelbarrow has left it by now (barrowRounds).
   const gardenNow = (numbers: Map<string, number[]>, record: GardenRecord, characters: AccountCharacter[]) => {
-    const barrow = barrowOf(numbers);
-    const east = eastOf(garden, numbers);
-    const { plots, points, coal, picked } = barrowRounds(garden, record, barrow, east, numbers.get("#Compost") ?? [],
+    const state = gardenState(garden, numbers);
+    const { barrow, east, bench } = state;
+    const { plots, points, coal, picked } = barrowRounds(garden, record, state,
       gardenLevel(characters.map((ch) => ch.baseLevel)), now());
-    return { record: { ...record, plots }, points, barrow: { ...barrow, coal }, east, picked };
+    return { record: { ...record, plots }, points, barrow: { ...barrow, coal }, east, bench, picked };
   };
 
   // The Journal's Almanac tab (#242), once the account has finished The Under-Gardener: its plants, its garden, or the
@@ -651,8 +651,8 @@ export function createApp(options: AppOptions): Hono<Env> {
       store.accountNumbers(accountId, GARDEN_KEYS), store.accountGarden(accountId), store.accountCharacters(accountId),
       store.webRequests(accountId, REQUESTS_READ)]);
     if (!gardenOpen(numbers)) return notFound(c);
-    const { record, points } = gardenNow(numbers, saved, characters);
-    const request = gardenRequest(garden, record, compostLots(garden, points), form, now());
+    const { record, points, bench } = gardenNow(numbers, saved, characters);
+    const request = gardenRequest(garden, record, bench, compostLots(garden, points), form, now());
     if (typeof request === "string") return showAlmanac(c, request);
     const pending = all.filter((r) => r.kind === "Garden" && r.state === "pending");
     if (pending.length >= MAX_PENDING) {

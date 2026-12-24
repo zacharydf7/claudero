@@ -21,20 +21,34 @@ export interface GardenPlant {
   hint?: string;
 }
 
+/** A trophy for the show bench (npc/custom/showpieces.txt), from deploy/garden/showpieces.yml. */
+export interface Showpiece {
+  id: number;
+  name: string;
+  /** Its parents' trades, by number. */
+  trades: [number, number];
+  /** What it does for the garden. */
+  aura: string;
+  line: string;
+}
+
 /** garden.json. The lists that start at 1 have a null first. */
 export interface GardenData {
   trades: string[];
   composts: string[];
   plants: GardenPlant[];
+  shows: Showpiece[];
   rules: { grow: number; cross: number; crossFirst: number; crossMore: number; giantFirst: number;
     giantMore: number; giantSure: number; giantTimes: number; sprinklerTiers: number; barrowEvery: number;
     barrowTank: number; barrowPlants: number; base: number; water: number; like: number; plotTiers: number;
     plotZeny: number; plotWest: number; plotLoam: number; loamMore: number; plotDeep: number; deepTimes: number;
+    showPlot: number; showHours: number; hearthMore: number; rindTimes: number;
     plotX: number[]; plotY: number[]; tierNames: (string | null)[]; tierPerfect: (number | null)[];
     tierMore: (number | null)[]; tierSave: (number | null)[]; compostNeed: (number | null)[]; };
 }
 
-/** One of the account's plots (garden_plot). `plant` is 0 for a bare one, and `ripe` a Unix time. */
+/** One of the account's plots (garden_plot). `plant` is 0 for a bare one and more than rules.showPlot for a showpiece
+ * (showOn), and `ripe` a Unix time. */
 export interface Plot {
   plot: number;
   plant: number;
@@ -86,22 +100,46 @@ export interface EastHouse {
   lodgers: Map<number, string>;
 }
 
+/** The show bench (npc/custom/showpieces.txt): a bit for each showpiece on it, whether the Widow's Lantern's last planting
+ * was free, and the day the Bell Tulip was rung, in days since 1970. */
+export interface ShowBench {
+  shows: number;
+  lanternTurn: boolean;
+  bellDay: number;
+}
+
+/** What the account's variables say of the garden. */
+export interface GardenState {
+  barrow: Barrow;
+  east: EastHouse;
+  bench: ShowBench;
+  /** The compost in points, from index 1. */
+  points: number[];
+}
+
 /** Everything the account has in the garden. */
 export interface GardenRecord {
+  /** The Coal in the Garden Chest, which the Wheelbarrow burns at its last size. */
+  chestCoal: number;
   plots: Plot[];
   plants: PlantRecord[];
   giants: GiantRecord[];
 }
 
 /** The account variables the Almanac reads: whether it's open, the compost in points, the harvests given for the next
- * plot, the misses of each cross, the perfect harvests since the last giant, the Wheelbarrow and Box's plot. */
+ * plot, the misses of each cross, the perfect harvests since the last giant, the Wheelbarrow, Box's plot and the show
+ * bench. */
 export const GARDEN_KEYS = ["#Features", "#Compost", "#GardenGiven", "#CrossTries", "#GiantMisses",
-  "#BarrowPlots", "#BarrowCoal", "#BarrowRound", "#BoxAt"];
+  "#BarrowPlots", "#BarrowCoal", "#BarrowRound", "#BoxAt",
+  "#Showpieces", "#LanternTurn", "#BellDay"];
 /** The bits of #Features for the garden, which The Under-Gardener sets, for the account's first giant and for the east
  * house, which The Lodgers opens. */
 const [GARDEN_FEATURE, GIANT_FEATURE, EAST_FEATURE] = [1, 4, 8];
 const hasFeature = (numbers: Map<string, number[]>, bit: number) => ((numbers.get("#Features")?.[0] ?? 0) & bit) > 0;
 export const gardenOpen = (numbers: Map<string, number[]>) => hasFeature(numbers, GARDEN_FEATURE);
+
+/** Coal's item ID, which the Wheelbarrow burns. */
+const COAL = 1003;
 
 export function loadGarden(): GardenData {
   return JSON.parse(readFileSync(new URL("./garden.json", import.meta.url), "utf8")) as GardenData;
@@ -125,6 +163,9 @@ export function crossChance(data: GardenData, plants: PlantRecord[], misses: num
   return first ? 100 : Math.min(100, data.rules.crossFirst + data.rules.crossMore * misses);
 }
 
+/** How many times a harvest a giant gives (F_GiantTimes). */
+export const giantTimes = ({ rules }: GardenData, bench: ShowBench) => (hasShow(bench, 5) ? rules.rindTimes : rules.giantTimes);
+
 /** The percent chance that the account's next perfect harvest from Mastery I on is a giant (F_GiantChance). */
 export function giantChance({ rules }: GardenData, numbers: Map<string, number[]>) {
   const misses = numbers.get("#GiantMisses")?.[0] ?? 0;
@@ -146,9 +187,10 @@ export const bookTiers = (data: GardenData, plants: PlantRecord[]) =>
 /** The level harvests grow with: the account's highest, and at least 100 (F_GardenLevel). */
 export const gardenLevel = (levels: number[]) => Math.max(100, ...levels);
 
-/** How many a perfect harvest gives at `level`, on average, with the plant's `more` percent (F_GardenPick). */
-export const perfectHarvest = (amount: number, level: number, more: number) =>
-  amount * (level + 10) / 210 * (100 + more) / 100;
+/** How many a perfect harvest gives at `level`, on average, with the plant's `more` percent and the Hearthflower's
+ * (F_GardenMany). */
+export const perfectHarvest = ({ rules }: GardenData, bench: ShowBench, amount: number, level: number, more: number) =>
+  amount * (level + 10) / 210 * (100 + more) / 100 * (hasShow(bench, 4) ? 100 + rules.hearthMore : 100) / 100;
 
 /** The bits of a plot's plant's likes that are met as it stands: its neighbor, its compost and its rest. */
 export function likesMet(data: GardenData, plot: Plot) {
@@ -157,28 +199,46 @@ export function likesMet(data: GardenData, plot: Plot) {
     | (plot.compost === compost ? 2 : 0) | (plot.rest === rest ? 4 : 0);
 }
 
-/** The Wheelbarrow as the account's variables have it. */
-export const barrowOf = (numbers: Map<string, number[]>): Barrow => ({ plots: numbers.get("#BarrowPlots")?.[0] ?? 0,
-  coal: numbers.get("#BarrowCoal")?.[0] ?? 0, round: numbers.get("#BarrowRound")?.[0] ?? 0 });
-
-/** The east house as the account's variables have it (F_PlotLodger). Box may be under somebody's arm. */
-export function eastOf({ rules }: GardenData, numbers: Map<string, number[]>): EastHouse {
+/** The garden as the account's variables have it. Box may be under somebody's arm (F_PlotLodger). */
+export function gardenState({ rules }: GardenData, numbers: Map<string, number[]>): GardenState {
+  const one = (key: string) => numbers.get(key)?.[0] ?? 0;
   const open = hasFeature(numbers, EAST_FEATURE);
-  const box = numbers.get("#BoxAt")?.[0] ?? 0;
-  return { open, lodgers: new Map(open ? [[rules.plotDeep, "Cog"], [rules.plotLoam, "Wick"],
-    ...(box ? [[box - 1, "Box"] as [number, string]] : [])] : []) };
+  const box = one("#BoxAt");
+  return { barrow: { plots: one("#BarrowPlots"), coal: one("#BarrowCoal"), round: one("#BarrowRound") },
+    east: { open, lodgers: new Map(open ? [[rules.plotDeep, "Cog"], [rules.plotLoam, "Wick"],
+      ...(box ? [[box - 1, "Box"] as [number, string]] : [])] : []) },
+    bench: { shows: one("#Showpieces"), lanternTurn: one("#LanternTurn") > 0, bellDay: one("#BellDay") },
+    points: numbers.get("#Compost") ?? [] };
 }
 
-/** Whether two plots are neighbors (F_PlotTouches). */
-const touches = ({ rules: { plotX, plotY } }: GardenData, a: number, b: number) =>
-  (plotX[a] - plotX[b]) ** 2 + (plotY[a] - plotY[b]) ** 2 === 9;
+/** Whether a showpiece stands on the show bench (F_Show). */
+export const hasShow = (bench: ShowBench, show: number) => (bench.shows >> show - 1 & 1) > 0;
+
+/** The showpiece growing in a plot, or undefined. */
+export const showOn = (data: GardenData, plot: Plot) => data.shows[plot.plant - data.rules.showPlot - 1];
+
+/** The hours a rest of 12 or 24 takes: half with the Lullaby Lily (F_GardenRestTime). */
+export const restHours = (bench: ShowBench, hours: number) => hours / (hasShow(bench, 1) ? 2 : 1);
+
+/** Whether the Bell Tulip can be rung today (F_BellReady). The day starts at midnight UTC. */
+export const bellReady = (bench: ShowBench, now: number) => hasShow(bench, 6) && bench.bellDay !== Math.floor(now / 86400);
+
+/** Whether the Wheelbarrow has its last size, which comes with a full Almanac (F_BarrowFull). */
+export const barrowFull = ({ rules }: GardenData, barrow: Barrow) => barrow.plots === rules.plotX.length;
+
+/** Whether two plots are neighbors (F_PlotTouches). Corners count with the Prism Rose. */
+function touches({ rules: { plotX, plotY } }: GardenData, bench: ShowBench, a: number, b: number) {
+  const far = (plotX[a] - plotX[b]) ** 2 + (plotY[a] - plotY[b]) ** 2;
+  return far === 9 || far === 18 && hasShow(bench, 3);
+}
 
 /**
  * What the garden is like now, after the Wheelbarrow's rounds that the game will only work out the next time the account
  * looks at it (F_BarrowRounds): the plots, the compost in points, the tank, and about how many of each material (by item
- * ID) it has picked by then, at `level`.
+ * ID) it has picked by then, at `level`, without what it burned of that. The giants it can grow at its last size come on
+ * top.
  */
-export function barrowRounds(data: GardenData, record: GardenRecord, barrow: Barrow, east: EastHouse, points: number[],
+export function barrowRounds(data: GardenData, record: GardenRecord, { barrow, east, bench, points }: GardenState,
   level: number, now: number) {
   const { rules } = data;
   const every = rules.barrowEvery * 3600;
@@ -186,31 +246,42 @@ export function barrowRounds(data: GardenData, record: GardenRecord, barrow: Bar
   const left = [...points];
   const picked = new Map<number, number>();
   const sprinkler = bookTiers(data, record.plants) >= rules.sprinklerTiers;
-  let { coal } = barrow;
-  if (!barrow.plots) return { plots, points: left, coal, picked };
+  let { lanternTurn } = bench;
+  // Once the tank is empty, the last size burns the chest's Coal, and what it picks itself.
+  const full = barrowFull(data, barrow);
+  let coal = barrow.coal + (full ? record.chestCoal : 0);
+  let burned = 0;
+  if (!barrow.plots) return { plots, points: left, coal: barrow.coal, picked };
   for (let at = (Math.floor(barrow.round / every) + 1) * every; at <= now; at += every) {
     for (const plot of plots) {
       if (!plot.tended || !plot.plant || plot.ripe > at) continue;
       const plant = data.plants[plot.plant - 1];
       const [, compost, rest] = plant.likes;
       const need = rules.compostNeed[compost]!;
-      if (!coal || (left[compost] ?? 0) < need) continue;
+      if (coal < 1 || (left[compost] ?? 0) < need) continue;
       coal--;
-      left[compost] -= need;
+      burned++;
+      lanternTurn = hasShow(bench, 2) ? !lanternTurn : false;
+      if (!lanternTurn) left[compost] -= need;
       const [item, amount] = plant.harvest[plot.tended - 1];
       const met = [1, 2, 4].filter((bit) => likesMet(data, plot) & bit).length;
       const percent = (rules.base + (plot.water ? rules.water : 0) + rules.like * met)
         * (plot.plot === rules.plotLoam ? 100 + rules.loamMore : 100) / 100;
       const tier = plantTier(data, record.plants.find((one) => one.plant === plant.id));
-      picked.set(item, (picked.get(item) ?? 0) + perfectHarvest(amount, level, rules.tierMore[tier] ?? 0) * percent / 100);
-      const near = plots.filter((other) => other.plant && touches(data, other.plot, plot.plot));
+      const many = perfectHarvest(data, bench, amount, level, rules.tierMore[tier] ?? 0) * percent / 100;
+      picked.set(item, (picked.get(item) ?? 0) + many);
+      if (full && item === COAL) coal += many;
+      const near = plots.filter((other) => other.plant && !showOn(data, other) && touches(data, bench, other.plot, plot.plot));
       for (const other of near) other.beside = [...new Set([...other.beside, plant.id])];
       const beside = new Set([...(east.lodgers.has(plot.plot) ? [0] : []), ...near.map((other) => other.plant)]);
-      Object.assign(plot, { compost, rest, ripe: at + (growHours(data, plant) + rest) * 3600, water: sprinkler,
+      Object.assign(plot, { compost, rest, ripe: at + (growHours(data, plant) + restHours(bench, rest)) * 3600, water: sprinkler,
         beside: [...beside], lastCompost: compost });
     }
   }
-  return { plots, points: left, coal, picked };
+  const spare = (picked.get(COAL) ?? 0) - Math.max(0, burned - barrow.coal);
+  if (spare > 0) picked.set(COAL, spare);
+  else picked.delete(COAL);
+  return { plots, points: left, coal: Math.max(0, barrow.coal - burned), picked };
 }
 
 /** The seconds until the Wheelbarrow's next round. */
@@ -237,14 +308,18 @@ export const grownBy = (data: GardenData, item: number) =>
  * The web request a form of the garden page asks for, or why the site refuses it: `form.do` "plant" puts `form.plant` in
  * a bare plot with `form.compost` (0 for none), "water" waters every plot, "rest" lets a ripe plant rest `form.hours`,
  * "pick" harvests its `form.which` material, or -1 for the greenhouse, "tend" has the Wheelbarrow pick its material
- * `form.which` (from 1, or 0 to stop), and "coal" fills the Wheelbarrow's tank. The game checks each again.
+ * `form.which` (from 1, or 0 to stop), "ring" rings the Bell Tulip for a plant, and "coal" fills the Wheelbarrow's tank.
+ * The game checks each again.
  */
-export function gardenRequest(data: GardenData, record: GardenRecord, lots: number[], form: Record<string, unknown>,
-  now: number): { kind: WebRequest["kind"]; arg: string } | string {
+export function gardenRequest(data: GardenData, record: GardenRecord, bench: ShowBench, lots: number[],
+  form: Record<string, unknown>, now: number): { kind: WebRequest["kind"]; arg: string } | string {
   const stale = "That change isn't valid. Reload the page and try again.";
   if (form.do === "water" || form.do === "coal") return { kind: "Garden", arg: `${form.do},0` };
   const plot = record.plots.find((one) => String(one.plot) === form.plot);
-  if (!plot) return stale;
+  if (!plot || showOn(data, plot)) return stale;
+  if (form.do === "ring") {
+    return plot.plant && plot.ripe > now && bellReady(bench, now) ? { kind: "Garden", arg: `ring,${plot.plot}` } : stale;
+  }
   if (form.do === "plant") {
     const plant = record.plants.find((one) => String(one.plant) === form.plant);
     const compost = [0, ...data.composts.map((_, k) => k + 1)].find((k) => String(k) === form.compost);

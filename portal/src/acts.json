@@ -2655,6 +2655,20 @@
      "items": [],
      "counters": [],
      "feature": 8
+    },
+    {
+     "id": 98011,
+     "title": "Six Empty Stands",
+     "kind": "side",
+     "daily": null,
+     "giver": "Show Bench",
+     "place": "Market Square",
+     "area": "The Gathering Garden",
+     "description": "Fennel has nothing left to teach you about one of your plants: it's at Mastery IV. Read the brass plates on the show bench, by the door of Fennel's greenhouse. You can get there from the ^0000FFMarket Square^000000.",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "feature": 16
     }
    ],
    "respawns": [

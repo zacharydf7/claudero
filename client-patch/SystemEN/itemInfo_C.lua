@@ -13809,6 +13809,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60670] = {
+		unidentifiedDisplayName = "Costume Lullaby Lily",
+		unidentifiedResourceName = "화이트릴리",
+		unidentifiedDescriptionName = { "It hums, but only you can hear it.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Lullaby Lily",
+		identifiedResourceName = "화이트릴리",
+		identifiedDescriptionName = { "It hums, but only you can hear it.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 993,
+		costume = true
+	},
+	[60671] = {
+		unidentifiedDisplayName = "Costume Widow's Lantern",
+		unidentifiedResourceName = "입에문램프",
+		unidentifiedDescriptionName = { "It only glows when nobody's looking.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Lower^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Widow's Lantern",
+		identifiedResourceName = "입에문램프",
+		identifiedDescriptionName = { "It only glows when nobody's looking.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Lower^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 1531,
+		costume = true
+	},
+	[60672] = {
+		unidentifiedDisplayName = "Costume Prism Rose",
+		unidentifiedResourceName = "기적의푸른장미",
+		unidentifiedDescriptionName = { "A different color from every side, all of them blue.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Lower^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Prism Rose",
+		identifiedResourceName = "기적의푸른장미",
+		identifiedDescriptionName = { "A different color from every side, all of them blue.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Lower^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 1064,
+		costume = true
+	},
+	[60673] = {
+		unidentifiedDisplayName = "Costume Hearthflower",
+		unidentifiedResourceName = "큰하이비스커스",
+		unidentifiedDescriptionName = { "Warm enough to do without a hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Hearthflower",
+		identifiedResourceName = "큰하이비스커스",
+		identifiedDescriptionName = { "Warm enough to do without a hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 333,
+		costume = true
+	},
+	[60674] = {
+		unidentifiedDisplayName = "Costume Goldenrind",
+		unidentifiedResourceName = "Mini_Melon",
+		unidentifiedDescriptionName = { "Not gold, and there's a tooth mark to prove it.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Goldenrind",
+		identifiedResourceName = "Mini_Melon",
+		identifiedDescriptionName = { "Not gold, and there's a tooth mark to prove it.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 1758,
+		costume = true
+	},
+	[60675] = {
+		unidentifiedDisplayName = "Costume Bell Tulip",
+		unidentifiedResourceName = "C_Bell_Flower_Hat",
+		unidentifiedDescriptionName = { "It rings when you nod.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Bell Tulip",
+		identifiedResourceName = "C_Bell_Flower_Hat",
+		identifiedDescriptionName = { "It rings when you nod.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 2550,
+		costume = true
+	},
 	[60639] = {
 		unidentifiedDisplayName = "Oasis Waterskin",
 		unidentifiedResourceName = "마법의호리병",

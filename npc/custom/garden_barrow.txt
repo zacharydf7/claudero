@@ -8,6 +8,8 @@
 //= garden_plot's `tended` is the material it picks from a plot, from 1, or 0. Its count of plots leaves out bare ones,
 //= which it keeps for the same plant while it has room. #BarrowPlots is how many plots it tends, 0
 //= until it's unlocked, #BarrowCoal what's in the tank, and #BarrowRound the last round worked out (Unix time).
+//= A full Almanac, with every plant at Mastery IV and all six showpieces, brings its last size (F_BarrowFull): it then
+//= has room for every plot, burns the Garden Chest's Coal once the tank is empty, and can grow giants.
 //============================================================
 
 -	script	Barrow	-1,{
@@ -18,8 +20,9 @@ OnInit:
 	$@BarrowEvery = 12;
 	$@BarrowTank = 40;
 	$@BarrowPlants = 4;
-	// How many plots it tends at each size, and what each takes: zeny, and materials as "<item> <amount>" pairs
-	setarray $@BarrowSize, 4, 8, 12;
+	// How many plots it tends at each size, and what each takes: zeny, and materials as "<item> <amount>" pairs. The
+	// last one comes with a full Almanac.
+	setarray $@BarrowSize, 4, 8, 12, 16;
 	setarray $@BarrowZeny[1], 100000, 500000;
 	setarray $@BarrowParts$[1], "998 60 999 20", "999 60 984 12";
 	end;
@@ -32,8 +35,33 @@ function	script	F_BarrowReady	{
 	return .@n;
 }
 
-// F_BarrowUnlock: gives the account the Wheelbarrow if it has the plants for it.
+// F_BarrowFull: whether the Wheelbarrow has its last size.
+function	script	F_BarrowFull	{
+	return #BarrowPlots == $@BarrowSize[3];
+}
+
+// F_BarrowRuns: whether it has something to burn, as far as its tank shows.
+function	script	F_BarrowRuns	{
+	return #BarrowCoal || callfunc("F_BarrowFull");
+}
+
+// F_BookFull: whether the account has every plant at Mastery IV and all the showpieces.
+function	script	F_BookFull	{
+	return callfunc("F_BookTiers") == $@Plants * 6 && callfunc("F_BitCount", #Showpieces) == getarraysize($@Show$) - 1;
+}
+
+// F_BarrowUnlock: gives the account the Wheelbarrow, or its last size, if it has the plants for it.
 function	script	F_BarrowUnlock	{
+	if (callfunc("F_BarrowFull"))
+		return;
+	if (callfunc("F_BookFull")) {
+		if (!#BarrowPlots)
+			#BarrowRound = gettimetick(2);
+		#BarrowPlots = $@BarrowSize[3];
+		dispbottom "Your Almanac is full. Fennel's Wheelbarrow has room for every plot now, takes its Coal from the " +
+			"Garden Chest by itself, and can grow giants.", 0x99DD77;
+		return;
+	}
 	if (#BarrowPlots)
 		return;
 	if (callfunc("F_BarrowReady") < $@BarrowPlants)
@@ -58,6 +86,8 @@ function	script	F_BarrowRounds	{
 	.@at = #BarrowRound / .@every * .@every + .@every;
 	#BarrowRound = .@now;
 	.@level = callfunc("F_GardenLevel");
+	.@full = callfunc("F_BarrowFull");
+	.@coal = #BarrowCoal + (.@full ? callfunc("F_ChestHeld", 1003) : 0);
 	freeloop(1);
 	for (; .@at <= .@now; .@at += .@every) {
 		for (.@p = 0; .@p < getarraysize($@PlotX); .@p++) {
@@ -65,8 +95,8 @@ function	script	F_BarrowRounds	{
 				continue;
 			.@plant = @PlotPlant[.@p];
 			.@compost = getd("$@PlantLikes_" + .@plant + "[1]");
-			if (!#BarrowCoal || callfunc("F_GardenLots", .@compost) < 1) {
-				.@waits$ = "is out of " + (!#BarrowCoal ? "Coal" : strtolower($@Compost$[.@compost]) + " compost");
+			if (!.@coal || callfunc("F_GardenLots", .@compost) < 1) {
+				.@waits$ = "is out of " + (!.@coal ? "Coal" : strtolower($@Compost$[.@compost]) + " compost");
 				continue;
 			}
 			.@k = @PlotTended[.@p] - 1;
@@ -77,13 +107,30 @@ function	script	F_BarrowRounds	{
 				.@items[.@i] = .@item;
 				.@held[.@i] = callfunc("F_ChestHeld", .@item);
 			}
-			.@more = callfunc("F_GardenMany", .@p, .@k, callfunc("F_GardenMet", .@p), .@level);
-			if (.@held[.@i] + callfunc("F_GardenRound", .@many[.@i] + .@more) >= $@ChestMost) {
+			.@met = callfunc("F_GardenMet", .@p);
+			.@more = callfunc("F_GardenMany", .@p, .@k, .@met, .@level);
+			.@most = .@more * (.@full ? callfunc("F_GiantTimes") : 1);
+			if (.@held[.@i] + callfunc("F_GardenRound", .@many[.@i] + .@most) >= $@ChestMost) {
 				.@waits$ = "can't fit any more " + getitemname(.@item) + " in your Garden Chest";
 				continue;
 			}
-			#BarrowCoal--;
-			#Compost[.@compost] = #Compost[.@compost] - $@CompostNeed[.@compost];
+			if (.@full && .@met == 7) {
+				.@size = callfunc("F_GiantRoll", .@p);
+				if (.@size) {
+					.@more = .@most;
+					.@giants++;
+					callfunc "F_GiantKeep", .@plant, .@size;
+				} else
+					#GiantMisses++;
+			}
+			if (.@full && .@item == 1003) {	// the next rounds can burn what it picks now
+				.@got = callfunc("F_GardenRound", .@more);
+				.@more = .@got * $@GardenOne;
+				.@coal += .@got;
+			}
+			.@coal--;
+			.@burned++;
+			callfunc "F_CompostUse", .@compost;
 			.@many[.@i] = .@many[.@i] + .@more;
 			.@picked++;
 			callfunc "F_PlotStart", .@p, .@plant, .@compost, .@at;
@@ -97,10 +144,17 @@ function	script	F_BarrowRounds	{
 		if (!.@many[.@i])
 			continue;
 		.@got = callfunc("F_GardenRound", .@many[.@i]);
+		if (!.@got)
+			continue;
 		.@list$ += (.@list$ == "" ? "" : ", ") + .@got + " " + getitemname(.@items[.@i]);
 		callfunc "F_ChestAdd", .@items[.@i], .@got;
 	}
-	dispbottom "Fennel's Wheelbarrow has brought in " + (.@picked == 1 ? "a harvest" : .@picked + " harvests") + ": " +
+	.@tank = min(.@burned, #BarrowCoal);
+	#BarrowCoal -= .@tank;
+	if (.@burned > .@tank)
+		callfunc "F_ChestTake", 1003, .@burned - .@tank;
+	dispbottom "Fennel's Wheelbarrow has brought in " + (.@picked == 1 ? "a harvest" : .@picked + " harvests") +
+		(.@giants ? (.@giants == 1 ? ", one of them a giant" : ", " + .@giants + " of them giants") : "") + ": " +
 		.@list$ + ".", 0x99DD77;
 	return;
 }
@@ -212,8 +266,14 @@ garden,31,50,4	script	Wheelbarrow#garden	4_EP18_WAGON,{
 	if (!.@tends)
 		mes "To give it a plot, click what grows there. It has to be a plant at " + $@TierName$[4] + " or above.";
 	.@size = inarray($@BarrowSize, #BarrowPlots) + 1;
-	switch (select(#BarrowCoal < $@BarrowTank ? "Fill the tank" : "", .@plots > #BarrowPlots ? "Make it bigger" : "",
-		"Leave it")) {
+	.@sold = .@size < getarraysize($@BarrowZeny);
+	if (callfunc("F_BarrowFull"))
+		mes "Once the tank is empty it takes its Coal from the Garden Chest, and it can grow giants.";
+	else if (!.@sold)
+		mes "^777777It'll have room for all " + $@BarrowSize[.@size] + " plots once all " + $@Plants + " plants " +
+			"are at " + $@TierName$[6] + " and all six stands on the show bench are full.^000000";
+	switch (select(#BarrowCoal < $@BarrowTank ? "Fill the tank" : "",
+		.@sold && .@plots > #BarrowPlots ? "Make it bigger" : "", "Leave it")) {
 	case 1:
 		mes callfunc("F_BarrowFill");
 		break;

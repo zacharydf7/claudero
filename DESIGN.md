@@ -260,6 +260,10 @@ random, so gear keeps improving between drops and there's a reason to keep every
   compost, so it saves a visit without raising what a garden can make. Its harvests never count for the Almanac, giants or
   crosses. Nothing runs in the background: the rounds are worked out when the garden is next looked at (F_BarrowRounds), and
   the site has the same sums (barrowRounds in portal/src/garden.ts).
+- The six showpieces (npc/custom/showpieces.txt, deploy/garden/showpieces.yml) are what Mastery IV is for: each comes from
+  two such plants of two trades, takes two plots for three days, and then helps the whole garden from the show bench. They
+  give no materials, and a costume each. All six with every plant at Mastery IV fill the Almanac, and the Wheelbarrow's last
+  size is the reward: full automation, for which only compost still takes hunting. Six Empty Stands (98011) introduces them.
 - The Lodgers (npc/custom/lodgers.txt, 98008 to 98010) starts by itself at eight plots and 60 tiers and opens the east
   house, with eight more plots. One gives 25% more, and one makes giants twice as likely. Each of those has a lodger, a
   neighbor that every plant likes, and the player puts the third lodger beside any other plot. It helps one plot at a time:

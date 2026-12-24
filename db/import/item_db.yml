@@ -3900,6 +3900,60 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
+  - Id: 60670
+    AegisName: C_Lullaby_Lily
+    Name: Costume Lullaby Lily
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 993
+  - Id: 60671
+    AegisName: C_Widows_Lantern
+    Name: Costume Widow's Lantern
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 1531
+  - Id: 60672
+    AegisName: C_Prism_Rose
+    Name: Costume Prism Rose
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 1064
+  - Id: 60673
+    AegisName: C_Hearthflower
+    Name: Costume Hearthflower
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 333
+  - Id: 60674
+    AegisName: C_Goldenrind
+    Name: Costume Goldenrind
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 1758
+  - Id: 60675
+    AegisName: C_Bell_Tulip
+    Name: Costume Bell Tulip
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 2550
   - Id: 60535
     AegisName: Grief_Knot
     Name: Grief Knot

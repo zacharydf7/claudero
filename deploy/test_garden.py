@@ -26,6 +26,7 @@ BARROW = (ROOT / 'npc/custom/garden_barrow.txt').read_text(encoding='utf-8')
 GIANTS = (ROOT / 'npc/custom/garden_giants.txt').read_text(encoding='utf-8')
 QUEST = (ROOT / 'npc/custom/under_gardener.txt').read_text(encoding='utf-8')
 LODGERS = (ROOT / 'npc/custom/lodgers.txt').read_text(encoding='utf-8')
+SHOWS = (ROOT / 'npc/custom/showpieces.txt').read_text(encoding='utf-8')
 GUIDE = ' '.join((ROOT / 'portal/src/guides/garden.md').read_text(encoding='utf-8').split())
 PLANTS = garden.plants()
 BY_NAME = {plant['Name']: plant for plant in PLANTS.values()}
@@ -54,7 +55,7 @@ class GardenTests(unittest.TestCase):
             (ROOT / 'db/import/instance_db.yml').read_text(encoding='utf-8'))['Body'] if entry['Enter']['Map'] == 'garden')
         walk = {**walk_steps('garden', (entrance['X'], entrance['Y'])), **walk_steps('garden', EAST)}
         for x, y, name in re.findall(r'^garden,(\d+),(\d+),\d\t[^\t]+\t([^\t]+)\t',
-                                     SCRIPT + GIANTS + BARROW + QUEST + LODGERS, re.M):
+                                     SCRIPT + GIANTS + BARROW + QUEST + LODGERS + SHOWS, re.M):
             near = [(int(x) + i, int(y) + j) for i in range(-2, 3) for j in range(-2, 3)]
             self.assertTrue(any(cell in walk for cell in near), name)
 
@@ -87,9 +88,9 @@ class GardenTests(unittest.TestCase):
         self.assertEqual([len(near) for near in touching(FIRST).values()], [2, 2, 2, 2])
 
     def test_data_should_be_current_when_built_again(self):
-        listed, drops = garden.plants(), garden.compost()
-        for path, text in ((garden.OUT, garden.render_script(listed, drops)),
-                           (garden.JSON_OUT, garden.render_json(listed))):
+        listed, shows, drops = garden.plants(), garden.showpieces(), garden.compost()
+        for path, text in ((garden.OUT, garden.render_script(listed, shows, drops)),
+                           (garden.JSON_OUT, garden.render_json(listed, shows))):
             self.assertEqual(path.read_text(encoding='utf-8'), text, 'rerun deploy/garden/build.py')
 
     def test_plants_should_grow_every_trades_material_once_when_called(self):
@@ -165,6 +166,10 @@ class GardenTests(unittest.TestCase):
         for event in ('OnTimer2000', 'OnPCLoginEvent'):
             self.assertRegex(script, event + r':\n\tfreeloop\(1\);')
 
+    def test_show_bench_should_lift_the_loop_guard_when_clicked(self):
+        """Looking for a plant at Mastery IV passes the guard's 2,048 jumps once a few plants are Studied."""
+        self.assertRegex(SHOWS, r'Show Bench#garden\t4_BRICKPILE,\{\n\tfreeloop\(1\);')
+
     def test_wild_plants_should_grow_within_reach_on_their_map_when_placed(self):
         maps = {name: ours for ours, _, name, _ in CLONES}
         waypoints = {area[0]: area[3] for area in act_areas()}
@@ -214,18 +219,34 @@ class GardenTests(unittest.TestCase):
 
     def test_giants_should_weigh_mostly_under_67_pounds_and_at_most_530_when_rolled(self):
         least, top, spread, flat = (int(n) for n in re.search(
-            r'return (\d+) \+ (\d+) / \(rand\((\d+)\) \+ (\d+)\);', GIANTS).groups())
+            r'return \((\d+) \+ (\d+) / \(rand\((\d+)\) \+ (\d+)\)\)', GIANTS).groups())
         weigh = lambda roll: least + top // (roll + flat)
         self.assertEqual((weigh(0), weigh(spread // 100), weigh(spread // 2)), (5300, 4300, 670))
 
     def test_wheelbarrow_should_take_forging_materials_and_more_each_time_when_it_grows(self):
-        size, zeny = (json.loads(f'[{found}]') for found in re.findall(r'setarray \$@Barrow(?:Size|Zeny\[1\]), ([\d, ]+);', BARROW))
+        size, zeny = (json.loads(f'[{found}]') for found in
+                      re.findall(r'setarray \$@Barrow(?:Size|Zeny\[1\]), ([\d, ]+);', BARROW))
         parts = re.findall(r'"([\d ]+)"', re.search(r'setarray \$@BarrowParts\$\[1\], (.+);', BARROW)[1])
         forging = {row['Item'] for plant in PLANTS.values() if plant['Trade'] == 'Forging' for row in plant['Harvest']}
-        self.assertEqual((len(zeny), len(parts)), (len(size) - 1, len(size) - 1))
+        # The first size and the last, with room for every plot, aren't for sale.
+        self.assertEqual((len(zeny), len(parts), size[-1]), (len(size) - 2, len(size) - 2, len(PLOTS)))
         self.assertEqual((size, zeny), (sorted(size), sorted(zeny)))
         for part in parts:
             self.assertLessEqual({int(item) for item in part.split()[::2]}, forging)
+
+    def test_showpieces_should_each_pair_two_trades_and_have_a_stand_and_a_costume_when_listed(self):
+        shows = garden.showpieces()
+        self.assertEqual(list(shows), list(range(1, 7)))
+        pairs = [frozenset(show['Trades']) for show in shows.values()]
+        self.assertEqual({len(pair) for pair in pairs}, {2})
+        self.assertEqual(sorted(trade for pair in pairs for trade in pair), sorted(garden.trades() * 2))
+        self.assertGreater(RULES['showPlot'], len(PLANTS))
+        known, _ = items.hunt.item_table()
+        stands = dict(re.findall(r'^garden,\d+,\d+,\d\t.+?\t([^\t#]+)#show(\d)\t', SHOWS, re.M))
+        for key, show in shows.items():
+            with self.subTest(show=show['Name']):
+                self.assertEqual(stands[show['Name']], str(key))
+                self.assertEqual(known[show['Costume']]['Name'], f"Costume {show['Name']}")
 
     def test_scripts_should_create_a_table_first_when_they_add_a_column_to_it(self):
         # OnInit events don't run in file order, so an ALTER in another script can run before the table exists.

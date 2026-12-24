@@ -2831,7 +2831,7 @@ test("almanac_ShouldShowPlantsPlotsAndMaterials_WhenTheGardenIsOpen", async () =
     { ...plot, plot: 3, plant: 26, water: false, ripe: DECEMBER + 4800 }, { ...plot, plot: 6, plant: 0, ripe: 0 }],
   plants: [{ plant: 1, known: 7, notBeside: 0, notCompost: 0, notRest: 0, harvests: 9, perfect: 3 },
     { plant: 26, known: 0, notBeside: 0, notCompost: 0b100, notRest: 0, harvests: 1, perfect: 0 }],
-  giants: [{ plant: 1, mine: 0, best: 1234, by: "Rival" }] });
+  giants: [{ plant: 1, mine: 0, best: 1234, by: "Rival" }], chestCoal: 0 });
   assert.match(await (await get("/journal", cookie)).text(), /tab=almanac">Almanac<\/a>/);
 
   const plants = await (await get("/journal?tab=almanac&plant=1", cookie)).text();
@@ -2864,18 +2864,38 @@ test("almanac_ShouldShowTheEastHouseAndItsLodgers_WhenTheLodgersIsFinished", asy
     harvests: 60, perfect: 50 }));
   const garden = async () => (await get("/journal?tab=almanac&view=garden", cookie)).text();
   store.gardens.set(2000000, { plots: [...Array(8).keys()].map((n) => ({ ...plot, plot: n })), plants: plants.slice(0, 9),
-    giants: [] });
+    giants: [], chestCoal: 0 });
   store.accountNumberVars.set(2000000, new Map([["#Features", [1]]]));
   assert.match(await garden(), /until\s+you have 60 tiers in your Almanac\. You have 54\./);
-  store.gardens.set(2000000, { plots: [...Array(8).keys()].map((n) => ({ ...plot, plot: n })), plants, giants: [] });
+  store.gardens.set(2000000, { plots: [...Array(8).keys()].map((n) => ({ ...plot, plot: n })), plants, giants: [], chestCoal: 0 });
   assert.match(await garden(), /see The Lodgers in your quest log/);
 
-  store.gardens.set(2000000, { plots: [...Array(8).keys(), 9].map((n) => ({ ...plot, plot: n })), plants, giants: [] });
+  store.gardens.set(2000000, { plots: [...Array(8).keys(), 9].map((n) => ({ ...plot, plot: n })), plants, giants: [], chestCoal: 0 });
   store.accountNumberVars.set(2000000, new Map([["#Features", [9]], ["#BoxAt", [1]]]));
   const open = await garden();
   assert.match(open, /Box lives here\.[^]*The east house<\/h3>[^]*Loam: 25% more\. Wick lives here\./);
   assert.match(open, /Not cleared<\/h3><span class="muted">Deep: giants are 2 times as likely\. Cog lives here\./);
   assert.match(open, /72 tiers/);
+});
+
+test("almanac_ShouldShowEachShowpiecesState_WhenTheShowBenchIsOpened", async () => {
+  const { store, get, signIn } = setup(undefined, undefined, () => DECEMBER);
+  const cookie = await signIn();
+  const plot = { ripe: 0, compost: 0, rest: 0, water: true, beside: [], lastPlant: 0, lastCompost: 0, tended: 0 };
+  // The first plant of Brewing, Poisons and Runes, at Mastery IV.
+  const plants = [1, 8, 15].map((plant) => ({ plant, known: 7, notBeside: 0, notCompost: 0, notRest: 0, harvests: 60,
+    perfect: 50 }));
+  store.gardens.set(2000000, { plots: [2, 3].map((n) => ({ ...plot, plot: n, plant: 101, ripe: DECEMBER + 180000 })), plants,
+    giants: [], chestCoal: 0 });
+  store.accountNumberVars.set(2000000, new Map([["#Features", [1]], ["#Showpieces", [0b100000]]]));
+  const bench = await (await get("/journal?tab=almanac&view=bench", cookie)).text();
+  assert.match(bench, /1 of 6 showpieces\./);
+  assert.match(bench, /Lullaby Lily<\/h3>[^]*?Growing\. Ready in 2 days 2 hours\./);
+  assert.match(bench, /Widow&#39;s Lantern<\/h3>[^]*?You can breed it\./);
+  assert.match(bench, /Prism Rose<\/h3>[^]*?Runes, Mastery IV; Elements, none yet\./);
+  assert.match(bench, /Bell Tulip<\/h3>[^]*?<em>[^]*?On the show bench\./);
+  const garden = await (await get("/journal?tab=almanac&view=garden", cookie)).text();
+  assert.match(garden, /Lullaby Lily<\/a><\/h3><span>Ready in 2 days 2 hours\. It takes two plots\./);
 });
 
 test("almanac_ShouldShowWhatTheWheelbarrowHasDoneSinceTheLastLogin_WhenItTendsAPlot", async () => {
@@ -2887,7 +2907,7 @@ test("almanac_ShouldShowWhatTheWheelbarrowHasDoneSinceTheLastLogin_WhenItTendsAP
   const plot = { compost: 5, rest: 0, water: true, beside: [26], lastPlant: 1, lastCompost: 5, tended: 0 };
   store.gardens.set(2000000, { plots: [{ ...plot, plot: 2, plant: 1, ripe: round - 60, tended: 2 },
     { ...plot, plot: 3, plant: 1, ripe: round - 60 }],
-  plants: [{ plant: 1, known: 7, notBeside: 0, notCompost: 0, notRest: 0, harvests: 20, perfect: 10 }], giants: [] });
+  plants: [{ plant: 1, known: 7, notBeside: 0, notCompost: 0, notRest: 0, harvests: 20, perfect: 10 }], giants: [], chestCoal: 0 });
   const garden = await (await get("/journal?tab=almanac&view=garden", cookie)).text();
   assert.match(garden, /Coal: 11 of 40\. It tends 1 of the 4 plots it has room for/);
   assert.match(garden, /Waiting in the Wheelbarrow: about \d+ item 510\./);
@@ -2905,7 +2925,7 @@ test("almanac_ShouldGiveCluesWithoutNames_WhenAPlantHasNotBeenFound", async () =
   const studied = { known: 7, notBeside: 0, notCompost: 0, notRest: 0, harvests: 4, perfect: 0 };
   store.accountNumberVars.set(2000000, new Map([["#Features", [3]], ["#CrossTries", [0, 0, 0, 0, 0, 2]]]));
   store.gardens.set(2000000, { plots: [], plants: [{ ...studied, plant: 1 }, { ...studied, plant: 19 }],
-    giants: [] });
+    giants: [], chestCoal: 0 });
   const page = async (query: string) => (await get(`/journal?tab=almanac&${query}`, cookie)).text();
 
   const jellycap = await page("plant=3");

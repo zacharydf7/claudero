@@ -91,6 +91,22 @@ account is certain. After each giant the chance starts at 2%, and every perfect 
 The Almanac keeps the weight of your biggest giant of each plant, and the server hears when somebody beats the record. The
 board beside the show bench lists the server's biggest of each plant you've found, next to your own.
 
+## The show bench
+
+The show bench by the door has six empty stands, one for each **showpiece**. A showpiece comes from two plants at Mastery
+IV, one from each of its trades. Click a bare plot that has another bare one next to it, and choose "Breed a showpiece". It
+always works, uses no compost, and takes both plots for **three days**. Then carry it to its stand: the plots are free
+again, you get a costume, and the showpiece helps the whole garden for good.
+
+- **Lullaby Lily** (Brewing and Poisons): plants rest in half the time.
+- **Widow's Lantern** (Poisons and Runes): every second planting uses no compost. You still need one lot on
+  hand, even for a free one.
+- **Prism Rose** (Runes and Elements): plots that touch at a corner count as neighbors, for what you plant from then on.
+- **Hearthflower** (Elements and Cooking): every harvest gives 10% more.
+- **Goldenrind** (Cooking and Forging): giants weigh a third more and give 4 times a harvest instead of 3.
+- **Bell Tulip** (Forging and Brewing): ring it once a day, and a plant you choose is ripe at once. Click a plant that's
+  still growing, in the game or on this site. The day starts at midnight UTC.
+
 ## The sprinkler
 
 At **40 tiers** in your Almanac, the sprinkler by the plots starts to run, and you never have to water again.
@@ -102,10 +118,15 @@ what grows there, or on the site, and choose what it should pick. It only tends 
 
 Every 12 hours it picks what's ripe on its plots, the way each plant likes, and plants the same again. A harvest burns 1
 Coal. The tank holds **40 Coal**, and planting takes one lot of the compost the plant likes. If it runs out of either, your
-plants wait. Its harvests go into your Garden Chest, but they don't count in your Almanac and are never giants or crosses.
+plants wait. Its harvests go into your Garden Chest, but they don't count in your Almanac and are never crosses. They're
+never giants either, until its last size.
 
-It starts with 4 plots. Once you have more than that, click it in the greenhouse to make it bigger, for zeny and Forging
-materials.
+It starts with 4 plots. Once you have more than that, click it in the greenhouse to make it bigger, up to 12
+plots, for zeny and Forging materials.
+
+Its last size comes with a full Almanac: every plant at Mastery IV and all six showpieces on the show bench. Then it has
+room for all 16 plots and can grow giants. Once the tank is empty, it burns Coal from your Garden Chest, including any it
+picks itself.
 
 ## More plots
 

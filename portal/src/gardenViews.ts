@@ -2,16 +2,17 @@ import { html, raw } from "hono/html";
 import type { Database } from "./database.ts";
 import { itemIcon, itemLink } from "./databaseViews.ts";
 import {
-  bookTiers, compostLots, crossChance, gardenLevel, growHours, grownBy, likesMet, nextPlot, nextRound, parentsOf,
-  perfectHarvest, plantTier, RESTS, type Barrow, type EastHouse, type GardenData, type GardenPlant, type GardenRecord,
-  type PlantRecord, type Plot,
+  barrowFull, bellReady, bookTiers, compostLots, crossChance, gardenLevel, giantTimes, growHours, grownBy, hasShow,
+  likesMet, nextPlot, nextRound, parentsOf, perfectHarvest, plantTier, restHours, RESTS, showOn, type Barrow,
+  type EastHouse, type GardenData, type GardenPlant, type GardenRecord, type PlantRecord, type Plot, type ShowBench,
+  type Showpiece,
 } from "./garden.ts";
 import { meter } from "./journalViews.ts";
 import type { AccountCharacter, WebRequest } from "./store.ts";
 import { count, requestLog } from "./views.ts";
 
 /** The Almanac's pages. */
-export const ALMANAC_PAGES = ["plants", "garden", "tree", "need"] as const;
+export const ALMANAC_PAGES = ["plants", "garden", "tree", "bench", "need"] as const;
 export type AlmanacPage = (typeof ALMANAC_PAGES)[number];
 
 /** What the Almanac tab shows. */
@@ -30,6 +31,7 @@ export interface AlmanacView {
   barrow: Barrow;
   picked: Map<number, number>;
   east: EastHouse;
+  bench: ShowBench;
   characters: AccountCharacter[];
   /** The changes sent to the game, newest first. */
   requests: WebRequest[];
@@ -77,11 +79,12 @@ const recordOf = (view: AlmanacView, plant: number) => view.record.plants.find((
 
 const levelOf = (view: AlmanacView) => gardenLevel(view.characters.map((ch) => ch.baseLevel));
 
-/** A time to wait, as "3 hours 20 minutes". */
+/** A time to wait, as "3 hours 20 minutes", or "2 days 5 hours" from two days on. */
 function waitText(seconds: number) {
   const minutes = Math.ceil(seconds / 60);
   const part = (n: number, unit: string) => (n ? `${n} ${unit}${n === 1 ? "" : "s"}` : "");
-  return [part(Math.floor(minutes / 60), "hour"), part(minutes % 60, "minute")].filter(Boolean).join(" ");
+  return (minutes >= 48 * 60 ? [part(Math.floor(minutes / 1440), "day"), part(Math.floor(minutes % 1440 / 60), "hour")]
+    : [part(Math.floor(minutes / 60), "hour"), part(minutes % 60, "minute")]).filter(Boolean).join(" ");
 }
 
 /** What a plant's harvest can be, each with how many a perfect one gives the account. */
@@ -89,7 +92,7 @@ function harvestList(view: AlmanacView, plant: GardenPlant, database: Database) 
   const more = view.data.rules.tierMore[plantTier(view.data, recordOf(view, plant.id))] ?? 0;
   return html`<ul>${plant.harvest.map(([id, amount]) => {
     const item = database.item.get(id);
-    return html`<li>about ${perfectHarvest(amount, levelOf(view), more).toFixed(1).replace(/\.0$/, "")} ${
+    return html`<li>about ${perfectHarvest(view.data, view.bench, amount, levelOf(view), more).toFixed(1).replace(/\.0$/, "")} ${
       item ? itemLink(item) : `item ${id}`}</li>`;
   })}</ul>`;
 }
@@ -125,15 +128,16 @@ const pounds = (size: number) => `${(size / 10).toFixed(1)} pounds`;
 
 /** A plant's biggest giants: the account's and the server's, or what it takes to grow one. */
 function giantText(view: AlmanacView, plant: GardenPlant, tier: number) {
-  const { giantTimes, tierNames } = view.data.rules;
+  const { tierNames } = view.data.rules;
+  const times = giantTimes(view.data, view.bench);
   const giant = view.record.giants.find((one) => one.plant === plant.id);
   return html`<h3>Giants</h3>
     ${giant ? html`<p>${giant.mine ? `Your biggest weighs ${pounds(giant.mine)}. ` : ""}${giant.mine === giant.best
       ? "It's the server's biggest." : `The server's biggest weighs ${pounds(giant.best)}, by ${giant.by ?? "somebody"}.`}</p>`
       : ""}
-    <p class="muted">${tier < 3 ? `From ${tierNames[3]} on, a perfect harvest can be a giant, with ${giantTimes} times as much.`
-      : view.giantChance === 100 ? `Your next perfect harvest is sure to be a giant, with ${giantTimes} times as much.`
-      : `Chance of a giant, with ${giantTimes} times as much, from your next perfect harvest: ${view.giantChance}%.`}</p>`;
+    <p class="muted">${tier < 3 ? `From ${tierNames[3]} on, a perfect harvest can be a giant, with ${times} times as much.`
+      : view.giantChance === 100 ? `Your next perfect harvest is sure to be a giant, with ${times} times as much.`
+      : `Chance of a giant, with ${times} times as much, from your next perfect harvest: ${view.giantChance}%.`}</p>`;
 }
 
 /** The page of the plant picked: its harvest, its likes, its line and its next tier. */
@@ -235,6 +239,37 @@ function treePage(view: AlmanacView, database: Database) {
   </section>`;
 }
 
+/** The show bench: the six showpieces, what each does and what it takes. */
+function benchPage(view: AlmanacView) {
+  const { data, record, bench, now } = view;
+  const { showHours, tierNames } = data.rules;
+  const top = tierNames.length - 1;
+  const state = ({ id, trades }: Showpiece) => {
+    if (hasShow(bench, id)) return html`<strong class="met">On the show bench.</strong>`;
+    const growing = record.plots.find((plot) => showOn(data, plot)?.id === id);
+    if (growing) {
+      return growing.ripe > now ? `Growing. Ready in ${waitText(growing.ripe - now)}.`
+        : html`<strong class="met">Ready.</strong> Carry it to its stand in the game.`;
+    }
+    const best = trades.map((trade) => Math.max(0, ...record.plants
+      .filter((plant) => data.plants[plant.plant - 1].trade === trade).map((plant) => plantTier(data, plant))));
+    return best.every((tier) => tier === top) ? html`<strong class="met">You can breed it.</strong>`
+      : `Your best so far: ${trades.map((trade, k) => `${data.trades[trade - 1]}, ${
+        best[k] ? tierNames[best[k]] : "none yet"}`).join("; ")}.`;
+  };
+  return html`<section class="card">
+    <h2>Show bench</h2>
+    <p>${data.shows.filter(({ id }) => hasShow(bench, id)).length} of ${data.shows.length} showpieces. Each one comes from two
+      plants at ${tierNames[top]}, one from each of its trades. In the game, click a bare plot next to another
+      bare one to breed it. It always works, and takes both plots for ${showHours / 24} days. Then carry it to its stand: it
+      helps the whole garden for good, and you get a costume.</p>
+    ${data.shows.map((show) => html`<h3>${show.name}</h3>
+      <p class="muted">${show.trades.map((trade) => data.trades[trade - 1]).join(" and ")}</p>
+      <p>${show.aura}</p>${hasShow(bench, show.id) ? html`<p><em>"${show.line}"</em></p>` : ""}
+      <p>${state(show)}</p>`)}
+  </section>`;
+}
+
 /** A form of the garden page with its hidden fields. */
 const form = (fields: Record<string, string | number>, body: unknown) =>
   html`<form method="post" action="/journal/garden">${Object.entries(fields).map(([name, value]) =>
@@ -260,19 +295,22 @@ function barrowText(view: AlmanacView, database: Database) {
     const ready = record.plants.filter((plant) => plantTier(data, plant) >= 4).length;
     return html`<p>Fennel fixes it up once ${barrowPlants} of your plants are at ${tierNames[4]}. You have ${ready}.</p>`;
   }
-  return html`<p>Coal: ${barrow.coal} of ${barrowTank}. It tends ${record.plots.filter((plot) => plot.tended && plot.plant).length} of the ${
+  const full = barrowFull(data, barrow);
+  const tends = record.plots.filter((plot) => plot.tended && plot.plant).length;
+  return html`<p>Coal: ${barrow.coal} of ${barrowTank}. It tends ${tends} of the ${
       barrow.plots} plots it has room for, and its next round is in ${waitText(nextRound(data, now))}.</p>
-    ${picked.size ? html`<p>Waiting in the Wheelbarrow: about ${[...picked].map(([id, amount]) =>
+    ${picked.size ? html`<p>Waiting in the Wheelbarrow${full ? ", not counting giants" : ""}: about ${[...picked].map(([id, amount]) =>
       `${Math.round(amount)} ${database.item.get(id)?.name ?? `item ${id}`}`).join(", ")}. All of it
       goes into your Garden Chest the next time you log in or enter the garden.</p>` : ""}
     ${barrow.coal < barrowTank ? form({ do: "coal" }, html`<button type="submit" class="link">Fill the tank</button>`) : ""}
     <p class="muted">Every ${barrowEvery} hours it picks what's ripe on its plots and plants the same again. A harvest burns 1
-      Coal, and planting takes compost. Its harvests don't count in your Almanac.</p>`;
+      Coal, and planting takes compost. ${full ? "Once the tank is empty it takes its Coal from the Garden Chest. "
+        + "It can grow giants, too." : "Its harvests don't count in your Almanac."}</p>`;
 }
 
 /** One plot: what grows there and what it can do now. */
 function plotCard(view: AlmanacView, n: number, lots: number[], short: number, database: Database) {
-  const { data, record, east, now } = view;
+  const { data, record, east, bench, now } = view;
   const { plotLoam, loamMore, plotDeep, deepTimes, plotWest } = data.rules;
   const plot = record.plots.find((one) => one.plot === n);
   const lodger = east.lodgers.get(n);
@@ -296,6 +334,12 @@ function plotCard(view: AlmanacView, n: number, lots: number[], short: number, d
           : raw(" disabled")}>${name[0].toUpperCase()}${name.slice(1)} (${lots[k + 1]})</option>`)}</select>
       <button type="submit">Plant</button>`)}</div>`;
   }
+  const show = showOn(data, plot);
+  if (show) {
+    return html`<div class="plot${plot.ripe <= now ? " ripe" : ""}"><h3><a href="${almanacHref("bench")}">${show.name}</a></h3>${
+      note}<span>${plot.ripe <= now ? "Ready for the show bench. Carry it there in the game."
+      : `Ready in ${waitText(plot.ripe - now)}. It takes two plots.`}</span></div>`;
+  }
   const plant = data.plants[plot.plant - 1];
   const known = recordOf(view, plant.id)?.known ?? 0;
   const met = likesMet(data, plot);
@@ -315,7 +359,9 @@ function plotCard(view: AlmanacView, n: number, lots: number[], short: number, d
         html`<button type="submit" class="link">Pick for the greenhouse</button>`) : ""}${
       plot.rest ? "" : RESTS.slice(1).filter(({ hours }) => !(known & 4) || hours === rest.hours).map(({ hours }) =>
         form({ do: "rest", plot: plot.plot, hours }, html`<button type="submit" class="link">Let it rest ${
-          hours === 24 ? "a day" : "half a day"}</button>`))}</div>` : ""}
+          hours === 24 ? "a day" : "half a day"}${hasShow(bench, 1) ? ` (${restHours(bench, hours)} hours)` : ""}</button>`))}</div>`
+      : bellReady(bench, now) ? form({ do: "ring", plot: plot.plot },
+        html`<button type="submit" class="link">Ring the Bell Tulip</button>`) : ""}
     ${tendForm(view, plot, plant, database)}
   </div>`;
 }
@@ -326,6 +372,7 @@ function requestText(data: GardenData, database: Database, request: WebRequest) 
   const where = `plot ${Number(plot) + 1}`;
   if (what === "water") return "Water every plot";
   if (what === "coal") return "Fill the Wheelbarrow's tank";
+  if (what === "ring") return `Ring the Bell Tulip for ${where}`;
   if (what === "tend") return more[0] === "0" ? `Take ${where} off the Wheelbarrow` : `Give ${where} to the Wheelbarrow`;
   if (what === "plant") return `Plant ${data.plants[Number(more[0]) - 1]?.name} in ${where}`;
   if (what === "rest") return `Let ${where} rest ${more[0] === "24" ? "a day" : "half a day"}`;
@@ -334,7 +381,7 @@ function requestText(data: GardenData, database: Database, request: WebRequest) 
 
 /** The plots as they lie in the greenhouse, with a button for everything they can do. */
 function gardenPage(view: AlmanacView, database: Database) {
-  const { data, record, characters, east } = view;
+  const { data, record, characters, east, bench } = view;
   const { plotTiers, plotWest, plotX, plotY } = data.rules;
   const eastTiers = plotTiers * (plotWest - 3);
   const lots = compostLots(data, view.points);
@@ -353,7 +400,8 @@ function gardenPage(view: AlmanacView, database: Database) {
       <div class="plots">${cards(order.filter((n) => n < plotWest))}</div>
       ${east.open ? html`<h3>The east house</h3>
         <div class="plots east">${cards(order.filter((n) => n >= plotWest))}</div>` : ""}
-      <p class="muted">Neighbors are up, down and sideways. Corners don't count. Harvests go into your <a
+      <p class="muted">Neighbors are up, down and sideways. ${hasShow(bench, 3) ? "With the Prism Rose, corners count too."
+        : "Corners don't count."} Harvests go into your <a
         href="/storage?tab=10">Garden Chest</a>, and ripe plants never go bad.</p>
       <p>${tiers >= data.rules.sprinklerTiers ? "Fennel's sprinkler waters every plot."
         : `Fennel's sprinkler runs once your Almanac has ${data.rules.sprinklerTiers} tiers. You have ${tiers}.`}</p>
@@ -393,9 +441,9 @@ function needPage(view: AlmanacView, database: Database) {
       const record = recordOf(view, plant.id);
       const amount = plant.harvest.find(([id]) => id === view.item)![1];
       const more = data.rules.tierMore[plantTier(data, record)] ?? 0;
-      const hours = growHours(data, plant) + (record && record.known & 4 ? plant.likes[2] : 0);
+      const hours = growHours(data, plant) + (record && record.known & 4 ? restHours(view.bench, plant.likes[2]) : 0);
       return html`${record ? html`<h3>${plantLink(plant)}</h3>` : html`<h3>A plant you haven't found</h3>${unfoundText(plant)}`}
-        <p>A perfect harvest gives about ${perfectHarvest(amount, levelOf(view), more).toFixed(1).replace(/\.0$/, "")} at
+        <p>A perfect harvest gives about ${perfectHarvest(data, view.bench, amount, levelOf(view), more).toFixed(1).replace(/\.0$/, "")} at
           level ${levelOf(view)}, and takes ${hours} hours${record && !(record.known & 4) ? ", or longer if it likes a rest"
           : ""}.</p>
         ${likesList(data, plant, record)}
@@ -411,7 +459,8 @@ export function almanacTab(view: AlmanacView, database: Database) {
     ? raw(' class="here" aria-current="page"') : ""}>${label}</a>`;
   return html`<style>${raw(STYLE)}</style>
     <nav class="journal-filters" aria-label="Almanac">${link("plants", "Plants")}${link("garden", "My garden")}${
-      link("tree", "Family tree")}${link("need", "I need this")}</nav>
+      link("tree", "Family tree")}${link("bench", "Show bench")}${link("need", "I need this")}</nav>
     ${view.page === "garden" ? gardenPage(view, database) : view.page === "tree" ? treePage(view, database)
+      : view.page === "bench" ? benchPage(view)
       : view.page === "need" ? needPage(view, database) : plantsPage(view, database)}`;
 }

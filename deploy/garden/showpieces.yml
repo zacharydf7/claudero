@@ -1,0 +1,50 @@
+# The Gathering Garden's showpieces (#242). deploy/garden/build.py writes them for the scripts (npc/custom/garden_data.txt)
+# and the site (portal/src/garden.json). npc/custom/showpieces.txt breeds them and knows what each one does.
+#
+# Id        its bit in #Showpieces, from 1. Never change or reuse one.
+# Trades    the trades of its two parents
+# Costume   the costume it comes with
+# Aura      what it does for the garden from the show bench
+# Line      Fennel's line
+
+- Id: 1
+  Name: Lullaby Lily
+  Trades: [Brewing, Poisons]
+  Costume: 60670
+  Aura: Plants rest in half the time.
+  Line: It hums. Don't sit down next to it unless you've got nowhere to be.
+
+- Id: 2
+  Name: Widow's Lantern
+  Trades: [Poisons, Runes]
+  Costume: 60671
+  Aura: Every second planting uses no compost.
+  Line: It only glows when nobody's looking. The others eat less with it around. I don't ask.
+
+- Id: 3
+  Name: Prism Rose
+  Trades: [Runes, Elements]
+  Costume: 60672
+  Aura: Plots that touch at a corner count as neighbors.
+  Line: Everybody in the greenhouse thinks it's looking at them.
+
+- Id: 4
+  Name: Hearthflower
+  Trades: [Elements, Cooking]
+  Costume: 60673
+  Aura: Every harvest gives 10% more.
+  Line: Warm as a stove. I've dried my socks on it.
+
+- Id: 5
+  Name: Goldenrind
+  Trades: [Cooking, Forging]
+  Costume: 60674
+  Aura: Giants weigh a third more and give 4 times a harvest instead of 3.
+  Line: It isn't gold. I bit it to check, and now it has a tooth mark.
+
+- Id: 6
+  Name: Bell Tulip
+  Trades: [Forging, Brewing]
+  Costume: 60675
+  Aura: Ring it once a day, and a plant you choose is ripe at once.
+  Line: One ring and they wake up. Only once a day, or they stop believing you.

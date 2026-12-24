@@ -21,12 +21,18 @@ function	script	F_GiantChance	{
 	return ($@GiantFirst + $@GiantMore * #GiantMisses) * (getarg(0, -1) == $@PlotDeep ? $@DeepTimes : 1);
 }
 
-// F_GiantRoll <plot>: the size of the giant that a perfect harvest turned out to be, in tenths of a pound, or 0. Half of them
-// weigh under 67 pounds, one in a hundred more than 430, and none more than 530.
+// F_GiantTimes: how many times a harvest a giant gives.
+function	script	F_GiantTimes	{
+	return callfunc("F_Show", 5) ? $@RindTimes : $@GiantTimes;
+}
+
+// F_GiantRoll <plot>: the size of the giant that a perfect harvest turned out to be, in tenths of a pound, or 0. Half
+// of them weigh under 67 pounds, one in a hundred more than 430, and none more than 530. With the Goldenrind, a third
+// more.
 function	script	F_GiantRoll	{
 	if (rand(10000) >= callfunc("F_GiantChance", getarg(0)))
 		return 0;
-	return 300 + 200000000 / (rand(1000000) + 40000);
+	return (300 + 200000000 / (rand(1000000) + 40000)) * (callfunc("F_Show", 5) ? 4 : 3) / 3;
 }
 
 // F_GiantText <size>: "67.3 pounds".

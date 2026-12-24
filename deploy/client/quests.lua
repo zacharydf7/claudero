@@ -2963,6 +2963,13 @@ QuestInfoList[98007] = {
 	},
 	Summary = "The Gathering Garden"
 }
+QuestInfoList[98011] = {
+	Title = "Six Empty Stands",
+	Description = {
+		"Fennel has nothing left to teach you about one of your plants: it's at Mastery IV. Read the brass plates on the show bench, by the door of Fennel's greenhouse. You can get there from the ^0000FFMarket Square^000000."
+	},
+	Summary = "The Gathering Garden"
+}
 QuestInfoList[98008] = {
 	Title = "The Lodgers: Something Next Door",
 	Description = {

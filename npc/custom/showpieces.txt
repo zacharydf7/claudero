@@ -1,0 +1,238 @@
+//===== The showpieces =======================================
+//= Six trophies for the Gathering Garden's show bench (garden.txt, #242). Each is bred from two plants at Mastery IV,
+//= one from each of its trades (deploy/garden/showpieces.yml): they go into two bare plots side by side, always work
+//= and take three days. Then the showpiece moves to its stand, the plots are free again, and its aura works in the
+//= whole garden for good. Six Empty Stands (98011) leads to the show bench at the account's first Mastery IV: bit 16 of
+//= #Features.
+//= #Showpieces has a bit for each one the account has, and in garden_plot, one that's growing is the plant $@ShowPlot
+//= and its number. #LanternTurn is 1 if the last planting was free, and #BellDay the day the Bell Tulip was rung.
+//= The auras: F_GardenRestTime (1), F_CompostUse (2), F_PlotTouches (3), F_GardenMany (4), F_GiantTimes and F_GiantRoll
+//= (5) and F_GardenRing (6). The portal has the same sums for the first four (barrowRounds in portal/src/garden.ts).
+//============================================================
+
+-	script	Showpieces	-1,{
+	end;
+
+OnInit:
+	$@ShowPlot = 100;	// above every plant's number
+	$@ShowHours = 72;	// how long one takes
+	$@HearthMore = 10;	// the percent more with the Hearthflower
+	$@RindTimes = 4;	// how many times a harvest a giant gives with the Goldenrind
+	end;
+}
+
+// F_Show <showpiece>: whether it stands on the account's show bench.
+function	script	F_Show	{
+	return #Showpieces & 1 << getarg(0) - 1;
+}
+
+// F_ShowGrown <plot>: the showpiece growing there, or 0. Call F_GardenPlots first.
+function	script	F_ShowGrown	{
+	return max(0, @PlotPlant[getarg(0)] - $@ShowPlot);
+}
+
+// F_ShowParent <trade>: a plant of that trade at Mastery IV, or 0.
+function	script	F_ShowParent	{
+	for (.@q = 1; .@q <= $@Plants; .@q++)
+		if ($@PlantTrade[.@q] == getarg(0) && callfunc("F_BookTier", .@q) == 6)
+			return .@q;
+	return 0;
+}
+
+// F_ShowNext <from>: the first showpiece after that one which the account can breed, or 0. Call F_GardenPlots first.
+function	script	F_ShowNext	{
+	for (.@s = getarg(0) + 1; .@s < getarraysize($@Show$); .@s++) {
+		if (callfunc("F_Show", .@s))
+			continue;
+		.@growing = 0;
+		for (.@q = 0; .@q < getarraysize($@PlotX); .@q++)
+			.@growing |= @PlotOpen[.@q] && @PlotPlant[.@q] == $@ShowPlot + .@s;
+		if (.@growing || !callfunc("F_ShowParent", $@ShowFirst[.@s]) || !callfunc("F_ShowParent", $@ShowSecond[.@s]))
+			continue;
+		return .@s;
+	}
+	return 0;
+}
+
+// F_ShowBreed <plot>: asks for a showpiece to breed in that bare plot and the one beside it.
+function	script	F_ShowBreed	{
+	.@p = getarg(0);
+	for (.@q = 0; .@q < getarraysize($@PlotX) && !.@free; .@q++)
+		.@free = @PlotOpen[.@q] && !@PlotPlant[.@q] && .@q != .@p && callfunc("F_PlotTouches", .@p, .@q);
+	if (!.@free) {
+		mes "That takes two bare plots, side by side. There's only one here.";
+		return;
+	}
+	.@with = .@q - 1;
+	while (1) {
+		.@s = callfunc("F_ShowNext", .@s);
+		if (!.@s)
+			break;
+		.@list[getarraysize(.@list)] = .@s;
+		.@menu$ += $@Show$[.@s] + ":";
+	}
+	.@k = select(.@menu$ + "Never mind") - 1;
+	if (.@k == getarraysize(.@list))
+		return;
+	.@s = .@list[.@k];
+	next;
+	mes "[" + $@Show$[.@s] + "]";
+	mes "^0000FF" + $@Plant$[callfunc("F_ShowParent", $@ShowFirst[.@s])] + "^000000 goes here and ^0000FF" +
+		$@Plant$[callfunc("F_ShowParent", $@ShowSecond[.@s])] + "^000000 goes beside it. It always works, but it " +
+		"takes both plots for " + $@ShowHours / 24 + " days.";
+	if (select("Plant them:Not now") == 2)
+		return;
+	callfunc "F_GardenPlots";
+	if (@PlotPlant[.@p] || @PlotPlant[.@with]) {
+		mes "Something else grows there now.";
+		return;
+	}
+	.@ripe = gettimetick(2) + $@ShowHours * 3600;
+	query_sql "UPDATE `garden_plot` SET `plant` = " + ($@ShowPlot + .@s) + ", `ripe` = " + .@ripe + ", `compost` = 0, "
+		+ "`rest` = 0, `water` = 1, `beside` = 0, `tended` = 0 WHERE `account_id` = " + getcharid(3) + " AND "
+		+ "`plot` IN (" + .@p + ", " + .@with + ")";
+	callfunc "F_GardenDone";
+	mes "You plant them so close that they'll have to share.";
+	return;
+}
+
+// F_ShowBed <plot>: the dialog of a plot where a showpiece grows.
+function	script	F_ShowBed	{
+	.@s = callfunc("F_ShowGrown", getarg(0));
+	mes "Something's growing between two plots: ^0000FF" + $@Show$[.@s] + "^000000.";
+	.@wait = @PlotRipe[getarg(0)] - gettimetick(2);
+	if (.@wait > 0) {
+		mes "It'll be ready in " + callfunc("F_GardenWait", .@wait) + ".";
+		if (select("Leave it:Dig it up") == 1)
+			return;
+		if (select("Dig up both plots:Leave it") == 2)
+			return;
+		callfunc "F_ShowClear", .@s;
+		mes "You dig it up.";
+		return;
+	}
+	mes "It's ^008800ready^000000.";
+	if (select("Carry it to the show bench:Not yet") == 2)
+		return;
+	if (!checkweight($@ShowCostume[.@s], 1)) {
+		mes "It comes with a costume, and your bag's full.";
+		return;
+	}
+	callfunc "F_ShowClear", .@s;
+	#Showpieces |= 1 << .@s - 1;
+	getitem $@ShowCostume[.@s], 1;
+	callfunc "F_ShowStands";
+	announce strcharinfo(0) + " has bred the " + $@Show$[.@s] + "!", bc_all, 0x99DD77;
+	next;
+	callfunc "F_Page", "Fennel", $@ShowLine$[.@s];
+	mes "^0000FFThe " + $@Show$[.@s] + " is on the show bench for good. " + $@ShowAura$[.@s] + "^000000";
+	callfunc "F_BarrowUnlock";
+	return;
+}
+
+// F_ShowClear <showpiece>: frees the plots where it grows.
+function	script	F_ShowClear	{
+	query_sql "UPDATE `garden_plot` SET `plant` = 0 WHERE `account_id` = " + getcharid(3) + " AND `plant` = "
+		+ ($@ShowPlot + getarg(0));
+	callfunc "F_GardenDone";
+	return;
+}
+
+// F_ShowStands: draws the stands in the attached player's garden, each with its showpiece once the account has it.
+function	script	F_ShowStands	{
+	.@id = callfunc("F_GardenId");
+	if (!.@id)
+		return;
+	for (.@s = 1; .@s < getarraysize($@Show$); .@s++) {
+		if (callfunc("F_Show", .@s))
+			cloakoffnpc instance_npcname($@Show$[.@s] + "#show" + .@s, .@id);
+	}
+	return;
+}
+
+// F_BellReady: whether the account can ring the Bell Tulip today. The day starts at midnight UTC.
+function	script	F_BellReady	{
+	return callfunc("F_Show", 6) && #BellDay != gettimetick(2) / 86400;
+}
+
+// F_GardenRing <plot>: rings the Bell Tulip there. Sets @GardenDone and returns what to tell the player.
+function	script	F_GardenRing	{
+	@GardenDone = 0;
+	callfunc "F_GardenPlots";
+	.@p = getarg(0);
+	if (!callfunc("F_BellReady"))
+		return "The Bell Tulip can't be rung now.";
+	if (!@PlotPlant[.@p] || @PlotRipe[.@p] <= gettimetick(2) || callfunc("F_ShowGrown", .@p))
+		return "Nothing there needs waking.";
+	#BellDay = gettimetick(2) / 86400;
+	callfunc "F_GardenSet", .@p, "`ripe` = " + gettimetick(2);
+	callfunc "F_GardenBell";
+	callfunc "F_GardenDone";
+	return "You ring the Bell Tulip, and the " + $@Plant$[@PlotPlant[.@p]] + " is ripe.";
+}
+
+//===== Six Empty Stands =====================================
+// F_ShowMaster: a plant at Mastery IV on the account, or 0.
+function	script	F_ShowMaster	{
+	for (.@t = 1; .@t < getarraysize($@TradeName$) && !.@plant; .@t++)
+		.@plant = callfunc("F_ShowParent", .@t);
+	return .@plant;
+}
+
+// F_ShowQuest: gives the attached character Six Empty Stands once their account has a plant at Mastery IV.
+function	script	F_ShowQuest	{
+	.@plant = callfunc("F_ShowMaster");
+	if (callfunc("F_GardenLesson", 98011, 16, .@plant))
+		dispbottom "Fennel has nothing left to teach you about " + $@Plant$[.@plant] + ". Your quest log has more.",
+			0x99DD77;
+	return;
+}
+
+garden,40,46,4	script	Show Bench#garden	4_BRICKPILE,{
+	freeloop(1);	// F_ShowMaster looks through the whole Almanac for each trade
+	mes "[Show Bench]";
+	mes "Six stands, each with a brass plate. A showpiece takes two plants at " + $@TierName$[6] + ", one from each of its " +
+		"trades:";
+	for (.@s = 1; .@s < getarraysize($@Show$); .@s++)
+		mes (callfunc("F_Show", .@s) ? "^008800" : "^0000FF") + $@Show$[.@s] + "^000000 (" +
+			$@TradeName$[$@ShowFirst[.@s]] + " and " + $@TradeName$[$@ShowSecond[.@s]] + "): " + $@ShowAura$[.@s];
+	.@have = callfunc("F_BitCount", #Showpieces);
+	.@all = getarraysize($@Show$) - 1;
+	mes "^777777You have " + .@have + " of " + .@all + "." + (.@have == .@all ? "" : " To breed one, click a bare " +
+		"plot next to another bare one.") + "^000000";
+	if (#Features & 16 || !callfunc("F_GardenOpen") || !callfunc("F_ShowMaster"))
+		close;
+	next;
+	callfunc "F_Page", "Fennel", "They've been empty as long as I've had the place. Each one takes two parents, from " +
+		"two different trades, and both have to be as good as your " + $@Plant$[callfunc("F_ShowMaster")] + ".";
+	callfunc "F_Page", "Fennel", "I've bred every impossible thing in my half of the book except those six.", 1;
+	#Features |= 16;
+	if (checkquest(98011) == 1)
+		completequest 98011;
+	close;
+
+OnInstanceInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(98011) == 1";
+	end;
+}
+
+garden,33,44,4	script	Lullaby Lily#show1	1082,{
+	.@s = atoi(charat(strnpcinfo(2), 4));
+	mes "[" + $@Show$[.@s] + "]";
+	mes $@ShowLine$[.@s];
+	mes "^0000FF" + $@ShowAura$[.@s] + "^000000";
+	if (.@s == 6)
+		mes "^777777" + (callfunc("F_BellReady") ? "To ring it, click a plant that's still growing." :
+			"You've rung it today. It's ready again in " + callfunc("F_GardenWait", 86400 - gettimetick(2) % 86400) +
+			".") + "^000000";
+	close;
+
+OnInstanceInit:
+	cloakonnpc;	// until F_ShowStands
+	end;
+}
+garden,35,44,4	duplicate(Lullaby Lily#show1)	Widow's Lantern#show2	1079
+garden,37,44,4	duplicate(Lullaby Lily#show1)	Prism Rose#show3	1083
+garden,39,44,4	duplicate(Lullaby Lily#show1)	Hearthflower#show4	1078
+garden,41,44,4	duplicate(Lullaby Lily#show1)	Goldenrind#show5	1081
+garden,43,44,4	duplicate(Lullaby Lily#show1)	Bell Tulip#show6	1080
