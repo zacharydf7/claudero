@@ -1084,7 +1084,7 @@ OnLastBreath:
         ('Kills have a 15% chance to raise a Mummy that fights for you for 30 seconds (up to 3)', None),
     ], [(5, 7, 14), (1, 300, 600), (11, 30, 60)],
         kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@mummies", 3, 1041, 30000;', exclusive=True),
-    Unique(61174, "Hive Mother's Carapace", 2103, 48, [], 'Something still scratches at it from the inside.', [
+    Unique(61174, "Hive Regent's Carapace", 2103, 48, [], 'Something still scratches at it from the inside.', [
         ('DEF +3', 'bonus bDef,3;'),
         ('Damage taken from Insect monsters -20%', 'bonus2 bSubRace,RC_Insect,20;'),
         ("When hit, 10% chance to cast Heaven's Drive Lv 5 at the attacker",
@@ -1892,7 +1892,7 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(4, 7, 14), (1, 300, 600), (22, 15, 30)], exclusive=True),
     # The Burrow (npc/custom/act2.txt): the Burrow Rollers drop the guard, the Hive Drones the hood, the Glowback
     # Beetles the goggles, the Chitin Thieves the damascus, the Hive Soldiers the pike, the Crimson Moth the robe, and
-    # the Broodmaw drops the clip. The Hive Mother keeps her own, the Hive Mother's Carapace.
+    # the Broodmaw drops the clip. The Hive Regent has its Carapace.
     Unique(61274, 'Rolled-Shell Guard', 2101, 43, [], 'Curl up behind it and wait for the noise to stop.', [
         ('VIT +2, DEF +3', 'bonus bVit,2; bonus bDef,3;'),
         ('Damage taken from Insect monsters -10%', 'bonus2 bSubRace,RC_Insect,10;'),
@@ -1951,6 +1951,14 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Attacks have an 8% chance to drain 3% of their damage as HP',
          'bonus2 bHPDrainRate,80,3;'),
     ], [(5, 8, 16), (1, 495, 990), (20, 35, 55)], exclusive=True),
+    # Skitter's reward for Shiny Things (npc/custom/burrow.txt).
+    Unique(61616, "Skitter's Lucky Mandible", 2607, 47, [], "It isn't Skitter's own. Skitter was very clear about that.", [
+        ('LUK +3, HIT +10', 'bonus bLuk,3; bonus bHit,10;'),
+        ('Damage taken from Insect monsters -10%', 'bonus2 bSubRace,RC_Insect,10;'),
+        ('Critical +5', 'bonus bCritical,5;'),
+        ('Kills have a 10% chance to find something shiny: 100 to 500 zeny', None),
+    ], [(7, 9, 18), (4, 9, 18), (18, 22, 44)],
+        kill='if (rand(10000) < 10 * .@drop)\n\tZeny += rand(100, 500);', exclusive=True),
     # The Windswept Wastes (npc/custom/act2.txt): the Gravel Vipers drop the boots, the Gale Hounds the collar, the
     # Thornwhip Vines the bow, the Sky Drakes the muffler, the Old Galefang the ring, the Tempest Drake the coat, and
     # the Gale Serpent drops the crown.
@@ -5374,9 +5382,10 @@ class Piece:
 @dataclass
 class Set:
     """A set: its pieces and, by how many are worn, its (description line, script line) bonuses, either of which can
-    be None. It drops from monsters of its level up. jobs is None for its bases' jobs, 'all' for every job or 'nonovice'
-    for every job but Novice and Super Novice. kill runs when a wearer of the full set kills a monster; event and labels
-    are as for a Unique, with EVENT calling the case of the set's first piece."""
+    be None. It drops from monsters of its level up, unless it's crafted: then an NPC makes it. jobs is None for its
+    bases' jobs, 'all' for every job or 'nonovice' for every job but Novice and Super Novice. kill runs when a
+    wearer of the full set kills a monster; event and labels are as for a Unique, with EVENT calling the case of the
+    set's first piece."""
     name: str
     level: int
     pieces: list
@@ -5385,6 +5394,7 @@ class Set:
     kill: str = ''
     event: str = ''
     labels: str = ''
+    crafted: bool = False
 
 
 # The shadow sets' shared bonuses, for each piece (SETS).
@@ -5447,6 +5457,43 @@ SETS = [
 	bonus_script "{ bonus bLongAtkRate,15; bonus bAspdRate,10; }", 5, 1|8|1024, 1;
 	specialeffect2 EF_HASTEUP;
 }'''),
+    # The Burrow's two sets (npc/custom/burrow.txt): Skitter makes the first for those who spared the hive's young, and
+    # the second for those who burned them.
+    Set('Hive Warden', 48, [
+        Piece(62059, "Hive Warden's Mail", 2314, 'Overlapping plates, each one polished by somebody else.',
+              [('Max HP +5%', 'bonus bMaxHPrate,5;')]),
+        Piece(62060, "Hive Warden's Mantle", 2503, 'It hums when the hive does.',
+              [('MDEF +5', 'bonus bMdef,5;')]),
+        Piece(62061, "Hive Warden's Greaves", 2403, 'Heavy, and they never once stick in the wax.',
+              [('VIT +3', 'bonus bVit,3;')]),
+    ], {
+        2: [('Max HP +5%, DEF +20', 'bonus bMaxHPrate,5; bonus bDef,20;')],
+        3: [('When hit while no more than one monster is after you, damage taken from monsters -15% for 5 seconds',
+             'autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;')],
+    }, jobs='nonovice', crafted=True, event='''getmapxy(.@map$, .@x, .@y);
+.@n = getareaunits(BL_MOB, .@map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@gids);
+for (.@i = 0; .@i < .@n; .@i++) {
+	getunitdata .@gids[.@i], .@mob;
+	.@after += .@mob[UMOB_TARGETID] == getcharid(3);
+}
+if (.@after <= 1)
+	bonus_script "{ bonus2 bSubClass,Class_All,15; }", 5, 1|8|1024, 1;'''),
+    Set('Hivebreaker', 48, [
+        Piece(62062, "Hivebreaker's Coat", 2309, 'Lined with wax, so the smoke washes off.',
+              [('ATK +10, MATK +10', 'bonus bBaseAtk,10; bonus bMatk,10;')]),
+        Piece(62063, "Hivebreaker's Wrap", 2503, 'Wear it over your mouth when the nest goes up.',
+              [('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;')]),
+        Piece(62064, "Hivebreaker's Boots", 2405, 'The soles have seen things.',
+              [('AGI +2, DEX +2', 'bonus bAgi,2; bonus bDex,2;')]),
+    ], {
+        2: [('ATK +5%, MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;')],
+        3: [('Attacks give ATK and MATK +3% for 4 seconds for each monster within 3 cells of you, up to +15%',
+             'autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,EVENT;')],
+    }, jobs='nonovice', crafted=True, event='''getmapxy(.@map$, .@x, .@y);
+.@n = getareaunits(BL_MOB, .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, .@gids);
+.@up = min(5, .@n) * 3;
+if (.@up)
+	bonus_script "{ bonus bAtkRate," + .@up + "; bonus bMatkRate," + .@up + "; }", 4, 1|8|1024, 1;'''),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',
               [('STR +3', 'bonus bStr,3;')]),

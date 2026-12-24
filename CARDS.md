@@ -639,7 +639,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Ironclaw Scorpion (chase) | The Burrow | Armor | STR +3; VIT +3; DEF +5; Damage taken from Insect monsters -10% |
 | Crimson Moth | The Burrow | Garment | INT +3; Immune to Sleep; Damage taken from Wind attacks -20% |
 | Broodmaw | The Burrow | Armor | VIT +4; Max HP +10%; Damage taken from Poison attacks -25% |
-| Hive Mother | The Burrow | Accessory | All stats +2; Damage taken from Insect monsters -15%; Damage against Insect monsters +15% |
+| Hive Regent | The Burrow | Accessory | All stats +2; Damage taken from Insect monsters -15%; Damage against Insect monsters +15% |
 | Gravel Viper | Windswept Wastes | Shield | VIT +2; Damage taken from Poison attacks -20%; Max HP +200 |
 | Dune Runner | Windswept Wastes | Footgear | AGI +3; FLEE +8; Max SP +50 |
 | Gale Hound | Windswept Wastes | Accessory | AGI +2; DEX +2; Damage against Brute monsters +5% |

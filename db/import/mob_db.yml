@@ -2192,15 +2192,14 @@ Body:
       - Item: Embalmer_Card
         Rate: 1
         StealProtected: true
-  # The Hive Mother, a Maya at the bottom of the Burrow: hatches Burrow Rollers and drops Heaven's Drive on those who
-  # keep their distance.
+  # The Hive Regent, a Maya at the bottom of the Burrow. Its fight is in npc/custom/burrow.txt.
   - Id: 31004
     AegisName: A2_HIVE_MOTHER
-    Name: Hive Mother
+    Name: Hive Regent
     Level: 48
-    Hp: 20400
-    BaseExp: 485
-    JobExp: 450
+    Hp: 430000
+    BaseExp: 9000
+    JobExp: 19000
     Attack: 93
     Attack2: 49
     Defense: 76
@@ -2226,14 +2225,20 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Hive_Mothers_Carapace
-        Rate: 250
+      - Item: Regents_Sting
+        Rate: 10000
+      - Item: Hive_Regents_Carapace
+        Rate: 625
       - Item: Elunium
-        Rate: 1500
+        Rate: 3750
       - Item: Oridecon
-        Rate: 800
-      - Item: Old_Blue_Box
-        Rate: 400
+        Rate: 2000
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Sun_Coin
+        Rate: 10000
       - Item: Hive_Mother_Card
         Rate: 1
         StealProtected: true
@@ -12743,6 +12748,8 @@ Body:
     DamageMotion: 1
     Ai: 06
     Drops:
+      - Item: Brood_Jelly
+        Rate: 3000
       - Item: Sticky_Mucus
         Rate: 3000
       - Item: Shell
@@ -12753,8 +12760,8 @@ Body:
         Rate: 2000
       - Item: Great_Nature
         Rate: 30
-      - Item: Old_Blue_Box
-        Rate: 10
+      - Item: Brood_Musk
+        Rate: 500
       - Item: Hive_Wax
         Rate: 1500
       - Item: Brood_Pupa_Card
@@ -12834,21 +12841,21 @@ Body:
     Race: Insect
     Element: Dark
     ElementLevel: 1
-    WalkSpeed: 300
+    WalkSpeed: 150
     AttackDelay: 988
     AttackMotion: 288
     ClientAttackMotion: 720
     DamageMotion: 768
-    Ai: 04
+    Ai: 01
     Drops:
+      - Item: Masking_Musk
+        Rate: 1500
       - Item: Insect_Feeler
         Rate: 2500
       - Item: Solid_Shell
         Rate: 2000
       - Item: Zargon
         Rate: 1000
-      - Item: Old_Card_Album
-        Rate: 1
       - Item: Oridecon_Stone
         Rate: 100
       - Item: Katar
@@ -12889,8 +12896,10 @@ Body:
     AttackMotion: 1008
     ClientAttackMotion: 432
     DamageMotion: 540
-    Ai: 04
+    Ai: 01
     Drops:
+      - Item: Serrated_Mandible
+        Rate: 2500
       - Item: Insect_Feeler
         Rate: 3000
       - Item: Solid_Shell
@@ -12901,8 +12910,8 @@ Body:
         Rate: 60
       - Item: Oridecon_Stone
         Rate: 120
-      - Item: Singing_Plant
-        Rate: 20
+      - Item: Alarm_Gland
+        Rate: 800
       - Item: Iron_Stinger
         Rate: 1500
       - Item: Hive_Soldier_Card
@@ -12965,9 +12974,9 @@ Body:
     AegisName: A2_CRIMSON_MOTH
     Name: Crimson Moth
     Level: 45
-    Hp: 12600
-    BaseExp: 510
-    JobExp: 725
+    Hp: 105000
+    BaseExp: 1530
+    JobExp: 2175
     Attack: 78
     Attack2: 43
     Defense: 57
@@ -12992,12 +13001,14 @@ Body:
     DamageMotion: 288
     Ai: 04
     Drops:
+      - Item: Crimson_Scale
+        Rate: 10000
       - Item: Powder_Of_Butterfly
         Rate: 5000
       - Item: Oridecon_Stone
         Rate: 300
-      - Item: Old_Blue_Box
-        Rate: 100
+      - Item: Bronze_Chest_Key
+        Rate: 2500
       - Item: Silk_Robe_
         Rate: 50
       - Item: Crimson_Moth_Card
@@ -13009,9 +13020,9 @@ Body:
     AegisName: A2_BROODMAW
     Name: Broodmaw
     Level: 47
-    Hp: 14600
-    BaseExp: 540
-    JobExp: 795
+    Hp: 115000
+    BaseExp: 1620
+    JobExp: 2385
     Attack: 88
     Attack2: 17
     Defense: 70
@@ -13036,12 +13047,14 @@ Body:
     DamageMotion: 420
     Ai: 04
     Drops:
+      - Item: Broken_Fang
+        Rate: 10000
       - Item: Spiderweb
         Rate: 5000
       - Item: Elunium_Stone
         Rate: 300
-      - Item: Old_Blue_Box
-        Rate: 100
+      - Item: Bronze_Chest_Key
+        Rate: 2500
       - Item: Bark_Shorts
         Rate: 50
       - Item: Broodmaw_Card
@@ -13049,6 +13062,39 @@ Body:
         StealProtected: true
       - Item: Broodmaw_Fang_Clip
         Rate: 100
+  # The Burrow's Young Queens, who only fly during its Nuptial Flight (npc/custom/burrow.txt) and never fight.
+  - Id: 31701
+    AegisName: A2_YOUNG_QUEEN
+    Name: Young Queen
+    Level: 46
+    Hp: 40000
+    BaseExp: 400
+    JobExp: 510
+    Attack: 1
+    Attack2: 1
+    Defense: 40
+    MagicDefense: 10
+    Str: 1
+    Agi: 40
+    Vit: 20
+    Int: 10
+    Dex: 20
+    Luk: 40
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 300
+    AttackDelay: 1148
+    AttackMotion: 648
+    ClientAttackMotion: 504
+    DamageMotion: 200
+    Ai: 06
+    Modes:
+      CanMove: true
+      CanAttack: false
   # The Windswept Wastes (npc/custom/act2.txt): its own monsters for levels 41 to 46, the creatures of the windy
   # hills (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31210

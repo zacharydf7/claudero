@@ -3447,6 +3447,107 @@ Body:
     Weight: 10
     Script: |
       callfunc "F_HushWax";
+  # The Burrow (#223, npc/custom/burrow.txt).
+  - Id: 60623
+    AegisName: Brood_Jelly
+    Name: Brood Jelly
+    Type: Healing
+    Buy: 300
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      percentheal 10, 5;
+  - Id: 60624
+    AegisName: Serrated_Mandible
+    Name: Serrated Mandible
+    Type: Etc
+    Buy: 500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60625
+    AegisName: Royal_Wing_Dust
+    Name: Royal Wing Dust
+    Type: Etc
+    Buy: 4000
+    Weight: 5
+    Flags:
+      BuyingStore: true
+  - Id: 60626
+    AegisName: Regents_Sting
+    Name: "Regent's Sting"
+    Type: Etc
+    Buy: 6000
+    Weight: 30
+    Flags:
+      BuyingStore: true
+  - Id: 60627
+    AegisName: Crimson_Scale
+    Name: Crimson Scale
+    Type: Etc
+    Buy: 4000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60628
+    AegisName: Broken_Fang
+    Name: Broken Fang
+    Type: Etc
+    Buy: 4000
+    Weight: 20
+    Flags:
+      BuyingStore: true
+  - Id: 60629
+    AegisName: Masking_Musk
+    Name: Masking Musk
+    Type: Usable
+    Weight: 10
+    Flags:
+      NoConsume: true
+    Script: |
+      callfunc "F_HiveScent", 1;
+  - Id: 60630
+    AegisName: Alarm_Gland
+    Name: Alarm Gland
+    Type: Usable
+    Weight: 10
+    Flags:
+      NoConsume: true
+    Script: |
+      callfunc "F_HiveScent", 2;
+  - Id: 60631
+    AegisName: Brood_Musk
+    Name: Brood Musk
+    Type: Usable
+    Weight: 10
+    Flags:
+      NoConsume: true
+    Script: |
+      callfunc "F_HiveScent", 3;
+  - Id: 60632
+    AegisName: Rafis_Tunnel_Map
+    Name: "Rafi's Tunnel Map"
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60633
+    AegisName: Brood_Jelly_Flask
+    Name: Brood Jelly Flask
+    Type: Usable
+    Buy: 1500
+    Weight: 30
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_Jelly";
   - Id: 60535
     AegisName: Grief_Knot
     Name: Grief Knot
@@ -10030,7 +10131,7 @@ Body:
       bonus2 bSubEle,Ele_Poison,25;
   - Id: 63921
     AegisName: Hive_Mother_Card
-    Name: Hive Mother Card
+    Name: Hive Regent Card
     Type: Card
     Buy: 28000
     Weight: 10
@@ -19502,8 +19603,8 @@ Body:
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61174
-    AegisName: Hive_Mothers_Carapace
-    Name: Hive Mother's Carapace
+    AegisName: Hive_Regents_Carapace
+    Name: Hive Regent's Carapace
     Type: Armor
     Buy: 14000
     Weight: 600
@@ -22542,6 +22643,28 @@ Body:
       bonus2 bAddEff,Eff_Poison,1000;
       bonus bAllStats,3;
       bonus2 bHPDrainRate,80,3;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61616
+    AegisName: Skitters_Lucky_Mandible
+    Name: Skitter's Lucky Mandible
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 47
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus bLuk,3; bonus bHit,10;
+      bonus2 bSubRace,RC_Insect,10;
+      bonus bCritical,5;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -33178,6 +33301,140 @@ Body:
       bonus bAgi,2;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
       if (!isequipped(62028) && !isequipped(62029)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
+  - Id: 62059
+    AegisName: Hive_Wardens_Mail
+    Name: Hive Warden's Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,5;
+      .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
+      if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; }
+      if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; }
+  - Id: 62060
+    AegisName: Hive_Wardens_Mantle
+    Name: Hive Warden's Mantle
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 18
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMdef,5;
+      .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
+      if (!isequipped(62059)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
+  - Id: 62061
+    AegisName: Hive_Wardens_Greaves
+    Name: Hive Warden's Greaves
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3;
+      .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
+      if (!isequipped(62059) && !isequipped(62060)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
+  - Id: 62062
+    AegisName: Hivebreakers_Coat
+    Name: Hivebreaker's Coat
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,10; bonus bMatk,10;
+      .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
+      if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; }
+      if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; }
+  - Id: 62063
+    AegisName: Hivebreakers_Wrap
+    Name: Hivebreaker's Wrap
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 18
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,10;
+      .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
+      if (!isequipped(62062)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
+  - Id: 62064
+    AegisName: Hivebreakers_Boots
+    Name: Hivebreaker's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bDex,2;
+      .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
+      if (!isequipped(62062) && !isequipped(62063)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -48348,9 +48605,9 @@ Body:
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681741
-    AegisName: Hive_Mothers_Carapace_S1
-    Original: Hive_Mothers_Carapace
-    Name: Hive Mother's Carapace
+    AegisName: Hive_Regents_Carapace_S1
+    Original: Hive_Regents_Carapace
+    Name: Hive Regent's Carapace
     Type: Armor
     Buy: 14000
     Weight: 600
@@ -48386,9 +48643,9 @@ Body:
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681742
-    AegisName: Hive_Mothers_Carapace_S2
-    Original: Hive_Mothers_Carapace
-    Name: Hive Mother's Carapace
+    AegisName: Hive_Regents_Carapace_S2
+    Original: Hive_Regents_Carapace
+    Name: Hive Regent's Carapace
     Type: Armor
     Buy: 14000
     Weight: 600
@@ -48424,9 +48681,9 @@ Body:
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681743
-    AegisName: Hive_Mothers_Carapace_S3
-    Original: Hive_Mothers_Carapace
-    Name: Hive Mother's Carapace
+    AegisName: Hive_Regents_Carapace_S3
+    Original: Hive_Regents_Carapace
+    Name: Hive Regent's Carapace
     Type: Armor
     Buy: 14000
     Weight: 600
@@ -54943,6 +55200,29 @@ Body:
       bonus2 bAddEff,Eff_Poison,1000;
       bonus bAllStats,3;
       bonus2 bHPDrainRate,80,3;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686162
+    AegisName: Skitters_Lucky_Mandible_S2
+    Original: Skitters_Lucky_Mandible
+    Name: Skitter's Lucky Mandible
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 47
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus bLuk,3; bonus bHit,10;
+      bonus2 bSubRace,RC_Insect,10;
+      bonus bCritical,5;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -78528,6 +78808,348 @@ Body:
       bonus bAgi,2;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
       if (!isequipped(62028) && !isequipped(62029)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
+  - Id: 690591
+    AegisName: Hive_Wardens_Mail_S1
+    Original: Hive_Wardens_Mail
+    Name: Hive Warden's Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,5;
+      .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
+      if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; }
+      if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; }
+  - Id: 690592
+    AegisName: Hive_Wardens_Mail_S2
+    Original: Hive_Wardens_Mail
+    Name: Hive Warden's Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,5;
+      .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
+      if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; }
+      if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; }
+  - Id: 690593
+    AegisName: Hive_Wardens_Mail_S3
+    Original: Hive_Wardens_Mail
+    Name: Hive Warden's Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,5;
+      .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
+      if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; }
+      if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; }
+  - Id: 690601
+    AegisName: Hive_Wardens_Mantle_S1
+    Original: Hive_Wardens_Mantle
+    Name: Hive Warden's Mantle
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 18
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMdef,5;
+      .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
+      if (!isequipped(62059)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
+  - Id: 690602
+    AegisName: Hive_Wardens_Mantle_S2
+    Original: Hive_Wardens_Mantle
+    Name: Hive Warden's Mantle
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 18
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMdef,5;
+      .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
+      if (!isequipped(62059)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
+  - Id: 690611
+    AegisName: Hive_Wardens_Greaves_S1
+    Original: Hive_Wardens_Greaves
+    Name: Hive Warden's Greaves
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3;
+      .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
+      if (!isequipped(62059) && !isequipped(62060)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
+  - Id: 690612
+    AegisName: Hive_Wardens_Greaves_S2
+    Original: Hive_Wardens_Greaves
+    Name: Hive Warden's Greaves
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3;
+      .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
+      if (!isequipped(62059) && !isequipped(62060)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
+  - Id: 690621
+    AegisName: Hivebreakers_Coat_S1
+    Original: Hivebreakers_Coat
+    Name: Hivebreaker's Coat
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,10; bonus bMatk,10;
+      .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
+      if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; }
+      if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; }
+  - Id: 690622
+    AegisName: Hivebreakers_Coat_S2
+    Original: Hivebreakers_Coat
+    Name: Hivebreaker's Coat
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,10; bonus bMatk,10;
+      .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
+      if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; }
+      if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; }
+  - Id: 690623
+    AegisName: Hivebreakers_Coat_S3
+    Original: Hivebreakers_Coat
+    Name: Hivebreaker's Coat
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,10; bonus bMatk,10;
+      .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
+      if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; }
+      if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; }
+  - Id: 690631
+    AegisName: Hivebreakers_Wrap_S1
+    Original: Hivebreakers_Wrap
+    Name: Hivebreaker's Wrap
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 18
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,10;
+      .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
+      if (!isequipped(62062)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
+  - Id: 690632
+    AegisName: Hivebreakers_Wrap_S2
+    Original: Hivebreakers_Wrap
+    Name: Hivebreaker's Wrap
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 18
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,10;
+      .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
+      if (!isequipped(62062)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
+  - Id: 690641
+    AegisName: Hivebreakers_Boots_S1
+    Original: Hivebreakers_Boots
+    Name: Hivebreaker's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bDex,2;
+      .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
+      if (!isequipped(62062) && !isequipped(62063)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
+  - Id: 690642
+    AegisName: Hivebreakers_Boots_S2
+    Original: Hivebreakers_Boots
+    Name: Hivebreaker's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bDex,2;
+      .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
+      if (!isequipped(62062) && !isequipped(62063)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -100278,7 +100900,7 @@ Body:
       bonus2 bSubEle,Ele_Poison,30;
   - Id: 73921
     AegisName: Foil_Hive_Mother_Card
-    Name: Foil Hive Mother Card
+    Name: Foil Hive Regent Card
     Original: Hive_Mother_Card
     Type: Card
     Buy: 28000

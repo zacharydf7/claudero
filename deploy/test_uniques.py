@@ -526,6 +526,28 @@ class ConstantsTests(unittest.TestCase):
         self.assertEqual(sorted(name for name in used if name.lower() not in exported), [])
 
 
+class CraftedSetTests(unittest.TestCase):
+    def test_crafted_sets_should_be_wearable_at_their_level_when_made(self):
+        late = [p.name for s in uniques.SETS if s.crafted for p in s.pieces
+                if uniques.required_level(s.level, uniques.equip_db()[p.base].get('EquipLevelMin')) > s.level]
+        self.assertEqual(late, [])
+
+    def test_crafted_sets_should_stay_out_of_the_cash_shop_when_built(self):
+        shop = (Path(__file__).resolve().parent.parent / 'db/import/item_cash.yml').read_text(encoding='utf-8')
+        sold = set(re.findall(r'- Item: (\w+)', shop))
+        self.assertEqual([p.name for s in uniques.SETS if s.crafted for p in s.pieces if uniques.aegis(p.name) in sold], [])
+
+
+class CollectorTests(unittest.TestCase):
+    def test_collector_should_know_every_set_when_given_collections_txt(self):
+        text = (Path(__file__).resolve().parent.parent / 'npc/custom/collections.txt').read_text(encoding='utf-8')
+        first = [int(n) for n in re.findall(r'\d+', re.search(r'\$@CollSetFirst, ([^;]+);', text)[1])]
+        names = re.findall(r'"([^"]+)"', re.search(r'\$@CollSetName\$, ([^;]+);', text)[1])
+        sets = sorted(uniques.SETS, key=lambda s: s.pieces[0].id)
+        self.assertEqual(names[-len(sets):], [s.name for s in sets])
+        self.assertEqual(first[-len(sets) - 1:], [s.pieces[0].id for s in sets] + [sets[-1].pieces[-1].id + 1])
+
+
 class KillDropTests(unittest.TestCase):
     def test_kill_effects_should_scale_by_drop_rate_when_given_item_or_zeny_drops(self):
         gives = re.compile(r'\b(?:makeitem|getitem)\b|\bZeny \+=')

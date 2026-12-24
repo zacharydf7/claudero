@@ -74,7 +74,7 @@ a2_hive01,371,100,0	warp	a2_hive01_8	1,1,a2_hive01,33,43
 a2_hive01,29,43,0	warp	a2_hive01_9	1,1,a2_hive01,367,100
 a2_hive01,290,105,0	warp	a2_hive01_hive02	1,1,a2_hive02,102,144
 a2_hive01,31,211,0	warp	a2_hive01_hive02b	1,1,a2_hive02,102,144
-a2_hive02,102,148,0	warp	a2_hive02_hive01	1,1,a2_hive01,290,99
+a2_hive02,102,148,0	warp	a2_hive02_hive01	1,1,a2_hive01,290,95
 
 // The Mirage Oasis has two exits: its north road, its one exit on the original, leads to the Windswept Wastes, and
 // the path at its east end, a dead end on the original, leads to the Valley of Kings.
@@ -217,24 +217,25 @@ a2_fild02,0,0	monster	Canyon Brute	31197,10
 a2_fild02,195,142,45,34	boss_monster	Scythe Matriarch	31198,1,600000
 a2_fild02,262,245,12,12	boss_monster	Canyon Chimera	31200,1,1350000,450000
 
-// The Burrow (43-48): its own monsters (db/import/mob_db.yml), the hive's insects. Burrow Rollers strike the
-// ground, Hive Drones come to each other's aid and poison, Brood Pupae never move but hatch Hive Drones once hurt,
-// Glowback Beetles blind, Chitin Thieves strike with darkness, Hive Soldiers strike with fire and Ironclaw
-// Scorpions stun. The Hive Mother comes every 5 minutes on the second floor.
-a2_hive01,0,0	monster	Burrow Roller	31201,30
-a2_hive01,0,0	monster	Hive Drone	31202,25
-a2_hive01,0,0	monster	Brood Pupa	31203,10
-a2_hive01,0,0	monster	Glowback Beetle	31204,20
-// A rare one on each floor respawns slowly: the Crimson Moth every 10 minutes on the first and the
-// Broodmaw every 15 on the second.
-a2_hive01,0,0	boss_monster	Crimson Moth	31208,1,600000
-a2_hive02,0,0	monster	Burrow Roller	31201,15
-a2_hive02,0,0	monster	Glowback Beetle	31204,15
-a2_hive02,0,0	monster	Chitin Thief	31205,20
-a2_hive02,0,0	monster	Hive Soldier	31206,20
-a2_hive02,0,0	monster	Ironclaw Scorpion	31207,15
-a2_hive02,0,0	boss_monster	Broodmaw	31209,1,900000
-a2_hive02,219,34,10,6	boss_monster	Hive Mother	31004,1,300000
+// The Burrow (43-48, #223): its own monsters (db/import/mob_db.yml), and what happens here is in burrow.txt. First
+// floor: Burrow Rollers, which strike the ground, and Hive Drones, which poison, in all four tunnels, Glowback Beetles,
+// which blind, in the third, and Brood Pupae, which never move, in the fourth. The Crimson Moth is at the west end of
+// the second.
+a2_hive01,0,0	monster	Burrow Roller	31201,40
+a2_hive01,0,0	monster	Hive Drone	31202,40
+a2_hive01,210,164,120,15	monster	Glowback Beetle	31204,22,10000
+a2_hive01,219,227,16,15	monster	Brood Pupa	31203,20,45000
+a2_hive01,60,100,10,3	boss_monster	Crimson Moth	31208,1,600000
+// Second floor: Hive Soldiers, which strike with fire, are everywhere. Chitin Thieves live in the fungus in the east,
+// Burrow Rollers and Glowback Beetles in the waste runs in the northwest, and Ironclaw Scorpions in their den in the
+// southwest, with the Broodmaw. The Hive Regent is in the southeast.
+a2_hive02,0,0	monster	Hive Soldier	31206,40
+a2_hive02,192,103,24,20	monster	Chitin Thief	31205,20,10000
+a2_hive02,62,160,34,34	monster	Burrow Roller	31201,18,10000
+a2_hive02,62,160,34,34	monster	Glowback Beetle	31204,16,10000
+a2_hive02,64,45,34,16	monster	Ironclaw Scorpion	31207,14,30000
+a2_hive02,90,30,8,6	boss_monster	Broodmaw	31209,1,900000
+a2_hive02,214,36,5,5	boss_monster	Hive Regent	31004,1,1200000
 
 // Windswept Wastes (41-46): its own monsters (db/import/mob_db.yml), the creatures of the windy hills.
 // Gravel Vipers poison, Dune Runners peck with fire, Gale Hounds come to each other's aid and strike with gusts

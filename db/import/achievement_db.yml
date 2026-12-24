@@ -66,3 +66,15 @@ Body:
     Rewards:
       TitleId: 1102
     Score: 30
+  # The titles for the choice at the end of The Brood Chamber (npc/custom/burrow.txt): sparing the hive's young, or
+  # burning them
+  - Id: 290004
+    Name: Hive Truce
+    Rewards:
+      TitleId: 1103
+    Score: 20
+  - Id: 290005
+    Name: Nestburner
+    Rewards:
+      TitleId: 1104
+    Score: 20

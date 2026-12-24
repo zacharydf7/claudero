@@ -559,6 +559,8 @@ Body:
     Sprite: BLOOD_BUTTERFLY
   - Mob: A2_BROODMAW
     Sprite: UNGOLIANT
+  - Mob: A2_YOUNG_QUEEN
+    Sprite: MISTRESS
   # The Windswept Wastes' monsters (mob_db.yml).
   - Mob: A2_GRAVEL_VIPER
     Sprite: ANACONDAQ

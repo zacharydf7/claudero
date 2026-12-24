@@ -235,6 +235,25 @@ function	script	F_Farthest	{
 	return .@who;
 }
 
+// F_Facing <boss>, <map>, <range>, <behind>, <array>: fills the array with the account IDs of the living players within
+// <range> cells of the boss who are in front of it, or behind it, and returns how many there are.
+function	script	F_Facing	{
+	getunitdata getarg(0), .@mob;
+	.@n = getareaunits(BL_PC, getarg(1), .@mob[UMOB_X] - getarg(2), .@mob[UMOB_Y] - getarg(2),
+		.@mob[UMOB_X] + getarg(2), .@mob[UMOB_Y] + getarg(2), .@near);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (isdead(.@near[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@near[.@i];
+		.@turn = (callfunc("F_Dir", .@x - .@mob[UMOB_X], .@y - .@mob[UMOB_Y]) - .@mob[UMOB_LOOKDIR] + 8) % 8;
+		if (getarg(3) ? .@turn < 3 || .@turn > 5 : .@turn > 1 && .@turn < 7)
+			continue;
+		set getelementofarray(getarg(4), .@found), .@near[.@i];
+		.@found++;
+	}
+	return .@found;
+}
+
 // F_Struck <account ID>, <percent>, <text>: an attack hits a player for <percent> of their Max HP, and tells them why.
 function	script	F_Struck	{
 	attachrid getarg(0);

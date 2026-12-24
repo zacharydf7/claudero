@@ -90,10 +90,10 @@ OnInit:
 	// What she sells, how many of which item (the first of the four converters, and none for a map's material), and for
 	// how many coins
 	setarray .Sells$, "Bronze Key", "Silver Key", "Gold Key", "10 Large Health Potions", "3 Elemental Converters",
-		"5 Hush Wax", "5 of one map's material";
-	setarray .Items, 60022, 60023, 60024, 60012, 12114, 60622, 0;
-	setarray .Amounts, 1, 1, 1, 10, 3, 5, 5;
-	setarray .Costs, 8, 20, 60, 2, 2, 1, 3;
+		"5 Hush Wax", "2 Masking Musk", "5 of one map's material";
+	setarray .Items, 60022, 60023, 60024, 60012, 12114, 60622, 60629, 0;
+	setarray .Amounts, 1, 1, 1, 10, 3, 5, 2, 5;
+	setarray .Costs, 8, 20, 60, 2, 2, 1, 1, 3;
 	// Nine of the act's maps and the material she keeps from each: Sunscale Plate, Embalming Resin, Canyon Spine, Glow
 	// Ichor, Drakescale Flake, Brine Pearl, Obelisk Shard, Ember Mote and Courtly Silk
 	setarray .Lands$, "a2_fild01", "a2_crypt", "a2_fild02", "a2_hive01", "a2_fild03", "a2_fild04", "a2_fild05",

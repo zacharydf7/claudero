@@ -253,15 +253,10 @@
 31091,Sky Wolf@NPC_COMBOATTACK,attack,171,2,500,500,5000,no,target,always,0,,,,,,,
 
 // Act 2's bosses (db/import/mob_db.yml). None teleports, and each calls its followers once at spawn and once more at
-// half HP, except the Sun King, who keeps calling Mummies while he has one or none, and the Embalmer, whose help comes
-// from npc/custom/embalmers_crypt.txt.
+// half HP, except the Sun King, who keeps calling Mummies while he has one or none, and the Embalmer and the Hive
+// Regent, whose help comes from npc/custom/embalmers_crypt.txt and burrow.txt.
 31003,Embalmer@NPC_UNDEADATTACK,attack,347,2,500,500,5000,no,target,always,0,,,,,,,
 31003,Embalmer@NPC_CURSEATTACK,attack,181,2,500,0,5000,no,target,always,0,,,,,,9,
-31004,Hive Mother@NPC_SUMMONSLAVE,idle,196,3,10000,0,0,no,self,onspawn,0,31201,,,,,,
-31004,Hive Mother@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31201,,,,,6,
-31004,Hive Mother@WZ_HEAVENDRIVE,chase,91,3,1000,500,5000,no,target,always,0,,,,,,,
-31004,Hive Mother@WZ_HEAVENDRIVE,attack,91,3,500,500,5000,no,target,always,0,,,,,,,
-31004,Hive Mother@AL_HEAL,anytarget,28,5,10000,0,600000,no,self,myhpltmaxrate,30,,,,,,3,
 31005,Old Sawtooth@NPC_SUMMONSLAVE,idle,196,2,10000,0,0,no,self,onspawn,0,1271,,,,,,
 31005,Old Sawtooth@NPC_SUMMONSLAVE,anytarget,196,2,10000,1000,600000,no,self,myhpltmaxrate,50,1271,,,,,6,
 31005,Old Sawtooth@NPC_WATERATTACK,attack,184,3,1000,500,5000,no,target,always,0,,,,,,6,
@@ -662,27 +657,22 @@
 31201,Burrow Roller@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31202,Hive Drone@NPC_POISON,attack,176,1,1000,0,5000,yes,target,always,0,,,,,,,
 31202,Hive Drone@NPC_WINDATTACK,attack,187,1,500,0,5000,yes,target,always,0,,,,,,,
-31202,Hive Drone@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
-31203,Brood Pupa@NPC_SUMMONSLAVE,idle,196,2,10000,1000,600000,no,self,myhpltmaxrate,70,31202,,,,,,
 31204,Glowback Beetle@NPC_BLINDATTACK,attack,177,2,500,0,5000,yes,target,always,0,,,,,,,
+31204,Glowback Beetle@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31205,Chitin Thief@NPC_DARKNESSATTACK,attack,190,1,1000,0,5000,yes,target,always,0,,,,,,,
-31205,Chitin Thief@NPC_DARKNESSATTACK,angry,190,1,1000,0,5000,yes,target,always,0,,,,,,,
-31205,Chitin Thief@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
-31205,Chitin Thief@NPC_GUIDEDATTACK,angry,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31206,Hive Soldier@NPC_FIREATTACK,attack,186,2,1000,0,5000,yes,target,always,0,,,,,,,
-31206,Hive Soldier@NPC_FIREATTACK,angry,186,2,1000,0,5000,yes,target,always,0,,,,,,,
+31206,Hive Soldier@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31207,Ironclaw Scorpion@NPC_STUNATTACK,attack,179,2,500,0,5000,yes,target,always,0,,,,,,,
 31207,Ironclaw Scorpion@NPC_STUNATTACK,angry,179,2,500,0,5000,yes,target,always,0,,,,,,,
-31207,Ironclaw Scorpion@NPC_PIERCINGATT,attack,158,1,500,0,5000,yes,target,always,0,,,,,,,
+31207,Ironclaw Scorpion@NPC_POISON,attack,176,2,10000,0,60000,yes,target,always,0,,,,,,,
+31207,Ironclaw Scorpion@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
+31207,Ironclaw Scorpion@NPC_GUIDEDATTACK,angry,172,1,5000,0,5000,no,target,always,0,,,,,,,
 // The Burrow's rare monsters (npc/custom/act2.txt).
 31208,Crimson Moth@NPC_SLEEPATTACK,attack,182,2,1000,0,5000,yes,target,always,0,,,,,,,
 31208,Crimson Moth@NPC_SLEEPATTACK,angry,182,2,1000,0,5000,yes,target,always,0,,,,,,,
-31208,Crimson Moth@MG_LIGHTNINGBOLT,attack,20,3,1000,1000,5000,yes,target,always,0,,,,,,,
-31208,Crimson Moth@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31202,,,,,,
 31209,Broodmaw@NPC_POISON,attack,176,3,1000,0,5000,yes,target,always,0,,,,,,,
 31209,Broodmaw@NPC_POISON,angry,176,3,1000,0,5000,yes,target,always,0,,,,,,,
 31209,Broodmaw@NPC_PIERCINGATT,attack,158,2,500,0,5000,yes,target,always,0,,,,,,,
-31209,Broodmaw@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31201,,,,,,
 // The Windswept Wastes' monsters (npc/custom/act2.txt).
 31210,Gravel Viper@NPC_POISON,attack,176,2,1000,0,5000,yes,target,always,0,,,,,,,
 31210,Gravel Viper@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,

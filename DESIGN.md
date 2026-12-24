@@ -1175,7 +1175,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Flats through Chittering Canyon and the Windswept Wastes to the Valley of Kings and down the Sun King's Descent, with
   the Embalmer's Crypt, the Burrow and the Mirage Oasis to the sides. Its maps are clones of less familiar ones, so the
   act feels new. The Sheriff's quests send players after the act's four bosses, each with a unique of its own: the
-  Embalmer for a skill point, the Hive Mother for a unique, Old Sawtooth for a set item, and the Sun King.
+  Embalmer for a skill point, the Hive Regent for a unique, Old Sawtooth for a set item, and the Sun King.
 - Act 2's side quests (npc/custom/act2_side.txt) follow Act 1's, harder and better paid: grit and hair for the Well
   Digger (potions and wings), hides for the Tanner (gear with bonuses), a tomb robber tracked from tomb to tomb (better gear), a daily bounty on five Act 2
   elites from Dunewatch's own Bounty Board, three waves and the Oasis Lurker at the Mirage Oasis (Turmoil and Radiant
@@ -1271,21 +1271,31 @@ to the next, so a new player always knows where to go and never has to look up a
   Striders, the Mantis Claw from the Mantises, the Matriarch's Carapace Ring from the Scythe Matriarch, the Cricket-Song
   Circlet from the Chirring Elder and the Chimera-Mane Manteau from the Canyon Chimera. Nix makes the Hushcloth Cape,
   which halves its wearer's noise, and the manteau, and her second quest pays the Matriarch's Scythe.
-- The Burrow (levels 43 to 48) has seven monsters of its own, each with a card: Burrow Rollers that strike the ground,
-  Hive Drones that come to each other's aid and poison, Brood Pupae that never move but hatch Hive Drones once hurt,
-  Glowback Beetles that blind, Chitin Thieves that strike with darkness, Hive Soldiers that strike with fire and
-  Ironclaw Scorpions that stun. The first floor has the Rollers, Drones, Pupae and Glowbacks, and the second the
-  Rollers, Glowbacks, Thieves, Soldiers and Ironclaws. The Glowback Beetle and Ironclaw Scorpion cards are the
-  Burrow's chase cards, and the Burrow Roller, Hive Drone and Hive Soldier cards make the Hive Guard set. The Hive
-  Mother now hatches Burrow Rollers. The Burrow's monsters also drop Glow Ichor, Hive Wax and Iron Stingers, which
-  Arrow Crafting turns into Flash Arrows, Silence Arrows and Oridecon Arrows. Two rare monsters respawn slowly: the
-  Crimson Moth on the first floor every 10 minutes and the Broodmaw on the second every 15. The Crimson
-  Moth puts its prey to sleep, casts Lightning Bolt and calls Hive Drones at half HP, and the Broodmaw poisons,
-  pierces armor and calls Burrow Rollers at half HP. Each has a card of its own, and so does the Hive Mother now.
-  Seven uniques drop only in the Burrow: the Rolled-Shell Guard from the Burrow Rollers, the Drone-Wing Hood from the
-  Hive Drones, Glowback Goggles from the Glowback Beetles, the Thief's Chitin Damascus from the Chitin Thieves, the
-  Hive Soldier's Pike from the Hive Soldiers, the Crimson Moth's Robe from the Crimson Moth and the Broodmaw Fang Clip
-  from the Broodmaw.
+- The Burrow (levels 43 to 48, #223, npc/custom/burrow.txt) is the hive under the canyon, on two floors. On the first,
+  four long tunnels, the hive rolls its waste down seven marked lanes, always eastward: a rumble, dust along the lane,
+  and two seconds later a ball that takes 15% of a player's Max HP and half of what a monster has left. Brood Pupae
+  don't fight, and each one broken gives +10% ATK and MATK for 30 seconds, up to three times. On the second floor Hive
+  Soldiers go by what a player smells of (@scent), one thing at a time: nothing (they attack within 7 cells), Masking
+  Musk (never), an alarm (four at a time from 32 cells away, for 25% more base EXP) or a queen. Any water washes it
+  off. Elites on both floors are Hivebound: they spray whoever's near with alarm when they die. The monsters: 40 Burrow
+  Rollers and 40 Hive Drones in all the tunnels, 22 Glowback Beetles in the third and 20 Pupae in the fourth; below, 40
+  Soldiers everywhere, 20 Chitin Thieves in the fungus, which run for the water, 18 Rollers and 16 Glowbacks in the
+  waste runs and 14 Ironclaw Scorpions in their den. Flee doesn't stop the rollers, glowbacks, soldiers or scorpions.
+  The Crimson Moth, every 10 minutes, puts whoever is farthest away to sleep, and a waste ball costs it 2%. The
+  Broodmaw, every 15, spits puddles in front of it and digs under once. The Hive Regent, every 20, has three stages: its
+  sting along a line, an alarm on one player that calls Soldiers until they wash, and attacks from under the floor,
+  after which it's softer. Every two hours is the Nuptial Flight: five Young Queens fly for five vents, and each one
+  brought down pays a Sun Coin. Ranger Odo has Bring Rafi Home (guard a mapmaker at four stops) and Royal Feast (Pupae,
+  and the Moth on three helpings of jelly). Skitter, a Chitin Thief who talks, has The Brood Chamber, which ends with
+  sparing or burning the Regent's young for good (A2Brood), and Shiny Things (five of the act's materials). The choice
+  makes Masking Musk or jelly last twice as long and opens the Hive Warden or the Hivebreaker set, three pieces each.
+  Three caches open once for each character. The Glowback Beetle and Ironclaw Scorpion cards are the Burrow's chase
+  cards, and the Burrow Roller, Hive Drone and Hive Soldier cards make the Hive Guard set. The monsters also drop Glow
+  Ichor, Hive Wax and Iron Stingers, which Arrow Crafting turns into Flash Arrows, Silence Arrows and Oridecon Arrows.
+  Seven uniques drop only here: the Rolled-Shell Guard from the Rollers, the Drone-Wing Hood from the Drones, Glowback
+  Goggles from the Glowbacks, the Thief's Chitin Damascus from the Thieves, the Hive Soldier's Pike from the Soldiers,
+  the Crimson Moth's Robe from the Moth and the Broodmaw Fang Clip from the Broodmaw. Skitter makes the last two as
+  well, and Shiny Things pays Skitter's Lucky Mandible.
 - The Windswept Wastes (levels 41 to 46) have seven monsters of their own, each with a card: Gravel Vipers that
   poison, Dune Runners that peck with fire, Gale Hounds that come to each other's aid and strike with gusts of wind,
   Thornwhip Vines that never move but lash whoever comes near, Sky Drakes that strike with

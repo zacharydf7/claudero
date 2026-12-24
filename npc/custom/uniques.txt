@@ -282,7 +282,7 @@ OnNPCKillEvent:
 		if (rand(100) < 15)
 			callfunc "F_UniqueSummon", "@mummies", 3, 1041, 30000;
 	}
-	// Hive Mother's Carapace
+	// Hive Regent's Carapace
 	if (isequipped(61174)) {
 		if (rand(100) < 10)
 			callfunc "F_UniqueSummon", "@hornets", 2, 1303, 20000;
@@ -545,6 +545,11 @@ OnNPCKillEvent:
 	if (isequipped(61274)) {
 		if (rand(100) < 10)
 			bonus_script "{ bonus bLongAtkDef,20; }", 5, 1|8|1024, 1;
+	}
+	// Skitter's Lucky Mandible
+	if (isequipped(61616)) {
+		if (rand(10000) < 10 * .@drop)
+			Zeny += rand(100, 500);
 	}
 	// Skyscale Muffler
 	if (isequipped(61284)) {
@@ -1714,6 +1719,7 @@ OnInit:
 	.Rolls$[61278] = "3 9 18 18 22 44 24 8 16";
 	.Rolls$[61279] = "6 9 18 2 100 200 21 8 12";
 	.Rolls$[61280] = "5 8 16 1 495 990 20 35 55";
+	.Rolls$[61616] = "7 9 18 4 9 18 18 22 44";
 	.Rolls$[61281] = "4 7 14 22 15 30 1 300 600";
 	.Rolls$[61282] = "7 7 14 18 15 30 24 6 12";
 	.Rolls$[61283] = "7 7 14 166 7 14 24 6 12";
@@ -3546,6 +3552,27 @@ function	script	F_UniqueEvent	{
 			specialeffect2 EF_STEELBODY;
 			showscript "Last stand!", getcharid(3);
 		}
+		break;
+	case 62059:	// Hive Warden
+		if (@uniquecast)
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		.@n = getareaunits(BL_MOB, .@map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			.@after += .@mob[UMOB_TARGETID] == getcharid(3);
+		}
+		if (.@after <= 1)
+			bonus_script "{ bonus2 bSubClass,Class_All,15; }", 5, 1|8|1024, 1;
+		break;
+	case 62062:	// Hivebreaker
+		if (@uniquecast)
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		.@n = getareaunits(BL_MOB, .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, .@gids);
+		.@up = min(5, .@n) * 3;
+		if (.@up)
+			bonus_script "{ bonus bAtkRate," + .@up + "; bonus bMatkRate," + .@up + "; }", 4, 1|8|1024, 1;
 		break;
 	case 62043:	// Wraithwalker's Shroud
 		if (@uniquecast)

@@ -807,7 +807,7 @@ def set_drops(text, ids_array, levels_array, drops):
 def write_loot():
     text = LOOT.read_text(encoding='utf-8')
     text = set_drops(text, 'Uniques', 'UniqueMinLevel', [(u.id, u.level) for u in UNIQUES])
-    text = set_drops(text, 'SetItems', 'SetItemMinLevel', [(p.id, s.level) for s in SETS for p in s.pieces])
+    text = set_drops(text, 'SetItems', 'SetItemMinLevel', [(p.id, s.level) for s in SETS if not s.crafted for p in s.pieces])
     exclusive = ''.join('\t.Exclusive[%d] = 1;\t// %s\n' % (u.id, u.name) for u in UNIQUES if u.exclusive)
     text = replace_between(text, '\t// Exclusive uniques, written by deploy/uniques/build.py.\n',
                            '\t// End of exclusive uniques.\n', exclusive)
@@ -944,9 +944,10 @@ def write_cash():
             'accessory' if 'Accessory' in ''.join(base['Locations']) else 'armor')
         items.append((aegis(u.name), tab, price(u.level)))
     shadow = shadow_pieces()
-    items += [(aegis(p.name), 'set', SHADOW_PRICE if p in shadow else price(s.level)) for s in SETS for p in s.pieces]
-    # Every unique's entry goes, so one made exclusive leaves the shop.
-    names = {name for name, _, _ in items} | {aegis(u.name) for u in UNIQUES}
+    items += [(aegis(p.name), 'set', SHADOW_PRICE if p in shadow else price(s.level)) for s in SETS if not s.crafted
+              for p in s.pieces]
+    # The entry of every unique and set piece goes, so one that's no longer sold leaves the shop.
+    names = {aegis(u.name) for u in UNIQUES} | {aegis(p.name) for s in SETS for p in s.pieces}
     text = re.sub(r'      - Item: (\w+)\n        Price: \d+\n',
                   lambda m: '' if m[1] in names else m[0], text)
     for name, tab, cost in items:

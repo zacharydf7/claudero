@@ -4533,13 +4533,13 @@
     },
     {
      "id": 90102,
-     "title": "The Hive Mother",
+     "title": "The Hive Regent",
      "kind": "main",
      "daily": null,
      "giver": "Sheriff",
      "place": "Dunewatch",
      "area": "The Burrow F2",
-     "description": "The bugs of Chittering Canyon pour out of the Burrow. Go down to its second floor and defeat the Hive Mother, then return to the Sheriff of Dunewatch.",
+     "description": "The bugs of Chittering Canyon pour out of the Burrow. Go down to its second floor and defeat the Hive Regent, then return to the Sheriff of Dunewatch.",
      "targets": [
       {
        "count": 1,
@@ -5322,6 +5322,142 @@
      ],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 92035,
+     "title": "Bring Rafi Home",
+     "kind": "side",
+     "daily": null,
+     "giver": "Ranger Odo",
+     "place": "The Burrow F1",
+     "area": "The Burrow",
+     "description": "Ranger Odo's mapmaker is still in the Burrow, and he won't leave until his map is done. Find Rafi at each of his four stops, one in each tunnel, and keep the hive off him while he draws. The mark on your minimap leads to him, and then back to Odo in the first tunnel.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Rafi",
+       "count": 2,
+       "label": "rafi",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 92036,
+     "title": "The Thief Who Talks",
+     "kind": "side",
+     "daily": null,
+     "giver": "Skitter",
+     "place": "The Burrow F2",
+     "area": "The Burrow",
+     "description": "Wear Masking Musk and walk past ten different Hive Soldiers on the Burrow's second floor, within 4 cells of each. If one of them comes after you, start again. Then go back to Skitter, west of the fungus. If you run out of Musk, ask Skitter for more.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92037,
+     "title": "What They Carry",
+     "kind": "side",
+     "daily": null,
+     "giver": "Skitter",
+     "place": "The Burrow F2",
+     "area": "The Burrow",
+     "description": "Search the three nests in the northwest of the Burrow's second floor for what the hive brought in, and tell Skitter how it was broken. Your minimap marks them.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2HiveNests",
+       "count": 3,
+       "label": "hivenests",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 92038,
+     "title": "The Regent",
+     "kind": "side",
+     "daily": null,
+     "giver": "Skitter",
+     "place": "The Burrow F2",
+     "area": "The Burrow",
+     "description": "Defeat the Hive Regent in the southeast of the Burrow's second floor. When it sprays you, wash in the water beside it. Then go back to Skitter.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31004
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92039,
+     "title": "What's Left",
+     "kind": "side",
+     "daily": null,
+     "giver": "Skitter",
+     "place": "The Burrow F2",
+     "area": "The Burrow",
+     "description": "The Hive Regent's young are in its chamber, in the southeast of the Burrow's second floor. Decide what happens to them. It's for good.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92040,
+     "title": "Royal Feast",
+     "kind": "side",
+     "daily": null,
+     "giver": "Ranger Odo",
+     "place": "The Burrow F1",
+     "area": "The Burrow",
+     "description": "Kill 25 Brood Pupae in the Burrow's fourth tunnel. Then beat the Crimson Moth, at the west end of the second, within 3 minutes of your third helping of jelly. Each pupa you break gives a helping, and they only add up while the last one's still working. The Brood Jelly in your bag doesn't count. Then go back to Ranger Odo in the first tunnel.",
+     "targets": [
+      {
+       "count": 25,
+       "mob": 31203
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92041,
+     "title": "Shiny Things",
+     "kind": "side",
+     "daily": null,
+     "giver": "Skitter",
+     "place": "The Burrow F2",
+     "area": "The Burrow",
+     "description": "Bring Skitter one of each: Mirror Brass and Gold Dust from Sunscorch Flats, a Chitin Edge from Chittering Canyon, a Human Jar from the Embalmer's Crypt and Glow Ichor from the Burrow's Glowback Beetles. What's in your storage counts.",
+     "targets": [],
+     "items": [
+      [
+       60595,
+       1
+      ],
+      [
+       60597,
+       1
+      ],
+      [
+       60082,
+       1
+      ],
+      [
+       60612,
+       1
+      ],
+      [
+       60084,
+       1
+      ]
+     ],
+     "counters": []
     }
    ],
    "respawns": [
@@ -5851,8 +5987,8 @@
      "mob": 31004,
      "amount": 1,
      "minutes": [
-      5,
-      5
+      20,
+      20
      ]
     },
     {

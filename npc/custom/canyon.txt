@@ -342,15 +342,15 @@ S_Strike:
 	.StrikeAt = 0;
 	getunitdata .Chimera, .@mob;
 	.@reach = .Strike == 1 ? 5 : 7;
-	callsub S_Facing, .@reach, false;
-	for (.@i = 0; .@i < .Hits; .@i++) {
+	.@n = callfunc("F_Facing", .Chimera, .Map$, .@reach, false, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
 		if (.Strike == 2) {
-			callfunc "F_Struck", .Hit[.@i], .FireHurt, "The goat's breath sets you alight. Get beside it when it " +
+			callfunc "F_Struck", .@aids[.@i], .FireHurt, "The goat's breath sets you alight. Get beside it when it " +
 				"lowers its horns!";
 			continue;
 		}
-		sc_start SC_STUN, 1000, 0, 10000, SCSTART_NOTICKDEF, .Hit[.@i];
-		attachrid .Hit[.@i];
+		sc_start SC_STUN, 1000, 0, 10000, SCSTART_NOTICKDEF, .@aids[.@i];
+		attachrid .@aids[.@i];
 		dispbottom "The lion's roar goes right through you. Don't stand in front of it.", 0xFFAA66;
 		detachrid;
 	}
@@ -361,31 +361,12 @@ S_Strike:
 
 // S_Tail: the snake strikes whoever is right behind.
 S_Tail:
-	callsub S_Facing, 2, true;
-	for (.@i = 0; .@i < .Hits; .@i++) {
-		callfunc "F_Struck", .Hit[.@i], .TailHurt, "The tail has a head too, and it bites. Stay beside the Chimera, " +
+	.@n = callfunc("F_Facing", .Chimera, .Map$, 2, true, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		callfunc "F_Struck", .@aids[.@i], .TailHurt, "The tail has a head too, and it bites. Stay beside the Chimera, " +
 			"not behind it.";
 		if (.Stage == 2)
-			sc_start SC_POISON, 10000, 0, 10000, SCSTART_NONE, .Hit[.@i];
-	}
-	return;
-
-// S_Facing <range>, <behind>: fills .Hit with the .Hits players within <range> cells of the Chimera who are in front of
-// it, or behind it.
-S_Facing:
-	getunitdata .Chimera, .@mob;
-	.Hits = 0;
-	.@n = getareaunits(BL_PC, .Map$, .@mob[UMOB_X] - getarg(0), .@mob[UMOB_Y] - getarg(0), .@mob[UMOB_X] + getarg(0),
-		.@mob[UMOB_Y] + getarg(0), .@aids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
-		if (isdead(.@aids[.@i]))
-			continue;
-		.@turn = (callfunc("F_Dir", .@x - .@mob[UMOB_X], .@y - .@mob[UMOB_Y]) - .@mob[UMOB_LOOKDIR] + 8) % 8;
-		if (getarg(1) ? .@turn < 3 || .@turn > 5 : .@turn > 1 && .@turn < 7)
-			continue;
-		.Hit[.Hits] = .@aids[.@i];
-		.Hits++;
+			sc_start SC_POISON, 10000, 0, 10000, SCSTART_NONE, .@aids[.@i];
 	}
 	return;
 

@@ -2,12 +2,12 @@
 //= The Sheriff of Dunewatch gives Act 2's quests, one after another, as the Camp Elder does Act 1's
 //= (act1_quests.txt). The quests are in db/import/quest_db.yml and their text in deploy/client/quests.lua.
 //=
-//= The Embalmer (a skill point) > The Hive Mother (a unique) > Old Sawtooth (a set item) > The Sun King (the act boss)
+//= The Embalmer (a skill point) > The Hive Regent (a unique) > Old Sawtooth (a set item) > The Sun King (the act boss)
 //============================================================
 
 a2_camp,341,213,3	script	Sheriff	4_M_COWRAIDERS1,{
 	setarray .@quests, 90101, 90102, 90103, 90104;
-	setarray .@names$, "The Embalmer", "The Hive Mother", "Old Sawtooth", "The Sun King";
+	setarray .@names$, "The Embalmer", "The Hive Regent", "Old Sawtooth", "The Sun King";
 	mes "[Sheriff]";
 	// A finished quest is handed in first.
 	for (.@q = 0; .@q < getarraysize(.@quests); .@q++) {
@@ -84,8 +84,8 @@ S_Task:
 		break;
 	case 1:
 		mes "The bugs in Chittering Canyon come out of a burrow at its south end, and there are more every week. " +
-			"Down on its second floor there's a Hive Mother laying them. Kill her, and I'll open the town's stores " +
-			"to you.";
+			"Down on its second floor there's a Hive Regent telling them where to go. Kill it, and I'll open the town's " +
+			"stores to you.";
 		mes "^777777(" + callfunc("F_PowerLine", 45, 48) + ")^000000";
 		break;
 	case 2:

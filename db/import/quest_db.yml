@@ -659,6 +659,27 @@ Body:
         Count: 40
       - Mob: A2_CHIRRING_ELDER
         Count: 1
+  # The Burrow (npc/custom/burrow.txt).
+  - Id: 92035
+    Title: Bring Rafi Home
+  - Id: 92036
+    Title: The Thief Who Talks
+  - Id: 92037
+    Title: What They Carry
+  - Id: 92038
+    Title: The Regent
+    Targets:
+      - Mob: A2_HIVE_MOTHER
+        Count: 1
+  - Id: 92039
+    Title: "What's Left"
+  - Id: 92040
+    Title: Royal Feast
+    Targets:
+      - Mob: A2_BROOD_PUPA
+        Count: 25
+  - Id: 92041
+    Title: Shiny Things
   # Act 3's side quests (npc/custom/act3_side.txt).
   - Id: 93001
     Title: The Antivenom
@@ -818,7 +839,7 @@ Body:
       - Mob: A2_EMBALMER
         Count: 1
   - Id: 90102
-    Title: The Hive Mother
+    Title: The Hive Regent
     Targets:
       - Mob: A2_HIVE_MOTHER
         Count: 1

@@ -63,11 +63,11 @@ OnInit:
 	// a2_fild02: Chitin Edge, Chimera Mane
 	setarray .Cost31198, 60082, 10;	// Scythe Matriarch
 	setarray .Cost31200, 60621, 2;	// Canyon Chimera
-	// a2_hive01: Hive Wax
-	setarray .Cost31208, 60085, 10;	// Crimson Moth
-	// a2_hive02: Glow Ichor, Iron Stinger
-	setarray .Cost31209, 60084, 15;	// Broodmaw
-	setarray .Cost31004, 60086, 5;	// Hive Mother
+	// a2_hive01: Crimson Scale
+	setarray .Cost31208, 60627, 2;	// Crimson Moth
+	// a2_hive02: Broken Fang, Regent's Sting
+	setarray .Cost31209, 60628, 2;	// Broodmaw
+	setarray .Cost31004, 60626, 3;	// Hive Regent
 	// a2_fild03: Viper Fang, Drakescale Flake, Gale Wisp
 	setarray .Cost31218, 60087, 10;	// Old Galefang
 	setarray .Cost31219, 60088, 15;	// Tempest Drake

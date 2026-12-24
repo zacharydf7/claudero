@@ -1203,6 +1203,56 @@ QuestInfoList[92034] = {
 	},
 	Summary = "Chittering Canyon"
 }
+-- The Burrow (npc/custom/burrow.txt)
+QuestInfoList[92035] = {
+	Title = "Bring Rafi Home",
+	Description = {
+		"Ranger Odo's mapmaker is still in the Burrow, and he won't leave until his map is done. Find Rafi at each of his four stops, one in each tunnel, and keep the hive off him while he draws. The mark on your minimap leads to him, and then back to Odo in the first tunnel."
+	},
+	Summary = "The Burrow"
+}
+QuestInfoList[92036] = {
+	Title = "The Thief Who Talks",
+	Description = {
+		"Wear Masking Musk and walk past ten different Hive Soldiers on the Burrow's second floor, within 4 cells of each. If one of them comes after you, start again. Then go back to Skitter, west of the fungus. If you run out of Musk, ask Skitter for more."
+	},
+	Summary = "The Burrow"
+}
+QuestInfoList[92037] = {
+	Title = "What They Carry",
+	Description = {
+		"Search the three nests in the northwest of the Burrow's second floor for what the hive brought in, and tell Skitter how it was broken. Your minimap marks them."
+	},
+	Summary = "The Burrow"
+}
+QuestInfoList[92038] = {
+	Title = "The Regent",
+	Description = {
+		"Defeat the Hive Regent in the southeast of the Burrow's second floor. When it sprays you, wash in the water beside it. Then go back to Skitter."
+	},
+	Summary = "The Burrow"
+}
+QuestInfoList[92039] = {
+	Title = "What's Left",
+	Description = {
+		"The Hive Regent's young are in its chamber, in the southeast of the Burrow's second floor. Decide what happens to them. It's for good."
+	},
+	Summary = "The Burrow"
+}
+QuestInfoList[92040] = {
+	Title = "Royal Feast",
+	Description = {
+		"Kill 25 Brood Pupae in the Burrow's fourth tunnel. Then beat the Crimson Moth, at the west end of the second, within 3 minutes of your third helping of jelly. Each pupa you break gives a helping, and they only add up while the last one's still working. The Brood Jelly in your bag doesn't count. Then go back to Ranger Odo in the first tunnel."
+	},
+	Summary = "The Burrow"
+}
+QuestInfoList[92041] = {
+	Title = "Shiny Things",
+	Description = {
+		"Bring Skitter one of each: Mirror Brass and Gold Dust from Sunscorch Flats, a Chitin Edge from Chittering Canyon, a Human Jar from the Embalmer's Crypt and Glow Ichor from the Burrow's Glowback Beetles. What's in your storage counts."
+	},
+	Summary = "The Burrow"
+}
 
 -- Act 3's side quests (npc/custom/act3_side.txt)
 QuestInfoList[93001] = {
@@ -1646,9 +1696,9 @@ QuestInfoList[90101] = {
 	Summary = "Embalmer's Crypt"
 }
 QuestInfoList[90102] = {
-	Title = "The Hive Mother",
+	Title = "The Hive Regent",
 	Description = {
-		"The bugs of Chittering Canyon pour out of the Burrow. Go down to its second floor and defeat the Hive Mother, then return to the Sheriff of Dunewatch."
+		"The bugs of Chittering Canyon pour out of the Burrow. Go down to its second floor and defeat the Hive Regent, then return to the Sheriff of Dunewatch."
 	},
 	Summary = "The Burrow F2"
 }

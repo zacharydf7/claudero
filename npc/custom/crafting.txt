@@ -1614,6 +1614,8 @@ function	script	F_Corrupt	{
 		for (.@i = 0; .@i < .@sets; .@i++)
 			if (getelementofarray(getvariableofnpc(.SetItems, "Loot"), .@i) == .@item)
 				.@level = getelementofarray(getvariableofnpc(.SetItemMinLevel, "Loot"), .@i);
+		if (.@level == 999 && .@item > 62000 && .@item < 63000)
+			.@level = getiteminfo(.@item, ITEMINFO_EQUIPLEVELMIN);	// a crafted set's pieces don't drop, so they aren't listed
 		if (.@level < 999) {
 			.@tier = 1;
 			while (.@tier < 4 && .@level >= getelementofarray(getvariableofnpc(.TierMinLevel, "Loot"), .@tier))

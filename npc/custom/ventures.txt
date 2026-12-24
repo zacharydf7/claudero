@@ -2723,6 +2723,10 @@ a2_camp,359,212,4	script	Merchant Zafir	1_M_MERCHANT,{
 	}
 	mes "My last caravan of the season leaves for the oasis today: five crates on Odile's camel, and every one of " +
 		"them is promised. The Sun King's cult has taken every caravan since the spring.";
+	if (A2Brood)
+		mes A2Brood == 1 ? "And I hear I was wrong to blame the bugs, too. They only pick over what the cult leaves. " +
+			"If you see one, tell it no hard feelings." : "And the bugs under the canyon don't even come for the scraps " +
+			"anymore. I hear that was you. It's quieter out there. I'm not sure I like it.";
 	mes "Get it there, and you'll have a share of the cargo for every crate that arrives.";
 	callfunc "F_VenOffer", 6, "Merchant Zafir", "Guard the caravan:The Caravan's stars:Not now", 45, 52, "a2_caravan",
 		"The Last Caravan", "V6Caravan", "Tamsin's caravan, the one before ours, never made it. They say its wreck " +

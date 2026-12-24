@@ -48,3 +48,35 @@ achievement_tbl[290003] = {
 	reward = { title = 1102 },
 	score = 30
 }
+
+-- The title for sparing the hive's young (npc/custom/burrow.txt)
+achievement_tbl[290004] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Hive Truce",
+	content = {
+		summary = "Spare the hive's young.",
+		details = "Spare the Hive Regent's young, at the end of The Brood Chamber in the Burrow."
+	},
+	resource = { [1] = { text = "Spare the hive's young" } },
+	reward = { title = 1103 },
+	score = 20
+}
+
+-- The title for burning the hive's young (npc/custom/burrow.txt)
+achievement_tbl[290005] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Nestburner",
+	content = {
+		summary = "Burn the hive's young.",
+		details = "Burn the Hive Regent's young, at the end of The Brood Chamber in the Burrow."
+	},
+	resource = { [1] = { text = "Burn the hive's young" } },
+	reward = { title = 1104 },
+	score = 20
+}
