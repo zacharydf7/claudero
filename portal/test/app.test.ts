@@ -11,6 +11,7 @@ import { FailedLoginLimiter, md5Hex } from "../src/auth.ts";
 import { loadBonuses } from "../src/bonuses.ts";
 import { indexDatabase } from "../src/database.ts";
 import { parseGuide } from "../src/guides.ts";
+import { parseWiki } from "../src/wiki.ts";
 import type { ItemUses } from "../src/items.ts";
 import { loadCrafting, type CraftingData } from "../src/crafting.ts";
 import type { HuntData } from "../src/hunt.ts";
@@ -247,6 +248,8 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     runs: { logged: { Mem4: [600, 600, 600], Mem1: [600] }, before: {} },
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire."),
       parseGuide("sun-coins", "# Sun Coins\n\nOld money.")],
+    wiki: [parseWiki("camp", "Places", "# The camp\nUpdated: 2026-12-24\n\nWhere we meet.\n\n## The fire\n\nIt's >!warm!<.",
+      {})],
     serverName: "TestRO",
     secret: "x".repeat(32),
     publicOrigin: ORIGIN,
@@ -345,9 +348,9 @@ test("layout_ShouldListTheRestUnderMore_WhenSignedIn", async () => {
   const body = await (await get("/updates", cookie)).text();
   const more = body.match(/<details class="drop more">[^]*?<\/details>/)?.[0] ?? "";
   assert.match(more, /<summary class="here">More<\/summary>/);
-  // Quests and Ranking are there too, shown only when the bar is too narrow for them.
+  // Ascendancy, Quests and Ranking are there too, shown only when the bar is too narrow for them.
   assert.deepEqual([...more.matchAll(/<a href="([^"]+)"( class="squeeze")?/g)].map((link) => link[1] + (link[2] ?? "")),
-    ['/quests class="squeeze"', '/records class="squeeze"', "/acts", "/community", "/bonuses",
+    ['/ascendancy class="squeeze"', '/quests class="squeeze"', '/records class="squeeze"', "/acts", "/community", "/bonuses",
       "/market", "/uniques", "/atlas", "/relics", "/download"]);
   // Board, Events and Updates are reached from the Community page, which is marked while you're on one of them.
   assert.match(more, /<a href="\/community" aria-current="page">Community<\/a>/);
@@ -3029,6 +3032,25 @@ test("guide_ShouldShowTheGuide_WhenGivenItsName", async () => {
 test("guide_ShouldReturnNotFound_WhenGivenAnUnknownName", async () => {
   const { get } = setup();
   assert.equal((await get("/guide/no-such-guide")).status, 404);
+});
+
+test("wiki_ShouldListEveryPageByCategory_WhenNotSignedIn", async () => {
+  const { get } = setup();
+  const body = await (await get("/wiki")).text();
+  assert.match(body, /<h2>Places<\/h2>\s*<a class="card character" href="\/wiki\/camp"><h2>The camp<\/h2>/);
+});
+
+test("wiki_ShouldShowThePageWithItsContentsAndASwitchForItsSpoilers_WhenGivenItsName", async () => {
+  const { get } = setup();
+  const body = await (await get("/wiki/camp")).text();
+  assert.match(body, /<li><a href="#the-fire">The fire<\/a><\/li>/);
+  assert.match(body, /class="all-spoilers"><input type="checkbox">/);
+  assert.match(body, /<h2 id="the-fire">The fire<\/h2>\s*<p>It's <label class="spoiler">/);
+});
+
+test("wiki_ShouldReturnNotFound_WhenGivenAnUnknownName", async () => {
+  const { get } = setup();
+  assert.equal((await get("/wiki/no-such-page")).status, 404);
 });
 
 test("journal_ShouldShowEachMonstersTierAndTheAreasProgress_WhenGivenKills", async () => {

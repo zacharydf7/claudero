@@ -191,8 +191,16 @@ def render_script(listed, shows, drops):
     return '\n'.join([*lines, '\tend;', '}', ''])
 
 
-def render_json(listed, shows):
+def spots():
+    """{wild plant: [its map, x, y]}, from garden_finds.txt."""
+    script = (ROOT / 'npc/custom/garden_finds.txt').read_text(encoding='utf-8')
+    return {int(plant): [place, int(x), int(y)] for place, x, y, plant in
+            re.findall(r'^(\w+),(\d+),(\d+),\d+\tduplicate\(Wild Plant\)\t.+?#wild(\d+)\t', script, re.M)}
+
+
+def render_json(listed, shows, drops):
     """garden.json's text."""
+    where = spots()
     names, by_name = trades(), {plant['Name']: plant['Id'] for plant in listed.values()}
     data = {'trades': names, 'composts': list(COMPOSTS), 'plants': [
         {'id': key, 'name': plant['Name'], 'trade': names.index(plant['Trade']) + 1,
@@ -200,10 +208,12 @@ def render_json(listed, shows):
          'harvest': [[row['Item'], row['Amount']] for row in plant['Harvest']],
          'likes': [names.index(plant['Likes']['Neighbor']) + 1, COMPOSTS.index(plant['Likes']['Compost']) + 1,
                    plant['Likes']['Rest']],
-         'line': plant['Line'], **{key.lower(): plant[key] for key in ('Clue', 'Hint') if key in plant}}
+         'line': plant['Line'], **{key.lower(): plant[key] for key in ('Clue', 'Hint') if key in plant},
+         **({'spot': where[key]} if key in where else {})}
         for key, plant in listed.items()],
         'shows': [{'id': key, 'name': show['Name'], 'trades': [names.index(trade) + 1 for trade in show['Trades']],
                    'aura': show['Aura'], 'line': show['Line']} for key, show in shows.items()],
+        'feeds': [[item, kind + 1, worth] for item, (kind, worth) in drops.items()],
         'rules': rules()}
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n'
 
@@ -211,7 +221,7 @@ def render_json(listed, shows):
 def main():
     listed, shows, drops = plants(), showpieces(), compost()
     OUT.write_text(render_script(listed, shows, drops), encoding='utf-8', newline='\n')
-    JSON_OUT.write_text(render_json(listed, shows), encoding='utf-8', newline='\n')
+    JSON_OUT.write_text(render_json(listed, shows, drops), encoding='utf-8', newline='\n')
     print(f'{len(listed)} plants, {len(shows)} showpieces and {len(drops)} drops for compost written')
 
 

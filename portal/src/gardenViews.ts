@@ -567,6 +567,7 @@ export function almanacTab(view: AlmanacView, database: Database) {
     <nav class="journal-filters" aria-label="Almanac">${link("plants", "Plants")}${link("garden", "My garden")}${
       link("tree", "Family tree")}${link("bench", "Show bench")}${
       view.visitsKnown ? link("friends", "Friends") : ""}${link("need", "I need this")}</nav>
+    <p class="muted">Stuck? The <a href="/wiki/garden">wiki page</a> has every answer, hidden until you click it.</p>
     ${view.page === "garden" ? gardenPage(view, database) : view.page === "tree" ? treePage(view, database)
       : view.page === "bench" ? benchPage(view) : view.visit ? friendsPage(view, view.visit, database)
       : view.page === "need" ? needPage(view, database) : plantsPage(view, database)}`;

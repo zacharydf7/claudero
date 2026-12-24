@@ -4,6 +4,7 @@ import { formatSize, type DownloadFile } from "./downloads.ts";
 import type { AdventureData, AdventureItem, Venture } from "./adventures.ts";
 import type { Database } from "./database.ts";
 import type { Guide } from "./guides.ts";
+import type { WikiPage } from "./wiki.ts";
 import type { HuntPlace } from "./hunt.ts";
 import { isImage, MAX_FILE_MB, MAX_FILES, type Attachment } from "./files.ts";
 import { isClosed, STATUSES, statusLabel, type Issue, type Kind, type Status } from "./issues.ts";
@@ -115,12 +116,12 @@ d='m20 20-4-4'/%3E%3C/svg%3E") .55rem 50% / 16px no-repeat; transition: width .2
   .site-search input:focus { width: 12rem; background-color: #1b2f66; }
   .site-search input::placeholder { color: transparent; }
   .site-search input:focus::placeholder { color: rgb(255 255 255 / 85%); }
-  /* The bar's links fit with their icons only from about 1660px, and below 1400px only once the squeezed ones move to
+  /* The bar's links fit with their icons only from about 1720px, and below 1440px only once the squeezed ones move to
      More. */
-  @media (max-width: 1699px) { .nav-icon { display: none; } }
-  @media (min-width: 1700px) { .topbar .inner { max-width: 1680px; } }
+  @media (max-width: 1759px) { .nav-icon { display: none; } }
+  @media (min-width: 1760px) { .topbar .inner { max-width: 1740px; } }
   details.drop .menu a.squeeze { display: none; }
-  @media (min-width: 1221px) and (max-width: 1400px) {
+  @media (min-width: 1221px) and (max-width: 1440px) {
     .site-nav a.squeeze { display: none; }
     details.drop .menu a.squeeze { display: inline; }
     details.more summary.squeeze-here { color: #ffd76a; border-bottom-color: #ffd76a; } }
@@ -238,7 +239,33 @@ href='%23w' transform='matrix(-1 0 0 1 64 0)'/%3E%3Cpath d='M32 6l4 6-4 6-4-6Z'/
   a.skill-node:hover, a.skill-node:focus-visible { border-color: var(--accent); background: var(--soft); }
   .skill-level { color: var(--muted); font-variant-numeric: tabular-nums; }
   .guide h2 { margin-top: 1.25rem; }
-  .guide p, .guide ul { max-width: 75ch; }
+  .guide p, .guide ul, .guide ol { max-width: 75ch; }
+  .guide h2, .guide h3 { scroll-margin-top: calc(var(--bar-h) + .5rem); }
+  .guide figure { margin: 1rem 0; } .guide figure img { display: block; max-width: 100%; height: auto;
+    border: 1px solid var(--line); border-radius: 8px; }
+  .guide figcaption { margin-top: .3rem; color: var(--muted); font-size: .875rem; }
+  .guide .wide { overflow-x: auto; }
+  .guide details, .spoiler-box { margin: .75rem 0; padding: .5rem .85rem; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--raised); }
+  .guide summary, .spoiler-box > label, .all-spoilers { cursor: pointer; font-weight: 600; }
+  .contents { display: inline-block; margin: .5rem 0; padding: .6rem 1.1rem; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--raised); }
+  .contents ol { margin: .3rem 0 0; padding-left: 1.4rem; }
+  .all-spoilers { display: block; margin: .75rem 0; }
+  .all-spoilers input, .spoiler-box > label input { width: auto; margin: 0 .3rem 0 0; vertical-align: -1px; }
+  /* A spoiler is a box to tick, so that it works without scripts. */
+  .spoiler-box > div { display: none; }
+  .spoiler-box:has(> label input:checked) > div, .wiki:has(.all-spoilers input:checked) .spoiler-box > div {
+    display: block; }
+  label.spoiler { position: relative; display: inline; border-radius: 4px; background: var(--muted); cursor: pointer;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .05rem .3rem; }
+  label.spoiler input { position: absolute; width: 1px; padding: 0; margin: 0; opacity: 0; }
+  label.spoiler span { visibility: hidden; }
+  label.spoiler:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+  label.spoiler:has(input:checked), .wiki:has(.all-spoilers input:checked) label.spoiler { background: var(--soft);
+    cursor: auto; }
+  label.spoiler input:checked + span, .wiki:has(.all-spoilers input:checked) label.spoiler span {
+    visibility: visible; }
   ul.progress { margin: 0; padding-left: 1.25rem; }
   ul.progress li { margin-bottom: .35rem; }
   ul.options { margin: .2rem 0 0; padding-left: 1.25rem; font-size: .85rem; color: var(--accent); }
@@ -458,10 +485,13 @@ const NAV: { href: string; label: string; signedIn: boolean; icon: string; headi
   { href: "/guide", label: "Guide", signedIn: false,
     about: "How the server's own systems work, from your first camp on.",
     icon: "M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2Zm0 0v14" },
+  { href: "/wiki", label: "Wiki", signedIn: false,
+    about: "Step-by-step pages with every answer, by players, for players. Spoilers stay hidden until you click them.",
+    icon: "M4 4h12l4 4v12H4V4Zm12 0v4h4M8 12h8M8 16h5" },
   { href: "/characters", label: "Characters", signedIn: true,
     about: "Your characters and their gear, your account's Kafra storage, and how far the account has come.",
     icon: "M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21c0-4 3.6-7 8-7s8 3 8 7" },
-  { href: "/ascendancy", label: "Ascendancy", signedIn: true,
+  { href: "/ascendancy", label: "Ascendancy", signedIn: true, squeeze: true,
     icon: "M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z" },
   { href: "/journal", label: "Journal", signedIn: true,
     about: "Your account's bestiary and Map Stars, and the hunting streaks your characters keep.",
@@ -542,7 +572,7 @@ export function layout(serverName: string, title: string, userid: string | null,
   refreshSeconds: number, head: unknown = null) {
   // Board items live under /issues.
   const section = path.startsWith("/issues/") ? "/board" : path.startsWith("/database/") ? "/database"
-    : path.startsWith("/guide/") ? "/guide"
+    : path.startsWith("/guide/") ? "/guide" : path.startsWith("/wiki/") ? "/wiki"
     : path.startsWith("/characters/") || path === "/storage" ? "/characters" : path;
   const own = NAV.find((item) => item.href === path);
   const within = NAV.find((item) => item.href === section);
@@ -1031,6 +1061,28 @@ export function guidePage(guide: Guide) {
     <p class="muted"><a href="/guide">Guide</a></p>
     <h1>${guide.title}</h1>
     ${raw(guide.html)}
+  </div>`;
+}
+
+/** The Wiki page: every page by category. */
+export function wikiIndexPage(pages: WikiPage[]) {
+  return html`${[...Map.groupBy(pages, ({ category }) => category)].map(([category, listed]) => html`<h2>${category}</h2>
+    ${listed.map((entry) => html`<a class="card character" href="/wiki/${entry.slug}"><h2>${entry.title}</h2>
+      <p class="muted">${raw(entry.summary)}</p></a>`)}`)}
+  <p class="muted">Something missing or wrong? <a href="/issues/new">Tell us on the board</a>.</p>`;
+}
+
+/** One page of the wiki. The switch at the top shows all its spoilers. */
+export function wikiPage(entry: WikiPage) {
+  return html`<div class="card guide wiki">
+    <p class="muted"><a href="/wiki">Wiki</a> › ${entry.category}</p>
+    <h1>${entry.title}</h1>
+    <p class="muted">Last updated ${entry.updated}. Something missing or wrong?
+      <a href="/issues/new">Tell us on the board</a>.</p>
+    <nav class="contents" aria-label="Contents"><strong>Contents</strong>
+      <ol>${entry.sections.map(({ id, title }) => html`<li><a href="#${id}">${raw(title)}</a></li>`)}</ol></nav>
+    <label class="all-spoilers"><input type="checkbox"> Show every spoiler on this page</label>
+    ${raw(entry.html)}
   </div>`;
 }
 

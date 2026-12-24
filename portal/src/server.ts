@@ -24,6 +24,7 @@ import { loadParagon } from "./paragon.ts";
 import { tcpProbe } from "./probe.ts";
 import { loadSkills } from "./skills.ts";
 import { updatesReader } from "./updates.ts";
+import { loadWiki } from "./wiki.ts";
 
 const secret = process.env.PORTAL_SECRET ?? "";
 if (secret.length < 32) throw new Error("Set PORTAL_SECRET to a random string of at least 32 characters.");
@@ -42,18 +43,19 @@ for (let attempt = 1; ; attempt++) {
   }
 }
 
+const database = loadDatabase(), garden = loadGarden();
 const app = createApp({
   store,
   probe: tcpProbe(process.env),
   listDownloads: directoryListing(process.env.DOWNLOADS_DIR ?? "/downloads"),
   readUpdates: updatesReader(process.env.UPDATES_DIR ?? "/updates"),
   hunt: loadHunt(),
-  database: loadDatabase(),
+  database,
   itemUses: loadItemUses(),
   adventures: loadAdventures(),
   paragon: loadParagon(),
   journal: loadJournal(),
-  garden: loadGarden(),
+  garden,
   acts: loadActs(),
   events: loadEvents(),
   obtainable: loadObtainable(),
@@ -66,6 +68,7 @@ const app = createApp({
   uniques: loadUniques(),
   runs: loadRuns(),
   guides: loadGuides(),
+  wiki: loadWiki(garden, database),
   serverName: process.env.SERVER_NAME || "EvermoreRO",
   secret,
   publicOrigin: process.env.PUBLIC_ORIGIN || undefined,

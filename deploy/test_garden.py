@@ -91,7 +91,7 @@ class GardenTests(unittest.TestCase):
     def test_data_should_be_current_when_built_again(self):
         listed, shows, drops = garden.plants(), garden.showpieces(), garden.compost()
         for path, text in ((garden.OUT, garden.render_script(listed, shows, drops)),
-                           (garden.JSON_OUT, garden.render_json(listed, shows))):
+                           (garden.JSON_OUT, garden.render_json(listed, shows, drops))):
             self.assertEqual(path.read_text(encoding='utf-8'), text, 'rerun deploy/garden/build.py')
 
     def test_plants_should_grow_every_trades_material_once_when_called(self):

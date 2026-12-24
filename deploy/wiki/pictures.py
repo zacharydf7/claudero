@@ -1,0 +1,149 @@
+"""Draws the wiki's pictures (portal/src/wiki) from the client's files into deploy/generated/images/wiki, on your PC:
+  python deploy/wiki/pictures.py [<client folder>] [<picture>...]
+Then upload them with deploy/database/publish.sh. Who stands where comes from the server's scripts, so rerun it when a
+map or an NPC in a picture changes.
+"""
+import re
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / 'deploy'), str(ROOT / 'deploy/database'), str(ROOT / 'deploy/wiki')]
+import client  # noqa: E402
+import maps  # noqa: E402
+from scene import Scene  # noqa: E402
+
+OUT = ROOT / 'deploy/generated/images/wiki'
+MINIMAP = '유저인터페이스\\map\\{}.bmp'
+NPC = re.compile(r'^(\w+),(\d+),(\d+),\d+\t(?:script|duplicate\([^)]*\))\t([^\t]+)\t(\w+)', re.M)
+SPROUT = '1080'     # $@GardenSprout in npc/custom/garden.txt
+# What each trade's plants look like ripe: $@GardenLook there
+RIPE = ['4_RED_FLOWER', '1084', '4_BLUE_FLOWER', '1915', '4_YELL_FLOWER', '1914']
+# The wild plants that trees hide from the south: which way to turn the camera, in degrees
+TURNS = {'3': 135, '10': 135, '29': 225}
+DARK = '#5a3d00'
+GOLD = '#ffd76a'
+
+
+def npcs(*scripts):
+    """{NPC's full name: (map, x, y, look)} in those files of npc/custom."""
+    text = '\n'.join((ROOT / f'npc/custom/{name}.txt').read_text(encoding='utf-8') for name in scripts)
+    return {name: (place, int(x), int(y), look) for place, x, y, name, look in NPC.findall(text)}
+
+
+GARDEN = npcs('garden', 'garden_barrow', 'garden_giants', 'showpieces', 'visiting', 'lodgers', 'under_gardener')
+
+
+class Pictures:
+    def __init__(self, folder):
+        self.client = client.Client(folder)
+        self.monsters = self.client.monster_sprites()
+        self.names = maps.read_table('resnametable.txt')
+
+    def file(self, name):
+        """The file the client opens for one of a map's files: a copied map shares some with the map it came from."""
+        return self.names.get(name, name)
+
+    def look(self, name):
+        """A sprite's first frame, by an NPC's look as scripts write it: a monster's ID or a sprite's name."""
+        if name.isdigit():
+            return self.client.monster_picture(self.monsters[int(name)])
+        return client.first_frame(self.client.read('data\\sprite\\npc\\' + name.lower() + '.spr'))
+
+    def scene(self, place, x, y, across, people=(), labels=(), **camera):
+        """A picture of the map around x, y. `people` are (x, y, look{, scale}) and `labels` (x, y, text, down),
+        written that many pixels below the cell."""
+        sprites = [(self.look(look), at_x, at_y, *scale) for at_x, at_y, look, *scale in people]
+        nothing = Image.new('RGBA', (1, 1))
+        spots = [(nothing, at_x, at_y) for at_x, at_y, *_ in labels]
+        files = [self.file(f'{place}.{kind}') for kind in ('gat', 'gnd', 'rsw')]
+        drawn = Scene(self.client, files, x, y, across, sprites + spots, **camera)
+        image, feet = drawn.draw()
+        for (_, _, text, down), (left, top) in zip(labels, feet[len(sprites):]):
+            label(image, left, top + down, text)
+        return image, feet, drawn.ground
+
+    def spot(self, place, x, y, across, look, turn=0):
+        """A picture of somebody on a map with a ring around them, and the map's own minimap in the corner."""
+        image, [(left, top)], ground = self.scene(place, x, y, across, [(x, y, look)], turn=turn)
+        draw = ImageDraw.Draw(image)
+        for size, color in ((0, DARK), (1, GOLD), (2, GOLD), (3, GOLD), (4, DARK)):
+            draw.ellipse((left - 48 - size, top - 34 - size, left + 48 + size, top + 20 + size), outline=color)
+        minimap = self.file(MINIMAP.format(place)).split('\\')[-1].removesuffix('.bmp')
+        small = self.client.minimap(minimap).resize((170, 170), Image.LANCZOS)
+        width, height = ground.width * 2, ground.height * 2
+        unit = 170 / max(width, height)
+        dot_x = image.width - 180 + 85 + (x - width / 2) * unit
+        dot_y = 10 + 85 - (y - height / 2) * unit
+        draw.rectangle((image.width - 182, 8, image.width - 9, 181), fill='#10141c', outline='#d9dde6')
+        image.paste(small, (image.width - 180, 10), small)
+        draw.ellipse((dot_x - 6, dot_y - 6, dot_x + 6, dot_y + 6), fill='#ff4040', outline='white', width=2)
+        return image
+
+
+def label(image, x, y, text):
+    draw = ImageDraw.Draw(image)
+    font = ImageFont.truetype('arialbd.ttf', 16)
+    draw.text((x, y), text, font=font, fill='white', stroke_width=3, stroke_fill='#1b2433', anchor='mm')
+
+
+def standing(*names):
+    """Those NPCs of the garden, as `people`."""
+    return [(x, y, look) for _, x, y, look in (GARDEN[name] for name in names)]
+
+
+def signs(**names):
+    """Labels for those NPCs of the garden: {text: (its name, how far below its cell)}, with _ for a space."""
+    return [(*GARDEN[name][1:3], text.replace('_', ' '), down) for text, (name, down) in names.items()]
+
+
+def plots(first, last, looks):
+    return [(*GARDEN[f'Planting Bed#gp{i}'][1:3], look) for i, look in zip(range(first, last + 1), looks)]
+
+
+def greenhouse(art):
+    shows = [name for name in GARDEN if re.search(r'#show\d$', name)]
+    people = plots(0, 7, [SPROUT, '4_SOIL', SPROUT, RIPE[4], RIPE[5], RIPE[2], RIPE[1], RIPE[0]]) + standing(
+        'Fennel#garden', 'Garden Chest#garden', 'Wheelbarrow#garden', 'Giants#garden', 'Sprinkler#garden',
+        'Show Bench#garden', 'Guest Pot#pot', 'Slate#garden', *shows)
+    labels = [(24, 50, 'Your first four plots', -95)] + signs(
+        Fennel=('Fennel#garden', 14), Garden_Chest=('Garden Chest#garden', 14), Guest_pot=('Guest Pot#pot', 14),
+        Slate=('Slate#garden', -48), Wheelbarrow=('Wheelbarrow#garden', 14), Sprinkler=('Sprinkler#garden', 20),
+        Show_bench=('Show Bench#garden', 16), Giants=('Giants#garden', 14), East_door=('East Door#garden', 0))
+    return art.scene('garden', 32, 47, 38, people, labels)[0]
+
+
+def east_house(art):
+    people = plots(8, 15, [RIPE[5], RIPE[4], SPROUT, '4_SOIL', RIPE[1], RIPE[2], SPROUT, RIPE[0]]) + [
+        (*GARDEN['Cog#garden'][1:4], .5), (*GARDEN['Wick#garden'][1:4], .5), *standing('Box#garden')]
+    labels = signs(Loam_plot=('Planting Bed#gp9', -95), Deep_plot=('Planting Bed#gp15', 14), Cog=('Cog#garden', 14),
+                   Wick=('Wick#garden', 14), Box=('Box#garden', 14))
+    return art.scene('garden', 80, 19, 26, people, labels)[0]
+
+
+def wild(place, x, y, look, turn):
+    return lambda art: art.spot(place, x, y, 26, look, turn)
+
+
+def pictures():
+    """{picture: what draws it}."""
+    all_of = {'fennel': lambda art: art.spot('market', *GARDEN['Fennel'][1:3], 26, GARDEN['Fennel'][3]),
+              'greenhouse': greenhouse, 'east-house': east_house}
+    bryony = npcs('mossgate')['Groundskeeper Bryony']
+    all_of['bryony'] = lambda art: art.spot(*bryony[:3], 26, bryony[3])
+    for name, spot in npcs('garden_finds').items():
+        number = re.search(r'#wild(\d+)$', name)[1]
+        all_of[f'wild-{number}'] = wild(*spot, TURNS.get(number, 0))
+    return all_of
+
+
+if __name__ == '__main__':
+    folder, *wanted = sys.argv[1:] or ['D:/Games/ClaudeRO']
+    art = Pictures(folder)
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, draw in pictures().items():
+        if not wanted or name in wanted:
+            draw(art).save(OUT / f'{name}.webp', quality=82, method=6)
+            print('Drew', name)

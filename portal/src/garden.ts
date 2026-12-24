@@ -17,6 +17,8 @@ export interface GardenPlant {
   line: string;
   /** Where a wild plant grows on its map. */
   clue?: string;
+  /** A wild plant's map and where it is there, for the wiki. */
+  spot?: [string, number, number];
   /** What a cross comes from, without naming its parents. */
   hint?: string;
 }
@@ -38,6 +40,8 @@ export interface GardenData {
   composts: string[];
   plants: GardenPlant[];
   shows: Showpiece[];
+  /** Every drop that makes compost: its item ID, its kind and how many points it's worth. */
+  feeds: [number, number, number][];
   rules: { grow: number; cross: number; crossFirst: number; crossMore: number; giantFirst: number;
     giantMore: number; giantSure: number; giantTimes: number; sprinklerTiers: number; barrowEvery: number;
     barrowTank: number; barrowPlants: number; base: number; water: number; like: number; plotTiers: number;

@@ -3,6 +3,8 @@
 Grow the crafting materials you're short of in Fennel's greenhouse. There's nothing to fight, nothing you plant can go
 bad, and your whole account shares it.
 
+Stuck? The [wiki page](/wiki/garden) has a walkthrough with every answer, hidden until you click it.
+
 ## Opening it
 
 The garden opens with **The Under-Gardener**, a short quest without any fights. It turns up in your quest log by itself

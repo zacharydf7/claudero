@@ -44,6 +44,7 @@ import type { ListDownloads } from "./downloads.ts";
 import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./files.ts";
 import type { HuntData } from "./hunt.ts";
 import { GUIDE_OPENS, type Guide } from "./guides.ts";
+import type { WikiPage } from "./wiki.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
 import {
   barrowRounds, compostLots, GARDEN_KEYS, type GardenData, gardenLevel, gardenOpen, type GardenRecord, gardenRequest,
@@ -74,7 +75,8 @@ import type { Account, AccountCharacter, Store, WebRequest } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
 import {
   accountPage, adventuresPage, boardPage, count, downloadPage, guideIndexPage, guidePage, homePage,
-  issuePage, layout, loginPage, messagePage, newAccountPage, newIssuePage, recordsPage, updatesPage, welcomePage,
+  issuePage, layout, loginPage, messagePage, newAccountPage, newIssuePage, recordsPage, updatesPage, welcomePage, wikiIndexPage,
+  wikiPage,
 } from "./views.ts";
 
 export interface AppOptions {
@@ -122,6 +124,8 @@ export interface AppOptions {
   runs: Runs;
   /** The player guides, from src/guides. */
   guides: Guide[];
+  /** The Wiki's pages, from src/wiki. */
+  wiki: WikiPage[];
   serverName: string;
   /** Signs the session cookie. */
   secret: string;
@@ -169,7 +173,7 @@ const SAVING_SECONDS = 5;
 export function createApp(options: AppOptions): Hono<Env> {
   const {
     store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, garden, acts,
-    events, obtainable, crafting, bonuses, skills, looks, relics, atlas, uniques, runs, guides, serverName, secret,
+    events, obtainable, crafting, bonuses, skills, looks, relics, atlas, uniques, runs, guides, wiki, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const copies = albumCopies(bonuses.album, crafting.originals);
@@ -354,6 +358,13 @@ export function createApp(options: AppOptions): Hono<Env> {
     const guide = (await openGuides(c)).find((g) => g.slug === c.req.param("slug"));
     if (!guide) return page(c, "Not found", messagePage("Not found", "There's no guide by that name."), 404);
     return page(c, guide.title, guidePage(guide));
+  });
+
+  app.get("/wiki", (c) => page(c, "Wiki", wikiIndexPage(wiki)));
+  app.get("/wiki/:slug", (c) => {
+    const entry = wiki.find(({ slug }) => slug === c.req.param("slug"));
+    if (!entry) return page(c, "Not found", messagePage("Not found", "There's no wiki page by that name."), 404);
+    return page(c, entry.title, wikiPage(entry));
   });
 
   // The pick of three waiting for a character's choice (F_CraftApply), or null.

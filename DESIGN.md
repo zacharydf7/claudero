@@ -1152,6 +1152,11 @@ to the next, so a new player always knows where to go and never has to look up a
   them and each item's description from the client. It also cuts the pictures out of the game client (item icons and
   pictures, monster sprites, minimaps) into deploy/generated/images, which stays out of the repo:
   deploy/database/publish.sh uploads them, and Caddy serves them under /img/.
+- The portal's Wiki (#245) holds long walkthroughs with every answer, written the way a player would write them for
+  others: portal/src/wiki/<page>.md, listed under a category in portal/src/wiki.ts. The Guide teaches a system and never
+  spoils it; the Wiki answers everything, with `>!spoiler!<` tags and `:::spoiler Title` boxes around whatever the game
+  leaves players to find out. A `{{name}}` line puts in a table made from the game's data, so answers stay right when a
+  system changes. deploy/wiki/pictures.py draws the pictures from the client's own maps, models and sprites.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from an act's common drops plus
   zeny, as a zeny sink. Every cook makes the menu of the furthest act whose camp the character has opened (#192). A
   stew raises every stat and a broth resists every element, Neutral included. A feast that gave

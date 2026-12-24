@@ -1,0 +1,76 @@
+"""Tests for the wiki's pictures (deploy/wiki). Run from the repo root: python -m unittest discover -s deploy"""
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / 'deploy'), str(ROOT / 'deploy/wiki')]
+from garden import build as garden  # noqa: E402
+import pictures  # noqa: E402
+import scene  # noqa: E402
+
+PAGE = ' '.join((ROOT / 'portal/src/wiki/garden.md').read_text(encoding='utf-8').split())
+RULES = garden.rules()
+PLANTS = json.loads((ROOT / 'portal/src/garden.json').read_text(encoding='utf-8'))['plants']
+
+
+class PictureTests(unittest.TestCase):
+    def test_pictures_should_be_the_ones_the_pages_show_when_called(self):
+        pages = '\n'.join(path.read_text(encoding='utf-8') for path in (ROOT / 'portal/src/wiki').glob('*.md'))
+        shown = set(re.findall(r'/img/wiki/([\w-]+)\.webp', pages))
+        self.assertEqual(shown | {f'wild-{plant["id"]}' for plant in PLANTS if 'spot' in plant},
+                         set(pictures.pictures()))
+
+    def test_page_should_say_where_they_stand_when_given_bryony_and_fennel(self):
+        for person in (pictures.npcs('mossgate')['Groundskeeper Bryony'], pictures.GARDEN['Fennel']):
+            self.assertIn(f'at {person[1]}, {person[2]}.', PAGE)
+
+
+class GardenPageTests(unittest.TestCase):
+    def test_page_should_say_the_rules_when_called(self):
+        words = {3: 'three', 4: 'four'}
+        for text in (f"takes {RULES['grow']} hours to ripen, and a cross takes {RULES['cross']}",
+                     f"{RULES['base']}% of a full harvest", f"{RULES['water']}% more if you watered it",
+                     f"{RULES['like']}% more for each of its three likes", f"already gives {RULES['tierMore'][2]}% more",
+                     f"starts at {RULES['crossFirst']}%, and every miss adds {RULES['crossMore']}%",
+                     f"starts at {RULES['giantFirst'] // 100}% and goes up by {RULES['giantMore'] / 100}%",
+                     f"the {RULES['giantSure']}th is always one", f"starts at {RULES['sprinklerTiers']} tiers",
+                     f"It holds {RULES['barrowTank']}", f"gives {RULES['loamMore']}% more from every harvest",
+                     f"and {RULES['plotTiers'] * (RULES['plotWest'] - 3)} tiers, something starts moving",
+                     f"gives {words[RULES['giantTimes']]} times as much", f"counts as {words[RULES['giantTimes']]} harvests",
+                     f"you have {words[RULES['barrowPlants']]} plants at Mastery II",
+                     f"Wait {words[RULES['showHours'] // 24]} days", f"is empty for {words[RULES['potDays']]} days"):
+            self.assertIn(text, PAGE)
+
+    def test_page_should_say_what_a_bigger_wheelbarrow_costs_when_called(self):
+        script = (ROOT / 'npc/custom/garden_barrow.txt').read_text(encoding='utf-8')
+        names = {'998': 'Iron', '999': 'Steel', '984': 'Oridecon'}
+        plots = re.search(r'BarrowSize, (.+);', script)[1].split(', ')[1:]
+        zeny = re.search(r'BarrowZeny\[1\], (.+);', script)[1].split(', ')
+        parts = re.findall(r'"(\d+) (\d+) (\d+) (\d+)"', script)
+        self.assertEqual(len(parts), 2)
+        for size, price, (first, some, second, more) in zip(plots, zeny, parts):
+            self.assertIn(f'{size} plots cost {int(price):,} zeny, {some} {names[first]} and {more} {names[second]}', PAGE)
+
+    def test_page_should_give_each_saucer_what_it_takes_when_called(self):
+        script = (ROOT / 'npc/custom/lodgers.txt').read_text(encoding='utf-8')
+        composts = json.loads((ROOT / 'portal/src/garden.json').read_text(encoding='utf-8'))['composts']
+        for i, kind in enumerate(re.search(r'LodgerEats, (.+);', script)[1].split(', ')):
+            _, x, y, _ = pictures.GARDEN[f'Saucer#lodger{i}']
+            self.assertRegex(PAGE, rf'\({x}, {y}\)[^:]+: \*\*{composts[int(kind) - 1]}\*\*')
+
+
+class SceneTests(unittest.TestCase):
+    def test_apply_should_scale_before_it_moves_when_given_a_move_times_a_scale(self):
+        both = scene.times(scene.moved(10, 20, 30), scene.scaled(2, 2, 2))
+        self.assertEqual(scene.apply(both, (1, 2, 3)), (12, 24, 36))
+
+    def test_turned_should_turn_x_to_y_when_given_a_quarter_turn_around_z(self):
+        point = scene.apply(scene.turned(scene.math.pi / 2, 0, 0, 1), (1, 0, 0))
+        self.assertEqual([round(v, 6) for v in point], [0, 1, 0])
+
+
+if __name__ == '__main__':
+    unittest.main()

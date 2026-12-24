@@ -31,27 +31,60 @@ export function parseGuide(slug: string, text: string): Guide {
 const escape = (text: string) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
-/** **bold**, `code` and [text](link) in escaped text. */
+/** **bold**, `code`, [text](link) and >!spoiler!< in escaped text. */
 function inline(text: string) {
   return escape(text.replace(/\s*\n\s*/g, " "))
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/&gt;!(.+?)!&lt;/g,
+      '<label class="spoiler"><input type="checkbox" aria-label="Show the spoiler"><span>$1</span></label>');
 }
 
-/**
- * The guides' Markdown as HTML: "## " and "### " headings, "- " lists, and paragraphs (lines up to a blank one), each
- * with the inline marks above. Nothing else: the guides are written for it.
- */
-export function renderMarkdown(text: string) {
+/** A table's row: "| one | two |". */
+const cells = (line: string, tag: "th" | "td") =>
+  `<tr>${line.slice(1, -1).split("|").map((cell) => `<${tag}>${inline(cell.trim())}</${tag}>`).join("")}</tr>`;
+
+/** The blocks of a text without boxes (renderMarkdown). */
+function renderBlocks(text: string) {
   const out: string[] = [];
   for (const block of text.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean)) {
     const heading = /^(#{2,3}) (.+)$/.exec(block);
+    const picture = /^!\[(.+)\]\((\S+)\)$/s.exec(block);
     if (heading) out.push(`<h${heading[1].length}>${inline(heading[2])}</h${heading[1].length}>`);
     else if (block.startsWith("- ")) {
       const items = block.split(/\n(?=- )/).map((item) => `<li>${inline(item.slice(2))}</li>`);
       out.push(`<ul>${items.join("")}</ul>`);
+    } else if (block.startsWith("1. ")) {
+      const items = block.split(/\n(?=\d+\. )/).map((item) => `<li>${inline(item.replace(/^\d+\. /, ""))}</li>`);
+      out.push(`<ol>${items.join("")}</ol>`);
+    } else if (block.startsWith("|")) {
+      const [head, , ...rows] = block.split("\n");     // the second line only marks the first as the heading
+      out.push(`<div class="wide"><table class="data"><thead>${cells(head, "th")}</thead><tbody>${
+        rows.map((row) => cells(row, "td")).join("")}</tbody></table></div>`);
+    } else if (picture) {
+      out.push(`<figure><img src="${picture[2]}" alt="" loading="lazy"><figcaption>${inline(picture[1])}</figcaption>`
+        + "</figure>");
     } else out.push(`<p>${inline(block)}</p>`);
   }
   return out.join("\n");
+}
+
+/**
+ * The guides' and the wiki's Markdown as HTML: "## " and "### " headings, "- " and "1. " lists, tables, pictures
+ * (![caption](file), alone in their block), and paragraphs (lines up to a blank one), each with the inline marks above.
+ * ":::spoiler <title>" hides everything up to a ":::" line until it's clicked, and ":::fold <title>" folds it away.
+ * Nothing else: the pages are written for it.
+ */
+export function renderMarkdown(text: string) {
+  const out: string[] = [];
+  let end = 0;
+  for (const box of text.matchAll(/^:::(spoiler|fold) (.+)\n([\s\S]*?)^:::$/gm)) {
+    const title = inline(box[2]), inside = renderBlocks(box[3]);
+    out.push(renderBlocks(text.slice(end, box.index)), box[1] === "fold"
+      ? `<details><summary>${title}</summary>${inside}</details>`
+      : `<div class="spoiler-box"><label><input type="checkbox"> ${title}</label><div>${inside}</div></div>`);
+    end = box.index + box[0].length;
+  }
+  return [...out, renderBlocks(text.slice(end))].filter(Boolean).join("\n");
 }
