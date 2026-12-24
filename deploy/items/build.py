@@ -615,13 +615,15 @@ def trades(tables, names):
 
 
 def garden(tables):
-    """What Fennel's own plants grow (deploy/garden/plants.yml). The wild plants and the crosses can't be found yet."""
+    """What the garden's plants grow (deploy/garden/plants.yml). Only Fennel's own are named: the others are for players to
+    find."""
     for plant in json.loads((SRC / 'garden.json').read_text(encoding='utf-8'))['plants']:
-        if plant['from'] == 'Fennel':
-            for item, amount in plant['harvest']:
-                tables.sources[item].append(row('Gathering Garden', 'Fennel, Market Square',
-                                                note=f'about {amount:g} from a perfect {plant["name"]} at level 200; opens '
-                                                     'with The Under-Gardener'))
+        what = plant['name'] if plant['from'] == 'Fennel' else 'harvest of a wild plant' if 'clue' in plant else \
+            'harvest of a cross'
+        for item, amount in plant['harvest']:
+            tables.sources[item].append(row('Gathering Garden', 'Fennel, Market Square',
+                                            note=f'about {amount:g} from a perfect {what} at level 200; opens with The '
+                                                 'Under-Gardener'))
 
 
 def cash_shop(tables):

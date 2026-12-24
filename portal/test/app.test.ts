@@ -2834,7 +2834,7 @@ test("almanac_ShouldShowPlantsPlotsAndMaterials_WhenTheGardenIsOpen", async () =
   assert.match(await (await get("/journal", cookie)).text(), /tab=almanac">Almanac<\/a>/);
 
   const plants = await (await get("/journal?tab=almanac&plant=1", cookie)).text();
-  assert.match(plants, /4 of 72 tiers/);
+  assert.match(plants, /2 of 38 plants found, and 4 of 228 tiers/);
   assert.match(plants, /<h2>Twinwort<\/h2>[^]*Mastery I<\/strong>[^]*10% more of its materials[^]*3 of 10 perfect harvests/);
   assert.match(plants, /class="unseen"[^]*?<span class="name">\?<\/span>/);
   const rumproot = await (await get("/journal?tab=almanac&plant=26", cookie)).text();
@@ -2849,6 +2849,29 @@ test("almanac_ShouldShowPlantsPlotsAndMaterials_WhenTheGardenIsOpen", async () =
   assert.match(garden, /Rumproot<\/a><\/h3>[^]*?Neighbor: <span class="muted">\?<\/span>/);
 
   assert.match(await (await get("/journal?tab=almanac&view=need&item=510", cookie)).text(), /Twinwort<\/a><\/h3>/);
+});
+
+test("almanac_ShouldGiveCluesWithoutNames_WhenAPlantHasNotBeenFound", async () => {
+  const { store, get, signIn } = setup();
+  const cookie = await signIn();
+  const studied = { known: 7, notBeside: 0, notCompost: 0, notRest: 0, harvests: 4, perfect: 0 };
+  store.accountNumberVars.set(2000000, new Map([["#Features", [3]], ["#CrossTries", [0, 0, 0, 0, 0, 2]]]));
+  store.gardens.set(2000000, { plots: [], plants: [{ ...studied, plant: 1 }, { ...studied, plant: 19 }] });
+  const page = async (query: string) => (await get(`/journal?tab=almanac&${query}`, cookie)).text();
+
+  const jellycap = await page("plant=3");
+  assert.match(jellycap, /Not found yet<\/h2>[^]*It grows wild\. Map: <strong>Spore Hollow<\/strong>/);
+  assert.doesNotMatch(jellycap, /Jellycap/);
+  assert.match(await page("view=need&item=7126"), /A plant you haven't found<\/h3>[^]*Spore Hollow/);
+  const before = await page("view=tree");
+  assert.match(before, /A two-headed herb beside something that wobbles\.[^]*?Find its other parent first\./);
+  assert.doesNotMatch(before, /Jellycap|Syrupcane/);
+
+  // Scrawlvine (19) is a cross, so Syrupcane's next try isn't the account's first.
+  store.gardens.get(2000000)!.plants.push({ ...studied, plant: 3 });
+  assert.match(await page("view=tree"), /wobbles\.[^]*?Ready\.<\/strong> The next try has a 30% chance/);
+  store.gardens.get(2000000)!.plants.push({ ...studied, plant: 5 });
+  assert.match(await page("plant=5"), /Brewing, from <a[^>]*>Twinwort<\/a> and <a[^>]*>Jellycap<\/a>/);
 });
 
 test("almanac_ShouldSendTheGameEachChangeOnceAndTakeItBack_WhenGivenTheGardensButtons", async () => {

@@ -7,7 +7,8 @@
 # Harvest   what one harvest can be, and how many a perfect one gives at level 200, before perks
 # Likes     the trade of a neighbor, a compost, and how long to let it rest once it's ripe (hours)
 # Line      Fennel's line in the Almanac, once it's found
-# Hint      a cross's hint until then
+# Clue      where a wild plant grows on its map (npc/custom/garden_finds.txt), until it's found
+# Hint      a cross's hint until it's found
 
 - Id: 1
   Name: Twinwort
@@ -38,6 +39,7 @@
     - {Item: 1044, Amount: 7}  # Zenorc's Fang
   Likes: {Neighbor: Brewing, Compost: scraps, Rest: 0}
   Line: Poke it once. Everyone does. Twice is rude.
+  Clue: In the southwest, where the path gives up before the trees do.
 
 - Id: 4
   Name: Heartpod
@@ -48,6 +50,7 @@
     - {Item: 6217, Amount: 4.3}  # Mandragora Flowerpot
   Likes: {Neighbor: Runes, Compost: bone, Rest: 24}
   Line: It beats faster when you walk past. I try not to read into it.
+  Clue: Past the ring of paths in the northwest. Stop and listen for it.
 
 - Id: 5
   Name: Syrupcane
@@ -113,6 +116,7 @@
     - {Item: 7933, Amount: 12}  # Poison Herb Rantana
   Likes: {Neighbor: Poisons, Compost: plant, Rest: 12}
   Line: Grows best when nobody compliments it.
+  Clue: As far southwest as the woods go. It likes that nobody visits.
 
 - Id: 11
   Name: Slowbane
@@ -123,6 +127,7 @@
     - {Item: 7935, Amount: 18}  # Poison Herb Seratum
   Likes: {Neighbor: Runes, Compost: plant, Rest: 24}
   Line: "The slowest poison I know. I've seen snails outrun it."
+  Clue: "At the south end of the eastern path. It's been on its way somewhere for years."
 
 - Id: 12
   Name: Ashbane
@@ -176,6 +181,7 @@
     - {Item: 1035, Amount: 9}  # Dragon Canine
   Likes: {Neighbor: Runes, Compost: bone, Rest: 12}
   Line: Count your fingers. Count its teeth. Compare.
+  Clue: Up the northwest road, with its back against the cliff.
 
 - Id: 17
   Name: Shellflower
@@ -186,6 +192,7 @@
     - {Item: 1048, Amount: 3.5}  # Horrendous Hair
   Likes: {Neighbor: Brewing, Compost: scraps, Rest: 0}
   Line: "Hold it to your ear and you'll hear a very confused sea."
+  Clue: "In a pocket of the cliffs, a little west of the middle. It can't hear the sea, which explains a lot."
 
 - Id: 18
   Name: Rustvine
@@ -249,6 +256,7 @@
     - {Item: 6363, Amount: 14}  # Lime Green Point
   Likes: {Neighbor: Cooking, Compost: plant, Rest: 0}
   Line: Sour enough to make a Poring frown.
+  Clue: On the beach south of the dunes, as close to the water as it could get.
 
 - Id: 24
   Name: Cinderbell
@@ -259,6 +267,7 @@
     - {Item: 991, Amount: 7}  # Crystal Blue
   Likes: {Neighbor: Forging, Compost: metal, Rest: 12}
   Line: Ring it in winter. Not indoors.
+  Clue: In the last room of the northwest wing, as far from the hammers as it could get.
 
 - Id: 25
   Name: Galegrass
@@ -301,6 +310,7 @@
     - {Item: 6257, Amount: 12}  # Ice Crystal
   Likes: {Neighbor: Elements, Compost: magic, Rest: 0}
   Line: Good in tea, if you like your tea in one piece.
+  Clue: "On the southern ledge that doesn't lead anywhere."
 
 - Id: 29
   Name: Grabfern
@@ -311,6 +321,7 @@
     - {Item: 6260, Amount: 12}  # Petite's Tail
   Likes: {Neighbor: Poisons, Compost: scraps, Rest: 0}
   Line: It only wants a hug. It wants it now.
+  Clue: "On the westernmost platform, across the bridges. It's waiting for company."
 
 - Id: 30
   Name: Bloodbeet
@@ -362,6 +373,7 @@
     - {Item: 1000, Amount: 1.4}  # Star Crumb
   Likes: {Neighbor: Runes, Compost: magic, Rest: 12}
   Line: Fell up, as far as I can tell.
+  Clue: At the very end of the pier. I think it was trying to get back up.
 
 - Id: 35
   Name: Anvilbean
@@ -372,6 +384,7 @@
     - {Item: 968, Amount: 3.6}  # Heroic Emblem
   Likes: {Neighbor: Forging, Compost: metal, Rest: 24}
   Line: One bean to a wheelbarrow. I learned that with my foot.
+  Clue: At the eastern tip of the northern hall. Nobody carries one of those very far.
 
 - Id: 36
   Name: Steelstalk

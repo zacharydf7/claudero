@@ -25,6 +25,7 @@ function	script	F_FeatureQuests	{
 		if (callfunc("F_GardenOpen") && checkquest(.@q) != 2)
 			erasequest .@q;
 	}
+	callfunc "F_CrossQuest";
 	if (.@has || callfunc("F_GardenOpen") || (BaseLevel < 20 && checkquest(90002) != 2))
 		return;
 	setquest 98001;
@@ -480,7 +481,7 @@ garden,42,51,4	script	Bryony#garden	4_F_GON,{
 	#AlmanacHome = .@home;
 	callfunc "F_UnderOpen", .@trade;
 	callfunc "F_Page", "Fennel", "Take the other ten I've got, too. They all need neighbors. ^0000FFTwelve more grow " +
-		"wild^000000, and I'm still working out where.";
+		"wild^000000, and the almanac says which map each one's on. Finding the spot is up to you.";
 	callfunc "F_Page", "Fennel", "That was the last of the quick stuff. It's ^0000FFeight hours^000000 from now on, so go and " +
 		"have an adventure. They'll wait.";
 	mes "^0000FFThe garden and the Almanac are now open to every character on your account. You'll find the Almanac in the " +

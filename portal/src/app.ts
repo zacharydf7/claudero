@@ -623,6 +623,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const reload = !error && characters.some((ch) => ch.online) && requests.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     const body = almanacTab({ page: error ? "garden" : ALMANAC_PAGES.find((p) => p === c.req.query("view")) ?? "plants",
       data: garden, record: plots, points: numbers.get("#Compost") ?? [], given: numbers.get("#GardenGiven")?.[0] ?? 0,
+      misses: numbers.get("#CrossTries") ?? [],
       characters, requests, error, plant: wholeNumber(c.req.query("plant")), item: wholeNumber(c.req.query("item")),
       now: now() }, database);
     return page(c, "Journal", journalFrame(journal, database, record, streaks, { tab: "almanac", gardenOpen: true }, now(),

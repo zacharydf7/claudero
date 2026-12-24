@@ -1,13 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  bookTiers, compostLots, gardenLevel, gardenOpen, gardenRequest, grownBy, likesMet, loadGarden, nextPlot, perfectHarvest,
-  plantsToFind, plantTier, type GardenRecord, type PlantRecord, type Plot,
+  bookTiers, compostLots, crossChance, gardenLevel, gardenOpen, gardenRequest, growHours, grownBy, likesMet, loadGarden,
+  nextPlot, parentsOf, perfectHarvest, plantTier, type GardenRecord, type PlantRecord, type Plot,
 } from "../src/garden.ts";
 
 const DATA = loadGarden();
 const idOf = (name: string) => DATA.plants.find((plant) => plant.name === name)!.id;
-const [TWINWORT, KITWEED, RUMPROOT] = ["Twinwort", "Kitweed", "Rumproot"].map(idOf);
+const [TWINWORT, KITWEED, RUMPROOT, JELLYCAP, SYRUPCANE] = ["Twinwort", "Kitweed", "Rumproot", "Jellycap", "Syrupcane"]
+  .map(idOf);
 const NOW = 1_800_000_000;
 
 const plot = (fields: Partial<Plot>): Plot => ({ plot: 2, plant: 0, compost: 0, ripe: 0, rest: 0, water: false, beside: [],
@@ -50,10 +51,22 @@ test("gardenOpen_ShouldReadTheGardensBit_WhenGivenTheAccountsFeatures", () => {
   assert.equal(gardenOpen(new Map([["#Features", [3]]])), true);
 });
 
-test("grownBy_ShouldFindOnlyPlantsThatCanBeFound_WhenGivenAMaterial", () => {
+test("grownBy_ShouldFindItsPlant_WhenGivenAMaterial", () => {
   assert.deepEqual(grownBy(DATA, 510).map((plant) => plant.name), ["Twinwort"]);
-  assert.deepEqual(grownBy(DATA, 7126), []);  // Jellycap grows wild
-  assert.equal(plantsToFind(DATA).length, 12);
+  assert.deepEqual(grownBy(DATA, 7126).map((plant) => plant.name), ["Jellycap"]);
+  assert.deepEqual(grownBy(DATA, 909), []);
+});
+
+test("parentsOf_ShouldGiveBothParents_WhenGivenACross", () => {
+  assert.deepEqual(parentsOf(DATA, DATA.plants[SYRUPCANE - 1])!.map((plant) => plant.id), [TWINWORT, JELLYCAP]);
+  assert.equal(parentsOf(DATA, DATA.plants[JELLYCAP - 1]), null);
+  assert.deepEqual([TWINWORT, JELLYCAP, SYRUPCANE].map((id) => growHours(DATA, DATA.plants[id - 1])), [8, 8, 20]);
+});
+
+test("crossChance_ShouldGrowWithEachMissAfterTheFirstCross_WhenGivenTheRecord", () => {
+  assert.equal(crossChance(DATA, [record({}), record({ plant: JELLYCAP })], 0), 100);
+  const found = [record({}), record({ plant: SYRUPCANE })];
+  assert.deepEqual([0, 1, 4, 9, 20].map((misses) => crossChance(DATA, found, misses)), [10, 20, 50, 100, 100]);
 });
 
 test("gardenRequest_ShouldGiveTheGamesRequest_WhenGivenEachForm", () => {

@@ -22,6 +22,7 @@ OnInit:
 	end;
 
 OnTimer2000:
+	freeloop(1);	// a few garden harvests in a row take more jumps than the loop guard allows
 	// Rows of characters that are offline wait for OnPCLoginEvent, and an account's rows for any of its characters.
 	.@n = query_sql("SELECT r.`id`, r.`account_id`, c.`char_id` FROM `web_request` r JOIN `char` c "
 		+ "ON c.`account_id` = r.`account_id` AND (r.`char_id` = 0 OR c.`char_id` = r.`char_id`) "
@@ -36,6 +37,7 @@ OnTimer2000:
 	end;
 
 OnPCLoginEvent:
+	freeloop(1);
 	.@n = query_sql("SELECT `id` FROM `web_request` WHERE `state` = 0 AND (`char_id` = " + getcharid(0)
 		+ " OR (`char_id` = 0 AND `account_id` = " + getcharid(3) + ")) ORDER BY `id`", .@id);
 	for (.@i = 0; .@i < .@n; .@i++)

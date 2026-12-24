@@ -2946,3 +2946,12 @@ QuestInfoList[98005] = {
 	},
 	Summary = "The Gathering Garden"
 }
+
+QuestInfoList[98006] = {
+	Title = "A New Plant",
+	Description = {
+		"Fennel has an idea about two plants you've studied. Grow them side by side in the garden, and give each one a neighbor it likes. Then pick one of them.",
+		"Fennel in the ^0000FFMarket Square^000000 says which two. So does the family tree in your Almanac, on the site."
+	},
+	Summary = "The Gathering Garden"
+}

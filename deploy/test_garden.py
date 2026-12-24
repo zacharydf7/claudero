@@ -11,7 +11,8 @@ from pathlib import Path
 import yaml
 
 from items import build as items
-from stars.build import walk_steps
+from maps import CLONES
+from stars.build import act_areas, walk_steps
 from test_brewing import DISCOUNT, OVERCHARGE
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,9 +21,13 @@ garden = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(garden)
 
 SCRIPT = (ROOT / 'npc/custom/garden.txt').read_text(encoding='utf-8')
+FINDS = (ROOT / 'npc/custom/garden_finds.txt').read_text(encoding='utf-8')
 QUEST = (ROOT / 'npc/custom/under_gardener.txt').read_text(encoding='utf-8')
 GUIDE = ' '.join((ROOT / 'portal/src/guides/garden.md').read_text(encoding='utf-8').split())
 PLANTS = garden.plants()
+BY_NAME = {plant['Name']: plant for plant in PLANTS.values()}
+CROSSES = [plant for plant in PLANTS.values() if isinstance(plant['From'], list)]
+WILD = {key: plant for key, plant in PLANTS.items() if 'Clue' in plant}
 RULES = garden.rules()
 PLOTS = list(zip(RULES['plotX'], RULES['plotY']))
 FIRST = [int(n) for n in re.search(r'setarray \$@PlotFirst, ([\d, ]+);', SCRIPT)[1].split(',')]
@@ -94,31 +99,85 @@ class GardenTests(unittest.TestCase):
             self.assertEqual(values, sorted(values))
         self.assertEqual(RULES['base'] + RULES['water'] + 3 * RULES['like'], 100)
 
-    def test_messages_should_fit_the_portals_log_when_a_harvest_says_the_most(self):
-        known, _ = items.hunt.item_table()
-        name = max((known[row['Item']]['Name'] for plant in PLANTS.values() for row in plant['Harvest']), key=len)
-        plant = max((plant['Name'] for plant in PLANTS.values()), key=len)
-        wrong = 'not what it wanted'
-        parts = ['You pick ', '999 ', name, '. ', 'They go', ' into the Garden Chest.', ' Neighbor: ', wrong, '. Compost: ',
-                 wrong, '. Picking: ', wrong, '. ', plant, ': ', 'Mastery III', '. ', '20', '% more of what it grows', ', and ', '15',
-                 '% of it saved when you craft', '.']
-        pick = re.search(r'\tF_GardenPick\t\{\n(.*?)\n\}', SCRIPT, re.S)[1]
-        for part in (part for part in parts if len(part) > 4 and part not in (name, plant, 'Mastery III')):
-            self.assertIn(part, pick)
-        self.assertLessEqual(len(''.join(parts)), MESSAGE_MOST)
-
     def test_web_garden_should_load_the_almanac_first_when_a_request_waits_for_a_login(self):
         """Pending requests can run before the Almanac's own login event, and a harvest would then overwrite its record."""
         body = re.search(r'\tF_WebGarden\t\{\n(.*?)\n\}', SCRIPT, re.S)[1]
         first = min(body.index(f'"{name}"') for name in ('F_GardenPlant', 'F_GardenPick'))
         self.assertLess(body.index('callfunc "F_GardenLoad";'), first)
 
+    def test_messages_should_fit_the_portals_log_when_a_harvest_says_the_most(self):
+        known, _ = items.hunt.item_table()
+        pick = re.search(r'\tF_GardenPick\t\{\n(.*?)\n\}', SCRIPT, re.S)[1] + FINDS
+        misses = '. Compost: not what it wanted. Picking: not what it wanted.'
+        self.assertIn('if (!getarg(2, 0) && $@TierMore[.@tier])', SCRIPT)  # the site's messages leave the perks out
+        for part in ('"You pick ', '"They go") + " into the Garden Chest."', '"The harvest goes to the greenhouse. "',
+                     'A perfect harvest!', '" Neighbor: "', '". Compost: "', '". Picking: "', '"not what it wanted"',
+                     '" No cross with the "', '". Next try: "', 'Something new by the "',
+                     '"That\'s enough for the next plot."'):
+            self.assertIn(part, pick)
+        for picked, plant in BY_NAME.items():
+            tries = [(cross['Name'], next(name for name in cross['From'] if name != picked)) for cross in CROSSES
+                     if picked in cross['From']]
+            item = max((known[row['Item']]['Name'] for row in plant['Harvest']), key=len)
+            says = [max(f' No cross with the {mate}. Next try: 100%.', f' Something new by the {mate}: {cross}!', key=len)
+                    for cross, mate in tries]
+            for start in (f'You pick 99 {item}. They go into the Garden Chest.',
+                          "The harvest goes to the greenhouse. That's enough for the next plot."):
+                for harvest in (f'{start} Neighbor: happy{misses} {picked}: Studied.',
+                                f'A perfect harvest! {start} {picked}: Mastery III.'):
+                    self.assertLessEqual(len(harvest + ''.join(says)), MESSAGE_MOST, harvest)
+
+    def test_web_requests_should_lift_the_loop_guard_when_many_wait(self):
+        """Two site harvests with all 38 plants found pass the guard's 2,048 jumps, which would end the request timer."""
+        script = (ROOT / 'npc/custom/webrequests.txt').read_text(encoding='utf-8')
+        for event in ('OnTimer2000', 'OnPCLoginEvent'):
+            self.assertRegex(script, event + r':\n\tfreeloop\(1\);')
+
+    def test_wild_plants_should_grow_within_reach_on_their_map_when_placed(self):
+        maps = {name: ours for ours, _, name, _ in CLONES}
+        waypoints = {area[0]: area[3] for area in act_areas()}
+        placed = {int(key): (m, int(x), int(y), look) for m, x, y, key, look in re.findall(
+            r'^(\w+),(\d+),(\d+),4\tduplicate\(Wild Plant\)\tStrange Plant#wild(\d+)\t(\w+)$', FINDS, re.M)}
+        self.assertEqual(set(placed), set(WILD))
+        self.assertEqual(len(WILD), 12)
+        looks = [None, *re.search(r'setarray \$@GardenLook\[1\], (.+?);', SCRIPT)[1].split(', ')]
+        for key, plant in WILD.items():
+            m, x, y, look = placed[key]
+            with self.subTest(plant=plant['Name']):
+                self.assertEqual(m, maps[plant['From']])
+                self.assertEqual(look, looks[garden.trades().index(plant['Trade']) + 1])
+                self.assertGreater(walk_steps(m, waypoints[m]).get((x, y), 0), 40)
+
+    def test_crosses_should_have_a_hint_and_two_parents_of_their_trade_when_listed(self):
+        self.assertEqual(len(CROSSES), 14)
+        for plant in PLANTS.values():
+            self.assertEqual('Hint' in plant, plant in CROSSES, plant['Name'])
+        for cross in CROSSES:
+            self.assertEqual([BY_NAME[name]['Trade'] for name in cross['From']], [cross['Trade']] * 2, cross['Name'])
+            self.assertLess(max(BY_NAME[name]['Id'] for name in cross['From']), cross['Id'])
+        self.assertEqual(len({frozenset(cross['From']) for cross in CROSSES}), 14)
+
+    def test_two_first_plots_should_each_have_room_for_a_liked_neighbor_when_they_grow_a_pair(self):
+        near = touching(FIRST)
+        a, b = FIRST[0], near[FIRST[0]][0]
+        others = [next(q for q in near[p] if q not in (a, b)) for p in (a, b)]
+        self.assertEqual(len(set(others)), 2)
+        self.assertEqual({plant['Trade'] for plant in PLANTS.values() if plant['From'] == 'Fennel'}, set(garden.trades()))
+
+    def test_every_trade_should_have_a_first_cross_by_act_2_when_its_parents_are_found(self):
+        maps = {name: ours for ours, _, name, _ in CLONES}
+        for trade in garden.trades():
+            self.assertTrue(any(all(BY_NAME[name]['From'] == 'Fennel' or maps.get(str(BY_NAME[name]['From']), '')[:2] in ('a1', 'a2')
+                                    for name in cross['From']) for cross in CROSSES if cross['Trade'] == trade), trade)
+
     def test_guide_should_say_the_rules_when_called(self):
         tiers = [f'**{name}:** {perfect} perfect harvests. {more}% more, and {save}% saved.' for name, perfect, more, save in
                  zip(*(RULES[key][3:] for key in ('tierNames', 'tierPerfect', 'tierMore', 'tierSave')))]
         for text in (f"**{RULES['grow']} hours**", f"gives {RULES['base']}% of a full harvest", f"Water adds {RULES['water']}%",
                      f"each like adds {RULES['like']}%", f"{RULES['tierMore'][2]}% more of its materials",
-                     f"takes {RULES['plotTiers']} tiers in your Almanac", *tiers):
+                     f"takes {RULES['plotTiers']} tiers in your Almanac",
+                     f"has a {RULES['crossFirst']}% chance, and each miss adds {RULES['crossMore']}% to the next",
+                     f"A cross takes {RULES['cross']} hours to ripen", *tiers):
             self.assertIn(text, GUIDE)
 
     def test_crafts_should_not_sell_for_more_than_they_cost_when_shops_sell_everything_they_take(self):

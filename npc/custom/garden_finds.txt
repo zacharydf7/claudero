@@ -1,0 +1,146 @@
+//===== The plants Fennel never had ==========================
+//= The Gathering Garden's wild plants and crosses (#242). garden.txt has the rest of the garden, and
+//= deploy/garden/plants.yml the plants, with the map and the clue for each wild one and the parents of each cross.
+//= A cross can come up when one of its parents is picked while the other grows beside it, if the account has studied both
+//= and both have had the neighbor they like. The two get one try each time they grow together: garden_plot's `crossed` has
+//= a bit for each plant a plot has had its try with. #CrossTries[plant] counts the misses.
+//============================================================
+
+//===== The wild plants ======================================
+// One for each, named by its ID in the Almanac. An account finds it once.
+-	script	Wild Plant	-1,{
+	.@p = atoi(substr(strnpcinfo(2), 4, getstrlen(strnpcinfo(2)) - 1));
+	if (!callfunc("F_GardenOpen")) {
+		mes "[Strange Plant]";
+		mes "You've never seen one like it. Somebody with a garden might want to know it's here.";
+		close;
+	}
+	mes "[" + $@Plant$[.@p] + "]";
+	if (@BookFound[.@p]) {
+		mes "You have one of these in your Almanac. This one's happy where it is.";
+		close;
+	}
+	mes "This is one that Fennel never had. It grows " + callfunc("F_PlantGrows", .@p) + ".";
+	if (select("Take a cutting:Leave it") == 2)
+		close;
+	callfunc "F_BookSave", .@p;
+	specialeffect2 EF_ANGEL2;
+	for (.@i = 0; .@i < getarraysize($@WildPlants); .@i++)
+		.@have += @BookFound[$@WildPlants[.@i]];
+	mes "^0000FF" + $@Plant$[.@p] + "^000000 is in your Almanac now, and you can plant it in the garden. That's " + .@have +
+		" of the " + getarraysize($@WildPlants) + " wild plants.";
+	close;
+}
+// Each looks like its trade in the garden ($@GardenLook in garden.txt).
+a1_fild02,83,70,4	duplicate(Wild Plant)	Strange Plant#wild3	4_RED_FLOWER
+a4_fild02,128,358,4	duplicate(Wild Plant)	Strange Plant#wild4	4_RED_FLOWER
+a1_fild04,51,51,4	duplicate(Wild Plant)	Strange Plant#wild10	1084
+a4_fild01,348,117,4	duplicate(Wild Plant)	Strange Plant#wild11	1084
+a1_fild03,63,345,4	duplicate(Wild Plant)	Strange Plant#wild16	4_BLUE_FLOWER
+a3_fild05,153,216,4	duplicate(Wild Plant)	Strange Plant#wild17	4_BLUE_FLOWER
+a2_fild04,211,50,4	duplicate(Wild Plant)	Strange Plant#wild23	1915
+a5_forge,46,227,4	duplicate(Wild Plant)	Strange Plant#wild24	1915
+a1_fild07,176,46,4	duplicate(Wild Plant)	Strange Plant#wild28	4_YELL_FLOWER
+a3_fild01,48,174,4	duplicate(Wild Plant)	Strange Plant#wild29	4_YELL_FLOWER
+a5_fild01,337,233,4	duplicate(Wild Plant)	Strange Plant#wild34	1914
+a2_dun01,153,252,4	duplicate(Wild Plant)	Strange Plant#wild35	1914
+
+//===== The crosses ==========================================
+// F_GardenHappy <plot>: whether what grows there has had the neighbor it likes.
+function	script	F_GardenHappy	{
+	return callfunc("F_GardenTrades", getarg(0)) & 1 << getd("$@PlantLikes_" + @PlotPlant[getarg(0)] + "[0]");
+}
+
+// F_GardenPairs <plot>, <the bits of its plant's likes the account knows>: reads the crosses that can come up between what
+// grows there and the plants beside it into @PairCross, with the other plot of each in @PairPlot. Returns how many. Call
+// F_GardenPlots first.
+function	script	F_GardenPairs	{
+	.@p = getarg(0);
+	.@plant = @PlotPlant[.@p];
+	if (getarg(1) != 7 || !callfunc("F_GardenHappy", .@p))
+		return 0;
+	for (.@i = 0; .@i < getarraysize($@Crosses); .@i++) {
+		.@c = $@Crosses[.@i];
+		copyarray .@from, getd("$@PlantFrom_" + .@c + "[0]"), 2;
+		if (@BookFound[.@c] || (.@from[0] != .@plant && .@from[1] != .@plant))
+			continue;
+		.@mate = .@from[0] == .@plant ? .@from[1] : .@from[0];
+		if (@BookKnown[.@mate] != 7 || @PlotCrossed[.@p] & 1 << .@mate)
+			continue;
+		for (.@q = 0; .@q < getarraysize($@PlotX); .@q++) {
+			if (!@PlotOpen[.@q] || @PlotPlant[.@q] != .@mate || @PlotCrossed[.@q] & 1 << .@plant)
+				continue;
+			if (callfunc("F_PlotTouches", .@p, .@q) && callfunc("F_GardenHappy", .@q)) {
+				@PairCross[.@n] = .@c;
+				@PairPlot[.@n++] = .@q;
+				break;
+			}
+		}
+	}
+	return .@n;
+}
+
+// F_CrossChance <cross>: its percent chance at the next try. The account's first cross always works.
+function	script	F_CrossChance	{
+	return #Features & 2 ? min(100, $@CrossFirst + $@CrossMore * #CrossTries[getarg(0)]) : 100;
+}
+
+// F_GardenBreed <cross>, <the other parent's plot>, <the parent picked>: one try at a cross. Returns what to tell the
+// player. The account's first is in @GardenNew too, for Fennel to explain.
+function	script	F_GardenBreed	{
+	.@c = getarg(0);
+	.@mate$ = $@Plant$[@PlotPlant[getarg(1)]];
+	.@first = !(#Features & 2);
+	if (rand(100) >= callfunc("F_CrossChance", .@c)) {
+		#CrossTries[.@c] = #CrossTries[.@c] + 1;
+		callfunc "F_GardenSet", getarg(1), "`crossed` = `crossed` | " + (1 << getarg(2));
+		return " No cross with the " + .@mate$ + ". Next try: " + callfunc("F_CrossChance", .@c) + "%.";
+	}
+	callfunc "F_BookSave", .@c;
+	#CrossTries[.@c] = 0;
+	if (.@first) {
+		@GardenNew = .@c;
+		#Features |= 2;
+		if (checkquest(98006) == 1)
+			completequest 98006;
+	}
+	return " ^0000FFSomething new by the " + .@mate$ + ": " + $@Plant$[.@c] + "!^000000";
+}
+
+//===== A New Plant ==========================================
+// F_CrossReady: a cross the account hasn't found whose parents it has both studied, or 0.
+function	script	F_CrossReady	{
+	for (.@i = 0; .@i < getarraysize($@Crosses); .@i++) {
+		.@c = $@Crosses[.@i];
+		copyarray .@from, getd("$@PlantFrom_" + .@c + "[0]"), 2;
+		if (!@BookFound[.@c] && @BookKnown[.@from[0]] == 7 && @BookKnown[.@from[1]] == 7)
+			return .@c;
+	}
+	return 0;
+}
+
+// F_CrossQuest: gives the attached character A New Plant (98006), Fennel's lesson about crosses, once their account has
+// studied two plants that can be crossed, and takes it away once the account has its first cross (bit 2 of #Features).
+function	script	F_CrossQuest	{
+	.@has = checkquest(98006);
+	if (#Features & 2) {
+		if (.@has == 1)
+			erasequest 98006;
+		return;
+	}
+	.@c = callfunc("F_CrossReady");
+	if (.@has != -1 || !.@c)
+		return;
+	setquest 98006;
+	copyarray .@from, getd("$@PlantFrom_" + .@c + "[0]"), 2;
+	dispbottom "Fennel has an idea about " + $@Plant$[.@from[0]] + " and " + $@Plant$[.@from[1]] + ". Your quest log has more.",
+		0x99DD77;
+	return;
+}
+
+// F_CrossIdea: Fennel's idea, for the attached character on A New Plant.
+function	script	F_CrossIdea	{
+	copyarray .@from, getd("$@PlantFrom_" + callfunc("F_CrossReady") + "[0]"), 2;
+	return "I've got a feeling about ^0000FF" + $@Plant$[.@from[0]] + "^000000 and ^0000FF" + $@Plant$[.@from[1]] +
+		"^000000. Plant them side by side, give each a neighbor it likes, and pick one.";
+}

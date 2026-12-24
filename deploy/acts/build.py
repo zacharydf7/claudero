@@ -46,7 +46,8 @@ OASIS_BOARD = 92016
 # The quests that open a feature for the whole account (F_FeatureQuests in npc/custom/under_gardener.txt), listed with the
 # act they start in: each part's giver and where they stand, and the feature's bit of #Features. They start by themselves.
 FEATURES = {1: {98001: ('Groundskeeper Bryony', 'a1_fild06', 1), 98002: ('Groundskeeper Bryony', 'a1_fild06', 1),
-                98003: ('Fennel', 'market', 1), 98004: ('Fennel', 'market', 1), 98005: ('Bryony', 'market', 1)}}
+                98003: ('Fennel', 'market', 1), 98004: ('Fennel', 'market', 1), 98005: ('Bryony', 'market', 1),
+                98006: ('Fennel', 'market', 2)}}
 WYRM_BOUNTY = 92024
 CANYON_CULL = 92034
 # The bounty's counter, A<act>Elites, and the elites it asks for (BountyBoard in npc/custom/act1_side.txt).

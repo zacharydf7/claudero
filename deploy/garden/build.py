@@ -59,7 +59,8 @@ KINDS = {
 
 
 # The rules in garden.txt that the site needs, by their names in garden.json
-SINGLE_RULES = {'grow': 'GardenGrow', 'cross': 'GardenCross', 'base': 'GardenBase', 'water': 'GardenWater',
+SINGLE_RULES = {'grow': 'GardenGrow', 'cross': 'GardenCross', 'crossFirst': 'CrossFirst', 'crossMore': 'CrossMore',
+                'base': 'GardenBase', 'water': 'GardenWater',
                 'like': 'GardenLike', 'plotTiers': 'PlotTiers', 'plotZeny': 'PlotZeny'}
 LIST_RULES = {'plotX': 'PlotX', 'plotY': 'PlotY', 'tierNames': 'TierName$', 'tierPerfect': 'TierPerfect',
               'tierMore': 'TierMore', 'tierSave': 'TierSave', 'compostNeed': 'CompostNeed'}
@@ -155,7 +156,11 @@ def render_script(listed, drops):
                   f'{COMPOSTS.index(likes["Compost"]) + 1}, {likes["Rest"]};']
         if cross:
             lines.append(f'\tsetarray $@PlantFrom_{key}[0], {rows([by_name[name] for name in plant["From"]])};')
-    lines += [f'\tsetarray $@Compost$[1], {", ".join(json.dumps(name.capitalize()) for name in COMPOSTS)};',
+    crosses = [key for key, plant in listed.items() if isinstance(plant['From'], list)]
+    wild = [key for key, plant in listed.items() if plant['From'] != 'Fennel' and key not in crosses]
+    lines += ['\t// The wild plants and the crosses',
+              f'\tsetarray $@WildPlants[0], {rows(wild)};', f'\tsetarray $@Crosses[0], {rows(crosses)};',
+              f'\tsetarray $@Compost$[1], {", ".join(json.dumps(name.capitalize()) for name in COMPOSTS)};',
               '\t// The drops that make compost, and by item, its kind and its points.',
               f'\tsetarray $@CompostItems[0], {rows(list(drops))};']
     lines += [f'\t$@CompostKind[{item}] = {kind + 1};\t$@CompostPoints[{item}] = {worth};'
@@ -172,7 +177,7 @@ def render_json(listed):
          'harvest': [[row['Item'], row['Amount']] for row in plant['Harvest']],
          'likes': [names.index(plant['Likes']['Neighbor']) + 1, COMPOSTS.index(plant['Likes']['Compost']) + 1,
                    plant['Likes']['Rest']],
-         'line': plant['Line'], **({'hint': plant['Hint']} if 'Hint' in plant else {})}
+         'line': plant['Line'], **{key.lower(): plant[key] for key in ('Clue', 'Hint') if key in plant}}
         for key, plant in listed.items()],
         'rules': rules()}
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n'

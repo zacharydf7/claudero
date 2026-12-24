@@ -215,6 +215,9 @@ OnInit:
 	setarray $@PlantGives_38[0], 19, 29;
 	setarray $@PlantLikes_38[0], 2, 5, 24;
 	setarray $@PlantFrom_38[0], 36, 37;
+	// The wild plants and the crosses
+	setarray $@WildPlants[0], 3, 4, 10, 11, 16, 17, 23, 24, 28, 29, 34, 35;
+	setarray $@Crosses[0], 5, 6, 7, 12, 13, 18, 19, 20, 25, 30, 31, 36, 37, 38;
 	setarray $@Compost$[1], "Metal", "Plant", "Bone", "Magic", "Scraps";
 	// The drops that make compost, and by item, its kind and its points.
 	setarray $@CompostItems[0], 701, 702, 703, 705, 706, 707, 710, 711, 724, 725, 727, 731, 732, 733, 739, 743,

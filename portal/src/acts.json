@@ -2585,6 +2585,20 @@
      "items": [],
      "counters": [],
      "feature": 1
+    },
+    {
+     "id": 98006,
+     "title": "A New Plant",
+     "kind": "side",
+     "daily": null,
+     "giver": "Fennel",
+     "place": "Market Square",
+     "area": "The Gathering Garden",
+     "description": "Fennel has an idea about two plants you've studied. Grow them side by side in the garden, and give each one a neighbor it likes. Then pick one of them. Fennel in the ^0000FFMarket Square^000000 says which two. So does the family tree in your Almanac, on the site.",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "feature": 2
     }
    ],
    "respawns": [

@@ -245,6 +245,11 @@ random, so gear keeps improving between drops and there's a reason to keep every
   both stay outside the limit on account bonuses. Harvests go into the Garden Chest, storage 10, which only the garden
   fills. Compost gives ordinary drops a use: a drop's points follow from its drop rate, and what an NPC shop sells makes
   none.
+- Fennel gives an account 12 of the plants. Twelve more grow wild on 12 act maps (npc/custom/garden_finds.txt), each in an
+  out-of-the-way spot that the Almanac has a clue for, and the last 14 are crosses. A cross comes up between two studied
+  plants of its trade that grow side by side and have each had the neighbor they like: one try each time the two grow
+  together, at 10% and 10 points more after each miss. An account's first cross always works, and A New Plant (98006)
+  teaches it once two such plants are studied.
 - The Under-Gardener (npc/custom/under_gardener.txt) opens the garden. It's the first quest that opens a feature: it
   starts by itself, teaches each step once at high speed, and is over for the whole account when one character finishes
   it. #Features has a bit for each such feature.

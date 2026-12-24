@@ -1168,6 +1168,8 @@ Body:
     Title: "The Under-Gardener: Good Neighbors"
   - Id: 98005
     Title: "The Under-Gardener: Two Halves"
+  - Id: 98006
+    Title: A New Plant
   # Notes: what a quest's clues say, in the quest log from the last clue until the quest is done (F_ClueNotes).
   - Id: 97001
     Title: "Notes: The Gardener's Journal"

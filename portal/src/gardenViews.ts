@@ -2,15 +2,15 @@ import { html, raw } from "hono/html";
 import type { Database } from "./database.ts";
 import { itemIcon, itemLink } from "./databaseViews.ts";
 import {
-  bookTiers, compostLots, gardenLevel, grownBy, likesMet, nextPlot, perfectHarvest, plantsToFind, plantTier, RESTS,
-  type GardenData, type GardenPlant, type GardenRecord, type PlantRecord, type Plot,
+  bookTiers, compostLots, crossChance, gardenLevel, growHours, grownBy, likesMet, nextPlot, parentsOf, perfectHarvest,
+  plantTier, RESTS, type GardenData, type GardenPlant, type GardenRecord, type PlantRecord, type Plot,
 } from "./garden.ts";
 import { meter } from "./journalViews.ts";
 import type { AccountCharacter, WebRequest } from "./store.ts";
 import { count, requestLog } from "./views.ts";
 
 /** The Almanac's pages. */
-export const ALMANAC_PAGES = ["plants", "garden", "need"] as const;
+export const ALMANAC_PAGES = ["plants", "garden", "tree", "need"] as const;
 export type AlmanacPage = (typeof ALMANAC_PAGES)[number];
 
 /** What the Almanac tab shows. */
@@ -21,6 +21,8 @@ export interface AlmanacView {
   /** The account's compost in points (#Compost), and the harvests it has given for the next plot (#GardenGiven). */
   points: number[];
   given: number;
+  /** The misses of each cross, by plant (#CrossTries). */
+  misses: number[];
   characters: AccountCharacter[];
   /** The changes sent to the game, newest first. */
   requests: WebRequest[];
@@ -45,6 +47,13 @@ const STYLE = `
   .met { color: #2f7d3b; }
   @media (prefers-color-scheme: dark) { .met { color: #7fd08c; } }
   .plot-buttons { display: grid; gap: .35rem; }
+  .crosses { display: grid; gap: .6rem; list-style: none; margin: 0 0 1rem; padding: 0; }
+  .crosses > li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .6rem;
+    border: 1px solid var(--line); border-radius: 10px; }
+  .crosses .bestiary { display: flex; align-items: center; gap: .5rem; margin: 0; }
+  .crosses .bestiary > li { width: 7rem; }
+  .crosses .bestiary > .sign { width: auto; font-size: 1.3rem; }
+  .crosses p { flex: 1 1 14rem; margin: 0; }
   .lots { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
   @media (max-width: 800px) { .plots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 `;
@@ -95,10 +104,23 @@ function likesList(data: GardenData, plant: GardenPlant, record: PlantRecord | u
   </ul>`;
 }
 
+/** Where a plant the account hasn't found comes from, with its clue. */
+function unfoundText(plant: GardenPlant) {
+  return plant.clue ? html`<p>It grows wild. Map: <strong>${plant.from}</strong>. Fennel's note says:</p>
+    <p><em>"${plant.clue}"</em></p>`
+    : html`<p>It comes from two other plants, side by side in your garden (see the <a href="${almanacHref("tree")}">family
+      tree</a>). Fennel's note says:</p><p><em>"${plant.hint}"</em></p>`;
+}
+
 /** The page of the plant picked: its harvest, its likes, its line and its next tier. */
 function plantPage(view: AlmanacView, plant: GardenPlant, database: Database) {
   const { rules, trades } = view.data;
   const record = recordOf(view, plant.id);
+  if (!record) {
+    return html`<section class="card" id="plant"><h2>Not found yet</h2><p>${trades[plant.trade - 1]}</p>${
+      unfoundText(plant)}</section>`;
+  }
+  const parents = parentsOf(view.data, plant);
   const tier = plantTier(view.data, record);
   const needed = rules.tierPerfect[tier + 1] ?? null;
   const perks = [rules.tierMore[tier] ? `${rules.tierMore[tier]}% more of its materials` : "",
@@ -106,7 +128,7 @@ function plantPage(view: AlmanacView, plant: GardenPlant, database: Database) {
   return html`<section class="card" id="plant">
     <h2>${plant.name}</h2>
     <p><strong>${tier ? rules.tierNames[tier] : "Not harvested yet"}</strong> · ${trades[plant.trade - 1]}, from ${
-      plant.from}</p>
+      parents ? html`${plantLink(parents[0])} and ${plantLink(parents[1])}` : plant.from}</p>
     <p><em>"${plant.line}"</em></p>
     <h3>A perfect harvest</h3>
     <p class="muted" style="margin-bottom: .25rem">One of these, at level ${levelOf(view)}:</p>
@@ -114,42 +136,78 @@ function plantPage(view: AlmanacView, plant: GardenPlant, database: Database) {
     <h3>What it likes</h3>
     ${likesList(view.data, plant, record)}
     <h3>Progress</h3>
-    <p>${count(record?.harvests ?? 0)} ${record?.harvests === 1 ? "harvest" : "harvests"}, ${
-      count(record?.perfect ?? 0)} perfect.${perks.length ? ` It gives ${perks.join(", and ")}.` : ""}</p>
+    <p>${count(record.harvests)} ${record.harvests === 1 ? "harvest" : "harvests"}, ${
+      count(record.perfect)} perfect.${perks.length ? ` It gives ${perks.join(", and ")}.` : ""}</p>
     ${tier === 1 ? html`<p class="muted">Work out all three likes to study it.</p>`
-      : needed ? html`${meter(record?.perfect ?? 0, needed, `${record?.perfect ?? 0} of ${needed} perfect harvests`)}
-        <p class="muted">${record?.perfect ?? 0} of ${needed} perfect harvests for ${rules.tierNames[tier + 1]}.</p>` : ""}
+      : needed ? html`${meter(record.perfect, needed, `${record.perfect} of ${needed} perfect harvests`)}
+        <p class="muted">${record.perfect} of ${needed} perfect harvests for ${rules.tierNames[tier + 1]}.</p>` : ""}
   </section>`;
 }
 
-/** Every plant the account can find, in its trade, with a ring for its tier. */
+/** A plant with a ring for its tier, in a list of them. */
+function plantRing(view: AlmanacView, plant: GardenPlant, database: Database) {
+  const { tierNames } = view.data.rules;
+  const mine = recordOf(view, plant.id);
+  const tier = plantTier(view.data, mine);
+  const item = database.item.get(plant.harvest[0][0]);
+  return html`<li><a href="${almanacHref("plants", { plant: plant.id })}#plant"${mine ? "" : raw(' class="unseen"')}>
+    <span class="ring" style="--p: ${Math.round(tier * 100 / (tierNames.length - 1))}; --ring: var(--gold)"><span>${
+      item ? itemIcon(item) : ""}</span></span>
+    <span class="name">${mine ? plant.name : "?"}</span>
+    <span class="tier">${tier ? tierNames[tier] : mine ? "Not harvested yet" : plant.clue ? plant.from : "A cross"}</span>
+  </a></li>`;
+}
+
+/** Every plant, in its trade. */
 function plantsPage(view: AlmanacView, database: Database) {
   const { data, record } = view;
-  const plants = plantsToFind(data);
   const top = data.rules.tierNames.length - 1;
-  const picked = plants.find((plant) => plant.id === view.plant && recordOf(view, plant.id));
+  const picked = data.plants.find((plant) => plant.id === view.plant);
   return html`${picked ? plantPage(view, picked, database) : ""}
     <section class="card">
       <h2>Plants</h2>
-      <p>${bookTiers(data, record.plants)} of ${plants.length * top} tiers.</p>
+      <p>${record.plants.length} of ${data.plants.length} plants found, and ${bookTiers(data, record.plants)} of ${
+        data.plants.length * top} tiers.</p>
       <p class="muted">A plant is Discovered once you harvest it and Studied once you know its three likes. Perfect
         harvests do the rest. From Studied on, you get more of its materials from the garden, rich spots and materials
-        crates, and from Mastery I on, crafting doesn't always use them up. <a href="/guide/garden">The garden guide</a> has the numbers.</p>
+        crates, and from Mastery I on, crafting doesn't always use them up. <a href="/guide/garden">The garden guide</a>
+        has the numbers.</p>
+      <p class="muted">The plants with a map's name grow wild there. Pick one for a clue about where.</p>
       ${data.trades.map((trade, t) => html`<h3>${trade}</h3>
-        <ul class="bestiary">${plants.filter((plant) => plant.trade === t + 1).map((plant) => {
-          const mine = recordOf(view, plant.id);
-          const tier = plantTier(data, mine);
-          const item = database.item.get(plant.harvest[0][0]);
-          return html`<li><a href="${almanacHref("plants", { plant: plant.id })}#plant"${mine ? "" : raw(' class="unseen"')}>
-            <span class="ring" style="--p: ${Math.round(tier * 100 / top)}; --ring: var(--gold)"><span>${
-              item ? itemIcon(item) : ""}</span></span>
-            <span class="name">${mine ? plant.name : "?"}</span>
-            <span class="tier">${tier ? data.rules.tierNames[tier] : mine ? "Not harvested yet" : "Not found yet"}</span>
-          </a></li>`;
-        })}</ul>`)}
-      <p class="muted">Fennel says there are ${data.plants.length - plants.length} more: some grow wild, and some have to be
-        bred. They aren't in the game yet.</p>
+        <ul class="bestiary">${data.plants.filter((plant) => plant.trade === t + 1).map((plant) =>
+          plantRing(view, plant, database))}</ul>`)}
     </section>`;
+}
+
+/** What stands between the account and a cross it hasn't found. */
+function crossText(view: AlmanacView, cross: GardenPlant, parents: [GardenPlant, GardenPlant]) {
+  const { data, record, misses } = view;
+  const found = parents.filter((plant) => recordOf(view, plant.id));
+  if (found.length < 2) return `Find ${found.length ? "its other parent" : "both of its parents"} first.`;
+  const left = parents.filter((plant) => recordOf(view, plant.id)!.known !== 7);
+  if (left.length) return `Study ${left.map((plant) => plant.name).join(" and ")} first.`;
+  return html`<strong class="met">Ready.</strong> The next try has a ${
+    crossChance(data, record.plants, misses[cross.id] ?? 0)}% chance.`;
+}
+
+/** The family tree: every cross with its parents. */
+function treePage(view: AlmanacView, database: Database) {
+  const { data } = view;
+  return html`<section class="card">
+    <h2>Family tree</h2>
+    <p>Some plants only come up between two others. Study both parents, plant them side by side and give each one a neighbor
+      it likes. Every time you grow the two together, the first one you pick gives you a try. Your first cross always works.
+      After that, a try has a ${data.rules.crossFirst}% chance, and each miss adds ${data.rules.crossMore}% to the next try
+      at the same cross.</p>
+    ${data.trades.map((trade, t) => html`<h3>${trade}</h3>
+      <ul class="crosses">${data.plants.filter((plant) => plant.trade === t + 1).map((plant) => {
+        const parents = parentsOf(data, plant);
+        return parents ? html`<li><ul class="bestiary">${plantRing(view, parents[0], database)}<li class="sign">+</li>${
+          plantRing(view, parents[1], database)}<li class="sign">=</li>${plantRing(view, plant, database)}</ul>
+          <p>${recordOf(view, plant.id) ? html`<strong class="met">Found.</strong>`
+            : html`<em>"${plant.hint}"</em><br>${crossText(view, plant, parents)}`}</p></li>` : "";
+      })}</ul>`)}
+  </section>`;
 }
 
 /** A form of the garden page with its hidden fields. */
@@ -241,7 +299,7 @@ function gardenPage(view: AlmanacView, database: Database) {
 /** "I need this": a material, the plant that grows it and what to do to get it. */
 function needPage(view: AlmanacView, database: Database) {
   const { data } = view;
-  const materials = [...new Set(plantsToFind(data).flatMap((plant) => plant.harvest.map(([id]) => id)))]
+  const materials = [...new Set(data.plants.flatMap((plant) => plant.harvest.map(([id]) => id)))]
     .map((id) => ({ id, name: database.item.get(id)?.name ?? `Item ${id}` })).sort((a, b) => a.name.localeCompare(b.name));
   const plants = view.item === null ? [] : grownBy(data, view.item);
   return html`<section class="card">
@@ -255,8 +313,8 @@ function needPage(view: AlmanacView, database: Database) {
       const record = recordOf(view, plant.id);
       const amount = plant.harvest.find(([id]) => id === view.item)![1];
       const more = data.rules.tierMore[plantTier(data, record)] ?? 0;
-      const hours = data.rules.grow + (record && record.known & 4 ? plant.likes[2] : 0);
-      return html`<h3>${plantLink(plant)}</h3>
+      const hours = growHours(data, plant) + (record && record.known & 4 ? plant.likes[2] : 0);
+      return html`${record ? html`<h3>${plantLink(plant)}</h3>` : html`<h3>A plant you haven't found</h3>${unfoundText(plant)}`}
         <p>A perfect harvest gives about ${perfectHarvest(amount, levelOf(view), more).toFixed(1).replace(/\.0$/, "")} at
           level ${levelOf(view)}, and takes ${hours} hours${record && !(record.known & 4) ? ", or longer if it likes a rest"
           : ""}.</p>
@@ -273,7 +331,7 @@ export function almanacTab(view: AlmanacView, database: Database) {
     ? raw(' class="here" aria-current="page"') : ""}>${label}</a>`;
   return html`<style>${raw(STYLE)}</style>
     <nav class="journal-filters" aria-label="Almanac">${link("plants", "Plants")}${link("garden", "My garden")}${
-      link("need", "I need this")}</nav>
-    ${view.page === "garden" ? gardenPage(view, database) : view.page === "need" ? needPage(view, database)
-      : plantsPage(view, database)}`;
+      link("tree", "Family tree")}${link("need", "I need this")}</nav>
+    ${view.page === "garden" ? gardenPage(view, database) : view.page === "tree" ? treePage(view, database)
+      : view.page === "need" ? needPage(view, database) : plantsPage(view, database)}`;
 }

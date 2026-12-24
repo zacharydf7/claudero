@@ -15,6 +15,9 @@ export interface GardenPlant {
   /** The trade it wants beside it, its compost (from 1), and the hours it wants to rest once it's ripe. */
   likes: [number, number, number];
   line: string;
+  /** Where a wild plant grows on its map. */
+  clue?: string;
+  /** What a cross comes from, without naming its parents. */
   hint?: string;
 }
 
@@ -23,7 +26,7 @@ export interface GardenData {
   trades: string[];
   composts: string[];
   plants: GardenPlant[];
-  rules: { grow: number; cross: number; base: number; water: number; like: number; plotTiers: number; plotZeny: number;
+  rules: { grow: number; cross: number; crossFirst: number; crossMore: number; base: number; water: number; like: number; plotTiers: number; plotZeny: number;
     plotX: number[]; plotY: number[]; tierNames: (string | null)[]; tierPerfect: (number | null)[];
     tierMore: (number | null)[]; tierSave: (number | null)[]; compostNeed: (number | null)[]; };
 }
@@ -61,9 +64,9 @@ export interface GardenRecord {
   plants: PlantRecord[];
 }
 
-/** The account variables the Almanac reads: whether it's open, the compost in points and the harvests given for the
- * next plot. */
-export const GARDEN_KEYS = ["#Features", "#Compost", "#GardenGiven"];
+/** The account variables the Almanac reads: whether it's open, the compost in points, the harvests given for the next
+ * plot and the misses of each cross. */
+export const GARDEN_KEYS = ["#Features", "#Compost", "#GardenGiven", "#CrossTries"];
 /** The garden's bit of #Features, which The Under-Gardener sets for the whole account. */
 const GARDEN_FEATURE = 1;
 export const gardenOpen = (numbers: Map<string, number[]>) => ((numbers.get("#Features")?.[0] ?? 0) & GARDEN_FEATURE) > 0;
@@ -76,8 +79,19 @@ export function loadGarden(): GardenData {
 export const RESTS = [{ hours: 0, label: "at once" }, { hours: 12, label: "after half a day's rest" },
   { hours: 24, label: "after a day's rest" }];
 
-/** The plants that can be found so far: Fennel's own. The wild ones and the crosses are still to come. */
-export const plantsToFind = (data: GardenData) => data.plants.filter((plant) => plant.from === "Fennel");
+/** A cross's two parents, or null for a plant that isn't one. */
+export const parentsOf = (data: GardenData, plant: GardenPlant) =>
+  typeof plant.from === "string" ? null : plant.from.map((id) => data.plants[id - 1]) as [GardenPlant, GardenPlant];
+
+/** The hours a plant takes to ripen, before any rest. */
+export const growHours = (data: GardenData, plant: GardenPlant) =>
+  typeof plant.from === "string" ? data.rules.grow : data.rules.cross;
+
+/** A cross's percent chance at its next try, after `misses` (F_CrossChance). The account's first cross always works. */
+export function crossChance(data: GardenData, plants: PlantRecord[], misses: number) {
+  const first = !plants.some((record) => parentsOf(data, data.plants[record.plant - 1]));
+  return first ? 100 : Math.min(100, data.rules.crossFirst + data.rules.crossMore * misses);
+}
 
 /** A plant's tier on the account, from 0, not harvested yet (F_BookTier). */
 export function plantTier(data: GardenData, record: PlantRecord | undefined) {
@@ -118,7 +132,7 @@ export const compostLots = (data: GardenData, points: number[]) =>
 
 /** The materials the plants grow, with their plants, for "I need this". */
 export const grownBy = (data: GardenData, item: number) =>
-  plantsToFind(data).filter((plant) => plant.harvest.some(([id]) => id === item));
+  data.plants.filter((plant) => plant.harvest.some(([id]) => id === item));
 
 /**
  * The web request a form of the garden page asks for, or why the site refuses it: `form.do` "plant" puts `form.plant` in

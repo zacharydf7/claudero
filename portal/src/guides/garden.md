@@ -37,6 +37,24 @@ likes make a **perfect harvest**, watered or not.
 The Almanac remembers what you've tried and what worked. Every neighbor a plant has while it grows counts as a try, so
 two different neighbors test two trades at once. Once you know how long a plant wants to rest, it does so by itself.
 
+## Finding plants
+
+Fennel gives you 12 plants. The other 26 are for you to find.
+
+**Twelve grow wild,** each on its own map in the acts. Your Almanac names the map and has a clue about the spot. Find the
+Strange Plant there and take a cutting, and every character on your account can grow it.
+
+**Fourteen are crosses,** which come up between two plants of the same trade. The Almanac's family tree has a hint for
+each one.
+
+- Study both parents.
+- Then plant them next to each other, and give each one a neighbor it likes. Their compost and rest don't matter here.
+- When both are happy with their neighbors, clicking one tells you the chance. Pick either of them for your try.
+
+The first cross on your account always works. After that, a try has a 10% chance, and each miss adds 10% to the next
+try at the same cross. The two plants get one try each time you grow them together. A cross takes 20 hours to ripen,
+instead of the usual 8.
+
 ## Compost
 
 Fennel makes compost from what monsters drop, as long as no shop sells it:
