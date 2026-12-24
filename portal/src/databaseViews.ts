@@ -3,7 +3,6 @@ import { type Database, type DbItem, type DbMap, type DbMonster, effectPattern, 
 import { alsoFound, DROPS_COUNTED_FROM, type DropRow, type MonsterYou } from "./drops.ts";
 import type { HuntItem } from "./hunt.ts";
 import type { ItemRow, ItemUses } from "./items.ts";
-import { JOURNAL_STYLE } from "./journalViews.ts";
 import { SHOWN, type ObtainableKind, type Seen } from "./obtainable.ts";
 import type { ItemHolding } from "./store.ts";
 import { NO_SLOW_SPAWNS, RESPAWN_SCRIPT, respawnStatus, waitText, type SlowSpawns } from "./respawnViews.ts";
@@ -452,7 +451,7 @@ export function monsterPage(db: Database, monster: DbMonster, you: MonsterYou | 
     const place = db.place.get(map);
     return place ? [{ place, n, spawn: slow.spawns.find((s) => s.map === map && s.mob === monster.id) }] : [];
   });
-  return html`${you ? html`<style>${raw(JOURNAL_STYLE)}</style>` : ""}${entrySearch("monsters")}<div class="card">
+  return html`${entrySearch("monsters")}<div class="card">
     <div class="db-head">
       ${monsterPicture(monster, "large")}
       <div>

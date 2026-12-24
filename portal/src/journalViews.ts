@@ -16,10 +16,6 @@ import { count, requestLog, switchInput, switchRules, time } from "./views.ts";
 
 /** The Journal's styles, which other pages share. */
 export const JOURNAL_STYLE = `
-  .journal-filters { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0 0 1rem; }
-  .journal-filters a { padding: .15rem .65rem; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem;
-    color: var(--muted); text-decoration: none; }
-  .journal-filters a.here { color: var(--accent); border-color: var(--accent); background: var(--soft); }
   .summary { display: grid; gap: .5rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
   .summary strong { display: block; font: 1.5rem/1.2 var(--serif); color: var(--heading); }
   .badge { font-size: .75rem; font-weight: 600; padding: .05rem .5rem; border-radius: 999px; color: #1d2433;

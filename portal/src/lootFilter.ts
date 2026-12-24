@@ -30,12 +30,18 @@ export const ITEM_DO = ["Pick up", "Hide", "Sell for half price"];
 
 /** A bonus on a filter's keep list (#187): its option, and the least value a piece needs, 0 for any. */
 export type LootKeepEntry = { option: number; least: number };
-/** A bonus the keep list can take, with the name the search box offers it by. */
-export type LootKeepChoice = { option: number; name: string };
+/** A bonus the keep list can take: its name, such as "Cart Cannon damage", the shorter one its group's list gives it,
+ * such as "Damage", and the lowercase text a search looks through. */
+export type LootKeepChoice = { option: number; name: string; label: string; search: string };
+/** The bonuses of one skill, or of one family of the others. */
+export type LootKeepGroup = { name: string; skill: boolean; choices: LootKeepChoice[] };
 /** What to do with an item, or with a whole group of them (id 1 or 2), beyond the first `keep`. */
 export type LootItemEntry = { id: number; does: number; keep: number };
 /** An item or group a filter can have a setting for, and whether shops buy it. */
 export type LootItemChoice = { id: number; name: string; sells: boolean };
+
+/** The groups of items that have a setting of their own: monster materials and other consumables. */
+export const ITEM_GROUPS = [1, 2];
 
 export interface LootSettings {
   /** For each of GEAR_KINDS, the fewest bonuses that keep a piece, and what GEAR_REST does with the others. */
@@ -87,7 +93,7 @@ export function lootSettingsText({ gear, uniques, clicked, keepList, items }: Lo
 }
 
 /** The items a filter can have a setting for (deploy/loot_filter.py), after the two groups. Items that share a name get
- * their ID after it, for the search box. */
+ * their ID after it. */
 export function loadLootItems(database: Database): LootItemChoice[] {
   const data: { items: number[]; unsold: number[] } =
     JSON.parse(readFileSync(new URL("./lootFilter.json", import.meta.url), "utf8"));
@@ -115,66 +121,93 @@ export function lootFilterName(value: unknown, filters: LootFilter[], own?: Loot
   return { name };
 }
 
-const wholeNumber = (value: unknown) => (typeof value === "string" && /^\d+$/.test(value) ? Number(value) : null);
-const named = <T extends { name: string }>(choices: T[], value: unknown) => {
-  const name = typeof value === "string" ? value.trim().toLowerCase() : "";
-  return choices.find((choice) => choice.name.toLowerCase() === name);
-};
-const INVALID = "That change isn't valid. Reload the page and try again.";
+/** The rows of a filter's table of items: the groups, picked up until they're set, and then the items it lists. */
+export const lootItemRows = (items: LootItemEntry[]): LootItemEntry[] => [
+  ...ITEM_GROUPS.map((group) => items.find(({ id }) => id === group) ?? { id: group, does: 0, keep: 0 }),
+  ...items.filter(({ id }) => !ITEM_GROUPS.includes(id))];
 
-/** `list` with `entry` in place of the one `same` finds, or at its end. */
-function put<T>(list: T[], entry: T, same: (other: T) => boolean) {
-  return list.some(same) ? list.map((other) => (same(other) ? entry : other)) : [...list, entry];
+const words = (query: string) => query.toLowerCase().split(/\s+/).filter(Boolean);
+/** `found` with the ones whose name starts with the query first. */
+const startsFirst = <T extends { name: string }>(found: T[], query: string) => {
+  const starts = ({ name }: T) => name.toLowerCase().startsWith(query.trim().toLowerCase());
+  return [...found.filter(starts), ...found.filter((choice) => !starts(choice))];
+};
+
+/** The items whose name has every word of a search, none for an empty one. The groups always have a row already. */
+export function findLootItems(items: LootItemChoice[], query: string) {
+  const asked = words(query);
+  return asked.length ? startsFirst(items.filter(({ id, name }) =>
+    !ITEM_GROUPS.includes(id) && asked.every((word) => name.toLowerCase().includes(word))), query) : [];
 }
+
+/** The bonuses that have every word of a search, by group. An empty search finds every group but the skills. */
+export function findLootBonuses(groups: LootKeepGroup[], query: string): LootKeepGroup[] {
+  const asked = words(query);
+  if (!asked.length) return groups.filter(({ skill }) => !skill);
+  const found = groups.map((group) =>
+    ({ ...group, choices: group.choices.filter(({ search }) => asked.every((word) => search.includes(word))) }));
+  return startsFirst(found.filter(({ choices }) => choices.length), query);
+}
+
+const wholeNumber = (value: unknown, blank: number | null = null) =>
+  (value === "" ? blank : typeof value === "string" && /^\d+$/.test(value) ? Number(value) : null);
+const INVALID = "That change isn't valid. Reload the page and try again.";
 
 /**
  * A filter's settings after one of its page's forms, or why they can't change. `form.do` picks the form: "gear" sets
- * everything about gear but the keep list; "keep" puts the bonus `bonuses` names `form.bonus` on the keep list at least
- * `form.least`, and "unkeep" takes `form.option` off it; "item" sets what to do with the item `items` names
- * `form.item`, and "unitem" takes the setting of `form.id` away.
+ * everything about gear but the keep list, "items" the item settings and "keep" the keep list. The last two carry a
+ * value for each row the page showed, and can take the row `form.remove` away and add the item or bonus `form.add`.
  */
-export function lootSettingsChange(settings: LootSettings, bonuses: LootKeepChoice[], items: LootItemChoice[],
+export function lootSettingsChange(settings: LootSettings, bonuses: LootKeepGroup[], items: LootItemChoice[],
   form: Record<string, unknown>): LootSettings | string {
+  const [add, remove] = [form.add, form.remove].map((id) => wholeNumber(id));
   if (form.do === "gear") {
     const gear = GEAR_KINDS.flatMap(({ key }) => {
-      const [keep, rest] = [form[`keep-${key}`], form[`rest-${key}`]].map(wholeNumber);
+      const [keep, rest] = [form[`keep-${key}`], form[`rest-${key}`]].map((value) => wholeNumber(value));
       return keep !== null && GEAR_KEEP.has(keep) && rest !== null && rest in GEAR_REST ? [{ keep, rest }] : [];
     });
     if (gear.length < GEAR_KINDS.length) return INVALID;
     return { ...settings, gear, uniques: form.uniques === "1", clicked: form.clicked === "1" };
   }
-  if (form.do === "unkeep") {
-    const option = wholeNumber(form.option);
-    return { ...settings, keepList: settings.keepList.filter((entry) => entry.option !== option) };
-  }
-  if (form.do === "unitem") {
-    const id = wholeNumber(form.id);
-    return { ...settings, items: settings.items.filter((entry) => entry.id !== id) };
-  }
   if (form.do === "keep") {
-    const bonus = named(bonuses, form.bonus);
-    if (!bonus) return "Pick a bonus from the list the search box shows.";
-    const least = wholeNumber(form.least);
-    if (least === null || least > MAX_LOOT_KEEP_LEAST) {
-      return `Minimum values are whole numbers from 0 to ${MAX_LOOT_KEEP_LEAST.toLocaleString("en-US")}.`;
+    const keepList: LootKeepEntry[] = [];
+    for (const entry of settings.keepList.filter(({ option }) => option !== remove)) {
+      // An empty minimum is any value. A bonus added since the page was opened isn't in the form, and stays as it is.
+      const least = wholeNumber(form[`least-${entry.option}`] ?? `${entry.least}`, 0);
+      if (least === null || least > MAX_LOOT_KEEP_LEAST) {
+        return `Minimum values are whole numbers from 0 to ${MAX_LOOT_KEEP_LEAST.toLocaleString("en-US")}.`;
+      }
+      keepList.push({ option: entry.option, least });
     }
-    const keepList = put(settings.keepList, { option: bonus.option, least }, (entry) => entry.option === bonus.option);
+    if (add !== null && !keepList.some(({ option }) => option === add)) {
+      if (!bonuses.some(({ choices }) => choices.some(({ option }) => option === add))) return INVALID;
+      keepList.push({ option: add, least: 0 });
+    }
     return keepList.length > MAX_LOOT_KEEP ? `The keep list holds at most ${MAX_LOOT_KEEP} bonuses.`
       : { ...settings, keepList };
   }
-  if (form.do === "item") {
-    const item = named(items, form.item);
-    if (!item) {
-      return "Pick an item from the list the search box shows. Gear, cards, treasure keys and coins aren't on it.";
+  if (form.do === "items") {
+    const rows = lootItemRows(settings.items).filter(({ id }) => id !== remove).map((entry) => ({ id: entry.id,
+      does: wholeNumber(form[`does-${entry.id}`] ?? `${entry.does}`),
+      keep: wholeNumber(form[`keep-${entry.id}`] ?? `${entry.keep}`) }));
+    if (add !== null && !rows.some(({ id }) => id === add)) rows.push({ id: add, does: wholeNumber(form.as), keep: 0 });
+    const changed: LootItemEntry[] = [];
+    for (const { id, does, keep } of rows) {
+      const saved = settings.items.find((entry) => entry.id === id);
+      // A setting nobody changed stays, even for an item that has since left the list or stopped selling.
+      if (saved && saved.does === does && saved.keep === keep) {
+        changed.push(saved);
+        continue;
+      }
+      const item = items.find((choice) => choice.id === id);
+      if (!item || does === null || !(does in ITEM_DO)) return INVALID;
+      if (does === 2 && !item.sells) return `Shops don't buy ${item.name}, so it can't be sold.`;
+      if (keep === null || keep > MAX_LOOT_HELD) {
+        return `You can keep from 0 to ${MAX_LOOT_HELD.toLocaleString("en-US")} of an item first.`;
+      }
+      // Picking all of it up has nothing to keep first, and is what a group does without a setting.
+      if (does || !ITEM_GROUPS.includes(id)) changed.push({ id, does, keep: does ? keep : 0 });
     }
-    const does = wholeNumber(form.does);
-    const keep = wholeNumber(form.keep);
-    if (does === null || !(does in ITEM_DO)) return INVALID;
-    if (does === 2 && !item.sells) return `Shops don't buy ${item.name}, so it can't be sold.`;
-    if (keep === null || keep > MAX_LOOT_HELD) {
-      return `You can keep from 0 to ${MAX_LOOT_HELD.toLocaleString("en-US")} of an item first.`;
-    }
-    const changed = put(settings.items, { id: item.id, does, keep: does ? keep : 0 }, (entry) => entry.id === item.id);
     return changed.length > MAX_LOOT_ITEMS ? `A filter holds at most ${MAX_LOOT_ITEMS} item settings.`
       : { ...settings, items: changed };
   }

@@ -8,7 +8,7 @@ import {
 import {
   bestiaryTier, devotedCounts, mapStars, streakBonus, streakLeft, type JournalData, type JournalRecord,
 } from "./journal.ts";
-import { JOURNAL_STYLE, meter, REGION_NAMES } from "./journalViews.ts";
+import { meter, REGION_NAMES } from "./journalViews.ts";
 import { type ParagonData, topLevel } from "./paragon.ts";
 import type { AccountCharacter, OwnParagonCharacter, Streak } from "./store.ts";
 import { count, REACHING_PARAGON } from "./views.ts";
@@ -344,7 +344,7 @@ function placesSection(journal: JournalData, view: BonusesView) {
 
 /** The Bonuses page: a character picker, the totals and a card for each system. */
 export function bonusesPage(data: BonusData, paragon: ParagonData, journal: JournalData, view: BonusesView) {
-  return html`<style>${raw(JOURNAL_STYLE)}${raw(STYLE)}</style>
+  return html`<style>${raw(STYLE)}</style>
     <section class="card">
       <p>Most of these bonuses are for the whole account. Quest rewards, full training and the Ascendancy board are
         each character's own, and Honors, though the account earns them, work only on characters at Ascendancy.

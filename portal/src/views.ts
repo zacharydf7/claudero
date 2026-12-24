@@ -297,6 +297,22 @@ href='%23w' transform='matrix(-1 0 0 1 64 0)'/%3E%3Cpath d='M32 6l4 6-4 6-4-6Z'/
   button, .button { font: inherit; font-weight: 600; padding: .45rem 1rem; border-radius: 6px; border: 0; cursor: pointer;
     background: var(--accent); color: var(--accent-text); text-decoration: none; display: inline-block; }
   button.link { background: none; color: var(--accent); padding: 0; font-weight: 400; }
+  .journal-filters { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0 0 1rem; }
+  .journal-filters a { padding: .15rem .65rem; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem;
+    color: var(--muted); text-decoration: none; }
+  .journal-filters a.here { color: var(--accent); border-color: var(--accent); background: var(--soft); }
+  /* What a search on a loot filter's page found, each a button that adds it. */
+  .results { max-height: 24rem; overflow-y: auto; margin: .6rem 0 1rem; }
+  .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .4rem; }
+  .pick-group { display: grid; grid-template-columns: 13rem 1fr; gap: .4rem 1rem; padding: .45rem 0;
+    border-top: 1px solid var(--line); font-size: .9rem; }
+  .pick-group > div { display: flex; flex-wrap: wrap; gap: .35rem; }
+  @media (max-width: 640px) { .pick-group { grid-template-columns: 1fr; } }
+  button.pick { padding: .25rem .6rem; border: 1px solid var(--line); background: var(--raised); color: var(--text);
+    font-weight: 400; font-size: .9rem; text-align: left; }
+  button.pick:hover:enabled, button.pick:focus-visible { border-color: var(--accent); background: var(--soft); }
+  form:has(select[name=as] option[value="2"]:checked) .pick.unsold { opacity: .45; pointer-events: none; }
+  form:has(select[name=as] option[value="2"]:checked) .pick.unsold::after { content: " (can't be sold)"; }
   .actions { margin-top: 1rem; display: flex; gap: 1rem; align-items: center; }
   .timeline > div { border-top: 1px solid var(--line); padding: .75rem 0; }
   ul.request-log { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .9rem; }

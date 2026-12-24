@@ -1,20 +1,27 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { AffixFamily } from "../src/crafting.ts";
 import { indexDatabase, loadDatabase } from "../src/database.ts";
-import { loadLootItems, lootFilterName, type LootSettings, lootSettingsChange, lootSettingsText, MAX_LOOT_ITEMS,
-  MAX_LOOT_KEEP, parseLootSettings } from "../src/lootFilter.ts";
-import { lootKeepChoices } from "../src/lootFilterViews.ts";
+import { type AffixFamily, loadCrafting } from "../src/crafting.ts";
+import { findLootBonuses, findLootItems, loadLootItems, lootFilterName, type LootKeepGroup, type LootSettings,
+  lootSettingsChange, lootSettingsText, MAX_LOOT_ITEMS, MAX_LOOT_KEEP, parseLootSettings } from "../src/lootFilter.ts";
+import { lootKeepGroups } from "../src/lootFilterViews.ts";
 
 const DATABASE = indexDatabase({ items: [], monsters: [], maps: [], mapNames: {}, acts: [], bandRifts: [],
-  riftWeekly: 10, options: { 3: "STR +%d", 55: "ATK +%d%% against Undead monster", 98: "ATK +%d%% against Undead monster",
-    466: "Cart Cannon damage +%d%%" } });
-const family = (name: string, options: number[]): AffixFamily =>
-  ({ name, options, weights: [], ranges: [], exclusive: false, skill: false });
-const FAMILIES = [family("STR, AGI, VIT, INT, DEX, LUK", [3]), family("Damage against a race (+n%)", [98]),
-  family("Damage against an element (+n%)", [55]), family("Skill damage (+n%)", [466])];
-const BONUSES = lootKeepChoices(DATABASE, FAMILIES);
-const ITEMS = [{ id: 1, name: "All monster materials", sells: true }, { id: 909, name: "Jellopy", sells: true },
+  riftWeekly: 10, options: { 1: "MaxHP +%d", 2: "MaxHP +%d%%", 3: "STR +%d", 4: "AGI +%d", 7: "ASPD +%d%%",
+    50: "ATK +%d%% against  Earth monster", 55: "ATK +%d%% against Undead monster",
+    97: "ATK +%d%% against Formless monster", 98: "ATK +%d%% against Undead monster",
+    466: "Cart Cannon damage +%d%%", 467: "Cart Cannon fixed cast time -%d%%", 468: "Bash damage +%d%%" } });
+const family = (name: string, options: number[], skill = false): AffixFamily =>
+  ({ name, options, weights: [], ranges: [], exclusive: false, skill });
+const BONUSES = lootKeepGroups(DATABASE, [family("STR, AGI", [3, 4]), family("Max HP", [1]),
+  family("Max HP (+n%)", [2]), family("Attack speed (+n%)", [7]), family("Damage against a race (+n%)", [97, 98]),
+  family("Damage against an element (+n%)", [50, 55]), family("Skill damage (+n%)", [466, 468], true),
+  family("Skill fixed cast time (-n%)", [467], true)]);
+/** Each group's name and the names of its bonuses. */
+const outline = (groups: LootKeepGroup[]) => groups.map(({ name, choices }) => [name, ...choices.map((c) => c.name)]);
+const ITEMS = [{ id: 1, name: "All monster materials", sells: true },
+  { id: 2, name: "All other consumables", sells: true }, { id: 909, name: "Jellopy", sells: true },
+  { id: 512, name: "Apple", sells: true }, { id: 5019, name: "Pineapple", sells: true },
   { id: 60010, name: "Health Potion", sells: false }];
 const EMPTY = parseLootSettings("");
 const FULL: LootSettings = {
@@ -28,13 +35,48 @@ const TEXT = "LootGearKeep:0:3,LootCharmKeep:0:9,LootCharmRest:0:2,LootOtherKeep
 const change = (settings: LootSettings, form: Record<string, unknown>) =>
   lootSettingsChange(settings, BONUSES, ITEMS, form);
 
-test("lootKeepChoices_ShouldNameEachBonusWithNForItsValue_WhenGivenFamilies", () => {
-  assert.deepEqual(BONUSES, [
-    { option: 98, name: "ATK +n% against Undead monster (Damage against a race)" },
-    { option: 55, name: "ATK +n% against Undead monster (Damage against an element)" },
-    { option: 466, name: "Cart Cannon damage +n%" },
-    { option: 3, name: "STR +n" },
+test("lootKeepGroups_ShouldPutSingleBonusesFirstAndSkillsLast_WhenGivenFamilies", () => {
+  assert.deepEqual(outline(BONUSES), [
+    ["General", "Max HP", "Max HP %", "Attack speed"],
+    ["Stats", "STR", "AGI"],
+    ["Damage against a race", "Damage against a race: Formless", "Damage against a race: Undead"],
+    ["Damage against an element", "Damage against an element: Earth", "Damage against an element: Undead"],
+    ["Bash", "Bash damage"],
+    ["Cart Cannon", "Cart Cannon damage", "Cart Cannon fixed cast time"],
   ]);
+  assert.deepEqual(BONUSES.at(-1)!.choices.map(({ option, label }) => [option, label]),
+    [[466, "Damage"], [467, "Fixed cast time"]]);
+});
+
+test("lootKeepGroups_ShouldGiveEachBonusItsOwnName_WhenGivenTheGamesFamilies", () => {
+  const { families } = loadCrafting();
+  const groups = lootKeepGroups(loadDatabase(), families);
+  const choices = groups.flatMap((group) => group.choices);
+  assert.equal(choices.length, families.flatMap(({ options }) => options).length);
+  assert.equal(new Set(choices.map(({ name }) => name)).size, choices.length);
+  // A skill bonus worded in a way lootKeepGroups doesn't know would be here instead of with its skill.
+  const skills = families.filter(({ skill }) => skill).flatMap(({ options }) => options);
+  assert.deepEqual(groups[0].choices.filter(({ option }) => skills.includes(option)), []);
+});
+
+test("findLootBonuses_ShouldMatchEveryWordInAnyOrder_WhenGivenASearch", () => {
+  assert.deepEqual(outline(findLootBonuses(BONUSES, " cannon CART ")),
+    [["Cart Cannon", "Cart Cannon damage", "Cart Cannon fixed cast time"]]);
+  assert.deepEqual(outline(findLootBonuses(BONUSES, "undead")), [
+    ["Damage against a race", "Damage against a race: Undead"],
+    ["Damage against an element", "Damage against an element: Undead"]]);
+  // The game's own word for a bonus finds it too.
+  assert.deepEqual(outline(findLootBonuses(BONUSES, "aspd")), [["General", "Attack speed"]]);
+  assert.deepEqual(findLootBonuses(BONUSES, "zzz"), []);
+  assert.deepEqual(findLootBonuses(BONUSES, " ").map(({ name }) => name),
+    ["General", "Stats", "Damage against a race", "Damage against an element"]);
+});
+
+test("findLootItems_ShouldPutNamesThatStartWithTheSearchFirst_WhenGivenASearch", () => {
+  const found = (query: string) => findLootItems([...ITEMS].reverse(), query).map(({ name }) => name);
+  assert.deepEqual(found("apple"), ["Apple", "Pineapple"]);
+  assert.deepEqual(found("potion health"), ["Health Potion"]);
+  assert.deepEqual([found("monster"), found("")], [[], []]);
 });
 
 test("loadLootItems_ShouldGiveEachItemItsOwnName_WhenCalled", () => {
@@ -67,40 +109,58 @@ test("lootSettingsChange_ShouldSetTheGear_WhenGivenTheGearForm", () => {
   assert.match(change(EMPTY, { ...form, "rest-Other": undefined }) as string, /isn't valid/);
 });
 
-test("lootSettingsChange_ShouldAddReplaceAndRemoveBonuses_WhenGivenTheKeepListsForms", () => {
-  const undead = change(FULL,
-    { do: "keep", bonus: " atk +n% against undead monster (damage against a race) ", least: "5" });
-  assert.deepEqual((undead as LootSettings).keepList, [...FULL.keepList, { option: 98, least: 5 }]);
-  const lower = change(FULL, { do: "keep", bonus: "Cart Cannon damage +n%", least: "0" });
-  assert.deepEqual((lower as LootSettings).keepList, [{ option: 466, least: 0 }, { option: 3, least: 0 }]);
-  const less = change(FULL, { do: "unkeep", option: "466" });
-  assert.deepEqual((less as LootSettings).keepList, [{ option: 3, least: 0 }]);
+test("lootSettingsChange_ShouldAddChangeAndRemoveBonuses_WhenGivenTheKeepListsForm", () => {
+  const keepList = (form: Record<string, unknown>) =>
+    (change(FULL, { do: "keep", ...form }) as LootSettings).keepList;
+  assert.deepEqual(keepList({ "least-466": "", "least-3": "5", add: "98" }),
+    [{ option: 466, least: 0 }, { option: 3, least: 5 }, { option: 98, least: 0 }]);
+  // A bonus the page didn't show stays as it is, and one on the list isn't added twice.
+  assert.deepEqual(keepList({ add: "466" }), FULL.keepList);
+  assert.deepEqual(keepList({ "least-466": "30", remove: "3" }), [{ option: 466, least: 30 }]);
 });
 
-test("lootSettingsChange_ShouldAddReplaceAndRemoveItems_WhenGivenTheItemForms", () => {
-  const hidden = change(FULL, { do: "item", item: "jellopy", does: "1", keep: "50" });
-  assert.deepEqual((hidden as LootSettings).items[1], { id: 909, does: 1, keep: 50 });
+test("lootSettingsChange_ShouldAddChangeAndRemoveItems_WhenGivenTheItemsForm", () => {
+  const items = (settings: LootSettings, form: Record<string, unknown>) =>
+    (change(settings, { do: "items", ...form }) as LootSettings).items;
+  assert.deepEqual(items(EMPTY, { "does-1": "0", "keep-1": "0", add: "909", as: "2" }),
+    [{ id: 909, does: 2, keep: 0 }]);
+  assert.deepEqual(items(EMPTY, { "does-1": "1", "keep-1": "20", "does-2": "0", "keep-2": "0" }),
+    [{ id: 1, does: 1, keep: 20 }]);
+  // An item the page didn't show stays as it is, and one with a row isn't added twice.
+  assert.deepEqual(items(FULL, { add: "909", as: "1" }), FULL.items);
   // Picking all of it up has nothing to keep first.
-  const added = change(EMPTY, { do: "item", item: "Jellopy", does: "0", keep: "50" });
-  assert.deepEqual((added as LootSettings).items, [{ id: 909, does: 0, keep: 0 }]);
-  const less = change(FULL, { do: "unitem", id: "1" });
-  assert.deepEqual((less as LootSettings).items, FULL.items.slice(1));
+  assert.deepEqual(items(FULL, { "does-60010": "0", "keep-60010": "50", "does-1": "0", remove: "909" }),
+    [{ id: 60010, does: 0, keep: 0 }]);
 });
 
-test("lootSettingsChange_ShouldRefuse_WhenGivenAnUnknownNameABadNumberOrAFullList", () => {
+test("lootSettingsChange_ShouldLeaveSettingsAlone_WhenTheirItemsLeftTheListOrStoppedSelling", () => {
+  const items = [{ id: 7001, does: 1, keep: 0 }, { id: 7002, does: 1, keep: 0 }, { id: 60010, does: 2, keep: 5 }];
+  const old = { ...EMPTY, items };
+  const form = { do: "items", "does-7001": "1", "keep-7001": "0", "does-7002": "1", "keep-7002": "0",
+    "does-60010": "2", "keep-60010": "5" };
+  assert.deepEqual((change(old, { ...form, remove: "7001" }) as LootSettings).items, items.slice(1));
+  assert.deepEqual((change(old, { ...form, add: "909", as: "1" }) as LootSettings).items,
+    [...items, { id: 909, does: 1, keep: 0 }]);
+  assert.match(change(old, { ...form, "keep-7001": "3" }) as string, /isn't valid/);
+});
+
+test("lootSettingsChange_ShouldRefuse_WhenGivenAnUnknownIdABadNumberOrAFullList", () => {
   const list = (length: number) => Array.from({ length }, (_, i) => i + 1000);
-  const keep = { do: "keep", bonus: "STR +n", least: "0" };
-  assert.match(change(EMPTY, { ...keep, bonus: "Cart" }) as string, /Pick a bonus/);
-  for (const least of ["-1", "32768"]) assert.match(change(EMPTY, { ...keep, least }) as string, /whole numbers/);
+  const keep = { do: "keep", add: "3" };
+  assert.match(change(EMPTY, { ...keep, add: "5" }) as string, /isn't valid/);
+  for (const least of ["-1", "32768"]) {
+    assert.match(change(FULL, { do: "keep", "least-466": least }) as string, /whole numbers/);
+  }
   const bonuses = list(MAX_LOOT_KEEP).map((option) => ({ option, least: 0 }));
   assert.match(change({ ...EMPTY, keepList: bonuses }, keep) as string, /at most 20/);
 
-  const item = { do: "item", item: "Jellopy", does: "2", keep: "0" };
-  assert.match(change(EMPTY, { ...item, item: "Bronze Key" }) as string, /Pick an item/);
-  assert.match(change(EMPTY, { ...item, item: "Health Potion" }) as string, /Shops don't buy Health Potion/);
-  assert.match(change(EMPTY, { ...item, does: "3" }) as string, /isn't valid/);
-  assert.match(change(EMPTY, { ...item, keep: "30001" }) as string, /from 0 to 30,000/);
-  const items = list(MAX_LOOT_ITEMS).map((id) => ({ id, does: 1, keep: 0 }));
-  assert.match(change({ ...EMPTY, items }, item) as string, /at most 50/);
+  const item = { do: "items", add: "909", as: "2" };
+  assert.match(change(EMPTY, { ...item, add: "7000" }) as string, /isn't valid/);
+  assert.match(change(EMPTY, { ...item, add: "60010" }) as string, /Shops don't buy Health Potion/);
+  assert.match(change(EMPTY, { ...item, as: "3" }) as string, /isn't valid/);
+  assert.match(change(FULL, { do: "items", "keep-1": "30001" }) as string, /from 0 to 30,000/);
+  const many = list(MAX_LOOT_ITEMS).map((id) => ({ id, name: `Item ${id}`, sells: true }));
+  assert.match(lootSettingsChange({ ...EMPTY, items: many.map(({ id }) => ({ id, does: 1, keep: 0 })) }, BONUSES,
+    [...ITEMS, ...many], { ...item, "does-2": "0" }) as string, /at most 50/);
   assert.match(change(EMPTY, { do: "move" }) as string, /isn't valid/);
 });

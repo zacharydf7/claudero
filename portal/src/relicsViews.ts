@@ -6,7 +6,6 @@ import { hasOwnTimes, MIN_CLEARS, type Runs } from "./calc/runs.ts";
 import { haveIn } from "./crafting.ts";
 import type { Database } from "./database.ts";
 import { holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
-import { JOURNAL_STYLE } from "./journalViews.ts";
 import { bootsUpgrades, CANDY_CANE, MAX_RELIC_TRADE, type RelicBoots, relicClears, relicHours, type RelicInstance }
   from "./relics.ts";
 import type { AccountCharacter, ItemHolding, ItemStack, WebRequest } from "./store.ts";
@@ -101,8 +100,7 @@ export function relicsPage(data: RelicInstance[], db: Database, runs: Runs, view
           }</select></div>`, "Upgrade")}`
         : character ? html`<p class="muted">Put a pair on to upgrade it here.</p>` : ""}`;
   };
-  return html`<style>${raw(JOURNAL_STYLE)}</style>
-    ${error ? html`<p class="error">${error}</p>` : ""}
+  return html`${error ? html`<p class="error">${error}</p>` : ""}
     <p>Each Memory Instance pays its own relics at every clear. The guide who opens it trades them for the rewards below,
       one of them a unique found nowhere else. The <a href="/guide/relics">Relics guide</a> explains the runs.</p>
     <div class="card"><h2>Trading</h2>

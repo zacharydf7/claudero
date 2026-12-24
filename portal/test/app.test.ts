@@ -1470,7 +1470,9 @@ test("uniques_ShouldAskWhoGetsItAndSendThePurchase_WhenTheAccountHasTheMarks", a
   const cookie = await signIn();
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];
   store.marks.set(2000000, 500);
-  assert.match(await (await get("/uniques", cookie)).text(), /<a href="\/uniques\/buy\?item=61503">Buy<\/a>/);
+  const page = await (await get("/uniques", cookie)).text();
+  assert.match(page, /<a href="\/uniques\/buy\?item=61503">Buy<\/a>/);
+  assert.match(page, /\.journal-filters \{[^]*<nav class="journal-filters" aria-label="Character">/);
   assert.match(await (await get("/uniques/buy?item=61503", cookie)).text(), /You need 25 more Marks/);
   store.marks.set(2000000, 525);
   assert.match(await (await get("/uniques/buy?item=61503", cookie)).text(), /name="price" value="525"/);
@@ -3782,7 +3784,8 @@ test("lootFilters_ShouldCreateCopyEquipAndDeleteFilters_WhenGivenEachForm", asyn
   assert.equal((await post("/lootfilters", { name: "Endgame", from: "0" }, cookie)).headers.get("location"),
     "/lootfilters/2");
   assert.equal((await post("/lootfilters", { name: "endgame", from: "0" }, cookie)).status, 400);
-  await post("/lootfilters/2", { do: "item", item: "jellopy", does: "2", keep: "25" }, cookie);
+  await post("/lootfilters/2", { do: "items", add: "909", as: "1" }, cookie);
+  await post("/lootfilters/2", { do: "items", "does-909": "2", "keep-909": "25" }, cookie);
   await post("/lootfilters", { name: "Spare", from: "2" }, cookie);
   assert.deepEqual(store.filters.map((filter) => [filter.name, filter.settings]), [["Basic", ""],
     ["Endgame", "LootItemId:0:909,LootItemDo:0:102"], ["Spare", "LootItemId:0:909,LootItemDo:0:102"]]);
@@ -3811,19 +3814,35 @@ test("lootFilter_ShouldShowAndChangeOnlyItsAccountsFilter_WhenGivenItsPagesForms
     { accountId: 2000000, id: 1, name: "Endgame", isDefault: true, settings: "LootKeepOpt:0:9,LootKeepMin:0:10" },
     { accountId: 2000001, id: 2, name: "Theirs", isDefault: true, settings: "" }];
   const shown = await (await get("/lootfilters/1", cookie)).text();
-  assert.match(shown, /<td>MaxHP \+n%<\/td>\s*<td>10<\/td>[^]*name="option" value="9">Remove/);
-  assert.match(shown, /<option value="ATK \+n% against Formless monster">/);
-  assert.match(shown, /<option value="All monster materials">/);
-  const added = await post("/lootfilters/1", { do: "keep", bonus: "maxhp +n", least: "0" }, cookie);
-  assert.equal(added.headers.get("location"), "/lootfilters/1#keep");
-  await post("/lootfilters/1", { do: "unkeep", option: "9" }, cookie);
+  assert.match(shown, /<td>Max HP %<\/td>\s*<td><input type="number" name="least-9" value="10"/);
+  assert.match(shown, /value="9" disabled>Max HP % ✓<[^]*<b>Damage against a race<\/b>/);
+  assert.match(shown, /<td>All monster materials<\/td>\s*<td><select name="does-1"/);
+  assert.doesNotMatch(shown, /Jellopy<\/button>/);
+  const found = await (await get("/lootfilters/1?item=jello&bonus=race+formless", cookie)).text();
+  assert.match(found, /name="add" value="909">[^]*Jellopy<\/button>/);
+  assert.match(found, /<b>Damage against a race<\/b>\s*<div><button class="pick" name="add" value="97">/);
+  assert.match(await (await get("/lootfilters/1?item=zzz&bonus=zzz", cookie)).text(),
+    /Nothing found\.[^]*No bonus has that name\./);
+  // The page comes back to the same search, for adding another one.
+  const added = await post("/lootfilters/1", { do: "keep", bonus: "max hp", add: "1" }, cookie);
+  assert.equal(added.headers.get("location"), "/lootfilters/1?bonus=max+hp#keep");
+  await post("/lootfilters/1", { do: "keep", remove: "9" }, cookie);
   await post("/lootfilters/1", { do: "name", name: " Main " }, cookie);
   assert.deepEqual([store.filters[0].name, store.filters[0].settings], ["Main", "LootKeepOpt:0:1"]);
-  const refused = await post("/lootfilters/1", { do: "keep", bonus: "Cart", least: "0" }, cookie);
+  const refused = await post("/lootfilters/1", { do: "keep", "least-1": "-5" }, cookie);
   assert.equal(refused.status, 400);
-  assert.match(await refused.text(), /Pick a bonus from the list the search box shows\./);
+  assert.match(await refused.text(), /Minimum values are whole numbers/);
+  // A refused item leaves the search and what to add items as, and says why beside them.
+  const unsold = await post("/lootfilters/1", { do: "items", add: "909", as: "7", item: "jello" }, cookie);
+  assert.equal(unsold.status, 400);
+  assert.match(await unsold.text(),
+    /<p class="error">That change[^<]*<\/p>\s*<h3>Add items<\/h3>[^]*value="jello"[^]*Jellopy<\/button>/);
+  const sold = await post("/lootfilters/1", { do: "items", item: "jello", as: "2" }, cookie);
+  assert.equal(sold.headers.get("location"), "/lootfilters/1?item=jello&as=2#items");
+  assert.match(await (await get("/lootfilters/1?item=jello&as=2", cookie)).text(),
+    /<select name="as"[^>]*>(<option value="\d">[^<]*<\/option>){2}<option value="2" selected>/);
   const forms: Record<string, string>[] = [{ do: "name", name: "Mine" }, { do: "delete", confirm: "1" },
-    { do: "unkeep", option: "9" }];
+    { do: "keep", remove: "9" }];
   for (const form of forms) {
     assert.equal((await post("/lootfilters/2", form, cookie)).status, 404);
   }

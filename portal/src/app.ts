@@ -64,10 +64,10 @@ import { ATLAS_KINDS, type AtlasData, atlasKeys, atlasOffer, atlasProgress, tree
 import { atlasPage } from "./atlasViews.ts";
 import { bootsUpgrades, CANDY_CANE, isBoots, isRelicTrade, MAX_RELIC_TRADE, type RelicInstance } from "./relics.ts";
 import { relicsPage } from "./relicsViews.ts";
-import { loadLootItems, lootFilterName, lootSettingsChange, lootSettingsText, MAX_LOOT_FILTERS, parseLootSettings }
-  from "./lootFilter.ts";
-import { lootFilterCard, lootFilterDeletePage, lootFilterPage, lootFiltersPage, lootKeepChoices }
-  from "./lootFilterViews.ts";
+import { ITEM_DO, loadLootItems, lootFilterName, lootSettingsChange, lootSettingsText, MAX_LOOT_FILTERS,
+  parseLootSettings } from "./lootFilter.ts";
+import { lootFilterCard, lootFilterDeletePage, lootFilterPage, lootFiltersPage, lootKeepGroups,
+  type LootSearch } from "./lootFilterViews.ts";
 import { marketCard, marketPage, SALES_SHOWN } from "./marketViews.ts";
 import type { ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
@@ -181,7 +181,7 @@ export function createApp(options: AppOptions): Hono<Env> {
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const copies = albumCopies(bonuses.album, crafting.originals);
   const elites = new Set([...copies.values()].filter((copy) => copy.rank === 5).map((copy) => copy.card));
-  const keepChoices = lootKeepChoices(database, crafting.families);
+  const keepGroups = lootKeepGroups(database, crafting.families);
   const lootItems = loadLootItems(database);
   const limiter = options.limiter ?? new FailedLoginLimiter();
   const app = new Hono<Env>();
@@ -814,13 +814,20 @@ export function createApp(options: AppOptions): Hono<Env> {
     return c.redirect(wholeNumber(form.back) ? `/characters/${form.back}#lootfilter` : "/lootfilters#characters");
   });
 
-  const showLootFilter = async (c: Context<Env>, error: string | null = null) => {
+  // What a filter's page searches for, from its address or one of its forms.
+  const lootSearch = ({ item, bonus, as }: Record<string, unknown>): LootSearch => ({
+    item: typeof item === "string" ? item : "", bonus: typeof bonus === "string" ? bonus : "",
+    as: typeof as === "string" && as in ITEM_DO ? Number(as) : undefined });
+
+  // A filter's page. After a change it refused, `form` is that change and `message` says why.
+  const showLootFilter = async (c: Context<Env>, refused?: { form: Record<string, unknown>; message: string }) => {
     const { accountId } = me(c);
     const [filters, characters] = await Promise.all([store.lootFilters(accountId), store.accountCharacters(accountId)]);
     const filter = filters.find(({ id }) => id === Number(c.req.param("filter")));
     if (!filter) return notFound(c);
-    return page(c, filter.name, lootFilterPage(filter, characters, database, keepChoices, lootItems, error),
-      error ? 400 : 200);
+    return page(c, filter.name, lootFilterPage(filter, characters, database, keepGroups, lootItems,
+      lootSearch(refused?.form ?? c.req.query()),
+      refused ? { form: String(refused.form.do), message: refused.message } : null), refused ? 400 : 200);
   };
 
   app.get("/lootfilters/:filter", (c) => showLootFilter(c));
@@ -834,7 +841,9 @@ export function createApp(options: AppOptions): Hono<Env> {
     const filter = filters.find(({ id }) => id === Number(c.req.param("filter")));
     if (!filter) return notFound(c);
     if (form.do === "delete") {
-      if (filter.isDefault) return showLootFilter(c, "Make another filter the default before you delete this one.");
+      if (filter.isDefault) {
+        return showLootFilter(c, { form, message: "Make another filter the default before you delete this one." });
+      }
       if (form.confirm !== "1") {
         return page(c, "Delete a loot filter", lootFilterDeletePage(filter, await store.accountCharacters(accountId),
           filters.find(({ isDefault }) => isDefault)!));
@@ -845,15 +854,18 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (form.do === "default") await store.setDefaultLootFilter(accountId, filter.id);
     else if (form.do === "name") {
       const named = lootFilterName(form.name, filters, filter);
-      if (typeof named === "string") return showLootFilter(c, named);
+      if (typeof named === "string") return showLootFilter(c, { form, message: named });
       await store.changeLootFilter(accountId, filter.id, named);
     } else {
-      const changed = lootSettingsChange(parseLootSettings(filter.settings), keepChoices, lootItems, form);
-      if (typeof changed === "string") return showLootFilter(c, changed);
+      const changed = lootSettingsChange(parseLootSettings(filter.settings), keepGroups, lootItems, form);
+      if (typeof changed === "string") return showLootFilter(c, { form, message: changed });
       await store.changeLootFilter(accountId, filter.id, { settings: lootSettingsText(changed) });
     }
-    const card = { gear: "#gear", item: "#items", unitem: "#items", keep: "#keep", unkeep: "#keep" }[String(form.do)] ?? "";
-    return c.redirect(`/lootfilters/${filter.id}${card}`);
+    // The search stays, for adding another item or bonus it found.
+    const { item, bonus, as } = lootSearch(form);
+    const search = new URLSearchParams(item ? { item, as: String(as ?? 1) } : bonus ? { bonus } : {});
+    const card = ["gear", "items", "keep"].includes(String(form.do)) ? `#${form.do}` : "";
+    return c.redirect(`/lootfilters/${filter.id}${search.size ? `?${search}` : ""}${card}`);
   });
 
   // The account's character the path names, if it has it.

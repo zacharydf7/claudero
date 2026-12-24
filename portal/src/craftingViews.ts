@@ -13,7 +13,7 @@ import { MARKS, MARKS_SOURCES, type MarksSource, savedMarks } from "./calc/marks
 import { savedMaterials } from "./calc/pace.ts";
 import type { Database } from "./database.ts";
 import { facts, holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
-import { JOURNAL_STYLE, meter } from "./journalViews.ts";
+import { meter } from "./journalViews.ts";
 import { jobName } from "./jobs.ts";
 import type { LooksData } from "./looks.ts";
 import type { AccountCharacter, ItemHolding, ItemStack, WebRequest } from "./store.ts";
@@ -1060,7 +1060,7 @@ export function craftingPage(data: CraftingData, db: Database, pick: CraftingPic
     ["bonuses", "Bonuses by gear", bonusesCard(data, db, pick, character ?? null)],
     ["refining", "Refining", html`${refiningCard(data, db)}${supplyCard(db)}`],
     ["marks", "Marks", marksCard(data, db, character ?? null, arsenal?.marks ?? 0)]];
-  return html`<style>${raw(JOURNAL_STYLE)}${raw(STYLE)}</style>
+  return html`<style>${raw(STYLE)}</style>
     ${error ? html`<p class="error">${error}</p>` : ""}
     <p>The Artisan in every camp does this work; the <a href="/guide/crafting">Crafting guide</a> explains each
       step.</p>
