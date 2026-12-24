@@ -88,12 +88,14 @@ but not the prices, hits 40% harder and drops twice as much.
 ## Pale Crypt F2
 
 Stairs in the north hall lead down. Here the dead are weighed: each **Pardoned** you kill goes into one pan, and each
-**Condemned** into the other. The statue north of the stairs shows the count.
+**Condemned** into the other. The count shows over your head whenever it changes, and if the
+pans aren't level, it tells you which side to kill.
 
-- **Within 5 of each other:** 15% more EXP and drops, and 8 pennies for every ten in both pans.
-- **More than 10 apart:** the side with fewer hits you 30% harder, and three more of them come every 15 seconds.
+- **Within 10 of each other:** 15% more EXP and drops, and 8 pennies for every ten in both pans.
+- **More than 20 apart:** the side with fewer hits you 30% harder, and three more of them come every 15 seconds.
 
-Everybody on the floor shares the scales, and they empty when nobody's left.
+Everybody on the floor shares the scales. When nobody's left, they keep their count for 10 minutes, so you can die or
+restock and come back to it.
 
 - **Everywhere:** Pardoned Pilgrims and Condemned Pairs.
 - **The west wing:** Pardoned Blades.
@@ -103,9 +105,9 @@ Everybody on the floor shares the scales, and they empty when nobody's left.
 The Condemned are Dark, so Holy damage hurts them most. The Pardoned are Neutral, except the Choristers: they're Holy, so
 Dark hurts them most.
 
-**The False Chooser** comes down to the dais in the middle when there are 40 in each pan and they're level. She takes 10%
-more damage while the pans are even, and 8% less for each one they're apart. Every 25 seconds she adds 4 to one pan, and
-calls three of the dead who'd even it out.
+**The False Chooser** comes down to the dais in the middle when there are at least 40 in each pan and they're level. She
+takes 10% more damage while the pans are even, and 4% less for each one they're apart. Every 25 seconds she adds 4 to one
+pan, and calls three of the dead who'd even it out. If nobody fights her for 3 minutes, she heals and waits on the dais.
 
 All five of Soulfall's bosses are back 20 to 25 minutes after they're beaten.
 

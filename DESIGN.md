@@ -859,8 +859,9 @@ to the next, so a new player always knows where to go and never has to look up a
   every ten wake sleepers near the kill and are 4% more EXP and drops. On the crypt's first floor six ledgers each give
   something and take something (PaleAltar), three at most at once, and pay for being held. On its second the killed drop
   into two pans, the Pardoned and the Condemned (PaleScales): level is worth more EXP and drops, and the side that falls
-  behind hits harder and sends for help. All five pay Ferry Pennies, which the Ferryman of the Dead trades for Gold Keys,
-  Warding Seals and Soulfall Tempering Stones.
+  behind hits harder and sends for help. The pans keep their count for 10 minutes after the last player
+  leaves. All five pay Ferry Pennies, which the Ferryman of the Dead trades for Gold Keys, Warding Seals and Soulfall
+  Tempering Stones.
 - Their bosses answer to the same rules. Thrice-Hanged Jack gets up four times. The Toll-Taker waits out of sight until
   somebody carries 40 souls, takes them two at a time and gives them back double when he dies. Captain Hark comes up at
   100 kills in a row and can hardly be hurt by anybody without a chain. The Black Broker comes for whoever brings three

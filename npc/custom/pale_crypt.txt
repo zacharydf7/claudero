@@ -338,23 +338,26 @@ a4_crypt01,146,263,4	script	The Broker's Offer#pb	4_VR_BOOK_RED,{
 
 //===== The scales ===========================================
 // Each of the second floor's dead that's killed drops into a pan: the Pardoned (31591 to 31593) into the first, the
-// Condemned (31594 and 31595) into the second ($@Pan). Within .Even of each other they're level: 15% more EXP and
-// drops, and pennies whenever both have another ten (F_ScaleKill). More than .Tilt apart, the side that's behind is
+// Condemned (31594 and 31595) into the second ($@Pan). Within $@ScaleEven of each other they're level: 15% more EXP
+// and drops, and pennies whenever both have another ten (F_ScaleKill). More than .Tilt apart, the side that's behind is
 // angry: its dead hit 30% harder, and more of them come every .MoreEvery seconds. Level with .Full in both, the False
 // Chooser comes down. She takes less damage the further apart the pans are, and every .ThumbEvery seconds she drops
 // .Thumb hearts into one of them and calls the dead that would even it out. Players see it as @ScaleSaw: 1 level, 2 the
-// Pardoned angry, 3 the Condemned, 4 neither.
+// Pardoned angry, 3 the Condemned, 4 neither. Everyone on the floor sees the count over their head when it changes. The
+// pans keep it for .KeepFor seconds after the last player leaves, also while she's up. That covers a lone player's Fly
+// Wing too: getmapusers leaves out a player who is still loading the map.
 -	script	PaleScales	-1,{
 OnInit:
 	.Map$ = "a4_crypt02";
-	$@ScaleEven = 5;
-	.Tilt = 10;
+	$@ScaleEven = 10;
+	.Tilt = 20;
+	.KeepFor = 600;
 	.MoreEvery = 15;
 	.MostCalled = 12;
 	.Full = 40;
 	.ThumbEvery = 25;
 	.Thumb = 4;
-	.Quits = 180;
+	.HealsAfter = 180;
 	setarray .Pardoned, 31591, 31591, 31592, 31593;
 	setarray .Condemned, 31594, 31594, 31594, 31595;
 	setarray .Says$[1], "The pans hang level, and the whole floor goes easy on you.",
@@ -365,7 +368,13 @@ OnInit:
 
 OnTimer1000:
 	initnpctimer;
-	if (!getmapusers(.Map$) && !.Up) {
+	.@users = getmapusers(.Map$);
+	if (.@users)
+		.Seen = gettimetick(2);
+	if (!.@users && gettimetick(2) >= .Seen + .KeepFor) {
+		if (.Up)
+			callsub S_Rested;
+		.Up = 0;
 		$@Pan[0] = $@Pan[1] = 0;
 		.Time = 0;
 		.@n = callsub(S_Called);
@@ -374,12 +383,17 @@ OnTimer1000:
 		deletearray .Called;
 		end;
 	}
+	if (!.@users && !.Up)
+		end;
 	.Time++;
 	.@off = $@Pan[0] - $@Pan[1];
 	.@apart = max(.@off, -.@off);
 	.@state = .@apart <= $@ScaleEven ? 1 : .@off < -.Tilt ? 2 : .@off > .Tilt ? 3 : 4;
 	if ($@Pan[0] + $@Pan[1] == 0)
 		.@state = 4;
+	.@count$ = "Pardoned " + $@Pan[0] + ", Condemned " + $@Pan[1];
+	if (.@apart > $@ScaleEven)
+		.@count$ += .@off < 0 ? ": kill Pardoned" : ": kill Condemned";
 	.@more = .@state != 1 && .@state != 4 && !.Up && .Time % .MoreEvery == 0;
 	.@n = getmapunits(BL_PC, .Map$, .@aids);
 	.@pick = -1;
@@ -387,6 +401,9 @@ OnTimer1000:
 		.@pick = rand(.@n);	// not in a ?:, which works out both sides: rand(0) ends the script
 	for (.@i = 0; .@i < .@n; .@i++) {
 		attachrid .@aids[.@i];
+		if ($@Pan[0] + $@Pan[1] && (!@ScaleSaw || @ScaleCount$ != .@count$))
+			showscript .@count$, getcharid(3), SELF;
+		@ScaleCount$ = .@count$;
 		if (@ScaleSaw != .@state) {
 			@ScaleSaw = .@state;
 			callfunc "F_Laden";
@@ -439,13 +456,23 @@ S_Chooser:
 	if (.@mob[UMOB_HP] <= 0) {
 		if (.Up) {
 			callfunc "F_BroodLeft", .Up, true;
-			$@Pan[0] = $@Pan[1] = 0;
+			// The server takes her off a floor that's been empty for 5 minutes. That's not a win: only one who's been
+			// killed still has her ID.
+			if (.@boss) {
+				$@Pan[0] = $@Pan[1] = 0;
+				mapannounce .Map$, "Both pans swing up, empty. The scales start again from nothing.", bc_map, 0x99DDEE;
+			}
 			.Up = 0;
-			mapannounce .Map$, "Both pans swing up, empty. The scales start again from nothing.", bc_map, 0x99DDEE;
 		}
 		.Under = 0;
+		.@full = $@Pan[0] >= .Full && $@Pan[1] >= .Full && .@apart <= $@ScaleEven;
+		if (.@full && !.Told)
+			mapannounce .Map$, "The pans hang level, but the dais is empty. The False Chooser is still getting over " +
+				"her last fight. Keep the pans level, and she'll come down when she's recovered.", bc_map, 0xFFEEAA;
+		.Told = .@full;
 		return;
 	}
+	.Told = false;
 	if (.Up != .@boss) {
 		if (.Under != .@boss) {
 			callfunc "F_BossHide", .@boss, .Map$, 146, 195;
@@ -460,20 +487,17 @@ S_Chooser:
 			"up to say who goes where.", bc_map, 0xFFEEAA;
 		return;
 	}
-	.@takes = 110 - 8 * .@apart;
+	.@takes = 110 - 4 * .@apart;
 	if (.@takes < 30)
 		.@takes = 30;
 	if (.@mob[UMOB_DAMAGETAKEN] != .@takes)
 		setunitdata .@boss, UMOB_DAMAGETAKEN, .@takes;
 	if (!.@mob[UMOB_TARGETID]) {
-		if (++.Idle < .Quits)
-			return;
-		callfunc "F_BroodLeft", .@boss, true;
-		setunitdata .@boss, UMOB_HP, .@mob[UMOB_MAXHP];
-		$@Pan[0] = $@Pan[1] = 0;
-		.Up = 0;
-		mapannounce .Map$, "Nobody's left to choose from. The False Chooser empties both pans and leaves the dais.",
-			bc_map, 0xFFEEAA;
+		if (++.Idle == .HealsAfter) {
+			callsub S_Rested;
+			mapannounce .Map$, "Nobody's left to choose from. The False Chooser folds her borrowed wings and waits. " +
+				"Her wounds are gone.", bc_map, 0xFFEEAA;
+		}
 		return;
 	}
 	.Idle = 0;
@@ -486,6 +510,15 @@ S_Chooser:
 	mapannounce .Map$, "She puts her thumb on the scales: " + .Thumb + " more " + (.@k ? "Condemned" : "Pardoned") +
 		". It's " + $@Pan[0] + " Pardoned to " + $@Pan[1] + " Condemned.", bc_map, 0xFFEEAA;
 	return;
+
+// S_Rested: the fight with her is over without a winner, so she's whole again and alone.
+S_Rested:
+	callfunc "F_BroodLeft", .Up, true;
+	if (unitexists(.Up)) {
+		getunitdata .Up, .@mob;
+		setunitdata .Up, UMOB_HP, .@mob[UMOB_MAXHP];
+	}
+	return;
 }
 a4_crypt02,1,1,0	script	#palescales	HIDDEN_NPC,{
 	end;
@@ -497,12 +530,17 @@ a4_crypt02,142,56,4	script	The Scales#ps	4_F_08_STATUE,{
 	next;
 	mes "[The Scales]";
 	mes "^777777Somebody has carved the rules around the base:^000000";
-	mes "Whoever you put down goes in a pan. Keep the pans within 5 of each other, and everything here gives you " +
-		"more, with pennies for every ten in both.";
-	mes "Let them get more than 10 apart, and the side that's behind gets angry, and sends for help.";
+	mes "Whoever you put down goes in a pan. Keep the pans within " + $@ScaleEven + " of each other, and " +
+		"everything here gives you more, with pennies for every ten in both.";
+	mes "Let them get more than " + getvariableofnpc(.Tilt, "PaleScales") + " apart, and the side " +
+		"that's behind gets angry, and sends for help.";
 	next;
 	mes "[The Scales]";
-	mes "At forty and forty, level, the Chooser comes down. She's only as strong as the pans are uneven.";
+	.@full = getvariableofnpc(.Full, "PaleScales");
+	mes "At " + .@full + " and " + .@full + ", level, the Chooser comes down. She's only as strong as the " +
+		"pans are uneven.";
+	mes "The pans remember. Leave, or fall, and they keep their count for " +
+		getvariableofnpc(.KeepFor, "PaleScales") / 60 + " minutes.";
 	close;
 }
 
@@ -719,8 +757,8 @@ a4_crypt02,150,32,4	script	Nib#crypt	20939,{
 			"and wrote herself in at the top as the one who chooses.";
 		next;
 		mes "[Nib]";
-		mes "She's on the dais in the middle, in Her Majesty's spare wings. She only comes down when the scales are " +
-			"level with ^0000FF40 in each pan^000000. The statue up ahead has the rules on it.";
+		mes "She's on the dais in the middle, in Her Majesty's spare wings. She only comes down when the scales " +
+			"are level with at least ^0000FF40 in each pan^000000. The statue up ahead has the rules on it.";
 		mes "Make her stop. Then come and tell me what to do with the list.";
 		close;
 	}

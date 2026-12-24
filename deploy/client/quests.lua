@@ -1404,7 +1404,7 @@ QuestInfoList[94012] = {
 QuestInfoList[94013] = {
 	Title = "The Last List: The One Who Chose",
 	Description = {
-		"The last name on the list is Ysmay, the Queen's other clerk, who wrote herself in as the one who chooses. On the Pale Crypt's second floor, keep the scales level until there are 40 in each pan, and defeat the False Chooser when she comes down to the dais in the middle. Then tell Nib, by the stairs, what to do with the list."
+		"The last name on the list is Ysmay, the Queen's other clerk, who wrote herself in as the one who chooses. On the Pale Crypt's second floor, each Pardoned you kill goes into one pan of the scales, and each Condemned into the other. Get at least 40 into each pan, within 10 of each other. The count shows over your head, and the scales keep it for 10 minutes after everyone leaves. Defeat the False Chooser when she comes down to the dais in the middle. Then tell Nib, by the stairs, what to do with the list."
 	},
 	Summary = "Pale Crypt F2"
 }

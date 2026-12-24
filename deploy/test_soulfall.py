@@ -55,11 +55,20 @@ class SoulfallTests(unittest.TestCase):
         for text in (f'Within {number("$@ScaleEven", CRYPT)} of each other',
                      f'More than {number(".Tilt", CRYPT)} apart',
                      f'more of them come every {number(".MoreEvery", CRYPT)} seconds',
-                     f'when there are {number(".Full", CRYPT)} in each pan',
+                     f'when there are at least {number(".Full", CRYPT)} in each pan',
+                     f'keep their count for {number(".KeepFor", CRYPT) // 60} minutes',
+                     f'fights her for {number(".HealsAfter", CRYPT) // 60} minutes',
+                     f'{re.search(r"110 - (\d+) \* .@apart", CRYPT)[1]}% less for each one',
                      f'Every {number(".ThumbEvery", CRYPT)} seconds she adds {number(".Thumb", CRYPT)} to one pan',
                      f'he stops for {number(".OfferFor", CRYPT)} seconds',
                      f"he's gone for {number('.Rest', CRYPT) // 60} minutes"):
             self.assertIn(text, GUIDE)
+
+    def test_scales_quest_should_give_the_scripts_numbers_when_called(self):
+        quests = (ROOT / 'deploy/client/quests.lua').read_text(encoding='utf-8')
+        self.assertIn(f'at least {number(".Full", CRYPT)} into each pan', quests)
+        self.assertIn(f'within {number("$@ScaleEven", CRYPT)} of each other', quests)
+        self.assertIn(f'the scales keep it for {number(".KeepFor", CRYPT) // 60} minutes', quests)
 
     def test_player_stat_events_should_run_once_when_given_scripts_with_copies(self):
         # Each copy of a script runs its events, so a bonus given in one would count once for every copy.
