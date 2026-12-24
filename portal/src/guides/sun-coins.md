@@ -42,6 +42,7 @@ your three jobs and how far along they are.
   Wells](/guide/wells).
 - **5 Hush Wax**, for Chittering Canyon: 1 coin.
 - **2 Masking Musk**, for the Burrow: 1 coin.
+- **3 Cooling Draughts**, for the [Sun King's Descent](/guide/descent): 1 coin.
 - **5 of one map's material:** 3 coins. She has one material for each area from the Sunscorch Flats to the Sun King's
   Sanctum, and sells the ones for areas your account has been to.
 - **A Sunwalker piece:** 40 coins and materials from two maps. There are four, only for looks. See the [guide to the

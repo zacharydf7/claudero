@@ -294,8 +294,10 @@ S_Oil:
 		if (!.@feet[.@i] || !attachrid(.@aids[.@i]))
 			continue;
 		if (Hp && .@feet[.@i] == 2) {
-			specialeffect2 EF_FIREHIT;
-			percentheal -.FireHurt, 0;
+			if (!isequipped(61628)) {	// Lava-Walker Boots
+				specialeffect2 EF_FIREHIT;
+				percentheal -.FireHurt, 0;
+			}
 		} else if (Hp)
 			sc_start SC_SLOWDOWN, 1500, 150, 10000, SCSTART_NOAVOID;
 		detachrid;

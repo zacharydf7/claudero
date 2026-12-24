@@ -1013,6 +1013,11 @@ OnNPCKillEvent:
 			specialeffect2 EF_HASTEUP;
 		}
 	}
+	// Sunforged
+	if (isequipped(62065, 62066, 62067)) {
+		if (rand(100) < 15)
+			bonus_script "{ bonus bAtkRate,8; bonus bMatkRate,8; }", 6, 1|8|1024, 1;
+	}
 	// Bloodsworn Regalia
 	if (isequipped(62031, 62032, 62033, 62034)) {
 		percentheal 2, 0;
@@ -1772,6 +1777,8 @@ OnInit:
 	.Rolls$[61305] = "5 7 14 1 440 880 20 30 50";
 	.Rolls$[61306] = "1 550 1100 21 8 12 22 22 44";
 	.Rolls$[61307] = "3 9 18 18 22 44 24 8 16";
+	.Rolls$[61627] = "5 9 18 1 550 1100 21 8 12";
+	.Rolls$[61628] = "4 8 16 22 20 40 1 495 990";
 	.Rolls$[61308] = "6 9 18 2 100 200 170 11 17";
 	.Rolls$[61309] = "5 9 18 1 550 1100 20 40 60";
 	.Rolls$[61310] = "1 550 1100 21 8 12 5 9 18";

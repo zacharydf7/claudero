@@ -79,10 +79,10 @@ OnInit:
 	setarray .Cost31241, 60657, 3;	// Pharaoh's Shade
 	// a2_fild08: Vizier's Seal
 	setarray .Cost31707, 60662, 3;	// The Last Vizier
-	// a2_dun02: Ashen Scale
-	setarray .Cost31250, 60097, 10;	// Molten Salamander
-	// a2_dun03: Ashen Scale
-	setarray .Cost31251, 60097, 15;	// Ember Wyrm
+	// a2_dun02: Salamander Tongue
+	setarray .Cost31250, 60665, 3;	// Molten Salamander
+	// a2_dun03: Burnt Horn
+	setarray .Cost31251, 60666, 3;	// Cinderhorn
 	// a2_dun04: Gilt Rivet
 	setarray .Cost31006, 60100, 10;	// Sun King
 	// The Glassfall (a2_glass01 and 02): Fused Glass, Prism Dust, Storm Shard, Glass-Studded Pelt

@@ -189,8 +189,9 @@ function	script	F_MarkPlayers	{
 	return .@marks;
 }
 
-// F_Line <map>, <x1>, <y1>, <x2>, <y2>, <percent>, <text>: an attack along a line that hits every living player within
-// a cell of it for <percent> of their Max HP, and tells them why.
+// F_Line <map>, <x1>, <y1>, <x2>, <y2>, <percent>, <text>{, <lava>}: an attack along a line that hits every living player
+// within a cell of it for <percent> of their Max HP, and tells them why. With <lava>, what they have against the Descent's
+// fire helps (F_Cooled in descent.txt).
 function	script	F_Line	{
 	.@x1 = getarg(1);
 	.@y1 = getarg(2);
@@ -206,9 +207,10 @@ function	script	F_Line	{
 			if (distance(.@px, .@py, .@x1 + .@dx * .@s / .@len, .@y1 + .@dy * .@s / .@len) <= 1)
 				break;
 		}
-		if (Hp && .@s <= .@len) {
+		.@hurt = getarg(7, false) ? callfunc("F_Cooled", getarg(5), true) : getarg(5);
+		if (Hp && .@s <= .@len && .@hurt) {
 			specialeffect2 EF_BASH;
-			percentheal -getarg(5), 0;
+			percentheal -.@hurt, 0;
 			dispbottom getarg(6), 0xFFAA66;
 		}
 		detachrid;

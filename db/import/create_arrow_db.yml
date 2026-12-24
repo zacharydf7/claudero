@@ -224,6 +224,10 @@ Body:
     Make:
       - Item: Stun_Arrow
         Amount: 10
+  - Source: Drudge_Rivet
+    Make:
+      - Item: Steel_Arrow
+        Amount: 15
   - Source: Brimstone_Lump
     Make:
       - Item: Poison_Arrow

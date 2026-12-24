@@ -31,6 +31,7 @@ a2_fild04	mapflag	loadevent
 a2_fild05	mapflag	loadevent
 a2_dun01	mapflag	loadevent
 a2_dun02	mapflag	loadevent
+a2_dun02	mapflag	fog
 a2_dun03	mapflag	loadevent
 a2_dun04	mapflag	loadevent
 a2_glass01	mapflag	loadevent
@@ -330,26 +331,33 @@ a2_fild08,205,245,34,12	monster	Tomb Charger	31236,12,30000
 a2_fild08,205,281,14,20	monster	Tomb Charger	31236,10,30000
 a2_fild08,205,248,5,5	boss_monster	The Last Vizier	31707,1,1350000,450000
 
-// Sun King's Descent (49-54): its own monsters (db/import/mob_db.yml), the fire that guards the way down.
-// Ember Wisps strike with fire, Cinder Scorpions poison and strike with fire, Furnace Hounds strike twice and strike
-// with fire, Sun Djinns cast Fire Bolt, Ash Drakes breathe fire and stun, Pyre Spirits cast Fire Ball and blind, Brand
-// Imps strike with fire and cast Fire Wall, and Magma Colossi strike with fire, stun and pierce armor.
-a2_dun01,0,0	monster	Ember Wisp	31242,25
-a2_dun01,0,0	monster	Cinder Scorpion	31243,25
-a2_dun01,0,0	monster	Furnace Hound	31244,20
-a2_dun02,0,0	monster	Cinder Scorpion	31243,20
-a2_dun02,0,0	monster	Sun Djinn	31245,20
-a2_dun02,0,0	monster	Ash Drake	31246,15
-a2_dun02,0,0	monster	Ember Wisp	31242,15
-a2_dun03,0,0	monster	Sun Djinn	31245,20
-a2_dun03,0,0	monster	Ash Drake	31246,20
-a2_dun03,0,0	monster	Pyre Spirit	31247,15
-a2_dun03,0,0	monster	Brand Imp	31248,8
-a2_dun03,0,0	monster	Magma Colossus	31249,6
-// Two rare ones respawn slowly: the Molten Salamander on F2 every 10 minutes and the Ember Wyrm on F3
-// every 15.
-a2_dun02,0,0	boss_monster	Molten Salamander	31250,1,600000
-a2_dun03,0,0	boss_monster	Ember Wyrm	31251,1,900000
+// Sun King's Descent (49-54, #224), the fire that guards the way down. Its ceilings, its smoke, its vents and its bosses'
+// fights are in descent.txt. F1, the Workings: Ember Wisps, which strike with fire, are everywhere. Cinder Scorpions,
+// which poison and strike with fire, dig in the ore veins in the northeast, Forge Drudges, which pierce armor, haul along
+// the cart tracks in the middle, and Furnace Hounds, which strike twice and with fire, keep the forges in the south.
+a2_dun01,0,0	monster	Ember Wisp	31242,45
+a2_dun01,225,195,40,28	monster	Cinder Scorpion	31243,26,10000
+a2_dun01,128,160,36,26	monster	Forge Drudge	31710,10,15000
+a2_dun01,205,118,42,20	monster	Forge Drudge	31710,14,15000
+a2_dun01,125,62,42,24	monster	Furnace Hound	31244,20,20000
+// F2, the Ash Halls: Cinder Scorpions are everywhere, Sun Djinns in the northeast, Ember Wisps in the middle and the
+// east, and Ash Drakes, which breathe fire and stun, in the smoke in the west. The Molten Salamander is in the southwest.
+a2_dun02,0,0	monster	Cinder Scorpion	31243,45
+a2_dun02,165,180,45,20	monster	Sun Djinn	31245,22,15000
+a2_dun02,110,70,30,28	monster	Ember Wisp	31242,12,10000
+a2_dun02,190,110,20,28	monster	Ember Wisp	31242,10,10000
+a2_dun02,70,122,45,24	monster	Ash Drake	31246,18,20000
+a2_dun02,62,45,5,5	boss_monster	Molten Salamander	31250,1,600000
+// F3, the Magma Heart: Sun Djinns and Ash Drakes are everywhere, Pyre Spirits, which cast Fire Ball and blind, in the two
+// halls of vents in the east, Brand Imps, which strike with fire and cast Fire Wall, in the west, and Magma Colossi, which
+// strike with fire, stun and pierce armor, in the southwest. Cinderhorn is in the south.
+a2_dun03,0,0	monster	Sun Djinn	31245,45
+a2_dun03,0,0	monster	Ash Drake	31246,26,15000
+a2_dun03,225,220,38,34	monster	Pyre Spirit	31247,13,10000
+a2_dun03,235,95,30,38	monster	Pyre Spirit	31247,13,10000
+a2_dun03,100,205,45,18	monster	Brand Imp	31248,14,15000
+a2_dun03,66,72,40,38	monster	Magma Colossus	31249,8,45000
+a2_dun03,200,45,5,5	boss_monster	Cinderhorn	31251,1,1200000
 
 // The Sun King's Sanctum (53-56), the act's best experience, with the act's boss every 5 to 7.5 minutes at the
 // top of the hall. Its own Sun Courtiers cast Fire Bolt and put foes to sleep, and its Gilded Sentinels stun and

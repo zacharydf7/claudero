@@ -4,7 +4,7 @@ A valley where the dead still march in step, for levels 47 to 52. Pick your figh
 comes.
 
 The [Mirage Oasis](/guide/oasis) leads in from the southwest, and the [Windswept Wastes](/guide/wastes) from the west
-and from the east. The way north goes down into the Sun King's Descent, and the way south is the
+and from the east. The way north goes down into the [Sun King's Descent](/guide/descent), and the way south is the
 [Kings' Road](/guide/road), back to Dunewatch.
 
 ## The squads

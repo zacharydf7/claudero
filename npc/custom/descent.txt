@@ -1,0 +1,914 @@
+//===== The Sun King's Descent ===============================
+//= What happens on the Descent's three floors (a2_dun01 to a2_dun03, act2.txt, #224):
+//= - F1, the Workings: cracked ceilings that come down on whoever stands under them, monsters too. The Wisps and
+//=   Scorpions burn whoever they touch, and the Hounds breathe fire.
+//= - F2, the Ash Halls: smoke that hides players from the Ash Drakes, and the Molten Salamander.
+//= - F3, the Magma Heart: vents that go off in a fixed order, Colossi that slam, Pyre Spirits that burst, and
+//=   Cinderhorn.
+//= - Bashir's Tools of the Trade (92061) and what he makes, and the last Sunkeeper's Breathing Room (92062) and his
+//=   Cooling Draughts.
+//============================================================
+
+// F_Cooled <percent>{, <lava>}: how much of <percent> the Descent's fire does to the attached player: half after a
+// Cooling Draught (@cooltill), and nothing in Lava-Walker Boots when it's lava or burning ground.
+function	script	F_Cooled	{
+	if (getarg(1, false) && isequipped(61628))
+		return 0;
+	return @cooltill > gettimetick(2) ? (getarg(0) + 1) / 2 : getarg(0);
+}
+
+// F_Heat <account ID>, <percent>, <text>: the Descent's fire hits a player for <percent> of their Max HP, and tells
+// them why.
+function	script	F_Heat	{
+	attachrid getarg(0);
+	.@hurt = callfunc("F_Cooled", getarg(1));
+	detachrid;
+	callfunc "F_Struck", getarg(0), .@hurt, getarg(2);
+	return;
+}
+
+// F_HeatBurst <map>, <x>, <y>, <range>, <percent>, <text>: F_Heat for every living player within <range> cells of the
+// point.
+function	script	F_HeatBurst	{
+	.@n = getareaunits(BL_PC, getarg(0), getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3),
+		getarg(2) + getarg(3), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		callfunc "F_Heat", .@aids[.@i], getarg(4), getarg(5);
+	return;
+}
+
+-	script	Descent	-1,{
+OnInit:
+	setarray .Map$, "a2_dun01", "a2_dun02", "a2_dun03";
+	// F1: the cracks in the ceiling, each open for 5x5 cells around
+	setarray .CrackX, 102, 112, 131, 148, 163, 164, 168, 179, 193, 194, 199, 224, 239, 247;
+	setarray .CrackY, 134, 148, 147, 165, 161, 123, 98, 112, 135, 119, 103, 115, 118, 136;
+	.Cracks = getarraysize(.CrackX);
+	.FallAfter = 2;	// seconds
+	.CrackRest = 60;
+	// Percent of Max HP, like the other .…Hurt here
+	.RockHurt = 12;
+	.BurnFor = 3;	// seconds a touch burns for, at 1 percent a second for each stack
+	.BurnStacks = 3;
+	.TouchEvery = 10;	// seconds before the same Wisp or Scorpion does it again
+	// What the Hounds and the Colossi do once, when a player comes close: at how many cells, and how soon after
+	.BreathAt = 4;
+	.BreathAfter = 1;
+	.BreathHurt = 8;
+	.SlamAt = 3;
+	.SlamAfter = 2;
+	.SlamHurt = 12;
+	.TellEvery = 30;	// seconds before the same one does it again
+	// F2: how far an Ash Drake sees in the smoke, what one that hasn't seen anybody takes, and its own smoke
+	.SeesAt = 4;
+	.AmbushTakes = 200;
+	.SmokeReach = 5;
+	.SmokeFor = 8;
+	// The Molten Salamander's line of lava, and its dive
+	.LavaEvery = 15;
+	.LavaLong = 7;
+	.LavaFor = 5;
+	.LavaHurt = 9;
+	.LavaBurn = 3;
+	.DiveFor = 5;
+	// F3: the vents, .Vents in each chamber (north, then south), one after the other
+	setarray .VentX, 193, 211, 213, 222, 239, 249, 253, 255, 212, 213, 225, 227, 230, 238, 242, 256;
+	setarray .VentY, 227, 206, 235, 254, 198, 233, 216, 186, 93, 74, 129, 86, 105, 69, 128, 112;
+	.Vents = 8;
+	.VentHurt = 12;
+	.VentRest = 8;
+	.PyreHurt = 8;
+	.PyreReach = 2;
+	// Cinderhorn: the HP percent each stage ends at, and how long one lasts at least
+	setarray .Mark, 50, 0;
+	.StageFor = 12;
+	.IdleFor = 60;	// seconds without losing HP before the fight starts over
+	.ChargeEvery = 15;
+	.ChargeLong = 8;
+	.ChargeHurt = 15;
+	.TiredFor = 3;
+	.TiredTakes = 130;
+	.SpiritEvery = 20;
+	.SpiritsMax = 4;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.Now = gettimetick(2);
+	.@here = getmapusers(.Map$[0]);
+	if (.@here)
+		callsub S_Cracks;
+	if (.@here || getmapusers(.Map$[1]))
+		callsub S_Burns;
+	callsub S_Tells;
+	callsub S_Close, 0, 31244, .BreathAt, .BreathAfter;
+	callsub S_Close, 2, 31249, .SlamAt, .SlamAfter;
+	if (getmapusers(.Map$[1]))
+		callsub S_Drakes;
+	callsub S_Salamander;
+	if (getmapusers(.Map$[2]))
+		callsub S_Vents;
+	callsub S_Cinderhorn;
+	end;
+
+//===== F1: the ceiling
+// S_Cracks: whoever comes within a cell of a crack brings it down .FallAfter seconds later, on everything within a
+// cell. It halves the HP of the monsters there, which never kills one, and then it's quiet for .CrackRest seconds. A
+// crack drops a little dust every ten seconds, so it can be found.
+S_Cracks:
+	for (.@k = 0; .@k < .Cracks; .@k++) {
+		.@x = .CrackX[.@k];
+		.@y = .CrackY[.@k];
+		.@npc$ = "#dccrack" + .@k;
+		if (.FallAt[.@k]) {
+			if (.Now < .FallAt[.@k])
+				continue;
+			.FallAt[.@k] = 0;
+			.QuietTill[.@k] = .Now + .CrackRest;
+			specialeffect EF_CRASHEARTH, AREA, .@npc$;
+			.@n = getareaunits(BL_PC, .Map$[0], .@x - 1, .@y - 1, .@x + 1, .@y + 1, .@aids);
+			for (.@i = 0; .@i < .@n; .@i++) {
+				if (isdead(.@aids[.@i]))
+					continue;
+				callfunc "F_Struck", .@aids[.@i], .RockHurt, "The ceiling comes down on you. When dust falls, step " +
+					"aside.";
+				sc_start SC_STUN, 1000, 0, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@aids[.@i];
+			}
+			.@n = getareaunits(BL_MOB, .Map$[0], .@x - 1, .@y - 1, .@x + 1, .@y + 1, .@gids);
+			for (.@i = 0; .@i < .@n; .@i++) {
+				getunitdata .@gids[.@i], .@mob;
+				if (.@mob[UMOB_HP] > 1)
+					setunitdata .@gids[.@i], UMOB_HP, .@mob[UMOB_HP] / 2;
+			}
+			continue;
+		}
+		if (.Now < .QuietTill[.@k])
+			continue;
+		if (callfunc("F_Living", .Map$[0], .@x, .@y, 1)) {
+			.FallAt[.@k] = .Now + .FallAfter;
+			specialeffect EF_DUST, AREA, .@npc$;
+			specialeffect EF_LOCKON, AREA, .@npc$;
+		} else if ((.Now + .@k) % 10 == 0)
+			specialeffect EF_DUST, AREA, .@npc$;
+	}
+	return;
+
+//===== Burns
+// S_Burns: a second for the players on F1 and F2. An Ember Wisp that gets to whoever it's after sets them alight, and a
+// Cinder Scorpion adds a stack while they burn, up to .BurnStacks. .Burn is each one's stacks, by account ID, until
+// .BurnTill, and .TellAt when each monster may do it again, by GID.
+S_Burns:
+	for (.@f = 0; .@f < 2; .@f++) {
+		.@n = getmapunits(BL_PC, .Map$[.@f], .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			.@aid = .@aids[.@i];
+			if (isdead(.@aid)) {
+				.BurnTill[.@aid] = 0;
+				continue;
+			}
+			if (.BurnTill[.@aid] <= .Now)
+				.Burn[.@aid] = 0;
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+			.@m = getareaunits(BL_MOB, .Map$[.@f], .@x - 1, .@y - 1, .@x + 1, .@y + 1, .@gids);
+			for (.@j = 0; .@j < .@m; .@j++) {
+				getunitdata .@gids[.@j], .@mob;
+				if (.@mob[UMOB_TARGETID] != .@aid || .@mob[UMOB_HP] <= 0 || .TellAt[.@gids[.@j]] > .Now)
+					continue;
+				if (.@mob[UMOB_MOBID] == 31243)
+					.Burn[.@aid] = min(.BurnStacks + 0, .Burn[.@aid] + 1);
+				else if (.@mob[UMOB_MOBID] == 31242)
+					.Burn[.@aid] = max(1, .Burn[.@aid] + 0);
+				else
+					continue;
+				.TellAt[.@gids[.@j]] = .Now + .TouchEvery;
+				.BurnTill[.@aid] = .Now + .BurnFor;
+			}
+			if (!.Burn[.@aid])
+				continue;
+			attachrid .@aid;
+			// A Cooling Draught halves it: it burns every other second.
+			if (@cooltill <= .Now || .Now % 2) {
+				specialeffect2 EF_FIREHIT;
+				percentheal -.Burn[.@aid], 0;
+			}
+			if (!@burntold) {
+				@burntold = true;
+				dispbottom "You're burning. It lasts 3 seconds, and every Scorpion that gets to you makes it worse.",
+					0xFFAA66;
+			}
+			detachrid;
+		}
+	}
+	return;
+
+//===== What the Hounds and the Colossi do
+// S_Close <floor>, <monster>, <cells>, <seconds>: each of that monster, once a player is that close, stops, and does
+// what it does that many seconds later (S_Tells). .TellAt is when each may do it again, by GID.
+S_Close:
+	.@map$ = .Map$[getarg(0)];
+	.@n = getmapunits(BL_PC, .@map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (isdead(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		.@m = getareaunits(BL_MOB, .@map$, .@x - getarg(2), .@y - getarg(2), .@x + getarg(2), .@y + getarg(2), .@gids);
+		for (.@j = 0; .@j < .@m; .@j++) {
+			.@g = .@gids[.@j];
+			if (.TellAt[.@g] > .Now)
+				continue;
+			getunitdata .@g, .@mob;
+			if (.@mob[UMOB_MOBID] != getarg(1) || .@mob[UMOB_HP] <= 0)
+				continue;
+			.TellAt[.@g] = .Now + .TellEvery;
+			callfunc "F_BossHold", .@g;
+			setunitdata .@g, UMOB_LOOKDIR, callfunc("F_Dir", .@x - .@mob[UMOB_X], .@y - .@mob[UMOB_Y]);
+			unittalk .@g, getarg(1) == 31244 ? "Furnace Hound : *breathes in*" : "Magma Colossus : *raises both fists*";
+			.@k = getarraysize(.Tell);
+			.Tell[.@k] = .@g;
+			.TellDue[.@k] = .Now + getarg(3);
+		}
+	}
+	return;
+
+S_Tells:
+	while (.Tell[0] && .TellDue[0] <= .Now) {
+		.@g = .Tell[0];
+		deletearray .Tell[0], 1;
+		deletearray .TellDue[0], 1;
+		if (!unitexists(.@g))
+			continue;
+		getunitdata .@g, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		setunitdata .@g, UMOB_MODE, getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE);
+		if (.@mob[UMOB_MOBID] == 31249) {
+			movenpc "#dcslam", .@mob[UMOB_X], .@mob[UMOB_Y];
+			specialeffect EF_CRASHEARTH, AREA, "#dcslam";
+			callfunc "F_HeatBurst", .Map$[2], .@mob[UMOB_X], .@mob[UMOB_Y], .SlamAt, .SlamHurt, "Both fists come " +
+				"down. When a Colossus raises them, get 4 cells away.";
+			continue;
+		}
+		.@n = callfunc("F_Facing", .@g, .Map$[0], .BreathAt, false, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			callfunc "F_Heat", .@aids[.@i], .BreathHurt, "The Hound breathes out, all over you. Get to its side when " +
+				"it breathes in.";
+	}
+	return;
+
+//===== F2: the smoke
+// S_Drakes: a second for the Ash Drakes of F2. They start nothing by themselves here: this sends one after whoever
+// comes within .SeesAt cells and isn't hidden, unless it's in the smoke of a drake that died (.Smoke, x * 1000 + y,
+// until .SmokeTill). One that's after nobody takes .AmbushTakes percent of the damage.
+S_Drakes:
+	while (.Smoke[0] && .SmokeTill[0] <= .Now) {
+		deletearray .Smoke[0], 1;
+		deletearray .SmokeTill[0], 1;
+	}
+	.@n = getmapunits(BL_MOB, .Map$[1], .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31246 || .@mob[UMOB_HP] <= 0)
+			continue;
+		.@g = .@gids[.@i];
+		if (.@mob[UMOB_MODE] & MD_AGGRESSIVE)	// it's new
+			setunitdata .@g, UMOB_MODE, .@mob[UMOB_MODE] & ~MD_AGGRESSIVE;
+		.@aid = 0;
+		if (!.@mob[UMOB_TARGETID] && !callsub(S_InSmoke, .@mob[UMOB_X], .@mob[UMOB_Y]))
+			.@aid = callsub(S_Seen, .@mob[UMOB_X], .@mob[UMOB_Y]);
+		if (.@aid) {
+			emotion ET_SURPRISE, .@g;
+			unitattack .@g, .@aid;
+		}
+		.@takes = .@aid || .@mob[UMOB_TARGETID] ? 100 : .AmbushTakes;
+		if (.@mob[UMOB_DAMAGETAKEN] != .@takes)
+			setunitdata .@g, UMOB_DAMAGETAKEN, .@takes;
+	}
+	for (.@i = 0; .@i < getarraysize(.Smoke); .@i++) {
+		movenpc "#dcsmoke" + .@i % 4, .Smoke[.@i] / 1000, .Smoke[.@i] % 1000;
+		specialeffect EF_SMOKE, AREA, "#dcsmoke" + .@i % 4;
+	}
+	return;
+
+// S_InSmoke <x>, <y>: whether a dead drake's smoke is within .SmokeReach cells.
+S_InSmoke:
+	for (.@i = 0; .@i < getarraysize(.Smoke); .@i++)
+		if (distance(getarg(0), getarg(1), .Smoke[.@i] / 1000, .Smoke[.@i] % 1000) <= .SmokeReach)
+			return true;
+	return false;
+
+// S_Seen <x>, <y>: a living player a drake there can see, or 0.
+S_Seen:
+	.@n = getareaunits(BL_PC, .Map$[1], getarg(0) - .SeesAt, getarg(1) - .SeesAt, getarg(0) + .SeesAt,
+		getarg(1) + .SeesAt, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		.@seen = Hp && !checkoption(OPTION_HIDE | OPTION_CLOAK | OPTION_CHASEWALK);
+		detachrid;
+		if (.@seen)
+			return .@aids[.@i];
+	}
+	return 0;
+
+// OnSmoke: a drake has died at .DiedAt (F_DescentKill), and those around it lose sight of everybody.
+OnSmoke:
+	.@at = .DiedAt;
+	.@k = getarraysize(.Smoke);
+	.Smoke[.@k] = .@at;
+	.SmokeTill[.@k] = gettimetick(2) + .SmokeFor;
+	.@x = .@at / 1000;
+	.@y = .@at % 1000;
+	.@n = getareaunits(BL_MOB, .Map$[1], .@x - .SmokeReach, .@y - .SmokeReach, .@x + .SmokeReach, .@y + .SmokeReach,
+		.@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31246 && .@mob[UMOB_HP] > 0)
+			unitstopattack .@gids[.@i];
+	}
+	end;
+
+//===== The Molten Salamander
+// Every .LavaEvery seconds of a fight it breathes in, and 2 seconds later a line of lava .LavaLong cells long burns for
+// .LavaFor seconds. At half its HP it's under for .DiveFor seconds, and three Ember Wisps come up. Its trail is the
+// Sunscorched elites' (sunscorched.txt).
+S_Salamander:
+	.@map$ = .Map$[1];
+	if (.LavaTill) {
+		if (.Now >= .LavaTill)
+			.LavaTill = 0;
+		else {
+			callfunc "F_Line", .@map$, .LavaX, .LavaY, .LavaTo / 1000, .LavaTo % 1000, .LavaBurn, "You're standing " +
+				"in lava. Step off the line.", true;
+			for (.@i = 0; .@i < 3; .@i++)
+				specialeffect EF_FIREPILLAR, AREA, "#dclava" + .@i;
+		}
+	}
+	.@last = .Sal;
+	.Sal = callfunc("F_Boss", .@map$, 31250, .@last);
+	if (.Sal)
+		getunitdata .Sal, .@mob;
+	if (.Sal != .@last || .@mob[UMOB_HP] <= 0) {
+		if (.@last)
+			callfunc "F_BroodLeft", .@last, true;
+		.LavaAt = .SalBeat = .Dived = .UpAt = 0;
+		if (.@mob[UMOB_HP] <= 0) {
+			.Sal = 0;
+			return;
+		}
+	}
+	if (.UpAt) {
+		if (.Now < .UpAt)
+			return;
+		.UpAt = 0;
+		callfunc "F_BossRise", .Sal, .@map$, 62, 45, "#dcslam2";
+		return;
+	}
+	if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+		.Dived = false;
+	if (.LavaAt) {
+		if (.Now < .LavaAt)
+			return;
+		.LavaAt = 0;
+		.SalBeat += 2;	// it stood still while it breathed in
+		.LavaTill = .Now + .LavaFor;
+		callfunc "F_Line", .@map$, .LavaX, .LavaY, .LavaTo / 1000, .LavaTo % 1000, .LavaHurt, "The Salamander spits " +
+			"lava right over you. When it breathes in, get off the line.", true;
+		setunitdata .Sal, UMOB_MODE, getmonsterinfo(31250, MOB_MODE);
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID])
+		return;
+	if (!.Dived && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2) {
+		.Dived = true;
+		.UpAt = .Now + .DiveFor;
+		unittalk .Sal, "Molten Salamander : *slides under the slag*";
+		callfunc "F_BroodCall", .Sal, .@map$, 31242, 3;
+		callfunc "F_BossHide", .Sal, .@map$, 62, 45;
+		return;
+	}
+	.SalBeat = (.SalBeat + 1) % .LavaEvery;
+	if (.SalBeat != 7)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@mob[UMOB_TARGETID];
+	.LavaX = .@mob[UMOB_X];
+	.LavaY = .@mob[UMOB_Y];
+	if (.@m$ != .@map$ || distance(.@x, .@y, .LavaX, .LavaY) == 0)
+		return;
+	.LavaTo = callfunc("F_LineMark", .@map$, .LavaX, .LavaY, .@x - .LavaX, .@y - .LavaY, .LavaLong, "#dclava");
+	.LavaAt = .Now + 2;
+	callfunc "F_BossHold", .Sal;
+	unittalk .Sal, "Molten Salamander : *breathes in*";
+	return;
+
+//===== F3: the vents
+// S_Vents: in each chamber the vents go off one after the other: every 2 seconds the next one glows, and 2 seconds
+// later it bursts. After the last of them there's a rest of .VentRest seconds. .VentBeat counts the seconds of a
+// chamber's round. The south chamber's go twice as fast while Cinderhorn roars (.Roar).
+S_Vents:
+	.@round = .Vents * 2 + .VentRest;
+	for (.@c = 0; .@c < 2; .@c++) {
+		for (.@s = 0; .@s < (.@c && .Roar ? 2 : 1); .@s++) {
+			.@t = .VentBeat[.@c];
+			.VentBeat[.@c] = (.@t + 1) % .@round;
+			if (.@t % 2)
+				continue;
+			.@k = .@t / 2;
+			if (.@k && .@k <= .Vents) {	// the one that glowed 2 seconds ago
+				.@v = .@c * .Vents + .@k - 1;
+				specialeffect EF_FIREPILLARBOMB, AREA, "#dcvent" + .@v;
+				callfunc "F_HeatBurst", .Map$[2], .VentX[.@v], .VentY[.@v], 1, .VentHurt, "The vent goes off under " +
+					"you. They always go in the same order.";
+			}
+			if (.@k < .Vents)
+				specialeffect EF_LOCKON, AREA, "#dcvent" + (.@c * .Vents + .@k);
+		}
+	}
+	return;
+
+// OnPyre: a Pyre Spirit has died at .PyreAt (F_DescentKill), and bursts half a second later.
+OnPyre:
+	.@at = .PyreAt;
+	sleep 500;
+	.@x = .@at / 1000;
+	.@y = .@at % 1000;
+	.@n = getareaunits(BL_PC, .Map$[2], .@x - .PyreReach, .@y - .PyreReach, .@x + .PyreReach, .@y + .PyreReach, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (isdead(.@aids[.@i]))
+			continue;
+		callfunc "F_Heat", .@aids[.@i], .PyreHurt, "The Pyre Spirit bursts, and you're right beside it. Step back " +
+			"when it dies.";
+		attachrid .@aids[.@i];
+		callfunc "F_PyreCount", -1;
+		detachrid;
+	}
+	end;
+
+//===== Cinderhorn
+// No hit takes it below half its HP until its first stage has lasted .StageFor seconds (UMOB_HPMARK).
+// - Every .ChargeEvery seconds it lowers its horns, and 2 seconds later charges .ChargeLong cells. Then it's tired for
+//   .TiredFor seconds, stands still and takes .TiredTakes percent of the damage.
+// - In the second stage it roars (.Roar), and calls two Pyre Spirits every .SpiritEvery seconds.
+S_Cinderhorn:
+	.@map$ = .Map$[2];
+	.@last = .Horn;
+	.Horn = callfunc("F_Boss", .@map$, 31251, .@last);
+	if (.Horn)
+		getunitdata .Horn, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Horn = 0;
+	if (.Horn != .@last) {
+		if (.@last)
+			callfunc "F_BroodLeft", .@last, true;
+		callsub S_HornRested;
+	}
+	if (!.Horn)
+		return;
+	.@fight = .@mob[UMOB_HP] < .@mob[UMOB_MAXHP];
+	if (.@mob[UMOB_HP] != .HornHp) {
+		.HornHp = .@mob[UMOB_HP];
+		.HornIdle = 0;
+	} else if (.@fight && ++.HornIdle >= .IdleFor) {
+		setunitdata .Horn, UMOB_HP, .@mob[UMOB_MAXHP];
+		callfunc "F_BroodLeft", .Horn, true;
+		callsub S_HornRested;
+		return;
+	}
+	if (.TiredTill) {
+		if (.Now < .TiredTill)
+			return;
+		.TiredTill = 0;
+		.HornBeat += 2 + .TiredFor;	// it stood still since it lowered its horns
+		.SpiritBeat += 2 + .TiredFor;
+		setunitdata .Horn, UMOB_DAMAGETAKEN, 100;
+		setunitdata .Horn, UMOB_MODE, getmonsterinfo(31251, MOB_MODE);
+	}
+	if (.ChargeAt) {
+		if (.Now < .ChargeAt)
+			return;
+		.ChargeAt = 0;
+		callsub S_Charge, .@mob[UMOB_X], .@mob[UMOB_Y];
+		return;
+	}
+	if (!.@fight || !.HornSince)
+		.HornSince = .Now;
+	if (.Now >= .HornSince + .StageFor && .@mob[UMOB_HP] <= max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.HornStage])) {
+		if (.HornStage) {
+			setunitdata .Horn, UMOB_HPMARK, 0;
+			return;
+		}
+		.HornStage = 1;
+		.HornSince = .Now;
+		.Roar = true;
+		.SpiritBeat = .SpiritEvery - 3;
+		setunitdata .Horn, UMOB_HPMARK, 1;
+		mapannounce .@map$, "Cinderhorn roars, and the vents in the south answer it.", bc_map, 0xFFAA66;
+	}
+	if (!.@mob[UMOB_TARGETID])
+		return;
+	if (.HornStage && ++.SpiritBeat >= .SpiritEvery) {
+		.SpiritBeat -= .SpiritEvery;
+		if (callfunc("F_BroodLeft", .Horn) <= .SpiritsMax - 2)
+			callfunc "F_BroodCall", .Horn, .@map$, 31247, 2;
+	}
+	.HornBeat = (.HornBeat + 1) % .ChargeEvery;
+	if (.HornBeat != 7)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@mob[UMOB_TARGETID];
+	if (.@m$ != .@map$ || (.@x == .@mob[UMOB_X] && .@y == .@mob[UMOB_Y]))
+		return;
+	.ChargeTo = callfunc("F_LineMark", .@map$, .@mob[UMOB_X], .@mob[UMOB_Y], .@x - .@mob[UMOB_X], .@y - .@mob[UMOB_Y],
+		.ChargeLong, "#dchorn");
+	.ChargeAt = .Now + 2;
+	callfunc "F_BossHold", .Horn;
+	unittalk .Horn, "Cinderhorn : *lowers its horns and scrapes the floor with a claw*";
+	return;
+
+// S_Charge <x>, <y>: from there to .ChargeTo. Whoever's on the way is pushed 3 cells along.
+S_Charge:
+	.@tox = .ChargeTo / 1000;
+	.@toy = .ChargeTo % 1000;
+	callfunc "F_Line", .Map$[2], getarg(0), getarg(1), .@tox, .@toy, .ChargeHurt, "Cinderhorn runs you down. When it " +
+		"lowers its horns, get off the line.";
+	.@dir = callfunc("F_Dir", .@tox - getarg(0), .@toy - getarg(1));
+	for (.@s = 0; .@s <= .ChargeLong; .@s += 2) {
+		.@x = getarg(0) + (.@tox - getarg(0)) * .@s / .ChargeLong;
+		.@y = getarg(1) + (.@toy - getarg(1)) * .@s / .ChargeLong;
+		.@n = getareaunits(BL_PC, .Map$[2], .@x - 1, .@y - 1, .@x + 1, .@y + 1, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (isdead(.@aids[.@i]) || inarray(.@pushed, .@aids[.@i]) >= 0)
+				continue;
+			.@pushed[getarraysize(.@pushed)] = .@aids[.@i];
+			attachrid .@aids[.@i];
+			pushpc .@dir, 3;
+			detachrid;
+		}
+	}
+	unitwarp .Horn, .Map$[2], .@tox, .@toy;
+	.TiredTill = .Now + .TiredFor;
+	setunitdata .Horn, UMOB_DAMAGETAKEN, .TiredTakes;
+	unittalk .Horn, "Cinderhorn : *stands there, panting smoke*";
+	return;
+
+// S_HornRested: a new fight, from the first stage.
+S_HornRested:
+	.HornStage = .HornSince = .HornBeat = .HornIdle = .ChargeAt = .TiredTill = .Roar = 0;
+	if (!.Horn)
+		return;
+	getunitdata .Horn, .@mob;
+	setunitdata .Horn, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .Mark[0];
+	setunitdata .Horn, UMOB_DAMAGETAKEN, 100;
+	setunitdata .Horn, UMOB_MODE, getmonsterinfo(31251, MOB_MODE);
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	.@f = inarray(.Map$, strcharinfo(3));
+	if (.@f < 0)
+		end;
+	if (.@f == 2 && checkquest(92062) == 1 && A2Breath < 10)
+		callfunc "F_PyreMarks";
+	deltimer "Descent::OnMoment";
+	addtimer rand(240, 420) * 1000, "Descent::OnMoment";
+	end;
+
+OnMoment:
+	switch (inarray(.Map$, strcharinfo(3))) {
+	case 0:
+		dispbottom "A mine cart rolls past, all by itself, and crashes somewhere far off.", 0xC8A878;
+		break;
+	case 1:
+		dispbottom "The smoke opens for a moment. Somebody's standing there. The smoke closes.", 0xC8A878;
+		break;
+	case 2:
+		dispbottom "The floor shakes. Somewhere below, a river of lava changes its mind.", 0xC8A878;
+		break;
+	default:
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "Descent::OnMoment";
+	end;
+}
+
+// F_DescentKill (a kill hook, killhook.txt): an Ash Drake's smoke on F2, a Pyre Spirit's burst on F3, and who helped
+// with it for Breathing Room.
+function	script	F_DescentKill	{
+	if (!getarg(1))
+		return;
+	.@at = getarg(1) * 1000 + getarg(2);
+	if (getarg(0) == 31246 && strcharinfo(3) == "a2_dun02") {
+		set getvariableofnpc(.DiedAt, "Descent"), .@at;
+		donpcevent "Descent::OnSmoke";
+	} else if (getarg(0) == 31247 && strcharinfo(3) == "a2_dun03") {
+		copyarray .@aids, getarg(4), getarg(5);
+		for (.@i = 0; .@i < getarg(5); .@i++) {
+			attachrid .@aids[.@i];
+			callfunc "F_PyreCount", 1;
+		}
+		set getvariableofnpc(.PyreAt, "Descent"), .@at;
+		donpcevent "Descent::OnPyre";
+	}
+	return;
+}
+
+// F_PyreMarks: Breathing Room's two halls on the attached player's minimap, or off it once the count is full.
+function	script	F_PyreMarks	{
+	.@show = checkquest(92062) == 1 && A2Breath < 10 ? 1 : 2;
+	viewpoint .@show, 225, 220, 224, 0xE8B060;
+	viewpoint .@show, 235, 95, 225, 0xE8B060;
+	return;
+}
+
+// F_PyreCount <change>: Breathing Room's count (A2Breath, up to 10) for the attached player, shown as it changes. Being
+// caught in a burst takes one off, until it's 10.
+function	script	F_PyreCount	{
+	if (checkquest(92062) != 1 || A2Breath >= 10 || (getarg(0) < 0 && !A2Breath))
+		return;
+	A2Breath += getarg(0);
+	dispbottom "Pyre Spirits: " + A2Breath + " of 10" + (getarg(0) < 0 ? ". That burst caught you, so one's off." :
+		(A2Breath == 10 ? ". The last Sunkeeper will want to hear it." : ".")), 0xE8D090;
+	questinfo_refresh;
+	if (A2Breath == 10)
+		callfunc "F_PyreMarks";
+	return;
+}
+
+//===== Bashir ===============================================
+// Bashir ran with Vex's crew until the fire caught him, and sits in what's left of their camp. The tools they dropped
+// (92061, A2Tools) are his way back up, and he makes things from what the Descent drops.
+a2_dun01,62,193,5	script	Bashir#dc	4_M_NFDEADMAN2,{
+	mes "[Bashir]";
+	if (checkquest(92061) == 1 && A2Tools == 31) {
+		mes "Crowbar, lamp, shovel, left glove, and my lunch! You looked inside, didn't you? Everybody looks inside.";
+		callfunc "F_SideDone", 92061, "#DescentLegacy", 1, 100, "Tools of the Trade";
+		callfunc "F_GetUnique", 61627;	// Robber's Fireproof Gloves
+		getexp 30000, 25000;
+		questinfo_refresh;
+		mes "Here. My good ^0000FFgloves^000000. They're fireproof. I wish I'd been wearing them.";
+		mes "And I've got my hands on a hammer again, so if you bring me what this place drops, I'll make you " +
+			"something that lasts.";
+		close;
+	}
+	if (checkquest(92061) == 1)
+		mes "Any luck? Five things, and we dropped them running. Still out there: ^0000FF" +
+			callfunc("F_PiecesLeft", 92061) + "^000000.";
+	else if (checkquest(92061) == 2)
+		mes "I could leave, you know. Any time. It's just that it's warm here, and up there people ask what happened " +
+			"to my eyebrows.";
+	else
+		mes "Don't look at me like that. I know I'm smoking. I've been smoking for two days.";
+	next;
+	switch (select("Who are you?", checkquest(92061) == -1 ? "Can I help?" : "", "What's down here?",
+		checkquest(92061) == 2 ? "Can you make me something?" : "", "Goodbye")) {
+	case 1:
+		mes "[Bashir]";
+		mes "Bashir. Tomb robber. Former. There were six of us, and a man with goggles who said it was easy money. " +
+			"Then something down there ^0000FFbreathed out^000000.";
+		mes "The others ran. I'd have run, but I was on fire, and you don't think clearly.";
+		close;
+	case 2:
+		mes "[Bashir]";
+		mes "I can't go up with nothing. Our ^0000FFtools^000000 are all over this floor. Five of them. We dropped " +
+			"them where we stood, and two of us were standing in the wrong place.";
+		mes "See the dust that trickles down now and then? That's a ^0000FFcracked ceiling^000000. Walk under it and " +
+			"you've got ^0000FFtwo seconds^000000. Let it fall first, then it's quiet for a minute.";
+		mes "^777777(" + callfunc("F_PowerLine", 49, 50) + ")^000000";
+		next;
+		if (select("I'll get your tools:Not now") == 2)
+			close;
+		setquest 92061;
+		A2Tools = 0;
+		questinfo_refresh;
+		mes "[Bashir]";
+		mes "I've put crosses on your map. Mind the lamp, it's my mother's. And don't eat the lunch.";
+		close;
+	case 3:
+		mes "[Bashir]";
+		mes "Four floors, and each one's warmer. Up here it's the ^0000FFceiling^000000. The dead haul ore along the " +
+			"old tracks, and they'll walk under a crack if you do. Rocks aren't choosy.";
+		mes "Below that it's ^0000FFsmoke^000000. The drakes can't see in it. Neither can you, but you know they're " +
+			"there, and that's half of a robbery. Below that the ^0000FFfloor^000000 goes off. In order, like a bell " +
+			"tower. I counted. I had time.";
+		mes "And below that is ^0000FFhim^000000.";
+		close;
+	case 4:
+		.@g = callfunc("F_TradeFor", "Bashir", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Bashir]";
+		mes "Mind the edges, they stay warm. That's how you know it's real.";
+		close;
+	}
+	close;
+
+OnInit:
+	// The Sunforged set, and Lava-Walker Boots, the Salamander's Muffler and Cinderhorn's Wyrmfang Lance
+	setarray .Gear, 62065, 62066, 62067, 61628, 61306, 61307;
+	setarray .Recipe$, "60664 20 60097 20 60101 5", "60664 15 60097 15 60101 3", "60664 15 60097 15 60101 3",
+		"60665 3 60096 20", "60665 5 60096 10", "60666 5 60097 10";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 47 && checkquest(92061) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92061) == 1 && A2Tools == 31";
+	end;
+}
+
+// The five tools, two of them under cracks. Each takes 3 seconds to dig out.
+-	script	DroppedTool	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(92061) != 1 || A2Tools & 1 << .@k) {
+		mes "Rubble, and a scorch mark in the shape of somebody running.";
+		close;
+	}
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	getmapxy .@m$, .@px, .@py, BL_PC;
+	if (distance(.@x, .@y, .@px, .@py) > 1) {
+		dispbottom "Something's sticking out of the rubble. You have to stand right next to it to dig.", 0xE8D090;
+		end;
+	}
+	progressbar "0xE8D090", 3;
+	A2Tools |= 1 << .@k;
+	questinfo_refresh;
+	dispbottom .Found$[.@k], 0xE8D090;
+	dispbottom "Tools found: " + callfunc("F_BitCount", A2Tools) + " of 5." + (A2Tools == 31 ? " Bashir will want " +
+		"them back." : " Still out there: " + callfunc("F_PiecesLeft", 92061) + "."), 0xE8D090;
+	end;
+
+OnInit:
+	setarray .Found$, "A crowbar, bent at both ends. Whoever held it was leaving in a hurry.",
+		"A brass lamp. It's still lit. It says \"To my Bashir, so you'll find a decent job\".",
+		"A shovel. Somebody has carved \"lucky\" into the handle, and somebody else has crossed it out.",
+		"A glove, the left one. It's well done on one side.",
+		"A lunch tin. You look inside. It's a boiled egg. It was a raw egg when he packed it.";
+	// The template itself has no place on a map.
+	if (strnpcinfo(2) == "")
+		end;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92061) == 1 && !(A2Tools & " +
+		(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
+}
+a2_dun01,132,148,0	duplicate(DroppedTool)	Rubble#dt0	4_BRICKPILE
+a2_dun01,225,116,0	duplicate(DroppedTool)	Rubble#dt1	4_BRICKPILE
+a2_dun01,125,45,0	duplicate(DroppedTool)	Rubble#dt2	4_BRICKPILE
+a2_dun01,98,66,0	duplicate(DroppedTool)	Rubble#dt3	4_BRICKPILE
+a2_dun01,170,118,0	duplicate(DroppedTool)	Rubble#dt4	4_BRICKPILE
+
+//===== The last Sunkeeper ===================================
+// He has kept the fire since the king was sealed in it. Breathing Room (92062, A2Breath) counts Pyre Spirits, and then
+// he makes Cooling Draughts.
+a2_dun03,88,266,5	script	The Last Sunkeeper#dc	4_M_THAIOLD,{
+	mes "[The Last Sunkeeper]";
+	if (checkquest(92062) == 1 && A2Breath >= 10) {
+		mes "I heard them go. Ten, and you still have both your eyebrows. That's more than most keepers managed.";
+		callfunc "F_SideDone", 92062, "#DescentLegacy", 2, 100, "Breathing Room";
+		getitem 60667, 6;	// Cooling Draught
+		getexp 34000, 28000;
+		questinfo_refresh;
+		mes "Take these. ^0000FFCooling Draughts^000000. The recipe's older than the king: three ^0000FFEmber " +
+			"Motes^000000, and a pinch of me.";
+		mes "Ash. A pinch of ash. I've got plenty, and I'm not using it.";
+		close;
+	}
+	if (checkquest(92062) == 1)
+		mes "You've put down ^0000FF" + A2Breath + " of 10^000000. When one dies, ^0000FFstep back^000000. If the " +
+			"burst catches you, I take one off.";
+	else if (checkquest(92062) == 2)
+		mes "Mind the vents. They go off in the order we dug them, and we dug them in a very orderly fashion.";
+	else
+		mes "You can see me? That's either very good, or you've been down here too long.";
+	next;
+	switch (select("Who are you?", checkquest(92062) == -1 ? "Do you need anything?" : "", "How do I get past the " +
+		"vents?",
+		checkquest(92062) == 2 ? "Can you make me Cooling Draughts?" : "", "Goodbye")) {
+	case 1:
+		mes "[The Last Sunkeeper]";
+		mes "The last one. There were forty of us, and one fire. We kept it burning. Nobody told us what it was for, " +
+			"and nobody told us when to stop.";
+		mes "The others went to lie down, one after the other. I said I'd just finish my shift.";
+		close;
+	case 2:
+		mes "[The Last Sunkeeper]";
+		mes "Quiet. The ^0000FFPyre Spirits^000000 were candles once, and now they shout. And when you put one out, " +
+			"it ^0000FFbursts^000000, half a second later, on everybody within two steps.";
+		mes "Put out ^0000FF10^000000 for me. Each one counts, and if a burst catches you, that's one off. Do it " +
+			"from far away, or do it and step back.";
+		mes "^777777(" + callfunc("F_PowerLine", 51, 54) + ")^000000";
+		next;
+		if (select("I'll put them out:Not now") == 2)
+			close;
+		setquest 92062;
+		A2Breath = 0;
+		callfunc "F_PyreMarks";
+		questinfo_refresh;
+		mes "[The Last Sunkeeper]";
+		mes "They're in the two halls with the vents, in the east. I'll keep count. I'm good at it. It's all I did.";
+		close;
+	case 3:
+		mes "[The Last Sunkeeper]";
+		mes "Watch one round. They ^0000FFglow^000000, one after the other, and two seconds later each one goes off. " +
+			"Always the same order. After the eighth there's a rest. That's when we had tea.";
+		mes "And in the south, if the big one with the horns ^0000FFroars^000000, they all go twice as fast. It's " +
+			"got no respect for the schedule.";
+		close;
+	case 4:
+		if (callfunc("F_TradeFor", "The Last Sunkeeper", .Draught, .Recipe$, 2) < 0)
+			close;
+		getitem 60667, 2;
+		mes "[The Last Sunkeeper]";
+		mes "Drink it before it warms up. Everything warms up here.";
+		close;
+	}
+	close;
+
+OnInit:
+	setarray .Draught, 60667;
+	setarray .Recipe$, "60096 3";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 49 && checkquest(92062) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92062) == 1 && A2Breath >= 10";
+	end;
+}
+
+// F_CoolDraught: the Cooling Draught (60667): for 3 minutes the Descent's fire (F_Heat and the burns) hurts half as
+// much.
+function	script	F_CoolDraught	{
+	@cooltill = gettimetick(2) + 180;
+	specialeffect2 EF_FROSTDIVER2;
+	dispbottom "It tastes of cellar. For 3 minutes the Descent's fire hurts you half as much.", 0x9FD8FF;
+	return;
+}
+
+//===== The caches ===========================================
+// Four chests that open once for each character (A2DescentCache, a bit for each, the number after #dc).
+-	script	DescentCache	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[Old Cache]";
+	if (A2DescentCache & 1 << .@k) {
+		mes "Empty. It was empty when you left it, too.";
+		close;
+	}
+	if (!checkweight(.Key[.@k], 1, 60594, 2, 1759, 200)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A2DescentCache |= 1 << .@k;
+	getitem .Key[.@k], 1;
+	getitem 60594, 2;	// Sun Coin
+	getitem 1759, 200;	// Frozen Arrow
+	mes .Says$[.@k];
+	close;
+
+OnInit:
+	setarray .Key, 60022, 60022, 60022, 60023;	// Bronze Keys, and a Silver Key
+	setarray .Says$, "A miner's lockbox. There's a note in it: \"Gone up for air. Back soon.\"",
+		"Somebody's wages, forty years of them. The mine always paid. It just never let anybody out to spend it.",
+		"A crate marked \"DO NOT STORE NEAR FIRE\". The whole floor is near fire.",
+		"A keeper's locker. There's a towel, a spare towel, and a third towel.";
+	end;
+}
+a2_dun01,277,227,4	duplicate(DescentCache)	Old Cache#dc0	4_WOODBOX
+a2_dun01,50,118,4	duplicate(DescentCache)	Old Cache#dc1	4_WOODBOX
+a2_dun02,222,147,4	duplicate(DescentCache)	Old Cache#dc2	4_WOODBOX
+a2_dun03,155,38,4	duplicate(DescentCache)	Old Cache#dc3	4_WOODBOX
+
+//===== What the traps are drawn with ========================
+a2_dun01,102,134,0	script	#dccrack0	HIDDEN_WARP_NPC,{ end; }
+a2_dun01,112,148,0	duplicate(#dccrack0)	#dccrack1	HIDDEN_WARP_NPC
+a2_dun01,131,147,0	duplicate(#dccrack0)	#dccrack2	HIDDEN_WARP_NPC
+a2_dun01,148,165,0	duplicate(#dccrack0)	#dccrack3	HIDDEN_WARP_NPC
+a2_dun01,163,161,0	duplicate(#dccrack0)	#dccrack4	HIDDEN_WARP_NPC
+a2_dun01,164,123,0	duplicate(#dccrack0)	#dccrack5	HIDDEN_WARP_NPC
+a2_dun01,168,98,0	duplicate(#dccrack0)	#dccrack6	HIDDEN_WARP_NPC
+a2_dun01,179,112,0	duplicate(#dccrack0)	#dccrack7	HIDDEN_WARP_NPC
+a2_dun01,193,135,0	duplicate(#dccrack0)	#dccrack8	HIDDEN_WARP_NPC
+a2_dun01,194,119,0	duplicate(#dccrack0)	#dccrack9	HIDDEN_WARP_NPC
+a2_dun01,199,103,0	duplicate(#dccrack0)	#dccrack10	HIDDEN_WARP_NPC
+a2_dun01,224,115,0	duplicate(#dccrack0)	#dccrack11	HIDDEN_WARP_NPC
+a2_dun01,239,118,0	duplicate(#dccrack0)	#dccrack12	HIDDEN_WARP_NPC
+a2_dun01,247,136,0	duplicate(#dccrack0)	#dccrack13	HIDDEN_WARP_NPC
+a2_dun02,1,1,0	duplicate(#dccrack0)	#dcsmoke0	HIDDEN_WARP_NPC
+a2_dun02,1,1,0	duplicate(#dccrack0)	#dcsmoke1	HIDDEN_WARP_NPC
+a2_dun02,1,1,0	duplicate(#dccrack0)	#dcsmoke2	HIDDEN_WARP_NPC
+a2_dun02,1,1,0	duplicate(#dccrack0)	#dcsmoke3	HIDDEN_WARP_NPC
+a2_dun02,1,1,0	duplicate(#dccrack0)	#dclava0	HIDDEN_WARP_NPC
+a2_dun02,1,1,0	duplicate(#dccrack0)	#dclava1	HIDDEN_WARP_NPC
+a2_dun02,1,1,0	duplicate(#dccrack0)	#dclava2	HIDDEN_WARP_NPC
+a2_dun02,1,1,0	duplicate(#dccrack0)	#dcslam2	HIDDEN_WARP_NPC
+a2_dun03,1,1,0	duplicate(#dccrack0)	#dcslam	HIDDEN_WARP_NPC
+a2_dun03,1,1,0	duplicate(#dccrack0)	#dchorn0	HIDDEN_WARP_NPC
+a2_dun03,1,1,0	duplicate(#dccrack0)	#dchorn1	HIDDEN_WARP_NPC
+a2_dun03,1,1,0	duplicate(#dccrack0)	#dchorn2	HIDDEN_WARP_NPC
+a2_dun03,193,227,0	duplicate(#dccrack0)	#dcvent0	HIDDEN_WARP_NPC
+a2_dun03,211,206,0	duplicate(#dccrack0)	#dcvent1	HIDDEN_WARP_NPC
+a2_dun03,213,235,0	duplicate(#dccrack0)	#dcvent2	HIDDEN_WARP_NPC
+a2_dun03,222,254,0	duplicate(#dccrack0)	#dcvent3	HIDDEN_WARP_NPC
+a2_dun03,239,198,0	duplicate(#dccrack0)	#dcvent4	HIDDEN_WARP_NPC
+a2_dun03,249,233,0	duplicate(#dccrack0)	#dcvent5	HIDDEN_WARP_NPC
+a2_dun03,253,216,0	duplicate(#dccrack0)	#dcvent6	HIDDEN_WARP_NPC
+a2_dun03,255,186,0	duplicate(#dccrack0)	#dcvent7	HIDDEN_WARP_NPC
+a2_dun03,212,93,0	duplicate(#dccrack0)	#dcvent8	HIDDEN_WARP_NPC
+a2_dun03,213,74,0	duplicate(#dccrack0)	#dcvent9	HIDDEN_WARP_NPC
+a2_dun03,225,129,0	duplicate(#dccrack0)	#dcvent10	HIDDEN_WARP_NPC
+a2_dun03,227,86,0	duplicate(#dccrack0)	#dcvent11	HIDDEN_WARP_NPC
+a2_dun03,230,105,0	duplicate(#dccrack0)	#dcvent12	HIDDEN_WARP_NPC
+a2_dun03,238,69,0	duplicate(#dccrack0)	#dcvent13	HIDDEN_WARP_NPC
+a2_dun03,242,128,0	duplicate(#dccrack0)	#dcvent14	HIDDEN_WARP_NPC
+a2_dun03,256,112,0	duplicate(#dccrack0)	#dcvent15	HIDDEN_WARP_NPC

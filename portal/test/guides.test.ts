@@ -35,7 +35,7 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "flats", "spires", "crypt", "canyon", "burrow", "wastes", "oasis", "wells", "valley", "road", "sun-coins", "ember", "glass", "tide", "soul", "sky", "forge", "reckoning", "commands", "camp", "loot", "garden", "shadow-gear", "masterworks",
+    ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "flats", "spires", "crypt", "canyon", "burrow", "wastes", "oasis", "wells", "valley", "road", "descent", "sun-coins", "ember", "glass", "tide", "soul", "sky", "forge", "reckoning", "commands", "camp", "loot", "garden", "shadow-gear", "masterworks",
       "stars", "crafting", "hatter", "marks", "album", "legacy", "mastery", "lasting", "armory", "ascendancy",
       "ventures", "waystones", "rifts", "relics", "christmas"]);
 });

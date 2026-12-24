@@ -3843,6 +3843,41 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
+  # The Sun King's Descent (#224, npc/custom/descent.txt)
+  - Id: 60664
+    AegisName: Drudge_Rivet
+    Name: Drudge Rivet
+    Type: Etc
+    Buy: 800
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60665
+    AegisName: Salamander_Tongue
+    Name: Salamander Tongue
+    Type: Etc
+    Buy: 6000
+    Weight: 20
+    Flags:
+      BuyingStore: true
+  - Id: 60666
+    AegisName: Burnt_Horn
+    Name: Burnt Horn
+    Type: Etc
+    Buy: 8000
+    Weight: 30
+    Flags:
+      BuyingStore: true
+  - Id: 60667
+    AegisName: Cooling_Draught
+    Name: Cooling Draught
+    Type: Usable
+    Buy: 600
+    Weight: 30
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_CoolDraught";
   - Id: 60535
     AegisName: Grief_Knot
     Name: Grief Knot
@@ -10050,6 +10085,19 @@ Body:
       bonus2 bMagicAddRace,RC_Undead,6;
       bonus2 bAddRace,RC_Demon,6;
       bonus2 bMagicAddRace,RC_Demon,6;
+  - Id: 63337
+    AegisName: Forge_Drudge_Card
+    Name: Forge Drudge Card
+    Type: Card
+    Buy: 48000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,2;
+      bonus bMaxHPrate,6;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -11085,7 +11133,7 @@ Body:
       bonus bFlee,10;
   - Id: 63964
     AegisName: Ember_Wyrm_Card
-    Name: Ember Wyrm Card
+    Name: Cinderhorn Card
     Type: Card
     Buy: 32000
     Weight: 10
@@ -24068,6 +24116,71 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61627
+    AegisName: Robbers_Fireproof_Gloves
+    Name: Robber's Fireproof Gloves
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 49
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bDex,2; bonus bMaxHP,100;
+      bonus2 bSubEle,Ele_Fire,12;
+      bonus bAtkRate,3; bonus bMatkRate,3;
+      autobonus2 "{ bonus bAtkRate,8; bonus bMatkRate,8; }",100,5000,BF_WEAPON|BF_MAGIC;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61628
+    AegisName: Lava_Walker_Boots
+    Name: Lava-Walker Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 17
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 53
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bVit,2;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bMaxHPrate,13;
+      autobonus2 "{ bonus bSpeedAddRate,25; bonus bFlee,15; }",100,4000,BF_WEAPON|BF_MAGIC;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61308
     AegisName: Courtiers_Ribbon
     Name: Courtier's Ribbon
@@ -34082,6 +34195,73 @@ Body:
       bonus bAgi,2; bonus bDex,2;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
       if (!isequipped(62062) && !isequipped(62063)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
+  - Id: 62065
+    AegisName: Sunforged_Mail
+    Name: Sunforged Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,10;
+      .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
+      if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; }
+      if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; }
+  - Id: 62066
+    AegisName: Sunforged_Mantle
+    Name: Sunforged Mantle
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 18
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,4;
+      .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
+      if (!isequipped(62065)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
+  - Id: 62067
+    AegisName: Sunforged_Greaves
+    Name: Sunforged Greaves
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,2; bonus bInt,2;
+      .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
+      if (!isequipped(62065) && !isequipped(62066)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -58326,6 +58506,144 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686271
+    AegisName: Robbers_Fireproof_Gloves_S1
+    Original: Robbers_Fireproof_Gloves
+    Name: Robber's Fireproof Gloves
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 49
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bDex,2; bonus bMaxHP,100;
+      bonus2 bSubEle,Ele_Fire,12;
+      bonus bAtkRate,3; bonus bMatkRate,3;
+      autobonus2 "{ bonus bAtkRate,8; bonus bMatkRate,8; }",100,5000,BF_WEAPON|BF_MAGIC;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686272
+    AegisName: Robbers_Fireproof_Gloves_S2
+    Original: Robbers_Fireproof_Gloves
+    Name: Robber's Fireproof Gloves
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 49
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bDex,2; bonus bMaxHP,100;
+      bonus2 bSubEle,Ele_Fire,12;
+      bonus bAtkRate,3; bonus bMatkRate,3;
+      autobonus2 "{ bonus bAtkRate,8; bonus bMatkRate,8; }",100,5000,BF_WEAPON|BF_MAGIC;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686281
+    AegisName: Lava_Walker_Boots_S1
+    Original: Lava_Walker_Boots
+    Name: Lava-Walker Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 17
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 53
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bVit,2;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bMaxHPrate,13;
+      autobonus2 "{ bonus bSpeedAddRate,25; bonus bFlee,15; }",100,4000,BF_WEAPON|BF_MAGIC;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686282
+    AegisName: Lava_Walker_Boots_S2
+    Original: Lava_Walker_Boots
+    Name: Lava-Walker Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 17
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 53
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bVit,2;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bMaxHPrate,13;
+      autobonus2 "{ bonus bSpeedAddRate,25; bonus bFlee,15; }",100,4000,BF_WEAPON|BF_MAGIC;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 683081
     AegisName: Courtiers_Ribbon_S1
     Original: Courtiers_Ribbon
@@ -80455,6 +80773,177 @@ Body:
       bonus bAgi,2; bonus bDex,2;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
       if (!isequipped(62062) && !isequipped(62063)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
+  - Id: 690651
+    AegisName: Sunforged_Mail_S1
+    Original: Sunforged_Mail
+    Name: Sunforged Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,10;
+      .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
+      if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; }
+      if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; }
+  - Id: 690652
+    AegisName: Sunforged_Mail_S2
+    Original: Sunforged_Mail
+    Name: Sunforged Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,10;
+      .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
+      if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; }
+      if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; }
+  - Id: 690653
+    AegisName: Sunforged_Mail_S3
+    Original: Sunforged_Mail
+    Name: Sunforged Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,10;
+      .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
+      if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; }
+      if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; }
+  - Id: 690661
+    AegisName: Sunforged_Mantle_S1
+    Original: Sunforged_Mantle
+    Name: Sunforged Mantle
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 18
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,4;
+      .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
+      if (!isequipped(62065)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
+  - Id: 690662
+    AegisName: Sunforged_Mantle_S2
+    Original: Sunforged_Mantle
+    Name: Sunforged Mantle
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 18
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,4;
+      .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
+      if (!isequipped(62065)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
+  - Id: 690671
+    AegisName: Sunforged_Greaves_S1
+    Original: Sunforged_Greaves
+    Name: Sunforged Greaves
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,2; bonus bInt,2;
+      .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
+      if (!isequipped(62065) && !isequipped(62066)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
+  - Id: 690672
+    AegisName: Sunforged_Greaves_S2
+    Original: Sunforged_Greaves
+    Name: Sunforged Greaves
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,2; bonus bInt,2;
+      .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
+      if (!isequipped(62065) && !isequipped(62066)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -100101,6 +100590,21 @@ Body:
       bonus2 bMagicAddRace,RC_Undead,7;
       bonus2 bAddRace,RC_Demon,7;
       bonus2 bMagicAddRace,RC_Demon,7;
+  - Id: 73337
+    AegisName: Foil_Forge_Drudge_Card
+    Name: Foil Forge Drudge Card
+    Original: Forge_Drudge_Card
+    Type: Card
+    Buy: 48000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3;
+      bonus bMaxHPrate,7;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -102956,7 +103460,7 @@ Body:
       bonus bFlee,12;
   - Id: 73964
     AegisName: Foil_Ember_Wyrm_Card
-    Name: Foil Ember Wyrm Card
+    Name: Foil Cinderhorn Card
     Original: Ember_Wyrm_Card
     Type: Card
     Buy: 32000
@@ -115565,6 +116069,21 @@ Body:
       bonus bVit,4;
       bonus bMaxHP,420;
       bonus2 bHPDrainRate,42,7;
+  - Id: 83337
+    AegisName: Elite_Forge_Drudge_Card
+    Name: Elite Forge Drudge Card
+    Original: Forge_Drudge_Card
+    Type: Card
+    Buy: 48000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4;
+      bonus bMaxHPrate,8;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -118188,7 +118707,7 @@ Body:
       bonus bFlee,14;
   - Id: 83964
     AegisName: Elite_Ember_Wyrm_Card
-    Name: Elite Ember Wyrm Card
+    Name: Elite Cinderhorn Card
     Original: Ember_Wyrm_Card
     Type: Card
     Buy: 32000

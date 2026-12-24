@@ -1393,6 +1393,22 @@ QuestInfoList[92060] = {
 	Summary = "The Kings' Road"
 }
 
+-- The Sun King's Descent (npc/custom/descent.txt)
+QuestInfoList[92061] = {
+	Title = "Tools of the Trade",
+	Description = {
+		"Bashir can't leave without his crew's tools. They dropped five of them on the first floor of the Sun King's Descent when they ran, and your minimap marks each one. Stand right next to one to dig it out, which takes 3 seconds. Two lie under cracked ceilings: when you step under one, it comes down 2 seconds later, and then it's quiet for a minute. Bring all five back to him in the robbers' camp."
+	},
+	Summary = "Sun King's Descent F1"
+}
+QuestInfoList[92062] = {
+	Title = "Breathing Room",
+	Description = {
+		"The last Sunkeeper wants quiet. Put out 10 Pyre Spirits on the third floor of the Sun King's Descent. They're in the two halls of vents in the east, which your minimap marks. A Pyre Spirit bursts half a second after it dies. If you're within 2 cells of it, the burst catches you and takes one off your count. Your party's kills on the map count too."
+	},
+	Summary = "Sun King's Descent F3"
+}
+
 -- Act 3's side quests (npc/custom/act3_side.txt)
 QuestInfoList[93001] = {
 	Title = "The Antivenom",

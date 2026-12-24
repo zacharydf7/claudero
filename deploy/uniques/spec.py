@@ -2259,7 +2259,7 @@ for (.@i = 0; .@i < .@n; .@i++)
               '\tbonus_script "{ bonus bAtkRate,12; bonus bMatkRate,12; }", 3, 1|8|1024, 1;',
         exclusive=True),
     # The Sun King's Descent (npc/custom/act2.txt): the Cinder Scorpions drop the katar, the Furnace Hounds the boots,
-    # the Sun Djinns the earring, the Ash Drakes the guard, the Molten Salamander the muffler, and the Ember Wyrm drops
+    # the Sun Djinns the earring, the Ash Drakes the guard, the Molten Salamander the muffler, and Cinderhorn drops
     # the lance.
     Unique(61302, 'Cinder Stinger', 1254, 49, [], 'The tip still glows when it tastes blood.', [
         ('AGI +2, ATK +10', 'bonus bAgi,2; bonus bBaseAtk,10;'),
@@ -2309,6 +2309,22 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Attacks have a 10% chance to cast Fire Bolt Lv 5 on the target', 'bonus3 bAutoSpell,"MG_FIREBOLT",5,100;'),
         ('ATK +12%', 'bonus bAtkRate,12;'),
     ], [(3, 9, 18), (18, 22, 44), (24, 8, 16)], exclusive=True),
+    # Bashir's (npc/custom/descent.txt): the gloves are for Tools of the Trade, and he makes the boots.
+    Unique(61627, "Robber's Fireproof Gloves", 2604, 49, [], 'Fireproof to the wrist. The rest of the robber was not.', [
+        ('DEX +2, Max HP +100', 'bonus bDex,2; bonus bMaxHP,100;'),
+        ('Damage taken from Fire attacks -12%', 'bonus2 bSubEle,Ele_Fire,12;'),
+        ('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
+        ('When hit, 10% chance to keep a steady hand for 5 seconds: ATK and MATK +8%',
+         'autobonus2 "{ bonus bAtkRate,8; bonus bMatkRate,8; }",100,5000,BF_WEAPON|BF_MAGIC;'),
+    ], [(5, 9, 18), (1, 550, 1100), (21, 8, 12)], exclusive=True),
+    Unique(61628, 'Lava-Walker Boots', 2405, 53, [], "The soles are the Salamander's. It never needed them.", [
+        ('AGI +2, VIT +2', 'bonus bAgi,2; bonus bVit,2;'),
+        ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
+        ("Lava and burning ground don't hurt you in Act 2", None),
+        ('Max HP +13%', 'bonus bMaxHPrate,13;'),
+        ('When hit, 10% chance to step lightly for 4 seconds: movement speed +25% and FLEE +15',
+         'autobonus2 "{ bonus bSpeedAddRate,25; bonus bFlee,15; }",100,4000,BF_WEAPON|BF_MAGIC;'),
+    ], [(4, 8, 16), (22, 20, 40), (1, 495, 990)], exclusive=True),
     # The Sun King's Sanctum (npc/custom/act2.txt): the Sun Courtiers drop the ribbon, the Gilded Sentinels the mail,
     # the Royal Mummies the beads, and the Gilded Mimics drop the knuckles. The Sun King keeps its crown.
     Unique(61308, "Courtier's Ribbon", 2208, 54, [], 'Tied in a knot no living hand at court remembers how to undo.', [
@@ -5591,6 +5607,21 @@ if (.@after <= 1)
 .@up = min(5, .@n) * 3;
 if (.@up)
 	bonus_script "{ bonus bAtkRate," + .@up + "; bonus bMatkRate," + .@up + "; }", 4, 1|8|1024, 1;'''),
+    # Bashir makes it from what the Sun King's Descent drops (npc/custom/descent.txt).
+    Set('Sunforged', 50, [
+        Piece(62065, 'Sunforged Mail', 2314, 'Riveted by a man who has plenty of time and no eyebrows.',
+              [('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;')]),
+        Piece(62066, 'Sunforged Mantle', 2503, 'Ash-gray, and it never shows the ash.',
+              [('Max HP +4%', 'bonus bMaxHPrate,4;')]),
+        Piece(62067, 'Sunforged Greaves', 2403, 'They click on stone. In the Descent, something clicks back.',
+              [('STR +2, INT +2', 'bonus bStr,2; bonus bInt,2;')]),
+    ], {
+        2: [('Damage against Fire monsters +10%', 'bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10;')],
+        3: [('Damage taken from Fire attacks -10%, ATK +4%, MATK +4%',
+             'bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4;'),
+            ('Kills have a 15% chance to heat the rivets for 6 seconds: ATK and MATK +8%', None)],
+    }, jobs='nonovice', crafted=True, kill='''if (rand(100) < 15)
+	bonus_script "{ bonus bAtkRate,8; bonus bMatkRate,8; }", 6, 1|8|1024, 1;'''),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',
               [('STR +3', 'bonus bStr,3;')]),

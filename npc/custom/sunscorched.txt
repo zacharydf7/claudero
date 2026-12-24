@@ -1,7 +1,7 @@
 //===== Sunscorched elites ===================================
 //= Act 2's elite trait (#217), shared by the maps the Sun King's fire still reaches ($@SunMaps$): every elite there is
 //= Sunscorched. It leaves fire on the ground it walks off, which burns players for a few seconds, and it has a Sun Coin
-//= (60594, mirage_oasis.txt) for everyone who helped.
+//= (60594, mirage_oasis.txt) for everyone who helped. The Molten Salamander (descent.txt) burns the ground the same way.
 //============================================================
 
 -	script	Sunscorched	-1,{
@@ -69,9 +69,10 @@ S_Map:
 			if (.Until[.@k] <= .Tick || distance(.@x, .@y, .At[.@k] / 1000, .At[.@k] % 1000) > 1)
 				continue;
 			attachrid .@aids[.@i];
-			if (Hp) {
+			.@hurt = callfunc("F_Cooled", .BurnHurt + 0, true);
+			if (Hp && .@hurt) {
 				specialeffect2 EF_FIREHIT;
-				percentheal -.BurnHurt, 0;
+				percentheal -.@hurt, 0;
 			}
 			detachrid;
 			break;
@@ -79,17 +80,18 @@ S_Map:
 	}
 	return;
 
-// S_Find <n>, <map>: lists the map's elites, and gives new ones their name.
+// S_Find <n>, <map>: lists the map's elites and the Molten Salamander, and gives new elites their name.
 S_Find:
 	.@m = getarg(0);
 	.@n = getmapunits(BL_MOB, getarg(1), .@gids);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		getunitdata .@gids[.@i], .@mob;
-		if (.@mob[UMOB_ELITE] != 1 || .@mob[UMOB_HP] <= 0)
+		.@elite = .@mob[UMOB_ELITE] == 1;
+		if (!.@elite && .@mob[UMOB_MOBID] != 31250 || .@mob[UMOB_HP] <= 0)
 			continue;
 		setd ".Elite" + .@m + "[" + .@found + "]", .@gids[.@i];
 		.@found++;
-		if (callfunc("F_EliteName", .@gids[.@i], "Sunscorched"))
+		if (.@elite && callfunc("F_EliteName", .@gids[.@i], "Sunscorched"))
 			setd ".Cell" + .@gids[.@i], 0;
 	}
 	setd ".Elites" + .@m, .@found;

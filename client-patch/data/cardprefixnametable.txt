@@ -2106,6 +2106,7 @@
 63334#Leeching#
 63335#Bitter#
 63336#Kneeling#
+63337#Hauling#
 63171#Forged#
 63172#Slagforged#
 63173#Cinder#
@@ -3129,6 +3130,7 @@
 73334#Leeching#
 73335#Bitter#
 73336#Kneeling#
+73337#Hauling#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -4091,6 +4093,7 @@
 83330#Coal-Footed#
 83331#Crucible#
 83334#Leeching#
+83337#Hauling#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

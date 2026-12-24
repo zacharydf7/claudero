@@ -14184,6 +14184,56 @@ Body:
     AegisName: EMPTY_PLINTH
     Name: Empty Plinth
     Level: 50
+  # The dead who still haul ore through the Sun King's Descent (npc/custom/act2.txt).
+  - Id: 31710
+    AegisName: A2_FORGE_DRUDGE
+    Name: Forge Drudge
+    Level: 49
+    Hp: 14500
+    BaseExp: 605
+    JobExp: 845
+    Attack: 89
+    Attack2: 44
+    Defense: 109
+    MagicDefense: 16
+    Str: 1
+    Agi: 29
+    Vit: 49
+    Int: 23
+    Dex: 28
+    Luk: 19
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    ElementLevel: 2
+    WalkSpeed: 300
+    AttackDelay: 1264
+    AttackMotion: 864
+    ClientAttackMotion: 720
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Drudge_Rivet
+        Rate: 3000
+      - Item: Stone_Heart
+        Rate: 5000
+      - Item: Coal
+        Rate: 3000
+      - Item: Steel
+        Rate: 500
+      - Item: Cold_Magma
+        Rate: 1000
+      - Item: Iron_Ore
+        Rate: 3000
+      - Item: Oridecon_Stone
+        Rate: 80
+      - Item: Flame_Heart
+        Rate: 30
+      - Item: Forge_Drudge_Card
+        Rate: 1
+        StealProtected: true
   # The Mirage Oasis's bosses, whose fights are in npc/custom/mirage_oasis.txt, as is Old Sawtooth's (31005). The Oasis
   # Leviathan only comes for Rare Bait.
   - Id: 31229
@@ -15242,16 +15292,14 @@ Body:
       - Item: Magma_Colossus_Card
         Rate: 1
         StealProtected: true
-  # The Sun King's Descent's rare monsters (npc/custom/act2.txt). The Molten Salamander strikes with fire,
-  # casts Fire Ball and calls Ember Wisps at half HP; the Ember Wyrm breathes fire, stuns and calls Ash Drakes
-  # at half HP (mob_skill_db.txt).
+  # The Sun King's Descent's bosses, whose fights are in npc/custom/descent.txt. Their skills are in mob_skill_db.txt.
   - Id: 31250
     AegisName: A2_MOLTEN_SALAMANDER
     Name: Molten Salamander
     Level: 53
-    Hp: 16000
-    BaseExp: 500
-    JobExp: 785
+    Hp: 110000
+    BaseExp: 1500
+    JobExp: 2355
     Attack: 95
     Attack2: 26
     Defense: 88
@@ -15276,6 +15324,10 @@ Body:
     DamageMotion: 288
     Ai: 04
     Drops:
+      - Item: Salamander_Tongue
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 2500
       - Item: Burning_Heart
         Rate: 5000
       - Item: Elunium_Stone
@@ -15293,11 +15345,11 @@ Body:
         Rate: 100
   - Id: 31251
     AegisName: A2_EMBER_WYRM
-    Name: Ember Wyrm
+    Name: Cinderhorn
     Level: 54
-    Hp: 16700
-    BaseExp: 515
-    JobExp: 810
+    Hp: 300000
+    BaseExp: 3090
+    JobExp: 4860
     Attack: 98
     Attack2: 54
     Defense: 100
@@ -15322,21 +15374,25 @@ Body:
     DamageMotion: 384
     Ai: 04
     Drops:
-      - Item: Dragon_Canine
+      - Item: Burnt_Horn
+        Rate: 10000
+      - Item: Bronze_Chest_Key
         Rate: 5000
+      - Item: Dragon_Canine
+        Rate: 6500
       - Item: Oridecon_Stone
-        Rate: 300
+        Rate: 390
       - Item: Old_Blue_Box
-        Rate: 100
+        Rate: 130
       - Item: Haedonggum
-        Rate: 50
+        Rate: 65
       - Item: Ashen_Scale
-        Rate: 3000
+        Rate: 3900
       - Item: Ember_Wyrm_Card
         Rate: 1
         StealProtected: true
       - Item: Wyrmfang_Lance
-        Rate: 100
+        Rate: 130
   # The Sun King's Sanctum (npc/custom/act2.txt): its own monsters for levels 53 to 56, the Sun King's court
   # (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31252

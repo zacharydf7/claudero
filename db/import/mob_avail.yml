@@ -1647,3 +1647,5 @@ Body:
     Sprite: FACEWORM_QUEEN_B
   - Mob: A2_LAST_VIZIER
     Sprite: EP14_MORS_BOSSB
+  - Mob: A2_FORGE_DRUDGE
+    Sprite: ILL_STALACTIC_GOLEM

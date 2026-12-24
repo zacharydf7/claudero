@@ -678,6 +678,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Last Vizier | The Kings' Road | Headgear | All Stats +1; Damage against Undead and Demon monsters +6% |
 | Ember Wisp | Sun King's Descent | Accessory | DEX +2; MATK +3%; Max SP +50 |
 | Cinder Scorpion | Sun King's Descent | Garment | Damage taken from Fire attacks -15%; AGI +2; FLEE +5 |
+| Forge Drudge | Sun King's Descent | Armor | VIT +2; Max HP +6% |
 | Furnace Hound | Sun King's Descent | Footgear | AGI +2; Max HP +5%; DEX +1 |
 | Sun Djinn | Sun King's Descent | Headgear | INT +2; Attacks have a 5% chance to cast Fire Bolt level 3; MDEF +2 |
 | Ash Drake | Sun King's Descent | Weapon | STR +2; ATK +10; Damage against Dragon monsters +15% |
@@ -685,7 +686,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Brand Imp (chase) | Sun King's Descent | Weapon | ATK +10; Damage against Earth monsters +20%; Attacks have a 5% chance to cast Fire Bolt level 5 |
 | Magma Colossus (chase) | Sun King's Descent | Armor | Armor becomes Fire element; VIT +3; Max HP +5% |
 | Molten Salamander | Sun King's Descent | Garment | Damage taken from Fire attacks -25%; Max HP +8%; FLEE +10 |
-| Ember Wyrm | Sun King's Descent | Footgear | AGI +3; DEX +2; Max HP +8%; Max SP +8% |
+| Cinderhorn | Sun King's Descent | Footgear | AGI +3; DEX +2; Max HP +8%; Max SP +8% |
 | Sun Courtier | Sun King's Sanctum | Headgear | INT +2; Resistance to Sleep +50%; Max SP +5% |
 | Gilded Sentinel | Sun King's Sanctum | Armor | VIT +2; DEF +2; Damage taken from Neutral attacks -5% |
 | Royal Mummy (chase) | Sun King's Sanctum | Garment | Max HP +8%; Damage taken from Undead monsters -20%; When hit, 5% chance to Curse the attacker |

@@ -735,6 +735,11 @@ Body:
   # The Kings' Road (npc/custom/kings_road.txt).
   - Id: 92060
     Title: Six Kings
+  # The Sun King's Descent (npc/custom/descent.txt).
+  - Id: 92061
+    Title: Tools of the Trade
+  - Id: 92062
+    Title: Breathing Room
   # Act 3's side quests (npc/custom/act3_side.txt).
   - Id: 93001
     Title: The Antivenom

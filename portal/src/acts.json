@@ -5792,6 +5792,46 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 92061,
+     "title": "Tools of the Trade",
+     "kind": "side",
+     "daily": null,
+     "giver": "Bashir",
+     "place": "Sun King's Descent F1",
+     "area": "Sun King's Descent F1",
+     "description": "Bashir can't leave without his crew's tools. They dropped five of them on the first floor of the Sun King's Descent when they ran, and your minimap marks each one. Stand right next to one to dig it out, which takes 3 seconds. Two lie under cracked ceilings: when you step under one, it comes down 2 seconds later, and then it's quiet for a minute. Bring all five back to him in the robbers' camp.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Tools",
+       "count": 5,
+       "label": "tools",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 92062,
+     "title": "Breathing Room",
+     "kind": "side",
+     "daily": null,
+     "giver": "The Last Sunkeeper",
+     "place": "Sun King's Descent F3",
+     "area": "Sun King's Descent F3",
+     "description": "The last Sunkeeper wants quiet. Put out 10 Pyre Spirits on the third floor of the Sun King's Descent. They're in the two halls of vents in the east, which your minimap marks. A Pyre Spirit bursts half a second after it dies. If you're within 2 cells of it, the burst catches you and takes one off your count. Your party's kills on the map count too.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Breath",
+       "count": 10,
+       "label": "breath",
+       "bits": false
+      }
+     ]
     }
    ],
    "respawns": [
@@ -6411,8 +6451,8 @@
      "mob": 31251,
      "amount": 1,
      "minutes": [
-      15,
-      15
+      20,
+      20
      ]
     },
     {

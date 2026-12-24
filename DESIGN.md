@@ -1391,19 +1391,29 @@ to the next, so a new player always knows where to go and never has to look up a
   card is the road's chase card. The monsters also drop Brute Horns, Puppet Strings and Obelisk Shards, which Arrow
   Crafting turns into Stun, Immaterial and Oridecon Arrows. Charger's Horseshoes from the Tomb Chargers and the Last Word
   from the Last Vizier drop only here, and Sabri carves the Last Word from his seals too.
-- The Sun King's Descent (levels 49 to 54) has eight monsters of its own over its three floors, each with a card: Ember
-  Wisps that strike with fire, Cinder Scorpions that poison and strike with fire, Furnace Hounds that strike twice and
-  strike with fire, Sun Djinns that cast Fire Bolt, Ash Drakes that breathe fire and stun, Pyre Spirits that cast Fire
-  Ball and blind, Brand Imps that strike with fire and cast Fire Wall, and Magma Colossi that strike with fire, stun and
-  pierce armor. The Brand Imp and Magma Colossus cards are the Descent's chase cards, and the Ember Wisp, Cinder
-  Scorpion and Furnace Hound cards make the Descent Walker set. The Descent's monsters also drop Ember Motes, Ashen
-  Scales and Brimstone Lumps, which Arrow Crafting turns into Fire Arrows, Stun Arrows and Poison Arrows. Two rare
-  monsters respawn slowly: the Molten Salamander on F2 every 10 minutes and the Ember Wyrm on F3 every 15.
-  The Molten Salamander strikes with fire, casts Fire Ball and calls Ember Wisps at half HP, and the Ember Wyrm breathes
-  fire, stuns and calls Ash Drakes at half HP. Each has a card of its own. Six uniques drop only in the Descent:
-  the Cinder Stinger from the Cinder Scorpions, Hound-Hide Boots from the Furnace Hounds, the Djinn's Earring from
-  the Sun Djinns, the Ashscale Guard from the Ash Drakes, the Salamander Muffler from the Molten Salamander and the
-  Wyrmfang Lance from the Ember Wyrm.
+- The Sun King's Descent (levels 49 to 54, npc/custom/descent.txt) has a hazard of its own on each floor. On F1, fourteen
+  cracks in the ceiling fall 2 seconds after somebody steps under one, on monsters too, which lose half their HP. F2 is
+  foggy, and its Ash Drakes notice only who's within 4 cells and not hidden: until then they take double damage, and a
+  dead one leaves smoke in which the others forget everybody. On F3, two halls of eight vents each go off in a fixed order.
+- The Descent's monsters do one thing each when a player comes close: Ember Wisps and Cinder Scorpions burn whoever they're
+  after, Furnace Hounds breathe out and Magma Colossi slam, each at most every 30 seconds, and Pyre Spirits burst when they
+  die. Sun Djinns only hit, and Brand Imps and Pyre Spirits cast up close: nothing here attacks from afar. All of the fire takes a
+  share of Max HP, and a Cooling Draught halves it for 3 minutes, but not the rocks or Cinderhorn's charge. The draughts
+  come from Ayla for Sun Coins, and from the last Sunkeeper for Ember Motes after his quest.
+- The Molten Salamander on F2, every 10 minutes, spits lines of lava, leaves burning ground like a Sunscorched elite, and
+  dives at half HP. Cinderhorn on F3, every 20 minutes, charges and is then tired and takes 30% more damage, and at half HP
+  it makes the south hall's vents twice as fast and calls Pyre Spirits.
+- Tools of the Trade (92061) is Bashir's: dig five tools out (A2Tools, a bit for each), two of them under cracks. Breathing
+  Room (92062) is the last Sunkeeper's: put out 10 Pyre Spirits (A2Breath), and lose one from the count when a burst catches
+  you. Bashir then makes the Sunforged set from Drudge Rivets, Ashen Scales and Royal
+  Resin, and Lava-Walker Boots, the Salamander Muffler and the Wyrmfang Lance from what the two bosses always drop.
+- The Descent has nine monsters of its own, each with a card, and so has each boss: Forge Drudges, Neutral and slow, are the
+  only ones that aren't Fire. The Brand Imp and Magma Colossus cards are the Descent's chase cards, and the Ember Wisp,
+  Cinder Scorpion and Furnace Hound cards make the Descent Walker set. The monsters also drop Ember Motes, Ashen Scales,
+  Drudge Rivets and Brimstone Lumps, which Arrow Crafting turns into Fire Arrows, Stun Arrows, Steel Arrows and Poison
+  Arrows. Six uniques drop only in the Descent: the Cinder Stinger from the Cinder Scorpions, Hound-Hide Boots from the Furnace Hounds, the Djinn's Earring from
+  the Sun Djinns, the Ashscale Guard from the Ash Drakes, the Salamander Muffler from the Molten Salamander and the Wyrmfang
+  Lance from Cinderhorn.
 - The Sun King's Sanctum (levels 53 to 56) at the bottom of the Descent pays the act's best experience. Its Sun
   Courtiers cast Fire Bolt and put foes to sleep, and its Gilded Sentinels stun and pierce armor. The Royal Mummy and
   Gilded Mimic, with fewer spawns, drop the Sanctum's chase cards. The Sun King, the act's boss, comes every 5 to 7.5
