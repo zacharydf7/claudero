@@ -3596,6 +3596,110 @@ Body:
     Script: |
       bonus bAgi,2;
       bonus bFlee,5;
+  # The Mirage Oasis (#220, npc/custom/mirage_oasis.txt).
+  - Id: 60639
+    AegisName: Oasis_Waterskin
+    Name: Oasis Waterskin
+    Type: DelayConsume
+    Weight: 30
+    Delay:
+      Duration: 30000
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      callfunc "F_Waterskin";
+  - Id: 60640
+    AegisName: Rare_Bait
+    Name: Rare Bait
+    Type: Etc
+    Buy: 2000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60641
+    AegisName: Stolen_Date
+    Name: Stolen Date
+    Type: Healing
+    Buy: 300
+    Weight: 5
+    Flags:
+      BuyingStore: true
+    Script: |
+      itemheal rand(350,450),0;
+  - Id: 60642
+    AegisName: Sundew_Nectar
+    Name: Sundew Nectar
+    Type: Etc
+    Buy: 400
+    Weight: 5
+    Flags:
+      BuyingStore: true
+  - Id: 60643
+    AegisName: Sawtooth_Fang
+    Name: Sawtooth Fang
+    Type: Etc
+    Buy: 6000
+    Weight: 20
+    Flags:
+      BuyingStore: true
+  - Id: 60644
+    AegisName: Leviathan_Scale
+    Name: Leviathan Scale
+    Type: Etc
+    Buy: 6000
+    Weight: 20
+    Flags:
+      BuyingStore: true
+  - Id: 60645
+    AegisName: Toad_Throat_Sac
+    Name: Toad Throat Sac
+    Type: Etc
+    Buy: 4000
+    Weight: 20
+    Flags:
+      BuyingStore: true
+  - Id: 60646
+    AegisName: C_Sunwalker_Crest
+    Name: Costume Sunwalker Crest
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 451
+  - Id: 60647
+    AegisName: C_Sunwalker_Glass
+    Name: Costume Sunwalker Glass
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 2736
+  - Id: 60648
+    AegisName: C_Sunwalker_Scarf
+    Name: Costume Sunwalker Scarf
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 1170
+  - Id: 60649
+    AegisName: C_Sunwalker_Wings
+    Name: Costume Sunwalker Wings
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Garment: true
+    ArmorLevel: 1
+    View: 256
   - Id: 60535
     AegisName: Grief_Knot
     Name: Grief Knot
@@ -23154,6 +23258,152 @@ Body:
       bonus2 bAddRace,RC_Fish,10; bonus2 bAddRace,RC_Insect,10;
       bonus3 bAutoSpell,"MG_FROSTDIVER",5,100;
       bonus bAtkRate,15;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61619
+    AegisName: Vexs_Lucky_Compass
+    Name: Vex's Lucky Compass
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus bLuk,3; bonus bFlee2,3;
+      bonus bCritical,5;
+      bonus2 bAddClass,Class_Boss,5; bonus2 bMagicAddClass,Class_Boss,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61620
+    AegisName: Rourkes_Harpoon
+    Name: Rourke's Harpoon
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 27000
+    Weight: 2000
+    Attack: 185
+    Range: 3
+    Slots: 1
+    Jobs:
+      Knight: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 49
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bHit,15;
+      bonus2 bAddRace,RC_Fish,15;
+      bonus2 bSkillAtk,"KN_PIERCE",15;
+      bonus bAtkRate,15;
+      bonus2 bAddEff,Eff_Bleeding,1000;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61621
+    AegisName: Sawtooth_Blade
+    Name: Sawtooth Blade
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 49000
+    Weight: 1000
+    Attack: 120
+    Range: 1
+    Slots: 2
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 50
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bCritical,5;
+      bonus2 bAddEff,Eff_Bleeding,1000;
+      bonus bAtkRate,15;
+      autobonus "{ bonus bAspdRate,15; bonus bCritical,15; }",100,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61622
+    AegisName: Leviathan_Shield
+    Name: Leviathan Shield
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 70
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 49
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Water,20;
+      bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",5,100;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61623
+    AegisName: Grand_Toad_Pouch
+    Name: Grand Toad Pouch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 47
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bVit,2; bonus bAddMaxWeight,5000;
+      bonus bAddItemHealRate,20;
+      bonus bMaxHPrate,4;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -56300,6 +56550,356 @@ Body:
       bonus2 bAddRace,RC_Fish,10; bonus2 bAddRace,RC_Insect,10;
       bonus3 bAutoSpell,"MG_FROSTDIVER",5,100;
       bonus bAtkRate,15;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686192
+    AegisName: Vexs_Lucky_Compass_S2
+    Original: Vexs_Lucky_Compass
+    Name: Vex's Lucky Compass
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus bLuk,3; bonus bFlee2,3;
+      bonus bCritical,5;
+      bonus2 bAddClass,Class_Boss,5; bonus2 bMagicAddClass,Class_Boss,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686202
+    AegisName: Rourkes_Harpoon_S2
+    Original: Rourkes_Harpoon
+    Name: Rourke's Harpoon
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 27000
+    Weight: 2000
+    Attack: 185
+    Range: 3
+    Jobs:
+      Knight: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 49
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bHit,15;
+      bonus2 bAddRace,RC_Fish,15;
+      bonus2 bSkillAtk,"KN_PIERCE",15;
+      bonus bAtkRate,15;
+      bonus2 bAddEff,Eff_Bleeding,1000;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686203
+    AegisName: Rourkes_Harpoon_S3
+    Original: Rourkes_Harpoon
+    Name: Rourke's Harpoon
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 27000
+    Weight: 2000
+    Attack: 185
+    Range: 3
+    Jobs:
+      Knight: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 49
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bHit,15;
+      bonus2 bAddRace,RC_Fish,15;
+      bonus2 bSkillAtk,"KN_PIERCE",15;
+      bonus bAtkRate,15;
+      bonus2 bAddEff,Eff_Bleeding,1000;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686204
+    AegisName: Rourkes_Harpoon_S4
+    Original: Rourkes_Harpoon
+    Name: Rourke's Harpoon
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 27000
+    Weight: 2000
+    Attack: 185
+    Range: 3
+    Jobs:
+      Knight: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 49
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bHit,15;
+      bonus2 bAddRace,RC_Fish,15;
+      bonus2 bSkillAtk,"KN_PIERCE",15;
+      bonus bAtkRate,15;
+      bonus2 bAddEff,Eff_Bleeding,1000;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686213
+    AegisName: Sawtooth_Blade_S3
+    Original: Sawtooth_Blade
+    Name: Sawtooth Blade
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 49000
+    Weight: 1000
+    Attack: 120
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 50
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bCritical,5;
+      bonus2 bAddEff,Eff_Bleeding,1000;
+      bonus bAtkRate,15;
+      autobonus "{ bonus bAspdRate,15; bonus bCritical,15; }",100,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686214
+    AegisName: Sawtooth_Blade_S4
+    Original: Sawtooth_Blade
+    Name: Sawtooth Blade
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 49000
+    Weight: 1000
+    Attack: 120
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 50
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bCritical,5;
+      bonus2 bAddEff,Eff_Bleeding,1000;
+      bonus bAtkRate,15;
+      autobonus "{ bonus bAspdRate,15; bonus bCritical,15; }",100,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686221
+    AegisName: Leviathan_Shield_S1
+    Original: Leviathan_Shield
+    Name: Leviathan Shield
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 70
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 49
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Water,20;
+      bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",5,100;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686222
+    AegisName: Leviathan_Shield_S2
+    Original: Leviathan_Shield
+    Name: Leviathan Shield
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 70
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 49
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Water,20;
+      bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",5,100;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686223
+    AegisName: Leviathan_Shield_S3
+    Original: Leviathan_Shield
+    Name: Leviathan Shield
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 70
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 49
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Water,20;
+      bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",5,100;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686231
+    AegisName: Grand_Toad_Pouch_S1
+    Original: Grand_Toad_Pouch
+    Name: Grand Toad Pouch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 47
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bVit,2; bonus bAddMaxWeight,5000;
+      bonus bAddItemHealRate,20;
+      bonus bMaxHPrate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686232
+    AegisName: Grand_Toad_Pouch_S2
+    Original: Grand_Toad_Pouch
+    Name: Grand Toad Pouch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 47
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bVit,2; bonus bAddMaxWeight,5000;
+      bonus bAddItemHealRate,20;
+      bonus bMaxHPrate,4;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

@@ -696,6 +696,20 @@ Body:
     Title: Sail the Sand
   - Id: 92047
     Title: Feathers in the Storm
+  # The Mirage Oasis (npc/custom/mirage_oasis.txt).
+  - Id: 92048
+    Title: A Friendly Rivalry
+  - Id: 92049
+    Title: Bait and Patience
+  - Id: 92050
+    Title: "Bait and Patience: The Leviathan"
+    Targets:
+      - Mob: A2_OASIS_LEVIATHAN
+        Count: 1
+  - Id: 92051
+    Title: Sticky Fingers
+  - Id: 92052
+    Title: Which Water?
   # Act 3's side quests (npc/custom/act3_side.txt).
   - Id: 93001
     Title: The Antivenom

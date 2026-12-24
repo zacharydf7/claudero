@@ -2041,7 +2041,7 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(4, 9, 18), (166, 10, 20), (24, 8, 16)],
         kill='if (rand(100) < 20)\n\tbonus_script "{ bonus bLongAtkRate,15; bonus bSpeedRate,25; }", 5, 1|8|1024, 1;',
         exclusive=True),
-    # The Mirage Oasis (npc/custom/act2.txt): the Mire Toads drop the sandals, the Shore Crabs the buckler, the Mirage
+    # The Mirage Oasis (npc/custom/act2.txt, mirage_oasis.txt): the Mire Toads drop the sandals, the Shore Crabs the buckler, the Mirage
     # Motes the earring, the Date Thieves the hood, the Miasma Clouds the mask, the Grand Toad the hide, and the Oasis
     # Leviathan drops the trident.
     Unique(61288, 'Toadskin Sandals', 2401, 45, [], 'They squelch with every step, even in the desert.', [
@@ -2110,6 +2110,43 @@ for (.@i = 0; .@i < .@n; .@i++)
          'bonus3 bAutoSpell,"MG_FROSTDIVER",5,100;'),
         ('ATK +15%', 'bonus bAtkRate,15;'),
     ], [(3, 9, 18), (18, 22, 44), (24, 8, 16)], exclusive=True),
+    # Vex Calloway's stake in A Friendly Rivalry, Captain Rourke's for Bait and Patience, and what he makes from the
+    # pieces the oasis's bosses drop (mirage_oasis.txt).
+    Unique(61619, "Vex's Lucky Compass", 2607, 45, [], 'It has never once pointed north.', [
+        ('LUK +3, Perfect Dodge +3', 'bonus bLuk,3; bonus bFlee2,3;'),
+        ('Critical +5', 'bonus bCritical,5;'),
+        ('Damage against bosses +5%', 'bonus2 bAddClass,Class_Boss,5; bonus2 bMagicAddClass,Class_Boss,5;'),
+        ('Kills have a 15% chance to point the way for 8 seconds: movement speed +25% and Critical +15', None),
+    ], [(8, 9, 18), (22, 22, 44), (24, 8, 16)],
+        kill='if (rand(100) < 15)\n\tbonus_script "{ bonus bSpeedRate,25; bonus bCritical,15; }", 8, 1|8|1024, 1;',
+        exclusive=True),
+    Unique(61620, "Rourke's Harpoon", 1457, 49, [], 'It was in the Leviathan for thirty years, and neither of them got over it.', [
+        ('STR +2, HIT +15', 'bonus bStr,2; bonus bHit,15;'),
+        ('Damage against Fish monsters +15%', 'bonus2 bAddRace,RC_Fish,15;'),
+        ('Pierce damage +15%', 'bonus2 bSkillAtk,"KN_PIERCE",15;'),
+        ('ATK +15%', 'bonus bAtkRate,15;'),
+        ('Attacks have a 10% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,1000;'),
+    ], [(3, 9, 18), (18, 22, 44), (24, 8, 16)], exclusive=True),
+    Unique(61621, 'Sawtooth Blade', 1126, 50, [], "It doesn't cut so much as chew.", [
+        ('STR +2, Critical +5', 'bonus bStr,2; bonus bCritical,5;'),
+        ('Attacks have a 10% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,1000;'),
+        ('ATK +15%', 'bonus bAtkRate,15;'),
+        ('Attacks have a 10% chance to bite down for 5 seconds: ASPD +15% and Critical +15',
+         'autobonus "{ bonus bAspdRate,15; bonus bCritical,15; }",100,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";'),
+    ], [(3, 9, 18), (18, 22, 44), (24, 8, 16)], exclusive=True),
+    Unique(61622, 'Leviathan Shield', 2103, 49, [], 'The lake breaks on it.', [
+        ('VIT +2, DEF +2', 'bonus bVit,2; bonus bDef,2;'),
+        ('Damage taken from Water attacks -20%', 'bonus2 bSubEle,Ele_Water,20;'),
+        ('When hit, 10% chance to break over the attacker like a wave, casting Frost Diver Lv 5',
+         'bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",5,100;'),
+    ], [(5, 9, 18), (1, 550, 1100), (20, 30, 50)], exclusive=True),
+    Unique(61623, 'Grand Toad Pouch', 2604, 47, [], 'You can fit your whole arm in, and something licks it.', [
+        ('VIT +2, weight limit +500', 'bonus bVit,2; bonus bAddMaxWeight,5000;'),
+        ('HP recovered from healing items +20%', 'bonus bAddItemHealRate,20;'),
+        ('Max HP +4%', 'bonus bMaxHPrate,4;'),
+        ('Kills have a 3% chance to find a Large Health Potion in it', None),
+    ], [(5, 9, 18), (1, 550, 1100), (22, 22, 44)],
+        kill='if (rand(10000) < 3 * .@drop)\n\tgetitem 60012, 1;', exclusive=True),
     # The Valley of Kings (npc/custom/act2.txt): the Tomb Legionnaires drop the gloves, the Bone Archers the bow, the
     # Obelisk Golems the brooch, the Tomb Chargers the shoes, the Tomb Champion the flamberge, the Tomb Hierophant the
     # rod, and Pharaoh's Shade drops the diadem.

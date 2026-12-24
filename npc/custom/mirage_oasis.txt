@@ -1,9 +1,760 @@
 //===== Mirage Oasis =========================================
 //= The act's hub on the Mirage Oasis (a2_fild04, act2.txt), at the foot of the road from the Wastes (#217, #220):
+//= - Ten pools in the sand, of which four are false, and which four changes every 10 minutes. Real ones heal.
+//= - Its bosses, the Grand Toad, Old Sawtooth and the Oasis Leviathan, which only comes for Rare Bait.
 //= - Trademistress Ayla, who trades for Sun Coins (60594). Sunscorched elites (sunscorched.txt) and her board pay them.
-//=   The first talk with her says what they are, and opens the site's Sun Coins guide (#A2SunCoin is 2).
+//=   The first talk with her says what they are, and opens the site's Sun Coins guide (#A2SunCoin is 2). She gives
+//=   Sticky Fingers (92051) and Which Water? (92052), and makes the Sunwalker costume pieces.
 //= - The Bounty Board (92016), three jobs around Act 2 every day, the same three for everyone.
+//= - Vex Calloway's A Friendly Rivalry (92048), and Captain Rourke's Bait and Patience (92049 and 92050).
 //============================================================
+
+//===== The oasis ============================================
+-	script	Oasis	-1,{
+OnInit:
+	.Map$ = "a2_fild04";
+	// One step in each direction, north first and then counterclockwise, as in DIR_NORTH
+	setarray .DirX, 0, -1, -1, -1, 0, 1, 1, 1;
+	setarray .DirY, 1, 1, 0, -1, -1, -1, 0, 1;
+	// The pools: ten in the sand, of which .Fakes are false until .PoolsAt, and the hidden one, which never is
+	setarray .PoolX, 265, 300, 335, 350, 315, 270, 300, 331, 262, 290, 110;
+	setarray .PoolY, 215, 222, 215, 190, 190, 170, 150, 134, 130, 110, 138;
+	.Fakes = 4;
+	.PoolsFor = 600;	// seconds, like the others below
+	.GlintEvery = 3;
+	.Heals = 3;	// percent of Max HP a second, and
+	.Drains = 2;	// of Max SP
+	.Water = 5;	// pools for Which Water? (92052)
+	// Sticky Fingers (92051): how many crates Ayla wants, how many thieves with one are about, how close someone has to
+	// come before one runs, how fast, and the palms they run for
+	.Wanted = 6;
+	.Crates = 4;
+	.CrateNear = 6;
+	.CrateSpeed = 300;
+	setarray .PalmX, 225, 254, 283, 310, 320, 352;
+	setarray .PalmY, 212, 184, 171, 210, 193, 205;
+	setarray .Laughs$, "Eek eek eek!", "*shows you a date, and eats it*", "Hee hee hee!", "*looks at your pockets*";
+	// Percent of Max HP
+	.TongueHurt = 10;
+	.TailHurt = 8;
+	.RollHurt = 14;
+	.RiseHurt = 12;
+	.TentacleHurt = 10;
+	.GeyserHurt = 8;
+	// Old Sawtooth: the HP percent each stage ends at and how long one lasts at least, and where he comes up, in order
+	// along the shore
+	setarray .Mark, 50, 25, 0;
+	.StageFor = 12;
+	.IdleFor = 60;	// without losing HP, before his fight starts over
+	setarray .ShoreX, 45, 60, 78, 96, 108;
+	setarray .ShoreY, 100, 100, 104, 86, 80;
+	// Where the Oasis Leviathan comes up, and how long it waits for someone to fight it
+	.DeepX = 104;
+	.DeepY = 76;
+	.DeepFor = 120;
+	.SpinReach = 12;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.Now = gettimetick(2);
+	if (!getmapusers(.Map$)) {
+		deletearray $@OaSung;
+		end;
+	}
+	callsub S_Pools;
+	callsub S_Near;
+	callsub S_Crates;
+	callsub S_Toad;
+	callsub S_Sawtooths;
+	callsub S_Leviathan;
+	end;
+
+//===== The pools
+// .False has a bit for each pool that's false. Standing in a real one heals, and a false one drains SP and wakes a
+// Mirage Mote, once a visit (@pool is the pool the player stands in, plus 1) and never two at once from one pool.
+S_Pools:
+	.@pools = getarraysize(.PoolX);
+	if (.Now >= .PoolsAt) {
+		.PoolsAt = .Now + .PoolsFor;
+		.False = 0;
+		while (callfunc("F_BitCount", .False) < .Fakes)
+			.False |= 1 << rand(.@pools - 1);
+		mapannounce .Map$, "The air over the sand shimmers, and when it's still again, the pools look the same. They " +
+			"aren't.", bc_map, 0x9FD8E0;
+	}
+	if (.Now % .GlintEvery == 0) {
+		for (.@k = 0; .@k < .@pools; .@k++) {
+			.@at[.@k] = .PoolX[.@k] * 1000 + .PoolY[.@k];
+			if (!(.False & 1 << .@k)) {
+				.@at[.@k] = -.@at[.@k];
+				specialeffect EF_HOLYHIT, AREA, "Pool#oa" + .@k;
+			}
+		}
+		callfunc "F_LensMarks", .Map$, .@at, .@pools;
+	}
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@in = 0;
+		for (.@k = 0; .@k < .@pools; .@k++)
+			if (Hp && distance(.@x, .@y, .PoolX[.@k], .PoolY[.@k]) <= 1)
+				.@in = .@k + 1;
+		.@came = .@in && @pool != .@in;
+		@pool = .@in;
+		if (.@in)
+			callsub S_Pool, .@in - 1, .@came;
+		detachrid;
+	}
+	return;
+
+// S_Pool <pool>, <just came>: a second in a pool for the attached player.
+S_Pool:
+	.@bit = 1 << getarg(0);
+	if (.False & .@bit) {
+		percentheal 0, -.Drains;
+		if (!getarg(1))
+			return;
+		dispbottom "Your foot goes through the water, and there's no water. This pool isn't real!", 0xFFAA66;
+		if (!unitexists(.Mote[getarg(0)])) {
+			getmapxy .@m$, .@x, .@y, BL_PC;
+			areamonster .Map$, .@x - 1, .@y - 1, .@x + 1, .@y + 1, "--ja--", 31224, 1;
+			.Mote[getarg(0)] = $@mobid[0];
+			unitattack $@mobid[0], getcharid(3);
+		}
+		// Which Water? (92052): A2Water has a bit for each real pool so far, and a false one costs one of them.
+		if (checkquest(92052) == 1 && A2Water && callfunc("F_BitCount", A2Water) < .Water) {
+			A2Water &= A2Water - 1;
+			showscript "Real pools: " + callfunc("F_BitCount", A2Water) + " of " + .Water, getcharid(3), SELF;
+		}
+		return;
+	}
+	if (Hp < MaxHp)
+		percentheal .Heals, 0;
+	if (!getarg(1) || checkquest(92052) != 1 || A2Water & .@bit || callfunc("F_BitCount", A2Water) >= .Water)
+		return;
+	A2Water |= .@bit;
+	.@found = callfunc("F_BitCount", A2Water);
+	showscript "Real pools: " + .@found + " of " + .Water, getcharid(3), SELF;
+	dispbottom "Cold, wet and real." + (.@found == .Water ? " That's " + .Water + ". Go back to Ayla." : ""), 0x9FD8E0;
+	questinfo_refresh;
+	return;
+
+//===== What the locals do when you come near
+// - An Oasis Sundew holds whoever steps next to it for a second.
+// - A Reed Siren sings when someone comes within 4 cells, and two seconds later they're drawn to her. Each sings once:
+//   $@OaSung keeps their GIDs until they die (F_OasisKill), since a respawned one keeps its own.
+// - A Date Thief that goes after someone laughs about it.
+S_Near:
+	for (.@i = getarraysize(.SongGid) - 1; .@i >= 0; .@i--) {
+		if (.Now < .SongAt[.@i])
+			continue;
+		callsub S_Drawn, .SongGid[.@i], .SongAid[.@i];
+		deletearray .SongGid[.@i], 1;
+		deletearray .SongAid[.@i], 1;
+		deletearray .SongAt[.@i], 1;
+	}
+	.Chasing = false;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		// The thieves with a crate are on the minimap of whoever's after them
+		.@looks = checkquest(92051) == 1 && A2Crates < .Wanted;
+		.Chasing |= .@looks;
+		if (.@looks && .Now % 2 == 0 || @crates && !.@looks) {
+			for (.@k = 0; .@k < .Crates; .@k++)
+				viewpoint .@looks && .CrateX[.@k] ? 1 : 2, .CrateX[.@k], .CrateY[.@k], 243 + .@k, 0xFFD27F;
+		}
+		@crates = .@looks;
+		.@near = Hp ? getareaunits(BL_MOB, .Map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, .@gids) : 0;
+		for (.@j = 0; .@j < .@near; .@j++) {
+			.@gid = .@gids[.@j];
+			getunitdata .@gid, .@mob;
+			if (.@mob[UMOB_HP] <= 0)
+				continue;
+			if (.@mob[UMOB_MOBID] == 31222) {
+				if (.Now < @sundew || distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) > 1)
+					continue;
+				@sundew = .Now + 15;
+				sc_start SC_ANKLE, 1000, 0, 10000, SCSTART_NOTICKDEF;
+				dispbottom "You step right next to an Oasis Sundew, and your boots stay there.", 0xFFAA66;
+			} else if (.@mob[UMOB_MOBID] == 31227) {
+				if (inarray($@OaSung, .@gid) != -1)
+					continue;
+				$@OaSung[getarraysize($@OaSung)] = .@gid;
+				unittalk .@gid, "Reed Siren : *sings*";
+				.@s = getarraysize(.SongGid);
+				.SongGid[.@s] = .@gid;
+				.SongAid[.@s] = .@aids[.@i];
+				.SongAt[.@s] = .Now + 2;
+			} else if (.@mob[UMOB_MOBID] == 31225) {
+				if (.@mob[UMOB_TARGETID] != .@aids[.@i] || .Now < @laughed)
+					continue;
+				@laughed = .Now + 20;
+				unittalk .@gid, "Date Thief : " + .Laughs$[rand(getarraysize(.Laughs$))];
+			}
+		}
+		// The time left on Vex's bet (92048)
+		.@left = checkquest(92048) == 1 ? A2VexUntil - .Now : 0;
+		if (.@left == 300 || .@left == 120 || .@left == 60)
+			dispbottom "Vex's bet: " + .@left / 60 + " minute" + (.@left == 60 ? "" : "s") + " left.", 0xFFD27F;
+		detachrid;
+	}
+	return;
+
+// S_Drawn <Siren>, <account ID>: her song pulls its listener closer, if both are still there.
+S_Drawn:
+	if (!unitexists(getarg(0)))
+		return;
+	getunitdata getarg(0), .@mob;
+	if (.@mob[UMOB_HP] <= 0 || !attachrid(getarg(1)))
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@away = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
+	if (Hp && .@m$ == .Map$ && .@away > 1 && .@away <= 6) {
+		pushpc callfunc("F_Dir", .@mob[UMOB_X] - .@x, .@mob[UMOB_Y] - .@y), min(3, .@away - 1);
+		dispbottom "It's a lovely song, and your feet go to it without you.", 0xBFA8E0;
+	}
+	detachrid;
+	return;
+
+//===== Sticky Fingers (92051)
+// While someone here is looking for crates (.Chasing), .Crates Date Thieves carry one. A thief stands around until
+// somebody comes near, and then runs for the nearest palm. Once it's up there, another one turns up. $@OaCrate keeps
+// their GIDs for F_OasisKill, and .CratePalm the palm each is running for, plus 1.
+S_Crates:
+	deletearray .CrateX;
+	deletearray .CrateY;
+	for (.@i = getarraysize($@OaCrate) - 1; .@i >= 0; .@i--) {
+		.@gid = $@OaCrate[.@i];
+		deletearray .@mob;
+		if (unitexists(.@gid))
+			getunitdata .@gid, .@mob;
+		.@x = .@mob[UMOB_X];
+		.@y = .@mob[UMOB_Y];
+		.@palm = .CratePalm[.@i] - 1;
+		.@up = .@palm >= 0 && distance(.@x, .@y, .PalmX[max(0, .@palm + 0)], .PalmY[max(0, .@palm + 0)]) <= 2;
+		if (.@mob[UMOB_HP] <= 0 || .@up || !.Chasing) {
+			if (.@up && .@mob[UMOB_HP] > 0)
+				npctalk "*laughs from up in the palm*", "Palm#oa" + .@palm;
+			if (.@mob[UMOB_HP] > 0)
+				removemonster .@gid;
+			deletearray $@OaCrate[.@i], 1;
+			deletearray .CratePalm[.@i], 1;
+			continue;
+		}
+		.CrateX[.@i] = .@x;
+		.CrateY[.@i] = .@y;
+		if (.@palm < 0) {
+			if (!callfunc("F_Living", .Map$, .@x, .@y, .CrateNear))
+				continue;
+			.@best = 999;
+			for (.@k = 0; .@k < getarraysize(.PalmX); .@k++) {
+				.@far = distance(.@x, .@y, .PalmX[.@k], .PalmY[.@k]);
+				if (.@far >= .@best)
+					continue;
+				.@best = .@far;
+				.@palm = .@k;
+			}
+			.CratePalm[.@i] = .@palm + 1;
+			unittalk .@gid, "Date Thief : Eek!";
+		}
+		callfunc "F_HWWalk", .@gid, .PalmX[.@palm], .PalmY[.@palm];
+	}
+	if (!.Chasing || getarraysize($@OaCrate) >= .Crates)
+		return;
+	// 12 to 16 cells from a palm, so there's time to catch one
+	.@k = rand(getarraysize(.PalmX));
+	.@d = rand(8);
+	.@x = .PalmX[.@k] + .DirX[.@d] * rand(12, 16);
+	.@y = .PalmY[.@k] + .DirY[.@d] * rand(12, 16);
+	if (!checkcell(.Map$, .@x, .@y, cell_chkpass) || callfunc("F_Living", .Map$, .@x, .@y, 8))
+		return;
+	monster .Map$, .@x, .@y, "Thief with a Crate", 31225, 1;
+	.@k = getarraysize($@OaCrate);
+	$@OaCrate[.@k] = $@mobid[0];
+	.CratePalm[.@k] = 0;
+	setunitdata $@mobid[0], UMOB_MODE, MD_CANMOVE;
+	setunitdata $@mobid[0], UMOB_SPEED, .CrateSpeed;
+	setunitdata $@mobid[0], UMOB_HP, getmonsterinfo(31225, MOB_MAXHP) / 2;	// so there's time to stop it
+	return;
+
+//===== The Grand Toad
+// - Every 15 seconds its throat swells, and two seconds later its tongue shoots straight out. Whoever is in line with
+//   its mouth, up to 7 cells away, is pulled in, held for 2 seconds and hurt.
+// - At half HP two Shore Crabs come to its side, and these ones fight.
+S_Toad:
+	.@last = .Toad;
+	.Toad = callfunc("F_Boss", .Map$, 31229);
+	if (.Toad)
+		getunitdata .Toad, .@mob;
+	if (.Toad != .@last || .@mob[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		.TongueAt = .ToadBeat = .ToadCalled = 0;
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	if (.TongueAt) {
+		if (.Now < .TongueAt)
+			return;
+		.TongueAt = 0;
+		setunitdata .Toad, UMOB_MODE, getmonsterinfo(31229, MOB_MODE);
+		callsub S_Tongue, .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_LOOKDIR];
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID]) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+			.ToadBeat = .ToadCalled = 0;
+		return;
+	}
+	if (!.ToadCalled && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2) {
+		.ToadCalled = true;
+		unittalk .Toad, "Grand Toad : CROAK!";
+		callfunc "F_BroodCall", .Toad, .Map$, 31223, 2;
+	}
+	if (++.ToadBeat % 15 != 5)
+		return;
+	callsub S_Aim, .Toad, .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_TARGETID], 7, "#oatongue";
+	.TongueAt = .Now + 2;
+	unittalk .Toad, "Grand Toad : *its throat swells up*";
+	return;
+
+// S_Aim <boss>, <x>, <y>, <target>, <reach>, "<marker>": the boss stops, turns to its target and marks the line in
+// front of it.
+S_Aim:
+	callfunc "F_BossHold", getarg(0);
+	.@aid = getarg(3);
+	if (!isloggedin(.@aid))
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+	.@d = callfunc("F_Dir", .@x - getarg(1), .@y - getarg(2));
+	setunitdata getarg(0), UMOB_LOOKDIR, .@d;
+	for (.@i = 0; .@i < 3; .@i++) {
+		.@away = 1 + .@i * (getarg(4) - 1) / 2;
+		movenpc getarg(5) + .@i, getarg(1) + .DirX[.@d] * .@away, getarg(2) + .DirY[.@d] * .@away;
+		specialeffect EF_LOCKON, AREA, getarg(5) + .@i;
+	}
+	return;
+
+// S_Tongue <x>, <y>, <direction>
+S_Tongue:
+	.@dx = .DirX[getarg(2)];
+	.@dy = .DirY[getarg(2)];
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - 7, getarg(1) - 7, getarg(0) + 7, getarg(1) + 7, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@x -= getarg(0);
+		.@y -= getarg(1);
+		// How far along the line, and how far off it
+		.@along = .@x * .@dx + .@y * .@dy;
+		.@off = .@x * .@dy - .@y * .@dx;
+		if (Hp && .@along > 0 && .@off >= -1 && .@off <= 1) {
+			.@away = distance(0, 0, .@x, .@y);
+			if (.@away > 1)
+				pushpc (getarg(2) + 4) % 8, .@away - 1;
+			sc_start SC_ANKLE, 2000, 0, 10000, SCSTART_NOTICKDEF;
+			callfunc "F_Struck", .@aids[.@i], .TongueHurt, "The tongue's around you before you see it move. When " +
+				"its throat swells, get out of the line in front of it.";
+		}
+		detachrid;
+	}
+	return;
+
+//===== Old Sawtooth
+// Two of him can be about: the one that spawns or comes from his gravestone, and the one somebody called up at the
+// Drowned Water Carrier ($@OaCalled, act2_quests.txt). Each has its own place, 0 and 1, in the arrays below. No hit
+// takes him below .Mark percent of his HP until a stage has lasted .StageFor seconds (UMOB_HPMARK).
+// - The wallow: every 15 seconds his jaws open, and two seconds later he grabs and rolls whoever's in front of him.
+//   Halfway between, his tail sweeps behind him.
+// - Submerged: every 12 seconds he goes under, and two seconds later he comes up at the next spot on the shore, with
+//   ripples there to say so.
+// - Frenzy: he stays up, hits faster, and his jaws open every 8 seconds.
+S_Sawtooths:
+	callsub S_Sawtooth, 0, callfunc("F_Boss", .Map$, 31005, .Saw[0]);
+	callsub S_Sawtooth, 1, unitexists($@OaCalled) ? $@OaCalled : 0;
+	return;
+
+// S_Sawtooth <place>, <boss>
+S_Sawtooth:
+	.@s = getarg(0);
+	.@saw = getarg(1);
+	if (.@saw)
+		getunitdata .@saw, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.@saw = 0;
+	if (.@saw != .Saw[.@s]) {
+		.Saw[.@s] = .@saw;
+		callsub S_SawRested, .@s;
+	}
+	if (!.@saw)
+		return;
+	if (.SawUp[.@s]) {
+		if (.Now < .SawUp[.@s])
+			return;
+		.SawUp[.@s] = 0;
+		callfunc "F_BossShow", .@saw, .Map$, .ShoreX[.SawAt[.@s]], .ShoreY[.SawAt[.@s]];
+		specialeffect EF_WATERBALL2, AREA, "#oaripple" + .@s;
+		callfunc "F_Burst", .Map$, .ShoreX[.SawAt[.@s]], .ShoreY[.SawAt[.@s]], 2, .RiseHurt, "Old Sawtooth comes up " +
+			"right under you! Watch the water, and stay off the ripples.";
+		.@aid = callfunc("F_Living", .Map$, .ShoreX[.SawAt[.@s]], .ShoreY[.SawAt[.@s]], 14);
+		if (.@aid)
+			unitattack .@saw, .@aid;
+		return;
+	}
+	if (.SawJaws[.@s]) {
+		if (.Now < .SawJaws[.@s])
+			return;
+		.SawJaws[.@s] = 0;
+		callsub S_SawMode, .@s;
+		.@n = callfunc("F_Facing", .@saw, .Map$, 3, false, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			sc_start SC_ANKLE, 2000, 0, 10000, SCSTART_NOTICKDEF, .@aids[.@i];
+			callfunc "F_Struck", .@aids[.@i], .RollHurt, "Old Sawtooth has you, and he rolls. When his jaws open, " +
+				"get to his side.";
+		}
+		return;
+	}
+	if (.SawTail[.@s] && .Now >= .SawTail[.@s]) {
+		.SawTail[.@s] = 0;
+		.@n = callfunc("F_Facing", .@saw, .Map$, 2, true, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			callfunc "F_Struck", .@aids[.@i], .TailHurt, "The tail gets you. Don't stand behind him when it goes up.";
+	}
+	if (.@mob[UMOB_HP] != .SawHp[.@s]) {
+		.SawHp[.@s] = .@mob[UMOB_HP];
+		.SawIdle[.@s] = 0;
+	} else if (.@mob[UMOB_HP] < .@mob[UMOB_MAXHP]) {
+		.SawIdle[.@s] = .SawIdle[.@s] + 1;
+		if (.SawIdle[.@s] >= .IdleFor) {
+			setunitdata .@saw, UMOB_HP, .@mob[UMOB_MAXHP];
+			callsub S_SawRested, .@s;
+			return;
+		}
+	}
+	if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP]) {
+		.SawSince[.@s] = .Now;
+	} else if (.Now >= .SawSince[.@s] + .StageFor &&
+		.@mob[UMOB_HP] <= max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.SawStage[.@s]])) {
+		callsub S_SawNext, .@s;
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID])
+		return;
+	.SawBeat[.@s] = .SawBeat[.@s] + 1;
+	if (.SawStage[.@s] == 1) {
+		if (.SawBeat[.@s] % 12 == 2)
+			callsub S_SawUnder, .@s, .@mob[UMOB_X], .@mob[UMOB_Y];
+		return;
+	}
+	.@every = .SawStage[.@s] ? 8 : 15;
+	if (.SawBeat[.@s] % .@every == 4) {
+		callsub S_Aim, .@saw, .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_TARGETID], 3, "#oajaws" + .@s;
+		.SawJaws[.@s] = .Now + 2;
+		unittalk .@saw, "Old Sawtooth : *opens his jaws*";
+	} else if (.@every == 15 && .SawBeat[.@s] % 15 == 11) {
+		.SawTail[.@s] = .Now + 2;
+		unittalk .@saw, "Old Sawtooth : *his tail goes up*";
+	}
+	return;
+
+// S_SawUnder <place>, <x>, <y>: he goes under, to come up at a spot next to the one he's nearest.
+S_SawUnder:
+	.@s = getarg(0);
+	.@last = getarraysize(.ShoreX) - 1;
+	for (.@k = 1; .@k <= .@last; .@k++)
+		if (distance(getarg(1), getarg(2), .ShoreX[.@k], .ShoreY[.@k]) <
+			distance(getarg(1), getarg(2), .ShoreX[.@at], .ShoreY[.@at]))
+			.@at = .@k;
+	.@at += .@at == 0 ? 1 : .@at == .@last ? -1 : rand(2) * 2 - 1;
+	.SawAt[.@s] = .@at;
+	.SawUp[.@s] = .Now + 2;
+	unittalk .Saw[.@s], "Old Sawtooth : *goes under*";
+	callfunc "F_BossHide", .Saw[.@s], .Map$, getarg(1), getarg(2);
+	movenpc "#oaripple" + .@s, .ShoreX[.@at], .ShoreY[.@at];
+	specialeffect EF_BUBBLE, AREA, "#oaripple" + .@s;
+	specialeffect EF_LOCKON, AREA, "#oaripple" + .@s;
+	viewpointmap .Map$, 0, .ShoreX[.@at], .ShoreY[.@at], 241 + .@s, 0x66CCFF;	// goes by itself
+	return;
+
+// S_SawNext <place>: a stage is over.
+S_SawNext:
+	.@s = getarg(0);
+	.@saw = .Saw[.@s];
+	if (.SawStage[.@s] == 2) {
+		setunitdata .@saw, UMOB_HPMARK, 0;
+		return;
+	}
+	.SawStage[.@s] = .SawStage[.@s] + 1;
+	.SawSince[.@s] = .Now;
+	.SawBeat[.@s] = .SawTail[.@s] = 0;
+	callsub S_SawMode, .@s;
+	if (.SawStage[.@s] == 1) {
+		unittalk .@saw, "Old Sawtooth : *slides back into the water*";
+	} else {
+		setunitdata .@saw, UMOB_ADELAY, getmonsterinfo(31005, MOB_ADELAY) * 7 / 10;
+		unittalk .@saw, "Old Sawtooth : HSSSSS!";
+	}
+	return;
+
+// S_SawMode <place>: what he can do again after standing still, and the HP his stage's hits stop at. The last one's is
+// 1, so he can't die before its time.
+S_SawMode:
+	getunitdata .Saw[getarg(0)], .@mob;
+	setunitdata .Saw[getarg(0)], UMOB_HPMARK, max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.SawStage[getarg(0)]]);
+	setunitdata .Saw[getarg(0)], UMOB_MODE, getmonsterinfo(31005, MOB_MODE);
+	return;
+
+// S_SawRested <place>: a new fight, from the first stage.
+S_SawRested:
+	.@s = getarg(0);
+	.SawStage[.@s] = .SawBeat[.@s] = .SawJaws[.@s] = .SawTail[.@s] = .SawUp[.@s] = .SawIdle[.@s] = 0;
+	.SawSince[.@s] = .Now;
+	if (!.Saw[.@s])
+		return;
+	getunitdata .Saw[.@s], .@mob;
+	.SawHp[.@s] = .@mob[UMOB_HP];
+	setunitdata .Saw[.@s], UMOB_ADELAY, getmonsterinfo(31005, MOB_ADELAY);
+	callsub S_SawMode, .@s;
+	return;
+
+//===== The Oasis Leviathan
+// It only comes for Rare Bait (OnBait), and goes back under after .DeepFor seconds with nobody near.
+// - Every 15 seconds the water starts to spin, and two seconds later everyone within .SpinReach cells is dragged
+//   3 cells toward it.
+// - Every 10 seconds tentacles come down on three marked spots, two seconds after the marks. From half its HP down,
+//   there are five, geysers and all.
+S_Leviathan:
+	if (!.Deep)
+		return;
+	if (unitexists(.Deep))
+		getunitdata .Deep, .@mob;
+	if (.@mob[UMOB_HP] <= 0) {
+		.Deep = .Slams = .SpinAt = 0;
+		return;
+	}
+	if (.SpinAt && .Now >= .SpinAt) {
+		.SpinAt = 0;
+		callsub S_Whirl;
+	}
+	if (.Slams && .Now >= .SlamAt) {
+		for (.@k = 0; .@k < .Slams; .@k++) {
+			specialeffect .@k < 3 ? EF_CRASHEARTH : EF_WATERBALL2, AREA, "#oaslam" + .@k;
+			callfunc "F_Burst", .Map$, .SlamX[.@k], .SlamY[.@k], 1, .@k < 3 ? .TentacleHurt : .GeyserHurt, .@k < 3 ?
+				"A tentacle comes down on you. Keep off the marks!" : "The ground spits hot water. Keep off the marks!";
+		}
+		.Slams = 0;
+	}
+	.@near = callfunc("F_Living", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 16);
+	.Alone = .@near ? 0 : .Alone + 1;
+	if (.Alone >= .DeepFor) {
+		removemonster .Deep;
+		.Deep = .Slams = .SpinAt = 0;
+		// Whoever threw the bait doesn't have to wait for another try
+		if (attachrid(.BaitBy)) {
+			A2BaitAt = 0;
+			detachrid;
+		}
+		mapannounce .Map$, "The Oasis Leviathan sinks back under the lake. Nobody came to argue.", bc_map, 0x9FD8E0;
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID])
+		return;
+	.DeepBeat++;
+	if (.DeepBeat % 15 == 5) {
+		.SpinAt = .Now + 2;
+		unittalk .Deep, "Oasis Leviathan : *the water starts to spin*";
+		specialeffect EF_BUBBLE, AREA, "#oadeep";
+		specialeffect EF_VACUUM, AREA, "#oadeep";
+	}
+	if (.DeepBeat % 10 != 9)
+		return;
+	.Slams = .@mob[UMOB_HP] > .@mob[UMOB_MAXHP] / 2 ? 3 : 5;
+	.SlamAt = .Now + 2;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@near;
+	.@d = rand(8);
+	for (.@k = 0; .@k < .Slams; .@k++) {
+		// One is under the player, and the others around them.
+		.@away = .@k ? 3 : 0;
+		.SlamX[.@k] = .@x + .DirX[(.@d + .@k * 2) % 8] * .@away;
+		.SlamY[.@k] = .@y + .DirY[(.@d + .@k * 2) % 8] * .@away;
+		movenpc "#oaslam" + .@k, .SlamX[.@k], .SlamY[.@k];
+		specialeffect EF_LOCKON, AREA, "#oaslam" + .@k;
+	}
+	return;
+
+S_Whirl:
+	.@n = getareaunits(BL_PC, .Map$, .DeepX - .SpinReach, .DeepY - .SpinReach, .DeepX + .SpinReach,
+		.DeepY + .SpinReach, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@away = distance(.@x, .@y, .DeepX, .DeepY);
+		if (Hp && .@away > 1) {
+			pushpc callfunc("F_Dir", .DeepX - .@x, .DeepY - .@y), min(3, .@away - 1);
+			dispbottom "The whirlpool drags you toward the water. When it starts to spin, back away from it.", 0xFFAA66;
+		}
+		detachrid;
+	}
+	return;
+
+// OnBait: somebody (.BaitBy) has thrown the bait in (Captain Rourke).
+OnBait:
+	monster .Map$, .DeepX, .DeepY, "--ja--", 31230, 1;
+	.Deep = $@mobid[0];
+	.DeepBeat = .Alone = .Slams = .SpinAt = 0;
+	movenpc "#oadeep", .DeepX, .DeepY;
+	specialeffect EF_WATERBALL2, AREA, "#oadeep";
+	mapannounce .Map$, "The lake goes flat, and then it isn't a lake anymore. The Oasis Leviathan is up!", bc_map,
+		0x9FD8E0;
+	end;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	@pool = 0;
+	if (@oasis)
+		end;
+	@oasis = true;
+	addtimer rand(240, 420) * 1000, "Oasis::OnMoment";
+	end;
+
+// OnMoment: a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@oasis = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "Oasis::OnMoment";
+	if (!Hp)
+		end;
+	switch (rand(4)) {
+	case 0:
+		dispbottom "Somebody at the stall is haggling, loudly, over a melon.", 0xD8C9A3;
+		break;
+	case 1:
+		dispbottom "A pool shimmers at the edge of your eye. You look, and there's only sand.", 0xD8C9A3;
+		break;
+	case 2:
+		dispbottom "Something large goes by under the lake, and the reeds all lean the same way.", 0xD8C9A3;
+		break;
+	case 3:
+		dispbottom "Up in a palm, a monkey laughs. It's holding something shiny. You check your pockets.", 0xD8C9A3;
+		break;
+	}
+	end;
+}
+
+// The pools. Under the sand's ten, the same sprite whether they're real or not: a real one glints (Oasis, S_Pools).
+-	script	Pool#oa	-1,{
+	.@k = atoi(substr(strnpcinfo(2), 2, getstrlen(strnpcinfo(2)) - 1));
+	dispbottom .@k == 10 ? "It's cold and clear, and it's never been anything but water." : "Clear water, by the " +
+		"look of it. A real pool glints in the sun every few seconds. This one... watch it for a moment.", 0x9FD8E0;
+	end;
+
+OnInit:
+	if (strnpcinfo(2) == "oa")
+		end;
+	// Which Water? (92052): a mark on each that hasn't been counted yet
+	.@k = atoi(substr(strnpcinfo(2), 2, getstrlen(strnpcinfo(2)) - 1));
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92052) == 1 && !(A2Water & " + (1 << .@k) + ") && " +
+		"callfunc(\"F_BitCount\", A2Water) < 5";
+	end;
+}
+a2_fild04,265,215,0	duplicate(Pool#oa)	Pool#oa0	31702
+a2_fild04,300,222,0	duplicate(Pool#oa)	Pool#oa1	31702
+a2_fild04,335,215,0	duplicate(Pool#oa)	Pool#oa2	31702
+a2_fild04,350,190,0	duplicate(Pool#oa)	Pool#oa3	31702
+a2_fild04,315,190,0	duplicate(Pool#oa)	Pool#oa4	31702
+a2_fild04,270,170,0	duplicate(Pool#oa)	Pool#oa5	31702
+a2_fild04,300,150,0	duplicate(Pool#oa)	Pool#oa6	31702
+a2_fild04,331,134,0	duplicate(Pool#oa)	Pool#oa7	31702
+a2_fild04,262,130,0	duplicate(Pool#oa)	Pool#oa8	31702
+a2_fild04,290,110,0	duplicate(Pool#oa)	Pool#oa9	31702
+a2_fild04,110,138,0	duplicate(Pool#oa)	Pool#oa10	31702
+a2_fild04,1,1,0	script	#oatongue0	HIDDEN_NPC,{
+	end;
+}
+a2_fild04,1,1,0	duplicate(#oatongue0)	#oatongue1	HIDDEN_NPC
+a2_fild04,1,1,0	duplicate(#oatongue0)	#oatongue2	HIDDEN_NPC
+a2_fild04,1,1,0	duplicate(#oatongue0)	#oajaws00	HIDDEN_NPC
+a2_fild04,1,1,0	duplicate(#oatongue0)	#oajaws01	HIDDEN_NPC
+a2_fild04,1,1,0	duplicate(#oatongue0)	#oajaws02	HIDDEN_NPC
+a2_fild04,1,1,0	duplicate(#oatongue0)	#oajaws10	HIDDEN_NPC
+a2_fild04,1,1,0	duplicate(#oatongue0)	#oajaws11	HIDDEN_NPC
+a2_fild04,1,1,0	duplicate(#oatongue0)	#oajaws12	HIDDEN_NPC
+a2_fild04,1,1,0	duplicate(#oatongue0)	#oaripple0	HIDDEN_NPC
+a2_fild04,1,1,0	duplicate(#oatongue0)	#oaripple1	HIDDEN_NPC
+a2_fild04,1,1,0	duplicate(#oatongue0)	#oadeep	HIDDEN_NPC
+a2_fild04,1,1,0	duplicate(#oatongue0)	#oaslam0	HIDDEN_NPC
+a2_fild04,1,1,0	duplicate(#oatongue0)	#oaslam1	HIDDEN_NPC
+a2_fild04,1,1,0	duplicate(#oatongue0)	#oaslam2	HIDDEN_NPC
+a2_fild04,1,1,0	duplicate(#oatongue0)	#oaslam3	HIDDEN_NPC
+a2_fild04,1,1,0	duplicate(#oatongue0)	#oaslam4	HIDDEN_NPC
+
+// The palms the crate thieves run for
+a2_fild04,225,212,0	duplicate(#oatongue0)	Palm#oa0	HIDDEN_NPC
+a2_fild04,254,184,0	duplicate(#oatongue0)	Palm#oa1	HIDDEN_NPC
+a2_fild04,283,171,0	duplicate(#oatongue0)	Palm#oa2	HIDDEN_NPC
+a2_fild04,310,210,0	duplicate(#oatongue0)	Palm#oa3	HIDDEN_NPC
+a2_fild04,320,193,0	duplicate(#oatongue0)	Palm#oa4	HIDDEN_NPC
+a2_fild04,352,205,0	duplicate(#oatongue0)	Palm#oa5	HIDDEN_NPC
+
+// F_OasisKill (a kill hook, killhook.txt): the Reed Sirens who have sung, and, for each party member on the map, the
+// crates of Sticky Fingers (92051) and Vex's bet (92048).
+function	script	F_OasisKill	{
+	if (strcharinfo(3) != "a2_fild04" || getarg(0) != 31225 && getarg(0) != 31227 &&
+		getarg(0) != 31005)
+		return;
+	if (getarg(0) == 31227) {
+		.@k = inarray($@OaSung, killedgid);
+		if (.@k != -1)
+			deletearray $@OaSung[.@k], 1;
+		return;
+	}
+	.@wanted = getvariableofnpc(.Wanted, "Oasis");
+	.@crate = getarg(0) == 31225 && inarray($@OaCrate, killedgid) != -1;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (.@crate && checkquest(92051) == 1 && A2Crates < .@wanted) {
+			A2Crates++;
+			showscript "Crates: " + A2Crates + " of " + .@wanted, getcharid(3), SELF;
+			dispbottom "The crate's a little chewed, but it's full." + (A2Crates == .@wanted ? " That's all of them. " +
+				"Go back to Ayla." : ""), 0xFFD27F;
+			questinfo_refresh;
+		}
+		if (getarg(0) != 31005 || checkquest(92048) != 1)
+			continue;
+		if (A2VexUntil >= gettimetick(2)) {
+			A2VexUntil = -1;	// won
+			dispbottom "Old Sawtooth is yours, and so is the bet. Go and tell Vex Calloway.", 0xFFD27F;
+			questinfo_refresh;
+		}
+	}
+	return;
+}
+
+// F_Waterskin: the Oasis Waterskin (60639), Which Water?'s reward.
+function	script	F_Waterskin	{
+	if (!countitem(60642)) {
+		dispbottom "The waterskin's empty. It takes 1 Sundew Nectar to fill, and Oasis Sundews at the Mirage Oasis " +
+			"drop that.", 0x9FD8E0;
+		return;
+	}
+	delitem 60642, 1;	// Sundew Nectar
+	bonus_script "{ bonus2 bRegenPercentHP,3,1000; }", 10, 1|1024;
+	specialeffect2 EF_POTION1;
+	return;
+}
 
 //===== Ayla's stall =========================================
 a2_fild04,150,312,3	script	Trademistress Ayla	4_F_MADAME,{
@@ -17,20 +768,111 @@ a2_fild04,150,312,3	script	Trademistress Ayla	4_F_MADAME,{
 		callfunc "F_WhereNext";
 		next;
 	}
+	callsub S_Quests;
 	mes "[Trademistress Ayla]";
-	mes "Shade, water and fair prices. Anywhere else out here you'll find one of the three, and never two.";
+	mes A2Walker == 15 ? "There's our Sunwalker! I had your picture painted, did you see? It's behind the stall. It " +
+		"isn't for sale. I've been asked." : "Shade, water and fair prices. Anywhere else out here you'll find one " +
+		"of the three, and never two.";
 	.@coins = F_Have(60594);
 	mes "You have ^0000FF" + .@coins + " Sun Coin" + (.@coins == 1 ? "" : "s") + "^000000, counting your storage.";
 	next;
-	switch (select("Trade Sun Coins:What's a Sun Coin?:Not now")) {
+	switch (select("Trade Sun Coins", "Sunwalker pieces",
+		BaseLevel >= 45 && checkquest(92051) == -1 ? "Something wrong?" : "",
+		checkquest(92051) == 2 && checkquest(92052) == -1 ? "Which water is safe?" : "",
+		"What's a Sun Coin?", "Not now")) {
 	case 1:
 		callsub S_Trade;
 		break;
 	case 2:
+		callsub S_Walker;
+		break;
+	case 3:
+		mes "[Trademistress Ayla]";
+		mes "Monkeys. Six crates of my stock went up the palms last night, and all I hear is laughing.";
+		mes "The ^0000FFthieves with a crate^000000 are in the grove east of the road. They stand around until " +
+			"you're close, and then they run for the nearest palm. Head them off. Once they're up there, they've won.";
+		next;
+		if (select("I'll get your crates back:Not now") == 2)
+			break;
+		A2Crates = 0;
+		setquest 92051;
+		questinfo_refresh;
+		mes "[Trademistress Ayla]";
+		mes "Six of them. And if one offers you a date, it's mine, too.";
+		break;
+	case 4:
+		mes "[Trademistress Ayla]";
+		mes "People keep asking me which pools are real. I tell them to try it and see, and then they're angry with " +
+			"me.";
+		mes "Stand in ^0000FFfive real ones^000000 for me, and I'll have something to tell them. A real pool " +
+			"^0000FFglints^000000 every few seconds. A false one never does, and if you step in it, you lose one " +
+			"you've already found. Every ten minutes, which ones are false changes.";
+		next;
+		if (select("I'll find you five:Not now") == 2)
+			break;
+		A2Water = 0;
+		setquest 92052;
+		questinfo_refresh;
+		mes "[Trademistress Ayla]";
+		mes "You can come and go as you like. I'll keep count.";
+		break;
+	case 5:
 		callsub S_Coins;
 		break;
 	}
 	close;
+
+// S_Quests: what a finished quest pays.
+S_Quests:
+	if (checkquest(92051) == 1 && A2Crates >= getvariableofnpc(.Wanted, "Oasis")) {
+		mes "[Trademistress Ayla]";
+		callfunc "F_SideDone", 92051, "#OasisLegacy", 4, 100, "Sticky Fingers";
+		getexp 30000, 25000;
+		questinfo_refresh;
+		mes "All six! There's a bite out of the soap. I hope it was worth it.";
+		mes "From now on you get ^0000FF5% off^000000 my keys and the Sunwalker pieces. Don't tell the monkeys.";
+		next;
+	}
+	if (checkquest(92052) == 1 && callfunc("F_BitCount", A2Water) >= getvariableofnpc(.Water, "Oasis")) {
+		mes "[Trademistress Ayla]";
+		callfunc "F_SideDone", 92052, "#OasisLegacy", 8, 100, "Which Water?";
+		getitem 60639, 1;	// Oasis Waterskin
+		getexp 26000, 21000;
+		questinfo_refresh;
+		mes "Five, and you're still wet. So it's true about the glint! I'll put up a sign.";
+		mes "Take this ^0000FFwaterskin^000000. ^0000FFSundew Nectar^000000 keeps the water in it sweet. One for " +
+			"each drink, and you'll feel better for ten seconds.";
+		next;
+	}
+	return;
+
+// S_Walker: the Sunwalker costume, four pieces for coins and what two of the act's maps drop. A2Walker has a bit for
+// each piece the character has had made.
+S_Walker:
+	mes "[Trademistress Ayla]";
+	mes "The Sunwalkers crossed all this on foot, once a year, to see if the king was still dead. They dressed for it.";
+	mes "I can have any of the four pieces made. They're for looks. Nobody ever crossed a desert on looks, but you'd " +
+		"be surprised who's tried.";
+	next;
+	.@cost = callsub(S_Price, .WalkerCost);
+	for (.@i = 0; .@i < getarraysize(.Walker); .@i++)
+		.@recipe$[.@i] = "60594 " + .@cost + " " + .WalkerFrom$[.@i];
+	.@k = callfunc("F_TradeFor", "Trademistress Ayla", .Walker, .@recipe$);
+	if (.@k < 0)
+		return;
+	getitem .Walker[.@k], 1;
+	.@had = A2Walker;
+	A2Walker |= 1 << .@k;
+	mes "[Trademistress Ayla]";
+	mes "Turn around. Again. Yes, that'll do.";
+	if (A2Walker == 15 && .@had != 15)
+		mes "And that's all four. Hold still a moment. No, longer than that. I'm having this painted.";
+	return;
+
+// S_Price <coins>: what the attached player pays. After Sticky Fingers it's 5% less, rounded down, on anything that
+// costs 8 coins or more.
+S_Price:
+	return checkquest(92051) == 2 && getarg(0) >= 8 ? getarg(0) * 95 / 100 : getarg(0);
 
 S_Coins:
 	mes "[Trademistress Ayla]";
@@ -48,11 +890,12 @@ S_Trade:
 	mes "Look all you like. What'll it be?";
 	next;
 	for (.@i = 0; .@i < getarraysize(.Sells$); .@i++)
-		.@menu$ += .Sells$[.@i] + " - " + .Costs[.@i] + " coins:";
+		.@menu$ += .Sells$[.@i] + " - " + callsub(S_Price, .Costs[.@i]) + (.Costs[.@i] == 1 ? " coin:" : " coins:");
 	.@k = select(.@menu$ + "Never mind") - 1;
 	if (.@k == getarraysize(.Sells$))
 		return;
 	.@item = .Items[.@k];
+	.@cost = callsub(S_Price, .Costs[.@k]);
 	if (.@item == 12114)
 		.@item += select("Fire:Water:Earth:Wind") - 1;
 	else if (!.@item) {
@@ -72,16 +915,16 @@ S_Trade:
 		.@item = .@goods[.@g];
 	}
 	mes "[Trademistress Ayla]";
-	if (F_Have(60594) < .Costs[.@k]) {
-		mes "That's " + .Costs[.@k] + " coins, and you haven't got them. I don't do credit. The last man I gave " +
-			"credit to is part of a dune now.";
+	if (F_Have(60594) < .@cost) {
+		mes "That's " + .@cost + (.@cost == 1 ? " coin, and you haven't got it." : " coins, and you haven't got " +
+			"them.") + " I don't do credit. The last man I gave credit to is part of a dune now.";
 		return;
 	}
 	if (!checkweight(.@item, .Amounts[.@k])) {
 		mes "You couldn't carry it to the edge of the water. Put something down first.";
 		return;
 	}
-	F_Take(60594, .Costs[.@k]);
+	F_Take(60594, .@cost);
 	getitem .@item, .Amounts[.@k];
 	mes "Done. Drink before you go, and not from the pretty pools.";
 	return;
@@ -99,6 +942,14 @@ OnInit:
 	setarray .Lands$, "a2_fild01", "a2_crypt", "a2_fild02", "a2_hive01", "a2_fild03", "a2_fild04", "a2_fild05",
 		"a2_dun01", "a2_dun04";
 	setarray .Goods, 60075, 60079, 60081, 60084, 60088, 60091, 60095, 60096, 60099;
+	// The Sunwalker Crest, Glass, Scarf and Wings, and what each takes besides coins, from two maps each
+	.WalkerCost = 40;
+	setarray .Walker, 60646, 60647, 60648, 60649;
+	setarray .WalkerFrom$, "60075 10 60081 10", "60079 10 60084 10", "60088 10 60091 10", "60095 10 60099 10";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92051) == 1 && A2Crates >= 6 || checkquest(92052) == 1 && " +
+		"callfunc(\"F_BitCount\", A2Water) >= 5";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 45 && (checkquest(92051) == -1 || checkquest(92051) == 2 && " +
+		"checkquest(92052) == -1)";
 	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(97025) == 1";	// F_WhereNext, acts.txt
 	end;
 }
@@ -265,4 +1116,275 @@ OnInit:
 		"BaseLevel >= 33 && (checkquest(92016) == -1 || A2OasisDay != gettime(DT_YYYYMMDD))";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92016) == 1 && callfunc(\"F_A2BountyReady\")";
 	end;
+}
+
+//===== Vex Calloway =========================================
+// A Friendly Rivalry (92048): beat Old Sawtooth within .Minutes. A2VexUntil is when time's up, -1 once it's won.
+// A2VexLost is set by the first bet lost, which pays a coin. A2Vex counts what the character has done for him or won
+// from him, over all of Act 2.
+a2_fild04,152,344,4	script	Vex Calloway#oa	4_M_YOYOROGUE,{
+	mes "[Vex Calloway]";
+	if (checkquest(92048) == 2) {
+		mes "There's the one with my compass. Don't lose it. I'll want to win it back.";
+		mes "I'm off to the ^0000FFValley of Kings^000000. Whole crew's going. You won't like what for, so I won't " +
+			"tell you.";
+		close;
+	}
+	if (checkquest(92048) == 1 && A2VexUntil == -1) {
+		callfunc "F_SideDone", 92048, "#OasisLegacy", 1, 100, "A Friendly Rivalry";
+		callfunc "F_GetUnique", 61619;	// Vex's Lucky Compass
+		getexp 34000, 28000;
+		A2Vex++;
+		questinfo_refresh;
+		mes "You're joking. You're not even wet.";
+		mes "^777777Vex takes something off a chain around his neck, and looks at it for a while before he hands it " +
+			"over.^000000";
+		next;
+		mes "[Vex Calloway]";
+		mes "My ^0000FFlucky compass^000000. It never points north. It points at whatever's going to be worth the " +
+			"trouble. It's been pointing at you all morning, and I thought it was broken.";
+		mes "I'm heading for the ^0000FFValley of Kings^000000. Try to keep up. ... I mean that. It's dull when " +
+			"nobody does.";
+		close;
+	}
+	if (checkquest(92048) == 1 && A2VexUntil < gettimetick(2)) {
+		.@coin = !A2VexLost;
+		if (.@coin && !checkweight(60594, 1)) {
+			mes "You lost, and your bag's too full for me to be gracious about it. Make some room.";
+			close;
+		}
+		erasequest 92048;
+		questinfo_refresh;
+		mes "Time! I'd have had two of him by now, and a nap.";
+		if (.@coin) {
+			A2VexLost = true;
+			getitem 60594, 1;	// Sun Coin
+			mes "Here's a ^0000FFSun Coin^000000. Buy yourself something with bigger teeth.";
+		}
+		next;
+		mes "[Vex Calloway]";
+	} else if (checkquest(92048) == 1) {
+		.@left = (A2VexUntil - gettimetick(2) + 59) / 60;
+		mes "Why are you talking to me? You've got ^0000FF" + .@left + " minute" + (.@left == 1 ? "" : "s") +
+			"^000000! ^0000FFOld Sawtooth^000000, the ^0000FFdrowned water carrier^000000, west side of the lake. Go!";
+		close;
+	} else if (A2VexLost) {
+		mes "Back for more? I like that. I don't respect it, but I like it.";
+	} else {
+		mes "Stop right there. Boots, blade, that look on your face... You're an adventurer. So am I. ^0000FFVex " +
+			"Calloway^000000. You'll have heard of me.";
+		mes "No? Give it a week.";
+		next;
+		mes "[Vex Calloway]";
+	}
+	.@min = callfunc("F_SawRest");
+	if (.@min) {
+		mes "But there's no alligator in the lake right now, so there's no bet. Ask me again in ^0000FF" + .@min +
+			" minute" + (.@min == 1 ? "" : "s") + "^000000, when he's back.";
+		close;
+	}
+	mes "There's an alligator in the lake, ^0000FFOld Sawtooth^000000. I say you can't beat him in ^0000FF" + .Minutes +
+		" minutes^000000. Win, and you get my lucky compass. Lose, and you get to hear about it.";
+	mes "You don't have to wait for him. Find the ^0000FFdrowned water carrier^000000, wait by the water, and he'll " +
+		"come and look.";
+	mes "^777777(" + callfunc("F_PowerLine", 45, 50) + ")^000000";
+	next;
+	if (select("You're on:Not now") == 2)
+		close;
+	setquest 92048;
+	A2VexUntil = gettimetick(2) + .Minutes * 60;
+	questinfo_refresh;
+	mes "[Vex Calloway]";
+	mes "Go! ... I've already started counting. I started when you walked up.";
+	close;
+
+OnInit:
+	.Minutes = 10;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 45 && checkquest(92048) == -1 && !callfunc(\"F_SawRest\")";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92048) == 1 && A2VexUntil < gettimetick(2)";
+	end;
+}
+
+//===== Captain Rourke =======================================
+// Bait and Patience: what goes into the first Rare Bait (92049), and then the Oasis Leviathan (92050). As long as that
+// hasn't been beaten, another bait is free. After that he makes more. Each character can throw one in every .RestFor
+// seconds (A2BaitAt), or at once if the last Leviathan left unbeaten.
+a2_fild04,111,84,3	script	Captain Rourke#oa	4_M_HUOLDARMY,{
+	mes "[Captain Rourke]";
+	if (checkquest(92050) == 1 && checkquest(92050, HUNTING) == 2) {
+		callfunc "F_SideDone", 92050, "#OasisLegacy", 2, 100, "Bait and Patience";
+		callfunc "F_GetUnique", 61620;	// Rourke's Harpoon
+		getexp 38000, 31000;
+		questinfo_refresh;
+		mes "Thirty years I've been sitting here with my back to that lake. Thirty years.";
+		mes "^777777Rourke turns the chair around, and sits down facing the water.^000000";
+		next;
+		mes "[Captain Rourke]";
+		mes "Take the ^0000FFharpoon^000000. It was in that thing the first time, and I'd like it in there the " +
+			"next. It does come back. They always do. Bring me the same again and I'll tie you another bait.";
+		close;
+	}
+	if (checkquest(92050) == 2)
+		mes "Nice view, isn't it? I'd forgotten there was one.";
+	else if (checkquest(92050) == 1)
+		mes "It's down there. When the water ^0000FFspins^000000, back away from it. When you see a " +
+			"^0000FFmark^000000, don't stand on it. That's all I know, and I learned it the slow way.";
+	else if (checkquest(92049) == 1)
+		mes "^0000FF10 Brine Pearls^000000, ^0000FF5 Sundew Nectar^000000 and ^0000FF5 Stolen Dates^000000. You have " +
+			F_Have(60091) + ", " + F_Have(60642) + " and " + F_Have(60641) + ", counting what's in storage.";
+	else
+		mes "Don't stand so close to the edge. I did, once. I had a ship then.";
+	next;
+	switch (select(checkquest(92049) == 2 ? "" : checkquest(92049) == 1 ? "Here's what you need" : "What happened?",
+		countitem(60640) ? "Throw in the Rare Bait" : "", checkquest(92049) == 2 ? "Tie me a Rare Bait" : "",
+		"Can you make me something?", "Goodbye")) {
+	case 1:
+		callsub S_Bait;
+	case 2:
+		callsub S_Cast;
+	case 3:
+		callsub S_Another;
+	case 4:
+		mes "[Captain Rourke]";
+		mes "I've got a knife, a vise and a lot of time. What've you got?";
+		next;
+		.@g = callfunc("F_TradeFor", "Captain Rourke", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		mes "[Captain Rourke]";
+		if (.@g == 3) {
+			getitem 60022, 1;	// Bronze Key
+			mes "I pull these up when I fish. I don't know what they open. It isn't a ship.";
+			close;
+		}
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "There. Anything that bites that is going to regret it.";
+		close;
+	}
+	close;
+
+S_Bait:
+	mes "[Captain Rourke]";
+	if (checkquest(92049) == 1) {
+		if (F_Have(60091) < 10 || F_Have(60642) < 5 || F_Have(60641) < 5) {
+			mes "That's not all of it. Pearls from the crabs and the Bladefins, nectar from the Sundews on the east " +
+				"shore, and dates from the monkeys. Patience is the other ingredient.";
+			close;
+		}
+		if (!checkweight(60640, 1)) {
+			mes "It's heavier than it looks. Make some room for it first.";
+			close;
+		}
+		F_Take(60091, 10);
+		F_Take(60642, 5);
+		F_Take(60641, 5);
+		completequest 92049;
+		setquest 92050;
+		getitem 60640, 1;	// Rare Bait
+		getexp 24000, 20000;
+		questinfo_refresh;
+		mes "^777777Rourke's hands know what they're doing, even if he doesn't look at them.^000000";
+		mes "There. ^0000FFRare Bait^000000. Tell me when you're ready, and I'll point at the spot. From here. With " +
+			"my eyes shut.";
+		close;
+	}
+	mes "The ^0000FFOasis Leviathan^000000 happened. Everybody told me you can't sail a lake that small. They were " +
+		"right. It isn't small, though. It's only small on top.";
+	mes "It won't come up for just anything. It wants pearls, and sweetness, and something stolen. Bring me " +
+		"^0000FF10 Brine Pearls^000000, ^0000FF5 Sundew Nectar^000000 and ^0000FF5 Stolen Dates^000000, and I'll tie " +
+		"you a bait it can't leave alone.";
+	mes "^777777(" + callfunc("F_PowerLine", 45, 50) + ")^000000";
+	next;
+	if (select("I'll bring them:Not now") == 2)
+		close;
+	setquest 92049;
+	questinfo_refresh;
+	mes "[Captain Rourke]";
+	mes "Take your time. I've got nowhere to be, and no way to get there.";
+	close;
+
+S_Another:
+	mes "[Captain Rourke]";
+	if (checkquest(92050) == 1) {
+		if (countitem(60640)) {
+			mes "You've got one already. It won't get any fresher.";
+			close;
+		}
+		if (!checkweight(60640, 1)) {
+			mes "You've no room for it. Put something down.";
+			close;
+		}
+		getitem 60640, 1;	// Rare Bait
+		mes "It got away, did it? It does that. This one's on me. They're all on me until it's dead.";
+		close;
+	}
+	mes "Same as before.";
+	next;
+	setarray .@bait, 60640;
+	setarray .@recipe$, "60091 10 60642 5 60641 5";
+	if (callfunc("F_TradeFor", "Captain Rourke", .@bait, .@recipe$) < 0)
+		close;
+	getitem 60640, 1;	// Rare Bait
+	mes "[Captain Rourke]";
+	mes "Mind your fingers. It's the smell they like.";
+	close;
+
+S_Cast:
+	mes "[Captain Rourke]";
+	if (getvariableofnpc(.Deep, "Oasis")) {
+		mes "It's up already! Behind you!";
+		close;
+	}
+	.@min = (A2BaitAt + .RestFor - gettimetick(2) + 59) / 60;
+	if (.@min > 0) {
+		mes "Let the water settle first. It won't take your bait again for ^0000FF" + .@min + " minute" +
+			(.@min == 1 ? "" : "s") + "^000000.";
+		close;
+	}
+	mes "It comes up right in front of me, every time. If nobody fights it, it's gone again in two minutes, and so's " +
+		"the bait.";
+	next;
+	if (select("Throw it in:Not yet") == 2)
+		close;
+	if (!countitem(60640) || getvariableofnpc(.Deep, "Oasis"))
+		close;
+	delitem 60640, 1;
+	A2BaitAt = gettimetick(2);
+	set getvariableofnpc(.BaitBy, "Oasis"), getcharid(3);
+	donpcevent "Oasis::OnBait";
+	mes "[Captain Rourke]";
+	mes "^777777Rourke has his hands over his eyes.^000000 Is it big? Don't tell me. It's big.";
+	close;
+
+OnInit:
+	.RestFor = 1800;
+	// Sawtooth Blade, Leviathan Shield, Grand Toad Pouch and Bronze Key, from what the bosses drop
+	setarray .Gear, 61621, 61622, 61623, 60022;
+	setarray .Recipe$, "60643 5 60091 10", "60644 5 60092 10", "60645 5 60091 10", "60644 1";
+	// The second part comes with the bait, but deploy/acts/build.py looks for its giver here
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 45 && checkquest(92049) == -1 && checkquest(92050) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92049) == 1 && F_Have(60091, 1) >= 10 && F_Have(60642, 1) >= 5 " +
+		"&& F_Have(60641, 1) >= 5 || checkquest(92050) == 1";
+	end;
+}
+
+//===== The cache ============================================
+// A chest deep in the reeds that opens once for each character (A2OasisCache).
+a2_fild04,34,150,5	script	Sailor's Chest#oa	4_WOODBOX,{
+	mes "[Sailor's Chest]";
+	if (A2OasisCache) {
+		mes "Empty. A frog has moved in.";
+		close;
+	}
+	if (!checkweight(60023, 1, 60594, 2, 60640, 1)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A2OasisCache = true;
+	getitem 60023, 1;	// Silver Key
+	getitem 60594, 2;	// Sun Coin
+	getitem 60640, 1;	// Rare Bait
+	mes "A sailor's chest, a long way from any sea. Under the coins there's a ^0000FFRare Bait^000000, tied by " +
+		"someone with very steady hands, and a crew list. Every name on it is crossed out but one.";
+	close;
 }

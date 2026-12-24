@@ -71,10 +71,9 @@ OnInit:
 	// a2_fild03: Galefang Tooth, Serpent Windscale
 	setarray .Cost31218, 60635, 2;	// Galefang
 	setarray .Cost31220, 60636, 3;	// Gale Serpent
-	// a2_fild04: Mire Venom, Brine Pearl, Mirage Frost
-	setarray .Cost31229, 60090, 10;	// Grand Toad
-	setarray .Cost31230, 60091, 15;	// Oasis Leviathan
-	setarray .Cost31005, 60092, 15;	// Old Sawtooth
+	// a2_fild04: Toad Throat Sac, Sawtooth Fang
+	setarray .Cost31229, 60645, 2;	// Grand Toad
+	setarray .Cost31005, 60643, 3;	// Old Sawtooth
 	// a2_fild05: Grave Linen, Puppet String, Obelisk Shard
 	setarray .Cost31239, 60093, 10;	// Tomb Champion
 	setarray .Cost31240, 60094, 15;	// Tomb Hierophant

@@ -1320,19 +1320,29 @@ to the next, so a new player always knows where to go and never has to look up a
   Gale Hound Collar from the Gale Hounds, the Thornwood Bow from the Thornwhip Vines, the Skyscale Muffler from the Sky
   Drakes, the Galefang Ring from Galefang, the Tempest Scale Coat from the Tempest Drake and the Gale Serpent's Crown
   from the Gale Serpent.
-- The Mirage Oasis (levels 45 to 50) has eight monsters of its own, each with a card: Mire Toads that poison, Oasis
-  Sundews that never move but poison whoever comes near, Shore Crabs that strike with water, Mirage Motes that strike
-  with water and cast Cold Bolt, Date Thieves that stun, Miasma Clouds that poison and blind, Reed Sirens that put their
-  foes to sleep and cast Cold Bolt, and Bladefins that strike with water and pierce armor. Oasis Sundews drop the
-  Hatter's Maneater Roots. The Reed Siren and Bladefin cards are the Oasis's chase cards, and the Mire Toad, Shore Crab
-  and Date Thief cards make the Oasis Dweller set. The Oasis's monsters also drop Mire Venom, Brine Pearls and Mirage
-  Frost, which Arrow Crafting turns into Poison Arrows, Crystal Arrows and Frozen Arrows. Two rare monsters respawn
-  slowly: the Grand Toad every 10 minutes and the Oasis Leviathan every 15. The Grand Toad poisons, strikes
-  with water and calls Mire Toads at half HP, and the Oasis Leviathan strikes with water, casts Frost Diver, pierces
-  armor and calls Bladefins at half HP. Each has a card of its own, and so does Old Sawtooth, the Oasis's quest boss,
-  which also comes every 15 minutes. Seven uniques drop only in the Oasis: Toadskin Sandals from the Mire Toads,
-  the Crabshell Buckler from the Shore Crabs, the Mirage Earring from the Mirage Motes, the Date Thief's Hood from the
-  Date Thieves, the Miasma Mask from the Miasma Clouds, the Bullfrog Hide from the Grand Toad and the Leviathan's
+- The Mirage Oasis (levels 45 to 50, npc/custom/mirage_oasis.txt) is the act's hub, with Ayla's stall and the bounty
+  board at the foot of the road from the Wastes, and fewer monsters than a field (MAPS.md allows a hub that). Its ten
+  pools in the sand heal whoever stands in them, except the four false ones (.False of the Oasis script), which drain SP
+  and wake a Mirage Mote, and change every 10 minutes. A real one glints. Oasis Sundews hold whoever steps next to them,
+  and each Reed Siren sings once and draws her listener in. Date Thieves don't steal from players: Mossgate's Nutthieves
+  already do.
+- The Oasis has three bosses. The Grand Toad, every 10 minutes, pulls in whoever's in line with its mouth. Old Sawtooth,
+  every 20 minutes, rolls whoever's in front of him, goes under and comes up along the shore, and then stays up in a
+  frenzy. The main quest (90103) and Vex's bet can draw him out at the drowned water carrier, and if somebody else is
+  fighting him already, one more comes ($@OaCalled) with the same fight. The Oasis Leviathan only comes for Rare Bait.
+  Five of what each one always drops make a blade, a shield or a pouch (Captain Rourke).
+- The Oasis's quests set up the rest of the act: Vex Calloway's A Friendly Rivalry (92048) is a bet against the clock, and
+  A2Vex counts what he owes the character for later. Rourke's Bait and Patience (92049, 92050) calls the Leviathan. Ayla's
+  Sticky Fingers (92051) is a chase, and pays 5% off her keys and the Sunwalker pieces, and Which Water? (92052) wants five
+  real pools. Her Sunwalker costume is four pieces for looks, each for Sun Coins and the materials of two maps, so the set
+  takes the whole act.
+- The Oasis's eight monsters each have a card: Mire Toads, Oasis Sundews, Shore Crabs, Mirage Motes, Date Thieves, Miasma
+  Clouds, Reed Sirens and Bladefins. Oasis Sundews drop the Hatter's Maneater Roots. The Reed Siren and Bladefin cards
+  are the Oasis's chase cards, and the Mire Toad, Shore Crab and Date Thief cards make the Oasis Dweller set. The monsters
+  also drop Mire Venom, Brine Pearls and Mirage Frost, which Arrow Crafting turns into Poison Arrows, Crystal Arrows and
+  Frozen Arrows. Each of the three bosses has a card too. Seven uniques drop only in the Oasis: Toadskin Sandals from the
+  Mire Toads, the Crabshell Buckler from the Shore Crabs, the Mirage Earring from the Mirage Motes, the Date Thief's Hood
+  from the Date Thieves, the Miasma Mask from the Miasma Clouds, the Bullfrog Hide from the Grand Toad and the Leviathan's
   Trident from the Oasis Leviathan.
 - The Valley of Kings (levels 47 to 52) has eight monsters of its own, each with a card: Tomb Legionnaires that stun,
   Bone Archers that shoot twice, Burial Dolls that cast Soul Strike and blind, Obelisk Golems that strike with earth and

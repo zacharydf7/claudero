@@ -253,23 +253,23 @@ a2_fild03,0,0	monster	Dune Runner	31211,15
 a2_fild03,165,312,5,5	boss_monster	Galefang	31218,1,600000
 a2_fild03,150,310,5,5	boss_monster	Gale Serpent	31220,1,1350000,450000
 
-// Mirage Oasis (45-50): its own monsters (db/import/mob_db.yml), the creatures of its pools and reeds.
-// Mire Toads poison, Oasis Sundews never move but poison whoever comes near, Shore Crabs strike with water,
-// Mirage Motes strike with water and cast Cold Bolt, Date Thieves stun, Miasma Clouds poison and blind, Reed
-// Sirens put their prey to sleep and cast Cold Bolt, and Bladefins strike with water and pierce armor.
+// Mirage Oasis (45-50, #220): its own monsters (db/import/mob_db.yml), and what happens here is in mirage_oasis.txt.
+// It's the act's hub, so it has fewer monsters than the others. Shore Crabs, which are passive, are everywhere, Date
+// Thieves, which stun, in the palm grove, Mirage Motes in the shimmering sand southeast of it, Oasis Sundews, which never
+// move, on the lake's east edge, Bladefins, which pierce armor, in its shallows, and Reed Sirens, which put their prey to
+// sleep, in the reeds.
+a2_fild04,0,0	monster	Shore Crab	31223,40
+a2_fild04,300,212,52,20	monster	Date Thief	31225,20,15000
+a2_fild04,292,140,46,40	monster	Mirage Mote	31224,20,10000
+a2_fild04,212,75,26,22	monster	Oasis Sundew	31222,18,40000
+a2_fild04,60,77,28,15	monster	Bladefin	31228,14,15000
+a2_fild04,52,118,18,20	monster	Reed Siren	31227,12,25000
+// Mire Toads and Miasma Clouds, which poison, stay until the Bitter Wells have them (#220).
 a2_fild04,0,0	monster	Mire Toad	31221,15
-a2_fild04,0,0	monster	Oasis Sundew	31222,12
-a2_fild04,0,0	monster	Shore Crab	31223,15
-a2_fild04,0,0	monster	Mirage Mote	31224,10
-a2_fild04,0,0	monster	Date Thief	31225,15
 a2_fild04,0,0	monster	Miasma Cloud	31226,10
-a2_fild04,0,0	monster	Reed Siren	31227,8
-a2_fild04,0,0	monster	Bladefin	31228,8
-// Two rare ones respawn slowly: the Grand Toad every 10 minutes and the Oasis Leviathan every 15.
-a2_fild04,0,0	boss_monster	Grand Toad	31229,1,600000
-a2_fild04,0,0	boss_monster	Oasis Leviathan	31230,1,900000
-// Old Sawtooth, the quest boss, also comes every 15 minutes.
-a2_fild04,0,0	boss_monster	Old Sawtooth	31005,1,900000
+// The Oasis Leviathan only comes for Rare Bait.
+a2_fild04,165,135,5,5	boss_monster	Grand Toad	31229,1,600000
+a2_fild04,60,95,5,5	boss_monster	Old Sawtooth	31005,1,1200000
 
 // Valley of Kings (47-52): its own monsters (db/import/mob_db.yml), the dead and the guardians of the
 // royal tombs. Tomb Legionnaires stun, Bone Archers shoot twice, Burial Dolls cast Soul Strike and blind,

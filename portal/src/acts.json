@@ -5567,6 +5567,96 @@
       ]
      ],
      "counters": []
+    },
+    {
+     "id": 92048,
+     "title": "A Friendly Rivalry",
+     "kind": "side",
+     "daily": null,
+     "giver": "Vex Calloway",
+     "place": "Mirage Oasis",
+     "area": "Mirage Oasis",
+     "description": "Vex Calloway bets you can't beat Old Sawtooth within 10 minutes. Look at the drowned water carrier on the lake's west side and wait by the water, and he comes. Then go back to Vex, on the road down from the Windswept Wastes. If you lose, you can try again.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92049,
+     "title": "Bait and Patience",
+     "kind": "side",
+     "daily": null,
+     "giver": "Captain Rourke",
+     "place": "Mirage Oasis",
+     "area": "Mirage Oasis",
+     "description": "Bring Captain Rourke 10 Brine Pearls, 5 Sundew Nectar and 5 Stolen Dates for his bait. Shore Crabs and Bladefins drop the pearls, Oasis Sundews on the lake's east side drop the nectar, and Date Thieves in the palm grove drop the dates. Rourke is on the point in the lake. What's in your storage counts.",
+     "targets": [],
+     "items": [
+      [
+       60091,
+       10
+      ],
+      [
+       60642,
+       5
+      ],
+      [
+       60641,
+       5
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 92050,
+     "title": "Bait and Patience: The Leviathan",
+     "kind": "side",
+     "daily": null,
+     "giver": "Captain Rourke",
+     "place": "Mirage Oasis",
+     "area": "Mirage Oasis",
+     "description": "Have Captain Rourke throw the Rare Bait in, and defeat the Oasis Leviathan when it comes up. When the water spins, back away from it, and keep off the marks. If it gets away, Rourke makes you another bait for free.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31230
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92051,
+     "title": "Sticky Fingers",
+     "kind": "side",
+     "daily": null,
+     "giver": "Trademistress Ayla",
+     "place": "Mirage Oasis",
+     "area": "Mirage Oasis",
+     "description": "Get Trademistress Ayla's six crates back from the Date Thieves who took them, in the palm grove. Your minimap shows them. They run for the nearest palm when you come close, so defeat them before they get there. Then go back to Ayla.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Crates",
+       "count": 6,
+       "label": "crates",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 92052,
+     "title": "Which Water?",
+     "kind": "side",
+     "daily": null,
+     "giver": "Trademistress Ayla",
+     "place": "Mirage Oasis",
+     "area": "Mirage Oasis",
+     "description": "Stand in five of the oasis's real pools for Trademistress Ayla. A real pool glints every few seconds, and a false one doesn't. Step in a false one, and you lose a real one you've already found. Which ones are false changes every 10 minutes. The pools are marked, and you keep your count if you leave.",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -6133,21 +6223,11 @@
     {
      "map": "a2_fild04",
      "place": "Mirage Oasis",
-     "mob": 31230,
-     "amount": 1,
-     "minutes": [
-      15,
-      15
-     ]
-    },
-    {
-     "map": "a2_fild04",
-     "place": "Mirage Oasis",
      "mob": 31005,
      "amount": 1,
      "minutes": [
-      15,
-      15
+      20,
+      20
      ]
     },
     {

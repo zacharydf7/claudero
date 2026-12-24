@@ -1296,6 +1296,42 @@ QuestInfoList[92047] = {
 	},
 	Summary = "Windswept Wastes"
 }
+-- The Mirage Oasis (npc/custom/mirage_oasis.txt)
+QuestInfoList[92048] = {
+	Title = "A Friendly Rivalry",
+	Description = {
+		"Vex Calloway bets you can't beat Old Sawtooth within 10 minutes. Look at the drowned water carrier on the lake's west side and wait by the water, and he comes. Then go back to Vex, on the road down from the Windswept Wastes. If you lose, you can try again."
+	},
+	Summary = "Mirage Oasis"
+}
+QuestInfoList[92049] = {
+	Title = "Bait and Patience",
+	Description = {
+		"Bring Captain Rourke 10 Brine Pearls, 5 Sundew Nectar and 5 Stolen Dates for his bait. Shore Crabs and Bladefins drop the pearls, Oasis Sundews on the lake's east side drop the nectar, and Date Thieves in the palm grove drop the dates. Rourke is on the point in the lake. What's in your storage counts."
+	},
+	Summary = "Mirage Oasis"
+}
+QuestInfoList[92050] = {
+	Title = "Bait and Patience: The Leviathan",
+	Description = {
+		"Have Captain Rourke throw the Rare Bait in, and defeat the Oasis Leviathan when it comes up. When the water spins, back away from it, and keep off the marks. If it gets away, Rourke makes you another bait for free."
+	},
+	Summary = "Mirage Oasis"
+}
+QuestInfoList[92051] = {
+	Title = "Sticky Fingers",
+	Description = {
+		"Get Trademistress Ayla's six crates back from the Date Thieves who took them, in the palm grove. Your minimap shows them. They run for the nearest palm when you come close, so defeat them before they get there. Then go back to Ayla."
+	},
+	Summary = "Mirage Oasis"
+}
+QuestInfoList[92052] = {
+	Title = "Which Water?",
+	Description = {
+		"Stand in five of the oasis's real pools for Trademistress Ayla. A real pool glints every few seconds, and a false one doesn't. Step in a false one, and you lose a real one you've already found. Which ones are false changes every 10 minutes. The pools are marked, and you keep your count if you leave."
+	},
+	Summary = "Mirage Oasis"
+}
 
 -- Act 3's side quests (npc/custom/act3_side.txt)
 QuestInfoList[93001] = {

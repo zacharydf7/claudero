@@ -2,8 +2,8 @@
 
 Open ground where the wind does most of the fighting, for levels 41 to 46.
 
-The road in is at the north end of [Chittering Canyon](/guide/canyon). The Mirage Oasis is to the east, and the Valley
-of Kings to the north.
+The road in is at the north end of [Chittering Canyon](/guide/canyon). The [Mirage Oasis](/guide/oasis) is to the
+east, and the Valley of Kings to the north.
 
 ## The wind
 

@@ -9,7 +9,7 @@ account can spend the ones you keep there.
 - **Sunscorched elites:** every elite on the Sunscorch Flats, the Windswept Wastes, the Valley of Kings and the three
   floors of the Sun King's Descent. Each pays 1 coin to you and to everyone in your party on the map. Characters more
   than 3 levels above it find one less often.
-- **The Bounty Board:** next to Ayla. It pays 8 to 11 coins a day, depending on how many of the
+- **The Bounty Board:** next to Ayla at the [Mirage Oasis](/guide/oasis). It pays 8 to 11 coins a day, depending on how many of the
   jobs are bosses.
 - **Chittering Canyon:** 2 from the Chirring Elder, 1 from the Canyon Chimera and 3 a day for the Canyon Cull. See its
   [guide](/guide/canyon).
@@ -40,5 +40,10 @@ your three jobs and how far along they are.
 - **10 Large Health Potions:** 2 coins.
 - **3 Elemental Converters** of the element you pick: 2 coins.
 - **5 Hush Wax**, for Chittering Canyon: 1 coin.
+- **2 Masking Musk**, for the Burrow: 1 coin.
 - **5 of one map's material:** 3 coins. She has one material for each area from the Sunscorch Flats to the Sun King's
   Sanctum, and sells the ones for areas your account has been to.
+- **A Sunwalker piece:** 40 coins and materials from two maps. There are four, only for looks. See the [guide to the
+  Oasis](/guide/oasis).
+
+Once you've finished Ayla's quest Sticky Fingers, the keys cost 7, 19 and 57 coins and a Sunwalker piece 38.

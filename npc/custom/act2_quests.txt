@@ -186,13 +186,27 @@ OnInit:
 	end;
 }
 
-// Old Sawtooth: where the water carrier fell, a player on the quest can draw out the alligator with its brood.
+// F_SawtoothWanted: whether the attached player is after Old Sawtooth, for this quest (90103) or on Vex's bet (92048).
+function	script	F_SawtoothWanted	{
+	return checkquest(90103) == 1 && checkquest(90103, HUNTING) != 2 ||
+		checkquest(92048) == 1 && A2VexUntil >= gettimetick(2);
+}
+
+// F_SawRest: how many minutes until the attached player can call up one more Old Sawtooth (A2SawCalled), as many as he
+// takes to come back by himself. 0 while a called one's still about.
+function	script	F_SawRest	{
+	return unitexists($@OaCalled) ? 0 : max(0, (A2SawCalled + 1200 - gettimetick(2) + 59) / 60);
+}
+
+// Old Sawtooth: where the water carrier fell, a player on the quest, or on Vex's bet (92048, mirage_oasis.txt), can draw
+// out the alligator. It's the one that lives here, if nobody else is fighting it, and otherwise one more ($@OaCalled).
+// mirage_oasis.txt runs the fight of both.
 a2_fild04,60,100,4	script	Drowned Water Carrier	4_M_DSTMANDEAD,{
-	if (checkquest(90103) != 1 || checkquest(90103, HUNTING) == 2) {
+	if (!callfunc("F_SawtoothWanted")) {
 		mes "A water carrier from Dunewatch lies here, half in the water.";
 		close;
 	}
-	if (.Sawtooth && unitexists(.Sawtooth)) {
+	if (unitexists($@OaCalled)) {
 		mes "Something huge is already moving under the water.";
 		close;
 	}
@@ -202,14 +216,31 @@ a2_fild04,60,100,4	script	Drowned Water Carrier	4_M_DSTMANDEAD,{
 	if (select("Wait by the water:Leave") == 2)
 		close;
 	close2;
-	// It brings its own brood (db/import/mob_skill_db.txt).
-	monster "a2_fild04", 60, 95, "--ja--", 31005, 1;
-	.Sawtooth = $@mobid[0];
-	unittalk .Sawtooth, "Old Sawtooth : Hsssss!";
+	if (unitexists($@OaCalled))	// somebody was quicker
+		end;
+	.@saw = getvariableofnpc(.Saw[0], "Oasis");
+	if (.@saw && unitexists(.@saw))
+		getunitdata .@saw, .@mob;
+	if (.@mob[UMOB_HP] > 0 && .@mob[UMOB_HP] == .@mob[UMOB_MAXHP] &&
+		(!.@mob[UMOB_TARGETID] || .@mob[UMOB_TARGETID] == getcharid(3))) {
+		unitwarp .@saw, "a2_fild04", 60, 95;
+	} else {
+		.@min = callfunc("F_SawRest");
+		if (.@min) {
+			dispbottom "The water's still. He'll come again in " + .@min + " minute" + (.@min == 1 ? "" : "s") + ".",
+				0x9FD8E0;
+			end;
+		}
+		monster "a2_fild04", 60, 95, "--ja--", 31005, 1;
+		.@saw = $@OaCalled = $@mobid[0];
+		A2SawCalled = gettimetick(2);
+	}
+	unittalk .@saw, "Old Sawtooth : Hsssss!";
+	unitattack .@saw, getcharid(3);
 	end;
 
-// A "!" and a minimap dot lead a player on the quest to the water carrier until Old Sawtooth is dead.
+// A "!" and a minimap dot lead a player who's after Old Sawtooth to the water carrier.
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90103) == 1 && checkquest(90103, HUNTING) != 2";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "callfunc(\"F_SawtoothWanted\")";
 	end;
 }

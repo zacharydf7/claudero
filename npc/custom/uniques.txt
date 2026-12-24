@@ -586,6 +586,16 @@ OnNPCKillEvent:
 		if (rand(100) < 10)
 			callfunc "F_UniqueAreaCast", "MG_FROSTDIVER", 5, .@x, .@y, 5, 3, killedgid;
 	}
+	// Vex's Lucky Compass
+	if (isequipped(61619)) {
+		if (rand(100) < 15)
+			bonus_script "{ bonus bSpeedRate,25; bonus bCritical,15; }", 8, 1|8|1024, 1;
+	}
+	// Grand Toad Pouch
+	if (isequipped(61623)) {
+		if (rand(10000) < 3 * .@drop)
+			getitem 60012, 1;
+	}
 	// Obelisk Brooch
 	if (isequipped(61297)) {
 		if (rand(100) < 10)
@@ -1741,6 +1751,11 @@ OnInit:
 	.Rolls$[61292] = "5 9 18 1 550 1100 21 8 12";
 	.Rolls$[61293] = "5 9 18 1 550 1100 21 8 12";
 	.Rolls$[61294] = "3 9 18 18 22 44 24 8 16";
+	.Rolls$[61619] = "8 9 18 22 22 44 24 8 16";
+	.Rolls$[61620] = "3 9 18 18 22 44 24 8 16";
+	.Rolls$[61621] = "3 9 18 18 22 44 24 8 16";
+	.Rolls$[61622] = "5 9 18 1 550 1100 20 30 50";
+	.Rolls$[61623] = "5 9 18 1 550 1100 22 22 44";
 	.Rolls$[61295] = "3 9 18 1 550 1100 18 22 44";
 	.Rolls$[61296] = "7 9 18 166 10 20 24 8 16";
 	.Rolls$[61297] = "5 9 18 1 550 1100 20 40 60";
