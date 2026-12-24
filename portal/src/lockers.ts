@@ -16,7 +16,7 @@ export const LOCKER_MARKS = 250;
 export const LOCKER_GROW = [1_000_000, 2_000_000, 4_000_000, 8_000_000, 16_000_000];
 export const LOCKER_MOST = 100 * (LOCKER_GROW.length + 1);
 /** The kinds of item a locker's rules can send it, a bit each ($@LockerKind$). */
-export const LOCKER_KINDS = ["Cards", "Supplies", "Materials and loot", "Gear", "Uniques, sets and mythics",
+export const LOCKER_KINDS = ["Cards", "Consumables", "Materials and loot", "Gear", "Uniques, sets and mythics",
   "Costumes"];
 
 /** A bought locker's default name, and the name it has until its owner renames it. */

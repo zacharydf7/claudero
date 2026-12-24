@@ -648,7 +648,7 @@ function lockerCard(view: StorageView, locker: Locker) {
           ? raw(" checked") : ""}> ${kind}${first ? html` <span class="muted">(${first} gets them first, except what
           this locker already holds)</span>` : ""}</label>`;
       })}
-      <p class="muted">Supplies are potions, wings, ammo and other usable items. Quick Stash keeps as many as your
+      <p class="muted">Consumables are potions, wings, ammo and other usable items. Quick Stash keeps as many as your
         Restock list asks for and puts away the rest.</p>
       <p class="muted">Quests, recipes and trades count the items in your bought lockers too, apart from refined,
         carded, broken or random-option copies. Album card registration still needs them taken out.</p>

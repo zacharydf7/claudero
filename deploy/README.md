@@ -92,6 +92,9 @@ all-race experience and renewal's POW and SPL, All Stats and Shard Find on those
 names for HP and SP drain, attack speed and cast time reworded, the corruptions (npc/custom/crafting.txt) on
 renewal's STA to MRES and normal physical damage dealt and received, and the drain, elemental magic damage and
 corruption damage names shortened to fit the item tooltip.
+[skilldescript.lub](../client-patch/data/luafiles514/lua%20files/skillinfoz/skilldescript.lub) is the translation's
+skill descriptions (from `new.grf`) with the damage this server deals where theirs differed: after changing a skill's
+damage, or updating the client, edit and run `python deploy/skill_descriptions/build.py`.
 [client-patch/SystemEN/Sign_Data.lub](../client-patch/SystemEN/Sign_Data.lub) is the translation's signboard file with
 the client's floating map labels turned off (`DisableSignboards = true`), since most point at NPCs this server doesn't
 have; copy it again from the new commit too.

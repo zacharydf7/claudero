@@ -26,7 +26,7 @@ OnInit:
 	// The zeny for each step of 100 slots, from 100 to 200 and on up to $@LockerMost.
 	setarray $@LockerGrow, 1000000, 2000000, 4000000, 8000000, 16000000;
 	$@LockerMost = 100 * (getarraysize($@LockerGrow) + 1);
-	setarray $@LockerKind$, "Cards", "Supplies", "Materials and loot", "Gear", "Uniques, sets and mythics",
+	setarray $@LockerKind$, "Cards", "Consumables", "Materials and loot", "Gear", "Uniques, sets and mythics",
 		"Costumes";
 	// The storages' tables, with the same columns as `storage`.
 	query_sql "CREATE TABLE IF NOT EXISTS `gear_locker` LIKE `storage`";
@@ -242,7 +242,7 @@ function	script	F_LockerRules	{
 	while (true) {
 		mes getarg(0);
 		mes "Pick a kind to switch it on or off for " + getd("#LockerName" + getarg(1) + "$") + ".";
-		mes "Supplies are potions, wings, ammo and other usable items. Quick Stash keeps as many as your Restock " +
+		mes "Consumables are potions, wings, ammo and other usable items. Quick Stash keeps as many as your Restock " +
 			"list asks for and puts away the rest.";
 		mes "Quests, recipes and trades count the items in your bought lockers too, apart from refined, carded, broken "
 			+ "or random-option copies. Album card registration still needs them taken out.";

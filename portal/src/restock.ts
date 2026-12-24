@@ -42,9 +42,9 @@ export function restockPurchases(database: Database, uses: ItemUses, list: Resto
   });
 }
 
-/** The bits of LOCKER_KINDS that items that stack can have: Cards, Supplies, and Materials and loot. */
+/** The bits of LOCKER_KINDS that items that stack can have: Cards, Consumables, and Materials and loot. */
 export const RESTOCK_KINDS = 0b111;
-/** The types of the items that stack which F_LockerKind (npc/custom/lockers.txt) calls Supplies. */
+/** The types of the items that stack which F_LockerKind (npc/custom/lockers.txt) calls Consumables. */
 const SUPPLY_TYPES = new Set(["Healing", "Usable", "Delayconsume", "Cash", "Ammo"]);
 
 /** The stacks Restock can take from, as F_Restock (npc/custom/stash.txt) does: Kafra storage, and in each of
