@@ -1926,4 +1926,5 @@ a5_beds.rsw#bgm\\202.mp3#
 a5_heart.rsw#bgm\\106.mp3#
 a2_fild06.rsw#bgm\\105.mp3#
 a2_fild07.rsw#bgm\\87.mp3#
+a2_fild08.rsw#bgm\\45.mp3#
 // --- End of custom maps ---

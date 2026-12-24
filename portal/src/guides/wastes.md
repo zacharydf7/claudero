@@ -24,9 +24,8 @@ tells you which. Every 40 seconds a gust comes, with dust and a sound 3 seconds 
 - **Thornwhip Vines** fill the gully in the middle. They don't move, and they reach 3 cells.
 - **Howling Shades** haunt the crater. When one gets close, its howl slows your attacks by 10% for 3 seconds.
 - **Stormmane Wolves** run along the ridge in the north.
-- **Dune Runners** are few and far between.
 
-You can't fully dodge the hounds, wolves and runners, however high your FLEE is.
+You can't fully dodge the hounds and wolves, however high your FLEE is.
 
 ## The Tempest
 

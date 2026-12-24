@@ -4353,6 +4353,17 @@ tbl_custom = {
 		ClassNum = 2,
 		costume = false
 	},
+	[61626] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "The Last Word",
+		identifiedResourceName = "롯드",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "He gave every order in the kingdom, and none of them was his.", "^C47A00INT +2, DEX +2^000000", "^C47A00Damage against Undead and Demon monsters +6%^000000", "^C47A00After 2 seconds of attacking from the same spot: ATK and MATK +12% for 3 seconds. Attacking from a different spot starts the count over^000000", "^C47A00INT +9~18^000000", "^C47A00LUK +9~18^000000", "^C47A00Cast time -11~17%^000000", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "MATK:^CC0000 145^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 50^000000", "Jobs:^6666CC Novice, Magician, Acolyte and Soul Linker^000000" },
+		slotCount = 3,
+		ClassNum = 10,
+		costume = false
+	},
 	[61302] = {
 		unidentifiedDisplayName = "Unique Katar",
 		unidentifiedResourceName = "카타르",
@@ -13629,6 +13640,28 @@ tbl_custom = {
 		identifiedDisplayName = "Patrol Map",
 		identifiedResourceName = "연구원기록표",
 		identifiedDescriptionName = { "Eight dotted lines, and a note: \"They stop for nobody. Not even lunch.\"", "^008800Carry it, and your minimap shows every squad in the Valley of Kings^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60662] = {
+		unidentifiedDisplayName = "Vizier's Seal",
+		unidentifiedResourceName = "신기한메달",
+		unidentifiedDescriptionName = { "\"By order of the king\", it says, and there's a gap where the king goes.", "Sabri, on the Kings' Road, can carve what it belongs to.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Vizier's Seal",
+		identifiedResourceName = "신기한메달",
+		identifiedDescriptionName = { "\"By order of the king\", it says, and there's a gap where the king goes.", "Sabri, on the Kings' Road, can carve what it belongs to.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60663] = {
+		unidentifiedDisplayName = "Sabri's Rubbing",
+		unidentifiedResourceName = "연구원기록표",
+		unidentifiedDescriptionName = { "Five names in black chalk, and one line left empty.", "^008800Carry it, and the King's Favor lasts 6 minutes instead of 3^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Sabri's Rubbing",
+		identifiedResourceName = "연구원기록표",
+		identifiedDescriptionName = { "Five names in black chalk, and one line left empty.", "^008800Carry it, and the King's Favor lasts 6 minutes instead of 3^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -24193,6 +24226,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It means the same as it always did: don't stand alone.", "^C47A00VIT +2, DEF +2^000000", "^C47A00Damage taken from Undead monsters -10%^000000", "^C47A00Max HP +8%^000000", "^C47A00When hit while a party member, pet, homunculus or mercenary is within 2 cells: damage taken -10% for 3 seconds^000000", "^C47A00VIT +7~14^000000", "^C47A00Max HP +440~880^000000", "^C47A00DEF +30~50^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 70^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 51^000000", "Jobs:^6666CC Swordman, Acolyte, Merchant, Thief, Bard and Dancer^000000" },
 		slotCount = 3,
 		ClassNum = 2,
+		costume = false
+	},
+	[686264] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "The Last Word",
+		identifiedResourceName = "롯드",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "He gave every order in the kingdom, and none of them was his.", "^C47A00INT +2, DEX +2^000000", "^C47A00Damage against Undead and Demon monsters +6%^000000", "^C47A00After 2 seconds of attacking from the same spot: ATK and MATK +12% for 3 seconds. Attacking from a different spot starts the count over^000000", "^C47A00INT +9~18^000000", "^C47A00LUK +9~18^000000", "^C47A00Cast time -11~17%^000000", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "MATK:^CC0000 145^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 50^000000", "Jobs:^6666CC Novice, Magician, Acolyte and Soul Linker^000000" },
+		slotCount = 4,
+		ClassNum = 10,
 		costume = false
 	},
 	[683021] = {
@@ -50358,6 +50402,18 @@ tbl_custom = {
 		costume = false,
 		EffectID = 1186
 	},
+	[73336] = {
+		unidentifiedDisplayName = "Foil Last Vizier Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All Stats +2", "Damage against Undead and Demon monsters +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Last Vizier Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All Stats +2", "Damage against Undead and Demon monsters +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -67844,6 +67900,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[62116] = {
+		unidentifiedDisplayName = "The Kings' Road Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from The Kings' Road with one card still tucked inside.", "Opens into a random regular card from the Kings' Road set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Kings' Road Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from The Kings' Road with one card still tucked inside.", "Opens into a random regular card from the Kings' Road set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of card albums.
 }
 
@@ -72016,6 +72083,18 @@ tbl_override = {
 		identifiedDisplayName = "Deepdrinker Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "VIT +4", "Max HP +10%", "Damage taken from Poison attacks -20%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[63336] = {
+		unidentifiedDisplayName = "Last Vizier Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All Stats +1", "Damage against Undead and Demon monsters +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Last Vizier Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All Stats +1", "Damage against Undead and Demon monsters +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false,

@@ -1384,6 +1384,15 @@ QuestInfoList[92059] = {
 	Summary = "Valley of Kings"
 }
 
+-- The Kings' Road (npc/custom/kings_road.txt)
+QuestInfoList[92060] = {
+	Title = "Six Kings",
+	Description = {
+		"Somebody struck the names off the six statues of the Kings' Road, and Sabri the stonecutter wants them back. Sit down in front of each statue, along the avenue inside the walls, and it tells you who it was. Your minimap marks those that are left. What they say is in this log once you've heard all six. Then answer Sabri's three questions: he works in the west of the road."
+	},
+	Summary = "The Kings' Road"
+}
+
 -- Act 3's side quests (npc/custom/act3_side.txt)
 QuestInfoList[93001] = {
 	Title = "The Antivenom",
@@ -2795,4 +2804,17 @@ QuestInfoList[97036] = {
 		"The robber told you the name of a boat before you looked at the sky: the ^0000FFCold Lantern^000000. It belongs to whoever is buying the seals. There was nobody on board, and it was turning around."
 	},
 	Summary = "Valley of Kings"
+}
+QuestInfoList[97037] = {
+	Title = "Six Kings: What They Said",
+	Description = {
+		"What you heard at the six statues:",
+		"- \"Sekhar. I built this road, every stone of it. I walked it once. It was uphill.\"",
+		"- \"Amentu. I burned the ledgers. Everybody owed me, and nobody was sleeping.\"",
+		"- \"Merit. Forty years on the throne, and not one of them wrote down that I was a queen.\"",
+		"- \"Khufet. I was king for nine days. It rained on every one of them. They still talk about it.\"",
+		"- \"Ibara. I dug five wells in the desert. They were sweet when I left them.\"",
+		"- Under the dust somebody has cut a line: \"For the Sun King, as soon as he is buried.\" Nobody ever came back to finish it."
+	},
+	Summary = "The Kings' Road"
 }

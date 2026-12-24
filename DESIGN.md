@@ -1256,16 +1256,15 @@ to the next, so a new player always knows where to go and never has to look up a
   them, at half EXP and without drops, and nothing adds to their noise for a minute after. The Chirring Elder comes with
   a swarm at most every 15 minutes, chirps to make everyone near it louder, and pays Sun Coins. Hush Wax halves the
   noise for five minutes. The monsters: 45 Chitterers and 40 Beetles everywhere, 22 Cliff Hornets in the north, 18
-  Canyon Striders in the west, 16 Ridge Mantises on the ridge in the middle, 24 Spine Cacti in the south, which burst
-  into needles, and ten Canyon Brutes until the Kings' Road has them (#221). Flee doesn't stop the beetles, striders or
-  mantises. The Scythe Matriarch, every 10 minutes, cuts along both diagonals, vanishes to strike whoever is farthest
+  Canyon Striders in the west, 16 Ridge Mantises on the ridge in the middle, and 24 Spine Cacti in the south, which
+  burst into needles. Flee doesn't stop the beetles, striders or mantises. The Scythe Matriarch, every 10 minutes, cuts along both diagonals, vanishes to strike whoever is farthest
   away, and calls three mantises at half HP. The Canyon Chimera, in the Bone Pit every 22 to 30 minutes, has three
   stages, one for each head: a roar in front, fire in front and a tail behind, and all of it faster. Nix, who's deaf
   and writes on a slate, has two quests, Quiet Steps (around the ring with 30 kills and no swarm) and Queen of Blades
   (the Matriarch), and the cull board has a daily one for the Elder. Two caches open once for each character. The Ridge
-  Mantis and Canyon Brute cards are the canyon's chase cards, and the Canyon Chitterer, Cliff Hornet and Shellback
-  Beetle cards make the Canyon Hunter set. The monsters also drop Canyon Spines, Chitin Edges and Brute Horns, which
-  Arrow Crafting turns into Sharp Arrows, Steel Arrows and Stun Arrows. The Tanner asks for Animal's Skins from the
+  Mantis card is the canyon's chase card, and the Canyon Chitterer, Cliff Hornet and Shellback Beetle cards make the
+  Canyon Hunter set. The monsters also drop Canyon Spines and Chitin Edges, which Arrow Crafting turns into Sharp Arrows
+  and Steel Arrows. The Tanner asks for Animal's Skins from the
   Striders, Tough Scalelike Stems from the Cacti and Solid Shells from the Chitterers and Beetles. Seven uniques drop
   only here: the Shellback Buckler from the Beetles, the Hornet-Wing Muffler from the Hornets, Strider's Shoes from the
   Striders, the Mantis Claw from the Mantises, the Matriarch's Carapace Ring from the Scythe Matriarch, the Cricket-Song
@@ -1311,7 +1310,7 @@ to the next, so a new player always knows where to go and never has to look up a
 - Zenna's Voices on the Wind (92042 to 92045) is the Wastes' story quest: shelter from three gusts, four names heard at
   the old standards, Galefang, and which regiment each name belongs to, which leads on to the Valley. Feathers in the
   Storm (92047) makes the Stormsail Cape, and Pim's Sail the Sand (92046) is a race on nine flags.
-- The Wastes' six monsters each have a card: Dune Runners, Gale Hounds, Thornwhip Vines, Sky Drakes, Howling Shades and
+- The Wastes' five monsters each have a card: Gale Hounds, Thornwhip Vines, Sky Drakes, Howling Shades and
   Stormmane Wolves. The Howling Shade and Stormmane Wolf cards are the Wastes' chase cards, and the Sky Drake card makes
   the Wastes Wanderer set with the Scrub Drake card from the Whistling Spires and the Gravel Viper card from the Bitter
   Wells. The monsters also drop Drakescale Flakes and Gale Wisps, which Arrow Crafting turns into Stone Arrows and Arrows
@@ -1370,16 +1369,28 @@ to the next, so a new player always knows where to go and never has to look up a
   Cartographer's Charting the Dead (92059) are the side quests. No quest here starts over: counts are kept, and being
   turned to stone takes two Gorgons off, not all of them. The Patrol Map and the Robber's Lockpick work while they're in the
   bag.
-- The Valley has eight monsters of its own, each with a card. Obelisk Golems wake up 3 cells away, and a Gorgon's gaze
-  turns whoever stays in front of her to stone. Burial Dolls and Tomb Chargers, which drop the Hatter's Horseshoes, are here
-  until they have a map of their own. The Gorgon and Royal Guard cards are the Valley's chase cards, and the Tomb
+- The Valley has six monsters of its own, each with a card. Obelisk Golems wake up 3 cells away, and a Gorgon's gaze
+  turns whoever stays in front of her to stone. The Gorgon and Royal Guard cards are the Valley's chase cards, and the Tomb
   Legionnaire, Bone Archer and Tomb Wraith cards make the Valley Delver set. The monsters also drop Tarnished Legion Badges,
-  Gorgon Scales, Grave Linen, Puppet Strings and Obelisk Shards, which Arrow Crafting turns into Silver, Stone, Holy,
-  Immaterial and Oridecon Arrows. Each of the three bosses has a card too. Seven uniques drop only in the Valley: Gravebone
+  Gorgon Scales, Grave Linen and Obelisk Shards, which Arrow Crafting turns into Silver, Stone, Holy and Oridecon Arrows.
+  Each of the three bosses has a card too. Six uniques drop only in the Valley: Gravebone
   Gloves from the Tomb Legionnaires, the Bonestring Bow from the Bone Archers, the Obelisk Brooch from the Obelisk Golems,
-  Charger's Horseshoes from the Tomb Chargers, the Champion's Flamberge from the Tomb Champion, the Hierophant's Rod from the
+  the Champion's Flamberge from the Tomb Champion, the Hierophant's Rod from the
   Tomb Hierophant and the Pharaoh's Diadem from Pharaoh's Shade. Farrow has the last three made from what the bosses always
   drop, and the Hierophant's Standard too.
+- The Kings' Road (levels 42 to 50, npc/custom/kings_road.txt) joins the Valley's south to Dunewatch's north gate: desert
+  around a walled court. The camp's gate opens once the account has reached the Valley, and then goes to either. Six
+  statues along the court's avenue tell whoever is near to kneel, every 45 to 75 seconds: whoever sits down within 2
+  seconds has the King's Favor, and whoever doesn't loses HP and has two Burial Dolls to fight. Nobody is asked within 3
+  seconds of coming in. The Last Vizier, every 22 to 30 minutes, gives the same order, and then its opposite too, and in
+  his last stage the statues' light makes him take more damage. Once he falls the statues are quiet for 10 minutes.
+- Six Kings (92060) is Sabri's side quest: sit down in front of each statue (A2Kings, a bit for each) to hear whose it is,
+  and then answer three questions. His Rubbing makes the King's Favor last twice as long.
+- The road's monsters are the Canyon Brutes and Dune Runners outside the walls, and the Burial Dolls and the Tomb
+  Chargers, which drop the Hatter's Horseshoes, inside them. Each has a card, and so has the Last Vizier. The Canyon Brute
+  card is the road's chase card. The monsters also drop Brute Horns, Puppet Strings and Obelisk Shards, which Arrow
+  Crafting turns into Stun, Immaterial and Oridecon Arrows. Charger's Horseshoes from the Tomb Chargers and the Last Word
+  from the Last Vizier drop only here, and Sabri carves the Last Word from his seals too.
 - The Sun King's Descent (levels 49 to 54) has eight monsters of its own over its three floors, each with a card: Ember
   Wisps that strike with fire, Cinder Scorpions that poison and strike with fire, Furnace Hounds that strike twice and
   strike with fire, Sun Djinns that cast Fire Bolt, Ash Drakes that breathe fire and stun, Pyre Spirits that cast Fire

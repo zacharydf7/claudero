@@ -640,7 +640,7 @@ S_Queen:
 
 OnInit:
 	setarray .Gear, 61615, 61273;	// Hushcloth Cape, Chimera-Mane Manteau
-	setarray .Recipe$, "60620 3 60619 20 60082 15", "60621 5 60083 15 60081 20";
+	setarray .Recipe$, "60620 3 60619 20 60082 15", "60621 5 60082 15 60081 20";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 36 && (checkquest(92032) == -1 || checkquest(92033) == -1)";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92032) == 1 && A2Quiet || checkquest(92033) == 1 && " +
 		"F_Have(60618, 1) >= 3 && checkquest(92033, HUNTING) == 2";

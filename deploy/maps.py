@@ -360,6 +360,12 @@ CLONES += [
     ("a2_fild07", "ein_fild02", "The Bitter Wells", None),
 ]
 
+# The Kings' Road (npc/custom/kings_road.txt, #221), between Dunewatch and the Valley of Kings, last for the same
+# reason. It keeps its own music.
+CLONES += [
+    ("a2_fild08", "moc_fild16", "The Kings' Road", None),
+]
+
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
 MINIMAP = "유저인터페이스\\map\\{}.bmp"

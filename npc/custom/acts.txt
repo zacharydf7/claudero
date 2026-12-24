@@ -194,6 +194,11 @@ function	script	F_PiecesLeft	{
 		setarray .@at$, "the north", "the Gorgons' ground in the middle", "the southeast", "the west", "the far northwest",
 			"the northeast", "the south", "the far southwest";
 		break;
+	case 92060:	// the Kings' Road's statues, in pairs up the avenue
+		.@bits = A2Kings;
+		setarray .@at$, "the first on the left", "the first on the right", "the second on the left",
+			"the second on the right", "the last on the left", "the last on the right";
+		break;
 	case 92007:	// the survey cairns
 		.@bits = A2Cairns;
 		setarray .@at$, "Chittering Canyon", "the Windswept Wastes", "the Mirage Oasis", "the Valley of Kings";
@@ -526,7 +531,7 @@ OnInit:
 	// Act 2). The counts below say how many of each there are, and deploy/test_act_quests.py checks them against
 	// db/import/quest_db.yml.
 	setarray .Main[1], 12, 4, 4, 4, 4;
-	setarray .Side[1], 120, 59, 15, 16, 29;
+	setarray .Side[1], 120, 60, 15, 16, 29;
 	end;
 
 OnCommand:

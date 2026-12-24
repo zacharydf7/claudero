@@ -21,7 +21,7 @@ minute.
 
 ## The monsters
 
-Canyon Chitterers and Shellback Beetles are everywhere, and so are a few Canyon Brutes, which stun. The others keep to
+Canyon Chitterers and Shellback Beetles are everywhere. The others keep to
 their own part of the ring:
 
 - **North:** Cliff Hornets, which poison.
@@ -69,5 +69,5 @@ Nix makes these once you've finished one of her quests:
 
 - **Hushcloth Cape:** a unique cape for 3 Elder's Chirr-Horns, 20 Strider Plumes and 15 Chitin Edges. In the canyon, it
   halves your noise.
-- **Chimera-Mane Manteau:** a unique manteau for 5 Chimera Manes, 15 Brute Horns and 20 Canyon Spines. The Chimera
+- **Chimera-Mane Manteau:** a unique manteau for 5 Chimera Manes, 15 Chitin Edges and 20 Canyon Spines. The Chimera
   sometimes drops one too.

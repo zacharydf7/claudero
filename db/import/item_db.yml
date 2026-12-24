@@ -3821,6 +3821,28 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
+  # The Kings' Road (#221, npc/custom/kings_road.txt)
+  - Id: 60662
+    AegisName: Viziers_Seal
+    Name: "Vizier's Seal"
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60663
+    AegisName: Sabris_Rubbing
+    Name: "Sabri's Rubbing"
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 60535
     AegisName: Grief_Knot
     Name: Grief Knot
@@ -10010,6 +10032,24 @@ Body:
       bonus bVit,4;
       bonus bMaxHPrate,10;
       bonus2 bSubEle,Ele_Poison,20;
+  - Id: 63336
+    AegisName: Last_Vizier_Card
+    Name: Last Vizier Card
+    Type: Card
+    Buy: 48000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAllStats,1;
+      bonus2 bAddRace,RC_Undead,6;
+      bonus2 bMagicAddRace,RC_Undead,6;
+      bonus2 bAddRace,RC_Demon,6;
+      bonus2 bMagicAddRace,RC_Demon,6;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -23820,6 +23860,41 @@ Body:
       bonus2 bSubRace,RC_Undead,10;
       bonus bMaxHPrate,8;
       autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61625; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61626
+    AegisName: The_Last_Word
+    Name: The Last Word
+    Type: Weapon
+    SubType: Staff
+    Buy: 50
+    Weight: 400
+    Attack: 60
+    MagicAttack: 145
+    Range: 1
+    Slots: 3
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Novice: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 50
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bDex,2;
+      bonus2 bAddRace,RC_Undead,6; bonus2 bMagicAddRace,RC_Undead,6; bonus2 bAddRace,RC_Demon,6; bonus2 bMagicAddRace,RC_Demon,6;
+      autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61626; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -57705,6 +57780,42 @@ Body:
       bonus2 bSubRace,RC_Undead,10;
       bonus bMaxHPrate,8;
       autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61625; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686264
+    AegisName: The_Last_Word_S4
+    Original: The_Last_Word
+    Name: The Last Word
+    Type: Weapon
+    SubType: Staff
+    Buy: 50
+    Weight: 400
+    Attack: 60
+    MagicAttack: 145
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Novice: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 50
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bDex,2;
+      bonus2 bAddRace,RC_Undead,6; bonus2 bMagicAddRace,RC_Undead,6; bonus2 bAddRace,RC_Demon,6; bonus2 bMagicAddRace,RC_Demon,6;
+      autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61626; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -99970,6 +100081,26 @@ Body:
       bonus bVit,5;
       bonus bMaxHPrate,12;
       bonus2 bSubEle,Ele_Poison,24;
+  - Id: 73336
+    AegisName: Foil_Last_Vizier_Card
+    Name: Foil Last Vizier Card
+    Original: Last_Vizier_Card
+    Type: Card
+    Buy: 48000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,2;
+      bonus2 bAddRace,RC_Undead,7;
+      bonus2 bMagicAddRace,RC_Undead,7;
+      bonus2 bAddRace,RC_Demon,7;
+      bonus2 bMagicAddRace,RC_Demon,7;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -119290,6 +119421,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 65;
+  - Id: 62116
+    AegisName: Album_TheKingsRoad
+    Name: The Kings' Road Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 66;
   # End of card albums.
 
 

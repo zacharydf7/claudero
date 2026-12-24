@@ -2105,6 +2105,7 @@
 63333#Whistling#
 63334#Leeching#
 63335#Bitter#
+63336#Kneeling#
 63171#Forged#
 63172#Slagforged#
 63173#Cinder#
@@ -3127,6 +3128,7 @@
 73333#Whistling#
 73334#Leeching#
 73335#Bitter#
+73336#Kneeling#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#

@@ -1,0 +1,464 @@
+//===== The Kings' Road ======================================
+//= What happens on the Kings' Road (a2_fild08, act2.txt, #221), between Dunewatch and the Valley of Kings:
+//= - Six statues along the avenue of the walled court, which expect whoever's near them to sit down.
+//= - The Last Vizier, who gives their orders and sometimes the opposite.
+//= - Six Kings (92060), Sabri's side quest: the names somebody struck from the plinths.
+//============================================================
+
+-	script	KingsRoad	-1,{
+OnInit:
+	.Map$ = "a2_fild08";
+	.Statues = 6;
+	for (.@k = 0; .@k < .Statues; .@k++) {
+		.Statue$[.@k] = (.@k < 5 ? "King's Statue#kr" : "Empty Plinth#kr") + .@k;
+		getmapxy .@m$, .StatueX[.@k], .StatueY[.@k], BL_NPC, .Statue$[.@k];
+	}
+	// Seconds between two calls
+	.CallMin = 45;
+	.CallMax = 75;
+	.CallReach = 13;	// cells: the middle of the avenue is 12 from either side
+	.KneelFor = 2;	// seconds to sit down in, here and for the Vizier
+	.NewFor = 3;	// seconds after coming in that nobody is asked anything
+	// Percent of Max HP, like .OrderHurt
+	.StandHurt = 8;
+	.HearFrom = 3;	// cells from a statue that Six Kings hears its name at
+	// The Last Vizier: the HP percent each stage ends at and how long one lasts at least
+	setarray .Mark, 60, 30, 0;
+	.StageFor = 12;
+	.IdleFor = 60;	// seconds without losing HP before the fight starts over
+	.OrderEvery = 20;
+	.OrderReach = 14;	// cells
+	.OrderHurt = 12;
+	.LightEvery = 30;	// seconds between two rounds of the statues' light in the last stage
+	.LitFor = 6;	// how long all six stay lit
+	.LitTakes = 150;	// percent of the damage he takes meanwhile
+	.QuietFor = 600;	// seconds the statues are quiet for after he falls
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!getmapusers(.Map$)) {
+		if (.Loose[0])
+			callsub S_Empty;
+		end;
+	}
+	.Now = gettimetick(2);
+	callsub S_Vizier;
+	callsub S_Statues;
+	end;
+
+// S_Empty: the last player has left, and the dolls the statues woke go.
+S_Empty:
+	.@n = getarraysize(.Loose);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (unitexists(.Loose[.@i]))
+			removemonster .Loose[.@i];
+	deletearray .Loose;
+	return;
+
+//===== Kneel
+// Every .CallMin to .CallMax seconds a statue with somebody within .CallReach cells calls (.Caller), and .KneelFor
+// seconds later (.CallAt) looks who sat down. Whoever did has the King's Favor, and whoever didn't pays for it. The
+// statues leave it to the Vizier while he fights, and are quiet for .QuietFor seconds after he falls (.QuietTill).
+S_Statues:
+	callsub S_Hear;
+	if (.CallAt) {
+		if (.Now < .CallAt)
+			return;
+		.CallAt = 0;
+		callsub S_Look, .StatueX[.Caller], .StatueY[.Caller], .CallReach, .StandHurt, true;
+		return;
+	}
+	if (.Order || .Fight || .Now < .QuietTill || .Now < .Next)
+		return;
+	for (.@k = 0; .@k < .Statues; .@k++)
+		if (callfunc("F_Living", .Map$, .StatueX[.@k], .StatueY[.@k], .CallReach))
+			.@near[.@n++] = .@k;
+	if (!.@n)
+		return;
+	.Next = .Now + rand(.CallMin, .CallMax);
+	.Caller = .@near[rand(.@n)];
+	.CallAt = .Now + .KneelFor;
+	.Order = 1;
+	npctalk .Caller == 5 ? "*nobody says anything, but you feel you ought to kneel*" : "Kneel.", .Statue$[.Caller];
+	specialeffect EF_HOLYHIT, AREA, .Statue$[.Caller];
+	donpcevent "KingsRoad::OnWatch";
+	return;
+
+// OnWatch: who sits down before the look comes. A hit makes a sitting player stand up again, so it counts if they sat at
+// any moment (.Knelt, by account ID, is the .Now they were last seen sitting at).
+OnWatch:
+	for (.@t = 0; .@t < .KneelFor * 5; .@t++) {
+		.@n = getmapunits(BL_PC, .Map$, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			attachrid .@aids[.@i];
+			if (Sitting)
+				.Knelt[.@aids[.@i]] = gettimetick(2);
+			detachrid;
+		}
+		sleep 200;
+	}
+	end;
+
+// S_Look <x>, <y>, <reach>, <percent>, <a statue's>: the end of an order (.Order: 1 kneel, 2 rise). Somebody dead or who
+// has just come in (@kingsroad) isn't asked.
+S_Look:
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - getarg(2), getarg(1) - getarg(2), getarg(0) + getarg(2),
+		getarg(1) + getarg(2), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (isdead() || .Now < @kingsroad + .NewFor + .KneelFor) {
+			detachrid;
+			continue;
+		}
+		.@knelt = Sitting || .Knelt[.@aids[.@i]] >= .Now - .KneelFor;
+		if (.Order == 2 ? !Sitting : .@knelt) {
+			if (.Order == 1)
+				callfunc "F_KingsFavor";
+			detachrid;
+			continue;
+		}
+		detachrid;
+		callfunc "F_Struck", .@aids[.@i], getarg(3), .Order == 2 ? "He said rise. Stand up when he tells you to." :
+			"The kings expect you to kneel. Sit down when you're told to.";
+		if (getarg(4))
+			callsub S_Wake, .@aids[.@i];
+		else
+			sc_start SC_STUN, 1000, 0, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@aids[.@i];
+	}
+	.Order = 0;
+	return;
+
+// S_Wake <account ID>: two Burial Dolls get up around somebody who stood, as long as fewer than 12 of them are up.
+S_Wake:
+	.@n = getarraysize(.Loose);
+	for (.@i = .@n - 1; .@i >= 0; .@i--)
+		if (!unitexists(.Loose[.@i]))
+			deletearray .Loose[.@i], 1;
+	if (getarraysize(.Loose) >= 12)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, getarg(0);
+	areamonster .Map$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", 31233, 2;
+	for (.@i = 0; .@i < 2; .@i++) {
+		.Loose[getarraysize(.Loose)] = $@mobid[.@i];
+		unitattack $@mobid[.@i], getarg(0);
+	}
+	return;
+
+// S_Hear: Six Kings (92060): whoever sits down within .HearFrom cells of a statue hears whose it is, and once an hour a
+// king lets somebody who only walks by get away with it (@kingslater).
+S_Hear:
+	for (.@k = 0; .@k < .Statues; .@k++) {
+		.@n = getareaunits(BL_PC, .Map$, .StatueX[.@k] - .HearFrom, .StatueY[.@k] - .HearFrom,
+			.StatueX[.@k] + .HearFrom, .StatueY[.@k] + .HearFrom, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			attachrid .@aids[.@i];
+			if (Sitting && checkquest(92060) == 1 && !(A2Kings & 1 << .@k))
+				callfunc "F_KingHeard", .@k;
+			else if (!Sitting && !isdead() && .Now > @kingslater && .Now > .QuietTill && !.CallAt) {
+				if (@kingslater && .@k < 5)
+					npctalk "Later, then.", .Statue$[.@k];
+				@kingslater = .Now + 3600;
+			}
+			detachrid;
+		}
+	}
+	return;
+
+//===== The Last Vizier
+// No hit takes him below .Mark percent of his HP until a stage has lasted .StageFor seconds (UMOB_HPMARK).
+// - Every .OrderEvery seconds of a fight he says "Kneel!", and two seconds later whoever didn't pays for it.
+// - From the second stage on it's sometimes "Rise!", and then it's sitting that hurts.
+// - In the third the six statues light up one after the other, and while they're all lit he takes .LitTakes percent of
+//   the damage (.Light counts the seconds of a round).
+S_Vizier:
+	.@last = .Vizier;
+	.Vizier = callfunc("F_Boss", .Map$, 31707, .@last);
+	if (.Vizier)
+		getunitdata .Vizier, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Vizier = 0;
+	if (.Vizier != .@last) {
+		if (.@last && .Fight) {
+			.QuietTill = .Now + .QuietFor;
+			mapannounce .Map$, "The Last Vizier kneels, at last, and the six statues go dark. Nobody else has to " +
+				"kneel for " + (.QuietFor / 60) + " minutes.", bc_map, 0xE8D090;
+		}
+		callsub S_Rested;
+	}
+	if (!.Vizier)
+		return;
+	.Fight = .@mob[UMOB_HP] < .@mob[UMOB_MAXHP];
+	if (.Stage == 2)
+		callsub S_Lights;
+	if (.LookAt) {
+		if (.Now < .LookAt)
+			return;
+		.LookAt = 0;
+		.Beat += .KneelFor;	// it stood still while he waited
+		setunitdata .Vizier, UMOB_MODE, getmonsterinfo(31707, MOB_MODE);
+		callsub S_Look, .@mob[UMOB_X], .@mob[UMOB_Y], .OrderReach, .OrderHurt, false;
+		return;
+	}
+	if (.@mob[UMOB_HP] != .LastHp) {
+		.LastHp = .@mob[UMOB_HP];
+		.Idle = 0;
+	} else if (.Fight && ++.Idle >= .IdleFor) {
+		setunitdata .Vizier, UMOB_HP, .@mob[UMOB_MAXHP];
+		callsub S_Rested;
+		return;
+	}
+	if (!.Fight || !.StageAt)
+		.StageAt = .Now;
+	if (.Now >= .StageAt + .StageFor && .@mob[UMOB_HP] <= max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.Stage])) {
+		if (.Stage == 2) {
+			setunitdata .Vizier, UMOB_HPMARK, 0;
+			return;
+		}
+		.Stage++;
+		.StageAt = .Now;
+		callsub S_Hold;
+		if (.Stage == 1)
+			unittalk .Vizier, "The Last Vizier : You kneel like somebody who doesn't mean it.";
+		else
+			mapannounce .Map$, "The Last Vizier : They'll come back for me. LOOK at them! They're coming back!", bc_map,
+				0xE8D090;
+	}
+	if (!.@mob[UMOB_TARGETID])
+		return;
+	.Beat = (.Beat + 1) % .OrderEvery;
+	if (.Beat != 8 || .CallAt)
+		return;
+	.Order = .Stage && rand(2) ? 2 : 1;
+	.LookAt = .Now + .KneelFor;
+	callfunc "F_BossHold", .Vizier;
+	unittalk .Vizier, "The Last Vizier : " + (.Order == 2 ? "RISE!" : "KNEEL!");
+	areaannounce .Map$, .@mob[UMOB_X] - .OrderReach, .@mob[UMOB_Y] - .OrderReach, .@mob[UMOB_X] + .OrderReach,
+		.@mob[UMOB_Y] + .OrderReach, .Order == 2 ? "Rise!" : "Kneel!", bc_area, .Order == 2 ? 0xFF5544 : 0xFFD27F;
+	donpcevent "KingsRoad::OnWatch";
+	return;
+
+// S_Hold: the HP this stage's hits stop at. The last one's is 1, so he can't die before his time.
+S_Hold:
+	getunitdata .Vizier, .@mob;
+	setunitdata .Vizier, UMOB_HPMARK, max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.Stage]);
+	return;
+
+// S_Rested: a new fight, from the first stage.
+S_Rested:
+	.Stage = .StageAt = .Beat = .Idle = .Light = .Fight = 0;
+	if (.LookAt)
+		.LookAt = .Order = 0;
+	if (.Vizier) {
+		callsub S_Hold;
+		setunitdata .Vizier, UMOB_DAMAGETAKEN, 100;
+		setunitdata .Vizier, UMOB_MODE, getmonsterinfo(31707, MOB_MODE);
+	}
+	return;
+
+S_Lights:
+	.@s = .Light++ % .LightEvery;
+	for (.@k = 0; .@k < .Statues; .@k++)
+		if (.@k <= .@s && .@s < .Statues + .LitFor - 1)
+			specialeffect EF_HOLYHIT, AREA, .Statue$[.@k];
+	if (.@s == .Statues - 1) {
+		setunitdata .Vizier, UMOB_DAMAGETAKEN, .LitTakes;
+		unittalk .Vizier, "The Last Vizier : My kings! My... why are you looking at ME?";
+	} else if (.@s == .Statues + .LitFor - 1)
+		setunitdata .Vizier, UMOB_DAMAGETAKEN, 100;
+	return;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == .Map$)
+		@kingsroad = gettimetick(2);
+	end;
+}
+
+// F_KingsFavor: for the attached player, 5% more damage to Undead and Demon monsters for 3 minutes, or for 6 with
+// Sabri's Rubbing (60663). A new one starts it again.
+function	script	F_KingsFavor	{
+	.@s = countitem(60663) ? 360 : 180;
+	specialeffect2 EF_BLESSING;
+	bonus_script "{ bonus2 bAddRace,RC_Undead,5; bonus2 bAddRace,RC_Demon,5; bonus2 bMagicAddRace,RC_Undead,5; " +
+		"bonus2 bMagicAddRace,RC_Demon,5; }", .@s, 1 | 8 | 1024, 1;
+	dispbottom "The King's Favor: 5% more damage to Undead and Demon monsters for " + (.@s / 60) + " minutes.",
+		0xFFD27F;
+	return;
+}
+
+// F_KingHeard <statue>: the attached player hears whose statue it is, for Six Kings.
+function	script	F_KingHeard	{
+	.@k = getarg(0);
+	A2Kings |= 1 << .@k;
+	questinfo_refresh;
+	dispbottom getvariableofnpc(.Deed$[.@k], "Sabri#kr"), 0xE8D090;
+	dispbottom "Kings heard: " + callfunc("F_BitCount", A2Kings) + " of 6." + (A2Kings == 63 ? " What they said is " +
+		"in your quest log. Sabri will want to hear it." : " Still to hear: " + callfunc("F_PiecesLeft", 92060) + "."),
+		0xE8D090;
+	if (A2Kings == 63)
+		callfunc "F_ClueNotes", 97037, true;
+	return;
+}
+
+//===== The statues ==========================================
+-	script	KingsStatue	-1,{
+	mes "[" + strnpcinfo(1) + "]";
+	if (strnpcinfo(2) == "kr5")
+		mes "There's nobody on it. There never was: the stone's as sharp as the day it was cut.";
+	else
+		mes "Somebody has taken a chisel to the name. The face is still there, and it's looking at your knees.";
+	if (checkquest(92060) == 1)
+		mes A2Kings & 1 << atoi(charat(strnpcinfo(2), 2)) ? "^777777You know whose it is now.^000000" :
+			"Maybe it tells you whose it is, if you ^0000FFsit down^000000 in front of it.";
+	close;
+
+OnInit:
+	// The template itself has no place on a map.
+	if (strnpcinfo(2) == "")
+		end;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92060) == 1 && !(A2Kings & " +
+		(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
+}
+a2_fild08,194,175,6	duplicate(KingsStatue)	King's Statue#kr0	31708
+a2_fild08,218,175,2	duplicate(KingsStatue)	King's Statue#kr1	31708
+a2_fild08,194,202,6	duplicate(KingsStatue)	King's Statue#kr2	31708
+a2_fild08,218,202,2	duplicate(KingsStatue)	King's Statue#kr3	31708
+a2_fild08,194,226,6	duplicate(KingsStatue)	King's Statue#kr4	31708
+a2_fild08,218,226,2	duplicate(KingsStatue)	Empty Plinth#kr5	31709
+
+//===== Six Kings ============================================
+// Sabri, a stonecutter, wants the six names the Sun King had struck from the plinths (A2Kings, a bit for each statue).
+// Then he asks three questions about them, and asks again until they're right. He also makes the Vizier's staff.
+a2_fild08,60,190,5	script	Sabri#kr	4_M_DESERT,{
+	mes "[Sabri]";
+	if (checkquest(92060) == 1 && A2Kings == 63) {
+		mes "You've heard them? All of them? Wait. Wait, let me get my ^0000FFchisel^000000.";
+		for (.@q = 0; .@q < 3; .@q++) {
+			next;
+			mes "[Sabri]";
+			mes .Ask$[.@q];
+			next;
+			.@said = select(.Menu$);
+			mes "[Sabri]";
+			if (.@said != .Right[.@q]) {
+				mes "Hm. No. I've got that one down as somebody else, and stone's hard to say sorry to. Have another " +
+					"look at ^0000FFyour notes^000000. I'll wait.";
+				close;
+			}
+			mes .Yes$[.@q];
+		}
+		if (!checkweight(60663, 1, 60594, 3)) {
+			mes "Now you'll want something for it, and you've got nowhere to put it. Make some room.";
+			close;
+		}
+		callfunc "F_SideDone", 92060, "#RoadLegacy", 1, 100, "Six Kings";
+		getitem 60663, 1;	// Sabri's Rubbing
+		getitem 60594, 3;	// Sun Coin
+		getexp 26000, 22000;
+		callfunc "F_ClueNotes", 97037, false;
+		questinfo_refresh;
+		next;
+		mes "[Sabri]";
+		mes "Five names, and one line left empty. That's how I'll cut it. He can fill in his own, if he ever gets " +
+			"around to being ^0000FFdead^000000.";
+		mes "Here's a ^0000FFrubbing^000000 of all six. Keep it on you. They like you better when you've read them: " +
+			"their favor will last you ^0000FFtwice as long^000000.";
+		close;
+	}
+	if (checkquest(92060) == 2)
+		mes "They look better with their names on them. Listen. ^777777He holds up a finger. There's nothing to " +
+			"hear.^000000 See? They've stopped complaining.";
+	else if (checkquest(92060) == 1)
+		mes "Sit down in front of each one. They won't talk to anybody who's standing. Still to hear: ^0000FF" +
+			callfunc("F_PiecesLeft", 92060) + "^000000.";
+	else
+		mes "Mind the wall. I've just put that bit back. I'm Sabri. I mend things for the dead, they're no trouble, " +
+			"and they never change their minds halfway.";
+	next;
+	switch (select(checkquest(92060) == -1 ? "Whose statues are those?" : "", "Why do the statues tell me to kneel?",
+		"Can you carve me something?", "Goodbye")) {
+	case 1:
+		mes "[Sabri]";
+		mes "Six kings, from before the Sun King. He had their ^0000FFnames^000000 struck off, all of them, so " +
+			"there'd only be his. I've got the plinths, I've got the tools, and I've got nothing to write.";
+		mes "They say it themselves, though. If you ^0000FFsit down^000000 in front of one, it tells you who it was, " +
+			"and what it's proud of. I can't do it. It's my knees.";
+		mes "^777777(" + callfunc("F_PowerLine", 42, 50) + ")^000000";
+		next;
+		if (select("I'll go and listen:Not now") == 2)
+			close;
+		setquest 92060;
+		A2Kings = 0;
+		questinfo_refresh;
+		mes "[Sabri]";
+		mes "All six stand along the ^0000FFavenue^000000, inside the walls. The gate's on the ^0000FFsouth side" +
+			"^000000. I've put them on your map.";
+		close;
+	case 2:
+		mes "[Sabri]";
+		mes "Because they're used to it. When a statue's eyes light up, ^0000FFsit down^000000. You've got two " +
+			"seconds. Do it, and you've got a king on your side for a while. The dead hate that.";
+		mes "Stay standing, and it hurts, and then the ^0000FFdolls^000000 get up. There's a vizier in there who " +
+			"gives orders for a living. Listen to him properly. He doesn't always say the same thing.";
+		close;
+	case 3:
+		.@g = callfunc("F_TradeFor", "Sabri", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Sabri]";
+		mes "He leaned on it for four hundred years, so mind the grip. It's best if you ^0000FFstand still^000000. " +
+			"He always did.";
+		close;
+	}
+	close;
+
+OnInit:
+	setarray .Gear, 61626;	// The Last Word
+	setarray .Recipe$, "60662 5 60095 10";
+	setarray .Deed$,
+		"\"Sekhar. I built this road, every stone of it. I walked it once. It was uphill.\"",
+		"\"Amentu. I burned the ledgers. Everybody owed me, and nobody was sleeping.\"",
+		"\"Merit. Forty years on the throne, and not one of them wrote down that I was a queen.\"",
+		"\"Khufet. I was king for nine days. It rained on every one of them. They still talk about it.\"",
+		"\"Ibara. I dug five wells in the desert. They were sweet when I left them.\"",
+		"Under the dust somebody has cut a line: \"For the Sun King, as soon as he is buried.\" Nobody ever came back to " +
+			"finish it.";
+	setarray .Ask$, "Who built the road? I want to complain about the third mile.",
+		"Which of them burned the ledgers? I'd like to shake a hand, if there's still a hand.",
+		"And who was never buried? There's a plinth out there with nobody on it.";
+	.Menu$ = "Sekhar:Amentu:Merit:Khufet:Ibara:The Sun King";
+	setarray .Right, 1, 2, 6;
+	setarray .Yes$, "Sekhar. ^777777He writes it down.^000000 Good straight work. Bad drains.",
+		"Amentu. ^777777He writes it twice.^000000 One for the plinth, and one for me.",
+		"Him? ^777777The chisel stops.^000000 The one who struck off all the others. And they still kept him a place.";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 42 && checkquest(92060) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92060) == 1 && A2Kings == 63";
+	end;
+}
+
+//===== The caches ===========================================
+// Two chests that open once for each character (A2RoadCache, a bit for each, the number after #kr).
+-	script	RoadCache	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[Old Cache]";
+	if (A2RoadCache & 1 << .@k) {
+		mes "Empty. It was empty when you left it, too.";
+		close;
+	}
+	if (!checkweight(60022, 1, 60594, 2, 1766, 200)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A2RoadCache |= 1 << .@k;
+	getitem 60022, 1;	// Bronze Key
+	getitem 60594, 2;	// Sun Coin
+	getitem 1766, 200;	// Undead-slaying arrows
+	mes .@k ? "The court's tax box. The last entry says \"everybody\", and then \"nothing\"." : "Somebody's lunch, a " +
+		"map with the road drawn in the wrong place, and the reason they never got any further.";
+	close;
+}
+a2_fild08,350,291,4	duplicate(RoadCache)	Old Cache#kr0	4_WOODBOX
+a2_fild08,205,308,4	duplicate(RoadCache)	Old Cache#kr1	4_WOODBOX

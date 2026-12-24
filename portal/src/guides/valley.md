@@ -4,7 +4,8 @@ A valley where the dead still march in step, for levels 47 to 52. Pick your figh
 comes.
 
 The [Mirage Oasis](/guide/oasis) leads in from the southwest, and the [Windswept Wastes](/guide/wastes) from the west
-and from the east. The way north goes down into the Sun King's Descent.
+and from the east. The way north goes down into the Sun King's Descent, and the way south is the
+[Kings' Road](/guide/road), back to Dunewatch.
 
 ## The squads
 
@@ -26,9 +27,8 @@ Eight squads walk the valley's roads, four Tomb Legionnaires and a Bone Archer e
 - **Gorgons** keep to the middle. Come within 5 cells and her eyes glow. 2 seconds later, everybody in front of her
   turns to stone for 2 seconds. Get behind her.
 - **Royal Guards** stand in the southwest.
-- **Burial Dolls and Tomb Chargers** are few and far between.
 
-You can't fully dodge the Royal Guards, Obelisk Golems and Burial Dolls, however high your FLEE is.
+You can't fully dodge the Royal Guards and Obelisk Golems, however high your FLEE is.
 
 ## Race to the Tomb
 

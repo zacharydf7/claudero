@@ -5772,6 +5772,26 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 92060,
+     "title": "Six Kings",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sabri",
+     "place": "The Kings' Road",
+     "area": "The Kings' Road",
+     "description": "Somebody struck the names off the six statues of the Kings' Road, and Sabri the stonecutter wants them back. Sit down in front of each statue, along the avenue inside the walls, and it tells you who it was. Your minimap marks those that are left. What they say is in this log once you've heard all six. Then answer Sabri's three questions: he works in the west of the road.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Kings",
+       "count": 6,
+       "label": "kings",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [
@@ -6359,6 +6379,16 @@
      "map": "a2_fild05",
      "place": "Valley of Kings",
      "mob": 31241,
+     "amount": 1,
+     "minutes": [
+      22,
+      30
+     ]
+    },
+    {
+     "map": "a2_fild08",
+     "place": "The Kings' Road",
+     "mob": 31707,
      "amount": 1,
      "minutes": [
       22,

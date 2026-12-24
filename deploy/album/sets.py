@@ -88,6 +88,7 @@ AREAS = [
     (11, "The Forge's Heart", 'Heartbeat', ['a5_heart'], ('maxsp', None, 5)),
     (2, 'Whistling Spires', 'Featherfoot', ['a2_fild06'], ('flee', None, 4)),
     (2, 'The Bitter Wells', 'Well-Wisher', ['a2_fild07'], ('subele', 'Poison', 4)),
+    (2, "The Kings' Road", 'Road Warden', ['a2_fild08'], ('subrace', 'Undead', 4)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

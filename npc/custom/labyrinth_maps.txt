@@ -23,7 +23,7 @@ function	script	F_LabFloor	{
 		break;
 	case 2:	// The Labyrinth F2 (a2_fild05)
 		'Map$ = "lab_f2";
-		setarray 'Mobs, 31231, 31235, 31234, 31237, 31238, 31233;
+		setarray 'Mobs, 31231, 31235, 31234, 31237, 31238, 31232;
 		'BossId = 31241;	// Pharaoh's Shade
 		'BossHp = 46000;
 		'BossPays = 17;

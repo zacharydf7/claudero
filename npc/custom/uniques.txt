@@ -1765,6 +1765,7 @@ OnInit:
 	.Rolls$[61300] = "6 9 18 2 100 200 170 11 17";
 	.Rolls$[61301] = "6 9 18 1 550 1100 21 8 12";
 	.Rolls$[61625] = "5 7 14 1 440 880 20 30 50";
+	.Rolls$[61626] = "6 9 18 8 9 18 170 11 17";
 	.Rolls$[61302] = "4 9 18 24 8 16 18 22 44";
 	.Rolls$[61303] = "4 8 16 22 20 40 1 495 990";
 	.Rolls$[61304] = "6 9 18 2 100 200 170 11 17";
@@ -2819,6 +2820,18 @@ function	script	F_UniqueEvent	{
 				.@close = true;
 		if (.@close)
 			bonus_script "{ bonus2 bSubRace,RC_All,10; }", 3, 1|8|1024, 1;
+		break;
+	case 61626:	// The Last Word
+		if (@uniquecast)
+			break;
+		getmapxy .@map$, .@x, .@y, BL_PC;
+		if (@lastword$ != .@map$ + .@x + "," + .@y) {
+			@lastword$ = .@map$ + .@x + "," + .@y;
+			@lastwordat = gettimetick(0);
+			end;
+		}
+		if (gettimetick(0) - @lastwordat >= 2000)
+			bonus_script "{ bonus bAtkRate,12; bonus bMatkRate,12; }", 3, 1|8|1024, 1;
 		break;
 	case 61465:	// Poring King's Signet
 		if (@uniquecast)

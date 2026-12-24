@@ -14125,6 +14125,65 @@ Body:
     AegisName: BITTER_WELL
     Name: Old Well
     Level: 45
+  # The Kings' Road (npc/custom/kings_road.txt): its boss, and how the statues look (deploy/sprites/statue.py), sprites
+  # for NPCs.
+  - Id: 31707
+    AegisName: A2_LAST_VIZIER
+    Name: The Last Vizier
+    Level: 50
+    Hp: 430000
+    BaseExp: 7000
+    JobExp: 15400
+    Attack: 92
+    Attack2: 50
+    Defense: 72
+    MagicDefense: 24
+    Str: 50
+    Agi: 28
+    Vit: 20
+    Int: 44
+    Dex: 42
+    Luk: 20
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Large
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 230
+    AttackDelay: 1500
+    AttackMotion: 816
+    ClientAttackMotion: 780
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Viziers_Seal
+        Rate: 10000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Sun_Coin
+        Rate: 10000
+      - Item: Obelisk_Shard
+        Rate: 5000
+      - Item: Last_Vizier_Card
+        Rate: 1
+        StealProtected: true
+      - Item: The_Last_Word
+        Rate: 150
+  - Id: 31708
+    AegisName: KING_STATUE
+    Name: King's Statue
+    Level: 50
+  - Id: 31709
+    AegisName: EMPTY_PLINTH
+    Name: Empty Plinth
+    Level: 50
   # The Mirage Oasis's bosses, whose fights are in npc/custom/mirage_oasis.txt, as is Old Sawtooth's (31005). The Oasis
   # Leviathan only comes for Rare Bait.
   - Id: 31229

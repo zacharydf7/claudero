@@ -730,6 +730,9 @@
 31703,Bitter Leech@NPC_BLOODDRAIN,attack,199,1,1000,0,5000,yes,target,always,0,,,,,,,
 31704,Deepdrinker@NPC_WATERATTACK,attack,184,3,1000,0,5000,yes,target,always,0,,,,,,,
 31704,Deepdrinker@NPC_POISON,attack,176,3,1000,0,5000,yes,target,always,0,,,,,,,
+// The Last Vizier of the Kings' Road (npc/custom/kings_road.txt).
+31707,The Last Vizier@NPC_DARKNESSATTACK,attack,190,3,1000,0,5000,yes,target,always,0,,,,,,,
+31707,The Last Vizier@NPC_SILENCEATTACK,attack,178,2,500,0,5000,yes,target,always,0,,,,,,,
 // The Valley of Kings' monsters (npc/custom/act2.txt).
 31231,Tomb Legionnaire@NPC_STUNATTACK,attack,179,2,500,0,5000,yes,target,always,0,,,,,,,
 31231,Tomb Legionnaire@NPC_STUNATTACK,angry,179,2,500,0,5000,yes,target,always,0,,,,,,,

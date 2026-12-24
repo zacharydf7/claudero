@@ -7,7 +7,7 @@
 //= Sun King's Sanctum, with side ways: the Whistling Spires between Sunscorch Flats and Chittering Canyon, south of the
 //= road that joins them, the Embalmer's Crypt below Sunscorch Flats, the Burrow below Chittering Canyon,
 //= the Mirage Oasis between the Windswept Wastes and the Valley of Kings, with the Bitter Wells south of it, and the
-//= Valley's south road to the camp's north gate, which opens once the account has reached the Valley.
+//= Kings' Road from the Valley's south to the camp's north gate, which opens once the account has reached the Valley.
 //=
 //= The Glassfall, for third classes who have beaten Act 5 (the Valkyrie Queen, quest 90404, #191): when the Queen
 //= fell, the Einherjar Forge's fire rained on the desert too and fused the sand into glass. Glassrain Flats and the
@@ -38,6 +38,7 @@ a2_glass02	mapflag	loadevent
 a2_sealed	mapflag	loadevent
 a2_fild06	mapflag	loadevent
 a2_fild07	mapflag	loadevent
+a2_fild08	mapflag	loadevent
 
 //===== Warps ================================================
 // As in Act 1, each warp sits where the original map's own warp was, and exits whose original neighbors aren't part
@@ -86,21 +87,38 @@ a2_fild03,350,92,0	warp	a2_fild03_fild04	1,1,a2_fild04,147,366
 a2_fild04,147,371,0	warp	a2_fild04_fild03	1,1,a2_fild03,345,92
 a2_fild05,73,133,0	warp	a2_fild05_fild04	1,1,a2_fild04,371,260
 a2_fild04,371,266,0	warp	a2_fild04_fild05	1,1,a2_fild05,78,133
-// The Valley's south road leads to the camp's north gate, at the north end of the town's open ground. The gate opens
-// once the account has reached the Valley (F_ActGate in acts.txt).
-a2_fild05,191,21,0	warp	a2_fild05_camp	1,1,a2_camp,145,264
-a2_camp,145,269,0	script	a2_camp_fild05	WARPNPC,1,1,{
+// The Kings' Road joins the Valley's south to the camp's north gate, at the north end of the town's open ground. The gate
+// opens once the account has reached the Valley (F_ActGate in acts.txt), and then it goes to either.
+a2_fild05,191,21,0	warp	a2_fild05_fild08	1,1,a2_fild08,120,374
+a2_fild08,122,378,0	warp	a2_fild08_fild05	1,1,a2_fild05,191,26
+a2_fild08,19,180,0	warp	a2_fild08_camp	1,1,a2_camp,145,264
+a2_camp,145,269,0	script	a2_camp_fild08	WARPNPC,1,1,{
 OnTouch:
-	callfunc "F_ActGate", 2, "a2_fild05", 191, 26;
+	if (!(#A2Reached & 1 << callfunc("F_ActArea", 2, "a2_fild05"))) {
+		callfunc "F_ActGate", 2, "a2_fild05", 191, 26;
+		end;
+	}
+	mes "^777777The old road north, and the shortcut past it.^000000";
+	next;
+	.@to = select("The Kings' Road:Valley of Kings:Stay here");
+	close2;
+	if (.@to == 1)
+		warp "a2_fild08", 22, 181;
+	else if (.@to == 2)
+		warp "a2_fild05", 191, 26;
 	end;
 }
-// Signs at both ends of that road, so the Valley's south portal reads as the way back to camp.
-a2_fild05,195,23,4	script	To Dunewatch#a2	2_BOARD1,{
-	mes "^777777South: Dunewatch, the camp.^000000";
+// Signs at every end of that road
+a2_fild05,195,23,4	script	To the Kings' Road#a2	2_BOARD1,{
+	mes "^777777South: the Kings' Road, and Dunewatch at the end of it.^000000";
 	close;
 }
-a2_camp,149,268,4	script	To the Valley of Kings#a2	2_BOARD1,{
-	mes "^777777North: the Valley of Kings, and past it the Sun King's Descent.^000000";
+a2_fild08,24,186,4	script	To Dunewatch#kr	2_BOARD1,{
+	mes "^777777West: Dunewatch, the camp. North, past the court: the Valley of Kings.^000000";
+	close;
+}
+a2_camp,149,268,4	script	To the Kings' Road#a2c	2_BOARD1,{
+	mes "^777777North: the Kings' Road and the Valley of Kings, and past it the Sun King's Descent.^000000";
 	close;
 }
 
@@ -208,14 +226,12 @@ a2_crypt,118,110,13,11	boss_monster	Jackal Lord	31188,1,600000
 // Canyon Chitterers, which come to each other's aid, and Shellback Beetles are everywhere. The others keep to their
 // own part of the ring: the Cliff Hornets, which poison, to the north, the Canyon Striders, which strike with fire, to
 // the west, the Ridge Mantises, which strike twice, to the ridge in the middle, and the Spine Cacti to the south.
-// Canyon Brutes, which stun, stay until the Kings' Road has them (#221).
 a2_fild02,0,0	monster	Canyon Chitterer	31190,45
 a2_fild02,0,0	monster	Shellback Beetle	31193,40
 a2_fild02,160,303,42,14	monster	Cliff Hornet	31192,22,10000
 a2_fild02,88,205,22,28	monster	Canyon Strider	31195,18,10000
 a2_fild02,195,142,45,34	monster	Ridge Mantis	31196,16,20000
 a2_fild02,168,80,34,14	monster	Spine Cactus	31191,24,40000
-a2_fild02,0,0	monster	Canyon Brute	31197,10
 // The Scythe Matriarch is back every 10 minutes and the Canyon Chimera every 22 to 30. The Chirring Elder comes to
 // noise.
 a2_fild02,195,142,45,34	boss_monster	Scythe Matriarch	31198,1,600000
@@ -250,8 +266,6 @@ a2_fild03,205,232,55,24	monster	Thornwhip Vine	31214,26,35000
 a2_fild03,186,112,20,26	monster	Howling Shade	31216,22,15000
 a2_fild03,165,312,40,16	monster	Stormmane Wolf	31217,7,30000
 a2_fild03,255,320,28,18	monster	Stormmane Wolf	31217,7,30000
-// Dune Runners, which peck with fire, stay until the Valley of Kings has them (#221).
-a2_fild03,0,0	monster	Dune Runner	31211,15
 // Galefang and the Gale Serpent start on the ridge. The Tempest Drake only comes with the Tempest.
 a2_fild03,165,312,5,5	boss_monster	Galefang	31218,1,600000
 a2_fild03,150,310,5,5	boss_monster	Gale Serpent	31220,1,1350000,450000
@@ -288,8 +302,7 @@ a2_fild07,330,250,28,40	monster	Bitter Leech	31703,10,15000
 // which stun, and 8 Bone Archers, which shoot twice. The ones below are on their own. Tomb Wraiths, which curse, strike
 // with darkness and drain SP, are in the hollows in the west and the northwest, Obelisk Golems, which strike with earth
 // and stun, on the northeast plateau, Gorgons, which poison, in the sunken court in the middle, and Royal Guards, which
-// strike twice and pierce armor, before the Royal Tomb. Burial Dolls cast Soul Strike and blind, and Tomb Chargers strike
-// with darkness and put their prey to sleep.
+// strike twice and pierce armor, before the Royal Tomb.
 a2_fild05,0,0	monster	Tomb Legionnaire	31231,20
 a2_fild05,0,0	monster	Bone Archer	31232,6,20000
 a2_fild05,112,168,24,18	monster	Tomb Wraith	31235,10,15000
@@ -297,11 +310,25 @@ a2_fild05,75,362,45,12	monster	Tomb Wraith	31235,10,15000
 a2_fild05,322,300,30,26	monster	Obelisk Golem	31234,15,30000
 a2_fild05,250,205,34,40	monster	Gorgon	31237,12,30000
 a2_fild05,143,85,28,26	monster	Royal Guard	31238,12,25000
-a2_fild05,0,0	monster	Burial Doll	31233,12
-a2_fild05,0,0	monster	Tomb Charger	31236,12
 // The Tomb Champion guards the way to the Royal Tomb, and Pharaoh's Shade is inside. The Tomb Hierophant leads a squad.
 a2_fild05,150,100,5,5	boss_monster	Tomb Champion	31239,1,600000
 a2_fild05,120,30,5,5	boss_monster	Pharaoh's Shade	31241,1,1350000,450000
+
+// The Kings' Road (42-50, #221), the desert around a walled court, and what the court's statues want is in
+// kings_road.txt. Outside the wall there are beasts: Canyon Brutes, which stun, in the northwest,
+// the southwest and the northeast, and Dune Runners, which peck with fire, along the wall and south of it. Inside are the
+// dead: Burial Dolls, which cast Soul Strike and blind, around the avenue, and Tomb Chargers, which strike with darkness
+// and put their prey to sleep, behind it.
+a2_fild08,75,320,40,38	monster	Canyon Brute	31197,16,15000
+a2_fild08,60,228,30,27	monster	Canyon Brute	31197,12,15000
+a2_fild08,345,327,30,30	monster	Canyon Brute	31197,14,15000
+a2_fild08,127,215,18,60	monster	Dune Runner	31211,10,10000
+a2_fild08,284,215,18,60	monster	Dune Runner	31211,10,10000
+a2_fild08,205,130,60,20	monster	Dune Runner	31211,14,10000
+a2_fild08,205,190,30,24	monster	Burial Doll	31233,24,10000
+a2_fild08,205,245,34,12	monster	Tomb Charger	31236,12,30000
+a2_fild08,205,281,14,20	monster	Tomb Charger	31236,10,30000
+a2_fild08,205,248,5,5	boss_monster	The Last Vizier	31707,1,1350000,450000
 
 // Sun King's Descent (49-54): its own monsters (db/import/mob_db.yml), the fire that guards the way down.
 // Ember Wisps strike with fire, Cinder Scorpions poison and strike with fire, Furnace Hounds strike twice and strike
@@ -420,21 +447,21 @@ a2_sealed,220,219,4,4	boss_monster	The Sealed King	31525,1,1800000,900000
 OnInit:
 	setarray $@A2Maps$, "a2_camp", "a2_fild01", "a2_crypt", "a2_fild02", "a2_hive01", "a2_hive02", "a2_fild03",
 		"a2_fild04", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03", "a2_dun04", "a2_glass01", "a2_glass02",
-		"a2_sealed", "a2_fild06", "a2_fild07";
+		"a2_sealed", "a2_fild06", "a2_fild07", "a2_fild08";
 	setarray $@A2Names$, "Dunewatch", "Sunscorch Flats", "Embalmer's Crypt", "Chittering Canyon", "The Burrow F1",
 		"The Burrow F2", "Windswept Wastes", "Mirage Oasis", "Valley of Kings", "Sun King's Descent F1",
 		"Sun King's Descent F2", "Sun King's Descent F3", "Sun King's Sanctum", "Glassrain Flats", "Glasstorm Wastes",
-		"The Sealed Tomb", "Whistling Spires", "The Bitter Wells";
-	setarray $@A2MinLevel, 0, 33, 35, 38, 43, 45, 41, 45, 47, 49, 50, 51, 53, 112, 116, 120, 36, 41;
-	setarray $@A2MaxLevel, 0, 38, 40, 43, 46, 48, 46, 50, 52, 52, 53, 54, 56, 115, 118, 125, 43, 48;
+		"The Sealed Tomb", "Whistling Spires", "The Bitter Wells", "The Kings' Road";
+	setarray $@A2MinLevel, 0, 33, 35, 38, 43, 45, 41, 45, 47, 49, 50, 51, 53, 112, 116, 120, 36, 41, 42;
+	setarray $@A2MaxLevel, 0, 38, 40, 43, 46, 48, 46, 50, 52, 52, 53, 54, 56, 115, 118, 125, 43, 48, 50;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): the
 	// Glassfall opens with the Valkyrie Queen's, and the Sealed Tomb with The Sealed Door.
 	setarray $@A2Unlock[13], 90404, 90404, 92011;
 	setarray $@A2WaypointMaps$, "a2_camp", "a2_fild01", "a2_crypt", "a2_fild02", "a2_hive01", "a2_hive02", "a2_fild03",
 		"a2_fild04", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03", "a2_dun04", "a2_glass01", "a2_glass02",
-		"a2_sealed", "a2_fild06", "a2_fild07";
-	setarray $@A2WaypointX, 334, 37, 119, 49, 367, 102, 183, 147, 36, 21, 78, 35, 24, 50, 183, 10, 200, 114;
-	setarray $@A2WaypointY, 204, 246, 8, 249, 44, 144, 24, 366, 263, 229, 203, 262, 27, 294, 24, 10, 322, 350;
+		"a2_sealed", "a2_fild06", "a2_fild07", "a2_fild08";
+	setarray $@A2WaypointX, 334, 37, 119, 49, 367, 102, 183, 147, 36, 21, 78, 35, 24, 50, 183, 10, 200, 114, 24;
+	setarray $@A2WaypointY, 204, 246, 8, 249, 44, 144, 24, 366, 263, 229, 203, 262, 27, 294, 24, 10, 322, 350, 181;
 	end;
 }
 
@@ -458,6 +485,7 @@ a2_glass02,187,29,4	duplicate(Waypoint)	Waypoint#114	1_JOURNEY_STONE_F,3,3
 a2_sealed,13,12,4	duplicate(Waypoint)	Waypoint#115	1_JOURNEY_STONE_D,3,3
 a2_fild06,204,322,4	duplicate(Waypoint)	Waypoint#116	1_JOURNEY_STONE_F,3,3
 a2_fild07,118,350,4	duplicate(Waypoint)	Waypoint#117	1_JOURNEY_STONE_F,3,3
+a2_fild08,27,185,4	duplicate(Waypoint)	Waypoint#118	1_JOURNEY_STONE_F,3,3
 
 //===== Caravan ==============================================
 // The Caravan Masters travel between the camps the character has opened: Dunewatch once it has beaten the Moonlit Lady

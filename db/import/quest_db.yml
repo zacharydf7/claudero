@@ -732,6 +732,9 @@ Body:
     Title: "Don't Look"
   - Id: 92059
     Title: Charting the Dead
+  # The Kings' Road (npc/custom/kings_road.txt).
+  - Id: 92060
+    Title: Six Kings
   # Act 3's side quests (npc/custom/act3_side.txt).
   - Id: 93001
     Title: The Antivenom
@@ -1174,6 +1177,8 @@ Body:
     Title: "A Warm Coin"
   - Id: 97026
     Title: "The Sun Road: Six Plates"
+  - Id: 97037
+    Title: "Six Kings: What They Said"
   - Id: 97036
     Title: "The Cold Lantern"
   - Id: 97035

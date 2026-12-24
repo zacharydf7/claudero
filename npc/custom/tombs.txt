@@ -77,6 +77,8 @@ OnInit:
 	// a2_fild05: Dented Gauntlet, Cracked Death Mask
 	setarray .Cost31239, 60655, 2;	// Tomb Champion
 	setarray .Cost31241, 60657, 3;	// Pharaoh's Shade
+	// a2_fild08: Vizier's Seal
+	setarray .Cost31707, 60662, 3;	// The Last Vizier
 	// a2_dun02: Ashen Scale
 	setarray .Cost31250, 60097, 10;	// Molten Salamander
 	// a2_dun03: Ashen Scale

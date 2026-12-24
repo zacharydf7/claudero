@@ -626,7 +626,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Dustwing | Whistling Spires | Headgear | Immune to Sleep; AGI +2; FLEE +5 |
 | Canyon Strider | Chittering Canyon | Accessory | AGI +3; ASPD +3%; HIT +10 |
 | Ridge Mantis (chase) | Chittering Canyon | Weapon | Damage against Brute monsters +30%; Critical +8 |
-| Canyon Brute (chase) | Chittering Canyon | Garment | STR +4; ATK +5% |
+| Canyon Brute (chase) | The Kings' Road | Garment | STR +4; ATK +5% |
 | Scythe Matriarch | Chittering Canyon | Headgear | DEX +3; Critical damage +15% |
 | Chirring Elder | Chittering Canyon | Footgear | AGI +4; FLEE +8; Max HP +5% |
 | Canyon Chimera | Chittering Canyon | Weapon | ATK +20; Damage against Insect monsters +20%; 10% chance to cast Fire Ball level 5 on attack |
@@ -641,7 +641,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Broodmaw | The Burrow | Armor | VIT +4; Max HP +10%; Damage taken from Poison attacks -25% |
 | Hive Regent | The Burrow | Accessory | All stats +2; Damage taken from Insect monsters -15%; Damage against Insect monsters +15% |
 | Gravel Viper | The Bitter Wells | Shield | VIT +2; Damage taken from Poison attacks -20%; Max HP +200 |
-| Dune Runner | Windswept Wastes | Footgear | AGI +3; FLEE +8; Max SP +50 |
+| Dune Runner | The Kings' Road | Footgear | AGI +3; FLEE +8; Max SP +50 |
 | Gale Hound | Windswept Wastes | Accessory | AGI +2; DEX +2; Damage against Brute monsters +5% |
 | Scrub Drake | Whistling Spires | Armor | VIT +3; Damage taken from Dragon monsters -15%; Max HP +5% |
 | Thornwhip Vine | Windswept Wastes | Headgear | DEX +3; Ranged physical damage +5% |
@@ -666,15 +666,16 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Deepdrinker | The Bitter Wells | Armor | VIT +4; Max HP +10%; Damage taken from Poison attacks -20% |
 | Tomb Legionnaire | Valley of Kings | Accessory | STR +2; Max HP +200; Damage taken from Undead monsters -10% |
 | Bone Archer | Valley of Kings | Garment | Damage taken from ranged physical attacks -10%; DEX +2; AGI +1 |
-| Burial Doll | Valley of Kings | Accessory | INT +2; DEX +2; Max SP +100 |
+| Burial Doll | The Kings' Road | Accessory | INT +2; DEX +2; Max SP +100 |
 | Obelisk Golem | Valley of Kings | Shield | DEF +3; VIT +2; Damage taken from Earth attacks -10% |
 | Tomb Wraith | Valley of Kings | Headgear | Immune to Curse; INT +2; Max SP +5% |
-| Tomb Charger | Valley of Kings | Footgear | AGI +2; FLEE +5; Damage taken from Dark attacks -15% |
+| Tomb Charger | The Kings' Road | Footgear | AGI +2; FLEE +5; Damage taken from Dark attacks -15% |
 | Gorgon (chase) | Valley of Kings | Weapon | ATK +15; Attacks have a 10% chance to Stone Curse the target; Damage against Demi-Human monsters and players +15% |
 | Royal Guard (chase) | Valley of Kings | Armor | VIT +3; Reflects 15% of melee physical damage taken; Damage taken from Demi-Human monsters and players -15% |
 | Tomb Champion | Valley of Kings | Shield | DEF +4; MDEF +3; Damage taken from Undead monsters -20%; When hit, 10% chance to Stun the attacker |
 | Tomb Hierophant | Valley of Kings | Headgear | INT +4; MATK +6%; Max SP +8%; Magic attacks have a 10% chance to Curse the target |
 | Pharaoh's Shade | Valley of Kings | Armor | VIT +3; MDEF +5; Max HP +8%; When hit, 10% chance to cast Soul Strike level 5 on the attacker |
+| Last Vizier | The Kings' Road | Headgear | All Stats +1; Damage against Undead and Demon monsters +6% |
 | Ember Wisp | Sun King's Descent | Accessory | DEX +2; MATK +3%; Max SP +50 |
 | Cinder Scorpion | Sun King's Descent | Garment | Damage taken from Fire attacks -15%; AGI +2; FLEE +5 |
 | Furnace Hound | Sun King's Descent | Footgear | AGI +2; Max HP +5%; DEX +1 |

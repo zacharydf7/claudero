@@ -4151,4 +4151,8 @@ a2_fild07.rsw#ein_fild02.rsw#
 a2_fild07.gat#ein_fild02.gat#
 a2_fild07.gnd#ein_fild02.gnd#
 유저인터페이스\map\a2_fild07.bmp#유저인터페이스\map\ein_fild02.bmp#
+a2_fild08.rsw#moc_fild16.rsw#
+a2_fild08.gat#moc_fild16.gat#
+a2_fild08.gnd#moc_fild16.gnd#
+유저인터페이스\map\a2_fild08.bmp#유저인터페이스\map\moc_fild16.bmp#
 // --- End of custom maps ---

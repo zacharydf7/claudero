@@ -2155,8 +2155,8 @@ for (.@i = 0; .@i < .@n; .@i++)
          'autobonus2 "{ bonus2 bRegenPercentHP,3,1000; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL2; }";'),
     ], [(5, 9, 18), (1, 550, 1100), (22, 22, 44)], exclusive=True),
     # The Valley of Kings (npc/custom/act2.txt): the Tomb Legionnaires drop the gloves, the Bone Archers the bow, the
-    # Obelisk Golems the brooch, the Tomb Chargers the shoes, the Tomb Champion the flamberge, the Tomb Hierophant the
-    # rod, and Pharaoh's Shade drops the diadem.
+    # Obelisk Golems the brooch, the Tomb Chargers of the Kings' Road the shoes, the Tomb Champion the flamberge, the Tomb
+    # Hierophant the rod, and Pharaoh's Shade drops the diadem.
     Unique(61295, 'Gravebone Gloves', 2604, 47, [], "Every knuckle in them was someone else's.", [
         ('STR +2, Max HP +150', 'bonus bStr,2; bonus bMaxHP,150;'),
         ('Damage against Undead and Demon monsters +10%', 'bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10;'),
@@ -2238,6 +2238,25 @@ for (.@i = 0; .@i < .@n; .@i++)
               '\tif (!getmapxy(.@m$, .@ax, .@ay, .@kind[.@i]) && .@m$ == .@map$ && distance(.@x, .@y, .@ax, .@ay) <= 2)\n'
               '\t\t.@close = true;\n'
               'if (.@close)\n\tbonus_script "{ bonus2 bSubRace,RC_All,10; }", 3, 1|8|1024, 1;',
+        exclusive=True),
+    # The Kings' Road (npc/custom/kings_road.txt): the Last Vizier drops it, and Sabri carves it from his seals.
+    Unique(61626, 'The Last Word', 1601, 50, [], 'He gave every order in the kingdom, and none of them was his.', [
+        ('INT +2, DEX +2', 'bonus bInt,2; bonus bDex,2;'),
+        ('Damage against Undead and Demon monsters +6%',
+         'bonus2 bAddRace,RC_Undead,6; bonus2 bMagicAddRace,RC_Undead,6; bonus2 bAddRace,RC_Demon,6; '
+         'bonus2 bMagicAddRace,RC_Demon,6;'),
+        ('After 2 seconds of attacking from the same spot: ATK and MATK +12% for 3 seconds. Attacking from a different '
+         'spot starts the count over',
+         'autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+    ], [(6, 9, 18), (8, 9, 18), (170, 11, 17)],
+        event='getmapxy .@map$, .@x, .@y, BL_PC;\n'
+              'if (@lastword$ != .@map$ + .@x + "," + .@y) {\n'
+              '\t@lastword$ = .@map$ + .@x + "," + .@y;\n'
+              '\t@lastwordat = gettimetick(0);\n'
+              '\tend;\n'
+              '}\n'
+              'if (gettimetick(0) - @lastwordat >= 2000)\n'
+              '\tbonus_script "{ bonus bAtkRate,12; bonus bMatkRate,12; }", 3, 1|8|1024, 1;',
         exclusive=True),
     # The Sun King's Descent (npc/custom/act2.txt): the Cinder Scorpions drop the katar, the Furnace Hounds the boots,
     # the Sun Djinns the earring, the Ash Drakes the guard, the Molten Salamander the muffler, and the Ember Wyrm drops

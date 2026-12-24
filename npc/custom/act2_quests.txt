@@ -53,7 +53,7 @@ a2_camp,341,213,3	script	Sheriff	4_M_COWRAIDERS1,{
 		case 3:
 			mes "[Sheriff]";
 			mes "The east gate opens onto Sunscorch Flats, and the road goes on through the canyon and the wastes to " +
-				"the Valley of Kings. The Valley's south road brings you straight back here.";
+				"the Valley of Kings. From the Valley's south end, the Kings' Road brings you back here.";
 			next;
 			mes "[Sheriff]";
 			mes "There are waypoint stones out here too, one in every area, and any of them can take you to the " +
