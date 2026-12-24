@@ -4350,6 +4350,10 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.fist_of_fury += val;
 			break;
+		case SP_STEADY_FEVER: // bonus bSteadyFever,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.steady_fever += val;
+			break;
 		case SP_BREAK_WEAPON_RATE:
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.break_weapon_rate+=val;

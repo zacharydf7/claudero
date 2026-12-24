@@ -19288,6 +19288,7 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
+      bonus bSteadyFever,1;
       autobonus "{}",150,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
       bonus bAtkRate,12;
     EquipScript: |
@@ -47817,6 +47818,7 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
+      bonus bSteadyFever,1;
       autobonus "{}",150,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
       bonus bAtkRate,12;
     EquipScript: |
@@ -47844,6 +47846,7 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
+      bonus bSteadyFever,1;
       autobonus "{}",150,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
       bonus bAtkRate,12;
     EquipScript: |
@@ -47871,6 +47874,7 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
+      bonus bSteadyFever,1;
       autobonus "{}",150,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
       bonus bAtkRate,12;
     EquipScript: |

@@ -29,6 +29,8 @@ BONUS = {
     'bMRes': 1,
     # A mythic's formula change (MYTHICS.md) counts as much as one mechanic (DEFAULT_MECHANIC).
     'bBreakerWill': 20, 'bUnboundSpirit': 20, 'bHundredBeads': 20, 'bFistOfFury': 20,
+    # Gatling Fever without its slower walk and lower flee (the Hailstorm Gatling).
+    'bSteadyFever': 10,
     # No combat value: unbreakable or unstrippable gear, weight, healing items, stealing, job changes and respawning.
     'bUnbreakableWeapon': 0, 'bUnbreakableArmor': 0, 'bUnbreakableHelm': 0, 'bUnbreakableGarment': 0,
     'bUnbreakableShield': 0, 'bUnbreakableShoes': 0, 'bUnstripable': 0, 'bUnstripableWeapon': 0,

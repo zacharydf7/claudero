@@ -992,6 +992,7 @@ for (.@k = .@first; .@k < .@first + 3; .@k++)
     # Gunslinger
     Unique(61165, 'Hailstorm Gatling', 13157, 45, ['GS_GATLINGFEVER', 'GS_RAPIDSHOWER'], 'It only knows one word.', [
         ('Kills while Gatling Fever is on make it last 15 seconds longer', None),
+        ('Gatling Fever no longer slows you down or lowers your FLEE', 'bonus bSteadyFever,1;'),
         ('While Gatling Fever is on, attacks have a 15% chance to cast Rapid Shower at your level (at least Lv 5)',
          'autobonus "{}",150,1,BF_WEAPON,EVENT;'),
         ('ATK +12%', 'bonus bAtkRate,12;'),

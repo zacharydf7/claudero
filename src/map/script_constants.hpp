@@ -871,6 +871,7 @@
 	export_constant2("bUnboundSpirit", SP_UNBOUND_SPIRIT);
 	export_constant2("bHundredBeads", SP_HUNDRED_BEADS);
 	export_constant2("bFistOfFury", SP_FIST_OF_FURY);
+	export_constant2("bSteadyFever", SP_STEADY_FEVER);
 
 	/* equip indices */
 	export_constant(EQI_COMPOUND_ON);

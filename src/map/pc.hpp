@@ -698,6 +698,7 @@ public:
 		int32 unbound_spirit; // bUnboundSpirit: Finger Offensive has no cast time
 		int32 hundred_beads; // bHundredBeads: Zen summons 5 more spheres, and Finger Offensive throws up to 10, a hit each
 		int32 fist_of_fury; // bFistOfFury: every Finger Offensive hit is critical while Fury is active
+		int32 steady_fever; // bSteadyFever: Gatling Fever takes no walking speed and no flee
 	} bonus;
 	// zeroed vars end here.
 

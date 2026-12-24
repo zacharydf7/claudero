@@ -8177,7 +8177,7 @@ static int16 status_calc_flee(block_list *bl, status_change *sc, int32 flee)
 		flee += 30;
 	if(sc->getSCE(SC_SPEED))
 		flee += 10 + sc->getSCE(SC_SPEED)->val1 * 10;
-	if(sc->getSCE(SC_GATLINGFEVER))
+	if (const map_session_data* sd = BL_CAST(BL_PC, bl); sc->getSCE(SC_GATLINGFEVER) && (sd == nullptr || sd->bonus.steady_fever <= 0))
 		flee -= sc->getSCE(SC_GATLINGFEVER)->val4;
 	if(sc->getSCE(SC_PARTYFLEE))
 		flee += sc->getSCE(SC_PARTYFLEE)->val1 * 10;
@@ -8630,7 +8630,7 @@ static uint16 status_calc_speed(block_list *bl, status_change *sc, int32 speed)
 				val = max( val, sc->getSCE(SC_SLOWDOWN)->val1 );
 			if (const status_change_entry* stations = sc->getSCE(SC_FORGE_BREAK); stations != nullptr && stations->val1 & 4)
 				val = max(val, 25);	// Custom: the forge's Bellows are broken
-			if( sc->getSCE(SC_GATLINGFEVER) )
+			if( sc->getSCE(SC_GATLINGFEVER) && ( sd == nullptr || sd->bonus.steady_fever <= 0 ) )
 				val = max( val, 100 );
 			if( sc->getSCE(SC_SUITON) )
 				val = max( val, sc->getSCE(SC_SUITON)->val3 );
