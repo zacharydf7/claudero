@@ -40,7 +40,7 @@ Body:
   # Act 2
   - Level: 33
     Race: 60
-    Size: 95
+    Size: 75
     Element: 115
     Class: 30
     Skill: 235
@@ -49,7 +49,7 @@ Body:
     CritDamage: 60
     MagicRace: 60
     MagicSize: 95
-    MagicElement: 40
+    MagicElement: 65
     MagicClass: 30
     MagicSkillElement: 125
     MatkRate: 40
@@ -74,7 +74,7 @@ Body:
     CritDamage: 60
     MagicRace: 60
     MagicSize: 120
-    MagicElement: 40
+    MagicElement: 65
     MagicClass: 30
     MagicSkillElement: 125
     MatkRate: 40
