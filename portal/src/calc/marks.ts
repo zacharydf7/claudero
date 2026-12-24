@@ -8,7 +8,7 @@ import { loadCrafting } from "../crafting.ts";
 import { LOCKER_MARKS } from "../lockers.ts";
 import { BANDS, type Band, type Benchmark, RARE_DELAY_MS, readJson } from "./benchmark.ts";
 import type { Game } from "./game.ts";
-import { killsPerHour, materialRows, setting } from "./pace.ts";
+import { killsPerHour, materialRows, setting, tierRoll } from "./pace.ts";
 
 export const MARKS = {
   /** The hours in a band the one-time rewards are spread over, split evenly between its maps. */
@@ -139,8 +139,8 @@ export function marksIncome(game: Game, benchmarks: Benchmark[]): MarksRow[] {
     }, 0);
 
     const tiers = setting(game, "ChaseTierLevel");
-    const uniques = setting(game, "ChaseChance").reduce((sum, chance, tier) =>
-      tier && level >= tiers[tier] && level <= setting(game, "ChaseMax")[tier] ? sum + chance / 1e6 : sum, 0) * perHour;
+    const uniques = setting(game, "ChaseMax").reduce((sum, highest, tier) =>
+      tier && level >= tiers[tier] && level <= highest ? sum + tierRoll(game, tier, level) : sum, 0) * perHour;
     const [uniqueMarks, setMarks, cardMarks] = collection.each;
     const newCards = [...copies.keys()].reduce((sum, card) => sum + have(card), 0);
 

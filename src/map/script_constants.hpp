@@ -872,6 +872,9 @@
 	export_constant2("bHundredBeads", SP_HUNDRED_BEADS);
 	export_constant2("bFistOfFury", SP_FIST_OF_FURY);
 	export_constant2("bSteadyFever", SP_STEADY_FEVER);
+	export_constant2("bSplitTrail", SP_SPLIT_TRAIL);
+	export_constant2("bTrapEncore", SP_TRAP_ENCORE);
+	export_constant2("bOrderRefused", SP_ORDER_REFUSED);
 
 	/* equip indices */
 	export_constant(EQI_COMPOUND_ON);
@@ -4094,6 +4097,7 @@
 	export_constant(UMOB_HITELEMENT);
 	export_constant(UMOB_HPMARK);
 	export_constant(UMOB_DUELIST);
+	export_constant(UMOB_SIDE);
 
 	/* unit control - homunculus */
 	export_constant(UHOM_SIZE);

@@ -918,20 +918,31 @@ OnNPCKillEvent:
 	}
 	// Mantle of the Unnamed
 	if (isequipped(61611)) {
-		.@n = callfunc("F_UniqueFoes", .@x, .@y, 7, 50, 1, .@gid, killedgid);
-		.@best = 99;
-		for (.@i = 0; .@i < .@n; .@i++) {
-			getunitdata .@gid[.@i], .@foe;
-			.@d = distance(.@x, .@y, .@foe[UMOB_X], .@foe[UMOB_Y]);
-			if (.@d < .@best) {
-				.@best = .@d;
-				.@near = .@gid[.@i];
-			}
-		}
-		if (.@n) {
+		.@near = callfunc("F_UniqueNearest", .@x, .@y, 7, 1, killedgid);
+		if (.@near) {
 			getunitdata .@near, .@foe;
 			.@hp = .@foe[UMOB_HP] - .@foe[UMOB_MAXHP] / 100 * (25 + 10 * callfunc("F_UniqueStep", 61611));
 			setunitdata .@near, UMOB_HP, max(1, .@hp);
+		}
+	}
+	// Frostbitten Piston
+	if (isequipped(61640)) {
+		if (gettimetick(0) < @piston) {
+			.@n = callfunc("F_UniqueFoes", .@x, .@y, 3, 2 + 2 * callfunc("F_UniqueStep", 61640), 0, .@gid);
+			for (.@i = 0; .@i < .@n; .@i++)
+				sc_start SC_FREEZE, 2000, 0, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@gid[.@i];
+		}
+	}
+	// Restless Claw
+	if (isequipped(61642)) {
+		.@left = @clawend - gettimetick(0);
+		if (killedgid == @clawgid && .@left > 0) {
+			@clawgid = callfunc("F_UniqueNearest", .@x, .@y, 7, 0, killedgid);
+			if (@clawgid) {
+				.@left += 3000 * callfunc("F_UniqueStep", 61642);
+				@clawend = gettimetick(0) + .@left;
+				sc_start SC_DARKCROW, .@left, max(1, getskilllv("GC_DARKCROW")), 10000, SCSTART_NOAVOID, @clawgid;
+			}
 		}
 	}
 	// Tinderbox Pouch
@@ -1415,6 +1426,12 @@ OnStormcoal:
 		uniquecastpos "AM_DEMONSTRATION", 5, .@x, .@y;
 	if (--@stormsteps)
 		addtimer 1000, "Uniques::OnStormcoal";
+	end;
+
+// Quarrelsome Brush: the monsters it set on each other remember whose side they're on.
+OnPCLogoutEvent:
+OnTruce:
+	callfunc "F_UniqueTruce";
 	end;
 
 // Apothecary's Bandolier: drinks the biggest healing potion in the bag.
@@ -2079,6 +2096,26 @@ OnInit:
 	.Marks[61604] = 600;	// Lantern of the Unsent
 	.Marks[61605] = 600;	// Jack-of-All Charm
 	.Marks[61606] = 600;	// Comet-Tail Collar
+	.Marks[61631] = 600;	// Twice-Breathed Spear
+	.Marks[61632] = 600;	// Faultline Shield
+	.Marks[61633] = 600;	// Wandering Comet
+	.Marks[61634] = 600;	// Crossroad Grimoire
+	.Marks[61635] = 600;	// Twice-Set Snare
+	.Marks[61636] = 600;	// Hushed Strings
+	.Marks[61637] = 600;	// Two-Tune Whip
+	.Marks[61638] = 600;	// Burning Mercy
+	.Marks[61639] = 600;	// Hungry Tiger Claw
+	.Marks[61640] = 600;	// Frostbitten Piston
+	.Marks[61641] = 600;	// Gardener's Gate
+	.Marks[61642] = 600;	// Restless Claw
+	.Marks[61643] = 600;	// Quarrelsome Brush
+	.Marks[61644] = 600;	// Moneyed Hand
+	.Marks[61645] = 600;	// Pincushion Fan
+	.Marks[61646] = 600;	// Quiet Word
+	.Marks[61647] = 600;	// New Moon's Ledger
+	.Marks[61648] = 600;	// Last Candle
+	.Marks[61649] = 600;	// Honest Stick
+	.Marks[61650] = 600;	// Picky Eater's Fork
 	.Marks[62047] = 200;	// Warcry Shadow Armor
 	.Marks[62048] = 200;	// Warcry Shadow Shoes
 	.Marks[62049] = 200;	// Warcry Shadow Earring
@@ -2255,6 +2292,33 @@ function	script	F_UniqueFoes	{
 		.@count++;
 	}
 	return .@count;
+}
+
+// F_UniqueNearest <x>, <y>, <range>, <movable>, <skip>: the one of F_UniqueFoes nearest to the cell, or 0.
+function	script	F_UniqueNearest	{
+	.@n = callfunc("F_UniqueFoes", getarg(0), getarg(1), getarg(2), 50, getarg(3), .@gid, getarg(4));
+	.@best = 99;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gid[.@i], .@foe;
+		.@d = distance(getarg(0), getarg(1), .@foe[UMOB_X], .@foe[UMOB_Y]);
+		if (.@d < .@best) {
+			.@best = .@d;
+			.@near = .@gid[.@i];
+		}
+	}
+	return .@near;
+}
+
+// F_UniqueTruce: the monsters the attached player's Quarrelsome Brush set on each other (@quarrel) make up.
+function	script	F_UniqueTruce	{
+	for (.@i = 0; .@i < getarraysize(@quarrel); .@i++) {
+		if (unitexists(@quarrel[.@i])) {
+			setunitdata @quarrel[.@i], UMOB_SIDE, 0;
+			unitstopattack @quarrel[.@i];
+		}
+	}
+	deletearray @quarrel;
+	return;
 }
 
 // F_UniqueAreaCast "<skill>", <level>, <x>, <y>, <range>, <most>, <skip>: casts the skill on up to <most> living
@@ -3581,6 +3645,219 @@ function	script	F_UniqueEvent	{
 		.@n = callfunc("F_UniqueFoes", .@x, .@y, 3, 5, 0, .@gid);
 		for (.@i = 0; .@i < .@n; .@i++)
 			sc_start SC_STUN, .@ms, 0, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@gid[.@i];
+		break;
+	case 61631:	// Twice-Breathed Spear
+		if (@uniquecast || !@skillcast)
+			break;
+		.@skill$ = getarg(1) == 1 ? "RK_DRAGONBREATH_WATER" : "RK_DRAGONBREATH";
+		bonus_script "{ bonus2 bSkillAtk,\"" + .@skill$ + "\"," + (50 + 25 * callfunc("F_UniqueStep", 61631)) + "; }",
+			4, 1|8|1024, 1;
+		break;
+	case 61632:	// Faultline Shield
+		if (@uniquecast || !@skillcast)
+			break;
+		sc_start4 SC_KYRIE, 8000, 10, 1000000000, 1 + callfunc("F_UniqueStep", 61632), 0, 10000,
+			SCSTART_NOAVOID | SCSTART_LOADED;
+		break;
+	case 61636:	// Hushed Strings
+		if (@uniquecast || !@skillcast)
+			break;
+		.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 3,
+			2 + 2 * callfunc("F_UniqueStep", 61636), 0, .@gid, @skilltarget);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_SLEEP, 4000, 0, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@gid[.@i];
+		break;
+	case 61637:	// Two-Tune Whip
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61637);
+		@twotune = !@twotune;
+		if (@twotune)
+			callfunc "F_UniqueAreaCast", "WM_METALICSOUND", max(1, getskilllv("WM_METALICSOUND")),
+				@skillx, @skilly, 3, 2 + 2 * .@up, @skilltarget;
+		else
+			percentheal 0, 4 + 4 * .@up;
+		break;
+	case 61638:	// Burning Mercy
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61638);
+		if (gettimetick(0) >= @burningmercy) {
+			@burningmercy = gettimetick(0) + 4000;
+			getmapxy(.@map$, .@x, .@y);
+			callfunc "F_UniqueAreaCast", "AB_JUDEX", 5 + 5 * .@up, .@x, .@y, 7, 4, 0;
+		}
+		break;
+	case 61639:	// Hungry Tiger Claw
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61639);
+		getmapxy(.@map$, .@x, .@y);
+		.@n = callfunc("F_UniqueFoes", .@x, .@y, max(1, getskilllv("SR_TIGERCANNON")) >= 6 ? 3 : 2, 5, 0, .@gid, @skilltarget);
+		if (getunittype(@skilltarget) == BL_MOB)
+			.@n++;	// the first one, which may be dead already
+		percentheal min(5, .@n + 0) * (2 + .@up), 0;
+		break;
+	case 61640:	// Frostbitten Piston
+		if (@uniquecast || !@skillcast)
+			break;
+		@piston = gettimetick(0) + 5000;
+		break;
+	case 61641:	// Gardener's Gate
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61641);
+		if (gettimetick(0) >= @gardengate) {
+			@gardengate = gettimetick(0) + 8000;
+			callfunc "F_UniquePull", @skillx, @skilly, 4, 8, @skillx, @skilly;
+			uniquecastpos "GN_CRAZYWEED", 5 + 5 * .@up, @skillx, @skilly;
+		}
+		break;
+	case 61642:	// Restless Claw
+		if (@uniquecast || !@skillcast)
+			break;
+		@clawgid = @skilltarget;
+		@clawend = gettimetick(0) + 20000;
+		break;
+	case 61643:	// Quarrelsome Brush
+		if (@uniquecast || !@skillcast)
+			break;
+		if (getarraysize(@quarrel))
+			callfunc "F_UniqueTruce";
+		.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 6, 8, 1, .@gid);
+		if (.@n < 2)
+			break;
+		for (.@i = 0; .@i < .@n; .@i++) {
+			setunitdata .@gid[.@i], UMOB_SIDE, 101 + .@i;
+			@quarrel[.@i] = .@gid[.@i];
+		}
+		for (.@i = 0; .@i < .@n; .@i++)
+			unitattack .@gid[.@i], .@gid[(.@i + 1) % .@n];
+		deltimer "Uniques::OnTruce";
+		addtimer 5000 + 4000 * callfunc("F_UniqueStep", 61643), "Uniques::OnTruce";
+		break;
+	case 61644:	// Moneyed Hand
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61644);
+		.@lv = @skilllevel;	// what the throw cost
+		.@n = callfunc("F_UniqueFoes", @skillx, @skilly, .@lv >= 10 ? 2 : 1, 5, 0, .@gid);
+		if (.@n)
+			Zeny += .@lv * 10000 * min(50 + 30 * .@up, .@n * (10 + 10 * .@up)) / 100;
+		for (.@i = 0; .@i < 2; .@i++)
+			uniquecastpos "KO_MUCHANAGE", .@lv, @skillx, @skilly;
+		break;
+	case 61645:	// Pincushion Fan
+		if (@uniquecast || !@skillcast)
+			break;
+		if (getarg(1) == 1) {
+			getmapxy(.@map$, .@x, .@y);
+			deletearray @pins;
+			@pinned = callfunc("F_UniqueFoes", .@x, .@y, max(1, getskilllv("KO_HAPPOKUNAI")) >= 5 ? 5 : 4, 20, 0, @pins);
+			@pinend = gettimetick(0) + 10000;
+		} else if (gettimetick(0) < @pinend) {
+			@pinend = 0;
+			.@most = 3 + 2 * callfunc("F_UniqueStep", 61645);
+			for (.@i = 0; .@i < @pinned && .@most; .@i++) {
+				.@gid = @pins[.@i];
+				if (.@gid != @skilltarget && unitexists(.@gid)) {
+					uniquecast "KO_BAKURETSU", 5, .@gid;
+					.@most--;
+				}
+			}
+		}
+		break;
+	case 61646:	// Quiet Word
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61646);
+		getunitdata @skilltarget, .@unit;
+		sc_start SC_SILENCE, .@unit[UMOB_MODE] & MD_STATUSIMMUNE ? 2000 + 1000 * .@up : 5000 + 3000 * .@up, 1, 10000,
+			SCSTART_NOAVOID | SCSTART_NOTICKDEF | SCSTART_NORATEDEF, @skilltarget;
+		break;
+	case 61647:	// New Moon's Ledger
+		if (@uniquecast || !@skillcast)
+			break;
+		bonus_script "{ bonus2 bSkillAtk,\"SJ_FULLMOONKICK\","
+			+ (40 + 20 * callfunc("F_UniqueStep", 61647)) + "; }", 5, 1|8|1024, 1;
+		break;
+	case 61648:	// Last Candle
+		if (@uniquecast || !@skillcast)
+			break;
+		.@souls = getstatus(SC_SOULENERGY, 1);
+		// Without Soul Collect, the end of the status takes only one soul.
+		for (.@i = 0; .@i < .@souls; .@i++)
+			sc_end SC_SOULENERGY;
+		for (.@i = 0; .@i < min(3, .@souls + 0); .@i++)
+			uniquecast "SP_SWHOO", 5 + 5 * callfunc("F_UniqueStep", 61648), @skilltarget;
+		break;
+	case 61649:	// Honest Stick
+		if (@uniquecast || !@skillcast)
+			break;
+		if (++@honest >= 3) {
+			@honest = 0;
+			@honestspell = !@honestspell;
+			uniquecastpos @honestspell ? "WZ_METEOR" : "WZ_VERMILION", 5 + 5 * callfunc("F_UniqueStep", 61649), @skillx,
+				@skilly;
+		}
+		break;
+	case 61650:	// Picky Eater's Fork
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61650);
+		if (gettimetick(0) >= @fork) {
+			@fork = gettimetick(0) + 2000 - 1000 * .@up;
+			getunitdata @skilltarget, .@unit;
+			setarray .@worst, 2, 4, 2, 3, 1, 2, 2, 2, 5, 2;
+			uniquecast "SU_SV_STEMSPEAR", .@worst[max(0, .@unit[UMOB_ELETYPE] + 0)], @skilltarget;
+		}
+		break;
+	case 61651:	// The Missing Part
+		if (@uniquecast)
+			break;
+		if (getunittype(@hittarget) != BL_MOB)
+			break;
+		.@ms = 5000 + 3000 * callfunc("F_UniqueStep", 61651);
+		setarray .@what$, "Off comes the blade!", "Off comes the plate!", "Off come the lungs!";
+		switch (@missingpart) {
+		case 0:
+			sc_start SC_STRIPWEAPON, .@ms, 1, 10000, SCSTART_NOAVOID, @hittarget;
+			break;
+		case 1:
+			sc_start SC_STRIPSHIELD, .@ms, 1, 10000, SCSTART_NOAVOID, @hittarget;
+			sc_start SC_STRIPARMOR, .@ms, 1, 10000, SCSTART_NOAVOID, @hittarget;
+			break;
+		case 2:
+			sc_start SC_SLOWDOWN, .@ms, 100, 10000, SCSTART_NOAVOID, @hittarget;
+			break;
+		}
+		showscript .@what$[@missingpart], @hittarget, AREA;
+		@missingpart = (@missingpart + 1) % 3;
+		break;
+	case 61652:	// Seat of Five
+		if (@uniquecast || !@skillcast)
+			break;
+		if (@seatready) {
+			if (--@seatready == 0)
+				recalculatestat;
+			break;
+		}
+		.@now = gettimetick(0);
+		.@at = inarray(@seatskill, @skillused);
+		if (.@at < 0)
+			.@at = getarraysize(@seatskill);
+		@seatskill[.@at] = @skillused;
+		@seattime[.@at] = .@now + 12000;
+		for (.@i = 0; .@i < getarraysize(@seatskill); .@i++)
+			.@fresh += @seattime[.@i] > .@now;
+		if (.@fresh >= 5) {
+			deletearray @seatskill;
+			deletearray @seattime;
+			@seatready = 1 + callfunc("F_UniqueStep", 61652);
+			specialeffect2 EF_BLESSING;
+			showscript "All five!", getcharid(3), SELF;
+			recalculatestat;
+		}
 		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)

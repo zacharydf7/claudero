@@ -449,8 +449,10 @@ struct mob_data : public block_list {
 	uint8 hit_ele; // Custom: the element of the last attack that hurt it (UMOB_HITELEMENT)
 	uint32 hp_mark; // Custom: the HP no hit takes it below until a script lifts it (UMOB_HPMARK), 0 for none
 	uint32 duelist; // Custom: the account of the only player it fights and can be hurt by (UMOB_DUELIST), 0 for all
+	uint8 side; // Custom: the army it fights for (UMOB_SIDE) instead of its monster's own, 0 for that one
 	uint8 footing; // Custom: 0 while it stands, 1 once it slips and 2 once it has slid (mob_footing)
 
+	uint8 army() const { return side != 0 ? side : db->side; }
 	e_mob_bosstype get_bosstype() const;
 	map_session_data* get_mvp_player(map_session_data* first_sd);
 };

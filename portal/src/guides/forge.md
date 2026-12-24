@@ -69,6 +69,8 @@ fight:
 
 **A broken station sends no porter,** so break two of them before you start.
 
+Piecework can drop The Missing Part, shoes that let you knock parts off other monsters.
+
 ## The Restless Hall
 
 Levels 190 to 194. Everybody who ever died with a weapon in their hand has a bed down here, and none of them sleep. They
@@ -125,6 +127,7 @@ Five of them, in the north, about every 30 minutes. They were a party once, and 
 
 Only one of them can fall every 14 seconds. They don't fight during the Feast, and while they fight nobody can pour the
 first cup. They pay once, when the last one falls, and everybody who landed the last hit on one of them gets a share.
+They can drop the Seat of Five, a cloak that wants five different skills from you and pays for the sixth.
 
 ## The Forge's Heart
 
@@ -180,7 +183,8 @@ Each quarter of its HP takes at least 25 seconds: hits stop at 75%, 50% and 25% 
 you took in [Skyfall](/guide/sky) comes down the pit and holds the blades up for 20 seconds.
 
 Everybody in the chamber when it falls, dead or alive, gets **6 Heartsparks** for their account. Nobody knows what
-they're for yet, but they add up.
+they're for yet, but they add up. The Last Order can drop The Order Refused, a helm that blocks a stun once every 30
+seconds and stuns whoever tried it.
 
 ## Quests
 
@@ -233,6 +237,10 @@ finding them is the quest. You'll have to beat the Heart to get through after hi
 
 ## What it's good for
 
+- **Twenty Empyrean uniques,** one for each class and two for Kagerou and Oboro, most of them for a skill that had
+  none. The scarcest monsters carry them: Nameless Bows and Forge Hands in the Unlit Forge, Slain Warlocks in the
+  Restless Hall, and Cinder Hoops, Coalpaws and Walking Crucibles in the Forge's Heart. The [Uniques page](/uniques)
+  lists them.
 - **Forgeheart Tempering Stones** from any of its monsters, for refining past +10 and for [re-forging gear into the
   Forge's Heart](/guide/crafting).
 - **Rich spots:** every monster can drop a material for Forging in the Unlit Forge, for Cooking in the Restless Hall

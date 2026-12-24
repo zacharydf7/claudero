@@ -10370,7 +10370,8 @@ BUILDIN_FUNC(autobonus3)
 	} else {
 		skill_id = script_getnum(st, 5);
 
-		if (!skill_get_index(skill_id)) {
+		// Custom: 0 is any skill.
+		if (skill_id != 0 && !skill_get_index(skill_id)) {
 			ShowError("buildin_autobonus3: Invalid skill ID %d passed to item bonus. Skipping.\n", skill_id);
 			return SCRIPT_CMD_FAILURE;
 		}
@@ -19435,6 +19436,7 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_HITELEMENT, md->hit_ele);
 			getunitdata_sub(UMOB_HPMARK, md->hp_mark);
 			getunitdata_sub(UMOB_DUELIST, md->duelist);
+			getunitdata_sub(UMOB_SIDE, md->side);
 			} break;
 
 		case BL_HOM: {
@@ -19819,6 +19821,7 @@ BUILDIN_FUNC(setunitdata)
 			case UMOB_RESISTRATE: md->resist_rate = (uint8)cap_value(value, 0, 50); break;
 			case UMOB_HPMARK: md->hp_mark = value > 0 ? static_cast<uint32>(value) : 0; break;
 			case UMOB_DUELIST: md->duelist = value > 0 ? static_cast<uint32>(value) : 0; break;
+			case UMOB_SIDE: md->side = static_cast<uint8>(cap_value(value, 0, UINT8_MAX)); break;
 			default:
 				ShowError("buildin_setunitdata: Unknown data identifier %d for BL_MOB.\n", type);
 				return SCRIPT_CMD_FAILURE;

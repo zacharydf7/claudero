@@ -125,13 +125,13 @@ Uniques come in six tiers. Each tier rolls once per kill, but only on monsters i
 - **Tier 4, Legendary** (orange): monsters of level 60 and up, about one kill in 100,000.
 - **Tier 5, Celestial** (teal): monsters of level 105 and up, about one kill in 50,000. You need base level 105 to
   wear one.
-- **Tier 6, Empyrean** (rose): monsters of level 170 and up, about one kill in 50,000. You need base level 170 to
-  wear one.
+- **Tier 6, Empyrean** (rose): monsters of level 170 and up, about one kill in 50,000, or one in 25,000 from level 185,
+  where twice as many uniques share the tier. You need base level 170 to wear one, or 185 for those from the Forge's Heart.
 
 Each unique also has a lowest monster level, so a monster drops only uniques it's high enough level for. Elites roll
 0.5% for each of the first three tiers, 0.1% for Tier 4 and 0.2% for Tiers 5 and 6. Mini-bosses roll 1.5% for Tier 2, 1%
 for Tier 3, 0.25% for Tier 4 and 0.5% for Tiers 5 and 6, and MVPs 4% for Tier 3, 1.5% for Tier 4 and 2% for Tiers 5 and
-6.
+6. From level 185, the chances for Tier 6 are twice these.
 
 Set items roll separately, at the same chance as their tier's uniques. Shadow gear set pieces are the exception: only
 elites, mini-bosses and MVPs drop them, on a roll of their own of 8% for an elite, 15% for a mini-boss and 30% for an
@@ -146,7 +146,7 @@ account.
 ### Celestial and Empyrean uniques
 
 Every third class has three Celestial uniques, and so do the Super Novice and the Summoner: one for each main skill.
-Each class also has one Empyrean unique so far, and Kagerou and Oboro have two. Most are for a skill the class's
+Each class also has two Empyrean uniques so far, and Kagerou and Oboro have four. Most are for a skill the class's
 Celestial ones don't support. All of them change how a skill plays: Arm Cannon leaves burning ground, say, or every 4th
 Judex calls down Adoramus. The [Uniques page](/uniques) lists them all by class and skill.
 

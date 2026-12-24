@@ -398,14 +398,16 @@ S_Roll:
 			#ChasePity[.@t]++;
 			.@pity = #ChasePity[.@t];
 			.@expected = 1000000 / .ChaseChance[.@t];
-			if (rand(1000000) < .@chance * (.@pity >= 2 * .@expected ? 2 : 1) || .@pity >= 3 * .@expected) {
+			// The tier's second wave doubles how many share it, so it rolls twice as often: each still drops as often.
+			.@roll = .@chance * (.ChaseSecond[.@t] && .@level >= .ChaseSecond[.@t] ? 2 : 1);
+			if (rand(1000000) < .@roll * (.@pity >= 2 * .@expected ? 2 : 1) || .@pity >= 3 * .@expected) {
 				.@unique = callfunc("F_ChaseItem", .@t, .@level, false);
 				// Its rolled bonuses (uniques.txt)
 				deletearray .@uid;
 				deletearray .@uvalue;
 				callfunc "F_RollUnique", .@unique, .@uid, .@uvalue;
 				makeitem3 callfunc("F_RandomSlots", .@unique), 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid,
-					.@uvalue, .@uparam, true, .@owner, max(1, .@chance / 100);
+					.@uvalue, .@uparam, true, .@owner, max(1, .@roll / 100);
 				callfunc "F_ChaseFound", .@unique, .@t, false;
 			}
 		}
@@ -585,8 +587,10 @@ OnInit:
 	setarray .ChaseColor, 0, 0x40C040, 0x4A90FF, 0xB070FF, 0xFF9020, 0x40D0D0, 0xFF6090;	// green, blue, purple, orange, teal, rose
 	setarray .ChaseMax, 0, 40, 60, 80, 999, 999, 999;	// the highest monster level that rolls each tier
 	// Chances out of 1000000 per kill: about one Tier 1 unique in 10000 kills of the monsters that roll it, one Tier 2
-	// in 12500, one Tier 3 in 20000, one Tier 4 in 100000, and one Tier 5 and one Tier 6 in 50000.
+	// in 12500, one Tier 3 in 20000, one Tier 4 in 100000, and one Tier 5 and one Tier 6 in 50000. From .ChaseSecond
+	// up, a tier rolls its uniques at twice the chance.
 	setarray .ChaseChance, 0, 100, 80, 50, 10, 20, 20;
+	setarray .ChaseSecond, 0, 0, 0, 0, 0, 0, 185;	// the monster level a tier's second wave starts from, 0 without one
 	setarray .EliteChase, 0, 5000, 5000, 5000, 1000, 2000, 2000;
 	setarray .BossChase, 0, 0, 15000, 10000, 2500, 5000, 5000;	// mini-bosses: immune to status effects, not MVPs or crowds
 	setarray .MvpChase, 0, 0, 0, 40000, 15000, 20000, 20000;
@@ -636,8 +640,9 @@ OnInit:
 		61563, 61564, 61565, 61517, 61543, 61544, 61545, 61546, 61547, 61567, 61568, 61583, 61584, 61578, 61579,
 		61580, 61581, 61582, 61585, 61586, 61587, 61588, 61589, 61590, 61591, 61592, 61593, 61594, 61595, 61596,
 		61597, 61598, 61599, 61600, 61601, 61602, 61603, 61604, 61605, 61606, 61607, 61608, 61609, 61610, 61611,
-		61192, 61193, 61194, 61195, 61196, 61197, 61198, 61199, 61200, 61201, 61202, 61203, 61204, 61205, 61206,
-		61207, 61208;
+		61631, 61632, 61633, 61634, 61635, 61636, 61637, 61638, 61639, 61640, 61641, 61642, 61643, 61644, 61645,
+		61646, 61647, 61648, 61649, 61650, 61651, 61652, 61653, 61192, 61193, 61194, 61195, 61196, 61197, 61198,
+		61199, 61200, 61201, 61202, 61203, 61204, 61205, 61206, 61207, 61208;
 	setarray .UniqueMinLevel,     1,     1,     1,     1,     1,     1,     1,    60,     1,     1,     1,     1,     1,
 		    1,     1,     1,     1,    45,     1,     1,     1,    20,     1,    20,    50,    30,     1,     1,
 		   20,     1,     1,    20,    50,    30,    40,    50,    30,    45,    30,    20,    40,    20,     1,
@@ -679,8 +684,9 @@ OnInit:
 		  105,   105,   105,   105,    50,    88,   105,   105,   105,   105,   105,   105,   105,   105,   105,
 		  105,   105,   105,   105,   105,   170,   170,   170,   170,   170,   170,   170,   170,   170,   170,
 		  170,   170,   170,   170,   170,   170,   170,   170,   170,   170,   170,   170,   170,   170,   170,
-		    8,    12,    22,    28,    35,    42,    48,    55,    60,    65,    68,    72,    76,    80,    85,
-		   90,    95;
+		  185,   185,   185,   185,   185,   185,   185,   185,   185,   185,   185,   185,   185,   185,   185,
+		  185,   185,   185,   185,   185,   185,   185,   185,     8,    12,    22,    28,    35,    42,    48,
+		   55,    60,    65,    68,    72,    76,    80,    85,    90,    95;
 
 	// Uniques that drop only from their own monsters, never in the tier rolls, from the Gambler or as quest rewards.
 	// Exclusive uniques, written by deploy/uniques/build.py.
@@ -1045,6 +1051,9 @@ OnInit:
 	.Exclusive[61609] = 1;	// The Empty Crown
 	.Exclusive[61610] = 1;	// Stormcoal Sabatons
 	.Exclusive[61611] = 1;	// Mantle of the Unnamed
+	.Exclusive[61651] = 1;	// The Missing Part
+	.Exclusive[61652] = 1;	// Seat of Five
+	.Exclusive[61653] = 1;	// The Order Refused
 	// End of exclusive uniques.
 
 	// Set pieces, each with its minimum monster level.

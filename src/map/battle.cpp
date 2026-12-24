@@ -8095,7 +8095,7 @@ static int32 battle_side(const block_list& bl)
 	static const int32 banner = add_str("ArmyBanner");
 
 	if (bl.type == BL_MOB)
-		return static_cast<const mob_data&>(bl).db->side;
+		return static_cast<const mob_data&>(bl).army();
 	if (bl.type == BL_PC)
 		return static_cast<int32>(pc_readglobalreg(static_cast<const map_session_data*>(&bl), banner));
 	return 0;

@@ -268,6 +268,32 @@ Body:
         Price: 600
       - Item: Supernova_Almanac
         Price: 600
+      - Item: Twice_Breathed_Spear
+        Price: 600
+      - Item: Crossroad_Grimoire
+        Price: 600
+      - Item: Hushed_Strings
+        Price: 600
+      - Item: Two_Tune_Whip
+        Price: 600
+      - Item: Burning_Mercy
+        Price: 600
+      - Item: Hungry_Tiger_Claw
+        Price: 600
+      - Item: Frostbitten_Piston
+        Price: 600
+      - Item: Restless_Claw
+        Price: 600
+      - Item: Pincushion_Fan
+        Price: 600
+      - Item: Quiet_Word
+        Price: 600
+      - Item: New_Moons_Ledger
+        Price: 600
+      - Item: Honest_Stick
+        Price: 600
+      - Item: Picky_Eaters_Fork
+        Price: 600
   # Armor (uniques)
   - Tab: Hot
     Items:
@@ -459,6 +485,14 @@ Body:
         Price: 525
       - Item: Bulwark_Cannon
         Price: 600
+      - Item: Faultline_Shield
+        Price: 600
+      - Item: Wandering_Comet
+        Price: 600
+      - Item: Gardeners_Gate
+        Price: 600
+      - Item: Last_Candle
+        Price: 600
   # Accessories (uniques)
   - Tab: Limited
     Items:
@@ -583,6 +617,12 @@ Body:
       - Item: Jack_of_All_Charm
         Price: 600
       - Item: Comet_Tail_Collar
+        Price: 600
+      - Item: Twice_Set_Snare
+        Price: 600
+      - Item: Quarrelsome_Brush
+        Price: 600
+      - Item: Moneyed_Hand
         Price: 600
   # Set items
   - Tab: Rental

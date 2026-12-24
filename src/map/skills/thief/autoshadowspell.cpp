@@ -17,7 +17,9 @@ void SkillAutoShadowSpell::castendNoDamageId(block_list *src, block_list *target
 		if( (sd->reproduceskill_idx > 0 && sd->status.skill[sd->reproduceskill_idx].id) ||
 			(sd->cloneskill_idx > 0 && sd->status.skill[sd->cloneskill_idx].id) )
 		{
-			sc_start(src,src,SC_STOP,100,skill_lv,INFINITE_TICK);// The skill_lv is stored in val1 used in skill_select_menu to determine the used skill lvl [Xazax]
+			// The skill_lv is stored in val1 used in skill_select_menu to determine the used skill lvl [Xazax], so
+			// bOrderRefused can't refuse it.
+			status_change_start(src, src, SC_STOP, 10000, skill_lv, 0, 0, 0, INFINITE_TICK, SCSTART_NOAVOID);
 			clif_autoshadowspell_list( *sd );
 			clif_skill_nodamage(src,*target,getSkillId(),1);
 		}

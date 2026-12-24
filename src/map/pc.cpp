@@ -4358,6 +4358,18 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.steady_fever += val;
 			break;
+		case SP_SPLIT_TRAIL: // bonus bSplitTrail,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.split_trail += val;
+			break;
+		case SP_TRAP_ENCORE: // bonus bTrapEncore,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.trap_encore += val;
+			break;
+		case SP_ORDER_REFUSED: // bonus bOrderRefused,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.order_refused = max(sd->bonus.order_refused, val);
+			break;
 		case SP_BREAK_WEAPON_RATE:
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.break_weapon_rate+=val;

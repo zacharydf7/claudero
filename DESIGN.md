@@ -86,9 +86,10 @@ and exciting to see.
   accessories. One with more than twice the next tier's floor (its own floor at Tier 6) belongs a tier up, and
   deploy/test_uniques.py flags it. Set pieces have no bonus floor: their strength is the set. A kill rolls once for each
   tier its monster's level allows, from about one Tier 1 unique in 10,000 kills to one Tier 4 in 100,000 and one Tier 5
-  or one Tier 6 in 50,000. Elites have far better odds at every tier, mini-bosses from Tier 2 (1.5% at Tier 2 down to
-  0.25% at Tier 4, and 0.5% at Tiers 5 and 6) and MVPs from Tier 3 (4%, 1.5%, then 2% at Tiers 5 and 6). A field boss
-  drops its own unique 1.5 to 2.5% of the time and an act MVP 4% (#155); Venture bosses 3%, since their runs turned out
+  or one Tier 6 in 50,000. From level 185 Tier 6 rolls at twice its chances (.ChaseSecond), because its second wave
+  doubles how many share the roll. Elites have far better odds at every tier, mini-bosses from Tier 2 (1.5% at Tier 2
+  down to 0.25% at Tier 4, and 0.5% at Tiers 5 and 6) and MVPs from Tier 3 (4%, 1.5%, then 2% at Tiers 5 and 6). A field
+  boss drops its own unique 1.5 to 2.5% of the time and an act MVP 4% (#155); Venture bosses 3%, since their runs turned out
   to take minutes (#195). Map Stars chests can hold uniques and set pieces too. Set pieces get a separate roll at the
   same chance. More uniques in a tier share its drops rather than adding to them. A tier's chance doubles after twice
   its expected kills without a unique, and one drops for sure at three times. At least 60% of drops are ones the
@@ -936,7 +937,7 @@ to the next, so a new player always knows where to go and never has to look up a
   The Armsbearer takes on the rules of the halls whose shutters are up. The Seat-Taker comes when somebody sits in the
   empty chair and gives orders of its own, half of them false from half HP on.
 - Hoarhorns, Avalanche Apes, Keyhole Sentries, Halberd Reeves, Runewheels and Oathfangs, the scarcest monsters of the
-  last three maps, carry the twenty Empyrean class uniques (deploy/uniques/spec.py).
+  last three maps, carry the first twenty Empyrean class uniques (deploy/uniques/spec.py).
 - An Empty Chair (95009 on) is Skyfall's story quest, six parts over its five maps: who cut Skyreach loose, and whose
   voice gives the orders in the Allfather's Vault. Its second part is a choice of sides, kept in A5Side, and that side
   comes to the last fight. Afterward the giants take a stone off re-forging into Skyfall for the account, and the wardens
@@ -965,6 +966,9 @@ to the next, so a new player always knows where to go and never has to look up a
   anvil turns both on (F_HeartBeat) and walks 4, 8 or 12 of the monsters from behind the valve that opens to that anvil.
 - Its boss, the Last Order, falls to hits or to strokes on its own anvil, each 4% of its HP for every class. Whoever is in
   its chamber then gets 6 Heartsparks on the account (#Heartsparks), which a mythic unique will cost.
+- Nameless Bows, Forge Hands, Slain Warlocks, Cinder Hoops, Coalpaws and Walking Crucibles, the scarcest monsters of the
+  three maps, carry the second twenty Empyrean class uniques, and each boss its own. Three of them need a rule in the
+  source: bSplitTrail, bTrapEncore and bOrderRefused.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

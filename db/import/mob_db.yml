@@ -23765,6 +23765,12 @@ Body:
     Drops:
       - Item: Casting_Sand
         Rate: 3000
+      - Item: Twice_Set_Snare
+        Rate: 5
+      - Item: Quiet_Word
+        Rate: 5
+      - Item: Honest_Stick
+        Rate: 5
       - Item: Nameless_Bow_Card
         Rate: 1
         StealProtected: true
@@ -23873,6 +23879,12 @@ Body:
     Drops:
       - Item: Cold_Rivet
         Rate: 3000
+      - Item: Frostbitten_Piston
+        Rate: 5
+      - Item: Faultline_Shield
+        Rate: 5
+      - Item: Hungry_Tiger_Claw
+        Rate: 5
       - Item: Forge_Hand_Card
         Rate: 1
         StealProtected: true
@@ -23916,6 +23928,8 @@ Body:
         Rate: 1500
       - Item: Oridecon
         Rate: 1000
+      - Item: The_Missing_Part
+        Rate: 150
       - Item: Piecework_Card
         Rate: 1
         StealProtected: true
@@ -24120,6 +24134,14 @@ Body:
     Drops:
       - Item: Frayed_Banner
         Rate: 3000
+      - Item: Wandering_Comet
+        Rate: 5
+      - Item: Crossroad_Grimoire
+        Rate: 5
+      - Item: Last_Candle
+        Rate: 5
+      - Item: Hushed_Strings
+        Rate: 5
       - Item: Slain_Warlock_Card
         Rate: 1
         StealProtected: true
@@ -24235,6 +24257,8 @@ Body:
         Rate: 1500
       - Item: Oridecon
         Rate: 1000
+      - Item: Seat_of_Five
+        Rate: 150
       - Item: The_Third_Bench_Card
         Rate: 1
         StealProtected: true
@@ -24526,6 +24550,12 @@ Body:
     Drops:
       - Item: Hoop_Ash
         Rate: 3000
+      - Item: Twice_Breathed_Spear
+        Rate: 5
+      - Item: New_Moons_Ledger
+        Rate: 5
+      - Item: Burning_Mercy
+        Rate: 5
       - Item: Cinder_Hoop_Card
         Rate: 1
         StealProtected: true
@@ -24598,6 +24628,12 @@ Body:
     Drops:
       - Item: Hoop_Ash
         Rate: 3000
+      - Item: Picky_Eaters_Fork
+        Rate: 5
+      - Item: Restless_Claw
+        Rate: 5
+      - Item: Gardeners_Gate
+        Rate: 5
       - Item: Coalpaw_Card
         Rate: 1
         StealProtected: true
@@ -24634,6 +24670,14 @@ Body:
     Drops:
       - Item: Hoop_Ash
         Rate: 3000
+      - Item: Moneyed_Hand
+        Rate: 5
+      - Item: Pincushion_Fan
+        Rate: 5
+      - Item: Quarrelsome_Brush
+        Rate: 5
+      - Item: Two_Tune_Whip
+        Rate: 5
       - Item: Walking_Crucible_Card
         Rate: 1
         StealProtected: true
@@ -24677,6 +24721,8 @@ Body:
         Rate: 1500
       - Item: Oridecon
         Rate: 1000
+      - Item: The_Order_Refused
+        Rate: 150
       - Item: The_Last_Order_Card
         Rate: 1
         StealProtected: true

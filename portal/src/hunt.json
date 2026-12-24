@@ -47176,6 +47176,1175 @@
    "tier": 3
   },
   {
+   "id": 61631,
+   "name": "Twice-Breathed Spear",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Cinder Hoop",
+     "level": 197,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_heart",
+       "name": "The Forge's Heart",
+       "act": 5,
+       "power": 5155
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61632,
+   "name": "Faultline Shield",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Forge Hand",
+     "level": 187,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_works",
+       "name": "The Unlit Forge",
+       "act": 5,
+       "power": 4284
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61633,
+   "name": "Wandering Comet",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Slain Warlock",
+     "level": 192,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_beds",
+       "name": "The Restless Hall",
+       "act": 5,
+       "power": 4033
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61634,
+   "name": "Crossroad Grimoire",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Slain Warlock",
+     "level": 192,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_beds",
+       "name": "The Restless Hall",
+       "act": 5,
+       "power": 4033
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61635,
+   "name": "Twice-Set Snare",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Nameless Bow",
+     "level": 187,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_works",
+       "name": "The Unlit Forge",
+       "act": 5,
+       "power": 4284
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61636,
+   "name": "Hushed Strings",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Slain Warlock",
+     "level": 192,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_beds",
+       "name": "The Restless Hall",
+       "act": 5,
+       "power": 4033
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61637,
+   "name": "Two-Tune Whip",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Walking Crucible",
+     "level": 199,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_heart",
+       "name": "The Forge's Heart",
+       "act": 5,
+       "power": 5155
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61638,
+   "name": "Burning Mercy",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Cinder Hoop",
+     "level": 197,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_heart",
+       "name": "The Forge's Heart",
+       "act": 5,
+       "power": 5155
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61639,
+   "name": "Hungry Tiger Claw",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Forge Hand",
+     "level": 187,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_works",
+       "name": "The Unlit Forge",
+       "act": 5,
+       "power": 4284
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61640,
+   "name": "Frostbitten Piston",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Forge Hand",
+     "level": 187,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_works",
+       "name": "The Unlit Forge",
+       "act": 5,
+       "power": 4284
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61641,
+   "name": "Gardener's Gate",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Coalpaw",
+     "level": 196,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_heart",
+       "name": "The Forge's Heart",
+       "act": 5,
+       "power": 5155
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61642,
+   "name": "Restless Claw",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Coalpaw",
+     "level": 196,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_heart",
+       "name": "The Forge's Heart",
+       "act": 5,
+       "power": 5155
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61643,
+   "name": "Quarrelsome Brush",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Walking Crucible",
+     "level": 199,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_heart",
+       "name": "The Forge's Heart",
+       "act": 5,
+       "power": 5155
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61644,
+   "name": "Moneyed Hand",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Walking Crucible",
+     "level": 199,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_heart",
+       "name": "The Forge's Heart",
+       "act": 5,
+       "power": 5155
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61645,
+   "name": "Pincushion Fan",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Walking Crucible",
+     "level": 199,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_heart",
+       "name": "The Forge's Heart",
+       "act": 5,
+       "power": 5155
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61646,
+   "name": "Quiet Word",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Nameless Bow",
+     "level": 187,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_works",
+       "name": "The Unlit Forge",
+       "act": 5,
+       "power": 4284
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61647,
+   "name": "New Moon's Ledger",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Cinder Hoop",
+     "level": 197,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_heart",
+       "name": "The Forge's Heart",
+       "act": 5,
+       "power": 5155
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61648,
+   "name": "Last Candle",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Slain Warlock",
+     "level": 192,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_beds",
+       "name": "The Restless Hall",
+       "act": 5,
+       "power": 4033
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61649,
+   "name": "Honest Stick",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Nameless Bow",
+     "level": 187,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_works",
+       "name": "The Unlit Forge",
+       "act": 5,
+       "power": 4284
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61650,
+   "name": "Picky Eater's Fork",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 185,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_beds",
+      "name": "The Restless Hall",
+      "act": 5,
+      "power": 4033
+     },
+     {
+      "map": "a5_works",
+      "name": "The Unlit Forge",
+      "act": 5,
+      "power": 4284
+     },
+     {
+      "map": "a5_heart",
+      "name": "The Forge's Heart",
+      "act": 5,
+      "power": 5155
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7137
+     }
+    ],
+    "total": 4
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Coalpaw",
+     "level": 196,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_heart",
+       "name": "The Forge's Heart",
+       "act": 5,
+       "power": 5155
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61651,
+   "name": "The Missing Part",
+   "kind": "unique",
+   "tier": 6,
+   "monsters": [
+    {
+     "name": "Piecework",
+     "level": 189,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a5_works",
+       "name": "The Unlit Forge",
+       "act": 5,
+       "power": 4284
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61652,
+   "name": "Seat of Five",
+   "kind": "unique",
+   "tier": 6,
+   "monsters": [
+    {
+     "name": "The Third Bench",
+     "level": 194,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a5_beds",
+       "name": "The Restless Hall",
+       "act": 5,
+       "power": 4033
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61653,
+   "name": "The Order Refused",
+   "kind": "unique",
+   "tier": 6,
+   "monsters": [
+    {
+     "name": "The Last Order",
+     "level": 200,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a5_heart",
+       "name": "The Forge's Heart",
+       "act": 5,
+       "power": 5155
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

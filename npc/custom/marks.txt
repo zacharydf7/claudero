@@ -278,7 +278,7 @@ OnInit:
 	.FirstArmor = 16;
 	// The staves only a Summoner can hold, of the type W_STAFF like any other.
 	.FoxtailCategory = 8;
-	setarray .Foxtails, 1683, 1684, 1685, 1686, 1690, 1694, 61563;
+	setarray .Foxtails, 1683, 1684, 1685, 1686, 1690, 1694, 61563, 61650;
 	setarray .WeaponTypes, W_DAGGER, W_1HSWORD, W_2HSWORD, W_1HSPEAR, W_2HSPEAR, W_1HAXE, W_2HAXE, W_MACE, W_STAFF,
 		W_2HSTAFF, W_BOW, W_KNUCKLE, W_MUSICAL, W_WHIP, W_BOOK, W_KATAR, W_REVOLVER, W_RIFLE, W_GATLING, W_SHOTGUN, W_GRENADE;
 	setarray .WeaponTypeCategory, 1, 2, 3, 4, 4, 5, 5, 6, 7, 7, 9, 10, 11, 12, 13, 14, 15, 15, 15, 15, 15;

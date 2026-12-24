@@ -404,9 +404,10 @@ def set_script_lines(s, i):
     return lines
 
 
-JOBS = {'all': None, 'nonovice': {'All': True, 'Novice': False, 'SuperNovice': False}, 'alchemist': {'Alchemist': True}}
+JOBS = {'all': None, 'nonovice': {'All': True, 'Novice': False, 'SuperNovice': False}, 'alchemist': {'Alchemist': True},
+        'supernovice': {'SuperNovice': True}}
 JOBS_TEXT = {'all': 'Jobs:^6666CC All^000000', 'nonovice': 'Jobs:^6666CC All except Novice^000000',
-             'alchemist': 'Jobs:^6666CC Alchemist^000000'}
+             'alchemist': 'Jobs:^6666CC Alchemist^000000', 'supernovice': 'Jobs:^6666CC Super Novice^000000'}
 # item_db's jobs, each with its names from level 100 on, when only third classes and the expanded ones are left. It
 # counts a third class as its second class.
 ITEM_JOBS = {'Novice': [], 'SuperNovice': ['Super Novice'], 'Swordman': [], 'Knight': ['Rune Knight'],

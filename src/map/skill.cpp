@@ -1717,9 +1717,12 @@ int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, 
 					continue;
 				if (rnd_value(0, 1000) >= it->rate)
 					continue;
-				if (it->atk_type != skill_id)
+				// Custom: an autobonus3 for skill 0 is set off by any skill, and @skillused names it.
+				if (it->atk_type != skill_id && it->atk_type != 0)
 					continue;
 
+				pc_setreg(sd, add_str("@skillused"), skill_id);
+				pc_setreg(sd, add_str("@skilllevel"), trigger_lv);
 				pc_setreg(sd, add_str("@skillcast"), first);
 				pc_exeautobonus(*sd, &sd->autobonus3, it);
 			}
@@ -1915,6 +1918,7 @@ int32 skill_counter_additional_effect (block_list* src, block_list *bl, uint16 s
 	if (sd != nullptr) {
 		// Player
 		if (!sd->autobonus.empty()) {
+			pc_setreg(sd, add_str("@hittarget"), bl->id);	// Custom: for the autobonus scripts of uniques
 			for (auto& it : sd->autobonus) {
 				if (it == nullptr)
 					continue;
@@ -5191,9 +5195,10 @@ TIMER_FUNC(skill_castend_id){
 						break;
 				}
 				sc_start2(src, src, type, 100, 0, 1, skill_get_time(ud->skill_id, ud->skill_lv));
-				// During Grand Cross you are in ankle state (cannot move or teleport)
+				// During Grand Cross you are in ankle state (cannot move or teleport), which bOrderRefused leaves alone
 				if (ud->skill_id == CR_GRANDCROSS)
-					sc_start(src, src, SC_ANKLE, 100, 0, skill_get_time(ud->skill_id, ud->skill_lv));
+					status_change_start(src, src, SC_ANKLE, 10000, 0, 0, 0, 0, skill_get_time(ud->skill_id, ud->skill_lv),
+						SCSTART_NOAVOID);
 				break;
 			}
 			}
@@ -7152,6 +7157,14 @@ int32 skill_unit_onplace_timer(skill_unit *unit, block_list *bl, t_tick tick)
 		{
 			if (tsc != nullptr && tsc->getSCE(SC__MANHOLE) != nullptr)
 				break;
+			// Custom: Twice-Set Snare (bTrapEncore) leaves a trap armed for 3 more seconds, so it can go off again. val2
+			// counts the times it went off, and val3 is how long it had been set at the last of them.
+			const map_session_data* owner = BL_CAST(BL_PC, ss);
+			const int32 age = static_cast<int32>(DIFF_TICK(tick, sg->tick)) + 1;
+			const bool encore = owner != nullptr && (sg->unit_id == UNT_FIRINGTRAP || sg->unit_id == UNT_ICEBOUNDTRAP)
+				&& sg->val2 < owner->bonus.trap_encore;
+			if (sg->val3 > 0 && age < sg->val3 + 900)
+				break;
 			int32 bl_flag = sg->bl_flag;
 			block_list* center = unit;
 			switch (sg->unit_id) {
@@ -7177,6 +7190,15 @@ int32 skill_unit_onplace_timer(skill_unit *unit, block_list *bl, t_tick tick)
 			}
 			else
 				map_foreachinrange(skill_trap_splash, center, splash_range, bl_flag, unit, tick);
+
+			if (encore) {
+				sg->val2++;
+				sg->val3 = age;
+				sg->limit = age + 3000;
+				unit->limit = max(unit->limit, sg->limit);
+				sg->item_id = 0;	// it's spent, so there is no trap to give back
+				break;
+			}
 
 			if (sg->unit_id != UNT_FIREPILLAR_ACTIVE && (battle_config.multi_trigger_trap == 0 || unit->range >= 0))
 				clif_changetraplook(unit, UNT_USED_TRAPS);

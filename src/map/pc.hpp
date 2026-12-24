@@ -541,6 +541,7 @@ public:
 	int16 skillitem,skillitemlv;
 	bool skillitem_keep_requirement;
 	uint16 skill_id_old,skill_lv_old;
+	t_tick order_refused_tick;	// when bOrderRefused is ready again
 	uint16 skill_cast_new;	// the skill just cast, until skill_onskillusage sees its first trigger
 	uint16 skill_id_dance,skill_lv_dance;
 	uint16 skill_id_song, skill_lv_song;
@@ -701,6 +702,9 @@ public:
 		int32 hundred_beads; // bHundredBeads: Zen summons 5 more spheres, and Finger Offensive throws up to 10, a hit each
 		int32 fist_of_fury; // bFistOfFury: every Finger Offensive hit is critical while Fury is active
 		int32 steady_fever; // bSteadyFever: Gatling Fever takes no walking speed and no flee
+		int32 split_trail; // bSplitTrail: Fire Walk and Electric Walk each leave the other's trail too
+		int32 trap_encore; // bTrapEncore: how many more times Firing Trap and Icebound Trap go off
+		int32 order_refused; // bOrderRefused: once every 30 seconds, a status that holds its wearer fails and stuns its source for this long
 	} bonus;
 	// zeroed vars end here.
 

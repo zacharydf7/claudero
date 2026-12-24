@@ -118,6 +118,12 @@ export function chaseTier(game: Game, minLevel: number): number {
   return tier;
 }
 
+/** The chance out of 1 that a monster of a level drops a tier's unique, which doubles where its second wave starts. */
+export function tierRoll(game: Game, tier: number, level: number): number {
+  const second = setting(game, "ChaseSecond")[tier];
+  return setting(game, "ChaseChance")[tier] / 1e6 * (second && level >= second ? 2 : 1);
+}
+
 type Unique = { id: number; minLevel: number; tier: number };
 
 /** The uniques the tier roll draws from: every unique but the exclusive ones, with its tier. */
@@ -131,10 +137,9 @@ function chasePool(game: Game): Unique[] {
 
 /**
  * Kills until a tier roll drops a unique, with loot.txt's bad-luck protection: the chance doubles from twice the
- * expected kills, and a drop is sure at three times.
+ * tier's expected kills, and a drop is sure at three times.
  */
-function killsToTierDrop(chance: number, rand: () => number): number {
-  const expected = Math.round(1 / chance);
+function killsToTierDrop(chance: number, expected: number, rand: () => number): number {
   const first = geometric(chance, rand);
   if (first < 2 * expected) return first;
   const second = geometric(Math.min(1, 2 * chance), rand);
@@ -198,7 +203,8 @@ const orSure = (drop: Times, sure?: number): Times => sure === undefined ? drop
 export function skillUniqueTime(game: Game, unique: Unique, band: Band, job: string, kills: number, marks: number,
   seed = unique.id): { drop: Times; sure?: number } {
   const level = game.monster(band.reference).level ?? 1;
-  const tierChance = setting(game, "ChaseChance")[unique.tier] / 1e6;
+  const tierChance = tierRoll(game, unique.tier, level);
+  const expected = Math.round(1e6 / setting(game, "ChaseChance")[unique.tier]);
   const rolls = level <= setting(game, "ChaseMax")[unique.tier];
   const pick = rolls ? pickChance(game, unique, level, job, band.maxLevel) : 0;
   const price = game.data.loot.cash[String(unique.id)];
@@ -209,7 +215,7 @@ export function skillUniqueTime(game: Game, unique: Unique, band: Band, job: str
   for (let trial = 0; trial < PACE.trials; trial++) {
     let total = 0;
     for (let found = false; !found;) {
-      total += killsToTierDrop(tierChance, rand);
+      total += killsToTierDrop(tierChance, expected, rand);
       found = rand() < pick;
     }
     drops.push(total / kills);

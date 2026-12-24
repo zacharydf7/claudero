@@ -610,6 +610,9 @@ int32 map_moveblock(block_list *bl, int32 x1, int32 y1, t_tick tick)
 					&& map_find_skill_unit_oncell(bl,bl->x,bl->y,NPC_FIREWALK,nullptr,0) == nullptr
 					&& skill_unitsetting(bl,sc->getSCE(SC_PROPERTYWALK)->val1,sc->getSCE(SC_PROPERTYWALK)->val2,x0, y0,0)) {
 						sc->getSCE(SC_PROPERTYWALK)->val3++;
+						// Custom: Crossroad Grimoire (bSplitTrail) leaves the other trail on the same cell.
+						if (const map_session_data* sd = BL_CAST(BL_PC, bl); sd != nullptr && sd->bonus.split_trail > 0)
+							skill_unitsetting(bl, sc->getSCE(SC_PROPERTYWALK)->val1 == SO_FIREWALK ? SO_ELECTRICWALK : SO_FIREWALK, sc->getSCE(SC_PROPERTYWALK)->val2, x0, y0, 0);
 				}
 
 

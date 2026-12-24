@@ -1632,7 +1632,7 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 		mob_data* md = reinterpret_cast<mob_data*>(target);
 		uint32 mark = md->hp_mark;
 
-		if (md->db->side != 0 && src != nullptr && src->type == BL_MOB && reinterpret_cast<mob_data*>(src)->db->side != 0)
+		if (md->army() != 0 && src != nullptr && src->type == BL_MOB && reinterpret_cast<mob_data*>(src)->army() != 0)
 			mark = max(mark, status->max_hp / 2);
 		if (mark > 0)
 			hp = min(static_cast<uint32>(hp), status->hp > mark ? status->hp - mark : 0);
@@ -2915,6 +2915,7 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 		md->hit_ele = ELE_NEUTRAL;
 		md->hp_mark = 0;
 		md->duelist = 0;
+		md->side = 0;
 		md->footing = 0;
 		md->ud.group_id = md->db->group_id;
 	}
@@ -10677,6 +10678,32 @@ TIMER_FUNC(status_change_start_timer) {
 	return 0;
 }
 
+/// Custom: whether a status stuns, freezes, puts to sleep or roots its target, for bOrderRefused.
+static bool status_holds(sc_type type) {
+	switch (type) {
+		case SC_STUN:
+		case SC_FREEZE:
+		case SC_STONEWAIT:
+		case SC_STONE:
+		case SC_SLEEP:
+		case SC_DEEPSLEEP:
+		case SC_ANKLE:
+		case SC_SPIDERWEB:
+		case SC_STOP:
+		case SC_CLOSECONFINE2:
+		case SC_CURSEDCIRCLE_TARGET:
+		case SC_BITE:
+		case SC_THORNSTRAP:
+		case SC__MANHOLE:
+		case SC_ELECTRICSHOCKER:
+		case SC_NETHERWORLD:
+		case SC_CRYSTALIZE:
+			return true;
+		default:
+			return false;
+	}
+}
+
 /**
  * Applies SC defense to a given status change
  * This function also determines whether or not the status change will be applied
@@ -10772,6 +10799,18 @@ bool status_change_start(block_list* src, block_list* bl, sc_type type, int32 ra
 		duration = status_get_sc_def(src, bl, type, rate, duration, flag);
 		if( !duration )
 			return false;
+
+		// Custom: The Order Refused (bOrderRefused) turns a status that holds its wearer back on whoever caused it.
+		if (map_session_data* wearer = BL_CAST(BL_PC, bl); wearer != nullptr && wearer->bonus.order_refused > 0
+			&& status_holds(type) && DIFF_TICK(gettick(), wearer->order_refused_tick) >= 0) {
+			wearer->order_refused_tick = gettick() + 30000;
+			clif_specialeffect(bl, EF_GUARD, AREA);
+			// A script holds the wearer in their own name.
+			if (src != nullptr && src != bl)
+				status_change_start(bl, src, SC_STUN, 10000, 1, 0, 0, 0, wearer->bonus.order_refused * 1000,
+					SCSTART_NORATEDEF | SCSTART_NOTICKDEF);
+			return false;
+		}
 	}
 
 	int32 tick = (int32)duration;

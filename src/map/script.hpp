@@ -518,6 +518,7 @@ enum unitdata_mobtypes {
 	UMOB_HITELEMENT,
 	UMOB_HPMARK,
 	UMOB_DUELIST,
+	UMOB_SIDE,
 };
 
 enum unitdata_homuntypes {

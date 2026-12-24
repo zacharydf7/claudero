@@ -7,6 +7,8 @@ import sys
 import unittest
 from pathlib import Path
 
+import yaml
+
 UNIQUES = Path(__file__).resolve().parent / 'uniques'
 sys.path.insert(0, str(UNIQUES))
 _spec = importlib.util.spec_from_file_location('uniques_build', UNIQUES / 'build.py')
@@ -262,6 +264,42 @@ class EffectTests(unittest.TestCase):
 
         self.assertEqual(event.count('.@unit;'), 1)
 
+    def test_uniques_should_pay_zeny_by_the_level_cast_when_they_pay_for_skills(self):
+        # A skill can be cast below its learned level, for less zeny.
+        for u in uniques.UNIQUES:
+            if 'autobonus3' in '\n'.join(uniques.own_lines(u)) and 'Zeny +=' in u.event:
+                with self.subTest(u.name):
+                    self.assertIn('@skilllevel', u.event)
+                    self.assertNotIn('getskilllv', u.event)
+
+    def test_order_refused_should_refuse_every_hold_when_monsters_can_cast_it(self):
+        def body(path):
+            return yaml.load((uniques.ROOT / path).read_text(encoding='utf-8'), Loader=yaml.CSafeLoader).get('Body') or []
+
+        holds = {row['Status'].upper() for row in body('db/re/status.yml') if (row.get('States') or {}).get('NoMove')}
+        statuses = {str(row['Id']): row['Status'].upper() for row in body('db/re/skill_db.yml') if row.get('Status')}
+        source = (uniques.ROOT / 'src/map/status.cpp').read_text(encoding='utf-8')
+        refused = set(re.findall(r'case SC_(\w+):', source[source.index('static bool status_holds('):].split('\n}')[0]))
+        cast = set()
+        for path in ('db/re/mob_skill_db.txt', 'db/import/mob_skill_db.txt'):
+            for line in (uniques.ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
+                if line and not line.startswith('//'):
+                    cast.add(statuses.get(line.split(',')[3]))
+
+        self.assertIn('SPIDERWEB', cast)
+        # Auto Counter holds only whoever casts it.
+        self.assertEqual((cast & holds) - refused - {'AUTOCOUNTER'}, set())
+
+    def test_order_refused_should_leave_a_skills_hold_on_its_own_caster_alone_when_the_skill_needs_it(self):
+        found = 0
+        for path in (uniques.ROOT / 'src/map').rglob('*.cpp'):
+            for call in re.findall(r'\w+\(\s*src,\s*src,\s*SC_(?:STOP|ANKLE)\b[^;]*;', path.read_text(encoding='utf-8')):
+                found += 1
+                with self.subTest(path.name):
+                    self.assertIn('SCSTART_NOAVOID', call)
+
+        self.assertEqual(found, 2)
+
 
 class ThirdClassUniqueTests(unittest.TestCase):
     # Each third class's group in TARGETS, with the job its gear names (item_db has no third classes of its own).
@@ -307,6 +345,20 @@ class ThirdClassUniqueTests(unittest.TestCase):
 
         self.assertEqual([u.name for u in endgame if u.rolls or not u.step], [])
 
+    def test_endgame_uniques_should_stay_within_the_skill_cap_when_refined_to_15(self):
+        rows = yaml.safe_load((uniques.ROOT / 'db/layer_caps.yml').read_text(encoding='utf-8'))['Body']
+        for u in uniques.UNIQUES:
+            if uniques.tier(u.level) < 5:
+                continue
+            totals = {}
+            for skill, value in re.findall(r'bonus2 bSkillAtk,"(\w+)",(\d+);', '\n'.join(uniques.own_lines(u))):
+                totals[skill] = totals.get(skill, 0) + int(value)
+            cap = max((row for row in rows if row['Level'] <= u.level), key=lambda row: row['Level'])['Skill']
+            for skill, value in totals.items():
+                with self.subTest(u.name, skill=skill):
+                    # A +15 unique's own bonuses are 2.25 times its base ones (pc_refine_scale).
+                    self.assertLessEqual(value * 2.25, cap)
+
     def test_endgame_uniques_should_count_casts_and_name_targets_when_triggered_by_skills(self):
         cases = dict(re.findall(r'^\tcase (\d+):(.*?)^\t\tbreak;', uniques.UNIQUES_NPC.read_text(encoding='utf-8'),
                                 re.M | re.S))
@@ -340,7 +392,8 @@ class ProcFloorTests(unittest.TestCase):
     # set, so its Soul Strike stays low.
     EXCEPTIONS = {61011, 62025, 62026, 62027}
     # Procs that come from base items' scripts, which every unique keeps as they are.
-    BASE_PROCS = {'61169: Eff_Bleeding at 100', '61178: AL_INCAGI Lv 1 at 50', '61601: Eff_Bleeding at 100'}
+    BASE_PROCS = {'61169: Eff_Bleeding at 100', '61178: AL_INCAGI Lv 1 at 50', '61601: Eff_Bleeding at 100',
+                  '61645: Eff_Bleeding at 100'}
     # Autospells on arrow attacks fire at half their rate (src/map/skill.cpp), so these weapons need twice the floor.
     ARROW_WEAPONS = {'Bow', 'Revolver', 'Rifle', 'Gatling', 'Shotgun', 'Grenade'}
 

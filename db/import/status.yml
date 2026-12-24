@@ -349,3 +349,7 @@ Body:
     EndOnStart:
       Starstance: false
       Universestance: false
+  # Quiet Word's Banishing Buster silences its target (deploy/uniques/spec.py), and mustn't take that off again.
+  - Status: Silence
+    Flags:
+      NoBanishingBuster: true

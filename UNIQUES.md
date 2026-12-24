@@ -375,6 +375,8 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Wind Cutter | Glasstorm Pike |
 | Ignition Break | Heartfire Plate |
 | Hundred Spear | Hundredfold Lance |
+| Dragon Breath | Twice-Breathed Spear |
+| Dragon Breath - Water | Twice-Breathed Spear |
 
 ## Royal Guard
 
@@ -384,6 +386,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Over Brand | Banneret's Mantle |
 | Banishing Point | Slagtusk Guard |
 | Cannon Spear | Bulwark Cannon |
+| Earth Drive | Faultline Shield |
 
 ## Warlock
 
@@ -393,6 +396,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Hell Inferno | Cinderdrop Wand |
 | Jack Frost | Rimewalker Slippers |
 | Crimson Rock | Crimson Orrery |
+| Comet | Wandering Comet |
 
 ## Sorcerer
 
@@ -402,6 +406,8 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Poison Buster | Glassmaw Shroud |
 | Psychic Wave | Squall Wisp Rod |
 | Varetyr Spear | Skysplitter Codex |
+| Fire Walk | Crossroad Grimoire |
+| Electric Walk | Crossroad Grimoire |
 
 ## Ranger
 
@@ -411,6 +417,8 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Aimed Bolt | Ashwing Bow, Stillwater Quiver |
 | Arrow Storm | Ashwing Bow |
 | Cluster Bomb | Falling Feather Quiver |
+| Firing Trap | Twice-Set Snare |
+| Icebound Trap | Twice-Set Snare |
 
 ## Minstrel and Wanderer
 
@@ -421,15 +429,17 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Great Echo | Crown of Answering Halls, Veil of the Last Encore |
 | Reverberation | Quakestep Slippers, Tremolo Locket |
 | Severe Rainstorm | Hailstorm Ribbon, Rainfall Mandolin |
+| Metallic Sound | Hushed Strings, Two-Tune Whip |
 
 ## Archbishop
 
 | Skill | Uniques |
 | --- | --- |
-| Judex | Sunfire Scarab Brooch, Twinlight Gavel |
+| Judex | Burning Mercy, Sunfire Scarab Brooch, Twinlight Gavel |
 | Adoramus | Halo of the Ninth Choir |
 | Duple Light | Twinlight Gavel |
 | Magnus Exorcismus | Agathe's Rosary, Gospel of Embers, Ninefold Rosary |
+| Coluceo Heal | Burning Mercy |
 
 ## Sura
 
@@ -439,6 +449,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Ride In Lightening | Thunderhead Beads |
 | Gate of Hell | Hellgate Sandals |
 | Rampage Blaster | Hundred-Fist Wraps |
+| Tiger Cannon | Hungry Tiger Claw |
 
 ## Mechanic
 
@@ -448,6 +459,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Boost Knuckle | Piston Harness |
 | Arm Cannon | Bombardier's Cowl |
 | Axe Tornado | Whirlwind Cleaver |
+| Cold Slower | Frostbitten Piston |
 
 ## Genetic
 
@@ -457,6 +469,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Cart Cannon | Powderkeg Satchel |
 | Crazy Weed | Briarmother's Wreath |
 | Spore Explosion | Puffball Satchel |
+| Wall of Thorns | Gardener's Gate |
 
 ## Guillotine Cross
 
@@ -466,6 +479,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Rolling Cutter | Embersilk Shawl |
 | Cross Ripper Slasher | Embersilk Shawl, Ripper's Stride |
 | Counter Slash | Riposte Katar |
+| Dark Claw | Restless Claw |
 
 ## Shadow Chaser
 
@@ -475,16 +489,19 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Fatal Menace | Menace's Grin |
 | Feint Bomb | Molten Hare's Foot |
 | Auto Shadow Spell | Gossamer Hook |
+| Chaos Panic | Quarrelsome Brush |
 
 ## Kagerou and Oboro
 
 | Skill | Uniques |
 | --- | --- |
 | Throw Kunai | Hundred-Petal Tanto |
-| Kunai Explosion | Smokepowder Mantle |
+| Kunai Explosion | Pincushion Fan, Smokepowder Mantle |
 | Soul Cutter | Thread of Parting |
 | Cross Slash | Crossed Moons |
 | Swirling Petal | Scattered Petals |
+| Rapid Throw | Moneyed Hand |
+| Kunai Splash | Pincushion Fan |
 
 ## Rebellion
 
@@ -494,15 +511,17 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Desperado | Desperado's Spurs, Last Stand Duster |
 | Rapid Shower | Fanfire Bandolier, Hailstorm Gatling |
 | Round Trip | Returning Barrels |
+| Banishing Buster | Quiet Word |
 
 ## Star Emperor
 
 | Skill | Uniques |
 | --- | --- |
 | Prominence Kick | Daybreak Codex |
-| Full Moon Kick | Moonrise Sandals |
+| Full Moon Kick | Moonrise Sandals, New Moon's Ledger |
 | Flash Kick | Thousand-Star Sash |
 | Solar Burst | Supernova Almanac |
+| New Moon Kick | New Moon's Ledger |
 
 ## Soul Reaper
 
@@ -512,6 +531,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Esma | Cowl of Restless Souls, Spiritbinder's Rod |
 | Curse Explosion | Mourner's Rosary |
 | Eswhoo | Lantern of the Unsent |
+| Esha | Last Candle |
 
 ## Super Novice
 
@@ -520,6 +540,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Back Stab | Jack-of-All Charm, Understudy's Knife |
 | Mammonite | Jack-of-All Charm, Spendthrift's Cap |
 | Holy Cross | Jack-of-All Charm, Unlikely Vow |
+| Stave Crasher | Honest Stick |
 
 ## Summoner
 
@@ -529,3 +550,4 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Lunatic Carrot Beat | Carrotpatch Cloak |
 | Scratch | Clawkeeper's Bell |
 | Catnip Meteor | Comet-Tail Collar |
+| Silvervine Stem Spear | Picky Eater's Fork |

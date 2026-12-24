@@ -17,7 +17,8 @@ import { marksIncome } from "../src/calc/marks.ts";
 import { SKILLS } from "../src/calc/skills.ts";
 import { LAYERS, layerValues } from "../src/calc/layers.ts";
 import { runScript, type BonusCall, type ScriptContext } from "../src/calc/script.ts";
-import { geometricTimes, materialRows, refineNeed, refineTimes, relicTimes, shadowSetTimes } from "../src/calc/pace.ts";
+import { geometricTimes, materialRows, refineNeed, refineTimes, relicTimes, shadowSetTimes,
+  tierRoll } from "../src/calc/pace.ts";
 import { SHADOW_SETS, type shadowPowers } from "../src/calc/shadow.ts";
 import { loadCrafting, stepValue } from "../src/crafting.ts";
 import { loadItemUses } from "../src/items.ts";
@@ -1190,4 +1191,11 @@ test("buildCheck_ShouldMeasureTheCharacterAndItsBenchmarks_WhenGivenEveryPlayabl
     }
     if (check.benchmarkJob) assert.equal(check.reference.length, 3, job.name);
   }
+});
+
+test("tierRoll_ShouldDouble_WhenMonsterReachesTheTiersSecondWave", () => {
+  const first = tierRoll(game, 6, 184);
+
+  assert.equal(tierRoll(game, 6, 185), 2 * first);
+  assert.equal(tierRoll(game, 5, 185), tierRoll(game, 5, 184));
 });
