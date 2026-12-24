@@ -77,19 +77,24 @@ def pool(width, height, phase):
     return small
 
 
-def main():
-    thing = json.loads((Path(__file__).parent / 'oasis_pool.json').read_text(encoding='utf-8'))
-    width, height = thing['width'], thing['height']
-    drawn = {index: (pool(width, height, index / thing['frames']), 0, 0) for index in range(thing['frames'])}
-    palette = palette_of([picture for picture, _left, _top in drawn.values()])
+def save(thing, pictures):
+    """Writes a thing's sprite: every action of the .act plays its pictures, one after the other."""
+    drawn = {index: (picture, 0, 0) for index, picture in enumerate(pictures)}
+    palette = palette_of(pictures)
     raw = palette.getpalette()
     colors = [tuple(raw[i:i + 3]) for i in range(0, len(raw), 3)][:255]
-    images, placed = pack(drawn, palette, (width / 2, height + BLADE - BELOW))
+    width, height = pictures[0].size
+    images, placed = pack(drawn, palette, (width / 2, height - BELOW))
     frames = [([(x, y, index, 0, wide, tall)], -1) for index, x, y, wide, tall in placed.values()]
     out = ROOT / 'client-patch/data/sprite/몬스터' / thing['sprite']
     out.with_suffix('.spr').write_bytes(spr(images, colors))
     out.with_suffix('.act').write_bytes(act([frames] * ACTIONS, [], [DELAY] * ACTIONS))
-    print(f"{thing['sprite']}: {len(images)} pictures, {width}x{height + BLADE}")
+    print(f"{thing['sprite']}: {len(images)} pictures, {width}x{height}")
+
+
+def main():
+    thing = json.loads((Path(__file__).parent / 'oasis_pool.json').read_text(encoding='utf-8'))
+    save(thing, [pool(thing['width'], thing['height'], index / thing['frames']) for index in range(thing['frames'])])
 
 
 if __name__ == '__main__':

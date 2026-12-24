@@ -38,7 +38,8 @@ your three jobs and how far along they are.
 - **Silver Key:** 20 coins.
 - **Gold Key:** 60 coins.
 - **10 Large Health Potions:** 2 coins.
-- **3 Elemental Converters** of the element you pick: 2 coins.
+- **3 Elemental Converters** of the element you pick: 2 coins, or 1 coin and 1 Bitter Salt from the [Bitter
+  Wells](/guide/wells).
 - **5 Hush Wax**, for Chittering Canyon: 1 coin.
 - **2 Masking Musk**, for the Burrow: 1 coin.
 - **5 of one map's material:** 3 coins. She has one material for each area from the Sunscorch Flats to the Sun King's

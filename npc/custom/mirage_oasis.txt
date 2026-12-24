@@ -499,7 +499,8 @@ S_SawNext:
 	if (.SawStage[.@s] == 1) {
 		unittalk .@saw, "Old Sawtooth : *slides back into the water*";
 	} else {
-		setunitdata .@saw, UMOB_ADELAY, getmonsterinfo(31005, MOB_ADELAY) * 7 / 10;
+		setunitdata .@saw, UMOB_AMOTION, .SawMotion * 7 / 10;	// the delay can't be shorter than the motion
+		setunitdata .@saw, UMOB_ADELAY, .SawDelay * 7 / 10;
 		unittalk .@saw, "Old Sawtooth : HSSSSS!";
 	}
 	return;
@@ -521,7 +522,12 @@ S_SawRested:
 		return;
 	getunitdata .Saw[.@s], .@mob;
 	.SawHp[.@s] = .@mob[UMOB_HP];
-	setunitdata .Saw[.@s], UMOB_ADELAY, getmonsterinfo(31005, MOB_ADELAY);
+	if (!.SawDelay) {
+		.SawDelay = .@mob[UMOB_ADELAY];
+		.SawMotion = .@mob[UMOB_AMOTION];
+	}
+	setunitdata .Saw[.@s], UMOB_AMOTION, .SawMotion;
+	setunitdata .Saw[.@s], UMOB_ADELAY, .SawDelay;
 	callsub S_SawMode, .@s;
 	return;
 
@@ -824,6 +830,7 @@ a2_fild04,150,312,3	script	Trademistress Ayla	4_F_MADAME,{
 
 // S_Quests: what a finished quest pays.
 S_Quests:
+	callfunc "F_SweetWater";	// bitter_wells.txt
 	if (checkquest(92051) == 1 && A2Crates >= getvariableofnpc(.Wanted, "Oasis")) {
 		mes "[Trademistress Ayla]";
 		callfunc "F_SideDone", 92051, "#OasisLegacy", 4, 100, "Sticky Fingers";
@@ -896,9 +903,13 @@ S_Trade:
 		return;
 	.@item = .Items[.@k];
 	.@cost = callsub(S_Price, .Costs[.@k]);
-	if (.@item == 12114)
+	if (.@item == 12114) {
+		if (F_Have(60650)) {
+			.@salt = select("Pay 2 coins:Pay 1 coin and 1 Bitter Salt") - 1;
+			.@cost -= .@salt;
+		}
 		.@item += select("Fire:Water:Earth:Wind") - 1;
-	else if (!.@item) {
+	} else if (!.@item) {
 		// Only from maps the account has been to
 		.@menu$ = "";
 		for (.@i = 0; .@i < getarraysize(.Lands$); .@i++) {
@@ -925,6 +936,8 @@ S_Trade:
 		return;
 	}
 	F_Take(60594, .@cost);
+	if (.@salt)
+		F_Take(60650, 1);	// Bitter Salt
 	getitem .@item, .Amounts[.@k];
 	mes "Done. Drink before you go, and not from the pretty pools.";
 	return;
@@ -946,7 +959,7 @@ OnInit:
 	.WalkerCost = 40;
 	setarray .Walker, 60646, 60647, 60648, 60649;
 	setarray .WalkerFrom$, "60075 10 60081 10", "60079 10 60084 10", "60088 10 60091 10", "60095 10 60099 10";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92051) == 1 && A2Crates >= 6 || checkquest(92052) == 1 && " +
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92053) == 1 && A2Jar || checkquest(92051) == 1 && A2Crates >= 6 || checkquest(92052) == 1 && " +
 		"callfunc(\"F_BitCount\", A2Water) >= 5";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 45 && (checkquest(92051) == -1 || checkquest(92051) == 2 && " +
 		"checkquest(92052) == -1)";

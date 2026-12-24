@@ -216,6 +216,29 @@ function	script	F_Line	{
 	return;
 }
 
+// F_LineMark <map>, <x>, <y>, <dx>, <dy>, <cells>, <marker>: marks a line from the point, that way, for up to that many
+// cells or as far as the ground is open: it moves the NPCs named <marker> plus 0 to 2 along it, and returns its end as
+// x * 1000 + y.
+function	script	F_LineMark	{
+	.@far = max(1, distance(0, 0, getarg(3), getarg(4)));
+	.@endx = getarg(1);
+	.@endy = getarg(2);
+	for (.@s = 1; .@s <= getarg(5); .@s++) {
+		.@x = getarg(1) + getarg(3) * .@s / .@far;
+		.@y = getarg(2) + getarg(4) * .@s / .@far;
+		if (!checkcell(getarg(0), .@x, .@y, cell_chkpass))
+			break;
+		.@endx = .@x;
+		.@endy = .@y;
+	}
+	for (.@i = 0; .@i < 3; .@i++) {
+		movenpc getarg(6) + .@i, getarg(1) + (.@endx - getarg(1)) * (.@i + 1) / 3,
+			getarg(2) + (.@endy - getarg(2)) * (.@i + 1) / 3;
+		specialeffect EF_LOCKON, AREA, getarg(6) + .@i;
+	}
+	return .@endx * 1000 + .@endy;
+}
+
 // F_Farthest <map>, <x>, <y>, <range>: the account ID of the living player within <range> cells of the point who's
 // farthest from it, or 0.
 function	script	F_Farthest	{

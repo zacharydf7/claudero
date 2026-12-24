@@ -1,0 +1,622 @@
+//===== The Bitter Wells =====================================
+//= What happens at the Bitter Wells (a2_fild07, act2.txt, #220), the Mirage Oasis's poisoned twin:
+//= - Five wells, drawn bucket by bucket. The deeper you draw, the better it gets and the likelier the bucket tips over.
+//= - Deepdrinker, who comes up on a fifth bucket when the rope is too heavy.
+//= - Sweet Water (92053), Yusra's side quest, whose jar goes all the way to Ayla on the Mirage Oasis.
+//============================================================
+
+-	script	Wells	-1,{
+OnInit:
+	.Map$ = "a2_fild07";
+	.Wells = 5;
+	for (.@w = 0; .@w < .Wells; .@w++)
+		getmapxy .@m$, .WellX[.@w], .WellY[.@w], BL_NPC, "Old Well#bw" + .@w;
+	.RestFor = 1800;	// seconds until a character can draw from the same well again
+	.DrawFor = 2;	// seconds each bucket takes
+	setarray .Tips[2], 15, 25, 35, 45;	// percent of the second to fifth buckets that tip over
+	setarray .Finds, 60090, 60087, 60652;	// Mire Venom, Viper Fang, Leech Oil: the materials in the buckets
+	.CallEvery = 1200;	// Deepdrinker comes at most this often
+	.LeaveAfter = 120;	// and leaves when nobody has fought it for this long
+	.SkinTakes = 40;	// percent of the damage it takes while its skin is bitter
+	.CleanFor = 15;	// seconds a bucket of water keeps the skin clean
+	.SpitEvery = 12;
+	.SpitLong = 10;	// cells
+	.SpitHurt = 12;	// percent of Max HP, like the next one
+	.PoisonHurt = 3;
+	.PoisonFor = 5;
+	// Deepdrinker: the HP percent each stage ends at and how long one lasts at least
+	setarray .Mark, 60, 30, 0;
+	.StageFor = 12;
+	// Sweet Water: how many cups the jar holds, how many seconds go by at least between two that spill, and from how
+	// far the jar still comes along
+	.Cups = 5;
+	.SpillEvery = 5;
+	.JarNear = 15;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	if (.Boss)
+		callsub S_Drinker;
+	if (.Now % 10 == 0 && !getmapusers(.Map$))
+		callsub S_Empty;
+	end;
+
+// S_Empty: the last player has left, and what came out of the wells goes.
+S_Empty:
+	.@n = getarraysize(.Loose);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (unitexists(.Loose[.@i]))
+			removemonster .Loose[.@i];
+	deletearray .Loose;
+	return;
+
+// OnClimb: what bucket .TipOf brings up when it tips over at well .TipAt, after account .TipBy.
+OnClimb:
+	callsub S_Climb, .TipAt, 31703, .TipOf == 2 ? 1 : 3, .TipBy;
+	if (.TipOf > 3)
+		callsub S_Climb, .TipAt, 31226, 1, .TipBy;
+	end;
+
+// S_Climb <well>, <monster>, <how many>, <who they're after>
+S_Climb:
+	.@x = .WellX[getarg(0)];
+	.@y = .WellY[getarg(0)];
+	specialeffect EF_WATERBALL2, AREA, "Old Well#bw" + getarg(0);
+	areamonster .Map$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", getarg(1), getarg(2);
+	for (.@i = 0; .@i < getarg(2); .@i++) {
+		.Loose[getarraysize(.Loose)] = $@mobid[.@i];
+		if (getarg(3))
+			unitattack $@mobid[.@i], getarg(3);
+	}
+	return;
+
+//===== Deepdrinker
+// It lies by its well and never walks, and while its skin is bitter it takes only .SkinTakes percent of the damage. A
+// bucket of water from its well (Old Well) keeps the skin clean for .CleanFor seconds. No hit takes it below .Mark
+// percent of its HP until a stage has lasted .StageFor seconds (UMOB_HPMARK).
+// - Every .SpitEvery seconds it rears up, and two seconds later spits along a marked line that stays poisoned for
+//   .PoisonFor seconds.
+// - After each stage it drinks the well: three leeches climb out, and the next bucket takes twice as long.
+
+// OnCall: the rope was too heavy, and it comes up at well .At.
+OnCall:
+	.Pull = 0;
+	.Now = gettimetick(2);
+	.NextBoss = .Now + .CallEvery;
+	monster .Map$, .WellX[.At] + 2, .WellY[.At] - 2, "--ja--", 31704, 1, "", Size_Large;
+	.Boss = $@mobid[0];
+	.Stage = .Beat = .SpitAt = .PoisonUntil = .CleanUntil = .Low = .Idle = 0;
+	.StageAt = .Now;
+	setunitdata .Boss, UMOB_DAMAGETAKEN, .SkinTakes;
+	callsub S_Hold;
+	specialeffect EF_WATERBALL2, AREA, "Old Well#bw" + .At;
+	viewpointmap .Map$, 1, .WellX[.At], .WellY[.At], 297, 0xFF5544;
+	mapannounce .Map$, "The rope snaps tight, and what's on the end of it climbs. Deepdrinker is up! Click its " +
+		"well to throw water over its bitter skin.", bc_map, 0xB7D968;
+	end;
+
+// S_Hold: the HP this stage's hits stop at. The last one's is 1, so it can't die before its time.
+S_Hold:
+	getunitdata .Boss, .@mob;
+	setunitdata .Boss, UMOB_HPMARK, max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.Stage]);
+	return;
+
+S_Drinker:
+	if (unitexists(.Boss))
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0) {
+		callsub S_Gone;
+		return;
+	}
+	.Idle = .@mob[UMOB_HP] == .Last ? .Idle + 1 : 0;
+	.Last = .@mob[UMOB_HP];
+	if (.Idle >= .LeaveAfter) {
+		removemonster .Boss;
+		callsub S_Gone;
+		mapannounce .Map$, "Deepdrinker slides back down its well. The rope goes slack.", bc_map, 0xB7D968;
+		return;
+	}
+	if (.CleanUntil && .Now >= .CleanUntil) {
+		.CleanUntil = 0;
+		setunitdata .Boss, UMOB_DAMAGETAKEN, .SkinTakes;
+		unittalk .Boss, "Deepdrinker : *its skin turns gray and bitter again*";
+	}
+	if (.SpitAt && .Now >= .SpitAt) {
+		.SpitAt = 0;
+		.PoisonUntil = .Now + .PoisonFor;
+		callfunc "F_Line", .Map$, .FromX, .FromY, .SpitX, .SpitY, .SpitHurt, "It spits right over you. When it rears " +
+			"up, get off the line.";
+	} else if (.PoisonUntil > .Now)
+		callfunc "F_Line", .Map$, .FromX, .FromY, .SpitX, .SpitY, .PoisonHurt, "The ground's still bitter here. " +
+			"Step off the line.";
+	if (.PoisonUntil > .Now)
+		for (.@i = 0; .@i < 3; .@i++)
+			specialeffect EF_VENOMDUST, AREA, "#bwspit" + .@i;
+	.@mark = max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.Stage]);
+	if (.Now >= .StageAt + .StageFor && .@mob[UMOB_HP] <= .@mark) {
+		if (.Stage == 2) {
+			setunitdata .Boss, UMOB_HPMARK, 0;
+			return;
+		}
+		.Stage++;
+		.StageAt = .Now;
+		.Low = true;
+		callsub S_Hold;
+		callsub S_Climb, .At, 31703, 3, callfunc("F_Living", .Map$, .WellX[.At], .WellY[.At], 14);
+		mapannounce .Map$, "Deepdrinker puts its head down the well and drinks. The next bucket has a long way to " +
+			"come up.", bc_map, 0xB7D968;
+		return;
+	}
+	if (++.Beat % .SpitEvery != 6)
+		return;
+	.@aid = callfunc("F_Living", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 12);
+	if (!.@aid)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+	.@dx = .@x - .@mob[UMOB_X];
+	.@dy = .@y - .@mob[UMOB_Y];
+	if (!.@dx && !.@dy)
+		.@dy = -1;
+	callsub S_Aim, .@mob[UMOB_X], .@mob[UMOB_Y], .@dx, .@dy;
+	unittalk .Boss, "Deepdrinker : *rears up, and its throat fills*";
+	return;
+
+// S_Aim <x>, <y>, <dx>, <dy>: marks the line from there, that way. It starts 2 cells out, so whoever's behind the
+// boss or at its sides is safe.
+S_Aim:
+	.@to = callfunc("F_LineMark", .Map$, getarg(0), getarg(1), getarg(2), getarg(3), .SpitLong, "#bwspit");
+	.SpitX = .@to / 1000;
+	.SpitY = .@to % 1000;
+	.@far = max(1, distance(getarg(0), getarg(1), .SpitX, .SpitY));
+	.FromX = getarg(0) + (.SpitX - getarg(0)) * min(2, .@far) / .@far;
+	.FromY = getarg(1) + (.SpitY - getarg(1)) * min(2, .@far) / .@far;
+	.SpitAt = .Now + 2;
+	return;
+
+S_Gone:
+	.Boss = .CleanUntil = .SpitAt = .PoisonUntil = 0;
+	viewpointmap .Map$, 2, 0, 0, 297, 0;
+	return;
+
+// OnWash: the attached player has thrown a bucket of water over it.
+OnWash:
+	.CleanUntil = gettimetick(2) + .CleanFor;
+	.Low = false;
+	setunitdata .Boss, UMOB_DAMAGETAKEN, 100;
+	specialeffect EF_WATERBALL2, AREA, "Old Well#bw" + .At;
+	unittalk .Boss, "Deepdrinker : *hisses as the water runs down its back*";
+	dispbottom "The bitterness washes off. For " + .CleanFor + " seconds, every hit counts.", 0xB7D968;
+	end;
+
+//===== Sweet Water's jar (92053)
+// A2Jar is the cups left in it and A2JarAt where it stands: 1,000,000 on the Oasis, plus x times 1,000, plus y. It
+// comes along with a character who's near it, also through the gate, and stays behind when they die, teleport or travel.
+
+// OnJar: every second for a player with the jar, on either map. HP that poison takes, up to 4% a second, or that a
+// lower Max HP takes, spills nothing.
+OnJar:
+	.@map$ = strcharinfo(3);
+	.@oasis = .@map$ == "a2_fild04";
+	if (!A2Jar || !.@oasis && .@map$ != .Map$) {
+		@jar = 0;
+		end;
+	}
+	addtimer 1000, "Wells::OnJar";
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@jarX = A2JarAt / 1000 % 1000;
+	.@jarY = A2JarAt % 1000;
+	.@there = A2JarAt / 1000000;
+	if (.@there != .@oasis) {
+		// Through the gate, from one side of it to the other
+		.@near = .@there ? distance(.@jarX, .@jarY, 285, 34) : distance(.@jarX, .@jarY, 110, 358);
+		.@near = max(.@near, .@oasis ? distance(.@x, .@y, 286, 40) : distance(.@x, .@y, 110, 355));
+	} else
+		.@near = distance(.@x, .@y, .@jarX, .@jarY);
+	if (Hp && .@near <= .JarNear) {
+		if (@jarLeft) {
+			@jarLeft = false;
+			viewpoint 2, 0, 0, 298, 0;
+			dispbottom "You have the jar again. " + callfunc("F_JarText", A2Jar), 0x9FD8E0;
+		}
+		A2JarAt = .@oasis * 1000000 + .@x * 1000 + .@y;
+		// A poison's last bite can come right as it ends, so the second after it counts too.
+		.@lost = @jarHp - Hp - (getstatus(SC_POISON) || @jarPoison ? MaxHp / 25 : 0);
+		if (.@lost > 0 && MaxHp >= @jarMax && gettimetick(2) >= @jarSafe) {
+			@jarSafe = gettimetick(2) + .SpillEvery;
+			A2Jar--;
+			showscript "Jar: " + A2Jar + " of " + .Cups + " cups", getcharid(3), SELF;
+			dispbottom A2Jar ? "A cup spills. " + callfunc("F_JarText", A2Jar) : "The last cup spills. Your minimap " +
+				"shows the well, so go back and fill the jar again.", 0xFFAA66;
+			if (!A2Jar)
+				questinfo_refresh;
+		}
+	} else if (!@jarLeft) {
+		@jarLeft = true;
+		dispbottom "You've left the jar behind. " + (.@there ? "It's on the Mirage Oasis" : "It's at the Bitter " +
+			"Wells") + ", where you were. Your minimap shows it there.", 0xFFAA66;
+	}
+	if (@jarLeft && .@there == .@oasis)
+		viewpoint 1, .@jarX, .@jarY, 298, 0x9FD8E0;
+	@jarHp = Hp;
+	@jarMax = MaxHp;
+	@jarPoison = getstatus(SC_POISON);
+	end;
+
+// OnFill: the attached player has filled the jar at well @bwFrom.
+OnFill:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	A2Jar = .Cups;
+	A2JarAt = .@x * 1000 + .@y;
+	A2JarWell = @bwFrom + 1;
+	@jarLeft = false;
+	@jarHp = Hp;
+	if (!@jar) {
+		@jar = true;
+		addtimer 1000, "Wells::OnJar";
+	}
+	questinfo_refresh;
+	end;
+
+OnPCLoadMapEvent:
+	.@map$ = strcharinfo(3);
+	if (A2Jar && !@jar && (.@map$ == .Map$ || .@map$ == "a2_fild04")) {
+		@jar = true;
+		@jarHp = Hp;
+		addtimer 1000, "Wells::OnJar";
+	}
+	if (.@map$ != .Map$ || @wells)
+		end;
+	@wells = true;
+	addtimer rand(240, 420) * 1000, "Wells::OnMoment";
+	end;
+
+//===== Moments
+// OnMoment: a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@wells = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "Wells::OnMoment";
+	if (!Hp)
+		end;
+	switch (rand(5)) {
+	case 0:
+		dispbottom "A rope creaks somewhere. Nobody's near it.", 0xB7D968;
+		break;
+	case 1:
+		dispbottom "You drop a pebble down a crack in the ground. You're still listening for it when you give up.",
+			0xB7D968;
+		break;
+	case 2:
+		dispbottom "The wind tastes of old coins.", 0xB7D968;
+		break;
+	case 3:
+		dispbottom "Something down in the pit sighs, and every toad on the plateau stops to listen.", 0xB7D968;
+		break;
+	case 4:
+		dispbottom "A line of small wet tracks goes up to a well. None of them come back.", 0xB7D968;
+		break;
+	}
+	end;
+}
+
+// F_JarText <cups>: how much is left in the jar.
+function	script	F_JarText	{
+	return getarg(0) == 1 ? "There's 1 cup left in the jar." : "There are " + getarg(0) + " cups left in the jar.";
+}
+
+// The marks of Deepdrinker's spit
+a2_fild07,1,1,0	script	#bwspit0	HIDDEN_NPC,{
+	end;
+}
+a2_fild07,1,1,0	duplicate(#bwspit0)	#bwspit1	HIDDEN_NPC
+a2_fild07,1,1,0	duplicate(#bwspit0)	#bwspit2	HIDDEN_NPC
+
+//===== The wells ============================================
+// Numbered from 0 after #bw. A character draws from a well until they take what they have or a bucket tips over, and
+// then not again for .RestFor seconds (A2WellAt). Until then @BwDone is how many buckets are up and @BwPile$ what was in
+// them, as pairs of an item and an amount. A hit breaks off a draw, and nothing's lost.
+-	script	Old Well	-1,{
+	.@w = atoi(charat(strnpcinfo(2), 2));
+	if (getvariableofnpc(.Boss, "Wells") && getvariableofnpc(.At, "Wells") == .@w) {
+		callsub S_Wash;
+		end;
+	}
+	mes "[Old Well]";
+	if (checkquest(92053) == 1 && !A2Jar)
+		callsub S_Jar;
+	if (A2WellAt[.@w] > gettimetick(2)) {
+		mes "The water's too low to reach. You can draw here again in ^0000FF" +
+			callfunc("F_WaitText", A2WellAt[.@w] - gettimetick(2)) + "^000000.";
+		close;
+	}
+	if (!@BwDone[.@w]) {
+		mes "A long rope and a bucket. The deeper you draw, the better the haul, and the likelier the bucket " +
+			"^0000FFtips over^000000 and you lose the lot.";
+		mes "The first bucket never tips.";
+		next;
+		if (select("Draw a bucket:Leave it") == 2)
+			close;
+		callsub S_Draw;
+	}
+	while (true) {
+		callsub S_Pile;
+		.@next = @BwDone[.@w] + 1;
+		if (.@next == 6)
+			break;
+		mes "The next bucket: ^0000FF" + .Holds$[.@next] + "^000000, and a ^CC0000" +
+			getelementofarray(getvariableofnpc(.Tips, "Wells"), .@next) + "%^000000 chance that it tips over.";
+		next;
+		if (select("Draw another bucket:Take what you have") == 2)
+			break;
+		callsub S_Draw;
+	}
+	callsub S_Take;
+	close;
+
+// S_Draw: one more bucket from well .@w comes up, or tips over and ends the script.
+S_Draw:
+	.@w = atoi(charat(strnpcinfo(2), 2));
+	progressbar "B7D968", getvariableofnpc(.DrawFor, "Wells");
+	clear;
+	mes "[Old Well]";
+	.@b = @BwDone[.@w] + 1;
+	if (.@b == 5 && !getvariableofnpc(.Boss, "Wells") && gettimetick(2) >= getvariableofnpc(.NextBoss, "Wells")) {
+		set getvariableofnpc(.Pull, "Wells"), getvariableofnpc(.Pull, "Wells") + 1;
+		if (rand(4) < getvariableofnpc(.Pull, "Wells")) {
+			mes "The rope's ^CC0000far too heavy^000000. You let go, and it keeps coming up.";
+			set getvariableofnpc(.At, "Wells"), .@w;
+			donpcevent "Wells::OnCall";
+			callsub S_Take;
+			close;
+		}
+		dispbottom "The rope jerks hard in your hands, and lets go. Something's down there, and it's getting curious.",
+			0xB7D968;
+	}
+	if (.@b > 1 && rand(100) < getelementofarray(getvariableofnpc(.Tips, "Wells"), .@b)) {
+		mes "The bucket ^CC0000tips over^000000. Everything goes back down the well, and something else comes up.";
+		callsub S_Done;
+		set getvariableofnpc(.TipAt, "Wells"), .@w;
+		set getvariableofnpc(.TipOf, "Wells"), .@b;
+		set getvariableofnpc(.TipBy, "Wells"), getcharid(3);
+		donpcevent "Wells::OnClimb";
+		close;
+	}
+	@BwDone[.@w] = .@b;
+	specialeffect2 EF_BUBBLE;
+	switch (.@b) {
+	case 1:
+		percentheal 20, 20;
+		mes "Clean water, right off the top. You feel better.";
+		if (checkquest(92053) == 2)
+			callsub S_Find, 2;	// Yusra's Dipper
+		break;
+	case 2:
+		callsub S_Find, 2;
+		break;
+	case 3:
+		@BwPile$[.@w] = @BwPile$[.@w] + (rand(2) ? "60012 3 " : "60594 1 ");	// Large Health Potion, Sun Coin
+		break;
+	case 4:
+		callsub S_Find, 3;
+		@BwPile$[.@w] = @BwPile$[.@w] + "60594 1 ";	// Sun Coin
+		break;
+	case 5:
+		@BwPile$[.@w] = @BwPile$[.@w] + (rand(10) ? "60022 1 " : "60023 1 ") + "60650 3 ";	// a key, Bitter Salt
+		mes "That's the bottom. There's nothing under this but the rock.";
+		break;
+	}
+	return;
+
+// S_Find <how many>: that many of one of the map's materials go on the pile.
+S_Find:
+	.@w = atoi(charat(strnpcinfo(2), 2));
+	.@item = getelementofarray(getvariableofnpc(.Finds, "Wells"), rand(3));
+	@BwPile$[.@w] = @BwPile$[.@w] + .@item + " " + getarg(0) + " ";
+	return;
+
+// S_Pile: says what's on the pile.
+S_Pile:
+	.@w = atoi(charat(strnpcinfo(2), 2));
+	explode(.@part$, @BwPile$[.@w], " ");
+	.@n = getarraysize(.@part$) / 2;
+	mes "Buckets up: ^0000FF" + @BwDone[.@w] + "^000000 of 5. " + (.@n ? "You have:" : "There's nothing to keep yet.");
+	for (.@i = 0; .@i < .@n; .@i++)
+		mes "^008800" + .@part$[.@i * 2 + 1] + " " + getitemname(atoi(.@part$[.@i * 2])) + "^000000";
+	return;
+
+// S_Take: the pile is the character's, and the well rests.
+S_Take:
+	.@w = atoi(charat(strnpcinfo(2), 2));
+	explode(.@part$, @BwPile$[.@w], " ");
+	.@n = getarraysize(.@part$) / 2;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@id[.@i] = atoi(.@part$[.@i * 2]);
+		.@many[.@i] = atoi(.@part$[.@i * 2 + 1]);
+	}
+	if (.@n && !checkweight2(.@id, .@many)) {
+		mes "You can't carry everything you've drawn. Make some room first. Your haul will wait here for you.";
+		close;
+	}
+	callsub S_Done;
+	for (.@i = 0; .@i < .@n; .@i++)
+		getitem .@id[.@i], .@many[.@i];
+	return;
+
+S_Done:
+	.@w = atoi(charat(strnpcinfo(2), 2));
+	@BwDone[.@w] = 0;
+	@BwPile$[.@w] = "";
+	A2WellAt[.@w] = gettimetick(2) + getvariableofnpc(.RestFor, "Wells");
+	questinfo_refresh;
+	return;
+
+// S_Wash: while Deepdrinker lies here, the well's for washing its skin.
+S_Wash:
+	if (getvariableofnpc(.CleanUntil, "Wells") > gettimetick(2)) {
+		dispbottom "Its skin's still clean. Hit it!", 0xB7D968;
+		return;
+	}
+	progressbar "B7D968", getvariableofnpc(.DrawFor, "Wells") * (getvariableofnpc(.Low, "Wells") ? 2 : 1);
+	if (getvariableofnpc(.Boss, "Wells"))
+		doevent "Wells::OnWash";
+	return;
+
+// S_Jar: Sweet Water. The one well with sweet water at the bottom depends on the character.
+S_Jar:
+	.@w = atoi(charat(strnpcinfo(2), 2));
+	if (select("Fill Yusra's jar from the bottom:Something else") == 2)
+		return;
+	progressbar "9FD8E0", 3;
+	clear;
+	mes "[Old Well]";
+	if (.@w != getcharid(0) % 5) {
+		mes "You let the whole rope out, and taste it. ^CC0000Bitter^000000, right down to the bottom. It's not this " +
+			"one.";
+		close;
+	}
+	mes "You let the whole rope out, and taste it. It's ^0000FFsweet^000000! You fill the jar to the brim: ^0000FF" +
+		getvariableofnpc(.Cups, "Wells") + " cups^000000.";
+	mes "Take it to ^0000FFTrademistress Ayla^000000 on the Mirage Oasis, on foot. A hit spills a cup. If you " +
+		"teleport, the jar stays where you were.";
+	@bwFrom = .@w;
+	doevent "Wells::OnFill";
+	close;
+
+OnInit:
+	if (strnpcinfo(2) == "")
+		end;
+	setarray .Holds$[2], "2 materials", "3 Large Health Potions or 1 Sun Coin", "3 materials and 1 Sun Coin",
+		"a Bronze or a Silver Key and 3 Bitter Salt";
+	.@w = charat(strnpcinfo(2), 2);
+	// The first that fits shows.
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92053) == 1 && !A2Jar && A2JarWell == " + .@w + " + 1";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "A2WellAt[" + .@w + "] <= gettimetick(2)";
+	end;
+}
+a2_fild07,130,275,0	duplicate(Old Well)	Old Well#bw0	31705
+a2_fild07,260,290,0	duplicate(Old Well)	Old Well#bw1	31705
+a2_fild07,330,235,0	duplicate(Old Well)	Old Well#bw2	31705
+a2_fild07,310,130,0	duplicate(Old Well)	Old Well#bw3	31705
+a2_fild07,80,110,0	duplicate(Old Well)	Old Well#bw4	31705
+
+//===== Sweet Water ==========================================
+// Yusra's quest (92053): one of the five wells still has sweet water at the bottom, and which one depends on the
+// character (S_Jar above). Her four signs stay in the quest log (97029 to 97033, one for each well) until the jar's at Ayla's.
+a2_fild07,116,300,4	script	Yusra#bw	4_F_HUGRANMA,{
+	mes "[Yusra]";
+	switch (checkquest(92053)) {
+	case -1:
+		mes "You came here on purpose? Nobody's done that since my mother kept these wells.";
+		mes "They went bitter the year the king was buried. Four of them, right down to the rock. But " +
+			"^0000FFone^000000 of the five is still sweet at the bottom, if you know which.";
+		mes "Ayla's been selling water at the oasis for thirty years, and she's never tasted any as good. I'd like " +
+			"her to.";
+		mes "^777777(" + callfunc("F_PowerLine", 41, 48) + ")^000000";
+		next;
+		if (select("Which one is it?:Not now") == 2)
+			close;
+		setquest 92053;
+		A2Jar = A2JarWell = 0;
+		callfunc "F_ClueNotes", 97029 + getcharid(0) % 5, true;
+		questinfo_refresh;
+		mes "[Yusra]";
+		mes "I'm old, not stupid. I'm not shouting it across the plateau. But I'll tell you how my mother told me:";
+		callsub S_Signs;
+		mes "I've put it in your log. When you think you've found it, fill this ^0000FFjar^000000 there and carry it " +
+			"to ^0000FFAyla^000000. On foot. It doesn't like being thrown about, and neither do I.";
+		close;
+	case 1:
+		if (A2JarWell && !A2Jar)
+			mes "Spilled the lot, did you? It's the same well, and it's still sweet. Go and fill the " +
+				"^0000FFjar^000000 again. One cup's enough. She only needs a taste.";
+		else if (A2JarWell)
+			mes "You found it! Didn't I say? Now get the jar to ^0000FFAyla^000000 while there's something in it. " +
+				"One cup's enough. She only needs a taste.";
+		else {
+			mes "Not yet? Listen again, then:";
+			callsub S_Signs;
+		}
+		close;
+	}
+	mes "She sent a boy over with the jar. Empty! And washed. She's never washed anything in her life.";
+	next;
+	switch (select("What can you make?", "What's wrong with the wells?", "Goodbye")) {
+	case 1:
+		mes "[Yusra]";
+		mes "When the big one coughs up a ^0000FFpearl^000000, bring it here. My mother showed me what they're good " +
+			"for.";
+		next;
+		.@g = callfunc("F_TradeFor", "Yusra", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Yusra]";
+		mes "There. It'll taste terrible, so don't put it in your mouth. ^777777(It's unidentified: a Magnifier " +
+			"shows its bonuses.)^000000";
+		close;
+	case 2:
+		mes "[Yusra]";
+		mes "Something's living down there. It drinks from all five, and it doesn't wipe its mouth.";
+		mes "If you ever pull a ^0000FFfifth bucket^000000 and the rope pulls back, you've met it. Its skin's as " +
+			"bitter as the water, and blades slide off. ^0000FFThrow a bucket over it^000000. Clean, it bleeds like " +
+			"anything else.";
+		close;
+	}
+	close;
+
+S_Signs:
+	.@w = getcharid(0) % 5 * 4;
+	for (.@i = .@w; .@i < .@w + 4; .@i++)
+		mes "\"" + .Signs$[.@i] + "\"";
+	return;
+
+OnInit:
+	// Four for each well, in order
+	setarray .Signs$,
+		"The sun comes up over the pit there.", "Vipers sleep a stone's throw south of it.",
+		"Every bridge is south of it.", "When the wind's right, I can hear its bucket from my bed.",
+		"The pit's south of it.", "Nothing sleeps around it. The toads only pass through.",
+		"Every bridge is south of it.", "The old north road starts behind it. Nobody walks it now.",
+		"The sun goes down over the pit there.", "Leeches sleep all around it.",
+		"The bridge that runs straight across is south of it.",
+		"It has a cliff at its back, and the mornings are cold there.",
+		"The sun goes down over the pit there.", "Leeches sleep between it and the pit.",
+		"The bridge that runs straight across is north of it.", "Nobody ever walked that far for a drink twice.",
+		"The sun comes up over the pit there.", "Vipers sleep all around it.",
+		"The bridge that runs straight across is north of it.", "No well is further west.";
+	setarray .Gear, 61624, 61292;	// Deepdrinker's Gall, Miasma Mask
+	setarray .Recipe$, "60651 3 60090 25 60650 6", "60651 2 60090 20 60652 15";	// Drinker's Pearl, Mire Venom,
+		// Bitter Salt; Leech Oil
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 41 && checkquest(92053) == -1";
+	end;
+}
+
+// F_SweetWater: Sweet Water's jar has come to Ayla, if it's here with the attached player.
+function	script	F_SweetWater	{
+	if (checkquest(92053) != 1 || !A2Jar || A2JarAt < 1000000)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (distance(.@x, .@y, A2JarAt / 1000 % 1000, A2JarAt % 1000) > getvariableofnpc(.JarNear, "Wells"))
+		return;
+	mes "[Trademistress Ayla]";
+	mes "Yusra sent you? With water? I sell water, you know. I've got a whole lake of -";
+	mes "^777777She tastes it. She doesn't say anything for a while.^000000";
+	next;
+	mes "[Trademistress Ayla]";
+	callfunc "F_SideDone", 92053, "#WellsLegacy", 1, 100, "Sweet Water";
+	callfunc "F_ClueNotes", 97029 + getcharid(0) % 5, false;
+	A2Jar = A2JarAt = A2JarWell = 0;
+	getitem 60594, 3;	// Sun Coin
+	getexp 27000, 22000;
+	questinfo_refresh;
+	mes "...I've been charging people for the other stuff for thirty years.";
+	mes "Take these. And ^0000FFYusra's Dipper^000000, it was tied to the handle, so I think it's meant for you. " +
+		"Hang it on a well there, and the ^0000FFfirst bucket^000000 always brings something up with it.";
+	next;
+	return;
+}

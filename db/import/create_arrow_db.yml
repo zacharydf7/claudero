@@ -504,3 +504,11 @@ Body:
     Make:
       - Item: Immatrial_Arrow
         Amount: 35
+  - Source: Bitter_Salt
+    Make:
+      - Item: Poison_Arrow
+        Amount: 25
+  - Source: Leech_Oil
+    Make:
+      - Item: Fire_Arrow
+        Amount: 15

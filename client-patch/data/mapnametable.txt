@@ -1778,4 +1778,5 @@ a5_works.rsw#The Unlit Forge#
 a5_beds.rsw#The Restless Hall#
 a5_heart.rsw#The Forge's Heart#
 a2_fild06.rsw#Whistling Spires#
+a2_fild07.rsw#The Bitter Wells#
 // --- End of custom maps ---

@@ -1332,6 +1332,14 @@ QuestInfoList[92052] = {
 	},
 	Summary = "Mirage Oasis"
 }
+-- The Bitter Wells (npc/custom/bitter_wells.txt)
+QuestInfoList[92053] = {
+	Title = "Sweet Water",
+	Description = {
+		"One of the five Bitter Wells still has sweet water at the bottom. Yusra gave you four signs to find it by, and they're in this log. Fill her jar there and carry it to Trademistress Ayla at the Mirage Oasis, on foot. A hit spills one of its five cups. If you teleport or fall, the jar stays where you were, and your minimap shows it. If it runs dry, fill it again at the same well."
+	},
+	Summary = "The Bitter Wells"
+}
 
 -- Act 3's side quests (npc/custom/act3_side.txt)
 QuestInfoList[93001] = {
@@ -2661,4 +2669,59 @@ QuestInfoList[97028] = {
 		"- \"Old Teti. My arm's tired. I never put it down.\""
 	},
 	Summary = "Windswept Wastes"
+}
+QuestInfoList[97029] = {
+	Title = "Sweet Water: Yusra's Signs",
+	Description = {
+		"Four signs of the well with sweet water at the bottom:",
+		"- \"The sun comes up over the pit there.\"",
+		"- \"Vipers sleep a stone's throw south of it.\"",
+		"- \"Every bridge is south of it.\"",
+		"- \"When the wind's right, I can hear its bucket from my bed.\""
+	},
+	Summary = "The Bitter Wells"
+}
+QuestInfoList[97030] = {
+	Title = "Sweet Water: Yusra's Signs",
+	Description = {
+		"Four signs of the well with sweet water at the bottom:",
+		"- \"The pit's south of it.\"",
+		"- \"Nothing sleeps around it. The toads only pass through.\"",
+		"- \"Every bridge is south of it.\"",
+		"- \"The old north road starts behind it. Nobody walks it now.\""
+	},
+	Summary = "The Bitter Wells"
+}
+QuestInfoList[97031] = {
+	Title = "Sweet Water: Yusra's Signs",
+	Description = {
+		"Four signs of the well with sweet water at the bottom:",
+		"- \"The sun goes down over the pit there.\"",
+		"- \"Leeches sleep all around it.\"",
+		"- \"The bridge that runs straight across is south of it.\"",
+		"- \"It has a cliff at its back, and the mornings are cold there.\""
+	},
+	Summary = "The Bitter Wells"
+}
+QuestInfoList[97032] = {
+	Title = "Sweet Water: Yusra's Signs",
+	Description = {
+		"Four signs of the well with sweet water at the bottom:",
+		"- \"The sun goes down over the pit there.\"",
+		"- \"Leeches sleep between it and the pit.\"",
+		"- \"The bridge that runs straight across is north of it.\"",
+		"- \"Nobody ever walked that far for a drink twice.\""
+	},
+	Summary = "The Bitter Wells"
+}
+QuestInfoList[97033] = {
+	Title = "Sweet Water: Yusra's Signs",
+	Description = {
+		"Four signs of the well with sweet water at the bottom:",
+		"- \"The sun comes up over the pit there.\"",
+		"- \"Vipers sleep all around it.\"",
+		"- \"The bridge that runs straight across is north of it.\"",
+		"- \"No well is further west.\""
+	},
+	Summary = "The Bitter Wells"
 }

@@ -1311,13 +1311,11 @@ to the next, so a new player always knows where to go and never has to look up a
 - Zenna's Voices on the Wind (92042 to 92045) is the Wastes' story quest: shelter from three gusts, four names heard at
   the old standards, Galefang, and which regiment each name belongs to, which leads on to the Valley. Feathers in the
   Storm (92047) makes the Stormsail Cape, and Pim's Sail the Sand (92046) is a race on nine flags.
-- The Wastes' seven monsters each have a card: Gravel Vipers, Dune Runners, Gale Hounds, Thornwhip Vines, Sky Drakes,
-  Howling Shades and Stormmane Wolves. Gravel Vipers drop the Hatter's Snake Scales and the Camp Cook's Shining Scales.
-  The Howling Shade and Stormmane Wolf cards are the Wastes' chase cards, and the Gravel Viper and Sky Drake cards make
-  the Wastes Wanderer set with the Scrub Drake card from the Whistling Spires. The monsters also drop Viper Fangs,
-  Drakescale Flakes and Gale Wisps, which Arrow Crafting turns into Rusty Arrows, Stone Arrows and Arrows of Wind. Each
-  of the three bosses has a card too. Seven uniques drop only in the Wastes: Viperskin Boots from the Gravel Vipers, the
-  Gale Hound Collar from the Gale Hounds, the Thornwood Bow from the Thornwhip Vines, the Skyscale Muffler from the Sky
+- The Wastes' six monsters each have a card: Dune Runners, Gale Hounds, Thornwhip Vines, Sky Drakes, Howling Shades and
+  Stormmane Wolves. The Howling Shade and Stormmane Wolf cards are the Wastes' chase cards, and the Sky Drake card makes
+  the Wastes Wanderer set with the Scrub Drake card from the Whistling Spires and the Gravel Viper card from the Bitter
+  Wells. The monsters also drop Drakescale Flakes and Gale Wisps, which Arrow Crafting turns into Stone Arrows and Arrows
+  of Wind. Each of the three bosses has a card too. Six uniques drop only in the Wastes: the Gale Hound Collar from the Gale Hounds, the Thornwood Bow from the Thornwhip Vines, the Skyscale Muffler from the Sky
   Drakes, the Galefang Ring from Galefang, the Tempest Scale Coat from the Tempest Drake and the Gale Serpent's Crown
   from the Gale Serpent.
 - The Mirage Oasis (levels 45 to 50, npc/custom/mirage_oasis.txt) is the act's hub, with Ayla's stall and the bounty
@@ -1336,14 +1334,26 @@ to the next, so a new player always knows where to go and never has to look up a
   Sticky Fingers (92051) is a chase, and pays 5% off her keys and the Sunwalker pieces, and Which Water? (92052) wants five
   real pools. Her Sunwalker costume is four pieces for looks, each for Sun Coins and the materials of two maps, so the set
   takes the whole act.
-- The Oasis's eight monsters each have a card: Mire Toads, Oasis Sundews, Shore Crabs, Mirage Motes, Date Thieves, Miasma
-  Clouds, Reed Sirens and Bladefins. Oasis Sundews drop the Hatter's Maneater Roots. The Reed Siren and Bladefin cards
-  are the Oasis's chase cards, and the Mire Toad, Shore Crab and Date Thief cards make the Oasis Dweller set. The monsters
-  also drop Mire Venom, Brine Pearls and Mirage Frost, which Arrow Crafting turns into Poison Arrows, Crystal Arrows and
-  Frozen Arrows. Each of the three bosses has a card too. Seven uniques drop only in the Oasis: Toadskin Sandals from the
-  Mire Toads, the Crabshell Buckler from the Shore Crabs, the Mirage Earring from the Mirage Motes, the Date Thief's Hood
-  from the Date Thieves, the Miasma Mask from the Miasma Clouds, the Bullfrog Hide from the Grand Toad and the Leviathan's
-  Trident from the Oasis Leviathan.
+- The Oasis's six monsters each have a card: Oasis Sundews, Shore Crabs, Mirage Motes, Date Thieves, Reed Sirens and
+  Bladefins. Oasis Sundews drop the Hatter's Maneater Roots. The Reed Siren and Bladefin cards are the Oasis's chase
+  cards, and the Shore Crab and Date Thief cards make the Oasis Dweller set with the Mire Toad card from the Bitter Wells.
+  The monsters also drop Brine Pearls and Mirage Frost, which Arrow Crafting turns into Crystal Arrows and Frozen Arrows.
+  Each of the three bosses has a card too. Five uniques drop only in the Oasis: the Crabshell Buckler from the Shore Crabs,
+  the Mirage Earring from the Mirage Motes, the Date Thief's Hood from the Date Thieves, the Bullfrog Hide from the Grand
+  Toad and the Leviathan's Trident from the Oasis Leviathan.
+- The Bitter Wells (levels 41 to 48, npc/custom/bitter_wells.txt) are the Oasis's poisoned twin, with one gate, in the
+  Oasis's south. Players draw from five wells bucket by bucket and decide when to stop: each bucket holds more than the
+  last and is likelier to tip over, which loses the lot and brings monsters up (.Tips of the Wells script). A character can
+  draw from each well every 30 minutes (A2WellAt). A fifth bucket may bring up Deepdrinker instead (.Pull), who never walks
+  and takes 60% less damage until somebody throws a bucket of water over it.
+- Sweet Water (92053) asks for the one well with sweet water at the bottom, which depends on the character's ID, from four
+  signs, and for a walk to Ayla with a jar that spills. The jar (A2Jar, A2JarAt) stays where the character died or
+  teleported from, so nothing starts over.
+- The Wells' monsters are Mire Toads, Miasma Clouds, Gravel Vipers and Bitter Leeches, the only ones that aren't Poison,
+  each with a card, as Deepdrinker has. Gravel Vipers drop the Hatter's Snake Scales and the Camp Cook's Shining Scales. The
+  monsters also drop Mire Venom, Viper Fangs and Leech Oil. Four uniques drop only here: Toadskin Sandals from the Mire
+  Toads, the Miasma Mask from the Miasma Clouds, Viperskin Boots from the Gravel Vipers and Deepdrinker's Gall from
+  Deepdrinker. Yusra makes the last and the mask from its pearls.
 - The Valley of Kings (levels 47 to 52) has eight monsters of its own, each with a card: Tomb Legionnaires that stun,
   Bone Archers that shoot twice, Burial Dolls that cast Soul Strike and blind, Obelisk Golems that strike with earth and
   stun, Tomb Wraiths that curse and strike with darkness, Tomb Chargers that strike with darkness and put their foes to

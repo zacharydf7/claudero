@@ -1105,6 +1105,8 @@ OnInit:
 	callsub S_Card, 63331, 28, 2, 3, 5, 6, 8, 103, 2, 3, 4, 5, 6, 129, 500, 1000, 1500, 2000, 2500;	// Walking Crucible Card
 	callsub S_Card, 63332, 14, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 4, 26, -1, -2, -3, -4, -5;	// The Last Order Card
 	callsub S_Card, 63333, 1, 1, 2, 3, 4, 4, 30, 2, 3, 5, 6, 8, 110, 2, 3, 5, 6, 8;	// Spirewing Card
+	callsub S_Card, 63334, 2, 1, 2, 2, 2, 2, 7, 30, 60, 90, 120, 150, 42, 10, 20, 30, 40, 50;	// Bitter Leech Card
+	callsub S_Card, 63335, 2, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 107, 2, 4, 6, 8, 10;	// Deepdrinker Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 144, 150, 300, 450, 600, 750;	// Grave Spore Card

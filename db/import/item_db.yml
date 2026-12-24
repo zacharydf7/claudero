@@ -3700,6 +3700,31 @@ Body:
       Costume_Garment: true
     ArmorLevel: 1
     View: 256
+  # The Bitter Wells (#220, npc/custom/bitter_wells.txt)
+  - Id: 60650
+    AegisName: Bitter_Salt
+    Name: Bitter Salt
+    Type: Etc
+    Buy: 1200
+    Weight: 5
+    Flags:
+      BuyingStore: true
+  - Id: 60651
+    AegisName: Drinkers_Pearl
+    Name: "Drinker's Pearl"
+    Type: Etc
+    Buy: 6000
+    Weight: 5
+    Flags:
+      BuyingStore: true
+  - Id: 60652
+    AegisName: Leech_Oil
+    Name: Leech Oil
+    Type: Etc
+    Buy: 660
+    Weight: 5
+    Flags:
+      BuyingStore: true
   - Id: 60535
     AegisName: Grief_Knot
     Name: Grief Knot
@@ -9861,6 +9886,34 @@ Body:
       bonus bAgi,4;
       bonus bFlee,15;
       bonus2 bSubEle,Ele_Wind,15;
+  - Id: 63334
+    AegisName: Bitter_Leech_Card
+    Name: Bitter Leech Card
+    Type: Card
+    Buy: 48000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,2;
+      bonus bMaxHP,300;
+      bonus2 bHPDrainRate,30,5;
+  - Id: 63335
+    AegisName: Deepdrinker_Card
+    Name: Deepdrinker Card
+    Type: Card
+    Buy: 48000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,4;
+      bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Poison,20;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -23404,6 +23457,31 @@ Body:
       bonus bVit,2; bonus bAddMaxWeight,5000;
       bonus bAddItemHealRate,20;
       bonus bMaxHPrate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61624
+    AegisName: Deepdrinkers_Gall
+    Name: Deepdrinker's Gall
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 48
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bVit,2; bonus2 bResEff,Eff_Poison,5000;
+      bonus2 bSubEle,Ele_Poison,10; bonus2 bSubEle,Ele_Water,10;
+      autobonus2 "{ bonus2 bRegenPercentHP,3,1000; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL2; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -56900,6 +56978,60 @@ Body:
       bonus bVit,2; bonus bAddMaxWeight,5000;
       bonus bAddItemHealRate,20;
       bonus bMaxHPrate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686241
+    AegisName: Deepdrinkers_Gall_S1
+    Original: Deepdrinkers_Gall
+    Name: Deepdrinker's Gall
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 48
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bVit,2; bonus2 bResEff,Eff_Poison,5000;
+      bonus2 bSubEle,Ele_Poison,10; bonus2 bSubEle,Ele_Water,10;
+      autobonus2 "{ bonus2 bRegenPercentHP,3,1000; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL2; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686242
+    AegisName: Deepdrinkers_Gall_S2
+    Original: Deepdrinkers_Gall
+    Name: Deepdrinker's Gall
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 48
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bVit,2; bonus2 bResEff,Eff_Poison,5000;
+      bonus2 bSubEle,Ele_Poison,10; bonus2 bSubEle,Ele_Water,10;
+      autobonus2 "{ bonus2 bRegenPercentHP,3,1000; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL2; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -99556,6 +99688,38 @@ Body:
       bonus bAgi,5;
       bonus bFlee,18;
       bonus2 bSubEle,Ele_Wind,18;
+  - Id: 73334
+    AegisName: Foil_Bitter_Leech_Card
+    Name: Foil Bitter Leech Card
+    Original: Bitter_Leech_Card
+    Type: Card
+    Buy: 48000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3;
+      bonus bMaxHP,360;
+      bonus2 bHPDrainRate,36,6;
+  - Id: 73335
+    AegisName: Foil_Deepdrinker_Card
+    Name: Foil Deepdrinker Card
+    Original: Deepdrinker_Card
+    Type: Card
+    Buy: 48000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,5;
+      bonus bMaxHPrate,12;
+      bonus2 bSubEle,Ele_Poison,24;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -115004,6 +115168,22 @@ Body:
       bonus bDef,21;
       bonus2 bSubEle,Ele_Fire,16;
       bonus2 bResEff,Eff_Burning,7000;
+  - Id: 83334
+    AegisName: Elite_Bitter_Leech_Card
+    Name: Elite Bitter Leech Card
+    Original: Bitter_Leech_Card
+    Type: Card
+    Buy: 48000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4;
+      bonus bMaxHP,420;
+      bonus2 bHPDrainRate,42,7;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -118850,6 +119030,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 64;
+  - Id: 62115
+    AegisName: Album_TheBitterWells
+    Name: The Bitter Wells Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 65;
   # End of card albums.
 
 

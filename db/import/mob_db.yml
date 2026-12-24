@@ -13912,7 +13912,7 @@ Body:
       - Item: Poisonous_Gas
         Rate: 2000
       - Item: Spawns
-        Rate: 2000
+        Rate: 900
       - Item: Poison_Powder
         Rate: 1000
       - Item: Elunium_Stone
@@ -14024,6 +14024,106 @@ Body:
   - Id: 31702
     AegisName: OASIS_POOL
     Name: Pool
+    Level: 45
+  # The Bitter Wells (npc/custom/bitter_wells.txt): a leech, passive until somebody comes near, and the boss, which only
+  # a fifth bucket brings up. It never walks.
+  - Id: 31703
+    AegisName: A2_BITTER_LEECH
+    Name: Bitter Leech
+    Level: 46
+    Hp: 7400
+    BaseExp: 370
+    JobExp: 470
+    Attack: 78
+    Attack2: 17
+    Defense: 47
+    MagicDefense: 0
+    Str: 24
+    Agi: 19
+    Vit: 17
+    Int: 7
+    Dex: 33
+    Luk: 28
+    AttackRange: 1
+    SkillRange: 3
+    ChaseRange: 12
+    Size: Small
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1148
+    AttackMotion: 792
+    ClientAttackMotion: 480
+    DamageMotion: 336
+    Ai: 04
+    Drops:
+      - Item: Leech_Oil
+        Rate: 2500
+      - Item: Sticky_Mucus
+        Rate: 3000
+      - Item: Zargon
+        Rate: 500
+      - Item: Elunium_Stone
+        Rate: 60
+      - Item: Bitter_Leech_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31704
+    AegisName: A2_DEEPDRINKER
+    Name: Deepdrinker
+    Level: 48
+    Hp: 430000
+    BaseExp: 6500
+    JobExp: 14400
+    Attack: 90
+    Attack2: 50
+    Defense: 75
+    MagicDefense: 19
+    Str: 54
+    Agi: 30
+    Vit: 16
+    Int: 27
+    Dex: 40
+    Luk: 25
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Fish
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1500
+    AttackMotion: 816
+    ClientAttackMotion: 540
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Modes:
+      CanMove: false
+    Drops:
+      - Item: Drinkers_Pearl
+        Rate: 10000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Sun_Coin
+        Rate: 10000
+      - Item: Leech_Oil
+        Rate: 5000
+      - Item: Deepdrinker_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Deepdrinkers_Gall
+        Rate: 150
+  # How the wells look (deploy/sprites/well.py), a sprite for NPCs
+  - Id: 31705
+    AegisName: BITTER_WELL
+    Name: Old Well
     Level: 45
   # The Mirage Oasis's bosses, whose fights are in npc/custom/mirage_oasis.txt, as is Old Sawtooth's (31005). The Oasis
   # Leviathan only comes for Rare Bait.

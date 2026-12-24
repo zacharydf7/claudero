@@ -2103,6 +2103,8 @@
 63331#Crucible#
 63332#Final#
 63333#Whistling#
+63334#Leeching#
+63335#Bitter#
 63171#Forged#
 63172#Slagforged#
 63173#Cinder#
@@ -3123,6 +3125,8 @@
 73331#Crucible#
 73332#Final#
 73333#Whistling#
+73334#Leeching#
+73335#Bitter#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -4084,6 +4088,7 @@
 83329#Ravenous#
 83330#Coal-Footed#
 83331#Crucible#
+83334#Leeching#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

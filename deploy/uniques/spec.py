@@ -1959,7 +1959,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Kills have a 10% chance to find something shiny: 100 to 500 zeny', None),
     ], [(7, 9, 18), (4, 9, 18), (18, 22, 44)],
         kill='if (rand(10000) < 10 * .@drop)\n\tZeny += rand(100, 500);', exclusive=True),
-    # The Windswept Wastes (npc/custom/act2.txt, wastes.txt): the Gravel Vipers drop the boots, the Gale Hounds the collar, the
+    # The Windswept Wastes (npc/custom/act2.txt, wastes.txt): the Gale Hounds drop the collar, the
     # Thornwhip Vines the bow, the Sky Drakes the muffler, Galefang the ring, the Tempest Drake the coat, and
     # the Gale Serpent drops the crown.
     Unique(61281, 'Viperskin Boots', 2403, 41, [], 'They still shed every spring.', [
@@ -2041,8 +2041,8 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(4, 9, 18), (166, 10, 20), (24, 8, 16)],
         kill='if (rand(100) < 20)\n\tbonus_script "{ bonus bLongAtkRate,15; bonus bSpeedRate,25; }", 5, 1|8|1024, 1;',
         exclusive=True),
-    # The Mirage Oasis (npc/custom/act2.txt, mirage_oasis.txt): the Mire Toads drop the sandals, the Shore Crabs the buckler, the Mirage
-    # Motes the earring, the Date Thieves the hood, the Miasma Clouds the mask, the Grand Toad the hide, and the Oasis
+    # The Mirage Oasis (npc/custom/act2.txt, mirage_oasis.txt): the Shore Crabs drop the buckler, the Mirage
+    # Motes the earring, the Date Thieves the hood, the Grand Toad the hide, and the Oasis
     # Leviathan drops the trident.
     Unique(61288, 'Toadskin Sandals', 2401, 45, [], 'They squelch with every step, even in the desert.', [
         ('VIT +2, Max HP +200', 'bonus bVit,2; bonus bMaxHP,200;'),
@@ -2147,6 +2147,13 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Kills have a 3% chance to find a Large Health Potion in it', None),
     ], [(5, 9, 18), (1, 550, 1100), (22, 22, 44)],
         kill='if (rand(10000) < 3 * .@drop)\n\tgetitem 60012, 1;', exclusive=True),
+    # The Bitter Wells (npc/custom/bitter_wells.txt): Deepdrinker drops it, and Yusra makes it from its pearls.
+    Unique(61624, "Deepdrinker's Gall", 2604, 48, [], "It drank poison all its life, and grew fond of it.", [
+        ('VIT +2, resistance to Poison +50%', 'bonus bVit,2; bonus2 bResEff,Eff_Poison,5000;'),
+        ('Damage taken from Poison and Water attacks -10%', 'bonus2 bSubEle,Ele_Poison,10; bonus2 bSubEle,Ele_Water,10;'),
+        ('When hit, 10% chance to turn the pain around: recover 3% of your Max HP a second for 5 seconds',
+         'autobonus2 "{ bonus2 bRegenPercentHP,3,1000; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL2; }";'),
+    ], [(5, 9, 18), (1, 550, 1100), (22, 22, 44)], exclusive=True),
     # The Valley of Kings (npc/custom/act2.txt): the Tomb Legionnaires drop the gloves, the Bone Archers the bow, the
     # Obelisk Golems the brooch, the Tomb Chargers the shoes, the Tomb Champion the flamberge, the Tomb Hierophant the
     # rod, and Pharaoh's Shade drops the diadem.

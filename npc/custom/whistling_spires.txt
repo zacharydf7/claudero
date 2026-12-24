@@ -200,23 +200,11 @@ S_Climb:
 	.FromY = .@bird[UMOB_Y];
 	.WayX = getarg(0);
 	.WayY = getarg(1);
-	.@far = distance(0, 0, .WayX, .WayY);
-	.ToX = .FromX;
-	.ToY = .FromY;
-	for (.@s = 1; .@s <= .DiveLong; .@s++) {
-		.@x = .FromX + .WayX * .@s / .@far;
-		.@y = .FromY + .WayY * .@s / .@far;
-		if (!checkcell(.Map$, .@x, .@y, cell_chkpass))
-			break;
-		.ToX = .@x;
-		.ToY = .@y;
-	}
+	.@to = callfunc("F_LineMark", .Map$, .FromX, .FromY, .WayX, .WayY, .DiveLong, "#wsdive");
+	.ToX = .@to / 1000;
+	.ToY = .@to % 1000;
 	callfunc "F_BossHold", .Boss;
 	.DiveAt = gettimetick(2) + 2;
-	for (.@i = 0; .@i < 3; .@i++) {
-		movenpc "#wsdive" + .@i, .FromX + (.ToX - .FromX) * (.@i + 1) / 3, .FromY + (.ToY - .FromY) * (.@i + 1) / 3;
-		specialeffect EF_LOCKON, AREA, "#wsdive" + .@i;
-	}
 	return;
 
 // S_Dive: it comes down along the line, and in the last stage turns for another.

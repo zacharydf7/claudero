@@ -354,6 +354,12 @@ CLONES += [
     ("a2_fild06", "ve_fild05", "Whistling Spires", None),
 ]
 
+# The Bitter Wells (npc/custom/bitter_wells.txt, #220): the Mirage Oasis's poisoned twin, Act 2's, last for the same
+# reason. It keeps its own music.
+CLONES += [
+    ("a2_fild07", "ein_fild02", "The Bitter Wells", None),
+]
+
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
 MINIMAP = "유저인터페이스\\map\\{}.bmp"

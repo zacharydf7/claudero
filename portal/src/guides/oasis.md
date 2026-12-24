@@ -3,7 +3,7 @@
 The only water for miles, for levels 45 to 50. Not all of it is real.
 
 The road in comes down from the [Windswept Wastes](/guide/wastes) in the north, and the way east leads to the Valley of
-Kings. The camp is where the road ends. Trademistress Ayla takes [Sun Coins](/guide/sun-coins) there, and the Bounty
+Kings. A gate in the south goes to the [Bitter Wells](/guide/wells). The camp is where the road ends. Trademistress Ayla takes [Sun Coins](/guide/sun-coins) there, and the Bounty
 Board next to her has three jobs a day.
 
 ## The pools
@@ -25,9 +25,8 @@ one more pool inside the ring of rock, far south of the camp, and that one is al
 - **Bladefins** swim in the shallows in the southwest. The first bite bleeds.
 - **Reed Sirens** hide in the reeds north of the shallows. Each one sings once when you come near, and 2 seconds later
   you're drawn to her.
-- **Mire Toads and Miasma Clouds** are few and far between.
 
-You can't fully dodge the Date Thieves, Bladefins and Mire Toads, however high your FLEE is.
+You can't fully dodge the Date Thieves and Bladefins, however high your FLEE is.
 
 ## The Grand Toad
 

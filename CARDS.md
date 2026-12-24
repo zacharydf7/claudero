@@ -640,7 +640,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Crimson Moth | The Burrow | Garment | INT +3; Immune to Sleep; Damage taken from Wind attacks -20% |
 | Broodmaw | The Burrow | Armor | VIT +4; Max HP +10%; Damage taken from Poison attacks -25% |
 | Hive Regent | The Burrow | Accessory | All stats +2; Damage taken from Insect monsters -15%; Damage against Insect monsters +15% |
-| Gravel Viper | Windswept Wastes | Shield | VIT +2; Damage taken from Poison attacks -20%; Max HP +200 |
+| Gravel Viper | The Bitter Wells | Shield | VIT +2; Damage taken from Poison attacks -20%; Max HP +200 |
 | Dune Runner | Windswept Wastes | Footgear | AGI +3; FLEE +8; Max SP +50 |
 | Gale Hound | Windswept Wastes | Accessory | AGI +2; DEX +2; Damage against Brute monsters +5% |
 | Scrub Drake | Whistling Spires | Armor | VIT +3; Damage taken from Dragon monsters -15%; Max HP +5% |
@@ -651,17 +651,19 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Galefang | Windswept Wastes | Footgear | AGI +3; Max HP +5%; When hit, 5% chance to gain ASPD +10% for 5 seconds |
 | Tempest Drake | Windswept Wastes | Shield | Damage taken from Wind attacks -25%; Damage taken from Dragon monsters -10%; MDEF +3 |
 | Gale Serpent | Windswept Wastes | Garment | AGI +3; Damage taken from Wind attacks -15%; 10% chance to cast Lightning Bolt level 5 on attack |
-| Mire Toad | Mirage Oasis | Footgear | AGI +2; Max HP +300; Damage taken from Water attacks -10% |
+| Mire Toad | The Bitter Wells | Footgear | AGI +2; Max HP +300; Damage taken from Water attacks -10% |
 | Oasis Sundew | Mirage Oasis | Headgear | Immune to Poison; VIT +2; Max HP +3% |
 | Shore Crab | Mirage Oasis | Shield | DEF +3; Damage taken from Fish monsters -15%; VIT +2 |
 | Mirage Mote | Mirage Oasis | Accessory | INT +3; MATK +3%; Max SP +5% |
 | Date Thief | Mirage Oasis | Garment | LUK +3; Perfect Dodge +3; AGI +2 |
-| Miasma Cloud | Mirage Oasis | Armor | INT +2; MDEF +5; Damage taken from Poison attacks -15% |
+| Miasma Cloud | The Bitter Wells | Armor | INT +2; MDEF +5; Damage taken from Poison attacks -15% |
 | Reed Siren (chase) | Mirage Oasis | Accessory | INT +3; Cast time -5%; Magic attacks have a 10% chance to put the target to Sleep |
 | Bladefin (chase) | Mirage Oasis | Weapon | Damage against Fire monsters +25%; ATK +10 |
 | Grand Toad | Mirage Oasis | Armor | STR +4; HIT +15; Max HP +5%; Attacks have a 10% chance to Poison the target |
 | Oasis Leviathan | Mirage Oasis | Garment | DEX +4; FLEE +12; When hit, 10% chance to gain FLEE +30 for 5 seconds |
 | Old Sawtooth | Mirage Oasis | Weapon | STR +3; Damage against Water monsters +30%; Attacks have a 10% chance to Stun the target |
+| Bitter Leech | The Bitter Wells | Footgear | VIT +2; Max HP +300; Attacks have a 3% chance to drain 5% of damage dealt as HP |
+| Deepdrinker | The Bitter Wells | Armor | VIT +4; Max HP +10%; Damage taken from Poison attacks -20% |
 | Tomb Legionnaire | Valley of Kings | Accessory | STR +2; Max HP +200; Damage taken from Undead monsters -10% |
 | Bone Archer | Valley of Kings | Garment | Damage taken from ranged physical attacks -10%; DEX +2; AGI +1 |
 | Burial Doll | Valley of Kings | Accessory | INT +2; DEX +2; Max SP +100 |
@@ -1079,8 +1081,8 @@ cards and the bonus.
 | Rites of the Embalmer | Embalmer's Crypt | Embalmer's Acolyte, Sun Priest, Bound Servant | Cast time -10%, SP cost -10%, INT +2 |
 | Canyon Hunter | Chittering Canyon | Canyon Chitterer, Cliff Hornet, Shellback Beetle | HIT +10, FLEE +10, damage against Insect monsters +10% |
 | Hive Guard | The Burrow | Burrow Roller, Hive Drone, Hive Soldier | DEF +5, ATK +5%, damage taken from Insect monsters -10% |
-| Wastes Wanderer | Windswept Wastes, Whistling Spires | Gravel Viper, Scrub Drake, Sky Drake | AGI +3, Max HP +8%, damage taken from Wind attacks -10% |
-| Oasis Dweller | Mirage Oasis | Mire Toad, Shore Crab, Date Thief | Max HP +8%, DEF +3, damage taken from Water attacks -10% |
+| Wastes Wanderer | Windswept Wastes, Whistling Spires, the Bitter Wells | Gravel Viper, Scrub Drake, Sky Drake | AGI +3, Max HP +8%, damage taken from Wind attacks -10% |
+| Oasis Dweller | Mirage Oasis, the Bitter Wells | Mire Toad, Shore Crab, Date Thief | Max HP +8%, DEF +3, damage taken from Water attacks -10% |
 | Valley Delver | Valley of Kings | Tomb Legionnaire, Bone Archer, Tomb Wraith | Max HP +8%, damage against Undead monsters +10%, damage taken from Undead monsters -10% |
 | Descent Walker | Sun King's Descent | Ember Wisp, Cinder Scorpion, Furnace Hound | Max HP +8%, damage taken from Fire attacks -10%, damage against Demon monsters +10% |
 | Sun Court | Sun King's Sanctum | Sun Courtier, Gilded Sentinel, Royal Mummy | Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10% |

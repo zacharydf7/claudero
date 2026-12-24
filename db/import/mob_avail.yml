@@ -1639,3 +1639,7 @@ Body:
     Sprite: CH1_MD_HEMEL
   - Mob: A2_SPIREWING
     Sprite: FIRE_CONDOR
+  - Mob: A2_BITTER_LEECH
+    Sprite: FACEWORM_LARVA
+  - Mob: A2_DEEPDRINKER
+    Sprite: FACEWORM_QUEEN_B

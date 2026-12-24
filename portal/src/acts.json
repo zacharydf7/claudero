@@ -5657,6 +5657,19 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 92053,
+     "title": "Sweet Water",
+     "kind": "side",
+     "daily": null,
+     "giver": "Yusra",
+     "place": "The Bitter Wells",
+     "area": "The Bitter Wells",
+     "description": "One of the five Bitter Wells still has sweet water at the bottom. Yusra gave you four signs to find it by, and they're in this log. Fill her jar there and carry it to Trademistress Ayla at the Mirage Oasis, on foot. A hit spills one of its five cups. If you teleport or fall, the jar stays where you were, and your minimap shows it. If it runs dry, fill it again at the same well.",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [

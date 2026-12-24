@@ -710,6 +710,9 @@ Body:
     Title: Sticky Fingers
   - Id: 92052
     Title: Which Water?
+  # The Bitter Wells (npc/custom/bitter_wells.txt).
+  - Id: 92053
+    Title: Sweet Water
   # Act 3's side quests (npc/custom/act3_side.txt).
   - Id: 93001
     Title: The Antivenom
@@ -1152,6 +1155,16 @@ Body:
     Title: "A Warm Coin"
   - Id: 97026
     Title: "The Sun Road: Six Plates"
+  - Id: 97033
+    Title: "Sweet Water: Yusra's Signs"
+  - Id: 97032
+    Title: "Sweet Water: Yusra's Signs"
+  - Id: 97031
+    Title: "Sweet Water: Yusra's Signs"
+  - Id: 97030
+    Title: "Sweet Water: Yusra's Signs"
+  - Id: 97029
+    Title: "Sweet Water: Yusra's Signs"
   - Id: 97028
     Title: "Whispers: The Names"
   - Id: 97027

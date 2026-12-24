@@ -89,6 +89,11 @@ def guarded_indexes(text):
             for index in re.finditer(r'[$@.\'\w]\[([^\[\]]* - \d[^\[\]]*)\]', choice[0])]
 
 
+def unit_fields(text):
+    """The names getmonsterinfo(), getunitdata and setunitdata are given. One the server doesn't have reads as 0."""
+    return set(re.findall(r'(?:getmonsterinfo\([^,;]*, |\[|setunitdata[ (][^,;]*, )(U?MOB_\w+)', text))
+
+
 def lasting_statuses():
     """The statuses sc_end refuses to end."""
     statuses = (ROOT / 'db/re/status.yml').read_text(encoding='utf-8').split('\n  - Status: ')[1:]
@@ -97,6 +102,13 @@ def lasting_statuses():
 
 
 class ScriptTrapTests(unittest.TestCase):
+    def test_scripts_should_not_name_a_monsters_field_when_the_server_has_none_by_that_name(self):
+        exported = (ROOT / 'src/map/script_constants.hpp').read_text(encoding='utf-8')
+        known = set(re.findall(r'\bexport_(?:deprecated_)?constant2?\("?(U?MOB_\w+)', exported))
+        self.assertEqual(unit_fields('getmonsterinfo(31005, MOB_NONE); .@mob[UMOB_HP];'), {'MOB_NONE', 'UMOB_HP'})
+        for path in SCRIPTS:
+            self.assertEqual(unit_fields(path.read_text(encoding='utf-8')) - known, set(), path.name)
+
     def test_scripts_should_not_sc_end_a_status_when_the_server_refuses_to_end_it(self):
         lasting = lasting_statuses()
         self.assertIn('SC_ALL_RIDING', lasting)
