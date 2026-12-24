@@ -405,4 +405,6 @@ test("ascendancyGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {
     assert.deepEqual(said.split(", "),
       data.nodes.slice(p * 5, p * 5 + 5).map((node) => nodeText(node, node.max).toLowerCase()), path);
   });
+  assert.deepEqual(text.split("\n").filter((line) => /^\| \w+ \| \d/.test(line)), data.keystones.map((key, k) =>
+    `| ${data.paths[Math.floor(k / 6)]} | ${data.keyAt[Math.floor(k % 6 / 2)]} | **${key.name}** | ${key.text} |`));
 });

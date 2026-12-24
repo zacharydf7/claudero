@@ -324,6 +324,11 @@ int32 battle_damage(block_list *src, block_list *target, int64 damage, int16 div
 	if (isspdamage)
 		return status_zap(target, 0, damage, 0);
 
+	// Only an attack's blow that lands is put off, so not one that Devotion, Magic Rod or a reflection took.
+	if (map_session_data* tsd = BL_CAST(BL_PC, target); tsd != nullptr && src != nullptr && src != target
+		&& attack_type != 0 && dmg_lv > ATK_BLOCK)
+		damage = keystone_bleed(*tsd, damage);
+
 	int32 dmg_change = 0;
 	map_session_data* sd = nullptr;
 
@@ -3195,6 +3200,9 @@ static bool is_attack_critical(struct Damage* wd, block_list *src, const block_l
 			return true;
 	}
 
+	if (const map_session_data* sd = BL_CAST(BL_PC, src); sd != nullptr && keystone_sure_critical(*sd))
+		return true;
+
 	if( skill_id && !skill_get_nk(skill_id,NK_CRITICAL) )
 		return false;
 
@@ -3413,6 +3421,10 @@ static bool is_attack_hitting(struct Damage* wd, block_list *src, block_list *ta
 	if (is_attack_critical(wd, src, target, skill_id, skill_lv, false))
 		return true;
 	else if(sd && sd->bonus.perfect_hit > 0 && rnd()%100 < sd->bonus.perfect_hit)
+		return true;
+	else if (sd != nullptr && keystone_has(*sd, KEY_SURE_HAND))
+		return true;
+	else if (const map_session_data* tsd = BL_CAST(BL_PC, target); tsd != nullptr && keystone_has(*tsd, KEY_SURE_HAND))
 		return true;
 	else if (sc && sc->getSCE(SC_FUSION))
 		return true;
@@ -5597,7 +5609,8 @@ static struct Damage battle_calc_weapon_attack(block_list *src, block_list *targ
 	tsd = BL_CAST(BL_PC, target);
 
 	//Check for Lucky Dodge
-	if ((!skill_id || skill_id == PA_SACRIFICE) && tstatus->flee2 && rnd()%1000 < tstatus->flee2) {
+	if ((!skill_id || skill_id == PA_SACRIFICE) && tstatus->flee2 && !(tsd != nullptr && keystone_has(*tsd, KEY_SURE_HAND))
+		&& rnd()%1000 < tstatus->flee2) {
 		wd.type = DMG_LUCY_DODGE;
 		wd.dmg_lv = ATK_LUCKY;
 		if(wd.div_ < 0)
@@ -5821,9 +5834,14 @@ static struct Damage battle_calc_weapon_attack(block_list *src, block_list *targ
 #ifdef RENEWAL
 	if (is_attack_critical(&wd, src, target, skill_id, skill_lv, false)) {
 		if (sd) { //Check for player so we don't crash out, monsters don't have bonus crit rates [helvetica]
-			wd.damage = (int64)floor((float)((wd.damage * (1.4f + (0.01f * sstatus->crate)))));
+			float bonus = 1.4f + (0.01f * sstatus->crate);
+
+			// Loaded Dice: one critical in five adds the critical's own bonus twice.
+			if (keystone_has(*sd, KEY_LOADED_DICE) && rnd()%5 == 0)
+				bonus += bonus - 1.f;
+			wd.damage = (int64)floor((float)(wd.damage * bonus));
 			if (is_attack_left_handed(src, skill_id))
-				wd.damage2 = (int64)floor((float)((wd.damage2 * (1.4f + (0.01f * sstatus->crate)))));
+				wd.damage2 = (int64)floor((float)(wd.damage2 * bonus));
 		} else
 			wd.damage = (int64)floor((float)(wd.damage * 1.4f));
 
@@ -6421,7 +6439,10 @@ struct Damage battle_calc_magic_attack(block_list *src,block_list *target,uint16
 			}
 		}
 
-		if (!nk[NK_IGNOREELEMENT])
+		// Pure Force: nothing resists the caster's elements, and nothing is weak to them.
+		const bool pure_force = sd != nullptr && keystone_has(*sd, KEY_PURE_FORCE);
+
+		if (!nk[NK_IGNOREELEMENT] && !pure_force)
 			ad.damage = battle_attr_fix(src, target, ad.damage, s_ele, tstatus->def_ele, tstatus->ele_lv);
 
 #ifndef RENEWAL
@@ -6438,7 +6459,7 @@ struct Damage battle_calc_magic_attack(block_list *src,block_list *target,uint16
 					else
 						ad.damage = 0;
 				}
-				else
+				else if (!pure_force)
 					// Grand Cross on target applies attr_fix, then cardfix and then attr_fix a second time
 					ad.damage = battle_attr_fix(src, target, ad.damage, s_ele, tstatus->def_ele, tstatus->ele_lv);
 				break;
@@ -6979,15 +7000,25 @@ struct Damage battle_calc_attack(int32 attack_type,block_list *bl,block_list *ta
 
 	map_session_data *sd = BL_CAST(BL_PC, bl);
 
+	// Custom: scripts read the element of the last hit on a monster (UMOB_HITELEMENT). battle_delay_damage keeps it for
+	// a hit that lands later. Soft Spot, which reads it below, works on monsters only.
+	mob_data* tmd = BL_CAST(BL_MOB, target);
+	int32 element = ELE_NEUTRAL;
+
+	if (tmd != nullptr && d.damage + d.damage2 > 0) {
+		element = battle_get_attack_element(d, *bl, *target, skill_id, skill_lv, attack_type);
+		tmd->hit_ele = static_cast<uint8>(element);
+	}
+
+	if (bl != target) {
+		if (map_session_data* tsd = BL_CAST(BL_PC, target); tsd != nullptr)
+			keystone_struck(*tsd, *bl, d);
+		if (sd != nullptr)
+			keystone_strike(*sd, *target, d, attack_type, element);
+	}
+
 	if (sd && d.damage + d.damage2 > 1)
 		battle_vanish_damage(sd, target, d.flag);
-
-	// Custom: scripts read the element of the last hit on a monster (UMOB_HITELEMENT). battle_delay_damage keeps it for
-	// a hit that lands later.
-	mob_data* tmd = BL_CAST(BL_MOB, target);
-
-	if (tmd != nullptr && d.damage + d.damage2 > 0)
-		tmd->hit_ele = static_cast<uint8>(battle_get_attack_element(d, *bl, *target, skill_id, skill_lv, attack_type));
 
 	// Custom: a blank tag (SC_RELIC_RULE's 64, npc/custom/unlit_forge.txt) comes off with any blow its wearer lands, so
 	// @TagBlow tells its script of one. The slain's Warlock's weapon (128, npc/custom/restless_hall.txt) notes one blow

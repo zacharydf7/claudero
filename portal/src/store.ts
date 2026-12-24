@@ -44,6 +44,8 @@ export interface OwnParagonCharacter extends ParagonCharacter {
   resets: number;
   paid: number;
   week: number;
+  /** A bit for each keystone held (ParagonKeys). */
+  keys: number;
 }
 
 /**
@@ -53,7 +55,7 @@ export interface OwnParagonCharacter extends ParagonCharacter {
 export interface WebRequest {
   id: number;
   charId: number;
-  kind: "ParagonSpend" | "ParagonReset" | "ShardBuy" | "ShardUp" | "StoneSell" | "StoneMarks"
+  kind: "ParagonSpend" | "ParagonReset" | "ParagonKey" | "ShardBuy" | "ShardUp" | "StoneSell" | "StoneMarks"
     | "UniqueBuy" | "Refine" | "Reforge" | "Fuse" | "PullCards" | "Salvage" | "SalvageOne" | "Craft" | "CraftKeep" | "Reset"
     | "StatUp"
     | "SkillUp" | "SkillPlan" | "AlbumRegister" | "AlbumRank" | "AlbumTrade" | "AlbumSalvage"

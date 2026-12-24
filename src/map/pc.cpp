@@ -4370,6 +4370,13 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.order_refused = max(sd->bonus.order_refused, val);
 			break;
+		case SP_KEYSTONE: // bonus bKeystone,n;
+			if (sd->state.lr_flag == LR_FLAG_ARROW || val < 0 || val >= KEY_MAX)
+				break;
+			sd->bonus.keystones |= 1u << val;
+			if (val == KEY_UNFLINCHING)
+				sd->special_state.no_walk_delay = 1;
+			break;
 		case SP_BREAK_WEAPON_RATE:
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.break_weapon_rate+=val;
@@ -7918,6 +7925,9 @@ int32 pc_get_skillcooldown( const map_session_data* sd, uint16 skill_id, uint16 
 		}
 	}
 
+	if (cooldown >= KEY_EARLY_BELL_MS && keystone_has(*sd, KEY_EARLY_BELL))
+		cooldown = cooldown * 3 / 4;
+
 	return max(0, cooldown);
 }
 
@@ -10453,6 +10463,8 @@ int32 pc_dead(map_session_data *sd,block_list *src)
 	int32 i=0,k=0;
 	t_tick tick = gettick();
 	struct map_data *mapdata = map_getmapdata(sd->m);
+
+	sd->keystone.bleed = {}; // What Slow to Bleed put off doesn't follow the character back to life.
 
 	// Activate Steel body if a super novice dies at 99+% exp [celest]
 	// Super Novices have no kill or die functions attached when saved by their angel

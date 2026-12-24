@@ -609,6 +609,7 @@ bool skill_check_unit_movepos(uint8 check_flag, block_list *bl, int16 dst_x, int
 void skill_getareachar_skillunit_visibilty(skill_unit *su, enum send_target target);
 void skill_getareachar_skillunit_visibilty_single(skill_unit *su, block_list *bl);
 
+int32 skill_get_fixed_cast( uint16 skill_id, uint16 skill_lv );
 int32 skill_castfix(block_list *bl, uint16 skill_id, uint16 skill_lv);
 int32 skill_castfix_sc(block_list *bl, double time, uint8 flag);
 #ifdef RENEWAL_CAST

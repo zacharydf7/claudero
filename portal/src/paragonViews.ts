@@ -2,7 +2,8 @@ import { html, raw } from "hono/html";
 import { jobName } from "./jobs.ts";
 import { nodeIcon } from "./icons.ts";
 import {
-  FREE_RESETS, nextLevelAt, nodeText, resetCost, topLevel, type ParagonData,
+  FREE_RESETS, keystoneNeeds, keystonesHeld, nextLevelAt, nodeText, pathPoints, resetCost, topLevel, withKeystone,
+  type ParagonData,
 } from "./paragon.ts";
 import type { OwnParagonCharacter, WebRequest } from "./store.ts";
 import { classIcon, count, FLOURISH, powerText, REACHING_PARAGON, time } from "./views.ts";
@@ -115,6 +116,22 @@ const STYLE = `
   .paragon button.busy::after { content: ""; position: absolute; inset: 0; margin: auto; width: .8rem; height: .8rem;
     border: 2px solid #fff; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
+  .keystones { padding: .5rem .55rem .6rem; background: color-mix(in srgb, var(--gold) 6%, transparent); }
+  .keystones h4 { margin: 0 0 .15rem; font: 400 1rem var(--serif); color: var(--navy); }
+  .keystones .key-at { margin: .45rem 0 .25rem; font-size: .76rem; color: var(--muted); }
+  .keystones form { margin: 0 0 .3rem; }
+  .paragon button.keystone { display: block; width: 100%; padding: .4rem .55rem; border-radius: 8px; text-align: left;
+    font-size: .8rem; font-weight: 400; line-height: 1.35; color: var(--text); background: var(--card);
+    border: 1px solid var(--parchment-edge); box-shadow: none; }
+  .paragon button.keystone strong { display: block; color: var(--navy); }
+  .paragon button.keystone:hover:not(:disabled) { border-color: var(--gold); }
+  .paragon button.keystone:disabled { opacity: .85; border-style: dashed; }
+  .paragon button.keystone.held { border: 2px solid var(--gold); opacity: 1;
+    background: color-mix(in srgb, var(--gold) 16%, var(--card)); }
+  .paragon button.keystone.held strong::after { content: " \\2713"; color: var(--gold); }
+  .paragon button.keystone.busy { color: transparent; }
+  .paragon button.keystone.busy strong { color: transparent; }
+  .paragon button.keystone.busy::after { border-color: var(--navy); border-right-color: transparent; }
   details.log { margin-top: .9rem; font-size: .88rem; }
   details.log summary { cursor: pointer; color: var(--muted); }
   details.log ul { list-style: none; padding: 0; margin: .4rem 0 0; }
@@ -175,6 +192,20 @@ const SCRIPT = `(() => {
       many.querySelector("button").setAttribute("aria-label",
         "Spend " + most + " points on " + node.dataset.text.replace("%d", step) + " per point");
     });
+    // A keystone can be taken with the points in its path and one of the places left, or the other one's place.
+    const held = card.querySelectorAll(".keystone.held").length;
+    card.querySelector(".keys-held").textContent = held;
+    card.querySelectorAll(".key-row").forEach((row) => {
+      const points = [...row.closest(".path").querySelectorAll(".node")]
+        .reduce((sum, node) => sum + Number(node.dataset.points), 0);
+      const room = held < Number(card.dataset.keys) || row.querySelector(".held");
+      row.querySelectorAll(".keystone").forEach((button) => {
+        const on = button.classList.contains("held");
+        button.disabled = !on && (points < Number(row.dataset.at) || !room);
+        button.setAttribute("aria-pressed", on);
+        button.form.elements.take.value = on ? 0 : 1;
+      });
+    });
   };
   const sending = new Map();
   const clicks = new Map();
@@ -230,7 +261,12 @@ const SCRIPT = `(() => {
       card.dataset.free = Number(card.dataset.free) - points;
     } else if (form.classList.contains("reset")) {
       card.querySelectorAll(".node").forEach((node) => { node.dataset.points = 0; });
+      card.querySelectorAll(".keystone.held").forEach((button) => { button.classList.remove("held"); });
       card.dataset.free = card.dataset.level;
+    } else if (form.classList.contains("key")) {
+      const on = form.elements.take.value === "1";
+      form.closest(".key-row").querySelectorAll(".held").forEach((button) => { button.classList.remove("held"); });
+      form.querySelector(".keystone").classList.toggle("held", on);
     }
     settle(card);
     // Until the site has the click, the clicked button spins, shown even if the click used up what it spends, and
@@ -310,15 +346,23 @@ function paragonNode(c: OwnParagonCharacter, data: ParagonData, index: number, f
 /**
  * The character's board as it will be once the game applies its waiting `requests` (newest first, as the store gives
  * them), worked out as the game does: oldest first, a reset clears the board, and a spend adds what fits in the points
- * left and the node's room. `queued` holds each node's points still waiting.
+ * left and the node's room, and a keystone is taken or let go of (withKeystone). `queued` holds each node's points still
+ * waiting.
  */
 function plannedBoard(c: OwnParagonCharacter, data: ParagonData, level: number, requests: WebRequest[]) {
   const ranks = data.nodes.map((_, i) => c.ranks[i] ?? 0);
   const queued = ranks.map(() => 0);
+  let keys = c.keys;
   for (const request of requests.filter((r) => r.state === "pending").reverse()) {
     if (request.kind === "ParagonReset") {
       ranks.fill(0);
       queued.fill(0);
+      keys = 0;
+      continue;
+    }
+    if (request.kind === "ParagonKey") {
+      const [key, take] = request.arg.split(",").map(Number);
+      keys = withKeystone(data, keys, ranks, key, take === 1);
       continue;
     }
     const [node, want] = request.arg.split(",").map(Number);
@@ -327,7 +371,39 @@ function plannedBoard(c: OwnParagonCharacter, data: ParagonData, level: number, 
     ranks[node] += add;
     queued[node] += add;
   }
-  return { ranks, queued };
+  return { ranks, queued, keys };
+}
+
+/** What a waiting request will do, for the queue. */
+function requestText(request: WebRequest, data: ParagonData) {
+  if (request.kind === "ParagonReset") return "Reset every point";
+  const [index, amount] = request.arg.split(",").map(Number);
+  if (request.kind === "ParagonKey") return `${amount ? "Take" : "Let go of"} ${data.keystones[index].name}`;
+  return `${amount} ${amount === 1 ? "point" : "points"} on ${nodeText(data.nodes[index], 1)} per point`;
+}
+
+/** A path's keystones: two to choose from at each of the board's thresholds, `inPath` points into it. */
+function pathKeystones(c: OwnParagonCharacter, data: ParagonData, path: number, inPath: number, keys: number) {
+  const perPath = 2 * data.keyAt.length;
+  const full = keystonesHeld(data, keys).length >= data.keyMost;
+  return html`<div class="keystones"><h4>Keystones</h4>
+    ${data.keyAt.map((at, row) => {
+      const pair = [0, 1].map((side) => perPath * path + 2 * row + side);
+      const open = inPath >= at && (!full || pair.some((key) => keys & 1 << key));
+      return html`<div class="key-row" data-at="${at}">
+        <div class="key-at">At ${at} points, one of:</div>
+        ${pair.map((key) => {
+          const held = (keys & 1 << key) !== 0;
+          return html`<form class="key" method="post" action="/ascendancy/${c.charId}/key">
+            <input type="hidden" name="key" value="${key}"><input type="hidden" name="take" value="${held ? 0 : 1}">
+            <button class="keystone${held ? " held" : ""}" type="submit" aria-pressed="${held}"${
+              held || open ? "" : raw(" disabled")}><strong>${data.keystones[key].name}</strong>
+              ${data.keystones[key].text}</button>
+          </form>`;
+        })}
+      </div>`;
+    })}
+  </div>`;
 }
 
 /** An offline character's waiting requests, oldest first, each with a button that takes it back. */
@@ -338,11 +414,10 @@ function queuePanel(c: OwnParagonCharacter, data: ParagonData, waiting: WebReque
   return html`<div class="queue">
     <p><strong>Waiting for ${c.name} to log in.</strong> The board below shows these as done already.</p>
     <ul>${[...waiting].reverse().map((r) => {
-      const [node, points] = r.arg.split(",").map(Number);
-      const text = r.kind === "ParagonReset" ? "Reset every point"
-        : `${points} ${points === 1 ? "point" : "points"} on ${nodeText(data.nodes[node], 1)} per point`;
+      const text = requestText(r, data);
       return html`<li><span>${text}</span>${cancel("Take back", r.id,
-        r.kind === "ParagonReset" ? `Take back ${c.name}'s reset` : `Take back ${text} for ${c.name}`)}</li>`;
+        r.kind === "ParagonReset" ? `Take back ${c.name}'s reset`
+          : r.kind === "ParagonKey" ? `Take back ${c.name}'s keystone change: ${text}` : `Take back ${text} for ${c.name}`)}</li>`;
     })}</ul>
     ${waiting.length > 1 ? cancel("Take back all", null, `Take back all of ${c.name}'s waiting changes`) : ""}
   </div>`;
@@ -355,7 +430,7 @@ function queuePanel(c: OwnParagonCharacter, data: ParagonData, waiting: WebReque
 export function paragonCard(c: OwnParagonCharacter, data: ParagonData, requests: WebRequest[], marks: number,
   nowSeconds: number, waiting: boolean) {
   const level = c.level;
-  const { ranks, queued } = plannedBoard(c, data, level, requests);
+  const { ranks, queued, keys } = plannedBoard(c, data, level, requests);
   const spent = ranks.reduce((sum, points) => sum + points, 0);
   const free = Math.max(0, level - spent);
   const perPath = data.nodes.length / data.paths.length;
@@ -364,7 +439,8 @@ export function paragonCard(c: OwnParagonCharacter, data: ParagonData, requests:
   const pending = c.online ? [] : requests.filter((r) => r.state === "pending");
   const shown = requests.filter((r) => !pending.includes(r)).slice(0, REQUESTS_SHOWN);
   return html`<section class="pchar" id="c${c.charId}" data-char="${c.charId}" data-name="${c.name}"
-    data-online="${c.online ? 1 : 0}" data-level="${level}" data-free="${free}" data-waiting="${waiting ? 1 : 0}">
+    data-online="${c.online ? 1 : 0}" data-level="${level}" data-free="${free}" data-keys="${data.keyMost}"
+    data-waiting="${waiting ? 1 : 0}">
     <div class="pchar-head">
       <h2>${classIcon(c.classId)}${c.name}</h2>
       <span class="facts">${jobName(c.classId)}, Ascendancy level ${level} of ${top}${powerText(c.power)}${
@@ -374,15 +450,17 @@ export function paragonCard(c: OwnParagonCharacter, data: ParagonData, requests:
       ? `The next Ascendancy level comes at base level ${nextLevelAt(data, level)}.` : "At the highest Ascendancy level."}</p>
     <div class="points-row">
       <p><strong class="free">${free}</strong> <span class="free-word">${free === 1 ? "point" : "points"}</span> to
-        spend, <span class="spent">${spent}</span> of ${level} spent.</p>
+        spend, <span class="spent">${spent}</span> of ${level} spent. Keystones held: <span class="keys-held">${
+        keystonesHeld(data, keys).length}</span> of ${data.keyMost}.</p>
       ${spent
         ? html`<details class="reset">
             <summary>Reset Points</summary>
             <div class="pop">
               <p>${cost
-                ? `Resetting gives back every point for ${cost} Marks. You have ${count(marks)}.`
-                : !data.fees ? "Resetting gives back every point. It's free."
-                : `Resetting gives back every point. It's free ${FREE_RESETS - c.resets} more
+                ? `Resetting gives back every point and clears your keystones, for ${cost} Marks. You have ${
+                  count(marks)}.`
+                : !data.fees ? "Resetting gives back every point and clears your keystones. It's free."
+                : `Resetting gives back every point and clears your keystones. It's free ${FREE_RESETS - c.resets} more
                   ${FREE_RESETS - c.resets === 1 ? "time" : "times"}, then it costs Marks.`}</p>
               <form class="reset" method="post" action="/ascendancy/${c.charId}/reset">
                 <input type="hidden" name="cost" value="${cost}">
@@ -394,13 +472,14 @@ export function paragonCard(c: OwnParagonCharacter, data: ParagonData, requests:
     </div>
     ${pending.length ? queuePanel(c, data, pending) : ""}
     <div class="paths">${data.paths.map((path, p) => {
-      const inPath = ranks.slice(perPath * p, perPath * (p + 1)).reduce((sum, points) => sum + (points ?? 0), 0);
+      const inPath = pathPoints(data, ranks, p);
       // Each path's header takes its color and its icon in static/paragon from its name.
       return html`<div class="path ${path.toLowerCase()}">
         <h3><img src="/static/paragon/${path.toLowerCase()}.png" alt="">${path}
           <small class="path-points">(${inPath} ${inPath === 1 ? "point" : "points"})</small></h3>
         ${Array.from({ length: perPath }, (_, i) => paragonNode(c, data, perPath * p + i, free, ranks[perPath * p + i],
           queued[perPath * p + i]))}
+        ${pathKeystones(c, data, p, inPath, keys)}
       </div>`;
     })}</div>
     ${shown.length
@@ -442,8 +521,9 @@ export function paragonPage(characters: OwnParagonCharacter[], data: ParagonData
         <h2><img src="/static/paragon/emblem.png" alt="" width="51" height="26">Your Ascendancy</h2>
         <img class="chibis" src="/static/paragon/chibis.jpg" alt="">
         <p>${REACHING_PARAGON} It gains an Ascendancy level for every ${data.every} base levels past ${data.from}, and
-          each Ascendancy level gives a point to spend on the board's five paths. Spend points here or with @ascendancy in
-          the game.</p>
+          each Ascendancy level gives a point to spend on the board's five paths. At ${data.keyAt[0]}, ${data.keyAt[1]} and
+          ${data.keyAt[2]} points a path opens a choice of two keystones, rules that change how you play; you can hold
+          ${data.keyMost} in all, and changing them is free. Spend points here or with @ascendancy in the game.</p>
         <img class="crystal" src="/static/paragon/crystal.jpg" alt="">
       </section>
       ${error ? html`<p class="error">${error}</p>` : ""}

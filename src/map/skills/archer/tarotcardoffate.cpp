@@ -42,7 +42,10 @@ void SkillTarotCardOfFate::castendNoDamageId(block_list *src, block_list *target
 		return;
 	}
 
-	status_zap(src, 0, skill_get_sp(getSkillId(), skill_lv)); // Consume SP only on success.
+	const int32 sp = skill_get_sp(getSkillId(), skill_lv);
+	const int32 blood = sd != nullptr && !sd->state.autocast ? keystone_blood(*sd, sp) : 0;
+
+	status_zap(src, blood, blood > 0 ? 0 : sp); // Consume SP only on success.
 	int32 card = skill_tarotcard(src, target, getSkillId(), skill_lv, tick); // Actual effect is executed here.
 	clif_specialeffect((card == 6) ? src : target, EF_TAROTCARD1 + card - 1, AREA);
 	clif_skill_nodamage(src, *target, getSkillId(), skill_lv);

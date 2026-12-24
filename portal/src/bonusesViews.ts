@@ -9,7 +9,7 @@ import {
   bestiaryTier, devotedCounts, mapStars, streakBonus, streakLeft, type JournalData, type JournalRecord,
 } from "./journal.ts";
 import { meter, REGION_NAMES } from "./journalViews.ts";
-import { type ParagonData, topLevel } from "./paragon.ts";
+import { keystonesHeld, type ParagonData, topLevel } from "./paragon.ts";
 import type { AccountCharacter, OwnParagonCharacter, Streak } from "./store.ts";
 import { count, REACHING_PARAGON } from "./views.ts";
 
@@ -148,11 +148,14 @@ function paragonCard(paragon: ParagonData, view: BonusesView) {
   const spent = view.paragon.ranks.reduce((sum, rank) => sum + rank, 0);
   const most = paragon.nodes.reduce((sum, node) => sum + node.max, 0);
   const bonuses = paragonBonuses(paragon, view.paragon.ranks);
+  const held = keystonesHeld(paragon, view.paragon.keys);
   return html`<section class="card"><h3>Ascendancy board</h3>
     <div><strong>${name}: Ascendancy level ${level}</strong> of ${topLevel(paragon, view.paragon.classId)}</div>
     ${meter(spent, most, `${spent} of ${most} points spent`)}
     <div class="muted">${spent} of ${most} points spent, ${Math.max(0, level - spent)} to spend.</div>
     ${bonuses.length ? html`<ul>${bonuses.map((text) => html`<li>${text}</li>`)}</ul>` : ""}
+    ${held.length ? html`<div><strong>Keystones</strong></div>
+      <ul>${held.map((key) => html`<li><strong>${key.name}:</strong> ${key.text}</li>`)}</ul>` : ""}
     <p><a href="/ascendancy">Spend points on the Ascendancy page</a></p>
   </section>`;
 }

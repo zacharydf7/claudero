@@ -350,15 +350,17 @@ export class MariaDbStore implements Store {
     if (!rows.length) return [];
     const [variables] = await this.pool.query<RowDataPacket[]>(
       "SELECT char_id, `key`, `index`, value FROM char_reg_num "
-      + "WHERE `key` IN ('ParagonRank', 'ParagonResets', 'ParagonPaid', 'ParagonWeek') AND char_id IN (?)",
+      + "WHERE `key` IN ('ParagonRank', 'ParagonResets', 'ParagonPaid', 'ParagonWeek', 'ParagonKeys') "
+      + "AND char_id IN (?)",
       [rows.map((row) => row.charId)]);
     return rows.map((row) => {
-      const character: OwnParagonCharacter = { ...row, resets: 0, paid: 0, week: 0 };
+      const character: OwnParagonCharacter = { ...row, resets: 0, paid: 0, week: 0, keys: 0 };
       for (const v of variables.filter((v) => v.char_id === row.charId)) {
         if (v.key === "ParagonRank") character.ranks[v.index] = Number(v.value);
         else if (v.key === "ParagonResets") character.resets = Number(v.value);
         else if (v.key === "ParagonPaid") character.paid = Number(v.value);
-        else character.week = Number(v.value);
+        else if (v.key === "ParagonWeek") character.week = Number(v.value);
+        else character.keys = Number(v.value);
       }
       return character;
     });

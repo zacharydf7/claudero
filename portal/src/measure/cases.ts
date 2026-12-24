@@ -38,6 +38,8 @@ export type BenchCase = {
   stance?: string;
   /** A skill cast before each action, whose damage counts too. */
   pre?: string;
+  /** What the case's keystone does to the damage, which the calculator leaves out. */
+  factor?: number;
 };
 
 const DUMMY_10 = 2408;
@@ -302,6 +304,12 @@ export const CASES: BenchCase[] = [
   { name: "highwizard-crasher", build: { ...wizard, job: 4010, skills: { HW_MAGICCRASHER: 1 } }, monster: DUMMY_10,
     skill: "HW_MAGICCRASHER", level: 1, actions: 25, wait: 1500 },
   ...CAPPED,
+  // Ascendancy keystones (src/map/keystone.hpp), in e_keystone's order from 0.
+  ...Object.entries({ "single-combat": [2, 1.1], "full-vessel": [28, 1.08] }).map(([name, [key, factor]]) => ({
+    name: `keystone-${name}`, build: knight, monster: DUMMY_10, bonus: `bonus bKeystone,${key};`, factor, actions: 25,
+    wait: 1200 })),
+  { name: "keystone-long-fuse", build: wizard, monster: DUMMY_10, skill: "MG_FIREBOLT", level: 10,
+    bonus: "bonus bKeystone,9;", factor: 1.3, actions: 15, wait: 8000 },
   // The account layer: 18% from the Blacksmith and Star Gladiator lines, then 33% with the Gunslinger line's critical
   // damage, of which 20% counts.
   { name: "account-mastery", build: { ...knight, mastery: rank3(8, 12) }, monster: DUMMY_10, actions: 25, wait: 1200 },

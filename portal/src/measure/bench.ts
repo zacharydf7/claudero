@@ -73,7 +73,7 @@ export function expected(game: Game, bench: BenchCase): number {
   const target = targetOf(game.monster(bench.monster));
   const skill = bench.skill ? skillModel(bench.skill) : undefined;
   const before = bench.pre ? expectedDamage(game, status, target, skillModel(bench.pre), build.skills[bench.pre]) : 0;
-  return before + expectedDamage(game, status, target, skill, bench.level ?? 1);
+  return (bench.factor ?? 1) * (before + expectedDamage(game, status, target, skill, bench.level ?? 1));
 }
 
 /** Makes the build as a character on its own account, which logs in as bench<id> with the password "tester". */

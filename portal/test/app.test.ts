@@ -202,6 +202,9 @@ const PARAGON: ParagonData = {
   nodes: [{ text: "STR +%d", step: 1, max: 1 }, { text: "ATK +%d", step: 1, max: 20 },
     { text: "Damage against every size +%d%", step: 1, max: 2 }, { text: "Critical damage +%d%", step: 1, max: 10 },
     { text: "ATK +%d%", step: 1, max: 2 }],
+  keyAt: [2, 4], keyMost: 1,
+  keystones: [{ name: "Opening Blow", text: "Your first hit counts more." }, { name: "Follow-Through", text: "Kills carry on." },
+    { name: "Single Combat", text: "One at a time." }, { name: "Into the Thick", text: "The more, the better." }],
 };
 
 const UNIQUES: UniqueData = { classes: ["Rune Knight", "Shadow Chaser", "Genetic"], uniques: [
@@ -212,9 +215,9 @@ const UNIQUES: UniqueData = { classes: ["Rune Knight", "Shadow Chaser", "Genetic
 
 let nextCharId = 150000;
 /** A character at Paragon for the store, offline and never reset unless `fields` says otherwise. */
-function atParagon(fields: Omit<OwnParagonCharacter, "charId" | "online" | "resets" | "paid" | "week">
+function atParagon(fields: Omit<OwnParagonCharacter, "charId" | "online" | "resets" | "paid" | "week" | "keys">
   & Partial<OwnParagonCharacter> & { accountId: number }) {
-  return { charId: nextCharId++, online: false, resets: 0, paid: 0, week: 0, ...fields };
+  return { charId: nextCharId++, online: false, resets: 0, paid: 0, week: 0, keys: 0, ...fields };
 }
 
 function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), paragon = PARAGON,
@@ -2008,6 +2011,45 @@ test("paragon_ShouldLeaveTheCharactersShardTradesAlone_WhenGivenAWaitingTrade", 
   assert.equal(store.requests.length, 1);
 });
 
+test("paragonKeystones_ShouldOfferThePairsItsPointsReach_WhenGivenACharacterHoldingOne", async () => {
+  const { get, signIn, store } = setup();
+  const you = store.accounts[0].accountId;
+  store.paragon = [atParagon({ accountId: you, name: "Mine", classId: 4008, level: 3, power: null, ranks: [1, 1],
+    charId: 7, keys: 1 << 1 })];
+  const body = await (await get("/ascendancy", await signIn())).text();
+  assert.match(body, /Keystones held: <span class="keys-held">1<\/span> of 1\./);
+  const button = (name: string) => body.match(new RegExp(`name="take" value="(\\d)">\\s*<button class="([^"]*)"[^>]*?${
+    "( disabled)?"}>\\s*<strong>${name}<`))!.slice(1);
+  assert.deepEqual(button("Follow-Through"), ["0", "keystone held", undefined]);
+  // The other one of its pair would take its place. The next pair needs 4 points.
+  assert.deepEqual(button("Opening Blow"), ["1", "keystone", undefined]);
+  assert.deepEqual(button("Single Combat"), ["1", "keystone", " disabled"]);
+});
+
+test("paragonKeystones_ShouldShowTheWaitingChoiceAsMade_WhenGivenOfflineCharacter", async () => {
+  const { get, post, signIn, store } = setup();
+  const you = store.accounts[0].accountId;
+  store.paragon = [atParagon({ accountId: you, name: "Resting", classId: 4008, level: 3, power: null, ranks: [1, 1],
+    charId: 7 })];
+  const cookie = await signIn();
+  await post("/ascendancy/7/key", { key: "0", take: "1" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[7, "ParagonKey", "0,1"]]);
+  const body = await (await get("/ascendancy/7/card", cookie)).text();
+  assert.match(body, /<span>Take Opening Blow<\/span>/);
+  assert.match(body, /<button class="keystone held"[^>]*>\s*<strong>Opening Blow</);
+});
+
+test("paragonKeystones_ShouldRefuse_WhenGivenNoKeystone", async () => {
+  const { post, signIn, store } = setup();
+  store.paragon = [atParagon({ accountId: store.accounts[0].accountId, name: "Mine", classId: 4008, level: 3,
+    power: null, ranks: [], charId: 7 })];
+  const cookie = await signIn();
+  for (const form of [{ key: "4", take: "1" }, { key: "0", take: "2" }, { take: "1" }]) {
+    assert.equal((await post("/ascendancy/7/key", form as Record<string, string>, cookie)).status, 400);
+  }
+  assert.equal(store.requests.length, 0);
+});
+
 test("paragonSpend_ShouldRefuse_WhenGivenAnotherAccountsCharacterOrNoNode", async () => {
   const { post, signIn, store } = setup();
   const you = store.accounts[0].accountId;
@@ -2055,7 +2097,7 @@ test("paragonReset_ShouldShowTheCostAndSendIt_WhenFeesAreOn", async () => {
   store.marks.set(you, 60);
   const cookie = await signIn();
   const body = await (await get("/ascendancy", cookie)).text();
-  assert.match(body, /Resetting gives back every point for 75 Marks\. You have 60\./);
+  assert.match(body, /Resetting gives back every point and clears your keystones, for 75 Marks\. You have 60\./);
   assert.match(body, /name="cost" value="75">\s*<button type="submit" disabled>Reset Paying's points/);
   assert.match(body, /It&#39;s free 2 more\s+times, then it costs Marks\./);
 
@@ -2077,7 +2119,7 @@ test("paragonReset_ShouldBeFreeAndSendIt_WhenFeesAreOff", async () => {
   store.marks.set(you, 60);
   const cookie = await signIn();
   const body = await (await get("/ascendancy", cookie)).text();
-  assert.equal(body.match(/Resetting gives back every point\. It&#39;s free\./g)?.length, 2);
+  assert.equal(body.match(/Resetting gives back every point and clears your keystones\. It&#39;s free\./g)?.length, 2);
   assert.match(body, /name="cost" value="0">\s*<button type="submit">Reset Paying's points/);
   assert.doesNotMatch(body, /Marks\. You have|then it costs Marks/);
 

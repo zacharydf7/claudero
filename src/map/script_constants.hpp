@@ -875,6 +875,7 @@
 	export_constant2("bSplitTrail", SP_SPLIT_TRAIL);
 	export_constant2("bTrapEncore", SP_TRAP_ENCORE);
 	export_constant2("bOrderRefused", SP_ORDER_REFUSED);
+	export_constant2("bKeystone", SP_KEYSTONE);
 
 	/* equip indices */
 	export_constant(EQI_COMPOUND_ON);

@@ -622,6 +622,8 @@ static TIMER_FUNC(unit_walktoxy_timer)
 	x += dx;
 	y += dy;
 	map_moveblock(bl, x, y, tick);
+	if (sd != nullptr)
+		keystone_step(*sd);
 
 	if (bl->x != x || bl->y != y || ud->walktimer != INVALID_TIMER)
 		return 0; // map_moveblock has altered the object beyond what we expected (moved/warped it)
@@ -2469,6 +2471,8 @@ int32 unit_skilluse_id2(block_list *src, int32 target_id, uint16 skill_id, uint1
 #else
 	casttime = skill_vfcastfix(src, casttime, skill_id, skill_lv);
 #endif
+	if (sd != nullptr)
+		sd->keystone.cast_start = gettick();
 
 	// Need TK_RUN or WUGDASH handler to be done before that, see bugreport:6026
 	if(!ud->state.running){
@@ -2702,6 +2706,8 @@ int32 unit_skilluse_pos2( block_list *src, int16 skill_x, int16 skill_y, uint16 
 #else
 	casttime = skill_vfcastfix(src, casttime, skill_id, skill_lv );
 #endif
+	if (sd != nullptr)
+		sd->keystone.cast_start = gettick();
 
 	ud->state.skillcastcancel = castcancel&&casttime>0?1:0;
 
@@ -3463,6 +3469,8 @@ int32 unit_skillcastcancel(block_list *bl, char type)
 	}
 
 	clif_skillcastcancel( *bl );
+	if (sd != nullptr && type&2)
+		keystone_interrupted(*sd);
 
 	return 1;
 }

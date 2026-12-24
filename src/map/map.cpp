@@ -35,6 +35,7 @@
 #include "clif.hpp"
 #include "duel.hpp"
 #include "elemental.hpp"
+#include "keystone.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
 #include "instance.hpp"
@@ -5463,6 +5464,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_homunculus();
 	do_init_mercenary();
 	do_init_elemental();
+	do_init_keystone();
 	do_init_quest();
 	do_init_achievement();
 	do_init_battleground();

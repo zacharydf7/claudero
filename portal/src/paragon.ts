@@ -2,13 +2,17 @@ import { readFileSync } from "node:fs";
 
 /** A node on the Paragon board: its text (%d is its bonus), what each point adds and the most points it takes. */
 export type ParagonNode = { text: string; step: number; max: number };
+/** A keystone: a rule a character may take at so many points in its path. */
+export type Keystone = { name: string; text: string };
 /**
  * deploy/paragon/build.py writes it to paragon.json from npc/custom/paragon.txt: the level cap, the base level Paragon
  * levels count from and how many base levels each takes (`from`, `every`), whether resets cost Marks after the free
- * ones (`fees`, 0 or 1), and the five paths and their nodes, five to a path in path order.
+ * ones (`fees`, 0 or 1), the five paths and their nodes, five to a path in path order, and the keystones. A path has two
+ * keystones for each of the points in `keyAt`, in that order, and a character holds one of the two and `keyMost` in all.
  */
 export type ParagonData = {
   cap: number; from: number; every: number; fees: number; paths: string[]; nodes: ParagonNode[];
+  keyAt: number[]; keyMost: number; keystones: Keystone[];
 };
 
 export function loadParagon(): ParagonData {
@@ -40,6 +44,34 @@ export function resetCost(c: { resets: number; paid: number; week: number }, now
   if (c.resets < FREE_RESETS) return 0;
   const week = Math.floor((nowSeconds + 3 * 86400) / 604800);
   return 50 + 25 * (c.week === week ? c.paid : 0);
+}
+
+/** The points spent on a path, from the points on each node. */
+export function pathPoints(data: ParagonData, ranks: number[], path: number): number {
+  const perPath = data.nodes.length / data.paths.length;
+  return ranks.slice(perPath * path, perPath * (path + 1)).reduce((sum, points) => sum + (points ?? 0), 0);
+}
+
+/** The points a keystone needs in its path. */
+export function keystoneNeeds(data: ParagonData, key: number): number {
+  return data.keyAt[Math.floor(key / 2) % data.keyAt.length];
+}
+
+/** The keystones held, from ParagonKeys' bits. */
+export function keystonesHeld(data: ParagonData, keys: number): Keystone[] {
+  return data.keystones.filter((_, key) => keys & 1 << key);
+}
+
+/**
+ * ParagonKeys after taking a keystone or letting go of it, as F_ParagonKeySet in paragon.txt does it: taking one lets go
+ * of the other at its threshold. Unchanged when the path has too few points or the character would hold too many.
+ */
+export function withKeystone(data: ParagonData, keys: number, ranks: number[], key: number, take: boolean): number {
+  if (!take) return keys & ~(1 << key);
+  const path = Math.floor(key / (2 * data.keyAt.length));
+  const taken = keys & ~(1 << (key ^ 1)) | 1 << key;
+  return pathPoints(data, ranks, path) < keystoneNeeds(data, key)
+    || keystonesHeld(data, taken).length > data.keyMost ? keys : taken;
 }
 
 /** A node's text for the points spent on it, as the board in the game shows it. */

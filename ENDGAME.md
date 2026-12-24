@@ -138,9 +138,20 @@ character takes everything. Flow's bonuses are SP, SP cost, after-cast delay, SP
 (movement speed doesn't add to speed buffs in this engine). Bulwark has damage taken from every element, while race
 reductions and status resistance wait for later.
 
-**Keystones.** Spending 10, 25 and 50 points in a path offers a keystone choice in that path, such as "critical hits
-restore 1% SP" or "your Kyrie Eleison also blocks magic". A character can hold three keystones in all, from any
-path, which keeps them a decision.
+**Keystones** (built with #237). Spending 10, 20 and 35 points in a path offers one of two keystones in that path, each
+a rule that changes how the character plays, such as "a critical hit gives back 1% of your SP". The paths are only 41
+to 55 points deep, so the 50 points first planned for the last choice couldn't work. A character can hold three
+keystones in all, from any path, which keeps them a decision. Swapping is free, and a reset lets go of them.
+- **Where they are:** names, texts and thresholds in paragon.txt, the rules in src/map/keystone.cpp. The character's
+  ParagonKeys holds one bit for each, in the order of e_keystone, and the stat event gives bKeystone for each bit.
+- **Budget:** the aim is 15 to 30 power units each over a whole fight, and 90 for any three. At 5 units for 1% damage,
+  most give more than that while they apply (Settled Score's 15% is 75), so the aim rests on how often they do, which
+  nobody has measured yet.
+- **The account cap:** percent damage in a stat event falls under the 20% account cap, so the damage rules act in
+  battle_calc_attack instead and multiply the rest.
+- **Lowered to fit the budget:** Loaded Dice adds the critical bonus twice on one critical hit in five (planned: on a
+  second roll of the critical chance), Change of Hands and Empty Vessel take 15% off the after-cast delay (25% and
+  30%), and Full Vessel adds 8% damage (10%).
 
 **Class keystones.** At two levels still to be set (this section was written for a track of 200, and Paragon now stops
 at 88) the character chooses one class keystone from two or three made for its class. This is where the brief's
@@ -173,7 +184,7 @@ at a Paragon level.
   deploy/test_paragon.py checks both.
 - **Bonuses that add.** Paragon's % damage, Max HP and reduction bonuses add up with every other account bonus into one
   multiplier, up to the band's cap (AccountDamage and AccountToughness in db/layer_caps.yml), so they never multiply
-  each other or a gear layer.
+  each other or a gear layer. Keystones are the exception (above).
 
 ### Character power level
 
@@ -900,7 +911,7 @@ it adds to them, and the order between them is the owners' call (section 22).
 
 ### Phase 1: the Star Atlas (the first milestone, built)
 
-- **Paragon levels 1 to 50** (88 since #184). The five paths, no keystones yet, and @paragon (@ascendancy since #184).
+- **Paragon levels 1 to 50** (88 since #184). The five paths, with no keystones at first, and @paragon (@ascendancy since #184).
   Rested XP and Paragon wake were retired with #171.
 - **The Star Atlas opens Waystone tiers 1 to 5 (Dread)** on about a dozen maps: Act 4 and Act 5 maps plus the
   six rift maps. It uses the existing four objectives plus Rift, eight modifiers, a map boss, and a chest built from
@@ -925,7 +936,7 @@ Every run should pay EXP, materials and Waystones, and nothing should need a sec
 - The Sanctum with Sigils, Empowered MVPs and gauntlets.
 - The Ledger and Omens.
 - The Hell band (tiers 6 to 10) with its guardian.
-- Path keystones.
+- Path keystones (built with #237).
 - Honors switched on, with slots.
 - The daily Hot Zone (the strength multiplier for a map).
 - The first mythics given sources at the guardians, once enough are made to launch as a group.

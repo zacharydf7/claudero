@@ -2510,7 +2510,7 @@ function	script	F_CarStorm	{
 			attachrid .@gid[.@i];
 			if (Hp) {
 				percentheal -3, 0;
-				sc_start SC_BLIND, 4000, 0;
+				sc_start SC_BLIND, 4000, 0, 10000, SCSTART_NORATEDEF|SCSTART_NOTICKDEF;
 				specialeffect2 EF_SANDWIND;
 			}
 			detachrid;

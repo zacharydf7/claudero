@@ -5169,8 +5169,10 @@ TIMER_FUNC(skill_castend_id){
 
 		if( battle_config.display_status_timers && sd )
 			clif_status_change(src, EFST_POSTDELAY, 1, skill_delayfix(src, ud->skill_id, ud->skill_lv), 0, 0, 0);
-		if (sd != nullptr)
+		if (sd != nullptr) {
 			pc_spend_reaping(*sd, ud->skill_id);
+			keystone_cast(*sd, ud->skill_id, ud->skill_lv);
+		}
 		if( sd )
 		{
 			switch( ud->skill_id )
@@ -5410,8 +5412,10 @@ TIMER_FUNC(skill_castend_pos){
 		}
 		if( battle_config.display_status_timers && sd )
 			clif_status_change(src, EFST_POSTDELAY, 1, skill_delayfix(src, ud->skill_id, ud->skill_lv), 0, 0, 0);
-		if (sd != nullptr)
+		if (sd != nullptr) {
 			pc_spend_reaping(*sd, ud->skill_id);
+			keystone_cast(*sd, ud->skill_id, ud->skill_lv);
+		}
 //		if( sd )
 //		{
 //			switch( ud->skill_id )
@@ -9343,7 +9347,7 @@ bool skill_check_condition_castbegin( map_session_data& sd, uint16 skill_id, uin
 		}
 	}
 
-	if( require.sp > 0 && status->sp < (uint32)require.sp) {
+	if( require.sp > 0 && status->sp < (uint32)require.sp && keystone_blood(sd, require.sp) == 0) {
 		clif_skill_fail( sd, skill_id, USESKILL_FAIL_SP_INSUFFICIENT );
 		return false;
 	}
@@ -9586,7 +9590,9 @@ bool skill_check_condition_castend( map_session_data& sd, uint16 skill_id, uint1
 
 	require = skill_get_requirement(&sd,skill_id,skill_lv);
 
-	if( require.hp > 0 && status->hp <= (uint32)require.hp) {
+	const int32 blood = keystone_blood(sd, require.sp);
+
+	if( require.hp + blood > 0 && status->hp <= (uint32)(require.hp + blood)) {
 		clif_skill_fail( sd, skill_id, USESKILL_FAIL_HP_INSUFFICIENT );
 		return false;
 	}
@@ -9716,8 +9722,14 @@ void skill_consume_requirement(map_session_data *sd, uint16 skill_id, uint16 ski
 					sd->skill_id_old = 0;
 			break;
 		}
+		if (const int32 blood = keystone_blood(*sd, require.sp); blood > 0) {
+			status_zap(sd, blood, 0);
+			require.sp = 0;
+		}
 		if(require.hp || require.sp || require.ap)
 			skill_consume_hpspap(sd, skill_id, require.hp, require.sp, require.ap);
+		if (!sd->state.autocast)
+			keystone_paid(*sd, skill_id, require.sp);
 
 		if(require.spiritball > 0) { // Skills that require certain types of spheres to use
 			switch (skill_id) { // Skills that require soul spheres.
@@ -9770,6 +9782,10 @@ void skill_consume_requirement(map_session_data *sd, uint16 skill_id, uint16 ski
 	if( type&2 && !sd->state.autospell_keep_items ) {
 		switch (skill_id) {
 			case MC_IDENTIFY:
+				if (const int32 blood = keystone_blood(*sd, require.sp); blood > 0) {
+					status_zap(sd, blood, 0);
+					require.sp = 0;
+				}
 				if (require.hp || require.sp || require.ap)
 					skill_consume_hpspap(sd, skill_id, require.hp, require.sp, require.ap);
 				break;
@@ -9915,6 +9931,8 @@ struct s_skill_condition skill_get_requirement(map_session_data* sd, uint16 skil
 
 	if (pc_reaping(*sd, skill_id))
 		req.sp = 0; // A reaping charge (bSkillReap) makes the cast free.
+	if (keystone_has(*sd, KEY_OVERCHANNEL) && skill_get_type(skill_id) == BF_MAGIC)
+		req.sp *= 2;
 
 	req.ap = skill->require.ap[skill_lv - 1];
 	ap_rate = skill->require.ap_rate[skill_lv - 1];
@@ -10346,6 +10364,8 @@ int32 skill_vfcastfix(block_list *bl, double time, uint16 skill_id, uint16 skill
 
 	if (skill_id == MO_FINGEROFFENSIVE && sd != nullptr && sd->bonus.unbound_spirit > 0)
 		return 0; // bUnboundSpirit: Finger Offensive has no cast time.
+	if (sd != nullptr && keystone_instant(*sd))
+		return 0;
 
 	int32 fixed = skill_get_fixed_cast(skill_id, skill_lv), fixcast_r = 0, varcast_r = 0, reduce_cast_rate = 0;
 	uint8 flag = skill_get_castnodex(skill_id);
@@ -10447,6 +10467,8 @@ int32 skill_vfcastfix(block_list *bl, double time, uint16 skill_id, uint16 skill
 		if (sc->getSCE(SC_GLOOMYDAY))
 			fixed += skill_lv * 500;
 	}
+	if (sd != nullptr && keystone_has(*sd, KEY_OVERCHANNEL) && skill_get_type(skill_id) == BF_MAGIC)
+		fixed = fixed * 2 / 3;
 	if (sc && sc->getSCE(SC_SECRAMENT) && skill_id == HW_MAGICPOWER && (flag&2)) // Sacrament lowers Mystical Amplification cast time
 		fixcast_r = max(fixcast_r, sc->getSCE(SC_SECRAMENT)->val2);
 
@@ -10575,6 +10597,9 @@ int32 skill_delayfix(block_list *bl, uint16 skill_id, uint16 skill_lv)
 
 	if (battle_config.delay_rate != 100)
 		time = time * battle_config.delay_rate / 100;
+
+	if (bl->type == BL_PC)
+		time = time * keystone_delayrate(*reinterpret_cast<map_session_data*>(bl), skill_id) / 100;
 
 	//ShowInfo("Delay delayfix = %f\n",time);
 

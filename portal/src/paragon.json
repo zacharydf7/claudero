@@ -136,5 +136,133 @@
    "step": 4,
    "max": 10
   }
+ ],
+ "keyAt": [
+  10,
+  20,
+  35
+ ],
+ "keyMost": 3,
+ "keystones": [
+  {
+   "name": "Opening Blow",
+   "text": "Your first hit on a monster at full HP does 25% more damage."
+  },
+  {
+   "name": "Follow-Through",
+   "text": "Damage left over from a kill strikes the nearest non-boss monster within 3 cells of it."
+  },
+  {
+   "name": "Single Combat",
+   "text": "You do 10% more damage while no more than one monster is fighting you."
+  },
+  {
+   "name": "Into the Thick",
+   "text": "You do 3% more damage for each monster fighting you, up to five."
+  },
+  {
+   "name": "Cull",
+   "text": "A monster your hit leaves below 12% of its HP dies at once, unless it's an elite or a boss."
+  },
+  {
+   "name": "Settled Score",
+   "text": "The last enemy to hit you takes 15% more damage from you for 4 seconds."
+  },
+  {
+   "name": "Unbroken Thread",
+   "text": "When a hit interrupts your cast, your next cast within 5 seconds is instant."
+  },
+  {
+   "name": "Overchannel",
+   "text": "Your spells cost twice the SP, and their fixed cast time is a third shorter."
+  },
+  {
+   "name": "Reclaimed Breath",
+   "text": "A spell that kills gives back half the SP it cost, once per cast."
+  },
+  {
+   "name": "Long Fuse",
+   "text": "After 3 seconds without casting an attack spell, your next one does 30% more damage."
+  },
+  {
+   "name": "Pure Force",
+   "text": "Nothing resists your spells' elements, and nothing is weak to them."
+  },
+  {
+   "name": "Soft Spot",
+   "text": "A spell that hits a weakness has no after-cast delay, once every 3 seconds."
+  },
+  {
+   "name": "Clean Shot",
+   "text": "A critical hit gives back 1% of your Max SP, up to three times a second."
+  },
+  {
+   "name": "Far Sight",
+   "text": "You do 2% more damage for each cell past 5 between you and your target, up to 8%."
+  },
+  {
+   "name": "Second Glance",
+   "text": "After a miss, your next attack can't miss and is critical."
+  },
+  {
+   "name": "Called Shot",
+   "text": "Every 8 seconds, your next hit is critical and does 30% more damage."
+  },
+  {
+   "name": "Sure Hand",
+   "text": "You can't miss, and you can't dodge."
+  },
+  {
+   "name": "Loaded Dice",
+   "text": "Your critical hits have a 1 in 5 chance to add their bonus damage twice."
+  },
+  {
+   "name": "Unflinching",
+   "text": "Being hit never stops you from walking."
+  },
+  {
+   "name": "Clear Head",
+   "text": "Stuns and other ailments last half as long on you."
+  },
+  {
+   "name": "Too Many Hands",
+   "text": "While more than three monsters are fighting you, their hits do a quarter less damage."
+  },
+  {
+   "name": "Held Shield",
+   "text": "After 6 seconds without being hit, the next hit does nothing."
+  },
+  {
+   "name": "Slow to Bleed",
+   "text": "You take half of each hit now, and the rest over the next 4 seconds."
+  },
+  {
+   "name": "Weight of Iron",
+   "text": "A fifth of your DEF also counts as ATK and MATK."
+  },
+  {
+   "name": "Walking Rest",
+   "text": "You get back 1% of your Max SP for every 5 cells you walk."
+  },
+  {
+   "name": "Blood for Breath",
+   "text": "A skill you don't have the SP for costs HP instead."
+  },
+  {
+   "name": "Change of Hands",
+   "text": "A skill other than the one you just used has 15% less after-cast delay."
+  },
+  {
+   "name": "Early Bell",
+   "text": "Cooldowns of 5 seconds or more end a quarter sooner."
+  },
+  {
+   "name": "Full Vessel",
+   "text": "You do 8% more damage while your SP is above 80%."
+  },
+  {
+   "name": "Empty Vessel",
+   "text": "Skills have 15% less after-cast delay while your SP is below 30%."
+  }
  ]
 }

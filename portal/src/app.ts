@@ -161,7 +161,7 @@ const VALKYRIE_QUEST = 90404;
 const PENDING_REFRESH_SECONDS = 3;
 /** The requests the Paragon page sends, shows and takes back. A character's other requests, such as shard trades,
  * are left to their own pages. */
-const PARAGON_KINDS: WebRequest["kind"][] = ["ParagonSpend", "ParagonReset"];
+const PARAGON_KINDS: WebRequest["kind"][] = ["ParagonSpend", "ParagonReset", "ParagonKey"];
 /** The requests the Storage page sends, shows and takes back. */
 const LOCKER_REQUESTS: WebRequest["kind"][] = ["LockerBuy", "LockerGrow", "LockerName", "LockerKinds"];
 /** The requests the character page sends, shows and takes back. */
@@ -1256,6 +1256,12 @@ export function createApp(options: AppOptions): Hono<Env> {
     return node === null || points === null || node >= paragon.nodes.length || points < 1
       || points > paragon.nodes[node].max ? null : `${node},${points}`;
   }, "That isn't a node on the board."));
+
+  app.post("/ascendancy/:char/key", (c) => sendParagon(c, "ParagonKey", (form) => {
+    const key = wholeNumber(form.key);
+    const take = wholeNumber(form.take);
+    return key === null || take === null || key >= paragon.keystones.length || take > 1 ? null : `${key},${take}`;
+  }, "That isn't a keystone."));
 
   app.post("/ascendancy/:char/reset", (c) => sendParagon(c, "ParagonReset", (form) => {
     const cost = wholeNumber(form.cost);

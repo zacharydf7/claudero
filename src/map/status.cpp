@@ -1638,6 +1638,15 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 			hp = min(static_cast<uint32>(hp), status->hp > mark ? status->hp - mark : 0);
 	}
 
+	map_session_data* killer = target->type == BL_MOB ? BL_CAST(BL_PC, src) : nullptr;
+	const int64 overkill = dhp - status->hp;
+
+	if (killer != nullptr && reinterpret_cast<mob_data*>(target)->hp_mark == 0
+		&& keystone_culls(*killer, *reinterpret_cast<mob_data*>(target), hp)) {
+		hp = max(hp, static_cast<int32>(status->hp));
+		dhp = max(dhp, static_cast<int64>(hp));
+	}
+
 	if ((uint32)hp >= status->hp) {
 		if (flag&2) return 0;
 		hp = status->hp;
@@ -1800,6 +1809,8 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 			clif_specialeffect(src, EF_BLOODDRAIN, AREA);
 		}
 	}
+	if (killer != nullptr)
+		keystone_kill(*killer, *target, skill_id, overkill);
 	/** [Skotlex]
 	* NOTE: These dead functions should return:
 	* 0: Death cancelled, auto-revived.
@@ -4924,6 +4935,12 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 
 	if(pc_ismadogear(sd) && pc_checkskill(sd, NC_MAINFRAME) > 0)
 		base_status->def += 20 + (pc_checkskill(sd, NC_MAINFRAME) * 20);
+
+	if (keystone_has(*sd, KEY_WEIGHT_OF_IRON)) {
+		sd->bonus.eatk += base_status->def / 5;
+		sd->bonus.ematk += base_status->def / 5;
+		base_status->eatk = sd->bonus.eatk;
+	}
 
 #ifndef RENEWAL
 	if (!battle_config.weapon_defense_type && base_status->def > battle_config.max_def) {
@@ -10799,6 +10816,12 @@ bool status_change_start(block_list* src, block_list* bl, sc_type type, int32 ra
 		duration = status_get_sc_def(src, bl, type, rate, duration, flag);
 		if( !duration )
 			return false;
+
+		// Clear Head: ailments last half as long. Fury and a few other skills put on the character by itself count as
+		// debuffs in status.yml, and stay as they are. So does what starts with SCSTART_NOAVOID.
+		if (map_session_data* sd = BL_CAST(BL_PC, bl); sd != nullptr && duration > 1 && keystone_has(*sd, KEY_CLEAR_HEAD)
+			&& ((type >= SC_COMMON_MIN && type <= SC_COMMON_MAX) || (scdb->flag[SCF_DEBUFF] && src != bl)))
+			duration /= 2;
 
 		// Custom: The Order Refused (bOrderRefused) turns a status that holds its wearer back on whoever caused it.
 		if (map_session_data* wearer = BL_CAST(BL_PC, bl); wearer != nullptr && wearer->bonus.order_refused > 0

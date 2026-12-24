@@ -18,6 +18,7 @@
 #include "buyingstore.hpp" // struct s_buyingstore
 #include "clif.hpp" //e_wip_block
 #include "itemdb.hpp" // MAX_ITEMGROUP
+#include "keystone.hpp" // s_keystone_state
 #include "map.hpp" // RC_ALL
 #include "mob.hpp" //e_size
 #include "pc_groups.hpp" // s_player_group
@@ -630,6 +631,7 @@ public:
 		uint16 skill_id = 0;
 		t_tick until = 0;
 	} reap;
+	s_keystone_state keystone;
 	std::vector<s_add_drop> add_drop;
 	std::vector<s_addele2> subele2;
 	std::vector<s_vanish_bonus> sp_vanish, hp_vanish;
@@ -705,6 +707,7 @@ public:
 		int32 split_trail; // bSplitTrail: Fire Walk and Electric Walk each leave the other's trail too
 		int32 trap_encore; // bTrapEncore: how many more times Firing Trap and Icebound Trap go off
 		int32 order_refused; // bOrderRefused: once every 30 seconds, a status that holds its wearer fails and stuns its source for this long
+		uint32 keystones; // bKeystone: a bit for each Ascendancy keystone held (e_keystone)
 	} bonus;
 	// zeroed vars end here.
 

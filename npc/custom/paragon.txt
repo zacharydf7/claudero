@@ -14,6 +14,12 @@
 //= come to about one strong Tier 5 unique, and a fourth class's 88 to at most half again as much
 //= (deploy/test_paragon.py checks both).
 //=
+//= Keystones: at 10, 20 and 35 points in a path ($@ParagonKeyAt) the character may take one of two rules that change
+//= how it plays, and may hold three in all, from any paths. ParagonKeys has a bit for each one held: path * 6, plus 2
+//= for each threshold past the first, plus 1 for the second of the two. The rules themselves are in the engine
+//= (bKeystone, src/map/keystone.cpp), whose list has the same order. Taking and letting go is free; a respec lets go of
+//= all of them.
+//=
 //= Respec is free five times on a character, then costs Marks: 50, and 25 more for each paid respec that week. With
 //= $@ParagonFees at 0 it's always free.
 //============================================================
@@ -55,6 +61,46 @@ OnInit:
 		10, 20, 10, 3, 5,
 		10, 20, 10, 10, 5,
 		10, 10, 5, 10, 10;
+	// The keystones, two for each threshold, in path order.
+	setarray $@ParagonKeyAt, 10, 20, 35;
+	$@ParagonKeyMost = 3;
+	setarray $@ParagonKey$,
+		"Opening Blow", "Follow-Through", "Single Combat", "Into the Thick", "Cull", "Settled Score",
+		"Unbroken Thread", "Overchannel", "Reclaimed Breath", "Long Fuse", "Pure Force", "Soft Spot",
+		"Clean Shot", "Far Sight", "Second Glance", "Called Shot", "Sure Hand", "Loaded Dice",
+		"Unflinching", "Clear Head", "Too Many Hands", "Held Shield", "Slow to Bleed", "Weight of Iron",
+		"Walking Rest", "Blood for Breath", "Change of Hands", "Early Bell", "Full Vessel", "Empty Vessel";
+	setarray $@ParagonKeyText$,
+		"Your first hit on a monster at full HP does 25% more damage.",
+		"Damage left over from a kill strikes the nearest non-boss monster within 3 cells of it.",
+		"You do 10% more damage while no more than one monster is fighting you.",
+		"You do 3% more damage for each monster fighting you, up to five.",
+		"A monster your hit leaves below 12% of its HP dies at once, unless it's an elite or a boss.",
+		"The last enemy to hit you takes 15% more damage from you for 4 seconds.",
+		"When a hit interrupts your cast, your next cast within 5 seconds is instant.",
+		"Your spells cost twice the SP, and their fixed cast time is a third shorter.",
+		"A spell that kills gives back half the SP it cost, once per cast.",
+		"After 3 seconds without casting an attack spell, your next one does 30% more damage.",
+		"Nothing resists your spells' elements, and nothing is weak to them.",
+		"A spell that hits a weakness has no after-cast delay, once every 3 seconds.",
+		"A critical hit gives back 1% of your Max SP, up to three times a second.",
+		"You do 2% more damage for each cell past 5 between you and your target, up to 8%.",
+		"After a miss, your next attack can't miss and is critical.",
+		"Every 8 seconds, your next hit is critical and does 30% more damage.",
+		"You can't miss, and you can't dodge.",
+		"Your critical hits have a 1 in 5 chance to add their bonus damage twice.",
+		"Being hit never stops you from walking.",
+		"Stuns and other ailments last half as long on you.",
+		"While more than three monsters are fighting you, their hits do a quarter less damage.",
+		"After 6 seconds without being hit, the next hit does nothing.",
+		"You take half of each hit now, and the rest over the next 4 seconds.",
+		"A fifth of your DEF also counts as ATK and MATK.",
+		"You get back 1% of your Max SP for every 5 cells you walk.",
+		"A skill you don't have the SP for costs HP instead.",
+		"A skill other than the one you just used has 15% less after-cast delay.",
+		"Cooldowns of 5 seconds or more end a quarter sooner.",
+		"You do 8% more damage while your SP is above 80%.",
+		"Skills have 15% less after-cast delay while your SP is below 30%.";
 	end;
 
 OnCommand:
@@ -104,6 +150,9 @@ OnPCStatCalcEvent:
 		case 24: bonus bAddItemHealRate, .@v; break;
 		}
 	}
+	for (.@i = 0; ParagonKeys >> .@i; .@i++)
+		if (ParagonKeys & 1 << .@i)
+			bonus bKeystone, .@i;
 	end;
 }
 
@@ -161,17 +210,15 @@ function	script	F_Paragon	{
 			mes "The next Ascendancy level comes at base level " + ($@ParagonFrom + (ParagonLv + 1) * $@ParagonEvery)
 				+ ".";
 		mes "Points to spend: " + .@free + ".";
-		.@menu$ = "";
-		for (.@p = 0; .@p < 5; .@p++) {
-			.@in = 0;
-			for (.@i = .@p * 5; .@i < .@p * 5 + 5; .@i++)
-				.@in += ParagonRank[.@i];
-			.@menu$ += $@ParagonPath$[.@p] + " (" + .@in + " point" + (.@in == 1 ? "" : "s") + "):";
-		}
-		.@pick = select(.@menu$ + "Reset my points:Leave") - 1;
-		if (.@pick == 6)
+		.@pick = select(callfunc("F_ParagonPaths") + "Keystones (" + callfunc("F_BitCount", ParagonKeys) + " of " + $@ParagonKeyMost
+			+ "):Reset my points:Leave") - 1;
+		if (.@pick == 7)
 			close;
 		if (.@pick == 5) {
+			callfunc "F_ParagonKeys";
+			continue;
+		}
+		if (.@pick == 6) {
 			callfunc "F_ParagonRespec";
 			continue;
 		}
@@ -222,9 +269,94 @@ function	script	F_ParagonPath	{
 	}
 }
 
+// F_ParagonIn <path>: the points the attached character has in the path.
+function	script	F_ParagonIn	{
+	for (.@i = getarg(0) * 5; .@i < getarg(0) * 5 + 5; .@i++)
+		.@in += ParagonRank[.@i];
+	return .@in;
+}
+
+// F_ParagonPaths: a menu's options for the five paths, each with the points in it.
+function	script	F_ParagonPaths	{
+	for (.@p = 0; .@p < 5; .@p++) {
+		.@in = callfunc("F_ParagonIn", .@p);
+		.@menu$ += $@ParagonPath$[.@p] + " (" + .@in + " point" + (.@in == 1 ? "" : "s") + "):";
+	}
+	return .@menu$;
+}
+
+// F_ParagonKeys: the keystones held, and each path's six to take or let go of.
+function	script	F_ParagonKeys	{
+	while (true) {
+		mes "[Ascendancy]";
+		mes "A keystone is a rule that changes how you play. At " + $@ParagonKeyAt[0] + ", " + $@ParagonKeyAt[1] + " and "
+			+ $@ParagonKeyAt[2] + " points in a path you can take one of two, and you can hold " + $@ParagonKeyMost
+			+ " in all. Changing them is free.";
+		for (.@k = 0; .@k < getarraysize($@ParagonKey$); .@k++)
+			if (ParagonKeys & 1 << .@k)
+				mes "^0000FF" + $@ParagonKey$[.@k] + ":^000000 " + $@ParagonKeyText$[.@k];
+		.@p = select(callfunc("F_ParagonPaths") + "Back") - 1;
+		clear;
+		if (.@p == 5)
+			return;
+		callfunc "F_ParagonKeyPath", .@p;
+	}
+}
+
+// F_ParagonKeyPath <path>: the path's keystones; picking one takes it, or lets go of it if it's held.
+function	script	F_ParagonKeyPath	{
+	.@first = getarg(0) * 6;
+	while (true) {
+		mes "[Ascendancy]";
+		.@in = callfunc("F_ParagonIn", getarg(0));
+		mes "^0000FF" + $@ParagonPath$[getarg(0)] + "^000000, with " + .@in + " point" + (.@in == 1 ? "" : "s") + " in it.";
+		.@menu$ = "";
+		for (.@k = .@first; .@k < .@first + 6; .@k++) {
+			.@at = $@ParagonKeyAt[.@k % 6 / 2];
+			if (.@k % 2 == 0)
+				mes "^777777At " + .@at + " points, one of:^000000";
+			mes "^0000FF" + $@ParagonKey$[.@k] + ":^000000 " + $@ParagonKeyText$[.@k];
+			.@menu$ += (ParagonKeys & 1 << .@k ? "Let go of " : "Take ") + $@ParagonKey$[.@k] + " (" + .@at + "):";
+		}
+		.@pick = select(.@menu$ + "Back") - 1;
+		if (.@pick == 6) {
+			clear;
+			return;
+		}
+		.@k = .@first + .@pick;
+		.@no$ = callfunc("F_ParagonKeySet", .@k, !(ParagonKeys & 1 << .@k));
+		if (.@no$ != "") {
+			mes "[Ascendancy]";
+			mes .@no$;
+			next;
+			continue;
+		}
+		clear;
+	}
+}
+
+// F_ParagonKeySet <keystone>, <take>: takes the keystone, in place of the other one at its threshold, or lets go of
+// it. Returns why it can't, or "".
+function	script	F_ParagonKeySet	{
+	.@k = getarg(0);
+	if (!getarg(1))
+		ParagonKeys &= ~(1 << .@k);
+	else {
+		.@at = $@ParagonKeyAt[.@k % 6 / 2];
+		if (callfunc("F_ParagonIn", .@k / 6) < .@at)
+			return $@ParagonKey$[.@k] + " needs " + .@at + " points in " + $@ParagonPath$[.@k / 6] + ".";
+		.@keys = ParagonKeys & ~(1 << (.@k ^ 1)) | 1 << .@k;
+		if (callfunc("F_BitCount", .@keys) > $@ParagonKeyMost)
+			return "You hold " + $@ParagonKeyMost + " keystones already. Let go of one first.";
+		ParagonKeys = .@keys;
+	}
+	recalculatestat;
+	return "";
+}
+
 // F_ParagonRespec: gives back every point, free the first five times (or always, while $@ParagonFees is 0), then for
-// Marks. The points and the price are
-// checked again once the player confirms, since the portal can change them while this menu is open (webrequests.txt).
+// Marks. The points and the price are checked again once the player confirms, since the portal can change them while
+// this menu is open (webrequests.txt).
 function	script	F_ParagonRespec	{
 	mes "[Ascendancy]";
 	if (!callfunc("F_ParagonSpent")) {
@@ -240,6 +372,8 @@ function	script	F_ParagonRespec	{
 	else
 		mes "Resetting your points is free " + (5 - ParagonResets) + " more time" + (ParagonResets == 4 ? "" : "s")
 			+ ", then it costs Marks.";
+	if (ParagonKeys)
+		mes "This also clears your keystones.";
 	next;
 	if (select("Reset them:Not now") == 2)
 		return;
@@ -291,6 +425,7 @@ function	script	F_ParagonClear	{
 	if ($@ParagonFees)
 		ParagonResets++;
 	deletearray ParagonRank;
+	ParagonKeys = 0;
 	recalculatestat;
 	return;
 }
@@ -318,6 +453,22 @@ function	script	F_WebParagonSpend	{
 	@web_ok = 1;
 	return "Spent " + .@add + " point" + (.@add == 1 ? "" : "s") + ": "
 		+ sprintf($@ParagonNode$[.@node], callfunc("F_ParagonValue", .@node, ParagonRank[.@node])) + ".";
+}
+
+// F_WebParagonKey "<keystone>,<take>": the portal's board takes the keystone (1) or lets go of it (0).
+function	script	F_WebParagonKey	{
+	if (!callfunc("F_ParagonReady"))
+		return "This character hasn't reached Ascendancy.";
+	explode .@arg$, getarg(0), ",";
+	.@k = atoi(.@arg$[0]);
+	.@take = atoi(.@arg$[1]);
+	if (.@k < 0 || .@k >= getarraysize($@ParagonKey$))
+		return "That isn't a keystone.";
+	.@no$ = callfunc("F_ParagonKeySet", .@k, .@take);
+	if (.@no$ != "")
+		return .@no$;
+	@web_ok = 1;
+	return (.@take ? "Took " : "Let go of ") + $@ParagonKey$[.@k] + ".";
 }
 
 // F_WebParagonReset "<cost>": the portal's reset button gives back every point for the <cost> in Marks the page showed,
