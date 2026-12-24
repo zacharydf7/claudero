@@ -13306,7 +13306,7 @@ Body:
     Int: 15
     Dex: 42
     Luk: 23
-    AttackRange: 8
+    AttackRange: 3
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
@@ -13381,7 +13381,7 @@ Body:
       - Item: Elunium
         Rate: 60
       - Item: Khukri
-        Rate: 5
+        Rate: 2
       - Item: Drakescale_Flake
         Rate: 1500
       - Item: Sky_Drake_Card
@@ -13485,17 +13485,15 @@ Body:
       - Item: Stormmane_Wolf_Card
         Rate: 1
         StealProtected: true
-  # The Windswept Wastes' rare monsters and boss (npc/custom/act2.txt). The Old Galefang strikes with wind,
-  # strikes twice and calls Gale Hounds at half HP; the Tempest Drake strikes with wind, casts Lightning Bolt
-  # and calls Sky Drakes at half HP; the Gale Serpent strikes with wind, casts Lightning Bolt, poisons, stuns
-  # and calls Gravel Vipers at half HP (mob_skill_db.txt).
+  # The Windswept Wastes' bosses, whose fights are in npc/custom/wastes.txt. The Tempest Drake only comes with the
+  # Tempest.
   - Id: 31218
     AegisName: A2_OLD_GALEFANG
-    Name: Old Galefang
+    Name: Galefang
     Level: 44
-    Hp: 12700
-    BaseExp: 505
-    JobExp: 755
+    Hp: 110000
+    BaseExp: 1515
+    JobExp: 2265
     Attack: 80
     Attack2: 25
     Defense: 61
@@ -13520,12 +13518,14 @@ Body:
     DamageMotion: 300
     Ai: 04
     Drops:
+      - Item: Galefang_Tooth
+        Rate: 10000
       - Item: Claw_Of_Wolves
         Rate: 5000
       - Item: Oridecon_Stone
         Rate: 300
-      - Item: Old_Blue_Box
-        Rate: 100
+      - Item: Bronze_Chest_Key
+        Rate: 2500
       - Item: Shoes_
         Rate: 50
       - Item: Old_Galefang_Card
@@ -13537,9 +13537,9 @@ Body:
     AegisName: A2_TEMPEST_DRAKE
     Name: Tempest Drake
     Level: 46
-    Hp: 13900
-    BaseExp: 535
-    JobExp: 775
+    Hp: 200000
+    BaseExp: 2140
+    JobExp: 3100
     Attack: 86
     Attack2: 20
     Defense: 68
@@ -13564,26 +13564,28 @@ Body:
     DamageMotion: 504
     Ai: 04
     Drops:
+      - Item: Tempest_Heart
+        Rate: 10000
       - Item: Dragon_Scale
-        Rate: 5000
+        Rate: 7500
       - Item: Elunium_Stone
-        Rate: 300
-      - Item: Old_Blue_Box
-        Rate: 100
+        Rate: 450
+      - Item: Bronze_Chest_Key
+        Rate: 3750
       - Item: Guard_
-        Rate: 50
+        Rate: 75
       - Item: Tempest_Drake_Card
         Rate: 1
         StealProtected: true
       - Item: Tempest_Scale_Coat
-        Rate: 100
+        Rate: 150
   - Id: 31220
     AegisName: A2_GALE_SERPENT
     Name: Gale Serpent
     Level: 47
-    Hp: 43300
-    BaseExp: 1060
-    JobExp: 2350
+    Hp: 420000
+    BaseExp: 6360
+    JobExp: 14100
     Attack: 90
     Attack2: 50
     Defense: 75
@@ -13609,6 +13611,8 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
+      - Item: Serpent_Windscale
+        Rate: 10000
       - Item: Elunium
         Rate: 1500
       - Item: Old_Violet_Box

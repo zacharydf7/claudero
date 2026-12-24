@@ -188,6 +188,10 @@ Body:
     Make:
       - Item: Arrow_Of_Wind
         Amount: 15
+  - Source: Storm_Feather
+    Make:
+      - Item: Arrow_Of_Wind
+        Amount: 200
   - Source: Mire_Venom
     Make:
       - Item: Poison_Arrow

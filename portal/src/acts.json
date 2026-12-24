@@ -5458,6 +5458,115 @@
       ]
      ],
      "counters": []
+    },
+    {
+     "id": 92042,
+     "title": "Hold On",
+     "kind": "side",
+     "daily": null,
+     "giver": "Captain Zenna",
+     "place": "Windswept Wastes",
+     "area": "Windswept Wastes",
+     "description": "Sit out three gusts of wind on the Windswept Wastes: one behind a rock, one behind a rock inside the crater and one by the still pool. A rock keeps a gust off you when it's within 2 cells of you, on the side the wind comes from. Your minimap marks the places, and any rock will do. Then go back to Captain Zenna at the pool.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Gusts",
+       "count": 3,
+       "label": "gusts",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 92043,
+     "title": "Whispers",
+     "kind": "side",
+     "daily": null,
+     "giver": "Captain Zenna",
+     "place": "Windswept Wastes",
+     "area": "Windswept Wastes",
+     "description": "Stand beside each of the four old standards in the crater until a gust goes through it, and listen. Your minimap marks them. Then go back to Captain Zenna at the still pool.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Names",
+       "count": 4,
+       "label": "names",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 92044,
+     "title": "The Hunter",
+     "kind": "side",
+     "daily": null,
+     "giver": "Captain Zenna",
+     "place": "Windswept Wastes",
+     "area": "Windswept Wastes",
+     "description": "Defeat Galefang, on the ridge in the northwest of the Windswept Wastes. When he howls, he pulls in everyone who doesn't have a rock behind them. Then go back to Captain Zenna at the still pool.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31218
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92045,
+     "title": "Where the Dead Belong",
+     "kind": "side",
+     "daily": null,
+     "giver": "Captain Zenna",
+     "place": "Windswept Wastes",
+     "area": "Windswept Wastes",
+     "description": "Captain Zenna's old muster roll lists four regiments, but the soldiers' names were cut out. Match each of the four names you heard in the crater to its regiment. What each one said is in your quest log, under Whispers: The Names. Zenna is at the still pool.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92046,
+     "title": "Sail the Sand",
+     "kind": "side",
+     "daily": null,
+     "giver": "Pim",
+     "place": "Windswept Wastes",
+     "area": "Windswept Wastes",
+     "description": "Ride Pim's sand sled past nine flags in order, in 75 seconds. Your minimap shows the next one. Pim is by the way out to the Mirage Oasis, and the flag at the finish takes you back there. The sled is faster with the wind behind it.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Sail",
+       "count": 1,
+       "label": "sail",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 92047,
+     "title": "Feathers in the Storm",
+     "kind": "side",
+     "daily": null,
+     "giver": "Captain Zenna",
+     "place": "Windswept Wastes",
+     "area": "Windswept Wastes",
+     "description": "Bring Captain Zenna 10 Storm Feathers. Anything on the Windswept Wastes can drop one, but only during the Tempest. The weather vane on the crater's west rim says how close the next one is. What's in your storage counts.",
+     "targets": [],
+     "items": [
+      [
+       60634,
+       10
+      ]
+     ],
+     "counters": []
     }
    ],
    "respawns": [
@@ -5999,16 +6108,6 @@
      "minutes": [
       10,
       10
-     ]
-    },
-    {
-     "map": "a2_fild03",
-     "place": "Windswept Wastes",
-     "mob": 31219,
-     "amount": 1,
-     "minutes": [
-      15,
-      15
      ]
     },
     {

@@ -68,10 +68,9 @@ OnInit:
 	// a2_hive02: Broken Fang, Regent's Sting
 	setarray .Cost31209, 60628, 2;	// Broodmaw
 	setarray .Cost31004, 60626, 3;	// Hive Regent
-	// a2_fild03: Viper Fang, Drakescale Flake, Gale Wisp
-	setarray .Cost31218, 60087, 10;	// Old Galefang
-	setarray .Cost31219, 60088, 15;	// Tempest Drake
-	setarray .Cost31220, 60089, 20;	// Gale Serpent
+	// a2_fild03: Galefang Tooth, Serpent Windscale
+	setarray .Cost31218, 60635, 2;	// Galefang
+	setarray .Cost31220, 60636, 3;	// Gale Serpent
 	// a2_fild04: Mire Venom, Brine Pearl, Mirage Frost
 	setarray .Cost31229, 60090, 10;	// Grand Toad
 	setarray .Cost31230, 60091, 15;	// Oasis Leviathan

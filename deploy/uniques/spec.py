@@ -1959,8 +1959,8 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Kills have a 10% chance to find something shiny: 100 to 500 zeny', None),
     ], [(7, 9, 18), (4, 9, 18), (18, 22, 44)],
         kill='if (rand(10000) < 10 * .@drop)\n\tZeny += rand(100, 500);', exclusive=True),
-    # The Windswept Wastes (npc/custom/act2.txt): the Gravel Vipers drop the boots, the Gale Hounds the collar, the
-    # Thornwhip Vines the bow, the Sky Drakes the muffler, the Old Galefang the ring, the Tempest Drake the coat, and
+    # The Windswept Wastes (npc/custom/act2.txt, wastes.txt): the Gravel Vipers drop the boots, the Gale Hounds the collar, the
+    # Thornwhip Vines the bow, the Sky Drakes the muffler, Galefang the ring, the Tempest Drake the coat, and
     # the Gale Serpent drops the crown.
     Unique(61281, 'Viperskin Boots', 2403, 41, [], 'They still shed every spring.', [
         ('AGI +2, FLEE +5', 'bonus bAgi,2; bonus bFlee,5;'),
@@ -2023,6 +2023,24 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Spells have an 8% chance to ride the gale for 5 seconds: Wind magic damage +20%',
          'autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";'),
     ], [(6, 9, 18), (2, 100, 200), (21, 8, 12)], exclusive=True),
+    # Captain Zenna's: the cape for Feathers in the Storm, and the bow from the Gale Serpent's scales (wastes.txt).
+    Unique(61617, 'Stormsail Cape', 2505, 46, [], 'The wind has to ask first.', [
+        ('AGI +2, FLEE +8', 'bonus bAgi,2; bonus bFlee,8;'),
+        ('Damage taken from Wind attacks -15%', 'bonus2 bSubEle,Ele_Wind,15;'),
+        ('When hit, 10% chance to catch the wind for 5 seconds: movement speed +25%',
+         'autobonus2 "{ bonus bSpeedRate,25; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";'),
+        ('Gusts on the Windswept Wastes push you 1 cell less', None),
+    ], [(4, 9, 18), (22, 22, 44), (21, 8, 12)], exclusive=True),
+    Unique(61618, 'Windscale Bow', 1704, 47, [], 'Let go of the string, and it breathes out.', [
+        ('AGI +2, ATK +10', 'bonus bAgi,2; bonus bBaseAtk,10;'),
+        ('Ranged physical damage +5%', 'bonus bLongAtkRate,5;'),
+        ('ATK +15%', 'bonus bAtkRate,15;'),
+        ('Double Strafe blows the target 2 cells away', 'bonus2 bAddSkillBlow,"AC_DOUBLE",2;'),
+        ('Kills have a 20% chance to put the wind behind your arrows for 5 seconds: ranged physical damage +15% and '
+         'movement speed +25%', None),
+    ], [(4, 9, 18), (166, 10, 20), (24, 8, 16)],
+        kill='if (rand(100) < 20)\n\tbonus_script "{ bonus bLongAtkRate,15; bonus bSpeedRate,25; }", 5, 1|8|1024, 1;',
+        exclusive=True),
     # The Mirage Oasis (npc/custom/act2.txt): the Mire Toads drop the sandals, the Shore Crabs the buckler, the Mirage
     # Motes the earring, the Date Thieves the hood, the Miasma Clouds the mask, the Grand Toad the hide, and the Oasis
     # Leviathan drops the trident.

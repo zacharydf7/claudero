@@ -648,7 +648,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Sky Drake | Windswept Wastes | Garment | AGI +3; Damage taken from Wind attacks -15%; FLEE +5 |
 | Howling Shade (chase) | Windswept Wastes | Weapon | Damage against Wind monsters +25%; ATK +10 |
 | Stormmane Wolf (chase) | Windswept Wastes | Accessory | STR +3; AGI +3; ASPD +5% |
-| Old Galefang | Windswept Wastes | Footgear | AGI +3; Max HP +5%; When hit, 5% chance to gain ASPD +10% for 5 seconds |
+| Galefang | Windswept Wastes | Footgear | AGI +3; Max HP +5%; When hit, 5% chance to gain ASPD +10% for 5 seconds |
 | Tempest Drake | Windswept Wastes | Shield | Damage taken from Wind attacks -25%; Damage taken from Dragon monsters -10%; MDEF +3 |
 | Gale Serpent | Windswept Wastes | Garment | AGI +3; Damage taken from Wind attacks -15%; 10% chance to cast Lightning Bolt level 5 on attack |
 | Mire Toad | Mirage Oasis | Footgear | AGI +2; Max HP +300; Damage taken from Water attacks -10% |

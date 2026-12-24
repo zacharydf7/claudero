@@ -1253,6 +1253,49 @@ QuestInfoList[92041] = {
 	},
 	Summary = "The Burrow"
 }
+-- The Windswept Wastes (npc/custom/wastes.txt)
+QuestInfoList[92042] = {
+	Title = "Hold On",
+	Description = {
+		"Sit out three gusts of wind on the Windswept Wastes: one behind a rock, one behind a rock inside the crater and one by the still pool. A rock keeps a gust off you when it's within 2 cells of you, on the side the wind comes from. Your minimap marks the places, and any rock will do. Then go back to Captain Zenna at the pool."
+	},
+	Summary = "Windswept Wastes"
+}
+QuestInfoList[92043] = {
+	Title = "Whispers",
+	Description = {
+		"Stand beside each of the four old standards in the crater until a gust goes through it, and listen. Your minimap marks them. Then go back to Captain Zenna at the still pool."
+	},
+	Summary = "Windswept Wastes"
+}
+QuestInfoList[92044] = {
+	Title = "The Hunter",
+	Description = {
+		"Defeat Galefang, on the ridge in the northwest of the Windswept Wastes. When he howls, he pulls in everyone who doesn't have a rock behind them. Then go back to Captain Zenna at the still pool."
+	},
+	Summary = "Windswept Wastes"
+}
+QuestInfoList[92045] = {
+	Title = "Where the Dead Belong",
+	Description = {
+		"Captain Zenna's old muster roll lists four regiments, but the soldiers' names were cut out. Match each of the four names you heard in the crater to its regiment. What each one said is in your quest log, under Whispers: The Names. Zenna is at the still pool."
+	},
+	Summary = "Windswept Wastes"
+}
+QuestInfoList[92046] = {
+	Title = "Sail the Sand",
+	Description = {
+		"Ride Pim's sand sled past nine flags in order, in 75 seconds. Your minimap shows the next one. Pim is by the way out to the Mirage Oasis, and the flag at the finish takes you back there. The sled is faster with the wind behind it."
+	},
+	Summary = "Windswept Wastes"
+}
+QuestInfoList[92047] = {
+	Title = "Feathers in the Storm",
+	Description = {
+		"Bring Captain Zenna 10 Storm Feathers. Anything on the Windswept Wastes can drop one, but only during the Tempest. The weather vane on the crater's west rim says how close the next one is. What's in your storage counts."
+	},
+	Summary = "Windswept Wastes"
+}
 
 -- Act 3's side quests (npc/custom/act3_side.txt)
 QuestInfoList[93001] = {
@@ -2571,4 +2614,15 @@ QuestInfoList[97027] = {
 		"- \"The king's order came today. Seven chambers. I asked who the seventh is for, and was told to leave it open.\""
 	},
 	Summary = "Embalmer's Crypt"
+}
+QuestInfoList[97028] = {
+	Title = "Whispers: The Names",
+	Description = {
+		"What the wind said at the four old standards:",
+		"- \"Ineni. Tell my mother the river never got me. We were so quiet.\"",
+		"- \"Hori, son of Baki. I had one arrow left. I was saving it.\"",
+		"- \"Meret. They all slept, so I didn't. I kept walking.\"",
+		"- \"Old Teti. My arm's tired. I never put it down.\""
+	},
+	Summary = "Windswept Wastes"
 }

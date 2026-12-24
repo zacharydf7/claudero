@@ -1,0 +1,1313 @@
+//===== The Windswept Wastes =================================
+//= What happens on the Windswept Wastes (a2_fild03, act2.txt, #219):
+//= - The wind blows from one side and turns every 10 minutes. Every 40 seconds a gust pushes everyone downwind who
+//=   isn't behind a rock, and running with the wind is faster. The weather vane tells where it comes from.
+//= - The Tempest, 75 to 105 minutes after the last one: longer gusts, sand spouts, Storm Feathers and the Tempest
+//=   Drake.
+//= - Galefang and the Gale Serpent, which runs a loop around the ridge.
+//= - Captain Zenna's quests: Voices on the Wind (92042 to 92045) and Feathers in the Storm (92047), and what the
+//=   captain makes. Pim's: Sail the Sand (92046).
+//= - Two caches that open once for each character.
+//============================================================
+
+-	script	Wastes	-1,{
+OnInit:
+	.Map$ = "a2_fild03";
+	// One step in each direction, north first and then counterclockwise, as in DIR_NORTH
+	setarray .DirX, 0, -1, -1, -1, 0, 1, 1, 1;
+	setarray .DirY, 1, 1, 0, -1, -1, -1, 0, 1;
+	.Wind = rand(4) * 2;	// the direction it blows to
+	.TurnEvery = 600;	// seconds, like the others below
+	.GustEvery = 40;
+	.GustCells = 3;
+	.TailWind = 15;	// percent faster with the wind at your back, and with Pim's Racing Goggles on
+	.Goggles = 25;
+	// The Tempest: how long after the last one, the warning, how long it lasts, and its gusts
+	.TempestMin = 4500;
+	.TempestMax = 6300;
+	.WarnFor = 120;
+	.TempestFor = 900;
+	.StormEvery = 15;
+	.StormCells = 5;
+	.Spouts = 4;
+	.SpoutFrom = 40;	// cells upwind of whoever it's meant for, and
+	.SpoutRun = 90;	// how far it goes
+	// Percent of Max HP
+	.SpoutHurt = 10;
+	.DiveHurt = 12;
+	.BiteHurt = 14;
+	.LashHurt = 10;
+	.BreathHurt = 8;
+	.LandHurt = 12;
+	// Nothing here pushes anyone within 8 cells of a warp, so nobody lands on one, or within 4 of what they came to
+	// talk to. The still pool is always calm.
+	setarray .WarpX, 184, 350, 366, 243;
+	setarray .WarpY, 20, 92, 267, 368;
+	setarray .CalmX, 288, 134, 338, 26, 212, 192, 187, 120, 178, 202, 184, 200;
+	setarray .CalmY, 66, 132, 100, 296, 104, 31, 29, 250, 118, 122, 98, 102;
+	setarray .Pool, 250, 58, 302, 94;
+	setarray .Crater, 162, 84, 216, 140;
+	// The four old standards in the crater (Whispers) and what's heard at each
+	setarray .StandardX, 178, 202, 184, 200;
+	setarray .StandardY, 118, 122, 98, 102;
+	setarray .Voice$, "\"Ineni. Tell my mother the river never got me. We were so quiet.\"",
+		"\"Hori, son of Baki. I had one arrow left. I was saving it.\"",
+		"\"Meret. They all slept, so I didn't. I kept walking.\"",
+		"\"Old Teti. My arm's tired. I never put it down.\"";
+	// The Gale Serpent: the HP percent each stage ends at and how long one lasts at least, and its loop
+	setarray .Mark, 60, 30, 0;
+	.StageFor = 12;
+	.IdleFor = 60;	// seconds without losing HP before its fight starts over
+	setarray .Loop, 150310, 160310, 170310, 180310, 190310, 200320, 210320, 220320, 230320, 240320, 250330, 260330,
+		270320, 280310, 280300, 290292, 300289, 310289, 320285, 330275, 330265, 330255, 330245, 330235, 322230, 313221,
+		306212, 300205, 290205, 280203, 270201, 260195, 250187, 240180, 230180, 219180, 209180, 198180, 190180, 180179,
+		170177, 160177, 150176, 140175, 130175, 120176, 110185, 100190, 92198, 84206, 75215, 84215, 93216, 102216,
+		111221, 120230, 121240, 121250, 125260, 125268, 132277, 140285, 140293, 142302;
+	initnpctimer;
+	end;
+
+OnTimer250:
+	initnpctimer;
+	freeloop(1);
+	if (.Storm == 2 && getmapusers(.Map$))
+		callsub S_Spouts;
+	if (++.Tick % 4)
+		end;
+	.Now = gettimetick(2);
+	callsub S_Tempest;
+	if (!getmapusers(.Map$)) {
+		.GustAt = .Now + 10;
+		.Warned = false;
+		end;
+	}
+	callsub S_Wind;
+	callsub S_Players;
+	callsub S_Galefang;
+	callsub S_Serpent;
+	end;
+
+//===== The wind
+S_Wind:
+	if (.Now >= .TurnAt && !.Warned) {
+		.TurnAt = .Now + .TurnEvery;
+		.Wind = (.Wind + rand(1, 3) * 2) % 8;
+		mapannounce .Map$, "The wind turns. Now it blows from the " + callfunc("F_WindFrom") + ".", bc_map, 0xD8C9A3;
+	}
+	if (!.Warned && .Now >= .GustAt - 3) {
+		.Warned = true;
+		.GustAt = .Now + 3;
+		.@n = getmapunits(BL_PC, .Map$, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (!attachrid(.@aids[.@i]))
+				continue;
+			soundeffect "se_field_wind_01.wav", 0;
+			specialeffect2 EF_DUST;
+			if (@gusts < 3) {
+				@gusts++;
+				dispbottom "Dust streams past you from the " + callfunc("F_WindFrom") + ". A gust is coming. Get a " +
+					"rock between you and the wind!", 0xD8C9A3;
+			}
+			detachrid;
+		}
+	}
+	if (.Now < .GustAt)
+		return;
+	.Warned = false;
+	.GustAt = .Now + (.Storm == 2 ? .StormEvery : .GustEvery);
+	.@cells = .Storm == 2 ? .StormCells : .GustCells;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp)
+			callsub S_Gust, .@cells;
+		detachrid;
+	}
+	// Gale Hounds and Sky Drakes ride it as well.
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] != 31212 && .@mob[UMOB_MOBID] != 31215)
+			continue;
+		.@x = .@mob[UMOB_X];
+		.@y = .@mob[UMOB_Y];
+		if (callsub(S_Shelter, .@x, .@y, .Wind))
+			continue;
+		for (.@s = 0; .@s < .@cells; .@s++) {
+			if (!checkcell(.Map$, .@x + .DirX[.Wind], .@y + .DirY[.Wind], cell_chkpass))
+				break;
+			.@x += .DirX[.Wind];
+			.@y += .DirY[.Wind];
+		}
+		if (.@s)
+			unitslide .@gids[.@i], .@x, .@y;
+	}
+	return;
+
+// S_Gust <cells>: the gust reaches the attached player. One that leaves them near a Thornwhip Vine leaves them in its
+// thorns. It's also what Hold On (92042, A2Gusts: 1 behind a rock, 2 in the crater, 4 at the pool) and Whispers (92043,
+// A2Names, a bit for each standard) wait for.
+S_Gust:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@pool = .@x >= .Pool[0] && .@x <= .Pool[2] && .@y >= .Pool[1] && .@y <= .Pool[3];
+	.@sheltered = callsub(S_Shelter, .@x, .@y, .Wind);
+	if (checkquest(92042) == 1 && (.@pool || .@sheltered) && A2Gusts != 7) {
+		.@crater = .@x >= .Crater[0] && .@x <= .Crater[2] && .@y >= .Crater[1] && .@y <= .Crater[3];
+		.@bit = .@pool ? 4 : .@crater ? 2 : 1;
+		if (!(A2Gusts & .@bit)) {
+			A2Gusts |= .@bit;
+			questinfo_refresh;
+			callfunc "F_WasteMarks";
+			dispbottom (.@pool ? "The gust goes by on both sides, and the pool doesn't even ripple." : .@crater ?
+				"The gust goes over the crater's rim, and over your head." : "The gust breaks on the rock, and goes " +
+				"around you.") + (A2Gusts == 7 ? " That's all three. Go back to Captain Zenna." : " " +
+				(3 - callfunc("F_BitCount", A2Gusts)) + " to go."), 0xD8C9A3;
+		}
+	}
+	if (checkquest(92043) == 1 && A2Names != 15) {
+		for (.@k = 0; .@k < 4; .@k++) {
+			if (A2Names & 1 << .@k || distance(.@x, .@y, .StandardX[.@k], .StandardY[.@k]) > 2)
+				continue;
+			A2Names |= 1 << .@k;
+			questinfo_refresh;
+			callfunc "F_WasteMarks";
+			dispbottom "The gust goes through the old cloth, and it says: " + .Voice$[.@k], 0xBFA8E0;
+			if (A2Names == 15) {
+				callfunc "F_ClueNotes", 97028, true;
+				dispbottom "That's four names. They're in your quest log. Take them to Captain Zenna.", 0xD8C9A3;
+			}
+		}
+	}
+	if (.@pool || .@sheltered || callsub(S_Calm, .@x, .@y))
+		return;
+	callsub S_Blow, .Wind, getarg(0);
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .Map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31214 || .@mob[UMOB_HP] <= 0)
+			continue;
+		sc_start SC_ANKLE, 1000, 0, 10000, SCSTART_NOTICKDEF;
+		dispbottom "The gust blows you right into a Thornwhip Vine's arms.", 0xFFAA66;
+		return;
+	}
+	return;
+
+// S_Blow <direction>, <cells>: pushes the attached player. The Stormsail Cape takes a cell off it.
+S_Blow:
+	pushpc getarg(0), getarg(1) - isequipped(61617);
+	return;
+
+// S_Shelter <x>, <y>, <direction>: whether a rock within 2 cells keeps off a wind that blows in that direction.
+S_Shelter:
+	.@dx = .DirX[getarg(2)];
+	.@dy = .DirY[getarg(2)];
+	return !checkcell(.Map$, getarg(0) - .@dx, getarg(1) - .@dy, cell_chkpass) ||
+		!checkcell(.Map$, getarg(0) - .@dx * 2, getarg(1) - .@dy * 2, cell_chkpass);
+
+// S_Calm <x>, <y>: whether nothing is pushed there.
+S_Calm:
+	if (getarg(0) >= .Pool[0] && getarg(0) <= .Pool[2] && getarg(1) >= .Pool[1] && getarg(1) <= .Pool[3])
+		return true;
+	for (.@i = 0; .@i < getarraysize(.WarpX); .@i++)
+		if (distance(getarg(0), getarg(1), .WarpX[.@i], .WarpY[.@i]) <= 8)
+			return true;
+	for (.@i = 0; .@i < getarraysize(.CalmX); .@i++)
+		if (distance(getarg(0), getarg(1), .CalmX[.@i], .CalmY[.@i]) <= 4)
+			return true;
+	return false;
+
+// S_Players: a second for everyone on the map. Whoever ran at least 3 cells with the wind since the last one is faster
+// for 2 seconds (@windx and @windy are where they were), and a Howling Shade that reaches someone howls.
+S_Players:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@dx = .@x - @windx;
+		.@dy = .@y - @windy;
+		if (@windx && Hp && distance(0, 0, .@dx, .@dy) <= 22 &&
+			.@dx * .DirX[.Wind] + .@dy * .DirY[.Wind] >= 3) {
+			.@faster = isequipped(60638) ? .Goggles : .TailWind;
+			if (@sail)
+				.@faster += getvariableofnpc(.Sled, "Pim#ww");
+			bonus_script "{ bonus bSpeedRate," + .@faster + "; }", 2, 1|8|1024, 1;
+			if (!@tailwind) {
+				@tailwind = true;
+				dispbottom "The wind's at your back, and it carries you along.", 0xD8C9A3;
+			}
+		}
+		@windx = .@x;
+		@windy = .@y;
+		if (Hp && .Now >= @howlat) {
+			.@m = getareaunits(BL_MOB, .Map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, .@gids);
+			for (.@j = 0; .@j < .@m; .@j++) {
+				getunitdata .@gids[.@j], .@mob;
+				if (.@mob[UMOB_MOBID] != 31216 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID] != .@aids[.@i])
+					continue;
+				@howlat = .Now + 10;
+				unittalk .@gids[.@j], "Howling Shade : *howls*";
+				bonus_script "{ bonus bAspdRate,-10; }", 3, 1|8|1024, 2;
+				break;
+			}
+		}
+		detachrid;
+	}
+	return;
+
+//===== The Tempest
+// $A2TempestAt is when the next one starts, set when one ends, so a restart doesn't put it off. .Storm is 1 for the
+// warning and 2 while it blows, until .StormEnd.
+S_Tempest:
+	if (!$A2TempestAt) {
+		if (getmapusers(.Map$))
+			$A2TempestAt = .Now + rand(.TempestMin, .TempestMax);
+		return;
+	}
+	if (!.Storm) {
+		if (.Now < $A2TempestAt - .WarnFor)
+			return;
+		.Storm = 1;
+		.StormAt = .Now + .WarnFor;
+		setmapflag .Map$, MF_DARK;
+		mapannounce .Map$, "The sky darkens. A tempest is building over the wastes.", bc_map, 0xFFAA66;
+		return;
+	}
+	if (.Storm == 1) {
+		if (.Now >= .StormAt)
+			callsub S_StormOn;
+		return;
+	}
+	if (.Now >= .StormEnd) {
+		callsub S_StormOff;
+		return;
+	}
+	if (.Drake)
+		callsub S_Drake;
+	return;
+
+S_StormOn:
+	.Storm = 2;
+	.StormEnd = .Now + .TempestFor;
+	.GustAt = .Now + 5;
+	.Warned = false;
+	setmapflag .Map$, MF_BEXP, 120;
+	setmapflag .Map$, MF_DROPBONUS, 20;
+	.DrakeDown = false;
+	callsub S_DrakeUp;
+	mapannounce .Map$, "The tempest breaks! Something with wings is riding it.", bc_map, 0xFFAA66;
+	return;
+
+S_DrakeUp:
+	monster .Map$, 0, 0, "--ja--", 31219, 1;
+	.Drake = $@mobid[0];
+	.DrakeIdle = 20;
+	.DrakeBeat = .DiveAt = 0;
+	return;
+
+S_StormOff:
+	.Storm = .StormEnd = 0;
+	$A2TempestAt = .Now + rand(.TempestMin, .TempestMax);
+	removemapflag .Map$, MF_DARK;
+	// Every map's bexp is 100 unless set, and 0 would mean no base EXP at all.
+	setmapflag .Map$, MF_BEXP, 100;
+	removemapflag .Map$, MF_DROPBONUS;
+	for (.@k = 0; .@k < .Spouts; .@k++) {
+		.SpoutLeft[.@k] = 0;
+		movenpc "#wwspout" + .@k, 1, 1;
+	}
+	if (.Drake && unitexists(.Drake))
+		removemonster .Drake;
+	callsub S_DrakeGone;
+	mapannounce .Map$, "The tempest blows itself out, and what came with it is gone.", bc_map, 0xD8C9A3;
+	return;
+
+// S_Spouts: a quarter of a second for the sand spouts. Each starts upwind of a random player, and goes a cell downwind.
+S_Spouts:
+	for (.@k = 0; .@k < .Spouts; .@k++) {
+		if (!.SpoutLeft[.@k]) {
+			.@n = getmapunits(BL_PC, .Map$, .@aids);
+			if (!.@n)
+				return;
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aids[rand(.@n)];
+			.@side = rand(-8, 8);
+			.SpoutX[.@k] = .@x - .DirX[.Wind] * (.SpoutFrom + .@k * 6) + .DirY[.Wind] * .@side;
+			.SpoutY[.@k] = .@y - .DirY[.Wind] * (.SpoutFrom + .@k * 6) + .DirX[.Wind] * .@side;
+			.SpoutLeft[.@k] = .SpoutRun;
+		}
+		.SpoutLeft[.@k]--;
+		.SpoutX[.@k] += .DirX[.Wind];
+		.SpoutY[.@k] += .DirY[.Wind];
+		.@x = .SpoutX[.@k];
+		.@y = .SpoutY[.@k];
+		if (.@x < 2 || .@y < 2 || .@x > 397 || .@y > 397)
+			continue;
+		movenpc "#wwspout" + .@k, .@x, .@y;
+		if (.SpoutLeft[.@k] % 2 == 0)
+			specialeffect EF_STORMKICK, AREA, "#wwspout" + .@k;
+		.@n = getareaunits(BL_PC, .Map$, .@x - 1, .@y - 1, .@x + 1, .@y + 1, .@aids);
+		for (.@j = 0; .@j < .@n; .@j++) {
+			if (!attachrid(.@aids[.@j]))
+				continue;
+			getmapxy .@m$, .@px, .@py, BL_PC;
+			.@hit = Hp && @spouted < gettimetick(2) && !callsub(S_Calm, .@px, .@py);
+			detachrid;
+			if (!.@hit)
+				continue;
+			callfunc "F_Struck", .@aids[.@j], .SpoutHurt, "The sand spout picks you up and throws you. They only go " +
+				"one way, so step aside.";
+			attachrid .@aids[.@j];
+			@spouted = gettimetick(2) + 3;
+			callsub S_Blow, .Wind, .StormCells;
+			detachrid;
+		}
+	}
+	return;
+
+// S_Drake: the Tempest Drake hunts across the whole map.
+// - With nobody to fight for 25 seconds, it comes down next to a random player.
+// - Every 15 seconds of a fight it folds its wings, and two seconds later dives onto the spot it marked under a player.
+//   From half its HP down, two more spots beside that one are hit, too.
+S_Drake:
+	if (!getmapusers(.Map$))
+		return;
+	// The server takes monsters off a map that's been empty for 5 minutes. Only a killed one stays gone (F_WasteKill).
+	if (!.DrakeDown && !unitexists(.Drake)) {
+		callsub S_DrakeUp;
+		return;
+	}
+	if (unitexists(.Drake))
+		getunitdata .Drake, .@mob;
+	if (.@mob[UMOB_HP] <= 0) {
+		mapannounce .Map$, "The Tempest Drake is down! The storm blows on without it.", bc_map, 0xFFAA66;
+		callsub S_DrakeGone;
+		return;
+	}
+	if (.Now % 2 == 0)
+		viewpointmap .Map$, 1, .@mob[UMOB_X], .@mob[UMOB_Y], 230, 0xFF5544;
+	if (.DiveAt) {
+		if (.Now < .DiveAt)
+			return;
+		.DiveAt = 0;
+		unitwarp .Drake, .Map$, .DiveX[0], .DiveY[0];
+		for (.@k = 0; .@k < .Dives; .@k++) {
+			specialeffect EF_WINDHIT, AREA, "#wwdive" + .@k;
+			callfunc "F_Burst", .Map$, .DiveX[.@k], .DiveY[.@k], 2, .DiveHurt, "The Tempest Drake comes down right " +
+				"on top of you! When it folds its wings, get off the mark.";
+		}
+		setunitdata .Drake, UMOB_MODE, getmonsterinfo(31219, MOB_MODE);
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID]) {
+		if (++.DrakeIdle >= 25)
+			callsub S_Swoop;
+		return;
+	}
+	.DrakeIdle = 0;
+	if (++.DrakeBeat % 15 != 8)
+		return;
+	.@aid = callfunc("F_Living", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 14);
+	if (!.@aid)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+	.Dives = .@mob[UMOB_HP] > .@mob[UMOB_MAXHP] / 2 ? 1 : 3;
+	.@d = rand(8);
+	for (.@k = 0; .@k < .Dives; .@k++) {
+		// The first is on the player, and the others are on two sides of them.
+		.@away = .@k ? 4 : 0;
+		.DiveX[.@k] = .@x + .DirX[(.@d + .@k * 3) % 8] * .@away;
+		.DiveY[.@k] = .@y + .DirY[(.@d + .@k * 3) % 8] * .@away;
+		movenpc "#wwdive" + .@k, .DiveX[.@k], .DiveY[.@k];
+		specialeffect EF_LOCKON, AREA, "#wwdive" + .@k;
+	}
+	.DiveAt = .Now + 2;
+	callfunc "F_BossHold", .Drake;
+	unittalk .Drake, "Tempest Drake : *folds its wings*";
+	return;
+
+// S_Swoop: the Drake comes down near a random player who isn't in a calm spot.
+S_Swoop:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	while (.@n) {
+		.@k = rand(.@n);
+		.@aid = .@aids[.@k];
+		deletearray .@aids[.@k], 1;
+		.@n--;
+		if (!attachrid(.@aid))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@to = Hp && !callsub(S_Calm, .@x, .@y) ? callfunc("F_SpotNear", 4, 7) : 0;
+		if (.@to)
+			dispbottom "A shadow goes over you, turns, and comes back. The Tempest Drake has seen you!", 0xFFAA66;
+		detachrid;
+		if (!.@to)
+			continue;
+		.DrakeIdle = 0;
+		unitwarp .Drake, .Map$, .@to / 1000, .@to % 1000;
+		unitattack .Drake, .@aid;
+		return;
+	}
+	return;
+
+S_DrakeGone:
+	.Drake = .DiveAt = 0;
+	viewpointmap .Map$, 2, 0, 0, 230, 0xFF5544;
+	return;
+
+//===== Galefang
+// - Every 15 seconds he howls, and the wind turns toward him: two seconds later everyone within 9 cells is pulled 3
+//   cells closer, and he bites whoever ends up beside him. A rock behind you saves you from both.
+// - At half HP two Gale Hounds come to him, once a fight.
+S_Galefang:
+	.@last = .Fang;
+	.Fang = callfunc("F_Boss", .Map$, 31218);
+	if (.Fang)
+		getunitdata .Fang, .@mob;
+	if (.Fang != .@last || .@mob[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		.HowlAt = .FangBeat = .FangCalled = 0;
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	if (.HowlAt) {
+		if (.Now < .HowlAt)
+			return;
+		.HowlAt = 0;
+		callsub S_Pull, .@mob[UMOB_X], .@mob[UMOB_Y];
+		setunitdata .Fang, UMOB_MODE, getmonsterinfo(31218, MOB_MODE);
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID]) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+			.FangBeat = .FangCalled = 0;
+		return;
+	}
+	if (!.FangCalled && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2) {
+		.FangCalled = true;
+		callfunc "F_BroodCall", .Fang, .Map$, 31212, 2;
+	}
+	if (++.FangBeat % 15 != 6)
+		return;
+	.HowlAt = .Now + 2;
+	callfunc "F_BossHold", .Fang;
+	unittalk .Fang, "Galefang : *howls, and the wind turns to listen*";
+	soundeffectall "grey_wolf_stand.wav", 0, .Map$, .@mob[UMOB_X] - 14, .@mob[UMOB_Y] - 14, .@mob[UMOB_X] + 14,
+		.@mob[UMOB_Y] + 14;
+	return;
+
+// S_Pull <x>, <y>
+S_Pull:
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - 9, getarg(1) - 9, getarg(0) + 9, getarg(1) + 9, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@away = distance(.@x, .@y, getarg(0), getarg(1));
+		.@dir = callfunc("F_Dir", getarg(0) - .@x, getarg(1) - .@y);
+		if (callsub(S_Shelter, .@x, .@y, .@dir) || callsub(S_Calm, .@x, .@y)) {
+			detachrid;
+			continue;
+		}
+		if (Hp && .@away > 1) {
+			callsub S_Blow, .@dir, min(3, .@away - 1);
+			getmapxy .@m$, .@x, .@y, BL_PC;
+			.@away = distance(.@x, .@y, getarg(0), getarg(1));
+		}
+		detachrid;
+		if (.@away <= 2)
+			callfunc "F_Struck", .@aids[.@i], .BiteHurt, "The wind drags you in, and Galefang bites. When he howls, " +
+				"put a rock behind you.";
+	}
+	return;
+
+//===== The Gale Serpent
+// No hit takes it below .Mark percent of its HP until a stage has lasted .StageFor seconds (UMOB_HPMARK).
+// - The circuit: it runs its loop and stops for nobody. Every 8 seconds its tail goes up, and two seconds later it hits
+//   whoever is within 2 cells of it.
+// - Coiled: it stays put. Every 12 seconds it breathes in, and two seconds later whoever's in front of it is hurt and
+//   blown 4 cells away.
+// - Skyward: every 25 seconds it's gone for 8, and spouts drop on marked spots. It lands on one more, and is softer for
+//   4 seconds.
+S_Serpent:
+	.@last = .Serpent;
+	.Serpent = callfunc("F_Boss", .Map$, 31220, .@last);
+	if (.Serpent)
+		getunitdata .Serpent, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Serpent = 0;
+	if (.Serpent != .@last)
+		callsub S_SerpentRested;
+	if (!.Serpent)
+		return;
+	if (.Sky) {
+		callsub S_Skyward;
+		return;
+	}
+	if (.SoftTill && .Now >= .SoftTill) {
+		.SoftTill = 0;
+		setunitdata .Serpent, UMOB_DAMAGETAKEN, 100;
+	}
+	// It has no target on its loop, so losing HP is what says that someone is fighting it.
+	if (.@mob[UMOB_HP] != .SerpentHp) {
+		.SerpentHp = .@mob[UMOB_HP];
+		.Idle = 0;
+	} else if (.@mob[UMOB_HP] < .@mob[UMOB_MAXHP] && ++.Idle >= .IdleFor) {
+		setunitdata .Serpent, UMOB_HP, .@mob[UMOB_MAXHP];
+		setunitdata .Serpent, UMOB_DAMAGETAKEN, 100;
+		callsub S_SerpentRested;
+		return;
+	}
+	if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP]) {
+		.StageAt = .Now;
+	} else {
+		.@mark = max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.Stage]);
+		if (.Now >= .StageAt + .StageFor && .@mob[UMOB_HP] <= .@mark) {
+			callsub S_SerpentNext;
+			return;
+		}
+	}
+	if (.Stage == 0)
+		callsub S_Circuit, .@mob[UMOB_X], .@mob[UMOB_Y];
+	else if (.Stage == 1)
+		callsub S_Coiled, .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_TARGETID];
+	else if (.@mob[UMOB_TARGETID] && ++.SerpentBeat % 25 == 3) {
+		.Sky = 1;
+		mapannounce .Map$, "The Gale Serpent rises out of reach!", bc_map, 0xD8C9A3;
+		callfunc "F_BossHide", .Serpent, .Map$, .@mob[UMOB_X], .@mob[UMOB_Y];
+	}
+	return;
+
+// S_SerpentNext: a stage is over.
+S_SerpentNext:
+	if (.Stage == 2) {
+		setunitdata .Serpent, UMOB_HPMARK, 0;
+		return;
+	}
+	.Stage++;
+	.StageAt = .Now;
+	.SerpentBeat = .LashAt = .BreathAt = 0;
+	viewpointmap .Map$, 2, 0, 0, 231, 0xD8C9A3;	// the mark on its loop
+	unitstopwalk .Serpent, USW_FORCE_STOP;
+	callsub S_SerpentStage;
+	mapannounce .Map$, .Stage == 1 ? "The Gale Serpent stops and coils up. When it breathes in, get to its side." :
+		"The Gale Serpent uncoils, and looks up at the sky.", bc_map, 0xD8C9A3;
+	return;
+
+// S_SerpentStage: what it can do in this stage, and the HP its hits stop at. The last one's is 1, so it can't die
+// before its time.
+S_SerpentStage:
+	getunitdata .Serpent, .@mob;
+	setunitdata .Serpent, UMOB_HPMARK, max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.Stage]);
+	.@mode = getmonsterinfo(31220, MOB_MODE);
+	if (.Stage == 0)
+		.@mode &= ~(MD_CANATTACK | MD_AGGRESSIVE | MD_ASSIST | MD_CASTSENSORIDLE | MD_CASTSENSORCHASE);
+	else if (.Stage == 1)
+		.@mode &= ~MD_CANMOVE;
+	setunitdata .Serpent, UMOB_MODE, .@mode;
+	return;
+
+// S_SerpentRested: a new fight, from the first stage. A fight can end far from the loop, so it goes back to the nearest
+// point of it.
+S_SerpentRested:
+	.Stage = .StageAt = .SerpentBeat = .LashAt = .BreathAt = .Sky = .SoftTill = .Idle = 0;
+	viewpointmap .Map$, 2, 0, 0, 231, 0xD8C9A3;
+	if (!.Serpent)
+		return;
+	callsub S_SerpentStage;
+	getunitdata .Serpent, .@mob;
+	.SerpentHp = .@mob[UMOB_HP];
+	unitstopattack .Serpent;
+	unitstopwalk .Serpent, USW_FORCE_STOP;
+	callsub S_Nearest, .@mob[UMOB_X], .@mob[UMOB_Y];
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .Loop[.Leg] / 1000, .Loop[.Leg] % 1000) > 10)
+		unitwarp .Serpent, .Map$, .Loop[.Leg] / 1000, .Loop[.Leg] % 1000;
+	return;
+
+// S_Nearest <x>, <y>: heads for the point of the loop nearest to there.
+S_Nearest:
+	.Leg = 0;
+	for (.@i = 1; .@i < getarraysize(.Loop); .@i++)
+		if (distance(getarg(0), getarg(1), .Loop[.@i] / 1000, .Loop[.@i] % 1000) <
+			distance(getarg(0), getarg(1), .Loop[.Leg] / 1000, .Loop[.Leg] % 1000))
+			.Leg = .@i;
+	return;
+
+// S_Circuit <x>, <y>
+S_Circuit:
+	if (distance(getarg(0), getarg(1), .Loop[.Leg] / 1000, .Loop[.Leg] % 1000) <= 3) {
+		.Leg = (.Leg + 1) % getarraysize(.Loop);
+		$@HWWalking[.Serpent] = 0;	// on to the next point without stopping at this one
+	}
+	callfunc "F_HWWalk", .Serpent, .Loop[.Leg] / 1000, .Loop[.Leg] % 1000;
+	if (.Now % 2 == 0)
+		viewpointmap .Map$, 1, getarg(0), getarg(1), 231, 0xD8C9A3;
+	if (.LashAt) {
+		if (.Now < .LashAt)
+			return;
+		.LashAt = 0;
+		callfunc "F_Burst", .Map$, getarg(0), getarg(1), 2, .LashHurt, "The Serpent's tail catches you. When it goes " +
+			"up, drop back a few steps.";
+		return;
+	}
+	if (++.SerpentBeat % 8 != 5 || !callfunc("F_Living", .Map$, getarg(0), getarg(1), 3))
+		return;
+	.LashAt = .Now + 2;
+	unittalk .Serpent, "Gale Serpent : *its tail goes up*";
+	return;
+
+// S_Coiled <x>, <y>, <target>
+S_Coiled:
+	if (.BreathAt) {
+		if (.Now < .BreathAt)
+			return;
+		.BreathAt = 0;
+		.@n = callfunc("F_Facing", .Serpent, .Map$, 7, false, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			callfunc "F_Struck", .@aids[.@i], .BreathHurt, "The Serpent breathes out, and you go with it. Get to its " +
+				"side when it breathes in.";
+			attachrid .@aids[.@i];
+			getmapxy .@m$, .@x, .@y, BL_PC;
+			if (!callsub(S_Calm, .@x, .@y))
+				callsub S_Blow, callfunc("F_Dir", .@x - getarg(0), .@y - getarg(1)), 4;
+			detachrid;
+		}
+		for (.@i = 0; .@i < 3; .@i++)
+			specialeffect EF_STORMKICK, AREA, "#wwcoil" + .@i;
+		callsub S_SerpentStage;
+		return;
+	}
+	if (!getarg(2))
+		return;
+	if (++.SerpentBeat % 12 != 4 || getunittype(getarg(2)) != BL_PC)
+		return;
+	.BreathAt = .Now + 2;
+	callfunc "F_BossHold", .Serpent;
+	getmapxy .@m$, .@x, .@y, BL_PC, getarg(2);
+	.@d = callfunc("F_Dir", .@x - getarg(0), .@y - getarg(1));
+	setunitdata .Serpent, UMOB_LOOKDIR, .@d;
+	unittalk .Serpent, "Gale Serpent : *breathes in*";
+	for (.@i = 0; .@i < 3; .@i++) {
+		movenpc "#wwcoil" + .@i, getarg(0) + .DirX[.@d] * (2 + .@i * 2), getarg(1) + .DirY[.@d] * (2 + .@i * 2);
+		specialeffect EF_LOCKON, AREA, "#wwcoil" + .@i;
+	}
+	return;
+
+// S_Skyward: a second of the 8 it's gone. Two rounds of spouts drop two seconds after their marks, and it lands on the
+// last mark.
+S_Skyward:
+	getunitdata .Serpent, .@mob;
+	.@second = .Sky++;
+	if (.@second == 1 || .@second == 4) {
+		.Drops = callfunc("F_MarkPlayers", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 16, "#wwcoil", .@xs, .@ys);
+		copyarray .DropX, .@xs, .Drops;
+		copyarray .DropY, .@ys, .Drops;
+	} else if (.@second == 3 || .@second == 6) {
+		for (.@k = 0; .@k < .Drops; .@k++) {
+			specialeffect EF_STORMKICK, AREA, "#wwcoil" + .@k;
+			callfunc "F_Burst", .Map$, .DropX[.@k], .DropY[.@k], 1, .SpoutHurt, "A spout drops on you out of the " +
+				"sky. Keep off the marks!";
+		}
+		if (.@second == 6) {
+			.LandX = .@mob[UMOB_X];
+			.LandY = .@mob[UMOB_Y];
+			.@aid = callfunc("F_Living", .Map$, .LandX, .LandY, 16);
+			if (.@aid)
+				getmapxy .@m$, .LandX, .LandY, BL_PC, .@aid;
+			movenpc "#wwland", .LandX, .LandY;
+			specialeffect EF_LOCKON, AREA, "#wwland";
+		}
+	}
+	if (.@second < 8)
+		return;
+	.Sky = 0;
+	callfunc "F_BossShow", .Serpent, .Map$, .LandX, .LandY;
+	specialeffect EF_STORMKICK, AREA, "#wwland";
+	callfunc "F_Burst", .Map$, .LandX, .LandY, 2, .LandHurt, "The Gale Serpent lands on you! Get off the mark, and " +
+		"hit it before it has its breath back.";
+	setunitdata .Serpent, UMOB_DAMAGETAKEN, 130;
+	.SoftTill = .Now + 4;
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	@windx = @windy = 0;
+	callfunc "F_WasteMarks";
+	if (@wastes)
+		end;
+	@wastes = true;
+	addtimer rand(240, 420) * 1000, "Wastes::OnMoment";
+	end;
+
+// OnMoment: a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@wastes = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "Wastes::OnMoment";
+	if (!Hp)
+		end;
+	switch (rand(4)) {
+	case 0:
+		dispbottom "A torn sail flaps past, all by itself, going somewhere.", 0xD8C9A3;
+		break;
+	case 1:
+		dispbottom "For a moment the howling from the crater has words in it. Then it's only the wind.", 0xD8C9A3;
+		break;
+	case 2:
+		dispbottom "Sand piles up against your boots. You look down, and it's gone again.", 0xD8C9A3;
+		break;
+	case 3:
+		dispbottom "Far off, the weather vane spins around and around, and stops." + ($A2TempestAt - gettimetick(2) <
+			1800 && !.Storm ? " It doesn't look happy." : ""), 0xD8C9A3;
+		break;
+	}
+	end;
+}
+// The marks and the spouts
+a2_fild03,1,1,0	script	#wwdive0	HIDDEN_NPC,{
+	end;
+}
+a2_fild03,1,1,0	duplicate(#wwdive0)	#wwdive1	HIDDEN_NPC
+a2_fild03,1,1,0	duplicate(#wwdive0)	#wwdive2	HIDDEN_NPC
+a2_fild03,1,1,0	duplicate(#wwdive0)	#wwcoil0	HIDDEN_NPC
+a2_fild03,1,1,0	duplicate(#wwdive0)	#wwcoil1	HIDDEN_NPC
+a2_fild03,1,1,0	duplicate(#wwdive0)	#wwcoil2	HIDDEN_NPC
+a2_fild03,1,1,0	duplicate(#wwdive0)	#wwland	HIDDEN_NPC
+a2_fild03,1,1,0	duplicate(#wwdive0)	#wwspout0	HIDDEN_NPC
+a2_fild03,1,1,0	duplicate(#wwdive0)	#wwspout1	HIDDEN_NPC
+a2_fild03,1,1,0	duplicate(#wwdive0)	#wwspout2	HIDDEN_NPC
+a2_fild03,1,1,0	duplicate(#wwdive0)	#wwspout3	HIDDEN_NPC
+
+// F_WindFrom: the side the wind blows from.
+function	script	F_WindFrom	{
+	setarray .@from$, "south", "east", "north", "west";
+	return .@from$[getvariableofnpc(.Wind, "Wastes") / 2];
+}
+
+// F_WasteMarks: marks on the attached player's minimap what's left of Hold On (92042) and Whispers (92043), and the
+// next flag of Sail the Sand.
+function	script	F_WasteMarks	{
+	if (strcharinfo(3) != "a2_fild03")
+		return;
+	setarray .@x, 216, 190, 276, 178, 202, 184, 200;	// a rock, the crater, the pool and the four standards
+	setarray .@y, 73, 112, 76, 118, 122, 98, 102;
+	for (.@i = 0; .@i < 7; .@i++) {
+		.@on = .@i < 3 ? checkquest(92042) == 1 && !(A2Gusts & 1 << .@i) :
+			checkquest(92043) == 1 && !(A2Names & 1 << max(0, .@i - 3));
+		viewpoint .@on ? 1 : 2, .@x[.@i], .@y[.@i], 232 + .@i, 0xFFD27F;
+	}
+	if (@sail)
+		viewpoint 1, getelementofarray(getvariableofnpc(.FlagX, "Pim#ww"), @sail - 1),
+			getelementofarray(getvariableofnpc(.FlagY, "Pim#ww"), @sail - 1), 240, 0x99DD77;
+	else
+		viewpoint 2, 0, 0, 240, 0x99DD77;
+	return;
+}
+
+// F_WasteKill (a kill hook, killhook.txt): in the Tempest, Storm Feathers and a Sun Coin for 30 kills (@storm is the
+// one @stormkills counts for), and what the Tempest Drake pays.
+function	script	F_WasteKill	{
+	.@end = getvariableofnpc(.StormEnd, "Wastes");
+	if (!.@end || strcharinfo(3) != "a2_fild03")
+		return;
+	if (getarg(0) == 31219)
+		set getvariableofnpc(.DrakeDown, "Wastes"), true;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (@storm != .@end) {
+			@storm = .@end;
+			@stormkills = 0;
+		}
+		@stormkills++;
+		.@coins = (@stormkills == 30) + (getarg(0) == 31219 ? 3 : 0);
+		if (.@coins) {
+			if (checkweight(60594, .@coins)) {
+				getitem 60594, .@coins;	// Sun Coin
+				if (@stormkills == 30)
+					dispbottom "That's 30 in one tempest. There's a Sun Coin in it for you.", 0xFFD27F;
+			} else {
+				dispbottom "The storm left you Sun Coins, but you don't have room to carry them.", 0xFFD27F;
+			}
+		}
+		if (@stormkills < 30 && @stormkills % 5 == 0)
+			showscript "Storm kills: " + @stormkills + " of 30", getcharid(3), SELF;
+		if (rand(100) >= 5 || rand(100) >= callfunc("F_OverLevel", BaseLevel - getarg(6)))
+			continue;
+		if (checkweight(60634, 1))
+			getitem 60634, 1;	// Storm Feather
+		else
+			dispbottom "A feather comes down out of the storm, but you don't have room for it.", 0xD8C9A3;
+	}
+	return;
+}
+
+//===== The weather vane =====================================
+a2_fild03,134,132,4	script	Weather Vane#ww	2_BOARD2,{
+	.@now = gettimetick(2);
+	.@storm = getvariableofnpc(.Storm, "Wastes");
+	mes "[Weather Vane]";
+	if (.@storm == 2) {
+		.@m = max(1, (getvariableofnpc(.StormEnd, "Wastes") - .@now) / 60);
+		mes "It's spinning so fast that it hums. The ^CC0000tempest^000000 has about ^0000FF" + .@m + "^000000 " +
+			"minute" + (.@m == 1 ? "" : "s") + " left in it, and the wind blows from the ^0000FF" +
+			callfunc("F_WindFrom") + "^000000.";
+		close;
+	}
+	.@m = max(1, (getvariableofnpc(.TurnAt, "Wastes") - .@now + 59) / 60);
+	mes "The iron arrow points into the wind. It blows from the ^0000FF" + callfunc("F_WindFrom") + "^000000, and " +
+		"turns in about ^0000FF" + .@m + "^000000 minute" + (.@m == 1 ? "" : "s") + ".";
+	.@left = $A2TempestAt - .@now;
+	if (.@storm || .@left < 300)
+		mes "It shakes, and it creaks. A ^CC0000tempest^000000 could break any minute now.";
+	else if (.@left < 1800)
+		mes "It's ^0000FFrestless^000000, and it keeps swinging a little to each side. Somebody has scratched into " +
+			"the post: \"Restless means half an hour.\"";
+	else
+		mes "It's ^0000FFcalm^000000, as far as anything here is.";
+	close;
+}
+
+//===== Captain Zenna ========================================
+// Voices on the Wind is four quests: Hold On (92042, A2Gusts), Whispers (92043, A2Names), The Hunter (92044) and Where
+// the Dead Belong (92045). Feathers in the Storm (92047) takes 10 Storm Feathers for the Stormsail Cape. Its four names
+// stay in the quest log (97028) until each has its regiment.
+a2_fild03,288,66,4	script	Captain Zenna#ww	4_F_SWORDMAN,{
+	mes "[Captain Zenna]";
+	if (checkquest(92042) == 1 && A2Gusts == 7) {
+		completequest 92042;
+		getexp 20000, 17000;
+		questinfo_refresh;
+		mes "Still on your feet, and still wearing your hat. Good. You'd be surprised how many people argue with the " +
+			"wind.";
+		mes "Now that you know how to stand still, there's something out there I'd like you to ^0000FFlisten^000000 " +
+			"to.";
+		close;
+	}
+	if (checkquest(92043) == 1 && A2Names == 15) {
+		completequest 92043;
+		getexp 22000, 18000;
+		questinfo_refresh;
+		mes "^777777Zenna writes the four names down, one under another.^000000 So it isn't only us. My crew's been " +
+			"hearing them for a month.";
+		mes "The dead don't say their own names. Not unless ^0000FFsomebody's woken them^000000.";
+		close;
+	}
+	if (checkquest(92044) == 1 && checkquest(92044, HUNTING) == 2) {
+		completequest 92044;
+		getexp 34000, 28000;
+		questinfo_refresh;
+		mes "It's quieter. Do you hear it? They're still talking, but nobody's ^0000FFscreaming^000000.";
+		mes "I found something in the bottom of my sea chest. I'll need your four names for it.";
+		close;
+	}
+	if (checkquest(92047) == 1 && F_Have(60634) >= 10) {
+		callfunc "F_SideDone", 92047, "#WastesLegacy", 4, 100, "Feathers in the Storm";
+		F_Take(60634, 10);
+		callfunc "F_GetUnique", 61617;	// Stormsail Cape
+		getexp 30000, 24000;
+		questinfo_refresh;
+		mes "Ten! Hold still. ^777777Zenna sews faster than you can watch.^000000 There. That's sailcloth and storm. " +
+			"The wind won't know what to do with you.";
+		mes "Ten more and ten Drakescale Flakes make another cape, if you ever want one, and an archer can cut " +
+			"^0000FFarrows^000000 out of the rest.";
+		close;
+	}
+	mes checkquest(92045) == 2 ? "The wind's only wind again. I sleep better. I don't sleep well, but I sleep better." :
+		"Sand's just slow water. We sail it. The pool's the only place out here where the wind can't reach you, so " +
+		"sit down before you fall down.";
+	next;
+	switch (select(checkquest(92045) == 2 ? "" : "Voices on the Wind", checkquest(92047) == 2 ? "" :
+		"Feathers in the Storm", "How do I read the wind?", "Can you make me something?", "Goodbye")) {
+	case 1:
+		callsub S_Voices;
+	case 2:
+		callsub S_Feathers;
+	case 3:
+		mes "[Captain Zenna]";
+		mes "It comes from one side, and it ^0000FFturns every ten minutes^000000. When you see dust, you've got " +
+			"three seconds. Get a ^0000FFrock between you and the wind^000000, no more than two steps away.";
+		mes "Or don't. Run ^0000FFwith^000000 it, and it carries you. The ^0000FFweather vane^000000 on the crater's " +
+			"west rim tells you which way it blows.";
+		next;
+		mes "[Captain Zenna]";
+		mes "And if the vane's restless, stay a while. A ^CC0000tempest^000000's worth the bruises. Everything drops " +
+			"more in one, and there are ^0000FFStorm Feathers^000000 and a drake that only come with it.";
+		close;
+	case 4:
+		mes "[Captain Zenna]";
+		mes "I sew sails. How hard can it be?";
+		next;
+		.@n = checkquest(92047) == 2 ? 4 : 3;
+		copyarray .@gear, .Gear, .@n;
+		copyarray .@recipe$, .Recipe$, .@n;
+		.@g = callfunc("F_TradeFor", "Captain Zenna", .@gear, .@recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Captain Zenna]";
+		mes "Double-stitched. If it comes apart, so will you.";
+		close;
+	}
+	close;
+
+S_Voices:
+	mes "[Captain Zenna]";
+	if (checkquest(92042) == 1) {
+		mes "Sit out ^0000FFthree gusts^000000: one behind a ^0000FFrock^000000, one inside the " +
+			"^0000FFcrater^000000, and one right here by the ^0000FFpool^000000. In the crater you still need a rock " +
+			"between you and the wind.";
+		close;
+	}
+	if (checkquest(92043) == 1) {
+		mes "Four old standards, in the crater. Stand right beside each one until a ^0000FFgust^000000 goes through " +
+			"it, and listen.";
+		close;
+	}
+	if (checkquest(92044) == 1) {
+		mes "^0000FFGalefang^000000, up on the ridge in the northwest. When he howls, the wind comes to him, and so " +
+			"do you. ^0000FFKeep a rock behind you^000000.";
+		close;
+	}
+	if (checkquest(92045) == 1)
+		callsub S_Roll;
+	if (checkquest(92042) == -1) {
+		mes "You came in on foot? Across that? You're either brave or you've never been thrown into a vine.";
+		mes "I've got a job for somebody brave. But first I want to know you can stand up out here. Sit out " +
+			"^0000FFthree gusts^000000: behind a ^0000FFrock^000000, behind another one inside the " +
+			"^0000FFcrater^000000, and here by the ^0000FFpool^000000.";
+		mes "^777777(" + callfunc("F_PowerLine", 41, 46) + ")^000000";
+		next;
+		if (select("I'll hold on:Not now") == 2)
+			close;
+		setquest 92042;
+		mes "[Captain Zenna]";
+		mes "The rock goes ^0000FFbetween you and the wind^000000. I've had to say that at funerals.";
+	} else if (checkquest(92043) == -1) {
+		mes "My crew keeps hearing ^0000FFnames^000000. In the wind, at night, always from the crater. There was a " +
+			"battle there, before the sand came. Four standards are still up.";
+		mes "Stand beside each one ^0000FFwhile a gust goes through it^000000. Tell me I'm not going mad. Or tell me " +
+			"I am, but tell me something.";
+		next;
+		if (select("I'll listen:Not now") == 2)
+			close;
+		setquest 92043;
+		mes "[Captain Zenna]";
+		mes "The Shades down there don't like visitors. Try not to take it personally. They don't.";
+	} else if (checkquest(92044) == -1) {
+		mes "The ones in the crater aren't resting, because something keeps ^0000FFhunting^000000 them. A wolf, big " +
+			"and pale. The wind goes where he tells it.";
+		mes "He's called ^0000FFGalefang^000000. He's up on the ridge, in the northwest. I'd like him to stop.";
+		next;
+		if (select("He'll stop:Not now") == 2)
+			close;
+		setquest 92044;
+		mes "[Captain Zenna]";
+		mes "When he howls, you've got two seconds to get a ^0000FFrock behind you^000000. After that you've got a " +
+			"wolf in front of you.";
+	} else {
+		mes "This is a ^0000FFmuster roll^000000. It was in the chest when I won the ship. Four regiments of the Sun " +
+			"King's army, and what each was known for. The soldiers' names were cut out.";
+		mes "Your four belong somewhere on it. Read it with me.";
+		next;
+		if (select("Let me see:Not now") == 2)
+			close;
+		setquest 92045;
+		questinfo_refresh;
+		callsub S_Roll;
+	}
+	questinfo_refresh;
+	callfunc "F_WasteMarks";
+	close;
+
+// S_Roll: each name's regiment. A wrong one costs nothing but another look.
+S_Roll:
+	mes "[Captain Zenna]";
+	for (.@r = 0; .@r < 4; .@r++)
+		mes "^0000FF" + .Regiment$[.@r] + "^000000: " + .Known$[.@r];
+	next;
+	for (.@k = 0; .@k < 4; .@k++) {
+		mes "[Captain Zenna]";
+		mes "^0000FF" + .Name$[.@k] + "^000000. What did you hear?";
+		mes getelementofarray(getvariableofnpc(.Voice$, "Wastes"), .@k);
+		mes "Which regiment?";
+		next;
+		.@pick = select(implode(.Regiment$, ":")) - 1;
+		if (.@pick != .Belongs[.@k])
+			.@wrong++;
+	}
+	mes "[Captain Zenna]";
+	if (.@wrong) {
+		mes "^777777Zenna reads it back out loud, and the wind picks up at the wrong places.^000000 No. " +
+			(.@wrong == 4 ? "Not one of them's home." : "Some of them aren't home yet.") + " Think about what each " +
+			"one said, and what the roll says.";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "That's it. That's all four. Make some room in your bag, and we'll finish this. I've got something for " +
+			"you.";
+		close;
+	}
+	callfunc "F_ClueNotes", 97028, false;
+	callfunc "F_SideDone", 92045, "#WastesLegacy", 1, 300, "Voices on the Wind";
+	callfunc "F_QuestReward", 92045, 38, 46;
+	getexp 26000, 21000;
+	questinfo_refresh;
+	mes "^777777Zenna writes them in, one by one. Outside, the wind drops, and for a moment there's no sound at all." +
+		"^000000";
+	next;
+	mes "[Captain Zenna]";
+	mes "All four regiments have the same last line. Buried with honor, in the ^0000FFValley of Kings^000000.";
+	mes "Then what are they doing out here? ... Somebody's opened their ^0000FFtombs^000000. That's who woke them. " +
+		"If you go up there, tell whoever's in charge that four of theirs are a long way from home.";
+	close;
+
+S_Feathers:
+	mes "[Captain Zenna]";
+	if (checkquest(92047) == 1) {
+		mes "^0000FF10 Storm Feathers^000000. You have " + F_Have(60634) + ", counting what's in storage. They only " +
+			"come down in a ^CC0000tempest^000000, and anything can be carrying one. The vane tells you when to come " +
+			"back.";
+		close;
+	}
+	mes "Do you know what a sail's made of? Cloth. Do you know what a ^0000FFgood^000000 sail's made of?";
+	mes "Neither do most people. When a ^CC0000tempest^000000 comes over, feathers come down with it, and nobody's " +
+		"ever seen the bird. Bring me ^0000FFten^000000, and I'll make you a cape that makes the wind ask before it " +
+		"pushes you.";
+	next;
+	if (select("Ten feathers it is:Not now") == 2)
+		close;
+	setquest 92047;
+	questinfo_refresh;
+	mes "[Captain Zenna]";
+	mes "Look at the vane before you set out. ^0000FFRestless^000000 means half an hour.";
+	close;
+
+OnInit:
+	setarray .Name$, "Ineni", "Hori, son of Baki", "Meret", "Old Teti";
+	setarray .Regiment$, "The Tortoise", "The Heron", "The Jackal", "The Kite";
+	setarray .Known$, "stood in the front rank, and never gave a step.", "crossed at night, with cloth on their oars.",
+		"walked the camp's edge while the others lay down.", "held the high ground until the quivers were empty.";
+	setarray .Belongs, 1, 3, 2, 0;
+	// What the bosses leave makes their own uniques, and the Gale Serpent's scales a bow. More capes come after
+	// Feathers in the Storm.
+	setarray .Gear, 61285, 61286, 61618, 61617;
+	setarray .Recipe$, "60635 5 60089 10", "60637 5 60088 10", "60636 5 60088 10", "60634 10 60088 10";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 41 && (checkquest(92042) == -1 || checkquest(92047) == -1 || " +
+		"checkquest(92042) == 2 && checkquest(92043) == -1 || checkquest(92043) == 2 && checkquest(92044) == -1 || " +
+		"checkquest(92044) == 2 && checkquest(92045) == -1)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92042) == 1 && A2Gusts == 7 || checkquest(92043) == 1 && " +
+		"A2Names == 15 || checkquest(92044) == 1 && checkquest(92044, HUNTING) == 2 || checkquest(92045) == 1 || " +
+		"checkquest(92047) == 1 && F_Have(60634, 1) >= 10";
+	end;
+}
+
+//===== The four standards (Whispers, 92043) =================
+-	script	OldStandard	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[Old Standard]";
+	if (checkquest(92043) == 1 && !(A2Names & 1 << .@k)) {
+		mes "The cloth hangs still. Stay ^0000FFright beside it^000000 until the next ^0000FFgust^000000, and listen.";
+		close;
+	}
+	if (checkquest(92043) != -1 && A2Names & 1 << .@k) {
+		mes "You've heard this one:";
+		mes getelementofarray(getvariableofnpc(.Voice$, "Wastes"), .@k);
+		close;
+	}
+	mes "There was an emblem on it once. The sand has been at it for longer than there's been a Dunewatch.";
+	close;
+
+OnInit:
+	if (strnpcinfo(2) == "")
+		end;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92043) == 1 && !(A2Names & " +
+		(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
+}
+a2_fild03,178,118,4	duplicate(OldStandard)	Old Standard#ww0	1_FLAG_EAGLE
+a2_fild03,202,122,4	duplicate(OldStandard)	Old Standard#ww1	1_FLAG_EAGLE
+a2_fild03,184,98,4	duplicate(OldStandard)	Old Standard#ww2	1_FLAG_EAGLE
+a2_fild03,200,102,4	duplicate(OldStandard)	Old Standard#ww3	1_FLAG_EAGLE
+
+//===== Sail the Sand ========================================
+// Pim's race (92046): nine flags in order on a sand sled, within .Par seconds. @sail is the next flag and @sailat when
+// the run began. A2Sail is a character's best time, $WasteSail and $WasteSailName$ the server's.
+a2_fild03,338,100,4	script	Pim#ww	4_F_ZONDAGIRL,{
+	mes "[Pim]";
+	if (@sail) {
+		mes "You're still racing! The next flag's on your minimap.";
+		next;
+		if (select("Right!:I give up") == 2) {
+			callfunc "F_SailEnd";
+			mes "[Pim]";
+			mes "The sled's fine. That's what matters.";
+		}
+		close;
+	}
+	if (checkquest(92046) == 1 && A2Sail && A2Sail <= .Par) {
+		if (!callfunc("F_QuestRoom") || !checkweight(60638, 1)) {
+			mes "You did it, and your bag's full. Make some room, I've got something for you.";
+			close;
+		}
+		callfunc "F_SideDone", 92046, "#WastesLegacy", 2, 100, "Sail the Sand";
+		getitem 60638, 1;	// Pim's Racing Goggles
+		getexp 30000, 24000;
+		questinfo_refresh;
+		mes "^0000FF" + A2Sail + "^000000 seconds! I timed it twice. These are my old goggles. You'll want them, " +
+			"because now you know what it's like ^0000FFwith the wind behind you^000000.";
+		close;
+	}
+	if ($WasteSail)
+		mes "The record's ^0000FF" + $WasteSail + "^000000 seconds, by " + $WasteSailName$ + ".";
+	if (A2Sail)
+		mes "Your best is ^0000FF" + A2Sail + "^000000.";
+	if (checkquest(92046) == -1) {
+		mes "Have you ever been on a ^0000FFsand sled^000000? No? It's like falling, but sideways.";
+		mes "Nine flags, from here down along the south, up the west, and back east to the finish. ^0000FF" + .Par +
+			"^000000 seconds. With the wind behind you, the sled flies. With the wind in your face, it's only a sled.";
+		mes "^777777(" + callfunc("F_PowerLine", 41, 46) + ")^000000";
+	} else {
+		mes "Nine flags in order, ^0000FF" + .Par + "^000000 seconds. Look at the wind before you go. It blows from " +
+			"the ^0000FF" + callfunc("F_WindFrom") + "^000000 right now.";
+	}
+	next;
+	if (select("Go!:Not now") == 2)
+		close;
+	if (checkquest(92046) == -1)
+		setquest 92046;
+	@sail = 1;
+	@sailat = gettimetick(2);
+	// Whoever rides already stays on their own mount.
+	if (!ismounting() && !checkriding() && !checkdragon() && !checkwug() && !checkmadogear())
+		setmounting;
+	deltimer "Pim#ww::OnSail";
+	addtimer 1, "Pim#ww::OnSail";
+	questinfo_refresh;
+	callfunc "F_WasteMarks";
+	mes "[Pim]";
+	mes "Lean! No, the other way!";
+	close;
+
+// OnSail: every second of a race. The sled's speed lasts for two, so it ends with the race.
+OnSail:
+	if (!@sail)
+		end;
+	if (!Hp || strcharinfo(3) != "a2_fild03" || gettimetick(2) - @sailat > .Par * 3) {
+		callfunc "F_SailEnd";
+		dispbottom "The sled goes on without you. Pim has another one.", 0xFFAA66;
+		end;
+	}
+	bonus_script "{ bonus bSpeedRate," + .Sled + "; }", 2, 1|8|1024, 1;
+	addtimer 1000, "Pim#ww::OnSail";
+	end;
+
+// Being mounted would last through a logout.
+OnPCLogoutEvent:
+	if (@sail)
+		callfunc "F_SailEnd";
+	end;
+
+OnInit:
+	.Par = 75;	// possible in any wind, and easy in a good one
+	.Sled = 15;	// percent faster than any mount. The wind behind it adds its own (Wastes, S_Players).
+	setarray .FlagX, 300, 255, 215, 175, 125, 110, 210, 300, 345;
+	setarray .FlagY, 75, 60, 55, 50, 95, 170, 175, 195, 262;
+	questinfo QTYPE_QUEST, QMARK_GREEN, "BaseLevel >= 41 && checkquest(92046) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(92046) == 1 && A2Sail >= 1 && A2Sail <= " + .Par;
+	end;
+}
+
+// F_SailEnd: the attached player gets off the sled.
+function	script	F_SailEnd	{
+	@sail = 0;
+	if (ismounting())
+		setmounting;	// off again. sc_end can't end this one.
+	questinfo_refresh;
+	callfunc "F_WasteMarks";
+	return;
+}
+
+-	script	SailFlag	-1,{
+	if (strnpcinfo(2) != "ww9") {
+		dispbottom "One of Pim's flags.", 0x99DD77;
+		end;
+	}
+	mes "[Pim's Flag]";
+	mes "The finish. A rope and a pulley go off to the south, back to where Pim starts the race.";
+	next;
+	if (select("Take the rope back to Pim:Stay here") == 1)
+		warp "a2_fild03", 336, 97;
+	close;
+
+OnTouch:
+	.@flag = atoi(charat(strnpcinfo(2), 2));
+	if (@sail != .@flag)
+		end;
+	soundeffect "se_ding1.wav", 0;
+	.@time = gettimetick(2) - @sailat;
+	if (.@flag < 9) {
+		@sail++;
+		questinfo_refresh;
+		callfunc "F_WasteMarks";
+		dispbottom "Flag " + .@flag + " of 9, " + .@time + " seconds.", 0x99DD77;
+		end;
+	}
+	callfunc "F_SailEnd";
+	.@par = getvariableofnpc(.Par, "Pim#ww");
+	if (!A2Sail || .@time < A2Sail)
+		A2Sail = .@time;
+	questinfo_refresh;
+	dispbottom "The finish, in " + .@time + " seconds. " + (.@time <= .@par ? "That's fast enough! Click the flag to " +
+		"get back to Pim." : "You need " + .@par + " or less. Click the flag to get back to Pim, and check the " +
+		"wind before you go again."),
+		.@time <= .@par ? 0x99DD77 : 0xFFAA66;
+	if (!$WasteSail || .@time < $WasteSail) {
+		$WasteSail = .@time;
+		$WasteSailName$ = strcharinfo(0);
+		mapannounce "a2_fild03", strcharinfo(0) + " has set a new record on the sand sled: " + .@time + " seconds!",
+			bc_map, 0xFFDD55;
+	}
+	end;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "@sail == " + charat(strnpcinfo(2), 2);
+	end;
+}
+a2_fild03,300,75,4	duplicate(SailFlag)	Pim's Flag#ww1	1_FLAG_LION,9,9
+a2_fild03,255,60,4	duplicate(SailFlag)	Pim's Flag#ww2	1_FLAG_LION,9,9
+a2_fild03,215,55,4	duplicate(SailFlag)	Pim's Flag#ww3	1_FLAG_LION,9,9
+a2_fild03,175,50,4	duplicate(SailFlag)	Pim's Flag#ww4	1_FLAG_LION,9,9
+a2_fild03,125,95,4	duplicate(SailFlag)	Pim's Flag#ww5	1_FLAG_LION,9,9
+a2_fild03,110,170,4	duplicate(SailFlag)	Pim's Flag#ww6	1_FLAG_LION,9,9
+a2_fild03,210,175,4	duplicate(SailFlag)	Pim's Flag#ww7	1_FLAG_LION,9,9
+a2_fild03,300,195,4	duplicate(SailFlag)	Pim's Flag#ww8	1_FLAG_LION,9,9
+a2_fild03,345,262,4	duplicate(SailFlag)	Pim's Flag#ww9	1_FLAG_LION,9,9
+
+//===== The caches ===========================================
+// Two chests that open once for each character (A2WastesCache, a bit for each, the number after #ww).
+-	script	WastesCache	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[Old Cache]";
+	if (A2WastesCache & 1 << .@k) {
+		mes "Empty, except for sand. It's half full of that already.";
+		close;
+	}
+	if (!checkweight(60022 + .@k, 1, 60594, 2, 1755, 300)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A2WastesCache |= 1 << .@k;
+	getitem 60022 + .@k, 1;	// Bronze Key, and in the crater a Silver Key
+	getitem 60594, 2;	// Sun Coin
+	getitem 1755, 300;	// Arrow of Wind
+	mes .@k ? "It was buried by somebody who meant to come back after the battle." : "A sand sailor's chest, a long " +
+		"way from any ship. There's a note on the lid: \"If found, I'm walking home.\"";
+	close;
+}
+a2_fild03,26,296,4	duplicate(WastesCache)	Old Cache#ww0	4_WOODBOX
+a2_fild03,212,104,4	duplicate(WastesCache)	Old Cache#ww1	4_WOODBOX

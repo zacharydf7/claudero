@@ -556,6 +556,11 @@ OnNPCKillEvent:
 		if (rand(100) < 10)
 			bonus_script "{ bonus bFlee,20; bonus bSpeedAddRate,15; }", 5, 1|8|1024, 1;
 	}
+	// Windscale Bow
+	if (isequipped(61618)) {
+		if (rand(100) < 20)
+			bonus_script "{ bonus bLongAtkRate,15; bonus bSpeedRate,25; }", 5, 1|8|1024, 1;
+	}
 	// Toadskin Sandals
 	if (isequipped(61288)) {
 		if (rand(100) < 10)
@@ -1727,6 +1732,8 @@ OnInit:
 	.Rolls$[61285] = "4 7 14 1 300 600 24 6 12";
 	.Rolls$[61286] = "5 9 18 1 550 1100 20 40 60";
 	.Rolls$[61287] = "6 9 18 2 100 200 21 8 12";
+	.Rolls$[61617] = "4 9 18 22 22 44 21 8 12";
+	.Rolls$[61618] = "4 9 18 166 10 20 24 8 16";
 	.Rolls$[61288] = "5 8 16 1 495 990 22 20 40";
 	.Rolls$[61289] = "5 7 14 1 440 880 20 30 50";
 	.Rolls$[61290] = "6 9 18 2 100 200 170 11 17";

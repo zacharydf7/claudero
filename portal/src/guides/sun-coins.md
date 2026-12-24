@@ -13,6 +13,8 @@ account can spend the ones you keep there.
   jobs are bosses.
 - **Chittering Canyon:** 2 from the Chirring Elder, 1 from the Canyon Chimera and 3 a day for the Canyon Cull. See its
   [guide](/guide/canyon).
+- **The Tempest on the Windswept Wastes:** 3 from the Tempest Drake, and 1 for 30 kills in one Tempest. See the
+  [guide](/guide/wastes).
 
 Sunscorched elites leave a trail of fire as they walk. It burns for a few seconds and takes 3% of your Max HP a second
 while you stand on it or next to it, so let them come to you instead of chasing them.

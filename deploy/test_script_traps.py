@@ -6,7 +6,8 @@ import re
 import unittest
 from pathlib import Path
 
-SCRIPTS = sorted((Path(__file__).resolve().parents[1] / 'npc/custom').glob('*.txt'))
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = sorted((ROOT / 'npc/custom').glob('*.txt'))
 # An array's element, or an argument, which can be one the caller passed.
 ELEMENT = re.compile(r"[.$@#']*\w+\$?\[(?:[^\[\]]|\[[^\[\]]*\])*\]|getarg\([^()]*\)")
 
@@ -88,7 +89,21 @@ def guarded_indexes(text):
             for index in re.finditer(r'[$@.\'\w]\[([^\[\]]* - \d[^\[\]]*)\]', choice[0])]
 
 
+def lasting_statuses():
+    """The statuses sc_end refuses to end."""
+    statuses = (ROOT / 'db/re/status.yml').read_text(encoding='utf-8').split('\n  - Status: ')[1:]
+    return {'SC_' + status.split('\n')[0].upper() for status in statuses
+            if 'NoClearbuff: true' in status and 'NoForcedEnd: true' in status}
+
+
 class ScriptTrapTests(unittest.TestCase):
+    def test_scripts_should_not_sc_end_a_status_when_the_server_refuses_to_end_it(self):
+        lasting = lasting_statuses()
+        self.assertIn('SC_ALL_RIDING', lasting)
+        for path in SCRIPTS:
+            ended = re.findall(r'\bsc_end[ (]+(SC_\w+)', path.read_text(encoding='utf-8'))
+            self.assertEqual(lasting & set(ended), set(), path.name)
+
     def test_guarded_indexes_should_find_only_what_can_go_below_0_when_given_choices(self):
         self.assertEqual(guarded_indexes('mes .@n ? .Name$[.@n - 1] : "Nobody - 1";'), ['.@n - 1'])
         self.assertEqual(guarded_indexes('mes .@n < 7 ? .A$[.@n] : .B$[(.@n - 7) * 3];'), ['(.@n - 7) * 3'])

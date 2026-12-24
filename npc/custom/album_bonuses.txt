@@ -1249,7 +1249,7 @@ OnInit:
 	callsub S_Card, 63927, 1, 1, 2, 3, 3, 3, 110, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5;	// Sky Drake Card
 	callsub S_Card, 63928, 92, 3, 5, 8, 10, 13, 13, 1, 2, 3, 4, 5;	// Howling Shade Card
 	callsub S_Card, 63929, 0, 1, 2, 3, 3, 3, 1, 1, 2, 3, 3, 3, 21, 1, 2, 3, 4, 5;	// Stormmane Wolf Card
-	callsub S_Card, 63930, 21, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5;	// Old Galefang Card
+	callsub S_Card, 63930, 21, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5;	// Galefang Card
 	callsub S_Card, 63931, 110, 3, 5, 8, 10, 13, 76, 1, 2, 3, 4, 5, 29, 1, 2, 3, 3, 3;	// Tempest Drake Card
 	callsub S_Card, 63932, 1, 1, 2, 3, 3, 3, 110, 2, 3, 5, 6, 8, 100, 1, 2, 3, 4, 5;	// Gale Serpent Card
 	callsub S_Card, 63933, 1, 1, 2, 2, 2, 2, 7, 30, 60, 90, 120, 150, 109, 1, 2, 3, 4, 5;	// Mire Toad Card

@@ -1296,21 +1296,30 @@ to the next, so a new player always knows where to go and never has to look up a
   Goggles from the Glowbacks, the Thief's Chitin Damascus from the Thieves, the Hive Soldier's Pike from the Soldiers,
   the Crimson Moth's Robe from the Moth and the Broodmaw Fang Clip from the Broodmaw. Skitter makes the last two as
   well, and Shiny Things pays Skitter's Lucky Mandible.
-- The Windswept Wastes (levels 41 to 46) have seven monsters of their own, each with a card: Gravel Vipers that
-  poison, Dune Runners that peck with fire, Gale Hounds that come to each other's aid and strike with gusts of wind,
-  Thornwhip Vines that never move but lash whoever comes near, Sky Drakes that strike with
-  wind, Howling Shades that curse and Stormmane Wolves that strike twice. Gravel Vipers drop the Hatter's Snake Scales
-  and the Camp Cook's Shining Scales. The Howling Shade and Stormmane Wolf cards are the Wastes' chase cards, and the
-  Gravel Viper and Sky Drake cards make the Wastes Wanderer set with the Scrub Drake card from the Whistling Spires. The Wastes' monsters also drop Viper
-  Fangs, Drakescale Flakes and Gale Wisps, which Arrow Crafting turns into Rusty Arrows, Stone Arrows and Arrows of
-  Wind. Two rare monsters respawn slowly: the Old Galefang every 10 minutes and the Tempest Drake every 15. The Old
-  Galefang strikes with wind, strikes twice and calls Gale Hounds at half HP, and the Tempest Drake
-  strikes with wind, casts Lightning Bolt and calls Sky Drakes at half HP. The Wastes' boss, the Gale Serpent, comes
-  every 22 to 30 minutes, strikes with wind, casts Lightning Bolt, poisons, stuns and calls Gravel Vipers at half HP.
-  Each of the three has a card of its own. Seven uniques drop
-  only in the Wastes: Viperskin Boots from the Gravel Vipers, the Gale Hound Collar from the Gale Hounds, the
-  Thornwood Bow from the Thornwhip Vines, the Skyscale Muffler from the Sky Drakes, the Galefang Ring from the Old
-  Galefang, the Tempest Scale Coat from the Tempest Drake and the Gale Serpent's Crown from the Gale Serpent.
+- The Windswept Wastes (levels 41 to 46, npc/custom/wastes.txt) are about the wind (.Wind of the Wastes script). It
+  turns every 10 minutes, and every 40 seconds a gust pushes everyone 3 cells downwind who hasn't got a rock within 2
+  cells on the side it comes from (S_Shelter). Nobody is pushed near a warp, an NPC or the still pool. Whoever runs with
+  the wind is 15% faster. Gale Hounds and Sky Drakes are blown along, a Thornwhip Vine holds whoever lands next to it,
+  and a Howling Shade slows attacks. The Tempest comes 75 to 105 minutes after the last one ($A2TempestAt, so a restart
+  doesn't put it off) and lasts 15 minutes, with stronger gusts, four sand spouts, 20% more EXP and drops, Storm
+  Feathers and the Tempest Drake, which is only there then. The weather vane tells the wind and roughly how far off the
+  Tempest is.
+- The Wastes have three bosses. Galefang, every 10 minutes, turns the wind toward him and bites whoever it brings. The
+  Gale Serpent, every 22 to 30 minutes, runs a loop around the north (.Loop, a walk like the Headless Horseman's), coils
+  up and breathes, and then goes up and lands on a mark. The Tempest Drake dives on marked spots. Five of what each one
+  always drops make its own ring, coat or a bow (Captain Zenna).
+- Zenna's Voices on the Wind (92042 to 92045) is the Wastes' story quest: shelter from three gusts, four names heard at
+  the old standards, Galefang, and which regiment each name belongs to, which leads on to the Valley. Feathers in the
+  Storm (92047) makes the Stormsail Cape, and Pim's Sail the Sand (92046) is a race on nine flags.
+- The Wastes' seven monsters each have a card: Gravel Vipers, Dune Runners, Gale Hounds, Thornwhip Vines, Sky Drakes,
+  Howling Shades and Stormmane Wolves. Gravel Vipers drop the Hatter's Snake Scales and the Camp Cook's Shining Scales.
+  The Howling Shade and Stormmane Wolf cards are the Wastes' chase cards, and the Gravel Viper and Sky Drake cards make
+  the Wastes Wanderer set with the Scrub Drake card from the Whistling Spires. The monsters also drop Viper Fangs,
+  Drakescale Flakes and Gale Wisps, which Arrow Crafting turns into Rusty Arrows, Stone Arrows and Arrows of Wind. Each
+  of the three bosses has a card too. Seven uniques drop only in the Wastes: Viperskin Boots from the Gravel Vipers, the
+  Gale Hound Collar from the Gale Hounds, the Thornwood Bow from the Thornwhip Vines, the Skyscale Muffler from the Sky
+  Drakes, the Galefang Ring from Galefang, the Tempest Scale Coat from the Tempest Drake and the Gale Serpent's Crown
+  from the Gale Serpent.
 - The Mirage Oasis (levels 45 to 50) has eight monsters of its own, each with a card: Mire Toads that poison, Oasis
   Sundews that never move but poison whoever comes near, Shore Crabs that strike with water, Mirage Motes that strike
   with water and cast Cold Bolt, Date Thieves that stun, Miasma Clouds that poison and blind, Reed Sirens that put their

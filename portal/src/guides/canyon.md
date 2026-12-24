@@ -13,8 +13,8 @@ Everything you kill makes a noise, and the canyon adds it up. Your own number sh
 - **Canyon Chitterers** are twice as loud.
 - **Shellback Beetles** take 3 away.
 - **Waiting** lowers it by 1 a second once you've killed nothing for 3 seconds. Sitting lowers it by 5 a second.
-- **Hush Wax** halves what you add for 5 minutes. The peddler in the north, by the way out to the Windswept Wastes,
-  sells it for 500 zeny, and Trademistress Ayla trades 5 for a Sun Coin.
+- **Hush Wax** halves what you add for 5 minutes. The peddler in the north, by the way out to the [Windswept
+  Wastes](/guide/wastes), sells it for 500 zeny, and Trademistress Ayla trades 5 for a Sun Coin.
 
 At 100 a swarm of 10 comes for you. It gives half the EXP and drops nothing. Afterward your noise stays at 40 for a
 minute.
