@@ -11275,6 +11275,13 @@ of his/her party, or, if a party ID is specified, of that party.
 
 ---------------------------------------
 
+*is_party_sharing()
+
+This command will return true if the attached player is in a party that shares
+item pickup (the client's "Party Share").
+
+---------------------------------------
+
 *party_create("<party name>"{,<character id>{,<item share>,<item share type>}});
 
 Organizes a party with the attached or specified character as leader. If

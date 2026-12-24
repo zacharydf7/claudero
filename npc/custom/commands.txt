@@ -181,7 +181,7 @@ S_Items:
 		mes "[Loot Filter]";
 		mes "What should happen to potions, materials and other loot? You can pick it up, hide it, or sell it as you "
 			+ "pick it up for half of what a shop would pay. You can also choose how many to keep first.";
-		mes "An item's own setting overrides its group's. Cards, treasure keys, coins and what your open "
+		mes "An item's own setting overrides its group's. Cards, treasure keys and what your open "
 			+ "quests ask for are always picked up.";
 		next;
 		.@q = select("Health & Mana Potions:Wings & Magnifiers:Crafting shards:"

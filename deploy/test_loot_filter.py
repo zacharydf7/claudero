@@ -32,7 +32,7 @@ class LootFilterTests(unittest.TestCase):
         self.assertEqual(named['Fresh Fish'], loot_filter.CONSUMABLE)
         for name in ('Health Potion', 'Fly Wing', 'Oridecon', 'Elunium', 'Old Blue Box'):
             self.assertEqual(named[name], loot_filter.BY_NAME, name)
-        # Keys and coins, and a Poring Card
+        # Keys and zeny, and a Poring Card
         self.assertFalse(self.GROUPS.keys() & {*loot_filter.NEVER, 4001})
 
     def test_items_should_be_unsold_when_shops_do_not_buy_them(self):

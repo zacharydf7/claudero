@@ -72,7 +72,7 @@ Weights are relative within a pool; a blank means the family isn't in that pool.
 | Resistance to melee physical damage | 220 | +6% to +9% | +8% to +12% | +10% to +15% | +13% to +20% | +14% to +22% | +16% to +24% | 1 | 1 | 1 | 3 | 1 |
 | Damage from monsters | 149 | -3% to -5% | -4% to -6% | -5% to -8% | -7% to -10% | -8% to -11% | -8% to -12% | 1 | 1 | 1 | 3 | 1 |
 | Resistance to a status (stun, freeze, stone curse, sleep, silence, blind, curse, poison) | 117-124 | +10% to +20% | +15% to +30% | +20% to +40% | +30% to +60% | +33% to +66% | +36% to +72% | 1 | 1 | 1 | 6 | 2 |
-| Zeny Find (coins are worth more) | 243 | +50% to +100% | +65% to +130% | +80% to +160% | +100% to +200% | +120% to +240% | +140% to +280% | 3 | 3 | 3 | 3 | 3 |
+| Zeny Find (more zeny from kills) | 243 | +50% to +100% | +65% to +130% | +80% to +160% | +100% to +200% | +120% to +240% | +140% to +280% | 3 | 3 | 3 | 3 | 3 |
 | Item Find (better drop chances) | 244 | +20% to +30% | +26% to +39% | +32% to +48% | +40% to +60% | +48% to +72% | +56% to +84% | 3 | 3 | 3 | 3 | 3 |
 | Shard Find (shards and catalysts drop more often, on top of Item Find) | 238 | +20% to +30% | +26% to +39% | +32% to +48% | +40% to +60% | +48% to +72% | +56% to +84% | 3 | 3 | 3 | 3 | 3 |
 | Experience | 242 | +10% to +15% | +12% to +18% | +14% to +21% | +16% to +24% | +19% to +29% | +22% to +34% | 3 | 3 | 3 | 3 | 3 |

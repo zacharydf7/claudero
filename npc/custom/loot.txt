@@ -1,6 +1,6 @@
 //===== Loot =================================================
 //= Extra drops from every monster a player kills, on top of its own drop list, scaled by its level (see DESIGN.md):
-//= zeny coins (item 60000, which goes straight into zeny on pickup), Health and Mana Potions, wings, crafting shards,
+//= zeny (paid straight to the player, not dropped), Health and Mana Potions, wings, crafting shards,
 //= uniques, set items, gear of the monster's tier with 0-4 random bonuses (bonuses.txt), and charms with 1-3. Only the
 //= killer rolls, as with the monster's own drops, unless personal loot is on (personal_loot_time): then each member of
 //= their party on the map rolls for themselves, and each one's drops are theirs alone for that long, unless the party
@@ -265,7 +265,7 @@ S_Roll:
 	.@chaseboost = .@boost;
 	if (.@elite == 1)
 		.@boost = .@boost * getbattleflag("elite_drop_rate") / 100;
-	// Zeny Find (bonus 243) raises the coins' worth, and Item Find (244) the chance of shards, uniques and gear, by
+	// Zeny Find (bonus 243) raises the zeny's amount, and Item Find (244) the chance of shards, uniques and gear, by
 	// their percent summed over equipped items. Rogue mastery (mastery.txt) adds 5% Item Find for each of its first
 	// three ranks, the collection (collections.txt) 3% for each full set, and the card album (album.txt) 1% for every
 	// 100 cards and up to 25% from its cards' own bonuses. Legacy (legacy.txt) adds up to 20%, and the
@@ -326,12 +326,11 @@ S_Roll:
 		callfunc "F_ChaseFound", .@unique, .UniqueTier[.@unique], false;
 	}
 
-	// Coinsplitter doubles the chance of coins.
+	// Coinsplitter doubles the chance of zeny.
 	if (rand(10000) < .ZenyChance * .@boost * (isequipped(61042) ? 2 : 1))
-		makeitem .ZenyItem, (rand(.@level * 3, .@level * 6) + 5) * (100 + .@zenyfind) / 100, "this", .@x, .@y, false,
-			.@owner;
+		callsub S_Zeny, .@mob, (rand(.@level * 3, .@level * 6) + 5) * (100 + .@zenyfind) / 100;
 
-	// Besides the coins, which every event's monsters drop too (#55), the Christmas event's hunting maps (christmas.txt)
+	// Besides the zeny, which every event's monsters pay too (#55), the Christmas event's hunting maps (christmas.txt)
 	// give only the event's own loot (F_XmasLoot) and chest keys.
 	if (callfunc("F_XmasMap", strcharinfo(3))) {
 		callfunc "F_StarKeys", .@mob, .@level, .@elite, .@findboost, .@x, .@y, .@rare;
@@ -532,12 +531,39 @@ S_Roll:
 	}
 	return;
 
+// S_Zeny <monster>, <zeny>: pays the attached player (#252), in equal parts with their party members on the map when the
+// party shares item pickup. It counts with the attached player's extra loot from the monster, for the portal (#119).
+// A player's first kill starts a wait of .ZenyWait, and one message then gives the total of every kill since.
+S_Zeny:
+	.@got$ = "#Loot_" + getarg(0) + "[" + .ZenyItem + "]";
+	setd .@got$, getd(.@got$) + getarg(1);
+	.@aids[0] = getcharid(3);
+	.@n = 1;
+	if (is_party_sharing())
+		.@n = callfunc("F_PartyHere", .@aids);
+	.@part = getarg(1) / .@n;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		Zeny += .@part;
+		if (!@ZenyFound)
+			addtimer .ZenyWait, "Loot::OnZenyFound";
+		@ZenyFound += .@part;
+	}
+	attachrid .@aids[0];
+	return;
+
+OnZenyFound:
+	dispbottom "You found " + callfunc("F_InsertComma", @ZenyFound) + " zeny.", 0x00FF00;
+	@ZenyFound = 0;
+	end;
+
 OnInit:
 	// The modes every boss-class monster has (MobDatabase::loadingFinished in mob.cpp), which other scripts read too.
 	// Status immunity alone isn't enough: Wolfrun Hills' Cairn Golems have it and are ordinary monsters.
 	$@BossModes = MD_STATUSIMMUNE | MD_KNOCKBACKIMMUNE | MD_DETECTOR;
-	.ZenyItem = 60000;		// zeny_item_id in conf/import/battle_conf.txt
-	.ZenyChance = 35;		// percent of kills that drop coins, worth 3-6 zeny per monster level, plus 5
+	.ZenyItem = 60000;		// what the portal's monster pages list the zeny as
+	.ZenyChance = 35;		// percent of kills that pay zeny: 3-6 per monster level, plus 5
+	.ZenyWait = 2000;		// milliseconds that the message about it waits
 
 	// Health Potion, Medium and Large Health Potion, the same three Mana Potions, Fly Wing, Butterfly Wing, Magnifier
 	// (more often than gear, so there are spares), and the crafting shards (crafting.txt): Awakening, Growth, Ascension, Turmoil,

@@ -648,7 +648,6 @@ struct Battle_Config
 	int32 monster_loot_search_type;
 	int32 feature_roulette;
 	int32 feature_roulette_bonus_reward;
-	int32 zeny_item_id;
 	int32 area_loot_range;
 	int32 option_sell_rate;
 	int32 option_sell_zeny;

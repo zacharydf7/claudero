@@ -5,7 +5,7 @@
   to a setting about something else. $@LootItem lists the same items, and $@LootUnsold has the ones shops don't buy.
 - $@QuestItem, by quest: what each quest asks for, which @lootfilter never hides or sells while the quest is open. A
   quest asks for an item that its quest log entry or its "?" marker names, or that its monsters drop for it.
-Treasure keys and coins aren't in the list, and neither are cards, so nothing filters them.
+Treasure keys aren't in the list, and neither are cards, so nothing filters them.
 
 The items' IDs go to portal/src/lootFilter.json too, for the Loot filters pages.
 
@@ -33,7 +33,7 @@ TYPES = {'Etc': MATERIAL, 'Healing': CONSUMABLE, 'DelayConsume': CONSUMABLE, 'Am
 SPECIAL_PRICE = 3000
 # Oridecon and Elunium
 ORES = {984, 985}
-# Bronze, Silver and Gold Keys and zeny coins
+# Bronze, Silver and Gold Keys, and the zeny that kills pay
 NEVER = {60000, 60022, 60023, 60024}
 # Soul catalysts by race and by element, and the two that Glassfall added (loot.txt)
 CATALYSTS = {*range(60186, 60206), 60406, 60407}

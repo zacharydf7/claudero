@@ -90,9 +90,8 @@ Header:
   Version: 3
 
 Body:
-  # Coins dropped by monsters (npc/custom/loot.txt). Picking them up adds their amount to the character's zeny
-  # instead of the inventory (zeny_item_id in conf/import/battle_conf.txt). The client's name and sprite for it are
-  # in client-patch/SystemEN/itemInfo_C.lua.
+  # What the portal's monster pages list the zeny from kills as (S_Zeny in npc/custom/loot.txt). Nobody can have it.
+  # Its client name and sprite are in client-patch/SystemEN/itemInfo_C.lua.
   - Id: 60000
     AegisName: Zeny_Pile
     Name: Zeny

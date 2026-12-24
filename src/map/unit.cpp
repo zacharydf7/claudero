@@ -3840,7 +3840,8 @@ int32 unit_remove_map_(block_list *bl, clr_type clrtype, const char* file, int32
 void unit_refresh( const block_list* bl, bool walking ) {
 	nullpo_retv(bl);
 
-	if (bl->m < 0)
+	// A dead monster that will respawn is off the map but keeps its map id: drawing it would leave a ghost (#250).
+	if (bl->prev == nullptr || bl->m < 0)
 		return;
 
 	map_data *mapdata = map_getmapdata(bl->m);

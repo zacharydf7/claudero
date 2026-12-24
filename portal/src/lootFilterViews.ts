@@ -200,7 +200,7 @@ const pick = (id: number, set: boolean, label: unknown, look = "pick") =>
 
 function itemResults(database: Database, { items }: LootSettings, choices: LootItemChoice[], query: string) {
   const found = findLootItems(choices, query);
-  if (!found.length) return query.trim() ? html`<p class="muted">Nothing found. Gear, cards, treasure keys and coins
+  if (!found.length) return query.trim() ? html`<p class="muted">Nothing found. Gear, cards and treasure keys
     don't have item settings.</p>` : "";
   return html`<div class="picks">${found.slice(0, ITEMS_SHOWN).map(({ id, name, sells }) =>
     pick(id, items.some((entry) => entry.id === id), html`${itemIcon(database.item.get(id)!)} ${name}`,
@@ -226,7 +226,7 @@ function itemsCard(action: string, database: Database, settings: LootSettings, c
     <h2>Potions, materials and other loot</h2>
     <p class="muted">Everything is picked up unless you change it here. The first two rows set a whole group, and an
       item you add follows its own row instead. To keep some, say how many: the filter hides or sells the rest once you
-      carry that many. Cards, treasure keys, coins and whatever your open quests ask for are always picked up.</p>
+      carry that many. Cards, treasure keys and whatever your open quests ask for are always picked up.</p>
     <form method="post" action="${action}">
       ${formStart("items")}
       <div style="overflow-x: auto;"><table class="data">

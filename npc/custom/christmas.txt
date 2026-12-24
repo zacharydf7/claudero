@@ -10,7 +10,7 @@
 //= December and gives two of the event's uniques. The event monsters drop materials of the event's own, which the
 //= Workshop Elf by Santa makes into treats and gear, also in December only. There are three of each rare monster: the
 //= Wicked Snowman on the snowfield and the Patchwork Bear on the Toy Factory's first floor. Besides the zeny
-//= coins and Map Stars keys every map drops, everything the event's monsters, quests and chests give is its own: the
+//= and Map Stars keys every map gives, everything the event's monsters, quests and chests give is its own: the
 //= Christmas Present (F_XmasPresent) holds only the event's things, and on its hunting maps the extra loot on kills
 //= (loot.txt) and the Map Stars chests (stars.txt) come from F_XmasLoot and F_XmasChest below.
 //=
@@ -516,7 +516,7 @@ OnInit:
 
 //===== Event loot ===========================================
 // On the event's hunting maps, the extra loot on kills (loot.txt) and the Map Stars chests (stars.txt) come from here,
-// so that, coins and chest keys aside, they give only the event's own things. The Christmas Present
+// so that, zeny and chest keys aside, they give only the event's own things. The Christmas Present
 // (db/import/item_db.yml) opens here too.
 
 // F_XmasMap "<map>": whether the map is one of the event's hunting maps.

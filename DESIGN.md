@@ -13,8 +13,9 @@ Emperium is off: its castles and schedule don't load (npc/pre-re/scripts_main.co
   playing alone should never feel like a penalty.
 - In a party, a kill's drops (official and custom) are rolled once, for the killer, as in official play (#206; it was
   a roll for each member on the map until then, which personal_loot_time can turn back on). When the party shares
-  item pickup (the client's "Party Share"), what any member picks up from a monster goes to a random member. Every
-  kill counter (quests, bounties, the bestiary, the camps a boss opens) counts for each of them. Each also gets 105% of
+  item pickup (the client's "Party Share"), what any member picks up from a monster goes to a random member, and
+  the zeny a kill pays is split evenly between the members on the map (#252). Every kill counter (quests, bounties, the
+  bestiary, the camps a boss opens) counts for each of them. Each also gets 105% of
   the kill's Legacy XP, and of its experience when the party shares experience evenly, instead of a split.
 
 ## Power fantasy
@@ -1874,8 +1875,8 @@ to the next, so a new player always knows where to go and never has to look up a
   the event's maps, the extra loot every kill rolls is the event's own too: treats and materials in place of potions,
   shards and gear, and one of its uniques in place of the act uniques, 0.02% of the time (1% from elites, 5% from the
   Blizzard Knight and 30% from Krampus). The Map Stars chests there hold materials, treats, candy canes and a Christmas
-  Present, and sometimes a unique (2%) or a card (1%); only the keys that open them are the server's usual ones. Zeny
-  coins drop there as on every other map, and every future event's monsters will drop them too (#55). The maps stay open
+  Present, and sometimes a unique (2%) or a card (1%); only the keys that open them are the server's usual ones. Kills
+  pay zeny there as on every other map, and every future event's will too (#55). The maps stay open
   all year (#179): only Santa's quests, present and trades and the Workshop Elf wait for December. The Events page
   lists, for each character, his quests and the seven items only he and the Elf give (the four costume hats and the
   Elf's three pieces of gear), marking the ones the character or its storage has. Candy canes, materials and Krampus's

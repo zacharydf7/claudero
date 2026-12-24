@@ -45,7 +45,7 @@ Krampus 7.5 to 10. The [Events](/events) page counts down to the two bosses.
 
 ## Drops
 
-Every event monster drops candy canes. Apart from the coins and Map Stars keys that drop on every map, everything on
+Every event monster drops candy canes. Apart from the zeny and Map Stars keys that every map gives, everything on
 the event's maps is the event's own. The extra loot on kills brings treats and materials in place of the usual
 potions, shards and gear. An elite always drops a Christmas Present, and the Map Stars chests hold materials, candy
 canes, a treat and a Christmas Present.

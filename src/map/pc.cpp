@@ -6106,17 +6106,6 @@ enum e_additem_result pc_additem(map_session_data *sd,struct item *item,int32 am
 	if( amount > MAX_AMOUNT )
 		return ADDITEM_OVERAMOUNT;
 
-	// Coins dropped by monsters go straight into the character's zeny, one zeny per coin, like gold in an ARPG.
-	if( battle_config.zeny_item_id != 0 && item->nameid == static_cast<t_itemid>( battle_config.zeny_item_id ) ){
-		if( !sd->state.showzeny ){ // pc_getzeny already says so when it's on
-			char output[CHAT_SIZE_MAX];
-			safesnprintf( output, sizeof( output ), "Picked up %d zeny.", amount );
-			clif_messagecolor( sd, color_table[COLOR_LIGHT_GREEN], output, false, SELF );
-		}
-		pc_getzeny( sd, amount, log_type );
-		return ADDITEM_SUCCESS;
-	}
-
 	id = itemdb_search(item->nameid);
 
 	if( id->stack.inventory && amount > id->stack.amount )
@@ -6849,11 +6838,10 @@ static int32 pc_homforage_sub(block_list *bl, va_list ap)
 	char fits = pc_checkadditem(sd, nameid, gets.amount);
 
 	// Leave what doesn't fit on the floor without a word, as pc_takeitem would tell the player every time, and stop
-	// short of 90% weight, where the player can no longer attack. Coins go straight into zeny (pc_additem), and so does
-	// what @lootfilter sells, so they always fit.
-	bool zeny = lootgear == LOOTGEAR_SELL
-		|| (battle_config.zeny_item_id != 0 && nameid == static_cast<t_itemid>(battle_config.zeny_item_id));
-	if (!zeny && (fits == CHKADDITEM_OVERAMOUNT || (fits == CHKADDITEM_NEW && pc_inventoryblank(sd) == 0)
+	// short of 90% weight, where the player can no longer attack. What @lootfilter sells goes straight into zeny, so it
+	// always fits.
+	if (lootgear != LOOTGEAR_SELL && (fits == CHKADDITEM_OVERAMOUNT
+		|| (fits == CHKADDITEM_NEW && pc_inventoryblank(sd) == 0)
 		|| (sd->weight + itemdb_search(nameid)->weight * gets.amount) * 10 >= sd->max_weight * 9))
 		return 0;
 	pc_takeitem(sd, fitem, true, sd->hd);
@@ -11154,6 +11142,7 @@ bool pc_setparam(map_session_data *sd,int64 type,int64 val_tmp)
 			return false;// can't set negative zeny
 		log_zeny(*sd, LOG_TYPE_SCRIPT, sd->status.char_id, -(sd->status.zeny - cap_value(val, 0, MAX_ZENY)));
 		sd->status.zeny = cap_value(val, 0, MAX_ZENY);
+		achievement_update_objective(sd, AG_GET_ZENY, 1, sd->status.zeny);
 		break;
 	case SP_BASEEXP:
 		val_tmp = cap_value(val_tmp, 0, pc_is_maxbaselv(sd) ? MAX_LEVEL_BASE_EXP : MAX_EXP);

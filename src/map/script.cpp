@@ -27148,6 +27148,18 @@ BUILDIN_FUNC(is_guild_leader)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/// Whether the attached player's party shares item pickup: the client's Party Share, and what party_share_loot goes by.
+/// is_party_sharing() -> <bool>
+BUILDIN_FUNC(is_party_sharing)
+{
+	map_session_data* sd;
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+	const party_data* party = party_search(sd->status.party_id);
+	script_pushint(st, party != nullptr && (party->party.item&3) != 0);
+	return SCRIPT_CMD_SUCCESS;
+}
+
 BUILDIN_FUNC(is_party_leader)
 {
 	map_session_data* sd;
@@ -29311,6 +29323,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(identifyall,"??"),
 	BUILDIN_DEF(is_guild_leader,"?"),
 	BUILDIN_DEF(is_party_leader,"?"),
+	BUILDIN_DEF(is_party_sharing,""),
 	BUILDIN_DEF(camerainfo,"iii?"),
 
 	BUILDIN_DEF(achievement_condition,"i"),

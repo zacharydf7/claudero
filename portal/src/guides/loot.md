@@ -10,8 +10,8 @@ appear one to three to a map and take 5 minutes or more to come back. A boss tha
 back in under 5 minutes, still fights like a boss but drops like a normal monster everywhere, as the Incarnations of
 Morocc do.
 
-- **Coins:** about one kill in three. They go straight into your zeny when you pick them up, and higher-level monsters
-  drop more.
+- **Zeny:** about one kill in three pays some, and higher-level monsters pay more. It's added to your zeny right away,
+  with nothing to pick up. A chat line then tells you how much you found, and kills within 2 seconds share one line.
 - **Supplies:** Health and Mana Potions in three sizes that follow the monster's level, Fly Wings, Butterfly Wings and
   Magnifiers.
 - **Crafting shards:** from the Awakening Shard, about one kill in 100, to the Corruption Shard, about one in 3,300 from
@@ -32,14 +32,14 @@ Morocc do.
 - **Chest keys:** Bronze Keys from any monster, Silver from level 40 and Gold from level 70. Elites sometimes drop a key
   a tier above, and MVPs drop a Gold Key.
 
-Monsters that give no experience, such as plants and eggs, drop nothing extra. Event hunting maps give coins, chest keys
+Monsters that give no experience, such as plants and eggs, drop nothing extra. Event hunting maps give zeny, chest keys
 and the event's own loot instead.
 
 Crafting materials and the better keys come less often once you're well above a monster's level, even from elites and
 MVPs: every crafting shard, every Tempering Stone, Warding Seals, catalysts, the class materials from rich spots, and
 Silver and Gold Keys. They drop 90% as often from 4 levels above the monster, 80% from 7, 70% from 10, 60% from 13, 50%
 from 16, 25% from 25, 10% from 40, 5% from 60 and 2% from 80. In a party, the highest level among the members sharing
-the kill counts. Everything else drops as usual, including coins, supplies, gear, uniques, set items and Bronze Keys.
+the kill counts. Everything else drops as usual, including zeny, supplies, gear, uniques, set items and Bronze Keys.
 Instance and Venture chests follow the same steps, counted from the top of the act's level range or, for a Venture, its
 own: their shards from the Ascension Shard up, Warding Seals, Gold Keys and gear come up less often, and Awakening
 Shards fill the gap. Waystone runs and Empowered Ventures keep full chances in their chests, but their monsters follow
@@ -65,8 +65,8 @@ out. Event hunting maps drop no herbs.
 
 In a party, a kill's drops are rolled once, with the Item Find of the member who killed it. For the first few seconds,
 the members who did the most damage can pick up the monster's own drops, and the killer the extra loot. If the party
-shares item pickup, whatever a member picks up goes to a random member on the map. Drops stay on the ground for five
-minutes.
+shares item pickup, whatever a member picks up goes to a random member on the map, and the zeny a kill pays is split
+evenly between the members there. Drops stay on the ground for five minutes.
 
 ## Crafting materials for your class
 
@@ -216,9 +216,9 @@ chance.
 
 ## Raising your chances
 
-- **Item Find:** raises everything above except coins and supplies. It comes from gear bonuses, Rogue mastery, the
+- **Item Find:** raises everything above except zeny and supplies. It comes from gear bonuses, Rogue mastery, the
   collection, the card album, Legacy, and the map's stars and your hunting streak there.
-- **Shard Find:** raises shards and catalysts on top of Item Find. **Zeny Find** makes coins worth more.
+- **Shard Find:** raises shards and catalysts on top of Item Find. **Zeny Find** raises how much zeny a kill pays.
 - **Map stars and hunting streak:** each star raises every drop on its map by 4%, and the Conqueror star by 8%.
   Earning every star on a map adds 10% more, and earning every star in its region adds another 2%. Every 50 kills
   on a star map add 1%, up to 15% (25% on an area you've made Devoted in the bestiary).
@@ -253,7 +253,7 @@ changes it for every character that uses it, within a few seconds. New character
   picks up what you click.
 
 Hidden loot is still on the ground, and your party can see it and pick it up. Mythics, refined or carded gear, cards,
-treasure keys, coins and whatever your open quests ask for are always picked up.
+treasure keys and whatever your open quests ask for are always picked up.
 
 ## Useful commands
 
