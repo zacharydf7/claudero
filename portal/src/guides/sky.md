@@ -62,9 +62,9 @@ The winds between the pass's three pieces work like updrafts, but landing does n
 ### Banners
 
 The **parley stone** in the west holds a banner for each army. While you carry one, that army leaves you alone, fights
-beside you and can't be hurt by you. The other one drops its **war goods** for you on a quarter of your kills: the
-giants' are [Forging](/guide/crafting) materials, and the wardens' are Runes. You can change banners or put yours down,
-but only at the stone.
+beside you and can't be hurt by you. If you aim at one of its soldiers, you attack the enemy nearest to you instead. The
+other army drops its **war goods** for you on a quarter of your kills: the giants' are [Forging](/guide/crafting)
+materials, and the wardens' are Runes. You can change banners or put yours down, but only at the stone.
 
 ### The Long March
 

@@ -11761,7 +11761,7 @@ void clif_parse_ActionRequest_sub( map_session_data& sd, uint8 action_type, int3
 			sd.idletime_hom = last_tick;
 		if (battle_config.mer_idle_no_share && sd.md && battle_config.idletime_mer_option&IDLE_ATTACK)
 			sd.idletime_mer = last_tick;
-		unit_attack(&sd, target_id, action_type != 0);
+		unit_attack(&sd, battle_army_target(sd, target_id), action_type != 0);
 		break;
 	case DMG_SIT_DOWN: // sitdown
 		if (battle_config.basic_skill_check && pc_checkskill(&sd, NV_BASIC) < 3 && pc_checkskill(&sd, SU_BASIC_SKILL) < 1) {
@@ -12957,6 +12957,9 @@ void clif_parse_skill_toid( map_session_data* sd, uint16 skill_id, uint16 skill_
 
 	if( sd->id != target_id && inf&INF_SELF_SKILL )
 		target_id = sd->id; // never trust the client
+
+	if( inf&INF_ATTACK_SKILL )
+		target_id = battle_army_target(*sd, target_id);
 
 	if( target_id < 0 && -target_id == sd->id ) // for disguises [Valaris]
 		target_id = sd->id;

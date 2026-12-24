@@ -697,11 +697,12 @@ function lockerCard(view: StorageView, locker: Locker) {
     <h3>What Quick Stash puts here</h3>
     <form method="post" action="/storage/locker" class="checks">${fields("kinds")}
       ${LOCKER_KINDS.map((kind, k) => {
-        // Quick Stash fills lockers in order, so an earlier locker that takes this kind gets it first.
+        // Quick Stash fills lockers in order, so an earlier locker that takes this kind gets it first, unless this one
+        // already holds the item.
         const first = view.lockers.find((other) => other.id < locker.id && other.kinds & (1 << k))?.name;
         return html`<label><input type="checkbox" name="kind-${k}" value="1"${locker.kinds & (1 << k)
-          ? raw(" checked") : ""}> ${kind}${first ? html` <span class="muted">(${first} gets them first)</span>` : ""}
-          </label>`;
+          ? raw(" checked") : ""}> ${kind}${first ? html` <span class="muted">(${first} gets them first, except what
+          this locker already holds)</span>` : ""}</label>`;
       })}
       <p class="muted">Supplies are potions, wings, ammo and other usable items. Quick Stash keeps as many as your
         Restock list asks for and puts away the rest.</p>

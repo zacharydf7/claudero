@@ -143,6 +143,7 @@ uint16 battle_getcurrentskill( const block_list* bl );
 
 int32 battle_check_undead(int32 race,int32 element);
 int32 battle_check_target( const block_list* src, const block_list* target,int32 flag );
+int32 battle_army_target(const map_session_data& sd, int32 target_id);
 bool battle_check_range( const block_list* src,const block_list* bl,int32 range );
 bool battle_check_coma( const map_session_data& sd, const block_list& target, e_battle_flag attack_type );
 

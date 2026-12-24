@@ -90,8 +90,9 @@ function	script	F_OpenLocker	{
 function	script	F_LockerMenu	{
 	while (true) {
 		mes getarg(0);
-		mes "Lockers are shared by all your characters. Quick Stash puts each item in the first locker set to take " +
-			"its kind. Gear that no locker takes goes to the Gear Locker, and anything else to storage.";
+		mes "Lockers are shared by all your characters. Quick Stash puts each item in a locker set to take its " +
+			"kind: one that already holds the same item, if it has room, or else the first with room. Gear that no " +
+			"locker takes goes to the Gear Locker, and anything else to storage.";
 		deletearray .@ids;
 		deletearray .@opts$;
 		.@ids[0] = 4;
@@ -247,13 +248,15 @@ function	script	F_LockerRules	{
 			+ "or random-option copies. Album card registration still needs them taken out.";
 		.@menu$ = "";
 		for (.@k = 0; .@k < getarraysize($@LockerKind$); .@k++) {
-			// Quick Stash fills lockers in order, so an earlier locker that takes this kind gets it first.
+			// Quick Stash fills lockers in order, so an earlier locker that takes this kind gets it first, unless this one
+			// already holds the item.
 			.@first$ = "";
 			for (.@id = $@LockerFirst; .@id < getarg(1) && .@first$ == ""; .@id++)
 				if (getd("#LockerSlots" + .@id) && (getd("#LockerKinds" + .@id) & (1 << .@k)))
 					.@first$ = getd("#LockerName" + .@id + "$");
 			if (.@first$ != "")
-				mes "^0000FF" + $@LockerKind$[.@k] + "^000000: " + .@first$ + " gets them first.";
+				mes "^0000FF" + $@LockerKind$[.@k] + "^000000: " + .@first$ + " gets them first, except what this locker "
+					+ "already holds.";
 			.@menu$ += (getd(.@var$) & (1 << .@k) ? "^0000FF" + $@LockerKind$[.@k] + " - on^000000" :
 				$@LockerKind$[.@k] + " - off") + ":";
 		}

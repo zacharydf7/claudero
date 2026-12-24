@@ -59,9 +59,9 @@ Every command the server adds for players, in one place. Type them in the chat b
   and no locker counts for registering cards in the Album. Lockers won't open during the
   War of Emperium, on PvP and GvG maps, or while your storage or a shop is open.
 - `@stash`: in a town or camp, puts away everything you carry, including potions, wings, ammo and chest keys, except
-  equipped gear, favorites and the amounts on your Restock list. Each item goes to the first locker you've set to take
-  its kind. Other gear goes to the Gear Locker and the rest to your Kafra storage. Mark an item as a favorite to keep it
-  in your bag.
+  equipped gear, favorites and the amounts on your Restock list. Each item goes to a locker you've set to take its
+  kind: one that already holds the same item, if it has room, or else the first with room. Other gear goes to the Gear
+  Locker and the rest to your Kafra storage. Mark an item as a favorite to keep it in your bag.
 - `@restock`: in a town or camp, refills the items on your Restock list, first from your lockers that take them, then
   from your Kafra storage. With buying on, it then buys whatever you're still missing, from any NPC shop that sells it
   or, for ammo you've unlocked, from the Armory. Set up the list and turn buying on at a camp Kafra or on your

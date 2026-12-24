@@ -2751,7 +2751,7 @@ test("storage_ShouldShowALockersSettings_WhenGivenItsTab", async () => {
   const body = await (await get("/storage?tab=6", await signIn())).text();
   assert.match(body, /<h2>Cards<\/h2>[^]*2 of 200 slots used/);
   assert.match(body, /name="kind-0" value="1" checked> Cards\s*<\/label>/);
-  assert.match(body, /name="kind-1" value="1" checked> Supplies <span class="muted">\(Potions gets them first\)<\/span>/);
+  assert.match(body, /name="kind-1" value="1" checked> Supplies <span class="muted">\(Potions gets them first, except what\s+this locker already holds\)<\/span>/);
   assert.match(body, /name="kind-2" value="1"> Materials and loot/);
   assert.match(body, /<option value="150000">Suyin\s+\(1,234,567 zeny\)<\/option><option value="150001">Kestrel/);
   assert.match(body, /Add 100 slots for 2,000,000 zeny/);

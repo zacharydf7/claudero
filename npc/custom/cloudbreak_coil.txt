@@ -65,9 +65,10 @@ a5_coil,121,299,4	script	Parley Stone#cc	4_4JOB_SEALSTONE,{
 		: "You aren't carrying either of them.";
 	next;
 	mes "[Parley Stone]";
-	mes "The army whose banner you carry leaves you alone and fights beside you, and you can't hurt it. The other " +
-		"one drops its war goods for you: ^0000FFthe giants' are metal and stone for forging, and the wardens' are " +
-		"what runes are made of^000000. Without a banner you can fight both, for what they'd drop anywhere.";
+	mes "The army whose banner you carry leaves you alone and fights beside you, and you can't hurt it. If you aim " +
+		"at one of its soldiers, you attack the enemy nearest to you instead. The other army drops its war goods for " +
+		"you: ^0000FFthe giants' are metal and stone for forging, and the wardens' are what runes are made of^000000. " +
+		"Without a banner you can fight both, for what they'd drop anywhere.";
 	next;
 	.@pick = select("Take the giants' banner:Take the wardens' banner:Carry no banner:Leave");
 	if (.@pick == 4)

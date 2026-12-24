@@ -8101,6 +8101,41 @@ static int32 battle_side(const block_list& bl)
 	return 0;
 }
 
+static int32 battle_army_target_sub(block_list* bl, va_list ap)
+{
+	const map_session_data* sd = va_arg(ap, const map_session_data*);
+	const block_list** nearest = va_arg(ap, const block_list**);
+
+	if (*nearest != nullptr && distance_client_bl(sd, bl) >= distance_client_bl(sd, *nearest))
+		return 0;
+	if (status_isdead(*bl) || !status_check_visibility(sd, bl, false) || battle_check_target(sd, bl, BCT_ENEMY) <= 0
+		|| !battle_check_range(sd, bl, AREA_SIZE))
+		return 0;
+	*nearest = bl;
+	return 1;
+}
+
+/**
+ * Custom: the client locks on to an army's monsters even when the player carries its banner (battle_side), so an attack
+ * aimed at one of them goes to the nearest enemy instead.
+ * @param sd: Player who attacks
+ * @param target_id: What the client aimed at
+ * @return The enemy nearest to the player among those they see and have a clear line to, or target_id when it isn't an
+ * ally or there's no such enemy
+ */
+int32 battle_army_target(const map_session_data& sd, int32 target_id)
+{
+	const mob_data* ally = map_id2md(target_id);
+
+	if (ally == nullptr || ally->m != sd.m || battle_side(*ally) == 0 || battle_side(*ally) != battle_side(sd))
+		return target_id;
+
+	const block_list* nearest = nullptr;
+
+	map_foreachinallrange(battle_army_target_sub, &sd, AREA_SIZE, BL_MOB, &sd, &nearest);
+	return nearest != nullptr ? nearest->id : target_id;
+}
+
 /*==========================================
  * Checks the state between two targets
  * (enemy, friend, party, guild, etc)

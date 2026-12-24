@@ -418,14 +418,15 @@ to the next, so a new player always knows where to go and never has to look up a
   600, for 1M, 2M, 4M, 8M and 16M zeny. Each has a name and rules for the kinds of item Quick Stash puts in it (cards,
   supplies, materials and loot, gear, uniques with set items and mythics, costumes). @locker and the camp Kafras open,
   buy and manage them. Hand-ins count what's in them (above), and the rules menu says so.
-- In towns and camps, Quick Stash (@stash, or a camp Kafra) puts the bag's loot away in one go: each item to the first
-  bought locker whose rules take its kind, then gear to the Gear Locker and everything else to Kafra storage. It leaves
-  equipped gear, favorites and the items on the character's Restock list, up to their amounts (#226). The Forager's
-  Harness's courier, which runs in the field, also leaves chest keys, and supplies and Restock items no locker takes.
-  Restock (@restock, or a camp Kafra) tops each Restock item back up to its amount from the lockers that take its kind,
-  then Kafra storage, and with the character's opt-in setting buys what's still short from the server's own shops
-  ($@RestockShop$ in stash.txt) and, for the ammo the account has unlocked, the Armory (#239). Players set the list in
-  game from what they carry, or item by item on their character's portal page (npc/custom/stash.txt).
+- In towns and camps, Quick Stash (@stash, or a camp Kafra) puts the bag's loot away in one go: each item to a bought
+  locker whose rules take its kind (one that already holds the same item, if it has room, or else the first with room,
+  #247), then gear to the Gear Locker and everything else to Kafra storage. It leaves equipped gear, favorites and the
+  items on the character's Restock list, up to their amounts (#226). The Forager's Harness's courier, which runs in the
+  field, also leaves chest keys, and supplies and Restock items no locker takes. Restock (@restock, or a camp Kafra)
+  tops each Restock item back up to its amount from the lockers that take its kind, then Kafra storage, and with the
+  character's opt-in setting buys what's still short from the server's own shops ($@RestockShop$ in stash.txt) and, for
+  the ammo the account has unlocked, the Armory (#239). Players set the list in game from what they carry, or item by
+  item on their character's portal page (npc/custom/stash.txt).
 - The Market Square (#153; `market`, a clone of Mora, reached from each camp's Market Porter or @market) holds the shops
   no camp has (npc/custom/market.txt). The endgame's NPCs stand on its north side: the Star Atlas, the Labyrinth Warden,
   the Hoard Seeker and the Tournament Herald, whose runs all lead back out to it. They stood in the Guild Hall until it

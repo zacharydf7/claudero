@@ -44,10 +44,11 @@ function	script	F_StashLoad	{
 	return loadstorage(getarg(0));
 }
 
-// F_QuickStash: puts away the attached player's bag and returns a message for the player. Each item goes to the first
-// locker the player bought whose rules take its kind (F_LockerKind in lockers.txt), then gear to the Gear Locker
-// (storage 4) and anything else to Kafra storage. Equipped gear and favorites stay in the bag, and so do the items on
-// the character's Restock list, up to their Restock amounts. Whatever can't be stored or doesn't fit stays too.
+// F_QuickStash: puts away the attached player's bag and returns a message for the player. Each item goes to a locker the
+// player bought whose rules take its kind (F_LockerKind in lockers.txt): the first that already holds the item and has
+// room, or else the first with room (#247). Then gear goes to the Gear Locker (storage 4) and anything else to Kafra
+// storage. Equipped gear and favorites stay in the bag, and so do the items on the character's Restock list, up to their
+// Restock amounts. Whatever can't be stored or doesn't fit stays too.
 // F_QuickStash(1) works outside towns, for the Forager's Harness (uniques.txt). Its wearer is still hunting, so chest
 // keys ($@StarKey in stars.txt), supplies (healing, usable, delayed-use and cash shop items, and ammo) and Restock
 // items stay in the bag as well, apart from supplies and Restock items a locker takes.
@@ -64,13 +65,8 @@ function	script	F_QuickStash	{
 			.@targets[getarraysize(.@targets)] = .@id;
 			.@lockerKinds |= getd("#LockerKinds" + .@id);
 		}
-	// getarraysize stops at the last element that isn't 0, so it can't count Kafra storage (0) at the end: the count
-	// is kept instead (#157).
-	.@nt = getarraysize(.@targets);
-	setarray .@targets[.@nt], 4, 0;
-	.@nt += 2;
 	getinventorylist;
-	freeloop(1);
+	freeloop(1);	// a full bag and five lockers take more steps than the engine allows a script without it
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
 		.@id = @inventorylist_id[.@i];
 		.@amount = @inventorylist_amount[.@i];
@@ -88,15 +84,32 @@ function	script	F_QuickStash	{
 			.@keepAmount[.@k] += .@amount;
 		}
 		.@idx[.@n] = @inventorylist_idx[.@i];
+		.@ids$[.@n] = .@id;
 		.@amounts[.@n] = .@amount;
 		.@kinds[.@n] = .@kind;
 		.@lockerOnly[.@n] = .@held;
 		.@n++;
 	}
-	freeloop(0);
 	if (!.@n)
 		return "There's nothing to put away. Equipped gear, favorites and the amounts on your Restock list stay in your " +
 			"bag.";
+	// Which of the lockers that take each item already hold it, as last saved, a bit for each storage id.
+	.@lockers = getarraysize(.@targets);
+	for (.@t = 0; .@t < .@lockers; .@t++) {
+		deletearray .@has;
+		query_sql "SELECT DISTINCT `nameid` FROM `locker" + (.@targets[.@t] - $@LockerFirst + 1)
+			+ "` WHERE `account_id` = " + getcharid(3) + " AND `nameid` IN (" + implode(.@ids$, ", ") + ")", .@has;
+		for (.@i = 0; .@i < .@n; .@i++)
+			if (inarray(.@has, atoi(.@ids$[.@i])) >= 0
+				&& getd("#LockerKinds" + .@targets[.@t]) & (1 << .@kinds[.@i]))
+				.@holders[.@i] |= 1 << .@targets[.@t];
+	}
+	// The lockers come up twice. The first time, one passes over an item that only others hold, and the second time it
+	// takes the item if those had no room. getarraysize stops at the last element that isn't 0, so it can't count
+	// Kafra storage (0) at the end: the count is kept instead (#157).
+	copyarray .@targets[.@lockers], .@targets[0], .@lockers;
+	setarray .@targets[2 * .@lockers], 4, 0;
+	.@nt = 2 * .@lockers + 2;
 	for (.@t = 0; .@t < .@nt; .@t++) {
 		.@stor = .@targets[.@t];
 		.@mask = .@stor >= $@LockerFirst ? getd("#LockerKinds" + .@stor) : 0;
@@ -105,6 +118,7 @@ function	script	F_QuickStash	{
 		.@nTake = 0;
 		for (.@i = 0; .@i < .@n; .@i++)
 			if (!.@done[.@i] && (.@stor >= $@LockerFirst ? .@mask & (1 << .@kinds[.@i])
+				&& (.@t >= .@lockers) == (.@holders[.@i] && !(.@holders[.@i] & (1 << .@stor)))
 				: !.@lockerOnly[.@i] && (.@stor == 4) == (.@kinds[.@i] >= 3))) {
 				.@take[.@nTake] = .@i;
 				.@nTake++;
@@ -118,7 +132,9 @@ function	script	F_QuickStash	{
 			if (.@loaded < 0)
 				return "Close your storage, trade or shop first.";
 			if (!.@loaded) {
-				.@quiet$[getarraysize(.@quiet$)] = callfunc("F_LockerName", .@stor);
+				.@name$ = callfunc("F_LockerName", .@stor);
+				if (inarray(.@quiet$, .@name$) < 0)
+					.@quiet$[getarraysize(.@quiet$)] = .@name$;
 				continue;
 			}
 		}
@@ -132,11 +148,16 @@ function	script	F_QuickStash	{
 			.@count += .@moved;
 		}
 		if (.@count) {
-			.@putIn$[getarraysize(.@putIn$)] = .@stor ? callfunc("F_LockerName", .@stor) : "Kafra storage";
-			.@putCount[getarraysize(.@putCount)] = .@count;
+			.@name$ = .@stor ? callfunc("F_LockerName", .@stor) : "Kafra storage";
+			.@at = inarray(.@putIn$, .@name$);
+			if (.@at < 0)
+				.@at = getarraysize(.@putIn$);
+			.@putIn$[.@at] = .@name$;
+			.@putCount[.@at] += .@count;
 			.@stored += .@count;
 		}
 	}
+	freeloop(0);
 	savestorage;
 	.@msg$ = .@stored ? "Put away " + .@stored + " item" + (.@stored == 1 ? "" : "s") : "Nothing was put away";
 	if (getarraysize(.@putIn$) == 1)
@@ -268,10 +289,10 @@ function	script	F_Restock	{
 function	script	F_StashMenu	{
 	mes getarg(0);
 	mes "Quick Stash puts away everything but equipped gear, favorites and the amounts on your Restock list. Each item " +
-		"goes to the first locker you've set to take its kind. Other gear goes to your Gear Locker and the rest to " +
-		"storage. Restock then refills the items on your list from your lockers and storage. If you turn buying on, it " +
-		"also buys whatever is still missing, from any NPC shop that sells it or, for ammo you've unlocked, from the " +
-		"Armory.";
+		"goes to a locker you've set to take its kind: one that already holds the same item, if it has room, or else " +
+		"the first with room. Other gear goes to your Gear Locker and the rest to storage. Restock then refills the " +
+		"items on your list from your lockers and storage. If you turn buying on, it also buys whatever is still " +
+		"missing, from any NPC shop that sells it or, for ammo you've unlocked, from the Armory.";
 	.@pick = select("Quick Stash:Restock:Both:Set my Restock list to what I carry:Show my Restock list:" +
 		(RestockBuy ? "Turn off buying from the shops" : "Turn on buying from the shops") + ":Never mind");
 	if (.@pick == 7)
