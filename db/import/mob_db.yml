@@ -2118,22 +2118,18 @@ Body:
     DamageMotion: 288
     Ai: 09
     Drops:
-      - Item: Old_Violet_Box
-        Rate: 5
       - Item: Old_Blue_Box
         Rate: 45
       - Item: Booby_Trap
         Rate: 1200
       - Item: Spectacles
         Rate: 3000
-      - Item: Emperium
-        Rate: 3
       - Item: Rosary_
         Rate: 1
       - Item: Elunium_Stone
         Rate: 270
       - Item: Gilt_Rivet
-        Rate: 1500
+        Rate: 1550
       - Item: Gilded_Mimic_Card
         Rate: 1
         StealProtected: true
@@ -2293,7 +2289,7 @@ Body:
     AegisName: A2_SUN_KING
     Name: Sun King
     Level: 56
-    Hp: 150900
+    Hp: 600000
     BaseExp: 12000
     JobExp: 8000
     MvpExp: 5400
@@ -2329,18 +2325,18 @@ Body:
       - Item: Yggdrasilberry
         Rate: 2000
     Drops:
+      - Item: Sun_Etched_Disc
+        Rate: 10000
       - Item: Sun_Kings_Crown
-        Rate: 400
+        Rate: 1200
       - Item: Elunium
         Rate: 3000
       - Item: Oridecon
         Rate: 2500
       - Item: Old_Blue_Box
         Rate: 2000
-      - Item: Old_Card_Album
-        Rate: 50
       - Item: Sun_King_Card
-        Rate: 1
+        Rate: 3
         StealProtected: true
   # Moonlit Hollows F1 (npc/custom/act1.txt): its own monsters, the creatures of a flooded, moonlit cave
   # (mob_avail.yml, mob_skill_db.txt), each with its own card. Five of them stay on the floor at levels 22 to 26
@@ -15431,7 +15427,7 @@ Body:
       - Item: White_Herb
         Rate: 2200
       - Item: Fruit_Of_Mastela
-        Rate: 300
+        Rate: 100
       - Item: Gold_Ring
         Rate: 150
       - Item: Elunium_Stone

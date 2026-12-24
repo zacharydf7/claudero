@@ -379,7 +379,7 @@ S_Deadeye:
 			getmapxy(.@m$, .@px, .@py, BL_PC);
 			if (.@m$ == .@map$ && Hp) {
 				if (distance(.@d[UMOB_X], .@d[UMOB_Y], .@px, .@py) <= .ShotRange
-					&& callsub(S_Clear, .@map$, .@d[UMOB_X], .@d[UMOB_Y], .@px, .@py)) {
+					&& callfunc("F_InSight", .@map$, .@d[UMOB_X], .@d[UMOB_Y], .@px, .@py)) {
 					specialeffect2 EF_BASH;
 					percentheal -.ShotHurt, 0;
 					dispbottom "The Deadeye Warden's arrow finds you. Get out of its sight when it takes aim.",
@@ -411,20 +411,6 @@ S_Deadeye:
 	dispbottom "The Deadeye Warden takes aim at you! Get a wall or pillar between you and it.", 0xFFAA66;
 	detachrid;
 	return;
-
-// S_Clear <map>, <x1>, <y1>, <x2>, <y2>: whether no cell on the line between the two points is a wall (the cells the
-// engine's line of sight treats as walls, though it steps along a diagonal a little differently).
-S_Clear:
-	.@x1 = getarg(1);
-	.@y1 = getarg(2);
-	.@dx = getarg(3) - .@x1;
-	.@dy = getarg(4) - .@y1;
-	.@len = max(.@dx, -.@dx, .@dy, -.@dy, 1);
-	for (.@s = 1; .@s < .@len; .@s++) {
-		if (checkcell(getarg(0), .@x1 + .@dx * .@s / .@len, .@y1 + .@dy * .@s / .@len, cell_chkwall))
-			return false;
-	}
-	return true;
 
 // S_Crypt: every .ChainEvery seconds of a fight the Crypt Warden throws its chain at its target and drags them to its
 // side, then raises its hammer and slams the ground two seconds later, hitting everyone within 3 cells. At half HP it

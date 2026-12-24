@@ -1,0 +1,533 @@
+//===== Into the Sun =========================================
+//= The end of Act 2's story (#224), in seven parts, each a quest of its own (92064 to 92070) that starts the next one:
+//= - The Burned Man (92064): Inspector Farrow (valley_of_kings.txt) sends the player to Bashir (descent.txt).
+//= - Scorch Marks (92065): four marks on the Descent's first floor, one after the other (A2Scorch).
+//= - Lost in the Smoke (92066): Vex Calloway under a fallen hall on the second. Dig him out, or leave him (A2Dug).
+//= - The Key (92067): the Molten Salamander, and its key for the last Sunkeeper (descent.txt).
+//= - What the Fire Was For (92068): his three questions.
+//= - Cinderhorn (92069), for the Seneschal (sanctum.txt).
+//= - The Sun King (92070), and then the crown: take it or shatter it (A2Crown is 1 or 2).
+//= Three things in Act 3 come of it: a line of the Shaman's (act3_quests.txt), and in Smugglers' Cove an unpaid bill and
+//= what Captain Saltbones says once he has fallen (A3CrownBuyer).
+//============================================================
+
+// F_FinalePart: the part of Into the Sun the attached player is on, 1 to 7, or 0.
+function	script	F_FinalePart	{
+	for (.@p = 1; .@p <= 7; .@p++)
+		if (checkquest(92063 + .@p) == 1)
+			return .@p;
+	return 0;
+}
+
+// F_FinaleMarks: where Into the Sun goes on, on the attached player's minimap, and who they see there: the scorch marks,
+// Vex, and the crown once the king has fallen.
+function	script	F_FinaleMarks	{
+	.@part = callfunc("F_FinalePart");
+	.@won = .@part && checkquest(92063 + .@part, HUNTING) == 2;	// its boss has fallen, in the parts that have one
+	setarray .@map$, "", "a2_dun01", "a2_dun01", "a2_dun02", "a2_dun02", "a2_dun03", "a2_dun03", "a2_dun04";
+	setarray .@x, 0, 62, 0, 30, 62, 88, 200, 149;
+	setarray .@y, 0, 193, 0, 118, 45, 266, 45, 232;
+	if (.@part == 2) {
+		.@x[2] = getelementofarray(getvariableofnpc(.MarkX, "IntoTheSun"), A2Scorch);
+		.@y[2] = getelementofarray(getvariableofnpc(.MarkY, "IntoTheSun"), A2Scorch);
+	}
+	if (.@won && .@part == 4) {	// the key goes to the last Sunkeeper
+		.@map$[4] = "a2_dun03";
+		.@x[4] = 88;
+		.@y[4] = 266;
+	} else if (.@won && .@part == 6) {	// the Seneschal
+		.@map$[6] = "a2_dun04";
+		.@x[6] = 150;
+		.@y[6] = 72;
+	}
+	.@here$ = strcharinfo(3);
+	viewpoint .@part && .@map$[.@part] == .@here$ ? 1 : 2, .@x[.@part], .@y[.@part], 226, 0xFFC040;
+	switch (inarray(getvariableofnpc(.Map$, "IntoTheSun"), .@here$)) {
+	case 0:
+		for (.@k = 0; .@k < 4; .@k++)
+			callfunc "F_FinaleShow", "Scorch Mark#is" + .@k, .@part == 2 && .@k <= A2Scorch;
+		break;
+	case 1:
+		callfunc "F_FinaleShow", "Vex Calloway#is", .@part == 3;
+		break;
+	case 2:
+		callfunc "F_FinaleShow", "The Crown#is", .@part == 7 && .@won;
+		callfunc "F_FinaleShow", "Vex Calloway#is2", .@part == 7 && .@won;
+		break;
+	case 3:
+		callfunc "F_FinaleShow", "Captain Saltbones#is", A3CrownBuyer == 1;
+		break;
+	}
+	return;
+}
+
+// F_FinaleShow "<NPC>", <shown>: whether the attached player sees one of the story's hidden NPCs.
+function	script	F_FinaleShow	{
+	if (getarg(1))
+		cloakoffnpcself getarg(0);
+	else
+		cloakonnpcself getarg(0);
+	return;
+}
+
+// F_FinaleKill (a kill hook, killhook.txt): the story's three bosses, the drakes that come while Vex is dug out, and
+// Captain Saltbones once the crown has been taken or shattered.
+function	script	F_FinaleKill	{
+	switch (getarg(0)) {
+	case 31250:
+		.@quest = 92067;
+		.@say$ = "Under the nest there's an iron key, too hot to hold. You wrap it in your sleeve. Its keeper is on the " +
+			"next floor down, in the northwest.";
+		break;
+	case 31251:
+		.@quest = 92069;
+		.@say$ = "Cinderhorn falls. The gate to the Sanctum is just east of here, and somebody down there will want to " +
+			"announce you.";
+		break;
+	case 31006:
+		.@quest = 92070;
+		.@say$ = "The Sun King falls, and his crown rolls to the foot of the throne. It's still warm.";
+		break;
+	case 31020:
+	case 31246:
+		break;
+	default:
+		return;
+	}
+	.@killed = killedgid;	// only the killer has it
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (getarg(0) == 31246) {
+			callfunc "F_DigDrakes", .@killed;
+			continue;
+		}
+		if (getarg(0) == 31020) {
+			if (!A2Crown || A3CrownBuyer || strcharinfo(3) != "a3_cove")
+				continue;
+			A3CrownBuyer = 1;
+			dispbottom "Something's still standing where the captain fell, a little to the northeast. It's dripping.",
+				0x9FD8E0;
+		} else {
+			if (checkquest(.@quest) != 1)
+				continue;
+			dispbottom .@say$, 0xE8D090;
+			questinfo_refresh;
+		}
+		callfunc "F_FinaleMarks";
+	}
+	return;
+}
+
+-	script	IntoTheSun	-1,{
+OnInit:
+	setarray .Map$, "a2_dun01", "a2_dun02", "a2_dun04", "a3_cove";
+	// The scorch marks. The middle two are under cracks in the ceiling (descent.txt).
+	setarray .MarkX, 81, 112, 168, 170;
+	setarray .MarkY, 154, 148, 98, 44;
+	.Digs = 3;	// how often Vex has to be dug at, and how many drakes come each time
+	.Drakes = 3;
+	.WhisperEvery = 60;	// seconds between two whispers of the Whispering Crown
+	setarray .Whisper$, "I wouldn't have walked this way. I wouldn't have walked.",
+		"That one's looking at you. No. That one. No.", "Do you know how long a night is? I counted one.",
+		"Sit down. You look better sitting down. Everyone does.", "I had a horse. I had nine hundred horses.",
+		"They built me a road. You were on it. You left footprints.", "You're holding that wrong.",
+		"Somebody's following you. It's me.", "What's a potion? It smells like the poor.",
+		"I never lost a battle. I never went to one.", "Your head's smaller than mine. I'm not complaining.",
+		"Ask me anything. ... No. Ask me something else.", "The Seneschal used to laugh at my jokes. I had him do it.",
+		"Is it morning? You'd tell me if it was morning.";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (.Loose[0] && !getmapusers(.Map$[1]))
+		callsub S_Empty;
+	if (++.Beat % .WhisperEvery == 0)
+		callsub S_Whisper;
+	end;
+
+// S_Empty: the last player has left the second floor, and the drakes Vex's rescue woke go.
+S_Empty:
+	.@n = getarraysize(.Loose);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (unitexists(.Loose[.@i]))
+			removemonster .Loose[.@i];
+	deletearray .Loose;
+	return;
+
+// S_Whisper: the Whispering Crown (61629) says something to everybody who wears it: one time in three, which of the
+// map's bosses is awake and where, if one is, and otherwise something of its own. Whoever it tells about a boss deals 10%
+// more damage to bosses until its next whisper.
+S_Whisper:
+	.@n = getunits(BL_PC, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (isequipped(61629)) {
+			.@say$ = rand(3) ? "" : callsub(S_Awake, strcharinfo(3));
+			if (.@say$ != "") {
+				specialeffect2 EF_HOLYHIT;
+				bonus_script "{ bonus2 bAddClass,Class_Boss,10; bonus2 bMagicAddClass,Class_Boss,10; }", .WhisperEvery,
+					8|1024, 1;
+			}
+			dispbottom "Whispering Crown : " + (.@say$ == "" ? .Whisper$[rand(getarraysize(.Whisper$))] : .@say$), 0xFFD27F;
+		}
+		detachrid;
+	}
+	return;
+
+// S_Awake <map>: what the crown says about a living boss on the map, one with a gravestone price (tombs.txt), or "".
+S_Awake:
+	.@n = getmapunits(BL_MOB, getarg(0), .@gids);
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || !getvariableofnpc(getd(".Cost" + .@mob[UMOB_MOBID]), "TombSummon"))
+			continue;
+		setarray .@way$, "north", "northwest", "west", "southwest", "south", "southeast", "east", "northeast";
+		if (distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) < 8)
+			return "Behind you! No, I'm joking. It's right in front of you.";
+		.@where$ = .@way$[callfunc("F_Dir", .@mob[UMOB_X] - .@x, .@mob[UMOB_Y] - .@y)] + " of you. ";
+		if (.@mob[UMOB_MOBID] == 31006)	// the Sun King, whose crown it is
+			return "I'm awake, and " + .@where$ + "The rest of me, I mean. It never did have any manners.";
+		return getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME) + "! Awake, and " + .@where$ + "In my day it would have come to us.";
+	}
+	return "";
+
+OnPCLoadMapEvent:
+	if (inarray(.Map$, strcharinfo(3)) >= 0 || strcharinfo(3) == "a2_dun03")
+		callfunc "F_FinaleMarks";
+	end;
+}
+
+//===== Scorch Marks =========================================
+-	script	ScorchMark	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (.@k < A2Scorch) {
+		mes "The print of a boot, burned into the stone. You've read this one.";
+		close;
+	}
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	getmapxy .@m$, .@px, .@py, BL_PC;
+	if (distance(.@x, .@y, .@px, .@py) > 1) {
+		dispbottom "There's something burned into the floor. You have to stand right next to it to read it.", 0xE8D090;
+		end;
+	}
+	A2Scorch = .@k + 1;
+	mes .Print$[.@k];
+	if (A2Scorch < 4) {
+		dispbottom "Scorch marks found: " + A2Scorch + " of 4. The next one's on your map.", 0xE8D090;
+		callfunc "F_FinaleMarks";
+		close;
+	}
+	completequest 92065;
+	setquest 92066;
+	A2Dug = A2Digs = 0;
+	getexp 36000, 30000;
+	callfunc "F_FinaleMarks";
+	next;
+	mes "^777777Far below, in the smoke, somebody's calling for help, politely, and without much hope.^000000";
+	close;
+
+OnInit:
+	setarray .Print$, "^777777The print of a boot, burned into the stone. There's a silver nail in the heel. Only one " +
+		"man you know would put silver where nobody can see it. He was running east.^000000",
+		"^777777Another print, and a long smear where he slid. The ceiling over it is cracked, and he must have known, " +
+		"because the next step's four yards away. He went on southeast, along the tracks.^000000",
+		"^777777Two prints, side by side, and very deep. He stopped here, right under the crack, and turned around to " +
+		"look at something. Then he ran south, and he didn't slide.^000000",
+		"^777777A whole hand, on the floor, pointing at the stairs, and next to it a pair of goggles, melted. He went " +
+		"down.^000000";
+	if (strnpcinfo(2) == "")
+		end;
+	cloakonnpc;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92065) == 1 && A2Scorch == " + charat(strnpcinfo(2), 2);
+	end;
+}
+a2_dun01,81,154,0	duplicate(ScorchMark)	Scorch Mark#is0	4_CRACK
+a2_dun01,112,148,0	duplicate(ScorchMark)	Scorch Mark#is1	4_CRACK
+a2_dun01,168,98,0	duplicate(ScorchMark)	Scorch Mark#is2	4_CRACK
+a2_dun01,170,44,0	duplicate(ScorchMark)	Scorch Mark#is3	4_CRACK
+
+//===== Lost in the Smoke ====================================
+// Vex, under what's left of a hall. It takes .Digs digs to get him out (A2Digs, which stays), and each one's loud:
+// .Drakes Ash Drakes come after whoever digs (@digdrake), and have to be gone before the next.
+a2_dun02,30,118,5	script	Vex Calloway#is	4_M_YOYOROGUE,{
+	if (checkquest(92066) != 1)
+		end;
+	.@digs = getvariableofnpc(.Digs, "IntoTheSun");
+	.@left = callfunc("F_DigDrakes");
+	if (.@left) {
+		mes "[Vex Calloway]";
+		mes "Not to rush you. But there's still ^0000FF" + .@left + " drake" + (.@left == 1 ? "" : "s") + "^000000, and " +
+			"I'm the one lying down.";
+		close;
+	}
+	if (A2Digs >= .@digs)
+		callsub S_Free;
+	mes "[Vex Calloway]";
+	if (A2Digs)
+		mes "I can feel my left leg. It's furious. ^0000FF" + (.@digs - A2Digs) + " more^000000 like that, and I'm out.";
+	else {
+		mes A2Vex ? "It's YOU. I'd bow, but there's a ^0000FFhall^000000 on my legs." : "Oh, thank goodness. Somebody " +
+			"with hands. There's a ^0000FFhall^000000 on my legs.";
+		mes "Vex Calloway. Seven seals, seven sales, and then the floor ^0000FFbreathed^000000. My crew ran. I taught " +
+			"them that. I'm very proud, and I'm on fire a little.";
+		next;
+		mes "[Vex Calloway]";
+		mes "It's not hard work. It's ^0000FFloud^000000 work. The drakes can't see in this, but every time you shift a " +
+			"stone, ^0000FFthree of them^000000 will come and ask why. Three stones ought to do it.";
+		mes "^CC0000Once you start digging, you can't leave him there.^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 51, 53) + ")^000000";
+	}
+	next;
+	switch (select("Dig him out", A2Digs ? "" : "Leave him there", "Not yet")) {
+	case 1:
+		break;
+	case 2:
+		mes "[Vex Calloway]";
+		mes "Ha. Good one. You're... that's your leaving face, isn't it? I've got one just like it.";
+		mes "^CC0000This is for good.^000000";
+		next;
+		if (select("Leave him:Stay") == 2)
+			close;
+		A2Dug = 2;
+		getitem 60594, 3;	// Sun Coin
+		mes "[Vex Calloway]";
+		mes "Fine! FINE! And that's my ^0000FFpurse^000000, it fell out, you can't just... right. Yes. I'd have done the same.";
+		callsub S_Gone;
+	default:
+		close;
+	}
+	close2;
+	progressbar "0xE8D090", 4;
+	if (checkquest(92066) != 1 || callfunc("F_DigDrakes"))
+		end;
+	A2Digs++;
+	dispbottom "Stones moved: " + A2Digs + " of " + .@digs + ". Something heard that.", 0xE8D090;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = getvariableofnpc(.Drakes, "IntoTheSun");
+	areamonster .@m$, .@x - 6, .@y - 6, .@x + 6, .@y + 6, "--ja--", 31246, .@n;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		@digdrake[.@i] = $@mobid[.@i];
+		set getvariableofnpc(.Loose[getarraysize(getvariableofnpc(.Loose, "IntoTheSun"))], "IntoTheSun"), $@mobid[.@i];
+		unitattack $@mobid[.@i], getcharid(3);
+	}
+	end;
+
+// S_Free: he's out.
+S_Free:
+	A2Dug = 1;
+	A2Vex++;
+	getitem 60594, 5;	// Sun Coin
+	mes "[Vex Calloway]";
+	mes "^777777He stands up, dusts off his sleeves, and falls over. Then he does it again, better.^000000 You know, " +
+		"nobody's ever dug me ^0000FFout^000000 of anything. It's usually the other way around.";
+	mes "That's one I owe you. A real one. Here, that's everything I had in my boots.";
+	callsub S_Gone;
+
+// S_Gone: either way, he says where the key is, and the story goes on without him.
+S_Gone:
+	completequest 92066;
+	setquest 92067;
+	getexp 38000, 31000;
+	questinfo_refresh;
+	next;
+	mes "[Vex Calloway]";
+	mes (A2Dug == 1 ? "Listen. " : "LISTEN! Before you go! ") + "The gate to the Sanctum's ^0000FFlocked^000000. There's " +
+		"a keeper on the next floor, and he's lost his key, because the ^0000FFMolten Salamander^000000 has built its nest " +
+		"on it. I went for it. Then it went for me.";
+	mes "It ^0000FFbreathes in^000000 first. Get off its line when it does. I didn't know that. I know it now.";
+	close2;
+	callfunc "F_FinaleMarks";
+	end;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92066) == 1";
+	end;
+}
+
+// F_DigDrakes {<killed>}: how many of the drakes that came for the attached player's digging are alive. It tells them, when
+// <killed> is one of those drakes.
+function	script	F_DigDrakes	{
+	.@n = getarraysize(@digdrake);
+	if (!.@n)
+		return 0;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!unitexists(@digdrake[.@i]))
+			continue;
+		getunitdata @digdrake[.@i], .@mob;
+		if (.@mob[UMOB_HP] > 0)
+			.@left++;
+	}
+	if (inarray(@digdrake, getarg(0, 0)) >= 0)
+		dispbottom .@left ? "Drakes left: " + .@left + "." : "It's quiet again. Vex is waving.", 0xE8D090;
+	if (!.@left)
+		deletearray @digdrake;
+	return .@left;
+}
+
+//===== The crown ============================================
+// Where the Sun King's crown lies once he has fallen, only for whoever's at the end of the story. Taking it or shattering
+// it (A2Crown is 1 or 2) is for good.
+a2_dun04,149,237,4	script	The Crown#is	4_ENERGY_YELLOW,{
+	if (checkquest(92070) != 1 || checkquest(92070, HUNTING) != 2)
+		end;
+	mes "[The Crown]";
+	mes "^777777It has rolled to the foot of the throne. It's still turning. It's warm from here.^000000";
+	next;
+	if (!@crownseen) {
+		@crownseen = true;
+		mes "[Vex Calloway]";
+		if (A2Dug == 1 && A2Vex > 1)
+			mes "^777777He's stepped out from behind a pillar with his hand out. He stops. He looks at you, and at his " +
+				"hand, and puts it in his pocket.^000000 I've had half this desert off you, and you've had the other " +
+				"half off me. Go on. It'd ^0000FFbother^000000 me.";
+		else if (A2Dug == 1)
+			mes "^777777He's stepped out from behind a pillar, and he's got two fingers on it before he sees you " +
+				"looking.^000000 ... You did dig me out. ^777777He lets go, one finger at a time.^000000 I want it " +
+				"written down that this ^0000FFhurt^000000.";
+		else
+			mes "^777777He comes out from behind a pillar at a dead run, straight for it, and you're just " +
+				"quicker.^000000 You left me under a HALL! I got out with a ^0000FFspoon^000000! I EARNED that!";
+		mes "There's a man paying for it, you know. Old coins. ^0000FFWet^000000. He never comes ashore.";
+		next;
+		if (A2Robber == 2) {
+			cloakoffnpcself "A Figure#is";
+			mes "^777777Something drips. In the gallery behind the throne somebody's standing, in a captain's coat, with " +
+				"water running out of the sleeves. He isn't looking at you. He's looking at the crown.^000000";
+			next;
+			cloakonnpcself "A Figure#is";
+			mes "^777777You blink, and there's only a wet floor. It smells of salt. The nearest sea is a week from " +
+				"here.^000000";
+		} else
+			mes "^777777Somewhere behind the throne, water's dripping on stone. There's no water here.^000000";
+		next;
+	}
+	mes "[The Crown]";
+	mes "^0000FFPut me on.^000000 ^777777Nobody's lips moved. The whole court is watching you, and none of them is " +
+		"breathing. They weren't before, either.^000000";
+	next;
+	.@k = select("Take the crown", "Shatter the crown", "Not yet");
+	if (.@k == 3)
+		close;
+	mes "[The Crown]";
+	if (.@k == 1) {
+		mes "You could ^0000FFwear^000000 it. Kings don't mind being worn, if you listen to them.";
+		mes "The ^0000FFWhispering Crown^000000: 8% more damage to bosses, and it talks. When it's right, you hit even harder.";
+	} else {
+		mes "You could ^0000FFbreak^000000 it. It's thin, for something that kept so many people up.";
+		mes "The ^0000FFShattered Sunstone^000000, an accessory: 5% more damage to Undead and Demon monsters. And the " +
+			"court could go home. You'd have the title ^0000FFSunbreaker^000000.";
+	}
+	mes "^CC0000This is for good.^000000 You can't change it later.";
+	next;
+	if (select(.@k == 1 ? "Take it" : "Shatter it", "Let me think") == 2)
+		close;
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take your reward. Make some room first. It'll wait. It's good at that.";
+		close;
+	}
+	completequest 92070;
+	A2Crown = .@k;
+	callfunc "F_GetUnique", 61628 + .@k;	// Whispering Crown or Shattered Sunstone
+	getitem 60594, 10;	// Sun Coin
+	callfunc "F_AreaLegacy", "#DescentLegacy", 4, 2500, "the Sun King";
+	callfunc "F_AreaLegacy", "#DescentLegacy", 8, 300, "Into the Sun";
+	getexp 65000, 53000;
+	questinfo_refresh;
+	achievementcomplete 290006;	// The Unburned
+	if (.@k == 2)
+		achievementcomplete 290007;	// Sunbreaker
+	mes "[The Crown]";
+	if (.@k == 1) {
+		mes "^777777It fits. It fits a little too well. Behind you two hundred courtiers kneel down, and it sounds like " +
+			"one.^000000";
+		mes "^0000FFThere^000000, it says. ^0000FFNow. Where were we going?^000000";
+	} else {
+		specialeffect2 EF_HOLYHIT;
+		mes "^777777It breaks like glass, and it sounds like somebody breathing out. All through the Sanctum the lamps " +
+			"go down to a glow, and somewhere at the front door a man in a very old uniform puts his staff " +
+			"down.^000000";
+		mes "^777777One piece is still warm. You keep that one.^000000";
+	}
+	next;
+	mes "[Vex Calloway]";
+	mes .@k == 1 ? "It suits you. I hate that it suits you. I'm going to go and tell a very wet man that I haven't got " +
+		"his crown, and then I'm going to go somewhere ^0000FFdry^000000." : "You BROKE it. Do you know what that was " +
+		"WORTH? I've ^0000FFspent^000000 some of that! ... No. No, you're right. It was looking at me, too.";
+	mes "^777777You've earned the title The Unburned" + (.@k == 2 ? ", and another one, Sunbreaker" : "") + ": claim it " +
+		"in your achievements window.^000000";
+	close2;
+	callfunc "F_FinaleMarks";
+	end;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92070) == 1 && checkquest(92070, HUNTING) == 2";
+	end;
+}
+a2_dun04,153,236,4	script	Vex Calloway#is2	4_M_YOYOROGUE,{
+	mes "[Vex Calloway]";
+	mes "Don't look at me. Look at the ^0000FFcrown^000000. Everybody else is.";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a2_dun04,149,246,4	script	A Figure#is	DRAKE,{
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+//===== In Act 3 =============================================
+a3_cove,108,88,0	script	Unpaid Bill#is	4_EP18_PAPERS,{
+	mes "^777777A sheet of paper, nailed to a crate, and wet through. The writing's very neat.^000000";
+	mes "\"One crown, warm. Half paid, half on delivery. S.\"";
+	mes "^777777Underneath, in another hand, somebody has added: \"DELAYED. V.C.\"^000000";
+	close;
+}
+
+// Captain Saltbones asks for his crown, once, after a character with A2Crown has beaten him (A3CrownBuyer: 1 until they've
+// talked, then 2).
+a3_cove,100,84,4	script	Captain Saltbones#is	DRAKE,{
+	if (A3CrownBuyer != 1)
+		end;
+	mes "[Captain Saltbones]";
+	if (A2Crown == 1) {
+		mes "^777777You've put him down once already. This is what was left standing. It's shaking.^000000 That's " +
+			"^0000FFmine^000000. I ^0000FFpaid^000000 for that.";
+		mes "Sixty years I've been wet. They told me it's warm. They told me it never cools. Let me hold it. " +
+			"A minute. I'll give you anything. I've got a boat.";
+		next;
+		mes "[Captain Saltbones]";
+		mes "^777777You hold it out, and he puts both hands on it. For as long as it takes to say this, he stops " +
+			"dripping.^000000 ... Oh.";
+		mes "It ^0000FFtalks^000000, doesn't it? ^777777He gives it back, very quickly.^000000 No. No, I'd rather be " +
+			"cold.";
+	} else {
+		mes "^777777You've put him down once already. This is what was left standing. It's holding out its " +
+			"hands.^000000 The crown. You were there. I saw you. Give me the ^0000FFcrown^000000.";
+		mes "You ^0000FFbroke^000000 it? But I'd paid. It was going to be ^0000FFwarm^000000.";
+		next;
+		mes "[Captain Saltbones]";
+		mes "^777777You show him the piece you kept. He holds it in both hands for as long as it takes to say this, and " +
+			"he stops dripping.^000000 ... Oh. That's what it's like.";
+		mes "^777777He gives it back.^000000 That's enough. That's more than I had this morning. Mind the boat, it bites.";
+	}
+	A3CrownBuyer = 2;
+	callfunc "F_AreaLegacy", "#DescentLegacy", 32, 100, "One Crown, Warm";
+	close2;
+	callfunc "F_FinaleMarks";
+	end;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "A3CrownBuyer == 1";
+	end;
+}

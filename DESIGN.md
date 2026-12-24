@@ -1414,10 +1414,21 @@ to the next, so a new player always knows where to go and never has to look up a
   Arrows. Six uniques drop only in the Descent: the Cinder Stinger from the Cinder Scorpions, Hound-Hide Boots from the Furnace Hounds, the Djinn's Earring from
   the Sun Djinns, the Ashscale Guard from the Ash Drakes, the Salamander Muffler from the Molten Salamander and the Wyrmfang
   Lance from Cinderhorn.
-- The Sun King's Sanctum (levels 53 to 56) at the bottom of the Descent pays the act's best experience. Its Sun
-  Courtiers cast Fire Bolt and put foes to sleep, and its Gilded Sentinels stun and pierce armor. The Royal Mummy and
-  Gilded Mimic, with fewer spawns, drop the Sanctum's chase cards. The Sun King, the act's boss, comes every 5 to 7.5
-  minutes. Every monster there has a card of its own, and the Sun Courtier, Gilded Sentinel and Royal Mummy cards
+- The Sun King's Sanctum (levels 53 to 56, npc/custom/sanctum.txt) at the bottom of the Descent pays the act's best
+  experience. Its Sun Courtiers cast Fire Bolt and put foes to sleep, and its Gilded Sentinels stun and pierce armor. Four
+  vaults have five chests each: one real, two Mimics whose lids breathe, and two empty. They're laid out anew 20 minutes
+  after the real one's first opening, and an account gets one prize a day from each (#A2Vault).
+- The Sun King, the act's boss, comes every 20 minutes, and whoever has a quest for him can call him with the gong while
+  he's dead. His light takes a share of Max HP from everybody he can see, so pillars keep it off (F_InSight). At 35% he
+  can't be hurt until four mirrors are turned, or a minute has passed.
+- Into the Sun (92064 to 92070, npc/custom/into_the_sun.txt) ends the act's story in seven parts over the four floors, and
+  opens after The Robbed Tombs. Vex is dug out or left behind (A2Dug), and the crown is taken or shattered (A2Crown: the
+  Whispering Crown, or the Shattered Sunstone and the title Sunbreaker). In Act 3 the Shaman and Captain Saltbones know
+  about it, and an unpaid bill in the cove says who wanted it. Act 3 itself opens with The Sun King (90104) as before.
+- Every Chest a Question (92063) is the Seneschal's: the real chest of all four vaults (A2Every, a bit for each), and a
+  Mimic takes back the last. The Gilded Key names one chest a day while it's in the bag. Bashir makes the Sun King's Crown
+  from the Sun-Etched Discs he always drops.
+- The Royal Mummy and Gilded Mimic, with fewer spawns, drop the Sanctum's chase cards. Every monster there has a card of its own, and the Sun Courtier, Gilded Sentinel and Royal Mummy cards
   make the Sun Court set. The Sanctum's monsters also drop Courtly Silk, Gilt Rivets and Royal Resin, which Arrow
   Crafting turns into Sleep Arrows, Silver Arrows and Arrows of Shadow. Besides the Sun King's Crown, four uniques
   drop only in the Sanctum: the Courtier's Ribbon from the Sun Courtiers, Sentinel's Gilded Mail from the Gilded

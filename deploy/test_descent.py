@@ -87,10 +87,11 @@ class GuideTests(unittest.TestCase):
         recipes = ' '.join(re.findall(r'setarray \.Recipe\$, (.*?);', SCRIPT, re.S))
         self.assertEqual(re.findall(r'"([^"]+)"', recipes),
                          ['60664 20 60097 20 60101 5', '60664 15 60097 15 60101 3', '60664 15 60097 15 60101 3',
-                          '60665 3 60096 20', '60665 5 60096 10', '60666 5 60097 10', '60096 3'])
+                          '60665 3 60096 20', '60665 5 60096 10', '60666 5 60097 10', '60668 5 60100 10', '60096 3'])
         for text in ('20 Drudge Rivets, 20 Ashen Scales and 5 Royal Resin, and the others 15, 15 and 3 each',
                      '3 Salamander Tongues and 20 Ember Motes', '5 Salamander Tongues and 10 Ember Motes',
-                     '5 Burnt Horns and 10 Ashen Scales', 'makes two from 3 Ember Motes'):
+                     '5 Burnt Horns and 10 Ashen Scales',
+                     '5 Sun-Etched Discs, one from each Sun King, and 10 Gilt Rivets', 'makes two from 3 Ember Motes'):
             with self.subTest(text):
                 self.assertIn(text, GUIDE)
 

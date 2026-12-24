@@ -78,3 +78,14 @@ Body:
     Rewards:
       TitleId: 1104
     Score: 20
+  # The titles at the end of Into the Sun (npc/custom/into_the_sun.txt): for finishing it, and for shattering the crown
+  - Id: 290006
+    Name: The Unburned
+    Rewards:
+      TitleId: 1105
+    Score: 30
+  - Id: 290007
+    Name: Sunbreaker
+    Rewards:
+      TitleId: 1106
+    Score: 20

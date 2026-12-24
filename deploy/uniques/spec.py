@@ -1100,6 +1100,26 @@ OnLastBreath:
         kill='if (rand(100) < 20)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBALL", 5, .@x, .@y, 5, 5, killedgid;',
         exclusive=True),
 
+    # The choice at the end of Into the Sun (npc/custom/into_the_sun.txt): the crown, or a piece of it.
+    Unique(61629, 'Whispering Crown', 2235, 56, [], "It's not talking to you. It's talking, and you're there.", [
+        ('All stats +2', 'bonus bAllStats,2;'),
+        ('Damage against bosses +8%', 'bonus2 bAddClass,Class_Boss,8; bonus2 bMagicAddClass,Class_Boss,8;'),
+        ('ATK +5%, MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
+        ('Once a minute it tells you something. If that\'s where a living boss is, you deal 10% more damage to bosses for '
+         'the next minute', None),
+    ], [(13, 8, 16), (14, 8, 16), (242, 14, 21)], exclusive=True),
+    Unique(61630, 'Shattered Sunstone', 2608, 56, [], 'A piece of a crown. It finally lets people sleep.', [
+        ('All stats +2', 'bonus bAllStats,2;'),
+        ('Damage against Undead and Demon monsters +5%',
+         'bonus2 bAddRace,RC_Undead,5; bonus2 bAddRace,RC_Demon,5; '
+         'bonus2 bMagicAddRace,RC_Undead,5; bonus2 bMagicAddRace,RC_Demon,5;'),
+        ('ATK +5%, MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
+        ('Undead and Demon monsters you kill have a 20% chance to leave a little light: recover 5% of your Max HP', None),
+    ], [(5, 9, 18), (1, 550, 1100), (21, 8, 12)],
+        kill='.@race = getmonsterinfo(killedrid, MOB_RACE);\n'
+             'if (rand(100) < 20 && (.@race == RC_UNDEAD || .@race == RC_DEMON)) {\n'
+             '\tspecialeffect2 EF_HEAL2;\n\tpercentheal 5, 0;\n}', exclusive=True),
+
     # Act 3's bosses (npc/custom/act3.txt and act3_quests.txt), the only monsters that drop them.
     # The Coat, with the Wooden Mail's look.
     Unique(61179, "Rotheart's Bark", 2309, 63, [], 'Sap still weeps from it, and it smells of rain.', [

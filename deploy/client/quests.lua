@@ -1409,6 +1409,64 @@ QuestInfoList[92062] = {
 	Summary = "Sun King's Descent F3"
 }
 
+-- The Sun King's Sanctum (npc/custom/sanctum.txt) and Into the Sun (npc/custom/into_the_sun.txt)
+QuestInfoList[92063] = {
+	Title = "Every Chest a Question",
+	Description = {
+		"The Seneschal wants to see you tell a gift from a mouth. Open the king's gift in all four vaults of the Sanctum, which your minimap marks. In each vault one of the five chests holds the gift, two are Mimics and two are empty. A Mimic's lid breathes every few seconds. If one bites you, the last gift you found doesn't count anymore. A vault counts even if you've already had today's gift from it. Then go back to him."
+	},
+	Summary = "Sun King's Sanctum"
+}
+QuestInfoList[92064] = {
+	Title = "Into the Sun: The Burned Man",
+	Description = {
+		"Something is breathing under the Valley of Kings. One of Vex Calloway's crew never came back up: Inspector Farrow wants you to talk to Bashir, in the robbers' camp in the northwest of the first floor of the Sun King's Descent."
+	},
+	Summary = "Sun King's Descent F1"
+}
+QuestInfoList[92065] = {
+	Title = "Into the Sun: Scorch Marks",
+	Description = {
+		"Vex ran down, with his boots on fire. Follow the four marks he left on the first floor of the Sun King's Descent. Your minimap shows the next one each time, and you have to stand right next to it to read it. Two of them lie under cracked ceilings."
+	},
+	Summary = "Sun King's Descent F1"
+}
+QuestInfoList[92066] = {
+	Title = "Into the Sun: Lost in the Smoke",
+	Description = {
+		"Somebody is calling for help in the smoke, in the west of the second floor of the Sun King's Descent. Your minimap marks the place."
+	},
+	Summary = "Sun King's Descent F2"
+}
+QuestInfoList[92067] = {
+	Title = "Into the Sun: The Key",
+	Description = {
+		"The Molten Salamander has built its nest on the last Sunkeeper's key. It lies in the southwest of the second floor of the Sun King's Descent, and it's back 10 minutes after it falls. When it breathes in, get off its line. Then take the key to the last Sunkeeper, in the northwest of the third floor."
+	},
+	Summary = "Sun King's Descent F2"
+}
+QuestInfoList[92068] = {
+	Title = "Into the Sun: What the Fire Was For",
+	Description = {
+		"The last Sunkeeper asks three questions of everybody who wants to pass. The answers are in your log, under What the Fire Was For: Your Notes. A wrong one costs you nothing."
+	},
+	Summary = "Sun King's Descent F3"
+}
+QuestInfoList[92069] = {
+	Title = "Into the Sun: Cinderhorn",
+	Description = {
+		"Cinderhorn guards the gate to the Sanctum, in the south of the third floor of the Sun King's Descent. It's back 20 minutes after it falls. When it lowers its horns, get off its line. Then go down through the gate and talk to the Seneschal, in the south of the Sanctum."
+	},
+	Summary = "Sun King's Descent F3"
+}
+QuestInfoList[92070] = {
+	Title = "Into the Sun: The Sun King",
+	Description = {
+		"The Sun King is awake, on his throne in the north of the Sanctum. Defeat him, and then decide what becomes of his crown. Get out of his sight when he gathers his light, and turn the four mirrors when it goes out. If he isn't there, strike the gong beside the throne. This kill counts for the Sheriff's quest too."
+	},
+	Summary = "Sun King's Sanctum"
+}
+
 -- Act 3's side quests (npc/custom/act3_side.txt)
 QuestInfoList[93001] = {
 	Title = "The Antivenom",
@@ -2820,6 +2878,16 @@ QuestInfoList[97036] = {
 		"The robber told you the name of a boat before you looked at the sky: the ^0000FFCold Lantern^000000. It belongs to whoever is buying the seals. There was nobody on board, and it was turning around."
 	},
 	Summary = "Valley of Kings"
+}
+QuestInfoList[97038] = {
+	Title = "What the Fire Was For: Your Notes",
+	Description = {
+		"What you've found out on the way down:",
+		"- On the plates of the Sun Road: \"Traveler, the Sun King was never buried,\"",
+		"- In the Embalmer's ledger: \"The king's order came today. Seven chambers. I asked who the seventh is for, and was told to leave it open.\"",
+		"- From the captured robber: \"It's Calloway's job. He opens the tombs, takes the seal, and leaves the rest. And he sells the seals to somebody who pays in old, wet coins and never comes ashore.\""
+	},
+	Summary = "Sun King's Descent F3"
 }
 QuestInfoList[97037] = {
 	Title = "Six Kings: What They Said",

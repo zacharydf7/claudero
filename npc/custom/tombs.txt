@@ -83,8 +83,8 @@ OnInit:
 	setarray .Cost31250, 60665, 3;	// Molten Salamander
 	// a2_dun03: Burnt Horn
 	setarray .Cost31251, 60666, 3;	// Cinderhorn
-	// a2_dun04: Gilt Rivet
-	setarray .Cost31006, 60100, 10;	// Sun King
+	// a2_dun04: Sun-Etched Disc
+	setarray .Cost31006, 60668, 3;	// Sun King
 	// The Glassfall (a2_glass01 and 02): Fused Glass, Prism Dust, Storm Shard, Glass-Studded Pelt
 	setarray .Cost31516, 60408, 10;	// Glasshide Mammoth
 	setarray .Cost31517, 60408, 20;	// Glassmaw

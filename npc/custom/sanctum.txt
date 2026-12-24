@@ -1,0 +1,618 @@
+//===== The Sun King's Sanctum ===============================
+//= What happens in the Sanctum (a2_dun04, act2.txt, #224):
+//= - The vaults: four rooms with five chests each. One is real, two are Mimics and two are empty.
+//= - The Seneschal's Every Chest a Question (92063) and the Gilded Key.
+//= - The Sun King's fight: his light, his eclipse and its four mirrors, and the gong that calls him for whoever's after
+//=   him.
+//= Into the Sun, the story that ends here, is in into_the_sun.txt.
+//============================================================
+
+-	script	Sanctum	-1,{
+OnInit:
+	.Map$ = "a2_dun04";
+	// The vaults: .Chests in each, #sv0 on. What a layout has in them: 1 the prize, 2 a Mimic, 3 nothing
+	.Vaults = 4;
+	.Chests = 5;
+	setarray .Holds, 1, 2, 2, 3, 3;
+	.LaidFor = 1200;	// seconds from the prize's first opening until a vault is laid out anew
+	.BreathEvery = 7;	// seconds between a Mimic's breaths
+	.BiteHurt = 8;	// percent of Max HP
+	// The Sun King: the HP percent each stage ends at, and how long one lasts at least
+	setarray .Mark, 65, 35, 0;
+	.StageFor = 15;
+	.IdleFor = 60;	// seconds without losing HP before the fight starts over
+	// His light: how often in each stage, how long he gathers it (milliseconds), how far it goes and what it takes
+	setarray .LightEvery, 20, 20, 15;
+	setarray .Gathers, 3000, 3000, 2500;
+	.LightReach = 16;
+	.LightHurt = 15;
+	// The eclipse: how long there is for the mirrors, how long he stands in his own light, what he takes there, and
+	// the HP percent he's back at when it's too late
+	.Mirrors = 4;
+	.EclipseFor = 60;
+	.LitFor = 6;
+	.LitTakes = 150;
+	.BackAt = 45;
+	.SentinelsEvery = 30;
+	.CourtMax = 4;	// how many of those he has called there can be when they do
+	.CallEvery = 1200;	// seconds between two strikes of the gong by the same character
+	for (.@v = 0; .@v < .Vaults; .@v++)
+		callsub S_Lay, .@v;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	callsub S_Vaults;
+	callsub S_King;
+	end;
+
+//===== The vaults
+// S_Lay <vault>: puts the prize, the Mimics and nothing into the vault's chests, in a new order.
+S_Lay:
+	copyarray .@holds, .Holds, .Chests;
+	for (.@i = 0; .@i < .Chests; .@i++) {
+		.@c = getarg(0) * .Chests + .@i;
+		.@k = rand(.Chests - .@i);
+		.Chest[.@c] = .@holds[.@k];
+		deletearray .@holds[.@k], 1;
+		.Emptied[.@c] = false;
+		enablenpc "Court Chest#sv" + .@c;
+	}
+	.LayAt[getarg(0)] = 0;
+	return;
+
+// S_Vaults: lays out the vaults whose time has come, and has the Mimics breathe. The Sunglass Lens marks them.
+S_Vaults:
+	for (.@v = 0; .@v < .Vaults; .@v++)
+		if (.LayAt[.@v] && .LayAt[.@v] <= .Now)
+			callsub S_Lay, .@v;
+	if (!getmapusers(.Map$))
+		return;
+	for (.@c = 0; .@c < .Vaults * .Chests; .@c++) {
+		.@at[.@c] = 0;
+		if (.Chest[.@c] != 2)
+			continue;
+		.@at[.@c] = .ChestAt[.@c];
+		if ((.Now + .@c) % .BreathEvery == 0)
+			specialeffect EF_SMOKE, AREA, "Court Chest#sv" + .@c;
+	}
+	callfunc "F_LensMarks", .Map$, .@at, .Vaults * .Chests;
+	return;
+
+//===== The Sun King
+// No hit takes him below .Mark percent of his HP until a stage has lasted .StageFor seconds (UMOB_HPMARK).
+// - Every .LightEvery seconds he gathers his light, and then it takes .LightHurt percent of Max HP from everybody within
+//   .LightReach cells he can see. A pillar or a wall in between keeps it off.
+// - After the first stage he calls two Sun Courtiers.
+// - After the second he goes dark (S_Eclipse).
+// - In the last his light is faster, and two Gilded Sentinels wake every .SentinelsEvery seconds, unless more than two
+//   of those he has called are still alive.
+S_King:
+	.@last = .King;
+	.King = callfunc("F_Boss", .Map$, 31006, .@last);
+	if (.King)
+		getunitdata .King, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.King = 0;
+	if (.King != .@last) {
+		if (.@last)
+			callfunc "F_BroodLeft", .@last, true;
+		callsub S_Rested;
+	}
+	if (!.King)
+		return;
+	if (.EclipseTill) {
+		callsub S_Eclipse, .@mob[UMOB_MAXHP];
+		return;
+	}
+	if (.LitTill) {
+		if (.Now < .LitTill)
+			return;
+		.LitTill = 0;
+		setunitdata .King, UMOB_DAMAGETAKEN, 100;
+		setunitdata .King, UMOB_MODE, getmonsterinfo(31006, MOB_MODE);
+	}
+	if (.Gathering)
+		return;
+	.@fight = .@mob[UMOB_HP] < .@mob[UMOB_MAXHP];
+	if (.@mob[UMOB_HP] != .LastHp) {
+		.LastHp = .@mob[UMOB_HP];
+		.Idle = 0;
+	} else if (.@fight && ++.Idle >= .IdleFor) {
+		setunitdata .King, UMOB_HP, .@mob[UMOB_MAXHP];
+		callfunc "F_BroodLeft", .King, true;
+		callsub S_Rested;
+		return;
+	}
+	if (!.@fight || !.StageAt)
+		.StageAt = .Now;
+	if (.Now >= .StageAt + .StageFor && .@mob[UMOB_HP] <= max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.Stage])) {
+		if (.Stage == 2) {
+			setunitdata .King, UMOB_HPMARK, 0;
+			return;
+		}
+		if (.Stage == 1) {
+			callsub S_GoDark;
+			return;
+		}
+		callsub S_Stage, 1;
+		callfunc "F_BroodCall", .King, .Map$, 31252, 2;
+		unittalk .King, "The Sun King : Who let these in? Court! COURT!";
+	}
+	if (!.@mob[UMOB_TARGETID])
+		return;
+	if (.Stage == 2 && ++.SentinelBeat >= .SentinelsEvery) {
+		.SentinelBeat = 0;
+		if (callfunc("F_BroodLeft", .King) <= .CourtMax - 2)
+			callfunc "F_BroodCall", .King, .Map$, 31253, 2;
+	}
+	.Beat = (.Beat + 1) % .LightEvery[.Stage];
+	if (.Beat == 8)
+		donpcevent "Sanctum::OnGather";
+	return;
+
+// S_Stage <stage>: its start, and the HP its hits stop at. The last one's is 1, so he can't die before his time.
+S_Stage:
+	.Stage = getarg(0);
+	.StageAt = .Now;
+	.SentinelBeat = 0;
+	getunitdata .King, .@mob;
+	setunitdata .King, UMOB_HPMARK, max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.Stage]);
+	return;
+
+// S_Rested: a new fight, from the first stage.
+S_Rested:
+	.Beat = .Idle = .Gathering = .LitTill = .EclipseTill = .Late = 0;
+	if (!.King)
+		return;
+	callsub S_Stage, 0;
+	setunitdata .King, UMOB_DMGIMMUNE, 0;
+	setunitdata .King, UMOB_DAMAGETAKEN, 100;
+	setunitdata .King, UMOB_MODE, getmonsterinfo(31006, MOB_MODE);
+	return;
+
+// OnGather: he gathers his light and lets it go, unless the fight has ended or started over meanwhile (.Gathering).
+OnGather:
+	.@king = .King;
+	.Gathering = .@mine = gettimetick(0);
+	callfunc "F_BossHold", .@king;
+	getunitdata .@king, .@mob;
+	movenpc "#sklight", .@mob[UMOB_X], .@mob[UMOB_Y];
+	specialeffect EF_HOLYHIT, AREA, "#sklight";
+	specialeffect EF_LOCKON, AREA, "#sklight";
+	unittalk .@king, "The Sun King : LOOK at me.";
+	areaannounce .Map$, .@mob[UMOB_X] - .LightReach, .@mob[UMOB_Y] - .LightReach, .@mob[UMOB_X] + .LightReach,
+		.@mob[UMOB_Y] + .LightReach, "The Sun King gathers his light! Get behind a pillar!", bc_area, 0xFFD27F;
+	sleep .Gathers[.Stage];
+	if (.King != .@king || .Gathering != .@mine)
+		end;
+	.Gathering = 0;
+	.Beat += .Gathers[.Stage] / 1000;	// it stood still meanwhile
+	.SentinelBeat += .Gathers[.Stage] / 1000;
+	setunitdata .@king, UMOB_MODE, getmonsterinfo(31006, MOB_MODE);
+	specialeffect EF_GRANDCROSS, AREA, "#sklight";
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	.@n = getareaunits(BL_PC, .Map$, .@x - .LightReach, .@y - .LightReach, .@x + .LightReach, .@y + .LightReach, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (isdead(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@px, .@py, BL_PC, .@aids[.@i];
+		if (callfunc("F_InSight", .Map$, .@x, .@y, .@px, .@py)) {
+			callfunc "F_Struck", .@aids[.@i], .LightHurt, "His light burns you. When he gathers it, get out of his " +
+				"sight. Any pillar will do.";
+			continue;
+		}
+		attachrid .@aids[.@i];
+		dispbottom "The light breaks on the stone. He couldn't see you.", 0xDDCC88;
+		detachrid;
+	}
+	end;
+
+//===== The eclipse
+// S_GoDark: he can't be hurt, and stands still while four mirrors take his light. Two Royal Mummies come to keep people
+// away from them: a Courtier's bolts would break off every turn from out of reach.
+S_GoDark:
+	.EclipseTill = .Now + .EclipseFor;
+	.Turned = 0;
+	callfunc "F_BroodCall", .King, .Map$, 31078, 2;
+	callfunc "F_BossHold", .King;
+	setunitdata .King, UMOB_DMGIMMUNE, 1;
+	mapannounce .Map$, "The Sun King's light goes out. Turn the four dark mirrors beside the throne to him, before he " +
+		"finds it again!", bc_map, 0xAA99FF;
+	return;
+
+// S_Eclipse <Max HP>: a second of it. Once all four mirrors are turned he stands in his own light, and the last stage
+// starts. After .EclipseFor seconds he's back at .BackAt percent, but only the first time (.Late).
+S_Eclipse:
+	if (callfunc("F_BitCount", .Turned + 0) == .Mirrors) {
+		.EclipseTill = 0;
+		.LitTill = .Now + .LitFor;
+		callsub S_Stage, 2;
+		.Beat = 0;
+		setunitdata .King, UMOB_DMGIMMUNE, 0;
+		setunitdata .King, UMOB_DAMAGETAKEN, .LitTakes;
+		mapannounce .Map$, "The Sun King stands in his own light, and he can't look away. Now!", bc_map, 0xFFD27F;
+		return;
+	}
+	if (.Now < .EclipseTill) {
+		if ((.EclipseTill - .Now) % 3 == 0)
+			for (.@k = 0; .@k < .Mirrors; .@k++)
+				if (!(.Turned & 1 << .@k))
+					specialeffect EF_LOCKON, AREA, "Dark Mirror#sk" + .@k;
+		return;
+	}
+	.EclipseTill = 0;
+	setunitdata .King, UMOB_DMGIMMUNE, 0;
+	setunitdata .King, UMOB_MODE, getmonsterinfo(31006, MOB_MODE);
+	if (.Late) {
+		callsub S_Stage, 2;
+		mapannounce .Map$, "The Sun King's light comes back, faster than before.", bc_map, 0xFF5544;
+		return;
+	}
+	.Late = true;
+	setunitdata .King, UMOB_HP, getarg(0) / 100 * .BackAt;
+	callsub S_Stage, 1;
+	mapannounce .Map$, "The Sun King's light comes back, and some of his strength with it. It'll go out once more.",
+		bc_map, 0xFF5544;
+	return;
+}
+
+//===== The chests ===========================================
+// A chest of a vault, its number after #sv. The prize is one a day for each account and vault (#A2Vault). It stays open
+// for everybody else until the vault is laid out anew. Every Chest a Question (92063) counts the vaults whose prize a
+// character has opened (A2Every, a bit for each, and A2EveryLast is the latest). A Mimic takes the latest one back, and
+// the one after it nothing, until another prize is found.
+-	script	CourtChest	-1,{
+	.@c = atoi(substr(strnpcinfo(2), 2, getstrlen(strnpcinfo(2)) - 1));
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	getmapxy .@m$, .@px, .@py, BL_PC;
+	if (distance(.@x, .@y, .@px, .@py) > 2) {
+		dispbottom "You'd have to stand right in front of it.", 0xE8D090;
+		end;
+	}
+	.@v = .@c / getvariableofnpc(.Chests, "Sanctum");
+	mes "[Court Chest]";
+	if (getvariableofnpc(.Emptied[.@c], "Sanctum")) {
+		mes "Dust, and somebody's fingerprints in it.";
+		close;
+	}
+	mes "Gold hinges, and a keyhole in the shape of a little sun.";
+	next;
+	.@key = countitem(60669) && A2KeyDay != gettime(DT_YYYYMMDD);
+	.@k = select("Open it", .@key ? "Hold the Gilded Key to it" : "", "Leave it alone");
+	if (.@k == 3)
+		close;
+	.@holds = getvariableofnpc(.Chest[.@c], "Sanctum");
+	if (!.@holds) {	// a Mimic that bit somebody else while the menu was up
+		mes "Somebody was quicker, and it wasn't the real one.";
+		close;
+	}
+	if (.@k == 2) {
+		A2KeyDay = gettime(DT_YYYYMMDD);
+		mes "[Court Chest]";
+		setarray .@says$, "^0000FFwarm^000000. It's the real one.", "^CC0000wet^000000. It's a Mimic.",
+			"^777777cold^000000. There's nothing in it.";
+		mes "You hold the Gilded Key to the lock, and it turns " + .@says$[.@holds - 1];
+		mes "^777777(It'll tell you again tomorrow.)^000000";
+		close;
+	}
+	if (.@holds == 2) {
+		close2;
+		// Somebody else may have opened it in the meantime.
+		if (getvariableofnpc(.Chest[.@c], "Sanctum") != 2)
+			end;
+		set getvariableofnpc(.Chest[.@c], "Sanctum"), 0;
+		disablenpc strnpcinfo(3);
+		monster .@m$, .@x, .@y, "--ja--", 31079, 1;
+		unitattack $@mobid[0], getcharid(3);
+		callfunc "F_VaultBitten";
+		callfunc "F_Struck", getcharid(3), getvariableofnpc(.BiteHurt, "Sanctum"), "It bites! A real chest doesn't " +
+			"breathe. Watch the lids for a while.";
+		end;
+	}
+	if (.@holds == 3) {
+		if (!getvariableofnpc(.Emptied[.@c], "Sanctum")) {
+			set getvariableofnpc(.Emptied[.@c], "Sanctum"), true;
+			if (rand(10) == 0 && checkweight(60594, 1)) {
+				getitem 60594, 1;	// Sun Coin
+				mes "Dust. You blow it off, and there's one Sun Coin underneath, stuck to the bottom.";
+				close;
+			}
+		}
+		mes "Dust. A lot of it, and very well kept.";
+		close;
+	}
+	if (!checkweight(60099, 5, 60100, 5, 60101, 5, 60023, 1, 60024, 1)) {
+		mes "It's the real one! And your bag's full. Make some room first.";
+		close;
+	}
+	if (!getvariableofnpc(.LayAt[.@v], "Sanctum"))
+		set getvariableofnpc(.LayAt[.@v], "Sanctum"), gettimetick(2) + getvariableofnpc(.LaidFor, "Sanctum");
+	callfunc "F_VaultOpened", .@v;
+	if (#A2Vault[.@v] == gettime(DT_YYYYMMDD)) {
+		mes "It's the real one. But you've had your share of this vault today, and the lid's polite about it, and firm.";
+		close;
+	}
+	#A2Vault[.@v] = gettime(DT_YYYYMMDD);
+	setarray .@from, 60099, 60100, 60101;	// Courtly Silk, Gilt Rivet, Royal Resin
+	for (.@i = 0; .@i < 5; .@i++)
+		getitem .@from[rand(3)], 1;
+	.@luck = rand(100);
+	if (.@luck < 3)
+		getitem 60024, 1;	// Gold Key
+	else if (.@luck < 18)
+		getitem 60023, 1;	// Silver Key
+	specialeffect2 EF_COIN;
+	mes "It's the real one! There's a note under the lid: \"With the king's compliments. One each.\"";
+	close;
+
+OnInit:
+	if (strnpcinfo(2) == "")
+		end;
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	set getvariableofnpc(.ChestAt[atoi(substr(strnpcinfo(2), 2, getstrlen(strnpcinfo(2)) - 1))], "Sanctum"),
+		.@x * 1000 + .@y;
+	end;
+}
+a2_dun04,61,158,4	duplicate(CourtChest)	Court Chest#sv0	MIMIC
+a2_dun04,79,158,4	duplicate(CourtChest)	Court Chest#sv1	MIMIC
+a2_dun04,61,176,4	duplicate(CourtChest)	Court Chest#sv2	MIMIC
+a2_dun04,79,176,4	duplicate(CourtChest)	Court Chest#sv3	MIMIC
+a2_dun04,70,178,4	duplicate(CourtChest)	Court Chest#sv4	MIMIC
+a2_dun04,221,158,4	duplicate(CourtChest)	Court Chest#sv5	MIMIC
+a2_dun04,239,158,4	duplicate(CourtChest)	Court Chest#sv6	MIMIC
+a2_dun04,221,176,4	duplicate(CourtChest)	Court Chest#sv7	MIMIC
+a2_dun04,239,176,4	duplicate(CourtChest)	Court Chest#sv8	MIMIC
+a2_dun04,230,178,4	duplicate(CourtChest)	Court Chest#sv9	MIMIC
+a2_dun04,61,91,4	duplicate(CourtChest)	Court Chest#sv10	MIMIC
+a2_dun04,79,91,4	duplicate(CourtChest)	Court Chest#sv11	MIMIC
+a2_dun04,61,109,4	duplicate(CourtChest)	Court Chest#sv12	MIMIC
+a2_dun04,79,109,4	duplicate(CourtChest)	Court Chest#sv13	MIMIC
+a2_dun04,68,93,4	duplicate(CourtChest)	Court Chest#sv14	MIMIC
+a2_dun04,221,91,4	duplicate(CourtChest)	Court Chest#sv15	MIMIC
+a2_dun04,239,91,4	duplicate(CourtChest)	Court Chest#sv16	MIMIC
+a2_dun04,221,109,4	duplicate(CourtChest)	Court Chest#sv17	MIMIC
+a2_dun04,239,109,4	duplicate(CourtChest)	Court Chest#sv18	MIMIC
+a2_dun04,228,93,4	duplicate(CourtChest)	Court Chest#sv19	MIMIC
+
+//===== The mirrors and the gong =============================
+// The four mirrors of the Sun King's eclipse (S_Eclipse), their number after #sk. Turning one takes 2 seconds, and a hit
+// breaks it off.
+-	script	DarkMirror	-1,{
+	.@bit = 1 << atoi(charat(strnpcinfo(2), 2));
+	if (getvariableofnpc(.EclipseTill, "Sanctum") <= gettimetick(2)) {
+		mes "[Dark Mirror]";
+		mes "It shows you the throne. It doesn't show you.";
+		close;
+	}
+	if (getvariableofnpc(.Turned, "Sanctum") & .@bit) {
+		dispbottom "This one's turned already.", 0xE8D090;
+		end;
+	}
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	getmapxy .@m$, .@px, .@py, BL_PC;
+	if (distance(.@x, .@y, .@px, .@py) > 2) {
+		dispbottom "You have to stand right next to the mirror to turn it.", 0xE8D090;
+		end;
+	}
+	progressbar "0xFFD27F", 2;
+	if (getvariableofnpc(.EclipseTill, "Sanctum") <= gettimetick(2) || getvariableofnpc(.Turned, "Sanctum") & .@bit)
+		end;
+	set getvariableofnpc(.Turned, "Sanctum"), getvariableofnpc(.Turned, "Sanctum") | .@bit;
+	specialeffect EF_HOLYHIT;
+	mapannounce .@m$, "Mirrors turned: " + callfunc("F_BitCount", getvariableofnpc(.Turned, "Sanctum")) + " of " +
+		getvariableofnpc(.Mirrors, "Sanctum") + ".", bc_map, 0xAA99FF;
+	end;
+}
+a2_dun04,134,236,0	duplicate(DarkMirror)	Dark Mirror#sk0	4_ED_ORB
+a2_dun04,163,236,0	duplicate(DarkMirror)	Dark Mirror#sk1	4_ED_ORB
+a2_dun04,138,224,0	duplicate(DarkMirror)	Dark Mirror#sk2	4_ED_ORB
+a2_dun04,161,224,0	duplicate(DarkMirror)	Dark Mirror#sk3	4_ED_ORB
+
+// The gong: whoever's after the Sun King, for The Sun King (90104) or the end of Into the Sun (92070), can call him while
+// he's dead, once every .CallEvery seconds (A2KingCalled), so nobody has to wait for him. The called one counts as one
+// from a gravestone ($@TombSummon, tombs.txt), so his fight is the same.
+a2_dun04,140,238,0	script	Court Gong#sk	4_RUNESTONE,{
+	mes "[Court Gong]";
+	if (unitexists(getvariableofnpc(.King, "Sanctum"))) {
+		mes "It's still humming. He's already here.";
+		close;
+	}
+	if ((checkquest(90104) != 1 || checkquest(90104, HUNTING) == 2)
+		&& (checkquest(92070) != 1 || checkquest(92070, HUNTING) == 2)) {
+		mes "A bronze gong, taller than you are. You've got no business with the king, and it seems to know.";
+		close;
+	}
+	.@min = (A2KingCalled + getvariableofnpc(.CallEvery, "Sanctum") - gettimetick(2) + 59) / 60;
+	if (.@min > 0) {
+		mes "It's still warm from the last time you struck it. Give it another ^0000FF" + .@min + " minute" +
+			(.@min == 1 ? "" : "s") + "^000000.";
+		close;
+	}
+	mes "A bronze gong, taller than you are. The throne's empty, but he'd ^0000FFhear this^000000.";
+	mes "^777777(" + callfunc("F_PowerLine", 53, 56) + " Bring friends.)^000000";
+	next;
+	if (select("Strike it:Leave it alone") == 2)
+		close;
+	close2;
+	if (unitexists(getvariableofnpc(.King, "Sanctum")) || unitexists($@TombSummon[31006]))	// somebody was quicker
+		end;
+	A2KingCalled = gettimetick(2);
+	soundeffectall "se_prtchbell_02.wav", 0, "a2_dun04";
+	monster "a2_dun04", 149, 232, "--ja--", 31006, 1;
+	$@TombSummon[31006] = $@mobid[0];
+	unittalk $@mobid[0], "The Sun King : Who CALLS me?";
+	unitattack $@mobid[0], getcharid(3);
+	end;
+}
+
+//===== The Seneschal ========================================
+// He has announced the king's visitors for four hundred years. Every Chest a Question (92063) is his, and so is the last
+// step to the king of Into the Sun (into_the_sun.txt). Once a character has shattered the crown (A2Crown is 2) he only
+// bows to them.
+a2_dun04,150,72,4	script	The Seneschal#sk	4_M_NFDEADSWDMAN,{
+	.@name$ = strcharinfo(0);
+	if (checkquest(92069) == 1 && checkquest(92069, HUNTING) == 2)
+		callsub S_Gate;
+	if (checkquest(92063) == 1 && A2Every == 15)
+		callsub S_Every;
+	mes "[The Seneschal]";
+	if (A2Crown == 2)
+		mes "^777777He bows, all the way down, and doesn't announce anybody. He looks like a man who's been told he " +
+			"can go home.^000000";
+	else if (A2Crown == 1)
+		mes "^0000FFMajesty.^000000 The court is... present. Mostly. I've had the throne dusted. Please don't sit on " +
+			"it yet, it's still thinking.";
+	else if (checkquest(92070) == 1)
+		mes "His Majesty is expecting you, " + .@name$ + ". He's expecting everybody. It's been a long evening.";
+	else
+		mes "^777777He bangs his staff on the floor.^000000 The Sun King receives... ^0000FF" + .@name$ + "^000000. No " +
+			"title. How brave.";
+	next;
+	switch (select(A2Crown == 2 ? "" : "Who are you?", "What are these chests?", checkquest(92063) == 2 ? "" :
+		"Every Chest a Question", "How do I fight the king?", "Goodbye")) {
+	case 1:
+		mes "[The Seneschal]";
+		mes "I ^0000FFannounce^000000. Four hundred years of it, and three guests. One of them was lost.";
+		mes "The king went to sleep, and nobody told the court to go home. So we're still here. It would be rude to " +
+			"leave before he does.";
+		close;
+	case 2:
+		mes "[The Seneschal]";
+		mes "^777777" + (A2Crown == 2 ? "He draws it in the dust with his staff." : "He looks pleased. Nobody ever " +
+			"asks.") + "^000000 Four vaults, five chests in each. ^0000FFOne^000000 holds the king's gift. " +
+			"^0000FFTwo^000000 hold their breath. ^0000FFTwo^000000 hold nothing at all.";
+		mes "The ones that hold their breath can't do it for long. Watch the ^0000FFlids^000000. One gift a day from " +
+			"each vault, and twenty minutes after the gift's been found, everything moves.";
+		close;
+	case 3:
+		mes "[The Seneschal]";
+		if (checkquest(92063) == 1) {
+			mes "The gift in all four vaults. You've found ^0000FF" + callfunc("F_BitCount", A2Every) + " of 4" +
+				"^000000. Still to open: ^0000FF" + callfunc("F_PiecesLeft", 92063) + "^000000.";
+			mes "If a chest ^0000FFbites^000000 you, the last one doesn't count anymore.";
+			close;
+		}
+		mes "A courtier knows a gift from a mouth. Find the ^0000FFgift^000000 in all ^0000FFfour vaults^000000, and " +
+			"I'll believe that you're one.";
+		mes "If a chest ^0000FFbites^000000 you, the last gift you found doesn't count anymore. It doesn't matter " +
+			"whether you've had your share today. I'm interested in the ^0000FFchoosing^000000.";
+		mes "^777777(" + callfunc("F_PowerLine", 53, 56) + ")^000000";
+		next;
+		if (select("I'll choose well:Not now") == 2)
+			close;
+		setquest 92063;
+		A2Every = A2EveryLast = 0;
+		callfunc "F_VaultMarks";
+		questinfo_refresh;
+		mes "[The Seneschal]";
+		mes "Two vaults in the west, two in the east. I've drawn them on your map. Take your time. We all do.";
+		close;
+	case 4:
+		mes "[The Seneschal]";
+		mes "When he ^0000FFgathers his light^000000, get out of his sight. Any ^0000FFpillar^000000 will do. The " +
+			"whole court used to. That's why the stone's worn.";
+		mes "When it ^0000FFgoes out^000000, nothing can touch him. There are ^0000FFfour mirrors^000000 beside the " +
+			"throne. Turn them all to him and he has to look at himself, and he hates it. You've got ^0000FFa " +
+			"minute^000000, and don't let anyone hit you while you turn one.";
+		next;
+		mes "[The Seneschal]";
+		mes "And at the end the light comes faster, and the statues get up. If the throne's empty and he's expecting " +
+			"you, strike the ^0000FFgong^000000.";
+		close;
+	}
+	close;
+
+// S_Every: Every Chest a Question is done.
+S_Every:
+	mes "[The Seneschal]";
+	callfunc "F_SideDone", 92063, "#DescentLegacy", 16, 100, "Every Chest a Question";
+	getitem 60669, 1;	// Gilded Key
+	getexp 40000, 33000;
+	questinfo_refresh;
+	mes A2Crown == 2 ? "^777777He counts four on his fingers, puts something in your hand, and closes it.^000000" :
+		"Four gifts. And all ten of your fingers. ^777777He bangs his staff.^000000 A courtier! At last! We'd run out.";
+	mes "This is a ^0000FFGilded Key^000000. Once a day it'll tell you what's in a chest before you open it. It's " +
+		"never been wrong. It's been smug.";
+	close;
+
+// S_Gate: Cinderhorn (92069) is done, and only the king is left.
+S_Gate:
+	mes "[The Seneschal]";
+	if (!checkweight(60023, 1)) {
+		mes "I can't announce somebody with a bag like that. Make some room first.";
+		close;
+	}
+	completequest 92069;
+	setquest 92070;
+	getitem 60023, 1;	// Silver Key
+	getexp 45000, 37000;
+	callfunc "F_FinaleMarks";
+	questinfo_refresh;
+	mes "You came in by the ^0000FFgate^000000? Past ^0000FFCinderhorn^000000? ^777777He takes a list out of his " +
+		"sleeve, and finds a pen, and his hand's shaking.^000000 A guest. A real one.";
+	mes "He's ^0000FFawake^000000, you know. Since the last lock broke. He sits on the throne, and he shines, and he " +
+		"hasn't blinked. The court's too polite to mention it.";
+	next;
+	mes "[The Seneschal]";
+	mes "I've served him for four hundred years, " + strcharinfo(0) + ". If you could make him ^0000FFgo to bed^000000, I'd " +
+		"be very grateful.";
+	mes "Here. You're supposed to get a key at the door. Nobody's come through the door before.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 51 && checkquest(92063) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92069) == 1 && checkquest(92069, HUNTING) == 2 || " +
+		"checkquest(92063) == 1 && A2Every == 15";
+	end;
+}
+
+// The minimap forgets its marks on every map change.
+-	script	VaultMarks	-1,{
+OnPCLoadMapEvent:
+	if (checkquest(92063) == 1)
+		callfunc "F_VaultMarks";
+	end;
+}
+
+// F_VaultMarks: the vaults whose prize Every Chest a Question still wants, on the attached player's minimap.
+function	script	F_VaultMarks	{
+	if (strcharinfo(3) != "a2_dun04")
+		return;
+	setarray .@x, 70, 230, 70, 230;
+	setarray .@y, 167, 167, 100, 100;
+	setarray .@id, 221, 227, 228, 229;
+	for (.@v = 0; .@v < 4; .@v++)
+		viewpoint checkquest(92063) == 1 && !(A2Every & 1 << .@v) ? 1 : 2, .@x[.@v], .@y[.@v], .@id[.@v], 0xE8B060;
+	return;
+}
+
+// F_VaultOpened <vault>: the attached player has opened a vault's prize, for Every Chest a Question.
+function	script	F_VaultOpened	{
+	if (checkquest(92063) != 1 || A2Every & 1 << getarg(0))
+		return;
+	A2Every |= 1 << getarg(0);
+	A2EveryLast = getarg(0);
+	callfunc "F_VaultMarks";
+	questinfo_refresh;
+	dispbottom "The king's gifts: " + callfunc("F_BitCount", A2Every) + " of 4." + (A2Every == 15 ? " The Seneschal will " +
+		"want to know." : ""), 0xE8D090;
+	return;
+}
+
+// F_VaultBitten: a Mimic has bitten the attached player, and the latest prize no longer counts, unless all four do.
+function	script	F_VaultBitten	{
+	if (checkquest(92063) != 1 || A2Every == 15 || !(A2Every & 1 << A2EveryLast))
+		return;
+	A2Every &= ~(1 << A2EveryLast);
+	callfunc "F_VaultMarks";
+	dispbottom "That one bit you, so the last gift doesn't count anymore. The king's gifts: " +
+		callfunc("F_BitCount", A2Every) + " of 4.", 0xFFAA66;
+	return;
+}
+
+// The spot the Sun King's light comes from.
+a2_dun04,1,1,0	script	#sklight	HIDDEN_WARP_NPC,{ end; }

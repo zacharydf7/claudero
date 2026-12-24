@@ -199,6 +199,10 @@ function	script	F_PiecesLeft	{
 		setarray .@at$, "the first on the left", "the first on the right", "the second on the left",
 			"the second on the right", "the last on the left", "the last on the right";
 		break;
+	case 92063:	// the vaults of the Sun King's Sanctum
+		.@bits = A2Every;
+		setarray .@at$, "the northwest vault", "the northeast vault", "the southwest vault", "the southeast vault";
+		break;
 	case 92061:	// the tools Bashir's crew dropped on the Descent's first floor
 		.@bits = A2Tools;
 		setarray .@at$, "the cracked tracks in the west", "the cracked tracks in the east", "the forges in the south",
@@ -536,7 +540,7 @@ OnInit:
 	// Act 2). The counts below say how many of each there are, and deploy/test_act_quests.py checks them against
 	// db/import/quest_db.yml.
 	setarray .Main[1], 12, 4, 4, 4, 4;
-	setarray .Side[1], 120, 62, 15, 16, 29;
+	setarray .Side[1], 120, 70, 15, 16, 29;
 	end;
 
 OnCommand:

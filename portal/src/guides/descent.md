@@ -1,10 +1,11 @@
 # The Sun King's Descent
 
 Three floors under the Valley of Kings, for levels 49 to 54, and each one is warmer than the last. The first drops its
-ceiling on you, the second hides you in smoke, and the floor of the third blows up in a fixed order.
+ceiling on you, the second hides you in smoke, and the floor of the third blows up in a fixed order. Under them is the
+Sun King's Sanctum, for levels 53 to 56, where the king himself is waiting.
 
-The way in is at the north end of the [Valley of Kings](/guide/valley). The third floor leads down to the Sun King's
-Sanctum. Almost everything here is Fire, so bring Water, and something against Fire attacks.
+The way in is at the north end of the [Valley of Kings](/guide/valley). Almost everything on the three floors is Fire, so
+bring Water, and something against Fire attacks.
 
 ## F1: the Workings
 
@@ -71,11 +72,51 @@ A dragon in the south, back 20 minutes after it falls.
 
 If nobody hurts it for a minute, it heals and starts over.
 
+## The Sun King's Sanctum
+
+**Sun Courtiers** are everywhere. They cast Fire Bolt and put you to sleep. **Gilded Sentinels** stand in the two halls in
+the northwest and northeast, and **Royal Mummies** in the crypts in the south. You can't fully dodge those two, however
+high your FLEE is.
+
+### The vaults
+
+There are two vaults in the west and two in the east, with **Gilded Mimics** walking around in them and five Court Chests
+each. One chest is real, two are Mimics and two are empty.
+
+- **Watch the lids.** A Mimic breathes: every 7 seconds a little smoke comes out. A real chest and an empty one never do.
+- The real one has five of the Sanctum's materials, and sometimes a Silver or Gold Key. Each account can take one from
+  each vault every day.
+- A Mimic takes 8% of your Max HP, and then you have to fight it.
+- 20 minutes after somebody finds the real one, that vault's chests are shuffled.
+
+### The Sun King
+
+He sits in the throne room in the north, and he's back 20 minutes after he falls. If you're after him for a quest and the
+throne's empty, strike the **Court Gong** beside it, and he comes. You can do that every 20 minutes.
+
+- **His light:** every 20 seconds he gathers it, and 3 seconds later everybody he can see within 16 cells loses 15%
+  of their Max HP. Behind a pillar or a corner he can't see you.
+- At 65% he calls two Sun Courtiers.
+- **The eclipse:** at 35% his light goes out, nothing can hurt him, and two Royal Mummies come. Turn the four dark
+  mirrors around the throne within 60 seconds. Each takes 2 seconds, and a hit makes you let go. With all four turned, he
+  stands in his own light for 6 seconds and takes 50% more damage. If you're too slow, he's back at 45%, and it happens
+  once more.
+- **The end:** from then on his light comes every 15 seconds and takes only 2.5 to gather. Every 30 seconds two Gilded
+  Sentinels join him, unless more than two of those he's called are still alive.
+
+If nobody hurts him for a minute, he heals and starts over.
+
 ## Cooling Draughts
 
 For 3 minutes, a Cooling Draught halves what the vents, the bursts, the burns, the lava, the burning ground, the breath and
 the fists do to you. It doesn't help against falling ceilings or Cinderhorn's charge. Trademistress Ayla sells three for a
 [Sun Coin](/guide/sun-coins). Once you've finished Breathing Room, the last Sunkeeper makes two from 3 Ember Motes.
+
+## Into the Sun
+
+The end of Act 2's story, in seven parts. Inspector Farrow in the [Valley of Kings](/guide/valley) starts it, once you've
+finished The Robbed Tombs with him. It leads down through all three floors to the Sun King, and your minimap marks each
+next step. Two of its choices are for good, and the game tells you so before you make them.
 
 ## Side quests
 
@@ -85,15 +126,19 @@ the fists do to you. It doesn't help against falling ceilings or Cinderhorn's ch
 - **Breathing Room,** from the last Sunkeeper in the northwest of F3. Put out 10 Pyre Spirits. The game tells you your
   count as it changes, and a burst that catches you takes one off. You get 6 Cooling Draughts, and he makes more from then
   on.
+- **Every Chest a Question,** from the Seneschal, north of the crypts. Find the real chest in all four vaults. If a Mimic
+  bites you, the last one you found doesn't count anymore. It doesn't matter whether you've had your share that day. You
+  get the Gilded Key. As long as it's in your bag, you can hold it to one chest a day to find out what's inside.
 
-Four chests on these floors open once for each character.
+Four chests on the three floors open once for each character.
 
 ## What Bashir can make
 
 - **The Sunforged set:** a mail, a mantle and greaves, against Fire attacks and Fire monsters. The mail takes 20 Drudge
   Rivets, 20 Ashen Scales and 5 Royal Resin, and the others 15, 15 and 3 each.
-  Royal Resin comes from the Sun King's Sanctum, one floor further down. Arrow Crafting turns the Rivets you have left into
+  Royal Resin comes from the Sanctum. Arrow Crafting turns the Rivets you have left into
   Steel Arrows.
 - **Lava-Walker Boots:** lava and burning ground don't hurt you in Act 2, from 3 Salamander Tongues and 20 Ember Motes.
 - **Salamander Muffler:** 5 Salamander Tongues and 10 Ember Motes.
 - **Wyrmfang Lance:** 5 Burnt Horns and 10 Ashen Scales.
+- **Sun King's Crown:** 5 Sun-Etched Discs, one from each Sun King, and 10 Gilt Rivets.

@@ -1040,6 +1040,11 @@ a2_fild05,165,212,4	script	Inspector Farrow#vk	4_M_MANAGER,{
 	if (checkquest(92004) == -1 && checkquest(92045) == 2)
 		mes "You're the one ^0000FFCaptain Zenna^000000 wrote about. Four soldiers, a long way from home. I've got " +
 			"their addresses. Nobody's in.";
+	else if (A2Crown)
+		mes A2Crown == 1 ? "^777777Farrow looks at you for a long time, and closes the notebook.^000000 You " +
+			"^0000FFkept^000000 it. That's evidence. You're walking around with evidence. I didn't see it. I've got a " +
+			"knee." : "\"Broke it.\" ^777777Farrow writes that down, and underlines it.^000000 I'll put ^0000FFlost in " +
+			"the field^000000. The Archive will cry. I'll tell them you cried too.";
 	else if (checkquest(92056) == 2)
 		mes A2Robber == 2 ? "The valley's quiet. As quiet as it gets with that much marching. My report says you " +
 			"tripped, by the way, and he ran. Both of you signed it." : "The valley's quiet. As quiet as it gets " +
@@ -1047,10 +1052,12 @@ a2_fild05,165,212,4	script	Inspector Farrow#vk	4_M_MANAGER,{
 	else
 		mes "Inspector Farrow, Dunewatch Archive. One: mind the patrols. Two: don't sit on anything with a face.";
 	next;
-	switch (select(checkquest(92056) == 2 ? "" : "The Robbed Tombs", checkquest(92057) == 2 ? "" : "Broken Formation",
-		checkquest(92058) == 2 ? "" : "Don't Look", "How do I get past the squads?", "Can you have something made?",
-		"Goodbye")) {
+	switch (select(checkquest(92056) != 2 ? "The Robbed Tombs" : checkquest(92064) == 2 ? "" : "Into the Sun",
+		checkquest(92057) == 2 ? "" : "Broken Formation", checkquest(92058) == 2 ? "" : "Don't Look",
+		"How do I get past the squads?", "Can you have something made?", "Goodbye")) {
 	case 1:
+		if (checkquest(92056) == 2)
+			callsub S_Sun;
 		callsub S_Tombs;
 	case 2:
 		callsub S_Formation;
@@ -1185,6 +1192,29 @@ S_End:
 		"from the evidence room. I'll say it was moths.";
 	close;
 
+// S_Sun: the start of Into the Sun (into_the_sun.txt).
+S_Sun:
+	mes "[Inspector Farrow]";
+	if (checkquest(92064) == 1) {
+		mes "^0000FFBashir^000000. First floor, in the northwest, in what's left of their camp. I've drawn it on your map. " +
+			"Follow the smoke. He ^0000FFis^000000 the smoke.";
+		close;
+	}
+	mes "I've been listening at the stairs. It isn't procedure, so don't tell anyone. Something down there is " +
+		"^0000FFbreathing^000000. In, for a minute. Out, for a minute. I timed it.";
+	mes "And one of ^0000FFCalloway's^000000 men never came back up. There's smoke where they camped, and yesterday it " +
+		"^0000FFwaved^000000.";
+	mes "^777777(" + callfunc("F_PowerLine", 49, 50) + ")^000000";
+	next;
+	if (select("I'll go down:Not now") == 2)
+		close;
+	setquest 92064;
+	questinfo_refresh;
+	mes "[Inspector Farrow]";
+	mes "One: his name's ^0000FFBashir^000000, he's on the first floor, and he's burned. Two: be kind. Three: write " +
+		"everything down. I'd come with you, but, you know. ^777777He points at the other knee.^000000";
+	close;
+
 S_Formation:
 	mes "[Inspector Farrow]";
 	if (checkquest(92057) == 1) {
@@ -1238,7 +1268,8 @@ OnInit:
 	setarray .Recipe$, "60655 5 60095 10", "60656 5 60093 10", "60657 5 60654 10", "60656 5 60653 25";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 47 && (checkquest(92004) == -1 || checkquest(92057) == -1 || " +
 		"checkquest(92058) == -1 || checkquest(92004) == 2 && checkquest(92054) == -1 || checkquest(92054) == 2 && " +
-		"checkquest(92055) == -1 || checkquest(92055) == 2 && checkquest(92056) == -1)";
+		"checkquest(92055) == -1 || checkquest(92055) == 2 && checkquest(92056) == -1 || checkquest(92056) == 2 && " +
+		"checkquest(92064) == -1)";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92004) == 1 && F_Have(7113, 1) >= 1 || checkquest(92055) == 1 " +
 		"&& checkquest(92055, HUNTING) == 2 || checkquest(92056) == 1 && checkquest(92056, HUNTING) == 2 || " +
 		"checkquest(92057) == 1 && A2Standard || checkquest(92058) == 1 && A2Gorgons >= 10";

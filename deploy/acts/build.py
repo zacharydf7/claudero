@@ -82,7 +82,7 @@ AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_h
                     'emberfall.txt'),
                 2: ('mirage_oasis.txt', 'glassfall.txt', 'sunscorch.txt', 'whistling_spires.txt', 'bitter_wells.txt',
                     'embalmers_crypt.txt', 'canyon.txt', 'burrow.txt', 'wastes.txt', 'valley_of_kings.txt',
-                    'kings_road.txt', 'descent.txt'),
+                    'kings_road.txt', 'descent.txt', 'sanctum.txt', 'into_the_sun.txt'),
                 3: ('tidefall.txt',),
                 4: ('soulfall.txt', 'pale_crypt.txt'),
                 5: ('windscar_adrift.txt', 'cloudbreak_coil.txt', 'rimeholt_asunder.txt', 'allfathers_vault.txt',
@@ -117,14 +117,16 @@ def statements(body, kind):
 def giver(scripts, act, qid):
     """
     The (name, map) of the NPC that gives quest <qid>: the act's copy of its SHARED script, else the one whose "!"
-    waits for it. An event's quests have no act.
+    waits for it, else the one that starts it, as each part of a story does the next. An event's quests have no act.
     """
     shared = act and SHARED.get(qid - (90 + act) * 1000)
     tests = (lambda name, copied, body: shared and copied == shared and name.endswith(f'#a{act}'),
-             lambda name, copied, body: any(f'checkquest({qid}) == -1' in s for s in statements(body, 'QTYPE_QUEST')))
+             lambda name, copied, body: any(f'checkquest({qid}) == -1' in s for s in statements(body, 'QTYPE_QUEST')),
+             lambda name, copied, body: f'setquest {qid};' in body)
+    templates = {name: body for place, name, _copied, body in scripts if not place}
     for test in tests:
         for place, name, copied, body in scripts:
-            if place and test(name, copied, body):
+            if place and test(name, copied, body + templates.get(copied, '')):
                 return name.split('#')[0], place
     return None
 

@@ -359,14 +359,19 @@ a2_dun03,100,205,45,18	monster	Brand Imp	31248,14,15000
 a2_dun03,66,72,40,38	monster	Magma Colossus	31249,8,45000
 a2_dun03,200,45,5,5	boss_monster	Cinderhorn	31251,1,1200000
 
-// The Sun King's Sanctum (53-56), the act's best experience, with the act's boss every 5 to 7.5 minutes at the
-// top of the hall. Its own Sun Courtiers cast Fire Bolt and put foes to sleep, and its Gilded Sentinels stun and
-// pierce armor (db/import/mob_db.yml).
-a2_dun04,0,0	monster	Sun Courtier	31252,20
-a2_dun04,0,0	monster	Gilded Sentinel	31253,20
-a2_dun04,0,0	monster	Gilded Mimic	31079,15
-a2_dun04,0,0	monster	Royal Mummy	31078,10
-a2_dun04,148,238,15,10	boss_monster	Sun King	31006,1,300000,150000
+// The Sun King's Sanctum (53-56, #224), the act's best experience, with the act's boss every 20 minutes in the throne
+// room. Its vaults, its boss's fight and its Seneschal are in sanctum.txt. Sun Courtiers, which cast Fire Bolt and put
+// foes to sleep, are everywhere. Gilded Sentinels, which stun and pierce armor, stand in the two halls in the northwest
+// and northeast, Royal Mummies, which breathe darkness, in the crypts in the south, and Gilded Mimics in the four vaults.
+a2_dun04,0,0	monster	Sun Courtier	31252,45
+a2_dun04,72,220,24,28	monster	Gilded Sentinel	31253,12,25000
+a2_dun04,225,222,24,28	monster	Gilded Sentinel	31253,12,25000
+a2_dun04,150,28,30,18	monster	Royal Mummy	31078,12,30000
+a2_dun04,70,167,17,17	monster	Gilded Mimic	31079,2,60000
+a2_dun04,230,167,17,17	monster	Gilded Mimic	31079,2,60000
+a2_dun04,70,100,17,17	monster	Gilded Mimic	31079,2,60000
+a2_dun04,230,100,17,17	monster	Gilded Mimic	31079,2,60000
+a2_dun04,149,232,8,4	boss_monster	Sun King	31006,1,1200000
 
 // Glassrain Flats (112-115): Sunscorch Flats' creatures, glassed by the forge's fire (db/import/mob_db.yml). Everything
 // in the Glassfall attacks on sight, and its maps are crowded. Glassback Crawlers and Shardaxe Kobolds are everywhere,

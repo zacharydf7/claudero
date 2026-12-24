@@ -80,3 +80,35 @@ achievement_tbl[290005] = {
 	reward = { title = 1104 },
 	score = 20
 }
+
+-- The title for finishing Act 2's story (npc/custom/into_the_sun.txt)
+achievement_tbl[290006] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "The Unburned",
+	content = {
+		summary = "Finish Into the Sun.",
+		details = "Beat the Sun King at the end of Into the Sun, and decide what becomes of his crown."
+	},
+	resource = { [1] = { text = "Finish Into the Sun" } },
+	reward = { title = 1105 },
+	score = 30
+}
+
+-- The title for shattering the Sun King's crown (npc/custom/into_the_sun.txt)
+achievement_tbl[290007] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Sunbreaker",
+	content = {
+		summary = "Shatter the Sun King's crown.",
+		details = "Shatter the Sun King's crown at the end of Into the Sun."
+	},
+	resource = { [1] = { text = "Shatter the Sun King's crown" } },
+	reward = { title = 1106 },
+	score = 20
+}

@@ -2901,6 +2901,28 @@ tbl_custom = {
 		ClassNum = 45,
 		costume = false
 	},
+	[61629] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "헬름",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Whispering Crown",
+		identifiedResourceName = "크라운",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It's not talking to you. It's talking, and you're there.", "^C47A00All stats +2^000000", "^C47A00Damage against bosses +8%^000000", "^C47A00ATK +5%, MATK +5%^000000", "^C47A00Once a minute it tells you something. If that's where a living boss is, you deal 10% more damage to bosses for the next minute^000000", "^C47A00ATK +8~16%^000000", "^C47A00MATK +8~16%^000000", "^C47A00Experience from monsters +14~21%^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 8^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 56^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 45,
+		costume = false
+	},
+	[61630] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Shattered Sunstone",
+		identifiedResourceName = "로자리",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "A piece of a crown. It finally lets people sleep.", "^C47A00All stats +2^000000", "^C47A00Damage against Undead and Demon monsters +5%^000000", "^C47A00ATK +5%, MATK +5%^000000", "^C47A00Undead and Demon monsters you kill have a 20% chance to leave a little light: recover 5% of your Max HP^000000", "^C47A00VIT +9~18^000000", "^C47A00Max HP +550~1100^000000", "^C47A00MDEF +8~12^000000", "MDEF +5", "LUK +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 56^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61179] = {
 		unidentifiedDisplayName = "Unique Armor",
 		unidentifiedResourceName = "우든메일",
@@ -13765,6 +13787,28 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60668] = {
+		unidentifiedDisplayName = "Sun-Etched Disc",
+		unidentifiedResourceName = "태양신의상징",
+		unidentifiedDescriptionName = { "A sun with a face. Whichever way you hold it, it's looking at you.", "Bashir, in the Sun King's Descent, can use it.", "Weight:^009900 3^000000" },
+		identifiedDisplayName = "Sun-Etched Disc",
+		identifiedResourceName = "태양신의상징",
+		identifiedDescriptionName = { "A sun with a face. Whichever way you hold it, it's looking at you.", "Bashir, in the Sun King's Descent, can use it.", "Weight:^009900 3^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60669] = {
+		unidentifiedDisplayName = "Gilded Key",
+		unidentifiedResourceName = "황금열쇠",
+		unidentifiedDescriptionName = { "It fits no lock in the Sanctum. It just knows.", "^008800Once a day you can hold it to one of the Sanctum's chests, and it tells you what's inside^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gilded Key",
+		identifiedResourceName = "황금열쇠",
+		identifiedDescriptionName = { "It fits no lock in the Sanctum. It just knows.", "^008800Once a day you can hold it to one of the Sanctum's chests, and it tells you what's inside^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60639] = {
 		unidentifiedDisplayName = "Oasis Waterskin",
 		unidentifiedResourceName = "마법의호리병",
@@ -21344,6 +21388,50 @@ tbl_custom = {
 		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It is warm, and it never cools.", "^C47A00All stats +3^000000", "^C47A00Attacks have an 8% chance to cast Meteor Storm Lv 5 at the target^000000", "^C47A00Kills have a 20% chance to burst into sunfire, casting Fire Ball Lv 5 on up to 5 monsters nearby^000000", "^C47A00ATK +8~16%^000000", "^C47A00MATK +8~16%^000000", "^C47A00Experience from monsters +14~21%^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 8^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 56^000000", "Jobs:^6666CC All except Novice^000000" },
 		slotCount = 2,
 		ClassNum = 45,
+		costume = false
+	},
+	[686291] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "헬름",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Whispering Crown",
+		identifiedResourceName = "크라운",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It's not talking to you. It's talking, and you're there.", "^C47A00All stats +2^000000", "^C47A00Damage against bosses +8%^000000", "^C47A00ATK +5%, MATK +5%^000000", "^C47A00Once a minute it tells you something. If that's where a living boss is, you deal 10% more damage to bosses for the next minute^000000", "^C47A00ATK +8~16%^000000", "^C47A00MATK +8~16%^000000", "^C47A00Experience from monsters +14~21%^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 8^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 56^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 45,
+		costume = false
+	},
+	[686292] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "헬름",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Whispering Crown",
+		identifiedResourceName = "크라운",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It's not talking to you. It's talking, and you're there.", "^C47A00All stats +2^000000", "^C47A00Damage against bosses +8%^000000", "^C47A00ATK +5%, MATK +5%^000000", "^C47A00Once a minute it tells you something. If that's where a living boss is, you deal 10% more damage to bosses for the next minute^000000", "^C47A00ATK +8~16%^000000", "^C47A00MATK +8~16%^000000", "^C47A00Experience from monsters +14~21%^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 8^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 56^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 45,
+		costume = false
+	},
+	[686301] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Shattered Sunstone",
+		identifiedResourceName = "로자리",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "A piece of a crown. It finally lets people sleep.", "^C47A00All stats +2^000000", "^C47A00Damage against Undead and Demon monsters +5%^000000", "^C47A00ATK +5%, MATK +5%^000000", "^C47A00Undead and Demon monsters you kill have a 20% chance to leave a little light: recover 5% of your Max HP^000000", "^C47A00VIT +9~18^000000", "^C47A00Max HP +550~1100^000000", "^C47A00MDEF +8~12^000000", "MDEF +5", "LUK +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 56^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[686302] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Shattered Sunstone",
+		identifiedResourceName = "로자리",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "A piece of a crown. It finally lets people sleep.", "^C47A00All stats +2^000000", "^C47A00Damage against Undead and Demon monsters +5%^000000", "^C47A00ATK +5%, MATK +5%^000000", "^C47A00Undead and Demon monsters you kill have a 20% chance to leave a little light: recover 5% of your Max HP^000000", "^C47A00VIT +9~18^000000", "^C47A00Max HP +550~1100^000000", "^C47A00MDEF +8~12^000000", "MDEF +5", "LUK +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 56^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
 		costume = false
 	},
 	[681791] = {

@@ -5832,6 +5832,132 @@
        "bits": false
       }
      ]
+    },
+    {
+     "id": 92063,
+     "title": "Every Chest a Question",
+     "kind": "side",
+     "daily": null,
+     "giver": "The Seneschal",
+     "place": "Sun King's Sanctum",
+     "area": "Sun King's Sanctum",
+     "description": "The Seneschal wants to see you tell a gift from a mouth. Open the king's gift in all four vaults of the Sanctum, which your minimap marks. In each vault one of the five chests holds the gift, two are Mimics and two are empty. A Mimic's lid breathes every few seconds. If one bites you, the last gift you found doesn't count anymore. A vault counts even if you've already had today's gift from it. Then go back to him.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Every",
+       "count": 4,
+       "label": "every",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 92064,
+     "title": "Into the Sun: The Burned Man",
+     "kind": "side",
+     "daily": null,
+     "giver": "Inspector Farrow",
+     "place": "Valley of Kings",
+     "area": "Sun King's Descent F1",
+     "description": "Something is breathing under the Valley of Kings. One of Vex Calloway's crew never came back up: Inspector Farrow wants you to talk to Bashir, in the robbers' camp in the northwest of the first floor of the Sun King's Descent.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92065,
+     "title": "Into the Sun: Scorch Marks",
+     "kind": "side",
+     "daily": null,
+     "giver": "Bashir",
+     "place": "Sun King's Descent F1",
+     "area": "Sun King's Descent F1",
+     "description": "Vex ran down, with his boots on fire. Follow the four marks he left on the first floor of the Sun King's Descent. Your minimap shows the next one each time, and you have to stand right next to it to read it. Two of them lie under cracked ceilings.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92066,
+     "title": "Into the Sun: Lost in the Smoke",
+     "kind": "side",
+     "daily": null,
+     "giver": "Scorch Mark",
+     "place": "Sun King's Descent F1",
+     "area": "Sun King's Descent F2",
+     "description": "Somebody is calling for help in the smoke, in the west of the second floor of the Sun King's Descent. Your minimap marks the place.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92067,
+     "title": "Into the Sun: The Key",
+     "kind": "side",
+     "daily": null,
+     "giver": "Vex Calloway",
+     "place": "Sun King's Descent F2",
+     "area": "Sun King's Descent F2",
+     "description": "The Molten Salamander has built its nest on the last Sunkeeper's key. It lies in the southwest of the second floor of the Sun King's Descent, and it's back 10 minutes after it falls. When it breathes in, get off its line. Then take the key to the last Sunkeeper, in the northwest of the third floor.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31250
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92068,
+     "title": "Into the Sun: What the Fire Was For",
+     "kind": "side",
+     "daily": null,
+     "giver": "The Last Sunkeeper",
+     "place": "Sun King's Descent F3",
+     "area": "Sun King's Descent F3",
+     "description": "The last Sunkeeper asks three questions of everybody who wants to pass. The answers are in your log, under What the Fire Was For: Your Notes. A wrong one costs you nothing.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92069,
+     "title": "Into the Sun: Cinderhorn",
+     "kind": "side",
+     "daily": null,
+     "giver": "The Last Sunkeeper",
+     "place": "Sun King's Descent F3",
+     "area": "Sun King's Descent F3",
+     "description": "Cinderhorn guards the gate to the Sanctum, in the south of the third floor of the Sun King's Descent. It's back 20 minutes after it falls. When it lowers its horns, get off its line. Then go down through the gate and talk to the Seneschal, in the south of the Sanctum.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31251
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92070,
+     "title": "Into the Sun: The Sun King",
+     "kind": "side",
+     "daily": null,
+     "giver": "The Seneschal",
+     "place": "Sun King's Sanctum",
+     "area": "Sun King's Sanctum",
+     "description": "The Sun King is awake, on his throne in the north of the Sanctum. Defeat him, and then decide what becomes of his crown. Get out of his sight when he gathers his light, and turn the four mirrors when it goes out. If he isn't there, strike the gong beside the throne. This kill counts for the Sheriff's quest too.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31006
+      }
+     ],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -6461,8 +6587,8 @@
      "mob": 31006,
      "amount": 1,
      "minutes": [
-      5,
-      7
+      20,
+      20
      ]
     },
     {

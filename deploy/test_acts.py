@@ -23,6 +23,11 @@ class ActQuestTests(unittest.TestCase):
     def test_giver_should_name_the_npc_whose_marker_waits_for_the_quest_when_given_a_side_quest(self):
         self.assertEqual(acts.giver(self.SCRIPTS, 1, 91001), ('Camp Cook', 'a1_camp'))
 
+    def test_giver_should_name_the_npc_that_starts_the_quest_when_given_a_storys_later_part(self):
+        scripts = acts.npcs(2)
+        self.assertEqual(acts.giver(scripts, 2, 92065), ('Bashir', 'a2_dun01'))
+        self.assertEqual(acts.giver(scripts, 2, 92066), ('Scorch Mark', 'a2_dun01'))
+
     def test_giver_should_name_the_acts_copy_when_given_a_quest_of_a_shared_script(self):
         self.assertEqual(acts.giver(self.SCRIPTS, 1, 91005), ('Bounty Board', 'a1_camp'))
         self.assertEqual(acts.giver(acts.npcs(2), 2, 92006), ('Spring Stone', 'a2_fild04'))

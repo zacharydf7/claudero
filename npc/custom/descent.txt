@@ -635,9 +635,12 @@ function	script	F_PyreCount	{
 
 //===== Bashir ===============================================
 // Bashir ran with Vex's crew until the fire caught him, and sits in what's left of their camp. The tools they dropped
-// (92061, A2Tools) are his way back up, and he makes things from what the Descent drops.
+// (92061, A2Tools) are his way back up, and he makes things from what the Descent drops. He knows where Vex went, for Into
+// the Sun (into_the_sun.txt).
 a2_dun01,62,193,5	script	Bashir#dc	4_M_NFDEADMAN2,{
 	mes "[Bashir]";
+	if (checkquest(92064) == 1)
+		callsub S_Burned;
 	if (checkquest(92061) == 1 && A2Tools == 31) {
 		mes "Crowbar, lamp, shovel, left glove, and my lunch! You looked inside, didn't you? Everybody looks inside.";
 		callfunc "F_SideDone", 92061, "#DescentLegacy", 1, 100, "Tools of the Trade";
@@ -702,13 +705,32 @@ a2_dun01,62,193,5	script	Bashir#dc	4_M_NFDEADMAN2,{
 	}
 	close;
 
+// S_Burned: The Burned Man (92064), and the start of Scorch Marks.
+S_Burned:
+	mes "An Inspector sent you? About time. I've been waving for ^0000FFtwo days^000000. It's only smoke, but I've been " +
+		"waving it.";
+	mes "It's ^0000FFbreathing^000000 again down there. Vex sold the last seal, and the minute it left the wall " +
+		"something under us breathed ^0000FFin^000000. And then it breathed out, and that's how I got like this.";
+	next;
+	mes "[Bashir]";
+	mes "Everybody ran up. ^0000FFVex ran down.^000000 He said it was the quickest way to find out what he'd sold. His " +
+		"boots were on fire. He's left ^0000FFmarks^000000.";
+	completequest 92064;
+	setquest 92065;
+	getexp 32000, 27000;
+	callfunc "F_FinaleMarks";
+	questinfo_refresh;
+	mes "The first one's just southeast of here, and I've put it on your map. Mind the ceiling. He didn't.";
+	close;
+
 OnInit:
-	// The Sunforged set, and Lava-Walker Boots, the Salamander's Muffler and Cinderhorn's Wyrmfang Lance
-	setarray .Gear, 62065, 62066, 62067, 61628, 61306, 61307;
+	// The Sunforged set, and Lava-Walker Boots, the Salamander's Muffler, Cinderhorn's Wyrmfang Lance and the Sun King's
+	// Crown
+	setarray .Gear, 62065, 62066, 62067, 61628, 61306, 61307, 61175;
 	setarray .Recipe$, "60664 20 60097 20 60101 5", "60664 15 60097 15 60101 3", "60664 15 60097 15 60101 3",
-		"60665 3 60096 20", "60665 5 60096 10", "60666 5 60097 10";
+		"60665 3 60096 20", "60665 5 60096 10", "60666 5 60097 10", "60668 5 60100 10";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 47 && checkquest(92061) == -1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92061) == 1 && A2Tools == 31";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92061) == 1 && A2Tools == 31 || checkquest(92064) == 1";
 	end;
 }
 
@@ -754,9 +776,12 @@ a2_dun01,170,118,0	duplicate(DroppedTool)	Rubble#dt4	4_BRICKPILE
 
 //===== The last Sunkeeper ===================================
 // He has kept the fire since the king was sealed in it. Breathing Room (92062, A2Breath) counts Pyre Spirits, and then
-// he makes Cooling Draughts.
+// he makes Cooling Draughts. In Into the Sun (into_the_sun.txt) he gets his key back and asks three questions (92068),
+// whose answers quest 97038 keeps, word for word, in the log.
 a2_dun03,88,266,5	script	The Last Sunkeeper#dc	4_M_THAIOLD,{
 	mes "[The Last Sunkeeper]";
+	if (checkquest(92067) == 1 && checkquest(92067, HUNTING) == 2)
+		callsub S_Key;
 	if (checkquest(92062) == 1 && A2Breath >= 10) {
 		mes "I heard them go. Ten, and you still have both your eyebrows. That's more than most keepers managed.";
 		callfunc "F_SideDone", 92062, "#DescentLegacy", 2, 100, "Breathing Room";
@@ -778,7 +803,8 @@ a2_dun03,88,266,5	script	The Last Sunkeeper#dc	4_M_THAIOLD,{
 	next;
 	switch (select("Who are you?", checkquest(92062) == -1 ? "Do you need anything?" : "", "How do I get past the " +
 		"vents?",
-		checkquest(92062) == 2 ? "Can you make me Cooling Draughts?" : "", "Goodbye")) {
+		checkquest(92062) == 2 ? "Can you make me Cooling Draughts?" : "", checkquest(92068) == 1 ? "Ask me your " +
+		"questions" : "", "Goodbye")) {
 	case 1:
 		mes "[The Last Sunkeeper]";
 		mes "The last one. There were forty of us, and one fire. We kept it burning. Nobody told us what it was for, " +
@@ -816,14 +842,72 @@ a2_dun03,88,266,5	script	The Last Sunkeeper#dc	4_M_THAIOLD,{
 		mes "[The Last Sunkeeper]";
 		mes "Drink it before it warms up. Everything warms up here.";
 		close;
+	case 5:
+		callsub S_Ask;
 	}
 	close;
 
+// S_Key: The Key (92067) is done.
+S_Key:
+	if (!callfunc("F_QuestRoom")) {
+		mes "That's my key! And you haven't got a hand free for anything else. Make some room and come back.";
+		close;
+	}
+	completequest 92067;
+	setquest 92068;
+	callfunc "F_QuestReward", 92067, 45, 55;
+	getexp 42000, 35000;
+	callfunc "F_ClueNotes", 97038, true;
+	callfunc "F_FinaleMarks";
+	questinfo_refresh;
+	mes "My ^0000FFkey^000000! I dropped it, oh, a hundred years ago, and that thing sat down on it. I didn't like to wake it.";
+	mes "You want the ^0000FFgate^000000. I can open it. But there are ^0000FFthree questions^000000 first. I wrote them " +
+		"myself. The last one's new. Nobody's ever come this far to be asked.";
+	next;
+	callsub S_Ask;
+
+// S_Ask: What the Fire Was For (92068). A wrong answer costs nothing.
+S_Ask:
+	for (.@q = 0; .@q < 3; .@q++) {
+		mes "[The Last Sunkeeper]";
+		mes .Question$[.@q];
+		next;
+		if (select(.Answers$[.@q]) == .Right[.@q])
+			continue;
+		mes "[The Last Sunkeeper]";
+		mes "^777777He sighs. A little ash comes out.^000000 No. You've got it ^0000FFwritten down^000000, I can see it " +
+			"from here. Take your time. I'm not going off shift.";
+		close;
+	}
+	completequest 92068;
+	setquest 92069;
+	getexp 42000, 35000;
+	callfunc "F_ClueNotes", 97038, false;
+	callfunc "F_FinaleMarks";
+	questinfo_refresh;
+	mes "[The Last Sunkeeper]";
+	mes "Then I'll tell you what the fire was for. There were forty of us, and we thought it was a ^0000FFvigil^000000. " +
+		"You sit up with the dead, you keep a light on, and you're sorry.";
+	mes "It wasn't a vigil. It was a ^0000FFlamp in a window^000000. He told us to keep it burning so that he'd find his " +
+		"way ^0000FFback^000000. Four hundred years I've been calling him home, and I thought I was saying goodbye.";
+	next;
+	mes "[The Last Sunkeeper]";
+	mes "The locks are gone, and he's sitting up. The gate's in the south, and ^0000FFCinderhorn^000000 lies in front of " +
+		"it. It was the king's when it was the size of a cat. When it lowers its horns, get off the line.";
+	mes "I'd put the fire out for you. But I said I'd finish my shift.";
+	close;
+
 OnInit:
+	setarray .Question$, "Who was ^0000FFnever buried^000000?", "The Embalmer asked who the ^0000FFseventh chamber" +
+		"^000000 was for. What did they tell him?", "And who ^0000FFsold the seals^000000, one after the other?";
+	setarray .Answers$, "Pharaoh's Shade:The Sun King:The Embalmer", "To leave it open:To make it the biggest:To ask " +
+		"again tomorrow", "The robber behind Farrow's tent:Captain Zenna:Vex Calloway";
+	setarray .Right, 2, 1, 3;
 	setarray .Draught, 60667;
 	setarray .Recipe$, "60096 3";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 49 && checkquest(92062) == -1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92062) == 1 && A2Breath >= 10";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92062) == 1 && A2Breath >= 10 || checkquest(92067) == 1 && " +
+		"checkquest(92067, HUNTING) == 2 || checkquest(92068) == 1";
 	end;
 }
 

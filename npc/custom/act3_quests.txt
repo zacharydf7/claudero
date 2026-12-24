@@ -30,6 +30,10 @@ a3_camp,148,91,3	script	Shaman#a3	4_M_UMOLDMAN,{
 	if (.@next == 0 && checkquest(.@quests[0]) == -1) {
 		mes "The one who laid the Sun King to rest. The spirits said you would come. Welcome to Vinehaven, " +
 			strcharinfo(0) + ".";
+		// What became of the Sun King's crown (into_the_sun.txt)
+		if (A2Crown)
+			mes A2Crown == 1 ? "You carry something that is not finished with you." : "The spirits say the crown broke like " +
+				"glass, and that the court could sleep.";
 		next;
 		mes "[Shaman]";
 		mes "We live in the trees, as our grandparents did. But the jungle has been sick since the sea began to rot, " +

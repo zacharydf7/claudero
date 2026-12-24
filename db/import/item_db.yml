@@ -3878,6 +3878,28 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_CoolDraught";
+  # The Sun King's Sanctum (#224, npc/custom/sanctum.txt)
+  - Id: 60668
+    AegisName: Sun_Etched_Disc
+    Name: Sun-Etched Disc
+    Type: Etc
+    Buy: 10000
+    Weight: 30
+    Flags:
+      BuyingStore: true
+  - Id: 60669
+    AegisName: Gilded_Key
+    Name: Gilded Key
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 60535
     AegisName: Grief_Knot
     Name: Grief Knot
@@ -20050,6 +20072,59 @@ Body:
       bonus bInt,2;
       bonus bAllStats,3;
       bonus3 bAutoSpell,"WZ_METEOR",5,80;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61629
+    AegisName: Whispering_Crown
+    Name: Whispering Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 8
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 56
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,2;
+      bonus2 bAddClass,Class_Boss,8; bonus2 bMagicAddClass,Class_Boss,8;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61630
+    AegisName: Shattered_Sunstone
+    Name: Shattered Sunstone
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 56
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bAllStats,2;
+      bonus2 bAddRace,RC_Undead,5; bonus2 bAddRace,RC_Demon,5; bonus2 bMagicAddRace,RC_Undead,5; bonus2 bMagicAddRace,RC_Demon,5;
+      bonus bAtkRate,5; bonus bMatkRate,5;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -49598,6 +49673,120 @@ Body:
       bonus bInt,2;
       bonus bAllStats,3;
       bonus3 bAutoSpell,"WZ_METEOR",5,80;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686291
+    AegisName: Whispering_Crown_S1
+    Original: Whispering_Crown
+    Name: Whispering Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 8
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 56
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,2;
+      bonus2 bAddClass,Class_Boss,8; bonus2 bMagicAddClass,Class_Boss,8;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686292
+    AegisName: Whispering_Crown_S2
+    Original: Whispering_Crown
+    Name: Whispering Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 8
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 56
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,2;
+      bonus2 bAddClass,Class_Boss,8; bonus2 bMagicAddClass,Class_Boss,8;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686301
+    AegisName: Shattered_Sunstone_S1
+    Original: Shattered_Sunstone
+    Name: Shattered Sunstone
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 56
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bAllStats,2;
+      bonus2 bAddRace,RC_Undead,5; bonus2 bAddRace,RC_Demon,5; bonus2 bMagicAddRace,RC_Undead,5; bonus2 bMagicAddRace,RC_Demon,5;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686302
+    AegisName: Shattered_Sunstone_S2
+    Original: Shattered_Sunstone
+    Name: Shattered Sunstone
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 56
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bAllStats,2;
+      bonus2 bAddRace,RC_Undead,5; bonus2 bAddRace,RC_Demon,5; bonus2 bMagicAddRace,RC_Undead,5; bonus2 bMagicAddRace,RC_Demon,5;
+      bonus bAtkRate,5; bonus bMatkRate,5;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

@@ -260,6 +260,21 @@ function	script	F_Farthest	{
 	return .@who;
 }
 
+// F_InSight <map>, <x1>, <y1>, <x2>, <y2>: whether no cell on the line between the two points is a wall (the cells the
+// client draws as rock).
+function	script	F_InSight	{
+	.@x1 = getarg(1);
+	.@y1 = getarg(2);
+	.@dx = getarg(3) - .@x1;
+	.@dy = getarg(4) - .@y1;
+	.@len = max(.@dx, -.@dx, .@dy, -.@dy, 1);
+	for (.@s = 1; .@s < .@len; .@s++) {
+		if (checkcell(getarg(0), .@x1 + .@dx * .@s / .@len, .@y1 + .@dy * .@s / .@len, cell_chkwall))
+			return false;
+	}
+	return true;
+}
+
 // F_Facing <boss>, <map>, <range>, <behind>, <array>: fills the array with the account IDs of the living players within
 // <range> cells of the boss who are in front of it, or behind it, and returns how many there are.
 function	script	F_Facing	{

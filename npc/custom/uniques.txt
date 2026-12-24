@@ -292,6 +292,14 @@ OnNPCKillEvent:
 		if (rand(100) < 20)
 			callfunc "F_UniqueAreaCast", "MG_FIREBALL", 5, .@x, .@y, 5, 5, killedgid;
 	}
+	// Shattered Sunstone
+	if (isequipped(61630)) {
+		.@race = getmonsterinfo(killedrid, MOB_RACE);
+		if (rand(100) < 20 && (.@race == RC_UNDEAD || .@race == RC_DEMON)) {
+			specialeffect2 EF_HEAL2;
+			percentheal 5, 0;
+		}
+	}
 	// Rotheart's Bark
 	if (isequipped(61179)) {
 		if (rand(100) < 15)
@@ -1638,6 +1646,8 @@ OnInit:
 	.Rolls$[61173] = "5 7 14 1 300 600 11 30 60";
 	.Rolls$[61174] = "5 9 18 20 40 60 220 10 15";
 	.Rolls$[61175] = "13 8 16 14 8 16 242 14 21";
+	.Rolls$[61629] = "13 8 16 14 8 16 242 14 21";
+	.Rolls$[61630] = "5 9 18 1 550 1100 21 8 12";
 	.Rolls$[61179] = "5 12 24 1 900 1800 11 55 110";
 	.Rolls$[61180] = "3 12 24 13 11 22 16 10 15";
 	.Rolls$[61181] = "3 12 24 17 60 120 24 11 22";
