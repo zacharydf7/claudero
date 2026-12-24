@@ -20430,11 +20430,18 @@ BUILDIN_FUNC(unitslide)
 	block_list* bl;
 	int16 x = static_cast<int16>(script_getnum(st, 3)), y = static_cast<int16>(script_getnum(st, 4));
 
-	if (!script_rid2bl(2, bl) || map_getcell(bl->m, x, y, CELL_CHKNOPASS) || !unit_movepos(bl, x, y, 0, false)) {
+	if (!script_rid2bl(2, bl) || map_getcell(bl->m, x, y, CELL_CHKNOPASS)) {
 		script_pushint(st, false);
 		return SCRIPT_CMD_SUCCESS;
 	}
-	clif_slide(*bl, x, y);
+	// An OnTouch event runs in the middle of a step, with no walk timer that unit_movepos could stop. Without this, the
+	// unit walks the rest of its old path from where it lands.
+	unit_stop_walking(bl, USW_FIXPOS | USW_FORCE_STOP);
+	if (!unit_movepos(bl, x, y, 0, false)) {
+		script_pushint(st, false);
+		return SCRIPT_CMD_SUCCESS;
+	}
+	clif_blown(bl);
 	script_pushint(st, true);
 	return SCRIPT_CMD_SUCCESS;
 }
