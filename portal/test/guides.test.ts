@@ -240,6 +240,13 @@ test("hatterGuide_ShouldMatchTheGamesHatter_WhenGivenItsHatsAndEarnedCostumes", 
   for (const [, zeny, hat] of quoted) assert.equal(zeny, costumeZeny.get(hat)?.toLocaleString("en-US"), hat);
 });
 
+test("marksGuide_ShouldGiveTheGamesCharacterSlots_WhenGivenTheServersLimits", () => {
+  const defines = readFileSync(new URL("../../src/custom/defines_pre.hpp", import.meta.url), "utf8");
+  const limit = (name: string) => new RegExp(`#define ${name}_CHARS (\\d+)`).exec(defines)![1];
+  const text = readFileSync(new URL("../src/guides/marks.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+  assert.ok(text.includes(`your account, up to ${limit("MAX")}. Accounts start with ${limit("MIN")}.`));
+});
+
 test("marksGuide_ShouldMatchTheGamesPrices_WhenGivenTheCashShopAndShardBroker", () => {
   const db = loadDatabase();
   const { uses, sources } = loadItemUses();

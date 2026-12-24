@@ -13,10 +13,10 @@
 // without them it reads the item list misaligned.
 #define ENABLE_CASHSHOP_PREVIEW_PATCH
 
-// Each account starts with 15 character slots, one page of the character select screen, and Character Slot Expansion
-// Cards (F_CharSlotCard in npc/custom/marks.txt) add up to 15 more, enough for one of every final class.
-#define MIN_CHARS 15
-#define MAX_CHARS 30
+// Each account starts with 30 character slots, two pages of the character select screen, and Character Slot Expansion
+// Cards (F_CharSlotCard in npc/custom/marks.txt) add up to 60 more. The client crashes with a seventh page (105).
+#define MIN_CHARS 30
+#define MAX_CHARS 90
 
 
 #endif /* CONFIG_CUSTOM_DEFINES_PRE_HPP */

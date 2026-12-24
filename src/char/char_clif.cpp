@@ -402,6 +402,12 @@ void chclif_charlist_notify( int32 fd, struct char_session_data* sd ){
 	socket_send( fd, p );
 }
 
+/// Custom: the slots the client shows, open or not: the account's own, up to a full page of 15. MAX_CHARS would show
+/// every account pages of closed slots.
+static uint8 chclif_shown_slots( const char_session_data& sd ){
+	return std::min( ( sd.char_slots + 14 ) / 15 * 15, MAX_CHARS );
+}
+
 //----------------------------------------
 // Function to send characters to a player
 //----------------------------------------
@@ -415,7 +421,7 @@ int32 chclif_mmo_send006b( int32 fd, struct char_session_data& sd ){
 	p->packetLength = sizeof( *p );
 #if PACKETVER >= 20100413
 	// Max slots.
-	p->total = MAX_CHARS;
+	p->total = chclif_shown_slots( sd );
 	// Available slots. (PremiumStartSlot)
 	p->premium_start = sd.char_slots; // Custom: the account's own slots (F_CharSlotCard), not MIN_CHARS
 	// Premium slots. (Any existent chars past sd->char_slots but within MAX_CHARS will show a 'Premium Service' in red)
@@ -444,7 +450,7 @@ void chclif_mmo_send082d( int32 fd, char_session_data& sd){
 	p->premium = sd.chars_vip; // premium_slot
 	p->billing = sd.chars_billing; // billing_slot
 	p->producible = sd.char_slots; // producible_slot
-	p->total = MAX_CHARS; // valid_slot
+	p->total = chclif_shown_slots( sd ); // valid_slot
 	safestrncpy( p->extension, "", sizeof( p->extension ) );
 
 	socket_send( fd, p );
