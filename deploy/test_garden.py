@@ -22,6 +22,7 @@ _spec.loader.exec_module(garden)
 
 SCRIPT = (ROOT / 'npc/custom/garden.txt').read_text(encoding='utf-8')
 FINDS = (ROOT / 'npc/custom/garden_finds.txt').read_text(encoding='utf-8')
+BARROW = (ROOT / 'npc/custom/garden_barrow.txt').read_text(encoding='utf-8')
 GIANTS = (ROOT / 'npc/custom/garden_giants.txt').read_text(encoding='utf-8')
 QUEST = (ROOT / 'npc/custom/under_gardener.txt').read_text(encoding='utf-8')
 GUIDE = ' '.join((ROOT / 'portal/src/guides/garden.md').read_text(encoding='utf-8').split())
@@ -50,7 +51,7 @@ class GardenTests(unittest.TestCase):
         entrance = next(entry['Enter'] for entry in yaml.safe_load(
             (ROOT / 'db/import/instance_db.yml').read_text(encoding='utf-8'))['Body'] if entry['Enter']['Map'] == 'garden')
         walk = walk_steps('garden', (entrance['X'], entrance['Y']))
-        for x, y, name in re.findall(r'^garden,(\d+),(\d+),\d\t[^\t]+\t([^\t]+)\t', SCRIPT + GIANTS + QUEST, re.M):
+        for x, y, name in re.findall(r'^garden,(\d+),(\d+),\d\t[^\t]+\t([^\t]+)\t', SCRIPT + GIANTS + BARROW + QUEST, re.M):
             near = [(int(x) + i, int(y) + j) for i in range(-2, 3) for j in range(-2, 3)]
             self.assertTrue(any(cell in walk for cell in near), name)
 
@@ -189,6 +190,22 @@ class GardenTests(unittest.TestCase):
         weigh = lambda roll: least + top // (roll + flat)
         self.assertEqual((weigh(0), weigh(spread // 100), weigh(spread // 2)), (5300, 4300, 670))
 
+    def test_wheelbarrow_should_take_forging_materials_and_more_each_time_when_it_grows(self):
+        size, zeny = (json.loads(f'[{found}]') for found in re.findall(r'setarray \$@Barrow(?:Size|Zeny\[1\]), ([\d, ]+);', BARROW))
+        parts = re.findall(r'"([\d ]+)"', re.search(r'setarray \$@BarrowParts\$\[1\], (.+);', BARROW)[1])
+        forging = {row['Item'] for plant in PLANTS.values() if plant['Trade'] == 'Forging' for row in plant['Harvest']}
+        self.assertEqual((len(zeny), len(parts)), (len(size) - 1, len(size) - 1))
+        self.assertEqual((size, zeny), (sorted(size), sorted(zeny)))
+        for part in parts:
+            self.assertLessEqual({int(item) for item in part.split()[::2]}, forging)
+
+    def test_scripts_should_create_a_table_first_when_they_add_a_column_to_it(self):
+        # OnInit events don't run in file order, so an ALTER in another script can run before the table exists.
+        for path in (ROOT / 'npc/custom').glob('*.txt'):
+            script = path.read_text(encoding='utf-8')
+            for alter in re.finditer(r'ALTER TABLE `(\w+)`', script):
+                self.assertIn(f'CREATE TABLE IF NOT EXISTS `{alter[1]}`', script[:alter.start()], path.name)
+
     def test_guide_should_say_the_rules_when_called(self):
         tiers = [f'**{name}:** {perfect} perfect harvests. {more}% more, and {save}% saved.' for name, perfect, more, save in
                  zip(*(RULES[key][3:] for key in ('tierNames', 'tierPerfect', 'tierMore', 'tierSave')))]
@@ -199,7 +216,8 @@ class GardenTests(unittest.TestCase):
                      f"A cross takes {RULES['cross']} hours to ripen", f"gives {RULES['giantTimes']} times as much",
                      f"starts at {RULES['giantFirst'] // 100}%", f"adds {RULES['giantMore'] / 100}%",
                      f"The {RULES['giantSure']}th try always works", f"counts as {RULES['giantTimes']} harvests",
-                     f"At **{RULES['sprinklerTiers']} tiers** in your Almanac", *tiers):
+                     f"At **{RULES['sprinklerTiers']} tiers** in your Almanac", f"holds **{RULES['barrowTank']} Coal**",
+                     f"Every {RULES['barrowEvery']} hours it picks", *tiers):
             self.assertIn(text, GUIDE)
 
     def test_crafts_should_not_sell_for_more_than_they_cost_when_shops_sell_everything_they_take(self):

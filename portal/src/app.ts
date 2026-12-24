@@ -45,7 +45,10 @@ import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./f
 import type { HuntData } from "./hunt.ts";
 import { GUIDE_OPENS, type Guide } from "./guides.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
-import { compostLots, GARDEN_KEYS, type GardenData, gardenOpen, gardenRequest, giantChance } from "./garden.ts";
+import {
+  barrowOf, barrowRounds, compostLots, GARDEN_KEYS, type GardenData, gardenLevel, gardenOpen, type GardenRecord, gardenRequest,
+  giantChance,
+} from "./garden.ts";
 import { ALMANAC_PAGES, almanacTab } from "./gardenViews.ts";
 import type { JournalData } from "./journal.ts";
 import {
@@ -611,6 +614,14 @@ export function createApp(options: AppOptions): Hono<Env> {
       show, card, state, kind, search, sort, monster }, now(), { log, pins }, album), error ? 400 : 200, album?.reloadSeconds ?? 0);
   };
 
+  // The account's garden as the Wheelbarrow has left it by now (barrowRounds).
+  const gardenNow = (numbers: Map<string, number[]>, record: GardenRecord, characters: AccountCharacter[]) => {
+    const barrow = barrowOf(numbers);
+    const { plots, points, coal, picked } = barrowRounds(garden, record, barrow, numbers.get("#Compost") ?? [],
+      gardenLevel(characters.map((ch) => ch.baseLevel)), now());
+    return { record: { ...record, plots }, points, barrow: { ...barrow, coal }, picked };
+  };
+
   // The Journal's Almanac tab (#242), once the account has finished The Under-Gardener: its plants, its garden, or the
   // plants for one material. A refused garden change shows the garden with its `error`.
   const showAlmanac = async (c: Context<Env>, error: string | null = null) => {
@@ -622,7 +633,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const requests = all.filter((r) => GARDEN_KINDS.includes(r.kind));
     const reload = !error && characters.some((ch) => ch.online) && requests.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     const body = almanacTab({ page: error ? "garden" : ALMANAC_PAGES.find((p) => p === c.req.query("view")) ?? "plants",
-      data: garden, record: plots, points: numbers.get("#Compost") ?? [], given: numbers.get("#GardenGiven")?.[0] ?? 0,
+      data: garden, ...gardenNow(numbers, plots, characters), given: numbers.get("#GardenGiven")?.[0] ?? 0,
       misses: numbers.get("#CrossTries") ?? [], giantChance: giantChance(garden, numbers),
       characters, requests, error, plant: wholeNumber(c.req.query("plant")), item: wholeNumber(c.req.query("item")),
       now: now() }, database);
@@ -632,13 +643,15 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   app.get("/journal", (c) => showJournal(c));
 
-  // A button on the garden page: the game plants, waters, picks or lets a plant rest.
+  // A button on the garden page: the game plants, waters, picks, lets a plant rest or changes the Wheelbarrow's work.
   app.post("/journal/garden", async (c) => {
     const { accountId } = me(c);
-    const [form, numbers, record, all] = await Promise.all([c.req.parseBody(), store.accountNumbers(accountId, GARDEN_KEYS),
-      store.accountGarden(accountId), store.webRequests(accountId, REQUESTS_READ)]);
+    const [form, numbers, saved, characters, all] = await Promise.all([c.req.parseBody(),
+      store.accountNumbers(accountId, GARDEN_KEYS), store.accountGarden(accountId), store.accountCharacters(accountId),
+      store.webRequests(accountId, REQUESTS_READ)]);
     if (!gardenOpen(numbers)) return notFound(c);
-    const request = gardenRequest(garden, record, compostLots(garden, numbers.get("#Compost") ?? []), form, now());
+    const { record, points } = gardenNow(numbers, saved, characters);
+    const request = gardenRequest(garden, record, compostLots(garden, points), form, now());
     if (typeof request === "string") return showAlmanac(c, request);
     const pending = all.filter((r) => r.kind === "Garden" && r.state === "pending");
     if (pending.length >= MAX_PENDING) {

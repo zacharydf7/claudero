@@ -61,7 +61,8 @@ KINDS = {
 # The rules in garden.txt that the site needs, by their names in garden.json
 SINGLE_RULES = {'grow': 'GardenGrow', 'cross': 'GardenCross', 'crossFirst': 'CrossFirst', 'crossMore': 'CrossMore',
                 'giantFirst': 'GiantFirst', 'giantMore': 'GiantMore', 'giantSure': 'GiantSure', 'giantTimes': 'GiantTimes',
-                'sprinklerTiers': 'SprinklerTiers', 'base': 'GardenBase', 'water': 'GardenWater', 'like': 'GardenLike',
+                'sprinklerTiers': 'SprinklerTiers', 'barrowEvery': 'BarrowEvery', 'barrowTank': 'BarrowTank',
+                'barrowPlants': 'BarrowPlants', 'base': 'GardenBase', 'water': 'GardenWater', 'like': 'GardenLike',
                 'plotTiers': 'PlotTiers', 'plotZeny': 'PlotZeny'}
 LIST_RULES = {'plotX': 'PlotX', 'plotY': 'PlotY', 'tierNames': 'TierName$', 'tierPerfect': 'TierPerfect',
               'tierMore': 'TierMore', 'tierSave': 'TierSave', 'compostNeed': 'CompostNeed'}
@@ -88,7 +89,7 @@ def trades():
 def rules():
     """The garden's rules as garden.txt sets them, with its arrays from index 0 (so a list that starts at 1 opens with a
     null)."""
-    script = (ROOT / 'npc/custom/garden.txt').read_text(encoding='utf-8')
+    script = ''.join((ROOT / f'npc/custom/{name}.txt').read_text(encoding='utf-8') for name in ('garden', 'garden_barrow'))
     single = {key: int(re.search(r'\$@%s = (\d+);' % name, script)[1]) for key, name in SINGLE_RULES.items()}
     lists = {}
     for key, name in LIST_RULES.items():

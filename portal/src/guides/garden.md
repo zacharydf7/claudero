@@ -95,6 +95,18 @@ board beside the show bench lists the server's biggest of each plant you've foun
 
 At **40 tiers** in your Almanac, the sprinkler by the plots starts to run, and you never have to water again.
 
+## Fennel's Wheelbarrow
+
+Once **four plants** are at Mastery II, Fennel fixes up the old wheelbarrow in the greenhouse. Give it a plot by clicking
+what grows there, or on the site, and choose what it should pick. It only tends plants at Mastery II or above.
+
+Every 12 hours it picks what's ripe on its plots, the way each plant likes, and plants the same again. A harvest burns 1
+Coal. The tank holds **40 Coal**, and planting takes one lot of the compost the plant likes. If it runs out of either, your
+plants wait. Its harvests go into your Garden Chest, but they don't count in your Almanac and are never giants or crosses.
+
+It starts with 4 plots. Once you have more than that, click it in the greenhouse to make it bigger, for zeny and Forging
+materials.
+
 ## More plots
 
 You start with four plots, and four more are under the weeds. The first of those takes 12 tiers in your Almanac, and

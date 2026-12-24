@@ -616,7 +616,7 @@ export class MariaDbStore implements Store {
     return {
       plots: plots.map((row) => ({ plot: row.plot, plant: row.plant, compost: row.compost, ripe: row.ripe,
         rest: row.rest, water: row.water > 0, beside: setBits(row.beside), lastPlant: row.last_plant,
-        lastCompost: row.last_compost })),
+        lastCompost: row.last_compost, tended: row.tended })),
       plants: plants.map((row) => ({ plant: row.plant, known: row.known, notBeside: row.not_beside,
         notCompost: row.not_compost, notRest: row.not_rest, harvests: row.harvests, perfect: row.perfect })),
       giants: giants.map((row) => ({ plant: row.plant, mine: Number(row.mine), best: row.best, by: row.by })),

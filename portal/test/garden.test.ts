@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  bookTiers, compostLots, crossChance, gardenLevel, gardenOpen, gardenRequest, giantChance, growHours, grownBy, likesMet, loadGarden,
+  barrowRounds, bookTiers, compostLots, crossChance, gardenLevel, gardenOpen, gardenRequest, giantChance, growHours, grownBy, likesMet, loadGarden,
   nextPlot, parentsOf, perfectHarvest, plantTier, type GardenRecord, type PlantRecord, type Plot,
 } from "../src/garden.ts";
 
@@ -12,7 +12,7 @@ const [TWINWORT, KITWEED, RUMPROOT, JELLYCAP, SYRUPCANE] = ["Twinwort", "Kitweed
 const NOW = 1_800_000_000;
 
 const plot = (fields: Partial<Plot>): Plot => ({ plot: 2, plant: 0, compost: 0, ripe: 0, rest: 0, water: false, beside: [],
-  lastPlant: 0, lastCompost: 0, ...fields });
+  lastPlant: 0, lastCompost: 0, tended: 0, ...fields });
 const record = (fields: Partial<PlantRecord>): PlantRecord => ({ plant: TWINWORT, known: 0, notBeside: 0, notCompost: 0,
   notRest: 0, harvests: 0, perfect: 0, ...fields });
 
@@ -51,6 +51,39 @@ test("giantChance_ShouldGrowWithEachMissUntilItIsCertain_WhenTheFirstGiantIsGrow
   assert.deepEqual([chance(3, 0), chance(7, 0), chance(7, 1), chance(7, 38), chance(7, 39)], [100, 2, 2.25, 11.5, 100]);
 });
 
+// Twinwort beside a Kitweed that likes it back, both tended, in a garden whose Mastery II plants add 15%.
+const ROUND = 43200;
+const START = 41_667 * ROUND;
+const pair = () => ({ plots: [
+  plot({ plot: 2, plant: TWINWORT, compost: 5, ripe: START, beside: [RUMPROOT, KITWEED], tended: 1, water: true }),
+  plot({ plot: 3, plant: KITWEED, compost: 5, ripe: START + 1, beside: [TWINWORT], tended: 2 })],
+plants: [TWINWORT, KITWEED].map((plant) => record({ plant, harvests: 20, known: 7, perfect: 10 })), giants: [] });
+
+test("barrowRounds_ShouldPickAndReplantTwiceADay_WhenTheGardenIsLeftAloneForAWeek", () => {
+  const { plots, points, coal, picked } = barrowRounds(DATA, pair(), { plots: 4, coal: 40, round: START - 5 },
+    [0, 0, 0, 0, 0, 1000], 200, START + 14 * ROUND - 1);
+  // Both like scraps and no rest, so each ripens between two rounds: 14 harvests, and 13 for the one that wasn't ripe.
+  assert.equal(coal, 40 - 27);
+  assert.equal(points[5], 1000 - 27 * DATA.rules.compostNeed[5]!);
+  assert.deepEqual(plots.map(({ ripe, water }) => [ripe, water]), Array(2).fill([START + 13 * ROUND + 8 * 3600, false]));
+  // Twinwort's first harvest had its neighbor and water. After that Kitweed isn't the neighbor it likes, and nobody waters.
+  const [white, needle] = [DATA.plants[TWINWORT - 1].harvest[0], DATA.plants[KITWEED - 1].harvest[1]];
+  assert.ok(Math.abs(picked.get(white[0])! - white[1] * 1.15 * (1 + 13 * .75)) < 1e-9);
+  assert.ok(Math.abs(picked.get(needle[0])! - needle[1] * 1.15 * 13 * .9) < 1e-9);
+});
+
+test("barrowRounds_ShouldLeaveThePlantsWaiting_WhenCoalOrCompostRunsOut", () => {
+  const week = START + 14 * ROUND;
+  const noCoal = barrowRounds(DATA, pair(), { plots: 4, coal: 3, round: START - 5 }, [0, 0, 0, 0, 0, 1000], 200, week);
+  assert.equal(noCoal.coal, 0);
+  assert.equal(noCoal.points[5], 1000 - 3 * DATA.rules.compostNeed[5]!);
+  assert.ok(noCoal.plots.every((one) => one.ripe < week));
+  const noCompost = barrowRounds(DATA, pair(), { plots: 4, coal: 40, round: START - 5 }, [], 200, week);
+  assert.deepEqual([noCompost.coal, noCompost.picked.size], [40, 0]);
+  const locked = barrowRounds(DATA, pair(), { plots: 0, coal: 0, round: 0 }, [], 200, week);
+  assert.deepEqual(locked.plots, pair().plots);
+});
+
 test("gardenOpen_ShouldReadTheGardensBit_WhenGivenTheAccountsFeatures", () => {
   assert.equal(gardenOpen(new Map()), false);
   assert.equal(gardenOpen(new Map([["#Features", [2]]])), false);
@@ -86,6 +119,9 @@ test("gardenRequest_ShouldGiveTheGamesRequest_WhenGivenEachForm", () => {
   assert.deepEqual(ask({ do: "pick", plot: "3", which: "1" }), { kind: "Garden", arg: "pick,3,1" });
   assert.deepEqual(ask({ do: "pick", plot: "3", which: "-1" }), { kind: "Garden", arg: "pick,3,-1" });
   assert.deepEqual(ask({ do: "rest", plot: "3", hours: "24" }), { kind: "Garden", arg: "rest,3,24" });
+  assert.deepEqual(ask({ do: "tend", plot: "3", which: "2" }), { kind: "Garden", arg: "tend,3,2" });
+  assert.deepEqual(ask({ do: "tend", plot: "3", which: "0" }), { kind: "Garden", arg: "tend,3,0" });
+  assert.deepEqual(ask({ do: "coal" }), { kind: "Garden", arg: "coal,0" });
 });
 
 test("gardenRequest_ShouldRefuse_WhenGivenAFormTheGardenCannotDo", () => {
@@ -100,6 +136,8 @@ test("gardenRequest_ShouldRefuse_WhenGivenAFormTheGardenCannotDo", () => {
     [{ do: "pick", plot: "3", which: "0" }, /isn't ripe/],
     [{ do: "pick", plot: "6", which: "2" }, /isn't valid/],
     [{ do: "rest", plot: "6", hours: "24" }, /isn't valid/],
+    [{ do: "tend", plot: "6", which: "3" }, /isn't valid/],
+    [{ do: "tend", plot: "2", which: "0" }, /isn't valid/],
     [{ do: "dig", plot: "6" }, /isn't valid/],
   ] as [Record<string, string>, RegExp][]) {
     assert.match(gardenRequest(DATA, garden, lots, form, NOW) as string, why, JSON.stringify(form));

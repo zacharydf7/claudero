@@ -2,8 +2,8 @@ import { html, raw } from "hono/html";
 import type { Database } from "./database.ts";
 import { itemIcon, itemLink } from "./databaseViews.ts";
 import {
-  bookTiers, compostLots, crossChance, gardenLevel, growHours, grownBy, likesMet, nextPlot, parentsOf, perfectHarvest,
-  plantTier, RESTS, type GardenData, type GardenPlant, type GardenRecord, type PlantRecord, type Plot,
+  bookTiers, compostLots, crossChance, gardenLevel, growHours, grownBy, likesMet, nextPlot, nextRound, parentsOf,
+  perfectHarvest, plantTier, RESTS, type Barrow, type GardenData, type GardenPlant, type GardenRecord, type PlantRecord, type Plot,
 } from "./garden.ts";
 import { meter } from "./journalViews.ts";
 import type { AccountCharacter, WebRequest } from "./store.ts";
@@ -25,6 +25,9 @@ export interface AlmanacView {
   misses: number[];
   /** The percent chance that the next perfect harvest from Mastery I on is a giant. */
   giantChance: number;
+  /** Fennel's Wheelbarrow, and about how many of each material, by item ID, it has picked that isn't in the chest yet. */
+  barrow: Barrow;
+  picked: Map<number, number>;
   characters: AccountCharacter[];
   /** The changes sent to the game, newest first. */
   requests: WebRequest[];
@@ -234,6 +237,36 @@ const form = (fields: Record<string, string | number>, body: unknown) =>
   html`<form method="post" action="/journal/garden">${Object.entries(fields).map(([name, value]) =>
     html`<input type="hidden" name="${name}" value="${value}">`)}${body}</form>`;
 
+/** What the Wheelbarrow does on a plot, with a button to change it. */
+function tendForm(view: AlmanacView, plot: Plot, plant: GardenPlant, database: Database) {
+  const name = (id: number) => database.item.get(id)?.name ?? `item ${id}`;
+  if (plot.tended) {
+    return html`<span>The Wheelbarrow picks ${name(plant.harvest[plot.tended - 1][0])}.</span>
+      ${form({ do: "tend", plot: plot.plot, which: 0 }, html`<button type="submit" class="link">Take it back</button>`)}`;
+  }
+  if (!view.barrow.plots || plantTier(view.data, recordOf(view, plant.id)) < 4) return "";
+  return plant.harvest.map(([id], k) => form({ do: "tend", plot: plot.plot, which: k + 1 },
+    html`<button type="submit" class="link">Let the Wheelbarrow pick ${name(id)}</button>`));
+}
+
+/** The Wheelbarrow's Coal, its plots and what it has picked. */
+function barrowText(view: AlmanacView, database: Database) {
+  const { data, record, barrow, picked, now } = view;
+  const { barrowEvery, barrowPlants, barrowTank, tierNames } = data.rules;
+  if (!barrow.plots) {
+    const ready = record.plants.filter((plant) => plantTier(data, plant) >= 4).length;
+    return html`<p>Fennel fixes it up once ${barrowPlants} of your plants are at ${tierNames[4]}. You have ${ready}.</p>`;
+  }
+  return html`<p>Coal: ${barrow.coal} of ${barrowTank}. It tends ${record.plots.filter((plot) => plot.tended && plot.plant).length} of the ${
+      barrow.plots} plots it has room for, and its next round is in ${waitText(nextRound(data, now))}.</p>
+    ${picked.size ? html`<p>Waiting in the Wheelbarrow: about ${[...picked].map(([id, amount]) =>
+      `${Math.round(amount)} ${database.item.get(id)?.name ?? `item ${id}`}`).join(", ")}. All of it
+      goes into your Garden Chest the next time you log in or enter the garden.</p>` : ""}
+    ${barrow.coal < barrowTank ? form({ do: "coal" }, html`<button type="submit" class="link">Fill the tank</button>`) : ""}
+    <p class="muted">Every ${barrowEvery} hours it picks what's ripe on its plots and plants the same again. A harvest burns 1
+      Coal, and planting takes compost. Its harvests don't count in your Almanac.</p>`;
+}
+
 /** One plot: what grows there and what it can do now. */
 function plotCard(view: AlmanacView, plot: Plot | undefined, lots: number[], short: number, database: Database) {
   const { data, record, now } = view;
@@ -270,6 +303,7 @@ function plotCard(view: AlmanacView, plot: Plot | undefined, lots: number[], sho
       plot.rest ? "" : RESTS.slice(1).filter(({ hours }) => !(known & 4) || hours === rest.hours).map(({ hours }) =>
         form({ do: "rest", plot: plot.plot, hours }, html`<button type="submit" class="link">Let it rest ${
           hours === 24 ? "a day" : "half a day"}</button>`))}</div>` : ""}
+    ${tendForm(view, plot, plant, database)}
   </div>`;
 }
 
@@ -278,6 +312,8 @@ function requestText(data: GardenData, database: Database, request: WebRequest) 
   const [what, plot, ...more] = request.arg.split(",");
   const where = `plot ${Number(plot) + 1}`;
   if (what === "water") return "Water every plot";
+  if (what === "coal") return "Fill the Wheelbarrow's tank";
+  if (what === "tend") return more[0] === "0" ? `Take ${where} off the Wheelbarrow` : `Give ${where} to the Wheelbarrow`;
   if (what === "plant") return `Plant ${data.plants[Number(more[0]) - 1]?.name} in ${where}`;
   if (what === "rest") return `Let ${where} rest ${more[0] === "24" ? "a day" : "half a day"}`;
   return `Pick ${where}${more[0] === "-1" ? " for the greenhouse" : ""}`;
@@ -305,6 +341,8 @@ function gardenPage(view: AlmanacView, database: Database) {
         href="/storage?tab=10">Garden Chest</a>, and ripe plants never go bad.</p>
       <p>${tiers >= data.rules.sprinklerTiers ? "Fennel's sprinkler waters every plot."
         : `Fennel's sprinkler runs once your Almanac has ${data.rules.sprinklerTiers} tiers. You have ${tiers}.`}</p>
+      <h3>Fennel's Wheelbarrow</h3>
+      ${barrowText(view, database)}
       <h3>Compost</h3>
       <ul class="lots">${data.composts.map((name, k) => html`<li>${name[0].toUpperCase()}${name.slice(1)}: ${
         count(lots[k + 1])} ${lots[k + 1] === 1 ? "lot" : "lots"}</li>`)}</ul>

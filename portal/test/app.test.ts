@@ -2826,7 +2826,7 @@ test("almanac_ShouldShowPlantsPlotsAndMaterials_WhenTheGardenIsOpen", async () =
   const { store, get, signIn } = setup(undefined, undefined, () => DECEMBER);
   const cookie = await signIn();
   store.accountNumberVars.set(2000000, new Map([["#Features", [1]], ["#Compost", [0, 0, 0, 0, 0, 30]]]));
-  const plot = { compost: 5, rest: 0, water: true, beside: [26], lastPlant: 1, lastCompost: 5 };
+  const plot = { compost: 5, rest: 0, water: true, beside: [26], lastPlant: 1, lastCompost: 5, tended: 0 };
   store.gardens.set(2000000, { plots: [{ ...plot, plot: 2, plant: 1, ripe: DECEMBER - 5 },
     { ...plot, plot: 3, plant: 26, water: false, ripe: DECEMBER + 4800 }, { ...plot, plot: 6, plant: 0, ripe: 0 }],
   plants: [{ plant: 1, known: 7, notBeside: 0, notCompost: 0, notRest: 0, harvests: 9, perfect: 3 },
@@ -2853,6 +2853,27 @@ test("almanac_ShouldShowPlantsPlotsAndMaterials_WhenTheGardenIsOpen", async () =
   assert.match(garden, /Rumproot<\/a><\/h3>[^]*?Neighbor: <span class="muted">\?<\/span>/);
 
   assert.match(await (await get("/journal?tab=almanac&view=need&item=510", cookie)).text(), /Twinwort<\/a><\/h3>/);
+});
+
+test("almanac_ShouldShowWhatTheWheelbarrowHasDoneSinceTheLastLogin_WhenItTendsAPlot", async () => {
+  const { store, get, post, signIn } = setup(undefined, undefined, () => DECEMBER);
+  const cookie = await signIn();
+  const round = Math.floor(DECEMBER / 43200) * 43200;
+  store.accountNumberVars.set(2000000, new Map([["#Features", [1]], ["#Compost", [0, 0, 0, 0, 0, 30]],
+    ["#BarrowPlots", [4]], ["#BarrowCoal", [12]], ["#BarrowRound", [round - 43200]]]));
+  const plot = { compost: 5, rest: 0, water: true, beside: [26], lastPlant: 1, lastCompost: 5, tended: 0 };
+  store.gardens.set(2000000, { plots: [{ ...plot, plot: 2, plant: 1, ripe: round - 60, tended: 2 },
+    { ...plot, plot: 3, plant: 1, ripe: round - 60 }],
+  plants: [{ plant: 1, known: 7, notBeside: 0, notCompost: 0, notRest: 0, harvests: 20, perfect: 10 }], giants: [] });
+  const garden = await (await get("/journal?tab=almanac&view=garden", cookie)).text();
+  assert.match(garden, /Coal: 11 of 40\. It tends 1 of the 4 plots it has room for/);
+  assert.match(garden, /Waiting in the Wheelbarrow: about \d+ item 510\./);
+  assert.match(garden, /Scraps: 2 lots/);
+  assert.match(garden, /The Wheelbarrow picks item 510\.[^]*Let the Wheelbarrow pick item 509/);
+  // The plot it has planted again can't be picked, though the saved row is ripe.
+  assert.match(await (await post("/journal/garden", { do: "pick", plot: "2", which: "0" }, cookie)).text(), /isn&#39;t ripe yet/);
+  await post("/journal/garden", { do: "coal" }, cookie);
+  assert.match(await (await get("/journal?tab=almanac&view=garden", cookie)).text(), /Fill the Wheelbarrow&#39;s tank/);
 });
 
 test("almanac_ShouldGiveCluesWithoutNames_WhenAPlantHasNotBeenFound", async () => {

@@ -27,8 +27,8 @@ export interface GardenData {
   composts: string[];
   plants: GardenPlant[];
   rules: { grow: number; cross: number; crossFirst: number; crossMore: number; giantFirst: number;
-    giantMore: number; giantSure: number; giantTimes: number; sprinklerTiers: number; base: number; water: number;
-    like: number; plotTiers: number; plotZeny: number; plotX: number[]; plotY: number[]; tierNames: (string | null)[]; tierPerfect: (number | null)[];
+    giantMore: number; giantSure: number; giantTimes: number; sprinklerTiers: number; barrowEvery: number;
+    barrowTank: number; barrowPlants: number; base: number; water: number; like: number; plotTiers: number; plotZeny: number; plotX: number[]; plotY: number[]; tierNames: (string | null)[]; tierPerfect: (number | null)[];
     tierMore: (number | null)[]; tierSave: (number | null)[]; compostNeed: (number | null)[]; };
 }
 
@@ -43,6 +43,8 @@ export interface Plot {
   water: boolean;
   /** The plants that have stood next to it since it was planted. */
   beside: number[];
+  /** Which of its plant's materials the Wheelbarrow picks there, from 1, or 0 if it doesn't tend it. */
+  tended: number;
   lastPlant: number;
   lastCompost: number;
 }
@@ -68,6 +70,14 @@ export interface GiantRecord {
   by: string | null;
 }
 
+/** Fennel's Wheelbarrow (npc/custom/garden_barrow.txt): how many plots it can tend, 0 until it's unlocked, the Coal in its
+ * tank and the last round the game has worked out, a Unix time. */
+export interface Barrow {
+  plots: number;
+  coal: number;
+  round: number;
+}
+
 /** Everything the account has in the garden. */
 export interface GardenRecord {
   plots: Plot[];
@@ -76,8 +86,9 @@ export interface GardenRecord {
 }
 
 /** The account variables the Almanac reads: whether it's open, the compost in points, the harvests given for the next
- * plot, the misses of each cross and the perfect harvests since the last giant. */
-export const GARDEN_KEYS = ["#Features", "#Compost", "#GardenGiven", "#CrossTries", "#GiantMisses"];
+ * plot, the misses of each cross, the perfect harvests since the last giant and the Wheelbarrow. */
+export const GARDEN_KEYS = ["#Features", "#Compost", "#GardenGiven", "#CrossTries", "#GiantMisses",
+  "#BarrowPlots", "#BarrowCoal", "#BarrowRound"];
 /** The bits of #Features for the garden, which The Under-Gardener sets, and for the account's first giant. */
 const [GARDEN_FEATURE, GIANT_FEATURE] = [1, 4];
 const hasFeature = (numbers: Map<string, number[]>, bit: number) => ((numbers.get("#Features")?.[0] ?? 0) & bit) > 0;
@@ -137,6 +148,55 @@ export function likesMet(data: GardenData, plot: Plot) {
     | (plot.compost === compost ? 2 : 0) | (plot.rest === rest ? 4 : 0);
 }
 
+/** The Wheelbarrow as the account's variables have it. */
+export const barrowOf = (numbers: Map<string, number[]>): Barrow => ({ plots: numbers.get("#BarrowPlots")?.[0] ?? 0,
+  coal: numbers.get("#BarrowCoal")?.[0] ?? 0, round: numbers.get("#BarrowRound")?.[0] ?? 0 });
+
+/** Whether two plots are neighbors (F_PlotTouches). */
+const touches = ({ rules: { plotX, plotY } }: GardenData, a: number, b: number) =>
+  (plotX[a] - plotX[b]) ** 2 + (plotY[a] - plotY[b]) ** 2 === 9;
+
+/**
+ * What the garden is like now, after the Wheelbarrow's rounds that the game will only work out the next time the account
+ * looks at it (F_BarrowRounds): the plots, the compost in points, the tank, and about how many of each material (by item
+ * ID) it has picked by then, at `level`.
+ */
+export function barrowRounds(data: GardenData, record: GardenRecord, barrow: Barrow, points: number[], level: number,
+  now: number) {
+  const { rules } = data;
+  const every = rules.barrowEvery * 3600;
+  const plots = record.plots.map((plot) => ({ ...plot, beside: [...plot.beside] })).sort((a, b) => a.plot - b.plot);
+  const left = [...points];
+  const picked = new Map<number, number>();
+  const sprinkler = bookTiers(data, record.plants) >= rules.sprinklerTiers;
+  let { coal } = barrow;
+  if (!barrow.plots) return { plots, points: left, coal, picked };
+  for (let at = (Math.floor(barrow.round / every) + 1) * every; at <= now; at += every) {
+    for (const plot of plots) {
+      if (!plot.tended || !plot.plant || plot.ripe > at) continue;
+      const plant = data.plants[plot.plant - 1];
+      const [, compost, rest] = plant.likes;
+      const need = rules.compostNeed[compost]!;
+      if (!coal || (left[compost] ?? 0) < need) continue;
+      coal--;
+      left[compost] -= need;
+      const [item, amount] = plant.harvest[plot.tended - 1];
+      const met = [1, 2, 4].filter((bit) => likesMet(data, plot) & bit).length;
+      const percent = rules.base + (plot.water ? rules.water : 0) + rules.like * met;
+      const tier = plantTier(data, record.plants.find((one) => one.plant === plant.id));
+      picked.set(item, (picked.get(item) ?? 0) + perfectHarvest(amount, level, rules.tierMore[tier] ?? 0) * percent / 100);
+      const near = plots.filter((other) => other.plant && touches(data, other.plot, plot.plot));
+      for (const other of near) other.beside = [...new Set([...other.beside, plant.id])];
+      Object.assign(plot, { compost, rest, ripe: at + (growHours(data, plant) + rest) * 3600, water: sprinkler,
+        beside: [...new Set(near.map((other) => other.plant))], lastCompost: compost });
+    }
+  }
+  return { plots, points: left, coal, picked };
+}
+
+/** The seconds until the Wheelbarrow's next round. */
+export const nextRound = ({ rules }: GardenData, now: number) => rules.barrowEvery * 3600 - now % (rules.barrowEvery * 3600);
+
 /** The next plot: the tiers, harvests and zeny it takes, or null when every plot is clear (F_GardenClear). */
 export function nextPlot(data: GardenData, plots: number, given: number) {
   const past = plots - 3;
@@ -156,12 +216,13 @@ export const grownBy = (data: GardenData, item: number) =>
 /**
  * The web request a form of the garden page asks for, or why the site refuses it: `form.do` "plant" puts `form.plant` in
  * a bare plot with `form.compost` (0 for none), "water" waters every plot, "rest" lets a ripe plant rest `form.hours`,
- * and "pick" harvests its `form.which` material, or -1 for the greenhouse. The game checks each again.
+ * "pick" harvests its `form.which` material, or -1 for the greenhouse, "tend" has the Wheelbarrow pick its material
+ * `form.which` (from 1, or 0 to stop), and "coal" fills the Wheelbarrow's tank. The game checks each again.
  */
 export function gardenRequest(data: GardenData, record: GardenRecord, lots: number[], form: Record<string, unknown>,
   now: number): { kind: WebRequest["kind"]; arg: string } | string {
   const stale = "That change isn't valid. Reload the page and try again.";
-  if (form.do === "water") return { kind: "Garden", arg: "water,0" };
+  if (form.do === "water" || form.do === "coal") return { kind: "Garden", arg: `${form.do},0` };
   const plot = record.plots.find((one) => String(one.plot) === form.plot);
   if (!plot) return stale;
   if (form.do === "plant") {
@@ -170,6 +231,11 @@ export function gardenRequest(data: GardenData, record: GardenRecord, lots: numb
     if (plot.plant || !plant || compost === undefined) return stale;
     if (compost && !lots[compost]) return `You're out of ${data.composts[compost - 1]} compost.`;
     return { kind: "Garden", arg: `plant,${plot.plot},${plant.plant},${compost}` };
+  }
+  if (form.do === "tend") {
+    const which = plot.plant ? [0, ...data.plants[plot.plant - 1].harvest.map((_, k) => k + 1)]
+      .find((k) => String(k) === form.which) : undefined;
+    return which === undefined ? stale : { kind: "Garden", arg: `tend,${plot.plot},${which}` };
   }
   if (!plot.plant || plot.ripe > now) return "That isn't ripe yet.";
   if (form.do === "rest") {

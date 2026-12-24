@@ -255,6 +255,11 @@ random, so gear keeps improving between drops and there's a reason to keep every
   garden gives. The account's first is certain, and A Good Eye (98007) leads to it. garden_giant keeps the biggest of each
   plant on each account for the board, the site and the announcements of a new record. At 40 tiers in the Almanac the
   sprinkler waters every plot. #Features has a bit for each first: 2 for a cross and 4 for a giant.
+- Fennel's Wheelbarrow (npc/custom/garden_barrow.txt) comes with four plants at Mastery II and tends the plots the player
+  gives it. At noon and midnight UTC it picks what's ripe and plants the same again, for one Coal a harvest and the usual
+  compost, so it saves a visit without raising what a garden can make. Its harvests never count for the Almanac, giants or
+  crosses. Nothing runs in the background: the rounds are worked out when the garden is next looked at (F_BarrowRounds), and
+  the site has the same sums (barrowRounds in portal/src/garden.ts).
 - The Under-Gardener (npc/custom/under_gardener.txt) opens the garden. It's the first quest that opens a feature: it
   starts by itself, teaches each step once at high speed, and is over for the whole account when one character finishes
   it. #Features has a bit for each such feature.

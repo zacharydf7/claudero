@@ -26,6 +26,7 @@ OnInit:
 		+ "`last_plant` TINYINT UNSIGNED NOT NULL DEFAULT 0, `last_compost` TINYINT UNSIGNED NOT NULL DEFAULT 0, "
 		+ "PRIMARY KEY (`account_id`, `plot`))";
 	query_sql "ALTER TABLE `garden_plot` ADD COLUMN IF NOT EXISTS `crossed` BIGINT UNSIGNED NOT NULL DEFAULT 0";
+	query_sql "ALTER TABLE `garden_plot` ADD COLUMN IF NOT EXISTS `tended` TINYINT UNSIGNED NOT NULL DEFAULT 0";
 	query_sql "CREATE TABLE IF NOT EXISTS `garden_plant` (`account_id` INT UNSIGNED NOT NULL, `plant` TINYINT UNSIGNED NOT NULL, "
 		+ "`known` TINYINT UNSIGNED NOT NULL DEFAULT 0, `not_beside` TINYINT UNSIGNED NOT NULL DEFAULT 0, "
 		+ "`not_compost` TINYINT UNSIGNED NOT NULL DEFAULT 0, `not_rest` TINYINT UNSIGNED NOT NULL DEFAULT 0, "
@@ -64,6 +65,7 @@ OnInit:
 	// The points of drops that make one lot of each compost, and the lots Fennel wants for one of another kind
 	setarray $@CompostNeed[1], 5, 10, 10, 5, 10;
 	$@CompostSwap = 3;
+	$@ChestMost = 30000;	// how many of one item the Garden Chest can hold (MAX_AMOUNT, src/common/mmo.hpp)
 	setarray $@CompostFrom$[1], "Metal is ore and broken shackles.", "Plant is spores, leaves and resin.",
 		"Bone is claws, shells and anything else that used to be part of somebody.", "Magic is whatever glows.",
 		"Scraps are everything else: Jellopy, fluff, cobwebs.";
@@ -178,12 +180,12 @@ function	script	F_GardenRestText	{
 
 //===== The plots ============================================
 // F_GardenPlots: reads the account's plots into @Plot...[plot], and returns how many it has. @PlotOpen is 1 for a
-// cleared one.
+// cleared one. The Wheelbarrow does what it had to do by now first (garden_barrow.txt).
 function	script	F_GardenPlots	{
 	deletearray @PlotOpen;
-	.@n = query_sql("SELECT `plot`, `plant`, `compost`, `ripe`, `rest`, `water`, `beside`, `last_plant`, `last_compost`, `crossed` FROM "
-		+ "`garden_plot` WHERE `account_id` = " + getcharid(3), .@plot, .@plant, .@compost, .@ripe, .@rest, .@water,
-		.@beside, .@last, .@lastCompost, .@crossed);
+	.@n = query_sql("SELECT `plot`, `plant`, `compost`, `ripe`, `rest`, `water`, `beside`, `last_plant`, `last_compost`, "
+		+ "`crossed`, `tended` FROM `garden_plot` WHERE `account_id` = " + getcharid(3), .@plot, .@plant, .@compost, .@ripe,
+		.@rest, .@water, .@beside, .@last, .@lastCompost, .@crossed, .@tended);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		.@p = .@plot[.@i];
 		@PlotOpen[.@p] = 1;
@@ -196,7 +198,9 @@ function	script	F_GardenPlots	{
 		@PlotLast[.@p] = .@last[.@i];
 		@PlotLastCompost[.@p] = .@lastCompost[.@i];
 		@PlotCrossed[.@p] = .@crossed[.@i];
+		@PlotTended[.@p] = .@tended[.@i];
 	}
+	callfunc "F_BarrowRounds";
 	return .@n;
 }
 
@@ -250,6 +254,57 @@ function	script	F_GardenLots	{
 	return #Compost[getarg(0)] / $@CompostNeed[getarg(0)];
 }
 
+// F_PlotStart <plot>, <plant>, <compost>, <time>: something starts to grow in a bare plot at that time (Unix), and is a
+// neighbor to what grows beside it. Changes the plots in memory too.
+function	script	F_PlotStart	{
+	.@plot = getarg(0);
+	.@plant = getarg(1);
+	.@rest = @BookKnown[.@plant] & 4 ? getd("$@PlantLikes_" + .@plant + "[2]") : 0;	// it does it by itself once it's known
+	.@grow = getarraysize(getd("$@PlantFrom_" + .@plant)) ? $@GardenCross : $@GardenGrow;
+	@PlotBeside[.@plot] = 0;
+	for (.@q = 0; .@q < getarraysize($@PlotX); .@q++) {
+		if (!@PlotOpen[.@q] || !@PlotPlant[.@q] || !callfunc("F_PlotTouches", .@plot, .@q))
+			continue;
+		@PlotBeside[.@plot] = @PlotBeside[.@plot] | 1 << @PlotPlant[.@q];
+		@PlotBeside[.@q] = @PlotBeside[.@q] | 1 << .@plant;
+		callfunc "F_GardenSet", .@q, "`beside` = " + @PlotBeside[.@q];
+	}
+	@PlotPlant[.@plot] = .@plant;
+	@PlotCompost[.@plot] = getarg(2);
+	@PlotRipe[.@plot] = getarg(3) + callfunc("F_GardenHours", .@grow) + callfunc("F_GardenHours", .@rest);
+	@PlotRest[.@plot] = .@rest;
+	@PlotWater[.@plot] = callfunc("F_Sprinkler");
+	@PlotCrossed[.@plot] = 0;
+	callfunc "F_GardenSet", .@plot, "`plant` = " + .@plant + ", `compost` = " + getarg(2) + ", `ripe` = " + @PlotRipe[.@plot]
+		+ ", `rest` = " + .@rest + ", `water` = " + @PlotWater[.@plot] + ", `beside` = " + @PlotBeside[.@plot]
+		+ ", `last_plant` = " + .@plant + ", `last_compost` = " + getarg(2) + ", `crossed` = 0";
+	return;
+}
+
+// F_GardenMet <plot>: the bits of its plant's likes that are met there: 1 the neighbor, 2 the compost and 4 the rest.
+function	script	F_GardenMet	{
+	copyarray .@like, getd("$@PlantLikes_" + @PlotPlant[getarg(0)] + "[0]"), 3;
+	return (callfunc("F_GardenTrades", getarg(0)) & 1 << .@like[0] ? 1 : 0) | (@PlotCompost[getarg(0)] == .@like[1] ? 2 : 0)
+		| (@PlotRest[getarg(0)] == .@like[2] ? 4 : 0);
+}
+
+// F_GardenMany <plant>, <which of its materials>, <the likes met>, <watered>, <level>: how much a harvest gives, in the
+// unit of F_GardenRound. $@PlantGives_ is in tenths at level 200.
+function	script	F_GardenMany	{
+	.@item = getd("$@PlantItem_" + getarg(0) + "[" + getarg(1) + "]");
+	return getd("$@PlantGives_" + getarg(0) + "[" + getarg(1) + "]") * (getarg(4) + 10) * (100 + @GardenMore[.@item])
+		* ($@GardenBase + $@GardenWater * getarg(3) + $@GardenLike * callfunc("F_BitCount", getarg(2)));
+}
+
+// F_GardenRound <amount from F_GardenMany>: that many items. What's left of one is a chance, but The Under-Gardener rounds.
+function	script	F_GardenRound	{
+	.@one = 10 * 210 * 100 * 100;
+	.@roll = .@one / 2;
+	if (callfunc("F_GardenOpen"))
+		.@roll = rand(.@one);
+	return getarg(0) / .@one + (.@roll < getarg(0) % .@one);
+}
+
 // These change the garden, for its NPCs and the portal (F_WebGarden). Each checks what it's asked, sets @GardenDone to 1
 // when it did it, and returns what to tell the player.
 
@@ -270,18 +325,10 @@ function	script	F_GardenPlant	{
 			return "You're out of " + strtolower($@Compost$[.@compost]) + " compost.";
 		#Compost[.@compost] = #Compost[.@compost] - $@CompostNeed[.@compost];
 	}
-	.@rest = @BookKnown[.@plant] & 4 ? getd("$@PlantLikes_" + .@plant + "[2]") : 0;	// it does it by itself once it's known
-	.@grow = getarraysize(getd("$@PlantFrom_" + .@plant)) ? $@GardenCross : $@GardenGrow;
-	for (.@q = 0; .@q < getarraysize($@PlotX); .@q++) {
-		if (!@PlotOpen[.@q] || !@PlotPlant[.@q] || !callfunc("F_PlotTouches", .@plot, .@q))
-			continue;
-		.@beside |= 1 << @PlotPlant[.@q];
-		callfunc "F_GardenSet", .@q, "`beside` = `beside` | " + (1 << .@plant);
-	}
-	callfunc "F_GardenSet", .@plot, "`plant` = " + .@plant + ", `compost` = " + .@compost + ", `ripe` = "
-		+ (gettimetick(2) + callfunc("F_GardenHours", .@grow) + callfunc("F_GardenHours", .@rest)) + ", `rest` = " + .@rest
-		+ ", `water` = " + callfunc("F_Sprinkler") + ", `beside` = " + .@beside + ", `last_plant` = " + .@plant
-		+ ", `last_compost` = " + .@compost + ", `crossed` = 0";
+	// The Wheelbarrow keeps a plot only for the same plant, and only while it has room.
+	if (@PlotTended[.@plot] && (.@plant != @PlotLast[.@plot] || callfunc("F_BarrowBusy", .@plot) >= #BarrowPlots))
+		callfunc "F_GardenSet", .@plot, "`tended` = 0";
+	callfunc "F_PlotStart", .@plot, .@plant, .@compost, gettimetick(2);
 	callfunc "F_GardenBell";
 	callfunc "F_GardenDone";
 	return "You plant " + $@Plant$[.@plant] + ".";
@@ -289,6 +336,7 @@ function	script	F_GardenPlant	{
 
 // F_GardenWaterAll: waters every plant.
 function	script	F_GardenWaterAll	{
+	callfunc "F_GardenPlots";	// what the Wheelbarrow has planted by now needs it too
 	query_sql "UPDATE `garden_plot` SET `water` = 1 WHERE `account_id` = " + getcharid(3) + " AND `plant` > 0";
 	callfunc "F_GardenDone";
 	return "Everything's watered.";
@@ -344,17 +392,10 @@ function	script	F_GardenPick	{
 		return "Close your storage or shop first.";
 
 	// What it liked. Every trade next to it that isn't the one is a try.
-	copyarray .@like, getd("$@PlantLikes_" + .@plant + "[0]"), 3;
 	.@trades = callfunc("F_GardenTrades", .@plot);
-	.@met = (.@trades & 1 << .@like[0] ? 1 : 0) | (@PlotCompost[.@plot] == .@like[1] ? 2 : 0)
-		| (@PlotRest[.@plot] == .@like[2] ? 4 : 0);
+	.@met = callfunc("F_GardenMet", .@plot);
 	@GardenMet = .@met | (.@trades ? 8 : 0);	// for The Under-Gardener: also 8 for company of any kind
-	.@count = callfunc("F_BitCount", .@met);
-	.@pct = $@GardenBase + $@GardenWater * @PlotWater[.@plot] + $@GardenLike * .@count;
-
-	// How many: $@PlantGives_ is in tenths at level 200, and what's left of one is a chance. The quest rounds instead.
-	.@many = getd("$@PlantGives_" + .@plant + "[" + max(0, .@k) + "]") * (callfunc("F_GardenLevel") + 10) * .@pct
-		* (100 + @GardenMore[.@item]);
+	.@many = callfunc("F_GardenMany", .@plant, max(0, .@k), .@met, @PlotWater[.@plot], callfunc("F_GardenLevel"));
 	.@open = callfunc("F_GardenOpen");
 	.@was = callfunc("F_BookTier", .@plant);
 	.@tries = .@open && .@met == 7 && .@was >= 3;	// from Mastery I on, a perfect harvest can be a giant
@@ -362,14 +403,12 @@ function	script	F_GardenPick	{
 		.@giant = callfunc("F_GiantRoll");
 	if (.@giant)
 		.@many *= $@GiantTimes;
-	.@one = 10 * 210 * 100 * 100;
-	.@roll = .@one / 2;
-	if (.@open)
-		.@roll = rand(.@one);
-	@GardenGot = .@many / .@one + (.@roll < .@many % .@one);
+	@GardenGot = callfunc("F_GardenRound", .@many);
 
 	.@pairs = callfunc("F_GardenPairs", .@plot, @BookKnown[.@plant] | .@met);
-	if (.@k >= 0) {
+	// The Under-Gardener's crops ripen in a minute, so only a plant's first three go into the chest.
+	.@kept = !.@open && @BookHarvests[.@plant] >= 3;
+	if (.@k >= 0 && !.@kept) {
 		if (!callfunc("F_ChestAdd", .@item, @GardenGot))
 			return "Your Garden Chest can't hold any more of that.";
 	}
@@ -380,8 +419,8 @@ function	script	F_GardenPick	{
 		.@say$ = "The harvest goes to the greenhouse. " + (.@short ? .@short + " more for the next plot." :
 			"That's enough for the next plot.");
 	} else {
-		.@say$ = "You pick ^0000FF" + @GardenGot + " " + getitemname(.@item) + "^000000. " + (@GardenGot == 1 ? "It goes" :
-			"They go") + " into the Garden Chest.";
+		.@say$ = "You pick ^0000FF" + @GardenGot + " " + getitemname(.@item) + "^000000. " + (.@kept ? "Fennel keeps " +
+			"this lot for seed." : (@GardenGot == 1 ? "It goes" : "They go") + " into the Garden Chest.");
 	}
 	callfunc "F_GardenDone";
 	// The Under-Gardener's first crop is only for learning to plant.
@@ -399,7 +438,8 @@ function	script	F_GardenPick	{
 	if (!(.@met & 4))
 		@BookNotRest[.@plant] = @BookNotRest[.@plant] | 1 << @PlotRest[.@plot] / 12;
 	@BookHarvests[.@plant] = @BookHarvests[.@plant] + 1;
-	if (.@met == 7)
+	// During The Under-Gardener, when plants ripen in a minute, only a plant's first perfect harvest counts.
+	if (.@met == 7 && (.@open || !@BookPerfect[.@plant]))
 		@BookPerfect[.@plant] = @BookPerfect[.@plant] + 1;
 	callfunc "F_BookSave", .@plant;
 
@@ -422,6 +462,7 @@ function	script	F_GardenPick	{
 				.@say$ += ", and " + $@TierSave[.@tier] + "% of it saved when you craft";
 			.@say$ += ".";
 		}
+		callfunc "F_BarrowUnlock";
 		.@tiers = callfunc("F_BookTiers");
 		if (.@tiers >= $@SprinklerTiers && .@tiers - .@tier + .@was < $@SprinklerTiers) {
 			callfunc "F_GardenWaterAll";
@@ -473,6 +514,17 @@ function	script	F_GardenClear	{
 	return "The weeds are out, and you have a new plot.";
 }
 
+// F_ChestHeld <item>: how many of it the attached player's Garden Chest has. Check lockercountitem for -2 first.
+function	script	F_ChestHeld	{
+	.@held = lockercountitem(getarg(0), $@GardenChest);
+	if (.@held < 0) {
+		.@held = 0;
+		query_sql "SELECT `amount` FROM `locker" + ($@GardenChest - $@LockerFirst + 1) + "` WHERE `account_id` = "
+			+ getcharid(3) + " AND `nameid` = " + getarg(0) + " LIMIT 1", .@held;
+	}
+	return .@held;
+}
+
 // F_ChestAdd <item>, <amount>: puts items in the attached player's Garden Chest (storage $@GardenChest, lockers.txt): in
 // memory if it's the storage that's loaded, otherwise in its table. Returns 0, adding nothing, if the stack would pass
 // MAX_AMOUNT (src/common/mmo.hpp). Check lockercountitem for -2 first.
@@ -490,7 +542,7 @@ function	script	F_ChestAdd	{
 	.@held = 0;
 	query_sql "SELECT `id`, `amount` FROM " + .@table$ + " WHERE `account_id` = " + getcharid(3) + " AND `nameid` = "
 		+ getarg(0) + " LIMIT 1", .@row, .@held;
-	if (.@held + getarg(1) > 30000)
+	if (.@held + getarg(1) > $@ChestMost)
 		return 0;
 	if (.@row)
 		query_sql "UPDATE " + .@table$ + " SET `amount` = `amount` + " + getarg(1) + " WHERE `id` = " + .@row;
@@ -508,7 +560,7 @@ function	script	F_GardenBell	{
 		return;
 	callfunc "F_GardenPlots";
 	for (.@p = 0; .@p < getarraysize($@PlotX); .@p++)
-		if (@PlotOpen[.@p] && @PlotPlant[.@p]) {
+		if (@PlotOpen[.@p] && @PlotPlant[.@p] && !(@PlotTended[.@p] && #BarrowCoal)) {	// the Wheelbarrow needs no bell
 			.@growing++;
 			if (@PlotRipe[.@p] > .@last)
 				.@last = @PlotRipe[.@p];
@@ -516,8 +568,8 @@ function	script	F_GardenBell	{
 	if (.@last > gettimetick(2))
 		addtimer (.@last - gettimetick(2)) * 1000 + 500, "Garden::OnRipe";
 	else if (.@growing)
-		dispbottom .@growing == 1 ? "Your plant in Fennel's garden is ripe." : "All " + .@growing + " plants in Fennel's " +
-			"garden are ripe.", 0x99DD77;
+		dispbottom (.@growing == 1 ? "A plant in Fennel's garden is" : .@growing + " plants in Fennel's garden are") + " ripe.",
+			0x99DD77;
 	return;
 }
 
@@ -540,6 +592,10 @@ function	script	F_WebGarden	{
 		.@say$ = callfunc("F_GardenWaterAll");
 	else if (.@arg$[0] == "pick")
 		.@say$ = callfunc("F_GardenPick", .@plot, max(-1, atoi(.@arg$[2])), 1);
+	else if (.@arg$[0] == "tend")
+		.@say$ = callfunc("F_BarrowTend", .@plot, max(0, atoi(.@arg$[2])));
+	else if (.@arg$[0] == "coal")
+		.@say$ = callfunc("F_BarrowFill");
 	else if (.@arg$[0] == "rest")
 		.@say$ = callfunc("F_GardenRest", .@plot, atoi(.@arg$[2]) == 24 ? 24 : 12);
 	else
@@ -569,6 +625,7 @@ function	script	F_CompostMenu	{
 // F_CompostMake: Fennel makes compost from monster drops in the bag, storage and lockers.
 function	script	F_CompostMake	{
 	freeloop(1);
+	callfunc "F_GardenPlots";	// the Wheelbarrow's rounds so far come out of what there was
 	mes "[Fennel]";
 	mes "I make it from what monsters drop, in five kinds. The rarer the drop, the further it goes. Which kind?";
 	.@kind = select(callfunc("F_CompostMenu") + "Never mind");
@@ -659,6 +716,7 @@ function	script	F_CompostMake	{
 
 // F_CompostSwap: Fennel swaps $@CompostSwap lots of one kind for one of another.
 function	script	F_CompostSwap	{
+	callfunc "F_GardenPlots";
 	mes "[Fennel]";
 	mes "Three lots of any kind for one of another. Which one do you have too much of?";
 	.@from = select(callfunc("F_CompostMenu") + "Never mind");
@@ -691,6 +749,7 @@ function	script	F_CompostSwap	{
 //===== The greenhouse =======================================
 // F_GardenEnter: sends the attached player into their account's garden, an instance found by its owner.
 function	script	F_GardenEnter	{
+	callfunc "F_GardenPlots";	// the Wheelbarrow's rounds so far
 	.@id = callfunc("F_GardenId");
 	if (!.@id) {
 		.@id = instance_create("The Gathering Garden", IM_NONE, getcharid(3));
@@ -883,7 +942,7 @@ OnShow:
 garden,17,47,4	script	Planting Bed#gp0	4_SOIL,{
 	freeloop(1);	// a harvest looks through the whole Almanac a few times
 	.@p = atoi(substr(strnpcinfo(2), 2, 2));
-	if (!callfunc("F_GardenOpen") && checkquest(98003) != 1) {
+	if (!callfunc("F_GardenOpen") && (checkquest(98003) != 1 || @BookPerfect[1])) {
 		callfunc "F_UnderPlot", .@p;
 		end;
 	}
@@ -904,11 +963,16 @@ garden,17,47,4	script	Planting Bed#gp0	4_SOIL,{
 	.@wait = @PlotRipe[.@p] - gettimetick(2);
 	if (.@wait > 0) {
 		mes "Ripe in " + callfunc("F_GardenWait", .@wait) + ".";
-		switch (select(@PlotWater[.@p] ? "" : "Water every plot", "Leave it", "Dig it up")) {
+		if (@PlotTended[.@p])
+			mes callfunc("F_BarrowTends", .@p);
+		switch (select(@PlotWater[.@p] ? "" : "Water every plot", callfunc("F_BarrowAsk", .@p), "Leave it", "Dig it up")) {
 		case 1:
 			mes callfunc("F_GardenWaterAll");
 			break;
-		case 3:
+		case 2:
+			callfunc "F_BarrowPick", .@p;
+			break;
+		case 4:
 			mes "Its compost goes with it.";
 			if (select("Dig it up:Leave it") == 1)
 				mes callfunc("F_GardenDig", .@p);
@@ -916,6 +980,8 @@ garden,17,47,4	script	Planting Bed#gp0	4_SOIL,{
 		close;
 	}
 	mes "It's ^008800ripe^000000" + (@PlotRest[.@p] ? ", and it's had its rest" : "") + ".";
+	if (@PlotTended[.@p])
+		mes callfunc("F_BarrowTends", .@p);
 	copyarray .@items, getd("$@PlantItem_" + .@plant + "[0]"), getarraysize(getd("$@PlantItem_" + .@plant));
 	.@n = getarraysize(.@items);
 	for (.@i = 0; .@i < .@n; .@i++)
@@ -924,8 +990,10 @@ garden,17,47,4	script	Planting Bed#gp0	4_SOIL,{
 	.@rest = getd("$@PlantLikes_" + .@plant + "[2]");
 	.@pick = select(.@menu$ + (callfunc("F_PlotShort") ? "Pick it for the greenhouse" : ""),
 		@PlotRest[.@p] || (.@known && .@rest != 12) ? "" : "Let it rest half a day",
-		@PlotRest[.@p] || (.@known && .@rest != 24) ? "" : "Let it rest a day", "Not yet") - 1;
+		@PlotRest[.@p] || (.@known && .@rest != 24) ? "" : "Let it rest a day", callfunc("F_BarrowAsk", .@p), "Not yet") - 1;
 	if (.@pick == .@n + 3)
+		callfunc "F_BarrowPick", .@p;
+	if (.@pick >= .@n + 3)
 		close;
 	next;
 	mes "[Planting Bed]";

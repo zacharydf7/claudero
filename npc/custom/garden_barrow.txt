@@ -1,0 +1,253 @@
+//===== Fennel's Wheelbarrow =================================
+//= Tends the plots of the Gathering Garden (garden.txt) that the player gives it, once four plants are at Mastery II
+//= (#242). Twice a day, at noon and midnight UTC, it picks what's ripe there, the way each plant likes, and plants the
+//= same again. A harvest burns one Coal from its tank, and planting takes the plant's compost. Without either, the plants
+//= wait. What it picks teaches the Almanac nothing: no tiers, giants, crosses or tries.
+//= Nothing runs while nobody looks. F_GardenPlots works out the rounds since the last one first (F_BarrowRounds), and the
+//= portal shows the same sums (barrowRounds in portal/src/garden.ts), so change both together.
+//= garden_plot's `tended` is the material it picks from a plot, from 1, or 0. Its count of plots leaves out bare ones,
+//= which it keeps for the same plant while it has room. #BarrowPlots is how many plots it tends, 0
+//= until it's unlocked, #BarrowCoal what's in the tank, and #BarrowRound the last round worked out (Unix time).
+//============================================================
+
+-	script	Barrow	-1,{
+	end;
+
+OnInit:
+	// Hours between two rounds, the Coal the tank holds, and the plants at Mastery II that unlock it
+	$@BarrowEvery = 12;
+	$@BarrowTank = 40;
+	$@BarrowPlants = 4;
+	// How many plots it tends at each size, and what each takes: zeny, and materials as "<item> <amount>" pairs. The
+	// last needs more plots than the greenhouse has.
+	setarray $@BarrowSize, 4, 8, 12;
+	setarray $@BarrowZeny[1], 100000, 500000;
+	setarray $@BarrowParts$[1], "998 60 999 20", "999 60 984 12";
+	end;
+}
+
+// F_BarrowReady: how many of the account's plants are at Mastery II or above, the only ones the Wheelbarrow tends.
+function	script	F_BarrowReady	{
+	for (.@p = 1; .@p <= $@Plants; .@p++)
+		.@n += callfunc("F_BookTier", .@p) >= 4;
+	return .@n;
+}
+
+// F_BarrowUnlock: gives the account the Wheelbarrow if it has the plants for it.
+function	script	F_BarrowUnlock	{
+	if (#BarrowPlots)
+		return;
+	if (callfunc("F_BarrowReady") < $@BarrowPlants)
+		return;
+	#BarrowPlots = $@BarrowSize[0];
+	#BarrowRound = gettimetick(2);
+	dispbottom "Fennel has fixed up the old wheelbarrow. It's in the greenhouse, and it'd like to help with the picking.",
+		0x99DD77;
+	return;
+}
+
+// F_BarrowRounds: works out the rounds that have passed since the last time, for F_GardenPlots, which has just read the
+// plots into memory. The harvests go into the Garden Chest, so it waits while that can't be used, and a plant waits
+// while the chest has no room for it, which the portal can't tell.
+function	script	F_BarrowRounds	{
+	.@every = $@BarrowEvery * 3600;
+	.@now = gettimetick(2) / .@every * .@every;
+	if (!#BarrowPlots || #BarrowRound >= .@now)
+		return;
+	if (lockercountitem(1003, $@GardenChest) == -2)
+		return;
+	.@at = #BarrowRound / .@every * .@every + .@every;
+	#BarrowRound = .@now;
+	.@level = callfunc("F_GardenLevel");
+	freeloop(1);
+	for (; .@at <= .@now; .@at += .@every) {
+		for (.@p = 0; .@p < getarraysize($@PlotX); .@p++) {
+			if (!@PlotOpen[.@p] || !@PlotTended[.@p] || !@PlotPlant[.@p] || @PlotRipe[.@p] > .@at)
+				continue;
+			.@plant = @PlotPlant[.@p];
+			.@compost = getd("$@PlantLikes_" + .@plant + "[1]");
+			if (!#BarrowCoal || callfunc("F_GardenLots", .@compost) < 1) {
+				.@waits$ = "is out of " + (!#BarrowCoal ? "Coal" : strtolower($@Compost$[.@compost]) + " compost");
+				continue;
+			}
+			.@k = @PlotTended[.@p] - 1;
+			.@item = getd("$@PlantItem_" + .@plant + "[" + .@k + "]");
+			.@i = inarray(.@items, .@item);
+			if (.@i < 0) {
+				.@i = getarraysize(.@items);
+				.@items[.@i] = .@item;
+				.@held[.@i] = callfunc("F_ChestHeld", .@item);
+			}
+			.@more = callfunc("F_GardenMany", .@plant, .@k, callfunc("F_GardenMet", .@p), @PlotWater[.@p], .@level);
+			if (.@held[.@i] + callfunc("F_GardenRound", .@many[.@i] + .@more) >= $@ChestMost) {
+				.@waits$ = "can't fit any more " + getitemname(.@item) + " in your Garden Chest";
+				continue;
+			}
+			#BarrowCoal--;
+			#Compost[.@compost] = #Compost[.@compost] - $@CompostNeed[.@compost];
+			.@many[.@i] = .@many[.@i] + .@more;
+			.@picked++;
+			callfunc "F_PlotStart", .@p, .@plant, .@compost, .@at;
+		}
+	}
+	if (.@waits$ != "")
+		dispbottom "Fennel's Wheelbarrow " + .@waits$ + ", so some plants are waiting.", 0x99DD77;
+	if (!.@picked)
+		return;
+	for (.@i = 0; .@i < getarraysize(.@items); .@i++) {
+		if (!.@many[.@i])
+			continue;
+		.@got = callfunc("F_GardenRound", .@many[.@i]);
+		.@list$ += (.@list$ == "" ? "" : ", ") + .@got + " " + getitemname(.@items[.@i]);
+		callfunc "F_ChestAdd", .@items[.@i], .@got;
+	}
+	dispbottom "Fennel's Wheelbarrow has brought in " + (.@picked == 1 ? "a harvest" : .@picked + " harvests") + ": " +
+		.@list$ + ".", 0x99DD77;
+	return;
+}
+
+// F_BarrowBusy {<plot>}: how many plots with a plant it tends, leaving out <plot>. Call F_GardenPlots first.
+function	script	F_BarrowBusy	{
+	for (.@q = 0; .@q < getarraysize($@PlotX); .@q++)
+		.@n += .@q != getarg(0, -1) && @PlotOpen[.@q] && @PlotPlant[.@q] && @PlotTended[.@q];
+	return .@n;
+}
+
+// F_BarrowTend <plot>, <which of its plant's materials to pick, from 1, or 0 to stop>: gives a plot to the Wheelbarrow or
+// takes it back. Sets @GardenDone and returns what to tell the player.
+function	script	F_BarrowTend	{
+	@GardenDone = 0;
+	callfunc "F_GardenPlots";
+	.@plot = getarg(0);
+	.@which = getarg(1);
+	.@plant = @PlotPlant[.@plot];
+	if (!@PlotOpen[.@plot] || !.@plant)
+		return "Nothing grows there.";
+	if (.@which) {
+		if (callfunc("F_BookTier", .@plant) < 4)
+			return "The Wheelbarrow only tends plants at " + $@TierName$[4] + " or above.";
+		if (.@which < 0 || .@which > getarraysize(getd("$@PlantItem_" + .@plant)))
+			return "It doesn't grow that.";
+		if (callfunc("F_BarrowBusy", .@plot) >= #BarrowPlots)
+			return "The Wheelbarrow already tends " + #BarrowPlots + " plots.";
+	}
+	callfunc "F_GardenSet", .@plot, "`tended` = " + .@which;
+	callfunc "F_GardenBell";
+	callfunc "F_GardenDone";
+	if (!.@which)
+		return "The Wheelbarrow leaves that " + $@Plant$[.@plant] + " to you.";
+	return "The Wheelbarrow tends that " + $@Plant$[.@plant] + " now, and picks " +
+		getitemname(getd("$@PlantItem_" + .@plant + "[" + (.@which - 1) + "]")) + ".";
+}
+
+// F_BarrowFill: fills the tank from the player's inventory, storage and lockers, as far as their Coal goes. Sets
+// @GardenDone and returns what to tell the player.
+function	script	F_BarrowFill	{
+	@GardenDone = 0;
+	callfunc "F_GardenPlots";
+	.@room = $@BarrowTank - #BarrowCoal;
+	if (!#BarrowPlots || !.@room)
+		return "The tank has no room for Coal.";
+	.@have = callfunc("F_Have", 1003);
+	.@coal = min(.@room, .@have);
+	if (!.@coal)
+		return "You don't have any Coal.";
+	callfunc "F_Take", 1003, .@coal;
+	#BarrowCoal += .@coal;
+	callfunc "F_GardenBell";
+	@GardenDone = 1;
+	return "You put in " + .@coal + " Coal. The tank has " + #BarrowCoal + " of " + $@BarrowTank + " now.";
+}
+
+//===== In the greenhouse ====================================
+// F_BarrowTends <plot>: what the Wheelbarrow does there.
+function	script	F_BarrowTends	{
+	return "The Wheelbarrow tends it, and picks ^0000FF" + getitemname(getd("$@PlantItem_" + @PlotPlant[getarg(0)] + "[" +
+		(@PlotTended[getarg(0)] - 1) + "]")) + "^000000.";
+}
+
+// F_BarrowAsk <plot>: the bed's menu option to give what grows there to the Wheelbarrow or take it back, or "".
+function	script	F_BarrowAsk	{
+	if (@PlotTended[getarg(0)])
+		return "Take it off the Wheelbarrow";
+	return #BarrowPlots && callfunc("F_BookTier", @PlotPlant[getarg(0)]) >= 4 ? "Let the Wheelbarrow tend it" : "";
+}
+
+// F_BarrowPick <plot>: that option.
+function	script	F_BarrowPick	{
+	if (@PlotTended[getarg(0)]) {
+		mes callfunc("F_BarrowTend", getarg(0), 0);
+		return;
+	}
+	.@n = getarraysize(getd("$@PlantItem_" + @PlotPlant[getarg(0)]));
+	for (.@i = 0; .@i < .@n; .@i++)
+		.@menu$ += "Pick " + getitemname(getd("$@PlantItem_" + @PlotPlant[getarg(0)] + "[" + .@i + "]")) + ":";
+	.@k = 1;
+	if (.@n > 1) {
+		mes "What should it pick there?";
+		.@k = select(.@menu$ + "Never mind");
+	}
+	if (.@k <= .@n)
+		mes callfunc("F_BarrowTend", getarg(0), .@k);
+	return;
+}
+
+garden,31,50,4	script	Wheelbarrow#garden	4_EP18_WAGON,{
+	freeloop(1);
+	callfunc "F_BarrowUnlock";	// for an account that had the plants before there was a Wheelbarrow
+	mes "[Wheelbarrow]";
+	if (!#BarrowPlots) {
+		.@ready = callfunc("F_BarrowReady");
+		mes "It has one good wheel and a boiler. A note on the handle says: ^0000FFI'll fix it once you have " +
+			$@BarrowPlants + " plants at " + $@TierName$[4] + ". It gets bored with beginners. - Fennel^000000";
+		mes "^777777You have " + .@ready + " of " + $@BarrowPlants + ".^000000";
+		close;
+	}
+	.@plots = callfunc("F_GardenPlots");
+	.@tends = callfunc("F_BarrowBusy");
+	mes "Every " + $@BarrowEvery + " hours it picks what's ripe on its plots, the way each plant likes, and plants the same " +
+		"again. A harvest burns 1 Coal, and planting still takes compost. Its harvests don't count in your Almanac.";
+	.@every = $@BarrowEvery * 3600;
+	mes "Coal: ^0000FF" + #BarrowCoal + " of " + $@BarrowTank + "^000000. Plots: ^0000FF" + .@tends + " of " + #BarrowPlots +
+		"^000000. Next round: ^0000FF" + callfunc("F_GardenWait", .@every - gettimetick(2) % .@every) + "^000000.";
+	if (!.@tends)
+		mes "To give it a plot, click what grows there. It has to be a plant at " + $@TierName$[4] + " or above.";
+	.@size = inarray($@BarrowSize, #BarrowPlots) + 1;
+	switch (select(#BarrowCoal < $@BarrowTank ? "Fill the tank" : "", .@plots > #BarrowPlots ? "Make it bigger" : "",
+		"Leave it")) {
+	case 1:
+		mes callfunc("F_BarrowFill");
+		break;
+	case 2:
+		next;
+		mes "[Fennel]";
+		mes "For " + $@BarrowSize[.@size] + " plots it needs a bigger tray and a better axle. That's " +
+			callfunc("F_InsertComma", $@BarrowZeny[.@size]) + " zeny and:";
+		explode .@part$, $@BarrowParts$[.@size], " ";
+		.@ready = Zeny >= $@BarrowZeny[.@size];
+		for (.@i = 0; .@i < getarraysize(.@part$); .@i += 2) {
+			.@have = callfunc("F_Have", atoi(.@part$[.@i]));
+			.@need = atoi(.@part$[.@i + 1]);
+			.@ready &= .@have >= .@need;
+			mes (.@have >= .@need ? "^008800" : "^CC0000") + .@need + " " + getitemname(atoi(.@part$[.@i])) +
+				"^000000 (you have " + .@have + ")";
+		}
+		if (!.@ready) {
+			mes "Come back when you have it all.";
+			break;
+		}
+		if (select("Here you go:Not now") == 2)
+			break;
+		for (.@i = 0; .@i < getarraysize(.@part$); .@i += 2)
+			if (callfunc("F_Have", atoi(.@part$[.@i])) < atoi(.@part$[.@i + 1]))
+				close;
+		if (Zeny < $@BarrowZeny[.@size])
+			close;
+		Zeny -= $@BarrowZeny[.@size];
+		for (.@i = 0; .@i < getarraysize(.@part$); .@i += 2)
+			callfunc "F_Take", atoi(.@part$[.@i]), atoi(.@part$[.@i + 1]);
+		#BarrowPlots = $@BarrowSize[.@size];
+		mes "There. " + #BarrowPlots + " plots, and it hardly squeaks.";
+	}
+	close;
+}
