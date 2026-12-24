@@ -79,7 +79,7 @@ test("alsoFound_ShouldListTheExtraLootMostFirst_WhenGivenARecord", () => {
 const GAME = loadJournal();
 const JOURNAL: JournalData = { bestiary: { ...GAME.bestiary, monsters: [] },
   stars: { ...GAME.stars, maps: [{ map: "a1_fild01", name: "Greenwood Road", region: 1, hunt: 500, chests: 1,
-    monsters: [], bosses: [] }] } };
+    monsters: [], bosses: [], quests: [] }] } };
 const NOW = Date.UTC(2026, 11, 15, 12) / 1000;
 const SUYIN: AccountCharacter = { charId: 150000, name: "Suyin", classId: 4010, baseLevel: 99, jobLevel: 70, zeny: 0,
   map: "a1_rift3", online: true, power: 2450, stats: [1, 1, 1, 1, 1, 1],

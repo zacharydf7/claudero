@@ -5,11 +5,13 @@
 //=   Explorer      open each of the map's treasure chests once
 //=   Bestiary      50 bestiary kills (bestiary.txt) of every normal monster that spawns on the map
 //=   Conqueror     kill each of the map's bosses once, on maps that have one
+//=   Chronicler    finish every one-time quest of the map on one character, on maps that have any (#248)
 //= Each star raises every drop on its map by 4%, cards included (Conqueror 8%), and mastering the map (every star it
 //= has) adds 10% more, and makes its elites come $@StarEliteBoost percent more often while a character of the account
 //= is there (#162, mob_elite_rate in mob.cpp, which goes by the $@StarPaid bit below). Mastering a map gives 1,000
 //= Legacy XP (2,000 with a Conqueror star), and mastering every map of an act (or Lutie) gives 5,000 and 2% more on all
-//= of them.
+//= of them. A map mastered before it had a Chronicler star stays mastered. That star also adds $@StarExp percent to the
+//= EXP of the map's monsters (pc_calcexp in pc.cpp).
 //= Hunting streak: every 50 kills on one star map add 1% to its drops, up to 15% at 750. Each character keeps a streak
 //= on up to 5 maps at once (#102), each for an hour after its last kill there: StreakMap$, StreakKills and StreakLast
 //= (the time of that kill) hold them, by slot. A kill on a new map takes a free slot, else the one hunted longest ago.
@@ -35,12 +37,16 @@ OnInit:
 	callfunc "F_StarData";
 	for (.@i = 0; .@i < getarraysize($@StarMaps$); .@i++)
 		setd "$@StarAt_" + $@StarMaps$[.@i], .@i + 1;
-	setarray $@StarStar$, "Hunter", "Elite Slayer", "Explorer", "Bestiary", "Conqueror";
+	// By bit in #StarGot_<map>. The sixth is $@StarPaid's, so it has no star.
+	setarray $@StarStar$, "Hunter", "Elite Slayer", "Explorer", "Bestiary", "Conqueror", "", "Chronicler";
 	setarray $@StarRegionName$[1], "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie", "Emberfall", "Glassfall",
 		"Tidefall", "Soulfall", "Skyfall", "The Forge's Heart";
 	$@StarElites = 10;		// elite kills for the Elite Slayer star
 	$@StarBestiary = 50;	// bestiary kills of each monster for the Bestiary star
-	$@StarPaid = 1 << 5;	// in #StarGot_<map>, past the stars' bits: the map's mastery has paid out
+	$@StarPaid = 1 << 5;	// in #StarGot_<map>: the map's mastery has paid out
+	$@StarQuest = 1 << 6;	// in #StarGot_<map>: the Chronicler star
+	$@StarExp = 5;		// percent more EXP on the map from the Chronicler star
+	$@StarQuestLines = 5;	// the most Chronicler stars earned at once that get a line each
 	// Percent more elites on a mastered map, and on the map an Elite Lure's (item 60009) user is on (#162)
 	$@StarEliteBoost = 50;
 	$@EliteLureBoost = 100;
@@ -88,6 +94,11 @@ S_Hide:
 // Entering a map shows its stars, the first time each login (@StarSeen_<map>), so warping back and forth doesn't
 // repeat it; a newly earned star has its own line. The check also catches bestiary kills, which another script counts.
 OnPCLoadMapEvent:
+	// Once each login, and not on the login event, which can run before the quest log has loaded.
+	if (!@StarQuestsSeen) {
+		@StarQuestsSeen = 1;
+		callfunc "F_StarQuests";
+	}
 	callfunc "F_DropBonus", 1;
 	.@i = callfunc("F_StarAt", strcharinfo(3));
 	if (.@i < 0)
@@ -106,6 +117,10 @@ OnPCLoadMapEvent:
 OnPCLogoutEvent:
 	if (!StreakOff)
 		StreakOff = gettimetick(2);
+	end;
+
+OnPCQuestDoneEvent:
+	callfunc "F_StarQuests";
 	end;
 
 OnPCLoginEvent:
@@ -133,12 +148,13 @@ OnCommand:
 		dispbottom "  " + (.@dev == 2 ? "Exalted" : "Devoted") + " (bestiary): your hunting streak here goes up to +"
 			+ callfunc("F_StreakMax", strcharinfo(3)) + "%.";
 	setarray .@unit$, "kills", "elites", "chests opened", "monsters with " + $@StarBestiary + " bestiary kills",
-		"bosses killed";
-	for (.@s = 0; .@s < 5; .@s++) {
+		"bosses killed", "", "quests";
+	for (.@s = 0; .@s < getarraysize($@StarStar$); .@s++) {
 		if (.@need[.@s])
 			dispbottom "  " + $@StarStar$[.@s] + ": " + .@done[.@s] + " / " + .@need[.@s] + " " + .@unit$[.@s]
 				+ (callfunc("F_StarGot", .@i) & 1 << .@s ? " (earned)" : "");
 	}
+	callfunc "F_StarQuestsLeft", .@i;
 	dispbottom "  Hunting streak: +" + callfunc("F_Streak") + "% drops here. @drops shows everything that raises your "
 		+ "drops.";
 	end;
@@ -236,13 +252,69 @@ function	script	F_StarCount	{
 	}
 	set getelementofarray(getarg(1), 4), .@killed;
 	set getelementofarray(getarg(2), 4), .@bosscount;
+	set getelementofarray(getarg(2), 6), $@StarQuestCount[.@i];
+	// Every kill comes here, so the quests of a star already earned aren't counted again.
+	if (getd("#StarGot_" + .@map$) & $@StarQuest)
+		set getelementofarray(getarg(1), 6), $@StarQuestCount[.@i];
+	else
+		set getelementofarray(getarg(1), 6), callfunc("F_StarQuestsDone", .@i);
+	return;
+}
+
+// F_StarQuestsDone <map index>: how many of the map's quests, for the Chronicler star, the attached character has
+// finished.
+function	script	F_StarQuestsDone	{
+	explode(.@quests$, $@StarQuests$[getarg(0)], " ");
+	for (.@q = 0; .@q < $@StarQuestCount[getarg(0)]; .@q++)
+		.@done += checkquest(atoi(.@quests$[.@q])) == 2;
+	return .@done;
+}
+
+// F_StarQuestsLeft <map index>: lists the first 5 of the map's quests the attached character hasn't finished, unless
+// the account has the Chronicler star. A line each, since a chat line holds 243 characters.
+function	script	F_StarQuestsLeft	{
+	if (callfunc("F_StarGot", getarg(0)) & $@StarQuest)
+		return;
+	explode(.@quests$, $@StarQuests$[getarg(0)], " ");
+	for (.@q = 0; .@q < $@StarQuestCount[getarg(0)]; .@q++) {
+		if (checkquest(atoi(.@quests$[.@q])) == 2)
+			continue;
+		if (!.@n++)
+			dispbottom "  Quests " + strcharinfo(0) + " still has to finish here:";
+		if (.@n <= 5)
+			dispbottom "    " + $@StarQuestName$[atoi(.@quests$[.@q])];
+	}
+	if (.@n > 5)
+		dispbottom "    and " + (.@n - 5) + " more, which the website's Journal lists";
+	return;
+}
+
+// F_StarQuests: awards the Chronicler stars the attached character's finished quests have earned the account, when it
+// enters its first map or finishes a quest. More than $@StarQuestLines at once, as at the first login with this star,
+// get one line.
+function	script	F_StarQuests	{
+	freeloop(1);
+	for (.@i = 0; .@i < getarraysize($@StarMaps$); .@i++) {
+		// Nested: rAthena evaluates both sides of &&.
+		if ($@StarQuestCount[.@i] && !(callfunc("F_StarGot", .@i) & $@StarQuest)) {
+			if (callfunc("F_StarQuestsDone", .@i) == $@StarQuestCount[.@i])
+				.@new[.@n++] = .@i;
+		}
+	}
+	for (.@m = 0; .@m < .@n; .@m++)
+		callfunc "F_StarCheck", .@new[.@m], .@n > $@StarQuestLines;
+	if (.@n > $@StarQuestLines) {
+		dispbottom "Star earned: Chronicler on " + .@n + " maps whose quests you had already finished, for +"
+			+ $@StarDrop + "% drops and +" + $@StarExp + "% EXP on each. @stars shows the stars of the map you're on.";
+		specialeffect2 EF_ANGEL2;
+	}
 	return;
 }
 
 // F_StarAll <map index>: the stars the map has, a bit each in $@StarStar$'s order: those that need something there.
 function	script	F_StarAll	{
 	callfunc "F_StarCount", getarg(0), .@done, .@need;
-	for (.@s = 0; .@s < 5; .@s++) {
+	for (.@s = 0; .@s < getarraysize($@StarStar$); .@s++) {
 		if (.@need[.@s])
 			.@all |= 1 << .@s;
 	}
@@ -254,14 +326,21 @@ function	script	F_StarGot	{
 	return getd("#StarGot_" + $@StarMaps$[getarg(0)]) & ~$@StarPaid;
 }
 
+// F_StarMastered <map index>: whether the attached player's account has mastered the map. It goes by the $@StarPaid bit,
+// as mob_elite_rate in mob.cpp does, so a map that gets a new star stays mastered.
+function	script	F_StarMastered	{
+	return (getd("#StarGot_" + $@StarMaps$[getarg(0)]) & $@StarPaid) > 0;
+}
+
 // F_StarSummary <map index>: "<n> of <m> stars, +<n>% drops", for the attached player, with a mastered map's elite
-// boost (#162), which goes by the $@StarPaid bit, as mob_elite_rate in mob.cpp does.
+// boost (#162) and the Chronicler star's EXP (#248).
 function	script	F_StarSummary	{
-	.@all = callfunc("F_StarAll", getarg(0));
+	.@mastered = callfunc("F_StarMastered", getarg(0));
 	.@got = callfunc("F_StarGot", getarg(0));
-	return callfunc("F_BitCount", .@got) + " of " + callfunc("F_BitCount", .@all) + " stars"
-		+ (.@got == .@all ? ", mastered" : "") + ", +" + callfunc("F_StarFind", getarg(0)) + "% drops"
-		+ (getd("#StarGot_" + $@StarMaps$[getarg(0)]) & $@StarPaid ? ", +" + $@StarEliteBoost + "% elite spawns" : "");
+	return callfunc("F_BitCount", .@got) + " of " + callfunc("F_BitCount", callfunc("F_StarAll", getarg(0))) + " stars"
+		+ (.@mastered ? ", mastered" : "") + ", +" + callfunc("F_StarFind", getarg(0)) + "% drops"
+		+ (.@got & $@StarQuest ? ", +" + $@StarExp + "% EXP" : "")
+		+ (.@mastered ? ", +" + $@StarEliteBoost + "% elite spawns" : "");
 }
 
 // F_StarFind {<map index>}: how much the attached player's stars raise every drop on the map (by default the one
@@ -272,7 +351,7 @@ function	script	F_StarFind	{
 		return 0;
 	.@got = callfunc("F_StarGot", .@i);
 	return $@StarDrop * callfunc("F_BitCount", .@got) + $@StarConquerorDrop * (.@got >> 4 & 1)
-		+ $@StarMasteredDrop * (.@got == callfunc("F_StarAll", .@i))
+		+ $@StarMasteredDrop * callfunc("F_StarMastered", .@i)
 		+ $@StarRegionDrop * (#StarRegions >> $@StarRegion[.@i] & 1);
 }
 
@@ -357,13 +436,13 @@ function	script	F_DropBonus	{
 	return;
 }
 
-// F_StarCheck <map index>: awards the stars of the map that the attached player's account has newly earned, and then
-// the map's and its region's mastery.
+// F_StarCheck <map index>{, <quiet>}: awards the stars of the map that the attached player's account has newly earned,
+// and then the map's and its region's mastery. <quiet> leaves out the line for each star.
 function	script	F_StarCheck	{
 	.@i = getarg(0);
 	.@map$ = $@StarMaps$[.@i];
 	callfunc "F_StarCount", .@i, .@done, .@need;
-	for (.@s = 0; .@s < 5; .@s++) {
+	for (.@s = 0; .@s < getarraysize($@StarStar$); .@s++) {
 		if (.@need[.@s]) {
 			.@all |= 1 << .@s;
 			if (.@done[.@s] >= .@need[.@s])
@@ -372,30 +451,30 @@ function	script	F_StarCheck	{
 	}
 	.@had = callfunc("F_StarGot", .@i);
 	.@got |= .@had & .@all;	// earned stars stay earned
-	.@paid = getd("#StarGot_" + .@map$) & $@StarPaid;
+	.@paid = callfunc("F_StarMastered", .@i);
+	.@pay = .@got == .@all && !.@paid;
 	// Nothing new, unless a rebuilt stars_maps.txt left the map complete but unpaid.
-	if (.@got == .@had && (.@got != .@all || .@paid))
+	if (.@got == .@had && !.@pay)
 		return;
+	setd "#StarGot_" + .@map$, .@got | $@StarPaid * (.@paid || .@pay);
 	if (.@got != .@had) {
-		setd "#StarGot_" + .@map$, .@got | .@paid;
-		for (.@s = 0; .@s < 5; .@s++) {
+		for (.@s = 0; .@s < getarraysize($@StarStar$) && !getarg(1, 0); .@s++) {
 			if (.@got & ~.@had & 1 << .@s)
 				dispbottom "Star earned: " + $@StarStar$[.@s] + " in " + $@StarNames$[.@i] + ", now +"
-					+ callfunc("F_StarFind", .@i) + "% drops there.";
+					+ callfunc("F_StarFind", .@i) + "% drops "
+					+ (1 << .@s == $@StarQuest ? "and +" + $@StarExp + "% EXP " : "") + "there.";
 		}
-		specialeffect2 EF_ANGEL2;
+		if (!getarg(1, 0))
+			specialeffect2 EF_ANGEL2;
 		callfunc "F_FirstTime", 4;
 		callfunc "F_DropBonus", 1;
 	}
-	if (.@got != .@all)
+	if (!.@pay)
 		return;
-	if (!.@paid) {
-		setd "#StarGot_" + .@map$, .@got | $@StarPaid;
-		announce strcharinfo(0) + " has mastered " + $@StarNames$[.@i] + "!", bc_all, 0x66CCFF;
-		dispbottom $@StarNames$[.@i] + " mastered: its elites now spawn " + $@StarEliteBoost
-			+ "% more often while you're here.";
-		callfunc "F_LegacyAddXP", .@all & 16 ? 2000 : 1000, "mastering " + $@StarNames$[.@i];
-	}
+	announce strcharinfo(0) + " has mastered " + $@StarNames$[.@i] + "!", bc_all, 0x66CCFF;
+	dispbottom $@StarNames$[.@i] + " mastered: its elites now spawn " + $@StarEliteBoost
+		+ "% more often while you're here.";
+	callfunc "F_LegacyAddXP", .@all & 16 ? 2000 : 1000, "mastering " + $@StarNames$[.@i];
 	// The region: every one of its maps mastered.
 	.@region = $@StarRegion[.@i];
 	if (#StarRegions & 1 << .@region)
@@ -403,11 +482,8 @@ function	script	F_StarCheck	{
 	// A party's region checks can run on the same kill, and together they can trip the runaway-loop guard.
 	freeloop(1);
 	for (.@m = 0; .@m < getarraysize($@StarMaps$); .@m++) {
-		// Nested: rAthena evaluates both sides of &&, which would count the stars on every map, not just this region's.
-		if ($@StarRegion[.@m] == .@region) {
-			if (callfunc("F_StarGot", .@m) != callfunc("F_StarAll", .@m))
-				return;
-		}
+		if ($@StarRegion[.@m] == .@region && !callfunc("F_StarMastered", .@m))
+			return;
 	}
 	#StarRegions |= 1 << .@region;
 	callfunc "F_DropBonus", 1;

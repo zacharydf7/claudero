@@ -1041,6 +1041,11 @@ OnPCJobChangeEvent:
 
 This special label triggers after a player changes job, by any means.
 
+OnPCQuestDoneEvent:
+
+This special label triggers when a player's quest is set to complete. It runs even while the player has a dialog open,
+so it must not pause.
+
 OnPCIdentifyEvent:
 
 This special label triggers when a player successfully identifies an item.

@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { bitCount, type JournalRecord, type Stars } from "./journal.ts";
+import { bitCount, type JournalRecord, type Stars, starsEarned } from "./journal.ts";
 import type { WebRequest } from "./store.ts";
 
 /**
@@ -27,8 +27,7 @@ export const atlasKeys = (data: AtlasData) => ["#WayOpen", "#AtlasTree", "#WayBe
 export function atlasProgress(data: AtlasData, stars: Stars, numbers: Map<string, number[]>, journal: JournalRecord):
   AtlasProgress {
   const value = (key: string) => numbers.get(key)?.[0] ?? 0;
-  // A map's sixth bit is its mastery's payout, not a star.
-  const earned = stars.maps.reduce((sum, { map }) => sum + bitCount((journal.stars.get(map)?.got ?? 0) & 31), 0);
+  const earned = stars.maps.reduce((sum, { map }) => sum + starsEarned(journal.stars.get(map)), 0);
   return { open: value("#WayOpen") > 0, tree: value("#AtlasTree"), stars: earned, tier: value("#WayBest"),
     guardians: data.guardians.filter((key) => value(key) > 0).length };
 }

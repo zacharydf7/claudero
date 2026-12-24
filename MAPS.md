@@ -107,8 +107,8 @@ A solo player has no healer and no tank, so pressure must be readable and escapa
 
 **Bosses**
 
-- A map needs a boss to reach 5 stars in map mastery. Most maps get one, often with a mini-boss too, but not every map
-  needs both (see Keeping maps from feeling samey).
+- A map needs a boss for its Conqueror star, and a one-time quest for its Chronicler star. Most maps get a boss, often
+  with a mini-boss too, but not every map needs both (see Keeping maps from feeling samey).
 - Respawns: mini-bosses about 10 minutes, bosses 15-30 minutes, story finales longer. Very short boss timers (5
   minutes) undercut a boss's drops, so raise them unless the boss is meant as a farm target.
 - Boss drops: one guaranteed material per kill, a 0.01% card, and a small chance at a unique of the map's tier.

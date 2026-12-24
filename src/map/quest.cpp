@@ -23,6 +23,7 @@
 #include "log.hpp"
 #include "map.hpp"
 #include "mob.hpp"
+#include "npc.hpp"
 #include "party.hpp"
 #include "pc.hpp"
 
@@ -883,6 +884,8 @@ int32 quest_update_status(map_session_data *sd, int32 quest_id, e_quest_state st
 
 	if (save_settings&CHARSAVE_QUEST)
 		chrif_save(sd, CSAVE_NORMAL);
+
+	npc_script_event_now(*sd, NPCE_QUESTDONE);
 
 	return 0;
 }

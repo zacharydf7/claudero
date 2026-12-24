@@ -12,14 +12,21 @@ Every act area has stars to earn, counted for the whole account:
 - **Explorer:** open each of the map's treasure chests once.
 - **Bestiary:** reach 50 bestiary kills of every normal monster that spawns on the map. Kills on any map count.
 - **Conqueror:** kill each of the map's bosses once, on maps that have one.
+- **Chronicler:** finish every story and side quest of the map on one character, on maps that have any. A dungeon's
+  quests count for all its floors, and a quest that takes you around several areas counts for one of them. Hat quests,
+  dailies, bounties and quests that open a feature or a class don't count.
 
-Each star raises every drop on its map by 4%, and the Conqueror star by 8%. Earning every star on a map masters it,
-for 10% more drops there, 50% more elite spawns and 1,000 Legacy XP (2,000 on a map with a Conqueror star). Mastering
-every map of an act adds 2% on all of them and 5,000 Legacy XP. Lutie's maps have stars too while Christmas runs, and
-count as a region of their own.
+Each star raises every drop on its map by 4%, and the Conqueror star by 8%. The Chronicler star also adds 5% EXP from the
+map's monsters. Earning every star on a map masters it, for 10% more drops there, 50% more elite spawns and 1,000 Legacy
+XP (2,000 on a map with a Conqueror star). Mastering every map of an act adds 2% on all of them and 5,000 Legacy XP.
+Lutie's maps have stars too while Christmas runs, and count as a region of their own.
 
-`@stars` shows the stars of the map you're on, and the Star Atlas in the Market Square shows every map's. `@drops` lists
-everything that raises your drops where you stand.
+A map you mastered before it had a Chronicler star stays mastered, and its quests still earn you that star.
+
+`@stars` shows the stars of the map you're on and up to five quests your character has yet to finish there. The Star
+Atlas in the Market Square shows every map's stars. So does the [Journal](/journal?tab=stars), which also lists every
+quest left on each map, going by whichever of your characters has finished the most there. `@drops` lists everything
+that raises your drops where you stand.
 
 ## Hunting streaks
 

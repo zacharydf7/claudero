@@ -17,11 +17,11 @@ test("loadAtlas_ShouldGiveFiveWholeTextsToEachBranch_WhenCalled", () => {
 
 test("atlasProgress_ShouldCountStarsButNotMasteryPayouts_WhenGivenTheAccountsVariables", () => {
   const [first, second] = STARS.maps.map(({ map }) => map);
-  const journal = journalRecord([{ key: `#StarGot_${first}`, index: 0, value: 63 },
+  const journal = journalRecord([{ key: `#StarGot_${first}`, index: 0, value: 127 },
     { key: `#StarGot_${second}`, index: 0, value: 3 }]);
   const numbers = new Map([["#WayOpen", [1]], ["#AtlasTree", [33]], ["#WayBest", [12]], ["#WayGuardian", [2]]]);
   assert.deepEqual(atlasProgress(DATA, STARS, numbers, journal),
-    { open: true, tree: 33, stars: 7, tier: 12, guardians: 1 });
+    { open: true, tree: 33, stars: 8, tier: 12, guardians: 1 });
 });
 
 test("atlasPoints_ShouldRoundEachSourceDown_WhenGivenLeftovers", () => {
@@ -29,7 +29,7 @@ test("atlasPoints_ShouldRoundEachSourceDown_WhenGivenLeftovers", () => {
 });
 
 test("atlasPoints_ShouldStopShortOfTheWholeTree_WhenEverythingIsDone", () => {
-  const all = progress({ stars: STARS.maps.length * 5, tier: 20, guardians: DATA.guardians.length });
+  const all = progress({ stars: STARS.maps.length * 6, tier: 20, guardians: DATA.guardians.length });
   assert.equal(atlasPoints(DATA, all), DATA.most);
   assert.ok(DATA.most < DATA.nodes.length);
 });

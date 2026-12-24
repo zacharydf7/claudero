@@ -2061,24 +2061,25 @@ in depth; a few starting points:
   Drawbacks don't carry over. These add up by kind, and EXP and Item Find from them stop at +25% each. The Album
   Keeper's Card bonuses page lists them (#53). The titles show only in the album and its announcements for now: showing
   them over characters needs a client patch.
-- Map Stars (npc/custom/stars.txt): every act area, and Lutie's maps while Christmas runs, has four stars to earn for
-  the account, five where a boss spawns: Hunter (500 kills there, fewer on maps with few monsters), Elite Slayer (10
-  elites), Explorer (open each of its chests once), Bestiary (50 bestiary kills of each of its monsters) and Conqueror
-  (each of its bosses once). Each star raises every drop on its map by 4%, cards included (Conqueror 8%), and mastering
-  the map adds 10% more. Mastering a map gives 1,000 Legacy XP (2,000 with a boss), and mastering every map of an act
-  gives 5,000 and another 2% on all of them (Emberfall's maps are a region of their own, not Act 1's). A hunting streak
-  adds 1% to a map's drops for every 50 kills there, up to 15% (25% where the account is Devoted). A character keeps a
-  streak on up to five maps at once, each for an hour after its last kill there (#102), so hunting elsewhere while a
-  boss respawns doesn't lose it; the hour doesn't run while the character is logged out (#109). Each field hides one
-  treasure chest and each dungeon floor two, each at one of three or four spots (picked by deploy/stars/build.py) chosen
-  again at midnight. A chest needs a Bronze, Silver or Gold Key, depending on its monsters' levels, from the bag,
-  storage or a locker (#186), and gives potions, the map's materials (but not the official refine ores), its act's
-  Tempering Stone, Shard Dust (#73) and sometimes gear, boxes or a card, and refills once a day per account. Keys drop
-  from any monster, more from elites, and always a Gold Key from an MVP. The Star Atlas in the Market Square shows every
-  map's stars and trades three keys for one of the next tier; @stars shows the map you're on, and @drops everything that
-  raises your drops there. Card luck: each kill that misses a card raises its chance for the account, doubling it after
-  as many misses as the card takes on average and tripling it, the most it goes, after twice that; the card dropping
-  resets it (#CardLuck, in mob.cpp).
+- Map Stars (npc/custom/stars.txt): every act area, and Lutie's maps while Christmas runs, has stars to earn for the
+  account: Hunter (500 kills there, fewer on maps with few monsters), Elite Slayer (10 elites), Explorer (open each of
+  its chests once), Bestiary (50 bestiary kills of each of its monsters), Conqueror (each of its bosses once, where one
+  spawns) and Chronicler (every one-time quest of the map on one character, #248, listed by deploy/stars/build.py; it
+  also adds 5% EXP there). Each star raises every drop on its map by 4%, cards included (Conqueror 8%), and mastering
+  the map adds 10% more. A map mastered before it had one of its stars stays mastered. Mastering a map gives 1,000
+  Legacy XP (2,000 with a boss), and mastering every map of an act gives 5,000 and another 2% on all of them
+  (Emberfall's maps are a region of their own, not Act 1's). A hunting streak adds 1% to a map's drops for every 50
+  kills there, up to 15% (25% where the account is Devoted). A character keeps a streak on up to five maps at once, each
+  for an hour after its last kill there (#102), so hunting elsewhere while a boss respawns doesn't lose it; the hour
+  doesn't run while the character is logged out (#109). Each field hides one treasure chest and each dungeon floor two,
+  each at one of three or four spots (picked by deploy/stars/build.py) chosen again at midnight. A chest needs a Bronze,
+  Silver or Gold Key, depending on its monsters' levels, from the bag, storage or a locker (#186), and gives potions,
+  the map's materials (but not the official refine ores), its act's Tempering Stone, Shard Dust (#73) and sometimes
+  gear, boxes or a card, and refills once a day per account. Keys drop from any monster, more from elites, and always a
+  Gold Key from an MVP. The Star Atlas in the Market Square shows every map's stars and trades three keys for one of the
+  next tier; @stars shows the map you're on, and @drops everything that raises your drops there. Card luck: each kill
+  that misses a card raises its chance for the account, doubling it after as many misses as the card takes on average
+  and tripling it, the most it goes, after twice that; the card dropping resets it (#CardLuck, in mob.cpp).
 - Armory (npc/custom/armory.txt, #86): an account-wide Marksman rank for ranged characters. Kills with a bow,
   instrument, whip or gun equipped (any weapon for Ninjas) earn Marksman XP: 1 for every 4 kills, 20 for an elite, 100
   for a mini-boss and 300 for an MVP. Act materials donated at the Armory give 3 each, Awakening and Growth Shards 5

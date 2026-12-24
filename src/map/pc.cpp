@@ -9002,6 +9002,20 @@ int32 pc_bestiary_bonus(const map_session_data& sd, uint32 mob_id, e_bestiary_bo
 	return static_cast<int32>(mapreg_readreg(reference_uid(add_str(arrays[bonus]), tier)));
 }
 
+/**
+ * How much more EXP a player gets from the monsters of the map they're on, in percent, for the map's Chronicler star
+ * (npc/custom/stars.txt, #248).
+ */
+static int32 pc_star_exp(const map_session_data& sd)
+{
+	const std::string got = std::string("#StarGot_") + map_getmapdata(sd.m)->name;
+
+	if (!(pc_readaccountreg(&sd, add_str(got.c_str())) & mapreg_readreg(add_str("$@StarQuest"))))
+		return 0;
+
+	return static_cast<int32>(mapreg_readreg(add_str("$@StarExp")));
+}
+
 /** Alters experiences calculation based on self bonuses that do not get even shared to the party.
 * @param sd Player
 * @param base_exp Base EXP before peronal bonuses
@@ -9024,7 +9038,7 @@ static void pc_calcexp(map_session_data *sd, t_exp *base_exp, t_exp *job_exp, bl
 		if( sd->indexed_bonus.expaddclass[CLASS_ALL] )
 			bonus += sd->indexed_bonus.expaddclass[CLASS_ALL];
 		if (src->type == BL_MOB)
-			bonus += pc_bestiary_bonus(*sd, static_cast<mob_data*>(src)->mob_id, BESTIARY_EXP);
+			bonus += pc_bestiary_bonus(*sd, static_cast<mob_data*>(src)->mob_id, BESTIARY_EXP) + pc_star_exp(*sd);
 
 		if (battle_config.pk_mode &&
 			(int32)(status_get_lv(src) - sd->status.base_level) >= 20)

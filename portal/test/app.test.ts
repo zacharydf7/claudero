@@ -164,13 +164,13 @@ const JOURNAL: JournalData = {
     { id: 1063, kind: "rare", maps: [] }, { id: 1004, kind: "normal", maps: ["a1_den"] },
     { id: 1031, kind: "normal", maps: [], group: "ventures" }] },
   stars: { ...GAME_JOURNAL.stars, maps: [{ map: "a1_fild01", name: "Greenwood Road", region: 1, hunt: 500, chests: 1,
-    monsters: [1002], bosses: [1063] }, { map: "a1_fild02", name: "Spore Hollow", region: 1, hunt: 500, chests: 0,
-    monsters: [], bosses: [] }, { map: "xm_toy01", name: "Toy Factory F1", region: 6, hunt: 500, chests: 0,
-    monsters: [], bosses: [] }, { map: "a1_ember01", name: "Emberfall Road", region: 7, hunt: 500, chests: 0,
-    monsters: [], bosses: [] }, { map: "a2_glass01", name: "Glassrain Flats", region: 8, hunt: 500, chests: 0,
-    monsters: [], bosses: [] }, { map: "a3_tide01", name: "Rotmire Mangrove", region: 9, hunt: 500, chests: 0,
-    monsters: [], bosses: [] }, { map: "a4_soul01", name: "Wakeful Heath", region: 10, hunt: 500, chests: 0,
-    monsters: [], bosses: [] }] },
+    monsters: [1002], bosses: [1063], quests: [91001, 91002] }, { map: "a1_fild02", name: "Spore Hollow", region: 1, hunt: 500, chests: 0,
+    monsters: [], bosses: [], quests: [] }, { map: "xm_toy01", name: "Toy Factory F1", region: 6, hunt: 500, chests: 0,
+    monsters: [], bosses: [], quests: [] }, { map: "a1_ember01", name: "Emberfall Road", region: 7, hunt: 500, chests: 0,
+    monsters: [], bosses: [], quests: [] }, { map: "a2_glass01", name: "Glassrain Flats", region: 8, hunt: 500, chests: 0,
+    monsters: [], bosses: [], quests: [] }, { map: "a3_tide01", name: "Rotmire Mangrove", region: 9, hunt: 500, chests: 0,
+    monsters: [], bosses: [], quests: [] }, { map: "a4_soul01", name: "Wakeful Heath", region: 10, hunt: 500, chests: 0,
+    monsters: [], bosses: [], quests: [] }] },
 };
 
 // The real bonus families and refining table, with Jellopy as the only shard, Poring Cards as dust and Knives as the
@@ -3342,10 +3342,12 @@ test("journal_ShouldListTheAccountsRecentProgress_WhenGivenBestiaryEvents", asyn
 
 test("journal_ShouldShowEarnedStarsAndTheirDropBonus_WhenGivenStarProgress", async () => {
   const { get, signIn, store } = setup();
-  store.journals.set(2000000, { ...journalRecord([]),
+  store.journals.set(2000000, { ...journalRecord([], [new Set([91001])]),
     stars: new Map([["a1_fild01", { kills: 500, elites: 3, chests: 1, got: 0b101 }]]) });
   const body = await (await get("/journal?tab=stars", await signIn())).text();
-  assert.match(body, /aria-label="2 of 5 stars"/);
+  assert.match(body, /aria-label="2 of 6 stars"/);
+  assert.match(body, /Chronicler<\/span>\s*<span class="muted">1 \/ 2<\/span>/);
+  assert.match(body, /<summary>Quests left: 1<\/summary>The Herbalist&#39;s Satchel</);
   assert.match(body, /Elite Slayer<\/span>\s*<span class="muted">3 \/ 10<\/span>/);
   assert.match(body, /Hunter<\/span>\s*<span class="muted">Earned<\/span>/);
   assert.match(body, /\+8% drops on this map/);
@@ -3355,7 +3357,7 @@ test("journal_ShouldShowEarnedStarsAndTheirDropBonus_WhenGivenStarProgress", asy
 test("journal_ShouldHideMasteredMaps_WhenGivenNotMastered", async () => {
   const { get, signIn, store } = setup();
   store.journals.set(2000000, { ...journalRecord([]),
-    stars: new Map([["a1_fild02", { kills: 500, elites: 10, chests: 0, got: 0b11 }]]) });
+    stars: new Map([["a1_fild02", { kills: 500, elites: 10, chests: 0, got: 0b100011 }]]) });
   const body = await (await get("/journal?tab=stars&show=open", await signIn())).text();
   assert.match(body, /1 of 2 maps mastered/);
   assert.match(body, /Greenwood Road/);
@@ -3404,6 +3406,12 @@ test("journal_ShouldListTheMapsNearestAStarFirstAcrossTheActs_WhenGivenClosestTo
   const body = await (await get("/journal?tab=stars&show=closest", await signIn())).text();
   assert.match(body, /Toy Factory F1<\/h3>[^]*?<div class="muted">Lutie<\/div>[^]*Spore Hollow[^]*Greenwood Road/);
   assert.doesNotMatch(body, /<h2>Act 1<\/h2>/);
+  // Greenwood Road was mastered before it had a Chronicler star, which it can still earn. The toy factory has none.
+  store.journals.set(2000000, { ...journalRecord([]), stars: new Map([["a1_fild01", { kills: 500, elites: 10, chests: 1,
+    got: 0b111111 }], ["xm_toy01", { kills: 500, elites: 10, chests: 1, got: 0b111111 }]]) });
+  const mastered = await (await get("/journal?tab=stars&show=closest", await signIn())).text();
+  assert.match(mastered, /Greenwood Road<\/h3>/);
+  assert.doesNotMatch(mastered, /Toy Factory F1<\/h3>/);
 });
 
 test("journal_ShouldCountDownOnlyTheStreaksStillRunning_WhenGivenStreaks", async () => {

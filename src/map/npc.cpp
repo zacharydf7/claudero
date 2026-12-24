@@ -6064,6 +6064,8 @@ const char *npc_get_script_event_name(int32 npce_index)
 		return script_config.runcalc_event_name;
 	case NPCE_JOBCHANGE:
 		return script_config.jobchange_event_name;
+	case NPCE_QUESTDONE:
+		return script_config.questdone_event_name;
 	default:
 		ShowError("npc_get_script_event_name: npce_index is outside the array limits: %d (max: %d).\n", npce_index, NPCE_MAX);
 		return nullptr;

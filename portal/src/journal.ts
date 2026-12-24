@@ -41,9 +41,11 @@ export interface StarMap {
   /** Kills for the Hunter star. */
   hunt: number;
   chests: number;
-  /** The monsters the Bestiary star counts, and the bosses the Conqueror star needs. */
+  /** The monsters the Bestiary star counts, the bosses the Conqueror star needs, and the quests the Chronicler star
+   * needs. */
   monsters: number[];
   bosses: number[];
+  quests: number[];
 }
 
 /** The maps with stars, with the stars' goals, drop bonuses and hunting streaks from npc/custom/stars.txt. */
@@ -57,6 +59,8 @@ export interface Stars {
   conquerorDrop: number;
   masteredDrop: number;
   regionDrop: number;
+  /** How much more EXP the Chronicler star gives on its map, in percent. */
+  exp: number;
   /** Kills for each 1% of a hunting streak, its cap (higher on a Devoted area), and how long it lasts after a kill. */
   streakStep: number;
   streakMax: number;
@@ -67,6 +71,8 @@ export interface Stars {
   cardLuckMax: number;
   shrineDrop: number;
   dropCap: number;
+  /** The titles of the maps' quests, by ID. */
+  quests: Record<number, string>;
   maps: StarMap[];
 }
 
@@ -96,8 +102,10 @@ export function bestiaryTier(bestiary: Bestiary, monster: Pick<BestiaryMonster, 
   return { tier, next: steps[tier] ?? null };
 }
 
-/** The star names, in the order of #StarGot_<map>'s bits. */
-export const STAR_NAMES = ["Hunter", "Elite Slayer", "Explorer", "Bestiary", "Conqueror"];
+/** The star names, in the order of #StarGot_<map>'s bits, but for the one that isn't a star: MASTERED. */
+export const STAR_NAMES = ["Hunter", "Elite Slayer", "Explorer", "Bestiary", "Conqueror", "", "Chronicler"];
+/** #StarGot_<map>'s bit for a map the account has mastered. */
+const MASTERED = 1 << 5;
 
 /** An account's Map Stars progress on one map, from its account variables (npc/custom/stars.txt). */
 export interface StarProgress {
@@ -105,7 +113,7 @@ export interface StarProgress {
   elites: number;
   /** A bit per chest ever opened. */
   chests: number;
-  /** A bit per star earned, in STAR_NAMES' order, plus a bit once the map's mastery paid out. */
+  /** A bit per star earned, in STAR_NAMES' order, plus MASTERED. */
   got: number;
 }
 
@@ -123,6 +131,8 @@ export interface JournalRecord {
   regions: number;
   /** The most vows kept while beating each boss in the Reckoning Ring, by monster id (#ReckonBest, which counts from 1). */
   vows: Map<number, number>;
+  /** The quests each of the account's characters has finished. */
+  quests: Set<number>[];
 }
 
 /** An account variable's row in acc_reg_num. */
@@ -134,10 +144,10 @@ export interface AccountVariable {
 
 const STAR_FIELDS = { Kill: "kills", Elite: "elites", Chest: "chests", Got: "got" } as const;
 
-/** The record the account's bestiary and Map Stars variables make up. */
-export function journalRecord(variables: AccountVariable[]): JournalRecord {
+/** The record the account's bestiary and Map Stars variables make up, with the quests its characters have finished. */
+export function journalRecord(variables: AccountVariable[], quests: Set<number>[] = []): JournalRecord {
   const record: JournalRecord = { kills: new Map(), found: 0, mastered: 0, devoted: new Map(), stars: new Map(),
-    regions: 0, vows: new Map() };
+    regions: 0, vows: new Map(), quests };
   for (const { key, index, value } of variables) {
     const star = /^#Star(Kill|Elite|Chest|Got)_(.+)$/.exec(key);
     if (key === "#BestKill") record.kills.set(index, value);
@@ -158,28 +168,38 @@ export function journalRecord(variables: AccountVariable[]): JournalRecord {
 
 export const bitCount = (bits: number) => bits.toString(2).replaceAll("0", "").length;
 
+/** How many stars the account has earned on a map. */
+export const starsEarned = (progress: StarProgress | undefined) => bitCount((progress?.got ?? 0) & ~MASTERED);
+
 /**
- * Each star of the map that it has, with the account's progress toward it and whether it's earned, the drop bonus
- * the earned ones give, and whether the map is mastered.
+ * Each star of the map that it has, with the account's progress toward it and whether it's earned, the bonuses the
+ * earned ones give, whether the map is mastered, and the quests the character with the most of them done has left for
+ * the Chronicler star. A map mastered before it had one of its stars stays mastered.
  */
-export function mapStars(data: Stars, map: StarMap, progress: StarProgress | undefined, kills: Map<number, number>,
-  regionMastered: boolean) {
+export function mapStars(data: Stars, map: StarMap, record: JournalRecord) {
+  const progress = record.stars.get(map.map);
+  const { kills } = record;
   const got = progress?.got ?? 0;
+  const left = record.quests.map((finished) => map.quests.filter((id) => !finished.has(id)))
+    .reduce((least, quests) => (quests.length < least.length ? quests : least), map.quests);
   const counts = [
     [progress?.kills ?? 0, map.hunt],
     [progress?.elites ?? 0, data.elites],
     [bitCount(progress?.chests ?? 0), map.chests],
     [map.monsters.filter((id) => (kills.get(id) ?? 0) >= data.bestiary).length, map.monsters.length],
     [map.bosses.filter((id) => (kills.get(id) ?? 0) > 0).length, map.bosses.length],
+    [0, 0],
+    [map.quests.length - left.length, map.quests.length],
   ];
   const stars = STAR_NAMES.map((name, i) => ({ name, done: Math.min(counts[i][0], counts[i][1]), needed: counts[i][1],
     earned: (got >> i & 1) === 1 })).filter((star) => star.needed > 0);
-  const mastered = stars.every((star) => star.earned);
+  const mastered = (got & MASTERED) > 0;
   const earned = stars.filter((star) => star.earned).length;
-  const conqueror = stars.some((star) => star.name === "Conqueror" && star.earned);
-  const drops = data.drop * earned + (conqueror ? data.conquerorDrop : 0) + (mastered ? data.masteredDrop : 0)
-    + (regionMastered ? data.regionDrop : 0);
-  return { stars, mastered, drops };
+  const has = (name: string) => stars.some((star) => star.name === name && star.earned);
+  const drops = data.drop * earned + (has("Conqueror") ? data.conquerorDrop : 0) + (mastered ? data.masteredDrop : 0)
+    + ((record.regions >> map.region & 1) === 1 ? data.regionDrop : 0);
+  const exp = has("Chronicler") ? data.exp : 0;
+  return { stars, mastered, drops, exp, questsLeft: exp ? [] : left.map((id) => data.quests[id]) };
 }
 
 /**

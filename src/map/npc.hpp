@@ -1613,6 +1613,7 @@ enum npce_event : uint8 {
 	NPCE_STATCALC,
 	NPCE_RUNCALC,
 	NPCE_JOBCHANGE,
+	NPCE_QUESTDONE,
 	NPCE_MAX
 };
 

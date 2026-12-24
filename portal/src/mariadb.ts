@@ -377,10 +377,18 @@ export class MariaDbStore implements Store {
   }
 
   async accountJournal(accountId: number): Promise<JournalRecord> {
-    const [rows] = await this.pool.query<RowDataPacket[]>(
+    const [[rows], [done]] = await Promise.all([this.pool.query<RowDataPacket[]>(
       "SELECT `key`, `index`, value FROM acc_reg_num WHERE account_id = ? AND (`key` IN ('#BestKill', '#BestFound', "
-      + "'#BestMastered', '#ReckonBest') OR `key` LIKE '#BestDevoted\\_%' OR `key` LIKE '#Star%')", [accountId]);
-    return journalRecord(rows.map((row) => ({ key: row.key, index: Number(row.index), value: Number(row.value) })));
+      + "'#BestMastered', '#ReckonBest') OR `key` LIKE '#BestDevoted\\_%' OR `key` LIKE '#Star%')", [accountId]),
+    this.pool.query<RowDataPacket[]>("SELECT q.char_id, q.quest_id FROM quest q JOIN `char` c ON c.char_id = q.char_id "
+      + "WHERE c.account_id = ? AND q.state = '2'", [accountId])]);
+    const quests = new Map<number, Set<number>>();
+    for (const { char_id, quest_id } of done) {
+      if (!quests.has(char_id)) quests.set(char_id, new Set());
+      quests.get(char_id)!.add(Number(quest_id));
+    }
+    return journalRecord(rows.map((row) => ({ key: row.key, index: Number(row.index), value: Number(row.value) })),
+      [...quests.values()]);
   }
 
   // The game makes bestiary_log when the map server starts (npc/custom/bestiary.txt).

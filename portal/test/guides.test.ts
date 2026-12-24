@@ -152,6 +152,7 @@ test("starsGuide_ShouldMatchTheGamesStarsAndBestiary_WhenGivenItsJournalData", (
   assert.ok(text.includes(`reach ${stars.bestiary} bestiary kills`));
   assert.ok(text.includes(`every drop on its map by ${stars.drop}%, and the Conqueror star by `
     + `${stars.drop + stars.conquerorDrop}%`));
+  assert.ok(text.includes(`Chronicler star also adds ${stars.exp}% EXP`));
   assert.ok(text.includes(`for ${stars.masteredDrop}% more drops there`));
   assert.ok(text.includes(`adds ${stars.regionDrop}% on all`));
   assert.ok(text.includes(`Every ${stars.streakStep} kills on one star map add 1% to its drops, up to `

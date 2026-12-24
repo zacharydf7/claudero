@@ -172,6 +172,7 @@ struct Script_Config {
 	const char *statcalc_event_name;
 	const char *runcalc_event_name;
 	const char *jobchange_event_name;
+	const char *questdone_event_name;
 
 	// NPC related
 	const char* ontouch_event_name;

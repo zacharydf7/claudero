@@ -139,8 +139,8 @@ export interface JournalView {
   /** On the Bestiary tab: the act area (its map) the monsters are narrowed to, or for act 0 the elsewhereGroups
    * group (its key), if any. */
   area: string | null;
-  /** On the Map Stars tab: every map, the maps not mastered yet, or those in one list across the acts, ordered by the
-   * star closest to earned. */
+  /** On the Map Stars tab: every map, the maps not mastered yet, or the maps with a star left to earn in one list
+   * across the acts, ordered by the star closest to earned. */
   show: JournalShow;
   /** On the Album tab: the card the binder's panel shows, if one is picked (#137). */
   card: number | null;
@@ -638,8 +638,7 @@ function bestiaryTab(bestiary: Bestiary, stars: Stars, database: Database, recor
 /** A map's card: its stars lit or dark, the progress toward each, and the drops they add there; `region` labels it
  * outside its region's section. */
 function mapCard(data: Stars, map: StarMap, record: JournalRecord, region = "") {
-  const { stars, mastered, drops } = mapStars(data, map, record.stars.get(map.map), record.kills,
-    (record.regions >> map.region & 1) === 1);
+  const { stars, mastered, drops, exp, questsLeft } = mapStars(data, map, record);
   const earned = stars.filter((star) => star.earned).length;
   return html`<section class="card">
     <div class="row" style="justify-content: space-between"><h3 style="margin: 0">${map.name}</h3>
@@ -653,7 +652,10 @@ function mapCard(data: Stars, map: StarMap, record: JournalRecord, region = "") 
       ${meter(star.earned ? star.needed : star.done, star.needed,
         star.earned ? `${star.name}: earned` : `${star.name}: ${star.done} of ${star.needed}`, star.earned)}
     </li>`)}</ul>
-    <p class="muted" style="margin: .25rem 0 0">${drops ? `+${drops}% drops on this map` : "No drop bonus yet"}</p>
+    ${questsLeft.length ? html`<details class="muted"><summary>Quests left: ${questsLeft.length}</summary>${
+      questsLeft.join(", ")}</details>` : ""}
+    <p class="muted" style="margin: .25rem 0 0">${drops ? `+${drops}% drops${exp ? ` and +${exp}% EXP` : ""} on this map`
+      : "No drop bonus yet"}</p>
   </section>`;
 }
 
@@ -666,7 +668,7 @@ function starsTab(data: Stars, record: JournalRecord, view: JournalView) {
   const regions = REGION_NAMES.map((_, region) => region).slice(1)
     .filter((region) => view.act === null || region === view.act);
   const entries = data.maps.filter((map) => regions.includes(map.region))
-    .map((map) => ({ map, ...mapStars(data, map, record.stars.get(map.map), record.kills, false) }));
+    .map((map) => ({ map, ...mapStars(data, map, record) }));
   const nav = html`${filters(view, [6, "Lutie"], [7, "Emberfall"], [8, "Glassfall"],
     [9, "Tidefall"], [10, "Soulfall"])}
     <nav class="journal-filters" aria-label="Show">${JOURNAL_SHOWS.map(({ show, label }) => html`<a
@@ -674,12 +676,12 @@ function starsTab(data: Stars, record: JournalRecord, view: JournalView) {
       label}</a>`)}</nav>`;
   if (view.show === "closest") {
     // One list across the acts, so the map nearest a star comes first wherever it is.
-    const open = entries.filter((entry) => !entry.mastered)
+    const open = entries.filter((entry) => entry.stars.some((star) => !star.earned))
       .sort((a, b) => closeness(b.stars) - closeness(a.stars));
     return html`${nav}
       ${open.length ? html`<div class="stars-grid">${open.map(({ map }) =>
         mapCard(data, map, record, view.act === null ? REGION_NAMES[map.region] : ""))}</div>`
-        : html`<p class="muted">Every map here is mastered.</p>`}`;
+        : html`<p class="muted">Every star here is earned.</p>`}`;
   }
   return html`${nav}
     ${regions.map((region) => {

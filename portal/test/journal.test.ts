@@ -11,9 +11,9 @@ const BESTIARY: Bestiary = { tiers: [1, 25, 100, 250, 500, 1000], bossTiers: [1,
 // Each number different, so a mix-up shows.
 const STARS: Stars = { elites: 10, bestiary: 50, drop: 4, conquerorDrop: 5, masteredDrop: 10, regionDrop: 2,
   streakStep: 50, streakMax: 15, streakMaxDevoted: 25, streakHold: 3600, cardLuckMax: 200, shrineDrop: 10,
-  dropCap: 9000, maps: [] };
+  dropCap: 9000, exp: 6, quests: { 91001: "Ashes", 91002: "Embers" }, maps: [] };
 const ROAD: StarMap = { map: "a1_fild01", name: "Greenwood Road", region: 1, hunt: 500, chests: 2,
-  monsters: [1002, 1007], bosses: [1063] };
+  monsters: [1002, 1007], bosses: [1063], quests: [91001, 91002] };
 
 test("bestiaryTier_ShouldReachEachTierAtItsKills_WhenGivenARegularMonster", () => {
   const normal = { kind: "normal" } as const;
@@ -42,26 +42,40 @@ test("journalRecord_ShouldFileEachVariable_WhenGivenEveryKind", () => {
     { key: "#ReckonBest", index: 31596, value: 3 }]);
   assert.deepEqual(record, { kills: new Map([[1002, 30]]), found: 7, mastered: 5, devoted: new Map([["a1_fild01", 2]]),
     stars: new Map([["a1_fild01", { kills: 500, elites: 3, chests: 1, got: 0b101 }]]), regions: 0b10,
-    vows: new Map([[31596, 2]]) });
+    vows: new Map([[31596, 2]]), quests: [] });
 });
 
 test("mapStars_ShouldCountProgressTowardEachStar_WhenGivenTheAccountsRecords", () => {
-  const kills = new Map([[1002, 50], [1007, 49], [1063, 1]]);
-  const { stars, mastered, drops } = mapStars(STARS, ROAD, { kills: 900, elites: 4, chests: 0b10, got: 0b10001 },
-    kills, false);
+  const record = { ...journalRecord([], [new Set([91001, 98001]), new Set<number>()]),
+    kills: new Map([[1002, 50], [1007, 49], [1063, 1]]),
+    stars: new Map([["a1_fild01", { kills: 900, elites: 4, chests: 0b10, got: 0b10001 }]]) };
+  const { stars, mastered, drops, exp, questsLeft } = mapStars(STARS, ROAD, record);
   assert.deepEqual(stars.map((star) => [star.name, star.done, star.needed, star.earned]), [
     ["Hunter", 500, 500, true], ["Elite Slayer", 4, 10, false], ["Explorer", 1, 2, false], ["Bestiary", 1, 2, false],
-    ["Conqueror", 1, 1, true]]);
+    ["Conqueror", 1, 1, true], ["Chronicler", 1, 2, false]]);
   assert.equal(mastered, false);
   assert.equal(drops, 4 * 2 + 5);
+  assert.equal(exp, 0);
+  assert.deepEqual(questsLeft, ["Embers"]);
 });
 
-test("mapStars_ShouldAddTheMasteryAndRegionBonuses_WhenEveryStarIsEarned", () => {
-  const { stars, mastered, drops } = mapStars(STARS, { ...ROAD, chests: 0, bosses: [] },
-    { kills: 0, elites: 0, chests: 0, got: 0b1011 }, new Map(), true);
-  assert.deepEqual(stars.map((star) => star.name), ["Hunter", "Elite Slayer", "Bestiary"]);
+test("mapStars_ShouldAddTheMasteryAndRegionBonuses_WhenTheMapAndRegionAreMastered", () => {
+  const record = { ...journalRecord([]), regions: 0b10,
+    stars: new Map([["a1_fild01", { kills: 0, elites: 0, chests: 0, got: 0b1101011 }]]) };
+  const { stars, mastered, drops, exp, questsLeft } = mapStars(STARS, { ...ROAD, chests: 0, bosses: [] }, record);
+  assert.deepEqual(stars.map((star) => star.name), ["Hunter", "Elite Slayer", "Bestiary", "Chronicler"]);
   assert.equal(mastered, true);
-  assert.equal(drops, 4 * 3 + 10 + 2);
+  assert.equal(drops, 4 * 4 + 10 + 2);
+  assert.equal(exp, 6);
+  assert.deepEqual(questsLeft, []);
+});
+
+test("mapStars_ShouldStayMastered_WhenTheMapGotItsChroniclerStarLater", () => {
+  const record = { ...journalRecord([]),
+    stars: new Map([["a1_fild01", { kills: 0, elites: 0, chests: 0, got: 0b111111 }]]) };
+  const { stars, mastered } = mapStars(STARS, ROAD, record);
+  assert.equal(stars.at(-1)!.earned, false);
+  assert.equal(mastered, true);
 });
 
 test("streakBonus_ShouldStopAtTheCap_WhenGivenManyKills", () => {

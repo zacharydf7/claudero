@@ -1,6 +1,7 @@
 """Writes npc/custom/stars_maps.txt, the maps that Map Stars (npc/custom/stars.txt) covers: every act area but the
 camps, and Lutie's event maps. For each map it lists the monsters the Bestiary star counts, the bosses the Conqueror
-star needs, the Hunter star's goal, the chests' tier and their hiding spots, and it places the chests.
+star needs, the Chronicler star's quests, the Hunter star's goal, the chests' tier and their hiding spots, and it places
+the chests.
 
 A chest's spots are picked from the map's open ground (the map cache) reachable from the waypoint, or for Lutie's maps
 from where the warps from town land: spread apart, away from the entrance and from other NPCs and warps. A dungeon's
@@ -37,6 +38,10 @@ _spec.loader.exec_module(bestiary)
 _spec = importlib.util.spec_from_file_location('hunt_build', ROOT / 'deploy/hunt/build.py')
 hunt_build = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(hunt_build)
+# deploy/acts/build.py, for the acts' quests
+_spec = importlib.util.spec_from_file_location('acts_build', ROOT / 'deploy/acts/build.py')
+acts_build = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(acts_build)
 
 OUT = ROOT / 'npc/custom/stars_maps.txt'
 JSON_OUT = ROOT / 'portal/src/stars.json'
@@ -58,6 +63,14 @@ SPOTS = (4, 3)            # hiding spots for a map's first and second chest
 MIN_SPOTS = 3
 GAP = 12                  # the fewest cells between two hiding spots, where the map has room
 FAR = (0.3, 0.8)          # how far out from the waypoint each chest's spots start, as a share of the farthest cell
+# The Chronicler star's quests are the acts' one-time ones (#248): not the dailies, the ones that open a feature or
+# Reforged, which makes a fourth class. A quest counts on the map its area names, or on every floor of that dungeon.
+# These span several areas, so each counts on one: where it ends, or for one that ends in a camp, one of its maps.
+NOT_CHRONICLED = {95030}
+SPANNING_QUESTS = {91003: 'Greenwood Road', 91021: 'Emberfall Hollow', 92007: 'Windswept Wastes',
+                   92011: 'Glasstorm Wastes', 93011: 'Stormtide Coast', 93012: 'Rotmire Mangrove',
+                   94007: 'Weeping Fields', 95007: "Wyrm's Roost"}
+FLOOR = re.compile(r' F\d+$')
 TIER_LEVELS = (40, 70)    # the average monster level at which chests turn Silver, then Gold
 
 
@@ -115,6 +128,25 @@ def act_areas():
                 else:
                     areas.append((m, n, act, waypoints[m]))
     return areas + [(m, n, 6, at) for m, n, at in EVENT_MAPS] + unlocked
+
+
+def chronicle(maps):
+    """({map: [quest]}, {quest: title}): the quests each of these (map, name) pairs' Chronicler star needs."""
+    places = {}
+    for name, title in maps:
+        places.setdefault(FLOOR.sub('', title), []).append(name)
+    quests, titles = {name: [] for name, _ in maps}, {}
+    for act in json.loads(acts_build.render())['acts']:
+        for quest in act['quests']:
+            if quest['daily'] or 'feature' in quest or quest['id'] in NOT_CHRONICLED:
+                continue
+            area = FLOOR.sub('', SPANNING_QUESTS.get(quest['id'], quest['area']))
+            if area not in places:
+                raise SystemExit(f'Quest {quest["id"]} is in {area}, which has no stars: add it to SPANNING_QUESTS.')
+            titles[quest['id']] = quest['title']
+            for name in places[area]:
+                quests[name].append(quest['id'])
+    return quests, titles
 
 
 def flights(name):
@@ -217,6 +249,7 @@ def main():
             chests.append('%s,%d,%d,0\tduplicate(StarChest)\tTreasure Chest#%s_%d\t1324,8,8'
                           % (name, spots[0][0], spots[0][1], name, c))
 
+    quests, titles = chronicle([row[:2] for row in rows])
     lines = ['//===== Map Stars: the maps ===================================',
              '//= Written by deploy/stars/build.py: the maps Map Stars (stars.txt) covers, with what each star',
              "//= needs, and their chests. Don't edit it; rerun the script after adding spawns or act areas.",
@@ -234,25 +267,31 @@ def main():
         lines.append('\t$@StarMobs$[%d] = " %s ";' % (i, ' '.join(map(str, normal))))
         if bosses:
             lines.append('\t$@StarBosses$[%d] = " %s ";' % (i, ' '.join(map(str, bosses))))
+        if quests[name]:
+            lines.append('\t$@StarQuests$[%d] = "%s"; $@StarQuestCount[%d] = %d;'
+                         % (i, ' '.join(map(str, quests[name])), i, len(quests[name])))
         lines.append('\t$@StarChests[%d] = %d;' % (i, len(spot_sets)))
         for c, spots in enumerate(spot_sets):
             at = (i * 2 + c) * max(SPOTS)
             lines.append('\tsetarray $@StarSpotX[%d], %s; setarray $@StarSpotY[%d], %s; $@StarSpots[%d] = %d;'
                          % (at, ', '.join(str(s[0]) for s in spots), at, ', '.join(str(s[1]) for s in spots),
                             i * 2 + c, len(spots)))
+    lines += ['\t$@StarQuestName$[%d] = "%s";' % (quest, title) for quest, title in sorted(titles.items())]
     lines += ['\treturn;', '}', ''] + chests + ['']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
     script = SCRIPT.read_text(encoding='utf-8')
     data = {key: bestiary.number(script, name) for key, name in (
         ('elites', 'StarElites'), ('bestiary', 'StarBestiary'), ('drop', 'StarDrop'),
         ('conquerorDrop', 'StarConquerorDrop'), ('masteredDrop', 'StarMasteredDrop'), ('regionDrop', 'StarRegionDrop'),
-        ('streakStep', 'StreakStep'), ('streakMax', 'StreakMax'), ('streakMaxDevoted', 'StreakMaxDevoted'),
+        ('exp', 'StarExp'), ('streakStep', 'StreakStep'), ('streakMax', 'StreakMax'),
+        ('streakMaxDevoted', 'StreakMaxDevoted'),
         ('streakHold', 'StreakHold'), ('cardLuckMax', 'CardLuckMax'))}
     shrine = (ROOT / 'npc/custom/shrine.txt').read_text(encoding='utf-8')
     data['shrineDrop'] = int(re.search(r'\t\.Bonus = (\d+);', shrine)[1])
     data['dropCap'] = hunt_build.battle_settings()['drop_rate_cap']
+    data['quests'] = titles
     data['maps'] = [{'map': name, 'name': title, 'region': region, 'hunt': hunt, 'chests': len(spot_sets),
-                     'monsters': normal, 'bosses': bosses}
+                     'monsters': normal, 'bosses': bosses, 'quests': quests[name]}
                     for name, title, region, hunt, tier, normal, bosses, spot_sets in rows]
     JSON_OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8',
                         newline='\n')

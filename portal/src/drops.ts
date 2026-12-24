@@ -52,8 +52,7 @@ export interface DropBonuses {
 /** The account's stars' drop bonus on a map, in percent: 0 on a map without stars. */
 export function starBonus(journal: JournalData, record: JournalRecord, map: string) {
   const starMap = journal.stars.maps.find((m) => m.map === map);
-  return starMap ? mapStars(journal.stars, starMap, record.stars.get(map), record.kills,
-    (record.regions >> starMap.region & 1) === 1).drops : 0;
+  return starMap ? mapStars(journal.stars, starMap, record).drops : 0;
 }
 
 /** A character's hunting streak on a map and its drop bonus, while it lasts. */

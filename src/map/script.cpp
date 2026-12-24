@@ -274,6 +274,7 @@ struct Script_Config script_config = {
 	"OnPCStatCalcEvent", //statcalc_event_name
 	"OnPCRunCalcEvent", //runcalc_event_name
 	"OnPCJobChangeEvent", //jobchange_event_name
+	"OnPCQuestDoneEvent", //questdone_event_name
 	// NPC related
 	"OnTouch_",	//ontouch_event_name (runs on first visible char to enter area, picks another char if the first char leaves)
 	"OnTouch",	//ontouch2_event_name (run whenever a char walks into the OnTouch area)

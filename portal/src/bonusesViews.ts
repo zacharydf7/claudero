@@ -292,8 +292,7 @@ function bestiaryCard(journal: JournalData, record: JournalRecord) {
 function starsCard(journal: JournalData, record: JournalRecord) {
   const { stars } = journal;
   const regions = REGION_NAMES.map((name, region) => {
-    const maps = stars.maps.filter((map) => map.region === region).map((map) => mapStars(stars, map,
-      record.stars.get(map.map), record.kills, (record.regions >> region & 1) === 1));
+    const maps = stars.maps.filter((map) => map.region === region).map((map) => mapStars(stars, map, record));
     const drops = maps.map((map) => map.drops);
     return { name, maps, earned: maps.reduce((sum, map) => sum + map.stars.filter((s) => s.earned).length, 0),
       total: maps.reduce((sum, map) => sum + map.stars.length, 0), mastered: maps.filter((map) => map.mastered).length,
@@ -301,8 +300,9 @@ function starsCard(journal: JournalData, record: JournalRecord) {
   }).filter((region) => region.maps.length);
   return html`<section class="card"><h3>Map Stars</h3>
     <p class="muted">Each star raises every drop on its map by ${stars.drop}% (Conqueror ${stars.drop
-      + stars.conquerorDrop}%). Mastering the map adds ${stars.masteredDrop}%, and mastering every map of a region adds
-      ${stars.regionDrop}% more on all of them.</p>
+      + stars.conquerorDrop}%), and the Chronicler star adds ${stars.exp}% EXP there too. Mastering the map adds ${
+      stars.masteredDrop}% to its drops, and mastering every map of a region adds ${stars.regionDrop}% more to the drops
+      on all of them.</p>
     <ul>${regions.map((region) => html`<li${region.earned ? "" : raw(' class="left"')}><strong>${region.name}</strong>,
       ${region.earned} of ${region.total} stars, ${region.mastered} of ${region.maps.length} maps mastered: ${
         region.high ? `drops ${region.low === region.high ? "+" : "up to +"}${region.high}% on its maps`
