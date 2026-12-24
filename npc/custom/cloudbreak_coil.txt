@@ -49,9 +49,11 @@ function	script	F_CoilKill	{
 	copyarray .@aids, getarg(4), getarg(5);
 	for (.@i = 0; .@i < callfunc("F_LootRollers", getarg(5)); .@i++) {
 		attachrid .@aids[.@i];
-		if (ArmyBanner && ArmyBanner != .@army && rand(100) < $@ArmyGoodsRate)
-			makeitem callfunc("F_TradePick", $@ArmyGoods[.@army]), 1, "this", getarg(1), getarg(2), true, getcharid(0),
+		if (ArmyBanner && ArmyBanner != .@army && rand(100) < $@ArmyGoodsRate) {
+			.@item = callfunc("F_TradePick", $@ArmyGoods[.@army]);
+			makeitem .@item, callfunc("F_GardenExtra", .@item, 1), "this", getarg(1), getarg(2), true, getcharid(0),
 				$@ArmyGoodsRate * 100;
+		}
 	}
 	return;
 }

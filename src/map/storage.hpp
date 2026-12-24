@@ -111,6 +111,7 @@ bool storage_stashitem(map_session_data& sd, s_storage& stor, int32 index, int32
 int32 storage_restockitem(map_session_data& sd, s_storage& stor, t_itemid nameid, int32 amount);
 int32 storage_countplain(const s_storage& stor, t_itemid nameid); // Custom: hand-ins
 int32 storage_takeitem(map_session_data& sd, s_storage& stor, t_itemid nameid, int32 amount); // Custom: hand-ins
+bool storage_putitem(map_session_data& sd, s_storage& stor, t_itemid nameid, int32 amount); // Custom (#242)
 
 int32 compare_item(struct item *a, struct item *b);
 

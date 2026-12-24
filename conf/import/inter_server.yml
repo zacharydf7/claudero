@@ -70,3 +70,8 @@ Body:
     Name: "Locker 5"
     Table: locker5
     Max: 600
+  # The Garden Chest (npc/custom/garden.txt), which only the Gathering Garden fills
+  - ID: 10
+    Name: "Garden Chest"
+    Table: locker6
+    Max: 600

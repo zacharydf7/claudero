@@ -7,6 +7,8 @@ export const GEAR_LOCKER_SLOTS = 600;
 /** The bought lockers' storage ids ($@LockerFirst to $@LockerLast). */
 export const FIRST_LOCKER = 5;
 export const LAST_LOCKER = 9;
+/** The Garden Chest's storage id ($@GardenChest): a locker only the garden puts things in (#242). */
+export const GARDEN_CHEST = 10;
 export const LOCKER_COUNT = LAST_LOCKER - FIRST_LOCKER + 1;
 /** What a locker costs in Marks ($@LockerMarks). */
 export const LOCKER_MARKS = 250;
@@ -30,7 +32,7 @@ export const lockerNameOk = (name: string) => /^[\x20-\x39\x3b-\x5d\x5f-\x7e]{1,
 /** The storage id of the next locker the account can buy, or null once it has all of them. Lockers are bought in
  * order (F_LockerBuy). */
 export function nextLocker(lockers: Locker[]) {
-  const id = FIRST_LOCKER + lockers.length;
+  const id = FIRST_LOCKER + lockers.filter((locker) => locker.id !== GARDEN_CHEST).length;
   return id <= LAST_LOCKER ? id : null;
 }
 

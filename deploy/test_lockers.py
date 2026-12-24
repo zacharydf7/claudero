@@ -30,10 +30,17 @@ class LockerTests(unittest.TestCase):
         self.assertEqual(lockers, [(id, 'locker%d' % (id - first + 1), 100 * (steps + 1))
                                    for id in range(first, last + 1)])
 
+    def test_garden_chest_should_be_the_storage_after_the_lockers_when_given_every_place_that_names_it(self):
+        chest = self.setting('GardenChest')
+        self.assertEqual(chest, self.setting('LockerLast') + 1)
+        self.assertRegex((ROOT / 'conf/import/inter_server.yml').read_text(encoding='utf-8'),
+                         r'- ID: %d\n\s+Name: "Garden Chest"\n\s+Table: locker%d\n' % (chest, chest - self.setting('LockerFirst') + 1))
+        self.assertEqual(int(self.portal_setting('GARDEN_CHEST')), chest)
+
     def test_engine_should_size_the_scripts_lockers_when_given_storage_cpp(self):
         source = (ROOT / 'src/map/storage.cpp').read_text(encoding='utf-8')
 
-        self.assertIn('id < %d || id > %d' % (self.setting('LockerFirst'), self.setting('LockerLast')), source)
+        self.assertIn('id < %d || id > %d' % (self.setting('LockerFirst'), self.setting('GardenChest')), source)
 
     def test_portal_should_match_the_script_when_given_lockers_ts(self):
         grow = re.search(r'setarray \$@LockerGrow, ([^;]+);', self.SCRIPT)[1]

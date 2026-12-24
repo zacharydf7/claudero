@@ -25698,6 +25698,29 @@ BUILDIN_FUNC(lockerdelitem) {
 	return SCRIPT_CMD_SUCCESS;
 }
 
+// Custom (#242): lockeradditem(<item id>, <amount>, <storage id>); adds that many of the item to the storage loadstorage
+// loaded, without opening a window, for the Garden Chest (F_ChestAdd in npc/custom/garden.txt). Returns 1 when they
+// fit, 0 when they don't, or -1 when no locker may be used (script_lockerusable). Call savestorage after the last one.
+BUILDIN_FUNC(lockeradditem) {
+	map_session_data* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	t_itemid nameid = script_getnum(st, 2);
+	int32 amount = script_getnum(st, 3);
+	s_storage* stor = script_stashstorage(sd, script_getnum(st, 4), "lockeradditem");
+
+	if (stor == nullptr)
+		return SCRIPT_CMD_FAILURE;
+	if (!item_db.exists(nameid) || amount < 1) {
+		ShowError("buildin_lockeradditem: Can't add %d of item %u.\n", amount, nameid);
+		return SCRIPT_CMD_FAILURE;
+	}
+	script_pushint(st, !script_lockerusable(sd) ? -1 : storage_putitem(*sd, *stor, nameid, amount));
+	return SCRIPT_CMD_SUCCESS;
+}
+
 // Custom (#150): savestorage; saves the attached player's bag, cart and storages together, as closing a storage window
 // does, after storeitem or restockitem.
 BUILDIN_FUNC(savestorage) {
@@ -29200,6 +29223,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(getshopprice,"si"),
 	BUILDIN_DEF(lockercountitem,"ii"),
 	BUILDIN_DEF(lockerdelitem,"iii"),
+	BUILDIN_DEF(lockeradditem,"iii"),
 	BUILDIN_DEF(savestorage,""),
 	BUILDIN_DEF(unloadnpc, "s"),
 	BUILDIN_DEF(duplicate, "ssii?????"),

@@ -2228,12 +2228,6 @@
 31596,The False Chooser@NPC_HOLYATTACK,attack,189,3,1000,0,5000,yes,target,always,0,,,,,,,
 31596,The False Chooser@NPC_PIERCINGATT,attack,158,3,1000,0,5000,yes,target,always,0,,,,,,,
 31596,The False Chooser@NPC_SILENCEATTACK,attack,178,3,500,0,5000,yes,target,always,0,,,,,,,
-// The Gathering Garden's Loamgrubs and overfed plants (npc/custom/garden.txt) can't be fully dodged.
-31599,Loamgrub@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
-31602,Overfed Bloom@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
-31602,Overfed Bloom@NPC_GUIDEDATTACK,angry,172,1,5000,0,5000,no,target,always,0,,,,,,,
-31603,Overfed Crystal@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
-31603,Overfed Crystal@NPC_GUIDEDATTACK,angry,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31604,Cloudmane Cub@NPC_WINDATTACK,attack,187,1,1000,0,5000,yes,target,always,0,,,,,,,
 31604,Cloudmane Cub@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31605,Driftpetal Moth@NPC_WINDATTACK,attack,187,1,1000,0,5000,yes,target,always,0,,,,,,,

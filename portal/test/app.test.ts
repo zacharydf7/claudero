@@ -14,6 +14,7 @@ import { parseGuide } from "../src/guides.ts";
 import type { ItemUses } from "../src/items.ts";
 import { loadCrafting, type CraftingData } from "../src/crafting.ts";
 import type { HuntData } from "../src/hunt.ts";
+import { loadGarden } from "../src/garden.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
 import { loadLooks } from "../src/looks.ts";
 import { loadAtlas } from "../src/atlas.ts";
@@ -232,6 +233,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     adventures: ADVENTURES,
     paragon,
     journal: JOURNAL,
+    garden: loadGarden(),
     acts: ACTS,
     events: EVENTS,
     obtainable: OBTAINABLE,
@@ -2794,6 +2796,75 @@ test("storage_ShouldTakeBackAWaitingLockerChange_WhenItsCharacterIsOffline", asy
   const response = await post("/storage/cancel", { request: String(store.requests[0].id) }, cookie);
   assert.equal(response.status, 302);
   assert.deepEqual(store.requests.map((r) => r.kind), ["LockerKinds"]);
+});
+
+test("storage_ShouldShowTheGardenChestWithoutALockersSettings_WhenGivenAnOpenGarden", async () => {
+  const { store, get, post, signIn } = setup();
+  const cookie = await signIn();
+  store.lockers.set(2000000, [{ id: 10, name: "Garden Chest", slots: 100, kinds: 6 }]);
+  const body = await (await get("/storage?tab=10", cookie)).text();
+  assert.match(body, /harvests\s+go here/);
+  assert.match(body, /Buy a locker<\/a>/);
+  assert.doesNotMatch(body, /Quick Stash/);
+  assert.equal((await post("/storage/locker", { locker: "10", do: "name", name: "Mine" }, cookie)).status, 400);
+  // The first locker is still for sale.
+  store.marks.set(2000000, 1000);
+  await post("/storage/buy", { locker: "5" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["LockerBuy", "5"]]);
+});
+
+test("almanac_ShouldShowTheBestiary_WhenTheGardenIsNotOpen", async () => {
+  const { get, post, signIn } = setup();
+  const cookie = await signIn();
+  const body = await (await get("/journal?tab=almanac", cookie)).text();
+  assert.match(body, /tab=bestiary" class="here"/);
+  assert.doesNotMatch(body, /Almanac/);
+  assert.equal((await post("/journal/garden", { do: "water" }, cookie)).status, 404);
+});
+
+test("almanac_ShouldShowPlantsPlotsAndMaterials_WhenTheGardenIsOpen", async () => {
+  const { store, get, signIn } = setup(undefined, undefined, () => DECEMBER);
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, new Map([["#Features", [1]], ["#Compost", [0, 0, 0, 0, 0, 30]]]));
+  const plot = { compost: 5, rest: 0, water: true, beside: [26], lastPlant: 1, lastCompost: 5 };
+  store.gardens.set(2000000, { plots: [{ ...plot, plot: 2, plant: 1, ripe: DECEMBER - 5 },
+    { ...plot, plot: 3, plant: 26, water: false, ripe: DECEMBER + 4800 }, { ...plot, plot: 6, plant: 0, ripe: 0 }],
+  plants: [{ plant: 1, known: 7, notBeside: 0, notCompost: 0, notRest: 0, harvests: 9, perfect: 3 },
+    { plant: 26, known: 0, notBeside: 0, notCompost: 0b100, notRest: 0, harvests: 1, perfect: 0 }] });
+  assert.match(await (await get("/journal", cookie)).text(), /tab=almanac">Almanac<\/a>/);
+
+  const plants = await (await get("/journal?tab=almanac&plant=1", cookie)).text();
+  assert.match(plants, /4 of 72 tiers/);
+  assert.match(plants, /<h2>Twinwort<\/h2>[^]*Mastery I<\/strong>[^]*10% more of its materials[^]*3 of 10 perfect harvests/);
+  assert.match(plants, /class="unseen"[^]*?<span class="name">\?<\/span>/);
+  const rumproot = await (await get("/journal?tab=almanac&plant=26", cookie)).text();
+  assert.match(rumproot, /Compost: <span class="muted">not known yet\. Not plant<\/span>/);
+
+  const garden = await (await get("/journal?tab=almanac&view=garden", cookie)).text();
+  assert.match(garden, /<strong>Ripe<\/strong>[^]*?Neighbor: <span class="met">happy<\/span>/);
+  assert.match(garden, /Ripe in 1 hour 20 minutes, dry/);
+  assert.match(garden, /Water every plot<\/button>/);
+  assert.match(garden, /Scraps: 3 lots/);
+  // A plant the account hasn't worked out shows question marks, whatever it has.
+  assert.match(garden, /Rumproot<\/a><\/h3>[^]*?Neighbor: <span class="muted">\?<\/span>/);
+
+  assert.match(await (await get("/journal?tab=almanac&view=need&item=510", cookie)).text(), /Twinwort<\/a><\/h3>/);
+});
+
+test("almanac_ShouldSendTheGameEachChangeOnceAndTakeItBack_WhenGivenTheGardensButtons", async () => {
+  const { store, get, post, signIn } = setup();
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, new Map([["#Features", [1]]]));
+  await post("/journal/garden", { do: "water" }, cookie);
+  await post("/journal/garden", { do: "water" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[0, "Garden", "water,0"]]);
+  const body = await (await get("/journal?tab=almanac&view=garden", cookie)).text();
+  assert.match(body, /Water every plot<\/span>\s*<span class="muted">Waiting for one of your characters to log in\./);
+  const refused = await post("/journal/garden", { do: "pick", plot: "2", which: "0" }, cookie);
+  assert.equal(refused.status, 400);
+  assert.match(await refused.text(), /That change isn(&#39;|')t valid/);
+  await post("/journal/garden/cancel", { request: String(store.requests[0].id) }, cookie);
+  assert.equal(store.requests.length, 0);
 });
 
 test("accountPages_ShouldRedirectToLogin_WhenNotSignedIn", async () => {

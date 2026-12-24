@@ -1,5 +1,6 @@
 import type { IssueWithComments } from "./digest.ts";
 import type { NewFile } from "./files.ts";
+import type { GardenRecord } from "./garden.ts";
 import type { Issue, Kind, Status } from "./issues.ts";
 import type { JournalRecord } from "./journal.ts";
 
@@ -58,7 +59,7 @@ export interface WebRequest {
     | "SkillUp" | "SkillPlan" | "AlbumRegister" | "AlbumRank" | "AlbumTrade" | "AlbumSalvage"
     | "LockerBuy" | "LockerGrow" | "LockerName" | "LockerKinds" | "RestockBuy" | "LootKeep" | "RelicBuy" | "RelicDust"
     | "RelicBoots" | "CaneDust" | "UniqueRank" | "Repair" | "Crate"
-    | "AtlasTake" | "AtlasDrop";
+    | "AtlasTake" | "AtlasDrop" | "Garden";
   arg: string;
   createdAt: Date;
   state: "pending" | "done" | "refused";
@@ -242,7 +243,7 @@ export interface Sale {
 export interface ItemHolding {
   itemId: number;
   place: "storage" | "locker" | "inventory" | "cart";
-  /** The locker's storage id (4 for the Gear Locker, 5 to 9 for a bought locker) when `place` is "locker", else 0. */
+  /** The locker's storage id (4 for the Gear Locker, 5 to 9 for a bought locker, 10 for the Garden Chest) when `place` is "locker", else 0. */
   tab: number;
   /** A bought locker's name, when `place` is "locker". */
   locker?: string;
@@ -382,6 +383,8 @@ export interface Store {
   characterNumbers(accountId: number, charId: number, keys: string[]): Promise<Map<string, number>>;
   /** The account's number variables among `keys` that are set, each as its values by index (0 where unset). */
   accountNumbers(accountId: number, keys: string[]): Promise<Map<string, number[]>>;
+  /** The account's plots in the Gathering Garden and the plants in its Almanac (#242). */
+  accountGarden(accountId: number): Promise<GardenRecord>;
   /** The character's number variables among `keys` that are set, each as its values by index (0 where unset), if the
    * character is the account's. */
   characterArrays(accountId: number, charId: number, keys: string[]): Promise<Map<string, number[]>>;

@@ -23,7 +23,7 @@ import {
 import {
   corruptConfirmPage, craftingPage, fuseConfirmPage, fuseValue, pullConfirmPage, salvageConfirmPage, type BenchView,
 } from "./craftingViews.ts";
-import { BOARD_KEYS, type ActRespawn, type ActsData } from "./acts.ts";
+import { BOARD_KEYS, type ActRespawn, type ActsData, logWithFeatures } from "./acts.ts";
 import { actsPage, listedRespawns } from "./actsViews.ts";
 import { QUEST_SHOWS, questsPage, questZones } from "./questsViews.ts";
 import { CALENDAR, calendarEvents, eventState, type EventsData } from "./events.ts";
@@ -45,12 +45,14 @@ import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./f
 import type { HuntData } from "./hunt.ts";
 import { GUIDE_OPENS, type Guide } from "./guides.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
+import { compostLots, GARDEN_KEYS, type GardenData, gardenOpen, gardenRequest } from "./garden.ts";
+import { ALMANAC_PAGES, almanacTab } from "./gardenViews.ts";
 import type { JournalData } from "./journal.ts";
 import {
   bestiaryAreas, binderPanel, CODEX_KINDS, CODEX_SORTS, CODEX_STATES, elsewhereGroups, JOURNAL_SHOWS, JOURNAL_TABS,
-  journalPage, PIN_LIMIT, REGION_NAMES, type AlbumView,
+  journalFrame, journalPage, PIN_LIMIT, REGION_NAMES, type AlbumView,
 } from "./journalViews.ts";
-import { GEAR_LOCKER, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
+import { GARDEN_CHEST, GEAR_LOCKER, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
 import type { LooksData } from "./looks.ts";
 import { EQUIP_BITS } from "./calc/character.ts";
 import type { Runs } from "./calc/runs.ts";
@@ -91,6 +93,8 @@ export interface AppOptions {
   paragon: ParagonData;
   /** The bestiary's monsters and the maps with stars, from bestiary.json and stars.json. */
   journal: JournalData;
+  /** The Gathering Garden's plants and rules, from garden.json. */
+  garden: GardenData;
   /** Each act's quests, from acts.json. */
   acts: ActsData;
   /** The calendar events' quests, slow spawns and album sets, from events.json. */
@@ -154,13 +158,15 @@ const TRAINING_KINDS: WebRequest["kind"][] = ["Reset", "StatUp", "SkillUp", "Ski
   "Repair", "Crate"];
 /** The requests the Journal's Album tab sends, shows and takes back. */
 const ALBUM_KINDS: WebRequest["kind"][] = ["AlbumRegister", "AlbumRank", "AlbumTrade", "AlbumSalvage"];
+/** The requests the Almanac's garden page sends, shows and takes back. */
+const GARDEN_KINDS: WebRequest["kind"][] = ["Garden"];
 /** The game saves a character just after it marks a request done, so the page reloads this long after. */
 const SAVING_SECONDS = 5;
 
 export function createApp(options: AppOptions): Hono<Env> {
   const {
-    store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, acts, events,
-    obtainable, crafting, bonuses, skills, looks, relics, atlas, uniques, runs, guides, serverName, secret,
+    store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, garden, acts,
+    events, obtainable, crafting, bonuses, skills, looks, relics, atlas, uniques, runs, guides, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const copies = albumCopies(bonuses.album, crafting.originals);
@@ -580,7 +586,10 @@ export function createApp(options: AppOptions): Hono<Env> {
   const showJournal = async (c: Context<Env>, error: string | null = null,
     card = albumCardId(bonuses.album, c.req.query("card"))) => {
     const { accountId } = me(c);
-    const tab = error ? "album" : JOURNAL_TABS.find((t) => t === c.req.query("tab")) ?? "bestiary";
+    const open = gardenOpen(await store.accountNumbers(accountId, GARDEN_KEYS));
+    const tab = error ? "album"
+      : JOURNAL_TABS.filter((t) => t !== "almanac" || open).find((t) => t === c.req.query("tab")) ?? "bestiary";
+    if (tab === "almanac") return showAlmanac(c);
     const act = Number(c.req.query("act") ?? "-1");
     const acts = tab === "stars" ? REGION_NAMES.map((_, region) => region).slice(1)
       : tab === "album" ? [0, ...bonuses.album.sets.map((set) => set.act)] : [0, 1, 2, 3, 4, 5];
@@ -598,11 +607,60 @@ export function createApp(options: AppOptions): Hono<Env> {
     const sort = CODEX_SORTS.find((s) => s.sort === c.req.query("sort"))?.sort ?? "level";
     const search = (c.req.query("q") ?? "").trim();
     const monster = journal.bestiary.monsters.find((m) => String(m.id) === c.req.query("monster"))?.id ?? null;
-    return page(c, "Journal", journalPage(journal, database, record, streaks, { tab, act: chosen, area, show, card,
-      state, kind, search, sort, monster }, now(), { log, pins }, album), error ? 400 : 200, album?.reloadSeconds ?? 0);
+    return page(c, "Journal", journalPage(journal, database, record, streaks, { tab, gardenOpen: open, act: chosen, area,
+      show, card, state, kind, search, sort, monster }, now(), { log, pins }, album), error ? 400 : 200, album?.reloadSeconds ?? 0);
+  };
+
+  // The Journal's Almanac tab (#242), once the account has finished The Under-Gardener: its plants, its garden, or the
+  // plants for one material. A refused garden change shows the garden with its `error`.
+  const showAlmanac = async (c: Context<Env>, error: string | null = null) => {
+    const { accountId } = me(c);
+    const [numbers, plots, characters, all, record, streaks] = await Promise.all([
+      store.accountNumbers(accountId, GARDEN_KEYS), store.accountGarden(accountId), store.accountCharacters(accountId),
+      store.webRequests(accountId, REQUESTS_READ), store.accountJournal(accountId), store.accountStreaks(accountId)]);
+    if (!gardenOpen(numbers)) return c.redirect("/journal");
+    const requests = all.filter((r) => GARDEN_KINDS.includes(r.kind));
+    const reload = !error && characters.some((ch) => ch.online) && requests.some(settling) ? PENDING_REFRESH_SECONDS : 0;
+    const body = almanacTab({ page: error ? "garden" : ALMANAC_PAGES.find((p) => p === c.req.query("view")) ?? "plants",
+      data: garden, record: plots, points: numbers.get("#Compost") ?? [], given: numbers.get("#GardenGiven")?.[0] ?? 0,
+      characters, requests, error, plant: wholeNumber(c.req.query("plant")), item: wholeNumber(c.req.query("item")),
+      now: now() }, database);
+    return page(c, "Journal", journalFrame(journal, database, record, streaks, { tab: "almanac", gardenOpen: true }, now(),
+      body), error ? 400 : 200, reload);
   };
 
   app.get("/journal", (c) => showJournal(c));
+
+  // A button on the garden page: the game plants, waters, picks or lets a plant rest.
+  app.post("/journal/garden", async (c) => {
+    const { accountId } = me(c);
+    const [form, numbers, record, all] = await Promise.all([c.req.parseBody(), store.accountNumbers(accountId, GARDEN_KEYS),
+      store.accountGarden(accountId), store.webRequests(accountId, REQUESTS_READ)]);
+    if (!gardenOpen(numbers)) return notFound(c);
+    const request = gardenRequest(garden, record, compostLots(garden, numbers.get("#Compost") ?? []), form, now());
+    if (typeof request === "string") return showAlmanac(c, request);
+    const pending = all.filter((r) => r.kind === "Garden" && r.state === "pending");
+    if (pending.length >= MAX_PENDING) {
+      return showAlmanac(c, `You have ${pending.length} garden changes waiting for the game. Take some back, or try `
+        + "again once they're applied.");
+    }
+    if (!pending.some((r) => r.arg === request.arg)) await store.addWebRequest(accountId, 0, request.kind, request.arg);
+    return c.redirect("/journal?tab=almanac&view=garden#requests");
+  });
+
+  // Takes back a waiting garden change. While a character is online, the game applies them within seconds.
+  app.post("/journal/garden/cancel", async (c) => {
+    const { accountId } = me(c);
+    const id = wholeNumber((await c.req.parseBody()).request);
+    if ((await store.accountCharacters(accountId)).some((ch) => ch.online)) {
+      return showAlmanac(c, "One of your characters is online, so the game is already applying your garden changes and "
+        + "they can't be taken back.");
+    }
+    if (id === null || !await store.cancelWebRequests(accountId, 0, id, GARDEN_KINDS)) {
+      return showAlmanac(c, "That change isn't waiting anymore. Reload the page to see where it stands.");
+    }
+    return c.redirect("/journal?tab=almanac&view=garden#requests");
+  });
 
   // Pins a monster to the Bestiary's front page, up to PIN_LIMIT, or unpins it (#163), then goes back to the Journal
   // page in `back`.
@@ -915,17 +973,18 @@ export function createApp(options: AppOptions): Hono<Env> {
     const listed = acts.acts.filter((a) => act === null || a.act === act);
     const counters = listed.flatMap((a) => a.quests.flatMap((quest) => quest.counters.map((n) => n.var)));
     const dailies = listed.flatMap((a) => a.quests.flatMap((quest) => quest.daily ? [{ ...quest, day: quest.daily }] : []));
-    const [entries, numbers, board, carried, stored] = await Promise.all([
+    const [entries, numbers, board, carried, stored, features] = await Promise.all([
       character ? store.characterQuests(accountId, character.charId) : [],
       character ? store.characterNumbers(accountId, character.charId, [...counters,
         ...dailies.map((quest) => quest.day)]) : new Map<string, number>(),
       character ? store.characterArrays(accountId, character.charId, BOARD_KEYS) : new Map<string, number[]>(),
       character ? store.characterItems(accountId, character.charId, "inventory") : [],
-      store.storageItems(accountId)]);
+      store.storageItems(accountId), store.accountNumbers(accountId, ["#Features"])]);
     // The bounty boards offer a new bounty on a new day (act1_side.txt, mirage_oasis.txt), so the old one is gone.
     const renewed = new Set(dailies.filter((quest) => numbers.get(quest.day) !== gameDay(now()))
       .map((quest) => quest.id));
-    const log = entries.filter((entry) => entry.state !== 2 || !renewed.has(entry.questId));
+    const log = logWithFeatures(listed.flatMap((a) => a.quests), entries, features.get("#Features")?.[0] ?? 0)
+      .filter((entry) => entry.state !== 2 || !renewed.has(entry.questId));
     const zone = act === null ? null
       : questZones(listed[0], database).find((z) => z.zone === c.req.query("zone"))?.zone ?? null;
     const show = QUEST_SHOWS.find((s) => character && s.show === c.req.query("show"))?.show ?? "all";
@@ -942,9 +1001,10 @@ export function createApp(options: AppOptions): Hono<Env> {
     const allActs = c.req.query("respawns") === "all";
     const spawnMaps = acts.acts.filter((a) => allActs || a.act === act)
       .flatMap((a) => listedRespawns(a.respawns, database).map((r) => r.map));
-    const [log, progress, respawns] = await Promise.all([
-      character ? store.characterQuests(accountId, character.charId) : [],
+    const [entries, features, progress, respawns] = await Promise.all([
+      character ? store.characterQuests(accountId, character.charId) : [], store.accountNumbers(accountId, ["#Features"]),
       store.accountActs(accountId), store.respawnTimers([...new Set(spawnMaps)])]);
+    const log = logWithFeatures(acts.acts.flatMap((a) => a.quests), entries, features.get("#Features")?.[0] ?? 0);
     return page(c, "Acts", actsPage(acts, database, { act, characters, character, log, progress, allActs, respawns }));
   });
 
@@ -970,7 +1030,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     characters.some((ch) => ch.online && (!r.charId || ch.charId === r.charId));
 
   // The Storage page's tab `tab`: Kafra storage when it's undefined, else a storage id the account has (the
-  // Gear Locker or a bought locker), or "new" to buy a locker. After a refused locker change it shows the
+  // Gear Locker, a bought locker or the Garden Chest), or "new" to buy a locker. After a refused locker change it shows the
   // game's `error`; while a change is settling, the page reloads until the game has saved it.
   const showStorage = async (c: Context<Env>, tab: string | undefined, search = "", error: string | null = null) => {
     const { accountId } = me(c);
@@ -1015,7 +1075,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const form = await c.req.parseBody();
     const [lockers, all, characters] = await Promise.all([store.accountLockers(accountId),
       store.webRequests(accountId, REQUESTS_READ), store.accountCharacters(accountId)]);
-    const locker = lockers.find((one) => one.id === wholeNumber(form.locker));
+    const locker = lockers.find((one) => one.id === wholeNumber(form.locker) && one.id !== GARDEN_CHEST);
     if (!locker) return showStorage(c, undefined, "", "You haven't bought that locker. Reload the page and try again.");
     const pending = all.filter((r) => LOCKER_REQUESTS.includes(r.kind) && r.state === "pending");
     if (pending.length >= MAX_PENDING) {

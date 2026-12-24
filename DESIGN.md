@@ -237,14 +237,19 @@ random, so gear keeps improving between drops and there's a reason to keep every
   which nearly every rune takes, and five of the six poison herbs came only from a few monsters in the Memory Rifts. The
   item pages list the sources (deploy/items/build.py), and deploy/test_trades.py checks that every material the crafts
   take can be found. Traps are sold only: nobody crafts them.
-- The Gathering Garden (npc/custom/garden.txt, #231) grows one material exactly: a free instance of six beds, entered
-  from the Market Square. In each bed every player plants a material, and only pests killed beside a bed feed it; pests
-  left at a bed eat from it. A ripe bed can be harvested or overfed for up to twice as much, with a rising chance that
-  it gets up and has to be beaten within a minute. The pests are raised to the highest level inside as a Waystone's
-  monsters are, give no EXP and drop nothing, and a ripe bed's harvest at level 160 sells to NPCs for 8,000 zeny at
-  most, so the garden is for crafting and not for income. With it, the Catalyst Supplier stopped selling what players
-  craft or gather for it: Poison Bottles, Blank Scrolls, Poison Kits and Amoena. It keeps the elemental points, since
-  skills use those up as they are.
+- The Gathering Garden (npc/custom/garden.txt, #242, which replaced #231's free runs) is a farm without combat that the
+  whole account shares: plants take 8 hours, wait forever once they're ripe and never die. Fennel's Almanac has 38 plants
+  (deploy/garden/plants.yml), and every trade's material grows on exactly one. Each plant likes a trade beside it, a
+  compost and a way of picking, which players work out by trying. A plant's tiers give more of its materials everywhere
+  (F_GardenExtra) and save some when crafting (GARDEN_SAVE_VAR in skill_produce_mix). Neither perk is combat power, so
+  both stay outside the limit on account bonuses. Harvests go into the Garden Chest, storage 10, which only the garden
+  fills. Compost gives ordinary drops a use: a drop's points follow from its drop rate, and what an NPC shop sells makes
+  none.
+- The Under-Gardener (npc/custom/under_gardener.txt) opens the garden. It's the first quest that opens a feature: it
+  starts by itself, teaches each step once at high speed, and is over for the whole account when one character finishes
+  it. #Features has a bit for each such feature.
+- Since #231 the Catalyst Supplier doesn't sell what players craft or gather for it: Poison Bottles, Blank Scrolls,
+  Poison Kits and Amoena. It keeps the elemental points, since skills use those up as they are.
 
 ## Refining
 

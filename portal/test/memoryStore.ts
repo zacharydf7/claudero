@@ -7,6 +7,7 @@ import type {
   Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 import { monsterRecord } from "../src/drops.ts";
+import type { GardenRecord } from "../src/garden.ts";
 import { journalRecord, type AccountVariable, type JournalRecord } from "../src/journal.ts";
 import { GEAR_LOCKER, LAST_LOCKER } from "../src/lockers.ts";
 
@@ -37,6 +38,7 @@ export class MemoryStore implements Store {
   /** Characters' number variables by index, by character id. */
   characterArrayVars = new Map<number, Map<string, number[]>>();
   accountNumberVars = new Map<number, Map<string, number[]>>();
+  gardens = new Map<number, GardenRecord>();
   /** Accounts' monster variables (#Drop_, #DropX_, #DropM_ and #Loot_<monster>, #BestSlain and #CardLuck), by account
    * id. */
   monsterVars = new Map<number, AccountVariable[]>();
@@ -302,6 +304,10 @@ export class MemoryStore implements Store {
   async characterQuests(accountId: number, charId: number) {
     if (!this.characters.some((c) => c.accountId === accountId && c.charId === charId)) return [];
     return this.quests.get(charId) ?? [];
+  }
+
+  async accountGarden(accountId: number) {
+    return this.gardens.get(accountId) ?? { plots: [], plants: [] };
   }
 
   async accountNumbers(accountId: number, keys: string[]) {

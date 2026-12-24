@@ -599,23 +599,29 @@ def loot(tables):
 
 
 def trades(tables, names):
-    """Each crafting trade's rich spots, materials crate and garden harvests (trades.txt), and the trades for the
-    portal's crate card."""
+    """Each crafting trade's rich spots and materials crate (trades.txt), and the trades for the portal's crate card."""
     body = bodies('trades.txt')['Trades']
     shown = array(body, '$@TradeName$')
     spots = list(zip(*(array(body, name) for name in ('$@RichMap$', '$@RichTrade', '$@RichChance'))))
     for trade, trade_name in enumerate(shown[1:], start=1):
-        items, odds, grown = (array(body, f'$@{name}_{trade}') for name in ('TradeItem', 'TradeOdds', 'TradeGrow'))
-        for item, weight, harvest in zip(items, odds, grown, strict=True):
+        items, odds = (array(body, f'$@{name}_{trade}') for name in ('TradeItem', 'TradeOdds'))
+        for item, weight in zip(items, odds, strict=True):
             for map_name, _, chance in (spot for spot in spots if spot[1] == trade):
                 tables.sources[item].append(row('Monsters', place_name(names, map_name),
                                                 note=f'{chance * weight / sum(odds):.2g}% from any monster there'))
             tables.sources[item].append(row('Materials crate', 'Act instances, Ventures and Waystone runs',
                                             note=f'in the crate for {trade_name.lower()}'))
-            tables.sources[item].append(row('Gathering Garden', 'Fennel, Market Square',
-                                            note=f'about {harvest} from a ripe bed at level 160, more above and fewer '
-                                                 'below'))
     return [{'name': name, 'for': uses} for name, uses in zip(shown[1:], array(body, '$@TradeFor$')[1:], strict=True)]
+
+
+def garden(tables):
+    """What Fennel's own plants grow (deploy/garden/plants.yml). The wild plants and the crosses can't be found yet."""
+    for plant in json.loads((SRC / 'garden.json').read_text(encoding='utf-8'))['plants']:
+        if plant['from'] == 'Fennel':
+            for item, amount in plant['harvest']:
+                tables.sources[item].append(row('Gathering Garden', 'Fennel, Market Square',
+                                                note=f'about {amount:g} from a perfect {plant["name"]} at level 200; opens '
+                                                     'with The Under-Gardener'))
 
 
 def cash_shop(tables):
@@ -655,6 +661,7 @@ def render():
     shops(tables, names, buy)
     loot(tables)
     crates = trades(tables, names)
+    garden(tables)
     cash_shop(tables)
     data = {'uses': {str(k): v for k, v in sorted(tables.uses.items())},
             'sources': {str(k): v for k, v in sorted(tables.sources.items())}, 'trades': crates}

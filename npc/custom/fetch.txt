@@ -1,8 +1,8 @@
 //===== Fetch helpers ========================================
 //= Fetch quests, recipe NPCs and a few trades (DESIGN.md lists them) count the player's Kafra storage and bought
-//= lockers (lockers.txt) as well as the inventory, so players don't have to carry materials around. Every new hand-in
-//= should use these. They load before the other scripts in npc/custom, so those can call them by name;
-//= npc/other/gympass.txt loads earlier and uses callfunc. Closing storage refreshes quest marks
+//= lockers (lockers.txt), the Garden Chest among them, as well as the inventory, so players don't have to carry
+//= materials around. Every new hand-in should use these. They load before the other scripts in npc/custom, so those can
+//= call them by name; npc/other/gympass.txt loads earlier and uses callfunc. Closing storage refreshes quest marks
 //= (clif_parse_CloseKafra in src/map/clif.cpp).
 //============================================================
 
@@ -23,7 +23,7 @@ function	script	F_Have	{
 // With <cached> 1, the saved lockers' count found within the last 30 seconds is reused while the same locker stays
 // loaded; the loaded one always counts as it is now.
 function	script	F_LockerHave	{
-	for (.@id = $@LockerFirst; .@id <= $@LockerLast; .@id++) {
+	for (.@id = $@LockerFirst; .@id <= $@GardenChest; .@id++) {
 		if (!getd("#LockerSlots" + .@id))
 			continue;
 		.@mem = lockercountitem(getarg(0), .@id);
@@ -60,7 +60,7 @@ function	script	F_Take	{
 	.@stored = storagecountitem(.@item);
 	.@locker = .@need - countitem(.@item) - .@stored;
 	if (.@locker > 0 && .@stored >= 0) {
-		for (.@id = $@LockerFirst; .@id <= $@LockerLast && .@locker > 0; .@id++) {
+		for (.@id = $@LockerFirst; .@id <= $@GardenChest && .@locker > 0; .@id++) {
 			if (!getd("#LockerSlots" + .@id))
 				continue;
 			.@mem = lockercountitem(.@item, .@id);

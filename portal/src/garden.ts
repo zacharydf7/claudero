@@ -1,0 +1,148 @@
+// The Gathering Garden and Fennel's Almanac (npc/custom/garden.txt, #242), which deploy/garden/build.py exports to
+// garden.json.
+import { readFileSync } from "node:fs";
+import type { WebRequest } from "./store.ts";
+
+export interface GardenPlant {
+  id: number;
+  name: string;
+  /** The trade it belongs to: an index of `trades`, from 1. */
+  trade: number;
+  /** "Fennel" for a starter, a map's name for a wild plant, or a cross's two parents. */
+  from: string | [number, number];
+  /** What a harvest can be: item IDs, each with how many a perfect one gives at level 200 before perks. */
+  harvest: [number, number][];
+  /** The trade it wants beside it, its compost (from 1), and the hours it wants to rest once it's ripe. */
+  likes: [number, number, number];
+  line: string;
+  hint?: string;
+}
+
+/** garden.json. The lists that start at 1 have a null first. */
+export interface GardenData {
+  trades: string[];
+  composts: string[];
+  plants: GardenPlant[];
+  rules: { grow: number; cross: number; base: number; water: number; like: number; plotTiers: number; plotZeny: number;
+    plotX: number[]; plotY: number[]; tierNames: (string | null)[]; tierPerfect: (number | null)[];
+    tierMore: (number | null)[]; tierSave: (number | null)[]; compostNeed: (number | null)[]; };
+}
+
+/** One of the account's plots (garden_plot). `plant` is 0 for a bare one, and `ripe` a Unix time. */
+export interface Plot {
+  plot: number;
+  plant: number;
+  compost: number;
+  ripe: number;
+  /** The hours it has rested once it's ripe. */
+  rest: number;
+  water: boolean;
+  /** The plants that have stood next to it since it was planted. */
+  beside: number[];
+  lastPlant: number;
+  lastCompost: number;
+}
+
+/** What the account knows of a plant (garden_plant): a bit for each like it has worked out, in the order of
+ * GardenPlant.likes, and for each kind of like, a bit for every try that wasn't it. */
+export interface PlantRecord {
+  plant: number;
+  known: number;
+  notBeside: number;
+  notCompost: number;
+  notRest: number;
+  harvests: number;
+  perfect: number;
+}
+
+/** Everything the account has in the garden. */
+export interface GardenRecord {
+  plots: Plot[];
+  plants: PlantRecord[];
+}
+
+/** The account variables the Almanac reads: whether it's open, the compost in points and the harvests given for the
+ * next plot. */
+export const GARDEN_KEYS = ["#Features", "#Compost", "#GardenGiven"];
+/** The garden's bit of #Features, which The Under-Gardener sets for the whole account. */
+const GARDEN_FEATURE = 1;
+export const gardenOpen = (numbers: Map<string, number[]>) => ((numbers.get("#Features")?.[0] ?? 0) & GARDEN_FEATURE) > 0;
+
+export function loadGarden(): GardenData {
+  return JSON.parse(readFileSync(new URL("./garden.json", import.meta.url), "utf8")) as GardenData;
+}
+
+/** The three ways of picking, by the hours a ripe plant rests. */
+export const RESTS = [{ hours: 0, label: "at once" }, { hours: 12, label: "after half a day's rest" },
+  { hours: 24, label: "after a day's rest" }];
+
+/** The plants that can be found so far: Fennel's own. The wild ones and the crosses are still to come. */
+export const plantsToFind = (data: GardenData) => data.plants.filter((plant) => plant.from === "Fennel");
+
+/** A plant's tier on the account, from 0, not harvested yet (F_BookTier). */
+export function plantTier(data: GardenData, record: PlantRecord | undefined) {
+  if (!record?.harvests) return 0;
+  if (record.known !== 7) return 1;
+  return Math.max(2, data.rules.tierPerfect.findLastIndex((perfect) => perfect !== null && record.perfect >= perfect));
+}
+
+/** All the tiers in the account's Almanac. */
+export const bookTiers = (data: GardenData, plants: PlantRecord[]) =>
+  plants.reduce((sum, record) => sum + plantTier(data, record), 0);
+
+/** The level harvests grow with: the account's highest, and at least 100 (F_GardenLevel). */
+export const gardenLevel = (levels: number[]) => Math.max(100, ...levels);
+
+/** How many a perfect harvest gives at `level`, on average, with the plant's `more` percent (F_GardenPick). */
+export const perfectHarvest = (amount: number, level: number, more: number) =>
+  amount * (level + 10) / 210 * (100 + more) / 100;
+
+/** The bits of a plot's plant's likes that are met as it stands: its neighbor, its compost and its rest. */
+export function likesMet(data: GardenData, plot: Plot) {
+  const [neighbor, compost, rest] = data.plants[plot.plant - 1].likes;
+  return (plot.beside.some((id) => data.plants[id - 1].trade === neighbor) ? 1 : 0)
+    | (plot.compost === compost ? 2 : 0) | (plot.rest === rest ? 4 : 0);
+}
+
+/** The next plot: the tiers, harvests and zeny it takes, or null when every plot is clear (F_GardenClear). */
+export function nextPlot(data: GardenData, plots: number, given: number) {
+  const past = plots - 3;
+  if (plots >= data.rules.plotX.length) return null;
+  return { tiers: data.rules.plotTiers * past, harvests: Math.max(0, plots - 1 - given),
+    zeny: data.rules.plotZeny * past * past };
+}
+
+/** The lots of each compost the account has, from index 1. */
+export const compostLots = (data: GardenData, points: number[]) =>
+  data.rules.compostNeed.map((need, k) => (need ? Math.floor((points[k] ?? 0) / need) : 0));
+
+/** The materials the plants grow, with their plants, for "I need this". */
+export const grownBy = (data: GardenData, item: number) =>
+  plantsToFind(data).filter((plant) => plant.harvest.some(([id]) => id === item));
+
+/**
+ * The web request a form of the garden page asks for, or why the site refuses it: `form.do` "plant" puts `form.plant` in
+ * a bare plot with `form.compost` (0 for none), "water" waters every plot, "rest" lets a ripe plant rest `form.hours`,
+ * and "pick" harvests its `form.which` material, or -1 for the greenhouse. The game checks each again.
+ */
+export function gardenRequest(data: GardenData, record: GardenRecord, lots: number[], form: Record<string, unknown>,
+  now: number): { kind: WebRequest["kind"]; arg: string } | string {
+  const stale = "That change isn't valid. Reload the page and try again.";
+  if (form.do === "water") return { kind: "Garden", arg: "water,0" };
+  const plot = record.plots.find((one) => String(one.plot) === form.plot);
+  if (!plot) return stale;
+  if (form.do === "plant") {
+    const plant = record.plants.find((one) => String(one.plant) === form.plant);
+    const compost = [0, ...data.composts.map((_, k) => k + 1)].find((k) => String(k) === form.compost);
+    if (plot.plant || !plant || compost === undefined) return stale;
+    if (compost && !lots[compost]) return `You're out of ${data.composts[compost - 1]} compost.`;
+    return { kind: "Garden", arg: `plant,${plot.plot},${plant.plant},${compost}` };
+  }
+  if (!plot.plant || plot.ripe > now) return "That isn't ripe yet.";
+  if (form.do === "rest") {
+    if (plot.rest || !RESTS.slice(1).some(({ hours }) => String(hours) === form.hours)) return stale;
+    return { kind: "Garden", arg: `rest,${plot.plot},${form.hours}` };
+  }
+  const which = [-1, ...data.plants[plot.plant - 1].harvest.keys()].find((k) => String(k) === form.which);
+  return form.do === "pick" && which !== undefined ? { kind: "Garden", arg: `pick,${plot.plot},${which}` } : stale;
+}

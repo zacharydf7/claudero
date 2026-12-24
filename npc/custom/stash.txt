@@ -176,7 +176,7 @@ function	script	F_Restock	{
 		.@need[.@i] = max(0, .@want[.@i] - countitem(.@ids[.@i]));
 		.@kinds[.@i] = callfunc("F_LockerKind", .@ids[.@i]);
 	}
-	for (.@id = $@LockerFirst; .@id <= $@LockerLast; .@id++)
+	for (.@id = $@LockerFirst; .@id <= $@GardenChest; .@id++)
 		if (getd("#LockerSlots" + .@id))
 			.@sources[getarraysize(.@sources)] = .@id;
 	// Kafra storage (0) last, counted rather than measured, as in F_QuickStash.

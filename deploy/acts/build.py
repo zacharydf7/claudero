@@ -1,7 +1,7 @@
 """Writes portal/src/acts.json, the acts' quests for the portal's Quests page and the slow
 spawns for its Acts page (portal/src/acts.ts), from the game's data:
 - db/import/quest_db.yml: each act's main quests (90001 for Act 1, 90101 for Act 2 and so on) and side quests (91001
-  for Act 1, 92001 for Act 2), with their titles and the kills they count;
+  for Act 1, 92001 for Act 2) and the quests in FEATURES, with their titles and the kills they count;
 - deploy/client/quests.lua: each quest's description and the area its Summary names;
 - npc/custom/act<N>_quests.txt, act<N>_side.txt and the areas' own scripts in AREA_SCRIPTS: who gives each quest and
   where they stand (the NPC whose "!" marker waits for the quest), the items a fetch quest takes (its "?" marker's
@@ -43,6 +43,10 @@ SHARED = {5: 'BountyBoard', 6: 'WaveEvent'}
 DAILY = 5
 # The Mirage Oasis's three bounties (npc/custom/mirage_oasis.txt), also taken anew each day.
 OASIS_BOARD = 92016
+# The quests that open a feature for the whole account (F_FeatureQuests in npc/custom/under_gardener.txt), listed with the
+# act they start in: each part's giver and where they stand, and the feature's bit of #Features. They start by themselves.
+FEATURES = {1: {98001: ('Groundskeeper Bryony', 'a1_fild06', 1), 98002: ('Groundskeeper Bryony', 'a1_fild06', 1),
+                98003: ('Fennel', 'market', 1), 98004: ('Fennel', 'market', 1), 98005: ('Bryony', 'market', 1)}}
 WYRM_BOUNTY = 92024
 CANYON_CULL = 92034
 # The bounty's counter, A<act>Elites, and the elites it asks for (BountyBoard in npc/custom/act1_side.txt).
@@ -238,14 +242,16 @@ def quest(data, scripts, act, qid, kind):
     """Quest <qid> as the portal reads it, given by an NPC in <scripts>; <act> is None for an event's."""
     db, text, names, mob_ids = data
     description, summary = text.get(qid, ('', ''))
-    who = giver(scripts, act, qid)
+    feature = FEATURES.get(act, {}).get(qid)
+    who = feature[:2] if feature else giver(scripts, act, qid)
     if not who:
         raise SystemExit(f'No NPC gives quest {qid}: give it a "!" marker, or add its script to SHARED.')
     return {'id': qid, 'title': db[qid]['Title'], 'kind': kind, 'daily': day_variable(act, qid),
             'giver': who[0], 'place': names.get(who[1], who[1]), 'area': summary, 'description': description,
             'targets': [target(t, names, mob_ids) for t in db[qid].get('Targets', [])],
             'items': fetch_items(scripts, qid), 'counters': counters(scripts, act, qid) if act else [],
-            **({'jobs': board_jobs(names)} if qid == OASIS_BOARD else {})}
+            **({'jobs': board_jobs(names)} if qid == OASIS_BOARD else {}),
+            **({'feature': feature[2]} if feature else {})}
 
 
 def render():
@@ -254,7 +260,7 @@ def render():
     acts = []
     for act in range(1, ACTS + 1):
         scripts = npcs(act)
-        quests = [quest(data, scripts, act, qid, kind) for kind, ids in (('main', main_ids(act)), ('side', side_ids(act)))
+        quests = [quest(data, scripts, act, qid, kind) for kind, ids in (('main', main_ids(act)), ('side', [*side_ids(act), *FEATURES.get(act, ())]))
                   for qid in ids if qid in data[0]]
         acts.append({'act': act, 'quests': quests, 'respawns': respawns(f'a{act}_', data[2])})
     return json.dumps({'acts': acts}, indent=1, ensure_ascii=False) + '\n'

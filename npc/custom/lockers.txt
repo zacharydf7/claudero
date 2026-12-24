@@ -7,6 +7,8 @@
 //=   #LockerSlots<id>   its slots, 0 while it's locked (src/map/storage.cpp sizes the storage from it)
 //=   #LockerName<id>$   its name
 //=   #LockerKinds<id>   the kinds Quick Stash puts in it, a bit for each of $@LockerKind$ (F_LockerKind)
+//= The Garden Chest (storage 10, #242) is one more, which only the Gathering Garden fills (F_ChestAdd in garden.txt). It
+//= comes with the garden, and has the same variables, so hand-ins and Restock take from it as from the others.
 //= The camp Kafras and @locker open them and manage them (F_LockerMenu), and so does the website's Storage page, through
 //= web requests (F_WebLockerBuy and the rest, below).
 //============================================================
@@ -19,6 +21,7 @@ OnInit:
 	// The bought lockers' storage ids, as in conf/import/inter_server.yml (and src/map/storage.cpp, which sizes them).
 	$@LockerFirst = 5;
 	$@LockerLast = 9;
+	$@GardenChest = 10;
 	$@LockerMarks = 250;
 	// The zeny for each step of 100 slots, from 100 to 200 and on up to $@LockerMost.
 	setarray $@LockerGrow, 1000000, 2000000, 4000000, 8000000, 16000000;
@@ -27,7 +30,7 @@ OnInit:
 		"Costumes";
 	// The storages' tables, with the same columns as `storage`.
 	query_sql "CREATE TABLE IF NOT EXISTS `gear_locker` LIKE `storage`";
-	for (.@id = $@LockerFirst; .@id <= $@LockerLast; .@id++)
+	for (.@id = $@LockerFirst; .@id <= $@GardenChest; .@id++)
 		query_sql "CREATE TABLE IF NOT EXISTS `locker" + (.@id - $@LockerFirst + 1) + "` LIKE `storage`";
 	end;
 
@@ -57,7 +60,7 @@ function	script	F_LockerKind	{
 	return 3;
 }
 
-// F_LockerName <storage id>: a storage's name for the attached player: "the Gear Locker", or a bought locker's name.
+// F_LockerName <storage id>: a storage's name for the attached player: "the Gear Locker", or a locker's own name.
 function	script	F_LockerName	{
 	if (getarg(0) == 4)
 		return "the Gear Locker";
@@ -76,7 +79,7 @@ function	script	F_LockerFill	{
 function	script	F_OpenLocker	{
 	if (agitcheck() || agitcheck2() || getmapflag(strcharinfo(3), MF_PVP) || getmapflag(strcharinfo(3), MF_GVG))
 		dispbottom "Lockers can't be opened during the War of Emperium or on PvP and GvG maps.";
-	else if (!openstorage2(getarg(0), STOR_MODE_ALL))
+	else if (!openstorage2(getarg(0), getarg(0) == $@GardenChest ? STOR_MODE_GET : STOR_MODE_ALL))
 		dispbottom "Close your storage or shop first.";
 	return;
 }
@@ -100,6 +103,10 @@ function	script	F_LockerMenu	{
 					callfunc("F_LockerFill", .@id) + "/" + getd("#LockerSlots" + .@id) + ")";
 			}
 		.@bought = getarraysize(.@ids) - 1;
+		if (#LockerSlots10) {
+			.@ids[.@bought + 1] = $@GardenChest;
+			.@opts$[.@bought + 1] = "Garden Chest";
+		}
 		.@buy$ = .@bought <= $@LockerLast - $@LockerFirst ? "Buy a locker (" + $@LockerMarks + " Marks)" : "";
 		.@pick = select(implode(.@opts$, ":") + ":" + .@buy$ + ":" + (.@bought ? "Manage my lockers" : "") +
 			":Never mind") - 1;

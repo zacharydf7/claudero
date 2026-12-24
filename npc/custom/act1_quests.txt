@@ -21,6 +21,7 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 			}
 			callsub S_Reward, .@q;
 			completequest .@quests[.@q];
+			callfunc "F_WhereNext";
 			close;
 		}
 	}

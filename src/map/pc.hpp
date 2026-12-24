@@ -64,6 +64,8 @@ class MapGuild;
 #define ATTENDANCE_DATE_VAR "#AttendanceDate"
 #define ATTENDANCE_COUNT_VAR "#AttendanceCounter"
 #define ACHIEVEMENTLEVEL "AchievementLevel"
+// Each item's chance, in percent, that a craft doesn't use it up (#242), set by F_BookPerks in npc/custom/garden.txt
+#define GARDEN_SAVE_VAR "@GardenSave"
 // The Unix time a character's Elite Lure (#162, item 60009) runs out
 #define ELITE_LURE_VAR "EliteLure"
 

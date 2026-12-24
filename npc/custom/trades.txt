@@ -7,7 +7,7 @@
 //=   higher in later acts. A character well above the monster finds them less often (F_OverLevel).
 //= - The materials crate: a character picks a trade at a camp guide or on the portal, and from then on the chest of
 //=   every act instance, Venture and Waystone run also holds a crate of it for them (DeepChest in instances.txt).
-//= - The Gathering Garden: beds that grow exactly the material a player asks for (garden.txt).
+//= - The Gathering Garden: plants that grow them, whose perks give more of them everywhere (F_GardenExtra in garden.txt).
 //= deploy/items/build.py lists them on the item pages, and deploy/test_trades.py checks that nothing a trade's recipes
 //= take is out of reach.
 //============================================================
@@ -23,34 +23,27 @@ OnInit:
 		"Mixed Cooking and Special Pharmacy",
 		"Weapons, elemental stones and Meister devices";
 
-	// Each trade's materials, their weights in a pick (F_TradePick), and how many of each a bed in the Gathering Garden
-	// gives at level 160 (garden.txt). That harvest sells to NPCs for 8,000 zeny at most.
+	// Each trade's materials and their weights in a pick (F_TradePick)
 	// Brewing: herbs, and what Prepare Potion and Special Pharmacy need that few monsters drop. The Embryo's Seed of
 	// Life, Morning Dew of Yggdrasil and Glass Tube are the rarest.
 	setarray $@TradeItem_1[0],  509, 510, 708, 704, 1044, 7126, 929, 11621, 11622, 11623, 11624, 656, 6217, 7140, 7141, 7143;
 	setarray $@TradeOdds_1[0],   20,  20,   8,   8,   10,    8,   8,     8,     6,     6,     6,   4,    3,    2,    2,    2;
-	setarray $@TradeGrow_1[0], 60, 60, 20, 20, 30, 16, 30, 16, 12, 10, 10, 6, 6, 5, 5, 5;
 	// Poisons: Poison Kits, the six poison herbs, and what a Poison Bottle takes
 	setarray $@TradeItem_2[0], 7931, 7932, 7933, 7934, 7935, 7936, 7937, 709, 657, 937, 939, 952, 972;
 	setarray $@TradeOdds_2[0],   16,   10,    7,    7,    7,    7,    7,   6,  10,   8,   8,   8,   8;
-	setarray $@TradeGrow_2[0], 40, 30, 25, 25, 25, 25, 25, 20, 50, 50, 60, 60, 50;
 	// Runes: Elder Branches, which every rune but Lux Anima takes, Light Granules, and what single runes take
 	setarray $@TradeItem_3[0], 7939, 7938, 7069, 7099, 716, 7210, 7097, 7002, 1048, 1034, 7030, 1035, 7221, 1096, 7123;
 	setarray $@TradeOdds_3[0],   40,   20,    4,    4,   2,    5,    4,    5,    5,    4,    5,    3,    5,    4,    3;
-	setarray $@TradeGrow_3[0], 10, 10, 12, 15, 25, 15, 12, 15, 15, 30, 40, 20, 15, 15, 12;
 	// Elements: Blank Scrolls, the four points and the four elemental ores
 	setarray $@TradeItem_4[0], 7433, 6360, 6361, 6362, 6363, 990, 991, 992, 993;
 	setarray $@TradeOdds_4[0],   25,   10,   10,   10,   10,   9,   9,   9,   9;
-	setarray $@TradeGrow_4[0], 30, 60, 60, 60, 60, 15, 15, 15, 15;
 	// Cooking: what Mixed Cooking takes, and the sauces and Gun Powder of Special Pharmacy
 	setarray $@TradeItem_5[0], 6249, 6252, 6253, 6254, 6256, 6257, 6258, 6259, 6260, 7455, 7453, 6244;
 	setarray $@TradeOdds_5[0],    6,    6,    5,    6,    6,    6,    6,    6,    6,    8,    8,    8;
-	setarray $@TradeGrow_5[0], 50, 50, 50, 50, 50, 50, 14, 50, 50, 25, 25, 60;
 	// Forging: metals, the elemental stones, what a few weapons take and no act's monster drops, and Oridecon Hammers
 	// for the Meister's devices
 	setarray $@TradeItem_6[0], 998, 999, 1003, 1001, 994, 995, 996, 997, 984, 1000, 718, 726, 922, 923, 968, 615;
 	setarray $@TradeOdds_6[0],  20,  14,   14,    8,   4,   4,   4,   4,   8,    2,   2,   1,   2,   2,   1,   3;
-	setarray $@TradeGrow_6[0], 60, 14, 28, 10, 5, 5, 5, 5, 14, 3, 2, 3, 30, 12, 5, 10;
 
 	// Rich spots: the map, its trade, and the chance out of 100 that a kill there drops one of the trade's materials
 	setarray $@RichMap$,
@@ -131,7 +124,8 @@ function	script	F_WebCrate	{
 	return callfunc("F_CrateSet", .@trade);
 }
 
-// F_CrateRoll <trade>, <picks>, <item array>, <amount array>: fills the two arrays with that many picks of a trade.
+// F_CrateRoll <trade>, <picks>, <item array>, <amount array>: fills the two arrays with that many picks of a trade, and
+// what the attached player's Almanac adds.
 function	script	F_CrateRoll	{
 	freeloop(1);	// a big crate's picks run past the engine's loop limit
 	deletearray getarg(2);
@@ -145,6 +139,9 @@ function	script	F_CrateRoll	{
 		}
 		set getelementofarray(getarg(3), .@at), getelementofarray(getarg(3), .@at) + 1;
 	}
+	for (.@i = 0; .@i < getarraysize(getarg(2)); .@i++)
+		set getelementofarray(getarg(3), .@i), callfunc("F_GardenExtra", getelementofarray(getarg(2), .@i),
+			getelementofarray(getarg(3), .@i));
 	return;
 }
 

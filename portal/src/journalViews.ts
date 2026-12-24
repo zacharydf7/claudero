@@ -130,13 +130,15 @@ setInterval(tick, 1000);`;
 export const REGION_NAMES = ["", "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie", "Emberfall",
   "Glassfall", "Tidefall", "Soulfall"];
 
-export const JOURNAL_TABS = ["bestiary", "stars", "album"] as const;
+export const JOURNAL_TABS = ["bestiary", "stars", "album", "almanac"] as const;
 export type JournalTab = (typeof JOURNAL_TABS)[number];
 
 /** What the Journal page shows: its tab, and the act it's narrowed to (0 for monsters outside the acts, or the
  * Christmas set), if any. */
 export interface JournalView {
   tab: JournalTab;
+  /** Whether the account's garden is open (#242), which shows the Almanac's tab. */
+  gardenOpen: boolean;
   act: number | null;
   /** On the Bestiary tab: the act area (its map) the monsters are narrowed to, or for act 0 the elsewhereGroups
    * group (its key), if any. */
@@ -1194,19 +1196,27 @@ function albumTab(album: AlbumView, database: Database, view: JournalView) {
     <script>${raw(ALBUM_VIEW_SCRIPT)}</script>`;
 }
 
-/**
- * The Journal: the account's bestiary, Map Stars and card album, read from the game's records, and its characters'
- * hunting streaks as of their last saves. `album` is only needed on the Album tab.
- */
-export function journalPage(journal: JournalData, database: Database, record: JournalRecord, streaks: Streak[],
-  view: JournalView, nowSeconds: number, home: BestiaryHome, album?: AlbumView) {
-  const tab = (name: JournalTab, label: string) => html`<a href="/journal?tab=${name}"${view.tab === name
+/** The Journal around one tab's `body`: the account's hunting streaks as of its characters' last saves, and the tabs,
+ * with the Almanac's (almanacTab in gardenViews.ts) once `gardenOpen`. */
+export function journalFrame(journal: JournalData, database: Database, record: JournalRecord, streaks: Streak[],
+  shown: { tab: JournalTab; gardenOpen: boolean }, nowSeconds: number, body: unknown) {
+  const tab = (name: JournalTab, label: string) => html`<a href="/journal?tab=${name}"${shown.tab === name
     ? raw(' class="here" aria-current="page"') : ""}>${label}</a>`;
   return html`<style>${raw(JOURNAL_STYLE)}</style>
     ${streaksCard(journal.stars, streaks, record, database, nowSeconds)}
     <nav class="tabs" aria-label="Journal">${tab("bestiary", "Bestiary")}${tab("stars", "Map Stars")}${
-      tab("album", "Album")}</nav>
-    ${view.tab === "bestiary" ? bestiaryTab(journal.bestiary, journal.stars, database, record, view, home)
-      : view.tab === "album" ? albumTab(album!, database, view) : starsTab(journal.stars, record, view)}
+      tab("album", "Album")}${shown.gardenOpen ? tab("almanac", "Almanac") : ""}</nav>
+    ${body}
     <script>${raw(COUNTDOWN_SCRIPT)}</script>`;
+}
+
+/**
+ * The Journal's first three tabs: the account's bestiary, Map Stars and card album, read from the game's records.
+ * `album` is only needed on the Album tab.
+ */
+export function journalPage(journal: JournalData, database: Database, record: JournalRecord, streaks: Streak[],
+  view: JournalView, nowSeconds: number, home: BestiaryHome, album?: AlbumView) {
+  return journalFrame(journal, database, record, streaks, view, nowSeconds, view.tab === "bestiary"
+    ? bestiaryTab(journal.bestiary, journal.stars, database, record, view, home)
+    : view.tab === "album" ? albumTab(album!, database, view) : starsTab(journal.stars, record, view));
 }

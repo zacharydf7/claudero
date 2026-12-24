@@ -351,8 +351,10 @@ S_Roll:
 	.@i = inarray($@RichMap$, strcharinfo(3));
 	if (.@i >= 0) {
 		.@chance = $@RichChance[.@i] * 100;
-		if (rand(1000000) < .@chance * .@boost * .@rare / 100)
-			makeitem callfunc("F_TradePick", $@RichTrade[.@i]), 1, "this", .@x, .@y, true, .@owner, .@chance;
+		if (rand(1000000) < .@chance * .@boost * .@rare / 100) {
+			.@item = callfunc("F_TradePick", $@RichTrade[.@i]);
+			makeitem .@item, callfunc("F_GardenExtra", .@item, 1), "this", .@x, .@y, true, .@owner, .@chance;
+		}
 	}
 
 	// Album Pages (album.txt, #158), from custom monsters only (IDs 31000 and up: the acts' monsters).

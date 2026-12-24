@@ -32,6 +32,8 @@ export interface ActQuest {
   counters: { var: string; count: number; label: string; bits: boolean }[];
   /** The jobs its bounty board can give, [how many, of what], by number. The character's are in BOARD_KEYS. */
   jobs?: [number, string][];
+  /** For a quest that opens a feature for the whole account, the feature's bit of #Features. */
+  feature?: number;
 }
 
 /** A slow spawn on one of the act's maps: one the map server keeps respawn times for. */
@@ -64,6 +66,14 @@ export const questStory = (quest: ActQuest) => /^(.+?): /.exec(quest.title)?.[1]
 /** How many of an item a character has as the game's quest givers count it (F_Have): in its bag and Kafra storage. */
 export const heldAmount = (carried: ItemStack[], stored: ItemStack[], itemId: number) => [...carried, ...stored]
   .filter((stack) => stack.itemId === itemId).reduce((sum, stack) => sum + stack.amount, 0);
+
+/** A character's quest log, with the quests of the features the account has opened as done: its other characters never get
+ * them (F_FeatureQuests in npc/custom/under_gardener.txt). */
+export function logWithFeatures(quests: ActQuest[], log: CharacterQuest[], features: number): CharacterQuest[] {
+  const opened = quests.filter((quest) => (quest.feature ?? 0) & features);
+  return [...log.filter((entry) => !opened.some((quest) => quest.id === entry.questId)),
+    ...opened.map((quest) => ({ questId: quest.id, state: 2, counts: [] }))];
+}
 
 /** Where a character stands on a quest, with what it still needs while the quest is under way. */
 export type QuestStatus =

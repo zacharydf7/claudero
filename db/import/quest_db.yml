@@ -1156,6 +1156,18 @@ Body:
     Title: "Hat: Small Loud Heart"
   - Id: 96066
     Title: "Hat: Gossip Raven"
+  # The quests that open a feature: they start by themselves and are over for the account once one character has finished
+  # them (F_FeatureQuests in npc/custom/under_gardener.txt).
+  - Id: 98001
+    Title: "The Under-Gardener: The Packet"
+  - Id: 98002
+    Title: "The Under-Gardener: First Crop"
+  - Id: 98003
+    Title: "The Under-Gardener: What It Likes"
+  - Id: 98004
+    Title: "The Under-Gardener: Good Neighbors"
+  - Id: 98005
+    Title: "The Under-Gardener: Two Halves"
   # Notes: what a quest's clues say, in the quest log from the last clue until the quest is done (F_ClueNotes).
   - Id: 97001
     Title: "Notes: The Gardener's Journal"

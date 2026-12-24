@@ -519,6 +519,7 @@ a1_fild06,108,146,4	duplicate(GardenBed)	Garden Bed#mg4	4_EP18_HALFFLOWER
 a1_fild06,112,286,4	script	Groundskeeper Bryony	4_F_GON,{
 	while (.@step < 5 && checkquest(.Quest[.@step]) == 2)
 		.@step++;
+	callfunc "F_UnderBryony";
 	mes "[Groundskeeper Bryony]";
 	if (.@step == 5) {
 		mes "She'll be back, you know. Cut her down to the root and she only sulks. But the beds are blooming, and " +
@@ -616,7 +617,7 @@ a1_fild06,112,286,4	script	Groundskeeper Bryony	4_F_GON,{
 // S_Almanac: what each seed likes, and who carries it.
 S_Almanac:
 	mes "[Groundskeeper Bryony]";
-	mes "From the almanac, then.";
+	mes callfunc("F_UnderAfter", "Bryony");
 	for (.@i = 0; .@i < 5; .@i++) {
 		.@likes = $@MossLikes[.@i];
 		mes "^2E8B57" + $@MossSeed$[.@i] + "^000000 (" + getmonsterinfo($@MossFrom[.@i], MOB_NAME) + "): " +

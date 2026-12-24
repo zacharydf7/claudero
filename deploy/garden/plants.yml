@@ -1,0 +1,409 @@
+# The Gathering Garden's plants (#242). deploy/garden/build.py writes them for the scripts (npc/custom/garden_data.txt)
+# and the site (portal/src/garden.json); deploy/test_garden.py checks them.
+#
+# Id        its place in the account's Almanac. Never change or reuse one.
+# Trade     as in npc/custom/trades.txt
+# From      Fennel for a starter, a map's name for a wild plant, or a cross's two parents
+# Harvest   what one harvest can be, and how many a perfect one gives at level 200, before perks
+# Likes     the trade of a neighbor, a compost, and how long to let it rest once it's ripe (hours)
+# Line      Fennel's line in the Almanac, once it's found
+# Hint      a cross's hint until then
+
+- Id: 1
+  Name: Twinwort
+  Trade: Brewing
+  From: Fennel
+  Harvest:
+    - {Item: 509, Amount: 14}  # White Herb
+    - {Item: 510, Amount: 14}  # Blue Herb
+  Likes: {Neighbor: Cooking, Compost: scraps, Rest: 0}
+  Line: One stem, two opinions. Pick the one you agree with.
+
+- Id: 2
+  Name: Soothestalk
+  Trade: Brewing
+  From: Fennel
+  Harvest:
+    - {Item: 708, Amount: 9}  # Ment
+    - {Item: 704, Amount: 9}  # Aloe
+  Likes: {Neighbor: Poisons, Compost: plant, Rest: 12}
+  Line: "Smells like a nap. Don't lean on it."
+
+- Id: 3
+  Name: Jellycap
+  Trade: Brewing
+  From: Spore Hollow
+  Harvest:
+    - {Item: 7126, Amount: 3.7}  # Large Jellopy
+    - {Item: 1044, Amount: 7}  # Zenorc's Fang
+  Likes: {Neighbor: Brewing, Compost: scraps, Rest: 0}
+  Line: Poke it once. Everyone does. Twice is rude.
+
+- Id: 4
+  Name: Heartpod
+  Trade: Brewing
+  From: Weeping Fields
+  Harvest:
+    - {Item: 929, Amount: 21}  # Immortal Heart
+    - {Item: 6217, Amount: 4.3}  # Mandragora Flowerpot
+  Likes: {Neighbor: Runes, Compost: bone, Rest: 24}
+  Line: It beats faster when you walk past. I try not to read into it.
+
+- Id: 5
+  Name: Syrupcane
+  Trade: Brewing
+  From: [Twinwort, Jellycap]
+  Harvest:
+    - {Item: 11621, Amount: 15}  # Red Syrup
+    - {Item: 11622, Amount: 12}  # Yellow Syrup
+  Likes: {Neighbor: Cooking, Compost: plant, Rest: 24}
+  Line: Red and yellow at once. The bees have complained.
+  Hint: A two-headed herb beside something that wobbles.
+
+- Id: 6
+  Name: Palecane
+  Trade: Brewing
+  From: [Soothestalk, Heartpod]
+  Harvest:
+    - {Item: 11623, Amount: 7}  # White Syrup
+    - {Item: 11624, Amount: 7}  # Blue Syrup
+    - {Item: 656, Amount: 4.3}  # Awakening Potion
+  Likes: {Neighbor: Elements, Compost: magic, Rest: 12}
+  Line: I kept a cup for thirty years. Still not sure it was ready.
+  Hint: A sleepy stalk beside a beating heart.
+
+- Id: 7
+  Name: Cradlebloom
+  Trade: Brewing
+  From: [Syrupcane, Palecane]
+  Harvest:
+    - {Item: 7140, Amount: 2.4}  # Seed of Life
+    - {Item: 7141, Amount: 2.4}  # Morning Dew of Yggdrasil
+    - {Item: 7143, Amount: 2.4}  # Glass Tube
+  Likes: {Neighbor: Forging, Compost: magic, Rest: 0}
+  Line: Keep your voice down. Something in there is listening.
+  Hint: Two canes, one of them pale. Keep your voice down.
+
+- Id: 8
+  Name: Kitweed
+  Trade: Poisons
+  From: Fennel
+  Harvest:
+    - {Item: 7931, Amount: 9}  # Poison Kit
+    - {Item: 952, Amount: 14}  # Cactus Needle
+  Likes: {Neighbor: Brewing, Compost: scraps, Rest: 0}
+  Line: Comes with its own warning label. Nobody planted the label.
+
+- Id: 9
+  Name: Waspthorn
+  Trade: Poisons
+  From: Fennel
+  Harvest:
+    - {Item: 939, Amount: 14}  # Bee Sting
+    - {Item: 937, Amount: 12}  # Venom Canine
+  Likes: {Neighbor: Cooking, Compost: bone, Rest: 0}
+  Line: "It doesn't sting. It introduces itself."
+
+- Id: 10
+  Name: Gloomcap
+  Trade: Poisons
+  From: Haunted Woods
+  Harvest:
+    - {Item: 7932, Amount: 14}  # Poison Herb Nerium
+    - {Item: 7933, Amount: 12}  # Poison Herb Rantana
+  Likes: {Neighbor: Poisons, Compost: plant, Rest: 12}
+  Line: Grows best when nobody compliments it.
+
+- Id: 11
+  Name: Slowbane
+  Trade: Poisons
+  From: Gallows Heath
+  Harvest:
+    - {Item: 7934, Amount: 18}  # Poison Herb Makulata
+    - {Item: 7935, Amount: 18}  # Poison Herb Seratum
+  Likes: {Neighbor: Runes, Compost: plant, Rest: 24}
+  Line: "The slowest poison I know. I've seen snails outrun it."
+
+- Id: 12
+  Name: Ashbane
+  Trade: Poisons
+  From: [Kitweed, Gloomcap]
+  Harvest:
+    - {Item: 7936, Amount: 24}  # Poison Herb Scoporia
+    - {Item: 7937, Amount: 24}  # Poison Herb Amoena
+  Likes: {Neighbor: Forging, Compost: metal, Rest: 24}
+  Line: Burns going in and burns coming out. Wear the good gloves.
+  Hint: A box of poison left too near a gloomy mushroom.
+
+- Id: 13
+  Name: Ragepod
+  Trade: Poisons
+  From: [Waspthorn, Slowbane]
+  Harvest:
+    - {Item: 657, Amount: 24}  # Berserk Potion
+    - {Item: 972, Amount: 24}  # Karvodailnirol
+    - {Item: 709, Amount: 9}  # Izidor
+  Likes: {Neighbor: Elements, Compost: bone, Rest: 0}
+  Line: "It isn't angry. It just feels strongly about fences."
+  Hint: "Thorns beside the slowest poison there is. It won't stay slow."
+
+- Id: 14
+  Name: Runewood
+  Trade: Runes
+  From: Fennel
+  Harvest:
+    - {Item: 7939, Amount: 4.7}  # Elder Branch
+    - {Item: 7938, Amount: 4.7}  # Light Granule
+  Likes: {Neighbor: Elements, Compost: plant, Rest: 12}
+  Line: Knock before you prune. Sometimes it knocks back.
+
+- Id: 15
+  Name: Furzetail
+  Trade: Runes
+  From: Fennel
+  Harvest:
+    - {Item: 1034, Amount: 7}  # Blue Hair
+    - {Item: 7030, Amount: 9}  # Claw of Desert Wolf
+  Likes: {Neighbor: Cooking, Compost: bone, Rest: 0}
+  Line: Brush it daily or it sulks.
+
+- Id: 16
+  Name: Toothwort
+  Trade: Runes
+  From: Wolfrun Hills
+  Harvest:
+    - {Item: 7002, Amount: 7}  # Ogre Tooth
+    - {Item: 1035, Amount: 9}  # Dragon Canine
+  Likes: {Neighbor: Runes, Compost: bone, Rest: 12}
+  Line: Count your fingers. Count its teeth. Compare.
+
+- Id: 17
+  Name: Shellflower
+  Trade: Runes
+  From: Wreckers' Coast
+  Harvest:
+    - {Item: 1096, Amount: 3.5}  # Round Shell
+    - {Item: 1048, Amount: 3.5}  # Horrendous Hair
+  Likes: {Neighbor: Brewing, Compost: scraps, Rest: 0}
+  Line: "Hold it to your ear and you'll hear a very confused sea."
+
+- Id: 18
+  Name: Rustvine
+  Trade: Runes
+  From: [Runewood, Shellflower]
+  Harvest:
+    - {Item: 7069, Amount: 12}  # Destroyed Armor
+    - {Item: 7221, Amount: 14}  # Tangled Chains
+    - {Item: 7210, Amount: 14}  # Armor Piece of Dullahan
+  Likes: {Neighbor: Forging, Compost: metal, Rest: 24}
+  Line: "Somebody's armor went missing. I'm not saying where it went."
+  Hint: Old wood and an empty shell. Mind your armor.
+
+- Id: 19
+  Name: Scrawlvine
+  Trade: Runes
+  From: [Furzetail, Toothwort]
+  Harvest:
+    - {Item: 7099, Amount: 7}  # Worn-out Magic Scroll
+    - {Item: 716, Amount: 12}  # Red Gemstone
+  Likes: {Neighbor: Poisons, Compost: magic, Rest: 0}
+  Line: It writes all night. The spelling is terrible.
+  Hint: Soft fur beside sharp teeth. Leave some paper out.
+
+- Id: 20
+  Name: Wyrmleaf
+  Trade: Runes
+  From: [Rustvine, Toothwort]
+  Harvest:
+    - {Item: 7123, Amount: 12}  # Dragon Skin
+    - {Item: 7097, Amount: 12}  # Burning Heart
+  Likes: {Neighbor: Elements, Compost: magic, Rest: 24}
+  Line: "Warm to the touch. Don't ask why. Don't ask it, either."
+  Hint: Rust and teeth together make something bigger.
+
+- Id: 21
+  Name: Spellreed
+  Trade: Elements
+  From: Fennel
+  Harvest:
+    - {Item: 7433, Amount: 14}  # Blank Scroll
+  Likes: {Neighbor: Runes, Compost: scraps, Rest: 12}
+  Line: "Blank on both sides. That's the good part."
+
+- Id: 22
+  Name: Paintwort
+  Trade: Elements
+  From: Fennel
+  Harvest:
+    - {Item: 6360, Amount: 14}  # Scarlet Point
+    - {Item: 6361, Amount: 14}  # Indigo Point
+  Likes: {Neighbor: Brewing, Compost: magic, Rest: 0}
+  Line: Red in the morning, blue at night, on your sleeves by noon.
+
+- Id: 23
+  Name: Limeling
+  Trade: Elements
+  From: Mirage Oasis
+  Harvest:
+    - {Item: 6362, Amount: 14}  # Yellow Wish Point
+    - {Item: 6363, Amount: 14}  # Lime Green Point
+  Likes: {Neighbor: Cooking, Compost: plant, Rest: 0}
+  Line: Sour enough to make a Poring frown.
+
+- Id: 24
+  Name: Cinderbell
+  Trade: Elements
+  From: Einherjar Forge
+  Harvest:
+    - {Item: 990, Amount: 7}  # Red Blood
+    - {Item: 991, Amount: 7}  # Crystal Blue
+  Likes: {Neighbor: Forging, Compost: metal, Rest: 12}
+  Line: Ring it in winter. Not indoors.
+
+- Id: 25
+  Name: Galegrass
+  Trade: Elements
+  From: [Paintwort, Limeling]
+  Harvest:
+    - {Item: 992, Amount: 7}  # Wind of Verdure
+    - {Item: 993, Amount: 7}  # Green Live
+  Likes: {Neighbor: Poisons, Compost: magic, Rest: 0}
+  Line: "Tie it down, or you'll be visiting it next door."
+  Hint: Paint a lime and stand well back.
+
+- Id: 26
+  Name: Rumproot
+  Trade: Cooking
+  From: Fennel
+  Harvest:
+    - {Item: 6249, Amount: 24}  # Savage Meat
+    - {Item: 6254, Amount: 24}  # Beef Head
+  Likes: {Neighbor: Forging, Compost: bone, Rest: 12}
+  Line: "Dig slowly. It thinks it's a cow."
+
+- Id: 27
+  Name: Saucepot
+  Trade: Cooking
+  From: Fennel
+  Harvest:
+    - {Item: 7455, Amount: 18}  # Spicy Sauce
+    - {Item: 7453, Amount: 18}  # Sweet Sauce
+  Likes: {Neighbor: Brewing, Compost: scraps, Rest: 24}
+  Line: "Already seasoned. I've stopped asking how."
+
+- Id: 28
+  Name: Frostmint
+  Trade: Cooking
+  From: Adderstone Gulch
+  Harvest:
+    - {Item: 6253, Amount: 12}  # Cold Ice
+    - {Item: 6256, Amount: 12}  # Ice Piece
+    - {Item: 6257, Amount: 12}  # Ice Crystal
+  Likes: {Neighbor: Elements, Compost: magic, Rest: 0}
+  Line: Good in tea, if you like your tea in one piece.
+
+- Id: 29
+  Name: Grabfern
+  Trade: Cooking
+  From: Strangler's Path
+  Harvest:
+    - {Item: 6259, Amount: 12}  # Drosera Tentacle
+    - {Item: 6260, Amount: 12}  # Petite's Tail
+  Likes: {Neighbor: Poisons, Compost: scraps, Rest: 0}
+  Line: It only wants a hug. It wants it now.
+
+- Id: 30
+  Name: Bloodbeet
+  Trade: Cooking
+  From: [Rumproot, Grabfern]
+  Harvest:
+    - {Item: 6252, Amount: 36}  # Blood Of Wolf
+    - {Item: 6258, Amount: 10}  # Comodo Tropical Fruit
+  Likes: {Neighbor: Runes, Compost: bone, Rest: 12}
+  Line: "Stains everything. I own one shirt and it's this color."
+  Hint: "A root that thinks it's a cow, and a fern that wants to hold it."
+
+- Id: 31
+  Name: Powderpuff
+  Trade: Cooking
+  From: [Saucepot, Frostmint]
+  Harvest:
+    - {Item: 6244, Amount: 28}  # Gun Powder
+  Likes: {Neighbor: Cooking, Compost: metal, Rest: 0}
+  Line: No candles in this row. I mean it.
+  Hint: "Hot sauce and cold mint. Don't light anything."
+
+- Id: 32
+  Name: Ironroot
+  Trade: Forging
+  From: Fennel
+  Harvest:
+    - {Item: 998, Amount: 43}  # Iron
+    - {Item: 1003, Amount: 20}  # Coal
+  Likes: {Neighbor: Elements, Compost: metal, Rest: 24}
+  Line: "Water it and it rusts. Don't, and it complains."
+
+- Id: 33
+  Name: Hornbean
+  Trade: Forging
+  From: Fennel
+  Harvest:
+    - {Item: 922, Amount: 14}  # Orc's Fang
+    - {Item: 923, Amount: 6}  # Evil Horn
+  Likes: {Neighbor: Cooking, Compost: bone, Rest: 12}
+  Line: Plant it facing away from the path.
+
+- Id: 34
+  Name: Starflower
+  Trade: Forging
+  From: Windscar Heights
+  Harvest:
+    - {Item: 1001, Amount: 4.7}  # Star Dust
+    - {Item: 1000, Amount: 1.4}  # Star Crumb
+  Likes: {Neighbor: Runes, Compost: magic, Rest: 12}
+  Line: Fell up, as far as I can tell.
+
+- Id: 35
+  Name: Anvilbean
+  Trade: Forging
+  From: Sun King's Descent F1
+  Harvest:
+    - {Item: 615, Amount: 7}  # Oridecon Hammer
+    - {Item: 968, Amount: 3.6}  # Heroic Emblem
+  Likes: {Neighbor: Forging, Compost: metal, Rest: 24}
+  Line: One bean to a wheelbarrow. I learned that with my foot.
+
+- Id: 36
+  Name: Steelstalk
+  Trade: Forging
+  From: [Ironroot, Anvilbean]
+  Harvest:
+    - {Item: 999, Amount: 10}  # Steel
+    - {Item: 984, Amount: 10}  # Oridecon
+  Likes: {Neighbor: Brewing, Compost: metal, Rest: 12}
+  Line: I broke three saws on it. Then I made a saw out of it.
+  Hint: The heaviest root and the heaviest bean.
+
+- Id: 37
+  Name: Fourheart
+  Trade: Forging
+  From: [Hornbean, Starflower]
+  Harvest:
+    - {Item: 994, Amount: 2.4}  # Flame Heart
+    - {Item: 995, Amount: 2.4}  # Mystic Frozen
+    - {Item: 996, Amount: 2.4}  # Rough Wind
+    - {Item: 997, Amount: 2.4}  # Great Nature
+  Likes: {Neighbor: Elements, Compost: magic, Rest: 0}
+  Line: Four elements, one stem, no agreement.
+  Hint: Horns beside a star. Four ways to argue.
+
+- Id: 38
+  Name: Jewelweed
+  Trade: Forging
+  From: [Steelstalk, Fourheart]
+  Harvest:
+    - {Item: 718, Amount: 1.9}  # Garnet
+    - {Item: 726, Amount: 2.9}  # Sapphire
+  Likes: {Neighbor: Poisons, Compost: scraps, Rest: 24}
+  Line: A weed, the neighbors said. The neighbors rent now.
+  Hint: Two crosses, crossed. Steel that has found its heart.

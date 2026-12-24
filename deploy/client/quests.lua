@@ -2902,3 +2902,47 @@ QuestInfoList[97037] = {
 	},
 	Summary = "The Kings' Road"
 }
+QuestInfoList[98001] = {
+	Title = "The Under-Gardener: The Packet",
+	Description = {
+		"A packet of seeds has come to Mossgate Gardens in Act 1, addressed to \"the under-gardener\". There hasn't been one for 30 years. Groundskeeper Bryony has it, about 85 cells northeast of the waypoint. Without the waypoint, take Spore Hollow's southeast exit."
+	},
+	Summary = "Mossgate Gardens"
+}
+QuestInfoList[98002] = {
+	Title = "The Under-Gardener: First Crop",
+	Description = {
+		"Take Bryony's packet to Fennel in the Market Square (@market). In the greenhouse, plant the Twinwort, water it, and pick it once it's ripe, about a minute later. Then talk to Fennel."
+	},
+	Summary = "The Market Square"
+}
+QuestInfoList[98003] = {
+	Title = "The Under-Gardener: What It Likes",
+	Description = {
+		"Grow a perfect Twinwort in Fennel's greenhouse, with the right neighbor, the right compost and the right way of picking. You can try as often as you like. Then talk to Fennel.",
+		"- \"Twinwort is happiest beside something bound for the pot.\"",
+		"- \"Feed it odds and ends. Give it anything good and it gets ideas.\"",
+		"- \"Pick it the moment it's ripe. Left alone, it argues with itself.\"",
+		"Kitweed is for Poisons, Rumproot for Cooking and Hornbean for Forging."
+	},
+	Summary = "The Gathering Garden"
+}
+QuestInfoList[98004] = {
+	Title = "The Under-Gardener: Good Neighbors",
+	Description = {
+		"Plant Twinwort, Kitweed, Rumproot and Hornbean in the four plots of Fennel's greenhouse, so that each one is beside something it likes. Corners don't count. Bryony's there if you're stuck.",
+		"- \"Twinwort is happiest beside something bound for the pot.\"",
+		"- \"Kitweed likes to be near a brewer's herbs. It wants to feel useful.\"",
+		"- \"Rumproot settles down beside anything that'll meet a hammer one day.\"",
+		"- \"Hornbean goes wherever the kitchen goes.\"",
+		"Twinwort is for Brewing, Kitweed for Poisons, Rumproot for Cooking and Hornbean for Forging."
+	},
+	Summary = "The Gathering Garden"
+}
+QuestInfoList[98005] = {
+	Title = "The Under-Gardener: Two Halves",
+	Description = {
+		"Talk to Bryony in Fennel's greenhouse, and settle who keeps the almanac."
+	},
+	Summary = "The Gathering Garden"
+}

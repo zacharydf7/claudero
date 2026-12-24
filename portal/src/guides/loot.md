@@ -83,8 +83,8 @@ Brewing, Poisons, Runes, Elements, Cooking and Forging. There are three good way
   Waystone tier hold 32, plus 2 for each tier: Waystone runs, Empowered Ventures and the endgame Ventures (in the
   Labyrinth, only the last chest has a crate). You still get a crate when the day's bonus rewards are used up. In act
   instances and ordinary Ventures, it shrinks like the rest of the chest once you're past the run's levels.
-- **The Gathering Garden:** plant exactly the material you need in Fennel's greenhouse in the Market Square. The
-  [garden guide](/guide/garden) explains how to make it grow.
+- **The Gathering Garden:** grow the materials you need in Fennel's greenhouse in the Market Square. The [garden
+  guide](/guide/garden) says how to open it and what plants like.
 
 ## Gear and bonuses
 

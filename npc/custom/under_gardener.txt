@@ -1,0 +1,578 @@
+//===== The Under-Gardener ===================================
+//= The quest that opens the Gathering Garden (garden.txt) and the Almanac (#242), 98001 to 98005. It turns up in the
+//= quest log by itself (F_FeatureQuests, from acts.txt and boons.txt), and once one character has finished it, none of
+//= the account's others get it: #Features has a bit for each feature that opens this way, 1 for the garden.
+//= Until then the account's garden is the quest's: plants ripen in a minute, and rest for seconds (F_GardenHours).
+//= 1. The Packet (98001): Bryony in Mossgate Gardens has seeds for Fennel in the Market Square.
+//= 2. First Crop (98002): plant, water and pick Twinwort.
+//= 3. What It Likes (98003): a perfect Twinwort, from a page of Bryony's half of the almanac.
+//= 4. Good Neighbors (98004): four plants in four plots, all happy at once. The layout is the garden's own ('Puzzle and
+//=    'Layout in the instance), not in garden_plot.
+//= 5. Two Halves (98005): who keeps the almanac (#AlmanacHome: 1 Bryony, 2 Fennel), and the first trade.
+//= UnderSaid is the last part whose opening scene the character has heard.
+//============================================================
+
+// F_FeatureQuests: gives the attached character The Packet once they've finished The Rotwood Den (90002) or are level 20,
+// unless their account's garden is open, which takes the quest away again. The login event can run before the quest log
+// has loaded, when every quest reads -1, so a character without The Road Out is left alone.
+function	script	F_FeatureQuests	{
+	if (checkquest(90001) == -1)
+		return;
+	for (.@q = 98001; .@q <= 98005; .@q++) {
+		if (checkquest(.@q) == -1)
+			continue;
+		.@has = true;
+		if (callfunc("F_GardenOpen") && checkquest(.@q) != 2)
+			erasequest .@q;
+	}
+	if (.@has || callfunc("F_GardenOpen") || (BaseLevel < 20 && checkquest(90002) != 2))
+		return;
+	setquest 98001;
+	dispbottom "A packet of seeds is waiting in Mossgate Gardens. Your quest log says where.", 0x99DD77;
+	return;
+}
+
+// F_Page "<name>", "<text>"{, <last>}: one page of dialog. <last> 1 leaves it open for what follows.
+function	script	F_Page	{
+	if (getarg(0) != "")
+		mes "[" + getarg(0) + "]";
+	mes getarg(1);
+	if (!getarg(2, 0))
+		next;
+	return;
+}
+
+// F_UnderPart: the part of the quest the attached character is on, 1 to 5, or 0. Once the garden's open it's 0
+// even if the quest is still in the log, as after another character finished it.
+function	script	F_UnderPart	{
+	if (callfunc("F_GardenOpen"))
+		return 0;
+	for (.@q = 5; .@q && checkquest(98000 + .@q) != 1; .@q--);
+	return .@q;
+}
+
+// F_UnderNext <part>: finishes the part, and starts the next.
+function	script	F_UnderNext	{
+	completequest 98000 + getarg(0);
+	setquest 98001 + getarg(0);
+	callfunc "F_UnderMarks";
+	questinfo_refresh;
+	return;
+}
+
+// F_UnderMarks: marks on the attached player's minimap to whoever is next, and to the way there.
+function	script	F_UnderMarks	{
+	.@part = callfunc("F_UnderPart");
+	switch (inarray(getvariableofnpc(.Map$, "UnderGardener"), strcharinfo(3))) {
+	case 0:
+		viewpoint .@part == 1 ? 1 : 2, 353, 14, 230, 0xBB77FF;
+		break;
+	case 1:
+		viewpoint .@part == 1 ? 1 : 2, 112, 286, 230, 0xBB77FF;
+		break;
+	case 2:
+		viewpoint .@part > 1 ? 1 : 2, 154, 99, 230, 0xBB77FF;
+	}
+	return;
+}
+
+-	script	UnderGardener	-1,{
+OnPCLoadMapEvent:
+	callfunc "F_UnderMarks";
+	.@id = callfunc("F_GardenId");
+	if (.@id && strcharinfo(3) == instance_mapname("garden", .@id))
+		callfunc "F_UnderGarden";
+	end;
+
+OnInit:
+	setarray .Map$, "a1_fild02", "a1_fild06", "market";	// Spore Hollow, Mossgate Gardens and the Market Square
+	end;
+}
+
+// F_UnderAfter "<name>": what Bryony or Fennel says once the garden's open.
+function	script	F_UnderAfter	{
+	if (getarg(0) == "Fennel")
+		return #AlmanacHome == 1 ? "Bryony writes every week. Mostly corrections." :
+			"Bryony was here yesterday. She measured the shelf.";
+	return #AlmanacHome == 2 ? "From memory, then. The book's at Fennel's, and it has its own shelf." :
+		"From the almanac, then. " + (#AlmanacHome ? "All of it, this time." : "");
+}
+
+// F_UnderFull: what a perfect harvest of Twinwort gives the attached player.
+function	script	F_UnderFull	{
+	return (getd("$@PlantGives_1[0]") * (callfunc("F_GardenLevel") + 10) + 1050) / 2100;
+}
+
+//===== Bryony, in Mossgate Gardens ==========================
+// F_UnderBryony: Groundskeeper Bryony's side of the first part (mossgate.txt), with her other work behind a menu. Returns
+// when the player wants that.
+function	script	F_UnderBryony	{
+	.@part = callfunc("F_UnderPart");
+	if (!.@part)
+		return;
+	.@who$ = "Groundskeeper Bryony";
+	if (.@part > 3) {
+		callfunc "F_Page", .@who$, "I'm just getting my coat. You go on ahead.", 1;
+		close;
+	}
+	callfunc "F_Page", .@who$, .@part > 1 ? "Have you been to see Fennel?" : checkquest(91088) == -1 ? "If you're here " +
+		"about the seeds, you're the first who's asked." : "You again. Good. You've got legs, and I've got a delivery.", 1;
+	switch (select("The seeds for the under-gardener", "The garden", "Nothing today")) {
+	case 2:
+		next;
+		return;
+	case 3:
+		close;
+	}
+	next;
+	if (.@part > 1) {
+		callfunc "F_Page", .@who$, "The ^0000FFMarket Square^000000, beside the Catalyst Supplier. And I do want that page " +
+			"back.", 1;
+		close;
+	}
+	callfunc "F_Page", .@who$, "One packet of seeds, for \"the under-gardener, Mossgate\". We haven't had an " +
+		"under-gardener in thirty years. The postman was very sorry about the delay.", 1;
+	if (select("Who was the under-gardener?:Where do I take it?") == 1) {
+		next;
+		callfunc "F_Page", .@who$, "^0000FFFennel^000000. Talented, stubborn, and wrong about herbs. We had one bed left " +
+			"to plant. I said white, Fennel said blue, and it got loud.";
+		callfunc "F_Page", .@who$, "There was only one almanac, and by the end of the day we had half each. Mine says what " +
+			"every plant ^0000FFlikes^000000. Fennel's says how to ^0000FFbreed^000000 new ones.";
+	} else
+		next;
+	callfunc "F_Page", .@who$, "Fennel has a greenhouse in the ^0000FFMarket Square^000000 now. I'm told the plants get up " +
+		"and leave. That's what happens when nobody asks them what they want.";
+	callfunc "F_Page", .@who$, "Take this too. It's the page about what's in the packet. One page, mind, and I want it back.";
+	callfunc "F_UnderNext", 1;
+	callfunc "F_Page", "", "^777777You put away the packet and the page.^000000", 1;
+	close;
+}
+
+//===== Fennel ===============================================
+// F_UnderFennel: Fennel, in the Market Square and in the greenhouse, until the garden is open.
+function	script	F_UnderFennel	{
+	.@part = callfunc("F_UnderPart");
+	if (strcharinfo(3) != "market") {
+		callfunc "F_UnderInside", .@part;
+		end;
+	}
+	if (.@part < 2) {
+		callfunc "F_Page", "Fennel", "The garden's closed. The plants kept getting up and leaving. I'm starting again, once " +
+			"I know what they want.";
+		callfunc "F_Page", "Fennel", "The only one who ever knew was ^0000FFBryony^000000, the groundskeeper at " +
+			"^0000FFMossgate Gardens^000000. I can't ask her. You could.", 1;
+		if (!.@part)
+			mes "^777777The Under-Gardener starts at level 20, or after The Rotwood Den.^000000";
+		close;
+	}
+	if (UnderSaid < 2) {
+		callfunc "F_Page", "Fennel", "Is that for me?";
+		callfunc "F_Page", "", "^777777Fennel reads the address twice.^000000";
+		callfunc "F_Page", "Fennel", "\"The under-gardener.\" Nobody's called me that in a long time. Bryony sent you, " +
+			"didn't she? How is she?", 1;
+		.@pick = select("Still annoyed:She wants her page back");
+		next;
+		callfunc "F_Page", "Fennel", .@pick == 1 ? "Good. She only gets annoyed when she's well." :
+			"That's her. She's well, then.";
+		callfunc "F_Page", "Fennel", "^0000FFTwinwort^000000! I ordered this. The catalog said to allow six weeks.";
+		callfunc "F_Page", "", "^777777A slip of paper falls out of the packet. Fennel pockets it before you can read " +
+			"it.^000000";
+		callfunc "F_Page", "Fennel", "Only the receipt. Come in, and mind the step.", 1;
+		UnderSaid = 2;
+		// The account's four plots, its first plant and its chest
+		for (.@i = 0; .@i < getarraysize($@PlotFirst); .@i++)
+			query_sql "INSERT IGNORE INTO `garden_plot` (`account_id`, `plot`) VALUES (" + getcharid(3) + ", "
+				+ $@PlotFirst[.@i] + ")";
+		if (!@BookFound[1])
+			callfunc "F_BookSave", 1;
+		#LockerSlots10 = 100;
+		#LockerKinds10 = 6;	// Restock looks there for supplies and materials
+		#LockerName10$ = "Garden Chest";
+	} else
+		callfunc "F_Page", "Fennel", "Come in, and mind the step.", 1;
+	close2;
+	callfunc "F_GardenEnter";
+	return;
+}
+
+// F_UnderInside <part>: Fennel in the greenhouse.
+function	script	F_UnderInside	{
+	.@part = getarg(0);
+	if (!.@part) {
+		callfunc "F_Page", "Fennel", "You're early. Come in through the front, would you?", 1;
+		close2;
+		warp "market", 153, 97;
+		end;
+	}
+	if (.@part == 2) {
+		if (@BookHarvests[1]) {
+			callsub S_Page;
+			end;
+		}
+		callfunc "F_GardenPlots";
+		for (.@p = 0; .@p < getarraysize($@PlotX) && !.@twin; .@p++)
+			if (@PlotOpen[.@p] && @PlotPlant[.@p])
+				.@twin = @PlotRipe[.@p] <= gettimetick(2) ? 3 : @PlotWater[.@p] ? 2 : 1;
+		if (!.@twin)
+			callfunc "F_Page", "Fennel", "Four plots. There are more under all that, but four's plenty to start. ^0000FFPlant " +
+				"the Twinwort^000000 in any of them. You'll never run out of seeds: once you've found a plant, you can always " +
+				"grow it.", 1;
+		else
+			callfunc "F_Page", "Fennel", .@twin == 1 ? "It's thirsty. The can's right there." : .@twin == 2 ? "Give it a " +
+				"minute. Don't stare at it, it doesn't help. I've checked." : "It's ready. White or blue, and I'm not going " +
+				"to say a word.", 1;
+		close;
+	}
+	if (.@part == 3) {
+		if (@BookPerfect[1]) {
+			callsub S_Mail;
+			end;
+		}
+		callfunc "F_Page", "Fennel", "Something a cook would want growing next to it, odds and ends to eat, and no waiting " +
+			"around. I've got it by heart now.", 1;
+		close;
+	}
+	callfunc "F_Page", "Fennel", .@part == 4 ? "Kitweed and Hornbean will fight if you put them together. ^777777A look at " +
+		"Bryony.^000000 I'm told they'll be fine." : "Go on. She's waiting for you, and so am I.", 1;
+	close;
+
+// S_Page: the first crop's in, and the page is read.
+S_Page:
+	callfunc "F_Page", "Fennel", "That page. You'd better read it to me. The last time I held one of those, it tore.";
+	callfunc "F_Page", "", "^777777You read Bryony's page aloud.^000000";
+	mes "Twinwort is happiest beside something ^0000FFbound for the pot^000000.";
+	mes "Feed it ^0000FFodds and ends^000000. Give it anything good and it gets ideas.";
+	mes "Pick it ^0000FFthe moment it's ripe^000000. Left alone, it argues with itself.";
+	next;
+	callfunc "F_Page", "Fennel", "It wants company? All this time I've been giving them space.";
+	callfunc "F_Page", "Fennel", "Here, three more. ^0000FFKitweed's^000000 for poisoners, ^0000FFRumproot's^000000 for cooks " +
+		"and ^0000FFHornbean's^000000 for smiths. Put the right one in the next plot, up, down or sideways. Corners don't " +
+		"count.";
+	callfunc "F_Page", "Fennel", "Then there's ^0000FFcompost^000000. I make it from what monsters drop, in five kinds. Pick " +
+		"one when you plant. Today it's on me.", 1;
+	callfunc "F_UnderNext", 2;
+	setarray .@more, 8, 26, 33;	// Kitweed, Rumproot and Hornbean
+	for (.@i = 0; .@i < 3; .@i++)
+		if (!@BookFound[.@more[.@i]])
+			callfunc "F_BookSave", .@more[.@i];
+	if (select("What goes into each kind?:I'm ready") == 1) {
+		next;
+		callfunc "F_Page", "Fennel", $@CompostFrom$[1] + " " + $@CompostFrom$[2] + " " + $@CompostFrom$[3];
+		callfunc "F_Page", "Fennel", $@CompostFrom$[4] + " " + $@CompostFrom$[5] + " Ten Jellopies make one lot.", 1;
+	}
+	close;
+
+// S_Mail: the perfect Twinwort goes home, and Bryony comes.
+S_Mail:
+	callfunc "F_Page", "Fennel", "I'm sending that page home, with one of these pressed inside. Then nobody can say I never " +
+		"wrote.", 1;
+	mes "^777777Fennel goes out to mail it and comes back. A minute later, somebody knocks.^000000";
+	callfunc "F_UnderNext", 3;
+	callfunc "F_UnderGarden";
+	close;
+}
+
+// F_UnderGarden: sets the greenhouse up for the attached character's part: Bryony's in it from the fourth, and the fourth
+// has a layout of its own.
+function	script	F_UnderGarden	{
+	.@part = callfunc("F_UnderPart");
+	.@id = callfunc("F_GardenId");
+	if (.@part > 3)
+		cloakoffnpcself instance_npcname("Bryony#garden", .@id);
+	else
+		cloakonnpcself instance_npcname("Bryony#garden", .@id);
+	if (.@part > 3 && !getinstancevar('Puzzle, .@id)) {
+		query_sql "UPDATE `garden_plot` SET `plant` = 0, `beside` = 0 WHERE `account_id` = " + getcharid(3);
+		setinstancevar 'Puzzle, 1, .@id;
+	}
+	callfunc "F_GardenDone";
+	return;
+}
+
+//===== The plots ============================================
+// F_UnderPlot <plot>: a plot during the quest, but for What It Likes, which works like the garden (garden.txt).
+function	script	F_UnderPlot	{
+	.@p = getarg(0);
+	.@part = callfunc("F_UnderPart");
+	callfunc "F_GardenPlots";
+	mes "[Planting Bed]";
+	if (!@PlotOpen[.@p] || !.@part) {
+		mes "Weeds, broken glass and something that used to be a wheelbarrow.";
+		close;
+	}
+	if (.@part > 3) {
+		callfunc "F_UnderLayout", .@p, .@part;
+		close;
+	}
+	if (@BookHarvests[1]) {
+		mes "It's done its part. Fennel wants a word.";
+		close;
+	}
+	if (!@PlotPlant[.@p]) {
+		mes "Bare soil.";
+		for (.@q = 0; .@q < getarraysize($@PlotX); .@q++)
+			if (@PlotOpen[.@q] && @PlotPlant[.@q])
+				close;
+		if (select("Plant Twinwort:Leave it") == 2)
+			close;
+		mes callfunc("F_GardenPlant", .@p, 1, 0);
+		next;
+		callfunc "F_Page", "Fennel", "Now ^0000FFwater^000000 it. One can does every plot. Dry plants don't die, they just " +
+			"give you less.", 1;
+		close;
+	}
+	mes "^0000FFTwinwort^000000";
+	if (@PlotRipe[.@p] > gettimetick(2)) {
+		if (@PlotWater[.@p]) {
+			mes "Watered, and growing as fast as it can.";
+			close;
+		}
+		mes "It's dry.";
+		if (select("Water every plot:Leave it") == 2)
+			close;
+		mes callfunc("F_GardenWaterAll");
+		next;
+		callfunc "F_Page", "Fennel", "I put the quick stuff in that can, so it'll be ripe in a minute. Normally it takes " +
+			"^0000FFeight hours^000000, and you'd be off doing something better. Ripe plants wait for you. I've been very " +
+			"late, and they've never minded.", 1;
+		close;
+	}
+	mes "It's ^008800ripe^000000.";
+	.@k = select("Pick White Herbs:Pick Blue Herbs:Not yet") - 1;
+	if (.@k == 2)
+		close;
+	mes callfunc("F_GardenPick", .@p, .@k);
+	if (!@GardenDone)
+		close;
+	next;
+	callfunc "F_Page", "Fennel", .@k ? "Blue! I've waited thirty years for somebody to say blue." : "White. You and Bryony " +
+		"would get along.";
+	callfunc "F_Page", "Fennel", "It all goes in the ^0000FFchest by the door^000000. Anyone who asks you for herbs will count " +
+		"what's in there, so you don't have to carry it around.";
+	callfunc "F_Page", "Fennel", @GardenGot + ", though. The packet says " + callfunc("F_UnderFull") + ". I can grow things " +
+		"that shouldn't exist. I just can't work out why they hate me.", 1;
+	questinfo_refresh;
+	close;
+}
+
+// F_UnderTry <plant>: what Fennel says of a harvest during What It Likes. Of a Twinwort that wasn't perfect, one thing.
+function	script	F_UnderTry	{
+	if (getarg(0) != 1)
+		return;
+	next;
+	if ((@GardenMet & 7) == 7) {
+		callfunc "F_Page", "", "^777777Fennel counts them, and then counts them again.^000000";
+		callfunc "F_Page", "Fennel", @GardenGot + ". So that's what it's supposed to look like.", 1;
+		questinfo_refresh;
+		return;
+	}
+	callfunc "F_Page", "Fennel", !(@GardenMet & 8) ? "It had nobody next to it, and it sulked. Put something in the plot next " +
+		"door first." : !(@GardenMet & 1) ? "It leaned away from the plant next door. \"Bound for the pot\", the page " +
+		"said. Which of these would you cook?" : !(@GardenMet & 2) ? "It left its dinner. Odds and ends, the page said, and " +
+		"nothing good." : "It started arguing with itself. I could hear it from here. Don't let it rest this time.", 1;
+	return;
+}
+
+// F_UnderLayout <plot>, <part>: Good Neighbors. The four plants go in the four plots, and swapping them costs nothing.
+function	script	F_UnderLayout	{
+	.@p = getarg(0);
+	.@id = callfunc("F_GardenId");
+	setarray .@plants, 1, 8, 26, 33;	// Twinwort, Kitweed, Rumproot and Hornbean
+	.@in = getinstancevar('Layout[.@p], .@id);
+	if (getarg(1) == 5) {
+		mes .@in ? "The " + $@Plant$[.@in] + "'s asleep, by the looks of it." : "Bare soil.";
+		return;
+	}
+	for (.@i = 0; .@i < 4; .@i++) {
+		.@at[.@i] = -1;
+		for (.@j = 0; .@j < 4; .@j++)
+			if (getinstancevar('Layout[$@PlotFirst[.@j]], .@id) == .@plants[.@i])
+				.@at[.@i] = $@PlotFirst[.@j];
+	}
+	if (!.@in) {
+		mes "Bare soil.";
+		for (.@i = 0; .@i < 4; .@i++)
+			.@menu$ += (.@at[.@i] < 0 ? "Plant " + $@Plant$[.@plants[.@i]] : "") + ":";
+		.@pick = select(.@menu$ + "Leave it") - 1;
+		if (.@pick == 4)
+			return;
+		setinstancevar 'Layout[.@p], .@plants[.@pick], .@id;
+		.@at[.@pick] = .@p;
+	} else {
+		mes "^0000FF" + $@Plant$[.@in] + "^000000";
+		for (.@i = 0; .@i < 4; .@i++)
+			.@menu$ += (.@at[.@i] >= 0 && .@plants[.@i] != .@in ? "Swap it with the " + $@Plant$[.@plants[.@i]] : "") + ":";
+		.@pick = select(.@menu$ + "Leave it") - 1;
+		if (.@pick == 4)
+			return;
+		setinstancevar 'Layout[.@p], .@plants[.@pick], .@id;
+		setinstancevar 'Layout[.@at[.@pick]], .@in, .@id;
+		.@at[inarray(.@plants, .@in)] = .@at[.@pick];
+		.@at[.@pick] = .@p;
+	}
+	callfunc "F_GardenDone";
+	if (inarray(.@at, -1) >= 0)
+		return;
+	next;
+	mes "[Planting Bed]";
+	for (.@i = 0; .@i < 4; .@i++) {
+		.@friend = 0;
+		for (.@j = 0; .@j < 4; .@j++)
+			if (.@j != .@i && callfunc("F_PlotTouches", .@at[.@i], .@at[.@j])
+				&& $@PlantTrade[.@plants[.@j]] == getd("$@PlantLikes_" + .@plants[.@i] + "[0]"))
+				.@friend = .@plants[.@j];
+		if (.@friend)
+			.@happy++;
+		mes .@friend ? "^008800" + $@Plant$[.@plants[.@i]] + " leans toward " + $@Plant$[.@friend] + ". It's " +
+			"happy.^000000" : "^CC0000" + $@Plant$[.@plants[.@i]] + " has turned its back on everyone. It wants different " +
+			"company.^000000";
+	}
+	if (.@happy < 4) {
+		@UnderTries++;
+		return;
+	}
+	next;
+	callfunc "F_Page", "Bryony", "Look at that. Not one of them sulking.";
+	callfunc "F_Page", "Fennel", "So that's what's in your half. \"Put them next to somebody.\"";
+	callfunc "F_Page", "Bryony", "It goes on for two hundred pages, but yes.", 1;
+	callfunc "F_UnderNext", 4;
+	return;
+}
+
+//===== Bryony, in the greenhouse ============================
+garden,42,51,4	script	Bryony#garden	4_F_GON,{
+	.@part = callfunc("F_UnderPart");
+	if (.@part == 4) {
+		if (UnderSaid < 4)
+			callsub S_Arrives;
+		else
+			callfunc "F_Page", "Bryony", @UnderTries < 2 ? "All four, at once. Up, down or sideways. Corners don't count." :
+				"Kitweed and Rumproot have nothing to say to each other. Put them in ^0000FFopposite corners^000000.", 1;
+		close;
+	}
+	if (.@part != 5)
+		end;
+	if (UnderSaid < 5)
+		callsub S_Halves;
+	else
+		callfunc "F_Page", "Bryony", "Go on, tell us where it should live. We're being very polite, and it won't last.", 1;
+	.@home = select("Bryony should keep it:Fennel should keep it");
+	next;
+	if (.@home == 1) {
+		callfunc "F_Page", "Bryony", "Back on its own shelf, then. You can come and read it, Fennel. Wipe your feet.";
+		callfunc "F_Page", "Fennel", "I'll bring the wheelbarrow.";
+	} else {
+		callfunc "F_Page", "Fennel", "Mine? I'll have to build a shelf.";
+		callfunc "F_Page", "Bryony", "Build two. I'll be here every week to see that you're looking after it.";
+	}
+	callfunc "F_Page", "Bryony", "And this one's yours. It's nearly empty, but it fills in as you go.";
+	callfunc "F_Page", "", "^777777You have an almanac of your own.^000000";
+	callfunc "F_Page", "Fennel", "What do you make when you're not gardening? I'll start you off with something for it.", 1;
+	for (.@t = 1; .@t < getarraysize($@TradeName$); .@t++) {
+		mes "^0000FF" + $@TradeName$[.@t] + "^000000: " + $@TradeFor$[.@t] + ".";
+		.@menu$ += $@TradeName$[.@t] + ":";
+	}
+	.@trade = select(.@menu$);
+	if (callfunc("F_UnderPart") != 5)
+		close;
+	next;
+	callfunc "F_Page", "Fennel", .Trade$[.@trade];
+	#AlmanacHome = .@home;
+	callfunc "F_UnderOpen", .@trade;
+	callfunc "F_Page", "Fennel", "Take the other ten I've got, too. They all need neighbors. ^0000FFTwelve more grow " +
+		"wild^000000, and I'm still working out where.";
+	callfunc "F_Page", "Fennel", "That was the last of the quick stuff. It's ^0000FFeight hours^000000 from now on, so go and " +
+		"have an adventure. They'll wait.";
+	mes "^0000FFThe garden and the Almanac are now open to every character on your account. You'll find the Almanac in the " +
+		"Journal on the site.^000000";
+	mes "^0000FFYou have four lots of every compost, and a crate of materials for " + strtolower($@TradeName$[.@trade]) +
+		" is in the Garden Chest.^000000";
+	close2;
+	cloakonnpcself;
+	end;
+
+// S_Arrives: the opening of Good Neighbors.
+S_Arrives:
+	callfunc "F_Page", "", "^777777The door opens before Fennel gets to it. Bryony has half a book under her arm.^000000";
+	callfunc "F_Page", "Bryony", "I took the waypoint. I've never taken the waypoint. I think my stomach's still in Mossgate.";
+	callfunc "F_Page", "Bryony", "Fennel. Thirty years, and half my almanac.";
+	callfunc "F_Page", "Fennel", "You kept the half with the answers.";
+	callfunc "F_Page", "Bryony", "And the half with the questions left in a wheelbarrow.";
+	callfunc "F_Page", "Fennel", "It was a good wheelbarrow. I've still got it.";
+	if (checkquest(91092) == 2) {	// The Gardener's Folly
+		callfunc "F_Page", "Fennel", "Did the old man's Snapvine ever come to anything?";
+		callfunc "F_Page", "Bryony", "Our friend here had to cut it down.";
+		callfunc "F_Page", "Fennel", "I told him it wasn't a daisy.";
+	}
+	callfunc "F_Page", "Bryony", "This Twinwort's perfect. You never grew a perfect anything in your life.";
+	callfunc "F_Page", "Fennel", "I still haven't.";
+	callfunc "F_Page", "", "^777777They both look at you.^000000";
+	callfunc "F_Page", "Bryony", "Then show me it wasn't luck. ^0000FFFour plots, four plants, and all of them happy at " +
+		"once.^000000 I'll read, you plant.";
+	mes "Twinwort is happiest beside something ^0000FFbound for the pot^000000.";
+	mes "Kitweed likes to be near a ^0000FFbrewer's herbs^000000. It wants to feel useful.";
+	mes "Rumproot settles down beside anything that'll ^0000FFmeet a hammer^000000 one day.";
+	mes "Hornbean goes wherever ^0000FFthe kitchen^000000 goes.";
+	next;
+	callfunc "F_Page", "Fennel", "Kitweed and Hornbean will fight if you put them together.";
+	callfunc "F_Page", "Bryony", "They'll be fine. Give them a minute.", 1;
+	UnderSaid = 4;
+	return;
+
+// S_Halves: Two Halves, up to the question.
+S_Halves:
+	callfunc "F_Page", "", "^777777Bryony puts her half of the almanac on the bench. After a moment, Fennel puts the other " +
+		"half beside it.^000000";
+	callfunc "F_Page", "", "^777777The tear runs through a drawing of an empty bed. Somebody has written \"white\" on it, and " +
+		"somebody has crossed it out and written \"blue\".^000000";
+	callfunc "F_Page", "", "^777777A slip of paper marks Fennel's place. Bryony gets to it first.^000000";
+	callfunc "F_Page", "", "\"One packet of Twinwort. Grows white and blue. Send it to Mossgate, so we can both stop " +
+		"shouting.\"";
+	callfunc "F_Page", "Bryony", "This is from before you left.";
+	callfunc "F_Page", "Fennel", "I thought you'd write when it came.";
+	callfunc "F_Page", "Bryony", "It came last week.";
+	callfunc "F_Page", "", "^777777Nobody says anything for a while. The Twinwort has the sense to keep quiet.^000000";
+	callfunc "F_Page", "Bryony", "Well. I never did plant that bed.";
+	callfunc "F_Page", "Fennel", "You'll want it by the door. It likes the kitchen.";
+	callfunc "F_Page", "Bryony", "I know what it likes. I've got the page.";
+	callfunc "F_Page", "Bryony", "This needs sewing back together, and then it has to live somewhere.";
+	callfunc "F_Page", "Fennel", "You decide. If we do it, there'll be two halves again.", 1;
+	UnderSaid = 5;
+	return;
+
+OnInit:
+	setarray .Trade$[1], "Twinwort and Soothestalk, then. You've met one of them already.",
+		"Kitweed and Waspthorn. The gloves are on the hook, and they're there for a reason.",
+		"Runewood and Furzetail. Knock before you prune.", "Spellreed and Paintwort. Say goodbye to that sleeve.",
+		"Rumproot and Saucepot. Come hungry.", "Ironroot and Hornbean. Lift with your knees.";
+	end;
+
+OnInstanceInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "callfunc(\"F_UnderPart\") == 4 && UnderSaid < 4 || callfunc(\"F_UnderPart\") == 5";
+	end;
+}
+
+// F_UnderOpen <trade>: the end of The Under-Gardener: opens the garden for the account, with the twelve plants Fennel has,
+// four lots of every compost and a crate of the trade's materials in the Garden Chest.
+function	script	F_UnderOpen	{
+	completequest 98005;
+	#Features |= 1;
+	setarray .@plants, 1, 2, 8, 9, 14, 15, 21, 22, 26, 27, 32, 33;
+	setarray .@known, 7, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1;	// Twinwort is Studied, and the layout showed three neighbors
+	for (.@i = 0; .@i < getarraysize(.@plants); .@i++) {
+		.@p = .@plants[.@i];
+		@BookKnown[.@p] = @BookKnown[.@p] | .@known[.@i];
+		callfunc "F_BookSave", .@p;
+	}
+	for (.@k = 1; .@k < getarraysize($@Compost$); .@k++)
+		#Compost[.@k] = #Compost[.@k] + 4 * $@CompostNeed[.@k];
+	callfunc "F_CrateRoll", getarg(0), $@CrateSize + $@CratePerAct, .@item, .@many;
+	for (.@i = 0; .@i < getarraysize(.@item); .@i++)
+		callfunc "F_ChestAdd", .@item[.@i], .@many[.@i];
+	getexp 3200, 2200;
+	setinstancevar 'Puzzle, 0, callfunc("F_GardenId");
+	callfunc "F_GardenDone";
+	callfunc "F_UnderMarks";
+	questinfo_refresh;
+	return;
+}

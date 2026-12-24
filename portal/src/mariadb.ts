@@ -9,8 +9,9 @@ import type {
   Sale, ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
 import { monsterRecord } from "./drops.ts";
+import type { GardenRecord } from "./garden.ts";
 import { journalRecord, type JournalRecord } from "./journal.ts";
-import { FIRST_LOCKER, GEAR_LOCKER, LAST_LOCKER, lockerDefaultName } from "./lockers.ts";
+import { FIRST_LOCKER, GARDEN_CHEST, GEAR_LOCKER, LAST_LOCKER, lockerDefaultName } from "./lockers.ts";
 
 // The portal's own tables live beside rAthena's in the same database, prefixed with portal_.
 const SCHEMA = [
@@ -92,7 +93,11 @@ const MOUNTED_OPTIONS = OPTION_RIDING | OPTION_DRAGON | OPTION_WUGRIDER | OPTION
 // By the game's storage id: Kafra storage, then the Gear Locker and the bought lockers (npc/custom/lockers.txt makes
 // them).
 const STORAGE_TABLES: Record<number, string> = { 0: "storage", 4: "gear_locker", 5: "locker1", 6: "locker2",
-  7: "locker3", 8: "locker4", 9: "locker5" };
+  7: "locker3", 8: "locker4", 9: "locker5", [GARDEN_CHEST]: "locker6" };
+
+/** The numbers of the bits set in a BIGINT. */
+const setBits = (value: number | string) =>
+  [...BigInt(value).toString(2)].reverse().flatMap((bit, n) => (bit === "1" ? [n] : []));
 
 const toAccount = (row: RowDataPacket): Account => ({
   accountId: row.account_id,
@@ -502,7 +507,7 @@ export class MariaDbStore implements Store {
   }
 
   async accountLockers(accountId: number): Promise<Locker[]> {
-    const ids = Array.from({ length: LAST_LOCKER - FIRST_LOCKER + 1 }, (_, i) => FIRST_LOCKER + i);
+    const ids = [...Array.from({ length: LAST_LOCKER - FIRST_LOCKER + 1 }, (_, i) => FIRST_LOCKER + i), GARDEN_CHEST];
     const [[numbers], [names]] = await Promise.all([
       this.pool.query<RowDataPacket[]>("SELECT `key`, value FROM acc_reg_num WHERE account_id = ? AND `index` = 0 "
         + "AND `key` IN (?)", [accountId, ids.flatMap((id) => [`#LockerSlots${id}`, `#LockerKinds${id}`])]),
@@ -598,6 +603,20 @@ export class MariaDbStore implements Store {
     const [rows] = await this.pool.query<RowDataPacket[]>(
       "SELECT `key`, `index`, value FROM acc_reg_num WHERE account_id = ? AND `key` IN (?)", [accountId, keys]);
     return byIndex(rows);
+  }
+
+  // npc/custom/garden.txt creates garden_plot and garden_plant.
+  async accountGarden(accountId: number): Promise<GardenRecord> {
+    const [[plots], [plants]] = await Promise.all([
+      this.pool.query<RowDataPacket[]>("SELECT * FROM garden_plot WHERE account_id = ? ORDER BY plot", [accountId]),
+      this.pool.query<RowDataPacket[]>("SELECT * FROM garden_plant WHERE account_id = ? ORDER BY plant", [accountId])]);
+    return {
+      plots: plots.map((row) => ({ plot: row.plot, plant: row.plant, compost: row.compost, ripe: row.ripe,
+        rest: row.rest, water: row.water > 0, beside: setBits(row.beside), lastPlant: row.last_plant,
+        lastCompost: row.last_compost })),
+      plants: plants.map((row) => ({ plant: row.plant, known: row.known, notBeside: row.not_beside,
+        notCompost: row.not_compost, notRest: row.not_rest, harvests: row.harvests, perfect: row.perfect })),
+    };
   }
 
   async characterArrays(accountId: number, charId: number, keys: string[]): Promise<Map<string, number[]>> {

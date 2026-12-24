@@ -1161,7 +1161,7 @@ void storage_guild_storage_quit(map_session_data* sd, int32 flag)
 }
 
 /**
- * Custom (#150): sizes a locker a player bought (npc/custom/lockers.txt), storages 5 to 9 in
+ * Custom (#150): sizes a locker a player bought (npc/custom/lockers.txt) or their Garden Chest, storages 5 to 10 in
  * conf/import/inter_server.yml. The file gives each its most slots; the account variable #LockerSlots<id> holds how
  * many the account has (0 while it's locked).
  * @param sd Player whose premium storage is loaded
@@ -1169,7 +1169,7 @@ void storage_guild_storage_quit(map_session_data* sd, int32 flag)
 static void storage_premiumStorage_size(map_session_data& sd) {
 	uint8 id = sd.premiumStorage.stor_id;
 
-	if (id < 5 || id > 9 || !storage_exists(id))
+	if (id < 5 || id > 10 || !storage_exists(id))
 		return;
 	std::string slots = "#LockerSlots" + std::to_string(id);
 	int64 bought = pc_readreg2(&sd, slots.c_str());
@@ -1336,6 +1336,26 @@ int32 storage_takeitem(map_session_data& sd, s_storage& stor, t_itemid nameid, i
 		taken += take;
 	}
 	return taken;
+}
+
+/**
+ * Custom (#242): adds plain copies of an item to the player's loaded premium storage, with its window closed
+ * (lockeradditem, for the Garden Chest). Call storage_canstash first.
+ * @param sd Player
+ * @param stor Their loaded premium storage
+ * @param nameid Item to add
+ * @param amount Number to add
+ * @return true when they fit
+ **/
+bool storage_putitem(map_session_data& sd, s_storage& stor, t_itemid nameid, int32 amount) {
+	item it = {};
+
+	it.nameid = nameid;
+	it.identify = 1;
+	if (storage_additem(&sd, &stor, &it, amount, false) != 0)
+		return false;
+	log_pick_pc(&sd, LOG_TYPE_SCRIPT, amount, &it);
+	return true;
 }
 
 /**

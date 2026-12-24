@@ -13076,6 +13076,8 @@ bool skill_produce_mix(map_session_data *sd, uint16 skill_id, t_itemid nameid, i
 		}
 	}
 
+	int32 saved = 0;
+
 	for (i = 0; i < MAX_PRODUCE_RESOURCE; i++) {
 		int16 x, j;
 		t_itemid id = skill_produce_db[idx].mat_id[i];
@@ -13084,6 +13086,19 @@ bool skill_produce_mix(map_session_data *sd, uint16 skill_id, t_itemid nameid, i
 			continue;
 		num++;
 		x = (skill_id == RK_RUNEMASTERY ? 1 : qty) * skill_produce_db[idx].mat_amount[i];
+		// Custom (#242): the Almanac's chance to keep each of a material, except when Change Material trades it
+		if (skill_id != GN_CHANGEMATERIAL) {
+			uint16 keep = static_cast<uint16>(pc_readreg(sd, reference_uid(add_str(GARDEN_SAVE_VAR), id)));
+
+			for (int16 n = x; keep > 0 && n > 0; n--) {
+				if (rnd_chance<uint16>(keep, 100)) {
+					x--;
+					saved++;
+				}
+			}
+			if (x < 1)
+				continue;
+		}
 		do {
 			int32 y = 0;
 
@@ -13100,6 +13115,11 @@ bool skill_produce_mix(map_session_data *sd, uint16 skill_id, t_itemid nameid, i
 			}
 			x -= y;
 		} while( j >= 0 && x > 0 );
+	}
+	if (saved > 0) {
+		std::string kept = "Your Almanac kept " + std::to_string(saved) + (saved == 1 ? " material." : " materials.");
+
+		clif_messagecolor(sd, color_table[COLOR_LIGHT_GREEN], kept.c_str(), false, SELF);
 	}
 
 	if ((equip = (itemdb_isequip(nameid) && skill_id != GN_CHANGEMATERIAL && skill_id != GN_MAKEBOMB)) && itemdb_type(nameid) == IT_WEAPON )

@@ -1449,18 +1449,6 @@ Body:
     Sprite: A1_DEW_SLIME
   - Mob: A1_MOON_LANTERN
     Sprite: FIREPIT
-  - Mob: GDN_LEAFCUTTER
-    Sprite: ROCKER
-  - Mob: GDN_LOAMGRUB
-    Sprite: FABRE
-  - Mob: GDN_SAPSTINGER
-    Sprite: HORNET
-  - Mob: GDN_GLUTTONBUG
-    Sprite: HORN
-  - Mob: GDN_OVERFED_BLOOM
-    Sprite: DRYAD
-  - Mob: GDN_OVERFED_CRYSTAL
-    Sprite: GOLEM
   - Mob: A5_CLOUDMANE_CUB
     Sprite: HILLSRION
   - Mob: A5_DRIFTPETAL_MOTH

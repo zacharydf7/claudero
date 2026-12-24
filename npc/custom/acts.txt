@@ -107,6 +107,7 @@ function	script	F_WhereNext	{
 	callfunc "F_ClueNotes", 97012, .@beaten && BaseLevel >= 160 && !(#A5Waypoints & 1 << 13);
 	callfunc "F_ClueNotes", 97018, .@beaten && BaseLevel >= 185 && !(#A5Waypoints & 1 << 18);
 	callfunc "F_ClueNotes", 97025, A2Open && #A2SunCoin == 1;
+	callfunc "F_FeatureQuests";
 	return;
 }
 

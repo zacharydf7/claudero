@@ -10,8 +10,8 @@ import { lookPieces, type LooksData } from "./looks.ts";
 import { type LootKeepChoice, type LootKeepEntry, MAX_LOOT_KEEP, MAX_LOOT_KEEP_LEAST } from "./lootKeep.ts";
 import { expNeeded, jobBonus, openTrees, type PlanStep, type SkillData, skillPlan, type SkillTree, skillTrees, statCost,
   TREE_COLUMNS } from "./skills.ts";
-import { GEAR_LOCKER, GEAR_LOCKER_SLOTS, growCost, LOCKER_COUNT, LOCKER_GROW, LOCKER_KINDS, LOCKER_MARKS, LOCKER_MOST,
-  lockerDefaultName, nextLocker } from "./lockers.ts";
+import { GARDEN_CHEST, GEAR_LOCKER, GEAR_LOCKER_SLOTS, growCost, LOCKER_COUNT, LOCKER_GROW, LOCKER_KINDS, LOCKER_MARKS,
+  LOCKER_MOST, lockerDefaultName, nextLocker } from "./lockers.ts";
 import { MAX_RESTOCK_AMOUNT, restockChoices, type RestockPurchase, restockShown } from "./restock.ts";
 import type {
   AccountCharacter, ActProgress, ItemStack, Locker, RestockEntry, VentureRecord, WaystoneProgress, WebRequest,
@@ -615,8 +615,8 @@ export function restockCopyPage(character: AccountCharacter, database: Database,
 
 /** What the Storage page shows. */
 export interface StorageView {
-  /** The tab: a storage id (0 for Kafra storage, 4 for the Gear Locker and 5 to 9 for the bought lockers), or null for
-   * buying a locker. */
+  /** The tab: a storage id (0 for Kafra storage, 4 for the Gear Locker, 5 to 9 for the bought lockers and 10 for the Garden
+   * Chest), or null for buying a locker. */
   tab: number | null;
   /** The tab's items, and the search that filters them. */
   stored: ItemStack[];
@@ -714,7 +714,7 @@ function buyCard(view: StorageView) {
   </div>`;
 }
 
-/** The account's storages, each a tab: Kafra storage, the Gear Locker and the bought lockers,
+/** The account's storages, each a tab: Kafra storage, the Gear Locker, the bought lockers and the Garden Chest,
  * showing what in the tab matches `view.search`, plus a tab that buys another locker. */
 export function storagePage(view: StorageView, database: Database) {
   const { tab, search, lockers } = view;
@@ -749,7 +749,11 @@ export function storagePage(view: StorageView, database: Database) {
   ${view.error || view.requests.length ? html`<div class="card" id="requests">${view.error
     ? html`<p class="error">${view.error}</p>` : ""}${requestLog("Locker changes", view.requests,
       (request) => lockerRequestText(view, request), view.applying, waiting, "/storage/cancel")}</div>` : ""}
-  ${tab === null ? buyCard(view) : html`${locker ? lockerCard(view, locker) : ""}<div class="card">
+  ${tab === null ? buyCard(view) : html`${locker && tab !== GARDEN_CHEST ? lockerCard(view, locker) : ""}<div class="card">
+    ${tab === GARDEN_CHEST ? html`<p class="muted">Your <a href="/journal?tab=almanac&view=garden">garden's</a> harvests
+      go here. Take them out in the greenhouse, from Fennel in the Market Square or with @locker. Quests, recipes, trades
+      and Restock count them where they are.</p>
+      ${lockerFill(view.stored.length, locker!.slots)}` : ""}
     ${tab === GEAR_LOCKER ? html`<p class="muted">Quick Stash puts gear here when none of your lockers takes it.</p>
       ${lockerFill(view.stored.length, GEAR_LOCKER_SLOTS)}` : ""}
     ${!stacks.length ? html`<p class="muted">${place[0].toUpperCase()}${place.slice(1)} is empty.</p>`

@@ -74,7 +74,7 @@ OnInit:
 	setarray $@WayGuardRaise$[1], "Dread Shards are mending %s! Break them!",
 		"Hellfire Braziers are shielding %s! Put them out!", "%s has boiled two of the Frost Wells dry!",
 		"%s dives twice now, the second time across the first!";
-	// What each band sets, from band 1 (F_WayBand); 0 is the Gathering Garden, which has a level but no tier.
+	// What each band sets, from band 1 (F_WayBand).
 	// Third-class gear outgrows the power curve, which comes from the acts' monsters, so from Inferno up a run's
 	// monsters get this percent of its HP and ATK (F_WayScale). A map's boss gets the HP but not the ATK, since its own
 	// starts far higher, and MATK stays on the curve, since elites cast MVP skills with theirs. On the Atlas's maps an

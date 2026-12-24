@@ -1,39 +1,71 @@
 # The Gathering Garden
 
-Grow exactly the crafting material you're short of. Fennel stands beside the Catalyst Supplier in the Market Square and
-lets in anyone of level 15 or higher, alone or with a party. It's free, and there's no limit on visits.
+Grow the crafting materials you're short of in Fennel's greenhouse. There's nothing to fight, nothing you plant can go
+bad, and your whole account shares it.
 
-## Planting
+## Opening it
 
-The garden has six beds. Click one, pick a trade, then pick the material it should grow for you: anything the [rich
-spots and materials crates](/guide/loot) give. The menu shows how many a ripe bed gives. Common materials come by the
-dozen, and rare ones a few at a time.
+The garden opens with **The Under-Gardener**, a short quest without any fights. It turns up in your quest log by itself
+after The Rotwood Den, or at level 20. It starts with Groundskeeper Bryony in [Mossgate Gardens](/guide/moss) and leads to
+Fennel, beside the Catalyst Supplier in the Market Square.
 
-Everyone inside chooses for themselves, even in the same bed, and gets a full harvest of their own. The garden
-remembers your last choice, so next time you can plant it in every bed at once.
+Once one character finishes it, the garden is open to every character on your account. So is the Almanac, a new tab in
+your [Journal](/journal?tab=almanac), which keeps track of every plant and lets you look after the garden from this site.
 
-## Feeding
+## Growing
 
-The plants eat pests. **A pest that dies within 4 cells of a bed feeds it.** If you're alone, ten make it ripe, and a
-Gluttonbug, the big beetle, counts as three. With more players inside, more pests come but each counts for less: a bed
-needs about six more for every extra player. A pest that dies anywhere else is wasted, so fight beside your beds, or
-lead the pests there.
+Click a plot, pick a plant and a compost, and water it. One can waters every plot. A plant is ripe after **8 hours**, and
+then waits for you as long as it has to.
 
-Each bed you plant draws its own pests, so planting them all at once is faster if you can keep up. If you can't, plant
-one or two at a time: a pest left alone at a bed eats what you've grown.
+Most plants grow two or three materials, and you choose one when you pick. The harvest goes into your **Garden Chest**,
+which opens in the greenhouse, from Fennel or with `@locker`. Quests, recipes and Restock count what's in there.
 
-The pests match the level of the highest-level player inside when the first bed is planted, and harvests grow with that
-level too. Pests give no EXP and drop nothing.
+Harvests grow with the highest level on your account, and nobody counts as lower than 100.
 
-## Ripe beds
+## What plants like
 
-A ripe bed shows green on the minimap. Click it to harvest, or keep feeding it: as many pests again double the harvest.
-Harvesting a shared bed harvests it for everyone who planted there, and each of you clicks it to pick up your own share.
+Every plant likes three things:
 
-But each pest you feed a ripe bed may make it **get up**. If you're alone, the chance is about 1 in 50 at first and
-climbs to 1 in 5 by the time the harvest has doubled. With more players inside, the chance for each pest is lower. Once
-the bed is up, you have 60 seconds to beat it. Win, and everything it had grown is safe: click the bed to pick it up.
-Run out of time, and it walks off with the harvest.
+- **A neighbor:** a plant of one certain trade in the next plot, up, down or sideways. Corners don't count.
+- **A compost:** one of five kinds.
+- **A way of picking:** at once, after half a day's rest or after a day's rest. When a plant is ripe, you can tell it to
+  rest first.
 
-Each bed gives one harvest. After the sixth, leave through Fennel and come back for a fresh garden. If you leave early,
-the garden closes 5 minutes after the last player is out.
+Even a plant that gets nothing it likes gives 45% of a full harvest. Water adds 10%, and each like adds 15%. All three
+likes make a **perfect harvest**, watered or not.
+
+The Almanac remembers what you've tried and what worked. Every neighbor a plant has while it grows counts as a try, so
+two different neighbors test two trades at once. Once you know how long a plant wants to rest, it does so by itself.
+
+## Compost
+
+Fennel makes compost from what monsters drop, as long as no shop sells it:
+
+- **Metal:** ore and broken shackles.
+- **Plant:** spores, leaves and resin.
+- **Bone:** claws, shells and the like.
+- **Magic:** whatever glows.
+- **Scraps:** everything else, such as Jellopy, fluff and cobwebs.
+
+Ten Jellopies make one lot, and one lot feeds one plant. Rarer drops go a lot further. If you have too much of one kind,
+three lots buy one of another.
+
+## The Almanac
+
+Each plant climbs through six tiers as you grow it:
+
+- **Discovered:** you've harvested it.
+- **Studied:** you know all three likes. 5% more of its materials.
+- **Mastery I:** 3 perfect harvests. 10% more, and 5% saved.
+- **Mastery II:** 10 perfect harvests. 15% more, and 10% saved.
+- **Mastery III:** 25 perfect harvests. 20% more, and 15% saved.
+- **Mastery IV:** 50 perfect harvests. 30% more, and 20% saved.
+
+**More** counts in the garden, at rich spots and in materials crates ([the loot guide](/guide/loot) has both), but not for
+ordinary monster drops. **Saved** is the chance, for each of those materials, that crafting doesn't use it up.
+
+## More plots
+
+You start with four plots, and four more are under the weeds. The first of those takes 12 tiers in your Almanac, and
+each one after it takes 12 more. Each also costs some zeny and a few harvests: pick a ripe plant "for the greenhouse" and
+it counts toward the plot instead of going into your chest.

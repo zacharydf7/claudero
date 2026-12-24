@@ -66,6 +66,7 @@ OnQuestCheck:
 	}
 	callfunc "F_QuestPoints";
 	callfunc "F_ActSkillPoints";
+	callfunc "F_FeatureQuests";
 	if (checkquest(92001) == 2 || checkquest(94007) == 2 || checkquest(95008) == 2)
 		recalculatestat;
 	end;

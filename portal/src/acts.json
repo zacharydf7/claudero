@@ -2515,6 +2515,76 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 98001,
+     "title": "The Under-Gardener: The Packet",
+     "kind": "side",
+     "daily": null,
+     "giver": "Groundskeeper Bryony",
+     "place": "Mossgate Gardens",
+     "area": "Mossgate Gardens",
+     "description": "A packet of seeds has come to Mossgate Gardens in Act 1, addressed to \"the under-gardener\". There hasn't been one for 30 years. Groundskeeper Bryony has it, about 85 cells northeast of the waypoint. Without the waypoint, take Spore Hollow's southeast exit.",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "feature": 1
+    },
+    {
+     "id": 98002,
+     "title": "The Under-Gardener: First Crop",
+     "kind": "side",
+     "daily": null,
+     "giver": "Groundskeeper Bryony",
+     "place": "Mossgate Gardens",
+     "area": "The Market Square",
+     "description": "Take Bryony's packet to Fennel in the Market Square (@market). In the greenhouse, plant the Twinwort, water it, and pick it once it's ripe, about a minute later. Then talk to Fennel.",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "feature": 1
+    },
+    {
+     "id": 98003,
+     "title": "The Under-Gardener: What It Likes",
+     "kind": "side",
+     "daily": null,
+     "giver": "Fennel",
+     "place": "Market Square",
+     "area": "The Gathering Garden",
+     "description": "Grow a perfect Twinwort in Fennel's greenhouse, with the right neighbor, the right compost and the right way of picking. You can try as often as you like. Then talk to Fennel. - \"Twinwort is happiest beside something bound for the pot.\" - \"Feed it odds and ends. Give it anything good and it gets ideas.\" - \"Pick it the moment it's ripe. Left alone, it argues with itself.\" Kitweed is for Poisons, Rumproot for Cooking and Hornbean for Forging.",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "feature": 1
+    },
+    {
+     "id": 98004,
+     "title": "The Under-Gardener: Good Neighbors",
+     "kind": "side",
+     "daily": null,
+     "giver": "Fennel",
+     "place": "Market Square",
+     "area": "The Gathering Garden",
+     "description": "Plant Twinwort, Kitweed, Rumproot and Hornbean in the four plots of Fennel's greenhouse, so that each one is beside something it likes. Corners don't count. Bryony's there if you're stuck. - \"Twinwort is happiest beside something bound for the pot.\" - \"Kitweed likes to be near a brewer's herbs. It wants to feel useful.\" - \"Rumproot settles down beside anything that'll meet a hammer one day.\" - \"Hornbean goes wherever the kitchen goes.\" Twinwort is for Brewing, Kitweed for Poisons, Rumproot for Cooking and Hornbean for Forging.",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "feature": 1
+    },
+    {
+     "id": 98005,
+     "title": "The Under-Gardener: Two Halves",
+     "kind": "side",
+     "daily": null,
+     "giver": "Bryony",
+     "place": "Market Square",
+     "area": "The Gathering Garden",
+     "description": "Talk to Bryony in Fennel's greenhouse, and settle who keeps the almanac.",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "feature": 1
     }
    ],
    "respawns": [
