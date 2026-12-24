@@ -42,8 +42,9 @@ export interface GardenData {
     giantMore: number; giantSure: number; giantTimes: number; sprinklerTiers: number; barrowEvery: number;
     barrowTank: number; barrowPlants: number; base: number; water: number; like: number; plotTiers: number;
     plotZeny: number; plotWest: number; plotLoam: number; loamMore: number; plotDeep: number; deepTimes: number;
-    showPlot: number; showHours: number; hearthMore: number; rindTimes: number;
-    plotX: number[]; plotY: number[]; tierNames: (string | null)[]; tierPerfect: (number | null)[];
+    showPlot: number; showHours: number; hearthMore: number; rindTimes: number; potDays: number;
+    slateMost: number; plotX: number[]; plotY: number[]; doors: string[]; remarks: string[];
+    tierNames: (string | null)[]; tierPerfect: (number | null)[];
     tierMore: (number | null)[]; tierSave: (number | null)[]; compostNeed: (number | null)[]; };
 }
 
@@ -108,6 +109,27 @@ export interface ShowBench {
   bellDay: number;
 }
 
+/** A garden's door and guest pot (garden_gate, npc/custom/visiting.txt). */
+export interface GardenGate {
+  account: number;
+  /** Its owner's highest-level character, whose ID stands for the garden on the site. */
+  owner: { id: number; name: string };
+  /** Who may come in: an index of rules.doors. */
+  door: number;
+  /** What was last planted in the pot, which is empty from `ripe` on, a Unix time. */
+  plant: number;
+  ripe: number;
+  /** The character that planted it and its account, "" and 0 for Bryony. */
+  guest: string;
+  guestId: number;
+}
+
+/** A visitor's remark in a garden (garden_slate): an index of rules.remarks. */
+export interface SlateLine {
+  guest: string;
+  remark: number;
+}
+
 /** What the account's variables say of the garden. */
 export interface GardenState {
   barrow: Barrow;
@@ -115,6 +137,8 @@ export interface GardenState {
   bench: ShowBench;
   /** The compost in points, from index 1. */
   points: number[];
+  /** The plants the account has seen in a friend's garden, which it may not have found yet. */
+  seen: Set<number>;
 }
 
 /** Everything the account has in the garden. */
@@ -127,16 +151,20 @@ export interface GardenRecord {
 }
 
 /** The account variables the Almanac reads: whether it's open, the compost in points, the harvests given for the next
- * plot, the misses of each cross, the perfect harvests since the last giant, the Wheelbarrow, Box's plot and the show
- * bench. */
+ * plot, the misses of each cross, the perfect harvests since the last giant, the Wheelbarrow, Box's plot, the show bench,
+ * the last visit Fennel has told it about and the plants seen while visiting. */
 export const GARDEN_KEYS = ["#Features", "#Compost", "#GardenGiven", "#CrossTries", "#GiantMisses",
   "#BarrowPlots", "#BarrowCoal", "#BarrowRound", "#BoxAt",
-  "#Showpieces", "#LanternTurn", "#BellDay"];
-/** The bits of #Features for the garden, which The Under-Gardener sets, for the account's first giant and for the east
- * house, which The Lodgers opens. */
-const [GARDEN_FEATURE, GIANT_FEATURE, EAST_FEATURE] = [1, 4, 8];
+  "#Showpieces", "#LanternTurn", "#BellDay", "#CompanyAt", "#PlantsSeen"];
+/** The bits of #Features for the garden, which The Under-Gardener sets, for the account's first giant, for the east house,
+ * which The Lodgers opens, and for the account's first plant in a friend's guest pot. */
+const [GARDEN_FEATURE, GIANT_FEATURE, EAST_FEATURE, VISIT_FEATURE] = [1, 4, 8, 32];
 const hasFeature = (numbers: Map<string, number[]>, bit: number) => ((numbers.get("#Features")?.[0] ?? 0) & bit) > 0;
 export const gardenOpen = (numbers: Map<string, number[]>) => hasFeature(numbers, GARDEN_FEATURE);
+/** Whether the account has planted in somebody's guest pot or heard about a visitor of its own, so that nobody who plays
+ * alone sees the visiting page. */
+export const visitsKnown = (numbers: Map<string, number[]>) =>
+  hasFeature(numbers, VISIT_FEATURE) || (numbers.get("#CompanyAt")?.[0] ?? 0) > 0;
 
 /** Coal's item ID, which the Wheelbarrow burns. */
 const COAL = 1003;
@@ -200,15 +228,17 @@ export function likesMet(data: GardenData, plot: Plot) {
 }
 
 /** The garden as the account's variables have it. Box may be under somebody's arm (F_PlotLodger). */
-export function gardenState({ rules }: GardenData, numbers: Map<string, number[]>): GardenState {
+export function gardenState({ rules, plants }: GardenData, numbers: Map<string, number[]>): GardenState {
   const one = (key: string) => numbers.get(key)?.[0] ?? 0;
   const open = hasFeature(numbers, EAST_FEATURE);
   const box = one("#BoxAt");
+  const seen = BigInt(one("#PlantsSeen"));
   return { barrow: { plots: one("#BarrowPlots"), coal: one("#BarrowCoal"), round: one("#BarrowRound") },
     east: { open, lodgers: new Map(open ? [[rules.plotDeep, "Cog"], [rules.plotLoam, "Wick"],
       ...(box ? [[box - 1, "Box"] as [number, string]] : [])] : []) },
     bench: { shows: one("#Showpieces"), lanternTurn: one("#LanternTurn") > 0, bellDay: one("#BellDay") },
-    points: numbers.get("#Compost") ?? [] };
+    points: numbers.get("#Compost") ?? [],
+    seen: new Set(plants.map(({ id }) => id).filter((id) => seen >> BigInt(id) & 1n)) };
 }
 
 /** Whether a showpiece stands on the show bench (F_Show). */
@@ -339,4 +369,30 @@ export function gardenRequest(data: GardenData, record: GardenRecord, bench: Sho
   }
   const which = [-1, ...data.plants[plot.plant - 1].harvest.keys()].find((k) => String(k) === form.which);
   return form.do === "pick" && which !== undefined ? { kind: "Garden", arg: `pick,${plot.plot},${which}` } : stale;
+}
+
+/** Whether a visitor's plant grows in the garden's guest pot. Bryony's doesn't keep it from anybody. */
+export const potTaken = (gate: GardenGate, now: number) => gate.guestId > 0 && gate.ripe > now;
+
+/**
+ * The web request a form of the visiting page asks for, or why the site refuses it: `form.do` "pot" puts `form.pick`, a
+ * plant and which of its materials ("12-0"), in the guest pot of `form.garden`, its owner's ID, "empty" takes a visitor's
+ * plant out of the account's own, and "door" changes who may visit to `form.door`. The game checks each again.
+ */
+export function visitRequest(data: GardenData, record: GardenRecord, gates: GardenGate[], lots: number[],
+  form: Record<string, unknown>, now: number): { kind: WebRequest["kind"]; arg: string } | string {
+  const stale = "That change isn't valid. Reload the page and try again.";
+  if (form.do === "empty") return { kind: "Garden", arg: "empty,0" };
+  if (form.do === "door") {
+    const door = data.rules.doors.findIndex((_, n) => String(n) === form.door);
+    return door < 0 ? stale : { kind: "Garden", arg: `door,${door}` };
+  }
+  const gate = gates.find(({ owner }) => String(owner.id) === form.garden);
+  const [id, which] = String(form.pick).split("-").map(Number);
+  const plant = record.plants.find((one) => one.plant === id && plantTier(data, one) >= 2);
+  if (!gate || !plant || !data.plants[id - 1].harvest[which]) return stale;
+  if (potTaken(gate, now)) return "That pot is taken.";
+  const compost = data.plants[id - 1].likes[1];
+  if (!lots[compost]) return `You're out of ${data.composts[compost - 1]} compost, which it likes.`;
+  return { kind: "Garden", arg: `pot,${gate.account},${id},${which}` };
 }

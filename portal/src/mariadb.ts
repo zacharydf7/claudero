@@ -9,7 +9,7 @@ import type {
   Sale, ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
 import { monsterRecord } from "./drops.ts";
-import type { GardenRecord } from "./garden.ts";
+import type { GardenGate, GardenRecord, SlateLine } from "./garden.ts";
 import { journalRecord, type JournalRecord } from "./journal.ts";
 import { FIRST_LOCKER, GARDEN_CHEST, GEAR_LOCKER, LAST_LOCKER, lockerDefaultName } from "./lockers.ts";
 
@@ -603,6 +603,25 @@ export class MariaDbStore implements Store {
     const [rows] = await this.pool.query<RowDataPacket[]>(
       "SELECT `key`, `index`, value FROM acc_reg_num WHERE account_id = ? AND `key` IN (?)", [accountId, keys]);
     return byIndex(rows);
+  }
+
+  // npc/custom/visiting.txt creates garden_gate and garden_slate. Its F_VisitSql has the same rule for who may visit.
+  async gardenGates(accountId: number): Promise<GardenGate[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>("SELECT g.*, c.char_id, c.name FROM garden_gate g "
+      + "JOIN `char` c ON c.char_id = (SELECT char_id FROM `char` WHERE account_id = g.account_id "
+      + "ORDER BY base_level DESC, char_id LIMIT 1) WHERE g.account_id = ? OR g.door = 1 OR (g.door = 0 AND EXISTS (SELECT 1 FROM `char` o JOIN `char` v ON "
+      + "v.account_id = ? LEFT JOIN friends f ON f.char_id = o.char_id AND f.friend_id = v.char_id WHERE "
+      + "o.account_id = g.account_id AND (f.friend_id IS NOT NULL OR (o.party_id > 0 AND o.party_id = v.party_id) OR "
+      + "(o.guild_id > 0 AND o.guild_id = v.guild_id)))) ORDER BY g.account_id = ? DESC, g.account_id LIMIT 100",
+    [accountId, accountId, accountId]);
+    return rows.map((r) => ({ account: r.account_id, owner: { id: r.char_id, name: r.name }, door: r.door, plant: r.plant,
+      ripe: r.ripe, guest: r.guest, guestId: r.guest_id }));
+  }
+
+  async gardenSlate(accountId: number, most: number): Promise<SlateLine[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT guest, remark FROM garden_slate WHERE account_id = ? ORDER BY at DESC LIMIT ?", [accountId, most]);
+    return rows.map((r) => ({ guest: r.guest, remark: r.remark }));
   }
 
   // npc/custom/garden.txt creates garden_plot and garden_plant, and garden_giants.txt garden_giant.

@@ -2669,6 +2669,20 @@
      "items": [],
      "counters": [],
      "feature": 16
+    },
+    {
+     "id": 98012,
+     "title": "Company",
+     "kind": "side",
+     "daily": null,
+     "giver": "Fennel",
+     "place": "Market Square",
+     "area": "The Gathering Garden",
+     "description": "Visit a friend's garden: ask Fennel in the ^0000FFMarket Square^000000. Plant something you've Studied in the guest pot by the door. When it's ripe, you each get half.",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "feature": 32
     }
    ],
    "respawns": [

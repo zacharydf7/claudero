@@ -7,7 +7,7 @@ import type {
   Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 import { monsterRecord } from "../src/drops.ts";
-import type { GardenRecord } from "../src/garden.ts";
+import type { GardenGate, GardenRecord, SlateLine } from "../src/garden.ts";
 import { journalRecord, type AccountVariable, type JournalRecord } from "../src/journal.ts";
 import { GEAR_LOCKER, LAST_LOCKER } from "../src/lockers.ts";
 
@@ -39,6 +39,10 @@ export class MemoryStore implements Store {
   characterArrayVars = new Map<number, Map<string, number[]>>();
   accountNumberVars = new Map<number, Map<string, number[]>>();
   gardens = new Map<number, GardenRecord>();
+  /** Every open garden's door and pot, the accounts whose garden each account may visit, and the slates. */
+  gates: GardenGate[] = [];
+  gardenFriends = new Map<number, number[]>();
+  slates = new Map<number, SlateLine[]>();
   /** Accounts' monster variables (#Drop_, #DropX_, #DropM_ and #Loot_<monster>, #BestSlain and #CardLuck), by account
    * id. */
   monsterVars = new Map<number, AccountVariable[]>();
@@ -304,6 +308,16 @@ export class MemoryStore implements Store {
   async characterQuests(accountId: number, charId: number) {
     if (!this.characters.some((c) => c.accountId === accountId && c.charId === charId)) return [];
     return this.quests.get(charId) ?? [];
+  }
+
+  async gardenGates(accountId: number) {
+    const open = this.gates.filter((gate) => gate.account !== accountId && (gate.door === 1
+      || (gate.door === 0 && this.gardenFriends.get(accountId)?.includes(gate.account))));
+    return [...this.gates.filter((gate) => gate.account === accountId), ...open];
+  }
+
+  async gardenSlate(accountId: number, most: number) {
+    return (this.slates.get(accountId) ?? []).slice(0, most);
   }
 
   async accountGarden(accountId: number) {

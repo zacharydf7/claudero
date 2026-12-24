@@ -1,0 +1,555 @@
+//===== Visiting =============================================
+//= Gardens can be visited (#242): by the friends, party and guild of anybody on the account, by everyone or by nobody,
+//= as its owner chooses. A visitor can look around, water, chalk a remark on the slate and grow one plant in the guest
+//= pot by the door, but not pick, plant or move anything else. Company (98012) teaches it: bit 32 of #Features.
+//= The pot takes a plant its visitor has Studied, one lot of their compost, and as long as that plant always does. Once
+//= it's ripe, both accounts get half of a perfect harvest by their own level and perks, and it counts in the visitor's
+//= Almanac. An account has one plant at a time in other gardens. After three days without one, Bryony plants something
+//= the owner has Studied, worked out when the pot is next looked at (F_PotSettle).
+//= Neither side has to be online, so it's all in tables, which the portal reads too:
+//= - garden_gate: a row for each open garden. door is who may come in: 0 friends, party and guild, 1 everyone, 2
+//=   nobody. visited is when somebody last did (Unix time). The pot is busy until ripe, with plant, for its material
+//=   which, and guest_id's account, 0 for Bryony. After that it has been empty since then.
+//= - garden_half: a row for each half that somebody still has to get once it's ripe (F_HalfCollect). pot is the
+//=   garden's account and guest who planted it, "" for Bryony. mine is 1 for that one's own half. back is the compost
+//=   they get back instead, because the owner took the plant out.
+//= - garden_slate: every visitor's last remark in a garden.
+//= The instance has its owner in 'Owner and 'Owner$. A visitor's own @GardenVisit is the instance they've gone into.
+//============================================================
+
+-	script	Visiting	-1,{
+	end;
+
+OnInit:
+	query_sql "CREATE TABLE IF NOT EXISTS `garden_gate` (`account_id` INT UNSIGNED NOT NULL PRIMARY KEY, "
+		+ "`door` TINYINT UNSIGNED NOT NULL DEFAULT 0, `visited` INT UNSIGNED NOT NULL DEFAULT 0, "
+		+ "`plant` TINYINT UNSIGNED NOT NULL DEFAULT 0, `which` TINYINT UNSIGNED NOT NULL DEFAULT 0, "
+		+ "`ripe` INT UNSIGNED NOT NULL DEFAULT 0, `guest_id` INT UNSIGNED NOT NULL DEFAULT 0, "
+		+ "`guest` VARCHAR(30) NOT NULL DEFAULT '')";
+	query_sql "CREATE TABLE IF NOT EXISTS `garden_half` (`id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, "
+		+ "`account_id` INT UNSIGNED NOT NULL, `pot` INT UNSIGNED NOT NULL, `owner` VARCHAR(30) NOT NULL, "
+		+ "`guest` VARCHAR(30) NOT NULL, `plant` TINYINT UNSIGNED NOT NULL, `which` TINYINT UNSIGNED NOT NULL, "
+		+ "`ripe` INT UNSIGNED NOT NULL, `mine` TINYINT UNSIGNED NOT NULL DEFAULT 0, "
+		+ "`back` TINYINT UNSIGNED NOT NULL DEFAULT 0, KEY `account` (`account_id`, `ripe`), KEY `pot` (`pot`))";
+	query_sql "CREATE TABLE IF NOT EXISTS `garden_slate` (`account_id` INT UNSIGNED NOT NULL, "
+		+ "`guest_id` INT UNSIGNED NOT NULL, `guest` VARCHAR(30) NOT NULL, `remark` TINYINT UNSIGNED NOT NULL, "
+		+ "`at` INT UNSIGNED NOT NULL, "
+		+ "PRIMARY KEY (`account_id`, `guest_id`))";
+	$@PotDays = 3;	// how long the pot is empty before Bryony plants in it
+	$@SlateMost = 20;	// how many visitors the slate shows
+	// What a visitor can chalk up. The last ones are about the east house and its lodgers.
+	setarray $@Remark$, "I watered everything", "It smells wonderful in here", "Nothing got up and left",
+		"Your Hornbean started it", "I only came to see Box", "Something in here is ticking";
+	$@RemarkEast = 4;
+	setarray $@DoorName$, "Friends, party and guild", "Everyone", "Nobody";
+	end;
+
+// A plant that the attached player has a half of is ripe.
+OnRipe:
+	freeloop(1);
+	callfunc "F_HalfCollect";
+	end;
+
+// Something in a pot concerns the account $@NewsFor (F_VisitNews).
+OnNews:
+	freeloop(1);
+	if (!isloggedin($@NewsFor))
+		end;
+	attachrid $@NewsFor;
+	if (!@BookFound[1])
+		end;	// still logging in, and the Almanac isn't read yet
+	if ($@News$ != "")
+		dispbottom $@News$, 0x99DD77;
+	callfunc "F_HalfCollect";
+	end;
+
+OnPCLoadMapEvent:
+	if (@GardenVisit && strcharinfo(3) == instance_mapname("garden", @GardenVisit))
+		cloakonnpcself instance_npcname("Bryony#garden", @GardenVisit);
+	end;
+}
+
+// F_VisitNews <account>, "<text>": tells the account that, or nothing for "", if it's online, and gives it what it can
+// get by now. It has its own event, since this script is somebody else's.
+function	script	F_VisitNews	{
+	$@NewsFor = getarg(0);
+	$@News$ = getarg(1);
+	donpcevent "Visiting::OnNews";
+	return;
+}
+
+// F_GardenGuest: whether the attached player is a visitor in the garden that this NPC is in.
+function	script	F_GardenGuest	{
+	return 'Owner != getcharid(3);
+}
+
+// F_GardenName <account>: the name of its highest character, for its garden.
+function	script	F_GardenName	{
+	query_sql "SELECT `name` FROM `char` WHERE `account_id` = " + getarg(0)
+		+ " ORDER BY `base_level` DESC, `char_id` LIMIT 1", .@name$;
+	return replacestr(.@name$, ":", "");
+}
+
+// F_VisitSql <1 for the gardens open to everyone too>: the condition for a row g of garden_gate that the attached
+// player may visit. gardenGates in portal/src/mariadb.ts has the same one.
+function	script	F_VisitSql	{
+	return "g.`account_id` != " + getcharid(3) + " AND (" + (getarg(0) ? "g.`door` = 1 OR " : "")
+		+ "g.`door` = 0 AND EXISTS (SELECT 1 FROM `char` o JOIN `char` v ON v.`account_id` = " + getcharid(3)
+		+ " LEFT JOIN `friends` f ON "
+		+ "f.`char_id` = o.`char_id` AND f.`friend_id` = v.`char_id` WHERE o.`account_id` = g.`account_id` AND "
+		+ "(f.`friend_id` IS NOT NULL OR (o.`party_id` > 0 AND o.`party_id` = v.`party_id`) OR (o.`guild_id` > 0 AND "
+		+ "o.`guild_id` = v.`guild_id`))))";
+}
+
+// F_VisitMay <account>: whether the attached player may visit that account's garden right now.
+function	script	F_VisitMay	{
+	return query_sql("SELECT 1 FROM `garden_gate` g WHERE g.`account_id` = " + getarg(0) + " AND "
+		+ callfunc("F_VisitSql", 1), .@may);
+}
+
+// F_VisitQuest: gives the attached character Company once somebody they know has a garden they may visit.
+function	script	F_VisitQuest	{
+	.@known = 0;
+	query_sql "SELECT COUNT(*) FROM `garden_gate` g WHERE " + callfunc("F_VisitSql", 0), .@known;
+	if (callfunc("F_GardenLesson", 98012, 32, .@known))
+		dispbottom "Somebody you know has a garden you can visit. Your quest log has more.", 0x99DD77;
+	return;
+}
+
+// F_VisitKnown: whether the account has heard of visiting, so that nobody who plays alone sees it. #CompanyAt is the last
+// visit that Fennel has told it about.
+function	script	F_VisitKnown	{
+	return #Features & 32 || #CompanyAt || checkquest(98012) == 1;
+}
+
+// F_VisitAsk: Fennel's list of the gardens the attached player may visit. Goes there with them.
+function	script	F_VisitAsk	{
+	mes "[Fennel]";
+	.@n = query_sql("SELECT g.`account_id`, g.`guest_id` > 0 AND g.`ripe` > " + gettimetick(2) + " AS `busy` FROM "
+		+ "`garden_gate` g WHERE " + callfunc("F_VisitSql", 1) + " ORDER BY `busy`, g.`account_id` LIMIT 30", .@who,
+		.@busy);
+	if (!.@n) {
+		mes "Nobody you know has their door open right now.";
+		return;
+	}
+	mes "Wipe your feet, and don't pick anything. Whose?";
+	for (.@i = 0; .@i < .@n; .@i++)
+		.@menu$ += callfunc("F_GardenName", .@who[.@i]) + "'s garden (pot " + (.@busy[.@i] ? "taken" : "free") + "):";
+	.@k = select(.@menu$ + "Never mind") - 1;
+	if (.@k == .@n)
+		return;
+	if (!callfunc("F_VisitMay", .@who[.@k])) {
+		mes "They've just shut their door. Another time.";
+		return;
+	}
+	callfunc "F_GardenEnter", .@who[.@k];
+	return;
+}
+
+// F_VisitDraw <account>, <instance>: draws what the account's own scripts do when it comes in, from its saved
+// variables.
+function	script	F_VisitDraw	{
+	.@n = query_sql("SELECT `key`, `value` FROM `acc_reg_num` WHERE `account_id` = " + getarg(0)
+		+ " AND `index` = 0 AND `key` IN ('#Features', '#Lodgers', '#LodgerFed', '#BoxAt', '#Showpieces')", .@key$,
+		.@value);
+	for (.@i = 0; .@i < .@n; .@i++)
+		setd ".@" + replacestr(.@key$[.@i], "#", ""), .@value[.@i];
+	callfunc "F_LodgersDraw", getarg(1), .@Features & 8 ? 8 : .@Lodgers, .@LodgerFed, .@BoxAt;
+	callfunc "F_ShowDraw", getarg(1), .@Showpieces;
+	return;
+}
+
+//===== The guest pot ========================================
+// F_PotSettle <account>: makes sure the account's garden has its row, and has Bryony plant what they would have planted
+// by now while nobody did.
+function	script	F_PotSettle	{
+	.@who = getarg(0);
+	.@now = gettimetick(2);
+	query_sql "INSERT IGNORE INTO `garden_gate` (`account_id`, `ripe`) VALUES (" + .@who + ", " + .@now + ")";
+	query_sql "SELECT `ripe` FROM `garden_gate` WHERE `account_id` = " + .@who, .@ripe;
+	.@empty = $@PotDays * 86400;
+	if (.@ripe + .@empty > .@now)
+		return;
+	.@n = query_sql("SELECT `plant` FROM `garden_plant` WHERE `account_id` = " + .@who + " AND `known` = 7", .@plants);
+	if (!.@n)
+		return;
+	.@owner$ = escape_sql(callfunc("F_GardenName", .@who));
+	freeloop(1);
+	while (.@ripe + .@empty <= .@now) {
+		.@plant = .@plants[rand(.@n)];
+		.@which = rand(getarraysize(getd("$@PlantItem_" + .@plant)));
+		.@ripe += .@empty + callfunc("F_PotTime", .@plant);
+		query_sql "INSERT INTO `garden_half` (`account_id`, `pot`, `owner`, `guest`, `plant`, `which`, `ripe`) VALUES ("
+			+ .@who + ", " + .@who + ", '" + .@owner$ + "', '', " + .@plant + ", " + .@which + ", " + .@ripe + ")";
+	}
+	query_sql "UPDATE `garden_gate` SET `plant` = " + .@plant + ", `which` = " + .@which + ", `ripe` = " + .@ripe
+		+ ", `guest_id` = 0, `guest` = '' WHERE `account_id` = " + .@who;
+	callfunc "F_VisitNews", .@who, "";	// an owner who's online gets what's ripe now, and the rest when it is
+	return;
+}
+
+// F_PotTime <plant>: how many seconds it takes in a guest pot, with the rest it likes.
+function	script	F_PotTime	{
+	return (callfunc("F_PlantHours", getarg(0)) + getd("$@PlantLikes_" + getarg(0) + "[2]")) * 3600;
+}
+
+// F_PotPlant <account>, <plant>, <which of its materials, from 0>: the attached player plants that in the guest pot of
+// somebody's garden. Sets @GardenDone to 1 when they did, and returns what to tell them.
+function	script	F_PotPlant	{
+	@GardenDone = 0;
+	.@who = getarg(0);
+	.@plant = getarg(1);
+	.@which = getarg(2);
+	.@me = getcharid(3);
+	.@now = gettimetick(2);
+	if (!callfunc("F_VisitMay", .@who))
+		return "That garden isn't open to you.";
+	if (callfunc("F_BookTier", .@plant) < 2)
+		return "You haven't studied that plant.";
+	if (.@which < 0 || .@which >= getarraysize(getd("$@PlantItem_" + .@plant)))
+		return "It doesn't grow that.";
+	callfunc "F_PotSettle", .@who;
+	query_sql "SELECT `ripe`, `guest_id` FROM `garden_gate` WHERE `account_id` = " + .@who, .@ripe, .@guest;
+	.@out$ = callfunc("F_PotOut");
+	if (.@out$ != "")
+		return .@out$;
+	if (.@ripe > .@now && .@guest)
+		return "The pot's taken.";
+	callfunc "F_GardenPlots";	// the Wheelbarrow's rounds so far come out of what there was
+	.@compost = getd("$@PlantLikes_" + .@plant + "[1]");
+	if (callfunc("F_GardenLots", .@compost) < 1)
+		return "You're out of " + strtolower($@Compost$[.@compost]) + " compost, which it likes.";
+	#Compost[.@compost] = #Compost[.@compost] - $@CompostNeed[.@compost];
+	// What Bryony has in it ripens at once.
+	query_sql "UPDATE `garden_half` SET `ripe` = " + .@now + " WHERE `pot` = " + .@who
+		+ " AND `guest` = '' AND `ripe` > " + .@now;
+	.@ripe = .@now + callfunc("F_PotTime", .@plant);
+	.@row$ = ", " + .@who + ", '" + escape_sql(callfunc("F_GardenName", .@who)) + "', '" + escape_sql(strcharinfo(0))
+		+ "', " + .@plant + ", " + .@which + ", " + .@ripe + ", ";
+	query_sql "INSERT INTO `garden_half` (`account_id`, `pot`, `owner`, `guest`, `plant`, `which`, `ripe`, `mine`) "
+		+ "VALUES (" + .@who + .@row$ + "0), (" + .@me + .@row$ + "1)";
+	query_sql "UPDATE `garden_gate` SET `plant` = " + .@plant + ", `which` = " + .@which + ", `ripe` = " + .@ripe
+		+ ", `guest_id` = " + .@me + ", `guest` = '" + escape_sql(strcharinfo(0)) + "' WHERE `account_id` = " + .@who;
+	callfunc "F_HalfCollect";
+	callfunc "F_VisitNews", .@who, strcharinfo(0) + " planted " + $@Plant$[.@plant] + " in your guest pot.";
+	callfunc "F_GardenDraw", .@who;
+	#Features |= 32;
+	if (checkquest(98012) == 1)
+		completequest 98012;
+	@GardenDone = 1;
+	return "You plant " + $@Plant$[.@plant] + " in the guest pot. It'll be ripe in " +
+		callfunc("F_GardenWait", .@ripe - .@now) + ".";
+}
+
+// F_PotOut: what the attached player's account has growing in somebody's guest pot, as text, or "".
+function	script	F_PotOut	{
+	query_sql "SELECT `account_id`, `plant`, `ripe` FROM `garden_gate` WHERE `guest_id` = " + getcharid(3)
+		+ " AND `ripe` > " + gettimetick(2) + " LIMIT 1", .@who, .@plant, .@ripe;
+	if (!.@who)
+		return "";
+	return "Your " + $@Plant$[.@plant] + " is still growing in " + callfunc("F_GardenName", .@who)
+		+ "'s guest pot. It'll be ripe in " + callfunc("F_GardenWait", .@ripe - gettimetick(2))
+		+ ", and you can only have one out at a time.";
+}
+
+// F_PotEmpty: the attached player takes a visitor's plant out of their own guest pot. The visitor gets the compost
+// back.
+function	script	F_PotEmpty	{
+	@GardenDone = 0;
+	.@me = getcharid(3);
+	.@now = gettimetick(2);
+	query_sql "SELECT `plant`, `ripe`, `guest_id`, `guest` FROM `garden_gate` WHERE `account_id` = " + .@me, .@plant,
+		.@ripe, .@guest, .@guest$;
+	if (!.@guest || .@ripe <= .@now)
+		return "No visitor has a plant in your guest pot.";
+	query_sql "DELETE FROM `garden_half` WHERE `pot` = " + .@me + " AND `account_id` = " + .@me + " AND `ripe` > "
+		+ .@now;
+	query_sql "UPDATE `garden_half` SET `back` = " + getd("$@PlantLikes_" + .@plant + "[1]") + ", `ripe` = " + .@now
+		+ " WHERE `pot` = " + .@me + " AND `ripe` > " + .@now;
+	query_sql "UPDATE `garden_gate` SET `ripe` = " + .@now + ", `guest_id` = 0, `guest` = '' WHERE `account_id` = "
+		+ .@me;
+	callfunc "F_VisitNews", .@guest, "";
+	callfunc "F_GardenDraw", .@me;
+	@GardenDone = 1;
+	return "You take the " + $@Plant$[.@plant] + " out. " + .@guest$ + " gets the compost back.";
+}
+
+// F_HalfCollect: gives the attached player the halves that are ripe, and comes back when the next one is.
+function	script	F_HalfCollect	{
+	.@now = gettimetick(2);
+	deltimer "Visiting::OnRipe";
+	.@n = query_sql("SELECT `id`, `owner`, `guest`, `plant`, `which`, `mine`, `back` FROM `garden_half` "
+		+ "WHERE `account_id` = " + getcharid(3) + " AND `ripe` <= " + .@now + " ORDER BY `ripe`, `id`", .@id, .@owner$, .@guest$, .@plant,
+		.@which, .@mine, .@back);
+	if (.@n)
+		.@level = callfunc("F_GardenLevel");
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@p = .@plant[.@i];
+		.@item = getd("$@PlantItem_" + .@p + "[" + .@which[.@i] + "]");
+		if (.@back[.@i]) {
+			.@k = .@back[.@i];
+			#Compost[.@k] = #Compost[.@k] + $@CompostNeed[.@k];
+			dispbottom .@owner$[.@i] + " took your " + $@Plant$[.@p]
+				+ " out of the guest pot. You have its compost back.", 0x99DD77;
+		} else if (lockercountitem(.@item, $@GardenChest) == -2) {
+			.@next = .@now + 30;	// a storage or a shop is open, and the chest can't take anything
+			break;
+		} else {
+			// At least one, since half of a small harvest can round to none.
+			.@got = callfunc("F_GardenRound", callfunc("F_PlantMany", .@p, .@which[.@i], .@level, 100) / 2);
+			if (!.@got)
+				.@got = 1;
+			if (!callfunc("F_ChestAdd", .@item, .@got)) {
+				dispbottom "Your Garden Chest can't hold any more " + getitemname(.@item) +
+					". Make room, and your half of the " + $@Plant$[.@p] + " arrives by your next login.", 0x99DD77;
+				continue;
+			}
+			if (.@guest$[.@i] == "") {
+				// A chat line ends at 244 letters.
+				if (getstrlen(.@bryony$[.@lines]) > 140)
+					.@lines++;
+				.@bryony$[.@lines] = .@bryony$[.@lines] + (.@bryony$[.@lines] == "" ? "" : ", ") + .@got + " " +
+					getitemname(.@item);
+			} else
+				dispbottom "The " + $@Plant$[.@p] + " in " + .@owner$[.@i]
+					+ "'s guest pot is ripe. You each get your half. Yours: " + .@got + " " + getitemname(.@item)
+					+ ".", 0x99DD77;
+			if (.@mine[.@i]) {
+				.@was = callfunc("F_BookTier", .@p);
+				@BookHarvests[.@p] = @BookHarvests[.@p] + 1;
+				@BookPerfect[.@p] = @BookPerfect[.@p] + 1;
+				callfunc "F_BookSave", .@p;
+				.@up$ = callfunc("F_BookUp", .@p, .@was);
+				if (.@up$ != "") {
+					dispbottom "In your Almanac:" + callfunc("F_GardenPlain", .@up$), 0x99DD77;
+					.@tiers = 1;
+				}
+			}
+		}
+		query_sql "DELETE FROM `garden_half` WHERE `id` = " + .@id[.@i];
+	}
+	for (.@i = 0; .@i < getarraysize(.@bryony$); .@i++)
+		dispbottom (.@i ? "And " : "Bryony has looked after your guest pot. Your half: ") + .@bryony$[.@i] + ".", 0x99DD77;
+	if (.@tiers)
+		callfunc "F_FeatureQuests";
+	if (!.@next)
+		query_sql "SELECT COALESCE(MIN(`ripe`), 0) FROM `garden_half` WHERE `account_id` = " + getcharid(3)
+			+ " AND `ripe` > " + .@now, .@next;
+	if (.@next)
+		addtimer (.@next - .@now) * 1000 + 500, "Visiting::OnRipe";
+	return;
+}
+
+// F_PotAsk <account>: the dialog of the guest pot in somebody's garden, for the attached visitor.
+function	script	F_PotAsk	{
+	.@who = getarg(0);
+	callfunc "F_PotSettle", .@who;
+	mes "[Guest Pot]";
+	query_sql "SELECT `plant`, `ripe`, `guest_id`, `guest` FROM `garden_gate` WHERE `account_id` = " + .@who, .@plant,
+		.@ripe, .@guest, .@guest$;
+	.@wait = .@ripe - gettimetick(2);
+	if (.@wait > 0 && .@guest && .@guest != getcharid(3)) {
+		mes .@guest$ + "'s " + $@Plant$[.@plant] + ", ripe in " + callfunc("F_GardenWait", .@wait) + ".";
+		return;
+	}
+	.@out$ = callfunc("F_PotOut");
+	if (.@out$ != "") {
+		mes .@out$;
+		return;
+	}
+	if (.@wait > 0)
+		mes "Bryony's " + $@Plant$[.@plant] + " is in it. Hers ripens at once if you plant something.";
+	mes "It takes any plant you've Studied, and you each get half. What should grow here?";
+	.@plant = callfunc("F_PlantAsk", 2, "");
+	if (!.@plant)
+		return;
+	next;
+	mes "[" + $@Plant$[.@plant] + "]";
+	.@compost = getd("$@PlantLikes_" + .@plant + "[1]");
+	mes "It takes one lot of " + strtolower($@Compost$[.@compost]) + " compost. You have " +
+		callfunc("F_CompostLots", .@compost, #Compost[.@compost]) + ". What should you both get?";
+	.@n = getarraysize(getd("$@PlantItem_" + .@plant));
+	for (.@i = 0; .@i < .@n; .@i++)
+		.@menu$ += getitemname(getd("$@PlantItem_" + .@plant + "[" + .@i + "]")) + ":";
+	.@which = select(.@menu$ + "Never mind") - 1;
+	if (.@which == .@n)
+		return;
+	.@first = !(#Features & 32);
+	mes callfunc("F_PotPlant", .@who, .@plant, .@which);
+	if (!@GardenDone || !.@first)
+		return;
+	next;
+	.@owner$ = callfunc("F_GardenName", .@who);
+	callfunc "F_Page", "Fennel", "That's all there is to it. " + .@owner$
+		+ " gets half, you get half, and nobody has to tear a book in two.", 1;
+	return;
+}
+
+garden,48,53,4	script	Guest Pot#pot	4_SOIL,{
+	freeloop(1);	// its menu looks through the whole Almanac for each trade
+	if (callfunc("F_GardenGuest")) {
+		callfunc "F_PotAsk", 'Owner;
+		close;
+	}
+	mes "[Guest Pot]";
+	if (callfunc("F_GardenOpen"))
+		callfunc "F_PotSettle", 'Owner;
+	query_sql "SELECT `plant`, `ripe`, `guest_id`, `guest` FROM `garden_gate` WHERE `account_id` = " + 'Owner, .@plant,
+		.@ripe, .@guest, .@guest$;
+	.@wait = .@ripe - gettimetick(2);
+	if (.@wait <= 0) {
+		mes "An empty pot. It's for company.";
+		close;
+	}
+	if (!.@guest) {
+		mes "Somebody has planted " + $@Plant$[.@plant] + " and left a note: \"It was empty. B.\"";
+		mes "It'll be ripe in " + callfunc("F_GardenWait", .@wait) + ", and half of it is yours.";
+		close;
+	}
+	mes .@guest$ + "'s " + $@Plant$[.@plant] + ", ripe in " + callfunc("F_GardenWait", .@wait) + ".";
+	if (select("Leave it:Take it out") == 2)
+		mes callfunc("F_PotEmpty");
+	close;
+
+OnInstanceInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(98012) == 1 && @GardenVisit";
+	end;
+}
+
+//===== The slate ============================================
+garden,46,53,4	script	Slate#garden	4_BOARD3,{
+	.@guest = callfunc("F_GardenGuest");
+	.@n = query_sql("SELECT `guest`, `remark` FROM `garden_slate` WHERE `account_id` = " + 'Owner
+		+ " ORDER BY `at` DESC LIMIT " + $@SlateMost, .@by$, .@remark);
+	mes "[Slate]";
+	for (.@i = 0; .@i < .@n; .@i++)
+		mes "^0000FF" + .@by$[.@i] + "^000000: " + $@Remark$[.@remark[.@i]] + ".";
+	if (!.@n)
+		mes "Nobody has written anything yet." + (.@guest ? " There's chalk." : " It's for visitors.");
+	if (!.@guest)
+		close;
+	if (select("Write something:Leave it") == 2)
+		close;
+	for (.@i = 0; .@i < ('East == 8 ? getarraysize($@Remark$) : $@RemarkEast); .@i++)
+		.@menu$ += $@Remark$[.@i] + ":";
+	.@k = select(.@menu$ + "Never mind") - 1;
+	if (.@k == .@i)
+		close;
+	query_sql "REPLACE INTO `garden_slate` (`account_id`, `guest_id`, `guest`, `remark`, `at`) VALUES (" + 'Owner + ", "
+		+ getcharid(3) + ", '" + escape_sql(strcharinfo(0)) + "', " + .@k + ", " + gettimetick(2) + ")";
+	mes "You chalk it up.";
+	close;
+}
+
+//===== What a visitor finds =================================
+// F_VisitWater <account>: waters every plant in somebody's garden.
+function	script	F_VisitWater	{
+	query_sql "UPDATE `garden_plot` SET `water` = 1 WHERE `account_id` = " + getarg(0) + " AND `plant` > 0";
+	return "Everything's watered.";
+}
+
+// F_VisitDry <account>: how many plants there are dry.
+function	script	F_VisitDry	{
+	query_sql "SELECT COUNT(*) FROM `garden_plot` WHERE `account_id` = " + getarg(0)
+		+ " AND `plant` > 0 AND `water` = 0", .@dry;
+	return .@dry;
+}
+
+// F_VisitPlot <account>, <plot>: a plot's dialog. A plant the visitor hasn't found is in their Almanac from now on,
+// with its name and picture (a bit in #PlantsSeen).
+function	script	F_VisitPlot	{
+	mes "[Planting Bed]";
+	if (!query_sql("SELECT `plant`, `ripe` FROM `garden_plot` WHERE `account_id` = " + getarg(0) + " AND `plot` = "
+		+ getarg(1), .@plant, .@ripe)) {
+		mes "Nobody has cleared this one yet.";
+		return;
+	}
+	if (!.@plant) {
+		mes "Bare soil, and it isn't yours to plant.";
+		return;
+	}
+	.@wait = .@ripe - gettimetick(2);
+	mes "^0000FF" + $@Plant$[.@plant] + "^000000, ripe" +
+		(.@wait > 0 ? " in " + callfunc("F_GardenWait", .@wait) : "") + ".";
+	if (.@plant <= $@Plants && !@BookFound[.@plant] && !(#PlantsSeen & 1 << .@plant)) {
+		#PlantsSeen |= 1 << .@plant;
+		mes "^777777You haven't found this one. Your Almanac has its picture now.^000000";
+	}
+	if (!callfunc("F_VisitDry", getarg(0)))
+		return;
+	if (select("Water every plot:Leave it") == 1)
+		mes callfunc("F_VisitWater", getarg(0));
+	return;
+}
+
+// F_VisitFennel <account>: Fennel's dialog in somebody else's garden.
+function	script	F_VisitFennel	{
+	.@who = getarg(0);
+	mes "[Fennel]";
+	mes "You're not " + callfunc("F_GardenName", .@who)
+		+ ". That's all right, neither am I. Look all you like, but don't pick.";
+	switch (select("Use the guest pot", callfunc("F_VisitDry", .@who) ? "Water every plot" : "",
+		"Weren't you just in my garden?", "Go back to the Market Square", "Just looking")) {
+	case 1:
+		next;
+		callfunc "F_PotAsk", .@who;
+		break;
+	case 2:
+		mes callfunc("F_VisitWater", .@who);
+		break;
+	case 3:
+		next;
+		callfunc "F_Page", "Fennel", "I walk fast.", 1;
+		break;
+	case 4:
+		close2;
+		warp "market", 153, 97;
+		end;
+	}
+	return;
+}
+
+// F_VisitCompany: whether somebody has visited the attached player's garden since the last time this said so.
+function	script	F_VisitCompany	{
+	query_sql "SELECT `visited` FROM `garden_gate` WHERE `account_id` = " + getcharid(3), .@visited;
+	if (.@visited <= #CompanyAt)
+		return 0;
+	#CompanyAt = .@visited;
+	return 1;
+}
+
+// F_VisitScene: Fennel tells the attached player about company, in their own garden, while they have the quest.
+function	script	F_VisitScene	{
+	@VisitScene = 1;
+	callfunc "F_Page", "Fennel", "See that pot? It isn't yours. It isn't mine, either. It's for company.";
+	callfunc "F_Page", "Fennel",
+		"Go and visit somebody. Put in a plant you know well, and when it's ripe you each get half.", 1;
+	if (select("Why only half?:I'll go and see") == 1) {
+		next;
+		callfunc "F_Page", "Fennel", "Because Bryony and I tried \"all of it\" once. It didn't go well.", 1;
+	}
+	return;
+}
+
+// F_VisitDoor: asks the attached player who may visit their garden.
+function	script	F_VisitDoor	{
+	query_sql "SELECT `door` FROM `garden_gate` WHERE `account_id` = " + getcharid(3), .@door;
+	mes "[Fennel]";
+	mes "Who do I let in? Right now it's ^0000FF" + strtolower($@DoorName$[.@door]) + "^000000.";
+	for (.@i = 0; .@i < getarraysize($@DoorName$); .@i++)
+		.@menu$ += $@DoorName$[.@i] + ":";
+	.@k = select(.@menu$ + "Never mind") - 1;
+	if (.@k < .@i)
+		mes callfunc("F_VisitDoorSet", .@k);
+	return;
+}
+
+// F_VisitDoorSet <door>: changes it, sets @GardenDone to 1 when it did, and returns what to tell the player.
+function	script	F_VisitDoorSet	{
+	@GardenDone = 0;
+	if (getarg(0) < 0 || getarg(0) >= getarraysize($@DoorName$))
+		return "There's no such choice.";
+	query_sql "UPDATE `garden_gate` SET `door` = " + getarg(0) + " WHERE `account_id` = " + getcharid(3);
+	@GardenDone = 1;
+	return "Your garden is now open to " + strtolower($@DoorName$[getarg(0)]) + ".";
+}

@@ -126,7 +126,9 @@ function	script	F_Sprinkler	{
 
 garden,29,48,4	script	Sprinkler#garden	4_MACHINE_DEVICE,{
 	mes "[Sprinkler]";
-	if (callfunc("F_Sprinkler"))
+	if (callfunc("F_GardenGuest"))
+		mes "A tag on it says: ^0000FFDon't touch. It sprays. - Fennel^000000";
+	else if (callfunc("F_Sprinkler"))
 		mes "It ticks around in a circle and waters every plot, and anybody who stands too close.";
 	else {
 		mes "It's rusted solid. A tag on it says: ^0000FFFor whoever fills " + $@SprinklerTiers + " tiers of the almanac. " +

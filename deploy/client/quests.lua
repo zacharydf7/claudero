@@ -2970,6 +2970,13 @@ QuestInfoList[98011] = {
 	},
 	Summary = "The Gathering Garden"
 }
+QuestInfoList[98012] = {
+	Title = "Company",
+	Description = {
+		"Visit a friend's garden: ask Fennel in the ^0000FFMarket Square^000000. Plant something you've Studied in the guest pot by the door. When it's ripe, you each get half."
+	},
+	Summary = "The Gathering Garden"
+}
 QuestInfoList[98008] = {
 	Title = "The Lodgers: Something Next Door",
 	Description = {

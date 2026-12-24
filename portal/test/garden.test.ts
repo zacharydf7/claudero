@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   barrowRounds, bookTiers, compostLots, crossChance, gardenLevel, gardenOpen, gardenRequest, gardenState, giantChance, growHours,
-  grownBy, likesMet, loadGarden, nextPlot, parentsOf, perfectHarvest, plantTier, type GardenRecord, type PlantRecord, type Plot,
+  grownBy, likesMet, loadGarden, nextPlot, parentsOf, perfectHarvest, plantTier, visitRequest, type GardenRecord,
+  type PlantRecord, type Plot,
 } from "../src/garden.ts";
 
 const DATA = loadGarden();
@@ -167,6 +168,32 @@ test("gardenRequest_ShouldRingTheBellTulipOnceADay_WhenAPlantIsStillGrowing", ()
   for (const refused of [ask(2, {}), ask(2, { ...shows(6), "#BellDay": [today] }), ask(3, shows(6)), ask(6, shows(6))]) {
     assert.match(refused as string, /isn't valid/);
   }
+});
+
+test("gardenState_ShouldListThePlantsSeen_WhenGivenBitsPastThe32nd", () => {
+  assert.deepEqual([...state({ "#PlantsSeen": [2 ** 38 + 2 ** 33 + 2] }).seen], [1, 33, 38]);
+  assert.equal(state({}).seen.size, 0);
+});
+
+test("visitRequest_ShouldPlantOnlyStudiedPlantsInAFreePot_WhenGivenAForm", () => {
+  const garden: GardenRecord = { plots: [], giants: [], chestCoal: 0,
+    plants: [record({ harvests: 4, known: 7 }), record({ plant: KITWEED, harvests: 4 })] };
+  const gate = { door: 0, plant: TWINWORT, ripe: NOW + 60, guest: "", guestId: 0 };
+  const gates = [{ ...gate, account: 7, owner: { id: 70, name: "Ada" } },
+    { ...gate, account: 8, owner: { id: 80, name: "Ben" }, guest: "Cleo", guestId: 9 }];
+  const ask = (form: Record<string, string>, points = [0, 0, 0, 0, 0, 10]) =>
+    visitRequest(DATA, garden, gates, compostLots(DATA, points), form, NOW);
+  // Bryony's plant doesn't keep the pot from anybody, and a visitor's does.
+  assert.deepEqual(ask({ do: "pot", garden: "70", pick: `${TWINWORT}-1` }), { kind: "Garden", arg: `pot,7,${TWINWORT},1` });
+  assert.match(ask({ do: "pot", garden: "80", pick: `${TWINWORT}-1` }) as string, /taken/);
+  assert.match(ask({ do: "pot", garden: "70", pick: `${TWINWORT}-1` }, []) as string, /out of scraps compost/);
+  for (const refused of [{ garden: "90", pick: `${TWINWORT}-1` }, { garden: "70", pick: `${KITWEED}-0` },
+    { garden: "70", pick: `${TWINWORT}-9` }, { garden: "70" }]) {
+    assert.match(ask({ do: "pot", ...refused } as Record<string, string>) as string, /isn't valid/);
+  }
+  assert.deepEqual(ask({ do: "empty" }), { kind: "Garden", arg: "empty,0" });
+  assert.deepEqual(ask({ do: "door", door: "2" }), { kind: "Garden", arg: "door,2" });
+  assert.match(ask({ do: "door", door: "3" }) as string, /isn't valid/);
 });
 
 test("gardenOpen_ShouldReadTheGardensBit_WhenGivenTheAccountsFeatures", () => {

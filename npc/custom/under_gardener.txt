@@ -30,6 +30,7 @@ function	script	F_FeatureQuests	{
 	callfunc "F_GiantQuest";
 	callfunc "F_ShowQuest";
 	callfunc "F_LodgersQuest";
+	callfunc "F_VisitQuest";
 	if (.@has || callfunc("F_GardenOpen") || (BaseLevel < 20 && checkquest(90002) != 2))
 		return;
 	setquest 98001;

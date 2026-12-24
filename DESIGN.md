@@ -268,6 +268,11 @@ random, so gear keeps improving between drops and there's a reason to keep every
   house, with eight more plots. One gives 25% more, and one makes giants twice as likely. Each of those has a lodger, a
   neighbor that every plant likes, and the player puts the third lodger beside any other plot. It helps one plot at a time:
   what's still growing where the player picks it up loses it.
+- Gardens can be visited (npc/custom/visiting.txt). Each has a guest pot for one plant of a visitor's, and both accounts get
+  half of a perfect harvest by their own level, so two friends gain about one plot each and a high-level friend doesn't fill
+  a new player's chest. It pays nothing else, so nobody has to visit every day, and Bryony fills the pot of whoever plays
+  alone. Both sides can be offline, so the door, the pot, the halves and the slate are tables. Company (98012) introduces it,
+  and only to players who know somebody with a garden.
 - The Under-Gardener (npc/custom/under_gardener.txt) opens the garden. It's the first quest that opens a feature: it
   starts by itself, teaches each step once at high speed, and is over for the whole account when one character finishes
   it. #Features has a bit for each such feature.

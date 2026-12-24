@@ -67,9 +67,11 @@ SINGLE_RULES = {'grow': 'GardenGrow', 'cross': 'GardenCross', 'crossFirst': 'Cro
                 'barrowPlants': 'BarrowPlants', 'base': 'GardenBase', 'water': 'GardenWater', 'like': 'GardenLike',
                 'plotTiers': 'PlotTiers', 'plotZeny': 'PlotZeny', 'plotWest': 'PlotWest', 'plotLoam': 'PlotLoam',
                 'loamMore': 'LoamMore', 'plotDeep': 'PlotDeep', 'deepTimes': 'DeepTimes', 'showPlot': 'ShowPlot',
-                'showHours': 'ShowHours', 'hearthMore': 'HearthMore', 'rindTimes': 'RindTimes'}
+                'showHours': 'ShowHours', 'hearthMore': 'HearthMore', 'rindTimes': 'RindTimes',
+                'potDays': 'PotDays', 'slateMost': 'SlateMost'}
 LIST_RULES = {'plotX': 'PlotX', 'plotY': 'PlotY', 'tierNames': 'TierName$', 'tierPerfect': 'TierPerfect',
-              'tierMore': 'TierMore', 'tierSave': 'TierSave', 'compostNeed': 'CompostNeed'}
+              'tierMore': 'TierMore', 'tierSave': 'TierSave', 'compostNeed': 'CompostNeed',
+              'doors': 'DoorName$', 'remarks': 'Remark$'}
 
 
 def points(rate):
@@ -100,7 +102,7 @@ def rules():
     """The garden's rules as garden.txt sets them, with its arrays from index 0 (so a list that starts at 1 opens with a
     null)."""
     script = ''.join((ROOT / f'npc/custom/{name}.txt').read_text(encoding='utf-8')
-                     for name in ('garden', 'garden_barrow', 'showpieces'))
+                     for name in ('garden', 'garden_barrow', 'showpieces', 'visiting'))
     single = {key: int(re.search(r'\$@%s = (\d+);' % name, script)[1]) for key, name in SINGLE_RULES.items()}
     lists = {}
     for key, name in LIST_RULES.items():

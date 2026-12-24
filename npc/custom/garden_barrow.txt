@@ -246,6 +246,11 @@ function	script	F_BarrowPick	{
 }
 
 garden,31,50,4	script	Wheelbarrow#garden	4_EP18_WAGON,{
+	if (callfunc("F_GardenGuest")) {
+		mes "[Wheelbarrow]";
+		mes "It has one good wheel and a boiler, and it doesn't take orders from visitors.";
+		close;
+	}
 	freeloop(1);
 	callfunc "F_BarrowUnlock";	// for an account that had the plants before there was a Wheelbarrow
 	mes "[Wheelbarrow]";

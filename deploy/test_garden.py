@@ -27,6 +27,7 @@ GIANTS = (ROOT / 'npc/custom/garden_giants.txt').read_text(encoding='utf-8')
 QUEST = (ROOT / 'npc/custom/under_gardener.txt').read_text(encoding='utf-8')
 LODGERS = (ROOT / 'npc/custom/lodgers.txt').read_text(encoding='utf-8')
 SHOWS = (ROOT / 'npc/custom/showpieces.txt').read_text(encoding='utf-8')
+VISITING = (ROOT / 'npc/custom/visiting.txt').read_text(encoding='utf-8')
 GUIDE = ' '.join((ROOT / 'portal/src/guides/garden.md').read_text(encoding='utf-8').split())
 PLANTS = garden.plants()
 BY_NAME = {plant['Name']: plant for plant in PLANTS.values()}
@@ -55,7 +56,7 @@ class GardenTests(unittest.TestCase):
             (ROOT / 'db/import/instance_db.yml').read_text(encoding='utf-8'))['Body'] if entry['Enter']['Map'] == 'garden')
         walk = {**walk_steps('garden', (entrance['X'], entrance['Y'])), **walk_steps('garden', EAST)}
         for x, y, name in re.findall(r'^garden,(\d+),(\d+),\d\t[^\t]+\t([^\t]+)\t',
-                                     SCRIPT + GIANTS + BARROW + QUEST + LODGERS + SHOWS, re.M):
+                                     SCRIPT + GIANTS + BARROW + QUEST + LODGERS + SHOWS + VISITING, re.M):
             near = [(int(x) + i, int(y) + j) for i in range(-2, 3) for j in range(-2, 3)]
             self.assertTrue(any(cell in walk for cell in near), name)
 
@@ -166,6 +167,24 @@ class GardenTests(unittest.TestCase):
         for event in ('OnTimer2000', 'OnPCLoginEvent'):
             self.assertRegex(script, event + r':\n\tfreeloop\(1\);')
 
+    def test_garden_npcs_should_look_for_a_visitor_first_when_they_change_the_owners_garden(self):
+        """A visitor's click runs with their own variables, so without this they'd change their own garden from here."""
+        for script, name in ((SCRIPT, 'Fennel#garden'), (SCRIPT, 'Planting Bed#gp0'), (SCRIPT, 'Garden Chest#garden'),
+                             (BARROW, 'Wheelbarrow#garden'), (LODGERS, 'Saucer#lodger0'), (LODGERS, 'Box#garden')):
+            body = re.search(r'\t%s\t\w+,\{\n(.*?)\n\}' % re.escape(name), script, re.S)[1]
+            changes = [body.index(call) for call in ('F_GardenPlots', 'F_GardenOpen', 'F_OpenLocker', 'F_BarrowUnlock',
+                                                     'F_CompostMenu', 'F_BoxTake') if call in body]
+            with self.subTest(npc=name):
+                self.assertLess(body.index('F_GardenGuest'), min(changes))
+
+    def test_guest_pot_should_give_an_owner_who_is_online_their_half_when_bryony_plants_in_it(self):
+        """Without the news, nothing sets the timer for the half until the owner's next login."""
+        body = re.search(r'\tF_PotSettle\t\{\n(.*?)\n\}', VISITING, re.S)[1]
+        self.assertLess(body.index('INSERT INTO `garden_half`'), body.index('callfunc "F_VisitNews", .@who, "";'))
+
+    def test_guest_pot_should_lift_the_loop_guard_when_clicked(self):
+        self.assertRegex(VISITING, r'Guest Pot#pot\t4_SOIL,\{\n\tfreeloop\(1\);')
+
     def test_show_bench_should_lift_the_loop_guard_when_clicked(self):
         """Looking for a plant at Mastery IV passes the guard's 2,048 jumps once a few plants are Studied."""
         self.assertRegex(SHOWS, r'Show Bench#garden\t4_BRICKPILE,\{\n\tfreeloop\(1\);')
@@ -266,7 +285,9 @@ class GardenTests(unittest.TestCase):
                      f"starts at {RULES['giantFirst'] // 100}%", f"adds {RULES['giantMore'] / 100}%",
                      f"The {RULES['giantSure']}th try always works", f"counts as {RULES['giantTimes']} harvests",
                      f"At **{RULES['sprinklerTiers']} tiers** in your Almanac", f"holds **{RULES['barrowTank']} Coal**",
-                     f"Every {RULES['barrowEvery']} hours it picks", *tiers):
+                     f"stays empty for **{RULES['potDays']} days**", f"Every {RULES['barrowEvery']} hours it picks",
+                     'your {}, {}, or {}.'.format(
+                         *(door.lower() for door in RULES['doors'])), *tiers):
             self.assertIn(text, GUIDE)
 
     def test_crafts_should_not_sell_for_more_than_they_cost_when_shops_sell_everything_they_take(self):

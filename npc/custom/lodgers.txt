@@ -86,23 +86,31 @@ function	script	F_LodgersEnter	{
 	return;
 }
 
-// F_LodgersShow: draws the east door and the lodgers in the attached player's garden as they are at this step.
+// F_LodgersShow: draws the attached player's garden as it is at this step.
 function	script	F_LodgersShow	{
 	.@id = callfunc("F_GardenId");
-	if (!.@id)
-		return;
-	.@part = callfunc("F_LodgersPart");
-	.@open = callfunc("F_EastOpen");
-	setnpcdisplay instance_npcname("East Door#garden", .@id), #Lodgers > 4 ? WARPNPC : HIDDEN_WARP_NPC;
-	if (#LodgerFed & 1)
+	if (.@id)
+		callfunc "F_LodgersDraw", .@id, callfunc("F_EastOpen") ? 8 : #Lodgers, #LodgerFed, #BoxAt;
+	return;
+}
+
+// F_LodgersDraw <garden's instance>, <step, 8 once it's done>, <#LodgerFed>, <#BoxAt>: draws the east door and the
+// lodgers as they are then. 'East keeps the step.
+function	script	F_LodgersDraw	{
+	.@id = getarg(0);
+	.@step = getarg(1);
+	.@box = getarg(3);
+	setinstancevar 'East, .@step, .@id;
+	setnpcdisplay instance_npcname("East Door#garden", .@id), .@step > 4 ? WARPNPC : HIDDEN_WARP_NPC;
+	if (getarg(2) & 1)
 		cloakonnpc instance_npcname("Saucer#lodger0", .@id);	// Cog ate it
 	for (.@i = 0; .@i < 3; .@i++) {
 		.@name$ = instance_npcname($@Lodger$[.@i] + "#garden", .@id);
-		if (.@part == 5 && #LodgerFed & 1 << .@i)
+		if (.@step == 5 && getarg(2) & 1 << .@i)
 			movenpc .@name$, $@LodgerRoomX[.@i], $@LodgerRoomY[.@i];
-		else if (.@open && .@i == 2 && #BoxAt)
-			movenpc .@name$, $@PlotX[#BoxAt - 1] + 1, $@PlotY[#BoxAt - 1] - 1;
-		else if (.@part == 6 || (.@open && .@i < 2) || (.@part == 7 && .@i < 2))
+		else if (.@step == 8 && .@i == 2 && .@box)
+			movenpc .@name$, $@PlotX[.@box - 1] + 1, $@PlotY[.@box - 1] - 1;
+		else if (.@step == 6 || (.@step > 6 && .@i < 2))
 			movenpc .@name$, $@LodgerHomeX[.@i], $@LodgerHomeY[.@i];
 		else {
 			cloakonnpc .@name$;
@@ -280,9 +288,9 @@ function	script	F_LodgersEnd	{
 
 //===== The east house =======================================
 garden,49,49,4	script	East Door#garden	HIDDEN_WARP_NPC,1,1,{
-	.@part = callfunc("F_LodgersPart");
-	if (#Lodgers > 4)
+	if ('East > 4)
 		callsub OnTouch;
+	.@part = callfunc("F_GardenGuest") ? 0 : callfunc("F_LodgersPart");
 	mes "[East Door]";
 	if (.@part == 4) {
 		mes "The bolt is drawn. Fennel would like a word before you go in.";
@@ -294,12 +302,12 @@ garden,49,49,4	script	East Door#garden	HIDDEN_WARP_NPC,1,1,{
 	close;
 
 OnTouch:
-	if (#Lodgers > 4)
+	if ('East > 4)
 		warp strcharinfo(3), 73, 47;
 	end;
 
 OnInstanceInit:
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "callfunc(\"F_LodgersPart\") == 5";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "callfunc(\"F_LodgersPart\") == 5 && !@GardenVisit";
 	end;
 }
 
@@ -312,7 +320,7 @@ OnTouch:
 garden,85,60,4	script	Saucer#lodger0	4_ED_ORB,{
 	.@i = atoi(charat(strnpcinfo(2), 6));
 	mes "[Saucer]";
-	if (callfunc("F_LodgersPart") != 5 || #LodgerFed & 1 << .@i) {
+	if (callfunc("F_GardenGuest") || callfunc("F_LodgersPart") != 5 || #LodgerFed & 1 << .@i) {
 		mes "It's been licked clean.";
 		close;
 	}
@@ -343,7 +351,8 @@ garden,85,60,4	script	Saucer#lodger0	4_ED_ORB,{
 
 OnInstanceInit:
 	.@bit = 1 << atoi(charat(strnpcinfo(2), 6));
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "callfunc(\"F_LodgersPart\") == 5 && !(#LodgerFed & " + .@bit + ")";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "callfunc(\"F_LodgersPart\") == 5 && !(#LodgerFed & " + .@bit +
+		") && !@GardenVisit";
 	end;
 }
 garden,82,19,4	duplicate(Saucer#lodger0)	Saucer#lodger1	4_ED_ORB
@@ -361,7 +370,7 @@ OnInstanceInit:
 
 garden,82,24,4	script	Wick#garden	1493,{
 	mes "[Wick]";
-	mes "^777777" + (callfunc("F_EastOpen") ? "It's under the bed with a book. The book is upside down." : "It looks " +
+	mes "^777777" + ('East == 8 ? "It's under the bed with a book. The book is upside down." : "It looks " +
 		"at the book in your bag, and then at you.") + "^000000";
 	close;
 
@@ -372,6 +381,10 @@ OnInstanceInit:
 
 garden,78,22,4	script	Box#garden	4_WOODBOX,{
 	mes "[Box]";
+	if (callfunc("F_GardenGuest")) {
+		mes "^777777The lid opens a little. Something looks at you, and then at your shoes.^000000";
+		close;
+	}
 	mes "^777777The lid opens a little. Something pats your hand.^000000";
 	if (!callfunc("F_EastOpen") || !#BoxAt)
 		close;

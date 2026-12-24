@@ -1,6 +1,6 @@
 import type { IssueWithComments } from "./digest.ts";
 import type { NewFile } from "./files.ts";
-import type { GardenRecord } from "./garden.ts";
+import type { GardenGate, GardenRecord, SlateLine } from "./garden.ts";
 import type { Issue, Kind, Status } from "./issues.ts";
 import type { JournalRecord } from "./journal.ts";
 
@@ -385,6 +385,10 @@ export interface Store {
   accountNumbers(accountId: number, keys: string[]): Promise<Map<string, number[]>>;
   /** The account's plots in the Gathering Garden and the plants in its Almanac (#242). */
   accountGarden(accountId: number): Promise<GardenRecord>;
+  /** The account's own garden's door and pot, if it has been opened, then those of the gardens it may visit. */
+  gardenGates(accountId: number): Promise<GardenGate[]>;
+  /** The last `most` remarks on the slate in that account's garden, newest first. */
+  gardenSlate(accountId: number, most: number): Promise<SlateLine[]>;
   /** The character's number variables among `keys` that are set, each as its values by index (0 where unset), if the
    * character is the account's. */
   characterArrays(accountId: number, charId: number, keys: string[]): Promise<Map<string, number[]>>;

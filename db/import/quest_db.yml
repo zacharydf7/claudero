@@ -1180,6 +1180,8 @@ Body:
     Title: "The Lodgers: Room for Everyone"
   - Id: 98011
     Title: Six Empty Stands
+  - Id: 98012
+    Title: Company
   # Notes: what a quest's clues say, in the quest log from the last clue until the quest is done (F_ClueNotes).
   - Id: 97001
     Title: "Notes: The Gardener's Journal"

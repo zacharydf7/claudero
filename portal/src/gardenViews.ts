@@ -3,17 +3,25 @@ import type { Database } from "./database.ts";
 import { itemIcon, itemLink } from "./databaseViews.ts";
 import {
   barrowFull, bellReady, bookTiers, compostLots, crossChance, gardenLevel, giantTimes, growHours, grownBy, hasShow,
-  likesMet, nextPlot, nextRound, parentsOf, perfectHarvest, plantTier, restHours, RESTS, showOn, type Barrow,
-  type EastHouse, type GardenData, type GardenPlant, type GardenRecord, type PlantRecord, type Plot, type ShowBench,
-  type Showpiece,
+  likesMet, nextPlot, nextRound, parentsOf, perfectHarvest, plantTier, potTaken, restHours, RESTS, showOn, type Barrow,
+  type EastHouse, type GardenData, type GardenGate, type GardenPlant, type GardenRecord, type PlantRecord, type Plot,
+  type ShowBench, type Showpiece, type SlateLine,
 } from "./garden.ts";
 import { meter } from "./journalViews.ts";
 import type { AccountCharacter, WebRequest } from "./store.ts";
 import { count, requestLog } from "./views.ts";
 
 /** The Almanac's pages. */
-export const ALMANAC_PAGES = ["plants", "garden", "tree", "bench", "need"] as const;
+export const ALMANAC_PAGES = ["plants", "garden", "tree", "bench", "friends", "need"] as const;
 export type AlmanacPage = (typeof ALMANAC_PAGES)[number];
+
+/** What the visiting page shows: the account's own door, pot and slate, the gardens it may visit and the one picked. */
+export interface VisitView {
+  own: GardenGate | null;
+  slate: SlateLine[];
+  open: GardenGate[];
+  garden: { gate: GardenGate; plots: Plot[]; east: EastHouse; bench: ShowBench; slate: SlateLine[] } | null;
+}
 
 /** What the Almanac tab shows. */
 export interface AlmanacView {
@@ -32,6 +40,11 @@ export interface AlmanacView {
   picked: Map<number, number>;
   east: EastHouse;
   bench: ShowBench;
+  /** The plants it has seen in a friend's garden. */
+  seen: Set<number>;
+  /** Whether the visiting page shows in the tabs, and what's on it when it's open. */
+  visitsKnown: boolean;
+  visit: VisitView | null;
   characters: AccountCharacter[];
   /** The changes sent to the game, newest first. */
   requests: WebRequest[];
@@ -145,8 +158,9 @@ function plantPage(view: AlmanacView, plant: GardenPlant, database: Database) {
   const { rules, trades } = view.data;
   const record = recordOf(view, plant.id);
   if (!record) {
-    return html`<section class="card" id="plant"><h2>Not found yet</h2><p>${trades[plant.trade - 1]}</p>${
-      unfoundText(plant)}</section>`;
+    return html`<section class="card" id="plant">
+      <h2>${view.seen.has(plant.id) ? `${plant.name}, not found yet` : "Not found yet"}</h2>
+      <p>${trades[plant.trade - 1]}</p>${unfoundText(plant)}</section>`;
   }
   const parents = parentsOf(view.data, plant);
   const tier = plantTier(view.data, record);
@@ -179,10 +193,11 @@ function plantRing(view: AlmanacView, plant: GardenPlant, database: Database) {
   const mine = recordOf(view, plant.id);
   const tier = plantTier(view.data, mine);
   const item = database.item.get(plant.harvest[0][0]);
-  return html`<li><a href="${almanacHref("plants", { plant: plant.id })}#plant"${mine ? "" : raw(' class="unseen"')}>
+  const seen = mine || view.seen.has(plant.id);
+  return html`<li><a href="${almanacHref("plants", { plant: plant.id })}#plant"${seen ? "" : raw(' class="unseen"')}>
     <span class="ring" style="--p: ${Math.round(tier * 100 / (tierNames.length - 1))}; --ring: var(--gold)"><span>${
       item ? itemIcon(item) : ""}</span></span>
-    <span class="name">${mine ? plant.name : "?"}</span>
+    <span class="name">${seen ? plant.name : "?"}</span>
     <span class="tier">${tier ? tierNames[tier] : mine ? "Not harvested yet" : plant.clue ? plant.from : "A cross"}</span>
   </a></li>`;
 }
@@ -371,6 +386,9 @@ function requestText(data: GardenData, database: Database, request: WebRequest) 
   const [what, plot, ...more] = request.arg.split(",");
   const where = `plot ${Number(plot) + 1}`;
   if (what === "water") return "Water every plot";
+  if (what === "pot") return `Plant ${data.plants[Number(more[0]) - 1]?.name} in a friend's guest pot`;
+  if (what === "empty") return "Empty your guest pot";
+  if (what === "door") return `Set who may visit: ${data.rules.doors[Number(plot)]?.toLowerCase()}`;
   if (what === "coal") return "Fill the Wheelbarrow's tank";
   if (what === "ring") return `Ring the Bell Tulip for ${where}`;
   if (what === "tend") return more[0] === "0" ? `Take ${where} off the Wheelbarrow` : `Give ${where} to the Wheelbarrow`;
@@ -379,27 +397,37 @@ function requestText(data: GardenData, database: Database, request: WebRequest) 
   return `Pick ${where}${more[0] === "-1" ? " for the greenhouse" : ""}`;
 }
 
-/** The plots as they lie in the greenhouse, with a button for everything they can do. */
+/** The changes sent to the game, and why the site refused the last one. */
+function changes(view: AlmanacView, database: Database) {
+  if (!view.error && !view.requests.length) return "";
+  return html`<section class="card" id="requests">${view.error ? html`<p class="error">${view.error}</p>` : ""}${
+    requestLog("Garden changes", view.requests, (request) => requestText(view.data, database, request),
+      view.characters.some((ch) => ch.online), "Waiting for one of your characters to log in.", "/journal/garden/cancel")}
+  </section>`;
+}
+
+/** A garden's plots as they lie in the greenhouse and the east house, each drawn by `card`. */
+function plotGrids({ rules: { plotWest, plotX, plotY } }: GardenData, east: EastHouse, card: (plot: number) => unknown) {
+  const order = [...plotX.keys()].sort((a, b) => plotY[b] - plotY[a] || plotX[a] - plotX[b]);
+  return html`<div class="plots">${order.filter((n) => n < plotWest).map(card)}</div>
+    ${east.open ? html`<h3>The east house</h3>
+      <div class="plots east">${order.filter((n) => n >= plotWest).map(card)}</div>` : ""}`;
+}
+
+/** The plots, with a button for everything they can do. */
 function gardenPage(view: AlmanacView, database: Database) {
-  const { data, record, characters, east, bench } = view;
-  const { plotTiers, plotWest, plotX, plotY } = data.rules;
+  const { data, record, east, bench } = view;
+  const { plotTiers, plotWest } = data.rules;
   const eastTiers = plotTiers * (plotWest - 3);
   const lots = compostLots(data, view.points);
   const next = nextPlot(data, record.plots.length, view.given, east);
   const dry = record.plots.some((plot) => plot.plant && !plot.water);
   const tiers = bookTiers(data, record.plants);
-  const order = [...plotX.keys()].sort((a, b) => plotY[b] - plotY[a] || plotX[a] - plotX[b]);
-  const cards = (plots: number[]) => plots.map((n) => plotCard(view, n, lots, next?.harvests ?? 0, database));
-  return html`${view.error || view.requests.length ? html`<section class="card" id="requests">${view.error
-      ? html`<p class="error">${view.error}</p>` : ""}${requestLog("Garden changes", view.requests,
-        (request) => requestText(data, database, request), characters.some((ch) => ch.online),
-        "Waiting for one of your characters to log in.", "/journal/garden/cancel")}</section>` : ""}
+  return html`${changes(view, database)}
     <section class="card">
       <div class="row" style="justify-content: space-between"><h2>My garden</h2>
         ${dry ? form({ do: "water" }, html`<button type="submit">Water every plot</button>`) : ""}</div>
-      <div class="plots">${cards(order.filter((n) => n < plotWest))}</div>
-      ${east.open ? html`<h3>The east house</h3>
-        <div class="plots east">${cards(order.filter((n) => n >= plotWest))}</div>` : ""}
+      ${plotGrids(data, east, (n) => plotCard(view, n, lots, next?.harvests ?? 0, database))}
       <p class="muted">Neighbors are up, down and sideways. ${hasShow(bench, 3) ? "With the Prism Rose, corners count too."
         : "Corners don't count."} Harvests go into your <a
         href="/storage?tab=10">Garden Chest</a>, and ripe plants never go bad.</p>
@@ -422,6 +450,84 @@ function gardenPage(view: AlmanacView, database: Database) {
             + `Almanac. You have ${tiers}.`
           : "Something is moving behind its east door: see The Lodgers in your quest log."}</p>`}
     </section>`;
+}
+
+/** The last remarks on a garden's slate. */
+const slateList = (data: GardenData, slate: SlateLine[]) => (slate.length
+  ? html`<ul>${slate.map(({ guest, remark }) => html`<li>${guest}: ${data.rules.remarks[remark]}.</li>`)}</ul>`
+  : html`<p class="muted">Nobody has written anything yet.</p>`);
+
+/** What grows in a guest pot, or "" while it's empty. */
+const potText = ({ data, now }: AlmanacView, gate: GardenGate) => (gate.ripe <= now ? ""
+  : `${gate.guestId ? gate.guest : "Bryony"}'s ${data.plants[gate.plant - 1].name}, ripe in ${waitText(gate.ripe - now)}.`);
+
+/** A friend's garden to look around in, with its guest pot. A plant the account doesn't know keeps its name to itself. */
+function friendGarden(view: AlmanacView, { gate, plots, east, bench, slate }: NonNullable<VisitView["garden"]>,
+  database: Database) {
+  const { data, record, now } = view;
+  const lots = compostLots(data, view.points);
+  const card = (n: number) => {
+    const plot = plots.find((one) => one.plot === n);
+    if (!plot) return html`<div class="plot weeds"><h3>Not cleared</h3></div>`;
+    if (!plot.plant) return html`<div class="plot"><h3>Bare soil</h3></div>`;
+    const known = recordOf(view, plot.plant) || view.seen.has(plot.plant);
+    const name = showOn(data, plot)?.name ?? (known ? data.plants[plot.plant - 1].name : "Something new to you");
+    return html`<div class="plot${plot.ripe <= now ? " ripe" : ""}"><h3>${name}</h3><span>${plot.ripe <= now ? "Ripe"
+      : `Ripe in ${waitText(plot.ripe - now)}`}${plot.water ? "" : ", dry"}</span></div>`;
+  };
+  const studied = record.plants.filter((plant) => plantTier(data, plant) >= 2).map(({ plant }) => data.plants[plant - 1]);
+  const taken = potTaken(gate, now);
+  const shows = data.shows.filter(({ id }) => hasShow(bench, id)).map(({ name }) => name);
+  return html`<section class="card" id="friend">
+    <h2>${gate.owner.name}'s garden</h2>
+    <h3>The guest pot</h3>
+    <p>${potText(view, gate) || "It's empty."}${taken || gate.ripe <= now ? ""
+      : " Hers ripens at once if you plant something."}</p>
+    ${taken ? "" : html`${form({ do: "pot", garden: gate.owner.id }, html`<select name="pick" aria-label="Plant">${
+      studied.map((plant) => html`<optgroup label="${plant.name}, on ${data.composts[plant.likes[1] - 1]} compost">${
+        plant.harvest.map(([id], which) => html`<option value="${plant.id}-${which}"${lots[plant.likes[1]] ? ""
+          : raw(" disabled")}>${plant.name}: ${database.item.get(id)?.name ?? `item ${id}`}</option>`)}</optgroup>`)}</select>
+      <button type="submit">Plant it</button>`)}
+      <p class="muted">Only plants you've Studied. It takes one lot of the compost the plant likes, and your
+        account can have one plant at a time in other people's gardens.</p>`}
+    <h3>The plots</h3>
+    ${plotGrids(data, east, card)}
+    <p class="muted">In the game, click a plant that's new to you, and your Almanac shows its picture and name from then
+      on. You can water the plots there, too.</p>
+    ${shows.length ? html`<p>On the show bench: ${shows.join(", ")}.</p>` : ""}
+    <h3>The slate</h3>
+    ${slateList(data, slate)}
+  </section>`;
+}
+
+/** Visiting: the account's own door, pot and slate, and the gardens it may visit. */
+function friendsPage(view: AlmanacView, { own, slate, open, garden }: VisitView, database: Database) {
+  const { data, now } = view;
+  return html`${changes(view, database)}${garden ? friendGarden(view, garden, database) : ""}
+    <section class="card">
+      <h2>Friends' gardens</h2>
+      <p>Plant something in a friend's guest pot. When it's ripe, you each get half of a perfect harvest in your Garden
+        Chest, based on your own level and perks. It counts as a perfect harvest in the Almanac of whoever planted it.</p>
+      ${open.length ? html`<ul>${open.map((gate) => html`<li><a href="${almanacHref("friends", { garden: gate.owner.id })
+        }#friend">${gate.owner.name}'s garden</a>, guest pot ${potTaken(gate, now) ? "taken" : "free"}</li>`)
+        }</ul>`
+        : html`<p class="muted">Nobody you know has a garden open to you right now.</p>`}
+    </section>
+    ${own ? html`<section class="card">
+      <h2>Who may visit you</h2>
+      ${form({ do: "door" }, html`<select name="door" aria-label="Who may visit">${data.rules.doors.map((name, n) =>
+        html`<option value="${n}"${n === own.door ? raw(" selected") : ""}>${name}</option>`)}</select>
+        <button type="submit">Save</button>`)}
+      <p class="muted">Visitors can look around, water, write on the slate and plant in your guest pot. They can't pick,
+        move or take anything.</p>
+      <h3>Your guest pot</h3>
+      <p>${potText(view, own)
+        || `It's empty. After ${data.rules.potDays} days without a plant, Bryony puts one in, and half of it is yours.`}</p>
+      ${potTaken(own, now) ? form({ do: "empty" },
+        html`<button type="submit" class="link">Take it out, and give the compost back</button>`) : ""}
+      <h3>Your slate</h3>
+      ${slateList(data, slate)}
+    </section>` : ""}`;
 }
 
 /** "I need this": a material, the plant that grows it and what to do to get it. */
@@ -459,8 +565,9 @@ export function almanacTab(view: AlmanacView, database: Database) {
     ? raw(' class="here" aria-current="page"') : ""}>${label}</a>`;
   return html`<style>${raw(STYLE)}</style>
     <nav class="journal-filters" aria-label="Almanac">${link("plants", "Plants")}${link("garden", "My garden")}${
-      link("tree", "Family tree")}${link("bench", "Show bench")}${link("need", "I need this")}</nav>
+      link("tree", "Family tree")}${link("bench", "Show bench")}${
+      view.visitsKnown ? link("friends", "Friends") : ""}${link("need", "I need this")}</nav>
     ${view.page === "garden" ? gardenPage(view, database) : view.page === "tree" ? treePage(view, database)
-      : view.page === "bench" ? benchPage(view)
+      : view.page === "bench" ? benchPage(view) : view.visit ? friendsPage(view, view.visit, database)
       : view.page === "need" ? needPage(view, database) : plantsPage(view, database)}`;
 }

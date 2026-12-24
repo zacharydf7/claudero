@@ -128,6 +128,24 @@ Its last size comes with a full Almanac: every plant at Mastery IV and all six s
 room for all 16 plots and can grow giants. Once the tank is empty, it burns Coal from your Garden Chest, including any it
 picks itself.
 
+## Friends' gardens
+
+You can visit a friend's garden, even while they're offline. The lesson **Company** starts by itself once somebody you know
+has a garden you may visit. Ask Fennel in the Market Square to take you there. Once you've planted something in a friend's
+pot, your Almanac also has a Friends page, where you can look around and use the guest pots.
+
+Every garden has a **guest pot** by the greenhouse door, and only visitors can plant in it. Put in something you've Studied,
+with one lot of the compost it likes. It looks after itself and takes as long as that plant always does, plus any rest it
+likes. Once it's ripe, you **each get half** of a perfect harvest in your Garden Chest, based on your own level and perks. It
+counts as a perfect harvest in the Almanac of whoever planted it, but it's never a giant or a cross. Your account can have
+one plant at a time in other people's gardens.
+
+If your own pot stays empty for **3 days**, Bryony plants one of your Studied plants in it, and half of it is yours.
+
+Visitors can also water every plot and leave a line on the slate. They can't pick, move or take anything. You choose who
+may visit, from Fennel in the greenhouse or on the Friends page: your friends, party and guild, everyone, or nobody.
+Until you change it, it's friends, party and guild.
+
 ## More plots
 
 You start with four plots, and four more are under the weeds of the greenhouse. The first of those takes 12 tiers in your

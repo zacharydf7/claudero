@@ -47,9 +47,9 @@ import { GUIDE_OPENS, type Guide } from "./guides.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
 import {
   barrowRounds, compostLots, GARDEN_KEYS, type GardenData, gardenLevel, gardenOpen, type GardenRecord, gardenRequest,
-  gardenState, giantChance,
+  gardenState, giantChance, visitRequest, visitsKnown,
 } from "./garden.ts";
-import { ALMANAC_PAGES, almanacTab } from "./gardenViews.ts";
+import { ALMANAC_PAGES, almanacTab, type AlmanacPage, type VisitView } from "./gardenViews.ts";
 import type { JournalData } from "./journal.ts";
 import {
   bestiaryAreas, binderPanel, CODEX_KINDS, CODEX_SORTS, CODEX_STATES, elsewhereGroups, JOURNAL_SHOWS, JOURNAL_TABS,
@@ -617,15 +617,27 @@ export function createApp(options: AppOptions): Hono<Env> {
   // The account's garden as the Wheelbarrow has left it by now (barrowRounds).
   const gardenNow = (numbers: Map<string, number[]>, record: GardenRecord, characters: AccountCharacter[]) => {
     const state = gardenState(garden, numbers);
-    const { barrow, east, bench } = state;
     const { plots, points, coal, picked } = barrowRounds(garden, record, state,
       gardenLevel(characters.map((ch) => ch.baseLevel)), now());
-    return { record: { ...record, plots }, points, barrow: { ...barrow, coal }, east, bench, picked };
+    return { ...state, record: { ...record, plots }, points, barrow: { ...state.barrow, coal }, picked };
   };
 
-  // The Journal's Almanac tab (#242), once the account has finished The Under-Gardener: its plants, its garden, or the
-  // plants for one material. A refused garden change shows the garden with its `error`.
-  const showAlmanac = async (c: Context<Env>, error: string | null = null) => {
+  // The account's own door, pot and slate, the gardens it may visit, and the one whose owner's ID is `garden`.
+  const visitView = async (accountId: number, owner: number | null): Promise<VisitView> => {
+    const gates = await store.gardenGates(accountId);
+    const open = gates.filter((gate) => gate.account !== accountId);
+    const gate = open.find((one) => one.owner.id === owner);
+    const { slateMost } = garden.rules;
+    const [slate, look] = await Promise.all([store.gardenSlate(accountId, slateMost), gate && Promise.all([
+      store.accountGarden(gate.account), store.accountNumbers(gate.account, GARDEN_KEYS),
+      store.gardenSlate(gate.account, slateMost)])]);
+    return { own: gates.find((one) => one.account === accountId) ?? null, slate, open, garden: gate && look
+      ? { gate, plots: look[0].plots, ...gardenState(garden, look[1]), slate: look[2] } : null };
+  };
+
+  // The Journal's Almanac tab (#242), once the account has finished The Under-Gardener: its plants, its garden, the plants
+  // for one material, or its friends' gardens once it knows of them. A refused garden change shows its `error` on `from`.
+  const showAlmanac = async (c: Context<Env>, error: string | null = null, from: AlmanacPage = "garden") => {
     const { accountId } = me(c);
     const [numbers, plots, characters, all, record, streaks] = await Promise.all([
       store.accountNumbers(accountId, GARDEN_KEYS), store.accountGarden(accountId), store.accountCharacters(accountId),
@@ -633,7 +645,11 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (!gardenOpen(numbers)) return c.redirect("/journal");
     const requests = all.filter((r) => GARDEN_KINDS.includes(r.kind));
     const reload = !error && characters.some((ch) => ch.online) && requests.some(settling) ? PENDING_REFRESH_SECONDS : 0;
-    const body = almanacTab({ page: error ? "garden" : ALMANAC_PAGES.find((p) => p === c.req.query("view")) ?? "plants",
+    const visits = visitsKnown(numbers);
+    const shown = error ? from : ALMANAC_PAGES.filter((p) => p !== "friends" || visits)
+      .find((p) => p === c.req.query("view")) ?? "plants";
+    const body = almanacTab({ page: shown, visitsKnown: visits,
+      visit: shown === "friends" ? await visitView(accountId, wholeNumber(c.req.query("garden"))) : null,
       data: garden, ...gardenNow(numbers, plots, characters), given: numbers.get("#GardenGiven")?.[0] ?? 0,
       misses: numbers.get("#CrossTries") ?? [], giantChance: giantChance(garden, numbers),
       characters, requests, error, plant: wholeNumber(c.req.query("plant")), item: wholeNumber(c.req.query("item")),
@@ -644,7 +660,8 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   app.get("/journal", (c) => showJournal(c));
 
-  // A button on the garden page: the game plants, waters, picks, lets a plant rest or changes the Wheelbarrow's work.
+  // A button on the garden page: the game plants, waters, picks, lets a plant rest or changes the Wheelbarrow's work, or
+  // on the visiting page: it plants in a friend's guest pot, empties the account's own or changes who may visit.
   app.post("/journal/garden", async (c) => {
     const { accountId } = me(c);
     const [form, numbers, saved, characters, all] = await Promise.all([c.req.parseBody(),
@@ -652,15 +669,19 @@ export function createApp(options: AppOptions): Hono<Env> {
       store.webRequests(accountId, REQUESTS_READ)]);
     if (!gardenOpen(numbers)) return notFound(c);
     const { record, points, bench } = gardenNow(numbers, saved, characters);
-    const request = gardenRequest(garden, record, bench, compostLots(garden, points), form, now());
-    if (typeof request === "string") return showAlmanac(c, request);
+    const lots = compostLots(garden, points);
+    const from = ["pot", "empty", "door"].includes(String(form.do)) ? "friends" : "garden";
+    if (from === "friends" && !visitsKnown(numbers)) return notFound(c);
+    const request = from === "garden" ? gardenRequest(garden, record, bench, lots, form, now()) : visitRequest(garden, record,
+      (await store.gardenGates(accountId)).filter((gate) => gate.account !== accountId), lots, form, now());
+    if (typeof request === "string") return showAlmanac(c, request, from);
     const pending = all.filter((r) => r.kind === "Garden" && r.state === "pending");
     if (pending.length >= MAX_PENDING) {
       return showAlmanac(c, `You have ${pending.length} garden changes waiting for the game. Take some back, or try `
-        + "again once they're applied.");
+        + "again once they're applied.", from);
     }
     if (!pending.some((r) => r.arg === request.arg)) await store.addWebRequest(accountId, 0, request.kind, request.arg);
-    return c.redirect("/journal?tab=almanac&view=garden#requests");
+    return c.redirect(`/journal?tab=almanac&view=${from}#requests`);
   });
 
   // Takes back a waiting garden change. While a character is online, the game applies them within seconds.

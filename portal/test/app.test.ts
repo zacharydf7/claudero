@@ -2919,6 +2919,53 @@ test("almanac_ShouldShowWhatTheWheelbarrowHasDoneSinceTheLastLogin_WhenItTendsAP
   assert.match(await (await get("/journal?tab=almanac&view=garden", cookie)).text(), /Fill the Wheelbarrow&#39;s tank/);
 });
 
+test("almanac_ShouldKeepVisitingOutOfSight_WhenTheAccountHasNoCompany", async () => {
+  const { store, get, post, signIn } = setup();
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, new Map([["#Features", [1]]]));
+  const body = await (await get("/journal?tab=almanac&view=friends", cookie)).text();
+  assert.match(body, /<h2>Plants<\/h2>/);
+  assert.doesNotMatch(body, /view=friends/);
+  assert.equal((await post("/journal/garden", { do: "door", door: "1" }, cookie)).status, 404);
+});
+
+test("almanac_ShouldShowAFriendsGardenAndSendAPlantToItsPot_WhenTheyMayVisit", async () => {
+  const { store, get, post, signIn } = setup(undefined, undefined, () => DECEMBER);
+  const cookie = await signIn();
+  const plot = { compost: 5, rest: 0, water: false, beside: [], lastPlant: 1, lastCompost: 5, tended: 0 };
+  const plants = [{ plant: 1, known: 7, notBeside: 0, notCompost: 0, notRest: 0, harvests: 20, perfect: 10 }];
+  const gate = { door: 0, plant: 1, ripe: DECEMBER - 5, guest: "", guestId: 0 };
+  store.accountNumberVars.set(2000000, new Map([["#Features", [33]], ["#Compost", [0, 0, 0, 0, 0, 30]],
+    ["#PlantsSeen", [1 << 26]]]));
+  store.accountNumberVars.set(3, new Map([["#Features", [9]], ["#Showpieces", [1]]]));
+  store.gardens.set(2000000, { plots: [], plants, giants: [], chestCoal: 0 });
+  store.gardens.set(3, { plots: [{ ...plot, plot: 2, plant: 26, ripe: DECEMBER - 5 }, { ...plot, plot: 3, plant: 5,
+    ripe: DECEMBER + 3600 }], plants: [], giants: [], chestCoal: 0 });
+  store.gates = [{ ...gate, account: 2000000, owner: { id: 150000, name: "Me" }, guest: "Ada", guestId: 3,
+    ripe: DECEMBER + 7200 }, { ...gate, account: 3, owner: { id: 30, name: "Ada" } },
+  { ...gate, account: 4, owner: { id: 40, name: "Stranger" } }];
+  store.gardenFriends.set(2000000, [3]);
+  store.slates.set(2000000, [{ guest: "Ada", remark: 1 }]);
+
+  const list = await (await get("/journal?tab=almanac&view=friends", cookie)).text();
+  assert.match(list, /garden=30#friend">Ada's garden<\/a>, guest pot free/);
+  assert.match(list, /Ada&#39;s Twinwort, ripe in 2 hours\.[^]*Take it out[^]*Ada: It smells wonderful in here\./);
+  assert.doesNotMatch(list, /Stranger/);
+  const look = await (await get("/journal?tab=almanac&view=friends&garden=30", cookie)).text();
+  // Rumproot has been seen and Syrupcane hasn't.
+  assert.match(look, /<h3>Rumproot<\/h3><span>Ripe, dry/);
+  assert.match(look, /<h3>Something new to you<\/h3><span>Ripe in 1 hour, dry/);
+  assert.match(look, /The east house[^]*On the show bench: Lullaby Lily\./);
+  assert.doesNotMatch(await (await get("/journal?tab=almanac&view=friends&garden=40", cookie)).text(), /id="friend"/);
+  assert.match(await (await get("/journal?tab=almanac&plant=26", cookie)).text(), /Rumproot, not found yet/);
+
+  await post("/journal/garden", { do: "pot", garden: "30", pick: "1-0" }, cookie);
+  assert.equal((await post("/journal/garden", { do: "pot", garden: "40", pick: "1-0" }, cookie)).status, 400);
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[0, "Garden", "pot,3,1,0"]]);
+  assert.match(await (await get("/journal?tab=almanac&view=friends", cookie)).text(),
+    /Plant Twinwort in a friend&#39;s guest pot/);
+});
+
 test("almanac_ShouldGiveCluesWithoutNames_WhenAPlantHasNotBeenFound", async () => {
   const { store, get, signIn } = setup();
   const cookie = await signIn();
