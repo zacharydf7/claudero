@@ -8,7 +8,8 @@
   "#WayGuardian",
   "#WayHellGuardian",
   "#WayInfernoGuardian",
-  "#WayHavocGuardian"
+  "#WayHavocGuardian",
+  "#WayStrifeGuardian"
  ],
  "branches": [
   "Monsters",

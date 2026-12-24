@@ -82,7 +82,7 @@ test("riftPills_ShouldSayOpenAndUntilWhen_WhenGivenAMonsterInAnOpenRift", (t) =>
 
 test("mapPage_ShouldSayTheMapKeepsItsPreRenewalMonsters_WhenGivenAClassicRiftMap", (t) => {
   t.mock.timers.enable({ apis: ["Date"], now: NOW });
-  const note = /Renewal leaves this map empty, so it keeps its pre-renewal monsters\./;
+  const note = /This map keeps its pre-renewal monsters\./;
   const classic = riftDb([["a1_rift5", 4]]);
   const renewal = riftDb([["a1_rift0", 4]]);
   assert.match(String(mapPage(classic.db, classic.place)), note);

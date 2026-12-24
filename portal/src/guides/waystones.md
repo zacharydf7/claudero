@@ -1,7 +1,7 @@
 # Waystones
 
-The first endgame mode: runs through memories of twelve maps at twenty tiers, all stronger than anything in the acts,
-with modifiers that make a run harder and pay more.
+The first endgame mode: runs through memories of twelve maps at twenty-five tiers, all stronger than anything in the
+acts, with modifiers that make a run harder and pay more.
 
 ## Opening Waystones
 
@@ -10,10 +10,10 @@ Valkyrie Queen at the top of Act 5. Once one of your characters has opened them,
 characters can use them without beating Act 5.
 
 The Atlas always opens a plain Tier 1 Waystone for free. It also sells plain Waystones for 10 Marks per tier, up to one
-tier past your account's best clear. Beating each band's guardian opens the next band for your account: the Dread guardian
-opens Tiers 6 to 10 (Hell), the Hell guardian Tiers 11 to 15 (Inferno), and the Inferno guardian Tiers 16 to 20 (Havoc).
-A Waystone is used up when its run opens. The run belongs to your party: the others go in
-by talking to the Atlas and choosing **Go back in**.
+tier past your account's best clear. Beating each band's guardian opens the next band for your account: the Dread
+guardian opens Tiers 6 to 10 (Hell), the Hell guardian Tiers 11 to 15 (Inferno), the Inferno guardian Tiers 16 to 20
+(Havoc), and the Havoc guardian Tiers 21 to 25 (Strife). A Waystone is used up when its run opens. The run belongs to
+your party: the others go in by talking to the Atlas and choosing **Go back in**.
 
 Monsters sometimes drop a Waystone when the player who kills them has reached Ascendancy: an ordinary monster 1 time in
 1,000, an elite 1 time in 40, a mini-boss 1 time in 10 and an MVP 1 time in 4. It's for a random map, with up to one
@@ -21,7 +21,7 @@ modifier (the [Loot guide](/guide/loot) says which monsters count as mini-bosses
 
 - **Level 105 and up, anywhere outside an instance:** the tier follows the monster's level, up to the highest your
   account can open. That's Tier 1 to 5 in Emberfall, 3 to 8 in the Glassfall, 6 to 12 in the Tidefall, 10 to 17 in
-  Soulfall, 15 to 20 in Skyfall and 20 at the Forge's Heart. High-level monsters in the Memory Rifts count too.
+  Soulfall, 15 to 23 in Skyfall and 21 to 25 at the Forge's Heart. High-level monsters in the Memory Rifts count too.
 - **Below level 105, on Act 5's maps and in Act 4's and Act 5's Memory Rifts:** Tier 1, 2 or 3.
 
 The Reckoning Ring is an instance, so bosses you call back there don't drop Waystones.
@@ -29,10 +29,10 @@ The Reckoning Ring is an instance, so bosses you call back there don't drop Ways
 ## Tiers and maps
 
 A run's monsters are raised to level 102 at Tier 1, and 4 levels more for each tier after it, up to 118 at Tier 5, 138
-at Tier 10, 158 at Tier 15 and 178 at Tier 20. Their attack, HIT, FLEE and HP rise in proportion, toward a typical
-monster of that level. From Tier 11 up, ordinary monsters get even more HP and attack, to keep up with third-class gear.
-The Atlas shows each tier's power, and with a Waystone in hand it shows the attack and defense power it recommends next
-to yours. That's advice only: nothing stops you from going in under it.
+at Tier 10, 158 at Tier 15, 178 at Tier 20 and 198 at Tier 25. Their attack, HIT, FLEE and HP rise in proportion, toward
+a typical monster of that level. From Tier 11 up, ordinary monsters get even more HP and attack, to keep up with
+third-class gear. The Atlas shows each tier's power, and with a Waystone in hand it shows the attack and defense power
+it recommends next to yours. That's advice only: nothing stops you from going in under it.
 
 The twelve maps are Gallows Heath, Ashen Cathedral, Damned City, Cloudbreak Ridge, Rimeholt, Allfather's Temple, Glast
 Heim Churchyard, Payon Cave, Clock Tower, Pyramid, Sunken Ship and Geffen Dungeon. Each run picks one of five
@@ -224,6 +224,38 @@ lines that cross where you stand and dives along one, then the other. Only the s
 it dives every 12 seconds. The gusts still blow, but never while a line is marked.
 
 At 75% and 25% of its HP it calls the run's monsters. The first time your account beats it each day, its chest gives
-twice the EXP. The chest always gives a Tier 20 Waystone back, and beating Skyrender earns your account an Honor.
+twice the EXP. The chest always gives a Tier 20 Waystone back, and beating Skyrender earns your account an Honor and
+opens the Strife band.
+
+## The Strife band
+
+Tiers 21 to 25 are for fourth classes, and for third classes in very good gear. A run keeps every Hell trait and the
+tougher dungeons, but the wind is gone. Strife is about pairs:
+
+- **Yoked monsters:** ordinary monsters come yoked in twos, and "Yoked" shows over them now and then. When one dies,
+  its partner breaks loose: it's faster and hits half again as hard until it dies.
+- **Paid twice:** kill the loose one within 8 seconds, and the pair gives twice the EXP and drops. "Both!" shows over
+  your head when you've done it. So hit two at a time, or wear the second one down before you finish the first.
+
+Elites and bosses are never yoked, and neither is a monster that comes in with no other near it.
+
+EXP from kills is topped up to about what a monster at the Forge's Heart gives, and the chest's EXP is worth about ten
+minutes of hunting there. A full run also gives 5 Forgeheart Tempering Stones at Tier 21, up to 7 at Tier 25, and the
+map's own uniques drop five times as often. Empowered Ventures and the Labyrinth run at these tiers too.
+
+## The Strife guardian
+
+Once your account has cleared Tier 25, you can use a Tier 25 Waystone to face Ironmaul, the Strife guardian: choose
+**Face the Strife guardian with it** when the Atlas opens it. Every 16 seconds Ironmaul marks the ground under one of
+you, and 2 seconds later its hammer lands there. It takes 45% of the HP of everyone within 2 cells of the mark.
+
+Then Ironmaul has to go and fetch the hammer, and it's slow. Until it does, it can't attack, and it takes 50% more
+damage. The farther the hammer lands from it, the longer that lasts: about 6 seconds from 12 cells away, and hardly any
+time if you were standing next to it. So back off as the 16 seconds run out, let it mark you there, and step off the mark.
+
+Below 50% of its HP the hammer comes down twice before Ironmaul fetches it, the second time at a new mark. Below 25% it
+throws every 10 seconds. At 75% and 25% it calls the run's monsters, and they're yoked too. The first time your account
+beats it each day, its chest gives twice the EXP. The chest always gives a Tier 25 Waystone back and leaves your
+account a **Heartspark**, as the [Last Order](/guide/forge) does. Beating Ironmaul earns your account an Honor.
 
 Once you're signed in, the [Ranking](/records) page lists the best Waystone clears.

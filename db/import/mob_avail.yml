@@ -1044,6 +1044,9 @@ Body:
   # The Havoc guardian (mob_db.yml).
   - Mob: WAY_SKYRENDER
     Sprite: LOST_DRAGON
+  # The Strife guardian (mob_db.yml).
+  - Mob: WAY_IRONMAUL
+    Sprite: ECO_MAJORUROS
   # The Poring King's Feast (mob_db.yml).
   - Mob: VEN_GORGING_PORING
     Sprite: PORING

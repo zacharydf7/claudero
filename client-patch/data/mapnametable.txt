@@ -1781,4 +1781,9 @@ a2_fild06.rsw#Whistling Spires#
 a2_fild07.rsw#The Bitter Wells#
 a2_fild08.rsw#The Kings' Road#
 a5_cast.rsw#The West Chamber#
+a5_rift3_00.rsw#Memory Rift: Gray Wolf Forest 1#
+a5_rift3_01.rsw#Memory Rift: Glast Heim Abyss#
+a5_rift3_02.rsw#Memory Rift: Gray Wolf Forest 2#
+a5_rift3_03.rsw#Memory Rift: Einbech Mine F3#
+a5_rift3_04.rsw#Memory Rift: Magic Power Plant#
 // --- End of custom maps ---

@@ -4159,4 +4159,24 @@ a5_cast.rsw#bl_lava.rsw#
 a5_cast.gat#bl_lava.gat#
 a5_cast.gnd#bl_lava.gnd#
 유저인터페이스\map\a5_cast.bmp#유저인터페이스\map\bl_lava.bmp#
+a5_rift3_00.rsw#gw_fild01.rsw#
+a5_rift3_00.gat#gw_fild01.gat#
+a5_rift3_00.gnd#gw_fild01.gnd#
+유저인터페이스\map\a5_rift3_00.bmp#유저인터페이스\map\gw_fild01.bmp#
+a5_rift3_01.rsw#gl_cas01_.rsw#
+a5_rift3_01.gat#gl_cas01_.gat#
+a5_rift3_01.gnd#gl_cas01_.gnd#
+유저인터페이스\map\a5_rift3_01.bmp#유저인터페이스\map\gl_cas01_.bmp#
+a5_rift3_02.rsw#gw_fild02.rsw#
+a5_rift3_02.gat#gw_fild02.gat#
+a5_rift3_02.gnd#gw_fild02.gnd#
+유저인터페이스\map\a5_rift3_02.bmp#유저인터페이스\map\gw_fild02.bmp#
+a5_rift3_03.rsw#ein_dun03.rsw#
+a5_rift3_03.gat#ein_dun03.gat#
+a5_rift3_03.gnd#ein_dun03.gnd#
+유저인터페이스\map\a5_rift3_03.bmp#유저인터페이스\map\ein_dun03.bmp#
+a5_rift3_04.rsw#ba_pw03.rsw#
+a5_rift3_04.gat#ba_pw03.gat#
+a5_rift3_04.gnd#ba_pw03.gnd#
+유저인터페이스\map\a5_rift3_04.bmp#유저인터페이스\map\ba_pw03.bmp#
 // --- End of custom maps ---

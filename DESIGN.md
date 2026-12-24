@@ -611,6 +611,7 @@ to the next, so a new player always knows where to go and never has to look up a
   its monsters' stats, see Power) and whether an MVP lives there. The Tidefall has a rift of its own (#205): ten maps
   that only renewal fills, all of them open, which Vinehaven's guide opens for anyone who can enter the Tidefall.
   Skyfall has one too (#236): eight maps at levels 161 to 184, opened by Skyreach's guide once Windscar Adrift is open.
+  So does the Forge's Heart (#237): five maps at levels 185 to 193, opened by the same guide with the Unlit Forge.
   A later band's goes in BAND_RIFTS (deploy/maps.py), and also needs an option in its camp's guide (F_GuideMenu) and a
   name in F_BestArea.
 - The Haunted Woods is the act's darkest field: dim, blue-green light, fog and a haunting track of its own, with about
@@ -966,7 +967,8 @@ to the next, so a new player always knows where to go and never has to look up a
   are always shut (setwall), so the map is always in two parts and nobody is ever alone in one. A stroke on a chamber's
   anvil turns both on (F_HeartBeat) and walks 4, 8 or 12 of the monsters from behind the valve that opens to that anvil.
 - Its boss, the Last Order, falls to hits or to strokes on its own anvil, each 4% of its HP for every class. Whoever is in
-  its chamber then gets 6 Heartsparks on the account (#Heartsparks), which a mythic unique will cost.
+  its chamber then gets 6 Heartsparks on the account (#Heartsparks), which a mythic unique will cost. The Strife
+  guardian's chest gives 1 (F_WayChest).
 - Nameless Bows, Forge Hands, Slain Warlocks, Cinder Hoops, Coalpaws and Walking Crucibles, the scarcest monsters of the
   three maps, carry the second twenty Empyrean class uniques, and each boss its own. Three of them need a rule in the
   source: bSplitTrail, bTrapEncore and bOrderRefused.
@@ -1972,7 +1974,7 @@ in depth; a few starting points:
 - Waystones (npc/custom/waystones.txt, ENDGAME.md section 7): the Star Atlas in the Market Square opens a Waystone as a
   run of the act instances' kind on one of twelve maps (Act 4's and Act 5's fields and dungeons, and six classic
   dungeons from the Memory Rifts), for a character with Paragon who has beaten Act 5. A Waystone is one item per tier (1
-  to 20, each band of five opened by the guardian of the one before) whose random options hold its map and up to four
+  to 25, each band of five opened by the guardian of the one before) whose random options hold its map and up to four
   modifiers (more monsters, or monsters with more HP, attack, speed, FLEE, DEF or HIT, or a clock that pays for a fast
   clear). Monsters are raised to level 98 + 4 per tier. A fifth objective, the Rift, fills a kill bar that calls the
   map's boss. The chest is Act 5's with EXP and finds that grow with the tier and the modifiers, and usually a Waystone
@@ -2013,6 +2015,12 @@ in depth; a few starting points:
   (F_WayGust), and an elite's death pulls the monsters around it together (F_WayWhirl). Its guardian, Skyrender, dives
   along marked lines and gets stuck in walls (F_WayDive), and earns the fourth Honor, Havoc's Stride. What differs
   between bands is in one table per band ($@WayBand..., by F_WayBand), so a new one adds a column.
+- The Strife band (npc/custom/waystones.txt, #237): Waystone Tiers 21 to 25 (items 60676-60680, monsters at level 182 to
+  198), opened by killing the Havoc guardian. It keeps the Hell traits and has one of its own: monsters that spawn near
+  each other are yoked in pairs (F_WayYoke). When one dies the other breaks loose, faster and stronger, and pays three
+  times its EXP and drops if it dies within 8 seconds (F_WayLoose). Its guardian, Ironmaul, throws its hammer and has to
+  walk over and fetch it, unarmed and taking half again as much damage (F_WayHammer), and earns the fifth Honor,
+  Strife's Rhythm, which fills the last slot.
 - The Atlas tree (npc/custom/atlas.txt, #236): 30 nodes in six branches that change what an account's Waystone runs
   hold, taken at the Star Atlas or on the portal's Atlas tree page with up to 20 points from Map Stars, Waystone tiers
   and guardians. #AtlasTree holds a bit per node, and the scripts ask for one by name (F_AtlasHas). A run copies its

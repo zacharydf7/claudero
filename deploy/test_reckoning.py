@@ -24,7 +24,8 @@ class ReckoningTests(unittest.TestCase):
     def test_bosses_should_each_have_a_gravestone_cost_when_called_back(self):
         bosses = hunt.ring_bosses()
         bands = re.search(r'setarray \.Band\$, (.*?);', SCRIPT)[1].count('"') // 2
-        self.assertEqual(len(set(bosses)), bands * number('PerBand'))
+        self.assertEqual(len(set(bosses)), len(bosses))
+        self.assertEqual((len(bosses) - 1) // number('PerBand') + 1, bands)    # the last band may have fewer
         for boss in bosses:
             self.assertRegex(TOMBS + SCRIPT, r'setarray \.Cost%d, \d+, \d+;' % boss)
 

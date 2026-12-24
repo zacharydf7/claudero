@@ -182,9 +182,9 @@ Look out for:
 Each quarter of its HP takes at least 25 seconds: hits stop at 75%, 50% and 25% until that time is up. At half, the side
 you took in [Skyfall](/guide/sky) comes down the pit and holds the blades up for 20 seconds.
 
-Everybody in the chamber when it falls, dead or alive, gets **6 Heartsparks** for their account. Nobody knows what
-they're for yet, but they add up. The Last Order can drop The Order Refused, a helm that blocks a stun once every 30
-seconds and stuns whoever tried it.
+Everybody in the chamber when it falls, dead or alive, gets **6 Heartsparks** for their account. The
+[Strife guardian](/guide/waystones) leaves one too. Nobody knows what they're for yet, but they add up. The Last Order
+can drop The Order Refused, a helm that blocks a stun once every 30 seconds and stuns whoever tried it.
 
 ## Quests
 

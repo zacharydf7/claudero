@@ -1024,15 +1024,15 @@ export function earnedStars(record: VentureRecord | undefined) {
 }
 
 /** "best clear Tier 10, Dread guardian slain 3 times, Hell guardian slain once": an account's Waystone records. */
-export function waystoneText({ bestTier, guardianKills, hellKills, infernoKills, havocKills }:
-  Pick<WaystoneRecord, "bestTier" | "guardianKills" | "hellKills" | "infernoKills" | "havocKills">) {
+export function waystoneText({ bestTier, guardianKills, hellKills, infernoKills, havocKills, strifeKills }:
+  Pick<WaystoneRecord, "bestTier" | "guardianKills" | "hellKills" | "infernoKills" | "havocKills" | "strifeKills">) {
   const slain = (band: string, kills: number) =>
     kills === 0 ? "" : `, ${band} guardian slain ${kills === 1 ? "once" : `${count(kills)} times`}`;
   return `best clear Tier ${bestTier}${slain("Dread", guardianKills)}${slain("Hell", hellKills)}${
-    slain("Inferno", infernoKills)}${slain("Havoc", havocKills)}`;
+    slain("Inferno", infernoKills)}${slain("Havoc", havocKills)}${slain("Strife", strifeKills)}`;
 }
 
-const WAYSTONE_TIERS = "Waystone tiers 1 to 20, as far as your account has opened them";
+const WAYSTONE_TIERS = "Waystone tiers 1 to 25, as far as your account has opened them";
 
 /** A Venture's card, with the account's stars and records when `signedIn`, and its boss's `picture` from the game. */
 function ventureCard(venture: Venture, record: VentureRecord | undefined, signedIn: boolean,

@@ -9152,6 +9152,36 @@
      ]
     },
     {
+     "map": "a5_rift3_01",
+     "place": "Memory Rift: Glast Heim Abyss",
+     "mob": 20421,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
+     "map": "a5_rift3_01",
+     "place": "Memory Rift: Glast Heim Abyss",
+     "mob": 20422,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
+     "map": "a5_rift3_03",
+     "place": "Memory Rift: Einbech Mine F3",
+     "mob": 20601,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
      "map": "a5_fild01",
      "place": "Windscar Heights",
      "mob": 31413,

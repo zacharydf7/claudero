@@ -273,10 +273,10 @@ The act maps, rifts and fields stay at their own levels forever. Coming back to 
 it at a run is a reward in itself, and the brief asks to keep it. Difficulty is something a player chooses to enter.
 It's never a setting that follows them around.
 
-### Four bands, numbered tiers
+### Five bands, numbered tiers
 
 Five named difficulties (Normal, Dread, Hell, Inferno, Ascendant) would mean five versions of everything to balance.
-Instead, difficulty is a Waystone tier from 1 to 20, grouped in four named bands, with the World Root's depths and the
+Instead, difficulty is a Waystone tier from 1 to 25, grouped in five named bands, with the World Root's depths and the
 pinnacle bosses' Torment levels as open-ended difficulty above them:
 
 | Band | Tiers | Unlocked by | What changes beyond bigger numbers |
@@ -285,6 +285,7 @@ pinnacle bosses' Torment levels as open-ended difficulty above them:
 | Hell | 6-10 | Killing the Dread guardian | Elites with three or more modifiers; packs whose element resists one damage type (never fully immune; see below); MVPs as map bosses; monsters that cast |
 | Inferno | 11-15 | Killing the Hell guardian | Afflictions on the whole map (no natural regen, cursed ground, darkness that cuts sight); champion packs with an MVP's skills; Ancient uniques drop more |
 | Havoc | 16-20 | Killing the Inferno guardian | Gusts that push everyone; elites whose death pulls the pack together (#236) |
+| Strife | 21-25 | Killing the Havoc guardian | Monsters yoked in pairs: kill one and the other breaks loose, kill both in time and they pay twice (#237) |
 
 The unlocks are account-wide, so an alt with Paragon can start at the account's highest band. Each band raises
 monster level, HP, attack and defense by fixed steps per tier (written to each spawned monster with setunitdata, as
@@ -500,7 +501,7 @@ Valhalla's training hall, where the Einherjar fight forever. It's a wave arena o
 ### How much variety this gives
 
 There are about 60 act maps and 291 rift maps, ten objectives so far, a dozen modifier families, catalyst and Lure
-steering, four bands and twenty tiers. That's thousands of different runs from one framework, and no new map file or
+steering, five bands and twenty-five tiers. That's thousands of different runs from one framework, and no new map file or
 sprite. Variety comes from mixing parts, not from building each mode by hand.
 
 ## 8. Bosses: the pinnacle ladder
@@ -558,6 +559,12 @@ nothing, and there's nothing to break: it dives along a line marked 2 seconds ah
 that ends at a wall leaves it stuck for 6 seconds at double damage (F_WayDive). So the fight is about where the player
 stands before the mark. From half its HP it dives twice, crosswise. Kills are counted in #WayHavocGuardian and earn the
 fourth Honor, Havoc's Stride. It drops its own card.
+
+**Built (#237): the Strife guardian.** Ironmaul (on Majoruros's sprite) answers a Tier 25 Waystone. It throws its hammer
+at a mark 2 seconds ahead for 45% of a player's HP, and then has to walk over and fetch it, unarmed and taking 50% more
+damage (F_WayHammer). How long that takes depends on where the player stood when it was marked, so the fight rewards
+backing off in time. From half its HP it throws twice, at two marks. Kills are counted in #WayStrifeGuardian and earn
+the fifth Honor, Strife's Rhythm. It drops its own card.
 
 **What to avoid,** as the brief says: unavoidable instant kills, long invulnerable phases, permanent crowd control,
 and anything only a party can do. A fight should be doable solo with the right build and the recommended power.

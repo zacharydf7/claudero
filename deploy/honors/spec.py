@@ -17,7 +17,7 @@ from dataclasses import dataclass
 
 # How many Honors a character slots. Slots come with the second Honor's phase (ENDGAME.md, section 19); until then
 # every earned Honor applies, so there must be no more Honors than this.
-SLOTS = 4
+SLOTS = 5
 # The most slots a character can reach, and the power (deploy/power/build.py) the strongest Honors that fill them may
 # add: about half of a full Paragon board as it scored before #184 (360); a third class's 50 points now score about
 # 438 (deploy/test_paragon.py).
@@ -34,6 +34,8 @@ FEATS = {
                          "(the Star Atlas offers the fight once you've cleared Tier 15)"),
     'havoc_guardian': ('#WayHavocGuardian > 0', 'Kill the Havoc guardian, Skyrender, in a Tier 20 Waystone run '
                        "(the Star Atlas offers the fight once you've cleared Tier 20)"),
+    'strife_guardian': ('#WayStrifeGuardian > 0', 'Kill the Strife guardian, Ironmaul, in a Tier 25 Waystone run '
+                        "(the Star Atlas offers the fight once you've cleared Tier 25)"),
 }
 
 
@@ -53,4 +55,5 @@ HONORS = [
     Honor(2, "Hell's Ward", 'Damage taken from Boss monsters -5%', 'hell_guardian', 'bonus2 bSubClass,Class_Boss,5;'),
     Honor(3, "Inferno's Heart", 'Max HP and Max SP +5%', 'inferno_guardian', 'bonus bMaxHPrate,5; bonus bMaxSPrate,5;'),
     Honor(4, "Havoc's Stride", "Movement speed +5%, on top of your gear's", 'havoc_guardian', 'bonus bSpeedAddRate,5;'),
+    Honor(5, "Strife's Rhythm", 'After-cast delay -4%', 'strife_guardian', 'bonus bDelayrate,-4;'),
 ]

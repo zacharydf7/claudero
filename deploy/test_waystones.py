@@ -136,7 +136,7 @@ class WaystoneTiersTest(unittest.TestCase):
         items = (ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8')
         info = (ROOT / 'client-patch/SystemEN/itemInfo_C.lua').read_bytes().decode('latin-1')
         ids = [int(i) for i in re.search(r'setarray \$@WayItem\[1\], ([\d,\s]+);', stones).group(1).split(',')]
-        self.assertEqual(len(ids), 20)
+        self.assertEqual(len(ids), 25)
         for tier, item in enumerate(ids, 1):
             with self.subTest(tier=tier):
                 self.assertRegex(items, r'- Id: %d\s+AegisName: Waystone_%d\s+Name: Waystone \(Tier %d\)'
@@ -146,7 +146,8 @@ class WaystoneTiersTest(unittest.TestCase):
                 self.assertIn('level %d.' % (98 + 4 * tier), entry)
                 self.assertEqual('Hell Waystone' in entry, 5 < tier <= 10)
                 self.assertEqual('Inferno Waystone' in entry, 10 < tier <= 15)
-                self.assertEqual('Havoc Waystone' in entry, tier > 15)
+                self.assertEqual('Havoc Waystone' in entry, 15 < tier <= 20)
+                self.assertEqual('Strife Waystone' in entry, tier > 20)
 
     def test_bag_waystones_should_check_the_hell_gate_when_they_open_a_run(self):
         for name in ('waystones.txt', 'ventures.txt'):
@@ -221,6 +222,20 @@ class WaystoneTiersTest(unittest.TestCase):
             with self.subTest(var=var):
                 self.assertIn("'%s > 0'" % var.strip('"'), honors)
                 self.assertIn("'%s'" % var.strip('"'), progress)
+
+
+    def test_strife_guide_should_give_the_scripts_numbers_when_read(self):
+        stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
+        guide = ' '.join((ROOT / 'portal/src/guides/waystones.md').read_text(encoding='utf-8').split())
+        hammer = stones[stones.index('function\tscript\tF_WayHammer'):stones.index('-\tscript\tWayHammer')]
+        cells, percent = re.search(r"'HammerX, 'HammerY, (\d+), (\d+),", hammer).groups()
+        fast, slow = (2 * int(ticks) for ticks in re.search(r"'Phase == 3 \? (\d+) : (\d+)", hammer).groups())
+        taken = int(re.search(r'UMOB_DAMAGETAKEN, (1[1-9]\d)', hammer)[1]) - 100
+        self.assertIn(f'within {re.search(r"WayYokeTime = (\d+)", stones)[1]} seconds', guide)
+        self.assertIn(f'Every {slow} seconds Ironmaul marks', guide)
+        self.assertIn(f'{percent}% of the HP of everyone within {cells} cells of the mark', guide)
+        self.assertIn(f'takes {taken}% more damage', guide)
+        self.assertIn(f'throws every {fast} seconds', guide)
 
 
 if __name__ == '__main__':

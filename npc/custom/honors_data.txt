@@ -5,9 +5,9 @@
 //============================================================
 -	script	Honor Data	-1,{
 OnInit:
-	setarray $@HonorName$[1], "Dread's Bane", "Hell's Ward", "Inferno's Heart", "Havoc's Stride";
-	setarray $@HonorText$[1], "Damage and magic damage against Boss monsters +5%", "Damage taken from Boss monsters -5%", "Max HP and Max SP +5%", "Movement speed +5%, on top of your gear's";
-	setarray $@HonorHow$[1], "Kill the Dread guardian, Dreadmare, in a Tier 5 Waystone run (the Star Atlas offers the fight once you've cleared Tier 5)", "Kill the Hell guardian, Hellmaw, in a Tier 10 Waystone run (the Star Atlas offers the fight once you've cleared Tier 10)", "Kill the Inferno guardian, Pyrehowl, in a Tier 15 Waystone run (the Star Atlas offers the fight once you've cleared Tier 15)", "Kill the Havoc guardian, Skyrender, in a Tier 20 Waystone run (the Star Atlas offers the fight once you've cleared Tier 20)";
+	setarray $@HonorName$[1], "Dread's Bane", "Hell's Ward", "Inferno's Heart", "Havoc's Stride", "Strife's Rhythm";
+	setarray $@HonorText$[1], "Damage and magic damage against Boss monsters +5%", "Damage taken from Boss monsters -5%", "Max HP and Max SP +5%", "Movement speed +5%, on top of your gear's", "After-cast delay -4%";
+	setarray $@HonorHow$[1], "Kill the Dread guardian, Dreadmare, in a Tier 5 Waystone run (the Star Atlas offers the fight once you've cleared Tier 5)", "Kill the Hell guardian, Hellmaw, in a Tier 10 Waystone run (the Star Atlas offers the fight once you've cleared Tier 10)", "Kill the Inferno guardian, Pyrehowl, in a Tier 15 Waystone run (the Star Atlas offers the fight once you've cleared Tier 15)", "Kill the Havoc guardian, Skyrender, in a Tier 20 Waystone run (the Star Atlas offers the fight once you've cleared Tier 20)", "Kill the Strife guardian, Ironmaul, in a Tier 25 Waystone run (the Star Atlas offers the fight once you've cleared Tier 25)";
 	end;
 }
 
@@ -28,6 +28,9 @@ function	script	F_HonorBonus	{
 	case 4:	// Havoc's Stride
 		bonus bSpeedAddRate,5;
 		break;
+	case 5:	// Strife's Rhythm
+		bonus bDelayrate,-4;
+		break;
 	}
 	return;
 }
@@ -39,6 +42,7 @@ function	script	F_HonorFeat	{
 	case 2: return #WayHellGuardian > 0;
 	case 3: return #WayInfernoGuardian > 0;
 	case 4: return #WayHavocGuardian > 0;
+	case 5: return #WayStrifeGuardian > 0;
 	}
 	return false;
 }

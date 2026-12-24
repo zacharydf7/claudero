@@ -342,13 +342,14 @@ the most replayable Venture, so it belongs at 99, where people replay.
 ## 9. Difficulty, power and parties (question 11)
 
 - **Normal** is the Venture at its own levels, fixed. It's the version a leveling character plays.
-- **Empowered** is the same Venture at a Waystone tier (1 to 20), using F_WayScale. The tiers unlock with the
+- **Empowered** is the same Venture at a Waystone tier (1 to 25), using F_WayScale. The tiers unlock with the
   account's Waystone progress, so there's one difficulty ladder for the whole endgame, not a second one.
 - **Each band changes how it plays,** as the brief prefers to bigger numbers alone:
   - Dread (tiers 1 to 5): one extra stage or more elite packs, written for that Venture.
   - Hell (tiers 6 to 10): a new boss phase and an optional boss.
   - Inferno (tiers 11 to 15): an affliction on the map and the Empowered chase drop at its best rate.
   - Havoc (tiers 16 to 20): the wind's gusts and the whirls elites leave, as on its Waystones' maps.
+  - Strife (tiers 21 to 25): monsters yoked in pairs, as on its Waystones' maps.
 - **Modifiers:** an Empowered Venture can take Waystone modifiers from a Waystone item used at its entrance, so the
   modifier list, the option names and their rewards are shared.
 - **Recommended power** comes from the existing power score: the Venture's level for Normal, the tier's
@@ -520,21 +521,21 @@ objective is beating the Tyrant, and the challenge is beating him with no drill 
 uniques, 3% each: Deepdelver's Lamp (a hat whose wearer digs in against knockback when hit), the Seamfinder Ring
 (attacks cast Heaven's Drive) and the Cave-In Shroud (kills bring the ceiling down as Earth Spike).
 
-Both Ventures have their Empowered versions, in the Dread, Hell, Inferno and Havoc bands (Tiers 1 to 20). A character who could
-open Waystones at the Star Atlas picks "Go in Empowered" at the entrance and a tier up to one past the account's best
-Waystone clear, as the Atlas sells them. The run's monsters are raised to the tier as a Waystone's are (F_WayScale),
-kills top up the party's experience the same way, and the chest is Act 5's with a Waystone's extras (finds, a Waystone
-back most of the time, Fortune charges, EXP), but a clear doesn't raise the account's best Waystone tier, and the
-Venture's own uniques drop at their usual rate. In the Mines the chest's experience and zeny come a fifth for each level
-reached, and leaving early gives no Waystone back. A full Empowered clear earns the fourth star and keeps the account's
-best tier, the account's first one gives another of the Venture's uniques, and Empowered runs keep no best time. The
-Feast's twist: each kinglet carries an element and hurries back to the King faster. The Mines': the collapse meter rises
-by half again, and the Pit Foreman fights beside the Tyrant. An Empowered boss sometimes leaves its Venture's chase
-unique beside the chest, 1% of the time at Tier 1 and up to 3% at Tier 5: the Poring King's Crown (feasting on kills for
-stacking ATK and MATK) and the Mine Tyrant's Pick (ignores a quarter of DEF, Hammer Fall on attacks and a cave-in on
-kills). An act Venture's entrance NPC also takes a Waystone from the bag in place of a tier: the run takes its tier,
-modifiers and corruption, and pays for them as a Waystone run does (catalysts stay at the Star Atlas). Their chase
-uniques drop at their best rate at Tier 15.
+Both Ventures have their Empowered versions, in the Dread, Hell, Inferno, Havoc and Strife bands (Tiers 1 to 25). A
+character who could open Waystones at the Star Atlas picks "Go in Empowered" at the entrance and a tier up to one past
+the account's best Waystone clear, as the Atlas sells them. The run's monsters are raised to the tier as a Waystone's
+are (F_WayScale), kills top up the party's experience the same way, and the chest is Act 5's with a Waystone's extras
+(finds, a Waystone back most of the time, Fortune charges, EXP), but a clear doesn't raise the account's best Waystone
+tier, and the Venture's own uniques drop at their usual rate. In the Mines the chest's experience and zeny come a fifth
+for each level reached, and leaving early gives no Waystone back. A full Empowered clear earns the fourth star and
+keeps the account's best tier, the account's first one gives another of the Venture's uniques, and Empowered runs keep
+no best time. The Feast's twist: each kinglet carries an element and hurries back to the King faster. The Mines': the
+collapse meter rises by half again, and the Pit Foreman fights beside the Tyrant. An Empowered boss sometimes leaves
+its Venture's chase unique beside the chest, 1% of the time at Tier 1 and up to 3% at Tier 5: the Poring King's Crown
+(feasting on kills for stacking ATK and MATK) and the Mine Tyrant's Pick (ignores a quarter of DEF, Hammer Fall on
+attacks and a cave-in on kills). An act Venture's entrance NPC also takes a Waystone from the bag in place of a tier:
+the run takes its tier, modifiers and corruption, and pays for them as a Waystone run does (catalysts stay at the Star
+Atlas). Their chase uniques drop at their best rate at Tier 15.
 
 **Done when** a new character meets the Feast in Act 1, a 99 can run both Empowered for EXP and stars, and
 adding the next Venture is mostly data.

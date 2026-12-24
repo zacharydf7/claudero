@@ -12,9 +12,9 @@ OnInit:
 	// a third-class band's after the acts'. $@RiftPool$: whose rift it is.
 	// $@RiftNames$: its name in the menu. $@RiftLevel: its monsters' average level. $@RiftBoss: 1 if an
 	// MVP spawns there.
-	setarray $@RiftPool$[1], "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "The Tidefall", "Skyfall";
-	setarray $@RiftStart[1], 0, 140, 221, 265, 284, 291, 301;
-	setarray $@RiftCount[1], 140, 81, 44, 19, 7, 10, 8;
+	setarray $@RiftPool$[1], "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "The Tidefall", "Skyfall", "The Forge's Heart";
+	setarray $@RiftStart[1], 0, 140, 221, 265, 284, 291, 301, 309;
+	setarray $@RiftCount[1], 140, 81, 44, 19, 7, 10, 8, 5;
 	$@RiftMaps$[0] = "a1_rift133"; $@RiftNames$[0] = "Oz Gorge (ra_fild07)"; $@RiftX[0] = 215; $@RiftY[0] = 32; $@RiftLevel[0] = 96;
 	$@RiftMaps$[1] = "a1_rift076"; $@RiftNames$[1] = "Mjolnir North (mjolnir_02)"; $@RiftX[1] = 79; $@RiftY[1] = 363; $@RiftLevel[1] = 29;
 	$@RiftMaps$[2] = "a1_rift068"; $@RiftNames$[2] = "Payon Forest F9"; $@RiftX[2] = 19; $@RiftY[2] = 91; $@RiftLevel[2] = 32;
@@ -324,6 +324,11 @@ OnInit:
 	$@RiftMaps$[306] = "a5_rift2_03"; $@RiftNames$[306] = "Eastern Ruins of Juperos"; $@RiftX[306] = 13; $@RiftY[306] = 148; $@RiftLevel[306] = 165;
 	$@RiftMaps$[307] = "a5_rift2_01"; $@RiftNames$[307] = "Research Building-WISH"; $@RiftX[307] = 150; $@RiftY[307] = 150; $@RiftLevel[307] = 164;
 	$@RiftMaps$[308] = "a5_rift2_05"; $@RiftNames$[308] = "Rudus Waste Disposal F3"; $@RiftX[308] = 366; $@RiftY[308] = 207; $@RiftLevel[308] = 175;
+	$@RiftMaps$[309] = "a5_rift3_03"; $@RiftNames$[309] = "Einbech Mine F3"; $@RiftX[309] = 268; $@RiftY[309] = 279; $@RiftLevel[309] = 189; $@RiftBoss[309] = 1;
+	$@RiftMaps$[310] = "a5_rift3_00"; $@RiftNames$[310] = "Gray Wolf Forest 1"; $@RiftX[310] = 25; $@RiftY[310] = 101; $@RiftLevel[310] = 185;
+	$@RiftMaps$[311] = "a5_rift3_04"; $@RiftNames$[311] = "Magic Power Plant"; $@RiftX[311] = 13; $@RiftY[311] = 115; $@RiftLevel[311] = 193;
+	$@RiftMaps$[312] = "a5_rift3_02"; $@RiftNames$[312] = "Gray Wolf Forest 2"; $@RiftX[312] = 119; $@RiftY[312] = 384; $@RiftLevel[312] = 186;
+	$@RiftMaps$[313] = "a5_rift3_01"; $@RiftNames$[313] = "Glast Heim Abyss"; $@RiftX[313] = 200; $@RiftY[313] = 26; $@RiftLevel[313] = 186; $@RiftBoss[313] = 1;
 	end;
 }
 
@@ -4822,3 +4827,61 @@ a5_rift2_07,63,325,0	warp	a5_rift2_07_w1	2,2,a5_rift2_07,69,325
 a5_rift2_07,0,0	monster	Broken Warehouse Manager	20637,80,5000
 a5_rift2_07,0,0	monster	Broken Beta Guards	20639,80,5000
 a5_rift2_07,0,0	monster	Broken Omega Cleaner	20641,20,5000
+
+// a5_rift3_00: gw_fild01
+a5_rift3_00	mapflag	nomemo
+a5_rift3_00	mapflag	nosave	a5_camp,115,154
+a5_rift3_00,21,99,0	warp	a5_rift3_00_camp	1,1,a5_camp,115,154
+a5_rift3_00,0,0	monster	Ashhopper	21302,50
+a5_rift3_00,0,0	monster	Ashring	21303,70
+a5_rift3_00,0,0	monster	Grey Wolf	21304,35
+
+// a5_rift3_01: gl_cas01_
+a5_rift3_01	mapflag	nomemo
+a5_rift3_01	mapflag	nosave	a5_camp,115,154
+a5_rift3_01,200,20,0	warp	a5_rift3_01_camp	1,1,a5_camp,115,154
+a5_rift3_01,0,0	monster	Contaminated Raydric	20367,49
+a5_rift3_01,0,0	monster	Contaminated Raydric Ar	20368,77
+a5_rift3_01,0,0	monster	Frozen Gargoyle	20369,27
+a5_rift3_01,0,0	monster	Contaminated Sting	20370,26
+a5_rift3_01,0,0	monster	Prison Breaker	20371,32
+a5_rift3_01,0,0	monster	Ice Ghost	20379,42
+a5_rift3_01,0,0	monster	Flame Ghost	20380,41
+a5_rift3_01,0,0	monster	Corrupted Wanderer	20420,33
+a5_rift3_01,0,0	boss_monster	Corrupted Spider Queen	20421,1,1800000,600000,1
+a5_rift3_01,0,0	boss_monster	Corrupted Dark Lord	20422,1,1800000,600000,1
+
+// a5_rift3_02: gw_fild02
+a5_rift3_02	mapflag	nomemo
+a5_rift3_02	mapflag	nosave	a5_camp,115,154
+a5_rift3_02,122,391,0	warp	a5_rift3_02_camp	1,1,a5_camp,115,154
+a5_rift3_02,0,0	monster	Ashring	21303,15
+a5_rift3_02,0,0	monster	Bushring	21305,60
+a5_rift3_02,0,0	monster	Phantom Wolf	21307,25
+a5_rift3_02,0,0	monster	Grey Wolf	21304,35
+a5_rift3_02,0,0	monster	Firewind Kite	21306,35
+
+// a5_rift3_03: ein_dun03
+a5_rift3_03	mapflag	nomemo
+a5_rift3_03	mapflag	nosave	a5_camp,115,154
+a5_rift3_03,268,283,0	warp	a5_rift3_03_camp	1,1,a5_camp,115,154
+a5_rift3_03,0,0	monster	Poisonous	20592,35
+a5_rift3_03,0,0	monster	Toxious	20593,35
+a5_rift3_03,0,0	monster	Green Mineral	20594,40
+a5_rift3_03,0,0	monster	Red Mineral	20595,40
+a5_rift3_03,0,0	monster	White Mineral	20596,40
+a5_rift3_03,0,0	monster	Purple Mineral	20597,40
+a5_rift3_03,0,0	monster	Abyssman	20603,20
+a5_rift3_03,0,0	monster	White Porcellio	20602,22
+a5_rift3_03,0,0	monster	Jeweliant	20598,20
+a5_rift3_03,0,0	monster	Jewel	20600,3
+a5_rift3_03,0,0	boss_monster	Jungoliant	20601,1,1800000,600000,0
+
+// a5_rift3_04: ba_pw03
+a5_rift3_04	mapflag	nomemo
+a5_rift3_04	mapflag	nosave	a5_camp,115,154
+a5_rift3_04,10,115,0	warp	a5_rift3_04_camp	1,1,a5_camp,115,154
+a5_rift3_04,0,0	monster	Spell Addicted Plaga	20691,80,5000
+a5_rift3_04,0,0	monster	Spell Addicted Sanare	20692,80,5000
+a5_rift3_04,0,0	monster	Powerful Spell	20693,70,5000
+a5_rift3_04,0,0	monster	Sharp Spell	20694,70,5000

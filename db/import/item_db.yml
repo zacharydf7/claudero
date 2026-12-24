@@ -2023,9 +2023,9 @@ Body:
       }
       bonus bAddMaxWeight,3000;
   # Waystones (npc/custom/waystones.txt), one for each tier (Tier 6 to 10, the Hell band, from 60474, Tier 11 to 15,
-  # the Inferno band, from 60546, and Tier 16 to 20, the Havoc band, from 60551): the Star Atlas opens a run from one, on
-  # the map and with the modifiers its random options hold. They're armor only so the client shows those options: no job
-  # can wear them.
+  # the Inferno band, from 60546, Tier 16 to 20, the Havoc band, from 60551, and Tier 21 to 25, the Strife band, from
+  # 60676): the Star Atlas opens a run from one, on the map and with the modifiers its random options hold. They're armor
+  # only so the client shows those options: no job can wear them.
   - Id: 60209
     AegisName: Waystone_1
     Name: Waystone (Tier 1)
@@ -2427,6 +2427,72 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Strife band's Waystones, Tier 21 to 25 (#237).
+  - Id: 60676
+    AegisName: Waystone_21
+    Name: Waystone (Tier 21)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60677
+    AegisName: Waystone_22
+    Name: Waystone (Tier 22)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60678
+    AegisName: Waystone_23
+    Name: Waystone (Tier 23)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60679
+    AegisName: Waystone_24
+    Name: Waystone (Tier 24)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60680
+    AegisName: Waystone_25
+    Name: Waystone (Tier 25)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -10171,6 +10237,21 @@ Body:
     Script: |
       bonus bVit,2;
       bonus bMaxHPrate,6;
+  # The Strife guardian's card (mob_db.yml, waystones.txt).
+  - Id: 63338
+    AegisName: Ironmaul_Card
+    Name: Ironmaul Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
+      autobonus "{ bonus bDelayrate,-10; }",50,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FIREHIT; }";
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -102689,6 +102770,22 @@ Body:
     Script: |
       bonus bVit,3;
       bonus bMaxHPrate,7;
+  - Id: 73338
+    AegisName: Foil_Ironmaul_Card
+    Name: Foil Ironmaul Card
+    Original: Ironmaul_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,6;
+      bonus bMatkRate,6;
+      autobonus "{ bonus bDelayrate,-12; }",60,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FIREHIT; }";
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

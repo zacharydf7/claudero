@@ -21,18 +21,20 @@ Each act's rift holds its own set of classic maps. Their monsters' average level
 - **Act 5:** 7 maps, from level 115 to 141.
 - **The Tidefall:** 10 maps, from level 125 to 139 (below).
 - **Skyfall:** 8 maps, from level 161 to 184 (below).
+- **The Forge's Heart:** 5 maps, from level 185 to 193 (below).
 
 Each rift opens 10 of its maps at a time and moves on to the next 10 every Monday at 00:00 UTC, working through all
-of them in turn. Act 5's rift has only 7, the Tidefall's only 10 and Skyfall's only 8, so they're always open.
+of them in turn. Act 5's rift has only 7, the Tidefall's only 10, Skyfall's only 8 and the Forge's Heart's
+only 5, so they're always open.
 
 Each map has its official renewal spawns: the same monsters, counts and MVPs as on an official renewal server. The rare
 ones come back sooner, though: MVPs in 30 to 40 minutes, and other rare monsters within 20. An MVP leaves a
 **gravestone** where it fell, and so does any other rare monster if its map has three or fewer of them. For **30 Shard
 Dust, or 60 for an MVP**, the gravestone calls it back right away. You can have one summon out at a time.
 
-Renewal leaves 21 of these maps empty, so they keep their pre-renewal monsters instead; the site's
-[Database](/database) says so on their pages. Kills there count for the bestiary, and monsters drop loot as they do
-anywhere.
+21 of the acts' maps keep their pre-renewal monsters. Renewal leaves most of them empty, and it fills two of Act 1's
+with monsters far too strong for that act. The site's [Database](/database) says so on their pages. Kills there count
+for the bestiary, and monsters drop loot as they do anywhere.
 
 ### The Tidefall's rift
 
@@ -55,7 +57,19 @@ are at Skyfall's levels, and most of them have more HP than Skyfall's own:
 - **Verus:** Research Building-WISH and the Eastern Ruins of Juperos, where old robots still work.
 - **The Lost Farm:** Pitayas of every color, and Boss Meow, an MVP.
 - **Rudus:** floors 2 and 3 of the Experiment Waste Disposal. R48-85-Bestia, an MVP, is on F2.
-- **The Second Warehouse:** two floors of broken warehouse machines, the toughest maps in any rift.
+- **The Second Warehouse:** two floors of broken warehouse machines, the toughest maps in Skyfall's
+  rift.
+
+### The Forge's Heart's rift
+
+Once the Unlit Forge is open to you, the Wyrm Hunter in Skyreach can also open **the Forge's Heart's Memory Rift**. Its
+monsters have several times the HP of those in the Forge's Heart itself, so it's for fourth classes in the best gear:
+
+- **The Gray Wolf Forest:** two maps of wolves, Ashrings and Ashhoppers.
+- **Glast Heim Abyss:** what the castle turned into, with two MVPs, the Corrupted Spider Queen and the Corrupted Dark
+  Lord.
+- **Einbech Mine F3:** living minerals and poison, with an MVP, Jungoliant.
+- **The Magic Power Plant:** what leaked out of it, and spells that got away.
 
 ## Why go
 
@@ -64,7 +78,7 @@ are at Skyfall's levels, and most of them have more HP than Skyfall's own:
   [Card album guide](/guide/album)).
 - **Common cards:** the Poring, Fabre and other common cards that fit any equipment come from classic monsters, so
   they're found here too.
-- **MVPs:** 52 rift maps have one, and the first kill of each MVP pays 1,000 Legacy XP (see the
+- **MVPs:** 54 rift maps have one, and the first kill of each MVP pays 1,000 Legacy XP (see the
   [Legacy guide](/guide/legacy)).
 - **Waystones:** any monster in Act 4's and Act 5's rifts, and those of level 105 and up in every rift, can drop a
   Waystone when its killer has reached Ascendancy (see the [Waystones guide](/guide/waystones)).

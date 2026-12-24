@@ -541,7 +541,7 @@ function riftLine(db: Database, map: string) {
     : state.open === "now" ? html`opens onto it until ${time(state.until)}`
     : html`next opens onto it on ${time(state.from)}`;
   const classic = db.acts.some(({ classic }) => classic.includes(map))
-    ? " Renewal leaves this map empty, so it keeps its pre-renewal monsters." : "";
+    ? " This map keeps its pre-renewal monsters." : "";
   return html`<p>${state.owner}'s Memory Rift ${when}.${classic}</p>`;
 }
 

@@ -1,7 +1,7 @@
 """Writes npc/custom/rift_maps.txt: the Memory Rifts' maps (deploy/maps.py's RIFTS), which the rift in each camp
 opens onto (npc/custom/rifts.txt). Each copy gets its original's official renewal spawns, with its rare monsters and
-MVPs back as soon as the act maps' (quicken), and a warp back to its act's camp; a map renewal leaves without spawns
-(maps.py's CLASSIC) keeps pre-renewal's spawns and warps.
+MVPs back as soon as the act maps' (quicken), and a warp back to its act's camp; a map in maps.py's CLASSIC keeps
+pre-renewal's spawns and warps.
 Players arrive where an official warp from a neighboring map lands, and the exit stands where the official warp back
 to that map stands. A map with no such pair gets its exit a few cells from where players arrive.
 Official warps from one spot on a map to another, like the Labyrinth Forest's, are copied too, but not the script NPCs
@@ -35,8 +35,11 @@ _spec.loader.exec_module(bestiary)
 OUT = ROOT / 'npc/custom/rift_maps.txt'
 # Where each act's exits land: beside the camp's instance guide (instances.txt), who opens its Memory Rift.
 CAMPS = {1: (49, 127), 2: (347, 207), 3: (172, 94), 4: (214, 188), 5: (115, 154)}
-# Maps an official NPC sends players into: where they land, and the exit beside it with its reach.
-NPC_DOORS = {'dic_dun02': ((101, 142), (102, 148, 1, 1)), 'dic_dun03': ((101, 142), (101, 148, 1, 1))}
+# Maps an official NPC sends players into, or a warp this script can't use: where they land, and the exit beside it
+# with its reach.
+NPC_DOORS = {'dic_dun02': ((101, 142), (102, 148, 1, 1)), 'dic_dun03': ((101, 142), (101, 148, 1, 1)),
+             'gl_cas01_': ((200, 26), (200, 20, 1, 1)), 'ein_dun03': ((268, 279), (268, 283, 1, 1)),
+             'gw_fild02': ((119, 384), (122, 391, 1, 1))}    # the official warp lands in a stream
 WARP = re.compile(r'^([\w@-]+),(\d+),(\d+),\d+\twarp2?\t[^\t]+\t(\d+),(\d+),([\w@-]+),(\d+),(\d+)')
 SPAWN_MAP = re.compile(r'^([\w@-]+)(,.*)$')
 # The rift's menu cuts off entries longer than this ("<name>, level <n>, MVP"), so these long official names are
@@ -54,6 +57,7 @@ SHORT = [("Thanatos Tower Upper Level - ", "Thanatos "), ("Thanatos Tower Lower 
          ("Abyss Lakes Underground Cave", "Abyss Lakes Cave"), ("El Mes Gorge (Valley of Abyss)", "El Mes Gorge")]
 
 MINUTE = 60000
+NO_PLACE = re.compile(r'^([\w@-]+)(\t(?:boss_)?monster\t)')  # a spawn line that leaves out where, for the whole map
 RESPAWN = re.compile(r'^([^\t]*\t)(?:boss_)?monster(\t[^\t]*\t(\d+),\d+),(\d+)(?:,(\d+))?(.*)$')
 PLANTS = range(1078, 1086)  # the plants and mushrooms that only stand there, which leave no gravestone
 
@@ -98,8 +102,7 @@ def near(cells, xs, ys, x, y, away):
 def main():
     mobs = bestiary.monsters()
     cache = read_cache(ROOT / 'db/map_cache.dat') | read_cache(ROOT / 'db/re/map_cache.dat')
-    # Renewal's official spawns and warps (#189), and pre-renewal's for the maps renewal leaves without spawns
-    # (CLASSIC).
+    # Renewal's official spawns and warps (#189), and pre-renewal's for the maps in CLASSIC.
     found = {}
     for version in ('re', 'pre-re'):
         spawns, warps = {}, []
@@ -107,14 +110,16 @@ def main():
             if path.startswith('npc/custom/'):
                 continue
             for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
+                line = NO_PLACE.sub(r'\1,0,0\2', line)
                 if m := bestiary.SPAWN.match(line):
                     spawns.setdefault(m[1], []).append((line.split('//')[0].rstrip(), int(m[2]), int(m[3])))
                 elif m := WARP.match(line):
                     warps.append((m[1], int(m[2]), int(m[3]), int(m[4]), int(m[5]), m[6], int(m[7]), int(m[8])))
         found[version] = spawns, warps
-    classic = sorted(source for sources in RIFTS.values() for source in sources if source not in found['re'][0])
-    if classic != sorted(CLASSIC):
-        raise SystemExit(f'Renewal has no spawns on these rift maps, so list them in CLASSIC: {classic}')
+    empty = [source for sources in RIFTS.values() for source in sources
+             if source not in found['re'][0] and source not in CLASSIC]
+    if empty:
+        raise SystemExit(f'Renewal has no spawns on these rift maps, so add them to CLASSIC: {empty}')
 
     rifts, lines, spawn_lines = [], [], 0
     for act, sources in RIFTS.items():

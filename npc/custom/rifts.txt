@@ -5,13 +5,13 @@
 //= sets of official cards and the twelve common cards stay collectible there.
 //= Each rift opens onto ten of its act's maps a week, a new ten every Monday at 00:00 UTC, working through them all;
 //= Act 5 has only seven, so its rift always opens onto all of them.
-//= The Tidefall (#205) and Skyfall (#236) have a rift each, with maps that only renewal fills, opened by Vinehaven's
-//= guide and Skyreach's.
+//= The Tidefall (#205), Skyfall (#236) and the Forge's Heart (#237) have a rift each, with maps that only renewal
+//= fills, opened by Vinehaven's guide and, for the other two, Skyreach's.
 //============================================================
 
-// F_MemoryRift <act>: the rift in an act's camp, or a band's, 6 for the Tidefall's and 7 for Skyfall's (BAND_RIFTS in
-// deploy/maps.py). It has no portal of its own: the camp's instance guide (instances.txt, #92) opens it, and its exits
-// in rift_maps.txt land beside the guide.
+// F_MemoryRift <act>: the rift in an act's camp, or a band's, 6 for the Tidefall's, 7 for Skyfall's and 8 for the
+// Forge's Heart's (BAND_RIFTS in deploy/maps.py). It has no portal of its own: the camp's instance guide
+// (instances.txt, #92) opens it, and its exits in rift_maps.txt land beside the guide.
 function	script	F_MemoryRift	{
 	.@act = getarg(0);
 	.@weekly = 10;	// maps open each week

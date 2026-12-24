@@ -1729,6 +1729,9 @@
 // The Havoc guardian (npc/custom/waystones.txt). Its breath takes a second to cast.
 31636,Skyrender@NPC_WINDATTACK,attack,187,5,1000,500,5000,no,target,always,0,,,,,,6,
 31636,Skyrender@NPC_THUNDERBREATH,attack,656,5,1200,1000,9000,no,target,always,0,,,,,,,
+// The Strife guardian (npc/custom/waystones.txt). Its Hammer Fall takes a second to cast.
+31711,Ironmaul@NPC_FIREATTACK,attack,186,5,1000,500,5000,no,target,always,0,,,,,,6,
+31711,Ironmaul@BS_HAMMERFALL,attack,110,5,1200,1000,9000,no,target,always,0,,,,,,,
 // The Poring King's Feast (npc/custom/ventures.txt).
 31427,Gorging Drops@NPC_FIREATTACK,attack,186,1,500,0,5000,yes,target,always,0,,,,,,,
 31428,Gorging Poporing@NPC_POISONATTACK,attack,188,1,500,0,5000,yes,target,always,0,,,,,,,

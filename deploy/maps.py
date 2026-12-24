@@ -75,13 +75,18 @@ RIFTS = {
         """.split(),
     7: """c_tower3_ verus02 ba_lost ver_eju sp_rudus2 sp_rudus3 ba_2whs01 ba_2whs02
         """.split(),
+    8: """gw_fild01 gl_cas01_ gw_fild02 ein_dun03 ba_pw03
+        """.split(),
 }
 # Each band's rift: the act whose camp guide opens it, and the band's name.
-BAND_RIFTS = {6: (3, "The Tidefall"), 7: (5, "Skyfall")}
+BAND_RIFTS = {6: (3, "The Tidefall"), 7: (5, "Skyfall"), 8: (5, "The Forge's Heart")}
 # The names of rift maps that the client's own table leaves out.
 RIFT_TITLES = {"ba_maison": "Varmundt's Mansion Garden", "ba_bath": "Varmundt's Great Bath",
-               "ba_lost": "Lost Farm", "ba_2whs01": "Second Warehouse F1", "ba_2whs02": "Second Warehouse F2"}
-# Rift maps that renewal leaves without spawns, which keep their pre-renewal monsters and warps (deploy/rifts.py).
+               "ba_lost": "Lost Farm", "ba_2whs01": "Second Warehouse F1", "ba_2whs02": "Second Warehouse F2",
+               "gw_fild01": "Gray Wolf Forest 1", "gw_fild02": "Gray Wolf Forest 2", "gl_cas01_": "Glast Heim Abyss",
+               "ein_dun03": "Einbech Mine F3", "ba_pw03": "Magic Power Plant"}
+# Rift maps that keep their pre-renewal monsters and warps (deploy/rifts.py): renewal leaves them without spawns, or, for
+# ra_fild10 and ra_fild11, fills them with monsters far too strong for Act 1's rift.
 CLASSIC = ['cmd_fild05', 'ein_fild01', 'ein_fild10', 'gef_fild12', 'gef_fild13', 'gef_fild14', 'hu_fild03', 'hu_fild07',
            'pay_fild05', 'pay_fild11', 'ra_fild02', 'ra_fild07', 'ra_fild09', 'ra_fild10', 'ra_fild11', 'ra_fild13',
            'um_dun01', 'um_dun02', 've_fild05', 'yuno_fild05', 'yuno_fild10']
@@ -89,7 +94,9 @@ CLASSIC = ['cmd_fild05', 'ein_fild01', 'ein_fild10', 'gef_fild12', 'gef_fild13',
 
 def rift_name(act, i):
     if act in BAND_RIFTS:
-        return f"a{BAND_RIFTS[act][0]}_rift2_{i:02d}"
+        home = BAND_RIFTS[act][0]
+        nth = 1 + sum(BAND_RIFTS[band][0] == home for band in range(6, act + 1))    # the act's own rift is the first
+        return f"a{home}_rift{nth}_{i:02d}"
     return "a1_rift" if (act, i) == (1, 0) else f"a{act}_rift{i:03d}"
 
 
@@ -371,6 +378,9 @@ CLONES += [
 CLONES += [
     ("a5_cast", "bl_lava", "The West Chamber", 106),
 ]
+
+# The Forge's Heart's Memory Rift, last for the same reason.
+CLONES += rift_clones(8)
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"

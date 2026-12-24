@@ -113,7 +113,10 @@ only once it reaches Ascendancy (see the [Ascendancy guide](/guide/ascendancy)).
 - **Inferno's Heart:** Max HP and Max SP +5%. Kill the Inferno guardian, Pyrehowl, in a Tier 15 Waystone run (the Star
   Atlas offers the fight once you've cleared Tier 15). Killing it also opens Waystone Tiers 16 to 20.
 - **Havoc's Stride:** Movement speed +5%, on top of your gear's. Kill the Havoc guardian, Skyrender, in a Tier 20
-  Waystone run (the Star Atlas offers the fight once you've cleared Tier 20).
+  Waystone run (the Star Atlas offers the fight once you've cleared Tier 20). Killing it also opens Waystone Tiers 21
+  to 25.
+- **Strife's Rhythm:** After-cast delay -4%. Kill the Strife guardian, Ironmaul, in a Tier 25 Waystone run (the Star
+  Atlas offers the fight once you've cleared Tier 25).
 
 Once you're signed in, the site's [Bonuses](/bonuses) page shows the full training, quest rewards and Honors your
 characters have, along with everything else that adds to them.

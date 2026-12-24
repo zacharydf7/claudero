@@ -140,7 +140,8 @@ test("riftsGuide_ShouldMatchTheGamesRifts_WhenGivenItsDatabase", () => {
   const mvpMaps = [...acts, ...bandRifts].flatMap(({ rifts }) => rifts).filter((map) => db.place.get(map)?.monsters
     .some(([id]) => db.monster.get(id)?.kind === "mvp")).length;
   assert.ok(text.includes(`${mvpMaps} rift maps have one`));
-  assert.ok(text.includes(`Renewal leaves ${acts.flatMap(({ classic }) => classic).length} of these maps empty`));
+  assert.ok(text.includes(`${acts.flatMap(({ classic }) => classic).length} of the acts' maps keep their pre-renewal `
+    + "monsters"));
 });
 
 test("starsGuide_ShouldMatchTheGamesStarsAndBestiary_WhenGivenItsJournalData", () => {
@@ -368,7 +369,7 @@ test("waystonesGuide_ShouldGiveTheGamesDropsAndTiers_WhenGivenTheKillHookAndEach
     .split("function\tscript\tF_WayKill")[1];
   const guide = readFileSync(new URL("../src/guides/waystones.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   const chances = script.match(/\.@chance = \.@mvp \? (\d+) : \(\.@boss \? (\d+) : \(.*? \? (\d+) : (\d+)\)\);/)!;
-  const TIERS = 20;
+  const TIERS = 25;
   const [mvp, boss, elite, ordinary] = chances.slice(1).map((n) => (1000 / Number(n)).toLocaleString("en-US"));
   assert.ok(guide.includes(`an ordinary monster 1 time in ${ordinary}, an elite 1 time in ${elite}, a mini-boss 1 time `
     + `in ${boss} and an MVP 1 time in ${mvp}.`));
@@ -377,7 +378,7 @@ test("waystonesGuide_ShouldGiveTheGamesDropsAndTiers_WhenGivenTheKillHookAndEach
   const { monsters } = loadDatabase();
   const areas = [
     /^a1_ember/, /^a2_(glass|sealed)/, /^a3_(tide|shrine)/, /^a4_(soul|crypt)/, /^a5_(isles|coil|rime|vault)/,
-    /^a5_(works|beds)/,
+    /^a5_(works|beds|heart)/,
   ].map((maps) => {
     const found = monsters.filter((mob) => mob.maps.some(([map]) => maps.test(map)));
     assert.ok(found.some((mob) => mob.kind === "boss"), `a boss on ${maps}`);

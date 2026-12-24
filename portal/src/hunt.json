@@ -20274,6 +20274,226 @@
    ]
   },
   {
+   "id": 27354,
+   "name": "Polluted Raydric Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Contaminated Raydric",
+     "level": 185,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_01",
+       "name": "Memory Rift: Glast Heim Abyss",
+       "act": 5,
+       "power": 7930
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27355,
+   "name": "Polluted Raydric Archer Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Contaminated Raydric Ar",
+     "level": 184,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_01",
+       "name": "Memory Rift: Glast Heim Abyss",
+       "act": 5,
+       "power": 7930
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27356,
+   "name": "Frozen Gargoyle Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Frozen Gargoyle",
+     "level": 186,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_01",
+       "name": "Memory Rift: Glast Heim Abyss",
+       "act": 5,
+       "power": 7930
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27357,
+   "name": "Polluted Sting Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Contaminated Sting",
+     "level": 180,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_01",
+       "name": "Memory Rift: Glast Heim Abyss",
+       "act": 5,
+       "power": 7930
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27358,
+   "name": "Prison Breaker Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Prison Breaker",
+     "level": 186,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_01",
+       "name": "Memory Rift: Glast Heim Abyss",
+       "act": 5,
+       "power": 7930
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27359,
+   "name": "Ice Ghost Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Ice Ghost",
+     "level": 189,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_01",
+       "name": "Memory Rift: Glast Heim Abyss",
+       "act": 5,
+       "power": 7930
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27360,
+   "name": "Flame Ghost Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Flame Ghost",
+     "level": 189,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_01",
+       "name": "Memory Rift: Glast Heim Abyss",
+       "act": 5,
+       "power": 7930
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27361,
+   "name": "Polluted Wanderer Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Corrupted Wanderer",
+     "level": 187,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_01",
+       "name": "Memory Rift: Glast Heim Abyss",
+       "act": 5,
+       "power": 7930
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27362,
+   "name": "Polluted Queen Spider Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Corrupted Spider Queen",
+     "level": 195,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a5_rift3_01",
+       "name": "Memory Rift: Glast Heim Abyss",
+       "act": 5,
+       "power": 7930
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27363,
+   "name": "Polluted Dark Lord Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Corrupted Dark Lord",
+     "level": 194,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a5_rift3_01",
+       "name": "Memory Rift: Glast Heim Abyss",
+       "act": 5,
+       "power": 7930
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 61001,
    "name": "Stepless Sandals",
    "kind": "unique",
@@ -20765,7 +20985,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -22997,7 +23217,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -23059,7 +23279,7 @@
       "power": 1031
      }
     ],
-    "total": 251
+    "total": 256
    },
    "marks": 375
   },
@@ -23121,7 +23341,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -23183,7 +23403,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -23245,7 +23465,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -23307,7 +23527,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -23369,7 +23589,7 @@
       "power": 1099
      }
     ],
-    "total": 241
+    "total": 246
    },
    "marks": 400
   },
@@ -23431,7 +23651,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -23493,7 +23713,7 @@
       "power": 1099
      }
     ],
-    "total": 241
+    "total": 246
    },
    "marks": 400
   },
@@ -23555,7 +23775,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -23617,7 +23837,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -23679,7 +23899,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -23741,7 +23961,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -23803,7 +24023,7 @@
       "power": 1031
      }
     ],
-    "total": 251
+    "total": 256
    },
    "marks": 375
   },
@@ -23865,7 +24085,7 @@
       "power": 1099
      }
     ],
-    "total": 241
+    "total": 246
    },
    "marks": 400
   },
@@ -23927,7 +24147,7 @@
       "power": 1099
      }
     ],
-    "total": 241
+    "total": 246
    },
    "marks": 400
   },
@@ -23989,7 +24209,7 @@
       "power": 1099
      }
     ],
-    "total": 241
+    "total": 246
    },
    "marks": 400
   },
@@ -24051,7 +24271,7 @@
       "power": 1321
      }
     ],
-    "total": 213
+    "total": 218
    },
    "marks": 450
   },
@@ -24113,7 +24333,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -25973,7 +26193,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -26035,7 +26255,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -26097,7 +26317,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -26159,7 +26379,7 @@
       "power": 1099
      }
     ],
-    "total": 241
+    "total": 246
    },
    "marks": 400
   },
@@ -28515,7 +28735,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -28577,7 +28797,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -29259,7 +29479,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -29321,7 +29541,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -29383,7 +29603,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -29445,7 +29665,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -29507,7 +29727,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -29569,7 +29789,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -29631,7 +29851,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -29693,7 +29913,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -29755,7 +29975,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -29817,7 +30037,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -29879,7 +30099,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -29941,7 +30161,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -30003,7 +30223,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -30065,7 +30285,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -30127,7 +30347,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -30189,7 +30409,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -31928,7 +32148,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -31990,7 +32210,7 @@
       "power": 1031
      }
     ],
-    "total": 251
+    "total": 256
    },
    "marks": 375
   },
@@ -32052,7 +32272,7 @@
       "power": 1031
      }
     ],
-    "total": 245
+    "total": 250
    },
    "marks": 390
   },
@@ -32114,7 +32334,7 @@
       "power": 1128
      }
     ],
-    "total": 235
+    "total": 240
    },
    "marks": 410
   },
@@ -32176,7 +32396,7 @@
       "power": 1263
      }
     ],
-    "total": 222
+    "total": 227
    },
    "marks": 430
   },
@@ -32238,7 +32458,7 @@
       "power": 1321
      }
     ],
-    "total": 213
+    "total": 218
    },
    "marks": 450
   },
@@ -32300,7 +32520,7 @@
       "power": 1443
      }
     ],
-    "total": 183
+    "total": 188
    },
    "marks": 475
   },
@@ -32362,7 +32582,7 @@
       "power": 1625
      }
     ],
-    "total": 163
+    "total": 168
    },
    "marks": 500
   },
@@ -32424,7 +32644,7 @@
       "power": 1753
      }
     ],
-    "total": 143
+    "total": 148
    },
    "marks": 525
   },
@@ -39737,7 +39957,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -39816,7 +40036,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -39901,7 +40121,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -39986,7 +40206,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -40065,7 +40285,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -40150,7 +40370,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -40235,7 +40455,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -40320,7 +40540,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -40399,7 +40619,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -40484,7 +40704,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -40569,7 +40789,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -40648,7 +40868,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -40733,7 +40953,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -40818,7 +41038,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -40947,7 +41167,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -41032,7 +41252,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -41117,7 +41337,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -41202,7 +41422,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -41281,7 +41501,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -41360,7 +41580,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -41439,7 +41659,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -41545,7 +41765,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -41624,7 +41844,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -41709,7 +41929,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -41794,7 +42014,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -41879,7 +42099,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -41985,7 +42205,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -42064,7 +42284,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -42149,7 +42369,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -42228,7 +42448,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -42328,7 +42548,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -42413,7 +42633,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -42498,7 +42718,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -42577,7 +42797,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -42656,7 +42876,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -42741,7 +42961,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -42820,7 +43040,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -42905,7 +43125,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -42990,7 +43210,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -43232,7 +43452,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -43317,7 +43537,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -43396,7 +43616,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -43496,7 +43716,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -43581,7 +43801,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -43666,7 +43886,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -43751,7 +43971,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -43830,7 +44050,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -43909,7 +44129,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -43994,7 +44214,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -44079,7 +44299,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -44185,7 +44405,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -44285,7 +44505,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -44364,7 +44584,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -44470,7 +44690,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -44555,7 +44775,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -44634,7 +44854,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -44713,7 +44933,7 @@
       "power": 1997
      }
     ],
-    "total": 112
+    "total": 117
    },
    "marks": 525,
    "monsters": [
@@ -45344,7 +45564,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -45423,7 +45643,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -45502,7 +45722,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -45581,7 +45801,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -45660,7 +45880,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -45739,7 +45959,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -45818,7 +46038,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -45897,7 +46117,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -45976,7 +46196,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -46055,7 +46275,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -46134,7 +46354,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -46213,7 +46433,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -46292,7 +46512,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -46371,7 +46591,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -46450,7 +46670,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -46529,7 +46749,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -46608,7 +46828,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -46687,7 +46907,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -46766,7 +46986,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -46845,7 +47065,7 @@
       "power": 5155
      }
     ],
-    "total": 10
+    "total": 15
    },
    "marks": 600,
    "monsters": [
@@ -47207,9 +47427,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -47262,9 +47506,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -47317,9 +47585,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -47372,9 +47664,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -47427,9 +47743,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -47482,9 +47822,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -47537,9 +47901,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -47592,9 +47980,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -47647,9 +48059,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -47702,9 +48138,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -47757,9 +48217,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -47812,9 +48296,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -47867,9 +48375,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -47922,9 +48454,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -47977,9 +48533,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -48032,9 +48612,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -48087,9 +48691,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -48142,9 +48770,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -48197,9 +48849,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -48252,9 +48928,33 @@
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
       "power": 7137
+     },
+     {
+      "map": "a5_rift3_01",
+      "name": "Memory Rift: Glast Heim Abyss",
+      "act": 5,
+      "power": 7930
+     },
+     {
+      "map": "a5_rift3_03",
+      "name": "Memory Rift: Einbech Mine F3",
+      "act": 5,
+      "power": 7952
+     },
+     {
+      "map": "a5_rift3_00",
+      "name": "Memory Rift: Gray Wolf Forest 1",
+      "act": 5,
+      "power": 8022
+     },
+     {
+      "map": "a5_rift3_02",
+      "name": "Memory Rift: Gray Wolf Forest 2",
+      "act": 5,
+      "power": 8022
      }
     ],
-    "total": 4
+    "total": 9
    },
    "marks": 600,
    "monsters": [
@@ -48292,9 +48992,15 @@
        "name": "The Unlit Forge",
        "act": 5,
        "power": 4284
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -48315,9 +49021,15 @@
        "name": "The Restless Hall",
        "act": 5,
        "power": 4033
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -48338,9 +49050,15 @@
        "name": "The Forge's Heart",
        "act": 5,
        "power": 5155
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -48712,7 +49430,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -48774,7 +49492,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -48836,7 +49554,7 @@
       "power": 941
      }
     ],
-    "total": 267
+    "total": 272
    },
    "marks": 350
   },
@@ -50758,7 +51476,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -50820,7 +51538,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -50882,7 +51600,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -50944,7 +51662,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -51006,7 +51724,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -51068,7 +51786,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -51130,7 +51848,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -51192,7 +51910,7 @@
       "power": 1187
      }
     ],
-    "total": 226
+    "total": 231
    },
    "marks": 425
   },
@@ -51254,7 +51972,7 @@
       "power": 3359
      }
     ],
-    "total": 54,
+    "total": 59,
     "elite": true
    },
    "marks": 200
@@ -51317,7 +52035,7 @@
       "power": 3359
      }
     ],
-    "total": 54,
+    "total": 59,
     "elite": true
    },
    "marks": 200
@@ -51380,7 +52098,7 @@
       "power": 3359
      }
     ],
-    "total": 54,
+    "total": 59,
     "elite": true
    },
    "marks": 200
@@ -51443,7 +52161,7 @@
       "power": 3359
      }
     ],
-    "total": 54,
+    "total": 59,
     "elite": true
    },
    "marks": 200
@@ -51506,7 +52224,7 @@
       "power": 3359
      }
     ],
-    "total": 54,
+    "total": 59,
     "elite": true
    },
    "marks": 200
@@ -51569,7 +52287,7 @@
       "power": 3359
      }
     ],
-    "total": 54,
+    "total": 59,
     "elite": true
    },
    "marks": 200
@@ -51632,7 +52350,7 @@
       "power": 3359
      }
     ],
-    "total": 54,
+    "total": 59,
     "elite": true
    },
    "marks": 200
@@ -51695,7 +52413,7 @@
       "power": 3359
      }
     ],
-    "total": 54,
+    "total": 59,
     "elite": true
    },
    "marks": 200
@@ -51758,7 +52476,7 @@
       "power": 3359
      }
     ],
-    "total": 54,
+    "total": 59,
     "elite": true
    },
    "marks": 200
@@ -51821,7 +52539,7 @@
       "power": 3359
      }
     ],
-    "total": 54,
+    "total": 59,
     "elite": true
    },
    "marks": 200
@@ -51884,7 +52602,7 @@
       "power": 3359
      }
     ],
-    "total": 54,
+    "total": 59,
     "elite": true
    },
    "marks": 200
@@ -51947,7 +52665,7 @@
       "power": 3359
      }
     ],
-    "total": 54,
+    "total": 59,
     "elite": true
    },
    "marks": 200
@@ -59226,9 +59944,15 @@
        "name": "The Unlit Forge",
        "act": 5,
        "power": 4284
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -59380,9 +60104,15 @@
        "name": "The Restless Hall",
        "act": 5,
        "power": 4033
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -59534,9 +60264,15 @@
        "name": "The Forge's Heart",
        "act": 5,
        "power": 5155
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -64425,6 +65161,205 @@
    ]
   },
   {
+   "id": 300001,
+   "name": "Poisonous Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Poisonous",
+     "level": 188,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_03",
+       "name": "Memory Rift: Einbech Mine F3",
+       "act": 5,
+       "power": 7952
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300002,
+   "name": "Toxious Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Toxious",
+     "level": 188,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_03",
+       "name": "Memory Rift: Einbech Mine F3",
+       "act": 5,
+       "power": 7952
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300003,
+   "name": "White Porcellio Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "White Porcellio",
+     "level": 188,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_03",
+       "name": "Memory Rift: Einbech Mine F3",
+       "act": 5,
+       "power": 7952
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300004,
+   "name": "Neo Mineral Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Green Mineral",
+     "level": 190,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_03",
+       "name": "Memory Rift: Einbech Mine F3",
+       "act": 5,
+       "power": 7952
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Red Mineral",
+     "level": 190,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_03",
+       "name": "Memory Rift: Einbech Mine F3",
+       "act": 5,
+       "power": 7952
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "White Mineral",
+     "level": 190,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_03",
+       "name": "Memory Rift: Einbech Mine F3",
+       "act": 5,
+       "power": 7952
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Purple Mineral",
+     "level": 190,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_03",
+       "name": "Memory Rift: Einbech Mine F3",
+       "act": 5,
+       "power": 7952
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300005,
+   "name": "Abyssman Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Abyssman",
+     "level": 190,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_03",
+       "name": "Memory Rift: Einbech Mine F3",
+       "act": 5,
+       "power": 7952
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300006,
+   "name": "Jewelry Ant Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Jewelry Ant",
+     "level": 191,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_03",
+       "name": "Memory Rift: Einbech Mine F3",
+       "act": 5,
+       "power": 7952
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300007,
+   "name": "Jeweled Ungoliant Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Jungoliant",
+     "level": 197,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a5_rift3_03",
+       "name": "Memory Rift: Einbech Mine F3",
+       "act": 5,
+       "power": 7952
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 300076,
    "name": "Broken Beta Guards Card",
    "kind": "card",
@@ -64606,6 +65541,94 @@
    ]
   },
   {
+   "id": 300114,
+   "name": "Spell Addicted Plaga Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Spell Addicted Plaga",
+     "level": 192,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_04",
+       "name": "Memory Rift: Magic Power Plant",
+       "act": 5,
+       "power": 8693
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300115,
+   "name": "Spell Addicted Sanare Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Spell Addicted Sanare",
+     "level": 194,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_04",
+       "name": "Memory Rift: Magic Power Plant",
+       "act": 5,
+       "power": 8693
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300116,
+   "name": "Powerful Spell Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Powerful Spell",
+     "level": 193,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_04",
+       "name": "Memory Rift: Magic Power Plant",
+       "act": 5,
+       "power": 8693
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300117,
+   "name": "Sharp Spell Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Sharp Spell",
+     "level": 193,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_04",
+       "name": "Memory Rift: Magic Power Plant",
+       "act": 5,
+       "power": 8693
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 300118,
    "name": "Boiling Phen Card",
    "kind": "card",
@@ -64775,6 +65798,150 @@
        "name": "Memory Rift: Lost Farm",
        "act": 5,
        "power": 4487
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300218,
+   "name": "Ashhopper Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Ashhopper",
+     "level": 185,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_00",
+       "name": "Memory Rift: Gray Wolf Forest 1",
+       "act": 5,
+       "power": 8022
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300219,
+   "name": "Ashring Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Ashring",
+     "level": 185,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_00",
+       "name": "Memory Rift: Gray Wolf Forest 1",
+       "act": 5,
+       "power": 8022
+      },
+      {
+       "map": "a5_rift3_02",
+       "name": "Memory Rift: Gray Wolf Forest 2",
+       "act": 5,
+       "power": 8022
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "id": 300220,
+   "name": "Grey Wolf Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Grey Wolf",
+     "level": 187,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_00",
+       "name": "Memory Rift: Gray Wolf Forest 1",
+       "act": 5,
+       "power": 8022
+      },
+      {
+       "map": "a5_rift3_02",
+       "name": "Memory Rift: Gray Wolf Forest 2",
+       "act": 5,
+       "power": 8022
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "id": 300221,
+   "name": "Tumblering Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Tumblering",
+     "level": 185,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_02",
+       "name": "Memory Rift: Gray Wolf Forest 2",
+       "act": 5,
+       "power": 8022
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300222,
+   "name": "Firewind Kite Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Firewind Kite",
+     "level": 188,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_02",
+       "name": "Memory Rift: Gray Wolf Forest 2",
+       "act": 5,
+       "power": 8022
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300223,
+   "name": "Phantom Wolf Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Phantom Wolf",
+     "level": 186,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift3_02",
+       "name": "Memory Rift: Gray Wolf Forest 2",
+       "act": 5,
+       "power": 8022
       }
      ],
      "total": 1

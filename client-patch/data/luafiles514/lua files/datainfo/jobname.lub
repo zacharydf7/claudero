@@ -5479,6 +5479,7 @@ JobNameTable = {
 	[jobtbl.JT_HALL_CUP] = "HALL_CUP",
 	[jobtbl.JT_HEART_ANVIL] = "HEART_ANVIL",
 	[jobtbl.JT_HEDGE_PIGLET] = "HEDGE_PIGLET",
+	[jobtbl.JT_IRONMAUL_HAMMER] = "IRONMAUL_HAMMER",
 	[jobtbl.JT_KING_STATUE] = "KING_STATUE",
 	[jobtbl.JT_LUCKY_HARE] = "LUCKY_HARE",
 	[jobtbl.JT_NETTLE_WASP] = "NETTLE_WASP",

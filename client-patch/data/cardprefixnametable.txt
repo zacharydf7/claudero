@@ -2107,6 +2107,7 @@
 63335#Bitter#
 63336#Kneeling#
 63337#Hauling#
+63338#Ringing#
 63171#Forged#
 63172#Slagforged#
 63173#Cinder#
@@ -3131,6 +3132,7 @@
 73335#Bitter#
 73336#Kneeling#
 73337#Hauling#
+73338#Ringing#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#

@@ -12,7 +12,7 @@
 //=   best Empowered tier ("#Ven<venture>Emp"), a gift and one of the Venture's uniques on its first clear, and another
 //=   unique on its first full Empowered clear.
 //= - Empowered: a character who could open Waystones can run a Venture at a Waystone tier
-//=   ('WayTier, 1 to 20, up to one past the account's best Waystone clear). Its monsters are raised to the tier
+//=   ('WayTier, 1 to 25, up to one past the account's best Waystone clear). Its monsters are raised to the tier
 //=   (F_WayScale in waystones.txt), its chest is Act 5's with a Waystone's extras, and each Venture adds a twist of its
 //=   own.
 //= - Stars ("#Ven<venture>Stars", a bit each): five per Venture, each earned once for 300 Legacy XP. The first is the
@@ -488,14 +488,13 @@ function	script	F_VenSay	{
 // to the run's tier and sets it. With <pack> true they're one of the run's doubled packs ('PackMult), each at half its
 // EXP and drops (F_RunHalf in instances.txt).
 function	script	F_VenSpawned	{
+	if ('WayTier)
+		callfunc "F_WayScale", getarg(0);
+	else
+		for (.@i = 0; .@i < getarg(0); .@i++)
+			setunitdata $@mobid[.@i], UMOB_KILLEVENT, 1;
 	if (getarg(1, false))
 		callfunc "F_RunHalf", getarg(0);
-	if ('WayTier) {
-		callfunc "F_WayScale", getarg(0);
-		return;
-	}
-	for (.@i = 0; .@i < getarg(0); .@i++)
-		setunitdata $@mobid[.@i], UMOB_KILLEVENT, 1;
 	return;
 }
 
@@ -1121,6 +1120,7 @@ function	script	F_MinePack	{
 		.@hp = .@u[UMOB_MAXHP] * (100 + 'Collapse) / 100;
 		setunitdata .@mob, UMOB_MAXHP, .@hp;
 		setunitdata .@mob, UMOB_HP, .@hp;
+		callfunc "F_WayYoke", .@mob;
 		unitwalk .@mob, getarg(0), getarg(1);
 	}
 	return;
@@ -2380,6 +2380,8 @@ function	script	F_CarAmbush	{
 				.@mob = 'CaptainId;
 			areamonster .@map$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", .@mob, 1, 'Guide$ + "::OnRunMobDead";
 			callfunc "F_VenSpawned", 1;
+			if (.@mob != 'CaptainId)
+				callfunc "F_WayYoke", $@mobid[0];
 			unitwalk $@mobid[0], .@cx, .@cy;
 		}
 	}
@@ -2526,10 +2528,12 @@ function	script	F_CarStorm	{
 		setarray .@dx, 12, 8, 0, -8, -12, -8, 0, 8;
 		setarray .@dy, 0, 8, 12, 8, 0, -8, -12, -8;
 		for (.@i = 0; .@i < 2 * 'Mult / 10; .@i++) {
-			.@d = rand(8);
+			if ('WayTier <= 20 || .@i % 2 == 0)
+				.@d = rand(8);	// a Strife run's come from one side in pairs, near enough to be yoked
 			areamonster .@map$, .@x + .@dx[.@d] - 2, .@y + .@dy[.@d] - 2, .@x + .@dx[.@d] + 2, .@y + .@dy[.@d] + 2,
 				"--ja--", 'StormId, 1, 'Guide$ + "::OnRunMobDead";
 			callfunc "F_VenSpawned", 1;
+			callfunc "F_WayYoke", $@mobid[0];
 			unitwalk $@mobid[0], .@x, .@y;
 		}
 	}

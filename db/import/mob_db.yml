@@ -23658,6 +23658,66 @@ Body:
       - Item: Skyrender_Card
         Rate: 1
         StealProtected: true
+  # The Strife guardian (npc/custom/waystones.txt, F_WayGuardian and F_WayHammer): the boss at the end of the Waystones'
+  # Strife band, faced at the Star Atlas with a Tier 25 Waystone. The run raises it to the tier's level (F_WayScale).
+  # Its Hammer Fall is a cast to step out of (mob_skill_db.txt); the run's script makes it throw its hammer, calls its
+  # servants and enrages it.
+  - Id: 31711
+    AegisName: WAY_IRONMAUL
+    Name: Ironmaul
+    Level: 99
+    Hp: 3000000
+    BaseExp: 1500000
+    JobExp: 1050000
+    MvpExp: 700000
+    Attack: 2500
+    Attack2: 1000
+    Defense: 170
+    MagicDefense: 100
+    Str: 170
+    Agi: 110
+    Vit: 150
+    Int: 110
+    Dex: 170
+    Luk: 100
+    AttackRange: 2
+    SkillRange: 12
+    ChaseRange: 14
+    Size: Large
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1100
+    AttackMotion: 960
+    ClientAttackMotion: 780
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Forgeheart_Tempering_Stone
+        Rate: 6000
+      - Item: Yggdrasilberry
+        Rate: 5000
+    Drops:
+      - Item: Elunium
+        Rate: 5000
+      - Item: Oridecon
+        Rate: 5000
+      - Item: Forgeheart_Tempering_Stone
+        Rate: 5000
+      - Item: Old_Card_Album
+        Rate: 300
+      - Item: Ironmaul_Card
+        Rate: 1
+        StealProtected: true
+  # Its hammer, where it lies: the client draws an NPC by a monster's name.
+  - Id: 31712
+    AegisName: IRONMAUL_HAMMER
+    Name: Ironmaul's Hammer
+    Level: 99
   # The Unlit Forge's (unlit_forge.txt), level 185 to 189: six castings and hands, Piecework, and the porter and the
   # stations, which only their script brings out.
   - Id: 31640
@@ -24735,6 +24795,10 @@ Body:
   - Id: 21559
     AegisName: ECO_LAVA_GOLEM
     Name: Lava Golem
+    Level: 199
+  - Id: 21560
+    AegisName: ECO_MAJORUROS
+    Name: Majoruros
     Level: 199
   - Id: 22447
     AegisName: CH1_FIRELOOP
@@ -31572,12 +31636,18 @@ Body:
     DamageTaken: 100
   - Id: 20419  # Rigid Muspellskoll
     DamageTaken: 100
+  # The Forge's Heart's rift has these three (#237). Their official MVP EXP isn't known, and our scripts tell an MVP by
+  # it, so they get half their base EXP, as most MVPs do.
   - Id: 20421  # Corrupted Spider Queen
     DamageTaken: 100
+    MvpExp: 7462347
   - Id: 20422  # Corrupted Dark Lord
     DamageTaken: 100
-  - Id: 20601  # Jewel Ungoliant
+    MvpExp: 7447682
+  - Id: 20601
+    Name: Jungoliant  # its spawn's name; the monster's was Jewel Ungoliant
     DamageTaken: 100
+    MvpExp: 1351682
   - Id: 20648  # Boss Meow
     DamageTaken: 100
   - Id: 20928  # The One
