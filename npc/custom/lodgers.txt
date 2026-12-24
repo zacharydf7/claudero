@@ -1,0 +1,383 @@
+//===== The Lodgers ==========================================
+//= The quest that opens the east house of the Gathering Garden (garden.txt), with its eight plots, 98008 to 98010
+//= (#242). It starts by itself once every plot in the greenhouse is clear and the Almanac has the tiers for a
+//= ninth. The account plays it once: #Lodgers is the step it's on, any character can take the next one, and
+//= F_LodgersQuest keeps each one's quest log up with it. Bit 8 of #Features says it's done.
+//= 1. Something Next Door (98008): 1 Fennel hears something, 2 it wants a perfect harvest on the step, 3 that's
+//=    there, but nothing comes for it until the player has left.
+//= 2. Three Complaints (98009): 4 the step is empty, 5 each room's saucer wants a compost of its own (#LodgerFed
+//=    has a bit for each lodger that has eaten).
+//= 3. Room for Everyone (98010): 6 all three have eaten, 7 the player carries Box, who gets a plot to live beside.
+//= A plant beside a lodger always has the neighbor it likes. Wick lives by the Loam plot, Cog by the Deep plot and
+//= Box wherever the player puts it: #BoxAt is that plot, from 1, or 0 while the player carries it. Bit 0 of
+//= garden_plot's beside says that a lodger has stood next to what grows there.
+//============================================================
+
+-	script	Lodgers	-1,{
+	end;
+
+OnInit:
+	setarray $@Lodger$, "Cog", "Wick", "Box";
+	// By lodger: the compost it eats (metal, magic and scraps), where it sits once it has eaten, and where it lives
+	setarray $@LodgerEats, 1, 4, 5;
+	setarray $@LodgerRoomX, 86, 83, 85;
+	setarray $@LodgerRoomY, 60, 19, 81;
+	setarray $@LodgerHomeX, 82, 82, 78;
+	setarray $@LodgerHomeY, 15, 24, 22;
+	setarray $@LodgerAte$,
+		"The clock stops ticking and gets up. No, there's something behind it: small and gray, with a gear stuck in " +
+			"its side. It eats the lot, and the saucer.",
+		"Two green hands come out from under the bed and pull the saucer in. The room gets a little darker.",
+		"A lid opens. The saucer goes in. The lid closes. After a while, the saucer comes out again, clean.";
+	end;
+}
+
+// F_EastOpen: whether the attached player's account has finished The Lodgers.
+function	script	F_EastOpen	{
+	return #Features & 8;
+}
+
+// F_LodgersPart: the step of the quest the account is on, 1 to 7, or 0.
+function	script	F_LodgersPart	{
+	return callfunc("F_EastOpen") ? 0 : #Lodgers;
+}
+
+// F_LodgersQuest: starts the quest when it's time, and brings the attached character's quest log up to the account's
+// step.
+function	script	F_LodgersQuest	{
+	if (!#Lodgers && callfunc("F_BookTiers") >= $@PlotTiers * ($@PlotWest - 3)) {
+		if (callfunc("F_GardenPlots") >= $@PlotWest) {
+			#Lodgers = 1;
+			dispbottom "Something is moving behind the east door of Fennel's greenhouse. Your quest log has more.",
+				0x99DD77;
+		}
+	}
+	if (!#Lodgers)
+		return;
+	.@part = callfunc("F_LodgersPart");
+	.@now = !.@part ? 98011 : .@part < 4 ? 98008 : .@part < 6 ? 98009 : 98010;
+	for (.@q = 98008; .@q < 98011; .@q++) {
+		.@has = checkquest(.@q);
+		if (.@q == .@now && .@has == -1)
+			setquest .@q;
+		else if (.@q < .@now && .@has == 1)
+			completequest .@q;
+	}
+	questinfo_refresh;
+	return;
+}
+
+// F_LodgersStep <step>: the account goes on to that step.
+function	script	F_LodgersStep	{
+	#Lodgers = getarg(0);
+	callfunc "F_LodgersQuest";
+	callfunc "F_LodgersShow";
+	return;
+}
+
+// F_LodgersEnter: the attached player has come into their garden. What was on the step is gone by then.
+function	script	F_LodgersEnter	{
+	if (callfunc("F_LodgersPart") == 3) {
+		callfunc "F_LodgersStep", 4;
+		dispbottom "The step by the east door is empty, and the bolt is drawn. Small muddy prints go in and out. " +
+			"They aren't shoes. They aren't really feet.", 0x99DD77;
+	} else
+		callfunc "F_LodgersShow";
+	return;
+}
+
+// F_LodgersShow: draws the east door and the lodgers in the attached player's garden as they are at this step.
+function	script	F_LodgersShow	{
+	.@id = callfunc("F_GardenId");
+	if (!.@id)
+		return;
+	.@part = callfunc("F_LodgersPart");
+	.@open = callfunc("F_EastOpen");
+	setnpcdisplay instance_npcname("East Door#garden", .@id), #Lodgers > 4 ? WARPNPC : HIDDEN_WARP_NPC;
+	if (#LodgerFed & 1)
+		cloakonnpc instance_npcname("Saucer#lodger0", .@id);	// Cog ate it
+	for (.@i = 0; .@i < 3; .@i++) {
+		.@name$ = instance_npcname($@Lodger$[.@i] + "#garden", .@id);
+		if (.@part == 5 && #LodgerFed & 1 << .@i)
+			movenpc .@name$, $@LodgerRoomX[.@i], $@LodgerRoomY[.@i];
+		else if (.@open && .@i == 2 && #BoxAt)
+			movenpc .@name$, $@PlotX[#BoxAt - 1] + 1, $@PlotY[#BoxAt - 1] - 1;
+		else if (.@part == 6 || (.@open && .@i < 2) || (.@part == 7 && .@i < 2))
+			movenpc .@name$, $@LodgerHomeX[.@i], $@LodgerHomeY[.@i];
+		else {
+			cloakonnpc .@name$;
+			continue;
+		}
+		cloakoffnpc .@name$;
+	}
+	return;
+}
+
+//===== Box ==================================================
+// F_PlotLodger <plot>: whether a lodger lives beside the plot.
+function	script	F_PlotLodger	{
+	if (!callfunc("F_EastOpen"))
+		return 0;
+	return getarg(0) == $@PlotLoam || getarg(0) == $@PlotDeep || getarg(0) == #BoxAt - 1;
+}
+
+// F_BoxCarried: whether the attached player has Box under their arm.
+function	script	F_BoxCarried	{
+	return callfunc("F_LodgersPart") == 7 || (callfunc("F_EastOpen") && !#BoxAt);
+}
+
+// F_BoxPut <plot>: Box lives beside that plot from now on, and counts as a neighbor for what's still growing there.
+// Call F_GardenPlots first.
+function	script	F_BoxPut	{
+	.@p = getarg(0);
+	#BoxAt = .@p + 1;
+	.@ripe = @PlotPlant[.@p] && @PlotRipe[.@p] <= gettimetick(2);
+	if (@PlotPlant[.@p] && !.@ripe)
+		callfunc "F_GardenSet", .@p, "`beside` = `beside` | 1";
+	callfunc "F_LodgersShow";
+	return "Box settles in." + (.@ripe ? " It's too late for the " + $@Plant$[@PlotPlant[.@p]] + ", which is ripe, " +
+		"but whatever you plant next will be happy here." : " Whatever grows here will be happy.");
+}
+
+// F_BoxTake: the attached player picks Box up. What's still growing there loses it as a neighbor, so that Box can't be
+// carried around to help every plot, but a ripe plant keeps it.
+function	script	F_BoxTake	{
+	callfunc "F_GardenPlots";
+	.@p = #BoxAt - 1;
+	#BoxAt = 0;
+	callfunc "F_LodgersShow";
+	if (!@PlotPlant[.@p] || @PlotRipe[.@p] <= gettimetick(2))
+		return "";
+	callfunc "F_GardenSet", .@p, "`beside` = `beside` & ~1";
+	return " The " + $@Plant$[@PlotPlant[.@p]] + " here loses it as a neighbor.";
+}
+
+//===== The quest ============================================
+// F_LodgersCalls: whether Fennel has the next scene.
+function	script	F_LodgersCalls	{
+	.@part = callfunc("F_LodgersPart");
+	return .@part == 1 || .@part == 4 || .@part == 6;
+}
+
+// F_LodgersHint: what Fennel says about the quest between two scenes, and in the Market Square to bring the player in for
+// one.
+function	script	F_LodgersHint	{
+	setarray .@hint$[1], "Something's going on behind the east door. Come in and hear it for yourself.",
+		"A perfect one for the step, mind. I want it in a good mood.",
+		"Now, nobody look. Go and have an adventure, and come back later.",
+		"The east door's unbolted. Come in, I'd like a word.",
+		"If you're short of one kind of compost, I'll trade you one for three of another, in the greenhouse. Is it " +
+			"big? Don't tell me if it's big.",
+		"The east door's unbolted. Come in, I'd like a word.",
+		"Pick somewhere nice for Box. It can hear you thinking.";
+	return .@hint$[callfunc("F_LodgersPart")];
+}
+
+// F_LodgersDoor: the east door while it's bolted.
+function	script	F_LodgersDoor	{
+	switch (select("Knock:Listen:Leave it")) {
+	case 1:
+		mes "^777777Something knocks back, from lower down.^000000";
+		break;
+	case 2:
+		mes "^777777Something is breathing. It smells of wet soil.^000000";
+	}
+	return;
+}
+
+// F_LodgersFennel: Fennel's scenes.
+function	script	F_LodgersFennel	{
+	switch (callfunc("F_LodgersPart")) {
+	case 1:
+		callfunc "F_Page", "", "^777777Fennel is standing by the east door, holding a watering can like a club.^000000";
+		callfunc "F_Page", "Fennel", "Do you hear that?";
+		callfunc "F_Page", "", "^777777Something hums behind the door. Then something falls over, and the humming " +
+			"stops.^000000";
+		callfunc "F_Page", "Fennel", "There's another house through there. I had three lodgers in it, and they all " +
+			"left in the same month. I figured it was the rent.", 1;
+		.@pick = select("Who's in there now?:Let's open it");
+		next;
+		callfunc "F_Page", "Fennel", .@pick == 1 ? "Nobody. That's what worries me." : "It's bolted from the inside. " +
+			"There was never a bolt on the inside.";
+		callfunc "F_Page", "", "^777777You both look at the door.^000000", 1;
+		callfunc "F_LodgersDoor";
+		next;
+		callfunc "F_Page", "Fennel", "It's hungry, whatever it is. The compost bins have been getting lighter, and I " +
+			"blamed you.";
+		callfunc "F_Page", "Fennel", "Leave it something good. ^0000FFA perfect harvest, on the step.^000000 Then " +
+			"we'll both go and be somewhere else.", 1;
+		callfunc "F_LodgersStep", 2;
+		return;
+	case 4:
+		callfunc "F_Page", "Fennel", "It ate everything, and it wiped the step. My lodgers never wiped the step.";
+		callfunc "F_Page", "Fennel", "They did leave letters. I never opened them. I thought they were about the rent.";
+		callfunc "F_Page", "From the workshop", "Something is eating my clock. It leaves the wood and the glass. I " +
+			"found the pendulum with a bite in it.";
+		callfunc "F_Page", "From the book room", "Every night something licks the light off my candles and leaves " +
+			"the wax. I can't read in the dark.";
+		callfunc "F_Page", "From the box room", "I have forty crates, and it has been through them all. The silver's " +
+			"still here. It only took the string and the fluff.";
+		callfunc "F_Page", "Fennel", "So there are three. Work out what each one eats, and put some " +
+			"^0000FFcompost^000000 in its ^0000FFsaucer^000000. I'll hold the door. From this side.", 1;
+		callfunc "F_LodgersStep", 5;
+		return;
+	}
+	mes "[Fennel]";
+	mes "Well? Who's in there?";
+	if (select("They're your plants:Come and see for yourself") == 1) {
+		next;
+		callfunc "F_Page", "Fennel", "My plants are over there. They don't go around eating people's clocks.";
+	} else
+		next;
+	callfunc "F_Page", "", "^777777Fennel looks around the book room door. Three plants look back.^000000";
+	callfunc "F_Page", "Fennel", "Those are mine. Those are the ones that got up and left.";
+	callfunc "F_Page", "Fennel", "I thought they hated it here. I thought they'd be halfway to the sea by now.";
+	callfunc "F_Page", "", "^777777The smallest one holds out its saucer.^000000";
+	callfunc "F_Page", "Fennel", "They could have gone anywhere. They went next door.";
+	callfunc "F_Page", "", "^777777Nobody says anything. One of them is ticking.^000000";
+	callfunc "F_Page", "Fennel", "That's ^0000FFCog^000000, then, with the gear. And ^0000FFWick^000000, who smells " +
+		"of candles. And that one is...";
+	callfunc "F_Page", "", "^777777The smallest one gets back into its crate and shuts the lid.^000000";
+	callfunc "F_Page", "Fennel", "^0000FFBox^000000.";
+	callfunc "F_Page", "Fennel", "Look at these beds. Wick's got better soil here than I've ever had. And Cog's so " +
+		"heavy that this one goes down further than the house does.";
+	callfunc "F_Page", "Fennel", "They have beds, and Box has a box. Where should it live? It gets along with " +
+		"everybody, so whatever's next to it will be happy.";
+	callfunc "F_Page", "", "^777777You pick up Box. It weighs almost nothing. Now click one of your " +
+		"cleared ^0000FFplots^777777 for it to live beside.^000000", 1;
+	callfunc "F_LodgersStep", 7;
+	return;
+}
+
+// F_LodgersEnd: the end, once Box has a home: opens the east house with the Loam plot clear, and puts a crate for each
+// trade in the Garden Chest, as big as those of the last act the character has finished.
+function	script	F_LodgersEnd	{
+	callfunc "F_Page", "", "^777777On the way back, Fennel stops at the box room.^000000";
+	callfunc "F_Page", "Fennel", "What's all this behind the crates?";
+	callfunc "F_Page", "", "^777777It's every harvest that ever walked out of the old garden, sorted, stacked and " +
+		"labeled in very bad handwriting.^000000";
+	callfunc "F_Page", "Fennel", "You have it. I wrote it off a long time ago.", 1;
+	#Features |= 8;
+	query_sql "INSERT IGNORE INTO `garden_plot` (`account_id`, `plot`) VALUES (" + getcharid(3) + ", "
+		+ $@PlotLoam + ")";
+	.@act = checkquest(90404) == 2 ? 5 : A5Open ? 4 : A4Open ? 3 : A3Open ? 2 : 1;
+	for (.@t = 1; .@t < getarraysize($@TradeName$); .@t++) {
+		callfunc "F_CrateRoll", .@t, $@CrateSize + .@act * $@CratePerAct, .@item, .@many;
+		for (.@i = 0; .@i < getarraysize(.@item); .@i++)
+			callfunc "F_ChestAdd", .@item[.@i], .@many[.@i];
+	}
+	callfunc "F_LodgersQuest";
+	callfunc "F_LodgersShow";
+	callfunc "F_GardenDone";
+	mes "^0000FFThe east house is open to every character on your account. The Loam plot is ready to plant, and " +
+		"seven more can be cleared.^000000";
+	mes "^0000FFA crate of materials for each of the six trades is in the Garden Chest.^000000";
+	select "What about the rent?:They can stay?";
+	next;
+	callfunc "F_Page", "Fennel", "Of course they're staying. It was never about the rent.", 1;
+	return;
+}
+
+//===== The east house =======================================
+garden,49,49,4	script	East Door#garden	HIDDEN_WARP_NPC,1,1,{
+	.@part = callfunc("F_LodgersPart");
+	if (#Lodgers > 4)
+		callsub OnTouch;
+	mes "[East Door]";
+	if (.@part == 4) {
+		mes "The bolt is drawn. Fennel would like a word before you go in.";
+		close;
+	}
+	mes "It's bolted from the other side.";
+	if (.@part)
+		callfunc "F_LodgersDoor";
+	close;
+
+OnTouch:
+	if (#Lodgers > 4)
+		warp strcharinfo(3), 73, 47;
+	end;
+
+OnInstanceInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "callfunc(\"F_LodgersPart\") == 5";
+	end;
+}
+
+garden,70,47,0	script	Greenhouse#east	WARPNPC,1,1,{
+OnTouch:
+	warp strcharinfo(3), 46, 49;
+	end;
+}
+
+garden,85,60,4	script	Saucer#lodger0	4_ED_ORB,{
+	.@i = atoi(charat(strnpcinfo(2), 6));
+	mes "[Saucer]";
+	if (callfunc("F_LodgersPart") != 5 || #LodgerFed & 1 << .@i) {
+		mes "It's been licked clean.";
+		close;
+	}
+	mes "It's empty, and somebody has left it where you can't miss it.";
+	.@kind = select(callfunc("F_CompostMenu") + "Leave it");
+	if (.@kind == getarraysize($@Compost$))
+		close;
+	if (callfunc("F_GardenLots", .@kind) < 1) {
+		mes "You're out of " + strtolower($@Compost$[.@kind]) + " compost.";
+		close;
+	}
+	if (.@kind != $@LodgerEats[.@i]) {
+		mes "^777777Something sniffs at it and goes quiet. You take the compost back.^000000";
+		close;
+	}
+	#Compost[.@kind] = #Compost[.@kind] - $@CompostNeed[.@kind];
+	#LodgerFed |= 1 << .@i;
+	.@fed = callfunc("F_BitCount", #LodgerFed);
+	mes "^777777" + $@LodgerAte$[.@i] + "^000000";
+	mes "^0000FF" + .@fed + " of 3 have eaten.^000000";
+	callfunc "F_LodgersStep", .@fed < 3 ? 5 : 6;	// before the last page, which a player can leave early
+	if (.@fed < 3)
+		close;
+	next;
+	callfunc "F_Page", "", "^777777The three of them gather in the book room without looking at you. There are holes " +
+		"in the floorboards there, dug in two neat rows of four.^000000", 1;
+	close;
+
+OnInstanceInit:
+	.@bit = 1 << atoi(charat(strnpcinfo(2), 6));
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "callfunc(\"F_LodgersPart\") == 5 && !(#LodgerFed & " + .@bit + ")";
+	end;
+}
+garden,82,19,4	duplicate(Saucer#lodger0)	Saucer#lodger1	4_ED_ORB
+garden,84,81,4	duplicate(Saucer#lodger0)	Saucer#lodger2	4_ED_ORB
+
+garden,82,15,4	script	Cog#garden	1040,{
+	mes "[Cog]";
+	mes "^777777It ticks. If you count along, it's nearly right.^000000";
+	close;
+
+OnInstanceInit:
+	setnpcdisplay instance_npcname("Cog#garden"), "Cog#garden", 1040, 1;	// a small Golem
+	end;
+}
+
+garden,82,24,4	script	Wick#garden	1493,{
+	mes "[Wick]";
+	mes "^777777" + (callfunc("F_EastOpen") ? "It's under the bed with a book. The book is upside down." : "It looks " +
+		"at the book in your bag, and then at you.") + "^000000";
+	close;
+
+OnInstanceInit:
+	setnpcdisplay instance_npcname("Wick#garden"), "Wick#garden", 1493, 1;	// a small Dryad
+	end;
+}
+
+garden,78,22,4	script	Box#garden	4_WOODBOX,{
+	mes "[Box]";
+	mes "^777777The lid opens a little. Something pats your hand.^000000";
+	if (!callfunc("F_EastOpen") || !#BoxAt)
+		close;
+	if (select("Pick up Box:Leave it") == 2)
+		close;
+	mes "It weighs almost nothing." + callfunc("F_BoxTake") + " Now click a cleared ^0000FFplot^000000 without a " +
+		"lodger for it to live beside.";
+	close;
+}

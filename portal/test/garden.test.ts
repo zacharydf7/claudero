@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  barrowRounds, bookTiers, compostLots, crossChance, gardenLevel, gardenOpen, gardenRequest, giantChance, growHours, grownBy, likesMet, loadGarden,
-  nextPlot, parentsOf, perfectHarvest, plantTier, type GardenRecord, type PlantRecord, type Plot,
+  barrowRounds, bookTiers, compostLots, crossChance, eastOf, gardenLevel, gardenOpen, gardenRequest, giantChance, growHours,
+  grownBy, likesMet, loadGarden, nextPlot, parentsOf, perfectHarvest, plantTier, type GardenRecord, type PlantRecord, type Plot,
 } from "../src/garden.ts";
 
 const DATA = loadGarden();
@@ -10,6 +10,8 @@ const idOf = (name: string) => DATA.plants.find((plant) => plant.name === name)!
 const [TWINWORT, KITWEED, RUMPROOT, JELLYCAP, SYRUPCANE] = ["Twinwort", "Kitweed", "Rumproot", "Jellycap", "Syrupcane"]
   .map(idOf);
 const NOW = 1_800_000_000;
+/** The east house before The Lodgers, and after it with Box beside plot 2. */
+const [CLOSED, OPEN] = [new Map(), new Map([["#Features", [9]], ["#BoxAt", [3]]])].map((numbers) => eastOf(DATA, numbers));
 
 const plot = (fields: Partial<Plot>): Plot => ({ plot: 2, plant: 0, compost: 0, ripe: 0, rest: 0, water: false, beside: [],
   lastPlant: 0, lastCompost: 0, tended: 0, ...fields });
@@ -29,6 +31,8 @@ test("likesMet_ShouldGiveABitForEachLike_WhenGivenAPlot", () => {
   // Twinwort likes Cooking beside it, scraps and no rest.
   assert.equal(likesMet(DATA, plot({ plant: TWINWORT, compost: 5, beside: [KITWEED, RUMPROOT] })), 7);
   assert.equal(likesMet(DATA, plot({ plant: TWINWORT, compost: 1, beside: [KITWEED], rest: 12 })), 0);
+  // A lodger is a neighbor for everyone.
+  assert.equal(likesMet(DATA, plot({ plant: TWINWORT, compost: 1, beside: [0], rest: 12 })), 1);
 });
 
 test("perfectHarvest_ShouldGrowWithTheAccountsLevelFrom100_WhenGivenCharacters", () => {
@@ -40,9 +44,17 @@ test("perfectHarvest_ShouldGrowWithTheAccountsLevelFrom100_WhenGivenCharacters",
 });
 
 test("nextPlot_ShouldAskForMoreEachTimeUntilEveryPlotIsClear_WhenGivenThePlots", () => {
-  assert.deepEqual(nextPlot(DATA, 4, 1), { tiers: 12, harvests: 2, zeny: 5000 });
-  assert.deepEqual(nextPlot(DATA, 7, 9), { tiers: 48, harvests: 0, zeny: 80000 });
-  assert.equal(nextPlot(DATA, 8, 0), null);
+  assert.deepEqual(nextPlot(DATA, 4, 1, CLOSED), { tiers: 12, harvests: 2, zeny: 5000 });
+  assert.deepEqual(nextPlot(DATA, 7, 9, CLOSED), { tiers: 48, harvests: 0, zeny: 80000 });
+  assert.equal(nextPlot(DATA, 8, 0, CLOSED), null);
+  assert.deepEqual(nextPlot(DATA, 9, 0, OPEN), { tiers: 72, harvests: 8, zeny: 180000 });
+  assert.equal(nextPlot(DATA, 16, 0, OPEN), null);
+});
+
+test("eastOf_ShouldNameEachLodgersPlot_WhenTheEastHouseIsOpen", () => {
+  assert.deepEqual([CLOSED.open, CLOSED.lodgers.size], [false, 0]);
+  assert.deepEqual([...OPEN.lodgers], [[DATA.rules.plotDeep, "Cog"], [DATA.rules.plotLoam, "Wick"], [2, "Box"]]);
+  assert.equal(eastOf(DATA, new Map([["#Features", [9]]])).lodgers.size, 2);
 });
 
 test("giantChance_ShouldGrowWithEachMissUntilItIsCertain_WhenTheFirstGiantIsGrown", () => {
@@ -61,7 +73,7 @@ plants: [TWINWORT, KITWEED].map((plant) => record({ plant, harvests: 20, known: 
 
 test("barrowRounds_ShouldPickAndReplantTwiceADay_WhenTheGardenIsLeftAloneForAWeek", () => {
   const { plots, points, coal, picked } = barrowRounds(DATA, pair(), { plots: 4, coal: 40, round: START - 5 },
-    [0, 0, 0, 0, 0, 1000], 200, START + 14 * ROUND - 1);
+    CLOSED, [0, 0, 0, 0, 0, 1000], 200, START + 14 * ROUND - 1);
   // Both like scraps and no rest, so each ripens between two rounds: 14 harvests, and 13 for the one that wasn't ripe.
   assert.equal(coal, 40 - 27);
   assert.equal(points[5], 1000 - 27 * DATA.rules.compostNeed[5]!);
@@ -74,14 +86,25 @@ test("barrowRounds_ShouldPickAndReplantTwiceADay_WhenTheGardenIsLeftAloneForAWee
 
 test("barrowRounds_ShouldLeaveThePlantsWaiting_WhenCoalOrCompostRunsOut", () => {
   const week = START + 14 * ROUND;
-  const noCoal = barrowRounds(DATA, pair(), { plots: 4, coal: 3, round: START - 5 }, [0, 0, 0, 0, 0, 1000], 200, week);
+  const noCoal = barrowRounds(DATA, pair(), { plots: 4, coal: 3, round: START - 5 }, CLOSED, [0, 0, 0, 0, 0, 1000], 200, week);
   assert.equal(noCoal.coal, 0);
   assert.equal(noCoal.points[5], 1000 - 3 * DATA.rules.compostNeed[5]!);
   assert.ok(noCoal.plots.every((one) => one.ripe < week));
-  const noCompost = barrowRounds(DATA, pair(), { plots: 4, coal: 40, round: START - 5 }, [], 200, week);
+  const noCompost = barrowRounds(DATA, pair(), { plots: 4, coal: 40, round: START - 5 }, CLOSED, [], 200, week);
   assert.deepEqual([noCompost.coal, noCompost.picked.size], [40, 0]);
-  const locked = barrowRounds(DATA, pair(), { plots: 0, coal: 0, round: 0 }, [], 200, week);
+  const locked = barrowRounds(DATA, pair(), { plots: 0, coal: 0, round: 0 }, CLOSED, [], 200, week);
   assert.deepEqual(locked.plots, pair().plots);
+});
+
+test("barrowRounds_ShouldKeepALodgerBesideThePlant_WhenItTendsThePlotOfOne", () => {
+  const { plotLoam, loamMore } = DATA.rules;
+  const { plots, picked } = barrowRounds(DATA, { ...pair(), plots: [plot({ plot: plotLoam, plant: TWINWORT, compost: 5,
+    ripe: START, beside: [0], tended: 1 })] }, { plots: 4, coal: 40, round: START - 5 }, OPEN, [0, 0, 0, 0, 0, 1000], 200,
+  START + 2 * ROUND - 1);
+  assert.deepEqual(plots[0].beside, [0]);
+  const [item, amount] = DATA.plants[TWINWORT - 1].harvest[0];
+  // Everything but water, twice, with the Loam plot's 25% on top.
+  assert.ok(Math.abs(picked.get(item)! - 2 * amount * 1.15 * .9 * (100 + loamMore) / 100) < 1e-9);
 });
 
 test("gardenOpen_ShouldReadTheGardensBit_WhenGivenTheAccountsFeatures", () => {

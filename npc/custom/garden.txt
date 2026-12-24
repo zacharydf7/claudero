@@ -12,7 +12,8 @@
 //= The account's own character keeps its plants in memory (@Book...), and its plots are read anew for each action, since
 //= the portal shows both tables.
 //= Account variables: #Features (bit 1: the garden is open), #Compost[kind] in points, #GardenGiven, the harvests given
-//= for the next plot. garden_finds.txt has the wild plants and the crosses, and garden_giants.txt the giants.
+//= for the next plot. garden_finds.txt has the wild plants and the crosses, garden_giants.txt the giants and lodgers.txt
+//= the quest that opens the east house.
 //============================================================
 
 -	script	Garden	-1,{
@@ -32,10 +33,17 @@ OnInit:
 		+ "`not_compost` TINYINT UNSIGNED NOT NULL DEFAULT 0, `not_rest` TINYINT UNSIGNED NOT NULL DEFAULT 0, "
 		+ "`harvests` INT UNSIGNED NOT NULL DEFAULT 0, `perfect` INT UNSIGNED NOT NULL DEFAULT 0, "
 		+ "PRIMARY KEY (`account_id`, `plant`))";
-	// The plots, in two rows of four. The four on the right, by the door, are clear from the start.
-	setarray $@PlotX, 17, 20, 23, 26, 17, 20, 23, 26;
-	setarray $@PlotY, 47, 47, 47, 47, 50, 50, 50, 50;
+	// The plots: two rows of four in the greenhouse, where the four on the right, by the door, are clear from the start,
+	// and then two columns of four in the east house
+	setarray $@PlotX, 17, 20, 23, 26, 17, 20, 23, 26, 77, 80, 77, 80, 77, 80, 77, 80;
+	setarray $@PlotY, 47, 47, 47, 47, 50, 50, 50, 50, 24, 24, 21, 21, 18, 18, 15, 15;
 	setarray $@PlotFirst, 2, 3, 6, 7;
+	$@PlotWest = 8;	// how many are in the greenhouse
+	// The plot with the best soil and the percent more it gives, and the deep one and how much likelier giants are there
+	$@PlotLoam = 9;
+	$@LoamMore = 25;
+	$@PlotDeep = 15;
+	$@DeepTimes = 2;
 	// Hours until a plant is ripe, and until a cross is
 	$@GardenGrow = 8;
 	$@GardenCross = 20;
@@ -241,8 +249,11 @@ function	script	F_GardenHours	{
 	return getarg(0) == 24 ? 10 : getarg(0) == 12 ? 5 : getarg(0) ? 60 : 0;
 }
 
-// F_GardenTrades <plot>: a bit for each trade that has stood next to what grows there. Call F_GardenPlots first.
+// F_GardenTrades <plot>: a bit for each trade that has stood next to what grows there, and every bit for a lodger
+// (lodgers.txt). Call F_GardenPlots first.
 function	script	F_GardenTrades	{
+	if (@PlotBeside[getarg(0)] & 1)
+		return (1 << getarraysize($@TradeName$)) - 2;
 	for (.@q = 1; .@q <= $@Plants; .@q++)
 		if (@PlotBeside[getarg(0)] & 1 << .@q)
 			.@trades |= 1 << $@PlantTrade[.@q];
@@ -261,7 +272,7 @@ function	script	F_PlotStart	{
 	.@plant = getarg(1);
 	.@rest = @BookKnown[.@plant] & 4 ? getd("$@PlantLikes_" + .@plant + "[2]") : 0;	// it does it by itself once it's known
 	.@grow = getarraysize(getd("$@PlantFrom_" + .@plant)) ? $@GardenCross : $@GardenGrow;
-	@PlotBeside[.@plot] = 0;
+	@PlotBeside[.@plot] = callfunc("F_PlotLodger", .@plot);
 	for (.@q = 0; .@q < getarraysize($@PlotX); .@q++) {
 		if (!@PlotOpen[.@q] || !@PlotPlant[.@q] || !callfunc("F_PlotTouches", .@plot, .@q))
 			continue;
@@ -288,12 +299,13 @@ function	script	F_GardenMet	{
 		| (@PlotRest[getarg(0)] == .@like[2] ? 4 : 0);
 }
 
-// F_GardenMany <plant>, <which of its materials>, <the likes met>, <watered>, <level>: how much a harvest gives, in the
-// unit of F_GardenRound. $@PlantGives_ is in tenths at level 200.
+// F_GardenMany <plot>, <which of its plant's materials>, <the likes met>, <level>: how much the harvest there gives, in
+// the unit of F_GardenRound. $@PlantGives_ is in tenths at level 200.
 function	script	F_GardenMany	{
-	.@item = getd("$@PlantItem_" + getarg(0) + "[" + getarg(1) + "]");
-	return getd("$@PlantGives_" + getarg(0) + "[" + getarg(1) + "]") * (getarg(4) + 10) * (100 + @GardenMore[.@item])
-		* ($@GardenBase + $@GardenWater * getarg(3) + $@GardenLike * callfunc("F_BitCount", getarg(2)));
+	.@which$ = @PlotPlant[getarg(0)] + "[" + getarg(1) + "]";
+	.@many = getd("$@PlantGives_" + .@which$) * (getarg(3) + 10) * (100 + @GardenMore[getd("$@PlantItem_" + .@which$)])
+		* ($@GardenBase + $@GardenWater * @PlotWater[getarg(0)] + $@GardenLike * callfunc("F_BitCount", getarg(2)));
+	return .@many * (getarg(0) == $@PlotLoam ? 100 + $@LoamMore : 100) / 100;
 }
 
 // F_GardenRound <amount from F_GardenMany>: that many items. What's left of one is a chance, but The Under-Gardener rounds.
@@ -369,9 +381,9 @@ function	script	F_GardenLevel	{
 	return max(100, .@top + 0, BaseLevel);
 }
 
-// F_GardenPick <plot>, <which of the plant's materials, from 0, or -1 for the greenhouse>{, <short>}: harvests a ripe
-// plot into the Garden Chest, or toward the next plot, and learns from it. <short> 1 leaves out what the Almanac knows
-// now and a new tier's perks, for the portal, whose messages end at 255 letters.
+// F_GardenPick <plot>, <which of the plant's materials, from 0, -1 for the greenhouse, or -2 for the step in The
+// Lodgers>{, <short>}: harvests a ripe plot into the Garden Chest, or toward the next plot, and learns from it. <short> 1
+// leaves out what the Almanac knows now and a new tier's perks, for the portal, whose messages end at 255 letters.
 function	script	F_GardenPick	{
 	@GardenDone = 0;
 	@GardenNew = 0;
@@ -384,7 +396,7 @@ function	script	F_GardenPick	{
 		return "That isn't ripe.";
 	if (.@k >= getarraysize(getd("$@PlantItem_" + .@plant)))
 		return "It doesn't grow that.";
-	if (.@k < 0 && !callfunc("F_PlotShort"))
+	if (.@k == -1 && !callfunc("F_PlotShort"))
 		return "The greenhouse has all it needs for now.";
 	// The chest can't take anything while a storage or a shop is open.
 	.@item = getd("$@PlantItem_" + .@plant + "[" + max(0, .@k) + "]");
@@ -395,12 +407,12 @@ function	script	F_GardenPick	{
 	.@trades = callfunc("F_GardenTrades", .@plot);
 	.@met = callfunc("F_GardenMet", .@plot);
 	@GardenMet = .@met | (.@trades ? 8 : 0);	// for The Under-Gardener: also 8 for company of any kind
-	.@many = callfunc("F_GardenMany", .@plant, max(0, .@k), .@met, @PlotWater[.@plot], callfunc("F_GardenLevel"));
+	.@many = callfunc("F_GardenMany", .@plot, max(0, .@k), .@met, callfunc("F_GardenLevel"));
 	.@open = callfunc("F_GardenOpen");
 	.@was = callfunc("F_BookTier", .@plant);
 	.@tries = .@open && .@met == 7 && .@was >= 3;	// from Mastery I on, a perfect harvest can be a giant
 	if (.@tries)
-		.@giant = callfunc("F_GiantRoll");
+		.@giant = callfunc("F_GiantRoll", .@plot);
 	if (.@giant)
 		.@many *= $@GiantTimes;
 	@GardenGot = callfunc("F_GardenRound", .@many);
@@ -413,7 +425,10 @@ function	script	F_GardenPick	{
 			return "Your Garden Chest can't hold any more of that.";
 	}
 	callfunc "F_GardenSet", .@plot, "`plant` = 0, `beside` = 0";
-	if (.@k < 0) {
+	if (.@k == -2) {
+		.@say$ = "You put it down by the east door. The humming starts again, very quietly.";
+		callfunc "F_LodgersStep", 3;
+	} else if (.@k == -1) {
 		#GardenGiven += .@giant ? $@GiantTimes : 1;
 		.@short = callfunc("F_PlotShort");
 		.@say$ = "The harvest goes to the greenhouse. " + (.@short ? .@short + " more for the next plot." :
@@ -478,10 +493,15 @@ function	script	F_GardenPick	{
 	return .@say$;
 }
 
+// F_PlotsMost: how many plots the account can clear for now.
+function	script	F_PlotsMost	{
+	return callfunc("F_EastOpen") ? getarraysize($@PlotX) : $@PlotWest;
+}
+
 // F_PlotShort: how many harvests the greenhouse still wants for the next plot, 0 when it has them or every plot is clear.
 function	script	F_PlotShort	{
 	.@n = callfunc("F_GardenPlots");
-	if (.@n == getarraysize($@PlotX) || !callfunc("F_GardenOpen"))
+	if (.@n == callfunc("F_PlotsMost") || !callfunc("F_GardenOpen"))
 		return 0;
 	return max(0, .@n - 1 - #GardenGiven);
 }
@@ -511,7 +531,8 @@ function	script	F_GardenClear	{
 	#GardenGiven -= .@n - 1;
 	query_sql "INSERT IGNORE INTO `garden_plot` (`account_id`, `plot`) VALUES (" + getcharid(3) + ", " + .@plot + ")";
 	callfunc "F_GardenDone";
-	return "The weeds are out, and you have a new plot.";
+	callfunc "F_LodgersQuest";
+	return "It's cleared out, and you have a new plot.";
 }
 
 // F_ChestHeld <item>: how many of it the attached player's Garden Chest has. Check lockercountitem for -2 first.
@@ -797,8 +818,15 @@ market,154,99,2	script	Fennel	4_M_ALCHE_B,{
 		end;
 	}
 	mes "[Fennel]";
-	mes checkquest(98006) == 1 ? callfunc("F_CrossIdea") : checkquest(98007) == 1 ? callfunc("F_GiantIdea") :
-		callfunc("F_UnderAfter", "Fennel");
+	if (callfunc("F_LodgersPart"))
+		mes callfunc("F_LodgersPart") == 3 ? "It's gone quiet in there. Come in and look at the step." :
+			callfunc("F_LodgersHint");
+	if (checkquest(98006) == 1)
+		mes callfunc("F_CrossIdea");
+	else if (checkquest(98007) == 1)
+		mes callfunc("F_GiantIdea");
+	else if (!callfunc("F_LodgersPart"))
+		mes callfunc("F_UnderAfter", "Fennel");
 	switch (select("Enter the garden:Make compost:Open the Garden Chest:How does it work?:Leave")) {
 	case 1:
 		callfunc "F_GardenEnter";
@@ -818,18 +846,24 @@ market,154,99,2	script	Fennel	4_M_ALCHE_B,{
 	close;
 
 OnInit:
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "callfunc(\"F_UnderPart\") > 1 || checkquest(98006) == 1 || checkquest(98007) == 1";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "callfunc(\"F_UnderPart\") > 1 || checkquest(98006) == 1 || " +
+		"checkquest(98007) == 1 || callfunc(\"F_LodgersPart\") && callfunc(\"F_LodgersPart\") != 2";
 	end;
 }
 
 // Fennel in the garden, who draws its plots: a look for each, by what's in it, and its name.
 garden	mapflag	loadevent
+garden	mapflag	noteleport	// a Fly Wing would find the east house, and count as leaving
 
 garden,45,51,4	script	Fennel#garden	4_M_ALCHE_B,{
 	freeloop(1);	// planting every plot counts the Almanac's tiers each time
 	if (!callfunc("F_GardenOpen")) {
 		callfunc "F_UnderFennel";
 		end;
+	}
+	if (callfunc("F_LodgersCalls")) {
+		callfunc "F_LodgersFennel";
+		close;
 	}
 	.@short = callfunc("F_PlotShort");
 	.@plots = callfunc("F_GardenPlots");
@@ -850,8 +884,13 @@ garden,45,51,4	script	Fennel#garden	4_M_ALCHE_B,{
 	mes .@ripe ? (.@ripe == 1 ? "One's ripe" : .@ripe + " are ripe") + " and waiting for you." : .@dry ?
 		"Somebody's thirsty. The can's right there." : .@growing ? "Everything's growing. Don't stare at it." :
 		"That's a lot of bare soil. Plant something, would you?";
-	if (.@plots < getarraysize($@PlotX)) {
-		.@need = $@PlotTiers * (.@plots - 3);
+	.@need = $@PlotTiers * (.@plots - 3);
+	if (callfunc("F_LodgersPart"))
+		mes callfunc("F_LodgersHint");
+	else if (.@plots == $@PlotWest && !callfunc("F_EastOpen"))
+		mes "^777777That's every plot in the greenhouse. There's another house next door, but Fennel won't talk about it " +
+			"until you have " + .@need + " tiers in your Almanac. You have " + .@tiers + ".^000000";
+	else if (.@plots < callfunc("F_PlotsMost")) {
 		mes "^777777For the next plot: " + .@tiers + " of " + .@need + " tiers in your Almanac, " + (.@short ? .@short +
 			(.@short == 1 ? " more harvest" : " more harvests") + " for the greenhouse" : "no more harvests") + " and " +
 			callfunc("F_InsertComma", $@PlotZeny * (.@plots - 3) * (.@plots - 3)) + " zeny.^000000";
@@ -905,7 +944,7 @@ OnInit:
 OnInstanceInit:
 	initnpctimer;
 	questinfo QTYPE_CLICKME, QMARK_PURPLE, "callfunc(\"F_UnderPart\") == 2 && @BookHarvests[1] || " +
-		"callfunc(\"F_UnderPart\") == 3 && @BookPerfect[1]";
+		"callfunc(\"F_UnderPart\") == 3 && @BookPerfect[1] || callfunc(\"F_LodgersCalls\")";
 	end;
 
 OnTimer5000:
@@ -929,7 +968,8 @@ OnShow:
 		.@bed$ = instance_npcname("Planting Bed#gp" + .@p);
 		.@tag$ = "#gp" + .@p;	// the bed reads its number from its name
 		if (.@look == 1)
-			setnpcdisplay .@bed$, "Overgrown Bed" + .@tag$, $@GardenWeeds;
+			setnpcdisplay .@bed$, (.@p < $@PlotWest ? "Overgrown Bed" : "Hole in the Floor") + .@tag$,
+				.@p < $@PlotWest ? $@GardenWeeds : 4_SOIL;
 		else if (.@look == 2)
 			setnpcdisplay .@bed$, "Planting Bed" + .@tag$, 4_SOIL;
 		else
@@ -941,15 +981,32 @@ OnShow:
 
 garden,17,47,4	script	Planting Bed#gp0	4_SOIL,{
 	freeloop(1);	// a harvest looks through the whole Almanac a few times
-	.@p = atoi(substr(strnpcinfo(2), 2, 2));
+	.@p = atoi(replacestr(strnpcinfo(2), "gp", ""));
 	if (!callfunc("F_GardenOpen") && (checkquest(98003) != 1 || @BookPerfect[1])) {
 		callfunc "F_UnderPlot", .@p;
 		end;
 	}
 	callfunc "F_GardenPlots";
 	mes "[Planting Bed]";
+	if (.@p == $@PlotLoam)
+		mes "^777777This is the Loam plot. Every harvest here gives " + $@LoamMore + "% more.^000000";
+	if (.@p == $@PlotDeep)
+		mes "^777777This is the Deep plot. Giants are twice as likely here.^000000";
 	if (!@PlotOpen[.@p])
 		callsub S_Weeds, .@p;
+	if (callfunc("F_BoxCarried") && !callfunc("F_PlotLodger", .@p)) {
+		mes "You have Box under your arm.";
+		if (select("Put Box here:Not here") == 1) {
+			mes callfunc("F_BoxPut", .@p);
+			if (callfunc("F_LodgersPart")) {
+				next;
+				callfunc "F_LodgersEnd";
+			}
+			close;
+		}
+		next;
+		mes "[Planting Bed]";
+	}
 	.@plant = @PlotPlant[.@p];
 	if (!.@plant)
 		callsub S_Plant, .@p;
@@ -990,23 +1047,26 @@ garden,17,47,4	script	Planting Bed#gp0	4_SOIL,{
 	.@rest = getd("$@PlantLikes_" + .@plant + "[2]");
 	.@pick = select(.@menu$ + (callfunc("F_PlotShort") ? "Pick it for the greenhouse" : ""),
 		@PlotRest[.@p] || (.@known && .@rest != 12) ? "" : "Let it rest half a day",
-		@PlotRest[.@p] || (.@known && .@rest != 24) ? "" : "Let it rest a day", callfunc("F_BarrowAsk", .@p), "Not yet") - 1;
+		@PlotRest[.@p] || (.@known && .@rest != 24) ? "" : "Let it rest a day", callfunc("F_BarrowAsk", .@p),
+		callfunc("F_LodgersPart") == 2 && callfunc("F_GardenMet", .@p) == 7 ? "For the step" : "", "Not yet") - 1;
 	if (.@pick == .@n + 3)
 		callfunc "F_BarrowPick", .@p;
-	if (.@pick >= .@n + 3)
+	if (.@pick == .@n + 3 || .@pick == .@n + 5)
 		close;
 	next;
 	mes "[Planting Bed]";
-	if (.@pick > .@n) {
+	if (.@pick == .@n + 1 || .@pick == .@n + 2) {
 		mes callfunc("F_GardenRest", .@p, .@pick == .@n + 1 ? 12 : 24);
 		close;
 	}
-	mes callfunc("F_GardenPick", .@p, .@pick == .@n ? -1 : .@pick);
+	mes callfunc("F_GardenPick", .@p, .@pick < .@n ? .@pick : .@pick == .@n ? -1 : -2);
 	if (!callfunc("F_GardenOpen")) {
 		callfunc "F_UnderTry", .@plant;
 		close;
 	}
 	next;
+	if (.@pick == .@n + 4 && @GardenDone)
+		callfunc "F_Page", "Fennel", "Now, nobody look. Go and have an adventure, and come back later.";
 	if (@GardenNew) {
 		callfunc "F_Page", "Fennel", "Something's come up between them, and it isn't a weed. That's ^0000FF" +
 			$@Plant$[@GardenNew] + "^000000.";
@@ -1073,7 +1133,8 @@ S_Plant:
 // S_Weeds <plot>: a plot that hasn't been cleared.
 S_Weeds:
 	.@p = getarg(0);
-	mes "Weeds, broken glass and something that used to be a wheelbarrow.";
+	mes .@p < $@PlotWest ? "Weeds, broken glass and something that used to be a wheelbarrow." : "A hole in the " +
+		"floorboards, the size of a bed. Nothing will grow in it until it's cleared out.";
 	if (select("Clear this plot:Leave it") == 1)
 		mes callfunc("F_GardenClear", .@p);
 	close;
@@ -1085,6 +1146,14 @@ garden,17,50,4	duplicate(Planting Bed#gp0)	Planting Bed#gp4	4_SOIL
 garden,20,50,4	duplicate(Planting Bed#gp0)	Planting Bed#gp5	4_SOIL
 garden,23,50,4	duplicate(Planting Bed#gp0)	Planting Bed#gp6	4_SOIL
 garden,26,50,4	duplicate(Planting Bed#gp0)	Planting Bed#gp7	4_SOIL
+garden,77,24,4	duplicate(Planting Bed#gp0)	Planting Bed#gp8	4_SOIL
+garden,80,24,4	duplicate(Planting Bed#gp0)	Planting Bed#gp9	4_SOIL
+garden,77,21,4	duplicate(Planting Bed#gp0)	Planting Bed#gp10	4_SOIL
+garden,80,21,4	duplicate(Planting Bed#gp0)	Planting Bed#gp11	4_SOIL
+garden,77,18,4	duplicate(Planting Bed#gp0)	Planting Bed#gp12	4_SOIL
+garden,80,18,4	duplicate(Planting Bed#gp0)	Planting Bed#gp13	4_SOIL
+garden,77,15,4	duplicate(Planting Bed#gp0)	Planting Bed#gp14	4_SOIL
+garden,80,15,4	duplicate(Planting Bed#gp0)	Planting Bed#gp15	4_SOIL
 
 // F_GardenWait <seconds>: how long that is, "3 hours 20 minutes" or "a minute".
 function	script	F_GardenWait	{

@@ -18,8 +18,7 @@ OnInit:
 	$@BarrowEvery = 12;
 	$@BarrowTank = 40;
 	$@BarrowPlants = 4;
-	// How many plots it tends at each size, and what each takes: zeny, and materials as "<item> <amount>" pairs. The
-	// last needs more plots than the greenhouse has.
+	// How many plots it tends at each size, and what each takes: zeny, and materials as "<item> <amount>" pairs
 	setarray $@BarrowSize, 4, 8, 12;
 	setarray $@BarrowZeny[1], 100000, 500000;
 	setarray $@BarrowParts$[1], "998 60 999 20", "999 60 984 12";
@@ -78,7 +77,7 @@ function	script	F_BarrowRounds	{
 				.@items[.@i] = .@item;
 				.@held[.@i] = callfunc("F_ChestHeld", .@item);
 			}
-			.@more = callfunc("F_GardenMany", .@plant, .@k, callfunc("F_GardenMet", .@p), @PlotWater[.@p], .@level);
+			.@more = callfunc("F_GardenMany", .@p, .@k, callfunc("F_GardenMet", .@p), .@level);
 			if (.@held[.@i] + callfunc("F_GardenRound", .@many[.@i] + .@more) >= $@ChestMost) {
 				.@waits$ = "can't fit any more " + getitemname(.@item) + " in your Garden Chest";
 				continue;

@@ -109,6 +109,22 @@ materials.
 
 ## More plots
 
-You start with four plots, and four more are under the weeds. The first of those takes 12 tiers in your Almanac, and
-each one after it takes 12 more. Each also costs some zeny and a few harvests: pick a ripe plant "for the greenhouse" and
-it counts toward the plot instead of going into your chest.
+You start with four plots, and four more are under the weeds of the greenhouse. The first of those takes 12 tiers in your
+Almanac, and each one after it takes 12 more. Each also costs some zeny and a few harvests: pick a ripe plant "for the
+greenhouse" and it counts toward the plot instead of going into your chest.
+
+Once all eight are clear and your Almanac has **60 tiers**, something starts to move behind the greenhouse's east door, and
+the quest **The Lodgers** turns up in your quest log. It opens the **east house**, with one plot clear and seven more to go.
+
+## The east house
+
+Two of its eight plots are special:
+
+- **The Loam plot**, the first one inside, gives 25% more from every harvest.
+- **The Deep plot**, at the far end, makes giants twice as likely. A new plot has to touch one you have, so it can be your
+  twelfth at the earliest.
+
+The house comes with three lodgers, and a plant beside one of them always has the neighbor it likes. Two of them never
+move, but you can carry the third to any other cleared plot, in either house. It helps whatever is growing there and
+whatever you plant there later, but not a plant that's already ripe. If you carry it away while a plant is still growing,
+that plant loses its help.

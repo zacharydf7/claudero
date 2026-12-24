@@ -3,7 +3,8 @@ import type { Database } from "./database.ts";
 import { itemIcon, itemLink } from "./databaseViews.ts";
 import {
   bookTiers, compostLots, crossChance, gardenLevel, growHours, grownBy, likesMet, nextPlot, nextRound, parentsOf,
-  perfectHarvest, plantTier, RESTS, type Barrow, type GardenData, type GardenPlant, type GardenRecord, type PlantRecord, type Plot,
+  perfectHarvest, plantTier, RESTS, type Barrow, type EastHouse, type GardenData, type GardenPlant, type GardenRecord,
+  type PlantRecord, type Plot,
 } from "./garden.ts";
 import { meter } from "./journalViews.ts";
 import type { AccountCharacter, WebRequest } from "./store.ts";
@@ -28,6 +29,7 @@ export interface AlmanacView {
   /** Fennel's Wheelbarrow, and about how many of each material, by item ID, it has picked that isn't in the chest yet. */
   barrow: Barrow;
   picked: Map<number, number>;
+  east: EastHouse;
   characters: AccountCharacter[];
   /** The changes sent to the game, newest first. */
   requests: WebRequest[];
@@ -41,6 +43,7 @@ export interface AlmanacView {
 
 const STYLE = `
   .plots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin: 0 0 1rem; }
+  .plots.east { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .plot { display: flex; flex-direction: column; gap: .4rem; padding: .6rem; border: 1px solid var(--line);
     border-radius: 10px; background: var(--card); font-size: .85rem; min-width: 0; }
   .plot.ripe { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
@@ -268,11 +271,21 @@ function barrowText(view: AlmanacView, database: Database) {
 }
 
 /** One plot: what grows there and what it can do now. */
-function plotCard(view: AlmanacView, plot: Plot | undefined, lots: number[], short: number, database: Database) {
-  const { data, record, now } = view;
-  if (!plot) return html`<div class="plot weeds"><h3>Overgrown</h3><span>Clear it in the greenhouse.</span></div>`;
+function plotCard(view: AlmanacView, n: number, lots: number[], short: number, database: Database) {
+  const { data, record, east, now } = view;
+  const { plotLoam, loamMore, plotDeep, deepTimes, plotWest } = data.rules;
+  const plot = record.plots.find((one) => one.plot === n);
+  const lodger = east.lodgers.get(n);
+  const about = [n === plotLoam ? `Loam: ${loamMore}% more.` : "",
+    n === plotDeep ? `Deep: giants are ${deepTimes} times as likely.` : "", lodger ? `${lodger} lives here.` : ""]
+    .filter(Boolean).join(" ");
+  const note = about ? html`<span class="muted">${about}</span>` : "";
+  if (!plot) {
+    return html`<div class="plot weeds"><h3>${n < plotWest ? "Overgrown" : "Not cleared"}</h3>${note}<span>Clear it in the ${
+      n < plotWest ? "greenhouse" : "east house"}.</span></div>`;
+  }
   if (!plot.plant) {
-    return html`<div class="plot"><h3>Bare soil</h3>
+    return html`<div class="plot"><h3>Bare soil</h3>${note}
       ${form({ do: "plant", plot: plot.plot }, html`<select name="plant" aria-label="Plant">${data.trades.map((trade, t) => {
         const mine = record.plants.map((one) => data.plants[one.plant - 1]).filter((plant) => plant.trade === t + 1);
         return mine.length ? html`<optgroup label="${trade}">${mine.map((plant) => html`<option value="${plant.id}"${
@@ -292,7 +305,7 @@ function plotCard(view: AlmanacView, plot: Plot | undefined, lots: number[], sho
   const like = (bit: number, name: string, wants: string) => html`<li>${name}: ${known & bit
     ? met & bit ? html`<span class="met">happy</span>` : `wants ${wants}` : html`<span class="muted">?</span>`}</li>`;
   return html`<div class="plot${ripe ? " ripe" : ""}">
-    <h3>${plantLink(plant)}</h3>
+    <h3>${plantLink(plant)}</h3>${note}
     <span>${ripe ? html`<strong>Ripe</strong>` : `Ripe in ${waitText(plot.ripe - now)}`}${plot.water ? "" : ", dry"}</span>
     <ul>${like(1, "Neighbor", data.trades[plant.likes[0] - 1])}${like(2, "Compost", data.composts[plant.likes[1] - 1])}${
       like(4, "Picking", rest.label)}</ul>
@@ -321,13 +334,15 @@ function requestText(data: GardenData, database: Database, request: WebRequest) 
 
 /** The plots as they lie in the greenhouse, with a button for everything they can do. */
 function gardenPage(view: AlmanacView, database: Database) {
-  const { data, record, characters } = view;
-  const { plotX, plotY } = data.rules;
+  const { data, record, characters, east } = view;
+  const { plotTiers, plotWest, plotX, plotY } = data.rules;
+  const eastTiers = plotTiers * (plotWest - 3);
   const lots = compostLots(data, view.points);
-  const next = nextPlot(data, record.plots.length, view.given);
+  const next = nextPlot(data, record.plots.length, view.given, east);
   const dry = record.plots.some((plot) => plot.plant && !plot.water);
   const tiers = bookTiers(data, record.plants);
   const order = [...plotX.keys()].sort((a, b) => plotY[b] - plotY[a] || plotX[a] - plotX[b]);
+  const cards = (plots: number[]) => plots.map((n) => plotCard(view, n, lots, next?.harvests ?? 0, database));
   return html`${view.error || view.requests.length ? html`<section class="card" id="requests">${view.error
       ? html`<p class="error">${view.error}</p>` : ""}${requestLog("Garden changes", view.requests,
         (request) => requestText(data, database, request), characters.some((ch) => ch.online),
@@ -335,8 +350,9 @@ function gardenPage(view: AlmanacView, database: Database) {
     <section class="card">
       <div class="row" style="justify-content: space-between"><h2>My garden</h2>
         ${dry ? form({ do: "water" }, html`<button type="submit">Water every plot</button>`) : ""}</div>
-      <div class="plots">${order.map((n) => plotCard(view, record.plots.find((plot) => plot.plot === n), lots,
-        next?.harvests ?? 0, database))}</div>
+      <div class="plots">${cards(order.filter((n) => n < plotWest))}</div>
+      ${east.open ? html`<h3>The east house</h3>
+        <div class="plots east">${cards(order.filter((n) => n >= plotWest))}</div>` : ""}
       <p class="muted">Neighbors are up, down and sideways. Corners don't count. Harvests go into your <a
         href="/storage?tab=10">Garden Chest</a>, and ripe plants never go bad.</p>
       <p>${tiers >= data.rules.sprinklerTiers ? "Fennel's sprinkler waters every plot."
@@ -352,7 +368,11 @@ function gardenPage(view: AlmanacView, database: Database) {
           <li>${next.harvests ? `${next.harvests} more ${next.harvests === 1 ? "harvest" : "harvests"} for the greenhouse.`
             : "The greenhouse has all the harvests it needs."}</li>
           <li>${count(next.zeny)} zeny.</li></ul>
-        <p class="muted">Then clear an overgrown plot next to one of yours, in the greenhouse.</p>` : ""}
+        <p class="muted">Then clear a plot next to one of yours, in the garden.</p>` : east.open ? ""
+        : html`<h3>The next plot</h3><p>Every plot in the greenhouse is clear. ${tiers < eastTiers
+          ? `There's another house next door, but Fennel won't talk about it until you have ${eastTiers} tiers in your `
+            + `Almanac. You have ${tiers}.`
+          : "Something is moving behind its east door: see The Lodgers in your quest log."}</p>`}
     </section>`;
 }
 

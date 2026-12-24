@@ -14,17 +14,17 @@ OnInit:
 	end;
 }
 
-// F_GiantChance: the chance that the next perfect harvest is a giant, per 10,000.
+// F_GiantChance {<plot>}: the chance that the next perfect harvest, there or anywhere, is a giant, per 10,000.
 function	script	F_GiantChance	{
 	if (!(#Features & 4) || #GiantMisses >= $@GiantSure - 1)
 		return 10000;
-	return $@GiantFirst + $@GiantMore * #GiantMisses;
+	return ($@GiantFirst + $@GiantMore * #GiantMisses) * (getarg(0, -1) == $@PlotDeep ? $@DeepTimes : 1);
 }
 
-// F_GiantRoll: the size of the giant that a perfect harvest turned out to be, in tenths of a pound, or 0. Half of them
+// F_GiantRoll <plot>: the size of the giant that a perfect harvest turned out to be, in tenths of a pound, or 0. Half of them
 // weigh under 67 pounds, one in a hundred more than 430, and none more than 530.
 function	script	F_GiantRoll	{
-	if (rand(10000) >= callfunc("F_GiantChance"))
+	if (rand(10000) >= callfunc("F_GiantChance", getarg(0)))
 		return 0;
 	return 300 + 200000000 / (rand(1000000) + 40000);
 }

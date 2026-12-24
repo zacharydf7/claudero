@@ -2849,10 +2849,33 @@ test("almanac_ShouldShowPlantsPlotsAndMaterials_WhenTheGardenIsOpen", async () =
   assert.match(garden, /Water every plot<\/button>/);
   assert.match(garden, /Scraps: 3 lots/);
   assert.match(garden, /sprinkler runs once your Almanac has 40 tiers\. You have 4\./);
+  assert.doesNotMatch(garden, /The east house/);
   // A plant the account hasn't worked out shows question marks, whatever it has.
   assert.match(garden, /Rumproot<\/a><\/h3>[^]*?Neighbor: <span class="muted">\?<\/span>/);
 
   assert.match(await (await get("/journal?tab=almanac&view=need&item=510", cookie)).text(), /Twinwort<\/a><\/h3>/);
+});
+
+test("almanac_ShouldShowTheEastHouseAndItsLodgers_WhenTheLodgersIsFinished", async () => {
+  const { store, get, signIn } = setup(undefined, undefined, () => DECEMBER);
+  const cookie = await signIn();
+  const plot = { plant: 0, ripe: 0, compost: 0, rest: 0, water: false, beside: [], lastPlant: 0, lastCompost: 0, tended: 0 };
+  const plants = Array.from({ length: 10 }, (_, i) => ({ plant: i + 1, known: 7, notBeside: 0, notCompost: 0, notRest: 0,
+    harvests: 60, perfect: 50 }));
+  const garden = async () => (await get("/journal?tab=almanac&view=garden", cookie)).text();
+  store.gardens.set(2000000, { plots: [...Array(8).keys()].map((n) => ({ ...plot, plot: n })), plants: plants.slice(0, 9),
+    giants: [] });
+  store.accountNumberVars.set(2000000, new Map([["#Features", [1]]]));
+  assert.match(await garden(), /until\s+you have 60 tiers in your Almanac\. You have 54\./);
+  store.gardens.set(2000000, { plots: [...Array(8).keys()].map((n) => ({ ...plot, plot: n })), plants, giants: [] });
+  assert.match(await garden(), /see The Lodgers in your quest log/);
+
+  store.gardens.set(2000000, { plots: [...Array(8).keys(), 9].map((n) => ({ ...plot, plot: n })), plants, giants: [] });
+  store.accountNumberVars.set(2000000, new Map([["#Features", [9]], ["#BoxAt", [1]]]));
+  const open = await garden();
+  assert.match(open, /Box lives here\.[^]*The east house<\/h3>[^]*Loam: 25% more\. Wick lives here\./);
+  assert.match(open, /Not cleared<\/h3><span class="muted">Deep: giants are 2 times as likely\. Cog lives here\./);
+  assert.match(open, /72 tiers/);
 });
 
 test("almanac_ShouldShowWhatTheWheelbarrowHasDoneSinceTheLastLogin_WhenItTendsAPlot", async () => {

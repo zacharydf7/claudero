@@ -28,7 +28,9 @@ export interface GardenData {
   plants: GardenPlant[];
   rules: { grow: number; cross: number; crossFirst: number; crossMore: number; giantFirst: number;
     giantMore: number; giantSure: number; giantTimes: number; sprinklerTiers: number; barrowEvery: number;
-    barrowTank: number; barrowPlants: number; base: number; water: number; like: number; plotTiers: number; plotZeny: number; plotX: number[]; plotY: number[]; tierNames: (string | null)[]; tierPerfect: (number | null)[];
+    barrowTank: number; barrowPlants: number; base: number; water: number; like: number; plotTiers: number;
+    plotZeny: number; plotWest: number; plotLoam: number; loamMore: number; plotDeep: number; deepTimes: number;
+    plotX: number[]; plotY: number[]; tierNames: (string | null)[]; tierPerfect: (number | null)[];
     tierMore: (number | null)[]; tierSave: (number | null)[]; compostNeed: (number | null)[]; };
 }
 
@@ -41,7 +43,7 @@ export interface Plot {
   /** The hours it has rested once it's ripe. */
   rest: number;
   water: boolean;
-  /** The plants that have stood next to it since it was planted. */
+  /** The plants that have stood next to it since it was planted, and 0 for one of the lodgers. */
   beside: number[];
   /** Which of its plant's materials the Wheelbarrow picks there, from 1, or 0 if it doesn't tend it. */
   tended: number;
@@ -78,6 +80,12 @@ export interface Barrow {
   round: number;
 }
 
+/** The east house (npc/custom/lodgers.txt): whether it's open, and the plots with a lodger beside them, by its name. */
+export interface EastHouse {
+  open: boolean;
+  lodgers: Map<number, string>;
+}
+
 /** Everything the account has in the garden. */
 export interface GardenRecord {
   plots: Plot[];
@@ -86,11 +94,12 @@ export interface GardenRecord {
 }
 
 /** The account variables the Almanac reads: whether it's open, the compost in points, the harvests given for the next
- * plot, the misses of each cross, the perfect harvests since the last giant and the Wheelbarrow. */
+ * plot, the misses of each cross, the perfect harvests since the last giant, the Wheelbarrow and Box's plot. */
 export const GARDEN_KEYS = ["#Features", "#Compost", "#GardenGiven", "#CrossTries", "#GiantMisses",
-  "#BarrowPlots", "#BarrowCoal", "#BarrowRound"];
-/** The bits of #Features for the garden, which The Under-Gardener sets, and for the account's first giant. */
-const [GARDEN_FEATURE, GIANT_FEATURE] = [1, 4];
+  "#BarrowPlots", "#BarrowCoal", "#BarrowRound", "#BoxAt"];
+/** The bits of #Features for the garden, which The Under-Gardener sets, for the account's first giant and for the east
+ * house, which The Lodgers opens. */
+const [GARDEN_FEATURE, GIANT_FEATURE, EAST_FEATURE] = [1, 4, 8];
 const hasFeature = (numbers: Map<string, number[]>, bit: number) => ((numbers.get("#Features")?.[0] ?? 0) & bit) > 0;
 export const gardenOpen = (numbers: Map<string, number[]>) => hasFeature(numbers, GARDEN_FEATURE);
 
@@ -144,13 +153,21 @@ export const perfectHarvest = (amount: number, level: number, more: number) =>
 /** The bits of a plot's plant's likes that are met as it stands: its neighbor, its compost and its rest. */
 export function likesMet(data: GardenData, plot: Plot) {
   const [neighbor, compost, rest] = data.plants[plot.plant - 1].likes;
-  return (plot.beside.some((id) => data.plants[id - 1].trade === neighbor) ? 1 : 0)
+  return (plot.beside.includes(0) || plot.beside.some((id) => data.plants[id - 1].trade === neighbor) ? 1 : 0)
     | (plot.compost === compost ? 2 : 0) | (plot.rest === rest ? 4 : 0);
 }
 
 /** The Wheelbarrow as the account's variables have it. */
 export const barrowOf = (numbers: Map<string, number[]>): Barrow => ({ plots: numbers.get("#BarrowPlots")?.[0] ?? 0,
   coal: numbers.get("#BarrowCoal")?.[0] ?? 0, round: numbers.get("#BarrowRound")?.[0] ?? 0 });
+
+/** The east house as the account's variables have it (F_PlotLodger). Box may be under somebody's arm. */
+export function eastOf({ rules }: GardenData, numbers: Map<string, number[]>): EastHouse {
+  const open = hasFeature(numbers, EAST_FEATURE);
+  const box = numbers.get("#BoxAt")?.[0] ?? 0;
+  return { open, lodgers: new Map(open ? [[rules.plotDeep, "Cog"], [rules.plotLoam, "Wick"],
+    ...(box ? [[box - 1, "Box"] as [number, string]] : [])] : []) };
+}
 
 /** Whether two plots are neighbors (F_PlotTouches). */
 const touches = ({ rules: { plotX, plotY } }: GardenData, a: number, b: number) =>
@@ -161,8 +178,8 @@ const touches = ({ rules: { plotX, plotY } }: GardenData, a: number, b: number) 
  * looks at it (F_BarrowRounds): the plots, the compost in points, the tank, and about how many of each material (by item
  * ID) it has picked by then, at `level`.
  */
-export function barrowRounds(data: GardenData, record: GardenRecord, barrow: Barrow, points: number[], level: number,
-  now: number) {
+export function barrowRounds(data: GardenData, record: GardenRecord, barrow: Barrow, east: EastHouse, points: number[],
+  level: number, now: number) {
   const { rules } = data;
   const every = rules.barrowEvery * 3600;
   const plots = record.plots.map((plot) => ({ ...plot, beside: [...plot.beside] })).sort((a, b) => a.plot - b.plot);
@@ -182,13 +199,15 @@ export function barrowRounds(data: GardenData, record: GardenRecord, barrow: Bar
       left[compost] -= need;
       const [item, amount] = plant.harvest[plot.tended - 1];
       const met = [1, 2, 4].filter((bit) => likesMet(data, plot) & bit).length;
-      const percent = rules.base + (plot.water ? rules.water : 0) + rules.like * met;
+      const percent = (rules.base + (plot.water ? rules.water : 0) + rules.like * met)
+        * (plot.plot === rules.plotLoam ? 100 + rules.loamMore : 100) / 100;
       const tier = plantTier(data, record.plants.find((one) => one.plant === plant.id));
       picked.set(item, (picked.get(item) ?? 0) + perfectHarvest(amount, level, rules.tierMore[tier] ?? 0) * percent / 100);
       const near = plots.filter((other) => other.plant && touches(data, other.plot, plot.plot));
       for (const other of near) other.beside = [...new Set([...other.beside, plant.id])];
+      const beside = new Set([...(east.lodgers.has(plot.plot) ? [0] : []), ...near.map((other) => other.plant)]);
       Object.assign(plot, { compost, rest, ripe: at + (growHours(data, plant) + rest) * 3600, water: sprinkler,
-        beside: [...new Set(near.map((other) => other.plant))], lastCompost: compost });
+        beside: [...beside], lastCompost: compost });
     }
   }
   return { plots, points: left, coal, picked };
@@ -197,10 +216,11 @@ export function barrowRounds(data: GardenData, record: GardenRecord, barrow: Bar
 /** The seconds until the Wheelbarrow's next round. */
 export const nextRound = ({ rules }: GardenData, now: number) => rules.barrowEvery * 3600 - now % (rules.barrowEvery * 3600);
 
-/** The next plot: the tiers, harvests and zeny it takes, or null when every plot is clear (F_GardenClear). */
-export function nextPlot(data: GardenData, plots: number, given: number) {
+/** The next plot: the tiers, harvests and zeny it takes, or null when every plot is clear, in the greenhouse alone until
+ * the east house is open (F_GardenClear). */
+export function nextPlot(data: GardenData, plots: number, given: number, east: EastHouse) {
   const past = plots - 3;
-  if (plots >= data.rules.plotX.length) return null;
+  if (plots >= (east.open ? data.rules.plotX.length : data.rules.plotWest)) return null;
   return { tiers: data.rules.plotTiers * past, harvests: Math.max(0, plots - 1 - given),
     zeny: data.rules.plotZeny * past * past };
 }

@@ -25,6 +25,7 @@ FINDS = (ROOT / 'npc/custom/garden_finds.txt').read_text(encoding='utf-8')
 BARROW = (ROOT / 'npc/custom/garden_barrow.txt').read_text(encoding='utf-8')
 GIANTS = (ROOT / 'npc/custom/garden_giants.txt').read_text(encoding='utf-8')
 QUEST = (ROOT / 'npc/custom/under_gardener.txt').read_text(encoding='utf-8')
+LODGERS = (ROOT / 'npc/custom/lodgers.txt').read_text(encoding='utf-8')
 GUIDE = ' '.join((ROOT / 'portal/src/guides/garden.md').read_text(encoding='utf-8').split())
 PLANTS = garden.plants()
 BY_NAME = {plant['Name']: plant for plant in PLANTS.values()}
@@ -32,6 +33,7 @@ CROSSES = [plant for plant in PLANTS.values() if isinstance(plant['From'], list)
 WILD = {key: plant for key, plant in PLANTS.items() if 'Clue' in plant}
 RULES = garden.rules()
 PLOTS = list(zip(RULES['plotX'], RULES['plotY']))
+EAST = tuple(int(n) for n in re.search(r'warp strcharinfo\(3\), (7\d), (\d+);', LODGERS).groups())  # inside its door
 FIRST = [int(n) for n in re.search(r'setarray \$@PlotFirst, ([\d, ]+);', SCRIPT)[1].split(',')]
 MESSAGE_MOST = 255  # web_request.message in npc/custom/webrequests.txt
 
@@ -43,17 +45,43 @@ def touching(plots):
 
 class GardenTests(unittest.TestCase):
     def test_plots_should_stand_where_the_script_says_when_placed(self):
-        placed = re.findall(r'^garden,(\d+),(\d+),\d\t.*?Planting Bed#gp(\d)\t4_SOIL', SCRIPT, re.M)
+        placed = re.findall(r'^garden,(\d+),(\d+),\d\t.*?Planting Bed#gp(\d+)\t4_SOIL', SCRIPT, re.M)
         self.assertEqual([(int(x), int(y), int(plot)) for x, y, plot in placed],
                          [(x, y, plot) for plot, (x, y) in enumerate(PLOTS)])
 
     def test_npcs_should_be_in_walking_reach_when_given_the_entrance(self):
         entrance = next(entry['Enter'] for entry in yaml.safe_load(
             (ROOT / 'db/import/instance_db.yml').read_text(encoding='utf-8'))['Body'] if entry['Enter']['Map'] == 'garden')
-        walk = walk_steps('garden', (entrance['X'], entrance['Y']))
-        for x, y, name in re.findall(r'^garden,(\d+),(\d+),\d\t[^\t]+\t([^\t]+)\t', SCRIPT + GIANTS + BARROW + QUEST, re.M):
+        walk = {**walk_steps('garden', (entrance['X'], entrance['Y'])), **walk_steps('garden', EAST)}
+        for x, y, name in re.findall(r'^garden,(\d+),(\d+),\d\t[^\t]+\t([^\t]+)\t',
+                                     SCRIPT + GIANTS + BARROW + QUEST + LODGERS, re.M):
             near = [(int(x) + i, int(y) + j) for i in range(-2, 3) for j in range(-2, 3)]
             self.assertTrue(any(cell in walk for cell in near), name)
+
+    def test_east_house_should_be_walkable_where_the_lodgers_and_its_plots_are_when_entered(self):
+        walk = walk_steps('garden', EAST)
+        spots = {name: [int(n) for n in re.search(rf'setarray \$@{name}, ([\d, ]+);', LODGERS)[1].split(',')]
+                 for name in ('LodgerRoomX', 'LodgerRoomY', 'LodgerHomeX', 'LodgerHomeY')}
+        cells = [*zip(spots['LodgerRoomX'], spots['LodgerRoomY']), *zip(spots['LodgerHomeX'], spots['LodgerHomeY']),
+                 *PLOTS[RULES['plotWest']:], *((x + 1, y - 1) for x, y in PLOTS[RULES['plotWest']:])]
+        self.assertEqual([cell for cell in cells if cell not in walk], [])
+        self.assertNotIn(EAST, walk_steps('garden', (46, 49)))  # the door is the only way in, without a Fly Wing
+        self.assertIn('garden\tmapflag\tnoteleport', SCRIPT)
+        for lodger, plot in ((0, RULES['plotDeep']), (1, RULES['plotLoam'])):
+            self.assertEqual((spots['LodgerHomeX'][lodger] - 2, spots['LodgerHomeY'][lodger]), PLOTS[plot])
+
+    def test_saucers_should_save_the_next_step_before_the_last_page_when_all_three_have_eaten(self):
+        saucer = re.search(r'\tSaucer#lodger0\t4_ED_ORB,\{\n(.*?)\n\}', LODGERS, re.S)[1]
+        fed = saucer[saucer.index('#LodgerFed |='):]
+        self.assertLess(fed.index('"F_LodgersStep"'), fed.index('next;'))
+
+    def test_deep_plot_should_be_the_fourth_in_the_east_house_at_the_soonest_when_cleared_from_the_loam_plot(self):
+        near = touching(range(RULES['plotWest'], len(PLOTS)))
+        cleared, plots = {RULES['plotLoam']}, 1
+        while RULES['plotDeep'] not in cleared:
+            cleared |= {b for a in cleared for b in near[a]}
+            plots += 1
+        self.assertEqual(plots, 4)
 
     def test_first_plots_should_touch_each_other_when_given_the_four_by_the_door(self):
         self.assertEqual([len(near) for near in touching(FIRST).values()], [2, 2, 2, 2])
@@ -250,6 +278,15 @@ class GardenTests(unittest.TestCase):
 
 
 class UnderGardenerTests(unittest.TestCase):
+    def test_letters_should_be_word_for_word_when_the_quest_log_repeats_them(self):
+        log = (ROOT / 'deploy/client/quests.lua').read_text(encoding='utf-8')
+        entry = re.search(r'QuestInfoList\[98009\] = \{\n(.*?)\n\}', log, re.S)[1].replace('\\"', '"')
+        script = re.sub(r'" \+\n\t+"', '', LODGERS)
+        letters = re.findall(r'"From the (\w+(?: room)?)", "([^"]+)"', script)
+        self.assertEqual(len(letters), 3)
+        for room, letter in letters:
+            self.assertIn(f'From the {room}: "{letter}"', entry)
+
     def test_layouts_should_only_make_a_ring_when_all_four_plants_are_happy(self):
         ids = [int(n) for n in re.search(r'setarray \.@plants, ([\d, ]+);\t// Twinwort, Kitweed', QUEST)[1].split(',')]
         near = touching(FIRST)

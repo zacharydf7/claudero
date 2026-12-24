@@ -63,7 +63,8 @@ SINGLE_RULES = {'grow': 'GardenGrow', 'cross': 'GardenCross', 'crossFirst': 'Cro
                 'giantFirst': 'GiantFirst', 'giantMore': 'GiantMore', 'giantSure': 'GiantSure', 'giantTimes': 'GiantTimes',
                 'sprinklerTiers': 'SprinklerTiers', 'barrowEvery': 'BarrowEvery', 'barrowTank': 'BarrowTank',
                 'barrowPlants': 'BarrowPlants', 'base': 'GardenBase', 'water': 'GardenWater', 'like': 'GardenLike',
-                'plotTiers': 'PlotTiers', 'plotZeny': 'PlotZeny'}
+                'plotTiers': 'PlotTiers', 'plotZeny': 'PlotZeny', 'plotWest': 'PlotWest', 'plotLoam': 'PlotLoam',
+                'loamMore': 'LoamMore', 'plotDeep': 'PlotDeep', 'deepTimes': 'DeepTimes'}
 LIST_RULES = {'plotX': 'PlotX', 'plotY': 'PlotY', 'tierNames': 'TierName$', 'tierPerfect': 'TierPerfect',
               'tierMore': 'TierMore', 'tierSave': 'TierSave', 'compostNeed': 'CompostNeed'}
 

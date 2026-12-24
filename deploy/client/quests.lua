@@ -2963,3 +2963,28 @@ QuestInfoList[98007] = {
 	},
 	Summary = "The Gathering Garden"
 }
+QuestInfoList[98008] = {
+	Title = "The Lodgers: Something Next Door",
+	Description = {
+		"Something is moving behind the east door of Fennel's greenhouse. Enter the garden from the ^0000FFMarket Square^000000 and talk to Fennel inside.",
+		"Then grow a perfect harvest of any plant, and choose \"For the step\" when you pick it. Leave the garden, and come back whenever you like."
+	},
+	Summary = "The Gathering Garden"
+}
+QuestInfoList[98009] = {
+	Title = "The Lodgers: Three Complaints",
+	Description = {
+		"Three things are living in the east house. Talk to Fennel in the greenhouse. Then put the compost each one likes in the saucer in its room: the ^0000FFworkshop^000000 in the middle, the ^0000FFbook room^000000 in the south and the ^0000FFbox room^000000 in the north.",
+		"From the workshop: \"Something is eating my clock. It leaves the wood and the glass. I found the pendulum with a bite in it.\"",
+		"From the book room: \"Every night something licks the light off my candles and leaves the wax. I can't read in the dark.\"",
+		"From the box room: \"I have forty crates, and it has been through them all. The silver's still here. It only took the string and the fluff.\""
+	},
+	Summary = "The Gathering Garden"
+}
+QuestInfoList[98010] = {
+	Title = "The Lodgers: Room for Everyone",
+	Description = {
+		"Show Fennel, in the greenhouse, who's living in the east house. Then click one of your cleared plots for Box to live beside."
+	},
+	Summary = "The Gathering Garden"
+}

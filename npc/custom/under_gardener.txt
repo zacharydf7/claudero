@@ -16,6 +16,7 @@
 // unless their account's garden is open, which takes the quest away again. The login event can run before the quest log
 // has loaded, when every quest reads -1, so a character without The Road Out is left alone.
 function	script	F_FeatureQuests	{
+	freeloop(1);	// these look through the whole Almanac a few times
 	if (checkquest(90001) == -1)
 		return;
 	for (.@q = 98001; .@q <= 98005; .@q++) {
@@ -27,6 +28,7 @@ function	script	F_FeatureQuests	{
 	}
 	callfunc "F_CrossQuest";
 	callfunc "F_GiantQuest";
+	callfunc "F_LodgersQuest";
 	if (.@has || callfunc("F_GardenOpen") || (BaseLevel < 20 && checkquest(90002) != 2))
 		return;
 	setquest 98001;
@@ -108,6 +110,9 @@ OnInit:
 
 // F_UnderAfter "<name>": what Bryony or Fennel says once the garden's open.
 function	script	F_UnderAfter	{
+	if (callfunc("F_EastOpen"))
+		return getarg(0) == "Fennel" ? "Wick's been reading. I don't know what to do about that." :
+			"They went next door? Then they had more sense than some of us.";
 	if (getarg(0) == "Fennel")
 		return #AlmanacHome == 1 ? "Bryony writes every week. Mostly corrections." :
 			"Bryony was here yesterday. She measured the shelf.";
@@ -302,6 +307,7 @@ function	script	F_UnderGarden	{
 		query_sql "UPDATE `garden_plot` SET `plant` = 0, `beside` = 0 WHERE `account_id` = " + getcharid(3);
 		setinstancevar 'Puzzle, 1, .@id;
 	}
+	callfunc "F_LodgersEnter";
 	callfunc "F_GardenDone";
 	return;
 }
