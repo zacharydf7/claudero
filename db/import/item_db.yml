@@ -3401,6 +3401,52 @@ Body:
       bonus bInt,1;
       bonus bDex,1;
       bonus3 bAutoSpell,"MG_FIREBOLT",3,30;
+  # Chittering Canyon (#218, npc/custom/canyon.txt).
+  - Id: 60618
+    AegisName: Scythe_Shard
+    Name: Scythe Shard
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60619
+    AegisName: Strider_Plume
+    Name: Strider Plume
+    Type: Etc
+    Buy: 400
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60620
+    AegisName: Elders_Chirr_Horn
+    Name: "Elder's Chirr-Horn"
+    Type: Etc
+    Buy: 4000
+    Weight: 30
+    Flags:
+      BuyingStore: true
+  - Id: 60621
+    AegisName: Chimera_Mane
+    Name: Chimera Mane
+    Type: Etc
+    Buy: 6000
+    Weight: 20
+    Flags:
+      BuyingStore: true
+  - Id: 60622
+    AegisName: Hush_Wax
+    Name: Hush Wax
+    Type: Usable
+    Buy: 400
+    Weight: 10
+    Script: |
+      callfunc "F_HushWax";
   - Id: 60535
     AegisName: Grief_Knot
     Name: Grief Knot
@@ -22225,6 +22271,68 @@ Body:
       bonus bStr,2; bonus bMaxHPrate,5;
       bonus2 bSubEle,Ele_Fire,15;
       autobonus2 "{ bonus bAtkRate,10; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61614
+    AegisName: Matriarchs_Scythe
+    Name: Matriarch's Scythe
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 60000
+    Weight: 2200
+    Attack: 160
+    Range: 1
+    Slots: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 42
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;
+      bonus bAtkRate,12;
+      autobonus "{ bonus bSplashRange,1; }",100,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61615
+    AegisName: Hushcloth_Cape
+    Name: Hushcloth Cape
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 14
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 41
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,10;
+      bonus bMaxHPrate,5;
+      autobonus2 "{ bonus bFlee2,30; }",100,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_WINDHIT; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -54176,6 +54284,166 @@ Body:
       bonus bStr,2; bonus bMaxHPrate,5;
       bonus2 bSubEle,Ele_Fire,15;
       autobonus2 "{ bonus bAtkRate,10; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686142
+    AegisName: Matriarchs_Scythe_S2
+    Original: Matriarchs_Scythe
+    Name: Matriarch's Scythe
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 60000
+    Weight: 2200
+    Attack: 160
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 42
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;
+      bonus bAtkRate,12;
+      autobonus "{ bonus bSplashRange,1; }",100,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686143
+    AegisName: Matriarchs_Scythe_S3
+    Original: Matriarchs_Scythe
+    Name: Matriarch's Scythe
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 60000
+    Weight: 2200
+    Attack: 160
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 42
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;
+      bonus bAtkRate,12;
+      autobonus "{ bonus bSplashRange,1; }",100,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686144
+    AegisName: Matriarchs_Scythe_S4
+    Original: Matriarchs_Scythe
+    Name: Matriarch's Scythe
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 60000
+    Weight: 2200
+    Attack: 160
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 42
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;
+      bonus bAtkRate,12;
+      autobonus "{ bonus bSplashRange,1; }",100,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686151
+    AegisName: Hushcloth_Cape_S1
+    Original: Hushcloth_Cape
+    Name: Hushcloth Cape
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 14
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 41
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,10;
+      bonus bMaxHPrate,5;
+      autobonus2 "{ bonus bFlee2,30; }",100,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_WINDHIT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686152
+    AegisName: Hushcloth_Cape_S2
+    Original: Hushcloth_Cape
+    Name: Hushcloth Cape
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 14
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 41
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,10;
+      bonus bMaxHPrate,5;
+      autobonus2 "{ bonus bFlee2,30; }",100,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_WINDHIT; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

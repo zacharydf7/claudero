@@ -60,10 +60,9 @@ OnInit:
 	setarray .Cost31183, 60595, 20;	// Dune Wyrm
 	// a2_crypt: Embalming Resin
 	setarray .Cost31188, 60079, 10;	// Jackal Lord
-	// a2_fild02: Chitin Edge, Canyon Spine, Brute Horn
+	// a2_fild02: Chitin Edge, Chimera Mane
 	setarray .Cost31198, 60082, 10;	// Scythe Matriarch
-	setarray .Cost31199, 60081, 15;	// Chirring Elder
-	setarray .Cost31200, 60083, 20;	// Canyon Chimera
+	setarray .Cost31200, 60621, 2;	// Canyon Chimera
 	// a2_hive01: Hive Wax
 	setarray .Cost31208, 60085, 10;	// Crimson Moth
 	// a2_hive02: Glow Ichor, Iron Stinger

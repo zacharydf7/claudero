@@ -5264,6 +5264,64 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 92032,
+     "title": "Quiet Steps",
+     "kind": "side",
+     "daily": null,
+     "giver": "Nix",
+     "place": "Chittering Canyon",
+     "area": "Chittering Canyon",
+     "description": "Nix, a deaf guide in the west of Chittering Canyon, walks past the insects every day and never wakes them. Click the chalk mark in the north, by the way out to the Windswept Wastes, kill 30 monsters on your way around the ring, and click the chalk mark in the south. Your noise must never reach 100. If it does, or if you teleport, leave the canyon or log out, start again. What you kill matters as much as how fast.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92033,
+     "title": "Queen of Blades",
+     "kind": "side",
+     "daily": null,
+     "giver": "Nix",
+     "place": "Chittering Canyon",
+     "area": "Chittering Canyon",
+     "description": "Defeat the Scythe Matriarch on the ridge in the middle of Chittering Canyon, and bring Nix 3 Scythe Shards from her or from Ridge Mantises. When she spreads her scythes, don't stand diagonally from her.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31198
+      }
+     ],
+     "items": [
+      [
+       60618,
+       3
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 92034,
+     "title": "Canyon Cull",
+     "kind": "side",
+     "daily": "A2CullDay",
+     "giver": "Cull Board",
+     "place": "Chittering Canyon",
+     "area": "Chittering Canyon",
+     "description": "Once a day: kill 40 Canyon Chitterers and the Chirring Elder, then go back to the cull board in the south of the canyon for 3 Sun Coins. The Elder comes at most every 15 minutes, when somebody's noise reaches 100.",
+     "targets": [
+      {
+       "count": 40,
+       "mob": 31190
+      },
+      {
+       "count": 1,
+       "mob": 31199
+      }
+     ],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -5755,16 +5813,6 @@
      "minutes": [
       10,
       10
-     ]
-    },
-    {
-     "map": "a2_fild02",
-     "place": "Chittering Canyon",
-     "mob": 31199,
-     "amount": 1,
-     "minutes": [
-      15,
-      15
      ]
     },
     {

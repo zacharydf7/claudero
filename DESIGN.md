@@ -1249,22 +1249,27 @@ to the next, so a new player always knows where to go and never has to look up a
   Myrrh-Soaked Biretta from the Embalmer's Acolytes, the Jackal-Hide Boots from the Jackal Wardens, the Coiled Asp
   Necklace from the Asp Matrons, the Sun Priest's Wand from the Sun Priests, the Jackal Lord's Morning Star from the
   Jackal Lord, the Guardian's Falchion from the Tomb Guardian and the Gravecloth Coat from the Crypt Ghouls.
-- Chittering Canyon (levels 38 to 43) has seven monsters of its own, each with a card: Canyon Chitterers that come to
-  each other's aid, Spine Cacti that never move but shoot needles at whoever comes near, Cliff Hornets that poison,
-  Shellback Beetles that strike the ground, Canyon Striders that breathe fire,
-  Ridge Mantises that strike twice and Canyon Brutes that stun. The Ridge Mantis and Canyon Brute cards are the
-  canyon's chase cards, and the Canyon Chitterer, Cliff Hornet and Shellback Beetle cards make the Canyon Hunter set.
-  The canyon's monsters also drop Canyon Spines, Chitin Edges and Brute Horns, which Arrow Crafting turns into Sharp
-  Arrows, Steel Arrows and Stun Arrows. The Tanner now asks for Animal's Skins from the Canyon Striders, Tough
-  Scalelike Stems from the Spine Cacti and Solid Shells from the Canyon Chitterers and Shellback Beetles. Two rare
-  monsters respawn slowly: the Scythe Matriarch every 10 minutes and the Chirring Elder every 15. The
-  Scythe Matriarch strikes twice and calls Ridge Mantises at half HP, and the Chirring Elder puts its prey to sleep,
-  heals itself and calls Canyon Chitterers at half HP. The canyon's boss, the Canyon Chimera, comes every 22 to 30
-  minutes, breathes fire, casts Fire Ball, stuns and calls Canyon Brutes at half HP. Each of the three has a card of
-  its own. Seven uniques drop only in the canyon: the Shellback
-  Buckler from the Shellback Beetles, the Hornet-Wing Muffler from the Cliff Hornets, Strider's Shoes from the Canyon
-  Striders, the Mantis Claw from the Ridge Mantises, the Matriarch's Carapace Ring from the Scythe Matriarch, the
-  Cricket-Song Circlet from the Chirring Elder and the Chimera-Mane Manteau from the Canyon Chimera.
+- Chittering Canyon (levels 38 to 43, #218, npc/custom/canyon.txt) is a ring of rock that listens. Every kill adds to
+  that player's noise, 2 or 5 by how fast it follows the last one, twice as much for a Canyon Chitterer, and a Shellback
+  Beetle takes 3 away. It fades while they kill nothing, and faster while they sit. At 100 a swarm of ten comes for
+  them, at half EXP and without drops, and nothing adds to their noise for a minute after. The Chirring Elder comes with
+  a swarm at most every 15 minutes, chirps to make everyone near it louder, and pays Sun Coins. Hush Wax halves the
+  noise for five minutes. The monsters: 45 Chitterers and 40 Beetles everywhere, 22 Cliff Hornets in the north, 18
+  Canyon Striders in the west, 16 Ridge Mantises on the ridge in the middle, 24 Spine Cacti in the south, which burst
+  into needles, and ten Canyon Brutes until the Kings' Road has them (#221). Flee doesn't stop the beetles, striders or
+  mantises. The Scythe Matriarch, every 10 minutes, cuts along both diagonals, vanishes to strike whoever is farthest
+  away, and calls three mantises at half HP. The Canyon Chimera, in the Bone Pit every 22 to 30 minutes, has three
+  stages, one for each head: a roar in front, fire in front and a tail behind, and all of it faster. Nix, who's deaf
+  and writes on a slate, has two quests, Quiet Steps (around the ring with 30 kills and no swarm) and Queen of Blades
+  (the Matriarch), and the cull board has a daily one for the Elder. Two caches open once for each character. The Ridge
+  Mantis and Canyon Brute cards are the canyon's chase cards, and the Canyon Chitterer, Cliff Hornet and Shellback
+  Beetle cards make the Canyon Hunter set. The monsters also drop Canyon Spines, Chitin Edges and Brute Horns, which
+  Arrow Crafting turns into Sharp Arrows, Steel Arrows and Stun Arrows. The Tanner asks for Animal's Skins from the
+  Striders, Tough Scalelike Stems from the Cacti and Solid Shells from the Chitterers and Beetles. Seven uniques drop
+  only here: the Shellback Buckler from the Beetles, the Hornet-Wing Muffler from the Hornets, Strider's Shoes from the
+  Striders, the Mantis Claw from the Mantises, the Matriarch's Carapace Ring from the Scythe Matriarch, the Cricket-Song
+  Circlet from the Chirring Elder and the Chimera-Mane Manteau from the Canyon Chimera. Nix makes the Hushcloth Cape,
+  which halves its wearer's noise, and the manteau, and her second quest pays the Matriarch's Scythe.
 - The Burrow (levels 43 to 48) has seven monsters of its own, each with a card: Burrow Rollers that strike the ground,
   Hive Drones that come to each other's aid and poison, Brood Pupae that never move but hatch Hive Drones once hurt,
   Glowback Beetles that blind, Chitin Thieves that strike with darkness, Hive Soldiers that strike with fire and

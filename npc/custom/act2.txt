@@ -200,22 +200,22 @@ a2_crypt,227,228,6,5	monster	Asp Matron	31186,1,30000
 // The Jackal Lord is back every 10 minutes. The Tomb Guardian and the Embalmer only come to the ritual.
 a2_crypt,118,110,13,11	boss_monster	Jackal Lord	31188,1,600000
 
-// Chittering Canyon (38-43): its own monsters (db/import/mob_db.yml), the insects, cacti and beasts of the
-// canyon. Canyon Chitterers come to each other's aid, Spine Cacti never move but shoot needles at whoever comes
-// near, Cliff Hornets poison, Shellback Beetles strike the ground, Canyon
-// Striders breathe fire, Ridge Mantises strike twice and Canyon Brutes stun.
-a2_fild02,0,0	monster	Canyon Chitterer	31190,14
-a2_fild02,0,0	monster	Spine Cactus	31191,8
-a2_fild02,0,0	monster	Cliff Hornet	31192,12
-a2_fild02,0,0	monster	Shellback Beetle	31193,12
-a2_fild02,0,0	monster	Canyon Strider	31195,12
-a2_fild02,0,0	monster	Ridge Mantis	31196,10
+// Chittering Canyon (38-43, #218): its own monsters (db/import/mob_db.yml), and what happens here is in canyon.txt.
+// Canyon Chitterers, which come to each other's aid, and Shellback Beetles are everywhere. The others keep to their
+// own part of the ring: the Cliff Hornets, which poison, to the north, the Canyon Striders, which strike with fire, to
+// the west, the Ridge Mantises, which strike twice, to the ridge in the middle, and the Spine Cacti to the south.
+// Canyon Brutes, which stun, stay until the Kings' Road has them (#221).
+a2_fild02,0,0	monster	Canyon Chitterer	31190,45
+a2_fild02,0,0	monster	Shellback Beetle	31193,40
+a2_fild02,160,303,42,14	monster	Cliff Hornet	31192,22,10000
+a2_fild02,88,205,22,28	monster	Canyon Strider	31195,18,10000
+a2_fild02,195,142,45,34	monster	Ridge Mantis	31196,16,20000
+a2_fild02,168,80,34,14	monster	Spine Cactus	31191,24,40000
 a2_fild02,0,0	monster	Canyon Brute	31197,10
-// Two rare ones respawn slowly: the Scythe Matriarch every 10 minutes and the Chirring Elder every 15. The canyon's
-// boss, the Canyon Chimera, comes every 22 to 30 minutes.
-a2_fild02,0,0	boss_monster	Scythe Matriarch	31198,1,600000
-a2_fild02,0,0	boss_monster	Chirring Elder	31199,1,900000
-a2_fild02,0,0	boss_monster	Canyon Chimera	31200,1,1350000,450000
+// The Scythe Matriarch is back every 10 minutes and the Canyon Chimera every 22 to 30. The Chirring Elder comes to
+// noise.
+a2_fild02,195,142,45,34	boss_monster	Scythe Matriarch	31198,1,600000
+a2_fild02,262,245,12,12	boss_monster	Canyon Chimera	31200,1,1350000,450000
 
 // The Burrow (43-48): its own monsters (db/import/mob_db.yml), the hive's insects. Burrow Rollers strike the
 // ground, Hive Drones come to each other's aid and poison, Brood Pupae never move but hatch Hive Drones once hurt,

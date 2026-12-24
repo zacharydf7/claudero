@@ -1814,7 +1814,7 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(5, 7, 14), (1, 300, 600), (20, 30, 45)], kill='if (rand(100) < 15)\n\tpercentheal 5, 0;', exclusive=True),
     # Chittering Canyon (npc/custom/act2.txt): the Shellback Beetles drop the buckler, the Cliff Hornets the muffler,
     # the Canyon Striders the shoes, the Ridge Mantises the katar, the Scythe Matriarch the ring, the Chirring Elder
-    # the circlet, and the canyon's boss, the Canyon Chimera, drops the manteau.
+    # the circlet, and the canyon's boss, the Canyon Chimera, drops the manteau, which Nix also makes.
     Unique(61267, 'Shellback Buckler', 2103, 38, [], 'Knock on it. Something inside knocks back.', [
         ('VIT +2, DEF +2', 'bonus bVit,2; bonus bDef,2;'),
         ('Damage taken from Insect monsters -10%', 'bonus2 bSubRace,RC_Insect,10;'),
@@ -1874,6 +1874,21 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('When hit, 10% chance to gain ATK +10% for 5 seconds',
          'autobonus2 "{ bonus bAtkRate,10; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";'),
     ], [(3, 6, 13), (1, 270, 540), (20, 25, 40)], exclusive=True),
+    # Nix makes these two (npc/custom/canyon.txt): the sword for Queen of Blades, the cape from the Elder's Chirr-Horns.
+    Unique(61614, "Matriarch's Scythe", 1157, 42, [], 'Nix made the handle. The Matriarch grew the rest.', [
+        ('STR +2, ATK +15', 'bonus bStr,2; bonus bBaseAtk,15;'),
+        ('Damage against Insect and Brute monsters +10%', 'bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;'),
+        ('ATK +12%', 'bonus bAtkRate,12;'),
+        ('Attacks have a 10% chance to spread the scythes for 5 seconds: normal attacks also hit everything next to the '
+         'target', 'autobonus "{ bonus bSplashRange,1; }",100,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";'),
+    ], [(3, 7, 14), (18, 15, 30), (24, 6, 12)], exclusive=True),
+    Unique(61615, 'Hushcloth Cape', 2505, 41, [], "The last thing you'll hear is nothing.", [
+        ('AGI +2, FLEE +10', 'bonus bAgi,2; bonus bFlee,10;'),
+        ('Max HP +5%', 'bonus bMaxHPrate,5;'),
+        ('When hit, 10% chance to slip out of reach for 3 seconds: Perfect Dodge +30',
+         'autobonus2 "{ bonus bFlee2,30; }",100,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_WINDHIT; }";'),
+        ('You make half the noise in Chittering Canyon', None),
+    ], [(4, 7, 14), (1, 300, 600), (22, 15, 30)], exclusive=True),
     # The Burrow (npc/custom/act2.txt): the Burrow Rollers drop the guard, the Hive Drones the hood, the Glowback
     # Beetles the goggles, the Chitin Thieves the damascus, the Hive Soldiers the pike, the Crimson Moth the robe, and
     # the Broodmaw drops the clip. The Hive Mother keeps her own, the Hive Mother's Carapace.

@@ -44,6 +44,7 @@ DAILY = 5
 # The Mirage Oasis's three bounties (npc/custom/mirage_oasis.txt), also taken anew each day.
 OASIS_BOARD = 92016
 WYRM_BOUNTY = 92024
+CANYON_CULL = 92034
 # The bounty's counter, A<act>Elites, and the elites it asks for (BountyBoard in npc/custom/act1_side.txt).
 BOUNTY = ('Elites', 5)
 # Spawns that wait at least this long to come back get a respawn_timer row while dead (RESPAWN_LISTED_DELAY, mob.hpp).
@@ -80,7 +81,7 @@ AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_h
                     'wolfrun_hills.txt', 'adderstone.txt', 'mirefen.txt', 'hangmans_grove.txt', 'rotwood_den.txt', 'moonlit_hollows.txt',
                     'emberfall.txt'),
                 2: ('mirage_oasis.txt', 'glassfall.txt', 'sunscorch.txt', 'whistling_spires.txt',
-                    'embalmers_crypt.txt'),
+                    'embalmers_crypt.txt', 'canyon.txt'),
                 3: ('tidefall.txt',),
                 4: ('soulfall.txt', 'pale_crypt.txt'),
                 5: ('windscar_adrift.txt', 'cloudbreak_coil.txt', 'rimeholt_asunder.txt', 'allfathers_vault.txt',
@@ -215,6 +216,8 @@ def day_variable(act, qid):
         return 'A2OasisDay'
     if qid == WYRM_BOUNTY:
         return 'A2WyrmDay'
+    if qid == CANYON_CULL:
+        return 'A2CullDay'
     return f'A{act}BountyDay' if act and qid == (90 + act) * 1000 + DAILY else None
 
 

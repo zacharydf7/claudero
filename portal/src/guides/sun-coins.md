@@ -11,6 +11,8 @@ account can spend the ones you keep there.
   than 3 levels above it find one less often.
 - **The Bounty Board:** next to Ayla. It pays 8 to 11 coins a day, depending on how many of the
   jobs are bosses.
+- **Chittering Canyon:** 2 from the Chirring Elder, 1 from the Canyon Chimera and 3 a day for the Canyon Cull. See its
+  [guide](/guide/canyon).
 
 Sunscorched elites leave a trail of fire as they walk. It burns for a few seconds and takes 3% of your Max HP a second
 while you stand on it or next to it, so let them come to you instead of chasing them.
@@ -35,5 +37,6 @@ your three jobs and how far along they are.
 - **Gold Key:** 60 coins.
 - **10 Large Health Potions:** 2 coins.
 - **3 Elemental Converters** of the element you pick: 2 coins.
+- **5 Hush Wax**, for Chittering Canyon: 1 coin.
 - **5 of one map's material:** 3 coins. She has one material for each area from the Sunscorch Flats to the Sun King's
   Sanctum, and sells the ones for areas your account has been to.

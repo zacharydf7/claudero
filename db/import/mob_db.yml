@@ -12146,7 +12146,7 @@ Body:
     Int: 9
     Dex: 23
     Luk: 11
-    AttackRange: 7
+    AttackRange: 1
     SkillRange: 10
     ChaseRange: 12
     Size: Large
@@ -12158,7 +12158,7 @@ Body:
     AttackMotion: 960
     ClientAttackMotion: 480
     DamageMotion: 384
-    Ai: 10
+    Ai: 06
     Drops:
       - Item: Tough_Scalelike_Stem
         Rate: 4000
@@ -12352,6 +12352,8 @@ Body:
     DamageMotion: 432
     Ai: 03
     Drops:
+      - Item: Strider_Plume
+        Rate: 3000
       - Item: Animal's_Skin
         Rate: 3000
       - Item: Peco_Wing_Feather
@@ -12387,7 +12389,7 @@ Body:
     Dex: 29
     Luk: 16
     AttackRange: 1
-    SkillRange: 10
+    SkillRange: 3
     ChaseRange: 12
     Size: Medium
     Race: Insect
@@ -12467,17 +12469,14 @@ Body:
       - Item: Canyon_Brute_Card
         Rate: 1
         StealProtected: true
-  # Chittering Canyon's rare monsters and boss (npc/custom/act2.txt). The Scythe Matriarch strikes twice,
-  # lands critical slashes and calls Ridge Mantises at half HP; the Chirring Elder puts its prey to sleep,
-  # heals itself and calls Canyon Chitterers at half HP; and the Canyon Chimera, the canyon's boss, breathes
-  # fire, casts Fire Ball, stuns and calls Canyon Brutes at half HP (mob_skill_db.txt).
+  # Chittering Canyon's rare monsters and boss (npc/custom/canyon.txt).
   - Id: 31198
     AegisName: A2_SCYTHE_MATRIARCH
     Name: Scythe Matriarch
     Level: 42
-    Hp: 12300
-    BaseExp: 535
-    JobExp: 790
+    Hp: 105000
+    BaseExp: 1875
+    JobExp: 2765
     Attack: 72
     Attack2: 15
     Defense: 60
@@ -12502,8 +12501,10 @@ Body:
     DamageMotion: 432
     Ai: 04
     Drops:
+      - Item: Bronze_Chest_Key
+        Rate: 2500
       - Item: Chitin_Edge
-        Rate: 5000
+        Rate: 10000
       - Item: Oridecon_Stone
         Rate: 300
       - Item: Old_Blue_Box
@@ -12519,9 +12520,9 @@ Body:
     AegisName: A2_CHIRRING_ELDER
     Name: Chirring Elder
     Level: 41
-    Hp: 11200
-    BaseExp: 510
-    JobExp: 745
+    Hp: 105000
+    BaseExp: 1785
+    JobExp: 2610
     Attack: 62
     Attack2: 42
     Defense: 54
@@ -12546,6 +12547,8 @@ Body:
     DamageMotion: 480
     Ai: 04
     Drops:
+      - Item: Elders_Chirr_Horn
+        Rate: 10000
       - Item: Grasshopper's_Leg
         Rate: 5000
       - Item: Elunium_Stone
@@ -12563,9 +12566,9 @@ Body:
     AegisName: A2_CANYON_CHIMERA
     Name: Canyon Chimera
     Level: 44
-    Hp: 40800
-    BaseExp: 1110
-    JobExp: 2410
+    Hp: 410000
+    BaseExp: 8800
+    JobExp: 19100
     Attack: 85
     Attack2: 54
     Defense: 71
@@ -12591,12 +12594,16 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
+      - Item: Chimera_Mane
+        Rate: 10000
       - Item: Elunium
         Rate: 1500
-      - Item: Old_Violet_Box
-        Rate: 500
-      - Item: Old_Blue_Box
-        Rate: 3000
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Sun_Coin
+        Rate: 10000
       - Item: Flame_Heart
         Rate: 2000
       - Item: Brute_Horn

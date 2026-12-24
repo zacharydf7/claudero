@@ -1,0 +1,820 @@
+//===== Chittering Canyon ====================================
+//= What happens in Chittering Canyon (a2_fild02, act2.txt, #218), a ring of rock so loud with insects that more noise
+//= brings all of them:
+//= - Noise: every player makes their own, by what they kill and how fast. At 100 a swarm comes for them, and at times
+//=   the Chirring Elder with it.
+//= - The Scythe Matriarch, and the Canyon Chimera in the Bone Pit.
+//= - Nix, a deaf guide: Quiet Steps (92032), Queen of Blades (92033) and what she makes. The Hush-Wax Peddler, and the
+//=   cull board's daily Canyon Cull (92034).
+//= - Two caches that open once for each character.
+//============================================================
+
+//===== The map ==============================================
+-	script	Canyon	-1,{
+OnInit:
+	.Map$ = "a2_fild02";
+	setarray .Swarm, 31190, 31192;	// Canyon Chitterer, Cliff Hornet
+	setarray .SwarmOf, 8, 2;
+	$@SwarmPays = 50;	// percent of their EXP, which also tells F_CanyonKill them apart; they drop nothing
+	.ElderEvery = 900;	// seconds between two visits of the Chirring Elder
+	.LeaveAfter = 120;	// seconds with nobody near before the Elder leaves
+	.Calm = 60;	// seconds after a swarm when nothing adds to that player's noise
+	.IdleFor = 20;	// seconds without a target before the Chimera's fight starts over
+	// Percent of Max HP
+	.NeedleHurt = 5;
+	.CrossHurt = 16;
+	.PounceHurt = 12;
+	.FireHurt = 16;
+	.TailHurt = 6;
+	// The Chimera: the HP percent each stage ends at and how long one lasts at least
+	setarray .Mark, 60, 30, 0;
+	.StageFor = 12;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.Now = gettimetick(2);
+	callsub S_Needles;
+	callsub S_Players;
+	callsub S_Swarm;
+	if (.Elder)
+		callsub S_Elder;
+	callsub S_Matriarch;
+	callsub S_Chimera;
+	end;
+
+//===== Noise
+// @noise is the attached player's, 0 to 100. F_CanyonKill below adds to it, and here it fades: by 1 a second once they
+// haven't killed anything for 3 seconds, and by 5 while they sit. For .Calm seconds after a swarm it stays where
+// it is (@noisecalm).
+
+// S_Players: a second for everyone in the canyon.
+S_Players:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		@canyonat = .Now;
+		if (@noise && @noisecalm <= .Now) {
+			.@fade = readparam(Sitting) ? 5 : .Now >= @noisekill + 3;
+			.@left = @noise - .@fade;
+			@noise = max(0, .@left);
+		}
+		detachrid;
+	}
+	return;
+
+// OnSwarm: the attached player has been too loud. Every kill of the hit that took them to 100 calls this, and only the
+// first counts.
+OnSwarm:
+	if (strcharinfo(3) != .Map$ || @noisecalm > gettimetick(2))
+		end;
+	@noise = 40;
+	@noisecalm = gettimetick(2) + .Calm;
+	if (@quiet) {
+		@quiet = false;
+		dispbottom "Quiet Steps: you woke the canyon. Start again at the chalk mark in the north.", 0xC8D878;
+		questinfo_refresh;
+	}
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	for (.@k = 0; .@k < getarraysize(.Swarm); .@k++) {
+		areamonster .Map$, .@x - 6, .@y - 6, .@x + 6, .@y + 6, "--ja--", .Swarm[.@k], .SwarmOf[.@k];
+		for (.@i = 0; .@i < .SwarmOf[.@k]; .@i++) {
+			setunitdata $@mobid[.@i], UMOB_EXPRATE, $@SwarmPays;
+			setunitdata $@mobid[.@i], UMOB_DROPRATE, 0;
+			unitattack $@mobid[.@i], getcharid(3);
+			.Loose[getarraysize(.Loose)] = $@mobid[.@i];
+		}
+	}
+	soundeffect "hornet_attack.wav", 0;
+	specialeffect2 EF_QUAKEBODY;
+	if (.Elder || gettimetick(2) < .ElderAt) {
+		dispbottom "The clicking stops. Then all of it comes at you at once.", 0xC8D878;
+		end;
+	}
+	.ElderAt = gettimetick(2) + .ElderEvery;
+	areamonster .Map$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, "--ja--", 31199, 1;
+	.Elder = $@mobid[0];
+	.Chirps = .Alone = 0;
+	unitattack .Elder, getcharid(3);
+	mapannounce .Map$, "The whole canyon goes quiet, and one very old voice starts to chirp. " + strcharinfo(0) +
+		" has woken the Chirring Elder!", bc_map, 0xC8D878;
+	end;
+
+// S_Swarm: every 30 seconds, what's left of a swarm and has nobody to chase goes back into the walls.
+S_Swarm:
+	if (.Now % 30)
+		return;
+	for (.@i = getarraysize(.Loose) - 1; .@i >= 0; .@i--) {
+		if (unitexists(.Loose[.@i])) {
+			getunitdata .Loose[.@i], .@mob;
+			if (.@mob[UMOB_TARGETID])
+				continue;
+			removemonster .Loose[.@i];
+		}
+		deletearray .Loose[.@i], 1;
+	}
+	return;
+
+// S_Elder: every 10 seconds it chirps, and everyone within 10 cells is 5 louder for it.
+S_Elder:
+	if (unitexists(.Elder))
+		getunitdata .Elder, .@mob;
+	if (.@mob[UMOB_HP] <= 0) {
+		.Elder = 0;
+		return;
+	}
+	.@n = getareaunits(BL_PC, .Map$, .@mob[UMOB_X] - 10, .@mob[UMOB_Y] - 10, .@mob[UMOB_X] + 10,
+		.@mob[UMOB_Y] + 10, .@aids);
+	if (!.@n) {
+		if (++.Alone < .LeaveAfter)
+			return;
+		removemonster .Elder;
+		.Elder = 0;
+		mapannounce .Map$, "The old voice stops. One by one, the others start up again.", bc_map, 0xC8D878;
+		return;
+	}
+	.Alone = 0;
+	if (++.Chirps % 10)
+		return;
+	unittalk .Elder, "Chirring Elder : *chirrrrrp*";
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (Hp)
+			callfunc "F_CanyonNoise", 5;
+		detachrid;
+	}
+	return;
+
+// S_Needles: a second after a Spine Cactus dies, its needles hit everybody within two cells ($@Needle arrays, from
+// F_CanyonKill).
+S_Needles:
+	while (getarraysize($@NeedleAt) && $@NeedleAt[0] < .Now) {
+		movenpc "#cnneedle", $@NeedleX[0], $@NeedleY[0];
+		specialeffect EF_SPINEDBODY, AREA, "#cnneedle";
+		callfunc "F_Burst", .Map$, $@NeedleX[0], $@NeedleY[0], 2, .NeedleHurt, "The cactus bursts, and you're full " +
+			"of needles. Kill cacti from a distance, or step back when one dies.";
+		deletearray $@NeedleAt, 1;
+		deletearray $@NeedleX, 1;
+		deletearray $@NeedleY, 1;
+	}
+	return;
+
+//===== The Scythe Matriarch
+// - Every 12 seconds she spreads her scythes, and two seconds later cuts both diagonals, five cells long.
+// - Every 30 she's gone for 3 seconds, and then she's on whoever is farthest away.
+// - At half HP three Ridge Mantises drop in, once a fight.
+S_Matriarch:
+	.@last = .Matriarch;
+	.Matriarch = callfunc("F_Boss", .Map$, 31198, .@last);
+	if (.Matriarch)
+		getunitdata .Matriarch, .@mob;
+	if (.Matriarch != .@last || .@mob[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		.CrossAt = .GoneTill = .Beat = .Called = 0;
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	if (.CrossAt) {
+		if (.Now < .CrossAt)
+			return;
+		.CrossAt = 0;
+		callsub S_Cross, .@mob[UMOB_X], .@mob[UMOB_Y];
+		setunitdata .Matriarch, UMOB_MODE, getmonsterinfo(31198, MOB_MODE);
+		return;
+	}
+	if (.GoneTill) {
+		if (.Now < .GoneTill)
+			return;
+		.GoneTill = 0;
+		.@aid = callfunc("F_Farthest", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 14);
+		.@x = .@mob[UMOB_X];
+		.@y = .@mob[UMOB_Y];
+		if (.@aid)
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+		callfunc "F_BossShow", .Matriarch, .Map$, .@x, .@y;
+		if (!.@aid)
+			return;
+		callfunc "F_Burst", .Map$, .@x, .@y, 1, .PounceHurt, "Two scythes come out of nowhere! When she chirps and " +
+			"disappears, she's coming for whoever's farthest away.";
+		unitattack .Matriarch, .@aid;
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID]) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+			.Beat = .Called = 0;
+		return;
+	}
+	if (!.Called && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2) {
+		.Called = true;
+		callfunc "F_BroodCall", .Matriarch, .Map$, 31196, 3;
+		unittalk .Matriarch, "Scythe Matriarch : *click. click. click.*";
+	}
+	.Beat++;
+	if (.Beat % 30 == 0) {
+		.GoneTill = .Now + 3;
+		unittalk .Matriarch, "Scythe Matriarch : *chirp*";
+		soundeffectall "mantis_attack.wav", 0, .Map$, .@mob[UMOB_X] - 14, .@mob[UMOB_Y] - 14, .@mob[UMOB_X] + 14,
+			.@mob[UMOB_Y] + 14;
+		callfunc "F_BossHide", .Matriarch, .Map$, .@mob[UMOB_X], .@mob[UMOB_Y];
+		return;
+	}
+	if (.Beat % 12 != 6)
+		return;
+	.CrossAt = .Now + 2;
+	callfunc "F_BossHold", .Matriarch;
+	unittalk .Matriarch, "Scythe Matriarch : *spreads her scythes*";
+	for (.@i = 0; .@i < 8; .@i++) {
+		.@far = .@i < 4 ? 2 : 4;
+		movenpc "#cncross" + .@i, .@mob[UMOB_X] + (.@i % 2 ? .@far : -.@far),
+			.@mob[UMOB_Y] + (.@i % 4 < 2 ? .@far : -.@far);
+		specialeffect EF_LOCKON, AREA, "#cncross" + .@i;
+	}
+	return;
+
+// S_Cross <x>, <y>: both diagonals from the point, and not the point itself: a leap leaves her in her prey's cell.
+S_Cross:
+	for (.@i = 0; .@i < 8; .@i++)
+		specialeffect EF_BASH, AREA, "#cncross" + .@i;
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - 5, getarg(1) - 5, getarg(0) + 5, getarg(1) + 5, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		.@dx = .@x - getarg(0);
+		.@dy = .@y - getarg(1);
+		if (.@dx && .@dx * .@dx == .@dy * .@dy)
+			callfunc "F_Struck", .@aids[.@i], .CrossHurt, "Her scythes cut along both diagonals. Directly " +
+				"north, south, east or west of her, they miss.";
+	}
+	return;
+
+//===== The Canyon Chimera
+// Three heads, and each wakes in its turn. No hit takes it below .Mark percent of its HP until a stage has lasted
+// .StageFor seconds (UMOB_HPMARK).
+// - The lion roars every 15 seconds, two seconds after it draws breath, and stuns whoever is in front.
+// - From the second stage the goat breathes fire in front every 12 seconds, two seconds after it lowers its horns, and
+//   the snake it has for a tail strikes whoever is behind.
+// - In the third all of it comes a third sooner, and the snake poisons.
+S_Chimera:
+	.@last = .Chimera;
+	.Chimera = callfunc("F_Boss", .Map$, 31200, .@last);
+	if (.Chimera)
+		getunitdata .Chimera, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Chimera = 0;
+	if (.Chimera != .@last) {
+		.Stage = 0;
+		callsub S_ChimeraRested;
+		if (.Chimera)
+			mapannounce .Map$, "Old bones shift in the Bone Pit. Something's making its bed.", bc_map, 0xC8D878;
+	}
+	if (!.Chimera)
+		return;
+	if (.StrikeAt) {
+		if (.Now >= .StrikeAt)
+			callsub S_Strike;
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID]) {
+		if (.@mob[UMOB_HP] < .@mob[UMOB_MAXHP] && ++.Idle >= .IdleFor) {
+			setunitdata .Chimera, UMOB_HP, .@mob[UMOB_MAXHP];
+			.Stage = 0;
+			callsub S_ChimeraRested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (!.StageAt)
+		.StageAt = .Now;
+	.@mark = .@mob[UMOB_MAXHP] / 100 * .Mark[.Stage];
+	.@mark = max(.@mark, 1);
+	if (.Now >= .StageAt + .StageFor && .@mob[UMOB_HP] <= .@mark) {
+		if (.Stage == 2) {
+			setunitdata .Chimera, UMOB_HPMARK, 0;
+			return;
+		}
+		.Stage++;
+		.StageAt = .Now;
+		callsub S_ChimeraHold;
+		mapannounce .Map$, .Stage == 1 ? "The Chimera's goat head opens its eyes. It isn't happy to be up." :
+			"All three of the Chimera's heads are awake, and they've stopped arguing!", bc_map, 0xC8D878;
+		return;
+	}
+	if (.Stage && .Now % 3 == 0)
+		callsub S_Tail;
+	// The roar and the fire keep their own time, and never come together.
+	.Roar++;
+	.Fire += .Stage > 0;
+	if (.Roar >= (.Stage == 2 ? 10 : 15)) {
+		.Roar = 0;
+		.Strike = 1;
+		unittalk .Chimera, "Canyon Chimera : *the lion draws a long breath*";
+	} else if (.Fire >= (.Stage == 2 ? 8 : 12)) {
+		.Fire = 0;
+		.Strike = 2;
+		unittalk .Chimera, "Canyon Chimera : *the goat lowers its horns, and its mouth glows*";
+	} else
+		return;
+	.StrikeAt = .Now + 2;
+	callfunc "F_BossHold", .Chimera;
+	if (getunittype(.@mob[UMOB_TARGETID]) != BL_PC)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@mob[UMOB_TARGETID];
+	setunitdata .Chimera, UMOB_LOOKDIR, callfunc("F_Dir", .@x - .@mob[UMOB_X], .@y - .@mob[UMOB_Y]);
+	return;
+
+// S_ChimeraHold: the HP this stage's hits stop at. The last one's is 1, so it can't die before its time.
+S_ChimeraHold:
+	getunitdata .Chimera, .@mob;
+	setunitdata .Chimera, UMOB_HPMARK, max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.Stage]);
+	return;
+
+// S_ChimeraRested: a new fight, from the first stage.
+S_ChimeraRested:
+	.StageAt = .StrikeAt = .Roar = .Fire = .Idle = 0;
+	if (.Chimera)
+		callsub S_ChimeraHold;
+	return;
+
+// S_Strike: the roar (.Strike is 1) or the fire (2) hits everyone in front of it.
+S_Strike:
+	.StrikeAt = 0;
+	getunitdata .Chimera, .@mob;
+	.@reach = .Strike == 1 ? 5 : 7;
+	callsub S_Facing, .@reach, false;
+	for (.@i = 0; .@i < .Hits; .@i++) {
+		if (.Strike == 2) {
+			callfunc "F_Struck", .Hit[.@i], .FireHurt, "The goat's breath sets you alight. Get beside it when it " +
+				"lowers its horns!";
+			continue;
+		}
+		sc_start SC_STUN, 1000, 0, 10000, SCSTART_NOTICKDEF, .Hit[.@i];
+		attachrid .Hit[.@i];
+		dispbottom "The lion's roar goes right through you. Don't stand in front of it.", 0xFFAA66;
+		detachrid;
+	}
+	soundeffectall "chimera_attack.wav", 0, .Map$, .@mob[UMOB_X] - 14, .@mob[UMOB_Y] - 14, .@mob[UMOB_X] + 14,
+		.@mob[UMOB_Y] + 14;
+	setunitdata .Chimera, UMOB_MODE, getmonsterinfo(31200, MOB_MODE);
+	return;
+
+// S_Tail: the snake strikes whoever is right behind.
+S_Tail:
+	callsub S_Facing, 2, true;
+	for (.@i = 0; .@i < .Hits; .@i++) {
+		callfunc "F_Struck", .Hit[.@i], .TailHurt, "The tail has a head too, and it bites. Stay beside the Chimera, " +
+			"not behind it.";
+		if (.Stage == 2)
+			sc_start SC_POISON, 10000, 0, 10000, SCSTART_NONE, .Hit[.@i];
+	}
+	return;
+
+// S_Facing <range>, <behind>: fills .Hit with the .Hits players within <range> cells of the Chimera who are in front of
+// it, or behind it.
+S_Facing:
+	getunitdata .Chimera, .@mob;
+	.Hits = 0;
+	.@n = getareaunits(BL_PC, .Map$, .@mob[UMOB_X] - getarg(0), .@mob[UMOB_Y] - getarg(0), .@mob[UMOB_X] + getarg(0),
+		.@mob[UMOB_Y] + getarg(0), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		if (isdead(.@aids[.@i]))
+			continue;
+		.@turn = (callfunc("F_Dir", .@x - .@mob[UMOB_X], .@y - .@mob[UMOB_Y]) - .@mob[UMOB_LOOKDIR] + 8) % 8;
+		if (getarg(1) ? .@turn < 3 || .@turn > 5 : .@turn > 1 && .@turn < 7)
+			continue;
+		.Hit[.Hits] = .@aids[.@i];
+		.Hits++;
+	}
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	// A Fly Wing brings them back here too, and doesn't make them any quieter.
+	if (gettimetick(2) - @canyonat > 10)
+		@noise = 0;
+	if (@quiet) {
+		@quiet = false;
+		dispbottom "Quiet Steps: you have to walk it. Start again at the chalk mark in the north.", 0xC8D878;
+		questinfo_refresh;
+	}
+	if (@canyon)
+		end;
+	@canyon = true;
+	addtimer rand(240, 420) * 1000, "Canyon::OnMoment";
+	end;
+
+// OnMoment: a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@canyon = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "Canyon::OnMoment";
+	if (!Hp)
+		end;
+	switch (rand(5)) {
+	case 0:
+		dispbottom "Everything stops. No clicking, no buzzing, nothing.", 0xC8D878;
+		addtimer 2000, "Canyon::OnRoar";
+		break;
+	case 1:
+		dispbottom "A hornets' nest comes loose from the cliff and bursts on the rocks. They sound annoyed.", 0xC8D878;
+		break;
+	case 2:
+		dispbottom "Something heavy is running on the far side of the ring. A lot of somethings.", 0xC8D878;
+		break;
+	case 3:
+		dispbottom "Bones rattle down into the pit in the east. Then something moves them around until they're " +
+			"comfortable.", 0xC8D878;
+		break;
+	case 4:
+		dispbottom "Something clicks, right behind you. When you turn around, it clicks right behind you.", 0xC8D878;
+		break;
+	}
+	end;
+
+OnRoar:
+	if (strcharinfo(3) != .Map$)
+		end;
+	soundeffect "hornet_attack.wav", 0;
+	dispbottom "Then the whole canyon starts again, all at once.", 0xC8D878;
+	end;
+}
+a2_fild02,1,1,0	script	#cnneedle	HIDDEN_NPC,{
+	end;
+}
+// The marks of the Matriarch's scythes
+a2_fild02,1,1,0	duplicate(#cnneedle)	#cncross0	HIDDEN_NPC
+a2_fild02,1,1,0	duplicate(#cnneedle)	#cncross1	HIDDEN_NPC
+a2_fild02,1,1,0	duplicate(#cnneedle)	#cncross2	HIDDEN_NPC
+a2_fild02,1,1,0	duplicate(#cnneedle)	#cncross3	HIDDEN_NPC
+a2_fild02,1,1,0	duplicate(#cnneedle)	#cncross4	HIDDEN_NPC
+a2_fild02,1,1,0	duplicate(#cnneedle)	#cncross5	HIDDEN_NPC
+a2_fild02,1,1,0	duplicate(#cnneedle)	#cncross6	HIDDEN_NPC
+a2_fild02,1,1,0	duplicate(#cnneedle)	#cncross7	HIDDEN_NPC
+
+// F_CanyonNoise <amount>: the attached player gets that much louder (or quieter, below 0). Three seconds, counted
+// from the first kill in them, add 25 at most. Hush Wax and the Hushcloth Cape each halve it, and nothing adds to it
+// while the canyon is calm after a swarm (@noisecalm). At 25, 50 and 75 their noise shows over their head, to them only.
+function	script	F_CanyonNoise	{
+	.@add = getarg(0);
+	.@now = gettimetick(2);
+	if (.@add > 0) {
+		if (@noisecalm > .@now)
+			return;
+		if (@hushwax > .@now)
+			.@add = (.@add + 1) / 2;
+		if (isequipped(61615))
+			.@add = (.@add + 1) / 2;
+		if (.@now >= @noisefrom + 3) {
+			@noisefrom = .@now;
+			@noiseadded = 0;
+		}
+		.@room = 25 - @noiseadded;
+		.@add = min(.@add, .@room);
+		@noiseadded += .@add;
+	}
+	.@was = @noise;
+	.@noise = .@was + .@add;
+	.@noise = max(0, .@noise);
+	@noise = min(100, .@noise);
+	if (@noise >= 100) {
+		addtimer 1, "Canyon::OnSwarm";
+		return;
+	}
+	if (@noise / 25 <= .@was / 25)
+		return;
+	showscript "Noise " + @noise, getcharid(3), SELF;
+	soundeffect "hornet_move.wav", 0;
+	switch (@noise / 25) {
+	case 1:
+		dispbottom "The clicking around you gets louder.", 0xC8D878;
+		break;
+	case 2:
+		dispbottom "The clicking is coming from closer by. Something up there is listening to you.", 0xC8D878;
+		break;
+	case 3:
+		dispbottom "The walls are buzzing. Any louder and all of it comes down!", 0xC8D878;
+		break;
+	}
+	return;
+}
+
+// F_CanyonKill (a kill hook, killhook.txt): what the kill does to the killer's noise, a Spine Cactus's needles, the
+// Chirring Elder's Sun Coins and the kills of Quiet Steps.
+function	script	F_CanyonKill	{
+	if (strcharinfo(3) != "a2_fild02")
+		return;
+	.@mob = getarg(0);
+	if (.@mob == 31199) {
+		for (.@i = 0; .@i < getarg(5); .@i++) {
+			attachrid getelementofarray(getarg(4), .@i);
+			if (checkweight(60594, 2))
+				getitem 60594, 2;	// Sun Coin
+			else
+				dispbottom "The Elder left 2 Sun Coins for you, but you don't have room to carry them.", 0xC8D878;
+		}
+		return;
+	}
+	if (.@mob == 31191 && getarg(1)) {
+		.@n = getarraysize($@NeedleAt);
+		$@NeedleX[.@n] = getarg(1);
+		$@NeedleY[.@n] = getarg(2);
+		$@NeedleAt[.@n] = gettimetick(2) + 1;
+	}
+	if (getarg(7) == $@SwarmPays)
+		return;	// one of a swarm
+	if (@quiet) {
+		@quietkills++;
+		if (@quietkills <= 30)
+			dispbottom "Quiet Steps: " + @quietkills + " of 30.", 0xC8D878;
+		if (@quietkills == 30)
+			dispbottom "That's enough. Now get to the chalk mark in the south without waking anything.", 0xC8D878;
+	}
+	.@now = gettimetick(2);
+	.@noise = .@now - @noisekill < 3 ? 5 : 2;
+	@noisekill = .@now;
+	callfunc "F_CanyonNoise", .@mob == 31193 ? -3 : .@mob == 31190 ? .@noise * 2 : .@noise;
+	return;
+}
+
+// F_HushWax: Hush Wax (60622), used by the attached player.
+function	script	F_HushWax	{
+	@hushwax = gettimetick(2) + 300;
+	specialeffect2 EF_POTION_CON;
+	dispbottom "You wax your buckles, your boots and one creaking knee. For 5 minutes, you make half the noise in " +
+		"Chittering Canyon.", 0xC8D878;
+	return;
+}
+
+//===== Nix ==================================================
+// Quiet Steps (92032): from the chalk mark by the north way in to the one in the south, with 30 kills on the way
+// (@quietkills), and never a swarm. @quiet says it's running, and a wing, leaving the canyon or logging out ends it.
+// A2Quiet is 1 once the second mark is reached. Queen of Blades (92033): the Scythe Matriarch and 3 Scythe Shards.
+a2_fild02,76,163,5	script	Nix#cn	4_F_DESERT,{
+	mes "[Nix]";
+	mes "^777777She looks up, sees you, and holds up one finger. Then she writes on her slate.^000000";
+	.@steps = checkquest(92032);
+	.@queen = checkquest(92033);
+	if (.@steps == 1 && A2Quiet) {
+		callfunc "F_SideDone", 92032, "#CanyonLegacy", 1, 100, "Quiet Steps";
+		getexp 24000, 18000;
+		questinfo_refresh;
+		mes "\"YOU DID IT. I watched the walls the whole time. Nothing moved.\"";
+		mes "^777777She rubs it out with her sleeve and writes again, smaller.^000000 \"Now I can show you what I " +
+			"wear. Bring me 3 horns from the ^0000FFold one^000000, some plumes and some chitin, and I'll make you a ^0000FFcape^000000.\"";
+		close;
+	}
+	if (.@queen == 1 && checkquest(92033, HUNTING) == 2 && F_Have(60618) >= 3) {
+		callfunc "F_SideDone", 92033, "#CanyonLegacy", 2, 100, "Queen of Blades";
+		F_Take(60618, 3);
+		callfunc "F_GetUnique", 61614;
+		getexp 26000, 20000;
+		questinfo_refresh;
+		mes "^777777She fits the three pieces together on the ground, and sits looking at them for a while.^000000";
+		mes "\"She took my hearing. I was nine. I got her back, sort of: now I have her scythes.\" ^777777She thinks " +
+			"about it.^000000 \"You have them. I made a handle.\"";
+		close;
+	}
+	mes .@steps == 2 ? "\"You again. Good feet.\"" : "\"HELLO. I'm Nix. I can't hear you. I can't hear THEM either, " +
+		"so I sleep very well.\"";
+	next;
+	switch (select(.@steps == 2 ? "" : "Quiet Steps", .@queen == 2 ? "" : "Queen of Blades",
+		"How do you get past them?", .@steps == 2 || .@queen == 2 ? "Can you make me something?" : "", "Wave " +
+		"goodbye")) {
+	case 1:
+		callsub S_Steps, .@steps;
+	case 2:
+		callsub S_Queen, .@queen;
+	case 3:
+		mes "[Nix]";
+		mes "\"It's not how MUCH you kill. It's WHAT, and how FAST.\"";
+		mes "\"^0000FFChitterers^000000 scream. ^0000FFBeetles^000000 don't: the shell soaks it up, and the rest go " +
+			"quiet to listen. Two kills right after each other are louder than two slow ones.\"";
+		mes "\"If you're loud, stop. Better: SIT DOWN. I've seen people run. It's never the running that helps.\"";
+		close;
+	case 4:
+		mes "[Nix]";
+		mes "\"Pick.\" ^777777She has already drawn all of them.^000000";
+		next;
+		.@g = callfunc("F_TradeFor", "Nix", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Nix]";
+		mes "\"There. I tested it by dropping it. I assume it was quiet.\" ^777777(It's unidentified: a Magnifier " +
+			"shows its bonuses.)^000000";
+		close;
+	}
+	close;
+
+S_Steps:
+	mes "[Nix]";
+	if (getarg(0) == 1) {
+		mes @quiet ? "\"WHY ARE YOU STANDING HERE. Go. Quietly.\"" : "\"Start at the ^0000FFchalk mark in the " +
+			"north^000000. End at the one in the ^0000FFsouth^000000. 30 kills on the way, and don't wake them. If " +
+			"you leave the canyon, start again.\"";
+		close;
+	}
+	mes "\"The walls here LISTEN. I walk past them every day. Want to learn?\"";
+	mes "\"From the ^0000FFchalk mark in the north^000000, around the ring, to the one in the ^0000FFsouth^000000. " +
+		"Kill ^0000FF30^000000 on the way. Never wake the swarm. If you do, or you use a wing, or you leave the canyon, you start " +
+		"again.\"";
+	mes "^777777(" + callfunc("F_PowerLine", 38, 43) + ")^000000";
+	next;
+	if (select("I'll be quiet:Not now") == 2)
+		close;
+	setquest 92032;
+	questinfo_refresh;
+	mes "[Nix]";
+	mes "\"Think about WHAT you kill. That's the only hint. I've run out of slate.\"";
+	close;
+
+S_Queen:
+	mes "[Nix]";
+	if (getarg(0) == 1) {
+		mes checkquest(92033, HUNTING) == 2 ? "\"She's DEAD? Then I only need the pieces. ^0000FF3 Scythe " +
+			"Shards^000000. You have " + F_Have(60618) + ".\"" : "\"She's on the ^0000FFridge in the middle^000000, " +
+			"where the mantises are. When she opens her arms, don't stand DIAGONAL to her. And bring me ^0000FF3 " +
+			"Scythe Shards^000000.\"";
+		close;
+	}
+	mes "\"There's a big one on the ridge. The ^0000FFScythe Matriarch^000000. She used to sing outside our camp at " +
+		"night. One night she came inside.\"";
+	mes "\"Kill her. And bring me ^0000FF3 Scythe Shards^000000, from her or her daughters. I want to make " +
+		"something.\"";
+	mes "^777777(" + callfunc("F_PowerLine", 42, 43) + ")^000000";
+	next;
+	if (select("I'll do it:Not now") == 2)
+		close;
+	setquest 92033;
+	questinfo_refresh;
+	mes "[Nix]";
+	mes "\"THANK YOU. Tell me what she sounds like. I've forgotten.\"";
+	close;
+
+OnInit:
+	setarray .Gear, 61615, 61273;	// Hushcloth Cape, Chimera-Mane Manteau
+	setarray .Recipe$, "60620 3 60619 20 60082 15", "60621 5 60083 15 60081 20";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 36 && (checkquest(92032) == -1 || checkquest(92033) == -1)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92032) == 1 && A2Quiet || checkquest(92033) == 1 && " +
+		"F_Have(60618, 1) >= 3 && checkquest(92033, HUNTING) == 2";
+	end;
+}
+
+// The marks where Quiet Steps begins and ends.
+a2_fild02,170,327,4	script	Chalk Mark#north	2_BOARD1,{
+	if (checkquest(92032) != 1 || A2Quiet) {
+		dispbottom "A chalk drawing of an ear, crossed out.", 0xC8D878;
+		end;
+	}
+	if (@noise >= 50) {
+		dispbottom "You're too loud to start. Stand still for a moment, or sit down.", 0xC8D878;
+		end;
+	}
+	@quiet = true;
+	@quietkills = 0;
+	questinfo_refresh;
+	dispbottom "Quiet Steps: kill 30 on your way to the chalk mark in the south, and don't wake the swarm.", 0xC8D878;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92032) == 1 && !A2Quiet && !@quiet";
+	end;
+}
+a2_fild02,110,60,4	script	Chalk Mark#south	2_BOARD1,{
+	if (checkquest(92032) != 1 || A2Quiet || !@quiet) {
+		dispbottom checkquest(92032) == 1 && !A2Quiet ? "This is where Quiet Steps ends. It starts at the chalk mark " +
+			"in the north." : "A chalk drawing of an ear, crossed out.", 0xC8D878;
+		end;
+	}
+	if (@quietkills < 30) {
+		dispbottom "You're quiet, but you've only killed " + @quietkills + " of 30. Go back and find a few more.",
+			0xC8D878;
+		end;
+	}
+	@quiet = false;
+	A2Quiet = 1;
+	questinfo_refresh;
+	specialeffect2 EF_POTION_CON;
+	dispbottom "You've walked the whole ring, and the canyon never noticed. Go and tell Nix.", 0xC8D878;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92032) == 1 && !A2Quiet && @quiet";
+	end;
+}
+
+//===== The Hush-Wax Peddler =================================
+a2_fild02,168,331,4	script	Hush-Wax Peddler#cn	4_M_DESERT,{
+	mes "[Hush-Wax Peddler]";
+	mes "^777777(whispering)^000000 Hush Wax. Five hundred. Rub it on anything that rattles. For ^0000FF5 " +
+		"minutes^000000 you'll make half the noise.";
+	next;
+	switch (select("Buy 1 (500 zeny)", "Buy 5 (2,500 zeny)", "Why are you whispering?", "Nothing")) {
+	case 1:
+		.@n = 1;
+		break;
+	case 2:
+		.@n = 5;
+		break;
+	case 3:
+		mes "[Hush-Wax Peddler]";
+		mes "Everything you kill in here makes a noise, and the canyon ^0000FFadds it up^000000. You'll see the " +
+			"number over your head. At a ^0000FFhundred^000000, all of them come at once, and I'd like to be " +
+			"somewhere else.";
+		close;
+	default:
+		close;
+	}
+	mes "[Hush-Wax Peddler]";
+	if (Zeny < 500 * .@n) {
+		mes "You're short. Come back when you jingle a bit more. No, wait. Don't.";
+		close;
+	}
+	if (!checkweight(60622, .@n)) {
+		mes "You're carrying too much already. That's half your noise right there.";
+		close;
+	}
+	Zeny -= 500 * .@n;
+	getitem 60622, .@n;	// Hush Wax
+	mes "Pleasure. Mind the beetles. No, I mean it, mind them: they're on your side.";
+	close;
+}
+
+//===== The cull board =======================================
+// Canyon Cull (92034), once a day (A2CullDay): 40 Canyon Chitterers and the Chirring Elder.
+a2_fild02,122,58,4	script	Cull Board#cn	4_BULLETIN_BOARD2,{
+	.@today = gettime(DT_YYYYMMDD);
+	mes "[Cull Board]";
+	if (checkquest(92034) == 1) {
+		if (checkquest(92034, HUNTING) != 2) {
+			mes "40 Canyon Chitterers and the Chirring Elder. ^777777It only comes when somebody's noise reaches " +
+				"100.^000000";
+			close;
+		}
+		if (!checkweight(60594, 3)) {
+			mes "The coins are nailed to the board in a little bag, and you've got no room for it.";
+			close;
+		}
+		completequest 92034;
+		A2CullDay = .@today;
+		getitem 60594, 3;	// Sun Coin
+		getexp 12000, 9000;
+		questinfo_refresh;
+		mes "You take the little bag off its nail. ^0000FF3 Sun Coins^000000.";
+		close;
+	}
+	if (checkquest(92034) == 2 && A2CullDay == .@today) {
+		mes "Somebody has already crossed out today's cull. It was you.";
+		close;
+	}
+	mes "TOO LOUD. NOBODY HAS SLEPT SINCE THE SPRING.";
+	mes "Kill ^0000FF40 Canyon Chitterers^000000 and the ^0000FFChirring Elder^000000. ^0000FF3 Sun Coins^000000, " +
+		"once a day.";
+	mes "^777777Under it, in smaller writing: \"It only comes if you're loud. So be loud.\"^000000";
+	mes "^777777(" + callfunc("F_PowerLine", 38, 41) + ")^000000";
+	next;
+	if (select("Take the job:Leave it") == 2)
+		close;
+	if (checkquest(92034) != -1)
+		erasequest 92034;
+	setquest 92034;
+	questinfo_refresh;
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 36 && (checkquest(92034) == -1 || checkquest(92034) == 2 && " +
+		"A2CullDay != gettime(DT_YYYYMMDD))";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92034) == 1 && checkquest(92034, HUNTING) == 2";
+	end;
+}
+
+//===== The caches ===========================================
+// Two chests that open once for each character (A2CanyonCache, a bit for each, the number after #cn).
+-	script	CanyonCache	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[Old Cache]";
+	if (A2CanyonCache & 1 << .@k) {
+		mes "Empty, except for a beetle. It seems happy.";
+		close;
+	}
+	.@key = .@k ? 60023 : 60022;	// Silver Key or Bronze Key
+	if (!checkweight(.@key, 1, 60594, 2, 60622, 2)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A2CanyonCache |= 1 << .@k;
+	getitem .@key, 1;
+	getitem 60594, 2;	// Sun Coin
+	getitem 60622, 2;	// Hush Wax
+	mes "Somebody packed this carefully, wrapped every coin in cloth so it wouldn't rattle, and never came back for " +
+		"it.";
+	close;
+}
+a2_fild02,208,98,4	duplicate(CanyonCache)	Old Cache#cn0	4_WOODBOX
+a2_fild02,284,270,4	duplicate(CanyonCache)	Old Cache#cn1	4_WOODBOX

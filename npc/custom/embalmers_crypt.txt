@@ -85,24 +85,11 @@ S_Jackal:
 		if (.Now < .LeapAt)
 			return;
 		.LeapAt = 0;
-		.@far = -1;
-		.@n = getareaunits(BL_PC, .Map$, .@mob[UMOB_X] - 14, .@mob[UMOB_Y] - 14, .@mob[UMOB_X] + 14,
-			.@mob[UMOB_Y] + 14, .@aids);
-		for (.@i = 0; .@i < .@n; .@i++) {
-			if (isdead(.@aids[.@i]))
-				continue;
-			getmapxy .@m$, .@px, .@py, BL_PC, .@aids[.@i];
-			.@away = distance(.@px, .@py, .@mob[UMOB_X], .@mob[UMOB_Y]);
-			if (.@away <= .@far)
-				continue;
-			.@far = .@away;
-			.@who = .@aids[.@i];
-			.@x = .@px;
-			.@y = .@py;
-		}
+		.@who = callfunc("F_Farthest", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 14);
 		setunitdata .Jackal, UMOB_MODE, getmonsterinfo(31188, MOB_MODE);
 		if (!.@who)
 			return;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@who;
 		unitwarp .Jackal, .Map$, .@x, .@y;
 		callfunc "F_Burst", .Map$, .@x, .@y, 1, .LeapHurt, "The Jackal Lord lands on you! When he howls, he goes for " +
 			"whoever's farthest away.";

@@ -1181,6 +1181,28 @@ QuestInfoList[92031] = {
 	},
 	Summary = "Embalmer's Crypt"
 }
+-- Chittering Canyon (npc/custom/canyon.txt)
+QuestInfoList[92032] = {
+	Title = "Quiet Steps",
+	Description = {
+		"Nix, a deaf guide in the west of Chittering Canyon, walks past the insects every day and never wakes them. Click the chalk mark in the north, by the way out to the Windswept Wastes, kill 30 monsters on your way around the ring, and click the chalk mark in the south. Your noise must never reach 100. If it does, or if you teleport, leave the canyon or log out, start again. What you kill matters as much as how fast."
+	},
+	Summary = "Chittering Canyon"
+}
+QuestInfoList[92033] = {
+	Title = "Queen of Blades",
+	Description = {
+		"Defeat the Scythe Matriarch on the ridge in the middle of Chittering Canyon, and bring Nix 3 Scythe Shards from her or from Ridge Mantises. When she spreads her scythes, don't stand diagonally from her."
+	},
+	Summary = "Chittering Canyon"
+}
+QuestInfoList[92034] = {
+	Title = "Canyon Cull",
+	Description = {
+		"Once a day: kill 40 Canyon Chitterers and the Chirring Elder, then go back to the cull board in the south of the canyon for 3 Sun Coins. The Elder comes at most every 15 minutes, when somebody's noise reaches 100."
+	},
+	Summary = "Chittering Canyon"
+}
 
 -- Act 3's side quests (npc/custom/act3_side.txt)
 QuestInfoList[93001] = {
@@ -1805,7 +1827,7 @@ QuestInfoList[96006] = {
 QuestInfoList[96007] = {
 	Title = "Hat: Wandering Minstrel Hat",
 	Description = {
-		"The Hatter in any camp will sew you a Wandering Minstrel Hat for 30 Fabric, 30 Frill, 5 Memento and 80,000 zeny. Type @hats to see how much of each you have."
+		"The Hatter in any camp will sew you a Wandering Minstrel Hat for 30 Fabric, 30 Frill, 20 Strider Plume and 80,000 zeny. Type @hats to see how much of each you have."
 	},
 	Summary = "Act 2"
 }

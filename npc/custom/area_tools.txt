@@ -216,20 +216,44 @@ function	script	F_Line	{
 	return;
 }
 
+// F_Farthest <map>, <x>, <y>, <range>: the account ID of the living player within <range> cells of the point who's
+// farthest from it, or 0.
+function	script	F_Farthest	{
+	.@far = -1;
+	.@n = getareaunits(BL_PC, getarg(0), getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3),
+		getarg(2) + getarg(3), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (isdead(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		.@away = distance(.@x, .@y, getarg(1), getarg(2));
+		if (.@away <= .@far)
+			continue;
+		.@far = .@away;
+		.@who = .@aids[.@i];
+	}
+	return .@who;
+}
+
+// F_Struck <account ID>, <percent>, <text>: an attack hits a player for <percent> of their Max HP, and tells them why.
+function	script	F_Struck	{
+	attachrid getarg(0);
+	if (Hp) {
+		specialeffect2 EF_BASH;
+		percentheal -getarg(1), 0;
+		dispbottom getarg(2), 0xFFAA66;
+	}
+	detachrid;
+	return;
+}
+
 // F_Burst <map>, <x>, <y>, <range>, <percent>, <text>: an attack that hits every living player within <range> cells of
 // the point for <percent> of their Max HP, and tells them why.
 function	script	F_Burst	{
 	.@n = getareaunits(BL_PC, getarg(0), getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3),
 		getarg(2) + getarg(3), .@aids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		attachrid .@aids[.@i];
-		if (Hp) {
-			specialeffect2 EF_BASH;
-			percentheal -getarg(4), 0;
-			dispbottom getarg(5), 0xFFAA66;
-		}
-		detachrid;
-	}
+	for (.@i = 0; .@i < .@n; .@i++)
+		callfunc "F_Struck", .@aids[.@i], getarg(4), getarg(5);
 	return;
 }
 

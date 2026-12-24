@@ -262,7 +262,7 @@ OnInit:
 		"1020,30,957,20,1059,30",	// Renown Detective's Cap: Black Hair, Decayed Nail, Fabric
 		"944,20,904,30,926,30",	// Cowboy Hat: Horseshoe, Scorpion Tail, Snake Scale
 		"7012,50,1012,20,7193,30",	// Panda Hat: Tough Scalelike Stem, Frill, Sprout
-		"1059,30,1012,30,934,5",	// Wandering Minstrel Hat: Fabric, Frill, Memento
+		"1059,30,1012,30,60619,20",	// Wandering Minstrel Hat: Fabric, Frill, Strider Plume
 		"1033,40,7159,10,7158,20",	// Sakkat: Maneater Root, Tengu Nose, Broken Liquor Jar
 		"932,30,7053,30,7158,20",	// Pirate Bandana: Skel-Bone, Cyfar, Broken Liquor Jar
 		"7198,5,7194,30,905,30",	// Romantic Leaf: Huge Leaf, Soft Blade of Grass, Stem

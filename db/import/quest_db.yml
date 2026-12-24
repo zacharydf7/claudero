@@ -637,6 +637,28 @@ Body:
     Title: Lost Memories
   - Id: 92031
     Title: Oil and Fire
+  # Chittering Canyon (npc/custom/canyon.txt).
+  - Id: 92032
+    Title: Quiet Steps
+  - Id: 92033
+    Title: Queen of Blades
+    Targets:
+      - Mob: A2_SCYTHE_MATRIARCH
+        Count: 1
+    Drops:
+      - Mob: A2_SCYTHE_MATRIARCH
+        Item: Scythe_Shard
+        Rate: 10000
+      - Mob: A2_RIDGE_MANTIS
+        Item: Scythe_Shard
+        Rate: 1000
+  - Id: 92034
+    Title: Canyon Cull
+    Targets:
+      - Mob: A2_CANYON_CHITTERER
+        Count: 40
+      - Mob: A2_CHIRRING_ELDER
+        Count: 1
   # Act 3's side quests (npc/custom/act3_side.txt).
   - Id: 93001
     Title: The Antivenom
