@@ -10161,6 +10161,14 @@ static int32 script_refine_scaled( int32 type, int32 args, int32 arg, int32 valu
 	return ( value * current_refine_scale + ( value < 0 ? -50 : 50 ) ) / 100;
 }
 
+// Custom (#268): norefinescale; the bonuses after it in an item's script keep their values, whatever the item's refine or
+// rank (script_refine_scaled). A set's bonuses need it, since the scripts of its pieces give them.
+BUILDIN_FUNC(norefinescale)
+{
+	current_refine_scale = 0;
+	return SCRIPT_CMD_SUCCESS;
+}
+
 /// See 'doc/item_bonus.txt'
 ///
 /// bonus <bonus type>,<val1>;
@@ -15232,6 +15240,38 @@ BUILDIN_FUNC(petloot)
 	pd->loot->weight = 0;
 	return SCRIPT_CMD_SUCCESS;
 }
+// Custom (#268): writes an item to entry j of the @inventorylist_* arrays (getinventorylist, getstoredlist).
+static void script_listitem(map_session_data* sd, const item& it, int32 idx, int32 j) {
+	char card_var[NAME_LENGTH], randopt_var[50];
+	int32 k;
+
+	pc_setreg(sd,reference_uid(add_str("@inventorylist_id"), j),it.nameid);
+	pc_setreg(sd,reference_uid(add_str("@inventorylist_idx"), j),idx);
+	pc_setreg(sd,reference_uid(add_str("@inventorylist_amount"), j),it.amount);
+	pc_setreg(sd,reference_uid(add_str("@inventorylist_equip"), j),it.equip);
+	pc_setreg(sd,reference_uid(add_str("@inventorylist_refine"), j),it.refine);
+	pc_setreg(sd,reference_uid(add_str("@inventorylist_identify"), j),it.identify);
+	pc_setreg(sd,reference_uid(add_str("@inventorylist_attribute"), j),it.attribute);
+	for (k = 0; k < MAX_SLOTS; k++)
+	{
+		sprintf(card_var, "@inventorylist_card%d",k+1);
+		pc_setreg(sd,reference_uid(add_str(card_var), j),it.card[k]);
+	}
+	pc_setreg(sd,reference_uid(add_str("@inventorylist_expire"), j),it.expire_time);
+	pc_setreg(sd,reference_uid(add_str("@inventorylist_bound"), j),it.bound);
+	pc_setreg(sd,reference_uid(add_str("@inventorylist_enchantgrade"), j),it.enchantgrade);
+	for (k = 0; k < MAX_ITEM_RDM_OPT; k++)
+	{
+		sprintf(randopt_var, "@inventorylist_option_id%d",k+1);
+		pc_setreg(sd,reference_uid(add_str(randopt_var), j),it.option[k].id);
+		sprintf(randopt_var, "@inventorylist_option_value%d",k+1);
+		pc_setreg(sd,reference_uid(add_str(randopt_var), j),it.option[k].value);
+		sprintf(randopt_var, "@inventorylist_option_parameter%d",k+1);
+		pc_setreg(sd,reference_uid(add_str(randopt_var), j),it.option[k].param);
+	}
+	pc_setreg(sd,reference_uid(add_str("@inventorylist_favorite"), j),it.favorite);
+}
+
 /*==========================================
  * Set arrays with info of all sd inventory :
  * @inventorylist_id, @inventorylist_amount, @inventorylist_equip,
@@ -15242,39 +15282,14 @@ BUILDIN_FUNC(petloot)
 BUILDIN_FUNC(getinventorylist)
 {
 	TBL_PC *sd;
-	char card_var[NAME_LENGTH], randopt_var[50];
-	int32 i,j=0,k;
+	int32 i,j=0;
 
 	if (!script_charid2sd(2,sd))
 		return SCRIPT_CMD_FAILURE;
 	for(i=0;i<MAX_INVENTORY;i++){
 		if(sd->inventory.u.items_inventory[i].nameid > 0 && sd->inventory.u.items_inventory[i].amount > 0){
-			pc_setreg(sd,reference_uid(add_str("@inventorylist_id"), j),sd->inventory.u.items_inventory[i].nameid);
-			pc_setreg(sd,reference_uid(add_str("@inventorylist_idx"), j),i);
-			pc_setreg(sd,reference_uid(add_str("@inventorylist_amount"), j),sd->inventory.u.items_inventory[i].amount);
-			pc_setreg(sd,reference_uid(add_str("@inventorylist_equip"), j),sd->inventory.u.items_inventory[i].equip);
-			pc_setreg(sd,reference_uid(add_str("@inventorylist_refine"), j),sd->inventory.u.items_inventory[i].refine);
-			pc_setreg(sd,reference_uid(add_str("@inventorylist_identify"), j),sd->inventory.u.items_inventory[i].identify);
-			pc_setreg(sd,reference_uid(add_str("@inventorylist_attribute"), j),sd->inventory.u.items_inventory[i].attribute);
-			for (k = 0; k < MAX_SLOTS; k++)
-			{
-				sprintf(card_var, "@inventorylist_card%d",k+1);
-				pc_setreg(sd,reference_uid(add_str(card_var), j),sd->inventory.u.items_inventory[i].card[k]);
-			}
-			pc_setreg(sd,reference_uid(add_str("@inventorylist_expire"), j),sd->inventory.u.items_inventory[i].expire_time);
-			pc_setreg(sd,reference_uid(add_str("@inventorylist_bound"), j),sd->inventory.u.items_inventory[i].bound);
-			pc_setreg(sd,reference_uid(add_str("@inventorylist_enchantgrade"), j),sd->inventory.u.items_inventory[i].enchantgrade);
-			for (k = 0; k < MAX_ITEM_RDM_OPT; k++)
-			{
-				sprintf(randopt_var, "@inventorylist_option_id%d",k+1);
-				pc_setreg(sd,reference_uid(add_str(randopt_var), j),sd->inventory.u.items_inventory[i].option[k].id);
-				sprintf(randopt_var, "@inventorylist_option_value%d",k+1);
-				pc_setreg(sd,reference_uid(add_str(randopt_var), j),sd->inventory.u.items_inventory[i].option[k].value);
-				sprintf(randopt_var, "@inventorylist_option_parameter%d",k+1);
-				pc_setreg(sd,reference_uid(add_str(randopt_var), j),sd->inventory.u.items_inventory[i].option[k].param);
-			}
+			script_listitem(sd, sd->inventory.u.items_inventory[i], i, j);
 			pc_setreg(sd,reference_uid(add_str("@inventorylist_tradable"), j),pc_can_trade_item(sd, i));
-			pc_setreg(sd,reference_uid(add_str("@inventorylist_favorite"), j),sd->inventory.u.items_inventory[i].favorite);
 			j++;
 		}
 	}
@@ -25744,6 +25759,84 @@ BUILDIN_FUNC(lockeradditem) {
 	return SCRIPT_CMD_SUCCESS;
 }
 
+// Custom (#268): the storage a script lists and deletes from by index: the attached player's cart (id -1), or what
+// script_stashstorage gives.
+static s_storage* script_liststorage(map_session_data* sd, int32 stor_id, const char* command) {
+	return stor_id == -1 ? &sd->cart : script_stashstorage(sd, stor_id, command);
+}
+
+// Custom (#268): getstoredlist(<storage id>); fills the @inventorylist_* arrays, except @inventorylist_tradable, as
+// getinventorylist does, with what the attached player's cart (id -1), Kafra storage (id 0) or the storage loadstorage
+// loaded holds. Returns the number of entries, or -1 when no storage may be used (script_lockerusable).
+BUILDIN_FUNC(getstoredlist) {
+	map_session_data* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	int32 stor_id = script_getnum(st, 2);
+	s_storage* stor = script_liststorage(sd, stor_id, "getstoredlist");
+
+	if (stor == nullptr)
+		return SCRIPT_CMD_FAILURE;
+	if (!script_lockerusable(sd)) {
+		script_pushint(st, -1);
+		return SCRIPT_CMD_SUCCESS;
+	}
+
+	const item* items = stor_id == -1 ? stor->u.items_cart : stor->u.items_storage;
+	int32 count = 0;
+
+	for (int32 i = 0; i < (stor_id == -1 ? MAX_CART : MAX_STORAGE); i++) {
+		if (items[i].nameid > 0 && items[i].amount > 0)
+			script_listitem(sd, items[i], i, count++);
+	}
+	pc_setreg(sd, add_str("@inventorylist_count"), count);
+	script_pushint(st, count);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+// Custom (#268): delstoreditem(<storage id>, <index>, <amount>); deletes that many of the item at an index getstoredlist
+// gave (@inventorylist_idx) from the same storage. Returns 1 when it did, 0 when the storage doesn't hold that many, or
+// -1 when no storage may be used (script_lockerusable). Call savestorage after the last one.
+BUILDIN_FUNC(delstoreditem) {
+	map_session_data* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	int32 stor_id = script_getnum(st, 2);
+	int32 index = script_getnum(st, 3);
+	int32 amount = script_getnum(st, 4);
+	s_storage* stor = script_liststorage(sd, stor_id, "delstoreditem");
+
+	if (stor == nullptr)
+		return SCRIPT_CMD_FAILURE;
+	if (index < 0 || index >= (stor_id == -1 ? MAX_CART : MAX_STORAGE) || amount < 1) {
+		ShowError("buildin_delstoreditem: Can't delete %d from index %d.\n", amount, index);
+		return SCRIPT_CMD_FAILURE;
+	}
+	if (!script_lockerusable(sd)) {
+		script_pushint(st, -1);
+		return SCRIPT_CMD_SUCCESS;
+	}
+
+	item& it = stor_id == -1 ? stor->u.items_cart[index] : stor->u.items_storage[index];
+
+	if (it.nameid == 0 || it.amount < amount) {
+		script_pushint(st, 0);
+		return SCRIPT_CMD_SUCCESS;
+	}
+	if (stor_id == -1)
+		pc_cart_delitem(sd, index, amount, 0, LOG_TYPE_SCRIPT);
+	else {
+		log_pick_pc(sd, LOG_TYPE_SCRIPT, -amount, &it);
+		storage_delitem(sd, stor, index, amount);
+	}
+	script_pushint(st, 1);
+	return SCRIPT_CMD_SUCCESS;
+}
+
 // Custom (#150): savestorage; saves the attached player's bag, cart and storages together, as closing a storage window
 // does, after storeitem or restockitem.
 BUILDIN_FUNC(savestorage) {
@@ -29260,6 +29353,9 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(lockercountitem,"ii"),
 	BUILDIN_DEF(lockerdelitem,"iii"),
 	BUILDIN_DEF(lockeradditem,"iii"),
+	BUILDIN_DEF(norefinescale,""),
+	BUILDIN_DEF(getstoredlist,"i"),
+	BUILDIN_DEF(delstoreditem,"iii"),
 	BUILDIN_DEF(savestorage,""),
 	BUILDIN_DEF(unloadnpc, "s"),
 	BUILDIN_DEF(duplicate, "ssii?????"),

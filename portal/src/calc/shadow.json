@@ -162,7 +162,7 @@
    "name": "Warcry Shadow Armor",
    "type": "Shadowgear",
    "equipLevel": 100,
-   "script": "bonus bMaxHP,100*getrefine();\nbonus bAtkRate,getrefine();\nbonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();\n.@n = isequipped(62047) + isequipped(62048) + isequipped(62049);\nif (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; }",
+   "script": "bonus bMaxHP,100*getrefine();\nbonus bAtkRate,getrefine();\nbonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();\nnorefinescale;\n.@n = isequipped(62047) + isequipped(62048) + isequipped(62049);\nif (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; }",
    "locations": [
     "Shadow_Armor"
    ]
@@ -173,7 +173,7 @@
    "name": "Warcry Shadow Shoes",
    "type": "Shadowgear",
    "equipLevel": 100,
-   "script": "bonus bMaxHP,100*getrefine();\nbonus bAtkRate,getrefine();\nbonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();\n.@n = isequipped(62047) + isequipped(62048) + isequipped(62049);\nif (!isequipped(62047)) { if (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; } }",
+   "script": "bonus bMaxHP,100*getrefine();\nbonus bAtkRate,getrefine();\nbonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();\nnorefinescale;\n.@n = isequipped(62047) + isequipped(62048) + isequipped(62049);\nif (!isequipped(62047)) { if (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; } }",
    "locations": [
     "Shadow_Shoes"
    ]
@@ -184,7 +184,7 @@
    "name": "Warcry Shadow Earring",
    "type": "Shadowgear",
    "equipLevel": 100,
-   "script": "bonus bMaxHP,100*getrefine();\nbonus bAtkRate,getrefine();\nbonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();\n.@n = isequipped(62047) + isequipped(62048) + isequipped(62049);\nif (!isequipped(62047) && !isequipped(62048)) { if (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; } }",
+   "script": "bonus bMaxHP,100*getrefine();\nbonus bAtkRate,getrefine();\nbonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();\nnorefinescale;\n.@n = isequipped(62047) + isequipped(62048) + isequipped(62049);\nif (!isequipped(62047) && !isequipped(62048)) { if (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; } }",
    "locations": [
     "Shadow_Right_Accessory"
    ]
@@ -195,7 +195,7 @@
    "name": "Spellweave Shadow Armor",
    "type": "Shadowgear",
    "equipLevel": 100,
-   "script": "bonus bMaxHP,100*getrefine();\nbonus bVariableCastrate,-2*getrefine();\nbonus bDelayrate,-getrefine();\nbonus bMatkRate,getrefine(); bonus bInt,2*getrefine();\nbonus bMatk,4*getrefine();\n.@n = isequipped(62050) + isequipped(62051) + isequipped(62052);\nif (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; }",
+   "script": "bonus bMaxHP,100*getrefine();\nbonus bVariableCastrate,-2*getrefine();\nbonus bDelayrate,-getrefine();\nbonus bMatkRate,getrefine(); bonus bInt,2*getrefine();\nbonus bMatk,4*getrefine();\nnorefinescale;\n.@n = isequipped(62050) + isequipped(62051) + isequipped(62052);\nif (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; }",
    "locations": [
     "Shadow_Armor"
    ]
@@ -206,7 +206,7 @@
    "name": "Spellweave Shadow Shoes",
    "type": "Shadowgear",
    "equipLevel": 100,
-   "script": "bonus bMaxHP,100*getrefine();\nbonus bVariableCastrate,-2*getrefine();\nbonus bDelayrate,-getrefine();\nbonus bMatkRate,getrefine(); bonus bInt,2*getrefine();\nbonus bMatk,4*getrefine();\n.@n = isequipped(62050) + isequipped(62051) + isequipped(62052);\nif (!isequipped(62050)) { if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; } }",
+   "script": "bonus bMaxHP,100*getrefine();\nbonus bVariableCastrate,-2*getrefine();\nbonus bDelayrate,-getrefine();\nbonus bMatkRate,getrefine(); bonus bInt,2*getrefine();\nbonus bMatk,4*getrefine();\nnorefinescale;\n.@n = isequipped(62050) + isequipped(62051) + isequipped(62052);\nif (!isequipped(62050)) { if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; } }",
    "locations": [
     "Shadow_Shoes"
    ]
@@ -217,7 +217,7 @@
    "name": "Spellweave Shadow Earring",
    "type": "Shadowgear",
    "equipLevel": 100,
-   "script": "bonus bMaxHP,100*getrefine();\nbonus bVariableCastrate,-2*getrefine();\nbonus bDelayrate,-getrefine();\nbonus bMatkRate,getrefine(); bonus bInt,2*getrefine();\nbonus bMatk,4*getrefine();\n.@n = isequipped(62050) + isequipped(62051) + isequipped(62052);\nif (!isequipped(62050) && !isequipped(62051)) { if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; } }",
+   "script": "bonus bMaxHP,100*getrefine();\nbonus bVariableCastrate,-2*getrefine();\nbonus bDelayrate,-getrefine();\nbonus bMatkRate,getrefine(); bonus bInt,2*getrefine();\nbonus bMatk,4*getrefine();\nnorefinescale;\n.@n = isequipped(62050) + isequipped(62051) + isequipped(62052);\nif (!isequipped(62050) && !isequipped(62051)) { if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; } }",
    "locations": [
     "Shadow_Right_Accessory"
    ]
@@ -228,7 +228,7 @@
    "name": "Bastion Shadow Pendant",
    "type": "Shadowgear",
    "equipLevel": 100,
-   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\n.@n = isequipped(62053) + isequipped(62054) + isequipped(62055);\nif (.@n >= 3) { bonus bMaxHPrate,10; }",
+   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\nnorefinescale;\n.@n = isequipped(62053) + isequipped(62054) + isequipped(62055);\nif (.@n >= 3) { bonus bMaxHPrate,10; }",
    "locations": [
     "Shadow_Left_Accessory"
    ]
@@ -239,7 +239,7 @@
    "name": "Bastion Shadow Armor",
    "type": "Shadowgear",
    "equipLevel": 100,
-   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus bDef,5*getrefine();\n.@n = isequipped(62053) + isequipped(62054) + isequipped(62055);\nif (!isequipped(62053)) { if (.@n >= 3) { bonus bMaxHPrate,10; } }",
+   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus bDef,5*getrefine();\nnorefinescale;\n.@n = isequipped(62053) + isequipped(62054) + isequipped(62055);\nif (!isequipped(62053)) { if (.@n >= 3) { bonus bMaxHPrate,10; } }",
    "locations": [
     "Shadow_Armor"
    ]
@@ -250,7 +250,7 @@
    "name": "Bastion Shadow Shoes",
    "type": "Shadowgear",
    "equipLevel": 100,
-   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus bMdef,2*getrefine();\n.@n = isequipped(62053) + isequipped(62054) + isequipped(62055);\nif (!isequipped(62053) && !isequipped(62054)) { if (.@n >= 3) { bonus bMaxHPrate,10; } }",
+   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus bMdef,2*getrefine();\nnorefinescale;\n.@n = isequipped(62053) + isequipped(62054) + isequipped(62055);\nif (!isequipped(62053) && !isequipped(62054)) { if (.@n >= 3) { bonus bMaxHPrate,10; } }",
    "locations": [
     "Shadow_Shoes"
    ]
@@ -261,7 +261,7 @@
    "name": "Mending Shadow Weapon",
    "type": "Shadowgear",
    "equipLevel": 100,
-   "script": "bonus bMatk,10*getrefine();\nbonus bHealPower,2*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus2 bSubEle,Ele_All,2*getrefine();\n.@n = isequipped(62056) + isequipped(62057) + isequipped(62058);\nif (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; }",
+   "script": "bonus bMatk,10*getrefine();\nbonus bHealPower,2*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus2 bSubEle,Ele_All,2*getrefine();\nnorefinescale;\n.@n = isequipped(62056) + isequipped(62057) + isequipped(62058);\nif (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; }",
    "locations": [
     "Shadow_Weapon"
    ]
@@ -272,7 +272,7 @@
    "name": "Mending Shadow Shield",
    "type": "Shadowgear",
    "equipLevel": 100,
-   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus bHealPower,getrefine();\nbonus bNearAtkDef,2*getrefine();\n.@n = isequipped(62056) + isequipped(62057) + isequipped(62058);\nif (!isequipped(62056)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; } }",
+   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus bHealPower,getrefine();\nbonus bNearAtkDef,2*getrefine();\nnorefinescale;\n.@n = isequipped(62056) + isequipped(62057) + isequipped(62058);\nif (!isequipped(62056)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; } }",
    "locations": [
     "Shadow_Shield"
    ]
@@ -283,7 +283,7 @@
    "name": "Mending Shadow Shoes",
    "type": "Shadowgear",
    "equipLevel": 100,
-   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus bHealPower,getrefine();\nbonus bLongAtkDef,2*getrefine();\n.@n = isequipped(62056) + isequipped(62057) + isequipped(62058);\nif (!isequipped(62056) && !isequipped(62057)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; } }",
+   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus bHealPower,getrefine();\nbonus bLongAtkDef,2*getrefine();\nnorefinescale;\n.@n = isequipped(62056) + isequipped(62057) + isequipped(62058);\nif (!isequipped(62056) && !isequipped(62057)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; } }",
    "locations": [
     "Shadow_Shoes"
    ]

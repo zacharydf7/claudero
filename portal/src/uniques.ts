@@ -12,7 +12,13 @@ export interface ShadowSet { name: string; items: number[]; price: number }
 
 /** uniques.json, written by deploy/uniques/build.py: the classes with their own skill uniques, every unique and the
  * shadow gear sets. */
-export interface UniqueData { classes: string[]; uniques: UniqueEntry[]; shadowSets: ShadowSet[] }
+export interface UniqueData {
+  classes: string[];
+  uniques: UniqueEntry[];
+  shadowSets: ShadowSet[];
+  /** Each set piece's tier, by item ID. */
+  setTiers: Record<number, number>;
+}
 
 export const loadUniques = (): UniqueData =>
   JSON.parse(readFileSync(new URL("./uniques.json", import.meta.url), "utf8")) as UniqueData;

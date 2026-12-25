@@ -46,7 +46,7 @@ OnAreaLoot:
 // the loot filter the character uses, one of the account's (Loot Filters below). src/map/pc.cpp (pc_lootgear) reads
 // Loot<kind>Keep, the fewest bonuses a kept piece has (.KeepNone keeps none), and Loot<kind>Rest, which salvages the
 // rest at 0, leaves it on the ground at 1 and hides it there at 2, for the kinds in .@var$; LootUnique, set to salvage
-// logged set items and uniques at rank 5; LootClickKeep, which keeps the pieces the player clicks as they are; the keep
+// uniques and set items at rank 5; LootClickKeep, which keeps the pieces the player clicks as they are; the keep
 // list (S_KeepList); and the item settings (S_Items). All four kinds of gear sets those at once.
 OnLootFilter:
 	freeloop(1);	// for the long menus, and S_ItemFind's search
@@ -85,7 +85,7 @@ OnLootFilter:
 				.@does$ = "keep " + .@keep + "+, " + .@rest$ + " rest";
 			.@menu$ += .@name$[.@i] + " - ^0000FF" + .@does$ + "^000000:";
 		}
-		.@menu$ += "Uniques & sets - ^0000FF" + (LootUnique ? "dust rank 5 & logged" : "keep all") + "^000000:";
+		.@menu$ += "Uniques & sets - ^0000FF" + (LootUnique ? "dust rank 5" : "keep all") + "^000000:";
 		.@menu$ += "Clicked loot - ^0000FF" + (LootClickKeep ? "keep all" : "filter it") + "^000000:";
 		.@wanted = callsub(S_KeepCount);
 		.@menu$ += "Keep list - ^0000FF" + .@wanted + (.@wanted == 1 ? " bonus" : " bonuses") + "^000000:";
@@ -107,11 +107,11 @@ OnLootFilter:
 		}
 		mes "[Loot Filter]";
 		if (.@q == .@kinds) {
-			mes "Uniques and set items: keep them all, or salvage uniques at rank 5 and set items the Collector has "
-				+ "already logged? Salvaging turns them into Shard Dust.";
+			mes "Uniques and set items: keep them all, or salvage the ones at rank 5? Salvaging turns them into "
+				+ "Shard Dust.";
 			mes "^FF0000There's no getting them back, even for another character to wear.^000000";
 			next;
-			LootUnique = select("Keep them all:Dust rank 5 and logged ones") - 1;
+			LootUnique = select("Keep them all:Dust the ones at rank 5") - 1;
 			callfunc "F_LootSave";
 			continue;
 		}

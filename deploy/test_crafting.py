@@ -144,14 +144,21 @@ class CraftingTests(unittest.TestCase):
     def test_unique_ranks_should_agree_in_the_engine_the_scripts_and_the_portal_when_given_their_settings(self):
         engine = (crafting.ROOT / 'src/map/pc.cpp').read_text(encoding='utf-8')
         bonus = int(re.search(r'UNIQUE_RANK_BONUS = (\d+);', engine)[1])
+        set_bonus = int(re.search(r'SET_RANK_BONUS = (\d+);', engine)[1])
         most = int(re.search(r'UNIQUE_RANK_MOST = (\d+);', engine)[1])
-        self.assertIn(f'100 + {bonus} * callfunc("F_UniqueRank", getarg(0));',
+        self.assertIn(f'ITEMINFO_TYPE) != IT_SHADOWGEAR ? {set_bonus} : {bonus};',
                       (crafting.CUSTOM / 'bonuses.txt').read_text(encoding='utf-8'))
         collector = (crafting.CUSTOM / 'collections.txt').read_text(encoding='utf-8')
         self.assertIn(f'callfunc("F_UniqueRank", .@id) < {most};', collector)
-        self.assertIn(f"raises the unique's own bonuses by {bonus}%", collector)
-        self.assertIn(f'{bonus} * .@rank + "% on every copy', collector)
-        self.assertIn(f'UNIQUE_RANKS = {{ most: {most}, bonus: {bonus} }};',
+        self.assertIn(f'by {bonus}% for uniques and shadow gear, and "\n\t\t+ "by {set_bonus}% for other set pieces.',
+                      collector)
+        # Regional Albums have IDs among the set pieces', but no tier.
+        self.assertIn('$@LootGear[.@id]', collector[collector.index('F_CanRank\t{'):].split('\n}')[0])
+        # Shadow gear's own branch has to set the scale too, or its ranks do nothing.
+        shadow = (crafting.ROOT / 'src/map/status.cpp').read_text(encoding='utf-8')
+        shadow = shadow[shadow.index('type == IT_SHADOWGEAR ) { // Shadow System'):]
+        self.assertIn('current_refine_scale = pc_refine_scale( sd,', shadow[:shadow.index('run_script(')])
+        self.assertIn(f'UNIQUE_RANKS = {{ most: {most}, bonus: {bonus}, set: {set_bonus} }};',
                       (crafting.ROOT / 'portal/src/calc/status.ts').read_text(encoding='utf-8'))
 
     def test_gear_steps_should_take_their_bands_stone_and_level_when_given_the_steps_file(self):

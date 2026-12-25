@@ -1,11 +1,13 @@
 import { readFileSync } from "node:fs";
 import { slotCards, STAT_NAMES } from "./accountViews.ts";
 import type { GearStep } from "./calc/game.ts";
-import { firstStep, refineScale as scaleAt, rolledScaleMax, stepScale, stepStats, UNIQUE_RANKS } from "./calc/status.ts";
+import {
+  firstStep, rankBonus, refineScale as scaleAt, refineScales, rolledScaleMax, stepScale, stepStats, UNIQUE_RANKS,
+} from "./calc/status.ts";
 import { type Database, type DbItem, plainLine } from "./database.ts";
 import { GEAR_LOCKER } from "./lockers.ts";
 import type { AccountCharacter, ItemHolding, ItemStack } from "./store.ts";
-import type { UniqueEntry } from "./uniques.ts";
+import type { UniqueData } from "./uniques.ts";
 
 /** A family of bonuses as bonuses.txt adds it. */
 export interface AffixFamily {
@@ -115,11 +117,11 @@ export interface GearReview {
   /** Its bonuses, each with the best value shards give at the tier it rolls at (null when that isn't known or it has
    * none). */
   bonuses: { option: number; value: number; best: number | null }[];
-  /** The percentage its refine and gear step scale its own bonuses by (refineScale), 0 when they don't, and its rolled
-   * or fused ones by. */
+  /** The percentage its refine, gear step and rank scale its own bonuses by (refineScale), 0 when they don't, and its
+   * rolled or fused ones by. */
   scale: number;
   rolledScale: number;
-  /** The account's rank for a unique, which both count; 0 for none. */
+  /** The account's rank for a unique or set piece; 0 for none. */
   rank: number;
   /** The corruption's [option, value], when it has one. */
   corruption: [number, number] | null;
@@ -148,7 +150,7 @@ export const rollTier = (data: CraftingData, tier: number, level: number, step =
 
 /** A worn item's tier, bonuses, corruption and card slots, as the Artisan's menus read them (crafting.txt), for a
  * character of level `playerLevel` (with none, its bonuses roll at the item's own tier, as F_RollTier's do with no
- * player) whose account has the unique at `rank`. */
+ * player) whose account has the unique or set piece at `rank`. */
 export function reviewGear(data: CraftingData, db: Database, stack: ItemStack, playerLevel = Infinity, rank = 0):
   GearReview {
   const original = originalOf(data, stack.itemId);
@@ -163,35 +165,45 @@ export function reviewGear(data: CraftingData, db: Database, stack: ItemStack, p
     return { option, value, best };
   });
   const level = db.item.get(original)?.level ?? 0;
-  const stepped = stepScale(data.steps, original, level, stack.step, rank);
+  const stepped = stepScale(data.steps, original, level, stack.step, ranked(db, original, rank));
   const scale = Math.trunc((refineScale(data, stack.itemId, stack.refine) || (stepped > 100 ? 100 : 0)) * stepped / 100);
   const most = rolledScaleMax(original, level);
   return { fixed, unique: within(original, data.uniques), tier, rolls, bonuses, corruption,
-    scale, rolledScale: Math.min(scale, most === 100 ? 100 : Math.trunc(most * stepped / 100)),
+    scale, rolledScale: refineScales(original)
+      ? Math.min(scale, most === 100 ? 100 : Math.trunc(most * stepped / 100)) : 0,
     rank, canSocket: data.socketable.includes(stack.itemId) };
 }
 
-/** An account's rank for a unique or a copy of one, from its #UniqueRank (F_UniqueRank). */
+/** The percentage `rank` adds to an item's own bonuses. */
+const ranked = (db: Database, original: number, rank: number) =>
+  rankBonus(original, db.item.get(original)?.type ?? "") * rank;
+
+/** An account's rank for a unique, a set piece or a copy of one, from its #UniqueRank (F_UniqueRank). */
 export const uniqueRank = (data: CraftingData, ranks: number[], itemId: number) =>
   ranks[originalOf(data, itemId) - data.uniques[0]] ?? 0;
 
-/** A carried unique that can be given up for its next rank: the unique, that rank and the Shard Dust it takes. */
-export interface RankSpare { stack: ItemStack; unique: number; rank: number; dust: number }
+/** A unique or set piece that can be given up for its next rank: where the copy is, the item it counts as (`unique`),
+ * that rank, the Shard Dust it takes and the percentage it brings the item's rank bonus to. */
+export interface RankSpare { stack: ItemStack; where: string; unique: number; rank: number; dust: number; bonus: number }
 
-/** The carried uniques that can raise a rank (F_RankSpare), one of any that are alike. `uniques` has their tiers. */
-export function rankSpares(data: CraftingData, uniques: UniqueEntry[], inventory: ItemStack[], ranks: number[]) {
-  const spares = inventory.flatMap((stack): RankSpare[] => {
+/** Items in one place, such as "Kafra storage", in the order F_FindSpares searches the places. */
+export interface ItemPlace { where: string; items: ItemStack[] }
+
+/** The uniques and set pieces in an account's `places` that can raise a rank (F_FindSpares), and of any that are alike,
+ * the first. */
+export function rankSpares(data: CraftingData, db: Database, { uniques, setTiers }: UniqueData, places: ItemPlace[],
+  ranks: number[]) {
+  const spares = places.flatMap(({ where, items }) => items.flatMap((stack): RankSpare[] => {
     const unique = originalOf(data, stack.itemId);
     const rank = uniqueRank(data, ranks, unique) + 1;
-    const tier = uniques.find((entry) => entry.id === unique)?.tier;
+    const tier = setTiers[unique] ?? uniques.find((entry) => entry.id === unique)?.tier;
     return tier && stack.identified && !isUsed(stack) && rank <= UNIQUE_RANKS.most
-      ? [{ stack, unique, rank, dust: data.rankDust * tier * rank }] : [];
-  });
-  return [...new Map(spares.map((spare) => [spareKey(spare), spare])).values()];
+      ? [{ stack, where, unique, rank, dust: data.rankDust * tier * rank, bonus: ranked(db, unique, rank) }] : [];
+  }));
+  return spares.filter((spare, i) => spares.findIndex((other) => spareKey(other) === spareKey(spare)) === i);
 }
 
-/** What tells a spare unique from others: the item, the rank it raises to and its bonuses, as F_WebUniqueRank takes
- * them. */
+/** What tells a spare from others: the item, the rank it raises to and its bonuses, as F_WebUniqueRank takes them. */
 export const spareKey = ({ stack, rank }: Pick<RankSpare, "stack" | "rank">) =>
   `${stack.itemId},${rank},${entryBonuses(stack)}`;
 
@@ -315,9 +327,9 @@ function changeAmounts(text: string, change: (amount: number) => [amount: number
 /**
  * An item's own effects: every bonus line of its description. On an item whose refine scales its bonuses by `scale`
  * percent, each amount its script's bonuses give that refining raises (data.refine.amounts) comes with its refined
- * value. A bonus for each refine level, base level or base stat comes as what it gives `wearer` at +`refine`, which for
- * a card is the refine of the gear it's in. Amounts only words give ("Immune"), amounts worked out as you play, and
- * kill effects' buffs, which refining doesn't raise, stay as written.
+ * value, except its set's, which keep theirs. A bonus for each refine level, base level or base stat comes as what it
+ * gives `wearer` at +`refine`, which for a card is the refine of the gear it's in. Amounts only words give ("Immune"),
+ * amounts worked out as you play, and kill effects' buffs, which refining doesn't raise, stay as written.
  */
 export function ownEffects(data: CraftingData, item: DbItem, scale: number, refine = 0, wearer = NOBODY): GearEffect[] {
   const raised = scale ? data.refine.amounts[originalOf(data, item.id)] ?? [] : [];
@@ -336,7 +348,12 @@ export function ownEffects(data: CraftingData, item: DbItem, scale: number, refi
       ? known.find(({ name }) => /^For each/.test(name)) : undefined;
     return { when: known.filter((one) => one !== each).map(({ name }) => `${name}: `).join(""), on,
       parts: changeAmounts(body, (amount) => {
-        if (each) return [amount * each.times!, /Refine/.test(each.name) ? amount * each.times! : 0];
+        if (each) {
+          const total = amount * each.times!;
+          const refined = raised.includes(Math.abs(amount)) ? scaleAmount(total, scale) : total;
+          return [refined, /Refine/.test(each.name) ? refined : 0];
+        }
+        if (known.some(({ name }) => /pieces/.test(name))) return undefined;
         if (!raised.includes(Math.abs(amount))) return undefined;
         const refined = scaleAmount(amount, scale);
         return [refined, refined - amount];
@@ -687,7 +704,7 @@ export function reforgeReview(data: CraftingData, db: Database, stack: ItemStack
   const half = (best[gearKind(item)] ?? 0) >= to.step;
   const full = to.stones - (to.step === GIANTS.step && best[GIANTS.favor] ? 1 : 0);
   const tier = itemTier(data, db, original, stack.step);
-  const own = (step: number) => stepScale(data.steps, original, item.level ?? 0, step, rank);
+  const own = (step: number) => stepScale(data.steps, original, item.level ?? 0, step, ranked(db, original, rank));
   const stats = (step: number) => stepStats(data.steps, original, item.level ?? 0, step);
   return { to, half, level: Math.max(item.level ?? 0, to.level), stones: half ? Math.trunc(to.stones / 2) : full,
     stats: [stats(stack.step), stats(to.step)], own: fixed ? [own(stack.step), own(to.step)] : null,

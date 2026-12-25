@@ -4374,7 +4374,9 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 			}
 		} else if( sd->inventory_data[index]->type == IT_SHADOWGEAR ) { // Shadow System
 			if (sd->inventory_data[index]->script && (pc_has_permission(sd,PC_PERM_USE_ALL_EQUIPMENT) || !itemdb_isNoEquip(sd->inventory_data[index],sd->m))) {
+				current_refine_scale = pc_refine_scale( sd, sd->inventory.u.items_inventory[index].equip );
 				run_script(sd->inventory_data[index]->script,0,sd->id,0);
+				current_refine_scale = 0;
 				if( !calculating )
 					return 1;
 			}

@@ -444,18 +444,28 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   app.get("/relics", (c) => showRelics(c));
 
-  /** The account's rank for each unique it has raised (#UniqueRank). */
+  /** The account's rank for each unique and set piece it has raised (#UniqueRank). */
   const uniqueRanks = async (accountId: number) =>
     (await store.accountNumbers(accountId, ["#UniqueRank"])).get("#UniqueRank") ?? [];
 
-  /** The account's own character with an ID or, with none asked for, the one chosenCharacter picks, with the uniques it
-   * carries that can raise a rank. */
+  /** The account's own character with an ID or, with none asked for, the one chosenCharacter picks, with the uniques and
+   * set pieces it can raise a rank with, wherever the account has them. */
   const loadSpares = async (c: Context<Env>, accountId: number, charId?: number | null) => {
-    const [characters, ranks] = await Promise.all([store.accountCharacters(accountId), uniqueRanks(accountId)]);
+    const [characters, ranks, lockers] = await Promise.all([store.accountCharacters(accountId), uniqueRanks(accountId),
+      store.accountLockers(accountId)]);
     const character = charId === undefined ? chosenCharacter(c, characters)
       : characters.find((ch) => ch.charId === charId) ?? null;
-    const inventory = character ? await store.characterItems(accountId, character.charId, "inventory") : [];
-    return { characters, character, spares: rankSpares(crafting, uniques.uniques, inventory, ranks),
+    // In the order F_FindSpares searches: what the character carries, storage, then the other characters.
+    const carried = (ch: AccountCharacter, places: ("inventory" | "cart")[]) => places.map(async (place) =>
+      ({ where: `${ch.name}'s ${place === "cart" ? "cart" : "bag"}`,
+        items: await store.characterItems(accountId, ch.charId, place) }));
+    const stored = async (where: string, id: number) => ({ where, items: await store.storageItems(accountId, id) });
+    const others = characters.filter((ch) => ch !== character);
+    const places = !character ? [] : await Promise.all([...carried(character, ["inventory", "cart"]),
+      stored("Kafra storage", 0), stored("the Gear Locker", GEAR_LOCKER),
+      ...lockers.filter(({ id }) => id !== GARDEN_CHEST).map(({ id, name }) => stored(name, id)),
+      ...others.flatMap((ch) => carried(ch, ["inventory"])), ...others.flatMap((ch) => carried(ch, ["cart"]))]);
+    return { characters, character, spares: rankSpares(crafting, database, uniques, places, ranks),
       rank: (id: number) => uniqueRank(crafting, ranks, id) };
   };
 

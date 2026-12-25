@@ -178,6 +178,12 @@ test("runScript_ShouldReadTheRefine_WhenAConditionChecksIt", () => {
   assert.deepEqual(runScript(source, { ...CONTEXT, refine: 6 }).bonuses.map((call) => call.name), ["bAddRace"]);
 });
 
+test("runScript_ShouldMarkTheBonusesAsFixed_WhenTheyFollowANorefinescale", () => {
+  const result = runScript("bonus bMaxHPrate,5; norefinescale; bonus bDef,20;", CONTEXT);
+  assert.deepEqual(result.bonuses.map(({ name, fixed }) => [name, fixed]), [["bMaxHPrate", undefined], ["bDef", true]]);
+  assert.deepEqual(result.unscored, []);
+});
+
 test("runScript_ShouldSetBonusesAside_WhenTheConditionIsUnknown", () => {
   const result = runScript("if (getmapflag(\"prontera\", mf_pvp)) bonus bStr,5;", CONTEXT);
   assert.equal(result.bonuses.length, 0);
@@ -1275,6 +1281,11 @@ test("characterBuild_ShouldRaiseAUniquesOwnBonuses_WhenTheAccountHasRankedItUp",
   const socketed = game.data.items.find((item) => item.original === game.item(61288).aegis)!.id;
   assert.equal(maxHp(ranks, socketed), 220);
   assert.equal(maxHp(ranks, socketed, 4), maxHp(ranks, 61288, 4));
+  // Rank 5 adds 10% to shadow gear, such as +10 Warcry Shadow Armor's Max HP +1000, and 50% to other set pieces, such as
+  // the Brawler's Shirt's Max HP +100.
+  ranks[1023] = ranks[1047] = 5;
+  assert.equal(maxHp(ranks, 62047, 10), 1100);
+  assert.equal(maxHp(ranks, 62023), 150);
 });
 
 test("collectBonuses_ShouldCompleteASet_WhenAPieceIsASocketedCopy", () => {

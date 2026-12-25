@@ -35255,6 +35255,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,1;
+      norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
       if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; }
       if (.@n >= 3) { bonus bAllStats,2; }
@@ -35273,6 +35274,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee,3;
+      norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
       if (!isequipped(62001)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } }
   - Id: 62003
@@ -35294,6 +35296,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHP,50;
+      norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
       if (!isequipped(62001) && !isequipped(62002)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } }
   - Id: 62004
@@ -35334,6 +35337,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bCritical,5;
+      norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
       if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; }
   - Id: 62005
@@ -35372,6 +35376,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,10;
+      norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
       if (!isequipped(62004)) { if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; } }
   - Id: 61044
@@ -35940,6 +35945,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,5;
+      norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
       if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; }
       if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; }
@@ -35963,6 +35969,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Wind,20;
+      norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
       if (!isequipped(62006)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } }
   - Id: 62008
@@ -35985,6 +35992,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2;
+      norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
       if (!isequipped(62006) && !isequipped(62007)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } }
   - Id: 62009
@@ -36008,6 +36016,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bAddRace,RC_Undead,5;
+      norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
       if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; }
       if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; }
@@ -36024,7 +36033,9 @@ Body:
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
+      bonus bMdef,3;
       skill "AL_RUWACH",1;
+      norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
       if (!isequipped(62009)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } }
   - Id: 62011
@@ -36047,6 +36058,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Dark,10;
+      norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
       if (!isequipped(62009) && !isequipped(62010)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } }
   - Id: 62012
@@ -36065,6 +36077,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bHit,5;
+      norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
       if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; }
       if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; }
@@ -36082,6 +36095,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bLongAtkRate,3;
+      norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
       if (!isequipped(62012)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } }
   - Id: 62014
@@ -36116,6 +36130,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2;
+      norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
       if (!isequipped(62012) && !isequipped(62013)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } }
   - Id: 62015
@@ -36138,6 +36153,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bCritical,3;
+      norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
       if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; }
       if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; }
@@ -36161,6 +36177,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee,5;
+      norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
       if (!isequipped(62015)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } }
   - Id: 62017
@@ -36195,6 +36212,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2;
+      norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
       if (!isequipped(62015) && !isequipped(62016)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } }
   - Id: 62018
@@ -36218,6 +36236,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Water,10;
+      norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
       if (.@n >= 2) { bonus bMaxHPrate,8; }
       if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; }
@@ -36242,6 +36261,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,5;
+      norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
       if (!isequipped(62018)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
   - Id: 62020
@@ -36265,6 +36285,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bDef,2;
+      norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
       if (!isequipped(62018) && !isequipped(62019)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
   - Id: 62021
@@ -36299,6 +36320,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bVit,2;
+      norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
       if (!isequipped(62018) && !isequipped(62019) && !isequipped(62020)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
 
@@ -36431,6 +36453,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,10;
+      norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
       if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; }
       if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; }
@@ -36449,6 +36472,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHP,100;
+      norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
       if (!isequipped(62022)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } }
   - Id: 62024
@@ -36466,6 +36490,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2;
+      norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
       if (!isequipped(62022) && !isequipped(62023)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } }
   - Id: 62025
@@ -36484,6 +36509,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bInt,2;
+      norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
       if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; }
       if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; }
@@ -36502,6 +36528,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxSP,40;
+      norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
       if (!isequipped(62025)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } }
   - Id: 62027
@@ -36519,6 +36546,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bDex,2;
+      norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
       if (!isequipped(62025) && !isequipped(62026)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } }
   - Id: 62028
@@ -36550,6 +36578,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bDex,2;
+      norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
       if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; }
       if (.@n >= 3) { bonus bSpeedAddRate,10; }
@@ -36568,6 +36597,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee,5;
+      norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
       if (!isequipped(62028)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
   - Id: 62030
@@ -36602,6 +36632,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2;
+      norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
       if (!isequipped(62028) && !isequipped(62029)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
   - Id: 62059
@@ -36624,6 +36655,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,5;
+      norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
       if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; }
       if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; }
@@ -36647,6 +36679,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMdef,5;
+      norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
       if (!isequipped(62059)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
   - Id: 62061
@@ -36669,6 +36702,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bVit,3;
+      norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
       if (!isequipped(62059) && !isequipped(62060)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
   - Id: 62062
@@ -36691,6 +36725,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,10; bonus bMatk,10;
+      norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
       if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; }
       if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; }
@@ -36714,6 +36749,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Fire,10;
+      norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
       if (!isequipped(62062)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
   - Id: 62064
@@ -36736,6 +36772,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2; bonus bDex,2;
+      norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
       if (!isequipped(62062) && !isequipped(62063)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
   - Id: 62065
@@ -36758,6 +36795,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Fire,10;
+      norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
       if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; }
       if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; }
@@ -36781,6 +36819,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,4;
+      norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
       if (!isequipped(62065)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
   - Id: 62067
@@ -36803,6 +36842,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bStr,2; bonus bInt,2;
+      norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
       if (!isequipped(62065) && !isequipped(62066)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
   - Id: 62068
@@ -36825,6 +36865,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubRace,RC_Plant,10;
+      norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
       if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; }
       if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; }
@@ -36848,6 +36889,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,4;
+      norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
       if (!isequipped(62068)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
   - Id: 62070
@@ -36870,6 +36912,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2; bonus bVit,2;
+      norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
       if (!isequipped(62068) && !isequipped(62069)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
   - Id: 62031
@@ -36899,6 +36942,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bStr,3;
+      norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
       if (.@n >= 2) { bonus bAtkRate,8; }
       if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; }
@@ -36929,6 +36973,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,20;
+      norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
       if (!isequipped(62031)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
   - Id: 62033
@@ -36951,6 +36996,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bCritical,5;
+      norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
       if (!isequipped(62031) && !isequipped(62032)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
   - Id: 62034
@@ -36972,6 +37018,7 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bCritAtkRate,10;
+      norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
       if (!isequipped(62031) && !isequipped(62032) && !isequipped(62033)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
   - Id: 62035
@@ -36999,6 +37046,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bInt,3;
+      norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
       if (.@n >= 2) { bonus bMatkRate,8; }
       if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; }
@@ -37034,6 +37082,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxSPrate,10;
+      norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
       if (!isequipped(62035)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
   - Id: 62037
@@ -37057,6 +37106,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMdef,5;
+      norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
       if (!isequipped(62035) && !isequipped(62036)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
   - Id: 62038
@@ -37077,6 +37127,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bInt,2; bonus bDex,2;
+      norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
       if (!isequipped(62035) && !isequipped(62036) && !isequipped(62037)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
   - Id: 62039
@@ -37100,6 +37151,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bVit,3;
+      norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
       if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; }
       if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; }
@@ -37124,6 +37176,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,8;
+      norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
       if (!isequipped(62039)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
   - Id: 62041
@@ -37154,6 +37207,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Neutral,5;
+      norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
       if (!isequipped(62039) && !isequipped(62040)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
   - Id: 62042
@@ -37175,6 +37229,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bStr,3;
+      norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
       if (!isequipped(62039) && !isequipped(62040) && !isequipped(62041)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
   - Id: 62043
@@ -37197,6 +37252,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee,10;
+      norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
       if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; }
       if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; }
@@ -37221,6 +37277,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,3;
+      norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
       if (!isequipped(62043)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
   - Id: 62045
@@ -37243,6 +37300,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee2,3;
+      norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
       if (!isequipped(62043) && !isequipped(62044)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
   - Id: 62046
@@ -37263,6 +37321,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2; bonus bLuk,3;
+      norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
       if (!isequipped(62043) && !isequipped(62044) && !isequipped(62045)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
   - Id: 62047
@@ -37279,6 +37338,7 @@ Body:
       bonus bMaxHP,100*getrefine();
       bonus bAtkRate,getrefine();
       bonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();
+      norefinescale;
       .@n = isequipped(62047) + isequipped(62048) + isequipped(62049);
       if (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; }
   - Id: 62048
@@ -37295,6 +37355,7 @@ Body:
       bonus bMaxHP,100*getrefine();
       bonus bAtkRate,getrefine();
       bonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();
+      norefinescale;
       .@n = isequipped(62047) + isequipped(62048) + isequipped(62049);
       if (!isequipped(62047)) { if (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; } }
   - Id: 62049
@@ -37311,6 +37372,7 @@ Body:
       bonus bMaxHP,100*getrefine();
       bonus bAtkRate,getrefine();
       bonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();
+      norefinescale;
       .@n = isequipped(62047) + isequipped(62048) + isequipped(62049);
       if (!isequipped(62047) && !isequipped(62048)) { if (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; } }
   - Id: 62050
@@ -37329,6 +37391,7 @@ Body:
       bonus bDelayrate,-getrefine();
       bonus bMatkRate,getrefine(); bonus bInt,2*getrefine();
       bonus bMatk,4*getrefine();
+      norefinescale;
       .@n = isequipped(62050) + isequipped(62051) + isequipped(62052);
       if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; }
   - Id: 62051
@@ -37347,6 +37410,7 @@ Body:
       bonus bDelayrate,-getrefine();
       bonus bMatkRate,getrefine(); bonus bInt,2*getrefine();
       bonus bMatk,4*getrefine();
+      norefinescale;
       .@n = isequipped(62050) + isequipped(62051) + isequipped(62052);
       if (!isequipped(62050)) { if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; } }
   - Id: 62052
@@ -37365,6 +37429,7 @@ Body:
       bonus bDelayrate,-getrefine();
       bonus bMatkRate,getrefine(); bonus bInt,2*getrefine();
       bonus bMatk,4*getrefine();
+      norefinescale;
       .@n = isequipped(62050) + isequipped(62051) + isequipped(62052);
       if (!isequipped(62050) && !isequipped(62051)) { if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; } }
   - Id: 62053
@@ -37380,6 +37445,7 @@ Body:
     Script: |
       bonus bMaxHP,200*getrefine();
       bonus bMaxHPrate,getrefine();
+      norefinescale;
       .@n = isequipped(62053) + isequipped(62054) + isequipped(62055);
       if (.@n >= 3) { bonus bMaxHPrate,10; }
   - Id: 62054
@@ -37396,6 +37462,7 @@ Body:
       bonus bMaxHP,200*getrefine();
       bonus bMaxHPrate,getrefine();
       bonus bDef,5*getrefine();
+      norefinescale;
       .@n = isequipped(62053) + isequipped(62054) + isequipped(62055);
       if (!isequipped(62053)) { if (.@n >= 3) { bonus bMaxHPrate,10; } }
   - Id: 62055
@@ -37412,6 +37479,7 @@ Body:
       bonus bMaxHP,200*getrefine();
       bonus bMaxHPrate,getrefine();
       bonus bMdef,2*getrefine();
+      norefinescale;
       .@n = isequipped(62053) + isequipped(62054) + isequipped(62055);
       if (!isequipped(62053) && !isequipped(62054)) { if (.@n >= 3) { bonus bMaxHPrate,10; } }
   - Id: 62056
@@ -37429,6 +37497,7 @@ Body:
       bonus bHealPower,2*getrefine();
       bonus bMaxHPrate,getrefine();
       bonus2 bSubEle,Ele_All,2*getrefine();
+      norefinescale;
       .@n = isequipped(62056) + isequipped(62057) + isequipped(62058);
       if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; }
   - Id: 62057
@@ -37446,6 +37515,7 @@ Body:
       bonus bMaxHPrate,getrefine();
       bonus bHealPower,getrefine();
       bonus bNearAtkDef,2*getrefine();
+      norefinescale;
       .@n = isequipped(62056) + isequipped(62057) + isequipped(62058);
       if (!isequipped(62056)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; } }
   - Id: 62058
@@ -37463,6 +37533,7 @@ Body:
       bonus bMaxHPrate,getrefine();
       bonus bHealPower,getrefine();
       bonus bLongAtkDef,2*getrefine();
+      norefinescale;
       .@n = isequipped(62056) + isequipped(62057) + isequipped(62058);
       if (!isequipped(62056) && !isequipped(62057)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; } }
   # End of sets.
@@ -83600,6 +83671,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,1;
+      norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
       if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; }
       if (.@n >= 3) { bonus bAllStats,2; }
@@ -83621,6 +83693,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,1;
+      norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
       if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; }
       if (.@n >= 3) { bonus bAllStats,2; }
@@ -83641,6 +83714,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee,3;
+      norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
       if (!isequipped(62001)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } }
   - Id: 690022
@@ -83660,6 +83734,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee,3;
+      norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
       if (!isequipped(62001)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } }
   - Id: 690031
@@ -83683,6 +83758,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHP,50;
+      norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
       if (!isequipped(62001) && !isequipped(62002)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } }
   - Id: 690032
@@ -83706,6 +83782,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHP,50;
+      norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
       if (!isequipped(62001) && !isequipped(62002)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } }
   - Id: 690041
@@ -83748,6 +83825,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bCritical,5;
+      norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
       if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; }
   - Id: 690042
@@ -83790,6 +83868,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bCritical,5;
+      norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
       if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; }
   - Id: 690043
@@ -83832,6 +83911,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bCritical,5;
+      norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
       if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; }
   - Id: 690044
@@ -83874,6 +83954,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bCritical,5;
+      norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
       if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; }
   - Id: 690051
@@ -83914,6 +83995,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,10;
+      norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
       if (!isequipped(62004)) { if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; } }
   - Id: 690052
@@ -83954,6 +84036,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,10;
+      norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
       if (!isequipped(62004)) { if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; } }
   - Id: 690053
@@ -83994,6 +84077,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,10;
+      norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
       if (!isequipped(62004)) { if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; } }
   - Id: 690054
@@ -84034,6 +84118,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,10;
+      norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
       if (!isequipped(62004)) { if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; } }
   - Id: 680442
@@ -85675,6 +85760,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,5;
+      norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
       if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; }
       if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; }
@@ -85700,6 +85786,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,5;
+      norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
       if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; }
       if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; }
@@ -85725,6 +85812,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,5;
+      norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
       if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; }
       if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; }
@@ -85750,6 +85838,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Wind,20;
+      norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
       if (!isequipped(62006)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } }
   - Id: 690072
@@ -85774,6 +85863,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Wind,20;
+      norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
       if (!isequipped(62006)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } }
   - Id: 690081
@@ -85798,6 +85888,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2;
+      norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
       if (!isequipped(62006) && !isequipped(62007)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } }
   - Id: 690082
@@ -85822,6 +85913,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2;
+      norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
       if (!isequipped(62006) && !isequipped(62007)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } }
   - Id: 690091
@@ -85847,6 +85939,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bAddRace,RC_Undead,5;
+      norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
       if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; }
       if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; }
@@ -85873,6 +85966,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bAddRace,RC_Undead,5;
+      norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
       if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; }
       if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; }
@@ -85891,7 +85985,9 @@ Body:
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
+      bonus bMdef,3;
       skill "AL_RUWACH",1;
+      norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
       if (!isequipped(62009)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } }
   - Id: 690102
@@ -85909,7 +86005,9 @@ Body:
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
+      bonus bMdef,3;
       skill "AL_RUWACH",1;
+      norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
       if (!isequipped(62009)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } }
   - Id: 690111
@@ -85934,6 +86032,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Dark,10;
+      norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
       if (!isequipped(62009) && !isequipped(62010)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } }
   - Id: 690112
@@ -85958,6 +86057,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Dark,10;
+      norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
       if (!isequipped(62009) && !isequipped(62010)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } }
   - Id: 690121
@@ -85978,6 +86078,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bHit,5;
+      norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
       if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; }
       if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; }
@@ -85999,6 +86100,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bHit,5;
+      norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
       if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; }
       if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; }
@@ -86018,6 +86120,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bLongAtkRate,3;
+      norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
       if (!isequipped(62012)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } }
   - Id: 690132
@@ -86036,6 +86139,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bLongAtkRate,3;
+      norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
       if (!isequipped(62012)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } }
   - Id: 690141
@@ -86072,6 +86176,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2;
+      norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
       if (!isequipped(62012) && !isequipped(62013)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } }
   - Id: 690142
@@ -86108,6 +86213,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2;
+      norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
       if (!isequipped(62012) && !isequipped(62013)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } }
   - Id: 690151
@@ -86132,6 +86238,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bCritical,3;
+      norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
       if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; }
       if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; }
@@ -86157,6 +86264,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bCritical,3;
+      norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
       if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; }
       if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; }
@@ -86182,6 +86290,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee,5;
+      norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
       if (!isequipped(62015)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } }
   - Id: 690162
@@ -86206,6 +86315,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee,5;
+      norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
       if (!isequipped(62015)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } }
   - Id: 690163
@@ -86230,6 +86340,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee,5;
+      norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
       if (!isequipped(62015)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } }
   - Id: 690171
@@ -86266,6 +86377,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2;
+      norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
       if (!isequipped(62015) && !isequipped(62016)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } }
   - Id: 690172
@@ -86302,6 +86414,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2;
+      norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
       if (!isequipped(62015) && !isequipped(62016)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } }
   - Id: 690181
@@ -86327,6 +86440,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Water,10;
+      norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
       if (.@n >= 2) { bonus bMaxHPrate,8; }
       if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; }
@@ -86354,6 +86468,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Water,10;
+      norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
       if (.@n >= 2) { bonus bMaxHPrate,8; }
       if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; }
@@ -86380,6 +86495,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,5;
+      norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
       if (!isequipped(62018)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
   - Id: 690192
@@ -86404,6 +86520,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,5;
+      norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
       if (!isequipped(62018)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
   - Id: 690193
@@ -86428,6 +86545,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,5;
+      norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
       if (!isequipped(62018)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
   - Id: 690201
@@ -86453,6 +86571,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bDef,2;
+      norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
       if (!isequipped(62018) && !isequipped(62019)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
   - Id: 690202
@@ -86478,6 +86597,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bDef,2;
+      norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
       if (!isequipped(62018) && !isequipped(62019)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
   - Id: 690203
@@ -86503,6 +86623,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bDef,2;
+      norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
       if (!isequipped(62018) && !isequipped(62019)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
   - Id: 690211
@@ -86539,6 +86660,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bVit,2;
+      norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
       if (!isequipped(62018) && !isequipped(62019) && !isequipped(62020)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
   - Id: 690212
@@ -86575,6 +86697,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bVit,2;
+      norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
       if (!isequipped(62018) && !isequipped(62019) && !isequipped(62020)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
   - Id: 690221
@@ -86595,6 +86718,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,10;
+      norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
       if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; }
       if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; }
@@ -86616,6 +86740,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,10;
+      norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
       if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; }
       if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; }
@@ -86636,6 +86761,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHP,100;
+      norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
       if (!isequipped(62022)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } }
   - Id: 690232
@@ -86655,6 +86781,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHP,100;
+      norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
       if (!isequipped(62022)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } }
   - Id: 690233
@@ -86674,6 +86801,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHP,100;
+      norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
       if (!isequipped(62022)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } }
   - Id: 690241
@@ -86693,6 +86821,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2;
+      norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
       if (!isequipped(62022) && !isequipped(62023)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } }
   - Id: 690242
@@ -86712,6 +86841,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2;
+      norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
       if (!isequipped(62022) && !isequipped(62023)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } }
   - Id: 690251
@@ -86732,6 +86862,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bInt,2;
+      norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
       if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; }
       if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; }
@@ -86753,6 +86884,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bInt,2;
+      norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
       if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; }
       if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; }
@@ -86773,6 +86905,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxSP,40;
+      norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
       if (!isequipped(62025)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } }
   - Id: 690262
@@ -86792,6 +86925,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxSP,40;
+      norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
       if (!isequipped(62025)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } }
   - Id: 690271
@@ -86811,6 +86945,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bDex,2;
+      norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
       if (!isequipped(62025) && !isequipped(62026)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } }
   - Id: 690272
@@ -86830,6 +86965,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bDex,2;
+      norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
       if (!isequipped(62025) && !isequipped(62026)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } }
   - Id: 690281
@@ -86863,6 +86999,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bDex,2;
+      norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
       if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; }
       if (.@n >= 3) { bonus bSpeedAddRate,10; }
@@ -86897,6 +87034,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bDex,2;
+      norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
       if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; }
       if (.@n >= 3) { bonus bSpeedAddRate,10; }
@@ -86917,6 +87055,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee,5;
+      norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
       if (!isequipped(62028)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
   - Id: 690292
@@ -86936,6 +87075,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee,5;
+      norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
       if (!isequipped(62028)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
   - Id: 690293
@@ -86955,6 +87095,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee,5;
+      norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
       if (!isequipped(62028)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
   - Id: 690301
@@ -86991,6 +87132,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2;
+      norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
       if (!isequipped(62028) && !isequipped(62029)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
   - Id: 690302
@@ -87027,6 +87169,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2;
+      norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
       if (!isequipped(62028) && !isequipped(62029)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
   - Id: 690591
@@ -87051,6 +87194,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,5;
+      norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
       if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; }
       if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; }
@@ -87076,6 +87220,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,5;
+      norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
       if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; }
       if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; }
@@ -87101,6 +87246,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,5;
+      norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
       if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; }
       if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; }
@@ -87126,6 +87272,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMdef,5;
+      norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
       if (!isequipped(62059)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
   - Id: 690602
@@ -87150,6 +87297,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMdef,5;
+      norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
       if (!isequipped(62059)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
   - Id: 690611
@@ -87174,6 +87322,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bVit,3;
+      norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
       if (!isequipped(62059) && !isequipped(62060)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
   - Id: 690612
@@ -87198,6 +87347,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bVit,3;
+      norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
       if (!isequipped(62059) && !isequipped(62060)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
   - Id: 690621
@@ -87222,6 +87372,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,10; bonus bMatk,10;
+      norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
       if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; }
       if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; }
@@ -87247,6 +87398,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,10; bonus bMatk,10;
+      norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
       if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; }
       if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; }
@@ -87272,6 +87424,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,10; bonus bMatk,10;
+      norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
       if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; }
       if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; }
@@ -87297,6 +87450,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Fire,10;
+      norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
       if (!isequipped(62062)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
   - Id: 690632
@@ -87321,6 +87475,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Fire,10;
+      norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
       if (!isequipped(62062)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
   - Id: 690641
@@ -87345,6 +87500,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2; bonus bDex,2;
+      norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
       if (!isequipped(62062) && !isequipped(62063)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
   - Id: 690642
@@ -87369,6 +87525,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2; bonus bDex,2;
+      norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
       if (!isequipped(62062) && !isequipped(62063)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
   - Id: 690651
@@ -87393,6 +87550,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Fire,10;
+      norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
       if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; }
       if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; }
@@ -87418,6 +87576,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Fire,10;
+      norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
       if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; }
       if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; }
@@ -87443,6 +87602,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Fire,10;
+      norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
       if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; }
       if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; }
@@ -87468,6 +87628,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,4;
+      norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
       if (!isequipped(62065)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
   - Id: 690662
@@ -87492,6 +87653,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,4;
+      norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
       if (!isequipped(62065)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
   - Id: 690671
@@ -87516,6 +87678,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bStr,2; bonus bInt,2;
+      norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
       if (!isequipped(62065) && !isequipped(62066)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
   - Id: 690672
@@ -87540,6 +87703,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bStr,2; bonus bInt,2;
+      norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
       if (!isequipped(62065) && !isequipped(62066)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
   - Id: 690681
@@ -87564,6 +87728,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubRace,RC_Plant,10;
+      norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
       if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; }
       if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; }
@@ -87589,6 +87754,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubRace,RC_Plant,10;
+      norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
       if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; }
       if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; }
@@ -87614,6 +87780,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubRace,RC_Plant,10;
+      norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
       if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; }
       if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; }
@@ -87639,6 +87806,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,4;
+      norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
       if (!isequipped(62068)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
   - Id: 690692
@@ -87663,6 +87831,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,4;
+      norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
       if (!isequipped(62068)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
   - Id: 690701
@@ -87687,6 +87856,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2; bonus bVit,2;
+      norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
       if (!isequipped(62068) && !isequipped(62069)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
   - Id: 690702
@@ -87711,6 +87881,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2; bonus bVit,2;
+      norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
       if (!isequipped(62068) && !isequipped(62069)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
   - Id: 690311
@@ -87742,6 +87913,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bStr,3;
+      norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
       if (.@n >= 2) { bonus bAtkRate,8; }
       if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; }
@@ -87775,6 +87947,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bStr,3;
+      norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
       if (.@n >= 2) { bonus bAtkRate,8; }
       if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; }
@@ -87807,6 +87980,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,20;
+      norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
       if (!isequipped(62031)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
   - Id: 690322
@@ -87837,6 +88011,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,20;
+      norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
       if (!isequipped(62031)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
   - Id: 690323
@@ -87867,6 +88042,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,20;
+      norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
       if (!isequipped(62031)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
   - Id: 690331
@@ -87891,6 +88067,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bCritical,5;
+      norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
       if (!isequipped(62031) && !isequipped(62032)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
   - Id: 690332
@@ -87915,6 +88092,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bCritical,5;
+      norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
       if (!isequipped(62031) && !isequipped(62032)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
   - Id: 690341
@@ -87938,6 +88116,7 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bCritAtkRate,10;
+      norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
       if (!isequipped(62031) && !isequipped(62032) && !isequipped(62033)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
   - Id: 690342
@@ -87961,6 +88140,7 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bCritAtkRate,10;
+      norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
       if (!isequipped(62031) && !isequipped(62032) && !isequipped(62033)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
   - Id: 690351
@@ -87990,6 +88170,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bInt,3;
+      norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
       if (.@n >= 2) { bonus bMatkRate,8; }
       if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; }
@@ -88021,6 +88202,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bInt,3;
+      norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
       if (.@n >= 2) { bonus bMatkRate,8; }
       if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; }
@@ -88057,6 +88239,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxSPrate,10;
+      norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
       if (!isequipped(62035)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
   - Id: 690363
@@ -88091,6 +88274,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxSPrate,10;
+      norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
       if (!isequipped(62035)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
   - Id: 690372
@@ -88115,6 +88299,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMdef,5;
+      norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
       if (!isequipped(62035) && !isequipped(62036)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
   - Id: 690381
@@ -88137,6 +88322,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bInt,2; bonus bDex,2;
+      norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
       if (!isequipped(62035) && !isequipped(62036) && !isequipped(62037)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
   - Id: 690382
@@ -88159,6 +88345,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bInt,2; bonus bDex,2;
+      norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
       if (!isequipped(62035) && !isequipped(62036) && !isequipped(62037)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
   - Id: 690391
@@ -88184,6 +88371,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bVit,3;
+      norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
       if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; }
       if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; }
@@ -88211,6 +88399,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bVit,3;
+      norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
       if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; }
       if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; }
@@ -88237,6 +88426,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,8;
+      norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
       if (!isequipped(62039)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
   - Id: 690402
@@ -88261,6 +88451,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,8;
+      norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
       if (!isequipped(62039)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
   - Id: 690403
@@ -88285,6 +88476,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,8;
+      norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
       if (!isequipped(62039)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
   - Id: 690411
@@ -88317,6 +88509,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Neutral,5;
+      norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
       if (!isequipped(62039) && !isequipped(62040)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
   - Id: 690412
@@ -88349,6 +88542,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Neutral,5;
+      norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
       if (!isequipped(62039) && !isequipped(62040)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
   - Id: 690421
@@ -88372,6 +88566,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bStr,3;
+      norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
       if (!isequipped(62039) && !isequipped(62040) && !isequipped(62041)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
   - Id: 690422
@@ -88395,6 +88590,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bStr,3;
+      norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
       if (!isequipped(62039) && !isequipped(62040) && !isequipped(62041)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
   - Id: 690431
@@ -88419,6 +88615,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee,10;
+      norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
       if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; }
       if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; }
@@ -88445,6 +88642,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee,10;
+      norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
       if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; }
       if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; }
@@ -88471,6 +88669,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,3;
+      norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
       if (!isequipped(62043)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
   - Id: 690442
@@ -88495,6 +88694,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,3;
+      norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
       if (!isequipped(62043)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
   - Id: 690443
@@ -88519,6 +88719,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,3;
+      norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
       if (!isequipped(62043)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
   - Id: 690451
@@ -88543,6 +88744,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee2,3;
+      norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
       if (!isequipped(62043) && !isequipped(62044)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
   - Id: 690452
@@ -88567,6 +88769,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee2,3;
+      norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
       if (!isequipped(62043) && !isequipped(62044)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
   - Id: 690461
@@ -88589,6 +88792,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2; bonus bLuk,3;
+      norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
       if (!isequipped(62043) && !isequipped(62044) && !isequipped(62045)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
   - Id: 690462
@@ -88611,6 +88815,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2; bonus bLuk,3;
+      norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
       if (!isequipped(62043) && !isequipped(62044) && !isequipped(62045)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
   - Id: 740001

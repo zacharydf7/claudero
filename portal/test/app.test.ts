@@ -212,7 +212,7 @@ const UNIQUES: UniqueData = { classes: ["Rune Knight", "Shadow Chaser", "Genetic
   { id: 61010, tier: 1, skills: ["Mace Mastery"], classes: [], price: 100 },
   { id: 61503, tier: 5, skills: ["Feint Bomb"], classes: ["Shadow Chaser"], price: 525 },
   { id: 61587, tier: 6, skills: ["Hundred Spear"], classes: ["Rune Knight"], price: 600 },
-], shadowSets: [{ name: "Warcry Shadows", items: [62047, 62048], price: 200 }] };
+], shadowSets: [{ name: "Warcry Shadows", items: [62047, 62048], price: 200 }], setTiers: { 62059: 3 } };
 
 let nextCharId = 150000;
 /** A character at Paragon for the store, offline and never reset unless `fields` says otherwise. */
@@ -866,6 +866,27 @@ test("crafting_ShouldShowRefinedBonusesAndOwnEffects_WhenGivenARefinedUnique", a
   assert.match(body, /<span>MaxHP \+7% <span class="refined">\(\+2% from refining\)<\/span><\/span>/);
   assert.match(body,
     /<h4>Built-in effects<\/h4><ul class="bonus-list"><li><span>Knocks the wind out of anyone<\/span><\/li><\/ul>/);
+});
+
+test("crafting_ShouldNameWhatRaisedASetPiecesBonus_WhenItIsRefinedAndRankedUp", async (t) => {
+  t.after(() => [62048, 62059].forEach((id) => DATABASE.item.delete(id)));
+  const { get, signIn, store } = setup();
+  const piece = (id: number, type: string, bonus: string) => DATABASE.item.set(id, { id, name: `Set ${type}`, type,
+    weight: 1, description: ["^8A2BC2Tier 5 Set^000000", "Its story.", `^2E8B57${bonus}^000000`] });
+  piece(62048, "ShadowGear", "DEF +5 for each refine level");
+  piece(62059, "Armor", "DEF +10");
+  CRAFTING.refine.amounts[62059] = [10];
+  const ranks = Array(1060).fill(0);
+  ranks[1048] = ranks[1059] = 5;
+  store.accountNumberVars.set(2000000, new Map([["#UniqueRank", ranks]]));
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  const worn = async (itemId: number) => {
+    store.inventories.set(150000, [{ ...STACK, itemId, equip: 16, refine: 10 }]);
+    return (await get("/crafting", await signIn())).text();
+  };
+  // Refining raises shadow gear's bonuses, but not other set pieces'.
+  assert.match(await worn(62048), /DEF \+50 <span class="refined">\(\+50 from refining and rank 5\)/);
+  assert.match(await worn(62059), /DEF \+15 <span class="refined">\(\+5 from rank 5\)/);
 });
 
 test("crafting_ShouldShowTheWorkbenchBeforeAFoldedPouch_WhenSignedIn", async () => {
@@ -1546,6 +1567,23 @@ test("uniques_ShouldAskThenRaiseARankWithASpare_WhenACharacterCarriesOne", async
   await post("/uniques/rank", { char: "150000", spare: "61010,2,1:5 " }, cookie);
   assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["UniqueRank", "61010,2,1:5 "]]);
   assert.match(await (await get("/crafting", cookie)).text(), /Raise the [^<]+ to rank 2 with a spare copy/);
+});
+
+test("uniques_ShouldFindSparesInStorageAndOnOtherCharacters_WhenTheChosenOneCarriesNone", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, accountId: 2000000, charId: 150001, name: "Mule" }];
+  // Hive Warden's Mail in storage and on the other character, and a unique that the other character wears.
+  store.storages.set(2000000, [{ ...STACK, itemId: 62059 }, { ...STACK, itemId: CRAFTING.materials.dust, amount: 60 }]);
+  store.inventories.set(150001, [{ ...STACK, itemId: 62059 }, { ...STACK, itemId: 62059, options: [[1, 5]] },
+    { ...STACK, itemId: 61010, equip: 2 }]);
+  const listed = await (await get("/uniques?char=150000", cookie)).text();
+  assert.equal(listed.match(/Rank 1, 60 Shard Dust/g)?.length, 2);
+  assert.match(listed, /<td>Kafra storage<\/td>[^]*<td>Mule&#39;s bag<\/td>/);
+  const link = /href="(\/uniques\/rank[^"]+)"/.exec(listed)![1].replaceAll("&amp;", "&");
+  assert.match(await (await get(link, cookie)).text(), /spare copy from Kafra storage for good[^]*rank bonus to 10%/);
+  await post("/uniques/rank", { char: "150000", spare: "62059,1," }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[150000, "UniqueRank", "62059,1,"]]);
 });
 
 test("uniques_ShouldSellAShadowGearPieceAtItsSetPrice_WhenTheAccountHasTheMarks", async () => {

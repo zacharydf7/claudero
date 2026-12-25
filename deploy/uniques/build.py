@@ -388,10 +388,12 @@ def unique_tier_bonus(u, base):
 
 
 def set_script_lines(s, i):
-    """The script of the set's piece i: its own bonuses, then the set's, which only the lowest worn piece adds."""
+    """The script of the set's piece i: its own bonuses, then the set's, which only the lowest worn piece adds and which
+    its rank doesn't raise."""
     piece = s.pieces[i]
     lines = [script for _, script in piece.effects]
     ids = [p.id for p in s.pieces]
+    lines.append('norefinescale;')
     lines.append('.@n = %s;' % ' + '.join('isequipped(%d)' % n for n in ids))
     tiers = ['if (.@n >= %d) { %s }' % (n, ' '.join(script for _, script in bonuses if script))
              for n, bonuses in sorted(s.bonuses.items())]
@@ -808,7 +810,8 @@ def set_drops(text, ids_array, levels_array, drops):
 def write_loot():
     text = LOOT.read_text(encoding='utf-8')
     text = set_drops(text, 'Uniques', 'UniqueMinLevel', [(u.id, u.level) for u in UNIQUES])
-    text = set_drops(text, 'SetItems', 'SetItemMinLevel', [(p.id, s.level) for s in SETS if not s.crafted for p in s.pieces])
+    for crafted, arrays in ((False, ('SetItems', 'SetItemMinLevel')), (True, ('CraftedItems', 'CraftedItemLevel'))):
+        text = set_drops(text, *arrays, [(p.id, s.level) for s in SETS if s.crafted == crafted for p in s.pieces])
     exclusive = ''.join('\t.Exclusive[%d] = 1;\t// %s\n' % (u.id, u.name) for u in UNIQUES if u.exclusive)
     text = replace_between(text, '\t// Exclusive uniques, written by deploy/uniques/build.py.\n',
                            '\t// End of exclusive uniques.\n', exclusive)
@@ -1019,7 +1022,9 @@ def write_browser():
     shadow = shadow_pieces()
     data = {'classes': [job.replace('_', ' ') for job in TARGETS], 'uniques': sorted(entries, key=lambda e: e['id']),
             'shadowSets': [{'name': s.name, 'items': [p.id for p in s.pieces], 'price': SHADOW_PRICE}
-                           for s in SETS if s.pieces[0] in shadow]}
+                           for s in SETS if s.pieces[0] in shadow],
+            'setTiers': {item_id: tier(level) for arrays in (('SetItems', 'SetItemMinLevel'), ('CraftedItems', 'CraftedItemLevel'))
+                         for item_id, level in drop_pairs(LOOT.read_text(encoding='utf-8'), *arrays)}}
     BROWSER.write_text(json.dumps(data, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
 
 

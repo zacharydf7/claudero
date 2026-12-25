@@ -253,17 +253,36 @@ test("reviewGear_ShouldAddTheRankToTheGearStep_WhenGivenARankedUnique", () => {
   assert.equal(reviewGear(DATA, DB, { ...STACK, itemId: 680012, refine: 10 }, 50, 3).scale, 212);
 });
 
-test("rankSpares_ShouldListEachDifferentUnusedUniqueBelowTheTopRank_WhenGivenABag", () => {
+test("reviewGear_ShouldRaiseOnlyASetPiecesOwnBonuses_WhenGivenItsRank", () => {
+  // A set piece gains 10% a rank and nothing from refining; shadow gear gains a unique's 2%.
+  const mail = { ...DB.item.get(680012)!, id: 62059, type: "Armor", description: ["^8A2BC2Tier 3 Heroic Set: Hive Warden^000000",
+    "Its story.", "^2E8B57Max HP +5%^000000", "^777777Hive Warden's Mail^000000", "^2E8B572 pieces: Max HP +5%, DEF +20^000000"] };
+  const db = { ...DB, item: new Map(DB.item).set(62059, mail).set(62047, { ...mail, id: 62047, type: "ShadowGear" }) };
+  const review = reviewGear(DATA, db, { ...STACK, itemId: 62059, refine: 7, options: [[3, 5]] }, 50, 5);
+  assert.deepEqual([review.scale, review.rolledScale], [150, 0]);
+  assert.equal(reviewGear(DATA, db, { ...STACK, itemId: 62047, refine: 7 }, 50, 5).scale, 110);
+  const data = { ...DATA, refine: { ...DATA.refine, amounts: { 62059: [5] } } };
+  assert.deepEqual(ownEffects(data, mail, 150).map(effectText), ["Max HP +8%", "2 pieces: Max HP +5%, DEF +20"]);
+  const each = { ...mail, description: ["^8A2BC2Tier 5 Set^000000", "Its story.", "^2E8B57DEF +5 for each refine level^000000"] };
+  assert.deepEqual(ownEffects(data, each, 110, 10).map(effectText), ["DEF +55"]);
+});
+
+test("rankSpares_ShouldListEachDifferentUnusedSpareOnceWhereItIsFirst_WhenGivenAnAccountsPlaces", () => {
   const spare = { ...STACK, equip: 0, itemId: 61001 };
   const rolled = { ...spare, options: [[3, 5]] as [number, number][] };
   const bag = [spare, spare, rolled, { ...spare, itemId: 680012 }, { ...spare, equip: 4 }, { ...spare, favorite: true },
     { ...spare, refine: 1 }, { ...spare, identified: false }, { ...spare, itemId: 2201 }];
   // The dust goes by the unique's own tier, not the tier 1 its price gives it.
-  const uniques = [{ id: 61001, tier: 4, skills: [], classes: [] }];
-  assert.deepEqual(rankSpares(DATA, uniques, bag, [0, 2]).map(({ stack, unique, rank, dust }) =>
-    [stack.itemId, stack.options.length, unique, rank, dust]),
-  [[61001, 0, 61001, 3, 240], [61001, 1, 61001, 3, 240], [680012, 0, 61001, 3, 240]]);
-  assert.deepEqual(rankSpares(DATA, uniques, bag, [0, 5]), []);
+  const uniques = { classes: [], uniques: [{ id: 61001, tier: 4, skills: [], classes: [] }], shadowSets: [],
+    setTiers: { 62059: 3 } };
+  const places = [{ where: "Kay's bag", items: bag },
+    { where: "Kafra storage", items: [spare, { ...spare, itemId: 62059 }, { ...spare, options: [[4, 1]] as [number, number][] }] }];
+  assert.deepEqual(rankSpares(DATA, DB, uniques, places, [0, 2]).map(({ stack, where, unique, rank, dust, bonus }) =>
+    [stack.itemId, stack.options.length, where, unique, rank, dust, bonus]),
+  [[61001, 0, "Kay's bag", 61001, 3, 240, 6], [61001, 1, "Kay's bag", 61001, 3, 240, 6],
+    [680012, 0, "Kay's bag", 61001, 3, 240, 6], [62059, 0, "Kafra storage", 62059, 1, 60, 10],
+    [61001, 1, "Kafra storage", 61001, 3, 240, 6]]);
+  assert.deepEqual(rankSpares(DATA, DB, uniques, places.slice(0, 1), [0, 5]), []);
 });
 
 test("ownEffects_ShouldRefineTheAmountsItsBonusesRaise_WhenGivenARefinedUnique", () => {

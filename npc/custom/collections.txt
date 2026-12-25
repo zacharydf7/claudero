@@ -9,12 +9,13 @@
 //= - set items: 3 Marks each and 15 more for a set's last piece; Item Find +3% for each full set (loot.txt adds it)
 //= - cards: 1 Mark each; ATK and MATK +1% for every 25
 //=
-//= A unique also has a rank, 0 to 5 (F_UniqueRank): spare copies and Shard Dust raise it, and each rank adds 2% to the
-//= unique's own bonuses on every copy the account's characters wear (F_StepScale, bonuses.txt).
+//= A unique or set piece also has a rank, 0 to 5 (F_UniqueRank): spare copies from anywhere on the account and Shard Dust
+//= raise it, and each rank adds a share of its own bonuses on every copy the account's characters wear (F_StepScale,
+//= bonuses.txt).
 //=
 //= The log is kept in account variables: the bit fields #CollU, #CollS and #CollC (31 entries a word, numbered from the
 //= first unique and set item, and by F_CardBit in album.txt for cards) and the counts #CollUN, #CollSN, #CollCN and
-//= #CollSets, and the ranks in #UniqueRank, by the unique's ID less 61000. OnPCStatCalcEvent (see mastery.txt) runs
+//= #CollSets, and the ranks in #UniqueRank, by the item's ID less 61000. OnPCStatCalcEvent (see mastery.txt) runs
 //= without an NPC, so it reads only the counts.
 //=
 //= The Collector in each camp shows the log; act2.txt duplicates this one. The events are in the Collection NPC below,
@@ -35,7 +36,7 @@ a1_camp,70,150,4	script	Collector	4_M_EINOLD,{
 			+ #CollSets + " full sets, Item Find +" + (3 * #CollSets) + "%.";
 		mes "Cards: ^0000FF" + #CollCN + "^000000, ATK and MATK +" + (#CollCN / 25) + "%.";
 		next;
-		switch (select("The sets:The rewards:Rank up a unique:Leave")) {
+		switch (select("The sets:The rewards:Rank up a unique or set piece:Leave")) {
 		case 1:
 			mes "[Collector]";
 			for (.@s = 0; .@s < $@CollSets; .@s++)
@@ -61,68 +62,91 @@ a1_camp,70,150,4	script	Collector	4_M_EINOLD,{
 	}
 
 S_Rank:
-	// Listing a full inventory takes more loop steps than the script engine's runaway-loop guard allows.
+	// The lists below can take more loop steps than the script engine's runaway-loop guard allows.
 	freeloop(1);
 	mes "[Collector]";
-	mes "I keep a rank for each unique, from 0 to 5. Each rank takes a spare copy from your bag and some Shard Dust.";
-	mes "Each one raises the unique's own bonuses by 2%, on any copy your characters wear. The spare's rolls "
-		+ "don't matter.";
+	mes "I keep a rank for each unique and each set piece, from 0 to 5. Each rank takes a spare copy and some Shard Dust.";
+	mes "Each rank raises the item's own bonuses on any copy your characters wear: by 2% for uniques and shadow gear, and "
+		+ "by 10% for other set pieces. The spare's rolls don't matter.";
 	next;
-	// .@listed counts the entries: appending at getarraysize(.@pick) would lose the bag's first item, as an element set
-	// to 0 isn't stored.
-	getinventorylist;
-	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
-		if (!callfunc("F_RankSpare", .@i))
-			continue;
-		.@pick[.@listed] = .@i;
-		.@listed++;
-		.@bonuses = callfunc("F_ItemBonuses", .@i);
-		.@menu$ += getitemname(@inventorylist_id[.@i]) + " (rank " + callfunc("F_UniqueRank", @inventorylist_id[.@i])
-			+ (.@bonuses ? ", " + .@bonuses + (.@bonuses == 1 ? " bonus" : " bonuses") : "") + "):";
-	}
 	mes "[Collector]";
-	if (!.@listed) {
-		mes "You aren't carrying a spare unique I can use. It has to be identified, and I leave alone any that are "
-			+ "worn, marked as a favorite, refined, re-forged or carded, and those at rank 5 already.";
+	if (callfunc("F_FindSpares") < 0) {
+		mes "Close your storage first, so I can look for spares there.";
 		next;
 		return;
 	}
-	mes "Which copy do I take?";
-	next;
-	.@choice = select(.@menu$ + "Never mind") - 1;
-	if (.@choice == .@listed)
+	// F_FindSpares also runs for the site while the menus below wait, so they use their own copy of its lists.
+	.@spares = @Spares;
+	copyarray .@item, @SpareItem, .@spares;
+	copyarray .@bonuses$, @SpareBonuses$, .@spares;
+	copyarray .@where$, @SpareWhere$, .@spares;
+	// The items to pick from.
+	for (.@i = 0; .@i < .@spares; .@i++) {
+		.@id = originalitem(.@item[.@i]);
+		for (.@k = 0; .@k < .@n && .@items[.@k] != .@id; .@k++);
+		if (.@k == .@n) {
+			.@items[.@n] = .@id;
+			.@n++;
+		}
+	}
+	if (!.@n) {
+		mes "I can't find a spare I can use on any of your characters, in your storage or in your lockers. A spare has to "
+			+ "be identified. I leave alone any copy that's worn, marked as a favorite, refined, re-forged or carded, and any "
+			+ "item already at rank 5.";
+		next;
 		return;
-	.@e = .@pick[.@choice];
-	.@id = @inventorylist_id[.@e];
-	.@idx = @inventorylist_idx[.@e];
-	.@bonuses$ = callfunc("F_EntryBonuses", .@e);
+	}
+	mes "Which one shall I rank up?";
+	next;
+	while (true) {
+		// 20 to a page: the client cuts a long menu.
+		.@menu$ = "";
+		.@last = min(.@from + 20, .@n);
+		for (.@k = .@from; .@k < .@last; .@k++)
+			.@menu$ += getitemname(.@items[.@k]) + " (rank " + callfunc("F_UniqueRank", .@items[.@k]) + "):";
+		.@choice = select(.@menu$ + (.@n > 20 ? "Next page" : "") + ":Never mind") - 1;
+		if (.@choice < .@last - .@from)
+			break;
+		if (.@choice > .@last - .@from)
+			return;
+		.@from = .@last < .@n ? .@last : 0;
+	}
+	.@pick = .@from + .@choice;
+	.@menu$ = "";
+	for (.@i = 0; .@i < .@spares; .@i++) {
+		if (originalitem(.@item[.@i]) != .@items[.@pick])
+			continue;
+		.@e[.@shown] = .@i;
+		.@shown++;
+		.@menu$ += .@where$[.@i] + ", " + callfunc("F_SpareCount", .@bonuses$[.@i]) + ":";
+	}
+	if (.@shown > 1) {
+		mes "[Collector]";
+		mes "Your copies differ. Which one do I take? I'll show you its bonuses first.";
+		next;
+		.@choice = select(.@menu$ + "Never mind") - 1;
+		if (.@choice == .@shown)
+			return;
+		.@spare = .@e[.@choice];
+	} else
+		.@spare = .@e[0];
+	.@id = .@item[.@spare];
 	.@rank = callfunc("F_UniqueRank", .@id) + 1;
 	mes "[Collector]";
-	mes "Your " + getitemname(.@id) + (.@bonuses$ != "" ? ", with:" : ".");
-	for (.@k = 1; .@k <= 5; .@k++) {
-		.@option = getd("@inventorylist_option_id" + .@k + "[" + .@e + "]");
-		if (.@option)
-			mes "- " + callfunc("F_OptionText", .@option, getd("@inventorylist_option_value" + .@k + "[" + .@e + "]"));
+	mes getitemname(.@id) + ", from " + .@where$[.@spare] + (.@bonuses$[.@spare] != "" ? ", with:" : ".");
+	explode(.@bonus$, .@bonuses$[.@spare], " ");
+	for (.@k = 0; .@k < getarraysize(.@bonus$); .@k++) {
+		explode(.@part$, .@bonus$[.@k], ":");
+		mes "- " + callfunc("F_OptionText", atoi(.@part$[0]), atoi(.@part$[1]));
 	}
 	mes "I keep it for good, with " + callfunc("F_RankDust", .@id) + " Shard Dust (you have " + F_Have(60006)
-		+ "). That brings its rank bonus to " + 2 * .@rank + "% on every copy your characters wear.";
+		+ "). That brings its rank bonus to " + callfunc("F_RankBonus", .@id) * .@rank
+		+ "% on every copy your characters wear.";
 	next;
 	if (select("Raise it to rank " + .@rank + ":Never mind") == 2)
 		return;
 	mes "[Collector]";
-	// The bag, or the rank through the portal, may have changed while the menu was open.
-	getinventorylist;
-	for (.@e = 0; .@e < @inventorylist_count; .@e++) {
-		if (@inventorylist_idx[.@e] == .@idx && @inventorylist_id[.@e] == .@id
-			&& callfunc("F_EntryBonuses", .@e) == .@bonuses$)
-			break;
-	}
-	if (.@e == @inventorylist_count)
-		.@error$ = "That one isn't in your bag anymore.";
-	else if (callfunc("F_UniqueRank", .@id) != .@rank - 1)
-		.@error$ = "Its rank has changed since. Let's start over.";
-	else
-		.@error$ = callfunc("F_RankUp", .@e);
+	.@error$ = callfunc("F_RankUp", .@id, .@rank, .@bonuses$[.@spare]);
 	mes .@error$ != "" ? .@error$ : getitemname(originalitem(.@id)) + " is at rank " + .@rank + " now.";
 	next;
 	return;
@@ -265,71 +289,152 @@ function	script	F_CollSetFound	{
 	return .@found;
 }
 
-// callfunc("F_UniqueRank", <item ID>): the attached player's account's rank for a unique, 0 to 5, and 0 for anything
-// else. pc_unique_rank in src/map/pc.cpp repeats it.
+// callfunc("F_UniqueRank", <item ID>): the attached player's account's rank for a unique or set piece, 0 to 5, and 0 for
+// anything else. pc_unique_rank in src/map/pc.cpp repeats it.
 function	script	F_UniqueRank	{
 	.@id = originalitem(getarg(0));
-	if (.@id < 61000 || .@id >= 62000)
+	if (.@id < 61000 || .@id >= 63000)
 		return 0;
 	return #UniqueRank[.@id - 61000];
 }
 
-// callfunc("F_RankDust", <unique>): the Shard Dust the unique's next rank takes: 20 for each of its tier (the one its
-// description shows, $@LootGear in loot.txt) and rank.
+// callfunc("F_RankDust", <item>): the Shard Dust the next rank of a unique or set piece takes: 20 for each of its tier
+// (the one its description shows, $@LootGear in loot.txt) and rank.
 function	script	F_RankDust	{
 	return 20 * $@LootGear[originalitem(getarg(0))] * (callfunc("F_UniqueRank", getarg(0)) + 1);
 }
 
-// callfunc("F_RankSpare", <entry>): whether inventory entry <entry> (from getinventorylist) is a unique that can be
-// given up for its next rank.
-function	script	F_RankSpare	{
-	.@id = originalitem(@inventorylist_id[getarg(0)]);
-	return .@id >= 61000 && .@id < 62000 && @inventorylist_identify[getarg(0)] && !callfunc("F_EntryUsed", getarg(0))
-		&& callfunc("F_UniqueRank", .@id) < 5;
+// callfunc("F_CanRank", <item ID>): whether the item is a unique or set piece whose rank can go up. $@LootGear leaves out
+// the Regional Albums, which have IDs among the set pieces'.
+function	script	F_CanRank	{
+	.@id = originalitem(getarg(0));
+	return .@id >= 61000 && .@id < 63000 && $@LootGear[.@id] && callfunc("F_UniqueRank", .@id) < 5;
 }
 
-// callfunc("F_RankUp", <entry>): gives up inventory entry <entry> (from getinventorylist) and the Shard Dust, from the
-// bag and then Kafra storage, to raise its unique's rank. Returns "", or why it did nothing.
+// F_FindSpares: lists the spare copies that can raise a rank, wherever the attached player's account keeps them, as
+// @SpareItem, @SpareBonuses$ (as F_EntryBonuses gives them), @SpareWhere$ (such as "your cart"), @SpareFrom$ (what
+// F_RankUp takes it from) and @SpareKey. Copies alike in item and bonuses are listed once, where they're found first:
+// the bag, the cart, Kafra storage, the lockers, then the bags and carts of the other characters. Returns @Spares, their
+// number, or -1 while a storage window is open or loading. The locker in memory and what the player carries are read as
+// they are now, and the rest as last saved.
+function	script	F_FindSpares	{
+	deletearray @SpareItem;
+	deletearray @SpareBonuses$;
+	deletearray @SpareWhere$;
+	deletearray @SpareFrom$;
+	deletearray @SpareKey;
+	@Spares = 0;
+	if (lockercountitem(60006, 4) == -2)
+		return -1;
+	getinventorylist;
+	callsub S_Listed, "bag", "your bag";
+	getstoredlist -1;
+	callsub S_Listed, "-1", "your cart";
+	getstoredlist 0;
+	callsub S_Listed, "0", "Kafra storage";
+	for (.@place = 4; .@place <= $@LockerLast; .@place++) {
+		.@where$ = callfunc("F_LockerName", .@place);
+		if (lockercountitem(60006, .@place) >= 0) {
+			getstoredlist .@place;
+			callsub S_Listed, "" + .@place, .@where$;
+		} else if (.@place == 4 || getd("#LockerSlots" + .@place)) {
+			.@table$ = .@place == 4 ? "gear_locker" : "locker" + (.@place - $@LockerFirst + 1);
+			callsub S_Saved, .@table$, "`account_id` = " + getcharid(3), .@where$;
+		}
+	}
+	.@others = query_sql("SELECT `char_id`, `name` FROM `char` WHERE `account_id` = " + getcharid(3) + " AND `char_id` <> "
+		+ getcharid(0) + " AND `online` = 0 ORDER BY `char_num`", .@char, .@name$);
+	for (.@i = 0; .@i < .@others; .@i++)
+		callsub S_Saved, "inventory", "`char_id` = " + .@char[.@i], .@name$[.@i] + "'s bag";
+	for (.@i = 0; .@i < .@others; .@i++)
+		callsub S_Saved, "cart_inventory", "`char_id` = " + .@char[.@i], .@name$[.@i] + "'s cart";
+	return @Spares;
+
+// S_Listed <from>, <where>: adds the spares in the @inventorylist_* arrays.
+S_Listed:
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		.@id = @inventorylist_id[.@i];
+		if (callfunc("F_CanRank", .@id) && @inventorylist_identify[.@i] && !callfunc("F_EntryUsed", .@i))
+			callsub S_Add, .@id, callfunc("F_EntryBonuses", .@i), getarg(1), getarg(0), @inventorylist_idx[.@i];
+	}
+	return;
+
+// S_Saved <table>, <whose, in SQL>, <where>: adds the spares in a table, as last saved.
+S_Saved:
+	@inventorylist_count = query_sql("SELECT `id`, `nameid`, `identify`, `equip`, "
+		+ (getarg(0) == "inventory" ? "`favorite`" : "0") + ", `refine`, `enchantgrade`, `expire_time`, `card0`, `card1`, "
+		+ "`card2`, `card3`, `option_id0`, `option_val0`, `option_id1`, `option_val1`, `option_id2`, `option_val2`, "
+		+ "`option_id3`, `option_val3`, `option_id4`, `option_val4` FROM `" + getarg(0) + "` WHERE " + getarg(1)
+		+ " AND `nameid` >= 61000 ORDER BY `id`", @inventorylist_idx, @inventorylist_id, @inventorylist_identify,
+		@inventorylist_equip, @inventorylist_favorite, @inventorylist_refine, @inventorylist_enchantgrade,
+		@inventorylist_expire, @inventorylist_card1, @inventorylist_card2, @inventorylist_card3, @inventorylist_card4,
+		@inventorylist_option_id1, @inventorylist_option_value1, @inventorylist_option_id2, @inventorylist_option_value2,
+		@inventorylist_option_id3, @inventorylist_option_value3, @inventorylist_option_id4, @inventorylist_option_value4,
+		@inventorylist_option_id5, @inventorylist_option_value5);
+	callsub S_Listed, getarg(0), getarg(2);
+	return;
+
+// S_Add <item>, <bonuses>, <where>, <from>, <key>: adds a spare, unless one like it is listed.
+S_Add:
+	for (.@k = 0; .@k < @Spares; .@k++)
+		if (@SpareItem[.@k] == getarg(0) && @SpareBonuses$[.@k] == getarg(1))
+			return;
+	@SpareItem[@Spares] = getarg(0);
+	@SpareBonuses$[@Spares] = getarg(1);
+	@SpareWhere$[@Spares] = getarg(2);
+	@SpareFrom$[@Spares] = getarg(3);
+	@SpareKey[@Spares] = getarg(4);
+	@Spares++;
+	return;
+}
+
+// callfunc("F_SpareCount", <bonuses>): how many bonuses a spare has, such as "2 bonuses", from its @SpareBonuses$.
+function	script	F_SpareCount	{
+	explode(.@bonus$, getarg(0), " ");
+	.@n = getarraysize(.@bonus$);
+	return .@n ? .@n + (.@n == 1 ? " bonus" : " bonuses") : "no bonuses";
+}
+
+// callfunc("F_RankUp", <item>, <rank>, <bonuses>): raises a unique or set piece to <rank> with a spare <item> that has
+// exactly those bonuses, from wherever F_FindSpares finds one, and the Shard Dust. Returns "", or why it did nothing.
 function	script	F_RankUp	{
-	if (!callfunc("F_RankSpare", getarg(0)))
-		return "That item can't raise a rank.";
-	.@id = originalitem(@inventorylist_id[getarg(0)]);
+	freeloop(1);
+	.@id = originalitem(getarg(0));
+	if (callfunc("F_UniqueRank", .@id) != getarg(1) - 1)
+		return "The rank of your " + getitemname(.@id) + " has changed since. Start over.";
+	if (callfunc("F_FindSpares") < 0)
+		return "Close your storage first.";
+	for (.@i = 0; .@i < @Spares; .@i++)
+		if (@SpareItem[.@i] == getarg(0) && @SpareBonuses$[.@i] == getarg(2))
+			break;
+	if (.@i == @Spares)
+		return "That spare copy isn't there anymore.";
 	.@dust = callfunc("F_RankDust", .@id);
-	// The engine can't count or take from a storage window that's open.
-	if (storagecountitem(60006) < 0)
-		return "Close your Kafra storage first.";
 	if (F_Have(60006) < .@dust)
 		return "That takes " + .@dust + " Shard Dust, and you have " + F_Have(60006) + ".";
-	// The entry goes first: taking the dust can move the bag's entries.
-	delitemidx @inventorylist_idx[getarg(0)], 1;
+	// The spare goes first: taking the dust can move the bag's entries.
+	.@from$ = @SpareFrom$[.@i];
+	if (.@from$ == "bag")
+		delitemidx @SpareKey[.@i], 1;
+	else if (.@from$ == "0" || atoi(.@from$))
+		delstoreditem atoi(.@from$), @SpareKey[.@i], 1;
+	else
+		query_sql "DELETE FROM `" + .@from$ + "` WHERE `id` = " + @SpareKey[.@i];
 	F_Take(60006, .@dust);
 	#UniqueRank[.@id - 61000]++;
 	recalculatestat;
+	// The rank is saved along with what paid for it.
+	savestorage;
 	return "";
 }
 
-// F_WebUniqueRank "<item>,<rank>,<bonuses>": raises a unique to <rank> with an <item> in the attached player's bag that
-// has exactly those bonuses (F_EntryBonuses). Copies alike in these are alike, so the first is used. For the portal
+// F_WebUniqueRank "<item>,<rank>,<bonuses>": raises a unique or set piece to <rank> as F_RankUp does. For the portal
 // (webrequests.txt).
 function	script	F_WebUniqueRank	{
-	// A full inventory takes more loop steps than the script engine's runaway-loop guard allows.
-	freeloop(1);
 	explode(.@arg$, getarg(0), ",");
-	.@id = atoi(.@arg$[0]);
-	.@name$ = getitemname(originalitem(.@id));
-	if (callfunc("F_UniqueRank", .@id) != atoi(.@arg$[1]) - 1)
-		return "The rank of your " + .@name$ + " has changed since. Go back to the Uniques page and try again.";
-	getinventorylist;
-	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
-		if (@inventorylist_id[.@i] != .@id || !callfunc("F_RankSpare", .@i))
-			continue;
-		if (callfunc("F_EntryBonuses", .@i) != .@arg$[2])
-			continue;
-		.@error$ = callfunc("F_RankUp", .@i);
-		if (.@error$ != "")
-			return .@error$;
-		@web_ok = 1;
-		return .@name$ + " is at rank " + callfunc("F_UniqueRank", .@id) + " now.";
-	}
-	return strcharinfo(0) + " isn't carrying that spare copy anymore.";
+	.@error$ = callfunc("F_RankUp", atoi(.@arg$[0]), atoi(.@arg$[1]), .@arg$[2]);
+	if (.@error$ != "")
+		return .@error$;
+	@web_ok = 1;
+	return getitemname(originalitem(atoi(.@arg$[0]))) + " is at rank " + .@arg$[1] + " now.";
 }

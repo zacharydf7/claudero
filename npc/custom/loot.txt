@@ -1139,6 +1139,10 @@ OnInit:
 		   20,    20,    50,    50,    50,    50,    50,    50,    50,    50,    75,    75,    75,    75,    75,
 		   75,    75,    75,   125,   125,   125,   125,   125,   125,   125,   125,   125,   125,   125,   125;
 
+	// The crafted sets' pieces, which no monster drops, each with the monster level its tier goes by.
+	setarray .CraftedItems,     62059, 62060, 62061, 62062, 62063, 62064, 62065, 62066, 62067, 62068, 62069, 62070;
+	setarray .CraftedItemLevel,    48,    48,    48,    48,    48,    48,    50,    50,    50,    57,    57,    57;
+
 	// .Chase holds every unique except the exclusive ones, then, from index .ChaseSets on, the set pieces, and from
 	// .ChaseShadow on the shadow gear pieces, each with its minimum monster level (.ChaseLevel) and tier (.ChaseTier).
 	// .UniqueLow, .SetLow and .ShadowLow hold each tier's lowest minimum level. Building it takes more loop steps than
@@ -1273,6 +1277,10 @@ OnInit:
 	for (.@i = 0; .@i < getarraysize(.SetItems); .@i++) {
 		$@LootKind[.SetItems[.@i]] = 4;
 		$@LootGear[.SetItems[.@i]] = callsub(S_ChaseTier, .SetItemMinLevel[.@i]);
+	}
+	for (.@i = 0; .@i < getarraysize(.CraftedItems); .@i++) {
+		$@LootKind[.CraftedItems[.@i]] = 4;
+		$@LootGear[.CraftedItems[.@i]] = callsub(S_ChaseTier, .CraftedItemLevel[.@i]);
 	}
 	freeloop(0);
 	end;

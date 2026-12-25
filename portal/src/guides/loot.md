@@ -165,22 +165,30 @@ Your account keeps count for each tier. If no unique of a tier has dropped for y
 would take, the chance doubles, and at three times one drops for certain. For Tier 1, that's 20,000 and 30,000 kills of
 monsters that roll it. Finding a unique of the tier starts the count over.
 
-### Unique ranks
+### Unique and set ranks
 
-A second copy of a unique is worth keeping. Every unique has a rank for your whole account, from 0 to 5, and a spare
-copy raises it by one. Each rank raises the unique's own bonuses by 2%, on top of what refining and re-forging give, on
-any copy that any of your characters wears. At rank 5, that's 10%.
+A second copy of a unique or set piece is worth keeping. Every unique and set piece has a rank for your whole account,
+from 0 to 5, and a spare copy raises it by one. Each rank raises the item's own bonuses on any copy that any of your
+characters wears:
+
+- **Uniques and shadow gear:** 2% a rank, on top of what refining and re-forging give. At rank 5, that's 10%.
+- **Other set pieces:** 10% a rank, because refining doesn't raise their bonuses. At rank 5, that's 50%. Results round to
+  the nearest whole number, so a small bonus such as AGI +2 first grows at rank 3. What you get for wearing several
+  pieces of the set stays the same.
+
+Here's how to raise a rank:
 
 - **Where:** talk to the Collector in any act's camp, or use the [Uniques page](/uniques), which shows your ranks too.
-- **What it takes:** the spare, which has to be identified and in your bag, and Shard Dust from your bag or Kafra
-  storage: 20 times the unique's tier, times the rank you're going to. The first rank of a Tier 1 unique takes 20, and
-  the fifth rank of an Empyrean one takes 600.
-- **Which copy:** its rolls and card slots don't matter, so give up the worst one. A copy that's worn, marked as a
-  favorite, refined, re-forged or carded is never taken.
-- **What grows:** the unique's fixed and rolled bonuses, drawbacks included. Fused bonuses, and the chances of its
-  effects, stay the same.
+- **What it takes:** a spare, and Shard Dust from your bag, Kafra storage or bought lockers: 20 times the item's tier,
+  times the rank you're going to. The first rank of a Tier 1 unique takes 20, and the fifth rank of an Empyrean one takes 600.
+- **Where the spare can be:** anywhere on your account. That's your bag, cart, Kafra storage or lockers, or another
+  character's bag or cart. The game tells you where a copy is before it takes it.
+- **Which copy:** its rolls and card slots don't matter, so give up the worst one. It has to be identified. A copy
+  that's worn, marked as a favorite, refined, re-forged or carded is never taken.
+- **What grows:** the item's fixed bonuses, a unique's rolled bonuses, and any drawbacks. Fused bonuses, and the
+  chances of its effects, stay the same.
 
-Mythics and set items have no ranks.
+Mythics have no ranks.
 
 ### Exclusive uniques
 
@@ -240,8 +248,8 @@ changes it for every character that uses it, within a few seconds. New character
 - **Gear:** loot gear, charms, Masterworks and other gear each have their own setting. Keep all of it, only the pieces
   with at least 1 to 4 bonuses, or none, and turn the rest into Shard Dust, leave it on the ground or hide it. Loot gear
   is the Normal, Magic and Rare gear monsters drop, and other gear is the rest, rare official drops included.
-- **Uniques and sets:** a filter can turn the uniques your account has at rank 5 and the set items it has logged at the
-  Collector into Shard Dust, 20 for each tier.
+- **Uniques and sets:** a filter can turn the uniques and set items your account has at rank 5 into Shard Dust, 20 for
+  each tier.
 - **Keep list:** up to 20 bonuses you're hunting, such as Cart Cannon damage, each with an optional minimum value. Gear
   and charms with one of them are picked up whatever the setting for their kind says.
 - **Potions, materials and other loot:** pick up, hide or sell an item, or all monster materials or other consumables at

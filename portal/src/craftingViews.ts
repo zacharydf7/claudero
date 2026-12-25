@@ -10,6 +10,7 @@ import {
   reforgeReview, type ReforgeReview, type Wearer,
 } from "./crafting.ts";
 import { BANDS } from "./calc/benchmark.ts";
+import { rankBonus, UNIQUE_RANKS } from "./calc/status.ts";
 import { MARKS, MARKS_SOURCES, type MarksSource, savedMarks } from "./calc/marks.ts";
 import { savedMaterials } from "./calc/pace.ts";
 import type { Database, DbItem } from "./database.ts";
@@ -325,11 +326,12 @@ const wornName = (db: Database, stack: ItemStack) =>
   `${stack.refine ? `+${stack.refine} ` : ""}${itemName(db, stack.itemId)}${stack.step
     ? ` (${gearStepName(stack.step)})` : ""}`;
 
-/** What raises a worn item's bonuses: refining, re-forging and a unique's rank, those it has. The British list format
- * leaves out the comma before "and", as the rest of the site does. */
-const gainSource = ({ refine, step }: ItemStack, rank: number) =>
-  new Intl.ListFormat("en-GB").format([refine ? "refining" : "", step ? "re-forging" : "", rank ? `rank ${rank}` : ""]
-    .filter(Boolean));
+/** What raises a worn item's bonuses: refining, re-forging and the account's rank for it, those it has. Refining and
+ * re-forging do nothing for a set piece that isn't shadow gear (`refines` false). The British list format leaves
+ * out the comma before "and", as the rest of the site does. */
+const gainSource = ({ refine, step }: ItemStack, refines: boolean, rank: number) =>
+  new Intl.ListFormat("en-GB").format([refines && refine ? "refining" : "", refines && step ? "re-forging" : "",
+    rank ? `rank ${rank}` : ""].filter(Boolean));
 
 /** What `source` adds to an amount, after it, such as "(+3 from refining)" or "(+32% from refining)"; nothing when it
  * adds none. */
@@ -391,7 +393,8 @@ function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: Ge
   const cards = slotCards(stack).flatMap((id) => db.item.get(id) ?? []);
   const slots = item?.slots ?? 0;
   const effects = stackEffects(data, db, stack, review.scale, wearer);
-  const source = gainSource(stack, review.rank);
+  const refines = rankBonus(originalOf(data, stack.itemId), item?.type ?? "") !== UNIQUE_RANKS.set;
+  const source = gainSource(stack, refines, review.rank);
   return html`<section class="bench-item">
     <div class="bench-title">${item ? itemIcon(item) : ""}<div><h3>${stack.refine ? `+${stack.refine} ` : ""}${item
       ? itemLink(item) : `Item ${stack.itemId}`}</h3>

@@ -122,8 +122,13 @@ export const refineScale = (level: number): number => 100 + 10 * Math.min(level,
 export const rolledScaleMax = (itemId: number, equipLevel: number): number =>
   itemId < 62000 && equipLevel >= 100 ? 100 : 200;
 
-/** The highest rank a unique can have, and the percentage each adds to the unique's own bonuses (collections.txt). */
-export const UNIQUE_RANKS = { most: 5, bonus: 2 };
+/** The highest rank a unique or set piece can have, and the percentage each adds to the own bonuses of a unique or
+ * shadow gear piece (`bonus`) and of any other set piece (`set`), as collections.txt has them. */
+export const UNIQUE_RANKS = { most: 5, bonus: 2, set: 10 };
+
+/** The percentage each rank adds to an item's own bonuses (F_RankBonus). */
+export const rankBonus = (itemId: number, type: string): number =>
+  itemId >= 62000 && itemId < 63000 && type.toLowerCase() !== "shadowgear" ? UNIQUE_RANKS.set : UNIQUE_RANKS.bonus;
 
 /** The gear step an endgame unique starts at, Emberfall's for Tier 5 and Skyfall's for Tier 6, or 0 for any other item
  * (F_FirstStep). */
@@ -137,11 +142,12 @@ export function stepStats(steps: GearStep[], itemId: number, equipLevel: number,
   return Math.max((steps[step - 1]?.stats ?? 0) - (first > 1 ? steps[first - 1].stats : 0), 0);
 }
 
-/** The percentage of its own bonuses a unique gives at a gear step and a rank, on top of refining (F_StepScale). An
- * endgame unique gets what a later step gives beyond the one it starts at. */
-export const stepScale = (steps: GearStep[], itemId: number, equipLevel: number, step = 0, rank = 0): number =>
-  refineScales(itemId) ? 100 + UNIQUE_RANKS.bonus * rank + (step ? steps[step - 1].bonus
-    - (steps[firstStep(itemId, equipLevel) - 1]?.bonus ?? 0) : 0) : 100;
+/** The percentage of its own bonuses an item gives at a gear step, which raises a unique's or mythic's, and at its rank,
+ * which adds `ranked` percent (rankBonus for each), on top of refining (F_StepScale). An endgame unique gets what a later
+ * step gives beyond the one it starts at. */
+export const stepScale = (steps: GearStep[], itemId: number, equipLevel: number, step = 0, ranked = 0): number =>
+  100 + ranked + (step && refineScales(itemId) ? steps[step - 1].bonus
+    - (steps[firstStep(itemId, equipLevel) - 1]?.bonus ?? 0) : 0);
 
 /** Bonus totals by bonus name and target, as "bAddRace|RC_Demon" or "bStr", the way the game adds them up. */
 export class Bonuses {
@@ -391,7 +397,7 @@ export function collectBonuses(game: Game, build: Build, params: Record<string, 
   };
   const run = (script: string | undefined, ctx: ScriptContext, scale: number, arrow: boolean) => {
     const result = runScript(script, ctx);
-    for (const call of result.bonuses) add(call, scale, arrow);
+    for (const call of result.bonuses) add(call, call.fixed ? 0 : scale, arrow);
     bonuses.mechanics.push(...result.mechanics);
     bonuses.unscored.push(...result.unscored);
   };
@@ -403,8 +409,9 @@ export function collectBonuses(game: Game, build: Build, params: Record<string, 
     worn.add(own.aegis);
     const ctx = { ...base, refine: piece.refine ?? 0 };
     const stepped = stepScale(game.data.gearSteps, own.id, own.equipLevel ?? 0, piece.step,
-      build.uniqueRanks?.[own.id - 61000]);
-    const scale = refineScales(own.id) ? Math.trunc(refineScale(piece.refine ?? 0) * stepped / 100) : 0;
+      rankBonus(own.id, own.type) * (build.uniqueRanks?.[own.id - 61000] ?? 0));
+    const refines = refineScales(own.id);
+    const scale = refines ? Math.trunc(refineScale(piece.refine ?? 0) * stepped / 100) : stepped > 100 ? stepped : 0;
     const rolledMax = rolledScaleMax(own.id, own.equipLevel ?? 0);
     const arrow = piece.slot === "EQI_AMMO";
     run(item.script, ctx, scale, arrow);
@@ -417,7 +424,7 @@ export function collectBonuses(game: Game, build: Build, params: Record<string, 
     }
     for (const option of piece.options ?? []) {
       run(game.data.options[String(option.id)], { ...ctx, optionValue: option.value },
-        Math.min(scale, rolledMax === 100 ? 100 : Math.trunc(rolledMax * stepped / 100)), arrow);
+        refines ? Math.min(scale, rolledMax === 100 ? 100 : Math.trunc(rolledMax * stepped / 100)) : 0, arrow);
     }
   }
   for (const combo of game.data.combos) {

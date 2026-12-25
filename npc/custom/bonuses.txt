@@ -714,17 +714,29 @@ function	script	F_RefineScale	{
 	return 100 + 10 * min(.@refine, 10) + 5 * max(.@refine - 10, 0);
 }
 
-// callfunc("F_StepScale", <item ID>, <step>): the percentage of its own bonuses a unique gives at a gear step and the
-// attached player's rank for it (F_UniqueRank), which multiplies what refining gives (F_RefineScale). It's what
-// pc_refine_scale in src/map/pc.cpp works out. An endgame unique gets what a later step gives beyond the one it starts
-// at (F_FirstStep).
+// callfunc("F_RankBonus", <item ID>): the percentage of its own bonuses each rank adds to a unique or set piece
+// (F_UniqueRank): 2, or 10 for a set piece that isn't shadow gear, whose small bonuses refining doesn't raise.
+function	script	F_RankBonus	{
+	.@id = originalitem(getarg(0));
+	return .@id >= 62000 && .@id < 63000 && getiteminfo(.@id, ITEMINFO_TYPE) != IT_SHADOWGEAR ? 10 : 2;
+}
+
+// callfunc("F_StepScale", <item ID>, <step>): the percentage of its own bonuses a unique, mythic or set piece gives at a
+// gear step, which raises only the first two, and the attached player's rank for it (F_UniqueRank). It multiplies what
+// refining gives (F_RefineScale), as pc_refine_scale in src/map/pc.cpp does. An endgame unique gets what a later step
+// gives beyond the one it starts at (F_FirstStep).
 function	script	F_StepScale	{
-	if (!callfunc("F_RefineScales", getarg(0)))
-		return 100;
-	.@scale = 100 + 2 * callfunc("F_UniqueRank", getarg(0));
-	if (getarg(1))
+	.@scale = 100 + callfunc("F_RankBonus", getarg(0)) * callfunc("F_UniqueRank", getarg(0));
+	if (getarg(1) && callfunc("F_RefineScales", getarg(0)))
 		.@scale += getgearstep(getarg(1), "Bonus") - getgearstep(callfunc("F_FirstStep", getarg(0)), "Bonus");
 	return .@scale;
+}
+
+// callfunc("F_OwnScale", <item ID>, <refine level>, <step>): the percentage of its own bonuses' base values an item gives
+// in all: F_RefineScale where refining raises them, times F_StepScale.
+function	script	F_OwnScale	{
+	.@refined = callfunc("F_RefineScales", getarg(0)) ? callfunc("F_RefineScale", getarg(1)) : 100;
+	return .@refined * callfunc("F_StepScale", getarg(0), getarg(2)) / 100;
 }
 
 // callfunc("F_FirstStep", <item ID>): the gear step an endgame unique starts at, Emberfall's for Tier 5 and Skyfall's for

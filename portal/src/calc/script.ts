@@ -32,8 +32,9 @@ export type ScriptContext = {
   constants?: Record<string, number>;
 };
 
-/** One bonus statement that ran: bonus2 bAddRace,RC_All,5 is { command: 2, name: "bAddRace", args: ["RC_All", 5] }. */
-export type BonusCall = { command: number; name: string; args: Value[] };
+/** One bonus statement that ran: bonus2 bAddRace,RC_All,5 is { command: 2, name: "bAddRace", args: ["RC_All", 5] }.
+ * `fixed` when it comes after a norefinescale, which keeps the item's refine and rank from raising it. */
+export type BonusCall = { command: number; name: string; args: Value[]; fixed?: true };
 
 export type ScriptResult = {
   bonuses: BonusCall[];
@@ -105,6 +106,7 @@ const IGNORED_STATEMENTS = new Set(["specialeffect", "specialeffect2", "hateffec
 class Interpreter {
   private pos = 0;
   private vars = new Map<string, Value>();
+  private fixed = false;
   readonly result: ScriptResult = { bonuses: [], mechanics: [], unscored: [] };
   private tokens: Token[];
   private ctx: ScriptContext;
@@ -179,7 +181,7 @@ class Interpreter {
       if (live === false) return;
       const text = this.text(start);
       if (live === "unknown" || args.some((arg) => Number.isNaN(arg as number))) this.result.unscored.push(text);
-      else this.result.bonuses.push({ command, name, args });
+      else this.result.bonuses.push({ command, name, args, ...this.fixed ? { fixed: true } : {} });
       return;
     }
     if (token.kind === "id" && this.peek(1)?.text !== "=" && !/^[.@$]/.test(token.text) &&
@@ -189,7 +191,8 @@ class Interpreter {
       this.skipArguments();
       if (live === false) return;
       const text = this.text(start);
-      if (MECHANIC_STATEMENTS.has(token.text)) this.result.mechanics.push(text);
+      if (token.text === "norefinescale") this.fixed = true;
+      else if (MECHANIC_STATEMENTS.has(token.text)) this.result.mechanics.push(text);
       else if (token.text === "set") this.assignFromSet(start, live);
       else if (!IGNORED_STATEMENTS.has(token.text)) this.result.unscored.push(text);
       return;

@@ -46,7 +46,7 @@ export const ITEM_GROUPS = [1, 2];
 export interface LootSettings {
   /** For each of GEAR_KINDS, the fewest bonuses that keep a piece, and what GEAR_REST does with the others. */
   gear: { keep: number; rest: number }[];
-  /** Whether finished uniques and logged set items are salvaged. */
+  /** Whether uniques and set items at rank 5 are salvaged. */
   uniques: boolean;
   /** Whether pieces the player clicks are kept as they are. */
   clicked: boolean;

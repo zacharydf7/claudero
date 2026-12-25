@@ -74,7 +74,7 @@ const options = (choices: Iterable<[number, string]>, picked: number) => [...cho
 function summary({ gear, uniques, keepList, items }: LootSettings) {
   const kinds = GEAR_KINDS.filter((_, i) => gear[i].keep).map(({ label }) => label.toLowerCase());
   const parts = [kinds.length ? `Filters ${kinds.join(", ")}` : uniques ? "" : "Keeps all gear",
-    uniques ? "Salvages rank 5 uniques and logged set items" : "",
+    uniques ? "Salvages rank 5 uniques and set items" : "",
     items.length ? `${items.length} item setting${items.length === 1 ? "" : "s"}` : "",
     keepList.length ? `${keepList.length} bonus${keepList.length === 1 ? "" : "es"} on the keep list` : ""];
   return parts.filter(Boolean).join(" · ");
@@ -164,7 +164,7 @@ function gearCard(action: string, { gear, uniques, clicked }: LootSettings) {
           <td><select name="rest-${key}" aria-label="The rest of the ${label.toLowerCase()}">${
             options(GEAR_REST.entries(), gear[i].rest)}</select></td></tr>`)}
       </tbody></table>
-      ${check("uniques", uniques, "Salvage uniques at rank 5 and set items the Collector has already logged, for Shard Dust")}
+      ${check("uniques", uniques, "Salvage uniques and set items already at rank 5, for Shard Dust")}
       ${check("clicked", clicked, "Always keep what I click myself, without salvaging or selling it")}
       <button type="submit">Save</button>
     </form>

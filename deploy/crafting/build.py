@@ -318,9 +318,10 @@ def script_numbers():
 
 def refine_scaling(scales):
     """The rolled options whose amount refining raises (their script's getrandomoptinfo amount scales, or a script
-    adds them up with F_EquippedBonus, which scales the same), and for each unique or mythic the literal amounts its
-    script's bonuses give that refining raises, leaving out any that a bonus it doesn't scale, or the code scripts run
-    for the item (script_numbers), also gives."""
+    adds them up with F_EquippedBonus, which scales the same), and for each item in the ID ranges `scales`, the amounts
+    its script's bonuses give, outright or for each refine level, that refining or its rank raises, leaving out any that
+    a bonus they don't raise, or the code scripts run for the item (script_numbers), also gives. A set piece's bonuses
+    after its norefinescale are the set's."""
     scaled = refine_scaled_types()
     scripted = script_numbers()
     options = []
@@ -335,9 +336,10 @@ def refine_scaling(scales):
         if not any(low <= item_id <= high for low, high in scales) or not item.get('Script'):
             continue
         amounts, others = set(), set(scripted.get(item_id, ()))
-        for m in SCALED.finditer(item['Script']):
-            amount = scaled_amount(m, scaled)
-            if amount is not None and re.fullmatch(r'-?\d+', amount):
+        for m in SCALED.finditer(item['Script'].split('norefinescale;')[0]):
+            amount = re.sub(r'^(-?)(?:(\d+)\*)?getrefine\(\)$', lambda each: each[1] + (each[2] or '1'),
+                            scaled_amount(m, scaled) or '')
+            if re.fullmatch(r'-?\d+', amount):
                 kind = album_bonuses.KIND.get((m[2], bool(m[1])))
                 amounts.add(abs(int(amount)) // (kind[3] if kind else 1))
             else:
@@ -357,7 +359,8 @@ def render():
     artificer = crafting['Artificer#camp']
     shards = array(artificer, '@shards')
     scales = id_ranges((CUSTOM / 'bonuses.txt').read_text(encoding='utf-8'), 'F_RefineScales', r'\.@id')
-    scaled_options, scaled_amounts = refine_scaling(scales)
+    sets = id_ranges((CUSTOM / 'bonuses.txt').read_text(encoding='utf-8'), 'F_RankBonus', r'\.@id')
+    scaled_options, scaled_amounts = refine_scaling(scales + sets)
     lines, skill_options_of = skill_jobs()
     data = {
         'materials': {'shards': shards, 'dust': int(re.search(r'\.Dust = (\d+);', salvager)[1]),

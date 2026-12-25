@@ -6354,17 +6354,22 @@ static t_itemid pc_loot_base(const struct item& item)
 	return data != nullptr ? itemdb_original(data) : item.nameid;
 }
 
-/// The percentage of a unique's own bonuses each of its ranks adds (F_UniqueRank, npc/custom/collections.txt).
+/// The percentage of its own bonuses each rank adds to a unique or a piece of shadow gear, whose bonuses also grow with
+/// refining (F_RankBonus, npc/custom/bonuses.txt).
 constexpr int32 UNIQUE_RANK_BONUS = 2;
 
-/// The highest rank a unique can have.
+/// The percentage of its own bonuses each rank adds to any other set piece.
+constexpr int32 SET_RANK_BONUS = 10;
+
+/// The highest rank a unique or set piece can have.
 constexpr int32 UNIQUE_RANK_MOST = 5;
 
-/// The player's account's rank for a unique, by its ID (#UniqueRank, npc/custom/collections.txt). 0 for anything else.
+/// The player's account's rank for a unique or set piece, by its ID (#UniqueRank, npc/custom/collections.txt). 0 for
+/// anything else.
 static int32 pc_unique_rank(const map_session_data& sd, t_itemid nameid)
 {
 	// Stats are first worked out before the account's variables arrive. The Collection NPC's login event does it again.
-	if (!sd.vars_ok || nameid < 61000 || nameid >= 62000)
+	if (!sd.vars_ok || nameid < 61000 || nameid >= 63000)
 		return 0;
 	return static_cast<int32>(pc_readaccountreg(&sd, reference_uid(add_str("#UniqueRank"),
 		static_cast<int32>(nameid) - 61000)));
@@ -6374,22 +6379,6 @@ static int32 pc_unique_rank(const map_session_data& sd, t_itemid nameid)
 static int32 pc_loot_kind(const struct item& item)
 {
 	return static_cast<int32>(mapreg_readreg(reference_uid(add_str("$@LootKind"), pc_loot_base(item))));
-}
-
-/**
- * Whether the player's account has logged a set item at the Collector (npc/custom/collections.txt): its bit in
- * #CollS, 31 to a word, counted from the first set item ($@CollFirst).
- */
-static bool pc_loot_logged(const map_session_data& sd, const struct item& item)
-{
-	int64 index = pc_loot_base(item) - mapreg_readreg(reference_uid(add_str("$@CollFirst"), 1));
-
-	if (index < 0)
-		return false;
-
-	int64 word = pc_readaccountreg(&sd, reference_uid(add_str("#CollS"), index / 31));
-
-	return (word & (INT64_C(1) << (index % 31))) != 0;
 }
 
 /**
@@ -6542,8 +6531,8 @@ static int64 pc_lootitem(const map_session_data& sd, const struct item& item)
  * The gear the monster loot rolls (LootGear), charms (LootCharm), Masterworks (LootMasterwork) and other official gear
  * (LootOther) each keep pieces with at least Loot<kind>Keep bonuses (LOOT_KEEP_NONE for none) or a bonus on the keep
  * list (pc_loot_wanted), and salvage the rest or, with Loot<kind>Rest at 1, leave them on the ground, or at 2, hide
- * them there. Everything that isn't gear goes by pc_lootitem. With LootUnique set, uniques at their highest rank and
- * set items the account has logged at the Collector are salvaged, and the rest picked up. Mythics are always picked up,
+ * them there. Everything that isn't gear goes by pc_lootitem. With LootUnique set, uniques and set items at their
+ * highest rank are salvaged, and the rest picked up. Mythics are always picked up,
  * and so is a piece that was refined or carded before a monster looted it. A player's own gear that a monster looted
  * can't be told from its drops, so it follows the settings too.
  */
@@ -6563,11 +6552,9 @@ static int64 pc_lootgear(const map_session_data& sd, const struct item& item)
 
 	switch (kind) {
 		case LOOTKIND_UNIQUE:
+		case LOOTKIND_SET:
 			return pc_readglobalreg(&sd, add_str("LootUnique")) != 0
 				&& pc_unique_rank(sd, pc_loot_base(item)) >= UNIQUE_RANK_MOST ? LOOTGEAR_SALVAGE : LOOTGEAR_PICKUP;
-		case LOOTKIND_SET:
-			return pc_readglobalreg(&sd, add_str("LootUnique")) != 0 && pc_loot_logged(sd, item)
-				? LOOTGEAR_SALVAGE : LOOTGEAR_PICKUP;
 		case LOOTKIND_CHARM:
 			keep = "LootCharmKeep";
 			rest = "LootCharmRest";
@@ -16023,7 +16010,8 @@ int32 current_refine_scale = 0;
  * level up to +10 adds 10% of a bonus's base value, and each past it 5%, so +10 doubles it and +20 makes it 2.5 times
  * as much. Rolled bonuses stop growing at +10, and an endgame unique's fused ones (a unique that needs level 100 or
  * more, F_IsEndgame in npc/custom/bonuses.txt) don't grow at all. Only uniques (61000-61999) and mythics (66000-66999)
- * scale, socketed copies included; other gear gets just refining's usual ATK or DEF. F_RefineScale and F_RolledScale
+ * scale, socketed copies included; other gear gets just refining's usual ATK or DEF, though a set piece's (62000-62999)
+ * own bonuses grow with the account's rank for it alone. F_RefineScale and F_RolledScale
  * (npc/custom/bonuses.txt) follow it. The item's gear step (gear_steps.yml) and the account's rank for a unique
  * (pc_unique_rank) multiply both, together (F_StepScale), from the step an endgame unique starts at, and its fused bonuses
  * were rescaled as the item was re-forged.
@@ -16041,6 +16029,11 @@ int32 pc_refine_scale( const map_session_data* sd, uint32 pos, bool rolled ){
 			continue;
 		t_itemid nameid = itemdb_original( sd->inventory_data[index] );
 
+		if( nameid >= 62000 && nameid < 63000 && !rolled ){
+			int32 bonus = sd->inventory_data[index]->type == IT_SHADOWGEAR ? UNIQUE_RANK_BONUS : SET_RANK_BONUS;
+
+			return 100 + bonus * pc_unique_rank( *sd, nameid );
+		}
 		if( ( nameid >= 61000 && nameid < 62000 ) || ( nameid >= 66000 && nameid < 67000 ) ){
 			int32 refine = sd->inventory.u.items_inventory[index].refine;
 			bool endgame = nameid < 62000 && sd->inventory_data[index]->elv >= 100;
