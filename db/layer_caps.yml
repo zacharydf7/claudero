@@ -212,7 +212,7 @@ Body:
     Range: 110
     CritDamage: 60
     Patk: 40
-    MagicRace: 165
+    MagicRace: 215
     MagicSize: 140
     MagicElement: 215
     MagicClass: 30
@@ -239,7 +239,7 @@ Body:
     Range: 110
     CritDamage: 60
     Patk: 40
-    MagicRace: 165
+    MagicRace: 215
     MagicSize: 225
     MagicElement: 215
     MagicClass: 30
@@ -266,7 +266,7 @@ Body:
     Range: 110
     CritDamage: 60
     Patk: 40
-    MagicRace: 165
+    MagicRace: 215
     MagicSize: 225
     MagicElement: 215
     MagicClass: 30
@@ -293,7 +293,7 @@ Body:
     Range: 110
     CritDamage: 60
     Patk: 40
-    MagicRace: 165
+    MagicRace: 215
     MagicSize: 225
     MagicElement: 215
     MagicClass: 30

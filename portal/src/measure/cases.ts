@@ -2,12 +2,12 @@
 // bonuses and renewal's level scaling past 99, each against one of the training dummies (Formless, Neutral, Medium,
 // Boss class; DUMMY_10 has no DEF or MDEF, DUMMY_50 has 50 and DUMMY_100 has 90).
 
-import { attackSkills, type Benchmark, canWear, castCycle, LEADS, readJson, usableSkills } from "../calc/benchmark.ts";
-import { mounted } from "../calc/battle.ts";
+import { attackSkills, type Benchmark, canWear, castCycle, LEADS, OPENERS, readJson, usableSkills } from "../calc/benchmark.ts";
+import { lastsFor, mounted } from "../calc/battle.ts";
 import { withSelfBuffs } from "../calc/buffs.ts";
 import { atLevel, type Game } from "../calc/game.ts";
 import { skillModel } from "../calc/skills.ts";
-import { type Build, computeStatus, type Stats } from "../calc/status.ts";
+import { type Build, computeStatus, hasTraits, ownMastery, type Stats } from "../calc/status.ts";
 
 export type BenchCase = {
   name: string;
@@ -36,8 +36,8 @@ export type BenchCase = {
   mount?: string;
   /** The stance skill cast before the buffs. */
   stance?: string;
-  /** A skill cast before each action, whose damage counts too. */
-  pre?: string;
+  /** Skills cast in this order before each action, whose damage counts too. */
+  pre?: string[];
   /** What the case's keystone does to the damage, which the calculator leaves out. */
   factor?: number;
 };
@@ -334,9 +334,14 @@ const STANCES: Record<string, string> = { Moonstance: "SJ_LUNARSTANCE", Starstan
 /**
  * Skills the dummies can't measure: Venom Splasher doesn't work on a boss, Makibishi's spikes land at random, the later
  * casts of Magnum Break and Anti-Material Blast gain from what their first one adds, and Esha is so weak that the MATK
- * of the souls it needs shows.
+ * of the souls it needs shows. Traumatic Blow doesn't work on a boss either, and Vital Strike deals double once it has
+ * broken the neck.
  */
-const UNTESTED = new Set(["AS_SPLASHER", "KO_MAKIBISHI", "SM_MAGNUM", "RL_AM_BLAST", "SP_SHA"]);
+const UNTESTED = new Set(["AS_SPLASHER", "LK_HEADCRUSH", "LK_JOINTBEAT", "KO_MAKIBISHI", "SM_MAGNUM", "RL_AM_BLAST", "SP_SHA"]);
+
+/** Fourth-class skills whose hits land at random around the target. */
+const RANDOM = new Set(["AG_ALL_BLOOM", "AG_VIOLENT_QUAKE", "HN_METEOR_STORM_BUSTER", "NW_GRENADES_DROPPING",
+  "SKE_TWINKLING_GALAXY"]);
 
 /** A case for a benchmark's build and one of its skills, or its plain attacks, without Gloria: it ends partway. */
 function benchmarkCase(game: Game, kind: string, { job, build: own }: Benchmark, skill?: string): BenchCase {
@@ -345,16 +350,28 @@ function benchmarkCase(game: Game, kind: string, { job, build: own }: Benchmark,
   const level = skill ? build.skills[skill] : undefined;
   const data = skill ? game.skill(skill) : undefined;
   const status = computeStatus(game, withSelfBuffs(game, build, skill));
-  const cycle = castCycle(game, status, skill ? skillModel(skill) : undefined, level ?? 1);
+  const model = skill ? skillModel(skill) : undefined;
+  const cycle = castCycle(game, status, model, level ?? 1);
+  // A lasting skill is waited out, since it still strikes after its next cast could start. Of a buff or a curse, a few
+  // seconds are enough.
+  const lasts = model?.lasting ? lastsFor(game, build, model, level!) :
+    Math.min(2500, atLevel(data?.lasts ?? 0, level ?? 1, 0));
   const lucky = !data || data.damageFlags?.includes("Critical");
   const stance = STANCES[data?.state ?? ""];
   return { name: `${kind}-${job}-${skill ?? "attacks"}`, build, monster: DUMMY_50, skill, level, buffed: true,
-    // Plain attacks crit by chance and Desperado's shots land by chance. A Light lasts a minute, and a lasting skill
-    // still strikes after its next cast could start.
-    actions: !skill || skill === "GS_DESPERADO" ? 200 : stance ? 8 : kind === "main" ? (lucky ? 45 : 15) : lucky ? 20 : 6,
-    wait: Math.round(cycle + (data?.lasts ? Math.min(4000, atLevel(data.lasts, level!, 0) + 1500) : 1500)),
-    mount: skill?.startsWith("RA_WUG") ? "Wug" : mounted(status) ? "Riding" : data?.state ?? (build.skills.MC_PUSHCART ? "Cart" : undefined),
-    stance, pre: LEADS[skill ?? ""] };
+    // Plain attacks crit by chance, and what some skills drop lands by chance.
+    actions: !skill || skill === "GS_DESPERADO" ? 200 : RANDOM.has(skill) ? 60 : stance ? 8
+      : kind === "main" ? (lucky ? 45 : 15) : lucky ? 20 : 6,
+    wait: Math.round(cycle + lasts + 1500),
+    mount: skill?.startsWith("RA_WUG") ? "Wug" : mounted(status) ? "Riding" :
+      data?.state ?? (build.skills.MC_PUSHCART ? "Cart" : undefined),
+    stance, pre: skill ? skillsBefore(skill) : [] };
+}
+
+/** The skills that have to come before one (LEADS, OPENERS), the first of them first. */
+function skillsBefore(skill: string): string[] {
+  const before = LEADS[skill] ?? OPENERS[skill];
+  return before ? [...skillsBefore(before), before] : [];
 }
 
 /** Each benchmark class's invested build in the highest band it has one in. */
@@ -386,6 +403,36 @@ function armedFor(game: Game, { job, build }: Benchmark, skill: string): Build {
     !(twoHanded && slot === "EQI_HAND_L")).map((piece) =>
     weapon && piece.slot === "EQI_HAND_R" ? { ...piece, item: weapon.id } : piece);
   return { ...build, equipment: load ? [...equipment, { slot: "EQI_AMMO", item: load.id }] : equipment };
+}
+
+/** The buffs the fourth classes' attack skills can't be used without (NEEDS in benchmark.ts). */
+const STATES = ["IG_ATTACK_STANCE", "SKE_ENCHANTING_SKY", "IQ_THIRD_EXOR_FLAME", "WS_CARTBOOST"];
+
+/**
+ * A case for each damage skill of a fourth class, with its third class's best invested build at level 220, some of
+ * every trait and the class's passive skills.
+ */
+export function fourthClassCases(game: Game): BenchCase[] {
+  return highestBuilds().flatMap(({ job, build: own, ...rest }) => {
+    // Every class below a fourth class is one it inherits from, but only the third classes go past level 99.
+    const fourth = own.baseLevel > 99 && [...game.jobs.values()].find(({ inherits, eaclass }) =>
+      inherits?.includes(job) && hasTraits(game, eaclass));
+    if (!fourth) return [];
+    const known = new Set(attackSkills(game, job).map(({ skill }) => skill.name));
+    const tree = fourth.skills ?? {};
+    const passives = Object.keys(tree).filter((name) => !own.skills[name] && game.skill(name).target === "Passive");
+    const learned = [...STATES.filter((name) => tree[name]), ...passives];
+    const added = attackSkills(game, fourth.name).filter(({ skill: { name } }) => !known.has(name) && !UNTESTED.has(name));
+    return added.map(({ skill }) => {
+      const build = armedFor(game, { ...rest, job: fourth.name, build: { ...own, job: fourth.id,
+        baseLevel: 220, jobLevel: 40, skills: { ...own.skills,
+          ...Object.fromEntries([...learned, ...skillsBefore(skill.name), skill.name].map((name) => [name, tree[name]])) },
+        stats: { ...own.stats, pow: 40, sta: 10, wis: 10, spl: 40, con: 30, crt: 20 } } }, skill.name);
+      const mastered = { ...build, mastery: ownMastery(game, build) };
+      return { ...benchmarkCase(game, "fourth", { ...rest, job: fourth.name, build: mastered }, skill.name),
+        spheres: skill.name === "IQ_THIRD_FLAME_BOMB" ? 15 : undefined };
+    });
+  });
 }
 
 /**

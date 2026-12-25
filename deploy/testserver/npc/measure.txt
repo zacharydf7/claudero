@@ -39,12 +39,12 @@ OnCase:
 	end;
 
 // S_Measure <case>, <mob>, <skill>, <level>, <ground>, <actions>, <wait ms>, "<bonus script>", <rest ms>, <spheres>,
-// "<buffs>", "<mount>", "<skill before>"
+// "<buffs>", "<mount>", "<skills before>"
 // The wait runs from the action to reading its damage and the rest from there to the next action, so a short wait
 // with a long rest checks that the action lands in time. The spheres are the spirit spheres held for each action.
 // The buffs, "<skill>,<level>;...", are cast on the character itself first. The mount is what the skill needs, named
-// like skill_db's State. The skill before, "<skill>,<level>,<ms until the action>,<1 to cast it on oneself>", is cast
-// ahead of each action and counts in its damage. Ground is 1 for a skill cast on the monster's cell and 2 for one the
+// like skill_db's State. The skills before, "<skill>,<level>,<ms until the next>,<1 to cast it on oneself>;...", are
+// cast ahead of each action and count in its damage. Ground is 1 for a skill cast on the monster's cell and 2 for one the
 // character casts on itself.
 S_Measure:
 	.@id = getarg(0);
@@ -62,6 +62,7 @@ S_Measure:
 	for (.@n = 0; .@n < getarraysize(.@cast$); .@n++) {
 		explode(.@buff$, .@cast$[.@n], ",");
 		percentheal 100, 100;
+		healap 200;
 		addspiritball 10, 5000;	// for the buffs that take spheres or coins
 		callsub S_Souls;
 		unitskilluseid getcharid(3), atoi(.@buff$[0]), atoi(.@buff$[1]);
@@ -73,17 +74,32 @@ S_Measure:
 		setoption OPTION_WUG;
 	else if (getarg(11) == "Riding")
 		setriding 1;
-	explode(.@pre$, getarg(12), ",");
+	else if (getarg(11) == "Falcon")
+		setfalcon 1;
+	else if (getarg(11) == "Ridingdragon")
+		setoption OPTION_DRAGON1;
+	if (getarg(12) != "")
+		explode(.@first$, getarg(12), ";");
 	monster .@map$, .@mx, .@y, "--ja--", getarg(1), 1;
 	.@gid = $@mobid[0];
 	sleep2 1500;
 	for (.@n = 0; .@n < getarg(5); .@n++) {
+		getmapxy .@now$, .@nx, .@ny, BL_PC;
+		if (.@nx != .@x || .@ny != .@y) {	// the last action jumped away
+			unitwalk getcharid(3), .@x, .@y;
+			sleep2 2000;
+		}
 		percentheal 100, 100;
+		healap 200;
 		callsub S_Souls;
 		if (getarg(9))
 			atcommand "@spiritball " + getarg(9);	// addspiritball stops at 10
+		// Full HP, so that no dummy dies before the last action
 		getunitdata .@gid, .@before;
-		if (getarg(12) != "") {
+		setunitdata .@gid, UMOB_HP, .@before[UMOB_MAXHP];
+		getunitdata .@gid, .@before;
+		for (.@i = 0; .@i < getarraysize(.@first$); .@i++) {
+			explode(.@pre$, .@first$[.@i], ",");
 			unitskilluseid getcharid(3), atoi(.@pre$[0]), atoi(.@pre$[1]), atoi(.@pre$[3]) ? getcharid(3) : .@gid;
 			sleep2 atoi(.@pre$[2]);
 		}
@@ -114,7 +130,7 @@ S_Measure:
 // Soul Reaper's skills and buffs take soul energy.
 S_Souls:
 	if (getskilllv("SP_SOULFAIRY"))
-		atcommand "@soulball 5";
+		atcommand "@soulball 20";
 	return;
 
 // S_Incoming <case>, <mob>, <hits>, <most ms to wait for a hit>, "<bonus script>", <skill>, <level>
@@ -165,11 +181,13 @@ S_Snapshot:
 	getpermanentstats;
 	setarray .@name$, "maxhp", "atk", "atkrate", "matk", "def", "vitdef", "hit", "flee", "flee2", "cri", "adelay",
 		"damage", "magic", "reduction", "melee", "ranged", "spell", "cast", "delay", "mdef", "mdef2", "str", "agi", "vit",
-		"int", "dex", "luk";
+		"int", "dex", "luk", "pow", "sta", "wis", "spl", "con", "crt";
 	setarray .@value, @perm_maxhp, @perm_atk, @perm_atkrate, @perm_matk, @perm_def, @perm_vitdef, @perm_hit,
 		@perm_flee, @perm_flee2, @perm_cri, @perm_adelay, @perm_damage, @perm_magic, @perm_reduction, @perm_melee,
 		@perm_ranged, @perm_spell, @perm_cast, @perm_delay, @perm_mdef, @perm_mdef2, @perm_param[bStr],
-		@perm_param[bAgi], @perm_param[bVit], @perm_param[bInt], @perm_param[bDex], @perm_param[bLuk];
+		@perm_param[bAgi], @perm_param[bVit], @perm_param[bInt], @perm_param[bDex], @perm_param[bLuk],
+		@perm_param[bPow], @perm_param[bSta], @perm_param[bWis], @perm_param[bSpl], @perm_param[bCon],
+		@perm_param[bCrt];
 	for (.@i = 0; .@i < getarraysize(.@name$); .@i++)
 		query_sql "INSERT INTO `bench_snapshot` (`case_id`, `name`, `value`) VALUES (" + .@id + ", '" + .@name$[.@i] + "', " + .@value[.@i] + ")";
 	query_sql "UPDATE `bench_case` SET `state` = 2 WHERE `id` = " + .@id;

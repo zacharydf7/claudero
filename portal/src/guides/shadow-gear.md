@@ -43,7 +43,7 @@ can be quite different.
 
 - **Genetic** (Cart Tornado): even from +4, 122% at +10.
 - **Sura** (Dragon Combo): even from +6, 114% at +10.
-- **Super Novice** (Back Stab): even from +7, 108% at +10.
+- **Super Novice** (Back Stab): even from +5, 115% at +10.
 - **Guillotine Cross** (Cross Impact): even from +8, 109% at +10.
 - **Rebellion** (Fire Dance): even from +10, 100% at +10.
 - **Kagerou** (Throw Kunai): even from +12, 97% at +10.

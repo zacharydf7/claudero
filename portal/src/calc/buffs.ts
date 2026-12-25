@@ -13,7 +13,8 @@ import { type Build, weaponType } from "./status.ts";
  * works on three kinds of monster picked for good. Enchant Deadly Poison counts, as the Catalyst Supplier sells its
  * Poison Bottles. Also left out: One-Hand Quicken and Full Adrenaline Rush (a spirit link), Striking, which drains SP
  * every second, Fortune's Kiss, which replaces Humming and only helps critical hits, Enchant Blade and Fear Breeze's
- * extra hits, which only add to plain attacks, and the time and SP that recasting takes.
+ * extra hits, which only add to plain attacks, and the time and SP that recasting takes. Of the fourth classes' buffs,
+ * only the ones their attack skills can't be used without count.
  */
 const SELF_BUFFS: Array<Array<[skill: string, sc: string, from?: number]>> = [
   [["KN_TWOHANDQUICKEN", "SC_TWOHANDQUICKEN"]],
@@ -41,7 +42,7 @@ const SELF_BUFFS: Array<Array<[skill: string, sc: string, from?: number]>> = [
   [["BS_WEAPONPERFECT", "SC_WEAPONPERFECTION", 3]],
   [["BS_MAXIMIZE", "SC_MAXIMIZEPOWER"]],
   [["WS_OVERTHRUSTMAX", "SC_MAXOVERTHRUST"], ["BS_OVERTHRUST", "SC_OVERTHRUST", 2]],
-  [["GN_CARTBOOST", "SC_GN_CARTBOOST"]],
+  [["GN_CARTBOOST", "SC_GN_CARTBOOST"], ["WS_CARTBOOST", "SC_CARTBOOST"]],
   [["ASC_EDP", "SC_EDP"]],
   [["HW_MAGICPOWER", "SC_MAGICPOWER"]],
   [["WL_RECOGNIZEDSPELL", "SC_RECOGNIZEDSPELL"]],
@@ -51,6 +52,10 @@ const SELF_BUFFS: Array<Array<[skill: string, sc: string, from?: number]>> = [
   [["GS_GATLINGFEVER", "SC_GATLINGFEVER"]],
   [["SJ_LIGHTOFMOON", "SC_LIGHTOFMOON", 2], ["SJ_UNIVERSESTANCE", "SC_UNIVERSESTANCE"], ["SJ_SUNSTANCE", "SC_SUNSTANCE"],
     ["SJ_STARSTANCE", "SC_STARSTANCE"]],
+  [["SKE_ENCHANTING_SKY", "SC_SKY_ENCHANT"]],
+  [["IG_ATTACK_STANCE", "SC_ATTACK_STANCE"]],
+  [["IQ_THIRD_EXOR_FLAME", "SC_THIRD_EXOR_FLAME"], ["IQ_JUDGE", "SC_SECOND_JUDGE"],
+    ["IQ_FIRST_FAITH_POWER", "SC_FIRST_FAITH_POWER"]],
   [["SP_SOULFAIRY", "SC_SOULFAIRY"], ["SP_SOULFALCON", "SC_SOULFALCON"]],
 ];
 

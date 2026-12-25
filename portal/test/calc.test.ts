@@ -5,7 +5,7 @@ import { critChance, expectedDamage, magicDamage, type SkillModel, targetOf, wea
 import {
   affixCandidates, ASSUMPTIONS, ATTACKS, attackSkills, bandCaps, BANDS, bandRefine, bandStep, type Benchmark, canWear,
   capBuild, capFor, capsFor, castCycle, fieldMix, MAX_TOGETHER, median, middleSeconds, type Mix, monsterHit, power,
-  type Power, RARE_DELAY_MS, readJson, secondsToDie, usableSkills, WINDOW, windowMisses,
+  type Power, RARE_DELAY_MS, readJson, secondsToDie, usableSkills, WINDOW, windowMisses, womenOnly,
 } from "../src/calc/benchmark.ts";
 import { type mythicPowers, MYTHICS } from "../src/calc/mythics.ts";
 import { selfBuffs, withSelfBuffs } from "../src/calc/buffs.ts";
@@ -968,6 +968,124 @@ test("ownMastery_ShouldGiveTheOwnLinesRank_WhenGivenASecondOrThirdClass", () => 
   assert.deepEqual(ownMastery(game, { ...novice(), job: 1 }), []);
 });
 
+test("ownMastery_ShouldGiveRanks3And4_WhenTheClassCanEarnParagonPoints", () => {
+  const rank = (job: string, baseLevel: number, jobLevel = 40) =>
+    Math.max(...ownMastery(game, { ...novice(), job: game.jobIds[job], baseLevel, jobLevel }).filter(Boolean));
+  assert.deepEqual([rank("RUNE_KNIGHT", 149), rank("RUNE_KNIGHT", 150)], [2, 3]);
+  assert.deepEqual([rank("REBELLION", 150), rank("OBORO", 150), rank("SUPER_NOVICE_E", 150)], [3, 3, 3]);
+  // A Lord Knight never earns Paragon points, and only a fourth class's job level 60 gives rank 4.
+  assert.equal(rank("LORD_KNIGHT", 150), 2);
+  assert.deepEqual([rank("DRAGON_KNIGHT", 220, 59), rank("DRAGON_KNIGHT", 220, 60)], [3, 4]);
+  assert.equal(rank("NIGHT_WATCH", 220, 60), 4);
+});
+
+/** A level 220 character of the job with the skills and a weapon. */
+function fourthClass(job: string, skills: Build["skills"], weapon?: number, buffs?: Build["buffs"]): Status {
+  return computeStatus(game, { ...novice(), job: game.jobIds[job], baseLevel: 220, skills, buffs,
+    equipment: weapon ? [{ slot: "EQI_HAND_R", item: weapon }] : [] });
+}
+
+test("computeStatus_ShouldAddTheSizeMastery_WhenTheWeaponSuitsIt", () => {
+  const size = (skills: Build["skills"], weapon: number) =>
+    fourthClass("CARDINAL", skills, weapon).bonuses.get("bAddSize", "Size_Large");
+  const [mace, staff] = [1501, 1601];
+  assert.equal(size({ CD_MACE_BOOK_M: 10 }, mace) - size({}, mace), 18);
+  assert.equal(size({ CD_MACE_BOOK_M: 10 }, staff) - size({}, staff), 0);
+});
+
+test("computeStatus_ShouldStrengthenTheSummonersPower_WhenItHas20PointsInItsSkills", () => {
+  const matk = (meteor: number) => fourthClass("SUMMONER", { SU_POWEROFLAND: 1, SU_SV_STEMSPEAR: 5, SU_CN_POWDERING: 5,
+    SU_SV_ROOTTWIST: 5, SU_CN_METEOR: meteor }).matkMax;
+  assert.ok(Math.abs(matk(5) / matk(4) - 1.2) < 0.02);
+});
+
+test("computeStatus_ShouldAdd3MatkASoul_WhenASoulReaperCollectsThem", () => {
+  const matk = (skills: Build["skills"]) => fourthClass("SOUL_REAPER", skills).matkMax;
+  assert.equal(matk({ SP_SOULCOLLECT: 1 }) - matk({}), 15);
+  assert.equal(matk({ SP_SOULCOLLECT: 1, SP_SOULENERGY: 5 }) - matk({}), 60);
+});
+
+test("critChance_ShouldNeedTheRightWeaponOrBuff_WhenTheSkillCritsOnlyThen", () => {
+  const chance = (skill: string, weapon?: number, buffs?: Build["buffs"]) =>
+    weaponDamage(game, fourthClass("SHADOW_CROSS", {}, weapon, buffs), DUMMY_10, SKILLS[skill], 5).critChance;
+  const [dagger, katar] = [1201, 1250];
+  assert.equal(chance("SHC_IMPACT_CRATER", dagger), 0);
+  assert.ok(chance("SHC_IMPACT_CRATER", katar) > 0);
+  assert.equal(chance("WH_GALESTORM"), 0);
+  assert.ok(chance("WH_GALESTORM", undefined, { SC_CALAMITYGALE: 1 }) > 0);
+});
+
+test("weaponDamage_ShouldCountRangedBonuses_WhenHitAndSlidingUsesABow", () => {
+  const gain = (weapon: number) => {
+    const [plain, ranged] = [[], [bonus("bLongAtkRate", 50)]].map((extra) => weaponDamage(game,
+      computeStatus(game, { ...novice(extra), equipment: [{ slot: "EQI_HAND_R", item: weapon }] }), DUMMY_10,
+      SKILLS.ABC_HIT_AND_SLIDING, 5).damage);
+    return ranged / plain;
+  };
+  const [dagger, bow] = [1201, 1701];
+  assert.equal(gain(dagger), 1);
+  assert.ok(Math.abs(gain(bow) - 1.5) < 0.01);
+});
+
+test("weaponDamage_ShouldAddTheWeaponsWeightAndTheSizeRate_WhenTheSkillIsSpiralPierce", () => {
+  const status = computeStatus(game, novice([bonus("bNoSizeFix")], true));
+  const damage = (size: string, weight = status.weapon.weight) => weaponDamage(game,
+    { ...status, weapon: { ...status.weapon, weight } }, { ...DUMMY_10, size }, SKILLS.LK_SPIRALPIERCE, 5).damage;
+  assert.ok(Math.abs(damage("Small") / damage("Large") - 1.3) < 0.02);
+  assert.ok(Math.abs(damage("Medium") / damage("Large") - 1.15) < 0.02);
+  // Weight is in tenths, so each 1,000 more adds as much as the last.
+  const [light, middle, heavy] = [0, 1000, 2000].map((weight) => damage("Large", weight));
+  assert.ok(light < middle && Math.abs((heavy - middle) / (middle - light) - 1) < 0.02);
+});
+
+test("expectedDamage_ShouldStayLonger_WhenAWindhawkMastersTraps", () => {
+  const damage = (skills: Build["skills"]) => {
+    const status = fourthClass("WINDHAWK", skills);
+    return expectedDamage(game, status, DUMMY_10, SKILLS.WH_SOLIDTRAP, 5) /
+      expectedDamage(game, status, DUMMY_10, { ...SKILLS.WH_SOLIDTRAP, lasting: false }, 5);
+  };
+  const seconds = game.skill("WH_SOLIDTRAP").interval! / 1000;
+  assert.ok(Math.abs(damage({ WH_ADVANCED_TRAP: 5 }) - damage({}) - 15 / seconds) <= 1);
+});
+
+test("expectedDamage_ShouldAddTheChanceOfASecondStrike_WhenASummonersSkillCanRepeat", () => {
+  const at = (skill: string, baseLevel: number) => {
+    const status = computeStatus(game, { ...novice(), job: game.jobIds.SUMMONER, baseLevel });
+    const { damage, hitChance, critChance: crit } = weaponDamage(game, status, DUMMY_10, SKILLS[skill], 3);
+    assert.equal(crit, 0);
+    return expectedDamage(game, status, DUMMY_10, SKILLS[skill], 3) / (damage * hitChance);
+  };
+  // 10% for every 30 levels, from level 30.
+  assert.ok(Math.abs(at("SU_BITE", 29) - 1) < 0.001);
+  assert.ok(Math.abs(at("SU_BITE", 200) - 1.66) < 0.001);
+  assert.ok(Math.abs(at("SU_SVG_SPIRIT", 200) - 1) < 0.001);
+});
+
+test("expectedDamage_ShouldAddTheSecondHit_WhenAFourthClassSkillStrikesTwice", () => {
+  const status = fourthClass("ABYSS_CHASER", {});
+  // Abyss Flame's own 3 hits at 820% a level, then 5 at 500% of the flame it leaves.
+  const { second: _, ...first } = SKILLS.ABC_ABYSS_FLAME;
+  const ratio = expectedDamage(game, status, DUMMY_10, SKILLS.ABC_ABYSS_FLAME, 5) /
+    expectedDamage(game, status, DUMMY_10, first, 5);
+  assert.ok(Math.abs(ratio - (1 + 5 * 2500 / (3 * 4100))) < 0.02);
+});
+
+test("attackSkills_ShouldLeaveOutSkillsThatSpendAp_WhenTheJobIsAFourthClass", () => {
+  const names = attackSkills(game, "Dragon_Knight").map(({ skill }) => skill.name);
+  assert.ok(names.includes("DK_HACKANDSLASHER"));
+  assert.ok(names.every((name) => !game.skill(name).ap));
+  assert.ok(SKILLS.DK_DRAGONIC_AURA && game.skill("DK_DRAGONIC_AURA").ap);
+});
+
+test("usableSkills_ShouldNeedItsBuff_WhenTheSkillCannotBeUsedWithoutOne", () => {
+  const build: Build = { ...novice(), job: game.jobIds.IMPERIAL_GUARD, baseLevel: 220,
+    skills: { IG_OVERSLASH: 10, IG_ATTACK_STANCE: 5 },
+    equipment: [{ slot: "EQI_HAND_R", item: 1101 }, { slot: "EQI_HAND_L", item: 2101 }] };
+  const names = (own: Build) => usableSkills(game, own, computeStatus(game, own)).map(({ skill }) => skill.name);
+  assert.ok(!names(build).includes("IG_OVERSLASH"));
+  assert.ok(names(withSelfBuffs(game, build)).includes("IG_OVERSLASH"));
+});
+
 test("attackSkills_ShouldGiveTheFirstClassesSkills_WhenTheJobIsASuperNovice", () => {
   const names = attackSkills(game, "Super_Novice").map(({ skill }) => skill.name);
   assert.ok(names.includes("MC_MAMMONITE") && names.includes("MG_FIREBOLT"));
@@ -1022,6 +1140,14 @@ test("canWear_ShouldAcceptAnAllJobsItem_WhenTheLevelIsHighEnough", () => {
   const item = { ...game.item(1201), jobs: ["All"], equipLevel: 20 };
   assert.equal(canWear(game, "Knight", item, 20), true);
   assert.equal(canWear(game, "Knight", item, 19), false);
+});
+
+test("canWear_ShouldKeepWhipsForWomenAndInstrumentsForMen_WhenGivenABardOrDancer", () => {
+  const [violin, whip] = [1901, 1950].map((id) => game.items.get(id)!);
+  assert.deepEqual(["Bard", "Dancer"].map((job) => canWear(game, job, violin, 200)), [true, false]);
+  assert.deepEqual(["Bard", "Dancer"].map((job) => canWear(game, job, whip, 200)), [false, true]);
+  assert.deepEqual(["Trouvere", "Shiranui", "Troubadour", "Shinkiro"].map((job) => womenOnly(game, job)),
+    [true, true, false, false]);
 });
 
 test("geometricTimes_ShouldGiveMedianAndUnluckyTries_WhenGivenAChance", () => {

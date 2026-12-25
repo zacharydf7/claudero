@@ -9291,7 +9291,7 @@ Body:
     Hp: 315000
     BaseExp: 63000
     JobExp: 81270
-    Attack: 3315
+    Attack: 3270
     Attack2: 280
     Defense: 216
     MagicDefense: 84
@@ -9464,7 +9464,7 @@ Body:
     Hp: 352000
     BaseExp: 74150
     JobExp: 95650
-    Attack: 3450
+    Attack: 3280
     Attack2: 420
     Defense: 214
     MagicDefense: 102
@@ -23724,9 +23724,9 @@ Body:
     AegisName: A5_NAMELESS_BLADE
     Name: Nameless Blade
     Level: 185
-    Hp: 438000
-    BaseExp: 97000
-    JobExp: 125100
+    Hp: 381000
+    BaseExp: 84400
+    JobExp: 108800
     Attack: 4022
     Attack2: 371
     Defense: 225
@@ -23760,9 +23760,9 @@ Body:
     AegisName: A5_NAMELESS_HAMMER
     Name: Nameless Hammer
     Level: 186
-    Hp: 461000
-    BaseExp: 102200
-    JobExp: 131800
+    Hp: 401000
+    BaseExp: 88900
+    JobExp: 114700
     Attack: 4050
     Attack2: 374
     Defense: 225
@@ -23796,9 +23796,9 @@ Body:
     AegisName: A5_NAMELESS_BOW
     Name: Nameless Bow
     Level: 187
-    Hp: 359000
-    BaseExp: 86800
-    JobExp: 112000
+    Hp: 312000
+    BaseExp: 75500
+    JobExp: 97400
     Attack: 3765
     Attack2: 1619
     Defense: 193
@@ -23838,9 +23838,9 @@ Body:
     AegisName: A5_NAMELESS_FLASK
     Name: Nameless Flask
     Level: 188
-    Hp: 484000
-    BaseExp: 107300
-    JobExp: 138400
+    Hp: 421000
+    BaseExp: 93400
+    JobExp: 120400
     Attack: 4346
     Attack2: 442
     Defense: 241
@@ -23874,9 +23874,9 @@ Body:
     AegisName: A5_NAMELESS_SHIELD
     Name: Nameless Shield
     Level: 189
-    Hp: 622000
-    BaseExp: 137900
-    JobExp: 177900
+    Hp: 541000
+    BaseExp: 120000
+    JobExp: 154800
     Attack: 4430
     Attack2: 331
     Defense: 287
@@ -23910,9 +23910,9 @@ Body:
     AegisName: A5_FORGE_HAND
     Name: Forge Hand
     Level: 187
-    Hp: 415000
-    BaseExp: 91900
-    JobExp: 118600
+    Hp: 361000
+    BaseExp: 80000
+    JobExp: 103200
     Attack: 4077
     Attack2: 376
     Defense: 226

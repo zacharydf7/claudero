@@ -9,7 +9,7 @@
 
 import type { Connection, RowDataPacket } from "mysql2/promise";
 import { expectedDamage, targetOf } from "../calc/battle.ts";
-import { capsFor, castCycle, monsterHit } from "../calc/benchmark.ts";
+import { capsFor, castCycle, monsterHit, womenOnly } from "../calc/benchmark.ts";
 import { selfBuffs, withSelfBuffs } from "../calc/buffs.ts";
 import { Game, type MonsterAttack } from "../calc/game.ts";
 import { runScript } from "../calc/script.ts";
@@ -17,7 +17,7 @@ import { skillModel } from "../calc/skills.ts";
 import { EQUIP_BITS } from "../calc/character.ts";
 import { type Build, computeStatus, type Equipped, ownMastery, trainedClass } from "../calc/status.ts";
 import { openTestDb, runCase, whileLoggedIn } from "./harness.ts";
-import { CASES, type BenchCase, mainSkillCases, otherSkillCases } from "./cases.ts";
+import { CASES, type BenchCase, fourthClassCases, mainSkillCases, otherSkillCases } from "./cases.ts";
 
 /** The calculator passes when the measured average is within this % of its expected damage. */
 export const TOLERANCE = 5;
@@ -28,15 +28,33 @@ const FIRST_ID = 2_100_000;
 /** What Enchant Deadly Poison takes on Renewal, which skill_db doesn't list. */
 const POISON_BOTTLE = 678;
 
+/** The Night Watch's grenades, of which some skills throw 15 at once. */
+const GRENADE = 1000564;
+/** What Slug Shot throws. */
+const SLUG_BULLET = 25187;
+
 /** A 10-weight Steel: a full cart of it raises Cart Tornado's damage as the calculator assumes. */
 const STEEL = 999;
 
-/**
- * Where benchmark characters stand: town cells with room beside them and no monsters around, picked by the case's place
- * in the list modulo their number. Runs side by side hit each other's dummies if their cases share a cell.
- */
-const SPOTS = [{ map: "prontera", x: 156, y: 191 }, { map: "morocc", x: 156, y: 93 }, { map: "geffen", x: 119, y: 59 },
-  { map: "payon", x: 179, y: 100 }, { map: "alberta", x: 28, y: 234 }, { map: "aldebaran", x: 140, y: 131 }];
+/** Where benchmark characters stand: open town ground without monsters, too far apart to hit each other's dummies. */
+const SPOTS = [["prontera", 203, 179], ["prontera", 156, 64], ["payon", 159, 210], ["payon", 108, 311], ["payon", 250, 240],
+  ["payon", 211, 161], ["alberta", 175, 66], ["yuno", 157, 167], ["yuno", 161, 75], ["rachel", 59, 244], ["rachel", 257, 123],
+  ["veins", 288, 200], ["veins", 85, 225], ["veins", 117, 171], ["einbroch", 157, 297], ["einbroch", 229, 194],
+  ["amatsu", 252, 237], ["amatsu", 57, 111], ["louyang", 220, 196], ["louyang", 66, 214], ["louyang", 219, 55]] as const;
+
+/** This run's spot. */
+let spot: typeof SPOTS[number] = SPOTS[0];
+
+/** Takes a spot no other run is using, for as long as the connection stays open. */
+async function claimSpot(db: Connection): Promise<void> {
+  for (const [index, free] of SPOTS.entries()) {
+    const [[row]] = await db.query<RowDataPacket[]>("SELECT GET_LOCK(?, 0) AS taken", [`bench_spot_${index}`]);
+    if (!row.taken) continue;
+    spot = free;
+    return;
+  }
+  throw new Error(`All ${SPOTS.length} measuring spots are in use`);
+}
 
 /**
  * The case's build as the server has it: with its skills' prerequisites, the mastery its own line earns on a new
@@ -72,7 +90,8 @@ export function expected(game: Game, bench: BenchCase): number {
   }
   const target = targetOf(game.monster(bench.monster));
   const skill = bench.skill ? skillModel(bench.skill) : undefined;
-  const before = bench.pre ? expectedDamage(game, status, target, skillModel(bench.pre), build.skills[bench.pre]) : 0;
+  const before = (bench.pre ?? []).reduce((sum, name) =>
+    sum + expectedDamage(game, status, target, skillModel(name), build.skills[name]), 0);
   return (bench.factor ?? 1) * (before + expectedDamage(game, status, target, skill, bench.level ?? 1));
 }
 
@@ -93,15 +112,15 @@ export async function createCharacter(db: Connection, game: Game, id: number, bu
   await db.query("INSERT INTO login (account_id, userid, user_pass, sex, group_id) VALUES (?, ?, MD5('tester'), 'M', 99)",
     [id, `bench${id}`]);
   const s = build.stats;
-  const spot = SPOTS[id % SPOTS.length];
   await db.query(
     `INSERT INTO \`char\` (char_id, account_id, char_num, name, class, base_level, job_level, str, agi, vit, \`int\`, dex,
       luk, pow, sta, wis, spl, con, crt, max_hp, hp, max_sp, sp, last_map, last_x, last_y, save_map, save_x, save_y,
       shield, sex, zeny) VALUES (?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 100, 100, 100, 100, ?, ?, ?, ?, ?, ?, ?,
-      'M', 10000000)`,
+      ?, 10000000)`,
     [id, id, name, build.job, build.baseLevel, build.jobLevel, s.str, s.agi, s.vit, s.int, s.dex,
-      s.luk, s.pow, s.sta, s.wis, s.spl, s.con, s.crt, spot.map, spot.x, spot.y, spot.map, spot.x, spot.y,
-      build.equipment.some((piece) => piece.slot === "EQI_HAND_L") ? 1 : 0]);
+      s.luk, s.pow, s.sta, s.wis, s.spl, s.con, s.crt, ...spot, ...spot,
+      build.equipment.some((piece) => piece.slot === "EQI_HAND_L") ? 1 : 0,
+      womenOnly(game, game.job(build.job).name) ? "F" : "M"]);
   // Full training (npc/custom/training.txt) reads these; without jobchange_level the server assumes job level 50.
   const trained = build.trained ? trainedClass(game, build.job) : 0;
   // A Super Novice who has never died gets 10 of every stat from job level 70, which the calculator leaves out.
@@ -153,19 +172,29 @@ function leadWait(game: Game, build: Build, skill: string): number {
   return Math.round(castCycle(game, computeStatus(game, build), skillModel(skill), build.skills[skill]) + 200);
 }
 
+/** The buffs that take the place of another, which has to be up when they're cast. */
+const AFTER: Record<string, string> = { IQ_JUDGE: "IQ_FIRST_FAITH_POWER", IQ_THIRD_EXOR_FLAME: "IQ_JUDGE" };
+
+function buffsBefore(skill: string): ReturnType<typeof selfBuffs> {
+  const before = AFTER[skill];
+  return before ? [...buffsBefore(before), { skill: before, sc: "", level: 1 }] : [];
+}
+
 /** Runs one case on the test server and returns the damage each action dealt. */
 async function measure(db: Connection, game: Game, id: number, bench: BenchCase): Promise<number[]> {
   await createCharacter(db, game, id, bench.build);
   const skill = bench.skill ? game.skill(bench.skill) : undefined;
   const build = caseBuild(game, bench);
-  const buffs = bench.buffed ? selfBuffs(game, build, bench.skill) : [];
+  const buffs = (bench.buffed ? selfBuffs(game, build, bench.skill) : [])
+    .flatMap((buff) => [...buffsBefore(buff.skill), buff]);
   if (bench.stance) buffs.unshift({ skill: bench.stance, sc: "", level: build.skills[bench.stance] });
-  const used = [bench.skill, bench.pre, ...buffs.map((buff) => buff.skill)];
+  const used = [bench.skill, ...bench.pre ?? [], ...buffs.map((buff) => buff.skill)];
   const items = used.flatMap((name) => name === "ASC_EDP" ? [POISON_BOTTLE] : name ? game.skill(name).items ?? [] : []);
   for (const item of new Set(items)) {
-    // Enough for every action, but few enough to carry. One of the gear a skill only needs to have.
+    // Enough for every action, but few enough to carry (a Slug Bullet weighs 120). One of the gear a skill only needs to
+    // have.
     await db.query("INSERT INTO inventory (char_id, nameid, amount, identify) VALUES (?, ?, ?, 1)",
-      [id, item, game.items.has(item) ? 1 : 2 * bench.actions]);
+      [id, item, game.items.has(item) ? 1 : (item === GRENADE ? 15 : item === SLUG_BULLET ? 1 : 3) * bench.actions]);
   }
   const caseId = await whileLoggedIn(`bench${id}`, 0, () => runCase(db, {
     account_id: id, char_id: id, mob_id: bench.monster, skill_id: skill?.id ?? 0,
@@ -174,8 +203,8 @@ async function measure(db: Connection, game: Game, id: number, bench: BenchCase)
     wait_ms: bench.wait, rest_ms: bench.rest ?? 0,
     spheres: build.spheres ?? 0, buffs: buffs.map((buff) => `${game.skill(buff.skill).id},${buff.level}`).join(";"),
     bonus: bench.bonus ?? "", incoming: bench.incoming ? 1 : 0, mount: bench.mount ?? "",
-    pre: bench.pre ? `${game.skill(bench.pre).id},${build.skills[bench.pre]},${leadWait(game, build, bench.pre)},${
-      game.skill(bench.pre).target === "Self" ? 1 : 0}` : "",
+    pre: (bench.pre ?? []).map((name) => `${game.skill(name).id},${build.skills[name]},${leadWait(game, build, name)},${
+      game.skill(name).target === "Self" ? 1 : 0}`).join(";"),
   }));
   const [results] = await db.query<RowDataPacket[]>("SELECT damage FROM bench_result WHERE case_id = ? ORDER BY n",
     [caseId]);
@@ -202,11 +231,12 @@ async function compareStatus(db: Connection, game: Game, id: number, bench: Benc
 async function main(names: string[]): Promise<void> {
   if (names[0] === "--status") return statusMain(names.slice(1));
   const game = Game.load();
-  const all = [...CASES, ...mainSkillCases(game), ...otherSkillCases(game)];
+  const all = [...CASES, ...mainSkillCases(game), ...otherSkillCases(game), ...fourthClassCases(game)];
   const cases = names.length ? all.filter((bench) => names.includes(bench.name)) : all;
   const db = await openTestDb();
   let failed = 0;
   try {
+    await claimSpot(db);
     for (const [index, bench] of cases.entries()) {
       const damage = await measure(db, game, FIRST_ID + all.indexOf(bench), bench);
       const average = damage.reduce((sum, value) => sum + value, 0) / Math.max(1, damage.length);

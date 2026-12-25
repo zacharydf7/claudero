@@ -85,6 +85,8 @@ export type SkillData = {
   damageFlags?: string[];
   flags?: string[];
   sp?: PerLevel<number>;
+  /** The AP a fourth-class skill spends. */
+  ap?: PerLevel<number>;
   weapons?: string[];
   ammo?: string[];
   /** What the caster must have or be in: a cart, a shield, a mado, a stance. */

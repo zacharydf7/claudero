@@ -2,7 +2,7 @@
 // battle_calc_magic_attack): the expected damage of one attack or cast, and each layer's share of it.
 
 import { atLevel, type Game, type MonsterData, type SkillData } from "./game.ts";
-import { ACCOUNT_CAP, type Status } from "./status.ts";
+import { ACCOUNT_CAP, type Build, type Status, summonerPoints } from "./status.ts";
 
 /** A monster as a target, with the renewal status status_calc_misc gives it. */
 export type Target = {
@@ -65,10 +65,15 @@ export type SkillModel = {
   base?: (c: SkillContext) => number;
   /** Targets an area skill hits at once, for area damage: the calculator reports damage to one of them. */
   area?: boolean;
-  /** Strikes again every interval for as long as it lasts, and the next cast waits for its end. */
-  lasting?: boolean;
+  /** Strikes again every interval for as long as it lasts, and the next cast waits for its end. "second" repeats only
+   * the second hit. */
+  lasting?: boolean | "second";
+  /** Milliseconds a mastery adds to how long it lasts. */
+  longer?: (skills: Record<string, number>) => number;
   /** Flat Neutral damage each interval adds, for a skill whose own hit lands once. */
   burn?: (c: SkillContext) => number;
+  /** Whether a skill that can crit does so with this weapon and these buffs. */
+  crits?: (c: SkillContext) => boolean;
   /** The element, when the skill's code sets another than skill_db's: "Arrow" for the arrow's. */
   element?: string;
   /** A hit that follows the first with its own ratio, element and hit count. */
@@ -273,6 +278,7 @@ function rangedSkill(status: Status, name: string, range: number): boolean {
   if (["CD_EFFLIGO", "CD_PETITIO"].includes(name) && ["Mace", "2hMace"].includes(status.weapon.type)) return true;
   if (["DK_HACKANDSLASHER", "DK_HACKANDSLASHER_ATK"].includes(name) &&
     ["1hSpear", "2hSpear"].includes(status.weapon.type)) return true;
+  if (name === "ABC_HIT_AND_SLIDING" && status.weapon.type === "Bow") return true;
   return range >= 4;
 }
 
@@ -318,8 +324,12 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
   const ignoreElement = flags.has("IgnoreElement");
   const pierces = PIERCING.has(skill?.name ?? "");
   const ignoreDef = flags.has("IgnoreDefense") ||
-    skill?.name === "RK_WINDCUTTER" && status.weapon.type === "2hSword";
-  const canCrit = !skill || flags.has("Critical") || furious(status, skill.name);
+    skill?.name === "RK_WINDCUTTER" && status.weapon.type === "2hSword" ||
+    skill?.name === "NW_THE_VIGILANTE_AT_NIGHT" && status.weapon.type === "Gatling" ||
+    skill?.name === "NW_ONLY_ONE_BULLET" && status.weapon.type === "Revolver";
+  const sc = status.build.buffs ?? {};
+  const context: SkillContext = { level, status, target, sc };
+  const canCrit = !skill || flags.has("Critical") && (skill.crits?.(context) ?? true) || furious(status, skill.name);
   const crit = canCrit ? (forceCritical ?? false) : false;
   const ranged = skill ? rangedSkill(status, skill.name, Math.abs(atLevel(data?.range, level, 1))) : status.ranged;
   // Ammo and the bonuses it gives only count for a skill that uses it up, whatever weapon is worn.
@@ -327,11 +337,9 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
   // Phantasmic Arrow counts the arrow's ATK without using one up (is_skill_using_arrow).
   const ammoAtk = arrows || skill?.name === "HT_PHANTASMIC" ? status.arrowAtk : 0;
   const cannon = CANNONS.has(skill?.name ?? "");
-  const sc = status.build.buffs ?? {};
   const own = !skill ? "Weapon" : skill.element ?? atLevel(data?.element, level, "Neutral");
   const weaponElement = own === "Arrow" ? status.weapon.arrowElement ?? "Neutral" : own !== "Weapon" ? String(own)
     : (arrows && status.weapon.arrowElement) || status.weapon.element;
-  const context: SkillContext = { level, status, target, sc };
   const layers: Record<string, number> = {};
 
   const w = status.weapon;
@@ -360,6 +368,7 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
     20 * (sc.SC_MAXOVERTHRUST ?? 0) +
     (stacks ? (sc.SC_CONCENTRATION ? 5 + 2 * sc.SC_CONCENTRATION : 0) + 2 * (sc.SC_TRUESIGHT ?? 0) : 0);
   const ratio = skill ? skill.ratio(skillRatioBase, context) : skillRatioBase;
+  const spiral = skill?.name === "LK_SPIRALPIERCE";
   const constant = skill?.constant?.(context) ?? 0;
   const flat = skill?.flat?.(context) ?? 0;
   const skillAtk = skill ? status.bonuses.get("bSkillAtk", skill.name) +
@@ -387,6 +396,12 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
     if (skill?.name === "HW_MAGICCRASHER") {
       weaponAtk += Math.trunc((status.matkMin + Math.max(status.matkMin, status.matkMax - 1)) / 2);
     }
+    // Spiral Pierce puts all its ATK and the weapon's weight into equipment ATK, at a rate for the target's size.
+    if (spiral) {
+      equipAtk = Math.trunc((statusAtk + weaponAtk + equipAtk + Math.trunc(w.weight / 10)) * 70 / 100);
+      equipAtk = Math.trunc(equipAtk * { Small: 130, Medium: 115, Large: 100 }[target.size]! / 100);
+      weaponAtk = 0;
+    }
     weaponAtk = withCards(weaponAtk);
     equipAtk = withCards(equipAtk);
     // Buffs to weapon and equipment ATK come after cards (battle_attack_sc_bonus).
@@ -395,7 +410,7 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
       weaponAtk = Math.trunc(weaponAtk * (250 + 30 * sc.SC_EDP) / 100);
       equipAtk = Math.trunc(equipAtk * (250 + 30 * sc.SC_EDP) / 100);
     }
-    let damage = statusAtk + weaponAtk + equipAtk + percentAtk;
+    let damage = (spiral ? 0 : statusAtk) + weaponAtk + equipAtk + percentAtk;
     damage = Math.floor(damage * (100 + status.patk) / 100);
     damage += masteryAtk;
     if (crit) damage += Math.floor(damage * critRate / (skill ? 200 : 100));
@@ -407,6 +422,9 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
     damage += constant;
     if (w.type === "Katar" && status.build.skills.ASC_KATAR) {
       damage += Math.trunc(damage * (10 + 2 * status.build.skills.ASC_KATAR) / 100);
+    }
+    if (ranged && status.build.skills.SU_POWEROFLIFE && summonerPoints(status.build.skills, "life") >= 20) {
+      damage += Math.trunc(damage * 20 / 100);
     }
     if (target.res > 0) damage -= Math.trunc(target.res / (target.res + 400) * 0.8 * damage);
     if (!ignoreDef) {
@@ -500,14 +518,29 @@ export function expectedDamage(game: Game, status: Status, target: Target, skill
   const second = skill.second
     ? expectedDamage(game, status, target, { name: skill.name, area: skill.area, ...skill.second }, level) : 0;
   const context = { level, status, target, sc: status.build.buffs ?? {} };
-  const strikes = skill.lasting || skill.burn ? ticks(game.skill(skill.name), level) : 1;
-  // Last Rite's Soul Echo (bSkillEcho): the chance that the skill strikes again.
-  const echo = 1 + status.bonuses.get("bSkillEcho", skill.name) / 100;
-  return (once * echo + second) * (skill.lasting ? strikes : 1) +
+  const strikes = skill.lasting || skill.burn ?
+    ticks(game.skill(skill.name), lastsFor(game, status.build, skill, level)) : 1;
+  const echo = 1 + strikesAgain(status, skill.name) / 100;
+  return once * echo * (skill.lasting === true ? strikes : 1) + second * (skill.lasting ? strikes : 1) +
     attr(game, skill.burn?.(context) ?? 0, "Neutral", target) * strikes;
 }
 
+/** The Summoner's skills that can strike the target again, by a chance that grows with the level (skill_attack). */
+const PAW_AGAIN = new Set(["SU_BITE", "SU_SCRATCH", "SU_SV_STEMSPEAR", "SU_SCAROFTAROU", "SU_PICKYPECK"]);
+
+/** The chance in % that a cast strikes the target once more: Last Rite's Soul Echo (bSkillEcho) or the Summoner's own. */
+function strikesAgain(status: Status, skill: string): number {
+  const level = status.build.baseLevel;
+  const own = PAW_AGAIN.has(skill) && level > 29 ? Math.min(100, Math.trunc(10 * level / 30)) : 0;
+  return own + status.bonuses.get("bSkillEcho", skill);
+}
+
 /** How often a lasting ground skill strikes: the server checks them every 100 ms. */
-function ticks(data: SkillData, level: number): number {
-  return Math.ceil(atLevel(data.lasts, level, 0) / (Math.ceil((data.interval ?? 0) / 100) * 100));
+function ticks(data: SkillData, lasts: number): number {
+  return Math.ceil(lasts / (Math.ceil((data.interval ?? 0) / 100) * 100));
+}
+
+/** Milliseconds the build's lasting skill stays. */
+export function lastsFor(game: Game, build: Build, skill: SkillModel, level: number): number {
+  return atLevel(game.skill(skill.name).lasts, level, 0) + (skill.longer?.(build.skills) ?? 0);
 }

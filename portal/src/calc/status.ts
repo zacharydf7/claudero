@@ -334,15 +334,21 @@ function masteryBonuses(build: Build): BonusCall[] {
 
 /**
  * The mastery ranks a character earns on its own line (Mastery's S_Check): rank 1 at its second job (job level 50
- * for a Gunslinger, Ninja or Super Novice line), rank 2 at base level 99. Paragon's rank 3 isn't counted.
+ * for a Gunslinger, Ninja or Super Novice line), rank 2 at base level 99, rank 3 at base level 150 once its class can
+ * earn Paragon points (F_ParagonReady), and rank 4 at a fourth class's highest job level.
  */
 export function ownMastery(game: Game, build: Build): number[] {
   const data = game.job(build.job);
-  const names = [data.name, ...data.inherits ?? []];
+  const names = [data.name, ...data.inherits ?? []].map((name) => name === "Super_Novice_E" ? "Super_Novice" : name);
   const line = MASTERY_LINES.findIndex(([name]) => names.includes(name));
   if (line < 0) return [];
   const second = line < 14 || line === 17 || build.jobLevel >= 50;
-  const rank = build.baseLevel >= 99 ? 2 : second ? 1 : 0;
+  const eaj = game.data.scriptConstants;
+  const fourth = hasTraits(game, data.eaclass);
+  const paragon = fourth || (data.eaclass & eaj.EAJL_THIRD) !== 0 ||
+    [eaj.EAJ_KAGEROUOBORO, eaj.EAJ_REBELLION].includes(data.eaclass & eaj.EAJ_UPPERMASK);
+  const rank = fourth && build.jobLevel >= 60 ? 4 : paragon && build.baseLevel >= 150 ? 3 : build.baseLevel >= 99 ? 2
+    : second ? 1 : 0;
   const mastery: number[] = [];
   mastery[line] = rank;
   return mastery;
@@ -467,6 +473,56 @@ export function weaponType(game: Game, build: Build): string {
   return item?.type === "Weapon" ? item.subType ?? "Fist" : "Fist";
 }
 
+/** What each level of the fourth classes' size masteries adds, in percent (status_calc_pc_sub). */
+const SIZE_MASTERY = { small: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], medium: [2, 3, 5, 6, 8, 9, 11, 12, 14, 15],
+  mace: [3, 5, 7, 9, 10, 12, 13, 15, 16, 18], dagger: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20] };
+
+/** The bonuses the fourth classes' passive skills give against sizes, races and elements. */
+function fourthPassives(build: Build, type: string): BonusCall[] {
+  const calls: BonusCall[] = [];
+  const add = (name: string, against: string, value: number) => calls.push({ command: 2, name, args: [against, value] });
+  const at = (name: string) => (build.skills[name] ?? 0) - 1;
+  const bySize = (name: string, level: number, large: number[]) => {
+    add(name, "Size_Small", SIZE_MASTERY.small[level]);
+    add(name, "Size_Medium", SIZE_MASTERY.medium[level]);
+    add(name, "Size_Large", large[level]);
+  };
+  if (at("CD_MACE_BOOK_M") >= 0 && ["Mace", "2hMace", "Book"].includes(type)) {
+    bySize("bAddSize", at("CD_MACE_BOOK_M"), SIZE_MASTERY.mace);
+  }
+  if (at("ABC_DAGGER_AND_BOW_M") >= 0 && ["Dagger", "Bow"].includes(type)) {
+    bySize("bAddSize", at("ABC_DAGGER_AND_BOW_M"), SIZE_MASTERY.dagger);
+  }
+  if (at("ABC_MAGIC_SWORD_M") >= 0 && ["Dagger", "1hSword"].includes(type)) {
+    add("bMagicAddSize", "Size_All", SIZE_MASTERY.medium[at("ABC_MAGIC_SWORD_M")]);
+  }
+  if (at("IQ_WILL_OF_FAITH") >= 0 && type === "Knuckle") {
+    for (const race of ["RC_Undead", "RC_Demon"]) add("bAddRace", race, 3 + at("IQ_WILL_OF_FAITH"));
+  }
+  if (at("CD_FIDUS_ANIMUS") >= 0) add("bMagicAtkEle", "Ele_Holy", [1, 3, 4, 6, 7, 9, 10, 12, 13, 15][at("CD_FIDUS_ANIMUS")]);
+  if (at("EM_MAGIC_BOOK_M") >= 0 && type === "Book") {
+    for (const element of ["Water", "Earth", "Fire", "Wind", "Poison"]) {
+      add("bMagicAtkEle", `Ele_${element}`, 1 + at("EM_MAGIC_BOOK_M"));
+    }
+  }
+  return calls;
+}
+
+/** The souls Soul Collect keeps a Soul Reaper at. Each adds 3 MATK, and Exorcism of Malicious Soul spends them all. */
+export function souls(skills: Record<string, number>): number {
+  return skills.SP_SOULCOLLECT ? 5 + 3 * (skills.SP_SOULENERGY ?? 0) : 0;
+}
+
+/** The skill points in a Summoner's skills of the land or of life. 20 strengthen that power (pc_checkskill_summoner). */
+export function summonerPoints(skills: Record<string, number>, power: "land" | "life"): number {
+  const names = power === "land"
+    ? ["SU_SV_STEMSPEAR", "SU_CN_POWDERING", "SU_CN_METEOR", "SU_SV_ROOTTWIST", "SU_CHATTERING", "SU_MEOWMEOW",
+      "SU_NYANGGRASS"]
+    : ["SU_SCAROFTAROU", "SU_PICKYPECK", "SU_ARCLOUSEDASH", "SU_LUNATICCARROTBEAT", "SU_HISS", "SU_POWEROFFLOCK",
+      "SU_SVG_SPIRIT"];
+  return names.reduce((sum, name) => sum + (skills[name] ?? 0), 0);
+}
+
 /** Works out a build's status, as status_calc_pc does. */
 export function computeStatus(game: Game, build: Build): Status {
   const job = game.job(build.job);
@@ -495,6 +551,7 @@ export function computeStatus(game: Game, build: Build): Status {
   params.bBaseLevel = level;
   params.bJobLevel = build.jobLevel;
   const bonuses = collectBonuses(game, build, params);
+  for (const call of fourthPassives(build, type)) bonuses.add(call);
   const account = accountBonuses(game, build);
   const all = bonuses.get("bAllStats");
   for (const stat of STATS) {
@@ -589,10 +646,12 @@ export function computeStatus(game: Game, build: Build): Status {
   matkMin += Math.trunc(matkMin * 5 * buff("SC_MAGICPOWER") / 100);
   matkMax += Math.trunc(matkMax * 5 * buff("SC_MAGICPOWER") / 100);
   const flatMatk = bonuses.get("bMatk") + 5 * buff("SC_IMPOSITIO") + 10 * buff("SC_SOULFAIRY") +
-    40 * buff("SC_INSPIRATION") + song("SC_MOONLITSERENADE") + 25 * buff("SC_IZAYOI");
+    40 * buff("SC_INSPIRATION") + song("SC_MOONLITSERENADE") + 25 * buff("SC_IZAYOI") +
+    3 * souls(build.skills) + 15 * skill("NV_TRANSCENDENCE") + (skill("NV_TRANSCENDENCE") > 4 ? 25 : 0);
   matkMin += flatMatk;
   matkMax += flatMatk;
-  const matkRate = 100 + bonuses.get("bMatkRate");
+  const matkRate = 100 + bonuses.get("bMatkRate") +
+    (skill("SU_POWEROFLAND") && summonerPoints(build.skills, "land") >= 20 ? 20 : 0);
   matkMin = Math.trunc(matkMin * matkRate / 100);
   matkMax = Math.trunc(matkMax * matkRate / 100);
 
@@ -606,6 +665,7 @@ export function computeStatus(game: Game, build: Build): Status {
   res += stats.sta + Math.trunc(stats.sta / 3) * 5;
   mres += stats.wis + Math.trunc(stats.wis / 3) * 5;
   const crate = Math.trunc(stats.crt / 3) + bonuses.get("bCRate");
+  const gun = ["Revolver", "Rifle", "Gatling", "Shotgun", "Grenade"].includes(type);
   let cri = 10 * bonuses.get("bCritical") + Math.trunc(level / 10) + 10 + stats.luk * 3;
   const flee2 = 10 * bonuses.get("bFlee2") + stats.luk + 10;
   if (["1hAxe", "2hAxe"].includes(type)) hit += 3 * skill("NC_TRAININGAXE");
@@ -613,9 +673,15 @@ export function computeStatus(game: Game, build: Build): Status {
     hit += 2 * skill("NC_TRAININGAXE");
     cri += 10 * skill("PR_MACEMASTERY");
   }
-  if (["Revolver", "Rifle", "Gatling", "Shotgun", "Grenade"].includes(type)) {
+  if (gun) {
     hit += 2 * skill("GS_SINGLEACTION") + skill("GS_SNAKEEYE");
   }
+  if (skill("SU_POWEROFLIFE")) {
+    hit += 20;
+    flee += 20;
+    cri += 200;
+  }
+  if (type === "Book") hit += 3 * skill("SKE_WAR_BOOK_MASTERY");
   hit += 2 * buff("SC_BLESSING") + 2 * buff("SC_TWOHANDQUICKEN") + 3 * buff("SC_TRUESIGHT") + 4 * buff("SC_HUMMING") +
     10 * buff("SC_CONCENTRATION") + 12 * buff("SC_INSPIRATION") + (buff("SC_INCREASING") && 20) +
     (buff("SC_ADRENALINE") && 5 + 3 * buff("SC_ADRENALINE")) +
@@ -631,7 +697,14 @@ export function computeStatus(game: Game, build: Build): Status {
     patk += 3 * skill("TR_STAGE_MANNER");
     smatk += 3 * skill("TR_STAGE_MANNER");
   }
-  patk += skill("HN_SELFSTUDY_TATICS");
+  if (gun && skill("NW_P_F_I")) {
+    patk += 2 + skill("NW_P_F_I");
+  }
+  if (type === "Book" && skill("SKE_WAR_BOOK_MASTERY")) patk += 2 + skill("SKE_WAR_BOOK_MASTERY");
+  const creature = Math.trunc(skill("SH_MYSTICAL_CREATURE_MASTERY") * 3 / 2);
+  patk += skill("HN_SELFSTUDY_TATICS") + creature + 3 * buff("SC_ATTACK_STANCE");
+  smatk += skill("HN_SELFSTUDY_SOCERY") + skill("SOA_TALISMAN_MASTERY") + creature + 3 * buff("SC_ATTACK_STANCE") +
+    (type === "2hStaff" ? 2 * skill("AG_TWOHANDSTAFF") : 0);
 
   // Max HP and SP (status_calc_maxhp_pc): the job's table times VIT, times 1.25 for transcendent classes and the
   // primary fourth classes (pc_is_primary_fourth).
@@ -659,7 +732,7 @@ export function computeStatus(game: Game, build: Build): Status {
     : stats.dex * stats.dex / 5 + stats.agi * stats.agi * 0.5;
   let skillAspd = 0;
   if (type === "Book") skillAspd += skill("SA_ADVANCEDBOOK") ? Math.trunc((skill("SA_ADVANCEDBOOK") - 1) / 2) + 1 : 0;
-  if (["Revolver", "Rifle", "Gatling", "Shotgun", "Grenade"].includes(type)) {
+  if (gun) {
     skillAspd += Math.trunc((skill("GS_SINGLEACTION") + 1) / 2);
   }
   if (["SC_TWOHANDQUICKEN", "SC_SPEARQUICKEN", "SC_ADRENALINE"].some(buff)) skillAspd += 7;

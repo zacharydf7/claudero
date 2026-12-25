@@ -225,6 +225,9 @@ def skills(item_ids):
         if requires.get('SpCost') is not None:
             costs = per_level(requires['SpCost'], 'Amount')
             entry['sp'] = costs[0] if len(set(costs)) == 1 else costs
+        if requires.get('ApCost') is not None:
+            costs = per_level(requires['ApCost'], 'Amount')
+            entry['ap'] = costs[0] if len(set(costs)) == 1 else costs
         if requires.get('Weapon'):
             entry['weapons'] = flags(requires['Weapon'])
         if requires.get('Ammo'):

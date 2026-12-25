@@ -16500,11 +16500,11 @@ SKILL_DESCRIPT = {
 		"caster's ^CC6600Base Level^777777 and ^CC6600INT^777777.",
 		"When 1 catnip is consumed,",
 		"it adds a chance to curse target.^000000",
-		"[Lv 1]: ^777777MATK 300%/AoE: 7x7 cells^000000",
-		"[Lv 2]: ^777777MATK 400%/AoE: 7x7 cells^000000",
-		"[Lv 3]: ^777777MATK 500%/AoE: 7x7 cells^000000",
-		"[Lv 4]: ^777777MATK 600%/AoE: 7x7 cells^000000",
-		"[Lv 5]: ^777777MATK 700%/AoE: 7x7 cells^000000"
+		"[Lv 1]: ^7777773 Hits of MATK 300%/AoE: 7x7 cells^000000",
+		"[Lv 2]: ^7777774 Hits of MATK 400%/AoE: 7x7 cells^000000",
+		"[Lv 3]: ^7777775 Hits of MATK 500%/AoE: 7x7 cells^000000",
+		"[Lv 4]: ^7777776 Hits of MATK 600%/AoE: 7x7 cells^000000",
+		"[Lv 5]: ^7777777 Hits of MATK 700%/AoE: 7x7 cells^000000"
 	},
 	[SKID.SU_CN_POWDERING] = {
 		"Catnip Powdering",

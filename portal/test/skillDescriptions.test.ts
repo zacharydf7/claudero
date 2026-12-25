@@ -12,8 +12,8 @@ const game = Game.load();
 // Of no race, so no skill favors it, and Small, the only size SL_STIN damages.
 const MONSTER = { ...targetOf(game.monster(1002)), race: "None", size: "Small" };
 
-/** `later` is a hit after the first, which the calculator keeps under the skill's name with _ATK if it's a skill of its
- * own. */
+/** `later` is a hit after the first, which the calculator keeps as the skill's second hit, or under its name with _ATK if
+ * it's a skill of its own. */
 type Condition = { sc?: string; target?: Partial<Target>; weapon?: string; later?: boolean };
 
 /** What the descriptions say beside a number that only sometimes applies, for what the calculator can turn on. */
@@ -42,7 +42,7 @@ const CONDITIONS: Record<string, Condition> = {
   "Demon/Brute": { target: { race: "Demon" } }, "Angel/Demon": { target: { race: "Angel" } },
   "Plant/Insect": { target: { race: "Plant" } }, "Formless/Insect": { target: { race: "Insect" } },
   Boss: { target: { boss: true } },
-  Secondary: { later: true }, Explosion: { later: true }, AoE: { later: true }, Field: {}, Caster: {},
+  Secondary: { later: true }, Explosion: { later: true }, AoE: { later: true }, Field: { later: true }, Caster: {},
 };
 /** What else they say beside a number: chances, the first number again, and states of the target or caster the
  * calculator doesn't have. */
@@ -60,9 +60,8 @@ const OTHER: Record<string, string> = {
   RL_H_MINE: "the text adds the explosion",
   SOA_EXORCISM_OF_MALICIOUS_SOUL: "the text gives soul energy's factor apart",
   HN_SPIRAL_PIERCE_MAX: "the text gives the size's factor apart",
-  HN_METEOR_STORM_BUSTER: "the calculator has only the explosion",
-  HN_JACK_FROST_NOVA: "the calculator has only the explosion",
-  HN_GROUND_GRAVITATION: "the calculator has only the field",
+  IQ_OLEUM_SANCTUM: "the calculator adds the weakness to ranged attacks it gives",
+  WH_CRESCIVE_BOLT: "the calculator assumes the third shot in a row",
   ABC_ABYSS_FLAME: "the text starts with ABC_ABYSS_FLAME_ATK",
 };
 
@@ -107,8 +106,8 @@ function context(level: number, { sc, target, weapon }: Condition = {}, skills: 
 
 /** The skill's damage at `level` in % of ATK or MATK before base level, stats and masteries. */
 function damage(name: string, level: number, when: Condition = {}): number {
-  const entry = when.later && SKILLS[`${name}_ATK`] ? `${name}_ATK` : name;
-  return SKILLS[entry].ratio(100, context(level, when));
+  const later = when.later ? SKILLS[`${name}_ATK`] ?? SKILLS[name].second : undefined;
+  return (later ?? SKILLS[name]).ratio(100, context(level, when));
 }
 
 test("SkillDescriptions_ShouldShowTheServersDamage_WhenTheyGiveOne", () => {
@@ -135,12 +134,13 @@ test("SkillDescriptions_ShouldSayHowOftenItHits_WhenEachHitDealsTheDamage", () =
   for (const [name, { levels, whole }] of descriptions()) {
     if (!SKILLS[name] || !levels.some(first)) continue;
     levels.forEach((text, i) => {
-      // Each vine of Crazy Weed is a skill of its own. A negative count only splits the damage.
+      // Each vine of Crazy Weed is a skill of its own. A negative count only splits the damage, and a fraction is the
+      // average of hits that fall at random.
       const entry = name === "GN_CRAZYWEED" ? "GN_CRAZYWEED_ATK" : name;
       const hits = SKILLS[entry].hits?.(context(i + 1)) ?? atLevel(game.skill(entry).hits, i + 1, 1);
       const told = /(\d+) Hits? of/.exec(text)?.[1];
       if (told ? Number(told) !== hits
-        : hits > 1 && !/per (?:hit|weapon aura)|\d hits?\b|hits: \d|% x2|\d times|twice/i.test(whole))
+        : hits > 1 && Number.isInteger(hits) && !/per (?:hit|weapon aura)|\d hits?\b|hits: \d|% x2|\d times|twice/i.test(whole))
         wrong.push(`${name}: ${text} hits ${hits} times`);
     });
   }

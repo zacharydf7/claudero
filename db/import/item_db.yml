@@ -34626,7 +34626,7 @@ Body:
       NoSell: true
     Script: |
       bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",140;
-      bonus bAtk,6*max(0,BaseLevel-130);
+      bonus bAtk,5*max(0,BaseLevel-130);
       bonus bStr,20;
       bonus bDex,20;
       bonus bUnboundSpirit,1;

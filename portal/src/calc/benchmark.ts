@@ -3,7 +3,7 @@
 // monsters of the band's maps, and EHP against their attacks.
 
 import { atLevel, type Game, type ItemData, type MonsterData } from "./game.ts";
-import { expectedDamage, type SkillModel, targetOf, type Target } from "./battle.ts";
+import { expectedDamage, lastsFor, type SkillModel, targetOf, type Target } from "./battle.ts";
 import { STATE_ENDS, withSelfBuffs } from "./buffs.ts";
 import { LAYERS, layerValues, type LayerTarget } from "./layers.ts";
 import { SKILLS } from "./skills.ts";
@@ -98,9 +98,17 @@ function itemJobs(game: Game, job: string): Set<string> {
   return out;
 }
 
-/** Whether a job (by name) can wear the item at the level, by its job list and equip level. */
+/** Whether only women take the job: the Dancer and Oboro lines. */
+export function womenOnly(game: Game, job: string): boolean {
+  const names = [job, ...(game.job(game.jobIds[job.toUpperCase()]).inherits ?? [])];
+  return names.includes("Dancer") || names.includes("Oboro");
+}
+
+/** Whether a job (by name) can wear the item at the level, by its job list and equip level. Whips are for women and
+ * instruments for men. */
 export function canWear(game: Game, job: string, item: ItemData, level: number): boolean {
   if ((item.equipLevel ?? 0) > level) return false;
+  if (["Whip", "Musical"].includes(item.subType!) && womenOnly(game, job) !== (item.subType === "Whip")) return false;
   const jobs = itemJobs(game, job);
   return !item.jobs || item.jobs.some((name) => jobs.has(name));
 }
@@ -157,7 +165,10 @@ function poolOf(slot: Slot, { weapon, physical }: Kit): number {
  * Poisoning Weapon, a pile bunker or a run-up. New Moon Kick's second cast only ends what the first began. Asura
  * Strike spends all SP, and Sight Blaster waits for a monster to come close. Phantom Menace and Sensitive Keen only
  * hurt what hides, Haze Slasher hides its caster, the walks need walking, the fire walls knock monsters out, Feint Bomb
- * throws its caster away, and Dissonance deals no damage on Renewal.
+ * throws its caster away, and Dissonance deals no damage on Renewal. The Servant Weapon skills throw the swords that plain
+ * attacks gather, the Star skills need Twinkling Galaxy around them, and Mayhemic Attack Machine works on an ally.
+ * Dancing Knife strikes by itself for two minutes, and Kunai Refraction only sets off kunai that already lie around.
+ * Exorcism of Malicious Soul spends every soul held, and Soul Collect brings back three a minute.
  */
 const NOT_REPEATABLE = new Set(["MO_CHAINCOMBO", "MO_COMBOFINISH", "CH_TIGERFIST", "CH_CHAINCRUSH", "TK_TURNKICK",
   "TK_STORMKICK", "TK_DOWNKICK", "TK_COUNTER", "SR_FALLENEMPIRE", "SJ_SOLARBURST", "HT_POWER", "MO_EXTREMITYFIST",
@@ -166,16 +177,45 @@ const NOT_REPEATABLE = new Set(["MO_CHAINCOMBO", "MO_COMBOFINISH", "CH_TIGERFIST
   "NJ_KASUMIKIRI", "SO_FIREWALK", "SO_ELECTRICWALK", "MG_FIREWALL", "NJ_KAENSIN", "GN_WALLOFTHORN",
   "SC_FEINTBOMB", "BA_DISSONANCE",
   "GC_CROSSRIPPERSLASHER", "SP_SWHOO", "AS_GRIMTOOTH", "WZ_SIGHTRASHER", "WZ_WATERBALL", "KO_KAIHOU",
-  "SG_SUN_WARM", "SG_MOON_WARM", "SG_STAR_WARM", "SJ_STAREMPEROR", "SJ_BOOKOFCREATINGSTAR", "SJ_NEWMOONKICK"]);
+  "SG_SUN_WARM", "SG_MOON_WARM", "SG_STAR_WARM", "SJ_STAREMPEROR", "SJ_BOOKOFCREATINGSTAR", "SJ_NEWMOONKICK",
+  "DK_SERVANT_W_PHANTOM", "DK_SERVANT_W_DEMOL", "SKE_STAR_BURST", "SKE_STAR_CANNON", "MT_A_MACHINE",
+  "SHC_DANCING_KNIFE", "SS_KUNAIKUSSETSU", "SOA_EXORCISM_OF_MALICIOUS_SOUL"]);
 
-/** Skills another has to come right before, every time: Full Moon Kick uses up New Moon Kick, and Esma needs Estun. */
-export const LEADS: Record<string, string> = { SJ_FULLMOONKICK: "SJ_NEWMOONKICK", SL_SMA: "SL_STUN" };
+/**
+ * Skills another has to come right before, every time: Full Moon Kick uses up New Moon Kick, Esma needs Estun, and the
+ * Inquisitor's third skills use up the mark of a second one.
+ */
+export const LEADS: Record<string, string> = { SJ_FULLMOONKICK: "SJ_NEWMOONKICK", SL_SMA: "SL_STUN",
+  IQ_THIRD_PUNISH: "IQ_SECOND_FAITH", IQ_THIRD_CONSECRATION: "IQ_SECOND_JUDGEMENT",
+  IQ_THIRD_FLAME_BOMB: "IQ_SECOND_FLAME" };
 
-/** Each damaging skill the job can learn that the calculator models and a build can repeat, at its top level. */
+/** Skills another has to come before now and then, which the pace leaves out: a mark or a cloud of powder. */
+export const OPENERS: Record<string, string> = { IQ_SECOND_FAITH: "IQ_FIRST_BRAND", IQ_SECOND_JUDGEMENT: "IQ_FIRST_BRAND",
+  IQ_SECOND_FLAME: "IQ_FIRST_BRAND", SH_HOGOGONG_STRIKE: "SH_HOWLING_OF_CHUL_HO", BO_DUST_EXPLOSION: "BO_MYSTERY_POWDER" };
+
+/** The self-buffs a skill can't be used without, any one of which will do (skill_check_condition_castbegin). */
+const NEEDS: Record<string, string[]> = {
+  ...Object.fromEntries(["IG_OVERSLASH", "IG_IMPERIAL_CROSS", "IG_RADIANT_SPEAR"]
+    .map((name) => [name, ["SC_ATTACK_STANCE"]])),
+  ...Object.fromEntries(["SKE_NOON_BLAST", "SKE_SUNSET_BLAST", "SKE_MIDNIGHT_KICK", "SKE_DAWN_BREAK", "SKE_SKY_SUN",
+    "SKE_SKY_MOON", "SKE_STAR_LIGHT_KICK"].map((name) => [name, ["SC_SKY_ENCHANT"]])),
+  WS_CARTTERMINATION: ["SC_CARTBOOST"],
+  IQ_SECOND_FAITH: ["SC_FIRST_FAITH_POWER", "SC_SECOND_JUDGE", "SC_THIRD_EXOR_FLAME"],
+  IQ_THIRD_PUNISH: ["SC_FIRST_FAITH_POWER", "SC_SECOND_JUDGE", "SC_THIRD_EXOR_FLAME"],
+  IQ_SECOND_JUDGEMENT: ["SC_SECOND_JUDGE", "SC_THIRD_EXOR_FLAME"],
+  IQ_THIRD_CONSECRATION: ["SC_SECOND_JUDGE", "SC_THIRD_EXOR_FLAME"],
+  IQ_SECOND_FLAME: ["SC_THIRD_EXOR_FLAME"], IQ_THIRD_FLAME_BOMB: ["SC_THIRD_EXOR_FLAME"],
+};
+
+/**
+ * Each damaging skill the job can learn that the calculator models and a build can repeat, at its top level. A skill
+ * that spends AP isn't one: the AP comes in too slowly.
+ */
 export function attackSkills(game: Game, job: string): Array<{ skill: SkillModel; level: number }> {
   const tree = game.job(game.jobIds[job.toUpperCase()]).skills ?? {};
   return Object.entries(tree)
-    .filter(([name]) => SKILLS[name] && !NOT_REPEATABLE.has(name) && game.skill(name).target !== "Passive")
+    .filter(([name]) => SKILLS[name] && !NOT_REPEATABLE.has(name) && game.skill(name).target !== "Passive" &&
+      !game.skill(name).ap)
     .map(([name, level]) => ({ skill: SKILLS[name], level }));
 }
 
@@ -204,7 +244,7 @@ export function castCycle(game: Game, status: Status, skill: SkillModel | undefi
   // Hundred Beads (bHundredBeads) throws 10 spheres, so Zen refills them once the throw's delay ends.
   const refill = skill.name === "MO_FINGEROFFENSIVE" && b.get("bHundredBeads") ? Math.max(delay, status.attackDelay / 2) +
     atLevel(game.skill("CH_SOULCOLLECT").fixedCast, 1, 0) * Math.max(0, 1 + b.get("bFixedCastrate") / 100) : 0;
-  const lasts = skill.lasting || skill.burn ? atLevel(data.lasts, level, 0) : 0;
+  const lasts = skill.lasting || skill.burn ? lastsFor(game, status.build, skill, level) : 0;
   return leadCycle + Math.max(cast + Math.max(delay, cooldown, refill, status.attackDelay / 2), lasts, 100);
 }
 
@@ -354,7 +394,8 @@ export function usableSkills(game: Game, build: Build, status: Status):
   const statuses: Record<string, Status> = {};
   return attackSkills(game, game.job(build.job).name)
     .filter(({ skill: { name } }) => (build.skills[name] ?? 0) > 0 && usable(game, name, status) &&
-      (!LEADS[name] || build.skills[LEADS[name]] > 0))
+      [LEADS[name], OPENERS[name]].every((before) => !before || build.skills[before] > 0) &&
+      (!NEEDS[name] || NEEDS[name].some((sc) => status.build.buffs?.[sc])))
     .map(({ skill, level }) => {
       const state = game.skill(skill.name).state ?? "";
       return { skill, level: Math.min(level, build.skills[skill.name]), status: STATE_ENDS[state]

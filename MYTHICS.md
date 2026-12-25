@@ -64,8 +64,8 @@ Cross and Shadow Cross. No drop source yet.
   damage five times as much.
 
 Against the best unique Guillotine Cross build it deals 1.26 times the damage a second in Emberfall, 1.68 in Glassfall,
-1.83 in Tidefall, 1.64 in Soulfall and 1.49 in Skyfall, Soul Echo included and Enchant Deadly Poison up on both. Reaping
-adds more while it kills.
+1.83 in Tidefall, 1.43 in Soulfall, 1.65 in Skyfall and 1.54 in the Forge's Heart, Soul Echo included and Enchant Deadly
+Poison up on both. Reaping adds more while it kills.
 
 ## Tenfold Fury (Champion, Throw Spirit Sphere)
 
@@ -77,7 +77,7 @@ one sphere a throw however many the Champion holds. Its signatures answer those 
 Champion's own buff, rather than borrowing Last Rite's kill chain and echo.
 
 - Throw Spirit Sphere damage +140%.
-- ATK +6 for each level past 130, since the skill's own damage doesn't grow with the character's level.
+- ATK +5 for each level past 130, since the skill's own damage doesn't grow with the character's level.
 - STR +20, DEX +20.
 - **Unbound Spirit** (bUnboundSpirit): Throw Spirit Sphere has no cast time. This is its limiter cut: only its 1-second
   cooldown is left.
@@ -88,6 +88,6 @@ Champion's own buff, rather than borrowing Last Rite's kill chain and echo.
   misses, rolls the weapon's highest Attack and deals 40% more damage, and the target's LUK can't lower the chance.
 
 Against the best unique Sura build, which uses Dragon Combo, it deals 1.85 times the damage a second in Emberfall, 1.56
-in Glassfall, 1.41 in Tidefall, 1.59 in Soulfall and 1.49 in Skyfall, with Fury up. A throw of 10 spheres comes every
-1.5 seconds: its half-second delay, then Zen's 1-second cast, which no DEX shortens. Spheres and SP stay the Champion's
-to manage.
+in Glassfall, 1.38 in Tidefall, 1.5 in Soulfall, 1.49 in Skyfall and 1.47 in the Forge's Heart, with Fury up. A throw of
+10 spheres comes every 1.5 seconds: its half-second delay, then Zen's 1-second cast, which no DEX shortens. Spheres and
+SP stay the Champion's to manage.

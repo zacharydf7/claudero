@@ -3,6 +3,7 @@
 // outside the ratio.
 
 import type { SkillContext, SkillModel } from "./battle.ts";
+import { souls } from "./status.ts";
 
 type C = SkillContext;
 type Entry = Omit<SkillModel, "name">;
@@ -42,10 +43,22 @@ const selfStudy = (c: C, ratio: number, perLevel: number, ruleBreak: number): nu
   const amplified = ratio + Math.trunc(ratio * perLevel * skill(c, "HN_SELFSTUDY_SOCERY") / 100);
   return on(c, "SC_RULEBREAK") ? pct(amplified, ruleBreak) : amplified;
 };
+const randomMeteors = (c: C): number => [2, 2, 3, 3, 4, 4, 4, 5, 5, 5][c.level - 1];
 const symphony = (c: C, ratio: number): number => {
   if (!on(c, "SC_MYSTIC_SYMPHONY")) return ratio;
   return race(c, "fish", "demihuman") ? pct(ratio * 2, 50) : ratio * 2;
 };
+const roseBloom: Entry = { ratio: (r, c) => symphony(c, reLevel(r - 100 + 250 + 2800 * c.level +
+  (skill(c, "TR_STAGE_MANNER") > 0 ? 3 * st(c).con : 0), c, 100)), area: true };
+/** Violent Quake's and All Bloom's hits: 4 a level, each on a random cell within 3 of the target, or 4 from level 3,
+ * and hurting what stands within 3 of it. On the test server Violent Quake did 7% less over 120 casts and Meteor
+ * Storm Buster 5% less over 60, for no reason found yet. */
+const eruption: Entry = { ratio: (r, c) => reLevel(r - 100 + 200 + 1200 * c.level + 5 * st(c).spl, c, 100),
+  hits: (c) => 4 * c.level * (c.level < 3 ? 1 : 49 / 81), area: true };
+const abyssFlame: Entry = { ratio: (r, c) => reLevel(r - 100 + 500 * c.level + 10 * st(c).spl +
+  15 * c.level * skill(c, "ABC_MAGIC_SWORD_M"), c, 100), area: true };
+const chainReaction: Entry = { ratio: (r, c) => reLevel(r - 100 + 800 + 2550 * c.level + 15 * st(c).con +
+  (on(c, "SC_CHASING") ? 700 * c.level : 0), c, 100), area: true };
 const acidifiedZone = (r: number, c: C): number => {
   let ratio = r - 100 + 400 * c.level + 5 * st(c).pow;
   if (on(c, "SC_RESEARCHREPORT")) {
@@ -54,8 +67,10 @@ const acidifiedZone = (r: number, c: C): number => {
   }
   return reLevel(ratio, c, 100);
 };
-const trap = (r: number, c: C): number =>
-  pct(reLevel(r - 100 + 850 * c.level + 5 * st(c).con, c, 100), 20 * skill(c, "WH_ADVANCED_TRAP"));
+/** A Windhawk's trap, which each level of Advanced Trap keeps in place 3 seconds longer (skill_unitsetting). */
+const trap: Entry = { ratio: (r, c) =>
+  pct(reLevel(r - 100 + 850 * c.level + 5 * st(c).con, c, 100), 20 * skill(c, "WH_ADVANCED_TRAP")),
+lasting: true, longer: (skills) => 3000 * (skills.WH_ADVANCED_TRAP ?? 0), area: true };
 const lightOf = (c: C, sc: string, ratio: number): number => on(c, sc) ? pct(ratio, 5 * val(c, sc)) : ratio;
 /** Summoner skills with Spirit of Life add the ratio times HP / Max HP: assumes full HP. */
 const spiritOfLife = (c: C, ratio: number): number => skill(c, "SU_SPIRITOFLIFE") ? ratio * 2 : ratio;
@@ -76,19 +91,17 @@ const pickyPeck = (r: number, c: C): number => spiritOfLife(c, r + 100 + 100 * c
 const MODELS: Record<string, Entry> = {
   ABC_ABYSS_DAGGER: { ratio: (r, c) => reLevel(r - 100 + 350 + 1400 * c.level + 5 * st(c).pow, c, 100), area: true },
   ABC_ABYSS_FLAME: { ratio: (r, c) => reLevel(r - 100 + 820 * c.level + 10 * st(c).spl +
-    30 * c.level * skill(c, "ABC_MAGIC_SWORD_M"), c, 100), area: true },
-  ABC_ABYSS_FLAME_ATK: { ratio: (r, c) => reLevel(r - 100 + 500 * c.level + 10 * st(c).spl +
-    15 * c.level * skill(c, "ABC_MAGIC_SWORD_M"), c, 100), area: true },
+    30 * c.level * skill(c, "ABC_MAGIC_SWORD_M"), c, 100), area: true, second: { ...abyssFlame, hits: () => 5 } },
+  ABC_ABYSS_FLAME_ATK: abyssFlame,
   // Assumes the caster stands inside the square, which makes it hit twice.
   ABC_ABYSS_SQUARE: { ratio: (r, c) => reLevel(r - 100 + 750 * c.level + 40 * skill(c, "ABC_MAGIC_SWORD_M") * c.level +
-    5 * st(c).spl, c, 100), hits: () => 2, area: true },
+    5 * st(c).spl, c, 100), hits: () => 2, area: true, lasting: true },
   ABC_ABYSS_STRIKE: { ratio: (r, c) =>
     reLevel(r - 100 + 2650 * c.level + 10 * st(c).spl + (race(c, "demon", "angel") ? 200 * c.level : 0), c, 100),
   area: true },
-  ABC_CHAIN_REACTION_SHOT: { ratio: (r, c) => reLevel(r - 100 + 850 * c.level + 15 * st(c).con, c, 100), area: true },
-  ABC_CHAIN_REACTION_SHOT_ATK: { ratio: (r, c) =>
-    reLevel(r - 100 + 800 + 2550 * c.level + 15 * st(c).con + (on(c, "SC_CHASING") ? 700 * c.level : 0), c, 100),
-  area: true },
+  ABC_CHAIN_REACTION_SHOT: { ratio: (r, c) => reLevel(r - 100 + 850 * c.level + 15 * st(c).con, c, 100), area: true,
+    second: chainReaction },
+  ABC_CHAIN_REACTION_SHOT_ATK: chainReaction,
   ABC_CHASING_BREAK: { ratio: (r, c) =>
     reLevel(r - 100 + 1550 + 450 * c.level + 5 * st(c).pow + (on(c, "SC_CHASING") ? 200 + 50 * c.level : 0), c, 100),
   hits: (c) => on(c, "SC_CHASING") ? 7 : 5, area: true },
@@ -111,36 +124,39 @@ const MODELS: Record<string, Entry> = {
   AC_CHARGEARROW: { ratio: (r) => r + 50, area: true },
   AC_DOUBLE: { ratio: (r, c) => r + 10 * (c.level - 1) },
   AC_SHOWER: { ratio: (r, c) => r + 50 + 10 * c.level, area: true },
-  AG_ALL_BLOOM_ATK: { ratio: (r, c) => reLevel(r - 100 + 200 + 1200 * c.level + 5 * st(c).spl, c, 100), area: true },
+  AG_ALL_BLOOM: eruption,
   AG_ALL_BLOOM_ATK2: { ratio: (r) => r - 100 + 85000, area: true },
   AG_ASTRAL_STRIKE: { ratio: (r, c) => reLevel(r - 100 + 300 + 1800 * c.level + 10 * st(c).spl +
-    (race(c, "undead", "dragon") ? 100 + 300 * c.level : 0), c, 100), area: true },
-  AG_ASTRAL_STRIKE_ATK: { ratio: (r, c) => reLevel(r - 100 + 650 * c.level + 10 * st(c).spl, c, 100), area: true },
-  AG_CRIMSON_ARROW: { ratio: (r, c) => reLevel(r - 100 + 400 * c.level + 3 * st(c).spl, c, 100) },
-  AG_CRIMSON_ARROW_ATK: { ratio: (r, c) => reLevel(r - 100 + 750 * c.level + 5 * st(c).spl, c, 100),
-    hits: (c) => on(c, "SC_CLIMAX") ? 2 : -2, area: true },
+    (race(c, "undead", "dragon") ? 100 + 300 * c.level : 0), c, 100), area: true, lasting: "second",
+    second: { ratio: (r, c) => reLevel(r - 100 + 650 * c.level + 10 * st(c).spl, c, 100) } },
+  AG_CRIMSON_ARROW: { ratio: (r, c) => reLevel(r - 100 + 400 * c.level + 3 * st(c).spl, c, 100),
+    second: { ratio: (r, c) => reLevel(r - 100 + 750 * c.level + 5 * st(c).spl, c, 100),
+      hits: (c) => on(c, "SC_CLIMAX") ? 2 : -2 } },
   AG_CRYSTAL_IMPACT: { ratio: (r, c) => reLevel(r - 100 + 250 + 1300 * c.level + 5 * st(c).spl, c, 100),
-    hits: (c) => val(c, "SC_CLIMAX") === 2 ? 2 : 1, area: true },
-  AG_CRYSTAL_IMPACT_ATK: { ratio: (r, c) => reLevel(r - 100 + 250 + 1300 * c.level + 5 * st(c).spl, c, 100),
-    area: true },
+    hits: (c) => val(c, "SC_CLIMAX") === 2 ? 2 : 1, area: true,
+    second: { ratio: (r, c) => reLevel(r - 100 + 250 + 1300 * c.level + 5 * st(c).spl, c, 100) } },
   AG_DEADLY_PROJECTION: { ratio: (r, c) => reLevel(r - 100 + 2800 * c.level + 5 * st(c).spl, c, 100) },
   AG_DESTRUCTIVE_HURRICANE: { ratio: (r, c) => reLevel(r - 100 + 600 + 2850 * c.level + 5 * st(c).spl, c, 100),
     area: true },
   AG_DESTRUCTIVE_HURRICANE_CLIMAX: { ratio: (r) => r - 100 + 12500 },
-  AG_FLORAL_FLARE_ROAD: { ratio: (r, c) => reLevel(r - 100 + 50 + 740 * c.level + 5 * st(c).spl, c, 100), area: true },
+  AG_FLORAL_FLARE_ROAD: { ratio: (r, c) => reLevel(r - 100 + 50 + 740 * c.level + 5 * st(c).spl, c, 100),
+    area: true, lasting: true },
   AG_FROZEN_SLASH: { ratio: (r, c) => reLevel(r - 100 + 450 + 950 * c.level + 5 * st(c).spl +
     (on(c, "SC_CLIMAX") ? 150 + 350 * c.level : 0), c, 100), area: true },
-  AG_MYSTERY_ILLUSION: { ratio: (r, c) => reLevel(r - 100 + 950 * c.level + 5 * st(c).spl, c, 100), area: true },
-  AG_RAIN_OF_CRYSTAL: { ratio: (r, c) => reLevel(r - 100 + 180 + 760 * c.level + 5 * st(c).spl, c, 100), area: true },
+  AG_MYSTERY_ILLUSION: { ratio: (r, c) => reLevel(r - 100 + 950 * c.level + 5 * st(c).spl, c, 100),
+    area: true, lasting: true },
+  AG_RAIN_OF_CRYSTAL: { ratio: (r, c) => reLevel(r - 100 + 180 + 760 * c.level + 5 * st(c).spl, c, 100),
+    area: true, lasting: true },
   AG_ROCK_DOWN: { ratio: (r, c) =>
     reLevel(r - 100 + 1550 * c.level + 5 * st(c).spl + (on(c, "SC_CLIMAX") ? 300 * c.level : 0), c, 100), area: true },
   AG_SOUL_VC_STRIKE: { ratio: (r, c) => reLevel(r - 100 + 300 * c.level + 3 * st(c).spl, c, 100), area: true },
   AG_STORM_CANNON: { ratio: (r, c) =>
     reLevel(r - 100 + 1550 * c.level + 5 * st(c).spl + (on(c, "SC_CLIMAX") ? 300 * c.level : 0), c, 100) },
-  AG_STRANTUM_TREMOR: { ratio: (r, c) => reLevel(r - 100 + 100 + 730 * c.level + 5 * st(c).spl, c, 100), area: true },
-  AG_TORNADO_STORM: { ratio: (r, c) => reLevel(r - 100 + 100 + 760 * c.level + 5 * st(c).spl, c, 100), area: true },
-  AG_VIOLENT_QUAKE_ATK: { ratio: (r, c) => reLevel(r - 100 + 200 + 1200 * c.level + 5 * st(c).spl, c, 100),
-    area: true },
+  AG_STRANTUM_TREMOR: { ratio: (r, c) => reLevel(r - 100 + 100 + 730 * c.level + 5 * st(c).spl, c, 100),
+    area: true, lasting: true },
+  AG_TORNADO_STORM: { ratio: (r, c) => reLevel(r - 100 + 100 + 760 * c.level + 5 * st(c).spl, c, 100),
+    area: true, lasting: true },
+  AG_VIOLENT_QUAKE: eruption,
   // Assumes no Priest soul link, which would make it 5 times as strong.
   AL_HOLYLIGHT: { ratio: (r) => r + 25 },
   AM_ACIDTERROR: { ratio: (r, c) => r - 100 + 200 * c.level + (skill(c, "AM_LEARNINGPOTION") ? 100 : 0) },
@@ -156,6 +172,7 @@ const MODELS: Record<string, Entry> = {
   AS_VENOMKNIFE: { ratio: (r) => r + 400 },
   BA_DISSONANCE: { ratio: (r, c) => Math.trunc((r + 10 + 50 * c.level) * job(c) / 10), area: true },
   BA_MUSICALSTRIKE: { ratio: (r, c) => r + 10 + 40 * c.level },
+  // Their zones only form under players.
   BO_ACIDIFIED_ZONE_FIRE: { ratio: acidifiedZone, area: true },
   BO_ACIDIFIED_ZONE_FIRE_ATK: { ratio: acidifiedZone },
   BO_ACIDIFIED_ZONE_GROUND: { ratio: acidifiedZone, area: true },
@@ -187,7 +204,7 @@ const MODELS: Record<string, Entry> = {
     reLevel(r - 100 + 1200 * c.level + skill(c, "CD_MACE_BOOK_M") * 50 * c.level + 5 * st(c).pow, c, 100), area: true },
   CD_PNEUMATICUS_PROCELLA: { ratio: (r, c) => reLevel(r - 100 + 150 + 2100 * c.level + 10 * st(c).spl +
     3 * skill(c, "CD_FIDUS_ANIMUS") + (race(c, "undead", "demon") ? 50 + 150 * c.level + 2 * skill(c, "CD_FIDUS_ANIMUS")
-    : 0), c, 100), area: true },
+    : 0), c, 100), area: true, lasting: true },
   CG_ARROWVULCAN: { ratio: (r, c) => reLevel(r + 400 + 100 * c.level, c, 100) },
   CH_CHAINCRUSH: { ratio: (r, c) => {
     const ratio = reLevel(r - 100 + 200 * c.level, c, 100);
@@ -232,7 +249,7 @@ const MODELS: Record<string, Entry> = {
     return on(c, "SC_GIANTGROWTH") ? Math.trunc(ratio * 8 / 5) : ratio;
   } },
   EM_CONFLAGRATION: { ratio: (r, c) => reLevel(r - 100 + 700 + 1100 * c.level + 5 * st(c).spl +
-    (on(c, "SC_SUMMON_ELEMENTAL_ARDOR") ? 200 * c.level + 2 * st(c).spl : 0), c, 100), area: true },
+    (on(c, "SC_SUMMON_ELEMENTAL_ARDOR") ? 200 * c.level + 2 * st(c).spl : 0), c, 100), area: true, lasting: true },
   EM_DIAMOND_STORM: { ratio: (r, c) => reLevel(r - 100 + 500 + 2400 * c.level + 5 * st(c).spl +
     (on(c, "SC_SUMMON_ELEMENTAL_DILUVIO") ? 7300 + 200 * c.level + 5 * st(c).spl : 0), c, 100), area: true },
   EM_ELEMENTAL_BUSTER_FIRE: elementalBuster,
@@ -241,12 +258,12 @@ const MODELS: Record<string, Entry> = {
   EM_ELEMENTAL_BUSTER_WATER: elementalBuster,
   EM_ELEMENTAL_BUSTER_WIND: elementalBuster,
   EM_LIGHTNING_LAND: { ratio: (r, c) => reLevel(r - 100 + 700 + 1100 * c.level + 5 * st(c).spl +
-    (on(c, "SC_SUMMON_ELEMENTAL_PROCELLA") ? 200 * c.level + 2 * st(c).spl : 0), c, 100), area: true },
+    (on(c, "SC_SUMMON_ELEMENTAL_PROCELLA") ? 200 * c.level + 2 * st(c).spl : 0), c, 100), area: true, lasting: true },
   EM_PSYCHIC_STREAM: { ratio: (r, c) => reLevel(r - 100 + 1000 + 3500 * c.level + 5 * st(c).spl, c, 100), area: true },
   EM_TERRA_DRIVE: { ratio: (r, c) => reLevel(r - 100 + 500 + 2400 * c.level + 5 * st(c).spl +
     (on(c, "SC_SUMMON_ELEMENTAL_TERREMOTUS") ? 7300 + 200 * c.level + 5 * st(c).spl : 0), c, 100), area: true },
   EM_VENOM_SWAMP: { ratio: (r, c) => reLevel(r - 100 + 700 + 1100 * c.level + 5 * st(c).spl +
-    (on(c, "SC_SUMMON_ELEMENTAL_SERPENS") ? 200 * c.level + 2 * st(c).spl : 0), c, 100), area: true },
+    (on(c, "SC_SUMMON_ELEMENTAL_SERPENS") ? 200 * c.level + 2 * st(c).spl : 0), c, 100), area: true, lasting: true },
   // A fourth class counts its third-class job level; this uses the current job level.
   GC_COUNTERSLASH: { ratio: (r, c) => reLevel(r - 100 + 300 + 150 * c.level, c, 120) + 2 * st(c).agi + 4 * job(c),
     area: true },
@@ -302,22 +319,31 @@ const MODELS: Record<string, Entry> = {
   GS_TRIPLEACTION: { ratio: (r, c) => r + 50 * c.level },
   HN_DOUBLEBOWLINGBASH: { ratio: (r, c) => reLevel(r - 100 + 250 + 400 * c.level +
     3 * c.level * skill(c, "HN_SELFSTUDY_TATICS") + 5 * st(c).pow, c, 100), area: true },
-  // The gravity field's ticks; the first hit is 3000 + 1500 per level.
-  HN_GROUND_GRAVITATION: { ratio: (r, c) => selfStudy(c, reLevel(r - 100 + 800 + 700 * c.level +
-    2 * c.level * skill(c, "HN_SELFSTUDY_SOCERY") + 2 * st(c).spl, c, 100), 1, 50), area: true },
+  // The first hit, then the field's.
+  HN_GROUND_GRAVITATION: { ratio: (r, c) => selfStudy(c, reLevel(r - 100 + 3000 + 1500 * c.level +
+    4 * c.level * skill(c, "HN_SELFSTUDY_SOCERY") + 5 * st(c).spl, c, 100), 0, 50), hits: () => -2, area: true,
+  lasting: "second", second: { ratio: (r, c) => selfStudy(c, reLevel(r - 100 + 800 + 700 * c.level +
+    2 * c.level * skill(c, "HN_SELFSTUDY_SOCERY") + 2 * st(c).spl, c, 100), 1, 50) } },
   HN_HELLS_DRIVE: { ratio: (r, c) => selfStudy(c, reLevel(r - 100 + 1700 + 900 * c.level +
     4 * c.level * skill(c, "HN_SELFSTUDY_SOCERY") + 3 * st(c).spl, c, 100), 1, 70), area: true },
-  // The explosions; the first hit is 200 per level.
-  HN_JACK_FROST_NOVA: { ratio: (r, c) => selfStudy(c, reLevel(r - 100 + 400 + 500 * c.level + 4 * st(c).spl +
-    3 * c.level * skill(c, "HN_SELFSTUDY_SOCERY"), c, 100), 1, 70), area: true },
+  // The first hit, then the explosions.
+  HN_JACK_FROST_NOVA: { ratio: (r, c) => selfStudy(c, reLevel(r - 100 + 200 * c.level + 2 * st(c).spl +
+    3 * c.level * skill(c, "HN_SELFSTUDY_SOCERY"), c, 100), 0, 70), hits: () => 1, area: true, lasting: "second",
+  second: { ratio: (r, c) => selfStudy(c, reLevel(r - 100 + 400 + 500 * c.level + 4 * st(c).spl +
+    3 * c.level * skill(c, "HN_SELFSTUDY_SOCERY"), c, 100), 1, 70) } },
   HN_JUPITEL_THUNDER_STORM: { ratio: (r, c) => selfStudy(c, reLevel(r - 100 + 1800 * c.level +
     3 * c.level * skill(c, "HN_SELFSTUDY_SOCERY") + 3 * st(c).spl, c, 100), 1, 70), area: true },
   // Assumes the target is above half HP (below, the ratio doubles).
   HN_MEGA_SONIC_BLOW: { ratio: (r, c) => reLevel(r - 100 + 900 + 750 * c.level +
     5 * c.level * skill(c, "HN_SELFSTUDY_TATICS") + 5 * st(c).pow, c, 100) },
-  // The explosions; the falling meteors are 300 + 320 per level.
-  HN_METEOR_STORM_BUSTER: { ratio: (r, c) => selfStudy(c, reLevel(r - 100 + 450 + 160 * c.level +
-    5 * c.level * skill(c, "HN_SELFSTUDY_SOCERY") + 3 * st(c).spl, c, 100), 0, 50), area: true },
+  // One meteor falls on the target and the rest at random within 4 cells of it. Each hits within 2 cells as it lands,
+  // then its explosion hits within 3, or 4 from level 8.
+  HN_METEOR_STORM_BUSTER: { ratio: (r, c) => selfStudy(c, reLevel(r - 100 + 300 + 320 * c.level +
+    5 * c.level * skill(c, "HN_SELFSTUDY_SOCERY") + 3 * st(c).spl, c, 100), 1, 50),
+  hits: (c) => 1 + randomMeteors(c) * 25 / 81, area: true,
+  second: { ratio: (r, c) => selfStudy(c, reLevel(r - 100 + 450 + 160 * c.level +
+    5 * c.level * skill(c, "HN_SELFSTUDY_SOCERY") + 3 * st(c).spl, c, 100), 0, 50),
+  hits: (c) => 1 + randomMeteors(c) * (c.level < 8 ? 49 / 81 : 1) } },
   HN_NAPALM_VULCAN_STRIKE: { ratio: (r, c) => selfStudy(c, reLevel(r - 100 + 350 + 650 * c.level +
     4 * c.level * skill(c, "HN_SELFSTUDY_SOCERY") + 3 * st(c).spl, c, 100), 2, 40), area: true },
   HN_SHIELD_CHAIN_RUSH: { ratio: (r, c) => reLevel(r - 100 + 600 + 1300 * c.level +
@@ -336,7 +362,7 @@ const MODELS: Record<string, Entry> = {
     const mastery = skill(c, "IG_SPEAR_SWORD_M");
     const perLevel = on(c, "SC_HOLY_S") ? 650 + 15 * mastery : 450 + 10 * mastery;
     return reLevel(r - 100 + perLevel * c.level + 7 * st(c).spl, c, 100);
-  }, area: true },
+  }, area: true, lasting: true },
   IG_GRAND_JUDGEMENT: { ratio: (r, c) => pct(reLevel(r - 100 + 250 + 1500 * c.level + 10 * st(c).pow +
     (race(c, "plant", "insect") ? 100 + 150 * c.level : 0), c, 100), imperial(c)), area: true },
   IG_IMPERIAL_CROSS: { ratio: (r, c) => reLevel(r - 100 + 1650 + 1350 * c.level + 25 * skill(c, "IG_SPEAR_SWORD_M") +
@@ -359,7 +385,9 @@ const MODELS: Record<string, Entry> = {
   IQ_FIRST_BRAND: { ratio: (r, c) => reLevel(r - 100 + 1200 * c.level + 5 * st(c).pow, c, 100), area: true },
   IQ_MASSIVE_F_BLASTER: { ratio: (r, c) => reLevel(r - 100 + 2300 * c.level + 15 * st(c).pow +
     (race(c, "brute", "demon") ? 150 * c.level : 0), c, 100), area: true },
-  IQ_OLEUM_SANCTUM: { ratio: (r, c) => reLevel(r - 100 + 500 + 2000 * c.level + 5 * st(c).pow, c, 100), area: true },
+  // Assumes the target still has the last cast's Holy Oil, which raises ranged damage.
+  IQ_OLEUM_SANCTUM: { ratio: (r, c) => pct(reLevel(r - 100 + 500 + 2000 * c.level + 5 * st(c).pow, c, 100), 3 * c.level),
+    area: true },
   IQ_SECOND_FAITH: { ratio: (r, c) => reLevel(r - 100 + 100 + 2300 * c.level + 5 * st(c).pow, c, 100), area: true },
   IQ_SECOND_FLAME: { ratio: (r, c) => reLevel(r - 100 + 200 + 2900 * c.level + 9 * st(c).pow, c, 100), area: true },
   IQ_SECOND_JUDGEMENT: { ratio: (r, c) => reLevel(r - 100 + 2000 + 500 * c.level + 7 * st(c).pow, c, 100), area: true },
@@ -491,26 +519,33 @@ const MODELS: Record<string, Entry> = {
   NJ_TATAMIGAESHI: { ratio: (r, c) => (r + 10 * c.level) * 2, area: true },
   NW_BASIC_GRENADE: { ratio: (r, c) => reLevel(r - 100 + 1500 + 2100 * c.level + 50 * skill(c, "NW_GRENADE_MASTERY") +
     5 * st(c).con, c, 100), area: true },
+  // 18 grenades of 3 hits, each on a random cell within 5 of the target, or 4 from level 4, and hurting what stands
+  // within 1 of it, or 2. After one hurts a target, the next 250 ms of them don't, checked every 100 ms, so on average
+  // 1.29 or 4.67 do.
   NW_GRENADES_DROPPING: { ratio: (r, c) => reLevel(r - 100 + 550 + 850 * c.level +
-    30 * skill(c, "NW_GRENADE_MASTERY") + 5 * st(c).con, c, 100), area: true },
+    30 * skill(c, "NW_GRENADE_MASTERY") + 5 * st(c).con, c, 100),
+  hits: (c) => 3 * (c.level < 4 ? 1.29 : 4.67), area: true },
   NW_HASTY_FIRE_IN_THE_HOLE: { ratio: (r, c) => reLevel(r - 100 + 1500 + 1500 * c.level +
-    20 * skill(c, "NW_GRENADE_MASTERY") + 5 * st(c).con, c, 100), area: true },
+    20 * skill(c, "NW_GRENADE_MASTERY") + 5 * st(c).con, c, 100), hits: () => 3, area: true },
   NW_MAGAZINE_FOR_ONE: { ratio: (r, c) => reLevel(r - 100 + 250 + 500 * c.level + 5 * st(c).con +
     100 * c.level * val(c, "SC_INTENSIVE_AIM_COUNT") + (weapon(c, "Revolver") ? 50 + 300 * c.level : 0), c, 100),
-  hits: (c) => weapon(c, "Gatling") ? 10 : 6 },
+  hits: (c) => weapon(c, "Gatling") ? 10 : 6, crits: (c) => weapon(c, "Revolver") },
   NW_MIDNIGHT_FALLEN: { ratio: (r, c) => {
     const perLevel = !on(c, "SC_HIDDEN_CARD") ? 0 : weapon(c, "Gatling") ? 200 : weapon(c, "Grenade") ? 340
       : weapon(c, "Shotgun") ? 400 : 0;
     return reLevel(r - 100 + 2400 + 800 * c.level + perLevel * c.level + 5 * st(c).con, c, 100);
   }, area: true },
-  // The first blast; the lingering hits are 800 + 200 per level and 30 per Grenade Mastery level.
+  // The first blast, then 10 seconds of hits: the field's 34 and 40 blasts that all reach the target.
   NW_MISSION_BOMBARD: { ratio: (r, c) => reLevel(r - 100 + 5000 + 1800 * c.level +
-    100 * skill(c, "NW_GRENADE_MASTERY") + 5 * st(c).con, c, 100), area: true },
+    100 * skill(c, "NW_GRENADE_MASTERY") + 5 * st(c).con, c, 100), area: true, lasting: "second",
+  second: { ratio: (r, c) => reLevel(r - 100 + 800 + 200 * c.level + 30 * skill(c, "NW_GRENADE_MASTERY") +
+    5 * st(c).con, c, 100), hits: () => 74 } },
   NW_ONLY_ONE_BULLET: { ratio: (r, c) => reLevel(r - 100 + 1200 + 3000 * c.level + 5 * st(c).con +
-    350 * c.level * val(c, "SC_INTENSIVE_AIM_COUNT") + (weapon(c, "Revolver") ? 400 * c.level : 0), c, 100) },
+    350 * c.level * val(c, "SC_INTENSIVE_AIM_COUNT") + (weapon(c, "Revolver") ? 400 * c.level : 0), c, 100),
+  crits: (c) => weapon(c, "Rifle") },
   NW_SPIRAL_SHOOTING: { ratio: (r, c) => reLevel(r - 100 + 1200 + 1700 * c.level + 5 * st(c).con +
     150 * c.level * val(c, "SC_INTENSIVE_AIM_COUNT") + (weapon(c, "Rifle") ? 200 + 1100 * c.level : 0), c, 100),
-  hits: (c) => weapon(c, "Grenade") ? 2 : 1, area: true },
+  hits: (c) => weapon(c, "Grenade") ? 2 : 1, crits: (c) => weapon(c, "Rifle"), area: true },
   NW_THE_VIGILANTE_AT_NIGHT: { ratio: (r, c) => {
     const aim = val(c, "SC_INTENSIVE_AIM_COUNT");
     const ratio = weapon(c, "Gatling") ? r - 100 + 300 * c.level + 100 * c.level * aim
@@ -598,7 +633,8 @@ const MODELS: Record<string, Entry> = {
   hits: (c) => on(c, "SC_E_SLASH_COUNT") ? val(c, "SC_E_SLASH_COUNT") : 1 },
   SHC_FATAL_SHADOW_CROW: { ratio: (r, c) => reLevel(r - 100 + 1300 * c.level + 10 * st(c).pow +
     (race(c, "demihuman", "dragon") ? 150 * c.level : 0), c, 100), area: true },
-  SHC_IMPACT_CRATER: { ratio: (r, c) => reLevel(r - 100 + 80 * c.level + 5 * st(c).pow, c, 100), area: true },
+  SHC_IMPACT_CRATER: { ratio: (r, c) => reLevel(r - 100 + 80 * c.level + 5 * st(c).pow, c, 100),
+    crits: (c) => weapon(c, "Katar"), area: true },
   SHC_SAVAGE_IMPACT: { ratio: (r, c) => reLevel(r - 100 + 105 * c.level + 5 * st(c).pow +
     (on(c, "SC_SHADOW_EXCEED") ? 20 * c.level + 2 * st(c).pow : 0), c, 100),
   hits: (c) => on(c, "SC_CLOAKINGEXCEED") ? 5 : 3, area: true },
@@ -609,7 +645,7 @@ const MODELS: Record<string, Entry> = {
     const mastery = skill(c, "SH_MYSTICAL_CREATURE_MASTERY");
     return reLevel(r - 100 + 1100 + 2200 * c.level + 50 * mastery + 5 * st(c).pow +
       (chulho(c) ? 400 * c.level + 50 * mastery : 0), c, 100);
-  } },
+  }, crits: chulho },
   SH_HOGOGONG_STRIKE: { ratio: (r, c) => {
     const mastery = skill(c, "SH_MYSTICAL_CREATURE_MASTERY");
     return reLevel(r - 100 + 180 + 200 * c.level + 10 * mastery + 5 * st(c).pow +
@@ -624,7 +660,7 @@ const MODELS: Record<string, Entry> = {
     const mastery = skill(c, "SH_MYSTICAL_CREATURE_MASTERY");
     return reLevel(r - 100 + 650 + 750 * c.level + 20 * mastery + 5 * st(c).spl +
       (hyunrok(c) ? 100 + 200 * c.level + 20 * mastery : 0), c, 100);
-  }, area: true },
+  }, area: true, lasting: true },
   SH_HYUN_ROK_CANNON: { ratio: (r, c) => {
     const mastery = skill(c, "SH_MYSTICAL_CREATURE_MASTERY");
     return reLevel(r - 100 + 1100 + 2050 * c.level + 50 * mastery + 5 * st(c).spl +
@@ -651,7 +687,8 @@ const MODELS: Record<string, Entry> = {
     5 * c.level * skill(c, "SKE_SKY_MASTERY") + 5 * st(c).pow +
     (on(c, "SC_MIDNIGHT_MOON") || on(c, "SC_SKY_ENCHANT") ? 950 + 250 * c.level : 0), c, 100), area: true },
   SKE_NOON_BLAST: { ratio: (r, c) => reLevel(r - 100 + 1500 + 1250 * c.level +
-    5 * c.level * skill(c, "SKE_SKY_MASTERY") + 5 * st(c).pow, c, 100), area: true },
+    5 * c.level * skill(c, "SKE_SKY_MASTERY") + 5 * st(c).pow, c, 100),
+  crits: (c) => on(c, "SC_NOON_SUN") || on(c, "SC_SKY_ENCHANT"), area: true },
   SKE_RISING_MOON: { ratio: (r, c) => reLevel(r - 100 + 700 + 450 * c.level +
     5 * c.level * skill(c, "SKE_SKY_MASTERY") + 5 * st(c).pow, c, 100), area: true },
   SKE_RISING_SUN: { ratio: (r, c) => reLevel(r - 100 + 500 + 600 * c.level +
@@ -664,12 +701,16 @@ const MODELS: Record<string, Entry> = {
     3 * c.level * skill(c, "SKE_SKY_MASTERY") + 5 * st(c).pow, c, 100), area: true },
   SKE_STAR_CANNON: { ratio: (r, c) => reLevel(r - 100 + 150 + 650 * c.level +
     5 * c.level * skill(c, "SKE_SKY_MASTERY") + 5 * st(c).pow, c, 100), area: true },
+  // Its target takes it twice: once from the jump and once in the area.
   SKE_STAR_LIGHT_KICK: { ratio: (r, c) => reLevel(r - 100 + 400 + 200 * c.level +
-    5 * c.level * skill(c, "SKE_SKY_MASTERY") + 5 * st(c).pow, c, 100), area: true },
+    5 * c.level * skill(c, "SKE_SKY_MASTERY") + 5 * st(c).pow, c, 100), hits: () => 2, area: true },
   SKE_SUNSET_BLAST: { ratio: (r, c) => reLevel(r - 100 + 950 + 400 * c.level +
-    5 * c.level * skill(c, "SKE_SKY_MASTERY") + 5 * st(c).pow, c, 100), area: true },
+    5 * c.level * skill(c, "SKE_SKY_MASTERY") + 5 * st(c).pow, c, 100),
+  crits: (c) => on(c, "SC_SUNSET_SUN") || on(c, "SC_SKY_ENCHANT"), area: true },
+  // 7 stars, each on a random cell within 4 of the caster (5 from level 3, 6 below) and hurting what stands within 2.
   SKE_TWINKLING_GALAXY: { ratio: (r, c) => reLevel(r - 100 + 250 + 600 * c.level +
-    3 * c.level * skill(c, "SKE_SKY_MASTERY") + 5 * st(c).pow, c, 100), area: true },
+    3 * c.level * skill(c, "SKE_SKY_MASTERY") + 5 * st(c).pow, c, 100),
+  hits: (c) => 7 * 25 / [169, 169, 121, 121, 81][c.level - 1], area: true },
   SL_SMA: { ratio: (r, c) => r - 60 + base(c) },
   SL_STIN: { ratio: (r, c) => c.target.size !== "Small" ? r - 99 : r + 10 * c.level },
   SL_STUN: { ratio: (r, c) => r + 5 * c.level },
@@ -684,7 +725,7 @@ const MODELS: Record<string, Entry> = {
   SOA_EXORCISM_OF_MALICIOUS_SOUL: { ratio: (r, c) => {
     const ratio = r - 100 + 150 * c.level + 2 * skill(c, "SOA_SOUL_MASTERY") + st(c).spl +
       (on(c, "SC_TOTEM_OF_TUTELARY") ? 100 * c.level : 0);
-    return reLevel(ratio * (5 + 3 * skill(c, "SP_SOULENERGY")), c, 100);
+    return reLevel(ratio * souls(c.status.build.skills), c, 100);
   }, area: true },
   SOA_TALISMAN_OF_BLACK_TORTOISE: { ratio: (r, c) => reLevel(r - 100 + 2150 + 1600 * c.level +
     15 * c.level * skill(c, "SOA_TALISMAN_MASTERY") + 5 * st(c).spl +
@@ -767,7 +808,7 @@ const MODELS: Record<string, Entry> = {
   SS_FUUMAKOUCHIKU: { ratio: (r, c) => reLevel(r - 100 + 900 + 1750 * c.level +
     100 * c.level * skill(c, "SS_FUUMASHOUAKU") + 5 * st(c).pow, c, 100), element: "Arrow", area: true },
   SS_FUUMASHOUAKU: { ratio: (r, c) => reLevel(r - 100 + 850 + 350 * c.level +
-    5 * c.level * skill(c, "SS_FUUMAKOUCHIKU") + 5 * st(c).pow, c, 100), element: "Arrow", area: true },
+    5 * c.level * skill(c, "SS_FUUMAKOUCHIKU") + 5 * st(c).pow, c, 100), element: "Arrow", area: true, lasting: true },
   SS_HITOUAKUMU: { ratio: (r, c) => reLevel(r - 100 + 18000 + 5 * st(c).pow, c, 100), area: true },
   SS_KAGEAKUMU: { ratio: (r, c) => reLevel(r - 100 + 18000 + 5 * st(c).pow, c, 100), area: true },
   SS_KAGEGARI: { ratio: (r, c) => reLevel(r - 100 + 600 + 900 * c.level + 5 * c.level * skill(c, "SS_KAGEGISSEN") +
@@ -779,7 +820,7 @@ const MODELS: Record<string, Entry> = {
   SS_KINRYUUHOU: { ratio: (r, c) => reLevel(r - 100 + 800 + 1500 * c.level + 15 * c.level * skill(c, "SS_ANTENPOU") +
     5 * st(c).spl + (on(c, "SC_GROUND_CHARM_POWER") ? 5500 : 0), c, 100), area: true },
   SS_KUNAIKAITEN: { ratio: (r, c) => reLevel(r - 100 + 950 + 1050 * c.level +
-    100 * c.level * skill(c, "SS_KUNAIWAIKYOKU") + 5 * st(c).pow, c, 100), area: true },
+    100 * c.level * skill(c, "SS_KUNAIWAIKYOKU") + 5 * st(c).pow, c, 100), area: true, lasting: true },
   SS_KUNAIKUSSETSU: { ratio: (r, c) => reLevel(r - 100 + 250 + 420 * c.level +
     10 * c.level * skill(c, "SS_KUNAIKAITEN") + 5 * st(c).pow, c, 100), area: true },
   SS_KUNAIWAIKYOKU: { ratio: (r, c) => reLevel(r - 100 + 300 + 600 * c.level +
@@ -793,8 +834,8 @@ const MODELS: Record<string, Entry> = {
   SS_SHIMIRU: { ratio: (r, c) => reLevel(r - 100 + 700 * c.level + 5 * st(c).con, c, 100), area: true },
   SS_TOKEDASU: { ratio: (r, c) => reLevel(r - 100 + 700 * c.level + 5 * st(c).con, c, 100), area: true },
   SU_BITE: { ratio: (r) => r + 100 },
-  SU_CN_METEOR: { ratio: catnipMeteor, area: true },
-  SU_CN_METEOR2: { ratio: catnipMeteor, area: true },
+  // Its meteors, 3 at level 1 and 7 at level 5, land close enough to all hit the target.
+  SU_CN_METEOR: { ratio: catnipMeteor, hits: (c) => c.level + 2, area: true },
   SU_LUNATICCARROTBEAT: { ratio: carrotBeat, area: true },
   SU_LUNATICCARROTBEAT2: { ratio: carrotBeat, area: true },
   SU_PICKYPECK: { ratio: pickyPeck },
@@ -818,27 +859,28 @@ const MODELS: Record<string, Entry> = {
     area: true },
   TR_RHYTHMSHOOTING: { ratio: (r, c) => symphony(c, reLevel(r - 100 + 550 + 950 * c.level +
     (skill(c, "TR_STAGE_MANNER") > 0 ? 5 * st(c).con : 0), c, 100)) },
+  // The seed it leaves blooms half a second later.
   TR_ROSEBLOSSOM: { ratio: (r, c) => symphony(c, reLevel(r - 100 + 200 + 2000 * c.level +
-    (skill(c, "TR_STAGE_MANNER") > 0 ? 3 * st(c).con : 0), c, 100)) },
-  TR_ROSEBLOSSOM_ATK: { ratio: (r, c) => symphony(c, reLevel(r - 100 + 250 + 2800 * c.level +
-    (skill(c, "TR_STAGE_MANNER") > 0 ? 3 * st(c).con : 0), c, 100)), area: true },
+    (skill(c, "TR_STAGE_MANNER") > 0 ? 3 * st(c).con : 0), c, 100)), second: roseBloom },
+  TR_ROSEBLOSSOM_ATK: roseBloom,
   TR_SOUNDBLEND: { ratio: (r, c) => symphony(c, reLevel(r - 100 + 120 * c.level + 5 * st(c).spl, c, 100)),
     element: "Arrow" },
   WH_CRESCIVE_BOLT: { ratio: (r, c) => {
     let ratio = reLevel(r - 100 + 500 + 1300 * c.level + 5 * st(c).con, c, 100);
-    if (on(c, "SC_CRESCIVEBOLT")) ratio = pct(ratio, 20 * val(c, "SC_CRESCIVEBOLT"));
+    // Each shot makes the next 20% stronger, up to three times. Assumes the third shot or later.
+    ratio = pct(ratio, 20 * (on(c, "SC_CRESCIVEBOLT") ? val(c, "SC_CRESCIVEBOLT") : 3));
     if (on(c, "SC_CALAMITYGALE")) {
       ratio = pct(ratio, 20);
       if (race(c, "brute", "fish")) ratio = pct(ratio, 50);
     }
     return ratio;
   } },
-  WH_DEEPBLINDTRAP: { ratio: trap, area: true },
-  WH_FLAMETRAP: { ratio: trap, area: true },
+  WH_DEEPBLINDTRAP: trap,
+  WH_FLAMETRAP: trap,
   WH_GALESTORM: { ratio: (r, c) => {
     const ratio = reLevel(r - 100 + 1350 * c.level + 10 * st(c).con, c, 100);
     return on(c, "SC_CALAMITYGALE") && race(c, "brute", "fish") ? pct(ratio, 50) : ratio;
-  }, area: true },
+  }, crits: (c) => on(c, "SC_CALAMITYGALE"), area: true },
   WH_HAWKBOOMERANG: { ratio: (r, c) => {
     let ratio = r - 100 + 600 * c.level + 10 * st(c).con;
     ratio += Math.trunc(ratio * skill(c, "WH_NATUREFRIENDLY") / 10);
@@ -849,8 +891,8 @@ const MODELS: Record<string, Entry> = {
     const ratio = r - 100 + 500 * c.level + 5 * st(c).con;
     return reLevel(ratio + Math.trunc(ratio * skill(c, "WH_NATUREFRIENDLY") / 10), c, 100);
   } },
-  WH_SOLIDTRAP: { ratio: trap, area: true },
-  WH_SWIFTTRAP: { ratio: trap, area: true },
+  WH_SOLIDTRAP: trap,
+  WH_SWIFTTRAP: trap,
   WH_WILD_WALK: { ratio: (r, c) => {
     let ratio = r - 100 + 1800 + 2800 * c.level + 5 * st(c).con;
     ratio += Math.trunc(ratio * skill(c, "WH_NATUREFRIENDLY") / 10);
