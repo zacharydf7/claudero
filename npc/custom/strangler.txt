@@ -566,7 +566,8 @@ S_Briar:
 		getunitdata .Briar, .@mob;
 	if (.Briar != .@last || .@mob[UMOB_HP] <= 0) {
 		callfunc "F_BroodLeft", .@last, true;
-		.ShakeAt = .ThrowAt = .BriarBeat = .Threw = 0;
+		.ShakeAt = .ThrowAt = .Threw = 0;
+		.BriarNext = .Now + 5;
 	}
 	if (.ThornsTill > .Now) {
 		.@n = getareaunits(BL_PC, .Map$, .ThornX - 3, .ThornY - 3, .ThornX + 3, .ThornY + 3, .@aids);
@@ -596,8 +597,10 @@ S_Briar:
 		return;
 	}
 	if (!.@mob[UMOB_TARGETID]) {
-		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
-			.BriarBeat = .Threw = 0;
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP]) {
+			.Threw = 0;
+			.BriarNext = .Now + 5;
+		}
 		return;
 	}
 	if (!.Threw && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2 && getunittype(.@mob[UMOB_TARGETID]) == BL_PC) {
@@ -611,8 +614,9 @@ S_Briar:
 		.ThrowTo = callfunc("F_LineMark", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], .@dx, .@dy, 10, "#sgline");
 		return;
 	}
-	if (++.BriarBeat % 15 != 5)
+	if (.Now < .BriarNext)
 		return;
+	.BriarNext = .Now + 15;
 	.ShakeAt = .Now + 2;
 	callfunc "F_BossHold", .Briar;
 	unittalk .Briar, "Briarhide : *shakes itself like a wet dog*";
