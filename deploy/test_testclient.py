@@ -22,23 +22,29 @@ class TestClientTests(unittest.TestCase):
         (self.live / "DATA.INI").write_bytes(b"[Data]\r\n0=patch.grf\r\n1=data.grf\r\n")
 
     def test_server_list_should_point_at_the_test_login_when_called(self):
-        text = testclient.server_list().decode("euc-kr")
+        text = testclient.server_list(1).decode("euc-kr")
 
         self.assertIn("<address>127.0.0.1</address>", text)
-        self.assertIn(f"<port>{testclient.LOGIN_PORT}</port>", text)
+        self.assertIn("<port>6901</port>", text)
         self.assertNotIn("{", text)
+
+    def test_server_list_should_point_at_the_slots_own_login_when_given_a_second_slot(self):
+        text = testclient.server_list(2).decode("euc-kr")
+
+        self.assertIn("<port>6911</port>", text)
+        self.assertIn("Test server 2", text)
 
     def test_server_list_should_raise_when_given_a_template_without_the_port(self):
         (self.live / "deploy" / "client").mkdir(parents=True)
         (self.live / "deploy" / "client" / "clientinfo.xml").write_text("{SERVER_NAME} {PUBLIC_IP} {PORTAL_HOST}")
 
         with mock.patch.object(testclient, "REPO", self.live), self.assertRaises(ValueError):
-            testclient.server_list()
+            testclient.server_list(1)
 
     def test_write_client_files_should_put_the_test_archive_first_when_given_live_archives(self):
         self.test.mkdir()
 
-        testclient.write_client_files(self.live, self.test)
+        testclient.write_client_files(self.live, self.test, 1)
 
         self.assertEqual((self.test / "DATA.INI").read_bytes(),
                          b"[Data]\r\n0=testserver.grf\r\n1=patch.grf\r\n2=data.grf\r\n")
@@ -78,9 +84,24 @@ class TestClientTests(unittest.TestCase):
 
         with mock.patch.object(testclient.subprocess, "run", side_effect=docker) as run, \
                 mock.patch.object(testclient, "message") as message:
-            testclient.start_test_server()
+            testclient.start_test_server(1)
 
         self.assertIn(["docker", "start", "claudero-test-login"], [call.args[0] for call in run.call_args_list])
         self.assertIn(("docker", "logs", "--since", "2026-12-18T20:00:00Z", "claudero-test-map"),
                       [call.args[0] for call in run.call_args_list])
         message.assert_not_called()
+
+    def test_start_test_server_should_start_the_slots_own_containers_when_given_a_second_slot(self):
+        def docker(args, **_):
+            output = {"ps": "claudero-test-map running\nclaudero-test2-db running\nclaudero-test2-login running\n"
+                            "claudero-test2-char running\nclaudero-test2-map exited\n",
+                      "inspect": "2026-12-25T20:00:00Z\n", "logs": "Server is 'ready' and listening\n"}
+            return mock.Mock(returncode=0, stdout=output.get(args[1], ""))
+
+        with mock.patch.object(testclient.subprocess, "run", side_effect=docker) as run, \
+                mock.patch.object(testclient, "message"):
+            testclient.start_test_server(2)
+
+        calls = [call.args[0] for call in run.call_args_list]
+        self.assertIn(["docker", "start", "claudero-test2-map"], calls)
+        self.assertIn(("docker", "logs", "--since", "2026-12-25T20:00:00Z", "claudero-test2-map"), calls)

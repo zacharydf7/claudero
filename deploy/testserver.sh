@@ -8,12 +8,23 @@
 # Everything it writes goes to $CLAUDERO_TEST_DATA (default ~/claudero-test), outside the repo, and is never
 # published. The servers listen on this PC only: login 127.0.0.1:6901, database 127.0.0.1:3308. Each character's
 # account logs in as test<account id> with the password "tester" (the client wants at least 6 characters).
+# CLAUDERO_TEST_SLOT=2 (up to 9) works a second test server beside the first, so two sessions can each run one: its
+# containers are claudero-test2-*, every port is 10 higher (login 6911), and its data goes to $CLAUDERO_TEST_DATA2
+# (default ~/claudero-test2).
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
-data="${CLAUDERO_TEST_DATA:-$HOME/claudero-test}"
+slot="${CLAUDERO_TEST_SLOT:-1}"
+[[ "$slot" =~ ^[1-9]$ ]] || { echo "CLAUDERO_TEST_SLOT must be 1 to 9, not $slot." >&2; exit 1; }
+suffix="${slot#1}"
+data_variable="CLAUDERO_TEST_DATA$suffix"
+data="${!data_variable:-$HOME/claudero-test$suffix}"
 mkdir -p "$data"
 export TEST_DATA="$(cd "$data" && pwd -W 2>/dev/null || pwd)"
-dc() { docker compose -p claudero-test -f "$repo/deploy/testserver/docker-compose.yml" "$@"; }
+export TEST_PROJECT="claudero-test$suffix"
+offset=$(( (slot - 1) * 10 ))
+export TEST_LOGIN_PORT=$((6901 + offset)) TEST_CHAR_PORT=$((6122 + offset)) TEST_MAP_PORT=$((5122 + offset))
+export TEST_DB_PORT=$((3308 + offset))
+dc() { docker compose -p "$TEST_PROJECT" -f "$repo/deploy/testserver/docker-compose.yml" "$@"; }
 sql() { dc exec -T db mariadb -uragnarok -pragnarok ragnarok "$@"; }
 
 # Game data only. Every other table comes over empty, so scripts that query it still load; login and its logs stay
@@ -43,9 +54,11 @@ dump() {
 }
 
 up() {
-    local dumpfile url archive servers
+    local dumpfile url archive servers setup
     dumpfile="$(ls -t "$data"/dump-*.sql.gz 2>/dev/null | head -1 || true)"
-    [ -n "$dumpfile" ] || { echo "No dump in $data yet; run deploy/testserver.sh dump first." >&2; exit 1; }
+    setup=""
+    [ "$slot" = 1 ] || setup="CLAUDERO_TEST_SLOT=$slot "
+    [ -n "$dumpfile" ] || { echo "No dump in $data yet; run ${setup}deploy/testserver.sh dump first." >&2; exit 1; }
     url="$("$repo/deploy/servers-url.sh")"
     archive="$(basename "$url" .tar.gz)"
     servers="$data/servers/$archive"
@@ -67,7 +80,12 @@ up() {
         mkdir -p "$data/tree/$folder"
         [ -d "$data/tree/$folder-tmpl" ] && cp -n "$data/tree/$folder-tmpl"/* "$data/tree/$folder/"
     done
-    cp "$repo"/deploy/testserver/conf/*.txt "$data/tree/conf/import/"
+    # The servers tell the client which ports to reach them on, so each listens on its slot's port inside its container
+    # too.
+    for file in "$repo"/deploy/testserver/conf/*.txt; do
+        sed -e "s/\b6901\b/$TEST_LOGIN_PORT/; s/\b6122\b/$TEST_CHAR_PORT/; s/\b5122\b/$TEST_MAP_PORT/" "$file" \
+            >"$data/tree/conf/import/$(basename "$file")"
+    done
     mkdir -p "$data/tree/npc/test"
     cp "$repo"/deploy/testserver/npc/*.txt "$data/tree/npc/test/"
     cp "$data/tree/sql-files"/{main,logs,web,roulette_default_data}.sql "$data/initdb/"
@@ -92,8 +110,8 @@ CREATE TABLE bench_snapshot (case_id INT NOT NULL, name VARCHAR(20) NOT NULL, va
 SQL
     dc up -d login char map
     echo ">> Starting (about two minutes)"
-    timeout 600 bash -c "until docker logs claudero-test-map 2>&1 | grep -q \"Server is 'ready'\"; do sleep 5; done"
-    docker logs claudero-test-map 2>&1 | grep -E "NPCs:|Server is 'ready'"
+    timeout 600 bash -c "until docker logs $TEST_PROJECT-map 2>&1 | grep -q \"Server is 'ready'\"; do sleep 5; done"
+    docker logs "$TEST_PROJECT-map" 2>&1 | grep -E "NPCs:|Server is 'ready'"
 }
 
 case "${1:-}" in
@@ -101,5 +119,5 @@ case "${1:-}" in
     up) up ;;
     down) dc down -v --remove-orphans ;;
     sql) shift; sql "$@" ;;
-    *) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+    *) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

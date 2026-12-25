@@ -1,12 +1,13 @@
 """Starts the game client against the test server (deploy/testserver.sh), from a folder of its own, so the live client
 is never changed:
-    pythonw deploy/testclient.py <live client folder> <test client folder>
+    pythonw deploy/testclient.py <live client folder> <test client folder> [test server slot]
 The test folder mirrors the live one with hard links for files and junctions for folders, so each start picks up the
 launcher's latest patch without copying gigabytes; both folders must be on the same drive. The folders the client
 writes to (settings, screenshots, replays) are its own, with the live settings copied once. Its own DATA.INI puts
 testserver.grf first, whose server list points at the test server's login on this PC. It starts the test server's
 containers if they're stopped and waits for the map server, then the game. Errors show in a message box, since a
-shortcut runs it with no console.
+shortcut runs it with no console. The slot (default 1) picks the test server, as CLAUDERO_TEST_SLOT does for
+deploy/testserver.sh; give each slot a test folder of its own.
 """
 import ctypes
 import os
@@ -19,12 +20,18 @@ from pathlib import Path
 from grf import build_grf
 
 REPO = Path(__file__).resolve().parent.parent
-# deploy/testserver/conf/char_conf.txt and docker-compose.yml set these.
-LOGIN_PORT = 6901
-CONTAINERS = ["claudero-test-db", "claudero-test-login", "claudero-test-char", "claudero-test-map"]
 OWN_FILES = {"data.ini", "testserver.grf"}
 # Folders the client writes to. savedata holds its options, keys and window layout.
 OWN_FOLDERS = {"savedata", "screenshot", "replay", "memo"}
+
+
+def login_port(slot: int) -> int:
+    """As deploy/testserver.sh sets it: slot 1 on 6901, each later slot 10 higher."""
+    return 6901 + (slot - 1) * 10
+
+
+def container(slot: int, service: str) -> str:
+    return f"claudero-test{slot if slot > 1 else ''}-{service}"
 
 
 def mirror(live: Path, test: Path) -> None:
@@ -60,10 +67,11 @@ def mirror(live: Path, test: Path) -> None:
             os.link(entry, target)
 
 
-def server_list() -> bytes:
+def server_list(slot: int) -> bytes:
     template = (REPO / "deploy" / "client" / "clientinfo.xml").read_text("utf-8")
-    for key, value in {"{SERVER_NAME}": "Test server", "{PUBLIC_IP}": "127.0.0.1", "{PORTAL_HOST}": "127.0.0.1",
-                       "<port>6900</port>": f"<port>{LOGIN_PORT}</port>"}.items():
+    name = "Test server" if slot == 1 else f"Test server {slot}"
+    for key, value in {"{SERVER_NAME}": name, "{PUBLIC_IP}": "127.0.0.1", "{PORTAL_HOST}": "127.0.0.1",
+                       "<port>6900</port>": f"<port>{login_port(slot)}</port>"}.items():
         if key not in template:
             raise ValueError(f"deploy/client/clientinfo.xml no longer has {key}.")
         template = template.replace(key, value)
@@ -76,9 +84,9 @@ def write_if_changed(path: Path, content: bytes) -> None:
         path.write_bytes(content)
 
 
-def write_client_files(live: Path, test: Path) -> None:
+def write_client_files(live: Path, test: Path, slot: int) -> None:
     """testserver.grf with the test server list, read before every archive the live DATA.INI names."""
-    clientinfo = server_list()
+    clientinfo = server_list(slot)
     write_if_changed(test / "testserver.grf", build_grf({"data\\clientinfo.xml": clientinfo,
                                                          "data\\sclientinfo.xml": clientinfo}))
     archives = [line.split("=", 1)[1].strip() for line in (live / "DATA.INI").read_text("ascii").splitlines()
@@ -87,7 +95,7 @@ def write_client_files(live: Path, test: Path) -> None:
     write_if_changed(test / "DATA.INI", ("\r\n".join(lines) + "\r\n").encode("ascii"))
 
 
-def start_test_server() -> None:
+def start_test_server(slot: int) -> None:
     try:
         result = subprocess.run(["docker", "ps", "-a", "--format", "{{.Names}} {{.State}}"], capture_output=True,
                                 text=True, creationflags=subprocess.CREATE_NO_WINDOW)
@@ -96,13 +104,15 @@ def start_test_server() -> None:
     if result.returncode != 0:
         raise RuntimeError("Docker isn't running. Start Docker Desktop, then try again.")
     states = dict(line.split(" ", 1) for line in result.stdout.splitlines() if " " in line)
-    if any(name not in states for name in CONTAINERS):
-        raise RuntimeError("The test server isn't set up. Run deploy/testserver.sh up first.")
-    stopped = [name for name in CONTAINERS if states[name] != "running"]
+    containers = [container(slot, service) for service in ("db", "login", "char", "map")]
+    if any(name not in states for name in containers):
+        setup = "" if slot == 1 else f"CLAUDERO_TEST_SLOT={slot} "
+        raise RuntimeError(f"The test server isn't set up. Run {setup}deploy/testserver.sh up first.")
+    stopped = [name for name in containers if states[name] != "running"]
     if stopped:
         subprocess.run(["docker", "start", *stopped], check=True, capture_output=True, text=True,
                        creationflags=subprocess.CREATE_NO_WINDOW)
-    wait_for_map_server()
+    wait_for_map_server(container(slot, "map"))
 
 
 def run(*args: str) -> str:
@@ -110,30 +120,30 @@ def run(*args: str) -> str:
                           errors="replace", creationflags=subprocess.CREATE_NO_WINDOW).stdout
 
 
-def wait_for_map_server() -> None:
+def wait_for_map_server(map_server: str) -> None:
     """As deploy/testserver.sh up does: the map server loads every script before players can enter, and says it's
     ready once, so only its log since its own start counts."""
-    started = run("docker", "inspect", "-f", "{{.State.StartedAt}}", "claudero-test-map").strip()
+    started = run("docker", "inspect", "-f", "{{.State.StartedAt}}", map_server).strip()
     deadline = None
-    while "Server is 'ready'" not in run("docker", "logs", "--since", started, "claudero-test-map"):
+    while "Server is 'ready'" not in run("docker", "logs", "--since", started, map_server):
         if deadline is None:
             message("The test server is starting. The game opens when it's ready, in about two minutes.", 0x40)
             deadline = time.time() + 600
         elif time.time() > deadline or run("docker", "inspect", "-f", "{{.State.Running}}",
-                                           "claudero-test-map").strip() != "true":
-            raise RuntimeError("The test server didn't finish starting. See docker logs claudero-test-map.")
+                                           map_server).strip() != "true":
+            raise RuntimeError(f"The test server didn't finish starting. See docker logs {map_server}.")
         time.sleep(5)
 
 
-def main(live: Path, test: Path) -> None:
+def main(live: Path, test: Path, slot: int) -> None:
     if live.resolve() == test.resolve():
         raise RuntimeError("The test client needs a folder of its own.")
     executables = sorted(live.glob("*Ragexe*.exe"))
     if not executables:
         raise RuntimeError(f"No game client (*Ragexe*.exe) in {live}.")
-    start_test_server()
+    start_test_server(slot)
     mirror(live, test)
-    write_client_files(live, test)
+    write_client_files(live, test, slot)
     # Through the shell, as the launcher does: the client asks for administrator rights.
     os.startfile(test / executables[-1].name, cwd=str(test))
 
@@ -144,9 +154,11 @@ def message(text: str, icon: int) -> None:
 
 if __name__ == "__main__":
     try:
-        if len(sys.argv) != 3:
-            raise RuntimeError("Usage: pythonw deploy/testclient.py <live client folder> <test client folder>")
-        main(Path(sys.argv[1]), Path(sys.argv[2]))
+        slot = sys.argv[3] if len(sys.argv) == 4 else "1"
+        if len(sys.argv) not in (3, 4) or slot not in list("123456789"):
+            raise RuntimeError("Usage: pythonw deploy/testclient.py <live client folder> <test client folder> "
+                               "[test server slot, 1 to 9]")
+        main(Path(sys.argv[1]), Path(sys.argv[2]), int(slot))
     except Exception as error:
         detail = error.stderr if isinstance(error, subprocess.CalledProcessError) else ""
         message(f"{error}\n{detail}".strip(), 0x10)
