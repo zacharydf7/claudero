@@ -1,0 +1,1232 @@
+//===== Wreckers' Coast ======================================
+//= What happens on the Wreckers' Coast (a3_fild05, act3.txt, #259), where false lights lead ships onto the rocks:
+//= - Four false beacons. While one burns, the wreckers around it hit harder and come to each other's help. Put out, it
+//=   leaves them in the dark for a quarter of an hour: they don't see who's coming, and the first blows count double.
+//= - A Sail in the Dark: every hour at :20, or when somebody signals from the harbormaster's lamp, a ship passes the
+//=   four beacons. Two or more out, and she makes the harbor. Otherwise her cargo is on the shore, and so is the Keel
+//=   Widow.
+//= - The Lampwing, which lights the beacons again, and the Keel Widow.
+//= - Harbormaster Oyelaran: The False Lights (93058 to 93060, which goes on in Smugglers' Cove), Four in the Dark
+//=   (93062), the Harbor Tokens' shop and the Keelsong.
+//= - Nan: What the Tide Leaves (93061) and the Wrecker's Hook.
+//= - A cache that opens once for each character.
+//= Hold the Beacon at 200,202, the harbormaster's own light, is in act1_side.txt and the Wreck Diver in act3_side.txt.
+//============================================================
+
+//===== The map ==============================================
+-	script	WreckCoast	-1,{
+OnInit:
+	.Map$ = "a3_fild05";
+	// The false beacons, in the order a ship passes them. $@LightTill[] is until when each is out, or 0 while it burns.
+	setarray $@LightX, 95, 170, 340, 345;
+	setarray $@LightY, 315, 340, 320, 190;
+	setarray $@Light$, "the northwest light", "the north light", "the northeast light", "the east light";
+	$@LightOut = 900;
+	.LightReach = 12;
+	.LitHits = 115;
+	.DarkTakes = 200;
+	// A Beacon Keeper's pot of oil, one at a time around each beacon
+	.PotEvery = 12;
+	.PotHurt = 8;
+	// A Cutthroat's hook
+	.HookEvery = 15;
+	.HookFrom = 3;
+	.HookTo = 6;
+	// A Sail in the Dark: seconds until she's off the first beacon, and from one to the next
+	.SailFirst = 75;
+	.SailEvery = 90;
+	.SailRest = 600;
+	.Safe = 2;	// the beacons that have to be out
+	.ShoreX = 76;
+	.ShoreY = 134;
+	.CargoLasts = 300;
+	.Gulls = 8;
+	// The Lampwing
+	.SwingEvery = 12;
+	.SwingReach = 4;
+	.SwingHurt = 10;
+	.SparkHurt = 8;
+	.WingEvery = 600;	// seconds between two that come because the whole coast is dark
+	.WingWanted = 120;	// the same while somebody here is on its quest
+	// The Keel Widow: the HP percent each stage ends at
+	setarray .WidowMark, 60, 30, 0;
+	.WidowStays = 900;
+	.WaveEvery = 10;
+	.WaveHurt = 13;
+	.PlanksEvery = 20;
+	.PlanksLast = 8;
+	.CrewEvery = 25;
+	.CrewAtOnce = 6;
+	.SongEvery = 15;
+	.SongHurt = 10;
+	$@WingAt = -1;	// the beacon the Lampwing sits over
+	$@SailId = $@SailMark = $@CargoMark = $@CargoLeft = 0;
+	deletearray $@LightTill;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	.Tick++;
+	freeloop(1);
+	callsub S_Lights;
+	callsub S_Sail;
+	callsub S_Widow;
+	if (!getmapusers(.Map$))
+		end;
+	callsub S_Lampwing;
+	if (.Tick % 2 == 0)
+		callsub S_Monsters;
+	callsub S_Players;
+	callsub S_Blackout;
+	end;
+
+//===== The false beacons
+// S_Lights: a beacon that has been out long enough burns again.
+S_Lights:
+	for (.@k = 0; .@k < 4; .@k++)
+		if ($@LightTill[.@k] && .Now >= $@LightTill[.@k])
+			callfunc "F_Relight", .@k;
+	return;
+
+// S_Blackout: with all four out and no Lampwing, one comes, .WingEvery seconds after the last that came like this, or
+// .WingWanted while somebody here is on its quest (.Hunted).
+S_Blackout:
+	for (.@k = 0; .@k < 4; .@k++)
+		if (!$@LightTill[.@k])
+			return;
+	if (.Now < .WingLast + (.Hunted ? .WingWanted : .WingEvery) || .Wing && callfunc("F_Alive", .Wing))
+		return;
+	.WingLast = .Now;
+	monster .Map$, $@LightX[1], $@LightY[1] + 4, "--ja--", 31744, 1;
+	$@TombSummon[31744] = $@mobid[0];
+	mapannounce .Map$, "The whole coast is dark. Then something crosses the sky with a burning branch in its claws.",
+		bc_map, 0xFFB060;
+	return;
+
+// S_Monsters: every 2 seconds, what the light or the dark does to the wreckers around a beacon, and the oil. A Rockpool
+// Star that has been hurt and let go grows back.
+S_Monsters:
+	for (.@k = 0; .@k < 4; .@k++) {
+		if (!.PotAt[.@k])
+			continue;
+		.PotAt[.@k] = 0;
+		specialeffect EF_FIREPILLARBOMB, AREA, "#wcpot" + .@k;
+		callfunc "F_Burst", .Map$, .PotX[.@k], .PotY[.@k], 2, .PotHurt,
+			"Burning oil. When a Keeper throws a pot, get 3 cells away from where it lands.";
+	}
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		.@id = .@mob[UMOB_MOBID];
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@id == 31304 && !.@mob[UMOB_TARGETID] && .@mob[UMOB_HP] < .@mob[UMOB_MAXHP]) {
+			if (getd(".Hurt" + .@gid) == .Tick - 4)
+				setunitdata .@gid, UMOB_HP, .@mob[UMOB_MAXHP];
+			else if (getd(".Hurt" + .@gid) < .Tick - 4)
+				setd ".Hurt" + .@gid, .Tick;
+			continue;
+		}
+		if (.@id != 31302 && .@id != 31308 || .@mob[UMOB_ELITE])
+			continue;
+		for (.@k = 0; .@k < 4; .@k++)
+			if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], $@LightX[.@k], $@LightY[.@k]) <= .LightReach)
+				break;
+		.@lit = .@k < 4 && !$@LightTill[.@k];
+		.@dark = .@k < 4 && $@LightTill[.@k];
+		// In the dark they look for nobody, and what hits them before the next look, 2 seconds later, counts double.
+		.@mode = getmonsterinfo(.@id, MOB_MODE);
+		if (.@dark)
+			.@mode &= ~MD_AGGRESSIVE;
+		if (.@mob[UMOB_MODE] != .@mode)
+			setunitdata .@gid, UMOB_MODE, .@mode;
+		.@takes = .@dark && .@mob[UMOB_HP] == .@mob[UMOB_MAXHP] ? .DarkTakes : 100;
+		if (.@mob[UMOB_DAMAGETAKEN] != .@takes)
+			setunitdata .@gid, UMOB_DAMAGETAKEN, .@takes;
+		.@hits = .@lit ? .LitHits : 100;
+		.@min = getmonsterinfo(.@id, MOB_ATKMIN) * .@hits / 100;
+		if (.@mob[UMOB_ATKMIN] != .@min) {
+			setunitdata .@gid, UMOB_ATKMIN, .@min;
+			setunitdata .@gid, UMOB_ATKMAX, getmonsterinfo(.@id, MOB_ATKMAX) * .@hits / 100;
+		}
+		if (.@k == 4)
+			continue;
+		if (.@mob[UMOB_TARGETID]) {
+			if (.@id == 31308)
+				.@pot[.@k] = .@mob[UMOB_TARGETID];
+			if (.@lit)
+				.@help[.@k] = .@mob[UMOB_TARGETID];
+		} else if (.@lit) {
+			.@idle[.@idles] = .@gid;
+			.@idleat[.@idles] = .@k;
+			.@idles++;
+		}
+	}
+	for (.@i = 0; .@i < .@idles; .@i++)
+		if (.@help[.@idleat[.@i]])
+			unitattack .@idle[.@i], .@help[.@idleat[.@i]];
+	for (.@k = 0; .@k < 4; .@k++) {
+		if (!.@pot[.@k] || .Now < .PotNext[.@k])
+			continue;
+		if (getunittype(.@pot[.@k]) != BL_PC)
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@pot[.@k];
+		.PotNext[.@k] = .Now + .PotEvery;
+		.PotAt[.@k] = .Now + 2;
+		.PotX[.@k] = .@x;
+		.PotY[.@k] = .@y;
+		movenpc "#wcpot" + .@k, .@x, .@y;
+		specialeffect EF_LOCKON, AREA, "#wcpot" + .@k;
+	}
+	return;
+
+//===== A second for everybody here
+// A Cutthroat who's after somebody a few cells away swings a hook, and a second later pulls them in. And the count of
+// Four in the Dark (93062).
+S_Players:
+	.Hunted = false;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@aid = .@aids[.@i];
+		if (!attachrid(.@aid))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@alive = Hp > 0;
+		if (checkquest(93059) == 1 && !A3Lampwing)
+			.Hunted = true;
+		if (@fourtill && .Now > @fourtill) {
+			@fourtill = @fourbits = 0;
+			dispbottom "Four in the Dark: three minutes are up. The count starts over with the next beacon you put " +
+				"out. If one is still dark, light it and put it out again.", 0xFFB060;
+		} else if (@fourtill && .Tick % 10 == 0)
+			callfunc "F_FourCount";
+		if (@hook) {
+			.@gid = @hook;
+			@hook = 0;
+			if (.@alive && callfunc("F_Alive", .@gid)) {
+				getunitdata .@gid, .@mob;
+				.@away = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
+				if (.@away > 1 && .@away <= .HookTo && !isequipped(61687)) {	// Harbor Watch Coat
+					pushpc callfunc("F_Dir", .@mob[UMOB_X] - .@x, .@mob[UMOB_Y] - .@y), min(2, .@away - 1);
+					dispbottom "The hook has you by the belt. When a Cutthroat swings it, get right next to him, or " +
+						"more than " + .HookTo + " cells away.", 0xFFAA66;
+				}
+			}
+			detachrid;
+			continue;
+		}
+		if (!.@alive || .Now < @hooked) {
+			detachrid;
+			continue;
+		}
+		.@m = getareaunits(BL_MOB, .Map$, .@x - .HookTo, .@y - .HookTo, .@x + .HookTo, .@y + .HookTo, .@gids);
+		for (.@j = 0; .@j < .@m; .@j++) {
+			getunitdata .@gids[.@j], .@mob;
+			if (.@mob[UMOB_MOBID] != 31302 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID] != .@aid ||
+				distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) < .HookFrom)
+				continue;
+			@hook = .@gids[.@j];
+			@hooked = .Now + .HookEvery;
+			unittalk @hook, getunitname(@hook) + " : *swings a hook on a rope*";
+			break;
+		}
+		detachrid;
+	}
+	return;
+
+//===== A Sail in the Dark ===================================
+// .SailPass is the beacon she passes next, at .SailNext, or -1 when there's no ship. A3SailAt is the ship a character
+// has last put a light out for (.SailId, F_LightOut).
+OnMinute20:
+OnSail:
+	if ($@SailId || !getmapusers(.Map$))
+		end;
+	.Now = gettimetick(2);
+	$@SailId = .Now;
+	.SailPass = .SailOut = 0;
+	.SailNext = .Now + .SailFirst;
+	.SailCall = false;
+	for (.@k = 0; .@k < 4; .@k++)
+		if ($@LightTill[.@k])
+			callfunc "F_Relight", .@k;
+	mapannounce .Map$, "A sail on the horizon! She's steering by the lights, and all four false ones are burning. " +
+		"She'll be off " + $@Light$[0] + " in " + .SailFirst + " seconds.", bc_map, 0xFFE0A0;
+	callsub S_Marks;
+	end;
+
+// S_Sail: a second of it.
+S_Sail:
+	if (.CargoTill && .Now >= .CargoTill)
+		callsub S_CargoGone;
+	if (!$@SailId)
+		return;
+	.@left = .SailNext - .Now;
+	if (!.SailCall && .@left <= 30) {
+		.SailCall = true;
+		mapannounce .Map$, "She'll pass " + $@Light$[.SailPass] + " in 30 seconds. It's " +
+			($@LightTill[.SailPass] ? "dark." : "still burning."), bc_map, 0xFFE0A0;
+	}
+	if (.@left > 0)
+		return;
+	.@out = $@LightTill[.SailPass] > 0;
+	.SailOut += .@out;
+	.@did$ = .@out ? "She passes " + $@Light$[.SailPass] + " in the dark, and holds her course." :
+		"She turns toward " + $@Light$[.SailPass] + ". It has pulled her closer to the rocks.";
+	.SailPass++;
+	if (.SailPass < 4) {
+		.SailNext = .Now + .SailEvery;
+		.SailCall = false;
+		mapannounce .Map$, .@did$ + " Next is " + $@Light$[.SailPass] + ".", bc_map, 0xFFE0A0;
+		callsub S_Marks;
+		return;
+	}
+	if (.SailOut >= .Safe) {
+		mapannounce .Map$, .@did$ + " " + .SailOut + " of the 4 lights were out: she's in the harbor, and every bell " +
+			"in Vinehaven is ringing.", bc_map, 0xFFE0A0;
+		callsub S_Thanks;
+	} else {
+		mapannounce .Map$, .@did$ + " Then there's a long, long crack. " + (4 - .SailOut) + " of the 4 lights were " +
+			"burning. Her cargo is coming ashore in the west, and somebody is wailing.", bc_map, 0xFF8844;
+		callsub S_Lost;
+	}
+	$@SailId = 0;
+	$@SailRest = .Now + .SailRest;
+	callsub S_Marks;
+	return;
+
+// S_Marks: everybody's marks, again.
+S_Marks:
+	$@SailMark = $@SailId ? .SailPass + 1 : 0;
+	$@CargoMark = .CargoTill > 0;
+	callfunc "F_CoastMarkAll";
+	return;
+
+// S_Thanks: Harbor Tokens for everybody here who put a light out for her: 2, and 1 more for each beyond the second.
+S_Thanks:
+	.@tokens = 2 + .SailOut - .Safe;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (A3SailAt == $@SailId) {
+			if (checkweight(60709, .@tokens)) {
+				getitem 60709, .@tokens;	// Harbor Token
+				dispbottom "Her crew won't forget it: " + .@tokens + " Harbor Tokens. Oyelaran takes them.", 0xFFE0A0;
+			} else
+				dispbottom "There were Harbor Tokens for you, but you couldn't carry them.", 0xFF9966;
+		}
+		detachrid;
+	}
+	return;
+
+// S_Lost: her cargo lies on the shore with gulls all over it, and the Keel Widow comes for her crew.
+S_Lost:
+	callsub S_CargoGone;
+	.CargoTill = .Now + .CargoLasts;
+	$@CargoLeft = 255;	// a bit for each crate that's still there
+	for (.@i = 0; .@i < 8; .@i++)
+		hideoffnpc "Ship's Cargo#wc" + .@i;
+	areamonster .Map$, .ShoreX - 8, .ShoreY - 8, .ShoreX + 8, .ShoreY + 8, "--ja--", 31307, .Gulls;
+	copyarray .GullGid, $@mobid, .Gulls;
+	if (.Widow)
+		return;
+	areamonster .Map$, .ShoreX - 2, .ShoreY - 2, .ShoreX + 2, .ShoreY + 2, "--ja--", 31745, 1;
+	.Widow = $@mobid[0];
+	.WidowStage = -1;
+	.WidowTill = .Now + .WidowStays;
+	return;
+
+// S_CargoGone: what's still there goes out with the tide, and the gulls that aren't fighting go with it.
+S_CargoGone:
+	.CargoTill = $@CargoLeft = 0;
+	for (.@i = 0; .@i < 8; .@i++)
+		hideonnpc "Ship's Cargo#wc" + .@i;
+	for (.@i = 0; .@i < getarraysize(.GullGid); .@i++)
+		if (callfunc("F_Alive", .GullGid[.@i])) {
+			getunitdata .GullGid[.@i], .@mob;
+			if (!.@mob[UMOB_TARGETID])
+				removemonster .GullGid[.@i];
+		}
+	deletearray .GullGid;
+	callsub S_Marks;
+	return;
+
+//===== The Lampwing =========================================
+// While nobody fights it, it sits over a beacon. When its own burns and another one doesn't, it flies there, out of
+// reach for 5 seconds, and 5 seconds after it has landed that one burns too. The beacon it sits over can't be put out.
+// Fought, it swings the branch every .SwingEvery seconds, at whoever is in front of it 2 seconds later. From half its
+// HP on, every other time it throws sparks at up to three players instead.
+S_Lampwing:
+	.@last = .Wing;
+	.Wing = callfunc("F_Boss", .Map$, 31744, .WingFights || .WingLands ? .@last : 0);
+	if (.Wing)
+		getunitdata .Wing, .@mob;
+	if (.Wing != .@last || .@mob[UMOB_HP] <= 0) {
+		.WingFights = .WingLands = .WingLights = .SwingAt = .SparkAt = .WingAlone = 0;
+		.@sat = $@WingAt >= 0;
+		$@WingAt = -1;
+		if (.@sat)
+			callsub S_Marks;
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	if (.WingLands) {
+		if (.Now < .WingLands)
+			return;
+		.WingLands = 0;
+		callfunc "F_BossShow", .Wing, .Map$, $@LightX[$@WingAt], $@LightY[$@WingAt] + 2;
+		callsub S_Marks;
+		return;
+	}
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	if (!.WingFights && (.@mob[UMOB_HP] < .@mob[UMOB_MAXHP] || .@mob[UMOB_TARGETID])) {
+		.WingFights = true;
+		.SwingNext = .Now + 6;
+		.Swings = 0;
+	}
+	if (!.WingFights) {
+		if ($@WingAt >= 0) {
+			if ($@LightTill[$@WingAt]) {
+				if (!.WingLights)
+					.WingLights = .Now + 5;
+				else if (.Now >= .WingLights) {
+					.WingLights = 0;
+					callfunc "F_Relight", $@WingAt;
+					unittalk .Wing, "Lampwing : *lays the branch on the ashes, very gently*";
+				}
+				return;
+			}
+		}
+		.WingLights = 0;
+		for (.@s = 1; .@s < 5; .@s++) {
+			.@k = ($@WingAt + .@s) % 4;
+			if ($@LightTill[.@k])
+				break;
+		}
+		if (.@s == 5 && $@WingAt >= 0)
+			return;
+		$@WingAt = .@s == 5 ? 1 : .@k;
+		.WingLands = .Now + 5;
+		callfunc "F_BossHide", .Wing, .Map$, $@LightX[$@WingAt], $@LightY[$@WingAt] + 2;
+		return;
+	}
+	if (!callfunc("F_Living", .Map$, .@x, .@y, 18)) {
+		if (++.WingAlone < 30)
+			return;
+		.WingFights = .SwingAt = .SparkAt = .WingAlone = 0;
+		setunitdata .Wing, UMOB_MODE, getmonsterinfo(31744, MOB_MODE);
+		setunitdata .Wing, UMOB_HP, .@mob[UMOB_MAXHP];
+		$@WingAt = -1;	// back to a beacon
+		return;
+	}
+	.WingAlone = 0;
+	if (.SparkAt && .Now >= .SparkAt) {
+		.SparkAt = 0;
+		for (.@i = 0; .@i < .Sparks; .@i++) {
+			specialeffect EF_FIREPILLARBOMB, AREA, "#wcspark" + .@i;
+			callfunc "F_Burst", .Map$, .SparkX[.@i], .SparkY[.@i], 1, .SparkHurt,
+				"Sparks. When the Lampwing shakes the branch, keep moving.";
+		}
+	}
+	if (.SwingAt) {
+		if (.Now < .SwingAt)
+			return;
+		.SwingAt = 0;
+		.@n = callfunc("F_Facing", .Wing, .Map$, .SwingReach, false, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			callfunc "F_Struck", .@aids[.@i], .SwingHurt,
+				"The burning branch. When the Lampwing draws it back, get behind it.";
+		setunitdata .Wing, UMOB_MODE, getmonsterinfo(31744, MOB_MODE);
+		return;
+	}
+	if (.Now < .SwingNext)
+		return;
+	.SwingNext = .Now + .SwingEvery;
+	if (++.Swings % 2 == 0 && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2) {
+		.Sparks = callfunc("F_MarkPlayers", .Map$, .@x, .@y, 12, "#wcspark", .SparkX, .SparkY);
+		.SparkAt = .Now + 2;
+		unittalk .Wing, "Lampwing : *shakes the branch*";
+		return;
+	}
+	.SwingAt = .Now + 2;
+	callfunc "F_BossHold", .Wing;
+	unittalk .Wing, "Lampwing : *draws the burning branch back*";
+	return;
+
+//===== The Keel Widow =======================================
+// She comes only when a ship is lost (S_Lost), and goes back under after .WidowStays seconds if nobody is fighting her.
+// - Mourning, down to .WidowMark[0] percent: a wave comes down where somebody stands and on a spot next to it.
+// - Wreckage, down to .WidowMark[1]: she pulls planks around herself, and hardly takes any damage until they fall off
+//   or Wind breaks them. Then she takes more.
+// - Her crew: drowned pirates come up, and her song drags in whoever is within 6 cells.
+S_Widow:
+	if (!.Widow)
+		return;
+	if (unitexists(.Widow))
+		getunitdata .Widow, .@mob;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	.@gone = .@mob[UMOB_HP] <= 0;
+	.@near = .@gone ? 0 : callfunc("F_Living", .Map$, .@x, .@y, 18);
+	if (.@gone || !.@near && .Now >= .WidowTill) {
+		callfunc "F_BroodLeft", .Widow, true;
+		if (!.@gone) {
+			removemonster .Widow;
+			mapannounce .Map$, "The wailing in the west stops. The Keel Widow has gone back under.", bc_map, 0x9CD8E8;
+		}
+		.Widow = .WaveAt = .SongAt = .PlanksTill = .BareTill = 0;
+		return;
+	}
+	if (!.@near)
+		return;
+	if (.WidowStage < 0) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] && !.@mob[UMOB_TARGETID])
+			return;
+		.WidowStage = 0;
+		.WaveNext = .Now + 5;
+		setunitdata .Widow, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .WidowMark[0];
+		unittalk .Widow, "The Keel Widow : Nineteen aboard. I counted them in, and nobody counted them out.";
+	}
+	if (.WidowStage < 2 && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 100 * .WidowMark[.WidowStage]) {
+		.WidowStage++;
+		setunitdata .Widow, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .WidowMark[.WidowStage];
+		setunitdata .Widow, UMOB_DAMAGETAKEN, 100;
+		.PlanksTill = .BareTill = 0;
+		if (.WidowStage == 1) {
+			.PlanksNext = .Now + 3;
+			unittalk .Widow, "The Keel Widow : This was her rail. This was her wheel. Give them BACK.";
+		} else {
+			.CrewNext = .Now;
+			.SongNext = .Now + 8;
+			unittalk .Widow, "The Keel Widow : All hands. All hands on deck.";
+		}
+	}
+	if (.WaveAt && .Now >= .WaveAt) {
+		.WaveAt = 0;
+		for (.@i = 0; .@i < 2; .@i++) {
+			specialeffect EF_WATERBALL, AREA, "#wcwave" + .@i;
+			callfunc "F_Burst", .Map$, .WaveX[.@i], .WaveY[.@i], 2, .WaveHurt,
+				"A wave comes down on you. When the Widow marks the ground, get 3 cells away from both marks.";
+		}
+	}
+	switch (.WidowStage) {
+	case 0:
+		if (.Now < .WaveNext)
+			return;
+		.WaveNext = .Now + .WaveEvery;
+		.WaveAt = .Now + 2;
+		getmapxy .@m$, .@px, .@py, BL_PC, .@near;
+		.WaveX[0] = .@px;
+		.WaveY[0] = .@py;
+		.WaveX[1] = .@px + (rand(2) ? 4 : -4);
+		.WaveY[1] = .@py + rand(-2, 2);
+		for (.@i = 0; .@i < 2; .@i++) {
+			movenpc "#wcwave" + .@i, .WaveX[.@i], .WaveY[.@i];
+			specialeffect EF_LOCKON, AREA, "#wcwave" + .@i;
+		}
+		return;
+	case 1:
+		if (.PlanksTill) {
+			.@wind = .@mob[UMOB_HITELEMENT] == Ele_Wind && .@mob[UMOB_HP] < .WidowHp;
+			.WidowHp = .@mob[UMOB_HP];
+			if (!.@wind && .Now < .PlanksTill)
+				return;
+			.PlanksTill = 0;
+			setunitdata .Widow, UMOB_DAMAGETAKEN, .@wind ? 140 : 100;
+			if (.@wind) {
+				.BareTill = .Now + 5;
+				unittalk .Widow, "The Keel Widow : *the wind takes the planks off her, one by one*";
+			}
+			return;
+		}
+		if (.BareTill && .Now >= .BareTill) {
+			.BareTill = 0;
+			setunitdata .Widow, UMOB_DAMAGETAKEN, 100;
+		}
+		if (.Now < .PlanksNext)
+			return;
+		.PlanksNext = .Now + .PlanksEvery;
+		.PlanksTill = .Now + .PlanksLast;
+		.WidowHp = .@mob[UMOB_HP];
+		setunitdata .Widow, UMOB_DAMAGETAKEN, 10;
+		unittalk .Widow, "The Keel Widow : *pulls the wreck around herself like a shawl*";
+		return;
+	case 2:
+		if (.Now >= .CrewNext) {
+			.CrewNext = .Now + .CrewEvery;
+			if (callfunc("F_BroodLeft", .Widow) <= .CrewAtOnce - 3)
+				callfunc "F_BroodCall", .Widow, .Map$, 31016, 3, .@near;
+		}
+		if (.SongAt) {
+			if (.Now < .SongAt)
+				return;
+			.SongAt = 0;
+			.@n = getareaunits(BL_PC, .Map$, .@x - 6, .@y - 6, .@x + 6, .@y + 6, .@aids);
+			for (.@i = 0; .@i < .@n; .@i++) {
+				getmapxy .@m$, .@px, .@py, BL_PC, .@aids[.@i];
+				.@away = distance(.@px, .@py, .@x, .@y);
+				callfunc "F_Struck", .@aids[.@i], .SongHurt,
+					"Her song has you. When the Widow breathes in, get 7 cells away from her.";
+				if (.@away < 2 || !attachrid(.@aids[.@i]))
+					continue;
+				if (Hp && !isequipped(61687))
+					pushpc callfunc("F_Dir", .@x - .@px, .@y - .@py), min(3, .@away - 1);
+				detachrid;
+			}
+			return;
+		}
+		if (.Now < .SongNext)
+			return;
+		.SongNext = .Now + .SongEvery;
+		.SongAt = .Now + 2;
+		movenpc "#wcwave0", .@x, .@y;
+		specialeffect EF_LOCKON, AREA, "#wcwave0";
+		unittalk .Widow, "The Keel Widow : *breathes in*";
+		return;
+	}
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	callfunc "F_CoastMarks";
+	if (@coast)
+		end;
+	@coast = true;
+	addtimer rand(240, 420) * 1000, "WreckCoast::OnMoment";
+	end;
+
+// OnMoment: a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@coast = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "WreckCoast::OnMoment";
+	switch (rand(5)) {
+	case 0:
+		dispbottom "Two seals are having an argument somewhere. It sounds like it's about fish.", 0xFFE0A0;
+		break;
+	case 1:
+		dispbottom "A bell buoy rings, far out. Three times, and then somebody or something holds it still.", 0xFFE0A0;
+		break;
+	case 2:
+		dispbottom "Voices from the wreckers' camp. They're singing. It's a lullaby.", 0xFFE0A0;
+		break;
+	case 3:
+		dispbottom "For a moment you see five lights along the cliffs. You count again. Four.", 0xFFE0A0;
+		break;
+	case 4:
+		dispbottom "There's a child's shoe on the path, with a crab living in it. It looks you up and down, and stays.",
+			0xFFE0A0;
+		break;
+	}
+	end;
+}
+
+// Where a Keeper's oil lands, the Lampwing's sparks, and the Widow's waves
+a3_fild05,1,1,0	script	#wcpot0	HIDDEN_NPC,{
+	end;
+}
+a3_fild05,1,1,0	duplicate(#wcpot0)	#wcpot1	HIDDEN_NPC
+a3_fild05,1,1,0	duplicate(#wcpot0)	#wcpot2	HIDDEN_NPC
+a3_fild05,1,1,0	duplicate(#wcpot0)	#wcpot3	HIDDEN_NPC
+a3_fild05,1,1,0	duplicate(#wcpot0)	#wcspark0	HIDDEN_NPC
+a3_fild05,1,1,0	duplicate(#wcpot0)	#wcspark1	HIDDEN_NPC
+a3_fild05,1,1,0	duplicate(#wcpot0)	#wcspark2	HIDDEN_NPC
+a3_fild05,1,1,0	duplicate(#wcpot0)	#wcwave0	HIDDEN_NPC
+a3_fild05,1,1,0	duplicate(#wcpot0)	#wcwave1	HIDDEN_NPC
+
+//===== The false beacons ====================================
+// F_CoastMarks: what the attached player looks for on the coast: the beacons that burn, white for the one a ship passes
+// next ($@SailMark is that one and 1, or 0), dark ones whose ashes they still have to look at in purple (93058), the
+// Lampwing, her cargo, and their quests' places.
+function	script	F_CoastMarks	{
+	if (strcharinfo(3) != "a3_fild05")
+		return;
+	for (.@k = 0; .@k < 4; .@k++) {
+		.@next = $@SailMark == .@k + 1;
+		.@ash = $@LightTill[.@k] && checkquest(93058) == 1 && !(A3Lights & 1 << .@k) &&
+			callfunc("F_BitCount", A3Lights) < 2;
+		viewpoint !$@LightTill[.@k] || .@next || .@ash ? 1 : 2, $@LightX[.@k], $@LightY[.@k], 470 + .@k,
+			.@next ? 0xFFFFFF : .@ash ? 0xC060FF : 0xFF8800;
+	}
+	.@wing = $@WingAt >= 0 && checkquest(93059) == 1 && !A3Lampwing;
+	viewpoint .@wing ? 1 : 2, $@LightX[max(0, $@WingAt + 0)], $@LightY[max(0, $@WingAt + 0)] + 8, 474, 0xFF4444;
+	viewpoint $@CargoMark ? 1 : 2, 76, 134, 475, 0xFFE0A0;
+	for (.@k = 0; .@k < 3; .@k++)
+		viewpoint checkquest(93060) == 1 && !(A3Cargo & 1 << .@k) ? 1 : 2, $@HullX[.@k], $@HullY[.@k], 476 + .@k,
+			0xE0C080;
+	return;
+}
+
+// F_CoastMarkAll: the same for everybody there. Whoever was attached still is.
+function	script	F_CoastMarkAll	{
+	.@me = playerattached();
+	.@n = getmapunits(BL_PC, "a3_fild05", .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (attachrid(.@aids[.@i]))
+			callfunc "F_CoastMarks";
+	if (.@me)
+		attachrid .@me;
+	else if (.@n)
+		detachrid;
+	return;
+}
+
+// F_Relight <beacon>: it burns again.
+function	script	F_Relight	{
+	.@k = getarg(0);
+	$@LightTill[.@k] = 0;
+	setnpcdisplay "False Beacon#wc" + .@k, 4_BONFIRE;
+	specialeffect EF_FIREHIT, AREA, "False Beacon#wc" + .@k;
+	callfunc "F_CoastMarkAll";
+	return;
+}
+
+// F_LightOut <beacon>: the attached player has put it out. It counts for everybody alive within 14 cells: for the ship
+// that's still to pass it (A3SailAt), and for Four in the Dark (93062).
+function	script	F_LightOut	{
+	.@k = getarg(0);
+	.@me = playerattached();
+	$@LightTill[.@k] = gettimetick(2) + $@LightOut;
+	setnpcdisplay "False Beacon#wc" + .@k, 4_ENERGY_BLACK;
+	specialeffect EF_SMOKE, AREA, "False Beacon#wc" + .@k;
+	.@n = getareaunits(BL_PC, "a3_fild05", $@LightX[.@k] - 14, $@LightY[.@k] - 14, $@LightX[.@k] + 14,
+		$@LightY[.@k] + 14, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]) || !Hp)
+			continue;
+		dispbottom "The beacon is out. The wreckers around it don't see you coming, and your first blows on each do " +
+			"double damage.", 0xFFB060;
+		if ($@SailId && .@k >= $@SailMark - 1) {
+			A3SailAt = $@SailId;
+			dispbottom "That's one less light to lead that ship astray.", 0xFFE0A0;
+		}
+		if (checkquest(93062) != 1 || A3Four)
+			continue;
+		if (!@fourtill)
+			@fourtill = gettimetick(2) + 180;
+		@fourbits |= 1 << .@k;
+		callfunc "F_FourCount";
+		if (@fourbits != 15)
+			continue;
+		A3Four = true;
+		@fourtill = @fourbits = 0;
+		dispbottom "Four in the Dark: all four, and the whole coast is black. Tell Oyelaran.", 0xFFB060;
+		questinfo_refresh;
+	}
+	attachrid .@me;
+	callfunc "F_CoastMarkAll";
+	return;
+}
+
+// F_FourCount: the attached player's count of Four in the Dark, on screen. One that burns again doesn't count anymore.
+function	script	F_FourCount	{
+	for (.@k = 0; .@k < 4; .@k++)
+		if (!$@LightTill[.@k])
+			@fourbits &= ~(1 << .@k);
+	showscript "Lights out: " + callfunc("F_BitCount", @fourbits) + " of 4, " + (@fourtill - gettimetick(2)) +
+		" seconds left", getcharid(3), SELF;
+	return;
+}
+
+-	script	FalseBeacon	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[False Beacon]";
+	if ($@LightTill[.@k]) {
+		.@left = ($@LightTill[.@k] - gettimetick(2) + 59) / 60;
+		mes "Ash and smoke. It will stay dark for ^0000FF" + .@left + (.@left == 1 ? " minute" : " minutes") +
+			"^000000, unless somebody lights it.";
+		next;
+		switch (select(checkquest(93058) == 1 && !(A3Lights & 1 << .@k) ? "Look at what they burned" : "",
+			"Light it again", "Leave it")) {
+		case 1:
+			A3Lights |= 1 << .@k;
+			.@n = callfunc("F_BitCount", A3Lights);
+			mes "[False Beacon]";
+			mes .Burned$[.@k];
+			showscript "Beacons looked at: " + min(.@n, 2) + " of 2", getcharid(3), SELF;
+			if (.@n == 2)
+				dispbottom "The Wrong Light: it's all ship's timber. Tell Oyelaran.", 0xFFB060;
+			callfunc "F_CoastMarks";
+			questinfo_refresh;
+			close;
+		case 2:
+			if ($@LightTill[.@k])
+				callfunc "F_Relight", .@k;
+			mes "[False Beacon]";
+			mes "It catches at once. Whatever is in this wood ^0000FFwants^000000 to burn.";
+			close;
+		}
+		close;
+	}
+	mes "A fire on a cairn, built to look like a harbor light from the sea. The wreckers around it keep one eye on " +
+		"it, and one on you.";
+	if ($@WingAt == .@k) {
+		mes "A ^0000FFLampwing^000000 watches over it, with a burning branch in its claws. As long as it's " +
+			"guarding this one, it would only light it again.";
+		close;
+	}
+	next;
+	.@pick = select("Put it out (4 seconds)", countitem(60710) ? "Throw a Wet Blanket over it" : "", "Leave it");
+	if (.@pick == 3)
+		close;
+	close2;
+	if (.@pick == 1)
+		progressbar "0xFFB060", 4;
+	if ($@LightTill[.@k] || $@WingAt == .@k)
+		end;	// somebody else has, or it's being watched now
+	if (.@pick == 2) {
+		if (!countitem(60710))
+			end;
+		delitem 60710, 1;	// Wet Blanket
+	}
+	callfunc "F_LightOut", .@k;
+	end;
+
+OnInit:
+	setarray .Burned$,
+		"Oak, tarred on one side. There's half a name on one plank: ^0000FF...LY ANN^000000. You don't put a name on " +
+			"firewood.",
+		"A ship's wheel, or five spokes of one. Somebody has been burning the ^0000FFships^000000 to call more ships.",
+		"Deck planks, with the nails still in. One has a child's height marked on it, year after year. It stops at " +
+			"^0000FFnine^000000.",
+		"A figurehead: a woman with a hand up to shade her eyes, looking out for something. They've put her in " +
+			"^0000FFfeet first^000000.";
+	end;
+}
+a3_fild05,95,315,4	duplicate(FalseBeacon)	False Beacon#wc0	4_BONFIRE
+a3_fild05,170,340,4	duplicate(FalseBeacon)	False Beacon#wc1	4_BONFIRE
+a3_fild05,340,320,4	duplicate(FalseBeacon)	False Beacon#wc2	4_BONFIRE
+a3_fild05,345,190,4	duplicate(FalseBeacon)	False Beacon#wc3	4_BONFIRE
+
+//===== The ships ============================================
+// The lamp anybody can call a ship in with, .SailRest seconds after the last one (WreckCoast).
+a3_fild05,206,191,4	script	Signal Lamp#wc	4_MACHINE_DEVICE,{
+	mes "[Signal Lamp]";
+	if ($@SailId) {
+		mes "A shutter and a lens. There's a ship out there already, and she's steering by the ^0000FFwrong^000000 " +
+			"lights.";
+		close;
+	}
+	.@left = ($@SailRest - gettimetick(2) + 59) / 60;
+	if (.@left > 0) {
+		mes "A shutter and a lens, still warm. The next ship will be close enough in ^0000FF" + .@left +
+			(.@left == 1 ? " minute" : " minutes") + "^000000.";
+		close;
+	}
+	mes "A shutter and a lens, pointing out to sea. Any ship that's waiting out there will see it and come in, past " +
+		"the ^0000FFfour^000000 false beacons. The wreckers will light them all again first, even the ones you've put " +
+		"out.";
+	mes "^777777(She takes about six minutes. If two or more beacons are out when she passes them, she makes the " +
+		"harbor.)^000000";
+	next;
+	if (select("Signal a ship in:Leave it") == 2)
+		close;
+	close2;
+	if ($@SailId || gettimetick(2) < $@SailRest)
+		end;	// somebody else has, in the meantime
+	donpcevent "WreckCoast::OnSail";
+	end;
+}
+
+// The cargo of a ship that's lost, out of sight until then. Whoever is first has it.
+-	script	ShipsCargo	-1,{
+	if (!checkweight(60120, 4, 60022, 1)) {
+		dispbottom "You couldn't carry what's in it. Make some room first.", 0xFFE0A0;
+		end;
+	}
+	progressbar "0xFFE0A0", 2;
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (!($@CargoLeft & 1 << .@k))
+		end;
+	$@CargoLeft &= ~(1 << .@k);
+	hideonnpc strnpcinfo(0);
+	getitem .Goods[rand(3)], 4;
+	if (!rand(4))
+		getitem 60022, 1;	// Bronze Key
+	end;
+
+OnInit:
+	setarray .Goods, 60120, 60121, 60125;	// Brine Crystal, Seal Blubber, Lantern Soot
+	hideonnpc strnpcinfo(0);
+	end;
+}
+a3_fild05,63,131,4	duplicate(ShipsCargo)	Ship's Cargo#wc0	4_WOODBOX
+a3_fild05,66,137,4	duplicate(ShipsCargo)	Ship's Cargo#wc1	4_WOODBOX
+a3_fild05,70,140,4	duplicate(ShipsCargo)	Ship's Cargo#wc2	4_WOODBOX
+a3_fild05,74,131,4	duplicate(ShipsCargo)	Ship's Cargo#wc3	4_WOODBOX
+a3_fild05,78,138,4	duplicate(ShipsCargo)	Ship's Cargo#wc4	4_WOODBOX
+a3_fild05,84,132,4	duplicate(ShipsCargo)	Ship's Cargo#wc5	4_WOODBOX
+a3_fild05,88,137,4	duplicate(ShipsCargo)	Ship's Cargo#wc6	4_WOODBOX
+a3_fild05,92,131,4	duplicate(ShipsCargo)	Ship's Cargo#wc7	4_WOODBOX
+
+// The three wrecks of Where the Cargo Goes (93060). A3Cargo has a bit for each.
+-	script	BrokenHull	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[Broken Hull]";
+	if (checkquest(93060) != 1) {
+		mes "A piece of a ship. She was a big one. There's nothing left in her but sand.";
+		close;
+	}
+	mes .Lid$[.@k];
+	if (A3Cargo & 1 << .@k)
+		close;
+	A3Cargo |= 1 << .@k;
+	.@n = callfunc("F_BitCount", A3Cargo);
+	showscript "Wrecks searched: " + .@n + " of 3", getcharid(3), SELF;
+	if (.@n == 3) {
+		callfunc "F_ClueNotes", 97060, true;
+		dispbottom "Where the Cargo Goes: that's all there is of the mark. Take it to Oyelaran.", 0xE0C080;
+	}
+	callfunc "F_CoastMarks";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	setarray $@HullX, 99, 101, 330;
+	setarray $@HullY, 244, 49, 302;
+	setarray .Lid$,
+		"The left half of a crate's lid. Half a ring is burned into it, with ^0000FFone notch, pointing left^000000.",
+		"The top of a crate's lid. There's the upper part of a ring on it, with ^0000FFone notch, pointing up^000000.",
+		"The bottom right corner of a crate's lid. The ring has ^0000FFone notch, pointing right, and none at the " +
+			"bottom^000000.";
+	end;
+}
+a3_fild05,99,244,4	duplicate(BrokenHull)	Broken Hull#wc0	4_WOODBOX
+a3_fild05,101,49,4	duplicate(BrokenHull)	Broken Hull#wc1	4_WOODBOX
+a3_fild05,330,302,4	duplicate(BrokenHull)	Broken Hull#wc2	4_WOODBOX
+
+//===== The cache ============================================
+// A3CoastCache: it opens once for each character.
+a3_fild05,45,100,4	script	Wreckers' Strongbox#wc	4_WOODBOX,{
+	mes "[Wreckers' Strongbox]";
+	if (A3CoastCache) {
+		mes "Empty. There's a list of names in the lid, and all but one are crossed out.";
+		close;
+	}
+	if (!checkweight(60023, 1, 60121, 8)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A3CoastCache = true;
+	getitem 60023, 1;	// Silver Key
+	getitem 60121, 8;	// Seal Blubber
+	mes "One of them was putting something aside to leave with. There's a ^0000FFlist of names^000000 in the lid, " +
+		"and all but one are crossed out.";
+	close;
+}
+
+// F_CoastKill: a hook of killhook.txt. The Lampwing counts for the quest of its name (93059).
+function	script	F_CoastKill	{
+	if (getarg(0) != 31744 || strcharinfo(3) != "a3_fild05")
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (checkquest(93059) != 1 || A3Lampwing)
+			continue;
+		A3Lampwing = true;
+		dispbottom "The Lampwing: the branch in its claws is a stick of firewood, sawn at both ends. Tell Oyelaran.",
+			0xFFB060;
+		callfunc "F_CoastMarks";
+		questinfo_refresh;
+	}
+	return;
+}
+
+//===== Harbormaster Oyelaran ================================
+// The False Lights: The Wrong Light (93058, A3Lights), The Lampwing (93059, A3Lampwing) and Where the Cargo Goes
+// (93060, A3Cargo). Four in the Dark (93062, A3Four). Oyelaran also takes Harbor Tokens and strings the Keelsong.
+a3_fild05,200,185,4	script	Oyelaran#wc	4_M_DST_GRAND,{
+	mes "[Harbormaster Oyelaran]";
+	.@wrong = checkquest(93058);
+	.@wing = checkquest(93059);
+	.@cargo = checkquest(93060);
+	.@four = checkquest(93062);
+	if (.@wrong == 1 && callfunc("F_BitCount", A3Lights) >= 2) {
+		completequest 93058;
+		getexp 90000, 72000;
+		A3Lampwing = 0;
+		setquest 93059;
+		callfunc "F_CoastMarks";
+		questinfo_refresh;
+		mes "They burn the ^0000FFships^000000. Of course they do. It's dry, it's tarred, and it comes to them. " +
+			"^777777Oyelaran writes it down, very neatly, and then presses so hard that the pen breaks.^000000";
+		next;
+		mes "[Harbormaster Oyelaran]";
+		mes "I can put a beacon out. I did it myself, forty years ago. By morning it was lit again, and nobody had " +
+			"climbed up there. I'd watched the path all night.";
+		mes "Then I looked ^0000FFup^000000. There's a bird. As big as a boat, with a burning branch in its claws. " +
+			"The ^0000FFLampwing^000000. It sits over one of the four, and whichever of the others goes dark, that's " +
+			"where it goes.";
+		next;
+		mes "[Harbormaster Oyelaran]";
+		mes "Birds don't like fire. Somebody has taught it that. Bring it down, and see what it's carrying. If you " +
+			"can't find it, put out ^0000FFall four^000000. It has never let that stand.";
+		close;
+	}
+	if (.@wing == 1 && A3Lampwing) {
+		completequest 93059;
+		getexp 120000, 96000;
+		A3Cargo = 0;
+		setquest 93060;
+		callfunc "F_CoastMarks";
+		questinfo_refresh;
+		mes "Sawn. At ^0000FFboth ends^000000. ^777777Oyelaran turns the branch over.^000000 That's from the " +
+			"woodpile in their camp. So somebody hands it up to the bird, and somebody feeds the bird, and does it " +
+			"every night.";
+		next;
+		mes "[Harbormaster Oyelaran]";
+		mes "I always took them for thieves. A ship goes down, and they pick up what's left. But thieves would sell " +
+			"it here, and nobody has ever tried to sell me ^0000FFanything^000000. So where does it go?";
+		mes "There are three wrecks they haven't picked clean yet. See if there's a crate left in any of them, or a " +
+			"piece of one. A crate has a ^0000FFmark^000000 on it, and a mark belongs to somebody.";
+		close;
+	}
+	if (.@cargo == 1 && A3Cargo == 7) {
+		mes "Three pieces of one mark. Hold them together. No, the other way around. ^777777Oyelaran opens the " +
+			"harbor's book of marks, and turns it so you can read it.^000000";
+		mes "Four people on this whole coast use a ^0000FFring^000000. Which one is it?";
+		next;
+		switch (select("Notches left and up:Notches on all four sides:Notches left, up and right:" +
+			"Notches up, right and down")) {
+		case 1:
+			mes "[Harbormaster Oyelaran]";
+			mes "That's Vinehaven's vintner. He'd have sunk the ship if it was ^0000FFlate^000000, but not " +
+				"otherwise. Look again.";
+			close;
+		case 2:
+			mes "[Harbormaster Oyelaran]";
+			mes "That's ^0000FFmine^000000. I'd have noticed. Look again.";
+			close;
+		case 3:
+			break;
+		case 4:
+			mes "[Harbormaster Oyelaran]";
+			mes "The cathedral's kitchen. It has been under water for sixty years, and it still ^0000FFowes^000000 " +
+				"me for the fish. Look again.";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "[Harbormaster Oyelaran]";
+			mes "You're carrying too much for what I've got for you. Make some room and come back.";
+			close;
+		}
+		completequest 93060;
+		callfunc "F_ClueNotes", 97060, false;
+		getitem 60023, 1;	// Silver Key
+		getexp 140000, 112000;
+		callfunc "F_CoastMarks";
+		questinfo_refresh;
+		mes "[Harbormaster Oyelaran]";
+		mes "Left, up and right. ^777777Oyelaran's finger stops on the page.^000000 That's a man called ^0000FFRusk" +
+			"^000000. He's a quartermaster. He keeps the stores in ^0000FFSmugglers' Cove^000000.";
+		next;
+		mes "[Harbormaster Oyelaran]";
+		mes "They aren't thieves, then. They're filling ^0000FForders^000000. Somebody tells Rusk what they want, and a " +
+			"ship with that on board goes down on my rocks.";
+		mes "I had a brother on the ^0000FFMolly Ann^000000. I kept the true light burning that night. It wasn't " +
+			"enough.";
+		next;
+		mes "[Harbormaster Oyelaran]";
+		mes "I'm not going to shout about this until I know who's buying. Take this for now, and keep an eye on the " +
+			"cove for me.";
+		close;
+	}
+	if (.@four == 1 && A3Four) {
+		callfunc "F_SideDone", 93062, "#CoastLegacy", 4, 100, "Four in the Dark";
+		getitem 60023, 1;	// Silver Key
+		getexp 110000, 88000;
+		achievementcomplete 290009;	// Lightbreaker
+		questinfo_refresh;
+		mes "I saw it. I stood here, and it went ^0000FFdark^000000, one after the other, all along the cliffs. And " +
+			"then there was only mine.";
+		next;
+		mes "[Harbormaster Oyelaran]";
+		mes "A ship came in while it was like that. Straight in, as if there was nothing to it. There's a word for " +
+			"somebody who does that. ^0000FFLightbreaker^000000. It's a title now. I've put it in the book.";
+		close;
+	}
+	if (.@wrong == 1)
+		mes "^0000FFTwo^000000 of them will do. Put a beacon out, and then look at what's in the ashes.";
+	else if (.@wing == 1)
+		mes "Look ^0000FFup^000000. It's over one of the four, always. If it isn't there, put them all out, and it " +
+			"will be.";
+	else if (.@cargo == 1)
+		mes "Three wrecks, and ^0000FFevery piece^000000 of a crate you can find. They're on your map.";
+	else if (.@cargo == 2)
+		mes "Rusk. I had him in my ^0000FFbook^000000 the whole time.";
+	else
+		mes "That light behind me is the ^0000FFtrue^000000 one. If you see any others, they aren't.";
+	next;
+	switch (select("What are the other lights?", .@wrong == -1 && BaseLevel >= 62 ? "The False Lights" : "",
+		.@four == -1 && BaseLevel >= 62 ? "Four in the Dark" : "", "What do Harbor Tokens buy?", "Goodbye")) {
+	case 1:
+		mes "[Harbormaster Oyelaran]";
+		mes "There are ^0000FFfour^000000, on the high ground, where a harbor light would be. A ship that steers by " +
+			"one of them ends up on the rocks. The wreckers are at their best around a fire that burns, and no good " +
+			"at all around one that doesn't.";
+		mes "Put one out, and it stays out for a ^0000FFquarter of an hour^000000.";
+		next;
+		mes "[Harbormaster Oyelaran]";
+		mes "A ship comes by every hour, at ^0000FFtwenty past^000000. If you can't wait, signal one in with my " +
+			"lamp. She passes all four lights, northwest, north, northeast, east. If ^0000FFtwo^000000 are out when " +
+			"she passes, she makes it, and her crew will want to thank whoever did it.";
+		mes "If not, she's lost, and her cargo's on the shore in the west. And then the ^0000FFKeel Widow^000000 " +
+			"comes. I don't go down there on those nights.";
+		close;
+	case 2:
+		mes "[Harbormaster Oyelaran]";
+		mes "Three ships this month. Good crews, with good charts. They saw a light, they steered for it, and it was " +
+			"the ^0000FFwrong light^000000.";
+		mes "I'd like to know what's in those fires. You can't get that color out of driftwood. Put " +
+			"^0000FFtwo^000000 of them out for me, and look at what's left.";
+		mes "^777777(" + callfunc("F_PowerLine", 63, 67, callfunc("F_MapPower", "a3_fild05", 63, 67)) + ")^000000";
+		next;
+		if (select("I'll put them out:Not now") == 2)
+			close;
+		setquest 93058;
+		A3Lights = 0;
+		callfunc "F_CoastMarks";
+		questinfo_refresh;
+		mes "[Harbormaster Oyelaran]";
+		mes "They're on your map, as long as they burn. It takes a moment to kick one apart, so see to its " +
+			"^0000FFguards^000000 first.";
+		close;
+	case 3:
+		mes "[Harbormaster Oyelaran]";
+		mes "I'd like to see it once. All four of them dark, at the ^0000FFsame time^000000, and only the true one " +
+			"left. They light one again as fast as I can put out the next, so it would have to be quick.";
+		mes "^0000FFThree minutes^000000, from the first to the last. The four are about six hundred steps, all the " +
+			"way around. Bring a Wet Blanket, or a friend.";
+		mes "^777777(" + callfunc("F_PowerLine", 63, 67, callfunc("F_MapPower", "a3_fild05", 63, 67)) + ")^000000";
+		next;
+		if (select("I'll do it:Not now") == 2)
+			close;
+		setquest 93062;
+		A3Four = 0;
+		questinfo_refresh;
+		mes "[Harbormaster Oyelaran]";
+		mes "The clock starts with the ^0000FFfirst^000000 one you put out. If one's dark already, light it and put " +
+			"it out again. And if the bird's sitting on one, it'll have to go first.";
+		close;
+	case 4:
+		mes "[Harbormaster Oyelaran]";
+		mes "A captain gives you a token when you've saved her ship. It's as good as a ^0000FFpromise^000000, along " +
+			"this coast. I've got blankets that have been in the rain for a year, and the coats we wear on watch.";
+		mes "And if you've met the Widow: her ^0000FFcombs^000000 are whalebone. I can make something of that. You'd " +
+			"have to like the way it sings.";
+		next;
+		if (!checkweight(60710, 2)) {	// F_TradeFor only looks for room for one
+			mes "[Harbormaster Oyelaran]";
+			mes "Your pack's full. Make some room first.";
+			close;
+		}
+		.@g = callfunc("F_TradeFor", "Harbormaster Oyelaran", .Goods, .Price$);
+		if (.@g < 0)
+			close;
+		if (.Goods[.@g] == 60710)
+			getitem 60710, 2;	// Wet Blanket
+		else
+			callfunc "F_GetUnique", .Goods[.@g];
+		mes "[Harbormaster Oyelaran]";
+		mes .@g ? "Wear it out. That's what it's ^0000FFfor^000000. ^777777(It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000" : "Two. Throw one over a beacon, and it's out before anybody can ^0000FFshout^000000.";
+		close;
+	}
+	close;
+
+OnInit:
+	setarray .Goods, 60710, 61687, 61690;	// Wet Blanket, Harbor Watch Coat, Keelsong
+	setarray .Price$, "60709 1", "60709 8", "60712 3 60120 30 60121 30";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 62 && (checkquest(93058) == -1 || checkquest(93062) == -1)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"checkquest(93058) == 1 && callfunc(\"F_BitCount\", A3Lights) >= 2 || " +
+		"checkquest(93059) == 1 && A3Lampwing >= 1 || checkquest(93060) == 1 && A3Cargo == 7 || " +
+		"checkquest(93062) == 1 && A3Four >= 1";
+	end;
+}
+
+//===== Nan ==================================================
+// What the Tide Leaves (93061), and the Wrecker's Hook.
+a3_fild05,222,108,4	script	Nan#wc	4_F_LGTGRAND,{
+	mes "[Shell-picker Nan]";
+	.@tide = checkquest(93061);
+	if (.@tide == 1 && F_Have(60120) >= 25) {
+		callfunc "F_SideDone", 93061, "#CoastLegacy", 2, 100, "What the Tide Leaves";
+		F_Take(60120, 25);	// Brine Crystal
+		callfunc "F_GetUnique", 61688;	// Tidepicker's Gloves
+		getexp 110000, 88000;
+		questinfo_refresh;
+		mes "Twenty-three, twenty-four, twenty-five. ^777777She licks one.^000000 Oh, that's a ^0000FFgood^000000 " +
+			"year.";
+		next;
+		mes "[Shell-picker Nan]";
+		mes "Here, have my spare gloves. I've got two pairs and only the one set of hands. They've been in every " +
+			"^0000FFpool^000000 on this coast, and nothing in there bites them anymore. ^777777(They're " +
+			"unidentified: a Magnifier shows their bonuses.)^000000";
+		close;
+	}
+	if (.@tide == 1)
+		mes "^0000FF" + F_Have(60120) + "^000000 of 25. The stars and the crawlers have them, in the pools. Hit a " +
+			"star and then forget about it, and it'll have grown ^0000FFback^000000 before you've turned around.";
+	else if (.@tide == 2)
+		mes "Porridge, soup, tea. A little ^0000FFsalt^000000 in everything. That's how I got to be this old.";
+	else
+		mes "Shh. You'll wake the ^0000FFlimpets^000000.";
+	next;
+	switch (select("What do you do out here?", .@tide == -1 && BaseLevel >= 62 ? "What the Tide Leaves" : "",
+		"Can you make me something?", "Goodbye")) {
+	case 1:
+		mes "[Shell-picker Nan]";
+		mes "I pick up what's there. Shells, mostly. There hasn't been a ^0000FFsea^000000 up here since my mother's " +
+			"mother, but the pools haven't noticed. Nobody has told them.";
+		mes "The seals are all right. They won't touch you if you don't touch them. The ones with the hooks are " +
+			"^0000FFnot^000000 all right. If one swings it at you, go and stand on his feet. He can't pull you any " +
+			"closer than that.";
+		close;
+	case 2:
+		mes "[Shell-picker Nan]";
+		mes "When the tide went out for the last time, it left its ^0000FFsalt^000000. It has gone hard since. " +
+			"Crystals, as clear as anything. The things in the pools grow it on their backs.";
+		mes "I want ^0000FFtwenty-five^000000, for the winter. My knees won't do the pools anymore, and the stars " +
+			"laugh at me.";
+		mes "^777777(" + callfunc("F_PowerLine", 63, 67, callfunc("F_MapPower", "a3_fild05", 63, 67)) + ")^000000";
+		next;
+		if (select("I'll get them:Not now") == 2)
+			close;
+		setquest 93061;
+		questinfo_refresh;
+		mes "[Shell-picker Nan]";
+		mes "Any you've got put away at home will do, too. ^0000FFSalt^000000 doesn't mind waiting.";
+		close;
+	case 3:
+		mes "[Shell-picker Nan]";
+		mes "I found one of their ^0000FFhooks^000000 once. Lovely thing, if you grind the rust off. It wants " +
+			"tempering, though, and there's only one fire on this coast that's hot enough, and it ^0000FFflies^000000.";
+		mes "Three of its embers, and some crystals and blubber. I've got the rest of the trick up my sleeve.";
+		next;
+		.@g = callfunc("F_TradeFor", "Shell-picker Nan", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Shell-picker Nan]";
+		mes "There. Now it's ^0000FFyours^000000, and they can want it back. ^777777(It's unidentified: a Magnifier " +
+			"shows its bonuses.)^000000";
+		close;
+	}
+	close;
+
+OnInit:
+	setarray .Gear, 61689;	// Wrecker's Hook
+	setarray .Recipe$, "60711 3 60120 25 60121 25";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 62 && checkquest(93061) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93061) == 1 && F_Have(60120, 1) >= 25";
+	end;
+}

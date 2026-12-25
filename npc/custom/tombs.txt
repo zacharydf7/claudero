@@ -111,6 +111,8 @@ OnInit:
 	setarray .Cost31741, 60707, 3;	// Mossbound Idol
 	// a3_lib: Tarnished Sigil
 	setarray .Cost31743, 60118, 15;	// The Late Librarian
+	// a3_fild05: Brine Crystal
+	setarray .Cost31744, 60120, 10;	// Lampwing
 	// a3_fild02: Ironwood Splinter, Broken Crest
 	setarray .Cost31727, 60110, 10;	// Warboss Grukk
 	setarray .Cost31019, 60691, 3;	// Chief Ironhide

@@ -7967,6 +7967,97 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 93058,
+     "title": "The Wrong Light",
+     "kind": "side",
+     "daily": null,
+     "giver": "Oyelaran",
+     "place": "Wreckers' Coast",
+     "area": "Wreckers' Coast",
+     "description": "Put out two of the four false beacons on the Wreckers' Coast, marked on your minimap (in purple once they're dark), and look at what's left in the ashes. Putting one out takes 4 seconds, and a hit stops you. A Wet Blanket does it at once. A beacon that's already dark counts too. Then return to Harbormaster Oyelaran (200, 185).",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 93059,
+     "title": "The Lampwing",
+     "kind": "side",
+     "daily": null,
+     "giver": "Oyelaran",
+     "place": "Wreckers' Coast",
+     "area": "Wreckers' Coast",
+     "description": "Bring down the Lampwing, a bird with a burning branch that lights the false beacons again. It sits over one of the four, marked in red on your minimap on the Wreckers' Coast. If it isn't there, put out all four, and it will come. Then return to Harbormaster Oyelaran (200, 185).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Lampwing",
+       "count": 1,
+       "label": "lampwing",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93060,
+     "title": "Where the Cargo Goes",
+     "kind": "side",
+     "daily": null,
+     "giver": "Oyelaran",
+     "place": "Wreckers' Coast",
+     "area": "Wreckers' Coast",
+     "description": "Search three wrecks on the Wreckers' Coast for what's left of their crates: (99, 244), (101, 49) and (330, 302). They're marked on your minimap. Each holds a piece of the same mark, and once you have all three, your quest log lists them in an entry of their own. Then take the mark to Harbormaster Oyelaran (200, 185).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Cargo",
+       "count": 3,
+       "label": "cargo",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 93061,
+     "title": "What the Tide Leaves",
+     "kind": "side",
+     "daily": null,
+     "giver": "Nan",
+     "place": "Wreckers' Coast",
+     "area": "Wreckers' Coast",
+     "description": "Bring 25 Brine Crystals to Shell-picker Nan (222, 108) on the Wreckers' Coast. The Rockpool Stars and Barnacle Crawlers in the pools around her drop them. Crystals in your Kafra storage and lockers count.",
+     "targets": [],
+     "items": [
+      [
+       60120,
+       25
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 93062,
+     "title": "Four in the Dark",
+     "kind": "side",
+     "daily": null,
+     "giver": "Oyelaran",
+     "place": "Wreckers' Coast",
+     "area": "Wreckers' Coast",
+     "description": "Get all four false beacons on the Wreckers' Coast dark at the same time, within three minutes of putting out the first one. The way around all four is about 600 steps. If one is already dark, light it and put it out again. If the Lampwing is sitting over one, kill it first. The count shows on your screen. Then return to Harbormaster Oyelaran (200, 185).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Four",
+       "count": 1,
+       "label": "four",
+       "bits": false
+      }
+     ]
     }
    ],
    "respawns": [
@@ -8474,6 +8565,16 @@
      "map": "a3_lib",
      "place": "The Sunken Archive",
      "mob": 31743,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
+     ]
+    },
+    {
+     "map": "a3_fild05",
+     "place": "Wreckers' Coast",
+     "mob": 31744,
      "amount": 1,
      "minutes": [
       10,

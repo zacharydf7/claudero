@@ -2750,6 +2750,37 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Wreckers' Coast (#259, npc/custom/wreckers_coast.txt)
+  - Id: 60709
+    AegisName: Harbor_Token
+    Name: Harbor Token
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60710
+    AegisName: Wet_Blanket
+    Name: Wet Blanket
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60711
+    AegisName: Lampwings_Ember
+    Name: "Lampwing's Ember"
+    Type: Etc
+    Buy: 3000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60712
+    AegisName: Widows_Comb
+    Name: "Widow's Comb"
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -10693,6 +10724,34 @@ Body:
       bonus bInt,3;
       bonus2 bSubRace,RC_Undead,20;
       bonus2 bResEff,Eff_Silence,5000;
+  - Id: 63352
+    AegisName: Lampwing_Card
+    Name: Lampwing Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,2;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bResEff,Eff_Blind,5000;
+  - Id: 63353
+    AegisName: Keel_Widow_Card
+    Name: The Keel Widow Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,2;
+      bonus2 bMagicAtkEle,Ele_Water,10;
+      bonus2 bSubEle,Ele_Water,5;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -26046,6 +26105,135 @@ Body:
       bonus bMaxSP,10;
       bonus bAgi,3; bonus bDex,3;
       bonus2 bAddRace,RC_DemiHuman,8; bonus2 bMagicAddRace,RC_DemiHuman,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61687
+    AegisName: Harbor_Watch_Coat
+    Name: Harbor Watch Coat
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bAgi,2;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Water,10; bonus2 bSubEle,Ele_Wind,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61688
+    AegisName: Tidepickers_Gloves
+    Name: Tidepicker's Gloves
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 62
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bVit,2; bonus bDex,2;
+      bonus2 bAddRace,RC_Fish,8; bonus2 bMagicAddRace,RC_Fish,8;
+      bonus2 bSubRace,RC_Fish,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61689
+    AegisName: Wreckers_Hook
+    Name: Wrecker's Hook
+    Type: Weapon
+    SubType: Dagger
+    Buy: 43000
+    Weight: 700
+    Attack: 118
+    Range: 1
+    Slots: 2
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bAgi,3;
+      bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_Fish,10;
+      bonus bAtkRate,12;
+      autobonus "{ bonus bAtkRate,8; bonus bCritical,20; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61690
+    AegisName: Keelsong
+    Name: Keelsong
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 67
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,5;
+      bonus bMatkRate,12;
+      bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15; bonus bCastrate,-10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -63955,6 +64143,339 @@ Body:
       bonus bMaxSP,10;
       bonus bAgi,3; bonus bDex,3;
       bonus2 bAddRace,RC_DemiHuman,8; bonus2 bMagicAddRace,RC_DemiHuman,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686871
+    AegisName: Harbor_Watch_Coat_S1
+    Original: Harbor_Watch_Coat
+    Name: Harbor Watch Coat
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bAgi,2;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Water,10; bonus2 bSubEle,Ele_Wind,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686872
+    AegisName: Harbor_Watch_Coat_S2
+    Original: Harbor_Watch_Coat
+    Name: Harbor Watch Coat
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bAgi,2;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Water,10; bonus2 bSubEle,Ele_Wind,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686873
+    AegisName: Harbor_Watch_Coat_S3
+    Original: Harbor_Watch_Coat
+    Name: Harbor Watch Coat
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bAgi,2;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Water,10; bonus2 bSubEle,Ele_Wind,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686881
+    AegisName: Tidepickers_Gloves_S1
+    Original: Tidepickers_Gloves
+    Name: Tidepicker's Gloves
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 62
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bVit,2; bonus bDex,2;
+      bonus2 bAddRace,RC_Fish,8; bonus2 bMagicAddRace,RC_Fish,8;
+      bonus2 bSubRace,RC_Fish,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686882
+    AegisName: Tidepickers_Gloves_S2
+    Original: Tidepickers_Gloves
+    Name: Tidepicker's Gloves
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 62
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bVit,2; bonus bDex,2;
+      bonus2 bAddRace,RC_Fish,8; bonus2 bMagicAddRace,RC_Fish,8;
+      bonus2 bSubRace,RC_Fish,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686893
+    AegisName: Wreckers_Hook_S3
+    Original: Wreckers_Hook
+    Name: Wrecker's Hook
+    Type: Weapon
+    SubType: Dagger
+    Buy: 43000
+    Weight: 700
+    Attack: 118
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bAgi,3;
+      bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_Fish,10;
+      bonus bAtkRate,12;
+      autobonus "{ bonus bAtkRate,8; bonus bCritical,20; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686894
+    AegisName: Wreckers_Hook_S4
+    Original: Wreckers_Hook
+    Name: Wrecker's Hook
+    Type: Weapon
+    SubType: Dagger
+    Buy: 43000
+    Weight: 700
+    Attack: 118
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bAgi,3;
+      bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_Fish,10;
+      bonus bAtkRate,12;
+      autobonus "{ bonus bAtkRate,8; bonus bCritical,20; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686902
+    AegisName: Keelsong_S2
+    Original: Keelsong
+    Name: Keelsong
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 67
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,5;
+      bonus bMatkRate,12;
+      bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15; bonus bCastrate,-10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686903
+    AegisName: Keelsong_S3
+    Original: Keelsong
+    Name: Keelsong
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 67
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,5;
+      bonus bMatkRate,12;
+      bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15; bonus bCastrate,-10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686904
+    AegisName: Keelsong_S4
+    Original: Keelsong
+    Name: Keelsong
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 67
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,5;
+      bonus bMatkRate,12;
+      bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15; bonus bCastrate,-10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -106631,6 +107152,38 @@ Body:
       bonus bInt,4;
       bonus2 bSubRace,RC_Undead,24;
       bonus2 bResEff,Eff_Silence,6000;
+  - Id: 73352
+    AegisName: Foil_Lampwing_Card
+    Name: Foil Lampwing Card
+    Original: Lampwing_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3;
+      bonus2 bSubEle,Ele_Fire,18;
+      bonus2 bResEff,Eff_Blind,6000;
+  - Id: 73353
+    AegisName: Foil_Keel_Widow_Card
+    Name: Foil The Keel Widow Card
+    Original: Keel_Widow_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus2 bMagicAtkEle,Ele_Water,12;
+      bonus2 bSubEle,Ele_Water,6;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

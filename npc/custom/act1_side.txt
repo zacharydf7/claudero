@@ -788,8 +788,8 @@ OnInit:
 	// counts, and the boss.
 	setarray .MarkPower[1], 360, 900, 1260, 1540, 1760;
 	setarray .Won$[1], "A1WardFire", "A2Spring", "A3Beacon", "A4Bell", "A5Signal";
-	// Lost Woodsman and Grave Spores; Mire Toads; Bull Seals; Shore Ghouls; Storm Harpies
-	setarray .Wave1$[1], "31100,1,31101,2", "31221,5", "31303,5", "31353,6", "31034,5";
+	// Lost Woodsman and Grave Spores; Mire Toads; Rockpool Stars; Shore Ghouls; Storm Harpies
+	setarray .Wave1$[1], "31100,1,31101,2", "31221,5", "31304,5", "31353,6", "31034,5";
 	// Withered Willows and Wisps; Shore Crabs and Date Thieves; Wreck Gulls and Rockpool Stars; Drowned Dead and
 	// Veiled Mourners; Thundergoats and Gale Spirits
 	setarray .Wave2$[1], "31099,3,31102,2", "31223,4,31225,2", "31307,5,31304,2", "31352,4,31024,2",

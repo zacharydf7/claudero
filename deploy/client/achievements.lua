@@ -128,3 +128,19 @@ achievement_tbl[290008] = {
 	reward = { title = 1107 },
 	score = 20
 }
+
+-- The title for the Wreckers' Coast's false beacons (npc/custom/wreckers_coast.txt)
+achievement_tbl[290009] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Lightbreaker",
+	content = {
+		summary = "Put out the four false beacons.",
+		details = "Put out all four false beacons on the Wreckers' Coast within three minutes, for Harbormaster Oyelaran."
+	},
+	resource = { [1] = { text = "Put out the four false beacons within three minutes" } },
+	reward = { title = 1108 },
+	score = 20
+}

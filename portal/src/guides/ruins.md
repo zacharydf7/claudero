@@ -3,7 +3,7 @@
 A drowned temple city for levels 64 to 68, whose canals still work. Empty one, and the next one floods.
 
 You get here from the east side of [the Deep Jungle](/guide/jungle), through either of its two ways in. The two ways out
-in the south lead to the Wreckers' Coast, and the one in the north to [the Sunken Archive](/guide/archive). A Waypoint
+in the south lead to [the Wreckers' Coast](/guide/coast), and the one in the north to [the Sunken Archive](/guide/archive). A Waypoint
 stands by the southern way in, in the west.
 
 ## The gates

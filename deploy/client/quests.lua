@@ -1916,6 +1916,47 @@ QuestInfoList[93057] = {
 	Summary = "The Sunken Archive"
 }
 
+-- The Wreckers' Coast (npc/custom/wreckers_coast.txt)
+QuestInfoList[93058] = {
+	Title = "The Wrong Light",
+	Description = {
+		"Put out two of the four false beacons on the Wreckers' Coast, marked on your minimap (in purple once they're dark), and look at what's left in the ashes. Putting one out takes 4 seconds, and a hit stops you. A Wet Blanket does it at once. A beacon that's already dark counts too.",
+		"Then return to Harbormaster Oyelaran (200, 185)."
+	},
+	Summary = "Wreckers' Coast"
+}
+QuestInfoList[93059] = {
+	Title = "The Lampwing",
+	Description = {
+		"Bring down the Lampwing, a bird with a burning branch that lights the false beacons again. It sits over one of the four, marked in red on your minimap on the Wreckers' Coast. If it isn't there, put out all four, and it will come.",
+		"Then return to Harbormaster Oyelaran (200, 185)."
+	},
+	Summary = "Wreckers' Coast"
+}
+QuestInfoList[93060] = {
+	Title = "Where the Cargo Goes",
+	Description = {
+		"Search three wrecks on the Wreckers' Coast for what's left of their crates: (99, 244), (101, 49) and (330, 302). They're marked on your minimap. Each holds a piece of the same mark, and once you have all three, your quest log lists them in an entry of their own.",
+		"Then take the mark to Harbormaster Oyelaran (200, 185)."
+	},
+	Summary = "Wreckers' Coast"
+}
+QuestInfoList[93061] = {
+	Title = "What the Tide Leaves",
+	Description = {
+		"Bring 25 Brine Crystals to Shell-picker Nan (222, 108) on the Wreckers' Coast. The Rockpool Stars and Barnacle Crawlers in the pools around her drop them. Crystals in your Kafra storage and lockers count."
+	},
+	Summary = "Wreckers' Coast"
+}
+QuestInfoList[93062] = {
+	Title = "Four in the Dark",
+	Description = {
+		"Get all four false beacons on the Wreckers' Coast dark at the same time, within three minutes of putting out the first one. The way around all four is about 600 steps. If one is already dark, light it and put it out again. If the Lampwing is sitting over one, kill it first. The count shows on your screen.",
+		"Then return to Harbormaster Oyelaran (200, 185)."
+	},
+	Summary = "Wreckers' Coast"
+}
+
 -- Act 4's side quests (npc/custom/act4_side.txt)
 QuestInfoList[94001] = {
 	Title = "The Hanged of the Heath",
@@ -3410,6 +3451,17 @@ QuestInfoList[97059] = {
 		"- \"I've never seen who pays. Nobody has. There's a letter every week, and all it's signed with is a letter.\""
 	},
 	Summary = "Overgrown Ruins"
+}
+QuestInfoList[97060] = {
+	Title = "Where the Cargo Goes: The Mark",
+	Description = {
+		"Three pieces of one mark, from the lids of crates in three wrecks:",
+		"- \"The left half of a crate's lid. Half a ring is burned into it, with one notch, pointing left.\"",
+		"- \"The top of a crate's lid. There's the upper part of a ring on it, with one notch, pointing up.\"",
+		"- \"The bottom right corner of a crate's lid. The ring has one notch, pointing right, and none at the bottom.\"",
+		"Harbormaster Oyelaran (200, 185) has a book of marks."
+	},
+	Summary = "Wreckers' Coast"
 }
 QuestInfoList[98001] = {
 	Title = "The Under-Gardener: The Packet",

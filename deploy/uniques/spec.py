@@ -2729,6 +2729,39 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(4, 12, 24), (6, 12, 24), (17, 60, 120)],
         kill='if (getmonsterinfo(killedrid, MOB_RACE) == RC_DemiHuman)\n'
              '\tbonus_script "{ bonus bCritical,25; bonus bSpeedAddRate,15; }", 5, 1|8|1024, 1;', exclusive=True),
+    # The coat is Harbormaster Oyelaran's, for Harbor Tokens (npc/custom/wreckers_coast.txt), and the gloves are Shell-picker
+    # Nan's thanks for What the Tide Leaves. The Lampwing drops the hook, which Nan also makes, and the Keel Widow the staff,
+    # which Oyelaran also makes.
+    Unique(61687, 'Harbor Watch Coat', 2309, 63, [], 'Smells of tar, tobacco and forty years of the same view.', [
+        ('VIT +3, AGI +2', 'bonus bVit,3; bonus bAgi,2;'),
+        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+        ('Damage taken from Water and Wind attacks -10%', 'bonus2 bSubEle,Ele_Water,10; bonus2 bSubEle,Ele_Wind,10;'),
+        ("Nothing on the Wreckers' Coast can pull you toward it", None),
+    ], [(1, 900, 1800), (5, 12, 24), (21, 10, 16)], exclusive=True),
+    Unique(61688, "Tidepicker's Gloves", 2604, 62, [], 'Two pairs of gloves, and only the one set of hands.', [
+        ('VIT +2, DEX +2', 'bonus bVit,2; bonus bDex,2;'),
+        ('Damage against Fish monsters +8%', 'bonus2 bAddRace,RC_Fish,8; bonus2 bMagicAddRace,RC_Fish,8;'),
+        ('Damage taken from Fish monsters -10%', 'bonus2 bSubRace,RC_Fish,10;'),
+        ('Killing a Fish monster restores 2% of Max HP and 1% of Max SP', None),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)],
+        kill='if (getmonsterinfo(killedrid, MOB_RACE) == RC_Fish)\n\tpercentheal 2, 1;', exclusive=True),
+    Unique(61689, "Wrecker's Hook", 1219, 66, [], 'They want it back.', [
+        ('STR +2, AGI +3', 'bonus bStr,2; bonus bAgi,3;'),
+        ('Damage against Demi-Human and Fish monsters +10%',
+         'bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_Fish,10;'),
+        ('ATK +12%', 'bonus bAtkRate,12;'),
+        ('Attacks have an 8% chance to swing the rope for 5 seconds: ATK +8%, Critical +20 and attack speed +10%',
+         'autobonus "{ bonus bAtkRate,8; bonus bCritical,20; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_TWOHANDQUICKEN; }";'),
+    ], [(3, 12, 24), (17, 60, 120), (24, 11, 22)], exclusive=True),
+    Unique(61690, 'Keelsong', 1610, 67, [], 'You would have to like the way it sings.', [
+        ('INT +5', 'bonus bInt,5;'),
+        ('MATK +12%', 'bonus bMatkRate,12;'),
+        ('Water and Wind magic damage +15%', 'bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15;'),
+        ('Magic attacks have a 10% chance to raise the song for 5 seconds: Water and Wind magic damage +15% and cast time '
+         '-10%', 'autobonus "{ bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15; bonus bCastrate,-10; }",'
+         '100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";'),
+    ], [(6, 12, 24), (2, 160, 320), (170, 14, 21)], exclusive=True),
     # The Late Librarian drops the lantern in the Sunken Archive (npc/custom/archive.txt), and Thessaly makes it. The psalm is
     # her thanks for Lost Psalms.
     Unique(61685, "Librarian's Lantern", 2109, 66, [], 'It only shines on what you were about to say.', [

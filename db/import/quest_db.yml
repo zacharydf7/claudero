@@ -911,6 +911,17 @@ Body:
   # The Sunken Archive (npc/custom/archive.txt).
   - Id: 93057
     Title: Lost Psalms
+  # The Wreckers' Coast (npc/custom/wreckers_coast.txt).
+  - Id: 93058
+    Title: The Wrong Light
+  - Id: 93059
+    Title: The Lampwing
+  - Id: 93060
+    Title: Where the Cargo Goes
+  - Id: 93061
+    Title: What the Tide Leaves
+  - Id: 93062
+    Title: Four in the Dark
   # Act 4's side quests (npc/custom/act4_side.txt).
   - Id: 94001
     Title: The Hanged of the Heath
@@ -1362,6 +1373,8 @@ Body:
     Title: The Open Ledger - Nine Picks
   - Id: 97058
     Title: The Open Ledger - The Page
+  - Id: 97060
+    Title: Where the Cargo Goes - The Mark
   - Id: 97059
     Title: Wolves Among Raiders - Overheard
   - Id: 97048

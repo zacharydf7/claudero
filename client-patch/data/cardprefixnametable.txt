@@ -2121,6 +2121,8 @@
 63349#Mossbound#
 63350#Inky#
 63351#Overdue#
+63352#Lamplit#
+63353#Widowed#
 63171#Forged#
 63172#Slagforged#
 63173#Cinder#
@@ -3159,6 +3161,8 @@
 73349#Mossbound#
 73350#Inky#
 73351#Overdue#
+73352#Lamplit#
+73353#Widowed#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#

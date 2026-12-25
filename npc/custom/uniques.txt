@@ -663,6 +663,11 @@ OnNPCKillEvent:
 		if (getmonsterinfo(killedrid, MOB_RACE) == RC_DemiHuman)
 			bonus_script "{ bonus bCritical,25; bonus bSpeedAddRate,15; }", 5, 1|8|1024, 1;
 	}
+	// Tidepicker's Gloves
+	if (isequipped(61688)) {
+		if (getmonsterinfo(killedrid, MOB_RACE) == RC_Fish)
+			percentheal 2, 1;
+	}
 	// Pitcher-Vine Robe
 	if (isequipped(61346)) {
 		if (rand(100) < 15)
@@ -1862,6 +1867,10 @@ OnInit:
 	.Rolls$[61682] = "1 900 1800 5 12 24 21 10 16";
 	.Rolls$[61683] = "1 900 1800 5 12 24 21 10 16";
 	.Rolls$[61684] = "4 12 24 6 12 24 17 60 120";
+	.Rolls$[61687] = "1 900 1800 5 12 24 21 10 16";
+	.Rolls$[61688] = "5 12 24 1 900 1800 21 10 16";
+	.Rolls$[61689] = "3 12 24 17 60 120 24 11 22";
+	.Rolls$[61690] = "6 12 24 2 160 320 170 14 21";
 	.Rolls$[61685] = "6 12 24 2 160 320 22 30 60";
 	.Rolls$[61686] = "6 12 24 1 900 1800 22 30 60";
 	.Rolls$[61675] = "3 12 24 17 60 120 5 12 24";

@@ -268,10 +268,11 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[280], 253, 52, 294, 158; setarray $@StarSpotY[280], 57, 354, 301, 206; $@StarSpots[70] = 4;
 	$@StarMaps$[36] = "a3_fild05"; $@StarNames$[36] = "Wreckers' Coast";
 	$@StarRegion[36] = 3; $@StarHunt[36] = 500; $@StarTier[36] = 2;
-	$@StarMobs$[36] = " 31302 31303 31304 31305 31306 31307 31308 31309 ";
-	$@StarQuests$[36] = "93006 93007"; $@StarQuestCount[36] = 2;
+	$@StarMobs$[36] = " 31303 31307 31302 31308 31304 31305 31306 31309 ";
+	$@StarBosses$[36] = " 31744 ";
+	$@StarQuests$[36] = "93006 93007 93058 93059 93060 93061 93062"; $@StarQuestCount[36] = 7;
 	$@StarChests[36] = 1;
-	setarray $@StarSpotX[288], 340, 40, 172, 280; setarray $@StarSpotY[288], 258, 81, 344, 38; $@StarSpots[72] = 4;
+	setarray $@StarSpotX[288], 342, 68, 89, 302; setarray $@StarSpotY[288], 260, 79, 341, 54; $@StarSpots[72] = 4;
 	$@StarMaps$[37] = "a3_cove"; $@StarNames$[37] = "Smugglers' Cove";
 	$@StarRegion[37] = 3; $@StarHunt[37] = 500; $@StarTier[37] = 2;
 	$@StarMobs$[37] = " 31016 31017 31310 31311 31312 31313 31314 31315 31316 31317 ";
@@ -940,6 +941,11 @@ function	script	F_StarData	{
 	$@StarQuestName$[93055] = "The Dryad's Grove";
 	$@StarQuestName$[93056] = "Statues That Breathe";
 	$@StarQuestName$[93057] = "Lost Psalms";
+	$@StarQuestName$[93058] = "The Wrong Light";
+	$@StarQuestName$[93059] = "The Lampwing";
+	$@StarQuestName$[93060] = "Where the Cargo Goes";
+	$@StarQuestName$[93061] = "What the Tide Leaves";
+	$@StarQuestName$[93062] = "Four in the Dark";
 	$@StarQuestName$[94001] = "The Hanged of the Heath";
 	$@StarQuestName$[94002] = "The Dullahan's Plate";
 	$@StarQuestName$[94003] = "Still the Dead";
@@ -1037,7 +1043,7 @@ a3_fild03,129,345,0	duplicate(StarChest)	Treasure Chest#a3_fild03_0	1324,8,8
 a3_nest,104,41,0	duplicate(StarChest)	Treasure Chest#a3_nest_0	1324,8,8
 a3_nest,156,19,0	duplicate(StarChest)	Treasure Chest#a3_nest_1	1324,8,8
 a3_fild04,253,57,0	duplicate(StarChest)	Treasure Chest#a3_fild04_0	1324,8,8
-a3_fild05,340,258,0	duplicate(StarChest)	Treasure Chest#a3_fild05_0	1324,8,8
+a3_fild05,342,260,0	duplicate(StarChest)	Treasure Chest#a3_fild05_0	1324,8,8
 a3_cove,153,241,0	duplicate(StarChest)	Treasure Chest#a3_cove_0	1324,8,8
 a3_cove,261,255,0	duplicate(StarChest)	Treasure Chest#a3_cove_1	1324,8,8
 a3_isle,145,241,0	duplicate(StarChest)	Treasure Chest#a3_isle_0	1324,8,8

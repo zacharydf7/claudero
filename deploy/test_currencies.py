@@ -33,6 +33,7 @@ ITEMS = {
     60594: 'Trademistress Ayla',  # Sun Coins
     60692: 'Nulla',  # Ironhide Feathers
     60693: 'Gaffer Gorl',  # Orc-Forged Iron
+    60709: 'Oyelaran',  # Harbor Tokens
     **{catalyst: 'Artificer' for catalyst in [*range(60186, 60206), 60406, 60407]},
     **{shard: 'Artificer' for shard in numbers(script('marks.txt'), '.Shards')},
     **{stone: 'Refiner' for stone in numbers(script('refiner.txt'), '.Stones')},

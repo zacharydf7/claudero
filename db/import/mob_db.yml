@@ -18829,7 +18829,7 @@ Body:
     AttackMotion: 622
     ClientAttackMotion: 576
     DamageMotion: 583
-    Ai: 04
+    Ai: 01
     Drops:
       - Item: Zargon
         Rate: 4365
@@ -19132,6 +19132,100 @@ Body:
       - Item: Drift_Kraken_Card
         Rate: 1
         StealProtected: true
+  - Id: 31744
+    AegisName: A3_LAMPWING
+    Name: Lampwing
+    Level: 66
+    Hp: 110000
+    BaseExp: 5900
+    JobExp: 4700
+    Attack: 195
+    Attack2: 28
+    Defense: 80
+    MagicDefense: 35
+    Str: 84
+    Agi: 50
+    Vit: 60
+    Int: 30
+    Dex: 72
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Large
+    Race: Brute
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1400
+    AttackMotion: 720
+    ClientAttackMotion: 432
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Lampwings_Ember
+        Rate: 10000
+      - Item: Elunium
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Seal_Blubber
+        Rate: 10000
+      - Item: Lampwing_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Wreckers_Hook
+        Rate: 100
+  - Id: 31745
+    AegisName: A3_KEEL_WIDOW
+    Name: The Keel Widow
+    Level: 68
+    Hp: 450000
+    BaseExp: 10700
+    JobExp: 10200
+    Attack: 215
+    Attack2: 40
+    Defense: 80
+    MagicDefense: 45
+    Str: 84
+    Agi: 30
+    Vit: 60
+    Int: 30
+    Dex: 72
+    Luk: 40
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Medium
+    Race: Demon
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1400
+    AttackMotion: 768
+    ClientAttackMotion: 384
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Widows_Comb
+        Rate: 10000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 3000
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Brine_Crystal
+        Rate: 10000
+      - Item: Keel_Widow_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Keelsong
+        Rate: 150
   # Smugglers' Cove (npc/custom/act3.txt): its own monsters for levels 66 to 69, the smugglers and the cave's
   # creatures (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31310

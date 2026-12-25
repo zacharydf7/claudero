@@ -766,6 +766,8 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Wreck Gull | Wreckers' Coast | Headgear | DEX +4; HIT +10; AGI +2; Critical +3 |
 | Beacon Keeper (chase) | Wreckers' Coast | Accessory | INT +4; MATK +7%; Fire Bolt damage +10% |
 | Drift Kraken (chase) | Wreckers' Coast | Armor | Damage taken from Ghost attacks -20%; Resistance to Curse +50%; Max HP +5% |
+| Lampwing | Wreckers' Coast | Garment | AGI +2; Damage taken from Fire attacks -15%; Resistance to Blind +50% |
+| The Keel Widow | Wreckers' Coast | Accessory | INT +2; Water magic damage +10%; Damage taken from Water attacks -5% |
 | Drowned Pirate | Smugglers' Cove | Weapon | ATK +20; Damage against Water monsters +15%; STR +2 |
 | Drowned Reader | Smugglers' Cove, the Sunken Archive | Shield | Damage taken from Water attacks -20%; MDEF +5; INT +2 |
 | Smuggler Lookout | Smugglers' Cove | Headgear | DEX +4; Damage with ranged physical attacks +7%; HIT +5 |

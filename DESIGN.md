@@ -1655,13 +1655,20 @@ to the next, so a new player always knows where to go and never has to look up a
   Crawlers that break armor, Tidewrack Lurkers that poison from range and hold prey that comes close, Wreck Gulls
   that strike twice with wind, Beacon Keepers that cast fire from range, and Drift Krakens that curse and drain
   blood. The Beacon Keeper and Drift Kraken cards are the coast's chase cards, and the Wrecker Cutthroat, Bull Seal
-  and Barnacle Crawler cards make the Wreckers set. Bull Seals, Wreck Gulls, Rockpool Stars, Barnacle Crawlers and
+  and Barnacle Crawler cards make the Wreckers set. Wreck Gulls, Rockpool Stars, Barnacle Crawlers and
   Tidewrack Lurkers make up the three waves at the wreckers' beacon. The coast's monsters also drop Brine Crystals,
   Seal Blubber and Kraken Ink, which Arrow Crafting turns into Crystal Arrows, Fire Arrows and Immaterial Arrows.
-  Seven uniques drop only there: Cutthroat's Knife from the Wrecker Cutthroats, the Seal Hide Coat from the Bull
+  Seven uniques drop only from them: Cutthroat's Knife from the Wrecker Cutthroats, the Seal Hide Coat from the Bull
   Seals, Rockpool Sandals from the Rockpool Stars, the Barnacle Buckler from the Barnacle Crawlers, the Tidewrack
   Hood from the Tidewrack Lurkers, the Gull-Feather Cap from the Wreck Gulls and Beacon-Keeper's Rod from the
   Beacon Keepers.
+- Four false beacons on the coast (#259, npc/custom/wreckers_coast.txt) burn until a player puts one out for 15 minutes
+  ($@LightTill[], F_LightOut, F_Relight). WreckCoast's timer strengthens the wreckers around a burning one and blinds
+  the ones around a dark one. A Sail in the Dark takes a ship past all four, hourly at :20 or from the Signal Lamp. With
+  two of them out she pays Harbor Tokens, and otherwise she's lost, which is the only way the Keel Widow comes. The
+  Lampwing flies between the beacons and lights them again, and comes when all four are dark, every 10 minutes at most,
+  or 2 while somebody is on its quest. Oyelaran has The False Lights (93058 to 93060) and Four in the Dark (93062), and
+  Nan What the Tide Leaves (93061).
 - Smugglers' Cove (levels 66 to 69) has eight monsters of its own, each with a card: Smuggler Lookouts that shoot from
   range and blind, Powder Imps that strike with fire and stun, Cove Otters that strike twice with water, Bilge Clams
   that stun and strike with water, Smugglers' Mines that sit still and blow up once hurt, Grotto Pikes that cause

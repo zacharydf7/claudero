@@ -345,19 +345,27 @@ a3_lib,86,70,16,14	monster	Inkling	31742,5,5000,25000
 a3_lib,232,70,16,14	monster	Inkling	31742,5,5000,25000
 a3_lib,156,250	boss_monster	The Late Librarian	31743,1,600000
 
-// Wreckers' Coast (63-67): the wreckers and the shore's creatures (db/import/mob_db.yml). Wrecker
-// Cutthroats strike twice and cause bleeding, Bull Seals stun and strike with water, Rockpool Stars
-// freeze, Barnacle Crawlers break armor, Tidewrack Lurkers poison from range and hold prey that comes
-// close, Wreck Gulls strike twice with wind, Beacon Keepers cast fire from range, and Drift Krakens curse
-// and drain blood.
-a3_fild05,0,0	monster	Wrecker Cutthroat	31302,14
-a3_fild05,0,0	monster	Bull Seal	31303,14
-a3_fild05,0,0	monster	Rockpool Star	31304,14
-a3_fild05,0,0	monster	Barnacle Crawler	31305,12
-a3_fild05,0,0	monster	Tidewrack Lurker	31306,10
-a3_fild05,0,0	monster	Wreck Gull	31307,14
-a3_fild05,0,0	monster	Beacon Keeper	31308,4
-a3_fild05,0,0	monster	Drift Kraken	31309,4
+// The Wreckers' Coast (63-67, #259): Bull Seals, which leave whoever leaves them alone be, and Wreck Gulls all over. The
+// Wrecker Cutthroats, whose hits bleed, have their camp in the middle of the east and stand guard at the four false
+// beacons, with the Beacon Keepers and their oil. Rockpool Stars and Barnacle Crawlers sit in
+// the pools in the southeast. Tidewrack Lurkers and Drift Krakens, in the pond in the west, will move to the Shipgraveyard.
+// What the beacons, the ships and the Lampwing do, and the Keel Widow, is in wreckers_coast.txt.
+a3_fild05,0,0	monster	Bull Seal	31303,50
+a3_fild05,0,0	monster	Wreck Gull	31307,45
+a3_fild05,290,240,55,45	monster	Wrecker Cutthroat	31302,22,5000,25000
+a3_fild05,95,315,8,8	monster	Wrecker Cutthroat	31302,2,10000,30000
+a3_fild05,95,315,8,8	monster	Beacon Keeper	31308,3,20000,40000
+a3_fild05,170,340,8,8	monster	Wrecker Cutthroat	31302,2,10000,30000
+a3_fild05,170,340,8,8	monster	Beacon Keeper	31308,3,20000,40000
+a3_fild05,340,320,8,8	monster	Wrecker Cutthroat	31302,2,10000,30000
+a3_fild05,340,320,8,8	monster	Beacon Keeper	31308,3,20000,40000
+a3_fild05,345,190,8,8	monster	Wrecker Cutthroat	31302,2,10000,30000
+a3_fild05,345,190,8,8	monster	Beacon Keeper	31308,3,20000,40000
+a3_fild05,275,105,45,45	monster	Rockpool Star	31304,20,30000,60000
+a3_fild05,275,105,45,45	monster	Barnacle Crawler	31305,22,10000,30000
+a3_fild05,62,150,25,30	monster	Tidewrack Lurker	31306,10,20000,40000
+a3_fild05,62,150,25,30	monster	Drift Kraken	31309,4,30000,60000
+a3_fild05,170,344	boss_monster	Lampwing	31744,1,600000
 
 // Smugglers' Cove (66-69): the smugglers and the cave's creatures (db/import/mob_db.yml), with Captain Saltbones
 // every 5 minutes in the wide cave at its southwest end. Smuggler Lookouts shoot from range and blind, Powder
