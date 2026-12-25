@@ -8,10 +8,10 @@ two differ.
 
 ## Standards
 
-- **One skill, one class.** Each mythic is built around one iconic skill of a transcendent class and goes on that
-  class's own weapon (a katar for Soul Destroyer). Only that class and the reborn third and fourth classes it becomes can
-  use it, since they still have its skills, but it can be traded, so a drop is never wasted on the wrong character. A
-  class can have several mythics, each pushing a different skill, and each is designed on its own.
+- **One skill, one class.** Each mythic is built around one iconic skill of a transcendent or fourth class and goes on
+  that class's own weapon (a katar for Soul Destroyer). Only that class and the reborn classes it becomes can use it,
+  since they still have its skills, but it can be traded, so a drop is never wasted on the wrong character. A class can
+  have several mythics, each pushing a different skill, and each is designed on its own.
 - **Fixed lines.** A mythic has no random rolls: every copy is the same, so players know what they're chasing. Like a
   unique, it takes more card slots from the Socket Shard; its socketed copies come with its drop sources.
 - **Power.** With its skill, it deals about 1.5 times the damage a second of the best unique build its class can wear
@@ -20,13 +20,14 @@ two differ.
   it at +10 on a reborn invested character in each third-class band, with the best uniques in the other slots, and
   portal/test/calc.test.ts holds the average between 1.4 and 1.6 and every band between 1.25 and 2. The band's caps
   apply, so skill damage past the cap (340% in Emberfall) adds nothing, and effects that need a kill count on neither
-  side. Measure it again after changing a mythic, the uniques, the caps or the calculator, and when a band opens. Mythics
-  aren't re-forged, so one whose skill doesn't grow with the character's level by itself gains ATK with it instead, as
-  Tenfold Fury does.
+  side. A fourth class's mythic is measured in the newest band alone, at base level 200 with no trait points spent,
+  against the class's best skill. Measure it again after changing a mythic, the uniques, the caps or the calculator, and
+  when a band opens. Mythics aren't re-forged: Last Rite and Tenfold Fury still hold 1.5 in the Forge's Heart without it.
+  One whose skill doesn't grow with the character's level by itself gains ATK with it instead, as Tenfold Fury does.
 - **What it's made of:**
   - the skill's limit cut by about three-quarters: after-cast delay, cast time, cooldown or SP, whichever holds the
     build back;
-  - +20 to each of the two stats the skill grows from;
+  - +20 to each of the two stats or traits the skill grows from;
   - up to three signatures that change how the skill plays, crafted for that class and skill rather than filled in
     from a template: start from what really holds the skill back and from what the class already does (its
     resource, its buffs, its combos). Reusing another mythic's bonus is fine when it truly fits, but no two mythics
@@ -34,10 +35,10 @@ two differ.
   - more damage or healing from the skill, set last, to bring the whole to the power above.
 - **Outside the caps.** Unique tiers and power-score caps don't apply. Content past Act 4 may assume a player with a
   mythic, and the hardest custom content can be built around them.
-- **Rarity.** Mythics drop only from the hardest content and are far rarer than a Tier 4 unique (which drops about
-  once in 100,000 kills). Every mythic drop comes from one shared roll per kill, so adding mythics doesn't make each
-  kill more likely to drop one. They aren't sold anywhere. Mythics launch in groups: until several are ready, they
-  have no drop source.
+- **Rarity.** Mythics come only from the hardest content, and are far rarer than a Tier 6 unique. The planned source
+  (#237): 240 Heartsparks buy one of your choice, and the Last Order and the Tier 25 guardian can also drop a random one,
+  1 time in 60 and 1 in 400. One roll covers them all, so adding mythics doesn't make a drop more likely. Nothing sells
+  them for Marks. Mythics launch together: they have no source until the owners have approved six.
 - **Refining** grows a mythic's damage bonus and stats by 10% a level up to +10 and 5% past it, like a unique's, but
   never its signatures (src/map/script.cpp, script_refine_scaled).
 - **Look.** A mythic's description starts with "Mythic" in its own color (crimson, ^C0143C). Once mythics drop,
@@ -91,3 +92,40 @@ Against the best unique Sura build, which uses Dragon Combo, it deals 1.85 times
 in Glassfall, 1.38 in Tidefall, 1.5 in Soulfall, 1.49 in Skyfall and 1.47 in the Forge's Heart, with Fury up. A throw of
 10 spheres comes every 1.5 seconds: its half-second delay, then Zen's 1-second cast, which no DEX shortens. Spheres and
 SP stay the Champion's to manage.
+
+## Red Harvest (Dragon Knight, Hack and Slasher)
+
+A two-handed sword (ID 66003) with Attack 200, weapon level 5, level 200, for Dragon Knight. No drop source yet, and
+waiting for the owners' approval.
+
+Hack and Slasher hits everything within 3 cells of its target, and its 0.7-second cooldown holds it back. Its signatures
+are about working through a crowd without stopping.
+
+- Hack and Slasher damage +10%.
+- Hack and Slasher cooldown -0.5 seconds, 71% of its 0.7 (bSkillCooldown). Then the attack motion sets the pace.
+- STR +20, POW +20.
+- **The Next Row** (bNextRow): each Hack and Slasher within 2 seconds of the last reaches one cell farther, up to 3.
+- **Blood Price** (bBloodPrice): Hack and Slasher takes 2% of Max HP instead of its 72 SP, and gives 3 AP. It fails when
+  there isn't enough HP left to pay.
+
+Against the best unique Dragon Knight build, which uses Storm Slash, it deals 1.5 times the damage a second in the
+Forge's Heart, before counting its reach.
+
+## Crescendo (Windhawk, Crescive Bolt)
+
+A bow (ID 66004) with Attack 240, weapon level 5, level 200, for Windhawk. No drop source yet, and waiting for the
+owners' approval.
+
+Crescive Bolt gains 20% damage each time it's cast in a row, up to three times, and its 1-second fixed cast holds it
+back. Its signature lets the build-up go on and end in something.
+
+- Crescive Bolt damage +100%.
+- Crescive Bolt fixed cast time -0.75 seconds, 75% of its 1 second (bSkillFixedCast).
+- DEX +20, CON +20.
+- **Crescendo** (bCrescendo): Crescive Bolt builds up six times. The bolt after that hits everything in line for 14
+  cells, a cell to each side included, and the build-up starts over. On one target the seven bolts average the
+  damage of three steady steps. Walking doesn't end the build-up, as it does with any other bow, but 10 seconds without a
+  bolt do. The build-up raises only Crescive Bolt's own SP cost. With any other bow it raises every skill's.
+
+Against the best unique Windhawk build, which uses Hawk Rush, it deals 1.49 times the damage a second in the
+Forge's Heart.

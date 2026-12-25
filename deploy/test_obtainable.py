@@ -23,7 +23,7 @@ class ObtainableTests(unittest.TestCase):
             self.assertNotIn(item, self.HIDDEN_ITEMS, item)
 
     def test_written_file_should_hide_items_nothing_gives_when_given_undropped_mythics(self):
-        self.assertIn(66001, self.HIDDEN_ITEMS)   # the mythic Last Rite, which drops nowhere yet
+        self.assertLessEqual({66001, 66002, 66003, 66004}, self.HIDDEN_ITEMS)   # none drops yet (MYTHICS.md)
 
     def test_written_file_should_show_this_servers_monsters_when_given_ones_only_scripts_spawn(self):
         # A Venture boss (Dreadmare) and a spawned one (Poring) show; Santa Poring, which nothing spawns here, doesn't.

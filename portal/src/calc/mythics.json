@@ -59,6 +59,16 @@
    "item": 66002,
    "band": "forge",
    "ratio": 1.47
+  },
+  {
+   "item": 66003,
+   "band": "forge",
+   "ratio": 1.5
+  },
+  {
+   "item": 66004,
+   "band": "forge",
+   "ratio": 1.49
   }
  ],
  "items": {
@@ -98,6 +108,44 @@
    ],
    "jobs": [
     "Monk"
+   ]
+  },
+  "66003": {
+   "id": 66003,
+   "aegis": "Red_Harvest",
+   "name": "Red Harvest",
+   "type": "Weapon",
+   "subType": "2hSword",
+   "atk": 200,
+   "weaponLevel": 5,
+   "equipLevel": 200,
+   "weight": 2200,
+   "range": 1,
+   "script": "bonus2 bSkillAtk,\"DK_HACKANDSLASHER\",10;\nbonus2 bSkillCooldown,\"DK_HACKANDSLASHER\",-500;\nbonus bStr,20;\nbonus bPow,20;\nbonus bNextRow,3;\nbonus bBloodPrice,2;",
+   "locations": [
+    "Both_Hand"
+   ],
+   "jobs": [
+    "Knight"
+   ]
+  },
+  "66004": {
+   "id": 66004,
+   "aegis": "Crescendo",
+   "name": "Crescendo",
+   "type": "Weapon",
+   "subType": "Bow",
+   "atk": 240,
+   "weaponLevel": 5,
+   "equipLevel": 200,
+   "weight": 1200,
+   "range": 5,
+   "script": "bonus2 bSkillAtk,\"WH_CRESCIVE_BOLT\",100;\nbonus2 bSkillFixedCast,\"WH_CRESCIVE_BOLT\",-750;\nbonus bDex,20;\nbonus bCon,20;\nbonus bCrescendo,6;",
+   "locations": [
+    "Both_Hand"
+   ],
+   "jobs": [
+    "Hunter"
    ]
   }
  }

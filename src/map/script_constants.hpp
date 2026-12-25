@@ -877,6 +877,9 @@
 	export_constant2("bOrderRefused", SP_ORDER_REFUSED);
 	export_constant2("bKeystone", SP_KEYSTONE);
 	export_constant2("bUnnoticed", SP_UNNOTICED);
+	export_constant2("bNextRow", SP_NEXT_ROW);
+	export_constant2("bBloodPrice", SP_BLOOD_PRICE);
+	export_constant2("bCrescendo", SP_CRESCENDO);
 
 	/* equip indices */
 	export_constant(EQI_COMPOUND_ON);

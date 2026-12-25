@@ -1,18 +1,22 @@
 // How strong each mythic is (MYTHICS.md): its skill's damage a second next to the best unique build its class can wear
-// otherwise, on every third-class band's monsters. mythicReport.ts saves the result, which portal/test/calc.test.ts checks.
+// otherwise, on every third-class band's monsters, or the newest band's for a fourth class's. mythicReport.ts saves the
+// result, which portal/test/calc.test.ts checks.
 
 import { loadCrafting } from "../crafting.ts";
 import {
   ASSUMPTIONS, type Band, BANDS, bandStep, bareBuild, type Benchmark, bestAddition, canWear, capsFor, fieldMix, KITS,
-  type Mix, outfitFor, power, withPiece,
+  type Mix, outfit, outfitFor, power, withPiece,
 } from "./benchmark.ts";
 import type { Game, ItemData } from "./game.ts";
 import { type Build, type Equipped, refineScales } from "./status.ts";
 
-/** Each mythic with the skill it's built around and the third class that has both in reborn form. */
-export const MYTHICS = [
+/** Each mythic with the skill it's built around, the third class that has both in reborn form and, when only a fourth
+ * class has the skill, that class. */
+export const MYTHICS: { item: number; skill: string; job: string; fourth?: string }[] = [
   { item: 66001, skill: "ASC_BREAKER", job: "Guillotine_Cross" },
   { item: 66002, skill: "MO_FINGEROFFENSIVE", job: "Sura" },
+  { item: 66003, skill: "DK_HACKANDSLASHER", job: "Rune_Knight", fourth: "Dragon_Knight" },
+  { item: 66004, skill: "WH_CRESCIVE_BOLT", job: "Ranger", fourth: "Windhawk" },
 ];
 
 /**
@@ -64,19 +68,23 @@ function withUniques(game: Game, rolled: Build, band: Band, mix: Mix, skill: str
   }
 }
 
-/** Each mythic's power in each third-class band over the best unique build's, both at +10 on a reborn character. */
+/**
+ * Each mythic's power in each third-class band over the best unique build's, both at +10 on a reborn character. A fourth
+ * class's is measured in the last band alone, against the class's best skill, before the class has any trait points.
+ */
 export function mythicPowers(game: Game, benchmarks: Benchmark[]): { item: number; band: string; ratio: number }[] {
   return BANDS.filter((band) => band.classes === "third").flatMap((band) => {
     const mix = fieldMix(game, game.monster(band.reference));
-    return MYTHICS.map(({ item, skill, job }) => {
+    return MYTHICS.filter(({ fourth }) => !fourth || band === BANDS.at(-1)).map(({ item, skill, job, fourth }) => {
       const kit = KITS.third.find((k) => k.job === job)!;
-      const reborn = game.job(game.jobIds[`${job.toUpperCase()}_T`]);
+      const reborn = game.job(game.jobIds[fourth?.toUpperCase() ?? `${job.toUpperCase()}_T`]);
       const bare: Build = { ...bareBuild(game, kit, band.maxLevel, ASSUMPTIONS.refine, bandStep(band)), job: reborn.id,
         skills: { ...reborn.skills }, caps: capsFor(band.maxLevel) };
       const best = (build: Build, main: string) =>
         dpsOf(game, withUniques(game, outfitFor(game, build, kit, band, mix, main), band, mix, main), mix, main);
       const wielding = withPiece(bare, "EQI_HAND_R", (piece) => ({ ...piece, item, step: undefined }));
-      const main = benchmarks.find((b) => b.band === band.key && b.job === job && b.kind === "invested")!.power.skill!;
+      const main = fourth ? power(game, outfit(game, bare, kit, band, mix), mix).skill!
+        : benchmarks.find((b) => b.band === band.key && b.job === job && b.kind === "invested")!.power.skill!;
       return { item, band: band.key, ratio: best(wielding, skill) / best(bare, main) };
     });
   });

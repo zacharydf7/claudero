@@ -18221,6 +18221,28 @@ tbl_custom = {
 		ClassNum = 83,
 		costume = false
 	},
+	[66003] = {
+		unidentifiedDisplayName = "Mythic Two-Handed Sword",
+		unidentifiedResourceName = "크레이모어",
+		unidentifiedDescriptionName = { "An unidentified ^C0143Cmythic^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Red Harvest",
+		identifiedResourceName = "크레이모어",
+		identifiedDescriptionName = { "^C0143CMythic^000000", "It was made to reap one field, and it still isn't finished.", "^C47A00Hack and Slasher damage +10%^000000", "^C47A00Hack and Slasher cooldown -0.5 seconds (-71%)^000000", "^C47A00STR +20, POW +20^000000", "^C47A00The Next Row: each Hack and Slasher within 2 seconds of the last hits 1 cell farther around its target, up to 3 cells farther^000000", "^C47A00Blood Price: Hack and Slasher takes 2% of your Max HP instead of SP, and gives 3 AP^000000", "Class:^6666CC Two-Handed Sword^000000", "Attack:^CC0000 200^000000", "Weight:^009900 220^000000", "Weapon Level:^009900 5^000000", "Level Requirement:^009900 200^000000", "Jobs:^6666CC Dragon Knight^000000" },
+		slotCount = 0,
+		ClassNum = 49,
+		costume = false
+	},
+	[66004] = {
+		unidentifiedDisplayName = "Mythic Bow",
+		unidentifiedResourceName = "알바레스트",
+		unidentifiedDescriptionName = { "An unidentified ^C0143Cmythic^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Crescendo",
+		identifiedResourceName = "알바레스트",
+		identifiedDescriptionName = { "^C0143CMythic^000000", "The last note of the song goes on through whoever is listening.", "^C47A00Crescive Bolt damage +100%^000000", "^C47A00Crescive Bolt fixed cast time -0.75 seconds (-75%)^000000", "^C47A00DEX +20, CON +20^000000", "^C47A00Crescendo: Crescive Bolt's damage bonus stacks up to 6 times instead of 3, and walking doesn't reset it. The bolt after the 6th stack also hits everything in line for 14 cells, then the stacks start over^000000", "Class:^6666CC Bow^000000", "Attack:^CC0000 240^000000", "Weight:^009900 120^000000", "Weapon Level:^009900 5^000000", "Level Requirement:^009900 200^000000", "Jobs:^6666CC Windhawk^000000" },
+		slotCount = 0,
+		ClassNum = 74,
+		costume = false
+	},
 	-- Socketed uniques and set items, written by deploy/sockets/build.py.
 	[680011] = {
 		unidentifiedDisplayName = "Unique Shoes",

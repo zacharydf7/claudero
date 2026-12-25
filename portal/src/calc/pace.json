@@ -4717,6 +4717,22 @@
    "source": "no source yet",
    "median": null,
    "p90": null
+  },
+  {
+   "item": 66003,
+   "name": "Red Harvest",
+   "kind": "mythic",
+   "source": "no source yet",
+   "median": null,
+   "p90": null
+  },
+  {
+   "item": 66004,
+   "name": "Crescendo",
+   "kind": "mythic",
+   "source": "no source yet",
+   "median": null,
+   "p90": null
   }
  ],
  "relics": [

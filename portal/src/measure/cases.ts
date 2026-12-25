@@ -272,6 +272,14 @@ export const CASES: BenchCase[] = [
   { name: "sura-mythic", build: { ...sura, job: 4077, skills: { ...sura.skills, MO_FINGEROFFENSIVE: 5,
     MO_EXPLOSIONSPIRITS: 5 }, equipment: [{ slot: "EQI_HAND_R", item: 66002, refine: 10 }] }, monster: DUMMY_50,
     skill: "MO_FINGEROFFENSIVE", level: 5, spheres: 15, actions: 25, wait: 800, rest: 1500, buffed: true },
+  { name: "dragonknight-redharvest", build: { ...knight, job: 4252, baseLevel: 200, stats: { ...knight.stats, pow: 40 },
+    skills: { ...knight.skills, DK_HACKANDSLASHER: 10 }, equipment: [{ slot: "EQI_HAND_R", item: 66003, refine: 10 }] },
+    monster: DUMMY_50, skill: "DK_HACKANDSLASHER", level: 10, actions: 25, wait: 1500 },
+  // Four rounds of Crescendo's seven bolts, which average the three steady steps the calculator counts.
+  { name: "windhawk-crescendo", build: { ...hunter, job: 4257, baseLevel: 200, stats: { ...hunter.stats, con: 40 },
+    skills: { ...hunter.skills, WH_CRESCIVE_BOLT: 10 }, equipment: [{ slot: "EQI_HAND_R", item: 66004, refine: 10 },
+      { slot: "EQI_AMMO", item: 1750 }] }, monster: DUMMY_50, skill: "WH_CRESCIVE_BOLT", level: 10, actions: 28,
+    wait: 1500 },
   // The skills some benchmarks rest on.
   { name: "rogue-backstab", build: rogue, monster: DUMMY_50, skill: "RG_BACKSTAP", level: 10, actions: 25, wait: 2000 },
   { name: "crusader-holycross", build: crusader, monster: DUMMY_50, skill: "CR_HOLYCROSS", level: 10, actions: 25,

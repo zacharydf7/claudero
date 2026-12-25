@@ -409,6 +409,19 @@ test("castCycle_ShouldWaitForTheSkillToEnd_WhenItLastsLongerThanItsCooldown", ()
   assert.equal(castCycle(game, status, SKILLS.PR_MAGNUS, 10), 13000);
 });
 
+test("castCycle_ShouldTakeItsFixedCastOff_WhenGivenBSkillFixedCast", () => {
+  const cycle = (ms: number) => castCycle(game, computeStatus(game, novice([
+    { command: 2, name: "bSkillFixedCast", args: ["WH_CRESCIVE_BOLT", ms] }])), SKILLS.WH_CRESCIVE_BOLT, 10);
+  assert.equal(cycle(0) - cycle(-750), 750);
+  assert.equal(cycle(-2000), cycle(-1000));   // it takes 1 second, and never less than none
+});
+
+test("computeStatus_ShouldDoubleAMythicsTraits_WhenItIsAtPlus10", () => {
+  const pow = (refine: number) => computeStatus(game, { ...novice(), job: game.jobIds.DRAGON_KNIGHT, baseLevel: 200,
+    equipment: [{ slot: "EQI_HAND_R", item: 66003, refine }] }).stats.pow;
+  assert.equal(pow(10) - pow(0), 20);
+});
+
 test("expectedDamage_ShouldAddTheBurnAtFullValue_WhenTheSkillIsMagmaEruption", () => {
   const status = computeStatus(game, novice());
   const model = SKILLS.NC_MAGMA_ERUPTION;

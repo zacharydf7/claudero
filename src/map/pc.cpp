@@ -4374,6 +4374,18 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.unnoticed = val;
 			break;
+		case SP_NEXT_ROW: // bonus bNextRow,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.next_row += val;
+			break;
+		case SP_BLOOD_PRICE: // bonus bBloodPrice,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.blood_price += val;
+			break;
+		case SP_CRESCENDO: // bonus bCrescendo,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.crescendo += val;
+			break;
 		case SP_KEYSTONE: // bonus bKeystone,n;
 			if (sd->state.lr_flag == LR_FLAG_ARROW || val < 0 || val >= KEY_MAX)
 				break;

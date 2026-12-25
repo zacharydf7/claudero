@@ -43,7 +43,7 @@ character did. Phase 1 began tying them together.
 | Power (#45, #69), area_power.txt, @power | Attack and defense power for each character, a recommended power for each area | Recommendations for Waystone tiers, bosses and depths, used for advice and never as gates |
 | Elites and their modifiers (AFFIXES.md) | One to three modifiers with minions; Possessed elites in the Haunted Woods | Waystone and difficulty modifiers, and empowered MVPs |
 | Uniques, tiers, bad-luck protection | Five tiers of uniques (Tier 5 only from level 100 and special sources), hand-written sources, own-power scoring | The main chase; the Codex builds on them |
-| Mythics (MYTHICS.md) | Two built, no drop source yet | The rarest drop, with pinnacle bosses as their source |
+| Mythics (MYTHICS.md) | Four built, no drop source yet | The rarest drop, with pinnacle bosses as their source |
 | Crafting: shards, Essences, Catalysts | Add, reroll, corrupt and steer bonuses | Also craft Waystones; catalysts steer which monsters fill a run |
 | Legacy (legacy.txt) | Account level fed by every character, small bonuses to 100 and larger ones to 300 | Takes Paragon levels as Legacy XP, so it stays the one account level |
 | Class mastery, Collections, Bestiary, Album, Armory | Account bonuses at every level | Stay as they are; endgame feeds them new entries and records |

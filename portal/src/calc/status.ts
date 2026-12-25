@@ -97,7 +97,8 @@ const SCALED_ONE = new Set(["bStr", "bAgi", "bVit", "bInt", "bDex", "bLuk", "bAl
   "bNearAtkDef", "bMagicAtkDef", "bMiscAtkDef", "bCritAtkRate", "bHPrecovRate", "bSPrecovRate", "bUseSPrate",
   "bHealPower", "bHealPower2", "bAddItemHealRate", "bAddItemSPHealRate", "bHPGainValue", "bSPGainValue",
   "bMagicHPGainValue", "bMagicSPGainValue", "bLongHPGainValue", "bLongSPGainValue", "bShortWeaponDamageReturn",
-  "bLongWeaponDamageReturn", "bMagicDamageReturn", "bAddMaxWeight", "bAspd", "bHPDrainValue"]);
+  "bLongWeaponDamageReturn", "bMagicDamageReturn", "bAddMaxWeight", "bAspd", "bHPDrainValue", "bPow", "bSta",
+  "bWis", "bSpl", "bCon", "bCrt"]);
 const SCALED_TWO = new Set(["bAddRace", "bSubRace", "bAddRace2", "bSubRace2", "bAddSize", "bSubSize", "bAddEle",
   "bSubEle", "bAddClass", "bSubClass", "bMagicAddRace", "bMagicAddEle", "bMagicAddSize", "bMagicAddClass",
   "bMagicAtkEle", "bAddDamageClass", "bAddMagicDamageClass", "bIgnoreDefRaceRate", "bIgnoreMdefRaceRate",

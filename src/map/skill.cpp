@@ -5081,6 +5081,9 @@ TIMER_FUNC(skill_castend_id){
 
 				int32 add_ap = skill_get_giveap( ud->skill_id, ud->skill_lv );
 
+				if (ud->skill_id == DK_HACKANDSLASHER && sd->bonus.blood_price > 0) // bBloodPrice
+					add_ap += 3;
+
 				// Give AP
 				if (add_ap > 0) {
 					switch (ud->skill_id) {
@@ -9930,12 +9933,17 @@ struct s_skill_condition skill_get_requirement(map_session_data* sd, uint16 skil
 #endif
 		if (sc->getSCE(SC_GLOOMYDAY))
 			req.sp += req.sp * (skill_lv * 10) / 100;
-		if (sc->getSCE(SC_CRESCIVEBOLT))
+		// With Crescendo (bCrescendo), only Crescive Bolt itself pays more for the build-up.
+		if (sc->getSCE(SC_CRESCIVEBOLT) && (sd->bonus.crescendo == 0 || skill_id == WH_CRESCIVE_BOLT))
 			req.sp += req.sp * (20 * sc->getSCE(SC_CRESCIVEBOLT)->val1) / 100;
 	}
 
 	if (pc_reaping(*sd, skill_id))
 		req.sp = 0; // A reaping charge (bSkillReap) makes the cast free.
+	if (skill_id == DK_HACKANDSLASHER && sd->bonus.blood_price > 0) { // bBloodPrice: it takes HP instead of SP.
+		req.sp = 0;
+		req.hp += status->max_hp / 100 * sd->bonus.blood_price;
+	}
 	if (keystone_has(*sd, KEY_OVERCHANNEL) && skill_get_type(skill_id) == BF_MAGIC)
 		req.sp *= 2;
 

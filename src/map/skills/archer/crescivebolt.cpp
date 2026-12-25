@@ -32,13 +32,31 @@ void SkillCresciveBolt::calculateSkillRatio(const Damage *wd, const block_list *
 	}
 }
 
+/// Hits what stands in Crescendo's line. The target has been hit already.
+static int32 crescendo_line(block_list* bl, va_list ap) {
+	return bl->id == skill_area_temp[1] ? 0 : skill_attack_area(bl, ap);
+}
+
 void SkillCresciveBolt::castendDamageId(block_list *src, block_list *target, uint16 skill_lv, t_tick tick, int32& flag) const {
 	status_change *sc = status_get_sc(src);
 
 	clif_skill_nodamage(src, *target, getSkillId(), skill_lv);
+
+	const map_session_data* sd = BL_CAST(BL_PC, src);
+	const int32 crescendo = sd != nullptr ? sd->bonus.crescendo : 0;
+	const int32 built = sc && sc->getSCE(SC_CRESCIVEBOLT) ? sc->getSCE(SC_CRESCIVEBOLT)->val1 : 0;
+
 	WeaponSkillImpl::castendDamageId(src, target, skill_lv, tick, flag);
-	if( sc && sc->getSCE(SC_CRESCIVEBOLT) )
-		sc_start(src, src, SC_CRESCIVEBOLT, 100, min( 3, 1 + sc->getSCE(SC_CRESCIVEBOLT)->val1 ), skill_get_time(getSkillId(), skill_lv));
-	else
-		sc_start(src, src, SC_CRESCIVEBOLT, 100, 1, skill_get_time(getSkillId(), skill_lv));
+
+	// bCrescendo: it builds up more often, and the bolt after that also hits everything in line and starts over.
+	if (crescendo > 0 && built >= crescendo) {
+		if (status_isdead(*src))
+			return; // Reflected damage killed the archer.
+		skill_area_temp[1] = target->id;
+		map_foreachindir(crescendo_line, src->m, src->x, src->y, target->x, target->y, 1, AREA_SIZE + 1, 0, BL_CHAR,
+			BF_WEAPON, src, src, getSkillId(), skill_lv, tick, flag, BCT_ENEMY);
+		status_change_end(src, SC_CRESCIVEBOLT);
+		return;
+	}
+	sc_start(src, src, SC_CRESCIVEBOLT, 100, min(crescendo > 0 ? crescendo : 3, built + 1), skill_get_time(getSkillId(), skill_lv));
 }

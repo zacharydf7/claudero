@@ -29,6 +29,7 @@ BONUS = {
     'bMRes': 1,
     # A mythic's formula change (MYTHICS.md) counts as much as one mechanic (DEFAULT_MECHANIC).
     'bBreakerWill': 20, 'bUnboundSpirit': 20, 'bHundredBeads': 20, 'bFistOfFury': 20,
+    'bNextRow': 7, 'bBloodPrice': 10, 'bCrescendo': 4,
     # Gatling Fever without its slower walk and lower flee (the Hailstorm Gatling).
     'bSteadyFever': 10,
     # Tier 6 rules: both Walks' trails, traps that go off twice (one mechanic each), and a refused stun, by its seconds.

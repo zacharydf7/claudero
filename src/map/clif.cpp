@@ -11470,7 +11470,8 @@ void clif_parse_WalkToXY(int32 fd, map_session_data *sd)
 	if (sd->sc.getSCE(SC_CLOAKING))
 		skill_check_cloaking(sd, sd->sc.getSCE(SC_CLOAKING));
 	status_change_end(sd, SC_ROLLINGCUTTER); // If you move, you lose your counters. [malufett]
-	status_change_end(sd, SC_CRESCIVEBOLT);
+	if (sd->bonus.crescendo == 0) // bCrescendo keeps its build-up on the move
+		status_change_end(sd, SC_CRESCIVEBOLT);
 	status_change_end(sd, SC_KI_SUL_RAMPAGE);
 
 	pc_delinvincibletimer(sd);

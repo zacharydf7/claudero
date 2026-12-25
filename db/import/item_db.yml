@@ -34669,6 +34669,57 @@ Body:
       bonus bUnboundSpirit,1;
       bonus bHundredBeads,1;
       bonus bFistOfFury,1;
+  - Id: 66003
+    AegisName: Red_Harvest
+    Name: Red Harvest
+    Type: Weapon
+    SubType: 2hSword
+    Weight: 2200
+    Attack: 200
+    Range: 1
+    Jobs:
+      Knight: true
+    Classes:
+      Fourth: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 200
+    Trade:
+      NoSell: true
+    Script: |
+      bonus2 bSkillAtk,"DK_HACKANDSLASHER",10;
+      bonus2 bSkillCooldown,"DK_HACKANDSLASHER",-500;
+      bonus bStr,20;
+      bonus bPow,20;
+      bonus bNextRow,3;
+      bonus bBloodPrice,2;
+  - Id: 66004
+    AegisName: Crescendo
+    Name: Crescendo
+    Type: Weapon
+    SubType: Bow
+    Weight: 1200
+    Attack: 240
+    Range: 5
+    Jobs:
+      Hunter: true
+    Classes:
+      Fourth: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 200
+    Trade:
+      NoSell: true
+    Script: |
+      bonus2 bSkillAtk,"WH_CRESCIVE_BOLT",100;
+      bonus2 bSkillFixedCast,"WH_CRESCIVE_BOLT",-750;
+      bonus bDex,20;
+      bonus bCon,20;
+      bonus bCrescendo,6;
   # Sets, written by deploy/uniques/build.py from deploy/uniques/spec.py.
   - Id: 62022
     AegisName: Brawlers_Bandana

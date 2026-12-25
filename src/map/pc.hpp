@@ -544,6 +544,8 @@ public:
 	uint16 skill_id_old,skill_lv_old;
 	t_tick order_refused_tick;	// when bOrderRefused is ready again
 	t_tick last_hit_tick;	// when they last hit a monster, for bUnnoticed
+	t_tick row_tick;	// when they last used Hack and Slasher, for bNextRow
+	int16 row;	// how many cells farther it reaches now
 	uint16 skill_cast_new;	// the skill just cast, until skill_onskillusage sees its first trigger
 	uint16 skill_id_dance,skill_lv_dance;
 	uint16 skill_id_song, skill_lv_song;
@@ -709,6 +711,9 @@ public:
 		int32 trap_encore; // bTrapEncore: how many more times Firing Trap and Icebound Trap go off
 		int32 order_refused; // bOrderRefused: once every 30 seconds, a status that holds its wearer fails and stuns its source for this long
 		int32 unnoticed; // bUnnoticed: after this many seconds without hitting a monster, only monsters within 3 cells and bosses notice them
+		int32 next_row; // bNextRow: each Hack and Slasher in a row reaches one cell farther, up to this many
+		int32 blood_price; // bBloodPrice: Hack and Slasher takes this % of Max HP instead of SP, and gives 3 AP
+		int32 crescendo; // bCrescendo: Crescive Bolt builds up this many times, and the last bolt goes through everything in line
 		uint32 keystones; // bKeystone: a bit for each Ascendancy keystone held (e_keystone)
 	} bonus;
 	// zeroed vars end here.

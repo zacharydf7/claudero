@@ -235,7 +235,8 @@ export function castCycle(game: Game, status: Status, skill: SkillModel | undefi
   const variable = atLevel(data.cast, level, 0) * statFactor *
     Math.max(0, 1 + (b.get("bVariableCastrate") + b.get("bCastrate") + b.get("bCastrate", skill.name) -
       2 * bragi) / 100) * (buffs.SC_IZAYOI ? 0.5 : 1) * (1 - fairy / 100);
-  const fixed = buffs.SC_IZAYOI ? 0 : atLevel(data.fixedCast, level, 0) * Math.max(0, 1 + b.get("bFixedCastrate") / 100);
+  const fixed = buffs.SC_IZAYOI ? 0 : Math.max(0, atLevel(data.fixedCast, level, 0) + b.get("bSkillFixedCast", skill.name)) *
+    Math.max(0, 1 + b.get("bFixedCastrate") / 100);
   const delay = Math.max(0, atLevel(data.delay, level, 0) + b.get("bSkillDelay", skill.name)) *
     Math.max(0, 1 + (b.get("bDelayrate") - 3 * bragi) / 100);
   const cooldown = Math.max(0, atLevel(data.cooldown, level, 0) + b.get("bSkillCooldown", skill.name));
