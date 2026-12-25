@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { type DbItem, searchByEffect, searchByName } from "../src/database.ts";
+import { type DbItem, loadDatabase, searchByEffect, searchByName } from "../src/database.ts";
+import { monsterPage } from "../src/databaseViews.ts";
 
 const NAMES = ["Little Poring Card", "Poring Card", "Poring", "Drops Card"].map((name) => ({ name }));
 
@@ -34,4 +35,30 @@ test("searchByEffect_ShouldMatchRegexCharactersLiterally_WhenGivenThem", () => {
 
 test("searchByEffect_ShouldFindNothing_WhenGivenAnEmptySearch", () => {
   assert.deepEqual(searchByEffect(ITEMS, "  "), []);
+});
+
+test("monsterPage_ShouldMarkItsZonesOnTheMinimap_WhenItKeepsToPartsOfAMap", () => {
+  const db = loadDatabase();
+  const slime = { ...db.monster.get(31117)!, maps: [["a1_fild01", 10]] as [string, number][],
+    zones: { a1_fild01: [[10, 20, 9, 5, 8], [30, 30, 0, 0, 1]] as [number, number, number, number, number][] } };
+  const body = String(monsterPage(db, slime));
+  // Greenwood Road is 280 by 400 cells, so its minimap leaves 60 cells empty on each side, and y runs up from the
+  // bottom.
+  assert.match(body, /<svg viewBox="0 0 400 400"/);
+  assert.match(body, /<rect x="61" y="374" width="19" height="11" opacity="0.75"/);
+  assert.match(body, /<circle cx="90.5" cy="369.5"/);
+  assert.match(body, /\(1 more spawns anywhere on the map\)/);
+});
+
+test("monsterPage_ShouldLoadItsMinimapsOnlyOnceOpened_WhenItHasZonesOnManyMaps", () => {
+  const db = loadDatabase();
+  // Green Plants have zones on dozens of the Memory Rifts' maps.
+  const body = String(monsterPage(db, db.monster.get(1080)!));
+  assert.match(body, /<summary>Show the \d+ maps<\/summary><template><div class="spawn-maps"><figure/);
+  assert.match(body, /<script>document\.getElementById\("spawn-fold"\)\.addEventListener\("toggle"/);
+});
+
+test("monsterPage_ShouldShowNoMinimap_WhenItSpawnsAllOverItsMaps", () => {
+  const db = loadDatabase();
+  assert.doesNotMatch(String(monsterPage(db, { ...db.monster.get(31117)!, zones: undefined })), /<svg viewBox/);
 });

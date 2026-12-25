@@ -214,5 +214,27 @@ class UniquesTests(unittest.TestCase):
                          'rerun python deploy/database/build.py')
 
 
+class SpawnZoneTests(unittest.TestCase):
+    def test_spawn_zones_should_give_the_middle_and_reach_when_given_the_servers_spawn_lines(self):
+        zones = build.spawn_zones(build.bestiary.monsters())
+        # Greenwood Road's Dew Slimes: a1_fild01,70,88,30,38 spawns them up to 29 and 37 cells away (npc_parse_mob).
+        self.assertIn([70, 88, 29, 37, 29], zones[31117]['a1_fild01'])
+        # A Blue Plant of Memory Rift 1 has a single cell, and Clover Grubs have all of a1_fild05.
+        self.assertIn([95, 128, 0, 0, 1], zones[1079]['a1_rift001'])
+        self.assertNotIn('a1_fild05', zones.get(31118, {}))
+        # Memory Rift 5's Green Plants have a zone inside a wall, so they spawn anywhere.
+        self.assertNotIn('a1_rift005', zones[1080])
+        written = {monster['id']: monster['zones'] for monster in json.loads(
+            build.JSON_OUT.read_text(encoding='utf-8'))['monsters'] if 'zones' in monster}
+        self.assertEqual(written, zones, 'rerun python deploy/database/build.py')
+
+    def test_walk_picture_should_center_the_map_with_north_up_when_it_is_taller_than_wide(self):
+        # Two cells wide and four high; walls (1) and gaps (5) are black, and water (3) can be walked on.
+        picture = build.walk_picture(2, 4, bytes([0, 1, 1, 1, 1, 5, 3, 1]))
+        self.assertEqual(picture.size, (4, 4))
+        walkable = [(x, y) for y in range(4) for x in range(4) if picture.getpixel((x, y))]
+        self.assertEqual(walkable, [(1, 0), (1, 3)])
+
+
 if __name__ == '__main__':
     unittest.main()

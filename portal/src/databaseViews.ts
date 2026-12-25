@@ -476,6 +476,42 @@ function alsoFoundCard(db: Database, you: MonsterYou) {
   </div>` : "";
 }
 
+/** A zone that reaches no farther than this from its middle, in cells, shows as a dot, or it would be hard to see. */
+const DOT_REACH = 4;
+/** A monster with zones on more maps than this, such as the plants in the Memory Rifts, keeps them folded away, and
+ * their pictures only load when they're opened. */
+const SPAWN_MAPS_OPEN = 6;
+
+/** A minimap with the parts of the map a monster spawns in marked on it, the more monsters to a cell the stronger, and
+ * only over ground it can stand on; nothing for a map it spawns all over. `n` is how many of it the map has. */
+function spawnMap(monster: DbMonster, place: DbMap, n: number) {
+  const zones = monster.zones?.[place.map];
+  if (!zones || !place.minimap || !place.size) return "";
+  const [width, height] = place.size;
+  // The minimap is square, with the map in the middle.
+  const side = Math.max(width, height);
+  const [left, top] = [(side - width) / 2, (side - height) / 2];
+  const shapes = zones.map(([x, y, xReach, yReach, amount]) => ({ x: left + x, y: top + height - 1 - y, xReach, yReach,
+    crowding: amount / ((2 * xReach + 1) * (2 * yReach + 1)) }));
+  const dots = shapes.filter(({ xReach, yReach }) => xReach <= DOT_REACH && yReach <= DOT_REACH);
+  const areas = shapes.filter((shape) => !dots.includes(shape));
+  const most = Math.max(...areas.map(({ crowding }) => crowding));
+  const anywhere = n - zones.reduce((sum, zone) => sum + zone[4], 0);
+  const mask = `walk-${place.map}`;
+  return html`<figure class="spawn-map">
+    <svg viewBox="0 0 ${side} ${side}" role="img" aria-label="Where ${monster.name} spawns on ${place.name}">
+      <mask id="${mask}"><image href="/img/walk/${place.map}.png" width="${side}" height="${side}"/></mask>
+      <image href="/img/map/${place.minimap}.webp" width="${side}" height="${side}"/>
+      <g mask="url(#${mask})">${areas.map((s) => html`<rect x="${s.x - s.xReach}" y="${s.y - s.yReach}" width="${
+        2 * s.xReach + 1}" height="${2 * s.yReach + 1}" opacity="${
+        (0.35 + 0.4 * Math.sqrt(s.crowding / most)).toFixed(2)}"/>`)}</g>
+      ${dots.map((s) => html`<circle cx="${s.x + 0.5}" cy="${s.y + 0.5}" r="${side / 60}"/>`)}
+    </svg>
+    <figcaption>${mapLink(place)}${anywhere > 0 ? html` <span class="muted">(${anywhere} more ${
+      anywhere === 1 ? "spawns" : "spawn"} anywhere on the map)</span>` : ""}</figcaption>
+  </figure>`;
+}
+
 /** A monster's page. Signed in, it also shows the account's kills, a character's chances and the account's drops.
  * Each of its `slow` spawns shows how long it takes to come back and whether it's alive now. */
 export function monsterPage(db: Database, monster: DbMonster, you: MonsterYou | null = null, seen: Seen = SHOWN,
@@ -489,6 +525,8 @@ export function monsterPage(db: Database, monster: DbMonster, you: MonsterYou | 
     const place = db.place.get(map);
     return place ? [{ place, n, spawn: slow.spawns.find((s) => s.map === map && s.mob === monster.id) }] : [];
   });
+  const spawnMaps = places.map(({ place, n }) => spawnMap(monster, place, n)).filter(Boolean);
+  const spawnGrid = html`<div class="spawn-maps">${spawnMaps}</div>`;
   return html`${entrySearch("monsters")}<div class="card">
     <div class="db-head">
       ${monsterPicture(monster, "large")}
@@ -529,6 +567,15 @@ export function monsterPage(db: Database, monster: DbMonster, you: MonsterYou | 
           ? `${spawn.amount} of them ${spawn.amount > 1 ? "come" : "comes"}` : "comes"} back in ${waitText(spawn)} ·
         ${respawnStatus(spawn, slow.timers)}` : ""}${riftPill(db, place.map)}</li>`)}</ul>`
       : html`<p class="muted">It doesn't spawn on the server's maps.</p>`}
+    ${spawnMaps.length ? html`<h3>Where to look</h3>
+      <p class="muted">On these maps, it spawns in the parts marked in pink. Within each map, the stronger the pink, the
+        more crowded that part is. A dot marks a small spot.</p>
+      ${spawnMaps.length > SPAWN_MAPS_OPEN ? html`<details id="spawn-fold"><summary>Show the ${
+        spawnMaps.length} maps</summary><template>${spawnGrid}</template></details>
+        <script>document.getElementById("spawn-fold").addEventListener("toggle", ({ target }) => {
+          const maps = target.querySelector("template");
+          if (maps) maps.replaceWith(maps.content);
+        });</script>` : spawnGrid}` : ""}
     ${places.some(({ spawn }) => spawn) ? html`<script>${raw(RESPAWN_SCRIPT)}</script>` : ""}
   </div>`;
 }

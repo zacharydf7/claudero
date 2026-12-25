@@ -336,6 +336,12 @@ href='%23w' transform='matrix(-1 0 0 1 64 0)'/%3E%3Cpath d='M32 6l4 6-4 6-4-6Z'/
   .db-large { max-width: 160px; max-height: 160px; }
   .db-picture { width: 75px; height: 100px; }
   .db-minimap { width: 200px; height: 200px; border-radius: 8px; border: 1px solid var(--line); }
+  .spawn-maps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 1rem; }
+  .spawn-map { margin: 0; }
+  .spawn-map svg { display: block; width: 100%; border-radius: 8px; border: 1px solid var(--line); }
+  .spawn-map rect, .spawn-map circle { fill: #ff30c8; }
+  .spawn-map circle { stroke: #fff; stroke-width: 1.5; }
+  .spawn-map figcaption { margin-top: .35rem; font-size: .9rem; }
   .db-head { display: flex; gap: 1.25rem; align-items: flex-start; flex-wrap: wrap; }
   .db-head > div { flex: 1; min-width: 240px; }
   table.data td.pic { width: 48px; text-align: center; }

@@ -61,6 +61,9 @@ export type DbMonster = {
   class?: string;
   /** [map, how many] for each map it spawns on, most first; 0 for an instance's boss, which its script spawns. */
   maps: [string, number][];
+  /** For each map with spawns that keep it to a part of the map, those parts: [x, y, x reach, y reach, how many], the
+   * middle cell and how many cells each way from it. */
+  zones?: Record<string, [number, number, number, number, number][]>;
   /** The monster whose picture it shows, under /img. */
   picture?: number;
 };
@@ -73,6 +76,8 @@ export type DbMap = {
   /** [monster ID, how many], most first. */
   monsters: [number, number][];
   minimap?: string;
+  /** Its width and height in cells, on maps with spawn zones. */
+  size?: [number, number];
 };
 
 /** An act's areas, [map, name] in the order of their bits in #A<act>Reached, its waypoints' maps in the order of

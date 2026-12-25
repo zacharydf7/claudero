@@ -5,8 +5,9 @@
   rotation opens them;
 - deploy/generated/images/: the pictures those pages show, from the game client: item icons (item/<id>.png) and
   pictures (picture/<id>.webp), cards' full art (card/<id>.webp, for the album binder, #137), monsters
-  (monster/<id>.png), minimaps (map/<name>.webp) and class icons (class/<class ID>.png). Items or monsters that look
-  alike share the picture named after the first of them. deploy/database/publish.sh uploads them to the server.
+  (monster/<id>.png), minimaps (map/<name>.webp), the ground monsters can stand on in maps with spawn zones
+  (walk/<map>.png, #270) and class icons (class/<class ID>.png). Items or monsters that look alike share the picture
+  named after the first of them. deploy/database/publish.sh uploads them to the server.
 
 Drop chances are scaled by the battle settings and places come from the hunt planner's tables (deploy/hunt/build.py).
 Each monster's rolls keep its regular drops one roll each, with the rate out of 10000 and a 1 for the uniques loot.txt
@@ -22,6 +23,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import yaml
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'deploy'))
@@ -29,6 +31,7 @@ from translation import translation_files  # noqa: E402
 
 from client import Client  # noqa: E402
 from maps import BAND_RIFTS, CLASSIC, RIFTS, rift_name  # noqa: E402
+from stars.build import map_cells  # noqa: E402
 
 
 def _module(name, path):
@@ -152,6 +155,45 @@ def minimap_names():
             if key.startswith(prefix) and value.startswith(prefix)}
 
 
+# Cells nobody can stand on: walls and gaps.
+BLOCKED = {1, 5}
+
+
+def walkable_near(map_name, x, y, x_reach, y_reach):
+    """Whether a monster can stand anywhere within reach of a cell."""
+    width, height, cells = map_cells(map_name)
+    return any(cells[cy * width + cx] not in BLOCKED for cy in range(max(y - y_reach, 0), min(y + y_reach + 1, height))
+               for cx in range(max(x - x_reach, 0), min(x + x_reach + 1, width)))
+
+
+def spawn_zones(mobs):
+    """{monster ID: {map: [[x, y, x reach, y reach, how many], ...]}}: the parts of a map that spawn lines keep a
+    monster to, as the cell in the middle and how many cells each way from it (npc_parse_mob). A line for the whole map
+    has none, and neither does one with nowhere to stand, which the map server spreads over the whole map too."""
+    zones = defaultdict(lambda: defaultdict(list))
+    for path in bestiary.loaded_files('npc/scripts_custom.conf', set()):
+        for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
+            m = bestiary.SPAWN.match(line)
+            if not m or int(m[2]) not in mobs:
+                continue
+            x, y, *spans = (int(n) for n in m[0].split('\t')[0].split(',')[1:])
+            x_reach, y_reach = (max(span - 1, 0) for span in spans or (0, 0))
+            if (x or y) and walkable_near(m[1], x, y, x_reach, y_reach):
+                zones[int(m[2])][m[1]].append([x, y, x_reach, y_reach, int(m[3])])
+    return zones
+
+
+def walk_picture(width, height, cells):
+    """A map's cells as its minimap shows them, centered in a square with a pixel for each cell: white where a monster
+    can stand and black elsewhere."""
+    ground = Image.new('1', (width, height))
+    ground.putdata([0 if cells[y * width + x] in BLOCKED else 1 for y in reversed(range(height)) for x in range(width)])
+    side = max(width, height)
+    picture = Image.new('1', (side, side))
+    picture.paste(ground, ((side - width) // 2, (side - height) // 2))
+    return picture
+
+
 # The larger pictures, without sharp edges or transparency to keep, go out as lossy WebP: minimaps are 84 MB as PNG.
 LOSSY = {'picture', 'card', 'map'}
 
@@ -181,6 +223,7 @@ def main():
     items, by_aegis = hunt.item_table()
     mobs = bestiary.monsters()
     spawns = hunt.spawn_table(mobs)
+    zones = spawn_zones(mobs)
     place = hunt.place_finder()
     settings = hunt.battle_settings()
     info = item_info()
@@ -218,6 +261,8 @@ def main():
                  'size': mob.get('Size', 'Small'), 'kind': 'mvp' if mvp else 'boss' if bestiary.is_boss(mob) else
                  'normal', 'speed': mob.get('WalkSpeed', 150), 'drops': [], 'rolls': [],
                  'maps': sorted(([m, n] for m, n in mob_maps.get(mob_id, {}).items()), key=lambda p: (-p[1], p[0]))}
+        if mob_id in zones:
+            entry['zones'] = zones[mob_id]
         if has_picture:
             entry['picture'] = look
         if mob.get('Class', 'Normal') != 'Normal':
@@ -283,12 +328,17 @@ def main():
             on_map[map_name][mob_id] += amount
     minimaps = minimap_names()
     map_names = {key.removesuffix('.rsw'): name for key, name in maps.read_table('mapnametable.txt').items()}
+    zoned = {map_name for by_map in zones.values() for map_name in by_map}
     places = []
     for map_name, amounts in sorted(on_map.items()):
         entry = dict(place(map_name), monsters=sorted(([i, n] for i, n in amounts.items()), key=lambda p: -p[1]))
         minimap = minimaps.get(map_name, map_name)
         if save(client.minimap(minimap), 'map', minimap, written):
             entry['minimap'] = minimap
+        if map_name in zoned:
+            width, height, cells = map_cells(map_name)
+            entry['size'] = [width, height]
+            save(walk_picture(width, height, cells), 'walk', map_name, written)
         places.append(entry)
 
     for class_id, icon in client.class_icons().items():
