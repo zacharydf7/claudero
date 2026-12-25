@@ -8005,6 +8005,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61655] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^C2386BTier 6 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Silver Cloche",
+		identifiedResourceName = "미러쉴드",
+		identifiedDescriptionName = { "^C2386BTier 6 Empyrean Unique^000000", "Whatever is under it, the staff have learned not to ask.", "^C47A00All stats +11, ATK +11%, MATK +11%^000000", "^C47A00Monsters farther than 3 cells away don't notice you until you attack. 5 seconds after you last hit a monster, this works again. Bosses always notice^000000", "^2E8B57At +15: 2 seconds^000000", "^C47A00Tier bonus: Max HP +1%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 170^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 185^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 4,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -32113,6 +32124,39 @@ tbl_custom = {
 		identifiedDescriptionName = { "^C2386BTier 6 Empyrean Unique^000000", "They know what it does to them. They come anyway.", "^C47A00All stats +11, ATK +11%, MATK +11%^000000", "^C47A00When you're hit, a 10% chance to leave a light where you stand for 3 seconds, at most once every 8 seconds. Up to 8 monsters within 5 cells go for it instead of you. Bosses are immune^000000", "^2E8B57At +15: 5 seconds^000000", "^C47A00Tier bonus: All stats +4^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 185^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 2,
 		ClassNum = 0,
+		costume = false
+	},
+	[686551] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^C2386BTier 6 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Silver Cloche",
+		identifiedResourceName = "미러쉴드",
+		identifiedDescriptionName = { "^C2386BTier 6 Empyrean Unique^000000", "Whatever is under it, the staff have learned not to ask.", "^C47A00All stats +11, ATK +11%, MATK +11%^000000", "^C47A00Monsters farther than 3 cells away don't notice you until you attack. 5 seconds after you last hit a monster, this works again. Bosses always notice^000000", "^2E8B57At +15: 2 seconds^000000", "^C47A00Tier bonus: Max HP +1%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 170^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 185^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 4,
+		costume = false
+	},
+	[686552] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^C2386BTier 6 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Silver Cloche",
+		identifiedResourceName = "미러쉴드",
+		identifiedDescriptionName = { "^C2386BTier 6 Empyrean Unique^000000", "Whatever is under it, the staff have learned not to ask.", "^C47A00All stats +11, ATK +11%, MATK +11%^000000", "^C47A00Monsters farther than 3 cells away don't notice you until you attack. 5 seconds after you last hit a monster, this works again. Bosses always notice^000000", "^2E8B57At +15: 2 seconds^000000", "^C47A00Tier bonus: Max HP +1%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 170^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 185^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 4,
+		costume = false
+	},
+	[686553] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^C2386BTier 6 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Silver Cloche",
+		identifiedResourceName = "미러쉴드",
+		identifiedDescriptionName = { "^C2386BTier 6 Empyrean Unique^000000", "Whatever is under it, the staff have learned not to ask.", "^C47A00All stats +11, ATK +11%, MATK +11%^000000", "^C47A00Monsters farther than 3 cells away don't notice you until you attack. 5 seconds after you last hit a monster, this works again. Bosses always notice^000000", "^2E8B57At +15: 2 seconds^000000", "^C47A00Tier bonus: Max HP +1%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 170^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 185^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 3,
+		ClassNum = 4,
 		costume = false
 	},
 	[681921] = {

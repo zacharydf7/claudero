@@ -876,6 +876,7 @@
 	export_constant2("bTrapEncore", SP_TRAP_ENCORE);
 	export_constant2("bOrderRefused", SP_ORDER_REFUSED);
 	export_constant2("bKeystone", SP_KEYSTONE);
+	export_constant2("bUnnoticed", SP_UNNOTICED);
 
 	/* equip indices */
 	export_constant(EQI_COMPOUND_ON);

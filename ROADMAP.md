@@ -35,7 +35,7 @@ item on the board.
   Heart (levels 185 to 200): the Unlit Forge, a line of machines players break piece by piece, the Restless Hall, where
   the dead leave their weapons standing and sit down to a truce, and the Heart itself, whose doors turn over when a player
   strikes an anvil, with their bosses, the whole story, four side quests, a hat and the sixth re-forging step, then the
-  Water Garden as a Memory Instance.
+  Water Garden and the Villa of Deception as Memory Instances.
 
 ## Next
 

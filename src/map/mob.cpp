@@ -1717,9 +1717,15 @@ static int32 mob_ai_sub_hard_activesearch(block_list *bl,va_list ap)
 	const block_list* seen = bl->type == BL_PC ? bl : battle_get_master(bl);
 
 	if (seen != nullptr && seen->type == BL_PC) {
-		const status_change_entry* rule = static_cast<const map_session_data*>(seen)->sc.getSCE(SC_RELIC_RULE);
+		const map_session_data* sd = static_cast<const map_session_data*>(seen);
+		const status_change_entry* rule = sd->sc.getSCE(SC_RELIC_RULE);
 
 		if (rule != nullptr && rule->val1 & (32 | 64))
+			return 0;
+
+		// Custom: the Silver Cloche (bUnnoticed) hides its wearer from afar until they attack
+		if (sd->bonus.unnoticed > 0 && DIFF_TICK(gettick(), sd->last_hit_tick) >= sd->bonus.unnoticed * 1000 &&
+			!check_distance_bl(md, bl, 3) && !status_has_mode(&md->status, MD_STATUSIMMUNE))
 			return 0;
 	}
 
@@ -3281,6 +3287,8 @@ void mob_damage(mob_data *md, block_list *src, int32 damage)
 	if (src != nullptr) { //Store total damage...
 		//Log damage
 		mob_log_damage(md, src, static_cast<int64>(damage));
+		if (map_session_data* sd = BL_CAST(BL_PC, src); sd != nullptr)
+			sd->last_hit_tick = gettick();
 	}
 
 	mob_elite_damaged(*md);
@@ -7766,7 +7774,8 @@ bool MapDropDatabase::parseDrop( const ryml::NodeRef& node, std::unordered_map<u
 	if( this->nodeExists( node, "Rate" ) ){
 		uint32 rate;
 
-		if( !this->asUInt32Rate( node, "Rate", rate, 100000 ) ){
+		// asUInt32Rate refuses the 0 that turns a drop off.
+		if( !this->asUInt32( node, "Rate", rate ) ){
 			return false;
 		}
 

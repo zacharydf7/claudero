@@ -4694,6 +4694,15 @@
    "sure": 14.5
   },
   {
+   "item": 61655,
+   "name": "Silver Cloche",
+   "kind": "exclusive",
+   "source": "Twisted God Freyja (L197), 2.00% a kill, once a run",
+   "median": 8.46,
+   "p90": 27.55,
+   "sure": 14.5
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",
@@ -4827,6 +4836,13 @@
    "item": 61654,
    "name": "Mothlight Brooch",
    "instance": "Water Garden",
+   "clears": 60,
+   "hours": 14.5
+  },
+  {
+   "item": 61655,
+   "name": "Silver Cloche",
+   "instance": "Villa of Deception",
    "clears": 60,
    "hours": 14.5
   }

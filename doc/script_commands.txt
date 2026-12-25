@@ -8957,6 +8957,7 @@ If <Line_ID> is defined (positive number, default 0) the monster will say the me
 in mob_chat_db.yml when casting the skill.
 
 If <ignore_range> is true, the unit will ignore the skill range defined by the database. The default value is false.
+For 'unitskillusepos', walls between the unit and the position are ignored then, too.
 Attention! this setting does not work for all skills.
 
 ---------------------------------------

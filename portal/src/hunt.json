@@ -49086,6 +49086,29 @@
    ]
   },
   {
+   "id": 61655,
+   "name": "Silver Cloche",
+   "kind": "unique",
+   "tier": 6,
+   "monsters": [
+    {
+     "name": "Twisted God Freyja",
+     "level": 197,
+     "chance": 2.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "1@advs",
+       "name": "the Villa of Deception",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

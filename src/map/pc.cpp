@@ -4370,6 +4370,10 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.order_refused = max(sd->bonus.order_refused, val);
 			break;
+		case SP_UNNOTICED: // bonus bUnnoticed,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.unnoticed = val;
+			break;
 		case SP_KEYSTONE: // bonus bKeystone,n;
 			if (sd->state.lr_flag == LR_FLAG_ARROW || val < 0 || val >= KEY_MAX)
 				break;

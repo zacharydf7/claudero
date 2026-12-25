@@ -247,6 +247,8 @@ finding them is the quest. You'll have to beat the Heart to get through after hi
   and for Elements in the Forge's Heart.
 - **The Water Garden:** the Wyrm Hunter in Skyreach opens it as a [Memory Instance](/guide/rifts) from level 185. Every
   clear pays materials for Brewing, and its [relics](/guide/relics) buy the Mothlight Brooch.
+- **The Villa of Deception:** another Memory Instance, from level 190. Every clear pays materials for Runes, and its
+  relics buy the Silver Cloche.
 - **Two dishes** at Skyreach's [Camp Cook](/guide/camp), once you've finished Down the Line: Ashproof broth against Fire
   and burning, and Hearth loaf for natural recovery. They take materials from the first two maps.
 - **A hat:** the [Hatter](/guide/hatter) in Skyreach sews a Small Loud Heart, once you've finished The Last Order.

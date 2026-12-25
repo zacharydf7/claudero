@@ -543,6 +543,7 @@ public:
 	bool skillitem_keep_requirement;
 	uint16 skill_id_old,skill_lv_old;
 	t_tick order_refused_tick;	// when bOrderRefused is ready again
+	t_tick last_hit_tick;	// when they last hit a monster, for bUnnoticed
 	uint16 skill_cast_new;	// the skill just cast, until skill_onskillusage sees its first trigger
 	uint16 skill_id_dance,skill_lv_dance;
 	uint16 skill_id_song, skill_lv_song;
@@ -707,6 +708,7 @@ public:
 		int32 split_trail; // bSplitTrail: Fire Walk and Electric Walk each leave the other's trail too
 		int32 trap_encore; // bTrapEncore: how many more times Firing Trap and Icebound Trap go off
 		int32 order_refused; // bOrderRefused: once every 30 seconds, a status that holds its wearer fails and stuns its source for this long
+		int32 unnoticed; // bUnnoticed: after this many seconds without hitting a monster, only monsters within 3 cells and bosses notice them
 		uint32 keystones; // bKeystone: a bit for each Ascendancy keystone held (e_keystone)
 	} bonus;
 	// zeroed vars end here.

@@ -575,5 +575,36 @@
    }
   ],
   "hats": []
+ },
+ {
+  "instance": "Villa of Deception",
+  "guide": "Wyrm Hunter in Skyreach",
+  "boss": 21317,
+  "bossLevel": 197,
+  "run": "Mem13",
+  "pays": [
+   1000405,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 1000405,
+    "dust": 5,
+    "perClear": 3
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61655,
+    "price": [
+     [
+      1000405,
+      180
+     ]
+    ]
+   }
+  ],
+  "hats": []
  }
 ]

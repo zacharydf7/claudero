@@ -3,6 +3,7 @@ import importlib.util
 import json
 import re
 import unittest
+import zlib
 from pathlib import Path
 
 import yaml
@@ -117,6 +118,13 @@ class RelicTests(unittest.TestCase):
                 self.assertEqual(len(uniques), 1)
                 self.assertEqual(chances.get(uniques[0]), 200)
 
+    def test_caches_should_offer_no_mvps_card_when_they_hold_the_monsters_cards(self):
+        mvps = {str(mob['Id']) for mob in relics.hunt.load('db/re/mob_db.yml') if (mob.get('Modes') or {}).get('Mvp')}
+
+        for instance, cards in zip(tables()['MemName$'], tables()['MemCards$'], strict=True):
+            with self.subTest(instance):
+                self.assertEqual(mvps & set(cards.split(',')), set())
+
     def test_tower_should_cut_every_direct_mvp_spawns_drops_when_it_is_not_the_last_boss(self):
         script = (ROOT / 'npc/instances/EndlessTower.txt').read_text(encoding='utf-8')
         mvps = {mob['Id'] for mob in relics.hunt.load('db/re/mob_db.yml') if (mob.get('Modes') or {}).get('Mvp')}
@@ -144,7 +152,7 @@ class RelicTests(unittest.TestCase):
                      'instances/NydhoggsNest', 're/instances/BangungotHospital', 're/instances/OldGlastHeim',
                      're/instances/BuwayaCave', 're/instances/MalangdoCulvert', 're/instances/HorrorToyFactory',
                      're/instances/IsleOfBios', 're/instances/SkyFortress', 're/instances/TempleOfDemonGod',
-                     're/instances/WaterGarden'):
+                     're/instances/WaterGarden', 're/instances/VillaofDeception'):
             text = (ROOT / f'npc/{path}.txt').read_text(encoding='utf-8')
             exits.update(re.findall(r'\b(?:instance_warpall|warp)\s*\(?\s*"([a-z]\w*)"|\twarp2?\t[^\t\n]*\t\d+,\d+,([a-z]\w*),', text))
         exits = {a or b for a, b in exits}
@@ -295,13 +303,67 @@ class RelicTests(unittest.TestCase):
         self.assertEqual(tables()['MemBoss'][garden], '20668')
         self.assertLess(spawn.index("setunitdata 'boss_id, UMOB_KILLEVENT, 1;"), spawn.index('"::OnSlave"'))
 
-    def test_gran_papilia_should_have_no_earthquake_when_she_fights(self):
-        rows = [line for line in (ROOT / 'db/import/mob_skill_db.txt').read_text(encoding='utf-8').splitlines()
-                if line.startswith('20668,')]
+    def test_freyja_should_run_the_kill_hooks_when_she_spawns_in_the_villa(self):
+        script = (ROOT / 'npc/re/instances/VillaofDeception.txt').read_text(encoding='utf-8')
+        villa = tables()['MemName$'].index('Villa of Deception')
 
-        self.assertEqual(rows[0].split(',')[1], 'clear')
-        self.assertGreater(len(rows), 5)
-        self.assertNotIn('NPC_EARTHQUAKE', ''.join(rows))
+        self.assertIn(f"'freyja_id = {tables()['MemBoss'][villa]};", script)
+        self.assertIn("setunitdata 'freyja_gid, UMOB_KILLEVENT, 1;", script)
+
+    def test_schulangs_storm_should_reach_the_whole_hall_when_every_lane_is_struck(self):
+        script = (ROOT / 'npc/re/instances/VillaofDeception.txt').read_text(encoding='utf-8')
+        storm = script[script.index('.@spared = rand(5);'):script.index('sleep 400;')]
+        rows = [int(y) for y in re.search(r'setarray \.@row, ([\d, ]+);', storm)[1].split(',')]
+        lanes, west, apart = map(int, re.search(r'\.@lane < (\d+);.*, (\d+) \+ (\d+) \* \.@lane,', storm,
+            re.S).groups())
+        width, _, cells = module('maps', 'deploy/maps.py').read_cache(ROOT / 'db/map_cache.dat')['1@advs']
+        cells = zlib.decompress(cells)
+        hall = {(x, y) for x in range(105, 145) for y in range(269, 310) if cells[y * width + x] != 1}
+
+        def open_between(start, end):
+            """path_search_long in src/map/path.cpp: whether no wall stands between two cells."""
+            (x, y), (x1, y1) = sorted((start, end))
+            dx, dy, wx, wy = x1 - x, y1 - y, 0, 0
+            weight = max(dx, abs(dy))
+            while (x, y) != (x1, y1):
+                if (x, y) not in hall:
+                    return False
+                wx, wy = wx + dx, wy + dy
+                if wx >= weight:
+                    wx, x = wx - weight, x + 1
+                if wy >= weight:
+                    wy, y = wy - weight, y + 1
+                elif wy < 0:
+                    wy, y = wy + weight, y - 1
+            return True
+
+        # The server puts no storm on a wall cell. The others reach 2 cells each way, but not past a wall.
+        struck = {(x + dx, y + dy) for x in range(west, west + apart * lanes, apart) for y in rows if (x, y) in hall
+                  for dx in range(-2, 3) for dy in range(-2, 3) if open_between((x, y), (x + dx, y + dy))}
+
+        self.assertEqual(len(rows), int(re.search(r'\.@i < (\d+);', storm)[1]))
+        self.assertGreater(len(hall), 700)
+        self.assertEqual(hall - struck, set())
+
+    def test_last_bosses_should_have_no_earthquake_when_they_fight_in_the_forges_heart(self):
+        rows = (ROOT / 'db/import/mob_skill_db.txt').read_text(encoding='utf-8').splitlines()
+        for name, boss in (('Gran Papilia', '20668,'), ('Twisted God Freyja', '21317,')):
+            with self.subTest(name):
+                own = [row for row in rows if row.startswith(boss)]
+
+                self.assertEqual(own[0].split(',')[1], 'clear')
+                self.assertGreater(len(own), 5)
+                self.assertNotIn('NPC_EARTHQUAKE', ''.join(own))
+
+    def test_villa_should_give_none_of_its_official_map_drops_when_a_monster_falls(self):
+        official, ours = ({(entry['Monster'], drop['Index']): drop['Rate'] for entry in next(
+            area for area in yaml.safe_load((ROOT / path).read_text(encoding='utf-8'))['Body']
+            if area['Map'] == '1@advs')['SpecificDrops'] for drop in entry['Drops']}
+            for path in ('db/re/map_drops.yml', 'db/import/map_drops.yml'))
+        normal = {key for key in official if not key[0].endswith('_L')}
+
+        self.assertGreater(len(normal), 40)
+        self.assertEqual({key for key in normal if ours.get(key) != 0}, set())
 
     def test_gran_papilias_butterflies_should_burn_in_the_lights_when_they_reach_their_own(self):
         script = (ROOT / 'npc/re/instances/WaterGarden.txt').read_text(encoding='utf-8')
@@ -320,13 +382,14 @@ class RelicTests(unittest.TestCase):
         self.assertIn(f'MOBID_MOTHLIGHT = {light},', (ROOT / 'src/map/mob.hpp').read_text(encoding='utf-8'))
         self.assertIn(f'summon("Mothlight", {light},', (ROOT / 'npc/custom/uniques.txt').read_text(encoding='utf-8'))
 
-    def test_water_garden_should_pay_a_trade_when_the_forges_heart_has_no_rich_spot_for_it(self):
+    def test_forges_heart_instances_should_pay_a_trade_when_the_area_has_no_rich_spot_for_it(self):
         table = tables()
         trades = items_build.bodies('trades.txt')['Trades']
         rich = dict(zip(items_build.array(trades, '$@RichMap$'), items_build.array(trades, '$@RichTrade'), strict=True))
         without = {'0'} | {str(rich[name]) for name in ('a5_works', 'a5_beds', 'a5_heart')}
 
-        self.assertNotIn(table['MemTrade'][table['MemName$'].index('Water Garden Hard')], without)
+        for name in ('Water Garden Hard', 'Villa of Deception'):
+            self.assertNotIn(table['MemTrade'][table['MemName$'].index(name)], without, name)
         self.assertIn("callfunc \"F_MemTradePay\", $@MemTrade[.@i];", SCRIPT.read_text(encoding='utf-8'))
 
     def test_gates_should_each_be_a_real_quest_when_an_instance_waits_for_one(self):

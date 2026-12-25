@@ -6,9 +6,8 @@
 //- The function to drop an item with random option is defined in re/other/glocal_npc2.txt
 // Notes:
 //   Some of the setting can be modified in 'Optional settings'.
-//   The monster inside the hard mode are using relieve level 10 (-99% damages).
-//   Change it if you think the player damage are too low, this level is a workaround but the damages
-//   on the mobs are lower in hard mode than in normal on official. The level is 9 on official.
+//= The changes marked Custom fit the normal mode to one player, as a Memory Instance (npc/custom/memory_instances.txt,
+//= #237). Nothing opens the advanced mode, so they don't leave it as it was.
 //===== Changelogs: ==========================================
 //= 1.0 First version. [Capuche]
 //============================================================
@@ -140,7 +139,6 @@ OnInstanceInit:
 	'map_advs$ = instance_mapname("1@advs");
 
 	// variables step 1
-	'sw_timer = 0;
 	deletearray 'sw[0], 2;
 
 	// variables step 3
@@ -152,15 +150,11 @@ OnInstanceInit:
 	// Optional settings
 	//--------------------------------------------
 
-	// Number minimum of reaper spawn on step 3
-	'min_reaper = 3;
-
 	// Setting according to the mode
 	if (instance_live_info(ILI_NAME) == "Villa of Deception Advanced") {
 		'advs_difficult = 1;
 		'sanare_id = 21377;	// EP18_MD_SANARE_L
 		'hunter_id = 21378;	// EP18_MD_HEARTHUNTER_L
-		'monster_relieve = 10;	// need check but the damages are very low compared to normal mode
 
 		// Total of monster to kill in step 1, 2, 3
 		'total_monster_step_1 = 80;
@@ -183,7 +177,6 @@ OnInstanceInit:
 		'advs_difficult = 0;
 		'sanare_id = 21318;	// EP18_MD_SANARE_R
 		'hunter_id = 21319;	// EP18_MD_HEARTHUNTER_R2
-		'monster_relieve = 9;
 
 		// Total of monster to kill in step 1, 2, 3
 		'total_monster_step_1 = 35;
@@ -214,8 +207,7 @@ OnInstanceInit:
 	}
 	'total_reaper = min(.@max_reaper, 'size_reaper);
 
-	// number total of food necessary to reduce the number of reaper to 'min_reaper
-	'max_food = ('total_reaper * 2) - ('min_reaper * 2);
+	'coming = 0;	// Custom: the monsters on their way in
 
 	// debug
 	'total_monster_step_1 = max('init_monster_step_1, 'total_monster_step_1);
@@ -256,6 +248,56 @@ OnInstanceInit:
 
 	donpcevent instance_npcname("#advs_step_1") + "::OnStart";
 	end;
+}
+
+// F_VillaMarks <map>, <x>, <y>{, <x>, <y>...}: Custom: marks where to go next on the minimap of everyone inside, up to
+// five places, and takes the last marks off. Whoever comes back in gets them from #vd_guide.
+function	script	F_VillaMarks	{
+	for (.@i = 1; .@i <= 5; .@i++) {
+		'mark_x[.@i] = getarg(2 * .@i - 1, 0);
+		'mark_y[.@i] = getarg(2 * .@i, 0);
+		viewpointmap getarg(0), 'mark_x[.@i] ? 1 : 2, 'mark_x[.@i], 'mark_y[.@i], .@i, 0x00FF00;
+	}
+	return;
+}
+
+// Custom: tells players what each part asks of them.
+1@advs,111,19,0	script	#vd_guide	HIDDEN_WARP_NPC,3,3,{
+	end;
+OnTouch:
+	if ('advs_step) {
+		for (.@i = 1; .@i <= 5; .@i++) {
+			if ('mark_x[.@i])
+				viewpoint 1, 'mark_x[.@i], 'mark_y[.@i], .@i, 0x00FF00;
+		}
+		if ('advs_step == 1)
+			callsub S_Hall, bc_self;
+		else if ('advs_step == 2)
+			callsub S_Garden, bc_self;
+		end;
+	}
+	if (!'sw[0])
+		viewpoint 1, 67, 182, 1, 0x00FF00;
+	if (!'sw[1])
+		viewpoint 1, 180, 182, 2, 0x00FF00;
+	announce "Free the two souls at the far ends of the west and east hallways. Each patrol you touch takes 15% of " +
+		"your max HP.", bc_self, 0xFFFF99;
+	end;
+OnHall:
+	sleep 4000;
+	callsub S_Hall, bc_map | bc_npc;
+	end;
+OnGarden:
+	callsub S_Garden, bc_map | bc_npc;
+	end;
+S_Hall:
+	announce "Clear the dining hall. Each dish you eat there makes you sick for 30 seconds, but takes 3 Plagues of " +
+		"Corruption out of the garden beyond.", getarg(0), 0xFFFF99;
+	return;
+S_Garden:
+	announce "The way to the garden is open. " + 'total_reaper + " Plagues of Corruption move around in it every 10 " +
+		"seconds. Keep off them!", getarg(0), 0xFFFF99;
+	return;
 }
 
 // Entrance
@@ -302,20 +344,20 @@ OnStart:
 	end;
 	
 OnMobDead:
-	if ('mob_to_respawn > 0)
-		'mob_to_respawn--;
+	// Custom: each one that's still to come takes a fallen one's place, so the count below is right.
 	initnpctimer;
+	if ('mob_to_respawn < 1)
+		end;
+	'mob_to_respawn--;
+	'coming++;
 	sleep 2000;
-	if ('advs_step == 0 && 'mob_to_respawn > 0) {
-		if ('mob_to_respawn > 0)
-			callsub( S_Spawn );
-		if ('mob_to_respawn > 1)
-			callsub( S_Spawn );
-	}
+	'coming--;
+	if ('advs_step == 0)
+		callsub( S_Spawn );
 	end;
 OnTimer2000:
 	stopnpctimer;
-	.@alive = mobcount('map_advs$, instance_npcname("#advs_step_1") + "::OnMobDead");
+	.@alive = mobcount('map_advs$, instance_npcname("#advs_step_1") + "::OnMobDead") + 'mob_to_respawn + 'coming;
 	mapannounce 'map_advs$, "Number of monsters left: " + .@alive, bc_map, 0xAAAAFF;
 	end;
 S_Spawn:
@@ -331,7 +373,6 @@ S_Spawn:
 		areamonster 'map_advs$,63,89,184,101,"--en--",.@mob_id,1, .@label$;
 	else
 		areamonster 'map_advs$,184,89,174,182,"--en--",.@mob_id,1, .@label$;
-	unitskilluseid $@mobid[0], 771, 'monster_relieve;	// NPC_RELIEVE_ON
 	return;
 }
 
@@ -347,7 +388,7 @@ S_Spawn:
 		end;
 	disablenpc instance_npcname("#sw_1");
 	'sw[0] = 1;
-	donpcevent instance_npcname("#sw_timer") + "::OnStart";
+	donpcevent instance_npcname("#sw_timer") + "::OnFreed";
 	end;
 
 OnTouch_:
@@ -366,41 +407,26 @@ OnTouch_:
 		end;
 	disablenpc instance_npcname("#sw_2");
 	'sw[1] = 1;
-	donpcevent instance_npcname("#sw_timer") + "::OnStart";
+	donpcevent instance_npcname("#sw_timer") + "::OnFreed";
 	end;
 
 OnTouch_:
 	end;
 }
 
+// Custom: a soul stays free once it's touched, so one player can reach both. Officially it's 3 seconds.
 1@advs,1,1,5	script	#sw_timer	-1,{
 	end;
-OnStart:
-	if ('sw_timer == 1)
-		end;
-	'sw_timer = 1;
-	initnpctimer;
-	end;
-
-OnTimer3000:
-	stopnpctimer;
-	if ('sw[0] != 1 || 'sw[1] != 1) {
-		'sw_timer = 0;
-		if ('sw[0] == 1)
-			enablenpc instance_npcname("#sw_1");
-		if ('sw[1] == 1)
-			enablenpc instance_npcname("#sw_2");
-		'sw[0] = 0;
-		'sw[1] = 0;
-		npctalk "Ah... my half soul beyond this hallway is still unfulfilled...", instance_npcname("#sw_1");
-		npctalk "Ah... my half soul beyond this hallway is still unfulfilled...", instance_npcname("#sw_2");
-		mapannounce 'map_advs$, "You must free both souls on the left and right of the hallway at the same time.", bc_map, 0xAAAAFF;
+OnFreed:
+	if ('sw[0] && 'sw[1]) {
+		mapannounce 'map_advs$, "Both souls are free, and the door in the middle of the hallway opens.", bc_map,
+			0xAAAAFF;
+		donpcevent instance_npcname("#advs_step_2") + "::OnStart";
 		end;
 	}
-	if ('advs_step != 0)
-		end;
-	mapannounce 'map_advs$, "Two souls are simultaneously liberated, opening the door to the center.", bc_map, 0xAAAAFF;
-	donpcevent instance_npcname("#advs_step_2") + "::OnStart";
+	mapannounce 'map_advs$, "One soul is free. The other waits at the far end of the " +
+		('sw[0] ? "east" : "west") + " hallway.", bc_map, 0xAAAAFF;
+	viewpointmap 'map_advs$, 2, 0, 0, 'sw[0] ? 1 : 2, 0;
 	end;
 }
 
@@ -425,7 +451,7 @@ OnTouch:
 	else
 		pushpc DIR_EAST, 1;
 
-	heal -((MaxHp*50)/100),0;	// note: heal command is used to (potentially) kill the target
+	heal -(MaxHp * 15 / 100),0;	// Custom: officially 50%; note: heal command is used to (potentially) kill the target
 	end;
 
 OnMove1:
@@ -479,6 +505,8 @@ OnStart:
 	enablenpc instance_npcname("#food2");
 	enablenpc instance_npcname("#food3");
 	enablenpc instance_npcname("#food4");
+	callfunc "F_VillaMarks", 'map_advs$, 124, 101, 101, 159, 101, 125, 147, 162, 147, 122;
+	donpcevent instance_npcname("#vd_guide") + "::OnHall";
 	killmonster 'map_advs$, instance_npcname("#advs_step_1") + "::OnMobDead";
 
 	'mob_to_respawn = 'total_monster_step_2 - 'init_monster_step_2;
@@ -487,20 +515,20 @@ OnStart:
 		callsub( S_Spawn );
 	end;
 OnMobDead:
-	if ('mob_to_respawn > 0)
-		'mob_to_respawn--;
+	// Custom: each one that's still to come takes a fallen one's place, so the count below is right.
 	initnpctimer;
+	if ('mob_to_respawn < 1)
+		end;
+	'mob_to_respawn--;
+	'coming++;
 	sleep 2000;
-	if ('advs_step == 1 && 'mob_to_respawn > 0) {
-		if ('mob_to_respawn > 0)
-			callsub( S_Spawn );
-		if ('mob_to_respawn > 1)
-			callsub( S_Spawn );
-	}
+	'coming--;
+	if ('advs_step == 1)
+		callsub( S_Spawn );
 	end;
 OnTimer2000:
 	stopnpctimer;
-	.@alive = mobcount('map_advs$, instance_npcname("#advs_step_2") + "::OnMobDead");
+	.@alive = mobcount('map_advs$, instance_npcname("#advs_step_2") + "::OnMobDead") + 'mob_to_respawn + 'coming;
 	mapannounce 'map_advs$, "Number of monsters left: " + .@alive, bc_map, 0xAAAAFF;
 	if ('advs_step == 1 && 'mob_to_respawn == 0 && .@alive == 0)
 		donpcevent instance_npcname("#advs_step_3_A") + "::OnStart";
@@ -518,18 +546,18 @@ S_Spawn:
 		areamonster 'map_advs$,113,205,135,125,"--en--",.@mob_id,1, .@label$;
 	else
 		areamonster 'map_advs$,113,205,135,125,"--en--",.@mob_id,1, .@label$;
-	unitskilluseid $@mobid[0], 771, 'monster_relieve;	// NPC_RELIEVE_ON
 	return;
 }
 
 1@advs,101,159,5	script	#food1	4_EP16_FOOD,1,1,{
-	if ('max_food <= 0) {
-		mapannounce 'map_advs$, "??? : You really don't know how to cook well, you deserve a casual tour of my garden.", bc_map, 0xAAAAFF;
-		end;
-	}
+	// Custom: each table has one dish, which takes three plagues out of the garden, 16 down to 4. Officially it's 26
+	// dishes.
+	.@table = atoi(replacestr(strnpcinfo(2), "food", ""));
 	progressbar "",4;
-	'max_food--;
-	
+	if ('eaten[.@table])
+		end;
+	'eaten[.@table] = 1;
+
 	.@r = rand(5);
 	if (.@r == 0)
 		sc_start SC_CONFUSION,30000,0,100, SCSTART_NOAVOID|SCSTART_NOTICKDEF|SCSTART_NORATEDEF;
@@ -542,8 +570,10 @@ S_Spawn:
 	else
 		sc_start SC_SILENCE,30000,0,100, SCSTART_NOAVOID|SCSTART_NOTICKDEF|SCSTART_NORATEDEF;
 
-	if ('total_reaper > 'min_reaper && ('max_food % 2) == 0)
-		'total_reaper--;
+	'total_reaper -= 3;
+	mapannounce 'map_advs$, "An empty plate! " + 'total_reaper + " Plagues of Corruption are left in the garden.",
+		bc_map, 0xAAAAFF;
+	disablenpc();
 	end;
 }
 1@advs,101,125,5	duplicate(#food1)	#food2	4_EP16_FOOD,1,1
@@ -562,6 +592,8 @@ OnStart:
 	'advs_step = 2;
 	enablenpc instance_npcname("#wp2");
 	disablenpc instance_npcname("#advs_step_2");
+	callfunc "F_VillaMarks", 'map_advs$, 124, 205;
+	donpcevent instance_npcname("#vd_guide") + "::OnGarden";
 	donpcevent instance_npcname("#advs_step_3_A") + "::OnEvent";
 	donpcevent instance_npcname("#advs_step_3_B") + "::OnEvent";
 	end;
@@ -599,20 +631,20 @@ OnEvent:
 		callsub( S_Spawn );
 	end;
 OnMobDead:
-	if ('mob_to_respawn > 0)
-		'mob_to_respawn--;
+	// Custom: each one that's still to come takes a fallen one's place, so the count below is right.
 	initnpctimer;
+	if ('mob_to_respawn < 1)
+		end;
+	'mob_to_respawn--;
+	'coming++;
 	sleep 2000;
-	if ('advs_step == 2 && 'mob_to_respawn > 0) {
-		if ('mob_to_respawn > 0)
-			callsub( S_Spawn );
-		if ('mob_to_respawn > 1)
-			callsub( S_Spawn );
-	}
+	'coming--;
+	if ('advs_step == 2)
+		callsub( S_Spawn );
 	end;
 OnTimer2000:
 	stopnpctimer;
-	.@alive = mobcount('map_advs$, instance_npcname("#advs_step_3_B") + "::OnMobDead");
+	.@alive = mobcount('map_advs$, instance_npcname("#advs_step_3_B") + "::OnMobDead") + 'mob_to_respawn + 'coming;
 	mapannounce 'map_advs$, "Number of monsters left: " + .@alive, bc_map, 0xAAAAFF;
 	if ('advs_step == 2 && 'mob_to_respawn == 0 && .@alive == 0)
 		donpcevent instance_npcname("#boss1_advs") + "::OnStart";
@@ -632,7 +664,6 @@ S_Spawn:
 		areamonster 'map_advs$,128,238,138,248,"--en--",.@mob_id,1, .@label$;
 	else
 		areamonster 'map_advs$,128,219,138,229,"--en--",.@mob_id,1, .@label$;
-	unitskilluseid $@mobid[0], 771, 'monster_relieve;	// NPC_RELIEVE_ON
 	return;
 }
 
@@ -649,11 +680,14 @@ OnStart:
 	enablenpc instance_npcname("#wp3");
 	disablenpc instance_npcname("#advs_step_3_B");
 	enablenpc instance_npcname("#boss1");
+	callfunc "F_VillaMarks", 'map_advs$, 124, 266;
+	mapannounce 'map_advs$, "The garden is clear, and the way north to Schulang's hall is open.", bc_map, 0xAAAAFF;
 	end;
 OnMobDead:
 	if ('advs_step != 4)
 		end;
 	'advs_step = 5;
+	callfunc "F_VillaMarks", 'map_advs$, 124, 307, 124, 358;
 	enablenpc instance_npcname("#wp4");
 	enablenpc instance_npcname("#boss2_sw");
 	donpcevent instance_npcname("#boss1_advs_skill_1") + "::OnStop";
@@ -675,10 +709,11 @@ OnMove:
 	disablenpc instance_npcname("#boss1");
 	monster 'map_advs$,124,290,"--en--",'schulang_id,1, instance_npcname("#boss1_advs") + "::OnMobDead";
 	'schulang_gid = $@mobid[0];
-	unitskilluseid $@mobid[0], 771, 1;	// NPC_RELIEVE_ON
+	// Custom: so the kill hooks count the boss (memory_instances.txt), whose HP grows with the party
+	setunitdata 'schulang_gid, UMOB_KILLEVENT, 1;
+	callfunc "F_MemBossHp", 'schulang_gid, 'map_advs$;
 	unittalk 'schulang_gid, "I'm in a bit of trouble if I approach this more than that!!!";
 	monster 'map_advs$,123,285,"--en--",21319,1;	// EP18_MD_HEARTHUNTER_R2
-	unitskilluseid $@mobid[0], 771, 'monster_relieve;	// NPC_RELIEVE_ON
 	donpcevent instance_npcname("#boss1_advs_skill_1") + "::OnStart";
 	end;
 // OnTouch:	// effect ?
@@ -686,45 +721,35 @@ OnMove:
 }
 
 
+// Custom: every 20 seconds, or 14 below half HP, Schulang sends thunder down the hall from north to south, five cells a
+// row, in all of its five lanes but one. The north end is struck three times first, to show which lane it spares.
+// Officially it strikes around Schulang every 3 seconds.
 1@advs,1,1,0	script	#boss1_advs_skill_1	-1,{
 	end;
 OnStart:
 	initnpctimer;
-	getunitdata 'schulang_gid, .@data;
-	'x_sch_event = .@data[UMOB_X];
-	'y_sch_event = .@data[UMOB_Y];
-	'ignore_column = rand(5);	// one column is randomly free
 	end;
-OnTimer1000:
-	callsub( S_Skill,-8 );
-	end;
-OnTimer1500:
-	callsub( S_Skill,-4 );
-	end;
-OnTimer2000:
-	callsub( S_Skill,0 );
-	end;
-OnTimer2500:
-	callsub( S_Skill,4 );
-	end;
-OnTimer3000:
-	callsub( S_Skill,8 );
+OnTimer14000:
+	getunitdata 'schulang_gid, .@boss;
+	if (.@boss[UMOB_HP] > .@boss[UMOB_MAXHP] / 2)
+		end;
+OnTimer20000:
 	stopnpctimer;
-	donpcevent instance_npcname("#boss1_advs_skill_1") + "::OnStart";
+	mapannounce 'map_advs$, "Schulang calls a storm down the hall! Run to the lane it spares.", bc_map, 0xFFFF99;
+	.@spared = rand(5);
+	setarray .@row, 302, 305, 307, 297, 292, 287, 282, 279, 275, 271;	// these leave no safe cell beside a pillar
+	for (.@i = 0; .@i < 10; .@i++) {
+		for (.@lane = 0; .@lane < 5; .@lane++) {
+			if (.@lane != .@spared)
+				unitskillusepos 'schulang_gid, "MG_THUNDERSTORM", 10, 114 + 5 * .@lane, .@row[.@i],
+					-30, 0, 0, 1;
+		}
+		sleep 400;
+		if (!unitexists('schulang_gid))
+			end;
+	}
+	initnpctimer;
 	end;
-S_Skill:
-	.@dxy = getarg(0);
-	if ('ignore_column != 0)
-		unitskillusepos 'schulang_gid,"MG_THUNDERSTORM",4, ('x_sch_event - 8), ('y_sch_event + .@dxy), -50;
-	if ('ignore_column != 1)
-		unitskillusepos 'schulang_gid,"MG_THUNDERSTORM",4, ('x_sch_event - 4), ('y_sch_event + .@dxy), -50;
-	if ('ignore_column != 2)
-		unitskillusepos 'schulang_gid,"MG_THUNDERSTORM",4, 'x_sch_event, ('y_sch_event + .@dxy), -50;
-	if ('ignore_column != 3)
-		unitskillusepos 'schulang_gid,"MG_THUNDERSTORM",4, ('x_sch_event + 4), ('y_sch_event + .@dxy), -50;
-	if ('ignore_column != 4)
-		unitskillusepos 'schulang_gid,"MG_THUNDERSTORM",4, ('x_sch_event + 8), ('y_sch_event + .@dxy), -50;
-	return;
 OnStop:
 	stopnpctimer;
 	end;
@@ -758,13 +783,19 @@ OnMove:
 	disablenpc instance_npcname("#boss2");
 	monster 'map_advs$,124,346,"--en--",'freyja_id,1, instance_npcname("#boss2_sw") + "::OnMobDead";
 	'freyja_gid = $@mobid[0];
+	setunitdata 'freyja_gid, UMOB_KILLEVENT, 1;	// Custom, as for Schulang
+	callfunc "F_MemBossHp", 'freyja_gid, 'map_advs$;
+	'taken = 0;
 	donpcevent instance_npcname("#advs_boss_relieve") + "::OnStart";
 	sleep 3000;
-	mapannounce 'map_advs$, "Tip: Twisted God Freyja is weaken as it get closer to the chandelier.", bc_map, 0xFFCC;
+	mapannounce 'map_advs$, "The light of the chandelier weakens Freyja. Fight her right in front of it!", bc_map,
+		0xFFCC;
 	if ('advs_difficult == 1)
 		sleep 8000;
 	else
 		sleep 30000;
+	if ('freyja_gid == 0)	// Custom: she fell first
+		end;
 
 	// circles
 	if ('advs_difficult == 1) {
@@ -773,6 +804,8 @@ OnMove:
 	}
 	donpcevent instance_npcname("#b_tr3") + "::OnEnable";
 	donpcevent instance_npcname("#b_tr4") + "::OnEnable";
+	mapannounce 'map_advs$, "Two circles wander the room, and throw out whoever they touch. The four stones beside " +
+		"the chandelier dispel them.", bc_map, 0xFFCC;
 
 	// stop the circles from moving
 	enablenpc instance_npcname("#b_sw1");
@@ -805,11 +838,14 @@ OnStart:
 		end;
 	getunitdata 'freyja_gid, .@data;
 	.@d = distance(124,356,.@data[UMOB_X],.@data[UMOB_Y]);
-	.@lv = (.@d / 2) + 1;	// level 6 on spawn
-	.@lv = min(10,.@lv);
-	.@lv = max(1,.@lv);
-	unitskilluseid 'freyja_gid, 772, 1;	// NPC_RELIEVE_OFF
-	unitskilluseid 'freyja_gid, 771, .@lv;	// NPC_RELIEVE_ON
+	// Custom: she takes everything within 4 cells of the chandelier and 5% less for each cell farther, down to 40%.
+	// Officially it's 10% less for every 2 cells.
+	.@taken = max(40, 100 - 5 * max(0, .@d - 4));
+	if (.@taken != 'taken) {
+		'taken = .@taken;
+		setunitdata 'freyja_gid, UMOB_DAMAGETAKEN, 'taken;
+		showscript "Takes " + 'taken + "% damage", 'freyja_gid, AREA;
+	}
 	initnpctimer;
 	end;
 OnTimer2000:
@@ -828,11 +864,8 @@ OnTouch:	// note: warp dead player
 		end;
 	specialeffect2 EF_FIREHIT;
 	specialeffect2 EF_ACIDDEMON;
-	percentheal -10,0;	// deal some damage
-	if (rand(2))
-		warp 'map_advs$,67,182;
-	else
-		warp 'map_advs$,180,182;
+	percentheal -15,0;	// deal some damage
+	warp 'map_advs$,124,299;	// Custom: back to Schulang's hall, not to the start
 	end;
 
 OnEnable:
@@ -851,13 +884,15 @@ OnMove:
 		.@new_x = .@x + .@dx;
 		.@new_y = .@y + .@dy;
 	}
-	while ((.@dx == 0 && .@dy == 0) || .@new_x < 108 || .@new_x > 139 || .@new_y < 325 || .@new_y > 351);
+	while ((.@dx == 0 && .@dy == 0) || .@new_x < 108 || .@new_x > 139 || .@new_y < 325
+		|| .@new_y > 355);	// Custom: up to the chandelier
 	unitwalk( getnpcid(0),.@new_x,.@new_y, instance_npcname( strnpcinfo(0) ) + "::OnMove" );
 	end;
 
 OnStop:
 	'circle_move = 0;	// double check just because
 	unitstopwalk getnpcid(0);
+	disablenpc instance_npcname( strnpcinfo(0) );
 	end;
 }
 1@advs,124,337,5	duplicate(#b_tr1)	#b_tr2	MD_HIDDEN_GROUND02,2,2
@@ -866,55 +901,49 @@ OnStop:
 
 
 // stop the circles from moving
+// Custom: a set price and 20 seconds without the circles, and the stone rests for a minute. Officially it takes 2 to
+// 20% and as long as 10 seconds, and the circles stand still for 10.
 1@advs,108,358,4	script	#b_sw1	4_ENERGY_YELLOW,2,2,{
-	mes "Ddispel the circle ^ff0000requires your health and mana.^000000 During the process, you ^ff0000becomes immobile and defenseless.^000000 Are you sure you want to start dispelling?";
-	next;
-	if (select( "Cancel", "Proceed" ) == 1)
+	if ('circle_move == 0) {
+		dispbottom "There are no circles to dispel right now.";
 		end;
-	if ('freyja_gid == 0)
-		end;
-	// this part need to be checked when more information are available
-	.@success = callsub( S_Venom );
-	mes "^0000ffThe magic stone that absorbed your stamina and magic resonates. The magic circle that has been wandering disappears.^000000";
-	specialeffect EF_BASH3D6;
-	if (.@success == true && 'circle_move == 1) {
-		disablenpc();
-		if ('advs_difficult == 1) {
-			donpcevent instance_npcname("#b_tr1") + "::OnStop";
-			donpcevent instance_npcname("#b_tr2") + "::OnStop";
-		}
-		donpcevent instance_npcname("#b_tr3") + "::OnStop";
-		donpcevent instance_npcname("#b_tr4") + "::OnStop";
-		initnpctimer;
 	}
+	mes "This stone can dispel the circles for 20 seconds. It takes ^ff000010% of your max HP and SP^000000, and you " +
+		"can't move for 3 seconds.";
+	next;
+	if (select("Dispel them", "Leave it") == 2)
+		end;
+	for (.@i = 0; .@i < 5; .@i++) {
+		if ('circle_move == 0 || Hp < 1)	// she fell, another stone did it, or the player died
+			end;
+		specialeffect2 EF_INVENOM;
+		percentheal -2, -2;
+		sleep2 600;
+	}
+	disablenpc();
+	specialeffect EF_BASH3D6;
+	if ('advs_difficult == 1) {
+		donpcevent instance_npcname("#b_tr1") + "::OnStop";
+		donpcevent instance_npcname("#b_tr2") + "::OnStop";
+	}
+	donpcevent instance_npcname("#b_tr3") + "::OnStop";
+	donpcevent instance_npcname("#b_tr4") + "::OnStop";
+	mapannounce 'map_advs$, "The stone drinks in the circles. They'll be back in 20 seconds.", bc_map, 0xFFCC;
+	initnpctimer;
 	close;
 
-S_Venom:
-	.@percent_hp = max(1, (MaxHp/100));	// deal random damage to the player
-	.@percent_sp = max(1, (MaxSp/100));
-	.@r = rand(2,20);
-
-	for ( .@i = 0; .@i < .@r; ++.@i ) {
-		specialeffect2 EF_INVENOM;
-		heal -.@percent_hp, -.@percent_sp;
-		if (Hp < 1)
-			return 0;
-		sleep2 500;
-	}
-	return (Hp > 0);
-
-OnTimer10000:	// seems to be around 10s to re-enable the circle, 20s the npc
+OnTimer20000:
 	if ('freyja_gid == 0)
 		end;
 	if ('advs_difficult == 1) {
-		donpcevent instance_npcname("#b_tr1") + "::OnStart";
-		donpcevent instance_npcname("#b_tr2") + "::OnStart";
+		donpcevent instance_npcname("#b_tr1") + "::OnEnable";
+		donpcevent instance_npcname("#b_tr2") + "::OnEnable";
 	}
-	donpcevent instance_npcname("#b_tr3") + "::OnStart";
-	donpcevent instance_npcname("#b_tr4") + "::OnStart";
+	donpcevent instance_npcname("#b_tr3") + "::OnEnable";
+	donpcevent instance_npcname("#b_tr4") + "::OnEnable";
 	end;
 
-OnTimer20000:
+OnTimer60000:
 	stopnpctimer;
 	enablenpc();
 	end;

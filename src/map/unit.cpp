@@ -2533,6 +2533,7 @@ int32 unit_skilluse_id2(block_list *src, int32 target_id, uint16 skill_id, uint1
 	ud->skilltarget  = target_id;
 	ud->skillx       = 0;
 	ud->skilly       = 0;
+	ud->state.ignore_range = 0;
 	ud->skill_id      = skill_id;
 	ud->skill_lv      = skill_lv;
 
@@ -2724,6 +2725,7 @@ int32 unit_skilluse_pos2( block_list *src, int16 skill_x, int16 skill_y, uint16 
 	ud->skill_lv    = skill_lv;
 	ud->skillx      = skill_x;
 	ud->skilly      = skill_y;
+	ud->state.ignore_range = ignore_range;
 	ud->skilltarget = 0;
 
 	// Set attack and act delays

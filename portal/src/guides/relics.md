@@ -4,7 +4,7 @@ What each Memory Instance pays at every clear, and what its relics buy.
 
 ## Earning relics
 
-The thirteen Memory Instances open from the camps' instance guides, with no cooldowns (see the
+The fourteen Memory Instances open from the camps' instance guides, with no cooldowns (see the
 [Rifts guide](/guide/rifts)). Every clear pays each player on the last boss's map, even if they've fallen, at any
 level:
 
@@ -30,8 +30,9 @@ level:
   hold a treasure box, and the other two hide a boss. Skyreach's guide opens the fortress and the Temple of the Demon
   God once you've beaten the Valkyrie Queen.
 - **Temple of the Demon God:** 3 Condensed Magic Blood.
-- **Water Garden:** 3 Pretty Little Candle, plus 24 materials for Brewing. Skyreach's guide opens it once you've beaten
-  the Valkyrie Queen.
+- **Water Garden:** 3 Pretty Little Candle, plus 24 materials for Brewing. Skyreach's guide opens it and the Villa of
+  Deception once you've beaten the Valkyrie Queen.
+- **Villa of Deception:** 3 Amethyst Fragment, plus 24 materials for Runes.
 
 Bosses drop fewer relics the further your level is from theirs, down to half from 16 levels away.
 
@@ -71,6 +72,22 @@ Walk through the light of a butterfly's own color with the butterfly behind you,
 Every 40 seconds or so, everybody is thrown to one side of the room. A line on the screen warns you 3 seconds before.
 Poison fog comes up where you land 2 seconds later, so walk away at once.
 
+### The way through the Villa of Deception
+
+1. **The hallways.** Free the soul at the far end of the west hallway and the one at the far end of the east hallway, in
+   any order. They stay free, and you can walk past every guard. Eighteen patrols pace the hallway between them, and
+   each one you touch takes 15% of your max HP.
+2. **The dining hall.** Kill everyone in it. Each of its four dishes takes 4 seconds to eat and leaves you confused,
+   cursed, blind, poisoned or silenced for 30 seconds, but it takes 3 of the 16 Plagues of Corruption out of the garden.
+3. **The garden.** Kill everyone here too. The plagues move every 10 seconds, and each takes 30% of your max HP over 3
+   seconds from whoever stands on it.
+4. **Schulang** calls a storm down the hall every 20 seconds, or every 14 below half HP. It strikes the north wall
+   first, in four of the hall's five lanes. Run to the fifth before the thunder reaches you.
+5. **Freyja** takes full damage within 4 cells of the chandelier at the north end, and 5% less for each cell farther
+   away, down to 40%. After 30 seconds two circles start to wander the room. Whoever they touch loses 15% of their max
+   HP and lands back in Schulang's hall. Any of the four stones beside the chandelier takes the circles away for 20
+   seconds, for 10% of your max HP and SP.
+
 ## Trading relics
 
 Talk to the guide who opens the instance and choose **Memory Instances**, then **Trade relics**. You can also trade on
@@ -108,6 +125,8 @@ Spirit) drops it 2% of the time, less often from 6 levels past the boss and neve
   immune.
 - **Mothlight Brooch**, from the Water Garden: 180 Pretty Little Candle. An accessory that sometimes leaves a light where
   you stand when you're hit. Up to 8 monsters near it go for the light instead of you, and bosses are immune.
+- **Silver Cloche**, from the Villa of Deception: 180 Amethyst Fragment. A shield that stops monsters more than 3
+  cells away from noticing you until you attack. Bosses notice you anyway.
 
 The hospital's relics also buy official gear:
 

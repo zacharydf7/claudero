@@ -4695,7 +4695,7 @@ OnPillar:
     # crowds, the Endless Tower's climb, the Sealed Shrine's seals, Nidhogg's shadow, Old Glast Heim's turned-back
     # time, Buwaya Cave's crocodile, who drags its prey under, the Malangdo Culvert's angry sea god, the Horror Toy
     # Factory's presents and the Isle of Bios's laughing reaper (#205). The Sky Fortress's, the Temple of the Demon
-    # God's and the Water Garden's are with the Tier 6 ones (#236, #237).
+    # God's, the Water Garden's and the Villa of Deception's are with the Tier 6 ones (#236, #237).
     Unique(61543, 'Warband Drape', 2501, 50, [], 'Cut from a banner that never once stood alone.', [
         ('For each monster within 5 cells, up to 8: ATK and MATK +2%, and damage taken from monsters -1%',
          'bonus bAtkRate,2*@horde; bonus bMatkRate,2*@horde; bonus2 bSubRace,RC_All,@horde;'),
@@ -5516,6 +5516,13 @@ getmapxy(.@map$, .@x, .@y);
 .@light = summon("Mothlight", 31713, 3000 + 2000 * callfunc("F_UniqueStep", 61654));
 for (.@i = 0; .@i < .@n; .@i++)
 	unitattack .@gid[.@i], .@light;''', exclusive=True, look=2602),
+    # The Villa of Deception's patrols, and its dinner (npc/custom/relics.txt).
+    Unique(61655, 'Silver Cloche', 2101, 185, [], 'Whatever is under it, the staff have learned not to ask.', [
+        ('All stats +11, ATK +11%, MATK +11%', 'bonus bAllStats,11; bonus bAtkRate,11; bonus bMatkRate,11;'),
+        ("Monsters farther than 3 cells away don't notice you until you attack. 5 seconds after you last hit a monster, "
+         'this works again. Bosses always notice', 'bonus bUnnoticed,5;'),
+        (None, 'if (getrefine() >= 15) bonus bUnnoticed,2;'),
+    ], step='2 seconds', exclusive=True, look=2107),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

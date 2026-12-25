@@ -87,7 +87,8 @@ These were measured on Tidefall monsters in well-refined gear, so other areas ca
   command `@hunt` lists the easiest maps.
 - **Memory Instances:** the last boss of Old Glast Heim, the Malangdo Culvert or the Isle of Bios drops a piece 15% of
   the time. Buwaya, Celine Kimi in the Horror Toy Factory, Stefan in the Sky Fortress, the Despair God in the Temple
-  of the Demon God and Gran Papilia in the Water Garden drop one 30% of the time. The other bosses inside don't drop any.
+  of the Demon God, Gran Papilia in the Water Garden and Freyja in the Villa of Deception drop one 30%
+  of the time. The other bosses inside don't drop any.
 - **Marks:** 200 for each piece, in the Cash Shop's Set Items tab or on the Uniques page. Marks are best saved for
   the last piece, when it just won't drop.
 - **Refining:** Refiners and the portal refine shadow gear like any other gear, and nothing ever breaks. See the

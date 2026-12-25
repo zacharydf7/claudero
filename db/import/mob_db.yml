@@ -31515,6 +31515,43 @@ Body:
     Drops:
       - Item: Mothlight_Brooch
         Rate: 200
+  # The Villa of Deception, set to the Forge's Heart's levels and to one player: its guards had 5,000,000 HP and took a
+  # tenth of the damage, and its bosses had 2,000,000,000.
+  - Id: 21318  # Goddess Guardian
+    Level: 190
+    Hp: 520000
+    BaseExp: 118000
+    JobExp: 152200
+    Attack: 4150
+    Attack2: 1900
+    Defense: 245
+  - Id: 21319  # Cottage Keeper
+    Level: 190
+    Hp: 470000
+    BaseExp: 106600
+    JobExp: 137500
+    Attack: 3900
+    Attack2: 1800
+  - Id: 21316  # Schulang
+    Level: 193
+    Hp: 7000000
+    BaseExp: 400000
+    JobExp: 516000
+    MvpExp: 200000
+    DamageTaken: 100
+  - Id: 21317  # Twisted God Freyja
+    Level: 197
+    Hp: 12000000
+    BaseExp: 750000
+    JobExp: 967500
+    MvpExp: 375000
+    Defense: 384
+    Element: Dark
+    ElementLevel: 2
+    DamageTaken: 100
+    Drops:
+      - Item: Silver_Cloche
+        Rate: 200
   # Newer official monsters that only lend their looks (mob_avail.yml): db/re/mob_db.yml has them commented out or leaves
   # them out.
   - Id: 21969
@@ -31703,8 +31740,4 @@ Body:
   - Id: 20943  # Death Witch
     DamageTaken: 100
   - Id: 21301  # Burning Fang
-    DamageTaken: 100
-  - Id: 21316  # Schulang
-    DamageTaken: 100
-  - Id: 21317  # Twisted God Freyja
     DamageTaken: 100

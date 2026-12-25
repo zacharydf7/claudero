@@ -49,7 +49,7 @@ The act instances (instances.txt) and Waystones (waystones.txt) already provide 
   through UMOB_KILLEVENT.
 - **Around the runs:** the power score and recommended power per area, the hunt planner (portal and @hunt), Map Stars,
   the Bestiary, Legacy, Paragon and the mercenaries.
-- **Memory Instances:** thirteen official instances, opened from the camps' instance guides (section 4).
+- **Memory Instances:** fourteen official instances, opened from the camps' instance guides (section 4).
 
 What was missing has since been built (section 17): runs with more than one stage, scripted scenes, escorts, choices
 that change the run, and a way to find all of it. Allies (Rescue) are still to come.
@@ -74,7 +74,7 @@ Venture. One who wants to grind a tier or a map picks a Waystone.
 
 ## 4. Official instances: what to borrow (questions 1 and 3)
 
-Ventures borrow ideas, not scripts: the official instances assume party compositions we don't have. Thirteen of them are
+Ventures borrow ideas, not scripts: the official instances assume party compositions we don't have. Fourteen of them are
 also open as they are, as Memory Instances (below). The client already has every official instance map, renewal ones
 included, and the server's map cache has them too, so any of them can be copied for a Venture at no client cost.
 
@@ -101,7 +101,7 @@ included, and the server's map cache has them too, so any of them can be copied 
 What translates best: story in short scenes, stages that change what you do, bosses that summon or split, things to
 destroy or defend, and choices. What doesn't: mechanics that need four specific classes, and long walking puzzles.
 
-**Memory Instances (#173).** Thirteen official instances are open as they are, from the camps' instance guides
+**Memory Instances (#173).** Fourteen official instances are open as they are, from the camps' instance guides
 (npc/custom/memory_instances.txt). Each has a lowest base level and the party size it was built for:
 
 - **Hunter's Rest:** Bangungot Hospital (level 100, party of 3)
@@ -111,8 +111,8 @@ destroy or defend, and choices. What doesn't: mechanics that need four specific 
 - **Lanternhold:** once the Valkyrie Queen has fallen, the Horror Toy Factory (140, 4) and the Isle of Bios (160, 4),
   Soulfall's (#205)
 - **Skyreach:** the Endless Tower (50, 4) and, once the Valkyrie Queen has fallen, the Sky Fortress (160, 4) and the
-  Temple of the Demon God (170, 4), Skyfall's (#236), and the Water Garden's hard service (185, 4), the Forge's Heart's
-  (#237)
+  Temple of the Demon God (170, 4), Skyfall's (#236), and the Water Garden's hard service (185, 4) and the Villa of
+  Deception (190, 4), the Forge's Heart's (#237)
 
 They need a party, even a party of one, but skip the official prerequisite quests. They keep the official monsters,
 drops and time limits (except in the Horror Toy Factory, where Kimi and her phantom meet halfway when they share HP, only
@@ -148,6 +148,19 @@ The Water Garden is changed the same way (#237), in npc/re/instances/WaterGarden
 - **Brewing.** The Forge's Heart has no rich spot for that trade, so every clear also pays 24 of its materials
   ($@MemTrade).
 
+So is the Villa of Deception, in npc/re/instances/VillaofDeception.txt, where one player couldn't get past the first
+room:
+
+- **Monsters.** They no longer take only a tenth of the damage, and they have the Forge's Heart's HP and EXP. Schulang
+  has 7 million HP and Freyja 12 million, not 2 billion each, plus half as much for each player after the first.
+- **Rooms.** A soul that's been touched stays free (officially both had to be touched within 3 seconds, 113 cells
+  apart). A patrol takes 15% of max HP, not 50%, and four dishes do what 26 did. Each part says what it wants on the
+  screen and marks it on the minimap, which the official client doesn't have.
+- **Fights.** Schulang's storm comes every 20 seconds, not 3, and shows the lane it spares before it gets anywhere.
+  Freyja lost her Earthquake, stays Dark, and her circles throw players one room back, not five.
+- **Drops.** db/import/map_drops.yml turns off its official map drops, 39 weapons among them (PROGRESSION.md, Selected
+  official gear). Its relic comes from clears and the chest alone, and it pays Runes as the Water Garden pays Brewing.
+
 **Relics (#193).** Bangungot Hospital was the pilot for PROGRESSION.md's relic exchanges, and phase 6 gave the other
 five theirs, as every one added since has its own: 3 relics for every clear (12 in the Endless Tower, less what its
 brazier skips), 5 more in the last boss's locked chest (20), and a unique the boss drops 2% of the time and the relics
@@ -173,6 +186,7 @@ portal's Relics page:
 | Stormcoal Sabatons (Sky Fortress) | 335 Sky Fortress Key | 60 |
 | Mantle of the Unnamed (Temple of the Demon God) | 180 Condensed Magic Blood | 60 |
 | Mothlight Brooch (Water Garden) | 180 Pretty Little Candle | 60 |
+| Silver Cloche (Villa of Deception) | 180 Amethyst Fragment | 60 |
 | Night Nurse's Lamp | 300 Ancient Grudge | 52 |
 | Bayani Bangungot Boots of Nightmare | 60 Ancient Grudge, 2 Piece of Bangungot's Spirit, the plain boots | 11 |
 | Bangungot Agimat Tattoo | 60 Ancient Grudge, 3 Bangungot Doll | 11 |
@@ -200,9 +214,9 @@ and Speed of Light's ASPD and FLEE are cut too, by eye.
 - **Monsters.** Every official sprite is in the client. Official monsters work as they are, and a Venture's are clones
   with our stats. The Biolab's job-sprite monsters (Seyren, Eremes, Howard and the rest) give class-looking opponents
   without new sprites.
-- **Scripts.** The official instance scripts (npc/instances and npc/re/instances) are loaded, but only the thirteen Memory
-  Instances have a way in. All are worth reading for how each mechanic was done: spawn timing, NPC movement, phase
-  triggers.
+- **Scripts.** The official instance scripts (npc/instances and npc/re/instances) are loaded, but only the fourteen
+  Memory Instances have a way in. All are worth reading for how each mechanic was done: spawn timing, NPC movement,
+  phase triggers.
 - **Effects.** Every client effect (specialeffect, misceffect and skill animations cast by a hidden unit) is
   available for telegraphs and set pieces.
 - **Our own systems.** Elite modifiers, the Waystone modifiers, the act materials and shards, uniques with their

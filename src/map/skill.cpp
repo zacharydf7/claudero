@@ -6277,6 +6277,11 @@ std::shared_ptr<s_skill_unit_group> skill_unitsetting(block_list *src, uint16 sk
 			skill_check_pc_partner(sd, skill_id, &skill_lv, 1, 1);
 	}
 
+	// Walls stop a skill's units on their way from the caster, or from the skill's own cell if a script placed it there.
+	const unit_data* ud = unit_bl2ud(src);
+	const bool placed = ud != nullptr && ud->state.ignore_range;
+	const int16 from_x = placed ? x : src->x, from_y = placed ? y : src->y;
+
 	// Set skill unit
 	limit = group->limit;
 	for( i = 0; i < layout->count; i++ ) {
@@ -6294,7 +6299,7 @@ std::shared_ptr<s_skill_unit_group> skill_unitsetting(block_list *src, uint16 sk
 
 		if( !group->state.song_dance && !map_getcell(src->m,ux,uy,CELL_CHKREACH) )
 			continue; // don't place skill units on walls (except for songs/dances/encores)
-		if( battle_config.skill_wall_check && skill->unit_flag[UF_PATHCHECK] && !path_search_long(nullptr,src->m,ux,uy,src->x,src->y,CELL_CHKWALL) )
+		if( battle_config.skill_wall_check && skill->unit_flag[UF_PATHCHECK] && !path_search_long(nullptr,src->m,ux,uy,from_x,from_y,CELL_CHKWALL) )
 			continue; // no path between cell and caster
 
 		switch( skill_id ) {

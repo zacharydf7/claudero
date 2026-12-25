@@ -33173,6 +33173,26 @@ Body:
       bonus bAllStats,11; bonus bAtkRate,11; bonus bMatkRate,11;
       autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61654; }";
       bonus bAllStats,4; // Tier bonus
+  - Id: 61655
+    AegisName: Silver_Cloche
+    Name: Silver Cloche
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 170
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    EquipLevelMin: 185
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,11; bonus bAtkRate,11; bonus bMatkRate,11;
+      bonus bUnnoticed,5;
+      if (getrefine() >= 15) bonus bUnnoticed,2;
+      bonus bMaxHPrate,1; // Tier bonus
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -78399,6 +78419,72 @@ Body:
       bonus bAllStats,11; bonus bAtkRate,11; bonus bMatkRate,11;
       autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61654; }";
       bonus bAllStats,4; // Tier bonus
+  - Id: 686551
+    AegisName: Silver_Cloche_S1
+    Original: Silver_Cloche
+    Name: Silver Cloche
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 170
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    EquipLevelMin: 185
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,11; bonus bAtkRate,11; bonus bMatkRate,11;
+      bonus bUnnoticed,5;
+      if (getrefine() >= 15) bonus bUnnoticed,2;
+      bonus bMaxHPrate,1; // Tier bonus
+  - Id: 686552
+    AegisName: Silver_Cloche_S2
+    Original: Silver_Cloche
+    Name: Silver Cloche
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 170
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    EquipLevelMin: 185
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,11; bonus bAtkRate,11; bonus bMatkRate,11;
+      bonus bUnnoticed,5;
+      if (getrefine() >= 15) bonus bUnnoticed,2;
+      bonus bMaxHPrate,1; // Tier bonus
+  - Id: 686553
+    AegisName: Silver_Cloche_S3
+    Original: Silver_Cloche
+    Name: Silver Cloche
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 170
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    EquipLevelMin: 185
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,11; bonus bAtkRate,11; bonus bMatkRate,11;
+      bonus bUnnoticed,5;
+      if (getrefine() >= 15) bonus bUnnoticed,2;
+      bonus bMaxHPrate,1; // Tier bonus
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
