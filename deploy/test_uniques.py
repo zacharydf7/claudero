@@ -247,6 +247,7 @@ class EffectTests(unittest.TestCase):
                   61656: 'no Mandrake Shrieker calls others to its wearer (strangler.txt)',
                   61664: 'keeps the holes of Rootborers open for longer (rootdeep.txt)',
                   61674: 'sinks half as fast in the mud (sinkmire.txt)',
+                  61685: 'finds words more often (archive.txt)',
                   61676: 'keeps the webs from slowing you (webwood.txt)'}
 
     def test_uniques_should_do_more_than_raise_numbers_when_built(self):

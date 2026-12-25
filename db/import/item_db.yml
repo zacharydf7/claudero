@@ -2741,6 +2741,15 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Sunken Archive (#262, npc/custom/archive.txt)
+  - Id: 60708
+    AegisName: Overdue_Notice
+    Name: Overdue Notice
+    Type: Etc
+    Buy: 3000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -10656,6 +10665,34 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bSubEle,Ele_Earth,12;
       bonus2 bSubEle,Ele_Water,12;
+  - Id: 63350
+    AegisName: Inkling_Card
+    Name: Inkling Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFlee,5;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus2 bResEff,Eff_Blind,5000;
+  - Id: 63351
+    AegisName: Late_Librarian_Card
+    Name: The Late Librarian Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus2 bSubRace,RC_Undead,20;
+      bonus2 bResEff,Eff_Silence,5000;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -12684,7 +12721,7 @@ Body:
       bonus bStr,2;
   - Id: 63033
     AegisName: Reef_Merman_Card
-    Name: Reef Merman Card
+    Name: Drowned Reader Card
     Type: Card
     Buy: 13200
     Weight: 10
@@ -26009,6 +26046,63 @@ Body:
       bonus bMaxSP,10;
       bonus bAgi,3; bonus bDex,3;
       bonus2 bAddRace,RC_DemiHuman,8; bonus2 bMagicAddRace,RC_DemiHuman,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61685
+    AegisName: Librarians_Lantern
+    Name: Librarian's Lantern
+    Type: Armor
+    Buy: 20
+    Weight: 1000
+    Defense: 90
+    Jobs:
+      Mage: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 5
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,1;
+      bonus bMdef,2;
+      bonus bInt,4; bonus bMdef,4;
+      bonus bMatkRate,8;
+      bonus bCastrate,-5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61686
+    AegisName: Psalm_of_Still_Water
+    Name: Psalm of Still Water
+    Type: Armor
+    Buy: 15000
+    Weight: 200
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 64
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bLuk,1;
+      bonus bInt,3; bonus bVit,2;
+      bonus bHealPower,5;
+      bonus2 bResEff,Eff_Silence,5000;
+      bonus3 bAutoSpellWhenHit,"AL_HEAL",5,80;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -63864,6 +63958,128 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686851
+    AegisName: Librarians_Lantern_S1
+    Original: Librarians_Lantern
+    Name: Librarian's Lantern
+    Type: Armor
+    Buy: 20
+    Weight: 1000
+    Defense: 90
+    Jobs:
+      Mage: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 5
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,1;
+      bonus bMdef,2;
+      bonus bInt,4; bonus bMdef,4;
+      bonus bMatkRate,8;
+      bonus bCastrate,-5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686852
+    AegisName: Librarians_Lantern_S2
+    Original: Librarians_Lantern
+    Name: Librarian's Lantern
+    Type: Armor
+    Buy: 20
+    Weight: 1000
+    Defense: 90
+    Jobs:
+      Mage: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 5
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,1;
+      bonus bMdef,2;
+      bonus bInt,4; bonus bMdef,4;
+      bonus bMatkRate,8;
+      bonus bCastrate,-5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686853
+    AegisName: Librarians_Lantern_S3
+    Original: Librarians_Lantern
+    Name: Librarian's Lantern
+    Type: Armor
+    Buy: 20
+    Weight: 1000
+    Defense: 90
+    Jobs:
+      Mage: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 5
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,1;
+      bonus bMdef,2;
+      bonus bInt,4; bonus bMdef,4;
+      bonus bMatkRate,8;
+      bonus bCastrate,-5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686862
+    AegisName: Psalm_of_Still_Water_S2
+    Original: Psalm_of_Still_Water
+    Name: Psalm of Still Water
+    Type: Armor
+    Buy: 15000
+    Weight: 200
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 64
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bLuk,1;
+      bonus bInt,3; bonus bVit,2;
+      bonus bHealPower,5;
+      bonus2 bResEff,Eff_Silence,5000;
+      bonus3 bAutoSpellWhenHit,"AL_HEAL",5,80;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 686751
     AegisName: Aldrics_Oath_S1
     Original: Aldrics_Oath
@@ -101162,7 +101378,7 @@ Body:
       bonus bStr,3;
   - Id: 73033
     AegisName: Foil_Reef_Merman_Card
-    Name: Foil Reef Merman Card
+    Name: Foil Drowned Reader Card
     Original: Reef_Merman_Card
     Type: Card
     Buy: 13200
@@ -106383,6 +106599,38 @@ Body:
       bonus bMaxHPrate,9;
       bonus2 bSubEle,Ele_Earth,14;
       bonus2 bSubEle,Ele_Water,14;
+  - Id: 73350
+    AegisName: Foil_Inkling_Card
+    Name: Foil Inkling Card
+    Original: Inkling_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFlee,6;
+      bonus2 bSubEle,Ele_Dark,12;
+      bonus2 bResEff,Eff_Blind,6000;
+  - Id: 73351
+    AegisName: Foil_Late_Librarian_Card
+    Name: Foil The Late Librarian Card
+    Original: Late_Librarian_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,4;
+      bonus2 bSubRace,RC_Undead,24;
+      bonus2 bResEff,Eff_Silence,6000;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -117458,7 +117706,7 @@ Body:
       bonus bStr,4;
   - Id: 83033
     AegisName: Elite_Reef_Merman_Card
-    Name: Elite Reef Merman Card
+    Name: Elite Drowned Reader Card
     Original: Reef_Merman_Card
     Type: Card
     Buy: 13200
@@ -121879,6 +122127,22 @@ Body:
       bonus bMatkRate,5;
       bonus bHealPower2,-5;
       bonus bAddItemHealRate,-5;
+  - Id: 83350
+    AegisName: Elite_Inkling_Card
+    Name: Elite Inkling Card
+    Original: Inkling_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bFlee,7;
+      bonus2 bSubEle,Ele_Dark,14;
+      bonus2 bResEff,Eff_Blind,7000;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -125765,6 +126029,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 68;
+  - Id: 62119
+    AegisName: Album_TheSunkenArchive
+    Name: The Sunken Archive Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 69;
   # End of card albums.
 
 

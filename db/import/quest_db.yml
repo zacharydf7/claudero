@@ -908,6 +908,9 @@ Body:
     Title: The Dryad's Grove
   - Id: 93056
     Title: Statues That Breathe
+  # The Sunken Archive (npc/custom/archive.txt).
+  - Id: 93057
+    Title: Lost Psalms
   # Act 4's side quests (npc/custom/act4_side.txt).
   - Id: 94001
     Title: The Hanged of the Heath

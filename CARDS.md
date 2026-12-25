@@ -752,10 +752,12 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Mossy Colossus | Overgrown Ruins | Shield | Damage taken from Formless monsters -15%; DEF +3; VIT +2 |
 | Vine Dryad | Overgrown Ruins | Headgear | Resistance to Sleep +50%; INT +3; Natural SP recovery +20%; Max SP +3% |
 | Vine-Choked Statue | Overgrown Ruins | Garment | Damage taken from ranged attacks -10%; Resistance to Blind +50%; VIT +1 |
-| Lost Temple Blade (chase) | Overgrown Ruins | Weapon | Critical +12; ATK +15; Damage against Demon monsters +20% |
-| Cursed Scripture (chase) | Overgrown Ruins | Accessory | INT +3; MATK +5%; Resistance to Curse +50% |
 | Raider Captain Sella | Overgrown Ruins | Accessory | Flee +8; Damage against Demi-Human monsters +6%; When hit, 5% chance to blind the attacker |
 | Mossbound Idol | Overgrown Ruins | Armor | Max HP +8%; Damage taken from Earth attacks -12%; Damage taken from Water attacks -12% |
+| Lost Temple Blade (chase) | The Sunken Archive | Weapon | Critical +12; ATK +15; Damage against Demon monsters +20% |
+| Cursed Scripture (chase) | The Sunken Archive | Accessory | INT +3; MATK +5%; Resistance to Curse +50% |
+| Inkling | The Sunken Archive | Garment | FLEE +5; Damage taken from Dark attacks -10%; Resistance to Blind +50% |
+| The Late Librarian | The Sunken Archive | Shield | INT +3; Damage taken from Undead monsters -20%; Resistance to Silence +50% |
 | Wrecker Cutthroat | Wreckers' Coast | Weapon | ATK +20; Damage against Demi-Human monsters +15%; Critical +5 |
 | Bull Seal | Wreckers' Coast | Armor | Max HP +6%; Damage taken from Water attacks -10%; VIT +3 |
 | Rockpool Star | Wreckers' Coast | Footgear | Resistance to Freeze +50%; AGI +2; FLEE +8 |
@@ -765,13 +767,13 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Beacon Keeper (chase) | Wreckers' Coast | Accessory | INT +4; MATK +7%; Fire Bolt damage +10% |
 | Drift Kraken (chase) | Wreckers' Coast | Armor | Damage taken from Ghost attacks -20%; Resistance to Curse +50%; Max HP +5% |
 | Drowned Pirate | Smugglers' Cove | Weapon | ATK +20; Damage against Water monsters +15%; STR +2 |
-| Reef Merman | Smugglers' Cove | Shield | Damage taken from Water attacks -20%; MDEF +5; INT +2 |
+| Drowned Reader | Smugglers' Cove, the Sunken Archive | Shield | Damage taken from Water attacks -20%; MDEF +5; INT +2 |
 | Smuggler Lookout | Smugglers' Cove | Headgear | DEX +4; Damage with ranged physical attacks +7%; HIT +5 |
 | Powder Imp | Smugglers' Cove | Garment | Damage taken from Fire attacks -20%; FLEE +8; AGI +2 |
 | Cove Otter | Smugglers' Cove | Footgear | AGI +3; ASPD +4%; FLEE +8 |
 | Bilge Clam | Smugglers' Cove | Armor | VIT +2; DEF +3; Resistance to Stun +30% |
 | Smugglers' Mine | Smugglers' Cove | Accessory | STR +3; ATK +15; Resistance to Stun +30% |
-| Grotto Pike | Smugglers' Cove | Weapon | ATK +20; Attacks have a 5% chance to make the target Bleed; HIT +10; Damage against Fish monsters +10% |
+| Grotto Pike | Smugglers' Cove, the Sunken Archive | Weapon | ATK +20; Attacks have a 5% chance to make the target Bleed; HIT +10; Damage against Fish monsters +10% |
 | Drowned Smuggler (chase) | Smugglers' Cove | Garment | Damage taken from Undead monsters -20%; Max SP +10%; Resistance to Confusion +50% |
 | Cargo Brute (chase) | Smugglers' Cove | Armor | STR +5; Max HP +10%; Attacks have a 5% chance to Stun the target |
 | Drowned Pilgrim | Drowned Isle | Armor | VIT +2; Max HP +4%; Resistance to Curse +50% |
@@ -1106,7 +1108,7 @@ cards and the bonus.
 | Broodkeeper | Spider Grotto | Grotto Spider, Brood Crawler, Spider Egg Sac | Max HP +6%, damage taken from Insect monsters -10%, damage against Insect monsters +10% |
 | Templeguard | Overgrown Ruins | Temple Warden, Mossy Colossus, Vine-Choked Statue | DEF +3, Resistance to Stun +30%, damage taken from Formless monsters -10% |
 | Wreckers | Wreckers' Coast | Wrecker Cutthroat, Bull Seal, Barnacle Crawler | Max HP +6%, damage taken from Water attacks -10%, damage against Fish monsters +10% |
-| Smugglers' Run | Smugglers' Cove | Drowned Pirate, Reef Merman, Smuggler Lookout | AGI +4, FLEE +12, damage taken from Water attacks -10% |
+| Smugglers' Run | Smugglers' Cove | Drowned Pirate, Drowned Reader, Smuggler Lookout | AGI +4, FLEE +12, damage taken from Water attacks -10% |
 | Drowned Order | Drowned Isle | Drowned Pilgrim, Hymnless Acolyte, Drowned Gunner | Max HP +6%, damage taken from Undead monsters -10%, MDEF +3 |
 | Temple Choir | Drowned Temple | Drowned Chorister, Bell-Bound Penitent, Abyssal Deacon | Max SP +8%, INT +3, Resistance to Silence +50% |
 | Tyrant's Court | Tyrant's Throne | Shell Vanguard, Coral Bulwark, Knight of the Deep | Max HP +8%, DEF +5, Damage taken from Water attacks -10% |

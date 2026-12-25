@@ -10,10 +10,10 @@
 -	script	EliteTrails	-1,{
 OnInit:
 	setarray $@SunMaps$, "a2_fild01", "a2_fild03", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03";
-	setarray $@TideMaps$, "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03";
+	setarray $@TideMaps$, "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03", "a3_lib";
 	// The common material of each (act3_elites.txt): Seal Blubber, Blasting Powder, Blessed Salt, Blotted Hymnal, Font
-	// Bile and Tortoise Scute
-	setarray $@TideGoods, 60121, 60123, 60126, 60128, 60130, 60132;
+	// Bile, Tortoise Scute and Tarnished Sigil
+	setarray $@TideGoods, 60121, 60123, 60126, 60128, 60130, 60132, 60118;
 	.Spots = 6;	// on each map, enough for two elites at a time
 	// Fire, then seawater
 	setarray .Word$, "Sunscorched", "Tidecursed";
@@ -234,3 +234,9 @@ a3_dun03,1,1,0	duplicate(Seawater#36)	Seawater#68	4_ENERGY_BLUE
 a3_dun03,1,1,0	duplicate(Seawater#36)	Seawater#69	4_ENERGY_BLUE
 a3_dun03,1,1,0	duplicate(Seawater#36)	Seawater#70	4_ENERGY_BLUE
 a3_dun03,1,1,0	duplicate(Seawater#36)	Seawater#71	4_ENERGY_BLUE
+a3_lib,1,1,0	duplicate(Seawater#36)	Seawater#72	4_ENERGY_BLUE
+a3_lib,1,1,0	duplicate(Seawater#36)	Seawater#73	4_ENERGY_BLUE
+a3_lib,1,1,0	duplicate(Seawater#36)	Seawater#74	4_ENERGY_BLUE
+a3_lib,1,1,0	duplicate(Seawater#36)	Seawater#75	4_ENERGY_BLUE
+a3_lib,1,1,0	duplicate(Seawater#36)	Seawater#76	4_ENERGY_BLUE
+a3_lib,1,1,0	duplicate(Seawater#36)	Seawater#77	4_ENERGY_BLUE

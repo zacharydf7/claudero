@@ -7954,6 +7954,19 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 93057,
+     "title": "Lost Psalms",
+     "kind": "side",
+     "daily": null,
+     "giver": "Thessaly",
+     "place": "The Sunken Archive",
+     "area": "The Sunken Archive",
+     "description": "Nine hymnals are marked on your minimap in the Sunken Archive, and six of them hold a psalm of Sister Maren's order. Read each one, and take only hers: - \"A true psalm names the sea before the shore. It has seven lines or fewer. And it never names a king.\" Then return to Thessaly (150, 40).",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -8455,6 +8468,16 @@
      "minutes": [
       25,
       35
+     ]
+    },
+    {
+     "map": "a3_lib",
+     "place": "The Sunken Archive",
+     "mob": 31743,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
      ]
     },
     {

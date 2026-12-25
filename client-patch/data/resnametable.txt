@@ -4187,4 +4187,8 @@ a3_fild07.rsw#cmd_fild03.rsw#
 a3_fild07.gat#cmd_fild03.gat#
 a3_fild07.gnd#cmd_fild03.gnd#
 유저인터페이스\map\a3_fild07.bmp#유저인터페이스\map\cmd_fild03.bmp#
+a3_lib.rsw#ba_lib.rsw#
+a3_lib.gat#ba_lib.gat#
+a3_lib.gnd#ba_lib.gnd#
+유저인터페이스\map\a3_lib.bmp#유저인터페이스\map\ba_lib.bmp#
 // --- End of custom maps ---

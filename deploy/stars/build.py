@@ -90,10 +90,11 @@ def map_cells(name):
 
 def walk_steps(name, start, walls=()):
     """{cell: steps} for every cell of the map that can be walked to from start, with walls on some of its cells."""
-    width, _, cells = map_cells(name)
+    width, height, cells = map_cells(name)
 
     def walkable(x, y):
-        return cells[y * width + x] in (0, 3, 6) and (x, y) not in walls
+        return (0 <= x < width and 0 <= y < height and cells[y * width + x] in (0, 3, 6)
+                and (x, y) not in walls)
     found, queue = {start: 0}, deque([start])
     while queue:
         x, y = queue.popleft()

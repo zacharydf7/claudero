@@ -3,7 +3,8 @@
 A drowned temple city for levels 64 to 68, whose canals still work. Empty one, and the next one floods.
 
 You get here from the east side of [the Deep Jungle](/guide/jungle), through either of its two ways in. The two ways out
-in the south lead to the Wreckers' Coast. A Waypoint stands by the southern way in, in the west.
+in the south lead to the Wreckers' Coast, and the one in the north to [the Sunken Archive](/guide/archive). A Waypoint
+stands by the southern way in, in the west.
 
 ## The gates
 
@@ -35,7 +36,6 @@ canal and red over a flooded one. Turning the wheel takes 5 seconds, and a hit s
   cells or hit one.
 - **Temple Wardens** guard the temple, and stun and break armor.
 - **Mossy Colossi** walk the southeast. They're slow, and tough.
-- **Lost Temple Blades** and **Cursed Scriptures** are rare here.
 
 You can't fully dodge the Statues, the Wardens or the Colossi, however high your FLEE is. Every elite here is
 Junglebred: it hides until you're within 4 cells, rustles, and strikes a second later.

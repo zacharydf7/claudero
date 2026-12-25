@@ -338,6 +338,18 @@ function	script	F_SpotMarks	{
 	return;
 }
 
+// F_Lesser <monster>, <percent>: it has that much of its kind's HP, and gives no EXP or drops.
+function	script	F_Lesser	{
+	getunitdata getarg(0), .@mob;
+	.@hp = .@mob[UMOB_MAXHP] * getarg(1) / 100;
+	// HP before Max HP: lowering Max HP doesn't take HP away.
+	setunitdata getarg(0), UMOB_HP, .@hp;
+	setunitdata getarg(0), UMOB_MAXHP, .@hp;
+	setunitdata getarg(0), UMOB_EXPRATE, 0;
+	setunitdata getarg(0), UMOB_DROPRATE, 0;
+	return;
+}
+
 // F_AllyPower <ally>, <level>, <Max HP>, <attack>: gives an ally (F_UniqueSummon) that strength. The attack is a whole
 // swing, as in $@RefAtk[], STR and level included, and the ally keeps dealing its own STR plus its spawn level, so its
 // weapon ATK is the rest.

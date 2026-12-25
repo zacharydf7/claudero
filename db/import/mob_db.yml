@@ -3397,7 +3397,7 @@ Body:
         StealProtected: true
   - Id: 31017
     AegisName: A3_REEF_MERMAN
-    Name: Reef Merman
+    Name: Drowned Reader
     Level: 66
     Hp: 20000
     BaseExp: 805
@@ -18515,11 +18515,11 @@ Body:
       - Item: Skull
         Rate: 4850
       - Item: Leaf_Of_Yggdrasil
-        Rate: 650
+        Rate: 65
       - Item: Oridecon
         Rate: 217
       - Item: Hakujin_
-        Rate: 5
+        Rate: 1
       - Item: Muramasa
         Rate: 1
       - Item: Lost_Temple_Blade_Card
@@ -18565,9 +18565,9 @@ Body:
       - Item: Bookclip_In_Memory
         Rate: 300
       - Item: Legend_Of_Kafra01
-        Rate: 50
+        Rate: 5
       - Item: Vidar's_Boots
-        Rate: 10
+        Rate: 1
       - Item: Tarnished_Sigil
         Rate: 1500
       - Item: Cursed_Scripture_Card
@@ -18668,6 +18668,90 @@ Body:
         StealProtected: true
       - Item: Templeborn_Mantle
         Rate: 150
+  # The Sunken Archive's Inkling and its boss (npc/custom/archive.txt).
+  - Id: 31742
+    AegisName: A3_INKLING
+    Name: Inkling
+    Level: 67
+    Hp: 9000
+    BaseExp: 640
+    JobExp: 530
+    Attack: 170
+    Attack2: 22
+    Defense: 40
+    MagicDefense: 28
+    Str: 62
+    Agi: 44
+    Vit: 9
+    Int: 10
+    Dex: 76
+    Luk: 23
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1776
+    AttackMotion: 1200
+    ClientAttackMotion: 912
+    DamageMotion: 648
+    Ai: 04
+    Drops:
+      - Item: Worn_Out_Page
+        Rate: 1200
+      - Item: Tarnished_Sigil
+        Rate: 700
+      - Item: Inkling_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31743
+    AegisName: A3_LATE_LIBRARIAN
+    Name: The Late Librarian
+    Level: 69
+    Hp: 125000
+    BaseExp: 6500
+    JobExp: 5150
+    Attack: 205
+    Attack2: 28
+    Defense: 104
+    MagicDefense: 45
+    Str: 84
+    Agi: 30
+    Vit: 60
+    Int: 30
+    Dex: 72
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1400
+    AttackMotion: 648
+    ClientAttackMotion: 360
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Overdue_Notice
+        Rate: 10000
+      - Item: Elunium
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Tarnished_Sigil
+        Rate: 10000
+      - Item: Late_Librarian_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Librarians_Lantern
+        Rate: 100
   # The Wreckers' Coast (npc/custom/act3.txt): its own monsters for levels 63 to 67, the wreckers and the
   # shore's creatures (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31302

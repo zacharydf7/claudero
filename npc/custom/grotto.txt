@@ -745,12 +745,7 @@ function	script	F_Spiderlings	{
 	monster getarg(0), getarg(1), getarg(2), "Spiderling", 31015, getarg(3), "Grotto::OnSpiderling", Size_Medium;
 	copyarray .@gids, $@mobid, getarg(3);
 	for (.@i = 0; .@i < getarg(3); .@i++) {
-		getunitdata .@gids[.@i], .@mob;
-		// HP before Max HP: lowering Max HP doesn't take HP away.
-		setunitdata .@gids[.@i], UMOB_HP, .@mob[UMOB_MAXHP] / 5;
-		setunitdata .@gids[.@i], UMOB_MAXHP, .@mob[UMOB_MAXHP] / 5;
-		setunitdata .@gids[.@i], UMOB_EXPRATE, 0;
-		setunitdata .@gids[.@i], UMOB_DROPRATE, 0;
+		callfunc "F_Lesser", .@gids[.@i], 20;
 		if (getarg(4))
 			unitattack .@gids[.@i], getarg(4);
 		if (!getarg(5, 0))

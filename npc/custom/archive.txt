@@ -1,0 +1,748 @@
+//===== The Sunken Archive ==================================
+//= What happens in the Sunken Archive (a3_lib, act3.txt, #262), the library under the Overgrown Ruins:
+//= - Words. What dies here can leave one behind, and three of them make a sentence at a lectern: whom it's about, what
+//=   they do, and where. The library obeys it until it runs out or somebody says another one.
+//= - Inklings, which split in two when they die.
+//= - The Late Librarian, who says a sentence of his own.
+//= - Thessaly: what the words are for, Lost Psalms (93057) and the Librarian's Lantern.
+//= - Two caches that open once for each character.
+//============================================================
+
+//===== The map ==============================================
+-	script	Archive	-1,{
+OnInit:
+	.Map$ = "a3_lib";
+	setarray $@LecternX, 156, 40, 270, 82, 230;
+	setarray $@LecternY, 130, 135, 135, 70, 70;
+	setarray $@LecternRoom$, "on the reading floor", "in the west room", "in the east room", "in the southwest room",
+		"in the southeast room";
+	// The nine words in A3Words' order: whom it's about (F_ArchiveKind), what they do, and where
+	setarray $@Word$, "the drowned", "the books", "the blades", "sleep", "burn", "pay", "now", "here", "for all";
+	$@WordCap = 3;
+	$@WordChance = 10;
+	// How long a sentence stands, by its last word, and how far "here" reaches
+	setarray $@SayFor, 60, 180, 30;
+	$@SayReach = 25;
+	// Burning, a second, in thousandths of the monster's Max HP
+	.Burn = 30;
+	.BurnElite = 10;
+	.BurnBoss = 3;
+	.SleepTakes = 200;
+	.PayDrops = 150;
+	.PayHits = 120;
+	// Inklings
+	$@BlotFor = 10;
+	// The Late Librarian
+	.BookEvery = 15;
+	.BookHurt = 10;
+	.HushAt = 50;
+	.HushFor = 20;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	callsub S_Sentence;
+	if (!getmapusers(.Map$))
+		end;
+	callsub S_Listen;
+	callsub S_Blots;
+	callsub S_Librarian;
+	end;
+
+//===== The sentence
+// $@SayNoun is whom it's about (0 to 2, or 3 for the Librarian's, which is about the players), $@SayVerb what they do
+// (0 sleep, 1 burn, 2 pay) and $@SayEnd where (0 now, 1 here, 2 for all), around $@SayX, $@SayY. It stands until
+// $@SayTill, $@SayBy is the account that said it, and $@SayNo counts them.
+
+// S_Sentence: a new sentence undoes the old one, and an old one runs out. What burns is the speaker's, so a sentence
+// that burns ends when they leave.
+S_Sentence:
+	if (.No != $@SayNo) {
+		.No = $@SayNo;
+		callsub S_Quiet;
+	}
+	if (!$@SayTill)
+		return;
+	.@here = $@SayVerb != 1;
+	if (!.@here) {
+		if (attachrid($@SayBy)) {
+			.@here = strcharinfo(3) == .Map$;
+			detachrid;
+		}
+	}
+	if (.Now < $@SayTill && .@here)
+		return;
+	$@SayTill = 0;
+	callsub S_Quiet;
+	callfunc "F_ArchiveTell", "The library has forgotten the sentence. It's only a library again.";
+	return;
+
+// S_Quiet: whatever the last sentence did to the monsters is undone.
+S_Quiet:
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_DAMAGETAKEN] == .SleepTakes)
+			callsub S_Wake, .@gid;
+		if (.@mob[UMOB_DROPRATE] == .PayDrops) {
+			setunitdata .@gid, UMOB_DROPRATE, 100;
+			setunitdata .@gid, UMOB_ATKMIN, getd(".AtkMin" + .@gid);
+			setunitdata .@gid, UMOB_ATKMAX, getd(".AtkMax" + .@gid);
+		}
+	}
+	return;
+
+S_Wake:
+	setunitdata getarg(0), UMOB_DAMAGETAKEN, 100;
+	sc_end SC_SLEEP, getarg(0);
+	return;
+
+// S_Listen: a second of the sentence.
+S_Listen:
+	if (!$@SayTill)
+		return;
+	if ($@SayNoun == 3) {
+		.@n = getareaunits(BL_PC, .Map$, $@SayX - $@SayReach, $@SayY - $@SayReach, $@SayX + $@SayReach,
+			$@SayY + $@SayReach, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			if (!isdead(.@aids[.@i]))
+				sc_start SC_SLOWDOWN, 1500, 100, 10000, SCSTART_NOAVOID, .@aids[.@i];
+		return;
+	}
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_DMGIMMUNE] || !.@mob[UMOB_EXPRATE])	// an Inkling's blots don't listen
+			continue;
+		if ($@SayEnd != 2 && callfunc("F_ArchiveKind", .@mob[UMOB_MOBID]) != $@SayNoun)
+			continue;
+		if ($@SayEnd == 1 && distance($@SayX, $@SayY, .@mob[UMOB_X], .@mob[UMOB_Y]) > $@SayReach)
+			continue;
+		.@boss = .@mob[UMOB_MOBID] == 31743;
+		switch ($@SayVerb) {
+		case 0:
+			callsub S_Sleep, .@gid, .@mob[UMOB_HP], .@mob[UMOB_DAMAGETAKEN], .@boss, .@mob[UMOB_MAXHP];
+			break;
+		case 1:
+			if (!callfunc("F_Living", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 14))
+				break;
+			if (!attachrid($@SayBy))
+				break;
+			.@rate = .@boss ? .BurnBoss : .@mob[UMOB_ELITE] == 1 ? .BurnElite : .Burn;
+			unitdamage .@gid, .@mob[UMOB_MAXHP] * .@rate / 1000;
+			detachrid;
+			break;
+		case 2:
+			if (.@mob[UMOB_DROPRATE] != 100)
+				break;
+			setd ".AtkMin" + .@gid, .@mob[UMOB_ATKMIN];
+			setd ".AtkMax" + .@gid, .@mob[UMOB_ATKMAX];
+			setunitdata .@gid, UMOB_DROPRATE, .PayDrops;
+			setunitdata .@gid, UMOB_ATKMIN, .@mob[UMOB_ATKMIN] * .PayHits / 100;
+			setunitdata .@gid, UMOB_ATKMAX, .@mob[UMOB_ATKMAX] * .PayHits / 100;
+			emotion ET_MONEY, .@gid;
+			break;
+		}
+	}
+	return;
+
+// S_Sleep <monster>, <HP>, <damage taken>, <boss>, <Max HP>: it falls asleep, and takes .SleepTakes percent of the
+// damage until something has hurt it. After that the same sentence leaves it alone, until it's back with all its HP: a
+// respawned monster keeps its GID. The Librarian never sleeps.
+S_Sleep:
+	.@gid = getarg(0);
+	if (getarg(3))
+		return;
+	if (getarg(2) == .SleepTakes) {
+		if (getarg(1) < getd(".SleptHp" + .@gid))
+			callsub S_Wake, .@gid;
+		return;
+	}
+	if (getd(".Slept" + .@gid) == $@SayNo && getarg(1) < getarg(4))
+		return;
+	setd ".Slept" + .@gid, $@SayNo;
+	setd ".SleptHp" + .@gid, getarg(1);
+	setunitdata .@gid, UMOB_DAMAGETAKEN, .SleepTakes;
+	sc_start SC_SLEEP, ($@SayTill - .Now) * 1000, 0, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .@gid;
+	return;
+
+//===== The Inklings
+// S_Blots: what an Inkling left behind (F_Blots) dries up after $@BlotFor seconds.
+S_Blots:
+	for (.@i = getarraysize($@BlotGid) - 1; .@i >= 0; .@i--) {
+		if (.Now < $@BlotTill[.@i])
+			continue;
+		if (callfunc("F_Alive", $@BlotGid[.@i]))
+			removemonster $@BlotGid[.@i];
+		deletearray $@BlotGid[.@i], 1;
+		deletearray $@BlotTill[.@i], 1;
+	}
+	return;
+
+//===== The Late Librarian
+// Every .BookEvery seconds he opens a book over up to three players, and 2 seconds later whoever is within a cell of a
+// marked spot is hurt, and blind, slow or silent for 2 seconds. At .HushAt percent of his HP he says a sentence himself:
+// the living sleep here.
+S_Librarian:
+	.@last = .Lib;
+	.Lib = callfunc("F_Boss", .Map$, 31743, .Fights ? .@last : 0);
+	if (.Lib)
+		getunitdata .Lib, .@mob;
+	if (.Lib != .@last || .@mob[UMOB_HP] <= 0)
+		callsub S_LibEnds;
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	if (!callfunc("F_Living", .Map$, .@x, .@y, 18)) {
+		if (.Fights && ++.Alone >= 60) {
+			callsub S_LibEnds;
+			setunitdata .Lib, UMOB_HP, .@mob[UMOB_MAXHP];
+		}
+		return;
+	}
+	.Alone = 0;
+	if (!.Fights) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] && !.@mob[UMOB_TARGETID])
+			return;
+		.Fights = true;
+		.BookNext = .Now + 6;
+		unittalk .Lib, "Late Librarian : Your card, please. No? Then you're overdue.";
+	}
+	if (!.Hushed && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 100 * .HushAt) {
+		.Hushed = true;
+		unittalk .Lib, "Late Librarian : The living sleep here.";
+		callfunc "F_Say", 3, 0, 1, .@x, .@y, .HushFor;
+		callfunc "F_ArchiveTell", "The Librarian has said a sentence of his own. Near the spot where he said it " +
+			"you walk at half speed, until it runs out or somebody says another one at a lectern.";
+	}
+	if (.BookAt) {
+		if (.Now < .BookAt)
+			return;
+		.BookAt = 0;
+		setarray .@sc, SC_BLIND, SC_SLOWDOWN, SC_SILENCE;
+		for (.@k = 0; .@k < .Books; .@k++) {
+			specialeffect EF_DARKCASTING, AREA, "#lbbook" + .@k;
+			.@n = getareaunits(BL_PC, .Map$, .BookX[.@k] - 1, .BookY[.@k] - 1, .BookX[.@k] + 1, .BookY[.@k] + 1, .@aids);
+			for (.@i = 0; .@i < .@n; .@i++) {
+				if (isdead(.@aids[.@i]) || inarray(.@hit, .@aids[.@i]) >= 0)
+					continue;
+				.@hit[getarraysize(.@hit)] = .@aids[.@i];
+				callfunc "F_Struck", .@aids[.@i], .BookHurt,
+					"The book reads you. When a spot is marked under your feet, step 2 cells away from it.";
+				sc_start .@sc[.Page], 2000, .@sc[.Page] == SC_SLOWDOWN ? 100 : 0, 10000, SCSTART_NOTICKDEF,
+					.@aids[.@i];
+			}
+		}
+		.Page = (.Page + 1) % 3;
+		return;
+	}
+	if (.Now < .BookNext)
+		return;
+	.BookNext = .Now + .BookEvery;
+	.Books = callfunc("F_MarkPlayers", .Map$, .@x, .@y, 12, "#lbbook", .BookX, .BookY);
+	if (.Books) {
+		.BookAt = .Now + 2;
+		unittalk .Lib, "Late Librarian : *opens a book*";
+	}
+	return;
+
+// S_LibEnds: his fight is over, one way or the other.
+S_LibEnds:
+	.Fights = .Hushed = .BookAt = .Alone = 0;
+	return;
+
+// The event label of an Inkling's blots (F_Blots): monsters with one give no words and split no further.
+OnBlot:
+	end;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	callfunc "F_ArchiveMarks";
+	if (@archive)
+		end;
+	@archive = true;
+	dispbottom "The air down here isn't air. It lets you breathe it anyway.", 0xA8C8D8;
+	addtimer rand(240, 420) * 1000, "Archive::OnMoment";
+	end;
+
+// OnMoment: a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@archive = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "Archive::OnMoment";
+	switch (rand(5)) {
+	case 0:
+		dispbottom "Somewhere a page turns. Then all of them do.", 0xA8C8D8;
+		break;
+	case 1:
+		dispbottom "\"Shh,\" somebody says, right behind you. There's nobody right behind you.", 0xA8C8D8;
+		break;
+	case 2:
+		dispbottom "A bubble rises past a shelf, and stops to look at the titles.", 0xA8C8D8;
+		break;
+	case 3:
+		dispbottom "A ladder rolls along its rail, all by itself, and finds the book it wanted.", 0xA8C8D8;
+		break;
+	case 4:
+		dispbottom "There's a list of borrowers on the wall. The last name on it is crossed out, and still wet.",
+			0xA8C8D8;
+		break;
+	}
+	end;
+}
+
+// Where the Librarian's books land
+a3_lib,1,1,0	script	#lbbook0	HIDDEN_NPC,{
+	end;
+}
+a3_lib,1,1,0	duplicate(#lbbook0)	#lbbook1	HIDDEN_NPC
+a3_lib,1,1,0	duplicate(#lbbook0)	#lbbook2	HIDDEN_NPC
+
+//===== The words ============================================
+// F_ArchiveKind <monster>: which of the first three words names it, or -1: 0 the drowned, 1 the books, 2 the blades.
+function	script	F_ArchiveKind	{
+	switch (getarg(0)) {
+	case 31017:	// Drowned Reader
+	case 31315:	// Grotto Pike
+	case 31743:	// The Late Librarian
+		return 0;
+	case 31301:	// Cursed Scripture
+		return 1;
+	case 31300:	// Lost Temple Blade
+		return 2;
+	}
+	return -1;
+}
+
+// F_WordCount <word>: how many of that one the attached player has, at most $@WordCap. A3Words has two bits for each.
+function	script	F_WordCount	{
+	return A3Words >> getarg(0) * 2 & 3;
+}
+
+// F_WordList: the words the attached player has, "the drowned 1, burn 2", or "" for none.
+function	script	F_WordList	{
+	for (.@w = 0; .@w < 9; .@w++)
+		if (callfunc("F_WordCount", .@w))
+			.@list$ += (.@list$ == "" ? "" : ", ") + $@Word$[.@w] + " " + callfunc("F_WordCount", .@w);
+	return .@list$;
+}
+
+// F_WordFind: the attached player finds a word, one of those they have room for.
+function	script	F_WordFind	{
+	for (.@w = 0; .@w < 9; .@w++)
+		if (callfunc("F_WordCount", .@w) < $@WordCap)
+			.@free[getarraysize(.@free)] = .@w + 1;
+	if (!getarraysize(.@free))
+		return;
+	.@w = .@free[rand(getarraysize(.@free))] - 1;
+	A3Words += 1 << .@w * 2;
+	showscript "\"" + $@Word$[.@w] + "\"", getcharid(3), SELF;
+	dispbottom "A word comes loose: \"" + $@Word$[.@w] + ".\" You have: " + callfunc("F_WordList") + ".", 0xA8C8D8;
+	return;
+}
+
+// F_Sentence <noun>, <verb>, <end>: "The drowned burn here."
+function	script	F_Sentence	{
+	return "The" + substr($@Word$[getarg(0)], 3, getstrlen($@Word$[getarg(0)]) - 1) + " " + $@Word$[3 + getarg(1)] + " " +
+		$@Word$[6 + getarg(2)] + ".";
+}
+
+// F_Say <noun>, <verb>, <end>, <x>, <y>, <seconds>: a new sentence stands, instead of any other (Archive).
+function	script	F_Say	{
+	$@SayNoun = getarg(0);
+	$@SayVerb = getarg(1);
+	$@SayEnd = getarg(2);
+	$@SayX = getarg(3);
+	$@SayY = getarg(4);
+	$@SayTill = gettimetick(2) + getarg(5);
+	$@SayNo++;
+	return;
+}
+
+// F_ArchiveTell <text>: a line for everybody in the Archive.
+function	script	F_ArchiveTell	{
+	.@n = getmapunits(BL_PC, "a3_lib", .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		dispbottom getarg(0), 0xA8C8D8, convertpcinfo(.@aids[.@i], CPC_CHAR);
+	return;
+}
+
+// F_WordPick <first word>: the attached player picks one of the three from there on that they have. Returns 0 to 2, or
+// ends the dialog.
+function	script	F_WordPick	{
+	for (.@i = 0; .@i < 3; .@i++)
+		if (callfunc("F_WordCount", getarg(0) + .@i))
+			.@word$[.@i] = $@Word$[getarg(0) + .@i] + " (" + callfunc("F_WordCount", getarg(0) + .@i) + ")";
+	.@pick = select(.@word$[0], .@word$[1], .@word$[2], "Say nothing") - 1;
+	if (.@pick == 3) {
+		close2;
+		end;
+	}
+	return .@pick;
+}
+
+// The five lecterns. A word from each column makes a sentence.
+-	script	Lectern	-1,{
+	mes "[Lectern]";
+	setarray .@column$, "whom it's about", "what they do", "where";
+	for (.@c = 0; .@c < 3; .@c++)
+		if (!callfunc("F_WordCount", .@c * 3) && !callfunc("F_WordCount", .@c * 3 + 1) &&
+			!callfunc("F_WordCount", .@c * 3 + 2))
+			.@none$ += (.@none$ == "" ? "" : ", and ") + .@column$[.@c];
+	if (.@none$ != "") {
+		mes "The book on it is open, and the page is empty. It wants three words: whom it's about, what they do, and " +
+			"where.";
+		mes "You have " + (callfunc("F_WordList") == "" ? "none" : "^0000FF" + callfunc("F_WordList") + "^000000") +
+			". You still need a word for ^FF0000" + .@none$ + "^000000. Whatever dies here can leave one behind.";
+		close;
+	}
+	mes "The book on it is open, and the page is empty. It's waiting for a sentence. You have ^0000FF" +
+		callfunc("F_WordList") + "^000000.";
+	// The last sentence they said, while there are words for it
+	.@noun = @said % 3;
+	.@verb = @said / 3 % 3;
+	.@end = @said / 9 % 3;
+	.@again = @said >= 27 && callfunc("F_WordCount", .@noun) && callfunc("F_WordCount", 3 + .@verb) &&
+		callfunc("F_WordCount", 6 + .@end);
+	if (.@again)
+		mes "The last one you made is still in your head: ^0000FF" + callfunc("F_Sentence", .@noun, .@verb, .@end) +
+			"^000000";
+	if (select(.@again ? "Say it again" : "", "Make a sentence") == 2) {
+		.@noun = callfunc("F_WordPick", 0);
+		.@verb = callfunc("F_WordPick", 3);
+		.@end = callfunc("F_WordPick", 6);
+	}
+	close2;
+	progressbar "0xA8C8D8", 2;
+	A3Words -= (1 << .@noun * 2) + (1 << (3 + .@verb) * 2) + (1 << (6 + .@end) * 2);
+	@said = 27 + .@noun + .@verb * 3 + .@end * 9;
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	$@SayBy = getcharid(3);
+	callfunc "F_Say", .@noun, .@verb, .@end, $@LecternX[.@k], $@LecternY[.@k], $@SayFor[.@end];
+	mapannounce "a3_lib", strcharinfo(0) + " reads out loud: \"" + callfunc("F_Sentence", .@noun, .@verb, .@end) + "\"",
+		bc_map, 0xA8C8D8;
+	setarray .@who$, "The Drowned Readers and Grotto Pikes", "The Cursed Scriptures", "The Lost Temple Blades";
+	setarray .@does$, " fall asleep, and the first blow counts double", " burn",
+		" drop items 50% more often, and hit 20% harder";
+	callfunc "F_ArchiveTell", (.@end == 2 ? "All the monsters" : .@who$[.@noun]) +
+		(.@end == 1 ? " within " + $@SayReach + " cells of the lectern " + $@LecternRoom$[.@k] : "") + .@does$[.@verb] +
+		" for " + (.@end == 1 ? "3 minutes" : $@SayFor[.@end] + " seconds") + ".";
+	end;
+}
+a3_lib,156,130,4	duplicate(Lectern)	Lectern#lb0	4_4JOB_PHANTOMBOOK1
+a3_lib,40,135,4	duplicate(Lectern)	Lectern#lb1	4_4JOB_PHANTOMBOOK1
+a3_lib,270,135,4	duplicate(Lectern)	Lectern#lb2	4_4JOB_PHANTOMBOOK1
+a3_lib,82,70,4	duplicate(Lectern)	Lectern#lb3	4_4JOB_PHANTOMBOOK1
+a3_lib,230,70,4	duplicate(Lectern)	Lectern#lb4	4_4JOB_PHANTOMBOOK1
+
+// F_ArchiveKill: a hook of killhook.txt. Everybody who helped may find a word, and an Inkling splits.
+function	script	F_ArchiveKill	{
+	if (strcharinfo(3) != "a3_lib")
+		return;
+	if (getarg(0) == 31742 && getarg(1))
+		callfunc "F_Blots", getarg(1), getarg(2);
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (rand(100) < $@WordChance * (isequipped(61685) ? 3 : 2) / 2)	// Librarian's Lantern
+			callfunc "F_WordFind";
+	}
+	return;
+}
+
+// F_Blots <x>, <y>: an Inkling the attached player killed is two small ones now, which give nothing, split no further
+// and dry up after $@BlotFor seconds (Archive).
+function	script	F_Blots	{
+	monster "a3_lib", getarg(0), getarg(1), "Inkling", 31742, 2, "Archive::OnBlot", Size_Medium;
+	copyarray .@gids, $@mobid, 2;
+	for (.@i = 0; .@i < 2; .@i++) {
+		callfunc "F_Lesser", .@gids[.@i], 30;
+		unitattack .@gids[.@i], getcharid(3);
+		.@n = getarraysize($@BlotGid);
+		$@BlotGid[.@n] = .@gids[.@i];
+		$@BlotTill[.@n] = gettimetick(2) + $@BlotFor;
+	}
+	return;
+}
+
+// F_ArchiveMarks: what the attached player looks for in the Archive: the lecterns, and the hymnals of Lost Psalms.
+function	script	F_ArchiveMarks	{
+	if (strcharinfo(3) != "a3_lib")
+		return;
+	for (.@k = 0; .@k < getarraysize($@LecternX); .@k++)
+		viewpoint 1, $@LecternX[.@k], $@LecternY[.@k], 447 + .@k, 0x66AAFF;
+	.@psalms = checkquest(93057) == 1 && callfunc("F_BitCount", A3Psalms) < 6;
+	for (.@k = 0; .@k < getarraysize($@PsalmX); .@k++)
+		viewpoint .@psalms && !((A3Psalms | A3PsalmNo) & 1 << .@k) ? 1 : 2, $@PsalmX[.@k], $@PsalmY[.@k], 452 + .@k,
+			0xFFD27F;
+	return;
+}
+
+//===== Lost Psalms =========================================
+// Nine hymnals (93057), six of them Sister Maren's. Which psalm is in which is a character's own (F_PsalmIn). A3Psalms
+// has a bit for each hymnal they've taken that was hers, and A3PsalmNo for each that wasn't.
+
+// F_PsalmIn <hymnal>: which of the nine psalms is in it for the attached player.
+function	script	F_PsalmIn	{
+	setarray .@step, 1, 2, 4, 5, 7, 8;
+	return (getarg(0) * .@step[getcharid(0) / 9 % 6] + getcharid(0)) % 9;
+}
+
+-	script	Hymnal	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(93057) != 1 || (A3Psalms | A3PsalmNo) & 1 << .@k) {
+		dispbottom A3Psalms & 1 << .@k ? "You have the psalm from this one." : A3PsalmNo & 1 << .@k ?
+			"The page is empty now, and a little ashamed of itself." : "A hymnal. The pages are wet, and don't mind.",
+			0xA8C8D8;
+		end;
+	}
+	progressbar "0xA8C8D8", 2;
+	.@p = callfunc("F_PsalmIn", .@k);
+	mes "[Hymnal]";
+	for (.@i = 0; .@i < 3; .@i++)
+		mes "\"" + .Line$[.@p * 3 + .@i] + "\"";
+	if (.More[.@p])
+		mes "^777777(" + .More[.@p] + (.More[.@p] == 1 ? " more line" : " more lines") + " after that.)^000000";
+	next;
+	if (select("Take it:Leave it") == 2)
+		close;
+	if (.@p < 6) {
+		A3Psalms |= 1 << .@k;
+		.@n = callfunc("F_BitCount", A3Psalms);
+		mes "[Hymnal]";
+		mes "The page comes out all by itself, as if it had been waiting for somebody to ask.";
+		showscript "Psalms: " + .@n + " of 6", getcharid(3), SELF;
+		if (.@n == 6)
+			dispbottom "Lost Psalms: that's all six. Take them to Thessaly.", 0xA8C8D8;
+		callfunc "F_ArchiveMarks";
+		questinfo_refresh;
+		close;
+	}
+	A3PsalmNo |= 1 << .@k;
+	callfunc "F_ArchiveMarks";
+	questinfo_refresh;
+	close2;
+	dispbottom "The ink runs off the page and onto the floor, and gets up. That wasn't one of Maren's.", 0xFF9966;
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	areamonster .@m$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", 31742, 1;
+	unitattack $@mobid[0], getcharid(3);
+	end;
+
+OnInit:
+	setarray $@PsalmX, 159, 122, 212, 222, 192, 99, 151, 117, 209;
+	setarray $@PsalmY, 105, 103, 105, 137, 139, 143, 143, 185, 185;
+	// Psalms 0 to 5 are true. 6 names a king, 7 names the shore before the sea, and 8 has nine lines.
+	setarray .Line$,
+		"The sea was here before the word for it.",
+		"It will be here when the last of us has said it.",
+		"Go down to the shore and listen.",
+		"Bless the sea, that takes its time.",
+		"Bless the stones that it has rounded.",
+		"Bless the shore, for giving way.",
+		"My mother rowed the quiet sea.",
+		"She sang to every lamp she passed.",
+		"The shore sang back, a little flat.",
+		"Still is the sea at the turn of the night.",
+		"Still is the lamp in the glass.",
+		"And still on the shore are the ones who wait.",
+		"Count the waves of the sea, but not aloud.",
+		"They lose their place, and start again.",
+		"That's why the shore is never finished.",
+		"A crown of foam is all the sea will wear.",
+		"It takes it off at every shore.",
+		"Who'd want to keep a thing like that?",
+		"Praise the sea, and him who sits beneath it.",
+		"The shore was his. The king is still owed.",
+		"He keeps a list. He keeps a place for you.",
+		"The shore was given. The sea came to take it.",
+		"What was given must be given again.",
+		"There's one who counts, and he's still owed.",
+		"The sea forgives. The sea forgets.",
+		"The shore does not. The shore still owes.",
+		"Sing until he says that you may stop.";
+	setarray .More, 0, 4, 2, 3, 1, 2, 2, 3, 6;
+	// A mark over each one still to read (the template itself has no place on a map)
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93057) == 1 && " +
+			"callfunc(\"F_BitCount\", A3Psalms) < 6 && !((A3Psalms | A3PsalmNo) & " +
+			(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
+}
+a3_lib,159,105,4	duplicate(Hymnal)	Hymnal#lb0	4_VR_BOOK_BLUE
+a3_lib,122,103,4	duplicate(Hymnal)	Hymnal#lb1	4_VR_BOOK_BLUE
+a3_lib,212,105,4	duplicate(Hymnal)	Hymnal#lb2	4_VR_BOOK_BLUE
+a3_lib,222,137,4	duplicate(Hymnal)	Hymnal#lb3	4_VR_BOOK_BLUE
+a3_lib,192,139,4	duplicate(Hymnal)	Hymnal#lb4	4_VR_BOOK_BLUE
+a3_lib,99,143,4	duplicate(Hymnal)	Hymnal#lb5	4_VR_BOOK_BLUE
+a3_lib,151,143,4	duplicate(Hymnal)	Hymnal#lb6	4_VR_BOOK_BLUE
+a3_lib,117,185,4	duplicate(Hymnal)	Hymnal#lb7	4_VR_BOOK_BLUE
+a3_lib,209,185,4	duplicate(Hymnal)	Hymnal#lb8	4_VR_BOOK_BLUE
+
+//===== The caches ===========================================
+// A3LibCache has a bit for each, once for each character: in the corners of the west and the east room.
+-	script	ArchiveCache	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[" + strnpcinfo(1) + "]";
+	if (A3LibCache & 1 << .@k) {
+		mes "Empty. There's a slip in it that says you've had this out already.";
+		close;
+	}
+	.@key = .@k ? 60023 : 60022;	// Silver Key, Bronze Key
+	if (!checkweight(.@key, 1, 60118, 8)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A3LibCache |= 1 << .@k;
+	getitem .@key, 1;
+	getitem 60118, 8;	// Tarnished Sigil
+	mes .@k ? "It was behind the atlases, where nobody has looked for a country since the sea came in." :
+		"Lost property. Nobody is going to come back for it now.";
+	close;
+}
+a3_lib,33,110,4	duplicate(ArchiveCache)	Lost Property#lb0	4_WOODBOX
+a3_lib,287,110,4	duplicate(ArchiveCache)	Atlas Chest#lb1	4_WOODBOX
+
+//===== Thessaly ============================================
+// A scholar who came down to read. Lost Psalms (93057, A3Psalms) is for Sister Maren in Vinehaven, and she makes the
+// Librarian's Lantern. Bit 18 of A3Words says she has given her three words.
+a3_lib,150,40,5	script	Thessaly#lb	1_F_LIBRARYGIRL,{
+	mes "[Thessaly]";
+	.@psalms = checkquest(93057);
+	if (.@psalms == 1 && callfunc("F_BitCount", A3Psalms) >= 6) {
+		callfunc "F_SideDone", 93057, "#ArchiveLegacy", 1, 100, "Lost Psalms";
+		callfunc "F_GetUnique", 61686;	// Psalm of Still Water
+		getexp 120000, 96000;
+		callfunc "F_ArchiveMarks";
+		questinfo_refresh;
+		mes "Six. ^777777She reads them all, moving her lips, and doesn't make a sound.^000000 That's them. Maren " +
+			"will ^0000FFcry^000000. She'll say it's the damp.";
+		next;
+		mes "[Thessaly]";
+		mes "And the others, did you read those? They're all about somebody who's still ^0000FFowed^000000. I've " +
+			"been trying to find out what. You'd think that it would be in a book.";
+		next;
+		mes "[Thessaly]";
+		mes "I copied one out for you. Keep it ^0000FFclose^000000. It's good for the breathing. ^777777(It's " +
+			"unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	if (!(A3Words >> 18)) {
+		A3Words |= 1 << 18;
+		mes "Shh. No, sorry. Habit. Do you know, you're the first one down here who walked in on ^0000FFlegs^000000?";
+		next;
+		callsub S_Words;
+		next;
+		// She gives the three words of "The drowned sleep now."
+		setarray .@w, 0, 3, 6;
+		for (.@i = 0; .@i < 3; .@i++)
+			if (callfunc("F_WordCount", .@w[.@i]) < $@WordCap)
+				A3Words += 1 << .@w[.@i] * 2;
+		mes "[Thessaly]";
+		mes "Take ^0000FFmine^000000. \"The drowned,\" \"sleep,\" and \"now.\" I was saving them for the walk home, " +
+			"but I'm not going home. I'm on chapter two.";
+		dispbottom "You have: " + callfunc("F_WordList") + ".", 0xA8C8D8;
+		close;
+	}
+	if (.@psalms == 1)
+		mes "^0000FF" + callfunc("F_BitCount", A3Psalms) + "^000000 of six. Remember: the sea before the shore, " +
+			"seven lines at most, and no ^0000FFkings^000000.";
+	else if (callfunc("F_WordList") != "")
+		mes "You have ^0000FF" + callfunc("F_WordList") + "^000000. That's not nothing. I've read whole books with " +
+			"less in them.";
+	else
+		mes "No words? They come ^0000FFloose^000000 when something dies. It's sad, really. It's also very handy.";
+	next;
+	switch (select("What are the words for?", .@psalms == -1 && BaseLevel >= 64 ? "Lost Psalms" : "",
+		"What is this place?", "Can you make me something?", "Goodbye")) {
+	case 1:
+		callsub S_Words;
+		close;
+	case 2:
+		mes "[Thessaly]";
+		mes "Do you know Sister ^0000FFMaren^000000, in Vinehaven? Her order had a choir down here once. Their " +
+			"psalms were on these shelves, ^0000FFsix^000000 of them. She'd like to hear them again.";
+		mes "There are nine hymnals. Three of them aren't hers. Something has been writing its ^0000FFown^000000, " +
+			"and it's a good mimic. It's only bad at being kind.";
+		next;
+		mes "[Thessaly]";
+		mes "Maren says you can always tell. ^0000FFA true psalm names the sea before the shore. It has seven lines " +
+			"or fewer. And it never names a king.^000000";
+		mes "They're on your map. Read them where they stand. And if you take a wrong one, watch the ^0000FFink" +
+			"^000000.";
+		mes "^777777(" + callfunc("F_PowerLine", 66, 69, callfunc("F_MapPower", "a3_lib", 66, 69)) + ")^000000";
+		next;
+		if (select("I'll find them:Not now") == 2)
+			close;
+		setquest 93057;
+		A3Psalms = A3PsalmNo = 0;
+		callfunc "F_ArchiveMarks";
+		questinfo_refresh;
+		mes "[Thessaly]";
+		mes "Thank you. And don't bend the ^0000FFcorners^000000.";
+		close;
+	case 3:
+		mes "[Thessaly]";
+		mes "The city's ^0000FFlibrary^000000. When the canals came up, everybody carried out what they loved best. " +
+			"Chairs, mostly. Nobody came back for the books. So the books got on with it.";
+		mes "The ones who drowned came down here to ^0000FFread^000000. I would too. They're no trouble until you " +
+			"stand in their light. You're ^0000FFalways^000000 in their light.";
+		next;
+		mes "[Thessaly]";
+		mes "But mind the ^0000FFLibrarian^000000, up in the middle ring. He was late for work the day the water " +
+			"came, and he's been making up for it ever since. He'll ask for your card. Nobody has a card.";
+		close;
+	case 4:
+		mes "[Thessaly]";
+		mes "I could make you his ^0000FFlantern^000000. It's what he finds the words by. I'd need three of his " +
+			"^0000FFnotices^000000, for the wick. They burn beautifully. It's all that anger.";
+		next;
+		.@g = callfunc("F_TradeFor", "Thessaly", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Thessaly]";
+		mes "There. If it ^0000FFwhispers^000000, that's normal. ^777777(It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000";
+		close;
+	}
+	close;
+
+// S_Words: how the sentences work.
+S_Words:
+	mes "[Thessaly]";
+	mes "This library does as it's ^0000FFtold^000000. It always has, that's how they shelved things. It's just that " +
+		"the words have come loose. Now and then you'll find one on something you've killed.";
+	mes "Take three of them to any ^0000FFlectern^000000, and it'll make a sentence of them. There are five, they're " +
+		"on your map.";
+	next;
+	mes "[Thessaly]";
+	mes "First, who. \"^0000FFThe drowned^000000,\" that's the readers and the pikes. \"^0000FFThe books^000000\" " +
+		"are the ones that bite. \"^0000FFThe blades^000000,\" well. You'll know.";
+	mes "Then, what. \"^0000FFSleep^000000.\" Whatever sleeps takes the first blow twice as hard. \"^0000FFBurn" +
+		"^000000,\" and I wish they wouldn't, near the shelves. Or \"^0000FFpay^000000\": they carry more, and they " +
+		"hit harder for it.";
+	next;
+	mes "[Thessaly]";
+	mes "And then, where. \"^0000FFNow^000000\" is the whole floor, for a minute. \"^0000FFHere^000000\" is only " +
+		"around the lectern, but for three. \"^0000FFFor all^000000\" is every monster there is, whoever you've " +
+		"named. That lasts half a minute.";
+	mes "It only ever remembers the ^0000FFlast^000000 thing that anybody said. And those little ^0000FFInklings" +
+		"^000000 never learned to read, so they only listen to \"for all.\"";
+	return;
+
+OnInit:
+	setarray .Gear, 61685;	// Librarian's Lantern
+	setarray .Recipe$, "60708 3 60118 30 60124 25";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 64 && checkquest(93057) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93057) == 1 && callfunc(\"F_BitCount\", A3Psalms) >= 6";
+	end;
+}

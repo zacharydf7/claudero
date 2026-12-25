@@ -6,7 +6,8 @@
 //= Vinehaven > Strangler's Path > Deep Jungle > Overgrown Ruins > Wreckers' Coast > (the ferry) > Drowned Isle >
 //= Drowned Temple F1 and F2 > Tyrant's Throne, with side ways: the Rootdeep under Vinehaven, the Webwood and the Spider
 //= Grotto west of the Deep Jungle (the grotto's far mouth comes out on the coast), the Briarwood between Strangler's Path
-//= and the Webwood, the Sinkmire off the Deep Jungle's glade, Smugglers' Cove off the coast, and
+//= and the Webwood, the Sinkmire off the Deep Jungle's glade, the Sunken Archive under the Overgrown Ruins,
+//= Smugglers' Cove off the coast, and
 //= the coast's east road to the camp's southwest gate, which opens once the account has reached the coast.
 //=
 //= The Tidefall, for third classes who have beaten Act 5 (the Valkyrie Queen, quest 90404, #191): when the Queen
@@ -29,6 +30,7 @@ a3_fild02	mapflag	loadevent
 a3_fild03	mapflag	loadevent
 a3_nest	mapflag	loadevent
 a3_fild04	mapflag	loadevent
+a3_lib	mapflag	loadevent
 a3_fild05	mapflag	loadevent
 a3_cove	mapflag	loadevent
 a3_isle	mapflag	loadevent
@@ -64,6 +66,9 @@ a3_fild04,114,50,0	warp	a3_fild04_fild05	1,1,a3_fild05,74,363
 a3_fild05,77,366,0	warp	a3_fild05_fild04	1,1,a3_fild04,114,53
 a3_fild04,243,26,0	warp	a3_fild04_fild05b	1,1,a3_fild05,176,367
 a3_fild05,178,370,0	warp	a3_fild05_fild04b	1,1,a3_fild04,243,29
+// The Sunken Archive lies under the Ruins' northern streets.
+a3_fild04,225,370,0	warp	a3_fild04_lib	1,1,a3_lib,156,12
+a3_lib,156,8,0	warp	a3_lib_fild04	1,1,a3_fild04,225,374
 
 // The Rootdeep: down from the north end of Vinehaven, with the second floor's tunnels as on the original. Its far
 // end, where the original's roots lead on to Yggdrasil, goes down to Act 4's Weeping Fields (act4.txt).
@@ -314,8 +319,7 @@ a3_nest,242,236	boss_monster	Grandweaver	31735,1,1500000,600000
 // of all in their camp in the northwest, and Vine Dryads, which put people to sleep, keep to themselves everywhere. Rubble
 // Crawlers lie in the fallen halls in the west, Vine-Choked Statues, which blind, stand in the court around the canals,
 // Temple Wardens, which stun and wear armor down, guard the temple steps, and Mossy Colossi, which stun, walk the garden in
-// the southeast. Lost Temple Blades and Cursed Scriptures, the rare ones, will move to the Sunken Archive. What the canals,
-// the raiders and the things that sleep do, and the bosses' fights, are in ruins.txt.
+// the southeast. What the canals, the raiders and the things that sleep do, and the bosses' fights, are in ruins.txt.
 a3_fild04,0,0	monster	Ruin Raider	31295,40
 a3_fild04,110,360,60,28	monster	Ruin Raider	31295,12,15000,15000
 a3_fild04,300,310,25,25	monster	Ruin Raider	31295,10,15000,15000
@@ -324,10 +328,22 @@ a3_fild04,65,240,42,60	monster	Rubble Crawler	31296,28,10000,30000
 a3_fild04,235,280,60,60	monster	Vine-Choked Statue	31299,28,30000,60000
 a3_fild04,235,215,28,48	monster	Temple Warden	31294,22,15000,30000
 a3_fild04,320,90,45,50	monster	Mossy Colossus	31297,14,40000,50000
-a3_fild04,0,0	monster	Lost Temple Blade	31300,4
-a3_fild04,0,0	monster	Cursed Scripture	31301,4
 a3_fild04,110,360,3,3	boss_monster	Raider Captain Sella	31740,1,600000
 a3_fild04,235,215	boss_monster	Mossbound Idol	31741,1,1500000,600000,0,2
+
+// The Sunken Archive (66-69, #262): Cursed Scriptures, which curse and silence, and Lost Temple Blades, which strike with
+// wind, all over. Drowned Readers sit on the reading floor, Grotto Pikes hunt between the round shelves in the north, and
+// Inklings, which blind and split in two, live in the four side rooms. The words, the sentences and the Late Librarian's
+// fight are in archive.txt.
+a3_lib,0,0	monster	Cursed Scripture	31301,45
+a3_lib,0,0	monster	Lost Temple Blade	31300,40
+a3_lib,156,130,70,55	monster	Drowned Reader	31017,25,10000,30000
+a3_lib,156,235,155,75	monster	Grotto Pike	31315,22,15000,30000
+a3_lib,46,130,16,22	monster	Inkling	31742,5,5000,25000
+a3_lib,275,130,14,22	monster	Inkling	31742,5,5000,25000
+a3_lib,86,70,16,14	monster	Inkling	31742,5,5000,25000
+a3_lib,232,70,16,14	monster	Inkling	31742,5,5000,25000
+a3_lib,156,250	boss_monster	The Late Librarian	31743,1,600000
 
 // Wreckers' Coast (63-67): the wreckers and the shore's creatures (db/import/mob_db.yml). Wrecker
 // Cutthroats strike twice and cause bleeding, Bull Seals stun and strike with water, Rockpool Stars
@@ -349,7 +365,7 @@ a3_fild05,0,0	monster	Drift Kraken	31309,4
 // Smugglers' Mines sit still and blow up once hurt, Grotto Pikes cause bleeding and pierce armor, Drowned Smugglers
 // curse and confuse, and Cargo Brutes power up and stun.
 a3_cove,0,0	monster	Drowned Pirate	31016,14
-a3_cove,0,0	monster	Reef Merman	31017,12
+a3_cove,0,0	monster	Drowned Reader	31017,12
 a3_cove,0,0	monster	Smuggler Lookout	31310,6
 a3_cove,0,0	monster	Powder Imp	31311,6
 a3_cove,0,0	monster	Cove Otter	31312,6
@@ -479,21 +495,21 @@ a3_shrine,240,232,4,4	boss_monster	The Gorgon Matriarch	31548,1,1800000,900000
 OnInit:
 	setarray $@A3Maps$, "a3_camp", "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest",
 		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03", "a3_tide01", "a3_tide02",
-		"a3_shrine", "a3_fild06", "a3_fild07";
+		"a3_shrine", "a3_fild06", "a3_fild07", "a3_lib";
 	setarray $@A3Names$, "Vinehaven", "Strangler's Path", "The Rootdeep F1", "The Rootdeep F2", "Deep Jungle",
 		"Webwood", "Spider Grotto", "Overgrown Ruins", "Wreckers' Coast", "Smugglers' Cove", "Drowned Isle",
 		"Drowned Temple F1", "Drowned Temple F2", "Tyrant's Throne", "Rotmire Mangrove", "Stormtide Coast",
-		"The Coral Sanctum", "The Briarwood", "The Sinkmire";
-	setarray $@A3MinLevel, 0, 57, 58, 60, 59, 61, 63, 64, 63, 66, 67, 68, 69, 70, 125, 130, 135, 58, 62;
-	setarray $@A3MaxLevel, 0, 60, 62, 64, 63, 64, 66, 68, 67, 69, 70, 71, 72, 72, 129, 134, 140, 63, 67;
+		"The Coral Sanctum", "The Briarwood", "The Sinkmire", "The Sunken Archive";
+	setarray $@A3MinLevel, 0, 57, 58, 60, 59, 61, 63, 64, 63, 66, 67, 68, 69, 70, 125, 130, 135, 58, 62, 66;
+	setarray $@A3MaxLevel, 0, 60, 62, 64, 63, 64, 66, 68, 67, 69, 70, 71, 72, 72, 129, 134, 140, 63, 67, 69;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): the
 	// Tidefall opens with the Valkyrie Queen's, and the Coral Sanctum with The Sanctum Bells.
 	setarray $@A3Unlock[14], 90404, 90404, 93011;
 	setarray $@A3WaypointMaps$, "a3_camp", "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest",
 		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03", "a3_tide01", "a3_tide02",
-		"a3_shrine", "a3_fild06", "a3_fild07";
-	setarray $@A3WaypointX, 132, 215, 42, 52, 190, 366, 254, 36, 74, 281, 157, 148, 132, 100, 210, 74, 30, 186, 30;
-	setarray $@A3WaypointY, 83, 336, 30, 22, 371, 277, 244, 145, 363, 56, 39, 264, 189, 192, 358, 363, 30, 24, 274;
+		"a3_shrine", "a3_fild06", "a3_fild07", "a3_lib";
+	setarray $@A3WaypointX, 132, 215, 42, 52, 190, 366, 254, 36, 74, 281, 157, 148, 132, 100, 210, 74, 30, 186, 30, 160;
+	setarray $@A3WaypointY, 83, 336, 30, 22, 371, 277, 244, 145, 363, 56, 39, 264, 189, 192, 358, 363, 30, 24, 274, 14;
 	end;
 }
 
@@ -518,6 +534,7 @@ a3_tide02,77,361,4	duplicate(Waypoint)	Waypoint#215	1_JOURNEY_STONE_F,3,3
 a3_shrine,28,32,4	duplicate(Waypoint)	Waypoint#216	1_JOURNEY_STONE_D,3,3
 a3_fild06,188,26,4	duplicate(Waypoint)	Waypoint#217	1_JOURNEY_STONE_F,3,3
 a3_fild07,31,277,4	duplicate(Waypoint)	Waypoint#218	1_JOURNEY_STONE_F,3,3
+a3_lib,162,16,4	duplicate(Waypoint)	Waypoint#219	1_JOURNEY_STONE_D,3,3
 
 //===== Vinehaven ============================================
 // Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups near the south gate: the

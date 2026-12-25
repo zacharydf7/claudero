@@ -91,6 +91,7 @@ AREAS = [
     (2, "The Kings' Road", 'Road Warden', ['a2_fild08'], ('subrace', 'Undead', 4)),
     (3, 'The Briarwood', 'Briarwalker', ['a3_fild06'], ('subrace', 'Plant', 4)),
     (3, 'The Sinkmire', 'Bogtreader', ['a3_fild07'], ('subrace', 'Fish', 4)),
+    (3, 'The Sunken Archive', 'Lorekeeper', ['a3_lib'], ('subele', 'Ghost', 4)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

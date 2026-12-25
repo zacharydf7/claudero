@@ -2729,6 +2729,20 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(4, 12, 24), (6, 12, 24), (17, 60, 120)],
         kill='if (getmonsterinfo(killedrid, MOB_RACE) == RC_DemiHuman)\n'
              '\tbonus_script "{ bonus bCritical,25; bonus bSpeedAddRate,15; }", 5, 1|8|1024, 1;', exclusive=True),
+    # The Late Librarian drops the lantern in the Sunken Archive (npc/custom/archive.txt), and Thessaly makes it. The psalm is
+    # her thanks for Lost Psalms.
+    Unique(61685, "Librarian's Lantern", 2109, 66, [], 'It only shines on what you were about to say.', [
+        ('INT +4, MDEF +4', 'bonus bInt,4; bonus bMdef,4;'),
+        ('MATK +8%', 'bonus bMatkRate,8;'),
+        ('Cast time -5%', 'bonus bCastrate,-5;'),
+        ('You find words in the Sunken Archive 50% more often', None),
+    ], [(6, 12, 24), (2, 160, 320), (22, 30, 60)], exclusive=True),
+    Unique(61686, 'Psalm of Still Water', 2626, 64, [], 'Still is the sea at the turn of the night.', [
+        ('INT +3, VIT +2', 'bonus bInt,3; bonus bVit,2;'),
+        ('Healing done +5%', 'bonus bHealPower,5;'),
+        ('Resistance to Silence +50%', 'bonus2 bResEff,Eff_Silence,5000;'),
+        ('When hit, 8% chance to cast Heal Lv 5 on yourself', 'bonus3 bAutoSpellWhenHit,"AL_HEAL",5,80;'),
+    ], [(6, 12, 24), (1, 900, 1800), (22, 30, 60)], exclusive=True),
     # The Cocooned Knight drops the sword in the Webwood (npc/custom/webwood.txt), and Squire Dalla makes it. Corso sews the
     # shawl, and the torch is Dalla's thanks for Burn It All.
     Unique(61675, "Aldric's Oath", 1129, 66, [], 'Never turn your back on a crowd. Never turn your back at all.', [

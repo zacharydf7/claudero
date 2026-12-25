@@ -1909,7 +1909,7 @@
 63030#Beaconlit#
 63031#Driftborne#
 63032#Scurvy#
-63033#Reefborn#
+63033#Well-Read#
 63034#Lookout's#
 63035#Powderproof#
 63036#Slick#
@@ -2119,6 +2119,8 @@
 63347#Woven#
 63348#Two-Faced#
 63349#Mossbound#
+63350#Inky#
+63351#Overdue#
 63171#Forged#
 63172#Slagforged#
 63173#Cinder#
@@ -2838,7 +2840,7 @@
 73030#Beaconlit#
 73031#Driftborne#
 73032#Scurvy#
-73033#Reefborn#
+73033#Well-Read#
 73034#Lookout's#
 73035#Powderproof#
 73036#Slick#
@@ -3155,6 +3157,8 @@
 73347#Woven#
 73348#Two-Faced#
 73349#Mossbound#
+73350#Inky#
+73351#Overdue#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -3850,7 +3854,7 @@
 83030#Beaconlit#
 83031#Driftborne#
 83032#Scurvy#
-83033#Reefborn#
+83033#Well-Read#
 83034#Lookout's#
 83035#Powderproof#
 83036#Slick#
@@ -4119,6 +4123,7 @@
 83334#Leeching#
 83337#Hauling#
 83342#Leeching#
+83350#Inky#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

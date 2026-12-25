@@ -394,6 +394,12 @@ CLONES += [
     ("a3_fild07", "cmd_fild03", "The Sinkmire", None),
 ]
 
+# The Sunken Archive (npc/custom/archive.txt, #262): the library under the Overgrown Ruins, Act 3's, last for the same
+# reason. It keeps its own music.
+CLONES += [
+    ("a3_lib", "ba_lib", "The Sunken Archive", None),
+]
+
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
 MINIMAP = "유저인터페이스\\map\\{}.bmp"

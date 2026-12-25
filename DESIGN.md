@@ -1621,18 +1621,15 @@ to the next, so a new player always knows where to go and never has to look up a
   three marks. Into the Nest (93045 to 93047, Squire Dalla) ends Cut Loose and holds seal 3 of the Open Ledger. Leave the
   Eggs (93049) is hers too, and A Better Antivenom (93048) is Eskil's, who also makes the Nestbane Greaves and the
   Grandweaver's Bow. The Webwood Ranger's Cocoons in the Grotto (93003) asks for all eight captives.
-- The Overgrown Ruins (levels 64 to 68, #256, npc/custom/ruins.txt) have eight monsters of their own, each with a card:
+- The Overgrown Ruins (levels 64 to 68, #256, npc/custom/ruins.txt) have six monsters of their own, each with a card:
   Temple Wardens that stun and break armor, Ruin Raiders that strike twice and cause bleeding, Rubble Crawlers that
   strike with earth and raise Earth Spikes, Mossy Colossi that stun, Vine Dryads that put their prey to sleep from
-  range, Vine-Choked Statues that blind, Lost Temple Blades that strike with wind, and
-  Cursed Scriptures that curse and silence. The Lost Temple Blade and Cursed Scripture cards are the ruins' chase cards,
-  and the Temple Warden, Mossy Colossus and Vine-Choked Statue cards make the Templeguard set. Temple Wardens drop the
-  Tengu Noses and Ruin Raiders the Broken Liquor Jars that the Hatter's Act 3 hats need. The ruins' monsters also drop
-  Crumbled Masonry, Tarnished Sigils and Glowmoss, which Arrow Crafting turns into Stone Arrows, Cursed Arrows and Flash
-  Arrows. Seven uniques drop only there: Warden's Temple Helm from the Temple Wardens, Raider's Hatchet from the Ruin
-  Raiders, the Bedrock Bracer from the Rubble Crawlers, the Colossus Moss Shield from the Mossy Colossi, Dryad's Vine
-  Whip from the Vine Dryads, the Statue-Eye Brooch from the Vine-Choked Statues and the Lost Temple Katana from the Lost
-  Temple Blades.
+  range, and Vine-Choked Statues that blind. The Temple Warden, Mossy Colossus and Vine-Choked Statue cards make the
+  Templeguard set. Temple Wardens drop the Tengu Noses and Ruin Raiders the Broken Liquor Jars that the Hatter's Act 3
+  hats need. The ruins' monsters also drop Crumbled Masonry, Tarnished Sigils and Glowmoss, which Arrow Crafting turns
+  into Stone Arrows, Cursed Arrows and Flash Arrows. Six uniques drop only there: Warden's Temple Helm from the Temple
+  Wardens, Raider's Hatchet from the Ruin Raiders, the Bedrock Bracer from the Rubble Crawlers, the Colossus Moss Shield
+  from the Mossy Colossi, Dryad's Vine Whip from the Vine Dryads and the Statue-Eye Brooch from the Vine-Choked Statues.
 - Four sluice gates in the Ruins ($@Water, F_TurnGate) each empty their own canal for ten minutes and flood the next one,
   the last one's water going to the first. Each turns once in ten minutes, and a flooded canal can be emptied, so at most
   three are empty at a time. An empty bed has six piles of salvage, which each player searches once (A3PileBits), six Rubble
@@ -1644,6 +1641,15 @@ to the next, so a new player always knows where to go and never has to look up a
   from Earth 3 to Water 3 at 30% of its HP. Sister Ione has Wolves Among Raiders (93050 to 93053), Drain the Old City (93054),
   which gives the Sluicekeeper's Key, and Statues That Breathe (93056), and makes the Templeborn Mantle. Corin sews the
   Raider's Colors (60705) and makes Sella's Bearing. The Dryad's Grove (93055) is Willa's.
+- The Sunken Archive (levels 66 to 69, #262, npc/custom/archive.txt) lies under the Ruins. Lost Temple Blades that
+  strike with wind and Cursed Scriptures that curse and silence moved here from there, and have the chase cards. The
+  Drowned Readers were the Cove's Reef Mermen, the Grotto Pikes hunt here too, and the Inklings are its own: one splits
+  in two small ones that give nothing. The Lost Temple Katana drops from the Lost Temple Blades.
+- Whatever dies in the Archive can leave its killers a word, 10% each (A3Words, two bits for each of nine words). Three
+  words make a sentence at any of five lecterns: whom it's about, what they do (sleep, burn or pay) and where. One
+  sentence stands at a time ($@SayNo and the rest, F_Say), and Archive's timer carries it out and undoes it. The Late
+  Librarian, every 10 minutes among the round shelves, says one of his own at half HP that slows players. Thessaly has
+  Lost Psalms (93057), and makes the Librarian's Lantern.
 - The Wreckers' Coast (levels 63 to 67) has eight monsters of its own, each with a card: Wrecker Cutthroats that
   strike twice and cause bleeding, Bull Seals that stun and strike with water, Rockpool Stars that freeze, Barnacle
   Crawlers that break armor, Tidewrack Lurkers that poison from range and hold prey that comes close, Wreck Gulls
@@ -1660,8 +1666,8 @@ to the next, so a new player always knows where to go and never has to look up a
   range and blind, Powder Imps that strike with fire and stun, Cove Otters that strike twice with water, Bilge Clams
   that stun and strike with water, Smugglers' Mines that sit still and blow up once hurt, Grotto Pikes that cause
   bleeding and pierce armor, Drowned Smugglers that curse and confuse, and Cargo Brutes that power up and stun. The
-  Drowned Smuggler and Cargo Brute cards are the cove's chase cards. The Drowned Pirates and Reef Mermen drop cards of
-  their own too, and the Drowned Pirate, Reef Merman and Smuggler Lookout cards make the Smugglers' Run set. The
+  Drowned Smuggler and Cargo Brute cards are the cove's chase cards. The Drowned Pirates and Drowned Readers drop cards of
+  their own too, and the Drowned Pirate, Drowned Reader and Smuggler Lookout cards make the Smugglers' Run set. The
   cove's monsters also drop Blasting Powder, Pike Fangs and Lantern Soot, which Arrow Crafting turns into Stun Arrows,
   Sharp Arrows and Arrows of Shadow. Seven uniques drop only there: Lookout's Longbow from the Smuggler Lookouts, the
   Powder-Burnt Clip from the Powder Imps, the Otterskin Muffler from the Cove Otters, the Clamshell Guard from the

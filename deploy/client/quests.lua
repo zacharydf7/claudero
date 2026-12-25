@@ -1905,6 +1905,17 @@ QuestInfoList[93056] = {
 	Summary = "Overgrown Ruins"
 }
 
+-- The Sunken Archive (npc/custom/archive.txt)
+QuestInfoList[93057] = {
+	Title = "Lost Psalms",
+	Description = {
+		"Nine hymnals are marked on your minimap in the Sunken Archive, and six of them hold a psalm of Sister Maren's order. Read each one, and take only hers:",
+		"- \"A true psalm names the sea before the shore. It has seven lines or fewer. And it never names a king.\"",
+		"Then return to Thessaly (150, 40)."
+	},
+	Summary = "The Sunken Archive"
+}
+
 -- Act 4's side quests (npc/custom/act4_side.txt)
 QuestInfoList[94001] = {
 	Title = "The Hanged of the Heath",
