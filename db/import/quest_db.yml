@@ -848,6 +848,22 @@ Body:
     Title: Smoke Them Out
   - Id: 93030
     Title: Burn It Out
+  # The Deep Jungle (npc/custom/deep_jungle.txt): 93031 to 93033 are The Peacemaker.
+  - Id: 93031
+    Title: "The Peacemaker: Two Grievances"
+  - Id: 93032
+    Title: "The Peacemaker: A Gesture"
+  - Id: 93033
+    Title: "The Peacemaker: Terms"
+  - Id: 93034
+    Title: Totem Breaker
+    Targets:
+      - Mob: A3_WAR_TOTEM
+        Count: 8
+  - Id: 93035
+    Title: The Sacred Grove
+  - Id: 93036
+    Title: The Lost Logger
   # Act 4's side quests (npc/custom/act4_side.txt).
   - Id: 94001
     Title: The Hanged of the Heath
@@ -1281,6 +1297,12 @@ Body:
     Title: "The Sun Road: Six Plates"
   - Id: 97049
     Title: "The Open Ledger: A Crew Lantern"
+  - Id: 97050
+    Title: "The Open Ledger: A Crate of Iron"
+  - Id: 97051
+    Title: "The Peacemaker: What Nulla Said"
+  - Id: 97052
+    Title: "The Peacemaker: What Gaffer Gorl Said"
   - Id: 97048
     Title: "A Way Through: The Fifth Ribbon"
   - Id: 97047

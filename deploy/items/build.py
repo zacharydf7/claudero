@@ -419,16 +419,18 @@ def album(tables):
 
 
 def crafters(tables, names):
-    """Each NPC that makes gear with F_TradeFor (fetch.txt), at its .Recipe$ prices for its .Gear, and the work of one
-    that calls F_WornWork, which turns a worn piece into a better version for so many of a material."""
+    """What each NPC makes with F_TradeFor (fetch.txt), its .Gear at its .Recipe$ prices and its .Goods at its .Price$
+    ones, and the work of one that calls F_WornWork, which turns a worn piece into a better version for so many of a
+    material."""
     files = [Path(script).name for script in loaded_scripts() if script.startswith('npc/custom/')]
     for map_name, name, _, body in acts_build.script_npcs(files):
-        trade = re.search(r'"F_TradeFor", "[^"]*", \.Gear, [.@\w]+\$(?:, (\d+))?\)', body)
-        if not trade:
-            continue
         how, where = name.split('#')[0], place_name(names, map_name)
-        for gear, recipe in zip(array(body, 'Gear'), array(body, 'Recipe$')):
-            tables.trade(how, where, pairs(recipe, ' '), gear, amount=int(trade[1] or 1))
+        trades = re.findall(r'"F_TradeFor", "[^"]*", \.(Gear|Goods), [.@\w]+\$(?:, (\d+))?\)', body)
+        for made, amount in trades:
+            for gear, recipe in zip(array(body, made), array(body, 'Recipe$' if made == 'Gear' else 'Price$')):
+                tables.trade(how, where, pairs(recipe, ' '), gear, amount=int(amount or 1))
+        if not trades:
+            continue
         if work := re.search(r'"F_WornWork", "[^"]*", \.(\w+), \.(\w+), (\d+), (\d+)\)', body):
             for base, better in zip(array(body, work[1]), array(body, work[2])):
                 tables.trade(how, where, [[base, 1], [int(work[3]), int(work[4])]], better)

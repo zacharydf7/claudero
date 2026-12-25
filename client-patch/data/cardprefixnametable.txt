@@ -2112,6 +2112,7 @@
 63340#Shadowed#
 63341#Thornking#
 63342#Leeching#
+63343#Warboss#
 63171#Forged#
 63172#Slagforged#
 63173#Cinder#
@@ -3141,6 +3142,7 @@
 73340#Shadowed#
 73341#Thornking#
 73342#Leeching#
+73343#Warboss#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#

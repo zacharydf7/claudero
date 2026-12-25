@@ -649,6 +649,10 @@ OnNPCKillEvent:
 		if (rand(10000) < 5 * .@drop)
 			makeitem rand(2) ? 985 : 984, 1, .@map$, .@x, .@y, false, getcharid(0);
 	}
+	// Grove Warden's Charm
+	if (isequipped(61668)) {
+		percentheal 2, 0;
+	}
 	// Pitcher-Vine Robe
 	if (isequipped(61346)) {
 		if (rand(100) < 15)
@@ -1835,6 +1839,12 @@ OnInit:
 	.Rolls$[61664] = "7 9 18 1 900 1800 8 9 18";
 	.Rolls$[61665] = "3 12 24 17 60 120 18 30 60";
 	.Rolls$[61666] = "5 12 24 1 900 1800 21 10 16";
+	.Rolls$[61667] = "3 12 24 17 60 120 18 30 60";
+	.Rolls$[61668] = "5 12 24 1 900 1800 21 10 16";
+	.Rolls$[61669] = "4 12 24 7 12 24 22 30 60";
+	.Rolls$[61670] = "3 12 24 17 60 120 18 30 60";
+	.Rolls$[61671] = "3 12 24 5 12 24 24 11 22";
+	.Rolls$[61672] = "1 900 1800 3 12 24 6 12 24";
 	.Rolls$[61326] = "3 12 24 17 60 120 24 11 22";
 	.Rolls$[61327] = "7 12 24 18 30 60 24 11 22";
 	.Rolls$[61328] = "4 12 24 22 30 60 24 11 22";
@@ -2924,6 +2934,15 @@ function	script	F_UniqueEvent	{
 		}
 		if (gettimetick(0) - @lastwordat >= 2000)
 			bonus_script "{ bonus bAtkRate,12; bonus bMatkRate,12; }", 3, 1|8|1024, 1;
+		break;
+	case 61667:	// Totem Breaker
+		if (@uniquecast)
+			break;
+		if (getunittype(@hittarget) != BL_MOB)
+			end;
+		getunitdata @hittarget, .@unit;
+		if (!(.@unit[UMOB_MODE] & MD_CANMOVE))
+			bonus_script "{ bonus bAtkRate,20; }", 3, 1|8|1024, 1;
 		break;
 	case 61465:	// Poring King's Signet
 		if (@uniquecast)

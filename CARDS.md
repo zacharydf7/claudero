@@ -715,14 +715,15 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Elder Rootworm | The Rootdeep | Garment | AGI +1; Max HP +8%; Damage taken from Earth attacks -25%; Damage taken from Plant monsters -15% |
 | Grave Collector | The Rootdeep | Accessory | STR +3; DEX +3; Damage against Undead monsters +20%; Attacks have a 10% chance to Curse the target; Gain 30 HP for each monster you kill |
 | Rotheart | The Rootdeep | Armor | VIT +3; Max HP +10%; Damage taken from Earth attacks -20%; When hit, 5% chance to cast Heaven's Drive level 3 on the attacker |
-| Wootan Warrior | Deep Jungle | Weapon | STR +2; ATK +10; HIT +10; Damage against Demi-Human monsters and players +10% |
-| Wootan Hunter | Deep Jungle | Headgear | DEX +4; Ranged physical damage +5%; HIT +5 |
+| Ironhide Warrior | Deep Jungle | Weapon | STR +2; ATK +10; HIT +10; Damage against Demi-Human monsters and players +10% |
+| Ironhide Hunter | Deep Jungle | Headgear | DEX +4; Ranged physical damage +5%; HIT +5 |
 | Canopy Ape | Deep Jungle | Footgear | AGI +4; FLEE +10; Critical +5 |
 | Jungle Viper | Deep Jungle | Garment | Damage taken from Poison attacks -20%; Resistance to Poison +50%; AGI +1 |
 | Vine Orc | Deep Jungle | Armor | VIT +3; Max HP +6%; DEF +1 |
 | Mudback Bear | Deep Jungle | Shield | Damage taken from Brute monsters -20%; Max HP +4%; VIT +1 |
 | Bog Hydra (chase) | Deep Jungle | Weapon | Damage against Earth and Fire monsters +15%; Attacks have a 10% chance to cast Cold Bolt level 3 |
 | War Totem (chase) | Deep Jungle | Accessory | STR +3; ATK +10; Attacks have a 10% chance to Stun the target; Damage against Demi-Human monsters and players +20% |
+| Warboss Grukk | Deep Jungle | Weapon | ATK +5%; Attacks have a 5% chance to hit everything within 1 cell of the target for 5 seconds |
 | Chief Ironhide | Deep Jungle | Footgear | STR +4; ATK +5%; Max HP +10%; Damage taken from Demi-Human monsters and players -10% |
 | Silk Moth | Webwood | Headgear | INT +2; Resistance to Sleep +50%; MDEF +3 |
 | Blood Gnat | Webwood | Accessory | AGI +4; FLEE +10; Critical +5; Attacks have a 5% chance to restore 5% of the damage dealt as HP |
@@ -1094,7 +1095,7 @@ cards and the bonus.
 | Sun Court | Sun King's Sanctum | Sun Courtier, Gilded Sentinel, Royal Mummy | Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10% |
 | Path Strider | Strangler's Path, the Briarwood | Vine Iguana, Leafcat Stalker, Thornrose | Max HP +8%, damage against Brute monsters +10%, damage taken from Brute monsters -10% |
 | Rootdeep Digger | The Rootdeep | Root Weevil, Rootborer, Lost Digger | Max HP +8%, damage against Earth monsters +10%, damage taken from Earth attacks -10% |
-| Wootan Raider | Deep Jungle | Wootan Warrior, Wootan Hunter, Vine Orc | Max HP +8%, damage against Demi-Human monsters and players +10% |
+| Ironhide Raider | Deep Jungle | Ironhide Warrior, Ironhide Hunter, Vine Orc | Max HP +8%, damage against Demi-Human monsters and players +10% |
 | Silkbinder | Webwood | Silk Moth, Webwood Weaver, Webwood Centipede | Max HP +6%, damage taken from Poison attacks -10%, damage against Insect monsters +10% |
 | Broodkeeper | Spider Grotto | Grotto Spider, Brood Crawler, Spider Egg Sac | Max HP +6%, damage taken from Insect monsters -10%, damage against Insect monsters +10% |
 | Templeguard | Overgrown Ruins | Temple Warden, Mossy Colossus, Vine-Choked Statue | DEF +3, Resistance to Stun +30%, damage taken from Formless monsters -10% |

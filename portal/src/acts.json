@@ -6840,7 +6840,7 @@
      "giver": "Shaman",
      "place": "Vinehaven",
      "area": "Deep Jungle",
-     "description": "The Wootan tribes of the Deep Jungle follow a war chief called Ironhide. Feed their war fire at the jungle's south end to call him out. Defeat him, then return to the Shaman of Vinehaven.",
+     "description": "The Ironhide tribe of the Deep Jungle follows a war chief of the same name. Feed their war fire at the jungle's south end to call him out. Defeat him, then return to the Shaman of Vinehaven.",
      "targets": [
       {
        "count": 1,
@@ -6920,7 +6920,7 @@
      "giver": "Outfitter",
      "place": "Deep Jungle",
      "area": "Deep Jungle",
-     "description": "The Outfitter in the Deep Jungle makes armor from Wootan gear. Bring 15 Shoulder Protectors, 15 Elastic Bands and 8 Huge Leaves from the Wootans.",
+     "description": "The Outfitter in the Deep Jungle makes armor from the Ironhide tribe's gear. Bring 15 Shoulder Protectors, 15 Elastic Bands and 8 Huge Leaves from its Warriors and Hunters.",
      "targets": [],
      "items": [
       [
@@ -7452,6 +7452,124 @@
       ]
      ],
      "counters": []
+    },
+    {
+     "id": 93031,
+     "title": "The Peacemaker: Two Grievances",
+     "kind": "side",
+     "daily": null,
+     "giver": "Envoy Josse",
+     "place": "Deep Jungle",
+     "area": "Deep Jungle",
+     "description": "Envoy Josse (194, 130) wants to know what the two sides of the Deep Jungle are really angry about. Nulla and Gaffer Gorl each only talk to you while you're at peace with their side. To earn that, kill 20 of the other side. - Nulla (62, 150), at the south edge of the Ironhide village: kill Vine Orcs first. - Gaffer Gorl (330, 100), at the south edge of the logging camp: kill the tribe's Warriors, Hunters or War Totems first. Hear them both, in any order, then return to Envoy Josse. What they say goes into your quest log.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Griev",
+       "count": 2,
+       "label": "griev",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 93032,
+     "title": "The Peacemaker: A Gesture",
+     "kind": "side",
+     "daily": null,
+     "giver": "Envoy Josse",
+     "place": "Deep Jungle",
+     "area": "Deep Jungle",
+     "description": "Do one kind thing for each side of the Deep Jungle: - Untie the logger in the Ironhide village (50, 250). - Dig 3 saplings out of the Sacred Stumps in the logging camp and take them to Nulla (62, 150). Then return to Envoy Josse (194, 130). It's all marked on your minimap.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Gesture",
+       "count": 5,
+       "label": "gesture",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 93033,
+     "title": "The Peacemaker: Terms",
+     "kind": "side",
+     "daily": null,
+     "giver": "Envoy Josse",
+     "place": "Deep Jungle",
+     "area": "Deep Jungle",
+     "description": "Get Envoy Josse (194, 130) his signatures. Warboss Grukk (349, 190) signs for whoever beats him. Chief Ironhide (45, 215) won't sign at all, so beat him too, then open the Unmarked Crate behind his hut (40, 224). Return to Envoy Josse.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Terms",
+       "count": 3,
+       "label": "terms",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 93034,
+     "title": "Totem Breaker",
+     "kind": "side",
+     "daily": null,
+     "giver": "Gaffer Gorl",
+     "place": "Deep Jungle",
+     "area": "Deep Jungle",
+     "description": "Break 8 War Totems in the Ironhide village for Gaffer Gorl (330, 100), then return to him. Breaking one ends a truce with the tribe.",
+     "targets": [
+      {
+       "count": 8,
+       "mob": 31277
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 93035,
+     "title": "The Sacred Grove",
+     "kind": "side",
+     "daily": null,
+     "giver": "Nulla",
+     "place": "Deep Jungle",
+     "area": "Deep Jungle",
+     "description": "Plant a sapling in each of the 5 Sacred Stumps in the logging camp for Nulla (62, 150). They're marked on your minimap. Two Vine Orcs come for each one: keep them more than 2 cells away from it for 30 seconds.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Grove",
+       "count": 5,
+       "label": "grove",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 93036,
+     "title": "The Lost Logger",
+     "kind": "side",
+     "daily": null,
+     "giver": "Captured Logger",
+     "place": "Deep Jungle",
+     "area": "Deep Jungle",
+     "description": "Walk Tam the Logger home, from the Ironhide village (50, 250) over the glade to the logging camp (330, 100). He stops when you're more than 10 cells away. The tribe comes after him unless you're at peace with it. Then see Gaffer Gorl.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Logger",
+       "count": 1,
+       "label": "logger",
+       "bits": false
+      }
+     ]
     }
    ],
    "respawns": [
@@ -7878,11 +7996,21 @@
     {
      "map": "a3_fild02",
      "place": "Deep Jungle",
+     "mob": 31727,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
+     ]
+    },
+    {
+     "map": "a3_fild02",
+     "place": "Deep Jungle",
      "mob": 31019,
      "amount": 1,
      "minutes": [
       15,
-      15
+      20
      ]
     },
     {

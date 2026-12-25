@@ -230,7 +230,7 @@ Body:
   - Mob: A3_WOOTAN_WARRIOR
     Sprite: WOOTAN_FIGHTER
   - Mob: A3_WOOTAN_HUNTER
-    Sprite: WOOTAN_SHOOTER
+    Sprite: PAYONSOLDIER2
   - Mob: A3_GROTTO_SPIDER
     Sprite: GIANT_SPIDER
   - Mob: A3_DROWNED_PIRATE
@@ -240,7 +240,7 @@ Body:
   - Mob: A3_ROTHEART
     Sprite: ENTWEIHEN
   - Mob: A3_IRONHIDE
-    Sprite: WOOTAN_FIGHTER
+    Sprite: BUTOIJO
   - Mob: A3_SALTBONES
     Sprite: DRAKE
   - Mob: A3_DROWNED_TYRANT
@@ -725,7 +725,11 @@ Body:
   - Mob: A3_BOG_HYDRA
     Sprite: HYDRA
   - Mob: A3_WAR_TOTEM
-    Sprite: STING
+    Sprite: OBJ_FLAG_A
+  - Mob: A3_WARBOSS_GRUKK
+    Sprite: GENERAL_ORC
+  - Mob: A3_LOG_PILE
+    Sprite: 4_WOODPILE
   # The Webwood's monsters (mob_db.yml).
   - Mob: A3_SILK_MOTH
     Sprite: CREMY_FEAR

@@ -1486,7 +1486,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the
   Drowned Isle and its temple. To the sides are the Rootdeep under the village, the Webwood and the Spider Grotto
   west of the jungle, and Smugglers' Cove off the coast. Most of its monsters are official ones of the right level,
-  and a few from lower levels are scaled up: the Wootan tribe, the grotto's spiders, the cove's drowned pirates and
+  and a few from lower levels are scaled up: the Ironhide tribe, the grotto's spiders, the cove's drowned pirates and
   mermen. The Shaman's quests send players after its four bosses, each dropping a unique of its own: the Rotheart for
   a skill point, Chief Ironhide for a unique, Captain Saltbones for a set item, and the Drowned Tyrant.
 - Act 3 has two elite traits, one for each half of the act (#254), so an elite's name says how it fights wherever it's
@@ -1495,7 +1495,7 @@ to the next, so a new player always knows where to go and never has to look up a
   hides again. On the shore and in the Drowned Temple it's Tidecursed (elite_trails.txt), and leaves seawater where it
   walks, which slows whoever steps in it. Both give one more of the map's common material to everyone who helped.
 - Act 3's side quests (npc/custom/act3_side.txt) follow Act 2's: poison, honey and tongues for the Jungle Medic's
-  antivenom (potions and Yggdrasil Berries), Wootan drops for the Outfitter (gear with bonuses), four travelers cut
+  antivenom (potions and Yggdrasil Berries), the Ironhide tribe's drops for the Outfitter (gear with bonuses), four travelers cut
   down from guarded cocoons in the Spider Grotto (Shard Dust and shards), an old tiger baited out with meat in the
   Overgrown Ruins (better gear), a daily bounty on five Act 3 elites from Vinehaven's Bounty Board, three waves and
   the Tide Caller at the wreckers' beacon on the coast (a Corruption Shard and Ascension Shards), four wrecks'
@@ -1551,18 +1551,25 @@ to the next, so a new player always knows where to go and never has to look up a
   heal 5% and take 25% more damage for 5 seconds, players' healing drops 30% for 10 unless they stand where a Bloodroot died
   within 20 seconds, and Heartrot Leeches grow, three times at most. A Leech's drop rate says how often. The Heart of
   the Rot (93024 to 93027) is the story of both floors, with seal 1 of the Open Ledger (F_LedgerSeal).
-- The Deep Jungle (levels 59 to 63) keeps its Wootan Warriors and Wootan Hunters and adds six monsters of its own,
-  each with a card: Canopy Apes that strike twice and strike with fire, Jungle Vipers that poison, Vine Orcs that
-  strike with earth and power up when hurt, Mudback Bears that stun and strike with earth, Bog Hydras that cast Cold
-  Bolt but never move, and War Totems that stun and break armor. The Wootans now drop cards of their own instead of
-  the official Wootan cards. The Bog Hydra and War Totem cards are the jungle's chase cards, and the Wootan Warrior,
-  Wootan Hunter and Vine Orc cards make the Wootan Raider set. Chief Ironhide, the boss who comes every 15 minutes, has
-  a card of his own too. The jungle's monsters also drop Jungle Venom, Smoldering Fur and Ironwood
-  Splinters, which Arrow Crafting turns into Poison Arrows, Fire Arrows and Oridecon Arrows. Besides Ironhide's War
-  Mask, seven uniques drop only in the Deep Jungle: the Wootan War Axe from the Wootan Warriors, the Wootan Hunting
-  Crossbow from the Wootan Hunters, the Ape-Tail Belt from the Canopy Apes, the Viperfang Gladius from the Jungle
-  Vipers, the Vinebound Morning Star from the Vine Orcs, the Mudback Hide Coat from the Mudback Bears and Totem War
-  Paint from the War Totems.
+- The Deep Jungle (levels 59 to 63, #255, npc/custom/deep_jungle.txt) has ten monsters of its own, each with a card: Ironhide
+  Warriors and Hunters, Canopy Apes that strike twice and strike with fire, Jungle Vipers that poison, Vine Orcs that strike
+  with earth and power up when hurt, Mudback Bears that stun and strike with earth, Bog Hydras that cast Cold Bolt but never
+  move, War Totems, Warboss Grukk and Chief Ironhide. The Bog Hydra and War Totem cards are the jungle's chase cards, and the
+  Ironhide Warrior, Ironhide Hunter and Vine Orc cards make the Ironhide Raider set. The jungle's monsters also drop Jungle
+  Venom, Smoldering Fur and Ironwood Splinters, which Arrow Crafting turns into Poison Arrows, Fire Arrows and Oridecon Arrows.
+  Besides Ironhide's War Mask, seven uniques drop only here from ordinary monsters: the Ironhide War Axe from the Warriors, the
+  Ironhide Hunting Crossbow from the Hunters, the Ape-Tail Belt from the Canopy Apes, the Viperfang Gladius from the Jungle
+  Vipers, the Vinebound Morning Star from the Vine Orcs, the Mudback Hide Coat from the Mudback Bears and Totem War Paint from
+  the War Totems. Grukk's Headsplitter and Ironhide's Crest drop from the bosses, and Gaffer Gorl and Nulla make them too.
+- Both of the jungle's sides are passive in mob_db.yml. Every second the script sends the idle ones within 8 cells of a player
+  after them, except those the player is at peace with. 20 kills of one side buy the other's truce for ten minutes (12 after The
+  Lost Logger), and one blow ends it. Every three minutes of a truce three of the other side come, with half as much loot again.
+  War Totems neither move nor strike, but give the tribe within 7 cells 15% more ATK.
+- The Night Raid comes after 150 deaths in the war, at most once an hour: twelve raiders walk from the village to the logging
+  camp and burn three log piles, or don't. Whoever takes part is paid in Ironhide Feathers or Orc-Forged Iron, three for the
+  side that wins and one for the other, and Nulla and Gaffer Gorl make things from those for whoever is at peace with them.
+- Warboss Grukk comes every 10 minutes in the camp, and Chief Ironhide every 15 to 20 at his hut, where he heals from the totems
+  around him until he's at 60%. The Peacemaker (93031 to 93033) hears both sides out and holds seal 2 of the Open Ledger.
 - The Webwood (levels 61 to 64) has eight monsters of its own, each with a card: Silk Moths that put their prey to
   sleep and strike with wind, Blood Gnats that drink blood and strike twice, Webwood Weavers that poison and web their
   prey in place, Webwood Centipedes that poison and pierce armor, Webbed Treants that stun from range, Lichenback

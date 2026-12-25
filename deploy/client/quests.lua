@@ -1478,7 +1478,7 @@ QuestInfoList[93001] = {
 QuestInfoList[93002] = {
 	Title = "The Outfitter's Order",
 	Description = {
-		"The Outfitter in the Deep Jungle makes armor from Wootan gear. Bring 15 Shoulder Protectors, 15 Elastic Bands and 8 Huge Leaves from the Wootans."
+		"The Outfitter in the Deep Jungle makes armor from the Ironhide tribe's gear. Bring 15 Shoulder Protectors, 15 Elastic Bands and 8 Huge Leaves from its Warriors and Hunters."
 	},
 	Summary = "Deep Jungle"
 }
@@ -1698,6 +1698,56 @@ QuestInfoList[93030] = {
 		"Shaman Ama Kweli (25, 85) on the Rootdeep F2 wants to burn the heart back. Bring 15 Rotsilk, and cut 4 of the veins the Rotheart puts out below 60% of its HP. It can take more than one fight."
 	},
 	Summary = "The Rootdeep F2"
+}
+
+-- The Deep Jungle (npc/custom/deep_jungle.txt)
+QuestInfoList[93031] = {
+	Title = "The Peacemaker: Two Grievances",
+	Description = {
+		"Envoy Josse (194, 130) wants to know what the two sides of the Deep Jungle are really angry about. Nulla and Gaffer Gorl each only talk to you while you're at peace with their side. To earn that, kill 20 of the other side.",
+		"- Nulla (62, 150), at the south edge of the Ironhide village: kill Vine Orcs first.",
+		"- Gaffer Gorl (330, 100), at the south edge of the logging camp: kill the tribe's Warriors, Hunters or War Totems first.",
+		"Hear them both, in any order, then return to Envoy Josse. What they say goes into your quest log."
+	},
+	Summary = "Deep Jungle"
+}
+QuestInfoList[93032] = {
+	Title = "The Peacemaker: A Gesture",
+	Description = {
+		"Do one kind thing for each side of the Deep Jungle:",
+		"- Untie the logger in the Ironhide village (50, 250).",
+		"- Dig 3 saplings out of the Sacred Stumps in the logging camp and take them to Nulla (62, 150).",
+		"Then return to Envoy Josse (194, 130). It's all marked on your minimap."
+	},
+	Summary = "Deep Jungle"
+}
+QuestInfoList[93033] = {
+	Title = "The Peacemaker: Terms",
+	Description = {
+		"Get Envoy Josse (194, 130) his signatures. Warboss Grukk (349, 190) signs for whoever beats him. Chief Ironhide (45, 215) won't sign at all, so beat him too, then open the Unmarked Crate behind his hut (40, 224). Return to Envoy Josse."
+	},
+	Summary = "Deep Jungle"
+}
+QuestInfoList[93034] = {
+	Title = "Totem Breaker",
+	Description = {
+		"Break 8 War Totems in the Ironhide village for Gaffer Gorl (330, 100), then return to him. Breaking one ends a truce with the tribe."
+	},
+	Summary = "Deep Jungle"
+}
+QuestInfoList[93035] = {
+	Title = "The Sacred Grove",
+	Description = {
+		"Plant a sapling in each of the 5 Sacred Stumps in the logging camp for Nulla (62, 150). They're marked on your minimap. Two Vine Orcs come for each one: keep them more than 2 cells away from it for 30 seconds."
+	},
+	Summary = "Deep Jungle"
+}
+QuestInfoList[93036] = {
+	Title = "The Lost Logger",
+	Description = {
+		"Walk Tam the Logger home, from the Ironhide village (50, 250) over the glade to the logging camp (330, 100). He stops when you're more than 10 cells away. The tribe comes after him unless you're at peace with it. Then see Gaffer Gorl."
+	},
+	Summary = "Deep Jungle"
 }
 
 -- Act 4's side quests (npc/custom/act4_side.txt)
@@ -2069,7 +2119,7 @@ QuestInfoList[90201] = {
 QuestInfoList[90202] = {
 	Title = "Chief Ironhide",
 	Description = {
-		"The Wootan tribes of the Deep Jungle follow a war chief called Ironhide. Feed their war fire at the jungle's south end to call him out. Defeat him, then return to the Shaman of Vinehaven."
+		"The Ironhide tribe of the Deep Jungle follows a war chief of the same name. Feed their war fire at the jungle's south end to call him out. Defeat him, then return to the Shaman of Vinehaven."
 	},
 	Summary = "Deep Jungle"
 }
@@ -3110,6 +3160,36 @@ QuestInfoList[97049] = {
 		"The lanterns of Foreman Hadley's night shift have a stamp in the brass: an open ledger. Whoever it belongs to paid for the crew's gear."
 	},
 	Summary = "The Rootdeep F1"
+}
+QuestInfoList[97050] = {
+	Title = "The Open Ledger: A Crate of Iron",
+	Description = {
+		"A note from the crate behind Chief Ironhide's hut, sealed in black wax with the mark of an open ledger:",
+		"- \"Iron for forty. Payable in noise. B.\""
+	},
+	Summary = "Deep Jungle"
+}
+QuestInfoList[97051] = {
+	Title = "The Peacemaker: What Nulla Said",
+	Description = {
+		"Nulla, elder of the Ironhide tribe:",
+		"- They cut the grove. Forty trees, and every one had a name.",
+		"- My mother is in one of those trees. We bury our dead under a seed.",
+		"- Now she's a bunkhouse.",
+		"- I don't want their blood. My son does. I want them to stop, and I want somebody to say they know what they did."
+	},
+	Summary = "Deep Jungle"
+}
+QuestInfoList[97052] = {
+	Title = "The Peacemaker: What Gaffer Gorl Said",
+	Description = {
+		"Gaffer Gorl, who runs the logging camp:",
+		"- We came here to build houses. Ours burned down, over the water.",
+		"- So we built one. They burned it. We built it again. They burned it again.",
+		"- Eleven times. There were little ones in the fourth.",
+		"- Nobody told us the trees had names. You'd think somebody would have said."
+	},
+	Summary = "Deep Jungle"
 }
 QuestInfoList[98001] = {
 	Title = "The Under-Gardener: The Packet",

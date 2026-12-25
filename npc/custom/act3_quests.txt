@@ -13,7 +13,7 @@ function	script	F_LedgerSeal	{
 	if (A3Seals & .@bit)
 		return;
 	A3Seals |= .@bit;
-	setarray .@notes, 97039, 97049;	// 0 Strangler's Path, 1 the Rootdeep
+	setarray .@notes, 97039, 97049, 97050;	// 0 Strangler's Path, 1 the Rootdeep, 2 the Deep Jungle
 	callfunc "F_ClueNotes", .@notes[getarg(0)], true;
 	dispbottom "It bears the mark of an open ledger. You've written it down in your quest log.", 0xDDCC88;
 	return;
@@ -105,7 +105,7 @@ S_Task:
 		mes "^777777(" + callfunc("F_PowerLine", 60, 64) + ")^000000";
 		break;
 	case 1:
-		mes "The Wootan tribes of the Deep Jungle have joined under a war chief they call Ironhide, and their raids " +
+		mes "The Ironhide tribe of the Deep Jungle has rallied behind its war chief, and their raids " +
 			"come closer every moon. Their war fire burns at the jungle's south end. Feed it, and he will come to " +
 			"answer the challenge. Defeat him, and the village's stores are yours.";
 		mes "^777777(" + callfunc("F_PowerLine", 60, 63) + ")^000000";
@@ -185,17 +185,17 @@ OnInit:
 	end;
 }
 
-// Chief Ironhide: at the Wootan war fire, a player on the quest can call out the war chief with his warriors.
-a3_fild02,150,80,4	script	Wootan War Fire	4_BONFIRE,{
+// Chief Ironhide: at his war fire, a player on the quest can call out the war chief with his warriors.
+a3_fild02,150,80,4	script	Ironhide's War Fire	4_BONFIRE,{
 	if (checkquest(90202) != 1 || checkquest(90202, HUNTING) == 2) {
-		mes "A Wootan war fire, ringed with skulls and painted stones.";
+		mes "The Ironhide tribe's war fire, ringed with skulls and painted stones.";
 		close;
 	}
 	if (.Ironhide && unitexists(.Ironhide)) {
 		mes "War drums are already pounding in the trees.";
 		close;
 	}
-	mes "A Wootan war fire, ringed with skulls and painted stones. Feeding it would be a challenge no war chief " +
+	mes "The Ironhide tribe's war fire, ringed with skulls and painted stones. Feeding it would be a challenge no war chief " +
 		"could ignore.";
 	next;
 	if (select("Feed the fire:Leave") == 2)
@@ -204,6 +204,7 @@ a3_fild02,150,80,4	script	Wootan War Fire	4_BONFIRE,{
 	// He brings his own warriors (db/import/mob_skill_db.txt).
 	monster "a3_fild02", 150, 76, "--ja--", 31019, 1;
 	.Ironhide = $@mobid[0];
+	$@TombSummon[31019] = .Ironhide;	// so that he fights as the one at the hut does (deep_jungle.txt)
 	unittalk .Ironhide, "Chief Ironhide : Who dares!";
 	end;
 

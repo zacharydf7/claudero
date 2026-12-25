@@ -99,7 +99,7 @@ Each of these is for level 56 and up, and gives 100 Legacy XP once for each acco
 
 Three caches in dead ends open once for each character: two on the first floor, one behind the heart.
 
-## What Hadley can make
+## What Hadley can make on the first floor
 
 - **Rootworm Boots:** 3 Elder Rootworm Hides and 30 Borer Grit.
 - **Collector's Clasp,** an accessory: 3 Collector's Bundles and 25 Deep Ore.

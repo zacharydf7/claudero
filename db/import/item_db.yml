@@ -2574,6 +2574,48 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Deep Jungle (#255, npc/custom/deep_jungle.txt)
+  - Id: 60690
+    AegisName: Grukks_Axe_Head
+    Name: "Grukk's Axe Head"
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60691
+    AegisName: Broken_Crest
+    Name: Broken Crest
+    Type: Etc
+    Buy: 12000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60692
+    AegisName: Ironhide_Feather
+    Name: Ironhide Feather
+    Type: Etc
+    Buy: 2000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60693
+    AegisName: Orc_Forged_Iron
+    Name: Orc-Forged Iron
+    Type: Etc
+    Buy: 2000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60694
+    AegisName: War_Draft
+    Name: War Draft
+    Type: Usable
+    Buy: 200
+    Weight: 10
+    Script: |
+      bonus_script "{ bonus bAtkRate,5; bonus bMatkRate,5; }", 600, 1|8|1024, 1;
+      specialeffect2 EF_POTION_BERSERK;
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -10390,6 +10432,19 @@ Body:
       bonus bMatkRate,3;
       bonus bHealPower2,-5;
       bonus bAddItemHealRate,-5;
+  - Id: 63343
+    AegisName: Warboss_Grukk_Card
+    Name: Warboss Grukk Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtkRate,5;
+      autobonus "{ bonus bSplashRange,1; }",50,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -11794,7 +11849,7 @@ Body:
       bonus bMagicHPGainValue,30;
   - Id: 63989
     AegisName: Wootan_Warrior_Card
-    Name: Wootan Warrior Card
+    Name: Ironhide Warrior Card
     Type: Card
     Buy: 12200
     Weight: 10
@@ -11810,7 +11865,7 @@ Body:
       bonus2 bAddRace,RC_Player_Human,10;
   - Id: 63990
     AegisName: Wootan_Hunter_Card
-    Name: Wootan Hunter Card
+    Name: Ironhide Hunter Card
     Type: Card
     Buy: 12000
     Weight: 10
@@ -25376,9 +25431,179 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61667
+    AegisName: Totem_Breaker
+    Name: Totem Breaker
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 140
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bVit,2;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bAddRace,RC_Plant,10;
+      bonus bAtkRate,15;
+      autobonus "{}",1000,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61667; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61668
+    AegisName: Grove_Wardens_Charm
+    Name: Grove Warden's Charm
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 60
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus bVit,2; bonus bInt,2;
+      bonus2 bSubDefEle,Ele_Earth,15;
+      bonus2 bSubRace,RC_Plant,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61669
+    AegisName: Nullas_Truce_Mask
+    Name: Nulla's Truce Mask
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 78
+    EquipLevelMin: 62
+    Refineable: true
+    Defense: 12
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bDex,2;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+      bonus2 bSubRace,RC_DemiHuman,8;
+      autobonus2 "{ bonus2 bSubClass,Class_Normal,20; bonus2 bSubClass,Class_Boss,20; }",80,4000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_BLESSING; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61670
+    AegisName: Gorls_Cleaver
+    Name: Gorl's Cleaver
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 200
+    Range: 1
+    Slots: 2
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4;
+      bonus2 bAddRace,RC_Plant,15; bonus2 bAddRace,RC_Brute,15;
+      bonus bAtkRate,17;
+      autobonus "{ bonus bAtkRate,10; bonus2 bIgnoreDefRaceRate,RC_All,20; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61671
+    AegisName: Grukks_Headsplitter
+    Name: Grukk's Headsplitter
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 500
+    Weight: 800
+    Attack: 140
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      SuperNovice: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_DemiHuman,15;
+      bonus bAtkRate,14;
+      autobonus "{ bonus bAtkRate,8; bonus bSplashRange,1; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SPINEDBODY; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61672
+    AegisName: Ironhides_Crest
+    Name: Ironhide's Crest
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 809
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bInt,2;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus bMaxHPrate,4;
+      autobonus2 "{ bonus2 bHPRegenRate,MaxHp/100,1000; bonus bAtkRate,5; bonus bMatkRate,5; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61326
-    AegisName: Wootan_War_Axe
-    Name: Wootan War Axe
+    AegisName: Ironhide_War_Axe
+    Name: Ironhide War Axe
     Type: Weapon
     SubType: 2hAxe
     Buy: 55000
@@ -25410,8 +25635,8 @@ Body:
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61327
-    AegisName: Wootan_Hunting_Crossbow
-    Name: Wootan Hunting Crossbow
+    AegisName: Ironhide_Hunting_Crossbow
+    Name: Ironhide Hunting Crossbow
     Type: Weapon
     SubType: Bow
     Buy: 17000
@@ -62358,10 +62583,343 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686672
+    AegisName: Totem_Breaker_S2
+    Original: Totem_Breaker
+    Name: Totem Breaker
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 140
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bVit,2;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bAddRace,RC_Plant,10;
+      bonus bAtkRate,15;
+      autobonus "{}",1000,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61667; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686673
+    AegisName: Totem_Breaker_S3
+    Original: Totem_Breaker
+    Name: Totem Breaker
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 140
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bVit,2;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bAddRace,RC_Plant,10;
+      bonus bAtkRate,15;
+      autobonus "{}",1000,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61667; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686674
+    AegisName: Totem_Breaker_S4
+    Original: Totem_Breaker
+    Name: Totem Breaker
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 140
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bVit,2;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bAddRace,RC_Plant,10;
+      bonus bAtkRate,15;
+      autobonus "{}",1000,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61667; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686682
+    AegisName: Grove_Wardens_Charm_S2
+    Original: Grove_Wardens_Charm
+    Name: Grove Warden's Charm
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 60
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus bVit,2; bonus bInt,2;
+      bonus2 bSubDefEle,Ele_Earth,15;
+      bonus2 bSubRace,RC_Plant,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686691
+    AegisName: Nullas_Truce_Mask_S1
+    Original: Nullas_Truce_Mask
+    Name: Nulla's Truce Mask
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 78
+    EquipLevelMin: 62
+    Refineable: true
+    Defense: 12
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bDex,2;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+      bonus2 bSubRace,RC_DemiHuman,8;
+      autobonus2 "{ bonus2 bSubClass,Class_Normal,20; bonus2 bSubClass,Class_Boss,20; }",80,4000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_BLESSING; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686692
+    AegisName: Nullas_Truce_Mask_S2
+    Original: Nullas_Truce_Mask
+    Name: Nulla's Truce Mask
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 78
+    EquipLevelMin: 62
+    Refineable: true
+    Defense: 12
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bDex,2;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+      bonus2 bSubRace,RC_DemiHuman,8;
+      autobonus2 "{ bonus2 bSubClass,Class_Normal,20; bonus2 bSubClass,Class_Boss,20; }",80,4000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_BLESSING; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686703
+    AegisName: Gorls_Cleaver_S3
+    Original: Gorls_Cleaver
+    Name: Gorl's Cleaver
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 200
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4;
+      bonus2 bAddRace,RC_Plant,15; bonus2 bAddRace,RC_Brute,15;
+      bonus bAtkRate,17;
+      autobonus "{ bonus bAtkRate,10; bonus2 bIgnoreDefRaceRate,RC_All,20; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686704
+    AegisName: Gorls_Cleaver_S4
+    Original: Gorls_Cleaver
+    Name: Gorl's Cleaver
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 200
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4;
+      bonus2 bAddRace,RC_Plant,15; bonus2 bAddRace,RC_Brute,15;
+      bonus bAtkRate,17;
+      autobonus "{ bonus bAtkRate,10; bonus2 bIgnoreDefRaceRate,RC_All,20; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686714
+    AegisName: Grukks_Headsplitter_S4
+    Original: Grukks_Headsplitter
+    Name: Grukk's Headsplitter
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 500
+    Weight: 800
+    Attack: 140
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_DemiHuman,15;
+      bonus bAtkRate,14;
+      autobonus "{ bonus bAtkRate,8; bonus bSplashRange,1; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SPINEDBODY; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686721
+    AegisName: Ironhides_Crest_S1
+    Original: Ironhides_Crest
+    Name: Ironhide's Crest
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 809
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bInt,2;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus bMaxHPrate,4;
+      autobonus2 "{ bonus2 bHPRegenRate,MaxHp/100,1000; bonus bAtkRate,5; bonus bMatkRate,5; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686722
+    AegisName: Ironhides_Crest_S2
+    Original: Ironhides_Crest
+    Name: Ironhide's Crest
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 809
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bInt,2;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus bMaxHPrate,4;
+      autobonus2 "{ bonus2 bHPRegenRate,MaxHp/100,1000; bonus bAtkRate,5; bonus bMatkRate,5; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 683263
-    AegisName: Wootan_War_Axe_S3
-    Original: Wootan_War_Axe
-    Name: Wootan War Axe
+    AegisName: Ironhide_War_Axe_S3
+    Original: Ironhide_War_Axe
+    Name: Ironhide War Axe
     Type: Weapon
     SubType: 2hAxe
     Buy: 55000
@@ -62393,9 +62951,9 @@ Body:
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
   - Id: 683264
-    AegisName: Wootan_War_Axe_S4
-    Original: Wootan_War_Axe
-    Name: Wootan War Axe
+    AegisName: Ironhide_War_Axe_S4
+    Original: Ironhide_War_Axe
+    Name: Ironhide War Axe
     Type: Weapon
     SubType: 2hAxe
     Buy: 55000
@@ -62427,9 +62985,9 @@ Body:
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
   - Id: 683274
-    AegisName: Wootan_Hunting_Crossbow_S4
-    Original: Wootan_Hunting_Crossbow
-    Name: Wootan Hunting Crossbow
+    AegisName: Ironhide_Hunting_Crossbow_S4
+    Original: Ironhide_Hunting_Crossbow
+    Name: Ironhide Hunting Crossbow
     Type: Weapon
     SubType: Bow
     Buy: 17000
@@ -104414,6 +104972,21 @@ Body:
       bonus bMatkRate,4;
       bonus bHealPower2,-5;
       bonus bAddItemHealRate,-5;
+  - Id: 73343
+    AegisName: Foil_Warboss_Grukk_Card
+    Name: Foil Warboss Grukk Card
+    Original: Warboss_Grukk_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,6;
+      autobonus "{ bonus bSplashRange,1; }",60,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -107688,7 +108261,7 @@ Body:
       bonus bMagicHPGainValue,36;
   - Id: 73989
     AegisName: Foil_Wootan_Warrior_Card
-    Name: Foil Wootan Warrior Card
+    Name: Foil Ironhide Warrior Card
     Original: Wootan_Warrior_Card
     Type: Card
     Buy: 12200
@@ -107706,7 +108279,7 @@ Body:
       bonus2 bAddRace,RC_Player_Human,12;
   - Id: 73990
     AegisName: Foil_Wootan_Hunter_Card
-    Name: Foil Wootan Hunter Card
+    Name: Foil Ironhide Hunter Card
     Original: Wootan_Hunter_Card
     Type: Card
     Buy: 12000
@@ -122918,7 +123491,7 @@ Body:
       bonus bMagicHPGainValue,42;
   - Id: 83989
     AegisName: Elite_Wootan_Warrior_Card
-    Name: Elite Wootan Warrior Card
+    Name: Elite Ironhide Warrior Card
     Original: Wootan_Warrior_Card
     Type: Card
     Buy: 12200
@@ -122936,7 +123509,7 @@ Body:
       bonus2 bAddRace,RC_Player_Human,14;
   - Id: 83990
     AegisName: Elite_Wootan_Hunter_Card
-    Name: Elite Wootan Hunter Card
+    Name: Elite Ironhide Hunter Card
     Original: Wootan_Hunter_Card
     Type: Card
     Buy: 12000

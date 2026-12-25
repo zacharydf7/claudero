@@ -1,0 +1,1617 @@
+//===== The Deep Jungle ======================================
+//= What happens in the Deep Jungle (a3_fild02, act3.txt, #255), where the Ironhide tribe and the Vine Orcs are at war:
+//= - Blood debt: 20 kills of one side buy the other's truce for ten minutes, and one blow ends it.
+//= - War Totems, which stand still and make every one of the tribe around them hit harder.
+//= - The Night Raid: once enough of both sides are dead, the tribe marches on the logging camp.
+//= - Warboss Grukk and Chief Ironhide.
+//= - Envoy Josse's story, The Peacemaker (93031 to 93033), and three side quests: Totem Breaker (93034, Gaffer Gorl), The
+//=   Sacred Grove (93035, Nulla) and The Lost Logger (93036).
+//= - What Nulla and Gorl make, for whoever is at peace with them, and two caches that open once for each character.
+//============================================================
+
+//===== The two sides ========================================
+// Side 1 is the tribe and side 2 the orcs. For the attached character, A3Truce is the side they're at peace with until
+// A3TruceTill, and A3Debt1 and A3Debt2 are the kills that count toward each side's truce.
+
+// F_JungleSide <monster>: the side it fights for, or 0. The two bosses never signed anything.
+function	script	F_JungleSide	{
+	switch (getarg(0)) {
+	case 31013:	// Ironhide Warrior
+	case 31014:	// Ironhide Hunter
+	case 31277:	// War Totem
+		return 1;
+	case 31274:	// Vine Orc
+		return 2;
+	}
+	return 0;
+}
+
+// F_AtPeace <side>: whether the attached player has that side's truce.
+function	script	F_AtPeace	{
+	return A3Truce == getarg(0) && A3TruceTill > gettimetick(2);
+}
+
+// F_JungleName <side>
+function	script	F_JungleName	{
+	return getarg(0) == 1 ? "the tribe" : "the orcs";
+}
+
+// F_DebtNeed: how many kills a truce takes the attached player.
+function	script	F_DebtNeed	{
+	return checkquest(93036) == 2 ? 12 : 20;
+}
+
+// F_DebtLine <side>: where the attached player stands with that side.
+function	script	F_DebtLine	{
+	return "Blood debt: " + getd("A3Debt" + getarg(0)) + " of " + callfunc("F_DebtNeed") +
+		(getarg(0) == 1 ? " orcs killed for the tribe" : " of the tribe killed for the orcs");
+}
+
+// F_BloodDebt <side>: the attached player has killed one that the side wanted dead.
+function	script	F_BloodDebt	{
+	.@side = getarg(0);
+	.@name$ = callfunc("F_JungleName", .@side);
+	.@debt$ = "A3Debt" + .@side;
+	.@n = getd(.@debt$) + 1;
+	if (.@n < callfunc("F_DebtNeed")) {
+		setd .@debt$, .@n;
+		showscript callfunc("F_DebtLine", .@side), getcharid(3), SELF;
+		return;
+	}
+	A3Debt1 = A3Debt2 = 0;
+	.@again = callfunc("F_AtPeace", .@side);
+	A3Truce = .@side;
+	A3TruceTill = gettimetick(2) + 600;
+	showscript "At peace with " + .@name$, getcharid(3), SELF;
+	dispbottom .@again ? "Your truce with " + .@name$ + " starts over: 10 minutes." : "You're at peace with " + .@name$ +
+		" for 10 minutes. They won't touch you until you strike one of them. The other side has noticed.",
+		0x99DD77;
+	if (.@again)
+		return;
+	@wrongedat = 0;	// S_Wronged starts the count
+	specialeffect2 EF_BLESSING;
+	.@n = getmapunits(BL_MOB, "a3_fild02", .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_TARGETID] == getcharid(3) && callfunc("F_JungleSide", .@mob[UMOB_MOBID]) == .@side &&
+			!.@mob[UMOB_ELITE])
+			unitstopattack .@gids[.@i];
+	}
+	questinfo_refresh;
+	return;
+}
+
+// F_TruceBreaks: the attached player struck one of those they're at peace with. Everyone of theirs within 14 cells comes.
+function	script	F_TruceBreaks	{
+	.@side = A3Truce;
+	A3Truce = A3TruceTill = 0;
+	dispbottom "You struck one of theirs. Your truce with " + callfunc("F_JungleName", .@side) + " is over.", 0xFF9966;
+	showscript "Truce broken!", getcharid(3), SELF;
+	questinfo_refresh;
+	getmapxy .@map$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .@map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] > 0 && !.@mob[UMOB_TARGETID] && !.@mob[UMOB_ELITE] && .@mob[UMOB_MOBID] != 31277 &&
+			callfunc("F_JungleSide", .@mob[UMOB_MOBID]) == .@side)
+			unitattack .@gids[.@i], getcharid(3);
+	}
+	return;
+}
+
+//===== The map ==============================================
+-	script	DeepJungle	-1,{
+OnInit:
+	.Map$ = "a3_fild02";
+	.Near = 8;	// how close the two sides let somebody come who isn't at peace with them
+	.WrongedEvery = 180;	// seconds between two visits from the side whose dead bought a truce
+	.TotemReach = 7;
+	.TotemMight = 15;	// percent more ATK
+	// The village and the logging camp: x1, y1, x2, y2
+	setarray .Village, 17, 165, 93, 285;
+	setarray $@JungleCamp, 319, 88, 375, 212;
+	// Warboss Grukk
+	.GrukkEvery = 15;
+	.GrukkHurt = 12;
+	// Chief Ironhide: the HP percent each stage ends at
+	setarray .Mark, 60, 30, 0;
+	.ChantEvery = 15;
+	.SpearEvery = 12;
+	.SpearHurt = 14;
+	.CallEvery = 30;
+	.ChiefStage = -1;	// at rest
+	// The Night Raid
+	$@JungleDeaths = 0;
+	.RaidAfter = 150;	// deaths in the war
+	.RaidWait = 3600;	// seconds from one raid's start to the next, at least
+	.RaidFor = 600;
+	.Raiders = 12;
+	.RaidSide = 111;	// UMOB_SIDE while it lasts, for the raiders and for the orcs
+	.OrcSide = 112;
+	// The way from the village to the camp, in legs unitwalk can do, and the points on it that are next to the piles
+	setarray .WayX, 55, 55, 53, 53, 53, 53, 57, 57, 68, 76, 87, 98, 109, 120, 131, 143, 154, 165, 176, 187, 199, 210, 221,
+		232, 244, 255, 266, 277, 288, 300, 311, 322, 324, 325, 330, 335, 339, 340, 345, 345, 345, 345, 349, 350;
+	setarray .WayY, 200, 189, 178, 166, 155, 144, 133, 122, 111, 99, 88, 78, 77, 77, 77, 77, 77, 85, 83, 83, 83, 80,
+		80, 75, 75, 75, 75, 71, 62, 61, 63, 73, 84, 96, 107, 118, 130, 141, 153, 163, 173, 183, 193, 203;
+	setarray .PileAt, 35, 38, 43;
+	setarray $@LogX, 335, 345, 350;
+	setarray $@LogY, 120, 155, 205;
+	for (.@p = 0; .@p < 3; .@p++)
+		disablenpc "Ashes#dj" + .@p;
+	// The logger's way home: from his post back around the village and over the glade to the camp
+	setarray .HomeX, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 56, 62, 72, 79, 90, 101, 111, 122, 133, 144, 154,
+		165, 176, 187, 198, 209, 220, 231, 242, 253, 264, 275, 286, 297, 308, 319, 322, 324, 330;
+	setarray .HomeY, 246, 235, 225, 214, 203, 192, 182, 171, 160, 149, 139, 128, 117, 107, 96, 85, 77, 77, 77, 77,
+		77, 77, 85, 83, 83, 83, 80, 80, 75, 75, 75, 75, 73, 64, 61, 61, 70, 81, 92, 103;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	if (!getmapusers(.Map$) && !$@Raid && !.HomeWith)
+		end;
+	freeloop(1);
+	callsub S_Sides;
+	callsub S_Grukk;
+	callsub S_Chief;
+	if (.HomeWith)
+		callsub S_Home;
+	if (.Now % 2 == 0)
+		callsub S_Totems;
+	if ($@Raid)
+		callsub S_Raid;
+	else if ($@JungleDeaths >= .RaidAfter && .Now >= .RaidNext)
+		callsub S_Drums;
+	for (.@i = getarraysize(.Wronged) - 1; .@i >= 0; .@i--) {
+		if (unitexists(.Wronged[.@i])) {
+			getunitdata .Wronged[.@i], .@mob;
+			if (.@mob[UMOB_TARGETID] || .Now < .WrongedTill[.@i])
+				continue;
+			removemonster .Wronged[.@i];
+		}
+		deletearray .Wronged[.@i], 1;
+		deletearray .WrongedTill[.@i], 1;
+	}
+	end;
+
+// S_Sides: both sides are passive in mob_db.yml. Every second this sends the idle ones near each player after them, unless
+// they're at peace. Elites keep to their own way of hiding (act3_elites.txt), and don't care who's at peace with whom.
+S_Sides:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@aid = .@aids[.@i];
+		if (!attachrid(.@aid))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		if (A3Truce && A3TruceTill <= .Now) {
+			dispbottom "Your truce with " + callfunc("F_JungleName", A3Truce) + " has run out.", 0xFF9966;
+			A3Truce = A3TruceTill = 0;
+			questinfo_refresh;
+		} else if (A3Truce && A3TruceTill - .Now == 60)
+			dispbottom "Your truce with " + callfunc("F_JungleName", A3Truce) + " has one minute left.", 0xE0B060;
+		.@peace = A3Truce;
+		.@seen = Hp && !checkoption(Option_Hide | Option_Cloak | Option_Chasewalk);
+		.@defends = @jungleraid == $@Raid && @raidside == 2;
+		callsub S_Grove;
+		if (.@peace && .@seen)
+			callsub S_Wronged, .@x, .@y;
+		detachrid;
+		if (!.@seen)
+			continue;
+		.@m = getareaunits(BL_MOB, .Map$, .@x - 12, .@y - 12, .@x + 12, .@y + 12, .@gids);
+		for (.@j = 0; .@j < .@m; .@j++) {
+			.@gid = .@gids[.@j];
+			getunitdata .@gid, .@mob;
+			.@side = callfunc("F_JungleSide", .@mob[UMOB_MOBID]);
+			if (!.@side || .@mob[UMOB_MOBID] == 31277 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_ELITE] || .@mob[UMOB_AI])
+				continue;
+			if (.@side == .@peace) {
+				// A boss's own go after whoever it does.
+				if (.@mob[UMOB_TARGETID] != .@aid || .@mob[UMOB_MASTERAID] || inarray($@BroodGid, .@gid) >= 0)
+					continue;
+				attachrid .@aid;	// one that's after them has been hit by them
+				callfunc "F_TruceBreaks";
+				detachrid;
+				break;
+			}
+			if (.@mob[UMOB_TARGETID] || distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) > .Near)
+				continue;
+			if ($@Raid && inarray($@RaidMen, .@gid) >= 0 && !.@defends)
+				continue;
+			unitattack .@gid, .@aid;
+		}
+	}
+	return;
+
+// S_Wronged <x>, <y>: every .WrongedEvery seconds of a truce, three of the other side come for the attached player, with
+// half as much loot again. They don't walk into the village or the camp.
+S_Wronged:
+	if (!@wrongedat)
+		@wrongedat = .Now + .WrongedEvery;
+	.@x = getarg(0);
+	.@y = getarg(1);
+	if (.Now < @wrongedat || callsub(S_Inside, .@x, .@y, 0) || callsub(S_Inside, .@x, .@y, 1))
+		return;
+	@wrongedat = .Now + .WrongedEvery;
+	callsub S_Come, A3Truce == 1 ? 31274 : 31013, 3, .@x, .@y, getcharid(3), 150;
+	dispbottom A3Truce == 1 ? "Three orcs step out of the trees. They've been counting, too." :
+		"Three of the tribe step out of the trees. They know whose blood you're paying with.", 0xFF9966;
+	return;
+
+// S_Inside <x>, <y>, <place>: whether the point is in the village (0) or the logging camp (1).
+S_Inside:
+	copyarray .@at, getarg(2) ? $@JungleCamp : .Village, 4;
+	return getarg(0) >= .@at[0] && getarg(0) <= .@at[2] && getarg(1) >= .@at[1] && getarg(1) <= .@at[3];
+
+// S_Totems: each War Totem that stands makes the tribe around it hit harder.
+S_Totems:
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_ELITE] || callfunc("F_JungleSide", .@mob[UMOB_MOBID]) != 1)
+			continue;
+		if (.@mob[UMOB_MOBID] == 31277) {
+			.@tx[.@t] = .@mob[UMOB_X];
+			.@ty[.@t] = .@mob[UMOB_Y];
+			.@t++;
+			continue;
+		}
+		.@man[.@k] = .@gids[.@i];
+		.@id[.@k] = .@mob[UMOB_MOBID];
+		.@mx[.@k] = .@mob[UMOB_X];
+		.@my[.@k] = .@mob[UMOB_Y];
+		.@atk[.@k] = .@mob[UMOB_ATKMIN];
+		.@k++;
+	}
+	for (.@i = 0; .@i < .@k; .@i++) {
+		.@might = 100;
+		for (.@j = 0; .@j < .@t; .@j++) {
+			if (distance(.@mx[.@i], .@my[.@i], .@tx[.@j], .@ty[.@j]) > .TotemReach)
+				continue;
+			.@might += .TotemMight;
+			break;
+		}
+		.@min = getmonsterinfo(.@id[.@i], MOB_ATKMIN) * .@might / 100;
+		if (.@min == .@atk[.@i])
+			continue;
+		setunitdata .@man[.@i], UMOB_ATKMIN, .@min;
+		setunitdata .@man[.@i], UMOB_ATKMAX, getmonsterinfo(.@id[.@i], MOB_ATKMAX) * .@might / 100;
+	}
+	return;
+
+//===== Warboss Grukk
+// - Every .GrukkEvery seconds he raises his axe, and two seconds later spins: everybody within 3 cells is hit.
+// - At half HP, once a fight, three Vine Orcs come, unless he's fighting somebody the orcs are at peace with.
+S_Grukk:
+	.@last = .Grukk;
+	.Grukk = callfunc("F_Boss", .Map$, 31727, .@last);
+	if (.Grukk)
+		getunitdata .Grukk, .@mob;
+	if (.Grukk != .@last || .@mob[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		.SpinAt = .Called = 0;
+		.GrukkNext = .Now + 5;
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	if (.SpinAt) {
+		if (.Now < .SpinAt)
+			return;
+		.SpinAt = 0;
+		callfunc "F_Burst", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 3, .GrukkHurt,
+			"Warboss Grukk spins like a millstone. When he lifts his axe, get four steps away from him.";
+		movenpc "#djspin", .@mob[UMOB_X], .@mob[UMOB_Y];
+		specialeffect EF_SPINEDBODY, AREA, "#djspin";
+		setunitdata .Grukk, UMOB_MODE, getmonsterinfo(31727, MOB_MODE);
+		return;
+	}
+	.@prey = .@mob[UMOB_TARGETID];
+	if (!.@prey) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP]) {
+			.Called = false;
+			.GrukkNext = .Now + 5;
+		}
+		return;
+	}
+	if (!.Called && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2) {
+		.Called = true;
+		.@signed = false;
+		if (getunittype(.@prey) == BL_PC) {
+			attachrid .@prey;
+			.@signed = callfunc("F_AtPeace", 2);
+			detachrid;
+		}
+		unittalk .Grukk, "Warboss Grukk : " + (.@signed ? "What do you mean, there's a truce?" :
+			"Drop the saws!");
+		if (!.@signed)
+			callfunc "F_BroodCall", .Grukk, .Map$, 31274, 3;
+	}
+	if (.Now < .GrukkNext)
+		return;
+	.GrukkNext = .Now + .GrukkEvery;
+	.SpinAt = .Now + 2;
+	callfunc "F_BossHold", .Grukk;
+	unittalk .Grukk, "Warboss Grukk : *lifts his axe*";
+	movenpc "#djspin", .@mob[UMOB_X], .@mob[UMOB_Y];
+	specialeffect EF_LOCKON, AREA, "#djspin";
+	return;
+
+//===== Chief Ironhide
+// No hit takes him below the HP a stage ends at (UMOB_HPMARK).
+// 0  Every .ChantEvery seconds he chants for two, and heals 2% for each War Totem that still stands within 10 cells.
+// 1  Every .SpearEvery seconds he throws his spear along a marked line, and every .CallEvery two Warriors come, 4 at most.
+// 2  He throws the spear away and hits 30% harder.
+S_Chief:
+	.@last = .Chief;
+	// At rest he gives way to one who has been called to the war fire (act3_quests.txt) and has somebody to fight.
+	.Chief = callfunc("F_Boss", .Map$, 31019, .ChiefStage < 0 ? 0 : .@last);
+	if (.Chief)
+		getunitdata .Chief, .@mob;
+	if (.Chief != .@last || .@mob[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		.ChiefStage = -1;
+		.ChantAt = .SpearAt = .ChiefAlone = 0;
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	if (!callfunc("F_Living", .Map$, .@x, .@y, 20)) {
+		if (.ChiefStage < 0 || ++.ChiefAlone < 60)
+			return;
+		callfunc "F_BroodLeft", .Chief, true;
+		callsub S_ChiefMight, 100;
+		.ChiefStage = -1;
+		.ChantAt = .SpearAt = .ChiefAlone = 0;
+		setunitdata .Chief, UMOB_MODE, getmonsterinfo(31019, MOB_MODE);
+		setunitdata .Chief, UMOB_HPMARK, 0;
+		setunitdata .Chief, UMOB_HP, .@mob[UMOB_MAXHP];
+		return;
+	}
+	.ChiefAlone = 0;
+	if (.ChiefStage < 0) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] && !.@mob[UMOB_TARGETID])
+			return;
+		.ChiefStage = 0;
+		.ChiefNext = .Now + 5;
+		setunitdata .Chief, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .Mark[0];
+		return;
+	}
+	if (.ChantAt || .SpearAt) {
+		if (.Now < .ChantAt + .SpearAt)	// only one of them is ever set
+			return;
+		if (.ChantAt)
+			callsub S_Chanted, .@x, .@y, .@mob[UMOB_HP], .@mob[UMOB_MAXHP];
+		else
+			callfunc "F_Line", .Map$, .@x, .@y, .SpearTo / 1000, .SpearTo % 1000, .SpearHurt,
+				"The spear goes through you and on into a tree. When Chief Ironhide takes aim, get off the line.";
+		.ChantAt = .SpearAt = 0;
+		setunitdata .Chief, UMOB_MODE, getmonsterinfo(31019, MOB_MODE);
+		return;
+	}
+	if (.ChiefStage < 2 && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 100 * .Mark[.ChiefStage]) {
+		.ChiefStage++;
+		.ChiefNext = .CallNext = .Now + 3;
+		setunitdata .Chief, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .Mark[.ChiefStage];
+		unittalk .Chief, .ChiefStage == 1 ? "Chief Ironhide : Enough singing!" :
+			"Chief Ironhide : *throws his spear away*";
+		if (.ChiefStage == 2)
+			callsub S_ChiefMight, 130;
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID] || .ChiefStage == 2)
+		return;
+	if (.ChiefStage == 1 && .Now >= .CallNext) {
+		.CallNext = .Now + .CallEvery;
+		if (callfunc("F_BroodLeft", .Chief) < 4)
+			callfunc "F_BroodCall", .Chief, .Map$, 31013, 2;
+	}
+	if (.Now < .ChiefNext)
+		return;
+	if (!.ChiefStage) {
+		.ChiefNext = .Now + .ChantEvery;
+		.ChantAt = .Now + 2;
+		callfunc "F_BossHold", .Chief;
+		unittalk .Chief, "Chief Ironhide : *beats his shield and sings*";
+		return;
+	}
+	.@who = callfunc("F_Farthest", .Map$, .@x, .@y, 12);
+	if (!.@who)
+		return;
+	.ChiefNext = .Now + .SpearEvery;
+	getmapxy .@m$, .@px, .@py, BL_PC, .@who;
+	.SpearAt = .Now + 2;
+	callfunc "F_BossHold", .Chief;
+	.SpearTo = callfunc("F_LineMark", .Map$, .@x, .@y, .@px - .@x, .@py - .@y, 12, "#djspear");
+	return;
+
+// S_ChiefMight <percent>: of the ATK he has in mob_db.yml.
+S_ChiefMight:
+	setunitdata .Chief, UMOB_ATKMIN, getmonsterinfo(31019, MOB_ATKMIN) * getarg(0) / 100;
+	setunitdata .Chief, UMOB_ATKMAX, getmonsterinfo(31019, MOB_ATKMAX) * getarg(0) / 100;
+	return;
+
+// S_Chanted <x>, <y>, <his HP>, <his Max HP>
+S_Chanted:
+	.@n = getareaunits(BL_MOB, .Map$, getarg(0) - 10, getarg(1) - 10, getarg(0) + 10, getarg(1) + 10, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31277 || .@mob[UMOB_HP] <= 0)
+			continue;
+		.@totems++;
+		unittalk .@gids[.@i], getunitname(.@gids[.@i]) + " : *hums*";
+	}
+	if (!.@totems)
+		return;
+	.@hp = getarg(2) + getarg(3) / 100 * 2 * .@totems;
+	setunitdata .Chief, UMOB_HP, min(.@hp, getarg(3) + 0);
+	return;
+
+//===== The Night Raid
+// After .RaidAfter deaths on either side, .Raiders of the tribe's Warriors march from the village along .WayX and .WayY to
+// the camp, and burn its three log piles, one after another. Raiders and orcs fight each other on the way (UMOB_SIDE).
+// Whoever first kills a raider is with the camp, and whoever first kills an orc in the camp or finishes a pile is with the
+// raid. $@Raid is its number, 0 while there's none, and @jungleraid, @raidside and @raidkills are each player's part.
+S_Drums:
+	$@JungleDeaths = 0;
+	.RaidNext = .Now + .RaidWait;
+	.RaidEnds = .Now + .RaidFor;
+	$@Raid = ++$@Raids;
+	deletearray $@RaidMen;
+	for (.@i = 0; .@i < .Raiders; .@i++) {
+		areamonster .Map$, .WayX[0] - 3, .WayY[0] - 3, .WayX[0] + 3, .WayY[0] + 3, "Ironhide Raider", 31013, 1;
+		$@RaidMen[.@i] = $@mobid[0];
+		.RaidAt[.@i] = 0;
+		setunitdata $@mobid[0], UMOB_SIDE, .RaidSide;
+	}
+	for (.@p = 0; .@p < 3; .@p++) {
+		disablenpc "Log Pile#dj" + .@p;
+		disablenpc "Ashes#dj" + .@p;
+		monster .Map$, $@LogX[.@p], $@LogY[.@p], "--ja--", 31728, 1;
+		$@RaidPile[.@p] = $@mobid[0];
+		viewpointmap .Map$, 1, $@LogX[.@p], $@LogY[.@p], 350 + .@p, 0xFF8844;
+	}
+	setmapflag .Map$, MF_BEXP, 120;
+	setmapflag .Map$, MF_DROPBONUS, 20;
+	soundeffectall "horn.wav", 0, .Map$;
+	mapannounce .Map$,
+		"Drums in the dark. The Ironhide tribe marches on the logging camp! Stop the raiders, or help them " +
+		"burn the three log piles.", bc_map, 0xFF8844;
+	return;
+
+S_Raid:
+	deletearray .Orc;
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31274 || .@mob[UMOB_HP] <= 0)
+			continue;
+		if (!.@mob[UMOB_SIDE])
+			setunitdata .@gids[.@i], UMOB_SIDE, .OrcSide;
+		if (.@mob[UMOB_TARGETID])
+			continue;
+		.@k = getarraysize(.Orc);
+		.Orc[.@k] = .@gids[.@i];
+		.OrcX[.@k] = .@mob[UMOB_X];
+		.OrcY[.@k] = .@mob[UMOB_Y];
+	}
+	for (.@i = 0; .@i < .Raiders; .@i++)
+		callsub S_Raider, .@i;
+	for (.@i = 0; .@i < .Raiders; .@i++) {
+		if (!unitexists($@RaidMen[.@i]))
+			continue;
+		getunitdata $@RaidMen[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (!.@left)
+			viewpointmap .Map$, 1, .@mob[UMOB_X], .@mob[UMOB_Y], 353, 0xFFD27F;
+		.@left++;
+		for (.@p = 0; .@p < 3; .@p++)
+			.@at[.@p] = .@at[.@p] + (distance(.@mob[UMOB_X], .@mob[UMOB_Y], $@LogX[.@p], $@LogY[.@p]) <= 5);
+	}
+	for (.@p = 0; .@p < 3; .@p++) {
+		if (!$@RaidPile[.@p])
+			continue;
+		if (!unitexists($@RaidPile[.@p])) {
+			callsub S_Burnt, .@p;
+			continue;
+		}
+		.@stands++;
+		if (!.@at[.@p])
+			continue;
+		getunitdata $@RaidPile[.@p], .@pile;
+		if (.@pile[UMOB_HP] > 2) {
+			setunitdata $@RaidPile[.@p], UMOB_HP, .@pile[UMOB_HP] - 2;
+			continue;
+		}
+		removemonster $@RaidPile[.@p];
+		callsub S_Burnt, .@p;
+		.@stands--;
+	}
+	if (!.@stands || !.@left || .Now >= .RaidEnds)
+		callsub S_RaidEnds, !.@stands;
+	return;
+
+// S_Burnt <pile>
+S_Burnt:
+	$@RaidPile[getarg(0)] = 0;
+	enablenpc "Ashes#dj" + getarg(0);
+	viewpointmap .Map$, 2, $@LogX[getarg(0)], $@LogY[getarg(0)], 350 + getarg(0), 0xFF8844;
+	mapannounce .Map$, "A log pile goes up in flames!", bc_map, 0xFF8844;
+	return;
+
+// S_Raider <n>: a second for that raider. It walks from point to point, and stops at a pile until that's burnt. It fights
+// whoever hits it, but an orc only for a few seconds at a time, or it would never get there.
+S_Raider:
+	.@gid = $@RaidMen[getarg(0)];
+	if (!unitexists(.@gid))
+		return;
+	getunitdata .@gid, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	if (.@mob[UMOB_TARGETID]) {
+		if (getunittype(.@mob[UMOB_TARGETID]) == BL_PC || .Now % 10 < 4)
+			return;
+		unitstopattack .@gid;
+	} else if (.Now % 10 < 4) {
+		for (.@i = 0; .@i < getarraysize(.Orc); .@i++) {
+			if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .OrcX[.@i], .OrcY[.@i]) > 6)
+				continue;
+			unitattack .@gid, .Orc[.@i];
+			unitattack .Orc[.@i], .@gid;
+			return;
+		}
+	}
+	.@at = .RaidAt[getarg(0)];
+	.@pile = inarray(.PileAt, .@at);
+	.@far = distance(.@mob[UMOB_X], .@mob[UMOB_Y], .WayX[.@at], .WayY[.@at]);
+	if (.@far <= 3) {
+		if (.@pile >= 0 && $@RaidPile[max(.@pile, 0)] || .@at + 1 >= getarraysize(.WayX))
+			return;
+		.@at++;
+		.RaidAt[getarg(0)] = .@at;
+	} else if (.@far > 14) {	// a fight took it too far from its way
+		.@best = 1000;
+		for (.@i = 0; .@i < getarraysize(.WayX); .@i++) {
+			.@d = distance(.@mob[UMOB_X], .@mob[UMOB_Y], .WayX[.@i], .WayY[.@i]);
+			if (.@d >= .@best)
+				continue;
+			.@best = .@d;
+			.@at = .@i;
+		}
+		.RaidAt[getarg(0)] = .@at;
+	}
+	callfunc "F_HWWalk", .@gid, .WayX[.@at], .WayY[.@at];
+	return;
+
+// S_RaidEnds <burnt down>: pays everybody who did their part and is still here, and clears the raid away.
+S_RaidEnds:
+	.@won = getarg(0) ? 1 : 2;
+	for (.@i = 0; .@i < .Raiders; .@i++)
+		if (unitexists($@RaidMen[.@i]))
+			removemonster $@RaidMen[.@i];
+	for (.@p = 0; .@p < 3; .@p++) {
+		if (!$@RaidPile[.@p])
+			continue;
+		if (unitexists($@RaidPile[.@p]))
+			removemonster $@RaidPile[.@p];
+		$@RaidPile[.@p] = 0;
+		enablenpc "Log Pile#dj" + .@p;
+		viewpointmap .Map$, 2, $@LogX[.@p], $@LogY[.@p], 350 + .@p, 0xFF8844;
+	}
+	viewpointmap .Map$, 2, 0, 0, 353, 0;
+	// Every map's bexp is 100 unless set, and 0 would mean no base EXP at all.
+	setmapflag .Map$, MF_BEXP, 100;
+	removemapflag .Map$, MF_DROPBONUS;
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31274 && .@mob[UMOB_SIDE] == .OrcSide)
+			setunitdata .@gids[.@i], UMOB_SIDE, 0;
+	}
+	mapannounce .Map$, .@won == 1 ? "All three piles are burning. The tribe melts back into the trees." :
+		"The raid is broken. The orcs are already stacking logs again.", bc_map, 0xFF8844;
+	.@raid = $@Raid;
+	$@Raid = 0;
+	$@JungleWon = .@won;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (@jungleraid == .@raid && @raidkills >= 5) {
+			.@item = @raidside == 1 ? 60692 : 60693;	// Ironhide Feather, Orc-Forged Iron
+			.@count = @raidside == .@won ? 3 : 1;
+			getmapxy .@m$, .@x, .@y, BL_PC;
+			if (checkweight(.@item, .@count))
+				getitem .@item, .@count;
+			else
+				makeitem .@item, .@count, "this", .@x, .@y, false, getcharid(0);
+			dispbottom .@count > 1 ? "Your side won. " + (.@won == 1 ? "Nulla" : "Gaffer Gorl") + " has a use for that." :
+				"Your side lost, but somebody noticed that you tried.", 0x99DD77;
+		} else if (@jungleraid == .@raid)
+			dispbottom "You had a hand in it, but not enough of one: " + @raidkills +
+				" of the 5 kills that get you paid.",
+				0xE0B060;
+		detachrid;
+	}
+	return;
+
+//===== The Lost Logger (93036)
+// The logger walks home along .HomeX and .HomeY behind whoever set out with him (.HomeWith, an account ID), one walk at a
+// time. He stops when they're more than 10 cells away, and goes back after a minute of that. Unless they're at peace with
+// the tribe, two Warriors come at every fifth point, he waits while one is within 6 cells, and each within 2 cells wears
+// him down (.HomeNerve, out of 100). At 0 he sits down for ten seconds.
+OnWalkHome:
+	.HomeWith = $@JungleWalker;
+	.HomeAt = .HomeAlone = .HomeSits = .HomePos = 0;
+	.HomeNerve = 100;
+	disablenpc "Captured Logger#dj";
+	movenpc "Tam the Logger#dj", .HomeX[0], .HomeY[0];
+	enablenpc "Tam the Logger#dj";
+	end;
+
+S_Home:
+	.@gid = getnpcid(0, "Tam the Logger#dj");
+	getmapxy .@m$, .@x, .@y, BL_NPC, "Tam the Logger#dj";
+	.@with = false;
+	if (attachrid(.HomeWith)) {
+		getmapxy .@pm$, .@px, .@py, BL_PC;
+		.@here = .@pm$ == .Map$;
+		.@with = .@here && Hp && distance(.@x, .@y, .@px, .@py) <= 10;
+		.@peace = callfunc("F_AtPeace", 1);
+		if (.@here)
+			viewpoint 1, .@x, .@y, 359, 0x7FD27F;
+		if (.@with)
+			.HomeAlone = 0;
+		else if (++.HomeAlone % 15 == 1 && .@here)
+			dispbottom "Tam has stopped. He won't take a step without you, and he won't wait forever. He's on your map.",
+				0xFF9966;
+		detachrid;
+	} else
+		.HomeAlone++;
+	if (.HomeAlone >= 60) {
+		if (attachrid(.HomeWith)) {
+			dispbottom "Tam lost his nerve and ran back to the post they'd tied him to. He says it's a good post.",
+				0xFF9966;
+			viewpoint 2, .@x, .@y, 359, 0x7FD27F;
+			detachrid;
+		}
+		callsub S_HomeEnds;
+		return;
+	}
+	if (.HomeSits) {
+		if (.Now < .HomeSits)
+			return;
+		.HomeSits = 0;
+		.HomeNerve = 50;
+		npctalk "Right. Up. I'm up. Which way?", "Tam the Logger#dj", bc_area;
+	}
+	if (!.@peace) {
+		.@n = getareaunits(BL_MOB, .Map$, .@x - 6, .@y - 6, .@x + 6, .@y + 6, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			// Neither a friend's summons nor an elite in hiding scares him.
+			if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] == 31277 || .@mob[UMOB_AI] ||
+				.@mob[UMOB_ELITE] && !.@mob[UMOB_TARGETID] || callfunc("F_JungleSide", .@mob[UMOB_MOBID]) != 1)
+				continue;
+			.@foes++;
+			if (distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) <= 2)
+				.HomeNerve -= 5;
+		}
+		if (.HomeNerve <= 0) {
+			.HomeSits = .Now + 10;
+			npctalk "*sits down and puts his hands over his head*", "Tam the Logger#dj", bc_area;
+		}
+	}
+	.@stood = .HomePos == .@x * 1000 + .@y;
+	.HomePos = .@x * 1000 + .@y;
+	if (!.@with || .@foes || .HomeSits) {
+		unitstopwalk .@gid, USW_FORCE_STOP;
+		return;
+	}
+	if (distance(.@x, .@y, .HomeX[.HomeAt], .HomeY[.HomeAt]) <= 2) {
+		if (.HomeAt == getarraysize(.HomeX) - 1) {
+			callsub S_HomeSafe, .@x, .@y;
+			return;
+		}
+		.HomeAt++;
+		.@stood = true;
+		if (.HomeAt % 5 == 0 && !.@peace) {
+			npctalk "They've seen us!", "Tam the Logger#dj", bc_area;
+			callsub S_Come, 31013, 2, .@x, .@y, .HomeWith, 100;
+		}
+	}
+	if (!.@stood)
+		return;
+	unitstopwalk .@gid, USW_FORCE_STOP;
+	unitwalk .@gid, .HomeX[.HomeAt], .HomeY[.HomeAt];
+	return;
+
+// S_HomeSafe <x>, <y>: he's in the camp. Everybody near him who had promised to walk him home has kept their word.
+S_HomeSafe:
+	npctalk "That's my bunk! That's my actual bunk! Somebody's in it!", "Tam the Logger#dj", bc_area;
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - 14, getarg(1) - 14, getarg(0) + 14, getarg(1) + 14, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (checkquest(93036) == 1 && !A3Logger) {
+			A3Logger = 1;
+			dispbottom "The Lost Logger: Tam's home. Gaffer Gorl will want to know.", 0xDDCC88;
+			callfunc "F_JungleMarks";
+			questinfo_refresh;
+		}
+		viewpoint 2, 0, 0, 359, 0x7FD27F;
+		detachrid;
+	}
+	callsub S_HomeEnds;
+	return;
+
+S_HomeEnds:
+	.HomeWith = $@JungleWalker = 0;
+	disablenpc "Tam the Logger#dj";
+	enablenpc "Captured Logger#dj";
+	return;
+
+// S_Come <monster>, <count>, <x>, <y>, <account ID>, <drop rate>: that many come out of the trees within 7 cells of the
+// point after that player, and leave again when nobody has fought them for 90 seconds.
+S_Come:
+	areamonster .Map$, getarg(2) - 7, getarg(3) - 7, getarg(2) + 7, getarg(3) + 7, "--ja--", getarg(0), getarg(1);
+	copyarray .@gids, $@mobid, getarg(1);
+	for (.@i = 0; .@i < getarg(1); .@i++) {
+		.@k = getarraysize(.Wronged);
+		.Wronged[.@k] = .@gids[.@i];
+		.WrongedTill[.@k] = .Now + 90;
+		setunitdata .@gids[.@i], UMOB_DROPRATE, getarg(5);
+		unitattack .@gids[.@i], getarg(4);
+	}
+	return;
+
+//===== The Sacred Grove (93035)
+// OnPlanted: the attached player has just planted a sapling at stump @grove - 1 (F_Stump). Two orcs come for it.
+OnPlanted:
+	.Now = gettimetick(2);
+	@grovetill = .Now + 30;
+	@grovehp = 10;
+	areamonster .Map$, $@StumpX[@grove - 1] - 5, $@StumpY[@grove - 1] - 5, $@StumpX[@grove - 1] + 5,
+		$@StumpY[@grove - 1] + 5, "--ja--", 31274, 2;
+	for (.@i = 0; .@i < 2; .@i++) {
+		@groveorc[.@i] = $@mobid[.@i];
+		.@k = getarraysize(.Wronged);
+		.Wronged[.@k] = $@mobid[.@i];
+		.WrongedTill[.@k] = .Now + 32;
+	}
+	dispbottom "The sapling's in. Two orcs are coming to have it out again. Keep them more than 2 cells away from " +
+		"it for 30 seconds.", 0xDDCC88;
+	end;
+
+// S_Grove: a second of the attached player's sapling. Each of the two orcs that came for it costs it 1 of its 10 within 2
+// cells, and goes straight there when it isn't after somebody.
+S_Grove:
+	if (!@grove)
+		return;
+	.@gx = $@StumpX[@grove - 1];
+	.@gy = $@StumpY[@grove - 1];
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	for (.@i = 0; .@i < 2; .@i++) {
+		if (!unitexists(@groveorc[.@i]))
+			continue;
+		getunitdata @groveorc[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (distance(.@gx, .@gy, .@mob[UMOB_X], .@mob[UMOB_Y]) <= 2)
+			@grovehp--;
+		else if (!.@mob[UMOB_TARGETID])
+			unitwalk @groveorc[.@i], .@gx, .@gy;
+	}
+	if (@grovehp <= 0 || !Hp || distance(.@x, .@y, .@gx, .@gy) > 14) {
+		dispbottom @grovehp <= 0 ? "They've trampled it. Nulla gave you more than five. She knows orcs. Try again." :
+			"You left the sapling, and it didn't last. Try again.", 0xFF9966;
+		@grove = 0;
+		return;
+	}
+	if (.Now < @grovetill) {
+		showscript "Sapling " + @grovehp + " of 10, " + (@grovetill - .Now) + " s", getcharid(3), SELF;
+		return;
+	}
+	A3Grove |= 1 << (@grove - 1);
+	@grove = 0;
+	.@n = callfunc("F_BitCount", A3Grove);
+	showscript "Saplings: " + .@n + " of 5", getcharid(3), SELF;
+	dispbottom "The Sacred Grove: it has taken. " + .@n + " of 5." + (.@n < 5 ? "" : " Tell Nulla."), 0xDDCC88;
+	callfunc "F_JungleMarks";
+	questinfo_refresh;
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	callfunc "F_JungleMarks";
+	if (@grove) {
+		@grove = 0;
+		dispbottom "You left the sapling, and it didn't last. Try again.", 0xFF9966;
+	}
+	if (@deepjungle)
+		end;
+	@deepjungle = true;
+	addtimer rand(240, 420) * 1000, "DeepJungle::OnMoment";
+	end;
+
+// OnMoment: a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@deepjungle = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "DeepJungle::OnMoment";
+	switch (rand(8)) {
+	case 0:
+		dispbottom "Drums in the west, four beats and a rest. Then somebody in the east answers with a saw.", 0x9CC48A;
+		break;
+	case 1:
+		dispbottom "A horn in the southeast. It's either lunch or an attack. From here they sound the same.", 0x9CC48A;
+		break;
+	case 2:
+		dispbottom "An ape is wearing an orc's helmet. It looks better on the ape.", 0x9CC48A;
+		break;
+	case 3:
+		dispbottom "There's an arrow in this tree, and an axe in the same tree. The tree hasn't taken a side.", 0x9CC48A;
+		break;
+	case 4:
+		dispbottom "You step over a trip line. Ten steps on, you step over the one meant for people who saw the first.",
+			0x9CC48A;
+		break;
+	case 5:
+		dispbottom "Something long and patient is lying across the path ahead. Then there's only the path.", 0x9CC48A;
+		break;
+	case 6:
+		dispbottom "Somebody has carved a tally into the bark. Two columns. They've both run out of tree.", 0x9CC48A;
+		break;
+	case 7:
+		dispbottom "For a moment nobody's hitting anything, and you can hear how big the jungle is.", 0x9CC48A;
+		break;
+	}
+	end;
+}
+
+// Where Grukk's axe and Ironhide's spear are about to land
+a3_fild02,1,1,0	script	#djspin	HIDDEN_NPC,{
+	end;
+}
+a3_fild02,1,1,0	duplicate(#djspin)	#djspear0	HIDDEN_NPC
+a3_fild02,1,1,0	duplicate(#djspin)	#djspear1	HIDDEN_NPC
+a3_fild02,1,1,0	duplicate(#djspin)	#djspear2	HIDDEN_NPC
+
+// F_JungleMarks: the attached player's marks on the map.
+function	script	F_JungleMarks	{
+	if (strcharinfo(3) != "a3_fild02")
+		return;
+	.@story = checkquest(93031) == 1;
+	.@gesture = checkquest(93032) == 1;
+	.@terms = checkquest(93033) == 1;
+	viewpoint .@story && !(A3Griev & 1) || .@gesture && !(A3Gesture & 16) ? 1 : 2, 62, 150, 354, 0xFFD27F;
+	viewpoint .@story && !(A3Griev & 2) ? 1 : 2, 330, 100, 355, 0xFFD27F;
+	viewpoint .@gesture && !(A3Gesture & 1) ? 1 : 2, 50, 250, 356, 0xFFD27F;
+	viewpoint .@terms && !(A3Terms & 1) ? 1 : 2, 349, 190, 357, 0xFFD27F;
+	viewpoint .@terms && (A3Terms & 6) != 6 ? 1 : 2, A3Terms & 2 ? 40 : 45, A3Terms & 2 ? 224 : 215, 358, 0xFFD27F;
+	for (.@s = 0; .@s < 5; .@s++)
+		viewpoint .@gesture && .@s < 3 && !(A3Gesture & 2 << .@s) || checkquest(93035) == 1 &&
+			!(A3Grove & 1 << .@s) ? 1 : 2, $@StumpX[.@s], $@StumpY[.@s], 360 + .@s, 0x7FD27F;
+	viewpoint checkquest(93034) == 1 && checkquest(93034, HUNTING) != 2 ? 1 : 2, 55, 225, 365, 0xFF8844;
+	return;
+}
+
+// F_JungleKill (a kill hook, killhook.txt): the war's dead, what each side makes of them, the raid, and what the quests
+// count, for everybody who helped.
+function	script	F_JungleKill	{
+	if (strcharinfo(3) != "a3_fild02")
+		return;
+	.@side = callfunc("F_JungleSide", getarg(0));
+	if (.@side && !$@Raid)
+		$@JungleDeaths++;
+	getunitdata killedgid, .@dead;
+	.@led = .@dead[UMOB_MASTERAID] || inarray($@BroodGid, killedgid) >= 0;
+	if ($@Raid) {
+		if (inarray($@RaidMen, killedgid) >= 0)
+			.@with = 2;
+		else if (getarg(0) == 31728 || getarg(0) == 31274 && getarg(1) >= $@JungleCamp[0] &&
+			getarg(2) >= $@JungleCamp[1] && getarg(2) <= $@JungleCamp[3])
+			.@with = 1;
+	}
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (.@with)
+			callsub S_War, .@with, getarg(0) == 31728;
+		if (.@side && callfunc("F_AtPeace", .@side)) {
+			// Whoever only helped didn't strike the last blow. An elite answers for itself, and so do a boss's own.
+			if (!.@i && !getarg(3) && !.@led)
+				callfunc "F_TruceBreaks";
+		} else if (.@side)
+			callfunc "F_BloodDebt", 3 - .@side;
+		if (checkquest(93033) != 1 || getarg(0) != 31727 && getarg(0) != 31019)
+			continue;
+		.@bit = getarg(0) == 31727 ? 1 : 2;
+		if (A3Terms & .@bit)
+			continue;
+		A3Terms |= .@bit;
+		dispbottom .@bit == 1 ? "Terms: Grukk sits down in the mud and laughs. \"GOOD. Now I sign.\"" :
+			"Terms: Ironhide won't " +
+			"sign, but he's in no state to stop anybody who will. There's a crate behind his hut.", 0xDDCC88;
+		callfunc "F_JungleMarks";
+		questinfo_refresh;
+	}
+	return;
+
+// S_War <side>, <pile>: the attached player's part in the raid. Their first deed decides whose side they're on. A log pile
+// counts as five kills.
+S_War:
+	if (@jungleraid != $@Raid) {
+		@jungleraid = $@Raid;
+		@raidside = getarg(0);
+		@raidkills = 0;
+		dispbottom @raidside == 1 ? "You're with the raid now. Burn the log piles, and drop whoever defends them." :
+			"You're with the logging camp now. Stop the raiders before the piles burn.", 0xFF8844;
+	}
+	if (@raidside != getarg(0))
+		return;
+	@raidkills += getarg(1) ? 5 : 1;
+	showscript "Raid: " + @raidkills + (@raidkills < 5 ? " of 5" : ", you'll be paid"), getcharid(3), SELF;
+	return;
+}
+
+//===== Envoy Josse ==========================================
+// The Peacemaker: Two Grievances (93031, A3Griev: 1 Nulla's, 2 Gorl's), A Gesture (93032, A3Gesture: 1 the logger, 2, 4
+// and 8 the saplings, 16 handed over) and Terms (93033, A3Terms: 1 Grukk, 2 Ironhide, 4 the crate).
+a3_fild02,194,130,4	script	Envoy Josse#dj	4_M_MINISTER,{
+	mes "[Envoy Josse]";
+	.@griev = checkquest(93031);
+	.@gesture = checkquest(93032);
+	.@terms = checkquest(93033);
+	if (.@griev == 1 && A3Griev == 3) {
+		completequest 93031;
+		getexp 75000, 60000;
+		callfunc "F_JungleMarks";
+		questinfo_refresh;
+		mes "They both ^0000FFtalked^000000 to you? In sentences? ^777777He has to sit down. He has three chairs to " +
+			"choose from.^000000";
+		mes "So one side's trees are the other side's lumber, and somebody's been burning somebody's roof. That's " +
+			"not a war. That's ^0000FFneighbors^000000.";
+		next;
+		mes "[Envoy Josse]";
+		mes "I can work with neighbors. Give me a moment to write that down nicely.";
+		close;
+	}
+	if (.@gesture == 1 && A3Gesture == 31) {
+		completequest 93032;
+		getexp 75000, 60000;
+		callfunc "F_JungleMarks";
+		questinfo_refresh;
+		mes "The logger's ^0000FFloose^000000, and the old woman has her saplings. Do you know what that is? That's " +
+			"one nice thing each. Nobody's done ^0000FFone nice thing^000000 out here in nine years.";
+		next;
+		mes "[Envoy Josse]";
+		mes "I have the treaty right here. It's very short, I wrote it small. Now I need ^0000FFsignatures^000000, " +
+			"and I'm told that's the hard part.";
+		close;
+	}
+	if (.@terms == 1 && A3Terms == 7) {
+		callfunc "F_SideDone", 93033, "#JungleLegacy", 1, 300, "The Peacemaker";
+		callfunc "F_QuestReward", 93033, 58, 65;
+		getexp 150000, 120000;
+		callfunc "F_ClueNotes", 97051, false;
+		callfunc "F_ClueNotes", 97052, false;
+		callfunc "F_JungleMarks";
+		questinfo_refresh;
+		mes "One signature and one... is that a ^0000FFbite mark^000000? I'll take it. I'm counting it.";
+		mes "And iron for ^0000FFforty^000000, from the same seller, to both of them. He sold the orcs their saws " +
+			"and the tribe their spears, and then he sat back and listened. ^0000FFPayable in noise^000000.";
+		next;
+		mes "[Envoy Josse]";
+		mes "What does a person want with noise? You'd only pay for noise if there was something you didn't want " +
+			"anybody to ^0000FFhear^000000.";
+		next;
+		mes "[Envoy Josse]";
+		mes "They'll talk now. ^0000FFBetween raids^000000. I know. I know! But last week it was only raids. Here, " +
+			"this was meant for whoever got them both to the table. I'd got as far as buying the table.";
+		close;
+	}
+	if (.@griev == 1)
+		mes "Any luck? ^0000FFNulla^000000 is at the south edge of the village in the west, ^0000FFGaffer " +
+			"Gorl^000000 at the south edge of the camp in the southeast. They only talk to people who are at " +
+			"^0000FFpeace^000000 with them.";
+	else if (.@gesture == 1)
+		mes "One ^0000FFlogger^000000, untied. Three ^0000FFsaplings^000000, out of the stumps in the camp, to " +
+			"Nulla. It's all on your map. Do try not to hit anybody on the way. It muddles the message.";
+	else if (.@terms == 1)
+		mes (A3Terms & 1 ? "Grukk has signed! He used the ^0000FFwhole page^000000." :
+			"^0000FFGrukk^000000 won't sign for " +
+			"anybody who hasn't beaten him first. It's a matter of respect.") + (A3Terms & 2 ? " Now look in the " +
+			"^0000FFcrate^000000 behind Ironhide's hut. Somebody's been feeding this." :
+			" And ^0000FFIronhide^000000 won't sign at all. I've tried please.");
+	else if (.@terms == 2)
+		mes "Shh. Listen. ^777777You listen.^000000 Nobody's screaming! It's been almost ^0000FFfour minutes^000000!";
+	else
+		mes "Do sit down. That one's yours, that one's Chief Ironhide's and that one's Warboss Grukk's. " +
+			"^0000FFNobody's come^000000. I've been here since spring.";
+	next;
+	switch (select("What's going on here?", .@griev == -1 && BaseLevel >= 58 ? "Two Grievances" : "", .@griev == 2 &&
+		.@gesture == -1 ? "A Gesture" : "", .@gesture == 2 && .@terms == -1 ? "Terms" : "",
+		"How do I make peace with them?",
+		"Goodbye")) {
+	case 1:
+		mes "[Envoy Josse]";
+		mes "The ^0000FFIronhide^000000 tribe lives in the west and has always lived in the west. The ^0000FFVine " +
+			"Orcs^000000 came up the coast nine years ago with saws. That's the southeast.";
+		mes "This glade is the middle. Vinehaven sent me here with a ^0000FFtreaty^000000 and a folding table, " +
+			"because it can't sleep for the drums.";
+		close;
+	case 2:
+		mes "[Envoy Josse]";
+		mes "Everybody tells me what the ^0000FFother side^000000 did. Nobody will tell me what they're actually " +
+			"^0000FFangry^000000 about. They won't talk to me. I'm from Vinehaven, I'm on nobody's side, and " +
+			"apparently that's the worst thing you can be.";
+		mes "So be on a side. Then be on the ^0000FFother^000000 one. Hear them both out for me.";
+		next;
+		mes "[Envoy Josse]";
+		mes "^0000FFNulla^000000 is the tribe's elder, and ^0000FFGaffer Gorl^000000 runs the camp. Each of them " +
+			"talks to people who've done something about the other lot. Twenty times, usually.";
+		mes "^777777(" + callfunc("F_PowerLine", 59, 63, callfunc("F_MapPower", "a3_fild02", 59, 63)) + ")^000000";
+		next;
+		if (select("I'll hear them out:Not now") == 2)
+			close;
+		setquest 93031;
+		callfunc "F_JungleMarks";
+		questinfo_refresh;
+		mes "[Envoy Josse]";
+		mes "They're both on your map. In whichever order you like, that's the beauty of being ^0000FFneutral^000000.";
+		close;
+	case 3:
+		mes "[Envoy Josse]";
+		mes "Neither of them can go first. If you go first, you've ^0000FFlost^000000. So you'll go first, for both " +
+			"of them, and nobody has lost but you.";
+		mes "The tribe has tied a ^0000FFlogger^000000 to a post in the village. Untie him. And three " +
+			"^0000FFsaplings^000000 have come up from the stumps in the logging camp. Nulla would dearly like to " +
+			"have those before somebody sits on them.";
+		next;
+		if (select("One of each, then:Not now") == 2)
+			close;
+		setquest 93032;
+		callfunc "F_JungleMarks";
+		questinfo_refresh;
+		mes "[Envoy Josse]";
+		mes "I've put them on your map. If it helps, you can be at peace with the people whose " +
+			"^0000FFvillage^000000 you're robbing. I find that it does help.";
+		close;
+	case 4:
+		mes "[Envoy Josse]";
+		mes "I've had answers. ^0000FFWarboss Grukk^000000 says he'll sign for somebody who beats him, and for " +
+			"nobody else. That is a yes! In orc, that is a yes.";
+		mes "^0000FFChief Ironhide^000000 sent my letter back with a spear through it. That's a no in any language. " +
+			"But there are people in that village who'd sign, if he couldn't ^0000FFstop^000000 them for an afternoon.";
+		next;
+		mes "[Envoy Josse]";
+		mes "And one more thing. Both sides have more ^0000FFiron^000000 than either of them could ever pay for. " +
+			"There's a crate behind Ironhide's hut that nobody will discuss. Have a look at it, when he's lying down.";
+		next;
+		if (select("I'll get your signatures:Not now") == 2)
+			close;
+		setquest 93033;
+		callfunc "F_JungleMarks";
+		questinfo_refresh;
+		mes "[Envoy Josse]";
+		mes "They're on your map. Here, take a ^0000FFpen^000000. No, take two. They'll break the first one.";
+		close;
+	case 5:
+		mes "[Envoy Josse]";
+		mes "Blood, I'm afraid. ^0000FF" + callfunc("F_DebtNeed") +
+			"^000000 of the one side dead, and the other one " +
+			"leaves you alone for ^0000FFten minutes^000000. It's a debt, so they don't forget it. You can die, or go to " +
+			"town, and they'll still remember how many it was.";
+		mes "Then don't touch any of them. ^0000FFOne blow^000000 and it's over, and everybody who saw it comes " +
+			"running.";
+		next;
+		mes "[Envoy Josse]";
+		mes "The other side ^0000FFminds^000000, of course. While you're at peace, three of them will come looking " +
+			"for you every few minutes. They dress up for it. There's more to be had off them.";
+		mes "Chief Ironhide and Warboss Grukk never signed any of that. They'll hit you ^0000FFwhatever^000000 " +
+			"you've done.";
+		close;
+	}
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 58 && checkquest(93031) == -1 || checkquest(93031) == 2 && " +
+		"checkquest(93032) == -1 || checkquest(93032) == 2 && checkquest(93033) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93031) == 1 && A3Griev == 3 || checkquest(93032) == 1 && " +
+		"A3Gesture == 31 || checkquest(93033) == 1 && A3Terms == 7";
+	end;
+}
+
+//===== Nulla ================================================
+// The tribe's elder. The Sacred Grove (93035, A3Grove, a bit for each stump), and what the tribe makes for a friend.
+a3_fild02,62,150,5	script	Nulla#dj	4_F_UMOLDWOMAN,{
+	mes "[Nulla]";
+	.@peace = callfunc("F_AtPeace", 1);
+	.@grove = checkquest(93035);
+	if (checkquest(93032) == 1 && (A3Gesture & 14) == 14 && !(A3Gesture & 16)) {
+		A3Gesture |= 16;
+		callfunc "F_JungleMarks";
+		questinfo_refresh;
+		mes "^777777She takes the saplings one at a time, and looks at the roots before she looks at you.^000000";
+		mes "You dug ^0000FFwide^000000. Most people dig close, to save themselves the trouble. Somebody raised you.";
+		next;
+		mes "[Nulla]";
+		mes "You can tell the man with the chairs that I ^0000FFsaw^000000 it. That's all. Seeing it's not signing it.";
+		close;
+	}
+	if (.@grove == 1 && A3Grove == 31) {
+		callfunc "F_SideDone", 93035, "#JungleLegacy", 4, 100, "The Sacred Grove";
+		callfunc "F_GetUnique", 61668;	// Grove Warden's Charm
+		getexp 75000, 60000;
+		callfunc "F_JungleMarks";
+		questinfo_refresh;
+		mes "Five. In the middle of their camp. They'll walk around them for a week, and by then they'll be used to " +
+			"it. That's how you ^0000FFwin^000000, you know. Not with spears.";
+		next;
+		mes "[Nulla]";
+		mes "This is from the ^0000FFfirst^000000 tree they cut. I kept a piece. I've been waiting for somebody to " +
+			"give it to. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	if (checkquest(93031) == 1 && !(A3Griev & 1)) {
+		if (!.@peace) {
+			mes "No. I don't talk to people with clean hands. The ^0000FForcs^000000 owe us, and you've done " +
+				"nothing about it.";
+			mes "^777777(Nulla talks to you while you're at peace with the tribe. " + callfunc("F_DebtLine", 1) +
+				".)^000000";
+			close;
+		}
+		mes "So you've been busy. Sit. I'll say this once, and you can carry it to the man with the chairs.";
+		next;
+		mes "[Nulla]";
+		mes "They cut the grove. Forty trees, and every one had a name.";
+		mes "My mother is in one of those trees. We bury our dead under a seed.";
+		next;
+		mes "[Nulla]";
+		mes "Now she's a bunkhouse.";
+		next;
+		mes "[Nulla]";
+		mes "I don't want their blood. My son does. I want them to stop, and I want somebody to say they know what " +
+			"they did.";
+		A3Griev |= 1;
+		callfunc "F_ClueNotes", 97051, true;
+		dispbottom "Two Grievances: you've written down what Nulla said." + (A3Griev == 3 ? " Tell Envoy Josse." :
+			" Now Gaffer Gorl."), 0xDDCC88;
+		callfunc "F_JungleMarks";
+		questinfo_refresh;
+		close;
+	}
+	if (.@grove == 1)
+		mes "^0000FF" + callfunc("F_BitCount", A3Grove) +
+			"^000000 of five have taken. The stumps are on your map. Plant one, and " +
+			"keep the orcs' ^0000FFboots^000000 off it for half a minute. After that they're harder to pull up " +
+			"than you'd think.";
+	else if ($@JungleWon)
+		mes $@JungleWon == 1 ?
+			"Did you see the ^0000FFsmoke^000000? My son is very pleased with himself. The orcs will have " +
+			"new piles by Tuesday." :
+			"They came home with ^0000FFnothing^000000 last time. I made soup. Nobody wanted to talk about it.";
+	else
+		mes .@peace ? "You again. Good. Mind the ^0000FFtotems^000000, the boys get brave around those." :
+			"You walk loudly. The boys heard you an hour ago.";
+	next;
+	switch (select("Who are you?", .@grove == -1 && BaseLevel >= 58 ? "The Sacred Grove" : "",
+		"Can you make me something?",
+		"What are the totems for?", "Goodbye")) {
+	case 1:
+		mes "[Nulla]";
+		mes "The ^0000FFelder^000000. It means I'm old and they haven't thought of a way to stop me talking.";
+		mes "The big one by the hut is ^0000FFmy son^000000. He was a sweet boy. He used to name the frogs.";
+		close;
+	case 2:
+		mes "[Nulla]";
+		mes "They cut the trees, but nobody dug up the ^0000FFground^000000. It's still ours under there. I've got " +
+			"saplings, I've had them in pots since the first winter.";
+		mes "Take them. Plant ^0000FFfive^000000, one in each of the old stumps in the camp. They'll send somebody " +
+			"to stamp on it. They always do. Keep them off it for ^0000FFhalf a minute^000000.";
+		next;
+		mes "[Nulla]";
+		mes "You can be friends with the orcs while you do it. They'll still come for the ^0000FFtree^000000, and " +
+			"then you'll have to decide what kind of friend you are.";
+		next;
+		if (select("I'll plant them:Not now") == 2)
+			close;
+		setquest 93035;
+		callfunc "F_JungleMarks";
+		questinfo_refresh;
+		mes "[Nulla]";
+		mes "They're on your map. Roots ^0000FFdown^000000. You'd be surprised.";
+		close;
+	case 3:
+		if (!.@peace) {
+			mes "[Nulla]";
+			mes "For a ^0000FFfriend^000000. Are you one?";
+			mes "^777777(" + callfunc("F_DebtLine", 1) + ")^000000";
+			close;
+		}
+		mes "[Nulla]";
+		mes "A ^0000FFmask^000000, if you've marched with us. A ^0000FFcrest^000000, if you've taken my son's off " +
+			"him often enough. He'll make another. He likes making them. Or a ^0000FFdraft^000000, for the day.";
+		next;
+		if (select("Gear:War Drafts") == 2) {
+			if (callfunc("F_TradeFor", "Nulla", .Goods, .Price$, 3) < 0)
+				close;
+			getitem 60694, 3;
+			mes "[Nulla]";
+			mes "Hold your ^0000FFnose^000000. The boys do.";
+			close;
+		}
+		.@g = callfunc("F_TradeFor", "Nulla", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Nulla]";
+		mes "Wear it where they can ^0000FFsee^000000 it. ^777777(It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000";
+		close;
+	case 4:
+		mes "[Nulla]";
+		mes "Our grandfathers are ^0000FFwatching^000000 out of them. It makes the boys hit harder. Everybody hits " +
+			"harder with their grandfather watching.";
+		mes "And when my son ^0000FFsings^000000, they sing back, and his cuts close. If you mean to fight him, and " +
+			"I can see that you do, I'd see to the ones by his hut first. I didn't say that.";
+		close;
+	}
+	close;
+
+OnInit:
+	setarray .Gear, 61669, 61672;	// Nulla's Truce Mask, Ironhide's Crest
+	setarray .Recipe$, "60692 6 60109 20", "60691 3 60109 40";
+	setarray .Goods, 60694;	// War Draft
+	setarray .Price$, "60692 1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 58 && checkquest(93035) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93035) == 1 && A3Grove == 31";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93031) == 1 && !(A3Griev & 1) || checkquest(93032) == 1 && " +
+		"(A3Gesture & 14) == 14 && !(A3Gesture & 16)";
+	end;
+}
+
+//===== Gaffer Gorl ==========================================
+// The orc who runs the logging camp. Totem Breaker (93034), what he makes for a friend, and the end of The Lost Logger.
+a3_fild02,330,100,3	script	Gaffer Gorl#dj	4_ORCWARRIOR,{
+	mes "[Gaffer Gorl]";
+	.@peace = callfunc("F_AtPeace", 2);
+	.@totem = checkquest(93034);
+	if (checkquest(93036) == 1 && A3Logger) {
+		callfunc "F_SideDone", 93036, "#JungleLegacy", 8, 100, "The Lost Logger";
+		getexp 75000, 60000;
+		callfunc "F_JungleMarks";
+		questinfo_refresh;
+		mes "TAM! You brought back ^0000FFTAM^000000! I'd already given his bunk away. Now there's going to be a " +
+			"meeting.";
+		mes "He's told everybody. And the tribe saw you do it, and they're talking too. You ^0000FFwalked^000000 a " +
+			"man home. Nobody walks anybody home.";
+		next;
+		mes "[Gaffer Gorl]";
+		mes "So here's how it is. When you do a job for either of us now, it ^0000FFcounts for more^000000. Twelve " +
+			"does it. That's from me, and the old lady says the same.";
+		mes "^777777(Your blood debts need 12 kills instead of 20 from now on.)^000000";
+		close;
+	}
+	if (.@totem == 1 && checkquest(93034, HUNTING) == 2) {
+		callfunc "F_SideDone", 93034, "#JungleLegacy", 2, 100, "Totem Breaker";
+		callfunc "F_GetUnique", 61667;	// Totem Breaker
+		getexp 75000, 60000;
+		callfunc "F_JungleMarks";
+		questinfo_refresh;
+		mes "EIGHT. I heard every one of them. ^0000FFCRACK^000000. It's a lovely noise, good dry wood.";
+		mes "We've made you a thing. It's for stuff that ^0000FFstands still^000000. The lads put a ribbon on. I " +
+			"told them not to. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	if (checkquest(93031) == 1 && !(A3Griev & 2)) {
+		if (!.@peace) {
+			mes "Can't stop. We've got ^0000FFhunters^000000 in the trees and a quota. Do something about the " +
+				"hunters and I'll have a minute.";
+			mes "^777777(Gorl talks to you while you're at peace with the orcs. " + callfunc("F_DebtLine", 2) +
+				".)^000000";
+			close;
+		}
+		mes "You're the one who's been thinning them out! Come here, mind the saw. You want to know what we're " +
+			"^0000FFcross^000000 about? Nobody's ever asked.";
+		next;
+		mes "[Gaffer Gorl]";
+		mes "We came here to build houses. Ours burned down, over the water.";
+		mes "So we built one. They burned it. We built it again. They burned it again.";
+		next;
+		mes "[Gaffer Gorl]";
+		mes "Eleven times. There were little ones in the fourth.";
+		next;
+		mes "[Gaffer Gorl]";
+		mes "Nobody told us the trees had names. You'd think somebody would have said.";
+		A3Griev |= 2;
+		callfunc "F_ClueNotes", 97052, true;
+		dispbottom "Two Grievances: you've written down what Gaffer Gorl said." + (A3Griev == 3 ? " Tell Envoy Josse." :
+			" Now Nulla."), 0xDDCC88;
+		callfunc "F_JungleMarks";
+		questinfo_refresh;
+		close;
+	}
+	if (.@totem == 1)
+		mes "They're in the ^0000FFvillage^000000, on the west side. Big ugly things with faces. You can't be " +
+			"friends with the tribe and do it. They ^0000FFnotice^000000.";
+	else if ($@JungleWon)
+		mes $@JungleWon == 1 ?
+			"Mind the ^0000FFashes^000000. That's a month's wood, that is. We'll stack it again. We always stack " +
+			"it again." : "See them ^0000FFrun^000000? We've still got wood! Well, a bit singed. Singed sells.";
+	else
+		mes "Morning! Mind the ^0000FFrope^000000. And the other rope.";
+	next;
+	switch (select("Who are you?", .@totem == -1 && BaseLevel >= 58 ? "Totem Breaker" : "", "Can you make me something?",
+		"Do you have ore to spare?", "Goodbye")) {
+	case 1:
+		mes "[Gaffer Gorl]";
+		mes "I'm the ^0000FFgaffer^000000. The boss is Grukk, he does the shouting. I do the ^0000FFlumber^000000.";
+		mes "If you want to know who's in charge, take the lumber away and see which one of us they come and find.";
+		close;
+	case 2:
+		mes "[Gaffer Gorl]";
+		mes "Those ^0000FFtotems^000000. Every time one's looking, the hunters hit like carts. My lads won't go " +
+			"near them. They say the faces ^0000FFmove^000000.";
+		mes "It's wood. I know wood. Break me ^0000FFeight^000000 of them.";
+		next;
+		if (select("Eight totems, then:Not now") == 2)
+			close;
+		setquest 93034;
+		callfunc "F_JungleMarks";
+		questinfo_refresh;
+		mes "[Gaffer Gorl]";
+		mes "They're all round the village, I've put it on your map. If one of them ^0000FFwinks^000000, you didn't " +
+			"hear it from me.";
+		close;
+	case 3:
+		if (!.@peace)
+			callsub S_NotNow;
+		mes "[Gaffer Gorl]";
+		mes "I can do you a ^0000FFcleaver^000000 out of our own iron, if you've held the camp with us. Or there's " +
+			"Grukk's. He breaks them, I ^0000FFfix^000000 them. Bring me three broken ones and he won't miss it.";
+		next;
+		.@g = callfunc("F_TradeFor", "Gaffer Gorl", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Gaffer Gorl]";
+		mes "There. Cut ^0000FFaway^000000 from yourself. ^777777(It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000";
+		close;
+	case 4:
+		if (!.@peace)
+			callsub S_NotNow;
+		mes "[Gaffer Gorl]";
+		mes "The man who sells us the iron throws it in. He says we're good ^0000FFcustomers^000000. One lump of " +
+			"iron, one lump of that.";
+		next;
+		.@g = callfunc("F_TradeFor", "Gaffer Gorl", .Goods, .Price$);
+		if (.@g < 0)
+			close;
+		getitem .Goods[.@g], 1;
+		mes "[Gaffer Gorl]";
+		mes "Pleasure. It's too ^0000FFhard^000000 for saws anyway.";
+		close;
+	}
+	close;
+
+S_NotNow:
+	mes "[Gaffer Gorl]";
+	mes "That's for ^0000FFmates^000000. Do something about those hunters first.";
+	mes "^777777(" + callfunc("F_DebtLine", 2) + ")^000000";
+	close;
+
+OnInit:
+	setarray .Gear, 61670, 61671;	// Gorl's Cleaver, Grukk's Headsplitter
+	setarray .Recipe$, "60693 6 60110 30", "60690 3 60110 40";
+	setarray .Goods, 757, 756;	// Rough Elunium, Rough Oridecon
+	setarray .Price$, "60693 1", "60693 1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 58 && checkquest(93034) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93034) == 1 && checkquest(93034, HUNTING) == 2 || " +
+		"checkquest(93036) == 1 && A3Logger >= 1";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93031) == 1 && !(A3Griev & 2)";
+	end;
+}
+
+//===== Tam the Logger =======================================
+// Tied to a post in the village: part of A Gesture, and then The Lost Logger (93036, A3Logger once he's home).
+a3_fild02,50,250,5	script	Captured Logger#dj	4_M_LGTPOOR,{
+	if (checkquest(93032) == 1 && !(A3Gesture & 1)) {
+		progressbar "0x9CC48A", 4;
+		A3Gesture |= 1;
+		dispbottom "A Gesture: the rope comes away. " + (A3Gesture & 16 ? "Tell Envoy Josse." :
+			"Now the saplings, for Nulla."), 0xDDCC88;
+		callfunc "F_JungleMarks";
+		questinfo_refresh;
+		mes "[Tam the Logger]";
+		mes "Oh, that's better. That's much better. Thank you. ^777777He doesn't move.^000000";
+		mes "I'm not walking out of here ^0000FFalone^000000, though. Have you seen what's out there? You go on. " +
+			"I'll hold the rope. I'll look tied.";
+		close;
+	}
+	.@home = checkquest(93036);
+	mes "[Tam the Logger]";
+	if (.@home == 2) {
+		mes "Hello again! Yes. They caught me ^0000FFagain^000000. I came back for my hat.";
+		close;
+	}
+	if (checkquest(93032) == 1) {
+		mes "I'm fine here. I'm holding the ^0000FFrope^000000. Go and see your envoy.";
+		close;
+	}
+	if (checkquest(93032) != 2) {
+		mes "Psst. You're not one of them. Tell the ^0000FFGaffer^000000 it's Tam. Tell him I'm ^0000FFfine^000000. " +
+			"Don't tell him I cried.";
+		close;
+	}
+	if (.@home == 1 && A3Logger) {
+		mes "You got me home, and I went and got caught again. ^0000FFDon't^000000 tell the Gaffer before he's paid " +
+			"you.";
+		close;
+	}
+	if (.@home == -1) {
+		mes "I've been thinking. It's a long way back to the camp, but it's not as long with ^0000FFtwo^000000. You " +
+			"could go in front.";
+		mes "The tribe'll come for me. Unless you're ^0000FFfriends^000000 with them. Are you friends with them? " +
+			"You look like you could be friends with people.";
+		next;
+	} else {
+		mes "Are we going? I've ^0000FFstretched^000000.";
+		next;
+	}
+	if (select("Stay close to me:Not now") == 2)
+		close;
+	if (.@home == -1)
+		setquest 93036;
+	callfunc "F_JungleMarks";
+	questinfo_refresh;
+	close2;
+	if ($@JungleWalker) {	// somebody else has set out with him since this dialog opened
+		dispbottom "Tam has already left with somebody. He'll be back here in a few minutes.", 0x9CC48A;
+		end;
+	}
+	$@JungleWalker = getcharid(3);
+	dispbottom "Tam: \"Don't get more than ten steps ahead of me. I'll stop. I can't help it, I just stop.\"", 0x9CC48A;
+	donpcevent "DeepJungle::OnWalkHome";
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93032) == 2 && checkquest(93036) == -1";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE,
+		"checkquest(93032) == 1 && !(A3Gesture & 1) || checkquest(93036) == 1 && !A3Logger";
+	end;
+}
+
+a3_fild02,52,246,5	script	Tam the Logger#dj	4_M_LGTPOOR,{
+	npctalk "Don't stop! If you stop, I stop!";
+	end;
+
+OnInit:
+	npcspeed 140;
+	disablenpc strnpcinfo(0);
+	end;
+}
+
+//===== The stumps ===========================================
+// Five of the forty trees, in the logging camp. A Gesture digs a sapling out of the first three, and The Sacred Grove
+// plants one in each.
+-	script	SacredStump	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(93032) == 1 && .@k < 3 && !(A3Gesture & 2 << .@k)) {
+		progressbar "0x9CC48A", 3;
+		A3Gesture |= 2 << .@k;
+		.@n = callfunc("F_BitCount", A3Gesture & 14);
+		showscript "Saplings: " + .@n + " of 3", getcharid(3), SELF;
+		dispbottom "A Gesture: a sapling, roots and all. " + .@n + " of 3." + (.@n < 3 ? "" :
+			" Take them to Nulla."), 0xDDCC88;
+		callfunc "F_JungleMarks";
+		questinfo_refresh;
+		end;
+	}
+	if (checkquest(93035) != 1 || A3Grove & 1 << .@k) {
+		dispbottom A3Grove & 1 << .@k ?
+			"The sapling has two new leaves. There's a boot print next to it, but not on it." :
+			"A stump as wide as a cart, cut level with the ground and half buried in sawdust. You count two hundred " +
+			"rings, and lose your place.", 0x9CC48A;
+		end;
+	}
+	if (@grove) {
+		dispbottom "One at a time. The last one you planted still needs you.", 0x9CC48A;
+		end;
+	}
+	progressbar "0x9CC48A", 3;
+	@grove = .@k + 1;
+	doevent "DeepJungle::OnPlanted";
+	end;
+
+OnInit:
+	if (strnpcinfo(2) == "") {
+		setarray $@StumpX, 319, 351, 363, 333, 336;
+		setarray $@StumpY, 99, 129, 158, 165, 193;
+		end;
+	}
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, (.@k < 3 ? "checkquest(93032) == 1 && !(A3Gesture & " + (2 << .@k) +
+		") || " : "") + "checkquest(93035) == 1 && !(A3Grove & " + (1 << .@k) + ")";
+	end;
+}
+a3_fild02,319,99,4	duplicate(SacredStump)	Sacred Stump#dj0	4_SOIL
+a3_fild02,351,129,4	duplicate(SacredStump)	Sacred Stump#dj1	4_SOIL
+a3_fild02,363,158,4	duplicate(SacredStump)	Sacred Stump#dj2	4_SOIL
+a3_fild02,333,165,4	duplicate(SacredStump)	Sacred Stump#dj3	4_SOIL
+a3_fild02,336,193,4	duplicate(SacredStump)	Sacred Stump#dj4	4_SOIL
+
+//===== The log piles ========================================
+-	script	LogPile	-1,{
+	dispbottom "Forty trees' worth, stacked by size. Somebody has painted DO NOT BURN on it. It's been painted twice.",
+		0x9CC48A;
+	end;
+}
+a3_fild02,335,120,4	duplicate(LogPile)	Log Pile#dj0	4_WOODPILE
+a3_fild02,345,155,4	duplicate(LogPile)	Log Pile#dj1	4_WOODPILE
+a3_fild02,350,205,4	duplicate(LogPile)	Log Pile#dj2	4_WOODPILE
+-	script	LogAshes	-1,{
+	dispbottom "Ashes, still warm. A corner of a sign says NOT.", 0x9CC48A;
+	end;
+}
+a3_fild02,335,120,4	duplicate(LogAshes)	Ashes#dj0	4_BONFIRE
+a3_fild02,345,155,4	duplicate(LogAshes)	Ashes#dj1	4_BONFIRE
+a3_fild02,350,205,4	duplicate(LogAshes)	Ashes#dj2	4_BONFIRE
+
+//===== Behind the chief's hut ===============================
+a3_fild02,40,224,4	script	Unmarked Crate#dj	4_WOODBOX,{
+	if (checkquest(93033) != 1 || A3Terms & 4) {
+		dispbottom A3Terms & 4 ? "Straw, and the shape of forty axe heads in it." :
+			"A crate with no marks on it at all. Somebody took trouble over that.", 0x9CC48A;
+		end;
+	}
+	if (!(A3Terms & 2)) {
+		dispbottom "Chief Ironhide is watching you look at it. Deal with him first.", 0xFF9966;
+		end;
+	}
+	progressbar "0x9CC48A", 3;
+	A3Terms |= 4;
+	mes "[Unmarked Crate]";
+	mes "Axe heads and spear points, packed in the same straw. Under them there's a delivery note, sealed in " +
+		"^0000FFblack wax^000000.";
+	mes "\"Iron for forty. Payable in noise. B.\"";
+	callfunc "F_LedgerSeal", 2;
+	callfunc "F_JungleMarks";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93033) == 1 && (A3Terms & 6) == 2";
+	end;
+}
+
+//===== The caches ===========================================
+// Two chests that open once for each character (A3JungleCache, a bit for each, the number after #dj).
+-	script	JungleCache	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[Hidden Cache]";
+	if (A3JungleCache & 1 << .@k) {
+		mes "Empty. Something small has moved in, and it would like you to close the lid.";
+		close;
+	}
+	setarray .@key, 60022, 60023;	// a Bronze Key and a Silver Key
+	setarray .@goods, 60110, 60109;	// Ironwood Splinter, Smoldering Fur
+	if (!checkweight(.@key[.@k], 1, .@goods[.@k], 8)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A3JungleCache |= 1 << .@k;
+	getitem .@key[.@k], 1;
+	getitem .@goods[.@k], 8;
+	setarray .@note$, "It's an orc's lunch box. The lunch has been over for some time.",
+		"There's a carved frog in the bottom, with a name scratched into its belly. You put that back.";
+	mes .@note$[.@k];
+	close;
+}
+a3_fild02,33,186,4	duplicate(JungleCache)	Hidden Cache#dj0	4_WOODBOX
+a3_fild02,43,210,4	duplicate(JungleCache)	Hidden Cache#dj1	4_WOODBOX

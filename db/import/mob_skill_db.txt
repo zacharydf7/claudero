@@ -292,13 +292,12 @@
 31079,Gilded Mimic@CR_AUTOGUARD,attack,249,2,500,0,300000,yes,self,always,0,,,,,,,
 
 // Act 3's bosses (db/import/mob_db.yml). None teleports, and each calls its followers once at spawn and once more at
-// half HP, except the Rotheart, whose Leeches come with its beat (rootdeep.txt), and the Drowned Tyrant, who keeps calling
-// Assaulters while he has one or none.
+// half HP, except the Rotheart, whose Leeches come with its beat (rootdeep.txt), Chief Ironhide, who calls the rest himself
+// (deep_jungle.txt), and the Drowned Tyrant, who keeps calling Assaulters while he has one or none.
 31018,Rotheart@NPC_GROUNDATTACK,attack,185,3,1000,500,5000,no,target,always,0,,,,,,,
 31018,Rotheart@NPC_POISONATTACK,attack,188,3,500,0,5000,no,target,always,0,,,,,,,
 31018,Rotheart@WZ_HEAVENDRIVE,attack,91,3,1000,500,8000,no,target,always,0,,,,,,,
 31019,Chief Ironhide@NPC_SUMMONSLAVE,idle,196,3,10000,0,0,no,self,onspawn,0,31013,,,,,,
-31019,Chief Ironhide@NPC_SUMMONSLAVE,anytarget,196,2,10000,1000,600000,no,self,myhpltmaxrate,50,31014,,,,,6,
 31019,Chief Ironhide@NPC_FIREATTACK,attack,186,3,1000,500,5000,no,target,always,0,,,,,,6,
 31019,Chief Ironhide@NPC_STUNATTACK,attack,179,2,500,0,5000,no,target,always,0,,,,,,,
 31019,Chief Ironhide@NPC_POWERUP,anytarget,349,3,10000,0,600000,yes,self,myhpltmaxrate,30,,,,,,6,
@@ -891,8 +890,6 @@
 31272,Canopy Ape@NPC_COMBOATTACK,angry,171,2,500,500,5000,no,target,always,0,,,,,,,
 31272,Canopy Ape@NPC_FIREATTACK,attack,186,2,500,0,5000,yes,target,always,0,,,,,,,
 31272,Canopy Ape@NPC_FIREATTACK,angry,186,2,500,0,5000,yes,target,always,0,,,,,,,
-31272,Canopy Ape@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
-31272,Canopy Ape@NPC_GUIDEDATTACK,angry,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31273,Jungle Viper@NPC_POISONATTACK,attack,188,2,500,0,5000,yes,target,always,0,,,,,,,
 31273,Jungle Viper@NPC_POISONATTACK,angry,188,2,500,0,5000,yes,target,always,0,,,,,,,
 31273,Jungle Viper@NPC_POISON,attack,176,3,500,800,5000,no,target,always,0,,,,,,,
@@ -900,19 +897,16 @@
 31273,Jungle Viper@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31273,Jungle Viper@NPC_GUIDEDATTACK,angry,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31274,Vine Orc@NPC_GROUNDATTACK,attack,185,2,500,0,5000,yes,target,always,0,,,,,,,
-31274,Vine Orc@NPC_GROUNDATTACK,angry,185,2,500,0,5000,yes,target,always,0,,,,,,,
 31274,Vine Orc@LK_CONCENTRATION,attack,357,2,10000,0,30000,yes,self,myhpltmaxrate,50,,,,,,6,
-31274,Vine Orc@LK_CONCENTRATION,angry,357,2,10000,0,30000,yes,self,myhpltmaxrate,50,,,,,,6,
+31274,Vine Orc@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
+31727,Warboss Grukk@NPC_GROUNDATTACK,attack,185,3,1000,500,5000,no,target,always,0,,,,,,,
+31727,Warboss Grukk@NPC_ARMORBRAKE,attack,344,2,500,0,10000,no,target,always,0,,,,,,,
 31275,Mudback Bear@NPC_STUNATTACK,attack,179,2,500,0,5000,yes,target,always,0,,,,,,,
 31275,Mudback Bear@NPC_STUNATTACK,angry,179,2,500,0,5000,yes,target,always,0,,,,,,,
 31275,Mudback Bear@NPC_GROUNDATTACK,attack,185,2,500,0,5000,yes,target,always,0,,,,,,,
 31275,Mudback Bear@NPC_GROUNDATTACK,angry,185,2,500,0,5000,yes,target,always,0,,,,,,,
 31276,Bog Hydra@NPC_WATERATTACK,attack,184,2,1000,0,5000,yes,target,always,0,,,,,,,
 31276,Bog Hydra@MG_COLDBOLT,attack,14,3,500,1000,5000,yes,target,always,0,,,,,,,
-31277,War Totem@NPC_STUNATTACK,attack,179,3,500,0,5000,yes,target,always,0,,,,,,,
-31277,War Totem@NPC_STUNATTACK,angry,179,3,500,0,5000,yes,target,always,0,,,,,,,
-31277,War Totem@NPC_ARMORBRAKE,attack,344,2,300,0,10000,no,target,always,0,,,,,,,
-31277,War Totem@NPC_ARMORBRAKE,angry,344,2,300,0,10000,no,target,always,0,,,,,,,
 // The Webwood's monsters (npc/custom/act3.txt).
 31278,Silk Moth@NPC_SLEEPATTACK,attack,182,2,500,0,5000,yes,target,always,0,,,,,,,
 31278,Silk Moth@NPC_SLEEPATTACK,angry,182,2,500,0,5000,yes,target,always,0,,,,,,,
@@ -1982,8 +1976,6 @@
 31011,Silt Crab@AS_CLOAKING,idle,135,10,10000,0,5000,yes,self,always,0,,,,,,,
 31011,Silt Crab@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31011,Silt Crab@NPC_GUIDEDATTACK,angry,172,1,5000,0,5000,no,target,always,0,,,,,,,
-31013,Wootan Warrior@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
-31013,Wootan Warrior@NPC_GUIDEDATTACK,angry,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31015,Grotto Spider@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31016,Drowned Pirate@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31016,Drowned Pirate@NPC_GUIDEDATTACK,angry,172,1,5000,0,5000,no,target,always,0,,,,,,,

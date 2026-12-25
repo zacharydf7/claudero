@@ -5,8 +5,8 @@
 //= - F2 (a3_root02), the heart: every 30 seconds the Rotheart beats. The beat heals monsters and leaves them open, and
 //=   gives players Heartrot, unless they stand where a Bloodroot has just burned out. The Grave Collector and the
 //=   Rotheart are here.
-//= - Foreman Hadley on both floors: The Heart of the Rot (93024 to 93027) and Smoke Them Out (93029). He makes the
-//=   Rootdeep's gear.
+//= - Foreman Hadley on both floors: The Heart of the Rot (93024 to 93027) and Smoke Them Out (93029). On F1 he makes
+//=   the Rootdeep's gear.
 //= - Clerk Bettany on F1: Mapping the Dark (93028), which opens four holes for good.
 //= - Shaman Ama Kweli on F2: Burn It Out (93030).
 //= - Three caches that open once for each character.
@@ -1158,11 +1158,22 @@ a3_root01,35,60,5	script	Foreman Hadley#dr1	4_M_EINMINER,{
 		mes "They're on your map. Don't breathe it in. Or do, it's better than the ^0000FFother^000000 smell.";
 		close;
 	case 4:
-		callfunc "F_RootGear";
+		mes "[Foreman Hadley]";
+		mes "I can make you something out of what lives down here. It won't be ^0000FFpretty^000000.";
+		next;
+		.@g = callfunc("F_TradeFor", "Foreman Hadley", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Foreman Hadley]";
+		mes "There. It's seen worse than you have. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
 	}
 	close;
 
 OnInit:
+	setarray .Gear, 61661, 61662, 61663;	// Rootworm Boots, Collector's Clasp, Heartwood Staff
+	setarray .Recipe$, "60687 3 60105 30", "60688 3 60107 25", "60689 3 60106 40";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 56 && (checkquest(93024) == -1 || checkquest(93024) == 2 && " +
 		"checkquest(93025) == -1 || checkquest(93029) == -1)";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93024) == 1 && A3Lamps >= 5 || checkquest(93025, HUNTING) == 2 && " +
@@ -1204,7 +1215,7 @@ a3_root02,60,51,5	script	Foreman Hadley#dr2	4_M_EINMINER,{
 		mes "You came. Mind your ^0000FFhands^000000, don't touch the walls. They're warm.";
 	next;
 	switch (select("What's that noise?", .@beats == -1 && checkquest(93025) == 2 ? "Between Beats" : "", .@beats == 2 &&
-		.@roll == -1 ? "The Roll" : "", "Can you make me something?", "Goodbye")) {
+		.@roll == -1 ? "The Roll" : "", "Goodbye")) {
 	case 1:
 		mes "[Foreman Hadley]";
 		mes "Every ^0000FFthirty seconds^000000. You hear it, and a second later it goes through you. It rots you: " +
@@ -1259,8 +1270,6 @@ a3_root02,60,51,5	script	Foreman Hadley#dr2	4_M_EINMINER,{
 		mes "[Foreman Hadley]";
 		mes "One at a time, when you bring them. I want to ^0000FFread^000000 them.";
 		close;
-	case 4:
-		callfunc "F_RootGear";
 	}
 	close;
 
@@ -1358,22 +1367,6 @@ OnTouch:
 	callfunc "F_RootMarks";
 	questinfo_refresh;
 	end;
-}
-
-// F_RootGear: Hadley makes the Rootdeep's gear.
-function	script	F_RootGear	{
-	setarray .@gear, 61661, 61662, 61663;	// Rootworm Boots, Collector's Clasp, Heartwood Staff
-	setarray .@recipe$, "60687 3 60105 30", "60688 3 60107 25", "60689 3 60106 40";
-	mes "[Foreman Hadley]";
-	mes "I can make you something out of what lives down here. It won't be ^0000FFpretty^000000.";
-	next;
-	.@g = callfunc("F_TradeFor", "Foreman Hadley", .@gear, .@recipe$);
-	if (.@g < 0)
-		return;
-	callfunc "F_GetUnique", .@gear[.@g];
-	mes "[Foreman Hadley]";
-	mes "There. It's seen worse than you have. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
-	return;
 }
 
 //===== Clerk Bettany ========================================

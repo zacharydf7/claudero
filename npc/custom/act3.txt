@@ -226,19 +226,28 @@ a3_root02,0,0	monster	Rot Miasma	31269,5
 a3_root02,215,215,28,25	boss_monster	Grave Collector	31271,1,900000
 a3_root02,143,159	boss_monster	Rotheart	31018,1,1200000,300000
 
-// Deep Jungle (59-63): the Wootans, plus its own monsters (db/import/mob_db.yml), the creatures of the
-// jungle's heart. Chief Ironhide comes every 15 minutes. Canopy Apes strike twice and strike with
-// fire, Jungle Vipers poison, Vine Orcs strike with earth and power up when hurt, Mudback Bears stun and
-// strike with earth, Bog Hydras cast Cold Bolt but never move, and War Totems stun and break armor.
-a3_fild02,0,0	monster	Wootan Warrior	31013,20
-a3_fild02,0,0	monster	Wootan Hunter	31014,15
-a3_fild02,0,0	monster	Canopy Ape	31272,12
-a3_fild02,0,0	monster	Jungle Viper	31273,12
-a3_fild02,0,0	monster	Vine Orc	31274,10
+// Deep Jungle (59-63, #255): the Ironhide tribe's Warriors and the Canopy Apes, which strike twice and strike with fire,
+// all over. The Hunters and the War Totems keep to the village in the west and the Vine Orcs, which strike with earth and
+// power up when hurt, to the logging camp in the southeast, both away from the map's exits there. Jungle Vipers, which
+// poison, lie in the ravines between. Warboss Grukk comes every 10 minutes in the camp and Chief Ironhide every 15 to 20 at
+// his hut, inside a ring of totems. Who's at peace with whom, the totems, the bosses and the raid are in deep_jungle.txt.
+a3_fild02,0,0	monster	Ironhide Warrior	31013,45
+a3_fild02,0,0	monster	Canopy Ape	31272,40
+a3_fild02,347,185,28,27	monster	Vine Orc	31274,15,5000,25000
+a3_fild02,347,113,28,25	monster	Vine Orc	31274,15,5000,25000
+a3_fild02,270,70,60,28	monster	Jungle Viper	31273,25,10000,30000
+a3_fild02,55,212,38,47	monster	Ironhide Hunter	31014,15,15000,30000
+a3_fild02,55,212,38,47	monster	War Totem	31277,10,30000,60000
+a3_fild02,44,208	monster	War Totem	31277,1,30000,60000
+a3_fild02,51,209	monster	War Totem	31277,1,30000,60000
+a3_fild02,41,221	monster	War Totem	31277,1,30000,60000
+a3_fild02,51,221	monster	War Totem	31277,1,30000,60000
+// Mudback Bears, which stun and strike with earth, and Bog Hydras, which cast Cold Bolt but never move, until the Sinkmire
+// has them.
 a3_fild02,0,0	monster	Mudback Bear	31275,8
 a3_fild02,0,0	monster	Bog Hydra	31276,4
-a3_fild02,0,0	monster	War Totem	31277,4
-a3_fild02,0,0	boss_monster	Chief Ironhide	31019,1,900000
+a3_fild02,349,190	boss_monster	Warboss Grukk	31727,1,600000
+a3_fild02,45,215	boss_monster	Chief Ironhide	31019,1,900000,300000
 
 // Webwood (61-64): its own monsters (db/import/mob_db.yml), the moths, spiders and worse that live among the silk.
 // Silk Moths put their prey to sleep and strike with wind, Blood Gnats drink blood and strike twice, Webwood Weavers

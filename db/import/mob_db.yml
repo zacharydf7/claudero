@@ -3196,10 +3196,10 @@ Body:
         Rate: 1
         StealProtected: true
   # Act 3's own monsters (npc/custom/act3.txt): monsters from lower levels scaled up to about level 60-67,
-  # each borrowing an official sprite (mob_avail.yml) and drops. The Wootans are the Deep Jungle's tribe.
+  # each borrowing an official sprite (mob_avail.yml) and drops. The Ironhide are the Deep Jungle's tribe.
   - Id: 31013
     AegisName: A3_WOOTAN_WARRIOR
-    Name: Wootan Warrior
+    Name: Ironhide Warrior
     Level: 61
     Hp: 10800
     BaseExp: 670
@@ -3226,7 +3226,7 @@ Body:
     AttackMotion: 1344
     ClientAttackMotion: 420
     DamageMotion: 480
-    Ai: 04
+    Ai: 01
     Drops:
       - Item: Meat
         Rate: 4500
@@ -3245,17 +3245,17 @@ Body:
       - Item: Wootan_Warrior_Card
         Rate: 1
         StealProtected: true
-      - Item: Wootan_War_Axe
+      - Item: Ironhide_War_Axe
         Rate: 5
   - Id: 31014
     AegisName: A3_WOOTAN_HUNTER
-    Name: Wootan Hunter
+    Name: Ironhide Hunter
     Level: 60
     Hp: 8870
     BaseExp: 625
     JobExp: 480
-    Attack: 98
-    Attack2: 17
+    Attack: 122
+    Attack2: 24
     Defense: 72
     MagicDefense: 15
     Str: 36
@@ -3264,7 +3264,7 @@ Body:
     Int: 8
     Dex: 74
     Luk: 21
-    AttackRange: 10
+    AttackRange: 7
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
@@ -3272,11 +3272,11 @@ Body:
     Element: Earth
     ElementLevel: 2
     WalkSpeed: 200
-    AttackDelay: 857
-    AttackMotion: 1056
-    ClientAttackMotion: 420
-    DamageMotion: 576
-    Ai: 04
+    AttackDelay: 1452
+    AttackMotion: 792
+    ClientAttackMotion: 768
+    DamageMotion: 360
+    Ai: 01
     Drops:
       - Item: Air_Rifle
         Rate: 4500
@@ -3295,7 +3295,7 @@ Body:
       - Item: Wootan_Hunter_Card
         Rate: 1
         StealProtected: true
-      - Item: Wootan_Hunting_Crossbow
+      - Item: Ironhide_Hunting_Crossbow
         Rate: 5
   - Id: 31015
     AegisName: A3_GROTTO_SPIDER
@@ -3498,14 +3498,14 @@ Body:
         StealProtected: true
       - Item: Heartwood_Staff
         Rate: 150
-  # Chief Ironhide, the Wootan war chief a player on his quest calls out at the Deep Jungle's war fire.
+  # Chief Ironhide, the war chief a player on his quest calls out at the Deep Jungle's war fire.
   - Id: 31019
     AegisName: A3_IRONHIDE
     Name: Chief Ironhide
     Level: 63
-    Hp: 38600
-    BaseExp: 1510
-    JobExp: 1470
+    Hp: 420000
+    BaseExp: 9300
+    JobExp: 8900
     Attack: 210
     Attack2: 21
     Defense: 98
@@ -3519,29 +3519,37 @@ Body:
     AttackRange: 1
     SkillRange: 10
     ChaseRange: 12
-    Size: Medium
+    Size: Large
     Race: Demihuman
     Element: Fire
     ElementLevel: 2
     WalkSpeed: 200
     AttackDelay: 912
-    AttackMotion: 1344
-    ClientAttackMotion: 420
-    DamageMotion: 480
+    AttackMotion: 768
+    ClientAttackMotion: 336
+    DamageMotion: 432
     Ai: 21
     Class: Boss
     Drops:
+      - Item: Broken_Crest
+        Rate: 10000
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
       - Item: Ironhides_War_Mask
-        Rate: 250
+        Rate: 875
       - Item: Elunium
-        Rate: 2000
+        Rate: 7000
       - Item: Oridecon
-        Rate: 1500
+        Rate: 5250
       - Item: Old_Blue_Box
-        Rate: 600
+        Rate: 2100
       - Item: Chief_Ironhide_Card
         Rate: 1
         StealProtected: true
+      - Item: Ironhides_Crest
+        Rate: 150
   # Captain Saltbones, the Drake scaled down to the cove off the Wreckers' Coast: calls his drowned crew.
   - Id: 31020
     AegisName: A3_SALTBONES
@@ -14182,8 +14190,11 @@ Body:
         StealProtected: true
       - Item: The_Last_Word
         Rate: 150
-  # A dead tree from a later episode, which the client has and the server doesn't, for the Thorn Wall's looks
-  # (db/import/mob_avail.yml).
+  # A dead tree and an orc from a later episode, which the client has and the server doesn't, for the Thorn Wall's and
+  # Warboss Grukk's looks (db/import/mob_avail.yml).
+  - Id: 20178
+    AegisName: GENERAL_ORC
+    Name: General Orc
   - Id: 20886
     AegisName: MD_AIRBOAT_TREE
     Name: Airship Tree
@@ -16661,7 +16672,7 @@ Body:
       StatusImmune: true
       KnockBackImmune: true
   # The Deep Jungle (npc/custom/act3.txt): its own monsters for levels 59 to 63, the creatures of the jungle's
-  # heart that live beside the Wootans (mob_avail.yml, mob_skill_db.txt), each with its own card.
+  # heart that live beside the Ironhide tribe (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31272
     AegisName: A3_CANOPY_APE
     Name: Canopy Ape
@@ -16787,7 +16798,7 @@ Body:
     AttackMotion: 500
     ClientAttackMotion: 336
     DamageMotion: 1000
-    Ai: 04
+    Ai: 01
     Drops:
       - Item: Ogre_Tooth
         Rate: 2500
@@ -16916,16 +16927,18 @@ Body:
     AttackRange: 1
     SkillRange: 10
     ChaseRange: 12
-    Size: Medium
+    Size: Large
     Race: Formless
     Element: Earth
     ElementLevel: 3
     WalkSpeed: 300
     AttackDelay: 1300
-    AttackMotion: 500
-    ClientAttackMotion: 336
-    DamageMotion: 240
-    Ai: 04
+    AttackMotion: 288
+    DamageMotion: 384
+    Ai: 01
+    Modes:
+      CanMove: false
+      CanAttack: false
     Drops:
       - Item: Mud_Lump
         Rate: 4850
@@ -16944,6 +16957,87 @@ Body:
         StealProtected: true
       - Item: Totem_War_Paint
         Rate: 5
+  # Warboss Grukk, who runs the Vine Orcs' camp, and one of the camp's log piles while the tribe raids it
+  # (npc/custom/deep_jungle.txt).
+  - Id: 31727
+    AegisName: A3_WARBOSS_GRUKK
+    Name: Warboss Grukk
+    Level: 62
+    Hp: 120000
+    BaseExp: 4900
+    JobExp: 3800
+    Attack: 184
+    Attack2: 40
+    Defense: 92
+    MagicDefense: 12
+    Str: 96
+    Agi: 30
+    Vit: 60
+    Int: 12
+    Dex: 62
+    Luk: 20
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Large
+    Race: Demihuman
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1300
+    AttackMotion: 864
+    ClientAttackMotion: 672
+    DamageMotion: 288
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Grukks_Axe_Head
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Elunium
+        Rate: 1000
+      - Item: Oridecon_Stone
+        Rate: 3000
+      - Item: Orcish_Axe
+        Rate: 300
+      - Item: Ironwood_Splinter
+        Rate: 10000
+      - Item: Warboss_Grukk_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Grukks_Headsplitter
+        Rate: 100
+  - Id: 31728
+    AegisName: A3_LOG_PILE
+    Name: Log Pile
+    Level: 61
+    Hp: 40
+    Defense: 62
+    MagicDefense: 10
+    Str: 1
+    Agi: 1
+    Vit: 1
+    Int: 1
+    Dex: 1
+    Luk: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Plant
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 480
+    Modes:
+      IgnoreMelee: true
+      IgnoreMagic: true
+      IgnoreRanged: true
+      IgnoreMisc: true
+      StatusImmune: true
+      KnockBackImmune: true
   # The Webwood (npc/custom/act3.txt): its own monsters for levels 61 to 64, the moths, spiders and worse
   # that live among the silk (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31278

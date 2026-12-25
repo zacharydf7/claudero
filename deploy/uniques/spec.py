@@ -1142,7 +1142,7 @@ OnLastBreath:
          'bMagicAddRace,RC_Brute,10;'),
         ('Attacks have an 8% chance to bring on a War Cry for 8 seconds: ATK +10% and ASPD +10%',
          'autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,8000,BF_WEAPON,"{ specialeffect2 EF_LOUD; }";'),
-        ('Kills have a 10% chance to call a Wootan Warrior that fights for you for 20 seconds (up to 2)', None),
+        ('Kills have a 10% chance to call an Ironhide Warrior that fights for you for 20 seconds (up to 2)', None),
     ], [(3, 12, 24), (13, 11, 22), (16, 10, 15)],
         kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueSummon", "@wootans", 2, 31013, 20000;', exclusive=True),
     Unique(61181, "Saltbones' Cutlass", 1135, 68, [], 'Years in salt water, and not a speck of rust.', [
@@ -2613,10 +2613,64 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Plant monsters -10%', 'bonus2 bSubRace,RC_Plant,10;'),
         ("Once a minute, one of the Rotheart's beats in the Rootdeep passes you by", None),
     ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
-    # The Deep Jungle (npc/custom/act3.txt): the Wootan Warriors drop the axe, the Wootan Hunters the crossbow, the
+    # What the Deep Jungle's two sides give and make (npc/custom/deep_jungle.txt): quest rewards from Gaffer Gorl and Nulla,
+    # what each of them makes for a friend, and what Warboss Grukk and Chief Ironhide drop as well.
+    Unique(61667, 'Totem Breaker', 1513, 60, [], 'Somebody put a ribbon on it.', [
+        ('STR +2, VIT +2', 'bonus bStr,2; bonus bVit,2;'),
+        ('Damage against Formless and Plant monsters +10%',
+         'bonus2 bAddRace,RC_Formless,10; bonus2 bAddRace,RC_Plant,10;'),
+        ('ATK +15%', 'bonus bAtkRate,15;'),
+        ("Hitting a monster that can't move: ATK +20% for 3 seconds", 'autobonus "{}",1000,1,BF_WEAPON,EVENT;'),
+    ], [(3, 12, 24), (17, 60, 120), (18, 30, 60)],
+        event='if (getunittype(@hittarget) != BL_MOB)\n'
+              '\tend;\n'
+              'getunitdata @hittarget, .@unit;\n'
+              'if (!(.@unit[UMOB_MODE] & MD_CANMOVE))\n'
+              '\tbonus_script "{ bonus bAtkRate,20; }", 3, 1|8|1024, 1;',
+        exclusive=True),
+    Unique(61668, "Grove Warden's Charm", 2607, 60, [], 'A splinter of the first tree they cut. It still has a name.', [
+        ('VIT +2, INT +2', 'bonus bVit,2; bonus bInt,2;'),
+        ('Damage taken from Earth monsters -15%', 'bonus2 bSubDefEle,Ele_Earth,15;'),
+        ('Damage taken from Plant monsters -10%', 'bonus2 bSubRace,RC_Plant,10;'),
+        ('Kills heal 2% of Max HP', None),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], kill='percentheal 2, 0;', exclusive=True),
+    Unique(61669, "Nulla's Truce Mask", 2203, 62, [], "It's the same face on both sides. That's the joke.", [
+        ('AGI +2, DEX +2', 'bonus bAgi,2; bonus bDex,2;'),
+        ('ATK +4%, MATK +4%', 'bonus bAtkRate,4; bonus bMatkRate,4;'),
+        ('Damage taken from Demi-Human monsters -8%', 'bonus2 bSubRace,RC_DemiHuman,8;'),
+        ('When hit, 8% chance to call a truce for 4 seconds: damage taken from monsters -20%',
+         'autobonus2 "{ bonus2 bSubClass,Class_Normal,20; bonus2 bSubClass,Class_Boss,20; }",80,4000,'
+         'BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_BLESSING; }";'),
+    ], [(4, 12, 24), (7, 12, 24), (22, 30, 60)], exclusive=True, look=2291),
+    Unique(61670, "Gorl's Cleaver", 1361, 62, [], 'For lumber. He was very clear about that.', [
+        ('STR +4', 'bonus bStr,4;'),
+        ('Damage against Plant and Brute monsters +15%', 'bonus2 bAddRace,RC_Plant,15; bonus2 bAddRace,RC_Brute,15;'),
+        ('ATK +17%', 'bonus bAtkRate,17;'),
+        ("Attacks have an 8% chance to put your back into it for 5 seconds: ATK +10% and ignore 20% of monsters' DEF",
+         'autobonus "{ bonus bAtkRate,10; bonus2 bIgnoreDefRaceRate,RC_All,20; }",80,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_TWOHANDQUICKEN; }";'),
+    ], [(3, 12, 24), (17, 60, 120), (18, 30, 60)], exclusive=True),
+    Unique(61671, "Grukk's Headsplitter", 1301, 62, [], 'Three axes, one handle. Gorl says this one will hold.', [
+        ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
+        ('Damage against Demi-Human monsters +15%', 'bonus2 bAddRace,RC_DemiHuman,15;'),
+        ('ATK +14%', 'bonus bAtkRate,14;'),
+        ('Attacks have an 8% chance to spin you like a millstone for 5 seconds: ATK +8%, and attacks hit everything '
+         'within 1 cell of the target',
+         'autobonus "{ bonus bAtkRate,8; bonus bSplashRange,1; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SPINEDBODY; '
+         '}";'),
+    ], [(3, 12, 24), (5, 12, 24), (24, 11, 22)], exclusive=True, stats={'Attack': 130}),
+    Unique(61672, "Ironhide's Crest", 2220, 63, [], "He'll make another. He likes making them.", [
+        ('STR +2, INT +2', 'bonus bStr,2; bonus bInt,2;'),
+        ('ATK +5%, MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
+        ('Max HP +4%', 'bonus bMaxHPrate,4;'),
+        ('When hit, 10% chance to take up the war chant for 5 seconds: heal 1% of Max HP a second, ATK +5% and MATK +5%',
+         'autobonus2 "{ bonus2 bHPRegenRate,MaxHp/100,1000; bonus bAtkRate,5; bonus bMatkRate,5; }",100,5000,'
+         'BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";'),
+    ], [(1, 900, 1800), (3, 12, 24), (6, 12, 24)], exclusive=True, look=18660),
+    # The Deep Jungle (npc/custom/act3.txt): the Ironhide Warriors drop the axe, the Ironhide Hunters the crossbow, the
     # Canopy Apes the belt, the Jungle Vipers the gladius, the Vine Orcs the morning star, the Mudback Bears the coat,
     # and the War Totems drop the war paint. Chief Ironhide keeps his mask.
-    Unique(61326, 'Wootan War Axe', 1361, 61, [], 'Notched once for every raid, and there is no room left.', [
+    Unique(61326, 'Ironhide War Axe', 1361, 61, [], 'Notched once for every raid, and there is no room left.', [
         ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
         ('Damage against Demi-Human monsters, Brute monsters and players +10%',
          'bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Player_Human,10;'),
@@ -2626,7 +2680,7 @@ for (.@i = 0; .@i < .@n; .@i++)
          'autobonus "{ bonus2 bIgnoreDefRaceRate,RC_All,25; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; '
          '}";'),
     ], [(3, 12, 24), (17, 60, 120), (24, 11, 22)], exclusive=True),
-    Unique(61327, 'Wootan Hunting Crossbow', 1711, 60, [], 'Strung with vine, and it has never once snapped.', [
+    Unique(61327, 'Ironhide Hunting Crossbow', 1711, 60, [], 'Strung with vine, and it has never once snapped.', [
         ('DEX +3, AGI +1', 'bonus bDex,3; bonus bAgi,1;'),
         ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
         ('Damage against Brute and Demi-Human monsters +10%',

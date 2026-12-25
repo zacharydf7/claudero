@@ -69,9 +69,9 @@ a3_fild02,199,364,4	script	Outfitter	4_M_COWRAIDERS1,{
 	mes "[Outfitter]";
 	switch (checkquest(93002)) {
 	case -1:
-		mes "The Wootans make the best jungle gear there is, and they'd sooner club you than trade. So I make do " +
+		mes "The Ironhide make the best jungle gear there is, and they'd sooner club you than trade. So I make do " +
 			"with what they drop.";
-		mes "15 " + getitemname(7196) + "s from the Wootan Warriors, 15 " + getitemname(7200) + "s from the Hunters " +
+		mes "15 " + getitemname(7196) + "s from the Ironhide Warriors, 15 " + getitemname(7200) + "s from the Hunters " +
 			"and 8 Huge Leaves. I'll pay you in armor.";
 		mes "^777777(" + callfunc("F_PowerLine", 59, 63) + ")^000000";
 		next;
@@ -95,7 +95,7 @@ a3_fild02,199,364,4	script	Outfitter	4_M_COWRAIDERS1,{
 		F_Take(7200, 15);	// Elastic Band
 		F_Take(7198, 8);	// Huge Leaf
 		completequest 93002;
-		mes "Wootan work, every piece. Here's the best I've made from it, and something to see what you've got.";
+		mes "Ironhide work, every piece. Here's the best I've made from it, and something to see what you've got.";
 		callfunc "F_SideGear", 3;
 		getexp 100000, 83000;
 		Zeny += 15000;
@@ -103,7 +103,7 @@ a3_fild02,199,364,4	script	Outfitter	4_M_COWRAIDERS1,{
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
 		close;
 	default:
-		mes "Every scout in Vinehaven is wearing Wootan leather now. They don't know it, and the Wootans don't either.";
+		mes "Every scout in Vinehaven is wearing Ironhide leather now. They don't know it, and the tribe doesn't either.";
 		close;
 	}
 
@@ -213,7 +213,7 @@ a3_fild04,45,144,4	script	Big-Game Hunter	4_M_JOB_HUNTER,{
 			"traps without springing one.";
 		mes "Its feeding ground is an old hunters' camp deep in the ruins, to the northeast. Lay out 5 " +
 			getitemname(517) + " there and it'll come. Bring me its skin.";
-		mes "^777777(" + callfunc("F_PowerLine", 65, 69) + " The Wootans and Ruin Raiders carry meat.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 65, 69) + " Ironhide Warriors and Ruin Raiders carry meat.)^000000";
 		next;
 		if (select("I'll hunt it:Not now") == 2)
 			close;

@@ -239,11 +239,11 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[252], 120, 108, 89; setarray $@StarSpotY[252], 188, 271, 157; $@StarSpots[63] = 3;
 	$@StarMaps$[32] = "a3_fild02"; $@StarNames$[32] = "Deep Jungle";
 	$@StarRegion[32] = 3; $@StarHunt[32] = 500; $@StarTier[32] = 2;
-	$@StarMobs$[32] = " 31013 31014 31272 31273 31274 31275 31276 31277 ";
-	$@StarBosses$[32] = " 31019 ";
-	$@StarQuests$[32] = "90202 93002"; $@StarQuestCount[32] = 2;
+	$@StarMobs$[32] = " 31013 31272 31274 31273 31014 31277 31275 31276 ";
+	$@StarBosses$[32] = " 31727 31019 ";
+	$@StarQuests$[32] = "90202 93002 93031 93032 93033 93034 93035 93036"; $@StarQuestCount[32] = 8;
 	$@StarChests[32] = 1;
-	setarray $@StarSpotX[256], 32, 367, 137, 44; setarray $@StarSpotY[256], 253, 135, 77, 128; $@StarSpots[64] = 4;
+	setarray $@StarSpotX[256], 64, 368, 140, 54; setarray $@StarSpotY[256], 264, 137, 51, 122; $@StarSpots[64] = 4;
 	$@StarMaps$[33] = "a3_fild03"; $@StarNames$[33] = "Webwood";
 	$@StarRegion[33] = 3; $@StarHunt[33] = 500; $@StarTier[33] = 2;
 	$@StarMobs$[33] = " 31278 31279 31280 31281 31282 31283 31284 31285 ";
@@ -894,6 +894,12 @@ function	script	F_StarData	{
 	$@StarQuestName$[93028] = "Mapping the Dark";
 	$@StarQuestName$[93029] = "Smoke Them Out";
 	$@StarQuestName$[93030] = "Burn It Out";
+	$@StarQuestName$[93031] = "The Peacemaker: Two Grievances";
+	$@StarQuestName$[93032] = "The Peacemaker: A Gesture";
+	$@StarQuestName$[93033] = "The Peacemaker: Terms";
+	$@StarQuestName$[93034] = "Totem Breaker";
+	$@StarQuestName$[93035] = "The Sacred Grove";
+	$@StarQuestName$[93036] = "The Lost Logger";
 	$@StarQuestName$[94001] = "The Hanged of the Heath";
 	$@StarQuestName$[94002] = "The Dullahan's Plate";
 	$@StarQuestName$[94003] = "Still the Dead";
@@ -986,7 +992,7 @@ a3_root01,129,93,0	duplicate(StarChest)	Treasure Chest#a3_root01_0	1324,8,8
 a3_root01,177,188,0	duplicate(StarChest)	Treasure Chest#a3_root01_1	1324,8,8
 a3_root02,36,256,0	duplicate(StarChest)	Treasure Chest#a3_root02_0	1324,8,8
 a3_root02,120,188,0	duplicate(StarChest)	Treasure Chest#a3_root02_1	1324,8,8
-a3_fild02,32,253,0	duplicate(StarChest)	Treasure Chest#a3_fild02_0	1324,8,8
+a3_fild02,64,264,0	duplicate(StarChest)	Treasure Chest#a3_fild02_0	1324,8,8
 a3_fild03,115,345,0	duplicate(StarChest)	Treasure Chest#a3_fild03_0	1324,8,8
 a3_nest,143,41,0	duplicate(StarChest)	Treasure Chest#a3_nest_0	1324,8,8
 a3_nest,64,38,0	duplicate(StarChest)	Treasure Chest#a3_nest_1	1324,8,8
