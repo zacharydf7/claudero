@@ -2110,6 +2110,7 @@
 63338#Ringing#
 63339#Briar#
 63340#Shadowed#
+63341#Thornking#
 63171#Forged#
 63172#Slagforged#
 63173#Cinder#
@@ -3137,6 +3138,7 @@
 73338#Ringing#
 73339#Briar#
 73340#Shadowed#
+73341#Thornking#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#

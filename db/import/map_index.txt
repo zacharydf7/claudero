@@ -436,6 +436,7 @@ a2_fild06
 a2_fild07
 a2_fild08
 a5_cast
+a3_fild06
 a5_rift3_00
 a5_rift3_01
 a5_rift3_02

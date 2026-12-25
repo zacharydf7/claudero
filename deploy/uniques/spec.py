@@ -2487,6 +2487,16 @@ for (.@i = 0; .@i < .@n; .@i++)
          'autobonus "{ bonus bCritical,15; bonus bCritAtkRate,20; }",80,5000,BF_WEAPON,"{ specialeffect2 '
          'EF_INCAGILITY; }";'),
     ], [(4, 12, 24), (17, 60, 120), (24, 11, 22)], exclusive=True),
+    # Briarking Hob drops it in the Briarwood (npc/custom/briarwood.txt), and Ranger Linnet makes it.
+    Unique(61660, "Briarking's Circlet", 2220, 63, [], 'Heavy is the head. Also, it itches.', [
+        ('VIT +3, STR +1', 'bonus bVit,3; bonus bStr,1;'),
+        ('Max HP +6%', 'bonus bMaxHPrate,6;'),
+        ('Reflects 6% of melee damage taken', 'bonus bShortWeaponDamageReturn,6;'),
+        ('When hit, 10% chance to bristle for 5 seconds: heal 1% of Max HP a second and reflect another 15% of melee '
+         'damage taken',
+         'autobonus2 "{ bonus2 bHPRegenRate,MaxHp/100,1000; bonus bShortWeaponDamageReturn,15; }",100,5000,'
+         'BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL; }";'),
+    ], [(1, 900, 1800), (21, 10, 16), (5, 12, 24)], exclusive=True, look=18804),
     # The Rootdeep (npc/custom/act3.txt): the Root Weevils drop the sandals, the Rootborers the fist, the Rot Nymphs
     # the robe, the Lost Diggers the gloves, the Root Gnomes the cap, the Elder Rootworm the trident,
     # and the Grave Collector drops the mask. The Rotheart keeps its bark.

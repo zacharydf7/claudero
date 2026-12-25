@@ -99,6 +99,8 @@ OnInit:
 	setarray .Cost31018, 60107, 5;	// Rotheart
 	// a3_fild01: Canopy Carapace
 	setarray .Cost31720, 60104, 10;	// Briarhide
+	// a3_fild06: Quill Barb
+	setarray .Cost31723, 60102, 10;	// Briarking Hob
 	// a3_fild02: Smoldering Fur
 	setarray .Cost31019, 60109, 15;	// Chief Ironhide
 	// a3_cove: Pike Fang

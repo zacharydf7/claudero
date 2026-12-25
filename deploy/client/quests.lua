@@ -1632,6 +1632,22 @@ QuestInfoList[93021] = {
 	Summary = "Strangler's Path"
 }
 
+-- The Briarwood (npc/custom/briarwood.txt)
+QuestInfoList[93022] = {
+	Title = "A Way Through",
+	Description = {
+		"Ranger Pell walked the Briarwood before Linnet did, tied a green ribbon at every turn, and never came back. The first ribbon is east of the south gate and marked on your minimap. Each one says where the next is, and what the last one said stays in this log. The fifth says who took the sixth. Take that one back to Ranger Linnet (178, 34)."
+	},
+	Summary = "The Briarwood"
+}
+QuestInfoList[93023] = {
+	Title = "Quills for the Quiver",
+	Description = {
+		"Collect 12 quills from the four Quillback Nests in the Briarwood for Ranger Linnet (178, 34), three from each. They're marked on your minimap. Each quill takes 2 seconds, and it only works while no Quillback is within 5 cells of the nest."
+	},
+	Summary = "The Briarwood"
+}
+
 -- Act 4's side quests (npc/custom/act4_side.txt)
 QuestInfoList[94001] = {
 	Title = "The Hanged of the Heath",
@@ -3000,6 +3016,41 @@ QuestInfoList[97043] = {
 		"\"Day 6. It sat on the other bank and looked at me until it got dark. I think it's bored. I'm going where it can't hide: the open glade in the south, at its eastern side.\""
 	},
 	Summary = "Strangler's Path"
+}
+QuestInfoList[97044] = {
+	Title = "A Way Through: The First Ribbon",
+	Description = {
+		"\"Linnet: if you're reading this, you came after me, and I owe you a drink. I'm going up the eastern side. Where the path splits and walks all the way around a hole, there's the next one.\""
+	},
+	Summary = "The Briarwood"
+}
+QuestInfoList[97045] = {
+	Title = "A Way Through: The Second Ribbon",
+	Description = {
+		"\"Don't look into it, it looks back. I followed the branch west from there. It curls in on itself like a finger telling you to come here, and stops. So did I. Next one's at the tip.\""
+	},
+	Summary = "The Briarwood"
+}
+QuestInfoList[97046] = {
+	Title = "A Way Through: The Third Ribbon",
+	Description = {
+		"\"Wrong branch. Right idea: they all end up in the same place, a cross of white stone with four arms. I don't like standing on it. I'm a few steps down the branch on its western side.\""
+	},
+	Summary = "The Briarwood"
+}
+QuestInfoList[97047] = {
+	Title = "A Way Through: The Fourth Ribbon",
+	Description = {
+		"\"There's somebody behind me. Small. He sings. I'm going up over the long bridge to the round stone at the very top, because there's only one way onto it.\""
+	},
+	Summary = "The Briarwood"
+}
+QuestInfoList[97048] = {
+	Title = "A Way Through: The Fifth Ribbon",
+	Description = {
+		"\"There's only one way off it, too. He says he's the king, and he wants a tribute. I gave him my last ribbon and he tied it in his crown. He's gone back to his court, the clearing in the east, down by the roots. I'm going the other way, over the edge. Don't follow me. Get the ribbon back if you can. P.\""
+	},
+	Summary = "The Briarwood"
 }
 QuestInfoList[98001] = {
 	Title = "The Under-Gardener: The Packet",

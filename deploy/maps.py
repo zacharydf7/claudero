@@ -379,6 +379,12 @@ CLONES += [
     ("a5_cast", "bl_lava", "The West Chamber", 106),
 ]
 
+# The Briarwood (npc/custom/briarwood.txt, #262): the wood between Strangler's Path and the Webwood, Act 3's, last for the
+# same reason. It keeps its own music.
+CLONES += [
+    ("a3_fild06", "hero_out1", "The Briarwood", None),
+]
+
 # The Forge's Heart's Memory Rift, last for the same reason.
 CLONES += rift_clones(8)
 

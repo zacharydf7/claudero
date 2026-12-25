@@ -7283,6 +7283,46 @@
        "bits": false
       }
      ]
+    },
+    {
+     "id": 93022,
+     "title": "A Way Through",
+     "kind": "side",
+     "daily": null,
+     "giver": "Ranger Linnet",
+     "place": "The Briarwood",
+     "area": "The Briarwood",
+     "description": "Ranger Pell walked the Briarwood before Linnet did, tied a green ribbon at every turn, and never came back. The first ribbon is east of the south gate and marked on your minimap. Each one says where the next is, and what the last one said stays in this log. The fifth says who took the sixth. Take that one back to Ranger Linnet (178, 34).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Ribbons",
+       "count": 6,
+       "label": "ribbons",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93023,
+     "title": "Quills for the Quiver",
+     "kind": "side",
+     "daily": null,
+     "giver": "Ranger Linnet",
+     "place": "The Briarwood",
+     "area": "The Briarwood",
+     "description": "Collect 12 quills from the four Quillback Nests in the Briarwood for Ranger Linnet (178, 34), three from each. They're marked on your minimap. Each quill takes 2 seconds, and it only works while no Quillback is within 5 cells of the nest.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Quills",
+       "count": 12,
+       "label": "quills",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [
@@ -7660,6 +7700,16 @@
      "map": "a3_fild01",
      "place": "Strangler's Path",
      "mob": 31720,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
+     ]
+    },
+    {
+     "map": "a3_fild06",
+     "place": "The Briarwood",
+     "mob": 31723,
      "amount": 1,
      "minutes": [
       10,

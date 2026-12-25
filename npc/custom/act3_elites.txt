@@ -10,10 +10,11 @@
 // .Hides<GID> is 1 while it waits and 2 while it rustles.
 -	script	Junglebred	-1,{
 OnInit:
-	setarray $@JungleMaps$, "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest", "a3_fild04";
+	setarray $@JungleMaps$, "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest", "a3_fild04",
+		"a3_fild06";
 	// The common material of each: Canopy Carapace, Borer Grit, Deep Ore, Ironwood Splinter, Sleepmoth Powder, Black
-	// Eggshell and Crumbled Masonry
-	setarray $@JungleGoods, 60104, 60105, 60107, 60110, 60111, 60114, 60117;
+	// Eggshell, Crumbled Masonry and Quill Barb
+	setarray $@JungleGoods, 60104, 60105, 60107, 60110, 60111, 60114, 60117, 60102;
 	.Reach = 4;
 	.Hurt = 12;
 	initnpctimer;
@@ -88,6 +89,7 @@ a3_fild02,1,1,0	duplicate(Rustle#jb0)	Rustle#jb3	HIDDEN_WARP_NPC
 a3_fild03,1,1,0	duplicate(Rustle#jb0)	Rustle#jb4	HIDDEN_WARP_NPC
 a3_nest,1,1,0	duplicate(Rustle#jb0)	Rustle#jb5	HIDDEN_WARP_NPC
 a3_fild04,1,1,0	duplicate(Rustle#jb0)	Rustle#jb6	HIDDEN_WARP_NPC
+a3_fild06,1,1,0	duplicate(Rustle#jb0)	Rustle#jb7	HIDDEN_WARP_NPC
 
 // F_A3EliteKill (a kill hook, killhook.txt): one more of the map's common material, for the killer and each party member
 // on the map. Characters well above the elite's level find one less often, as with other rare loot (F_OverLevel in

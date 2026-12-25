@@ -788,6 +788,28 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60685] = {
+		unidentifiedDisplayName = "Hob's Crown Thorn",
+		unidentifiedResourceName = "둥근껍질",
+		unidentifiedDescriptionName = { "He says it grew on him. Technically, he grew on it.", "Ranger Linnet in the Briarwood can use it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hob's Crown Thorn",
+		identifiedResourceName = "둥근껍질",
+		identifiedDescriptionName = { "He says it grew on him. Technically, he grew on it.", "Ranger Linnet in the Briarwood can use it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60686] = {
+		unidentifiedDisplayName = "Briar Arrow",
+		unidentifiedResourceName = "암석화살",
+		unidentifiedDescriptionName = { "Fletched with a Quillback's own quills, which is only fair.", "^008800Earth property^000000", "Ranger Linnet in the Briarwood makes them.", "Class:^6666CC Arrow^000000", "Attack:^CC0000 40^000000", "Weight:^009900 0.1^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Briar Arrow",
+		identifiedResourceName = "암석화살",
+		identifiedDescriptionName = { "Fletched with a Quillback's own quills, which is only fair.", "^008800Earth property^000000", "Ranger Linnet in the Briarwood makes them.", "Class:^6666CC Arrow^000000", "Attack:^CC0000 40^000000", "Weight:^009900 0.1^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60578] = {
 		unidentifiedDisplayName = "Forgeheart Tempering Stone",
 		unidentifiedResourceName = "붉은색보석",
@@ -4736,6 +4758,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "They only make a sound on the way out.", "^C47A00AGI +3, STR +2^000000", "^C47A00Critical +10^000000", "^C47A00ATK +18%^000000", "^C47A00Attacks have a 10% chance to make the target bleed^000000", "^C47A00Attacks have an 8% chance to leap for 5 seconds: Critical +15 and critical damage +20%^000000", "^C47A00AGI +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00Critical +11~22^000000", "DEX +1", "Class:^6666CC Katar^000000", "Attack:^CC0000 165^000000", "Weight:^009900 120^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 62^000000", "Jobs:^6666CC Assassin classes^000000" },
 		slotCount = 1,
 		ClassNum = 16,
+		costume = false
+	},
+	[61660] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "머리띠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Briarking's Circlet",
+		identifiedResourceName = "가시나무헤어밴드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Heavy is the head. Also, it itches.", "^C47A00VIT +3, STR +1^000000", "^C47A00Max HP +6%^000000", "^C47A00Reflects 6% of melee damage taken^000000", "^C47A00When hit, 10% chance to bristle for 5 seconds: heal 1% of Max HP a second and reflect another 15% of melee damage taken^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "^C47A00VIT +12~24^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 12^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 63^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 921,
 		costume = false
 	},
 	[61319] = {
@@ -25634,6 +25667,28 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "They only make a sound on the way out.", "^C47A00AGI +3, STR +2^000000", "^C47A00Critical +10^000000", "^C47A00ATK +18%^000000", "^C47A00Attacks have a 10% chance to make the target bleed^000000", "^C47A00Attacks have an 8% chance to leap for 5 seconds: Critical +15 and critical damage +20%^000000", "^C47A00AGI +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00Critical +11~22^000000", "DEX +1", "Class:^6666CC Katar^000000", "Attack:^CC0000 165^000000", "Weight:^009900 120^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 62^000000", "Jobs:^6666CC Assassin classes^000000" },
 		slotCount = 4,
 		ClassNum = 16,
+		costume = false
+	},
+	[686601] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "머리띠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Briarking's Circlet",
+		identifiedResourceName = "가시나무헤어밴드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Heavy is the head. Also, it itches.", "^C47A00VIT +3, STR +1^000000", "^C47A00Max HP +6%^000000", "^C47A00Reflects 6% of melee damage taken^000000", "^C47A00When hit, 10% chance to bristle for 5 seconds: heal 1% of Max HP a second and reflect another 15% of melee damage taken^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "^C47A00VIT +12~24^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 12^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 63^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 921,
+		costume = false
+	},
+	[686602] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "머리띠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Briarking's Circlet",
+		identifiedResourceName = "가시나무헤어밴드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Heavy is the head. Also, it itches.", "^C47A00VIT +3, STR +1^000000", "^C47A00Max HP +6%^000000", "^C47A00Reflects 6% of melee damage taken^000000", "^C47A00When hit, 10% chance to bristle for 5 seconds: heal 1% of Max HP a second and reflect another 15% of melee damage taken^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "^C47A00VIT +12~24^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 12^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 63^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 921,
 		costume = false
 	},
 	[683191] = {
@@ -52101,6 +52156,18 @@ tbl_custom = {
 		costume = false,
 		EffectID = 1186
 	},
+	[73341] = {
+		unidentifiedDisplayName = "Foil Briarking Hob Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +3", "Damage taken from Plant monsters -24%", "When hit, 6% chance to heal 180 HP a second for 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Briarking Hob Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +3", "Damage taken from Plant monsters -24%", "When hit, 6% chance to heal 180 HP a second for 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -69610,6 +69677,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[62117] = {
+		unidentifiedDisplayName = "The Briarwood Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from The Briarwood with one card still tucked inside.", "Opens into a random regular card from the Briarwood set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Briarwood Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from The Briarwood with one card still tucked inside.", "Opens into a random regular card from the Briarwood set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of card albums.
 }
 
@@ -73842,6 +73920,18 @@ tbl_override = {
 		identifiedDisplayName = "Green Shadow Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "AGI +4", "Critical +12", "Damage against Earth monsters +20%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[63341] = {
+		unidentifiedDisplayName = "Briarking Hob Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +2", "Damage taken from Plant monsters -20%", "When hit, 5% chance to heal 150 HP a second for 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Briarking Hob Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +2", "Damage taken from Plant monsters -20%", "When hit, 5% chance to heal 150 HP a second for 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false,

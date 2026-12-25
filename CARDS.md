@@ -694,14 +694,15 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Sun King | Sun King's Sanctum | Weapon | STR +3; ATK +5%; Damage against Undead monsters +20%; Attacks have a 5% chance to cast Fire Bolt level 5 |
 | Vine Iguana | Strangler's Path | Footgear | AGI +3; Max HP +6%; FLEE +5 |
 | Leafcat Stalker | Strangler's Path | Weapon | AGI +2; Critical +8; Damage against Brute monsters +15% |
-| Quillback | Strangler's Path | Armor | VIT +3; DEF +4; When hit, 5% chance to make the attacker bleed |
+| Quillback | The Briarwood | Armor | VIT +3; DEF +4; When hit, 5% chance to make the attacker bleed |
 | Canopy Beetle | Strangler's Path | Shield | DEF +1; Damage taken from Insect monsters -20%; Max HP +4% |
-| Thornrose | Strangler's Path | Garment | Damage taken from Wind attacks -20%; FLEE +8; AGI +2 |
+| Thornrose | The Briarwood | Garment | Damage taken from Wind attacks -20%; FLEE +8; AGI +2 |
 | Mandrake Shrieker | Strangler's Path | Headgear | INT +2; Resistance to Silence +50%; Max SP +5% |
 | Strangler Vine (chase) | Strangler's Path | Accessory | STR +3; DEX +3; Attacks have a 10% chance to Poison the target; Damage against Plant monsters +20% |
 | Bramble Bear (chase) | Strangler's Path | Armor | VIT +3; Max HP +8%; Damage taken from Brute monsters -15% |
 | Briarhide | Strangler's Path | Garment | VIT +4; Max HP +8%; Reflects 5% of melee damage taken |
 | The Green Shadow | Strangler's Path | Weapon | AGI +4; Critical +12; Damage against Earth monsters +20% |
+| Briarking Hob | The Briarwood | Shield | VIT +2; Damage taken from Plant monsters -20%; When hit, 5% chance to heal 150 HP a second for 5 seconds |
 | Root Weevil | The Rootdeep | Footgear | VIT +3; Max HP +6%; DEF +1 |
 | Rootborer | The Rootdeep | Weapon | STR +2; Damage against Earth monsters +15%; ATK +10; HIT +5 |
 | Blindroot Mole | The Rootdeep | Headgear | DEX +3; Resistance to Blind +50%; HIT +5 |
@@ -1090,7 +1091,7 @@ cards and the bonus.
 | Valley Delver | Valley of Kings | Tomb Legionnaire, Bone Archer, Tomb Wraith | Max HP +8%, damage against Undead monsters +10%, damage taken from Undead monsters -10% |
 | Descent Walker | Sun King's Descent | Ember Wisp, Cinder Scorpion, Furnace Hound | Max HP +8%, damage taken from Fire attacks -10%, damage against Demon monsters +10% |
 | Sun Court | Sun King's Sanctum | Sun Courtier, Gilded Sentinel, Royal Mummy | Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10% |
-| Path Strider | Strangler's Path | Vine Iguana, Leafcat Stalker, Thornrose | Max HP +8%, damage against Brute monsters +10%, damage taken from Brute monsters -10% |
+| Path Strider | Strangler's Path, the Briarwood | Vine Iguana, Leafcat Stalker, Thornrose | Max HP +8%, damage against Brute monsters +10%, damage taken from Brute monsters -10% |
 | Rootdeep Digger | The Rootdeep | Root Weevil, Rootborer, Lost Digger | Max HP +8%, damage against Earth monsters +10%, damage taken from Earth attacks -10% |
 | Wootan Raider | Deep Jungle | Wootan Warrior, Wootan Hunter, Vine Orc | Max HP +8%, damage against Demi-Human monsters and players +10% |
 | Silkbinder | Webwood | Silk Moth, Webwood Weaver, Webwood Centipede | Max HP +6%, damage taken from Poison attacks -10%, damage against Insect monsters +10% |

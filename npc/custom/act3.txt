@@ -5,7 +5,8 @@
 //=
 //= Vinehaven > Strangler's Path > Deep Jungle > Overgrown Ruins > Wreckers' Coast > (the ferry) > Drowned Isle >
 //= Drowned Temple F1 and F2 > Tyrant's Throne, with side ways: the Rootdeep under Vinehaven, the Webwood and the Spider
-//= Grotto west of the Deep Jungle (the grotto's far mouth comes out on the coast), Smugglers' Cove off the coast, and
+//= Grotto west of the Deep Jungle (the grotto's far mouth comes out on the coast), the Briarwood between Strangler's Path
+//= and the Webwood, Smugglers' Cove off the coast, and
 //= the coast's east road to the camp's southwest gate, which opens once the account has reached the coast.
 //=
 //= The Tidefall, for third classes who have beaten Act 5 (the Valkyrie Queen, quest 90404, #191): when the Queen
@@ -20,6 +21,7 @@ a3_camp	mapflag	autotrade
 a3_camp	mapflag	nobranch
 a3_camp	mapflag	loadevent
 a3_fild01	mapflag	loadevent
+a3_fild06	mapflag	loadevent
 a3_root01	mapflag	loadevent
 a3_root02	mapflag	loadevent
 a3_fild02	mapflag	loadevent
@@ -45,6 +47,11 @@ a3_camp,130,79,0	warp	a3_camp_fild01	1,1,a3_fild01,215,336
 a3_fild01,215,339,0	warp	a3_fild01_camp	1,1,a3_camp,130,82
 a3_fild01,182,13,0	warp	a3_fild01_fild02	1,1,a3_fild02,190,371
 a3_fild02,188,374,0	warp	a3_fild02_fild01	1,1,a3_fild01,182,16
+// The Briarwood lies between Strangler's Path's east side and the Webwood's north.
+a3_fild01,366,322,0	warp	a3_fild01_fild06	1,1,a3_fild06,184,22
+a3_fild06,184,19,0	warp	a3_fild06_fild01	1,1,a3_fild01,359,318
+a3_fild06,155,318,0	warp	a3_fild06_fild03	1,1,a3_fild03,109,364
+a3_fild03,105,370,0	warp	a3_fild03_fild06	1,1,a3_fild06,155,315
 a3_fild02,373,148,0	warp	a3_fild02_fild04	1,1,a3_fild04,36,145
 a3_fild04,32,145,0	warp	a3_fild04_fild02	1,1,a3_fild02,370,148
 a3_fild02,373,329,0	warp	a3_fild02_fild04b	1,1,a3_fild04,23,334
@@ -176,8 +183,8 @@ a3_shrine,26,24,0	warp	a3_shrine_tide01	1,1,a3_tide01,200,196
 // Strangler's Path (57-60): its own monsters (db/import/mob_db.yml), the creatures at the jungle's edge.
 // Vine Iguanas strike with earth and Canopy Beetles stun, all over the map. Strangler Vines poison around the ponds,
 // Mandrake Shriekers silence but never move in the glade, Leafcat Stalkers strike twice in the western hollows, and
-// Bramble Bears stun and strike twice in the dens. Quillbacks pierce armor, and Thornroses strike with wind. What hides,
-// grabs and screams, the thorn walls, Briarhide's tricks and the Green Shadow are in strangler.txt.
+// Bramble Bears stun and strike twice in the dens. What hides, grabs and screams, the thorn walls, Briarhide's tricks and
+// the Green Shadow are in strangler.txt.
 a3_fild01,0,0	monster	Vine Iguana	31254,40
 a3_fild01,0,0	monster	Canopy Beetle	31257,40
 a3_fild01,262,190,62,72	monster	Strangler Vine	31260,22,15000,30000
@@ -186,9 +193,18 @@ a3_fild01,219,55,26,50	monster	Mandrake Shrieker	31259,8,20000,40000
 a3_fild01,181,65,10,28	monster	Mandrake Shrieker	31259,3,20000,40000
 a3_fild01,93,165,38,95	monster	Leafcat Stalker	31255,20,5000,25000
 a3_fild01,322,288,48,44	monster	Bramble Bear	31261,13,20000,40000
-a3_fild01,0,0	monster	Quillback	31256,15
-a3_fild01,0,0	monster	Thornrose	31258,10
 a3_fild01,312,327,3,3	boss_monster	Briarhide	31720,1,600000,0,0,2
+
+// The Briarwood (58-63, #262): Thornroses, which strike twice and with wind, and Quillbacks, which pierce armor and throw
+// quills back at whoever shoots them, all over the map. Webwood Centipedes, which poison and pierce, and Silkflies, which
+// silence, share the winding branches in the north, and Lichenback Tortoises the clearing where they start. The thorns
+// that come up on every tenth kill and Briarking Hob's tricks are in briarwood.txt.
+a3_fild06,0,0	monster	Thornrose	31258,40
+a3_fild06,0,0	monster	Quillback	31256,40
+a3_fild06,150,200,85,60	monster	Webwood Centipede	31281,25,10000,30000
+a3_fild06,140,140,100,22	monster	Lichenback Tortoise	31283,20,30000,60000
+a3_fild06,150,200,85,60	monster	Silkfly	31287,25,10000,20000
+a3_fild06,235,75,3,3	boss_monster	Briarking Hob	31723,1,600000
 
 // The Rootdeep (58-64): its own monsters (db/import/mob_db.yml), the things that live and rot among the
 // roots. The Rotheart comes every 5 minutes at the far end of the second floor. Root Weevils strike
@@ -417,21 +433,21 @@ a3_shrine,240,232,4,4	boss_monster	The Gorgon Matriarch	31548,1,1800000,900000
 OnInit:
 	setarray $@A3Maps$, "a3_camp", "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest",
 		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03", "a3_tide01", "a3_tide02",
-		"a3_shrine";
+		"a3_shrine", "a3_fild06";
 	setarray $@A3Names$, "Vinehaven", "Strangler's Path", "The Rootdeep F1", "The Rootdeep F2", "Deep Jungle",
 		"Webwood", "Spider Grotto", "Overgrown Ruins", "Wreckers' Coast", "Smugglers' Cove", "Drowned Isle",
 		"Drowned Temple F1", "Drowned Temple F2", "Tyrant's Throne", "Rotmire Mangrove", "Stormtide Coast",
-		"The Coral Sanctum";
-	setarray $@A3MinLevel, 0, 57, 58, 60, 59, 61, 63, 64, 63, 66, 67, 68, 69, 70, 125, 130, 135;
-	setarray $@A3MaxLevel, 0, 60, 62, 64, 63, 64, 66, 68, 67, 69, 70, 71, 72, 72, 129, 134, 140;
+		"The Coral Sanctum", "The Briarwood";
+	setarray $@A3MinLevel, 0, 57, 58, 60, 59, 61, 63, 64, 63, 66, 67, 68, 69, 70, 125, 130, 135, 58;
+	setarray $@A3MaxLevel, 0, 60, 62, 64, 63, 64, 66, 68, 67, 69, 70, 71, 72, 72, 129, 134, 140, 63;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): the
 	// Tidefall opens with the Valkyrie Queen's, and the Coral Sanctum with The Sanctum Bells.
 	setarray $@A3Unlock[14], 90404, 90404, 93011;
 	setarray $@A3WaypointMaps$, "a3_camp", "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest",
 		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03", "a3_tide01", "a3_tide02",
-		"a3_shrine";
-	setarray $@A3WaypointX, 132, 215, 42, 52, 190, 366, 254, 36, 74, 281, 157, 148, 132, 100, 210, 74, 30;
-	setarray $@A3WaypointY, 83, 336, 30, 22, 371, 277, 244, 145, 363, 56, 39, 264, 189, 192, 358, 363, 30;
+		"a3_shrine", "a3_fild06";
+	setarray $@A3WaypointX, 132, 215, 42, 52, 190, 366, 254, 36, 74, 281, 157, 148, 132, 100, 210, 74, 30, 186;
+	setarray $@A3WaypointY, 83, 336, 30, 22, 371, 277, 244, 145, 363, 56, 39, 264, 189, 192, 358, 363, 30, 24;
 	end;
 }
 
@@ -454,6 +470,7 @@ a3_dun03,104,189,4	duplicate(Waypoint)	Waypoint#213	1_JOURNEY_STONE_D,3,3
 a3_tide01,214,358,4	duplicate(Waypoint)	Waypoint#214	1_JOURNEY_STONE_F,3,3
 a3_tide02,77,361,4	duplicate(Waypoint)	Waypoint#215	1_JOURNEY_STONE_F,3,3
 a3_shrine,28,32,4	duplicate(Waypoint)	Waypoint#216	1_JOURNEY_STONE_D,3,3
+a3_fild06,188,26,4	duplicate(Waypoint)	Waypoint#217	1_JOURNEY_STONE_F,3,3
 
 //===== Vinehaven ============================================
 // Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups near the south gate: the

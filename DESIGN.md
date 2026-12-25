@@ -1502,16 +1502,14 @@ to the next, so a new player always knows where to go and never has to look up a
   nameboards on the coast, in the cove and on the isle (zeny and a Socket Shard) and three hymn stones whose words,
   spoken in order, open a reliquary below the Tyrant's throne (a unique, once per account). Every giver but the
   Bounty Board stands by a waypoint on its own map.
-- Strangler's Path (levels 57 to 60) has eight monsters of its own, each with a card: Vine Iguanas that strike with
-  earth, Leafcat Stalkers that strike twice, Quillbacks that pierce armor, Canopy Beetles that stun, Thornroses that
-  strike twice and strike with wind, Mandrake Shriekers that silence but never move, Strangler Vines that poison and
-  hold their prey in place, and Bramble Bears that stun and strike twice. The Strangler Vine and Bramble Bear cards
-  are the Path's chase cards, and the Vine Iguana, Leafcat Stalker and Thornrose cards make the Path Strider set.
-  The Path's monsters also drop Quill Barbs, Mandrake Sap and Canopy Carapaces, which Arrow Crafting turns into Sharp
-  Arrows, Silence Arrows and Stun Arrows. Seven uniques drop only on the Path: Vinescale Boots from the Vine Iguanas,
-  the Stalker's Stiletto from the Leafcat Stalkers, the Quillshot Bow from the Quillbacks, the Carapace Buckler from
-  the Canopy Beetles, the Thornrose Ring from the Thornroses, the Shrieking Root Necklace from the Mandrake Shriekers
-  and the Bramblehide Manteau from the Bramble Bears.
+- Strangler's Path (levels 57 to 60) has six monsters of its own, each with a card: Vine Iguanas that strike with earth,
+  Leafcat Stalkers that strike twice, Canopy Beetles that stun, Mandrake Shriekers that silence but never move, Strangler
+  Vines that poison and hold their prey in place, and Bramble Bears that stun and strike twice. The Strangler Vine and
+  Bramble Bear cards are the Path's chase cards, and the Vine Iguana and Leafcat Stalker cards make the Path Strider set with
+  the Thornrose card from the Briarwood. The Path's monsters also drop Mandrake Sap and Canopy Carapaces, which Arrow
+  Crafting turns into Silence Arrows and Stun Arrows. Five uniques drop only from its ordinary monsters: Vinescale Boots from
+  the Vine Iguanas, the Stalker's Stiletto from the Leafcat Stalkers, the Carapace Buckler from the Canopy Beetles, the
+  Shrieking Root Necklace from the Mandrake Shriekers and the Bramblehide Manteau from the Bramble Bears.
 - On Strangler's Path (npc/custom/strangler.txt, #254) thorn walls grow across the paths, most often behind somebody who
   has just walked one: every 3 minutes, for 10 minutes each, and never more than four. Each is checked against the 16
   crossings and the 19 paths between them, so every crossing can always be reached. Any thorn hit five times brings the
@@ -1527,6 +1525,16 @@ to the next, so a new player always knows where to go and never has to look up a
 - Lights in the Green (93016 to 93018) is the first of Act 3's stories, one to a map, next to the Shaman's quests. Somebody
   who signs "B." and seals with an open ledger pays for much of what goes wrong in the act. Each seal a character finds puts
   a note in their quest log (A3Seals, F_LedgerSeal in act3_quests.txt), and no quest needs one.
+- The Briarwood (levels 58 to 63, #262, npc/custom/briarwood.txt) lies between Strangler's Path and the Webwood and took the
+  Path's Quillbacks, whose Quill Barbs Arrow Crafting turns into Sharp Arrows, and its Thornroses, 40 of each, with 25
+  Webwood Centipedes, 25 Silkflies and 20 Lichenback Tortoises. The Quillshot Bow and the Thornrose Ring drop here. Every
+  tenth monster a character kills (A3Briar) grows a 5x5 patch of thorns where it fell, for 20 seconds: 8% of an ordinary
+  monster's HP a second, 4% of an elite's, 2% of the boss's and 3% of a player's. Its kills are the player's (unitdamage)
+  but count toward nobody's next patch, or one would feed the next. Six patches at most, and none within 6 cells of a gate, an
+  NPC or a cache.
+- Briarking Hob, every 10 minutes, grows patches of his own under players and heals in them. A Way Through (93022) follows
+  five ribbons to him, and opens Linnet's cut between the two gates for good. Quills for the Quiver (93023) opens her Briar
+  Arrows.
 - The Rootdeep (levels 58 to 64) has eight monsters of its own across its two floors, each with a card: Root
   Weevils that strike with earth, Rootborers that pierce and break armor, Blindroot Moles that blind, Rot Nymphs that
   put their prey to sleep and curse it, Lost Diggers that stun, Root Gnomes that cast Earth Spike, Bloodroots that

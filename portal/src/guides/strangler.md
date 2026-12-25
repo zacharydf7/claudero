@@ -3,8 +3,8 @@
 The jungle south of Vinehaven, for levels 57 to 60, and the way into the rest of Act 3. Its paths run between sixteen
 clearings, and it closes them behind you.
 
-The way in from Vinehaven is in the north. The way south, through a glade, leads to the Deep Jungle. Almost everything here
-is Earth, so bring Fire.
+The way in from Vinehaven is in the north. The way south, through a glade, leads to the Deep Jungle, and the one in the
+northeast to [the Briarwood](/guide/briarwood). Almost everything here is Earth, so bring Fire.
 
 ## The overgrowth
 
@@ -40,7 +40,7 @@ The first three here wait out of sight, and nothing can hurt them until they com
   2 seconds if you're still that close, and then it leaves you alone for 15.
 - **Bramble Bears** live in the dens in the northeast. An elite one rears up every 12 seconds, and 2 seconds later its paw
   takes 12% of your Max HP if you're in front of it.
-- **Vine Iguanas** are everywhere, and they only bite. There are a few Quillbacks and Thornroses among them too.
+- **Vine Iguanas** are everywhere, and they only bite.
 
 You can't fully dodge the Leafcat Stalkers, Strangler Vines and Bramble Bears, however high your FLEE is.
 
@@ -96,3 +96,5 @@ Two caches in dead ends open once for each character.
   the boots 30 Mandrake Sap, 25 Quill Barbs and 1 Nectar.
 - **Thornhide Mantle:** 3 Briarhide Thorns, one from each Briarhide, 20 Canopy Carapaces and 15 Quill Barbs.
 - **Shadowfang Claws,** a katar: 3 Shadow Fangs, one from each Green Shadow, 20 Mandrake Sap and 15 Quill Barbs.
+
+Quill Barbs come from the Quillbacks and Thornroses in [the Briarwood](/guide/briarwood).

@@ -15734,7 +15734,7 @@ Body:
       - Item: Fruit_Shell
         Rate: 100
       - Item: Witherless_Rose
-        Rate: 100
+        Rate: 20
       - Item: Elunium_Stone
         Rate: 100
       - Item: Arrow_Of_Shadow
@@ -16023,6 +16023,54 @@ Body:
       IgnoreMisc: true
       StatusImmune: true
       KnockBackImmune: true
+  # The Briarwood's boss (npc/custom/briarwood.txt has what he does).
+  - Id: 31723
+    AegisName: A3_BRIARKING_HOB
+    Name: Briarking Hob
+    Level: 64
+    Hp: 115000
+    BaseExp: 5000
+    JobExp: 3900
+    Attack: 186
+    Attack2: 24
+    Defense: 90
+    MagicDefense: 20
+    Str: 46
+    Agi: 30
+    Vit: 60
+    Int: 20
+    Dex: 60
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Medium
+    Race: Plant
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1200
+    AttackMotion: 840
+    ClientAttackMotion: 360
+    DamageMotion: 360
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Hobs_Crown_Thorn
+        Rate: 10000
+      - Item: Elunium
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Thornrose_Ring
+        Rate: 300
+      - Item: Quill_Barb
+        Rate: 10000
+      - Item: Briarking_Hob_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Briarkings_Circlet
+        Rate: 100
   # The Rootdeep (npc/custom/act3.txt): its own monsters for levels 58 to 64, the things that live and rot
   # among the jungle's roots (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31262
@@ -16946,7 +16994,7 @@ Body:
       - Item: Worm_Peelings
         Rate: 9000
       - Item: Short_Leg
-        Rate: 5335
+        Rate: 3000
       - Item: Solid_Shell
         Rate: 2500
       - Item: Zargon
@@ -17038,7 +17086,7 @@ Body:
     Ai: 04
     Drops:
       - Item: Cyfar
-        Rate: 5335
+        Rate: 2000
       - Item: Yellow_Herb
         Rate: 3500
       - Item: Orange

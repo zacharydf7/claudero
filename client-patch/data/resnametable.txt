@@ -4159,6 +4159,10 @@ a5_cast.rsw#bl_lava.rsw#
 a5_cast.gat#bl_lava.gat#
 a5_cast.gnd#bl_lava.gnd#
 유저인터페이스\map\a5_cast.bmp#유저인터페이스\map\bl_lava.bmp#
+a3_fild06.rsw#hero_out1.rsw#
+a3_fild06.gat#hero_out1.gat#
+a3_fild06.gnd#hero_out1.gnd#
+유저인터페이스\map\a3_fild06.bmp#유저인터페이스\map\hero_out1.bmp#
 a5_rift3_00.rsw#gw_fild01.rsw#
 a5_rift3_00.gat#gw_fild01.gat#
 a5_rift3_00.gnd#gw_fild01.gnd#

@@ -89,6 +89,7 @@ AREAS = [
     (2, 'Whistling Spires', 'Featherfoot', ['a2_fild06'], ('flee', None, 4)),
     (2, 'The Bitter Wells', 'Well-Wisher', ['a2_fild07'], ('subele', 'Poison', 4)),
     (2, "The Kings' Road", 'Road Warden', ['a2_fild08'], ('subrace', 'Undead', 4)),
+    (3, 'The Briarwood', 'Briarwalker', ['a3_fild06'], ('subrace', 'Plant', 4)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

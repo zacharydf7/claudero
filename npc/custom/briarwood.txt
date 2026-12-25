@@ -1,0 +1,626 @@
+//===== The Briarwood =======================================
+//= What happens in the Briarwood (a3_fild06, act3.txt, #262), a wood that grows in the shape of one tree, between
+//= Strangler's Path at its roots and the Webwood at its crown:
+//= - Thornbursts: every tenth monster a player kills brings up thorns where it fell. They hurt monsters and players.
+//= - Briarking Hob, who grows thorns of his own and heals in them.
+//= - Ranger Linnet: A Way Through (93022), which opens her cut for good, and Quills for the Quiver (93023). She makes
+//=   Briar Arrows and Briarking's Circlet.
+//= - Two caches that open once for each character.
+//============================================================
+
+//===== The map ==============================================
+-	script	Briarwood	-1,{
+OnInit:
+	.Map$ = "a3_fild06";
+	// The thorns. Patches 0 to 5 are the players', 6 and 7 Hob's. F_BriarKill plants the players': $@BriarX[] and
+	// $@BriarY[] are the middle, $@BriarAt[] is when the patch comes up, $@BriarTill[] when it withers, 0 for a free one,
+	// and $@BriarBy[] the account ID of the player whose kills it makes. .Shown[] is whether its thorns are up.
+	.Patches = 8;
+	for (.@p = 0; .@p < .Patches; .@p++) {
+		$@BriarTill[.@p] = 0;
+		callsub S_Wither, .@p;
+	}
+	$@BriarFor = 20;	// seconds
+	$@BriarHurts = false;	// true while the thorns kill, which counts toward nobody's next ten
+	// Where none come up within 6 cells: the gates, Linnet and the ends of her cut, the waypoint and the caches
+	setarray $@BriarFreeX, 184, 155, 178, 173, 148, 188, 249, 35;
+	setarray $@BriarFreeY, 20, 318, 34, 30, 316, 26, 21, 55;
+	// Percent of Max HP a second
+	.MobHurt = 8;
+	.EliteHurt = 4;
+	.HobHurt = 2;
+	.Hurt = 3;
+	// Briarking Hob
+	.HobEvery = 12;
+	.HobFor = 15;	// seconds his thorns stay
+	.HobBurst = 10;	// percent of Max HP
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.Now = gettimetick(2);
+	callsub S_Hob;
+	for (.@p = 0; .@p < .Patches; .@p++) {
+		if (!$@BriarTill[.@p])
+			continue;
+		.@by = $@BriarBy[.@p];
+		.@map$ = "";
+		if (.@by)
+			getmapxy .@map$, .@x, .@y, BL_PC, .@by;
+		if (.Now >= $@BriarTill[.@p] || .@by && .@map$ != .Map$) {
+			$@BriarTill[.@p] = 0;
+			callsub S_Wither, .@p;
+			continue;
+		}
+		if (.Now < $@BriarAt[.@p])
+			continue;
+		if (!.Shown[.@p])
+			callsub S_Rise, .@p;
+		if (.@by)
+			callsub S_HurtMobs, .@p, .@by;
+		callsub S_HurtPlayers, $@BriarX[.@p], $@BriarY[.@p];
+	}
+	end;
+
+// S_Rise <patch>: its thorns come up in the middle and at the four corners, except inside a tree.
+S_Rise:
+	.@p = getarg(0);
+	.Shown[.@p] = true;
+	for (.@i = 0; .@i < 5; .@i++) {
+		.@x = $@BriarX[.@p] + (.@i ? (.@i % 2 ? 2 : -2) : 0);
+		.@y = $@BriarY[.@p] + (.@i ? (.@i > 2 ? 2 : -2) : 0);
+		if (!checkcell(.Map$, .@x, .@y, cell_chkpass))
+			continue;
+		movenpc "#bwthorn" + .@p + .@i, .@x, .@y;
+		enablenpc "#bwthorn" + .@p + .@i;
+	}
+	return;
+
+S_Wither:
+	.Shown[getarg(0)] = false;
+	for (.@i = 0; .@i < 5; .@i++)
+		disablenpc "#bwthorn" + getarg(0) + .@i;
+	return;
+
+// S_HurtMobs <patch>, <account ID>: a second of a patch for the monsters in it. What it kills is that player's.
+S_HurtMobs:
+	.@x = $@BriarX[getarg(0)];
+	.@y = $@BriarY[getarg(0)];
+	.@n = getareaunits(BL_MOB, .Map$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, .@gids);
+	$@BriarHurts = true;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_DMGIMMUNE])
+			continue;
+		attachrid getarg(1);
+		unitdamage .@gids[.@i], .@mob[UMOB_MAXHP] / 100 *
+			(.@mob[UMOB_MOBID] == 31723 ? .HobHurt : .@mob[UMOB_ELITE] == 1 ? .EliteHurt : .MobHurt);
+	}
+	$@BriarHurts = false;
+	detachrid;
+	return;
+
+// S_HurtPlayers <x>, <y>: a second for whoever stands in the thorns around the point, once however many patches overlap.
+S_HurtPlayers:
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - 2, getarg(1) - 2, getarg(0) + 2, getarg(1) + 2, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (!Hp || @briared == .Now) {
+			detachrid;
+			continue;
+		}
+		if (@briared < .Now - 5)
+			dispbottom "You're standing in the thorns. They don't care whose side you're on.", 0xFFAA66;
+		@briared = .Now;
+		percentheal -.Hurt, 0;
+		detachrid;
+	}
+	return;
+
+//===== Briarking Hob
+// - Every .HobEvery seconds he stamps, and two seconds later thorns burst up where one player stood, and stay.
+// - In his own thorns he heals 1% of his HP a second. The players' hurt him.
+// - At half HP, once a fight, two Thornroses come.
+S_Hob:
+	.@last = .Hob;
+	.Hob = callfunc("F_Boss", .Map$, 31723, .@last);
+	if (.Hob)
+		getunitdata .Hob, .@mob;
+	if (.Hob != .@last || .@mob[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		callsub S_HobRests;
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	for (.@p = 6; .@p < .Patches; .@p++) {
+		if (!.Shown[.@p] || .@mob[UMOB_HP] == .@mob[UMOB_MAXHP] ||
+			distance(.@mob[UMOB_X], .@mob[UMOB_Y], $@BriarX[.@p], $@BriarY[.@p]) > 2)
+			continue;
+		.@full = .@mob[UMOB_MAXHP];
+		.@heal = .@mob[UMOB_HP] + .@full / 100;
+		setunitdata .Hob, UMOB_HP, min(.@heal, .@full);
+		specialeffect EF_HEAL, AREA, "#bwthorn" + .@p + "0";
+		break;
+	}
+	if (.@mob[UMOB_TARGETID])
+		.HobBeat++;
+	if (.StampAt) {
+		if (.Now < .StampAt)
+			return;
+		.StampAt = 0;
+		callfunc "F_Burst", .Map$, .StampX, .StampY, 2, .HobBurst, "Thorns burst up under your feet. When Briarking Hob " +
+			"stamps, step away from where you stand.";
+		.@p = 6 + (.HobBeat / .HobEvery) % 2;
+		callsub S_Wither, .@p;
+		$@BriarX[.@p] = .StampX;
+		$@BriarY[.@p] = .StampY;
+		$@BriarBy[.@p] = 0;
+		$@BriarAt[.@p] = .Now;
+		$@BriarTill[.@p] = .Now + .HobFor;
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID]) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+			callsub S_HobRests;
+		return;
+	}
+	if (!.Called && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2) {
+		.Called = true;
+		unittalk .Hob, "Briarking Hob : My court! To your king!";
+		callfunc "F_BroodCall", .Hob, .Map$, 31258, 2;
+	}
+	if (.HobBeat % .HobEvery != 4)
+		return;
+	.@who = callfunc("F_Living", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 14);
+	if (!.@who)
+		return;
+	getmapxy .@m$, .StampX, .StampY, BL_PC, .@who;
+	.StampAt = .Now + 2;
+	unittalk .Hob, "Briarking Hob : *stamps his foot*";
+	movenpc "#bwspot", .StampX, .StampY;
+	specialeffect EF_LOCKON, AREA, "#bwspot";
+	return;
+
+// S_HobRests: he's gone, or whole again with nobody to fight.
+S_HobRests:
+	.HobBeat = .StampAt = .Called = 0;
+	for (.@p = 6; .@p < .Patches; .@p++)
+		if ($@BriarTill[.@p])
+			$@BriarTill[.@p] = .Now;
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	callfunc "F_BriarMarks";
+	if (@briarwood)
+		end;
+	@briarwood = true;
+	addtimer rand(240, 420) * 1000, "Briarwood::OnMoment";
+	end;
+
+// OnMoment: a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@briarwood = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "Briarwood::OnMoment";
+	if (!Hp)
+		end;
+	switch (rand(5)) {
+	case 0:
+		dispbottom "Something creaks under the path, a long way down, and stops when you do.", 0x9ED877;
+		break;
+	case 1:
+		dispbottom "A Quillback rustles past without looking up. It has somewhere to be.", 0x9ED877;
+		break;
+	case 2:
+		dispbottom "A strip of green cloth flutters between the trees. When you look again, it's a leaf.", 0x9ED877;
+		break;
+	case 3:
+		dispbottom "There's a boot in the brambles. The brambles have been through its pockets.", 0x9ED877;
+		break;
+	case 4:
+		dispbottom "Somebody small is singing, badly, about being king.", 0x9ED877;
+		break;
+	}
+	end;
+}
+// Where Hob's thorns are about to come up, and the thorns: the patch's number, then the thorn's
+a3_fild06,1,1,0	script	#bwspot	HIDDEN_NPC,{
+	end;
+}
+a3_fild06,1,1,0	script	#bwthorn00	4_CREEPER,{
+	end;
+}
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn01	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn02	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn03	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn04	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn10	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn11	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn12	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn13	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn14	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn20	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn21	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn22	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn23	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn24	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn30	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn31	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn32	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn33	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn34	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn40	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn41	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn42	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn43	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn44	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn50	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn51	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn52	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn53	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn54	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn60	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn61	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn62	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn63	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn64	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn70	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn71	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn72	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn73	4_CREEPER
+a3_fild06,1,1,0	duplicate(#bwthorn00)	#bwthorn74	4_CREEPER
+
+// F_BriarMarks: the attached player's marks on the map: the first of the ribbons (93022), which leads to the rest, and
+// the Quillbacks' nests that still have quills in them (93023).
+function	script	F_BriarMarks	{
+	if (strcharinfo(3) != "a3_fild06")
+		return;
+	viewpoint checkquest(93022) == 1 && !A3Ribbons ? 1 : 2, 207, 38, 300, 0xFFD27F;
+	setarray .@x, 91, 54, 136, 138;
+	setarray .@y, 81, 156, 140, 200;
+	for (.@i = 0; .@i < 4; .@i++)
+		viewpoint checkquest(93023) == 1 && (A3Quills >> .@i * 3 & 7) < 7 ? 1 : 2, .@x[.@i], .@y[.@i], 301 + .@i, 0xFFD27F;
+	return;
+}
+
+// F_BriarKill (a kill hook, killhook.txt): the killer's count toward the next patch of thorns (A3Briar, 10 at most), and
+// Hob's crown, for everybody who helped and is looking for it.
+function	script	F_BriarKill	{
+	if (getarg(0) == 31723) {
+		for (.@i = 0; .@i < getarg(5); .@i++) {
+			attachrid getelementofarray(getarg(4), .@i);
+			if (checkquest(93022) != 1 || A3Ribbons != 5)
+				continue;
+			A3Ribbons = 6;
+			dispbottom "A Way Through: you untie the sixth ribbon from Hob's crown. Take it to Ranger Linnet.", 0x9ED877;
+			questinfo_refresh;
+		}
+		return;
+	}
+	if ($@BriarHurts || strcharinfo(3) != "a3_fild06" || !getarg(1))
+		return;
+	if (A3Briar < 10) {
+		A3Briar++;
+		showscript "Thorns: " + A3Briar + " of 10", getcharid(3), SELF;
+	}
+	if (A3Briar < 10)
+		return;
+	for (.@i = 0; .@i < getarraysize($@BriarFreeX); .@i++) {
+		if (distance(getarg(1), getarg(2), $@BriarFreeX[.@i], $@BriarFreeY[.@i]) > 8)
+			continue;
+		dispbottom "The ground creaks, but nothing grows here. Your next kill farther away will bring up the thorns.",
+			0x9ED877;
+		return;
+	}
+	.@p = -1;
+	for (.@i = 0; .@i < 6; .@i++)
+		if (!$@BriarTill[.@i])
+			.@p = .@i;
+	if (.@p < 0) {
+		dispbottom "The ground creaks, but it has no thorns left to give. Your next kill will try again.", 0x9ED877;
+		return;
+	}
+	A3Briar = 0;
+	$@BriarX[.@p] = getarg(1);
+	$@BriarY[.@p] = getarg(2);
+	$@BriarBy[.@p] = getcharid(3);
+	$@BriarAt[.@p] = gettimetick(2) + 1;
+	$@BriarTill[.@p] = $@BriarAt[.@p] + $@BriarFor;
+	soundeffectall "se_creak01.wav", 0, "a3_fild06", getarg(1) - 14, getarg(2) - 14, getarg(1) + 14,
+		getarg(2) + 14;
+	dispbottom "The ground creaks where it fell. Step back, and bring the next ones through here.", 0x9ED877;
+	return;
+}
+
+//===== Ranger Linnet ========================================
+// A Way Through (93022): five ribbons in order (A3Ribbons, how many the character has read), the first marked and each
+// saying where the next is, then Hob's crown (A3Ribbons 6). It opens her cut (F_BriarCut). Quills for the Quiver (93023):
+// three quills from each of four nests, a bit for each quill in A3Quills. She makes Briar Arrows from then on.
+a3_fild06,178,34,5	script	Ranger Linnet#bw	4_F_IRIS,{
+	mes "[Ranger Linnet]";
+	if (checkquest(93022) == 1 && A3Ribbons == 6) {
+		callfunc "F_SideDone", 93022, "#BriarLegacy", 1, 300, "A Way Through";
+		callfunc "F_ClueNotes", 97048, false;
+		callfunc "F_QuestReward", 93022, 57, 64;
+		getexp 120000, 96000;
+		questinfo_refresh;
+		mes "^777777She takes the ribbon, and then she reads the last note. Twice.^000000 ^0000FFOver the edge^000000? Of " +
+			"the white stone?";
+		mes "There's a ^0000FFledge^000000 under it, and a way down the back. I found it years ago, with somebody's lunch " +
+			"on it. ^777777It takes her a moment to stop laughing.^000000 That was ^0000FFPell's^000000 lunch. Pell got " +
+			"^0000FFout^000000!";
+		next;
+		mes "[Ranger Linnet]";
+		mes "Right. That's worth something to me, so here's something back. I have a ^0000FFcut^000000, straight up the " +
+			"trunk, from here to the white stone. Ten years of work, and four people know about it. You're the fourth.";
+		mes "Ask me, or use the ^0000FFmarkers^000000. There's one at each end.";
+		close;
+	}
+	if (checkquest(93023) == 1 && A3Quills == 4095) {
+		callfunc "F_SideDone", 93023, "#BriarLegacy", 2, 100, "Quills for the Quiver";
+		getexp 58000, 46000;
+		getitem 60686, 100;	// Briar Arrow
+		questinfo_refresh;
+		mes "Twelve, and they're all straight. You'd be amazed what people bring me. Somebody brought me a " +
+			"^0000FFhedgehog^000000.";
+		mes "Here's your first ^0000FFhundred^000000. Bring me ^0000FF2 Quill Barbs^000000 whenever you want another. " +
+			"They're heavy, they smell like a hole in the ground, and things with ^0000FFwind^000000 in them hate them.";
+		close;
+	}
+	.@way = checkquest(93022);
+	.@quills = checkquest(93023);
+	if (.@way == 1)
+		mes A3Ribbons == 5 ? "Hob has the last one? In his ^0000FFhat^000000? ^777777(He holds court in the clearing in " +
+			"the east.)^000000 Get it back." : A3Ribbons ? "You've read ^0000FF" + A3Ribbons + "^000000 of the 5. What " +
+			"the last one said is in your ^0000FFlog^000000. Pell never said a thing twice." : "The first one's just " +
+			"^0000FFeast^000000 of the gate, and it's on your map. After that you're on your own, with Pell.";
+	else
+		mes "Look at your feet. Now look at mine. Mine are where I put them, and that's the whole trick to this place.";
+	next;
+	switch (select("What comes up out of the ground?", .@way == 2 ? "Take me through your cut" : .@way == -1 &&
+		BaseLevel >= 56 ? "A Way Through" : "", .@quills == 1 || .@quills == -1 && BaseLevel >= 56 ?
+		"Quills for the Quiver" : "", .@quills == 2 ? "Briar Arrows (100 for 2 Quill Barbs)" : "",
+		"Can you do anything with Hob's crown?", "Goodbye")) {
+	case 1:
+		mes "[Ranger Linnet]";
+		mes "On ^0000FFStrangler's Path^000000 the thorns grow behind you and shut the door. They're after your " +
+			"^0000FFtime^000000. In here they come up where something ^0000FFdies^000000, and they're after " +
+			"^0000FFblood^000000.";
+		mes "Every ^0000FFtenth^000000 thing you kill. The ground creaks, and a moment later there's a patch of them " +
+			"right where it fell, for twenty seconds.";
+		next;
+		mes "[Ranger Linnet]";
+		mes "They hurt you a little. They hurt everything else a ^0000FFlot^000000. So count, and choose where number ten " +
+			"lands, and then walk the next lot through it. The kills are ^0000FFyours^000000.";
+		mes "Only don't stand there admiring it.";
+		close;
+	case 2:
+		if (.@way == 2) {
+			callfunc "F_BriarCut", true;
+			close;
+		}
+		mes "[Ranger Linnet]";
+		mes "Walk far enough and you'll see it: this whole wood is ^0000FFone tree^000000. Roots down here, a trunk, " +
+			"branches, and a white stone at the very top. The way to the ^0000FFWebwood^000000 is up there.";
+		mes "Another ranger went looking for it before me. ^0000FFPell^000000. Tied a ^0000FFgreen ribbon^000000 at every " +
+			"turn, with a note, so I could follow. Then the notes stopped, and so did Pell.";
+		next;
+		mes "[Ranger Linnet]";
+		mes "I've cut my own way up since. I never found out how Pell's ^0000FFended^000000. Every time I get close, I " +
+			"remember something I have to do back here.";
+		mes "^777777(" + callfunc("F_PowerLine", 58, 63, callfunc("F_MapPower", "a3_fild06", 58, 63)) + ")^000000";
+		next;
+		if (select("I'll follow the ribbons:Not now") == 2)
+			close;
+		setquest 93022;
+		callfunc "F_BriarMarks";
+		questinfo_refresh;
+		mes "[Ranger Linnet]";
+		mes "The first is just ^0000FFeast^000000 of the gate. I can see it from here. I've been able to see it from here " +
+			"for ^0000FFten years^000000.";
+		close;
+	case 3:
+		mes "[Ranger Linnet]";
+		if (.@quills == 1) {
+			mes "You have ^0000FF" + callfunc("F_BitCount", A3Quills) + "^000000 of the 12. The nests are on your map. If the " +
+				"owner's ^0000FFhome^000000, deal with that first.";
+			close;
+		}
+		mes "Quillbacks shed. They line their ^0000FFnests^000000 with it, three good ones to a nest if you're lucky. A " +
+			"shed quill flies straighter than anything I can whittle.";
+		mes "There are ^0000FFfour^000000 nests I know of. I need ^0000FF12 quills^000000. You can't rob one while a " +
+			"Quillback's close by. Well, you can. ^0000FFOnce^000000.";
+		mes "^777777(" + callfunc("F_PowerLine", 58, 63, callfunc("F_MapPower", "a3_fild06", 58, 63)) + ")^000000";
+		next;
+		if (select("I'll get your quills:Not now") == 2)
+			close;
+		setquest 93023;
+		callfunc "F_BriarMarks";
+		questinfo_refresh;
+		mes "[Ranger Linnet]";
+		mes "They're on your map. Mind your fingers.";
+		close;
+	case 4:
+		.@arrow = 60686;
+		.@barbs$ = "60102 2";
+		if (callfunc("F_TradeFor", "Ranger Linnet", .@arrow, .@barbs$, 100) < 0)
+			close;
+		getitem 60686, 100;	// Briar Arrow
+		mes "[Ranger Linnet]";
+		mes "A hundred. Don't count them, I did.";
+		close;
+	case 5:
+		mes "[Ranger Linnet]";
+		mes "It isn't a crown. It's a ^0000FFbramble^000000 that he's talked into it. But the thorns on it remember what " +
+			"they're for, and with ^0000FFthree^000000 I could make something that hits back.";
+		next;
+		if (callfunc("F_TradeFor", "Ranger Linnet", .Gear, .Recipe$) < 0)
+			close;
+		callfunc "F_GetUnique", 61660;	// Briarking's Circlet
+		mes "[Ranger Linnet]";
+		mes "There. Long live you. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	close;
+
+OnInit:
+	setarray .Gear, 61660;	// Briarking's Circlet
+	setarray .Recipe$, "60685 3 60102 20 60103 15";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 56 && (checkquest(93022) == -1 || checkquest(93023) == -1)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93022) == 1 && A3Ribbons >= 6 || checkquest(93023) == 1 && " +
+		"A3Quills == 4095";
+	end;
+}
+
+// F_BriarCut <up>: Linnet's cut takes the attached player from the roots to the crown, or back down.
+function	script	F_BriarCut	{
+	if (getarg(0))
+		warp "a3_fild06", 150, 314;
+	else
+		warp "a3_fild06", 175, 31;
+	return;
+}
+
+// The two ends of the cut
+-	script	BriarCut	-1,{
+	.@up = strnpcinfo(2) == "bw0";
+	if (checkquest(93022) != 2) {
+		dispbottom "A notch in a sapling, an old one. If it means anything, it doesn't mean it to you.", 0x9ED877;
+		end;
+	}
+	if (select(.@up ? "Take Linnet's cut to the white stone" : "Take Linnet's cut down to the roots", "Stay here") == 1)
+		callfunc "F_BriarCut", .@up;
+	close;
+}
+a3_fild06,173,30,4	duplicate(BriarCut)	Linnet's Cut#bw0	4_CH1_BRANCH
+a3_fild06,148,316,4	duplicate(BriarCut)	Linnet's Cut#bw1	4_CH1_BRANCH
+
+//===== The ribbons ==========================================
+// Numbered in the order they're found. Clue notes 97044 to 97048 keep what each says about the next.
+-	script	GreenRibbon	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(93022) != 1 || A3Ribbons != .@k) {
+		dispbottom checkquest(93022) == 1 && A3Ribbons < .@k ? "A green ribbon with a note folded into the knot. It goes " +
+			"on from one you haven't found yet." : "A green ribbon, tied with the ugliest knot you've ever seen.", 0x9ED877;
+		end;
+	}
+	A3Ribbons++;
+	if (.@k)
+		callfunc "F_ClueNotes", 97043 + .@k, false;
+	callfunc "F_ClueNotes", 97044 + .@k, true;
+	mes "[Green Ribbon]";
+	mes .Note$[.@k];
+	mes "^777777Ribbons: " + A3Ribbons + " of 5. It's in your log.^000000";
+	callfunc "F_BriarMarks";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	setarray .Note$,
+		"\"Linnet: if you're reading this, you came after me, and I owe you a drink. I'm going up the ^0000FFeastern^000000 " +
+			"side. Where the path splits and walks all the way around a ^0000FFhole^000000, there's the next one.\"",
+		"\"Don't look into it, it looks back. I followed the branch west from there. It ^0000FFcurls in on itself^000000 " +
+			"like a finger telling you to come here, and stops. So did I. Next one's at the ^0000FFtip^000000.\"",
+		"\"Wrong branch. Right idea: they all end up in the same place, a ^0000FFcross of white stone^000000 with four " +
+			"arms. I don't like standing on it. I'm a few steps down the branch on its ^0000FFwestern^000000 side.\"",
+		"\"There's somebody behind me. Small. He ^0000FFsings^000000. I'm going up over the ^0000FFlong bridge^000000 to " +
+			"the round stone at the very ^0000FFtop^000000, because there's only one way onto it.\"",
+		"\"There's only one way ^0000FFoff^000000 it, too. He says he's the king, and he wants a tribute. I gave him my " +
+			"last ribbon and he tied it in his ^0000FFcrown^000000. He's gone back to his court, the clearing in the " +
+			"^0000FFeast^000000, down by the roots. I'm going the other way, over the edge. Don't follow me. Get the " +
+			"ribbon back if you can. P.\"";
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93022) == 1 && !A3Ribbons && " + charat(strnpcinfo(2), 2) +
+			" == 0";
+	end;
+}
+a3_fild06,207,38,4	duplicate(GreenRibbon)	Green Ribbon#bw0	4_CH1_BRANCH
+a3_fild06,247,163,4	duplicate(GreenRibbon)	Green Ribbon#bw1	4_CH1_BRANCH
+a3_fild06,184,182,4	duplicate(GreenRibbon)	Green Ribbon#bw2	4_CH1_BRANCH
+a3_fild06,142,245,4	duplicate(GreenRibbon)	Green Ribbon#bw3	4_CH1_BRANCH
+a3_fild06,159,312,4	duplicate(GreenRibbon)	Green Ribbon#bw4	4_CH1_BRANCH
+
+//===== The Quillbacks' nests ================================
+// Three quills to a nest, two seconds each, and none while a Quillback is within 5 cells.
+-	script	QuillNest	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2)) * 3;
+	if (checkquest(93023) != 1 || (A3Quills >> .@k & 7) == 7) {
+		dispbottom "A nest of brambles and old leaves, very neatly made.", 0x9ED877;
+		end;
+	}
+	for (.@i = 0; .@i < 3; .@i++) {
+		if (A3Quills & 1 << .@k + .@i)
+			continue;
+		if (callsub(S_Home)) {
+			dispbottom "There's a Quillback right there, and it knows exactly what you're doing. Deal with it first.",
+				0x9ED877;
+			end;
+		}
+		progressbar "0x9ED877", 2;
+		if (callsub(S_Home)) {
+			dispbottom "A Quillback has come home, and it's sitting on them. Deal with it first.", 0x9ED877;
+			end;
+		}
+		A3Quills |= 1 << .@k + .@i;
+		.@n = callfunc("F_BitCount", A3Quills);
+		showscript "Quills: " + .@n + " of 12", getcharid(3), SELF;
+		dispbottom "One good, straight quill. Quills: " + .@n + " of 12." + (.@n < 12 ? "" : " Linnet is by the south " +
+			"gate."), 0x9ED877;
+	}
+	callfunc "F_BriarMarks";
+	questinfo_refresh;
+	end;
+
+// S_Home: whether a living Quillback is within 5 cells of the nest.
+S_Home:
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31256 && .@mob[UMOB_HP] > 0)
+			return true;
+	}
+	return false;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93023) == 1 && (A3Quills >> " +
+			atoi(charat(strnpcinfo(2), 2)) * 3 + " & 7) < 7";
+	end;
+}
+a3_fild06,91,81,4	duplicate(QuillNest)	Quillback Nest#bw0	4_FAIRYDEADLEAF
+a3_fild06,54,156,4	duplicate(QuillNest)	Quillback Nest#bw1	4_FAIRYDEADLEAF
+a3_fild06,136,140,4	duplicate(QuillNest)	Quillback Nest#bw2	4_FAIRYDEADLEAF
+a3_fild06,138,200,4	duplicate(QuillNest)	Quillback Nest#bw3	4_FAIRYDEADLEAF
+
+//===== The caches ===========================================
+// Two chests that open once for each character (A3BriarCache, a bit for each, the number after #bw).
+-	script	BriarCache	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[Bramble Cache]";
+	if (A3BriarCache & 1 << .@k) {
+		mes "Empty. Something has started a nest in it.";
+		close;
+	}
+	.@key = .@k ? 60023 : 60022;	// Silver Key or Bronze Key
+	if (!checkweight(.@key, 1, 60102, 8)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A3BriarCache |= 1 << .@k;
+	getitem .@key, 1;
+	getitem 60102, 8;	// Quill Barb
+	mes .@k ? "A ranger's strongbox, tucked in behind the last root in the west. There's a note: \"Told you nobody would look " +
+		"here. P.\"" : "Whoever left it here came in from the south, got as far as this corner, and went back out " +
+		"faster.";
+	close;
+}
+a3_fild06,249,21,4	duplicate(BriarCache)	Bramble Cache#bw0	4_WOODBOX
+a3_fild06,35,55,4	duplicate(BriarCache)	Bramble Cache#bw1	4_WOODBOX

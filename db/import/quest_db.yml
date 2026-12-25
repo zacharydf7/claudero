@@ -825,6 +825,11 @@ Body:
     Title: The Hunter's Last Hunt
   - Id: 93021
     Title: Clear the Way
+  # The Briarwood (npc/custom/briarwood.txt).
+  - Id: 93022
+    Title: A Way Through
+  - Id: 93023
+    Title: Quills for the Quiver
   # Act 4's side quests (npc/custom/act4_side.txt).
   - Id: 94001
     Title: The Hanged of the Heath
@@ -1256,6 +1261,16 @@ Body:
     Title: "A Warm Coin"
   - Id: 97026
     Title: "The Sun Road: Six Plates"
+  - Id: 97048
+    Title: "A Way Through: The Fifth Ribbon"
+  - Id: 97047
+    Title: "A Way Through: The Fourth Ribbon"
+  - Id: 97046
+    Title: "A Way Through: The Third Ribbon"
+  - Id: 97045
+    Title: "A Way Through: The Second Ribbon"
+  - Id: 97044
+    Title: "A Way Through: The First Ribbon"
   - Id: 97043
     Title: "The Hunter's Last Hunt: Day 6"
   - Id: 97042

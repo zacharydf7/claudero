@@ -683,6 +683,8 @@ Body:
     Sprite: JAGUAR
   - Mob: A3_THORN_WALL
     Sprite: MD_AIRBOAT_TREE
+  - Mob: A3_BRIARKING_HOB
+    Sprite: WOOD_GOBLIN
   # The Rootdeep's monsters (mob_db.yml).
   - Mob: A3_ROOT_WEEVIL
     Sprite: TRI_JOINT

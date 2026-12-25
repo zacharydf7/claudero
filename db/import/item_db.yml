@@ -2527,6 +2527,28 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Briarwood (#262, npc/custom/briarwood.txt)
+  - Id: 60685
+    AegisName: Hobs_Crown_Thorn
+    Name: "Hob's Crown Thorn"
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60686
+    AegisName: Briar_Arrow
+    Name: Briar Arrow
+    Type: Ammo
+    Buy: 2
+    Weight: 1
+    SubType: Arrow
+    Attack: 40
+    Locations:
+      Ammo: true
+    EquipLevelMin: 55
+    Script: |
+      bonus bAtkEle,Ele_Earth;
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -10314,6 +10336,20 @@ Body:
       bonus bAgi,4;
       bonus bCritical,12;
       bonus2 bAddEle,Ele_Earth,20;
+  - Id: 63341
+    AegisName: Briarking_Hob_Card
+    Name: Briarking Hob Card
+    Type: Card
+    Buy: 54000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,2;
+      bonus2 bSubRace,RC_Plant,20;
+      autobonus2 "{ bonus2 bHPRegenRate,150,1000; }",50,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL; }";
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -24914,6 +24950,29 @@ Body:
       bonus bAtkRate,18;
       bonus2 bAddEff,Eff_Bleeding,1000;
       autobonus "{ bonus bCritical,15; bonus bCritAtkRate,20; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61660
+    AegisName: Briarkings_Circlet
+    Name: Briarking's Circlet
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 921
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bStr,1;
+      bonus bMaxHPrate,6;
+      bonus bShortWeaponDamageReturn,6;
+      autobonus2 "{ bonus2 bHPRegenRate,MaxHp/100,1000; bonus bShortWeaponDamageReturn,15; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -61198,6 +61257,56 @@ Body:
       bonus bAtkRate,18;
       bonus2 bAddEff,Eff_Bleeding,1000;
       autobonus "{ bonus bCritical,15; bonus bCritAtkRate,20; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686601
+    AegisName: Briarkings_Circlet_S1
+    Original: Briarkings_Circlet
+    Name: Briarking's Circlet
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 921
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bStr,1;
+      bonus bMaxHPrate,6;
+      bonus bShortWeaponDamageReturn,6;
+      autobonus2 "{ bonus2 bHPRegenRate,MaxHp/100,1000; bonus bShortWeaponDamageReturn,15; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686602
+    AegisName: Briarkings_Circlet_S2
+    Original: Briarkings_Circlet
+    Name: Briarking's Circlet
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 921
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bStr,1;
+      bonus bMaxHPrate,6;
+      bonus bShortWeaponDamageReturn,6;
+      autobonus2 "{ bonus2 bHPRegenRate,MaxHp/100,1000; bonus bShortWeaponDamageReturn,15; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -103736,6 +103845,22 @@ Body:
       bonus bAgi,5;
       bonus bCritical,14;
       bonus2 bAddEle,Ele_Earth,24;
+  - Id: 73341
+    AegisName: Foil_Briarking_Hob_Card
+    Name: Foil Briarking Hob Card
+    Original: Briarking_Hob_Card
+    Type: Card
+    Buy: 54000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3;
+      bonus2 bSubRace,RC_Plant,24;
+      autobonus2 "{ bonus2 bHPRegenRate,180,1000; }",60,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL; }";
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -123081,6 +123206,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 66;
+  - Id: 62117
+    AegisName: Album_TheBriarwood
+    Name: The Briarwood Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 67;
   # End of card albums.
 
 
