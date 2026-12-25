@@ -864,6 +864,11 @@ Body:
     Title: The Sacred Grove
   - Id: 93036
     Title: The Lost Logger
+  # The Sinkmire (npc/custom/sinkmire.txt).
+  - Id: 93037
+    Title: Six Good Frogs
+  - Id: 93038
+    Title: What the Mud Took
   # Act 4's side quests (npc/custom/act4_side.txt).
   - Id: 94001
     Title: The Hanged of the Heath

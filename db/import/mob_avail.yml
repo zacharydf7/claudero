@@ -685,6 +685,8 @@ Body:
     Sprite: MD_AIRBOAT_TREE
   - Mob: A3_BRIARKING_HOB
     Sprite: WOOD_GOBLIN
+  - Mob: A3_MIRE_HAG
+    Sprite: MANGKUKULAM
   # The Rootdeep's monsters (mob_db.yml).
   - Mob: A3_ROOT_WEEVIL
     Sprite: TRI_JOINT

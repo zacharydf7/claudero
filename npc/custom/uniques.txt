@@ -1845,6 +1845,8 @@ OnInit:
 	.Rolls$[61670] = "3 12 24 17 60 120 18 30 60";
 	.Rolls$[61671] = "3 12 24 5 12 24 24 11 22";
 	.Rolls$[61672] = "1 900 1800 3 12 24 6 12 24";
+	.Rolls$[61673] = "6 12 24 2 160 320 170 14 21";
+	.Rolls$[61674] = "1 900 1800 5 12 24 21 10 16";
 	.Rolls$[61326] = "3 12 24 17 60 120 24 11 22";
 	.Rolls$[61327] = "7 12 24 18 30 60 24 11 22";
 	.Rolls$[61328] = "4 12 24 22 30 60 24 11 22";
@@ -2943,6 +2945,15 @@ function	script	F_UniqueEvent	{
 		getunitdata @hittarget, .@unit;
 		if (!(.@unit[UMOB_MODE] & MD_CANMOVE))
 			bonus_script "{ bonus bAtkRate,20; }", 3, 1|8|1024, 1;
+		break;
+	case 61673:	// Mirestaff
+		if (@uniquecast)
+			break;
+		if (getunittype(@hittarget) != BL_MOB)
+			end;
+		getunitdata @hittarget, .@unit;
+		if (!(.@unit[UMOB_MODE] & MD_CANMOVE))
+			bonus_script "{ bonus bMatkRate,20; }", 3, 1|8|1024, 1;
 		break;
 	case 61465:	// Poring King's Signet
 		if (@uniquecast)

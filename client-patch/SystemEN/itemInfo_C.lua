@@ -898,6 +898,28 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60695] = {
+		unidentifiedDisplayName = "Hag's Ladle",
+		unidentifiedResourceName = "나무조각",
+		unidentifiedDescriptionName = { "It has stirred things you would rather not have on your boots.", "Benno in the Sinkmire can use it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hag's Ladle",
+		identifiedResourceName = "나무조각",
+		identifiedDescriptionName = { "It has stirred things you would rather not have on your boots.", "Benno in the Sinkmire can use it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60696] = {
+		unidentifiedDisplayName = "Costume Benno's Frog",
+		unidentifiedResourceName = "개구리왕자모자",
+		unidentifiedDescriptionName = { "One of the six. It wouldn't go back in the bucket.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Benno's Frog",
+		identifiedResourceName = "개구리왕자모자",
+		identifiedDescriptionName = { "One of the six. It wouldn't go back in the bucket.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 522,
+		costume = true
+	},
 	[60578] = {
 		unidentifiedDisplayName = "Forgeheart Tempering Stone",
 		unidentifiedResourceName = "붉은색보석",
@@ -5066,6 +5088,28 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "He'll make another. He likes making them.", "^C47A00STR +2, INT +2^000000", "^C47A00ATK +5%, MATK +5%^000000", "^C47A00Max HP +4%^000000", "^C47A00When hit, 10% chance to take up the war chant for 5 seconds: heal 1% of Max HP a second, ATK +5% and MATK +5%^000000", "^C47A00Max HP +900~1800^000000", "^C47A00STR +12~24^000000", "^C47A00INT +12~24^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 12^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 63^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
 		ClassNum = 809,
+		costume = false
+	},
+	[61673] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mirestaff",
+		identifiedResourceName = "아크완드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Stir it into anything. Then don't drink it.", "^C47A00INT +4, DEX +2^000000", "^C47A00MATK +12%^000000", "^C47A00Poison and Water magic damage +15%^000000", "^C47A00Magic hits on a monster that can't move: MATK +20% for 3 seconds^000000", "^C47A00INT +12~24^000000", "^C47A00Max SP +160~320^000000", "^C47A00Cast time -14~21%^000000", "INT +3", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "MATK:^CC0000 170^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 67^000000", "Jobs:^6666CC Magician, Acolyte and Soul Linker^000000" },
+		slotCount = 1,
+		ClassNum = 69,
+		costume = false
+	},
+	[61674] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "샌들",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mudstompers",
+		identifiedResourceName = "샌들",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Flat as plates, and nearly as elegant.", "^C47A00VIT +2, DEX +2^000000", "^C47A00Max HP +7%^000000", "^C47A00Damage taken from Water and Poison attacks -8%^000000", "^C47A00Movement speed +5%^000000", "^C47A00The mud of the Sinkmire takes twice as long to slow you down^000000", "^C47A00Max HP +900~1800^000000", "^C47A00VIT +12~24^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 22^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 62^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
 		costume = false
 	},
 	[61326] = {
@@ -26338,6 +26382,61 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "He'll make another. He likes making them.", "^C47A00STR +2, INT +2^000000", "^C47A00ATK +5%, MATK +5%^000000", "^C47A00Max HP +4%^000000", "^C47A00When hit, 10% chance to take up the war chant for 5 seconds: heal 1% of Max HP a second, ATK +5% and MATK +5%^000000", "^C47A00Max HP +900~1800^000000", "^C47A00STR +12~24^000000", "^C47A00INT +12~24^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 12^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 63^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 2,
 		ClassNum = 809,
+		costume = false
+	},
+	[686732] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mirestaff",
+		identifiedResourceName = "아크완드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Stir it into anything. Then don't drink it.", "^C47A00INT +4, DEX +2^000000", "^C47A00MATK +12%^000000", "^C47A00Poison and Water magic damage +15%^000000", "^C47A00Magic hits on a monster that can't move: MATK +20% for 3 seconds^000000", "^C47A00INT +12~24^000000", "^C47A00Max SP +160~320^000000", "^C47A00Cast time -14~21%^000000", "INT +3", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "MATK:^CC0000 170^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 67^000000", "Jobs:^6666CC Magician, Acolyte and Soul Linker^000000" },
+		slotCount = 2,
+		ClassNum = 69,
+		costume = false
+	},
+	[686733] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mirestaff",
+		identifiedResourceName = "아크완드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Stir it into anything. Then don't drink it.", "^C47A00INT +4, DEX +2^000000", "^C47A00MATK +12%^000000", "^C47A00Poison and Water magic damage +15%^000000", "^C47A00Magic hits on a monster that can't move: MATK +20% for 3 seconds^000000", "^C47A00INT +12~24^000000", "^C47A00Max SP +160~320^000000", "^C47A00Cast time -14~21%^000000", "INT +3", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "MATK:^CC0000 170^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 67^000000", "Jobs:^6666CC Magician, Acolyte and Soul Linker^000000" },
+		slotCount = 3,
+		ClassNum = 69,
+		costume = false
+	},
+	[686734] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mirestaff",
+		identifiedResourceName = "아크완드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Stir it into anything. Then don't drink it.", "^C47A00INT +4, DEX +2^000000", "^C47A00MATK +12%^000000", "^C47A00Poison and Water magic damage +15%^000000", "^C47A00Magic hits on a monster that can't move: MATK +20% for 3 seconds^000000", "^C47A00INT +12~24^000000", "^C47A00Max SP +160~320^000000", "^C47A00Cast time -14~21%^000000", "INT +3", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "MATK:^CC0000 170^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 67^000000", "Jobs:^6666CC Magician, Acolyte and Soul Linker^000000" },
+		slotCount = 4,
+		ClassNum = 69,
+		costume = false
+	},
+	[686741] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "샌들",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mudstompers",
+		identifiedResourceName = "샌들",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Flat as plates, and nearly as elegant.", "^C47A00VIT +2, DEX +2^000000", "^C47A00Max HP +7%^000000", "^C47A00Damage taken from Water and Poison attacks -8%^000000", "^C47A00Movement speed +5%^000000", "^C47A00The mud of the Sinkmire takes twice as long to slow you down^000000", "^C47A00Max HP +900~1800^000000", "^C47A00VIT +12~24^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 22^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 62^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[686742] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "샌들",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mudstompers",
+		identifiedResourceName = "샌들",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Flat as plates, and nearly as elegant.", "^C47A00VIT +2, DEX +2^000000", "^C47A00Max HP +7%^000000", "^C47A00Damage taken from Water and Poison attacks -8%^000000", "^C47A00Movement speed +5%^000000", "^C47A00The mud of the Sinkmire takes twice as long to slow you down^000000", "^C47A00Max HP +900~1800^000000", "^C47A00VIT +12~24^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 22^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 62^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
 		costume = false
 	},
 	[683263] = {
@@ -48806,10 +48905,10 @@ tbl_custom = {
 		EffectID = 1186
 	},
 	[73015] = {
-		unidentifiedDisplayName = "Foil Grotto Miasma Card",
+		unidentifiedDisplayName = "Foil Bog Fume Card",
 		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "Damage taken from Poison attacks -24%", "Resistance to Curse +60%", "Max HP +4%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
-		identifiedDisplayName = "Foil Grotto Miasma Card",
+		identifiedDisplayName = "Foil Bog Fume Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "Damage taken from Poison attacks -24%", "Resistance to Curse +60%", "Max HP +4%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
@@ -52649,6 +52748,18 @@ tbl_custom = {
 		identifiedDisplayName = "Foil Warboss Grukk Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "ATK +6%", "Attacks have a 6% chance to hit everything within 1 cell of the target for 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[73344] = {
+		unidentifiedDisplayName = "Foil Mire Hag Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "Poison and Water magic damage +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Mire Hag Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "Poison and Water magic damage +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false,
@@ -63685,10 +63796,10 @@ tbl_custom = {
 		EffectID = 1186
 	},
 	[83015] = {
-		unidentifiedDisplayName = "Elite Grotto Miasma Card",
+		unidentifiedDisplayName = "Elite Bog Fume Card",
 		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "Damage taken from Poison attacks -28%", "Resistance to Curse +70%", "Max HP +5%", "VIT +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
-		identifiedDisplayName = "Elite Grotto Miasma Card",
+		identifiedDisplayName = "Elite Bog Fume Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "Damage taken from Poison attacks -28%", "Resistance to Curse +70%", "Max HP +5%", "VIT +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
@@ -70186,6 +70297,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[62118] = {
+		unidentifiedDisplayName = "The Sinkmire Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from The Sinkmire with one card still tucked inside.", "Opens into a random regular card from the Sinkmire set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Sinkmire Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from The Sinkmire with one card still tucked inside.", "Opens into a random regular card from the Sinkmire set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of card albums.
 }
 
@@ -74459,6 +74581,18 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[63344] = {
+		unidentifiedDisplayName = "Mire Hag Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "Poison and Water magic damage +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Mire Hag Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "Poison and Water magic damage +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[63891] = {
 		unidentifiedDisplayName = "Embalmer's Acolyte Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -75936,10 +76070,10 @@ tbl_override = {
 		EffectID = 1186
 	},
 	[63015] = {
-		unidentifiedDisplayName = "Grotto Miasma Card",
+		unidentifiedDisplayName = "Bog Fume Card",
 		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "Damage taken from Poison attacks -20%", "Resistance to Curse +50%", "Max HP +3%", "VIT +1", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
-		identifiedDisplayName = "Grotto Miasma Card",
+		identifiedDisplayName = "Bog Fume Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "Damage taken from Poison attacks -20%", "Resistance to Curse +50%", "Max HP +3%", "VIT +1", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,

@@ -1787,4 +1787,5 @@ a5_rift3_01.rsw#Memory Rift: Glast Heim Abyss#
 a5_rift3_02.rsw#Memory Rift: Gray Wolf Forest 2#
 a5_rift3_03.rsw#Memory Rift: Einbech Mine F3#
 a5_rift3_04.rsw#Memory Rift: Magic Power Plant#
+a3_fild07.rsw#The Sinkmire#
 // --- End of custom maps ---

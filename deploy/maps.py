@@ -388,6 +388,12 @@ CLONES += [
 # The Forge's Heart's Memory Rift, last for the same reason.
 CLONES += rift_clones(8)
 
+# The Sinkmire (npc/custom/sinkmire.txt, #262): the bog south of the Deep Jungle's glade, Act 3's, last for the same
+# reason. It keeps its own music.
+CLONES += [
+    ("a3_fild07", "cmd_fild03", "The Sinkmire", None),
+]
+
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
 MINIMAP = "유저인터페이스\\map\\{}.bmp"

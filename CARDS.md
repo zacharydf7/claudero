@@ -710,7 +710,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Lost Digger | The Rootdeep | Armor | VIT +2; DEF +3; Damage taken from Undead monsters -10% |
 | Root Gnome | The Rootdeep | Shield | Damage taken from Earth attacks -20%; Max HP +4%; VIT +1 |
 | Bloodroot (chase) | The Rootdeep | Accessory | VIT +4; Max HP +8%; Attacks have a 10% chance to restore 10% of the damage dealt as HP; Damage taken from Fire attacks -10% |
-| Rot Miasma (chase) | The Rootdeep | Weapon | STR +2; Attacks have a 10% chance to Poison the target and a 5% chance to Curse it; Damage against Plant and Brute monsters +15% |
+| Rot Miasma (chase) | The Sinkmire | Weapon | STR +2; Attacks have a 10% chance to Poison the target and a 5% chance to Curse it; Damage against Plant and Brute monsters +15% |
 | Heartrot Leech | The Rootdeep | Weapon | ATK +3%; MATK +3%; HP recovery from skills and healing items -5% |
 | Elder Rootworm | The Rootdeep | Garment | AGI +1; Max HP +8%; Damage taken from Earth attacks -25%; Damage taken from Plant monsters -15% |
 | Grave Collector | The Rootdeep | Accessory | STR +3; DEX +3; Damage against Undead monsters +20%; Attacks have a 10% chance to Curse the target; Gain 30 HP for each monster you kill |
@@ -720,11 +720,12 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Canopy Ape | Deep Jungle | Footgear | AGI +4; FLEE +10; Critical +5 |
 | Jungle Viper | Deep Jungle | Garment | Damage taken from Poison attacks -20%; Resistance to Poison +50%; AGI +1 |
 | Vine Orc | Deep Jungle | Armor | VIT +3; Max HP +6%; DEF +1 |
-| Mudback Bear | Deep Jungle | Shield | Damage taken from Brute monsters -20%; Max HP +4%; VIT +1 |
-| Bog Hydra (chase) | Deep Jungle | Weapon | Damage against Earth and Fire monsters +15%; Attacks have a 10% chance to cast Cold Bolt level 3 |
+| Mudback Bear | The Sinkmire | Shield | Damage taken from Brute monsters -20%; Max HP +4%; VIT +1 |
+| Bog Hydra (chase) | The Sinkmire | Weapon | Damage against Earth and Fire monsters +15%; Attacks have a 10% chance to cast Cold Bolt level 3 |
 | War Totem (chase) | Deep Jungle | Accessory | STR +3; ATK +10; Attacks have a 10% chance to Stun the target; Damage against Demi-Human monsters and players +20% |
 | Warboss Grukk | Deep Jungle | Weapon | ATK +5%; Attacks have a 5% chance to hit everything within 1 cell of the target for 5 seconds |
 | Chief Ironhide | Deep Jungle | Footgear | STR +4; ATK +5%; Max HP +10%; Damage taken from Demi-Human monsters and players -10% |
+| Mire Hag | The Sinkmire | Headgear | INT +3; Poison and Water magic damage +10% |
 | Silk Moth | Webwood | Headgear | INT +2; Resistance to Sleep +50%; MDEF +3 |
 | Blood Gnat | Webwood | Accessory | AGI +4; FLEE +10; Critical +5; Attacks have a 5% chance to restore 5% of the damage dealt as HP |
 | Webwood Weaver | Webwood | Shield | Damage taken from Poison attacks -20%; VIT +2; Max HP +3% |
@@ -741,7 +742,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Venom Spore | Spider Grotto | Shield | Damage taken from Demon monsters -15%; Resistance to Confusion +50%; VIT +1 |
 | Spider Egg Sac | Spider Grotto | Garment | Max HP +7%; Natural HP recovery +30%; VIT +3 |
 | Pitcher Trap (chase) | Spider Grotto | Weapon | Damage against Insect monsters +25%; ATK +20; Attacks have a 10% chance to Poison the target |
-| Grotto Miasma (chase) | Spider Grotto | Armor | Damage taken from Poison attacks -20%; Resistance to Curse +50%; Max HP +3%; VIT +1 |
+| Bog Fume (chase) | Spider Grotto, the Sinkmire | Armor | Damage taken from Poison attacks -20%; Resistance to Curse +50%; Max HP +3%; VIT +1 |
 | Temple Warden | Overgrown Ruins | Armor | Resistance to Stun +50%; Max HP +3%; DEF +2 |
 | Ruin Raider | Overgrown Ruins | Weapon | ATK +20; Critical +5; ASPD +3%; Attacks have a 5% chance to make the target Bleed |
 | Rubble Crawler | Overgrown Ruins | Footgear | Damage taken from Earth attacks -15%; VIT +3; Max HP +4% |
@@ -771,7 +772,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Drowned Pilgrim | Drowned Isle | Armor | VIT +2; Max HP +4%; Resistance to Curse +50% |
 | Hymnless Acolyte | Drowned Isle | Headgear | INT +3; MDEF +3; Resistance to Silence +50% |
 | Bonefin | Drowned Isle | Weapon | ATK +20; Damage against Undead monsters +10%; HIT +10 |
-| Saltmarsh Toad | Drowned Isle | Footgear | AGI +2; Max HP +5%; Resistance to Poison +50% |
+| Saltmarsh Toad | Drowned Isle, the Sinkmire | Footgear | AGI +2; Max HP +5%; Resistance to Poison +50% |
 | Brine Whelp | Drowned Isle | Garment | AGI +2; FLEE +8; Resistance to Freeze +50% |
 | Drowned Gunner | Drowned Isle | Accessory | DEX +3; HIT +10; Ranged physical damage +5% |
 | Faithless Templar (chase) | Drowned Isle | Weapon | STR +3; Damage against Undead monsters +15%; Ignores 30% of Undead monsters' DEF |

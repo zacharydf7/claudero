@@ -1750,6 +1750,26 @@ QuestInfoList[93036] = {
 	Summary = "Deep Jungle"
 }
 
+-- The Sinkmire (npc/custom/sinkmire.txt)
+QuestInfoList[93037] = {
+	Title = "Six Good Frogs",
+	Description = {
+		"Catch six frogs for Benno (35, 268). They sit around the big pools and are marked on your minimap. One hops away from you when you come within 4 cells, but never into the water. After three hops, or with nowhere to go, it sits down and you can pick it up."
+	},
+	Summary = "The Sinkmire"
+}
+QuestInfoList[93038] = {
+	Title = "What the Mud Took",
+	Description = {
+		"Four things of Benno's are in the mud. Stand still in the right patch until it holds you, and you come up with what's there. Bring all four back to Benno (35, 268). He told you where he lost them:",
+		"- The pipe: \"I'd sat down to smoke it on the island with the stone ring, right up in its northeast corner.\"",
+		"- The hat: \"Blew off the smallest island, in the south, and came down in the water just east of it.\"",
+		"- The boot: \"On dry land, would you believe it. Southwest corner, on the trail, a little way east of the old way out.\"",
+		"- The net: \"Went off the east side of the biggest island, halfway to the far shore.\""
+	},
+	Summary = "The Sinkmire"
+}
+
 -- Act 4's side quests (npc/custom/act4_side.txt)
 QuestInfoList[94001] = {
 	Title = "The Hanged of the Heath",

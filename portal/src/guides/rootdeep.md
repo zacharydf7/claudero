@@ -51,7 +51,7 @@ Every 30 seconds, a second after a thump, a beat runs out from the middle of the
   more.
 - **Root Gnomes** stamp when you get close: whoever is within 2 cells 2 seconds later is held for a second.
 - **Bloodroots** glow, and spit at where you stood for 8% of your Max HP.
-- **Lost Diggers** and **Rot Miasmas** are everywhere.
+- **Lost Diggers** are everywhere.
 
 You can't fully dodge Rootborers, Moles, Gnomes or Leeches, however high your FLEE is. Every elite on both floors is
 Junglebred: it hides until you're within 4 cells, rustles, and strikes a second later.

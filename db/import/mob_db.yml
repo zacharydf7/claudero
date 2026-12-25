@@ -16957,6 +16957,52 @@ Body:
         StealProtected: true
       - Item: Totem_War_Paint
         Rate: 5
+  # The Sinkmire's boss (npc/custom/sinkmire.txt has what she does).
+  - Id: 31729
+    AegisName: A3_MIRE_HAG
+    Name: Mire Hag
+    Level: 67
+    Hp: 120000
+    BaseExp: 6200
+    JobExp: 4900
+    Attack: 192
+    Attack2: 24
+    Defense: 88
+    MagicDefense: 40
+    Str: 46
+    Agi: 30
+    Vit: 60
+    Int: 70
+    Dex: 60
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Medium
+    Race: Demon
+    Element: Poison
+    ElementLevel: 3
+    WalkSpeed: 170
+    AttackDelay: 1664
+    AttackMotion: 336
+    ClientAttackMotion: 240
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Hags_Ladle
+        Rate: 10000
+      - Item: Elunium
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Jungle_Venom
+        Rate: 10000
+      - Item: Mire_Hag_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Mirestaff
+        Rate: 100
   # Warboss Grukk, who runs the Vine Orcs' camp, and one of the camp's log piles while the tribe raids it
   # (npc/custom/deep_jungle.txt).
   - Id: 31727
@@ -17712,7 +17758,7 @@ Body:
     Int: 2
     Dex: 42
     Luk: 2
-    AttackRange: 5
+    AttackRange: 2
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
@@ -17743,7 +17789,7 @@ Body:
         Rate: 5
   - Id: 31293
     AegisName: A3_GROTTO_MIASMA
-    Name: Grotto Miasma
+    Name: Bog Fume
     Level: 66
     Hp: 18700
     BaseExp: 1080
@@ -19098,7 +19144,7 @@ Body:
     AttackMotion: 816
     ClientAttackMotion: 336
     DamageMotion: 288
-    Ai: 04
+    Ai: 03
     Drops:
       - Item: Scales_Shell
         Rate: 4500

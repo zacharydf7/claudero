@@ -2667,9 +2667,30 @@ for (.@i = 0; .@i < .@n; .@i++)
          'autobonus2 "{ bonus2 bHPRegenRate,MaxHp/100,1000; bonus bAtkRate,5; bonus bMatkRate,5; }",100,5000,'
          'BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";'),
     ], [(1, 900, 1800), (3, 12, 24), (6, 12, 24)], exclusive=True, look=18660),
+    # The Mire Hag drops the staff in the Sinkmire (npc/custom/sinkmire.txt), and Benno makes it. The boots are his thanks for
+    # What the Mud Took.
+    Unique(61673, 'Mirestaff', 1610, 67, [], 'Stir it into anything. Then don\'t drink it.', [
+        ('INT +4, DEX +2', 'bonus bInt,4; bonus bDex,2;'),
+        ('MATK +12%', 'bonus bMatkRate,12;'),
+        ('Poison and Water magic damage +15%', 'bonus2 bMagicAtkEle,Ele_Poison,15; bonus2 bMagicAtkEle,Ele_Water,15;'),
+        ("Magic hits on a monster that can't move: MATK +20% for 3 seconds", 'autobonus "{}",1000,1,BF_MAGIC,EVENT;'),
+    ], [(6, 12, 24), (2, 160, 320), (170, 14, 21)],
+        event='if (getunittype(@hittarget) != BL_MOB)\n'
+              '\tend;\n'
+              'getunitdata @hittarget, .@unit;\n'
+              'if (!(.@unit[UMOB_MODE] & MD_CANMOVE))\n'
+              '\tbonus_script "{ bonus bMatkRate,20; }", 3, 1|8|1024, 1;',
+        exclusive=True),
+    Unique(61674, 'Mudstompers', 2401, 62, [], 'Flat as plates, and nearly as elegant.', [
+        ('VIT +2, DEX +2', 'bonus bVit,2; bonus bDex,2;'),
+        ('Max HP +7%', 'bonus bMaxHPrate,7;'),
+        ('Damage taken from Water and Poison attacks -8%', 'bonus2 bSubEle,Ele_Water,8; bonus2 bSubEle,Ele_Poison,8;'),
+        ('Movement speed +5%', 'bonus bSpeedRate,5;'),
+        ('The mud of the Sinkmire takes twice as long to slow you down', None),
+    ], [(1, 900, 1800), (5, 12, 24), (21, 10, 16)], exclusive=True),
     # The Deep Jungle (npc/custom/act3.txt): the Ironhide Warriors drop the axe, the Ironhide Hunters the crossbow, the
-    # Canopy Apes the belt, the Jungle Vipers the gladius, the Vine Orcs the morning star, the Mudback Bears the coat,
-    # and the War Totems drop the war paint. Chief Ironhide keeps his mask.
+    # Canopy Apes the belt, the Jungle Vipers the gladius, the Vine Orcs the morning star, and the War Totems
+    # the war paint. Chief Ironhide keeps his mask. The Mudback Bears drop the coat in the Sinkmire.
     Unique(61326, 'Ironhide War Axe', 1361, 61, [], 'Notched once for every raid, and there is no room left.', [
         ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
         ('Damage against Demi-Human monsters, Brute monsters and players +10%',

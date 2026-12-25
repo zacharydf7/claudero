@@ -6,7 +6,7 @@
 //= Vinehaven > Strangler's Path > Deep Jungle > Overgrown Ruins > Wreckers' Coast > (the ferry) > Drowned Isle >
 //= Drowned Temple F1 and F2 > Tyrant's Throne, with side ways: the Rootdeep under Vinehaven, the Webwood and the Spider
 //= Grotto west of the Deep Jungle (the grotto's far mouth comes out on the coast), the Briarwood between Strangler's Path
-//= and the Webwood, Smugglers' Cove off the coast, and
+//= and the Webwood, the Sinkmire off the Deep Jungle's glade, Smugglers' Cove off the coast, and
 //= the coast's east road to the camp's southwest gate, which opens once the account has reached the coast.
 //=
 //= The Tidefall, for third classes who have beaten Act 5 (the Valkyrie Queen, quest 90404, #191): when the Queen
@@ -22,6 +22,7 @@ a3_camp	mapflag	nobranch
 a3_camp	mapflag	loadevent
 a3_fild01	mapflag	loadevent
 a3_fild06	mapflag	loadevent
+a3_fild07	mapflag	loadevent
 a3_root01	mapflag	loadevent
 a3_root02	mapflag	loadevent
 a3_fild02	mapflag	loadevent
@@ -52,6 +53,9 @@ a3_fild01,366,322,0	warp	a3_fild01_fild06	1,1,a3_fild06,184,22
 a3_fild06,184,19,0	warp	a3_fild06_fild01	1,1,a3_fild01,359,318
 a3_fild06,155,318,0	warp	a3_fild06_fild03	1,1,a3_fild03,109,364
 a3_fild03,105,370,0	warp	a3_fild03_fild06	1,1,a3_fild06,155,315
+// The Sinkmire lies past the south edge of the Deep Jungle's glade.
+a3_fild02,158,57,0	warp	a3_fild02_fild07	1,1,a3_fild07,26,272
+a3_fild07,23,272,0	warp	a3_fild07_fild02	1,1,a3_fild02,158,62
 a3_fild02,373,148,0	warp	a3_fild02_fild04	1,1,a3_fild04,36,145
 a3_fild04,32,145,0	warp	a3_fild04_fild02	1,1,a3_fild02,370,148
 a3_fild02,373,329,0	warp	a3_fild02_fild04b	1,1,a3_fild04,23,334
@@ -216,13 +220,12 @@ a3_root01,118,92,30,30	monster	Blindroot Mole	31264,25,15000,30000
 a3_root01,220,100,28,28	monster	Rot Nymph	31265,20,20000,40000
 a3_root01,165,165,25,32	boss_monster	Elder Rootworm	31270,1,600000
 // F2 (62-64): Lost Diggers, which stun, and Root Gnomes, which cast Earth Spike, all over. Around the heart are Bloodroots,
-// which drink blood but never move, and Heartrot Leeches. Rot Miasmas poison and curse. The Grave Collector comes every 15
-// minutes in the Ossuary, and the Rotheart every 20 to 25 in its chamber. Its beat is in rootdeep.txt.
+// which drink blood but never move, and Heartrot Leeches. The Grave Collector comes every 15 minutes in the Ossuary, and
+// the Rotheart every 20 to 25 in its chamber. Its beat is in rootdeep.txt.
 a3_root02,0,0	monster	Lost Digger	31266,45
 a3_root02,0,0	monster	Root Gnome	31267,40
 a3_root02,150,170,50,55	monster	Bloodroot	31268,22,15000,30000
 a3_root02,150,170,50,55	monster	Heartrot Leech	31724,22,10000,30000
-a3_root02,0,0	monster	Rot Miasma	31269,5
 a3_root02,215,215,28,25	boss_monster	Grave Collector	31271,1,900000
 a3_root02,143,159	boss_monster	Rotheart	31018,1,1200000,300000
 
@@ -242,12 +245,20 @@ a3_fild02,44,208	monster	War Totem	31277,1,30000,60000
 a3_fild02,51,209	monster	War Totem	31277,1,30000,60000
 a3_fild02,41,221	monster	War Totem	31277,1,30000,60000
 a3_fild02,51,221	monster	War Totem	31277,1,30000,60000
-// Mudback Bears, which stun and strike with earth, and Bog Hydras, which cast Cold Bolt but never move, until the Sinkmire
-// has them.
-a3_fild02,0,0	monster	Mudback Bear	31275,8
-a3_fild02,0,0	monster	Bog Hydra	31276,4
 a3_fild02,349,190	boss_monster	Warboss Grukk	31727,1,600000
 a3_fild02,45,215	boss_monster	Chief Ironhide	31019,1,900000,300000
+
+// The Sinkmire (62-67, #262): Saltmarsh Toads, which poison and come to each other's help, and Mudback Bears, which stun and
+// strike with earth, all over. Bog Hydras cast Cold Bolt in the middle and never move, and neither do the
+// Pitcher Traps of the southwest, which spit acid at whoever comes close. Bog Fumes, which poison and curse, drift over the
+// southeast, and Rot Miasmas over the north. The mud, the Miasmas' Heartrot and the Mire Hag's tricks are in sinkmire.txt.
+a3_fild07,0,0	monster	Saltmarsh Toad	31321,50
+a3_fild07,0,0	monster	Mudback Bear	31275,45
+a3_fild07,200,160,75,75	monster	Bog Hydra	31276,20,30000,60000
+a3_fild07,65,120,40,55	monster	Pitcher Trap	31292,25,45000,75000
+a3_fild07,310,110,45,70	monster	Bog Fume	31293,25,15000,30000
+a3_fild07,290,320,80,50	monster	Rot Miasma	31269,20,20000,40000
+a3_fild07,140,202	boss_monster	Mire Hag	31729,1,600000
 
 // Webwood (61-64): its own monsters (db/import/mob_db.yml), the moths, spiders and worse that live among the silk.
 // Silk Moths put their prey to sleep and strike with wind, Blood Gnats drink blood and strike twice, Webwood Weavers
@@ -266,8 +277,8 @@ a3_fild03,0,0	monster	Cocoon Imp	31285,5
 // Spider Grotto (63-66): the Grotto Spiders and the brood that nests with them (db/import/mob_db.yml). Brood
 // Crawlers strike with shadow and blind, Silkflies strike with wind and silence, Grotto Centipedes poison and pierce
 // armor, Grotto Hornets strike twice and poison, Venom Spores poison and confuse, Spider Egg Sacs never move and
-// hatch Grotto Spiders when hit, Pitcher Traps never move and spit acid from range, and Grotto Miasmas poison and
-// curse.
+// hatch Grotto Spiders when hit, Pitcher Traps never move and spit acid at whoever comes close, and Bog
+// Fumes poison and curse.
 a3_nest,0,0	monster	Grotto Spider	31015,20
 a3_nest,0,0	monster	Brood Crawler	31286,8
 a3_nest,0,0	monster	Silkfly	31287,8
@@ -276,7 +287,7 @@ a3_nest,0,0	monster	Grotto Hornet	31289,6
 a3_nest,0,0	monster	Venom Spore	31290,8
 a3_nest,0,0	monster	Spider Egg Sac	31291,4
 a3_nest,0,0	monster	Pitcher Trap	31292,3
-a3_nest,0,0	monster	Grotto Miasma	31293,3
+a3_nest,0,0	monster	Bog Fume	31293,3
 
 // Overgrown Ruins (64-68): the old temple's guards, raiders and overgrowth (db/import/mob_db.yml).
 // Temple Wardens stun and break armor, Ruin Raiders strike twice and cause bleeding, Rubble Crawlers
@@ -442,21 +453,21 @@ a3_shrine,240,232,4,4	boss_monster	The Gorgon Matriarch	31548,1,1800000,900000
 OnInit:
 	setarray $@A3Maps$, "a3_camp", "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest",
 		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03", "a3_tide01", "a3_tide02",
-		"a3_shrine", "a3_fild06";
+		"a3_shrine", "a3_fild06", "a3_fild07";
 	setarray $@A3Names$, "Vinehaven", "Strangler's Path", "The Rootdeep F1", "The Rootdeep F2", "Deep Jungle",
 		"Webwood", "Spider Grotto", "Overgrown Ruins", "Wreckers' Coast", "Smugglers' Cove", "Drowned Isle",
 		"Drowned Temple F1", "Drowned Temple F2", "Tyrant's Throne", "Rotmire Mangrove", "Stormtide Coast",
-		"The Coral Sanctum", "The Briarwood";
-	setarray $@A3MinLevel, 0, 57, 58, 60, 59, 61, 63, 64, 63, 66, 67, 68, 69, 70, 125, 130, 135, 58;
-	setarray $@A3MaxLevel, 0, 60, 62, 64, 63, 64, 66, 68, 67, 69, 70, 71, 72, 72, 129, 134, 140, 63;
+		"The Coral Sanctum", "The Briarwood", "The Sinkmire";
+	setarray $@A3MinLevel, 0, 57, 58, 60, 59, 61, 63, 64, 63, 66, 67, 68, 69, 70, 125, 130, 135, 58, 62;
+	setarray $@A3MaxLevel, 0, 60, 62, 64, 63, 64, 66, 68, 67, 69, 70, 71, 72, 72, 129, 134, 140, 63, 67;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): the
 	// Tidefall opens with the Valkyrie Queen's, and the Coral Sanctum with The Sanctum Bells.
 	setarray $@A3Unlock[14], 90404, 90404, 93011;
 	setarray $@A3WaypointMaps$, "a3_camp", "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest",
 		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03", "a3_tide01", "a3_tide02",
-		"a3_shrine", "a3_fild06";
-	setarray $@A3WaypointX, 132, 215, 42, 52, 190, 366, 254, 36, 74, 281, 157, 148, 132, 100, 210, 74, 30, 186;
-	setarray $@A3WaypointY, 83, 336, 30, 22, 371, 277, 244, 145, 363, 56, 39, 264, 189, 192, 358, 363, 30, 24;
+		"a3_shrine", "a3_fild06", "a3_fild07";
+	setarray $@A3WaypointX, 132, 215, 42, 52, 190, 366, 254, 36, 74, 281, 157, 148, 132, 100, 210, 74, 30, 186, 30;
+	setarray $@A3WaypointY, 83, 336, 30, 22, 371, 277, 244, 145, 363, 56, 39, 264, 189, 192, 358, 363, 30, 24, 274;
 	end;
 }
 
@@ -480,6 +491,7 @@ a3_tide01,214,358,4	duplicate(Waypoint)	Waypoint#214	1_JOURNEY_STONE_F,3,3
 a3_tide02,77,361,4	duplicate(Waypoint)	Waypoint#215	1_JOURNEY_STONE_F,3,3
 a3_shrine,28,32,4	duplicate(Waypoint)	Waypoint#216	1_JOURNEY_STONE_D,3,3
 a3_fild06,188,26,4	duplicate(Waypoint)	Waypoint#217	1_JOURNEY_STONE_F,3,3
+a3_fild07,31,277,4	duplicate(Waypoint)	Waypoint#218	1_JOURNEY_STONE_F,3,3
 
 //===== Vinehaven ============================================
 // Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups near the south gate: the

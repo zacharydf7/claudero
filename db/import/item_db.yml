@@ -2616,6 +2616,24 @@ Body:
     Script: |
       bonus_script "{ bonus bAtkRate,5; bonus bMatkRate,5; }", 600, 1|8|1024, 1;
       specialeffect2 EF_POTION_BERSERK;
+  # The Sinkmire (#262, npc/custom/sinkmire.txt)
+  - Id: 60695
+    AegisName: Hags_Ladle
+    Name: "Hag's Ladle"
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60696
+    AegisName: C_Bennos_Frog
+    Name: "Costume Benno's Frog"
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 522
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -10445,6 +10463,22 @@ Body:
     Script: |
       bonus bAtkRate,5;
       autobonus "{ bonus bSplashRange,1; }",50,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
+  - Id: 63344
+    AegisName: Mire_Hag_Card
+    Name: Mire Hag Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus2 bMagicAtkEle,Ele_Poison,10;
+      bonus2 bMagicAtkEle,Ele_Water,10;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -12213,7 +12247,7 @@ Body:
       bonus2 bAddEff,Eff_Poison,1000;
   - Id: 63015
     AegisName: Grotto_Miasma_Card
-    Name: Grotto Miasma Card
+    Name: Bog Fume Card
     Type: Card
     Buy: 13200
     Weight: 10
@@ -25598,6 +25632,63 @@ Body:
       bonus bAtkRate,5; bonus bMatkRate,5;
       bonus bMaxHPrate,4;
       autobonus2 "{ bonus2 bHPRegenRate,MaxHp/100,1000; bonus bAtkRate,5; bonus bMatkRate,5; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61673
+    AegisName: Mirestaff
+    Name: Mirestaff
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 67
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,4; bonus bDex,2;
+      bonus bMatkRate,12;
+      bonus2 bMagicAtkEle,Ele_Poison,15; bonus2 bMagicAtkEle,Ele_Water,15;
+      autobonus "{}",1000,1,BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61673; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61674
+    AegisName: Mudstompers
+    Name: Mudstompers
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 22
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDex,2;
+      bonus bMaxHPrate,7;
+      bonus2 bSubEle,Ele_Water,8; bonus2 bSubEle,Ele_Poison,8;
+      bonus bSpeedRate,5;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -62916,6 +63007,162 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686732
+    AegisName: Mirestaff_S2
+    Original: Mirestaff
+    Name: Mirestaff
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 67
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,4; bonus bDex,2;
+      bonus bMatkRate,12;
+      bonus2 bMagicAtkEle,Ele_Poison,15; bonus2 bMagicAtkEle,Ele_Water,15;
+      autobonus "{}",1000,1,BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61673; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686733
+    AegisName: Mirestaff_S3
+    Original: Mirestaff
+    Name: Mirestaff
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 67
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,4; bonus bDex,2;
+      bonus bMatkRate,12;
+      bonus2 bMagicAtkEle,Ele_Poison,15; bonus2 bMagicAtkEle,Ele_Water,15;
+      autobonus "{}",1000,1,BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61673; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686734
+    AegisName: Mirestaff_S4
+    Original: Mirestaff
+    Name: Mirestaff
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 67
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,4; bonus bDex,2;
+      bonus bMatkRate,12;
+      bonus2 bMagicAtkEle,Ele_Poison,15; bonus2 bMagicAtkEle,Ele_Water,15;
+      autobonus "{}",1000,1,BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61673; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686741
+    AegisName: Mudstompers_S1
+    Original: Mudstompers
+    Name: Mudstompers
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 22
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDex,2;
+      bonus bMaxHPrate,7;
+      bonus2 bSubEle,Ele_Water,8; bonus2 bSubEle,Ele_Poison,8;
+      bonus bSpeedRate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686742
+    AegisName: Mudstompers_S2
+    Original: Mudstompers
+    Name: Mudstompers
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 22
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDex,2;
+      bonus bMaxHPrate,7;
+      bonus2 bSubEle,Ele_Water,8; bonus2 bSubEle,Ele_Poison,8;
+      bonus bSpeedRate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 683263
     AegisName: Ironhide_War_Axe_S3
     Original: Ironhide_War_Axe
@@ -99568,7 +99815,7 @@ Body:
       bonus2 bAddEff,Eff_Poison,1200;
   - Id: 73015
     AegisName: Foil_Grotto_Miasma_Card
-    Name: Foil Grotto Miasma Card
+    Name: Foil Bog Fume Card
     Original: Grotto_Miasma_Card
     Type: Card
     Buy: 13200
@@ -104987,6 +105234,24 @@ Body:
     Script: |
       bonus bAtkRate,6;
       autobonus "{ bonus bSplashRange,1; }",60,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
+  - Id: 73344
+    AegisName: Foil_Mire_Hag_Card
+    Name: Foil Mire Hag Card
+    Original: Mire_Hag_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,4;
+      bonus2 bMagicAtkEle,Ele_Poison,12;
+      bonus2 bMagicAtkEle,Ele_Water,12;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -115766,7 +116031,7 @@ Body:
       bonus2 bAddEff,Eff_Poison,1400;
   - Id: 83015
     AegisName: Elite_Grotto_Miasma_Card
-    Name: Elite Grotto Miasma Card
+    Name: Elite Bog Fume Card
     Original: Grotto_Miasma_Card
     Type: Card
     Buy: 13200
@@ -124359,6 +124624,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 67;
+  - Id: 62118
+    AegisName: Album_TheSinkmire
+    Name: The Sinkmire Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 68;
   # End of card albums.
 
 

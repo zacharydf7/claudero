@@ -111,6 +111,7 @@ OnInit:
 	callsub S_Kind, 2, bMagicAtkEle, Ele_Ghost, 1, 0, 0, "Ghost magic damage", "%";
 	callsub S_Kind, 2, bMagicAtkEle, Ele_Holy, 1, 0, 0, "Holy magic damage", "%";
 	callsub S_Kind, 2, bMagicAtkEle, Ele_Neutral, 1, 0, 0, "Neutral magic damage", "%";
+	callsub S_Kind, 2, bMagicAtkEle, Ele_Poison, 1, 0, 0, "Poison magic damage", "%";
 	callsub S_Kind, 2, bMagicAtkEle, Ele_Water, 1, 0, 0, "Water magic damage", "%";
 	callsub S_Kind, 2, bMagicAtkEle, Ele_Wind, 1, 0, 0, "Wind magic damage", "%";
 	callsub S_Kind, 2, bSubEle, Ele_Dark, 1, 1, 0, "Damage from the Dark element", "%";
@@ -243,14 +244,14 @@ OnInit:
 	callsub S_Card, 4014, 7, 100, 200, 300, 400, 500, 9, 15, 30, 45, 60, 75;	// Roda Frog Card
 	callsub S_Card, 4015, 30, 3, 5, 8, 10, 13;	// Condor Card
 	callsub S_Card, 4016, 1, 1, 2, 3, 4, 5, 30, 2, 3, 4, 5, 6;	// Thief Bug Card
-	callsub S_Card, 4017, 13, 2, 3, 5, 6, 8, 148, 150, 300, 450, 600, 750;	// Savage Babe Card
-	callsub S_Card, 4019, 0, 1, 2, 3, 4, 4, 13, 2, 3, 5, 6, 8, 144, 100, 200, 300, 400, 500;	// Hornet Card
-	callsub S_Card, 4020, 13, 1, 2, 3, 4, 5, 139, 100, 200, 300, 400, 500, 42, 10, 20, 30, 40, 50;	// Familiar Card
+	callsub S_Card, 4017, 13, 2, 3, 5, 6, 8, 149, 150, 300, 450, 600, 750;	// Savage Babe Card
+	callsub S_Card, 4019, 0, 1, 2, 3, 4, 4, 13, 2, 3, 5, 6, 8, 145, 100, 200, 300, 400, 500;	// Hornet Card
+	callsub S_Card, 4020, 13, 1, 2, 3, 4, 5, 140, 100, 200, 300, 400, 500, 42, 10, 20, 30, 40, 50;	// Familiar Card
 	callsub S_Card, 4021, 4, 1, 2, 3, 4, 4, 13, 2, 4, 6, 8, 10;	// Rocker Card
-	callsub S_Card, 4022, 2, 1, 2, 3, 4, 5, 133, 500, 1000, 1500, 2000, 2500;	// Spore Card
+	callsub S_Card, 4022, 2, 1, 2, 3, 4, 5, 134, 500, 1000, 1500, 2000, 2500;	// Spore Card
 	callsub S_Card, 4023, 3, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// Baby Desert Wolf Card
-	callsub S_Card, 4024, 13, 2, 4, 6, 8, 10, 146, 150, 300, 450, 600, 750;	// Plankton Card
-	callsub S_Card, 4025, 13, 3, 6, 9, 12, 15, 148, 100, 200, 300, 400, 500;	// Skeleton Card
+	callsub S_Card, 4024, 13, 2, 4, 6, 8, 10, 147, 150, 300, 450, 600, 750;	// Plankton Card
+	callsub S_Card, 4025, 13, 3, 6, 9, 12, 15, 149, 100, 200, 300, 400, 500;	// Skeleton Card
 	callsub S_Card, 4026, 21, 1, 2, 3, 4, 5, 1, 1, 2, 3, 4, 4;	// Female Thief Bug Card
 	callsub S_Card, 4027, 1, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5;	// Kukre Card
 	callsub S_Card, 4028, 0, 1, 2, 3, 4, 5, 13, 1, 2, 3, 4, 5;	// Tarou Card
@@ -258,31 +259,31 @@ OnInit:
 	callsub S_Card, 4030, 92, 3, 6, 9, 12, 15, 94, 1, 2, 3, 4, 5;	// Mandragora Card
 	callsub S_Card, 4031, 8, 2, 4, 6, 8, 10;	// Peco Peco Card
 	callsub S_Card, 4032, 28, 1, 2, 3, 4, 5, 32, 2, 3, 5, 6, 8;	// Ambernite Card
-	callsub S_Card, 4033, 133, 1000, 2000, 3000, 4000, 5000, 107, 3, 5, 8, 10, 13;	// Poporing Card
+	callsub S_Card, 4033, 134, 1000, 2000, 3000, 4000, 5000, 108, 3, 5, 8, 10, 13;	// Poporing Card
 	callsub S_Card, 4034, 4, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5;	// Wormtail Card
 	callsub S_Card, 4035, 50, 3, 6, 9, 12, 15, 58, 3, 6, 9, 12, 15;	// Hydra Card
 	callsub S_Card, 4036, 11, 5, 10, 15, 20, 25, 7, 30, 60, 90, 120, 150;	// Muka Card
-	callsub S_Card, 4037, 13, 2, 3, 5, 6, 8, 144, 150, 300, 450, 600, 750, 192, 1, 2, 3, 4, 5;	// Snake Card
+	callsub S_Card, 4037, 13, 2, 3, 5, 6, 8, 145, 150, 300, 450, 600, 750, 193, 1, 2, 3, 4, 5;	// Snake Card
 	callsub S_Card, 4038, 7, 50, 100, 150, 200, 250, 11, 10, 20, 30, 40, 50, 42, 5, 10, 15, 20, 25, 43, 5, 10, 15, 20, 25, 44, 5, 10, 15, 20, 25;	// Zombie Card
-	callsub S_Card, 4039, 134, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 3, 3, 29, 1, 2, 3, 3, 3;	// Stainer Card
+	callsub S_Card, 4039, 135, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 3, 3, 29, 1, 2, 3, 3, 3;	// Stainer Card
 	callsub S_Card, 4040, 1, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5;	// Creamy Card
-	callsub S_Card, 4041, 135, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 3, 3, 1, 1, 2, 3, 3, 3;	// Coco Card
-	callsub S_Card, 4042, 110, 3, 5, 8, 10, 13, 28, 1, 2, 3, 4, 5, 35, 1, 2, 3, 4, 5;	// Steel Chonchon Card
+	callsub S_Card, 4041, 136, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 3, 3, 1, 1, 2, 3, 3, 3;	// Coco Card
+	callsub S_Card, 4042, 111, 3, 5, 8, 10, 13, 28, 1, 2, 3, 4, 5, 35, 1, 2, 3, 4, 5;	// Steel Chonchon Card
 	callsub S_Card, 4043, 13, 5, 10, 15, 20, 25;	// Andre Card
 	callsub S_Card, 4044, 1, 1, 2, 3, 3, 3, 31, 1, 2, 3, 4, 4;	// Smokie Card
 	callsub S_Card, 4045, 33, 4, 8, 12, 16, 20, 28, 1, 2, 3, 3, 3;	// Horn Card
-	callsub S_Card, 4046, 128, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 3, 3, 17, 1, 2, 3, 4, 5;	// Martin Card
-	callsub S_Card, 4047, 104, 5, 10, 15, 20, 25, 30, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5;	// Ghostring Card
-	callsub S_Card, 4048, 144, 50, 100, 150, 200, 250;	// Poison Spore Card
+	callsub S_Card, 4046, 129, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 3, 3, 17, 1, 2, 3, 4, 5;	// Martin Card
+	callsub S_Card, 4047, 105, 5, 10, 15, 20, 25, 30, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5;	// Ghostring Card
+	callsub S_Card, 4048, 145, 50, 100, 150, 200, 250;	// Poison Spore Card
 	callsub S_Card, 4049, 86, 3, 6, 9, 12, 15;	// Vadon Card
 	callsub S_Card, 4050, 1, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5;	// Male Thief Bug Card
 	callsub S_Card, 4051, 31, 1, 2, 3, 4, 5, 1, 1, 2, 3, 4, 4;	// Yoyo Card
 	callsub S_Card, 4052, 3, 1, 2, 3, 4, 5, 9, 15, 30, 45, 60, 75;	// Elder Willow Card
 	callsub S_Card, 4053, 39, 1, 2, 3, 4, 5;	// Vitata Card
-	callsub S_Card, 4054, 105, 5, 10, 15, 20, 25, 8, 2, 3, 5, 6, 8, 39, 1, 2, 3, 4, 5;	// Angeling Card
-	callsub S_Card, 4055, 13, 2, 4, 6, 8, 10, 143, 150, 300, 450, 600, 750;	// Marina Card
-	callsub S_Card, 4056, 110, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Dustiness Card
-	callsub S_Card, 4057, 13, 2, 4, 6, 8, 10, 145, 150, 300, 450, 600, 750;	// Metaller Card
+	callsub S_Card, 4054, 106, 5, 10, 15, 20, 25, 8, 2, 3, 5, 6, 8, 39, 1, 2, 3, 4, 5;	// Angeling Card
+	callsub S_Card, 4055, 13, 2, 4, 6, 8, 10, 144, 150, 300, 450, 600, 750;	// Marina Card
+	callsub S_Card, 4056, 111, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Dustiness Card
+	callsub S_Card, 4057, 13, 2, 4, 6, 8, 10, 146, 150, 300, 450, 600, 750;	// Metaller Card
 	callsub S_Card, 4058, 74, 4, 7, 11, 14, 18, 82, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Thara Frog Card
 	callsub S_Card, 4060, 49, 3, 6, 9, 12, 15, 57, 3, 6, 9, 12, 15;	// Goblin Card
 	callsub S_Card, 4061, 28, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Cornutus Card
@@ -291,89 +292,89 @@ OnInit:
 	callsub S_Card, 4064, 4, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5;	// Zerom Card
 	callsub S_Card, 4065, 85, 3, 6, 9, 12, 15;	// Kaho Card
 	callsub S_Card, 4066, 73, 4, 7, 11, 14, 18, 81, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Orc Warrior Card
-	callsub S_Card, 4067, 132, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 4, 4, 109, 1, 2, 3, 4, 5;	// Megalodon Card
+	callsub S_Card, 4067, 133, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 4, 4, 110, 1, 2, 3, 4, 5;	// Megalodon Card
 	callsub S_Card, 4068, 56, 3, 6, 9, 12, 15;	// Scorpion Card
 	callsub S_Card, 4069, 91, 3, 6, 9, 12, 15, 42, 10, 20, 30, 40, 50;	// Drainliar Card
 	callsub S_Card, 4070, 12, 5, 10, 15, 20, 25, 9, 10, 20, 30, 40, 50;	// Eggyra Card
-	callsub S_Card, 4071, 108, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Orc Zombie Card
+	callsub S_Card, 4071, 109, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Orc Zombie Card
 	callsub S_Card, 4072, 13, 5, 10, 15, 20, 25;	// Golem Card
-	callsub S_Card, 4073, 214, 1, 2, 3, 4, 5;	// Pirate Skeleton Card
+	callsub S_Card, 4073, 215, 1, 2, 3, 4, 5;	// Pirate Skeleton Card
 	callsub S_Card, 4074, 79, 4, 7, 11, 14, 18, 7, 60, 120, 180, 240, 300;	// Bigfoot Card
-	callsub S_Card, 4075, 136, 600, 1200, 1800, 2400, 3000, 133, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 4, 4;	// Argos Card
-	callsub S_Card, 4076, 13, 2, 4, 6, 8, 10, 142, 150, 300, 450, 600, 750;	// Magnolia Card
+	callsub S_Card, 4075, 137, 600, 1200, 1800, 2400, 3000, 134, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 4, 4;	// Argos Card
+	callsub S_Card, 4076, 13, 2, 4, 6, 8, 10, 143, 150, 300, 450, 600, 750;	// Magnolia Card
 	callsub S_Card, 4077, 25, -1, -2, -3, -4, -5, 3, 1, 2, 2, 2, 2;	// Phen Card
 	callsub S_Card, 4078, 2, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Savage Card
 	callsub S_Card, 4079, 0, 1, 2, 3, 4, 5, 13, 2, 3, 5, 6, 8;	// Mantis Card
 	callsub S_Card, 4080, 53, 4, 8, 12, 16, 20, 91, 2, 4, 6, 8, 10;	// Flora Card
-	callsub S_Card, 4081, 102, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Hode Card
-	callsub S_Card, 4082, 114, 3, 5, 8, 10, 13, 13, 1, 2, 3, 4, 5;	// Desert Wolf Card
-	callsub S_Card, 4083, 77, 4, 7, 11, 14, 18, 109, 2, 3, 5, 6, 8;	// Rafflesia Card
-	callsub S_Card, 4084, 189, 1, 2, 3, 4, 5;	// Marine Sphere Card
+	callsub S_Card, 4081, 103, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Hode Card
+	callsub S_Card, 4082, 115, 3, 5, 8, 10, 13, 13, 1, 2, 3, 4, 5;	// Desert Wolf Card
+	callsub S_Card, 4083, 77, 4, 7, 11, 14, 18, 110, 2, 3, 5, 6, 8;	// Rafflesia Card
+	callsub S_Card, 4084, 190, 1, 2, 3, 4, 5;	// Marine Sphere Card
 	callsub S_Card, 4085, 88, 3, 6, 9, 12, 15;	// Orc Skeleton Card
 	callsub S_Card, 4086, 18, 2, 4, 6, 8, 10, 20, 2, 4, 6, 8, 10;	// Soldier Skeleton Card
-	callsub S_Card, 4087, 130, 1000, 2000, 3000, 4000, 5000, 102, 2, 4, 6, 8, 10, 2, 1, 2, 2, 2, 2;	// Giearth Card
+	callsub S_Card, 4087, 131, 1000, 2000, 3000, 4000, 5000, 103, 2, 4, 6, 8, 10, 2, 1, 2, 2, 2, 2;	// Giearth Card
 	callsub S_Card, 4088, 1, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5;	// Frilldora Card
-	callsub S_Card, 4089, 109, 5, 10, 15, 20, 25, 28, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Swordfish Card
-	callsub S_Card, 4090, 136, 1000, 2000, 3000, 4000, 5000, 132, 1000, 2000, 3000, 4000, 5000, 83, 2, 4, 6, 8, 10, 28, 1, 2, 3, 3, 3;	// Munak Card
+	callsub S_Card, 4089, 110, 5, 10, 15, 20, 25, 28, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Swordfish Card
+	callsub S_Card, 4090, 137, 1000, 2000, 3000, 4000, 5000, 133, 1000, 2000, 3000, 4000, 5000, 83, 2, 4, 6, 8, 10, 28, 1, 2, 3, 3, 3;	// Munak Card
 	callsub S_Card, 4091, 0, 1, 2, 3, 4, 4, 18, 1, 2, 3, 4, 5;	// Kobold Card
-	callsub S_Card, 4092, 113, 3, 5, 8, 10, 13, 13, 1, 2, 3, 4, 5;	// Skeleton Worker Card
-	callsub S_Card, 4093, 134, 500, 1000, 1500, 2000, 2500, 128, 500, 1000, 1500, 2000, 2500;	// Obeaune Card
+	callsub S_Card, 4092, 114, 3, 5, 8, 10, 13, 13, 1, 2, 3, 4, 5;	// Skeleton Worker Card
+	callsub S_Card, 4093, 135, 500, 1000, 1500, 2000, 2500, 129, 500, 1000, 1500, 2000, 2500;	// Obeaune Card
 	callsub S_Card, 4094, 24, 3, 5, 8, 10, 13, 17, 2, 3, 5, 6, 8;	// Archer Skeleton Card
-	callsub S_Card, 4095, 109, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Marse Card
-	callsub S_Card, 4096, 13, 3, 5, 8, 10, 13, 144, 150, 300, 450, 600, 750;	// Zenorc Card
+	callsub S_Card, 4095, 110, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Marse Card
+	callsub S_Card, 4096, 13, 3, 5, 8, 10, 13, 145, 150, 300, 450, 600, 750;	// Zenorc Card
 	callsub S_Card, 4097, 8, 2, 3, 5, 6, 8, 1, 1, 2, 3, 4, 4;	// Matyr Card
-	callsub S_Card, 4098, 110, 5, 10, 15, 20, 25, 28, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Dokebi Card
-	callsub S_Card, 4099, 103, 5, 10, 15, 20, 25, 28, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Pasana Card
+	callsub S_Card, 4098, 111, 5, 10, 15, 20, 25, 28, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Dokebi Card
+	callsub S_Card, 4099, 104, 5, 10, 15, 20, 25, 28, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Pasana Card
 	callsub S_Card, 4100, 10, 3, 5, 8, 10, 13, 12, 5, 10, 15, 20, 25;	// Sohee Card
-	callsub S_Card, 4101, 102, 5, 10, 15, 20, 25, 28, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Sandman Card
+	callsub S_Card, 4101, 103, 5, 10, 15, 20, 25, 28, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Sandman Card
 	callsub S_Card, 4102, 30, 3, 6, 9, 12, 15, 31, 1, 2, 3, 3, 3;	// Whisper Card
 	callsub S_Card, 4103, 95, 1, 2, 3, 4, 5;	// Horong Card
-	callsub S_Card, 4104, 13, 2, 4, 6, 8, 10, 141, 150, 300, 450, 600, 750;	// Requiem Card
-	callsub S_Card, 4105, 132, 1000, 2000, 3000, 4000, 5000, 109, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Marc Card
+	callsub S_Card, 4104, 13, 2, 4, 6, 8, 10, 142, 150, 300, 450, 600, 750;	// Requiem Card
+	callsub S_Card, 4105, 133, 1000, 2000, 3000, 4000, 5000, 110, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Marc Card
 	callsub S_Card, 4106, 17, 3, 5, 8, 10, 13, 13, 2, 3, 5, 6, 8;	// Mummy Card
 	callsub S_Card, 4107, 8, 2, 3, 4, 5, 6, 10, 2, 3, 4, 5, 6;	// Verit Card
-	callsub S_Card, 4108, 107, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Myst Card
-	callsub S_Card, 4109, 103, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Jakk Card
-	callsub S_Card, 4110, 133, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5;	// Ghoul Card
+	callsub S_Card, 4108, 108, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Myst Card
+	callsub S_Card, 4109, 104, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Jakk Card
+	callsub S_Card, 4110, 134, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5;	// Ghoul Card
 	callsub S_Card, 4111, 51, 3, 6, 9, 12, 15;	// Strouf Card
-	callsub S_Card, 4112, 134, 1000, 2000, 3000, 4000, 5000, 3, 1, 2, 3, 3, 3, 29, 1, 2, 3, 3, 3;	// Marduk Card
-	callsub S_Card, 4113, 104, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Marionette Card
-	callsub S_Card, 4114, 107, 5, 10, 15, 20, 25, 28, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Argiope Card
+	callsub S_Card, 4112, 135, 1000, 2000, 3000, 4000, 5000, 3, 1, 2, 3, 3, 3, 29, 1, 2, 3, 3, 3;	// Marduk Card
+	callsub S_Card, 4113, 105, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Marionette Card
+	callsub S_Card, 4114, 108, 5, 10, 15, 20, 25, 28, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Argiope Card
 	callsub S_Card, 4115, 42, 10, 20, 30, 40, 50, 13, 1, 2, 3, 4, 5;	// Hunter Fly Card
-	callsub S_Card, 4116, 101, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Isis Card
+	callsub S_Card, 4116, 102, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Isis Card
 	callsub S_Card, 4117, 22, 1, 2, 3, 4, 5, 13, 1, 2, 3, 4, 5;	// Sidewinder Card
 	callsub S_Card, 4118, 52, 3, 6, 9, 12, 15;	// Earth Petite Card
-	callsub S_Card, 4119, 101, 5, 10, 15, 20, 25, 28, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Bathory Card
+	callsub S_Card, 4119, 102, 5, 10, 15, 20, 25, 28, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Bathory Card
 	callsub S_Card, 4120, 76, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Sky Petite Card
 	callsub S_Card, 4121, 17, 10, 20, 30, 40, 50, 18, 1, 2, 3, 4, 5, 13, 2, 4, 6, 8, 10;	// Phreeoni Card
-	callsub S_Card, 4122, 0, 1, 2, 3, 4, 4, 128, 1000, 2000, 3000, 4000, 5000;	// Deviruchi Card
+	callsub S_Card, 4122, 0, 1, 2, 3, 4, 4, 129, 1000, 2000, 3000, 4000, 5000;	// Deviruchi Card
 	callsub S_Card, 4123, 30, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Eddga Card
-	callsub S_Card, 4124, 75, 2, 4, 6, 8, 10, 136, 1000, 2000, 3000, 4000, 5000, 29, 1, 2, 3, 4, 5;	// Medusa Card
+	callsub S_Card, 4124, 75, 2, 4, 6, 8, 10, 137, 1000, 2000, 3000, 4000, 5000, 29, 1, 2, 3, 4, 5;	// Medusa Card
 	callsub S_Card, 4125, 50, 2, 3, 4, 5, 6, 58, 2, 3, 4, 5, 6, 49, 2, 3, 4, 5, 6, 57, 2, 3, 4, 5, 6, 56, 2, 3, 4, 5, 6, 55, 2, 3, 4, 5, 6;	// Deviace Card
-	callsub S_Card, 4126, 112, 3, 5, 8, 10, 13, 13, 1, 2, 3, 4, 5;	// Minorous Card
-	callsub S_Card, 4127, 1, 1, 2, 3, 4, 4, 135, 1000, 2000, 3000, 4000, 5000;	// Nightmare Card
+	callsub S_Card, 4126, 113, 3, 5, 8, 10, 13, 13, 1, 2, 3, 4, 5;	// Minorous Card
+	callsub S_Card, 4127, 1, 1, 2, 3, 4, 4, 136, 1000, 2000, 3000, 4000, 5000;	// Nightmare Card
 	callsub S_Card, 4128, 34, 10, 20, 30, 40, 50, 28, 1, 2, 3, 4, 5;	// Golden Thief Bug Card
 	callsub S_Card, 4129, 1, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5;	// Bapho Jr. Card
 	callsub S_Card, 4131, 37, 3, 5, 8, 10, 13, 1, 1, 2, 3, 4, 5, 30, 2, 4, 6, 8, 10;	// Moonlight Flower Card
 	callsub S_Card, 4132, 27, -1, -2, -3, -4, -5, 3, 1, 2, 3, 3, 3;	// Mistress Card
-	callsub S_Card, 4133, 106, 3, 6, 9, 12, 15, 30, 1, 2, 3, 4, 5;	// Raydric Card
+	callsub S_Card, 4133, 107, 3, 6, 9, 12, 15, 30, 1, 2, 3, 4, 5;	// Raydric Card
 	callsub S_Card, 4134, 45, 1, 2, 3, 4, 5, 42, 10, 20, 30, 40, 50;	// Dracula Card
 	callsub S_Card, 4135, 35, 4, 8, 12, 16, 20, 28, 1, 2, 3, 4, 5;	// Orc Lord Card
 	callsub S_Card, 4136, 75, 4, 7, 11, 14, 18, 8, 1, 2, 3, 4, 5;	// Khalitzburg Card
-	callsub S_Card, 4137, 111, 1, 2, 3, 4, 5, 14, 1, 2, 3, 4, 5;	// Drake Card
+	callsub S_Card, 4137, 112, 1, 2, 3, 4, 5, 14, 1, 2, 3, 4, 5;	// Drake Card
 	callsub S_Card, 4138, 72, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Anubis Card
 	callsub S_Card, 4139, 5, 1, 2, 3, 3, 3, 4, 1, 2, 2, 2, 2;	// Joker Card
-	callsub S_Card, 4140, 120, 3, 6, 9, 12, 15;	// Abysmal Knight Card
-	callsub S_Card, 4141, 108, 5, 10, 15, 20, 25, 3, 1, 2, 3, 3, 3, 28, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Evil Druid Card
+	callsub S_Card, 4140, 121, 3, 6, 9, 12, 15;	// Abysmal Knight Card
+	callsub S_Card, 4141, 109, 5, 10, 15, 20, 25, 3, 1, 2, 3, 3, 3, 28, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Evil Druid Card
 	callsub S_Card, 4142, 21, 2, 4, 6, 8, 10, 22, 1, 2, 3, 4, 5;	// Doppelganger Card
-	callsub S_Card, 4143, 2, 1, 2, 3, 4, 5, 137, 1000, 2000, 3000, 4000, 5000, 8, 1, 2, 3, 4, 5;	// Orc Hero Card
+	callsub S_Card, 4143, 2, 1, 2, 3, 4, 5, 138, 1000, 2000, 3000, 4000, 5000, 8, 1, 2, 3, 4, 5;	// Orc Hero Card
 	callsub S_Card, 4144, 8, 1, 2, 3, 4, 5, 2, 1, 2, 3, 4, 4;	// Osiris Card
 	callsub S_Card, 4146, 36, 5, 10, 15, 20, 25, 29, 1, 2, 3, 4, 5;	// Maya Card
 	callsub S_Card, 4147, 14, 1, 2, 3, 4, 5;	// Baphomet Card
 	callsub S_Card, 4148, 27, -4, -7, -11, -14, -18, 3, 1, 2, 3, 3, 3;	// Pharaoh Card
 	callsub S_Card, 4149, 4, 1, 2, 3, 4, 4, 1, 1, 2, 3, 3, 3;	// Gargoyle Card
 	callsub S_Card, 4150, 28, 1, 2, 3, 4, 5, 29, 1, 2, 3, 4, 5;	// Goat Card
-	callsub S_Card, 4151, 212, 2, 3, 5, 6, 8, 3, 1, 2, 3, 3, 3;	// Gajomart Card
+	callsub S_Card, 4151, 213, 2, 3, 5, 6, 8, 3, 1, 2, 3, 3, 3;	// Gajomart Card
 	callsub S_Card, 4152, 40, 2, 4, 6, 8, 10, 41, 2, 4, 6, 8, 10, 2, 1, 2, 3, 3, 3;	// Galapago Card
 	callsub S_Card, 4153, 13, 3, 5, 8, 10, 13, 53, 2, 3, 5, 6, 8;	// Crab Card
 	callsub S_Card, 4154, 40, 3, 5, 8, 10, 13, 41, 3, 5, 8, 10, 13, 2, 1, 2, 2, 2, 2;	// Dumpling Child Card
@@ -384,71 +385,71 @@ OnInit:
 	callsub S_Card, 4159, 1, 1, 2, 3, 4, 5, 30, 2, 4, 6, 8, 10;	// Nine Tail Card
 	callsub S_Card, 4160, 0, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5;	// Firelock Soldier Card
 	callsub S_Card, 4161, 5, 1, 2, 3, 4, 5;	// Grand Peco Card
-	callsub S_Card, 4162, 150, 150, 300, 450, 600, 750, 8, 1, 2, 3, 4, 5;	// Grizzly Card
-	callsub S_Card, 4163, 18, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5, 172, 1, 2, 3, 4, 5;	// Gryphon Card
-	callsub S_Card, 4164, 210, 2, 3, 5, 6, 8, 0, 1, 2, 3, 3, 3;	// Gullinbursti Card
+	callsub S_Card, 4162, 151, 150, 300, 450, 600, 750, 8, 1, 2, 3, 4, 5;	// Grizzly Card
+	callsub S_Card, 4163, 18, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5, 173, 1, 2, 3, 4, 5;	// Gryphon Card
+	callsub S_Card, 4164, 211, 2, 3, 5, 6, 8, 0, 1, 2, 3, 3, 3;	// Gullinbursti Card
 	callsub S_Card, 4165, 13, 2, 4, 6, 8, 10, 95, 1, 2, 3, 4, 5;	// Gig Card
-	callsub S_Card, 4166, 157, 150, 300, 450, 600, 750, 135, 1000, 2000, 3000, 4000, 5000;	// Nightmare Terror Card
+	callsub S_Card, 4166, 158, 150, 300, 450, 600, 750, 136, 1000, 2000, 3000, 4000, 5000;	// Nightmare Terror Card
 	callsub S_Card, 4167, 16, 1, 2, 3, 4, 5, 45, 1, 2, 3, 4, 5, 46, 1, 2, 3, 4, 5, 47, 1, 2, 3, 4, 5;	// Nereid Card
 	callsub S_Card, 4168, 95, 1, 2, 3, 4, 5, 3, 1, 2, 3, 4, 5;	// Dark Lord Card
 	callsub S_Card, 4169, 25, -2, -3, -5, -6, -8, 16, 1, 2, 3, 4, 5;	// Dark Illusion Card
-	callsub S_Card, 4170, 158, 150, 300, 450, 600, 750, 28, 1, 2, 3, 3, 3;	// Dark Frame Card
-	callsub S_Card, 4171, 96, 1, 2, 3, 4, 5, 142, 100, 200, 300, 400, 500;	// Dark Priest Card
+	callsub S_Card, 4170, 159, 150, 300, 450, 600, 750, 28, 1, 2, 3, 3, 3;	// Dark Frame Card
+	callsub S_Card, 4171, 96, 1, 2, 3, 4, 5, 143, 100, 200, 300, 400, 500;	// Dark Priest Card
 	callsub S_Card, 4172, 20, 3, 6, 9, 12, 15;	// The Paper Card
-	callsub S_Card, 4173, 157, 150, 300, 450, 600, 750, 28, 1, 2, 3, 3, 3;	// Demon Pungus Card
-	callsub S_Card, 4175, 144, 100, 200, 300, 400, 500, 192, 1, 2, 3, 4, 5;	// Poisonous Toad Card
+	callsub S_Card, 4173, 158, 150, 300, 450, 600, 750, 28, 1, 2, 3, 3, 3;	// Demon Pungus Card
+	callsub S_Card, 4175, 145, 100, 200, 300, 400, 500, 193, 1, 2, 3, 4, 5;	// Poisonous Toad Card
 	callsub S_Card, 4176, 20, 3, 5, 8, 10, 13, 18, 1, 2, 3, 4, 5, 13, 2, 3, 5, 6, 8;	// Dullahan Card
-	callsub S_Card, 4177, 102, 2, 4, 6, 8, 10, 2, 1, 2, 3, 3, 3;	// Dryad Card
-	callsub S_Card, 4178, 1, 1, 2, 3, 4, 4, 30, 2, 3, 5, 6, 8, 161, 3, 5, 8, 10, 13, 162, 3, 5, 8, 10, 13;	// Dragon Tail Card
+	callsub S_Card, 4177, 103, 2, 4, 6, 8, 10, 2, 1, 2, 3, 3, 3;	// Dryad Card
+	callsub S_Card, 4178, 1, 1, 2, 3, 4, 4, 30, 2, 3, 5, 6, 8, 162, 3, 5, 8, 10, 13, 163, 3, 5, 8, 10, 13;	// Dragon Tail Card
 	callsub S_Card, 4179, 1, 1, 2, 3, 4, 5, 21, 1, 2, 3, 4, 5;	// Dragon Fly Card
 	callsub S_Card, 4180, 13, 3, 6, 9, 12, 15, 45, 1, 2, 3, 4, 5, 46, 1, 2, 3, 4, 5, 47, 1, 2, 3, 4, 5;	// Driller Card
-	callsub S_Card, 4181, 153, 150, 300, 450, 600, 750, 8, 1, 2, 3, 4, 5;	// Disguise Card
-	callsub S_Card, 4182, 13, 4, 8, 12, 16, 20, 142, 100, 200, 300, 400, 500;	// Diabolic Card
+	callsub S_Card, 4181, 154, 150, 300, 450, 600, 750, 8, 1, 2, 3, 4, 5;	// Disguise Card
+	callsub S_Card, 4182, 13, 4, 8, 12, 16, 20, 143, 100, 200, 300, 400, 500;	// Diabolic Card
 	callsub S_Card, 4183, 0, 1, 2, 3, 4, 5, 49, 3, 5, 8, 10, 13;	// Vagabond Wolf Card
 	callsub S_Card, 4184, 13, 3, 6, 9, 12, 15, 54, 2, 4, 6, 8, 10;	// Lava Golem Card
 	callsub S_Card, 4185, 3, 1, 2, 3, 4, 5, 29, 1, 2, 3, 3, 3;	// Rideword Card
 	callsub S_Card, 4186, 0, 1, 2, 3, 4, 4, 2, 1, 2, 3, 4, 4;	// Raggler Card
 	callsub S_Card, 4187, 4, 1, 2, 3, 4, 4, 24, 1, 2, 3, 4, 5;	// Raydric Archer Card
-	callsub S_Card, 4188, 103, 2, 4, 6, 8, 10, 0, 1, 2, 3, 3, 3;	// Leib Olmai Card
-	callsub S_Card, 4189, 153, 150, 300, 450, 600, 750, 8, 1, 2, 3, 4, 5;	// Wraith Dead Card
+	callsub S_Card, 4188, 104, 2, 4, 6, 8, 10, 0, 1, 2, 3, 3, 3;	// Leib Olmai Card
+	callsub S_Card, 4189, 154, 150, 300, 450, 600, 750, 8, 1, 2, 3, 4, 5;	// Wraith Dead Card
 	callsub S_Card, 4190, 42, 10, 20, 30, 40, 50, 45, 1, 2, 3, 4, 5;	// Wraith Card
 	callsub S_Card, 4191, 39, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Loli Ruri Card
 	callsub S_Card, 4192, 20, 2, 4, 6, 8, 10, 18, 1, 2, 3, 4, 5, 21, 1, 2, 3, 4, 5;	// Rotar Zairo Card
 	callsub S_Card, 4193, 30, 1, 2, 3, 4, 5, 28, 1, 2, 3, 4, 5;	// Lude Card
-	callsub S_Card, 4194, 159, 150, 300, 450, 600, 750, 4, 1, 2, 3, 3, 3;	// Rybio Card
-	callsub S_Card, 4195, 109, 2, 4, 6, 8, 10, 1, 1, 2, 3, 3, 3;	// Leaf Cat Card
-	callsub S_Card, 4196, 5, 1, 2, 3, 4, 4, 7, 50, 100, 150, 200, 250, 132, 500, 1000, 1500, 2000, 2500;	// Marin Card
+	callsub S_Card, 4194, 160, 150, 300, 450, 600, 750, 4, 1, 2, 3, 3, 3;	// Rybio Card
+	callsub S_Card, 4195, 110, 2, 4, 6, 8, 10, 1, 1, 2, 3, 3, 3;	// Leaf Cat Card
+	callsub S_Card, 4196, 5, 1, 2, 3, 4, 4, 7, 50, 100, 150, 200, 250, 133, 500, 1000, 1500, 2000, 2500;	// Marin Card
 	callsub S_Card, 4197, 5, 1, 2, 3, 4, 5, 31, 1, 2, 3, 4, 5, 30, 2, 3, 5, 6, 8;	// Mastering Card
 	callsub S_Card, 4199, 11, 5, 10, 15, 20, 25, 12, 5, 10, 15, 20, 25, 8, 1, 2, 3, 4, 5;	// Merman Card
 	callsub S_Card, 4200, 29, 1, 2, 3, 4, 5, 28, 1, 2, 3, 4, 5;	// Megalith Card
-	callsub S_Card, 4201, 159, 150, 300, 450, 600, 750, 0, 1, 2, 3, 4, 4;	// Majoruros Card
+	callsub S_Card, 4201, 160, 150, 300, 450, 600, 750, 0, 1, 2, 3, 4, 4;	// Majoruros Card
 	callsub S_Card, 4202, 87, 3, 6, 9, 12, 15;	// Mao Guai Card
 	callsub S_Card, 4203, 13, 3, 6, 9, 12, 15, 95, 2, 4, 6, 8, 10;	// Mutant Dragonoid Card
-	callsub S_Card, 4204, 206, 2, 3, 5, 6, 8, 1, 1, 2, 3, 3, 3;	// Mini Demon Card
-	callsub S_Card, 4205, 214, 1, 2, 3, 4, 5, 5, 1, 2, 3, 3, 3;	// Mimic Card
-	callsub S_Card, 4206, 5, 1, 2, 3, 4, 4, 214, 1, 2, 3, 4, 5;	// Myst Case Card
-	callsub S_Card, 4207, 118, 4, 7, 11, 14, 18, 28, 1, 2, 3, 4, 4;	// Mysteltainn Card
-	callsub S_Card, 4208, 10, 2, 3, 5, 6, 8, 179, 3, 5, 8, 10, 13, 25, -1, -2, -3, -4, -5;	// Miyabi Doll Card
-	callsub S_Card, 4209, 143, 100, 200, 300, 400, 500, 4, 1, 2, 3, 3, 3;	// Violy Card
+	callsub S_Card, 4204, 207, 2, 3, 5, 6, 8, 1, 1, 2, 3, 3, 3;	// Mini Demon Card
+	callsub S_Card, 4205, 215, 1, 2, 3, 4, 5, 5, 1, 2, 3, 3, 3;	// Mimic Card
+	callsub S_Card, 4206, 5, 1, 2, 3, 4, 4, 215, 1, 2, 3, 4, 5;	// Myst Case Card
+	callsub S_Card, 4207, 119, 4, 7, 11, 14, 18, 28, 1, 2, 3, 4, 4;	// Mysteltainn Card
+	callsub S_Card, 4208, 10, 2, 3, 5, 6, 8, 180, 3, 5, 8, 10, 13, 25, -1, -2, -3, -4, -5;	// Miyabi Doll Card
+	callsub S_Card, 4209, 144, 100, 200, 300, 400, 500, 4, 1, 2, 3, 3, 3;	// Violy Card
 	callsub S_Card, 4210, 1, 1, 2, 3, 4, 5, 30, 2, 4, 6, 8, 10;	// Wanderer Card
 	callsub S_Card, 4211, 29, 1, 2, 3, 4, 5, 9, 15, 30, 45, 60, 75;	// Vocal Card
-	callsub S_Card, 4212, 0, 1, 2, 3, 3, 3, 188, 1, 2, 3, 4, 5;	// Bongun Card
-	callsub S_Card, 4213, 156, 150, 300, 450, 600, 750, 29, 1, 2, 3, 3, 3;	// Brilight Card
-	callsub S_Card, 4214, 20, 3, 6, 9, 12, 15, 138, 100, 200, 300, 400, 500;	// Bloody Murderer Card
+	callsub S_Card, 4212, 0, 1, 2, 3, 3, 3, 189, 1, 2, 3, 4, 5;	// Bongun Card
+	callsub S_Card, 4213, 157, 150, 300, 450, 600, 750, 29, 1, 2, 3, 3, 3;	// Brilight Card
+	callsub S_Card, 4214, 20, 3, 6, 9, 12, 15, 139, 100, 200, 300, 400, 500;	// Bloody Murderer Card
 	callsub S_Card, 4215, 3, 1, 2, 2, 2, 2, 95, 1, 2, 3, 4, 5;	// Blazer Card
-	callsub S_Card, 4216, 154, 150, 300, 450, 600, 750, 7, 50, 100, 150, 200, 250;	// Sasquatch Card
+	callsub S_Card, 4216, 155, 150, 300, 450, 600, 750, 7, 50, 100, 150, 200, 250;	// Sasquatch Card
 	callsub S_Card, 4217, 39, 1, 2, 3, 4, 5;	// Enchanted Peach Tree Card
 	callsub S_Card, 4218, 7, 150, 300, 450, 600, 750, 42, 10, 20, 30, 40, 50;	// Succubus Card
 	callsub S_Card, 4219, 3, 1, 2, 3, 4, 4, 25, -1, -2, -3, -4, -5;	// Sage Worm Card
 	callsub S_Card, 4220, 28, 1, 2, 3, 4, 5, 29, 1, 2, 3, 4, 5;	// Solider Card
-	callsub S_Card, 4221, 211, 2, 3, 5, 6, 8, 4, 1, 2, 3, 3, 3;	// Skeleton General Card
-	callsub S_Card, 4222, 157, 150, 300, 450, 600, 750, 7, 50, 100, 150, 200, 250;	// Skeleton Prisoner Card
-	callsub S_Card, 4223, 137, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 4, 4, 2, 1, 2, 2, 2, 2;	// Stalactic Golem Card
+	callsub S_Card, 4221, 212, 2, 3, 5, 6, 8, 4, 1, 2, 3, 3, 3;	// Skeleton General Card
+	callsub S_Card, 4222, 158, 150, 300, 450, 600, 750, 7, 50, 100, 150, 200, 250;	// Skeleton Prisoner Card
+	callsub S_Card, 4223, 138, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 4, 4, 2, 1, 2, 2, 2, 2;	// Stalactic Golem Card
 	callsub S_Card, 4224, 0, 1, 2, 3, 3, 3, 4, 1, 2, 3, 3, 3;	// Stem Worm Card
 	callsub S_Card, 4225, 13, 2, 4, 6, 8, 10, 17, 2, 4, 6, 8, 10;	// Stone Shooter Card
 	callsub S_Card, 4226, 28, 1, 2, 3, 4, 5, 29, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Sting Card
 	callsub S_Card, 4227, 1, 1, 2, 3, 3, 3, 40, 2, 3, 5, 6, 8, 41, 2, 3, 5, 6, 8;	// Spring Rabbit Card
-	callsub S_Card, 4228, 3, 1, 2, 3, 4, 4, 102, 2, 3, 5, 6, 8;	// Sleeper Card
+	callsub S_Card, 4228, 3, 1, 2, 3, 4, 4, 103, 2, 3, 5, 6, 8;	// Sleeper Card
 	callsub S_Card, 4229, 3, 1, 2, 3, 3, 3, 25, -1, -2, -3, -4, -5;	// Tower Keeper Card
 	callsub S_Card, 4230, 1, 1, 2, 3, 4, 5, 31, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5;	// Shinobi Card
 	callsub S_Card, 4231, 8, 2, 3, 4, 5, 6, 28, 1, 2, 3, 3, 3;	// Mi Gao Card
@@ -463,97 +464,97 @@ OnInit:
 	callsub S_Card, 4241, 8, 1, 2, 3, 4, 5, 11, 10, 20, 30, 40, 50, 12, 10, 20, 30, 40, 50, 39, 2, 4, 6, 8, 10;	// Arc Angeling Card
 	callsub S_Card, 4242, 2, 1, 2, 3, 4, 5, 7, 100, 200, 300, 400, 500;	// Apocalipse Card
 	callsub S_Card, 4244, 7, 80, 160, 240, 320, 400, 2, 1, 2, 3, 4, 4;	// Alarm Card
-	callsub S_Card, 4245, 207, 2, 3, 5, 6, 8, 5, 1, 2, 3, 3, 3;	// Am Mut Card
+	callsub S_Card, 4245, 208, 2, 3, 5, 6, 8, 5, 1, 2, 3, 3, 3;	// Am Mut Card
 	callsub S_Card, 4246, 20, 3, 5, 8, 10, 13, 18, 1, 2, 3, 4, 5;	// Assaulter Card
 	callsub S_Card, 4247, 13, 2, 4, 6, 8, 10, 18, 1, 2, 3, 4, 5;	// Aster Card
 	callsub S_Card, 4248, 51, 1, 2, 3, 4, 5, 83, 2, 3, 5, 6, 8;	// Ancient Mummy Card
-	callsub S_Card, 4249, 208, 2, 3, 5, 6, 8, 2, 1, 2, 3, 3, 3;	// Ancient Worm Card
-	callsub S_Card, 4250, 116, 4, 7, 11, 14, 18, 28, 1, 2, 3, 4, 4;	// Executioner Card
+	callsub S_Card, 4249, 209, 2, 3, 5, 6, 8, 2, 1, 2, 3, 3, 3;	// Ancient Worm Card
+	callsub S_Card, 4250, 117, 4, 7, 11, 14, 18, 28, 1, 2, 3, 4, 4;	// Executioner Card
 	callsub S_Card, 4251, 16, 1, 2, 3, 4, 5, 3, 1, 2, 3, 3, 3;	// Elder Card
 	callsub S_Card, 4252, 33, 2, 3, 5, 6, 8, 2, 1, 2, 3, 3, 3;	// Alligator Card
-	callsub S_Card, 4253, 122, 4, 8, 12, 16, 20;	// Alice Card
-	callsub S_Card, 4254, 117, 4, 7, 11, 14, 18, 28, 1, 2, 3, 4, 4;	// Ogretooth Card
+	callsub S_Card, 4253, 123, 4, 8, 12, 16, 20;	// Alice Card
+	callsub S_Card, 4254, 118, 4, 7, 11, 14, 18, 28, 1, 2, 3, 4, 4;	// Ogretooth Card
 	callsub S_Card, 4255, 13, 2, 4, 6, 8, 10, 50, 2, 3, 5, 6, 8, 49, 2, 3, 5, 6, 8;	// Orc Lady Card
 	callsub S_Card, 4256, 17, 2, 3, 5, 6, 8, 18, 1, 2, 3, 4, 5;	// Orc Archer Card
 	callsub S_Card, 4257, 1, 1, 2, 3, 4, 5, 31, 1, 2, 3, 4, 5;	// Wild Rose Card
 	callsub S_Card, 4258, 3, 1, 2, 3, 4, 5, 9, 15, 30, 45, 60, 75;	// Evil Nymph Card
 	callsub S_Card, 4259, 28, 1, 2, 3, 4, 5, 11, 6, 12, 18, 24, 30, 8, 1, 2, 3, 4, 5;	// Wooden Golem Card
-	callsub S_Card, 4260, 130, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 3, 3, 17, 1, 2, 3, 4, 5;	// Wootan Shooter Card
-	callsub S_Card, 4261, 127, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 3, 3, 0, 1, 2, 3, 3, 3;	// Wootan Fighter Card
+	callsub S_Card, 4260, 131, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 3, 3, 17, 1, 2, 3, 4, 5;	// Wootan Shooter Card
+	callsub S_Card, 4261, 128, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 3, 3, 0, 1, 2, 3, 3, 3;	// Wootan Fighter Card
 	callsub S_Card, 4262, 3, 1, 2, 3, 4, 4, 12, 3, 6, 9, 12, 15;	// Cloud Hermit Card
-	callsub S_Card, 4263, 121, 3, 6, 9, 12, 15, 13, 1, 2, 3, 4, 5;	// Samurai Spector Card
-	callsub S_Card, 4264, 100, 1, 2, 3, 4, 5, 3, 1, 2, 2, 2, 2;	// Wind Ghost Card
+	callsub S_Card, 4263, 122, 3, 6, 9, 12, 15, 13, 1, 2, 3, 4, 5;	// Samurai Spector Card
+	callsub S_Card, 4264, 101, 1, 2, 3, 4, 5, 3, 1, 2, 2, 2, 2;	// Wind Ghost Card
 	callsub S_Card, 4265, 0, 1, 2, 3, 3, 3, 14, 1, 2, 3, 3, 3;	// Jing Guai Card
 	callsub S_Card, 4266, 2, 1, 2, 3, 4, 5, 8, 2, 3, 5, 6, 8;	// Eclipse Card
-	callsub S_Card, 4267, 209, 2, 3, 5, 6, 8, 0, 1, 2, 3, 3, 3;	// Explosion Card
-	callsub S_Card, 4268, 164, 1, 2, 3, 4, 5;	// Injustice Card
+	callsub S_Card, 4267, 210, 2, 3, 5, 6, 8, 0, 1, 2, 3, 3, 3;	// Explosion Card
+	callsub S_Card, 4268, 165, 1, 2, 3, 4, 5;	// Injustice Card
 	callsub S_Card, 4269, 9, 25, 50, 75, 100, 125, 3, 1, 2, 3, 3, 3;	// Incubus Card
-	callsub S_Card, 4270, 155, 200, 400, 600, 800, 1000, 28, 1, 2, 3, 3, 3;	// Giant Spider Card
-	callsub S_Card, 4271, 110, 2, 4, 6, 8, 10, 1, 1, 2, 3, 3, 3;	// Giant Hornet Card
+	callsub S_Card, 4270, 156, 200, 400, 600, 800, 1000, 28, 1, 2, 3, 3, 3;	// Giant Spider Card
+	callsub S_Card, 4271, 111, 2, 4, 6, 8, 10, 1, 1, 2, 3, 3, 3;	// Giant Hornet Card
 	callsub S_Card, 4272, 1, 1, 2, 3, 4, 4, 18, 1, 2, 3, 4, 5;	// Zhu Po Long Card
 	callsub S_Card, 4273, 13, 3, 5, 8, 10, 13, 91, 2, 3, 5, 6, 8;	// Shell Fish Card
 	callsub S_Card, 4274, 13, 2, 4, 6, 8, 10, 42, 8, 16, 24, 32, 40, 43, 8, 16, 24, 32, 40, 44, 8, 16, 24, 32, 40;	// Zombie Master Card
-	callsub S_Card, 4275, 213, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Zombie Prisoner Card
-	callsub S_Card, 4277, 5, 1, 2, 3, 4, 5, 165, 4, 8, 12, 16, 20, 168, 4, 8, 12, 16, 20;	// Zealotus Card
+	callsub S_Card, 4275, 214, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Zombie Prisoner Card
+	callsub S_Card, 4277, 5, 1, 2, 3, 4, 5, 166, 4, 8, 12, 16, 20, 169, 4, 8, 12, 16, 20;	// Zealotus Card
 	callsub S_Card, 4278, 29, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Gibbet Card
 	callsub S_Card, 4279, 45, 2, 3, 5, 6, 8, 46, 2, 3, 5, 6, 8, 47, 2, 3, 5, 6, 8, 10, 1, 2, 3, 4, 5;	// Earth Deleter Card
 	callsub S_Card, 4280, 39, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Geographer Card
 	callsub S_Card, 4281, 13, 5, 9, 14, 18, 23;	// Zipper Bear Card
-	callsub S_Card, 4282, 214, 1, 2, 3, 4, 5, 0, 1, 2, 3, 3, 3, 2, 1, 2, 3, 3, 3;	// Tengu Card
+	callsub S_Card, 4282, 215, 1, 2, 3, 4, 5, 0, 1, 2, 3, 3, 3, 2, 1, 2, 3, 3, 3;	// Tengu Card
 	callsub S_Card, 4283, 14, 1, 2, 3, 4, 5, 0, 1, 2, 2, 2, 2;	// Greatest General Card
 	callsub S_Card, 4284, 39, 1, 2, 3, 4, 5;	// Chepet Card
 	callsub S_Card, 4285, 31, 1, 2, 3, 4, 5, 30, 2, 4, 6, 8, 10;	// Choco Card
-	callsub S_Card, 4286, 152, 150, 300, 450, 600, 750, 30, 1, 2, 3, 4, 5;	// Karakasa Card
-	callsub S_Card, 4287, 29, 1, 2, 3, 4, 5, 109, 2, 3, 5, 6, 8;	// Kapha Card
+	callsub S_Card, 4286, 153, 150, 300, 450, 600, 750, 30, 1, 2, 3, 4, 5;	// Karakasa Card
+	callsub S_Card, 4287, 29, 1, 2, 3, 4, 5, 110, 2, 3, 5, 6, 8;	// Kapha Card
 	callsub S_Card, 4288, 3, 1, 2, 3, 4, 5, 9, 15, 30, 45, 60, 75;	// Carat Card
 	callsub S_Card, 4289, 13, 3, 6, 9, 12, 15, 45, 1, 2, 3, 4, 5, 46, 1, 2, 3, 4, 5, 47, 1, 2, 3, 4, 5;	// Caterpillar Card
 	callsub S_Card, 4290, 29, 1, 2, 3, 4, 5, 36, 2, 3, 5, 6, 8;	// Cat O' Nine Tails Card
 	callsub S_Card, 4291, 18, 1, 2, 3, 4, 5, 14, 1, 2, 3, 4, 4;	// Kobold Leader Card
 	callsub S_Card, 4292, 24, 2, 3, 5, 6, 8, 4, 1, 2, 3, 4, 4;	// Kobold Archer Card
-	callsub S_Card, 4293, 5, 1, 2, 3, 4, 5, 163, 3, 6, 9, 12, 15;	// Cookie Card
+	callsub S_Card, 4293, 5, 1, 2, 3, 4, 5, 164, 3, 6, 9, 12, 15;	// Cookie Card
 	callsub S_Card, 4294, 4, 1, 2, 3, 4, 5;	// Quve Card
-	callsub S_Card, 4295, 150, 150, 300, 450, 600, 750, 30, 1, 2, 3, 4, 5;	// Kraben Card
-	callsub S_Card, 4296, 214, 1, 2, 3, 4, 5, 5, 1, 2, 2, 2, 2;	// Cramp Card
+	callsub S_Card, 4295, 151, 150, 300, 450, 600, 750, 30, 1, 2, 3, 4, 5;	// Kraben Card
+	callsub S_Card, 4296, 215, 1, 2, 3, 4, 5, 5, 1, 2, 2, 2, 2;	// Cramp Card
 	callsub S_Card, 4297, 20, 2, 4, 6, 8, 10, 18, 1, 2, 3, 4, 5;	// Cruiser Card
-	callsub S_Card, 4298, 152, 150, 300, 450, 600, 750, 1, 1, 2, 3, 3, 3;	// Creamy Fear Card
+	callsub S_Card, 4298, 153, 150, 300, 450, 600, 750, 1, 1, 2, 3, 3, 3;	// Creamy Fear Card
 	callsub S_Card, 4299, 32, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Clock Card
-	callsub S_Card, 4300, 155, 250, 500, 750, 1000, 1250, 133, 1000, 2000, 3000, 4000, 5000, 8, 1, 2, 3, 4, 5;	// Chimera Card
-	callsub S_Card, 4301, 149, 150, 300, 450, 600, 750, 0, 1, 2, 3, 3, 3;	// Killer Mantis Card
+	callsub S_Card, 4300, 156, 250, 500, 750, 1000, 1250, 134, 1000, 2000, 3000, 4000, 5000, 8, 1, 2, 3, 4, 5;	// Chimera Card
+	callsub S_Card, 4301, 150, 150, 300, 450, 600, 750, 0, 1, 2, 3, 3, 3;	// Killer Mantis Card
 	callsub S_Card, 4302, 8, 10, 20, 30, 40, 50;	// Tao Gunka Card
 	callsub S_Card, 4303, 30, 3, 5, 8, 10, 13, 13, 5, 10, 15, 20, 25, 8, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5;	// Giant Whisper Card
-	callsub S_Card, 4304, 28, 1, 2, 3, 4, 4, 167, 4, 8, 12, 16, 20, 166, 4, 8, 12, 16, 20;	// Tamruan Card
-	callsub S_Card, 4305, 119, 3, 5, 8, 10, 13, 189, 1, 2, 3, 4, 5;	// Turtle General Card
+	callsub S_Card, 4304, 28, 1, 2, 3, 4, 4, 168, 4, 8, 12, 16, 20, 167, 4, 8, 12, 16, 20;	// Tamruan Card
+	callsub S_Card, 4305, 120, 3, 5, 8, 10, 13, 190, 1, 2, 3, 4, 5;	// Turtle General Card
 	callsub S_Card, 4306, 5, 1, 2, 3, 4, 5, 31, 1, 2, 3, 4, 5;	// Toad Card
 	callsub S_Card, 4307, 13, 2, 4, 6, 8, 10, 42, 10, 20, 30, 40, 50;	// Beetle King Card
 	callsub S_Card, 4308, 13, 2, 3, 5, 6, 8, 45, 1, 2, 3, 4, 5, 46, 1, 2, 3, 4, 5, 47, 1, 2, 3, 4, 5;	// Tri Joint Card
 	callsub S_Card, 4309, 80, 3, 6, 9, 12, 15, 28, 1, 2, 3, 4, 4;	// Parasite Card
 	callsub S_Card, 4310, 20, 2, 4, 6, 8, 10, 18, 1, 2, 3, 4, 5, 13, 1, 2, 3, 4, 5;	// Panzer Goblin Card
-	callsub S_Card, 4311, 101, 3, 5, 8, 10, 13, 108, 3, 5, 8, 10, 13, 28, 1, 2, 2, 2, 2;	// Permeter Card
+	callsub S_Card, 4311, 102, 3, 5, 8, 10, 13, 109, 3, 5, 8, 10, 13, 28, 1, 2, 2, 2, 2;	// Permeter Card
 	callsub S_Card, 4312, 17, 2, 4, 6, 8, 10, 30, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5;	// Seal Card
 	callsub S_Card, 4313, 1, 1, 2, 3, 4, 4, 94, 1, 2, 3, 4, 5;	// Punk Card
 	callsub S_Card, 4314, 78, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Penomena Card
-	callsub S_Card, 4315, 158, 150, 300, 450, 600, 750, 3, 1, 2, 3, 3, 3;	// Pest Card
+	callsub S_Card, 4315, 159, 150, 300, 450, 600, 750, 3, 1, 2, 3, 3, 3;	// Pest Card
 	callsub S_Card, 4316, 16, 1, 2, 3, 4, 5, 45, 1, 2, 3, 4, 5, 46, 1, 2, 3, 4, 5, 47, 1, 2, 3, 4, 5;	// False Angel Card
 	callsub S_Card, 4317, 20, 3, 5, 8, 10, 13, 18, 1, 2, 3, 4, 5;	// Mobster Card
-	callsub S_Card, 4318, 99, 1, 2, 3, 4, 5, 143, 200, 400, 600, 800, 1000;	// Stormy Knight Card
-	callsub S_Card, 4319, 7, 80, 160, 240, 320, 400, 188, 3, 6, 9, 12, 15;	// Freezer Card
+	callsub S_Card, 4318, 100, 1, 2, 3, 4, 5, 144, 200, 400, 600, 800, 1000;	// Stormy Knight Card
+	callsub S_Card, 4319, 7, 80, 160, 240, 320, 400, 189, 3, 6, 9, 12, 15;	// Freezer Card
 	callsub S_Card, 4320, 13, 2, 4, 6, 8, 10, 95, 1, 2, 3, 4, 5;	// Bloody Knight Card
 	callsub S_Card, 4321, 5, 1, 2, 3, 3, 3;	// Hylozoist Card
 	callsub S_Card, 4322, 35, 2, 3, 5, 6, 8, 28, 1, 2, 3, 4, 4;	// High Orc Card
-	callsub S_Card, 4323, 13, 2, 4, 6, 8, 10, 99, 1, 2, 3, 4, 5;	// Hatii Babe Card
-	callsub S_Card, 4324, 154, 500, 1000, 1500, 2000, 2500, 132, 1000, 2000, 3000, 4000, 5000, 109, 2, 4, 6, 8, 10;	// Hatii Card
-	callsub S_Card, 4325, 106, 2, 4, 6, 8, 10, 30, 2, 3, 5, 6, 8;	// Harpy Card
-	callsub S_Card, 4326, 2, 1, 2, 3, 3, 3, 109, 1, 2, 3, 4, 5, 40, 1, 2, 3, 4, 5, 41, 1, 2, 3, 4, 5;	// Sea-Otter Card
-	callsub S_Card, 4327, 25, -1, -2, -3, -4, -5, 178, 4, 8, 12, 16, 20, 3, 1, 2, 2, 2, 2;	// Bloody Butterfly Card
+	callsub S_Card, 4323, 13, 2, 4, 6, 8, 10, 100, 1, 2, 3, 4, 5;	// Hatii Babe Card
+	callsub S_Card, 4324, 155, 500, 1000, 1500, 2000, 2500, 133, 1000, 2000, 3000, 4000, 5000, 110, 2, 4, 6, 8, 10;	// Hatii Card
+	callsub S_Card, 4325, 107, 2, 4, 6, 8, 10, 30, 2, 3, 5, 6, 8;	// Harpy Card
+	callsub S_Card, 4326, 2, 1, 2, 3, 3, 3, 110, 1, 2, 3, 4, 5, 40, 1, 2, 3, 4, 5, 41, 1, 2, 3, 4, 5;	// Sea-Otter Card
+	callsub S_Card, 4327, 25, -1, -2, -3, -4, -5, 179, 4, 8, 12, 16, 20, 3, 1, 2, 2, 2, 2;	// Bloody Butterfly Card
 	callsub S_Card, 4328, 30, 3, 5, 8, 10, 13, 18, 1, 2, 3, 4, 5;	// Yao Jun Card
 	callsub S_Card, 4329, 45, 2, 3, 5, 6, 8, 46, 2, 3, 5, 6, 8, 47, 2, 3, 5, 6, 8, 3, 1, 2, 3, 3, 3;	// Phendark Card
-	callsub S_Card, 4330, 3, 1, 2, 3, 4, 5, 128, 1000, 2000, 3000, 4000, 5000, 131, 1000, 2000, 3000, 4000, 5000, 29, 1, 2, 3, 4, 5;	// Evil Snake Lord Card
+	callsub S_Card, 4330, 3, 1, 2, 3, 4, 5, 129, 1000, 2000, 3000, 4000, 5000, 132, 1000, 2000, 3000, 4000, 5000, 29, 1, 2, 3, 4, 5;	// Evil Snake Lord Card
 	callsub S_Card, 4331, 18, 1, 2, 3, 4, 5, 0, 1, 2, 2, 2, 2;	// Heater Card
 	callsub S_Card, 4332, 13, 3, 5, 8, 10, 13, 3, 1, 2, 3, 4, 4;	// Waste Stove Card
-	callsub S_Card, 4333, 155, 200, 400, 600, 800, 1000, 133, 1000, 2000, 3000, 4000, 5000;	// Venomous Card
-	callsub S_Card, 4334, 33, 2, 4, 6, 8, 10, 106, 1, 2, 3, 4, 5;	// Noxious Card
-	callsub S_Card, 4335, 196, 2, 4, 6, 8, 10, 199, 2, 4, 6, 8, 10;	// Pitman Card
-	callsub S_Card, 4336, 127, 1000, 2000, 3000, 4000, 5000, 11, 4, 8, 12, 16, 20, 2, 1, 2, 3, 3, 3;	// Ungoliant Card
+	callsub S_Card, 4333, 156, 200, 400, 600, 800, 1000, 134, 1000, 2000, 3000, 4000, 5000;	// Venomous Card
+	callsub S_Card, 4334, 33, 2, 4, 6, 8, 10, 107, 1, 2, 3, 4, 5;	// Noxious Card
+	callsub S_Card, 4335, 197, 2, 4, 6, 8, 10, 200, 2, 4, 6, 8, 10;	// Pitman Card
+	callsub S_Card, 4336, 128, 1000, 2000, 3000, 4000, 5000, 11, 4, 8, 12, 16, 20, 2, 1, 2, 3, 3, 3;	// Ungoliant Card
 	callsub S_Card, 4337, 13, 4, 8, 12, 16, 20;	// Porcellio Card
 	callsub S_Card, 4338, 2, 1, 2, 3, 4, 5, 28, 1, 2, 3, 3, 3;	// Obsidian Card
 	callsub S_Card, 4339, 28, 1, 2, 3, 4, 5, 32, 1, 2, 3, 4, 5;	// Mineral Card
@@ -562,22 +563,22 @@ OnInit:
 	callsub S_Card, 4342, 2, 1, 2, 3, 4, 5, 28, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// RSX-0806 Card
 	callsub S_Card, 4343, 5, 1, 2, 3, 4, 5, 31, 1, 2, 3, 3, 3;	// Holden Card
 	callsub S_Card, 4344, 1, 1, 2, 3, 3, 3, 42, 10, 20, 30, 40, 50;	// Anopheles Card
-	callsub S_Card, 4345, 182, 2, 4, 6, 8, 10, 200, 2, 4, 6, 8, 10, 203, 2, 4, 6, 8, 10;	// Hill Wind Card
+	callsub S_Card, 4345, 183, 2, 4, 6, 8, 10, 201, 2, 4, 6, 8, 10, 204, 2, 4, 6, 8, 10;	// Hill Wind Card
 	callsub S_Card, 4346, 0, 1, 2, 3, 4, 5, 13, 1, 2, 3, 4, 5;	// Egnigem Cenia Card
 	callsub S_Card, 4347, 0, 1, 2, 3, 4, 4, 18, 1, 2, 3, 4, 5;	// Armeyer Dinze Card
 	callsub S_Card, 4348, 28, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3;	// Wickebine Tres Card
 	callsub S_Card, 4349, 33, 1, 2, 3, 4, 5, 7, 30, 60, 90, 120, 150;	// Errende Ebecee Card
-	callsub S_Card, 4350, 198, 3, 5, 8, 10, 13, 202, 3, 5, 8, 10, 13;	// Laurell Weinder Card
+	callsub S_Card, 4350, 199, 3, 5, 8, 10, 13, 203, 3, 5, 8, 10, 13;	// Laurell Weinder Card
 	callsub S_Card, 4351, 30, 3, 5, 8, 10, 13, 31, 1, 2, 3, 4, 5;	// Kavach Icarus Card
 	callsub S_Card, 4352, 8, 2, 3, 5, 6, 8, 10, 2, 3, 5, 6, 8, 11, 2, 4, 6, 8, 10, 12, 2, 4, 6, 8, 10;	// General Egnigem Cenia Card
 	callsub S_Card, 4353, 7, 160, 320, 480, 640, 800, 11, 3, 6, 9, 12, 15;	// Remover Card
-	callsub S_Card, 4354, 134, 500, 1000, 1500, 2000, 2500, 137, 500, 1000, 1500, 2000, 2500, 136, 500, 1000, 1500, 2000, 2500, 135, 500, 1000, 1500, 2000, 2500, 1, 1, 2, 3, 3, 3, 2, 1, 2, 3, 3, 3;	// Gemini-S58 Card
+	callsub S_Card, 4354, 135, 500, 1000, 1500, 2000, 2500, 138, 500, 1000, 1500, 2000, 2500, 137, 500, 1000, 1500, 2000, 2500, 136, 500, 1000, 1500, 2000, 2500, 1, 1, 2, 3, 3, 3, 2, 1, 2, 3, 3, 3;	// Gemini-S58 Card
 	callsub S_Card, 4355, 1, 1, 2, 2, 2, 2, 21, 1, 2, 3, 4, 5;	// Gremlin Card
 	callsub S_Card, 4356, 10, 1, 2, 3, 4, 5, 25, -1, -2, -3, -4, -5;	// Beholder Card
 	callsub S_Card, 4358, 0, 1, 2, 3, 4, 5;	// Seyren Windsor Card
 	callsub S_Card, 4360, 18, 2, 3, 5, 6, 8, 20, 2, 4, 6, 8, 10;	// Eremes Guile Card
 	callsub S_Card, 4362, 17, 4, 8, 12, 16, 20, 13, 3, 6, 9, 12, 15;	// Howard Alt-Eisen Card
-	callsub S_Card, 4364, 3, 1, 2, 3, 4, 5, 145, 150, 300, 450, 600, 750;	// Margaretha Sorin Card
+	callsub S_Card, 4364, 3, 1, 2, 3, 4, 5, 146, 150, 300, 450, 600, 750;	// Margaretha Sorin Card
 	callsub S_Card, 4366, 25, -1, -2, -3, -4, -5, 16, 1, 2, 3, 4, 5;	// Kathryne Keyron Card
 	callsub S_Card, 4368, 21, 1, 2, 3, 4, 5, 24, 2, 3, 5, 6, 8;	// Cecil Damon Card
 	callsub S_Card, 4369, 5, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3;	// Venatu Card
@@ -585,23 +586,23 @@ OnInit:
 	callsub S_Card, 4371, 13, 4, 8, 12, 16, 20, 28, 1, 2, 3, 4, 5;	// Archdam Card
 	callsub S_Card, 4372, 39, 4, 8, 12, 16, 20, 3, 1, 2, 3, 3, 3;	// White Lady Card
 	callsub S_Card, 4373, 5, 1, 2, 3, 4, 4, 18, 1, 2, 3, 4, 5;	// Green Maiden Card
-	callsub S_Card, 4374, 4, 1, 2, 3, 4, 5, 125, 5, 10, 15, 20, 25, 126, 2, 4, 6, 8, 10;	// Vesper Card
-	callsub S_Card, 4375, 106, 2, 4, 6, 8, 10, 30, 3, 5, 8, 10, 13;	// Orc Baby Card
+	callsub S_Card, 4374, 4, 1, 2, 3, 4, 5, 126, 5, 10, 15, 20, 25, 127, 2, 4, 6, 8, 10;	// Vesper Card
+	callsub S_Card, 4375, 107, 2, 4, 6, 8, 10, 30, 3, 5, 8, 10, 13;	// Orc Baby Card
 	callsub S_Card, 4376, 10, 5, 10, 15, 20, 25, 40, 3, 6, 9, 12, 15, 41, 3, 6, 9, 12, 15;	// Lady Tanee Card
 	callsub S_Card, 4377, 2, 1, 2, 3, 4, 4, 11, 3, 6, 9, 12, 15;	// Grove Card
 	callsub S_Card, 4378, 8, 2, 3, 4, 5, 6, 10, 2, 3, 4, 5, 6, 11, 3, 6, 9, 12, 15, 12, 3, 6, 9, 12, 15;	// Gold Acidus Card
 	callsub S_Card, 4379, 10, 2, 3, 4, 5, 6, 12, 3, 6, 9, 12, 15;	// Blue Acidus Card
-	callsub S_Card, 4380, 197, 3, 5, 8, 10, 13, 201, 3, 5, 8, 10, 13;	// Red Ferus Card
+	callsub S_Card, 4380, 198, 3, 5, 8, 10, 13, 202, 3, 5, 8, 10, 13;	// Red Ferus Card
 	callsub S_Card, 4381, 2, 1, 2, 3, 4, 5, 8, 2, 3, 5, 6, 8;	// Green Ferus Card
 	callsub S_Card, 4382, 7, 150, 300, 450, 600, 750, 11, 4, 8, 12, 16, 20;	// Yellow Novus Card
-	callsub S_Card, 4383, 8, 1, 2, 3, 4, 5, 103, 2, 3, 5, 6, 8, 76, 2, 3, 5, 6, 8;	// Red Novus Card
+	callsub S_Card, 4383, 8, 1, 2, 3, 4, 5, 104, 2, 3, 5, 6, 8, 76, 2, 3, 5, 6, 8;	// Red Novus Card
 	callsub S_Card, 4384, 29, 1, 2, 3, 4, 5, 6, 1, 2, 2, 2, 2;	// Hydrolancer Card
 	callsub S_Card, 4385, 2, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 28, 1, 2, 2, 2, 2;	// Dragon Egg Card
-	callsub S_Card, 4386, 132, 1000, 2000, 3000, 4000, 5000, 29, 1, 2, 3, 4, 5;	// Detardeurus Card
+	callsub S_Card, 4386, 133, 1000, 2000, 3000, 4000, 5000, 29, 1, 2, 3, 4, 5;	// Detardeurus Card
 	callsub S_Card, 4387, 1, 1, 2, 3, 4, 5, 5, 1, 2, 3, 3, 3;	// Ancient Mimic Card
-	callsub S_Card, 4388, 180, 3, 5, 8, 10, 13, 181, 3, 5, 8, 10, 13, 171, 3, 5, 8, 10, 13;	// Death Word Card
+	callsub S_Card, 4388, 181, 3, 5, 8, 10, 13, 182, 3, 5, 8, 10, 13, 172, 3, 5, 8, 10, 13;	// Death Word Card
 	callsub S_Card, 4389, 16, 1, 2, 3, 4, 5, 96, 1, 2, 3, 4, 5;	// Plasma Card
-	callsub S_Card, 4390, 13, 3, 5, 8, 10, 13, 138, 150, 300, 450, 600, 750;	// Breeze Card
+	callsub S_Card, 4390, 13, 3, 5, 8, 10, 13, 139, 150, 300, 450, 600, 750;	// Breeze Card
 	callsub S_Card, 4391, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// Baroness of Retribution Card
 	callsub S_Card, 4392, 4, 1, 2, 3, 4, 5, 2, 1, 2, 3, 3, 3;	// Dame of Sentinel Card
 	callsub S_Card, 4393, 3, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// Mistress of Shelter Card
@@ -610,53 +611,53 @@ OnInit:
 	callsub S_Card, 4396, 1, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5;	// Odium of Thanatos Card
 	callsub S_Card, 4397, 3, 1, 2, 3, 4, 5;	// Despero of Thanatos Card
 	callsub S_Card, 4398, 60, 3, 6, 9, 12, 15, 16, 1, 2, 3, 4, 5;	// Dolor of Thanatos Card
-	callsub S_Card, 4400, 141, 100, 200, 300, 400, 500, 5, 1, 2, 3, 3, 3;	// Aliza Card
+	callsub S_Card, 4400, 142, 100, 200, 300, 400, 500, 5, 1, 2, 3, 3, 3;	// Aliza Card
 	callsub S_Card, 4401, 30, 2, 4, 6, 8, 10, 28, 1, 2, 3, 3, 3;	// Alicel Card
 	callsub S_Card, 4402, 6, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5;	// Aliot Card
 	callsub S_Card, 4403, 26, -4, -7, -11, -14, -18;	// Kiel-D-01 Card
-	callsub S_Card, 4404, 149, 200, 400, 600, 800, 1000, 1, 1, 2, 3, 3, 3;	// Skogul Card
+	callsub S_Card, 4404, 150, 200, 400, 600, 800, 1000, 1, 1, 2, 3, 3, 3;	// Skogul Card
 	callsub S_Card, 4405, 36, 1, 2, 3, 4, 5, 29, 1, 2, 3, 3, 3;	// Frus Card
 	callsub S_Card, 4406, 63, 3, 6, 9, 12, 15, 16, 1, 2, 3, 4, 5;	// Skeggiold Card
-	callsub S_Card, 4407, 13, 5, 10, 15, 20, 25, 119, 2, 4, 6, 8, 10, 16, 1, 2, 3, 4, 5;	// Randgris Card
+	callsub S_Card, 4407, 13, 5, 10, 15, 20, 25, 120, 2, 4, 6, 8, 10, 16, 1, 2, 3, 4, 5;	// Randgris Card
 	callsub S_Card, 4408, 88, 4, 8, 12, 16, 20, 84, 4, 8, 12, 16, 20, 48, 4, 8, 12, 16, 20, 51, 4, 8, 12, 16, 20, 8, 1, 2, 3, 4, 5;	// Gloom Under Night Card
 	callsub S_Card, 4409, 16, 1, 2, 3, 4, 5, 9, 10, 20, 30, 40, 50;	// Agav Card
 	callsub S_Card, 4410, 13, 4, 8, 12, 16, 20, 7, 50, 100, 150, 200, 250;	// Echio Card
 	callsub S_Card, 4411, 18, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 4;	// Vanberk Card
 	callsub S_Card, 4412, 25, -1, -2, -3, -4, -5, 30, 1, 2, 3, 4, 5, 3, 1, 2, 3, 4, 4;	// Isilla Card
-	callsub S_Card, 4413, 31, 1, 2, 3, 4, 5, 115, 2, 3, 5, 6, 8;	// Hodremlin Card
-	callsub S_Card, 4414, 136, 1000, 2000, 3000, 4000, 5000, 29, 1, 2, 3, 4, 5;	// Seeker Card
-	callsub S_Card, 4415, 3, 1, 2, 3, 3, 3, 99, 1, 2, 3, 4, 5;	// Snowier Card
-	callsub S_Card, 4416, 176, 5, 10, 15, 20, 25, 204, -5, -10, -15, -20, -25, 3, 1, 2, 2, 2, 2;	// Siroma Card
+	callsub S_Card, 4413, 31, 1, 2, 3, 4, 5, 116, 2, 3, 5, 6, 8;	// Hodremlin Card
+	callsub S_Card, 4414, 137, 1000, 2000, 3000, 4000, 5000, 29, 1, 2, 3, 4, 5;	// Seeker Card
+	callsub S_Card, 4415, 3, 1, 2, 3, 3, 3, 100, 1, 2, 3, 4, 5;	// Snowier Card
+	callsub S_Card, 4416, 177, 5, 10, 15, 20, 25, 205, -5, -10, -15, -20, -25, 3, 1, 2, 2, 2, 2;	// Siroma Card
 	callsub S_Card, 4417, 28, 1, 2, 3, 4, 5, 2, 1, 2, 3, 4, 5;	// Ice Titan Card
-	callsub S_Card, 4418, 99, 1, 2, 3, 4, 5, 3, 1, 2, 2, 2, 2;	// Gazeti Card
+	callsub S_Card, 4418, 100, 1, 2, 3, 4, 5, 3, 1, 2, 2, 2, 2;	// Gazeti Card
 	callsub S_Card, 4420, 39, 1, 2, 3, 4, 5, 1, 1, 2, 3, 4, 5;	// Muscipular Card
 	callsub S_Card, 4421, 19, 2, 4, 6, 8, 10, 24, 1, 2, 3, 4, 5;	// Drosera Card
 	callsub S_Card, 4422, 30, 2, 3, 5, 6, 8, 31, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5;	// Roween Card
 	callsub S_Card, 4423, 14, 1, 2, 3, 4, 5, 21, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5;	// Galion Card
 	callsub S_Card, 4424, 2, 1, 2, 3, 3, 3, 7, 30, 60, 90, 120, 150;	// Stapo Card
 	callsub S_Card, 4425, 21, 1, 2, 3, 4, 5, 13, 4, 8, 12, 16, 20;	// Atroce Card
-	callsub S_Card, 4426, 119, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// Byorgue Card
+	callsub S_Card, 4426, 120, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// Byorgue Card
 	callsub S_Card, 4427, 14, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5;	// Sword Guardian Card
-	callsub S_Card, 4428, 24, 2, 4, 6, 8, 10, 161, 5, 10, 15, 20, 25, 17, 1, 2, 3, 4, 5;	// Bow Guardian Card
-	callsub S_Card, 4429, 197, 6, 12, 18, 24, 30, 201, 6, 12, 18, 24, 30, 103, 2, 4, 6, 8, 10;	// Salamander Card
+	callsub S_Card, 4428, 24, 2, 4, 6, 8, 10, 162, 5, 10, 15, 20, 25, 17, 1, 2, 3, 4, 5;	// Bow Guardian Card
+	callsub S_Card, 4429, 198, 6, 12, 18, 24, 30, 202, 6, 12, 18, 24, 30, 104, 2, 4, 6, 8, 10;	// Salamander Card
 	callsub S_Card, 4430, 13, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// Ifrit Card
-	callsub S_Card, 4431, 95, 1, 2, 3, 4, 5, 103, 2, 4, 6, 8, 10;	// Kasa Card
-	callsub S_Card, 4432, 13, 2, 4, 6, 8, 10, 18, 1, 2, 3, 4, 5, 103, 2, 3, 5, 6, 8;	// Magmaring Card
-	callsub S_Card, 4433, 177, 5, 10, 15, 20, 25, 205, -5, -10, -15, -20, -25, 3, 1, 2, 2, 2, 2;	// Imp Card
+	callsub S_Card, 4431, 95, 1, 2, 3, 4, 5, 104, 2, 4, 6, 8, 10;	// Kasa Card
+	callsub S_Card, 4432, 13, 2, 4, 6, 8, 10, 18, 1, 2, 3, 4, 5, 104, 2, 3, 5, 6, 8;	// Magmaring Card
+	callsub S_Card, 4433, 178, 5, 10, 15, 20, 25, 206, -5, -10, -15, -20, -25, 3, 1, 2, 2, 2, 2;	// Imp Card
 	callsub S_Card, 4434, 54, 2, 3, 5, 6, 8, 28, 1, 2, 2, 2, 2;	// Knocker Card
 	callsub S_Card, 4435, 42, 15, 30, 45, 60, 75, 43, 15, 30, 45, 60, 75, 44, 15, 30, 45, 60, 75, 8, 1, 2, 3, 4, 5;	// Zombie Slaughter Card
 	callsub S_Card, 4436, 18, 1, 2, 3, 4, 5, 50, 1, 2, 3, 4, 5, 58, 1, 2, 3, 4, 5;	// Ragged Zombie Card
-	callsub S_Card, 4437, 17, 1, 2, 3, 4, 5, 138, 100, 200, 300, 400, 500;	// Hell Poodle Card
-	callsub S_Card, 4438, 3, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 180, 2, 4, 6, 8, 10, 181, 2, 4, 6, 8, 10;	// Banshee Card
-	callsub S_Card, 4439, 128, 600, 1200, 1800, 2400, 3000, 137, 600, 1200, 1800, 2400, 3000, 131, 600, 1200, 1800, 2400, 3000, 136, 600, 1200, 1800, 2400, 3000, 103, 2, 3, 5, 6, 8;	// Flame Skull Card
-	callsub S_Card, 4440, 3, 1, 2, 3, 4, 5, 126, 2, 4, 6, 8, 10, 125, 2, 4, 6, 8, 10;	// Necromancer Card
+	callsub S_Card, 4437, 17, 1, 2, 3, 4, 5, 139, 100, 200, 300, 400, 500;	// Hell Poodle Card
+	callsub S_Card, 4438, 3, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 181, 2, 4, 6, 8, 10, 182, 2, 4, 6, 8, 10;	// Banshee Card
+	callsub S_Card, 4439, 129, 600, 1200, 1800, 2400, 3000, 138, 600, 1200, 1800, 2400, 3000, 132, 600, 1200, 1800, 2400, 3000, 137, 600, 1200, 1800, 2400, 3000, 104, 2, 3, 5, 6, 8;	// Flame Skull Card
+	callsub S_Card, 4440, 3, 1, 2, 3, 4, 5, 127, 2, 4, 6, 8, 10, 126, 2, 4, 6, 8, 10;	// Necromancer Card
 	callsub S_Card, 4441, 16, 2, 3, 5, 6, 8, 60, 5, 10, 15, 20, 25, 62, 5, 10, 15, 20, 25, 70, 5, 10, 15, 20, 25;	// Fallen Bishop Hibram Card
-	callsub S_Card, 4442, 106, 3, 6, 9, 12, 15, 89, 2, 3, 5, 6, 8;	// Tatacho Card
-	callsub S_Card, 4443, 109, 3, 6, 9, 12, 15, 91, 2, 3, 5, 6, 8;	// Aqua Elemental Card
-	callsub S_Card, 4444, 102, 3, 6, 9, 12, 15, 85, 2, 3, 5, 6, 8;	// Draco Card
-	callsub S_Card, 4445, 110, 3, 6, 9, 12, 15, 92, 2, 3, 5, 6, 8;	// Luciola Vespa Card
-	callsub S_Card, 4447, 107, 3, 6, 9, 12, 15, 90, 2, 3, 5, 6, 8;	// Centipede Card
-	callsub S_Card, 4448, 105, 3, 6, 9, 12, 15, 88, 2, 3, 5, 6, 8;	// Cornus Card
+	callsub S_Card, 4442, 107, 3, 6, 9, 12, 15, 89, 2, 3, 5, 6, 8;	// Tatacho Card
+	callsub S_Card, 4443, 110, 3, 6, 9, 12, 15, 91, 2, 3, 5, 6, 8;	// Aqua Elemental Card
+	callsub S_Card, 4444, 103, 3, 6, 9, 12, 15, 85, 2, 3, 5, 6, 8;	// Draco Card
+	callsub S_Card, 4445, 111, 3, 6, 9, 12, 15, 92, 2, 3, 5, 6, 8;	// Luciola Vespa Card
+	callsub S_Card, 4447, 108, 3, 6, 9, 12, 15, 90, 2, 3, 5, 6, 8;	// Centipede Card
+	callsub S_Card, 4448, 106, 3, 6, 9, 12, 15, 88, 2, 3, 5, 6, 8;	// Cornus Card
 	callsub S_Card, 4450, 3, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// Banshee Master Card
 	callsub S_Card, 4452, 3, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// Centipede Larva Card
 	callsub S_Card, 4453, 13, 6, 12, 18, 24, 30, 21, 1, 2, 3, 4, 5;	// Hillsrion Card
@@ -667,8 +668,8 @@ OnInit:
 	callsub S_Card, 4464, 20, 2, 4, 6, 8, 10;	// Aunoe Card
 	callsub S_Card, 4465, 13, 1, 2, 3, 4, 5, 21, 1, 1, 1, 1, 1;	// Fanat Card
 	callsub S_Card, 4466, 24, 1, 2, 3, 3, 3, 21, 1, 1, 1, 1, 1;	// Beholder Master Card
-	callsub S_Card, 4467, 0, 1, 2, 2, 2, 2, 175, 5, 10, 15, 20, 25;	// Heavy Metaling Card
-	callsub S_Card, 4468, 13, 1, 2, 3, 4, 5, 214, 1, 2, 3, 4, 5;	// Dark Pinguicula Card
+	callsub S_Card, 4467, 0, 1, 2, 2, 2, 2, 176, 5, 10, 15, 20, 25;	// Heavy Metaling Card
+	callsub S_Card, 4468, 13, 1, 2, 3, 4, 5, 215, 1, 2, 3, 4, 5;	// Dark Pinguicula Card
 	callsub S_Card, 4469, 65, 1, 2, 3, 4, 5;	// Naga Card
 	callsub S_Card, 4470, 68, 1, 2, 3, 4, 5;	// Nepenthes Card
 	callsub S_Card, 4471, 64, 1, 2, 3, 4, 5;	// Draco Egg Card
@@ -679,26 +680,26 @@ OnInit:
 	callsub S_Card, 4477, 63, 1, 2, 3, 4, 5;	// Hell Apocalypse Card
 	callsub S_Card, 4505, 15, 2, 4, 6, 8, 10;	// Scaraba Card
 	callsub S_Card, 4506, 4, 1, 2, 2, 2, 2;	// Dolomedes Card
-	callsub S_Card, 4507, 214, 1, 2, 3, 4, 5;	// Queen Scaraba Card
+	callsub S_Card, 4507, 215, 1, 2, 3, 4, 5;	// Queen Scaraba Card
 	callsub S_Card, 4508, 13, 2, 4, 6, 8, 10;	// Gold Scaraba Card
 	callsub S_Card, 4509, 3, 1, 2, 3, 3, 3, 79, 1, 2, 3, 4, 5;	// Gold Queen Scaraba Card
 	callsub S_Card, 4510, 14, 1, 2, 3, 4, 5;	// Miming Card
-	callsub S_Card, 4511, 145, 100, 200, 300, 400, 500;	// Little Fatum Card
+	callsub S_Card, 4511, 146, 100, 200, 300, 400, 500;	// Little Fatum Card
 	callsub S_Card, 4513, 20, 1, 2, 2, 2, 2;	// Angra Mantis Card
 	callsub S_Card, 4514, 59, 2, 4, 6, 8, 10;	// Pom Spider Card
 	callsub S_Card, 4515, 80, 3, 6, 9, 12, 15;	// Alnoldi Card
 	callsub S_Card, 4516, 28, 5, 10, 15, 20, 25;	// Comodo Card
 	callsub S_Card, 4517, 3, 1, 2, 2, 2, 2;	// Cendrawasih Card
-	callsub S_Card, 4518, 140, 30, 60, 90, 120, 150;	// Banaspaty Card
+	callsub S_Card, 4518, 141, 30, 60, 90, 120, 150;	// Banaspaty Card
 	callsub S_Card, 4519, 48, 2, 4, 6, 8, 10;	// Butoijo Card
 	callsub S_Card, 4520, 0, 1, 2, 3, 3, 3;	// Leak Card
 	callsub S_Card, 4521, 20, 2, 3, 5, 6, 8;	// Sedora Card
 	callsub S_Card, 4522, 8, 1, 2, 3, 4, 5;	// Sropho Card
-	callsub S_Card, 4523, 109, 5, 10, 15, 20, 25, 77, 1, 2, 3, 4, 5;	// Pot Dofle Card
+	callsub S_Card, 4523, 110, 5, 10, 15, 20, 25, 77, 1, 2, 3, 4, 5;	// Pot Dofle Card
 	callsub S_Card, 4524, 0, 1, 2, 2, 2, 2;	// King Dramoh Card
-	callsub S_Card, 4525, 30, 1, 2, 3, 4, 5, 185, 1, 2, 3, 4, 5;	// Kraken Card
+	callsub S_Card, 4525, 30, 1, 2, 3, 4, 5, 186, 1, 2, 3, 4, 5;	// Kraken Card
 	callsub S_Card, 4530, 5, 1, 2, 2, 2, 2;	// Siorava Card
-	callsub S_Card, 4531, 142, 10, 20, 30, 40, 50;	// Red Eruma Card
+	callsub S_Card, 4531, 143, 10, 20, 30, 40, 50;	// Red Eruma Card
 	callsub S_Card, 4532, 1, 1, 2, 3, 4, 5;	// Wild Rider Card
 	callsub S_Card, 4545, 5, 1, 1, 1, 1, 1;	// Novice Poring Card
 	callsub S_Card, 4567, 30, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5;	// Alphoccio Card
@@ -710,24 +711,24 @@ OnInit:
 	callsub S_Card, 4573, 30, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5;	// Trentini Card
 	callsub S_Card, 4574, 13, 10, 20, 30, 40, 50;	// General Daehyon Card
 	callsub S_Card, 4575, 13, 1, 2, 3, 4, 5, 21, 1, 1, 1, 1, 1;	// Armed Guard Soheon Card
-	callsub S_Card, 4576, 100, 10, 20, 30, 40, 50, 96, 10, 20, 30, 40, 50;	// Gioia Card
-	callsub S_Card, 4577, 100, 2, 4, 6, 8, 10, 96, 2, 4, 6, 8, 10;	// Elvira Card
+	callsub S_Card, 4576, 101, 10, 20, 30, 40, 50, 96, 10, 20, 30, 40, 50;	// Gioia Card
+	callsub S_Card, 4577, 101, 2, 4, 6, 8, 10, 96, 2, 4, 6, 8, 10;	// Elvira Card
 	callsub S_Card, 4578, 20, 3, 6, 9, 12, 15;	// Angry Student Pyuriel Card
 	callsub S_Card, 4579, 13, 2, 4, 6, 8, 10, 18, 1, 2, 3, 4, 5;	// Warrior Lola Card
-	callsub S_Card, 4580, 109, 5, 10, 15, 20, 25, 102, 5, 10, 15, 20, 25, 103, 5, 10, 15, 20, 25, 110, 5, 10, 15, 20, 25, 101, 5, 10, 15, 20, 25, 108, 5, 10, 15, 20, 25;	// Dark Guardian Kades Card
+	callsub S_Card, 4580, 110, 5, 10, 15, 20, 25, 103, 5, 10, 15, 20, 25, 104, 5, 10, 15, 20, 25, 111, 5, 10, 15, 20, 25, 102, 5, 10, 15, 20, 25, 109, 5, 10, 15, 20, 25;	// Dark Guardian Kades Card
 	callsub S_Card, 4581, 1, 1, 2, 3, 4, 5;	// Rudo Card
 	callsub S_Card, 4582, 8, 1, 2, 3, 4, 5;	// Bungisngis Card
-	callsub S_Card, 4583, 90, 3, 6, 9, 12, 15, 123, 3, 6, 9, 12, 15;	// Engkanto Card
+	callsub S_Card, 4583, 90, 3, 6, 9, 12, 15, 124, 3, 6, 9, 12, 15;	// Engkanto Card
 	callsub S_Card, 4584, 8, 1, 2, 3, 4, 5;	// Manananggal Card
 	callsub S_Card, 4585, 10, 1, 2, 3, 4, 5;	// Mangkukulam Card
-	callsub S_Card, 4586, 15, 1, 2, 3, 4, 5, 100, 1, 2, 3, 4, 5;	// Tikbalang Card
+	callsub S_Card, 4586, 15, 1, 2, 3, 4, 5, 101, 1, 2, 3, 4, 5;	// Tikbalang Card
 	callsub S_Card, 4588, 13, 5, 10, 15, 20, 25;	// Wakwak Card
 	callsub S_Card, 4589, 7, 200, 400, 600, 800, 1000;	// Jejeling Card
 	callsub S_Card, 4593, 24, 1, 2, 3, 4, 5;	// Menblatt Card
 	callsub S_Card, 4594, 20, 2, 4, 6, 8, 10;	// Petal Card
 	callsub S_Card, 4595, 21, 2, 4, 6, 8, 10;	// Cenere Card
 	callsub S_Card, 4596, 15, 5, 10, 15, 20, 25;	// Antique Book Card
-	callsub S_Card, 4597, 15, 1, 2, 3, 4, 5, 99, 1, 2, 3, 4, 5;	// Lichtern Blue Card
+	callsub S_Card, 4597, 15, 1, 2, 3, 4, 5, 100, 1, 2, 3, 4, 5;	// Lichtern Blue Card
 	callsub S_Card, 4598, 15, 1, 2, 3, 4, 5, 96, 1, 2, 3, 4, 5;	// Lichtern Green Card
 	callsub S_Card, 4599, 15, 1, 2, 3, 4, 5, 95, 1, 2, 3, 4, 5;	// Lichtern Red Card
 	callsub S_Card, 4600, 15, 1, 2, 3, 4, 5, 94, 1, 2, 3, 4, 5;	// Lichtern Yellow Card
@@ -736,13 +737,13 @@ OnInit:
 	callsub S_Card, 4626, 66, 1, 2, 3, 4, 5, 63, 1, 2, 3, 4, 5;	// Big Ben Card
 	callsub S_Card, 4627, 54, 1, 2, 3, 4, 5, 51, 1, 2, 3, 4, 5;	// Big Bell Card
 	callsub S_Card, 4628, 78, 2, 4, 6, 8, 10, 75, 2, 4, 6, 8, 10;	// Neo Punk Card
-	callsub S_Card, 4629, 106, 2, 3, 5, 6, 8;	// Arc Elder Card
+	callsub S_Card, 4629, 107, 2, 3, 5, 6, 8;	// Arc Elder Card
 	callsub S_Card, 4630, 14, 1, 2, 3, 4, 5;	// Nightmare Timer Keeper Card
 	callsub S_Card, 4631, 21, 1, 2, 3, 3, 3;	// Owl Viscount Card
-	callsub S_Card, 4632, 100, 1, 2, 3, 4, 5;	// Owl Marquees Card
+	callsub S_Card, 4632, 101, 1, 2, 3, 4, 5;	// Owl Marquees Card
 	callsub S_Card, 4637, 42, 5, 10, 15, 20, 25, 45, 1, 2, 3, 4, 5;	// Immortal Corps Card
 	callsub S_Card, 4638, 13, 3, 6, 9, 12, 15;	// Watcher Card
-	callsub S_Card, 4639, 119, 1, 1, 1, 1, 1;	// Taffy Card
+	callsub S_Card, 4639, 120, 1, 1, 1, 1, 1;	// Taffy Card
 	callsub S_Card, 4640, 16, 1, 1, 1, 1, 1;	// Frozen Wolf Card
 	callsub S_Card, 4641, 8, 1, 2, 3, 4, 5;	// Zombie Guard Card
 	callsub S_Card, 4652, 63, 5, 10, 15, 20, 25, 71, 5, 10, 15, 20, 25;	// Nightmare Amon Ra Card
@@ -750,363 +751,363 @@ OnInit:
 	callsub S_Card, 4654, 61, 1, 2, 3, 4, 5, 71, 1, 2, 3, 4, 5;	// Nightmare Mimic Card
 	callsub S_Card, 4655, 49, 1, 2, 3, 4, 5, 59, 1, 2, 3, 4, 5;	// Nightmare Minorous Card
 	callsub S_Card, 4656, 14, 1, 2, 3, 4, 5;	// Nightmare Mummy Card
-	callsub S_Card, 4657, 106, 2, 3, 5, 6, 8;	// Nightmare Ancient Mummy Card
+	callsub S_Card, 4657, 107, 2, 3, 5, 6, 8;	// Nightmare Ancient Mummy Card
 	callsub S_Card, 4658, 16, 1, 2, 3, 4, 5;	// Nightmare Verit Card
 	callsub S_Card, 4659, 5, 1, 2, 2, 2, 2, 7, 5, 10, 15, 20, 25;	// Eggring Card
-	callsub S_Card, 4660, 118, 1, 2, 3, 4, 5, 117, 1, 2, 3, 4, 5;	// Scout Basilisk Card
+	callsub S_Card, 4660, 119, 1, 2, 3, 4, 5, 118, 1, 2, 3, 4, 5;	// Scout Basilisk Card
 	callsub S_Card, 4663, 9, 1, 2, 3, 4, 5;	// Leaf Lunatic Card
 	callsub S_Card, 4664, 5, 1, 1, 1, 1, 1, 7, 10, 20, 30, 40, 50;	// Grass Fabre Card
 	callsub S_Card, 4665, 13, 1, 2, 3, 4, 5;	// Wild Hornet Card
 	callsub S_Card, 4666, 9, 1, 2, 3, 4, 5, 7, 30, 60, 90, 120, 150;	// Sweet Roda Frog Card
 	callsub S_Card, 4667, 9, 3, 6, 9, 12, 15;	// Hunter Wolf Card
-	callsub S_Card, 4684, 169, 2, 4, 6, 8, 10;	// True Eremes Guile Card
-	callsub S_Card, 4685, 160, 2, 4, 6, 8, 10;	// True Margaretha Sorin Card
-	callsub S_Card, 4686, 193, 2, 4, 6, 8, 10;	// True Kathryne Keyron Card
-	callsub S_Card, 4687, 184, 2, 4, 6, 8, 10;	// True Cecil Damon Card
-	callsub S_Card, 4688, 183, 2, 4, 6, 8, 10;	// True Howard Alt-Eisen Card
-	callsub S_Card, 4689, 186, 2, 4, 6, 8, 10;	// True Seyren Windsor Card
-	callsub S_Card, 4690, 174, 2, 4, 6, 8, 10;	// True Randel Lawrence Card
-	callsub S_Card, 4691, 170, 2, 4, 6, 8, 10;	// True Flamel Emure Card
-	callsub S_Card, 4692, 190, 2, 4, 6, 8, 10;	// True Celia Alde Card
-	callsub S_Card, 4693, 191, 2, 4, 6, 8, 10;	// True Chen Liu Card
-	callsub S_Card, 4694, 187, 2, 4, 6, 8, 10;	// True Gertie Card
-	callsub S_Card, 4695, 195, 2, 4, 6, 8, 10;	// True Trentini Card
-	callsub S_Card, 4696, 194, 2, 4, 6, 8, 10;	// True Alphoccio Basil Card
-	callsub S_Card, 63001, 107, 2, 4, 6, 8, 10, 2, 1, 2, 2, 2, 2, 8, 1, 2, 3, 3, 3;	// Webwood Weaver Card
-	callsub S_Card, 63002, 144, 50, 100, 150, 200, 250, 55, 2, 4, 6, 8, 10, 13, 1, 2, 3, 4, 5;	// Webwood Centipede Card
-	callsub S_Card, 63003, 8, 1, 2, 3, 4, 5, 102, 1, 2, 3, 4, 5, 2, 1, 1, 1, 1, 1;	// Webbed Treant Card
+	callsub S_Card, 4684, 170, 2, 4, 6, 8, 10;	// True Eremes Guile Card
+	callsub S_Card, 4685, 161, 2, 4, 6, 8, 10;	// True Margaretha Sorin Card
+	callsub S_Card, 4686, 194, 2, 4, 6, 8, 10;	// True Kathryne Keyron Card
+	callsub S_Card, 4687, 185, 2, 4, 6, 8, 10;	// True Cecil Damon Card
+	callsub S_Card, 4688, 184, 2, 4, 6, 8, 10;	// True Howard Alt-Eisen Card
+	callsub S_Card, 4689, 187, 2, 4, 6, 8, 10;	// True Seyren Windsor Card
+	callsub S_Card, 4690, 175, 2, 4, 6, 8, 10;	// True Randel Lawrence Card
+	callsub S_Card, 4691, 171, 2, 4, 6, 8, 10;	// True Flamel Emure Card
+	callsub S_Card, 4692, 191, 2, 4, 6, 8, 10;	// True Celia Alde Card
+	callsub S_Card, 4693, 192, 2, 4, 6, 8, 10;	// True Chen Liu Card
+	callsub S_Card, 4694, 188, 2, 4, 6, 8, 10;	// True Gertie Card
+	callsub S_Card, 4695, 196, 2, 4, 6, 8, 10;	// True Trentini Card
+	callsub S_Card, 4696, 195, 2, 4, 6, 8, 10;	// True Alphoccio Basil Card
+	callsub S_Card, 63001, 108, 2, 4, 6, 8, 10, 2, 1, 2, 2, 2, 2, 8, 1, 2, 3, 3, 3;	// Webwood Weaver Card
+	callsub S_Card, 63002, 145, 50, 100, 150, 200, 250, 55, 2, 4, 6, 8, 10, 13, 1, 2, 3, 4, 5;	// Webwood Centipede Card
+	callsub S_Card, 63003, 8, 1, 2, 3, 4, 5, 103, 1, 2, 3, 4, 5, 2, 1, 1, 1, 1, 1;	// Webbed Treant Card
 	callsub S_Card, 63004, 28, 1, 2, 3, 3, 3, 2, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 4;	// Lichenback Tortoise Card
-	callsub S_Card, 63005, 79, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 133, 500, 1000, 1500, 2000, 2500;	// Silk Matriarch Card
-	callsub S_Card, 63006, 142, 100, 200, 300, 400, 500, 51, 2, 4, 6, 8, 10, 3, 1, 2, 3, 3, 3, 4, 1, 2, 3, 3, 3;	// Cocoon Imp Card
+	callsub S_Card, 63005, 79, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 134, 500, 1000, 1500, 2000, 2500;	// Silk Matriarch Card
+	callsub S_Card, 63006, 143, 100, 200, 300, 400, 500, 51, 2, 4, 6, 8, 10, 3, 1, 2, 3, 3, 3, 4, 1, 2, 3, 3, 3;	// Cocoon Imp Card
 	callsub S_Card, 63007, 1, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Grotto Spider Card
-	callsub S_Card, 63008, 139, 50, 100, 150, 200, 250, 84, 2, 4, 6, 8, 10, 13, 1, 2, 3, 4, 5;	// Brood Crawler Card
-	callsub S_Card, 63009, 134, 500, 1000, 1500, 2000, 2500, 1, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5;	// Silkfly Card
-	callsub S_Card, 63010, 107, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 2, 1, 1, 1, 1, 1;	// Grotto Centipede Card
+	callsub S_Card, 63008, 140, 50, 100, 150, 200, 250, 84, 2, 4, 6, 8, 10, 13, 1, 2, 3, 4, 5;	// Brood Crawler Card
+	callsub S_Card, 63009, 135, 500, 1000, 1500, 2000, 2500, 1, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5;	// Silkfly Card
+	callsub S_Card, 63010, 108, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 2, 1, 1, 1, 1, 1;	// Grotto Centipede Card
 	callsub S_Card, 63011, 4, 1, 2, 3, 3, 3, 21, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5;	// Grotto Hornet Card
-	callsub S_Card, 63012, 75, 2, 3, 5, 6, 8, 130, 500, 1000, 1500, 2000, 2500, 2, 1, 1, 1, 1, 1;	// Venom Spore Card
+	callsub S_Card, 63012, 75, 2, 3, 5, 6, 8, 131, 500, 1000, 1500, 2000, 2500, 2, 1, 1, 1, 1, 1;	// Venom Spore Card
 	callsub S_Card, 63013, 8, 1, 2, 3, 4, 5, 11, 3, 6, 9, 12, 15, 2, 1, 2, 3, 3, 3;	// Spider Egg Sac Card
-	callsub S_Card, 63014, 55, 3, 5, 8, 10, 13, 13, 2, 4, 6, 8, 10, 144, 100, 200, 300, 400, 500;	// Pitcher Trap Card
-	callsub S_Card, 63015, 107, 2, 4, 6, 8, 10, 131, 500, 1000, 1500, 2000, 2500, 8, 1, 2, 3, 3, 3, 2, 1, 1, 1, 1, 1;	// Grotto Miasma Card
-	callsub S_Card, 63016, 137, 500, 1000, 1500, 2000, 2500, 8, 1, 2, 3, 3, 3, 28, 1, 2, 2, 2, 2;	// Temple Warden Card
-	callsub S_Card, 63017, 13, 2, 4, 6, 8, 10, 18, 1, 2, 3, 4, 5, 21, 1, 2, 3, 3, 3, 138, 50, 100, 150, 200, 250;	// Ruin Raider Card
-	callsub S_Card, 63018, 102, 2, 3, 5, 6, 8, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 4;	// Rubble Crawler Card
+	callsub S_Card, 63014, 55, 3, 5, 8, 10, 13, 13, 2, 4, 6, 8, 10, 145, 100, 200, 300, 400, 500;	// Pitcher Trap Card
+	callsub S_Card, 63015, 108, 2, 4, 6, 8, 10, 132, 500, 1000, 1500, 2000, 2500, 8, 1, 2, 3, 3, 3, 2, 1, 1, 1, 1, 1;	// Bog Fume Card
+	callsub S_Card, 63016, 138, 500, 1000, 1500, 2000, 2500, 8, 1, 2, 3, 3, 3, 28, 1, 2, 2, 2, 2;	// Temple Warden Card
+	callsub S_Card, 63017, 13, 2, 4, 6, 8, 10, 18, 1, 2, 3, 4, 5, 21, 1, 2, 3, 3, 3, 139, 50, 100, 150, 200, 250;	// Ruin Raider Card
+	callsub S_Card, 63018, 103, 2, 3, 5, 6, 8, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 4;	// Rubble Crawler Card
 	callsub S_Card, 63019, 78, 2, 3, 5, 6, 8, 28, 1, 2, 3, 3, 3, 2, 1, 2, 2, 2, 2;	// Mossy Colossus Card
-	callsub S_Card, 63020, 135, 500, 1000, 1500, 2000, 2500, 3, 1, 2, 3, 3, 3, 12, 2, 4, 6, 8, 10, 10, 1, 2, 3, 3, 3;	// Vine Dryad Card
-	callsub S_Card, 63021, 33, 1, 2, 3, 4, 5, 128, 500, 1000, 1500, 2000, 2500, 2, 1, 1, 1, 1, 1;	// Vine-Choked Statue Card
+	callsub S_Card, 63020, 136, 500, 1000, 1500, 2000, 2500, 3, 1, 2, 3, 3, 3, 12, 2, 4, 6, 8, 10, 10, 1, 2, 3, 3, 3;	// Vine Dryad Card
+	callsub S_Card, 63021, 33, 1, 2, 3, 4, 5, 129, 500, 1000, 1500, 2000, 2500, 2, 1, 1, 1, 1, 1;	// Vine-Choked Statue Card
 	callsub S_Card, 63022, 18, 2, 3, 4, 5, 6, 13, 2, 3, 5, 6, 8, 51, 2, 4, 6, 8, 10;	// Lost Temple Blade Card
-	callsub S_Card, 63023, 3, 1, 2, 3, 3, 3, 16, 1, 2, 3, 4, 5, 131, 500, 1000, 1500, 2000, 2500;	// Cursed Scripture Card
+	callsub S_Card, 63023, 3, 1, 2, 3, 3, 3, 16, 1, 2, 3, 4, 5, 132, 500, 1000, 1500, 2000, 2500;	// Cursed Scripture Card
 	callsub S_Card, 63024, 13, 2, 4, 6, 8, 10, 50, 2, 3, 5, 6, 8, 18, 1, 2, 3, 4, 5;	// Wrecker Cutthroat Card
-	callsub S_Card, 63025, 8, 1, 2, 3, 4, 5, 109, 1, 2, 3, 4, 5, 2, 1, 2, 3, 3, 3;	// Bull Seal Card
-	callsub S_Card, 63026, 132, 500, 1000, 1500, 2000, 2500, 1, 1, 2, 2, 2, 2, 30, 1, 2, 3, 4, 5;	// Rockpool Star Card
+	callsub S_Card, 63025, 8, 1, 2, 3, 4, 5, 110, 1, 2, 3, 4, 5, 2, 1, 2, 3, 3, 3;	// Bull Seal Card
+	callsub S_Card, 63026, 133, 500, 1000, 1500, 2000, 2500, 1, 1, 2, 2, 2, 2, 30, 1, 2, 3, 4, 5;	// Rockpool Star Card
 	callsub S_Card, 63027, 77, 2, 3, 5, 6, 8, 28, 1, 2, 3, 3, 3, 2, 1, 2, 2, 2, 2;	// Barnacle Crawler Card
-	callsub S_Card, 63028, 133, 500, 1000, 1500, 2000, 2500, 107, 1, 2, 3, 4, 5, 8, 1, 2, 3, 3, 3;	// Tidewrack Lurker Card
+	callsub S_Card, 63028, 134, 500, 1000, 1500, 2000, 2500, 108, 1, 2, 3, 4, 5, 8, 1, 2, 3, 3, 3;	// Tidewrack Lurker Card
 	callsub S_Card, 63029, 4, 1, 2, 3, 4, 4, 17, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2, 18, 1, 2, 3, 3, 3;	// Wreck Gull Card
-	callsub S_Card, 63030, 3, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 5, 177, 1, 2, 3, 4, 5;	// Beacon Keeper Card
-	callsub S_Card, 63031, 104, 2, 4, 6, 8, 10, 131, 500, 1000, 1500, 2000, 2500, 8, 1, 2, 3, 4, 5;	// Drift Kraken Card
+	callsub S_Card, 63030, 3, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 5, 178, 1, 2, 3, 4, 5;	// Beacon Keeper Card
+	callsub S_Card, 63031, 105, 2, 4, 6, 8, 10, 132, 500, 1000, 1500, 2000, 2500, 8, 1, 2, 3, 4, 5;	// Drift Kraken Card
 	callsub S_Card, 63032, 13, 2, 4, 6, 8, 10, 91, 2, 3, 5, 6, 8, 0, 1, 2, 2, 2, 2;	// Drowned Pirate Card
-	callsub S_Card, 63033, 109, 2, 4, 6, 8, 10, 29, 1, 2, 3, 4, 5, 3, 1, 2, 2, 2, 2;	// Reef Merman Card
+	callsub S_Card, 63033, 110, 2, 4, 6, 8, 10, 29, 1, 2, 3, 4, 5, 3, 1, 2, 2, 2, 2;	// Reef Merman Card
 	callsub S_Card, 63034, 4, 1, 2, 3, 4, 4, 24, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5;	// Smuggler Lookout Card
-	callsub S_Card, 63035, 103, 2, 4, 6, 8, 10, 30, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2;	// Powder Imp Card
+	callsub S_Card, 63035, 104, 2, 4, 6, 8, 10, 30, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2;	// Powder Imp Card
 	callsub S_Card, 63036, 1, 1, 2, 3, 3, 3, 21, 1, 2, 3, 4, 4, 30, 1, 2, 3, 4, 5;	// Cove Otter Card
-	callsub S_Card, 63037, 2, 1, 2, 2, 2, 2, 28, 1, 2, 3, 3, 3, 137, 300, 600, 900, 1200, 1500;	// Bilge Clam Card
-	callsub S_Card, 63038, 0, 1, 2, 3, 3, 3, 13, 2, 3, 5, 6, 8, 137, 300, 600, 900, 1200, 1500;	// Smugglers' Mine Card
-	callsub S_Card, 63039, 13, 2, 4, 6, 8, 10, 138, 50, 100, 150, 200, 250, 17, 1, 2, 3, 4, 5, 53, 1, 2, 3, 4, 5;	// Grotto Pike Card
-	callsub S_Card, 63040, 83, 2, 4, 6, 8, 10, 10, 1, 2, 3, 4, 5, 130, 500, 1000, 1500, 2000, 2500;	// Drowned Smuggler Card
-	callsub S_Card, 63041, 0, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 148, 50, 100, 150, 200, 250;	// Cargo Brute Card
-	callsub S_Card, 63042, 2, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 4, 131, 500, 1000, 1500, 2000, 2500;	// Drowned Pilgrim Card
-	callsub S_Card, 63043, 3, 1, 2, 3, 3, 3, 29, 1, 2, 3, 3, 3, 134, 500, 1000, 1500, 2000, 2500;	// Hymnless Acolyte Card
+	callsub S_Card, 63037, 2, 1, 2, 2, 2, 2, 28, 1, 2, 3, 3, 3, 138, 300, 600, 900, 1200, 1500;	// Bilge Clam Card
+	callsub S_Card, 63038, 0, 1, 2, 3, 3, 3, 13, 2, 3, 5, 6, 8, 138, 300, 600, 900, 1200, 1500;	// Smugglers' Mine Card
+	callsub S_Card, 63039, 13, 2, 4, 6, 8, 10, 139, 50, 100, 150, 200, 250, 17, 1, 2, 3, 4, 5, 53, 1, 2, 3, 4, 5;	// Grotto Pike Card
+	callsub S_Card, 63040, 83, 2, 4, 6, 8, 10, 10, 1, 2, 3, 4, 5, 131, 500, 1000, 1500, 2000, 2500;	// Drowned Smuggler Card
+	callsub S_Card, 63041, 0, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 149, 50, 100, 150, 200, 250;	// Cargo Brute Card
+	callsub S_Card, 63042, 2, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 4, 132, 500, 1000, 1500, 2000, 2500;	// Drowned Pilgrim Card
+	callsub S_Card, 63043, 3, 1, 2, 3, 3, 3, 29, 1, 2, 3, 3, 3, 135, 500, 1000, 1500, 2000, 2500;	// Hymnless Acolyte Card
 	callsub S_Card, 63044, 13, 2, 4, 6, 8, 10, 59, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5;	// Bonefin Card
-	callsub S_Card, 63045, 1, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5, 133, 500, 1000, 1500, 2000, 2500;	// Saltmarsh Toad Card
-	callsub S_Card, 63046, 1, 1, 2, 2, 2, 2, 30, 1, 2, 3, 4, 5, 132, 500, 1000, 1500, 2000, 2500;	// Brine Whelp Card
+	callsub S_Card, 63045, 1, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5, 134, 500, 1000, 1500, 2000, 2500;	// Saltmarsh Toad Card
+	callsub S_Card, 63046, 1, 1, 2, 2, 2, 2, 30, 1, 2, 3, 4, 5, 133, 500, 1000, 1500, 2000, 2500;	// Brine Whelp Card
 	callsub S_Card, 63047, 4, 1, 2, 3, 3, 3, 17, 1, 2, 3, 4, 5, 24, 1, 2, 3, 4, 5;	// Drowned Gunner Card
-	callsub S_Card, 63048, 0, 1, 2, 3, 3, 3, 59, 2, 3, 5, 6, 8, 124, 3, 6, 9, 12, 15;	// Faithless Templar Card
-	callsub S_Card, 63049, 1, 1, 2, 3, 4, 4, 21, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5, 143, 50, 100, 150, 200, 250;	// Tyrant's Hound Card
-	callsub S_Card, 63050, 3, 1, 2, 2, 2, 2, 10, 1, 2, 3, 4, 5, 135, 500, 1000, 1500, 2000, 2500;	// Drowned Chorister Card
-	callsub S_Card, 63051, 2, 1, 2, 2, 2, 2, 29, 1, 2, 3, 3, 3, 131, 500, 1000, 1500, 2000, 2500;	// Bell-Bound Penitent Card
-	callsub S_Card, 63052, 2, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5, 137, 300, 600, 900, 1200, 1500;	// Ossuary Hopper Card
-	callsub S_Card, 63053, 8, 1, 2, 3, 4, 4, 109, 1, 2, 3, 4, 5, 133, 500, 1000, 1500, 2000, 2500;	// Font Horror Card
+	callsub S_Card, 63048, 0, 1, 2, 3, 3, 3, 59, 2, 3, 5, 6, 8, 125, 3, 6, 9, 12, 15;	// Faithless Templar Card
+	callsub S_Card, 63049, 1, 1, 2, 3, 4, 4, 21, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5, 144, 50, 100, 150, 200, 250;	// Tyrant's Hound Card
+	callsub S_Card, 63050, 3, 1, 2, 2, 2, 2, 10, 1, 2, 3, 4, 5, 136, 500, 1000, 1500, 2000, 2500;	// Drowned Chorister Card
+	callsub S_Card, 63051, 2, 1, 2, 2, 2, 2, 29, 1, 2, 3, 3, 3, 132, 500, 1000, 1500, 2000, 2500;	// Bell-Bound Penitent Card
+	callsub S_Card, 63052, 2, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5, 138, 300, 600, 900, 1200, 1500;	// Ossuary Hopper Card
+	callsub S_Card, 63053, 8, 1, 2, 3, 4, 4, 110, 1, 2, 3, 4, 5, 134, 500, 1000, 1500, 2000, 2500;	// Font Horror Card
 	callsub S_Card, 63054, 3, 1, 2, 3, 3, 3, 16, 1, 2, 3, 4, 4, 29, 1, 2, 3, 3, 3;	// Abyssal Deacon Card
 	callsub S_Card, 63055, 13, 3, 5, 8, 10, 13, 51, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5;	// Reliquary Doll Card
 	callsub S_Card, 63056, 2, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 35, 1, 2, 3, 4, 5;	// Tidebound Knight Card
 	callsub S_Card, 63057, 3, 1, 2, 2, 2, 2, 16, 1, 2, 3, 4, 5, 25, -1, -2, -3, -4, -5;	// Drowned Abbess Card
-	callsub S_Card, 63058, 1, 1, 2, 3, 3, 3, 30, 2, 3, 5, 6, 8, 75, 2, 4, 6, 8, 10, 134, 500, 1000, 1500, 2000, 2500;	// Belfry Gremlin Card
+	callsub S_Card, 63058, 1, 1, 2, 3, 3, 3, 30, 2, 3, 5, 6, 8, 75, 2, 4, 6, 8, 10, 135, 500, 1000, 1500, 2000, 2500;	// Belfry Gremlin Card
 	callsub S_Card, 63059, 0, 1, 2, 3, 3, 3, 91, 3, 5, 8, 10, 13, 51, 2, 3, 5, 6, 8, 42, 2, 4, 6, 8, 10, 43, 2, 4, 6, 8, 10, 44, 2, 4, 6, 8, 10;	// Font Devourer Card
 	callsub S_Card, 63060, 1, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Shell Vanguard Card
-	callsub S_Card, 63061, 28, 1, 2, 3, 3, 3, 2, 1, 1, 1, 1, 1, 109, 2, 3, 5, 6, 8;	// Coral Bulwark Card
-	callsub S_Card, 63062, 0, 1, 2, 2, 2, 2, 13, 2, 3, 5, 6, 8, 112, 1, 2, 3, 4, 5, 91, 2, 3, 5, 6, 8;	// Knight of the Deep Card
-	callsub S_Card, 63063, 3, 1, 2, 3, 3, 3, 16, 1, 2, 3, 4, 5, 99, 2, 3, 5, 6, 8;	// Tide Elemental Card
-	callsub S_Card, 63064, 131, 500, 1000, 1500, 2000, 2500, 8, 1, 2, 3, 4, 4, 101, 1, 2, 3, 4, 5;	// Gallows Tree Card
-	callsub S_Card, 63065, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 137, 300, 600, 900, 1200, 1500;	// Headless Knight Card
-	callsub S_Card, 63066, 13, 2, 4, 6, 8, 10, 59, 2, 3, 5, 6, 8, 138, 50, 100, 150, 200, 250;	// Heath Butcher Card
-	callsub S_Card, 63067, 133, 500, 1000, 1500, 2000, 2500, 2, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 4;	// Grave Robber Card
-	callsub S_Card, 63068, 131, 300, 600, 900, 1200, 1500, 134, 300, 600, 900, 1200, 1500, 3, 1, 2, 2, 2, 2, 29, 1, 2, 3, 3, 3;	// Hanged Man Card
+	callsub S_Card, 63061, 28, 1, 2, 3, 3, 3, 2, 1, 1, 1, 1, 1, 110, 2, 3, 5, 6, 8;	// Coral Bulwark Card
+	callsub S_Card, 63062, 0, 1, 2, 2, 2, 2, 13, 2, 3, 5, 6, 8, 113, 1, 2, 3, 4, 5, 91, 2, 3, 5, 6, 8;	// Knight of the Deep Card
+	callsub S_Card, 63063, 3, 1, 2, 3, 3, 3, 16, 1, 2, 3, 4, 5, 100, 2, 3, 5, 6, 8;	// Tide Elemental Card
+	callsub S_Card, 63064, 132, 500, 1000, 1500, 2000, 2500, 8, 1, 2, 3, 4, 4, 102, 1, 2, 3, 4, 5;	// Gallows Tree Card
+	callsub S_Card, 63065, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 138, 300, 600, 900, 1200, 1500;	// Headless Knight Card
+	callsub S_Card, 63066, 13, 2, 4, 6, 8, 10, 59, 2, 3, 5, 6, 8, 139, 50, 100, 150, 200, 250;	// Heath Butcher Card
+	callsub S_Card, 63067, 134, 500, 1000, 1500, 2000, 2500, 2, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 4;	// Grave Robber Card
+	callsub S_Card, 63068, 132, 300, 600, 900, 1200, 1500, 135, 300, 600, 900, 1200, 1500, 3, 1, 2, 2, 2, 2, 29, 1, 2, 3, 3, 3;	// Hanged Man Card
 	callsub S_Card, 63069, 83, 2, 3, 5, 6, 8, 28, 1, 2, 3, 3, 3, 2, 1, 2, 2, 2, 2;	// Lantern Lad Card
 	callsub S_Card, 63070, 3, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 5, 93, 2, 3, 5, 6, 8;	// Gallows Witch Card
-	callsub S_Card, 63071, 1, 1, 2, 3, 4, 4, 30, 2, 3, 4, 5, 6, 8, 1, 2, 3, 4, 5, 146, 100, 200, 300, 400, 500;	// Heath Nightmare Card
-	callsub S_Card, 63072, 102, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 4, 30, 2, 3, 4, 5, 6;	// Veiled Mourner Card
-	callsub S_Card, 63073, 131, 300, 600, 900, 1200, 1500, 128, 300, 600, 900, 1200, 1500, 10, 1, 2, 3, 4, 5, 3, 1, 2, 2, 2, 2;	// Weeping Widow Card
+	callsub S_Card, 63071, 1, 1, 2, 3, 4, 4, 30, 2, 3, 4, 5, 6, 8, 1, 2, 3, 4, 5, 147, 100, 200, 300, 400, 500;	// Heath Nightmare Card
+	callsub S_Card, 63072, 103, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 4, 30, 2, 3, 4, 5, 6;	// Veiled Mourner Card
+	callsub S_Card, 63073, 132, 300, 600, 900, 1200, 1500, 129, 300, 600, 900, 1200, 1500, 10, 1, 2, 3, 4, 5, 3, 1, 2, 2, 2, 2;	// Weeping Widow Card
 	callsub S_Card, 63074, 8, 1, 2, 3, 4, 5, 83, 1, 2, 3, 4, 5, 2, 1, 2, 2, 2, 2;	// River Wraith Card
-	callsub S_Card, 63075, 109, 2, 3, 5, 6, 8, 28, 1, 2, 3, 3, 3, 8, 1, 2, 3, 3, 3;	// Grief Willow Card
-	callsub S_Card, 63076, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 133, 300, 600, 900, 1200, 1500;	// Mire Pilgrim Card
-	callsub S_Card, 63077, 13, 2, 4, 6, 8, 10, 59, 3, 5, 8, 10, 13, 42, 10, 20, 30, 40, 50, 145, 100, 200, 300, 400, 500;	// Lady of Sorrows Card
+	callsub S_Card, 63075, 110, 2, 3, 5, 6, 8, 28, 1, 2, 3, 3, 3, 8, 1, 2, 3, 3, 3;	// Grief Willow Card
+	callsub S_Card, 63076, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 134, 300, 600, 900, 1200, 1500;	// Mire Pilgrim Card
+	callsub S_Card, 63077, 13, 2, 4, 6, 8, 10, 59, 3, 5, 8, 10, 13, 42, 10, 20, 30, 40, 50, 146, 100, 200, 300, 400, 500;	// Lady of Sorrows Card
 	callsub S_Card, 63078, 1, 1, 2, 3, 3, 3, 21, 1, 2, 3, 4, 5, 96, 1, 2, 3, 4, 5;	// Ferryman's Shade Card
-	callsub S_Card, 63079, 8, 1, 2, 3, 4, 5, 109, 2, 3, 5, 6, 8, 2, 1, 2, 2, 2, 2;	// Drowned Dead Card
-	callsub S_Card, 63080, 8, 1, 2, 3, 4, 5, 11, 4, 8, 12, 16, 20, 137, 300, 600, 900, 1200, 1500;	// Shore Ghoul Card
-	callsub S_Card, 63081, 134, 300, 600, 900, 1200, 1500, 135, 300, 600, 900, 1200, 1500, 10, 1, 2, 3, 4, 5, 4, 1, 2, 2, 2, 2;	// Wailing Wife Card
-	callsub S_Card, 63082, 28, 1, 2, 3, 3, 3, 109, 1, 2, 3, 4, 5, 77, 2, 3, 5, 6, 8;	// Shellback Crawler Card
-	callsub S_Card, 63083, 109, 1, 2, 3, 4, 5, 128, 500, 1000, 1500, 2000, 2500, 30, 1, 2, 3, 4, 5;	// Salt Wight Card
+	callsub S_Card, 63079, 8, 1, 2, 3, 4, 5, 110, 2, 3, 5, 6, 8, 2, 1, 2, 2, 2, 2;	// Drowned Dead Card
+	callsub S_Card, 63080, 8, 1, 2, 3, 4, 5, 11, 4, 8, 12, 16, 20, 138, 300, 600, 900, 1200, 1500;	// Shore Ghoul Card
+	callsub S_Card, 63081, 135, 300, 600, 900, 1200, 1500, 136, 300, 600, 900, 1200, 1500, 10, 1, 2, 3, 4, 5, 4, 1, 2, 2, 2, 2;	// Wailing Wife Card
+	callsub S_Card, 63082, 28, 1, 2, 3, 3, 3, 110, 1, 2, 3, 4, 5, 77, 2, 3, 5, 6, 8;	// Shellback Crawler Card
+	callsub S_Card, 63083, 110, 1, 2, 3, 4, 5, 129, 500, 1000, 1500, 2000, 2500, 30, 1, 2, 3, 4, 5;	// Salt Wight Card
 	callsub S_Card, 63084, 13, 2, 4, 6, 8, 10, 59, 2, 4, 6, 8, 10, 95, 1, 2, 3, 4, 5;	// Tide Revenant Card
-	callsub S_Card, 63085, 3, 1, 2, 3, 3, 3, 25, -1, -2, -3, -4, -5, 10, 1, 2, 3, 4, 5, 99, 1, 2, 3, 4, 5;	// Bell Siren Card
-	callsub S_Card, 63086, 8, 1, 2, 3, 4, 5, 103, 2, 3, 5, 6, 8, 0, 1, 2, 2, 2, 2;	// Charred Monk Card
-	callsub S_Card, 63087, 128, 300, 600, 900, 1200, 1500, 131, 300, 600, 900, 1200, 1500, 3, 1, 2, 2, 2, 2, 10, 1, 2, 3, 4, 5;	// Cinder Nun Card
+	callsub S_Card, 63085, 3, 1, 2, 3, 3, 3, 25, -1, -2, -3, -4, -5, 10, 1, 2, 3, 4, 5, 100, 1, 2, 3, 4, 5;	// Bell Siren Card
+	callsub S_Card, 63086, 8, 1, 2, 3, 4, 5, 104, 2, 3, 5, 6, 8, 0, 1, 2, 2, 2, 2;	// Charred Monk Card
+	callsub S_Card, 63087, 129, 300, 600, 900, 1200, 1500, 132, 300, 600, 900, 1200, 1500, 3, 1, 2, 2, 2, 2, 10, 1, 2, 3, 4, 5;	// Cinder Nun Card
 	callsub S_Card, 63088, 8, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2, 30, 1, 2, 3, 4, 5;	// Flagellant Card
-	callsub S_Card, 63089, 33, 1, 2, 3, 4, 5, 110, 2, 3, 5, 6, 8, 4, 1, 2, 3, 3, 3;	// Soot Gargoyle Card
-	callsub S_Card, 63090, 28, 1, 2, 2, 2, 2, 83, 2, 3, 5, 6, 8, 136, 300, 600, 900, 1200, 1500;	// Relic Keeper Card
+	callsub S_Card, 63089, 33, 1, 2, 3, 4, 5, 111, 2, 3, 5, 6, 8, 4, 1, 2, 3, 3, 3;	// Soot Gargoyle Card
+	callsub S_Card, 63090, 28, 1, 2, 2, 2, 2, 83, 2, 3, 5, 6, 8, 137, 300, 600, 900, 1200, 1500;	// Relic Keeper Card
 	callsub S_Card, 63091, 13, 2, 4, 6, 8, 10, 51, 2, 4, 6, 8, 10, 84, 1, 2, 3, 4, 5;	// Censer Bearer Card
 	callsub S_Card, 63092, 3, 1, 2, 3, 3, 3, 95, 2, 3, 5, 6, 8, 10, 1, 2, 3, 4, 5;	// Ashen Saint Card
-	callsub S_Card, 63093, 28, 1, 2, 2, 2, 2, 75, 2, 3, 5, 6, 8, 134, 300, 600, 900, 1200, 1500;	// Fallen Seraph Card
-	callsub S_Card, 63094, 130, 300, 600, 900, 1200, 1500, 135, 300, 600, 900, 1200, 1500, 4, 1, 2, 2, 2, 2, 10, 1, 2, 3, 4, 5;	// Pit Imp Card
-	callsub S_Card, 63095, 8, 1, 2, 3, 4, 5, 127, 300, 600, 900, 1200, 1500, 0, 1, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1;	// Damned Sellsword Card
-	callsub S_Card, 63096, 8, 1, 2, 3, 4, 5, 103, 2, 3, 5, 6, 8, 1, 1, 2, 2, 2, 2;	// Gate Hound Card
-	callsub S_Card, 63097, 5, 1, 2, 3, 3, 3, 31, 1, 2, 3, 4, 4, 131, 300, 600, 900, 1200, 1500, 18, 1, 2, 3, 4, 5;	// Hell's Jester Card
+	callsub S_Card, 63093, 28, 1, 2, 2, 2, 2, 75, 2, 3, 5, 6, 8, 135, 300, 600, 900, 1200, 1500;	// Fallen Seraph Card
+	callsub S_Card, 63094, 131, 300, 600, 900, 1200, 1500, 136, 300, 600, 900, 1200, 1500, 4, 1, 2, 2, 2, 2, 10, 1, 2, 3, 4, 5;	// Pit Imp Card
+	callsub S_Card, 63095, 8, 1, 2, 3, 4, 5, 128, 300, 600, 900, 1200, 1500, 0, 1, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1;	// Damned Sellsword Card
+	callsub S_Card, 63096, 8, 1, 2, 3, 4, 5, 104, 2, 3, 5, 6, 8, 1, 1, 2, 2, 2, 2;	// Gate Hound Card
+	callsub S_Card, 63097, 5, 1, 2, 3, 3, 3, 31, 1, 2, 3, 4, 4, 132, 300, 600, 900, 1200, 1500, 18, 1, 2, 3, 4, 5;	// Hell's Jester Card
 	callsub S_Card, 63098, 31, 1, 2, 3, 4, 4, 4, 1, 2, 3, 3, 3, 32, 1, 2, 3, 4, 5;	// Ash Duelist Card
 	callsub S_Card, 63099, 42, 10, 20, 30, 40, 50, 21, 1, 2, 3, 4, 5, 0, 1, 2, 3, 3, 3, 50, 2, 3, 5, 6, 8;	// Blood Countess Card
-	callsub S_Card, 63100, 13, 2, 4, 6, 8, 10, 112, 2, 4, 6, 8, 10, 148, 50, 100, 150, 200, 250;	// Hell Warden Card
-	callsub S_Card, 63101, 8, 1, 2, 3, 4, 5, 103, 2, 3, 5, 6, 8, 2, 1, 2, 2, 2, 2;	// Hellhound Card
+	callsub S_Card, 63100, 13, 2, 4, 6, 8, 10, 113, 2, 4, 6, 8, 10, 149, 50, 100, 150, 200, 250;	// Hell Warden Card
+	callsub S_Card, 63101, 8, 1, 2, 3, 4, 5, 104, 2, 3, 5, 6, 8, 2, 1, 2, 2, 2, 2;	// Hellhound Card
 	callsub S_Card, 63102, 91, 1, 2, 3, 4, 5, 51, 1, 2, 3, 4, 5, 13, 2, 4, 6, 8, 10;	// Cinder Fiend Card
-	callsub S_Card, 63103, 103, 2, 3, 5, 6, 8, 75, 2, 3, 5, 6, 8, 29, 1, 2, 3, 3, 3;	// Ember Skull Card
+	callsub S_Card, 63103, 104, 2, 3, 5, 6, 8, 75, 2, 3, 5, 6, 8, 29, 1, 2, 3, 3, 3;	// Ember Skull Card
 	callsub S_Card, 63104, 0, 1, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5, 75, 1, 2, 3, 4, 5;	// Hellfire Mule Card
-	callsub S_Card, 63105, 103, 1, 2, 3, 4, 5, 28, 1, 2, 2, 2, 2, 137, 300, 600, 900, 1200, 1500, 2, 1, 1, 1, 1, 1;	// Forge Bull Card
-	callsub S_Card, 63106, 28, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5, 116, 1, 2, 3, 4, 5;	// Slag Construct Card
+	callsub S_Card, 63105, 104, 1, 2, 3, 4, 5, 28, 1, 2, 2, 2, 2, 138, 300, 600, 900, 1200, 1500, 2, 1, 1, 1, 1, 1;	// Forge Bull Card
+	callsub S_Card, 63106, 28, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5, 117, 1, 2, 3, 4, 5;	// Slag Construct Card
 	callsub S_Card, 63107, 3, 1, 2, 2, 2, 2, 16, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5;	// Magma Sprite Card
-	callsub S_Card, 63108, 8, 1, 2, 3, 4, 5, 103, 2, 4, 6, 8, 10, 0, 1, 2, 3, 3, 3, 28, 1, 1, 1, 1, 1;	// Pyre Knight Card
+	callsub S_Card, 63108, 8, 1, 2, 3, 4, 5, 104, 2, 4, 6, 8, 10, 0, 1, 2, 3, 3, 3, 28, 1, 1, 1, 1, 1;	// Pyre Knight Card
 	callsub S_Card, 63109, 18, 1, 2, 3, 4, 5, 20, 2, 3, 5, 6, 8, 50, 1, 2, 3, 4, 5;	// Ashbound Ronin Card
-	callsub S_Card, 63110, 3, 1, 2, 2, 2, 2, 101, 2, 3, 5, 6, 8, 134, 300, 600, 900, 1200, 1500, 29, 1, 2, 2, 2, 2;	// Wailing Matron Card
+	callsub S_Card, 63110, 3, 1, 2, 2, 2, 2, 102, 2, 3, 5, 6, 8, 135, 300, 600, 900, 1200, 1500, 29, 1, 2, 2, 2, 2;	// Wailing Matron Card
 	callsub S_Card, 63111, 28, 1, 2, 2, 2, 2, 83, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Throne Guard Card
-	callsub S_Card, 63112, 104, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3;	// Grief Shade Card
+	callsub S_Card, 63112, 105, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3;	// Grief Shade Card
 	callsub S_Card, 63113, 59, 2, 3, 5, 6, 8, 87, 2, 3, 5, 6, 8, 0, 1, 2, 2, 2, 2, 13, 2, 3, 5, 6, 8;	// Despair Card
-	callsub S_Card, 63114, 110, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2, 8, 1, 2, 3, 3, 3;	// Storm Harpy Card
-	callsub S_Card, 63115, 8, 1, 2, 3, 4, 5, 28, 1, 2, 2, 2, 2, 110, 1, 2, 3, 4, 5;	// Thundergoat Card
+	callsub S_Card, 63114, 111, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2, 8, 1, 2, 3, 3, 3;	// Storm Harpy Card
+	callsub S_Card, 63115, 8, 1, 2, 3, 4, 5, 28, 1, 2, 2, 2, 2, 111, 1, 2, 3, 4, 5;	// Thundergoat Card
 	callsub S_Card, 63116, 21, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2, 4, 1, 2, 2, 2, 2, 30, 1, 2, 3, 3, 3;	// Gale Spirit Card
 	callsub S_Card, 63117, 8, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5;	// Cliffhoof Card
 	callsub S_Card, 63118, 91, 2, 3, 5, 6, 8, 49, 1, 2, 3, 4, 5, 13, 2, 3, 5, 6, 8;	// Thunderbeak Card
 	callsub S_Card, 63119, 4, 1, 2, 3, 3, 3, 3, 1, 2, 3, 3, 3, 24, 1, 2, 3, 4, 5;	// Storm Eye Card
-	callsub S_Card, 63120, 28, 1, 2, 2, 2, 2, 109, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Frost Troll Card
-	callsub S_Card, 63121, 109, 2, 3, 5, 6, 8, 75, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2;	// Hoarfrost Wraith Card
-	callsub S_Card, 63122, 8, 1, 2, 3, 4, 5, 2, 1, 2, 2, 2, 2, 109, 1, 2, 3, 4, 5;	// Rime Giant Card
+	callsub S_Card, 63120, 28, 1, 2, 2, 2, 2, 110, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Frost Troll Card
+	callsub S_Card, 63121, 110, 2, 3, 5, 6, 8, 75, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2;	// Hoarfrost Wraith Card
+	callsub S_Card, 63122, 8, 1, 2, 3, 4, 5, 2, 1, 2, 2, 2, 2, 110, 1, 2, 3, 4, 5;	// Rime Giant Card
 	callsub S_Card, 63123, 3, 1, 2, 3, 3, 3, 16, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5;	// Frost Hag Card
 	callsub S_Card, 63124, 3, 1, 2, 2, 2, 2, 4, 1, 2, 3, 3, 3, 25, -1, -2, -3, -4, -5, 10, 1, 2, 3, 3, 3;	// Rime Shard Card
-	callsub S_Card, 63125, 86, 2, 3, 5, 6, 8, 112, 1, 2, 3, 4, 5, 13, 1, 2, 3, 4, 5;	// Rime Mammoth Card
-	callsub S_Card, 63126, 8, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3, 109, 1, 2, 3, 4, 5;	// Snow Maiden Card
-	callsub S_Card, 63127, 8, 1, 2, 3, 4, 5, 103, 2, 3, 5, 6, 8, 28, 1, 2, 2, 2, 2;	// Roost Drake Card
-	callsub S_Card, 63128, 107, 2, 3, 5, 6, 8, 133, 300, 600, 900, 1200, 1500, 30, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2;	// Venom Wyrm Card
+	callsub S_Card, 63125, 86, 2, 3, 5, 6, 8, 113, 1, 2, 3, 4, 5, 13, 1, 2, 3, 4, 5;	// Rime Mammoth Card
+	callsub S_Card, 63126, 8, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3, 110, 1, 2, 3, 4, 5;	// Snow Maiden Card
+	callsub S_Card, 63127, 8, 1, 2, 3, 4, 5, 104, 2, 3, 5, 6, 8, 28, 1, 2, 2, 2, 2;	// Roost Drake Card
+	callsub S_Card, 63128, 108, 2, 3, 5, 6, 8, 134, 300, 600, 900, 1200, 1500, 30, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2;	// Venom Wyrm Card
 	callsub S_Card, 63129, 8, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 30, 1, 2, 3, 4, 5;	// Roost Wyrmling Card
 	callsub S_Card, 63130, 76, 2, 3, 5, 6, 8, 28, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5;	// Goldscale Drake Card
-	callsub S_Card, 63131, 52, 2, 3, 5, 6, 8, 112, 1, 2, 3, 4, 5, 0, 1, 2, 2, 2, 2, 13, 2, 3, 5, 6, 8;	// Roost Tyrant Card
+	callsub S_Card, 63131, 52, 2, 3, 5, 6, 8, 113, 1, 2, 3, 4, 5, 0, 1, 2, 2, 2, 2, 13, 2, 3, 5, 6, 8;	// Roost Tyrant Card
 	callsub S_Card, 63132, 8, 1, 2, 3, 4, 5, 2, 1, 2, 3, 3, 3, 28, 1, 2, 2, 2, 2;	// Einherjar Thrall Card
 	callsub S_Card, 63133, 75, 2, 3, 5, 6, 8, 28, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5;	// Shieldmaiden Card
-	callsub S_Card, 63134, 110, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2, 21, 1, 2, 3, 3, 3;	// Storm Spirit Card
+	callsub S_Card, 63134, 111, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2, 21, 1, 2, 3, 3, 3;	// Storm Spirit Card
 	callsub S_Card, 63135, 72, 1, 2, 3, 4, 5, 29, 1, 2, 3, 4, 5, 3, 1, 2, 2, 2, 2, 10, 1, 2, 3, 4, 5;	// Valkyrie Sentinel Card
 	callsub S_Card, 63136, 0, 1, 2, 3, 3, 3, 18, 1, 2, 3, 4, 5, 13, 1, 2, 3, 4, 5, 21, 1, 2, 3, 3, 3;	// Runeblade Card
 	callsub S_Card, 63137, 10, 1, 2, 3, 4, 5, 3, 1, 2, 2, 2, 2, 4, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 4;	// Temple Herald Card
-	callsub S_Card, 63138, 48, 2, 3, 5, 6, 8, 113, 1, 2, 3, 4, 5, 0, 1, 2, 2, 2, 2, 13, 2, 3, 5, 6, 8;	// Greedwolf Card
+	callsub S_Card, 63138, 48, 2, 3, 5, 6, 8, 114, 1, 2, 3, 4, 5, 0, 1, 2, 2, 2, 2, 13, 2, 3, 5, 6, 8;	// Greedwolf Card
 	callsub S_Card, 63139, 0, 1, 2, 3, 3, 3, 2, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5, 28, 1, 1, 1, 1, 1;	// Einherjar Knight Card
 	callsub S_Card, 63140, 18, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5, 21, 1, 2, 3, 3, 3;	// Einherjar Assassin Card
-	callsub S_Card, 63141, 13, 2, 3, 5, 6, 8, 0, 1, 2, 2, 2, 2, 112, 1, 2, 3, 4, 5, 8, 1, 2, 3, 3, 3;	// Einherjar Smith Card
+	callsub S_Card, 63141, 13, 2, 3, 5, 6, 8, 0, 1, 2, 2, 2, 2, 113, 1, 2, 3, 4, 5, 8, 1, 2, 3, 3, 3;	// Einherjar Smith Card
 	callsub S_Card, 63142, 39, 1, 2, 3, 4, 5, 3, 1, 2, 2, 2, 2, 10, 1, 2, 3, 4, 5, 29, 1, 2, 3, 4, 4;	// Einherjar Priestess Card
 	callsub S_Card, 63143, 24, 1, 2, 3, 4, 5, 4, 1, 2, 3, 3, 3, 17, 1, 2, 3, 4, 5;	// Einherjar Archer Card
-	callsub S_Card, 63144, 16, 1, 2, 3, 4, 5, 200, 3, 5, 8, 10, 13, 3, 1, 2, 3, 3, 3;	// Einherjar Sorceress Card
-	callsub S_Card, 63145, 83, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 131, 500, 1000, 1500, 2000, 2500, 128, 500, 1000, 1500, 2000, 2500;	// Gallows Shroud Card
-	callsub S_Card, 63146, 0, 1, 2, 3, 3, 3, 59, 3, 5, 8, 10, 13, 84, 2, 3, 5, 6, 8, 148, 30, 60, 90, 120, 150, 8, 1, 2, 3, 4, 5;	// Barrow King Card
-	callsub S_Card, 63147, 1, 1, 2, 3, 3, 3, 30, 2, 3, 4, 5, 6, 101, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 21, 1, 2, 3, 4, 4;	// Barghest Card
-	callsub S_Card, 63148, 3, 1, 2, 3, 3, 3, 109, 2, 3, 5, 6, 8, 16, 1, 2, 3, 4, 5, 128, 500, 1000, 1500, 2000, 2500, 10, 1, 2, 3, 4, 5;	// Will-o'-the-Mire Card
-	callsub S_Card, 63149, 4, 1, 2, 3, 4, 4, 17, 2, 4, 6, 8, 9, 128, 500, 1000, 1500, 2000, 2500, 133, 500, 1000, 1500, 2000, 2500, 10, 1, 2, 3, 4, 5;	// Inkmaw Card
-	callsub S_Card, 63150, 8, 1, 2, 3, 4, 5, 83, 2, 3, 5, 6, 8, 32, 1, 2, 3, 4, 5, 137, 500, 1000, 1500, 2000, 2500, 2, 1, 2, 2, 2, 2;	// Drowned Bosun Card
-	callsub S_Card, 63151, 8, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5, 103, 1, 2, 3, 4, 5, 3, 1, 2, 2, 2, 2, 134, 500, 1000, 1500, 2000, 2500;	// Pyre Abbot Card
-	callsub S_Card, 63152, 28, 1, 2, 2, 2, 2, 101, 2, 3, 5, 6, 8, 83, 1, 2, 3, 4, 5, 137, 500, 1000, 1500, 2000, 2500, 128, 500, 1000, 1500, 2000, 2500;	// Bellwarden Card
-	callsub S_Card, 63153, 8, 1, 2, 3, 4, 5, 28, 1, 2, 3, 3, 3, 75, 2, 3, 5, 6, 8, 137, 500, 1000, 1500, 2000, 2500;	// Iron Turnkey Card
-	callsub S_Card, 63154, 104, 2, 4, 6, 8, 10, 131, 500, 1000, 1500, 2000, 2500, 3, 1, 2, 3, 3, 3, 10, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5;	// Painted Duchess Card
-	callsub S_Card, 63155, 0, 1, 2, 3, 4, 4, 17, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5, 20, 2, 3, 5, 6, 8, 137, 500, 1000, 1500, 2000, 2500;	// Pyre Executioner Card
-	callsub S_Card, 63156, 28, 1, 2, 2, 2, 2, 103, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 137, 500, 1000, 1500, 2000, 2500;	// Slagforged Colossus Card
-	callsub S_Card, 63157, 8, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5, 103, 2, 3, 5, 6, 8, 1, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5;	// Magma Matriarch Card
-	callsub S_Card, 63158, 8, 1, 2, 3, 4, 5, 75, 2, 3, 5, 6, 8, 101, 1, 2, 3, 4, 5, 2, 1, 2, 3, 3, 3, 29, 1, 2, 3, 4, 5;	// Pale Chamberlain Card
-	callsub S_Card, 63159, 4, 1, 2, 3, 4, 4, 3, 1, 2, 3, 3, 3, 110, 2, 4, 6, 8, 10, 10, 1, 2, 3, 4, 5, 25, -1, -2, -3, -4, -5;	// Thunderhead Owl Card
-	callsub S_Card, 63160, 28, 1, 2, 2, 2, 2, 110, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 137, 500, 1000, 1500, 2000, 2500;	// Squall Strider Card
-	callsub S_Card, 63161, 4, 1, 2, 3, 4, 4, 3, 1, 2, 3, 4, 4, 109, 2, 3, 5, 6, 8, 10, 1, 2, 3, 4, 5, 25, -1, -2, -3, -4, -5;	// Frostvein Mineral Card
-	callsub S_Card, 63162, 1, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 109, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5, 127, 300, 600, 900, 1200, 1500;	// Rimemane Prowler Card
-	callsub S_Card, 63163, 109, 2, 4, 6, 8, 10, 75, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 132, 500, 1000, 1500, 2000, 2500;	// Fimbul Shade Card
-	callsub S_Card, 63164, 0, 1, 2, 3, 3, 3, 2, 1, 2, 3, 3, 3, 102, 2, 3, 5, 6, 8, 76, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Greenscale Broodmother Card
-	callsub S_Card, 63165, 103, 2, 3, 5, 6, 8, 109, 2, 3, 5, 6, 8, 110, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 28, 1, 1, 1, 1, 1, 29, 1, 1, 1, 1, 1;	// Thrice-Crowned Wyrm Card
-	callsub S_Card, 63166, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 101, 2, 3, 5, 6, 8, 11, 4, 8, 12, 16, 20, 29, 1, 2, 3, 4, 5;	// Valhall Warden Card
+	callsub S_Card, 63144, 16, 1, 2, 3, 4, 5, 201, 3, 5, 8, 10, 13, 3, 1, 2, 3, 3, 3;	// Einherjar Sorceress Card
+	callsub S_Card, 63145, 83, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 132, 500, 1000, 1500, 2000, 2500, 129, 500, 1000, 1500, 2000, 2500;	// Gallows Shroud Card
+	callsub S_Card, 63146, 0, 1, 2, 3, 3, 3, 59, 3, 5, 8, 10, 13, 84, 2, 3, 5, 6, 8, 149, 30, 60, 90, 120, 150, 8, 1, 2, 3, 4, 5;	// Barrow King Card
+	callsub S_Card, 63147, 1, 1, 2, 3, 3, 3, 30, 2, 3, 4, 5, 6, 102, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 21, 1, 2, 3, 4, 4;	// Barghest Card
+	callsub S_Card, 63148, 3, 1, 2, 3, 3, 3, 110, 2, 3, 5, 6, 8, 16, 1, 2, 3, 4, 5, 129, 500, 1000, 1500, 2000, 2500, 10, 1, 2, 3, 4, 5;	// Will-o'-the-Mire Card
+	callsub S_Card, 63149, 4, 1, 2, 3, 4, 4, 17, 2, 4, 6, 8, 9, 129, 500, 1000, 1500, 2000, 2500, 134, 500, 1000, 1500, 2000, 2500, 10, 1, 2, 3, 4, 5;	// Inkmaw Card
+	callsub S_Card, 63150, 8, 1, 2, 3, 4, 5, 83, 2, 3, 5, 6, 8, 32, 1, 2, 3, 4, 5, 138, 500, 1000, 1500, 2000, 2500, 2, 1, 2, 2, 2, 2;	// Drowned Bosun Card
+	callsub S_Card, 63151, 8, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5, 104, 1, 2, 3, 4, 5, 3, 1, 2, 2, 2, 2, 135, 500, 1000, 1500, 2000, 2500;	// Pyre Abbot Card
+	callsub S_Card, 63152, 28, 1, 2, 2, 2, 2, 102, 2, 3, 5, 6, 8, 83, 1, 2, 3, 4, 5, 138, 500, 1000, 1500, 2000, 2500, 129, 500, 1000, 1500, 2000, 2500;	// Bellwarden Card
+	callsub S_Card, 63153, 8, 1, 2, 3, 4, 5, 28, 1, 2, 3, 3, 3, 75, 2, 3, 5, 6, 8, 138, 500, 1000, 1500, 2000, 2500;	// Iron Turnkey Card
+	callsub S_Card, 63154, 105, 2, 4, 6, 8, 10, 132, 500, 1000, 1500, 2000, 2500, 3, 1, 2, 3, 3, 3, 10, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5;	// Painted Duchess Card
+	callsub S_Card, 63155, 0, 1, 2, 3, 4, 4, 17, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5, 20, 2, 3, 5, 6, 8, 138, 500, 1000, 1500, 2000, 2500;	// Pyre Executioner Card
+	callsub S_Card, 63156, 28, 1, 2, 2, 2, 2, 104, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 138, 500, 1000, 1500, 2000, 2500;	// Slagforged Colossus Card
+	callsub S_Card, 63157, 8, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5, 104, 2, 3, 5, 6, 8, 1, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5;	// Magma Matriarch Card
+	callsub S_Card, 63158, 8, 1, 2, 3, 4, 5, 75, 2, 3, 5, 6, 8, 102, 1, 2, 3, 4, 5, 2, 1, 2, 3, 3, 3, 29, 1, 2, 3, 4, 5;	// Pale Chamberlain Card
+	callsub S_Card, 63159, 4, 1, 2, 3, 4, 4, 3, 1, 2, 3, 3, 3, 111, 2, 4, 6, 8, 10, 10, 1, 2, 3, 4, 5, 25, -1, -2, -3, -4, -5;	// Thunderhead Owl Card
+	callsub S_Card, 63160, 28, 1, 2, 2, 2, 2, 111, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 138, 500, 1000, 1500, 2000, 2500;	// Squall Strider Card
+	callsub S_Card, 63161, 4, 1, 2, 3, 4, 4, 3, 1, 2, 3, 4, 4, 110, 2, 3, 5, 6, 8, 10, 1, 2, 3, 4, 5, 25, -1, -2, -3, -4, -5;	// Frostvein Mineral Card
+	callsub S_Card, 63162, 1, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 110, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5, 128, 300, 600, 900, 1200, 1500;	// Rimemane Prowler Card
+	callsub S_Card, 63163, 110, 2, 4, 6, 8, 10, 75, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 133, 500, 1000, 1500, 2000, 2500;	// Fimbul Shade Card
+	callsub S_Card, 63164, 0, 1, 2, 3, 3, 3, 2, 1, 2, 3, 3, 3, 103, 2, 3, 5, 6, 8, 76, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Greenscale Broodmother Card
+	callsub S_Card, 63165, 104, 2, 3, 5, 6, 8, 110, 2, 3, 5, 6, 8, 111, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 28, 1, 1, 1, 1, 1, 29, 1, 1, 1, 1, 1;	// Thrice-Crowned Wyrm Card
+	callsub S_Card, 63166, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 102, 2, 3, 5, 6, 8, 11, 4, 8, 12, 16, 20, 29, 1, 2, 3, 4, 5;	// Valhall Warden Card
 	callsub S_Card, 63167, 0, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 72, 2, 4, 6, 8, 10, 18, 1, 2, 3, 4, 5, 28, 1, 1, 1, 1, 1;	// Fallen Valkyrie Card
-	callsub S_Card, 63168, 4, 1, 2, 3, 4, 4, 3, 1, 2, 3, 3, 3, 110, 2, 3, 5, 6, 8, 24, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5;	// Hlidskjalf Watcher Card
-	callsub S_Card, 63169, 50, 2, 3, 5, 6, 8, 112, 1, 2, 3, 4, 5, 0, 1, 2, 3, 3, 3, 13, 2, 4, 6, 8, 10, 21, 1, 2, 3, 3, 3;	// Einherjar Warlord Card
-	callsub S_Card, 63170, 135, 1000, 2000, 3000, 4000, 5000, 122, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 157, 100, 200, 300, 400, 500;	// Dreadmare Card
-	callsub S_Card, 63171, 8, 1, 2, 3, 4, 5, 103, 2, 3, 5, 6, 8, 2, 1, 2, 3, 3, 3;	// Ember Boar Card
+	callsub S_Card, 63168, 4, 1, 2, 3, 4, 4, 3, 1, 2, 3, 3, 3, 111, 2, 3, 5, 6, 8, 24, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5;	// Hlidskjalf Watcher Card
+	callsub S_Card, 63169, 50, 2, 3, 5, 6, 8, 113, 1, 2, 3, 4, 5, 0, 1, 2, 3, 3, 3, 13, 2, 4, 6, 8, 10, 21, 1, 2, 3, 3, 3;	// Einherjar Warlord Card
+	callsub S_Card, 63170, 136, 1000, 2000, 3000, 4000, 5000, 123, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 158, 100, 200, 300, 400, 500;	// Dreadmare Card
+	callsub S_Card, 63171, 8, 1, 2, 3, 4, 5, 104, 2, 3, 5, 6, 8, 2, 1, 2, 3, 3, 3;	// Ember Boar Card
 	callsub S_Card, 63172, 28, 1, 2, 3, 4, 4, 35, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Slagback Beetle Card
 	callsub S_Card, 63173, 13, 2, 4, 6, 8, 10, 95, 1, 2, 3, 4, 5;	// Cinderwasp Card
 	callsub S_Card, 63174, 1, 1, 2, 3, 3, 3, 4, 1, 2, 2, 2, 2, 21, 1, 2, 3, 4, 5;	// Scorched Ape Card
 	callsub S_Card, 63175, 13, 3, 5, 8, 10, 13, 51, 2, 4, 6, 8, 10, 42, 10, 20, 30, 40, 50;	// Unfinished Einherjar Card
-	callsub S_Card, 63176, 135, 400, 800, 1200, 1600, 2000, 137, 400, 800, 1200, 1600, 2000, 10, 1, 2, 3, 4, 5, 3, 1, 2, 2, 2, 2;	// Soulcap Card
-	callsub S_Card, 63177, 8, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3, 103, 1, 2, 3, 4, 5;	// Kindlefly Card
-	callsub S_Card, 63178, 103, 2, 4, 6, 8, 10, 30, 1, 2, 3, 4, 5, 8, 1, 2, 3, 3, 3;	// Coal Roach Card
+	callsub S_Card, 63176, 136, 400, 800, 1200, 1600, 2000, 138, 400, 800, 1200, 1600, 2000, 10, 1, 2, 3, 4, 5, 3, 1, 2, 2, 2, 2;	// Soulcap Card
+	callsub S_Card, 63177, 8, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3, 104, 1, 2, 3, 4, 5;	// Kindlefly Card
+	callsub S_Card, 63178, 104, 2, 4, 6, 8, 10, 30, 1, 2, 3, 4, 5, 8, 1, 2, 3, 3, 3;	// Coal Roach Card
 	callsub S_Card, 63179, 3, 1, 2, 3, 3, 3, 16, 1, 2, 3, 4, 5, 95, 1, 2, 3, 4, 5;	// Blazeroot Card
 	callsub S_Card, 63180, 24, 1, 2, 3, 4, 5, 4, 1, 2, 3, 3, 3, 17, 1, 2, 3, 4, 5;	// Unfinished Archer Card
 	callsub S_Card, 63181, 37, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5, 5, 1, 2, 3, 4, 5, 31, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5;	// Molten Hare Card
-	callsub S_Card, 63182, 8, 2, 3, 5, 6, 8, 2, 1, 2, 3, 4, 4, 28, 1, 2, 3, 4, 5, 103, 1, 2, 3, 4, 5;	// Slag Tusker Card
-	callsub S_Card, 63183, 103, 3, 5, 8, 10, 13, 30, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 95, 1, 2, 3, 4, 5;	// Emberweaver Card
+	callsub S_Card, 63182, 8, 2, 3, 5, 6, 8, 2, 1, 2, 3, 4, 4, 28, 1, 2, 3, 4, 5, 104, 1, 2, 3, 4, 5;	// Slag Tusker Card
+	callsub S_Card, 63183, 104, 3, 5, 8, 10, 13, 30, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 95, 1, 2, 3, 4, 5;	// Emberweaver Card
 	callsub S_Card, 63184, 56, 2, 3, 5, 6, 8, 85, 2, 3, 5, 6, 8, 13, 2, 3, 5, 6, 8, 16, 1, 2, 3, 4, 5;	// Cinderdrop Card
-	callsub S_Card, 63185, 1, 1, 2, 3, 4, 4, 30, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 101, 2, 3, 5, 6, 8;	// Ashwing Card
-	callsub S_Card, 63186, 3, 1, 2, 3, 4, 4, 95, 2, 3, 5, 6, 8, 25, -1, -2, -3, -4, -5, 135, 1000, 2000, 3000, 4000, 5000;	// Kindled Queen Card
+	callsub S_Card, 63185, 1, 1, 2, 3, 4, 4, 30, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 102, 2, 3, 5, 6, 8;	// Ashwing Card
+	callsub S_Card, 63186, 3, 1, 2, 3, 4, 4, 95, 2, 3, 5, 6, 8, 25, -1, -2, -3, -4, -5, 136, 1000, 2000, 3000, 4000, 5000;	// Kindled Queen Card
 	callsub S_Card, 63187, 6, 1, 2, 3, 3, 3, 14, 1, 2, 3, 3, 3, 16, 1, 2, 3, 3, 3;	// Heartfire Card
 	callsub S_Card, 63188, 28, 1, 2, 3, 4, 5, 33, 2, 3, 4, 5, 6, 8, 1, 2, 3, 4, 5;	// Glassback Crawler Card
-	callsub S_Card, 63189, 8, 1, 2, 3, 4, 5, 103, 2, 3, 5, 6, 8, 0, 1, 2, 3, 3, 3;	// Glassfire Salamander Card
+	callsub S_Card, 63189, 8, 1, 2, 3, 4, 5, 104, 2, 3, 5, 6, 8, 0, 1, 2, 3, 3, 3;	// Glassfire Salamander Card
 	callsub S_Card, 63190, 13, 2, 4, 6, 8, 10;	// Shardaxe Kobold Card
-	callsub S_Card, 63191, 110, 2, 4, 6, 8, 10, 30, 1, 2, 3, 4, 5, 8, 1, 2, 3, 3, 3;	// Prism Moth Card
+	callsub S_Card, 63191, 111, 2, 4, 6, 8, 10, 30, 1, 2, 3, 4, 5, 8, 1, 2, 3, 3, 3;	// Prism Moth Card
 	callsub S_Card, 63192, 30, 1, 2, 3, 4, 5, 3, 1, 2, 3, 3, 3, 16, 1, 2, 3, 4, 5;	// Mirage Caller Card
-	callsub S_Card, 63193, 1, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 110, 1, 2, 3, 4, 5;	// Shardmane Wolf Card
-	callsub S_Card, 63194, 3, 1, 2, 3, 3, 3, 100, 2, 3, 5, 6, 8, 25, -1, -2, -3, -4, -5;	// Tempest Eye Card
+	callsub S_Card, 63193, 1, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 111, 1, 2, 3, 4, 5;	// Shardmane Wolf Card
+	callsub S_Card, 63194, 3, 1, 2, 3, 3, 3, 101, 2, 3, 5, 6, 8, 25, -1, -2, -3, -4, -5;	// Tempest Eye Card
 	callsub S_Card, 63195, 4, 1, 2, 3, 3, 3, 24, 2, 3, 4, 5, 6, 17, 1, 2, 3, 4, 5;	// Shardwing Gargoyle Card
 	callsub S_Card, 63196, 13, 3, 5, 8, 10, 13, 18, 1, 2, 3, 4, 5;	// Glass Wanderer Card
-	callsub S_Card, 63197, 8, 1, 2, 3, 4, 5, 110, 2, 3, 5, 6, 8, 1, 1, 2, 3, 3, 3;	// Whirling Shard Card
-	callsub S_Card, 63198, 5, 1, 2, 3, 4, 5, 31, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5, 20, 1, 2, 3, 4, 5, 103, 1, 2, 3, 4, 5;	// Sunfire Scarab Card
-	callsub S_Card, 63199, 8, 2, 3, 5, 6, 8, 2, 1, 2, 3, 4, 4, 102, 1, 2, 3, 4, 5, 28, 1, 2, 3, 4, 5;	// Glasshide Mammoth Card
-	callsub S_Card, 63200, 103, 2, 3, 5, 6, 8, 102, 2, 3, 5, 6, 8, 30, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 94, 1, 2, 3, 4, 5;	// Glassmaw Card
+	callsub S_Card, 63197, 8, 1, 2, 3, 4, 5, 111, 2, 3, 5, 6, 8, 1, 1, 2, 3, 3, 3;	// Whirling Shard Card
+	callsub S_Card, 63198, 5, 1, 2, 3, 4, 5, 31, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5, 20, 1, 2, 3, 4, 5, 104, 1, 2, 3, 4, 5;	// Sunfire Scarab Card
+	callsub S_Card, 63199, 8, 2, 3, 5, 6, 8, 2, 1, 2, 3, 4, 4, 103, 1, 2, 3, 4, 5, 28, 1, 2, 3, 4, 5;	// Glasshide Mammoth Card
+	callsub S_Card, 63200, 104, 2, 3, 5, 6, 8, 103, 2, 3, 5, 6, 8, 30, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 94, 1, 2, 3, 4, 5;	// Glassmaw Card
 	callsub S_Card, 63201, 91, 2, 3, 5, 6, 8, 13, 2, 4, 6, 8, 10, 16, 1, 2, 3, 4, 5;	// Squall Wisp Card
 	callsub S_Card, 63202, 73, 2, 3, 5, 6, 8, 75, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 28, 1, 2, 3, 4, 5;	// Old Stormfang Card
-	callsub S_Card, 63203, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 110, 2, 3, 5, 6, 8, 134, 1000, 2000, 3000, 4000, 5000;	// Glasstorm Serpent Card
+	callsub S_Card, 63203, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 111, 2, 3, 5, 6, 8, 135, 1000, 2000, 3000, 4000, 5000;	// Glasstorm Serpent Card
 	callsub S_Card, 63204, 13, 3, 5, 8, 10, 13, 59, 1, 2, 3, 4, 5, 51, 1, 2, 3, 4, 5;	// Woken Legionnaire Card
-	callsub S_Card, 63205, 8, 1, 2, 3, 4, 5, 108, 2, 3, 5, 6, 8, 131, 1000, 2000, 3000, 4000, 5000;	// Glass-Bound Mummy Card
-	callsub S_Card, 63206, 3, 1, 2, 3, 3, 3, 96, 2, 3, 5, 6, 8, 134, 500, 1000, 1500, 2000, 2500;	// Tomb Seer Card
-	callsub S_Card, 63207, 28, 1, 2, 3, 4, 5, 102, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 137, 500, 1000, 1500, 2000, 2500;	// Obsidian Sentinel Card
-	callsub S_Card, 63208, 108, 2, 4, 6, 8, 10, 101, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 14, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 4;	// The Sealed King Card
-	callsub S_Card, 63209, 107, 2, 4, 6, 8, 10, 8, 1, 2, 3, 3, 3, 29, 1, 2, 3, 4, 5;	// Mire Nepenthes Card
-	callsub S_Card, 63210, 8, 1, 2, 3, 4, 5, 109, 2, 3, 5, 6, 8, 2, 1, 2, 3, 3, 3;	// Bogback Toad Card
+	callsub S_Card, 63205, 8, 1, 2, 3, 4, 5, 109, 2, 3, 5, 6, 8, 132, 1000, 2000, 3000, 4000, 5000;	// Glass-Bound Mummy Card
+	callsub S_Card, 63206, 3, 1, 2, 3, 3, 3, 96, 2, 3, 5, 6, 8, 135, 500, 1000, 1500, 2000, 2500;	// Tomb Seer Card
+	callsub S_Card, 63207, 28, 1, 2, 3, 4, 5, 103, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 138, 500, 1000, 1500, 2000, 2500;	// Obsidian Sentinel Card
+	callsub S_Card, 63208, 109, 2, 4, 6, 8, 10, 102, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 14, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 4;	// The Sealed King Card
+	callsub S_Card, 63209, 108, 2, 4, 6, 8, 10, 8, 1, 2, 3, 3, 3, 29, 1, 2, 3, 4, 5;	// Mire Nepenthes Card
+	callsub S_Card, 63210, 8, 1, 2, 3, 4, 5, 110, 2, 3, 5, 6, 8, 2, 1, 2, 3, 3, 3;	// Bogback Toad Card
 	callsub S_Card, 63211, 13, 3, 5, 8, 10, 13, 91, 1, 2, 3, 4, 5;	// Rotscale Naga Card
-	callsub S_Card, 63212, 1, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 102, 1, 2, 3, 4, 5;	// Mangrove Louse Card
-	callsub S_Card, 63213, 3, 1, 2, 3, 3, 3, 99, 2, 3, 5, 6, 8, 25, -1, -2, -3, -4, -5;	// Bog Wraith Card
-	callsub S_Card, 63214, 28, 1, 2, 3, 4, 5, 109, 2, 3, 4, 5, 6, 8, 1, 2, 3, 4, 5;	// Tideborn Kapha Card
-	callsub S_Card, 63215, 3, 1, 2, 3, 3, 3, 16, 1, 2, 3, 4, 5, 135, 500, 1000, 1500, 2000, 2500;	// Brine Siren Card
+	callsub S_Card, 63212, 1, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 103, 1, 2, 3, 4, 5;	// Mangrove Louse Card
+	callsub S_Card, 63213, 3, 1, 2, 3, 3, 3, 100, 2, 3, 5, 6, 8, 25, -1, -2, -3, -4, -5;	// Bog Wraith Card
+	callsub S_Card, 63214, 28, 1, 2, 3, 4, 5, 110, 2, 3, 4, 5, 6, 8, 1, 2, 3, 4, 5;	// Tideborn Kapha Card
+	callsub S_Card, 63215, 3, 1, 2, 3, 3, 3, 16, 1, 2, 3, 4, 5, 136, 500, 1000, 1500, 2000, 2500;	// Brine Siren Card
 	callsub S_Card, 63216, 13, 2, 4, 6, 8, 10, 20, 1, 2, 3, 4, 5;	// Reef Swordfish Card
 	callsub S_Card, 63217, 4, 1, 2, 3, 3, 3, 24, 1, 2, 3, 4, 5, 21, 1, 2, 3, 4, 5;	// Drowned Bowman Card
-	callsub S_Card, 63218, 8, 1, 2, 3, 4, 5, 28, 2, 3, 5, 6, 8, 109, 1, 2, 3, 4, 5;	// Coralback Crab Card
+	callsub S_Card, 63218, 8, 1, 2, 3, 4, 5, 28, 2, 3, 5, 6, 8, 110, 1, 2, 3, 4, 5;	// Coralback Crab Card
 	callsub S_Card, 63219, 0, 1, 2, 3, 4, 4, 30, 1, 2, 3, 4, 5, 49, 2, 4, 6, 8, 10, 57, 2, 4, 6, 8, 10;	// Pack Leader Card
 	callsub S_Card, 63220, 1, 1, 2, 3, 4, 5, 21, 1, 2, 3, 4, 5;	// Giant Dragonfly Card
-	callsub S_Card, 63221, 103, 2, 3, 5, 6, 8, 10, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5;	// Moonlit Lady Card
-	callsub S_Card, 63222, 1, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5, 133, 300, 600, 900, 1200, 1500, 134, 300, 600, 900, 1200, 1500, 107, 1, 2, 3, 4, 5;	// Mangrove Dryad Card
-	callsub S_Card, 63223, 8, 2, 3, 5, 6, 8, 2, 1, 2, 3, 4, 4, 109, 1, 2, 3, 4, 5, 28, 1, 2, 3, 4, 5;	// Old Mudjaw Card
-	callsub S_Card, 63224, 107, 2, 3, 5, 6, 8, 109, 2, 3, 5, 6, 8, 30, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 94, 1, 2, 3, 4, 5;	// Drowned Banyan Card
+	callsub S_Card, 63221, 104, 2, 3, 5, 6, 8, 10, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5;	// Moonlit Lady Card
+	callsub S_Card, 63222, 1, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5, 134, 300, 600, 900, 1200, 1500, 135, 300, 600, 900, 1200, 1500, 108, 1, 2, 3, 4, 5;	// Mangrove Dryad Card
+	callsub S_Card, 63223, 8, 2, 3, 5, 6, 8, 2, 1, 2, 3, 4, 4, 110, 1, 2, 3, 4, 5, 28, 1, 2, 3, 4, 5;	// Old Mudjaw Card
+	callsub S_Card, 63224, 108, 2, 3, 5, 6, 8, 110, 2, 3, 5, 6, 8, 30, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 94, 1, 2, 3, 4, 5;	// Drowned Banyan Card
 	callsub S_Card, 63225, 53, 2, 3, 5, 6, 8, 65, 2, 3, 5, 6, 8, 13, 2, 4, 6, 8, 10, 16, 1, 2, 3, 4, 5;	// Stormcaller Squid Card
 	callsub S_Card, 63226, 77, 2, 3, 5, 6, 8, 80, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 28, 1, 2, 3, 4, 5;	// Ironclaw Card
-	callsub S_Card, 63227, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 109, 2, 3, 5, 6, 8, 133, 1000, 2000, 3000, 4000, 5000;	// Keelbreaker Card
+	callsub S_Card, 63227, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 110, 2, 3, 5, 6, 8, 134, 1000, 2000, 3000, 4000, 5000;	// Keelbreaker Card
 	callsub S_Card, 63228, 13, 3, 5, 8, 10, 13, 53, 1, 2, 3, 4, 5, 51, 1, 2, 3, 4, 5;	// Drowned Templar Card
-	callsub S_Card, 63229, 8, 1, 2, 3, 4, 5, 109, 2, 3, 5, 6, 8, 136, 500, 1000, 1500, 2000, 2500;	// Shrine Gorgon Card
-	callsub S_Card, 63230, 3, 1, 2, 3, 3, 3, 99, 2, 3, 5, 6, 8, 134, 500, 1000, 1500, 2000, 2500;	// Tide Oracle Card
-	callsub S_Card, 63231, 28, 1, 2, 3, 4, 5, 102, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 137, 500, 1000, 1500, 2000, 2500;	// Coral Colossus Card
-	callsub S_Card, 63232, 109, 2, 4, 6, 8, 10, 102, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 14, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 4;	// The Gorgon Matriarch Card
-	callsub S_Card, 63233, 129, 1000, 2000, 3000, 4000, 5000, 103, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 151, 100, 200, 300, 400, 500;	// Hellmaw Card
-	callsub S_Card, 63234, 0, 1, 2, 3, 3, 3, 23, 1, 2, 3, 4, 5, 148, 50, 100, 150, 200, 250;	// Poacher Trapper Card
-	callsub S_Card, 63235, 4, 1, 2, 3, 3, 3, 5, 1, 2, 3, 3, 3, 128, 500, 1000, 1500, 2000, 2500;	// Rook Card
-	callsub S_Card, 63236, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 102, 2, 3, 5, 6, 8;	// Furrow Card
+	callsub S_Card, 63229, 8, 1, 2, 3, 4, 5, 110, 2, 3, 5, 6, 8, 137, 500, 1000, 1500, 2000, 2500;	// Shrine Gorgon Card
+	callsub S_Card, 63230, 3, 1, 2, 3, 3, 3, 100, 2, 3, 5, 6, 8, 135, 500, 1000, 1500, 2000, 2500;	// Tide Oracle Card
+	callsub S_Card, 63231, 28, 1, 2, 3, 4, 5, 103, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 138, 500, 1000, 1500, 2000, 2500;	// Coral Colossus Card
+	callsub S_Card, 63232, 110, 2, 4, 6, 8, 10, 103, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 14, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 4;	// The Gorgon Matriarch Card
+	callsub S_Card, 63233, 130, 1000, 2000, 3000, 4000, 5000, 104, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 152, 100, 200, 300, 400, 500;	// Hellmaw Card
+	callsub S_Card, 63234, 0, 1, 2, 3, 3, 3, 23, 1, 2, 3, 4, 5, 149, 50, 100, 150, 200, 250;	// Poacher Trapper Card
+	callsub S_Card, 63235, 4, 1, 2, 3, 3, 3, 5, 1, 2, 3, 3, 3, 129, 500, 1000, 1500, 2000, 2500;	// Rook Card
+	callsub S_Card, 63236, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 103, 2, 3, 5, 6, 8;	// Furrow Card
 	callsub S_Card, 63237, 5, 1, 2, 3, 3, 3, 40, 2, 3, 5, 6, 8;	// Hoarder Card
 	callsub S_Card, 63238, 28, 1, 2, 3, 3, 3, 35, 1, 2, 3, 4, 5, 80, 2, 3, 5, 6, 8;	// Thornmother Card
 	callsub S_Card, 63239, 1, 1, 2, 2, 2, 2, 30, 1, 2, 3, 4, 5;	// Snow Hare Card
-	callsub S_Card, 63240, 99, 1, 2, 3, 4, 5, 15, 1, 2, 3, 4, 5;	// Frost Wisp Card
-	callsub S_Card, 63241, 0, 1, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 109, 1, 2, 3, 4, 5;	// Ridge Ape Card
-	callsub S_Card, 63242, 2, 1, 2, 3, 3, 3, 109, 2, 4, 6, 8, 10;	// Whiteface Card
-	callsub S_Card, 63243, 143, 50, 100, 150, 200, 250, 91, 2, 4, 6, 8, 10;	// Rimecoil Card
+	callsub S_Card, 63240, 100, 1, 2, 3, 4, 5, 15, 1, 2, 3, 4, 5;	// Frost Wisp Card
+	callsub S_Card, 63241, 0, 1, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 110, 1, 2, 3, 4, 5;	// Ridge Ape Card
+	callsub S_Card, 63242, 2, 1, 2, 3, 3, 3, 110, 2, 4, 6, 8, 10;	// Whiteface Card
+	callsub S_Card, 63243, 144, 50, 100, 150, 200, 250, 91, 2, 4, 6, 8, 10;	// Rimecoil Card
 	callsub S_Card, 63244, 13, 1, 2, 3, 4, 5, 53, 2, 3, 5, 6, 8;	// Reedcutter Card
-	callsub S_Card, 63245, 28, 1, 2, 3, 4, 4, 102, 2, 4, 6, 8, 10;	// Shrineback Card
-	callsub S_Card, 63246, 0, 1, 2, 2, 2, 2, 50, 2, 3, 5, 6, 8, 173, 1, 2, 3, 4, 5;	// Vashk Card
-	callsub S_Card, 63247, 30, 1, 2, 3, 4, 5, 110, 1, 2, 3, 4, 5;	// Shroud Moth Card
-	callsub S_Card, 63248, 0, 1, 2, 2, 2, 2, 50, 1, 2, 3, 4, 5, 138, 50, 100, 150, 200, 250;	// Hangman Card
-	callsub S_Card, 63249, 108, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 4, 30, 1, 2, 3, 4, 5;	// Restless Bones Card
-	callsub S_Card, 63250, 8, 1, 2, 3, 4, 5, 2, 1, 2, 3, 3, 3, 131, 500, 1000, 1500, 2000, 2500;	// Gallows Warden Card
+	callsub S_Card, 63245, 28, 1, 2, 3, 4, 4, 103, 2, 4, 6, 8, 10;	// Shrineback Card
+	callsub S_Card, 63246, 0, 1, 2, 2, 2, 2, 50, 2, 3, 5, 6, 8, 174, 1, 2, 3, 4, 5;	// Vashk Card
+	callsub S_Card, 63247, 30, 1, 2, 3, 4, 5, 111, 1, 2, 3, 4, 5;	// Shroud Moth Card
+	callsub S_Card, 63248, 0, 1, 2, 2, 2, 2, 50, 1, 2, 3, 4, 5, 139, 50, 100, 150, 200, 250;	// Hangman Card
+	callsub S_Card, 63249, 109, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 4, 30, 1, 2, 3, 4, 5;	// Restless Bones Card
+	callsub S_Card, 63250, 8, 1, 2, 3, 4, 5, 2, 1, 2, 3, 3, 3, 132, 500, 1000, 1500, 2000, 2500;	// Gallows Warden Card
 	callsub S_Card, 63251, 13, 3, 6, 9, 12, 15, 59, 1, 2, 3, 4, 5;	// Cairn Hound Card
-	callsub S_Card, 63252, 28, 1, 2, 3, 4, 5, 108, 2, 3, 4, 5, 6, 8, 1, 2, 3, 4, 5;	// Cutdown Hulk Card
+	callsub S_Card, 63252, 28, 1, 2, 3, 4, 5, 109, 2, 3, 4, 5, 6, 8, 1, 2, 3, 4, 5;	// Cutdown Hulk Card
 	callsub S_Card, 63253, 3, 1, 2, 3, 4, 4, 95, 2, 3, 5, 6, 8, 25, -1, -2, -3, -4, -5;	// Heath Hexer Card
-	callsub S_Card, 63254, 8, 2, 3, 4, 5, 6, 2, 1, 2, 3, 4, 4, 101, 2, 3, 4, 5, 6, 131, 1000, 2000, 3000, 4000, 5000;	// Thrice-Hanged Jack Card
-	callsub S_Card, 63255, 104, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 4, 30, 2, 3, 4, 5, 6;	// Clinging Shade Card
+	callsub S_Card, 63254, 8, 2, 3, 4, 5, 6, 2, 1, 2, 3, 4, 4, 102, 2, 3, 4, 5, 6, 132, 1000, 2000, 3000, 4000, 5000;	// Thrice-Hanged Jack Card
+	callsub S_Card, 63255, 105, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 4, 30, 2, 3, 4, 5, 6;	// Clinging Shade Card
 	callsub S_Card, 63256, 1, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 21, 1, 2, 3, 3, 3;	// Mourning Imp Card
 	callsub S_Card, 63257, 8, 1, 2, 3, 4, 5, 40, 2, 3, 5, 6, 8;	// Grief-Eater Card
 	callsub S_Card, 63258, 13, 3, 5, 8, 10, 13, 20, 2, 3, 4, 5, 6;	// Driverless Courser Card
-	callsub S_Card, 63259, 3, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 5, 134, 500, 1000, 1500, 2000, 2500;	// Pale Keener Card
-	callsub S_Card, 63260, 101, 2, 3, 5, 6, 8, 108, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 14, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 4;	// The Toll-Taker Card
+	callsub S_Card, 63259, 3, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 5, 135, 500, 1000, 1500, 2000, 2500;	// Pale Keener Card
+	callsub S_Card, 63260, 102, 2, 3, 5, 6, 8, 109, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 14, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 4;	// The Toll-Taker Card
 	callsub S_Card, 63261, 13, 3, 6, 9, 12, 15, 50, 1, 2, 3, 4, 5;	// Sandsworn Blade Card
 	callsub S_Card, 63262, 4, 1, 2, 3, 4, 4, 24, 2, 3, 4, 5, 6, 21, 1, 2, 3, 4, 5;	// Sandsworn Archer Card
-	callsub S_Card, 63263, 8, 1, 2, 3, 4, 5, 2, 1, 2, 3, 3, 3, 137, 500, 1000, 1500, 2000, 2500;	// Deaf Drowned Card
-	callsub S_Card, 63264, 28, 1, 2, 3, 4, 5, 109, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Bone Angler Card
+	callsub S_Card, 63263, 8, 1, 2, 3, 4, 5, 2, 1, 2, 3, 3, 3, 138, 500, 1000, 1500, 2000, 2500;	// Deaf Drowned Card
+	callsub S_Card, 63264, 28, 1, 2, 3, 4, 5, 110, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Bone Angler Card
 	callsub S_Card, 63265, 8, 1, 2, 3, 4, 5, 28, 2, 4, 6, 8, 9, 32, 1, 2, 3, 4, 5;	// Breaker Brute Card
 	callsub S_Card, 63266, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 26, -1, -2, -3, -4, -5, 59, 1, 2, 3, 4, 5;	// Captain Hark Card
-	callsub S_Card, 63267, 103, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 4, 30, 2, 3, 4, 5, 6;	// Burning Debt Card
-	callsub S_Card, 63268, 8, 1, 2, 3, 4, 5, 5, 1, 2, 3, 4, 5, 137, 500, 1000, 1500, 2000, 2500;	// Grinning Lackey Card
+	callsub S_Card, 63267, 104, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 4, 30, 2, 3, 4, 5, 6;	// Burning Debt Card
+	callsub S_Card, 63268, 8, 1, 2, 3, 4, 5, 5, 1, 2, 3, 4, 5, 138, 500, 1000, 1500, 2000, 2500;	// Grinning Lackey Card
 	callsub S_Card, 63269, 3, 1, 2, 3, 4, 4, 95, 2, 4, 6, 8, 9, 25, -1, -2, -3, -4, -5;	// Candle Reader Card
-	callsub S_Card, 63270, 28, 1, 2, 3, 4, 5, 106, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Crypt Bailiff Card
+	callsub S_Card, 63270, 28, 1, 2, 3, 4, 5, 107, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Crypt Bailiff Card
 	callsub S_Card, 63271, 13, 3, 6, 9, 12, 15, 20, 2, 3, 4, 5, 6;	// Headless Usher Card
 	callsub S_Card, 63272, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5, 27, -1, -2, -3, -4, -5;	// The Black Broker Card
-	callsub S_Card, 63273, 8, 1, 2, 3, 4, 5, 105, 2, 3, 4, 5, 6, 2, 1, 2, 3, 3, 3;	// Pardoned Pilgrim Card
+	callsub S_Card, 63273, 8, 1, 2, 3, 4, 5, 106, 2, 3, 4, 5, 6, 2, 1, 2, 3, 3, 3;	// Pardoned Pilgrim Card
 	callsub S_Card, 63274, 3, 1, 2, 3, 4, 4, 97, 2, 3, 5, 6, 8, 26, -1, -2, -3, -3, -3;	// Pardoned Chorister Card
 	callsub S_Card, 63275, 13, 3, 6, 9, 12, 15, 51, 1, 2, 3, 4, 5;	// Pardoned Blade Card
-	callsub S_Card, 63276, 101, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5;	// Condemned Pair Card
+	callsub S_Card, 63276, 102, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5;	// Condemned Pair Card
 	callsub S_Card, 63277, 13, 3, 6, 9, 12, 15, 48, 2, 3, 4, 5, 6;	// Condemned Butcher Card
-	callsub S_Card, 63278, 8, 2, 3, 4, 5, 6, 6, 1, 2, 3, 3, 3, 105, 2, 3, 4, 5, 6, 101, 2, 3, 4, 5, 6;	// The False Chooser Card
-	callsub S_Card, 63279, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 103, 2, 4, 6, 8, 10;	// Pyrehowl Card
-	callsub S_Card, 63280, 8, 1, 2, 3, 4, 5, 110, 2, 3, 4, 5, 6, 1, 1, 2, 3, 3, 3;	// Cloudmane Cub Card
-	callsub S_Card, 63281, 110, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 30, 2, 3, 4, 5, 6;	// Driftpetal Moth Card
-	callsub S_Card, 63282, 3, 1, 2, 3, 4, 4, 100, 2, 3, 5, 6, 8, 27, -1, -2, -3, -4, -5;	// Updraft Heron Card
+	callsub S_Card, 63278, 8, 2, 3, 4, 5, 6, 6, 1, 2, 3, 3, 3, 106, 2, 3, 4, 5, 6, 102, 2, 3, 4, 5, 6;	// The False Chooser Card
+	callsub S_Card, 63279, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 104, 2, 4, 6, 8, 10;	// Pyrehowl Card
+	callsub S_Card, 63280, 8, 1, 2, 3, 4, 5, 111, 2, 3, 4, 5, 6, 1, 1, 2, 3, 3, 3;	// Cloudmane Cub Card
+	callsub S_Card, 63281, 111, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 30, 2, 3, 4, 5, 6;	// Driftpetal Moth Card
+	callsub S_Card, 63282, 3, 1, 2, 3, 4, 4, 101, 2, 3, 5, 6, 8, 27, -1, -2, -3, -4, -5;	// Updraft Heron Card
 	callsub S_Card, 63283, 8, 1, 2, 3, 4, 5, 1, 1, 2, 3, 4, 5, 21, 1, 2, 3, 4, 4;	// Skymare Card
-	callsub S_Card, 63284, 28, 1, 2, 3, 4, 5, 102, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Brinkhorn Ram Card
-	callsub S_Card, 63285, 110, 2, 4, 6, 8, 10, 106, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// The Unmoored Card
+	callsub S_Card, 63284, 28, 1, 2, 3, 4, 5, 103, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Brinkhorn Ram Card
+	callsub S_Card, 63285, 111, 2, 4, 6, 8, 10, 107, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// The Unmoored Card
 	callsub S_Card, 63286, 13, 4, 7, 11, 14, 18, 85, 2, 3, 4, 5, 6;	// Boltfeather Card
-	callsub S_Card, 63287, 8, 2, 3, 4, 5, 6, 2, 1, 2, 3, 4, 4, 137, 500, 1000, 1500, 2000, 2500;	// Skerry Ogre Card
-	callsub S_Card, 63288, 3, 1, 2, 3, 4, 5, 100, 2, 4, 6, 8, 9, 25, -1, -2, -3, -4, -5;	// Storm Scrivener Card
-	callsub S_Card, 63289, 8, 1, 2, 3, 4, 5, 102, 1, 2, 3, 4, 5, 5, 1, 2, 3, 4, 4;	// Screeborer Card
-	callsub S_Card, 63290, 28, 1, 2, 3, 4, 5, 110, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Boltstone Brute Card
+	callsub S_Card, 63287, 8, 2, 3, 4, 5, 6, 2, 1, 2, 3, 4, 4, 138, 500, 1000, 1500, 2000, 2500;	// Skerry Ogre Card
+	callsub S_Card, 63288, 3, 1, 2, 3, 4, 5, 101, 2, 4, 6, 8, 9, 25, -1, -2, -3, -4, -5;	// Storm Scrivener Card
+	callsub S_Card, 63289, 8, 1, 2, 3, 4, 5, 103, 1, 2, 3, 4, 5, 5, 1, 2, 3, 4, 4;	// Screeborer Card
+	callsub S_Card, 63290, 28, 1, 2, 3, 4, 5, 111, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Boltstone Brute Card
 	callsub S_Card, 63291, 13, 3, 6, 9, 12, 15, 20, 2, 3, 5, 6, 7;	// Riven Jotun Card
-	callsub S_Card, 63292, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 122, 1, 2, 3, 4, 5;	// Hollowhorn Card
-	callsub S_Card, 63293, 8, 1, 2, 3, 4, 5, 109, 2, 3, 4, 5, 6, 0, 1, 2, 3, 3, 3;	// Frostfoal Card
-	callsub S_Card, 63294, 109, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 132, 300, 600, 900, 1200, 1500;	// Glimmerdrift Card
-	callsub S_Card, 63295, 3, 1, 2, 3, 4, 4, 99, 2, 3, 5, 6, 8, 27, -1, -2, -3, -4, -5;	// Hoarhorn Card
-	callsub S_Card, 63296, 4, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 132, 500, 1000, 1500, 2000, 2500;	// Snowbell Angler Card
-	callsub S_Card, 63297, 28, 1, 2, 3, 4, 5, 109, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Avalanche Ape Card
-	callsub S_Card, 63298, 8, 2, 3, 4, 5, 6, 132, 1000, 2000, 3000, 4000, 5000, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// The Coldest Guest Card
+	callsub S_Card, 63292, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 123, 1, 2, 3, 4, 5;	// Hollowhorn Card
+	callsub S_Card, 63293, 8, 1, 2, 3, 4, 5, 110, 2, 3, 4, 5, 6, 0, 1, 2, 3, 3, 3;	// Frostfoal Card
+	callsub S_Card, 63294, 110, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 133, 300, 600, 900, 1200, 1500;	// Glimmerdrift Card
+	callsub S_Card, 63295, 3, 1, 2, 3, 4, 4, 100, 2, 3, 5, 6, 8, 27, -1, -2, -3, -4, -5;	// Hoarhorn Card
+	callsub S_Card, 63296, 4, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 133, 500, 1000, 1500, 2000, 2500;	// Snowbell Angler Card
+	callsub S_Card, 63297, 28, 1, 2, 3, 4, 5, 110, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Avalanche Ape Card
+	callsub S_Card, 63298, 8, 2, 3, 4, 5, 6, 133, 1000, 2000, 3000, 4000, 5000, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// The Coldest Guest Card
 	callsub S_Card, 63299, 8, 1, 2, 3, 4, 5, 5, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5;	// Vault Pilferer Card
 	callsub S_Card, 63300, 13, 4, 7, 11, 14, 18, 20, 2, 3, 4, 5, 6;	// Gnashing Heirloom Card
 	callsub S_Card, 63301, 3, 1, 2, 3, 4, 4, 95, 2, 3, 5, 6, 8, 25, -1, -2, -3, -4, -5;	// Keyhole Sentry Card
-	callsub S_Card, 63302, 101, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 2, 1, 2, 3, 4, 4;	// Gluttonous Coffer Card
-	callsub S_Card, 63303, 28, 1, 2, 3, 4, 5, 106, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Halberd Reeve Card
-	callsub S_Card, 63304, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 120, 1, 2, 3, 4, 5;	// The Armsbearer Card
+	callsub S_Card, 63302, 102, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 2, 1, 2, 3, 4, 4;	// Gluttonous Coffer Card
+	callsub S_Card, 63303, 28, 1, 2, 3, 4, 5, 107, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Halberd Reeve Card
+	callsub S_Card, 63304, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 121, 1, 2, 3, 4, 5;	// The Armsbearer Card
 	callsub S_Card, 63305, 6, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5;	// Dying Star Card
 	callsub S_Card, 63306, 8, 1, 2, 3, 4, 5, 4, 1, 2, 3, 4, 5, 24, 1, 2, 3, 4, 5;	// Hearsay Raven Card
 	callsub S_Card, 63307, 3, 1, 2, 3, 4, 4, 97, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 4;	// Runewheel Card
-	callsub S_Card, 63308, 3, 1, 2, 3, 4, 5, 98, 2, 3, 5, 6, 8, 134, 500, 1000, 1500, 2000, 2500;	// Unread Fate Card
+	callsub S_Card, 63308, 3, 1, 2, 3, 4, 5, 98, 2, 3, 5, 6, 8, 135, 500, 1000, 1500, 2000, 2500;	// Unread Fate Card
 	callsub S_Card, 63309, 13, 4, 7, 11, 14, 18, 49, 2, 3, 4, 5, 6;	// Oathfang Card
 	callsub S_Card, 63310, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// The Seat-Taker Card
-	callsub S_Card, 63311, 110, 2, 4, 6, 8, 10, 33, 1, 2, 3, 4, 5, 37, 1, 2, 3, 4, 5;	// Skyrender Card
+	callsub S_Card, 63311, 111, 2, 4, 6, 8, 10, 33, 1, 2, 3, 4, 5, 37, 1, 2, 3, 4, 5;	// Skyrender Card
 	callsub S_Card, 63312, 13, 4, 7, 11, 14, 18, 50, 2, 3, 4, 5, 6;	// Nameless Blade Card
-	callsub S_Card, 63313, 28, 1, 2, 3, 4, 5, 103, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Nameless Hammer Card
+	callsub S_Card, 63313, 28, 1, 2, 3, 4, 5, 104, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Nameless Hammer Card
 	callsub S_Card, 63314, 4, 1, 2, 3, 4, 4, 24, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 4;	// Nameless Bow Card
-	callsub S_Card, 63315, 102, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 133, 500, 1000, 1500, 2000, 2500;	// Nameless Flask Card
-	callsub S_Card, 63316, 8, 1, 2, 3, 4, 5, 103, 2, 3, 4, 5, 6, 2, 1, 2, 3, 3, 3;	// Nameless Shield Card
-	callsub S_Card, 63317, 4, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 137, 500, 1000, 1500, 2000, 2500;	// Forge Hand Card
+	callsub S_Card, 63315, 103, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 134, 500, 1000, 1500, 2000, 2500;	// Nameless Flask Card
+	callsub S_Card, 63316, 8, 1, 2, 3, 4, 5, 104, 2, 3, 4, 5, 6, 2, 1, 2, 3, 3, 3;	// Nameless Shield Card
+	callsub S_Card, 63317, 4, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 138, 500, 1000, 1500, 2000, 2500;	// Forge Hand Card
 	callsub S_Card, 63318, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Piecework Card
-	callsub S_Card, 63319, 28, 2, 3, 4, 5, 6, 101, 2, 3, 4, 5, 6, 8, 1, 2, 3, 4, 5;	// Slain Templar Card
-	callsub S_Card, 63320, 37, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5, 135, 500, 1000, 1500, 2000, 2500;	// Slain Dancer Card
+	callsub S_Card, 63319, 28, 2, 3, 4, 5, 6, 102, 2, 3, 4, 5, 6, 8, 1, 2, 3, 4, 5;	// Slain Templar Card
+	callsub S_Card, 63320, 37, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5, 136, 500, 1000, 1500, 2000, 2500;	// Slain Dancer Card
 	callsub S_Card, 63321, 3, 1, 2, 3, 4, 4, 25, -1, -2, -3, -4, -5, 8, 1, 2, 3, 4, 4;	// Slain Piper Card
 	callsub S_Card, 63322, 15, 4, 7, 11, 14, 18, 62, 2, 3, 4, 5, 6;	// Slain Warlock Card
-	callsub S_Card, 63323, 101, 2, 3, 5, 6, 8, 30, 2, 3, 4, 5, 6, 128, 500, 1000, 1500, 2000, 2500;	// Slain Cutthroat Card
+	callsub S_Card, 63323, 102, 2, 3, 5, 6, 8, 30, 2, 3, 4, 5, 6, 129, 500, 1000, 1500, 2000, 2500;	// Slain Cutthroat Card
 	callsub S_Card, 63324, 8, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3, 28, 1, 2, 3, 4, 5;	// Slain Outrider Card
 	callsub S_Card, 63325, 6, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5;	// The Third Bench Card
 	callsub S_Card, 63326, 13, 4, 7, 11, 14, 18, 26, -1, -2, -3, -4, -4;	// Misforged Reaver Card
-	callsub S_Card, 63327, 103, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5, 127, 500, 1000, 1500, 2000, 2500;	// Misforged Flenser Card
+	callsub S_Card, 63327, 104, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5, 128, 500, 1000, 1500, 2000, 2500;	// Misforged Flenser Card
 	callsub S_Card, 63328, 95, 2, 3, 4, 5, 6, 4, 1, 2, 3, 4, 4;	// Cinder Hoop Card
-	callsub S_Card, 63329, 8, 1, 2, 3, 4, 5, 103, 1, 2, 3, 4, 5;	// Misforged Maw Card
+	callsub S_Card, 63329, 8, 1, 2, 3, 4, 5, 104, 1, 2, 3, 4, 5;	// Misforged Maw Card
 	callsub S_Card, 63330, 37, 1, 2, 3, 4, 4, 1, 1, 2, 3, 4, 4, 8, 1, 2, 3, 3, 3;	// Coalpaw Card
-	callsub S_Card, 63331, 28, 2, 3, 5, 6, 8, 103, 2, 3, 4, 5, 6, 129, 500, 1000, 1500, 2000, 2500;	// Walking Crucible Card
+	callsub S_Card, 63331, 28, 2, 3, 5, 6, 8, 104, 2, 3, 4, 5, 6, 130, 500, 1000, 1500, 2000, 2500;	// Walking Crucible Card
 	callsub S_Card, 63332, 14, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 4, 26, -1, -2, -3, -4, -5;	// The Last Order Card
-	callsub S_Card, 63333, 1, 1, 2, 3, 4, 4, 30, 2, 3, 5, 6, 8, 110, 2, 3, 5, 6, 8;	// Spirewing Card
+	callsub S_Card, 63333, 1, 1, 2, 3, 4, 4, 30, 2, 3, 5, 6, 8, 111, 2, 3, 5, 6, 8;	// Spirewing Card
 	callsub S_Card, 63334, 2, 1, 2, 2, 2, 2, 7, 30, 60, 90, 120, 150, 42, 10, 20, 30, 40, 50;	// Bitter Leech Card
-	callsub S_Card, 63335, 2, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 107, 2, 4, 6, 8, 10;	// Deepdrinker Card
+	callsub S_Card, 63335, 2, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 108, 2, 4, 6, 8, 10;	// Deepdrinker Card
 	callsub S_Card, 63336, 6, 1, 1, 1, 1, 1, 59, 1, 2, 3, 4, 5, 71, 1, 2, 3, 4, 5, 51, 1, 2, 3, 4, 5, 63, 1, 2, 3, 4, 5;	// Last Vizier Card
 	callsub S_Card, 63337, 2, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5;	// Forge Drudge Card
 	callsub S_Card, 63338, 26, -1, -2, -3, -4, -5, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// Ironmaul Card
@@ -1115,126 +1116,127 @@ OnInit:
 	callsub S_Card, 63341, 2, 1, 2, 2, 2, 2, 80, 2, 4, 6, 8, 10;	// Briarking Hob Card
 	callsub S_Card, 63342, 14, 1, 2, 3, 3, 3, 16, 1, 2, 3, 3, 3;	// Heartrot Leech Card
 	callsub S_Card, 63343, 14, 1, 2, 3, 4, 5;	// Warboss Grukk Card
+	callsub S_Card, 63344, 3, 1, 2, 3, 3, 3, 99, 1, 2, 3, 4, 5, 100, 1, 2, 3, 4, 5;	// Mire Hag Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
-	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 144, 150, 300, 450, 600, 750;	// Grave Spore Card
-	callsub S_Card, 63789, 30, 2, 4, 6, 8, 10, 104, 2, 3, 5, 6, 8;	// Wisp Card
+	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 145, 150, 300, 450, 600, 750;	// Grave Spore Card
+	callsub S_Card, 63789, 30, 2, 4, 6, 8, 10, 105, 2, 3, 5, 6, 8;	// Wisp Card
 	callsub S_Card, 63790, 87, 3, 6, 9, 12, 15;	// Ghost Wolf Card
 	callsub S_Card, 63791, 1, 1, 2, 3, 4, 4, 30, 1, 2, 3, 4, 5;	// Pumpkin Wraith Card
-	callsub S_Card, 63792, 13, 2, 4, 6, 8, 10, 142, 150, 300, 450, 600, 750;	// Hollow Elder Card
+	callsub S_Card, 63792, 13, 2, 4, 6, 8, 10, 143, 150, 300, 450, 600, 750;	// Hollow Elder Card
 	callsub S_Card, 63793, 10, 1, 2, 3, 4, 5, 45, 1, 2, 3, 4, 5;	// Weeping Maiden Card
 	callsub S_Card, 63794, 85, 3, 6, 9, 12, 15;	// Jack-o'-Lurker Card
 	callsub S_Card, 63795, 75, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Hanging Tree Card
 	callsub S_Card, 63796, 5, 1, 2, 3, 4, 5, 31, 1, 2, 3, 4, 5;	// Lantern Ghost Card
 	callsub S_Card, 63797, 1, 1, 2, 3, 3, 3, 21, 1, 2, 3, 4, 5;	// Night Mare Card
 	callsub S_Card, 63798, 2, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Forest Wraith Card
-	callsub S_Card, 63799, 134, 600, 1200, 1800, 2400, 3000, 131, 600, 1200, 1800, 2400, 3000, 29, 1, 2, 3, 4, 5;	// Wailing Banshee Card
-	callsub S_Card, 63800, 131, 1000, 2000, 3000, 4000, 5000, 96, 1, 2, 3, 4, 5;	// Hollow King Card
+	callsub S_Card, 63799, 135, 600, 1200, 1800, 2400, 3000, 132, 600, 1200, 1800, 2400, 3000, 29, 1, 2, 3, 4, 5;	// Wailing Banshee Card
+	callsub S_Card, 63800, 132, 1000, 2000, 3000, 4000, 5000, 96, 1, 2, 3, 4, 5;	// Hollow King Card
 	callsub S_Card, 63801, 8, 1, 2, 3, 4, 5, 11, 5, 10, 15, 20, 25, 42, 3, 6, 9, 12, 15, 43, 3, 6, 9, 12, 15, 44, 3, 6, 9, 12, 15;	// Dew Slime Card
 	callsub S_Card, 63802, 5, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5, 31, 1, 2, 3, 3, 3;	// Clover Grub Card
 	callsub S_Card, 63803, 73, 3, 6, 9, 12, 15, 81, 3, 6, 9, 12, 15, 7, 50, 100, 150, 200, 250;	// Hedge Piglet Card
-	callsub S_Card, 63804, 30, 2, 3, 5, 6, 8, 110, 3, 5, 8, 10, 13, 150, 100, 200, 300, 400, 500;	// Dust Moth Card
+	callsub S_Card, 63804, 30, 2, 3, 5, 6, 8, 111, 3, 5, 8, 10, 13, 151, 100, 200, 300, 400, 500;	// Dust Moth Card
 	callsub S_Card, 63805, 10, 2, 3, 4, 5, 6, 12, 4, 8, 12, 16, 20, 1, 1, 2, 2, 2, 2;	// Brook Toad Card
 	callsub S_Card, 63806, 28, 1, 2, 3, 4, 4, 35, 2, 3, 5, 6, 8, 7, 30, 60, 90, 120, 150;	// Thornback Beetle Card
-	callsub S_Card, 63807, 13, 2, 4, 6, 8, 10, 144, 150, 300, 450, 600, 750;	// Nettle Wasp Card
-	callsub S_Card, 63808, 1, 1, 2, 3, 3, 3, 4, 1, 2, 3, 3, 3, 214, 1, 2, 3, 4, 5;	// Roadside Cutpurse Card
-	callsub S_Card, 63809, 114, 3, 5, 8, 10, 13, 13, 1, 2, 3, 4, 5;	// Burrow Mole Card
+	callsub S_Card, 63807, 13, 2, 4, 6, 8, 10, 145, 150, 300, 450, 600, 750;	// Nettle Wasp Card
+	callsub S_Card, 63808, 1, 1, 2, 3, 3, 3, 4, 1, 2, 3, 3, 3, 215, 1, 2, 3, 4, 5;	// Roadside Cutpurse Card
+	callsub S_Card, 63809, 115, 3, 5, 8, 10, 13, 13, 1, 2, 3, 4, 5;	// Burrow Mole Card
 	callsub S_Card, 63810, 1, 1, 2, 3, 4, 4, 21, 1, 2, 3, 4, 5;	// Grove Monkey Card
-	callsub S_Card, 63811, 107, 4, 7, 11, 14, 18, 155, 100, 200, 300, 400, 500, 28, 1, 2, 2, 2, 2;	// Briar Spider Card
+	callsub S_Card, 63811, 108, 4, 7, 11, 14, 18, 156, 100, 200, 300, 400, 500, 28, 1, 2, 2, 2, 2;	// Briar Spider Card
 	callsub S_Card, 63812, 37, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5, 1, 1, 2, 3, 4, 5, 31, 1, 2, 3, 4, 5;	// Lucky Hare Card
 	callsub S_Card, 63813, 8, 2, 3, 5, 6, 8, 2, 1, 2, 3, 4, 4, 28, 1, 2, 3, 4, 5;	// Old Tusker Card
 	callsub S_Card, 63814, 79, 3, 6, 9, 12, 15, 30, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5;	// Briar Matron Card
-	callsub S_Card, 63815, 133, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 3, 3, 7, 30, 60, 90, 120, 150;	// Capspore Card
-	callsub S_Card, 63816, 107, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Rot Roach Card
-	callsub S_Card, 63817, 8, 1, 2, 3, 4, 5, 102, 2, 4, 6, 8, 10, 28, 1, 2, 2, 2, 2;	// Mosshopper Card
+	callsub S_Card, 63815, 134, 600, 1200, 1800, 2400, 3000, 28, 1, 2, 3, 3, 3, 7, 30, 60, 90, 120, 150;	// Capspore Card
+	callsub S_Card, 63816, 108, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8;	// Rot Roach Card
+	callsub S_Card, 63817, 8, 1, 2, 3, 4, 5, 103, 2, 4, 6, 8, 10, 28, 1, 2, 2, 2, 2;	// Mosshopper Card
 	callsub S_Card, 63818, 4, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2, 17, 1, 2, 3, 4, 5;	// Nutthief Card
-	callsub S_Card, 63819, 13, 2, 3, 5, 6, 8, 3, 1, 2, 2, 2, 2, 146, 150, 300, 450, 600, 750;	// Glowfly Card
+	callsub S_Card, 63819, 13, 2, 3, 5, 6, 8, 3, 1, 2, 2, 2, 2, 147, 150, 300, 450, 600, 750;	// Glowfly Card
 	callsub S_Card, 63820, 56, 3, 6, 9, 12, 15, 13, 1, 2, 3, 4, 5;	// Rootworm Card
-	callsub S_Card, 63821, 80, 4, 7, 11, 14, 18, 29, 1, 2, 3, 4, 5, 156, 100, 200, 300, 400, 500;	// Shriekroot Card
-	callsub S_Card, 63822, 7, 80, 160, 240, 320, 400, 28, 1, 2, 3, 3, 3, 159, 100, 200, 300, 400, 500;	// Bloomtrap Card
+	callsub S_Card, 63821, 80, 4, 7, 11, 14, 18, 29, 1, 2, 3, 4, 5, 157, 100, 200, 300, 400, 500;	// Shriekroot Card
+	callsub S_Card, 63822, 7, 80, 160, 240, 320, 400, 28, 1, 2, 3, 3, 3, 160, 100, 200, 300, 400, 500;	// Bloomtrap Card
 	callsub S_Card, 63823, 13, 1, 2, 3, 4, 5, 42, 10, 20, 30, 40, 50;	// Hollow Bat Card
 	callsub S_Card, 63824, 28, 1, 2, 3, 4, 5, 33, 4, 7, 11, 14, 18, 7, 50, 100, 150, 200, 250;	// Pearl Snail Card
-	callsub S_Card, 63825, 101, 3, 6, 9, 12, 15, 30, 2, 3, 5, 6, 8, 42, 10, 20, 30, 40, 50;	// Bloodwing Card
-	callsub S_Card, 63826, 135, 1000, 2000, 3000, 4000, 5000, 3, 1, 2, 3, 4, 4, 25, -1, -2, -3, -4, -5, 157, 100, 200, 300, 400, 500;	// Glowfly Queen Card
+	callsub S_Card, 63825, 102, 3, 6, 9, 12, 15, 30, 2, 3, 5, 6, 8, 42, 10, 20, 30, 40, 50;	// Bloodwing Card
+	callsub S_Card, 63826, 136, 1000, 2000, 3000, 4000, 5000, 3, 1, 2, 3, 4, 4, 25, -1, -2, -3, -4, -5, 158, 100, 200, 300, 400, 500;	// Glowfly Queen Card
 	callsub S_Card, 63827, 38, 1000, 2000, 3000, 4000, 5000, 8, 1, 2, 3, 4, 5;	// Brood Worker Card
-	callsub S_Card, 63828, 59, 3, 6, 9, 12, 15, 144, 100, 200, 300, 400, 500;	// Corpse Bloom Card
+	callsub S_Card, 63828, 59, 3, 6, 9, 12, 15, 145, 100, 200, 300, 400, 500;	// Corpse Bloom Card
 	callsub S_Card, 63829, 0, 1, 2, 3, 4, 4, 28, 1, 2, 3, 4, 5;	// Brood Soldier Card
 	callsub S_Card, 63830, 40, 3, 5, 8, 10, 13, 2, 1, 2, 3, 3, 3, 11, 3, 5, 8, 10, 13;	// Brood Nurse Card
 	callsub S_Card, 63831, 18, 2, 3, 4, 5, 6, 20, 2, 4, 6, 8, 10;	// Dead Delver Card
 	callsub S_Card, 63832, 30, 2, 3, 5, 6, 8, 73, 2, 4, 6, 8, 10;	// Root Lurker Card
-	callsub S_Card, 63833, 128, 600, 1200, 1800, 2400, 3000, 4, 1, 2, 3, 3, 3, 28, 1, 2, 3, 3, 3;	// Carrion Fly Card
-	callsub S_Card, 63834, 29, 1, 2, 3, 4, 5, 102, 3, 6, 9, 12, 15, 8, 2, 3, 4, 5, 6, 2, 1, 2, 3, 3, 3;	// Amber Egg Sac Card
-	callsub S_Card, 63835, 113, 3, 5, 8, 10, 13, 13, 2, 3, 5, 6, 8;	// Delver Foreman Card
-	callsub S_Card, 63836, 8, 2, 3, 4, 5, 6, 10, 2, 3, 4, 5, 6, 159, 100, 200, 300, 400, 500;	// Brood Queen Card
+	callsub S_Card, 63833, 129, 600, 1200, 1800, 2400, 3000, 4, 1, 2, 3, 3, 3, 28, 1, 2, 3, 3, 3;	// Carrion Fly Card
+	callsub S_Card, 63834, 29, 1, 2, 3, 4, 5, 103, 3, 6, 9, 12, 15, 8, 2, 3, 4, 5, 6, 2, 1, 2, 3, 3, 3;	// Amber Egg Sac Card
+	callsub S_Card, 63835, 114, 3, 5, 8, 10, 13, 13, 2, 3, 5, 6, 8;	// Delver Foreman Card
+	callsub S_Card, 63836, 8, 2, 3, 4, 5, 6, 10, 2, 3, 4, 5, 6, 160, 100, 200, 300, 400, 500;	// Brood Queen Card
 	callsub S_Card, 63837, 49, 3, 6, 9, 12, 15, 57, 3, 6, 9, 12, 15, 17, 1, 2, 3, 4, 5;	// Hill Wolf Card
 	callsub S_Card, 63838, 2, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Cave Bear Card
-	callsub S_Card, 63839, 133, 1000, 2000, 3000, 4000, 5000, 30, 2, 3, 5, 6, 8;	// Rock Adder Card
+	callsub S_Card, 63839, 134, 1000, 2000, 3000, 4000, 5000, 30, 2, 3, 5, 6, 8;	// Rock Adder Card
 	callsub S_Card, 63840, 1, 1, 2, 3, 3, 3, 5, 1, 2, 3, 4, 5;	// Scrub Raccoon Card
-	callsub S_Card, 63841, 17, 1, 2, 3, 4, 5, 110, 2, 4, 6, 8, 10, 4, 1, 2, 2, 2, 2;	// Crag Condor Card
-	callsub S_Card, 63842, 4, 1, 2, 3, 3, 3, 24, 2, 3, 4, 5, 6, 161, 3, 5, 8, 10, 13;	// Poacher Card
+	callsub S_Card, 63841, 17, 1, 2, 3, 4, 5, 111, 2, 4, 6, 8, 10, 4, 1, 2, 2, 2, 2;	// Crag Condor Card
+	callsub S_Card, 63842, 4, 1, 2, 3, 3, 3, 24, 2, 3, 4, 5, 6, 162, 3, 5, 8, 10, 13;	// Poacher Card
 	callsub S_Card, 63843, 28, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Cairn Golem Card
-	callsub S_Card, 63844, 13, 3, 5, 8, 10, 13, 4, 1, 2, 3, 4, 4, 146, 150, 300, 450, 600, 750;	// Poacher Chief Card
+	callsub S_Card, 63844, 13, 3, 5, 8, 10, 13, 4, 1, 2, 3, 4, 4, 147, 150, 300, 450, 600, 750;	// Poacher Chief Card
 	callsub S_Card, 63845, 14, 1, 2, 3, 4, 5, 8, 2, 3, 4, 5, 6, 73, 2, 4, 6, 8, 10;	// Old Greyback Card
-	callsub S_Card, 63846, 13, 2, 3, 5, 6, 8, 144, 150, 300, 450, 600, 750, 17, 1, 2, 3, 4, 5;	// Pale Newt Card
+	callsub S_Card, 63846, 13, 2, 3, 5, 6, 8, 145, 150, 300, 450, 600, 750, 17, 1, 2, 3, 4, 5;	// Pale Newt Card
 	callsub S_Card, 63847, 1, 1, 2, 3, 4, 4, 30, 1, 2, 3, 4, 5;	// Bog Rat Card
-	callsub S_Card, 63848, 135, 600, 1200, 1800, 2400, 3000, 10, 1, 2, 3, 4, 5, 3, 1, 2, 2, 2, 2;	// Moon Jelly Card
+	callsub S_Card, 63848, 136, 600, 1200, 1800, 2400, 3000, 10, 1, 2, 3, 4, 5, 3, 1, 2, 2, 2, 2;	// Moon Jelly Card
 	callsub S_Card, 63849, 77, 4, 7, 11, 14, 18, 28, 1, 2, 3, 4, 4;	// Silt Crab Card
-	callsub S_Card, 63850, 128, 600, 1200, 1800, 2400, 3000, 33, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5;	// Ink Squid Card
-	callsub S_Card, 63851, 91, 3, 6, 9, 12, 15, 18, 1, 2, 3, 4, 5, 100, 1, 2, 3, 4, 5;	// Gloom Eel Card
+	callsub S_Card, 63850, 129, 600, 1200, 1800, 2400, 3000, 33, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5;	// Ink Squid Card
+	callsub S_Card, 63851, 91, 3, 6, 9, 12, 15, 18, 1, 2, 3, 4, 5, 101, 1, 2, 3, 4, 5;	// Gloom Eel Card
 	callsub S_Card, 63852, 0, 1, 2, 3, 4, 4, 23, 1, 2, 3, 4, 5;	// Mire Kappa Card
-	callsub S_Card, 63853, 28, 1, 2, 3, 4, 5, 109, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5;	// Mossback Turtle Card
-	callsub S_Card, 63854, 3, 1, 2, 3, 3, 3, 176, 3, 5, 8, 10, 13, 179, 3, 5, 8, 10, 13;	// Fen Drake Card
-	callsub S_Card, 63855, 132, 1000, 2000, 3000, 4000, 5000, 3, 1, 2, 3, 3, 3, 10, 1, 2, 3, 4, 5;	// Snowdrop Jelly Card
-	callsub S_Card, 63856, 1, 1, 2, 3, 4, 4, 30, 1, 2, 3, 4, 5, 214, 1, 2, 3, 4, 5;	// Present Thief Card
+	callsub S_Card, 63853, 28, 1, 2, 3, 4, 5, 110, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5;	// Mossback Turtle Card
+	callsub S_Card, 63854, 3, 1, 2, 3, 3, 3, 177, 3, 5, 8, 10, 13, 180, 3, 5, 8, 10, 13;	// Fen Drake Card
+	callsub S_Card, 63855, 133, 1000, 2000, 3000, 4000, 5000, 3, 1, 2, 3, 3, 3, 10, 1, 2, 3, 4, 5;	// Snowdrop Jelly Card
+	callsub S_Card, 63856, 1, 1, 2, 3, 4, 4, 30, 1, 2, 3, 4, 5, 215, 1, 2, 3, 4, 5;	// Present Thief Card
 	callsub S_Card, 63857, 1, 1, 2, 3, 4, 4, 30, 1, 2, 3, 4, 5, 37, 1, 2, 3, 4, 5;	// Gingerbread Man Card
-	callsub S_Card, 63858, 2, 1, 2, 3, 4, 4, 8, 2, 3, 4, 5, 6, 109, 2, 3, 5, 6, 8;	// Frostback Yeti Card
+	callsub S_Card, 63858, 2, 1, 2, 3, 4, 4, 8, 2, 3, 4, 5, 6, 110, 2, 3, 5, 6, 8;	// Frostback Yeti Card
 	callsub S_Card, 63859, 3, 1, 2, 3, 3, 3, 39, 3, 5, 8, 10, 13;	// Frosted Cookie Card
-	callsub S_Card, 63860, 13, 3, 5, 8, 10, 13, 148, 150, 300, 450, 600, 750, 20, 2, 3, 5, 6, 8;	// Jack-in-the-Box Card
+	callsub S_Card, 63860, 13, 3, 5, 8, 10, 13, 149, 150, 300, 450, 600, 750, 20, 2, 3, 5, 6, 8;	// Jack-in-the-Box Card
 	callsub S_Card, 63861, 28, 1, 2, 3, 4, 5, 33, 3, 5, 8, 10, 13, 8, 1, 2, 3, 4, 5;	// Toy Soldier Card
 	callsub S_Card, 63862, 1, 1, 2, 3, 4, 4, 21, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5;	// Clockwork Doll Card
-	callsub S_Card, 63863, 110, 3, 5, 8, 10, 13, 8, 1, 2, 3, 4, 5, 99, 1, 2, 3, 4, 5;	// Blizzard Knight Card
-	callsub S_Card, 63864, 50, 3, 6, 9, 12, 15, 58, 3, 6, 9, 12, 15, 14, 1, 2, 3, 4, 5, 99, 1, 2, 3, 4, 5;	// Krampus Card
-	callsub S_Card, 63865, 2, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 99, 1, 2, 3, 4, 5;	// Wicked Snowman Card
+	callsub S_Card, 63863, 111, 3, 5, 8, 10, 13, 8, 1, 2, 3, 4, 5, 100, 1, 2, 3, 4, 5;	// Blizzard Knight Card
+	callsub S_Card, 63864, 50, 3, 6, 9, 12, 15, 58, 3, 6, 9, 12, 15, 14, 1, 2, 3, 4, 5, 100, 1, 2, 3, 4, 5;	// Krampus Card
+	callsub S_Card, 63865, 2, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 100, 1, 2, 3, 4, 5;	// Wicked Snowman Card
 	callsub S_Card, 63866, 0, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 39, 1, 2, 3, 4, 5;	// Patchwork Bear Card
-	callsub S_Card, 63867, 13, 3, 5, 8, 10, 13, 148, 150, 300, 450, 600, 750;	// Tomb Hopper Card
-	callsub S_Card, 63868, 8, 2, 3, 4, 5, 6, 109, 2, 4, 6, 8, 10, 1, 1, 2, 3, 3, 3;	// Drowned Prisoner Card
-	callsub S_Card, 63869, 3, 1, 2, 3, 3, 3, 181, 4, 8, 12, 16, 20, 180, 4, 8, 12, 16, 20;	// Funeral Puppet Card
+	callsub S_Card, 63867, 13, 3, 5, 8, 10, 13, 149, 150, 300, 450, 600, 750;	// Tomb Hopper Card
+	callsub S_Card, 63868, 8, 2, 3, 4, 5, 6, 110, 2, 4, 6, 8, 10, 1, 1, 2, 3, 3, 3;	// Drowned Prisoner Card
+	callsub S_Card, 63869, 3, 1, 2, 3, 3, 3, 182, 4, 8, 12, 16, 20, 181, 4, 8, 12, 16, 20;	// Funeral Puppet Card
 	callsub S_Card, 63870, 28, 1, 2, 3, 4, 5, 33, 3, 5, 8, 10, 13, 7, 50, 100, 150, 200, 250;	// Moonstone Sentinel Card
 	callsub S_Card, 63871, 3, 1, 2, 3, 3, 3, 39, 2, 4, 6, 8, 10, 10, 1, 2, 3, 4, 5;	// Moon Acolyte Card
-	callsub S_Card, 63872, 8, 1, 2, 3, 4, 5, 2, 1, 2, 3, 4, 4, 153, 100, 200, 300, 400, 500;	// Chained Mourner Card
+	callsub S_Card, 63872, 8, 1, 2, 3, 4, 5, 2, 1, 2, 3, 4, 4, 154, 100, 200, 300, 400, 500;	// Chained Mourner Card
 	callsub S_Card, 63873, 21, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5, 13, 2, 3, 5, 6, 8;	// Moon Fox Card
-	callsub S_Card, 63874, 103, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8, 95, 1, 2, 3, 4, 5;	// Foxfire Card
+	callsub S_Card, 63874, 104, 4, 8, 12, 16, 20, 30, 2, 3, 5, 6, 8, 95, 1, 2, 3, 4, 5;	// Foxfire Card
 	callsub S_Card, 63875, 31, 1, 2, 3, 4, 5, 1, 1, 2, 3, 4, 4;	// Masked Dancer Card
 	callsub S_Card, 63876, 28, 1, 2, 3, 4, 5, 8, 2, 3, 4, 5, 6, 75, 2, 3, 5, 6, 8;	// Lady's Sworn Card
 	callsub S_Card, 63877, 4, 1, 2, 3, 3, 3, 24, 2, 3, 4, 5, 6, 30, 1, 2, 3, 4, 5;	// Deadeye Warden Card
 	callsub S_Card, 63878, 3, 1, 2, 3, 3, 3, 4, 1, 2, 3, 3, 3, 25, -1, -2, -3, -4, -5;	// Moon Hermit Card
-	callsub S_Card, 63879, 8, 2, 3, 5, 6, 8, 28, 1, 2, 3, 4, 5, 101, 3, 5, 8, 10, 13, 108, 3, 5, 8, 10, 13;	// Crypt Warden Card
-	callsub S_Card, 63880, 8, 2, 3, 4, 5, 6, 28, 1, 2, 3, 4, 4, 102, 3, 5, 8, 10, 13;	// Dune Crawler Card
+	callsub S_Card, 63879, 8, 2, 3, 5, 6, 8, 28, 1, 2, 3, 4, 5, 102, 3, 5, 8, 10, 13, 109, 3, 5, 8, 10, 13;	// Crypt Warden Card
+	callsub S_Card, 63880, 8, 2, 3, 4, 5, 6, 28, 1, 2, 3, 4, 4, 103, 3, 5, 8, 10, 13;	// Dune Crawler Card
 	callsub S_Card, 63881, 1, 1, 2, 3, 4, 5, 30, 2, 3, 4, 5, 6, 21, 1, 2, 3, 4, 5;	// Sunscale Lizard Card
 	callsub S_Card, 63882, 13, 2, 3, 5, 6, 8, 55, 3, 6, 9, 12, 15;	// Scrapper Kobold Card
 	callsub S_Card, 63883, 33, 3, 5, 8, 10, 13, 4, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5;	// Kobold Slinger Card
-	callsub S_Card, 63884, 18, 2, 3, 4, 5, 6, 20, 2, 4, 6, 8, 10, 144, 100, 200, 300, 400, 500;	// Glass Scorpion Card
+	callsub S_Card, 63884, 18, 2, 3, 4, 5, 6, 20, 2, 4, 6, 8, 10, 145, 100, 200, 300, 400, 500;	// Glass Scorpion Card
 	callsub S_Card, 63885, 30, 2, 3, 5, 6, 8, 31, 1, 2, 3, 4, 4;	// Heat Shimmer Card
 	callsub S_Card, 63886, 28, 1, 2, 3, 4, 5, 7, 50, 100, 150, 200, 250;	// Dust Devil Card
 	callsub S_Card, 63887, 1, 1, 2, 3, 4, 4, 42, 10, 20, 30, 40, 50;	// Carrion Bat Card
-	callsub S_Card, 63888, 8, 2, 3, 5, 6, 8, 103, 3, 6, 9, 12, 15, 95, 1, 2, 3, 4, 5;	// Sunback Packleader Card
-	callsub S_Card, 63889, 5, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5, 214, 1, 2, 3, 4, 5;	// Gilded Scarab Card
+	callsub S_Card, 63888, 8, 2, 3, 5, 6, 8, 104, 3, 6, 9, 12, 15, 95, 1, 2, 3, 4, 5;	// Sunback Packleader Card
+	callsub S_Card, 63889, 5, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5, 215, 1, 2, 3, 4, 5;	// Gilded Scarab Card
 	callsub S_Card, 63890, 13, 3, 5, 8, 10, 13, 85, 3, 5, 8, 10, 13, 94, 1, 2, 3, 4, 5;	// Dune Wyrm Card
 	callsub S_Card, 63891, 3, 1, 2, 3, 3, 3, 10, 1, 2, 3, 4, 5, 25, -1, -2, -3, -4, -5;	// Embalmer's Acolyte Card
 	callsub S_Card, 63892, 59, 3, 6, 9, 12, 15, 17, 1, 2, 3, 4, 5;	// Jackal Warden Card
-	callsub S_Card, 63893, 133, 1000, 2000, 3000, 4000, 5000, 131, 1000, 2000, 3000, 4000, 5000, 30, 1, 2, 3, 4, 5;	// Asp Matron Card
+	callsub S_Card, 63893, 134, 1000, 2000, 3000, 4000, 5000, 132, 1000, 2000, 3000, 4000, 5000, 30, 1, 2, 3, 4, 5;	// Asp Matron Card
 	callsub S_Card, 63894, 3, 1, 2, 2, 2, 2, 16, 1, 2, 3, 3, 3, 95, 1, 2, 3, 4, 5;	// Sun Priest Card
-	callsub S_Card, 63895, 8, 1, 2, 3, 4, 5, 101, 2, 3, 5, 6, 8;	// Crypt Mummy Card
-	callsub S_Card, 63896, 2, 1, 2, 3, 3, 3, 7, 40, 80, 120, 160, 200, 153, 50, 100, 150, 200, 250;	// Bound Servant Card
-	callsub S_Card, 63897, 8, 1, 2, 3, 4, 5, 83, 2, 3, 5, 6, 8, 155, 50, 100, 150, 200, 250;	// Crypt Ghoul Card
+	callsub S_Card, 63895, 8, 1, 2, 3, 4, 5, 102, 2, 3, 5, 6, 8;	// Crypt Mummy Card
+	callsub S_Card, 63896, 2, 1, 2, 3, 3, 3, 7, 40, 80, 120, 160, 200, 154, 50, 100, 150, 200, 250;	// Bound Servant Card
+	callsub S_Card, 63897, 8, 1, 2, 3, 4, 5, 83, 2, 3, 5, 6, 8, 156, 50, 100, 150, 200, 250;	// Crypt Ghoul Card
 	callsub S_Card, 63898, 0, 1, 2, 2, 2, 2, 1, 1, 2, 2, 2, 2, 21, 1, 2, 3, 4, 5;	// Jackal Lord Card
-	callsub S_Card, 63899, 13, 2, 4, 6, 8, 10, 189, 1, 2, 3, 4, 5;	// Tomb Guardian Card
+	callsub S_Card, 63899, 13, 2, 4, 6, 8, 10, 190, 1, 2, 3, 4, 5;	// Tomb Guardian Card
 	callsub S_Card, 63900, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 11, 2, 4, 6, 8, 10;	// Embalmer Card
 	callsub S_Card, 63901, 1, 1, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5;	// Canyon Chitterer Card
 	callsub S_Card, 63902, 35, 1, 2, 3, 4, 5, 28, 1, 2, 3, 3, 3, 79, 2, 3, 5, 6, 8;	// Spine Cactus Card
-	callsub S_Card, 63903, 1, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5, 110, 2, 3, 5, 6, 8;	// Cliff Hornet Card
+	callsub S_Card, 63903, 1, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5, 111, 2, 3, 5, 6, 8;	// Cliff Hornet Card
 	callsub S_Card, 63904, 2, 1, 2, 3, 3, 3, 28, 1, 2, 3, 4, 4, 7, 30, 60, 90, 120, 150;	// Shellback Beetle Card
-	callsub S_Card, 63905, 135, 1000, 2000, 3000, 4000, 5000, 1, 1, 2, 2, 2, 2, 30, 1, 2, 3, 4, 5;	// Dustwing Card
+	callsub S_Card, 63905, 136, 1000, 2000, 3000, 4000, 5000, 1, 1, 2, 2, 2, 2, 30, 1, 2, 3, 4, 5;	// Dustwing Card
 	callsub S_Card, 63906, 1, 1, 2, 3, 3, 3, 21, 1, 2, 3, 3, 3, 17, 1, 2, 3, 4, 5;	// Canyon Strider Card
 	callsub S_Card, 63907, 49, 3, 6, 9, 12, 15, 18, 1, 2, 3, 4, 5;	// Ridge Mantis Card
 	callsub S_Card, 63908, 0, 1, 2, 3, 4, 4, 14, 1, 2, 3, 4, 5;	// Canyon Brute Card
@@ -1244,90 +1246,90 @@ OnInit:
 	callsub S_Card, 63912, 28, 1, 2, 3, 4, 4, 2, 1, 2, 2, 2, 2, 79, 1, 2, 3, 4, 5;	// Burrow Roller Card
 	callsub S_Card, 63913, 1, 1, 2, 2, 2, 2, 17, 1, 2, 3, 4, 5, 21, 1, 2, 2, 2, 2;	// Hive Drone Card
 	callsub S_Card, 63914, 2, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5, 11, 1, 2, 3, 4, 5;	// Brood Pupa Card
-	callsub S_Card, 63915, 128, 1000, 2000, 3000, 4000, 5000, 3, 1, 2, 3, 3, 3, 103, 2, 3, 5, 6, 8;	// Glowback Beetle Card
+	callsub S_Card, 63915, 129, 1000, 2000, 3000, 4000, 5000, 3, 1, 2, 3, 3, 3, 104, 2, 3, 5, 6, 8;	// Glowback Beetle Card
 	callsub S_Card, 63916, 1, 1, 2, 2, 2, 2, 5, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5;	// Chitin Thief Card
 	callsub S_Card, 63917, 85, 2, 3, 5, 6, 8, 13, 1, 2, 3, 4, 5;	// Hive Soldier Card
 	callsub S_Card, 63918, 0, 1, 2, 3, 3, 3, 2, 1, 2, 3, 3, 3, 28, 1, 2, 3, 4, 5, 79, 1, 2, 3, 4, 5;	// Ironclaw Scorpion Card
-	callsub S_Card, 63919, 3, 1, 2, 3, 3, 3, 135, 1000, 2000, 3000, 4000, 5000, 110, 2, 4, 6, 8, 10;	// Crimson Moth Card
-	callsub S_Card, 63920, 2, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 107, 3, 5, 8, 10, 13;	// Broodmaw Card
+	callsub S_Card, 63919, 3, 1, 2, 3, 3, 3, 136, 1000, 2000, 3000, 4000, 5000, 111, 2, 4, 6, 8, 10;	// Crimson Moth Card
+	callsub S_Card, 63920, 2, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 108, 3, 5, 8, 10, 13;	// Broodmaw Card
 	callsub S_Card, 63921, 6, 1, 2, 2, 2, 2, 79, 2, 3, 5, 6, 8, 55, 2, 3, 5, 6, 8;	// Hive Regent Card
-	callsub S_Card, 63922, 2, 1, 2, 2, 2, 2, 107, 2, 4, 6, 8, 10, 7, 20, 40, 60, 80, 100;	// Gravel Viper Card
+	callsub S_Card, 63922, 2, 1, 2, 2, 2, 2, 108, 2, 4, 6, 8, 10, 7, 20, 40, 60, 80, 100;	// Gravel Viper Card
 	callsub S_Card, 63923, 1, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5, 9, 5, 10, 15, 20, 25;	// Dune Runner Card
 	callsub S_Card, 63924, 1, 1, 2, 2, 2, 2, 4, 1, 2, 2, 2, 2, 49, 1, 2, 3, 4, 5;	// Gale Hound Card
 	callsub S_Card, 63925, 2, 1, 2, 3, 3, 3, 76, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Scrub Drake Card
 	callsub S_Card, 63926, 4, 1, 2, 3, 3, 3, 24, 1, 2, 3, 4, 5;	// Thornwhip Vine Card
-	callsub S_Card, 63927, 1, 1, 2, 3, 3, 3, 110, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5;	// Sky Drake Card
+	callsub S_Card, 63927, 1, 1, 2, 3, 3, 3, 111, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5;	// Sky Drake Card
 	callsub S_Card, 63928, 92, 3, 5, 8, 10, 13, 13, 1, 2, 3, 4, 5;	// Howling Shade Card
 	callsub S_Card, 63929, 0, 1, 2, 3, 3, 3, 1, 1, 2, 3, 3, 3, 21, 1, 2, 3, 4, 5;	// Stormmane Wolf Card
 	callsub S_Card, 63930, 21, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5;	// Galefang Card
-	callsub S_Card, 63931, 110, 3, 5, 8, 10, 13, 76, 1, 2, 3, 4, 5, 29, 1, 2, 3, 3, 3;	// Tempest Drake Card
-	callsub S_Card, 63932, 1, 1, 2, 3, 3, 3, 110, 2, 3, 5, 6, 8, 100, 1, 2, 3, 4, 5;	// Gale Serpent Card
-	callsub S_Card, 63933, 1, 1, 2, 2, 2, 2, 7, 30, 60, 90, 120, 150, 109, 1, 2, 3, 4, 5;	// Mire Toad Card
-	callsub S_Card, 63934, 133, 1000, 2000, 3000, 4000, 5000, 2, 1, 2, 2, 2, 2, 8, 1, 2, 3, 3, 3;	// Oasis Sundew Card
+	callsub S_Card, 63931, 111, 3, 5, 8, 10, 13, 76, 1, 2, 3, 4, 5, 29, 1, 2, 3, 3, 3;	// Tempest Drake Card
+	callsub S_Card, 63932, 1, 1, 2, 3, 3, 3, 111, 2, 3, 5, 6, 8, 101, 1, 2, 3, 4, 5;	// Gale Serpent Card
+	callsub S_Card, 63933, 1, 1, 2, 2, 2, 2, 7, 30, 60, 90, 120, 150, 110, 1, 2, 3, 4, 5;	// Mire Toad Card
+	callsub S_Card, 63934, 134, 1000, 2000, 3000, 4000, 5000, 2, 1, 2, 2, 2, 2, 8, 1, 2, 3, 3, 3;	// Oasis Sundew Card
 	callsub S_Card, 63935, 28, 1, 2, 3, 3, 3, 77, 2, 3, 5, 6, 8, 2, 1, 2, 2, 2, 2;	// Shore Crab Card
 	callsub S_Card, 63936, 3, 1, 2, 3, 3, 3, 16, 1, 2, 3, 3, 3, 10, 1, 2, 3, 4, 5;	// Mirage Mote Card
 	callsub S_Card, 63937, 5, 1, 2, 3, 3, 3, 31, 1, 2, 3, 3, 3, 1, 1, 2, 2, 2, 2;	// Date Thief Card
-	callsub S_Card, 63938, 3, 1, 2, 2, 2, 2, 29, 1, 2, 3, 4, 5, 107, 2, 3, 5, 6, 8;	// Miasma Cloud Card
-	callsub S_Card, 63939, 3, 1, 2, 3, 3, 3, 25, -1, -2, -3, -4, -5, 146, 100, 200, 300, 400, 500;	// Reed Siren Card
+	callsub S_Card, 63938, 3, 1, 2, 2, 2, 2, 29, 1, 2, 3, 4, 5, 108, 2, 3, 5, 6, 8;	// Miasma Cloud Card
+	callsub S_Card, 63939, 3, 1, 2, 3, 3, 3, 25, -1, -2, -3, -4, -5, 147, 100, 200, 300, 400, 500;	// Reed Siren Card
 	callsub S_Card, 63940, 86, 3, 5, 8, 10, 13, 13, 1, 2, 3, 4, 5;	// Bladefin Card
-	callsub S_Card, 63941, 0, 1, 2, 3, 4, 4, 17, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 144, 100, 200, 300, 400, 500;	// Grand Toad Card
+	callsub S_Card, 63941, 0, 1, 2, 3, 4, 4, 17, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 145, 100, 200, 300, 400, 500;	// Grand Toad Card
 	callsub S_Card, 63942, 30, 2, 3, 4, 5, 6, 4, 1, 2, 3, 4, 4;	// Oasis Leviathan Card
-	callsub S_Card, 63943, 0, 1, 2, 3, 3, 3, 91, 3, 6, 9, 12, 15, 148, 100, 200, 300, 400, 500;	// Old Sawtooth Card
+	callsub S_Card, 63943, 0, 1, 2, 3, 3, 3, 91, 3, 6, 9, 12, 15, 149, 100, 200, 300, 400, 500;	// Old Sawtooth Card
 	callsub S_Card, 63944, 0, 1, 2, 2, 2, 2, 7, 20, 40, 60, 80, 100, 83, 1, 2, 3, 4, 5;	// Tomb Legionnaire Card
 	callsub S_Card, 63945, 33, 1, 2, 3, 4, 5, 4, 1, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1;	// Bone Archer Card
 	callsub S_Card, 63946, 3, 1, 2, 2, 2, 2, 4, 1, 2, 2, 2, 2, 9, 10, 20, 30, 40, 50;	// Burial Doll Card
-	callsub S_Card, 63947, 28, 1, 2, 3, 3, 3, 2, 1, 2, 2, 2, 2, 102, 1, 2, 3, 4, 5;	// Obelisk Golem Card
-	callsub S_Card, 63948, 131, 1000, 2000, 3000, 4000, 5000, 3, 1, 2, 2, 2, 2, 10, 1, 2, 3, 4, 5;	// Tomb Wraith Card
-	callsub S_Card, 63949, 1, 1, 2, 2, 2, 2, 30, 1, 2, 3, 4, 5, 101, 2, 3, 5, 6, 8;	// Tomb Charger Card
-	callsub S_Card, 63950, 13, 2, 3, 5, 6, 8, 147, 100, 200, 300, 400, 500, 50, 2, 3, 5, 6, 8, 58, 2, 3, 5, 6, 8;	// Gorgon Card
+	callsub S_Card, 63947, 28, 1, 2, 3, 3, 3, 2, 1, 2, 2, 2, 2, 103, 1, 2, 3, 4, 5;	// Obelisk Golem Card
+	callsub S_Card, 63948, 132, 1000, 2000, 3000, 4000, 5000, 3, 1, 2, 2, 2, 2, 10, 1, 2, 3, 4, 5;	// Tomb Wraith Card
+	callsub S_Card, 63949, 1, 1, 2, 2, 2, 2, 30, 1, 2, 3, 4, 5, 102, 2, 3, 5, 6, 8;	// Tomb Charger Card
+	callsub S_Card, 63950, 13, 2, 3, 5, 6, 8, 148, 100, 200, 300, 400, 500, 50, 2, 3, 5, 6, 8, 58, 2, 3, 5, 6, 8;	// Gorgon Card
 	callsub S_Card, 63951, 2, 1, 2, 3, 3, 3, 35, 2, 3, 5, 6, 8, 74, 2, 3, 5, 6, 8, 82, 2, 3, 5, 6, 8;	// Royal Guard Card
-	callsub S_Card, 63952, 28, 1, 2, 3, 4, 4, 29, 1, 2, 3, 3, 3, 83, 2, 4, 6, 8, 10, 159, 100, 200, 300, 400, 500;	// Tomb Champion Card
-	callsub S_Card, 63953, 3, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5, 142, 100, 200, 300, 400, 500;	// Tomb Hierophant Card
+	callsub S_Card, 63952, 28, 1, 2, 3, 4, 4, 29, 1, 2, 3, 3, 3, 83, 2, 4, 6, 8, 10, 160, 100, 200, 300, 400, 500;	// Tomb Champion Card
+	callsub S_Card, 63953, 3, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5, 143, 100, 200, 300, 400, 500;	// Tomb Hierophant Card
 	callsub S_Card, 63954, 2, 1, 2, 3, 3, 3, 29, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 96, 1, 2, 3, 4, 5;	// Pharaoh's Shade Card
 	callsub S_Card, 63955, 4, 1, 2, 2, 2, 2, 16, 1, 2, 3, 3, 3, 9, 5, 10, 15, 20, 25;	// Ember Wisp Card
-	callsub S_Card, 63956, 103, 2, 3, 5, 6, 8, 1, 1, 2, 2, 2, 2, 30, 1, 2, 3, 4, 5;	// Cinder Scorpion Card
+	callsub S_Card, 63956, 104, 2, 3, 5, 6, 8, 1, 1, 2, 2, 2, 2, 30, 1, 2, 3, 4, 5;	// Cinder Scorpion Card
 	callsub S_Card, 63957, 1, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5, 4, 1, 1, 1, 1, 1;	// Furnace Hound Card
 	callsub S_Card, 63958, 3, 1, 2, 2, 2, 2, 95, 1, 2, 3, 4, 5, 29, 1, 2, 2, 2, 2;	// Sun Djinn Card
 	callsub S_Card, 63959, 0, 1, 2, 2, 2, 2, 13, 1, 2, 3, 4, 5, 52, 2, 3, 5, 6, 8;	// Ash Drake Card
-	callsub S_Card, 63960, 103, 2, 4, 6, 8, 10, 29, 1, 2, 3, 3, 3, 3, 1, 1, 1, 1, 1;	// Pyre Spirit Card
+	callsub S_Card, 63960, 104, 2, 4, 6, 8, 10, 29, 1, 2, 3, 3, 3, 3, 1, 1, 1, 1, 1;	// Pyre Spirit Card
 	callsub S_Card, 63961, 13, 1, 2, 3, 4, 5, 85, 2, 4, 6, 8, 10, 95, 1, 2, 3, 4, 5;	// Brand Imp Card
-	callsub S_Card, 63962, 103, 5, 10, 15, 20, 25, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5;	// Magma Colossus Card
-	callsub S_Card, 63963, 103, 3, 5, 8, 10, 13, 8, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5;	// Molten Salamander Card
+	callsub S_Card, 63962, 104, 5, 10, 15, 20, 25, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5;	// Magma Colossus Card
+	callsub S_Card, 63963, 104, 3, 5, 8, 10, 13, 8, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5;	// Molten Salamander Card
 	callsub S_Card, 63964, 1, 1, 2, 3, 3, 3, 4, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5;	// Cinderhorn Card
-	callsub S_Card, 63965, 3, 1, 2, 2, 2, 2, 135, 500, 1000, 1500, 2000, 2500, 10, 1, 2, 3, 4, 5;	// Sun Courtier Card
-	callsub S_Card, 63966, 2, 1, 2, 2, 2, 2, 28, 1, 2, 2, 2, 2, 106, 1, 2, 3, 4, 5;	// Gilded Sentinel Card
-	callsub S_Card, 63967, 8, 1, 2, 3, 4, 5, 83, 2, 4, 6, 8, 10, 153, 50, 100, 150, 200, 250;	// Royal Mummy Card
+	callsub S_Card, 63965, 3, 1, 2, 2, 2, 2, 136, 500, 1000, 1500, 2000, 2500, 10, 1, 2, 3, 4, 5;	// Sun Courtier Card
+	callsub S_Card, 63966, 2, 1, 2, 2, 2, 2, 28, 1, 2, 2, 2, 2, 107, 1, 2, 3, 4, 5;	// Gilded Sentinel Card
+	callsub S_Card, 63967, 8, 1, 2, 3, 4, 5, 83, 2, 4, 6, 8, 10, 154, 50, 100, 150, 200, 250;	// Royal Mummy Card
 	callsub S_Card, 63968, 5, 1, 2, 3, 4, 4, 18, 1, 2, 3, 4, 5, 54, 2, 4, 6, 8, 10;	// Gilded Mimic Card
 	callsub S_Card, 63969, 0, 1, 2, 3, 3, 3, 14, 1, 2, 3, 4, 5, 59, 2, 4, 6, 8, 10, 95, 1, 2, 3, 4, 5;	// Sun King Card
 	callsub S_Card, 63970, 1, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5;	// Vine Iguana Card
 	callsub S_Card, 63971, 1, 1, 2, 2, 2, 2, 18, 1, 2, 3, 4, 5, 49, 2, 3, 5, 6, 8;	// Leafcat Stalker Card
-	callsub S_Card, 63972, 2, 1, 2, 3, 3, 3, 28, 1, 2, 3, 4, 4, 149, 50, 100, 150, 200, 250;	// Quillback Card
+	callsub S_Card, 63972, 2, 1, 2, 3, 3, 3, 28, 1, 2, 3, 4, 4, 150, 50, 100, 150, 200, 250;	// Quillback Card
 	callsub S_Card, 63973, 28, 1, 1, 1, 1, 1, 79, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 4;	// Canopy Beetle Card
-	callsub S_Card, 63974, 110, 2, 4, 6, 8, 10, 30, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2;	// Thornrose Card
-	callsub S_Card, 63975, 3, 1, 2, 2, 2, 2, 134, 500, 1000, 1500, 2000, 2500, 10, 1, 2, 3, 4, 5;	// Mandrake Shrieker Card
-	callsub S_Card, 63976, 0, 1, 2, 3, 3, 3, 4, 1, 2, 3, 3, 3, 144, 100, 200, 300, 400, 500, 56, 2, 4, 6, 8, 10;	// Strangler Vine Card
+	callsub S_Card, 63974, 111, 2, 4, 6, 8, 10, 30, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2;	// Thornrose Card
+	callsub S_Card, 63975, 3, 1, 2, 2, 2, 2, 135, 500, 1000, 1500, 2000, 2500, 10, 1, 2, 3, 4, 5;	// Mandrake Shrieker Card
+	callsub S_Card, 63976, 0, 1, 2, 3, 3, 3, 4, 1, 2, 3, 3, 3, 145, 100, 200, 300, 400, 500, 56, 2, 4, 6, 8, 10;	// Strangler Vine Card
 	callsub S_Card, 63977, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 73, 2, 3, 5, 6, 8;	// Bramble Bear Card
 	callsub S_Card, 63978, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 28, 1, 1, 1, 1, 1;	// Root Weevil Card
 	callsub S_Card, 63979, 0, 1, 2, 2, 2, 2, 85, 2, 3, 5, 6, 8, 13, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5;	// Rootborer Card
-	callsub S_Card, 63980, 4, 1, 2, 3, 3, 3, 128, 500, 1000, 1500, 2000, 2500, 17, 1, 2, 3, 4, 5;	// Blindroot Mole Card
-	callsub S_Card, 63981, 101, 2, 4, 6, 8, 10, 29, 1, 2, 3, 3, 3, 3, 1, 2, 2, 2, 2;	// Rot Nymph Card
+	callsub S_Card, 63980, 4, 1, 2, 3, 3, 3, 129, 500, 1000, 1500, 2000, 2500, 17, 1, 2, 3, 4, 5;	// Blindroot Mole Card
+	callsub S_Card, 63981, 102, 2, 4, 6, 8, 10, 29, 1, 2, 3, 3, 3, 3, 1, 2, 2, 2, 2;	// Rot Nymph Card
 	callsub S_Card, 63982, 2, 1, 2, 2, 2, 2, 28, 1, 2, 3, 3, 3, 83, 1, 2, 3, 4, 5;	// Lost Digger Card
-	callsub S_Card, 63983, 102, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 4, 2, 1, 1, 1, 1, 1;	// Root Gnome Card
-	callsub S_Card, 63984, 2, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 42, 10, 20, 30, 40, 50, 103, 1, 2, 3, 4, 5;	// Bloodroot Card
-	callsub S_Card, 63985, 0, 1, 2, 2, 2, 2, 144, 100, 200, 300, 400, 500, 142, 50, 100, 150, 200, 250, 56, 2, 3, 5, 6, 8, 49, 2, 3, 5, 6, 8;	// Rot Miasma Card
-	callsub S_Card, 63986, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 102, 2, 4, 6, 8, 10, 94, 1, 2, 3, 4, 5;	// Rotheart Card
-	callsub S_Card, 63987, 1, 1, 1, 1, 1, 1, 8, 1, 2, 3, 4, 5, 102, 3, 5, 8, 10, 13, 80, 2, 3, 5, 6, 8;	// Elder Rootworm Card
-	callsub S_Card, 63988, 0, 1, 2, 3, 3, 3, 4, 1, 2, 3, 3, 3, 59, 2, 4, 6, 8, 10, 142, 100, 200, 300, 400, 500, 42, 3, 6, 9, 12, 15, 43, 3, 6, 9, 12, 15, 44, 3, 6, 9, 12, 15;	// Grave Collector Card
+	callsub S_Card, 63983, 103, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 4, 2, 1, 1, 1, 1, 1;	// Root Gnome Card
+	callsub S_Card, 63984, 2, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 42, 10, 20, 30, 40, 50, 104, 1, 2, 3, 4, 5;	// Bloodroot Card
+	callsub S_Card, 63985, 0, 1, 2, 2, 2, 2, 145, 100, 200, 300, 400, 500, 143, 50, 100, 150, 200, 250, 56, 2, 3, 5, 6, 8, 49, 2, 3, 5, 6, 8;	// Rot Miasma Card
+	callsub S_Card, 63986, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 103, 2, 4, 6, 8, 10, 94, 1, 2, 3, 4, 5;	// Rotheart Card
+	callsub S_Card, 63987, 1, 1, 1, 1, 1, 1, 8, 1, 2, 3, 4, 5, 103, 3, 5, 8, 10, 13, 80, 2, 3, 5, 6, 8;	// Elder Rootworm Card
+	callsub S_Card, 63988, 0, 1, 2, 3, 3, 3, 4, 1, 2, 3, 3, 3, 59, 2, 4, 6, 8, 10, 143, 100, 200, 300, 400, 500, 42, 3, 6, 9, 12, 15, 43, 3, 6, 9, 12, 15, 44, 3, 6, 9, 12, 15;	// Grave Collector Card
 	callsub S_Card, 63989, 0, 1, 2, 2, 2, 2, 13, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5, 50, 1, 2, 3, 4, 5, 58, 1, 2, 3, 4, 5;	// Ironhide Warrior Card
 	callsub S_Card, 63990, 4, 1, 2, 3, 4, 4, 24, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5;	// Ironhide Hunter Card
 	callsub S_Card, 63991, 1, 1, 2, 3, 4, 4, 30, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5;	// Canopy Ape Card
-	callsub S_Card, 63992, 107, 2, 4, 6, 8, 10, 133, 500, 1000, 1500, 2000, 2500, 1, 1, 1, 1, 1, 1;	// Jungle Viper Card
+	callsub S_Card, 63992, 108, 2, 4, 6, 8, 10, 134, 500, 1000, 1500, 2000, 2500, 1, 1, 1, 1, 1, 1;	// Jungle Viper Card
 	callsub S_Card, 63993, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 28, 1, 1, 1, 1, 1;	// Vine Orc Card
 	callsub S_Card, 63994, 73, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 4, 2, 1, 1, 1, 1, 1;	// Mudback Bear Card
-	callsub S_Card, 63995, 85, 2, 3, 5, 6, 8, 86, 2, 3, 5, 6, 8, 99, 1, 2, 3, 4, 5;	// Bog Hydra Card
-	callsub S_Card, 63996, 0, 1, 2, 3, 3, 3, 13, 1, 2, 3, 4, 5, 148, 100, 200, 300, 400, 500, 50, 2, 4, 6, 8, 10, 58, 2, 4, 6, 8, 10;	// War Totem Card
+	callsub S_Card, 63995, 85, 2, 3, 5, 6, 8, 86, 2, 3, 5, 6, 8, 100, 1, 2, 3, 4, 5;	// Bog Hydra Card
+	callsub S_Card, 63996, 0, 1, 2, 3, 3, 3, 13, 1, 2, 3, 4, 5, 149, 100, 200, 300, 400, 500, 50, 2, 4, 6, 8, 10, 58, 2, 4, 6, 8, 10;	// War Totem Card
 	callsub S_Card, 63997, 0, 1, 2, 3, 4, 4, 14, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 74, 1, 2, 3, 4, 5, 82, 1, 2, 3, 4, 5;	// Chief Ironhide Card
-	callsub S_Card, 63998, 3, 1, 2, 2, 2, 2, 135, 500, 1000, 1500, 2000, 2500, 29, 1, 2, 3, 3, 3;	// Silk Moth Card
+	callsub S_Card, 63998, 3, 1, 2, 2, 2, 2, 136, 500, 1000, 1500, 2000, 2500, 29, 1, 2, 3, 3, 3;	// Silk Moth Card
 	callsub S_Card, 63999, 1, 1, 2, 3, 4, 4, 30, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5, 42, 10, 20, 30, 40, 50;	// Blood Gnat Card
 	end;
 

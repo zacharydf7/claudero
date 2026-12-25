@@ -1535,12 +1535,12 @@ to the next, so a new player always knows where to go and never has to look up a
 - Briarking Hob, every 10 minutes, grows patches of his own under players and heals in them. A Way Through (93022) follows
   five ribbons to him, and opens Linnet's cut between the two gates for good. Quills for the Quiver (93023) opens her Briar
   Arrows.
-- The Rootdeep (levels 58 to 64, #260, npc/custom/rootdeep.txt) has nine monsters of its own across its two floors, each
-  with a card: Root Weevils that strike with earth, Rootborers that pierce and break armor, Blindroot Moles that blind, Rot
-  Nymphs that put their prey to sleep and curse it, Lost Diggers that stun, Root Gnomes that cast Earth Spike, Bloodroots
-  that drink blood but never move, Heartrot Leeches that drink blood and grow, and Rot Miasmas that poison and curse. The
-  Bloodroot and Rot Miasma cards are the Rootdeep's chase cards, and the Root Weevil, Rootborer and Lost Digger cards make
-  the Rootdeep Digger set. They also drop Borer Grit, Rotsilk and Deep Ore, which Arrow Crafting turns into Stone Arrows,
+- The Rootdeep (levels 58 to 64, #260, npc/custom/rootdeep.txt) has eight monsters of its own across its two floors, each
+  with a card: Root Weevils that strike with earth, Rootborers that pierce and break armor, Blindroot Moles that blind,
+  Rot Nymphs that put their prey to sleep and curse it, Lost Diggers that stun, Root Gnomes that cast Earth Spike,
+  Bloodroots that drink blood but never move, and Heartrot Leeches that drink blood and grow. The Bloodroot card and the
+  Rot Miasma card from the Sinkmire are its chase cards, and the Root Weevil, Rootborer and Lost Digger cards make the
+  Rootdeep Digger set. They also drop Borer Grit, Rotsilk and Deep Ore, which Arrow Crafting turns into Stone Arrows,
   Cursed Arrows and Steel Arrows. Besides Rotheart's Bark, seven uniques drop only here from ordinary monsters and the two
   mini-bosses, and three more from the bosses, which Foreman Hadley makes too.
 - F1: one Rootborer in four leaves a hole open for three minutes, six at most, and a hole leads to another open one. Mapping
@@ -1551,16 +1551,16 @@ to the next, so a new player always knows where to go and never has to look up a
   heal 5% and take 25% more damage for 5 seconds, players' healing drops 30% for 10 unless they stand where a Bloodroot died
   within 20 seconds, and Heartrot Leeches grow, three times at most. A Leech's drop rate says how often. The Heart of
   the Rot (93024 to 93027) is the story of both floors, with seal 1 of the Open Ledger (F_LedgerSeal).
-- The Deep Jungle (levels 59 to 63, #255, npc/custom/deep_jungle.txt) has ten monsters of its own, each with a card: Ironhide
-  Warriors and Hunters, Canopy Apes that strike twice and strike with fire, Jungle Vipers that poison, Vine Orcs that strike
-  with earth and power up when hurt, Mudback Bears that stun and strike with earth, Bog Hydras that cast Cold Bolt but never
-  move, War Totems, Warboss Grukk and Chief Ironhide. The Bog Hydra and War Totem cards are the jungle's chase cards, and the
-  Ironhide Warrior, Ironhide Hunter and Vine Orc cards make the Ironhide Raider set. The jungle's monsters also drop Jungle
-  Venom, Smoldering Fur and Ironwood Splinters, which Arrow Crafting turns into Poison Arrows, Fire Arrows and Oridecon Arrows.
-  Besides Ironhide's War Mask, seven uniques drop only here from ordinary monsters: the Ironhide War Axe from the Warriors, the
-  Ironhide Hunting Crossbow from the Hunters, the Ape-Tail Belt from the Canopy Apes, the Viperfang Gladius from the Jungle
-  Vipers, the Vinebound Morning Star from the Vine Orcs, the Mudback Hide Coat from the Mudback Bears and Totem War Paint from
-  the War Totems. Grukk's Headsplitter and Ironhide's Crest drop from the bosses, and Gaffer Gorl and Nulla make them too.
+- The Deep Jungle (levels 59 to 63, #255, npc/custom/deep_jungle.txt) has eight monsters of its own, each with a card:
+  Ironhide Warriors and Hunters, Canopy Apes that strike twice and strike with fire, Jungle Vipers that poison, Vine Orcs
+  that strike with earth and power up when hurt, War Totems, Warboss Grukk and Chief Ironhide. The War Totem card is the
+  jungle's chase card, and the Ironhide Warrior, Ironhide Hunter and Vine Orc cards make the Ironhide Raider set. The
+  jungle's monsters also drop Jungle Venom, Smoldering Fur and Ironwood Splinters, which Arrow Crafting turns into Poison
+  Arrows, Fire Arrows and Oridecon Arrows. Besides Ironhide's War Mask, six uniques drop only here from ordinary monsters:
+  the Ironhide War Axe from the Warriors, the Ironhide Hunting Crossbow from the Hunters, the Ape-Tail Belt from the
+  Canopy Apes, the Viperfang Gladius from the Jungle Vipers, the Vinebound Morning Star from the Vine Orcs and Totem War
+  Paint from the War Totems. Grukk's Headsplitter and Ironhide's Crest drop from the bosses, and Gaffer Gorl and Nulla
+  make them too.
 - Both of the jungle's sides are passive in mob_db.yml. Every second the script sends the idle ones within 8 cells of a player
   after them, except those the player is at peace with. 20 kills of one side buy the other's truce for ten minutes (12 after The
   Lost Logger), and one blow ends it. Every three minutes of a truce three of the other side come, with half as much loot again.
@@ -1570,6 +1570,15 @@ to the next, so a new player always knows where to go and never has to look up a
   side that wins and one for the other, and Nulla and Gaffer Gorl make things from those for whoever is at peace with them.
 - Warboss Grukk comes every 10 minutes in the camp, and Chief Ironhide every 15 to 20 at his hut, where he heals from the totems
   around him until he's at 60%. The Peacemaker (93031 to 93033) hears both sides out and holds seal 2 of the Open Ledger.
+- The Sinkmire (levels 62 to 67, #262, npc/custom/sinkmire.txt) lies south of the Deep Jungle's glade and took that map's
+  Mudback Bears, which stun and strike with earth, and Bog Hydras, which cast Cold Bolt but never move, and the Rootdeep's
+  Rot Miasmas. Saltmarsh Toads, Pitcher Traps and Bog Fumes live here and in the Drowned Isle or the Spider Grotto. The
+  Bog Hydra card is its chase card, and the Mudback Hide Coat drops from the Bears.
+- 26 patches of mud hold whoever stands still in one: players after 3 seconds, and Bears, Toads and Hydras that are
+  fighting, which then take 25% more damage for 4 seconds, elites for 6. The Mire Hag, every 10 minutes, makes three more
+  every 15 seconds, which catch after 1 second and catch her too, and once a fight she heals behind a wall. Six Good Frogs
+  (93037) and What the Mud Took (93038) are Benno's, and he makes the Mirestaff. No event: a clock with double spawns is
+  what MAPS.md wants less of.
 - The Webwood (levels 61 to 64) has eight monsters of its own, each with a card: Silk Moths that put their prey to
   sleep and strike with wind, Blood Gnats that drink blood and strike twice, Webwood Weavers that poison and web their
   prey in place, Webwood Centipedes that poison and pierce armor, Webbed Treants that stun from range, Lichenback
@@ -1584,9 +1593,9 @@ to the next, so a new player always knows where to go and never has to look up a
 - The Spider Grotto (levels 63 to 66) keeps its Grotto Spiders and adds eight monsters of its own, each with a card:
   Brood Crawlers that strike with shadow and blind, Silkflies that strike with wind and silence, Grotto Centipedes
   that poison and pierce armor, Grotto Hornets that strike twice and poison, Venom Spores that poison and confuse,
-  Spider Egg Sacs that never move and hatch Grotto Spiders when hit, Pitcher Traps that never move and spit acid from
-  range, and Grotto Miasmas that poison and curse. The Grotto Spiders now drop a card of their own instead of the
-  official Giant Spider Card. The Pitcher Trap and Grotto Miasma cards are the grotto's chase cards, and the Grotto
+  Spider Egg Sacs that never move and hatch Grotto Spiders when hit, Pitcher Traps that never move and spit acid at
+  whoever comes close, and Bog Fumes that poison and curse. The Grotto Spiders now drop a card of their own instead of the
+  official Giant Spider Card. The Pitcher Trap and Bog Fume cards are the grotto's chase cards, and the Grotto
   Spider, Brood Crawler and Spider Egg Sac cards make the Broodkeeper set. The grotto's monsters also drop Black
   Eggshells, Silkfly Wings and Grotto Mandibles, which Arrow Crafting turns into Arrows of Shadow, Arrows of Wind and
   Sharp Arrows. Seven uniques drop only there: Grottoweave Boots from the Grotto Spiders, the Broodcrawler Pike from

@@ -4,6 +4,7 @@ A jungle with a war in it, for levels 59 to 63. The Ironhide tribe lives in the 
 you're worth something to both of them.
 
 You get here from Strangler's Path. The road goes on to the Overgrown Ruins, and a side path leads to the Webwood.
+The south edge of the glade in the middle drops into [the Sinkmire](/guide/sinkmire).
 
 ## Blood debt
 
@@ -24,8 +25,7 @@ through their village or their camp.
 - **Ironhide Hunters** shoot from 7 cells away, in and around the village in the west. **Ironhide Warriors** are everywhere.
 - **War Totems** stand in the village and never move or strike. Every Warrior and Hunter within 7 cells of one gets 15% more
   ATK, so break it first.
-- **Canopy Apes** and **Mudback Bears** are all over, **Bog Hydras** too, though those stay where they are. **Jungle Vipers**
-  lie in the ravines along the south.
+- **Canopy Apes** are all over, and **Jungle Vipers** lie in the ravines along the south.
 
 You can't fully dodge Vine Orcs or Jungle Vipers, however high your FLEE is. Every elite here is Junglebred: it hides until
 you're within 4 cells, rustles, and strikes a second later.

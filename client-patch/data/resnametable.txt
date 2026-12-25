@@ -4183,4 +4183,8 @@ a5_rift3_04.rsw#ba_pw03.rsw#
 a5_rift3_04.gat#ba_pw03.gat#
 a5_rift3_04.gnd#ba_pw03.gnd#
 유저인터페이스\map\a5_rift3_04.bmp#유저인터페이스\map\ba_pw03.bmp#
+a3_fild07.rsw#cmd_fild03.rsw#
+a3_fild07.gat#cmd_fild03.gat#
+a3_fild07.gnd#cmd_fild03.gnd#
+유저인터페이스\map\a3_fild07.bmp#유저인터페이스\map\cmd_fild03.bmp#
 // --- End of custom maps ---

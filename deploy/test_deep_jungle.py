@@ -72,7 +72,7 @@ class WarTests(unittest.TestCase):
                 re.findall(r'^a3_fild02,(\d+),(\d+),\d+\t(?:warp|duplicate\(Waypoint\))\t', ACT, re.M)]
         spawns = [tuple(map(int, spawn)) for spawn in
                   re.findall(r'^a3_fild02,(\d+),(\d+),(\d+),(\d+)\tmonster\t(?:Vine Orc|Ironhide Hunter)\t', ACT, re.M)]
-        self.assertEqual((len(ways), len(spawns)), (5, 3))
+        self.assertEqual((len(ways), len(spawns)), (6, 3))
         near = number('Near')
         for x, y in ways:
             for sx, sy, w, h in spawns:
