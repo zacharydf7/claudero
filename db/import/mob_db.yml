@@ -14172,6 +14172,11 @@ Body:
         StealProtected: true
       - Item: The_Last_Word
         Rate: 150
+  # A dead tree from a later episode, which the client has and the server doesn't, for the Thorn Wall's looks
+  # (db/import/mob_avail.yml).
+  - Id: 20886
+    AegisName: MD_AIRBOAT_TREE
+    Name: Airship Tree
   - Id: 31708
     AegisName: KING_STATUE
     Name: King's Statue
@@ -15539,7 +15544,7 @@ Body:
       - Item: Aloebera
         Rate: 30
       - Item: Canopy_Carapace
-        Rate: 1500
+        Rate: 2500
       - Item: Vine_Iguana_Card
         Rate: 1
         StealProtected: true
@@ -15687,7 +15692,7 @@ Body:
       - Item: Worm_Peelings
         Rate: 500
       - Item: Canopy_Carapace
-        Rate: 3000
+        Rate: 4000
       - Item: Canopy_Beetle_Card
         Rate: 1
         StealProtected: true
@@ -15889,6 +15894,135 @@ Body:
         StealProtected: true
       - Item: Bramblehide_Manteau
         Rate: 5
+  # Strangler's Path's bosses and what its paths close with (npc/custom/strangler.txt has what they do).
+  - Id: 31720
+    AegisName: A3_BRIARHIDE
+    Name: Briarhide
+    Level: 61
+    Hp: 120000
+    BaseExp: 4600
+    JobExp: 3600
+    Attack: 182
+    Attack2: 20
+    Defense: 96
+    MagicDefense: 18
+    Str: 40
+    Agi: 24
+    Vit: 78
+    Int: 4
+    Dex: 56
+    Luk: 22
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 190
+    AttackDelay: 1260
+    AttackMotion: 230
+    ClientAttackMotion: 1152
+    DamageMotion: 192
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Briarhide_Thorn
+        Rate: 10000
+      - Item: Honey
+        Rate: 10000
+      - Item: Elunium
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Bramblehide_Manteau
+        Rate: 300
+      - Item: Canopy_Carapace
+        Rate: 10000
+      - Item: Briarhide_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Thornhide_Mantle
+        Rate: 100
+  - Id: 31721
+    AegisName: A3_GREEN_SHADOW
+    Name: The Green Shadow
+    Level: 62
+    Hp: 420000
+    BaseExp: 9000
+    JobExp: 8600
+    Attack: 205
+    Attack2: 40
+    Defense: 88
+    MagicDefense: 24
+    Str: 52
+    Agi: 64
+    Vit: 34
+    Int: 30
+    Dex: 72
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Medium
+    Race: Brute
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 120
+    AttackDelay: 1000
+    AttackMotion: 672
+    ClientAttackMotion: 480
+    DamageMotion: 384
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Shadow_Fang
+        Rate: 10000
+      - Item: Elunium
+        Rate: 2000
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Rough_Wind
+        Rate: 2000
+      - Item: Stalkers_Stiletto
+        Rate: 300
+      - Item: Green_Shadow_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Shadowfang_Claws
+        Rate: 150
+  - Id: 31722
+    AegisName: A3_THORN_WALL
+    Name: Thorn Wall
+    Level: 57
+    Hp: 5
+    Defense: 62
+    MagicDefense: 10
+    Str: 1
+    Agi: 1
+    Vit: 1
+    Int: 1
+    Dex: 1
+    Luk: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Plant
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 480
+    Modes:
+      IgnoreMelee: true
+      IgnoreMagic: true
+      IgnoreRanged: true
+      IgnoreMisc: true
+      StatusImmune: true
+      KnockBackImmune: true
   # The Rootdeep (npc/custom/act3.txt): its own monsters for levels 58 to 64, the things that live and rot
   # among the jungle's roots (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31262

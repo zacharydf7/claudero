@@ -77,6 +77,16 @@ function	script	F_BossShow	{
 	return;
 }
 
+// F_MobHide <monster>: it's out of sight where it stands, and can't be hurt, until F_BossShow or its mode is set back.
+function	script	F_MobHide	{
+	unitstopwalk getarg(0), USW_FORCE_STOP;
+	// Hidden as well as cloaked, or attacks on the ground would still show a miss on it.
+	setunitdata getarg(0), UMOB_SCOPTION, OPTION_HIDE | OPTION_CLOAK;
+	setunitdata getarg(0), UMOB_DMGIMMUNE, 1;
+	setunitdata getarg(0), UMOB_MODE, 0;
+	return;
+}
+
 // F_BossRise <boss>, <map>, <x>, <y>, <marker>: a hidden boss comes up out of the ground at the point,
 // where the hidden NPC <marker> shows it.
 function	script	F_BossRise	{

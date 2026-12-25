@@ -217,10 +217,11 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[224], 361, 179, 230, 280; setarray $@StarSpotY[224], 300, 130, 250, 178; $@StarSpots[56] = 4;
 	$@StarMaps$[29] = "a3_fild01"; $@StarNames$[29] = "Strangler's Path";
 	$@StarRegion[29] = 3; $@StarHunt[29] = 500; $@StarTier[29] = 2;
-	$@StarMobs$[29] = " 31254 31255 31256 31257 31258 31259 31260 31261 ";
-	$@StarQuests$[29] = "93001"; $@StarQuestCount[29] = 1;
+	$@StarMobs$[29] = " 31254 31257 31260 31259 31255 31261 31256 31258 ";
+	$@StarBosses$[29] = " 31720 31721 ";
+	$@StarQuests$[29] = "93001 93016 93017 93018 93019 93020 93021"; $@StarQuestCount[29] = 7;
 	$@StarChests[29] = 1;
-	setarray $@StarSpotX[232], 313, 146, 181, 109; setarray $@StarSpotY[232], 168, 19, 336, 191; $@StarSpots[58] = 4;
+	setarray $@StarSpotX[232], 308, 192, 128, 125; setarray $@StarSpotY[232], 150, 351, 13, 250; $@StarSpots[58] = 4;
 	$@StarMaps$[30] = "a3_root01"; $@StarNames$[30] = "The Rootdeep F1";
 	$@StarRegion[30] = 3; $@StarHunt[30] = 500; $@StarTier[30] = 2;
 	$@StarMobs$[30] = " 31262 31263 31264 31265 ";
@@ -871,6 +872,12 @@ function	script	F_StarData	{
 	$@StarQuestName$[93013] = "The Last Ferry: Sound Wood";
 	$@StarQuestName$[93014] = "The Last Ferry: Ahead of the Tide";
 	$@StarQuestName$[93015] = "The Last Ferry: The Blind Pilot";
+	$@StarQuestName$[93016] = "Lights in the Green: The Beacons";
+	$@StarQuestName$[93017] = "Lights in the Green: Where the Lights Point";
+	$@StarQuestName$[93018] = "Lights in the Green: The Hunter's Quarry";
+	$@StarQuestName$[93019] = "Root and Scream";
+	$@StarQuestName$[93020] = "The Hunter's Last Hunt";
+	$@StarQuestName$[93021] = "Clear the Way";
 	$@StarQuestName$[94001] = "The Hanged of the Heath";
 	$@StarQuestName$[94002] = "The Dullahan's Plate";
 	$@StarQuestName$[94003] = "Still the Dead";
@@ -958,7 +965,7 @@ a2_dun04,250,251,0	duplicate(StarChest)	Treasure Chest#a2_dun04_1	1324,8,8
 a2_fild06,78,62,0	duplicate(StarChest)	Treasure Chest#a2_fild06_0	1324,8,8
 a2_fild07,333,95,0	duplicate(StarChest)	Treasure Chest#a2_fild07_0	1324,8,8
 a2_fild08,361,300,0	duplicate(StarChest)	Treasure Chest#a2_fild08_0	1324,8,8
-a3_fild01,313,168,0	duplicate(StarChest)	Treasure Chest#a3_fild01_0	1324,8,8
+a3_fild01,308,150,0	duplicate(StarChest)	Treasure Chest#a3_fild01_0	1324,8,8
 a3_root01,223,288,0	duplicate(StarChest)	Treasure Chest#a3_root01_0	1324,8,8
 a3_root01,176,182,0	duplicate(StarChest)	Treasure Chest#a3_root01_1	1324,8,8
 a3_root02,47,252,0	duplicate(StarChest)	Treasure Chest#a3_root02_0	1324,8,8

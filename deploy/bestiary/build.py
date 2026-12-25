@@ -34,7 +34,7 @@ RARE_ANYWAY = {31166, 31167}
 # Tomb Hierophant (valley_of_kings.txt)
 SCRIPT_BOSSES = {'a1_fild06': [31555], 'a1_fild09': [31566], 'a2_fild06': [31700], 'a2_crypt': [31189, 31003],
                  'a2_fild02': [31199], 'a2_fild03': [31219], 'a2_fild04': [31230], 'a2_fild05': [31240],
-                 'a2_fild07': [31704]}
+                 'a2_fild07': [31704], 'a3_fild01': [31721]}
 # Copies the bestiary leaves out: the Spirit of the Abbey's first life in an Empowered run (ventures.txt, F_AbbRise),
 # which gives no kill events, so it could never be discovered.
 UNLISTED = {31486}

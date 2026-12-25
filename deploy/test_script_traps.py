@@ -70,6 +70,17 @@ def lost_zeros(text):
     return found
 
 
+def empty_arrays(text):
+    """The NPC arrays read by an index that nothing in the script fills: they read as 0 or "" without an error. A name
+    used without an index is handed to something that can fill it, unless that only counts or searches it."""
+    code = re.sub(r'//[^\n]*|(?:getarraysize|inarray)\(\.\w+\$?', '', text)
+    filled = re.findall(r"(?<![\w.@$#'])(\.[A-Za-z]\w*\$?)(?![\w$\[])", code)
+    filled += re.findall(r"(\.[A-Za-z]\w*\$?)\[(?:[^\[\]]|\[[^\[\]]*\])*\](?:\+\+|--|\s*(?:[-+*/%|&^]|<<|>>)?=(?!=))", code)
+    filled += re.findall(r'(?:set(?:array)? |getvariableofnpc\()(\.\w+\$?)\[', code)
+    filled += [name for call in re.findall(r'getmapxy([^;]+)', code) for name in re.findall(r'(\.\w+)\[', call)]
+    return sorted(set(re.findall(r"(?<![\w.@$#'])(\.[A-Za-z]\w*\$?)\[", code)) - set(filled))
+
+
 def early_calls(text):
     """The functions called by their bare name, which only works once they're defined, before their definition further
     down: the function or NPC with the call doesn't load. callfunc("<name>") works anywhere."""
@@ -131,6 +142,11 @@ class ScriptTrapTests(unittest.TestCase):
         self.assertGreater(len(names), 500)
         self.assertEqual(sorted({name for name in names if names.count(name) > 1}), [])
 
+    def test_scripts_should_not_use_what_explode_returns_when_loaded(self):
+        # It returns nothing, which reads as 0.
+        for path in SCRIPTS:
+            self.assertEqual(re.findall(r'(?:=|return) explode\(.*', path.read_text(encoding='utf-8')), [], path.name)
+
     def test_scanned_elements_should_find_only_bare_elements_when_given_calls(self):
         self.assertEqual(scanned_elements('min(.@mob[UMOB_MAXHP], 5); max(1, .@a[.@i] + 1); min(.@n, f(.@a[2]));'
                                           'max(getarg(0), 0); max(getarg(0) + 0, 0)'),
@@ -163,6 +179,15 @@ class ScriptTrapTests(unittest.TestCase):
     def test_scripts_should_not_lose_a_0_when_they_add_a_loops_variable_to_an_array(self):
         for path in SCRIPTS:
             self.assertEqual(lost_zeros(path.read_text(encoding='utf-8')), [], path.name)
+
+    def test_empty_arrays_should_find_only_what_nothing_fills_when_given_reads(self):
+        self.assertEqual(empty_arrays('.@k = getarraysize(.Way$) + atoi(.Way$[.@i]);'), ['.Way$'])
+        for filled in ('setarray .Way$, "a";', '.Way$[0] = "a";'):
+            self.assertEqual(empty_arrays(filled + '\n.@k$ = .Way$[.@i];'), [], filled)
+
+    def test_scripts_should_not_read_an_array_that_nothing_fills_when_loaded(self):
+        for path in SCRIPTS:
+            self.assertEqual(empty_arrays(path.read_text(encoding='utf-8')), [], path.name)
 
     def test_scripts_should_not_name_an_elite_after_a_condition_when_loaded(self):
         # && and || work out both sides, so the name would go to monsters that aren't elites too.

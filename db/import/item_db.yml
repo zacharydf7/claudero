@@ -2493,6 +2493,40 @@ Body:
     ArmorLevel: 1
     Flags:
       DropEffect: PURPLE_PILLAR
+  # Strangler's Path (#254, npc/custom/strangler.txt)
+  - Id: 60681
+    AegisName: Vine_Machete
+    Name: Vine Machete
+    Type: Usable
+    Weight: 50
+    Flags:
+      NoConsume: true
+    Script: |
+      doevent "Strangler::OnMachete";
+  - Id: 60682
+    AegisName: Heartbloom_Nectar
+    Name: Heartbloom Nectar
+    Type: Etc
+    Buy: 8000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60683
+    AegisName: Briarhide_Thorn
+    Name: Briarhide Thorn
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60684
+    AegisName: Shadow_Fang
+    Name: Shadow Fang
+    Type: Etc
+    Buy: 8000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -10252,6 +10286,34 @@ Body:
       bonus bAtkRate,5;
       bonus bMatkRate,5;
       autobonus "{ bonus bDelayrate,-10; }",50,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FIREHIT; }";
+  - Id: 63339
+    AegisName: Briarhide_Card
+    Name: Briarhide Card
+    Type: Card
+    Buy: 52000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,4;
+      bonus bMaxHPrate,8;
+      bonus bShortWeaponDamageReturn,5;
+  - Id: 63340
+    AegisName: Green_Shadow_Card
+    Name: Green Shadow Card
+    Type: Card
+    Buy: 56000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,4;
+      bonus bCritical,12;
+      bonus2 bAddEle,Ele_Earth,20;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -24738,6 +24800,123 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61656
+    AegisName: Ofas_Earplugs
+    Name: Ofa's Earplugs
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 0
+    EquipLevelMin: 57
+    Refineable: true
+    Defense: 8
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bInt,2;
+      bonus2 bResEff,Eff_Silence,5000;
+      bonus bMaxSPrate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61657
+    AegisName: Hunters_Recurve
+    Name: Hunter's Recurve
+    Type: Weapon
+    SubType: Bow
+    Buy: 42000
+    Weight: 1100
+    Attack: 120
+    Range: 5
+    Slots: 1
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 57
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bAgi,2;
+      bonus bLongAtkRate,8;
+      bonus2 bAddClass,Class_Boss,10;
+      bonus bAtkRate,8;
+      autobonus "{ bonus bCritical,15; bonus bLongAtkRate,8; }",100,5000,BF_WEAPON,"{ specialeffect2 EF_CONCENTRATION; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61658
+    AegisName: Thornhide_Mantle
+    Name: Thornhide Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 61
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,8; bonus bDef,2;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus bShortWeaponDamageReturn,10;
+      autobonus2 "{ bonus bShortWeaponDamageReturn,30; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_REFLECTSHIELD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61659
+    AegisName: Shadowfang_Claws
+    Name: Shadowfang Claws
+    Type: Weapon
+    SubType: Katar
+    Buy: 41000
+    Weight: 1200
+    Attack: 165
+    Range: 1
+    Slots: 1
+    Jobs:
+      Assassin: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,1;
+      bonus bAgi,3; bonus bStr,2;
+      bonus bCritical,10;
+      bonus bAtkRate,18;
+      bonus2 bAddEff,Eff_Bleeding,1000;
+      autobonus "{ bonus bCritical,15; bonus bCritAtkRate,20; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61319
     AegisName: Weevil_Shell_Sandals
     Name: Weevil-Shell Sandals
@@ -35111,6 +35290,73 @@ Body:
       bonus bStr,2; bonus bInt,2;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
       if (!isequipped(62065) && !isequipped(62066)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
+  - Id: 62068
+    AegisName: Strangleroot_Vest
+    Name: Strangleroot Vest
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Plant,10;
+      .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
+      if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; }
+      if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; }
+  - Id: 62069
+    AegisName: Strangleroot_Wrap
+    Name: Strangleroot Wrap
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 18
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,4;
+      .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
+      if (!isequipped(62068)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
+  - Id: 62070
+    AegisName: Strangleroot_Boots
+    Name: Strangleroot Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bVit,2;
+      .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
+      if (!isequipped(62068) && !isequipped(62069)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -60646,6 +60892,315 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686561
+    AegisName: Ofas_Earplugs_S1
+    Original: Ofas_Earplugs
+    Name: Ofa's Earplugs
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 0
+    EquipLevelMin: 57
+    Refineable: true
+    Defense: 8
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bInt,2;
+      bonus2 bResEff,Eff_Silence,5000;
+      bonus bMaxSPrate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686562
+    AegisName: Ofas_Earplugs_S2
+    Original: Ofas_Earplugs
+    Name: Ofa's Earplugs
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 0
+    EquipLevelMin: 57
+    Refineable: true
+    Defense: 8
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bInt,2;
+      bonus2 bResEff,Eff_Silence,5000;
+      bonus bMaxSPrate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686572
+    AegisName: Hunters_Recurve_S2
+    Original: Hunters_Recurve
+    Name: Hunter's Recurve
+    Type: Weapon
+    SubType: Bow
+    Buy: 42000
+    Weight: 1100
+    Attack: 120
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 57
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bAgi,2;
+      bonus bLongAtkRate,8;
+      bonus2 bAddClass,Class_Boss,10;
+      bonus bAtkRate,8;
+      autobonus "{ bonus bCritical,15; bonus bLongAtkRate,8; }",100,5000,BF_WEAPON,"{ specialeffect2 EF_CONCENTRATION; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686573
+    AegisName: Hunters_Recurve_S3
+    Original: Hunters_Recurve
+    Name: Hunter's Recurve
+    Type: Weapon
+    SubType: Bow
+    Buy: 42000
+    Weight: 1100
+    Attack: 120
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 57
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bAgi,2;
+      bonus bLongAtkRate,8;
+      bonus2 bAddClass,Class_Boss,10;
+      bonus bAtkRate,8;
+      autobonus "{ bonus bCritical,15; bonus bLongAtkRate,8; }",100,5000,BF_WEAPON,"{ specialeffect2 EF_CONCENTRATION; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686574
+    AegisName: Hunters_Recurve_S4
+    Original: Hunters_Recurve
+    Name: Hunter's Recurve
+    Type: Weapon
+    SubType: Bow
+    Buy: 42000
+    Weight: 1100
+    Attack: 120
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 57
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bAgi,2;
+      bonus bLongAtkRate,8;
+      bonus2 bAddClass,Class_Boss,10;
+      bonus bAtkRate,8;
+      autobonus "{ bonus bCritical,15; bonus bLongAtkRate,8; }",100,5000,BF_WEAPON,"{ specialeffect2 EF_CONCENTRATION; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686581
+    AegisName: Thornhide_Mantle_S1
+    Original: Thornhide_Mantle
+    Name: Thornhide Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 61
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,8; bonus bDef,2;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus bShortWeaponDamageReturn,10;
+      autobonus2 "{ bonus bShortWeaponDamageReturn,30; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_REFLECTSHIELD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686582
+    AegisName: Thornhide_Mantle_S2
+    Original: Thornhide_Mantle
+    Name: Thornhide Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 61
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,8; bonus bDef,2;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus bShortWeaponDamageReturn,10;
+      autobonus2 "{ bonus bShortWeaponDamageReturn,30; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_REFLECTSHIELD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686592
+    AegisName: Shadowfang_Claws_S2
+    Original: Shadowfang_Claws
+    Name: Shadowfang Claws
+    Type: Weapon
+    SubType: Katar
+    Buy: 41000
+    Weight: 1200
+    Attack: 165
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,1;
+      bonus bAgi,3; bonus bStr,2;
+      bonus bCritical,10;
+      bonus bAtkRate,18;
+      bonus2 bAddEff,Eff_Bleeding,1000;
+      autobonus "{ bonus bCritical,15; bonus bCritAtkRate,20; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686593
+    AegisName: Shadowfang_Claws_S3
+    Original: Shadowfang_Claws
+    Name: Shadowfang Claws
+    Type: Weapon
+    SubType: Katar
+    Buy: 41000
+    Weight: 1200
+    Attack: 165
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,1;
+      bonus bAgi,3; bonus bStr,2;
+      bonus bCritical,10;
+      bonus bAtkRate,18;
+      bonus2 bAddEff,Eff_Bleeding,1000;
+      autobonus "{ bonus bCritical,15; bonus bCritAtkRate,20; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686594
+    AegisName: Shadowfang_Claws_S4
+    Original: Shadowfang_Claws
+    Name: Shadowfang Claws
+    Type: Weapon
+    SubType: Katar
+    Buy: 41000
+    Weight: 1200
+    Attack: 165
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,1;
+      bonus bAgi,3; bonus bStr,2;
+      bonus bCritical,10;
+      bonus bAtkRate,18;
+      bonus2 bAddEff,Eff_Bleeding,1000;
+      autobonus "{ bonus bCritical,15; bonus bCritAtkRate,20; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 683191
     AegisName: Weevil_Shell_Sandals_S1
     Original: Weevil_Shell_Sandals
@@ -83301,6 +83856,177 @@ Body:
       bonus bStr,2; bonus bInt,2;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
       if (!isequipped(62065) && !isequipped(62066)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
+  - Id: 690681
+    AegisName: Strangleroot_Vest_S1
+    Original: Strangleroot_Vest
+    Name: Strangleroot Vest
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Plant,10;
+      .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
+      if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; }
+      if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; }
+  - Id: 690682
+    AegisName: Strangleroot_Vest_S2
+    Original: Strangleroot_Vest
+    Name: Strangleroot Vest
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Plant,10;
+      .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
+      if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; }
+      if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; }
+  - Id: 690683
+    AegisName: Strangleroot_Vest_S3
+    Original: Strangleroot_Vest
+    Name: Strangleroot Vest
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Plant,10;
+      .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
+      if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; }
+      if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; }
+  - Id: 690691
+    AegisName: Strangleroot_Wrap_S1
+    Original: Strangleroot_Wrap
+    Name: Strangleroot Wrap
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 18
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,4;
+      .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
+      if (!isequipped(62068)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
+  - Id: 690692
+    AegisName: Strangleroot_Wrap_S2
+    Original: Strangleroot_Wrap
+    Name: Strangleroot Wrap
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 18
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,4;
+      .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
+      if (!isequipped(62068)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
+  - Id: 690701
+    AegisName: Strangleroot_Boots_S1
+    Original: Strangleroot_Boots
+    Name: Strangleroot Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bVit,2;
+      .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
+      if (!isequipped(62068) && !isequipped(62069)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
+  - Id: 690702
+    AegisName: Strangleroot_Boots_S2
+    Original: Strangleroot_Boots
+    Name: Strangleroot Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bVit,2;
+      .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
+      if (!isequipped(62068) && !isequipped(62069)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -102978,6 +103704,38 @@ Body:
       bonus bAtkRate,6;
       bonus bMatkRate,6;
       autobonus "{ bonus bDelayrate,-12; }",60,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FIREHIT; }";
+  - Id: 73339
+    AegisName: Foil_Briarhide_Card
+    Name: Foil Briarhide Card
+    Original: Briarhide_Card
+    Type: Card
+    Buy: 52000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,5;
+      bonus bMaxHPrate,9;
+      bonus bShortWeaponDamageReturn,6;
+  - Id: 73340
+    AegisName: Foil_Green_Shadow_Card
+    Name: Foil Green Shadow Card
+    Original: Green_Shadow_Card
+    Type: Card
+    Buy: 56000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,5;
+      bonus bCritical,14;
+      bonus2 bAddEle,Ele_Earth,24;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

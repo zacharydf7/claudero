@@ -174,17 +174,21 @@ a3_shrine,26,24,0	warp	a3_shrine_tide01	1,1,a3_tide01,200,196
 // quest (act3_quests.txt).
 
 // Strangler's Path (57-60): its own monsters (db/import/mob_db.yml), the creatures at the jungle's edge.
-// Vine Iguanas strike with earth, Leafcat Stalkers strike twice, Quillbacks pierce armor, Canopy Beetles stun,
-// Thornroses strike twice and strike with wind, Mandrake Shriekers silence but never move, Strangler Vines poison
-// and hold their prey in place, and Bramble Bears stun and strike twice.
-a3_fild01,0,0	monster	Vine Iguana	31254,20
-a3_fild01,0,0	monster	Leafcat Stalker	31255,15
+// Vine Iguanas strike with earth and Canopy Beetles stun, all over the map. Strangler Vines poison around the ponds,
+// Mandrake Shriekers silence but never move in the glade, Leafcat Stalkers strike twice in the western hollows, and
+// Bramble Bears stun and strike twice in the dens. Quillbacks pierce armor, and Thornroses strike with wind. What hides,
+// grabs and screams, the thorn walls, Briarhide's tricks and the Green Shadow are in strangler.txt.
+a3_fild01,0,0	monster	Vine Iguana	31254,40
+a3_fild01,0,0	monster	Canopy Beetle	31257,40
+a3_fild01,262,190,62,72	monster	Strangler Vine	31260,22,15000,30000
+a3_fild01,144,55,25,50	monster	Mandrake Shrieker	31259,9,20000,40000
+a3_fild01,219,55,26,50	monster	Mandrake Shrieker	31259,8,20000,40000
+a3_fild01,181,65,10,28	monster	Mandrake Shrieker	31259,3,20000,40000
+a3_fild01,93,165,38,95	monster	Leafcat Stalker	31255,20,5000,25000
+a3_fild01,322,288,48,44	monster	Bramble Bear	31261,13,20000,40000
 a3_fild01,0,0	monster	Quillback	31256,15
-a3_fild01,0,0	monster	Canopy Beetle	31257,15
 a3_fild01,0,0	monster	Thornrose	31258,10
-a3_fild01,0,0	monster	Mandrake Shrieker	31259,10
-a3_fild01,0,0	monster	Strangler Vine	31260,6
-a3_fild01,0,0	monster	Bramble Bear	31261,5
+a3_fild01,312,327,3,3	boss_monster	Briarhide	31720,1,600000,0,0,2
 
 // The Rootdeep (58-64): its own monsters (db/import/mob_db.yml), the things that live and rot among the
 // roots. The Rotheart comes every 5 minutes at the far end of the second floor. Root Weevils strike

@@ -329,11 +329,7 @@ S_Shift:
 			setunitdata .@gid, UMOB_DMGIMMUNE, 0;
 			setunitdata .@gid, UMOB_MODE, getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE);
 		} else if (!.@under && !.@mob[UMOB_TARGETID]) {
-			unitstopwalk .@gid, USW_FORCE_STOP;
-			// Hidden as well as cloaked, or attacks on the ground would still show a miss on it.
-			setunitdata .@gid, UMOB_SCOPTION, OPTION_HIDE | OPTION_CLOAK;
-			setunitdata .@gid, UMOB_DMGIMMUNE, 1;
-			setunitdata .@gid, UMOB_MODE, 0;
+			callfunc "F_MobHide", .@gid;
 		}
 	}
 	return;

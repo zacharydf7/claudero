@@ -1512,6 +1512,21 @@ to the next, so a new player always knows where to go and never has to look up a
   the Stalker's Stiletto from the Leafcat Stalkers, the Quillshot Bow from the Quillbacks, the Carapace Buckler from
   the Canopy Beetles, the Thornrose Ring from the Thornroses, the Shrieking Root Necklace from the Mandrake Shriekers
   and the Bramblehide Manteau from the Bramble Bears.
+- On Strangler's Path (npc/custom/strangler.txt, #254) thorn walls grow across the paths, most often behind somebody who
+  has just walked one: every 3 minutes, for 10 minutes each, and never more than four. Each is checked against the 16
+  crossings and the 19 paths between them, so every crossing can always be reached. Any thorn hit five times brings the
+  whole wall down and wakes two Strangler Vines, and a Vine Machete brings it down without waking them.
+- The Choking comes every 90 to 120 minutes and lasts 20: a wall a minute, the four dead ends closed too, Base EXP and drops
+  up by 20%, and a Heartbloom at a crossing far from everybody. Its nectar is the only source of the Strangleroot set's
+  third material. When the next one comes is kept over restarts ($A3ChokeAt).
+- Canopy Beetles, Leafcat Stalkers and Mandrake Shriekers hide whenever nobody is near, and each comes out its own way: a
+  shadow to step out of, a rustle, a scream that calls everything within 10 cells. Strangler Vines hold whoever stays close.
+- Briarhide, every 10 minutes in the Bear Dens, slows whoever crosses its thorns. The Green Shadow, every 25 to 35, walks
+  unseen from crossing to crossing and leaves prints. At 60% HP it runs along the paths that are still open, bleeding, and
+  waits at the end of the trail.
+- Lights in the Green (93016 to 93018) is the first of Act 3's stories, one to a map, next to the Shaman's quests. Somebody
+  who signs "B." and seals with an open ledger pays for much of what goes wrong in the act. Each seal a character finds puts
+  a note in their quest log (A3Seals, F_LedgerSeal in act3_quests.txt), and no quest needs one.
 - The Rootdeep (levels 58 to 64) has eight monsters of its own across its two floors, each with a card: Root
   Weevils that strike with earth, Rootborers that pierce and break armor, Blindroot Moles that blind, Rot Nymphs that
   put their prey to sleep and curse it, Lost Diggers that stun, Root Gnomes that cast Earth Spike, Bloodroots that

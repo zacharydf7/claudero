@@ -1,0 +1,1632 @@
+//===== Strangler's Path =====================================
+//= What happens on Strangler's Path (a3_fild01, act3.txt, #254), a jungle that closes the paths behind whoever walks
+//= them:
+//= - Overgrowth: thorn walls grow across the paths, for players to cut or go around. They never cut any of the 16
+//=   crossings off from the others.
+//= - The Choking, every 90 to 120 minutes: twice the thorns, and a Heartbloom somewhere behind them.
+//= - Canopy Beetles, Leafcat Stalkers and Mandrake Shriekers that wait out of sight, and Strangler Vines that grab.
+//= - Briarhide, in the Bear Dens, and the Green Shadow, which nobody finds without tracking it.
+//= - Cartographer Liesel: Lights in the Green (93016 to 93018). Herbalist Ofa: Root and Scream (93019). The hunter's
+//=   journal: The Hunter's Last Hunt (93020). Porter Ambrose: Clear the Way (93021), the Vine Machete and what he makes.
+//= - Two caches that open once for each character.
+//============================================================
+
+//===== The map ==============================================
+-	script	Strangler	-1,{
+OnInit:
+	.Map$ = "a3_fild01";
+	// The crossings. The last is the glade in the south, where the way to the Deep Jungle is; the way to Vinehaven joins
+	// the first.
+	setarray .CrossX, 113, 241, 116, 207, 177, 219, 269, 266, 316, 274, 296, 250, 86, 125, 86, 182;
+	setarray .CrossY, 241, 245, 191, 190, 134, 134, 205, 256, 196, 157, 91, 92, 126, 121, 73, 60;
+	.Crossings = 16;
+	// Where a Heartbloom opens at each, clear of who and what stands there
+	setarray .BloomX, 113, 241, 116, 207, 174, 219, 269, 268, 316, 274, 293, 250, 86, 125, 88, 182;
+	setarray .BloomY, 241, 245, 191, 190, 134, 134, 205, 256, 193, 157, 91, 92, 126, 121, 72, 60;
+	// The path segments between them: the crossing at each end, and where thorns can close it: the first cell, how many,
+	// and which way they go (0 is north, 6 is east). The four after those are dead ends, which only the Choking closes.
+	// deploy/test_strangler.py checks all of it against the map.
+	setarray .From, 0, 0, 1, 6, 7, 6, 9, 5, 3, 2, 2, 12, 13, 14, 4, 5, 11, 11, 8;
+	setarray .To, 1, 2, 6, 7, 8, 9, 5, 3, 4, 4, 12, 13, 14, 15, 15, 11, 10, 15, 10;
+	setarray .WallX, 143, 114, 245, 263, 271, 267, 258, 213, 185, 131, 106, 97, 115, 110, 175, 225, 261, 231, 312,
+		230, 325, 311, 76;
+	setarray .WallY, 240, 228, 233, 226, 242, 190, 153, 148, 160, 182, 174, 125, 109, 72, 116, 123, 91, 82, 170,
+		343, 319, 281, 140;
+	setarray .WallLong, 4, 4, 5, 4, 5, 4, 4, 4, 4, 6, 5, 4, 5, 5, 4, 5, 4, 5, 4, 3, 4, 5, 5;
+	setarray .WallDir, 0, 6, 6, 6, 6, 6, 0, 6, 6, 6, 6, 0, 6, 0, 6, 6, 0, 0, 6, 0, 0, 6, 6;
+	.Paths = 19;
+	.Walls = 23;
+	// The way along each segment, about 8 steps from point to point, each as x * 1000 + y: .Way<segment>[] and .Points[],
+	// how many it has. .WallAt[] is where its thorns stand: twice the point they're on, or the odd number between two.
+	setarray .@ways$,
+		"113241 119237 127243 135243 143243 152243 160243 168243 176243 184243 192242 200242 209242 217242 225242 233242 241245",
+		"113241 116233 116226 116218 116210 119202 122195 116191",
+		"241245 249239 249232 254224 259216 263209 269205",
+		"269205 266213 266221 266229 266237 265244 268252 266260 262262 266256",
+		"266256 262262 268260 272252 273244 280236 288228 296220 304212 311204 316196",
+		"269205 269197 270188 272179 273171 270163 274157",
+		"274157 266156 258153 250150 241147 233144 225141 219134",
+		"219134 221142 213150 210158 208166 207174 206182 207190",
+		"207190 202182 195176 191169 186161 181153 178146 180139 177134",
+		"116191 124191 133182 142173 150165 158157 167148 173139 177134",
+		"116191 111183 106174 102165 98157 94149 88140 92131 86126",
+		"86126 94126 102123 109121 117121 125121",
+		"125121 117116 115108 108100 103093 97085 90079 86073",
+		"86073 94069 102072 110072 118072 126072 134072 142068 150060 158060 166059 174059 182060",
+		"177134 178126 178118 178109 182101 182093 179085 182076 182068 182060",
+		"219134 228125 233117 238108 244100 250092",
+		"250092 258091 265091 273091 281091 288091 296091",
+		"250092 242090 233084 224078 216072 208064 199060 190060 182060",
+		"316196 316188 314180 313172 311164 309156 307148 305139 303131 301123 299115 297107 296099 296091";
+	for (.@s = 0; .@s < .Paths; .@s++) {
+		.Points[.@s] = countstr(.@ways$[.@s], " ") + 1;
+		explode(.@way$, .@ways$[.@s], " ");
+		for (.@k = 0; .@k < .Points[.@s]; .@k++)
+			setd ".Way" + .@s + "[" + .@k + "]", atoi(.@way$[.@k]);
+	}
+	.WayStep = 8;
+	setarray .WallAt, 8, 3, 3, 5, 9, 3, 4, 3, 9, 4, 4, 3, 3, 6, 5, 3, 3, 5, 7;
+	// Walls outlive a script reload, and the thorns in them don't.
+	for (.@s = 0; .@s < .Walls; .@s++)
+		if (checkwall("sg" + .@s))
+			delwall "sg" + .@s;
+
+	// Overgrowth
+	.GrowEvery = 180;	// seconds, and a minute in the Choking
+	.StandsFor = 600;
+	.JustLeft = 30;	// seconds since somebody was on a segment for thorns to close it behind them
+	// The Choking
+	.ChokeMin = 5400;
+	.ChokeMax = 7200;
+	.ThunderFor = 60;
+	.ChokeFor = 1200;
+	.ChokeVines = 12;
+	.BloomFor = 600;
+	.BloomAfter = 60;	// seconds a Heartbloom stays open after somebody has picked it
+	.BloomAway = 60;	// cells from the nearest player, if there's such a crossing
+	// What waits out of sight, and how close a player has to come
+	setarray .Hiders, 31257, 31255, 31259;	// Canopy Beetle, Leafcat Stalker, Mandrake Shrieker
+	setarray .Near, 4, 4, 3;
+	.ScreamFor = 10;	// cells
+	.GrabEvery = 15;
+	.SwipeEvery = 12;
+	// Percent of Max HP
+	.SwipeHurt = 12;
+	.ThornHurt = 10;
+	.SaplingHurt = 12;
+	.LeapHurt = 12;
+	// The Green Shadow
+	.CatMin = 1500;
+	.CatMax = 2100;
+	.ProwlFor = 120;	// seconds it stays at a crossing
+	setarray .Mark, 60, 30, 0;	// the HP percent each stage ends at
+	.StageFor = 12;	// and how long one lasts at least
+	.LiesFor = 180;	// seconds it waits at the end of its blood trail
+	.IdleFor = 20;
+	.CatAt = gettimetick(2) + rand(300, 600);
+	.GrowAt = gettimetick(2) + 60;
+	disablenpc "Heartbloom#sg";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.Now = gettimetick(2);
+	.Users = getmapusers(.Map$);
+	callsub S_Walls;
+	callsub S_Choke;
+	callsub S_Cat;
+	callsub S_Briar;
+	callsub S_Bears;
+	if (!.Users)
+		end;
+	callsub S_Players;
+	if (.Now % 5 == 0)
+		callsub S_Hide;
+	if (.Now % 30 == 0)
+		callsub S_Loose;
+	if (.Now >= .GrowAt) {
+		.GrowAt = .Now + (.Choke == 2 ? 60 : .GrowEvery);
+		callsub S_Grow;
+	}
+	end;
+
+//===== Overgrowth
+// .Up[] is when each wall withers, 0 where there's none, and .Thorn<wall>[] its Thorn Walls (31722), one on each cell:
+// when one is cut down, the whole wall falls. .Woke[] is whether its vines are awake, and .Walked[] when somebody was last
+// near where it grows.
+
+// S_Grow: a wall grows across a segment somebody has just walked, or a random one, but only where every crossing can still
+// be reached. That's never true with four standing.
+S_Grow:
+	for (.@s = 0; .@s < (.Choke == 2 ? .Walls : .Paths); .@s++) {
+		if (.Up[.@s])
+			continue;
+		if (.@s < .Paths) {
+			if (!callsub(S_Keeps, .@s))
+				continue;
+		}
+		if (callsub(S_Crowded, .@s))
+			continue;
+		.@all[.@n] = .@s;
+		.@n++;
+		if (.@s >= .Paths || .Now - .Walked[.@s] > .JustLeft)
+			continue;
+		.@left[.@m] = .@s;
+		.@m++;
+	}
+	if (.@m)
+		callsub S_Raise, .@left[rand(.@m)];
+	else if (.@n)
+		callsub S_Raise, .@all[rand(.@n)];
+	return;
+
+// S_Keeps <segment>: whether every crossing can still be reached from every other with this segment closed too.
+S_Keeps:
+	for (.@c = 0; .@c < .Crossings; .@c++)
+		.@group[.@c] = .@c;
+	for (.@s = 0; .@s < .Paths; .@s++) {
+		if (.Up[.@s] || .@s == getarg(0))
+			continue;
+		.@a = .@group[.From[.@s]];
+		.@b = .@group[.To[.@s]];
+		if (.@a == .@b)
+			continue;
+		.@joined++;
+		for (.@c = 0; .@c < .Crossings; .@c++)
+			if (.@group[.@c] == .@b)
+				.@group[.@c] = .@a;
+	}
+	return .@joined == .Crossings - 1;
+
+// S_Crowded <wall>: whether somebody stands within 3 cells of where it would grow.
+S_Crowded:
+	.@s = getarg(0);
+	.@far = .WallLong[.@s] - 1;
+	return getareaunits(BL_PC, .Map$, .WallX[.@s] - 3, .WallY[.@s] - 3, .WallX[.@s] + (.WallDir[.@s] ? .@far : 0) + 3,
+		.WallY[.@s] + (.WallDir[.@s] ? 0 : .@far) + 3) > 0;
+
+S_Raise:
+	.@s = getarg(0);
+	for (.@i = 0; .@i < .WallLong[.@s]; .@i++) {
+		.@x = .WallX[.@s] + (.WallDir[.@s] ? .@i : 0);
+		.@y = .WallY[.@s] + (.WallDir[.@s] ? 0 : .@i);
+		monster .Map$, .@x, .@y, "--ja--", 31722, 1;
+		setd ".Thorn" + .@s + "[" + .@i + "]", $@mobid[0];
+	}
+	// The thorns first: nothing can be put on a closed cell. Attacks and spells go through.
+	setwall .Map$, .WallX[.@s], .WallY[.@s], .WallLong[.@s], .WallDir[.@s], true, "sg" + .@s;
+	.Up[.@s] = .Now + .StandsFor;
+	.Woke[.@s] = false;
+	soundeffectall "se_creak01.wav", 0, .Map$, .@x - 20, .@y - 20, .@x + 20, .@y + 20;
+	.@n = getareaunits(BL_PC, .Map$, .@x - 25, .@y - 25, .@x + 25, .@y + 25, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		dispbottom "Wood creaks close by. Thorns have closed a path.", 0x9ED877;
+		detachrid;
+	}
+	if (.Choke != 2 || .Vines >= .ChokeVines)
+		return;
+	callsub S_Vines, .@x, .@y, 3;
+	.Vines += 3;
+	return;
+
+// S_Walls: a second for every wall that stands. The first hit wakes its vines, also when that hit cut a thorn down.
+S_Walls:
+	for (.@s = 0; .@s < .Walls; .@s++) {
+		if (!.Up[.@s])
+			continue;
+		.@down = false;
+		.@hurt = -1;
+		for (.@i = 0; .@i < .WallLong[.@s]; .@i++) {
+			.@gid = getd(".Thorn" + .@s + "[" + .@i + "]");
+			.@mob[UMOB_HP] = 0;
+			if (unitexists(.@gid))
+				getunitdata .@gid, .@mob;
+			if (.@mob[UMOB_HP] <= 0)
+				.@down = true;
+			else if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+				continue;
+			.@hurt = .@i;
+		}
+		if (.@hurt >= 0 && !.Woke[.@s]) {
+			.Woke[.@s] = true;
+			callsub S_Vines, .WallX[.@s] + (.WallDir[.@s] ? .@hurt : 0), .WallY[.@s] + (.WallDir[.@s] ? 0 : .@hurt), 2;
+		}
+		if (.@down || .Now >= .Up[.@s])
+			callsub S_Fell, .@s;
+	}
+	return;
+
+S_Fell:
+	.@s = getarg(0);
+	.Up[.@s] = 0;
+	for (.@i = 0; .@i < .WallLong[.@s]; .@i++) {
+		.@gid = getd(".Thorn" + .@s + "[" + .@i + "]");
+		if (unitexists(.@gid))
+			removemonster .@gid;
+	}
+	delwall "sg" + .@s;
+	soundeffectall "md_airboat_tree_die.wav", 0, .Map$, .WallX[.@s] - 14, .WallY[.@s] - 14, .WallX[.@s] + 14,
+		.WallY[.@s] + 14;
+	return;
+
+// S_Vines <x>, <y>, <count>: Strangler Vines come up around the point. They wither once they've nobody to hold.
+S_Vines:
+	areamonster .Map$, getarg(0) - 3, getarg(1) - 3, getarg(0) + 3, getarg(1) + 3, "--ja--", 31260, getarg(2);
+	for (.@i = 0; .@i < getarg(2); .@i++)
+		.Loose[getarraysize(.Loose)] = $@mobid[.@i];
+	return;
+
+S_Loose:
+	for (.@i = getarraysize(.Loose) - 1; .@i >= 0; .@i--) {
+		if (unitexists(.Loose[.@i])) {
+			getunitdata .Loose[.@i], .@mob;
+			if (.@mob[UMOB_TARGETID] || .Choke == 2 || getareaunits(BL_PC, .Map$, .@mob[UMOB_X] - 14,
+				.@mob[UMOB_Y] - 14, .@mob[UMOB_X] + 14, .@mob[UMOB_Y] + 14))
+				continue;
+			removemonster .Loose[.@i];
+		}
+		deletearray .Loose[.@i], 1;
+	}
+	return;
+
+//===== The Choking
+// $A3ChokeAt is when the next one starts, set when one ends, so a restart doesn't put it off. .Choke is 1 for the thunder
+// and 2 for the Choking itself. $@Bloom counts the Heartblooms, and is 0 while none is open; $@BloomPicked is when somebody
+// first picked this one.
+S_Choke:
+	if (!$A3ChokeAt) {
+		if (.Users)
+			$A3ChokeAt = .Now + rand(.ChokeMin, .ChokeMax);
+		return;
+	}
+	if (!.Choke) {
+		if (.Now < $A3ChokeAt - .ThunderFor)
+			return;
+		.Choke = 1;
+		$A3ChokeAt = .Now + .ThunderFor;
+		soundeffectall "thunder.wav", 0, .Map$;
+		mapannounce .Map$, "Thunder rolls over the jungle, and there isn't a drop of rain.", bc_map, 0x9ED877;
+		return;
+	}
+	if (.Choke == 1) {
+		if (.Now < $A3ChokeAt)
+			return;
+		.Choke = 2;
+		.ChokeEnd = .Now + .ChokeFor;
+		.Vines = 0;
+		.GrowAt = .Now;
+		setmapflag .Map$, MF_BEXP, 120;
+		setmapflag .Map$, MF_DROPBONUS, 20;
+		mapannounce .Map$, "The vines begin to move. The Choking has started, and something is about to bloom.", bc_map,
+			0x9ED877;
+		return;
+	}
+	if (.Now >= .ChokeEnd) {
+		callsub S_ChokeOff;
+		return;
+	}
+	if ($@Bloom && (.Now >= .BloomTill || $@BloomPicked && .Now >= $@BloomPicked + .BloomAfter))
+		callsub S_BloomOff;
+	else if (!$@Bloom && .Now % 10 == 0 && .Users)
+		callsub S_BloomOn;
+	return;
+
+S_ChokeOff:
+	.Choke = 0;
+	$A3ChokeAt = .Now + rand(.ChokeMin, .ChokeMax);
+	// Every map's bexp is 100 unless set, and 0 would mean no base EXP at all.
+	setmapflag .Map$, MF_BEXP, 100;
+	removemapflag .Map$, MF_DROPBONUS;
+	if ($@Bloom)
+		callsub S_BloomOff;
+	for (.@s = .Paths; .@s < .Walls; .@s++)
+		if (.Up[.@s])
+			callsub S_Fell, .@s;
+	callsub S_Loose;
+	mapannounce .Map$, "The vines lie still again. For them, this is resting.", bc_map, 0x9ED877;
+	return;
+
+// S_BloomOn: a Heartbloom opens at a crossing with nobody near it, or at a random one.
+S_BloomOn:
+	for (.@c = 0; .@c < .Crossings; .@c++) {
+		if (getareaunits(BL_PC, .Map$, .CrossX[.@c] - .BloomAway, .CrossY[.@c] - .BloomAway, .CrossX[.@c] + .BloomAway,
+			.CrossY[.@c] + .BloomAway))
+			continue;
+		.@free[.@n] = .@c;
+		.@n++;
+	}
+	.@c = rand(.Crossings);
+	if (.@n)
+		.@c = .@free[rand(.@n)];
+	$@Bloom = .Now;
+	$@BloomPicked = 0;
+	$@BloomX = .BloomX[.@c];
+	$@BloomY = .BloomY[.@c];
+	.BloomTill = .Now + .BloomFor;
+	movenpc "Heartbloom#sg", $@BloomX, $@BloomY;
+	enablenpc "Heartbloom#sg";
+	viewpointmap .Map$, 1, $@BloomX, $@BloomY, 320, 0xFF7799;
+	mapannounce .Map$, "A Heartbloom has opened. It's on your map, and so is everything in the way.", bc_map, 0xFF99AA;
+	return;
+
+S_BloomOff:
+	$@Bloom = 0;
+	disablenpc "Heartbloom#sg";
+	viewpointmap .Map$, 2, $@BloomX, $@BloomY, 320, 0xFF7799;
+	return;
+
+//===== The jungle's monsters
+// S_Players: a second for everyone on the map: which segment they're on, and what's close to them.
+S_Players:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (isdead(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		for (.@s = 0; .@s < .Paths; .@s++)
+			if (distance(.@x, .@y, .WallX[.@s], .WallY[.@s]) <= 8)
+				.Walked[.@s] = .Now;
+		callsub S_Wild, .@aids[.@i], .@x, .@y;
+	}
+	return;
+
+// S_Wild <account ID>, <x>, <y>: what a player walks into. .Lands<GID> is when a hidden monster that has noticed somebody
+// comes out, and .Cell<GID> where.
+S_Wild:
+	.@n = getareaunits(BL_MOB, .Map$, getarg(1) - 9, getarg(2) - 9, getarg(1) + 9, getarg(2) + 9, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		.@id = .@mob[UMOB_MOBID];
+		.@away = distance(getarg(1), getarg(2), .@mob[UMOB_X], .@mob[UMOB_Y]);
+		if (.@id == 31260) {
+			callsub S_Grab, .@gid, getarg(0), .@away, .@mob[UMOB_X], .@mob[UMOB_Y];
+			continue;
+		}
+		if (.@mob[UMOB_ELITE]) {
+			if (.@id == 31261 && .@mob[UMOB_TARGETID])
+				callsub S_Swipe, .@gid;
+			continue;
+		}
+		.@k = inarray(.Hiders, .@id);
+		if (.@k < 0 || !(.@mob[UMOB_SCOPTION] & OPTION_HIDE))
+			continue;
+		.@lands = getd(".Lands" + .@gid);
+		if (.@lands && .@lands >= .Now - 2) {
+			if (.Now >= .@lands)
+				callsub S_Out, .@gid, .@k;
+		} else if (.@away <= .Near[.@k] + (.@k == 2 && .Choke == 2 ? 3 : 0)) {
+			callsub S_Notice, .@gid, .@k, getarg(0), getarg(1), getarg(2), .@mob[UMOB_X], .@mob[UMOB_Y];
+		}
+	}
+	return;
+
+// S_Hide: beetles, leafcats and shriekers that have lost everybody go back out of sight. Elites have their own way of
+// hiding (act3_elites.txt).
+S_Hide:
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (inarray(.Hiders, .@mob[UMOB_MOBID]) < 0)
+			continue;
+		if (.@mob[UMOB_ELITE] || .@mob[UMOB_TARGETID] || .@mob[UMOB_HP] < .@mob[UMOB_MAXHP] ||
+			.@mob[UMOB_SCOPTION] & OPTION_HIDE)
+			continue;
+		if (getareaunits(BL_PC, .Map$, .@mob[UMOB_X] - 9, .@mob[UMOB_Y] - 9, .@mob[UMOB_X] + 9, .@mob[UMOB_Y] + 9))
+			continue;
+		setd ".Lands" + .@gid, 0;
+		callfunc "F_MobHide", .@gid;
+	}
+	return;
+
+// S_Notice <monster>, <kind>, <account ID>, <its x>, <its y>, <monster's x>, <monster's y>: a hidden monster has somebody
+// close. A beetle's shadow falls where they stand, a leafcat rustles, and a shrieker comes out at once.
+S_Notice:
+	.@gid = getarg(0);
+	if (getarg(1) == 2) {
+		callfunc "F_BossShow", .@gid, .Map$, getarg(5), getarg(6);
+		callsub S_Scream, .@gid, getarg(2), getarg(5), getarg(6);
+		return;
+	}
+	.@beetle = !getarg(1);
+	.@x = getarg(.@beetle ? 3 : 5);
+	.@y = getarg(.@beetle ? 4 : 6);
+	setd ".Lands" + .@gid, .Now + 1 + .@beetle;
+	setd ".Cell" + .@gid, .@x * 1000 + .@y;
+	.Spot = (.Spot + 1) % 6;
+	movenpc "#sgspot" + .Spot, .@x, .@y;
+	if (.@beetle)
+		specialeffect EF_LOCKON, AREA, "#sgspot" + .Spot;
+	else
+		soundeffectall "se_pay_grass_01.wav", 0, .Map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14;
+	return;
+
+// S_Out <monster>, <kind>: a beetle lands on its shadow, or a leafcat pounces on somebody who's still close.
+S_Out:
+	.@gid = getarg(0);
+	setd ".Lands" + .@gid, 0;
+	.@x = getd(".Cell" + .@gid) / 1000;
+	.@y = getd(".Cell" + .@gid) % 1000;
+	.@prey = callfunc("F_Living", .Map$, .@x, .@y, 7);
+	if (getarg(1)) {
+		if (!.@prey)
+			return;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@prey;
+	}
+	callfunc "F_BossShow", .@gid, .Map$, .@x, .@y;
+	if (!getarg(1)) {
+		.@n = getareaunits(BL_PC, .Map$, .@x - 1, .@y - 1, .@x + 1, .@y + 1, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (isdead(.@aids[.@i]))
+				continue;
+			sc_start SC_STUN, 1000, 0, 10000, SCSTART_NOTICKDEF, .@aids[.@i];
+			attachrid .@aids[.@i];
+			dispbottom "A beetle lands on your head. When a mark appears under you, step off it.", 0xFFAA66;
+			detachrid;
+		}
+	}
+	if (.@prey)
+		unitattack .@gid, .@prey;
+	return;
+
+// S_Scream <shrieker>, <account ID>, <x>, <y>: everything within .ScreamFor cells that has nothing to do goes for whoever
+// woke it, unless they wear Ofa's Earplugs.
+S_Scream:
+	soundeffectall "mandragora_attack.wav", 0, .Map$, getarg(2) - 14, getarg(3) - 14, getarg(2) + 14, getarg(3) + 14;
+	unittalk getarg(0), "Mandrake Shrieker : *SHRIEK*";
+	unitattack getarg(0), getarg(1);
+	attachrid getarg(1);
+	.@plugs = isequipped(61656);
+	dispbottom .@plugs ? "It screams its heart out. You scratch your ear, and nobody comes." : "The scream goes right " +
+		"through the glade, and all of it turns to look at you.", 0xFFAA66;
+	detachrid;
+	if (.@plugs)
+		return;
+	.@n = getareaunits(BL_MOB, .Map$, getarg(2) - .ScreamFor, getarg(3) - .ScreamFor, getarg(2) + .ScreamFor,
+		getarg(3) + .ScreamFor, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID] || .@mob[UMOB_DMGIMMUNE] || .@mob[UMOB_MOBID] == 31722)
+			continue;
+		unitattack .@gids[.@i], getarg(1);
+	}
+	return;
+
+// S_Grab <vine>, <account ID>, <distance>, <x>, <y>: a vine feels somebody within 3 cells, and a second later holds
+// them for two if they still are. Then it leaves them alone for .GrabEvery seconds.
+S_Grab:
+	.@gid = getarg(0);
+	.@at = getd(".Grab" + .@gid);
+	if (getarg(2) > 3 || .@at > .Now)
+		return;
+	if (getd(".Feels" + .@gid) != getarg(1) || .@at < .Now - 1) {
+		if (.@at > .Now - .GrabEvery)
+			return;
+		setd ".Feels" + .@gid, getarg(1);
+		setd ".Grab" + .@gid, .Now + 1;
+		.Spot = (.Spot + 1) % 6;
+		movenpc "#sgspot" + .Spot, getarg(3), getarg(4);
+		specialeffect EF_LOCKON, AREA, "#sgspot" + .Spot;
+		return;
+	}
+	setd ".Feels" + .@gid, 0;
+	sc_start SC_ANKLE, 2000, 0, 10000, SCSTART_NOTICKDEF, getarg(1);
+	attachrid getarg(1);
+	dispbottom "A vine has you by the ankle! When a mark appears on one, back away before it grabs.", 0xFFAA66;
+	detachrid;
+	return;
+
+// S_Swipe <elite bear>: every .SwipeEvery seconds it rears up (.Reared[]), and S_Bears brings it down. .Swipe<GID> is when.
+S_Swipe:
+	.@gid = getarg(0);
+	.@at = getd(".Swipe" + .@gid);
+	if (.@at > .Now)
+		return;
+	if (.@at < .Now - .SwipeEvery) {	// a new fight
+		setd ".Swipe" + .@gid, .Now + 5;
+		return;
+	}
+	setd ".Swipe" + .@gid, .Now + 2;
+	.Reared[getarraysize(.Reared)] = .@gid;
+	callfunc "F_BossHold", .@gid;
+	unittalk .@gid, getunitname(.@gid) + " : *rears up*";
+	return;
+
+// S_Bears: two seconds after it reared up, a bear comes down on everybody in front of it, however far its prey has gone.
+S_Bears:
+	for (.@i = getarraysize(.Reared) - 1; .@i >= 0; .@i--) {
+		.@gid = .Reared[.@i];
+		if (unitexists(.@gid)) {
+			if (getd(".Swipe" + .@gid) > .Now)
+				continue;
+			setd ".Swipe" + .@gid, .Now + .SwipeEvery;
+			setunitdata .@gid, UMOB_MODE, getmonsterinfo(31261, MOB_MODE);
+			.@n = callfunc("F_Facing", .@gid, .Map$, 3, false, .@aids);
+			for (.@k = 0; .@k < .@n; .@k++)
+				callfunc "F_Struck", .@aids[.@k], .SwipeHurt, "A paw the size of a door. Get behind a bear when it rears up.";
+		}
+		deletearray .Reared[.@i], 1;
+	}
+	return;
+
+//===== Briarhide
+// - Every 15 seconds it shakes, and two seconds later throws thorns 3 cells around. Whoever walks there in the next
+//   five is slowed.
+// - At half HP, once a fight, it tears up a sapling and throws it along a line, and two Bramble Bears come.
+S_Briar:
+	.@last = .Briar;
+	.Briar = callfunc("F_Boss", .Map$, 31720, .@last);
+	if (.Briar)
+		getunitdata .Briar, .@mob;
+	if (.Briar != .@last || .@mob[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		.ShakeAt = .ThrowAt = .BriarBeat = .Threw = 0;
+	}
+	if (.ThornsTill > .Now) {
+		.@n = getareaunits(BL_PC, .Map$, .ThornX - 3, .ThornY - 3, .ThornX + 3, .ThornY + 3, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_SLOWDOWN, 2000, 150, 10000, SCSTART_NOAVOID, .@aids[.@i];
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	if (.ShakeAt || .ThrowAt) {
+		if (.Now < .ShakeAt + .ThrowAt)	// only one of them is ever set
+			return;
+		if (.ShakeAt) {
+			.ThornX = .@mob[UMOB_X];
+			.ThornY = .@mob[UMOB_Y];
+			.ThornsTill = .Now + 5;
+			callfunc "F_Burst", .Map$, .ThornX, .ThornY, 3, .ThornHurt, "Thorns fly off Briarhide in every direction. " +
+				"Step back when it shakes!";
+			movenpc "#sgline0", .ThornX, .ThornY;
+			specialeffect EF_SPINEDBODY, AREA, "#sgline0";
+		} else {
+			callfunc "F_Line", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], .ThrowTo / 1000, .ThrowTo % 1000, .SaplingHurt,
+				"That was a tree. When Briarhide pulls one up, get off the line it's looking along.";
+			callfunc "F_BroodCall", .Briar, .Map$, 31261, 2;
+		}
+		.ShakeAt = .ThrowAt = 0;
+		setunitdata .Briar, UMOB_MODE, getmonsterinfo(31720, MOB_MODE);
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID]) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+			.BriarBeat = .Threw = 0;
+		return;
+	}
+	if (!.Threw && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2 && getunittype(.@mob[UMOB_TARGETID]) == BL_PC) {
+		.Threw = true;
+		.ThrowAt = .Now + 2;
+		callfunc "F_BossHold", .Briar;
+		unittalk .Briar, "Briarhide : *tears a sapling out by the roots*";
+		getmapxy .@m$, .@x, .@y, BL_PC, .@mob[UMOB_TARGETID];
+		.@dx = .@x - .@mob[UMOB_X];
+		.@dy = .@y - .@mob[UMOB_Y];
+		.ThrowTo = callfunc("F_LineMark", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], .@dx, .@dy, 10, "#sgline");
+		return;
+	}
+	if (++.BriarBeat % 15 != 5)
+		return;
+	.ShakeAt = .Now + 2;
+	callfunc "F_BossHold", .Briar;
+	unittalk .Briar, "Briarhide : *shakes itself like a wet dog*";
+	return;
+
+//===== The Green Shadow
+// It's never marked on the map: finding it is the game. .Mood says what it's doing:
+// 0  It prowls from crossing to crossing, unseen, and stays .ProwlFor seconds at each. Its paw prints run along the
+//    segment it came by, and close to it leafcats yowl. It pounces on whoever comes within 6 cells.
+// 1  It fights, in three stages. No hit takes it below .Mark percent of its HP until one has lasted .StageFor seconds
+//    (UMOB_HPMARK). In the first two it vanishes every 15 seconds, and lands two seconds later where its prey stood. In
+//    the last it leaps every 8 without vanishing, and calls three leafcats once.
+// 2  It runs, once, at the end of the first stage, to a crossing 60 to 120 steps away around the thorns. It bleeds at
+//    every point of the way, and nothing can hurt it.
+// 3  It waits at the end of the blood for .LiesFor seconds, and pounces on whoever comes within 10 cells. If nobody
+//    does, it's healed and prowls again.
+S_Cat:
+	if (!.Cat) {
+		if (.Now < .CatAt || !.Users)
+			return;
+		.CatCross = rand(.Crossings);
+		monster .Map$, .CrossX[.CatCross], .CrossY[.CatCross], "--ja--", 31721, 1;
+		.Cat = $@mobid[0];
+		callsub S_Prowl;
+		mapannounce .Map$, "The birds stop. Something green is walking the paths, and not a leaf moves behind " +
+			"it.", bc_map, 0x9ED877;
+		return;
+	}
+	if (unitexists(.Cat))
+		getunitdata .Cat, .@mob;
+	if (.@mob[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .Cat, true;
+		.Cat = .Blood = 0;
+		.CatAt = .Now + rand(.CatMin, .CatMax);
+		return;
+	}
+	if (.Blood && .Now % 2 == 0)
+		for (.@k = 0; .@k < .Blood; .@k++)
+			specialeffect EF_BLOODDRAIN, AREA, "#sgblood" + .@k;
+	switch (.Mood) {
+	case 0:
+		callsub S_CatProwls, .@mob[UMOB_X], .@mob[UMOB_Y];
+		break;
+	case 1:
+		callsub S_CatFights;
+		break;
+	case 2:
+		callsub S_CatRuns, .@mob[UMOB_X], .@mob[UMOB_Y];
+		break;
+	case 3:
+		callsub S_CatWaits, .@mob[UMOB_X], .@mob[UMOB_Y];
+		break;
+	}
+	return;
+
+// S_Prowl: it's unseen, whole again and at the start of its hunt.
+S_Prowl:
+	.Mood = .Stage = .Blood = .LeapAt = .CatBeat = .CatIdle = .Called = 0;
+	.MoveAt = .Now + .ProwlFor;
+	.Trail = -1;
+	getunitdata .Cat, .@mob;
+	setunitdata .Cat, UMOB_HP, .@mob[UMOB_MAXHP];
+	callfunc "F_BossHide", .Cat, .Map$, .CrossX[.CatCross], .CrossY[.CatCross];
+	return;
+
+S_CatProwls:
+	if (.LeapAt) {
+		if (.Now >= .LeapAt) {
+			.Mood = 1;
+			callsub S_Stage, 0;
+			callsub S_Land;
+		}
+		return;
+	}
+	.@who = callfunc("F_Living", .Map$, getarg(0), getarg(1), 6);
+	if (.@who) {
+		callsub S_Crouch, .@who;
+		return;
+	}
+	if (.Now % 15 == 0) {
+		.@n = getareaunits(BL_PC, .Map$, getarg(0) - 25, getarg(1) - 25, getarg(0) + 25, getarg(1) + 25, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			attachrid .@aids[.@i];
+			soundeffect "leaf_cat_stand.wav", 0;
+			dispbottom "Somewhere close by, a Leafcat yowls. It isn't yowling at you.", 0x9ED877;
+			detachrid;
+		}
+	}
+	if (.Trail >= 0) {
+		// One print after another, in the direction it went
+		.@k = .Now % .Points[.Trail];
+		.@cell = getd(".Way" + .Trail + "[" + (.TrailBack ? .Points[.Trail] - 1 - .@k : .@k) + "]");
+		movenpc "#sgpaw", .@cell / 1000, .@cell % 1000;
+		specialeffect EF_FOOT3, AREA, "#sgpaw";
+	}
+	if (.Now < .MoveAt)
+		return;
+	.MoveAt = .Now + .ProwlFor;
+	for (.@s = 0; .@s < .Paths; .@s++) {
+		if (.Up[.@s] || .From[.@s] != .CatCross && .To[.@s] != .CatCross)
+			continue;
+		.@next[.@m] = .@s;
+		.@m++;
+	}
+	if (!.@m)
+		return;
+	.Trail = .@next[rand(.@m)];
+	.TrailBack = .To[.Trail] == .CatCross;
+	.CatCross = .TrailBack ? .From[.Trail] : .To[.Trail];
+	unitwarp .Cat, .Map$, .CrossX[.CatCross], .CrossY[.CatCross];
+	return;
+
+// S_Crouch <account ID>: it marks where they stand, and leaps there two seconds later (.LeapAt).
+S_Crouch:
+	.LeapAt = .Now + 2;
+	getmapxy .@m$, .@x, .@y, BL_PC, getarg(0);
+	.LeapTo = .@x * 1000 + .@y;
+	movenpc "#sgline0", .@x, .@y;
+	specialeffect EF_LOCKON, AREA, "#sgline0";
+	soundeffectall "se_pay_grass_02.wav", 0, .Map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14;
+	return;
+
+// S_Land: it's where it leaped, and in the open.
+S_Land:
+	.LeapAt = 0;
+	.@x = .LeapTo / 1000;
+	.@y = .LeapTo % 1000;
+	callfunc "F_BossShow", .Cat, .Map$, .@x, .@y;
+	soundeffectall "savage_attack.wav", 0, .Map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14;
+	.@n = getareaunits(BL_PC, .Map$, .@x - 1, .@y - 1, .@x + 1, .@y + 1, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (!isdead(.@aids[.@i]))
+			sc_start SC_STUN, 1000, 0, 10000, SCSTART_NOTICKDEF, .@aids[.@i];
+	callfunc "F_Burst", .Map$, .@x, .@y, 1, .LeapHurt, "The Green Shadow comes down on you out of nowhere. When the " +
+		"leaves rustle, move: it lands where you stood.";
+	.@who = callfunc("F_Living", .Map$, .@x, .@y, 9);
+	if (.@who)
+		unitattack .Cat, .@who;
+	return;
+
+// S_Stage <stage>
+S_Stage:
+	.Stage = getarg(0);
+	.StageAt = .Now;
+	.CatBeat = .CatIdle = 0;
+	getunitdata .Cat, .@mob;
+	setunitdata .Cat, UMOB_HPMARK, max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.Stage]);
+	return;
+
+S_CatFights:
+	if (.LeapAt) {
+		if (.Now >= .LeapAt)
+			callsub S_Land;
+		return;
+	}
+	getunitdata .Cat, .@mob;
+	if (!.@mob[UMOB_TARGETID]) {
+		if (++.CatIdle >= .IdleFor) {
+			callfunc "F_BroodLeft", .Cat, true;
+			callsub S_Prowl;
+		}
+		return;
+	}
+	.CatIdle = 0;
+	.@mark = .@mob[UMOB_MAXHP] / 100 * .Mark[.Stage];
+	.@mark = max(.@mark, 1);
+	if (.Now >= .StageAt + .StageFor && .@mob[UMOB_HP] <= .@mark) {
+		if (.Stage == 2) {
+			setunitdata .Cat, UMOB_HPMARK, 0;
+			return;
+		}
+		callsub S_Stage, .Stage + 1;
+		if (.Stage == 1) {
+			callsub S_Run, .@mob[UMOB_X], .@mob[UMOB_Y];
+			return;
+		}
+		mapannounce .Map$, "The Green Shadow has stopped hiding. Its back is to the trees, and it's showing you all of " +
+			"its teeth.", bc_map, 0x9ED877;
+		return;
+	}
+	if (.Stage == 2 && !.Called) {
+		.Called = true;
+		unittalk .Cat, "The Green Shadow : *yowls*";
+		callfunc "F_BroodCall", .Cat, .Map$, 31255, 3;
+	}
+	if (++.CatBeat % (.Stage == 2 ? 8 : 15))
+		return;
+	.@who = callfunc("F_Farthest", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 14);
+	if (!.@who)
+		return;
+	if (.Stage == 2) {
+		callfunc "F_BossHold", .Cat;
+		unittalk .Cat, "The Green Shadow : *crouches*";
+	} else {
+		callfunc "F_BossHide", .Cat, .Map$, .@mob[UMOB_X], .@mob[UMOB_Y];
+	}
+	callsub S_Crouch, .@who;
+	return;
+
+// S_Run <x>, <y>: finds the point of the way nearest to it, how far every crossing is from there with the thorns as they
+// stand, and a crossing 60 to 120 steps away, or else the nearest one past 60. .RunTo[] is the way there, point by point.
+S_Run:
+	.@best = 1000;
+	for (.@s = 0; .@s < .Paths; .@s++) {
+		for (.@k = 0; .@k < .Points[.@s]; .@k++) {
+			.@cell = getd(".Way" + .@s + "[" + .@k + "]");
+			if (.Up[.@s]) {	// a point in the thorns, or behind them, is no way out
+				.@side = .WallDir[.@s] ? (getarg(1) - .WallY[.@s]) * (.@cell % 1000 - .WallY[.@s]) :
+					(getarg(0) - .WallX[.@s]) * (.@cell / 1000 - .WallX[.@s]);
+				if (.@side < 0 || .@k * 2 == .WallAt[.@s])
+					continue;
+			}
+			.@away = distance(getarg(0), getarg(1), .@cell / 1000, .@cell % 1000);
+			if (.@away >= .@best)
+				continue;
+			.@best = .@away;
+			.@on = .@s;
+			.@at = .@k;
+		}
+	}
+	for (.@c = 0; .@c < .Crossings; .@c++) {
+		.@far[.@c] = 9999;
+		.@via[.@c] = -1;
+	}
+	// With thorns on the segment, only the end on this side of them can be reached.
+	if (!.Up[.@on] || .@at * 2 < .WallAt[.@on])
+		.@far[.From[.@on]] = .@at * .WayStep;
+	if (!.Up[.@on] || .@at * 2 > .WallAt[.@on])
+		.@far[.To[.@on]] = (.Points[.@on] - 1 - .@at) * .WayStep;
+	do {
+		.@changed = false;
+		for (.@s = 0; .@s < .Paths; .@s++) {
+			if (.Up[.@s] || .@s == .@on)
+				continue;
+			.@long = (.Points[.@s] - 1) * .WayStep;
+			.@a = .From[.@s];
+			.@b = .To[.@s];
+			if (.@far[.@a] + .@long < .@far[.@b]) {
+				.@far[.@b] = .@far[.@a] + .@long;
+				.@via[.@b] = .@s;
+				.@changed = true;
+			} else if (.@far[.@b] + .@long < .@far[.@a]) {
+				.@far[.@a] = .@far[.@b] + .@long;
+				.@via[.@a] = .@s;
+				.@changed = true;
+			}
+		}
+	} while (.@changed);
+	.@nearest = 9999;
+	for (.@c = 0; .@c < .Crossings; .@c++) {
+		if (.@far[.@c] < 60)
+			continue;
+		if (.@far[.@c] < .@nearest) {
+			.@nearest = .@far[.@c];
+			.@goal = .@c;
+		}
+		if (.@far[.@c] > 120)
+			continue;
+		.@good[.@m] = .@c;
+		.@m++;
+	}
+	if (.@m)
+		.@goal = .@good[rand(.@m)];
+	// Back from the goal, segment by segment, so the way is put together from its end.
+	deletearray .RunTo;
+	.@c = .@goal;
+	while (.@via[.@c] >= 0) {
+		.@s = .@via[.@c];
+		.@back = .From[.@s] == .@c;	// the run ends where the segment starts
+		for (.@k = 0; .@k < .Points[.@s] - 1; .@k++) {
+			.RunTo[.@run] = getd(".Way" + .@s + "[" + (.@back ? .@k : .Points[.@s] - 1 - .@k) + "]");
+			.@run++;
+		}
+		.@c = .@back ? .To[.@s] : .From[.@s];
+	}
+	.@back = .From[.@on] == .@c;
+	for (.@k = .@back ? 0 : .Points[.@on] - 1; .@k != .@at; .@k += .@back ? 1 : -1) {
+		.RunTo[.@run] = getd(".Way" + .@on + "[" + .@k + "]");
+		.@run++;
+	}
+	.RunTo[.@run] = getd(".Way" + .@on + "[" + .@at + "]");
+	.Runs = .@run;	// the point it's running to; it counts down
+	.RunStuck = 0;
+	.CatCross = .@goal;
+	.Mood = 2;
+	.Blood = 0;
+	unitstopattack .Cat;
+	setunitdata .Cat, UMOB_DMGIMMUNE, 1;
+	setunitdata .Cat, UMOB_MODE, MD_CANMOVE | MD_NORANDOMWALK;
+	setunitdata .Cat, UMOB_SPEED, 80;
+	mapannounce .Map$, "The Green Shadow bolts! It's bleeding. Follow the blood, and mind where it ends.", bc_map,
+		0x9ED877;
+	return;
+
+S_CatRuns:
+	.@x = .RunTo[.Runs] / 1000;
+	.@y = .RunTo[.Runs] % 1000;
+	if (distance(getarg(0), getarg(1), .@x, .@y) > 2 && ++.RunStuck < 5) {
+		unitwalk .Cat, .@x, .@y;
+		return;
+	}
+	if (.RunStuck >= 5)
+		unitwarp .Cat, .Map$, .@x, .@y;
+	.RunStuck = 0;
+	if (.Blood < 24) {	// the longest run (test_strangler.py)
+		movenpc "#sgblood" + .Blood, .@x, .@y;
+		.Blood++;
+	}
+	if (.Runs) {
+		.Runs--;
+		unitwalk .Cat, .RunTo[.Runs] / 1000, .RunTo[.Runs] % 1000;
+		return;
+	}
+	.Mood = 3;
+	.LiesTill = .Now + .LiesFor;
+	setunitdata .Cat, UMOB_SPEED, getmonsterinfo(31721, MOB_SPEED);
+	callfunc "F_BossHide", .Cat, .Map$, .@x, .@y;
+	return;
+
+S_CatWaits:
+	if (.LeapAt) {
+		if (.Now < .LeapAt)
+			return;
+		.Mood = 1;
+		.Blood = 0;
+		callsub S_Stage, 1;
+		callsub S_Land;
+		return;
+	}
+	.@who = callfunc("F_Living", .Map$, getarg(0), getarg(1), 10);
+	if (.@who) {
+		callsub S_Crouch, .@who;
+		return;
+	}
+	if (.Now < .LiesTill)
+		return;
+	mapannounce .Map$, "Nobody followed the blood. The Green Shadow has licked its wounds, and it's hunting again.",
+		bc_map, 0x9ED877;
+	callsub S_Prowl;
+	return;
+
+//===== The Vine Machete
+// OnMachete: the attached player has used it (60681). It cuts the nearest wall within 3 cells of them at once, every 60
+// seconds, or 20 once they've finished Clear the Way.
+OnMachete:
+	if (strcharinfo(3) != .Map$) {
+		dispbottom "It's for thorns. There aren't any here worth the trouble.", 0x9ED877;
+		end;
+	}
+	.@wait = @machete - gettimetick(2);
+	if (.@wait > 0) {
+		dispbottom "The blade is all sap. Give it " + .@wait + " more second" + (.@wait == 1 ? "" : "s") + ".", 0x9ED877;
+		end;
+	}
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@best = 4;
+	.@cut = -1;
+	for (.@s = 0; .@s < .Walls; .@s++) {
+		for (.@i = 0; .Up[.@s] && .@i < .WallLong[.@s]; .@i++) {
+			.@away = distance(.@x, .@y, .WallX[.@s] + (.WallDir[.@s] ? .@i : 0), .WallY[.@s] + (.WallDir[.@s] ? 0 : .@i));
+			if (.@away >= .@best)
+				continue;
+			.@best = .@away;
+			.@cut = .@s;
+		}
+	}
+	if (.@cut < 0) {
+		dispbottom "Stand within 3 cells of a wall of thorns and swing it there.", 0x9ED877;
+		end;
+	}
+	callsub S_Fell, .@cut;
+	@machete = gettimetick(2) + (checkquest(93021) == 2 ? 20 : 60);
+	specialeffect2 EF_BASH;
+	dispbottom "One swing, all the way through. The vines around it never wake up.", 0x9ED877;
+	callfunc "F_WallCut";
+	end;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	callfunc "F_StranglerMarks";
+	if (@strangler)
+		end;
+	@strangler = true;
+	addtimer rand(240, 420) * 1000, "Strangler::OnMoment";
+	end;
+
+// OnMoment: a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@strangler = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "Strangler::OnMoment";
+	if (!Hp)
+		end;
+	switch (rand(5)) {
+	case 0:
+		dispbottom "A vine creaks as it tightens around a tree. The tree creaks back.", 0x9ED877;
+		break;
+	case 1:
+		dispbottom "Something heavy drops out of the canopy into a pond. Nothing comes up.", 0x9ED877;
+		break;
+	case 2:
+		dispbottom "Far off in the glade something shrieks, once. Then it's very quiet over there.", 0x9ED877;
+		break;
+	case 3:
+		dispbottom "There are fresh claw marks on a tree you passed a minute ago.", 0x9ED877;
+		break;
+	case 4:
+		dispbottom "The path behind you is narrower than you remember.", 0x9ED877;
+		break;
+	}
+	end;
+}
+// Where a shadow falls or a vine feels somebody, the leaps and lines of the bosses, and the Green Shadow's tracks
+a3_fild01,1,1,0	script	#sgspot0	HIDDEN_NPC,{
+	end;
+}
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgspot1	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgspot2	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgspot3	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgspot4	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgspot5	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgline0	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgline1	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgline2	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgpaw	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood0	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood1	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood2	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood3	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood4	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood5	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood6	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood7	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood8	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood9	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood10	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood11	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood12	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood13	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood14	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood15	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood16	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood17	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood18	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood19	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood20	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood21	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood22	HIDDEN_NPC
+a3_fild01,1,1,0	duplicate(#sgspot0)	#sgblood23	HIDDEN_NPC
+
+// F_StranglerMarks: the attached player's marks on the map: the beacons that aren't lit (93016), the mandrakes that are
+// still in the ground (93019), the first of the hunter's pages (93020), which leads to the rest, and an open Heartbloom.
+function	script	F_StranglerMarks	{
+	if (strcharinfo(3) != "a3_fild01")
+		return;
+	setarray .@x, 192, 356, 334, 265, 315, 296, 49, 85, 150, 210, 163, 214, 186, 308;
+	setarray .@y, 344, 317, 254, 255, 196, 91, 168, 73, 62, 50, 36, 74, 88, 294;
+	for (.@i = 0; .@i < 14; .@i++) {
+		if (.@i < 8)
+			.@on = checkquest(93016) == 1 && !(A3Beacons & 1 << .@i);
+		else if (.@i < 13)
+			.@on = checkquest(93019) == 1 && !(A3Roots & 1 << (.@i - 8));
+		else
+			.@on = checkquest(93020) == 1 && !A3Pages;
+		viewpoint .@on ? 1 : 2, .@x[.@i], .@y[.@i], 300 + .@i, 0xFFD27F;
+	}
+	viewpoint $@Bloom ? 1 : 2, $@BloomX, $@BloomY, 320, 0xFF7799;
+	return;
+}
+
+// F_StranglerKill (a kill hook, killhook.txt): a wall cut down, for everybody who helped.
+function	script	F_StranglerKill	{
+	if (getarg(0) != 31722)
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		callfunc "F_WallCut";
+	}
+	return;
+}
+
+// F_WallCut: the attached player has helped to cut a wall down, for Clear the Way (93021). One blow can fell several of
+// its thorns, and they count once.
+function	script	F_WallCut	{
+	if (checkquest(93021) != 1 || A3Walls >= 10 || @wallcut > gettimetick(0))
+		return;
+	@wallcut = gettimetick(0) + 1500;
+	A3Walls++;
+	showscript "Walls cut: " + A3Walls + " of 10", getcharid(3), SELF;
+	dispbottom "Clear the Way: " + A3Walls + " of 10 walls." + (A3Walls < 10 ? "" : " Go and tell Porter Ambrose."),
+		0x9ED877;
+	questinfo_refresh;
+	return;
+}
+
+//===== The Heartbloom =======================================
+a3_fild01,2,2,4	script	Heartbloom#sg	4_RED_FLOWER,{
+	.@bloom = $@Bloom;
+	if (!.@bloom)
+		end;
+	if (getd(".Got" + getcharid(0)) == .@bloom) {
+		dispbottom "You've had yours. It needs the rest to close again.", 0xFF99AA;
+		end;
+	}
+	progressbar "0xFF99AA", 3;
+	if ($@Bloom != .@bloom)
+		end;
+	if (!checkweight(60682, 1, 60104, 3)) {
+		dispbottom "You're carrying too much to pick it. Make some room.", 0xFF99AA;
+		end;
+	}
+	setd ".Got" + getcharid(0), .@bloom;
+	if (!$@BloomPicked)
+		$@BloomPicked = gettimetick(2);
+	specialeffect2 EF_FLOWERLEAF;
+	getitem 60682, 1;	// Heartbloom Nectar
+	setarray .@goods, 60104, 60103, 60102;	// Canopy Carapace, Mandrake Sap, Quill Barb
+	getitem .@goods[rand(3)], 3;
+	dispbottom "It's warm, and it has a pulse. You take the nectar and leave it the rest.", 0xFF99AA;
+	end;
+}
+
+//===== Cartographer Liesel ==================================
+// Lights in the Green: The Beacons (93016, A3Beacons has a bit for each lit), Where the Lights Point (93017, A3Journal once
+// they've found the journal, and Briarhide) and The Hunter's Quarry (93018, the Green Shadow). The log's text of the second
+// keeps the eight beams, and nothing marks where they cross.
+a3_fild01,177,134,5	script	Cartographer Liesel#sg	4_F_LGTGIRL,{
+	mes "[Cartographer Liesel]";
+	if (checkquest(93016) == 1 && A3Beacons == 255) {
+		completequest 93016;
+		setquest 93017;
+		getexp 48000, 38000;
+		callfunc "F_StranglerMarks";
+		questinfo_refresh;
+		mes "^777777She has climbed a tree to look, and comes down out of it all at once.^000000 They're not a road! I " +
+			"thought they'd light a ^0000FFroad^000000! They're all pointing at the ^0000FFsame place^000000!";
+		mes "Eight beams, eight lines. I'd draw them, but my map's a bit ^0000FFdamp^000000. It's all in your log, " +
+			"though. Find out where they cross, and see what's there.";
+		close;
+	}
+	if (checkquest(93017) == 1 && A3Journal && checkquest(93017, HUNTING) == 2) {
+		completequest 93017;
+		setquest 93018;
+		getexp 56000, 45000;
+		questinfo_refresh;
+		mes "A lodge! And the bear next door was... let me see. ^777777She measures something against her own arm, and then " +
+			"against yours.^000000 Oh.";
+		next;
+		mes "[Cartographer Liesel]";
+		mes "What did the hunter write? ^777777(reading your notes)^000000 \"The ^0000FFGreen Shadow^000000. It walks where the " +
+			"prints ^0000FFend^000000. When the small cats ^0000FFyowl^000000 at nothing, I'm close. When I hurt it, it " +
+			"runs, and it ^0000FFwants me to follow^000000.\"";
+		mes "That's the last thing he wrote in it. The rest is just prints. I can't put my name on a map with " +
+			"^0000FFthat^000000 walking around on it. Would you?";
+		close;
+	}
+	if (checkquest(93018) == 1 && checkquest(93018, HUNTING) == 2) {
+		callfunc "F_SideDone", 93018, "#StranglerLegacy", 1, 300, "Lights in the Green";
+		callfunc "F_QuestReward", 93018, 55, 62;
+		if (!countitem(60681) && checkweight(60681, 1))
+			getitem 60681, 1;	// Vine Machete
+		getexp 90000, 72000;
+		questinfo_refresh;
+		mes "Then it's done. Every crossing, every pond, and one line all the way down to the ^0000FFold " +
+			"temple^000000. ^777777She blows on the ink.^000000 It's the best thing I've ever drawn.";
+		next;
+		mes "[Cartographer Liesel]";
+		mes "Who's it for? I've never met them. They pay in advance, which is nice, and they pay too ^0000FFmuch^000000, " +
+			"which is less nice. Here, this is the slip.";
+		mes "^777777\"For a map of every way to the old temple. B.\" Under it is a seal of black wax: an open " +
+			"ledger.^000000";
+		callfunc "F_LedgerSeal", 0;
+		next;
+		mes "[Cartographer Liesel]";
+		mes "You're making a face. It's only a ^0000FFmap^000000. What could anybody do with a map?";
+		close;
+	}
+	if (checkquest(93018) == 2) {
+		mes "It walked off this morning. The map, I mean: a boy came for it. He had a seal ring that was much too big " +
+			"for him, and he didn't say a word.";
+		next;
+		if (select("What closes the paths?:Goodbye") == 2)
+			close;
+		callsub S_Paths;
+	}
+	if (checkquest(93018) == 1) {
+		mes "The hunter says it best. It's where the ^0000FFprints end^000000, and the ^0000FFLeafcats yowl^000000 " +
+			"when it's close. Hurt it badly enough and it ^0000FFruns^000000. Follow the blood.";
+		mes "^777777She has drawn a small cat in the corner of the map, and crossed it out, and drawn a bigger " +
+			"one.^000000";
+		close;
+	}
+	if (checkquest(93017) == 1) {
+		mes A3Journal ? "You found somebody's journal? In a lodge? With a ^0000FFwhat^000000 next door? You can't leave " +
+			"it there! ^777777(Briarhide is in the Bear Dens, northeast of the lodge.)^000000" : "Any two beams will do, if " +
+			"you're careful. All eight if you're me. It's in your ^0000FFlog^000000, every one of them.";
+		close;
+	}
+	if (checkquest(93016) == 1) {
+		mes "You've lit ^0000FF" + callfunc("F_BitCount", A3Beacons) + "^000000 of the 8. They're on your map. The light " +
+			"takes a moment to catch, and if anything hits you first, you'll have to start again.";
+		next;
+		if (select("What closes the paths?:I'm on it") == 2)
+			close;
+		callsub S_Paths;
+	}
+	mes "Did you come in from the ^0000FFnorth^000000? And is the north still ^0000FFthere^000000? Good. That's " +
+		"wonderful. It wasn't when I looked.";
+	next;
+	switch (select(BaseLevel >= 55 ? "Lights in the Green" : "", "What closes the paths?", "Goodbye")) {
+	case 1:
+		break;
+	case 2:
+		callsub S_Paths;
+	case 3:
+		close;
+	}
+	mes "[Cartographer Liesel]";
+	mes "I'm drawing every path in this jungle, and it ^0000FFmoves^000000 them. I've finished this map three times. All " +
+		"three are right, and no two are the same.";
+	mes "But the ^0000FFbeacon stones^000000 don't move. There are eight, one to a clearing, and somebody put them there " +
+		"to show the way. Light them, and I'll have something that stays where I drew it.";
+	mes "^777777(" + callfunc("F_PowerLine", 57, 60, callfunc("F_MapPower", "a3_fild01", 57, 60)) + ")^000000";
+	next;
+	if (select("I'll light them:Not now") == 2)
+		close;
+	setquest 93016;
+	callfunc "F_StranglerMarks";
+	questinfo_refresh;
+	mes "[Cartographer Liesel]";
+	mes "They're on your map! Your map's much better than mine. Can I... no. No, it's fine.";
+	close;
+
+S_Paths:
+	mes "[Cartographer Liesel]";
+	mes "The jungle does. ^0000FFThorns^000000, straight across, and always the way you've just ^0000FFcome^000000. " +
+		"They're gone after ten minutes, but by then there are others.";
+	mes "You can ^0000FFcut^000000 them, and wake up whatever's next to them. Or go ^0000FFaround^000000: I've counted, " +
+		"and there's always one way left. It's almost polite.";
+	next;
+	mes "[Cartographer Liesel]";
+	mes "When it ^0000FFthunders^000000 and doesn't rain, that's the ^0000FFChoking^000000. It closes twice as many, " +
+		"and somewhere behind them a flower opens. Ambrose down in the glade makes things out of what's in it.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 55 && checkquest(93016) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93016) == 1 && A3Beacons == 255 || checkquest(93017) == 1 && " +
+		"A3Journal && checkquest(93017, HUNTING) == 2 || checkquest(93018) == 1 && checkquest(93018, HUNTING) == 2";
+	end;
+}
+
+// The eight beacons, numbered as in F_StranglerMarks. Each takes 5 seconds to light, and a hit puts it out.
+-	script	BeaconStone	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	.@lit = A3Beacons & 1 << .@k;
+	if (checkquest(93016) != 1 || .@lit) {
+		dispbottom .@lit ? "It's lit, and its beam points " + .Beam$[.@k] + "." : "An old stone with a hollow in the top, " +
+			"full of dead leaves. It was meant to burn.", 0x9ED877;
+		end;
+	}
+	progressbar "0x9ED877", 5;
+	A3Beacons |= 1 << .@k;
+	specialeffect EF_HOLYHIT;
+	.@n = callfunc("F_BitCount", A3Beacons);
+	showscript "Beacons: " + .@n + " of 8", getcharid(3), SELF;
+	dispbottom "It catches, and throws one long green beam to the " + .Beam$[.@k] + ". Beacons lit: " + .@n + " of 8." +
+		(.@n < 8 ? "" : " Go and tell Liesel."), 0x9ED877;
+	callfunc "F_StranglerMarks";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	setarray .Beam$, "southeast", "west-southwest", "west-northwest", "north", "north-northwest", "north",
+		"east-northeast", "northeast";
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93016) == 1 && !(A3Beacons & 1 << " +
+			charat(strnpcinfo(2), 2) + ")";
+	end;
+}
+a3_fild01,192,344,4	duplicate(BeaconStone)	Beacon Stone#sg0	4_4JOB_SEALSTONE
+a3_fild01,356,317,4	duplicate(BeaconStone)	Beacon Stone#sg1	4_4JOB_SEALSTONE
+a3_fild01,334,254,4	duplicate(BeaconStone)	Beacon Stone#sg2	4_4JOB_SEALSTONE
+a3_fild01,265,255,4	duplicate(BeaconStone)	Beacon Stone#sg3	4_4JOB_SEALSTONE
+a3_fild01,315,196,4	duplicate(BeaconStone)	Beacon Stone#sg4	4_4JOB_SEALSTONE
+a3_fild01,296,91,4	duplicate(BeaconStone)	Beacon Stone#sg5	4_4JOB_SEALSTONE
+a3_fild01,49,168,4	duplicate(BeaconStone)	Beacon Stone#sg6	4_4JOB_SEALSTONE
+a3_fild01,85,73,4	duplicate(BeaconStone)	Beacon Stone#sg7	4_4JOB_SEALSTONE
+
+//===== The lodge ============================================
+// The hunter's journal, where the beams cross. The Hunter's Last Hunt (93020) is its five torn-out pages, in order
+// (A3Pages, how many they have): the first is marked, and each says where the next one is.
+a3_fild01,267,293,4	script	Hunter's Journal#sg	4_VR_BOOK_GREEN,{
+	mes "[Hunter's Journal]";
+	if (checkquest(93017) == 1 && !A3Journal) {
+		A3Journal = 1;
+		questinfo_refresh;
+		mes "^777777It lies open on what's left of a table, in the middle of what's left of a lodge. All eight beams end " +
+			"here.^000000";
+		mes "\"They set the stones for me, so I'd find my way home at night. It worked. The trouble is that " +
+			"^0000FFsomething else^000000 found it too.\"";
+		next;
+		mes "[Hunter's Journal]";
+		mes "\"The bear with the thorns in its back has moved into the ^0000FFdens^000000, northeast of my door. It's as " +
+			"tall as the roof. I know, because it looked in over it. I've named it ^0000FFBriarhide^000000. I name " +
+			"everything. It passes the time.\"";
+		dispbottom "Lights in the Green: defeat Briarhide in the Bear Dens, then take what you've read to Liesel.",
+			0x9ED877;
+		close;
+	}
+	if (checkquest(93020) == 1 && A3Pages == 5) {
+		callfunc "F_SideDone", 93020, "#StranglerLegacy", 4, 100, "The Hunter's Last Hunt";
+		callfunc "F_GetUnique", 61657;	// Hunter's Recurve
+		getexp 60000, 48000;
+		questinfo_refresh;
+		mes "^777777You put the five pages back in order. On the back of them, across all five, somebody has drawn a " +
+			"loose floorboard.^000000";
+		mes "^777777Under it is a bow in an oiled cloth, strung and ready.^000000 \"If you got this far, you walk " +
+			"quietly and you read. That's all there is to it. Good hunting.\"";
+		close;
+	}
+	mes "\"I name everything. It passes the time.\" ^777777Most of the book is paw prints, drawn very carefully, and " +
+		"dates.^000000";
+	if (checkquest(93020) == 1) {
+		mes "^777777You have ^0000FF" + A3Pages + "^777777 of the 5 pages. " + (A3Pages ? "The last one you found says " +
+			"where to look, and it's in your log." : "The first is on your map.") + "^000000";
+		close;
+	}
+	if (checkquest(93020) == 2 || BaseLevel < 55)
+		close;
+	next;
+	mes "[Hunter's Journal]";
+	mes "^777777Five pages have been torn out near the end, all at once. On the stub of the first it says: \"Leaving " +
+		"these where I stop. First one's in the ^0000FFdens^777777.\"^000000";
+	mes "^777777(" + callfunc("F_PowerLine", 57, 60, callfunc("F_MapPower", "a3_fild01", 57, 60)) + ")^000000";
+	next;
+	if (select("Look for the pages:Close the book") == 2)
+		close;
+	setquest 93020;
+	callfunc "F_StranglerMarks";
+	questinfo_refresh;
+	mes "[Hunter's Journal]";
+	mes "^777777You mark the first one on your map. The rest is up to a dead man's handwriting.^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 55 && checkquest(93020) == -1 && checkquest(93017) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93020) == 1 && A3Pages >= 5";
+	end;
+}
+
+// The pages, numbered in the order they're found. Clue notes 97040 to 97043 keep what each says about the next.
+-	script	TornPage	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(93020) != 1 || A3Pages != .@k) {
+		dispbottom checkquest(93020) == 1 && A3Pages < .@k ? "A page, folded very small. You can't make sense of it yet: " +
+			"it goes on from one you haven't found." : "Scraps of paper, chewed at the edges.", 0x9ED877;
+		end;
+	}
+	A3Pages++;
+	if (.@k)
+		callfunc "F_ClueNotes", 97039 + .@k, false;
+	if (.@k < 4)
+		callfunc "F_ClueNotes", 97040 + .@k, true;
+	mes "[Torn Page]";
+	mes .Page$[.@k];
+	mes "^777777Pages: " + A3Pages + " of 5." + (.@k < 4 ? " It's in your log." : " Take them back to the journal in the " +
+		"lodge.") + "^000000";
+	callfunc "F_StranglerMarks";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	setarray .Page$,
+		"\"Day 1. It isn't afraid of the bears. It walked west, straight through the ^0000FFsmall cats^000000, and not one " +
+			"of them moved. I'll sit in the clearing where the way from the north comes down, ^0000FFwest of " +
+			"everything wet^000000, and wait.\"",
+		"\"Day 3. It drinks. Not here: at the ^0000FFlong bridge^000000, where the path runs straight across the northern " +
+			"pond. I'll be in the ^0000FFmiddle^000000 of it, with water on both sides, so it can only come from the ends.\"",
+		"\"Day 4. It came from under the water. I've lost a boot. There's a clearing with the ^0000FFbig pond on every " +
+			"side^000000, southeast of here. I'll have an eye on all of it.\"",
+		"\"Day 6. It sat on the other bank and looked at me until it got dark. I think it's ^0000FFbored^000000. I'm going " +
+			"where it can't hide: the ^0000FFopen glade^000000 in the south, at its eastern side.\"",
+		"\"Day 7. There are flowers here, and no trees, and it's walking toward me across the grass where I can see all of " +
+			"it. It's beautiful. I should have drawn it sooner.\"";
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93020) == 1 && !A3Pages && " + charat(strnpcinfo(2), 2) +
+			" == 0";
+	end;
+}
+a3_fild01,308,294,4	duplicate(TornPage)	Torn Page#sg0	4_EP18_PAPERS
+a3_fild01,109,196,4	duplicate(TornPage)	Torn Page#sg1	4_EP18_PAPERS
+a3_fild01,176,242,4	duplicate(TornPage)	Torn Page#sg2	4_EP18_PAPERS
+a3_fild01,277,162,4	duplicate(TornPage)	Torn Page#sg3	4_EP18_PAPERS
+a3_fild01,206,40,4	duplicate(TornPage)	Torn Page#sg4	4_EP18_PAPERS
+
+//===== Herbalist Ofa ========================================
+// Root and Scream (93019): five mandrakes, a bit for each in A3Roots.
+a3_fild01,178,100,4	script	Herbalist Ofa#sg	4_F_BRZ_INDOLD,{
+	mes "[Herbalist Ofa]";
+	if (checkquest(93019) == 1 && A3Roots == 31) {
+		callfunc "F_SideDone", 93019, "#StranglerLegacy", 2, 100, "Root and Scream";
+		callfunc "F_GetUnique", 61656;	// Ofa's Earplugs
+		getexp 52000, 42000;
+		questinfo_refresh;
+		mes "WHAT? Oh. ^777777She takes something out of each ear.^000000 Five, and not one of them bruised. You have " +
+			"quiet hands.";
+		mes "Take these. Wax, wool, and a little of the root itself. A mandrake can ^0000FFscream^000000 at you all it " +
+			"likes. If nobody sees you flinch, nobody comes.";
+		close;
+	}
+	switch (checkquest(93019)) {
+	case 1:
+		mes "WHAT? Five. ^0000FFFIVE^000000. You have " + callfunc("F_BitCount", A3Roots) + ". The others are on your " +
+			"map. And don't pull while one of the big ones is ^0000FFawake^000000 close by, or it'll call the whole glade.";
+		close;
+	case 2:
+		mes "Sit down, sit down. It's nice here, once you can't hear it.";
+		close;
+	}
+	mes "WHAT?";
+	next;
+	if (select(BaseLevel >= 55 ? "Do you need any help?" : "", "DO YOU NEED ANY HELP?", "Never mind") == 3)
+		close;
+	mes "[Herbalist Ofa]";
+	if (BaseLevel < 55) {
+		mes "Bless you. No. You'd be ^0000FFeaten^000000.";
+		close;
+	}
+	mes "No need to shout. ^777777She does.^000000 I want ^0000FFfive young mandrakes^000000 out of this glade, and I can't " +
+		"bend down that far anymore. Don't pull hard. Don't pull fast.";
+	mes "And don't pull at all while one of the grown ones is ^0000FFawake^000000 near you. They scream when they see " +
+		"it done. I would too.";
+	mes "^777777(" + callfunc("F_PowerLine", 57, 60, callfunc("F_MapPower", "a3_fild01", 57, 60)) + ")^000000";
+	next;
+	if (select("I'll pull them:Not now") == 2)
+		close;
+	setquest 93019;
+	callfunc "F_StranglerMarks";
+	questinfo_refresh;
+	mes "[Herbalist Ofa]";
+	mes "WHAT?";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 55 && checkquest(93019) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93019) == 1 && A3Roots == 31";
+	end;
+}
+
+-	script	YoungMandrake	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(93019) != 1 || A3Roots & 1 << .@k) {
+		dispbottom "Two leaves and a very suspicious bump.", 0x9ED877;
+		end;
+	}
+	if (callsub(S_Awake)) {
+		dispbottom "There's a Mandrake Shrieker awake right there. Deal with it first, or it'll see.", 0x9ED877;
+		end;
+	}
+	progressbar "0x9ED877", 4;
+	if (callsub(S_Awake)) {
+		dispbottom "A Shrieker has come up next to you, and the little one has dug itself back in. Try again.", 0x9ED877;
+		end;
+	}
+	A3Roots |= 1 << .@k;
+	.@n = callfunc("F_BitCount", A3Roots);
+	showscript "Mandrakes: " + .@n + " of 5", getcharid(3), SELF;
+	dispbottom "It comes out with a small, sleepy pop. Mandrakes: " + .@n + " of 5." + (.@n < 5 ? "" : " Ofa is at the " +
+		"north end of the glade."), 0x9ED877;
+	callfunc "F_StranglerMarks";
+	questinfo_refresh;
+	end;
+
+// S_Awake: whether a Shrieker within 6 cells is out of the ground.
+S_Awake:
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 6, .@y - 6, .@x + 6, .@y + 6, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31259 && .@mob[UMOB_HP] > 0 && !(.@mob[UMOB_SCOPTION] & OPTION_HIDE))
+			return true;
+	}
+	return false;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93019) == 1 && !(A3Roots & 1 << " +
+			charat(strnpcinfo(2), 2) + ")";
+	end;
+}
+a3_fild01,150,62,4	duplicate(YoungMandrake)	Young Mandrake#sg0	1080
+a3_fild01,210,50,4	duplicate(YoungMandrake)	Young Mandrake#sg1	1080
+a3_fild01,163,36,4	duplicate(YoungMandrake)	Young Mandrake#sg2	1080
+a3_fild01,214,74,4	duplicate(YoungMandrake)	Young Mandrake#sg3	1080
+a3_fild01,186,88,4	duplicate(YoungMandrake)	Young Mandrake#sg4	1080
+
+//===== Porter Ambrose =======================================
+// Sells the Vine Machete, makes the Strangler set and the bosses' two uniques, and gives Clear the Way (93021, A3Walls).
+a3_fild01,182,30,4	script	Porter Ambrose#sg	4_M_EINMAN2,{
+	mes "[Porter Ambrose]";
+	if (checkquest(93021) == 1 && A3Walls >= 10) {
+		callfunc "F_SideDone", 93021, "#StranglerLegacy", 8, 100, "Clear the Way";
+		getexp 52000, 42000;
+		questinfo_refresh;
+		mes "Ten! I can hear the difference. Well, the ^0000FFmules^000000 sound closer. That's not the same as an " +
+			"improvement.";
+		mes "Let me put an edge on a blade for you. ^777777He draws a machete over a stone, twice, and it stops " +
+			"looking like a tool.^000000 There. You can swing it every ^0000FF20 seconds^000000 now, and mind your thumbs.";
+		if (!countitem(60681))
+			getitem 60681, 1;	// Vine Machete
+		close;
+	}
+	mes "Lost two mules in here. They're ^0000FFfine^000000, I can hear them. They're just on the other side of " +
+		"something.";
+	next;
+	.@walls = checkquest(93021);
+	switch (select("Vine Machete (5,000 zeny)", "Can you make me something?", .@walls == 2 || BaseLevel < 55 ? "" :
+		"Clear the Way", "What's a Heartbloom?", "Goodbye")) {
+	case 1:
+		mes "[Porter Ambrose]";
+		if (countitem(60681)) {
+			mes "You've got one! One's plenty. It's the arm that gets tired.";
+			close;
+		}
+		if (Zeny < 5000) {
+			mes "Five thousand. It's steel, not sympathy.";
+			close;
+		}
+		if (!checkweight(60681, 1)) {
+			mes "You're loaded worse than the mules. Put something down first.";
+			close;
+		}
+		Zeny -= 5000;
+		getitem 60681, 1;	// Vine Machete
+		mes "Stand close to the thorns, and swing it. One wall, ^0000FFone swing^000000, and nothing wakes up. Then it " +
+			"needs a " + (.@walls == 2 ? "wipe" : "minute") + ".";
+		close;
+	case 2:
+		mes "[Porter Ambrose]";
+		mes "My mother made pack saddles. This is the same, only ^0000FFyou're^000000 the mule.";
+		next;
+		.@g = callfunc("F_TradeFor", "Porter Ambrose", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Porter Ambrose]";
+		mes "Good work, that. It'll outlive one of us. ^777777(It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000";
+		close;
+	case 3:
+		mes "[Porter Ambrose]";
+		if (.@walls == 1) {
+			mes "That's ^0000FF" + A3Walls + "^000000 of 10. Blade or bare hands, I don't mind which.";
+			close;
+		}
+		mes "I've got twelve crates for Vinehaven and a jungle that keeps ^0000FFshutting^000000. Cut me ^0000FF10 " +
+			"walls^000000 and I might see my own house this month.";
+		mes "Hit any thorn in a wall ^0000FFfive times^000000 and the lot comes down. Two vines will want a word about " +
+			"it. With a ^0000FFmachete^000000 they never notice.";
+		mes "^777777(" + callfunc("F_PowerLine", 57, 60, callfunc("F_MapPower", "a3_fild01", 57, 60)) + ")^000000";
+		next;
+		if (select("I'll clear it:Not now") == 2)
+			close;
+		setquest 93021;
+		questinfo_refresh;
+		mes "[Porter Ambrose]";
+		mes "And if you see a mule, tell her I'm not angry.";
+		close;
+	case 4:
+		mes "[Porter Ambrose]";
+		mes "A flower. Opens in the ^0000FFChoking^000000, and only then: when it thunders and stays dry. " +
+			"Everybody who gets there can pick from it, so there's no need to shove.";
+		mes "The ^0000FFnectar^000000 sets like nothing else. I line saddles with it. You can't wear a saddle, but I've " +
+			"had some ^0000FFideas^000000.";
+		close;
+	}
+	close;
+
+OnInit:
+	// The Strangler set, Thornhide Mantle and Shadowfang Claws
+	setarray .Gear, 62068, 62069, 62070, 61658, 61659;
+	setarray .Recipe$, "60104 40 60103 25 60682 2", "60104 30 60102 25 60682 1", "60103 30 60102 25 60682 1",
+		"60683 3 60104 20 60102 15", "60684 3 60103 20 60102 15";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 55 && checkquest(93021) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93021) == 1 && A3Walls >= 10";
+	end;
+}
+
+//===== The caches ===========================================
+// Two chests that open once for each character (A3PathCache, a bit for each, the number after #sg).
+-	script	StranglerCache	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[Overgrown Cache]";
+	if (A3PathCache & 1 << .@k) {
+		mes "Empty. A vine has already started to move in.";
+		close;
+	}
+	.@key = .@k ? 60023 : 60022;	// Silver Key or Bronze Key
+	if (!checkweight(.@key, 1, 60104, 5, 60103, 5)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A3PathCache |= 1 << .@k;
+	getitem .@key, 1;
+	getitem 60104, 5;	// Canopy Carapace
+	getitem 60103, 5;	// Mandrake Sap
+	mes .@k ? "It has the hunter's mark on the lid, a paw in a circle. He won't be needing it." : "You have to pull the " +
+		"roots off it first. Then you have to pull them off again.";
+	close;
+}
+a3_fild01,49,164,4	duplicate(StranglerCache)	Overgrown Cache#sg0	4_WOODBOX
+a3_fild01,284,338,4	duplicate(StranglerCache)	Overgrown Cache#sg1	4_WOODBOX

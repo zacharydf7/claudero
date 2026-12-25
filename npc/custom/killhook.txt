@@ -27,7 +27,7 @@ OnInit:
 		"F_CoilKill", "F_VaultKill", "F_OrderKill", "F_WorksKill", "F_SlainKill",
 		"F_HeartKill", "F_SunKill", "F_JarKill", "F_A3EliteKill",
 		"F_CanyonKill", "F_BurrowKill", "F_WasteKill", "F_OasisKill", "F_ValleyKill",
-		"F_DescentKill", "F_FinaleKill";
+		"F_DescentKill", "F_FinaleKill", "F_StranglerKill";
 	end;
 
 OnNPCKillEvent:

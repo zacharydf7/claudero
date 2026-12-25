@@ -2452,6 +2452,41 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('When hit, 10% chance to make the attacker bleed',
          'bonus2 bAddEffWhenHit,Eff_Bleeding,1000;'),
     ], [(1, 900, 1800), (21, 10, 16), (5, 12, 24)], exclusive=True),
+    # Strangler's Path's people and bosses (npc/custom/strangler.txt): Ofa and the hunter's journal give the first two, and
+    # Briarhide and the Green Shadow drop the others, which Porter Ambrose makes too.
+    Unique(61656, "Ofa's Earplugs", 2262, 57, [], 'Wax, wool, and a little of the root itself. WHAT?', [
+        ('VIT +2, INT +2', 'bonus bVit,2; bonus bInt,2;'),
+        ('Resistance to Silence +50%', 'bonus2 bResEff,Eff_Silence,5000;'),
+        ('Max SP +5%', 'bonus bMaxSPrate,5;'),
+        ("A Mandrake Shrieker you wake on Strangler's Path calls nobody", None),
+    ], [(1, 900, 1800), (2, 100, 200), (21, 10, 16)], exclusive=True, look=2602, stats={'View': 0}),
+    Unique(61657, "Hunter's Recurve", 1714, 57, [], 'He walked quietly, and he read. It was very nearly enough.', [
+        ('DEX +3, AGI +2', 'bonus bDex,3; bonus bAgi,2;'),
+        ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
+        ('Damage against bosses +10%', 'bonus2 bAddClass,Class_Boss,10;'),
+        ('ATK +8%', 'bonus bAtkRate,8;'),
+        ("Attacks have a 10% chance to read the target's tracks for 5 seconds: Critical +15 and ranged physical damage "
+         '+8%',
+         'autobonus "{ bonus bCritical,15; bonus bLongAtkRate,8; }",100,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_CONCENTRATION; }";'),
+    ], [(7, 9, 18), (166, 10, 20), (24, 8, 16)], exclusive=True, stats={'Attack': 120}),
+    Unique(61658, 'Thornhide Mantle', 2505, 61, [], 'Take it off carefully. Take it off somebody else very carefully.', [
+        ('Max HP +8%, DEF +2', 'bonus bMaxHPrate,8; bonus bDef,2;'),
+        ('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;'),
+        ('Reflects 10% of melee damage taken', 'bonus bShortWeaponDamageReturn,10;'),
+        ('When hit, 10% chance to shake for 5 seconds: reflect another 30% of melee damage taken',
+         'autobonus2 "{ bonus bShortWeaponDamageReturn,30; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_REFLECTSHIELD; }";'),
+    ], [(1, 900, 1800), (21, 10, 16), (5, 12, 24)], exclusive=True),
+    Unique(61659, 'Shadowfang Claws', 1252, 62, [], 'They only make a sound on the way out.', [
+        ('AGI +3, STR +2', 'bonus bAgi,3; bonus bStr,2;'),
+        ('Critical +10', 'bonus bCritical,10;'),
+        ('ATK +18%', 'bonus bAtkRate,18;'),
+        ('Attacks have a 10% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,1000;'),
+        ('Attacks have an 8% chance to leap for 5 seconds: Critical +15 and critical damage +20%',
+         'autobonus "{ bonus bCritical,15; bonus bCritAtkRate,20; }",80,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_INCAGILITY; }";'),
+    ], [(4, 12, 24), (17, 60, 120), (24, 11, 22)], exclusive=True),
     # The Rootdeep (npc/custom/act3.txt): the Root Weevils drop the sandals, the Rootborers the fist, the Rot Nymphs
     # the robe, the Lost Diggers the gloves, the Root Gnomes the cap, the Elder Rootworm the trident,
     # and the Grave Collector drops the mask. The Rotheart keeps its bark.
@@ -5938,6 +5973,18 @@ if (.@up)
             ('Kills have a 15% chance to heat the rivets for 6 seconds: ATK and MATK +8%', None)],
     }, jobs='nonovice', crafted=True, kill='''if (rand(100) < 15)
 	bonus_script "{ bonus bAtkRate,8; bonus bMatkRate,8; }", 6, 1|8|1024, 1;'''),
+    # Porter Ambrose makes it from what Strangler's Path drops and its Heartblooms' nectar (npc/custom/strangler.txt).
+    Set('Strangleroot', 57, [
+        Piece(62068, 'Strangleroot Vest', 2309, 'Still growing, but slowly. Trim it now and then.',
+              [('Damage taken from Plant monsters -10%', 'bonus2 bSubRace,RC_Plant,10;')]),
+        Piece(62069, 'Strangleroot Wrap', 2503, 'It holds on to you a little more than you hold on to it.',
+              [('Max HP +4%', 'bonus bMaxHPrate,4;')]),
+        Piece(62070, 'Strangleroot Boots', 2405, 'You never trip on a root. They know their own.',
+              [('AGI +2, VIT +2', 'bonus bAgi,2; bonus bVit,2;')]),
+    ], {
+        2: [('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;')],
+        3: [('Damage against Earth monsters +8%', 'bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8;')],
+    }, jobs='nonovice', crafted=True),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',
               [('STR +3', 'bonus bStr,3;')]),

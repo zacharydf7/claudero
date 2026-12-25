@@ -7167,6 +7167,122 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 93016,
+     "title": "Lights in the Green: The Beacons",
+     "kind": "side",
+     "daily": null,
+     "giver": "Cartographer Liesel",
+     "place": "Strangler's Path",
+     "area": "Strangler's Path",
+     "description": "Light the eight beacon stones on Strangler's Path. They're marked on your minimap until they burn. Each takes 5 seconds to light, and if anything hits you before then, you have to start over. If thorns have closed the path, cut them down or go around. Then return to Cartographer Liesel (177, 134).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Beacons",
+       "count": 8,
+       "label": "beacons",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 93017,
+     "title": "Lights in the Green: Where the Lights Point",
+     "kind": "side",
+     "daily": null,
+     "giver": "Cartographer Liesel",
+     "place": "Strangler's Path",
+     "area": "Strangler's Path",
+     "description": "Every beacon throws its beam one way, and all eight beams cross at one place. Find it, read what's there, and defeat Briarhide in the Bear Dens. Then return to Cartographer Liesel (177, 134). - The beacon at (192, 344) points southeast. - The one at (356, 317) points west-southwest. - The one at (334, 254) points west-northwest. - The one at (265, 255) points north. - The one at (315, 196) points north-northwest. - The one at (296, 91) points north. - The one at (49, 168) points east-northeast. - The one at (85, 73) points northeast.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31720
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 93018,
+     "title": "Lights in the Green: The Hunter's Quarry",
+     "kind": "side",
+     "daily": null,
+     "giver": "Cartographer Liesel",
+     "place": "Strangler's Path",
+     "area": "Strangler's Path",
+     "description": "Defeat the Green Shadow, then return to Cartographer Liesel (177, 134). It comes back 25 to 35 minutes after it falls. What the hunter wrote about it: - \"It walks where the prints end.\" - \"When the small cats yowl at nothing, I'm close.\" - \"When I hurt it, it runs, and it wants me to follow.\"",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31721
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 93019,
+     "title": "Root and Scream",
+     "kind": "side",
+     "daily": null,
+     "giver": "Herbalist Ofa",
+     "place": "Strangler's Path",
+     "area": "Strangler's Path",
+     "description": "Pull five young mandrakes out of the glade in the south of Strangler's Path for Herbalist Ofa (178, 100). They're marked on your minimap. Each takes 4 seconds, and it only works while no Mandrake Shrieker is awake within 6 cells.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Roots",
+       "count": 5,
+       "label": "roots",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 93020,
+     "title": "The Hunter's Last Hunt",
+     "kind": "side",
+     "daily": null,
+     "giver": "Hunter's Journal",
+     "place": "Strangler's Path",
+     "area": "Strangler's Path",
+     "description": "Five pages have been torn out of the hunter's journal, and he left them where he stopped. The first is marked on your minimap. Each page says where the next one is, and the last one you've found stays in this log. Take all five back to the journal.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Pages",
+       "count": 5,
+       "label": "pages",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93021,
+     "title": "Clear the Way",
+     "kind": "side",
+     "daily": null,
+     "giver": "Porter Ambrose",
+     "place": "Strangler's Path",
+     "area": "Strangler's Path",
+     "description": "Cut down 10 walls of thorns on Strangler's Path for Porter Ambrose (182, 30). Hit any thorn five times and its whole wall falls, or cut it with a Vine Machete. The game tells you your count as it changes. Then return to him.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Walls",
+       "count": 10,
+       "label": "walls",
+       "bits": false
+      }
+     ]
     }
    ],
    "respawns": [
@@ -7538,6 +7654,16 @@
      "minutes": [
       30,
       40
+     ]
+    },
+    {
+     "map": "a3_fild01",
+     "place": "Strangler's Path",
+     "mob": 31720,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
      ]
     },
     {

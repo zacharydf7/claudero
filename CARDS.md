@@ -700,6 +700,8 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Mandrake Shrieker | Strangler's Path | Headgear | INT +2; Resistance to Silence +50%; Max SP +5% |
 | Strangler Vine (chase) | Strangler's Path | Accessory | STR +3; DEX +3; Attacks have a 10% chance to Poison the target; Damage against Plant monsters +20% |
 | Bramble Bear (chase) | Strangler's Path | Armor | VIT +3; Max HP +8%; Damage taken from Brute monsters -15% |
+| Briarhide | Strangler's Path | Garment | VIT +4; Max HP +8%; Reflects 5% of melee damage taken |
+| The Green Shadow | Strangler's Path | Weapon | AGI +4; Critical +12; Damage against Earth monsters +20% |
 | Root Weevil | The Rootdeep | Footgear | VIT +3; Max HP +6%; DEF +1 |
 | Rootborer | The Rootdeep | Weapon | STR +2; Damage against Earth monsters +15%; ATK +10; HIT +5 |
 | Blindroot Mole | The Rootdeep | Headgear | DEX +3; Resistance to Blind +50%; HIT +5 |

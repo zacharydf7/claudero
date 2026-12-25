@@ -1577,6 +1577,61 @@ QuestInfoList[93015] = {
 	Summary = "The Coral Sanctum"
 }
 
+-- Strangler's Path (npc/custom/strangler.txt)
+QuestInfoList[93016] = {
+	Title = "Lights in the Green: The Beacons",
+	Description = {
+		"Light the eight beacon stones on Strangler's Path. They're marked on your minimap until they burn. Each takes 5 seconds to light, and if anything hits you before then, you have to start over. If thorns have closed the path, cut them down or go around. Then return to Cartographer Liesel (177, 134)."
+	},
+	Summary = "Strangler's Path"
+}
+QuestInfoList[93017] = {
+	Title = "Lights in the Green: Where the Lights Point",
+	Description = {
+		"Every beacon throws its beam one way, and all eight beams cross at one place. Find it, read what's there, and defeat Briarhide in the Bear Dens. Then return to Cartographer Liesel (177, 134).",
+		"- The beacon at (192, 344) points southeast.",
+		"- The one at (356, 317) points west-southwest.",
+		"- The one at (334, 254) points west-northwest.",
+		"- The one at (265, 255) points north.",
+		"- The one at (315, 196) points north-northwest.",
+		"- The one at (296, 91) points north.",
+		"- The one at (49, 168) points east-northeast.",
+		"- The one at (85, 73) points northeast."
+	},
+	Summary = "Strangler's Path"
+}
+QuestInfoList[93018] = {
+	Title = "Lights in the Green: The Hunter's Quarry",
+	Description = {
+		"Defeat the Green Shadow, then return to Cartographer Liesel (177, 134). It comes back 25 to 35 minutes after it falls. What the hunter wrote about it:",
+		"- \"It walks where the prints end.\"",
+		"- \"When the small cats yowl at nothing, I'm close.\"",
+		"- \"When I hurt it, it runs, and it wants me to follow.\""
+	},
+	Summary = "Strangler's Path"
+}
+QuestInfoList[93019] = {
+	Title = "Root and Scream",
+	Description = {
+		"Pull five young mandrakes out of the glade in the south of Strangler's Path for Herbalist Ofa (178, 100). They're marked on your minimap. Each takes 4 seconds, and it only works while no Mandrake Shrieker is awake within 6 cells."
+	},
+	Summary = "Strangler's Path"
+}
+QuestInfoList[93020] = {
+	Title = "The Hunter's Last Hunt",
+	Description = {
+		"Five pages have been torn out of the hunter's journal, and he left them where he stopped. The first is marked on your minimap. Each page says where the next one is, and the last one you've found stays in this log. Take all five back to the journal."
+	},
+	Summary = "Strangler's Path"
+}
+QuestInfoList[93021] = {
+	Title = "Clear the Way",
+	Description = {
+		"Cut down 10 walls of thorns on Strangler's Path for Porter Ambrose (182, 30). Hit any thorn five times and its whole wall falls, or cut it with a Vine Machete. The game tells you your count as it changes. Then return to him."
+	},
+	Summary = "Strangler's Path"
+}
+
 -- Act 4's side quests (npc/custom/act4_side.txt)
 QuestInfoList[94001] = {
 	Title = "The Hanged of the Heath",
@@ -2908,6 +2963,43 @@ QuestInfoList[97037] = {
 		"- Under the dust somebody has cut a line: \"For the Sun King, as soon as he is buried.\" Nobody ever came back to finish it."
 	},
 	Summary = "The Kings' Road"
+}
+QuestInfoList[97039] = {
+	Title = "The Open Ledger: A Pay Slip",
+	Description = {
+		"Somebody paid Cartographer Liesel for her map, in advance. The slip says:",
+		"- \"For a map of every way to the old temple. B.\"",
+		"- Under it is a seal of black wax: an open ledger."
+	},
+	Summary = "Strangler's Path"
+}
+QuestInfoList[97040] = {
+	Title = "The Hunter's Last Hunt: Day 1",
+	Description = {
+		"\"Day 1. It isn't afraid of the bears. It walked west, straight through the small cats, and not one of them moved. I'll sit in the clearing where the way from the north comes down, west of everything wet, and wait.\""
+	},
+	Summary = "Strangler's Path"
+}
+QuestInfoList[97041] = {
+	Title = "The Hunter's Last Hunt: Day 3",
+	Description = {
+		"\"Day 3. It drinks. Not here: at the long bridge, where the path runs straight across the northern pond. I'll be in the middle of it, with water on both sides, so it can only come from the ends.\""
+	},
+	Summary = "Strangler's Path"
+}
+QuestInfoList[97042] = {
+	Title = "The Hunter's Last Hunt: Day 4",
+	Description = {
+		"\"Day 4. It came from under the water. I've lost a boot. There's a clearing with the big pond on every side, southeast of here. I'll have an eye on all of it.\""
+	},
+	Summary = "Strangler's Path"
+}
+QuestInfoList[97043] = {
+	Title = "The Hunter's Last Hunt: Day 6",
+	Description = {
+		"\"Day 6. It sat on the other bank and looked at me until it got dark. I think it's bored. I'm going where it can't hide: the open glade in the south, at its eastern side.\""
+	},
+	Summary = "Strangler's Path"
 }
 QuestInfoList[98001] = {
 	Title = "The Under-Gardener: The Packet",

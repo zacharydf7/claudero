@@ -677,6 +677,12 @@ Body:
     Sprite: MUSCIPULAR
   - Mob: A3_BRAMBLE_BEAR
     Sprite: LEIB_OLMAI
+  - Mob: A3_BRIARHIDE
+    Sprite: LEIB_OLMAI
+  - Mob: A3_GREEN_SHADOW
+    Sprite: JAGUAR
+  - Mob: A3_THORN_WALL
+    Sprite: MD_AIRBOAT_TREE
   # The Rootdeep's monsters (mob_db.yml).
   - Mob: A3_ROOT_WEEVIL
     Sprite: TRI_JOINT
