@@ -50,6 +50,23 @@ class TestClientTests(unittest.TestCase):
                          b"[Data]\r\n0=testserver.grf\r\n1=patch.grf\r\n2=data.grf\r\n")
         self.assertIn(b"<port>6901</port>", ClientGrf(self.test / "testserver.grf").read("data\\clientinfo.xml"))
 
+    def test_write_client_files_should_put_the_test_folders_sprites_first_when_given_a_sprites_archive(self):
+        self.test.mkdir()
+        (self.test / "sprites.grf").write_bytes(b"sprites")
+
+        testclient.write_client_files(self.live, self.test, 1)
+
+        self.assertEqual((self.test / "DATA.INI").read_bytes(),
+                         b"[Data]\r\n0=sprites.grf\r\n1=testserver.grf\r\n2=patch.grf\r\n3=data.grf\r\n")
+
+    def test_mirror_should_keep_the_test_folders_sprites_when_given_a_live_folder_without_them(self):
+        self.test.mkdir()
+        (self.test / "sprites.grf").write_bytes(b"sprites")
+
+        testclient.mirror(self.live, self.test)
+
+        self.assertEqual((self.test / "sprites.grf").read_bytes(), b"sprites")
+
     def test_mirror_should_link_files_and_copy_settings_when_given_a_new_folder(self):
         testclient.mirror(self.live, self.test)
 

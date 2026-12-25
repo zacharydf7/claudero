@@ -4,10 +4,11 @@ is never changed:
 The test folder mirrors the live one with hard links for files and junctions for folders, so each start picks up the
 launcher's latest patch without copying gigabytes; both folders must be on the same drive. The folders the client
 writes to (settings, screenshots, replays) are its own, with the live settings copied once. Its own DATA.INI puts
-testserver.grf first, whose server list points at the test server's login on this PC. It starts the test server's
-containers if they're stopped and waits for the map server, then the game. Errors show in a message box, since a
-shortcut runs it with no console. The slot (default 1) picks the test server, as CLAUDERO_TEST_SLOT does for
-deploy/testserver.sh; give each slot a test folder of its own.
+testserver.grf, whose server list points at the test server's login on this PC, ahead of the live archives; a
+sprites.grf put in the test folder goes ahead of both, to try new monster sprites in that test client only. It starts
+the test server's containers if they're stopped and waits for the map server, then the game. Errors show in a message
+box, since a shortcut runs it with no console. The slot (default 1) picks the test server, as CLAUDERO_TEST_SLOT does
+for deploy/testserver.sh; give each slot a test folder of its own.
 """
 import ctypes
 import os
@@ -20,7 +21,7 @@ from pathlib import Path
 from grf import build_grf
 
 REPO = Path(__file__).resolve().parent.parent
-OWN_FILES = {"data.ini", "testserver.grf"}
+OWN_FILES = {"data.ini", "testserver.grf", "sprites.grf"}
 # Folders the client writes to. savedata holds its options, keys and window layout.
 OWN_FOLDERS = {"savedata", "screenshot", "replay", "memo"}
 
@@ -85,13 +86,15 @@ def write_if_changed(path: Path, content: bytes) -> None:
 
 
 def write_client_files(live: Path, test: Path, slot: int) -> None:
-    """testserver.grf with the test server list, read before every archive the live DATA.INI names."""
+    """testserver.grf with the test server list, read before every archive the live DATA.INI names, and after the
+    test folder's own sprites.grf if it has one."""
     clientinfo = server_list(slot)
     write_if_changed(test / "testserver.grf", build_grf({"data\\clientinfo.xml": clientinfo,
                                                          "data\\sclientinfo.xml": clientinfo}))
     archives = [line.split("=", 1)[1].strip() for line in (live / "DATA.INI").read_text("ascii").splitlines()
                 if "=" in line]
-    lines = ["[Data]"] + [f"{index}={name}" for index, name in enumerate(["testserver.grf", *archives])]
+    own = ["sprites.grf"] if (test / "sprites.grf").exists() else []
+    lines = ["[Data]"] + [f"{index}={name}" for index, name in enumerate([*own, "testserver.grf", *archives])]
     write_if_changed(test / "DATA.INI", ("\r\n".join(lines) + "\r\n").encode("ascii"))
 
 
