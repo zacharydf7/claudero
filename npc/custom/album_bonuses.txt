@@ -1118,6 +1118,8 @@ OnInit:
 	callsub S_Card, 63343, 14, 1, 2, 3, 4, 5;	// Warboss Grukk Card
 	callsub S_Card, 63344, 3, 1, 2, 3, 3, 3, 99, 1, 2, 3, 4, 5, 100, 1, 2, 3, 4, 5;	// Mire Hag Card
 	callsub S_Card, 63345, 2, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5;	// Cocooned Knight Card
+	callsub S_Card, 63346, 8, 1, 2, 3, 4, 5, 134, 500, 1000, 1500, 2000, 2500, 108, 2, 3, 5, 6, 8;	// Venomhide Card
+	callsub S_Card, 63347, 2, 1, 2, 2, 2, 2, 79, 3, 5, 8, 10, 13, 14, 1, 2, 3, 4, 5;	// Grandweaver Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 145, 150, 300, 450, 600, 750;	// Grave Spore Card

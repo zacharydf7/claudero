@@ -511,15 +511,6 @@ function	script	F_VenChase	{
 	return;
 }
 
-// F_VenAlive <id>: whether the monster with that ID is alive. A monster's death event runs before it's gone, so this
-// checks its HP as well.
-function	script	F_VenAlive	{
-	if (!unitexists(getarg(0)))
-		return 0;
-	getunitdata getarg(0), .@u;
-	return .@u[UMOB_HP] > 0;
-}
-
 // F_VenRecord <first>, <first Empowered>: counts the attached player's clear for their account and keeps its best
 // time, or its best tier for an Empowered run. On <first> (the account's first clear) it gives the Venture's gift and
 // one of its uniques, and on <first Empowered> (its first full Empowered clear) another of its uniques. A run that
@@ -800,7 +791,7 @@ function	script	F_VenPacks	{
 				continue;
 			.@alive = 0;
 			for (.@j = 'PackAt[.@i]; .@j < 'PackAt[.@i] + 'PackSize[.@i]; .@j++)
-				.@alive += callfunc("F_VenAlive", 'PackGid[.@j]);
+				.@alive += callfunc("F_Alive", 'PackGid[.@j]);
 			if (.@alive)
 				continue;
 			'PackDone[.@i] = 1;
@@ -842,13 +833,13 @@ function	script	F_VenNests	{
 			instance_announce 0, 'GuideShort$ + ": " + 'BonusGoal$, bc_map, "0x66CCFF";
 	} else if (.@do$ == "mark") {
 		for (.@i = 0; .@i < .@count; .@i++)
-			if (callfunc("F_VenAlive", 'Nest[.@i]))
+			if (callfunc("F_Alive", 'Nest[.@i]))
 				viewpointmap .@map$, 1, 'NestX[.@i], 'NestY[.@i], 30 + .@i, 0xFF8800;
 	} else if (.@do$ == "dead") {
 		// A kill event can run late (the killer had a dialog open), even after its own stage: only a nest newly
 		// destroyed counts.
 		for (.@i = 0; .@i < .@count; .@i++) {
-			if ('NestDown[.@i] || callfunc("F_VenAlive", 'Nest[.@i]))
+			if ('NestDown[.@i] || callfunc("F_Alive", 'Nest[.@i]))
 				continue;
 			'NestDown[.@i] = 1;
 			viewpointmap .@map$, 2, 0, 0, 30 + .@i, 0;
@@ -879,17 +870,17 @@ function	script	F_VenNests	{
 		// Keep only the hatchlings still alive, then hatch more at each nest left.
 		.@n = 0;
 		for (.@i = 0; .@i < getarraysize('Hatch); .@i++) {
-			if (callfunc("F_VenAlive", 'Hatch[.@i])) {
+			if (callfunc("F_Alive", 'Hatch[.@i])) {
 				'Hatch[.@n] = 'Hatch[.@i];
 				.@n++;
 			}
 		}
 		deletearray 'Hatch[.@n], getarraysize('Hatch) - .@n;
 		for (.@i = 0; .@i < .@count; .@i++)
-			.@alive += callfunc("F_VenAlive", 'Nest[.@i]);
+			.@alive += callfunc("F_Alive", 'Nest[.@i]);
 		.@cap = .@alive * 4 * 'PackMult / 10;
 		for (.@i = 0; .@i < .@count; .@i++) {
-			if (!callfunc("F_VenAlive", 'Nest[.@i]))
+			if (!callfunc("F_Alive", 'Nest[.@i]))
 				continue;
 			for (.@j = 0; .@j < 'Mult / 10 * 2 && .@n < .@cap; .@j++) {
 				// Empowered, raised to the tier with a quiet label: an endless stream of top-ups (F_WayKill) otherwise.
@@ -935,7 +926,7 @@ function	script	F_FeastKing	{
 		viewpointmap .@map$, 1, 'BossX, 'BossY, 1, 0xFF0000;
 	else if (.@do$ == "dead") {
 		// A kill event can run late (the killer had a dialog open), after its own stage: only the King's death counts.
-		if (callfunc("F_VenAlive", 'Boss))
+		if (callfunc("F_Alive", 'Boss))
 			return 0;
 		.@x = 'BossX;
 		.@y = 'BossY;
@@ -986,7 +977,7 @@ function	script	F_FeastKing	{
 		.@n = 0;
 		for (.@i = 0; .@i < getarraysize('Kin); .@i++) {
 			.@k = 'Kin[.@i];
-			if (!callfunc("F_VenAlive", .@k))
+			if (!callfunc("F_Alive", .@k))
 				continue;
 			getunitdata .@k, .@u;
 			if (distance(.@u[UMOB_X], .@u[UMOB_Y], .@b[UMOB_X], .@b[UMOB_Y]) <= 2) {
@@ -1041,7 +1032,7 @@ a1_camp,92,131,4	script	Farmer Hetty	4_F_FRUIT,{
 // the Apple Thief ('ThiefId), and beating it earns the secret's star ('StarSecret). It's back in the crate if it
 // vanished between stages.
 a1_feast,18,140,4	script	Apple Crate#201	4_WOODBOX,{
-	if ('StarSecret || callfunc("F_VenAlive", 'Thief)) {
+	if ('StarSecret || callfunc("F_Alive", 'Thief)) {
 		mes "Nothing in here now but apple cores.";
 		close;
 	}
@@ -1052,7 +1043,7 @@ a1_feast,18,140,4	script	Apple Crate#201	4_WOODBOX,{
 	mes "Something inside is munching. You lift the lid...";
 	close2;
 	// The dialog can stay open: another player may have let it out, or the run may be over.
-	if ('State != 1 || 'StarSecret || callfunc("F_VenAlive", 'Thief))
+	if ('State != 1 || 'StarSecret || callfunc("F_Alive", 'Thief))
 		end;
 	monster instance_mapname('Map$), 22, 140, "--ja--", 'ThiefId, 1, strnpcinfo(3) + "::OnThiefDead";
 	'Thief = $@mobid[0];
@@ -1275,7 +1266,7 @@ function	script	F_MineTyrant	{
 		viewpointmap .@map$, 1, 'ChamberX[4], 'ChamberY[4] + 4, 1, 0xFF0000;
 	else if (.@do$ == "dead") {
 		// A kill event can run late (the killer had a dialog open), and his diggers die too: only his death counts.
-		if (callfunc("F_VenAlive", 'Boss))
+		if (callfunc("F_Alive", 'Boss))
 			return 0;
 		'StarBonus = 1;
 		'StarChallenge = !'Jammed;
@@ -1624,7 +1615,7 @@ function	script	F_HoardRun	{
 	} else if (.@do$ == "dead") {
 		// A kill event can run late (the killer had a dialog open), and the dragonkin die too: only the Shadow's
 		// death counts.
-		if (!'Woke || 'Slain || callfunc("F_VenAlive", 'Boss))
+		if (!'Woke || 'Slain || callfunc("F_Alive", 'Boss))
 			return 0;
 		'Slain = 1;
 		'StarChallenge = gettimetick(2) - 'WokeTick <= 180;
@@ -1770,7 +1761,7 @@ function	script	F_HoardPayout	{
 // out a Hoard Hatchling ('HatchId), and beating it earns the secret's star ('StarSecret). Its nest is lined with gold
 // (F_HoardPayout).
 dra_hoard,63,172,4	script	Dragon Egg#204	4_DRAGON_EGG,{
-	if ('StarSecret || callfunc("F_VenAlive", 'Hatchling)) {
+	if ('StarSecret || callfunc("F_Alive", 'Hatchling)) {
 		mes "Only bits of shell left.";
 		close;
 	}
@@ -1782,7 +1773,7 @@ dra_hoard,63,172,4	script	Dragon Egg#204	4_DRAGON_EGG,{
 		close;
 	close2;
 	// The dialog can stay open: another player may have cracked it, or the run may be over.
-	if ('State != 1 || 'StarSecret || callfunc("F_VenAlive", 'Hatchling))
+	if ('State != 1 || 'StarSecret || callfunc("F_Alive", 'Hatchling))
 		end;
 	monster instance_mapname('Map$), 63, 172, "--ja--", 'HatchId, 1, strnpcinfo(3) + "::OnHatchlingDead";
 	'Hatchling = $@mobid[0];
@@ -1961,7 +1952,7 @@ function	script	F_TourName	{
 function	script	F_TourSig	{
 	.@gid = getarg(0);
 	.@c = getarg(1);
-	if (!callfunc("F_VenAlive", .@gid))	// its kill event can run late (the killer had a dialog open)
+	if (!callfunc("F_Alive", .@gid))	// its kill event can run late (the killer had a dialog open)
 		return 0;
 	getunitdata .@gid, .@u;
 	if (.@c == 5) {	// the High Priest's: a tenth of its HP back, and Kyrie Eleison
@@ -2110,7 +2101,7 @@ function	script	F_TourRun	{
 					'Echo = 0;
 				} else if ('SigTick % ('Masked ? 10 : 3) == 0) {
 					.@c = 'Masked ? ('SigTick / 10 - 1) % 8 : 'Foe;
-					if ('Masked && callfunc("F_VenAlive", 'Masked))
+					if ('Masked && callfunc("F_Alive", 'Masked))
 						unittalk 'Masked, getmonsterinfo('MaskedId, MOB_NAME) + " : " + 'ChampClass$[.@c] + " style!";
 					if (callfunc("F_TourSig", .@gid, .@c) && 'SigTwice[.@c])
 						'Echo = .@c + 1;
@@ -2576,7 +2567,7 @@ function	script	F_CarAshur	{
 		callfunc "F_CarMark";
 	} else if (.@do$ == "dead") {
 		// A kill event can run late (the killer had a dialog open), after its own stage: only Ashur's death counts.
-		if (callfunc("F_VenAlive", 'Boss))
+		if (callfunc("F_Alive", 'Boss))
 			return 0;
 		'StarBonus = !'Lost;
 		'StarChallenge = !'Bruised;
@@ -2616,7 +2607,7 @@ function	script	F_CarAshur	{
 		.@n = 0;
 		for (.@i = 0; .@i < getarraysize('Zeal); .@i++) {
 			.@z = 'Zeal[.@i];
-			if (!callfunc("F_VenAlive", .@z))
+			if (!callfunc("F_Alive", .@z))
 				continue;
 			getunitdata .@z, .@u;
 			if (distance(.@u[UMOB_X], .@u[UMOB_Y], .@cx, .@cy) <= 2) {
@@ -2845,7 +2836,7 @@ function	script	F_TemWheels	{
 		for (.@i = 0; .@i < getarraysize('Rush); .@i++) {
 			.@r = 'Rush[.@i];
 			.@w = 'RushTo[.@i];
-			if (!callfunc("F_VenAlive", .@r))
+			if (!callfunc("F_Alive", .@r))
 				continue;
 			getunitdata .@r, .@u;
 			if (distance(.@u[UMOB_X], .@u[UMOB_Y], 'WheelX[.@w], 'WheelY[.@w]) <= 2) {
@@ -2925,7 +2916,7 @@ function	script	F_TemBakonawa	{
 	} else if (.@do$ == "dead") {
 		// A kill event can run late (the killer had a dialog open), even after a dive: only Bakonawa's death or a
 		// crystal newly broken counts.
-		if (!'Under && !callfunc("F_VenAlive", 'Boss)) {
+		if (!'Under && !callfunc("F_Alive", 'Boss)) {
 			'StarChallenge = 'Dives < 3;
 			.@x = 'SurfX['Surf];
 			.@y = 'SurfY['Surf];
@@ -2934,7 +2925,7 @@ function	script	F_TemBakonawa	{
 			return 0;
 		}
 		for (.@k = 0; .@k < 'CryN; .@k++) {
-			if ('CryDown[.@k] || callfunc("F_VenAlive", 'Cry[.@k]))
+			if ('CryDown[.@k] || callfunc("F_Alive", 'Cry[.@k]))
 				continue;
 			'CryDown[.@k] = 1;
 			viewpointmap .@map$, 2, 0, 0, 40 + .@k, 0;
@@ -2968,7 +2959,7 @@ function	script	F_TemBakonawa	{
 				}
 			}
 		}
-		if (!callfunc("F_VenAlive", 'Boss))	// its death's kill event is still to come
+		if (!callfunc("F_Alive", 'Boss))	// its death's kill event is still to come
 			return 0;
 		'UpTicks++;
 		if ('UpTicks < 23)
@@ -3228,7 +3219,7 @@ function	script	F_AbbSpheres	{
 		.@id = 'Monk[.@m];
 		if (!.@id)
 			continue;
-		.@alive = callfunc("F_VenAlive", .@id);
+		.@alive = callfunc("F_Alive", .@id);
 		if (.@alive) {
 			getunitdata .@id, .@u;
 			.@x = .@u[UMOB_X];
@@ -3240,7 +3231,7 @@ function	script	F_AbbSpheres	{
 			.@o = 'Orb[.@m * 5 + .@k];
 			if (!.@o)
 				continue;
-			if (!.@alive || !callfunc("F_VenAlive", .@o)) {
+			if (!.@alive || !callfunc("F_Alive", .@o)) {
 				if (unitexists(.@o))
 					removemonster .@o;
 				'Orb[.@m * 5 + .@k] = 0;
@@ -3392,7 +3383,7 @@ function	script	F_AbbMasters	{
 	else if (.@do$ == "dead") {
 		// A kill event can run late (the killer had a dialog open): only a master newly beaten counts.
 		for (.@i = 0; .@i < 'MasterAt; .@i++) {
-			if ('MasterDown[.@i] || callfunc("F_VenAlive", 'Master[.@i]))
+			if ('MasterDown[.@i] || callfunc("F_Alive", 'Master[.@i]))
 				continue;
 			'MasterDown[.@i] = 1;
 			instance_announce 0, "The " + getmonsterinfo('MasterId[.@i], MOB_NAME) + " falls!", bc_map, "0xFFFF00";
@@ -3467,7 +3458,7 @@ function	script	F_AbbSpirit	{
 	} else if (.@do$ == "mark")
 		viewpointmap .@map$, 1, 'BossX, 'BossY, 1, 0xFF0000;
 	else if (.@do$ == "dead") {
-		if (callfunc("F_VenAlive", 'Boss))	// an echo fell
+		if (callfunc("F_Alive", 'Boss))	// an echo fell
 			return 0;
 		if ('WayTier && !'Risen) {
 			'Risen = 1;
@@ -3481,7 +3472,7 @@ function	script	F_AbbSpirit	{
 		callfunc "F_DeepClear", 'BossX, 'BossY;
 	} else if (.@do$ == "tick") {
 		callfunc "F_AbbSpheres";
-		if ('Echoes >= 2 || !callfunc("F_VenAlive", 'Boss))
+		if ('Echoes >= 2 || !callfunc("F_Alive", 'Boss))
 			return 0;
 		getunitdata 'Boss, .@b;
 		if (.@b[UMOB_HP] * 3 > .@b[UMOB_MAXHP] * (2 - 'Echoes))

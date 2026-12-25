@@ -52,10 +52,10 @@ He always drops one of Aldric's Sigils, and sometimes Aldric's Oath.
 
 She stands at the edge of the grove, and has work for level 60 and up.
 
-- **Cut Loose** is a story in three parts so far: six cocoons to open, a trail of her knight's gear to follow, and the knight
+- **Cut Loose** is a story in three parts: six cocoons to open, a trail of her knight's gear to follow, and the knight
   himself. The cocoons are on your minimap, and so is the first piece of the trail. Each piece has a page that says where the
-  next one is, and your quest log keeps it. You get a random unique, once for each account. The story will continue in the
-  Spider Grotto.
+  next one is, and your quest log keeps it. You get a random unique, once for each account. The second half, Into
+  the Nest, is in [the Spider Grotto](/guide/grotto).
 - **Burn It All:** burn 15 webs. You get **Aldric's Torch**, a unique accessory whose hits burn webs, and 100 Legacy XP once
   for each account.
 

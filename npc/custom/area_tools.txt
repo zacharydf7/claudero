@@ -319,6 +319,31 @@ function	script	F_Struck	{
 	return;
 }
 
+// F_Alive <monster>: whether there's a monster with that GID, and it's alive. A death event runs before the monster is
+// gone, so its HP tells.
+function	script	F_Alive	{
+	if (!unitexists(getarg(0)))
+		return false;
+	getunitdata getarg(0), .@unit;
+	return .@unit[UMOB_HP] > 0;
+}
+
+// F_AllyPower <ally>, <level>, <Max HP>, <attack>: gives an ally (F_UniqueSummon) that strength. The attack is a whole
+// swing, as in $@RefAtk[], STR and level included, and the ally keeps dealing its own STR plus its spawn level, so its
+// weapon ATK is the rest.
+function	script	F_AllyPower	{
+	getunitdata getarg(0), .@ally;
+	.@base = .@ally[UMOB_STR] + .@ally[UMOB_LEVEL];
+	.@hp = getarg(2);
+	.@atk = getarg(3);
+	setunitdata getarg(0), UMOB_LEVEL, getarg(1);
+	setunitdata getarg(0), UMOB_MAXHP, .@hp;
+	setunitdata getarg(0), UMOB_HP, .@hp;
+	setunitdata getarg(0), UMOB_ATKMIN, cap_value(.@atk - .@base, 0, 65535);
+	setunitdata getarg(0), UMOB_ATKMAX, cap_value(.@atk * 13 / 10 - .@base, 0, 65535);
+	return;
+}
+
 // F_Burst <map>, <x>, <y>, <range>, <percent>, <text>: an attack that hits every living player within <range> cells of
 // the point for <percent> of their Max HP, and tells them why.
 function	script	F_Burst	{

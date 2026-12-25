@@ -1495,8 +1495,8 @@ to the next, so a new player always knows where to go and never has to look up a
   hides again. On the shore and in the Drowned Temple it's Tidecursed (elite_trails.txt), and leaves seawater where it
   walks, which slows whoever steps in it. Both give one more of the map's common material to everyone who helped.
 - Act 3's side quests (npc/custom/act3_side.txt) follow Act 2's: poison, honey and tongues for the Jungle Medic's
-  antivenom (potions and Yggdrasil Berries), the Ironhide tribe's drops for the Outfitter (gear with bonuses), four travelers cut
-  down from guarded cocoons in the Spider Grotto (Shard Dust and shards), an old tiger baited out with meat in the
+  antivenom (potions and Yggdrasil Berries), the Ironhide tribe's drops for the Outfitter (gear with bonuses), eight travelers cut
+  down from guarded cocoons in the Spider Grotto (Shard Dust, a title and shards), an old tiger baited out with meat in the
   Overgrown Ruins (better gear), a daily bounty on five Act 3 elites from Vinehaven's Bounty Board, three waves and
   the Tide Caller at the wreckers' beacon on the coast (a Corruption Shard and Ascension Shards), four wrecks'
   nameboards on the coast, in the cove and on the isle (zeny and a Socket Shard) and three hymn stones whose words,
@@ -1572,7 +1572,7 @@ to the next, so a new player always knows where to go and never has to look up a
   around him until he's at 60%. The Peacemaker (93031 to 93033) hears both sides out and holds seal 2 of the Open Ledger.
 - The Sinkmire (levels 62 to 67, #262, npc/custom/sinkmire.txt) lies south of the Deep Jungle's glade and took that map's
   Mudback Bears, which stun and strike with earth, and Bog Hydras, which cast Cold Bolt but never move, and the Rootdeep's
-  Rot Miasmas. Saltmarsh Toads, Pitcher Traps and Bog Fumes live here and in the Drowned Isle or the Spider Grotto. The
+  Rot Miasmas. Pitcher Traps and Bog Fumes live here too, and Saltmarsh Toads here and in the Drowned Isle. The
   Bog Hydra card is its chase card, and the Mudback Hide Coat drops from the Bears.
 - 26 patches of mud hold whoever stands still in one: players after 3 seconds, and Bears, Toads and Hydras that are
   fighting, which then take 25% more damage for 4 seconds, elites for 6. The Mire Hag, every 10 minutes, makes three more
@@ -1597,18 +1597,27 @@ to the next, so a new player always knows where to go and never has to look up a
   HP the Weaver Above has to die before he can. Cut Loose (93039 to 93041) is Squire Dalla's, and goes on in the Spider
   Grotto. Burn It All (93042) is hers too, Gnat Bites (93043) Herbalist Mott's and The Silk Trade (93044) Corso's, who then
   buys 50 pieces of silk or powder a day above a shop's price. Dalla makes Aldric's Oath and Corso the Silkwarden Shawl.
-- The Spider Grotto (levels 63 to 66) keeps its Grotto Spiders and adds eight monsters of its own, each with a card:
-  Brood Crawlers that strike with shadow and blind, Silkflies that strike with wind and silence, Grotto Centipedes
-  that poison and pierce armor, Grotto Hornets that strike twice and poison, Venom Spores that poison and confuse,
-  Spider Egg Sacs that never move and hatch Grotto Spiders when hit, Pitcher Traps that never move and spit acid at
-  whoever comes close, and Bog Fumes that poison and curse. The Grotto Spiders now drop a card of their own instead of the
-  official Giant Spider Card. The Pitcher Trap and Bog Fume cards are the grotto's chase cards, and the Grotto
-  Spider, Brood Crawler and Spider Egg Sac cards make the Broodkeeper set. The grotto's monsters also drop Black
-  Eggshells, Silkfly Wings and Grotto Mandibles, which Arrow Crafting turns into Arrows of Shadow, Arrows of Wind and
-  Sharp Arrows. Seven uniques drop only there: Grottoweave Boots from the Grotto Spiders, the Broodcrawler Pike from
-  the Brood Crawlers, the Silkfly Wingclip from the Silkflies, Centipede Knuckles from the Grotto Centipedes, the
-  Hornet-Sting Sword from the Grotto Hornets, the Sporecloud Wand from the Venom Spores and the Pitcher-Vine Robe from
-  the Pitcher Traps.
+- The Spider Grotto (levels 63 to 66, #258, npc/custom/grotto.txt) keeps its Grotto Spiders and has five monsters of its
+  own, each with a card: Brood Crawlers that strike with shadow and blind, Grotto Centipedes that poison and pierce armor,
+  Grotto Hornets that strike twice and poison, Venom Spores that poison and confuse, and burst when they die, and Spider Egg
+  Sacs that never move. The Silkflies live in the Briarwood, and the Pitcher Traps and Bog Fumes in the Sinkmire. The Grotto
+  Spiders drop a card of their own instead of the official Giant Spider Card, and the Grotto Spider, Brood Crawler and Spider
+  Egg Sac cards make the Broodkeeper set. The brood also drops Black Eggshells, Silkfly Wings and Grotto Mandibles, which
+  Arrow Crafting turns into Arrows of Shadow, Arrows of Wind and Sharp Arrows. Seven uniques drop only from them: Grottoweave
+  Boots from the Grotto Spiders, the Broodcrawler Pike from the Brood Crawlers, the Silkfly Wingclip from the Silkflies,
+  Centipede Knuckles from the Grotto Centipedes, the Hornet-Sting Sword from the Grotto Hornets, the Sporecloud Wand from the
+  Venom Spores and the Pitcher-Vine Robe from the Pitcher Traps.
+- Eight cocoons in the Grotto have somebody in them. Whoever cuts one free, with 5 seconds in which nothing hits them, has a
+  swordsman, an archer or a priest beside them for a minute (F_UniqueSummon, two at a time). Each cocoon always has the same
+  kind, and is full again for that character after 10 minutes (A3Captive). A Spider Egg Sac never hatches by itself. One that
+  breaks lets out three spiderlings that give nothing, and calls the Brood Crawlers within 10 cells, which are passive
+  otherwise. That's the reverse of Rotwood Den's sacs.
+- Venomhide, every 10 minutes in the eastern tunnel, spits along a line, and rolls down the tunnel at half and a quarter of
+  its HP. The Grandweaver, every 25 to 35 minutes, sits in the cavern where the Webwood's gate comes out, never walks and
+  starts nothing: she webs one of her cavern's two ways in shut, never both, lets down four Egg Clusters, and drops on one of
+  three marks. Into the Nest (93045 to 93047, Squire Dalla) ends Cut Loose and holds seal 3 of the Open Ledger. Leave the
+  Eggs (93049) is hers too, and A Better Antivenom (93048) is Eskil's, who also makes the Nestbane Greaves and the
+  Grandweaver's Bow. The Webwood Ranger's Cocoons in the Grotto (93003) asks for all eight captives.
 - The Overgrown Ruins (levels 64 to 68) have eight monsters of their own, each with a card: Temple Wardens that stun
   and break armor, Ruin Raiders that strike twice and cause bleeding, Rubble Crawlers that strike with earth and raise
   Earth Spikes, Mossy Colossi that stun, Vine Dryads that put their prey to sleep from range, Vine-Choked Statues that

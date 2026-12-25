@@ -2672,6 +2672,33 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_Repellent";
+  # The Spider Grotto (#258, npc/custom/grotto.txt)
+  - Id: 60701
+    AegisName: Eskils_Antivenom
+    Name: "Eskil's Antivenom"
+    Type: Usable
+    Buy: 1500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_EskilsAntivenom";
+  - Id: 60702
+    AegisName: Venomhide_Segment
+    Name: Venomhide Segment
+    Type: Etc
+    Buy: 3000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60703
+    AegisName: Grandweavers_Spinneret
+    Name: "Grandweaver's Spinneret"
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -10531,6 +10558,34 @@ Body:
       bonus bVit,2;
       bonus bMaxHPrate,8;
       autobonus2 "{ bonus2 bSubClass,Class_Normal,25; bonus2 bSubClass,Class_Boss,25; }",50,4000,BF_WEAPON|BF_MAGIC;
+  - Id: 63346
+    AegisName: Venomhide_Card
+    Name: Venomhide Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bResEff,Eff_Poison,5000;
+      bonus2 bSubEle,Ele_Poison,15;
+  - Id: 63347
+    AegisName: Grandweaver_Card
+    Name: Grandweaver Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,2;
+      bonus2 bSubRace,RC_Insect,25;
+      bonus3 bAutoSpellWhenHit,"PF_SPIDERWEB",1,50;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -25684,6 +25739,101 @@ Body:
       bonus bAtkRate,5; bonus bMatkRate,5;
       bonus bMaxHPrate,4;
       autobonus2 "{ bonus2 bHPRegenRate,MaxHp/100,1000; bonus bAtkRate,5; bonus bMatkRate,5; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61678
+    AegisName: Dallas_Silk_Cloak
+    Name: Dalla's Silk Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bInt,2;
+      bonus bFlee,10; bonus bSPrecovRate,10;
+      bonus bSpeedAddRate,8; autobonus2 "{ bonus bSpeedAddRate,-8; }",1000,5000,BF_WEAPON|BF_MAGIC;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61679
+    AegisName: Nestbane_Greaves
+    Name: Nestbane Greaves
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bStr,2;
+      bonus2 bAddRace,RC_Insect,8; bonus2 bMagicAddRace,RC_Insect,8;
+      bonus2 bSubRace,RC_Insect,8;
+      bonus bMaxHPrate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61680
+    AegisName: Grandweavers_Bow
+    Name: Grandweaver's Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 42000
+    Weight: 1100
+    Attack: 145
+    Range: 5
+    Slots: 1
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,4;
+      bonus bLongAtkRate,14;
+      bonus2 bAddRace,RC_Insect,8; bonus2 bAddRace,RC_Brute,8;
+      autobonus "{}",1000,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61680; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -63131,6 +63281,238 @@ Body:
       bonus bAtkRate,5; bonus bMatkRate,5;
       bonus bMaxHPrate,4;
       autobonus2 "{ bonus2 bHPRegenRate,MaxHp/100,1000; bonus bAtkRate,5; bonus bMatkRate,5; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686781
+    AegisName: Dallas_Silk_Cloak_S1
+    Original: Dallas_Silk_Cloak
+    Name: Dalla's Silk Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bInt,2;
+      bonus bFlee,10; bonus bSPrecovRate,10;
+      bonus bSpeedAddRate,8; autobonus2 "{ bonus bSpeedAddRate,-8; }",1000,5000,BF_WEAPON|BF_MAGIC;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686782
+    AegisName: Dallas_Silk_Cloak_S2
+    Original: Dallas_Silk_Cloak
+    Name: Dalla's Silk Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bInt,2;
+      bonus bFlee,10; bonus bSPrecovRate,10;
+      bonus bSpeedAddRate,8; autobonus2 "{ bonus bSpeedAddRate,-8; }",1000,5000,BF_WEAPON|BF_MAGIC;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686791
+    AegisName: Nestbane_Greaves_S1
+    Original: Nestbane_Greaves
+    Name: Nestbane Greaves
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bStr,2;
+      bonus2 bAddRace,RC_Insect,8; bonus2 bMagicAddRace,RC_Insect,8;
+      bonus2 bSubRace,RC_Insect,8;
+      bonus bMaxHPrate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686792
+    AegisName: Nestbane_Greaves_S2
+    Original: Nestbane_Greaves
+    Name: Nestbane Greaves
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bStr,2;
+      bonus2 bAddRace,RC_Insect,8; bonus2 bMagicAddRace,RC_Insect,8;
+      bonus2 bSubRace,RC_Insect,8;
+      bonus bMaxHPrate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686802
+    AegisName: Grandweavers_Bow_S2
+    Original: Grandweavers_Bow
+    Name: Grandweaver's Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 42000
+    Weight: 1100
+    Attack: 145
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,4;
+      bonus bLongAtkRate,14;
+      bonus2 bAddRace,RC_Insect,8; bonus2 bAddRace,RC_Brute,8;
+      autobonus "{}",1000,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61680; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686803
+    AegisName: Grandweavers_Bow_S3
+    Original: Grandweavers_Bow
+    Name: Grandweaver's Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 42000
+    Weight: 1100
+    Attack: 145
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,4;
+      bonus bLongAtkRate,14;
+      bonus2 bAddRace,RC_Insect,8; bonus2 bAddRace,RC_Brute,8;
+      autobonus "{}",1000,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61680; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686804
+    AegisName: Grandweavers_Bow_S4
+    Original: Grandweavers_Bow
+    Name: Grandweaver's Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 42000
+    Weight: 1100
+    Attack: 145
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,4;
+      bonus bLongAtkRate,14;
+      bonus2 bAddRace,RC_Insect,8; bonus2 bAddRace,RC_Brute,8;
+      autobonus "{}",1000,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61680; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -105589,6 +105971,38 @@ Body:
       bonus bVit,3;
       bonus bMaxHPrate,9;
       autobonus2 "{ bonus2 bSubClass,Class_Normal,30; bonus2 bSubClass,Class_Boss,30; }",60,4000,BF_WEAPON|BF_MAGIC;
+  - Id: 73346
+    AegisName: Foil_Venomhide_Card
+    Name: Foil Venomhide Card
+    Original: Venomhide_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,7;
+      bonus2 bResEff,Eff_Poison,6000;
+      bonus2 bSubEle,Ele_Poison,18;
+  - Id: 73347
+    AegisName: Foil_Grandweaver_Card
+    Name: Foil Grandweaver Card
+    Original: Grandweaver_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3;
+      bonus2 bSubRace,RC_Insect,30;
+      bonus3 bAutoSpellWhenHit,"PF_SPIDERWEB",1,60;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

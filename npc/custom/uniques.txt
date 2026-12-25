@@ -653,6 +653,11 @@ OnNPCKillEvent:
 	if (isequipped(61668)) {
 		percentheal 2, 0;
 	}
+	// Nestbane Greaves
+	if (isequipped(61679)) {
+		if (getmonsterinfo(killedrid, MOB_RACE) == RC_Insect)
+			percentheal 2, 0;
+	}
 	// Pitcher-Vine Robe
 	if (isequipped(61346)) {
 		if (rand(100) < 15)
@@ -1845,6 +1850,9 @@ OnInit:
 	.Rolls$[61670] = "3 12 24 17 60 120 18 30 60";
 	.Rolls$[61671] = "3 12 24 5 12 24 24 11 22";
 	.Rolls$[61672] = "1 900 1800 3 12 24 6 12 24";
+	.Rolls$[61678] = "4 12 24 1 900 1800 21 10 16";
+	.Rolls$[61679] = "1 900 1800 5 12 24 3 12 24";
+	.Rolls$[61680] = "6 12 24 17 60 120 18 30 60";
 	.Rolls$[61675] = "3 12 24 17 60 120 5 12 24";
 	.Rolls$[61676] = "1 900 1800 5 12 24 21 10 16";
 	.Rolls$[61677] = "3 12 24 6 12 24 1 900 1800";
@@ -2948,6 +2956,16 @@ function	script	F_UniqueEvent	{
 		getunitdata @hittarget, .@unit;
 		if (!(.@unit[UMOB_MODE] & MD_CANMOVE))
 			bonus_script "{ bonus bAtkRate,20; }", 3, 1|8|1024, 1;
+		break;
+	case 61680:	// Grandweaver's Bow
+		if (@uniquecast)
+			break;
+		if (getunittype(@hittarget) != BL_MOB)
+			end;
+		if (++@weavershots < 5)
+			end;
+		@weavershots = 0;
+		sc_start SC_STOP, 1000, 1, 10000, SCSTART_NONE, @hittarget;
 		break;
 	case 61675:	// Aldric's Oath
 		if (@uniquecast)

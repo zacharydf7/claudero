@@ -303,7 +303,7 @@ S_Knight:
 		callsub S_KnightStage, .@x, .@y, .@mob[UMOB_MAXHP];
 		return;
 	}
-	if (.KnightStage == 2 && !callsub(S_Alive, .Above)) {
+	if (.KnightStage == 2 && !callfunc("F_Alive", .Above)) {
 		.KnightStage = 3;
 		.SwingAt = .LimpTill = 0;
 		callfunc "F_BossHold", .Knight;
@@ -347,17 +347,10 @@ S_Knight:
 	unittalk .Knight, "Cocooned Knight : *is wound up like a toy*";
 	return;
 
-// S_Alive <monster>
-S_Alive:
-	if (!getarg(0) || !unitexists(getarg(0)))
-		return false;
-	getunitdata getarg(0), .@unit;
-	return .@unit[UMOB_HP] > 0;
-
 // S_Strings: every Anchor Web that's down is back.
 S_Strings:
 	for (.@k = 0; .@k < 3; .@k++)
-		if (!callsub(S_Alive, .Anchor[.@k]))
+		if (!callfunc("F_Alive", .Anchor[.@k]))
 			callsub S_Tie, .@k;
 	return;
 
@@ -372,7 +365,7 @@ S_Tie:
 // at once, and so does Aldric's Torch ($@AnchorBurn, F_AldricsTorch).
 S_Cut:
 	for (.@k = 0; .@k < 3; .@k++) {
-		if (!callsub(S_Alive, .Anchor[.@k]))
+		if (!callfunc("F_Alive", .Anchor[.@k]))
 			continue;
 		getunitdata .Anchor[.@k], .@web;
 		if (.@web[UMOB_HITELEMENT] == Ele_Fire || $@AnchorBurn == .Anchor[.@k]) {
@@ -396,7 +389,7 @@ S_Cut:
 S_Menders:
 	.@cut = -1;
 	for (.@k = 0; .@k < 3; .@k++) {
-		if (callsub(S_Alive, .Anchor[.@k]))
+		if (callfunc("F_Alive", .Anchor[.@k]))
 			continue;
 		if (.@cut < 0 || rand(2))
 			.@cut = .@k;
@@ -453,7 +446,7 @@ S_KnightStage:
 // S_StringsGone <knight>: his anchors and the Weavers that mend them.
 S_StringsGone:
 	for (.@k = 0; .@k < 3; .@k++) {
-		if (callsub(S_Alive, .Anchor[.@k]))
+		if (callfunc("F_Alive", .Anchor[.@k]))
 			removemonster .Anchor[.@k];
 		.Anchor[.@k] = 0;
 	}
@@ -465,7 +458,7 @@ S_KnightEnds:
 	if (.KnightStage < 0)
 		return;
 	callsub S_StringsGone, getarg(0);
-	if (callsub(S_Alive, .Above))
+	if (callfunc("F_Alive", .Above))
 		removemonster .Above;
 	.Above = .Strings = .SwingAt = .LimpTill = .KnightAlone = 0;
 	.KnightStage = -1;
@@ -594,6 +587,15 @@ function	script	F_WebNear	{
 
 // F_PitchTorch: the attached player uses one (60697). It isn't used up.
 function	script	F_PitchTorch	{
+	if (strcharinfo(3) == "a3_nest" && $@NestWeb) {	// the Grandweaver has shut one of her cavern's mouths (grotto.txt)
+		getunitdata $@NestWeb, .@web;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		if (distance(.@x, .@y, .@web[UMOB_X], .@web[UMOB_Y]) <= 8) {
+			specialeffect2 EF_FIREHIT;
+			$@AnchorBurn = $@NestWeb;
+			return;
+		}
+	}
 	.@k = callfunc("F_WebNear", 8);
 	if (.@k < 0) {
 		dispbottom "You hold the torch up. Nothing within 8 cells of you looks like it would burn.", 0xD8D0E8;
@@ -669,7 +671,7 @@ a3_fild03,202,290,3	script	Squire Dalla#ww	4_F_JOB_KNIGHT,{
 		mes "What you fought was only the hand. There's something ^0000FFbelow^000000 that it belongs to. The Spider " +
 			"Grotto, at the west end of these woods.";
 		mes "I'm going to need more rope. And I want to finish his pages first. ^0000FFMorale^000000. He got as far " +
-			"as morale. ^777777(To be continued in the Spider Grotto.)^000000";
+			"as morale. ^777777(It goes on in the Spider Grotto.)^000000";
 		close;
 	}
 	if (.@burn == 1 && A3Burnt >= 15) {
@@ -714,7 +716,7 @@ a3_fild03,202,290,3	script	Squire Dalla#ww	4_F_JOB_KNIGHT,{
 		mes "The hollow at the ^0000FFsouth end^000000 of the great glade. If it's him, look ^0000FFup^000000 before " +
 			"you look at him. Something is holding him, and it ties its knots in the ^0000FFtrees^000000.";
 	else if (.@knight == 2)
-		mes "I'm nearly ready. I've got forty yards of rope and a very bad feeling. Mind the ^0000FFwebs^000000.";
+		mes "I've got forty yards of rope and a very bad feeling. I'll be just inside the ^0000FFGrotto^000000.";
 	else
 		mes "Quietly! They hear with their ^0000FFfeet^000000.";
 	next;

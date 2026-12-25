@@ -737,13 +737,15 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Cocooned Knight | Webwood | Armor | VIT +2; Max HP +8%; When hit, 5% chance to take 25% less damage from monsters for 4 seconds |
 | Grotto Spider | Spider Grotto | Footgear | AGI +3; FLEE +10; Max HP +5% |
 | Brood Crawler | Spider Grotto | Weapon | Attacks have a 5% chance to Blind the target; Damage against Shadow monsters +20%; ATK +10 |
-| Silkfly | Spider Grotto | Headgear | Resistance to Silence +50%; AGI +3; FLEE +8 |
+| Silkfly | The Briarwood | Headgear | Resistance to Silence +50%; AGI +3; FLEE +8 |
 | Grotto Centipede | Spider Grotto | Armor | Damage taken from Poison attacks -15%; Max HP +7%; VIT +1 |
 | Grotto Hornet | Spider Grotto | Accessory | DEX +3; ASPD +5%; HIT +10 |
 | Venom Spore | Spider Grotto | Shield | Damage taken from Demon monsters -15%; Resistance to Confusion +50%; VIT +1 |
 | Spider Egg Sac | Spider Grotto | Garment | Max HP +7%; Natural HP recovery +30%; VIT +3 |
-| Pitcher Trap (chase) | Spider Grotto | Weapon | Damage against Insect monsters +25%; ATK +20; Attacks have a 10% chance to Poison the target |
-| Bog Fume (chase) | Spider Grotto, the Sinkmire | Armor | Damage taken from Poison attacks -20%; Resistance to Curse +50%; Max HP +3%; VIT +1 |
+| Pitcher Trap (chase) | The Sinkmire | Weapon | Damage against Insect monsters +25%; ATK +20; Attacks have a 10% chance to Poison the target |
+| Bog Fume (chase) | The Sinkmire | Armor | Damage taken from Poison attacks -20%; Resistance to Curse +50%; Max HP +3%; VIT +1 |
+| Venomhide | Spider Grotto | Footgear | Max HP +6%; Resistance to Poison +50%; Damage taken from Poison attacks -15% |
+| Grandweaver | Spider Grotto | Shield | VIT +2; Damage taken from Insect monsters -25%; When hit, 5% chance to web the attacker in place |
 | Temple Warden | Overgrown Ruins | Armor | Resistance to Stun +50%; Max HP +3%; DEF +2 |
 | Ruin Raider | Overgrown Ruins | Weapon | ATK +20; Critical +5; ASPD +3%; Attacks have a 5% chance to make the target Bleed |
 | Rubble Crawler | Overgrown Ruins | Footgear | Damage taken from Earth attacks -15%; VIT +3; Max HP +4% |

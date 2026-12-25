@@ -115,90 +115,59 @@ OnInit:
 }
 
 //===== Cocoons in the Grotto ================================
-// Four cocoons in the Spider Grotto, each with a traveler inside, cut open once per character (bits 0 to 3 of
-// A3Cocoons, the number after each cocoon's #). Cutting one wakes three Grotto Spiders around it.
+// Every one of the eight captives in the Spider Grotto cut free at least once (grotto.txt): A3Cocoons has a bit for each.
+// The first four bits are as old as the quest, which asked for four.
 
 a3_fild03,357,281,4	script	Webwood Ranger	4_F_JOB_HUNTER,{
 	mes "[Webwood Ranger]";
 	switch (checkquest(93003)) {
 	case -1:
-		mes "Four travelers went missing on the Webwood road this month. I followed the silk to the Spider Grotto, " +
+		mes "Eight travelers went missing on the Webwood road this month. I followed the silk to the Spider Grotto, " +
 			"and there they hang, wrapped up for later.";
-		mes "Cut them down, all four, before the spiders get hungry. Cutting a cocoon will wake its guards, mind.";
+		mes "Cut them down, all eight, before the spiders get hungry. It'll wake their guards, mind. But whoever " +
+			"comes out will fight on your side for a minute.";
 		mes "^777777(" + callfunc("F_PowerLine", 63, 66) + ")^000000";
 		next;
 		if (select("I'll cut them down:Not now") == 2)
 			close;
 		setquest 93003;
 		mes "[Webwood Ranger]";
-		mes "The grotto's mouth is at the west end of the Webwood. They hang one in each quarter of the grotto. " +
-			"Take a sharp blade.";
+		mes "The grotto's mouth is at the west end of the Webwood. They're on your map once you're down " +
+			"there. Take a sharp blade.";
 		close;
 	case 1:
 		.@freed = callfunc("F_BitCount", A3Cocoons);
-		if (.@freed < 4) {
-			mes "You've cut down " + .@freed + " of the 4 travelers. Still hanging: " +
+		if (.@freed < 8) {
+			mes "You've cut down " + .@freed + " of the 8 travelers. Still hanging: " +
 				callfunc("F_PiecesLeft", 93003) + ".";
 			close;
 		}
+		if (!checkweight(60006, 4, 60002, 2, 60001, 2, 60023, 1)) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
 		completequest 93003;
-		mes "All four home, and only one of them screaming in his sleep! They pooled what they had left for you.";
+		achievementcomplete 290008;	// Cutter of Cocoons
+		mes "All eight home, and only one of them screaming in his sleep! They pooled what they had left for you. And " +
+			"they've got a name for you, up in Vinehaven. The ^0000FFCutter of Cocoons^000000.";
 		getexp 120000, 100000;
 		Zeny += 20000;
 		getitem 60006, 4;	// Shard Dust
 		getitem 60002, 2;	// Growth Shard
 		getitem 60001, 2;	// Awakening Shard
+		getitem 60023, 1;	// Silver Key
 		close;
 	default:
+		achievementcomplete 290008;	// for whoever finished this when it asked for four
 		mes "The road's safer now. I've started burning any silk that crosses it.";
 		close;
 	}
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93003) == -1 && Power >= 1260";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93003) == 1 && A3Cocoons == 15";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93003) == 1 && A3Cocoons == 255";
 	end;
 }
-
--	script	GrottoCocoon	-1,{
-	.@bit = atoi(strnpcinfo(2));
-	if (checkquest(93003) != 1 || A3Cocoons & 1 << .@bit) {
-		mes "A torn cocoon of spider silk, empty.";
-		close;
-	}
-	mes "A cocoon of spider silk as big as a man. Something inside it is moving.";
-	next;
-	if (select("Cut it open:Leave it") == 2)
-		close;
-	setarray .@who$, "a trapper from Vinehaven, who runs for the exit without a word",
-		"a merchant, who thanks you and asks if you've seen his pack mule",
-		"a scout, still clutching her bow, who limps off toward the Webwood",
-		"a pilgrim bound for the Drowned Isle, who blesses you and hurries away";
-	A3Cocoons |= 1 << .@bit;
-	questinfo_refresh;
-	mes "You cut the silk open. Out tumbles " + .@who$[.@bit] + ".";
-	mes "The threads around you twitch. The cocoon's guards are coming!";
-	close2;
-	dispbottom "Travelers cut down: " + callfunc("F_BitCount", A3Cocoons) + " of 4."
-		+ (A3Cocoons == 15 ? " Return to the Webwood Ranger." : "");
-	if (A3Cocoons != 15)
-		dispbottom "Still hanging: " + callfunc("F_PiecesLeft", 93003) + ".";
-	getmapxy(.@map$, .@x, .@y, BL_NPC);
-	areamonster .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", 31015, 3;	// Grotto Spider
-	end;
-
-OnInit:
-	// A mark over each one still to find while the quest is active (the template itself has no place on a map).
-	if (strnpcinfo(2) != "")
-		questinfo QTYPE_CLICKME, QMARK_PURPLE,
-			"checkquest(93003) == 1 && !(A3Cocoons & " + (1 << atoi(strnpcinfo(2))) + ")";
-	end;
-}
-
-a3_nest,208,191,4	duplicate(GrottoCocoon)	Cocoon#0	4_DRAGON_EGG
-a3_nest,91,203,4	duplicate(GrottoCocoon)	Cocoon#1	4_DRAGON_EGG
-a3_nest,115,92,4	duplicate(GrottoCocoon)	Cocoon#2	4_DRAGON_EGG
-a3_nest,230,90,4	duplicate(GrottoCocoon)	Cocoon#3	4_DRAGON_EGG
 
 //===== The Man-Eater ========================================
 // An old tiger feeds at a hunters' camp deep in the Overgrown Ruins. Five Meat laid out there draw it out, and it

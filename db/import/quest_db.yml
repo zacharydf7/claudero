@@ -882,6 +882,17 @@ Body:
     Title: Gnat Bites
   - Id: 93044
     Title: The Silk Trade
+  # The Spider Grotto (npc/custom/grotto.txt).
+  - Id: 93045
+    Title: Into the Nest - The Living Larder
+  - Id: 93046
+    Title: Into the Nest - Why the Spiders Rose
+  - Id: 93047
+    Title: Into the Nest - The Grandweaver
+  - Id: 93048
+    Title: A Better Antivenom
+  - Id: 93049
+    Title: Leave the Eggs
   # Act 4's side quests (npc/custom/act4_side.txt).
   - Id: 94001
     Title: The Hanged of the Heath
@@ -1329,6 +1340,8 @@ Body:
     Title: "Cut Loose: The Third Page"
   - Id: 97056
     Title: "Cut Loose: The Last Page"
+  - Id: 97057
+    Title: The Open Ledger - Nine Picks
   - Id: 97048
     Title: "A Way Through: The Fifth Ribbon"
   - Id: 97047

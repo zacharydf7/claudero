@@ -17633,7 +17633,7 @@ Body:
     AttackMotion: 288
     ClientAttackMotion: 720
     DamageMotion: 768
-    Ai: 04
+    Ai: 03
     Drops:
       - Item: Worm_Peelings
         Rate: 5000
@@ -17777,7 +17777,7 @@ Body:
     AttackMotion: 864
     ClientAttackMotion: 720
     DamageMotion: 432
-    Ai: 04
+    Ai: 03
     Drops:
       - Item: Bee_Sting
         Rate: 9000
@@ -17973,6 +17973,220 @@ Body:
       - Item: Grotto_Miasma_Card
         Rate: 1
         StealProtected: true
+  # The Spider Grotto's mini-boss and boss, the clusters she hatches, and the people who fight beside whoever cuts them
+  # free (npc/custom/grotto.txt). The clusters count hits, and the last four give nothing.
+  - Id: 31734
+    AegisName: A3_VENOMHIDE
+    Name: Venomhide
+    Level: 66
+    Hp: 125000
+    BaseExp: 6100
+    JobExp: 4800
+    Attack: 196
+    Attack2: 24
+    Defense: 99
+    MagicDefense: 30
+    Str: 78
+    Agi: 30
+    Vit: 50
+    Int: 2
+    Dex: 54
+    Luk: 4
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Large
+    Race: Insect
+    Element: Poison
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 792
+    ClientAttackMotion: 576
+    DamageMotion: 336
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Venomhide_Segment
+        Rate: 10000
+      - Item: Elunium
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Grotto_Mandible
+        Rate: 10000
+      - Item: Venomhide_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Nestbane_Greaves
+        Rate: 100
+  - Id: 31735
+    AegisName: A3_GRANDWEAVER
+    Name: Grandweaver
+    Level: 68
+    Hp: 450000
+    BaseExp: 10600
+    JobExp: 10100
+    Attack: 226
+    Attack2: 40
+    Defense: 104
+    MagicDefense: 30
+    Str: 84
+    Agi: 30
+    Vit: 60
+    Int: 30
+    Dex: 72
+    Luk: 40
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Large
+    Race: Insect
+    Element: Poison
+    ElementLevel: 3
+    WalkSpeed: 190
+    AttackDelay: 1600
+    AttackMotion: 864
+    ClientAttackMotion: 300
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Modes:
+      Aggressive: false
+      CanMove: false
+      CastSensorChase: false
+      CastSensorIdle: false
+      ChangeChase: false
+      TeleportBlock: true
+    Drops:
+      - Item: Grandweavers_Spinneret
+        Rate: 10000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 3000
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Black_Eggshell
+        Rate: 10000
+      - Item: Grandweaver_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Grandweavers_Bow
+        Rate: 150
+  - Id: 31736
+    AegisName: A3_EGG_CLUSTER
+    Name: Egg Cluster
+    Level: 66
+    Hp: 15
+    Defense: 62
+    MagicDefense: 10
+    Str: 1
+    Agi: 1
+    Vit: 1
+    Int: 1
+    Dex: 1
+    Luk: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 480
+    Modes:
+      IgnoreMelee: true
+      IgnoreMagic: true
+      IgnoreRanged: true
+      IgnoreMisc: true
+      StatusImmune: true
+      KnockBackImmune: true
+  - Id: 31737
+    AegisName: A3_FREED_SWORDSMAN
+    Name: Freed Swordsman
+    Level: 64
+    Hp: 5000
+    Attack: 1
+    Attack2: 1
+    Defense: 63
+    MagicDefense: 0
+    Str: 7
+    Agi: 55
+    Vit: 52
+    Int: 16
+    Dex: 66
+    Luk: 16
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 130
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 300
+    Ai: 04
+  - Id: 31738
+    AegisName: A3_FREED_ARCHER
+    Name: Freed Archer
+    Level: 64
+    Hp: 5000
+    Attack: 1
+    Attack2: 1
+    Defense: 63
+    MagicDefense: 0
+    Str: 7
+    Agi: 55
+    Vit: 52
+    Int: 16
+    Dex: 66
+    Luk: 16
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 130
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 300
+    Ai: 04
+  - Id: 31739
+    AegisName: A3_FREED_PRIEST
+    Name: Freed Priest
+    Level: 64
+    Hp: 5000
+    Attack: 1
+    Attack2: 1
+    Defense: 63
+    MagicDefense: 0
+    Str: 7
+    Agi: 55
+    Vit: 52
+    Int: 16
+    Dex: 66
+    Luk: 16
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 130
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 300
+    Ai: 04
   # The Overgrown Ruins (npc/custom/act3.txt): its own monsters for levels 64 to 68, the temple's guards,
   # raiders and overgrowth (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31294

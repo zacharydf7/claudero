@@ -764,6 +764,18 @@ Body:
     Sprite: STEEL_CHONCHON
   - Mob: A3_GROTTO_CENTIPEDE
     Sprite: CENTIPEDE
+  - Mob: A3_VENOMHIDE
+    Sprite: CENTIPEDE
+  - Mob: A3_GRANDWEAVER
+    Sprite: MM_BRINARANEA
+  - Mob: A3_EGG_CLUSTER
+    Sprite: THIEF_BUG_EGG
+  - Mob: A3_FREED_SWORDSMAN
+    Sprite: YGNIZEM
+  - Mob: A3_FREED_ARCHER
+    Sprite: KAVAC
+  - Mob: A3_FREED_PRIEST
+    Sprite: EREND
   - Mob: A3_GROTTO_HORNET
     Sprite: LUCIOLA_VESPA
   - Mob: A3_VENOM_SPORE

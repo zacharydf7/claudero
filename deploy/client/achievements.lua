@@ -112,3 +112,19 @@ achievement_tbl[290007] = {
 	reward = { title = 1106 },
 	score = 20
 }
+
+-- The title for the Spider Grotto's captives (npc/custom/act3_side.txt)
+achievement_tbl[290008] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Cutter of Cocoons",
+	content = {
+		summary = "Cut the Grotto's eight captives free.",
+		details = "Cut each of the eight captives in the Spider Grotto free, for the Webwood Ranger."
+	},
+	resource = { [1] = { text = "Cut the Grotto's eight captives free" } },
+	reward = { title = 1107 },
+	score = 20
+}

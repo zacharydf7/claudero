@@ -219,8 +219,9 @@ function	script	F_PiecesLeft	{
 		break;
 	case 93003:	// the Spider Grotto's cocoons
 		.@bits = A3Cocoons;
-		setarray .@at$, "the north-east of the grotto", "the north-west of the grotto", "the south-west of the grotto",
-			"the south-east of the grotto";
+		setarray .@at$, "the northeast of the grotto", "the northwest of the grotto", "the southwest of the grotto",
+			"the southeast of the grotto", "the far west", "the far southwest near Eskil", "the middle of the grotto",
+			"the east near the long tunnel";
 		break;
 	case 93007:	// the shipwrecks' nameboards
 		.@bits = A3Wrecks;
@@ -541,7 +542,7 @@ OnInit:
 	// Act 2). The counts below say how many of each there are, and deploy/test_act_quests.py checks them against
 	// db/import/quest_db.yml.
 	setarray .Main[1], 12, 4, 4, 4, 4;
-	setarray .Side[1], 120, 70, 44, 16, 30;
+	setarray .Side[1], 120, 70, 49, 16, 30;
 	end;
 
 OnCommand:

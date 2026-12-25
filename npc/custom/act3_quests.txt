@@ -13,7 +13,7 @@ function	script	F_LedgerSeal	{
 	if (A3Seals & .@bit)
 		return;
 	A3Seals |= .@bit;
-	setarray .@notes, 97039, 97049, 97050;	// 0 Strangler's Path, 1 the Rootdeep, 2 the Deep Jungle
+	setarray .@notes, 97039, 97049, 97050, 97057;	// Strangler's Path, the Rootdeep, the Deep Jungle, the Spider Grotto
 	callfunc "F_ClueNotes", .@notes[getarg(0)], true;
 	dispbottom "It bears the mark of an open ledger. You've written it down in your quest log.", 0xDDCC88;
 	return;

@@ -105,6 +105,8 @@ OnInit:
 	setarray .Cost31729, 60108, 10;	// Mire Hag
 	// a3_fild03: Aldric's Sigil
 	setarray .Cost31731, 60699, 3;	// Cocooned Knight
+	// a3_nest: Grandweaver's Spinneret
+	setarray .Cost31735, 60703, 3;	// Grandweaver
 	// a3_fild02: Ironwood Splinter, Broken Crest
 	setarray .Cost31727, 60110, 10;	// Warboss Grukk
 	setarray .Cost31019, 60691, 3;	// Chief Ironhide

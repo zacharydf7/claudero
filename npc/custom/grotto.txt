@@ -1,0 +1,1207 @@
+//===== Spider Grotto ========================================
+//= What happens in the Spider Grotto (a3_nest, act3.txt, #258), the nest below the Webwood:
+//= - Eight cocoons with somebody in each. Whoever cuts one free is helped by them for a minute.
+//= - Spider Egg Sacs, which are safe until one breaks. Then its spiderlings come out, and the Brood Crawlers around it
+//=   wake.
+//= - Venomhide, who rolls through the eastern tunnel, and the Grandweaver, who shuts the way into her cavern.
+//= - Squire Dalla: Into the Nest (93045 to 93047), the second half of Cut Loose, and Leave the Eggs (93049).
+//= - Eskil: A Better Antivenom (93048), his antivenom, the Nestbane Greaves and the Grandweaver's Bow.
+//= - Two caches that open once for each character.
+//= The Webwood Ranger, who sends people here for all eight captives (93003), is in act3_side.txt.
+//============================================================
+
+//===== The map ==============================================
+-	script	Grotto	-1,{
+OnInit:
+	.Map$ = "a3_nest";
+	// Who has been cut free: $@AllyGid[], for which player ($@AllyAid[]), of which .Kind$[] ($@AllyKind[]) and until
+	// when ($@AllyTill[])
+	setarray .Kind$, "swordsman", "archer", "priest";
+	.PriestHeals = 4;
+	// Leave the Eggs: its two ends
+	setarray $@EggWalkX, 210, 114;
+	setarray $@EggWalkY, 246, 264;
+	.HornetWakes = 5;
+	.HornetDash = 3;
+	// Venomhide
+	setarray .EndX, 258, 249;	// the two ends of its tunnel
+	setarray .EndY, 137, 114;
+	setarray .RollMark, 50, 25, 0;
+	.RollFar = 15;
+	.RollHurt = 15;
+	.OpenFor = 6;
+	.OpenTakes = 130;
+	.SpitEvery = 15;
+	.SpitFar = 9;
+	.SpitHurt = 12;
+	// The Grandweaver, and the two ways into her cavern: the west or south end of each, and its middle
+	setarray .WeaverMark, 60, 30, 0;
+	setarray .MouthX, 238, 223;
+	setarray .MouthY, 225, 239;
+	setarray .MidX, 242, 223;
+	setarray .MidY, 225, 243;
+	.ShutEvery = 15;
+	.ShutFor = 20;
+	.WebEvery = 8;
+	.HeldFor = 2;
+	setarray .EggX, 238, 248, 226, 242;
+	setarray .EggY, 228, 241, 244, 254;
+	.EggEvery = 20;
+	.EggHolds = 4;
+	.DropEvery = 10;
+	.DropHurt = 15;
+	.DownFor = 3;
+	.DownTakes = 130;
+	.WeaverStage = -1;
+	for (.@k = 0; .@k < 2; .@k++)	// walls outlive a script reload
+		if (checkwall("gnmouth" + .@k))
+			delwall "gnmouth" + .@k;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	.Tick++;
+	freeloop(1);
+	callsub S_Allies;
+	if (!getmapusers(.Map$))
+		end;
+	callsub S_Hornets;
+	callsub S_Players;
+	callsub S_Venomhide;
+	callsub S_Weaver;
+	end;
+
+// S_Allies: a second for everybody who has been cut free. A swordsman takes the monsters off whoever freed him, a
+// priest heals them, and each of them runs for it when the minute is over.
+S_Allies:
+	for (.@i = getarraysize($@AllyGid) - 1; .@i >= 0; .@i--) {
+		.@gid = $@AllyGid[.@i];
+		.@aid = $@AllyAid[.@i];
+		.@kind = $@AllyKind[.@i];
+		.@alive = false;
+		if (unitexists(.@gid)) {
+			getunitdata .@gid, .@ally;
+			.@alive = .@ally[UMOB_HP] > 0;
+		}
+		.@with = attachrid(.@aid);
+		.@here = false;
+		if (.@with)	// && would ask an account that has logged out for its map
+			.@here = strcharinfo(3) == .Map$;
+		if (.@alive && .@here && .Now < $@AllyTill[.@i]) {
+			getmapxy .@m$, .@x, .@y, BL_PC;
+			if (.@kind == 2 && .Now % 3 == 0 && Hp > 0 && Hp < MaxHp &&
+				distance(.@x, .@y, .@ally[UMOB_X], .@ally[UMOB_Y]) <= 10) {
+				percentheal .PriestHeals, 0;
+				specialeffect2 EF_HEAL;
+			}
+			detachrid;
+			callsub S_Fight, .@gid, .@ally[UMOB_X], .@ally[UMOB_Y], .@ally[UMOB_TARGETID];
+			if (!.@kind && .Now % 3 == 0)
+				callsub S_Draw, .@gid, .@ally[UMOB_X], .@ally[UMOB_Y], .@aid;
+			continue;
+		}
+		if (.@here) {
+			if (!.@alive)
+				dispbottom "The " + .Kind$[.@kind] + " goes down. You can cut somebody else free." +
+					(checkquest(93045) == 1 && A3Larder < 4 ? " This one doesn't count." : ""), 0xC8D0A0;
+			else
+				callsub S_Runs, .@gid, .@kind;
+		}
+		if (.@with)
+			detachrid;
+		if (.@alive)
+			removemonster .@gid;
+		deletearray $@AllyGid[.@i], 1;
+		deletearray $@AllyAid[.@i], 1;
+		deletearray $@AllyKind[.@i], 1;
+		deletearray $@AllyTill[.@i], 1;
+	}
+	return;
+
+// S_Fight <ally>, <x>, <y>, <target>: one with nobody to fight goes for the closest monster within 8 cells. They don't
+// pick for themselves (GrottoCocoon), so they never break an egg sac, or start on the Grandweaver.
+S_Fight:
+	if (getarg(3))
+		return;
+	.@n = getareaunits(BL_MOB, .Map$, getarg(1) - 8, getarg(2) - 8, getarg(1) + 8, getarg(2) + 8, .@gids);
+	.@best = 9;
+	.@goes = 0;
+	for (.@j = 0; .@j < .@n; .@j++) {
+		getunitdata .@gids[.@j], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_AI] || .@mob[UMOB_DMGIMMUNE] || .@mob[UMOB_MOBID] == 31291 ||
+			.@mob[UMOB_MOBID] == 31735 && .WeaverStage < 0)
+			continue;
+		.@far = distance(getarg(1), getarg(2), .@mob[UMOB_X], .@mob[UMOB_Y]);
+		if (.@far < .@best) {
+			.@best = .@far;
+			.@goes = .@gids[.@j];
+		}
+	}
+	if (.@goes)
+		unitattack getarg(0), .@goes;
+	return;
+
+// S_Draw <swordsman>, <x>, <y>, <account ID>: what's after that player within 6 cells of him goes for him instead.
+S_Draw:
+	.@n = getareaunits(BL_MOB, .Map$, getarg(1) - 6, getarg(2) - 6, getarg(1) + 6, getarg(2) + 6, .@gids);
+	for (.@j = 0; .@j < .@n; .@j++) {
+		getunitdata .@gids[.@j], .@mob;
+		if (.@mob[UMOB_TARGETID] == getarg(3) && .@mob[UMOB_HP] > 0 && !(.@mob[UMOB_MODE] & MD_STATUSIMMUNE))
+			unitattack .@gids[.@j], getarg(0);
+	}
+	return;
+
+// S_Runs <ally>, <kind>: the minute is over, and they've lived through it. It counts for The Living Larder (93045) of
+// the attached player, whose captives tell them about the diggers between them.
+S_Runs:
+	unittalk getarg(0), getunitname(getarg(0)) + " : I can see the way out. Thank you!";
+	if (checkquest(93045) != 1 || A3Larder >= 4)
+		return;
+	A3Larder++;
+	showscript "Out alive: " + A3Larder + " of 4", getcharid(3), SELF;
+	switch (A3Larder) {
+	case 1:
+		dispbottom "\"They never used to come up this far. Something moved them,\" says the " + .Kind$[getarg(1)] +
+			", and runs.", 0xC8D0A0;
+		break;
+	case 2:
+		dispbottom "\"Somebody dug into their old nest, down below. I heard picks,\" says the " + .Kind$[getarg(1)] +
+			", and runs.", 0xC8D0A0;
+		break;
+	case 3:
+		dispbottom "\"Picks! For three nights! And then no more picks,\" says the " + .Kind$[getarg(1)] + ", and runs.",
+			0xC8D0A0;
+		break;
+	case 4:
+		dispbottom "\"The diggers? They were in the long tunnel, in the east,\" says the " + .Kind$[getarg(1)] +
+			", and runs.", 0xC8D0A0;
+		dispbottom "Into the Nest: that's four of them out. Tell Squire Dalla what they said.", 0xC8D0A0;
+		questinfo_refresh;
+		break;
+	}
+	return;
+
+// S_Hornets: the ones that have torn loose (S_Buzz) are as fast as ever again after .HornetDash seconds.
+S_Hornets:
+	for (.@i = getarraysize(.Dash) - 1; .@i >= 0; .@i--) {
+		if (.Now < .DashTill[.@i])
+			continue;
+		if (unitexists(.Dash[.@i]))
+			setunitdata .Dash[.@i], UMOB_SPEED, getmonsterinfo(31289, MOB_SPEED);
+		deletearray .Dash[.@i], 1;
+		deletearray .DashTill[.@i], 1;
+	}
+	return;
+
+// S_Players: a second for everybody here.
+S_Players:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@aid = .@aids[.@i];
+		if (!attachrid(.@aid))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@ready = callfunc("F_CaptivesReady");
+		if (@grottoready != .@ready + 1) {	// one of the cocoons has somebody new in it
+			@grottoready = .@ready + 1;
+			callfunc "F_GrottoMarks";
+			questinfo_refresh;
+		}
+		if (checkquest(93049) == 1)
+			callsub S_Eggs, .@x, .@y;
+		.@seen = Hp > 0 && !checkoption(Option_Hide | Option_Cloak | Option_Chasewalk);
+		// The Grandweaver pulls the floor of her cavern tight while one of its mouths is shut.
+		if (Hp > 0 && (.MouthTill[0] || .MouthTill[1]) && .@x >= 224 && .@x <= 258 && .@y >= 226 && .@y <= 271 &&
+			!isequipped(61676))	// the Silkwarden Shawl
+			sc_start SC_SLOWDOWN, 1500, 67, 10000, SCSTART_NOAVOID;
+		detachrid;
+		if (.@seen)
+			callsub S_Buzz, .@x, .@y, .@aid;
+	}
+	return;
+
+// S_Buzz <x>, <y>, <account ID>: a hornet hangs half-caught in the silk. When that player comes within .HornetWakes
+// cells it tears loose, and is twice as fast at first.
+S_Buzz:
+	.@g = getareaunits(BL_MOB, .Map$, getarg(0) - .HornetWakes, getarg(1) - .HornetWakes, getarg(0) + .HornetWakes,
+		getarg(1) + .HornetWakes, .@gids);
+	for (.@j = 0; .@j < .@g; .@j++) {
+		getunitdata .@gids[.@j], .@mob;
+		if (.@mob[UMOB_MOBID] != 31289 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID] || .@mob[UMOB_ELITE])
+			continue;
+		if (inarray(.Dash, .@gids[.@j]) < 0) {
+			.@d = getarraysize(.Dash);
+			.Dash[.@d] = .@gids[.@j];
+			.DashTill[.@d] = .Now + .HornetDash;
+			setunitdata .@gids[.@j], UMOB_SPEED, getmonsterinfo(31289, MOB_SPEED) / 2;
+			emotion ET_ANGER, .@gids[.@j];
+		}
+		unitattack .@gids[.@j], getarg(2);
+	}
+	return;
+
+// S_Eggs <x>, <y>: a second of Leave the Eggs (93049) for the attached player: from one end of the Brood Chamber to the
+// other on foot, without a sac breaking near them (F_GrottoKill). A3EggWalk is 1 on the way and 2 once they've done it.
+S_Eggs:
+	if (A3EggWalk == 2)
+		return;
+	.@step = @eggx ? distance(getarg(0), getarg(1), @eggx, @eggy) : 0;
+	@eggx = getarg(0);
+	@eggy = getarg(1);
+	if (!A3EggWalk) {
+		if (distance(getarg(0), getarg(1), $@EggWalkX[0], $@EggWalkY[0]) > 2)
+			return;
+		A3EggWalk = 1;
+		dispbottom "Leave the Eggs: from here to the mark at the far end, on foot. Don't break a single one.", 0xC8D0A0;
+		callfunc "F_GrottoMarks";
+		return;
+	}
+	if (.@step > 20) {
+		A3EggWalk = 0;
+		dispbottom "Leave the Eggs: on foot, she said. Start again at the first mark.", 0xC8D0A0;
+		callfunc "F_GrottoMarks";
+		return;
+	}
+	if (distance(getarg(0), getarg(1), $@EggWalkX[1], $@EggWalkY[1]) > 2)
+		return;
+	A3EggWalk = 2;
+	dispbottom "Leave the Eggs: you're through, and nothing has hatched. Tell Squire Dalla. You can breathe out.",
+		0xC8D0A0;
+	callfunc "F_GrottoMarks";
+	questinfo_refresh;
+	return;
+
+// OnSpore: a Venom Spore has died at .SporeAt (F_GrottoKill), and bursts half a second later.
+OnSpore:
+	.@at = .SporeAt;
+	.SporeTurn = (.SporeTurn + 1) % 4;
+	.@marker$ = "#gnspore" + .SporeTurn;
+	.@x = .@at / 1000;
+	.@y = .@at % 1000;
+	movenpc .@marker$, .@x, .@y;
+	sleep 500;
+	specialeffect EF_VENOMDUST, AREA, .@marker$;
+	.@n = getareaunits(BL_PC, .Map$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (!isdead(.@aids[.@i]))
+			sc_start SC_POISON, 5000, 1, 10000, SCSTART_NOTICKDEF, .@aids[.@i];
+	end;
+
+// OnSpiderling: the kill event of what comes out of a sac or a cluster, so nothing counts it.
+OnSpiderling:
+	end;
+
+//===== Venomhide
+// It lives in the long eastern tunnel. Every .SpitEvery seconds it rears up, and 2 seconds later spits along a line. At
+// each of .RollMark[] percent of its HP it curls up, and rolls toward the far end of its tunnel. Then it lies on its
+// back for .OpenFor seconds and takes .OpenTakes percent of the damage.
+S_Venomhide:
+	.@last = .Hide;
+	.Hide = callfunc("F_Boss", .Map$, 31734, .HideFights ? .@last : 0);
+	if (.Hide)
+		getunitdata .Hide, .@mob;
+	if (.Hide != .@last || .@mob[UMOB_HP] <= 0)
+		.HideFights = .Rolls = .RollAt = .SpitAt = .OpenTill = .HideAlone = 0;
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	if (!callfunc("F_Living", .Map$, .@x, .@y, 18)) {
+		if (!.HideFights || ++.HideAlone < 60)
+			return;
+		.HideFights = .Rolls = .RollAt = .SpitAt = .OpenTill = .HideAlone = 0;
+		setunitdata .Hide, UMOB_MODE, getmonsterinfo(31734, MOB_MODE);
+		setunitdata .Hide, UMOB_DMGIMMUNE, 0;
+		setunitdata .Hide, UMOB_DAMAGETAKEN, 100;
+		setunitdata .Hide, UMOB_HPMARK, 0;
+		setunitdata .Hide, UMOB_HP, .@mob[UMOB_MAXHP];
+		return;
+	}
+	.HideAlone = 0;
+	if (!.HideFights) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] && !.@mob[UMOB_TARGETID])
+			return;
+		.HideFights = true;
+		.SpitNext = .Now + 5;
+		setunitdata .Hide, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .RollMark[0];
+	}
+	if (.OpenTill) {
+		if (.Now < .OpenTill)
+			return;
+		.OpenTill = 0;
+		.SpitNext = .Now + 4;
+		setunitdata .Hide, UMOB_DAMAGETAKEN, 100;
+		setunitdata .Hide, UMOB_MODE, getmonsterinfo(31734, MOB_MODE);
+		unittalk .Hide, "Venomhide : *gets all of its feet back under it*";
+		return;
+	}
+	if (.RollAt) {
+		if (.Now < .RollAt)
+			return;
+		.RollAt = 0;
+		callfunc "F_Line", .Map$, .@x, .@y, .RollTo / 1000, .RollTo % 1000, .RollHurt,
+			"Venomhide rolls right over you. When it curls up, get off the line.";
+		unitwarp .Hide, .Map$, .RollTo / 1000, .RollTo % 1000;
+		soundeffectall "earth_quake.wav", 0, .Map$, .@x - 20, .@y - 20, .@x + 20, .@y + 20;
+		.OpenTill = .Now + .OpenFor;
+		setunitdata .Hide, UMOB_DMGIMMUNE, 0;
+		setunitdata .Hide, UMOB_DAMAGETAKEN, .OpenTakes;
+		unittalk .Hide, "Venomhide : *falls open on its back, all legs*";
+		return;
+	}
+	if (.SpitAt) {
+		if (.Now < .SpitAt)
+			return;
+		.SpitAt = 0;
+		callfunc "F_Line", .Map$, .@x, .@y, .SpitTo / 1000, .SpitTo % 1000, .SpitHurt,
+			"Venomhide's spit burns. When it rears up, get off the line.";
+		setunitdata .Hide, UMOB_MODE, getmonsterinfo(31734, MOB_MODE);
+		return;
+	}
+	if (.Rolls < 2 && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 100 * .RollMark[.Rolls]) {
+		.Rolls++;
+		setunitdata .Hide, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .RollMark[.Rolls];
+		.@e = distance(.@x, .@y, .EndX[0], .EndY[0]) < distance(.@x, .@y, .EndX[1], .EndY[1]);
+		callfunc "F_BossHold", .Hide;
+		setunitdata .Hide, UMOB_DMGIMMUNE, 1;
+		.RollTo = callfunc("F_LineMark", .Map$, .@x, .@y, .EndX[.@e] - .@x, .EndY[.@e] - .@y, .RollFar, "#gnroll");
+		.RollAt = .Now + 2;
+		unittalk .Hide, "Venomhide : *curls up into a ball*";
+		return;
+	}
+	if (.Now < .SpitNext)
+		return;
+	.@who = callfunc("F_Living", .Map$, .@x, .@y, .SpitFar);
+	if (!.@who)
+		return;
+	getmapxy .@m$, .@px, .@py, BL_PC, .@who;
+	if (.@px == .@x && .@py == .@y)
+		.@py--;
+	.SpitNext = .Now + .SpitEvery;
+	.SpitAt = .Now + 2;
+	callfunc "F_BossHold", .Hide;
+	.SpitTo = callfunc("F_LineMark", .Map$, .@x, .@y, .@px - .@x, .@py - .@y, .SpitFar, "#gnroll");
+	unittalk .Hide, "Venomhide : *rears up as far as the ceiling lets it*";
+	return;
+
+//===== The Grandweaver
+// She sits in the middle of her web, never walks, and starts nothing.
+// - The web, down to .WeaverMark[0] percent: every .ShutEvery seconds she webs one of the two ways into her cavern
+//   shut, for .ShutFor seconds or until its web is cut or burned. The other one stays open. While it's shut, everybody
+//   in there is slowed. Every .WebEvery seconds she spits at up to three players, and 2 seconds later that holds
+//   whoever is still there.
+// - The clutch, down to .WeaverMark[1]: four Egg Clusters (31736). Every .EggEvery seconds the next one hatches, unless
+//   it's broken first.
+// - The drop: every .DropEvery seconds she's up in the dark, and three places are marked, one of them under a player. 2
+//   seconds later she lands on one of the three, and takes more damage for .DownFor seconds.
+S_Weaver:
+	.@last = .Weaver;
+	.Weaver = callfunc("F_Boss", .Map$, 31735, .WeaverStage < 0 ? 0 : .@last);
+	if (.Weaver)
+		getunitdata .Weaver, .@mob;
+	if (.Weaver != .@last || .@mob[UMOB_HP] <= 0)
+		callsub S_WeaverEnds, .@last;
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	if (!callfunc("F_Living", .Map$, 242, 240, 20)) {
+		if (.WeaverStage < 0 || ++.WeaverAlone < 60)
+			return;
+		callsub S_WeaverEnds, .Weaver;
+		callfunc "F_BossShow", .Weaver, .Map$, 242, 236;
+		setunitdata .Weaver, UMOB_DAMAGETAKEN, 100;
+		setunitdata .Weaver, UMOB_HPMARK, 0;
+		setunitdata .Weaver, UMOB_HP, .@mob[UMOB_MAXHP];
+		return;
+	}
+	.WeaverAlone = 0;
+	if (.WeaverStage < 0) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+			return;
+		.WeaverStage = 0;
+		.ShutNext = .Now + 3;
+		.WebNext = .Now + 7;
+		setunitdata .Weaver, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .WeaverMark[0];
+		unittalk .Weaver, "Grandweaver : *puts down what she was wrapping*";
+	}
+	if (.WeaverStage < 2 && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 100 * .WeaverMark[.WeaverStage]) {
+		.WeaverStage++;
+		setunitdata .Weaver, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .WeaverMark[.WeaverStage];
+		if (.WeaverStage == 1)
+			callsub S_Clutch;
+		else {
+			.DropNext = .Now + 4;
+			unittalk .Weaver, "Grandweaver : *looks up at her ceiling*";
+		}
+	}
+	for (.@k = 0; .@k < 2; .@k++)
+		if (.MouthTill[.@k])
+			callsub S_Mouth, .@k;
+	switch (.WeaverStage) {
+	case 0:
+		if (.Now >= .ShutNext)
+			callsub S_Shut;
+		callsub S_Web, .@x, .@y;
+		break;
+	case 1:
+		callsub S_Hatch;
+		callsub S_Web, .@x, .@y;
+		break;
+	case 2:
+		callsub S_Drop, .@x, .@y;
+		break;
+	}
+	return;
+
+// S_WeaverEnds <Grandweaver>: her fight is over, one way or the other.
+S_WeaverEnds:
+	if (.WeaverStage < 0)
+		return;
+	for (.@k = 0; .@k < 2; .@k++)
+		if (.MouthTill[.@k])
+			callsub S_Open, .@k;
+	for (.@k = 0; .@k < 4; .@k++) {
+		if (callfunc("F_Alive", .Egg[.@k]))
+			removemonster .Egg[.@k];
+		.Egg[.@k] = 0;
+	}
+	callfunc "F_BroodLeft", getarg(0), true;
+	.WeaverStage = -1;
+	.WebAt = .DropAt = .DownTill = .WeaverAlone = 0;
+	return;
+
+// S_Shut: one of the two ways in is webbed shut, by turns. Whoever stands in it is pulled in.
+S_Shut:
+	if (.MouthTill[0] || .MouthTill[1])
+		return;	// never both: the next one waits for this one
+	.ShutNext = .Now + .ShutEvery;
+	.@k = .ShutTurn;
+	.ShutTurn = !.ShutTurn;
+	.@n = getareaunits(BL_PC, .Map$, .MouthX[.@k], .MouthY[.@k], .MouthX[.@k] + (.@k ? 0 : 8),
+		.MouthY[.@k] + (.@k ? 8 : 0), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		unitwarp .@aids[.@i], .Map$, .MidX[.@k] + 2 * .@k, .MidY[.@k] + (.@k ? 0 : 2);
+	monster .Map$, .MidX[.@k], .MidY[.@k], "Web", 31732, 1;
+	.MouthWeb[.@k] = $@mobid[0];
+	$@NestWeb = $@mobid[0];
+	setwall .Map$, .MouthX[.@k], .MouthY[.@k], 9, .@k ? 0 : 6, true, "gnmouth" + .@k;
+	.MouthTill[.@k] = .Now + .ShutFor;
+	unittalk .Weaver, "Grandweaver : *pulls the " + (.@k ? "west" : "south") + " way shut*";
+	return;
+
+// S_Mouth <mouth>: a second of a shut one.
+S_Mouth:
+	.@web = .MouthWeb[getarg(0)];
+	.@up = callfunc("F_Alive", .@web) && .Now < .MouthTill[getarg(0)];
+	if (.@up) {
+		getunitdata .@web, .@unit;
+		.@up = .@unit[UMOB_HITELEMENT] != Ele_Fire && $@AnchorBurn != .@web;	// F_PitchTorch and F_AldricsTorch
+	}
+	if (!.@up)
+		callsub S_Open, getarg(0);
+	else if (.Tick % 2)
+		for (.@i = 0; .@i < 3; .@i++)
+			specialeffect EF_NPC_WIDEWEB, AREA, "#gnmouth" + getarg(0) + .@i;
+	return;
+
+// S_Open <mouth>
+S_Open:
+	if (callfunc("F_Alive", .MouthWeb[getarg(0)]))
+		removemonster .MouthWeb[getarg(0)];
+	.MouthWeb[getarg(0)] = $@NestWeb = 0;
+	.MouthTill[getarg(0)] = 0;
+	delwall "gnmouth" + getarg(0);
+	return;
+
+// S_Web <x>, <y>: she's there. Her spit holds whoever is still where it was aimed.
+S_Web:
+	if (.WebAt) {
+		if (.Now < .WebAt)
+			return;
+		.WebAt = 0;
+		for (.@k = 0; .@k < .Webs; .@k++) {
+			specialeffect EF_NPC_WIDEWEB, AREA, "#gnweb" + .@k;
+			.@n = getareaunits(BL_PC, .Map$, .WebX[.@k] - 1, .WebY[.@k] - 1, .WebX[.@k] + 1, .WebY[.@k] + 1, .@aids);
+			for (.@i = 0; .@i < .@n; .@i++)
+				if (!isdead(.@aids[.@i]))
+					sc_start SC_ANKLE, .HeldFor * 1000, 0, 10000, SCSTART_NOTICKDEF, .@aids[.@i];
+		}
+		return;
+	}
+	if (.Now < .WebNext)
+		return;
+	.WebNext = .Now + .WebEvery;
+	.Webs = callfunc("F_MarkPlayers", .Map$, getarg(0), getarg(1), 14, "#gnweb", .WebX, .WebY);
+	if (.Webs)
+		.WebAt = .Now + 2;
+	return;
+
+// S_Clutch: the clusters come down on their threads.
+S_Clutch:
+	for (.@k = 0; .@k < 4; .@k++) {
+		monster .Map$, .EggX[.@k], .EggY[.@k], "Egg Cluster", 31736, 1, "Grotto::OnSpiderling";
+		.Egg[.@k] = $@mobid[0];
+	}
+	.EggNext = .Now + .EggEvery;
+	unittalk .Weaver, "Grandweaver : *lets down her clutch*";
+	return;
+
+// S_Hatch: 5 seconds before the next cluster hatches, it shakes. Once that one's broken, the one after it does.
+S_Hatch:
+	for (.@k = 0; .@k < 4 && !.@next; .@k++)
+		if (callfunc("F_Alive", .Egg[.@k]))
+			.@next = .Egg[.@k];
+	if (!.@next)
+		return;
+	if (.Now >= .EggNext - 5 && .EggShakes != .@next) {
+		.EggShakes = .@next;
+		.EggNext = .Now + 5;
+		emotion ET_SWEAT, .@next;
+		unittalk .@next, "Egg Cluster : *shakes*";
+	}
+	if (.Now < .EggNext)
+		return;
+	.EggNext = .Now + .EggEvery;
+	getunitdata .@next, .@egg;
+	removemonster .@next;
+	callfunc "F_Spiderlings", .Map$, .@egg[UMOB_X], .@egg[UMOB_Y], .EggHolds,
+		callfunc("F_Living", .Map$, .@egg[UMOB_X], .@egg[UMOB_Y], 20), .Weaver;
+	return;
+
+// S_Drop <x>, <y>: she's there.
+S_Drop:
+	if (.DownTill) {
+		if (.Now < .DownTill)
+			return;
+		.DownTill = 0;
+		setunitdata .Weaver, UMOB_DAMAGETAKEN, 100;
+	}
+	if (.DropAt) {
+		if (.Now < .DropAt)
+			return;
+		.DropAt = 0;
+		.@k = rand(3);
+		callfunc "F_BossRise", .Weaver, .Map$, .DropX[.@k], .DropY[.@k], "#gndrop" + .@k;
+		callfunc "F_Burst", .Map$, .DropX[.@k], .DropY[.@k], 2, .DropHurt,
+			"The Grandweaver lands on you. Stay 3 cells away from all three marks until she's down.";
+		setunitdata .Weaver, UMOB_DAMAGETAKEN, .DownTakes;
+		.DownTill = .Now + .DownFor;
+		return;
+	}
+	if (.Now < .DropNext)
+		return;
+	.@who = callfunc("F_Living", .Map$, 242, 240, 18);
+	if (!.@who)
+		return;
+	.DropNext = .Now + .DropEvery;
+	.DropAt = .Now + 2;
+	getmapxy .@m$, .DropX[0], .DropY[0], BL_PC, .@who;
+	for (.@k = 1; .@k < 3; .@k++)
+		do {
+			.DropX[.@k] = .DropX[0] + rand(-7, 7);
+			.DropY[.@k] = .DropY[0] + rand(-7, 7);
+			.@try++;
+		} while (.@try < 60 && (!checkcell(.Map$, .DropX[.@k], .DropY[.@k], cell_chkpass) ||
+			distance(.DropX[.@k], .DropY[.@k], .DropX[0], .DropY[0]) < 4 || .DropX[.@k] < 224 || .DropX[.@k] > 258 ||
+			.DropY[.@k] < 226));
+	unittalk .Weaver, "Grandweaver : *goes up*";
+	callfunc "F_BossHide", .Weaver, .Map$, getarg(0), getarg(1);
+	for (.@k = 0; .@k < 3; .@k++) {
+		movenpc "#gndrop" + .@k, .DropX[.@k], .DropY[.@k];
+		specialeffect EF_LOCKON, AREA, "#gndrop" + .@k;
+	}
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	callfunc "F_GrottoMarks";
+	if (@grotto)
+		end;
+	@grotto = true;
+	addtimer rand(240, 420) * 1000, "Grotto::OnMoment";
+	end;
+
+// OnMoment: a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@grotto = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "Grotto::OnMoment";
+	switch (rand(5)) {
+	case 0:
+		dispbottom "The eggs in the dark all pulse once, together. Then they stop, as if they'd been told to.",
+			0xC8D0A0;
+		break;
+	case 1:
+		dispbottom "Something with a lot of legs crosses the ceiling. You count to nine before the last one's gone.",
+			0xC8D0A0;
+		break;
+	case 2:
+		dispbottom "Somebody screams, far away, and is interrupted.", 0xC8D0A0;
+		break;
+	case 3:
+		dispbottom "The wall next to you is soft. You take your hand away, and it takes a while to let go.", 0xC8D0A0;
+		break;
+	case 4:
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@ready = callfunc("F_CaptivesReady");
+		for (.@k = 0; .@k < getarraysize($@CaptiveX); .@k++)
+			if (.@ready & 1 << .@k && distance(.@x, .@y, $@CaptiveX[.@k], $@CaptiveY[.@k]) <= 15) {
+				dispbottom "\"Hello?\" says a cocoon, in the voice of somebody who has been saying it for a while.",
+					0xC8D0A0;
+				end;
+			}
+		dispbottom "It's warm down here. You'd rather not think about why.", 0xC8D0A0;
+		break;
+	}
+	end;
+}
+
+// Where Venomhide's spit and its roll go, the ways into the cavern when they're shut, her spit, where she lands, and
+// the spores' bursts
+a3_nest,1,1,0	script	#gnroll0	HIDDEN_NPC,{
+	end;
+}
+a3_nest,1,1,0	duplicate(#gnroll0)	#gnroll1	HIDDEN_NPC
+a3_nest,1,1,0	duplicate(#gnroll0)	#gnroll2	HIDDEN_NPC
+a3_nest,239,225,0	duplicate(#gnroll0)	#gnmouth00	HIDDEN_NPC
+a3_nest,242,225,0	duplicate(#gnroll0)	#gnmouth01	HIDDEN_NPC
+a3_nest,245,225,0	duplicate(#gnroll0)	#gnmouth02	HIDDEN_NPC
+a3_nest,223,240,0	duplicate(#gnroll0)	#gnmouth10	HIDDEN_NPC
+a3_nest,223,243,0	duplicate(#gnroll0)	#gnmouth11	HIDDEN_NPC
+a3_nest,223,246,0	duplicate(#gnroll0)	#gnmouth12	HIDDEN_NPC
+a3_nest,1,1,0	duplicate(#gnroll0)	#gnweb0	HIDDEN_NPC
+a3_nest,1,1,0	duplicate(#gnroll0)	#gnweb1	HIDDEN_NPC
+a3_nest,1,1,0	duplicate(#gnroll0)	#gnweb2	HIDDEN_NPC
+a3_nest,1,1,0	duplicate(#gnroll0)	#gndrop0	HIDDEN_NPC
+a3_nest,1,1,0	duplicate(#gnroll0)	#gndrop1	HIDDEN_NPC
+a3_nest,1,1,0	duplicate(#gnroll0)	#gndrop2	HIDDEN_NPC
+a3_nest,1,1,0	duplicate(#gnroll0)	#gnspore0	HIDDEN_NPC
+a3_nest,1,1,0	duplicate(#gnroll0)	#gnspore1	HIDDEN_NPC
+a3_nest,1,1,0	duplicate(#gnroll0)	#gnspore2	HIDDEN_NPC
+a3_nest,1,1,0	duplicate(#gnroll0)	#gnspore3	HIDDEN_NPC
+
+// F_GrottoKill: a hook of killhook.txt. A sac lets its spiderlings out, wakes the Brood Crawlers around it and ends
+// Leave the Eggs for whoever is close. A spore bursts. The two bosses count for Into the Nest.
+function	script	F_GrottoKill	{
+	if (strcharinfo(3) != "a3_nest")
+		return;
+	.@x = getarg(1);
+	.@y = getarg(2);
+	switch (getarg(0)) {
+	case 31290:
+		set getvariableofnpc(.SporeAt, "Grotto"), .@x * 1000 + .@y;
+		donpcevent "Grotto::OnSpore";
+		return;
+	case 31291:
+		.@who = getcharid(3);
+		callfunc "F_Spiderlings", "a3_nest", .@x, .@y, 3, .@who;
+		.@n = getareaunits(BL_MOB, "a3_nest", .@x - 10, .@y - 10, .@x + 10, .@y + 10, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (.@mob[UMOB_MOBID] == 31286 && .@mob[UMOB_HP] > 0 && !.@mob[UMOB_TARGETID] && !.@mob[UMOB_ELITE])
+				unitattack .@gids[.@i], .@who;
+		}
+		.@n = getareaunits(BL_PC, "a3_nest", .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@near);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			attachrid .@near[.@i];
+			if (checkquest(93049) != 1 || A3EggWalk != 1)
+				continue;
+			A3EggWalk = 0;
+			dispbottom "Leave the Eggs: that was an egg. Start again at the first mark.", 0xC8D0A0;
+			callfunc "F_GrottoMarks";
+		}
+		return;
+	case 31734:
+	case 31735:
+		for (.@i = 0; .@i < getarg(5); .@i++) {
+			attachrid getelementofarray(getarg(4), .@i);
+			if (getarg(0) == 31734 && checkquest(93046) == 1 && !(A3Dig & 8)) {
+				A3Dig |= 8;
+				dispbottom "Into the Nest: Venomhide is dead. " + (A3Dig == 15 ? "Tell Squire Dalla." :
+					"There's still a digger's tool to find."), 0xC8D0A0;
+			} else if (getarg(0) == 31735 && checkquest(93047) == 1 && !A3Nest) {
+				A3Nest = true;
+				dispbottom "Into the Nest: it's over. Squire Dalla has seen all of it.", 0xC8D0A0;
+			} else
+				continue;
+			callfunc "F_GrottoMarks";
+			questinfo_refresh;
+		}
+		return;
+	}
+	return;
+}
+
+// F_Spiderlings <map>, <x>, <y>, <how many>, <account ID>{, <boss>}: small spiders for that player, which give nothing.
+// The boss's own go when its fight ends (F_BroodLeft).
+function	script	F_Spiderlings	{
+	monster getarg(0), getarg(1), getarg(2), "Spiderling", 31015, getarg(3), "Grotto::OnSpiderling", Size_Medium;
+	copyarray .@gids, $@mobid, getarg(3);
+	for (.@i = 0; .@i < getarg(3); .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		// HP before Max HP: lowering Max HP doesn't take HP away.
+		setunitdata .@gids[.@i], UMOB_HP, .@mob[UMOB_MAXHP] / 5;
+		setunitdata .@gids[.@i], UMOB_MAXHP, .@mob[UMOB_MAXHP] / 5;
+		setunitdata .@gids[.@i], UMOB_EXPRATE, 0;
+		setunitdata .@gids[.@i], UMOB_DROPRATE, 0;
+		if (getarg(4))
+			unitattack .@gids[.@i], getarg(4);
+		if (!getarg(5, 0))
+			continue;
+		.@n = getarraysize($@BroodGid);
+		$@BroodGid[.@n] = .@gids[.@i];
+		$@BroodBoss[.@n] = getarg(5);
+	}
+	return;
+}
+
+// F_CaptivesReady: a bit for each of the eight cocoons that has somebody in it for the attached player.
+function	script	F_CaptivesReady	{
+	for (.@k = 0; .@k < getarraysize($@CaptiveX); .@k++)
+		if (A3Captive[.@k] <= gettimetick(2))
+			.@bits |= 1 << .@k;
+	return .@bits;
+}
+
+// F_GrottoMarks: what the attached player looks for in the Grotto: cocoons with somebody in them, the diggers' tools,
+// Venomhide's tunnel, the Grandweaver, and where Leave the Eggs starts or ends.
+function	script	F_GrottoMarks	{
+	if (strcharinfo(3) != "a3_nest")
+		return;
+	.@ready = callfunc("F_CaptivesReady");
+	for (.@k = 0; .@k < getarraysize($@CaptiveX); .@k++)
+		viewpoint .@ready & 1 << .@k ? 1 : 2, $@CaptiveX[.@k], $@CaptiveY[.@k], 384 + .@k, 0xC8D0A0;
+	.@dig = checkquest(93046) == 1;
+	for (.@k = 0; .@k < getarraysize($@DigX); .@k++)
+		viewpoint .@dig && !(A3Dig & 1 << .@k) ? 1 : 2, $@DigX[.@k], $@DigY[.@k], 392 + .@k, 0xFFCC44;
+	viewpoint .@dig && !(A3Dig & 8) ? 1 : 2, 256, 131, 395, 0xFF8844;
+	viewpoint checkquest(93047) == 1 && !A3Nest ? 1 : 2, 242, 236, 396, 0xFF8844;
+	.@eggs = checkquest(93049) == 1;
+	for (.@k = 0; .@k < 2; .@k++)
+		viewpoint .@eggs && A3EggWalk == .@k ? 1 : 2, $@EggWalkX[.@k], $@EggWalkY[.@k], 397 + .@k, 0xFFCC44;
+	return;
+}
+
+//===== The eight captives ==================================
+// Cutting one free takes 5 seconds and stops at a hit. Then two spiders come, and whoever was in there fights beside
+// the player for a minute: always a swordsman, an archer or a priest from the same cocoon ($@CaptiveKind[]), and two at
+// a time at most. Each cocoon has somebody new in it for that character after .Rest seconds (A3Captive[]). For the
+// Webwood Ranger (93003, act3_side.txt), A3Cocoons has a bit for each.
+-	script	GrottoCocoon	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	.@left = A3Captive[.@k] - gettimetick(2);
+	if (.@left > 0) {
+		dispbottom "It's empty, and still damp. The spiders will have somebody new in it in " + (.@left + 59) / 60 +
+			(.@left > 60 ? " minutes." : " minute."), 0xC8D0A0;
+		end;
+	}
+	for (.@i = 0; .@i < getarraysize($@AllyGid); .@i++)
+		.@with += $@AllyAid[.@i] == getcharid(3);
+	if (.@with >= 2) {
+		dispbottom "Two of them are with you already. You couldn't look after a third.", 0xC8D0A0;
+		end;
+	}
+	specialeffect2 EF_HITLINE;
+	progressbar "0xC8D0A0", 5;
+	.@kind = $@CaptiveKind[.@k];
+	.@gid = callfunc("F_UniqueSummon", "@GrottoAllies", 2, 31737 + .@kind, (.For + 1) * 1000);
+	if (!.@gid)
+		end;
+	A3Captive[.@k] = gettimetick(2) + .Rest;
+	.@lv = cap_value(BaseLevel, 60, 70);
+	callfunc "F_AllyPower", .@gid, .@lv, MaxHp * (.@kind ? 1 : 2), $@RefAtk[.@lv] * 6 / 10;
+	// S_Fight picks who they fight. An angry one would look around for itself on its way there.
+	setunitdata .@gid, UMOB_MODE, getmonsterinfo(31737 + .@kind, MOB_MODE) & ~(MD_AGGRESSIVE | MD_ANGRY);
+	.@n = getarraysize($@AllyGid);
+	$@AllyGid[.@n] = .@gid;
+	$@AllyAid[.@n] = getcharid(3);
+	$@AllyKind[.@n] = .@kind;
+	$@AllyTill[.@n] = gettimetick(2) + .For;
+	unittalk .@gid, getunitname(.@gid) + " : " + .Thanks$[.@k];
+	if (checkquest(93003) == 1 && !(A3Cocoons & 1 << .@k)) {
+		A3Cocoons |= 1 << .@k;
+		.@freed = callfunc("F_BitCount", A3Cocoons);
+		showscript "Cut free: " + .@freed + " of 8", getcharid(3), SELF;
+		if (.@freed == 8)
+			dispbottom "Cocoons in the Grotto: that's all eight. Tell the Webwood Ranger.", 0xC8D0A0;
+	}
+	callfunc "F_GrottoMarks";
+	questinfo_refresh;
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	areamonster .@m$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", 31015, 2;	// Grotto Spider
+	for (.@i = 0; .@i < 2; .@i++)
+		unitattack $@mobid[.@i], getcharid(3);
+	end;
+
+OnInit:
+	.For = 60;
+	.Rest = 600;
+	setarray .Thanks$,
+		"I can hear them again. Give me something sharp.",
+		"I had a bow. Never mind, I've still got a bow!",
+		"Bless you. Mind your left.",
+		"How long was I in there? No. Don't tell me.",
+		"Get behind me. No, behind me!",
+		"Is that a door? Is that daylight? I'll cover you.",
+		"Hold still, that looks nasty.",
+		"One minute. Then I'm going home.";
+	if (strnpcinfo(2) == "") {
+		setarray $@CaptiveX, 208, 91, 115, 230, 33, 60, 163, 200;
+		setarray $@CaptiveY, 191, 203, 92, 90, 80, 24, 110, 130;
+		setarray $@CaptiveKind, 0, 1, 2, 0, 0, 1, 2, 1;	// 0 swordsman, 1 archer, 2 priest
+		end;
+	}
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "A3Captive[" + charat(strnpcinfo(2), 2) + "] <= gettimetick(2)";
+	end;
+}
+a3_nest,208,191,4	duplicate(GrottoCocoon)	Cocoon#gr0	4_DRAGON_EGG
+a3_nest,91,203,4	duplicate(GrottoCocoon)	Cocoon#gr1	4_DRAGON_EGG
+a3_nest,115,92,4	duplicate(GrottoCocoon)	Cocoon#gr2	4_DRAGON_EGG
+a3_nest,230,90,4	duplicate(GrottoCocoon)	Cocoon#gr3	4_DRAGON_EGG
+a3_nest,33,80,4	duplicate(GrottoCocoon)	Cocoon#gr4	4_DRAGON_EGG
+a3_nest,60,24,4	duplicate(GrottoCocoon)	Cocoon#gr5	4_DRAGON_EGG
+a3_nest,163,110,4	duplicate(GrottoCocoon)	Cocoon#gr6	4_DRAGON_EGG
+a3_nest,200,130,4	duplicate(GrottoCocoon)	Cocoon#gr7	4_DRAGON_EGG
+
+//===== The diggers' tools ==================================
+// Three of them in the Centipede Run (93046), marked on the minimap. A3Dig has a bit for each, and one for Venomhide.
+// The pick has the Open Ledger's seal on its tag.
+-	script	DiggersTool	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(93046) != 1 || A3Dig & 1 << .@k) {
+		dispbottom .Look$[.@k], 0xC8D0A0;
+		end;
+	}
+	mes "[" + strnpcinfo(1) + "]";
+	mes .Look$[.@k];
+	mes .Find$[.@k];
+	A3Dig |= 1 << .@k;
+	showscript "Diggers' tools: " + callfunc("F_BitCount", A3Dig & 7) + " of 3", getcharid(3), SELF;
+	if (.@k == 2)
+		callfunc "F_LedgerSeal", 3;
+	if (A3Dig == 15)
+		dispbottom "Into the Nest: that's all of it. Tell Squire Dalla.", 0xC8D0A0;
+	callfunc "F_GrottoMarks";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	setarray $@DigX, 259, 250, 255;
+	setarray $@DigY, 48, 117, 163;
+	setarray .Look$,
+		"A lamp, trodden flat.",
+		"A shovel, bitten through.",
+		"A pick, driven into the wall up to the handle.";
+	setarray .Find$,
+		"There's still oil in it. Nobody leaves oil. Whoever carried this went without it, and in a hurry.",
+		"The floor around it has fallen in, and been filled up again with silk. They dug through somebody's ceiling.",
+		"There's a tag tied to it, sealed in black wax with an open ledger: \"Nine picks, on loan. Return them clean, or " +
+			"not at all. B.\"";
+	end;
+}
+a3_nest,259,48,4	duplicate(DiggersTool)	Digger's Lamp#gn0	4_WOODBOX
+a3_nest,250,117,4	duplicate(DiggersTool)	Digger's Shovel#gn1	4_WOODBOX
+a3_nest,255,163,4	duplicate(DiggersTool)	Digger's Pick#gn2	4_WOODBOX
+
+//===== The caches ==========================================
+// A3NestCache has a bit for each, once for each character: in the dead end off the southwestern loop, and behind the
+// Grandweaver.
+-	script	GrottoCache	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[" + strnpcinfo(1) + "]";
+	if (A3NestCache & 1 << .@k) {
+		mes "Empty. Something has started to line it with silk.";
+		close;
+	}
+	.@key = .@k ? 60023 : 60022;	// Silver Key, Bronze Key
+	.@goods = .@k ? 60116 : 60114;	// Grotto Mandible, Black Eggshell
+	if (!checkweight(.@key, 1, .@goods, 8)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A3NestCache |= 1 << .@k;
+	getitem .@key, 1;
+	getitem .@goods, 8;
+	mes .@k ? "She kept what she liked the look of. Most of it was shiny once." :
+		"Somebody hid this from the spiders. The spiders never wanted it.";
+	close;
+}
+a3_nest,50,135,4	duplicate(GrottoCache)	Silk-Bound Chest#gn0	4_WOODBOX
+a3_nest,230,268,4	duplicate(GrottoCache)	Silk-Bound Chest#gn1	4_WOODBOX
+
+//===== Squire Dalla ========================================
+// Into the Nest, the second half of Cut Loose: The Living Larder (93045, A3Larder, how many captives have lived through
+// their minute), Why the Spiders Rose (93046, A3Dig) and The Grandweaver (93047, A3Nest). It takes no first half
+// (webwood.txt): whoever comes without it hears it in short. Leave the Eggs (93049, A3EggWalk).
+a3_nest,252,247,3	script	Squire Dalla#gn	4_F_JOB_KNIGHT,{
+	mes "[Squire Dalla]";
+	.@larder = checkquest(93045);
+	.@dig = checkquest(93046);
+	.@weaver = checkquest(93047);
+	.@eggs = checkquest(93049);
+	if (.@weaver == 1 && A3Nest) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		completequest 93047;
+		callfunc "F_QuestReward", 93047, 60, 67;
+		callfunc "F_AreaLegacy", "#GrottoLegacy", 1, 300, "Cut Loose";
+		getexp 180000, 140000;
+		callfunc "F_GrottoMarks";
+		questinfo_refresh;
+		mes "She came down. ^777777Dalla is still looking at the ceiling.^000000 You were right underneath, and she " +
+			"came ^0000FFdown^000000, and you were still there after.";
+		next;
+		mes "[Squire Dalla]";
+		mes "^777777She has dug a small hole under the web, and puts Sir Aldric's sigil in it. She fills it up again " +
+			"with both hands.^000000";
+		mes "He'd say it was too much fuss. Then he'd say it was a bit to the ^0000FFleft^000000 of where he'd have " +
+			"put it.";
+		next;
+		mes "[Squire Dalla]";
+		mes "I finished his page for him. He'd gotten as far as \"Morale.\" I put \"^0000FFexcellent^000000.\" It " +
+			"isn't. But it's what he always put.";
+		mes "I think I'll stay a while. Somebody has to tell people about the eggs.";
+		close;
+	}
+	if (.@eggs == 1 && A3EggWalk == 2) {
+		callfunc "F_SideDone", 93049, "#GrottoLegacy", 2, 100, "Leave the Eggs";
+		callfunc "F_GetUnique", 61678;	// Dalla's Silk Cloak
+		getexp 100000, 80000;
+		questinfo_refresh;
+		mes "Not one? Not even a ^0000FFcrack^000000? I counted to four hundred, and nothing screamed.";
+		next;
+		mes "[Squire Dalla]";
+		mes "I made this out of what I scraped off my boots. It's very light. You could walk past anything in it, as " +
+			"long as nothing's ^0000FFbiting^000000 you. ^777777(It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000";
+		close;
+	}
+	if (.@larder == 1 && A3Larder >= 4) {
+		completequest 93045;
+		getexp 80000, 64000;
+		setquest 93046;
+		callfunc "F_GrottoMarks";
+		questinfo_refresh;
+		mes "^0000FFPicks?^000000 Somebody was digging? ^777777She sits down on her rope.^000000 So the spiders " +
+			"didn't come up because they were hungry. They came up because somebody knocked.";
+		next;
+		mes "[Squire Dalla]";
+		mes "It'll be the long tunnel, then, in the ^0000FFeast^000000. If there were diggers, there'll be tools. " +
+			"I've put three places on your map where the silk looks wrong.";
+		mes "And there's something living in there. It rolls. I've ^0000FFheard^000000 it. Kill it while you're " +
+			"there, or I'll never sleep down here. I've got a map, a rope and no sleep.";
+		close;
+	}
+	if (.@dig == 1 && A3Dig == 15) {
+		completequest 93046;
+		getexp 100000, 80000;
+		setquest 93047;
+		callfunc "F_GrottoMarks";
+		questinfo_refresh;
+		mes "An open ledger. ^777777She turns the pick over.^000000 I've seen that seal. It was on the letter that " +
+			"sent Sir Aldric here. \"A small matter of webs.\" They ^0000FFpaid^000000 us to clean up after them.";
+		next;
+		mes "[Squire Dalla]";
+		mes "They paid him. I just held the horse.";
+		mes "All right. ^0000FFHer^000000. Over there, in the middle. She's been watching me the whole time. She " +
+			"doesn't start anything. I don't think she's ever had to.";
+		next;
+		mes "[Squire Dalla]";
+		mes "She'll pull one of the ways out ^0000FFshut^000000 behind you, and then the whole floor sticks. Cut it, " +
+			"or burn it. And when she goes up into the dark, don't stand on anything that's been ^0000FFmarked^000000.";
+		close;
+	}
+	if (.@larder == 1)
+		mes "^0000FF" + (A3Larder ? A3Larder : "None") + "^000000 of the four are out. Cut them down and keep them " +
+			"on their feet for a ^0000FFminute^000000. After that they run faster than you'd think.";
+	else if (.@dig == 1)
+		mes "The long tunnel, in the ^0000FFeast^000000. The tools are on your map. So is whatever " +
+			"^0000FFrolls^000000.";
+	else if (.@weaver == 1)
+		mes "She's over ^0000FFthere^000000. She hasn't moved. She's waiting to see if you will.";
+	else if (.@weaver == 2)
+		mes "Mind the ^0000FFeggs^000000. That's all I say to people now. Mind the eggs.";
+	else
+		mes "Keep your voice ^0000FFdown^000000. No, further down.";
+	next;
+	switch (select("What is this place?", .@larder == -1 && BaseLevel >= 62 ? "Into the Nest" : "",
+		.@eggs == -1 && BaseLevel >= 62 ? "Leave the Eggs" : "", "Who's that in the middle?", "Goodbye")) {
+	case 1:
+		mes "[Squire Dalla]";
+		mes "It's their ^0000FFlarder^000000. Everything they catch up in the Webwood ends up down here. People, " +
+			"too. The ones in the walls are ^0000FFalive^000000. That's the point of a larder.";
+		mes "Cut one free and they'll fight beside you for a minute before they run for it. I'd have a " +
+			"^0000FFpriest^000000 with me if I could choose. It's always the same sort in the same place, don't ask " +
+			"me why. I think she sorts them.";
+		close;
+	case 2:
+		mes "[Squire Dalla]";
+		if (checkquest(93041) != 2) {
+			mes "Do you know about Sir Aldric? He came to burn the webs out of the ^0000FFWebwood^000000, and " +
+				"something hung him up on strings and used him. I'm his squire. I was.";
+			mes "What had him was only the ^0000FFhand^000000 of it. The rest is down here.";
+		} else {
+			mes "\"^0000FFUnder the roots^000000.\" Well, here we are. I've tied the rope to the way out. It's a " +
+				"very good knot. He taught it to me.";
+			mes "I can't fight that. Nobody could, not alone. But we wouldn't ^0000FFbe^000000 alone, would we? Look " +
+				"at the walls.";
+		}
+		next;
+		mes "[Squire Dalla]";
+		mes "Cut ^0000FFfour^000000 of them free, and keep each one alive until they've got their legs back. Ask " +
+			"them what happened here. Somebody must have seen how it ^0000FFstarted^000000.";
+		mes "^777777(" + callfunc("F_PowerLine", 63, 66, callfunc("F_MapPower", "a3_nest", 63, 66)) + ")^000000";
+		next;
+		if (select("I'll cut them down:Not now") == 2)
+			close;
+		setquest 93045;
+		callfunc "F_GrottoMarks";
+		questinfo_refresh;
+		mes "[Squire Dalla]";
+		mes "They're on your map. If one of them falls, that's not on you. Cut the ^0000FFnext^000000 one down. " +
+			"That's what I keep telling myself.";
+		close;
+	case 3:
+		mes "[Squire Dalla]";
+		mes "West of here there's a long chamber full of ^0000FFeggs^000000. They're quiet. They stay quiet " +
+			"forever, if you let them. Break one, and three come out, and every beetle that was minding them wants a " +
+			"word.";
+		mes "I need to know if a person can walk from one end to the other without breaking a ^0000FFsingle " +
+			"one^000000. Because I'm going to be telling people they can.";
+		mes "^777777(" + callfunc("F_PowerLine", 63, 66, callfunc("F_MapPower", "a3_nest", 63, 66)) + ")^000000";
+		next;
+		if (select("I'll walk it:Not now") == 2)
+			close;
+		setquest 93049;
+		A3EggWalk = 0;
+		callfunc "F_GrottoMarks";
+		questinfo_refresh;
+		mes "[Squire Dalla]";
+		mes "The start's on your map. On ^0000FFfoot^000000, please. If one breaks anywhere near you, go back and " +
+			"start again. It doesn't matter who broke it. They won't ask, either.";
+		close;
+	case 4:
+		mes "[Squire Dalla]";
+		mes "That's ^0000FFher^000000. She's the one who holds all the threads. Every web in the wood upstairs ends " +
+			"in those hands.";
+		mes "She won't touch you if you don't touch her. She's got ^0000FFmanners^000000. I think that's the worst " +
+			"part.";
+		close;
+	}
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 62 && (checkquest(93045) == -1 || checkquest(93049) == -1)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"checkquest(93045) == 1 && A3Larder >= 4 || checkquest(93046) == 1 && A3Dig == 15 || " +
+		"checkquest(93047) == 1 && A3Nest == 1 || checkquest(93049) == 1 && A3EggWalk >= 2";
+	end;
+}
+
+//===== Eskil ===============================================
+// The survivors' corner. A Better Antivenom (93048), and what he makes: his antivenom, from a sac's shells and a
+// centipede's jaws, the Nestbane Greaves and the Grandweaver's Bow.
+a3_nest,70,37,5	script	Eskil#gn	2_M_ALCHE,{
+	mes "[Eskil]";
+	.@brew = checkquest(93048);
+	if (.@brew == 1 && F_Have(60114) >= 15 && F_Have(60116) >= 15) {
+		callfunc "F_SideDone", 93048, "#GrottoLegacy", 4, 100, "A Better Antivenom";
+		F_Take(60114, 15);
+		F_Take(60116, 15);
+		getitem 60701, 5;	// Eskil's Antivenom
+		getitem 60022, 1;	// Bronze Key
+		getexp 100000, 80000;
+		questinfo_refresh;
+		mes "Shells, for the chalk. Jaws, for the venom. You fight a poison with a small, polite ^0000FFpiece^000000 " +
+			"of itself. ^777777He drinks the first one. He waits. He doesn't fall over.^000000";
+		next;
+		mes "[Eskil]";
+		mes "Good. That's better than the last three. These are yours, and there's more whenever you bring me the " +
+			"makings.";
+		close;
+	}
+	if (.@brew == 1)
+		mes "^0000FF" + F_Have(60114) + "^000000 of 15 Black Eggshells, and ^0000FF" + F_Have(60116) + "^000000 of " +
+			"15 Grotto Mandibles. No hurry. I've stopped being in a hurry.";
+	else
+		mes "Come in, come in. No webs in this corner. I check every ^0000FFhour^000000.";
+	next;
+	switch (select("What happened to you?", .@brew == -1 && BaseLevel >= 62 ? "A Better Antivenom" : "",
+		"Can you make me something?", "How do I get past the eggs?", "Goodbye")) {
+	case 1:
+		mes "[Eskil]";
+		mes "I'm an alchemist. I came down for a jar of venom. One jar! I was in a wall for ^0000FFeleven " +
+			"days^000000. You get to know the others by their breathing.";
+		mes "Somebody cut me out, and I ran, and then I stopped. Because the ^0000FFothers^000000 were still " +
+			"breathing. So now this is where people run to.";
+		close;
+	case 2:
+		mes "[Eskil]";
+		mes "The Medic up on Strangler's Path makes an antivenom that works ^0000FFafter^000000 you've been bitten. " +
+			"Down here you've been bitten again before you get the cork out.";
+		mes "I want one that works ^0000FFbefore^000000. Bring me ^0000FF15 Black Eggshells^000000 and ^0000FF15 " +
+			"Grotto Mandibles^000000. The Crawlers carry bits of shell around on them, and you needn't break an egg " +
+			"for it.";
+		mes "^777777(" + callfunc("F_PowerLine", 63, 66, callfunc("F_MapPower", "a3_nest", 63, 66)) + ")^000000";
+		next;
+		if (select("I'll fetch them:Not now") == 2)
+			close;
+		setquest 93048;
+		questinfo_refresh;
+		mes "[Eskil]";
+		mes "What's in your ^0000FFstorage^000000 will do as well. I don't need it warm.";
+		close;
+	case 3:
+		mes "[Eskil]";
+		mes "Venom, armor, and a bow. I had eleven days to ^0000FFthink^000000.";
+		mes "The greaves want the plates off ^0000FFVenomhide^000000. The bow wants what the " +
+			"^0000FFGrandweaver^000000 spins with, and I'm not asking anybody to go and get it. I'm only saying.";
+		next;
+		.@g = callfunc("F_TradeFor", "Eskil", .Goods, .Price$);
+		if (.@g < 0)
+			close;
+		if (.Goods[.@g] == 60701)
+			getitem 60701, 1;	// Eskil's Antivenom
+		else
+			callfunc "F_GetUnique", .Goods[.@g];
+		mes "[Eskil]";
+		mes .@g ? "There. It's the best thing I've made with my ^0000FFhands^000000. ^777777(It's unidentified: a " +
+			"Magnifier shows its bonuses.)^000000" : "Drink it before you go near them. Five minutes. It tastes of " +
+			"^0000FFeggs^000000. I'm sorry.";
+		close;
+	case 4:
+		mes "[Eskil]";
+		mes "You ^0000FFdon't^000000. You leave them alone, and they leave you alone. I know, I know. In some caves " +
+			"you have to break them quick, before they hatch. Not here.";
+		mes "These only open when somebody breaks them. And then the ^0000FFCrawlers^000000 come, and they won't " +
+			"mind you at all until then.";
+		close;
+	}
+	close;
+
+OnInit:
+	setarray .Goods, 60701, 61679, 61680;	// Eskil's Antivenom, Nestbane Greaves, Grandweaver's Bow
+	setarray .Price$, "60114 2 60116 1", "60114 40 60116 30 60702 3", "60703 3 60114 25 60116 25";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 62 && checkquest(93048) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"checkquest(93048) == 1 && F_Have(60114, 1) >= 15 && F_Have(60116, 1) >= 15";
+	end;
+}
+
+// F_EskilsAntivenom: the attached player drinks one (60701): no Poison for 5 minutes.
+function	script	F_EskilsAntivenom	{
+	sc_end SC_POISON;
+	bonus_script "{ bonus2 bResEff,Eff_Poison,10000; }", 300;
+	specialeffect2 EF_HEALSP;
+	dispbottom "It tastes of eggs. For 5 minutes nothing can poison you.", 0xC8D0A0;
+	return;
+}

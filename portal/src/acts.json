@@ -6946,13 +6946,13 @@
      "giver": "Webwood Ranger",
      "place": "Webwood",
      "area": "Spider Grotto",
-     "description": "Four travelers hang in cocoons in the Spider Grotto. Cut all four down, then return to the Webwood Ranger. Each cocoon is guarded.",
+     "description": "Eight travelers hang in cocoons in the Spider Grotto, marked on your minimap. Cut each of them free once, then return to the Webwood Ranger (357, 281). Each cocoon is guarded.",
      "targets": [],
      "items": [],
      "counters": [
       {
        "var": "A3Cocoons",
-       "count": 4,
+       "count": 8,
        "label": "cocoons",
        "bits": true
       }
@@ -7721,6 +7721,108 @@
       ]
      ],
      "counters": []
+    },
+    {
+     "id": 93045,
+     "title": "Into the Nest - The Living Larder",
+     "kind": "side",
+     "daily": null,
+     "giver": "Squire Dalla",
+     "place": "Spider Grotto",
+     "area": "Spider Grotto",
+     "description": "Cut four captives in the Spider Grotto free, and keep each of them alive for their minute beside you. The cocoons with somebody in them are marked on your minimap. Then return to Squire Dalla (252, 247).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Larder",
+       "count": 4,
+       "label": "larder",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93046,
+     "title": "Into the Nest - Why the Spiders Rose",
+     "kind": "side",
+     "daily": null,
+     "giver": "Squire Dalla",
+     "place": "Spider Grotto",
+     "area": "Spider Grotto",
+     "description": "Find the diggers' three tools in the eastern tunnels, and defeat Venomhide. All of it is marked on your minimap. Then return to Squire Dalla (252, 247).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Dig",
+       "count": 4,
+       "label": "dig",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 93047,
+     "title": "Into the Nest - The Grandweaver",
+     "kind": "side",
+     "daily": null,
+     "giver": "Squire Dalla",
+     "place": "Spider Grotto",
+     "area": "Spider Grotto",
+     "description": "Defeat the Grandweaver in her cavern (242, 236). Then return to Squire Dalla (252, 247).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Nest",
+       "count": 1,
+       "label": "nest",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 93048,
+     "title": "A Better Antivenom",
+     "kind": "side",
+     "daily": null,
+     "giver": "Eskil",
+     "place": "Spider Grotto",
+     "area": "Spider Grotto",
+     "description": "Bring 15 Black Eggshells and 15 Grotto Mandibles to Eskil (70, 37). The Brood Crawlers and the Grotto Centipedes drop them. What's in your storage counts.",
+     "targets": [],
+     "items": [
+      [
+       60114,
+       15
+      ],
+      [
+       60116,
+       15
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 93049,
+     "title": "Leave the Eggs",
+     "kind": "side",
+     "daily": null,
+     "giver": "Squire Dalla",
+     "place": "Spider Grotto",
+     "area": "Spider Grotto",
+     "description": "Walk through the Brood Chamber from the first mark on your minimap (210, 246) to the second (114, 264) without an egg sac breaking near you. If one does, or if you teleport, start again at the first mark. Then return to Squire Dalla (252, 247).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3EggWalk",
+       "count": 2,
+       "label": "eggwalk",
+       "bits": false
+      }
+     ]
     }
    ],
    "respawns": [
@@ -8178,6 +8280,26 @@
      "map": "a3_fild03",
      "place": "Webwood",
      "mob": 31731,
+     "amount": 1,
+     "minutes": [
+      25,
+      35
+     ]
+    },
+    {
+     "map": "a3_nest",
+     "place": "Spider Grotto",
+     "mob": 31734,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
+     ]
+    },
+    {
+     "map": "a3_nest",
+     "place": "Spider Grotto",
+     "mob": 31735,
      "amount": 1,
      "minutes": [
       25,

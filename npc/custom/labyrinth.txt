@@ -291,17 +291,7 @@ function	script	F_LabAlly	{
 	if (!.@gid)
 		return;
 	.@lv = getinstancevar('WayLevel, LabRun);
-	.@hp = MaxHp / 2 * (4 + .@lead) / 4;
-	.@atk = $@RefAtk[.@lv] * (40 + 3 * .@lead) / 40;
-	// RefAtk is a whole swing, STR and level included, and the ally keeps dealing its own STR plus its spawn level,
-	// so its weapon ATK is the rest.
-	getunitdata .@gid, .@u;
-	.@base = .@u[UMOB_STR] + .@u[UMOB_LEVEL];
-	setunitdata .@gid, UMOB_LEVEL, .@lv;
-	setunitdata .@gid, UMOB_MAXHP, .@hp;
-	setunitdata .@gid, UMOB_HP, .@hp;
-	setunitdata .@gid, UMOB_ATKMIN, cap_value(.@atk - .@base, 0, 65535);
-	setunitdata .@gid, UMOB_ATKMAX, cap_value(.@atk * 13 / 10 - .@base, 0, 65535);
+	callfunc "F_AllyPower", .@gid, .@lv, MaxHp / 2 * (4 + .@lead) / 4, $@RefAtk[.@lv] * (40 + 3 * .@lead) / 40;
 	return;
 }
 

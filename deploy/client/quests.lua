@@ -1485,7 +1485,7 @@ QuestInfoList[93002] = {
 QuestInfoList[93003] = {
 	Title = "Cocoons in the Grotto",
 	Description = {
-		"Four travelers hang in cocoons in the Spider Grotto. Cut all four down, then return to the Webwood Ranger. Each cocoon is guarded."
+		"Eight travelers hang in cocoons in the Spider Grotto, marked on your minimap. Cut each of them free once, then return to the Webwood Ranger (357, 281). Each cocoon is guarded."
 	},
 	Summary = "Spider Grotto"
 }
@@ -1812,6 +1812,43 @@ QuestInfoList[93044] = {
 		"Bring 20 Venom Silk to Corso (345, 282). The Webwood Weavers drop it. What's in your storage counts."
 	},
 	Summary = "Webwood"
+}
+
+-- The Spider Grotto (npc/custom/grotto.txt)
+QuestInfoList[93045] = {
+	Title = "Into the Nest: The Living Larder",
+	Description = {
+		"Cut four captives in the Spider Grotto free, and keep each of them alive for their minute beside you. The cocoons with somebody in them are marked on your minimap. Then return to Squire Dalla (252, 247)."
+	},
+	Summary = "Spider Grotto"
+}
+QuestInfoList[93046] = {
+	Title = "Into the Nest: Why the Spiders Rose",
+	Description = {
+		"Find the diggers' three tools in the eastern tunnels, and defeat Venomhide. All of it is marked on your minimap. Then return to Squire Dalla (252, 247)."
+	},
+	Summary = "Spider Grotto"
+}
+QuestInfoList[93047] = {
+	Title = "Into the Nest: The Grandweaver",
+	Description = {
+		"Defeat the Grandweaver in her cavern (242, 236). Then return to Squire Dalla (252, 247)."
+	},
+	Summary = "Spider Grotto"
+}
+QuestInfoList[93048] = {
+	Title = "A Better Antivenom",
+	Description = {
+		"Bring 15 Black Eggshells and 15 Grotto Mandibles to Eskil (70, 37). The Brood Crawlers and the Grotto Centipedes drop them. What's in your storage counts."
+	},
+	Summary = "Spider Grotto"
+}
+QuestInfoList[93049] = {
+	Title = "Leave the Eggs",
+	Description = {
+		"Walk through the Brood Chamber from the first mark on your minimap (210, 246) to the second (114, 264) without an egg sac breaking near you. If one does, or if you teleport, start again at the first mark. Then return to Squire Dalla (252, 247)."
+	},
+	Summary = "Spider Grotto"
 }
 
 -- Act 4's side quests (npc/custom/act4_side.txt)
@@ -3282,6 +3319,14 @@ QuestInfoList[97056] = {
 		"\"Page 4. Took my helmet off to hear better. Wish I had not. She lives in the trees above the hollow, at the south end of the great glade. I can see strings. Morale\""
 	},
 	Summary = "Webwood"
+}
+QuestInfoList[97057] = {
+	Title = "The Open Ledger: Nine Picks",
+	Description = {
+		"A tag tied to a pick in the Spider Grotto, sealed in black wax with the mark of an open ledger:",
+		"- \"Nine picks, on loan. Return them clean, or not at all. B.\""
+	},
+	Summary = "Spider Grotto"
 }
 QuestInfoList[98001] = {
 	Title = "The Under-Gardener: The Packet",

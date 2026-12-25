@@ -89,3 +89,9 @@ Body:
     Rewards:
       TitleId: 1106
     Score: 20
+  # The title for cutting every one of the Spider Grotto's captives free (npc/custom/act3_side.txt)
+  - Id: 290008
+    Name: Cutter of Cocoons
+    Rewards:
+      TitleId: 1107
+    Score: 20

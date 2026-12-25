@@ -296,20 +296,19 @@ a3_fild03,145,285,55,40	monster	Cocoon Imp	31285,15,20000,40000
 a3_fild03,310,130,45,48	monster	Silk Matriarch	31284,10,40000,50000
 a3_fild03,320,120	boss_monster	Cocooned Knight	31731,1,1500000,600000
 
-// Spider Grotto (63-66): the Grotto Spiders and the brood that nests with them (db/import/mob_db.yml). Brood
-// Crawlers strike with shadow and blind, Silkflies strike with wind and silence, Grotto Centipedes poison and pierce
-// armor, Grotto Hornets strike twice and poison, Venom Spores poison and confuse, Spider Egg Sacs never move and
-// hatch Grotto Spiders when hit, Pitcher Traps never move and spit acid at whoever comes close, and Bog
-// Fumes poison and curse.
-a3_nest,0,0	monster	Grotto Spider	31015,20
-a3_nest,0,0	monster	Brood Crawler	31286,8
-a3_nest,0,0	monster	Silkfly	31287,8
-a3_nest,0,0	monster	Grotto Centipede	31288,8
-a3_nest,0,0	monster	Grotto Hornet	31289,6
-a3_nest,0,0	monster	Venom Spore	31290,8
-a3_nest,0,0	monster	Spider Egg Sac	31291,4
-a3_nest,0,0	monster	Pitcher Trap	31292,3
-a3_nest,0,0	monster	Bog Fume	31293,3
+// The Spider Grotto (63-66, #258): Grotto Spiders and Brood Crawlers, which strike with shadow and blind, all over. Venom
+// Spores, which poison and confuse, grow in the middle, Grotto Centipedes, which poison and pierce armor, run through the
+// eastern tunnels, Grotto Hornets, which strike twice and poison, hang in the southwestern loop, and Spider Egg Sacs, which
+// never move, fill the chamber in the north. What the sacs, spores and hornets do, the captives and the bosses' fights are in
+// grotto.txt. Venomhide lives in the eastern tunnel, and the Grandweaver in the cavern in the northeast.
+a3_nest,0,0	monster	Grotto Spider	31015,45
+a3_nest,0,0	monster	Brood Crawler	31286,40
+a3_nest,150,140,35,60	monster	Venom Spore	31290,22,30000,60000
+a3_nest,235,75,40,45	monster	Grotto Centipede	31288,18,10000,30000
+a3_nest,60,80,40,32	monster	Grotto Hornet	31289,18,10000,20000
+a3_nest,160,250,50,28	monster	Spider Egg Sac	31291,15,45000,75000
+a3_nest,256,131,3,5	boss_monster	Venomhide	31734,1,600000,0,0,2
+a3_nest,242,236	boss_monster	Grandweaver	31735,1,1500000,600000
 
 // Overgrown Ruins (64-68): the old temple's guards, raiders and overgrowth (db/import/mob_db.yml).
 // Temple Wardens stun and break armor, Ruin Raiders strike twice and cause bleeding, Rubble Crawlers

@@ -2667,6 +2667,34 @@ for (.@i = 0; .@i < .@n; .@i++)
          'autobonus2 "{ bonus2 bHPRegenRate,MaxHp/100,1000; bonus bAtkRate,5; bonus bMatkRate,5; }",100,5000,'
          'BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";'),
     ], [(1, 900, 1800), (3, 12, 24), (6, 12, 24)], exclusive=True, look=18660),
+    # The cloak is Squire Dalla's thanks for Leave the Eggs in the Spider Grotto (npc/custom/grotto.txt). Venomhide drops the
+    # greaves and the Grandweaver the bow, and Eskil makes both.
+    Unique(61678, "Dalla's Silk Cloak", 2503, 62, [], 'She scraped it off her boots. She is very sorry about the smell.', [
+        ('AGI +3, INT +2', 'bonus bAgi,3; bonus bInt,2;'),
+        ('FLEE +10, SP recovery +10%', 'bonus bFlee,10; bonus bSPrecovRate,10;'),
+        ('Movement speed +8%, except for 5 seconds after something hits you',
+         'bonus bSpeedAddRate,8; autobonus2 "{ bonus bSpeedAddRate,-8; }",1000,5000,BF_WEAPON|BF_MAGIC;'),
+    ], [(4, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
+    Unique(61679, 'Nestbane Greaves', 2405, 62, [], 'Eleven days in a wall, and this is what he thought about.', [
+        ('VIT +2, STR +2', 'bonus bVit,2; bonus bStr,2;'),
+        ('Damage against Insect monsters +8%', 'bonus2 bAddRace,RC_Insect,8; bonus2 bMagicAddRace,RC_Insect,8;'),
+        ('Damage taken from Insect monsters -8%', 'bonus2 bSubRace,RC_Insect,8;'),
+        ('Max HP +4%', 'bonus bMaxHPrate,4;'),
+        ('Killing an Insect monster restores 2% of Max HP', None),
+    ], [(1, 900, 1800), (5, 12, 24), (3, 12, 24)],
+        kill='if (getmonsterinfo(killedrid, MOB_RACE) == RC_Insect)\n\tpercentheal 2, 0;', exclusive=True),
+    Unique(61680, "Grandweaver's Bow", 1714, 66, [], 'The string is hers. It still pulls toward home.', [
+        ('DEX +4', 'bonus bDex,4;'),
+        ('Long-range damage +14%', 'bonus bLongAtkRate,14;'),
+        ('Damage against Insect and Brute monsters +8%', 'bonus2 bAddRace,RC_Insect,8; bonus2 bAddRace,RC_Brute,8;'),
+        ('Every fifth hit holds the target in place for 1 second', 'autobonus "{}",1000,1,BF_WEAPON,EVENT;'),
+    ], [(6, 12, 24), (17, 60, 120), (18, 30, 60)],
+        event='if (getunittype(@hittarget) != BL_MOB)\n'
+              '\tend;\n'
+              'if (++@weavershots < 5)\n'
+              '\tend;\n'
+              '@weavershots = 0;\n'
+              'sc_start SC_STOP, 1000, 1, 10000, SCSTART_NONE, @hittarget;', exclusive=True),
     # The Cocooned Knight drops the sword in the Webwood (npc/custom/webwood.txt), and Squire Dalla makes it. Corso sews the
     # shawl, and the torch is Dalla's thanks for Burn It All.
     Unique(61675, "Aldric's Oath", 1129, 66, [], 'Never turn your back on a crowd. Never turn your back at all.', [
