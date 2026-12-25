@@ -100,6 +100,19 @@ def guarded_indexes(text):
             for index in re.finditer(r'[$@.\'\w]\[([^\[\]]* - \d[^\[\]]*)\]', choice[0])]
 
 
+def lost_labels(texts):
+    """The "NPC::OnLabel" strings whose NPC is in the texts without that label, so they only log an error."""
+    labels, named = {}, []
+    for text in texts:
+        for name, body in re.findall(r'^\S+\tscript\t([^\t]+)\t[^{\n]*\{(.*?)(?=^\S+\t|\Z)', text, re.S | re.M):
+            labels[name.split('::')[-1]] = set(re.findall(r'^\s*(On\w+):', body, re.M))
+        named += re.findall(r'(?<!\+ )"([^":]+)::(On\w+)"(?! \+)', re.sub(r'//.*', '', text))
+    for name, source in [pair for text in texts for pair in
+                         re.findall(r'^\S+\tduplicate\(([^)]+)\)\t([^\t]+)', text, re.M)]:
+        labels[source.split('::')[-1]] = labels.get(name, set())
+    return sorted({f'{name}::{label}' for name, label in named if label not in labels.get(name, {label})})
+
+
 def unit_fields(text):
     """The names getmonsterinfo(), getunitdata and setunitdata are given. One the server doesn't have reads as 0."""
     return set(re.findall(r'(?:getmonsterinfo\([^,;]*, |\[|setunitdata[ (][^,;]*, )(U?MOB_\w+)', text))
@@ -165,6 +178,14 @@ class ScriptTrapTests(unittest.TestCase):
     def test_scripts_should_not_call_a_function_by_name_before_it_is_defined_when_loaded(self):
         self.assertEqual({path.name: early_calls(path.read_text(encoding='utf-8')) for path in SCRIPTS
                           if early_calls(path.read_text(encoding='utf-8'))}, {})
+
+    def test_lost_labels_should_find_only_missing_ones_when_given_an_npc_and_its_duplicate(self):
+        npc = '-\tscript\tMill\t-1,{\nOnGrind:\n\tend;\n}\na,1,1,0\tduplicate(Mill)\tMill#2\t-1\n'
+        uses = 'monster "a", 1, 1, "x", 1002, 1, "Mill::OnGrind"; donpcevent "Mill#2::OnGrind"; doevent "Mill::OnStop";'
+        self.assertEqual(lost_labels([npc + uses]), ['Mill::OnStop'])
+
+    def test_scripts_should_not_name_a_label_when_its_npc_has_none_by_that_name(self):
+        self.assertEqual(lost_labels([path.read_text(encoding='utf-8') for path in SCRIPTS]), [])
 
     def test_lost_rewards_should_find_only_what_can_be_hurt_when_given_scripts(self):
         hold = '\tsetunitdata .Boss, UMOB_MODE, 0;\n'

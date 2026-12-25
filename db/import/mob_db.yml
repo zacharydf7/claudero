@@ -3448,11 +3448,11 @@ Body:
   - Id: 31018
     AegisName: A3_ROTHEART
     Name: Rotheart
-    Level: 63
-    Hp: 36200
-    BaseExp: 1430
-    JobExp: 1400
-    Attack: 187
+    Level: 66
+    Hp: 380000
+    BaseExp: 8600
+    JobExp: 8200
+    Attack: 200
     Attack2: 41
     Defense: 93
     MagicDefense: 25
@@ -3462,7 +3462,7 @@ Body:
     Int: 20
     Dex: 56
     Luk: 30
-    AttackRange: 1
+    AttackRange: 3
     SkillRange: 10
     ChaseRange: 12
     Size: Large
@@ -3471,23 +3471,33 @@ Body:
     ElementLevel: 3
     WalkSpeed: 165
     AttackDelay: 1543
-    AttackMotion: 1632
-    ClientAttackMotion: 384
-    DamageMotion: 480
+    AttackMotion: 540
+    ClientAttackMotion: 420
+    DamageMotion: 576
     Ai: 21
     Class: Boss
+    Modes:
+      CanMove: false
     Drops:
+      - Item: Rotheart_Fiber
+        Rate: 10000
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
       - Item: Rothearts_Bark
-        Rate: 250
+        Rate: 875
       - Item: Elunium
-        Rate: 2000
+        Rate: 7000
       - Item: Oridecon
-        Rate: 1500
+        Rate: 5250
       - Item: Old_Blue_Box
-        Rate: 600
+        Rate: 2100
       - Item: Rotheart_Card
         Rate: 1
         StealProtected: true
+      - Item: Heartwood_Staff
+        Rate: 150
   # Chief Ironhide, the Wootan war chief a player on his quest calls out at the Deep Jungle's war fire.
   - Id: 31019
     AegisName: A3_IRONHIDE
@@ -16279,15 +16289,15 @@ Body:
     AttackRange: 1
     SkillRange: 10
     ChaseRange: 12
-    Size: Large
-    Race: Undead
-    Element: Undead
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
     ElementLevel: 1
     WalkSpeed: 180
     AttackDelay: 960
-    AttackMotion: 336
+    AttackMotion: 384
     ClientAttackMotion: 240
-    DamageMotion: 300
+    DamageMotion: 288
     Ai: 04
     Drops:
       - Item: Old_Pick
@@ -16346,6 +16356,8 @@ Body:
         Rate: 100
       - Item: Cap_
         Rate: 5
+      - Item: Deep_Ore
+        Rate: 1500
       - Item: Root_Gnome_Card
         Rate: 1
         StealProtected: true
@@ -16444,9 +16456,9 @@ Body:
     AegisName: A3_ELDER_ROOTWORM
     Name: Elder Rootworm
     Level: 63
-    Hp: 19300
-    BaseExp: 560
-    JobExp: 895
+    Hp: 115000
+    BaseExp: 4800
+    JobExp: 3750
     Attack: 159
     Attack2: 41
     Defense: 93
@@ -16460,39 +16472,45 @@ Body:
     AttackRange: 2
     SkillRange: 10
     ChaseRange: 12
-    Size: Medium
+    Size: Large
     Race: Plant
     Element: Earth
     ElementLevel: 3
     WalkSpeed: 200
     AttackDelay: 1400
-    AttackMotion: 48
-    ClientAttackMotion: 288
-    DamageMotion: 192
+    AttackMotion: 720
+    ClientAttackMotion: 540
+    DamageMotion: 480
     Ai: 04
     Drops:
+      - Item: Elder_Rootworm_Hide
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Elunium
+        Rate: 1000
       - Item: Pointed_Scale
         Rate: 5000
       - Item: Elunium_Stone
         Rate: 300
-      - Item: Old_Blue_Box
-        Rate: 100
       - Item: Pike_
         Rate: 50
       - Item: Borer_Grit
-        Rate: 3000
+        Rate: 10000
       - Item: Elder_Rootworm_Card
         Rate: 1
         StealProtected: true
       - Item: Rootworms_Trident
+        Rate: 300
+      - Item: Rootworm_Boots
         Rate: 100
   - Id: 31271
     AegisName: A3_GRAVE_COLLECTOR
     Name: Grave Collector
     Level: 64
-    Hp: 21700
-    BaseExp: 625
-    JobExp: 1000
+    Hp: 120000
+    BaseExp: 5100
+    JobExp: 4000
     Attack: 169
     Attack2: 42
     Defense: 99
@@ -16517,21 +16535,131 @@ Body:
     DamageMotion: 1152
     Ai: 04
     Drops:
+      - Item: Collectors_Bundle
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Elunium
+        Rate: 1000
       - Item: Old_Steel_Plate
         Rate: 5000
       - Item: Oridecon_Stone
         Rate: 300
-      - Item: Old_Blue_Box
-        Rate: 100
       - Item: Fedora_
         Rate: 50
       - Item: Deep_Ore
-        Rate: 3000
+        Rate: 10000
       - Item: Grave_Collector_Card
         Rate: 1
         StealProtected: true
       - Item: Collectors_Gas_Mask
+        Rate: 300
+      - Item: Collectors_Clasp
         Rate: 100
+  # The Leech grows with every beat of the Rotheart, the Veins feed it, and the Hands come up out of the Grave Collector's
+  # heaps (npc/custom/rootdeep.txt).
+  - Id: 31724
+    AegisName: A3_HEARTROT_LEECH
+    Name: Heartrot Leech
+    Level: 64
+    Hp: 14500
+    BaseExp: 885
+    JobExp: 690
+    Attack: 155
+    Attack2: 40
+    Defense: 72
+    MagicDefense: 12
+    Str: 60
+    Agi: 26
+    Vit: 44
+    Int: 12
+    Dex: 58
+    Luk: 14
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Poison
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1200
+    AttackMotion: 672
+    ClientAttackMotion: 192
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Tendon
+        Rate: 5000
+      - Item: Rotten_Bandage
+        Rate: 2000
+      - Item: Sticky_Mucus
+        Rate: 5000
+      - Item: Rotsilk
+        Rate: 4500
+      - Item: Heartrot_Leech_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31725
+    AegisName: A3_HEART_VEIN
+    Name: Heart Vein
+    Level: 64
+    Hp: 12
+    Defense: 62
+    MagicDefense: 10
+    Str: 1
+    Agi: 1
+    Vit: 1
+    Int: 1
+    Dex: 1
+    Luk: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 480
+    Modes:
+      IgnoreMelee: true
+      IgnoreMagic: true
+      IgnoreRanged: true
+      IgnoreMisc: true
+      StatusImmune: true
+      KnockBackImmune: true
+  - Id: 31726
+    AegisName: A3_BONE_HANDS
+    Name: Bone Hands
+    Level: 64
+    Hp: 8
+    Defense: 62
+    MagicDefense: 10
+    Str: 1
+    Agi: 1
+    Vit: 1
+    Int: 1
+    Dex: 1
+    Luk: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 480
+    Modes:
+      IgnoreMelee: true
+      IgnoreMagic: true
+      IgnoreRanged: true
+      IgnoreMisc: true
+      StatusImmune: true
+      KnockBackImmune: true
   # The Deep Jungle (npc/custom/act3.txt): its own monsters for levels 59 to 63, the creatures of the jungle's
   # heart that live beside the Wootans (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31272

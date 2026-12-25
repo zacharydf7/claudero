@@ -6822,7 +6822,7 @@
      "giver": "Shaman",
      "place": "Vinehaven",
      "area": "The Rootdeep F2",
-     "description": "Something has rotted in the great tree's roots below Vinehaven. Go down through the Rootdeep and defeat the Rotheart at the far end of its second level, then return to the Shaman of Vinehaven.",
+     "description": "Something has rotted in the great tree's roots below Vinehaven. Go down through the Rootdeep and defeat the Rotheart in the middle of its second level, then return to the Shaman of Vinehaven.",
      "targets": [
       {
        "count": 1,
@@ -7323,6 +7323,135 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 93024,
+     "title": "The Heart of the Rot: Five Lamps",
+     "kind": "side",
+     "daily": null,
+     "giver": "Foreman Hadley",
+     "place": "The Rootdeep F1",
+     "area": "The Rootdeep F1",
+     "description": "Five miners on the night shift went down and never came up. Even their lanterns are gone. The Blindroot Moles in the Warrens, in the southwest of the Rootdeep F1, take anything that shines. Get the 5 crew lanterns back from them and bring them to Foreman Hadley (35, 60).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Lamps",
+       "count": 5,
+       "label": "lamps",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93025,
+     "title": "The Heart of the Rot: What They Ran From",
+     "kind": "side",
+     "daily": null,
+     "giver": "Foreman Hadley",
+     "place": "The Rootdeep F1",
+     "area": "The Rootdeep F1",
+     "description": "The night the crew vanished, something old came up out of the deep. Defeat the Elder Rootworm in the Worm Gallery of the Rootdeep F1, then return to Foreman Hadley (35, 60). At half its HP it leaves through the holes, and your minimap shows where it comes up.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31270
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 93026,
+     "title": "The Heart of the Rot: Between Beats",
+     "kind": "side",
+     "daily": null,
+     "giver": "Foreman Hadley",
+     "place": "The Rootdeep F2",
+     "area": "The Rootdeep F2",
+     "description": "Something in the middle of the Rootdeep F2 beats like a heart. Let two beats in a row go by without them touching you: stand where a Bloodroot has just burned out. Then reach the way into the heart's chamber before a beat catches you, and tell Foreman Hadley (60, 51).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Beats",
+       "count": 3,
+       "label": "beats",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93027,
+     "title": "The Heart of the Rot: The Roll",
+     "kind": "side",
+     "daily": null,
+     "giver": "Foreman Hadley",
+     "place": "The Rootdeep F2",
+     "area": "The Rootdeep F2",
+     "description": "The night shift: Dunstan, Marl, Oswin, Tibb and Corwyn. The Lost Diggers of the Rootdeep F2 wear worn tags with half the letters gone. Show Foreman Hadley (60, 51) the tags of his five. If one of them isn't among the Diggers, look in the bundle the Grave Collector drops at half its HP. Then defeat the Rotheart.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 93028,
+     "title": "Mapping the Dark",
+     "kind": "side",
+     "daily": null,
+     "giver": "Clerk Bettany",
+     "place": "The Rootdeep F1",
+     "area": "The Rootdeep F1",
+     "description": "Clerk Bettany can't draw a mine that keeps moving. When a Rootborer dies, its hole sometimes stays open. Climb into one while another is open and you come out of that one. Make 6 trips of at least 30 cells, then return to Clerk Bettany (200, 33) on the Rootdeep F1.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Holes",
+       "count": 6,
+       "label": "holes",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93029,
+     "title": "Smoke Them Out",
+     "kind": "side",
+     "daily": null,
+     "giver": "Foreman Hadley",
+     "place": "The Rootdeep F1",
+     "area": "The Rootdeep F1",
+     "description": "Stop up the six Mole Burrows in the Warrens for Foreman Hadley (35, 60). They're marked on your minimap. Each takes 4 seconds, and you can only do it while no Mole is within 4 cells. After each one, three Moles come up at the next.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Smoked",
+       "count": 6,
+       "label": "smoked",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 93030,
+     "title": "Burn It Out",
+     "kind": "side",
+     "daily": null,
+     "giver": "Shaman Ama Kweli",
+     "place": "The Rootdeep F2",
+     "area": "The Rootdeep F2",
+     "description": "Shaman Ama Kweli (25, 85) on the Rootdeep F2 wants to burn the heart back. Bring 15 Rotsilk, and cut 4 of the veins the Rotheart puts out below 60% of its HP. It can take more than one fight.",
+     "targets": [],
+     "items": [
+      [
+       60106,
+       15
+      ]
+     ],
+     "counters": []
     }
    ],
    "respawns": [
@@ -7742,8 +7871,8 @@
      "mob": 31018,
      "amount": 1,
      "minutes": [
-      5,
-      5
+      20,
+      25
      ]
     },
     {

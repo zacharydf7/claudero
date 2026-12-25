@@ -244,7 +244,8 @@ class EffectTests(unittest.TestCase):
     EXCEPTIONS = {61002: 'elites drop more', 61028: 'grows with base level', 61088: 'trades away Max HP',
                   61095: 'cuts through boss DEF but takes more damage', 61194: 'grows with Legacy', 61195: 'grows with mastered monsters',
                   61629: 'whispers where a boss is, and helps against it (into_the_sun.txt)',
-                  61656: 'no Mandrake Shrieker calls others to its wearer (strangler.txt)'}
+                  61656: 'no Mandrake Shrieker calls others to its wearer (strangler.txt)',
+                  61664: 'keeps the holes of Rootborers open for longer (rootdeep.txt)'}
 
     def test_uniques_should_do_more_than_raise_numbers_when_built(self):
         events = re.sub(r'(?m)^\t\.(Rolls\$|Marks)\[.*\n', '',

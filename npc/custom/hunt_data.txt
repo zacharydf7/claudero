@@ -90,53 +90,53 @@ OnInit:
 		61612, 61613, 61614, 61615, 61616, 61617, 61618, 61619, 61620, 61621, 61622, 61623, 61624, 61625,
 		61626, 61627, 61628, 61629, 61630, 61631, 61632, 61633, 61634, 61635, 61636, 61637, 61638, 61639,
 		61640, 61641, 61642, 61643, 61644, 61645, 61646, 61647, 61648, 61649, 61650, 61651, 61652, 61653,
-		61654, 61655, 61656, 61657, 61658, 61659, 61660, 62001, 62002, 62003, 62004, 62005, 62006, 62007,
-		62008, 62009, 62010, 62011, 62012, 62013, 62014, 62015, 62016, 62017, 62018, 62019, 62020, 62021,
-		62022, 62023, 62024, 62025, 62026, 62027, 62028, 62029, 62030, 62031, 62032, 62033, 62034, 62035,
-		62036, 62037, 62038, 62039, 62040, 62041, 62042, 62043, 62044, 62045, 62046, 62047, 62048, 62049,
-		62050, 62051, 62052, 62053, 62054, 62055, 62056, 62057, 62058, 63001, 63002, 63003, 63004, 63005,
-		63006, 63007, 63008, 63009, 63010, 63011, 63012, 63013, 63014, 63015, 63016, 63017, 63018, 63019,
-		63020, 63021, 63022, 63023, 63024, 63025, 63026, 63027, 63028, 63029, 63030, 63031, 63032, 63033,
-		63034, 63035, 63036, 63037, 63038, 63039, 63040, 63041, 63042, 63043, 63044, 63045, 63046, 63047,
-		63048, 63049, 63050, 63051, 63052, 63053, 63054, 63055, 63056, 63057, 63058, 63059, 63060, 63061,
-		63062, 63063, 63064, 63065, 63066, 63067, 63068, 63069, 63070, 63071, 63072, 63073, 63074, 63075,
-		63076, 63077, 63078, 63079, 63080, 63081, 63082, 63083, 63084, 63085, 63086, 63087, 63088, 63089,
-		63090, 63091, 63092, 63093, 63094, 63095, 63096, 63097, 63098, 63099, 63100, 63101, 63102, 63103,
-		63104, 63105, 63106, 63107, 63108, 63109, 63110, 63111, 63112, 63113, 63114, 63115, 63116, 63117,
-		63118, 63119, 63120, 63121, 63122, 63123, 63124, 63125, 63126, 63127, 63128, 63129, 63130, 63131,
-		63132, 63133, 63134, 63135, 63136, 63137, 63138, 63139, 63140, 63141, 63142, 63143, 63144, 63145,
-		63146, 63147, 63148, 63149, 63150, 63151, 63152, 63153, 63154, 63155, 63156, 63157, 63158, 63159,
-		63160, 63161, 63162, 63163, 63164, 63165, 63166, 63167, 63168, 63169, 63171, 63172, 63173, 63174,
-		63175, 63176, 63177, 63178, 63179, 63180, 63181, 63182, 63183, 63184, 63185, 63186, 63187, 63188,
-		63189, 63190, 63191, 63192, 63193, 63194, 63195, 63196, 63197, 63198, 63199, 63200, 63201, 63202,
-		63203, 63204, 63205, 63206, 63207, 63208, 63209, 63210, 63211, 63212, 63213, 63214, 63215, 63216,
-		63217, 63218, 63219, 63220, 63221, 63222, 63223, 63224, 63225, 63226, 63227, 63228, 63229, 63230,
-		63231, 63232, 63234, 63235, 63236, 63237, 63238, 63239, 63240, 63241, 63242, 63243, 63244, 63245,
-		63246, 63247, 63248, 63249, 63250, 63251, 63252, 63253, 63254, 63255, 63256, 63257, 63258, 63259,
-		63260, 63261, 63262, 63263, 63264, 63265, 63266, 63267, 63268, 63269, 63270, 63271, 63272, 63273,
-		63274, 63275, 63276, 63277, 63278, 63280, 63281, 63282, 63283, 63284, 63285, 63286, 63287, 63288,
-		63289, 63290, 63291, 63292, 63293, 63294, 63295, 63296, 63297, 63298, 63299, 63300, 63301, 63302,
-		63303, 63304, 63305, 63306, 63307, 63308, 63309, 63310, 63312, 63313, 63314, 63315, 63316, 63317,
-		63318, 63319, 63320, 63321, 63322, 63323, 63324, 63325, 63326, 63327, 63328, 63329, 63330, 63331,
-		63332, 63333, 63334, 63335, 63336, 63337, 63339, 63340, 63341, 63786, 63787, 63788, 63789, 63790,
-		63791, 63792, 63793, 63794, 63795, 63796, 63797, 63798, 63799, 63800, 63801, 63802, 63803, 63804,
-		63805, 63806, 63807, 63808, 63809, 63810, 63811, 63812, 63813, 63814, 63815, 63816, 63817, 63818,
-		63819, 63820, 63821, 63822, 63823, 63824, 63825, 63826, 63827, 63828, 63829, 63830, 63831, 63832,
-		63833, 63834, 63835, 63836, 63837, 63838, 63839, 63840, 63841, 63842, 63843, 63844, 63845, 63846,
-		63847, 63848, 63849, 63850, 63851, 63852, 63853, 63854, 63855, 63856, 63857, 63858, 63859, 63860,
-		63861, 63862, 63863, 63864, 63865, 63866, 63867, 63868, 63869, 63870, 63871, 63872, 63873, 63874,
-		63875, 63876, 63877, 63878, 63879, 63880, 63881, 63882, 63883, 63884, 63885, 63886, 63887, 63888,
-		63889, 63890, 63891, 63892, 63893, 63894, 63895, 63896, 63897, 63898, 63899, 63900, 63901, 63902,
-		63903, 63904, 63905, 63906, 63907, 63908, 63909, 63910, 63911, 63912, 63913, 63914, 63915, 63916,
-		63917, 63918, 63919, 63920, 63921, 63922, 63923, 63924, 63925, 63926, 63927, 63928, 63929, 63930,
-		63931, 63932, 63933, 63934, 63935, 63936, 63937, 63938, 63939, 63940, 63941, 63942, 63943, 63944,
-		63945, 63946, 63947, 63948, 63949, 63950, 63951, 63952, 63953, 63954, 63955, 63956, 63957, 63958,
-		63959, 63960, 63961, 63962, 63963, 63964, 63965, 63966, 63967, 63968, 63969, 63970, 63971, 63972,
-		63973, 63974, 63975, 63976, 63977, 63978, 63979, 63980, 63981, 63982, 63983, 63984, 63985, 63986,
-		63987, 63988, 63989, 63990, 63991, 63992, 63993, 63994, 63995, 63996, 63997, 63998, 63999, 300001,
-		300002, 300003, 300004, 300005, 300006, 300007, 300076, 300077, 300101, 300104, 300105, 300106, 300107, 300114,
-		300115, 300116, 300117, 300118, 300119, 300120, 300121, 300122, 300123, 300124, 300125, 300218, 300219, 300220,
-		300221, 300222, 300223;
+		61654, 61655, 61656, 61657, 61658, 61659, 61660, 61661, 61662, 61663, 61664, 61665, 61666, 62001,
+		62002, 62003, 62004, 62005, 62006, 62007, 62008, 62009, 62010, 62011, 62012, 62013, 62014, 62015,
+		62016, 62017, 62018, 62019, 62020, 62021, 62022, 62023, 62024, 62025, 62026, 62027, 62028, 62029,
+		62030, 62031, 62032, 62033, 62034, 62035, 62036, 62037, 62038, 62039, 62040, 62041, 62042, 62043,
+		62044, 62045, 62046, 62047, 62048, 62049, 62050, 62051, 62052, 62053, 62054, 62055, 62056, 62057,
+		62058, 63001, 63002, 63003, 63004, 63005, 63006, 63007, 63008, 63009, 63010, 63011, 63012, 63013,
+		63014, 63015, 63016, 63017, 63018, 63019, 63020, 63021, 63022, 63023, 63024, 63025, 63026, 63027,
+		63028, 63029, 63030, 63031, 63032, 63033, 63034, 63035, 63036, 63037, 63038, 63039, 63040, 63041,
+		63042, 63043, 63044, 63045, 63046, 63047, 63048, 63049, 63050, 63051, 63052, 63053, 63054, 63055,
+		63056, 63057, 63058, 63059, 63060, 63061, 63062, 63063, 63064, 63065, 63066, 63067, 63068, 63069,
+		63070, 63071, 63072, 63073, 63074, 63075, 63076, 63077, 63078, 63079, 63080, 63081, 63082, 63083,
+		63084, 63085, 63086, 63087, 63088, 63089, 63090, 63091, 63092, 63093, 63094, 63095, 63096, 63097,
+		63098, 63099, 63100, 63101, 63102, 63103, 63104, 63105, 63106, 63107, 63108, 63109, 63110, 63111,
+		63112, 63113, 63114, 63115, 63116, 63117, 63118, 63119, 63120, 63121, 63122, 63123, 63124, 63125,
+		63126, 63127, 63128, 63129, 63130, 63131, 63132, 63133, 63134, 63135, 63136, 63137, 63138, 63139,
+		63140, 63141, 63142, 63143, 63144, 63145, 63146, 63147, 63148, 63149, 63150, 63151, 63152, 63153,
+		63154, 63155, 63156, 63157, 63158, 63159, 63160, 63161, 63162, 63163, 63164, 63165, 63166, 63167,
+		63168, 63169, 63171, 63172, 63173, 63174, 63175, 63176, 63177, 63178, 63179, 63180, 63181, 63182,
+		63183, 63184, 63185, 63186, 63187, 63188, 63189, 63190, 63191, 63192, 63193, 63194, 63195, 63196,
+		63197, 63198, 63199, 63200, 63201, 63202, 63203, 63204, 63205, 63206, 63207, 63208, 63209, 63210,
+		63211, 63212, 63213, 63214, 63215, 63216, 63217, 63218, 63219, 63220, 63221, 63222, 63223, 63224,
+		63225, 63226, 63227, 63228, 63229, 63230, 63231, 63232, 63234, 63235, 63236, 63237, 63238, 63239,
+		63240, 63241, 63242, 63243, 63244, 63245, 63246, 63247, 63248, 63249, 63250, 63251, 63252, 63253,
+		63254, 63255, 63256, 63257, 63258, 63259, 63260, 63261, 63262, 63263, 63264, 63265, 63266, 63267,
+		63268, 63269, 63270, 63271, 63272, 63273, 63274, 63275, 63276, 63277, 63278, 63280, 63281, 63282,
+		63283, 63284, 63285, 63286, 63287, 63288, 63289, 63290, 63291, 63292, 63293, 63294, 63295, 63296,
+		63297, 63298, 63299, 63300, 63301, 63302, 63303, 63304, 63305, 63306, 63307, 63308, 63309, 63310,
+		63312, 63313, 63314, 63315, 63316, 63317, 63318, 63319, 63320, 63321, 63322, 63323, 63324, 63325,
+		63326, 63327, 63328, 63329, 63330, 63331, 63332, 63333, 63334, 63335, 63336, 63337, 63339, 63340,
+		63341, 63342, 63786, 63787, 63788, 63789, 63790, 63791, 63792, 63793, 63794, 63795, 63796, 63797,
+		63798, 63799, 63800, 63801, 63802, 63803, 63804, 63805, 63806, 63807, 63808, 63809, 63810, 63811,
+		63812, 63813, 63814, 63815, 63816, 63817, 63818, 63819, 63820, 63821, 63822, 63823, 63824, 63825,
+		63826, 63827, 63828, 63829, 63830, 63831, 63832, 63833, 63834, 63835, 63836, 63837, 63838, 63839,
+		63840, 63841, 63842, 63843, 63844, 63845, 63846, 63847, 63848, 63849, 63850, 63851, 63852, 63853,
+		63854, 63855, 63856, 63857, 63858, 63859, 63860, 63861, 63862, 63863, 63864, 63865, 63866, 63867,
+		63868, 63869, 63870, 63871, 63872, 63873, 63874, 63875, 63876, 63877, 63878, 63879, 63880, 63881,
+		63882, 63883, 63884, 63885, 63886, 63887, 63888, 63889, 63890, 63891, 63892, 63893, 63894, 63895,
+		63896, 63897, 63898, 63899, 63900, 63901, 63902, 63903, 63904, 63905, 63906, 63907, 63908, 63909,
+		63910, 63911, 63912, 63913, 63914, 63915, 63916, 63917, 63918, 63919, 63920, 63921, 63922, 63923,
+		63924, 63925, 63926, 63927, 63928, 63929, 63930, 63931, 63932, 63933, 63934, 63935, 63936, 63937,
+		63938, 63939, 63940, 63941, 63942, 63943, 63944, 63945, 63946, 63947, 63948, 63949, 63950, 63951,
+		63952, 63953, 63954, 63955, 63956, 63957, 63958, 63959, 63960, 63961, 63962, 63963, 63964, 63965,
+		63966, 63967, 63968, 63969, 63970, 63971, 63972, 63973, 63974, 63975, 63976, 63977, 63978, 63979,
+		63980, 63981, 63982, 63983, 63984, 63985, 63986, 63987, 63988, 63989, 63990, 63991, 63992, 63993,
+		63994, 63995, 63996, 63997, 63998, 63999, 300001, 300002, 300003, 300004, 300005, 300006, 300007, 300076,
+		300077, 300101, 300104, 300105, 300106, 300107, 300114, 300115, 300116, 300117, 300118, 300119, 300120, 300121,
+		300122, 300123, 300124, 300125, 300218, 300219, 300220, 300221, 300222, 300223;
 	setarray $@HuntName$,
 		"Poring Card",
 		"Fabre Card",
@@ -1293,6 +1293,12 @@ OnInit:
 		"Thornhide Mantle",
 		"Shadowfang Claws",
 		"Briarking's Circlet",
+		"Rootworm Boots",
+		"Collector's Clasp",
+		"Heartwood Staff",
+		"Bettany's Survey Lamp",
+		"Hadley's Mining Pick",
+		"Pulseward Charm",
 		"Wanderer's Hat",
 		"Wanderer's Hood",
 		"Wanderer's Shoes",
@@ -1687,6 +1693,7 @@ OnInit:
 		"Briarhide Card",
 		"Green Shadow Card",
 		"Briarking Hob Card",
+		"Heartrot Leech Card",
 		"Withered Willow Card",
 		"Lost Woodsman Card",
 		"Grave Spore Card",
@@ -1978,7 +1985,7 @@ OnInit:
 		"Thief Bug Egg, 0.1%, in Memory Rift: Prontera Field 5 (Act 1, power 316), Memory Rift: Prontera Culvert F2 (Act 1, power 407), Memory Rift: Prontera Culvert F3 (Act 1, power 445).";
 	setarray $@Hunt_4013$,
 		"Card",
-		"Ant Egg, 0.1%, in Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).";
+		"Ant Egg, 0.1%, in Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).";
 	setarray $@Hunt_4014$,
 		"Card",
 		"Roda Frog Ringleader, 0.5%, in Memory Rift: Prontera Field 0 (Act 1, power 307).",
@@ -2002,8 +2009,8 @@ OnInit:
 		"Hornet, 2%, in Memory Rift: Mt.Mjolnir South Foothills (Act 1, power 298), Memory Rift: Prontera Field 5 (Act 1, power 316).";
 	setarray $@Hunt_4020$,
 		"Card",
-		"Elusive Familiar, 0.5%, in Memory Rift: Prontera Culvert F1 (Act 1, power 457).",
-		"Familiar, 0.1%, in Memory Rift: Prontera Culvert F2 (Act 1, power 407), Memory Rift: Prontera Culvert F3 (Act 1, power 445), Memory Rift: Ant Hell F1 (Act 1, power 457).";
+		"Elusive Familiar, 0.5%, in Memory Rift: Prontera Culvert F1 (Act 1, power 456).",
+		"Familiar, 0.1%, in Memory Rift: Prontera Culvert F2 (Act 1, power 407), Memory Rift: Prontera Culvert F3 (Act 1, power 445), Memory Rift: Ant Hell F1 (Act 1, power 456).";
 	setarray $@Hunt_4021$,
 		"Card",
 		"Elusive Rocker, 0.5%, in Memory Rift: Prontera Field 7 (Act 1, power 298).",
@@ -2032,7 +2039,7 @@ OnInit:
 	setarray $@Hunt_4028$,
 		"Card",
 		"Tarou Ringleader, 0.5%, in Memory Rift: Mjolnir Dead Pit F1 (Act 1, power 647).",
-		"Tarou, 0.1%, in Memory Rift: Prontera Culvert F2 (Act 1, power 407), Memory Rift: Prontera Culvert F3 (Act 1, power 445), Memory Rift: Prontera Culvert F1 (Act 1, power 457).";
+		"Tarou, 0.1%, in Memory Rift: Prontera Culvert F2 (Act 1, power 407), Memory Rift: Prontera Culvert F3 (Act 1, power 445), Memory Rift: Prontera Culvert F1 (Act 1, power 456).";
 	setarray $@Hunt_4029$,
 		"Card",
 		"Swift Wolf, 0.5%, in Memory Rift: Sograt Desert F3 (Act 1, power 915).",
@@ -2092,9 +2099,9 @@ OnInit:
 		"Steel Chonchon, 0.1%, in Memory Rift: Orc Dungeon F1 (Act 1, power 813), Memory Rift: Orc Dungeon F2 (Act 1, power 860), Memory Rift: Sograt Desert F13 (Act 1, power 915).";
 	setarray $@Hunt_4043$,
 		"Card",
-		"Elusive Deniro, 0.5%, in Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457).",
+		"Elusive Deniro, 0.5%, in Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456).",
 		"Solid Andre, 0.5%, in Memory Rift: Ant Hell F2 (Act 1, power 510).",
-		"Andre, 0.1%, in Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).";
+		"Andre, 0.1%, in Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).";
 	setarray $@Hunt_4044$,
 		"Card",
 		"Furious Smokie, 0.5%, in Memory Rift: Ayothaya Field 1 (Act 1, power 810).",
@@ -2102,7 +2109,7 @@ OnInit:
 	setarray $@Hunt_4045$,
 		"Card",
 		"Solid Horn, 0.5%, in Memory Rift: Payon Forest F9 (Act 1, power 630).",
-		"Horn, 0.1%, in Memory Rift: Mt.Mjolnir North Area (Act 1, power 516), Memory Rift: Prontera Field 10 (Act 1, power 526), Memory Rift: Geffen Field 2 (Act 1, power 630).";
+		"Horn, 0.1%, in Memory Rift: Mt.Mjolnir North Area (Act 1, power 515), Memory Rift: Prontera Field 10 (Act 1, power 526), Memory Rift: Geffen Field 2 (Act 1, power 630).";
 	setarray $@Hunt_4046$,
 		"Card",
 		"Solid Martin, 0.5%, in Memory Rift: Mjolnir Dead Pit F2 (Act 1, power 813).",
@@ -2125,15 +2132,15 @@ OnInit:
 		"Card",
 		"Swift Yoyo, 0.5%, in Memory Rift: Prontera Field 3 (Act 1, power 810).",
 		"Solid Yoyo, 0.5%, in Memory Rift: Ayothaya Field 2 (Act 1, power 880).",
-		"Yoyo, 0.1%, in Memory Rift: Mt.Mjolnir North Area (Act 1, power 516), Memory Rift: Ayothaya Field 1 (Act 1, power 810), Memory Rift: Prontera Field 3 (Act 1, power 810).";
+		"Yoyo, 0.1%, in Memory Rift: Mt.Mjolnir North Area (Act 1, power 515), Memory Rift: Ayothaya Field 1 (Act 1, power 810), Memory Rift: Prontera Field 3 (Act 1, power 810).";
 	setarray $@Hunt_4052$,
 		"Card",
 		"Swift Elder Willow, 0.5%, in Memory Rift: Prontera Field 10 (Act 1, power 526).",
-		"Solid Elder Willow, 0.5%, in Memory Rift: Mt.Mjolnir North Area (Act 1, power 516).",
-		"Elder Willow, 0.1%, in Memory Rift: Mt.Mjolnir North Area (Act 1, power 516), Memory Rift: Prontera Field 10 (Act 1, power 526), Memory Rift: Geffen Field 2 (Act 1, power 630).";
+		"Solid Elder Willow, 0.5%, in Memory Rift: Mt.Mjolnir North Area (Act 1, power 515).",
+		"Elder Willow, 0.1%, in Memory Rift: Mt.Mjolnir North Area (Act 1, power 515), Memory Rift: Prontera Field 10 (Act 1, power 526), Memory Rift: Geffen Field 2 (Act 1, power 630).";
 	setarray $@Hunt_4053$,
 		"Card",
-		"Vitata, 0.1%, in Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).";
+		"Vitata, 0.1%, in Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).";
 	setarray $@Hunt_4054$,
 		"Card",
 		"Angeling, 0.5%, in Memory Rift: Payon Forest F4 (Act 1, power 529), Memory Rift: Toy Factory Warehouse (Act 1, power 739), Memory Rift: El Mes Plateau (Act 1, power 1531).";
@@ -2257,7 +2264,7 @@ OnInit:
 		"Soldier Skeleton, 0.1%, in Memory Rift: Payon Cave F3 (Act 1, power 748), Memory Rift: Payon Cave F2 (Act 1, power 779), Memory Rift: Inside Pyramid F2 (Act 1, power 823).";
 	setarray $@Hunt_4087$,
 		"Card",
-		"Giearth, 0.1%, in Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510), Memory Rift: Mjolnir Dead Pit F3 (Act 1, power 704).";
+		"Giearth, 0.1%, in Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510), Memory Rift: Mjolnir Dead Pit F3 (Act 1, power 704).";
 	setarray $@Hunt_4088$,
 		"Card",
 		"Frilldora, 0.1%, in Memory Rift: Border of Papuchica Forest (Act 1, power 891), Memory Rift: Sograt Desert F16 (Act 1, power 945), Memory Rift: Sograt Desert F17 (Act 1, power 945).";
@@ -2293,8 +2300,8 @@ OnInit:
 		"Matyr, 0.1%, in Memory Rift: Inside Pyramid F3 (Act 2, power 862), Memory Rift: Inside Pyramid F4 (Act 2, power 1567), Memory Rift: Morroc Sphinx B1 (Act 1, power 1567).";
 	setarray $@Hunt_4098$,
 		"Card",
-		"Furious Dokebi, 0.5%, in Memory Rift: Payon Cave F5 (Act 1, power 1142).",
-		"Dokebi, 0.1%, in Memory Rift: Payon Cave F5 (Act 1, power 1142).";
+		"Furious Dokebi, 0.5%, in Memory Rift: Payon Cave F5 (Act 1, power 1141).",
+		"Dokebi, 0.1%, in Memory Rift: Payon Cave F5 (Act 1, power 1141).";
 	setarray $@Hunt_4099$,
 		"Card",
 		"Swift Pasana, 0.5%, in Memory Rift: Morroc Sphinx B5 (Act 2, power 1567).",
@@ -2313,7 +2320,7 @@ OnInit:
 		"Whisper, 0.1%, in Memory Rift: Sunken Ship B2 (Act 2, power 715), Memory Rift: Ancient Shrine Maze (Act 2, power 880), Memory Rift: Inside Ancient Shrine (Act 2, power 1201).";
 	setarray $@Hunt_4103$,
 		"Card",
-		"Horong, 0.1%, in Memory Rift: Payon Cave F5 (Act 1, power 1142), Memory Rift: Battle Field in the Underground Forest (Act 2, power 1220), Memory Rift: The Royal Tomb (Act 2, power 1457).";
+		"Horong, 0.1%, in Memory Rift: Payon Cave F5 (Act 1, power 1141), Memory Rift: Battle Field in the Underground Forest (Act 2, power 1220), Memory Rift: The Royal Tomb (Act 2, power 1457).";
 	setarray $@Hunt_4104$,
 		"Card",
 		"Solid Requiem, 0.5%, in Memory Rift: Morroc Sphinx B2 (Act 1, power 1567).",
@@ -2337,7 +2344,7 @@ OnInit:
 		"Jakk, 0.1%, in Memory Rift: Geffen Dungeon B2 (Act 1, power 1054).";
 	setarray $@Hunt_4110$,
 		"Card",
-		"Furious Ghoul, 0.5%, in Memory Rift: Nameless Island Entrance (Act 3, power 3579).",
+		"Furious Ghoul, 0.5%, in Memory Rift: Nameless Island Entrance (Act 3, power 3580).",
 		"Elusive Ghoul, 0.5%, in Memory Rift: Geffen Dungeon B2 (Act 1, power 1054).",
 		"Ghoul, 0.1%, in Memory Rift: Ancient Shrine Maze (Act 2, power 880), Memory Rift: Geffen Dungeon B2 (Act 1, power 1054), Memory Rift: Geffen Dungeon B3 (Act 2, power 1812).";
 	setarray $@Hunt_4111$,
@@ -2414,15 +2421,15 @@ OnInit:
 		"Baphomet Jr., 0.1%, in Memory Rift: Labyrinth Forest F3 (Act 1, power 1385).";
 	setarray $@Hunt_4131$,
 		"Card",
-		"Moonlight Flower, 1%, in Memory Rift: Payon Cave F5 (Act 1, power 1142), Memory Rift: Baldur Guild Dungeon (Act 3, power 2179).";
+		"Moonlight Flower, 1%, in Memory Rift: Payon Cave F5 (Act 1, power 1141), Memory Rift: Baldur Guild Dungeon (Act 3, power 2179).";
 	setarray $@Hunt_4132$,
 		"Card",
 		"Mistress, 1%, in Memory Rift: Mt.Mjolnir North Area (Act 1, power 1119), Memory Rift: Luina Guild Dungeon (Act 3, power 1943).";
 	setarray $@Hunt_4133$,
 		"Card",
-		"Swift Raydric, 0.5%, in Memory Rift: Inside Glastheim Chivalry F2 (Act 3, power 2783).",
+		"Swift Raydric, 0.5%, in Memory Rift: Inside Glastheim Chivalry F2 (Act 3, power 2784).",
 		"Solid Raydric, 0.5%, in Memory Rift: Inside Glastheim Chivalry F1 (Act 2, power 1938).",
-		"Raydric, 0.1%, in Memory Rift: Inside Glastheim Chivalry F1 (Act 2, power 1938), Memory Rift: Inside Glastheim Chivalry F2 (Act 3, power 2783), Memory Rift: Glastheim F2 (Act 3, power 2949).";
+		"Raydric, 0.1%, in Memory Rift: Inside Glastheim Chivalry F1 (Act 2, power 1938), Memory Rift: Inside Glastheim Chivalry F2 (Act 3, power 2784), Memory Rift: Glastheim F2 (Act 3, power 2949).";
 	setarray $@Hunt_4134$,
 		"Card",
 		"Dracula, 5%, in Memory Rift: Geffen Dungeon B2 (Act 1, power 1054).";
@@ -2431,7 +2438,7 @@ OnInit:
 		"Orc Lord, 1%, in Memory Rift: Geffen Field 10 (Act 1, power 707).";
 	setarray $@Hunt_4136$,
 		"Card",
-		"Khalitzburg, 0.1%, in Memory Rift: Inside Glastheim Chivalry F1 (Act 2, power 1938), Memory Rift: Inside Glastheim Chivalry F2 (Act 3, power 2783), Memory Rift: Glastheim F2 (Act 3, power 2949).";
+		"Khalitzburg, 0.1%, in Memory Rift: Inside Glastheim Chivalry F1 (Act 2, power 1938), Memory Rift: Inside Glastheim Chivalry F2 (Act 3, power 2784), Memory Rift: Glastheim F2 (Act 3, power 2949).";
 	setarray $@Hunt_4137$,
 		"Card",
 		"Drake, 1%, in Memory Rift: Sunken Ship B2 (Act 2, power 715).";
@@ -2500,7 +2507,7 @@ OnInit:
 		"Deleter, 0.1%, in Memory Rift: Hugel Field 7 (Act 2, power 1842), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1842).";
 	setarray $@Hunt_4159$,
 		"Card",
-		"Nine Tail, 0.1%, in Memory Rift: Payon Cave F4 (Act 1, power 646), Memory Rift: Payon Cave F3 (Act 1, power 748), Memory Rift: Payon Cave F5 (Act 1, power 1142).";
+		"Nine Tail, 0.1%, in Memory Rift: Payon Cave F4 (Act 1, power 646), Memory Rift: Payon Cave F3 (Act 1, power 748), Memory Rift: Payon Cave F5 (Act 1, power 1141).";
 	setarray $@Hunt_4160$,
 		"Card",
 		"Firelock Soldier, 0.1%, in Memory Rift: Tatami Maze (Act 2, power 1105), Memory Rift: Battle Field in the Underground Forest (Act 2, power 1220), Memory Rift: Amatsu Underground Shrine (Act 3, power 1468).";
@@ -2593,7 +2600,7 @@ OnInit:
 		"Raggler, 0.1%, in Memory Rift: Beacon Island, Pharos (Act 1, power 912).";
 	setarray $@Hunt_4187$,
 		"Card",
-		"Raydric Archer, 0.1%, in Memory Rift: Glastheim Staircase Dungeon (Act 2, power 1650), Memory Rift: Inside Glastheim Chivalry F1 (Act 2, power 1938), Memory Rift: Inside Glastheim Chivalry F2 (Act 3, power 2783).";
+		"Raydric Archer, 0.1%, in Memory Rift: Glastheim Staircase Dungeon (Act 2, power 1650), Memory Rift: Inside Glastheim Chivalry F1 (Act 2, power 1938), Memory Rift: Inside Glastheim Chivalry F2 (Act 3, power 2784).";
 	setarray $@Hunt_4188$,
 		"Card",
 		"Solid Leib Olmai, 0.5%, in Memory Rift: Baldur Guild Dungeon (Act 3, power 2179).",
@@ -2707,7 +2714,7 @@ OnInit:
 		"Solider, 0.1%, in Memory Rift: Turtle Island Dungeon (Act 3, power 1844).";
 	setarray $@Hunt_4221$,
 		"Card",
-		"Skeleton General, 0.1%, in Memory Rift: Payon Cave F5 (Act 1, power 1142).";
+		"Skeleton General, 0.1%, in Memory Rift: Payon Cave F5 (Act 1, power 1141).";
 	setarray $@Hunt_4222$,
 		"Card",
 		"Skeleton Prisoner, 0.1%, in Memory Rift: Glastheim Underground Prison B2 (Act 2, power 1856).";
@@ -2786,7 +2793,7 @@ OnInit:
 		"Alarm, 0.1%, in Memory Rift: Clock Tower F3 (Act 3, power 1641), Memory Rift: Clock Tower F4 (Act 3, power 1650).";
 	setarray $@Hunt_4245$,
 		"Card",
-		"Am Mut, 0.1%, in Memory Rift: Payon Cave F5 (Act 1, power 1142).";
+		"Am Mut, 0.1%, in Memory Rift: Payon Cave F5 (Act 1, power 1141).";
 	setarray $@Hunt_4246$,
 		"Card",
 		"Assaulter Ringleader, 0.5%, in Memory Rift: Turtle Palace (Act 3, power 1720).",
@@ -2915,7 +2922,7 @@ OnInit:
 	setarray $@Hunt_4283$,
 		"Card",
 		"Swift Greatest General, 0.5%, in Memory Rift: Payon Forest F10 (Act 1, power 820).",
-		"Greatest General, 0.1%, in Memory Rift: Payon Cave F4 (Act 1, power 646), Memory Rift: Payon Forest F10 (Act 1, power 820), Memory Rift: Payon Cave F5 (Act 1, power 1142).";
+		"Greatest General, 0.1%, in Memory Rift: Payon Cave F4 (Act 1, power 646), Memory Rift: Payon Forest F10 (Act 1, power 820), Memory Rift: Payon Cave F5 (Act 1, power 1141).";
 	setarray $@Hunt_4284$,
 		"Card",
 		"Chepet, 0.1%, in Memory Rift: Toy Factory Warehouse (Act 1, power 739).";
@@ -2939,7 +2946,7 @@ OnInit:
 		"Caterpillar, 0.1%, in Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1827).";
 	setarray $@Hunt_4290$,
 		"Card",
-		"Cat o' Nine Tails, 0.5%, in Memory Rift: Payon Cave F5 (Act 1, power 1142), Memory Rift: Baldur Guild Dungeon (Act 3, power 2179).";
+		"Cat o' Nine Tails, 0.5%, in Memory Rift: Payon Cave F5 (Act 1, power 1141), Memory Rift: Baldur Guild Dungeon (Act 3, power 2179).";
 	setarray $@Hunt_4291$,
 		"Card",
 		"Kobold Leader, 0.1%, in Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Kordt Forest (Act 1, power 1656).";
@@ -3137,33 +3144,33 @@ OnInit:
 		"Hill Wind, 0.1%, in Memory Rift: Audumra Grass Land (Act 1, power 2834), Memory Rift: Audumra Grass Land (Act 2, power 2834), Memory Rift: Ida Plane (Act 1, power 2834).";
 	setarray $@Hunt_4346$,
 		"Card",
-		"Egnigem Cenia, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4126), Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).";
+		"Egnigem Cenia, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4127), Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).";
 	setarray $@Hunt_4347$,
 		"Card",
-		"Armeyer Dinze, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4126), Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).";
+		"Armeyer Dinze, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4127), Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).";
 	setarray $@Hunt_4348$,
 		"Card",
-		"Wickebine Tres, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4126), Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).";
+		"Wickebine Tres, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4127), Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).";
 	setarray $@Hunt_4349$,
 		"Card",
-		"Errende Ebecee, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4126), Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).";
+		"Errende Ebecee, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4127), Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).";
 	setarray $@Hunt_4350$,
 		"Card",
 		"Laurell Weinder Ringlead, 0.5%, in Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).",
-		"Laurell Weinder, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4126), Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).";
+		"Laurell Weinder, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4127), Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).";
 	setarray $@Hunt_4351$,
 		"Card",
-		"Kavach Icarus, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4126), Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).";
+		"Kavach Icarus, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4127), Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).";
 	setarray $@Hunt_4352$,
 		"Card",
 		"Egnigem Cenia, 1%, in Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).";
 	setarray $@Hunt_4353$,
 		"Card",
-		"Remover Ringleader, 0.5%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4126).",
-		"Remover, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4126), Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).";
+		"Remover Ringleader, 0.5%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4127).",
+		"Remover, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4127), Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).";
 	setarray $@Hunt_4354$,
 		"Card",
-		"Gemini-S58, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4126), Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).";
+		"Gemini-S58, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4127), Memory Rift: Somatology Laboratory F2 (Act 3, power 5086).";
 	setarray $@Hunt_4355$,
 		"Card",
 		"Gremlin, 0.1%, in Memory Rift: Freya's Sacred Precinct F3 (Act 3, power 3143), Memory Rift: Freya's Sacred Precinct F1 (Act 3, power 3299), Memory Rift: Freya's Sacred Precinct F2 (Act 3, power 3299).";
@@ -3279,7 +3286,7 @@ OnInit:
 		"Swift Baroness of Retrib, 0.5%, in Memory Rift: Thanatos Tower Upper Level - Room of Angel (Act 4, power 4219).";
 	setarray $@Hunt_4392$,
 		"Card",
-		"Dame of Sentinel Ringlea, 0.5%, in Memory Rift: Thanatos Tower Upper Level - Room of Hatred (Act 4, power 4480).",
+		"Dame of Sentinel Ringlea, 0.5%, in Memory Rift: Thanatos Tower Upper Level - Room of Hatred (Act 4, power 4481).",
 		"Dame of Sentinel, 0.1%, in Memory Rift: Thanatos Tower Lower Level - Abandoned Place (Act 3, power 2464), Memory Rift: Thanatos Tower Upper Level - Room of Angel (Act 4, power 4097), Memory Rift: Thanatos Tower Upper Level - Room of Agony (Act 4, power 4219).";
 	setarray $@Hunt_4393$,
 		"Card",
@@ -3395,24 +3402,24 @@ OnInit:
 		"Atroce, 1%, in Memory Rift: Oz Gorge (Act 2, power 2512), Memory Rift: Veins Field 1 (Act 1, power 2512), Memory Rift: Veins Field 2 (Act 1, power 2512).";
 	setarray $@Hunt_4426$,
 		"Card",
-		"Byrogue, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 4, power 4883), Memory Rift: Thor Volcano Dungeon (Act 5, power 6551).";
+		"Byrogue, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 4, power 4883), Memory Rift: Thor Volcano Dungeon (Act 5, power 6552).";
 	setarray $@Hunt_4427$,
 		"Card",
-		"Sword Guardian, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3202), Memory Rift: Thor Volcano Dungeon (Act 4, power 4883), Memory Rift: Thor Volcano Dungeon (Act 5, power 6551).";
+		"Sword Guardian, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3202), Memory Rift: Thor Volcano Dungeon (Act 4, power 4883), Memory Rift: Thor Volcano Dungeon (Act 5, power 6552).";
 	setarray $@Hunt_4428$,
 		"Card",
-		"Bow Guardian, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3202), Memory Rift: Thor Volcano Dungeon (Act 4, power 4883), Memory Rift: Thor Volcano Dungeon (Act 5, power 6551).";
+		"Bow Guardian, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3202), Memory Rift: Thor Volcano Dungeon (Act 4, power 4883), Memory Rift: Thor Volcano Dungeon (Act 5, power 6552).";
 	setarray $@Hunt_4429$,
 		"Card",
-		"Elusive Salamander, 0.5%, in Memory Rift: Thor Volcano Dungeon (Act 5, power 6551).",
-		"Salamander, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3202), Memory Rift: Thor Volcano Dungeon (Act 4, power 4883), Memory Rift: Thor Volcano Dungeon (Act 5, power 6551).";
+		"Elusive Salamander, 0.5%, in Memory Rift: Thor Volcano Dungeon (Act 5, power 6552).",
+		"Salamander, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3202), Memory Rift: Thor Volcano Dungeon (Act 4, power 4883), Memory Rift: Thor Volcano Dungeon (Act 5, power 6552).";
 	setarray $@Hunt_4430$,
 		"Card",
-		"Ifrit, 1%, in Memory Rift: Thor Volcano Dungeon (Act 5, power 6551).";
+		"Ifrit, 1%, in Memory Rift: Thor Volcano Dungeon (Act 5, power 6552).";
 	setarray $@Hunt_4431$,
 		"Card",
 		"Elusive Kasa, 0.5%, in Memory Rift: Thor Volcano Dungeon (Act 4, power 4883).",
-		"Kasa, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 4, power 4883), Memory Rift: Thor Volcano Dungeon (Act 5, power 6551).";
+		"Kasa, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 4, power 4883), Memory Rift: Thor Volcano Dungeon (Act 5, power 6552).";
 	setarray $@Hunt_4432$,
 		"Card",
 		"Swift Magmaring, 0.5%, in Memory Rift: Veins Field 3 (Act 1, power 2512).",
@@ -3427,32 +3434,32 @@ OnInit:
 	setarray $@Hunt_4435$,
 		"Card",
 		"Swift Zombie Slaughter, 0.5%, in Memory Rift: Cursed Abbey Dungeon F2 (Act 4, power 2937).",
-		"Zombie Slaughter, 0.1%, in Memory Rift: Cursed Abbey Dungeon F2 (Act 4, power 2937), Memory Rift: Cursed Abbey Dungeon F1 (Act 3, power 3579), Memory Rift: Nameless Island Entrance (Act 3, power 3579).";
+		"Zombie Slaughter, 0.1%, in Memory Rift: Cursed Abbey Dungeon F2 (Act 4, power 2937), Memory Rift: Cursed Abbey Dungeon F1 (Act 3, power 3580), Memory Rift: Nameless Island Entrance (Act 3, power 3580).";
 	setarray $@Hunt_4436$,
 		"Card",
-		"Ragged Zombie, 0.1%, in Memory Rift: Cursed Abbey Dungeon F2 (Act 4, power 2937), Memory Rift: Cursed Abbey Dungeon F1 (Act 3, power 3579), Memory Rift: Nameless Island Entrance (Act 3, power 3579).";
+		"Ragged Zombie, 0.1%, in Memory Rift: Cursed Abbey Dungeon F2 (Act 4, power 2937), Memory Rift: Cursed Abbey Dungeon F1 (Act 3, power 3580), Memory Rift: Nameless Island Entrance (Act 3, power 3580).";
 	setarray $@Hunt_4437$,
 		"Card",
-		"Hellhound, 0.1%, in Memory Rift: Cursed Abbey Dungeon F1 (Act 3, power 3579), Memory Rift: Nameless Island Entrance (Act 3, power 3579).";
+		"Hellhound, 0.1%, in Memory Rift: Cursed Abbey Dungeon F1 (Act 3, power 3580), Memory Rift: Nameless Island Entrance (Act 3, power 3580).";
 	setarray $@Hunt_4438$,
 		"Card",
-		"Swift Banshee, 0.5%, in Memory Rift: Cursed Abbey Dungeon F1 (Act 3, power 3579).",
-		"Banshee, 0.1%, in Memory Rift: Cursed Abbey Dungeon F1 (Act 3, power 3579), Memory Rift: Cursed Abbey Dungeon F3 (Act 4, power 3579), Memory Rift: Nameless Island Entrance (Act 3, power 3579).";
+		"Swift Banshee, 0.5%, in Memory Rift: Cursed Abbey Dungeon F1 (Act 3, power 3580).",
+		"Banshee, 0.1%, in Memory Rift: Cursed Abbey Dungeon F1 (Act 3, power 3580), Memory Rift: Cursed Abbey Dungeon F3 (Act 4, power 3580), Memory Rift: Nameless Island Entrance (Act 3, power 3580).";
 	setarray $@Hunt_4439$,
 		"Card",
-		"Flame Skull, 0.1%, in Memory Rift: Cursed Abbey Dungeon F2 (Act 4, power 2937), Memory Rift: Cursed Abbey Dungeon F1 (Act 3, power 3579), Memory Rift: Cursed Abbey Dungeon F3 (Act 4, power 3579).";
+		"Flame Skull, 0.1%, in Memory Rift: Cursed Abbey Dungeon F2 (Act 4, power 2937), Memory Rift: Cursed Abbey Dungeon F1 (Act 3, power 3580), Memory Rift: Cursed Abbey Dungeon F3 (Act 4, power 3580).";
 	setarray $@Hunt_4440$,
 		"Card",
-		"Necromancer Ringleader, 0.5%, in Memory Rift: Cursed Abbey Dungeon F3 (Act 4, power 3579).",
-		"Necromancer, 0.1%, in Memory Rift: Cursed Abbey Dungeon F2 (Act 4, power 2937), Memory Rift: Arunafeltz Guild Dungeon (Act 4, power 3199), Memory Rift: Cursed Abbey Dungeon F3 (Act 4, power 3579).",
+		"Necromancer Ringleader, 0.5%, in Memory Rift: Cursed Abbey Dungeon F3 (Act 4, power 3580).",
+		"Necromancer, 0.1%, in Memory Rift: Cursed Abbey Dungeon F2 (Act 4, power 2937), Memory Rift: Arunafeltz Guild Dungeon (Act 4, power 3199), Memory Rift: Cursed Abbey Dungeon F3 (Act 4, power 3580).",
 		"Ash Necromancer, 0.1%, in Ashen Cathedral F2 (Act 4, power 1388).";
 	setarray $@Hunt_4441$,
 		"Card",
 		"Falling Bishop, 1%, in Memory Rift: Cursed Abbey Dungeon F2 (Act 4, power 2937).";
 	setarray $@Hunt_4442$,
 		"Card",
-		"Solid Tatacho, 0.5%, in Memory Rift: Manuk Field 3 (Act 5, power 3266).",
-		"Tatacho, 0.1%, in Memory Rift: Manuk Field 2 (Act 5, power 3003), Memory Rift: Manuk Field 3 (Act 5, power 3266), Memory Rift: Outskirts of Kamidal Mountain F1 (Act 3, power 4872).";
+		"Solid Tatacho, 0.5%, in Memory Rift: Manuk Field 3 (Act 5, power 3267).",
+		"Tatacho, 0.1%, in Memory Rift: Manuk Field 2 (Act 5, power 3003), Memory Rift: Manuk Field 3 (Act 5, power 3267), Memory Rift: Outskirts of Kamidal Mountain F1 (Act 3, power 4872).";
 	setarray $@Hunt_4443$,
 		"Card",
 		"Aqua Elemental, 0.1%, in Memory Rift: Yggdrasil Root F1 (Act 4, power 2783).";
@@ -3467,7 +3474,7 @@ OnInit:
 	setarray $@Hunt_4447$,
 		"Card",
 		"Swift Centipede, 0.5%, in Memory Rift: Outskirts of Kamidal Mountain F1 (Act 3, power 4872).",
-		"Centipede, 0.1%, in Memory Rift: Manuk Field 2 (Act 5, power 3003), Memory Rift: Manuk Field 1 (Act 4, power 3041), Memory Rift: Manuk Field 3 (Act 5, power 3266).";
+		"Centipede, 0.1%, in Memory Rift: Manuk Field 2 (Act 5, power 3003), Memory Rift: Manuk Field 1 (Act 4, power 3041), Memory Rift: Manuk Field 3 (Act 5, power 3267).";
 	setarray $@Hunt_4448$,
 		"Card",
 		"Cornus, 0.1%, in Memory Rift: Splendide Field 1 (Act 5, power 2858), Memory Rift: Splendide Field 3 (Act 5, power 2858), Memory Rift: Bifrost Bridge (Act 3, power 3658).";
@@ -3480,7 +3487,7 @@ OnInit:
 		"Centipede Larva, 0.1%, in Memory Rift: Manuk Field 1 (Act 4, power 3041), Memory Rift: Outskirts of Kamidal Mountain F1 (Act 3, power 4872), Memory Rift: Outskirts of Kamidal Mountain F2 (Act 3, power 4872).";
 	setarray $@Hunt_4453$,
 		"Card",
-		"Hillthrion, 0.1%, in Memory Rift: Manuk Field 1 (Act 4, power 3041), Memory Rift: Manuk Field 3 (Act 5, power 3266).";
+		"Hillthrion, 0.1%, in Memory Rift: Manuk Field 1 (Act 4, power 3041), Memory Rift: Manuk Field 3 (Act 5, power 3267).";
 	setarray $@Hunt_4458$,
 		"Card",
 		"Duneyrr, 0.1%, in Memory Rift: Yggdrasil Root F1 (Act 4, power 2783).";
@@ -3489,7 +3496,7 @@ OnInit:
 		"Rata, 0.1%, in Memory Rift: Yggdrasil Root F1 (Act 4, power 2783).";
 	setarray $@Hunt_4462$,
 		"Card",
-		"Hardrock Mammoth, 0.5%, in Memory Rift: Manuk Field 3 (Act 5, power 3266).";
+		"Hardrock Mammoth, 0.5%, in Memory Rift: Manuk Field 3 (Act 5, power 3267).";
 	setarray $@Hunt_4463$,
 		"Card",
 		"Tendrillion, 0.5%, in Memory Rift: Splendide Field 3 (Act 5, power 2858).";
@@ -3504,7 +3511,7 @@ OnInit:
 		"Beholder Master, 0.1%, in Memory Rift: Arunafeltz Guild Dungeon (Act 4, power 3199).";
 	setarray $@Hunt_4467$,
 		"Card",
-		"Heavy Metaling, 0.1%, in Memory Rift: Schwartzvald Guild Dungeon (Act 4, power 2956).";
+		"Heavy Metaling, 0.1%, in Memory Rift: Schwartzvald Guild Dungeon (Act 4, power 2957).";
 	setarray $@Hunt_4468$,
 		"Card",
 		"Solid Dark Pinguicula, 0.5%, in Memory Rift: Splendide Field 1 (Act 5, power 2858).",
@@ -3525,22 +3532,22 @@ OnInit:
 		"Bradium Golem, 0.1%, in Memory Rift: Manuk Field 2 (Act 5, power 3003), Memory Rift: Outskirts of Kamidal Mountain F2 (Act 3, power 4872).";
 	setarray $@Hunt_4474$,
 		"Card",
-		"Elusive Zakudam, 0.5%, in Memory Rift: Schwartzvald Guild Dungeon (Act 4, power 2956).",
-		"Zakudam, 0.1%, in Memory Rift: Schwartzvald Guild Dungeon (Act 4, power 2956).";
+		"Elusive Zakudam, 0.5%, in Memory Rift: Schwartzvald Guild Dungeon (Act 4, power 2957).",
+		"Zakudam, 0.1%, in Memory Rift: Schwartzvald Guild Dungeon (Act 4, power 2957).";
 	setarray $@Hunt_4475$,
 		"Card",
-		"Cobalt Mineral, 0.1%, in Memory Rift: Schwartzvald Guild Dungeon (Act 4, power 2956).";
+		"Cobalt Mineral, 0.1%, in Memory Rift: Schwartzvald Guild Dungeon (Act 4, power 2957).";
 	setarray $@Hunt_4476$,
 		"Card",
 		"Pinguicula Ringleader, 0.5%, in Memory Rift: Splendide Field 2 (Act 4, power 2874).",
 		"Pinguicula, 0.1%, in Memory Rift: Splendide Field 2 (Act 4, power 2874).";
 	setarray $@Hunt_4477$,
 		"Card",
-		"Hell Vesper, 0.1%, in Memory Rift: Schwartzvald Guild Dungeon (Act 4, power 2956).";
+		"Hell Vesper, 0.1%, in Memory Rift: Schwartzvald Guild Dungeon (Act 4, power 2957).";
 	setarray $@Hunt_4505$,
 		"Card",
 		"Furious Rake Scaraba, 0.5%, in Memory Rift: Scaraba Hole - Nightmare Mode (Act 3, power 4286).",
-		"Swift Uni-horn Scaraba, 0.5%, in Memory Rift: Kamidal Tunnel (Act 3, power 4829).",
+		"Swift Uni-horn Scaraba, 0.5%, in Memory Rift: Kamidal Tunnel (Act 3, power 4830).",
 		"Elusive Antler Scaraba, 0.5%, in Memory Rift: Scaraba Hall (Act 3, power 4159).";
 	setarray $@Hunt_4506$,
 		"Card",
@@ -3576,28 +3583,28 @@ OnInit:
 		"Little Poring, 10%, in Memory Rift: Prontera Field 8 (Act 1, power 204).";
 	setarray $@Hunt_4625$,
 		"Card",
-		"Time Holder, 1%, in Memory Rift: Twisted Clock Tower F3 (Act 5, power 5755).";
+		"Time Holder, 1%, in Memory Rift: Twisted Clock Tower F3 (Act 5, power 5756).";
 	setarray $@Hunt_4627$,
 		"Card",
-		"Big Bell, 0.1%, in Memory Rift: Twisted Clock Tower F3 (Act 5, power 5755).";
+		"Big Bell, 0.1%, in Memory Rift: Twisted Clock Tower F3 (Act 5, power 5756).";
 	setarray $@Hunt_4630$,
 		"Card",
-		"Time Keeper, 0.1%, in Memory Rift: Twisted Clock Tower F3 (Act 5, power 5755).";
+		"Time Keeper, 0.1%, in Memory Rift: Twisted Clock Tower F3 (Act 5, power 5756).";
 	setarray $@Hunt_4631$,
 		"Card",
-		"Owl Viscount, 0.1%, in Memory Rift: Twisted Clock Tower F3 (Act 5, power 5755).";
+		"Owl Viscount, 0.1%, in Memory Rift: Twisted Clock Tower F3 (Act 5, power 5756).";
 	setarray $@Hunt_4632$,
 		"Card",
-		"Owl Marquis, 0.1%, in Memory Rift: Twisted Clock Tower F3 (Act 5, power 5755).";
+		"Owl Marquis, 0.1%, in Memory Rift: Twisted Clock Tower F3 (Act 5, power 5756).";
 	setarray $@Hunt_27015$,
 		"Card",
-		"Repair Robot Turbo, 0.1%, in Memory Rift: Research Building-WISH (Act 5, power 3247).";
+		"Repair Robot Turbo, 0.1%, in Memory Rift: Research Building-WISH (Act 5, power 3248).";
 	setarray $@Hunt_27016$,
 		"Card",
-		"Explorer Robot Turbo, 0.1%, in Memory Rift: Research Building-WISH (Act 5, power 3247).";
+		"Explorer Robot Turbo, 0.1%, in Memory Rift: Research Building-WISH (Act 5, power 3248).";
 	setarray $@Hunt_27149$,
 		"Card",
-		"Heart Hunter Skirmisher, 0.1%, in Memory Rift: Second Warehouse F1 (Act 5, power 7274).";
+		"Heart Hunter Skirmisher, 0.1%, in Memory Rift: Second Warehouse F1 (Act 5, power 7276).";
 	setarray $@Hunt_27157$,
 		"Card",
 		"Elusive Wood Goblin, 0.5%, in Memory Rift: Les Forest (Act 2, power 1473).",
@@ -3636,58 +3643,58 @@ OnInit:
 		"Spider Chariot, 1%, in Memory Rift: Rockridge Mine (Act 3, power 3674).";
 	setarray $@Hunt_27307$,
 		"Card",
-		"High Hunter Bellare, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F2 (Act 5, power 4769).";
+		"High Hunter Bellare, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F2 (Act 5, power 4771).";
 	setarray $@Hunt_27309$,
 		"Card",
-		"High Hunter Sanare, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F2 (Act 5, power 4769).";
+		"High Hunter Sanare, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F2 (Act 5, power 4771).";
 	setarray $@Hunt_27310$,
 		"Card",
-		"Plaga, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F2 (Act 5, power 4769).";
+		"Plaga, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F2 (Act 5, power 4771).";
 	setarray $@Hunt_27311$,
 		"Card",
-		"Mutant Plaga, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F3 (Act 5, power 4808).";
+		"Mutant Plaga, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F3 (Act 5, power 4809).";
 	setarray $@Hunt_27313$,
 		"Card",
-		"Mutant Dolor, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F2 (Act 5, power 4769), Memory Rift: Rudus, Experiment Waste Disposal F3 (Act 5, power 4808).";
+		"Mutant Dolor, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F2 (Act 5, power 4771), Memory Rift: Rudus, Experiment Waste Disposal F3 (Act 5, power 4809).";
 	setarray $@Hunt_27315$,
 		"Card",
-		"Mutant Venenum, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F3 (Act 5, power 4808).";
+		"Mutant Venenum, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F3 (Act 5, power 4809).";
 	setarray $@Hunt_27317$,
 		"Card",
-		"Mutant Twin Caput, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F3 (Act 5, power 4808).";
+		"Mutant Twin Caput, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F3 (Act 5, power 4809).";
 	setarray $@Hunt_27319$,
 		"Card",
-		"R48-85-Bestia, 1%, in Memory Rift: Rudus, Experiment Waste Disposal F2 (Act 5, power 4769).";
+		"R48-85-Bestia, 1%, in Memory Rift: Rudus, Experiment Waste Disposal F2 (Act 5, power 4771).";
 	setarray $@Hunt_27354$,
 		"Card",
-		"Contaminated Raydric, 0.1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8086).";
+		"Contaminated Raydric, 0.1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8088).";
 	setarray $@Hunt_27355$,
 		"Card",
-		"Contaminated Raydric Ar, 0.1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8086).";
+		"Contaminated Raydric Ar, 0.1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8088).";
 	setarray $@Hunt_27356$,
 		"Card",
-		"Frozen Gargoyle, 0.1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8086).";
+		"Frozen Gargoyle, 0.1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8088).";
 	setarray $@Hunt_27357$,
 		"Card",
-		"Contaminated Sting, 0.1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8086).";
+		"Contaminated Sting, 0.1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8088).";
 	setarray $@Hunt_27358$,
 		"Card",
-		"Prison Breaker, 0.1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8086).";
+		"Prison Breaker, 0.1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8088).";
 	setarray $@Hunt_27359$,
 		"Card",
-		"Ice Ghost, 0.1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8086).";
+		"Ice Ghost, 0.1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8088).";
 	setarray $@Hunt_27360$,
 		"Card",
-		"Flame Ghost, 0.1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8086).";
+		"Flame Ghost, 0.1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8088).";
 	setarray $@Hunt_27361$,
 		"Card",
-		"Corrupted Wanderer, 0.1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8086).";
+		"Corrupted Wanderer, 0.1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8088).";
 	setarray $@Hunt_27362$,
 		"Card",
-		"Corrupted Spider Queen, 1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8086).";
+		"Corrupted Spider Queen, 1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8088).";
 	setarray $@Hunt_27363$,
 		"Card",
-		"Corrupted Dark Lord, 1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8086).";
+		"Corrupted Dark Lord, 1%, in Memory Rift: Glast Heim Abyss (Act 5, power 8088).";
 	setarray $@Hunt_61001$,
 		"Tier 1 Wayfarer unique",
 		"Any monster of level 1 to 40.",
@@ -3811,12 +3818,12 @@ OnInit:
 	setarray $@Hunt_61025$,
 		"Tier 3 Heroic unique",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_61026$,
 		"Tier 2 Veteran unique",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_61027$,
 		"Tier 1 Wayfarer unique",
@@ -3851,12 +3858,12 @@ OnInit:
 	setarray $@Hunt_61033$,
 		"Tier 3 Heroic unique",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_61034$,
 		"Tier 2 Veteran unique",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_61035$,
 		"Tier 2 Veteran unique",
@@ -3866,12 +3873,12 @@ OnInit:
 	setarray $@Hunt_61036$,
 		"Tier 3 Heroic unique",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_61037$,
 		"Tier 2 Veteran unique",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_61038$,
 		"Tier 3 Heroic unique",
@@ -3881,7 +3888,7 @@ OnInit:
 	setarray $@Hunt_61039$,
 		"Tier 2 Veteran unique",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_61040$,
 		"Tier 1 Wayfarer unique",
@@ -4001,7 +4008,7 @@ OnInit:
 	setarray $@Hunt_61063$,
 		"Tier 2 Veteran unique",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_61064$,
 		"Tier 2 Veteran unique",
@@ -4046,17 +4053,17 @@ OnInit:
 	setarray $@Hunt_61072$,
 		"Tier 2 Veteran unique",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_61073$,
 		"Tier 2 Veteran unique",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_61074$,
 		"Tier 2 Veteran unique",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_61075$,
 		"Tier 2 Veteran unique",
@@ -4066,17 +4073,17 @@ OnInit:
 	setarray $@Hunt_61076$,
 		"Tier 3 Heroic unique",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_61077$,
 		"Tier 3 Heroic unique",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_61078$,
 		"Tier 3 Heroic unique",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_61079$,
 		"Tier 2 Veteran unique",
@@ -4106,7 +4113,7 @@ OnInit:
 	setarray $@Hunt_61084$,
 		"Tier 2 Veteran unique",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_61085$,
 		"Tier 2 Veteran unique",
@@ -4131,7 +4138,7 @@ OnInit:
 	setarray $@Hunt_61089$,
 		"Tier 3 Heroic unique",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_61090$,
 		"Tier 2 Veteran unique",
@@ -4141,7 +4148,7 @@ OnInit:
 	setarray $@Hunt_61091$,
 		"Tier 3 Heroic unique",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_61092$,
 		"Tier 4 Legendary unique",
@@ -4171,12 +4178,12 @@ OnInit:
 	setarray $@Hunt_61097$,
 		"Tier 3 Heroic unique",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_61098$,
 		"Tier 2 Veteran unique",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_61099$,
 		"Tier 1 Wayfarer unique",
@@ -4186,7 +4193,7 @@ OnInit:
 	setarray $@Hunt_61100$,
 		"Tier 3 Heroic unique",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_61101$,
 		"Tier 2 Veteran unique",
@@ -4251,7 +4258,7 @@ OnInit:
 	setarray $@Hunt_61113$,
 		"Tier 2 Veteran unique",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_61114$,
 		"Tier 1 Wayfarer unique",
@@ -4516,7 +4523,7 @@ OnInit:
 	setarray $@Hunt_61166$,
 		"Tier 2 Veteran unique",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_61167$,
 		"Tier 2 Veteran unique",
@@ -4526,7 +4533,7 @@ OnInit:
 	setarray $@Hunt_61168$,
 		"Tier 2 Veteran unique",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_61169$,
 		"Tier 2 Veteran unique",
@@ -4536,7 +4543,7 @@ OnInit:
 	setarray $@Hunt_61170$,
 		"Tier 2 Veteran unique",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_61171$,
 		"Tier 3 Heroic unique",
@@ -4565,10 +4572,10 @@ OnInit:
 		"Hill Wolf, 0.06%, in Wolfrun Hills (Act 1, power 432).";
 	setarray $@Hunt_61178$,
 		"Tier 2 Veteran unique",
-		"Moonlit Lady, 6%, in Moonlit Hollows F4 (Act 1, power 752).";
+		"Moonlit Lady, 6%, in Moonlit Hollows F4 (Act 1, power 751).";
 	setarray $@Hunt_61179$,
 		"Tier 4 Legendary unique",
-		"Rotheart, 2.5%, in The Rootdeep F2 (Act 3, power 962).";
+		"Rotheart, 8.75%, in The Rootdeep F2 (Act 3, power 962).";
 	setarray $@Hunt_61180$,
 		"Tier 4 Legendary unique",
 		"Chief Ironhide, 2.5%, in Deep Jungle (Act 3, power 941).";
@@ -4618,12 +4625,12 @@ OnInit:
 	setarray $@Hunt_61194$,
 		"Tier 1 Wayfarer unique",
 		"Any monster of level 22 to 40.",
-		"Easiest: Memory Rift: Prontera Culvert F3 (Act 1, power 445), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457).",
+		"Easiest: Memory Rift: Prontera Culvert F3 (Act 1, power 445), Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456).",
 		"Also in the Cash Shop for 160 Marks.";
 	setarray $@Hunt_61195$,
 		"Tier 1 Wayfarer unique",
 		"Any monster of level 28 to 40.",
-		"Easiest: Memory Rift: Prontera Culvert F3 (Act 1, power 445), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457).",
+		"Easiest: Memory Rift: Prontera Culvert F3 (Act 1, power 445), Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456).",
 		"Also in the Cash Shop for 190 Marks.";
 	setarray $@Hunt_61196$,
 		"Tier 2 Veteran unique",
@@ -4831,7 +4838,7 @@ OnInit:
 		"Funeral Puppet, 0.1%, in Moonlit Hollows F2 (Act 1, power 536), Moonlit Hollows F3 (Act 1, power 592).";
 	setarray $@Hunt_61250$,
 		"Tier 2 Veteran unique",
-		"Moon Fox, 0.1%, in Moonlit Hollows F4 (Act 1, power 752).";
+		"Moon Fox, 0.1%, in Moonlit Hollows F4 (Act 1, power 751).";
 	setarray $@Hunt_61251$,
 		"Tier 2 Veteran unique",
 		"Deadeye Warden, 1.4%, in Moonlit Hollows F2 (Act 1, power 536).";
@@ -4987,19 +4994,19 @@ OnInit:
 		"Pharaoh's Shade, 1.5%, in Valley of Kings (Act 2, power 784).";
 	setarray $@Hunt_61302$,
 		"Tier 3 Heroic unique",
-		"Cinder Scorpion, 0.1%, in Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F1 (Act 2, power 908).";
+		"Cinder Scorpion, 0.1%, in Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F1 (Act 2, power 908).";
 	setarray $@Hunt_61303$,
 		"Tier 3 Heroic unique",
 		"Furnace Hound, 0.1%, in Sun King's Descent F1 (Act 2, power 908).";
 	setarray $@Hunt_61304$,
 		"Tier 3 Heroic unique",
-		"Sun Djinn, 0.1%, in Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).";
+		"Sun Djinn, 0.1%, in Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).";
 	setarray $@Hunt_61305$,
 		"Tier 3 Heroic unique",
-		"Ash Drake, 0.1%, in Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).";
+		"Ash Drake, 0.1%, in Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).";
 	setarray $@Hunt_61306$,
 		"Tier 3 Heroic unique",
-		"Molten Salamander, 2%, in Sun King's Descent F2 (Act 2, power 761).";
+		"Molten Salamander, 2%, in Sun King's Descent F2 (Act 2, power 762).";
 	setarray $@Hunt_61307$,
 		"Tier 3 Heroic unique",
 		"Cinderhorn, 2.6%, in Sun King's Descent F3 (Act 2, power 778).";
@@ -5047,7 +5054,7 @@ OnInit:
 		"Rootborer, 0.1%, in The Rootdeep F1 (Act 3, power 896).";
 	setarray $@Hunt_61321$,
 		"Tier 4 Legendary unique",
-		"Rot Nymph, 0.1%, in The Rootdeep F1 (Act 3, power 896), The Rootdeep F2 (Act 3, power 962).";
+		"Rot Nymph, 0.1%, in The Rootdeep F1 (Act 3, power 896).";
 	setarray $@Hunt_61322$,
 		"Tier 4 Legendary unique",
 		"Lost Digger, 0.1%, in The Rootdeep F2 (Act 3, power 962).";
@@ -5056,10 +5063,10 @@ OnInit:
 		"Root Gnome, 0.1%, in The Rootdeep F2 (Act 3, power 962).";
 	setarray $@Hunt_61324$,
 		"Tier 4 Legendary unique",
-		"Elder Rootworm, 2%, in The Rootdeep F1 (Act 3, power 896).";
+		"Elder Rootworm, 6%, in The Rootdeep F1 (Act 3, power 896).";
 	setarray $@Hunt_61325$,
 		"Tier 4 Legendary unique",
-		"Grave Collector, 2%, in The Rootdeep F2 (Act 3, power 962).";
+		"Grave Collector, 6%, in The Rootdeep F2 (Act 3, power 962).";
 	setarray $@Hunt_61326$,
 		"Tier 4 Legendary unique",
 		"Wootan Warrior, 0.1%, in Deep Jungle (Act 3, power 941).";
@@ -5147,7 +5154,7 @@ OnInit:
 	setarray $@Hunt_61354$,
 		"Tier 2 Veteran unique",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_61355$,
 		"Tier 4 Legendary unique",
@@ -5590,7 +5597,7 @@ OnInit:
 	setarray $@Hunt_61501$,
 		"Tier 2 Veteran unique",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_61502$,
 		"Tier 3 Heroic unique",
@@ -5601,19 +5608,19 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Molten Hare, 0.1%, in Emberfall Road (Act 1, power 2291).",
+		"Molten Hare, 0.1%, in Emberfall Road (Act 1, power 2292).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61504$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Slag Tusker, 1.5%, in Emberfall Road (Act 1, power 2291), The Reckoning Ring (Act 4).",
+		"Slag Tusker, 1.5%, in Emberfall Road (Act 1, power 2292), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61505$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Emberweaver, 1.5%, in Emberfall Road (Act 1, power 2291), The Reckoning Ring (Act 4).",
+		"Emberweaver, 1.5%, in Emberfall Road (Act 1, power 2292), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61506$,
 		"Tier 5 Celestial unique",
@@ -5625,7 +5632,7 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Ashwing, 1.4%, in Forgefall Crater (Act 1, power 2441), The Reckoning Ring (Act 4).",
+		"Ashwing, 1.4%, in Forgefall Crater (Act 1, power 2442), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61508$,
 		"Tier 5 Celestial unique",
@@ -5637,71 +5644,71 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Heartfire, 1.5%, in Forgefall Crater (Act 1, power 2441), The Reckoning Ring (Act 4).",
+		"Heartfire, 1.5%, in Forgefall Crater (Act 1, power 2442), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61510$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Sunfire Scarab, 0.1%, in Glassrain Flats (Act 2, power 2584).",
+		"Sunfire Scarab, 0.1%, in Glassrain Flats (Act 2, power 2585).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61511$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Glasshide Mammoth, 1.4%, in Glassrain Flats (Act 2, power 2584), The Reckoning Ring (Act 4).",
+		"Glasshide Mammoth, 1.4%, in Glassrain Flats (Act 2, power 2585), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61512$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Glassmaw, 1.5%, in Glassrain Flats (Act 2, power 2584), The Reckoning Ring (Act 4).",
+		"Glassmaw, 1.5%, in Glassrain Flats (Act 2, power 2585), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61513$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Squall Wisp, 0.1%, in Glasstorm Wastes (Act 2, power 3354).",
+		"Squall Wisp, 0.1%, in Glasstorm Wastes (Act 2, power 3355).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61514$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Old Stormfang, 1.4%, in Glasstorm Wastes (Act 2, power 3354), The Reckoning Ring (Act 4).",
+		"Old Stormfang, 1.4%, in Glasstorm Wastes (Act 2, power 3355), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61515$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Glasstorm Serpent, 1.5%, in Glasstorm Wastes (Act 2, power 3354), The Reckoning Ring (Act 4).",
+		"Glasstorm Serpent, 1.5%, in Glasstorm Wastes (Act 2, power 3355), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61516$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"The Sealed King, 1.5%, in The Sealed Tomb (Act 2, power 3068), The Reckoning Ring (Act 4).",
+		"The Sealed King, 1.5%, in The Sealed Tomb (Act 2, power 3069), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61517$,
 		"Tier 5 Celestial unique",
 		"Bangungot, 2%, in Bangungot Hospital.",
-		"The Toll-Taker, 1.5%, in Burdened Fields (Act 4, power 3804), The Reckoning Ring (Act 4).";
+		"The Toll-Taker, 1.5%, in Burdened Fields (Act 4, power 3805), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61518$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Heartfire, 1.5%, in Forgefall Crater (Act 1, power 2441), The Reckoning Ring (Act 4).",
+		"Heartfire, 1.5%, in Forgefall Crater (Act 1, power 2442), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61519$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Heartfire, 1.5%, in Forgefall Crater (Act 1, power 2441), The Reckoning Ring (Act 4).",
+		"Heartfire, 1.5%, in Forgefall Crater (Act 1, power 2442), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61520$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Old Stormfang, 1.4%, in Glasstorm Wastes (Act 2, power 3354), The Reckoning Ring (Act 4).",
+		"Old Stormfang, 1.4%, in Glasstorm Wastes (Act 2, power 3355), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61521$,
 		"Tier 5 Celestial unique",
@@ -5713,20 +5720,20 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Squall Wisp, 0.1%, in Glasstorm Wastes (Act 2, power 3354).",
+		"Squall Wisp, 0.1%, in Glasstorm Wastes (Act 2, power 3355).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61523$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Squall Wisp, 0.1%, in Glasstorm Wastes (Act 2, power 3354).",
+		"Squall Wisp, 0.1%, in Glasstorm Wastes (Act 2, power 3355).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61524$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
 		"Kindled Queen, 1.5%, in Emberfall Hollow (Act 1, power 2485), The Reckoning Ring (Act 4).",
-		"The False Chooser, 1.5%, in Pale Crypt F2 (Act 4, power 3956), The Reckoning Ring (Act 4).",
+		"The False Chooser, 1.5%, in Pale Crypt F2 (Act 4, power 3957), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61525$,
 		"Tier 5 Celestial unique",
@@ -5738,63 +5745,63 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Glasstorm Serpent, 1.5%, in Glasstorm Wastes (Act 2, power 3354), The Reckoning Ring (Act 4).",
+		"Glasstorm Serpent, 1.5%, in Glasstorm Wastes (Act 2, power 3355), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61527$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Ashwing, 1.4%, in Forgefall Crater (Act 1, power 2441), The Reckoning Ring (Act 4).",
+		"Ashwing, 1.4%, in Forgefall Crater (Act 1, power 2442), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61528$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Glasshide Mammoth, 1.4%, in Glassrain Flats (Act 2, power 2584), The Reckoning Ring (Act 4).",
+		"Glasshide Mammoth, 1.4%, in Glassrain Flats (Act 2, power 2585), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61529$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
 		"Captain Hark, 1.5%, in Listening Shore (Act 4, power 3857), The Reckoning Ring (Act 4).",
-		"Ashwing, 1.4%, in Forgefall Crater (Act 1, power 2441), The Reckoning Ring (Act 4).",
+		"Ashwing, 1.4%, in Forgefall Crater (Act 1, power 2442), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61530$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Sunfire Scarab, 0.1%, in Glassrain Flats (Act 2, power 2584).",
+		"Sunfire Scarab, 0.1%, in Glassrain Flats (Act 2, power 2585).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61531$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Heartfire, 1.5%, in Forgefall Crater (Act 1, power 2441), The Reckoning Ring (Act 4).",
+		"Heartfire, 1.5%, in Forgefall Crater (Act 1, power 2442), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61532$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Squall Wisp, 0.1%, in Glasstorm Wastes (Act 2, power 3354).",
+		"Squall Wisp, 0.1%, in Glasstorm Wastes (Act 2, power 3355).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61533$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
 		"Captain Hark, 1.5%, in Listening Shore (Act 4, power 3857), The Reckoning Ring (Act 4).",
-		"Molten Hare, 0.1%, in Emberfall Road (Act 1, power 2291).",
+		"Molten Hare, 0.1%, in Emberfall Road (Act 1, power 2292).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61534$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Slag Tusker, 1.5%, in Emberfall Road (Act 1, power 2291), The Reckoning Ring (Act 4).",
+		"Slag Tusker, 1.5%, in Emberfall Road (Act 1, power 2292), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61535$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Slag Tusker, 1.5%, in Emberfall Road (Act 1, power 2291), The Reckoning Ring (Act 4).",
+		"Slag Tusker, 1.5%, in Emberfall Road (Act 1, power 2292), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61536$,
 		"Tier 5 Celestial unique",
@@ -5806,38 +5813,38 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Molten Hare, 0.1%, in Emberfall Road (Act 1, power 2291).",
+		"Molten Hare, 0.1%, in Emberfall Road (Act 1, power 2292).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61538$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Emberweaver, 1.5%, in Emberfall Road (Act 1, power 2291), The Reckoning Ring (Act 4).",
+		"Emberweaver, 1.5%, in Emberfall Road (Act 1, power 2292), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61539$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Sunfire Scarab, 0.1%, in Glassrain Flats (Act 2, power 2584).",
+		"Sunfire Scarab, 0.1%, in Glassrain Flats (Act 2, power 2585).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61540$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Glassmaw, 1.5%, in Glassrain Flats (Act 2, power 2584), The Reckoning Ring (Act 4).",
+		"Glassmaw, 1.5%, in Glassrain Flats (Act 2, power 2585), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61541$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Old Stormfang, 1.4%, in Glasstorm Wastes (Act 2, power 3354), The Reckoning Ring (Act 4).",
+		"Old Stormfang, 1.4%, in Glasstorm Wastes (Act 2, power 3355), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61542$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
 		"Thrice-Hanged Jack, 1.5%, in Wakeful Heath (Act 4, power 3642), The Reckoning Ring (Act 4).",
-		"Glasshide Mammoth, 1.4%, in Glassrain Flats (Act 2, power 2584), The Reckoning Ring (Act 4).",
+		"Glasshide Mammoth, 1.4%, in Glassrain Flats (Act 2, power 2585), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61543$,
 		"Tier 3 Heroic unique",
@@ -5854,7 +5861,7 @@ OnInit:
 	setarray $@Hunt_61547$,
 		"Tier 5 Celestial unique",
 		"Amdarais, 2%, in Old Glast Heim.",
-		"The False Chooser, 1.5%, in Pale Crypt F2 (Act 4, power 3956), The Reckoning Ring (Act 4).";
+		"The False Chooser, 1.5%, in Pale Crypt F2 (Act 4, power 3957), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61548$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
@@ -5871,20 +5878,20 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"The Toll-Taker, 1.5%, in Burdened Fields (Act 4, power 3804), The Reckoning Ring (Act 4).",
+		"The Toll-Taker, 1.5%, in Burdened Fields (Act 4, power 3805), The Reckoning Ring (Act 4).",
 		"Mangrove Dryad, 0.1%, in Rotmire Mangrove (Act 3, power 3043).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61551$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Keelbreaker, 1.5%, in Stormtide Coast (Act 3, power 2988), The Reckoning Ring (Act 4).",
+		"Keelbreaker, 1.5%, in Stormtide Coast (Act 3, power 2989), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61552$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Keelbreaker, 1.5%, in Stormtide Coast (Act 3, power 2988), The Reckoning Ring (Act 4).",
+		"Keelbreaker, 1.5%, in Stormtide Coast (Act 3, power 2989), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61553$,
 		"Tier 5 Celestial unique",
@@ -5896,19 +5903,19 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Stormcaller Squid, 0.1%, in Stormtide Coast (Act 3, power 2988).",
+		"Stormcaller Squid, 0.1%, in Stormtide Coast (Act 3, power 2989).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61555$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Stormcaller Squid, 0.1%, in Stormtide Coast (Act 3, power 2988).",
+		"Stormcaller Squid, 0.1%, in Stormtide Coast (Act 3, power 2989).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61556$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Ironclaw, 1.4%, in Stormtide Coast (Act 3, power 2988), The Reckoning Ring (Act 4).",
+		"Ironclaw, 1.4%, in Stormtide Coast (Act 3, power 2989), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61557$,
 		"Tier 5 Celestial unique",
@@ -5921,14 +5928,14 @@ OnInit:
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
 		"Drowned Banyan, 1.5%, in Rotmire Mangrove (Act 3, power 3043), The Reckoning Ring (Act 4).",
-		"The Black Broker, 1.5%, in Pale Crypt F1 (Act 4, power 3842), The Reckoning Ring (Act 4).",
+		"The Black Broker, 1.5%, in Pale Crypt F1 (Act 4, power 3843), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61559$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
 		"Thrice-Hanged Jack, 1.5%, in Wakeful Heath (Act 4, power 3642), The Reckoning Ring (Act 4).",
-		"Stormcaller Squid, 0.1%, in Stormtide Coast (Act 3, power 2988).",
+		"Stormcaller Squid, 0.1%, in Stormtide Coast (Act 3, power 2989).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61560$,
 		"Tier 5 Celestial unique",
@@ -5940,8 +5947,8 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"The Black Broker, 1.5%, in Pale Crypt F1 (Act 4, power 3842), The Reckoning Ring (Act 4).",
-		"Ironclaw, 1.4%, in Stormtide Coast (Act 3, power 2988), The Reckoning Ring (Act 4).",
+		"The Black Broker, 1.5%, in Pale Crypt F1 (Act 4, power 3843), The Reckoning Ring (Act 4).",
+		"Ironclaw, 1.4%, in Stormtide Coast (Act 3, power 2989), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61562$,
 		"Tier 5 Celestial unique",
@@ -5959,13 +5966,13 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Stormcaller Squid, 0.1%, in Stormtide Coast (Act 3, power 2988).",
+		"Stormcaller Squid, 0.1%, in Stormtide Coast (Act 3, power 2989).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61565$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1656), Memory Rift: Robot Factory F1 (Act 3, power 1734), Memory Rift: Valley of Niflheim (Act 3, power 1736).",
-		"Ironclaw, 1.4%, in Stormtide Coast (Act 3, power 2988), The Reckoning Ring (Act 4).",
+		"Ironclaw, 1.4%, in Stormtide Coast (Act 3, power 2989), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61566$,
 		"Tier 5 Celestial unique",
@@ -6009,16 +6016,16 @@ OnInit:
 		"Thrice-Hanged Jack, 1.5%, in Wakeful Heath (Act 4, power 3642), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61579$,
 		"Tier 5 Celestial unique",
-		"The Toll-Taker, 1.5%, in Burdened Fields (Act 4, power 3804), The Reckoning Ring (Act 4).";
+		"The Toll-Taker, 1.5%, in Burdened Fields (Act 4, power 3805), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61580$,
 		"Tier 5 Celestial unique",
 		"Captain Hark, 1.5%, in Listening Shore (Act 4, power 3857), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61581$,
 		"Tier 5 Celestial unique",
-		"The Black Broker, 1.5%, in Pale Crypt F1 (Act 4, power 3842), The Reckoning Ring (Act 4).";
+		"The Black Broker, 1.5%, in Pale Crypt F1 (Act 4, power 3843), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61582$,
 		"Tier 5 Celestial unique",
-		"The False Chooser, 1.5%, in Pale Crypt F2 (Act 4, power 3956), The Reckoning Ring (Act 4).";
+		"The False Chooser, 1.5%, in Pale Crypt F2 (Act 4, power 3957), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61583$,
 		"Tier 5 Celestial unique",
 		"Celine Kimi, 2%, in the Horror Toy Factory.";
@@ -6027,136 +6034,136 @@ OnInit:
 		"Reaper Yanku, 2%, in the Isle of Bios.";
 	setarray $@Hunt_61585$,
 		"Tier 5 Celestial unique",
-		"The Unmoored, 1.5%, in Windscar Adrift (Act 5, power 4079), The Reckoning Ring (Act 4).";
+		"The Unmoored, 1.5%, in Windscar Adrift (Act 5, power 4080), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61586$,
 		"Tier 5 Celestial unique",
 		"Hollowhorn, 1.5%, in Cloudbreak Coil (Act 5, power 4114), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61587$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Hoarhorn, 0.1%, in Rimeholt Asunder (Act 5, power 4216).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Hoarhorn, 0.1%, in Rimeholt Asunder (Act 5, power 4217).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61588$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Hoarhorn, 0.1%, in Rimeholt Asunder (Act 5, power 4216).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Hoarhorn, 0.1%, in Rimeholt Asunder (Act 5, power 4217).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61589$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Hoarhorn, 0.1%, in Rimeholt Asunder (Act 5, power 4216).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Hoarhorn, 0.1%, in Rimeholt Asunder (Act 5, power 4217).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61590$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Runewheel, 0.1%, in Allfather's Vault F2 (Act 5, power 3886).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Runewheel, 0.1%, in Allfather's Vault F2 (Act 5, power 3887).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61591$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Runewheel, 0.1%, in Allfather's Vault F2 (Act 5, power 3886).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Runewheel, 0.1%, in Allfather's Vault F2 (Act 5, power 3887).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61592$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Halberd Reeve, 0.1%, in Allfather's Vault F1 (Act 5, power 3897).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Halberd Reeve, 0.1%, in Allfather's Vault F1 (Act 5, power 3898).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61593$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Halberd Reeve, 0.1%, in Allfather's Vault F1 (Act 5, power 3897).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Halberd Reeve, 0.1%, in Allfather's Vault F1 (Act 5, power 3898).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61594$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Runewheel, 0.1%, in Allfather's Vault F2 (Act 5, power 3886).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Runewheel, 0.1%, in Allfather's Vault F2 (Act 5, power 3887).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61595$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Avalanche Ape, 0.1%, in Rimeholt Asunder (Act 5, power 4216).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Avalanche Ape, 0.1%, in Rimeholt Asunder (Act 5, power 4217).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61596$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Hoarhorn, 0.1%, in Rimeholt Asunder (Act 5, power 4216).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Hoarhorn, 0.1%, in Rimeholt Asunder (Act 5, power 4217).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61597$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Avalanche Ape, 0.1%, in Rimeholt Asunder (Act 5, power 4216).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Avalanche Ape, 0.1%, in Rimeholt Asunder (Act 5, power 4217).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61598$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Keyhole Sentry, 0.1%, in Allfather's Vault F1 (Act 5, power 3897).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Keyhole Sentry, 0.1%, in Allfather's Vault F1 (Act 5, power 3898).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61599$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Keyhole Sentry, 0.1%, in Allfather's Vault F1 (Act 5, power 3897).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Keyhole Sentry, 0.1%, in Allfather's Vault F1 (Act 5, power 3898).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61600$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Halberd Reeve, 0.1%, in Allfather's Vault F1 (Act 5, power 3897).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Halberd Reeve, 0.1%, in Allfather's Vault F1 (Act 5, power 3898).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61601$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Halberd Reeve, 0.1%, in Allfather's Vault F1 (Act 5, power 3897).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Halberd Reeve, 0.1%, in Allfather's Vault F1 (Act 5, power 3898).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61602$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Avalanche Ape, 0.1%, in Rimeholt Asunder (Act 5, power 4216).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Avalanche Ape, 0.1%, in Rimeholt Asunder (Act 5, power 4217).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61603$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Oathfang, 0.1%, in Allfather's Vault F2 (Act 5, power 3886).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Oathfang, 0.1%, in Allfather's Vault F2 (Act 5, power 3887).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61604$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Oathfang, 0.1%, in Allfather's Vault F2 (Act 5, power 3886).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Oathfang, 0.1%, in Allfather's Vault F2 (Act 5, power 3887).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61605$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Keyhole Sentry, 0.1%, in Allfather's Vault F1 (Act 5, power 3897).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Keyhole Sentry, 0.1%, in Allfather's Vault F1 (Act 5, power 3898).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61606$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 170 and up.",
-		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3247), Allfather's Vault F2 (Act 5, power 3886), Allfather's Vault F1 (Act 5, power 3897).",
-		"Oathfang, 0.1%, in Allfather's Vault F2 (Act 5, power 3886).",
+		"Easiest: Memory Rift: Research Building-WISH (Act 5, power 3248), Allfather's Vault F2 (Act 5, power 3887), Allfather's Vault F1 (Act 5, power 3898).",
+		"Oathfang, 0.1%, in Allfather's Vault F2 (Act 5, power 3887).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61607$,
 		"Tier 6 Empyrean unique",
-		"The Coldest Guest, 1.5%, in Rimeholt Asunder (Act 5, power 4216), The Reckoning Ring (Act 4).";
+		"The Coldest Guest, 1.5%, in Rimeholt Asunder (Act 5, power 4217), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61608$,
 		"Tier 6 Empyrean unique",
-		"The Armsbearer, 1.5%, in Allfather's Vault F1 (Act 5, power 3897), The Reckoning Ring (Act 4).";
+		"The Armsbearer, 1.5%, in Allfather's Vault F1 (Act 5, power 3898), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61609$,
 		"Tier 6 Empyrean unique",
 		"The Seat-Taker, 1.5%, in The Reckoning Ring (Act 4).";
@@ -6211,132 +6218,132 @@ OnInit:
 	setarray $@Hunt_61631$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
-		"Cinder Hoop, 0.1%, in The Forge's Heart (Act 5, power 5269).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
+		"Cinder Hoop, 0.1%, in The Forge's Heart (Act 5, power 5270).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61632$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
-		"Forge Hand, 0.1%, in The Unlit Forge (Act 5, power 4092).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
+		"Forge Hand, 0.1%, in The Unlit Forge (Act 5, power 4093).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61633$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
 		"Slain Warlock, 0.1%, in The Restless Hall (Act 5, power 4119).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61634$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
 		"Slain Warlock, 0.1%, in The Restless Hall (Act 5, power 4119).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61635$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
-		"Nameless Bow, 0.1%, in The Unlit Forge (Act 5, power 4092).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
+		"Nameless Bow, 0.1%, in The Unlit Forge (Act 5, power 4093).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61636$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
 		"Slain Warlock, 0.1%, in The Restless Hall (Act 5, power 4119).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61637$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
-		"Walking Crucible, 0.1%, in The Forge's Heart (Act 5, power 5269).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
+		"Walking Crucible, 0.1%, in The Forge's Heart (Act 5, power 5270).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61638$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
-		"Cinder Hoop, 0.1%, in The Forge's Heart (Act 5, power 5269).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
+		"Cinder Hoop, 0.1%, in The Forge's Heart (Act 5, power 5270).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61639$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
-		"Forge Hand, 0.1%, in The Unlit Forge (Act 5, power 4092).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
+		"Forge Hand, 0.1%, in The Unlit Forge (Act 5, power 4093).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61640$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
-		"Forge Hand, 0.1%, in The Unlit Forge (Act 5, power 4092).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
+		"Forge Hand, 0.1%, in The Unlit Forge (Act 5, power 4093).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61641$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
-		"Coalpaw, 0.1%, in The Forge's Heart (Act 5, power 5269).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
+		"Coalpaw, 0.1%, in The Forge's Heart (Act 5, power 5270).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61642$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
-		"Coalpaw, 0.1%, in The Forge's Heart (Act 5, power 5269).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
+		"Coalpaw, 0.1%, in The Forge's Heart (Act 5, power 5270).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61643$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
-		"Walking Crucible, 0.1%, in The Forge's Heart (Act 5, power 5269).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
+		"Walking Crucible, 0.1%, in The Forge's Heart (Act 5, power 5270).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61644$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
-		"Walking Crucible, 0.1%, in The Forge's Heart (Act 5, power 5269).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
+		"Walking Crucible, 0.1%, in The Forge's Heart (Act 5, power 5270).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61645$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
-		"Walking Crucible, 0.1%, in The Forge's Heart (Act 5, power 5269).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
+		"Walking Crucible, 0.1%, in The Forge's Heart (Act 5, power 5270).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61646$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
-		"Nameless Bow, 0.1%, in The Unlit Forge (Act 5, power 4092).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
+		"Nameless Bow, 0.1%, in The Unlit Forge (Act 5, power 4093).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61647$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
-		"Cinder Hoop, 0.1%, in The Forge's Heart (Act 5, power 5269).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
+		"Cinder Hoop, 0.1%, in The Forge's Heart (Act 5, power 5270).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61648$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
 		"Slain Warlock, 0.1%, in The Restless Hall (Act 5, power 4119).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61649$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
-		"Nameless Bow, 0.1%, in The Unlit Forge (Act 5, power 4092).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
+		"Nameless Bow, 0.1%, in The Unlit Forge (Act 5, power 4093).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61650$,
 		"Tier 6 Empyrean unique",
 		"Any monster of level 185 and up.",
-		"Easiest: The Unlit Forge (Act 5, power 4092), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5269).",
-		"Coalpaw, 0.1%, in The Forge's Heart (Act 5, power 5269).",
+		"Easiest: The Unlit Forge (Act 5, power 4093), The Restless Hall (Act 5, power 4119), The Forge's Heart (Act 5, power 5270).",
+		"Coalpaw, 0.1%, in The Forge's Heart (Act 5, power 5270).",
 		"Also in the Cash Shop for 600 Marks.";
 	setarray $@Hunt_61651$,
 		"Tier 6 Empyrean unique",
-		"Piecework, 1.5%, in The Unlit Forge (Act 5, power 4092), The Reckoning Ring (Act 4).";
+		"Piecework, 1.5%, in The Unlit Forge (Act 5, power 4093), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61652$,
 		"Tier 6 Empyrean unique",
 		"The Third Bench, 1.5%, in The Restless Hall (Act 5, power 4119), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61653$,
 		"Tier 6 Empyrean unique",
-		"The Last Order, 1.5%, in The Forge's Heart (Act 5, power 5269), The Reckoning Ring (Act 4).";
+		"The Last Order, 1.5%, in The Forge's Heart (Act 5, power 5270), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61654$,
 		"Tier 6 Empyrean unique",
 		"Gran Papilia, 2%, in the Water Garden.";
@@ -6356,6 +6363,21 @@ OnInit:
 	setarray $@Hunt_61660$,
 		"Tier 4 Legendary unique",
 		"Briarking Hob, 1%, in The Briarwood (Act 3, power 1114).";
+	setarray $@Hunt_61661$,
+		"Tier 4 Legendary unique",
+		"Elder Rootworm, 2%, in The Rootdeep F1 (Act 3, power 896).";
+	setarray $@Hunt_61662$,
+		"Tier 4 Legendary unique",
+		"Grave Collector, 2%, in The Rootdeep F2 (Act 3, power 962).";
+	setarray $@Hunt_61663$,
+		"Tier 4 Legendary unique",
+		"Rotheart, 1.5%, in The Rootdeep F2 (Act 3, power 962).";
+	setarray $@Hunt_61664$,
+		"Tier 3 Heroic unique";
+	setarray $@Hunt_61665$,
+		"Tier 4 Legendary unique";
+	setarray $@Hunt_61666$,
+		"Tier 4 Legendary unique";
 	setarray $@Hunt_62001$,
 		"Tier 1 Wayfarer set piece",
 		"Any monster of level 1 to 40.",
@@ -6379,7 +6401,7 @@ OnInit:
 	setarray $@Hunt_62005$,
 		"Tier 2 Veteran set piece",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62006$,
 		"Tier 4 Legendary set piece",
@@ -6399,32 +6421,32 @@ OnInit:
 	setarray $@Hunt_62009$,
 		"Tier 2 Veteran set piece",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62010$,
 		"Tier 2 Veteran set piece",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62011$,
 		"Tier 2 Veteran set piece",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62012$,
 		"Tier 2 Veteran set piece",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62013$,
 		"Tier 2 Veteran set piece",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62014$,
 		"Tier 2 Veteran set piece",
 		"Any monster of level 30 to 60.",
-		"Easiest: Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F1 (Act 1, power 457), Memory Rift: Ant Hell F2 (Act 1, power 510).",
+		"Easiest: Memory Rift: Ant Hell F1 (Act 1, power 456), Memory Rift: Fortress Saint Darmain (East) (Act 1, power 456), Memory Rift: Ant Hell F2 (Act 1, power 510).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62015$,
 		"Tier 2 Veteran set piece",
@@ -6509,42 +6531,42 @@ OnInit:
 	setarray $@Hunt_62031$,
 		"Tier 3 Heroic set piece",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_62032$,
 		"Tier 3 Heroic set piece",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_62033$,
 		"Tier 3 Heroic set piece",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_62034$,
 		"Tier 3 Heroic set piece",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_62035$,
 		"Tier 3 Heroic set piece",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_62036$,
 		"Tier 3 Heroic set piece",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_62037$,
 		"Tier 3 Heroic set piece",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_62038$,
 		"Tier 3 Heroic set piece",
 		"Any monster of level 50 to 80.",
-		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).",
+		"Easiest: Memory Rift: Payon Cave F4 (Act 1, power 646), Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).",
 		"Also in the Cash Shop for 300 Marks.";
 	setarray $@Hunt_62039$,
 		"Tier 4 Legendary set piece",
@@ -6589,62 +6611,62 @@ OnInit:
 	setarray $@Hunt_62047$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
-		"Easiest: Stormtide Coast (Act 3, power 2988), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
+		"Easiest: Stormtide Coast (Act 3, power 2989), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62048$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
-		"Easiest: Stormtide Coast (Act 3, power 2988), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
+		"Easiest: Stormtide Coast (Act 3, power 2989), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62049$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
-		"Easiest: Stormtide Coast (Act 3, power 2988), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
+		"Easiest: Stormtide Coast (Act 3, power 2989), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62050$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
-		"Easiest: Stormtide Coast (Act 3, power 2988), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
+		"Easiest: Stormtide Coast (Act 3, power 2989), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62051$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
-		"Easiest: Stormtide Coast (Act 3, power 2988), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
+		"Easiest: Stormtide Coast (Act 3, power 2989), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62052$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
-		"Easiest: Stormtide Coast (Act 3, power 2988), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
+		"Easiest: Stormtide Coast (Act 3, power 2989), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62053$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
-		"Easiest: Stormtide Coast (Act 3, power 2988), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
+		"Easiest: Stormtide Coast (Act 3, power 2989), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62054$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
-		"Easiest: Stormtide Coast (Act 3, power 2988), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
+		"Easiest: Stormtide Coast (Act 3, power 2989), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62055$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
-		"Easiest: Stormtide Coast (Act 3, power 2988), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
+		"Easiest: Stormtide Coast (Act 3, power 2989), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62056$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
-		"Easiest: Stormtide Coast (Act 3, power 2988), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
+		"Easiest: Stormtide Coast (Act 3, power 2989), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62057$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
-		"Easiest: Stormtide Coast (Act 3, power 2988), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
+		"Easiest: Stormtide Coast (Act 3, power 2989), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62058$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
-		"Easiest: Stormtide Coast (Act 3, power 2988), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
+		"Easiest: Stormtide Coast (Act 3, power 2989), Memory Rift: Manuk Field 2 (Act 5, power 3003), Rotmire Mangrove (Act 3, power 3043).",
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_63001$,
 		"Card",
@@ -7155,19 +7177,19 @@ OnInit:
 		"Einherjar Warlord, 0.1%, in Einherjar Forge (Act 5, power 2037).";
 	setarray $@Hunt_63171$,
 		"Card",
-		"Ember Boar, 0.1%, in Emberfall Road (Act 1, power 2291).";
+		"Ember Boar, 0.1%, in Emberfall Road (Act 1, power 2292).";
 	setarray $@Hunt_63172$,
 		"Card",
-		"Slagback Beetle, 0.1%, in Emberfall Road (Act 1, power 2291).";
+		"Slagback Beetle, 0.1%, in Emberfall Road (Act 1, power 2292).";
 	setarray $@Hunt_63173$,
 		"Card",
-		"Cinderwasp, 0.1%, in Emberfall Road (Act 1, power 2291), Forgefall Crater (Act 1, power 2441).";
+		"Cinderwasp, 0.1%, in Emberfall Road (Act 1, power 2292), Forgefall Crater (Act 1, power 2442).";
 	setarray $@Hunt_63174$,
 		"Card",
-		"Scorched Ape, 0.1%, in Emberfall Road (Act 1, power 2291).";
+		"Scorched Ape, 0.1%, in Emberfall Road (Act 1, power 2292).";
 	setarray $@Hunt_63175$,
 		"Card",
-		"Unfinished Einherjar, 0.1%, in Emberfall Road (Act 1, power 2291), Forgefall Crater (Act 1, power 2441).";
+		"Unfinished Einherjar, 0.1%, in Emberfall Road (Act 1, power 2292), Forgefall Crater (Act 1, power 2442).";
 	setarray $@Hunt_63176$,
 		"Card",
 		"Soulcap, 0.1%, in Emberfall Hollow (Act 1, power 2485).";
@@ -7176,97 +7198,97 @@ OnInit:
 		"Kindlefly, 0.1%, in Emberfall Hollow (Act 1, power 2485).";
 	setarray $@Hunt_63178$,
 		"Card",
-		"Coal Roach, 0.1%, in Forgefall Crater (Act 1, power 2441), Emberfall Hollow (Act 1, power 2485).";
+		"Coal Roach, 0.1%, in Forgefall Crater (Act 1, power 2442), Emberfall Hollow (Act 1, power 2485).";
 	setarray $@Hunt_63179$,
 		"Card",
 		"Blazeroot, 0.1%, in Emberfall Hollow (Act 1, power 2485).";
 	setarray $@Hunt_63180$,
 		"Card",
-		"Unfinished Archer, 0.1%, in Forgefall Crater (Act 1, power 2441).";
+		"Unfinished Archer, 0.1%, in Forgefall Crater (Act 1, power 2442).";
 	setarray $@Hunt_63181$,
 		"Card",
-		"Molten Hare, 0.1%, in Emberfall Road (Act 1, power 2291).";
+		"Molten Hare, 0.1%, in Emberfall Road (Act 1, power 2292).";
 	setarray $@Hunt_63182$,
 		"Card",
-		"Slag Tusker, 0.5%, in Emberfall Road (Act 1, power 2291), The Reckoning Ring (Act 4).";
+		"Slag Tusker, 0.5%, in Emberfall Road (Act 1, power 2292), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63183$,
 		"Card",
-		"Emberweaver, 0.5%, in Emberfall Road (Act 1, power 2291), The Reckoning Ring (Act 4).";
+		"Emberweaver, 0.5%, in Emberfall Road (Act 1, power 2292), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63184$,
 		"Card",
 		"Cinderdrop, 0.1%, in Emberfall Hollow (Act 1, power 2485).";
 	setarray $@Hunt_63185$,
 		"Card",
-		"Ashwing, 0.1%, in Forgefall Crater (Act 1, power 2441), The Reckoning Ring (Act 4).";
+		"Ashwing, 0.1%, in Forgefall Crater (Act 1, power 2442), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63186$,
 		"Card",
 		"Kindled Queen, 0.5%, in Emberfall Hollow (Act 1, power 2485), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63187$,
 		"Card",
-		"Heartfire, 0.5%, in Forgefall Crater (Act 1, power 2441), The Reckoning Ring (Act 4).";
+		"Heartfire, 0.5%, in Forgefall Crater (Act 1, power 2442), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63188$,
 		"Card",
-		"Glassback Crawler, 0.1%, in Glassrain Flats (Act 2, power 2584).";
+		"Glassback Crawler, 0.1%, in Glassrain Flats (Act 2, power 2585).";
 	setarray $@Hunt_63189$,
 		"Card",
-		"Glassfire Salamander, 0.1%, in Glassrain Flats (Act 2, power 2584).";
+		"Glassfire Salamander, 0.1%, in Glassrain Flats (Act 2, power 2585).";
 	setarray $@Hunt_63190$,
 		"Card",
-		"Shardaxe Kobold, 0.1%, in Glassrain Flats (Act 2, power 2584).";
+		"Shardaxe Kobold, 0.1%, in Glassrain Flats (Act 2, power 2585).";
 	setarray $@Hunt_63191$,
 		"Card",
-		"Prism Moth, 0.1%, in Glassrain Flats (Act 2, power 2584).";
+		"Prism Moth, 0.1%, in Glassrain Flats (Act 2, power 2585).";
 	setarray $@Hunt_63192$,
 		"Card",
-		"Mirage Caller, 0.1%, in Glassrain Flats (Act 2, power 2584).";
+		"Mirage Caller, 0.1%, in Glassrain Flats (Act 2, power 2585).";
 	setarray $@Hunt_63193$,
 		"Card",
-		"Shardmane Wolf, 0.1%, in Glasstorm Wastes (Act 2, power 3354).";
+		"Shardmane Wolf, 0.1%, in Glasstorm Wastes (Act 2, power 3355).";
 	setarray $@Hunt_63194$,
 		"Card",
-		"Tempest Eye, 0.1%, in Glasstorm Wastes (Act 2, power 3354).";
+		"Tempest Eye, 0.1%, in Glasstorm Wastes (Act 2, power 3355).";
 	setarray $@Hunt_63195$,
 		"Card",
-		"Shardwing Gargoyle, 0.1%, in Glasstorm Wastes (Act 2, power 3354).";
+		"Shardwing Gargoyle, 0.1%, in Glasstorm Wastes (Act 2, power 3355).";
 	setarray $@Hunt_63196$,
 		"Card",
-		"Glass Wanderer, 0.1%, in Glasstorm Wastes (Act 2, power 3354).";
+		"Glass Wanderer, 0.1%, in Glasstorm Wastes (Act 2, power 3355).";
 	setarray $@Hunt_63197$,
 		"Card",
-		"Whirling Shard, 0.1%, in Glasstorm Wastes (Act 2, power 3354).";
+		"Whirling Shard, 0.1%, in Glasstorm Wastes (Act 2, power 3355).";
 	setarray $@Hunt_63198$,
 		"Card",
-		"Sunfire Scarab, 0.1%, in Glassrain Flats (Act 2, power 2584).";
+		"Sunfire Scarab, 0.1%, in Glassrain Flats (Act 2, power 2585).";
 	setarray $@Hunt_63199$,
 		"Card",
-		"Glasshide Mammoth, 0.1%, in Glassrain Flats (Act 2, power 2584), The Reckoning Ring (Act 4).";
+		"Glasshide Mammoth, 0.1%, in Glassrain Flats (Act 2, power 2585), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63200$,
 		"Card",
-		"Glassmaw, 0.5%, in Glassrain Flats (Act 2, power 2584), The Reckoning Ring (Act 4).";
+		"Glassmaw, 0.5%, in Glassrain Flats (Act 2, power 2585), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63201$,
 		"Card",
-		"Squall Wisp, 0.1%, in Glasstorm Wastes (Act 2, power 3354).";
+		"Squall Wisp, 0.1%, in Glasstorm Wastes (Act 2, power 3355).";
 	setarray $@Hunt_63202$,
 		"Card",
-		"Old Stormfang, 0.1%, in Glasstorm Wastes (Act 2, power 3354), The Reckoning Ring (Act 4).";
+		"Old Stormfang, 0.1%, in Glasstorm Wastes (Act 2, power 3355), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63203$,
 		"Card",
-		"Glasstorm Serpent, 0.5%, in Glasstorm Wastes (Act 2, power 3354), The Reckoning Ring (Act 4).";
+		"Glasstorm Serpent, 0.5%, in Glasstorm Wastes (Act 2, power 3355), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63204$,
 		"Card",
-		"Woken Legionnaire, 0.1%, in The Sealed Tomb (Act 2, power 3068).";
+		"Woken Legionnaire, 0.1%, in The Sealed Tomb (Act 2, power 3069).";
 	setarray $@Hunt_63205$,
 		"Card",
-		"Glass-Bound Mummy, 0.1%, in The Sealed Tomb (Act 2, power 3068).";
+		"Glass-Bound Mummy, 0.1%, in The Sealed Tomb (Act 2, power 3069).";
 	setarray $@Hunt_63206$,
 		"Card",
-		"Tomb Seer, 0.1%, in The Sealed Tomb (Act 2, power 3068).";
+		"Tomb Seer, 0.1%, in The Sealed Tomb (Act 2, power 3069).";
 	setarray $@Hunt_63207$,
 		"Card",
-		"Obsidian Sentinel, 0.1%, in The Sealed Tomb (Act 2, power 3068).";
+		"Obsidian Sentinel, 0.1%, in The Sealed Tomb (Act 2, power 3069).";
 	setarray $@Hunt_63208$,
 		"Card",
-		"The Sealed King, 0.5%, in The Sealed Tomb (Act 2, power 3068), The Reckoning Ring (Act 4).";
+		"The Sealed King, 0.5%, in The Sealed Tomb (Act 2, power 3069), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63209$,
 		"Card",
 		"Mire Nepenthes, 0.1%, in Rotmire Mangrove (Act 3, power 3043).";
@@ -7284,19 +7306,19 @@ OnInit:
 		"Bog Wraith, 0.1%, in Rotmire Mangrove (Act 3, power 3043).";
 	setarray $@Hunt_63214$,
 		"Card",
-		"Tideborn Kapha, 0.1%, in Stormtide Coast (Act 3, power 2988).";
+		"Tideborn Kapha, 0.1%, in Stormtide Coast (Act 3, power 2989).";
 	setarray $@Hunt_63215$,
 		"Card",
-		"Brine Siren, 0.1%, in Stormtide Coast (Act 3, power 2988).";
+		"Brine Siren, 0.1%, in Stormtide Coast (Act 3, power 2989).";
 	setarray $@Hunt_63216$,
 		"Card",
-		"Reef Swordfish, 0.1%, in Stormtide Coast (Act 3, power 2988).";
+		"Reef Swordfish, 0.1%, in Stormtide Coast (Act 3, power 2989).";
 	setarray $@Hunt_63217$,
 		"Card",
-		"Drowned Bowman, 0.1%, in Stormtide Coast (Act 3, power 2988).";
+		"Drowned Bowman, 0.1%, in Stormtide Coast (Act 3, power 2989).";
 	setarray $@Hunt_63218$,
 		"Card",
-		"Coralback Crab, 0.1%, in Stormtide Coast (Act 3, power 2988).";
+		"Coralback Crab, 0.1%, in Stormtide Coast (Act 3, power 2989).";
 	setarray $@Hunt_63219$,
 		"Card",
 		"Pack Leader, 0.5%, in Wolfrun Hills (Act 1, power 432).";
@@ -7305,7 +7327,7 @@ OnInit:
 		"Giant Dragonfly, 0.5%, in Moonlit Hollows F1 (Act 1, power 548).";
 	setarray $@Hunt_63221$,
 		"Card",
-		"Moonlit Lady, 2%, in Moonlit Hollows F4 (Act 1, power 752).";
+		"Moonlit Lady, 2%, in Moonlit Hollows F4 (Act 1, power 751).";
 	setarray $@Hunt_63222$,
 		"Card",
 		"Mangrove Dryad, 0.1%, in Rotmire Mangrove (Act 3, power 3043).";
@@ -7317,13 +7339,13 @@ OnInit:
 		"Drowned Banyan, 0.5%, in Rotmire Mangrove (Act 3, power 3043), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63225$,
 		"Card",
-		"Stormcaller Squid, 0.1%, in Stormtide Coast (Act 3, power 2988).";
+		"Stormcaller Squid, 0.1%, in Stormtide Coast (Act 3, power 2989).";
 	setarray $@Hunt_63226$,
 		"Card",
-		"Ironclaw, 0.1%, in Stormtide Coast (Act 3, power 2988), The Reckoning Ring (Act 4).";
+		"Ironclaw, 0.1%, in Stormtide Coast (Act 3, power 2989), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63227$,
 		"Card",
-		"Keelbreaker, 0.5%, in Stormtide Coast (Act 3, power 2988), The Reckoning Ring (Act 4).";
+		"Keelbreaker, 0.5%, in Stormtide Coast (Act 3, power 2989), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63228$,
 		"Card",
 		"Drowned Templar, 0.1%, in The Coral Sanctum (Act 3, power 3563).";
@@ -7404,22 +7426,22 @@ OnInit:
 		"Thrice-Hanged Jack, 0.5%, in Wakeful Heath (Act 4, power 3642), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63255$,
 		"Card",
-		"Clinging Shade, 0.1%, in Burdened Fields (Act 4, power 3804).";
+		"Clinging Shade, 0.1%, in Burdened Fields (Act 4, power 3805).";
 	setarray $@Hunt_63256$,
 		"Card",
-		"Mourning Imp, 0.1%, in Burdened Fields (Act 4, power 3804).";
+		"Mourning Imp, 0.1%, in Burdened Fields (Act 4, power 3805).";
 	setarray $@Hunt_63257$,
 		"Card",
-		"Grief-Eater, 0.1%, in Burdened Fields (Act 4, power 3804).";
+		"Grief-Eater, 0.1%, in Burdened Fields (Act 4, power 3805).";
 	setarray $@Hunt_63258$,
 		"Card",
-		"Driverless Courser, 0.1%, in Burdened Fields (Act 4, power 3804).";
+		"Driverless Courser, 0.1%, in Burdened Fields (Act 4, power 3805).";
 	setarray $@Hunt_63259$,
 		"Card",
-		"Pale Keener, 0.1%, in Burdened Fields (Act 4, power 3804).";
+		"Pale Keener, 0.1%, in Burdened Fields (Act 4, power 3805).";
 	setarray $@Hunt_63260$,
 		"Card",
-		"The Toll-Taker, 0.5%, in Burdened Fields (Act 4, power 3804), The Reckoning Ring (Act 4).";
+		"The Toll-Taker, 0.5%, in Burdened Fields (Act 4, power 3805), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63261$,
 		"Card",
 		"Sandsworn Blade, 0.1%, in Listening Shore (Act 4, power 3857).";
@@ -7440,58 +7462,58 @@ OnInit:
 		"Captain Hark, 0.5%, in Listening Shore (Act 4, power 3857), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63267$,
 		"Card",
-		"Burning Debt, 0.1%, in Pale Crypt F1 (Act 4, power 3842).";
+		"Burning Debt, 0.1%, in Pale Crypt F1 (Act 4, power 3843).";
 	setarray $@Hunt_63268$,
 		"Card",
-		"Grinning Lackey, 0.1%, in Pale Crypt F1 (Act 4, power 3842).";
+		"Grinning Lackey, 0.1%, in Pale Crypt F1 (Act 4, power 3843).";
 	setarray $@Hunt_63269$,
 		"Card",
-		"Candle Reader, 0.1%, in Pale Crypt F1 (Act 4, power 3842).";
+		"Candle Reader, 0.1%, in Pale Crypt F1 (Act 4, power 3843).";
 	setarray $@Hunt_63270$,
 		"Card",
-		"Crypt Bailiff, 0.1%, in Pale Crypt F1 (Act 4, power 3842).";
+		"Crypt Bailiff, 0.1%, in Pale Crypt F1 (Act 4, power 3843).";
 	setarray $@Hunt_63271$,
 		"Card",
-		"Headless Usher, 0.1%, in Pale Crypt F1 (Act 4, power 3842).";
+		"Headless Usher, 0.1%, in Pale Crypt F1 (Act 4, power 3843).";
 	setarray $@Hunt_63272$,
 		"Card",
-		"The Black Broker, 0.5%, in Pale Crypt F1 (Act 4, power 3842), The Reckoning Ring (Act 4).";
+		"The Black Broker, 0.5%, in Pale Crypt F1 (Act 4, power 3843), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63273$,
 		"Card",
-		"Pardoned Pilgrim, 0.1%, in Pale Crypt F2 (Act 4, power 3956).";
+		"Pardoned Pilgrim, 0.1%, in Pale Crypt F2 (Act 4, power 3957).";
 	setarray $@Hunt_63274$,
 		"Card",
-		"Pardoned Chorister, 0.1%, in Pale Crypt F2 (Act 4, power 3956).";
+		"Pardoned Chorister, 0.1%, in Pale Crypt F2 (Act 4, power 3957).";
 	setarray $@Hunt_63275$,
 		"Card",
-		"Pardoned Blade, 0.1%, in Pale Crypt F2 (Act 4, power 3956).";
+		"Pardoned Blade, 0.1%, in Pale Crypt F2 (Act 4, power 3957).";
 	setarray $@Hunt_63276$,
 		"Card",
-		"Condemned Pair, 0.1%, in Pale Crypt F2 (Act 4, power 3956).";
+		"Condemned Pair, 0.1%, in Pale Crypt F2 (Act 4, power 3957).";
 	setarray $@Hunt_63277$,
 		"Card",
-		"Condemned Butcher, 0.1%, in Pale Crypt F2 (Act 4, power 3956).";
+		"Condemned Butcher, 0.1%, in Pale Crypt F2 (Act 4, power 3957).";
 	setarray $@Hunt_63278$,
 		"Card",
-		"The False Chooser, 0.5%, in Pale Crypt F2 (Act 4, power 3956), The Reckoning Ring (Act 4).";
+		"The False Chooser, 0.5%, in Pale Crypt F2 (Act 4, power 3957), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63280$,
 		"Card",
-		"Cloudmane Cub, 0.1%, in Windscar Adrift (Act 5, power 4079).";
+		"Cloudmane Cub, 0.1%, in Windscar Adrift (Act 5, power 4080).";
 	setarray $@Hunt_63281$,
 		"Card",
-		"Driftpetal Moth, 0.1%, in Windscar Adrift (Act 5, power 4079).";
+		"Driftpetal Moth, 0.1%, in Windscar Adrift (Act 5, power 4080).";
 	setarray $@Hunt_63282$,
 		"Card",
-		"Updraft Heron, 0.1%, in Windscar Adrift (Act 5, power 4079).";
+		"Updraft Heron, 0.1%, in Windscar Adrift (Act 5, power 4080).";
 	setarray $@Hunt_63283$,
 		"Card",
-		"Skymare, 0.1%, in Windscar Adrift (Act 5, power 4079).";
+		"Skymare, 0.1%, in Windscar Adrift (Act 5, power 4080).";
 	setarray $@Hunt_63284$,
 		"Card",
-		"Brinkhorn Ram, 0.1%, in Windscar Adrift (Act 5, power 4079).";
+		"Brinkhorn Ram, 0.1%, in Windscar Adrift (Act 5, power 4080).";
 	setarray $@Hunt_63285$,
 		"Card",
-		"The Unmoored, 0.5%, in Windscar Adrift (Act 5, power 4079), The Reckoning Ring (Act 4).";
+		"The Unmoored, 0.5%, in Windscar Adrift (Act 5, power 4080), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63286$,
 		"Card",
 		"Boltfeather, 0.1%, in Cloudbreak Coil (Act 5, power 4114).";
@@ -7515,79 +7537,79 @@ OnInit:
 		"Hollowhorn, 0.5%, in Cloudbreak Coil (Act 5, power 4114), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63293$,
 		"Card",
-		"Frostfoal, 0.1%, in Rimeholt Asunder (Act 5, power 4216).";
+		"Frostfoal, 0.1%, in Rimeholt Asunder (Act 5, power 4217).";
 	setarray $@Hunt_63294$,
 		"Card",
-		"Glimmerdrift, 0.1%, in Rimeholt Asunder (Act 5, power 4216).";
+		"Glimmerdrift, 0.1%, in Rimeholt Asunder (Act 5, power 4217).";
 	setarray $@Hunt_63295$,
 		"Card",
-		"Hoarhorn, 0.1%, in Rimeholt Asunder (Act 5, power 4216).";
+		"Hoarhorn, 0.1%, in Rimeholt Asunder (Act 5, power 4217).";
 	setarray $@Hunt_63296$,
 		"Card",
-		"Snowbell Angler, 0.1%, in Rimeholt Asunder (Act 5, power 4216).";
+		"Snowbell Angler, 0.1%, in Rimeholt Asunder (Act 5, power 4217).";
 	setarray $@Hunt_63297$,
 		"Card",
-		"Avalanche Ape, 0.1%, in Rimeholt Asunder (Act 5, power 4216).";
+		"Avalanche Ape, 0.1%, in Rimeholt Asunder (Act 5, power 4217).";
 	setarray $@Hunt_63298$,
 		"Card",
-		"The Coldest Guest, 0.5%, in Rimeholt Asunder (Act 5, power 4216), The Reckoning Ring (Act 4).";
+		"The Coldest Guest, 0.5%, in Rimeholt Asunder (Act 5, power 4217), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63299$,
 		"Card",
-		"Vault Pilferer, 0.1%, in Allfather's Vault F1 (Act 5, power 3897).";
+		"Vault Pilferer, 0.1%, in Allfather's Vault F1 (Act 5, power 3898).";
 	setarray $@Hunt_63300$,
 		"Card",
-		"Gnashing Heirloom, 0.1%, in Allfather's Vault F1 (Act 5, power 3897).";
+		"Gnashing Heirloom, 0.1%, in Allfather's Vault F1 (Act 5, power 3898).";
 	setarray $@Hunt_63301$,
 		"Card",
-		"Keyhole Sentry, 0.1%, in Allfather's Vault F1 (Act 5, power 3897).";
+		"Keyhole Sentry, 0.1%, in Allfather's Vault F1 (Act 5, power 3898).";
 	setarray $@Hunt_63302$,
 		"Card",
-		"Gluttonous Coffer, 0.1%, in Allfather's Vault F1 (Act 5, power 3897).";
+		"Gluttonous Coffer, 0.1%, in Allfather's Vault F1 (Act 5, power 3898).";
 	setarray $@Hunt_63303$,
 		"Card",
-		"Halberd Reeve, 0.1%, in Allfather's Vault F1 (Act 5, power 3897).";
+		"Halberd Reeve, 0.1%, in Allfather's Vault F1 (Act 5, power 3898).";
 	setarray $@Hunt_63304$,
 		"Card",
-		"The Armsbearer, 0.5%, in Allfather's Vault F1 (Act 5, power 3897), The Reckoning Ring (Act 4).";
+		"The Armsbearer, 0.5%, in Allfather's Vault F1 (Act 5, power 3898), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63305$,
 		"Card",
-		"Dying Star, 0.1%, in Allfather's Vault F2 (Act 5, power 3886).";
+		"Dying Star, 0.1%, in Allfather's Vault F2 (Act 5, power 3887).";
 	setarray $@Hunt_63306$,
 		"Card",
-		"Hearsay Raven, 0.1%, in Allfather's Vault F2 (Act 5, power 3886).";
+		"Hearsay Raven, 0.1%, in Allfather's Vault F2 (Act 5, power 3887).";
 	setarray $@Hunt_63307$,
 		"Card",
-		"Runewheel, 0.1%, in Allfather's Vault F2 (Act 5, power 3886).";
+		"Runewheel, 0.1%, in Allfather's Vault F2 (Act 5, power 3887).";
 	setarray $@Hunt_63308$,
 		"Card",
-		"Unread Fate, 0.1%, in Allfather's Vault F2 (Act 5, power 3886).";
+		"Unread Fate, 0.1%, in Allfather's Vault F2 (Act 5, power 3887).";
 	setarray $@Hunt_63309$,
 		"Card",
-		"Oathfang, 0.1%, in Allfather's Vault F2 (Act 5, power 3886).";
+		"Oathfang, 0.1%, in Allfather's Vault F2 (Act 5, power 3887).";
 	setarray $@Hunt_63310$,
 		"Card",
 		"The Seat-Taker, 0.5%, in The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63312$,
 		"Card",
-		"Nameless Blade, 0.1%, in The Unlit Forge (Act 5, power 4092).";
+		"Nameless Blade, 0.1%, in The Unlit Forge (Act 5, power 4093).";
 	setarray $@Hunt_63313$,
 		"Card",
-		"Nameless Hammer, 0.1%, in The Unlit Forge (Act 5, power 4092).";
+		"Nameless Hammer, 0.1%, in The Unlit Forge (Act 5, power 4093).";
 	setarray $@Hunt_63314$,
 		"Card",
-		"Nameless Bow, 0.1%, in The Unlit Forge (Act 5, power 4092).";
+		"Nameless Bow, 0.1%, in The Unlit Forge (Act 5, power 4093).";
 	setarray $@Hunt_63315$,
 		"Card",
-		"Nameless Flask, 0.1%, in The Unlit Forge (Act 5, power 4092).";
+		"Nameless Flask, 0.1%, in The Unlit Forge (Act 5, power 4093).";
 	setarray $@Hunt_63316$,
 		"Card",
-		"Nameless Shield, 0.1%, in The Unlit Forge (Act 5, power 4092).";
+		"Nameless Shield, 0.1%, in The Unlit Forge (Act 5, power 4093).";
 	setarray $@Hunt_63317$,
 		"Card",
-		"Forge Hand, 0.1%, in The Unlit Forge (Act 5, power 4092).";
+		"Forge Hand, 0.1%, in The Unlit Forge (Act 5, power 4093).";
 	setarray $@Hunt_63318$,
 		"Card",
-		"Piecework, 0.5%, in The Unlit Forge (Act 5, power 4092), The Reckoning Ring (Act 4).";
+		"Piecework, 0.5%, in The Unlit Forge (Act 5, power 4093), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63319$,
 		"Card",
 		"Slain Templar, 0.1%, in The Restless Hall (Act 5, power 4119).";
@@ -7611,25 +7633,25 @@ OnInit:
 		"The Third Bench, 0.5%, in The Restless Hall (Act 5, power 4119), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63326$,
 		"Card",
-		"Misforged Reaver, 0.1%, in The Forge's Heart (Act 5, power 5269).";
+		"Misforged Reaver, 0.1%, in The Forge's Heart (Act 5, power 5270).";
 	setarray $@Hunt_63327$,
 		"Card",
-		"Misforged Flenser, 0.1%, in The Forge's Heart (Act 5, power 5269).";
+		"Misforged Flenser, 0.1%, in The Forge's Heart (Act 5, power 5270).";
 	setarray $@Hunt_63328$,
 		"Card",
-		"Cinder Hoop, 0.1%, in The Forge's Heart (Act 5, power 5269).";
+		"Cinder Hoop, 0.1%, in The Forge's Heart (Act 5, power 5270).";
 	setarray $@Hunt_63329$,
 		"Card",
-		"Misforged Maw, 0.1%, in The Forge's Heart (Act 5, power 5269).";
+		"Misforged Maw, 0.1%, in The Forge's Heart (Act 5, power 5270).";
 	setarray $@Hunt_63330$,
 		"Card",
-		"Coalpaw, 0.1%, in The Forge's Heart (Act 5, power 5269).";
+		"Coalpaw, 0.1%, in The Forge's Heart (Act 5, power 5270).";
 	setarray $@Hunt_63331$,
 		"Card",
-		"Walking Crucible, 0.1%, in The Forge's Heart (Act 5, power 5269).";
+		"Walking Crucible, 0.1%, in The Forge's Heart (Act 5, power 5270).";
 	setarray $@Hunt_63332$,
 		"Card",
-		"The Last Order, 0.5%, in The Forge's Heart (Act 5, power 5269), The Reckoning Ring (Act 4).";
+		"The Last Order, 0.5%, in The Forge's Heart (Act 5, power 5270), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63333$,
 		"Card",
 		"Spirewing, 0.5%, in Whistling Spires (Act 2, power 636).";
@@ -7654,6 +7676,9 @@ OnInit:
 	setarray $@Hunt_63341$,
 		"Card",
 		"Briarking Hob, 0.5%, in The Briarwood (Act 3, power 1114).";
+	setarray $@Hunt_63342$,
+		"Card",
+		"Heartrot Leech, 0.1%, in The Rootdeep F2 (Act 3, power 962).";
 	setarray $@Hunt_63786$,
 		"Card",
 		"Withered Willow, 0.1%, in Haunted Woods (Act 1, power 578), Hangman's Grove (Act 1, power 594).";
@@ -7917,16 +7942,16 @@ OnInit:
 		"Chained Mourner, 0.1%, in Moonlit Hollows F2 (Act 1, power 536).";
 	setarray $@Hunt_63873$,
 		"Card",
-		"Moon Fox, 0.1%, in Moonlit Hollows F4 (Act 1, power 752).";
+		"Moon Fox, 0.1%, in Moonlit Hollows F4 (Act 1, power 751).";
 	setarray $@Hunt_63874$,
 		"Card",
-		"Foxfire, 0.1%, in Moonlit Hollows F4 (Act 1, power 752).";
+		"Foxfire, 0.1%, in Moonlit Hollows F4 (Act 1, power 751).";
 	setarray $@Hunt_63875$,
 		"Card",
-		"Masked Dancer, 0.1%, in Moonlit Hollows F4 (Act 1, power 752).";
+		"Masked Dancer, 0.1%, in Moonlit Hollows F4 (Act 1, power 751).";
 	setarray $@Hunt_63876$,
 		"Card",
-		"Lady's Sworn, 0.1%, in Moonlit Hollows F4 (Act 1, power 752).";
+		"Lady's Sworn, 0.1%, in Moonlit Hollows F4 (Act 1, power 751).";
 	setarray $@Hunt_63877$,
 		"Card",
 		"Deadeye Warden, 0.1%, in Moonlit Hollows F2 (Act 1, power 536).";
@@ -8163,19 +8188,19 @@ OnInit:
 		"Pharaoh's Shade, 0.5%, in Valley of Kings (Act 2, power 784).";
 	setarray $@Hunt_63955$,
 		"Card",
-		"Ember Wisp, 0.1%, in Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F1 (Act 2, power 908).";
+		"Ember Wisp, 0.1%, in Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F1 (Act 2, power 908).";
 	setarray $@Hunt_63956$,
 		"Card",
-		"Cinder Scorpion, 0.1%, in Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F1 (Act 2, power 908).";
+		"Cinder Scorpion, 0.1%, in Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F1 (Act 2, power 908).";
 	setarray $@Hunt_63957$,
 		"Card",
 		"Furnace Hound, 0.1%, in Sun King's Descent F1 (Act 2, power 908).";
 	setarray $@Hunt_63958$,
 		"Card",
-		"Sun Djinn, 0.1%, in Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).";
+		"Sun Djinn, 0.1%, in Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).";
 	setarray $@Hunt_63959$,
 		"Card",
-		"Ash Drake, 0.1%, in Sun King's Descent F2 (Act 2, power 761), Sun King's Descent F3 (Act 2, power 778).";
+		"Ash Drake, 0.1%, in Sun King's Descent F2 (Act 2, power 762), Sun King's Descent F3 (Act 2, power 778).";
 	setarray $@Hunt_63960$,
 		"Card",
 		"Pyre Spirit, 0.1%, in Sun King's Descent F3 (Act 2, power 778).";
@@ -8187,7 +8212,7 @@ OnInit:
 		"Magma Colossus, 0.1%, in Sun King's Descent F3 (Act 2, power 778).";
 	setarray $@Hunt_63963$,
 		"Card",
-		"Molten Salamander, 0.1%, in Sun King's Descent F2 (Act 2, power 761).";
+		"Molten Salamander, 0.1%, in Sun King's Descent F2 (Act 2, power 762).";
 	setarray $@Hunt_63964$,
 		"Card",
 		"Cinderhorn, 0.1%, in Sun King's Descent F3 (Act 2, power 778).";
@@ -8241,7 +8266,7 @@ OnInit:
 		"Blindroot Mole, 0.1%, in The Rootdeep F1 (Act 3, power 896).";
 	setarray $@Hunt_63981$,
 		"Card",
-		"Rot Nymph, 0.1%, in The Rootdeep F1 (Act 3, power 896), The Rootdeep F2 (Act 3, power 962).";
+		"Rot Nymph, 0.1%, in The Rootdeep F1 (Act 3, power 896).";
 	setarray $@Hunt_63982$,
 		"Card",
 		"Lost Digger, 0.1%, in The Rootdeep F2 (Act 3, power 962).";
@@ -8298,33 +8323,33 @@ OnInit:
 		"Blood Gnat, 0.1%, in Webwood (Act 3, power 1021).";
 	setarray $@Hunt_300001$,
 		"Card",
-		"Poisonous, 0.1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8109).";
+		"Poisonous, 0.1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8111).";
 	setarray $@Hunt_300002$,
 		"Card",
-		"Toxious, 0.1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8109).";
+		"Toxious, 0.1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8111).";
 	setarray $@Hunt_300003$,
 		"Card",
-		"White Porcellio, 0.1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8109).";
+		"White Porcellio, 0.1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8111).";
 	setarray $@Hunt_300004$,
 		"Card",
-		"Green Mineral, 0.1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8109).",
-		"Red Mineral, 0.1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8109).",
-		"White Mineral, 0.1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8109).";
+		"Green Mineral, 0.1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8111).",
+		"Red Mineral, 0.1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8111).",
+		"White Mineral, 0.1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8111).";
 	setarray $@Hunt_300005$,
 		"Card",
-		"Abyssman, 0.1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8109).";
+		"Abyssman, 0.1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8111).";
 	setarray $@Hunt_300006$,
 		"Card",
-		"Jewelry Ant, 0.1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8109).";
+		"Jewelry Ant, 0.1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8111).";
 	setarray $@Hunt_300007$,
 		"Card",
-		"Jungoliant, 1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8109).";
+		"Jungoliant, 1%, in Memory Rift: Einbech Mine F3 (Act 5, power 8111).";
 	setarray $@Hunt_300076$,
 		"Card",
-		"Broken Beta Guards, 0.1%, in Memory Rift: Second Warehouse F1 (Act 5, power 7274), Memory Rift: Second Warehouse F2 (Act 5, power 7274).";
+		"Broken Beta Guards, 0.1%, in Memory Rift: Second Warehouse F1 (Act 5, power 7276), Memory Rift: Second Warehouse F2 (Act 5, power 7276).";
 	setarray $@Hunt_300077$,
 		"Card",
-		"Broken Cleaning Robot Ω, 0.1%, in Memory Rift: Second Warehouse F1 (Act 5, power 7274), Memory Rift: Second Warehouse F2 (Act 5, power 7274).";
+		"Broken Cleaning Robot Ω, 0.1%, in Memory Rift: Second Warehouse F1 (Act 5, power 7276), Memory Rift: Second Warehouse F2 (Act 5, power 7276).";
 	setarray $@Hunt_300101$,
 		"Card",
 		"Broken Cleaner, 0.1%, in Memory Rift: Varmundt's Great Bath (Act 3, power 4153).",
@@ -8337,22 +8362,22 @@ OnInit:
 		"Roaming Spellbook, 0.1%, in Memory Rift: Varmundt's Mansion Garden (Act 3, power 3430).";
 	setarray $@Hunt_300106$,
 		"Card",
-		"Red Pitaya, 0.1%, in Memory Rift: Lost Farm (Act 5, power 4566).";
+		"Red Pitaya, 0.1%, in Memory Rift: Lost Farm (Act 5, power 4568).";
 	setarray $@Hunt_300107$,
 		"Card",
-		"Boss Meow, 1%, in Memory Rift: Lost Farm (Act 5, power 4566).";
+		"Boss Meow, 1%, in Memory Rift: Lost Farm (Act 5, power 4568).";
 	setarray $@Hunt_300114$,
 		"Card",
-		"Spell Addicted Plaga, 0.1%, in Memory Rift: Magic Power Plant (Act 5, power 8867).";
+		"Spell Addicted Plaga, 0.1%, in Memory Rift: Magic Power Plant (Act 5, power 8869).";
 	setarray $@Hunt_300115$,
 		"Card",
-		"Spell Addicted Sanare, 0.1%, in Memory Rift: Magic Power Plant (Act 5, power 8867).";
+		"Spell Addicted Sanare, 0.1%, in Memory Rift: Magic Power Plant (Act 5, power 8869).";
 	setarray $@Hunt_300116$,
 		"Card",
-		"Powerful Spell, 0.1%, in Memory Rift: Magic Power Plant (Act 5, power 8867).";
+		"Powerful Spell, 0.1%, in Memory Rift: Magic Power Plant (Act 5, power 8869).";
 	setarray $@Hunt_300117$,
 		"Card",
-		"Sharp Spell, 0.1%, in Memory Rift: Magic Power Plant (Act 5, power 8867).";
+		"Sharp Spell, 0.1%, in Memory Rift: Magic Power Plant (Act 5, power 8869).";
 	setarray $@Hunt_300118$,
 		"Card",
 		"Boiled Water Phen, 0.1%, in Memory Rift: Varmundt's Great Bath (Act 3, power 4153).";
@@ -8367,16 +8392,16 @@ OnInit:
 		"Boiled Water Marc, 0.1%, in Memory Rift: Varmundt's Great Bath (Act 3, power 4153).";
 	setarray $@Hunt_300122$,
 		"Card",
-		"Yellow Pitaya, 0.1%, in Memory Rift: Lost Farm (Act 5, power 4566).";
+		"Yellow Pitaya, 0.1%, in Memory Rift: Lost Farm (Act 5, power 4568).";
 	setarray $@Hunt_300123$,
 		"Card",
-		"Violet Pitaya, 0.1%, in Memory Rift: Lost Farm (Act 5, power 4566).";
+		"Violet Pitaya, 0.1%, in Memory Rift: Lost Farm (Act 5, power 4568).";
 	setarray $@Hunt_300124$,
 		"Card",
-		"Blue Pitaya, 0.1%, in Memory Rift: Lost Farm (Act 5, power 4566).";
+		"Blue Pitaya, 0.1%, in Memory Rift: Lost Farm (Act 5, power 4568).";
 	setarray $@Hunt_300125$,
 		"Card",
-		"Green Pitaya, 0.1%, in Memory Rift: Lost Farm (Act 5, power 4566).";
+		"Green Pitaya, 0.1%, in Memory Rift: Lost Farm (Act 5, power 4568).";
 	setarray $@Hunt_300218$,
 		"Card",
 		"Ashhopper, 0.1%, in Memory Rift: Gray Wolf Forest 1 (Act 5, power 8213).";

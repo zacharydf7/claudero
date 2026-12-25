@@ -31,7 +31,7 @@ ROOMS = 6  # the start, four rooms and the boss's room
 LAST_BOSS = 31440
 # A floor's boss whose own map gives it more HP than a floor's fight should last: its HP here, and the percent of its EXP
 # that so much less of a fight pays.
-SHORTER = {31241: (46000, 17)}
+SHORTER = {31241: (46000, 17), 31270: (20000, 17)}
 # Where a room's doors and feature go, as offsets from its middle: the nearest open cell to each is taken.
 DOOR_AT = [(-4, 4), (0, 5), (4, 4)]
 FEATURE_AT = (0, -3)

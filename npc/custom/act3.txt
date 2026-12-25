@@ -206,25 +206,25 @@ a3_fild06,140,140,100,22	monster	Lichenback Tortoise	31283,20,30000,60000
 a3_fild06,150,200,85,60	monster	Silkfly	31287,25,10000,20000
 a3_fild06,235,75,3,3	boss_monster	Briarking Hob	31723,1,600000
 
-// The Rootdeep (58-64): its own monsters (db/import/mob_db.yml), the things that live and rot among the
-// roots. The Rotheart comes every 5 minutes at the far end of the second floor. Root Weevils strike
-// with earth, Rootborers pierce and break armor, Blindroot Moles blind, Rot Nymphs put their prey to
-// sleep and curse it, Lost Diggers stun, Root Gnomes cast Earth Spike, Bloodroots drink blood but never
-// move, and Rot Miasmas poison and curse.
-a3_root01,0,0	monster	Root Weevil	31262,20
-a3_root01,0,0	monster	Rootborer	31263,20
-a3_root01,0,0	monster	Blindroot Mole	31264,15
-a3_root01,0,0	monster	Rot Nymph	31265,15
-a3_root02,0,0	monster	Rot Nymph	31265,20
-a3_root02,0,0	monster	Lost Digger	31266,20
-a3_root02,0,0	monster	Root Gnome	31267,15
-a3_root02,0,0	monster	Bloodroot	31268,6
+// The Rootdeep F1 (58-61, #260): Root Weevils, which strike with earth, and Rootborers, which pierce and break armor, all
+// over. Blindroot Moles, which blind, keep to the Warrens in the southwest, and Rot Nymphs, which put their prey to sleep and
+// curse it, to the Root Face in the east. The Elder Rootworm comes every 10 minutes in the Worm Gallery. The holes and what
+// each of them does is in rootdeep.txt.
+a3_root01,0,0	monster	Root Weevil	31262,45
+a3_root01,0,0	monster	Rootborer	31263,40
+a3_root01,118,92,30,30	monster	Blindroot Mole	31264,25,15000,30000
+a3_root01,220,100,28,28	monster	Rot Nymph	31265,20,20000,40000
+a3_root01,165,165,25,32	boss_monster	Elder Rootworm	31270,1,600000
+// F2 (62-64): Lost Diggers, which stun, and Root Gnomes, which cast Earth Spike, all over. Around the heart are Bloodroots,
+// which drink blood but never move, and Heartrot Leeches. Rot Miasmas poison and curse. The Grave Collector comes every 15
+// minutes in the Ossuary, and the Rotheart every 20 to 25 in its chamber. Its beat is in rootdeep.txt.
+a3_root02,0,0	monster	Lost Digger	31266,45
+a3_root02,0,0	monster	Root Gnome	31267,40
+a3_root02,150,170,50,55	monster	Bloodroot	31268,22,15000,30000
+a3_root02,150,170,50,55	monster	Heartrot Leech	31724,22,10000,30000
 a3_root02,0,0	monster	Rot Miasma	31269,5
-// Two rare ones respawn slowly: the Elder Rootworm on F1 every 10 minutes and the Grave Collector on
-// F2 every 15.
-a3_root01,0,0	boss_monster	Elder Rootworm	31270,1,600000
-a3_root02,0,0	boss_monster	Grave Collector	31271,1,900000
-a3_root02,125,160,10,10	boss_monster	Rotheart	31018,1,300000
+a3_root02,215,215,28,25	boss_monster	Grave Collector	31271,1,900000
+a3_root02,143,159	boss_monster	Rotheart	31018,1,1200000,300000
 
 // Deep Jungle (59-63): the Wootans, plus its own monsters (db/import/mob_db.yml), the creatures of the
 // jungle's heart. Chief Ironhide comes every 15 minutes. Canopy Apes strike twice and strike with

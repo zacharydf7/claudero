@@ -94,9 +94,9 @@ OnInit:
 	setarray .Cost31525, 60413, 25;	// The Sealed King
 	// a3_root01: Borer Grit
 	setarray .Cost31270, 60105, 10;	// Elder Rootworm
-	// a3_root02: Rotsilk, Deep Ore
+	// a3_root02: Rotsilk, Rotheart Fiber
 	setarray .Cost31271, 60106, 15;	// Grave Collector
-	setarray .Cost31018, 60107, 5;	// Rotheart
+	setarray .Cost31018, 60689, 3;	// Rotheart
 	// a3_fild01: Canopy Carapace
 	setarray .Cost31720, 60104, 10;	// Briarhide
 	// a3_fild06: Quill Barb

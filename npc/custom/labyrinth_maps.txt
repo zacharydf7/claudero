@@ -12,8 +12,8 @@ function	script	F_LabFloor	{
 		'Map$ = "lab_f1";
 		setarray 'Mobs, 31262, 31263, 31264, 31265;
 		'BossId = 31270;	// Elder Rootworm
-		'BossHp = 0;
-		'BossPays = 0;
+		'BossHp = 20000;
+		'BossPays = 17;
 		setarray 'RoomX, 151, 274, 276, 165, 171, 40;
 		setarray 'RoomY, 150, 244, 73, 47, 236, 31;
 		setarray 'DoorX, 149, 151, 155, 270, 274, 278, 272, 276, 280, 161, 165, 169, 167, 171, 175, 36, 40, 44;

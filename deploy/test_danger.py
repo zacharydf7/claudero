@@ -42,6 +42,13 @@ def guided_rows():
     return rows
 
 
+class DropTests(unittest.TestCase):
+    def test_monsters_should_have_no_more_drops_than_the_server_reads_when_called(self):
+        most = int(re.search(r'#define MAX_MOB_DROP (\d+)', (ROOT / 'src/map/mob.hpp').read_text(encoding='utf-8'))[1])
+        over = [mob for mob, data in bestiary.monsters().items() if len(data.get('Drops', [])) > most]
+        self.assertEqual(over, [])
+
+
 class DangerPassTests(unittest.TestCase):
     def test_field_maps_should_have_two_to_four_monsters_flee_cannot_stop_when_called(self):
         guided = guided_rows()

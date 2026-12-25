@@ -1,0 +1,1624 @@
+//===== The Rootdeep ========================================
+//= What happens on the Rootdeep's two floors (act3.txt, #260), under Vinehaven:
+//= - F1 (a3_root01), the dig: Rootborers leave holes behind when they die, and the holes lead to each other. The Elder
+//=   Rootworm uses them too.
+//= - F2 (a3_root02), the heart: every 30 seconds the Rotheart beats. The beat heals monsters and leaves them open, and
+//=   gives players Heartrot, unless they stand where a Bloodroot has just burned out. The Grave Collector and the
+//=   Rotheart are here.
+//= - Foreman Hadley on both floors: The Heart of the Rot (93024 to 93027) and Smoke Them Out (93029). He makes the
+//=   Rootdeep's gear.
+//= - Clerk Bettany on F1: Mapping the Dark (93028), which opens four holes for good.
+//= - Shaman Ama Kweli on F2: Burn It Out (93030).
+//= - Three caches that open once for each character.
+//============================================================
+
+//===== Both floors ==========================================
+-	script	Rootdeep	-1,{
+OnInit:
+	setarray .Map$[1], "a3_root01", "a3_root02";	// by floor
+	// The holes. 0 to 3 are dug to last, for whoever has finished Mapping the Dark, and 4 to 9 are the Rootborers'.
+	// $@RootHoleTill[] is when one of those falls in, 0 for a free one.
+	setarray $@RootHoleX, 50, 220, 172, 131;
+	setarray $@RootHoleY, 55, 100, 179, 197;
+	for (.@h = 4; .@h < 10; .@h++) {
+		$@RootHoleTill[.@h] = 0;
+		disablenpc "Worm Hole#dr" + .@h;
+	}
+	// Where no hole opens within 4 cells: the ways in and down, the waypoint, the people and the caches
+	setarray $@RootFreeX, 42, 149, 46, 35, 200, 245, 30;
+	setarray $@RootFreeY, 28, 198, 32, 60, 33, 25, 215;
+	// What a monster does when it first notices somebody, two seconds after a mark shows where: percent of Max HP
+	.TrickEvery = 20;	// seconds before the same monster does it again
+	.BorerHurt = 8;
+	.SporeHurt = 6;
+	.SpitHurt = 8;
+	.RotFor = 10;	// seconds Heartrot lasts
+	// The Elder Rootworm
+	.WormX = 164;
+	.WormY = 159;
+	.WormEvery = 15;
+	.WormHurt = 13;
+	.WormTrips = 4;
+	.WormStays = 10;	// seconds at each hole
+	// The beat
+	.HeartX = 143;
+	.HeartY = 159;
+	.BeatEvery = 30;
+	.BeatSpeed = 40;	// cells a second
+	.SlackFor = 5;
+	.BeatAt = gettimetick(2) + .BeatEvery;
+	$@RootCleanFor = 20;
+	for (.@c = 0; .@c < 8; .@c++) {
+		$@RootCleanTill[.@c] = 0;
+		disablenpc "#drclean" + .@c;
+	}
+	// The Grave Collector
+	.BonesEvery = 15;
+	.HandsFor = 8;
+	.BundleFor = 180;
+	disablenpc "Collector's Bundle#dr";
+	// The Rotheart: the HP percent each stage ends at, the seconds one lasts at least, and the seconds between its beats
+	setarray .Mark, 60, 30, 0;
+	setarray .FightBeat, 15, 15, 8;
+	.StageFor = 12;
+	.LashHurt = 12;
+	setarray .VeinX, 138, 137, 148, 153;
+	setarray .VeinY, 171, 148, 153, 161;
+	setarray .DirX, 0, -1, -1, -1, 0, 1, 1, 1;	// north, and round by the west
+	setarray .DirY, 1, 1, 0, -1, -1, -1, 0, 1;
+	.HeartStage = -1;	// at rest
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.Now = gettimetick(2);
+	callsub S_Holes;
+	callsub S_Clean;
+	callsub S_Worm;
+	callsub S_Collector;
+	callsub S_Heart;
+	callsub S_Shots;
+	for (.@f = 1; .@f <= 2; .@f++) {
+		.@n = getmapunits(BL_PC, .Map$[.@f], .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			if (!isdead(.@aids[.@i]))
+				callsub S_Near, .@f, .@aids[.@i];
+	}
+	callsub S_Beat;
+	callsub S_Slack;
+	if (.Now % 5 == 0 && getmapusers(.Map$[1]))
+		callsub S_Blind;
+	end;
+
+// S_Near <floor>, <account ID>: what's idle around a player and notices them. Elites keep to their own way of hiding
+// (act3_elites.txt).
+S_Near:
+	.@f = getarg(0);
+	getmapxy .@m$, .@x, .@y, BL_PC, getarg(1);
+	.@n = getareaunits(BL_MOB, .Map$[.@f], .@x - 10, .@y - 10, .@x + 10, .@y + 10, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		if (getd(".Did" + .@gid) > .Now - .TrickEvery)
+			continue;
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_ELITE])
+			continue;
+		.@away = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
+		switch (.@mob[UMOB_MOBID]) {
+		case 31263:	// a Rootborer dives, and comes up where the player stands
+			if (.@away < 3 || .@mob[UMOB_HP] < .@mob[UMOB_MAXHP])
+				continue;
+			callfunc "F_MobHide", .@gid;
+			callsub S_Shoot, 1, .@f, .@x, .@y, .@gid;
+			break;
+		case 31265:	// a Rot Nymph's spores
+			if (.@away > 7)
+				continue;
+			callsub S_Shoot, 2, .@f, .@x, .@y, .@gid;
+			break;
+		case 31267:	// a Root Gnome stamps
+			if (.@away > 2)
+				continue;
+			callsub S_Shoot, 3, .@f, .@mob[UMOB_X], .@mob[UMOB_Y], .@gid;
+			break;
+		case 31268:	// a Bloodroot glows and spits
+			if (.@away > 9)
+				continue;
+			emotion ET_ANGER, .@gid;
+			callsub S_Shoot, 4, .@f, .@x, .@y, .@gid;
+			break;
+		default:
+			continue;
+		}
+		setd ".Did" + .@gid, .Now;
+	}
+	return;
+
+// S_Shoot <kind>, <floor>, <x>, <y>, <monster>: marks the point, and two seconds later the attack lands there (S_Shots).
+S_Shoot:
+	.Spot = (.Spot + 1) % 6;
+	.@spot$ = "#drspot" + getarg(1) + .Spot;
+	movenpc .@spot$, getarg(2), getarg(3);
+	specialeffect EF_LOCKON, AREA, .@spot$;
+	.@k = getarraysize(.ShotAt);
+	.ShotAt[.@k] = .Now + 2;
+	.ShotKind[.@k] = getarg(0);
+	.ShotFloor[.@k] = getarg(1);
+	.ShotX[.@k] = getarg(2);
+	.ShotY[.@k] = getarg(3);
+	.ShotBy[.@k] = getarg(4);
+	return;
+
+S_Shots:
+	for (.@i = getarraysize(.ShotAt) - 1; .@i >= 0; .@i--) {
+		if (.Now < .ShotAt[.@i])
+			continue;
+		.@kind = .ShotKind[.@i];
+		.@map$ = .Map$[.ShotFloor[.@i]];
+		.@x = .ShotX[.@i];
+		.@y = .ShotY[.@i];
+		.@by = .ShotBy[.@i];
+		deletearray .ShotAt[.@i], 1;
+		deletearray .ShotKind[.@i], 1;
+		deletearray .ShotFloor[.@i], 1;
+		deletearray .ShotX[.@i], 1;
+		deletearray .ShotY[.@i], 1;
+		deletearray .ShotBy[.@i], 1;
+		callsub S_Lands, .@kind, .@map$, .@x, .@y, .@by;
+	}
+	return;
+
+// S_Lands <kind>, <map>, <x>, <y>, <monster>
+S_Lands:
+	.@map$ = getarg(1);
+	.@x = getarg(2);
+	.@y = getarg(3);
+	switch (getarg(0)) {
+	case 1:
+		if (!unitexists(getarg(4)))
+			return;
+		callfunc "F_BossShow", getarg(4), .@map$, .@x, .@y;
+		callfunc "F_Burst", .@map$, .@x, .@y, 1, .BorerHurt, "A Rootborer comes up right under you. When the ground marks " +
+			"your spot, move.";
+		.@prey = callfunc("F_Living", .@map$, .@x, .@y, 9);
+		if (.@prey)
+			unitattack getarg(4), .@prey;
+		return;
+	case 2:
+	case 3:
+		.@n = getareaunits(BL_PC, .@map$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (isdead(.@aids[.@i]))
+				continue;
+			if (getarg(0) == 3) {
+				sc_start SC_ANKLE, 1000, 0, 10000, SCSTART_NOTICKDEF, .@aids[.@i];
+				continue;
+			}
+			callfunc "F_Struck", .@aids[.@i], .SporeHurt, "You breathe in a lungful of spores. Walk out of a Rot Nymph's " +
+				"cloud before it settles.";
+			attachrid .@aids[.@i];
+			callfunc "F_Heartrot", .RotFor;
+			detachrid;
+		}
+		return;
+	case 4:
+		callfunc "F_Burst", .@map$, .@x, .@y, 1, .SpitHurt, "Burning sap. When a Bloodroot glows, it's aiming at where you " +
+			"are now.";
+		return;
+	case 5:
+		callsub S_HandsRise, .@x, .@y;
+		return;
+	}
+	return;
+
+// S_Blind: Blindroot Moles can't see anybody, so they start no fight. The Labyrinth's (labyrinth_maps.txt) stay as
+// they are. F_RootKill sets them on whoever kills something in their hearing.
+S_Blind:
+	.@n = getmapunits(BL_MOB, .Map$[1], .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31264 && .@mob[UMOB_MODE] & MD_AGGRESSIVE && !.@mob[UMOB_DMGIMMUNE])
+			setunitdata .@gids[.@i], UMOB_MODE, .@mob[UMOB_MODE] & ~MD_AGGRESSIVE;
+	}
+	return;
+
+//===== The holes
+S_Holes:
+	for (.@h = 4; .@h < 10; .@h++) {
+		if (!$@RootHoleTill[.@h] || .Now < $@RootHoleTill[.@h])
+			continue;
+		$@RootHoleTill[.@h] = 0;
+		disablenpc "Worm Hole#dr" + .@h;
+		viewpointmap .Map$[1], 2, $@RootHoleX[.@h], $@RootHoleY[.@h], 330 + .@h, 0xB07A45;
+	}
+	return;
+
+S_Clean:
+	for (.@c = 0; .@c < 8; .@c++) {
+		if (!$@RootCleanTill[.@c] || .Now < $@RootCleanTill[.@c])
+			continue;
+		$@RootCleanTill[.@c] = 0;
+		disablenpc "#drclean" + .@c;
+	}
+	return;
+
+//===== The Elder Rootworm
+// - Every .WormEvery seconds it dives, and two seconds later comes up under somebody.
+// - At half HP it leaves down a hole and comes up out of another, .WormTrips times. It moves on .WormStays seconds after
+//   somebody has caught up with it. No hit takes it below half before that (UMOB_HPMARK). A mark on the map shows where it
+//   comes up.
+// - With nobody within 20 cells for a minute it goes home and heals.
+S_Worm:
+	.@last = .Worm;
+	.Worm = callfunc("F_Boss", .Map$[1], 31270, .@last);
+	if (.Worm)
+		getunitdata .Worm, .@mob;
+	if (.Worm != .@last || .@mob[UMOB_HP] <= 0) {
+		if (.WormTrip)
+			callsub S_WormMark, false;
+		.WormTrip = .WormHole = .WormUp = .WormAlone = 0;
+		.WormNext = .Now + 5;
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	if (.WormUp) {
+		if (.Now < .WormUp)
+			return;
+		.WormUp = 0;
+		callfunc "F_BossRise", .Worm, .Map$[1], .WormToX, .WormToY, "#drworm";
+		callfunc "F_Burst", .Map$[1], .WormToX, .WormToY, 2, .WormHurt, "The Elder Rootworm comes up through the floor. " +
+			"When the ground marks your spot, get two steps away from it.";
+		return;
+	}
+	if (!callfunc("F_Living", .Map$[1], .@mob[UMOB_X], .@mob[UMOB_Y], 20)) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] && !.WormTrip || ++.WormAlone < 60)
+			return;
+		.WormTrip = .WormHole = .WormAlone = 0;
+		callsub S_WormMark, false;
+		setunitdata .Worm, UMOB_HPMARK, 0;
+		setunitdata .Worm, UMOB_HP, .@mob[UMOB_MAXHP];
+		unitwarp .Worm, .Map$[1], .WormX, .WormY;
+		return;
+	}
+	.WormAlone = 0;
+	if (!.WormTrip) {
+		if (!.@mob[UMOB_HPMARK])
+			setunitdata .Worm, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 2;
+		if (.@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2) {
+			mapannounce .Map$[1], "The Elder Rootworm has had enough, and goes down a hole. Your map shows where it " +
+				"comes up.", bc_map, 0xC8A070;
+			callsub S_WormLeaves;
+			return;
+		}
+	} else if (!.WormLeaves)
+		.WormLeaves = .Now + .WormStays;
+	else if (.WormTrip < .WormTrips && .Now >= .WormLeaves) {
+		callsub S_WormLeaves;
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID]) {
+		// Coming up at a hole makes it forget whom it was fighting.
+		.@prey = callfunc("F_Living", .Map$[1], .@mob[UMOB_X], .@mob[UMOB_Y], 9);
+		if (.WormTrip && .@prey)
+			unitattack .Worm, .@prey;
+		else if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+			.WormNext = .Now + 5;
+		return;
+	}
+	if (.Now < .WormNext)
+		return;
+	.WormNext = .Now + .WormEvery;
+	.@who = callfunc("F_Farthest", .Map$[1], .@mob[UMOB_X], .@mob[UMOB_Y], 14);
+	if (!.@who)
+		return;
+	getmapxy .@m$, .WormToX, .WormToY, BL_PC, .@who;
+	.WormUp = .Now + 2;
+	callfunc "F_BossHide", .Worm, .Map$[1], .WormToX, .WormToY;
+	movenpc "#drworm", .WormToX, .WormToY;
+	specialeffect EF_LOCKON, AREA, "#drworm";
+	return;
+
+// S_WormLeaves: it goes to an open hole, whoever they're open for, but not the last one it used (.WormHole, from 1).
+S_WormLeaves:
+	.WormTrip++;
+	setunitdata .Worm, UMOB_HPMARK, 0;
+	for (.@h = 0; .@h < 10; .@h++) {
+		if (.@h >= 4 && !$@RootHoleTill[.@h] || .@h + 1 == .WormHole)
+			continue;
+		.@to[.@n] = .@h;
+		.@n++;
+	}
+	.@h = .@to[rand(.@n)];
+	.WormHole = .@h + 1;
+	callsub S_WormMark, false;
+	.WormToX = $@RootHoleX[.@h];
+	.WormToY = $@RootHoleY[.@h];
+	callsub S_WormMark, true;
+	.WormUp = .Now + 3;
+	.WormNext = .Now + 8;
+	.WormLeaves = 0;
+	callfunc "F_BossHide", .Worm, .Map$[1], .WormToX, .WormToY;
+	return;
+
+S_WormMark:
+	viewpointmap .Map$[1], getarg(0) ? 1 : 2, .WormToX, .WormToY, 329, 0xFF5544;
+	return;
+
+//===== The beat
+// Every .BeatEvery seconds, a second after a thump, a wave runs out from the heart at .BeatSpeed cells a second. While
+// the Rotheart fights, its own clock takes over, and that wave stays in its chamber.
+S_Beat:
+	if (!getmapusers(.Map$[2])) {
+		.BeatAt = .Now + .BeatEvery;
+		.Wave = .Thump = 0;
+		return;
+	}
+	if (!.Thump && .Now >= .BeatAt - 1) {
+		.Thump = true;
+		soundeffectall "peco_egg_heartbeat.wav", 0, .Map$[2];
+	}
+	if (.Now >= .BeatAt) {
+		.Thump = false;
+		.Wave = 1;
+		.Beats++;
+		.Reach = .HeartStage < 0 ? 300 : 24;
+		.BeatAt = .Now + (.HeartStage < 0 ? .BeatEvery : .FightBeat[max(.HeartStage + 0, 0)]);
+		callsub S_Feed;
+		if (.HeartStage == 2 && callfunc("F_BroodLeft", .Heart) < 6)
+			callfunc "F_BroodCall", .Heart, .Map$[2], 31724, 2;
+	}
+	if (!.Wave)
+		return;
+	.@out = .Wave * .BeatSpeed;
+	.@out = min(.@out, .Reach);
+	.@n = getmapunits(BL_PC, .Map$[2], .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (isdead(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		if (distance(.@x, .@y, .HeartX, .HeartY) <= .@out) {
+			attachrid .@aids[.@i];
+			if (@beat != .Beats)
+				callsub S_Touched, .@x, .@y;
+			detachrid;
+		}
+		callsub S_Hang, .@x, .@y, .@out;
+	}
+	.Wave = .@out == .Reach ? 0 : .Wave + 1;
+	return;
+
+// S_Touched <x>, <y>: the wave has reached the attached player. It doesn't reach the two pockets where people stand.
+S_Touched:
+	@beat = .Beats;
+	if (distance(getarg(0), getarg(1), 25, 85) <= 7 || distance(getarg(0), getarg(1), 60, 51) <= 7)
+		return;
+	if (!A3Heard) {
+		A3Heard = true;
+		dispbottom "The whole floor beats, like a heart. Every beat rots whoever it touches, and leaves the monsters " +
+			"slack for a few seconds. Where a Bloodroot burns out, the ground stays clean.", 0xDDCC88;
+	}
+	for (.@c = 0; .@c < 8; .@c++)
+		if ($@RootCleanTill[.@c] > .Now && distance(getarg(0), getarg(1), $@RootCleanX[.@c], $@RootCleanY[.@c]) <= 3)
+			.@clean = true;
+	if (!.@clean && isequipped(61666) && @pulseward <= .Now) {
+		@pulseward = .Now + 60;
+		.@clean = true;
+		dispbottom "The Pulseward Charm twitches once, and the beat goes around you.", 0x9ED877;
+	}
+	if (!.@clean) {
+		callfunc "F_Heartrot", .RotFor;
+		if (checkquest(93026) == 1 && A3Beats && A3Beats < 3) {
+			A3Beats = 0;
+			showscript "Beats dodged: 0 of 2", getcharid(3), SELF;
+		}
+		return;
+	}
+	specialeffect2 EF_HOLYHIT;
+	if (checkquest(93026) != 1 || A3Beats >= 2)
+		return;
+	A3Beats++;
+	showscript "Beats dodged: " + A3Beats + " of 2", getcharid(3), SELF;
+	if (A3Beats == 2)
+		dispbottom "Between Beats: two in a row. Get to the mouth of the heart's chamber before one catches you. " +
+			"It's on your map.", 0x9ED877;
+	return;
+
+// S_Hang <x>, <y>, <reach>: the monsters around a player that this beat has reached heal 5%, and hang slack for .SlackFor
+// seconds: they take 25% more damage.
+S_Hang:
+	.@n = getareaunits(BL_MOB, .Map$[2], getarg(0) - 20, getarg(1) - 20, getarg(0) + 20, getarg(1) + 20, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		if (getd(".Beat" + .@gid) == .Beats)
+			continue;
+		getunitdata .@gid, .@mob;
+		.@id = .@mob[UMOB_MOBID];
+		if (.@mob[UMOB_HP] <= 0 || .@id == 31725 || .@id == 31726 ||
+			distance(.@mob[UMOB_X], .@mob[UMOB_Y], .HeartX, .HeartY) > getarg(2))
+			continue;
+		setd ".Beat" + .@gid, .Beats;
+		if (.@id != 31018 && .@id != 31271) {
+			.@full = .@mob[UMOB_MAXHP];
+			.@heal = .@mob[UMOB_HP] + .@full / 20;
+			setunitdata .@gid, UMOB_HP, min(.@heal, .@full);
+		}
+		setunitdata .@gid, UMOB_DAMAGETAKEN, 125;
+		emotion ET_BIGTHROB, .@gid;
+		.@k = getarraysize(.SlackTill);
+		.SlackTill[.@k] = .Now + .SlackFor;
+		.SlackBy[.@k] = .@gid;
+	}
+	return;
+
+S_Slack:
+	for (.@i = getarraysize(.SlackTill) - 1; .@i >= 0; .@i--) {
+		if (.Now < .SlackTill[.@i])
+			continue;
+		if (unitexists(.SlackBy[.@i]))
+			setunitdata .SlackBy[.@i], UMOB_DAMAGETAKEN, 100;
+		deletearray .SlackTill[.@i], 1;
+		deletearray .SlackBy[.@i], 1;
+	}
+	return;
+
+// S_Feed: every Heartrot Leech the beat reaches grows, three times at most: 10% more ATK and 40% more drops.
+// Its drop rate says how often it has.
+S_Feed:
+	setarray .@name$, "Fat", "Huge", "Bloated";
+	.@n = getmapunits(BL_MOB, .Map$[2], .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_MOBID] != 31724 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_ELITE] || .@mob[UMOB_DROPRATE] >= 220 ||
+			distance(.@mob[UMOB_X], .@mob[UMOB_Y], .HeartX, .HeartY) > .Reach)
+			continue;
+		.@step = (.@mob[UMOB_DROPRATE] - 100) / 40;
+		setunitdata .@gid, UMOB_DROPRATE, .@mob[UMOB_DROPRATE] + 40;
+		setunitdata .@gid, UMOB_ATKMIN, .@mob[UMOB_ATKMIN] * 110 / 100;
+		setunitdata .@gid, UMOB_ATKMAX, .@mob[UMOB_ATKMAX] * 110 / 100;
+		setunitname .@gid, .@name$[.@step] + " Heartrot Leech";
+	}
+	return;
+
+//===== The Grave Collector
+// - Every .BonesEvery seconds it throws a heap of bones at somebody. Two Bone Hands come up out of it for .HandsFor
+//   seconds, and hold whoever touches them.
+// - At half HP it drops its bundle: it's 30% faster, and has no more bones. No hit takes it below half before that. The
+//   bundle lies there for .BundleFor seconds, for whoever looks for a tag (93027).
+// - Left alone for a minute, it's whole again.
+S_Collector:
+	.@last = .Coll;
+	.Coll = callfunc("F_Boss", .Map$[2], 31271, .@last);
+	if (.Coll)
+		getunitdata .Coll, .@mob;
+	if (.Coll != .@last || .@mob[UMOB_HP] <= 0) {
+		.CollBeat = .Dropped = 0;
+		.HandsTill = min(.HandsTill + 0, .Now);
+	}
+	callsub S_Hands;
+	if (.BundleTill && .Now >= .BundleTill) {
+		.BundleTill = 0;
+		disablenpc "Collector's Bundle#dr";
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	if (!.@mob[UMOB_TARGETID]) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+			.CollAlone = 0;	// || below counts even at full HP
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] || ++.CollAlone < 60)
+			return;
+		.CollAlone = 0;
+		setunitdata .Coll, UMOB_HPMARK, 0;
+		setunitdata .Coll, UMOB_HP, .@mob[UMOB_MAXHP];
+		if (!.Dropped)
+			return;
+		.Dropped = false;
+		setunitdata .Coll, UMOB_SPEED, getmonsterinfo(31271, MOB_SPEED);
+		setunitdata .Coll, UMOB_ADELAY, .CollDelay;
+		return;
+	}
+	.CollAlone = 0;
+	if (.Dropped)
+		return;
+	if (!.@mob[UMOB_HPMARK])
+		setunitdata .Coll, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 2;
+	if (.@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2) {
+		.Dropped = true;
+		.CollDelay = .@mob[UMOB_ADELAY];
+		setunitdata .Coll, UMOB_HPMARK, 0;
+		setunitdata .Coll, UMOB_SPEED, .@mob[UMOB_SPEED] * 70 / 100;
+		setunitdata .Coll, UMOB_ADELAY, .@mob[UMOB_ADELAY] * 70 / 100;
+		unittalk .Coll, "Grave Collector : *drops everything it's carrying*";
+		.BundleTill = .Now + .BundleFor;
+		movenpc "Collector's Bundle#dr", .@mob[UMOB_X], .@mob[UMOB_Y];
+		enablenpc "Collector's Bundle#dr";
+		return;
+	}
+	if (++.CollBeat % .BonesEvery != 5)
+		return;
+	.@who = callfunc("F_Living", .Map$[2], .@mob[UMOB_X], .@mob[UMOB_Y], 12);
+	if (!.@who)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@who;
+	unittalk .Coll, "Grave Collector : *digs in its sack*";
+	callsub S_Shoot, 5, 2, .@x, .@y, .Coll;
+	return;
+
+S_HandsRise:
+	areamonster .Map$[2], getarg(0) - 1, getarg(1) - 1, getarg(0) + 1, getarg(1) + 1, "--ja--", 31726, 2;
+	for (.@i = 0; .@i < 2; .@i++)
+		.Hand[getarraysize(.Hand)] = $@mobid[.@i];
+	.HandsTill = .Now + .HandsFor;
+	return;
+
+S_Hands:
+	for (.@i = getarraysize(.Hand) - 1; .@i >= 0; .@i--) {
+		.@gid = .Hand[.@i];
+		if (!unitexists(.@gid)) {
+			deletearray .Hand[.@i], 1;
+			continue;
+		}
+		if (.Now >= .HandsTill) {
+			removemonster .@gid;
+			deletearray .Hand[.@i], 1;
+			continue;
+		}
+		if (getd(".Held" + .@gid) > .Now)
+			continue;
+		getunitdata .@gid, .@mob;
+		.@who = callfunc("F_Living", .Map$[2], .@mob[UMOB_X], .@mob[UMOB_Y], 1);
+		if (!.@who)
+			continue;
+		setd ".Held" + .@gid, .Now + 4;
+		sc_start SC_ANKLE, 2000, 0, 10000, SCSTART_NOTICKDEF, .@who;
+		attachrid .@who;
+		dispbottom "A hand comes up out of the bones and takes you by the ankle. Keep away from the heaps.", 0xFFAA66;
+		detachrid;
+	}
+	return;
+
+//===== The Rotheart
+// It never moves: its room is the fight. No hit takes it below .Mark percent of its HP until a stage has lasted .StageFor
+// seconds (UMOB_HPMARK).
+// 0  Between beats it lashes out along three marked lines.
+// 1  Four Heart Veins feed it, 1% a second each, up to where the stage began. Fire cuts them four times as fast.
+// 2  It beats every 8 seconds, and every beat brings two Heartrot Leeches, 6 at most.
+S_Heart:
+	.@last = .Heart;
+	.Heart = callfunc("F_Boss", .Map$[2], 31018, .@last);
+	if (.Heart)
+		getunitdata .Heart, .@mob;
+	if (.Heart != .@last || .@mob[UMOB_HP] <= 0) {
+		if (.@last)
+			callsub S_HeartRests, .@last;
+		if (.@mob[UMOB_HP] <= 0)
+			return;
+	}
+	.@who = callfunc("F_Living", .Map$[2], .@mob[UMOB_X], .@mob[UMOB_Y], 16);	// farther than any bow reaches
+	if (!.@who) {
+		if (.HeartStage < 0 || ++.HeartIdle < 20)
+			return;
+		callsub S_HeartRests, .Heart;
+		setunitdata .Heart, UMOB_HP, .@mob[UMOB_MAXHP];
+		return;
+	}
+	.HeartIdle = 0;
+	if (.HeartStage < 0) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] && !.@mob[UMOB_TARGETID])
+			return;
+		callsub S_HeartStage, 0;
+	}
+	.@mark = .@mob[UMOB_MAXHP] / 100 * .Mark[.HeartStage];
+	.@mark = max(.@mark, 1);
+	if (.Now >= .StageAt + .StageFor && .@mob[UMOB_HP] <= .@mark) {
+		if (.HeartStage == 2)
+			setunitdata .Heart, UMOB_HPMARK, 0;
+		else
+			callsub S_HeartStage, .HeartStage + 1;
+		return;
+	}
+	if (.HeartStage == 1)
+		callsub S_Veins, .@mob[UMOB_HP], .@mob[UMOB_MAXHP];
+	if (.LashAt) {
+		if (.Now < .LashAt)
+			return;
+		.LashAt = 0;
+		for (.@i = 0; .@i < 3; .@i++)
+			callfunc "F_Line", .Map$[2], .@mob[UMOB_X], .@mob[UMOB_Y], .LashTo[.@i] / 1000, .LashTo[.@i] % 1000, .LashHurt,
+				"A root as thick as you are comes down along the line. Stand between the marks, not on them.";
+		return;
+	}
+	if (++.HeartBeat % 6 != 3)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@who;
+	.@dir = callfunc("F_Dir", .@x - .@mob[UMOB_X], .@y - .@mob[UMOB_Y]);
+	for (.@i = 0; .@i < 3; .@i++) {
+		.@d = (.@dir + .@i * 3) % 8;
+		.LashTo[.@i] = callfunc("F_LineMark", .Map$[2], .@mob[UMOB_X], .@mob[UMOB_Y], .DirX[.@d], .DirY[.@d], 14,
+			"#drlash" + .@i);
+	}
+	.LashAt = .Now + 2;
+	return;
+
+// S_HeartStage <stage>
+S_HeartStage:
+	.HeartStage = getarg(0);
+	.StageAt = .Now;
+	.HeartBeat = .LashAt = .HeartIdle = 0;
+	getunitdata .Heart, .@mob;
+	setunitdata .Heart, UMOB_HPMARK, max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.HeartStage]);
+	.BeatAt = .Now + 5;
+	.Thump = false;
+	if (.HeartStage == 1) {
+		for (.@v = 0; .@v < 4; .@v++) {
+			monster .Map$[2], .VeinX[.@v], .VeinY[.@v], "--ja--", 31725, 1;
+			.Vein[.@v] = $@mobid[0];
+			.VeinHp[.@v] = getmonsterinfo(31725, MOB_MAXHP);
+		}
+		mapannounce .Map$[2], "Four veins come up through the floor and feed the Rotheart. Cut them. They hate fire.",
+			bc_map, 0xFF9999;
+	} else if (.HeartStage == 2) {
+		callsub S_VeinsGo;
+		mapannounce .Map$[2], "The Rotheart's beat is racing. What it can't pump, it's spitting out.", bc_map, 0xFF9999;
+	}
+	return;
+
+// S_HeartRests <the one that fought>: it's dead, or whole again with nobody around.
+S_HeartRests:
+	callfunc "F_BroodLeft", getarg(0), true;
+	callsub S_VeinsGo;
+	if (.HeartStage >= 0)
+		.BeatAt = .Now + .BeatEvery;
+	.HeartStage = -1;
+	.HeartIdle = .LashAt = 0;
+	return;
+
+S_VeinsGo:
+	for (.@v = 0; .@v < 4; .@v++) {
+		if (.Vein[.@v] && unitexists(.Vein[.@v]))
+			removemonster .Vein[.@v];
+		.Vein[.@v] = 0;
+	}
+	return;
+
+// S_Veins <the heart's HP>, <its Max HP>
+S_Veins:
+	for (.@v = 0; .@v < 4; .@v++) {
+		if (!.Vein[.@v] || !unitexists(.Vein[.@v]))
+			continue;
+		getunitdata .Vein[.@v], .@vein;
+		.@cut = .VeinHp[.@v] - .@vein[UMOB_HP];
+		if (.@cut > 0 && .@vein[UMOB_HITELEMENT] == Ele_Fire && .@vein[UMOB_HP] > 0) {
+			// Three more for each cut. The last is left for a player, whose kill it is.
+			.@vein[UMOB_HP] = .@vein[UMOB_HP] - .@cut * 3;
+			.@left = .@vein[UMOB_HP];
+			.@left = max(.@left, 1);
+			.@vein[UMOB_HP] = .@left;
+			setunitdata .Vein[.@v], UMOB_HP, .@left;
+		}
+		.VeinHp[.@v] = .@vein[UMOB_HP];
+		if (.@vein[UMOB_HP] > 0)
+			.@feed++;
+	}
+	.@most = getarg(1) / 100 * .Mark[0];
+	if (!.@feed || getarg(0) >= .@most)
+		return;
+	.@heal = getarg(0) + getarg(1) / 100 * .@feed;
+	setunitdata .Heart, UMOB_HP, min(.@heal, .@most);
+	return;
+
+// OnSmoked: only the name the Moles from Smoke Them Out are counted by.
+OnSmoked:
+	end;
+
+//===== Moments
+OnPCLoadMapEvent:
+	.@f = inarray(.Map$, strcharinfo(3));
+	if (.@f < 1)
+		end;
+	callfunc "F_RootMarks";
+	if (@rootdeep)
+		end;
+	@rootdeep = true;
+	addtimer rand(240, 420) * 1000, "Rootdeep::OnMoment";
+	end;
+
+// OnMoment: a line for the attached player.
+OnMoment:
+	.@f = inarray(.Map$, strcharinfo(3));
+	if (.@f < 1) {
+		@rootdeep = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "Rootdeep::OnMoment";
+	if (!Hp)
+		end;
+	switch (rand(4) + (.@f - 1) * 4) {
+	case 0:
+		dispbottom "A mine cart rolls past in the next tunnel. There are no rails in the next tunnel.", 0xC8A070;
+		break;
+	case 1:
+		dispbottom "The timber creaks. It sounds like it's thinking it over.", 0xC8A070;
+		break;
+	case 2:
+		dispbottom "Somebody is humming a digging song, a long way down. It stops in the middle of a line.", 0xC8A070;
+		break;
+	case 3:
+		dispbottom "Dirt trickles onto your shoulder. Something overhead is going the same way as you.", 0xC8A070;
+		break;
+	case 4:
+		dispbottom "The wall is warm. You take your hand away.", 0xC8A070;
+		break;
+	case 5:
+		dispbottom "A Lost Digger mutters a number and holds out his hand. When you don't pay, he goes on digging.",
+			0xC8A070;
+		break;
+	case 6:
+		dispbottom "For a moment your own heart keeps time with the floor. You breathe until it doesn't.", 0xC8A070;
+		break;
+	case 7:
+		dispbottom "There's a lunch pail on a ledge. Whatever was in it has eaten it.", 0xC8A070;
+		break;
+	}
+	end;
+}
+
+// Where attacks are about to land: #drspot1x on F1 and #drspot2x on F2, the Elder Rootworm's and the Rotheart's lashes
+a3_root01,1,1,0	script	#drspot10	HIDDEN_NPC,{
+	end;
+}
+a3_root01,1,1,0	duplicate(#drspot10)	#drspot11	HIDDEN_NPC
+a3_root01,1,1,0	duplicate(#drspot10)	#drspot12	HIDDEN_NPC
+a3_root01,1,1,0	duplicate(#drspot10)	#drspot13	HIDDEN_NPC
+a3_root01,1,1,0	duplicate(#drspot10)	#drspot14	HIDDEN_NPC
+a3_root01,1,1,0	duplicate(#drspot10)	#drspot15	HIDDEN_NPC
+a3_root01,1,1,0	duplicate(#drspot10)	#drworm	HIDDEN_NPC
+a3_root02,1,1,0	duplicate(#drspot10)	#drspot20	HIDDEN_NPC
+a3_root02,1,1,0	duplicate(#drspot10)	#drspot21	HIDDEN_NPC
+a3_root02,1,1,0	duplicate(#drspot10)	#drspot22	HIDDEN_NPC
+a3_root02,1,1,0	duplicate(#drspot10)	#drspot23	HIDDEN_NPC
+a3_root02,1,1,0	duplicate(#drspot10)	#drspot24	HIDDEN_NPC
+a3_root02,1,1,0	duplicate(#drspot10)	#drspot25	HIDDEN_NPC
+a3_root02,1,1,0	duplicate(#drspot10)	#drlash00	HIDDEN_NPC
+a3_root02,1,1,0	duplicate(#drspot10)	#drlash01	HIDDEN_NPC
+a3_root02,1,1,0	duplicate(#drspot10)	#drlash02	HIDDEN_NPC
+a3_root02,1,1,0	duplicate(#drspot10)	#drlash10	HIDDEN_NPC
+a3_root02,1,1,0	duplicate(#drspot10)	#drlash11	HIDDEN_NPC
+a3_root02,1,1,0	duplicate(#drspot10)	#drlash12	HIDDEN_NPC
+a3_root02,1,1,0	duplicate(#drspot10)	#drlash20	HIDDEN_NPC
+a3_root02,1,1,0	duplicate(#drspot10)	#drlash21	HIDDEN_NPC
+a3_root02,1,1,0	duplicate(#drspot10)	#drlash22	HIDDEN_NPC
+
+// Where a Bloodroot burned out: the beat doesn't reach whoever stands within 3 cells.
+a3_root02,1,1,0	script	#drclean0	4_BONFIRE,{
+	end;
+}
+a3_root02,1,1,0	duplicate(#drclean0)	#drclean1	4_BONFIRE
+a3_root02,1,1,0	duplicate(#drclean0)	#drclean2	4_BONFIRE
+a3_root02,1,1,0	duplicate(#drclean0)	#drclean3	4_BONFIRE
+a3_root02,1,1,0	duplicate(#drclean0)	#drclean4	4_BONFIRE
+a3_root02,1,1,0	duplicate(#drclean0)	#drclean5	4_BONFIRE
+a3_root02,1,1,0	duplicate(#drclean0)	#drclean6	4_BONFIRE
+a3_root02,1,1,0	duplicate(#drclean0)	#drclean7	4_BONFIRE
+
+// F_Heartrot <seconds>: healing does 30% less for the attached player.
+function	script	F_Heartrot	{
+	bonus_script "{ bonus bHealPower2,-30; bonus bAddItemHealRate,-30; }", getarg(0), 1|8|1024, 2, EFST_CRITICALWOUND;
+	specialeffect2 EF_POISONHIT;
+	showscript "Heartrot", getcharid(3), SELF;
+	return;
+}
+
+// F_RootMarks: the attached player's marks on the map of the floor they're on.
+function	script	F_RootMarks	{
+	if (strcharinfo(3) == "a3_root01") {
+		viewpoint checkquest(93024) == 1 && A3Lamps < 5 ? 1 : 2, 118, 92, 310, 0xFFD27F;
+		viewpoint checkquest(93025) == 1 && checkquest(93025, HUNTING) != 2 ? 1 : 2, 164, 159, 311, 0xFFD27F;
+		setarray .@x, 143, 105, 113, 124, 96, 79;
+		setarray .@y, 89, 78, 108, 79, 95, 111;
+		for (.@i = 0; .@i < 6; .@i++)
+			viewpoint checkquest(93029) == 1 && !(A3Smoked & 1 << .@i) ? 1 : 2, .@x[.@i], .@y[.@i], 312 + .@i, 0xFFD27F;
+		for (.@h = 0; .@h < 10; .@h++)
+			viewpoint (.@h < 4 ? checkquest(93028) == 2 : $@RootHoleTill[.@h]) ? 1 : 2, $@RootHoleX[.@h], $@RootHoleY[.@h],
+				330 + .@h, .@h < 4 ? 0x7FD27F : 0xB07A45;
+		return;
+	}
+	if (strcharinfo(3) != "a3_root02")
+		return;
+	viewpoint checkquest(93026) == 1 && A3Beats < 3 ? 1 : 2, 138, 176, 310, 0xFFD27F;
+	viewpoint checkquest(93027) == 1 && !(A3Tags & 1 << 4) ? 1 : 2, 210, 230, 311, 0xFFD27F;
+	viewpoint checkquest(93027) == 1 && !(A3Tags & 1 << 10) || checkquest(93030) == 1 && A3Veins < 4 ? 1 : 2, 143, 159, 312,
+		0xFFD27F;
+	return;
+}
+
+// F_RootKill (a kill hook, killhook.txt): what a death on either floor leaves behind, what hears it, and what the quests
+// count, for everybody who helped.
+function	script	F_RootKill	{
+	if (strcharinfo(3) != "a3_root01" && strcharinfo(3) != "a3_root02")
+		return;
+	if (strcharinfo(3) == "a3_root01") {
+		if (getarg(0) == 31263 && rand(100) < 25)
+			callfunc "F_RootHole", getarg(1), getarg(2), isequipped(61664) ? 360 : 180;
+		.@n = getareaunits(BL_MOB, "a3_root01", getarg(1) - 9, getarg(2) - 9, getarg(1) + 9, getarg(2) + 9, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (.@mob[UMOB_MOBID] == 31264 && .@mob[UMOB_HP] > 0 && !.@mob[UMOB_TARGETID])
+				unitattack .@gids[.@i], getcharid(3);
+		}
+	} else if (getarg(0) == 31268)
+		callfunc "F_RootClean", getarg(1), getarg(2);
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		switch (getarg(0)) {
+		case 31264:
+			if (checkquest(93024) != 1 || A3Lamps >= 5 || rand(100) >= 25)
+				continue;
+			A3Lamps++;
+			showscript "Lanterns: " + A3Lamps + " of 5", getcharid(3), SELF;
+			dispbottom "Five Lamps: a crew lantern, polished by a great many small paws. " + A3Lamps + " of 5." +
+				(A3Lamps < 5 ? "" : " Take them to Foreman Hadley."), 0xDDCC88;
+			callfunc "F_LedgerSeal", 1;
+			break;
+		case 31266:
+			if (checkquest(93027) != 1 || rand(100) >= 25)
+				continue;
+			callfunc "F_RootTag";
+			break;
+		case 31725:
+			if (checkquest(93030) != 1 || A3Veins >= 4)
+				continue;
+			A3Veins++;
+			showscript "Veins cut: " + A3Veins + " of 4", getcharid(3), SELF;
+			dispbottom "Burn It Out: " + A3Veins + " of 4 veins cut.", 0xDDCC88;
+			break;
+		case 31018:
+			if (checkquest(93027) != 1 || A3Tags & 1 << 10)
+				continue;
+			A3Tags |= 1 << 10;
+			dispbottom "The Roll: the floor goes quiet, for the space of one breath. Tell Foreman Hadley.", 0xDDCC88;
+			break;
+		case 31270:
+			break;
+		default:
+			continue;
+		}
+		callfunc "F_RootMarks";
+		questinfo_refresh;
+	}
+	return;
+}
+
+// F_RootHole <x>, <y>, <seconds>: a dead Rootborer leaves a hole. A seventh takes the place of the oldest.
+function	script	F_RootHole	{
+	for (.@i = 0; .@i < getarraysize($@RootFreeX); .@i++)
+		if (distance(getarg(0), getarg(1), $@RootFreeX[.@i], $@RootFreeY[.@i]) <= 4)
+			return;
+	.@to = 4;
+	for (.@h = 0; .@h < 10; .@h++) {
+		if ((.@h < 4 || $@RootHoleTill[.@h]) &&
+			distance(getarg(0), getarg(1), $@RootHoleX[.@h], $@RootHoleY[.@h]) <= 2)
+			return;
+		if (.@h > 4 && $@RootHoleTill[.@h] < $@RootHoleTill[.@to])
+			.@to = .@h;
+	}
+	$@RootHoleX[.@to] = getarg(0);
+	$@RootHoleY[.@to] = getarg(1);
+	$@RootHoleTill[.@to] = gettimetick(2) + getarg(2);
+	movenpc "Worm Hole#dr" + .@to, getarg(0), getarg(1);
+	enablenpc "Worm Hole#dr" + .@to;
+	viewpointmap "a3_root01", 1, getarg(0), getarg(1), 330 + .@to, 0xB07A45;
+	dispbottom "The Rootborer has left its hole open. It goes somewhere.", 0xC8A070;
+	return;
+}
+
+// F_RootClean <x>, <y>: the ground where a Bloodroot burned out stays clean for a while.
+function	script	F_RootClean	{
+	for (.@c = 1; .@c < 8; .@c++)
+		if ($@RootCleanTill[.@c] < $@RootCleanTill[.@to])
+			.@to = .@c;
+	$@RootCleanX[.@to] = getarg(0);
+	$@RootCleanY[.@to] = getarg(1);
+	$@RootCleanTill[.@to] = gettimetick(2) + $@RootCleanFor;
+	movenpc "#drclean" + .@to, getarg(0), getarg(1);
+	enablenpc "#drclean" + .@to;
+	return;
+}
+
+// F_RootTag: the attached player takes a tag they don't have yet off a Lost Digger (93027; A3Tags, a bit for each of
+// F_RootNames's). The fifth isn't among them: the Grave Collector has it.
+function	script	F_RootTag	{
+	for (.@t = 0; .@t < 10; .@t++) {
+		if (.@t == 4 || A3Tags & 1 << .@t)
+			continue;
+		.@left[.@n] = .@t;
+		.@n++;
+	}
+	if (!.@n)
+		return;
+	.@t = .@left[rand(.@n)];
+	A3Tags |= 1 << .@t;
+	dispbottom "The Roll: a tag on a cord, worn almost smooth. It says \"" + callfunc("F_RootNames", .@t) + "\". " +
+		"Show it to Foreman Hadley.", 0xDDCC88;
+	return;
+}
+
+// F_RootNames <tag>{, <whole>}: what's left of the name on a tag, or all of it. The first five are Hadley's crew.
+function	script	F_RootNames	{
+	if (getarg(1, false))
+		setarray .@name$, "Dunstan", "Marl", "Oswin", "Tibb", "Corwyn", "Hask", "Brant", "Lorne", "Ferris", "Ansel";
+	else
+		setarray .@name$, "D-NS--N", "M-RL", "-SW-N", "T-BB", "C-RW--", "H-SK", "BR-N-", "L-RN-", "F-RR-S", "-NS-L";
+	return .@name$[getarg(0)];
+}
+
+//===== The holes ============================================
+// A hole drops whoever climbs in out of another one: anywhere from a Rootborer's, and where they like from one of the
+// four that Clerk Bettany's map keeps open. Mapping the Dark (93028) counts trips of at least 30 cells (A3Holes).
+-	script	WormHole	-1,{
+	.@h = atoi(charat(strnpcinfo(2), 2));
+	.@mapped = checkquest(93028) == 2;
+	if (.@h < 4 && !.@mapped) {
+		dispbottom "A hole, with a pit prop across it. Whoever put that there didn't know where it goes, either. " +
+			"Clerk Bettany might.", 0xC8A070;
+		end;
+	}
+	if (@holed > gettimetick(2)) {
+		dispbottom "Your head's still spinning from the last one.", 0xC8A070;
+		end;
+	}
+	.@pick = 5;
+	if (.@h < 4) {
+		setarray .@where$, "The entrance", "The Root Face", "The Worm Gallery", "The way down";
+		.@where$[.@h] = "";
+		.@pick = select(.@where$[0], .@where$[1], .@where$[2], .@where$[3], "Wherever it goes", "Stay here");
+		close2;
+		if (.@pick == 6 || isdead())
+			end;
+	}
+	.@to = .@pick - 1;
+	if (.@pick == 5) {
+		for (.@o = .@mapped ? 0 : 4; .@o < 10; .@o++) {
+			if (.@o == .@h || .@o >= 4 && !$@RootHoleTill[.@o])
+				continue;
+			.@open[.@n] = .@o;
+			.@n++;
+		}
+		if (!.@n) {
+			dispbottom "It ends in loose dirt. There's no other hole open.", 0xC8A070;
+			end;
+		}
+		.@to = .@open[rand(.@n)];
+	}
+	@holed = gettimetick(2) + 5;
+	.@far = distance($@RootHoleX[.@h], $@RootHoleY[.@h], $@RootHoleX[.@to], $@RootHoleY[.@to]) >= 30;
+	specialeffect2 EF_SPRINKLESAND;
+	warp "a3_root01", $@RootHoleX[.@to], $@RootHoleY[.@to];
+	if (checkquest(93028) != 1 || A3Holes >= 6)
+		end;
+	if (!.@far) {
+		dispbottom "Mapping the Dark: that one barely went anywhere. It takes a trip of 30 cells or more.", 0xDDCC88;
+		end;
+	}
+	A3Holes++;
+	showscript "Holes mapped: " + A3Holes + " of 6", getcharid(3), SELF;
+	dispbottom "Mapping the Dark: you mark both ends. " + A3Holes + " of 6." + (A3Holes < 6 ? "" : " Take it to " +
+		"Clerk Bettany."), 0xDDCC88;
+	questinfo_refresh;
+	end;
+}
+a3_root01,50,55,4	duplicate(WormHole)	Worm Hole#dr0	4_CRACK
+a3_root01,220,100,4	duplicate(WormHole)	Worm Hole#dr1	4_CRACK
+a3_root01,172,179,4	duplicate(WormHole)	Worm Hole#dr2	4_CRACK
+a3_root01,131,197,4	duplicate(WormHole)	Worm Hole#dr3	4_CRACK
+a3_root01,2,2,4	duplicate(WormHole)	Worm Hole#dr4	4_CRACK
+a3_root01,2,2,4	duplicate(WormHole)	Worm Hole#dr5	4_CRACK
+a3_root01,2,2,4	duplicate(WormHole)	Worm Hole#dr6	4_CRACK
+a3_root01,2,2,4	duplicate(WormHole)	Worm Hole#dr7	4_CRACK
+a3_root01,2,2,4	duplicate(WormHole)	Worm Hole#dr8	4_CRACK
+a3_root01,2,2,4	duplicate(WormHole)	Worm Hole#dr9	4_CRACK
+
+//===== Foreman Hadley =======================================
+// The Heart of the Rot, on F1: Five Lamps (93024, A3Lamps) and What They Ran From (93025, the Elder Rootworm). Smoke Them
+// Out (93029, A3Smoked, a bit for each burrow).
+a3_root01,35,60,5	script	Foreman Hadley#dr1	4_M_EINMINER,{
+	mes "[Foreman Hadley]";
+	if (checkquest(93024) == 1 && A3Lamps >= 5) {
+		completequest 93024;
+		getexp 52000, 42000;
+		questinfo_refresh;
+		mes "Five. ^777777He sets them down in a row, and then he puts the row straight.^000000 They still have " +
+			"^0000FFoil^000000 in them. You don't put down a lamp with oil in it. Not down here.";
+		mes "See the stamp in the brass? An ^0000FFopen ledger^000000. That's who hired us. Never met them. Paid up " +
+			"front, asked for one thing: dig ^0000FFdown^000000, and don't stop at the roots.";
+		next;
+		mes "[Foreman Hadley]";
+		mes "So they weren't lost, and they weren't walking. They were ^0000FFrunning^000000, and I think I know " +
+			"from what. Come and see me when you've got your breath back.";
+		close;
+	}
+	if (checkquest(93025) == 1 && checkquest(93025, HUNTING) == 2) {
+		completequest 93025;
+		getexp 60000, 48000;
+		questinfo_refresh;
+		mes "That thing's older than the mine. It's older than ^0000FFmines^000000. And it was up here in the " +
+			"galleries, digging as hard as it could, ^0000FFaway^000000 from the shaft.";
+		mes "I've been going at this backwards. My lot didn't run from the worm. They ran ^0000FFwith^000000 it.";
+		next;
+		mes "[Foreman Hadley]";
+		mes "And then it took one end of the tunnel, and that left them the ^0000FFother^000000. Down.";
+		mes "I'm going after them. There's a camp a few steps from the foot of the ladder. ^0000FFFind me " +
+			"there^000000. Walk soft on the way: the Moles can't see you, but they hear every last thing you kill.";
+		close;
+	}
+	if (checkquest(93029) == 1 && A3Smoked == 63) {
+		callfunc "F_SideDone", 93029, "#RootLegacy", 2, 100, "Smoke Them Out";
+		callfunc "F_GetUnique", 61665;	// Hadley's Mining Pick
+		getexp 56000, 45000;
+		questinfo_refresh;
+		mes "Smells like the canteen on a Friday. That's ^0000FFbeautiful^000000 work.";
+		mes "Take my ^0000FFpick^000000. No, take it, I've got a bad shoulder and a new one. It's never met a rock " +
+			"it didn't like. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	.@lamps = checkquest(93024);
+	.@ran = checkquest(93025);
+	.@smoke = checkquest(93029);
+	if (.@lamps == 1)
+		mes "You have ^0000FF" + A3Lamps + "^000000 of the five. The ^0000FFWarrens^000000 are on your map. It's " +
+			"always the Moles. If it shines, a Mole has it.";
+	else if (.@ran == 1)
+		mes "It's in the ^0000FFWorm Gallery^000000. On your map. When it's had enough it goes down one hole and " +
+			"comes up another, and your map will show you which.";
+	else if (.@ran == 2)
+		mes "I'm downstairs, mostly. I only came up for the ^0000FFtea^000000.";
+	else
+		mes "You're not from the ^0000FFcompany^000000. Good. The company sends people to ask me how many days we've " +
+			"lost. I tell them it isn't the ^0000FFdays^000000.";
+	next;
+	switch (select("How do these tunnels work?", BaseLevel < 56 ? "" : .@lamps == -1 ? "Five Lamps" : .@lamps == 2 &&
+		.@ran == -1 ? "What They Ran From" : "", .@smoke == 1 || .@smoke == -1 && BaseLevel >= 56 ? "Smoke Them Out" : "",
+		"Can you make me something?", "Goodbye")) {
+	case 1:
+		mes "[Foreman Hadley]";
+		mes "The ^0000FFRootborers^000000 dig them. Kill one, and one time in four its hole's still open. Climb in, " +
+			"and you come out of another one, wherever that is. ^0000FFThree minutes^000000, and they fall in.";
+		mes "They're all on your map while they last. Never more than ^0000FFsix^000000 at once. " +
+			"^0000FFBettany^000000 is trying to draw them. She's in the side gallery in the east, and she's stopped " +
+			"talking to me about it.";
+		next;
+		mes "[Foreman Hadley]";
+		mes "Borers go under when they see you, too. If the ground marks your spot, it's not a compliment. " +
+			"^0000FFMove^000000.";
+		mes "The ^0000FFMoles^000000 won't start anything. They're blind. But they've got ears, and if you kill " +
+			"something near them they all want to know about it.";
+		close;
+	case 2:
+		if (.@lamps == -1) {
+			mes "[Foreman Hadley]";
+			mes "I had ^0000FFfive^000000 on the night shift. Good crew. One morning the cage came up empty, and " +
+				"it's come up empty for a month. No bodies. No tools. Not even their ^0000FFlamps^000000.";
+			mes "Now, a body can go missing. But a ^0000FFlamp^000000 only goes one place in this mine. There's a " +
+				"warren in the southwest, and the Moles in there like anything that shines.";
+			next;
+			mes "[Foreman Hadley]";
+			mes "Find me the ^0000FFfive lanterns^000000. If they're smashed, I'll know. If they're not, I'll know " +
+				"something worse.";
+			mes "^777777(" + callfunc("F_PowerLine", 58, 61, callfunc("F_MapPower", "a3_root01", 58, 61)) + ")^000000";
+			next;
+			if (select("I'll find your lanterns:Not now") == 2)
+				close;
+			setquest 93024;
+			callfunc "F_RootMarks";
+			questinfo_refresh;
+			mes "[Foreman Hadley]";
+			mes "It's on your map. The Moles will have them ^0000FFon^000000 them. Don't ask me how.";
+			close;
+		}
+		mes "[Foreman Hadley]";
+		mes "There's a ^0000FFworm^000000 in the big gallery, up in the northeast. An old one. We knew about it. We " +
+			"left it alone and it left us alone, for nine years.";
+		mes "Then one night it came up out of the deep and went through three of my galleries like they were butter. " +
+			"It hasn't stopped since. ^0000FFThat^000000 night.";
+		next;
+		mes "[Foreman Hadley]";
+		mes "So that's what they ran from. Go and put it down for me. I'd like to have ^0000FFone^000000 thing in " +
+			"this mine that makes sense.";
+		mes "It takes holes, same as you. When it leaves by one, ^0000FFfollow^000000 it.";
+		next;
+		if (select("I'll put it down:Not now") == 2)
+			close;
+		setquest 93025;
+		callfunc "F_RootMarks";
+		questinfo_refresh;
+		mes "[Foreman Hadley]";
+		mes "It's on your map. Mind your ^0000FFfeet^000000: it comes up from below, and the ground tells you two " +
+			"seconds before.";
+		close;
+	case 3:
+		mes "[Foreman Hadley]";
+		if (.@smoke == 1) {
+			mes "You've stopped ^0000FF" + callfunc("F_BitCount", A3Smoked) + "^000000 of the six. The rest are on " +
+				"your map. Kill whatever's sitting at the next one before you kneel down.";
+			close;
+		}
+		mes "Moles. Six ^0000FFburrows^000000 in the Warrens, and every one of them comes up under something I've " +
+			"just finished propping up.";
+		mes "Here's a sack of ^0000FFwet straw^000000. Light it, stuff it down, and stop the hole. You'll need four " +
+			"seconds. They'll come out of the ^0000FFnext^000000 one, three at a time, wanting a word.";
+		next;
+		if (select("Give me the straw:Not now") == 2)
+			close;
+		setquest 93029;
+		callfunc "F_RootMarks";
+		questinfo_refresh;
+		mes "[Foreman Hadley]";
+		mes "They're on your map. Don't breathe it in. Or do, it's better than the ^0000FFother^000000 smell.";
+		close;
+	case 4:
+		callfunc "F_RootGear";
+	}
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 56 && (checkquest(93024) == -1 || checkquest(93024) == 2 && " +
+		"checkquest(93025) == -1 || checkquest(93029) == -1)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93024) == 1 && A3Lamps >= 5 || checkquest(93025, HUNTING) == 2 && " +
+		"checkquest(93025) == 1 || checkquest(93029) == 1 && A3Smoked == 63";
+	end;
+}
+
+// The second half, on F2: Between Beats (93026: A3Beats, 1 and 2 for beats let by in a row, 3 at the chamber's mouth) and
+// The Roll (93027: A3Tags, a bit for each tag found and bit 10 for the Rotheart; A3Roll, a bit for each tag he has seen).
+a3_root02,60,51,5	script	Foreman Hadley#dr2	4_M_EINMINER,{
+	mes "[Foreman Hadley]";
+	if (checkquest(93026) == 1 && A3Beats >= 3) {
+		completequest 93026;
+		getexp 60000, 48000;
+		questinfo_refresh;
+		mes "You stood at the ^0000FFdoor^000000 of it. And it's a heart. A real one.";
+		mes "Then that's what we dug into. That's what the ^0000FFledger^000000 people wanted us to find, or wanted " +
+			"out of the way. And every time it beats, somebody who used to be mine picks up a shovel.";
+		next;
+		mes "[Foreman Hadley]";
+		mes "Give me a minute. Then there's one more thing I need, and it's the bad one.";
+		close;
+	}
+	.@beats = checkquest(93026);
+	.@roll = checkquest(93027);
+	if (.@roll == 1) {
+		callsub S_Roll;
+		close;
+	}
+	if (checkquest(93025) != 2)
+		mes "Watch the floor. It ^0000FFbeats^000000. If you've got questions, ask me ^0000FFupstairs^000000: I'm " +
+			"less busy there, and it holds still.";
+	else if (.@beats == 1)
+		mes "Its room's on your map. Let ^0000FFtwo^000000 beats in a row go by you, and get to the way in before " +
+			"the third. Burn a ^0000FFBloodroot^000000 out, stand where it stood, and it can't touch you.";
+	else if (.@roll == 2)
+		mes "^777777He has five tags on a nail, in a row. The row is straight.^000000 Morning. Or whatever it is.";
+	else
+		mes "You came. Mind your ^0000FFhands^000000, don't touch the walls. They're warm.";
+	next;
+	switch (select("What's that noise?", .@beats == -1 && checkquest(93025) == 2 ? "Between Beats" : "", .@beats == 2 &&
+		.@roll == -1 ? "The Roll" : "", "Can you make me something?", "Goodbye")) {
+	case 1:
+		mes "[Foreman Hadley]";
+		mes "Every ^0000FFthirty seconds^000000. You hear it, and a second later it goes through you. It rots you: " +
+			"for ten seconds nothing heals you like it should.";
+		mes "Does the monsters good, a little. But then they hang there, ^0000FFslack^000000, for five seconds, like " +
+			"wet laundry. That's when you hit them.";
+		next;
+		mes "[Foreman Hadley]";
+		mes "The ^0000FFBloodroots^000000 burn when they die, and it can't cross the ash. Twenty seconds or so. So " +
+			"save one till the next beat's nearly due.";
+		mes "And don't leave the ^0000FFLeeches^000000 for later. They get fatter with every beat. Or do. There's " +
+			"more in a fat one.";
+		close;
+	case 2:
+		mes "[Foreman Hadley]";
+		mes "I've put my ear to the wall. It comes from the ^0000FFmiddle^000000 of the floor, and it's the same as " +
+			"mine. Same beat, I mean. It wasn't when I ^0000FFgot^000000 here.";
+		mes "I need to know what's making it. I've tried, and it catches me, and I wake up holding a shovel.";
+		next;
+		mes "[Foreman Hadley]";
+		mes "Let ^0000FFtwo beats^000000 in a row go by you without them touching you, on ground where a " +
+			"^0000FFBloodroot^000000 burned out. Then you're clean, and you can walk up to it. Go, before the next " +
+			"one gets you.";
+		mes "^777777(" + callfunc("F_PowerLine", 62, 64, callfunc("F_MapPower", "a3_root02", 62, 64)) + ")^000000";
+		next;
+		if (select("I'll go and look:Not now") == 2)
+			close;
+		setquest 93026;
+		callfunc "F_RootMarks";
+		questinfo_refresh;
+		mes "[Foreman Hadley]";
+		mes "It's on your map. If you find yourself ^0000FFwhistling^000000, come straight back.";
+		close;
+	case 3:
+		mes "[Foreman Hadley]";
+		mes "Those ^0000FFDiggers^000000 out there. Some of them are from the old company, before my time. Some of " +
+			"them are ^0000FFmine^000000. I can't tell anymore. I've looked right at them and I can't tell.";
+		mes "But they all wear their ^0000FFtags^000000. Give them a clean end, and bring me what they're wearing. " +
+			"I'll know the names, even if there's not much left of them.";
+		next;
+		mes "[Foreman Hadley]";
+		mes "The roll's in your log. ^0000FFDunstan, Marl, Oswin, Tibb, Corwyn^000000. There's a thing that " +
+			"^0000FFcollects^000000 off the dead, in the northeast. If one of them isn't out there walking, look in " +
+			"its bundle.";
+		mes "And then ^0000FFstop that heart^000000, so none of them has to get up tomorrow.";
+		next;
+		if (select("I'll bring them back:Not now") == 2)
+			close;
+		setquest 93027;
+		callfunc "F_RootMarks";
+		questinfo_refresh;
+		mes "[Foreman Hadley]";
+		mes "One at a time, when you bring them. I want to ^0000FFread^000000 them.";
+		close;
+	case 4:
+		callfunc "F_RootGear";
+	}
+	close;
+
+// S_Roll: he reads one tag at a time.
+S_Roll:
+	if ((A3Roll & 31) == 31) {
+		if (!(A3Tags & 1 << 10)) {
+			mes "All five. They're on the nail. Now go and ^0000FFstop that heart^000000. It's on your map.";
+			return;
+		}
+		callfunc "F_SideDone", 93027, "#RootLegacy", 1, 300, "The Heart of the Rot";
+		callfunc "F_QuestReward", 93027, 57, 65;
+		getexp 120000, 96000;
+		callfunc "F_RootMarks";
+		questinfo_refresh;
+		mes "^777777He stops talking in the middle of a word, and listens. For a while there's nothing to listen " +
+			"to.^000000";
+		mes "It'll start again. Things like that always do. But not ^0000FFtonight^000000, and tonight's what I owe " +
+			"them.";
+		next;
+		mes "[Foreman Hadley]";
+		mes "Somebody paid to have that hole dug, and nobody's come to ask what we found. You know what that means? " +
+			"It means they already ^0000FFknew^000000.";
+		mes "If you ever meet whoever stamps those ledgers, tell them the night shift's ^0000FFsigned off^000000. " +
+			"All five. Here. My lads would have wanted you to have this.";
+		return;
+	}
+	for (.@t = 0; .@t < 10; .@t++) {
+		if (!(A3Tags & 1 << .@t) || A3Roll & 1 << .@t)
+			continue;
+		.@tag[.@n] = .@t;
+		.@menu$ += "The tag that says " + callfunc("F_RootNames", .@t) + ":";
+		.@n++;
+	}
+	mes "^0000FF" + callfunc("F_BitCount", A3Roll & 31) + "^000000 of my five are on the nail." + (.@n ? " What have " +
+		"you got?" : " The Diggers have the tags, and the ^0000FFCollector^000000's bundle has whatever they've lost.");
+	if (!.@n)
+		return;
+	next;
+	mes "^777777(The roll: Dunstan, Marl, Oswin, Tibb, Corwyn.)^000000";
+	.@k = select(.@menu$ + "Nothing yet") - 1;
+	if (.@k == .@n)
+		return;
+	.@t = .@tag[.@k];
+	A3Roll |= 1 << .@t;
+	questinfo_refresh;
+	mes "[Foreman Hadley]";
+	switch (.@t) {
+	case 0:
+		mes "^0000FFDunstan^000000. He could sleep standing up. I always thought that was the worst thing about him.";
+		break;
+	case 1:
+		mes "^0000FFMarl^000000. Owes me forty zeny. ^777777He hangs it on the nail.^000000 Owed.";
+		break;
+	case 2:
+		mes "^0000FFOswin^000000. His mother sends him socks. She still does. I've got a whole box of them upstairs.";
+		break;
+	case 3:
+		mes "^0000FFTibb^000000. The little one. He'd have been the first in and the last out.";
+		break;
+	case 4:
+		mes "^0000FFCorwyn^000000. He never got up again, then. Not once. ^777777He's quiet for a bit.^000000 Good " +
+			"lad. Stubborn.";
+		break;
+	default:
+		mes "That's ^0000FF" + callfunc("F_RootNames", .@t, true) + "^000000. Not one of mine. The old company, by " +
+			"the cut of the brass. I'll send it on to ^0000FFsomebody^000000.";
+	}
+	if ((A3Roll & 31) == 31) {
+		next;
+		mes "[Foreman Hadley]";
+		mes "That's five. That's the ^0000FFwhole shift^000000." + (A3Tags & 1 << 10 ? " And I heard that thing " +
+			"stop. Ask me again in a minute, will you?" : " Now stop that ^0000FFheart^000000. It's on your map.");
+	}
+	return;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93025) == 2 && checkquest(93026) == -1 || checkquest(93026) == 2 && " +
+		"checkquest(93027) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93026) == 1 && A3Beats >= 3 || checkquest(93027) == 1 && " +
+		"((A3Tags & 1023 & ~A3Roll) > 0 || (A3Roll & 31) == 31 && A3Tags >= 1024)";
+	end;
+}
+
+// The mouth of the heart's chamber, where Between Beats ends
+a3_root02,138,176,0	script	#drmouth	HIDDEN_NPC,4,4,{
+	end;
+
+OnTouch:
+	if (checkquest(93026) != 1 || A3Beats != 2)
+		end;
+	A3Beats = 3;
+	dispbottom "Between Beats: you're standing at the door of it, and it's a heart, as big as a house. Tell Foreman " +
+		"Hadley.", 0xDDCC88;
+	callfunc "F_RootMarks";
+	questinfo_refresh;
+	end;
+}
+
+// F_RootGear: Hadley makes the Rootdeep's gear.
+function	script	F_RootGear	{
+	setarray .@gear, 61661, 61662, 61663;	// Rootworm Boots, Collector's Clasp, Heartwood Staff
+	setarray .@recipe$, "60687 3 60105 30", "60688 3 60107 25", "60689 3 60106 40";
+	mes "[Foreman Hadley]";
+	mes "I can make you something out of what lives down here. It won't be ^0000FFpretty^000000.";
+	next;
+	.@g = callfunc("F_TradeFor", "Foreman Hadley", .@gear, .@recipe$);
+	if (.@g < 0)
+		return;
+	callfunc "F_GetUnique", .@gear[.@g];
+	mes "[Foreman Hadley]";
+	mes "There. It's seen worse than you have. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+	return;
+}
+
+//===== Clerk Bettany ========================================
+// Mapping the Dark (93028): six trips of at least 30 cells through the holes (A3Holes).
+a3_root01,200,33,3	script	Clerk Bettany#dr	4_F_EINWOMAN,{
+	mes "[Clerk Bettany]";
+	.@map = checkquest(93028);
+	if (.@map == 1 && A3Holes >= 6) {
+		callfunc "F_SideDone", 93028, "#RootLegacy", 4, 100, "Mapping the Dark";
+		callfunc "F_GetUnique", 61664;	// Bettany's Survey Lamp
+		getexp 56000, 45000;
+		callfunc "F_RootMarks";
+		questinfo_refresh;
+		mes "Six pairs. ^777777She draws six lines, turns the sheet around, and goes very still.^000000 They all " +
+			"cross in ^0000FFfour places^000000. They aren't wandering at all. There are four old holes, and " +
+			"everything else is a ^0000FFdetour^000000.";
+		mes "I've had them ^0000FFpropped^000000. They're green on your map, they stay open, and you can choose " +
+			"which one you come out of. Do you know how long it's been since something down here did what I " +
+			"^0000FFdrew^000000?";
+		next;
+		mes "[Clerk Bettany]";
+		mes "Take my ^0000FFlamp^000000. The borers don't care for the light, and they leave in such a hurry that " +
+			"their holes last twice as long. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	mes .@map == 1 ? "^0000FF" + A3Holes + "^000000 of 6. In one, out of the other, at least ^0000FF30 cells^000000 " +
+		"apart, or it's not a tunnel. It's a ^0000FFdent^000000." : .@map == 2 ? "Four holes. Exactly where they are " +
+		"on the sheet. I come and look at them sometimes." : "Please don't move that. Or that. That's the " +
+		"^0000FFwest gallery^000000 you're standing on.";
+	next;
+	switch (select("What are you drawing?", .@map == -1 && BaseLevel >= 56 ? "Mapping the Dark" : "", A3Seals & 2 ?
+		"Do you sign your letters \"B\"?" : "", "Goodbye")) {
+	case 1:
+		mes "[Clerk Bettany]";
+		mes "The mine. All of it. I was sent to survey ^0000FFtwelve galleries^000000. On Monday there were " +
+			"fourteen. On Tuesday I came out of one I hadn't ^0000FFgone into^000000.";
+		mes "It's the ^0000FFRootborers^000000. They leave holes, the holes join up, and then they fall in and join " +
+			"up differently. I've gone through a great many ^0000FFerasers^000000.";
+		close;
+	case 2:
+		mes "[Clerk Bettany]";
+		mes "I can't map a thing I haven't been through, and I'm not going through that. I have a ^0000FFgood " +
+			"coat^000000 on.";
+		mes "But you look like somebody who's already ruined theirs. When a Rootborer leaves its hole open, " +
+			"^0000FFget in^000000. If another one's open somewhere, you'll come out of it. Mark both ends for me.";
+		next;
+		mes "[Clerk Bettany]";
+		mes "^0000FFSix^000000 trips, each at least ^0000FF30 cells^000000 as the borer digs. Do that, and I can " +
+			"tell you which of these holes are worth keeping.";
+		mes "^777777(" + callfunc("F_PowerLine", 58, 61, callfunc("F_MapPower", "a3_root01", 58, 61)) + ")^000000";
+		next;
+		if (select("I'll go through them:Not now") == 2)
+			close;
+		setquest 93028;
+		questinfo_refresh;
+		mes "[Clerk Bettany]";
+		mes "Holes show on your map while they're open. You'll need ^0000FFtwo^000000 at once, so don't dawdle. And " +
+			"wipe your ^0000FFfeet^000000 before you come back.";
+		close;
+	case 3:
+		mes "[Clerk Bettany]";
+		mes "Everybody asks. ^0000FFNo^000000. I sign everything in full, with the date, in " +
+			"^0000FFtriplicate^000000. I'd be ashamed to send a letter like that.";
+		mes "I've seen that stamp, though. It was on the order for this ^0000FFsurvey^000000. I thought it was a " +
+			"stationer's.";
+		close;
+	}
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 56 && checkquest(93028) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93028) == 1 && A3Holes >= 6";
+	end;
+}
+
+//===== Shaman Ama Kweli =====================================
+// Burn It Out (93030): 15 Rotsilk, and four of the Rotheart's veins cut (A3Veins), in one fight or several.
+a3_root02,25,85,5	script	Shaman Ama Kweli#dr	4_F_BRZ_INDIAN,{
+	mes "[Shaman Ama Kweli]";
+	.@burn = checkquest(93030);
+	.@silk = F_Have(60106);
+	if (.@burn == 1 && A3Veins >= 4 && .@silk >= 15) {
+		callfunc "F_SideDone", 93030, "#RootLegacy", 8, 100, "Burn It Out";
+		F_Take(60106, 15);
+		callfunc "F_GetUnique", 61666;	// Pulseward Charm
+		getexp 60000, 48000;
+		callfunc "F_RootMarks";
+		questinfo_refresh;
+		mes "^777777She winds the silk around something that's still moving, and holds it over the coals until it " +
+			"isn't.^000000";
+		mes "There. A small ^0000FFpiece^000000 of it, that has learned to be quiet. When the big one beats, this " +
+			"one ^0000FFflinches^000000 first, and it flinches for you. Once a minute. ^777777(It's unidentified: a " +
+			"Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	if (.@burn == 1)
+		mes "^0000FF" + min(.@silk, 15) + "^000000 of 15 Rotsilk, and ^0000FF" + A3Veins + "^000000 of 4 veins. It " +
+			"doesn't have to be all in one ^0000FFfight^000000. It'll grow you new ones.";
+	else
+		mes .@burn == 2 ? "It's quieter in here since. That's you, and the coals." : "Sit. It can't reach you in " +
+			"here. I asked the stone nicely, and I also ^0000FFburned^000000 it.";
+	next;
+	switch (select("What is that heart?", .@burn == -1 && BaseLevel >= 56 ? "Burn It Out" : "", "Goodbye")) {
+	case 1:
+		mes "[Shaman Ama Kweli]";
+		mes "This island had a ^0000FFgod^000000 once, and it drowned. A thing that size doesn't die all at once. " +
+			"The head went, and the hands. Nobody told the ^0000FFheart^000000.";
+		mes "So it does what hearts do. It ^0000FFfeeds^000000 whatever's nearest: roots, worms, those poor men with " +
+			"the shovels. They don't even get to be tired.";
+		next;
+		mes "[Shaman Ama Kweli]";
+		mes "When it's hurt, it puts out ^0000FFfour veins^000000 and drinks. Cut them, or you'll be there all day. " +
+			"They don't like ^0000FFfire^000000. Nothing that rots does.";
+		close;
+	case 2:
+		mes "[Shaman Ama Kweli]";
+		mes "My people send somebody down here every year to ^0000FFburn^000000 it back. This year it's me. Last " +
+			"year it was my brother, and he took his ^0000FFbeard^000000 off with it.";
+		mes "I need ^0000FF15 Rotsilk^000000 for a wick, and I need ^0000FFfour of its veins cut^000000, so it's " +
+			"weak while I work. It puts them out when it's down to a bit more than half.";
+		next;
+		if (select("I'll cut them:Not now") == 2)
+			close;
+		setquest 93030;
+		callfunc "F_RootMarks";
+		questinfo_refresh;
+		mes "[Shaman Ama Kweli]";
+		mes "It's on your map. Bring ^0000FFfire^000000, if you have any. If you don't, bring ^0000FFpatience^000000.";
+		close;
+	}
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 56 && checkquest(93030) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93030) == 1 && F_Have(60106, 1) >= 15 && A3Veins >= 4";
+	end;
+}
+
+//===== The burrows (93029) ==================================
+-	script	MoleBurrow	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(93029) != 1 || A3Smoked & 1 << .@k) {
+		dispbottom A3Smoked & 1 << .@k ? "Stopped. It's still smoking a little." : "A burrow. Something inside is " +
+			"listening to you.", 0xC8A070;
+		end;
+	}
+	if (callsub(S_Home)) {
+		dispbottom "There are Moles at this one, and they've heard you. Deal with them first.", 0xC8A070;
+		end;
+	}
+	progressbar "0xC8A070", 4;
+	if (callsub(S_Home)) {
+		dispbottom "A Mole has come back, and it isn't pleased. Deal with it first.", 0xC8A070;
+		end;
+	}
+	A3Smoked |= 1 << .@k;
+	specialeffect EF_SMOKE;
+	.@n = callfunc("F_BitCount", A3Smoked);
+	showscript "Burrows stopped: " + .@n + " of 6", getcharid(3), SELF;
+	for (.@i = 1; .@i < 6; .@i++) {
+		.@next = (.@k + .@i) % 6;
+		if (!(A3Smoked & 1 << .@next))
+			break;
+	}
+	if (.@n < 6 && mobcount("a3_root01", "Rootdeep::OnSmoked") < 9) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, "Mole Burrow#dr" + .@next;
+		areamonster "a3_root01", .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", 31264, 3, "Rootdeep::OnSmoked";
+		for (.@i = 0; .@i < 3; .@i++)
+			setunitdata $@mobid[.@i], UMOB_KILLEVENT, 1;	// they count for everything, as any Mole does
+	}
+	dispbottom "Smoke Them Out: " + .@n + " of 6." + (.@n < 6 ? " You can hear them come up out of another one." : " " +
+		"Tell Foreman Hadley."), 0xDDCC88;
+	callfunc "F_RootMarks";
+	questinfo_refresh;
+	end;
+
+// S_Home: whether a living Mole is within 4 cells of the burrow.
+S_Home:
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31264 && .@mob[UMOB_HP] > 0)
+			return true;
+	}
+	return false;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE,
+			"checkquest(93029) == 1 && !(A3Smoked & 1 << " + charat(strnpcinfo(2), 2) + ")";
+	end;
+}
+a3_root01,143,89,4	duplicate(MoleBurrow)	Mole Burrow#dr0	4_SOIL
+a3_root01,105,78,4	duplicate(MoleBurrow)	Mole Burrow#dr1	4_SOIL
+a3_root01,113,108,4	duplicate(MoleBurrow)	Mole Burrow#dr2	4_SOIL
+a3_root01,124,79,4	duplicate(MoleBurrow)	Mole Burrow#dr3	4_SOIL
+a3_root01,96,95,4	duplicate(MoleBurrow)	Mole Burrow#dr4	4_SOIL
+a3_root01,79,111,4	duplicate(MoleBurrow)	Mole Burrow#dr5	4_SOIL
+
+//===== What the Grave Collector drops ======================
+a3_root02,2,2,4	script	Collector's Bundle#dr	4_SKULL_MUD,{
+	if (checkquest(93027) != 1 || A3Tags & 1 << 4) {
+		dispbottom "Boots, belts, a birdcage. Everything it ever took off anybody. None of it's yours.", 0xC8A070;
+		end;
+	}
+	progressbar "0xC8A070", 2;
+	A3Tags |= 1 << 4;
+	dispbottom "The Roll: at the very bottom, wrapped in a clean sock, there's a tag. It says \"" +
+		callfunc("F_RootNames", 4) + "\". Show it to Foreman Hadley.", 0xDDCC88;
+	callfunc "F_RootMarks";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93027) == 1 && !(A3Tags & 1 << 4)";
+	end;
+}
+
+//===== The caches ===========================================
+// Three chests that open once for each character (A3RootCache, a bit for each, the number after #dr).
+-	script	RootCache	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[Miner's Cache]";
+	if (A3RootCache & 1 << .@k) {
+		mes "Empty. You check again anyway.";
+		close;
+	}
+	setarray .@key, 60022, 60022, 60023;	// two Bronze Keys and a Silver Key
+	setarray .@goods, 60105, 60107, 60106;	// Borer Grit, Deep Ore, Rotsilk
+	if (!checkweight(.@key[.@k], 1, .@goods[.@k], 8)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A3RootCache |= 1 << .@k;
+	getitem .@key[.@k], 1;
+	getitem .@goods[.@k], 8;
+	setarray .@note$,
+		"There's a note on the lid: \"Property of Survey. Do NOT put sandwiches in here.\" There's a crust in the corner.",
+		"Somebody's savings, wrapped in a pay slip. The slip is nine years old, and the arithmetic on the back doesn't " +
+			"add up.",
+		"It's warm to the touch. Whoever hid it here came in past the heart, and didn't go back out the same way.";
+	mes .@note$[.@k];
+	close;
+}
+a3_root01,245,25,4	duplicate(RootCache)	Miner's Cache#dr0	4_WOODBOX
+a3_root01,30,215,4	duplicate(RootCache)	Miner's Cache#dr1	4_WOODBOX
+a3_root02,133,142,4	duplicate(RootCache)	Miner's Cache#dr2	4_WOODBOX

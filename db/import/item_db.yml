@@ -2549,6 +2549,31 @@ Body:
     EquipLevelMin: 55
     Script: |
       bonus bAtkEle,Ele_Earth;
+  # The Rootdeep (#260, npc/custom/rootdeep.txt)
+  - Id: 60687
+    AegisName: Elder_Rootworm_Hide
+    Name: Elder Rootworm Hide
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60688
+    AegisName: Collectors_Bundle
+    Name: "Collector's Bundle"
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60689
+    AegisName: Rotheart_Fiber
+    Name: Rotheart Fiber
+    Type: Etc
+    Buy: 12000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -10350,6 +10375,21 @@ Body:
       bonus bVit,2;
       bonus2 bSubRace,RC_Plant,20;
       autobonus2 "{ bonus2 bHPRegenRate,150,1000; }",50,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL; }";
+  - Id: 63342
+    AegisName: Heartrot_Leech_Card
+    Name: Heartrot Leech Card
+    Type: Card
+    Buy: 18000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtkRate,3;
+      bonus bMatkRate,3;
+      bonus bHealPower2,-5;
+      bonus bAddItemHealRate,-5;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -25166,6 +25206,173 @@ Body:
       bonus2 bSubRace,RC_Undead,15; bonus2 bSubRace,RC_Demon,15;
       bonus bMaxHPrate,6;
       bonus2 bAddEffWhenHit,Eff_Confusion,1000;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61661
+    AegisName: Rootworm_Boots
+    Name: Rootworm Boots
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 22
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bVit,2;
+      bonus bMaxHPrate,7;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus bSpeedRate,5;
+      autobonus2 "{ bonus bFlee,25; bonus2 bSubEle,Ele_Earth,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61662
+    AegisName: Collectors_Clasp
+    Name: Collector's Clasp
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 64
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bStr,2; bonus bInt,2;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_DemiHuman,12;
+      bonus bAllStats,2;
+      autobonus "{ bonus bAtkRate,8; bonus bMatkRate,8; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GLORIA; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61663
+    AegisName: Heartwood_Staff
+    Name: Heartwood Staff
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,4; bonus bVit,2;
+      bonus bMatkRate,12;
+      bonus2 bMagicAtkEle,Ele_Earth,15; bonus2 bMagicAtkEle,Ele_Poison,15;
+      autobonus "{ bonus bMatkRate,12; bonus bCastrate,-10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61664
+    AegisName: Bettanys_Survey_Lamp
+    Name: Bettany's Survey Lamp
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 58
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus bDex,3; bonus bLuk,2;
+      bonus2 bResEff,Eff_Blind,5000;
+      bonus bAllStats,2;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61665
+    AegisName: Hadleys_Mining_Pick
+    Name: Hadley's Mining Pick
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 500
+    Weight: 800
+    Attack: 140
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      SuperNovice: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddEle,Ele_Earth,20;
+      bonus bAtkRate,15;
+      autobonus "{ bonus2 bIgnoreDefRaceRate,RC_All,25; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61666
+    AegisName: Pulseward_Charm
+    Name: Pulseward Charm
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 64
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bVit,3; bonus bMaxHPrate,5;
+      bonus bHealPower2,5; bonus bAddItemHealRate,5;
+      bonus bAllStats,2;
+      bonus2 bSubRace,RC_Plant,10;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -61819,6 +62026,335 @@ Body:
       bonus2 bSubRace,RC_Undead,15; bonus2 bSubRace,RC_Demon,15;
       bonus bMaxHPrate,6;
       bonus2 bAddEffWhenHit,Eff_Confusion,1000;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686611
+    AegisName: Rootworm_Boots_S1
+    Original: Rootworm_Boots
+    Name: Rootworm Boots
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 22
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bVit,2;
+      bonus bMaxHPrate,7;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus bSpeedRate,5;
+      autobonus2 "{ bonus bFlee,25; bonus2 bSubEle,Ele_Earth,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686612
+    AegisName: Rootworm_Boots_S2
+    Original: Rootworm_Boots
+    Name: Rootworm Boots
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 22
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bVit,2;
+      bonus bMaxHPrate,7;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus bSpeedRate,5;
+      autobonus2 "{ bonus bFlee,25; bonus2 bSubEle,Ele_Earth,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686621
+    AegisName: Collectors_Clasp_S1
+    Original: Collectors_Clasp
+    Name: Collector's Clasp
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 64
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bStr,2; bonus bInt,2;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_DemiHuman,12;
+      bonus bAllStats,2;
+      autobonus "{ bonus bAtkRate,8; bonus bMatkRate,8; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GLORIA; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686622
+    AegisName: Collectors_Clasp_S2
+    Original: Collectors_Clasp
+    Name: Collector's Clasp
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 64
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bStr,2; bonus bInt,2;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_DemiHuman,12;
+      bonus bAllStats,2;
+      autobonus "{ bonus bAtkRate,8; bonus bMatkRate,8; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GLORIA; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686632
+    AegisName: Heartwood_Staff_S2
+    Original: Heartwood_Staff
+    Name: Heartwood Staff
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,4; bonus bVit,2;
+      bonus bMatkRate,12;
+      bonus2 bMagicAtkEle,Ele_Earth,15; bonus2 bMagicAtkEle,Ele_Poison,15;
+      autobonus "{ bonus bMatkRate,12; bonus bCastrate,-10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686633
+    AegisName: Heartwood_Staff_S3
+    Original: Heartwood_Staff
+    Name: Heartwood Staff
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,4; bonus bVit,2;
+      bonus bMatkRate,12;
+      bonus2 bMagicAtkEle,Ele_Earth,15; bonus2 bMagicAtkEle,Ele_Poison,15;
+      autobonus "{ bonus bMatkRate,12; bonus bCastrate,-10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686634
+    AegisName: Heartwood_Staff_S4
+    Original: Heartwood_Staff
+    Name: Heartwood Staff
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,4; bonus bVit,2;
+      bonus bMatkRate,12;
+      bonus2 bMagicAtkEle,Ele_Earth,15; bonus2 bMagicAtkEle,Ele_Poison,15;
+      autobonus "{ bonus bMatkRate,12; bonus bCastrate,-10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686642
+    AegisName: Bettanys_Survey_Lamp_S2
+    Original: Bettanys_Survey_Lamp
+    Name: Bettany's Survey Lamp
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 58
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus bDex,3; bonus bLuk,2;
+      bonus2 bResEff,Eff_Blind,5000;
+      bonus bAllStats,2;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686654
+    AegisName: Hadleys_Mining_Pick_S4
+    Original: Hadleys_Mining_Pick
+    Name: Hadley's Mining Pick
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 500
+    Weight: 800
+    Attack: 140
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddEle,Ele_Earth,20;
+      bonus bAtkRate,15;
+      autobonus "{ bonus2 bIgnoreDefRaceRate,RC_All,25; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686661
+    AegisName: Pulseward_Charm_S1
+    Original: Pulseward_Charm
+    Name: Pulseward Charm
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 64
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bVit,3; bonus bMaxHPrate,5;
+      bonus bHealPower2,5; bonus bAddItemHealRate,5;
+      bonus bAllStats,2;
+      bonus2 bSubRace,RC_Plant,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686662
+    AegisName: Pulseward_Charm_S2
+    Original: Pulseward_Charm
+    Name: Pulseward Charm
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 64
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bVit,3; bonus bMaxHPrate,5;
+      bonus bHealPower2,5; bonus bAddItemHealRate,5;
+      bonus bAllStats,2;
+      bonus2 bSubRace,RC_Plant,10;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -103861,6 +104397,23 @@ Body:
       bonus bVit,3;
       bonus2 bSubRace,RC_Plant,24;
       autobonus2 "{ bonus2 bHPRegenRate,180,1000; }",60,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL; }";
+  - Id: 73342
+    AegisName: Foil_Heartrot_Leech_Card
+    Name: Foil Heartrot Leech Card
+    Original: Heartrot_Leech_Card
+    Type: Card
+    Buy: 18000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
+      bonus bHealPower2,-5;
+      bonus bAddItemHealRate,-5;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -119340,6 +119893,23 @@ Body:
     Script: |
       bonus bVit,4;
       bonus bMaxHPrate,8;
+  - Id: 83342
+    AegisName: Elite_Heartrot_Leech_Card
+    Name: Elite Heartrot Leech Card
+    Original: Heartrot_Leech_Card
+    Type: Card
+    Buy: 18000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
+      bonus bHealPower2,-5;
+      bonus bAddItemHealRate,-5;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

@@ -1113,6 +1113,7 @@ OnInit:
 	callsub S_Card, 63339, 2, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5, 35, 1, 2, 3, 4, 5;	// Briarhide Card
 	callsub S_Card, 63340, 1, 1, 2, 3, 4, 4, 18, 2, 3, 4, 5, 6, 85, 2, 4, 6, 8, 10;	// Green Shadow Card
 	callsub S_Card, 63341, 2, 1, 2, 2, 2, 2, 80, 2, 4, 6, 8, 10;	// Briarking Hob Card
+	callsub S_Card, 63342, 14, 1, 2, 3, 3, 3, 16, 1, 2, 3, 3, 3;	// Heartrot Leech Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 144, 150, 300, 450, 600, 750;	// Grave Spore Card

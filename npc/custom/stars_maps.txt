@@ -225,18 +225,18 @@ function	script	F_StarData	{
 	$@StarMaps$[30] = "a3_root01"; $@StarNames$[30] = "The Rootdeep F1";
 	$@StarRegion[30] = 3; $@StarHunt[30] = 500; $@StarTier[30] = 2;
 	$@StarMobs$[30] = " 31262 31263 31264 31265 ";
-	$@StarQuests$[30] = "90201"; $@StarQuestCount[30] = 1;
+	$@StarQuests$[30] = "90201 93024 93025 93026 93027 93028 93029 93030"; $@StarQuestCount[30] = 8;
 	$@StarChests[30] = 2;
-	setarray $@StarSpotX[240], 223, 29, 278, 177; setarray $@StarSpotY[240], 288, 156, 109, 35; $@StarSpots[60] = 4;
-	setarray $@StarSpotX[244], 176, 101, 275; setarray $@StarSpotY[244], 182, 94, 232; $@StarSpots[61] = 3;
+	setarray $@StarSpotX[240], 129, 231, 77, 251; setarray $@StarSpotY[240], 93, 277, 264, 38; $@StarSpots[60] = 4;
+	setarray $@StarSpotX[244], 177, 267, 73; setarray $@StarSpotY[244], 188, 221, 114; $@StarSpots[61] = 3;
 	$@StarMaps$[31] = "a3_root02"; $@StarNames$[31] = "The Rootdeep F2";
 	$@StarRegion[31] = 3; $@StarHunt[31] = 500; $@StarTier[31] = 2;
-	$@StarMobs$[31] = " 31265 31266 31267 31268 31269 ";
+	$@StarMobs$[31] = " 31266 31267 31268 31724 31269 ";
 	$@StarBosses$[31] = " 31018 ";
-	$@StarQuests$[31] = "90201"; $@StarQuestCount[31] = 1;
+	$@StarQuests$[31] = "90201 93024 93025 93026 93027 93028 93029 93030"; $@StarQuestCount[31] = 8;
 	$@StarChests[31] = 2;
-	setarray $@StarSpotX[248], 47, 179, 252, 125; setarray $@StarSpotY[248], 252, 27, 205, 152; $@StarSpots[62] = 4;
-	setarray $@StarSpotX[252], 114, 236, 115; setarray $@StarSpotY[252], 271, 263, 191; $@StarSpots[63] = 3;
+	setarray $@StarSpotX[248], 36, 218, 253, 94; setarray $@StarSpotY[248], 256, 48, 231, 99; $@StarSpots[62] = 4;
+	setarray $@StarSpotX[252], 120, 108, 89; setarray $@StarSpotY[252], 188, 271, 157; $@StarSpots[63] = 3;
 	$@StarMaps$[32] = "a3_fild02"; $@StarNames$[32] = "Deep Jungle";
 	$@StarRegion[32] = 3; $@StarHunt[32] = 500; $@StarTier[32] = 2;
 	$@StarMobs$[32] = " 31013 31014 31272 31273 31274 31275 31276 31277 ";
@@ -887,6 +887,13 @@ function	script	F_StarData	{
 	$@StarQuestName$[93021] = "Clear the Way";
 	$@StarQuestName$[93022] = "A Way Through";
 	$@StarQuestName$[93023] = "Quills for the Quiver";
+	$@StarQuestName$[93024] = "The Heart of the Rot: Five Lamps";
+	$@StarQuestName$[93025] = "The Heart of the Rot: What They Ran From";
+	$@StarQuestName$[93026] = "The Heart of the Rot: Between Beats";
+	$@StarQuestName$[93027] = "The Heart of the Rot: The Roll";
+	$@StarQuestName$[93028] = "Mapping the Dark";
+	$@StarQuestName$[93029] = "Smoke Them Out";
+	$@StarQuestName$[93030] = "Burn It Out";
 	$@StarQuestName$[94001] = "The Hanged of the Heath";
 	$@StarQuestName$[94002] = "The Dullahan's Plate";
 	$@StarQuestName$[94003] = "Still the Dead";
@@ -975,10 +982,10 @@ a2_fild06,78,62,0	duplicate(StarChest)	Treasure Chest#a2_fild06_0	1324,8,8
 a2_fild07,333,95,0	duplicate(StarChest)	Treasure Chest#a2_fild07_0	1324,8,8
 a2_fild08,361,300,0	duplicate(StarChest)	Treasure Chest#a2_fild08_0	1324,8,8
 a3_fild01,304,126,0	duplicate(StarChest)	Treasure Chest#a3_fild01_0	1324,8,8
-a3_root01,223,288,0	duplicate(StarChest)	Treasure Chest#a3_root01_0	1324,8,8
-a3_root01,176,182,0	duplicate(StarChest)	Treasure Chest#a3_root01_1	1324,8,8
-a3_root02,47,252,0	duplicate(StarChest)	Treasure Chest#a3_root02_0	1324,8,8
-a3_root02,114,271,0	duplicate(StarChest)	Treasure Chest#a3_root02_1	1324,8,8
+a3_root01,129,93,0	duplicate(StarChest)	Treasure Chest#a3_root01_0	1324,8,8
+a3_root01,177,188,0	duplicate(StarChest)	Treasure Chest#a3_root01_1	1324,8,8
+a3_root02,36,256,0	duplicate(StarChest)	Treasure Chest#a3_root02_0	1324,8,8
+a3_root02,120,188,0	duplicate(StarChest)	Treasure Chest#a3_root02_1	1324,8,8
 a3_fild02,32,253,0	duplicate(StarChest)	Treasure Chest#a3_fild02_0	1324,8,8
 a3_fild03,115,345,0	duplicate(StarChest)	Treasure Chest#a3_fild03_0	1324,8,8
 a3_nest,143,41,0	duplicate(StarChest)	Treasure Chest#a3_nest_0	1324,8,8

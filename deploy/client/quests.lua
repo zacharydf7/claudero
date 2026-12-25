@@ -1648,6 +1648,58 @@ QuestInfoList[93023] = {
 	Summary = "The Briarwood"
 }
 
+-- The Rootdeep (npc/custom/rootdeep.txt)
+QuestInfoList[93024] = {
+	Title = "The Heart of the Rot: Five Lamps",
+	Description = {
+		"Five miners on the night shift went down and never came up. Even their lanterns are gone. The Blindroot Moles in the Warrens, in the southwest of the Rootdeep F1, take anything that shines. Get the 5 crew lanterns back from them and bring them to Foreman Hadley (35, 60)."
+	},
+	Summary = "The Rootdeep F1"
+}
+QuestInfoList[93025] = {
+	Title = "The Heart of the Rot: What They Ran From",
+	Description = {
+		"The night the crew vanished, something old came up out of the deep. Defeat the Elder Rootworm in the Worm Gallery of the Rootdeep F1, then return to Foreman Hadley (35, 60). At half its HP it leaves through the holes, and your minimap shows where it comes up."
+	},
+	Summary = "The Rootdeep F1"
+}
+QuestInfoList[93026] = {
+	Title = "The Heart of the Rot: Between Beats",
+	Description = {
+		"Something in the middle of the Rootdeep F2 beats like a heart. Let two beats in a row go by without them touching you: stand where a Bloodroot has just burned out. Then reach the way into the heart's chamber before a beat catches you, and tell Foreman Hadley (60, 51)."
+	},
+	Summary = "The Rootdeep F2"
+}
+QuestInfoList[93027] = {
+	Title = "The Heart of the Rot: The Roll",
+	Description = {
+		"The night shift: Dunstan, Marl, Oswin, Tibb and Corwyn. The Lost Diggers of the Rootdeep F2 wear worn tags with half the letters gone. Show Foreman Hadley (60, 51) the tags of his five. If one of them isn't among the Diggers, look in the bundle the Grave Collector drops at half its HP.",
+		"Then defeat the Rotheart."
+	},
+	Summary = "The Rootdeep F2"
+}
+QuestInfoList[93028] = {
+	Title = "Mapping the Dark",
+	Description = {
+		"Clerk Bettany can't draw a mine that keeps moving. When a Rootborer dies, its hole sometimes stays open. Climb into one while another is open and you come out of that one. Make 6 trips of at least 30 cells, then return to Clerk Bettany (200, 33) on the Rootdeep F1."
+	},
+	Summary = "The Rootdeep F1"
+}
+QuestInfoList[93029] = {
+	Title = "Smoke Them Out",
+	Description = {
+		"Stop up the six Mole Burrows in the Warrens for Foreman Hadley (35, 60). They're marked on your minimap. Each takes 4 seconds, and you can only do it while no Mole is within 4 cells. After each one, three Moles come up at the next."
+	},
+	Summary = "The Rootdeep F1"
+}
+QuestInfoList[93030] = {
+	Title = "Burn It Out",
+	Description = {
+		"Shaman Ama Kweli (25, 85) on the Rootdeep F2 wants to burn the heart back. Bring 15 Rotsilk, and cut 4 of the veins the Rotheart puts out below 60% of its HP. It can take more than one fight."
+	},
+	Summary = "The Rootdeep F2"
+}
+
 -- Act 4's side quests (npc/custom/act4_side.txt)
 QuestInfoList[94001] = {
 	Title = "The Hanged of the Heath",
@@ -2010,7 +2062,7 @@ QuestInfoList[90104] = {
 QuestInfoList[90201] = {
 	Title = "The Rotheart",
 	Description = {
-		"Something has rotted in the great tree's roots below Vinehaven. Go down through the Rootdeep and defeat the Rotheart at the far end of its second level, then return to the Shaman of Vinehaven."
+		"Something has rotted in the great tree's roots below Vinehaven. Go down through the Rootdeep and defeat the Rotheart in the middle of its second level, then return to the Shaman of Vinehaven."
 	},
 	Summary = "The Rootdeep F2"
 }
@@ -3051,6 +3103,13 @@ QuestInfoList[97048] = {
 		"\"There's only one way off it, too. He says he's the king, and he wants a tribute. I gave him my last ribbon and he tied it in his crown. He's gone back to his court, the clearing in the east, down by the roots. I'm going the other way, over the edge. Don't follow me. Get the ribbon back if you can. P.\""
 	},
 	Summary = "The Briarwood"
+}
+QuestInfoList[97049] = {
+	Title = "The Open Ledger: A Crew Lantern",
+	Description = {
+		"The lanterns of Foreman Hadley's night shift have a stamp in the brass: an open ledger. Whoever it belongs to paid for the crew's gear."
+	},
+	Summary = "The Rootdeep F1"
 }
 QuestInfoList[98001] = {
 	Title = "The Under-Gardener: The Packet",

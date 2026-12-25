@@ -1535,20 +1535,22 @@ to the next, so a new player always knows where to go and never has to look up a
 - Briarking Hob, every 10 minutes, grows patches of his own under players and heals in them. A Way Through (93022) follows
   five ribbons to him, and opens Linnet's cut between the two gates for good. Quills for the Quiver (93023) opens her Briar
   Arrows.
-- The Rootdeep (levels 58 to 64) has eight monsters of its own across its two floors, each with a card: Root
-  Weevils that strike with earth, Rootborers that pierce and break armor, Blindroot Moles that blind, Rot Nymphs that
-  put their prey to sleep and curse it, Lost Diggers that stun, Root Gnomes that cast Earth Spike, Bloodroots that
-  drink blood but never move, and Rot Miasmas that poison and curse. The Bloodroot and Rot Miasma cards are the
-  Rootdeep's chase cards, and the Root Weevil, Rootborer and Lost Digger cards make the Rootdeep Digger set. The
-  Rotheart, the boss at the far end of the second floor, has a card of its own too. The Rootdeep's monsters also
-  drop Borer Grit, Rotsilk and Deep Ore, which Arrow Crafting turns into Stone Arrows, Cursed Arrows and Steel
-  Arrows. Two rare monsters respawn slowly: the Elder Rootworm on F1 every 10 minutes and the Grave Collector
-  on F2 every 15. The Elder Rootworm strikes with earth, casts Earth Spike and calls Root Weevils at half HP,
-  and the Grave Collector curses, stuns and calls Lost Diggers at half HP. Each has a card of its own. Besides
-  Rotheart's Bark, seven uniques drop only in the Rootdeep: Weevil-Shell Sandals from the Root Weevils, the Borer Fist
-  from the Rootborers, the Nymph's Moldering Robe from the Rot Nymphs, Digger's Work Gloves from the Lost Diggers, the
-  Gnome's Pointed Cap from the Root Gnomes, the Rootworm's Trident from the Elder Rootworm and the Collector's Gas Mask
-  from the Grave Collector.
+- The Rootdeep (levels 58 to 64, #260, npc/custom/rootdeep.txt) has nine monsters of its own across its two floors, each
+  with a card: Root Weevils that strike with earth, Rootborers that pierce and break armor, Blindroot Moles that blind, Rot
+  Nymphs that put their prey to sleep and curse it, Lost Diggers that stun, Root Gnomes that cast Earth Spike, Bloodroots
+  that drink blood but never move, Heartrot Leeches that drink blood and grow, and Rot Miasmas that poison and curse. The
+  Bloodroot and Rot Miasma cards are the Rootdeep's chase cards, and the Root Weevil, Rootborer and Lost Digger cards make
+  the Rootdeep Digger set. They also drop Borer Grit, Rotsilk and Deep Ore, which Arrow Crafting turns into Stone Arrows,
+  Cursed Arrows and Steel Arrows. Besides Rotheart's Bark, seven uniques drop only here from ordinary monsters and the two
+  mini-bosses, and three more from the bosses, which Foreman Hadley makes too.
+- F1: one Rootborer in four leaves a hole open for three minutes, six at most, and a hole leads to another open one. Mapping
+  the Dark (93028) opens four for good. The Elder Rootworm (every 10 minutes) uses the same holes from half HP on. Moles are
+  blind there and start no fight, but every kill within 9 cells brings them. The Labyrinth's first floor uses the same
+  monsters without any of this, and its Elder Rootworm has 20,000 HP.
+- F2: the Rotheart (every 20 to 25 minutes, in a chamber in the middle) beats every 30 seconds. Monsters the beat reaches
+  heal 5% and take 25% more damage for 5 seconds, players' healing drops 30% for 10 unless they stand where a Bloodroot died
+  within 20 seconds, and Heartrot Leeches grow, three times at most. A Leech's drop rate says how often. The Heart of
+  the Rot (93024 to 93027) is the story of both floors, with seal 1 of the Open Ledger (F_LedgerSeal).
 - The Deep Jungle (levels 59 to 63) keeps its Wootan Warriors and Wootan Hunters and adds six monsters of its own,
   each with a card: Canopy Apes that strike twice and strike with fire, Jungle Vipers that poison, Vine Orcs that
   strike with earth and power up when hurt, Mudback Bears that stun and strike with earth, Bog Hydras that cast Cold

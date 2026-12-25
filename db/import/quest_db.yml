@@ -830,6 +830,24 @@ Body:
     Title: A Way Through
   - Id: 93023
     Title: Quills for the Quiver
+  # The Rootdeep (npc/custom/rootdeep.txt): 93024 to 93027 are The Heart of the Rot.
+  - Id: 93024
+    Title: "The Heart of the Rot: Five Lamps"
+  - Id: 93025
+    Title: "The Heart of the Rot: What They Ran From"
+    Targets:
+      - Mob: A3_ELDER_ROOTWORM
+        Count: 1
+  - Id: 93026
+    Title: "The Heart of the Rot: Between Beats"
+  - Id: 93027
+    Title: "The Heart of the Rot: The Roll"
+  - Id: 93028
+    Title: Mapping the Dark
+  - Id: 93029
+    Title: Smoke Them Out
+  - Id: 93030
+    Title: Burn It Out
   # Act 4's side quests (npc/custom/act4_side.txt).
   - Id: 94001
     Title: The Hanged of the Heath
@@ -1261,6 +1279,8 @@ Body:
     Title: "A Warm Coin"
   - Id: 97026
     Title: "The Sun Road: Six Plates"
+  - Id: 97049
+    Title: "The Open Ledger: A Crew Lantern"
   - Id: 97048
     Title: "A Way Through: The Fifth Ribbon"
   - Id: 97047

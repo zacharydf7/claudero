@@ -2563,6 +2563,56 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('When hit, 10% chance to choke the attacker with fumes, Confusing them',
          'bonus2 bAddEffWhenHit,Eff_Confusion,1000;'),
     ], [(5, 12, 24), (21, 10, 16), (1, 900, 1800)], exclusive=True, look=5005),
+    # The Rootdeep's people and bosses (npc/custom/rootdeep.txt): the bosses drop the boots, the clasp and the staff, which
+    # Foreman Hadley makes too, and the last three are quest rewards. What the lamp and the charm do is in rootdeep.txt.
+    Unique(61661, 'Rootworm Boots', 2401, 63, [], 'They want to go down. You get used to steering.', [
+        ('AGI +2, VIT +2', 'bonus bAgi,2; bonus bVit,2;'),
+        ('Max HP +7%', 'bonus bMaxHPrate,7;'),
+        ('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;'),
+        ('Movement speed +5%', 'bonus bSpeedRate,5;'),
+        ('When hit, 8% chance to go to ground for 5 seconds: FLEE +25 and damage taken from Earth attacks -15%',
+         'autobonus2 "{ bonus bFlee,25; bonus2 bSubEle,Ele_Earth,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_GUARD; }";'),
+    ], [(1, 900, 1800), (4, 12, 24), (21, 10, 16)], exclusive=True),
+    Unique(61662, "Collector's Clasp", 2605, 64, [], 'It fastens anything to anybody.', [
+        ('STR +2, INT +2', 'bonus bStr,2; bonus bInt,2;'),
+        ('Damage against Undead and Demi-Human monsters +12%',
+         'bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_Undead,12; '
+         'bonus2 bMagicAddRace,RC_DemiHuman,12;'),
+        ('All stats +2', 'bonus bAllStats,2;'),
+        ('Attacks have an 8% chance to take something for yourself for 5 seconds: ATK +8% and MATK +8%',
+         'autobonus "{ bonus bAtkRate,8; bonus bMatkRate,8; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_GLORIA; }";'),
+    ], [(1, 900, 1800), (3, 12, 24), (6, 12, 24)], exclusive=True),
+    Unique(61663, 'Heartwood Staff', 1610, 66, [], 'Hold it to your ear. Now try to stop listening.', [
+        ('INT +4, VIT +2', 'bonus bInt,4; bonus bVit,2;'),
+        ('MATK +12%', 'bonus bMatkRate,12;'),
+        ('Earth and Poison magic damage +15%', 'bonus2 bMagicAtkEle,Ele_Earth,15; bonus2 bMagicAtkEle,Ele_Poison,15;'),
+        ('Magic attacks have a 10% chance to catch the heart\'s rhythm for 5 seconds: MATK +12% and cast time -10%',
+         'autobonus "{ bonus bMatkRate,12; bonus bCastrate,-10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; '
+         '}";'),
+    ], [(6, 12, 24), (2, 160, 320), (170, 14, 21)], exclusive=True),
+    Unique(61664, "Bettany's Survey Lamp", 2607, 58, [], 'Property of Survey. Return to Survey.', [
+        ('DEX +3, LUK +2', 'bonus bDex,3; bonus bLuk,2;'),
+        ('Resistance to Blind +50%', 'bonus2 bResEff,Eff_Blind,5000;'),
+        ('All stats +2', 'bonus bAllStats,2;'),
+        ('The holes of Rootborers you kill in the Rootdeep stay open twice as long', None),
+    ], [(7, 9, 18), (1, 900, 1800), (8, 9, 18)], exclusive=True),
+    Unique(61665, "Hadley's Mining Pick", 1301, 60, [], 'Nine years, one handle, four heads.', [
+        ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
+        ('Damage against Earth monsters +20%', 'bonus2 bAddEle,Ele_Earth,20;'),
+        ('ATK +15%', 'bonus bAtkRate,15;'),
+        ("Attacks have an 8% chance to find the seam for 5 seconds: ignore 25% of monsters' DEF",
+         'autobonus "{ bonus2 bIgnoreDefRaceRate,RC_All,25; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; '
+         '}";'),
+    ], [(3, 12, 24), (17, 60, 120), (18, 30, 60)], exclusive=True, stats={'Attack': 130}),
+    Unique(61666, 'Pulseward Charm', 2603, 64, [], 'It flinches so you don\'t have to.', [
+        ('VIT +3, Max HP +5%', 'bonus bVit,3; bonus bMaxHPrate,5;'),
+        ('HP recovery from skills and healing items +5%', 'bonus bHealPower2,5; bonus bAddItemHealRate,5;'),
+        ('All stats +2', 'bonus bAllStats,2;'),
+        ('Damage taken from Plant monsters -10%', 'bonus2 bSubRace,RC_Plant,10;'),
+        ("Once a minute, one of the Rotheart's beats in the Rootdeep passes you by", None),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     # The Deep Jungle (npc/custom/act3.txt): the Wootan Warriors drop the axe, the Wootan Hunters the crossbow, the
     # Canopy Apes the belt, the Jungle Vipers the gladius, the Vine Orcs the morning star, the Mudback Bears the coat,
     # and the War Totems drop the war paint. Chief Ironhide keeps his mask.
