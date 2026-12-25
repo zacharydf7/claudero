@@ -42,6 +42,13 @@ class ActQuestTests(unittest.TestCase):
         self.assertEqual(acts.counters(self.SCRIPTS, 1, 91003), [{'var': 'A1Crates', 'count': 4, 'label': 'crates',
                                                                      'bits': True}])
 
+    def test_counters_should_only_read_bits_when_given_a_variable_whose_bits_are_set(self):
+        # 93053's marker says A3RuinBoss >= 3 and 93063's A3Buyer == 3, but A3RuinBoss has a bit for each of two bosses,
+        # and A3Buyer is a step from 0 to 3.
+        for quest, count, bits in ((93053, 2, True), (93063, 3, False)):
+            with self.subTest(quest):
+                self.assertEqual([(c['count'], c['bits']) for c in acts.counters(acts.npcs(3), 3, quest)], [(count, bits)])
+
     def test_counters_should_list_a_counter_once_when_two_npcs_can_end_the_quest(self):
         self.assertEqual([c['var'] for c in acts.counters(acts.npcs(2), 2, 92022)], ['A2Brakk'])
 

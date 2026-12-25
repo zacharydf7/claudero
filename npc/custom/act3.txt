@@ -367,22 +367,22 @@ a3_fild05,62,150,25,30	monster	Tidewrack Lurker	31306,10,20000,40000
 a3_fild05,62,150,25,30	monster	Drift Kraken	31309,4,30000,60000
 a3_fild05,170,344	boss_monster	Lampwing	31744,1,600000
 
-// Smugglers' Cove (66-69): the smugglers and the cave's creatures (db/import/mob_db.yml), with Captain Saltbones
-// every 5 minutes in the wide cave at its southwest end. Smuggler Lookouts shoot from range and blind, Powder
-// Imps strike with fire and stun, Cove Otters strike twice with water, Bilge Clams stun and strike with water,
-// Smugglers' Mines sit still and blow up once hurt, Grotto Pikes cause bleeding and pierce armor, Drowned Smugglers
-// curse and confuse, and Cargo Brutes power up and stun.
-a3_cove,0,0	monster	Drowned Pirate	31016,14
-a3_cove,0,0	monster	Drowned Reader	31017,12
-a3_cove,0,0	monster	Smuggler Lookout	31310,6
-a3_cove,0,0	monster	Powder Imp	31311,6
-a3_cove,0,0	monster	Cove Otter	31312,6
-a3_cove,0,0	monster	Bilge Clam	31313,6
-a3_cove,0,0	monster	Smugglers' Mine	31314,4
-a3_cove,0,0	monster	Grotto Pike	31315,6
-a3_cove,0,0	monster	Drowned Smuggler	31316,3
-a3_cove,0,0	monster	Cargo Brute	31317,3
-a3_cove,80,70,15,8	boss_monster	Captain Saltbones	31020,1,300000
+// Smugglers' Cove (66-69, #259): Drowned Pirates and Powder Imps all over. The Cargo Brutes work in the Stacks, in the
+// southeast, around Quartermaster Rusk. The Lookouts, the only ones who fight from a distance, sit in the tunnels in the
+// northwest, Drowned Smugglers around Captain Saltbones' hulk in the southwest and in the hall in the northeast, and mines
+// lie along the south. The Cove Otters and Bilge Clams, in the southwest corner, will move to the Shipgraveyard. What they
+// do, the kegs and the bosses are in cove.txt.
+a3_cove,0,0	monster	Drowned Pirate	31016,40
+a3_cove,0,0	monster	Powder Imp	31311,32
+a3_cove,180,72,30,25	monster	Cargo Brute	31317,16,15000,30000
+a3_cove,72,205,20,45	monster	Smuggler Lookout	31310,10,20000,40000
+a3_cove,105,75,42,27	monster	Drowned Smuggler	31316,12,10000,30000
+a3_cove,237,235,28,38	monster	Drowned Smuggler	31316,8,10000,30000
+a3_cove,140,45,65,8	monster	Smugglers' Mine	31314,10,60000,60000
+a3_cove,50,46,20,10	monster	Cove Otter	31312,8,20000,40000
+a3_cove,50,46,20,10	monster	Bilge Clam	31313,8,20000,40000
+a3_cove,175,70	boss_monster	Quartermaster Rusk	31747,1,600000
+a3_cove,80,70	boss_monster	Captain Saltbones	31020,1,1200000,600000
 
 // Drowned Isle (67-70): the drowned order and the Tyrant's sea creatures (db/import/mob_db.yml). Drowned Pilgrims
 // curse and strike with water, Hymnless Acolytes silence and blind, Bonefins strike twice and cause bleeding,

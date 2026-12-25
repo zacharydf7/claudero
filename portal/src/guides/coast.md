@@ -3,7 +3,7 @@
 Cliff country for levels 63 to 67, where false lights lead ships onto the rocks, and tonight you can put them out.
 
 It's south of [the Overgrown Ruins](/guide/ruins), and Vinehaven's west road ends in its southeast corner. Exits in the
-northwest and the east lead to Smugglers' Cove. The Ferryman, at 38,312, rows to the Drowned Isle.
+northwest and the east lead to [Smugglers' Cove](/guide/cove). The Ferryman, at 38,312, rows to the Drowned Isle.
 
 ## The false beacons
 
@@ -74,7 +74,8 @@ She only comes when a ship is lost, and stays for 15 minutes, or longer if you'r
 
 **Harbormaster Oyelaran** stands by the true beacon in the middle of the map, at 200,185.
 
-- **The False Lights,** for level 62 and up, is a story. Three parts are here, and the last one will be in Smugglers' Cove.
+- **The False Lights,** for level 62 and up, is a story. Three parts are here, and the last,
+  **The Buyer,** is in [Smugglers' Cove](/guide/cove).
 - **Four in the Dark:** have all four beacons dark at once, within three minutes. You get the title
   **Lightbreaker**, a Silver Key and 100 Legacy XP, once for each account.
 - For Harbor Tokens: two Wet Blankets for 1, or the **Harbor Watch Coat** for 8, unique armor that keeps the hooks and the

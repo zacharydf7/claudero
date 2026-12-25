@@ -2781,6 +2781,40 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Smugglers' Cove (#259, npc/custom/cove.txt)
+  - Id: 60713
+    AegisName: Powder_Keg
+    Name: Powder Keg
+    Type: DelayConsume
+    Weight: 300
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      callfunc "F_KegDown";
+  - Id: 60714
+    AegisName: Fused_Keg
+    Name: Fused Keg
+    Type: DelayConsume
+    Buy: 2000
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_FusedKeg";
+  - Id: 60715
+    AegisName: Tricorn_Scrap
+    Name: Tricorn Scrap
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -10752,6 +10786,34 @@ Body:
       bonus bInt,2;
       bonus2 bMagicAtkEle,Ele_Water,10;
       bonus2 bSubEle,Ele_Water,5;
+  - Id: 63354
+    AegisName: Quartermaster_Rusk_Card
+    Name: Quartermaster Rusk Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,2;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus2 bResEff,Eff_Stun,3000;
+  - Id: 63355
+    AegisName: Captain_Saltbones_Card
+    Name: Captain Saltbones Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,2;
+      bonus bCritical,5;
+      bonus2 bAddRace,RC_DemiHuman,8;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -26234,6 +26296,59 @@ Body:
       bonus bMatkRate,12;
       bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15;
       autobonus "{ bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15; bonus bCastrate,-10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61691
+    AegisName: Smugglers_Sash
+    Name: Smuggler's Sash
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 65
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bAgi,2;
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,12;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61692
+    AegisName: Saltbones_Tricorn
+    Name: Saltbones' Tricorn
+    Type: Armor
+    Buy: 20
+    Weight: 500
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 105
+    EquipLevelMin: 68
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,1;
+      bonus bStr,3; bonus bVit,2;
+      bonus bAtkRate,8;
+      bonus bMaxHPrate,8;
+      autobonus "{ bonus bAtkRate,12; bonus bCritical,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_LOUD; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -64476,6 +64591,120 @@ Body:
       bonus bMatkRate,12;
       bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15;
       autobonus "{ bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15; bonus bCastrate,-10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686911
+    AegisName: Smugglers_Sash_S1
+    Original: Smugglers_Sash
+    Name: Smuggler's Sash
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 65
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bAgi,2;
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,12;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686912
+    AegisName: Smugglers_Sash_S2
+    Original: Smugglers_Sash
+    Name: Smuggler's Sash
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 65
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bAgi,2;
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,12;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686921
+    AegisName: Saltbones_Tricorn_S1
+    Original: Saltbones_Tricorn
+    Name: Saltbones' Tricorn
+    Type: Armor
+    Buy: 20
+    Weight: 500
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 105
+    EquipLevelMin: 68
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,1;
+      bonus bStr,3; bonus bVit,2;
+      bonus bAtkRate,8;
+      bonus bMaxHPrate,8;
+      autobonus "{ bonus bAtkRate,12; bonus bCritical,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_LOUD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686922
+    AegisName: Saltbones_Tricorn_S2
+    Original: Saltbones_Tricorn
+    Name: Saltbones' Tricorn
+    Type: Armor
+    Buy: 20
+    Weight: 500
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 105
+    EquipLevelMin: 68
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,1;
+      bonus bStr,3; bonus bVit,2;
+      bonus bAtkRate,8;
+      bonus bMaxHPrate,8;
+      autobonus "{ bonus bAtkRate,12; bonus bCritical,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_LOUD; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -107184,6 +107413,38 @@ Body:
       bonus bInt,3;
       bonus2 bMagicAtkEle,Ele_Water,12;
       bonus2 bSubEle,Ele_Water,6;
+  - Id: 73354
+    AegisName: Foil_Quartermaster_Rusk_Card
+    Name: Foil Quartermaster Rusk Card
+    Original: Quartermaster_Rusk_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3;
+      bonus2 bSubEle,Ele_Fire,12;
+      bonus2 bResEff,Eff_Stun,3600;
+  - Id: 73355
+    AegisName: Foil_Captain_Saltbones_Card
+    Name: Foil Captain Saltbones Card
+    Original: Captain_Saltbones_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3;
+      bonus bCritical,6;
+      bonus2 bAddRace,RC_DemiHuman,9;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

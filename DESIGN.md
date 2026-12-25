@@ -1669,17 +1669,23 @@ to the next, so a new player always knows where to go and never has to look up a
   Lampwing flies between the beacons and lights them again, and comes when all four are dark, every 10 minutes at most,
   or 2 while somebody is on its quest. Oyelaran has The False Lights (93058 to 93060) and Four in the Dark (93062), and
   Nan What the Tide Leaves (93061).
-- Smugglers' Cove (levels 66 to 69) has eight monsters of its own, each with a card: Smuggler Lookouts that shoot from
+- Smugglers' Cove (levels 66 to 69) has seven monsters of its own, each with a card: Smuggler Lookouts that shoot from
   range and blind, Powder Imps that strike with fire and stun, Cove Otters that strike twice with water, Bilge Clams
-  that stun and strike with water, Smugglers' Mines that sit still and blow up once hurt, Grotto Pikes that cause
-  bleeding and pierce armor, Drowned Smugglers that curse and confuse, and Cargo Brutes that power up and stun. The
-  Drowned Smuggler and Cargo Brute cards are the cove's chase cards. The Drowned Pirates and Drowned Readers drop cards of
-  their own too, and the Drowned Pirate, Drowned Reader and Smuggler Lookout cards make the Smugglers' Run set. The
-  cove's monsters also drop Blasting Powder, Pike Fangs and Lantern Soot, which Arrow Crafting turns into Stun Arrows,
-  Sharp Arrows and Arrows of Shadow. Seven uniques drop only there: Lookout's Longbow from the Smuggler Lookouts, the
-  Powder-Burnt Clip from the Powder Imps, the Otterskin Muffler from the Cove Otters, the Clamshell Guard from the
-  Bilge Clams, Mine-Plate Boots from the Smugglers' Mines, the Pike-Tooth Pike from the Grotto Pikes and the Drowned
-  Smuggler's Saber from the Drowned Smugglers.
+  that stun and strike with water, Smugglers' Mines that sit still and go off when somebody comes close, Drowned
+  Smugglers that curse and confuse, and Cargo Brutes that power up and stun. The Drowned Smuggler and Cargo Brute cards
+  are the cove's chase cards. The Drowned Pirates drop a card of their own too, and the Drowned Pirate, Drowned Reader
+  and Smuggler Lookout cards make the Smugglers' Run set. The cove's monsters also drop Blasting Powder, Pike Fangs and
+  Lantern Soot, which Arrow Crafting turns into Stun Arrows, Sharp Arrows and Arrows of Shadow. Six uniques drop only
+  there: Lookout's Longbow from the Smuggler Lookouts, the Powder-Burnt Clip from the Powder Imps, the Otterskin Muffler
+  from the Cove Otters, the Clamshell Guard from the Bilge Clams, Mine-Plate Boots from the Smugglers' Mines and the
+  Drowned Smuggler's Saber from the Drowned Smugglers.
+- The Cove is full of powder kegs (#259, npc/custom/cove.txt): monsters of their own that any hit lights, and which
+  light the next ones and hurt both sides. SmugglersCove's timer runs them, the ones players carry from the racks
+  (60713), the Imps that light them, the Brutes, the Drowned Smugglers and the mines, and the two bosses:
+  Quartermaster Rusk, who rolls kegs, and Captain Saltbones, who was a mini-boss before and lights the hold. Jory and
+  the bosses have The Buyer (93063), the end of The False Lights, and Brannock has Turncoat (93064), Powder Monkey
+  (93065) and the Fused Keg (60714), which works all over Act 3. The Drowned Readers and Grotto Pikes moved to the
+  Sunken Archive.
 - The Drowned Isle (levels 67 to 70) has eight monsters of its own, each with a card: Drowned Pilgrims that curse and
   strike with water, Hymnless Acolytes that silence and blind, Bonefins that strike twice and cause bleeding,
   Saltmarsh Toads that poison and strike with water, Brine Whelps that freeze and strike with water, Drowned Gunners

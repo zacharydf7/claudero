@@ -1957,6 +1957,36 @@ QuestInfoList[93062] = {
 	Summary = "Wreckers' Coast"
 }
 
+-- Smugglers' Cove (npc/custom/cove.txt)
+QuestInfoList[93063] = {
+	Title = "The Buyer",
+	Description = {
+		"Find out who orders the cargo of the lost ships, in Smugglers' Cove. Each step is marked in red on your minimap there:",
+		"- Ask Jory (44, 250) about the mark. The way in from the coast's east side comes out next to him.",
+		"- Take the ledger from Quartermaster Rusk, in the Stacks (175, 70).",
+		"- Take the letter from whoever the ledger names, around (80, 70).",
+		"Then return to Harbormaster Oyelaran (200, 185) on the Wreckers' Coast."
+	},
+	Summary = "Smugglers' Cove"
+}
+QuestInfoList[93064] = {
+	Title = "Turncoat",
+	Description = {
+		"Cut Brannock's chain in the Stacks (175, 84), and walk him to the way out in the east, marked in green on your minimap (279, 61). He stays close behind you, and waits when you're more than 10 cells away.",
+		"A blast within 3 cells of him scares him, and after the third he goes back to his chain. If you die or leave the Cove, or it takes longer than 8 minutes, he goes back as well, and you can try again right away.",
+		"Then talk to him by the way out."
+	},
+	Summary = "Smugglers' Cove"
+}
+QuestInfoList[93065] = {
+	Title = "Powder Monkey",
+	Description = {
+		"Blow up 15 Cargo Brutes in Smugglers' Cove: a keg you've lit, one that it lights in turn, or one of Brannock's Fused Kegs has to finish them off. The Brutes are in the Stacks, in the southeast. There are four powder racks, marked in brown on your minimap. The count shows on your screen.",
+		"Then return to Brannock (276, 64)."
+	},
+	Summary = "Smugglers' Cove"
+}
+
 -- Act 4's side quests (npc/custom/act4_side.txt)
 QuestInfoList[94001] = {
 	Title = "The Hanged of the Heath",
@@ -3451,6 +3481,14 @@ QuestInfoList[97059] = {
 		"- \"I've never seen who pays. Nobody has. There's a letter every week, and all it's signed with is a letter.\""
 	},
 	Summary = "Overgrown Ruins"
+}
+QuestInfoList[97061] = {
+	Title = "The Open Ledger: One Voyage",
+	Description = {
+		"A line in Quartermaster Rusk's ledger, next to a black wax seal with the mark of an open ledger:",
+		"- \"Owed by Capt. S.: one voyage, cargo not to be opened. B.\""
+	},
+	Summary = "Smugglers' Cove"
 }
 QuestInfoList[97060] = {
 	Title = "Where the Cargo Goes: The Mark",

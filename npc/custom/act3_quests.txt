@@ -13,8 +13,8 @@ function	script	F_LedgerSeal	{
 	if (A3Seals & .@bit)
 		return;
 	A3Seals |= .@bit;
-	// Strangler's Path, the Rootdeep, the Deep Jungle, the Spider Grotto, the Overgrown Ruins
-	setarray .@notes, 97039, 97049, 97050, 97057, 97058;
+	// Strangler's Path, the Rootdeep, the Deep Jungle, the Spider Grotto, the Overgrown Ruins, Smugglers' Cove
+	setarray .@notes, 97039, 97049, 97050, 97057, 97058, 97061;
 	callfunc "F_ClueNotes", .@notes[getarg(0)], true;
 	dispbottom "It bears the mark of an open ledger. You've written it down in your quest log.", 0xDDCC88;
 	return;
@@ -113,8 +113,8 @@ S_Task:
 		break;
 	case 2:
 		mes "Smugglers have taken the cove at the coast's west end. Their captain, Saltbones, drowned years ago and " +
-			"kept sailing anyway, and he sinks our fishing boats. Send him to the bottom for good, and you may keep " +
-			"what he stole.";
+			"kept sailing anyway, and he buys whatever the wreckers' lights bring in. Send him to the bottom for good, " +
+			"and you may keep what he stole.";
 		mes "^777777(" + callfunc("F_PowerLine", 66, 69) + ")^000000";
 		break;
 	case 3:

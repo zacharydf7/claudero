@@ -495,7 +495,7 @@ a3_cove,108,88,0	script	Unpaid Bill#is	4_EP18_PAPERS,{
 
 // Captain Saltbones asks for his crown, once, after a character with A2Crown has beaten him (A3CrownBuyer: 1 until they've
 // talked, then 2).
-a3_cove,100,84,4	script	Captain Saltbones#is	DRAKE,{
+a3_cove,100,84,4	script	Captain Saltbones#is	EP21_MD_CAPTAIN,{
 	if (A3CrownBuyer != 1)
 		end;
 	mes "[Captain Saltbones]";

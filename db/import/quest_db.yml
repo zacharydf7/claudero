@@ -922,6 +922,13 @@ Body:
     Title: What the Tide Leaves
   - Id: 93062
     Title: Four in the Dark
+  # Smugglers' Cove (npc/custom/cove.txt). The Buyer is the last part of The False Lights.
+  - Id: 93063
+    Title: The Buyer
+  - Id: 93064
+    Title: Turncoat
+  - Id: 93065
+    Title: Powder Monkey
   # Act 4's side quests (npc/custom/act4_side.txt).
   - Id: 94001
     Title: The Hanged of the Heath
@@ -1373,6 +1380,8 @@ Body:
     Title: The Open Ledger - Nine Picks
   - Id: 97058
     Title: The Open Ledger - The Page
+  - Id: 97061
+    Title: The Open Ledger - One Voyage
   - Id: 97060
     Title: Where the Cargo Goes - The Mark
   - Id: 97059

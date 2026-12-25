@@ -542,7 +542,7 @@ OnInit:
 	// Act 2). The counts below say how many of each there are, and deploy/test_act_quests.py checks them against
 	// db/import/quest_db.yml.
 	setarray .Main[1], 12, 4, 4, 4, 4;
-	setarray .Side[1], 120, 70, 62, 16, 30;
+	setarray .Side[1], 120, 70, 65, 16, 30;
 	end;
 
 OnCommand:

@@ -95,7 +95,7 @@
        "var": "A1Satchel",
        "count": 1,
        "label": "satchel",
-       "bits": true
+       "bits": false
       }
      ]
     },
@@ -142,7 +142,7 @@
        "var": "A1Ledger",
        "count": 1,
        "label": "ledger",
-       "bits": true
+       "bits": false
       }
      ]
     },
@@ -230,7 +230,7 @@
        "var": "A1Pilgrim",
        "count": 1,
        "label": "pilgrim",
-       "bits": true
+       "bits": false
       }
      ]
     },
@@ -1132,9 +1132,9 @@
      "counters": [
       {
        "var": "A1Dream",
-       "count": 1,
+       "count": 2,
        "label": "dream",
-       "bits": true
+       "bits": false
       }
      ]
     },
@@ -5267,7 +5267,7 @@
        "var": "A2Brakk",
        "count": 1,
        "label": "brakk",
-       "bits": true
+       "bits": false
       }
      ]
     },
@@ -5349,9 +5349,9 @@
      "counters": [
       {
        "var": "A2Pages",
-       "count": 2,
+       "count": 6,
        "label": "pages",
-       "bits": true
+       "bits": false
       }
      ]
     },
@@ -5427,9 +5427,9 @@
      "counters": [
       {
        "var": "A2Burned",
-       "count": 2,
+       "count": 20,
        "label": "burned",
-       "bits": true
+       "bits": false
       }
      ]
     },
@@ -5505,9 +5505,9 @@
      "counters": [
       {
        "var": "A2Rafi",
-       "count": 2,
+       "count": 5,
        "label": "rafi",
-       "bits": true
+       "bits": false
       }
      ]
     },
@@ -7660,7 +7660,7 @@
        "var": "A3Knight",
        "count": 1,
        "label": "knight",
-       "bits": true
+       "bits": false
       }
      ]
     },
@@ -7778,7 +7778,7 @@
        "var": "A3Nest",
        "count": 1,
        "label": "nest",
-       "bits": true
+       "bits": false
       }
      ]
     },
@@ -7856,9 +7856,9 @@
      "counters": [
       {
        "var": "A3Camp",
-       "count": 63,
+       "count": 6,
        "label": "camp",
-       "bits": false
+       "bits": true
       }
      ]
     },
@@ -7878,7 +7878,7 @@
        "var": "A3RuinWater",
        "count": 1,
        "label": "ruinwater",
-       "bits": true
+       "bits": false
       }
      ]
     },
@@ -7896,9 +7896,9 @@
      "counters": [
       {
        "var": "A3RuinBoss",
-       "count": 3,
+       "count": 2,
        "label": "ruinboss",
-       "bits": false
+       "bits": true
       }
      ]
     },
@@ -7916,9 +7916,9 @@
      "counters": [
       {
        "var": "A3Tablets",
-       "count": 15,
+       "count": 4,
        "label": "tablets",
-       "bits": false
+       "bits": true
       }
      ]
     },
@@ -8055,6 +8055,66 @@
        "var": "A3Four",
        "count": 1,
        "label": "four",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93063,
+     "title": "The Buyer",
+     "kind": "side",
+     "daily": null,
+     "giver": "Oyelaran",
+     "place": "Wreckers' Coast",
+     "area": "Smugglers' Cove",
+     "description": "Find out who orders the cargo of the lost ships, in Smugglers' Cove. Each step is marked in red on your minimap there: - Ask Jory (44, 250) about the mark. The way in from the coast's east side comes out next to him. - Take the ledger from Quartermaster Rusk, in the Stacks (175, 70). - Take the letter from whoever the ledger names, around (80, 70). Then return to Harbormaster Oyelaran (200, 185) on the Wreckers' Coast.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Buyer",
+       "count": 3,
+       "label": "buyer",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93064,
+     "title": "Turncoat",
+     "kind": "side",
+     "daily": null,
+     "giver": "Brannock",
+     "place": "Smugglers' Cove",
+     "area": "Smugglers' Cove",
+     "description": "Cut Brannock's chain in the Stacks (175, 84), and walk him to the way out in the east, marked in green on your minimap (279, 61). He stays close behind you, and waits when you're more than 10 cells away. A blast within 3 cells of him scares him, and after the third he goes back to his chain. If you die or leave the Cove, or it takes longer than 8 minutes, he goes back as well, and you can try again right away. Then talk to him by the way out.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Turncoat",
+       "count": 1,
+       "label": "turncoat",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93065,
+     "title": "Powder Monkey",
+     "kind": "side",
+     "daily": null,
+     "giver": "Brannock",
+     "place": "Smugglers' Cove",
+     "area": "Smugglers' Cove",
+     "description": "Blow up 15 Cargo Brutes in Smugglers' Cove: a keg you've lit, one that it lights in turn, or one of Brannock's Fused Kegs has to finish them off. The Brutes are in the Stacks, in the southeast. There are four powder racks, marked in brown on your minimap. The count shows on your screen. Then return to Brannock (276, 64).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Monkey",
+       "count": 15,
+       "label": "monkey",
        "bits": false
       }
      ]
@@ -8584,11 +8644,21 @@
     {
      "map": "a3_cove",
      "place": "Smugglers' Cove",
+     "mob": 31747,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
+     ]
+    },
+    {
+     "map": "a3_cove",
+     "place": "Smugglers' Cove",
      "mob": 31020,
      "amount": 1,
      "minutes": [
-      5,
-      5
+      20,
+      30
      ]
     },
     {
@@ -9670,7 +9740,7 @@
        "var": "A5March",
        "count": 1,
        "label": "march",
-       "bits": true
+       "bits": false
       }
      ]
     },
@@ -9981,9 +10051,9 @@
      "counters": [
       {
        "var": "A5Cold",
-       "count": 2,
+       "count": 5,
        "label": "cold",
-       "bits": true
+       "bits": false
       }
      ]
     },

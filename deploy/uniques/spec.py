@@ -2762,6 +2762,21 @@ for (.@i = 0; .@i < .@n; .@i++)
          '-10%', 'autobonus "{ bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15; bonus bCastrate,-10; }",'
          '100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";'),
     ], [(6, 12, 24), (2, 160, 320), (170, 14, 21)], exclusive=True),
+    # The sash is Brannock's thanks for Powder Monkey in Smugglers' Cove (npc/custom/cove.txt), and Quartermaster Rusk drops
+    # it. Captain Saltbones drops the tricorn, which Jory also makes.
+    Unique(61691, "Smuggler's Sash", 2503, 65, [], 'Six layers of wool, soaked in something you should not ask about.', [
+        ('VIT +2, AGI +2', 'bonus bVit,2; bonus bAgi,2;'),
+        ('Max HP +6%', 'bonus bMaxHPrate,6;'),
+        ('Damage taken from Fire attacks -12%', 'bonus2 bSubEle,Ele_Fire,12;'),
+        ("Blasts in Smugglers' Cove hurt you 30% less", None),
+    ], [(1, 900, 1800), (5, 12, 24), (21, 10, 16)], exclusive=True),
+    Unique(61692, "Saltbones' Tricorn", 5019, 68, [], 'It has been to the bottom more often than most ships.', [
+        ('STR +3, VIT +2', 'bonus bStr,3; bonus bVit,2;'),
+        ('ATK +8%', 'bonus bAtkRate,8;'),
+        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+        ('Attacks have an 8% chance to run out the guns for 5 seconds: ATK +12% and Critical +15',
+         'autobonus "{ bonus bAtkRate,12; bonus bCritical,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_LOUD; }";'),
+    ], [(3, 12, 24), (18, 30, 60), (24, 11, 22)], exclusive=True),
     # The Late Librarian drops the lantern in the Sunken Archive (npc/custom/archive.txt), and Thessaly makes it. The psalm is
     # her thanks for Lost Psalms.
     Unique(61685, "Librarian's Lantern", 2109, 66, [], 'It only shines on what you were about to say.', [

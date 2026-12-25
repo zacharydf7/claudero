@@ -21,6 +21,7 @@ import importlib.util
 import json
 import re
 import sys
+from functools import cache
 from pathlib import Path
 
 import yaml
@@ -90,7 +91,7 @@ AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_h
                 2: ('mirage_oasis.txt', 'glassfall.txt', 'sunscorch.txt', 'whistling_spires.txt', 'bitter_wells.txt',
                     'embalmers_crypt.txt', 'canyon.txt', 'burrow.txt', 'wastes.txt', 'valley_of_kings.txt',
                     'kings_road.txt', 'descent.txt', 'sanctum.txt', 'into_the_sun.txt'),
-                3: ('strangler.txt', 'briarwood.txt', 'rootdeep.txt', 'deep_jungle.txt', 'sinkmire.txt', 'webwood.txt', 'grotto.txt', 'ruins.txt', 'archive.txt', 'wreckers_coast.txt', 'tidefall.txt'),
+                3: ('strangler.txt', 'briarwood.txt', 'rootdeep.txt', 'deep_jungle.txt', 'sinkmire.txt', 'webwood.txt', 'grotto.txt', 'ruins.txt', 'archive.txt', 'wreckers_coast.txt', 'cove.txt', 'tidefall.txt'),
                 4: ('soulfall.txt', 'pale_crypt.txt'),
                 5: ('windscar_adrift.txt', 'cloudbreak_coil.txt', 'rimeholt_asunder.txt', 'allfathers_vault.txt',
                     'vault_orders.txt', 'unlit_forge.txt', 'restless_hall.txt',
@@ -152,19 +153,28 @@ def fetch_items(scripts, qid):
 def counters(scripts, act, qid):
     """
     The counters quest <qid> keeps in character variables, as {var, count, label, bits}, from its "?" marker's checks,
-    or BOUNTY's for the act's bounty. A1Elites >= 5 counts 5 elites; A1Crates == 15 keeps one bit per crate found, so
-    it counts 4 crates and bits is true.
+    or BOUNTY's for the act's bounty. A1Elites >= 5 counts 5 elites. The scripts set A1Crates with |=, one bit per crate
+    found, so A1Crates == 15 counts 4 crates and bits is true.
     """
     if qid == (90 + act) * 1000 + DAILY:
-        found = [(f'A{act}{BOUNTY[0]}', '>', BOUNTY[1])]
+        found = [(f'A{act}{BOUNTY[0]}', BOUNTY[1])]
     else:
-        found = [(var, op, int(count)) for _place, _name, _copied, body in scripts
+        found = [(var, int(count)) for _place, _name, _copied, body in scripts
                  for text in statements(body, 'QTYPE_QUEST2')
-                 for var, op, count in re.findall(rf'checkquest\({qid}\) == 1 && (A{act}[A-Za-z]+) ([=>])= (\d+)', text)]
-    # Two NPCs can check the same counter, when either of them can end the quest
-    return [{'var': var, 'count': count, 'label': var.removeprefix(f'A{act}').lower(), 'bits': bits}
-            for var, count, bits in dict.fromkeys(
-                (var, count.bit_count() if op == '=' else count, op == '=') for var, op, count in found)]
+                 for var, count in re.findall(rf'checkquest\({qid}\) == 1 && (A{act}[A-Za-z]+) [=>]= (\d+)', text)]
+    # Two NPCs can check the same counter, when either of them can end the quest, each for a value of its own (A5March).
+    # The lowest is when the quest is ready.
+    lowest = {var: min(n for v, n in found if v == var) for var, _ in found}
+    return [{'var': var, 'count': count.bit_count() if var in bit_variables() else count,
+             'label': var.removeprefix(f'A{act}').lower(), 'bits': var in bit_variables()}
+            for var, count in lowest.items()]
+
+
+@cache
+def bit_variables():
+    """The character variables a custom script sets bits of."""
+    return {name for path in (ROOT / 'npc/custom').glob('*.txt')
+            for name in re.findall(r'(?<![#$@\w])(A\d\w+) \|= ', path.read_text(encoding='utf-8'))}
 
 
 def respawns(prefix, names):

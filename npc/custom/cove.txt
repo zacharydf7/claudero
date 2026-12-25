@@ -1,0 +1,1195 @@
+//===== Smugglers' Cove ======================================
+//= What happens in Smugglers' Cove (a3_cove, act3.txt, #259), a cave full of powder kegs:
+//= - Kegs that any hit lights. Two seconds later they go off, for whoever is near, players and monsters alike, and
+//=   light the next ones. Players also get them from four racks, and set them down where they want them.
+//= - Powder Imps, which light them, Cargo Brutes, which shove, Lookouts, who call the Pirates, Drowned Smugglers, who
+//=   hold on to people, and mines.
+//= - Quartermaster Rusk, who rolls kegs, and Captain Saltbones, who lights the hold.
+//= - The Buyer (93063), the end of The False Lights (wreckers_coast.txt): Jory, Rusk's ledger and Saltbones.
+//= - Brannock: Turncoat (93064), Powder Monkey (93065) and the Fused Keg, which works all over Act 3.
+//= - Two caches that open once for each character.
+//= The Captain's crown is in into_the_sun.txt, and the Wreck Diver's wreck in act3_side.txt.
+//============================================================
+
+//===== The map ==============================================
+-	script	SmugglersCove	-1,{
+OnInit:
+	.Map$ = "a3_cove";
+	// The kegs that stand around, and come back a while after they've gone off. What players set down takes the places
+	// after them. .KegGid[] is each one's monster, .KegX[] and .KegY[] where it stands, .KegTill[] when a new one
+	// comes, or when one that was set down is gone. A lit one has .BlastAt[], the player who gets what it kills in
+	// .KegBy[] (negative when they didn't light it themselves), and how many went off before it in .KegLinks[]. These times count in .Tick, half seconds.
+	setarray .HomeX, 153, 165, 164, 184, 154, 188, 174, 184, 75, 70, 42, 165, 246, 236, 258, 195, 196, 224;
+	setarray .HomeY, 80, 72, 63, 83, 65, 71, 58, 58, 187, 147, 134, 240, 100, 207, 250, 185, 152, 149;
+	.Homes = getarraysize(.HomeX);
+	.Kegs = .Homes + 10;
+	.KegBack = 180;
+	.KegStays = 300;
+	.Fuse = 4;
+	.Reach = 3;
+	.Hurt = 14;	// percent of a player's Max HP
+	.SashTakes = 30;	// percent off that with the Smuggler's Sash
+	.Kill = 60;	// percent of a monster's Max HP, .KillElite of an elite's and .KillBoss of a boss's
+	.KillElite = 25;
+	.KillBoss = 3;
+	.LinkMore = 10;	// percent more for each keg that went off before it
+	// Nobody sets a keg down within .Quiet cells of the ways in, the Journey Stone, Jory and Brannock.
+	setarray .QuietX, 283, 20, 44, 175;
+	setarray .QuietY, 57, 263, 250, 84;
+	.Quiet = 7;
+	// The monsters' tricks
+	.TrickEvery = 8;
+	.Shove = 3;
+	.PopHurt = 5;
+	.MineHurt = 12;
+	// Quartermaster Rusk
+	.RollEvery = 15;
+	.RollFar = 10;
+	// Captain Saltbones: the HP percent each stage ends at
+	setarray .BonesMark, 60, 30, 0;
+	.LungeEvery = 12;
+	.LungeHurt = 14;
+	.ShotEvery = 12;
+	.ShotHurt = 12;
+	.HoldFuse = 60;
+	.HoldHurt = 60;
+	.HoldReach = 15;
+	// Brannock's walk (93064)
+	.NerveMax = 3;
+	.WalkMost = 480;
+	.OutX = 279;
+	.OutY = 61;
+	initnpctimer;
+	end;
+
+OnTimer500:
+	initnpctimer;
+	.Now = gettimetick(2);
+	.Tick++;
+	freeloop(1);
+	callsub S_Kegs;
+	if (!getmapusers(.Map$))
+		end;
+	callsub S_Pops;
+	callsub S_Mines;
+	if (.Tick % 2)
+		end;
+	callsub S_Rusk;
+	callsub S_Bones;
+	if (.Tick % 4 == 0)
+		callsub S_Monsters;
+	callsub S_Players;
+	callsub S_Walk;
+	end;
+
+//===== The kegs
+// S_Kegs: every half second, the kegs that go off, come back, or have stood where a player set them down for too long.
+S_Kegs:
+	for (.@k = 0; .@k < .Kegs; .@k++) {
+		if (.BlastAt[.@k]) {
+			if (.Tick >= .BlastAt[.@k])
+				callsub S_KegBlast, .@k;
+		} else if (.Tick >= .KegTill[.@k]) {
+			if (.@k < .Homes && !callfunc("F_Alive", .KegGid[.@k]))
+				callsub S_Stand, .@k, .HomeX[.@k], .HomeY[.@k];
+			else if (.@k >= .Homes && .KegGid[.@k]) {
+				removemonster .KegGid[.@k];
+				.KegGid[.@k] = 0;
+			}
+		}
+	}
+	return;
+
+// S_Stand <keg>, <x>, <y>: there's a keg there now.
+S_Stand:
+	.@k = getarg(0);
+	monster .Map$, getarg(1), getarg(2), "--ja--", 31746, 1, strnpcinfo(3) + "::OnKeg";
+	.KegGid[.@k] = $@mobid[0];
+	.KegX[.@k] = getarg(1);
+	.KegY[.@k] = getarg(2);
+	.KegTill[.@k] = .Tick + 2 * .KegStays;
+	return;
+
+// OnKeg: a hit has broken a keg, or several at once. The attached player, if there is one, has lit it.
+OnKeg:
+	.@by = playerattached();
+	for (.@k = 0; .@k < .Kegs; .@k++)
+		if (.KegGid[.@k] && !.BlastAt[.@k] && !callfunc("F_Alive", .KegGid[.@k]))
+			callsub S_Light, .@k, .@by, 0, .Fuse;
+	end;
+
+// S_Light <keg>, <player>, <kegs before it>, <half seconds>: it's lit. Nothing can hurt it anymore, and it stays where
+// it is until it goes off.
+S_Light:
+	.@k = getarg(0);
+	if (!callfunc("F_Alive", .KegGid[.@k])) {
+		monster .Map$, .KegX[.@k], .KegY[.@k], "--ja--", 31746, 1;
+		.KegGid[.@k] = $@mobid[0];
+	}
+	setunitdata .KegGid[.@k], UMOB_DMGIMMUNE, 1;
+	.BlastAt[.@k] = .Tick + getarg(3);
+	.KegBy[.@k] = getarg(1);
+	.KegLinks[.@k] = getarg(2);
+	movenpc "#ckkeg" + .@k % 10, .KegX[.@k], .KegY[.@k];
+	specialeffect EF_LOCKON, AREA, "#ckkeg" + .@k % 10;
+	unittalk .KegGid[.@k], "Powder Keg : *fsssssss*";
+	return;
+
+// S_KegBlast <keg>: it goes off.
+S_KegBlast:
+	.@k = getarg(0);
+	removemonster .KegGid[.@k];
+	.KegGid[.@k] = .BlastAt[.@k] = 0;
+	.KegTill[.@k] = .Tick + 2 * .KegBack;
+	callsub S_Blast, .KegX[.@k], .KegY[.@k], .KegBy[.@k], .KegLinks[.@k], "#ckkeg" + .@k % 10, .Hurt;
+	return;
+
+// S_Blast <x>, <y>, <player>, <kegs before it>, <marker>, <percent>: everything within .Reach cells is hurt, and the
+// kegs and mines there are next. What it does to monsters is in the player's name.
+S_Blast:
+	.@x = getarg(0);
+	.@y = getarg(1);
+	.@by = getarg(2);
+	.@links = getarg(3);
+	movenpc getarg(4), .@x, .@y;
+	specialeffect EF_SUI_EXPLOSION, AREA, getarg(4);
+	callsub S_Spread, .@x, .@y, .Reach, .@by, .@links;
+	.@n = getareaunits(BL_PC, .Map$, .@x - .Reach, .@y - .Reach, .@x + .Reach, .@y + .Reach, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		callsub S_Hurt, .@aids[.@i], getarg(5),
+			"The blast. When something hisses, get " + (.Reach + 1) + " cells away from it.";
+	if (.Guide && .Now >= .CowerTill) {
+		getmapxy .@m$, .@wx, .@wy, BL_NPC, "Brannock#walk";
+		if (distance(.@x, .@y, .@wx, .@wy) <= .Reach)
+			callsub S_Shaken;
+	}
+	if (!.@by)
+		return;
+	if (!attachrid(.@by < 0 ? -.@by : .@by))
+		return;
+	if (strcharinfo(3) == .Map$) {
+		.@more = 100 + .LinkMore * .@links;
+		callfunc "F_KegBlast", .@x, .@y, .Reach, .Kill * .@more / 100, .KillElite * .@more / 100,
+			.KillBoss * .@more / 100, .@by > 0;
+	}
+	detachrid;
+	return;
+
+// S_Spread <x>, <y>, <range>, <player>, <kegs before it>: the kegs and mines within <range> cells are lit, or go off.
+S_Spread:
+	for (.@k = 0; .@k < .Kegs; .@k++) {
+		if (!.KegGid[.@k] || .BlastAt[.@k])
+			continue;
+		if (distance(getarg(0), getarg(1), .KegX[.@k], .KegY[.@k]) <= getarg(2))
+			callsub S_Light, .@k, getarg(3), getarg(4) + 1, 1;
+	}
+	.@n = getareaunits(BL_MOB, .Map$, getarg(0) - getarg(2), getarg(1) - getarg(2), getarg(0) + getarg(2),
+		getarg(1) + getarg(2), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31314 && .@mob[UMOB_HP] > 0)
+			callsub S_Arm, .@gids[.@i], getarg(3), getarg(4) + 1, 1;
+	}
+	return;
+
+// S_Hurt <account ID>, <percent>, <text>: a blast hits a player, less with the Smuggler's Sash.
+S_Hurt:
+	.@hurt = getarg(1);
+	if (attachrid(getarg(0))) {
+		if (isequipped(61691))
+			.@hurt = .@hurt * (100 - .SashTakes) / 100;
+		detachrid;
+	}
+	callfunc "F_Struck", getarg(0), .@hurt, getarg(2);
+	return;
+
+// OnSetDown: the attached player puts their keg (60713) down where they stand.
+OnSetDown:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	for (.@i = 0; .@i < getarraysize(.QuietX); .@i++)
+		if (distance(.@x, .@y, .QuietX[.@i], .QuietY[.@i]) <= .Quiet) {
+			dispbottom "Not here. People have to get past.", 0xFFAA66;
+			end;
+		}
+	callsub S_Drop, .@x, .@y;
+	end;
+
+// S_Drop <x>, <y>: the attached player's keg stands there now, if there's a place for it.
+S_Drop:
+	for (.@k = .Homes; .@k < .Kegs; .@k++)
+		if (!.KegGid[.@k])
+			break;
+	if (.@k == .Kegs) {
+		dispbottom "There are " + (.Kegs - .Homes) + " kegs standing around already. Light one first.", 0xFFAA66;
+		return;
+	}
+	delitem 60713, 1;	// Powder Keg
+	@keghp = 0;
+	sc_end SC_SLOWDOWN;
+	callsub S_Stand, .@k, getarg(0), getarg(1);
+	return;
+
+//===== The monsters
+// S_Pops: a Powder Imp that has been killed (F_CoveKill) pops, and lights what's next to it.
+S_Pops:
+	.@n = getarraysize($@PopX);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		movenpc "#ckpop" + .@i % 3, $@PopX[.@i], $@PopY[.@i];
+		specialeffect EF_FIREHIT, AREA, "#ckpop" + .@i % 3;
+		callsub S_Spread, $@PopX[.@i], $@PopY[.@i], 1, $@PopBy[.@i], 0;
+		.@m = getareaunits(BL_PC, .Map$, $@PopX[.@i] - 1, $@PopY[.@i] - 1, $@PopX[.@i] + 1, $@PopY[.@i] + 1, .@aids);
+		for (.@j = 0; .@j < .@m; .@j++)
+			callsub S_Hurt, .@aids[.@j], .PopHurt, "The Imp pops. Kill Imps from 2 cells away, and not next to a keg.";
+	}
+	deletearray $@PopX;
+	deletearray $@PopY;
+	deletearray $@PopBy;
+	return;
+
+// S_Arm <mine>, <player>, <kegs before it>, <half seconds>: a mine is about to go off.
+S_Arm:
+	if (inarray(.MineGid, getarg(0)) >= 0)
+		return;
+	.@k = getarraysize(.MineGid);
+	.MineGid[.@k] = getarg(0);
+	.MineBy[.@k] = getarg(1);
+	.MineLinks[.@k] = getarg(2);
+	.MineAt[.@k] = .Tick + getarg(3);
+	unittalk getarg(0), "Smugglers' Mine : *click*";
+	return;
+
+// S_Mines: the armed ones whose time has come. A mine that's killed before that doesn't go off.
+S_Mines:
+	for (.@k = getarraysize(.MineGid) - 1; .@k >= 0; .@k--) {
+		if (.Tick < .MineAt[.@k])
+			continue;
+		.@gid = .MineGid[.@k];
+		.@by = .MineBy[.@k];
+		.@links = .MineLinks[.@k];
+		deletearray .MineGid[.@k], 1;
+		deletearray .MineBy[.@k], 1;
+		deletearray .MineLinks[.@k], 1;
+		deletearray .MineAt[.@k], 1;
+		if (!callfunc("F_Alive", .@gid))
+			continue;
+		getunitdata .@gid, .@mob;
+		unitkill .@gid;
+		callsub S_Blast, .@mob[UMOB_X], .@mob[UMOB_Y], .@by, .@links, "#ckpop" + .@k % 3, .MineHurt;
+	}
+	return;
+
+// S_Monsters: every 2 seconds, the Lookouts and the Imps. A Lookout who sees somebody calls the Pirates within 14 cells
+// who aren't busy. An Imp lights a keg within 8 cells when somebody is within 5 of it, and what it kills is theirs.
+S_Monsters:
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_MOBID] == 31310) {
+			.@who = .@mob[UMOB_TARGETID];
+			if (.@who && getd(".Cry" + .@gid) != .@who) {
+				unittalk .@gid, getunitname(.@gid) + " : Company!";
+				callsub S_Company, .@mob[UMOB_X], .@mob[UMOB_Y], .@who;
+			}
+			setd ".Cry" + .@gid, .@who;
+		} else if (.@mob[UMOB_MOBID] == 31311)
+			callsub S_Imp, .@gid, .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_TARGETID];
+	}
+	return;
+
+S_Company:
+	getmapxy .@m$, .@px, .@py, BL_PC, getarg(2);
+	.@n = getareaunits(BL_MOB, .Map$, getarg(0) - 14, getarg(1) - 14, getarg(0) + 14, getarg(1) + 14, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31016 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID])
+			continue;
+		// From too far away it would give up at once, so it goes to the Lookout and sees them from there.
+		if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .@px, .@py) <= 10)
+			unitattack .@gids[.@i], getarg(2);
+		else
+			unitwalk .@gids[.@i], getarg(0), getarg(1);
+	}
+	return;
+
+// S_Imp <GID>, <x>, <y>, <target>: next to a keg it lights it. An idle one runs there first.
+S_Imp:
+	for (.@k = 0; .@k < .Kegs; .@k++) {
+		if (!.KegGid[.@k] || .BlastAt[.@k])
+			continue;
+		.@far = distance(getarg(1), getarg(2), .KegX[.@k], .KegY[.@k]);
+		if (.@far > (getarg(3) ? 2 : 8))
+			continue;
+		.@who = callfunc("F_Living", .Map$, .KegX[.@k], .KegY[.@k], 5);
+		if (!.@who)
+			continue;
+		if (.@far <= 2) {
+			unittalk getarg(0), getunitname(getarg(0)) + " : Hee hee hee!";
+			callsub S_Light, .@k, -.@who, 0, .Fuse;
+		} else
+			unitwalk getarg(0), .KegX[.@k] + (getarg(1) > .KegX[.@k] ? 1 : -1), .KegY[.@k];
+		return;
+	}
+	return;
+
+// S_Players: a second for everybody here: the keg they carry, and what the monsters next to them are up to. A Brute
+// leans back and shoves a second later, and a Drowned Smuggler holds on. A mine goes off 2 seconds after somebody has
+// come within 2 cells.
+S_Players:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@aid = .@aids[.@i];
+		if (!attachrid(.@aid))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@alive = Hp > 0;
+		if (countitem(60713)) {
+			if (Hp < @keghp) {
+				dispbottom "You're hit, and the keg slips out of your arms. It isn't lit. Yet.", 0xFFAA66;
+				callsub S_Drop, .@x, .@y;
+				if (countitem(60713)) {
+					delitem 60713, countitem(60713);
+					dispbottom "There's no place for yours, so it rolls off and splits open. It's gone.", 0xFFAA66;
+				}
+			} else {
+				@keghp = Hp;
+				sc_start SC_SLOWDOWN, 1500, 43, 10000, SCSTART_NOAVOID;
+			}
+		}
+		if (@trick) {
+			.@gid = @trick;
+			@trick = 0;
+			if (.@alive && callfunc("F_Alive", .@gid)) {
+				getunitdata .@gid, .@mob;
+				if (distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) <= 2)
+					callsub S_Trick, .@mob[UMOB_MOBID], .@x - .@mob[UMOB_X], .@y - .@mob[UMOB_Y], .@mob[UMOB_LOOKDIR];
+			}
+		} else if (.@alive) {
+			.@m = getareaunits(BL_MOB, .Map$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, .@gids);
+			for (.@j = 0; .@j < .@m; .@j++) {
+				.@gid = .@gids[.@j];
+				getunitdata .@gid, .@mob;
+				.@id = .@mob[UMOB_MOBID];
+				if (.@mob[UMOB_HP] <= 0)
+					continue;
+				if (.@id == 31314)
+					callsub S_Arm, .@gid, -.@aid, 0, .Fuse;
+				if (.@id != 31317 && .@id != 31316 || .@mob[UMOB_TARGETID] != .@aid || .Now < @tricked)
+					continue;
+				@trick = .@gid;
+				@tricked = .Now + .TrickEvery;
+				unittalk .@gid, getunitname(.@gid) + " : " + (.@id == 31317 ? "*leans back*" : "*reaches for you*");
+				break;
+			}
+		}
+		detachrid;
+	}
+	return;
+
+// S_Trick <monster>, <x>, <y>, <direction>: what it does to the attached player, who is <x> and <y> cells away from it.
+S_Trick:
+	if (getarg(0) == 31317) {
+		pushpc getarg(1) || getarg(2) ? callfunc("F_Dir", getarg(1), getarg(2)) : getarg(3), .Shove;
+		dispbottom "The Brute shoves you. When it leans back, get 3 cells away, or mind what's behind you.", 0xFFAA66;
+	} else {
+		sc_start SC_ANKLE, 3000, 0, 10000, SCSTART_NOTICKDEF;
+		dispbottom "It has you by the ankle. When a Drowned Smuggler reaches for you, get 3 cells away.", 0xFFAA66;
+	}
+	return;
+
+//===== Quartermaster Rusk ===================================
+// Every .RollEvery seconds he rolls a lit keg along a line, and 2 seconds later it goes off at the first player, keg or
+// wall on it. His own kegs hurt him as much as any (S_Blast). At half his HP two Cargo Brutes come.
+S_Rusk:
+	.@last = .Rusk;
+	.Rusk = callfunc("F_Boss", .Map$, 31747, .RuskFights ? .@last : 0);
+	if (.Rusk)
+		getunitdata .Rusk, .@mob;
+	if (.Rusk != .@last || .@mob[UMOB_HP] <= 0) {
+		if (.@last && .RuskFights)
+			callfunc "F_BroodLeft", .@last, true;
+		.RuskFights = .RuskCalled = .RollAt = .RuskAlone = 0;
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	.@near = callfunc("F_Living", .Map$, .@x, .@y, 14);
+	if (!.@near) {
+		// What he was about to do doesn't wait for them to come back.
+		if (.RollAt)
+			setunitdata .Rusk, UMOB_MODE, getmonsterinfo(31747, MOB_MODE);
+		.RollAt = 0;
+		if (!.RuskFights || ++.RuskAlone < 60)
+			return;
+		callfunc "F_BroodLeft", .Rusk, true;
+		.RuskFights = .RuskCalled = .RuskAlone = 0;
+		setunitdata .Rusk, UMOB_HP, .@mob[UMOB_MAXHP];
+		return;
+	}
+	.RuskAlone = 0;
+	if (!.RuskFights) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] && !.@mob[UMOB_TARGETID])
+			return;
+		.RuskFights = true;
+		.RollNext = .Now + 5;
+		unittalk .Rusk, "Quartermaster Rusk : Stores are closed. Sign here. No? Then duck.";
+	}
+	if (!.RuskCalled && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2) {
+		.RuskCalled = true;
+		unittalk .Rusk, "Quartermaster Rusk : Two for unloading! Now!";
+		callfunc "F_BroodCall", .Rusk, .Map$, 31317, 2, .@near;
+	}
+	if (.RollAt) {
+		if (.Now < .RollAt)
+			return;
+		.RollAt = 0;
+		setunitdata .Rusk, UMOB_MODE, getmonsterinfo(31747, MOB_MODE);
+		callsub S_Roll, .RollFromX, .RollFromY, .RollTo / 1000, .RollTo % 1000, .@near;
+		return;
+	}
+	if (.Now < .RollNext)
+		return;
+	.RollNext = .Now + .RollEvery;
+	getmapxy .@m$, .@px, .@py, BL_PC, .@near;
+	if (.@px == .@x && .@py == .@y)
+		return;
+	.RollAt = .Now + 2;
+	.RollFromX = .@x;
+	.RollFromY = .@y;
+	callfunc "F_BossHold", .Rusk;
+	.RollTo = callfunc("F_LineMark", .Map$, .@x, .@y, .@px - .@x, .@py - .@y, .RollFar, "#ckroll");
+	unittalk .Rusk, "Quartermaster Rusk : *kicks a lit keg off its rack*";
+	return;
+
+// S_Roll <x1>, <y1>, <x2>, <y2>, <player>: a keg rolls from the one point to the other, and goes off at the first
+// player or keg it comes to, or at the end.
+S_Roll:
+	.@dx = getarg(2) - getarg(0);
+	.@dy = getarg(3) - getarg(1);
+	.@len = max(1, distance(0, 0, .@dx, .@dy));
+	for (.@s = 2; .@s < .@len; .@s++) {
+		.@x = getarg(0) + .@dx * .@s / .@len;
+		.@y = getarg(1) + .@dy * .@s / .@len;
+		if (callfunc("F_Living", .Map$, .@x, .@y, 1))
+			break;
+		for (.@k = 0; .@k < .Kegs; .@k++)
+			if (.KegGid[.@k] && distance(.@x, .@y, .KegX[.@k], .KegY[.@k]) <= 1)
+				break;
+		if (.@k < .Kegs)
+			break;
+	}
+	callsub S_Blast, getarg(0) + .@dx * min(.@s, .@len + 0) / .@len, getarg(1) + .@dy * min(.@s, .@len + 0) / .@len,
+		-getarg(4), 0, "#ckroll0", .Hurt;
+	return;
+
+//===== Captain Saltbones ====================================
+// - Steel, down to .BonesMark[0] percent: every .LungeEvery seconds he lunges along a line of up to 8 cells.
+// - Broadside, down to .BonesMark[1]: every .ShotEvery seconds five spots on the deck are hit.
+// - Scuttle: he also lights the hold. .HoldFuse seconds later everybody within .HoldReach cells loses .HoldHurt percent
+//   of their Max HP. He loses what a boss loses to a keg, and lights the next.
+S_Bones:
+	.@last = .Bones;
+	.Bones = callfunc("F_Boss", .Map$, 31020, .BonesStage < 0 ? 0 : .@last);
+	if (.Bones)
+		getunitdata .Bones, .@mob;
+	if (.Bones != .@last || .@mob[UMOB_HP] <= 0) {
+		.BonesStage = -1;
+		.LungeAt = .ShotAt = .HoldAt = .BonesAlone = 0;
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	.@near = callfunc("F_Living", .Map$, .@x, .@y, 18);
+	if (!.@near) {
+		if (.LungeAt)
+			setunitdata .Bones, UMOB_MODE, getmonsterinfo(31020, MOB_MODE);
+		.LungeAt = .ShotAt = 0;
+		if (.HoldAt && .Now >= .HoldAt)
+			.HoldAt = .Now + .HoldFuse;
+		if (.BonesStage < 0 || ++.BonesAlone < 60)
+			return;
+		.BonesStage = -1;
+		.HoldAt = .BonesAlone = 0;
+		setunitdata .Bones, UMOB_HPMARK, 0;
+		setunitdata .Bones, UMOB_HP, .@mob[UMOB_MAXHP];
+		return;
+	}
+	.BonesAlone = 0;
+	if (.BonesStage < 0) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] && !.@mob[UMOB_TARGETID])
+			return;
+		.BonesStage = 0;
+		.LungeNext = .Now + 5;
+		setunitdata .Bones, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .BonesMark[0];
+		.@read = false;
+		if (attachrid(.@near)) {
+			.@read = A3Seals & 32;
+			detachrid;
+		}
+		unittalk .Bones, .@read ?
+			"Captain Saltbones : You read Rusk's ledger. Then you know I'm not the one to ask." :
+			"Captain Saltbones : Sixty years I've held this deck. It isn't even a ship anymore.";
+	}
+	if (.BonesStage < 2 && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 100 * .BonesMark[.BonesStage]) {
+		.BonesStage++;
+		setunitdata .Bones, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .BonesMark[.BonesStage];
+		if (.LungeAt)
+			setunitdata .Bones, UMOB_MODE, getmonsterinfo(31020, MOB_MODE);
+		.LungeAt = 0;
+		.ShotNext = .Now + 4;
+		if (.BonesStage == 1)
+			unittalk .Bones, "Captain Saltbones : Run out the guns! Is there nobody at the guns?";
+		else {
+			.HoldAt = .Now + .HoldFuse;
+			unittalk .Bones, "Captain Saltbones : Then nobody has her. *drops a lantern into the hold*";
+		}
+	}
+	if (.HoldAt)
+		callsub S_Hold, .@x, .@y, .@near;
+	if (.BonesStage) {
+		callsub S_Broadside, .@x, .@y;
+		return;
+	}
+	if (.LungeAt) {
+		if (.Now < .LungeAt)
+			return;
+		.LungeAt = 0;
+		setunitdata .Bones, UMOB_MODE, getmonsterinfo(31020, MOB_MODE);
+		.@tox = .LungeTo / 1000;
+		.@toy = .LungeTo % 1000;
+		callfunc "F_Line", .Map$, .@x, .@y, .@tox, .@toy, .LungeHurt,
+			"His cutlass. When Saltbones raises it, get off the line.";
+		unitwarp .Bones, .Map$, .@tox, .@toy;
+		return;
+	}
+	if (.Now < .LungeNext)
+		return;
+	getmapxy .@m$, .@px, .@py, BL_PC, .@near;
+	if (.@px == .@x && .@py == .@y)
+		return;
+	.LungeNext = .Now + .LungeEvery;
+	.LungeAt = .Now + 2;
+	callfunc "F_BossHold", .Bones;
+	.LungeTo = callfunc("F_LineMark", .Map$, .@x, .@y, .@px - .@x, .@py - .@y, 8, "#ckroll");
+	unittalk .Bones, "Captain Saltbones : *raises his cutlass*";
+	return;
+
+// S_Broadside <x>, <y>: up to three players and two other spots are marked, and 2 seconds later hit.
+S_Broadside:
+	if (.ShotAt) {
+		if (.Now < .ShotAt)
+			return;
+		.ShotAt = 0;
+		for (.@i = 0; .@i < .Shots; .@i++) {
+			specialeffect EF_FIREPILLARBOMB, AREA, "#ckshot" + .@i;
+			callfunc "F_Burst", .Map$, .ShotX[.@i], .ShotY[.@i], 1, .ShotHurt,
+				"A cannonball. When Saltbones calls the guns, get 2 cells away from every mark.";
+		}
+		return;
+	}
+	if (.Now < .ShotNext)
+		return;
+	.ShotNext = .Now + .ShotEvery;
+	.ShotAt = .Now + 2;
+	.Shots = callfunc("F_MarkPlayers", .Map$, getarg(0), getarg(1), 14, "#ckshot", .ShotX, .ShotY);
+	for (.@i = 0; .@i < 2; .@i++) {
+		.ShotX[.Shots] = getarg(0) + rand(-6, 6);
+		.ShotY[.Shots] = getarg(1) + rand(-6, 6);
+		movenpc "#ckshot" + .Shots, .ShotX[.Shots], .ShotY[.Shots];
+		specialeffect EF_LOCKON, AREA, "#ckshot" + .Shots;
+		.Shots++;
+	}
+	unittalk .Bones, "Captain Saltbones : FIRE!";
+	return;
+
+// S_Hold <x>, <y>, <player>: the seconds until the hold goes up, on screen, and then it does.
+S_Hold:
+	.@left = .HoldAt - .Now;
+	if (.@left > 0) {
+		if (.@left % 15 && .@left != 10 && .@left != 5)
+			return;
+		.@n = getareaunits(BL_PC, .Map$, getarg(0) - 18, getarg(1) - 18, getarg(0) + 18, getarg(1) + 18, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			dispbottom "The hold goes up in " + .@left + " seconds. Bring Saltbones down, or get " +
+				(.HoldReach + 1) + " cells away from him.", 0xFF6644, convertpcinfo(.@aids[.@i], CPC_CHAR);
+		return;
+	}
+	.HoldAt = .Now + .HoldFuse;
+	for (.@i = 0; .@i < 5; .@i++) {
+		movenpc "#ckshot" + .@i, getarg(0) + rand(-5, 5), getarg(1) + rand(-5, 5);
+		specialeffect EF_SUI_EXPLOSION, AREA, "#ckshot" + .@i;
+	}
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - .HoldReach, getarg(1) - .HoldReach, getarg(0) + .HoldReach,
+		getarg(1) + .HoldReach, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		callsub S_Hurt, .@aids[.@i], .HoldHurt, "The hold goes up. Get " + (.HoldReach + 1) +
+			" cells away from Saltbones before it does.";
+	unittalk .Bones, "Captain Saltbones : ... Still here. *looks for another lantern*";
+	if (!attachrid(getarg(2)))
+		return;
+	getunitdata .Bones, .@mob;
+	unitdamage .Bones, .@mob[UMOB_MAXHP] / 100 * .KillBoss;
+	detachrid;
+	return;
+
+//===== Brannock's walk (93064) ==============================
+// OnWalk: the attached player has cut his chain. He follows them to the way out, one player at a time.
+OnWalk:
+	if (.Guide)
+		end;
+	.Guide = getcharid(3);
+	.WalkEnd = .Now + .WalkMost;
+	.Nerve = .NerveMax;
+	.CowerTill = 0;
+	hideonnpc "Brannock#ck";
+	movenpc "Brannock#walk", 175, 82;
+	enablenpc "Brannock#walk";
+	npctalk "Brannock : Right. You first. And if anything hisses, I'm leaving.", "Brannock#walk";
+	end;
+
+// S_Walk: he keeps up while his guide is within 10 cells. A blast close to him makes him cower, and the .NerveMaxth
+// sends him back to where he was. Everybody on the quest who's with him at the end has brought him out.
+S_Walk:
+	if (!.Guide)
+		return;
+	.@gone = true;
+	if (attachrid(.Guide)) {
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@gone = .@m$ != .Map$ || !Hp;
+		detachrid;
+	}
+	if (.@gone || .Now >= .WalkEnd) {
+		callsub S_WalkEnds, "Brannock : I'm not standing here on my own. I know where I'm safe. I'm chained to it.";
+		return;
+	}
+	if (.Now < .CowerTill)
+		return;
+	getmapxy .@m$, .@bx, .@by, BL_NPC, "Brannock#walk";
+	if (distance(.@bx, .@by, .OutX, .OutY) <= 4) {
+		.@n = getareaunits(BL_PC, .Map$, .@bx - 14, .@by - 14, .@bx + 14, .@by + 14, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (!attachrid(.@aids[.@i]))
+				continue;
+			if (checkquest(93064) == 1) {
+				A3Turncoat = true;
+				cloakoffnpcself "Brannock#free";
+				callfunc "F_CoveMarks";
+				questinfo_refresh;
+				dispbottom "Turncoat: he's out. Talk to Brannock by the way out.", 0xE0C080;
+			}
+			detachrid;
+		}
+		callsub S_WalkEnds, "Brannock : Is that DAYLIGHT? I'd forgotten it did that.";
+		return;
+	}
+	.@far = distance(.@x, .@y, .@bx, .@by);
+	if (.@far > 10) {
+		if (++.Called % 5 == 1)
+			npctalk "Brannock : Wait! Wait for ME!", "Brannock#walk";
+	} else if (.@far > 2)
+		npcwalkto .@x, .@y, "Brannock#walk";
+	return;
+
+// S_Shaken: a blast has gone off next to him.
+S_Shaken:
+	.CowerTill = .Now + 4;
+	if (--.Nerve > 0)
+		npctalk "Brannock : *puts his hands over his head* " + .Nerve + (.Nerve == 1 ? " more" : " more of those") +
+			", and I'm going back!", "Brannock#walk";
+	else
+		callsub S_WalkEnds, "Brannock : That's it! That's IT! I was better off on the chain!";
+	return;
+
+// S_WalkEnds <text>: his last words on this walk. He's chained up again for whoever hasn't brought him out.
+S_WalkEnds:
+	npctalk getarg(0), "Brannock#walk";
+	.Guide = 0;
+	disablenpc "Brannock#walk";
+	hideoffnpc "Brannock#ck";
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	@keghp = @trick = 0;
+	if (countitem(60713))
+		delitem 60713, countitem(60713);	// whoever comes in has none
+	if (checkquest(93064) == 2 || A3Turncoat)
+		cloakoffnpcself "Brannock#free";
+	if (checkquest(93064) == 2)
+		cloakonnpcself "Brannock#ck";
+	callfunc "F_CoveMarks";
+	if (@cove)
+		end;
+	@cove = true;
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	end;
+
+// OnMoment: a line for the attached player. One of them is a keg that somebody really lights, far from everybody.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@cove = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	switch (rand(5)) {
+	case 0:
+		dispbottom "Something round rolls along a wooden floor, slows down, and stops. Nobody breathes for a bit.",
+			0xE0C080;
+		break;
+	case 1:
+		dispbottom "Somebody laughs, two tunnels away. Somebody else tells them to put that out.", 0xE0C080;
+		break;
+	case 2:
+		dispbottom "Water drips on a crate. It says THIS SIDE UP, on the side.", 0xE0C080;
+		break;
+	case 3:
+		dispbottom "The walls have tally marks all over. Somebody gave up at four hundred.", 0xE0C080;
+		break;
+	case 4:
+		.@k = rand(8, .Homes - 1);	// not the ones in the Stacks
+		if (!.KegGid[.@k] || .BlastAt[.@k] || callfunc("F_Living", .Map$, .KegX[.@k], .KegY[.@k], 14))
+			end;
+		callsub S_Light, .@k, 0, 0, .Fuse;
+		dispbottom "Far off, something hisses. Then it's very loud, and then somebody says sorry.", 0xE0C080;
+		break;
+	}
+	end;
+}
+
+// The kegs' and mines' blasts, Rusk's line, and Saltbones' broadside
+a3_cove,1,1,0	script	#ckkeg0	HIDDEN_NPC,{
+	end;
+}
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckkeg1	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckkeg2	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckkeg3	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckkeg4	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckkeg5	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckkeg6	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckkeg7	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckkeg8	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckkeg9	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckpop0	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckpop1	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckpop2	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckroll0	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckroll1	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckroll2	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckshot0	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckshot1	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckshot2	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckshot3	HIDDEN_NPC
+a3_cove,1,1,0	duplicate(#ckkeg0)	#ckshot4	HIDDEN_NPC
+
+// F_CoveMarks: what the attached player looks for in the Cove: the powder racks, Brannock's way out, and the next place
+// of The Buyer (93063).
+function	script	F_CoveMarks	{
+	if (strcharinfo(3) != "a3_cove")
+		return;
+	for (.@k = 0; .@k < 4; .@k++)
+		viewpoint 1, $@RackX[.@k], $@RackY[.@k], 481 + .@k, 0xB08050;
+	viewpoint checkquest(93064) == 1 && !A3Turncoat ? 1 : 2, 279, 61, 480, 0x99FF99;
+	setarray .@x, 44, 175, 80;
+	setarray .@y, 250, 70, 70;
+	.@at = checkquest(93063) == 1 && A3Buyer < 3 ? A3Buyer : -1;
+	viewpoint .@at >= 0 ? 1 : 2, .@x[max(0, .@at + 0)], .@y[max(0, .@at + 0)], 479, 0xFF4444;
+	return;
+}
+
+//===== The powder racks =====================================
+-	script	PowderRack	-1,{
+	if (countitem(60713)) {
+		dispbottom "You've got a keg already. Set it down first: use it from your bag, or drop it by getting hit.",
+			0xE0C080;
+		end;
+	}
+	if (!checkweight(60713, 1)) {
+		dispbottom "You couldn't carry one. Make some room first.", 0xE0C080;
+		end;
+	}
+	progressbar "0xE0C080", 1;
+	if (countitem(60713))
+		end;
+	@keghp = 0;
+	getitem 60713, 1;	// Powder Keg
+	dispbottom "You lift a keg. It's heavy, and it doesn't like being shaken. Use it to set it down, and hit it to " +
+		"light it.", 0xE0C080;
+	end;
+
+OnInit:
+	setarray $@RackX, 196, 128, 66, 240;
+	setarray $@RackY, 62, 72, 200, 226;
+	end;
+}
+a3_cove,196,62,4	duplicate(PowderRack)	Powder Rack#ck0	4_STEELBOX
+a3_cove,128,72,4	duplicate(PowderRack)	Powder Rack#ck1	4_STEELBOX
+a3_cove,66,200,4	duplicate(PowderRack)	Powder Rack#ck2	4_STEELBOX
+a3_cove,240,226,4	duplicate(PowderRack)	Powder Rack#ck3	4_STEELBOX
+
+// F_KegDown: the item script of a Powder Keg (60713).
+function	script	F_KegDown	{
+	if (strcharinfo(3) == "a3_cove") {
+		if (Hp)
+			doevent "SmugglersCove::OnSetDown";
+		return;
+	}
+	delitem 60713, countitem(60713);
+	dispbottom "It got damp on the way. You leave it.", 0xE0C080;
+	return;
+}
+
+// F_KegBlast <x>, <y>, <range>, <percent>, <elite percent>, <boss percent>, <own>: a blast on the attached player's map
+// takes that much of the Max HP of every monster within range, and what it kills is theirs. With <own> they lit the keg
+// themselves, which counts for Powder Monkey (F_CoveKill). A mine goes off in its own time (S_Mines).
+function	script	F_KegBlast	{
+	.@m$ = strcharinfo(3);
+	.@n = getareaunits(BL_MOB, .@m$, getarg(0) - getarg(2), getarg(1) - getarg(2), getarg(0) + getarg(2),
+		getarg(1) + getarg(2), .@gids);
+	@kegblast = getarg(6);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		.@id = .@mob[UMOB_MOBID];
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_DMGIMMUNE] || .@id == 31314)
+			continue;
+		.@boss = (getmonsterinfo(.@id, MOB_MODE) & $@BossModes) == $@BossModes;
+		.@kill = getarg(.@boss ? 5 : .@mob[UMOB_ELITE] == 1 ? 4 : 3);
+		unitdamage .@gids[.@i], max(1, .@mob[UMOB_MAXHP] / 100 * min(100, .@kill + 0));
+	}
+	@kegblast = false;
+	return;
+}
+
+//===== The Fused Keg ========================================
+// F_FusedKeg: the item script of a Fused Keg (60714), which Brannock makes. It stands where it's put, and goes off 2
+// seconds later. It only works in Act 3's own areas, and doesn't hurt players.
+function	script	F_FusedKeg	{
+	if (!Hp)
+		return;
+	if (substr(strcharinfo(3), 0, 2) != "a3_" || strcharinfo(3) == "a3_camp") {
+		dispbottom "Brannock made you promise: not in town, and not where nobody knows him. Act 3's areas only.",
+			0xE0C080;
+		return;
+	}
+	.@left = @fusedat - gettimetick(2);
+	if (.@left > 0) {
+		dispbottom "Your ears are still ringing. The next one in " + .@left + " seconds.", 0xE0C080;
+		return;
+	}
+	delitem 60714, 1;
+	@fusedat = gettimetick(2) + 20;
+	getmapxy @fusedmap$, @fusedx, @fusedy, BL_PC;
+	monster @fusedmap$, @fusedx, @fusedy, "--ja--", 31746, 1;
+	@fusedgid = $@mobid[0];
+	setunitdata @fusedgid, UMOB_DMGIMMUNE, 1;
+	unittalk @fusedgid, "Powder Keg : *fsssssss*";
+	addtimer 2000, "FusedKeg::OnBlast";
+	return;
+}
+
+-	script	FusedKeg	-1,{
+OnInit:
+	.Reach = 2;
+	.Kill = 25;	// percent of a monster's Max HP, .KillElite of an elite's and .KillBoss of a boss's
+	.KillElite = 10;
+	.KillBoss = 1;
+	end;
+
+OnBlast:
+	freeloop(1);
+	removemonster @fusedgid;
+	@fusedgid = 0;
+	if (strcharinfo(3) != @fusedmap$)
+		end;
+	unitwarp getnpcid(0, "#fusedkeg"), @fusedmap$, @fusedx, @fusedy;
+	specialeffect EF_SUI_EXPLOSION, AREA, "#fusedkeg";
+	callfunc "F_KegBlast", @fusedx, @fusedy, .Reach, .Kill, .KillElite, .KillBoss, true;
+	end;
+
+OnPCLogoutEvent:
+	if (@fusedgid)
+		removemonster @fusedgid;
+	end;
+}
+
+//===== The caches ===========================================
+// A3CoveCache has a bit for each: they open once for each character.
+-	script	CoveCache	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[Smugglers' Stash]";
+	if (A3CoveCache & 1 << .@k) {
+		mes "Empty. You left the note.";
+		close;
+	}
+	.@key = .@k ? 60023 : 60022;	// a Silver Key, or three Bronze ones
+	.@many = .@k ? 1 : 3;
+	if (!checkweight(.@key, .@many, 60123, 8)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A3CoveCache |= 1 << .@k;
+	getitem .@key, .@many;
+	getitem 60123, 8;	// Blasting Powder
+	mes .Note$[.@k];
+	close;
+
+OnInit:
+	setarray .Note$,
+		"Somebody's savings, in a boot. There's a note: ^0000FFIF YOU'RE READING THIS IT ISN'T YOURS^000000.",
+		"There's a note on top: ^0000FFRusk counts the kegs. He doesn't count the keys.^000000";
+	end;
+}
+a3_cove,87,265,4	duplicate(CoveCache)	Smugglers' Stash#ck0	4_WOODBOX
+a3_cove,230,40,4	duplicate(CoveCache)	Smugglers' Stash#ck1	4_WOODBOX
+
+// F_CoveKill: a hook of killhook.txt. An Imp pops where it fell (S_Pops). A Brute that a player's blast has killed
+// counts for Powder Monkey (93065). Rusk has the ledger, and Saltbones the letter, for The Buyer (93063).
+function	script	F_CoveKill	{
+	.@mob = getarg(0);
+	if (.@mob != 31311 && .@mob != 31317 && .@mob != 31747 && .@mob != 31020 || strcharinfo(3) != "a3_cove")
+		return;
+	if (.@mob == 31311) {
+		.@n = getarraysize($@PopX);
+		$@PopX[.@n] = getarg(1);
+		$@PopY[.@n] = getarg(2);
+		$@PopBy[.@n] = getcharid(3);
+		return;
+	}
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (.@mob == 31317) {
+			if (!@kegblast || checkquest(93065) != 1 || A3Monkey >= 15)
+				continue;
+			A3Monkey++;
+			showscript "Brutes blown up: " + A3Monkey + " of 15", getcharid(3), SELF;
+			if (A3Monkey == 15)
+				dispbottom "Powder Monkey: that's fifteen. Brannock will have heard every one of them.", 0xE0C080;
+		} else {
+			if (checkquest(93063) != 1 || A3Buyer != (.@mob == 31747 ? 1 : 2))
+				continue;
+			A3Buyer++;
+			if (.@mob == 31747) {
+				dispbottom "The Buyer: Rusk's ledger. Every order in it is for the same man: Captain Saltbones. By the " +
+					"last one, there's a black wax seal.", 0xE0C080;
+				dispbottom "\"Owed by Capt. S.: one voyage, cargo not to be opened. B.\"", 0xE0C080;
+				callfunc "F_LedgerSeal", 5;
+			} else
+				dispbottom "The Buyer: a letter in his coat, dry as a bone. \"The voyage is to the DROWNED ISLE. " +
+					"You'll know when.\" Take it to Oyelaran.", 0xE0C080;
+			callfunc "F_CoveMarks";
+		}
+		questinfo_refresh;
+	}
+	return;
+}
+
+//===== Jory =================================================
+// The informant of The Buyer (93063, A3Buyer), who also makes Saltbones' Tricorn.
+a3_cove,44,250,4	script	Jory#ck	4_M_HUBOY,{
+	mes "[Jory]";
+	if (checkquest(93063) == 1 && !A3Buyer) {
+		mes "Oyelaran sent you? Get down. ^0000FFDown^000000. ^777777He pulls you behind the crates.^000000 I carry " +
+			"things here. Nobody looks at who carries things.";
+		mes "Left, up and right. That's Rusk's mark, all right. But he only does the ^0000FFstores^000000. Somebody " +
+			"comes to him and says: I want rope, I want powder, I want a hull's worth of oak. And a week later there " +
+			"it is, wet.";
+		next;
+		mes "[Jory]";
+		mes "He writes it all down. He can't help it. There's a ^0000FFledger^000000, and he sleeps on it. Who " +
+			"ordered, what they ordered, and what they owe for it.";
+		mes "He's in the ^0000FFStacks^000000, in the southeast. He rolls kegs at people. They hurt him as well, if " +
+			"you're clever about where you stand.";
+		A3Buyer = 1;
+		callfunc "F_CoveMarks";
+		questinfo_refresh;
+		close;
+	}
+	if (checkquest(93063) == 1 && A3Buyer == 1)
+		mes "The ^0000FFledger^000000. It'll be on him. It always is.";
+	else if (checkquest(93063) == 1 && A3Buyer == 2)
+		mes "The ^0000FFcaptain?^000000 For all of it? ... I carried that oak. I thought somebody was building a " +
+			"house.";
+	else if (checkquest(93063) >= 1)
+		mes "I've told Oyelaran I'm done. One more week. I just want to see their ^0000FFfaces^000000 when the " +
+			"stores are empty.";
+	else
+		mes "I just carry things. I haven't seen you. You haven't seen me. ^0000FFWalk on^000000.";
+	next;
+	switch (select("What's with the kegs?", "Can you make me something?", "Goodbye")) {
+	case 1:
+		mes "[Jory]";
+		mes "^0000FFOne hit^000000 and they're lit. Then it's two seconds. Then it's everybody within three steps, " +
+			"and they don't ask whose side you're on.";
+		mes "And the next keg, and the ^0000FFnext^000000. It gets worse down the line. If you lit the first one, " +
+			"whatever they catch is yours.";
+		next;
+		mes "[Jory]";
+		mes "There are four ^0000FFracks^000000 where you can pick one up. You'll be slow, and if you're hit, " +
+			"you'll drop it. Set down three in a row, get a few Brutes to follow you, and don't be there.";
+		mes "And watch the ^0000FFImps^000000. They like the noise.";
+		close;
+	case 2:
+		mes "[Jory]";
+		mes "The captain's hat falls apart every time somebody gets him. He sews it up again. I've seen how he does " +
+			"it. Bring me ^0000FFthree scraps^000000 of it, some soot and some powder, and there'll be one more hat.";
+		next;
+		.@g = callfunc("F_TradeFor", "Jory", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Jory]";
+		mes "There. Don't wear it ^0000FFhere^000000. ^777777(It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000";
+		close;
+	}
+	close;
+
+OnInit:
+	setarray .Gear, 61692;	// Saltbones' Tricorn
+	setarray .Recipe$, "60715 3 60125 30 60123 30";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93063) == 1 && !A3Buyer";
+	end;
+}
+
+//===== Brannock =============================================
+// Turncoat (93064, A3Turncoat) and Powder Monkey (93065, A3Monkey). He's chained up in the Stacks until a character has
+// brought him out, and after that he stands by the way out. #walk is the one who follows a player (S_Walk).
+a3_cove,175,84,4	script	Brannock#ck	4_M_SEAMAN,{
+	mes "[Brannock]";
+	if (A3Turncoat) {
+		mes "^777777The chain's open, and he's gone. He'll be by the way out, in the east.^000000";
+		close;
+	}
+	if (checkquest(93064) == -1) {
+		mes "I made their kegs. I made them ^0000FFwell^000000. Then I asked what they're for, and here I am, with a " +
+			"chain on, next to all of them.";
+		if (BaseLevel < 65) {
+			mes "You're a bit green for this. Come back when you're ^0000FFlevel 65^000000.";
+			close;
+		}
+		mes "Cut me loose and walk me out of here. The way out is in the ^0000FFeast^000000. It's a long walk, and " +
+			"every one of those Imps wants to see a keg go off.";
+		mes "^777777(" + callfunc("F_PowerLine", 66, 70, callfunc("F_MapPower", "a3_cove", 66, 70)) + ")^000000";
+		next;
+		if (select("I'll get you out:Not now") == 2)
+			close;
+		setquest 93064;
+		A3Turncoat = 0;
+		callfunc "F_CoveMarks";
+		questinfo_refresh;
+		mes "[Brannock]";
+	}
+	mes "I'll stay close behind you. If a keg goes off next to me, I'll have to sit down for a moment. If it happens " +
+		"^0000FFthree times^000000, I'm going back to my chain.";
+	next;
+	if (select("Cut the chain (5 seconds):Not yet") == 2)
+		close;
+	close2;
+	progressbar "0xE0C080", 5;
+	if (checkquest(93064) == 1 && !A3Turncoat)
+		doevent "SmugglersCove::OnWalk";
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 65 && checkquest(93064) == -1";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93064) == 1 && !A3Turncoat";
+	end;
+}
+
+a3_cove,1,1,4	script	Brannock#walk	4_M_SEAMAN,{
+	npctalk "Brannock : Don't stop! Why are you stopping?", "Brannock#walk", bc_self;
+	end;
+
+OnInit:
+	npcspeed 160;
+	disablenpc strnpcinfo(0);
+	end;
+}
+
+a3_cove,276,64,4	script	Brannock#free	4_M_SEAMAN,{
+	mes "[Brannock]";
+	.@monkey = checkquest(93065);
+	if (checkquest(93064) == 1) {
+		callfunc "F_SideDone", 93064, "#CoastLegacy", 8, 100, "Turncoat";
+		getitem 60714, 5;	// Fused Keg
+		getexp 130000, 104000;
+		questinfo_refresh;
+		mes "Daylight. Smell that? That's nothing. That's what ^0000FFno powder^000000 smells like.";
+		mes "Here. I had these in my boots the whole time. I'm not proud of it. They're small, and they don't hurt " +
+			"the one who puts them down. That's the trick of it. That's what they didn't ^0000FFwant^000000.";
+		next;
+		mes "[Brannock]";
+		mes "Bring me ^0000FFBlasting Powder^000000 and I'll make you more. Five to a keg.";
+		close;
+	}
+	if (.@monkey == 1 && A3Monkey >= 15) {
+		callfunc "F_SideDone", 93065, "#CoastLegacy", 16, 100, "Powder Monkey";
+		callfunc "F_GetUnique", 61691;	// Smuggler's Sash
+		getexp 150000, 120000;
+		questinfo_refresh;
+		mes "Fifteen. I counted. I could feel it in my ^0000FFteeth^000000.";
+		next;
+		mes "[Brannock]";
+		mes "This is what you wear when you work with powder. Wool, six layers, and soaked in something I won't tell " +
+			"you. It's ^0000FFyours^000000. I'm going to open a bakery. ^777777(It's unidentified: a Magnifier shows " +
+			"its bonuses.)^000000";
+		close;
+	}
+	if (.@monkey == 1)
+		mes "^0000FF" + A3Monkey + "^000000 of 15. It has to be ^0000FFyour^000000 keg, mind. If an Imp lights it, " +
+			"that's just Tuesday.";
+	else
+		mes "I can still hear them ^0000FFhissing^000000. That's not you, is it? You'd tell me.";
+	next;
+	switch (select("Can you make me more kegs?", .@monkey == -1 && BaseLevel >= 65 ? "Powder Monkey" : "", "Goodbye")) {
+	case 1:
+		mes "[Brannock]";
+		mes "Set one down, and get your ^0000FFenemies^000000 to stand on it. It takes a quarter of an ordinary " +
+			"enemy's health, and less of a big one's. One every ^0000FFtwenty seconds^000000, or you'll go deaf. And " +
+			"only in Act 3's areas. I've got a name to lose.";
+		next;
+		.@g = callfunc("F_TradeFor", "Brannock", .Goods, .Price$);
+		if (.@g < 0)
+			close;
+		getitem .Goods[.@g], 1;
+		mes "[Brannock]";
+		mes "Keep it away from your ^0000FFsoup^000000.";
+		close;
+	case 2:
+		mes "[Brannock]";
+		mes "The ^0000FFBrutes^000000 carried me down there. One on each arm, and they ^0000FFhummed^000000.";
+		mes "I'd like them to find out what they've been carrying. ^0000FFFifteen^000000 of them, with a keg you've " +
+			"lit yourself. The ones on the racks will do. So will mine.";
+		mes "^777777(" + callfunc("F_PowerLine", 66, 70, callfunc("F_MapPower", "a3_cove", 66, 70)) + ")^000000";
+		next;
+		if (select("I'll do it:Not now") == 2)
+			close;
+		setquest 93065;
+		A3Monkey = 0;
+		questinfo_refresh;
+		mes "[Brannock]";
+		mes "They're in the ^0000FFStacks^000000. Two kegs will finish one off, or a single keg at the end of a " +
+			"long line. Or hit them a bit first. I'm not telling you your business.";
+		close;
+	}
+	close;
+
+OnInit:
+	setarray .Goods, 60714;	// Fused Keg
+	setarray .Price$, "60123 5";
+	cloakonnpc;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 65 && checkquest(93064) == 2 && checkquest(93065) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"checkquest(93064) == 1 && A3Turncoat >= 1 || checkquest(93065) == 1 && A3Monkey >= 15";
+	end;
+}
+
+// The Fused Kegs' blasts. This one goes from map to map.
+a3_cove,1,1,0	script	#fusedkeg	HIDDEN_NPC,{
+	end;
+}

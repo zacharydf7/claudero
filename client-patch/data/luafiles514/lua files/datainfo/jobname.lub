@@ -5485,6 +5485,7 @@ JobNameTable = {
 	[jobtbl.JT_NETTLE_WASP] = "NETTLE_WASP",
 	[jobtbl.JT_OASIS_POOL] = "OASIS_POOL",
 	[jobtbl.JT_OLD_TUSKER] = "OLD_TUSKER",
+	[jobtbl.JT_POWDER_KEG] = "POWDER_KEG",
 	[jobtbl.JT_ROADSIDE_CUTPURSE] = "ROADSIDE_CUTPURSE",
 	[jobtbl.JT_SLAIN_KATAR] = "SLAIN_KATAR",
 	[jobtbl.JT_SLAIN_LANCE] = "SLAIN_LANCE",

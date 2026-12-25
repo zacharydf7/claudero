@@ -6,8 +6,8 @@
 //=   four beacons. Two or more out, and she makes the harbor. Otherwise her cargo is on the shore, and so is the Keel
 //=   Widow.
 //= - The Lampwing, which lights the beacons again, and the Keel Widow.
-//= - Harbormaster Oyelaran: The False Lights (93058 to 93060, which goes on in Smugglers' Cove), Four in the Dark
-//=   (93062), the Harbor Tokens' shop and the Keelsong.
+//= - Harbormaster Oyelaran: The False Lights (93058 to 93060, and 93063 in Smugglers' Cove, cove.txt), Four in the
+//=   Dark (93062), the Harbor Tokens' shop and the Keelsong.
 //= - Nan: What the Tide Leaves (93061) and the Wrecker's Hook.
 //= - A cache that opens once for each character.
 //= Hold the Beacon at 200,202, the harbormaster's own light, is in act1_side.txt and the Wreck Diver in act3_side.txt.
@@ -941,14 +941,16 @@ function	script	F_CoastKill	{
 }
 
 //===== Harbormaster Oyelaran ================================
-// The False Lights: The Wrong Light (93058, A3Lights), The Lampwing (93059, A3Lampwing) and Where the Cargo Goes
-// (93060, A3Cargo). Four in the Dark (93062, A3Four). Oyelaran also takes Harbor Tokens and strings the Keelsong.
+// The False Lights: The Wrong Light (93058, A3Lights), The Lampwing (93059, A3Lampwing), Where the Cargo Goes (93060,
+// A3Cargo) and The Buyer (93063, A3Buyer), which plays in Smugglers' Cove (cove.txt). Four in the Dark (93062, A3Four).
+// Oyelaran also takes Harbor Tokens and strings the Keelsong.
 a3_fild05,200,185,4	script	Oyelaran#wc	4_M_DST_GRAND,{
 	mes "[Harbormaster Oyelaran]";
 	.@wrong = checkquest(93058);
 	.@wing = checkquest(93059);
 	.@cargo = checkquest(93060);
 	.@four = checkquest(93062);
+	.@buyer = checkquest(93063);
 	if (.@wrong == 1 && callfunc("F_BitCount", A3Lights) >= 2) {
 		completequest 93058;
 		getexp 90000, 72000;
@@ -1039,6 +1041,32 @@ a3_fild05,200,185,4	script	Oyelaran#wc	4_M_DST_GRAND,{
 			"cove for me.";
 		close;
 	}
+	if (.@buyer == 1 && A3Buyer == 3) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		completequest 93063;
+		callfunc "F_QuestReward", 93063, 63, 70;
+		callfunc "F_AreaLegacy", "#CoastLegacy", 1, 300, "The False Lights";
+		getexp 230000, 184000;
+		questinfo_refresh;
+		mes "A captain. ^777777Oyelaran reads the ledger first, and then the letter.^000000 I know that name. He went " +
+			"down off the point sixty years ago, and my father rang the bell for him.";
+		next;
+		mes "[Harbormaster Oyelaran]";
+		mes "So the wreckers sink them, Rusk sorts it, and Saltbones ^0000FFbuys^000000 it. Rope, oak, powder. He has been " +
+			"building a ship, out of my ships. And here's why. ^0000FFOne voyage^000000. He owes somebody one voyage, and he " +
+			"isn't allowed to ask what he's carrying.";
+		mes "To the ^0000FFDrowned Isle^000000. There's nothing there. A temple with its feet in the water. Who'd want " +
+			"something taken there? Or ^0000FFfetched?^000000";
+		next;
+		mes "[Harbormaster Oyelaran]";
+		mes "It isn't signed. Just a B. ^777777Oyelaran closes the book of marks.^000000 That one isn't in here.";
+		mes "I'll keep the true light burning. You've done the rest. This washed up the night the ^0000FFMolly Ann" +
+			"^000000 went down. I never knew who I was keeping it for.";
+		close;
+	}
 	if (.@four == 1 && A3Four) {
 		callfunc "F_SideDone", 93062, "#CoastLegacy", 4, 100, "Four in the Dark";
 		getitem 60023, 1;	// Silver Key
@@ -1053,6 +1081,10 @@ a3_fild05,200,185,4	script	Oyelaran#wc	4_M_DST_GRAND,{
 			"somebody who does that. ^0000FFLightbreaker^000000. It's a title now. I've put it in the book.";
 		close;
 	}
+	setarray .@say$,
+		"^0000FFJory^000000 carries crates for them, in the northwest of the Cove. Say I sent you. Say it quietly.",
+		"A ^0000FFledger^000000. Of course he writes it down. I'd have done the same.",
+		"Saltbones? He's been ^0000FFdead^000000 for sixty years. ... No. No, I suppose that wouldn't stop him.";
 	if (.@wrong == 1)
 		mes "^0000FFTwo^000000 of them will do. Put a beacon out, and then look at what's in the ashes.";
 	else if (.@wing == 1)
@@ -1060,13 +1092,18 @@ a3_fild05,200,185,4	script	Oyelaran#wc	4_M_DST_GRAND,{
 			"will be.";
 	else if (.@cargo == 1)
 		mes "Three wrecks, and ^0000FFevery piece^000000 of a crate you can find. They're on your map.";
+	else if (.@buyer == 1)
+		mes .@say$[A3Buyer];
+	else if (.@buyer == 2)
+		mes "Three ships came in last night. ^0000FFThree^000000. I had to look up what you do then.";
 	else if (.@cargo == 2)
 		mes "Rusk. I had him in my ^0000FFbook^000000 the whole time.";
 	else
 		mes "That light behind me is the ^0000FFtrue^000000 one. If you see any others, they aren't.";
 	next;
 	switch (select("What are the other lights?", .@wrong == -1 && BaseLevel >= 62 ? "The False Lights" : "",
-		.@four == -1 && BaseLevel >= 62 ? "Four in the Dark" : "", "What do Harbor Tokens buy?", "Goodbye")) {
+		.@four == -1 && BaseLevel >= 62 ? "Four in the Dark" : "", "What do Harbor Tokens buy?",
+		.@cargo == 2 && .@buyer == -1 && BaseLevel >= 64 ? "The Buyer" : "", "Goodbye")) {
 	case 1:
 		mes "[Harbormaster Oyelaran]";
 		mes "There are ^0000FFfour^000000, on the high ground, where a harbor light would be. A ship that steers by " +
@@ -1139,17 +1176,34 @@ a3_fild05,200,185,4	script	Oyelaran#wc	4_M_DST_GRAND,{
 		mes .@g ? "Wear it out. That's what it's ^0000FFfor^000000. ^777777(It's unidentified: a Magnifier shows its " +
 			"bonuses.)^000000" : "Two. Throw one over a beacon, and it's out before anybody can ^0000FFshout^000000.";
 		close;
+	case 5:
+		mes "[Harbormaster Oyelaran]";
+		mes "I've got somebody in there. ^0000FFJory^000000. He lost a ship to those lights, and then he went and got a " +
+			"job with them, so that he'd know. He carries crates. He'll read that mark for you.";
+		mes "Rusk only keeps the stores. I want the one who gives him the ^0000FForders^000000.";
+		mes "^777777(" + callfunc("F_PowerLine", 66, 70, callfunc("F_MapPower", "a3_cove", 66, 70)) + ")^000000";
+		next;
+		if (select("I'll find the buyer:Not now") == 2)
+			close;
+		setquest 93063;
+		A3Buyer = 0;
+		questinfo_refresh;
+		mes "[Harbormaster Oyelaran]";
+		mes "There's a way in on the northwest of this coast, and one in the east. The one in the ^0000FFeast^000000 comes out " +
+			"right next to Jory. And don't light anything in there.";
+		close;
 	}
 	close;
 
 OnInit:
 	setarray .Goods, 60710, 61687, 61690;	// Wet Blanket, Harbor Watch Coat, Keelsong
 	setarray .Price$, "60709 1", "60709 8", "60712 3 60120 30 60121 30";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 62 && (checkquest(93058) == -1 || checkquest(93062) == -1)";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 62 && (checkquest(93058) == -1 || checkquest(93062) == -1) || " +
+		"BaseLevel >= 64 && checkquest(93060) == 2 && checkquest(93063) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
 		"checkquest(93058) == 1 && callfunc(\"F_BitCount\", A3Lights) >= 2 || " +
 		"checkquest(93059) == 1 && A3Lampwing >= 1 || checkquest(93060) == 1 && A3Cargo == 7 || " +
-		"checkquest(93062) == 1 && A3Four >= 1";
+		"checkquest(93062) == 1 && A3Four >= 1 || checkquest(93063) == 1 && A3Buyer == 3";
 	end;
 }
 

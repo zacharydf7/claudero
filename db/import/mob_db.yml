@@ -3554,10 +3554,10 @@ Body:
   - Id: 31020
     AegisName: A3_SALTBONES
     Name: Captain Saltbones
-    Level: 68
-    Hp: 49200
-    BaseExp: 1830
-    JobExp: 1910
+    Level: 70
+    Hp: 480000
+    BaseExp: 10900
+    JobExp: 10400
     Attack: 255
     Attack2: 52
     Defense: 84
@@ -3574,23 +3574,36 @@ Body:
     Size: Medium
     Race: Undead
     Element: Undead
-    ElementLevel: 1
+    ElementLevel: 2
     WalkSpeed: 200
-    AttackDelay: 620
-    AttackMotion: 420
-    ClientAttackMotion: 108
+    AttackDelay: 1400
+    AttackMotion: 864
+    ClientAttackMotion: 432
     DamageMotion: 360
     Ai: 21
     Class: Boss
     Drops:
+      - Item: Tricorn_Scrap
+        Rate: 10000
       - Item: Saltbones_Cutlass
-        Rate: 250
+        Rate: 600
       - Item: Elunium
-        Rate: 2500
+        Rate: 6000
       - Item: Oridecon
-        Rate: 2000
+        Rate: 5000
       - Item: Old_Blue_Box
-        Rate: 800
+        Rate: 2000
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Blasting_Powder
+        Rate: 10000
+      - Item: Captain_Saltbones_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Saltbones_Tricorn
+        Rate: 150
   # Act 3's boss, the Turtle General scaled down to the end of the act: Water Ball, stunning blows and his Assaulters.
   - Id: 31021
     AegisName: A3_DROWNED_TYRANT
@@ -19226,6 +19239,68 @@ Body:
         StealProtected: true
       - Item: Keelsong
         Rate: 150
+  # A powder keg (npc/custom/cove.txt), with a sprite of its own (deploy/sprites/keg.py). Any hit breaks it.
+  - Id: 31746
+    AegisName: A3_POWDER_KEG
+    Name: Powder Keg
+    Level: 1
+    Hp: 1
+    Size: Small
+    Race: Formless
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 1000
+    AttackMotion: 480
+    DamageMotion: 1
+    Ai: 06
+  - Id: 31747
+    AegisName: A3_QUARTERMASTER_RUSK
+    Name: Quartermaster Rusk
+    Level: 68
+    Hp: 120000
+    BaseExp: 6300
+    JobExp: 5000
+    Attack: 205
+    Attack2: 28
+    Defense: 94
+    MagicDefense: 25
+    Str: 84
+    Agi: 50
+    Vit: 60
+    Int: 30
+    Dex: 72
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1400
+    AttackMotion: 600
+    ClientAttackMotion: 360
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Blasting_Powder
+        Rate: 10000
+      - Item: Elunium
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Fused_Keg
+        Rate: 5000
+      - Item: Quartermaster_Rusk_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Smugglers_Sash
+        Rate: 100
   # Smugglers' Cove (npc/custom/act3.txt): its own monsters for levels 66 to 69, the smugglers and the cave's
   # creatures (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31310
@@ -19548,7 +19623,7 @@ Body:
       - Item: Red_Gemstone
         Rate: 700
       - Item: Old_Blue_Box
-        Rate: 100
+        Rate: 40
       - Item: Pirate_Bandana
         Rate: 15
       - Item: Manteau_
@@ -19596,7 +19671,7 @@ Body:
       - Item: White_Herb
         Rate: 1800
       - Item: Oridecon
-        Rate: 100
+        Rate: 40
       - Item: Crystal_Jewel_
         Rate: 30
       - Item: Executioner's_Mitten
@@ -25890,6 +25965,10 @@ Body:
   - Id: 21560
     AegisName: ECO_MAJORUROS
     Name: Majoruros
+    Level: 199
+  - Id: 22370
+    AegisName: EP21_MD_CAPTAIN
+    Name: Captain
     Level: 199
   - Id: 22447
     AegisName: CH1_FIRELOOP

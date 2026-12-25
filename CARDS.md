@@ -769,15 +769,17 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Lampwing | Wreckers' Coast | Garment | AGI +2; Damage taken from Fire attacks -15%; Resistance to Blind +50% |
 | The Keel Widow | Wreckers' Coast | Accessory | INT +2; Water magic damage +10%; Damage taken from Water attacks -5% |
 | Drowned Pirate | Smugglers' Cove | Weapon | ATK +20; Damage against Water monsters +15%; STR +2 |
-| Drowned Reader | Smugglers' Cove, the Sunken Archive | Shield | Damage taken from Water attacks -20%; MDEF +5; INT +2 |
+| Drowned Reader | The Sunken Archive | Shield | Damage taken from Water attacks -20%; MDEF +5; INT +2 |
 | Smuggler Lookout | Smugglers' Cove | Headgear | DEX +4; Damage with ranged physical attacks +7%; HIT +5 |
 | Powder Imp | Smugglers' Cove | Garment | Damage taken from Fire attacks -20%; FLEE +8; AGI +2 |
 | Cove Otter | Smugglers' Cove | Footgear | AGI +3; ASPD +4%; FLEE +8 |
 | Bilge Clam | Smugglers' Cove | Armor | VIT +2; DEF +3; Resistance to Stun +30% |
 | Smugglers' Mine | Smugglers' Cove | Accessory | STR +3; ATK +15; Resistance to Stun +30% |
-| Grotto Pike | Smugglers' Cove, the Sunken Archive | Weapon | ATK +20; Attacks have a 5% chance to make the target Bleed; HIT +10; Damage against Fish monsters +10% |
+| Grotto Pike | The Sunken Archive | Weapon | ATK +20; Attacks have a 5% chance to make the target Bleed; HIT +10; Damage against Fish monsters +10% |
 | Drowned Smuggler (chase) | Smugglers' Cove | Garment | Damage taken from Undead monsters -20%; Max SP +10%; Resistance to Confusion +50% |
 | Cargo Brute (chase) | Smugglers' Cove | Armor | STR +5; Max HP +10%; Attacks have a 5% chance to Stun the target |
+| Quartermaster Rusk | Smugglers' Cove | Armor | VIT +2; Damage taken from Fire attacks -10%; Resistance to Stun +30% |
+| Captain Saltbones | Smugglers' Cove | Weapon | STR +2; Critical +5; Damage against Demi-Human monsters +8% |
 | Drowned Pilgrim | Drowned Isle | Armor | VIT +2; Max HP +4%; Resistance to Curse +50% |
 | Hymnless Acolyte | Drowned Isle | Headgear | INT +3; MDEF +3; Resistance to Silence +50% |
 | Bonefin | Drowned Isle | Weapon | ATK +20; Damage against Undead monsters +10%; HIT +10 |
