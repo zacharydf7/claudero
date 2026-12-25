@@ -4191,4 +4191,8 @@ a3_lib.rsw#ba_lib.rsw#
 a3_lib.gat#ba_lib.gat#
 a3_lib.gnd#ba_lib.gnd#
 유저인터페이스\map\a3_lib.bmp#유저인터페이스\map\ba_lib.bmp#
+a3_wreck.rsw#treasure01.rsw#
+a3_wreck.gat#treasure01.gat#
+a3_wreck.gnd#treasure01.gnd#
+유저인터페이스\map\a3_wreck.bmp#유저인터페이스\map\treasure01.bmp#
 // --- End of custom maps ---

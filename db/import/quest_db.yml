@@ -929,6 +929,9 @@ Body:
     Title: Turncoat
   - Id: 93065
     Title: Powder Monkey
+  # The Shipgraveyard (npc/custom/shipgraveyard.txt)
+  - Id: 93066
+    Title: What She Carried
   # Act 4's side quests (npc/custom/act4_side.txt).
   - Id: 94001
     Title: The Hanged of the Heath
@@ -1380,6 +1383,8 @@ Body:
     Title: The Open Ledger - Nine Picks
   - Id: 97058
     Title: The Open Ledger - The Page
+  - Id: 97062
+    Title: What She Carried - Whose They Were
   - Id: 97061
     Title: The Open Ledger - One Voyage
   - Id: 97060

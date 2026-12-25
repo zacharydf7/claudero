@@ -31,6 +31,7 @@ a3_fild03	mapflag	loadevent
 a3_nest	mapflag	loadevent
 a3_fild04	mapflag	loadevent
 a3_lib	mapflag	loadevent
+a3_wreck	mapflag	loadevent
 a3_fild05	mapflag	loadevent
 a3_cove	mapflag	loadevent
 a3_isle	mapflag	loadevent
@@ -103,6 +104,31 @@ a3_fild05,26,318,0	warp	a3_fild05_cove	1,1,a3_cove,281,56
 a3_cove,286,57,0	warp	a3_cove_fild05	1,1,a3_fild05,30,317
 a3_fild05,362,263,0	warp	a3_fild05_coveb	1,1,a3_cove,23,260
 a3_cove,17,265,0	warp	a3_cove_fild05b	1,1,a3_fild05,359,260
+
+// The Shipgraveyard's gate, west of the coast's pond, and the planks between its decks. The five loose wrecks hang on one
+// plank each, _on and _off, which are gone while the wreck is under water (shipgraveyard.txt).
+a3_fild05,60,60,0	warp	a3_fild05_wreck	1,1,a3_wreck,69,26
+a3_wreck,69,22,0	warp	a3_wreck_fild05	4,1,a3_fild05,65,66
+a3_wreck,69,75,0	warp	a3_wreck_4a	2,1,a3_wreck,69,106
+a3_wreck,69,102,0	warp	a3_wreck_4b	2,1,a3_wreck,69,77
+a3_wreck,69,125,0	warp	a3_wreck_5a	4,1,a3_wreck,69,142
+a3_wreck,69,140,0	warp	a3_wreck_5b	4,1,a3_wreck,69,123
+a3_wreck,99,164,0	warp	a3_wreck_9a	1,4,a3_wreck,114,164
+a3_wreck,112,164,0	warp	a3_wreck_9b	1,4,a3_wreck,97,164
+a3_wreck,125,161,0	warp	a3_wreck_10a	1,3,a3_wreck,144,161
+a3_wreck,142,161,0	warp	a3_wreck_10b	1,3,a3_wreck,123,161
+a3_wreck,164,114,0	warp	a3_wreck_11a	3,1,a3_wreck,164,88
+a3_wreck,164,91,0	warp	a3_wreck_11b	5,1,a3_wreck,164,116
+a3_wreck,58,37,0	warp	a3_wreck_on0	1,3,a3_wreck,39,37
+a3_wreck,41,37,0	warp	a3_wreck_off0	1,3,a3_wreck,61,37
+a3_wreck,79,37,0	warp	a3_wreck_on1	1,3,a3_wreck,98,37
+a3_wreck,96,37,0	warp	a3_wreck_off1	1,3,a3_wreck,77,37
+a3_wreck,62,111,0	warp	a3_wreck_on2	1,3,a3_wreck,38,111
+a3_wreck,40,111,0	warp	a3_wreck_off2	1,3,a3_wreck,67,112
+a3_wreck,76,111,0	warp	a3_wreck_on3	1,3,a3_wreck,100,111
+a3_wreck,98,111,0	warp	a3_wreck_off3	1,3,a3_wreck,74,111
+a3_wreck,38,164,0	warp	a3_wreck_on4	1,4,a3_wreck,25,164
+a3_wreck,27,164,0	warp	a3_wreck_off4	1,4,a3_wreck,40,164
 
 // The coast's east road leads to the camp's southwest gate, at the south end of the town's west loop. The gate opens
 // once the account has reached the coast (F_ActGate in acts.txt).
@@ -347,8 +373,7 @@ a3_lib,156,250	boss_monster	The Late Librarian	31743,1,600000
 
 // The Wreckers' Coast (63-67, #259): Bull Seals, which leave whoever leaves them alone be, and Wreck Gulls all over. The
 // Wrecker Cutthroats, whose hits bleed, have their camp in the middle of the east and stand guard at the four false
-// beacons, with the Beacon Keepers and their oil. Rockpool Stars and Barnacle Crawlers sit in
-// the pools in the southeast. Tidewrack Lurkers and Drift Krakens, in the pond in the west, will move to the Shipgraveyard.
+// beacons, with the Beacon Keepers and their oil. Rockpool Stars and Barnacle Crawlers sit in the pools in the southeast.
 // What the beacons, the ships and the Lampwing do, and the Keel Widow, is in wreckers_coast.txt.
 a3_fild05,0,0	monster	Bull Seal	31303,50
 a3_fild05,0,0	monster	Wreck Gull	31307,45
@@ -363,15 +388,12 @@ a3_fild05,345,190,8,8	monster	Wrecker Cutthroat	31302,2,10000,30000
 a3_fild05,345,190,8,8	monster	Beacon Keeper	31308,3,20000,40000
 a3_fild05,275,105,45,45	monster	Rockpool Star	31304,20,30000,60000
 a3_fild05,275,105,45,45	monster	Barnacle Crawler	31305,22,10000,30000
-a3_fild05,62,150,25,30	monster	Tidewrack Lurker	31306,10,20000,40000
-a3_fild05,62,150,25,30	monster	Drift Kraken	31309,4,30000,60000
 a3_fild05,170,344	boss_monster	Lampwing	31744,1,600000
 
 // Smugglers' Cove (66-69, #259): Drowned Pirates and Powder Imps all over. The Cargo Brutes work in the Stacks, in the
 // southeast, around Quartermaster Rusk. The Lookouts, the only ones who fight from a distance, sit in the tunnels in the
 // northwest, Drowned Smugglers around Captain Saltbones' hulk in the southwest and in the hall in the northeast, and mines
-// lie along the south. The Cove Otters and Bilge Clams, in the southwest corner, will move to the Shipgraveyard. What they
-// do, the kegs and the bosses are in cove.txt.
+// lie along the south. What they do, the kegs and the bosses are in cove.txt.
 a3_cove,0,0	monster	Drowned Pirate	31016,40
 a3_cove,0,0	monster	Powder Imp	31311,32
 a3_cove,180,72,30,25	monster	Cargo Brute	31317,16,15000,30000
@@ -379,10 +401,32 @@ a3_cove,72,205,20,45	monster	Smuggler Lookout	31310,10,20000,40000
 a3_cove,105,75,42,27	monster	Drowned Smuggler	31316,12,10000,30000
 a3_cove,237,235,28,38	monster	Drowned Smuggler	31316,8,10000,30000
 a3_cove,140,45,65,8	monster	Smugglers' Mine	31314,10,60000,60000
-a3_cove,50,46,20,10	monster	Cove Otter	31312,8,20000,40000
-a3_cove,50,46,20,10	monster	Bilge Clam	31313,8,20000,40000
 a3_cove,175,70	boss_monster	Quartermaster Rusk	31747,1,600000
 a3_cove,80,70	boss_monster	Captain Saltbones	31020,1,1200000,600000
+
+// The Shipgraveyard (66-68, #262): Cove Otters, which pick up what lies around, and Bilge Squatters all over, and a few of
+// each that are always back within seconds on the five loose wrecks, which go down when enough has been killed aboard. Brine
+// Whelps hold the two decks in the north, and Tidewrack Lurkers, the only ones who fight from a distance, and Drift Krakens
+// the last two in the east, around the Wreckmonger. The rest is in shipgraveyard.txt.
+a3_wreck,0,0	monster	Cove Otter	31312,12
+a3_wreck,0,0	monster	Bilge Squatter	31313,10
+a3_wreck,31,37,9,7	monster	Cove Otter	31312,2,3000
+a3_wreck,31,37,9,7	monster	Bilge Squatter	31313,2,3000
+a3_wreck,105,37,9,7	monster	Cove Otter	31312,2,3000
+a3_wreck,105,37,9,7	monster	Bilge Squatter	31313,2,3000
+a3_wreck,33,111,7,5	monster	Cove Otter	31312,1,3000
+a3_wreck,33,111,7,5	monster	Bilge Squatter	31313,2,3000
+a3_wreck,104,111,6,4	monster	Cove Otter	31312,2,3000
+a3_wreck,104,111,6,4	monster	Bilge Squatter	31313,1,3000
+a3_wreck,22,165,4,4	monster	Cove Otter	31312,1,3000
+a3_wreck,22,165,4,4	monster	Bilge Squatter	31313,1,3000
+a3_wreck,69,113,7,12	monster	Brine Whelp	31322,5,10000,30000
+a3_wreck,69,162,20,21	monster	Brine Whelp	31322,9,10000,30000
+a3_wreck,155,140,12,25	monster	Tidewrack Lurker	31306,5,20000,40000
+a3_wreck,164,60,13,22	monster	Tidewrack Lurker	31306,7,20000,40000
+a3_wreck,155,140,12,25	monster	Drift Kraken	31309,2,60000,60000
+a3_wreck,164,60,13,22	monster	Drift Kraken	31309,4,60000,60000
+a3_wreck,163,55	boss_monster	The Wreckmonger	31748,1,600000
 
 // Drowned Isle (67-70): the drowned order and the Tyrant's sea creatures (db/import/mob_db.yml). Drowned Pilgrims
 // curse and strike with water, Hymnless Acolytes silence and blind, Bonefins strike twice and cause bleeding,
@@ -503,21 +547,21 @@ a3_shrine,240,232,4,4	boss_monster	The Gorgon Matriarch	31548,1,1800000,900000
 OnInit:
 	setarray $@A3Maps$, "a3_camp", "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest",
 		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03", "a3_tide01", "a3_tide02",
-		"a3_shrine", "a3_fild06", "a3_fild07", "a3_lib";
+		"a3_shrine", "a3_fild06", "a3_fild07", "a3_lib", "a3_wreck";
 	setarray $@A3Names$, "Vinehaven", "Strangler's Path", "The Rootdeep F1", "The Rootdeep F2", "Deep Jungle",
 		"Webwood", "Spider Grotto", "Overgrown Ruins", "Wreckers' Coast", "Smugglers' Cove", "Drowned Isle",
 		"Drowned Temple F1", "Drowned Temple F2", "Tyrant's Throne", "Rotmire Mangrove", "Stormtide Coast",
-		"The Coral Sanctum", "The Briarwood", "The Sinkmire", "The Sunken Archive";
-	setarray $@A3MinLevel, 0, 57, 58, 60, 59, 61, 63, 64, 63, 66, 67, 68, 69, 70, 125, 130, 135, 58, 62, 66;
-	setarray $@A3MaxLevel, 0, 60, 62, 64, 63, 64, 66, 68, 67, 69, 70, 71, 72, 72, 129, 134, 140, 63, 67, 69;
+		"The Coral Sanctum", "The Briarwood", "The Sinkmire", "The Sunken Archive", "The Shipgraveyard";
+	setarray $@A3MinLevel, 0, 57, 58, 60, 59, 61, 63, 64, 63, 66, 67, 68, 69, 70, 125, 130, 135, 58, 62, 66, 66;
+	setarray $@A3MaxLevel, 0, 60, 62, 64, 63, 64, 66, 68, 67, 69, 70, 71, 72, 72, 129, 134, 140, 63, 67, 69, 68;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): the
 	// Tidefall opens with the Valkyrie Queen's, and the Coral Sanctum with The Sanctum Bells.
 	setarray $@A3Unlock[14], 90404, 90404, 93011;
 	setarray $@A3WaypointMaps$, "a3_camp", "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest",
 		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03", "a3_tide01", "a3_tide02",
-		"a3_shrine", "a3_fild06", "a3_fild07", "a3_lib";
-	setarray $@A3WaypointX, 132, 215, 42, 52, 190, 366, 254, 36, 74, 281, 157, 148, 132, 100, 210, 74, 30, 186, 30, 160;
-	setarray $@A3WaypointY, 83, 336, 30, 22, 371, 277, 244, 145, 363, 56, 39, 264, 189, 192, 358, 363, 30, 24, 274, 14;
+		"a3_shrine", "a3_fild06", "a3_fild07", "a3_lib", "a3_wreck";
+	setarray $@A3WaypointX, 132, 215, 42, 52, 190, 366, 254, 36, 74, 281, 157, 148, 132, 100, 210, 74, 30, 186, 30, 160, 71;
+	setarray $@A3WaypointY, 83, 336, 30, 22, 371, 277, 244, 145, 363, 56, 39, 264, 189, 192, 358, 363, 30, 24, 274, 14, 26;
 	end;
 }
 
@@ -543,6 +587,7 @@ a3_shrine,28,32,4	duplicate(Waypoint)	Waypoint#216	1_JOURNEY_STONE_D,3,3
 a3_fild06,188,26,4	duplicate(Waypoint)	Waypoint#217	1_JOURNEY_STONE_F,3,3
 a3_fild07,31,277,4	duplicate(Waypoint)	Waypoint#218	1_JOURNEY_STONE_F,3,3
 a3_lib,162,16,4	duplicate(Waypoint)	Waypoint#219	1_JOURNEY_STONE_D,3,3
+a3_wreck,73,28,4	duplicate(Waypoint)	Waypoint#220	1_JOURNEY_STONE_D,3,3
 
 //===== Vinehaven ============================================
 // Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups near the south gate: the

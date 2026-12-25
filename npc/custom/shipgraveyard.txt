@@ -1,0 +1,737 @@
+//===== The Shipgraveyard ====================================
+//= What happens in the Shipgraveyard (a3_wreck, act3.txt, #262), eleven decks of sunken ships with planks between them:
+//= - Five loose wrecks that go down when enough has been killed aboard. For 20 seconds their holds are open, and whoever
+//=   is still aboard at the end loses what they took.
+//= - Tidewrack Lurkers, which hold on to people, and Drift Krakens' ink.
+//= - The Wreckmonger, who hauls people in with a hook, sells half the deck, and once he has fallen, whatever he has left.
+//= - Skipper Nance: What She Carried (93066), The Haggler and Nance's Lifeline.
+//============================================================
+
+//===== The map ==============================================
+-	script	Shipgraveyard	-1,{
+OnInit:
+	.Map$ = "a3_wreck";
+	// The loose wrecks, five of each: their names, the first and last cells of each (F_WreckAt), where whoever leaves one
+	// comes out, and its hold and trunk (OnInit of the crates). $@WreckKills[] counts the kills aboard (F_WreckKill).
+	setarray .Name$, "The Patient Margaret", "The Second Chance", "The Little Goose", "The Good Doctor",
+		"The Long Way Home";
+	setarray $@WreckX1, 22, 96, 26, 96, 18;
+	setarray $@WreckY1, 30, 30, 105, 105, 160;
+	setarray $@WreckX2, 41, 115, 41, 111, 27;
+	setarray $@WreckY2, 45, 45, 117, 115, 169;
+	setarray .OutX, 61, 77, 67, 74, 40;
+	setarray .OutY, 37, 37, 112, 111, 164;
+	.Wrecks = 5;
+	$@WreckHolds = 12;	// kills before she goes
+	// $@WreckDown[] is 0 while she floats, 1 while she goes down and 2 while she's under, until .Till[].
+	.GoesFor = 20;
+	.UnderFor = 180;
+	.DrownHurt = 25;	// percent of Max HP, but never the last
+	// The monsters' tricks
+	.TrickEvery = 8;
+	.HoldFrom = 3;
+	.InkFrom = 7;
+	.InkFor = 3;
+	setarray .InkAt, -1, -1, -1;	// when each of up to three marks turns into ink
+	// The Wreckmonger
+	.HookEvery = 15;
+	.HookFar = 9;
+	.HookHurt = 12;
+	.SaleEvery = 20;
+	.SaleWarn = 3;
+	.SaleFor = 4;
+	.SaleHurt = 12;
+	.GhostFor = 60;
+	// His room, and the row where its northern half begins
+	setarray .Room, 151, 38, 177, 73;
+	.Middle = 56;
+	setarray .FloodX, 155, 172, 155, 172, 164, 164;
+	setarray .FloodY, 69, 69, 60, 60, 66, 58, 50, 50, 42, 42, 50, 45;	// the northern half's six, then the southern's
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	callsub S_Wrecks;
+	callsub S_Ghost;
+	if (!getmapusers(.Map$))
+		end;
+	callsub S_Monger;
+	callsub S_Ink;
+	callsub S_Players;
+	end;
+
+//===== The loose wrecks
+// S_Wrecks: every second, the ones that start to go down, go under, or come up again.
+S_Wrecks:
+	for (.@w = 0; .@w < .Wrecks; .@w++) {
+		if (!$@WreckDown[.@w]) {
+			if ($@WreckKills[.@w] >= $@WreckHolds)
+				callsub S_Goes, .@w;
+		} else if ($@WreckDown[.@w] == 1) {
+			.@left = .Till[.@w] - .Now;
+			if (.@left <= 0)
+				callsub S_Under, .@w;
+			else if (.@left <= 5 || .@left % 5 == 0)
+				callfunc "F_WreckSays", .@w, "" + .@left;
+		} else if (.Now >= .Till[.@w])
+			callsub S_Up, .@w;
+	}
+	return;
+
+S_Goes:
+	.@w = getarg(0);
+	$@WreckDown[.@w] = 1;
+	.Till[.@w] = .Now + .GoesFor;
+	$@WreckCrates[.@w] = 4;
+	for (.@i = 0; .@i < 4; .@i++)
+		enablenpc "Hold#wr" + (.@w * 4 + .@i);
+	enablenpc "Sealed Trunk#wr" + .@w;
+	specialeffect EF_WATERBALL, AREA, "Sealed Trunk#wr" + .@w;
+	.@n = getareaunits(BL_PC, .Map$, $@WreckX1[.@w], $@WreckY1[.@w], $@WreckX2[.@w], $@WreckY2[.@w], .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		dispbottom "Something gives way below. " + .Name$[.@w] + " is going down, and her hold is open: " +
+			"you've got " + .GoesFor + " seconds. Whatever you take is yours once you're off her.", 0xFF6644,
+			convertpcinfo(.@aids[.@i], CPC_CHAR);
+	callsub S_MarkAll;
+	return;
+
+// S_Under <wreck>: whoever is still aboard loses what they took, and washes up on the next deck.
+S_Under:
+	.@w = getarg(0);
+	.@n = getareaunits(BL_PC, .Map$, $@WreckX1[.@w], $@WreckY1[.@w], $@WreckX2[.@w], $@WreckY2[.@w], .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp) {
+			specialeffect2 EF_WATERBALL;
+			heal -min(MaxHp * .DrownHurt / 100, Hp - 1), 0;
+			dispbottom .Name$[.@w] + " goes down, and you with her. When she starts to go, be off her in " +
+				.GoesFor + " seconds.", 0xFF6644;
+			// Before the Lifeline gives anything: what doesn't fit in the bag lands on the next deck.
+			unitwarp .@aids[.@i], .Map$, .OutX[.@w], .OutY[.@w];
+			// Nance's Lifeline, once a day
+			if (@holdat && isequipped(61694) && A3Lifeline != gettime(DT_YYYYMMDD)) {
+				A3Lifeline = gettime(DT_YYYYMMDD);
+				dispbottom "Nance's Lifeline holds. It'll hold again tomorrow.", 0x99FF99;
+				callfunc "F_HoldOut", true;
+			}
+		}
+		if (@holdat)
+			callfunc "F_HoldOut", false;
+		if (A3Trunk == .@w + 1)
+			callfunc "F_TrunkLost";
+		detachrid;
+	}
+	for (.@i = 0; .@i < 4; .@i++)
+		disablenpc "Hold#wr" + (.@w * 4 + .@i);
+	disablenpc "Sealed Trunk#wr" + .@w;
+	disablenpc "a3_wreck_on" + .@w;
+	disablenpc "a3_wreck_off" + .@w;
+	$@WreckDown[.@w] = 2;
+	.Till[.@w] = .Now + .UnderFor;
+	callsub S_MarkAll;
+	return;
+
+S_Up:
+	.@w = getarg(0);
+	$@WreckDown[.@w] = $@WreckKills[.@w] = 0;
+	enablenpc "a3_wreck_on" + .@w;
+	enablenpc "a3_wreck_off" + .@w;
+	callsub S_MarkAll;
+	return;
+
+S_MarkAll:
+	.@m = getmapunits(BL_PC, .Map$, .@who);
+	for (.@j = 0; .@j < .@m; .@j++)
+		if (attachrid(.@who[.@j])) {
+			callfunc "F_WreckMarks";
+			questinfo_refresh;
+			detachrid;
+		}
+	return;
+
+//===== Everybody aboard
+// S_Players: a second for everybody here: a ship that isn't there, the trunk they carry, and what the monsters next to them
+// are up to. A Lurker that's after them holds on a second later, and a Kraken's ink lands 2 seconds later.
+S_Players:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@aid = .@aids[.@i];
+		if (!attachrid(.@aid))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@alive = Hp > 0;
+		.@w = callfunc("F_WreckAt", .@x, .@y);
+		if (.@alive && .@w >= 0) {
+			if ($@WreckDown[.@w] == 2) {
+				dispbottom "There's no ship here right now, just water.", 0xE0C080;
+				if (A3Trunk == .@w + 1)
+					callfunc "F_TrunkLost";
+				unitwarp .@aid, .Map$, .OutX[.@w], .OutY[.@w];
+				detachrid;
+				continue;
+			}
+		}
+		if (A3Trunk)
+			sc_start SC_SLOWDOWN, 1500, 25, 10000, SCSTART_NOAVOID;
+		if (@trick) {
+			.@gid = @trick;
+			@trick = 0;
+			if (.@alive && callfunc("F_Alive", .@gid)) {
+				getunitdata .@gid, .@mob;
+				if (distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) <= .HoldFrom) {
+					sc_start SC_ANKLE, 2000, 0, 10000, SCSTART_NOTICKDEF;
+					dispbottom "The Lurker has you by the ankles. When it reaches for you, get " + (.HoldFrom + 1) +
+						" cells away.", 0xFFAA66;
+				}
+			}
+		} else if (.@alive && .Now >= @tricked)
+			callsub S_Tricks, .@x, .@y;
+		detachrid;
+	}
+	return;
+
+// S_Tricks <x>, <y>: a Lurker or a Kraken that's after the attached player, who stands there, starts its trick.
+S_Tricks:
+	@trick = callfunc("F_Attacker", .HoldFrom, " 31306 ");
+	if (@trick) {
+		@tricked = .Now + .TrickEvery;
+		unittalk @trick, getunitname(@trick) + " : *reaches for you*";
+		return;
+	}
+	.@gid = callfunc("F_Attacker", .InkFrom, " 31309 ");
+	.@k = inarray(.InkAt, -1);
+	if (!.@gid || .@k < 0)
+		return;
+	@tricked = .Now + .TrickEvery;
+	.InkAt[.@k] = .Now + 2;
+	.InkX[.@k] = getarg(0);
+	.InkY[.@k] = getarg(1);
+	movenpc "#wrink" + .@k, .InkX[.@k], .InkY[.@k];
+	specialeffect EF_LOCKON, AREA, "#wrink" + .@k;
+	unittalk .@gid, getunitname(.@gid) + " : *swells up*";
+	return;
+
+// S_Ink: the ink that lands now blinds whoever stands within a cell of it.
+S_Ink:
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (.InkAt[.@k] < 0 || .Now < .InkAt[.@k])
+			continue;
+		.InkAt[.@k] = -1;
+		specialeffect EF_CLOAKING, AREA, "#wrink" + .@k;
+		.@n = getareaunits(BL_PC, .Map$, .InkX[.@k] - 1, .InkY[.@k] - 1, .InkX[.@k] + 1, .InkY[.@k] + 1, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			sc_start SC_BLIND, .InkFor * 1000, 1, 10000, SCSTART_NOAVOID, .@aids[.@i];
+			dispbottom "Ink, all over you. When a Kraken swells up, get 2 cells away from the mark.", 0xFFAA66,
+				convertpcinfo(.@aids[.@i], CPC_CHAR);
+		}
+	}
+	return;
+
+//===== The Wreckmonger ======================================
+// Every .HookEvery seconds he throws his hook along a line, and 2 seconds later it hauls in whoever is on it. From half
+// his HP on he also sells half the deck every .SaleEvery seconds: .SaleWarn seconds later it's under water for .SaleFor.
+S_Monger:
+	.@last = .Monger;
+	.Monger = callfunc("F_Boss", .Map$, 31748, .Fights ? .@last : 0);
+	if (.Monger)
+		getunitdata .Monger, .@mob;
+	if (.Monger != .@last || .@mob[UMOB_HP] <= 0)
+		.Fights = .HookAt = .SaleAt = .SaleTill = .Alone = 0;
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	.@near = callfunc("F_Living", .Map$, .@x, .@y, 14);
+	if (!.@near) {
+		// What he was about to do doesn't wait for them to come back.
+		if (.HookAt)
+			setunitdata .Monger, UMOB_MODE, getmonsterinfo(31748, MOB_MODE);
+		.HookAt = .SaleAt = .SaleTill = 0;
+		if (!.Fights || ++.Alone < 60)
+			return;
+		.Fights = .Alone = 0;
+		setunitdata .Monger, UMOB_HP, .@mob[UMOB_MAXHP];
+		return;
+	}
+	.Alone = 0;
+	if (!.Fights) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] && !.@mob[UMOB_TARGETID])
+			return;
+		.Fights = true;
+		.HookNext = .Now + 5;
+		.SaleNext = 0;
+		unittalk .Monger, "The Wreckmonger : A customer! Look around, look around. Everything's a little wet.";
+	}
+	if (.HookAt) {
+		if (.Now < .HookAt)
+			return;
+		.HookAt = 0;
+		setunitdata .Monger, UMOB_MODE, getmonsterinfo(31748, MOB_MODE);
+		.@n = callfunc("F_Line", .Map$, .@x, .@y, .HookTo / 1000, .HookTo % 1000, .HookHurt,
+			"The hook hauls you in. When the Wreckmonger throws it, get off the line.", false, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (!attachrid(.@aids[.@i]))
+				continue;
+			getmapxy .@m$, .@px, .@py, BL_PC;
+			.@away = distance(.@x, .@y, .@px, .@py);
+			if (Hp && .@away > 1)
+				pushpc callfunc("F_Dir", .@x - .@px, .@y - .@py), .@away - 1;
+			detachrid;
+		}
+		return;
+	}
+	if (.SaleTill) {
+		callsub S_Flood;
+		if (.Now >= .SaleTill) {
+			.SaleTill = 0;
+			.SaleNext = .Now + .SaleEvery;
+		}
+		return;
+	}
+	if (.SaleAt) {
+		if (.Now < .SaleAt)
+			return;
+		.SaleAt = 0;
+		.SaleTill = .Now + .SaleFor;
+		deletearray .Soaked;
+		callsub S_Flood;
+		return;
+	}
+	getmapxy .@m$, .@px, .@py, BL_PC, .@near;
+	if (.@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2 && .Now >= .SaleNext) {
+		.South = .@py < .Middle;
+		.SaleAt = .Now + .SaleWarn;
+		for (.@i = 0; .@i < 6; .@i++) {
+			movenpc "#wrsale" + .@i, .FloodX[.@i], .FloodY[.@i + .South * 6];
+			specialeffect EF_LOCKON, AREA, "#wrsale" + .@i;
+		}
+		unittalk .Monger, "The Wreckmonger : Going once, going twice... SOLD! The " + (.South ? "southern" : "northern") +
+			" half, as is!";
+		return;
+	}
+	if (.Now < .HookNext || .@px == .@x && .@py == .@y)
+		return;
+	.HookNext = .Now + .HookEvery;
+	.HookAt = .Now + 2;
+	callfunc "F_BossHold", .Monger;
+	.HookTo = callfunc("F_LineMark", .Map$, .@x, .@y, .@px - .@x, .@py - .@y, .HookFar, "#wrhook");
+	unittalk .Monger, "The Wreckmonger : You touched it, you bought it! *swings a boat hook*";
+	return;
+
+// S_Flood: the half he has sold is under water. It hits each player there once.
+S_Flood:
+	for (.@i = 0; .@i < 6; .@i++)
+		specialeffect EF_WATERBALL, AREA, "#wrsale" + .@i;
+	.@n = getareaunits(BL_PC, .Map$, .Room[0], .South ? .Room[1] : .Middle, .Room[2], .South ? .Middle - 1 : .Room[3],
+		.@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (inarray(.Soaked, .@aids[.@i]) >= 0)
+			continue;
+		.Soaked[getarraysize(.Soaked)] = .@aids[.@i];
+		callfunc "F_Struck", .@aids[.@i], .SaleHurt,
+			"That half of the deck is sold, and under water. When he says which one it is, cross to the other.";
+		sc_start SC_SLOWDOWN, .SaleFor * 1000, 50, 10000, SCSTART_NOAVOID, .@aids[.@i];
+	}
+	return;
+
+// S_Ghost: where he fell ($@MongerFell, F_WreckKill), he sells what he has left for a minute.
+S_Ghost:
+	if ($@MongerFell) {
+		$@MongerFell = 0;
+		$@GhostGood = rand(getarraysize($@GhostGoods));
+		$@GhostId++;
+		.GhostTill = .Now + .GhostFor;
+		movenpc "The Wreckmonger#ghost", $@MongerX, $@MongerY;
+		enablenpc "The Wreckmonger#ghost";
+		specialeffect EF_TELEPORTATION, AREA, "The Wreckmonger#ghost";
+		npctalk "The Wreckmonger : Closing sale! Everything must go! I already did.", "The Wreckmonger#ghost";
+	} else if (.GhostTill && .Now >= .GhostTill) {
+		.GhostTill = 0;
+		disablenpc "The Wreckmonger#ghost";
+	}
+	return;
+
+//===== What somebody has taken
+// Every second until whoever took something is off that wreck, wherever they went. Going down with her is up to S_Under.
+OnCarried:
+	if (!@holdat)
+		end;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@off = true;
+	if (.@m$ == "a3_wreck")
+		.@off = callfunc("F_WreckAt", .@x, .@y) != @holdat - 1;
+	if (.@off || Hp <= 0)
+		callfunc "F_HoldOut", Hp > 0;
+	else
+		addtimer 1000, "Shipgraveyard::OnCarried";
+	end;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	@trick = 0;
+	callfunc "F_WreckMarks";
+	if (@wreck)
+		end;
+	@wreck = true;
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	end;
+
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@wreck = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	setarray .@line$,
+		"A bell, far away. Then the same bell, closer. Then nothing.",
+		"Wood rubs against wood, slowly, like somebody turning over in bed.",
+		"A mast comes down somewhere behind you. Nobody shouts.",
+		"Something big swims by under the planks. It takes a while to be gone.";
+	dispbottom .@line$[rand(getarraysize(.@line$))], 0xE0C080;
+	end;
+}
+
+// What the attacks look like, and where
+a3_wreck,1,1,0	script	#wrhook0	HIDDEN_NPC,{
+	end;
+}
+a3_wreck,1,1,0	duplicate(#wrhook0)	#wrhook1	HIDDEN_NPC
+a3_wreck,1,1,0	duplicate(#wrhook0)	#wrhook2	HIDDEN_NPC
+a3_wreck,1,1,0	duplicate(#wrhook0)	#wrink0	HIDDEN_NPC
+a3_wreck,1,1,0	duplicate(#wrhook0)	#wrink1	HIDDEN_NPC
+a3_wreck,1,1,0	duplicate(#wrhook0)	#wrink2	HIDDEN_NPC
+a3_wreck,1,1,0	duplicate(#wrhook0)	#wrsale0	HIDDEN_NPC
+a3_wreck,1,1,0	duplicate(#wrhook0)	#wrsale1	HIDDEN_NPC
+a3_wreck,1,1,0	duplicate(#wrhook0)	#wrsale2	HIDDEN_NPC
+a3_wreck,1,1,0	duplicate(#wrhook0)	#wrsale3	HIDDEN_NPC
+a3_wreck,1,1,0	duplicate(#wrhook0)	#wrsale4	HIDDEN_NPC
+a3_wreck,1,1,0	duplicate(#wrhook0)	#wrsale5	HIDDEN_NPC
+
+// F_WreckAt <x>, <y>: which loose wreck that cell of the Shipgraveyard belongs to, or -1.
+function	script	F_WreckAt	{
+	for (.@w = 0; .@w < getarraysize($@WreckX1); .@w++)
+		if (getarg(0) >= $@WreckX1[.@w] && getarg(0) <= $@WreckX2[.@w] && getarg(1) >= $@WreckY1[.@w] &&
+			getarg(1) <= $@WreckY2[.@w])
+			return .@w;
+	return -1;
+}
+
+// F_WreckSays <wreck>, <text>: over the head of everybody aboard, only for themselves.
+function	script	F_WreckSays	{
+	.@w = getarg(0);
+	.@n = getareaunits(BL_PC, "a3_wreck", $@WreckX1[.@w], $@WreckY1[.@w], $@WreckX2[.@w], $@WreckY2[.@w], .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		showscript getarg(1), .@aids[.@i], SELF;
+	return;
+}
+
+// F_WreckMarks: the attached player's marks: a wreck that goes down is red, one that's under is blue, and one that still
+// has a trunk for What She Carried (93066) is yellow.
+function	script	F_WreckMarks	{
+	if (strcharinfo(3) != "a3_wreck")
+		return;
+	.@quest = checkquest(93066) == 1 && !A3Trunk;
+	for (.@w = 0; .@w < getarraysize($@WreckX1); .@w++) {
+		.@trunk = .@quest && !(A3Trunks & 1 << .@w);
+		viewpoint $@WreckDown[.@w] || .@trunk ? 1 : 2, ($@WreckX1[.@w] + $@WreckX2[.@w]) / 2,
+			($@WreckY1[.@w] + $@WreckY2[.@w]) / 2, 485 + .@w,
+			$@WreckDown[.@w] == 1 ? 0xFF4444 : $@WreckDown[.@w] ? 0x66AAFF : 0xFFE060;
+	}
+	return;
+}
+
+//===== The holds ============================================
+// What the attached player has taken out of a wreck's hold isn't theirs yet: @hold[] counts each of $@HoldGoods[],
+// @holdkey is a Silver Key, and @holdat the wreck plus 1.
+-	script	WreckHold	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "wr", ""));
+	.@w = .@k / 4;
+	progressbar "0xE0C080", 2;
+	if ($@WreckDown[.@w] != 1 || .Open[.@k] > gettimetick(2))
+		end;
+	.Open[.@k] = gettimetick(2) + 60;	// nobody else finds anything in it before she's under
+	disablenpc strnpcinfo(0);
+	if (!@holdat)
+		addtimer 1000, "Shipgraveyard::OnCarried";
+	.@g = rand(getarraysize($@HoldGoods));
+	.@n = rand(3) ? 1 : 2;
+	@holdat = .@w + 1;
+	@hold[.@g] += .@n;
+	dispbottom "You grab " + .@n + " " + getitemname($@HoldGoods[.@g]) + ". Now off the ship with it.", 0xE0C080;
+	if (--$@WreckCrates[.@w] == 0 && rand(100) < 10) {
+		@holdkey = 1;
+		dispbottom "There's a " + getitemname(60023) + " at the bottom.", 0xE0C080;
+	}
+	end;
+
+OnInit:
+	// Kraken Ink, Pike Fang, Brine Crystal, Blasting Powder and Lantern Soot
+	setarray $@HoldGoods, 60122, 60124, 60120, 60123, 60125;
+	disablenpc strnpcinfo(0);
+	end;
+}
+a3_wreck,29,34,4	duplicate(WreckHold)	Hold#wr0	4_WOODBOX
+a3_wreck,29,40,4	duplicate(WreckHold)	Hold#wr1	4_WOODBOX
+a3_wreck,35,32,4	duplicate(WreckHold)	Hold#wr2	4_WOODBOX
+a3_wreck,24,36,4	duplicate(WreckHold)	Hold#wr3	4_WOODBOX
+a3_wreck,103,31,4	duplicate(WreckHold)	Hold#wr4	4_WOODBOX
+a3_wreck,110,32,4	duplicate(WreckHold)	Hold#wr5	4_WOODBOX
+a3_wreck,111,39,4	duplicate(WreckHold)	Hold#wr6	4_WOODBOX
+a3_wreck,104,39,4	duplicate(WreckHold)	Hold#wr7	4_WOODBOX
+a3_wreck,32,109,4	duplicate(WreckHold)	Hold#wr8	4_WOODBOX
+a3_wreck,29,111,4	duplicate(WreckHold)	Hold#wr9	4_WOODBOX
+a3_wreck,34,113,4	duplicate(WreckHold)	Hold#wr10	4_WOODBOX
+a3_wreck,32,107,4	duplicate(WreckHold)	Hold#wr11	4_WOODBOX
+a3_wreck,103,114,4	duplicate(WreckHold)	Hold#wr12	4_WOODBOX
+a3_wreck,110,113,4	duplicate(WreckHold)	Hold#wr13	4_WOODBOX
+a3_wreck,110,109,4	duplicate(WreckHold)	Hold#wr14	4_WOODBOX
+a3_wreck,106,112,4	duplicate(WreckHold)	Hold#wr15	4_WOODBOX
+a3_wreck,22,167,4	duplicate(WreckHold)	Hold#wr16	4_WOODBOX
+a3_wreck,20,163,4	duplicate(WreckHold)	Hold#wr17	4_WOODBOX
+a3_wreck,21,169,4	duplicate(WreckHold)	Hold#wr18	4_WOODBOX
+a3_wreck,25,166,4	duplicate(WreckHold)	Hold#wr19	4_WOODBOX
+
+// F_HoldOut <keep>: the attached player is off the wreck, and what they took out of its hold is theirs, or gone.
+function	script	F_HoldOut	{
+	for (.@g = 0; .@g < getarraysize($@HoldGoods); .@g++) {
+		if (getarg(0) && @hold[.@g])
+			callfunc "F_GiveOrDrop", $@HoldGoods[.@g], @hold[.@g];
+		@hold[.@g] = 0;
+	}
+	if (getarg(0) && @holdkey)
+		callfunc "F_GiveOrDrop", 60023, 1;	// Silver Key
+	@holdkey = @holdat = 0;
+	dispbottom getarg(0) ? "Off the ship, and everything you took is yours." : "What you took out of her hold is gone.",
+		getarg(0) ? 0x99FF99 : 0xFF6644;
+	return;
+}
+
+//===== The trunks ===========================================
+// One in each loose wreck, while she goes down. A3Trunk is the wreck whose trunk a character carries, plus 1, and A3Trunks
+// has a bit for each that Nance has.
+function	script	F_TrunkLost	{
+	A3Trunk = 0;
+	dispbottom "What She Carried: the trunk goes down with her. It'll be there the next time she sinks.", 0xE0C080;
+	questinfo_refresh;
+	return;
+}
+
+-	script	WreckTrunk	-1,{
+	.@w = atoi(replacestr(strnpcinfo(2), "wr", ""));
+	if (A3Trunks & 1 << .@w) {
+		dispbottom "Nance has the trunk from here. This one's empty.", 0xE0C080;
+		end;
+	}
+	if (checkquest(93066) != 1) {
+		dispbottom "A trunk with somebody's initials on it, nailed shut. Skipper Nance, at the landing, asks people about " +
+			"those.", 0xE0C080;
+		end;
+	}
+	if (A3Trunk) {
+		dispbottom "You can't carry two. Take the one you have to Nance first.", 0xE0C080;
+		end;
+	}
+	progressbar "0xE0C080", 3;
+	if ($@WreckDown[.@w] != 1 || A3Trunk)
+		end;
+	A3Trunk = .@w + 1;
+	dispbottom "What She Carried: you've got the trunk. Off the ship, and take it to Nance at the landing (63, 28).",
+		0xE0C080;
+	callfunc "F_WreckMarks";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	disablenpc strnpcinfo(0);
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93066) == 1 && !A3Trunk && !(A3Trunks & " +
+			(1 << atoi(replacestr(strnpcinfo(2), "wr", ""))) + ")";
+	end;
+}
+a3_wreck,23,30,4	duplicate(WreckTrunk)	Sealed Trunk#wr0	4_WOODBOX
+a3_wreck,112,34,4	duplicate(WreckTrunk)	Sealed Trunk#wr1	4_WOODBOX
+a3_wreck,26,110,4	duplicate(WreckTrunk)	Sealed Trunk#wr2	4_WOODBOX
+a3_wreck,110,107,4	duplicate(WreckTrunk)	Sealed Trunk#wr3	4_WOODBOX
+a3_wreck,19,160,4	duplicate(WreckTrunk)	Sealed Trunk#wr4	4_WOODBOX
+
+// F_WreckKill: a hook of killhook.txt. A kill aboard a loose wreck counts toward her going down, whoever made it, and
+// where the Wreckmonger fell, his ghost opens a sale.
+function	script	F_WreckKill	{
+	if (strcharinfo(3) != "a3_wreck")
+		return;
+	if (getarg(0) == 31748) {
+		$@MongerX = getarg(1);
+		$@MongerY = getarg(2);
+		$@MongerFell = true;
+		return;
+	}
+	.@w = callfunc("F_WreckAt", getarg(1), getarg(2));
+	if (.@w < 0)
+		return;
+	if ($@WreckDown[.@w] || $@WreckKills[.@w] >= $@WreckHolds)
+		return;
+	$@WreckKills[.@w]++;
+	callfunc "F_WreckSays", .@w, $@WreckKills[.@w] < $@WreckHolds ?
+		"The hull groans. " + $@WreckKills[.@w] + " of " + $@WreckHolds : "The hull cracks!";
+	return;
+}
+
+//===== The Wreckmonger's ghost ==============================
+a3_wreck,1,1,4	script	The Wreckmonger#ghost	20822,{	// 4JOB_WRAITH, his own look
+	.@item = $@GhostGoods[$@GhostGood];
+	.@price = getiteminfo(.@item, ITEMINFO_BUY) * 2 / 3;
+	mes "[The Wreckmonger]";
+	if (@ghostid == $@GhostId) {
+		mes "No returns. No ^0000FFseconds^000000 either.";
+		close;
+	}
+	mes "I've got ten ^0000FF" + getitemname(.@item) + "^000000, hardly drowned. " + .@price + " zeny each. You won't get " +
+		"that from anybody who's ^0000FFalive^000000.";
+	next;
+	.@n = select("One:Five:All ten:Just looking");
+	mes "[The Wreckmonger]";
+	if (.@n == 4) {
+		mes "They all say that.";
+		close;
+	}
+	.@n = .@n == 1 ? 1 : .@n == 2 ? 5 : 10;
+	if (Zeny < .@n * .@price) {
+		mes "I don't do ^0000FFcredit^000000. Look where that got me.";
+		close;
+	}
+	if (!checkweight(.@item, .@n)) {
+		mes "You can't carry that. Believe me, I know what happens ^0000FFthen^000000.";
+		close;
+	}
+	@ghostid = $@GhostId;
+	Zeny -= .@n * .@price;
+	getitem .@item, .@n;
+	mes "A pleasure! Tell your ^0000FFfriends^000000. Quickly.";
+	close;
+
+OnInit:
+	// Brine Crystal, Seal Blubber, Kraken Ink, Blasting Powder, Pike Fang, Lantern Soot and Blessed Salt
+	setarray $@GhostGoods, 60120, 60121, 60122, 60123, 60124, 60125, 60126;
+	disablenpc strnpcinfo(0);
+	end;
+}
+
+//===== Skipper Nance ========================================
+// What She Carried (93066, A3Trunk and A3Trunks). She also makes The Haggler.
+a3_wreck,63,28,4	script	Skipper Nance#wr	4_F_EDEN_MASTER,{
+	mes "[Skipper Nance]";
+	.@quest = checkquest(93066);
+	if (.@quest == 1 && A3Trunk) {
+		.@w = A3Trunk - 1;
+		if ((A3Trunks | 1 << .@w) == 31) {
+			callfunc "F_SideDone", 93066, "#CoastLegacy", 32, 100, "What She Carried";
+			callfunc "F_GetUnique", 61694;	// Nance's Lifeline
+			getexp 160000, 128000;
+			callfunc "F_ClueNotes", 97062, true;
+		}
+		A3Trunks |= 1 << .@w;
+		A3Trunk = 0;
+		sc_end SC_SLOWDOWN;
+		mes "Set it down. Gently. ^777777She works the nails out one at a time.^000000";
+		mes "^0000FF" + .Whose$[.@w] + "^000000";
+		next;
+		mes "[Skipper Nance]";
+		mes .Says$[.@w];
+		if (A3Trunks != 31) {
+			mes "That's ^0000FF" + callfunc("F_BitCount", A3Trunks) + "^000000 of five.";
+			callfunc "F_WreckMarks";
+			questinfo_refresh;
+			close;
+		}
+		next;
+		callfunc "F_WreckMarks";
+		questinfo_refresh;
+		mes "[Skipper Nance]";
+		mes "And that's all five. I wrote them down for you too. ^0000FFSomebody^000000 ought to have it twice.";
+		mes "Here. My mother's lifeline. Once a day it holds, whatever you've got in your arms. She only needed it to " +
+			"hold ^0000FFonce^000000. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	if (.@quest == 1)
+		mes "^0000FF" + callfunc("F_BitCount", A3Trunks) + "^000000 of five. The trunks only come loose while a wreck's " +
+			"^0000FFgoing down^000000. And she only goes down if there's a fight on her.";
+	else if (.@quest == 2)
+		mes "I've sent letters. Two answered. ^0000FFTwo^000000 is good, for sixty years.";
+	else
+		mes "Mind your step. Half of these are ^0000FFships^000000, and the other half think they still are.";
+	next;
+	switch (select("What is this place?", .@quest == -1 && BaseLevel >= 65 ? "What She Carried" : "",
+		"Can you make me something?", "Goodbye")) {
+	case 1:
+		mes "[Skipper Nance]";
+		mes "Everything Oyelaran's coast has eaten, and the current sweeps it in here. The big hulls hold. The five " +
+			"^0000FFsmall^000000 ones don't: a dozen kills aboard, and she's had enough.";
+		next;
+		mes "[Skipper Nance]";
+		mes "When she cracks, her hold comes open. You get ^0000FFtwenty seconds^000000. Take what you can and get back " +
+			"over the plank, and it's yours. Stay too long, and it's the sea's, and so are you, a bit.";
+		mes "She comes up again after three minutes. They always do. I've stopped asking.";
+		next;
+		mes "[Skipper Nance]";
+		mes "And there's a dead man in the last hull, in the southeast, who'll try to ^0000FFsell^000000 it to you.";
+		close;
+	case 2:
+		mes "[Skipper Nance]";
+		mes "I'm not here for the cargo. There's always somebody for the cargo. In each of the five small wrecks there's a " +
+			"^0000FFtrunk^000000, with initials on it. Somebody packed that.";
+		mes "They only come loose while a wreck's going down, and it takes a dozen kills aboard to start her. Bring them " +
+			"here, one at a time, they're heavy. If you go down with her, so does the trunk, until next time.";
+		mes "^777777(" + callfunc("F_PowerLine", 66, 68, callfunc("F_MapPower", "a3_wreck", 66, 68)) + ")^000000";
+		next;
+		if (select("I'll get the trunks:Not now") == 2)
+			close;
+		setquest 93066;
+		A3Trunk = A3Trunks = 0;
+		callfunc "F_WreckMarks";
+		questinfo_refresh;
+		mes "[Skipper Nance]";
+		mes "They're the ones at the ^0000FFends^000000, one plank each. Start with the Patient Margaret, she's right " +
+			"next door. She's gone down more often than I've had breakfast.";
+		close;
+	case 3:
+		mes "[Skipper Nance]";
+		mes "The dead man in the last hull has a ledger, and it hangs on a ^0000FFhook^000000. Three of his hooks make a " +
+			"sword, if you know somebody with a forge and no questions.";
+		next;
+		.@g = callfunc("F_TradeFor", "Skipper Nance", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Skipper Nance]";
+		mes "It'll get you a good ^0000FFprice^000000. Don't ask it how. ^777777(It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000";
+		close;
+	}
+	close;
+
+OnInit:
+	setarray .Whose$,
+		"A. Bell, cook: forty wooden spoons, each with a name burned into it.",
+		"Widow Karsen, passenger: a wedding dress, never worn, with sand in the hem.",
+		"Pip, ship's boy: a slingshot, a dead crab, and a letter home that says the food is good.",
+		"Dr. Osric Lume, surgeon: nine empty bottles and an apology.",
+		"Captain Saltbones: a good coat, and a bill with the mark of an open ledger. PAID IN VOYAGES, it says.";
+	setarray .Says$,
+		"One for everybody aboard. So nobody'd have to ^0000FFshare^000000.",
+		"She was going to somebody. I'd like to know if he's still ^0000FFwaiting^000000.",
+		"The food was ^0000FFterrible^000000. I read that cook's log.",
+		"It doesn't say what for. ^777777She closes the lid.^000000 It's a long one.",
+		"^0000FFHis?^000000 He threw it overboard himself, then. A man who throws away a coat like that knows where he's " +
+			"going, and that it's wet.";
+	setarray .Gear, 61693;	// The Haggler
+	setarray .Recipe$, "60716 3 60122 30 60124 20";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 65 && checkquest(93066) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93066) == 1 && A3Trunk";
+	end;
+}

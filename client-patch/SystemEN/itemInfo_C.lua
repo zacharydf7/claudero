@@ -1129,6 +1129,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60716] = {
+		unidentifiedDisplayName = "Ledger Hook",
+		unidentifiedResourceName = "알록달록한껍질",
+		unidentifiedDescriptionName = { "It used to hold up the books. It never balanced them.", "Skipper Nance in the Shipgraveyard can use it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Ledger Hook",
+		identifiedResourceName = "알록달록한껍질",
+		identifiedDescriptionName = { "It used to hold up the books. It never balanced them.", "Skipper Nance in the Shipgraveyard can use it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60578] = {
 		unidentifiedDisplayName = "Forgeheart Tempering Stone",
 		unidentifiedResourceName = "붉은색보석",
@@ -5418,6 +5429,28 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "You would have to like the way it sings.", "^C47A00INT +5^000000", "^C47A00MATK +12%^000000", "^C47A00Water and Wind magic damage +15%^000000", "^C47A00Magic attacks have a 10% chance to raise the song for 5 seconds: Water and Wind magic damage +15% and cast time -10%^000000", "^C47A00INT +12~24^000000", "^C47A00Max SP +160~320^000000", "^C47A00Cast time -14~21%^000000", "INT +3", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "MATK:^CC0000 170^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 67^000000", "Jobs:^6666CC Magician, Acolyte and Soul Linker^000000" },
 		slotCount = 1,
 		ClassNum = 69,
+		costume = false
+	},
+	[61693] = {
+		unidentifiedDisplayName = "Unique Sword",
+		unidentifiedResourceName = "소드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "The Haggler",
+		identifiedResourceName = "츠루기",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It never pays the asking price.", "^C47A00STR +3, LUK +4^000000", "^C47A00ATK +10%^000000", "^C47A00Damage against Undead monsters +10%^000000", "^C47A00Attacks have an 8% chance to drive a hard bargain for 5 seconds: ATK +10%, Critical +15 and attack speed +10%^000000", "^C47A00STR +12~24^000000", "^C47A00Critical +11~22^000000", "^C47A00Zeny Find +100~200%^000000", "Class:^6666CC One-Handed Sword^000000", "Attack:^CC0000 150^000000", "Weight:^009900 120^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 67^000000", "Jobs:^6666CC Swordman, Merchant and Thief classes^000000" },
+		slotCount = 1,
+		ClassNum = 39,
+		costume = false
+	},
+	[61694] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Nance's Lifeline",
+		identifiedResourceName = "링",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It only had to hold once.", "^C47A00VIT +3, DEX +1^000000", "^C47A00Max HP +5%^000000", "^C47A00Damage taken from Water attacks -8%^000000", "^C47A00Once a day, you keep what you took when a ship goes down with you in the Shipgraveyard^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "STR +1", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 65^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
 		costume = false
 	},
 	[61691] = {
@@ -27042,6 +27075,50 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "You would have to like the way it sings.", "^C47A00INT +5^000000", "^C47A00MATK +12%^000000", "^C47A00Water and Wind magic damage +15%^000000", "^C47A00Magic attacks have a 10% chance to raise the song for 5 seconds: Water and Wind magic damage +15% and cast time -10%^000000", "^C47A00INT +12~24^000000", "^C47A00Max SP +160~320^000000", "^C47A00Cast time -14~21%^000000", "INT +3", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "MATK:^CC0000 170^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 67^000000", "Jobs:^6666CC Magician, Acolyte and Soul Linker^000000" },
 		slotCount = 4,
 		ClassNum = 69,
+		costume = false
+	},
+	[686932] = {
+		unidentifiedDisplayName = "Unique Sword",
+		unidentifiedResourceName = "소드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "The Haggler",
+		identifiedResourceName = "츠루기",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It never pays the asking price.", "^C47A00STR +3, LUK +4^000000", "^C47A00ATK +10%^000000", "^C47A00Damage against Undead monsters +10%^000000", "^C47A00Attacks have an 8% chance to drive a hard bargain for 5 seconds: ATK +10%, Critical +15 and attack speed +10%^000000", "^C47A00STR +12~24^000000", "^C47A00Critical +11~22^000000", "^C47A00Zeny Find +100~200%^000000", "Class:^6666CC One-Handed Sword^000000", "Attack:^CC0000 150^000000", "Weight:^009900 120^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 67^000000", "Jobs:^6666CC Swordman, Merchant and Thief classes^000000" },
+		slotCount = 2,
+		ClassNum = 39,
+		costume = false
+	},
+	[686933] = {
+		unidentifiedDisplayName = "Unique Sword",
+		unidentifiedResourceName = "소드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "The Haggler",
+		identifiedResourceName = "츠루기",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It never pays the asking price.", "^C47A00STR +3, LUK +4^000000", "^C47A00ATK +10%^000000", "^C47A00Damage against Undead monsters +10%^000000", "^C47A00Attacks have an 8% chance to drive a hard bargain for 5 seconds: ATK +10%, Critical +15 and attack speed +10%^000000", "^C47A00STR +12~24^000000", "^C47A00Critical +11~22^000000", "^C47A00Zeny Find +100~200%^000000", "Class:^6666CC One-Handed Sword^000000", "Attack:^CC0000 150^000000", "Weight:^009900 120^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 67^000000", "Jobs:^6666CC Swordman, Merchant and Thief classes^000000" },
+		slotCount = 3,
+		ClassNum = 39,
+		costume = false
+	},
+	[686934] = {
+		unidentifiedDisplayName = "Unique Sword",
+		unidentifiedResourceName = "소드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "The Haggler",
+		identifiedResourceName = "츠루기",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It never pays the asking price.", "^C47A00STR +3, LUK +4^000000", "^C47A00ATK +10%^000000", "^C47A00Damage against Undead monsters +10%^000000", "^C47A00Attacks have an 8% chance to drive a hard bargain for 5 seconds: ATK +10%, Critical +15 and attack speed +10%^000000", "^C47A00STR +12~24^000000", "^C47A00Critical +11~22^000000", "^C47A00Zeny Find +100~200%^000000", "Class:^6666CC One-Handed Sword^000000", "Attack:^CC0000 150^000000", "Weight:^009900 120^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 67^000000", "Jobs:^6666CC Swordman, Merchant and Thief classes^000000" },
+		slotCount = 4,
+		ClassNum = 39,
+		costume = false
+	},
+	[686942] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Nance's Lifeline",
+		identifiedResourceName = "링",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It only had to hold once.", "^C47A00VIT +3, DEX +1^000000", "^C47A00Max HP +5%^000000", "^C47A00Damage taken from Water attacks -8%^000000", "^C47A00Once a day, you keep what you took when a ship goes down with you in the Shipgraveyard^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "STR +1", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 65^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
 		costume = false
 	},
 	[686911] = {
@@ -49994,10 +50071,10 @@ tbl_custom = {
 		EffectID = 1186
 	},
 	[73037] = {
-		unidentifiedDisplayName = "Foil Bilge Clam Card",
+		unidentifiedDisplayName = "Foil Bilge Squatter Card",
 		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "VIT +3", "DEF +4", "Resistance to Stun +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
-		identifiedDisplayName = "Foil Bilge Clam Card",
+		identifiedDisplayName = "Foil Bilge Squatter Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "VIT +3", "DEF +4", "Resistance to Stun +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
@@ -53717,6 +53794,18 @@ tbl_custom = {
 		identifiedDisplayName = "Foil Captain Saltbones Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "STR +3", "Critical +6", "Physical damage against Demihuman monsters +9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[73356] = {
+		unidentifiedDisplayName = "Foil The Wreckmonger Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "LUK +4", "Max HP +5%", "Damage taken from Water attacks -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil The Wreckmonger Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "LUK +4", "Max HP +5%", "Damage taken from Water attacks -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false,
@@ -65017,10 +65106,10 @@ tbl_custom = {
 		EffectID = 1186
 	},
 	[83037] = {
-		unidentifiedDisplayName = "Elite Bilge Clam Card",
+		unidentifiedDisplayName = "Elite Bilge Squatter Card",
 		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "VIT +4", "DEF +5", "Resistance to Stun +42%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
-		identifiedDisplayName = "Elite Bilge Clam Card",
+		identifiedDisplayName = "Elite Bilge Squatter Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "VIT +4", "DEF +5", "Resistance to Stun +42%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
@@ -71288,6 +71377,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[62120] = {
+		unidentifiedDisplayName = "The Shipgraveyard Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from The Shipgraveyard with one card still tucked inside.", "Opens into a random regular card from the Shipgraveyard set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Shipgraveyard Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from The Shipgraveyard with one card still tucked inside.", "Opens into a random regular card from the Shipgraveyard set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of card albums.
 }
 
@@ -75705,6 +75805,18 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[63356] = {
+		unidentifiedDisplayName = "The Wreckmonger Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "LUK +3", "Max HP +4%", "Damage taken from Water attacks -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "The Wreckmonger Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "LUK +3", "Max HP +4%", "Damage taken from Water attacks -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[63891] = {
 		unidentifiedDisplayName = "Embalmer's Acolyte Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -77446,10 +77558,10 @@ tbl_override = {
 		EffectID = 1186
 	},
 	[63037] = {
-		unidentifiedDisplayName = "Bilge Clam Card",
+		unidentifiedDisplayName = "Bilge Squatter Card",
 		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "VIT +2", "DEF +3", "Resistance to Stun +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
-		identifiedDisplayName = "Bilge Clam Card",
+		identifiedDisplayName = "Bilge Squatter Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "VIT +2", "DEF +3", "Resistance to Stun +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,

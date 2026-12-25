@@ -1987,6 +1987,17 @@ QuestInfoList[93065] = {
 	Summary = "Smugglers' Cove"
 }
 
+-- The Shipgraveyard (npc/custom/shipgraveyard.txt)
+QuestInfoList[93066] = {
+	Title = "What She Carried",
+	Description = {
+		"Bring Skipper Nance the sealed trunk from each of the five loose wrecks, one at a time. The wrecks that still have theirs are marked in yellow on your minimap.",
+		"A trunk only comes loose while its ship goes down, after 12 kills aboard. You've got 20 seconds to pick it up and get back over the plank. If you go down with it, it's back the next time the ship sinks.",
+		"Nance is at the landing, where you come in (63, 28)."
+	},
+	Summary = "The Shipgraveyard"
+}
+
 -- Act 4's side quests (npc/custom/act4_side.txt)
 QuestInfoList[94001] = {
 	Title = "The Hanged of the Heath",
@@ -3481,6 +3492,18 @@ QuestInfoList[97059] = {
 		"- \"I've never seen who pays. Nobody has. There's a letter every week, and all it's signed with is a letter.\""
 	},
 	Summary = "Overgrown Ruins"
+}
+QuestInfoList[97062] = {
+	Title = "What She Carried: Whose They Were",
+	Description = {
+		"Skipper Nance's list of the five trunks from the loose wrecks:",
+		"- A. Bell, cook: forty wooden spoons, each with a name burned into it.",
+		"- Widow Karsen, passenger: a wedding dress, never worn, with sand in the hem.",
+		"- Pip, ship's boy: a slingshot, a dead crab, and a letter home that says the food is good.",
+		"- Dr. Osric Lume, surgeon: nine empty bottles and an apology.",
+		"- Captain Saltbones: a good coat, and a bill with the mark of an open ledger. PAID IN VOYAGES, it says."
+	},
+	Summary = "The Shipgraveyard"
 }
 QuestInfoList[97061] = {
 	Title = "The Open Ledger: One Voyage",

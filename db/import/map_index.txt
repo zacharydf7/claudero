@@ -444,3 +444,4 @@ a5_rift3_03
 a5_rift3_04
 a3_fild07
 a3_lib
+a3_wreck

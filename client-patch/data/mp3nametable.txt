@@ -1936,4 +1936,5 @@ a5_rift3_03.rsw#bgm\\88.mp3#
 a5_rift3_04.rsw#bgm\\181.mp3#
 a3_fild07.rsw#bgm\\63.mp3#
 a3_lib.rsw#bgm\\180.mp3#
+a3_wreck.rsw#bgm\\17.mp3#
 // --- End of custom maps ---

@@ -14203,6 +14203,11 @@ Body:
         StealProtected: true
       - Item: The_Last_Word
         Rate: 150
+  # A small sea serpent the server's list has commented out, for the Brine Whelp's look (db/import/mob_avail.yml).
+  - Id: 1043
+    AegisName: SEAHORES
+    Name: Seahorse
+    Level: 18
   # A dead tree and an orc from a later episode, which the client has and the server doesn't, for the Thorn Wall's and
   # Warboss Grukk's looks (db/import/mob_avail.yml).
   - Id: 20178
@@ -19301,6 +19306,54 @@ Body:
         StealProtected: true
       - Item: Smugglers_Sash
         Rate: 100
+  # The Shipgraveyard's boss (npc/custom/shipgraveyard.txt)
+  - Id: 31748
+    AegisName: A3_WRECKMONGER
+    Name: The Wreckmonger
+    Level: 68
+    Hp: 120000
+    BaseExp: 6350
+    JobExp: 5000
+    Attack: 205
+    Attack2: 28
+    Defense: 94
+    MagicDefense: 35
+    Str: 84
+    Agi: 50
+    Vit: 60
+    Int: 30
+    Dex: 72
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1400
+    AttackMotion: 576
+    ClientAttackMotion: 432
+    DamageMotion: 360
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Ledger_Hook
+        Rate: 10000
+      - Item: Elunium
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Kraken_Ink
+        Rate: 10000
+      - Item: Wreckmonger_Card
+        Rate: 1
+        StealProtected: true
+      - Item: The_Haggler
+        Rate: 100
   # Smugglers' Cove (npc/custom/act3.txt): its own monsters for levels 66 to 69, the smugglers and the cave's
   # creatures (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31310
@@ -19428,7 +19481,7 @@ Body:
     AttackMotion: 583
     ClientAttackMotion: 432
     DamageMotion: 532
-    Ai: 04
+    Ai: 02
     Drops:
       - Item: Sea_Otter_Leather
         Rate: 4500
@@ -19449,7 +19502,7 @@ Body:
         Rate: 5
   - Id: 31313
     AegisName: A3_BILGE_CLAM
-    Name: Bilge Clam
+    Name: Bilge Squatter
     Level: 66
     Hp: 15100
     BaseExp: 890
@@ -25965,6 +26018,10 @@ Body:
   - Id: 21560
     AegisName: ECO_MAJORUROS
     Name: Majoruros
+    Level: 199
+  - Id: 20822
+    AegisName: 4JOB_WRAITH
+    Name: Wraith
     Level: 199
   - Id: 22370
     AegisName: EP21_MD_CAPTAIN

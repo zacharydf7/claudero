@@ -8118,6 +8118,19 @@
        "bits": false
       }
      ]
+    },
+    {
+     "id": 93066,
+     "title": "What She Carried",
+     "kind": "side",
+     "daily": null,
+     "giver": "Skipper Nance",
+     "place": "The Shipgraveyard",
+     "area": "The Shipgraveyard",
+     "description": "Bring Skipper Nance the sealed trunk from each of the five loose wrecks, one at a time. The wrecks that still have theirs are marked in yellow on your minimap. A trunk only comes loose while its ship goes down, after 12 kills aboard. You've got 20 seconds to pick it up and get back over the plank. If you go down with it, it's back the next time the ship sinks. Nance is at the landing, where you come in (63, 28).",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -8659,6 +8672,16 @@
      "minutes": [
       20,
       30
+     ]
+    },
+    {
+     "map": "a3_wreck",
+     "place": "The Shipgraveyard",
+     "mob": 31748,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
      ]
     },
     {

@@ -2815,6 +2815,15 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Shipgraveyard (#262, npc/custom/shipgraveyard.txt)
+  - Id: 60716
+    AegisName: Ledger_Hook
+    Name: Ledger Hook
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -10814,6 +10823,20 @@ Body:
       bonus bStr,2;
       bonus bCritical,5;
       bonus2 bAddRace,RC_DemiHuman,8;
+  - Id: 63356
+    AegisName: Wreckmonger_Card
+    Name: The Wreckmonger Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLuk,3;
+      bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Water,10;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -12900,7 +12923,7 @@ Body:
       bonus bFlee,8;
   - Id: 63037
     AegisName: Bilge_Clam_Card
-    Name: Bilge Clam Card
+    Name: Bilge Squatter Card
     Type: Card
     Buy: 13200
     Weight: 10
@@ -26296,6 +26319,67 @@ Body:
       bonus bMatkRate,12;
       bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15;
       autobonus "{ bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15; bonus bCastrate,-10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61693
+    AegisName: The_Haggler
+    Name: The Haggler
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 51000
+    Weight: 1200
+    Attack: 150
+    Range: 1
+    Slots: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 67
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bLuk,4;
+      bonus bAtkRate,10;
+      bonus2 bAddRace,RC_Undead,10;
+      autobonus "{ bonus bAtkRate,10; bonus bCritical,15; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_COIN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61694
+    AegisName: Nances_Lifeline
+    Name: Nance's Lifeline
+    Type: Armor
+    Buy: 30000
+    Weight: 200
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 65
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,1;
+      bonus bVit,3; bonus bDex,1;
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,8;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -64594,6 +64678,141 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686932
+    AegisName: The_Haggler_S2
+    Original: The_Haggler
+    Name: The Haggler
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 51000
+    Weight: 1200
+    Attack: 150
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 67
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bLuk,4;
+      bonus bAtkRate,10;
+      bonus2 bAddRace,RC_Undead,10;
+      autobonus "{ bonus bAtkRate,10; bonus bCritical,15; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_COIN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686933
+    AegisName: The_Haggler_S3
+    Original: The_Haggler
+    Name: The Haggler
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 51000
+    Weight: 1200
+    Attack: 150
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 67
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bLuk,4;
+      bonus bAtkRate,10;
+      bonus2 bAddRace,RC_Undead,10;
+      autobonus "{ bonus bAtkRate,10; bonus bCritical,15; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_COIN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686934
+    AegisName: The_Haggler_S4
+    Original: The_Haggler
+    Name: The Haggler
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 51000
+    Weight: 1200
+    Attack: 150
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 67
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bLuk,4;
+      bonus bAtkRate,10;
+      bonus2 bAddRace,RC_Undead,10;
+      autobonus "{ bonus bAtkRate,10; bonus bCritical,15; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_COIN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686942
+    AegisName: Nances_Lifeline_S2
+    Original: Nances_Lifeline
+    Name: Nance's Lifeline
+    Type: Armor
+    Buy: 30000
+    Weight: 200
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 65
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,1;
+      bonus bVit,3; bonus bDex,1;
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 686911
     AegisName: Smugglers_Sash_S1
     Original: Smugglers_Sash
@@ -102194,7 +102413,7 @@ Body:
       bonus bFlee,9;
   - Id: 73037
     AegisName: Foil_Bilge_Clam_Card
-    Name: Foil Bilge Clam Card
+    Name: Foil Bilge Squatter Card
     Original: Bilge_Clam_Card
     Type: Card
     Buy: 13200
@@ -107445,6 +107664,22 @@ Body:
       bonus bStr,3;
       bonus bCritical,6;
       bonus2 bAddRace,RC_DemiHuman,9;
+  - Id: 73356
+    AegisName: Foil_Wreckmonger_Card
+    Name: Foil The Wreckmonger Card
+    Original: Wreckmonger_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLuk,4;
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,12;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -118586,7 +118821,7 @@ Body:
       bonus bFlee,11;
   - Id: 83037
     AegisName: Elite_Bilge_Clam_Card
-    Name: Elite Bilge Clam Card
+    Name: Elite Bilge Squatter Card
     Original: Bilge_Clam_Card
     Type: Card
     Buy: 13200
@@ -126853,6 +127088,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 69;
+  - Id: 62120
+    AegisName: Album_TheShipgraveyard
+    Name: The Shipgraveyard Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 70;
   # End of card albums.
 
 

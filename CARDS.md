@@ -762,29 +762,30 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Bull Seal | Wreckers' Coast | Armor | Max HP +6%; Damage taken from Water attacks -10%; VIT +3 |
 | Rockpool Star | Wreckers' Coast | Footgear | Resistance to Freeze +50%; AGI +2; FLEE +8 |
 | Barnacle Crawler | Wreckers' Coast | Shield | Damage taken from Fish monsters -15%; DEF +3; VIT +2 |
-| Tidewrack Lurker | Wreckers' Coast | Garment | Resistance to Poison +50%; Damage taken from Poison attacks -10%; Max HP +3% |
+| Tidewrack Lurker | The Shipgraveyard | Garment | Resistance to Poison +50%; Damage taken from Poison attacks -10%; Max HP +3% |
 | Wreck Gull | Wreckers' Coast | Headgear | DEX +4; HIT +10; AGI +2; Critical +3 |
 | Beacon Keeper (chase) | Wreckers' Coast | Accessory | INT +4; MATK +7%; Fire Bolt damage +10% |
-| Drift Kraken (chase) | Wreckers' Coast | Armor | Damage taken from Ghost attacks -20%; Resistance to Curse +50%; Max HP +5% |
+| Drift Kraken (chase) | The Shipgraveyard | Armor | Damage taken from Ghost attacks -20%; Resistance to Curse +50%; Max HP +5% |
 | Lampwing | Wreckers' Coast | Garment | AGI +2; Damage taken from Fire attacks -15%; Resistance to Blind +50% |
 | The Keel Widow | Wreckers' Coast | Accessory | INT +2; Water magic damage +10%; Damage taken from Water attacks -5% |
 | Drowned Pirate | Smugglers' Cove | Weapon | ATK +20; Damage against Water monsters +15%; STR +2 |
 | Drowned Reader | The Sunken Archive | Shield | Damage taken from Water attacks -20%; MDEF +5; INT +2 |
 | Smuggler Lookout | Smugglers' Cove | Headgear | DEX +4; Damage with ranged physical attacks +7%; HIT +5 |
 | Powder Imp | Smugglers' Cove | Garment | Damage taken from Fire attacks -20%; FLEE +8; AGI +2 |
-| Cove Otter | Smugglers' Cove | Footgear | AGI +3; ASPD +4%; FLEE +8 |
-| Bilge Clam | Smugglers' Cove | Armor | VIT +2; DEF +3; Resistance to Stun +30% |
+| Cove Otter | The Shipgraveyard | Footgear | AGI +3; ASPD +4%; FLEE +8 |
+| Bilge Squatter | The Shipgraveyard | Armor | VIT +2; DEF +3; Resistance to Stun +30% |
 | Smugglers' Mine | Smugglers' Cove | Accessory | STR +3; ATK +15; Resistance to Stun +30% |
 | Grotto Pike | The Sunken Archive | Weapon | ATK +20; Attacks have a 5% chance to make the target Bleed; HIT +10; Damage against Fish monsters +10% |
 | Drowned Smuggler (chase) | Smugglers' Cove | Garment | Damage taken from Undead monsters -20%; Max SP +10%; Resistance to Confusion +50% |
 | Cargo Brute (chase) | Smugglers' Cove | Armor | STR +5; Max HP +10%; Attacks have a 5% chance to Stun the target |
 | Quartermaster Rusk | Smugglers' Cove | Armor | VIT +2; Damage taken from Fire attacks -10%; Resistance to Stun +30% |
 | Captain Saltbones | Smugglers' Cove | Weapon | STR +2; Critical +5; Damage against Demi-Human monsters +8% |
+| The Wreckmonger | The Shipgraveyard | Footgear | LUK +3; Max HP +4%; Damage taken from Water attacks -10% |
 | Drowned Pilgrim | Drowned Isle | Armor | VIT +2; Max HP +4%; Resistance to Curse +50% |
 | Hymnless Acolyte | Drowned Isle | Headgear | INT +3; MDEF +3; Resistance to Silence +50% |
 | Bonefin | Drowned Isle | Weapon | ATK +20; Damage against Undead monsters +10%; HIT +10 |
 | Saltmarsh Toad | Drowned Isle, the Sinkmire | Footgear | AGI +2; Max HP +5%; Resistance to Poison +50% |
-| Brine Whelp | Drowned Isle | Garment | AGI +2; FLEE +8; Resistance to Freeze +50% |
+| Brine Whelp | Drowned Isle, the Shipgraveyard | Garment | AGI +2; FLEE +8; Resistance to Freeze +50% |
 | Drowned Gunner | Drowned Isle | Accessory | DEX +3; HIT +10; Ranged physical damage +5% |
 | Faithless Templar (chase) | Drowned Isle | Weapon | STR +3; Damage against Undead monsters +15%; Ignores 30% of Undead monsters' DEF |
 | Tyrant's Hound (chase) | Drowned Isle | Footgear | AGI +4; ASPD +5%; FLEE +10; Attacks have a 5% chance to Freeze the target |

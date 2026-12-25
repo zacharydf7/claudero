@@ -2762,6 +2762,22 @@ for (.@i = 0; .@i < .@n; .@i++)
          '-10%', 'autobonus "{ bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15; bonus bCastrate,-10; }",'
          '100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";'),
     ], [(6, 12, 24), (2, 160, 320), (170, 14, 21)], exclusive=True),
+    # The Wreckmonger drops the sword in the Shipgraveyard (npc/custom/shipgraveyard.txt), and Skipper Nance makes it. The
+    # lifeline is her thanks for What She Carried.
+    Unique(61693, 'The Haggler', 1119, 67, [], 'It never pays the asking price.', [
+        ('STR +3, LUK +4', 'bonus bStr,3; bonus bLuk,4;'),
+        ('ATK +10%', 'bonus bAtkRate,10;'),
+        ('Damage against Undead monsters +10%', 'bonus2 bAddRace,RC_Undead,10;'),
+        ('Attacks have an 8% chance to drive a hard bargain for 5 seconds: ATK +10%, Critical +15 and attack speed +10%',
+         'autobonus "{ bonus bAtkRate,10; bonus bCritical,15; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_COIN; }";'),
+    ], [(3, 12, 24), (24, 11, 22), (243, 100, 200)], exclusive=True),
+    Unique(61694, "Nance's Lifeline", 2621, 65, [], 'It only had to hold once.', [
+        ('VIT +3, DEX +1', 'bonus bVit,3; bonus bDex,1;'),
+        ('Max HP +5%', 'bonus bMaxHPrate,5;'),
+        ('Damage taken from Water attacks -8%', 'bonus2 bSubEle,Ele_Water,8;'),
+        ('Once a day, you keep what you took when a ship goes down with you in the Shipgraveyard', None),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     # The sash is Brannock's thanks for Powder Monkey in Smugglers' Cove (npc/custom/cove.txt), and Quartermaster Rusk drops
     # it. Captain Saltbones drops the tricorn, which Jory also makes.
     Unique(61691, "Smuggler's Sash", 2503, 65, [], 'Six layers of wool, soaked in something you should not ask about.', [
@@ -3170,7 +3186,7 @@ for (.@i = 0; .@i < .@n; .@i++)
          'autobonus "{ bonus bMatkRate,15; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";'),
     ], [(6, 12, 24), (2, 160, 320), (21, 10, 16)], exclusive=True),
     # Smugglers' Cove (npc/custom/act3.txt): the Smuggler Lookouts drop the bow, the Powder Imps the clip, the Cove
-    # Otters the muffler, the Bilge Clams the guard, the Smugglers' Mines the boots, the Grotto Pikes the pike, and the
+    # Otters the muffler, the Bilge Squatters the guard, the Smugglers' Mines the boots, the Grotto Pikes the pike, and the
     # Drowned Smugglers drop the saber.
     Unique(61362, "Lookout's Longbow", 1701, 67, [],
            'It has sighted a hundred revenue cutters, and warned off every one.', [

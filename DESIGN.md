@@ -1650,17 +1650,15 @@ to the next, so a new player always knows where to go and never has to look up a
   sentence stands at a time ($@SayNo and the rest, F_Say), and Archive's timer carries it out and undoes it. The Late
   Librarian, every 10 minutes among the round shelves, says one of his own at half HP that slows players. Thessaly has
   Lost Psalms (93057), and makes the Librarian's Lantern.
-- The Wreckers' Coast (levels 63 to 67) has eight monsters of its own, each with a card: Wrecker Cutthroats that
+- The Wreckers' Coast (levels 63 to 67) has six monsters of its own, each with a card: Wrecker Cutthroats that
   strike twice and cause bleeding, Bull Seals that stun and strike with water, Rockpool Stars that freeze, Barnacle
-  Crawlers that break armor, Tidewrack Lurkers that poison from range and hold prey that comes close, Wreck Gulls
-  that strike twice with wind, Beacon Keepers that cast fire from range, and Drift Krakens that curse and drain
-  blood. The Beacon Keeper and Drift Kraken cards are the coast's chase cards, and the Wrecker Cutthroat, Bull Seal
-  and Barnacle Crawler cards make the Wreckers set. Wreck Gulls, Rockpool Stars, Barnacle Crawlers and
-  Tidewrack Lurkers make up the three waves at the wreckers' beacon. The coast's monsters also drop Brine Crystals,
-  Seal Blubber and Kraken Ink, which Arrow Crafting turns into Crystal Arrows, Fire Arrows and Immaterial Arrows.
-  Seven uniques drop only from them: Cutthroat's Knife from the Wrecker Cutthroats, the Seal Hide Coat from the Bull
-  Seals, Rockpool Sandals from the Rockpool Stars, the Barnacle Buckler from the Barnacle Crawlers, the Tidewrack
-  Hood from the Tidewrack Lurkers, the Gull-Feather Cap from the Wreck Gulls and Beacon-Keeper's Rod from the
+  Crawlers that break armor, Wreck Gulls that strike twice with wind, and Beacon Keepers that cast fire from range. The
+  Beacon Keeper card is the coast's chase card, and the Wrecker Cutthroat, Bull Seal and Barnacle Crawler cards make the
+  Wreckers set. Wreck Gulls, Rockpool Stars, Barnacle Crawlers and
+  Tidewrack Lurkers make up the three waves at the wreckers' beacon. The coast's monsters also drop Brine Crystals
+  and Seal Blubber, which Arrow Crafting turns into Crystal Arrows and Fire Arrows. Six uniques drop only from them: Cutthroat's Knife from the Wrecker Cutthroats, the Seal Hide Coat from the Bull
+  Seals, Rockpool Sandals from the Rockpool Stars, the Barnacle Buckler from the Barnacle Crawlers, the
+  Gull-Feather Cap from the Wreck Gulls and Beacon-Keeper's Rod from the
   Beacon Keepers.
 - Four false beacons on the coast (#259, npc/custom/wreckers_coast.txt) burn until a player puts one out for 15 minutes
   ($@LightTill[], F_LightOut, F_Relight). WreckCoast's timer strengthens the wreckers around a burning one and blinds
@@ -1669,15 +1667,13 @@ to the next, so a new player always knows where to go and never has to look up a
   Lampwing flies between the beacons and lights them again, and comes when all four are dark, every 10 minutes at most,
   or 2 while somebody is on its quest. Oyelaran has The False Lights (93058 to 93060) and Four in the Dark (93062), and
   Nan What the Tide Leaves (93061).
-- Smugglers' Cove (levels 66 to 69) has seven monsters of its own, each with a card: Smuggler Lookouts that shoot from
-  range and blind, Powder Imps that strike with fire and stun, Cove Otters that strike twice with water, Bilge Clams
-  that stun and strike with water, Smugglers' Mines that sit still and go off when somebody comes close, Drowned
+- Smugglers' Cove (levels 66 to 69) has five monsters of its own, each with a card: Smuggler Lookouts that shoot from
+  range and blind, Powder Imps that strike with fire and stun, Smugglers' Mines that sit still and go off when somebody comes close, Drowned
   Smugglers that curse and confuse, and Cargo Brutes that power up and stun. The Drowned Smuggler and Cargo Brute cards
   are the cove's chase cards. The Drowned Pirates drop a card of their own too, and the Drowned Pirate, Drowned Reader
-  and Smuggler Lookout cards make the Smugglers' Run set. The cove's monsters also drop Blasting Powder, Pike Fangs and
-  Lantern Soot, which Arrow Crafting turns into Stun Arrows, Sharp Arrows and Arrows of Shadow. Six uniques drop only
-  there: Lookout's Longbow from the Smuggler Lookouts, the Powder-Burnt Clip from the Powder Imps, the Otterskin Muffler
-  from the Cove Otters, the Clamshell Guard from the Bilge Clams, Mine-Plate Boots from the Smugglers' Mines and the
+  and Smuggler Lookout cards make the Smugglers' Run set. The cove's monsters also drop Blasting Powder and
+  Lantern Soot, which Arrow Crafting turns into Stun Arrows and Arrows of Shadow. Four uniques drop only
+  there: Lookout's Longbow from the Smuggler Lookouts, the Powder-Burnt Clip from the Powder Imps, Mine-Plate Boots from the Smugglers' Mines and the
   Drowned Smuggler's Saber from the Drowned Smugglers.
 - The Cove is full of powder kegs (#259, npc/custom/cove.txt): monsters of their own that any hit lights, and which
   light the next ones and hurt both sides. SmugglersCove's timer runs them, the ones players carry from the racks
@@ -1686,6 +1682,16 @@ to the next, so a new player always knows where to go and never has to look up a
   the bosses have The Buyer (93063), the end of The False Lights, and Brannock has Turncoat (93064), Powder Monkey
   (93065) and the Fused Keg (60714), which works all over Act 3. The Drowned Readers and Grotto Pikes moved to the
   Sunken Archive.
+- The Shipgraveyard (levels 66 to 68, #262, npc/custom/shipgraveyard.txt) is eleven decks joined by planks. Its monsters
+  come from its neighbors, cards and uniques included: Cove Otters, which pick up what lies around (the Otterskin Muffler),
+  Bilge Squatters (the Clamshell Guard), Tidewrack Lurkers that poison from range (the Tidewrack Hood), Drift Krakens that curse
+  and drain blood, and Brine Whelps, which also live on the isle. Kraken Ink becomes Immaterial Arrows and Pike Fangs Sharp
+  Arrows.
+- Five of the decks are loose wrecks. Twelve kills aboard ($@WreckKills[], F_WreckKill) send one down: for 20 seconds her
+  crates and trunk are open ($@WreckDown[] is 1), what a player takes stays in @hold[] until they're off her (F_HoldOut), and
+  then she's under for 3 minutes, with both ends of her plank disabled. Shipgraveyard's timer runs them, the Lurkers' hold
+  and the Krakens' ink, and the Wreckmonger, whose ghost sells sea materials for a minute. Skipper Nance has What She
+  Carried (93066) and makes the Haggler.
 - The Drowned Isle (levels 67 to 70) has eight monsters of its own, each with a card: Drowned Pilgrims that curse and
   strike with water, Hymnless Acolytes that silence and blind, Bonefins that strike twice and cause bleeding,
   Saltmarsh Toads that poison and strike with water, Brine Whelps that freeze and strike with water, Drowned Gunners

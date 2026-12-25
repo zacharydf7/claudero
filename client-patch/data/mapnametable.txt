@@ -1789,4 +1789,5 @@ a5_rift3_03.rsw#Memory Rift: Einbech Mine F3#
 a5_rift3_04.rsw#Memory Rift: Magic Power Plant#
 a3_fild07.rsw#The Sinkmire#
 a3_lib.rsw#The Sunken Archive#
+a3_wreck.rsw#The Shipgraveyard#
 // --- End of custom maps ---

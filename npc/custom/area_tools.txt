@@ -202,9 +202,10 @@ function	script	F_MarkPlayers	{
 	return .@marks;
 }
 
-// F_Line <map>, <x1>, <y1>, <x2>, <y2>, <percent>, <text>{, <lava>}: an attack along a line that hits every living player
-// within a cell of it for <percent> of their Max HP, and tells them why. With <lava>, what they have against the Descent's
-// fire helps (F_Cooled in descent.txt).
+// F_Line <map>, <x1>, <y1>, <x2>, <y2>, <percent>, <text>{, <lava>{, <array>}}: an attack along a line that hits every
+// living player within a cell of it for <percent> of their Max HP, and tells them why. With <lava>, what they have against
+// the Descent's fire helps (F_Cooled in descent.txt). It returns how many it hit, and fills the array with their account
+// IDs.
 function	script	F_Line	{
 	.@x1 = getarg(1);
 	.@y1 = getarg(2);
@@ -225,10 +226,13 @@ function	script	F_Line	{
 			specialeffect2 EF_BASH;
 			percentheal -.@hurt, 0;
 			dispbottom getarg(6), 0xFFAA66;
+			if (getargcount() > 8)
+				set getelementofarray(getarg(8), .@hit), .@aids[.@i];
+			.@hit++;
 		}
 		detachrid;
 	}
-	return;
+	return .@hit;
 }
 
 // F_LineMark <map>, <x>, <y>, <dx>, <dy>, <cells>, <marker>: marks a line from the point, that way, for up to that many
@@ -374,6 +378,20 @@ function	script	F_Burst	{
 	for (.@i = 0; .@i < .@n; .@i++)
 		callfunc "F_Struck", .@aids[.@i], getarg(4), getarg(5);
 	return;
+}
+
+// F_Attacker <range>, "<monsters>": the GID of a living monster of those kinds (" 31306 31309 ") within that many cells
+// that's after the attached player, or 0.
+function	script	F_Attacker	{
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - getarg(0), .@y - getarg(0), .@x + getarg(0), .@y + getarg(0), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] > 0 && .@mob[UMOB_TARGETID] == getcharid(3) &&
+			compare(getarg(1), " " + .@mob[UMOB_MOBID] + " "))
+			return .@gids[.@i];
+	}
+	return 0;
 }
 
 // F_TheName <monster's name>: "the Wolf", but "The Third Bench" as it is.

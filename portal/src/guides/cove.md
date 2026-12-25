@@ -29,7 +29,6 @@ Eighteen of them stand around, eight in the Stacks in the southeast.
   walk for 3 seconds.
 - **Smugglers' Mines** lie along the south. They click when you come within 2 cells, and go off 2 seconds later for 12%.
   Kill one first and it doesn't.
-- **Cove Otters** and **Bilge Clams** are in the southwest corner.
 
 Every elite here is Tidecursed: it leaves seawater behind it, which slows you.
 

@@ -818,6 +818,8 @@ Body:
     Sprite: EP17_2_BATH_MERMAID
   - Mob: A3_QUARTERMASTER_RUSK
     Sprite: BYORGUE
+  - Mob: A3_WRECKMONGER
+    Sprite: 4JOB_WRAITH
   - Mob: A3_LOST_TEMPLE_BLADE
     Sprite: WANDER_MAN
   - Mob: A3_CURSED_SCRIPTURE
@@ -847,7 +849,7 @@ Body:
   - Mob: A3_COVE_OTTER
     Sprite: SEE_OTTER
   - Mob: A3_BILGE_CLAM
-    Sprite: SHELLFISH
+    Sprite: POT_DOFLE
   - Mob: A3_SMUGGLERS_MINE
     Sprite: MARINE_SPHERE
   - Mob: A3_GROTTO_PIKE
@@ -866,7 +868,7 @@ Body:
   - Mob: A3_SALTMARSH_TOAD
     Sprite: THARA_FROG
   - Mob: A3_BRINE_WHELP
-    Sprite: GARM_BABY
+    Sprite: SEAHORES
   - Mob: A3_DROWNED_GUNNER
     Sprite: ANTIQUE_FIRELOCK
   - Mob: A3_FAITHLESS_TEMPLAR

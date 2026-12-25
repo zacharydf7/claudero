@@ -400,6 +400,12 @@ CLONES += [
     ("a3_lib", "ba_lib", "The Sunken Archive", None),
 ]
 
+# The Shipgraveyard (npc/custom/shipgraveyard.txt, #262): the wrecks off the coast's southwest, Act 3's, last for the same
+# reason. It keeps its own music.
+CLONES += [
+    ("a3_wreck", "treasure01", "The Shipgraveyard", None),
+]
+
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
 MINIMAP = "유저인터페이스\\map\\{}.bmp"

@@ -3,7 +3,8 @@
 Cliff country for levels 63 to 67, where false lights lead ships onto the rocks, and tonight you can put them out.
 
 It's south of [the Overgrown Ruins](/guide/ruins), and Vinehaven's west road ends in its southeast corner. Exits in the
-northwest and the east lead to [Smugglers' Cove](/guide/cove). The Ferryman, at 38,312, rows to the Drowned Isle.
+northwest and the east lead to [Smugglers' Cove](/guide/cove), and the gate in the southwest, at 60,60, to
+[the Shipgraveyard](/guide/shipgraveyard). The Ferryman, at 38,312, rows to the Drowned Isle.
 
 ## The false beacons
 
@@ -31,7 +32,6 @@ Four fires on the high ground, on your minimap as long as they burn:
 - **Beacon Keepers** stand at the beacons and throw pots of oil: a marked spot burns 2 seconds later, for 8% of your Max HP.
 - **Rockpool Stars** and **Barnacle Crawlers** sit in the pools in the southeast. A star that you've hurt and let go grows
   back.
-- **Tidewrack Lurkers** and **Drift Krakens** live around the pond in the west. The Lurkers hit from 5 cells away.
 
 You can't fully dodge the Gulls or the Crawlers, however high your FLEE is. Every elite here is Tidecursed: it leaves
 seawater behind it, which slows you.
