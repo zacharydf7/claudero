@@ -1,0 +1,1202 @@
+//===== Webwood =============================================
+//= What happens in Webwood (a3_fild03, act3.txt, #257), the hunting ground above the Spider Grotto:
+//= - Webs across its paths. Whoever touches one is slowed, and the Weavers around it come. Fire takes one down without a
+//=   sound.
+//= - Blood Gnats, which wake when somebody comes close, and Cocoon Imps, which hang out of sight.
+//= - The Cocooned Knight, a dead man on strings, and the Weaver Above, who holds them.
+//= - Squire Dalla: the first half of Cut Loose (93039 to 93041) and Burn It All (93042). She makes Aldric's Oath.
+//= - Herbalist Mott: Gnat Bites (93043). Corso the silk merchant: The Silk Trade (93044) and the Silkwarden Shawl.
+//= - Two caches that open once for each character.
+//============================================================
+
+//===== The map ==============================================
+-	script	Webwood	-1,{
+OnInit:
+	.Map$ = "a3_fild03";
+	// Webs: each hangs from a knot in its middle ($@WebGid[]) and reaches 3 cells around it.
+	setarray $@WebX, 201, 236, 220, 279, 198, 152, 153, 65, 221, 180, 70, 96, 176, 76, 118, 221, 312, 317, 119, 130, 248,
+		267, 343, 312;
+	setarray $@WebY, 129, 145, 179, 184, 213, 214, 94, 262, 253, 169, 296, 115, 267, 332, 209, 287, 250, 216, 61,
+		135, 218, 255, 315, 150;
+	.WebReach = 3;
+	.WebDown = 180;
+	.WebCall = 12;	// how far away the Weavers feel it
+	.WebCallEvery = 10;
+	.WebTakes = 125;
+	.WebDrops = 150;
+	.GnatWakes = 7;
+	.ImpDrops = 2;
+	// The Cocooned Knight
+	setarray .KnightMark, 60, 30;
+	setarray .AnchorX, 330, 308, 329;
+	setarray .AnchorY, 125, 116, 109;
+	.SwingEvery = 12;
+	.SwingHurt = 14;
+	.LimpFor = 6;
+	.WeaverEvery = 20;
+	.WeaverMost = 6;
+	.MendFor = 5;
+	.KnightStage = -1;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	.Tick++;
+	if (!getmapusers(.Map$))
+		end;
+	freeloop(1);
+	callsub S_Players;
+	callsub S_Webs;
+	callsub S_Hung;
+	callsub S_Knight;
+	end;
+
+// S_Players: a second for everybody here. It also fills .Near[] with the webs somebody is close to.
+S_Players:
+	deletearray .Near;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@aid = .@aids[.@i];
+		if (!attachrid(.@aid))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@touched = -1;
+		for (.@k = 0; .@k < getarraysize($@WebX); .@k++) {
+			.@d = distance(.@x, .@y, $@WebX[.@k], $@WebY[.@k]);
+			if (.@d <= 18)
+				.Near[.@k] = true;
+			if (.@d <= .WebReach && $@WebGid[.@k])
+				.@touched = .@k;
+		}
+		.@alive = Hp > 0;
+		.@seen = .@alive && !checkoption(Option_Hide | Option_Cloak | Option_Chasewalk);
+		.@smell = @repelled > .Now;
+		if (.@alive && .@touched >= 0 && !isequipped(61676))	// the Silkwarden Shawl
+			sc_start SC_SLOWDOWN, 1500, 67, 10000, SCSTART_NOAVOID;
+		.@testing = .@alive && checkquest(93043) == 1 && A3Bites < 40;
+		if (.@testing)
+			callsub S_Bites, .@x, .@y, .@aid;
+		detachrid;
+		if (.@alive && .@touched >= 0 && !.@smell)
+			callsub S_Alarm, .@touched, .@aid;
+		if (.@seen)
+			callsub S_Wake, .@x, .@y, .@aid, .@smell || .@testing;
+	}
+	return;
+
+// S_Wake <x>, <y>, <account ID>, <repelled>: idle Gnats within .GnatWakes cells of the player come for them, unless
+// they smell of Mott's Repellent. Cocoon Imps close to somebody hang out of sight until one passes right below.
+S_Wake:
+	.@n = getareaunits(BL_MOB, .Map$, getarg(0) - 14, getarg(1) - 14, getarg(0) + 14, getarg(1) + 14, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		.@id = .@mob[UMOB_MOBID];
+		if (.@id != 31279 && .@id != 31285 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_ELITE] || .@mob[UMOB_AI] ||
+			.@mob[UMOB_TARGETID])
+			continue;
+		.@d = distance(getarg(0), getarg(1), .@mob[UMOB_X], .@mob[UMOB_Y]);
+		if (.@id == 31279) {
+			if (.@d <= .GnatWakes && !getarg(3))
+				unitattack .@gid, getarg(2);
+			continue;
+		}
+		if (.@mob[UMOB_SCOPTION] & OPTION_HIDE) {
+			if (.@d > .ImpDrops)
+				continue;
+			callfunc "F_BossShow", .@gid, .Map$, .@mob[UMOB_X], .@mob[UMOB_Y];
+			unitattack .@gid, getarg(2);
+			unittalk .@gid, getunitname(.@gid) + " : *drops*";
+		} else if (.@d > .ImpDrops && .@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+			callfunc "F_MobHide", .@gid;
+	}
+	return;
+
+// S_Bites <x>, <y>, <account ID>: a second of Gnat Bites (93043) for the attached player. It counts while a Gnat is
+// within 6 cells, and every 5 seconds the repellent wears thinner: first one of them notices, and at the end four.
+S_Bites:
+	.@n = getareaunits(BL_MOB, .Map$, getarg(0) - 6, getarg(1) - 6, getarg(0) + 6, getarg(1) + 6, .@gids);
+	.@notice = A3Bites % 5 == 4 ? 1 + A3Bites / 10 : 0;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31279 || .@mob[UMOB_HP] <= 0)
+			continue;
+		.@gnats++;
+		if (!.@notice || .@mob[UMOB_TARGETID] || .@mob[UMOB_ELITE])
+			continue;
+		unitattack .@gids[.@i], getarg(2);
+		.@notice--;
+	}
+	if (!.@gnats)
+		return;
+	A3Bites++;
+	showscript "In the cloud: " + A3Bites + " of 40", getcharid(3), SELF;
+	if (A3Bites < 40)
+		return;
+	dispbottom "Gnat Bites: that's forty seconds. You've been bitten in places you'll have to describe to Herbalist " +
+		"Mott.", 0xD8D0E8;
+	questinfo_refresh;
+	return;
+
+// S_Alarm <web>, <account ID>: every idle Weaver close to the web comes for that player, every .WebCallEvery seconds at
+// most.
+S_Alarm:
+	if (!attachrid(getarg(1)))
+		return;
+	.@again = @webcalled > .Now;
+	if (!.@again) {
+		@webcalled = .Now + .WebCallEvery;
+		if (@webtold < .Now - 60) {
+			@webtold = .Now;
+			dispbottom "The web trembles, from one end to the other. Something in the canopy has felt that.", 0xD8D0E8;
+		}
+	}
+	detachrid;
+	if (.@again)
+		return;
+	.@x = $@WebX[getarg(0)];
+	.@y = $@WebY[getarg(0)];
+	.@n = getareaunits(BL_MOB, .Map$, .@x - .WebCall, .@y - .WebCall, .@x + .WebCall, .@y + .WebCall, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31280 && .@mob[UMOB_HP] > 0 && !.@mob[UMOB_TARGETID] && !.@mob[UMOB_ELITE] &&
+			!.@mob[UMOB_AI])
+			unitattack .@gids[.@i], getarg(1);
+	}
+	return;
+
+// S_Webs: hangs what's due again, and sees to the ones that were struck. A blow calls the Weavers, and Fire takes the web
+// down without a sound. So do a Pitch Torch and Aldric's Torch, which set $@WebBurn[] (F_PitchTorch, F_AldricsTorch). A
+// web can't fall below 1 HP by itself, so it takes 8 hits, and one blow that takes all of it still gets judged here.
+S_Webs:
+	for (.@k = 0; .@k < getarraysize($@WebX); .@k++) {
+		.@gid = $@WebGid[.@k];
+		if (!.@gid) {
+			if (.Now < .WebAt[.@k])
+				continue;
+			monster .Map$, $@WebX[.@k], $@WebY[.@k], "Web", 31730, 1;
+			$@WebGid[.@k] = $@mobid[0];
+			setunitdata $@mobid[0], UMOB_HPMARK, 1;
+			.WebHp[.@k] = getmonsterinfo(31730, MOB_MAXHP);
+			$@WebBurn[.@k] = false;
+			continue;
+		}
+		if (unitexists(.@gid))
+			getunitdata .@gid, .@web;
+		else
+			.@web[UMOB_HP] = 0;	// a GM's command took it away
+		if (.@web[UMOB_HP] && .@web[UMOB_HP] < .WebHp[.@k]) {
+			.WebHp[.@k] = .@web[UMOB_HP];
+			.@who = callfunc("F_Living", .Map$, $@WebX[.@k], $@WebY[.@k], 14);
+			if (.@web[UMOB_HITELEMENT] == Ele_Fire)
+				$@WebBurn[.@k] = true;
+			else if (.@who && !$@WebBurn[.@k])
+				callsub S_Alarm, .@k, .@who;
+		}
+		if ($@WebBurn[.@k] || .@web[UMOB_HP] <= 1) {
+			if ($@WebBurn[.@k]) {
+				specialeffect EF_FIREWALL, AREA, "#wwweb" + .@k;
+				callfunc "F_WebBurnt", .@k;
+			}
+			if (unitexists(.@gid))
+				removemonster .@gid;
+			$@WebGid[.@k] = 0;
+			.WebAt[.@k] = .Now + .WebDown;
+			continue;
+		}
+		if (.Near[.@k] && .Tick % 3 == 0)
+			specialeffect EF_NPC_WIDEWEB, AREA, "#wwweb" + .@k;
+	}
+	return;
+
+// S_Hung: a Weaver that fights within .WebReach cells of a web gets caught in it: it takes more damage and drops more,
+// until it's out or the web is gone.
+S_Hung:
+	for (.@i = getarraysize(.Hung) - 1; .@i >= 0; .@i--) {
+		.@gid = .Hung[.@i];
+		.@keep = false;
+		if (unitexists(.@gid)) {
+			getunitdata .@gid, .@mob;
+			if (.@mob[UMOB_HP] > 0 && .@mob[UMOB_DAMAGETAKEN] == .WebTakes) {	// it isn't one that has respawned
+				.@keep = callsub(S_WebAt, .@mob[UMOB_X], .@mob[UMOB_Y]) >= 0;
+				if (!.@keep) {
+					setunitdata .@gid, UMOB_DAMAGETAKEN, 100;
+					setunitdata .@gid, UMOB_DROPRATE, .HungRate[.@i];
+				}
+			}
+		}
+		if (.@keep)
+			continue;
+		deletearray .Hung[.@i], 1;
+		deletearray .HungRate[.@i], 1;
+	}
+	for (.@k = 0; .@k < getarraysize($@WebX); .@k++) {
+		if (!.Near[.@k] || !$@WebGid[.@k])
+			continue;
+		.@n = getareaunits(BL_MOB, .Map$, $@WebX[.@k] - .WebReach, $@WebY[.@k] - .WebReach, $@WebX[.@k] + .WebReach,
+			$@WebY[.@k] + .WebReach, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (.@mob[UMOB_MOBID] != 31280 || .@mob[UMOB_HP] <= 0 || !.@mob[UMOB_TARGETID] ||
+				inarray(.Hung, .@gids[.@i]) >= 0)
+				continue;
+			.@h = getarraysize(.Hung);
+			.Hung[.@h] = .@gids[.@i];
+			.HungRate[.@h] = .@mob[UMOB_DROPRATE];
+			setunitdata .@gids[.@i], UMOB_DAMAGETAKEN, .WebTakes;
+			setunitdata .@gids[.@i], UMOB_DROPRATE, .@mob[UMOB_DROPRATE] * .WebDrops / 100;
+			emotion ET_SWEAT, .@gids[.@i];
+		}
+	}
+	return;
+
+// S_WebAt <x>, <y>: the web that hangs there, or -1.
+S_WebAt:
+	for (.@k = 0; .@k < getarraysize($@WebX); .@k++)
+		if ($@WebGid[.@k] && distance(getarg(0), getarg(1), $@WebX[.@k], $@WebY[.@k]) <= .WebReach)
+			return .@k;
+	return -1;
+
+//===== The Cocooned Knight
+// - The puppet, down to .KnightMark[0] percent: strings from three Anchor Webs (31732) hold him up. While one stands he
+//   takes half damage. With all three cut he hangs limp for .LimpFor seconds. Every .SwingEvery seconds he winds up for
+//   two seconds and hits everybody within 3 cells.
+// - The weavers, down to .KnightMark[1]: the strings are back, and every .WeaverEvery seconds two Weavers climb down to
+//   a cut one. It's mended once one of them has been there for .MendFor seconds.
+// - The Weaver Above (31733): she comes down herself, and he can't be hurt while she lives. Without her he has 1 HP left.
+S_Knight:
+	.@last = .Knight;
+	.Knight = callfunc("F_Boss", .Map$, 31731, .KnightStage < 0 ? 0 : .@last);
+	if (.Knight)
+		getunitdata .Knight, .@mob;
+	if (.Knight != .@last || .@mob[UMOB_HP] <= 0)
+		callsub S_KnightEnds, .@last;
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	if (!callfunc("F_Living", .Map$, .@x, .@y, 14)) {
+		if (.KnightStage < 0 || ++.KnightAlone < 60)
+			return;
+		callsub S_KnightEnds, .Knight;
+		setunitdata .Knight, UMOB_MODE, getmonsterinfo(31731, MOB_MODE);
+		setunitdata .Knight, UMOB_DMGIMMUNE, 0;
+		setunitdata .Knight, UMOB_DAMAGETAKEN, 100;
+		setunitdata .Knight, UMOB_HPMARK, 0;
+		setunitdata .Knight, UMOB_HP, .@mob[UMOB_MAXHP];
+		return;
+	}
+	.KnightAlone = 0;
+	if (.KnightStage < 0) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] && !.@mob[UMOB_TARGETID])
+			return;
+		.KnightStage = 0;
+		.SwingNext = .Now + 6;
+		setunitdata .Knight, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .KnightMark[0];
+		callsub S_Strings;
+		unittalk .Knight, "Cocooned Knight : *is lifted onto his feet*";
+		return;
+	}
+	if (.KnightStage < 2 && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 100 * .KnightMark[.KnightStage]) {
+		callsub S_KnightStage, .@x, .@y, .@mob[UMOB_MAXHP];
+		return;
+	}
+	if (.KnightStage == 2 && !callsub(S_Alive, .Above)) {
+		.KnightStage = 3;
+		.SwingAt = .LimpTill = 0;
+		callfunc "F_BossHold", .Knight;
+		setunitdata .Knight, UMOB_DMGIMMUNE, 0;
+		setunitdata .Knight, UMOB_HP, 1;
+		unittalk .Knight, "Cocooned Knight : *his strings fall down around him*";
+		return;
+	}
+	if (.KnightStage == 3)
+		return;
+	if (.KnightStage < 2) {
+		if (.KnightStage)
+			callsub S_Menders;
+		callsub S_Cut;
+	}
+	if (.LimpTill) {
+		if (.Now < .LimpTill)
+			return;
+		.LimpTill = 0;
+		.SwingNext = .Now + 3;
+		setunitdata .Knight, UMOB_MODE, getmonsterinfo(31731, MOB_MODE);
+		return;
+	}
+	if (.SwingAt) {
+		if (.Now < .SwingAt)
+			return;
+		.SwingAt = 0;
+		specialeffect EF_BASH3D, AREA, "#wwknight";
+		callfunc "F_Burst", .Map$, .@x, .@y, 3, .SwingHurt,
+			"His whole arm is swung for him. When the Cocooned Knight is wound up, get 4 cells away.";
+		setunitdata .Knight, UMOB_MODE, getmonsterinfo(31731, MOB_MODE);
+		return;
+	}
+	if (.Now < .SwingNext || !callfunc("F_Living", .Map$, .@x, .@y, 5))
+		return;
+	.SwingNext = .Now + .SwingEvery;
+	.SwingAt = .Now + 2;
+	callfunc "F_BossHold", .Knight;
+	movenpc "#wwknight", .@x, .@y;
+	specialeffect EF_LOCKON, AREA, "#wwknight";
+	unittalk .Knight, "Cocooned Knight : *is wound up like a toy*";
+	return;
+
+// S_Alive <monster>
+S_Alive:
+	if (!getarg(0) || !unitexists(getarg(0)))
+		return false;
+	getunitdata getarg(0), .@unit;
+	return .@unit[UMOB_HP] > 0;
+
+// S_Strings: every Anchor Web that's down is back.
+S_Strings:
+	for (.@k = 0; .@k < 3; .@k++)
+		if (!callsub(S_Alive, .Anchor[.@k]))
+			callsub S_Tie, .@k;
+	return;
+
+// S_Tie <anchor>
+S_Tie:
+	monster .Map$, .AnchorX[getarg(0)], .AnchorY[getarg(0)], "Anchor Web", 31732, 1;
+	.Anchor[getarg(0)] = $@mobid[0];
+	.Mended[getarg(0)] = 0;
+	return;
+
+// S_Cut: he takes half damage while an anchor stands. The moment the last one is cut he hangs limp. Fire takes one down
+// at once, and so does Aldric's Torch ($@AnchorBurn, F_AldricsTorch).
+S_Cut:
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (!callsub(S_Alive, .Anchor[.@k]))
+			continue;
+		getunitdata .Anchor[.@k], .@web;
+		if (.@web[UMOB_HITELEMENT] == Ele_Fire || $@AnchorBurn == .Anchor[.@k]) {
+			removemonster .Anchor[.@k];
+			.Anchor[.@k] = 0;
+			continue;
+		}
+		.@up++;
+	}
+	setunitdata .Knight, UMOB_DAMAGETAKEN, .@up ? 50 : 100;
+	if (!.@up && .Strings) {
+		.LimpTill = .Now + .LimpFor;
+		.SwingAt = 0;
+		callfunc "F_BossHold", .Knight;
+		unittalk .Knight, "Cocooned Knight : *hangs there, waiting to be told*";
+	}
+	.Strings = .@up;
+	return;
+
+// S_Menders: Weavers at a cut anchor mend it, and new ones come down.
+S_Menders:
+	.@cut = -1;
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (callsub(S_Alive, .Anchor[.@k]))
+			continue;
+		if (.@cut < 0 || rand(2))
+			.@cut = .@k;
+		.@at = false;
+		.@n = getareaunits(BL_MOB, .Map$, .AnchorX[.@k] - 2, .AnchorY[.@k] - 2, .AnchorX[.@k] + 2, .AnchorY[.@k] + 2,
+			.@gids);
+		for (.@i = 0; .@i < .@n && !.@at; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			.@at = .@mob[UMOB_MOBID] == 31280 && .@mob[UMOB_HP] > 0;
+		}
+		.Mended[.@k] = .@at ? .Mended[.@k] + 1 : 0;
+		if (.Mended[.@k] >= .MendFor)
+			callsub S_Tie, .@k;
+	}
+	if (.Now < .WeaverNext || callfunc("F_BroodLeft", .Knight) >= .WeaverMost)
+		return;
+	.WeaverNext = .Now + .WeaverEvery;
+	if (.@cut < 0) {
+		callfunc "F_BroodCall", .Knight, .Map$, 31280, 2;
+		return;
+	}
+	callfunc "F_BroodCall", .Knight, .Map$, 31280, 2, 0;
+	for (.@i = 1; .@i <= 2; .@i++)
+		unitwarp $@BroodGid[getarraysize($@BroodGid) - .@i], .Map$, .AnchorX[.@cut] - 1, .AnchorY[.@cut];
+	return;
+
+// S_KnightStage <x>, <y>, <his Max HP>: he's down to the next mark.
+S_KnightStage:
+	.KnightStage++;
+	.SwingAt = .LimpTill = 0;
+	.SwingNext = .Now + 6;
+	setunitdata .Knight, UMOB_MODE, getmonsterinfo(31731, MOB_MODE);
+	if (.KnightStage == 1) {
+		setunitdata .Knight, UMOB_HPMARK, getarg(2) / 100 * .KnightMark[1];
+		.WeaverNext = .Now + 4;
+		callsub S_Strings;
+		.Strings = 3;
+		unittalk .Knight, "Cocooned Knight : *new strings come down out of the trees*";
+		return;
+	}
+	callsub S_StringsGone, .Knight;
+	setunitdata .Knight, UMOB_HPMARK, 0;
+	setunitdata .Knight, UMOB_DAMAGETAKEN, 100;
+	setunitdata .Knight, UMOB_DMGIMMUNE, 1;
+	areamonster .Map$, getarg(0) - 2, getarg(1) - 2, getarg(0) + 2, getarg(1) + 2, "The Weaver Above", 31733, 1;
+	.Above = $@mobid[0];
+	.@who = callfunc("F_Living", .Map$, getarg(0), getarg(1), 14);
+	if (.@who)
+		unitattack .Above, .@who;
+	soundeffectall "earth_quake.wav", 0, .Map$, getarg(0) - 20, getarg(1) - 20, getarg(0) + 20, getarg(1) + 20;
+	unittalk .Above, "The Weaver Above : *comes down to see who keeps cutting her strings*";
+	return;
+
+// S_StringsGone <knight>: his anchors and the Weavers that mend them.
+S_StringsGone:
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (callsub(S_Alive, .Anchor[.@k]))
+			removemonster .Anchor[.@k];
+		.Anchor[.@k] = 0;
+	}
+	callfunc "F_BroodLeft", getarg(0), true;
+	return;
+
+// S_KnightEnds <knight>: the fight is over, one way or the other.
+S_KnightEnds:
+	if (.KnightStage < 0)
+		return;
+	callsub S_StringsGone, getarg(0);
+	if (callsub(S_Alive, .Above))
+		removemonster .Above;
+	.Above = .Strings = .SwingAt = .LimpTill = .KnightAlone = 0;
+	.KnightStage = -1;
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	callfunc "F_WebMarks";
+	if (@webwood)
+		end;
+	@webwood = true;
+	addtimer rand(240, 420) * 1000, "Webwood::OnMoment";
+	end;
+
+// OnMoment: a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@webwood = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "Webwood::OnMoment";
+	switch (rand(6)) {
+	case 0:
+		dispbottom "A cocoon overhead twitches. Then it's quite still again, the way you are when you've been noticed.",
+			0xD8D0E8;
+		break;
+	case 1:
+		dispbottom "A strand of silk drifts down and catches on your sleeve. The other end is a long way up.", 0xD8D0E8;
+		break;
+	case 2:
+		dispbottom "Something heavy shifts its weight in the canopy. It takes a while. It has a lot of weight.",
+			0xD8D0E8;
+		break;
+	case 3:
+		dispbottom "A boot hangs from a branch, neatly wrapped. You check your own.", 0xD8D0E8;
+		break;
+	case 4:
+		dispbottom "No birds. You try to remember when you last heard one.", 0xD8D0E8;
+		break;
+	case 5:
+		dispbottom "A moth goes by with a thread behind it. The thread goes tight, and the moth goes back.", 0xD8D0E8;
+		break;
+	}
+	end;
+}
+
+// Where the knight's swing lands
+a3_fild03,1,1,0	script	#wwknight	HIDDEN_NPC,{
+	end;
+}
+// The webs' effects, by the web's number
+a3_fild03,201,129,0	script	#wwweb0	HIDDEN_NPC,{
+	end;
+}
+a3_fild03,236,145,0	duplicate(#wwweb0)	#wwweb1	HIDDEN_NPC
+a3_fild03,220,179,0	duplicate(#wwweb0)	#wwweb2	HIDDEN_NPC
+a3_fild03,279,184,0	duplicate(#wwweb0)	#wwweb3	HIDDEN_NPC
+a3_fild03,198,213,0	duplicate(#wwweb0)	#wwweb4	HIDDEN_NPC
+a3_fild03,152,214,0	duplicate(#wwweb0)	#wwweb5	HIDDEN_NPC
+a3_fild03,153,94,0	duplicate(#wwweb0)	#wwweb6	HIDDEN_NPC
+a3_fild03,65,262,0	duplicate(#wwweb0)	#wwweb7	HIDDEN_NPC
+a3_fild03,221,253,0	duplicate(#wwweb0)	#wwweb8	HIDDEN_NPC
+a3_fild03,180,169,0	duplicate(#wwweb0)	#wwweb9	HIDDEN_NPC
+a3_fild03,70,296,0	duplicate(#wwweb0)	#wwweb10	HIDDEN_NPC
+a3_fild03,96,115,0	duplicate(#wwweb0)	#wwweb11	HIDDEN_NPC
+a3_fild03,176,267,0	duplicate(#wwweb0)	#wwweb12	HIDDEN_NPC
+a3_fild03,76,332,0	duplicate(#wwweb0)	#wwweb13	HIDDEN_NPC
+a3_fild03,118,209,0	duplicate(#wwweb0)	#wwweb14	HIDDEN_NPC
+a3_fild03,221,287,0	duplicate(#wwweb0)	#wwweb15	HIDDEN_NPC
+a3_fild03,312,250,0	duplicate(#wwweb0)	#wwweb16	HIDDEN_NPC
+a3_fild03,317,216,0	duplicate(#wwweb0)	#wwweb17	HIDDEN_NPC
+a3_fild03,119,61,0	duplicate(#wwweb0)	#wwweb18	HIDDEN_NPC
+a3_fild03,130,135,0	duplicate(#wwweb0)	#wwweb19	HIDDEN_NPC
+a3_fild03,248,218,0	duplicate(#wwweb0)	#wwweb20	HIDDEN_NPC
+a3_fild03,267,255,0	duplicate(#wwweb0)	#wwweb21	HIDDEN_NPC
+a3_fild03,343,315,0	duplicate(#wwweb0)	#wwweb22	HIDDEN_NPC
+a3_fild03,312,150,0	duplicate(#wwweb0)	#wwweb23	HIDDEN_NPC
+
+// F_WebwoodKill: a hook of killhook.txt. A Moth's dust gets in the eyes of whoever stands next to it when it dies, and
+// whoever fought the Cocooned Knight has freed him.
+function	script	F_WebwoodKill	{
+	if (getarg(0) != 31278 && getarg(0) != 31731 || strcharinfo(3) != "a3_fild03")
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (getarg(0) == 31278) {
+			getmapxy .@m$, .@x, .@y, BL_PC;
+			if (distance(.@x, .@y, getarg(1), getarg(2)) <= 2)
+				sc_start SC_INCHITRATE, 3000, -10;
+			continue;
+		}
+		if (!A3KnightSpoke) {
+			A3KnightSpoke = true;
+			dispbottom "Sir Aldric : Under the roots. She is under the roots. Tell Dalla I", 0xD8D0E8;
+			dispbottom "He doesn't finish. He isn't on any strings, though.", 0xD8D0E8;
+		}
+		if (checkquest(93041) == 1 && !A3Knight) {
+			A3Knight = true;
+			dispbottom "Cut Loose: Sir Aldric is free. Tell Squire Dalla.", 0xD8D0E8;
+			callfunc "F_WebMarks";
+			questinfo_refresh;
+		}
+	}
+	return;
+}
+
+//===== Fire ================================================
+// F_WebNear <range>: the web that hangs closest to the attached player, within that many cells, or -1.
+function	script	F_WebNear	{
+	if (strcharinfo(3) != "a3_fild03")
+		return -1;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@best = -1;
+	.@range = getarg(0);
+	for (.@k = 0; .@k < getarraysize($@WebX); .@k++) {
+		.@d = distance(.@x, .@y, $@WebX[.@k], $@WebY[.@k]);
+		if (!$@WebGid[.@k] || .@d > .@range)
+			continue;
+		.@range = .@d;
+		.@best = .@k;
+	}
+	return .@best;
+}
+
+// F_PitchTorch: the attached player uses one (60697). It isn't used up.
+function	script	F_PitchTorch	{
+	.@k = callfunc("F_WebNear", 8);
+	if (.@k < 0) {
+		dispbottom "You hold the torch up. Nothing within 8 cells of you looks like it would burn.", 0xD8D0E8;
+		return;
+	}
+	specialeffect2 EF_FIREHIT;
+	$@WebBurn[.@k] = true;
+	return;
+}
+
+// F_AldricsTorch: a hit of the attached player's, who wears it (61677). @hittarget is what they hit.
+function	script	F_AldricsTorch	{
+	if (getunittype(@hittarget) != BL_MOB)
+		return;
+	.@k = inarray($@WebGid, @hittarget);
+	if (.@k >= 0)
+		$@WebBurn[.@k] = true;
+	else {
+		getunitdata @hittarget, .@mob;
+		if (.@mob[UMOB_MOBID] == 31732)
+			$@AnchorBurn = @hittarget;
+	}
+	return;
+}
+
+// F_WebBurnt <web>: it's on fire. It counts for Burn It All (93042) for everybody within 14 cells.
+function	script	F_WebBurnt	{
+	.@n = getareaunits(BL_PC, "a3_fild03", $@WebX[getarg(0)] - 14, $@WebY[getarg(0)] - 14, $@WebX[getarg(0)] + 14,
+		$@WebY[getarg(0)] + 14, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (checkquest(93042) == 1 && A3Burnt < 15) {
+			A3Burnt++;
+			showscript "Burned: " + A3Burnt + " of 15", getcharid(3), SELF;
+			if (A3Burnt == 15) {
+				dispbottom "Burn It All: fifteen. You smell of pitch, and you've started to like it. Tell Squire " +
+					"Dalla.", 0xD8D0E8;
+				questinfo_refresh;
+			}
+		}
+		detachrid;
+	}
+	return;
+}
+
+//===== Squire Dalla =========================================
+// Cut Loose, its first half: The Cocoons (93039, A3Wrapped, a bit for each of the six), The Trail (93040, A3Trail, how
+// many pieces of Aldric's gear) and The Knight (93041, A3Knight). The Spider Grotto has the rest. Burn It All (93042,
+// A3Burnt). She makes Aldric's Oath.
+a3_fild03,202,290,3	script	Squire Dalla#ww	4_F_JOB_KNIGHT,{
+	mes "[Squire Dalla]";
+	.@cocoons = checkquest(93039);
+	.@trail = checkquest(93040);
+	.@knight = checkquest(93041);
+	.@burn = checkquest(93042);
+	if (.@knight == 1 && A3Knight) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		completequest 93041;
+		callfunc "F_ClueNotes", 97056, false;
+		callfunc "F_WebMarks";
+		callfunc "F_QuestReward", 93041, 58, 66;
+		getexp 120000, 96000;
+		questinfo_refresh;
+		mes "Under the roots. ^777777She says it twice, quietly, and looks at the ground as if it had been " +
+			"listening.^000000";
+		mes "He always did finish his ^0000FFreports^000000. That was one, wasn't it? That was him telling me where " +
+			"she is.";
+		next;
+		mes "[Squire Dalla]";
+		mes "What you fought was only the hand. There's something ^0000FFbelow^000000 that it belongs to. The Spider " +
+			"Grotto, at the west end of these woods.";
+		mes "I'm going to need more rope. And I want to finish his pages first. ^0000FFMorale^000000. He got as far " +
+			"as morale. ^777777(To be continued in the Spider Grotto.)^000000";
+		close;
+	}
+	if (.@burn == 1 && A3Burnt >= 15) {
+		callfunc "F_SideDone", 93042, "#WebwoodLegacy", 1, 100, "Burn It All";
+		callfunc "F_GetUnique", 61677;	// Aldric's Torch
+		getexp 90000, 72000;
+		questinfo_refresh;
+		mes "Fifteen. I could see the smoke from here. So could ^0000FFthey^000000.";
+		next;
+		mes "[Squire Dalla]";
+		mes "This was his. He carried it on his belt for luck, and I was never allowed to light it, because I was " +
+			"\"^0000FFexcitable^000000.\" You take it. You're worse than I am. ^777777(It's unidentified: a " +
+			"Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	if (.@cocoons == 1 && A3Wrapped == 63) {
+		completequest 93039;
+		getexp 60000, 48000;
+		setquest 93040;
+		callfunc "F_WebMarks";
+		questinfo_refresh;
+		mes "That's his ^0000FFsigil^000000. ^777777She turns it over. On the back somebody has scratched: If found, " +
+			"return to Dalla.^000000";
+		next;
+		mes "[Squire Dalla]";
+		mes "So he wasn't in one of them. He got ^0000FFthis^000000 far, and then he got further. And I'll tell you " +
+			"how I know where: I made him promise to leave word. Every day, one page. He hates it.";
+		mes "He came in by the ^0000FFeast road^000000. There's something hanging in a tree back there that I " +
+			"couldn't get near. I've put it on your map. After that, go where the ^0000FFpages^000000 tell you.";
+		close;
+	}
+	if (.@cocoons == 1)
+		mes "^0000FF" + callfunc("F_BitCount", A3Wrapped) + "^000000 of the six. They're on your map. Two of them " +
+			"were ^0000FFmoving^000000 this morning. I've been telling myself that's good.";
+	else if (.@trail == 1)
+		mes A3Trail ?
+			"He wrote that? ^777777She reads it, and reads it again.^000000 \"Morale.\" That's him. That's exactly " +
+			"him. Go ^0000FFon^000000. Please." :
+			"Start with the one on your map, by the ^0000FFeast road^000000. He'll have " +
+			"put a page in it. He always does what he's told, a day late.";
+	else if (.@knight == 1)
+		mes "The hollow at the ^0000FFsouth end^000000 of the great glade. If it's him, look ^0000FFup^000000 before " +
+			"you look at him. Something is holding him, and it ties its knots in the ^0000FFtrees^000000.";
+	else if (.@knight == 2)
+		mes "I'm nearly ready. I've got forty yards of rope and a very bad feeling. Mind the ^0000FFwebs^000000.";
+	else
+		mes "Quietly! They hear with their ^0000FFfeet^000000.";
+	next;
+	switch (select("What is this place?", .@cocoons == -1 && BaseLevel >= 60 ? "Cut Loose" : "",
+		.@burn == -1 && BaseLevel >= 60 ? "Burn It All" : "", "Tell me about Sir Aldric",
+		"Can anything be made of his sigils?", "I've lost my Pitch Torch", "Goodbye")) {
+	case 1:
+		mes "[Squire Dalla]";
+		mes "It's one big ^0000FFear^000000. All those webs are tied to each other, up where you can't see. Touch " +
+			"one, and every Weaver close by comes to look at who it was.";
+		mes "Hit one with a sword and it's the same, only you've also made it ^0000FFangry^000000. But " +
+			"^0000FFfire^000000 doesn't pull on anything. Burn a web, and it's just gone. For three minutes.";
+		next;
+		mes "[Squire Dalla]";
+		mes "Mind you, they get stuck in it too, when they're in a hurry. If you ^0000FFwant^000000 a crowd, stand " +
+			"in one and wait. I've seen a man make a living that way. I've also seen where he hangs.";
+		close;
+	case 2:
+		mes "[Squire Dalla]";
+		mes "I'm squire to ^0000FFSir Aldric^000000. He came here a week ago to burn all this down. \"Back by " +
+			"supper,\" he said. He never said which.";
+		mes "There are six ^0000FFcocoons^000000 around here big enough for a person. I can't open them. I keep " +
+			"getting out the knife, and then I think about which one he's in.";
+		mes "^777777(" + callfunc("F_PowerLine", 61, 64, callfunc("F_MapPower", "a3_fild03", 61, 64)) + ")^000000";
+		next;
+		if (select("I'll open them:Not now") == 2)
+			close;
+		callsub S_Torch, 93039;
+		callfunc "F_WebMarks";
+		questinfo_refresh;
+		mes "[Squire Dalla]";
+		mes "They're on your map. And take a ^0000FFtorch^000000. Hold it up near a web, from as far off as eight " +
+			"steps, and the web's gone before anybody up there knows it.";
+		close;
+	case 3:
+		mes "[Squire Dalla]";
+		mes "He came to burn the webs, so let's ^0000FFburn the webs^000000. ^0000FFFifteen^000000 of them. They'll " +
+			"grow back. I know they'll grow back! I want them to have to.";
+		mes "A torch counts, and so does anything else that's on ^0000FFfire^000000: a spell, an arrow. Not a sword. " +
+			"A sword only wakes them up.";
+		mes "^777777(" + callfunc("F_PowerLine", 61, 64, callfunc("F_MapPower", "a3_fild03", 61, 64)) + ")^000000";
+		next;
+		if (select("Burn it all:Not now") == 2)
+			close;
+		callsub S_Torch, 93042;
+		questinfo_refresh;
+		mes "[Squire Dalla]";
+		mes "Good. Don't put them on a ^0000FFmap^000000, he used to say, or you'll only look at the map. You'll " +
+			"know a web when you see one.";
+		close;
+	case 4:
+		mes "[Squire Dalla]";
+		mes "He's the best knight there is. He can't read a map, he can't cook, and he's allergic to horses. He says " +
+			"please to ^0000FFdragons^000000.";
+		mes "I do the maps. That's why I should have been ^0000FFwith^000000 him.";
+		close;
+	case 5:
+		mes "[Squire Dalla]";
+		mes "People keep bringing me ^0000FFthese^000000. They're his. I don't ask where they found them. I'm afraid " +
+			"somebody would tell me.";
+		mes "But bring me ^0000FFthree^000000, and I'll make something of them. I was going to be a smith, before there " +
+			"was a horse to hold.";
+		next;
+		if (callfunc("F_TradeFor", "Squire Dalla", .Gear, .Recipe$) < 0)
+			close;
+		callfunc "F_GetUnique", 61675;	// Aldric's Oath
+		mes "[Squire Dalla]";
+		mes "He swore he'd never turn his back on a crowd. It got him into this. It'll get ^0000FFyou^000000 out of " +
+			"it. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	case 6:
+		mes "[Squire Dalla]";
+		if (callfunc("F_Have", 60697))
+			mes "No, you haven't. Look again. In your bag, or in your ^0000FFstorage^000000. It's the thing that " +
+				"smells of pitch.";
+		else if (.@cocoons == -1 && .@burn == -1)
+			mes "I never gave you one. ^0000FFCorso^000000 sells them, at the east end. He sells them to the people " +
+				"he buys silk from, if you want to know what he's like.";
+		else if (!checkweight(60697, 1))
+			mes "And you've no room for another. Come back when you have.";
+		else {
+			getitem 60697, 1;
+			mes "I've got a whole ^0000FFbundle^000000. He goes through them. Went. ^0000FFGoes^000000.";
+		}
+		close;
+	}
+	close;
+
+OnInit:
+	setarray .Gear, 61675;	// Aldric's Oath
+	setarray .Recipe$, "60699 3 60112 25 60113 15";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 60 && (checkquest(93039) == -1 || checkquest(93042) == -1)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"checkquest(93039) == 1 && A3Wrapped == 63 || checkquest(93041) == 1 && A3Knight " +
+		"== 1 || checkquest(93042) == 1 && A3Burnt >= 15";
+	end;
+
+// S_Torch <quest>: starts the quest, with a Pitch Torch for whoever has none. Ends the script if they can't carry it.
+S_Torch:
+	.@torch = callfunc("F_Have", 60697);
+	if (!.@torch && !checkweight(60697, 1)) {
+		mes "[Squire Dalla]";
+		mes "You need a free hand for the torch. Make some room first.";
+		close;
+	}
+	setquest getarg(0);
+	if (!.@torch)
+		getitem 60697, 1;	// Pitch Torch
+	return;
+}
+
+// F_WebMarks: what the attached player looks for in the Webwood: the cocoons they haven't opened, the first piece of the
+// trail, and the knight's hollow.
+function	script	F_WebMarks	{
+	if (strcharinfo(3) != "a3_fild03")
+		return;
+	.@cocoons = checkquest(93039) == 1;
+	for (.@k = 0; .@k < getarraysize($@CocoonX); .@k++)
+		viewpoint .@cocoons && !(A3Wrapped & 1 << .@k) ? 1 : 2, $@CocoonX[.@k], $@CocoonY[.@k], 376 + .@k, 0xD8D0E8;
+	viewpoint checkquest(93040) == 1 && !A3Trail ? 1 : 2, 320, 290, 382, 0xD8D0E8;
+	viewpoint checkquest(93041) == 1 && !A3Knight ? 1 : 2, 320, 120, 383, 0xFF8844;
+	return;
+}
+
+//===== The six cocoons ======================================
+// Two hold Cocoon Imps, two hold people, the fourth a cache that anybody can open once (A3WebCache's first bit), and the
+// last one Sir Aldric's sigil.
+-	script	WebCocoon	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	.@want = checkquest(93039) == 1 && !(A3Wrapped & 1 << .@k);
+	.@cache = .@k == 3 && !(A3WebCache & 1);
+	if (!.@want && !.@cache) {
+		dispbottom A3Wrapped & 1 << .@k || .@k == 3 ?
+			"It's empty. You cut it yourself, and they've already sewn it up again." :
+			"It's about as long as a person. It sways a little, though there's no wind.", 0xD8D0E8;
+		end;
+	}
+	if (.@cache && !checkweight(60022, 1, 60112, 8)) {
+		dispbottom "Something in there clinks. You couldn't carry it. Make some room first.", 0xD8D0E8;
+		end;
+	}
+	specialeffect2 EF_HITLINE;
+	progressbar "0xD8D0E8", 2;
+	if (.@cache) {
+		A3WebCache |= 1;
+		getitem 60022, 1;	// Bronze Key
+		getitem 60112, 8;	// Venom Silk
+	}
+	switch (.@k) {
+	case 0:
+	case 2:
+		dispbottom "It isn't a person. It's been waiting for one.", 0xD8D0E8;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		monster .@m$, .@x, .@y, "--ja--", 31285, .@k ? 2 : 1;
+		.@imps = .@k ? 2 : 1;
+		for (.@i = 0; .@i < .@imps; .@i++)
+			unitattack $@mobid[.@i], getcharid(3);
+		break;
+	case 1:
+		dispbottom "A man falls out, says \"Thank you, thank you, which way is out,\" and has gone before you can " +
+			"point.", 0xD8D0E8;
+		break;
+	case 3:
+		dispbottom "No Aldric, and nobody else. Somebody's luggage, wrapped with great care.", 0xD8D0E8;
+		break;
+	case 4:
+		dispbottom "An old woman sits up. \"Is it morning?\" You tell her it is. She folds the silk over her arm, " +
+			"and leaves.", 0xD8D0E8;
+		break;
+	case 5:
+		dispbottom "Nobody. Just a cloak, a hole cut from the inside, and a sigil on a chain.", 0xD8D0E8;
+		break;
+	}
+	if (!.@want)
+		end;
+	A3Wrapped |= 1 << .@k;
+	.@n = callfunc("F_BitCount", A3Wrapped);
+	showscript "Cocoons: " + .@n + " of 6", getcharid(3), SELF;
+	if (.@n == 6)
+		dispbottom "Cut Loose: that was the last of the six. Take the sigil to Squire Dalla.", 0xD8D0E8;
+	callfunc "F_WebMarks";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	setarray $@CocoonX, 189, 150, 168, 138, 95, 92;
+	setarray $@CocoonY, 251, 247, 296, 289, 263, 317;
+	end;
+}
+a3_fild03,189,251,4	duplicate(WebCocoon)	Cocoon#ww0	PUPA
+a3_fild03,150,247,4	duplicate(WebCocoon)	Cocoon#ww1	PUPA
+a3_fild03,168,296,4	duplicate(WebCocoon)	Cocoon#ww2	PUPA
+a3_fild03,138,289,4	duplicate(WebCocoon)	Cocoon#ww3	PUPA
+a3_fild03,95,263,4	duplicate(WebCocoon)	Cocoon#ww4	PUPA
+a3_fild03,92,317,4	duplicate(WebCocoon)	Cocoon#ww5	PUPA
+
+//===== The trail ============================================
+// Four pieces of Sir Aldric's gear, each with a page that says where he went next. A3Trail counts them, and the quest log
+// keeps the last page (97053 to 97056). Only the first piece is on the map (F_WebMarks).
+-	script	AldricsGear	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(93040) != 1 || A3Trail != .@k) {
+		dispbottom checkquest(93040) == 1 && A3Trail < .@k || checkquest(93040) == -1 ?
+			"A piece of somebody's armor, stuck " +
+			"fast in silk." : "You've read this one.", 0xD8D0E8;
+		end;
+	}
+	mes "[" + strnpcinfo(1) + "]";
+	mes "There's a page tucked inside.";
+	next;
+	mes "^777777" + .Page$[.@k] + "^000000";
+	A3Trail++;
+	if (.@k)
+		callfunc "F_ClueNotes", 97052 + .@k, false;
+	callfunc "F_ClueNotes", 97053 + .@k, true;
+	if (A3Trail == 4) {
+		completequest 93040;
+		setquest 93041;
+		next;
+		mes "[" + strnpcinfo(1) + "]";
+		mes "The rest of the page is empty. The pen is still in the helmet.";
+	}
+	callfunc "F_WebMarks";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	// As they are in the quest log (deploy/client/quests.lua)
+	setarray .Page$,
+		"\"Page 1. Dalla says leave word, so I am leaving word. The road runs south from here and opens into a great glade. I " +
+			"shall begin at its northwest corner. Morale excellent.\"",
+		"\"Page 2. Shield is stuck to a tree. Have left it with the tree. Just west of here a way goes north. Have gone up it, " +
+			"past the narrowest place. Morale good.\"",
+		"\"Page 3. Dead end, of course. Going back to where that way began, and then a little way west. When I stop, something " +
+			"else stops a moment later. Morale adequate.\"",
+		"\"Page 4. Took my helmet off to hear better. Wish I had not. She lives in the trees above the hollow, at the south " +
+			"end of the great glade. I can see strings. Morale\"";
+	end;
+}
+a3_fild03,320,290,4	duplicate(AldricsGear)	Dangling Gauntlet#ww0	4_WOODBOX
+a3_fild03,306,192,4	duplicate(AldricsGear)	Stuck Shield#ww1	4_WOODBOX
+a3_fild03,270,264,4	duplicate(AldricsGear)	Torn Pauldron#ww2	4_WOODBOX
+a3_fild03,259,186,4	duplicate(AldricsGear)	Empty Helmet#ww3	4_WOODBOX
+
+//===== The knight's cache ===================================
+// Behind the hollow, once for each character (A3WebCache's second bit).
+a3_fild03,329,95,4	script	Silk-Bound Chest#ww	4_WOODBOX,{
+	mes "[Silk-Bound Chest]";
+	if (A3WebCache & 2) {
+		mes "Empty. A small spider has moved in, and looks at you as if you should have knocked.";
+		close;
+	}
+	if (!checkweight(60023, 1, 60111, 8)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A3WebCache |= 2;
+	getitem 60023, 1;	// Silver Key
+	getitem 60111, 8;	// Sleepmoth Powder
+	mes "It took somebody a long time to wrap this. It takes you a while, too. Then you see the chest had been " +
+		"^0000FFopen^000000 all along, at the back.";
+	close;
+}
+
+//===== Herbalist Mott =======================================
+// Gnat Bites (93043, A3Bites, the seconds in the cloud). He makes Mott's Repellent.
+a3_fild03,110,113,5	script	Herbalist Mott#ww	4_M_MIDDLE,{
+	mes "[Herbalist Mott]";
+	.@bites = checkquest(93043);
+	if (.@bites == 1 && A3Bites >= 40) {
+		callfunc "F_SideDone", 93043, "#WebwoodLegacy", 2, 100, "Gnat Bites";
+		getitem 60700, 5;	// Mott's Repellent
+		getitem 60022, 1;	// Bronze Key
+		getexp 90000, 72000;
+		questinfo_refresh;
+		mes "Forty seconds! ^777777He writes it down.^000000 And where did they start? The ankles? Interesting. " +
+			"Interesting. The last one started with the ^0000FFears^000000.";
+		next;
+		mes "[Herbalist Mott]";
+		mes "So it's too thin, and it wants more ^0000FFpowder^000000. Here's the new kind. Whenever you'd like " +
+			"more, bring me the powder. It works on ^0000FFwebs^000000, too. Don't ask me why. Nobody can smell with " +
+			"their feet.";
+		close;
+	}
+	if (.@bites == 1)
+		mes "^0000FF" + A3Bites +
+			"^000000 seconds so far. I need ^0000FFforty^000000. Go back in the cloud. It doesn't have to " +
+			"be all at once. I'm a scientist, not a monster.";
+	else
+		mes "Stand still a moment. No? Then stand ^0000FFthere^000000. It's you or me, and I've been bitten.";
+	next;
+	switch (select("What are you doing out here?", .@bites == -1 && BaseLevel >= 60 ? "Gnat Bites" : "",
+		.@bites == 2 ? "Make me some repellent" : "", "Goodbye")) {
+	case 1:
+		mes "[Herbalist Mott]";
+		mes "Science! The ^0000FFgnats^000000 on this pond sleep until something warm comes within ^0000FFseven " +
+			"steps^000000 of them. Then they all wake up at once. How do they decide? Do they vote?";
+		mes "I've been asking that for six weeks, from over here.";
+		close;
+	case 2:
+		mes "[Herbalist Mott]";
+		mes "I've made a ^0000FFrepellent^000000. It works beautifully. On the table. I need somebody to stand in " +
+			"the gnats with it on, for ^0000FFforty seconds^000000, and tell me when it stops.";
+		mes "It'll wear off a little at a time. Every ^0000FFfive seconds^000000 or so a few more of them will " +
+			"notice you.";
+		mes "^777777(" + callfunc("F_PowerLine", 61, 64, callfunc("F_MapPower", "a3_fild03", 61, 64)) + ")^000000";
+		next;
+		if (select("Put it on me:Not now") == 2)
+			close;
+		setquest 93043;
+		questinfo_refresh;
+		mes "[Herbalist Mott]";
+		mes "Hold still. Close your eyes. Close your ^0000FFmouth^000000. There. Anywhere around the pond will do, " +
+			"as long as there's a gnat within six steps of you. Off you go.";
+		close;
+	case 3:
+		mes "[Herbalist Mott]";
+		mes "Ten minutes a bottle. The gnats won't look at you, and you can walk through a ^0000FFweb^000000 without " +
+			"anybody coming to see who it was. If you ^0000FFhit^000000 one of them, you're on your own.";
+		next;
+		if (callfunc("F_TradeFor", "Herbalist Mott", .Brew, .Recipe$, 3) < 0)
+			close;
+		getitem 60700, 3;
+		mes "[Herbalist Mott]";
+		mes "It's the same as before, only it burns more. I'd call that progress.";
+		close;
+	}
+	close;
+
+OnInit:
+	setarray .Brew, 60700;	// Mott's Repellent
+	setarray .Recipe$, "60111 3";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 60 && checkquest(93043) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93043) == 1 && A3Bites >= 40";
+	end;
+}
+
+// F_Repellent: the attached player puts on Mott's Repellent (60700). The Webwood's script reads @repelled.
+function	script	F_Repellent	{
+	@repelled = gettimetick(2) + 600;
+	specialeffect2 EF_POISONHIT;
+	dispbottom "It stings, and it smells of cabbage and pepper. For 10 minutes the Webwood's gnats leave you alone, " +
+		"and its webs call nobody when you touch them.", 0xD8D0E8;
+	return;
+}
+
+//===== Corso ================================================
+// The Silk Trade (93044), and what comes of it: he buys Venom Silk and Sleepmoth Powder for .Pays percent of what a shop
+// does, .Most a day for each account (#SilkSold on #SilkDay). He sews the Silkwarden Shawl and sells Pitch Torches.
+a3_fild03,345,282,4	script	Corso#ww	4_M_MIDDLE1,{
+	mes "[Corso]";
+	.@trade = checkquest(93044);
+	if (.@trade == 1 && F_Have(60112) >= 20) {
+		callfunc "F_SideDone", 93044, "#WebwoodLegacy", 4, 100, "The Silk Trade";
+		F_Take(60112, 20);
+		Zeny += 15000;
+		getitem 60022, 1;	// Bronze Key
+		getexp 90000, 72000;
+		questinfo_refresh;
+		mes "Oh, that's ^0000FFlovely^000000. That's still warm. ^777777He holds it up to the light, and then to his " +
+			"cheek.^000000";
+		next;
+		mes "[Corso]";
+		mes "I'll tell you what. A ^0000FFstanding order^000000. Silk, and the moths' powder, ^0000FF" + .Most +
+			"^000000 pieces a day. I pay better than any shop in Vinehaven, and I don't ask what it was wrapped " +
+			"around.";
+		close;
+	}
+	if (.@trade == 1)
+		mes "^0000FF" + F_Have(60112) +
+			"^000000 of ^0000FFtwenty^000000. The ^0000FFWeavers^000000 have it. They're not using it for " +
+			"anything nice.";
+	else
+		mes "Silk! Finest there is. Slightly ^0000FFused^000000.";
+	next;
+	switch (select("How did you end up here?", .@trade == -1 && BaseLevel >= 60 ? "The Silk Trade" : "",
+		.@trade == 2 ? "The standing order" : "", "Can you sew something for me?", "Sell me a Pitch Torch", "Goodbye")) {
+	case 1:
+		mes "[Corso]";
+		mes "I had a shop in the capital. Everybody has a shop in the capital. Nobody has a shop ^0000FFhere^000000. " +
+			"That's what we call a gap in the market.";
+		mes "I'm also told it's what we call a ^0000FFlarder^000000. But not by a customer.";
+		close;
+	case 2:
+		mes "[Corso]";
+		mes "I need ^0000FFtwenty^000000 pieces of ^0000FFVenom Silk^000000. There's a duchess, and she wants a " +
+			"dress nobody will stand next to.";
+		mes "The Weavers spin it. You could go from one to the next, or you could go and pull on a ^0000FFweb^000000 " +
+			"and let them come to you. They get caught in their own work, if they're rushed, and then they drop " +
+			"^0000FFeverything^000000.";
+		mes "^777777(" + callfunc("F_PowerLine", 61, 64, callfunc("F_MapPower", "a3_fild03", 61, 64)) + ")^000000";
+		next;
+		if (select("Twenty it is:Not now") == 2)
+			close;
+		setquest 93044;
+		questinfo_refresh;
+		mes "[Corso]";
+		mes "Whatever's in your ^0000FFstorage^000000 counts, too. I'm not proud.";
+		close;
+	case 3:
+		.@today = gettime(DT_YYYYMMDD);
+		.@left = .Most - (#SilkDay == .@today ? #SilkSold : 0);
+		mes "[Corso]";
+		if (!.@left) {
+			mes "That's my ^0000FF" + .Most + "^000000 for today. I've only got the one donkey. Come back tomorrow.";
+			close;
+		}
+		mes "I can take ^0000FF" + .@left + "^000000 more today. What have you got?";
+		next;
+		.@i = select("Venom Silk, " + callsub(S_Price, 60112) + " zeny each:Sleepmoth Powder, " +
+			callsub(S_Price, 60111) + " zeny each:Nothing") - 1;
+		if (.@i == 2)
+			close;
+		.@item = .@i ? 60111 : 60112;
+		.@have = F_Have(.@item);
+		.@n = min(.@have, .@left);
+		mes "[Corso]";
+		if (!.@n) {
+			mes "You haven't got any. Not on you, and not in your ^0000FFstorage^000000. I'm sure it's full of other " +
+				"things.";
+			close;
+		}
+		.@pay = .@n * callsub(S_Price, .@item);
+		mes "^0000FF" + .@n + "^000000 of them. That's ^0000FF" + callfunc("F_InsertComma", .@pay) + "^000000 zeny.";
+		next;
+		if (select("Sell them:Keep them") == 2)
+			close;
+		F_Take(.@item, .@n);
+		Zeny += .@pay;
+		if (#SilkDay != .@today)
+			#SilkSold = 0;
+		#SilkDay = .@today;
+		#SilkSold += .@n;
+		mes "[Corso]";
+		mes "A pleasure. Wash your ^0000FFhands^000000 before you eat.";
+		close;
+	case 4:
+		mes "[Corso]";
+		mes "The ^0000FFSilkwarden Shawl^000000. My own design. The webs take it for one of theirs, so you can walk " +
+			"through them at your own pace. They'll still ^0000FFtell^000000 somebody. I can't do anything about " +
+			"gossip.";
+		mes "I'll want fangs for the needles. The ^0000FFMatriarchs^000000 in the hollow have the right sort.";
+		next;
+		if (callfunc("F_TradeFor", "Corso", .Gear, .Recipe$) < 0)
+			close;
+		callfunc "F_GetUnique", 61676;	// Silkwarden Shawl
+		mes "[Corso]";
+		mes "It suits you. It would have suited the last one, too. ^777777(It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000";
+		close;
+	case 5:
+		mes "[Corso]";
+		mes "Two thousand zeny. It burns webs, and it never runs out. I don't know why I ^0000FFsell^000000 them. " +
+			"It's like a baker selling mice.";
+		next;
+		if (select("Buy one:Never mind") == 2)
+			close;
+		mes "[Corso]";
+		if (Zeny < 2000) {
+			mes "I said two ^0000FFthousand^000000.";
+			close;
+		}
+		if (!checkweight(60697, 1)) {
+			mes "And where would you put it? Make some room.";
+			close;
+		}
+		Zeny -= 2000;
+		getitem 60697, 1;
+		mes "Not ^0000FFnear the donkey^000000, please.";
+		close;
+	}
+	close;
+
+S_Price:
+	return getiteminfo(getarg(0), ITEMINFO_SELL) * .Pays / 100;
+
+OnInit:
+	.Most = 50;
+	.Pays = 130;
+	setarray .Gear, 61676;	// Silkwarden Shawl
+	setarray .Recipe$, "60112 40 60111 20 60698 3";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 60 && checkquest(93044) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93044) == 1 && F_Have(60112, 1) >= 20";
+	end;
+}

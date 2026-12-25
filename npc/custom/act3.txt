@@ -260,19 +260,41 @@ a3_fild07,310,110,45,70	monster	Bog Fume	31293,25,15000,30000
 a3_fild07,290,320,80,50	monster	Rot Miasma	31269,20,20000,40000
 a3_fild07,140,202	boss_monster	Mire Hag	31729,1,600000
 
-// Webwood (61-64): its own monsters (db/import/mob_db.yml), the moths, spiders and worse that live among the silk.
-// Silk Moths put their prey to sleep and strike with wind, Blood Gnats drink blood and strike twice, Webwood Weavers
-// poison and web their prey in place, Webwood Centipedes poison and pierce armor, Webbed Treants strike from range
-// and stun, Lichenback Tortoises strike with earth, Silk Matriarchs poison, web their prey and call Weavers, and
-// Cocoon Imps curse and blind.
-a3_fild03,0,0	monster	Silk Moth	31278,15
-a3_fild03,0,0	monster	Blood Gnat	31279,12
-a3_fild03,0,0	monster	Webwood Weaver	31280,15
-a3_fild03,0,0	monster	Webwood Centipede	31281,12
-a3_fild03,0,0	monster	Webbed Treant	31282,10
-a3_fild03,0,0	monster	Lichenback Tortoise	31283,12
-a3_fild03,0,0	monster	Silk Matriarch	31284,4
-a3_fild03,0,0	monster	Cocoon Imp	31285,5
+// The Webwood (61-64, #257): Silk Moths, which put their prey to sleep and strike with wind, all over, and two Webwood
+// Weavers, which poison and web, by each of the webs in webwood.txt. Blood Gnats sleep around the pond in the southwest,
+// Webbed Treants stand along the eastern paths and stun from range, Cocoon Imps hang in the grove in the northwest and curse
+// and blind, and Silk Matriarchs, which call Weavers, keep the hollow in the southeast with the Cocooned Knight. The webs, the
+// Gnats' and Imps' manners and the knight's fight are in webwood.txt.
+a3_fild03,0,0	monster	Silk Moth	31278,45
+a3_fild03,201,129,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,236,145,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,220,179,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,279,184,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,198,213,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,152,214,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,153,94,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,65,262,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,221,253,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,180,169,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,70,296,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,96,115,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,176,267,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,76,332,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,118,209,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,221,287,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,312,250,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,317,216,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,119,61,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,130,135,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,248,218,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,267,255,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,343,315,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,312,150,6,6	monster	Webwood Weaver	31280,2,20000,10000
+a3_fild03,115,75,55,32	monster	Blood Gnat	31279,30,5000,20000
+a3_fild03,285,235,45,60	monster	Webbed Treant	31282,20,30000,45000
+a3_fild03,145,285,55,40	monster	Cocoon Imp	31285,15,20000,40000
+a3_fild03,310,130,45,48	monster	Silk Matriarch	31284,10,40000,50000
+a3_fild03,320,120	boss_monster	Cocooned Knight	31731,1,1500000,600000
 
 // Spider Grotto (63-66): the Grotto Spiders and the brood that nests with them (db/import/mob_db.yml). Brood
 // Crawlers strike with shadow and blind, Silkflies strike with wind and silence, Grotto Centipedes poison and pierce

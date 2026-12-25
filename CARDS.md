@@ -729,11 +729,12 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Silk Moth | Webwood | Headgear | INT +2; Resistance to Sleep +50%; MDEF +3 |
 | Blood Gnat | Webwood | Accessory | AGI +4; FLEE +10; Critical +5; Attacks have a 5% chance to restore 5% of the damage dealt as HP |
 | Webwood Weaver | Webwood | Shield | Damage taken from Poison attacks -20%; VIT +2; Max HP +3% |
-| Webwood Centipede | Webwood | Weapon | Attacks have a 5% chance to Poison the target; Damage against Insect monsters +20%; ATK +10 |
+| Webwood Centipede | The Briarwood | Weapon | Attacks have a 5% chance to Poison the target; Damage against Insect monsters +20%; ATK +10 |
 | Webbed Treant | Webwood | Armor | Max HP +8%; Damage taken from Earth attacks -10%; VIT +1 |
-| Lichenback Tortoise | Webwood | Footgear | DEF +3; VIT +2; Max HP +4% |
+| Lichenback Tortoise | The Briarwood | Footgear | DEF +3; VIT +2; Max HP +4% |
 | Silk Matriarch (chase) | Webwood | Garment | Damage taken from Insect monsters -20%; Max HP +5%; Resistance to Poison +50% |
 | Cocoon Imp (chase) | Webwood | Accessory | Attacks have a 10% chance to Curse the target; Damage against Demon monsters +20%; INT +3; DEX +3 |
+| Cocooned Knight | Webwood | Armor | VIT +2; Max HP +8%; When hit, 5% chance to take 25% less damage from monsters for 4 seconds |
 | Grotto Spider | Spider Grotto | Footgear | AGI +3; FLEE +10; Max HP +5% |
 | Brood Crawler | Spider Grotto | Weapon | Attacks have a 5% chance to Blind the target; Damage against Shadow monsters +20%; ATK +10 |
 | Silkfly | Spider Grotto | Headgear | Resistance to Silence +50%; AGI +3; FLEE +8 |
@@ -1097,7 +1098,7 @@ cards and the bonus.
 | Path Strider | Strangler's Path, the Briarwood | Vine Iguana, Leafcat Stalker, Thornrose | Max HP +8%, damage against Brute monsters +10%, damage taken from Brute monsters -10% |
 | Rootdeep Digger | The Rootdeep | Root Weevil, Rootborer, Lost Digger | Max HP +8%, damage against Earth monsters +10%, damage taken from Earth attacks -10% |
 | Ironhide Raider | Deep Jungle | Ironhide Warrior, Ironhide Hunter, Vine Orc | Max HP +8%, damage against Demi-Human monsters and players +10% |
-| Silkbinder | Webwood | Silk Moth, Webwood Weaver, Webwood Centipede | Max HP +6%, damage taken from Poison attacks -10%, damage against Insect monsters +10% |
+| Silkbinder | Webwood, the Briarwood | Silk Moth, Webwood Weaver, Webwood Centipede | Max HP +6%, damage taken from Poison attacks -10%, damage against Insect monsters +10% |
 | Broodkeeper | Spider Grotto | Grotto Spider, Brood Crawler, Spider Egg Sac | Max HP +6%, damage taken from Insect monsters -10%, damage against Insect monsters +10% |
 | Templeguard | Overgrown Ruins | Temple Warden, Mossy Colossus, Vine-Choked Statue | DEF +3, Resistance to Stun +30%, damage taken from Formless monsters -10% |
 | Wreckers | Wreckers' Coast | Wrecker Cutthroat, Bull Seal, Barnacle Crawler | Max HP +6%, damage taken from Water attacks -10%, damage against Fish monsters +10% |

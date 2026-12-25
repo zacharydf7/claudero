@@ -747,6 +747,14 @@ Body:
     Sprite: GALAPAGO
   - Mob: A3_SILK_MATRIARCH
     Sprite: ARGIOPE
+  - Mob: A3_COCOONED_KNIGHT
+    Sprite: MG_M_UNDEAD_KNIGHT
+  - Mob: A3_WEAVER_ABOVE
+    Sprite: ARGIOPE
+  - Mob: A3_WEB
+    Sprite: PUPA
+  - Mob: A3_ANCHOR_WEB
+    Sprite: PUPA
   - Mob: A3_COCOON_IMP
     Sprite: HODREMLIN
   # The Spider Grotto's monsters (mob_db.yml).

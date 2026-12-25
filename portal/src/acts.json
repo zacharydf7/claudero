@@ -7610,6 +7610,117 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 93039,
+     "title": "Cut Loose: The Cocoons",
+     "kind": "side",
+     "daily": null,
+     "giver": "Squire Dalla",
+     "place": "Webwood",
+     "area": "Webwood",
+     "description": "Open the six cocoons in the grove west of Squire Dalla (202, 290). They are marked on your minimap. Then return to her.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Wrapped",
+       "count": 6,
+       "label": "wrapped",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 93040,
+     "title": "Cut Loose: The Trail",
+     "kind": "side",
+     "daily": null,
+     "giver": "Squire Dalla",
+     "place": "Webwood",
+     "area": "Webwood",
+     "description": "Follow Sir Aldric's gear. The first piece is marked on your minimap. Each has a page in it that says where he went next, and your quest log keeps the last one you read.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 93041,
+     "title": "Cut Loose: The Knight",
+     "kind": "side",
+     "daily": null,
+     "giver": "Dangling Gauntlet",
+     "place": "Webwood",
+     "area": "Webwood",
+     "description": "Free Sir Aldric in the hollow at the south end of the great glade (320, 120). Cut the three Anchor Webs around him first. Then return to Squire Dalla (202, 290).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Knight",
+       "count": 1,
+       "label": "knight",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 93042,
+     "title": "Burn It All",
+     "kind": "side",
+     "daily": null,
+     "giver": "Squire Dalla",
+     "place": "Webwood",
+     "area": "Webwood",
+     "description": "Burn 15 webs with your Pitch Torch or with Fire attacks, then return to Squire Dalla (202, 290). A burned web is back after 3 minutes.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Burnt",
+       "count": 15,
+       "label": "burnt",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93043,
+     "title": "Gnat Bites",
+     "kind": "side",
+     "daily": null,
+     "giver": "Herbalist Mott",
+     "place": "Webwood",
+     "area": "Webwood",
+     "description": "Stand within 6 cells of a Blood Gnat for 40 seconds in all, around the pond south of Herbalist Mott (110, 113), then return to him. Every 5 seconds more of them notice you.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Bites",
+       "count": 40,
+       "label": "bites",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93044,
+     "title": "The Silk Trade",
+     "kind": "side",
+     "daily": null,
+     "giver": "Corso",
+     "place": "Webwood",
+     "area": "Webwood",
+     "description": "Bring 20 Venom Silk to Corso (345, 282). The Webwood Weavers drop it. What's in your storage counts.",
+     "targets": [],
+     "items": [
+      [
+       60112,
+       20
+      ]
+     ],
+     "counters": []
     }
    ],
    "respawns": [
@@ -8061,6 +8172,16 @@
      "minutes": [
       10,
       10
+     ]
+    },
+    {
+     "map": "a3_fild03",
+     "place": "Webwood",
+     "mob": 31731,
+     "amount": 1,
+     "minutes": [
+      25,
+      35
      ]
     },
     {

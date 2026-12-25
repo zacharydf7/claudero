@@ -1579,17 +1579,24 @@ to the next, so a new player always knows where to go and never has to look up a
   every 15 seconds, which catch after 1 second and catch her too, and once a fight she heals behind a wall. Six Good Frogs
   (93037) and What the Mud Took (93038) are Benno's, and he makes the Mirestaff. No event: a clock with double spawns is
   what MAPS.md wants less of.
-- The Webwood (levels 61 to 64) has eight monsters of its own, each with a card: Silk Moths that put their prey to
-  sleep and strike with wind, Blood Gnats that drink blood and strike twice, Webwood Weavers that poison and web their
-  prey in place, Webwood Centipedes that poison and pierce armor, Webbed Treants that stun from range, Lichenback
-  Tortoises that strike with earth, Silk Matriarchs that poison, web their prey and call Weavers, and Cocoon Imps that
-  curse and blind. The Silk Matriarch and Cocoon Imp cards are the Webwood's chase cards, and the Silk Moth, Webwood
-  Weaver and Webwood Centipede cards make the Silkbinder set. The Webwood's monsters also drop Sleepmoth Powder, Venom
+- The Webwood (levels 61 to 64, #257, npc/custom/webwood.txt) has six monsters of its own, each with a card: Silk Moths
+  that put their prey to sleep and strike with wind, Blood Gnats that drink blood and strike twice, Webwood Weavers that
+  poison and web their prey in place, Webbed Treants that stun from range, Silk Matriarchs that poison, web their prey and
+  call Weavers, and Cocoon Imps that curse and blind. The Webwood Centipedes and Lichenback Tortoises live in the Briarwood,
+  and drop what they always did there. The Silk Matriarch and Cocoon Imp cards are the Webwood's chase cards, and the Silk Moth, Webwood
+  Weaver and Webwood Centipede cards make the Silkbinder set. These eight also drop Sleepmoth Powder, Venom
   Silk and Lichenback Scutes, which Arrow Crafting turns into Sleep Arrows, Rusty Arrows and Iron Arrows. Seven
-  uniques drop only in the Webwood: the Silkmoth Cap from the Silk Moths, Gnat's Proboscis from the Blood Gnats, the
+  uniques drop only from them: the Silkmoth Cap from the Silk Moths, Gnat's Proboscis from the Blood Gnats, the
   Weaver's Silk Muffler from the Webwood Weavers, the Hundred-Leg Jur from the Webwood Centipedes, the Webbed Bark
   Guard from the Webbed Treants, the Lichenback Shell Mail from the Lichenback Tortoises and the Silkstring Bow from
   the Silk Matriarchs.
+- 24 webs hang across the Webwood's paths, each with a way around it. Whoever is in one or hits it calls every Weaver
+  within 12 cells, at most every 10 seconds. Fire takes a web down without a sound for 3 minutes. Weavers that fight in one
+  take 25% more damage and drop half as much again. The Weavers and Gnats start no fight of their own: the webs and the
+  Gnats' 7 cells do. The Cocooned Knight, every 25 to 35 minutes, takes half damage while an Anchor Web holds him, and at 30%
+  HP the Weaver Above has to die before he can. Cut Loose (93039 to 93041) is Squire Dalla's, and goes on in the Spider
+  Grotto. Burn It All (93042) is hers too, Gnat Bites (93043) Herbalist Mott's and The Silk Trade (93044) Corso's, who then
+  buys 50 pieces of silk or powder a day above a shop's price. Dalla makes Aldric's Oath and Corso the Silkwarden Shawl.
 - The Spider Grotto (levels 63 to 66) keeps its Grotto Spiders and adds eight monsters of its own, each with a card:
   Brood Crawlers that strike with shadow and blind, Silkflies that strike with wind and silence, Grotto Centipedes
   that poison and pierce armor, Grotto Hornets that strike twice and poison, Venom Spores that poison and confuse,

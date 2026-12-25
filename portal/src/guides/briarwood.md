@@ -4,7 +4,7 @@ A wood that grows in the shape of one enormous tree, for levels 58 to 63. Every 
 fell, and they hurt whoever stands in them.
 
 You get here from the east side of [Strangler's Path](/guide/strangler). The round white stone at the top of the tree leads
-to the Webwood.
+to [the Webwood](/guide/webwood).
 
 ## The thorns
 

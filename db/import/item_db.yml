@@ -2634,6 +2634,44 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 522
+  # The Webwood (#257, npc/custom/webwood.txt)
+  - Id: 60697
+    AegisName: Pitch_Torch
+    Name: Pitch Torch
+    Type: Usable
+    Weight: 10
+    Flags:
+      NoConsume: true
+    Delay:
+      Duration: 3000
+    Script: |
+      callfunc "F_PitchTorch";
+  - Id: 60698
+    AegisName: Matriarch_Fang
+    Name: Matriarch Fang
+    Type: Etc
+    Buy: 2400
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60699
+    AegisName: Aldrics_Sigil
+    Name: "Aldric's Sigil"
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60700
+    AegisName: Motts_Repellent
+    Name: "Mott's Repellent"
+    Type: Usable
+    Buy: 600
+    Weight: 10
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_Repellent";
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -10479,6 +10517,20 @@ Body:
       bonus bInt,3;
       bonus2 bMagicAtkEle,Ele_Poison,10;
       bonus2 bMagicAtkEle,Ele_Water,10;
+  - Id: 63345
+    AegisName: Cocooned_Knight_Card
+    Name: Cocooned Knight Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,2;
+      bonus bMaxHPrate,8;
+      autobonus2 "{ bonus2 bSubClass,Class_Normal,25; bonus2 bSubClass,Class_Boss,25; }",50,4000,BF_WEAPON|BF_MAGIC;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -25632,6 +25684,81 @@ Body:
       bonus bAtkRate,5; bonus bMatkRate,5;
       bonus bMaxHPrate,4;
       autobonus2 "{ bonus2 bHPRegenRate,MaxHp/100,1000; bonus bAtkRate,5; bonus bMatkRate,5; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61675
+    AegisName: Aldrics_Oath
+    Name: Aldric's Oath
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 60000
+    Weight: 1500
+    Attack: 150
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bVit,3;
+      bonus bAtkRate,12;
+      bonus2 bSubClass,Class_Normal,5; bonus2 bSubClass,Class_Boss,5;
+      autobonus "{}",1000,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61675; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61676
+    AegisName: Silkwarden_Shawl
+    Name: Silkwarden Shawl
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bVit,2;
+      bonus bMaxHPrate,7;
+      bonus2 bSubEle,Ele_Poison,15;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61677
+    AegisName: Aldrics_Torch
+    Name: Aldric's Torch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 62
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus bStr,2; bonus bInt,2;
+      bonus bAtkRate,4; bonus2 bMagicAtkEle,Ele_Fire,10;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,80;
+      autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61677; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -63004,6 +63131,200 @@ Body:
       bonus bAtkRate,5; bonus bMatkRate,5;
       bonus bMaxHPrate,4;
       autobonus2 "{ bonus2 bHPRegenRate,MaxHp/100,1000; bonus bAtkRate,5; bonus bMatkRate,5; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686751
+    AegisName: Aldrics_Oath_S1
+    Original: Aldrics_Oath
+    Name: Aldric's Oath
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 60000
+    Weight: 1500
+    Attack: 150
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bVit,3;
+      bonus bAtkRate,12;
+      bonus2 bSubClass,Class_Normal,5; bonus2 bSubClass,Class_Boss,5;
+      autobonus "{}",1000,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61675; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686752
+    AegisName: Aldrics_Oath_S2
+    Original: Aldrics_Oath
+    Name: Aldric's Oath
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 60000
+    Weight: 1500
+    Attack: 150
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bVit,3;
+      bonus bAtkRate,12;
+      bonus2 bSubClass,Class_Normal,5; bonus2 bSubClass,Class_Boss,5;
+      autobonus "{}",1000,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61675; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686753
+    AegisName: Aldrics_Oath_S3
+    Original: Aldrics_Oath
+    Name: Aldric's Oath
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 60000
+    Weight: 1500
+    Attack: 150
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bVit,3;
+      bonus bAtkRate,12;
+      bonus2 bSubClass,Class_Normal,5; bonus2 bSubClass,Class_Boss,5;
+      autobonus "{}",1000,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61675; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686754
+    AegisName: Aldrics_Oath_S4
+    Original: Aldrics_Oath
+    Name: Aldric's Oath
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 60000
+    Weight: 1500
+    Attack: 150
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bVit,3;
+      bonus bAtkRate,12;
+      bonus2 bSubClass,Class_Normal,5; bonus2 bSubClass,Class_Boss,5;
+      autobonus "{}",1000,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61675; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686761
+    AegisName: Silkwarden_Shawl_S1
+    Original: Silkwarden_Shawl
+    Name: Silkwarden Shawl
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bVit,2;
+      bonus bMaxHPrate,7;
+      bonus2 bSubEle,Ele_Poison,15;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686762
+    AegisName: Silkwarden_Shawl_S2
+    Original: Silkwarden_Shawl
+    Name: Silkwarden Shawl
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bVit,2;
+      bonus bMaxHPrate,7;
+      bonus2 bSubEle,Ele_Poison,15;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686772
+    AegisName: Aldrics_Torch_S2
+    Original: Aldrics_Torch
+    Name: Aldric's Torch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 62
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus bStr,2; bonus bInt,2;
+      bonus bAtkRate,4; bonus2 bMagicAtkEle,Ele_Fire,10;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,80;
+      autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61677; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -105252,6 +105573,22 @@ Body:
       bonus bInt,4;
       bonus2 bMagicAtkEle,Ele_Poison,12;
       bonus2 bMagicAtkEle,Ele_Water,12;
+  - Id: 73345
+    AegisName: Foil_Cocooned_Knight_Card
+    Name: Foil Cocooned Knight Card
+    Original: Cocooned_Knight_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3;
+      bonus bMaxHPrate,9;
+      autobonus2 "{ bonus2 bSubClass,Class_Normal,30; bonus2 bSubClass,Class_Boss,30; }",60,4000,BF_WEAPON|BF_MAGIC;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

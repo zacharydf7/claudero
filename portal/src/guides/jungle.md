@@ -3,8 +3,8 @@
 A jungle with a war in it, for levels 59 to 63. The Ironhide tribe lives in the west, the Vine Orcs log the southeast, and
 you're worth something to both of them.
 
-You get here from Strangler's Path. The road goes on to the Overgrown Ruins, and a side path leads to the Webwood.
-The south edge of the glade in the middle drops into [the Sinkmire](/guide/sinkmire).
+You get here from Strangler's Path. The road goes on to the Overgrown Ruins, and a side path leads to
+[the Webwood](/guide/webwood). The south edge of the glade in the middle drops into [the Sinkmire](/guide/sinkmire).
 
 ## Blood debt
 

@@ -17128,7 +17128,7 @@ Body:
       - Item: Silver_Robe_
         Rate: 10
       - Item: Sleepmoth_Powder
-        Rate: 3000
+        Rate: 4000
       - Item: Silk_Moth_Card
         Rate: 1
         StealProtected: true
@@ -17163,7 +17163,7 @@ Body:
     AttackMotion: 864
     ClientAttackMotion: 384
     DamageMotion: 430
-    Ai: 04
+    Ai: 03
     Drops:
       - Item: Wing_Of_Fly
         Rate: 1000
@@ -17209,7 +17209,7 @@ Body:
     AttackMotion: 468
     ClientAttackMotion: 216
     DamageMotion: 768
-    Ai: 04
+    Ai: 03
     Drops:
       - Item: Spiderweb
         Rate: 9000
@@ -17222,7 +17222,7 @@ Body:
       - Item: Bark_Shorts
         Rate: 15
       - Item: Venom_Silk
-        Rate: 3000
+        Rate: 4500
       - Item: Webwood_Weaver_Card
         Rate: 1
         StealProtected: true
@@ -17411,6 +17411,8 @@ Body:
         Rate: 175
       - Item: Violet_Jewel
         Rate: 10
+      - Item: Matriarch_Fang
+        Rate: 1000
       - Item: Silk_Matriarch_Card
         Rate: 1
         StealProtected: true
@@ -17460,6 +17462,146 @@ Body:
       - Item: Cocoon_Imp_Card
         Rate: 1
         StealProtected: true
+  # The Webwood's boss, the webs that hold him up, and the one who pulls them (npc/custom/webwood.txt). The Web hangs across
+  # the map's paths. The three objects count hits, and give nothing.
+  - Id: 31731
+    AegisName: A3_COCOONED_KNIGHT
+    Name: Cocooned Knight
+    Level: 66
+    Hp: 420000
+    BaseExp: 9800
+    JobExp: 9400
+    Attack: 215
+    Attack2: 40
+    Defense: 104
+    MagicDefense: 30
+    Str: 84
+    Agi: 30
+    Vit: 60
+    Int: 30
+    Dex: 72
+    Luk: 40
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Medium
+    Race: Undead
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 190
+    AttackDelay: 1600
+    AttackMotion: 864
+    ClientAttackMotion: 300
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Aldrics_Sigil
+        Rate: 10000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 3000
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Venom_Silk
+        Rate: 10000
+      - Item: Cocooned_Knight_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Aldrics_Oath
+        Rate: 150
+  - Id: 31733
+    AegisName: A3_WEAVER_ABOVE
+    Name: The Weaver Above
+    Level: 66
+    Hp: 120000
+    Attack: 190
+    Attack2: 18
+    Defense: 89
+    MagicDefense: 0
+    Str: 2
+    Agi: 38
+    Vit: 41
+    Int: 8
+    Dex: 62
+    Luk: 24
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Insect
+    Element: Poison
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1792
+    AttackMotion: 792
+    ClientAttackMotion: 576
+    DamageMotion: 336
+    Ai: 21
+    Class: Boss
+  - Id: 31730
+    AegisName: A3_WEB
+    Name: Web
+    Level: 62
+    Hp: 9
+    Defense: 62
+    MagicDefense: 10
+    Str: 1
+    Agi: 1
+    Vit: 1
+    Int: 1
+    Dex: 1
+    Luk: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 480
+    Modes:
+      IgnoreMelee: true
+      IgnoreMagic: true
+      IgnoreRanged: true
+      IgnoreMisc: true
+      StatusImmune: true
+      KnockBackImmune: true
+  - Id: 31732
+    AegisName: A3_ANCHOR_WEB
+    Name: Anchor Web
+    Level: 66
+    Hp: 5
+    Defense: 62
+    MagicDefense: 10
+    Str: 1
+    Agi: 1
+    Vit: 1
+    Int: 1
+    Dex: 1
+    Luk: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 480
+    Modes:
+      IgnoreMelee: true
+      IgnoreMagic: true
+      IgnoreRanged: true
+      IgnoreMisc: true
+      StatusImmune: true
+      KnockBackImmune: true
   # The Spider Grotto (npc/custom/act3.txt): its own monsters for levels 63 to 66, the brood that nests
   # beside the Grotto Spiders (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31286

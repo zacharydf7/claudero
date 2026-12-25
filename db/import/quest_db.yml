@@ -869,6 +869,19 @@ Body:
     Title: Six Good Frogs
   - Id: 93038
     Title: What the Mud Took
+  # The Webwood (npc/custom/webwood.txt).
+  - Id: 93039
+    Title: "Cut Loose: The Cocoons"
+  - Id: 93040
+    Title: "Cut Loose: The Trail"
+  - Id: 93041
+    Title: "Cut Loose: The Knight"
+  - Id: 93042
+    Title: Burn It All
+  - Id: 93043
+    Title: Gnat Bites
+  - Id: 93044
+    Title: The Silk Trade
   # Act 4's side quests (npc/custom/act4_side.txt).
   - Id: 94001
     Title: The Hanged of the Heath
@@ -1308,6 +1321,14 @@ Body:
     Title: "The Peacemaker: What Nulla Said"
   - Id: 97052
     Title: "The Peacemaker: What Gaffer Gorl Said"
+  - Id: 97053
+    Title: "Cut Loose: The First Page"
+  - Id: 97054
+    Title: "Cut Loose: The Second Page"
+  - Id: 97055
+    Title: "Cut Loose: The Third Page"
+  - Id: 97056
+    Title: "Cut Loose: The Last Page"
   - Id: 97048
     Title: "A Way Through: The Fifth Ribbon"
   - Id: 97047

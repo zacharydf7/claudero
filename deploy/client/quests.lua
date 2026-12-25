@@ -1770,6 +1770,50 @@ QuestInfoList[93038] = {
 	Summary = "The Sinkmire"
 }
 
+-- The Webwood (npc/custom/webwood.txt)
+QuestInfoList[93039] = {
+	Title = "Cut Loose: The Cocoons",
+	Description = {
+		"Open the six cocoons in the grove west of Squire Dalla (202, 290). They are marked on your minimap. Then return to her."
+	},
+	Summary = "Webwood"
+}
+QuestInfoList[93040] = {
+	Title = "Cut Loose: The Trail",
+	Description = {
+		"Follow Sir Aldric's gear. The first piece is marked on your minimap. Each has a page in it that says where he went next, and your quest log keeps the last one you read."
+	},
+	Summary = "Webwood"
+}
+QuestInfoList[93041] = {
+	Title = "Cut Loose: The Knight",
+	Description = {
+		"Free Sir Aldric in the hollow at the south end of the great glade (320, 120). Cut the three Anchor Webs around him first. Then return to Squire Dalla (202, 290)."
+	},
+	Summary = "Webwood"
+}
+QuestInfoList[93042] = {
+	Title = "Burn It All",
+	Description = {
+		"Burn 15 webs with your Pitch Torch or with Fire attacks, then return to Squire Dalla (202, 290). A burned web is back after 3 minutes."
+	},
+	Summary = "Webwood"
+}
+QuestInfoList[93043] = {
+	Title = "Gnat Bites",
+	Description = {
+		"Stand within 6 cells of a Blood Gnat for 40 seconds in all, around the pond south of Herbalist Mott (110, 113), then return to him. Every 5 seconds more of them notice you."
+	},
+	Summary = "Webwood"
+}
+QuestInfoList[93044] = {
+	Title = "The Silk Trade",
+	Description = {
+		"Bring 20 Venom Silk to Corso (345, 282). The Webwood Weavers drop it. What's in your storage counts."
+	},
+	Summary = "Webwood"
+}
+
 -- Act 4's side quests (npc/custom/act4_side.txt)
 QuestInfoList[94001] = {
 	Title = "The Hanged of the Heath",
@@ -3210,6 +3254,34 @@ QuestInfoList[97052] = {
 		"- Nobody told us the trees had names. You'd think somebody would have said."
 	},
 	Summary = "Deep Jungle"
+}
+QuestInfoList[97053] = {
+	Title = "Cut Loose: The First Page",
+	Description = {
+		"\"Page 1. Dalla says leave word, so I am leaving word. The road runs south from here and opens into a great glade. I shall begin at its northwest corner. Morale excellent.\""
+	},
+	Summary = "Webwood"
+}
+QuestInfoList[97054] = {
+	Title = "Cut Loose: The Second Page",
+	Description = {
+		"\"Page 2. Shield is stuck to a tree. Have left it with the tree. Just west of here a way goes north. Have gone up it, past the narrowest place. Morale good.\""
+	},
+	Summary = "Webwood"
+}
+QuestInfoList[97055] = {
+	Title = "Cut Loose: The Third Page",
+	Description = {
+		"\"Page 3. Dead end, of course. Going back to where that way began, and then a little way west. When I stop, something else stops a moment later. Morale adequate.\""
+	},
+	Summary = "Webwood"
+}
+QuestInfoList[97056] = {
+	Title = "Cut Loose: The Last Page",
+	Description = {
+		"\"Page 4. Took my helmet off to hear better. Wish I had not. She lives in the trees above the hollow, at the south end of the great glade. I can see strings. Morale\""
+	},
+	Summary = "Webwood"
 }
 QuestInfoList[98001] = {
 	Title = "The Under-Gardener: The Packet",

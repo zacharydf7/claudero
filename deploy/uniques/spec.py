@@ -2667,6 +2667,33 @@ for (.@i = 0; .@i < .@n; .@i++)
          'autobonus2 "{ bonus2 bHPRegenRate,MaxHp/100,1000; bonus bAtkRate,5; bonus bMatkRate,5; }",100,5000,'
          'BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";'),
     ], [(1, 900, 1800), (3, 12, 24), (6, 12, 24)], exclusive=True, look=18660),
+    # The Cocooned Knight drops the sword in the Webwood (npc/custom/webwood.txt), and Squire Dalla makes it. Corso sews the
+    # shawl, and the torch is Dalla's thanks for Burn It All.
+    Unique(61675, "Aldric's Oath", 1129, 66, [], 'Never turn your back on a crowd. Never turn your back at all.', [
+        ('STR +3, VIT +3', 'bonus bStr,3; bonus bVit,3;'),
+        ('ATK +12%', 'bonus bAtkRate,12;'),
+        ('Damage taken from monsters -5%', 'bonus2 bSubClass,Class_Normal,5; bonus2 bSubClass,Class_Boss,5;'),
+        ('Physical hits on a monster: ATK +3% for 3 seconds for each monster within 4 cells of you, up to +18%',
+         'autobonus "{}",1000,1,BF_WEAPON,EVENT;'),
+    ], [(3, 12, 24), (17, 60, 120), (5, 12, 24)],
+        event='if (getunittype(@hittarget) != BL_MOB)\n'
+              '\tend;\n'
+              'getmapxy .@map$, .@x, .@y, BL_PC;\n'
+              '@oathcrowd = min(18, 3 * callfunc("F_UniqueFoes", .@x, .@y, 4, 6, 0, .@gid));\n'
+              'bonus_script "{ bonus bAtkRate,@oathcrowd; }", 3, 1|8|1024, 1;',
+        exclusive=True, stats={'Attack': 140}),
+    Unique(61676, 'Silkwarden Shawl', 2503, 62, [], 'It was spun for somebody else. Several somebodies.', [
+        ('AGI +2, VIT +2', 'bonus bAgi,2; bonus bVit,2;'),
+        ('Max HP +7%', 'bonus bMaxHPrate,7;'),
+        ('Damage taken from Poison attacks -15%', 'bonus2 bSubEle,Ele_Poison,15;'),
+        ("The Webwood's webs don't slow you", None),
+    ], [(1, 900, 1800), (5, 12, 24), (21, 10, 16)], exclusive=True),
+    Unique(61677, "Aldric's Torch", 2607, 62, [], 'For luck. Not to be lit by squires.', [
+        ('STR +2, INT +2', 'bonus bStr,2; bonus bInt,2;'),
+        ('ATK +4%, Fire magic damage +10%', 'bonus bAtkRate,4; bonus2 bMagicAtkEle,Ele_Fire,10;'),
+        ('Physical attacks have an 8% chance to cast Fire Bolt level 5', 'bonus3 bAutoSpell,"MG_FIREBOLT",5,80;'),
+        ("Your hits burn the Webwood's webs, as Fire does", 'autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+    ], [(3, 12, 24), (6, 12, 24), (1, 900, 1800)], event='callfunc "F_AldricsTorch";', exclusive=True),
     # The Mire Hag drops the staff in the Sinkmire (npc/custom/sinkmire.txt), and Benno makes it. The boots are his thanks for
     # What the Mud Took.
     Unique(61673, 'Mirestaff', 1610, 67, [], 'Stir it into anything. Then don\'t drink it.', [
