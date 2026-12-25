@@ -1,5 +1,6 @@
 import type { Database, DbItem } from "./database.ts";
 import type { ItemUses } from "./items.ts";
+import { LOCKER_GEAR, LOCKER_HOLDS, stackKind, takesMoreOf } from "./lockers.ts";
 import type { ItemStack, RestockEntry } from "./store.ts";
 
 /** The item types that don't stack, which Restock lists leave out, as npc/custom/stash.txt does. */
@@ -42,18 +43,15 @@ export function restockPurchases(database: Database, uses: ItemUses, list: Resto
   });
 }
 
-/** The bits of LOCKER_KINDS that items that stack can have: Cards, Consumables, and Materials and loot. */
-export const RESTOCK_KINDS = 0b111;
-/** The types of the items that stack which F_LockerKind (npc/custom/lockers.txt) calls Consumables. */
-const SUPPLY_TYPES = new Set(["Healing", "Usable", "Delayconsume", "Cash", "Ammo"]);
+/** The bits of LOCKER_KINDS that let a locker take items that stack. */
+export const RESTOCK_KINDS = (1 << LOCKER_GEAR) - 1 | 1 << LOCKER_HOLDS;
 
 /** The stacks Restock can take from, as F_Restock (npc/custom/stash.txt) does: Kafra storage, and in each of
  * `lockers` the items that stack of the kinds its rules take. */
 export function restockSources(database: Database, storage: ItemStack[],
   lockers: { kinds: number; stored: ItemStack[] }[]) {
-  const kind = (type: string | undefined) => (type === "Card" ? 0 : SUPPLY_TYPES.has(type ?? "") ? 1 : 2);
   return [...storage, ...lockers.flatMap((locker) => locker.stored.filter((stack) => restockable(database, stack.itemId)
-    && locker.kinds & (1 << kind(database.item.get(stack.itemId)?.type))))];
+    && takesMoreOf(locker.kinds, stackKind(stack.itemId, database.item.get(stack.itemId)?.type))))];
 }
 
 /** The items the Restock card offers to add: the stackable ones in the bag or in `storage`, the stacks Restock can take

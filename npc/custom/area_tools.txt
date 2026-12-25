@@ -328,6 +328,16 @@ function	script	F_Alive	{
 	return .@unit[UMOB_HP] > 0;
 }
 
+// F_SpotMarks "<name>", <count>, <bits>, <mark>, <color>: marks on the attached player's minimap each of the NPCs
+// <name>0, <name>1 and so on whose bit is set, and takes the other marks away. They use the mark IDs from <mark> up.
+function	script	F_SpotMarks	{
+	for (.@k = 0; .@k < getarg(1); .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, getarg(0) + .@k;
+		viewpoint getarg(2) & 1 << .@k ? 1 : 2, .@x, .@y, getarg(3) + .@k, getarg(4);
+	}
+	return;
+}
+
 // F_AllyPower <ally>, <level>, <Max HP>, <attack>: gives an ally (F_UniqueSummon) that strength. The attack is a whole
 // swing, as in $@RefAtk[], STR and level included, and the ally keeps dealing its own STR plus its spawn level, so its
 // weapon ATK is the rest.

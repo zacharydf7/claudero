@@ -809,21 +809,25 @@ function	script	F_WasteMarks	{
 }
 
 // F_WasteKill (a kill hook, killhook.txt): in the Tempest, Storm Feathers and a Sun Coin for 30 kills (@storm is the
-// one @stormkills counts for), and what the Tempest Drake pays.
+// one @stormkills counts for), and what the Tempest Drake pays. Gale Hounds and Sky Drakes carry Storm Feathers all the
+// time, and Feathers in the Storm doesn't mind a high level.
 function	script	F_WasteKill	{
+	if (strcharinfo(3) != "a2_fild03")
+		return;
 	.@end = getvariableofnpc(.StormEnd, "Wastes");
-	if (!.@end || strcharinfo(3) != "a2_fild03")
+	.@chance = (getarg(0) == 31212 || getarg(0) == 31215) ? 10 : .@end ? 5 : 0;
+	if (!.@chance)
 		return;
 	if (getarg(0) == 31219)
 		set getvariableofnpc(.DrakeDown, "Wastes"), true;
 	for (.@i = 0; .@i < getarg(5); .@i++) {
 		attachrid getelementofarray(getarg(4), .@i);
-		if (@storm != .@end) {
+		if (.@end && @storm != .@end) {
 			@storm = .@end;
 			@stormkills = 0;
 		}
-		@stormkills++;
-		.@coins = (@stormkills == 30) + (getarg(0) == 31219 ? 3 : 0);
+		@stormkills += .@end > 0;
+		.@coins = (.@end && @stormkills == 30) + (getarg(0) == 31219 ? 3 : 0);
 		if (.@coins) {
 			if (checkweight(60594, .@coins)) {
 				getitem 60594, .@coins;	// Sun Coin
@@ -833,14 +837,16 @@ function	script	F_WasteKill	{
 				dispbottom "The storm left you Sun Coins, but you don't have room to carry them.", 0xFFD27F;
 			}
 		}
-		if (@stormkills < 30 && @stormkills % 5 == 0)
+		if (.@end && @stormkills < 30 && @stormkills % 5 == 0)
 			showscript "Storm kills: " + @stormkills + " of 30", getcharid(3), SELF;
-		if (rand(100) >= 5 || rand(100) >= callfunc("F_OverLevel", BaseLevel - getarg(6)))
+		if (rand(100) >= .@chance)
+			continue;
+		if (checkquest(92047) != 1 && rand(100) >= callfunc("F_OverLevel", BaseLevel - getarg(6)))
 			continue;
 		if (checkweight(60634, 1))
 			getitem 60634, 1;	// Storm Feather
 		else
-			dispbottom "A feather comes down out of the storm, but you don't have room for it.", 0xD8C9A3;
+			dispbottom "There's a Storm Feather, but you don't have room for it.", 0xD8C9A3;
 	}
 	return;
 }
@@ -935,7 +941,7 @@ a2_fild03,288,66,4	script	Captain Zenna#ww	4_F_SWORDMAN,{
 		next;
 		mes "[Captain Zenna]";
 		mes "And if the vane's restless, stay a while. A ^CC0000tempest^000000's worth the bruises. Everything drops " +
-			"more in one, and there are ^0000FFStorm Feathers^000000 and a drake that only come with it.";
+			"more in one, there are ^0000FFStorm Feathers^000000 everywhere, and there's a drake that only comes with it.";
 		close;
 	case 4:
 		mes "[Captain Zenna]";
@@ -1068,14 +1074,15 @@ S_Roll:
 S_Feathers:
 	mes "[Captain Zenna]";
 	if (checkquest(92047) == 1) {
-		mes "^0000FF10 Storm Feathers^000000. You have " + F_Have(60634) + ", counting what's in storage. They only " +
-			"come down in a ^CC0000tempest^000000, and anything can be carrying one. The vane tells you when to come " +
-			"back.";
+		mes "^0000FF10 Storm Feathers^000000. You have " + F_Have(60634) + ", counting what's in storage. ^0000FFGale " +
+			"Hounds^000000 and ^0000FFSky Drakes^000000 always have a few stuck to them. In a ^CC0000tempest^000000, " +
+			"anything can be carrying one.";
 		close;
 	}
 	mes "Do you know what a sail's made of? Cloth. Do you know what a ^0000FFgood^000000 sail's made of?";
 	mes "Neither do most people. When a ^CC0000tempest^000000 comes over, feathers come down with it, and nobody's " +
-		"ever seen the bird. Bring me ^0000FFten^000000, and I'll make you a cape that makes the wind ask before it " +
+		"ever seen the bird. The ^0000FFGale Hounds^000000 and ^0000FFSky Drakes^000000 have them stuck to " +
+		"their backs for days. Bring me ^0000FFten^000000, and I'll make you a cape that makes the wind ask before it " +
 		"pushes you.";
 	next;
 	if (select("Ten feathers it is:Not now") == 2)
@@ -1083,7 +1090,8 @@ S_Feathers:
 	setquest 92047;
 	questinfo_refresh;
 	mes "[Captain Zenna]";
-	mes "Look at the vane before you set out. ^0000FFRestless^000000 means half an hour.";
+	mes "You don't have to wait for a ^CC0000tempest^000000. But if the vane's ^0000FFrestless^000000, there's one " +
+		"coming inside half an hour.";
 	close;
 
 OnInit:

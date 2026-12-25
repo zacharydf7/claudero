@@ -17,6 +17,7 @@ import { loadCrafting, type CraftingData } from "../src/crafting.ts";
 import type { HuntData } from "../src/hunt.ts";
 import { loadGarden } from "../src/garden.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
+import { LOCKER_HOLDS, LOCKER_KINDS, stackKind } from "../src/lockers.ts";
 import { loadLooks } from "../src/looks.ts";
 import { loadAtlas } from "../src/atlas.ts";
 import type { RelicInstance } from "../src/relics.ts";
@@ -2606,14 +2607,23 @@ test("character_ShouldOfferToRepairAllOfIt_WhenGivenBrokenGear", async () => {
     /Repair broken gear<\/span>\s*<span class="muted">Waiting for/);
 });
 
+test("stackKind_ShouldGiveTheLockersKind_WhenGivenEachKindOfItemThatStacks", () => {
+  // A Red Potion, an Arrow, a Poring Card, a Weapon Shard, a Bronze Key and a Jellopy.
+  for (const [id, type, kind] of [[501, "Healing", "Consumables"], [1750, "Ammo", "Ammo"], [4001, "Card", "Cards"],
+    [60001, "Etc", "Crafting materials"], [60022, "Etc", "Keys, tokens and relics"],
+    [909, "Etc", "Monster loot"]] as const) {
+    assert.equal(LOCKER_KINDS[stackKind(id, type)], kind);
+  }
+});
+
 test("character_ShouldCountTheLockersRestockTakesFrom_WhenTheAccountHasLockers", async () => {
   const { get, signIn, store } = setup();
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];
   store.restocks.set(150000, [{ itemId: 909, amount: 50 }]);
   store.storages.set(2000000, [{ ...STACK, amount: 100 }]);
-  // Locker 1 takes Materials and loot, such as Jellopy; Locker 2 takes only cards, so Restock passes it by.
-  store.lockers.set(2000000, [{ id: 5, name: "Loot", slots: 100, kinds: 0b100 },
-    { id: 6, name: "Cards", slots: 100, kinds: 0b1 }]);
+  // Locker 1 takes anything it holds, such as Jellopy; Locker 2 takes only cards, so Restock passes its Jellopy by.
+  store.lockers.set(2000000, [{ id: 5, name: "Loot", slots: 100, kinds: 1 << LOCKER_HOLDS },
+    { id: 6, name: "Cards", slots: 100, kinds: 0b100 }]);
   store.storageTabs.set(2000000, [[], [], [], [], [{ ...STACK, amount: 20 }],
     [{ ...STACK, amount: 1000 }, { ...STACK, itemId: 4001, amount: 3 }]]);
   const body = await (await get("/characters/150000", await signIn())).text();
@@ -2815,14 +2825,16 @@ test("storage_ShouldShowALockersSettings_WhenGivenItsTab", async () => {
   const { get, signIn, store } = setup();
   store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, charId: 150001, name: "Kestrel",
     online: false, accountId: 2000000 }];
-  store.lockers.set(2000000, [{ id: 5, name: "Potions", slots: 100, kinds: 0b10 },
-    { id: 6, name: "Cards", slots: 200, kinds: 0b11 }]);
+  store.lockers.set(2000000, [{ id: 5, name: "Potions", slots: 100, kinds: 1 << LOCKER_HOLDS | 0b1 },
+    { id: 6, name: "Cards", slots: 200, kinds: 1 << LOCKER_HOLDS | 0b101 }]);
   store.storageTabs.set(2000000, [[], [], [], [], [], [STACK, { ...STACK, itemId: 4001 }]]);
   const body = await (await get("/storage?tab=6", await signIn())).text();
   assert.match(body, /<h2>Cards<\/h2>[^]*2 of 200 slots used/);
-  assert.match(body, /name="kind-0" value="1" checked> Cards\s*<\/label>/);
-  assert.match(body, /name="kind-1" value="1" checked> Consumables <span class="muted">\(Potions gets them first, except what\s+this locker already holds\)<\/span>/);
-  assert.match(body, /name="kind-2" value="1"> Materials and loot/);
+  assert.match(body, /name="kind-2" value="1" checked> Cards\s*<\/label>/);
+  assert.match(body, /name="kind-0" value="1" checked> Consumables <span class="muted">\(Potions gets them first, except what\s+this locker already holds\)<\/span>/);
+  assert.match(body, /name="kind-3" value="1"> Crafting materials/);
+  // Both lockers take what they hold, and neither gets it before the other.
+  assert.match(body, /value="1" checked> Anything it already holds<\/label>/);
   assert.match(body, /<option value="150000">Suyin\s+\(1,234,567 zeny\)<\/option><option value="150001">Kestrel/);
   assert.match(body, /Add 100 slots for 2,000,000 zeny/);
 });
@@ -2884,7 +2896,7 @@ test("storage_ShouldTakeBackAWaitingLockerChange_WhenItsCharacterIsOffline", asy
     online: false, accountId: 2000000 }];
   store.lockers.set(2000000, [{ id: 5, name: "Locker 1", slots: 100, kinds: 0 }]);
   await store.addWebRequest(2000000, 150001, "LockerGrow", "5,100");
-  await store.addWebRequest(2000000, 0, "LockerKinds", "5,1");
+  await store.addWebRequest(2000000, 0, "LockerKinds", "5,4");
   const body = await (await get("/storage?tab=5", cookie)).text();
   assert.match(body, /Add 100 slots to Locker 1 for 1,000,000 zeny from Kestrel<\/span>\s*<span class="muted">Waiting for Kestrel to log in\./);
   assert.match(body, /Have Quick Stash put Cards in Locker 1<\/span>\s*<span class="muted">Sent: the game applies it/);
@@ -2897,7 +2909,7 @@ test("storage_ShouldTakeBackAWaitingLockerChange_WhenItsCharacterIsOffline", asy
 test("storage_ShouldShowTheGardenChestWithoutALockersSettings_WhenGivenAnOpenGarden", async () => {
   const { store, get, post, signIn } = setup();
   const cookie = await signIn();
-  store.lockers.set(2000000, [{ id: 10, name: "Garden Chest", slots: 100, kinds: 6 }]);
+  store.lockers.set(2000000, [{ id: 10, name: "Garden Chest", slots: 100, kinds: 1 << LOCKER_HOLDS }]);
   const body = await (await get("/storage?tab=10", cookie)).text();
   assert.match(body, /harvests\s+go here/);
   assert.match(body, /Buy a locker<\/a>/);

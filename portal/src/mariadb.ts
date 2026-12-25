@@ -524,13 +524,13 @@ export class MariaDbStore implements Store {
     const ids = [...Array.from({ length: LAST_LOCKER - FIRST_LOCKER + 1 }, (_, i) => FIRST_LOCKER + i), GARDEN_CHEST];
     const [[numbers], [names]] = await Promise.all([
       this.pool.query<RowDataPacket[]>("SELECT `key`, value FROM acc_reg_num WHERE account_id = ? AND `index` = 0 "
-        + "AND `key` IN (?)", [accountId, ids.flatMap((id) => [`#LockerSlots${id}`, `#LockerKinds${id}`])]),
+        + "AND `key` IN (?)", [accountId, ids.flatMap((id) => [`#LockerSlots${id}`, `#LockerTakes${id}`])]),
       this.pool.query<RowDataPacket[]>("SELECT `key`, value FROM acc_reg_str WHERE account_id = ? AND `index` = 0 "
         + "AND `key` IN (?)", [accountId, ids.map((id) => `#LockerName${id}$`)])]);
     const value = new Map<string, string>([...numbers, ...names].map((row) => [row.key, String(row.value)]));
     return ids.filter((id) => Number(value.get(`#LockerSlots${id}`) ?? 0) > 0).map((id) => ({ id,
       name: value.get(`#LockerName${id}$`) ?? lockerDefaultName(id), slots: Number(value.get(`#LockerSlots${id}`)),
-      kinds: Number(value.get(`#LockerKinds${id}`) ?? 0) }));
+      kinds: Number(value.get(`#LockerTakes${id}`) ?? 0) }));
   }
 
   // npc/custom/consign.txt creates consign, consign_sale and consign_stall.

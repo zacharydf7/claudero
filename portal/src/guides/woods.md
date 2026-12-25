@@ -59,11 +59,12 @@ Each one can be done once on each character, and the first time on your account 
   appearing to anyone on your account.
 - **The Woodsman's Axe**, from a ghost at his cabin in the west: take his axe back from the Lost Woodsmen and cut down
   20 Withered Willows, around his cabin or in the Hangman's Grove, for the Woodsman's Hatchet (+10% damage against Plants).
-- **Follow the Candles**, from the hermit: follow five candle paths to their end. Afterward his Lantern of the Lost
-  costs half.
+- **Follow the Candles**, from the hermit: your minimap marks five places where candles light when you walk up. Follow
+  each path to its end within 16 seconds. Afterward his Lantern of the Lost costs half.
 - **Lantern Hunt**, from a ghost-hunter by the south entrance: beat 5 Lantern Ghosts, then a Possessed elite after all
   of its Wisps, for a Costume Ghost-Hunter's Coat and 10 Holy Water.
-- **Ride at Midnight**, from a stablehand by the north entrance: beat the Headless Horseman during a Witching Hour, for
-  the Rider's Spur (AGI +1, and 3% faster in the Haunted Woods).
+- **Ride at Midnight**, from a stablehand by the north entrance: pull the old bell rope south of him and beat the
+  Headless Horseman it calls, or beat him during a Witching Hour, for the Rider's Spur (AGI +1, and 3% faster in the
+  Haunted Woods). Only the first Horseman you call drops anything.
 - **Gourd Gathering**, from a farmer by the east entrance: bring 15 Haunted Gourds from the Pumpkin Wraiths and
   Jack-o'-Lurkers, for a Costume Carved Pumpkin.

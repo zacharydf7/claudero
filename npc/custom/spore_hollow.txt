@@ -343,6 +343,7 @@ OnPCLoadMapEvent:
 	if (strcharinfo(3) != .Map$)
 		end;
 	callfunc "F_HollowLanterns";
+	callfunc "F_PainterCaps";
 	callsub S_Calm;
 	// Changing maps shows every NPC again, so hide the patches this player has picked this bloom.
 	if (.BloomEnd && HollowBloom == .BloomEnd) {
@@ -623,23 +624,12 @@ a1_fild02,1,1,4	duplicate(Fairy Ring#sh)	Giant Puffball#sh	1084
 	getitem 60352, rand(1, 3);
 	cloakonnpcself strnpcinfo(0);
 	callfunc "F_BloomCount", .@bit, 0;
-	// Bloom Chaser counts each bloom once, whatever the player does in between.
-	if (checkquest(91047) == 1 && A1BloomLast != .@bloom && A1Blooms < 3) {
-		A1BloomLast = .@bloom;
-		A1Blooms++;
-		questinfo_refresh;
-		dispbottom "Bloom Chaser: " + A1Blooms + " of 3 blooms.", 0x66DDBB;
-	}
 	end;
 
 OnInit:
 	if (strnpcinfo(2) == "")
 		end;
 	disablenpc strnpcinfo(0);
-	// Bloom Chaser needs one patch from each bloom.
-	.@bloom$ = "getvariableofnpc(.BloomEnd, \"SporeHollow\")";
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91047) == 1 && A1Blooms < 3 && " + .@bloom$ +
-		" && A1BloomLast != " + .@bloom$;
 	end;
 }
 a1_fild02,164,260,4	duplicate(GlowcapPatch)	Glowcaps#sh0	1085
@@ -1217,8 +1207,50 @@ OnInit:
 	end;
 }
 
-// Bloom Chaser. The patches count the blooms in A1Blooms (GlowcapPatch), and the painting hangs in the Market
-// Square (market.txt) once the quest's bit of #HollowLegacy is set.
+// Bloom Chaser. Three patches of Glowcaps near the Painter light up for whoever sits still beside them. A1Blooms has a
+// bit for each one watched, and the painting hangs in the Market Square (market.txt) once the quest's bit of
+// #HollowLegacy is set.
+
+// F_PainterCaps: shows the attached player the patches they still have to watch.
+function	script	F_PainterCaps	{
+	for (.@i = 0; .@i < 3; .@i++) {
+		if (checkquest(91047) == 1 && !(A1Blooms & 1 << .@i))
+			cloakoffnpcself "Sleeping Glowcaps#sh" + .@i;
+		else
+			cloakonnpcself "Sleeping Glowcaps#sh" + .@i;
+	}
+	return;
+}
+
+a1_fild02,168,256,4	script	Sleeping Glowcaps#sh0	1085,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91047) != 1 || A1Blooms & 1 << .@k)
+		end;
+	dispbottom "You sit down beside the caps, and keep still.", 0x66DDBB;
+	progressbar "66DDBB", 4;
+	A1Blooms |= 1 << .@k;
+	specialeffect EF_HEAL2, SELF;
+	callfunc "F_PainterCaps";
+	questinfo_refresh;
+	setarray .@light$, "They forget you're there, and they light up, one after another. They're green at the edges.",
+		"They light up all at once. There's gold in the middle of every cap.",
+		"The light gets stronger, and then weaker, and then stronger again. It's breathing.";
+	dispbottom .@light$[.@k], 0x66DDBB;
+	.@seen = callfunc("F_BitCount", A1Blooms);
+	showscript "Glowcaps watched: " + .@seen + " of 3", getcharid(3), SELF;
+	if (.@seen == 3)
+		dispbottom "That's all three. The Painter will want to hear about it.", 0x66DDBB;
+	end;
+
+OnInit:
+	cloakonnpc strnpcinfo(0);
+	questinfo QTYPE_CLICKME, QMARK_PURPLE,
+		"checkquest(91047) == 1 && !(A1Blooms & " + (1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
+}
+a1_fild02,213,240,4	duplicate(Sleeping Glowcaps#sh0)	Sleeping Glowcaps#sh1	1085
+a1_fild02,255,262,4	duplicate(Sleeping Glowcaps#sh0)	Sleeping Glowcaps#sh2	1085
+
 a1_fild02,222,310,4	script	Painter	4_F_02,{
 	mes "[Painter]";
 	if (checkquest(91047) == -1 && !callfunc("F_HollowSide")) {
@@ -1228,18 +1260,20 @@ a1_fild02,222,310,4	script	Painter	4_F_02,{
 	switch (checkquest(91047)) {
 	case -1:
 		mes "I've painted the Hollow in bloom eleven times, and it's never right. The light won't hold still.";
-		mes "Be my eyes. Every hour, on the hour, it blooms. See three blooms, pick at least one patch of " +
-			"Glowcaps in each, and tell me what the light was doing.";
+		mes "Be my eyes. The caps don't only light up on the hour. Sit down beside a patch and keep still, and it " +
+			"forgets you're there. There are three good ones near here. Tell me what the light does in each.";
 		next;
 		if (select("I'll watch them:Not now") == 2)
 			close;
 		setquest 91047;
+		callfunc "F_PainterCaps";
 		mes "[Painter]";
 		mes "Don't rush it. Nobody ever painted anything good in a hurry.";
 		close;
 	case 1:
-		if (A1Blooms < 3) {
-			mes A1Blooms + " of 3 blooms. It blooms on the hour, for fifteen minutes. Pick something while you're there.";
+		if (A1Blooms != 7) {
+			mes callfunc("F_BitCount", A1Blooms) + " of 3 patches. They're on your minimap. Sit down, keep still, and " +
+				"don't let anything bite you.";
 			close;
 		}
 		callfunc "F_SideDone", 91047, "#HollowLegacy", 64, 500, "Bloom Chaser";
@@ -1257,6 +1291,6 @@ a1_fild02,222,310,4	script	Painter	4_F_02,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91047) == -1 && F_HollowSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91047) == 1 && A1Blooms >= 3";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91047) == 1 && A1Blooms == 7";
 	end;
 }

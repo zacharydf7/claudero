@@ -224,25 +224,26 @@ a1_fild04,42,220,4	script	Woods Hermit	4_M_EINOLD,{
 	}
 	close;
 
-// S_Candles: Follow the Candles, a side quest. The candle paths count in WoodsScares' S_Candles.
-// The candles stay unmarked: they only light close by, and following them is the quest.
+// S_Candles: Follow the Candles, a side quest. The candles light for whoever walks up to one of five marked places
+// (#hwlight0 to 4), and the paths count in WoodsScares' S_Candles.
 S_Candles:
 	mes "[Woods Hermit]";
 	switch (checkquest(91050)) {
 	case -1:
 		mes "The candles? Everyone sees them. Most people run. I've always wanted to know where they go.";
-		mes "Next time the candlelight leads you somewhere, follow it to the end, whatever's waiting. Do it five times " +
-			"and tell me what you found. Then I'll know how the lantern is meant to burn.";
+		mes "I know five places near here where they light for anybody who walks up. Go to each one, follow the light to " +
+			"its end, whatever's waiting, and tell me what you found. Then I'll know how the lantern is meant to burn.";
 		next;
 		if (select("I'll follow them:Not now") == 2)
 			return;
 		setquest 91050;
+		callfunc "F_CandleMarks";
 		mes "[Woods Hermit]";
 		mes "They don't wait long. Walk quickly.";
 		return;
 	case 1:
-		if (A1Candles < 5) {
-			mes A1Candles + " of 5 followed. Walk to the last candle while it still burns.";
+		if (A1Candles != 31) {
+			mes callfunc("F_BitCount", A1Candles) + " of 5 followed. Walk to the last candle while it still burns.";
 			return;
 		}
 		callfunc "F_SideDone", 91050, "#WoodsLegacy", 4, 100, "Follow the Candles";
@@ -287,7 +288,7 @@ OnInit:
 	setarray .Recipe$, "60026 1 7220 40 60030 15", "60026 1 60025 60 60028 20", "60026 2 7220 30 60029 15 60027 10",
 		"60026 3 7220 60 60027 15 60031 5";
 	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91050) == -1";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91050) == 1 && A1Candles >= 5";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91050) == 1 && A1Candles == 31";
 	end;
 }
 -	shop	Woods Hermit#shop	-1,60032:-1,60033:-1,60034:-1
@@ -523,6 +524,7 @@ OnInit:
 OnPCLoadMapEvent:
 	if (strcharinfo(3) != .Map$)
 		end;
+	callfunc "F_CandleMarks";
 	if (getvariableofnpc(.Active, "WitchingHour"))
 		playBGM getvariableofnpc(.EventBGM$, "WitchingHour");
 	if (@woodsscare)
@@ -539,11 +541,7 @@ OnScare:
 	callsub S_Next;
 	if (Hp == 0)
 		end;
-	// Following the candles for the hermit, every other scare is a candle path.
-	.@pick = rand(6);
-	if (checkquest(91050) == 1 && A1Candles < 5 && rand(2))
-		.@pick = 5;
-	switch (.@pick) {
+	switch (rand(6)) {
 	case 1:
 		callsub S_Apparition;
 		break;
@@ -562,6 +560,11 @@ OnScare:
 	default:
 		callsub S_Whisper;
 	}
+	end;
+
+// OnLight: the attached player walked up to a place where the candles light for Follow the Candles, @lightspot.
+OnLight:
+	callsub S_Candles, @lightspot;
 	end;
 
 // S_Next: the attached player's next scare.
@@ -643,11 +646,15 @@ S_HungryChest:
 	cloakonnpcself "Old Chest#hw";
 	return;
 
-// S_Candles: five candles in a line lead away from the player for 16 seconds, and one time in five a cache waits at
-// the end for 30 seconds. Reaching the last candle while they burn counts for Follow the Candles (A1Candles).
+// S_Candles {<place>}: five candles in a line lead away from the player for 16 seconds, and one time in five a cache
+// waits at the end for 30 seconds. Reaching the last candle while they burn counts for Follow the Candles: A1Candles
+// has a bit for each of the hermit's five places, and a path that came on its own counts for the first one still left.
 S_Candles:
 	if (gettimetick(2) < .CandleBusy) {
-		callsub S_Whisper;
+		if (getarg(0, -1) < 0)
+			callsub S_Whisper;
+		else
+			dispbottom "The candles are leading somebody already. Step away, and come back in half a minute.", 0xAAAAAA;
 		return;
 	}
 	getmapxy(.@m$, .@px, .@py, BL_PC);
@@ -668,8 +675,8 @@ S_Candles:
 		return;
 	}
 	// The candles and cache are shared, so no other path starts until this one's candles, and its cache if it has one,
-	// are gone.
-	.@cache = rand(5) == 0;
+	// are gone. Whoever has the quest can light them at will, so theirs never lead to a cache.
+	.@cache = checkquest(91050) != 1 && rand(5) == 0;
 	.CandleBusy = gettimetick(2) + (.@cache ? 31 : 18);
 	for (.@k = 1; .@k <= 5; .@k++)
 		movenpc "Candle#hw" + .@k, .@px + .@dx[.@dir] * 3 * .@k, .@py + .@dy[.@dir] * 3 * .@k;
@@ -689,11 +696,18 @@ S_Candles:
 		if (strcharinfo(3) != .Map$)
 			break;
 		getmapxy(.@m$, .@x, .@y, BL_PC);
-		if (!.@followed && checkquest(91050) == 1 && A1Candles < 5 && distance(.@x, .@y, .@ex, .@ey) <= 2) {
+		if (!.@followed && checkquest(91050) == 1 && A1Candles != 31 && distance(.@x, .@y, .@ex, .@ey) <= 2) {
 			.@followed = 1;
-			A1Candles++;
+			.@place = getarg(0, 0);
+			while (A1Candles & 1 << .@place)
+				.@place = (.@place + 1) % 5;
+			A1Candles |= 1 << .@place;
 			questinfo_refresh;
-			dispbottom "You followed the candles to their end. " + A1Candles + " of 5.", 0xB0A0FF;
+			callfunc "F_CandleMarks";
+			.@done = callfunc("F_BitCount", A1Candles);
+			showscript "Candles followed: " + .@done + " of 5", getcharid(3), SELF;
+			dispbottom .@done < 5 ? "You followed the candles to their end. They don't lead anywhere." :
+				"That's all five followed to the end, and none of them led anywhere. The hermit will want to hear about it.", 0xB0A0FF;
 		}
 	}
 	if (.@cache) {
@@ -739,6 +753,27 @@ a1_fild04,1,1,0	duplicate(Candle#hw1)	Candle#hw3	HIDDEN_NPC
 a1_fild04,1,1,0	duplicate(Candle#hw1)	Candle#hw4	HIDDEN_NPC
 a1_fild04,1,1,0	duplicate(Candle#hw1)	Candle#hw5	HIDDEN_NPC
 
+// The five places where the candles light for Follow the Candles, all within a short walk of the hermit
+a1_fild04,60,230,0	script	#hwlight0	HIDDEN_WARP_NPC,3,3,{
+OnTouch:
+	.@place = atoi(charat(strnpcinfo(2), 7));
+	if (checkquest(91050) != 1 || A1Candles & 1 << .@place)
+		end;
+	@lightspot = .@place;
+	doevent "WoodsScares::OnLight";
+	end;
+}
+a1_fild04,92,226,0	duplicate(#hwlight0)	#hwlight1	HIDDEN_WARP_NPC,3,3
+a1_fild04,80,204,0	duplicate(#hwlight0)	#hwlight2	HIDDEN_WARP_NPC,3,3
+a1_fild04,80,148,0	duplicate(#hwlight0)	#hwlight3	HIDDEN_WARP_NPC,3,3
+a1_fild04,80,106,0	duplicate(#hwlight0)	#hwlight4	HIDDEN_WARP_NPC,3,3
+
+// F_CandleMarks: marks the places the attached player still has to follow the candles from.
+function	script	F_CandleMarks	{
+	callfunc "F_SpotMarks", "#hwlight", 5, checkquest(91050) == 1 ? ~A1Candles : 0, 464, 0xFFB347;
+	return;
+}
+
 // The candle path's cache: Ectoplasm and two of one of the woods' consumables, and now and then a Bronze Chest Key.
 a1_fild04,1,1,4	script	Candle Cache#hw	4_WOODBOX,{
 	if (getcharid(3) != getvariableofnpc(.CacheFor, "WoodsScares")
@@ -772,12 +807,19 @@ OnInit:
 // has the quest. A Weeping Maiden has a 5% chance to give back one of the child's keepsakes still missing (The
 // Weeping Mother). A quest drop can't do it: quest_db.yml keeps one drop for each monster. A1WoodsHunt keeps the
 // other two, a bit each: 1 for a Possessed elite beaten after every Wisp it shed (Lantern Hunt), and 2 for the
-// Headless Horseman beaten during a Witching Hour (Ride at Midnight).
+// Headless Horseman beaten during a Witching Hour, or after the bell called him (Ride at Midnight). Whoever pulled the
+// rope gets the credit too. A third bit, 4, says the character has pulled it.
 function	script	F_WoodsKill	{
 	if (strcharinfo(3) != "a1_fild04")
 		return;
 	.@mob = getarg(0);
-	if (.@mob == 31113 && getvariableofnpc(.Active, "WitchingHour"))
+	copyarray .@aids, getarg(4), getarg(5);
+	if (killedgid == getvariableofnpc(.Rider, "Bell Rope#hw")) {
+		.@bit = 2;
+		.@ringer = getvariableofnpc(.Ringer, "Bell Rope#hw");
+		if (inarray(.@aids, .@ringer) < 0)
+			.@aids[getarg(5)] = .@ringer;
+	} else if (.@mob == 31113 && getvariableofnpc(.Active, "WitchingHour"))
 		.@bit = 2;
 	if (getarg(3) == 1) {
 		getunitdata killedgid, .@unit;
@@ -788,10 +830,11 @@ function	script	F_WoodsKill	{
 		return;
 	.@quest = (.@bit == 2 ? 91052 : 91051);
 	setarray .@text$, "", "Not one of its Wisps got away. The ghost-hunter will want to hear about it.",
-		"The Horseman falls at midnight. The stablehand will want to hear about it.";
+		"The Horseman falls while the bells toll. The stablehand will want to hear about it.";
 	setarray .@kept, 60366, 60367, 60368;
-	for (.@i = 0; .@i < getarg(5); .@i++) {
-		attachrid getelementofarray(getarg(4), .@i);
+	for (.@i = 0; .@i < getarraysize(.@aids); .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
 		if (.@bit && checkquest(.@quest) == 1 && !(A1WoodsHunt & .@bit)) {
 			A1WoodsHunt |= .@bit;
 			questinfo_refresh;
@@ -978,7 +1021,39 @@ OnInit:
 	end;
 }
 
-// Ride at Midnight. F_WoodsKill counts the Horseman.
+// Ride at Midnight. F_WoodsKill counts the Horseman. The rope calls one at a time, .Rider, for .Ringer's account. Only
+// the first one a character calls drops anything, so nobody can farm him with it.
+a1_fild04,289,317,4	script	Bell Rope#hw	4_ROPEPILE,{
+	if (checkquest(91052) != 1 || A1WoodsHunt & 2) {
+		dispbottom "An old bell rope. It goes up into the branches, out of sight. Best leave it alone.", 0xB0A0FF;
+		end;
+	}
+	if (.Rider && callfunc("F_Alive", .Rider)) {
+		if (gettimetick(2) < .Until) {
+			getunitdata .Rider, .@unit;
+			viewpoint 0, .@unit[UMOB_X], .@unit[UMOB_Y], 469, 0xB0A0FF;
+			dispbottom "The bells have called him already. Your minimap shows where he is.", 0xB0A0FF;
+			end;
+		}
+		removemonster .Rider;
+	}
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	areamonster .@m$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, "--ja--", 31113, 1;
+	.Rider = $@mobid[0];
+	.Ringer = getcharid(3);
+	.Until = gettimetick(2) + 600;
+	if (A1WoodsHunt & 4)
+		setunitdata .Rider, UMOB_DROPRATE, 0;
+	A1WoodsHunt |= 4;
+	mapannounce .@m$, "The bells toll, and it isn't midnight. Hoofbeats answer them.", bc_map, 0xB0A0FF;
+	unitattack .Rider, .Ringer;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91052) == 1 && !(A1WoodsHunt & 2)";
+	end;
+}
+
 a1_fild04,284,356,4	script	Stablehand	4_M_KID1,{
 	mes "[Stablehand]";
 	switch (checkquest(91052)) {
@@ -988,22 +1063,24 @@ a1_fild04,284,356,4	script	Stablehand	4_M_KID1,{
 			"he's worst.";
 		next;
 		mes "[Stablehand]";
-		mes "Beat him when the bells toll, in the Witching Hour. Then I'll believe he can be beaten.";
+		mes "Beat him when the bells toll. Then I'll believe he can be beaten.";
 		mes "^777777(" + callfunc("F_PowerLine", 30, 34) + ")^000000";
 		next;
 		if (select("I'll ride him down:Not now") == 2)
 			close;
 		setquest 91052;
 		mes "[Stablehand]";
-		mes "The Witching Hour comes at midnight, and now and then in between. You'll hear the bells.";
+		mes "They toll in the Witching Hour. But there's an old bell rope in the trees, south of here. Pull it, and he " +
+			"comes, whatever time it is. I'm not pulling it.";
 		close;
 	case 1:
 		if (!(A1WoodsHunt & 2)) {
-			mes "It has to be in the Witching Hour. That's when he's real. The rest of the time, he's only scary.";
+			mes "It has to be while the bells toll. That's when he's real. The rest of the time, he's only scary. Pull the " +
+				"rope south of here, or wait for the Witching Hour.";
 			close;
 		}
 		callfunc "F_SideDone", 91052, "#WoodsLegacy", 16, 100, "Ride at Midnight";
-		mes "You did? At MIDNIGHT? Then I can go back.";
+		mes "You did? With the bells tolling and everything? Then I can go back.";
 		mes "This came off his boot when he rode past me. It still feels like it's moving. You take it.";
 		getexp 3200, 2200;
 		getitem 60373, 1;	// Rider's Spur

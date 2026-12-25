@@ -210,7 +210,7 @@ function	script	F_UnderFennel	{
 		if (!@BookFound[1])
 			callfunc "F_BookSave", 1;
 		#LockerSlots10 = 100;
-		#LockerKinds10 = 6;	// Restock looks there for supplies and materials
+		#LockerTakes10 = 1 << $@LockerHolds;	// Restock looks there for anything
 		#LockerName10$ = "Garden Chest";
 	} else
 		callfunc "F_Page", "Fennel", "Come in, and mind the step.", 1;

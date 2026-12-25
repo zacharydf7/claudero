@@ -16,8 +16,33 @@ export const LOCKER_MARKS = 250;
 export const LOCKER_GROW = [1_000_000, 2_000_000, 4_000_000, 8_000_000, 16_000_000];
 export const LOCKER_MOST = 100 * (LOCKER_GROW.length + 1);
 /** The kinds of item a locker's rules can send it, a bit each ($@LockerKind$). */
-export const LOCKER_KINDS = ["Cards", "Consumables", "Materials and loot", "Gear", "Uniques, sets and mythics",
-  "Costumes"];
+export const LOCKER_KINDS = ["Consumables", "Ammo", "Cards", "Crafting materials", "Monster loot",
+  "Keys, tokens and relics", "Weapons", "Armor and accessories", "Shadow gear", "Uniques, sets and mythics",
+  "Costumes", "Waystones", "Anything it already holds"];
+/** The last of LOCKER_KINDS, which isn't a kind of item: a locker with it takes whatever it already holds. */
+export const LOCKER_HOLDS = LOCKER_KINDS.length - 1;
+/** The first of LOCKER_KINDS that is gear ($@LockerGear). The kinds before it are of items that stack. */
+export const LOCKER_GEAR = 6;
+/** The crafting materials ($@LockerCraft) and the keys, tokens and relics ($@LockerToken). */
+const CRAFT = new Set([60001, 60002, 60003, 60004, 60005, 60006, 60007, 60008, 60181, 60182, 60183, 60184, 60185, 60186,
+  60187, 60188, 60189, 60190, 60191, 60192, 60193, 60194, 60195, 60196, 60197, 60198, 60199, 60200, 60201, 60202, 60203,
+  60204, 60205, 60406, 60407, 60051, 60052, 60053, 60054, 60055, 60420, 60421, 60422, 60538, 60556, 60578, 60056, 756,
+  757, 984, 985, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1000, 1001, 1002, 1003, 1010, 1011, 6223, 6224, 6225,
+  6226, 6240, 6241, 7619, 7620]);
+const TOKENS = new Set([60022, 60023, 60024, 60036, 60353, 60381, 60270, 60534, 60594, 60016, 60021, 60669, 60692,
+  60693, 968, 6000, 6004, 6091, 6499, 6517, 6524, 6607, 6608, 6518, 6423, 60544, 6684, 6960, 25212, 25781, 1000405]);
+const CONSUMABLE_TYPES = new Set(["Healing", "Usable", "Delayconsume", "Cash"]);
+
+/** Which of LOCKER_KINDS an item that stacks is, by index, as F_LockerKind (npc/custom/lockers.txt) says. */
+export function stackKind(id: number, type: string | undefined) {
+  if (CONSUMABLE_TYPES.has(type ?? "")) return 0;
+  if (type === "Ammo") return 1;
+  if (type === "Card") return 2;
+  return CRAFT.has(id) ? 3 : TOKENS.has(id) ? 5 : 4;
+}
+
+/** Whether a locker with the rules `kinds` takes items of `kind` when it already holds them. */
+export const takesMoreOf = (kinds: number, kind: number) => (kinds & (1 << kind | 1 << LOCKER_HOLDS)) !== 0;
 
 /** A bought locker's default name, and the name it has until its owner renames it. */
 export const lockerDefaultName = (id: number) => `Locker ${id - FIRST_LOCKER + 1}`;

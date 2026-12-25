@@ -12,14 +12,14 @@ function	script	F_StarData	{
 	$@StarBosses$[0] = " 31130 ";
 	$@StarQuests$[0] = "90001 91001 91003 91011 91012 91022 91023 91024 91025 91026 91027 91028 91029 91030 91032 91033 91034"; $@StarQuestCount[0] = 17;
 	$@StarChests[0] = 1;
-	setarray $@StarSpotX[0], 214, 111, 41, 225; setarray $@StarSpotY[0], 306, 110, 350, 58; $@StarSpots[0] = 4;
+	setarray $@StarSpotX[0], 219, 114, 69, 202; setarray $@StarSpotY[0], 329, 112, 265, 187; $@StarSpots[0] = 4;
 	$@StarMaps$[1] = "a1_fild02"; $@StarNames$[1] = "Spore Hollow";
 	$@StarRegion[1] = 1; $@StarHunt[1] = 500; $@StarTier[1] = 1;
 	$@StarMobs$[1] = " 31131 31132 31135 31140 31137 31139 ";
 	$@StarBosses$[1] = " 31142 ";
 	$@StarQuests$[1] = "91002 91010 91035 91036 91037 91038 91039 91040 91041 91042 91043 91044 91045 91046 91047"; $@StarQuestCount[1] = 15;
 	$@StarChests[1] = 1;
-	setarray $@StarSpotX[8], 38, 362, 174, 260; setarray $@StarSpotY[8], 140, 27, 325, 149; $@StarSpots[2] = 4;
+	setarray $@StarSpotX[8], 47, 366, 174, 216; setarray $@StarSpotY[8], 141, 27, 280, 102; $@StarSpots[2] = 4;
 	$@StarMaps$[2] = "a1_den"; $@StarNames$[2] = "Rotwood Den";
 	$@StarRegion[2] = 1; $@StarHunt[2] = 500; $@StarTier[2] = 1;
 	$@StarMobs$[2] = " 31143 31145 31147 31144 31146 31150 ";
@@ -41,7 +41,7 @@ function	script	F_StarData	{
 	$@StarBosses$[4] = " 31113 31114 ";
 	$@StarQuests$[4] = "91006 91031 91048 91049 91050 91051 91052"; $@StarQuestCount[4] = 7;
 	$@StarChests[4] = 1;
-	setarray $@StarSpotX[32], 365, 106, 61, 253; setarray $@StarSpotY[32], 43, 331, 89, 199; $@StarSpots[8] = 4;
+	setarray $@StarSpotX[32], 350, 104, 57, 211; setarray $@StarSpotY[32], 83, 361, 75, 213; $@StarSpots[8] = 4;
 	$@StarMaps$[5] = "a1_dun01"; $@StarNames$[5] = "Moonlit Hollows F1";
 	$@StarRegion[5] = 1; $@StarHunt[5] = 500; $@StarTier[5] = 1;
 	$@StarMobs$[5] = " 31163 31011 31009 31010 31007 ";
@@ -969,12 +969,12 @@ function	script	F_StarData	{
 	return;
 }
 
-a1_fild01,214,306,0	duplicate(StarChest)	Treasure Chest#a1_fild01_0	1324,8,8
-a1_fild02,38,140,0	duplicate(StarChest)	Treasure Chest#a1_fild02_0	1324,8,8
+a1_fild01,219,329,0	duplicate(StarChest)	Treasure Chest#a1_fild01_0	1324,8,8
+a1_fild02,47,141,0	duplicate(StarChest)	Treasure Chest#a1_fild02_0	1324,8,8
 a1_den,183,24,0	duplicate(StarChest)	Treasure Chest#a1_den_0	1324,8,8
 a1_den,150,44,0	duplicate(StarChest)	Treasure Chest#a1_den_1	1324,8,8
 a1_fild03,246,116,0	duplicate(StarChest)	Treasure Chest#a1_fild03_0	1324,8,8
-a1_fild04,365,43,0	duplicate(StarChest)	Treasure Chest#a1_fild04_0	1324,8,8
+a1_fild04,350,83,0	duplicate(StarChest)	Treasure Chest#a1_fild04_0	1324,8,8
 a1_dun01,261,199,0	duplicate(StarChest)	Treasure Chest#a1_dun01_0	1324,8,8
 a1_dun01,190,275,0	duplicate(StarChest)	Treasure Chest#a1_dun01_1	1324,8,8
 a1_dun02,37,211,0	duplicate(StarChest)	Treasure Chest#a1_dun02_0	1324,8,8

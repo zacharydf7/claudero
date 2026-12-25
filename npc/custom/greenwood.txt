@@ -266,7 +266,10 @@ S_Alive:
 	return .@living;
 
 OnPCLoadMapEvent:
-	if (strcharinfo(3) != .Map$ || @greenroad)
+	if (strcharinfo(3) != .Map$)
+		end;
+	callfunc "F_GangMarks";
+	if (@greenroad)
 		end;
 	@greenroad = true;
 	if (!@greenambush)
@@ -298,14 +301,22 @@ OnMoment:
 		callsub S_Tip;
 	end;
 
-// S_Ambush: three Highwaymen jump the attached player, steal 1 to 5 zeny in each second the player loses HP, and run off
-// after two minutes. Beating all three gives the zeny back with a bonus, and a Highwayman's Bandana 5% of the time.
-// Returns whether they came: never within 10 cells of the camp's gate.
+// OnGang: the attached player walked up to a place where the Roadside Gang waits (#gwgang0 to 2 below), @gangspot.
+OnGang:
+	if (!@ambushed)
+		callsub S_Ambush, @gangspot;
+	end;
+
+// S_Ambush {<place>}: three Highwaymen jump the attached player, steal 1 to 5 zeny in each second the player loses HP,
+// and run off after two minutes. Beating all three gives the zeny back with a bonus, and a Highwayman's Bandana 5% of
+// the time. For Wanted: The Roadside Gang it counts for <place>, or for the first one still left if they came on their
+// own. Returns whether they came: never within 10 cells of the camp's gate.
 S_Ambush:
 	getmapxy(.@m$, .@x, .@y, BL_PC);
 	if (distance(.@x, .@y, 22, 75) <= 10)
 		return false;
-	@greenambush = gettimetick(2) + (checkquest(91033) == 1 ? rand(300, 480) : rand(1200, 1800));
+	@greenambush = gettimetick(2) + rand(1200, 1800);
+	@ambushed = true;
 	areamonster .Map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "Highwayman", 31124, 3;
 	copyarray .@gang, $@mobid, 3;
 	callsub S_Watch, 3, 125;
@@ -328,6 +339,7 @@ S_Ambush:
 		}
 		.@hp = Hp;
 	}
+	@ambushed = false;
 	if (.@left) {
 		for (.@i = 0; .@i < 3; .@i++)
 			removemonster .@gang[.@i];
@@ -344,10 +356,16 @@ S_Ambush:
 		dispbottom "One of them dropped his bandana.", 0x99DD77;
 	}
 	if (checkquest(91033) == 1 && (A1Gang & 7) != 7) {
-		.@beaten = callfunc("F_BitCount", A1Gang & 7);
-		A1Gang |= 1 << .@beaten;
+		.@place = getarg(0, 0);
+		while (A1Gang & 1 << .@place)
+			.@place = (.@place + 1) % 3;
+		A1Gang |= 1 << .@place;
 		questinfo_refresh;
-		dispbottom "Wanted: The Roadside Gang. " + (.@beaten + 1) + " of 3 ambushes beaten.", 0x99DD77;
+		callfunc "F_GangMarks";
+		.@beaten = callfunc("F_BitCount", A1Gang & 7);
+		showscript "Ambushes beaten: " + .@beaten + " of 3", getcharid(3), SELF;
+		dispbottom .@beaten < 3 ? "That's " + .@beaten + " of the gang's three ambushes beaten." :
+			"That's the whole Roadside Gang. Go and collect at the Wanted Board.", 0x99DD77;
 	}
 	return true;
 
@@ -803,14 +821,34 @@ OnInit:
 	end;
 }
 
-// Wanted: The Roadside Gang. A1Gang has a bit for each of three Highwayman Ambushes beaten, and while the quest is on
-// the ambushes come every 5 to 8 minutes.
+// Wanted: The Roadside Gang. The gang waits at three places along the road (#gwgang0 to 2), and walking up to one
+// springs the ambush. A1Gang has a bit for each one beaten.
+
+// F_GangMarks: marks the places the attached player still has to clear.
+function	script	F_GangMarks	{
+	callfunc "F_SpotMarks", "#gwgang", 3, checkquest(91033) == 1 ? ~A1Gang : 0, 461, 0xFF6655;
+	return;
+}
+
+a1_fild01,215,72,0	script	#gwgang0	HIDDEN_WARP_NPC,4,4,{
+OnTouch:
+	.@place = atoi(charat(strnpcinfo(2), 6));
+	if (checkquest(91033) != 1 || A1Gang & 1 << .@place)
+		end;
+	@gangspot = .@place;
+	doevent "GreenRoad::OnGang";
+	end;
+}
+a1_fild01,178,72,0	duplicate(#gwgang0)	#gwgang1	HIDDEN_WARP_NPC,4,4
+a1_fild01,150,84,0	duplicate(#gwgang0)	#gwgang2	HIDDEN_WARP_NPC,4,4
+
 a1_fild01,246,94,4	script	Wanted Board#gw	4_BULLETIN_BOARD2,{
 	mes "[Wanted Board]";
 	switch (checkquest(91033)) {
 	case -1:
 		mes "^CC0000WANTED^000000. The Roadside Gang, for robbery, threats and cutting up a good wagon.";
-		mes "Beat three of their ambushes on Greenwood Road. They come for whoever takes this notice.";
+		mes "They wait in three places along Greenwood Road, all of them west of here. Walk into each " +
+			"ambush, and beat it.";
 		mes "^777777(" + callfunc("F_PowerLine", 8, 12) + ")^000000";
 		next;
 		if (!callfunc("F_GreenSide")) {
@@ -821,14 +859,14 @@ a1_fild01,246,94,4	script	Wanted Board#gw	4_BULLETIN_BOARD2,{
 		if (select("Take the job:Leave it") == 2)
 			close;
 		setquest 91033;
-		// The gang comes looking for whoever takes the notice, starting with their next moment.
-		@greenambush = gettimetick(2);
+		callfunc "F_GangMarks";
 		mes "[Wanted Board]";
-		mes "You take the notice. Somewhere behind you, a hedge rustles.";
+		mes "You take the notice. There's a map on the back, with three crosses on it. They're on your minimap too.";
 		close;
 	case 1:
 		if ((A1Gang & 7) != 7) {
-			mes "Ambushes beaten: " + callfunc("F_BitCount", A1Gang & 7) + " of 3.";
+			mes "Ambushes beaten: " + callfunc("F_BitCount", A1Gang & 7) + " of 3. The crosses on your minimap show the " +
+				"places that are left.";
 			close;
 		}
 		callfunc "F_SideDone", 91033, "#GreenLegacy", 32, 100, "Wanted: The Roadside Gang";

@@ -252,7 +252,7 @@ QuestInfoList[91032] = {
 QuestInfoList[91033] = {
 	Title = "Wanted: The Roadside Gang",
 	Description = {
-		"Beat three Highwayman ambushes on Greenwood Road, then return to the Wanted Board by the Spore Hollow end."
+		"Your minimap marks the three places along Greenwood Road where the Roadside Gang waits. Walk into each ambush and beat it, then return to the Wanted Board by the Spore Hollow end."
 	},
 	Summary = "Greenwood Road"
 }
@@ -351,7 +351,7 @@ QuestInfoList[91046] = {
 QuestInfoList[91047] = {
 	Title = "Bloom Chaser",
 	Description = {
-		"See three Glow Blooms in Spore Hollow, pick at least one patch of Glowcaps in each, and return to the Painter. The hollow blooms every hour, on the hour, for 15 minutes."
+		"Your minimap marks three patches of Sleeping Glowcaps in Spore Hollow. Click each one and keep still for 4 seconds while it lights up, then return to the Painter."
 	},
 	Summary = "Spore Hollow"
 }
@@ -373,7 +373,7 @@ QuestInfoList[91049] = {
 QuestInfoList[91050] = {
 	Title = "Follow the Candles",
 	Description = {
-		"Five times, when candlelight leads you through the Haunted Woods, follow it to its end. Then return to the Woods Hermit by the west entrance."
+		"Your minimap marks five places in the Haunted Woods where candles light for whoever walks up. Follow each path to its last candle within 16 seconds. If you're too slow, step away and come back. Then return to the Woods Hermit by the west entrance."
 	},
 	Summary = "Haunted Woods"
 }
@@ -387,7 +387,7 @@ QuestInfoList[91051] = {
 QuestInfoList[91052] = {
 	Title = "Ride at Midnight",
 	Description = {
-		"Defeat the Headless Horseman during a Witching Hour, then return to the stablehand by the north entrance of the Haunted Woods."
+		"Your minimap marks an old bell rope south of the stablehand. Pull it, and defeat the Headless Horseman when he comes. Beating him during a Witching Hour counts too. Then return to the stablehand by the north entrance of the Haunted Woods."
 	},
 	Summary = "Haunted Woods"
 }
@@ -1292,7 +1292,7 @@ QuestInfoList[92046] = {
 QuestInfoList[92047] = {
 	Title = "Feathers in the Storm",
 	Description = {
-		"Bring Captain Zenna 10 Storm Feathers. Anything on the Windswept Wastes can drop one, but only during the Tempest. The weather vane on the crater's west rim says how close the next one is. What's in your storage counts."
+		"Bring Captain Zenna 10 Storm Feathers. Gale Hounds and Sky Drakes on the Windswept Wastes drop them, and during the Tempest anything there can. What's in your storage counts."
 	},
 	Summary = "Windswept Wastes"
 }

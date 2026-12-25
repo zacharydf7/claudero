@@ -3,6 +3,8 @@ import re
 import unittest
 from pathlib import Path
 
+import test_currencies
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -54,8 +56,32 @@ class LockerTests(unittest.TestCase):
         self.assertEqual([int(n.replace('_', '')) for n in self.portal_setting('LOCKER_GROW').strip('[]').split(',')],
                          [int(n) for n in grow.split(',')])
         self.assertEqual(re.findall(r'"([^"]+)"', self.portal_setting('LOCKER_KINDS')), re.findall(r'"([^"]+)"', kinds))
+        self.assertEqual(int(self.portal_setting('LOCKER_GEAR')), self.setting('LockerGear'))
         self.assertEqual((int(self.portal_setting('GEAR_LOCKER')), int(self.portal_setting('GEAR_LOCKER_SLOTS'))),
                          (int(gear[1]), int(gear[2])))
+
+    def items(self, name):
+        return [int(id) for id in re.search(r'setarray %s, ([^;]+);' % re.escape(name), self.SCRIPT)[1].split(',')]
+
+    def test_item_lists_should_match_the_portal_when_given_lockers_ts(self):
+        for name, constant in ('$@LockerCraft', 'CRAFT'), ('$@LockerToken', 'TOKENS'):
+            with self.subTest(name):
+                portal = re.search(r'const %s = new Set\(\[([^\]]+)\]' % constant, self.PORTAL)[1]
+                self.assertEqual([int(id) for id in portal.split(',')], self.items(name))
+
+    def test_crafting_materials_should_have_everything_when_given_the_artificers_and_the_refiners_lists(self):
+        scripts = ''.join((ROOT / 'npc/custom' / name).read_text(encoding='utf-8') for name in
+                          ('crafting.txt', 'refiner.txt'))
+        needed = {int(id) for name in ('Shards', 'Essence', 'Stones') for id in
+                  re.search(r'setarray \.%s,([^;]+);' % name, scripts)[1].split(',')}
+        items = (ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8')
+        needed |= {int(id) for id in re.findall(r'- Id: (\d+)\n    AegisName: \w+\n    Name: [^\n]*Catalyst\n', items)}
+        self.assertGreater(len(needed), 40)
+        self.assertEqual(needed - set(self.items('$@LockerCraft')), set())
+
+    def test_tokens_should_have_every_currency_when_given_the_ones_that_are_not_crafting_materials(self):
+        needed = set(test_currencies.ITEMS) - set(self.items('$@LockerCraft'))
+        self.assertEqual(needed - set(self.items('$@LockerToken')), set())
 
     def test_web_requests_should_reach_each_locker_function_when_given_the_portals_kinds(self):
         functions = re.findall(r'^function\tscript\tF_Web(Locker\w+)\t', self.SCRIPT, re.M)

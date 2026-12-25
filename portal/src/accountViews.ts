@@ -9,8 +9,8 @@ import { meter } from "./journalViews.ts";
 import { lookPieces, type LooksData } from "./looks.ts";
 import { expNeeded, jobBonus, openTrees, type PlanStep, type SkillData, skillPlan, type SkillTree, skillTrees, statCost,
   TREE_COLUMNS } from "./skills.ts";
-import { GARDEN_CHEST, GEAR_LOCKER, GEAR_LOCKER_SLOTS, growCost, LOCKER_COUNT, LOCKER_GROW, LOCKER_KINDS, LOCKER_MARKS,
-  LOCKER_MOST, lockerDefaultName, nextLocker } from "./lockers.ts";
+import { GARDEN_CHEST, GEAR_LOCKER, GEAR_LOCKER_SLOTS, growCost, LOCKER_COUNT, LOCKER_GROW, LOCKER_HOLDS, LOCKER_KINDS,
+  LOCKER_MARKS, LOCKER_MOST, lockerDefaultName, nextLocker } from "./lockers.ts";
 import { MAX_RESTOCK_AMOUNT, restockChoices, type RestockPurchase, restockShown } from "./restock.ts";
 import type {
   AccountCharacter, ActProgress, ItemStack, Locker, RestockEntry, VentureRecord, WaystoneProgress, WebRequest,
@@ -643,13 +643,17 @@ function lockerCard(view: StorageView, locker: Locker) {
       ${LOCKER_KINDS.map((kind, k) => {
         // Quick Stash fills lockers in order, so an earlier locker that takes this kind gets it first, unless this one
         // already holds the item.
-        const first = view.lockers.find((other) => other.id < locker.id && other.kinds & (1 << k))?.name;
+        const first = view.lockers.find((other) => k !== LOCKER_HOLDS && other.id < locker.id
+          && other.kinds & (1 << k))?.name;
         return html`<label><input type="checkbox" name="kind-${k}" value="1"${locker.kinds & (1 << k)
           ? raw(" checked") : ""}> ${kind}${first ? html` <span class="muted">(${first} gets them first, except what
           this locker already holds)</span>` : ""}</label>`;
       })}
-      <p class="muted">Consumables are potions, wings, ammo and other usable items. Quick Stash keeps as many as your
-        Restock list asks for and puts away the rest.</p>
+      <p class="muted">Crafting materials are shards, Shard Dust, essences, catalysts, tempering stones, Warding Seals,
+        metals and elemental stones. Monster loot is every other material.</p>
+      <p class="muted">With “Anything it already holds” on, a locker gets more of each item in it, whatever its kind. Put
+        one of something in by hand, and the rest follows.</p>
+      <p class="muted">Quick Stash keeps as many of each item as your Restock list asks for and puts away the rest.</p>
       <p class="muted">Quests, recipes and trades count the items in your bought lockers too, apart from refined,
         carded, broken or random-option copies. Album card registration still needs them taken out.</p>
       <button type="submit">Save</button>

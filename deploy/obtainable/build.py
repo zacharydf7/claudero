@@ -9,8 +9,8 @@ Ventures, side quests and events. An item can be had when:
 - a script npc/scripts_custom.conf loads gives it by number (getitem, makeitem and the like), or names one of this
   server's own items (IDs from CUSTOM_ITEMS) anywhere, which covers random rewards items.json leaves out; the tables in
   DATA_TABLES are left out of that, since they name items whatever gives them (sockets.txt names the old copies nothing
-  gives any more, the uniques' rolls and power list every unique and mythic, and area_power.txt's power table holds
-  numbers that can match an item's ID);
+  gives any more, the uniques' rolls and power list every unique and mythic, area_power.txt's power table holds numbers that
+  can match an item's ID, and lockers.txt lists the kinds of item Quick Stash sorts by);
 - it's gear every kill can roll (loot.txt's .Bases, which the Gambler and side quests also give), or a charm (loot.txt
   numbers them from .CharmFirst, ten a tier for each of .CharmMinLevel's tiers, .CharmSlots of each);
 - every new character starts with it (start_items in deploy/render-config.sh);
@@ -47,7 +47,8 @@ NUMBER = re.compile(r'\b(\d{5,6})\b')
 SPAWNS = re.compile(r'\b(?:area)?monster\b[^;"]*"[^"]*",(\d+|"\w+"),')
 OPENS = re.compile(r'\bget(?:rand)?groupitem\s*\(?\s*(IG_\w+)')
 # Scripts that list items as data, not as rewards.
-DATA_TABLES = {'sockets.txt', 'uniques.txt', 'power.txt', 'area_power.txt', 'hunt_data.txt', 'tombs.txt', 'loot_filter.txt'}
+DATA_TABLES = {'sockets.txt', 'uniques.txt', 'power.txt', 'area_power.txt', 'hunt_data.txt', 'tombs.txt', 'loot_filter.txt',
+               'lockers.txt'}
 GROUP_DBS = ['db/re/item_group_db.yml', 'db/import/item_group_db.yml']
 NORMAL = ''
 

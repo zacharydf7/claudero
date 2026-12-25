@@ -418,8 +418,9 @@ to the next, so a new player always knows where to go and never has to look up a
   gear they swap often but takes any item, and opens sorted like storage. Players open it with @locker or at a camp
   Kafra, though not during the War of Emperium or on PvP and GvG maps.
 - Accounts can buy up to five more lockers (#150): each unlocks for 250 Marks with 100 slots and grows 100 at a time to
-  600, for 1M, 2M, 4M, 8M and 16M zeny. Each has a name and rules for the kinds of item Quick Stash puts in it (cards,
-  supplies, materials and loot, gear, uniques with set items and mythics, costumes). @locker and the camp Kafras open,
+  600, for 1M, 2M, 4M, 8M and 16M zeny. Each has a name and rules for the kinds of item Quick Stash puts in it (#263:
+  consumables, ammo, cards, crafting materials, monster loot, keys with tokens and relics, weapons, armor, shadow gear,
+  uniques with set items and mythics, costumes, Waystones), and it can take anything it already holds. @locker and the camp Kafras open,
   buy and manage them. Hand-ins count what's in them (above), and the rules menu says so.
 - In towns and camps, Quick Stash (@stash, or a camp Kafra) puts the bag's loot away in one go: each item to a bought
   locker whose rules take its kind (one that already holds the same item, if it has room, or else the first with room,
@@ -478,8 +479,9 @@ to the next, so a new player always knows where to go and never has to look up a
   second First Step, or at level 12, and signposts give tips. Three Highwaymen (Roadside Cutpurses) ambush each player
   every 20 to 30 minutes, and steal a few zeny that beating them gives back with a bonus. Every 4 to 7 minutes a player
   gets a friendly moment instead: travelers, a signpost's tip, or rarely a rainbow with 5% more drops. The Wishing
-  Flower, out in the quiet east, gives 2% more EXP for 5 minutes for 10 zeny, once an hour. The first card, chest and
-  star on an account each explain themselves once.
+  Flower, out in the quiet east, gives 2% more EXP for 5 minutes for 10 zeny, once an hour. For Wanted: The
+  Roadside Gang, the gang also waits at three marked places, and walking up to one springs the ambush. The first card,
+  chest and star on an account each explain themselves once.
 - Fallowfield Farms (levels 2 to 9), off the road's west side, is a lakeside farm having a bad season, with moles coming
   up underfoot and thieves carrying off the harvest (#209, npc/custom/fallowfield.txt). Clover Grubs and Burrow Moles
   roam all of it, and the rest keep to their own part: Thornback Beetles, which roll into a ball before they stun, in
@@ -640,11 +642,12 @@ to the next, so a new player always knows where to go and never has to look up a
   for a Silver Chest Key or a costume Witch's Hat. Graves, a broken wagon and the old chapel's ruins in the King's
   clearing dress the map. Six side quests (#201) end some of the woods' ghost stories: the Weeping Mother by the chapel
   wants her child's keepsakes from the Weeping Maidens (and the lost girl stops appearing to that account), a
-  woodcutter's ghost wants his axe back and the willows cleared from his cabin, the hermit asks players to follow five
-  candle paths to their end (the Lantern of the Lost then costs half), a ghost-hunter at the south entrance wants five
-  Lantern Ghosts and a Possessed elite beaten after all its Wisps, a stablehand at the north entrance wants the Horseman
-  beaten during a Witching Hour (the Rider's Spur is faster in the woods only), and a farmer at the east entrance wants
-  15 gourds back from the Pumpkin Wraiths and Jack-o'-Lurkers.
+  woodcutter's ghost wants his axe back and the willows cleared from his cabin, the hermit asks players to follow the
+  candles from five marked places (the Lantern of the Lost then costs half), a ghost-hunter at the south entrance wants
+  five Lantern Ghosts and a Possessed elite beaten after all its Wisps, a stablehand at the north entrance wants the
+  Horseman beaten while the bells toll, in a Witching Hour or when the player pulls the old bell rope (the Rider's Spur
+  is faster in the woods only), and a farmer at the east entrance wants 15 gourds back from the Pumpkin Wraiths and
+  Jack-o'-Lurkers.
 - The Moonlit Hollows' first floor (levels 22 to 26, #203), a flooded cave past the Haunted Woods, has five monsters of
   its own: Moon Jellies, which slow their prey; Silt Crabs, which hide in the silt until a Moon Jelly dies within 5
   cells of them; Ink Squids, which blind; Mire Kappas, which curse and every 15 seconds of a fight stop to bow for 3
@@ -1349,8 +1352,8 @@ to the next, so a new player always knows where to go and never has to look up a
   the wind is 15% faster. Gale Hounds and Sky Drakes are blown along, a Thornwhip Vine holds whoever lands next to it,
   and a Howling Shade slows attacks. The Tempest comes 75 to 105 minutes after the last one ($A2TempestAt, so a restart
   doesn't put it off) and lasts 15 minutes, with stronger gusts, four sand spouts, 20% more EXP and drops, Storm
-  Feathers and the Tempest Drake, which is only there then. The weather vane tells the wind and roughly how far off the
-  Tempest is.
+  Feathers from everything (Gale Hounds and Sky Drakes always drop them) and the Tempest Drake, which is only there
+  then. The weather vane tells the wind and roughly how far off the Tempest is.
 - The Wastes have three bosses. Galefang, every 10 minutes, turns the wind toward him and bites whoever it brings. The
   Gale Serpent, every 22 to 30 minutes, runs a loop around the north (.Loop, a walk like the Headless Horseman's), coils
   up and breathes, and then goes up and lands on a mark. The Tempest Drake dives on marked spots. Five of what each one

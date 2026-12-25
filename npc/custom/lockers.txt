@@ -6,7 +6,7 @@
 //= Account variables, for each bought locker <id> (5 to 9):
 //=   #LockerSlots<id>   its slots, 0 while it's locked (src/map/storage.cpp sizes the storage from it)
 //=   #LockerName<id>$   its name
-//=   #LockerKinds<id>   the kinds Quick Stash puts in it, a bit for each of $@LockerKind$ (F_LockerKind)
+//=   #LockerTakes<id>   the kinds Quick Stash puts in it, a bit for each of $@LockerKind$ (F_LockerKind)
 //= The Garden Chest (storage 10, #242) is one more, which only the Gathering Garden fills (F_ChestAdd in garden.txt). It
 //= comes with the garden, and has the same variables, so hand-ins and Restock take from it as from the others.
 //= The camp Kafras and @locker open them and manage them (F_LockerMenu), and so does the website's Storage page, through
@@ -26,8 +26,30 @@ OnInit:
 	// The zeny for each step of 100 slots, from 100 to 200 and on up to $@LockerMost.
 	setarray $@LockerGrow, 1000000, 2000000, 4000000, 8000000, 16000000;
 	$@LockerMost = 100 * (getarraysize($@LockerGrow) + 1);
-	setarray $@LockerKind$, "Cards", "Consumables", "Materials and loot", "Gear", "Uniques, sets and mythics",
-		"Costumes";
+	// F_LockerKind tells an item's kind. The last one isn't a kind of item: a locker with it takes whatever it already
+	// holds, of any kind. Gear is the kinds from $@LockerGear up to it.
+	setarray $@LockerKind$, "Consumables", "Ammo", "Cards", "Crafting materials", "Monster loot",
+		"Keys, tokens and relics", "Weapons", "Armor and accessories", "Shadow gear", "Uniques, sets and mythics",
+		"Costumes", "Waystones", "Anything it already holds";
+	$@LockerGear = 6;
+	$@LockerHolds = getarraysize($@LockerKind$) - 1;
+	// Crafting materials: the Artificer's shards, Shard Dust, essences and catalysts, the Refiner's stones, Warding Seals
+	// and metals, and the elemental stones and metals that weapons are forged from.
+	setarray $@LockerCraft, 60001, 60002, 60003, 60004, 60005, 60006, 60007, 60008, 60181, 60182, 60183, 60184, 60185,
+		60186, 60187, 60188, 60189, 60190, 60191, 60192, 60193, 60194, 60195, 60196, 60197, 60198, 60199, 60200, 60201,
+		60202, 60203, 60204, 60205, 60406, 60407, 60051, 60052, 60053, 60054, 60055, 60420, 60421, 60422, 60538, 60556,
+		60578, 60056, 756, 757, 984, 985, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1000, 1001, 1002, 1003, 1010,
+		1011, 6223, 6224, 6225, 6226, 6240, 6241, 7619, 7620;
+	// Keys, tokens and relics: chest keys, what the camps' and maps' traders take (Witching Hour, Bloom and Moon Tokens,
+	// Album Pages, Ferry Pennies, Sun Coins, Candy Canes, Krampus's Horns, the Night Raid's goods), and the Memory
+	// Instances' relics.
+	setarray $@LockerToken, 60022, 60023, 60024, 60036, 60353, 60381, 60270, 60534, 60594, 60016, 60021, 60669,
+		60692, 60693, 968, 6000, 6004, 6091, 6499, 6517, 6524, 6607, 6608, 6518, 6423, 60544, 6684, 6960, 25212, 25781, 1000405;
+	// #263 split the kinds that #LockerKinds kept a bit for (cards, consumables, materials and loot, gear, uniques,
+	// costumes): a locker keeps taking all it took before.
+	query_sql "UPDATE `acc_reg_num` SET `value` = IF(`value` & 1, 4, 0) | IF(`value` & 2, 3, 0) | IF(`value` & 4, 56, 0) " +
+		"| IF(`value` & 8, 2496, 0) | IF(`value` & 16, 512, 0) | IF(`value` & 32, 1024, 0), " +
+		"`key` = REPLACE(`key`, '#LockerKinds', '#LockerTakes') WHERE `key` LIKE '#LockerKinds%'";
 	// The storages' tables, with the same columns as `storage`.
 	query_sql "CREATE TABLE IF NOT EXISTS `gear_locker` LIKE `storage`";
 	for (.@id = $@LockerFirst; .@id <= $@GardenChest; .@id++)
@@ -43,21 +65,29 @@ OnLocker:
 // F_LockerKind <item id>: which of $@LockerKind$ an item is, by index.
 function	script	F_LockerKind	{
 	.@type = getiteminfo(getarg(0), ITEMINFO_TYPE);
-	if (.@type == IT_CARD)
+	if (.@type == IT_HEALING || .@type == IT_USABLE || .@type == IT_DELAYCONSUME || .@type == IT_CASH)
 		return 0;
-	if (.@type == IT_HEALING || .@type == IT_USABLE || .@type == IT_DELAYCONSUME || .@type == IT_CASH
-		|| .@type == IT_AMMO)
+	if (.@type == IT_AMMO)
 		return 1;
-	if (.@type != IT_WEAPON && .@type != IT_ARMOR && .@type != IT_SHADOWGEAR && .@type != IT_PETARMOR)
+	if (.@type == IT_CARD)
 		return 2;
+	if (.@type != IT_WEAPON && .@type != IT_ARMOR && .@type != IT_SHADOWGEAR && .@type != IT_PETARMOR) {
+		if (inarray($@LockerCraft, getarg(0)) >= 0)
+			return 3;
+		return inarray($@LockerToken, getarg(0)) >= 0 ? 5 : 4;
+	}
+	if (inarray($@WayItem, getarg(0)) >= 0)
+		return 11;
 	// Uniques, set items and mythics, as in F_FixedPower (crafting.txt). A socketed copy counts as its original.
 	.@base = originalitem(getarg(0));
 	if ((.@base >= 61000 && .@base < 63000) || (.@base >= 66000 && .@base < 67000))
-		return 4;
+		return 9;
 	if (getiteminfo(getarg(0), ITEMINFO_LOCATIONS) & (EQP_COSTUME_HEAD_TOP | EQP_COSTUME_HEAD_MID
 		| EQP_COSTUME_HEAD_LOW | EQP_COSTUME_GARMENT))
-		return 5;
-	return 3;
+		return 10;
+	if (.@type == IT_SHADOWGEAR)
+		return 8;
+	return .@type == IT_WEAPON ? 6 : 7;
 }
 
 // F_LockerName <storage id>: a storage's name for the attached player: "the Gear Locker", or a locker's own name.
@@ -160,7 +190,7 @@ function	script	F_LockerBuy	{
 function	script	F_LockerUnlock	{
 	#CASHPOINTS -= $@LockerMarks;
 	setd "#LockerName" + getarg(0) + "$", "Locker " + (getarg(0) - $@LockerFirst + 1);
-	setd "#LockerKinds" + getarg(0), 0;
+	setd "#LockerTakes" + getarg(0), 0;
 	setd "#LockerSlots" + getarg(0), 100;
 	return;
 }
@@ -194,7 +224,7 @@ function	script	F_LockerManage	{
 			.@slots = getd("#LockerSlots" + .@id);
 			mes getarg(0);
 			mes "^0000FF" + getd("#LockerName" + .@id + "$") + "^000000: " + .@slots + " slots.";
-			.@kinds = getd("#LockerKinds" + .@id);
+			.@kinds = getd("#LockerTakes" + .@id);
 			deletearray .@takes$;
 			for (.@k = 0; .@k < getarraysize($@LockerKind$); .@k++)
 				if (.@kinds & (1 << .@k))
@@ -238,12 +268,15 @@ function	script	F_LockerRename	{
 // F_LockerRules <speaker>, <storage id>: picks the kinds of item Quick Stash puts in one of the attached player's
 // bought lockers, saying which kinds an earlier locker gets first.
 function	script	F_LockerRules	{
-	.@var$ = "#LockerKinds" + getarg(1);
+	.@var$ = "#LockerTakes" + getarg(1);
 	while (true) {
 		mes getarg(0);
 		mes "Pick a kind to switch it on or off for " + getd("#LockerName" + getarg(1) + "$") + ".";
-		mes "Consumables are potions, wings, ammo and other usable items. Quick Stash keeps as many as your Restock " +
-			"list asks for and puts away the rest.";
+		mes "Crafting materials are shards, Shard Dust, essences, catalysts, tempering stones, Warding Seals, metals and " +
+			"elemental stones. Monster loot is every other material.";
+		mes "A locker that takes ^0000FF" + $@LockerKind$[$@LockerHolds] + "^000000 gets more of each item it holds, " +
+			"whatever its kind. Put one of something in by hand, and the rest follows.";
+		mes "Quick Stash keeps as many of each item as your Restock list asks for and puts away the rest.";
 		mes "Quests, recipes and trades count the items in your bought lockers too, apart from refined, carded, broken "
 			+ "or random-option copies. Album card registration still needs them taken out.";
 		.@menu$ = "";
@@ -252,7 +285,7 @@ function	script	F_LockerRules	{
 			// already holds the item.
 			.@first$ = "";
 			for (.@id = $@LockerFirst; .@id < getarg(1) && .@first$ == ""; .@id++)
-				if (getd("#LockerSlots" + .@id) && (getd("#LockerKinds" + .@id) & (1 << .@k)))
+				if (.@k != $@LockerHolds && getd("#LockerSlots" + .@id) && (getd("#LockerTakes" + .@id) & (1 << .@k)))
 					.@first$ = getd("#LockerName" + .@id + "$");
 			if (.@first$ != "")
 				mes "^0000FF" + $@LockerKind$[.@k] + "^000000: " + .@first$ + " gets them first, except what this locker "
@@ -367,7 +400,7 @@ function	script	F_WebLockerKinds	{
 		return "You haven't bought that locker.";
 	if (.@kinds < 0 || .@kinds >= (1 << getarraysize($@LockerKind$)))
 		return "Those kinds of item aren't valid.";
-	setd "#LockerKinds" + .@id, .@kinds;
+	setd "#LockerTakes" + .@id, .@kinds;
 	// Built by hand, since implode warns about an empty array even where a condition skips its result.
 	for (.@k = 0; .@k < getarraysize($@LockerKind$); .@k++)
 		if (.@kinds & (1 << .@k))

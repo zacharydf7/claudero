@@ -44,13 +44,15 @@ Every command the server adds for players, in one place. Type them in the chat b
 - `@locker`: opens the locker menu, where you can open, buy and manage your lockers. They're separate from your Kafra
   storage and shared by all your account's characters: the free Gear Locker (600 slots) and up to five more you can buy
   for 250 Marks each. A bought locker starts with 100 slots and can grow to 600 for zeny. You can name each one and
-  choose what Quick Stash puts in it. Quests, recipes and trades count what's in your bought lockers as well as your
+  choose what Quick Stash puts in it: consumables, ammo, cards, crafting materials (shards, catalysts, tempering stones
+  and the like), monster loot, keys and tokens, weapons, armor, shadow gear, uniques, costumes or Waystones. A locker can
+  also take anything it already holds: put one of something in by hand, and the rest follows. Quests, recipes and trades count what's in your bought lockers as well as your
   Kafra storage, but not refined, carded, broken or random-option copies in a locker. The Gear Locker doesn't count,
   and no locker counts for registering cards in the Album. Lockers won't open during the
   War of Emperium, on PvP and GvG maps, or while your storage or a shop is open.
 - `@stash`: in a town or camp, puts away everything you carry, including potions, wings, ammo and chest keys, except
-  equipped gear, favorites and the amounts on your Restock list. Each item goes to a locker you've set to take its
-  kind: one that already holds the same item, if it has room, or else the first with room. Other gear goes to the Gear
+  equipped gear, favorites and the amounts on your Restock list. Each item goes to a locker you've set to take it:
+  one that already holds the same item, if it has room, or else the first with room. Other gear goes to the Gear
   Locker and the rest to your Kafra storage. Mark an item as a favorite to keep it in your bag.
 - `@restock`: in a town or camp, refills the items on your Restock list, first from your lockers that take them, then
   from your Kafra storage. With buying on, it then buys whatever you're still missing, from any NPC shop that sells it

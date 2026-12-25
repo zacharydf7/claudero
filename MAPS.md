@@ -284,6 +284,11 @@ new area).
   log entry, so nobody has to walk back or take notes. If the clues are gathered during the quest, finding the last one
   gives a second entry that lists them, and finishing the quest removes it. Clues that change from run to run may live
   on the object players have to visit anyway, as the Coral Sanctum's bells list its song.
+- No quest makes players wait for something they can't start themselves: a random event, a clock or a chance meeting.
+  Whoever takes the quest gets a way to set it off, such as a marked place that springs the ambush, a rope that calls
+  the boss, or a monster that always drops what the event drops. The event may still count, or be the faster way. A
+  cycle of a few minutes, like the Stormtide Coast's tide, and a boss that players can summon at its gravestone are
+  fine.
 - Everything a quest sends players across a map to interact with is marked on the minimap while it's still to do, and
   the mark goes when it's done. An NPC or object gets a `questinfo QTYPE_CLICKME, QMARK_PURPLE` line, whose condition
   can depend on the time or on other players (QuestMarks in acts.txt checks it every two seconds). A bare spot or
