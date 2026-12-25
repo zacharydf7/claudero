@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 export type Guide = { slug: string; title: string; summary: string; html: string };
 
 /** The guides in the order the Guide page lists them, by file name without .md. */
-export const GUIDE_ORDER = ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "flats", "spires", "crypt", "canyon", "burrow", "wastes", "oasis", "wells", "valley", "road", "descent", "sun-coins", "strangler", "briarwood", "webwood", "grotto", "rootdeep", "jungle", "sinkmire", "ember", "glass", "tide", "soul", "sky", "forge", "fourth", "reckoning", "commands", "camp",
+export const GUIDE_ORDER = ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "flats", "spires", "crypt", "canyon", "burrow", "wastes", "oasis", "wells", "valley", "road", "descent", "sun-coins", "strangler", "briarwood", "webwood", "grotto", "rootdeep", "jungle", "sinkmire", "ruins", "ember", "glass", "tide", "soul", "sky", "forge", "fourth", "reckoning", "commands", "camp",
   "loot", "garden", "shadow-gear", "masterworks", "stars", "crafting", "hatter", "marks", "album", "legacy", "mastery", "lasting", "armory",
   "ascendancy", "ventures", "waystones", "rifts", "relics", "christmas"];
 

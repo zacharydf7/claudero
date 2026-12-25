@@ -7823,6 +7823,137 @@
        "bits": false
       }
      ]
+    },
+    {
+     "id": 93050,
+     "title": "Wolves Among Raiders - A Raider's Colors",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Ione",
+     "place": "Overgrown Ruins",
+     "area": "Overgrown Ruins",
+     "description": "Bring 8 Raider Armbands to Corin (114, 60), who has left the raiders and can sew you their colors. Ruin Raiders drop them. What's in your storage counts.",
+     "targets": [],
+     "items": [
+      [
+       60704,
+       8
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 93051,
+     "title": "Wolves Among Raiders - Inside the Dig",
+     "kind": "side",
+     "daily": null,
+     "giver": "Corin",
+     "place": "Overgrown Ruins",
+     "area": "Overgrown Ruins",
+     "description": "Wear the Raider's Colors in the raiders' camp in the northwest. Bring the three crates to the cook, the clerk and the digger, and stand by each of three tents for 10 seconds to listen. All six are marked on your minimap. Then return to Sister Ione (269, 192). The colors last 10 minutes, and hitting a raider ends them. Corin (114, 60) has more.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Camp",
+       "count": 63,
+       "label": "camp",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93052,
+     "title": "Wolves Among Raiders - The Water",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Ione",
+     "place": "Overgrown Ruins",
+     "area": "Overgrown Ruins",
+     "description": "Flood the raiders' tunnel under the North Basin the way the gatekeepers' verse says: - \"Give the south its fill, then let the south give it back.\" Each of the four sluice gates empties its own canal into the next one: north into the temple's, the temple's into the east, the east into the south, and the south into the north. It takes two gates, the second while the south is still flooded. If the south is flooded already, you only need the second. They're on your minimap. Then return to Sister Ione (269, 192).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3RuinWater",
+       "count": 1,
+       "label": "ruinwater",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 93053,
+     "title": "Wolves Among Raiders - What They Woke",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Ione",
+     "place": "Overgrown Ruins",
+     "area": "Overgrown Ruins",
+     "description": "Defeat Raider Captain Sella in the raiders' camp (110, 360) and the Mossbound Idol on the temple steps (235, 215), in either order. Then return to Sister Ione (269, 192).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3RuinBoss",
+       "count": 3,
+       "label": "ruinboss",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93054,
+     "title": "Drain the Old City",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Ione",
+     "place": "Overgrown Ruins",
+     "area": "Overgrown Ruins",
+     "description": "Find a stone tablet in each of the city's four canals. Each lies in one of six piles of salvage on the bed, and you can only search them while the canal is empty: turn its sluice gate. A tablet is always in the same pile for you. Then return to Sister Ione (269, 192).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Tablets",
+       "count": 15,
+       "label": "tablets",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93055,
+     "title": "The Dryad's Grove",
+     "kind": "side",
+     "daily": null,
+     "giver": "Willa",
+     "place": "Overgrown Ruins",
+     "area": "Overgrown Ruins",
+     "description": "Defeat 20 Ruin Raiders within 30 cells of Willa's pond (300, 310). Raiders you kill in the Raider's Colors don't count. Then return to Willa.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3PondRaiders",
+       "count": 20,
+       "label": "pondraiders",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93056,
+     "title": "Statues That Breathe",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Ione",
+     "place": "Overgrown Ruins",
+     "area": "Overgrown Ruins",
+     "description": "Ten old statues are marked on your minimap, and five of them are only asleep. Stand near one and watch: a sleeping one breathes out a little dust every 10 seconds. Wake the five. Then return to Sister Ione (269, 192).",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -8300,6 +8431,26 @@
      "map": "a3_nest",
      "place": "Spider Grotto",
      "mob": 31735,
+     "amount": 1,
+     "minutes": [
+      25,
+      35
+     ]
+    },
+    {
+     "map": "a3_fild04",
+     "place": "Overgrown Ruins",
+     "mob": 31740,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
+     ]
+    },
+    {
+     "map": "a3_fild04",
+     "place": "Overgrown Ruins",
+     "mob": 31741,
      "amount": 1,
      "minutes": [
       25,

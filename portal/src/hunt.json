@@ -617,7 +617,7 @@
        "map": "a1_rift054",
        "name": "Memory Rift: Mt.Mjolnir South Foothills",
        "act": 1,
-       "power": 298
+       "power": 299
       }
      ],
      "total": 3
@@ -965,7 +965,7 @@
        "map": "a3_rift2_07",
        "name": "Memory Rift: Rockridge Mine",
        "act": 3,
-       "power": 3683
+       "power": 3684
       }
      ],
      "total": 8
@@ -987,7 +987,7 @@
        "map": "a1_rift054",
        "name": "Memory Rift: Mt.Mjolnir South Foothills",
        "act": 1,
-       "power": 298
+       "power": 299
       }
      ],
      "total": 1
@@ -1002,13 +1002,13 @@
        "map": "a1_rift054",
        "name": "Memory Rift: Mt.Mjolnir South Foothills",
        "act": 1,
-       "power": 298
+       "power": 299
       },
       {
        "map": "a1_rift028",
        "name": "Memory Rift: Prontera Field 7",
        "act": 1,
-       "power": 298
+       "power": 299
       },
       {
        "map": "a1_rift012",
@@ -1051,7 +1051,7 @@
        "map": "a1_rift054",
        "name": "Memory Rift: Mt.Mjolnir South Foothills",
        "act": 1,
-       "power": 298
+       "power": 299
       },
       {
        "map": "a1_rift004",
@@ -1158,7 +1158,7 @@
        "map": "a1_rift028",
        "name": "Memory Rift: Prontera Field 7",
        "act": 1,
-       "power": 298
+       "power": 299
       }
      ],
      "total": 1
@@ -1173,7 +1173,7 @@
        "map": "a1_rift028",
        "name": "Memory Rift: Prontera Field 7",
        "act": 1,
-       "power": 298
+       "power": 299
       },
       {
        "map": "a1_rift044",
@@ -1241,7 +1241,7 @@
        "map": "a2_rift075",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 2,
-       "power": 1792
+       "power": 1793
       }
      ],
      "total": 1
@@ -1289,13 +1289,13 @@
        "map": "a2_rift075",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 2,
-       "power": 1792
+       "power": 1793
       },
       {
        "map": "a1_rift079",
        "name": "Memory Rift: Ida Plane",
        "act": 1,
-       "power": 2841
+       "power": 2842
       }
      ],
      "total": 5
@@ -1895,7 +1895,7 @@
        "map": "a1_rift087",
        "name": "Memory Rift: Undersea Tunnel B3",
        "act": 1,
-       "power": 673
+       "power": 674
       },
       {
        "map": "a1_rift069",
@@ -2270,7 +2270,7 @@
        "map": "a1_rift057",
        "name": "Memory Rift: Ayothaya Field 1",
        "act": 1,
-       "power": 812
+       "power": 813
       },
       {
        "map": "a1_rift044",
@@ -2501,7 +2501,7 @@
        "map": "a1_rift057",
        "name": "Memory Rift: Ayothaya Field 1",
        "act": 1,
-       "power": 812
+       "power": 813
       }
      ],
      "total": 1
@@ -2528,7 +2528,7 @@
        "map": "a1_rift057",
        "name": "Memory Rift: Ayothaya Field 1",
        "act": 1,
-       "power": 812
+       "power": 813
       },
       {
        "map": "a1_rift044",
@@ -2595,7 +2595,7 @@
        "map": "a1_rift055",
        "name": "Memory Rift: Prontera Field 3",
        "act": 1,
-       "power": 812
+       "power": 813
       },
       {
        "map": "a1_rift044",
@@ -2850,7 +2850,7 @@
        "map": "a1_rift055",
        "name": "Memory Rift: Prontera Field 3",
        "act": 1,
-       "power": 812
+       "power": 813
       }
      ],
      "total": 1
@@ -2886,13 +2886,13 @@
        "map": "a1_rift057",
        "name": "Memory Rift: Ayothaya Field 1",
        "act": 1,
-       "power": 812
+       "power": 813
       },
       {
        "map": "a1_rift055",
        "name": "Memory Rift: Prontera Field 3",
        "act": 1,
-       "power": 812
+       "power": 813
       },
       {
        "map": "a1_rift136",
@@ -3387,7 +3387,7 @@
        "map": "a1_rift087",
        "name": "Memory Rift: Undersea Tunnel B3",
        "act": 1,
-       "power": 673
+       "power": 674
       }
      ],
      "total": 1
@@ -3408,7 +3408,7 @@
        "map": "a1_rift087",
        "name": "Memory Rift: Undersea Tunnel B3",
        "act": 1,
-       "power": 673
+       "power": 674
       }
      ],
      "total": 2
@@ -3430,7 +3430,7 @@
        "map": "a1_rift079",
        "name": "Memory Rift: Ida Plane",
        "act": 1,
-       "power": 2841
+       "power": 2842
       }
      ],
      "total": 1
@@ -3445,13 +3445,13 @@
        "map": "a1_rift079",
        "name": "Memory Rift: Ida Plane",
        "act": 1,
-       "power": 2841
+       "power": 2842
       },
       {
        "map": "a2_rift012",
        "name": "Memory Rift: Ida Plane",
        "act": 2,
-       "power": 2841
+       "power": 2842
       }
      ],
      "total": 2
@@ -3556,7 +3556,7 @@
        "map": "a2_rift071",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 2,
-       "power": 3210
+       "power": 3211
       }
      ],
      "total": 2
@@ -3743,7 +3743,7 @@
        "map": "a2_rift005",
        "name": "Memory Rift: Inside Pyramid F3",
        "act": 2,
-       "power": 864
+       "power": 865
       },
       {
        "map": "a1_rift130",
@@ -4188,7 +4188,7 @@
        "map": "a1_rift137",
        "name": "Memory Rift: Geffen Field 6",
        "act": 1,
-       "power": 945
+       "power": 946
       },
       {
        "map": "a1_rift044",
@@ -4359,13 +4359,13 @@
        "map": "a2_rift075",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 2,
-       "power": 1792
+       "power": 1793
       },
       {
        "map": "a1_rift127",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 1,
-       "power": 2841
+       "power": 2842
       }
      ],
      "total": 2
@@ -4734,13 +4734,13 @@
        "map": "a2_rift013",
        "name": "Memory Rift: Fortu Luna",
        "act": 2,
-       "power": 1660
+       "power": 1661
       },
       {
        "map": "a1_rift122",
        "name": "Memory Rift: Kordt Forest",
        "act": 1,
-       "power": 1660
+       "power": 1661
       }
      ],
      "total": 3
@@ -4761,13 +4761,13 @@
        "map": "a2_rift013",
        "name": "Memory Rift: Fortu Luna",
        "act": 2,
-       "power": 1660
+       "power": 1661
       },
       {
        "map": "a1_rift122",
        "name": "Memory Rift: Kordt Forest",
        "act": 1,
-       "power": 1660
+       "power": 1661
       }
      ],
      "total": 3
@@ -4788,13 +4788,13 @@
        "map": "a2_rift013",
        "name": "Memory Rift: Fortu Luna",
        "act": 2,
-       "power": 1660
+       "power": 1661
       },
       {
        "map": "a1_rift122",
        "name": "Memory Rift: Kordt Forest",
        "act": 1,
-       "power": 1660
+       "power": 1661
       }
      ],
      "total": 3
@@ -4859,7 +4859,7 @@
        "map": "a1_rift087",
        "name": "Memory Rift: Undersea Tunnel B3",
        "act": 1,
-       "power": 673
+       "power": 674
       }
      ],
      "total": 1
@@ -4921,7 +4921,7 @@
        "map": "a1_rift087",
        "name": "Memory Rift: Undersea Tunnel B3",
        "act": 1,
-       "power": 673
+       "power": 674
       }
      ],
      "total": 1
@@ -4965,7 +4965,7 @@
        "map": "a2_rift005",
        "name": "Memory Rift: Inside Pyramid F3",
        "act": 2,
-       "power": 864
+       "power": 865
       },
       {
        "map": "a2_rift028",
@@ -5228,7 +5228,7 @@
        "map": "a3_rift014",
        "name": "Memory Rift: Clock Tower F4",
        "act": 3,
-       "power": 1654
+       "power": 1655
       },
       {
        "map": "a2_rift010",
@@ -5240,7 +5240,7 @@
        "map": "a2_rift076",
        "name": "Memory Rift: Glastheim F1",
        "act": 2,
-       "power": 1834
+       "power": 1835
       },
       {
        "map": "a2_rift017",
@@ -5367,7 +5367,7 @@
        "map": "a2_rift005",
        "name": "Memory Rift: Inside Pyramid F3",
        "act": 2,
-       "power": 864
+       "power": 865
       }
      ],
      "total": 1
@@ -5403,7 +5403,7 @@
        "map": "a2_rift005",
        "name": "Memory Rift: Inside Pyramid F3",
        "act": 2,
-       "power": 864
+       "power": 865
       },
       {
        "map": "a2_rift035",
@@ -5437,7 +5437,7 @@
        "map": "a2_rift005",
        "name": "Memory Rift: Inside Pyramid F3",
        "act": 2,
-       "power": 864
+       "power": 865
       },
       {
        "map": "a2_rift035",
@@ -5650,7 +5650,7 @@
        "map": "a2_rift050",
        "name": "Memory Rift: Inside Glastheim",
        "act": 2,
-       "power": 1542
+       "power": 1543
       }
      ],
      "total": 1
@@ -5671,7 +5671,7 @@
        "map": "a2_rift050",
        "name": "Memory Rift: Inside Glastheim",
        "act": 2,
-       "power": 1542
+       "power": 1543
       },
       {
        "map": "a2_rift010",
@@ -5921,7 +5921,7 @@
        "map": "a1_rift137",
        "name": "Memory Rift: Geffen Field 6",
        "act": 1,
-       "power": 945
+       "power": 946
       },
       {
        "map": "a1_rift044",
@@ -6000,7 +6000,7 @@
        "map": "a1_rift137",
        "name": "Memory Rift: Geffen Field 6",
        "act": 1,
-       "power": 945
+       "power": 946
       }
      ],
      "total": 1
@@ -6015,7 +6015,7 @@
        "map": "a1_rift137",
        "name": "Memory Rift: Geffen Field 6",
        "act": 1,
-       "power": 945
+       "power": 946
       },
       {
        "map": "a2_rift019",
@@ -6660,7 +6660,7 @@
        "map": "a1_rift111",
        "name": "Memory Rift: Glastheim",
        "act": 1,
-       "power": 1875
+       "power": 1876
       },
       {
        "map": "a2_rift057",
@@ -6923,7 +6923,7 @@
        "map": "a1_rift111",
        "name": "Memory Rift: Glastheim",
        "act": 1,
-       "power": 1875
+       "power": 1876
       }
      ],
      "total": 1
@@ -6938,7 +6938,7 @@
        "map": "a2_rift053",
        "name": "Memory Rift: Glastheim Underground Waterway B2",
        "act": 2,
-       "power": 1875
+       "power": 1876
       }
      ],
      "total": 1
@@ -6953,13 +6953,13 @@
        "map": "a1_rift111",
        "name": "Memory Rift: Glastheim",
        "act": 1,
-       "power": 1875
+       "power": 1876
       },
       {
        "map": "a2_rift053",
        "name": "Memory Rift: Glastheim Underground Waterway B2",
        "act": 2,
-       "power": 1875
+       "power": 1876
       },
       {
        "map": "a3_rift021",
@@ -7005,7 +7005,7 @@
        "map": "a2_rift043",
        "name": "Memory Rift: Yuno Field",
        "act": 2,
-       "power": 1255
+       "power": 1256
       }
      ],
      "total": 1
@@ -7035,13 +7035,13 @@
        "map": "a2_rift022",
        "name": "Memory Rift: Kiel Hyre's Academy",
        "act": 2,
-       "power": 1255
+       "power": 1256
       },
       {
        "map": "a2_rift043",
        "name": "Memory Rift: Yuno Field",
        "act": 2,
-       "power": 1255
+       "power": 1256
       },
       {
        "map": "a2_rift046",
@@ -7081,7 +7081,7 @@
        "map": "a1_rift116",
        "name": "Memory Rift: Kokomo Beach",
        "act": 1,
-       "power": 899
+       "power": 900
       },
       {
        "map": "a1_rift124",
@@ -7109,7 +7109,7 @@
        "map": "a1_rift116",
        "name": "Memory Rift: Kokomo Beach",
        "act": 1,
-       "power": 899
+       "power": 900
       },
       {
        "map": "a1_rift025",
@@ -7369,7 +7369,7 @@
        "map": "a2_rift022",
        "name": "Memory Rift: Kiel Hyre's Academy",
        "act": 2,
-       "power": 1255
+       "power": 1256
       }
      ],
      "total": 1
@@ -7390,7 +7390,7 @@
        "map": "a2_rift022",
        "name": "Memory Rift: Kiel Hyre's Academy",
        "act": 2,
-       "power": 1255
+       "power": 1256
       },
       {
        "map": "a2_rift046",
@@ -7633,13 +7633,13 @@
        "map": "a2_rift050",
        "name": "Memory Rift: Inside Glastheim",
        "act": 2,
-       "power": 1542
+       "power": 1543
       },
       {
        "map": "a2_rift076",
        "name": "Memory Rift: Glastheim F1",
        "act": 2,
-       "power": 1834
+       "power": 1835
       }
      ],
      "total": 2
@@ -7821,7 +7821,7 @@
        "map": "a2_rift037",
        "name": "Memory Rift: Niflheim, Realm of the Dead",
        "act": 2,
-       "power": 1725
+       "power": 1726
       },
       {
        "map": "a3_rift010",
@@ -8175,7 +8175,7 @@
        "map": "a2_rift050",
        "name": "Memory Rift: Inside Glastheim",
        "act": 2,
-       "power": 1542
+       "power": 1543
       },
       {
        "map": "a3_rift002",
@@ -8187,13 +8187,13 @@
        "map": "a3_rift014",
        "name": "Memory Rift: Clock Tower F4",
        "act": 3,
-       "power": 1654
+       "power": 1655
       },
       {
        "map": "a2_rift076",
        "name": "Memory Rift: Glastheim F1",
        "act": 2,
-       "power": 1834
+       "power": 1835
       },
       {
        "map": "a2_rift057",
@@ -8468,7 +8468,7 @@
        "map": "a2_rift037",
        "name": "Memory Rift: Niflheim, Realm of the Dead",
        "act": 2,
-       "power": 1725
+       "power": 1726
       }
      ],
      "total": 1
@@ -8483,7 +8483,7 @@
        "map": "a2_rift037",
        "name": "Memory Rift: Niflheim, Realm of the Dead",
        "act": 2,
-       "power": 1725
+       "power": 1726
       },
       {
        "map": "a3_rift010",
@@ -8686,7 +8686,7 @@
        "map": "a1_rift087",
        "name": "Memory Rift: Undersea Tunnel B3",
        "act": 1,
-       "power": 673
+       "power": 674
       },
       {
        "map": "a1_rift106",
@@ -8896,7 +8896,7 @@
        "map": "a2_rift005",
        "name": "Memory Rift: Inside Pyramid F3",
        "act": 2,
-       "power": 864
+       "power": 865
       },
       {
        "map": "a2_rift045",
@@ -9204,7 +9204,7 @@
        "map": "a2_rift050",
        "name": "Memory Rift: Inside Glastheim",
        "act": 2,
-       "power": 1542
+       "power": 1543
       },
       {
        "map": "a3_rift015",
@@ -9232,7 +9232,7 @@
        "map": "a1_rift028",
        "name": "Memory Rift: Prontera Field 7",
        "act": 1,
-       "power": 298
+       "power": 299
       },
       {
        "map": "a1_rift023",
@@ -9394,7 +9394,7 @@
        "map": "a2_rift041",
        "name": "Memory Rift: Hermit's Checkerboard",
        "act": 2,
-       "power": 2349
+       "power": 2350
       }
      ],
      "total": 1
@@ -9409,13 +9409,13 @@
        "map": "a2_rift041",
        "name": "Memory Rift: Hermit's Checkerboard",
        "act": 2,
-       "power": 2349
+       "power": 2350
       },
       {
        "map": "a2_rift014",
        "name": "Memory Rift: Temple of the Western Queen",
        "act": 2,
-       "power": 2349
+       "power": 2350
       }
      ],
      "total": 2
@@ -9477,13 +9477,13 @@
        "map": "a2_rift050",
        "name": "Memory Rift: Inside Glastheim",
        "act": 2,
-       "power": 1542
+       "power": 1543
       },
       {
        "map": "a2_rift076",
        "name": "Memory Rift: Glastheim F1",
        "act": 2,
-       "power": 1834
+       "power": 1835
       }
      ],
      "total": 2
@@ -9889,7 +9889,7 @@
        "map": "a3_rift014",
        "name": "Memory Rift: Clock Tower F4",
        "act": 3,
-       "power": 1654
+       "power": 1655
       }
      ],
      "total": 4
@@ -10031,7 +10031,7 @@
        "map": "a2_rift041",
        "name": "Memory Rift: Hermit's Checkerboard",
        "act": 2,
-       "power": 2349
+       "power": 2350
       }
      ],
      "total": 2
@@ -10155,13 +10155,13 @@
        "map": "a3_rift014",
        "name": "Memory Rift: Clock Tower F4",
        "act": 3,
-       "power": 1654
+       "power": 1655
       },
       {
        "map": "a2_rift076",
        "name": "Memory Rift: Glastheim F1",
        "act": 2,
-       "power": 1834
+       "power": 1835
       },
       {
        "map": "a3_rift012",
@@ -10201,7 +10201,7 @@
        "map": "a2_rift076",
        "name": "Memory Rift: Glastheim F1",
        "act": 2,
-       "power": 1834
+       "power": 1835
       },
       {
        "map": "a3_rift012",
@@ -10403,7 +10403,7 @@
        "map": "a3_rift014",
        "name": "Memory Rift: Clock Tower F4",
        "act": 3,
-       "power": 1654
+       "power": 1655
       }
      ],
      "total": 2
@@ -10490,7 +10490,7 @@
        "map": "a1_rift116",
        "name": "Memory Rift: Kokomo Beach",
        "act": 1,
-       "power": 899
+       "power": 900
       },
       {
        "map": "a1_rift025",
@@ -10626,7 +10626,7 @@
        "map": "a3_rift014",
        "name": "Memory Rift: Clock Tower F4",
        "act": 3,
-       "power": 1654
+       "power": 1655
       },
       {
        "map": "a3_rift019",
@@ -10721,7 +10721,7 @@
        "map": "a2_rift050",
        "name": "Memory Rift: Inside Glastheim",
        "act": 2,
-       "power": 1542
+       "power": 1543
       },
       {
        "map": "a3_rift028",
@@ -10733,7 +10733,7 @@
        "map": "a2_rift076",
        "name": "Memory Rift: Glastheim F1",
        "act": 2,
-       "power": 1834
+       "power": 1835
       },
       {
        "map": "a2_rift057",
@@ -11141,7 +11141,7 @@
        "map": "a2_rift041",
        "name": "Memory Rift: Hermit's Checkerboard",
        "act": 2,
-       "power": 2349
+       "power": 2350
       }
      ],
      "total": 2
@@ -11536,7 +11536,7 @@
        "map": "a1_rift116",
        "name": "Memory Rift: Kokomo Beach",
        "act": 1,
-       "power": 899
+       "power": 900
       },
       {
        "map": "a1_rift025",
@@ -11672,7 +11672,7 @@
        "map": "a2_rift037",
        "name": "Memory Rift: Niflheim, Realm of the Dead",
        "act": 2,
-       "power": 1725
+       "power": 1726
       },
       {
        "map": "a3_rift010",
@@ -11794,13 +11794,13 @@
        "map": "a2_rift022",
        "name": "Memory Rift: Kiel Hyre's Academy",
        "act": 2,
-       "power": 1255
+       "power": 1256
       },
       {
        "map": "a2_rift043",
        "name": "Memory Rift: Yuno Field",
        "act": 2,
-       "power": 1255
+       "power": 1256
       },
       {
        "map": "a1_rift029",
@@ -11828,7 +11828,7 @@
        "map": "a2_rift014",
        "name": "Memory Rift: Temple of the Western Queen",
        "act": 2,
-       "power": 2349
+       "power": 2350
       }
      ],
      "total": 1
@@ -11949,7 +11949,7 @@
        "map": "a1_rift055",
        "name": "Memory Rift: Prontera Field 3",
        "act": 1,
-       "power": 812
+       "power": 813
       },
       {
        "map": "a1_rift134",
@@ -12048,7 +12048,7 @@
        "map": "a2_rift076",
        "name": "Memory Rift: Glastheim F1",
        "act": 2,
-       "power": 1834
+       "power": 1835
       }
      ],
      "total": 1
@@ -12063,7 +12063,7 @@
        "map": "a2_rift076",
        "name": "Memory Rift: Glastheim F1",
        "act": 2,
-       "power": 1834
+       "power": 1835
       }
      ],
      "total": 1
@@ -12150,13 +12150,13 @@
        "map": "a2_rift013",
        "name": "Memory Rift: Fortu Luna",
        "act": 2,
-       "power": 1660
+       "power": 1661
       },
       {
        "map": "a1_rift122",
        "name": "Memory Rift: Kordt Forest",
        "act": 1,
-       "power": 1660
+       "power": 1661
       }
      ],
      "total": 2
@@ -12178,7 +12178,7 @@
        "map": "a2_rift013",
        "name": "Memory Rift: Fortu Luna",
        "act": 2,
-       "power": 1660
+       "power": 1661
       }
      ],
      "total": 1
@@ -12193,13 +12193,13 @@
        "map": "a2_rift013",
        "name": "Memory Rift: Fortu Luna",
        "act": 2,
-       "power": 1660
+       "power": 1661
       },
       {
        "map": "a1_rift122",
        "name": "Memory Rift: Kordt Forest",
        "act": 1,
-       "power": 1660
+       "power": 1661
       }
      ],
      "total": 2
@@ -12264,7 +12264,7 @@
        "map": "a2_rift037",
        "name": "Memory Rift: Niflheim, Realm of the Dead",
        "act": 2,
-       "power": 1725
+       "power": 1726
       },
       {
        "map": "a2_rift060",
@@ -12350,7 +12350,7 @@
        "map": "a2_rift053",
        "name": "Memory Rift: Glastheim Underground Waterway B2",
        "act": 2,
-       "power": 1875
+       "power": 1876
       }
      ],
      "total": 5
@@ -12416,7 +12416,7 @@
        "map": "a3_rift014",
        "name": "Memory Rift: Clock Tower F4",
        "act": 3,
-       "power": 1654
+       "power": 1655
       }
      ],
      "total": 1
@@ -12452,7 +12452,7 @@
        "map": "a3_rift014",
        "name": "Memory Rift: Clock Tower F4",
        "act": 3,
-       "power": 1654
+       "power": 1655
       }
      ],
      "total": 2
@@ -12950,7 +12950,7 @@
        "map": "a3_rift013",
        "name": "Memory Rift: Abyss Lakes Underground Cave F1",
        "act": 3,
-       "power": 3485
+       "power": 3486
       }
      ],
      "total": 2
@@ -13212,7 +13212,7 @@
        "map": "a2_rift037",
        "name": "Memory Rift: Niflheim, Realm of the Dead",
        "act": 2,
-       "power": 1725
+       "power": 1726
       },
       {
        "map": "a3_rift010",
@@ -13387,7 +13387,7 @@
        "map": "a2_rift021",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 2,
-       "power": 2841
+       "power": 2842
       }
      ],
      "total": 5
@@ -13409,7 +13409,7 @@
        "map": "a1_rift116",
        "name": "Memory Rift: Kokomo Beach",
        "act": 1,
-       "power": 899
+       "power": 900
       }
      ],
      "total": 1
@@ -13424,7 +13424,7 @@
        "map": "a1_rift116",
        "name": "Memory Rift: Kokomo Beach",
        "act": 1,
-       "power": 899
+       "power": 900
       }
      ],
      "total": 1
@@ -13446,7 +13446,7 @@
        "map": "a2_rift014",
        "name": "Memory Rift: Temple of the Western Queen",
        "act": 2,
-       "power": 2349
+       "power": 2350
       }
      ],
      "total": 1
@@ -13461,13 +13461,13 @@
        "map": "a2_rift041",
        "name": "Memory Rift: Hermit's Checkerboard",
        "act": 2,
-       "power": 2349
+       "power": 2350
       },
       {
        "map": "a2_rift014",
        "name": "Memory Rift: Temple of the Western Queen",
        "act": 2,
-       "power": 2349
+       "power": 2350
       }
      ],
      "total": 2
@@ -14087,7 +14087,7 @@
        "map": "a2_rift021",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 2,
-       "power": 2841
+       "power": 2842
       }
      ],
      "total": 9
@@ -14186,13 +14186,13 @@
        "map": "a2_rift013",
        "name": "Memory Rift: Fortu Luna",
        "act": 2,
-       "power": 1660
+       "power": 1661
       },
       {
        "map": "a2_rift075",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 2,
-       "power": 1792
+       "power": 1793
       },
       {
        "map": "a2_rift019",
@@ -14204,19 +14204,19 @@
        "map": "a1_rift127",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 1,
-       "power": 2841
+       "power": 2842
       },
       {
        "map": "a1_rift079",
        "name": "Memory Rift: Ida Plane",
        "act": 1,
-       "power": 2841
+       "power": 2842
       },
       {
        "map": "a2_rift012",
        "name": "Memory Rift: Ida Plane",
        "act": 2,
-       "power": 2841
+       "power": 2842
       }
      ],
      "total": 9
@@ -14238,7 +14238,7 @@
        "map": "a1_rift127",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 1,
-       "power": 2841
+       "power": 2842
       }
      ],
      "total": 1
@@ -14253,7 +14253,7 @@
        "map": "a2_rift012",
        "name": "Memory Rift: Ida Plane",
        "act": 2,
-       "power": 2841
+       "power": 2842
       }
      ],
      "total": 1
@@ -14268,25 +14268,25 @@
        "map": "a1_rift127",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 1,
-       "power": 2841
+       "power": 2842
       },
       {
        "map": "a2_rift021",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 2,
-       "power": 2841
+       "power": 2842
       },
       {
        "map": "a1_rift079",
        "name": "Memory Rift: Ida Plane",
        "act": 1,
-       "power": 2841
+       "power": 2842
       },
       {
        "map": "a2_rift012",
        "name": "Memory Rift: Ida Plane",
        "act": 2,
-       "power": 2841
+       "power": 2842
       }
      ],
      "total": 4
@@ -14590,13 +14590,13 @@
        "map": "a3_rift007",
        "name": "Memory Rift: Freya's Sacred Precinct F1",
        "act": 3,
-       "power": 3307
+       "power": 3308
       },
       {
        "map": "a3_rift011",
        "name": "Memory Rift: Freya's Sacred Precinct F2",
        "act": 3,
-       "power": 3307
+       "power": 3308
       }
      ],
      "total": 3
@@ -14624,13 +14624,13 @@
        "map": "a3_rift007",
        "name": "Memory Rift: Freya's Sacred Precinct F1",
        "act": 3,
-       "power": 3307
+       "power": 3308
       },
       {
        "map": "a3_rift011",
        "name": "Memory Rift: Freya's Sacred Precinct F2",
        "act": 3,
-       "power": 3307
+       "power": 3308
       }
      ],
      "total": 3
@@ -15222,7 +15222,7 @@
        "map": "a3_rift040",
        "name": "Memory Rift: Abyss Lakes Underground Cave F3",
        "act": 3,
-       "power": 3654
+       "power": 3655
       },
       {
        "map": "a3_rift033",
@@ -15250,7 +15250,7 @@
        "map": "a3_rift040",
        "name": "Memory Rift: Abyss Lakes Underground Cave F3",
        "act": 3,
-       "power": 3654
+       "power": 3655
       }
      ],
      "total": 1
@@ -15280,7 +15280,7 @@
        "map": "a3_rift040",
        "name": "Memory Rift: Abyss Lakes Underground Cave F3",
        "act": 3,
-       "power": 3654
+       "power": 3655
       },
       {
        "map": "a3_rift033",
@@ -15308,13 +15308,13 @@
        "map": "a3_rift013",
        "name": "Memory Rift: Abyss Lakes Underground Cave F1",
        "act": 3,
-       "power": 3485
+       "power": 3486
       },
       {
        "map": "a3_rift040",
        "name": "Memory Rift: Abyss Lakes Underground Cave F3",
        "act": 3,
-       "power": 3654
+       "power": 3655
       },
       {
        "map": "a3_rift033",
@@ -15342,7 +15342,7 @@
        "map": "a3_rift013",
        "name": "Memory Rift: Abyss Lakes Underground Cave F1",
        "act": 3,
-       "power": 3485
+       "power": 3486
       }
      ],
      "total": 1
@@ -15357,13 +15357,13 @@
        "map": "a3_rift013",
        "name": "Memory Rift: Abyss Lakes Underground Cave F1",
        "act": 3,
-       "power": 3485
+       "power": 3486
       },
       {
        "map": "a3_rift040",
        "name": "Memory Rift: Abyss Lakes Underground Cave F3",
        "act": 3,
-       "power": 3654
+       "power": 3655
       }
      ],
      "total": 2
@@ -15415,7 +15415,7 @@
        "map": "a3_rift013",
        "name": "Memory Rift: Abyss Lakes Underground Cave F1",
        "act": 3,
-       "power": 3485
+       "power": 3486
       },
       {
        "map": "a3_rift033",
@@ -15539,7 +15539,7 @@
        "map": "a3_rift013",
        "name": "Memory Rift: Abyss Lakes Underground Cave F1",
        "act": 3,
-       "power": 3485
+       "power": 3486
       },
       {
        "map": "a3_rift033",
@@ -15567,7 +15567,7 @@
        "map": "a3_rift040",
        "name": "Memory Rift: Abyss Lakes Underground Cave F3",
        "act": 3,
-       "power": 3654
+       "power": 3655
       }
      ],
      "total": 1
@@ -15613,13 +15613,13 @@
        "map": "a3_rift013",
        "name": "Memory Rift: Abyss Lakes Underground Cave F1",
        "act": 3,
-       "power": 3485
+       "power": 3486
       },
       {
        "map": "a3_rift040",
        "name": "Memory Rift: Abyss Lakes Underground Cave F3",
        "act": 3,
-       "power": 3654
+       "power": 3655
       },
       {
        "map": "a3_rift033",
@@ -15647,7 +15647,7 @@
        "map": "a3_rift040",
        "name": "Memory Rift: Abyss Lakes Underground Cave F3",
        "act": 3,
-       "power": 3654
+       "power": 3655
       }
      ],
      "total": 1
@@ -15714,13 +15714,13 @@
        "map": "a3_rift013",
        "name": "Memory Rift: Abyss Lakes Underground Cave F1",
        "act": 3,
-       "power": 3485
+       "power": 3486
       },
       {
        "map": "a3_rift040",
        "name": "Memory Rift: Abyss Lakes Underground Cave F3",
        "act": 3,
-       "power": 3654
+       "power": 3655
       },
       {
        "map": "a3_rift033",
@@ -15823,7 +15823,7 @@
        "map": "a4_rift004",
        "name": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
        "act": 4,
-       "power": 4107
+       "power": 4108
       },
       {
        "map": "a4_rift003",
@@ -16141,7 +16141,7 @@
        "map": "a4_rift004",
        "name": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
        "act": 4,
-       "power": 4107
+       "power": 4108
       }
      ],
      "total": 1
@@ -16177,7 +16177,7 @@
        "map": "a4_rift004",
        "name": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
        "act": 4,
-       "power": 4107
+       "power": 4108
       },
       {
        "map": "a4_rift006",
@@ -16250,7 +16250,7 @@
        "map": "a4_rift004",
        "name": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
        "act": 4,
-       "power": 4107
+       "power": 4108
       },
       {
        "map": "a4_rift006",
@@ -16323,7 +16323,7 @@
        "map": "a4_rift004",
        "name": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
        "act": 4,
-       "power": 4107
+       "power": 4108
       },
       {
        "map": "a4_rift006",
@@ -16396,7 +16396,7 @@
        "map": "a4_rift004",
        "name": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
        "act": 4,
-       "power": 4107
+       "power": 4108
       },
       {
        "map": "a4_rift006",
@@ -16476,7 +16476,7 @@
        "map": "a4_rift004",
        "name": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
        "act": 4,
-       "power": 4107
+       "power": 4108
       }
      ],
      "total": 1
@@ -16970,7 +16970,7 @@
        "map": "a3_rift007",
        "name": "Memory Rift: Freya's Sacred Precinct F1",
        "act": 3,
-       "power": 3307
+       "power": 3308
       }
      ],
      "total": 1
@@ -16985,13 +16985,13 @@
        "map": "a3_rift007",
        "name": "Memory Rift: Freya's Sacred Precinct F1",
        "act": 3,
-       "power": 3307
+       "power": 3308
       },
       {
        "map": "a3_rift011",
        "name": "Memory Rift: Freya's Sacred Precinct F2",
        "act": 3,
-       "power": 3307
+       "power": 3308
       }
      ],
      "total": 2
@@ -17013,7 +17013,7 @@
        "map": "a3_rift011",
        "name": "Memory Rift: Freya's Sacred Precinct F2",
        "act": 3,
-       "power": 3307
+       "power": 3308
       }
      ],
      "total": 1
@@ -17028,13 +17028,13 @@
        "map": "a3_rift007",
        "name": "Memory Rift: Freya's Sacred Precinct F1",
        "act": 3,
-       "power": 3307
+       "power": 3308
       },
       {
        "map": "a3_rift011",
        "name": "Memory Rift: Freya's Sacred Precinct F2",
        "act": 3,
-       "power": 3307
+       "power": 3308
       },
       {
        "map": "a3_rift036",
@@ -17083,13 +17083,13 @@
        "map": "a3_rift007",
        "name": "Memory Rift: Freya's Sacred Precinct F1",
        "act": 3,
-       "power": 3307
+       "power": 3308
       },
       {
        "map": "a3_rift011",
        "name": "Memory Rift: Freya's Sacred Precinct F2",
        "act": 3,
-       "power": 3307
+       "power": 3308
       },
       {
        "map": "a3_rift035",
@@ -17129,7 +17129,7 @@
        "map": "a3_rift011",
        "name": "Memory Rift: Freya's Sacred Precinct F2",
        "act": 3,
-       "power": 3307
+       "power": 3308
       },
       {
        "map": "a3_rift035",
@@ -17456,7 +17456,7 @@
        "map": "a2_rift021",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 2,
-       "power": 2841
+       "power": 2842
       }
      ],
      "total": 8
@@ -17511,7 +17511,7 @@
        "map": "a2_rift075",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 2,
-       "power": 1792
+       "power": 1793
       },
       {
        "map": "a2_rift025",
@@ -17715,13 +17715,13 @@
        "map": "a1_rift127",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 1,
-       "power": 2841
+       "power": 2842
       },
       {
        "map": "a2_rift012",
        "name": "Memory Rift: Ida Plane",
        "act": 2,
-       "power": 2841
+       "power": 2842
       }
      ],
      "total": 5
@@ -17771,7 +17771,7 @@
        "map": "a2_rift071",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 2,
-       "power": 3210
+       "power": 3211
       },
       {
        "map": "a4_rift012",
@@ -17805,7 +17805,7 @@
        "map": "a2_rift071",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 2,
-       "power": 3210
+       "power": 3211
       },
       {
        "map": "a4_rift012",
@@ -17854,7 +17854,7 @@
        "map": "a2_rift071",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 2,
-       "power": 3210
+       "power": 3211
       },
       {
        "map": "a4_rift012",
@@ -17974,7 +17974,7 @@
        "map": "a2_rift071",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 2,
-       "power": 3210
+       "power": 3211
       },
       {
        "map": "a4_rift012",
@@ -18002,7 +18002,7 @@
        "map": "a2_rift071",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 2,
-       "power": 3210
+       "power": 3211
       },
       {
        "map": "a4_rift012",
@@ -18030,7 +18030,7 @@
        "map": "a2_rift071",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 2,
-       "power": 3210
+       "power": 3211
       }
      ],
      "total": 1
@@ -18045,7 +18045,7 @@
        "map": "a2_rift071",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 2,
-       "power": 3210
+       "power": 3211
       }
      ],
      "total": 1
@@ -18494,13 +18494,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3667
+       "power": 3668
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3667
+       "power": 3668
       }
      ],
      "total": 4
@@ -18595,13 +18595,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3667
+       "power": 3668
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3667
+       "power": 3668
       }
      ],
      "total": 4
@@ -18876,7 +18876,7 @@
        "map": "a4_rift014",
        "name": "Memory Rift: Schwartzvald Guild Dungeon",
        "act": 4,
-       "power": 2964
+       "power": 2965
       }
      ],
      "total": 1
@@ -19071,7 +19071,7 @@
        "map": "a4_rift014",
        "name": "Memory Rift: Schwartzvald Guild Dungeon",
        "act": 4,
-       "power": 2964
+       "power": 2965
       }
      ],
      "total": 1
@@ -19086,7 +19086,7 @@
        "map": "a4_rift014",
        "name": "Memory Rift: Schwartzvald Guild Dungeon",
        "act": 4,
-       "power": 2964
+       "power": 2965
       }
      ],
      "total": 1
@@ -19108,7 +19108,7 @@
        "map": "a4_rift014",
        "name": "Memory Rift: Schwartzvald Guild Dungeon",
        "act": 4,
-       "power": 2964
+       "power": 2965
       }
      ],
      "total": 1
@@ -19167,7 +19167,7 @@
        "map": "a4_rift014",
        "name": "Memory Rift: Schwartzvald Guild Dungeon",
        "act": 4,
-       "power": 2964
+       "power": 2965
       }
      ],
      "total": 1
@@ -19455,7 +19455,7 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3667
+       "power": 3668
       }
      ],
      "total": 1
@@ -19470,13 +19470,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3667
+       "power": 3668
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3667
+       "power": 3668
       }
      ],
      "total": 2
@@ -19498,7 +19498,7 @@
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3667
+       "power": 3668
       }
      ],
      "total": 1
@@ -19513,13 +19513,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3667
+       "power": 3668
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3667
+       "power": 3668
       }
      ],
      "total": 2
@@ -19541,13 +19541,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3667
+       "power": 3668
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3667
+       "power": 3668
       }
      ],
      "total": 2
@@ -19569,13 +19569,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3667
+       "power": 3668
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 3667
+       "power": 3668
       }
      ],
      "total": 2
@@ -19619,7 +19619,7 @@
        "map": "a5_rift2_00",
        "name": "Memory Rift: Twisted Clock Tower F3",
        "act": 5,
-       "power": 5770
+       "power": 5771
       }
      ],
      "total": 1
@@ -19641,7 +19641,7 @@
        "map": "a5_rift2_00",
        "name": "Memory Rift: Twisted Clock Tower F3",
        "act": 5,
-       "power": 5770
+       "power": 5771
       }
      ],
      "total": 1
@@ -19663,7 +19663,7 @@
        "map": "a5_rift2_00",
        "name": "Memory Rift: Twisted Clock Tower F3",
        "act": 5,
-       "power": 5770
+       "power": 5771
       }
      ],
      "total": 1
@@ -19685,7 +19685,7 @@
        "map": "a5_rift2_00",
        "name": "Memory Rift: Twisted Clock Tower F3",
        "act": 5,
-       "power": 5770
+       "power": 5771
       }
      ],
      "total": 1
@@ -19707,7 +19707,7 @@
        "map": "a5_rift2_00",
        "name": "Memory Rift: Twisted Clock Tower F3",
        "act": 5,
-       "power": 5770
+       "power": 5771
       }
      ],
      "total": 1
@@ -19729,7 +19729,7 @@
        "map": "a5_rift2_01",
        "name": "Memory Rift: Research Building-WISH",
        "act": 5,
-       "power": 3255
+       "power": 3254
       }
      ],
      "total": 1
@@ -19751,7 +19751,7 @@
        "map": "a5_rift2_01",
        "name": "Memory Rift: Research Building-WISH",
        "act": 5,
-       "power": 3255
+       "power": 3254
       }
      ],
      "total": 1
@@ -19773,7 +19773,7 @@
        "map": "a5_rift2_06",
        "name": "Memory Rift: Second Warehouse F1",
        "act": 5,
-       "power": 7290
+       "power": 7288
       }
      ],
      "total": 1
@@ -19887,7 +19887,7 @@
        "map": "a2_rift036",
        "name": "Memory Rift: Dremuci Forest",
        "act": 2,
-       "power": 2082
+       "power": 2083
       }
      ],
      "total": 2
@@ -19909,7 +19909,7 @@
        "map": "a2_rift036",
        "name": "Memory Rift: Dremuci Forest",
        "act": 2,
-       "power": 2082
+       "power": 2083
       }
      ],
      "total": 1
@@ -19930,7 +19930,7 @@
        "map": "a2_rift036",
        "name": "Memory Rift: Dremuci Forest",
        "act": 2,
-       "power": 2082
+       "power": 2083
       }
      ],
      "total": 2
@@ -19952,7 +19952,7 @@
        "map": "a2_rift036",
        "name": "Memory Rift: Dremuci Forest",
        "act": 2,
-       "power": 2082
+       "power": 2083
       }
      ],
      "total": 1
@@ -19974,7 +19974,7 @@
        "map": "a2_rift036",
        "name": "Memory Rift: Dremuci Forest",
        "act": 2,
-       "power": 2082
+       "power": 2083
       }
      ],
      "total": 1
@@ -19996,7 +19996,7 @@
        "map": "a3_rift2_07",
        "name": "Memory Rift: Rockridge Mine",
        "act": 3,
-       "power": 3683
+       "power": 3684
       }
      ],
      "total": 1
@@ -20018,7 +20018,7 @@
        "map": "a3_rift2_07",
        "name": "Memory Rift: Rockridge Mine",
        "act": 3,
-       "power": 3683
+       "power": 3684
       }
      ],
      "total": 1
@@ -20040,7 +20040,7 @@
        "map": "a3_rift2_07",
        "name": "Memory Rift: Rockridge Mine",
        "act": 3,
-       "power": 3683
+       "power": 3684
       }
      ],
      "total": 1
@@ -20062,7 +20062,7 @@
        "map": "a3_rift2_07",
        "name": "Memory Rift: Rockridge Mine",
        "act": 3,
-       "power": 3683
+       "power": 3684
       }
      ],
      "total": 1
@@ -20084,7 +20084,7 @@
        "map": "a3_rift2_07",
        "name": "Memory Rift: Rockridge Mine",
        "act": 3,
-       "power": 3683
+       "power": 3684
       }
      ],
      "total": 1
@@ -20106,7 +20106,7 @@
        "map": "a5_rift2_04",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F2",
        "act": 5,
-       "power": 4780
+       "power": 4779
       }
      ],
      "total": 1
@@ -20128,7 +20128,7 @@
        "map": "a5_rift2_04",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F2",
        "act": 5,
-       "power": 4780
+       "power": 4779
       }
      ],
      "total": 1
@@ -20150,7 +20150,7 @@
        "map": "a5_rift2_04",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F2",
        "act": 5,
-       "power": 4780
+       "power": 4779
       }
      ],
      "total": 1
@@ -20172,7 +20172,7 @@
        "map": "a5_rift2_05",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
        "act": 5,
-       "power": 4818
+       "power": 4817
       }
      ],
      "total": 1
@@ -20194,13 +20194,13 @@
        "map": "a5_rift2_04",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F2",
        "act": 5,
-       "power": 4780
+       "power": 4779
       },
       {
        "map": "a5_rift2_05",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
        "act": 5,
-       "power": 4818
+       "power": 4817
       }
      ],
      "total": 2
@@ -20222,7 +20222,7 @@
        "map": "a5_rift2_05",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
        "act": 5,
-       "power": 4818
+       "power": 4817
       }
      ],
      "total": 1
@@ -20244,7 +20244,7 @@
        "map": "a5_rift2_05",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
        "act": 5,
-       "power": 4818
+       "power": 4817
       }
      ],
      "total": 1
@@ -20266,7 +20266,7 @@
        "map": "a5_rift2_04",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F2",
        "act": 5,
-       "power": 4780
+       "power": 4779
       }
      ],
      "total": 1
@@ -20288,7 +20288,7 @@
        "map": "a5_rift3_01",
        "name": "Memory Rift: Glast Heim Abyss",
        "act": 5,
-       "power": 8103
+       "power": 8101
       }
      ],
      "total": 1
@@ -20310,7 +20310,7 @@
        "map": "a5_rift3_01",
        "name": "Memory Rift: Glast Heim Abyss",
        "act": 5,
-       "power": 8103
+       "power": 8101
       }
      ],
      "total": 1
@@ -20332,7 +20332,7 @@
        "map": "a5_rift3_01",
        "name": "Memory Rift: Glast Heim Abyss",
        "act": 5,
-       "power": 8103
+       "power": 8101
       }
      ],
      "total": 1
@@ -20354,7 +20354,7 @@
        "map": "a5_rift3_01",
        "name": "Memory Rift: Glast Heim Abyss",
        "act": 5,
-       "power": 8103
+       "power": 8101
       }
      ],
      "total": 1
@@ -20376,7 +20376,7 @@
        "map": "a5_rift3_01",
        "name": "Memory Rift: Glast Heim Abyss",
        "act": 5,
-       "power": 8103
+       "power": 8101
       }
      ],
      "total": 1
@@ -20398,7 +20398,7 @@
        "map": "a5_rift3_01",
        "name": "Memory Rift: Glast Heim Abyss",
        "act": 5,
-       "power": 8103
+       "power": 8101
       }
      ],
      "total": 1
@@ -20420,7 +20420,7 @@
        "map": "a5_rift3_01",
        "name": "Memory Rift: Glast Heim Abyss",
        "act": 5,
-       "power": 8103
+       "power": 8101
       }
      ],
      "total": 1
@@ -20442,7 +20442,7 @@
        "map": "a5_rift3_01",
        "name": "Memory Rift: Glast Heim Abyss",
        "act": 5,
-       "power": 8103
+       "power": 8101
       }
      ],
      "total": 1
@@ -20464,7 +20464,7 @@
        "map": "a5_rift3_01",
        "name": "Memory Rift: Glast Heim Abyss",
        "act": 5,
-       "power": 8103
+       "power": 8101
       }
      ],
      "total": 1
@@ -20486,7 +20486,7 @@
        "map": "a5_rift3_01",
        "name": "Memory Rift: Glast Heim Abyss",
        "act": 5,
-       "power": 8103
+       "power": 8101
       }
      ],
      "total": 1
@@ -20970,7 +20970,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -21566,7 +21566,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -22632,7 +22632,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -22806,7 +22806,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -23004,7 +23004,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -23202,7 +23202,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -23240,7 +23240,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a2_rift047",
@@ -23326,7 +23326,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -23388,7 +23388,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -23450,7 +23450,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -23512,7 +23512,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -23550,7 +23550,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift078",
@@ -23636,7 +23636,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -23674,7 +23674,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift078",
@@ -23760,7 +23760,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -23822,7 +23822,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -23884,7 +23884,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -23946,7 +23946,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -23984,7 +23984,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a2_rift047",
@@ -24046,7 +24046,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift078",
@@ -24108,7 +24108,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift078",
@@ -24170,7 +24170,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift078",
@@ -24226,7 +24226,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a2_rift040",
@@ -24318,7 +24318,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -24430,7 +24430,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -24492,7 +24492,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -24678,7 +24678,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -24740,7 +24740,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -24802,7 +24802,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -24864,7 +24864,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -25112,7 +25112,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -25360,7 +25360,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -25732,7 +25732,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -25794,7 +25794,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -25856,7 +25856,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -25918,7 +25918,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -26042,7 +26042,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -26178,7 +26178,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -26240,7 +26240,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -26302,7 +26302,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -26340,7 +26340,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift078",
@@ -26414,7 +26414,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -26724,7 +26724,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -26892,7 +26892,7 @@
       "map": "a1_rift028",
       "name": "Memory Rift: Prontera Field 7",
       "act": 1,
-      "power": 298
+      "power": 299
      },
      {
       "map": "a1_fild06",
@@ -27146,13 +27146,13 @@
       "map": "a1_rift054",
       "name": "Memory Rift: Mt.Mjolnir South Foothills",
       "act": 1,
-      "power": 298
+      "power": 299
      },
      {
       "map": "a1_rift028",
       "name": "Memory Rift: Prontera Field 7",
       "act": 1,
-      "power": 298
+      "power": 299
      },
      {
       "map": "a1_fild06",
@@ -27202,7 +27202,7 @@
       "map": "a1_rift028",
       "name": "Memory Rift: Prontera Field 7",
       "act": 1,
-      "power": 298
+      "power": 299
      },
      {
       "map": "a1_fild06",
@@ -27270,13 +27270,13 @@
       "map": "a1_rift054",
       "name": "Memory Rift: Mt.Mjolnir South Foothills",
       "act": 1,
-      "power": 298
+      "power": 299
      },
      {
       "map": "a1_rift028",
       "name": "Memory Rift: Prontera Field 7",
       "act": 1,
-      "power": 298
+      "power": 299
      },
      {
       "map": "a1_fild06",
@@ -27326,7 +27326,7 @@
       "map": "a1_rift028",
       "name": "Memory Rift: Prontera Field 7",
       "act": 1,
-      "power": 298
+      "power": 299
      },
      {
       "map": "a1_fild06",
@@ -27388,7 +27388,7 @@
       "map": "a1_rift028",
       "name": "Memory Rift: Prontera Field 7",
       "act": 1,
-      "power": 298
+      "power": 299
      },
      {
       "map": "a1_fild06",
@@ -27512,7 +27512,7 @@
       "map": "a1_rift028",
       "name": "Memory Rift: Prontera Field 7",
       "act": 1,
-      "power": 298
+      "power": 299
      },
      {
       "map": "a1_fild06",
@@ -27580,13 +27580,13 @@
       "map": "a1_rift054",
       "name": "Memory Rift: Mt.Mjolnir South Foothills",
       "act": 1,
-      "power": 298
+      "power": 299
      },
      {
       "map": "a1_rift028",
       "name": "Memory Rift: Prontera Field 7",
       "act": 1,
-      "power": 298
+      "power": 299
      },
      {
       "map": "a1_fild06",
@@ -27660,7 +27660,7 @@
       "map": "a2_fild02",
       "name": "Chittering Canyon",
       "act": 2,
-      "power": 636
+      "power": 635
      },
      {
       "map": "a2_fild06",
@@ -27722,7 +27722,7 @@
       "map": "a2_fild02",
       "name": "Chittering Canyon",
       "act": 2,
-      "power": 636
+      "power": 635
      },
      {
       "map": "a2_fild06",
@@ -27778,7 +27778,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -27840,7 +27840,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -27908,7 +27908,7 @@
       "map": "a2_fild02",
       "name": "Chittering Canyon",
       "act": 2,
-      "power": 636
+      "power": 635
      },
      {
       "map": "a2_fild06",
@@ -27964,7 +27964,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -28032,7 +28032,7 @@
       "map": "a2_fild02",
       "name": "Chittering Canyon",
       "act": 2,
-      "power": 636
+      "power": 635
      },
      {
       "map": "a2_fild06",
@@ -28088,7 +28088,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -28156,7 +28156,7 @@
       "map": "a2_fild02",
       "name": "Chittering Canyon",
       "act": 2,
-      "power": 636
+      "power": 635
      },
      {
       "map": "a2_fild06",
@@ -28218,7 +28218,7 @@
       "map": "a2_fild02",
       "name": "Chittering Canyon",
       "act": 2,
-      "power": 636
+      "power": 635
      },
      {
       "map": "a2_fild06",
@@ -28274,7 +28274,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -28336,7 +28336,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -28398,7 +28398,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -28466,7 +28466,7 @@
       "map": "a2_fild02",
       "name": "Chittering Canyon",
       "act": 2,
-      "power": 636
+      "power": 635
      },
      {
       "map": "a2_fild06",
@@ -28522,7 +28522,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -28584,7 +28584,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -28646,7 +28646,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -28720,7 +28720,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -28782,7 +28782,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -28832,7 +28832,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -28894,7 +28894,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -28956,7 +28956,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -29018,7 +29018,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -29068,7 +29068,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -29142,7 +29142,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -29204,7 +29204,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -29266,7 +29266,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -29328,7 +29328,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -29390,7 +29390,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -29434,7 +29434,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -29496,7 +29496,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -29558,7 +29558,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -29620,7 +29620,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -29682,7 +29682,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -29744,7 +29744,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -29806,7 +29806,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -29868,7 +29868,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -29930,7 +29930,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -29992,7 +29992,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -30054,7 +30054,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -30116,7 +30116,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -30178,7 +30178,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -30240,7 +30240,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -30302,7 +30302,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -30364,7 +30364,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -30426,7 +30426,7 @@
       "map": "a1_rift028",
       "name": "Memory Rift: Prontera Field 7",
       "act": 1,
-      "power": 298
+      "power": 299
      },
      {
       "map": "a1_fild06",
@@ -30488,7 +30488,7 @@
       "map": "a1_rift028",
       "name": "Memory Rift: Prontera Field 7",
       "act": 1,
-      "power": 298
+      "power": 299
      },
      {
       "map": "a1_fild06",
@@ -30556,7 +30556,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -30618,7 +30618,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -30680,7 +30680,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -30816,7 +30816,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -30940,7 +30940,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -31052,7 +31052,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -31126,7 +31126,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -31219,7 +31219,7 @@
        "map": "a2_dun04",
        "name": "Sun King's Sanctum",
        "act": 2,
-       "power": 986
+       "power": 985
       }
      ],
      "total": 1
@@ -31380,7 +31380,7 @@
        "map": "a3_dun03",
        "name": "Tyrant's Throne",
        "act": 3,
-       "power": 1188
+       "power": 1189
       }
      ],
      "total": 1
@@ -31619,13 +31619,13 @@
       "map": "a1_rift054",
       "name": "Memory Rift: Mt.Mjolnir South Foothills",
       "act": 1,
-      "power": 298
+      "power": 299
      },
      {
       "map": "a1_rift028",
       "name": "Memory Rift: Prontera Field 7",
       "act": 1,
-      "power": 298
+      "power": 299
      },
      {
       "map": "a1_fild06",
@@ -31675,13 +31675,13 @@
       "map": "a1_rift054",
       "name": "Memory Rift: Mt.Mjolnir South Foothills",
       "act": 1,
-      "power": 298
+      "power": 299
      },
      {
       "map": "a1_rift028",
       "name": "Memory Rift: Prontera Field 7",
       "act": 1,
-      "power": 298
+      "power": 299
      },
      {
       "map": "a1_fild06",
@@ -31879,7 +31879,7 @@
       "map": "a2_fild02",
       "name": "Chittering Canyon",
       "act": 2,
-      "power": 636
+      "power": 635
      },
      {
       "map": "a2_fild06",
@@ -31923,7 +31923,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -31985,7 +31985,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a1_rift075",
@@ -32059,7 +32059,7 @@
       "map": "a2_rift005",
       "name": "Memory Rift: Inside Pyramid F3",
       "act": 2,
-      "power": 864
+      "power": 865
      },
      {
       "map": "a3_fild01",
@@ -32133,7 +32133,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -32171,7 +32171,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a2_rift047",
@@ -32233,7 +32233,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a2_rift047",
@@ -32295,7 +32295,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -32351,7 +32351,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -32413,7 +32413,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a2_rift040",
@@ -32475,7 +32475,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a2_rift008",
@@ -32579,7 +32579,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      }
     ],
     "total": 168
@@ -32629,18 +32629,18 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a1_rift122",
       "name": "Memory Rift: Kordt Forest",
       "act": 1,
-      "power": 1660
+      "power": 1661
      },
      {
-      "map": "a2_rift037",
-      "name": "Memory Rift: Niflheim, Realm of the Dead",
-      "act": 2,
+      "map": "a3_rift039",
+      "name": "Memory Rift: Turtle Palace",
+      "act": 3,
       "power": 1725
      }
     ],
@@ -33973,7 +33973,7 @@
        "map": "a2_fild01",
        "name": "Sunscorch Flats",
        "act": 2,
-       "power": 663
+       "power": 662
       }
      ],
      "total": 1
@@ -33996,7 +33996,7 @@
        "map": "a2_fild01",
        "name": "Sunscorch Flats",
        "act": 2,
-       "power": 663
+       "power": 662
       }
      ],
      "total": 1
@@ -34042,7 +34042,7 @@
        "map": "a2_fild01",
        "name": "Sunscorch Flats",
        "act": 2,
-       "power": 663
+       "power": 662
       }
      ],
      "total": 1
@@ -34065,7 +34065,7 @@
        "map": "a2_fild01",
        "name": "Sunscorch Flats",
        "act": 2,
-       "power": 663
+       "power": 662
       }
      ],
      "total": 1
@@ -34088,7 +34088,7 @@
        "map": "a2_fild01",
        "name": "Sunscorch Flats",
        "act": 2,
-       "power": 663
+       "power": 662
       }
      ],
      "total": 1
@@ -34272,7 +34272,7 @@
        "map": "a2_fild02",
        "name": "Chittering Canyon",
        "act": 2,
-       "power": 636
+       "power": 635
       }
      ],
      "total": 1
@@ -34295,7 +34295,7 @@
        "map": "a2_fild02",
        "name": "Chittering Canyon",
        "act": 2,
-       "power": 636
+       "power": 635
       }
      ],
      "total": 1
@@ -34318,7 +34318,7 @@
        "map": "a2_fild02",
        "name": "Chittering Canyon",
        "act": 2,
-       "power": 636
+       "power": 635
       }
      ],
      "total": 1
@@ -34341,7 +34341,7 @@
        "map": "a2_fild02",
        "name": "Chittering Canyon",
        "act": 2,
-       "power": 636
+       "power": 635
       }
      ],
      "total": 1
@@ -34364,7 +34364,7 @@
        "map": "a2_fild02",
        "name": "Chittering Canyon",
        "act": 2,
-       "power": 636
+       "power": 635
       }
      ],
      "total": 1
@@ -34387,7 +34387,7 @@
        "map": "a2_fild02",
        "name": "Chittering Canyon",
        "act": 2,
-       "power": 636
+       "power": 635
       }
      ],
      "total": 1
@@ -34410,7 +34410,7 @@
        "map": "a2_fild02",
        "name": "Chittering Canyon",
        "act": 2,
-       "power": 636
+       "power": 635
       }
      ],
      "total": 1
@@ -35245,7 +35245,7 @@
        "map": "a2_dun04",
        "name": "Sun King's Sanctum",
        "act": 2,
-       "power": 986
+       "power": 985
       }
      ],
      "total": 1
@@ -35268,7 +35268,7 @@
        "map": "a2_dun04",
        "name": "Sun King's Sanctum",
        "act": 2,
-       "power": 986
+       "power": 985
       }
      ],
      "total": 1
@@ -35291,7 +35291,7 @@
        "map": "a2_dun04",
        "name": "Sun King's Sanctum",
        "act": 2,
-       "power": 986
+       "power": 985
       }
      ],
      "total": 1
@@ -35314,7 +35314,7 @@
        "map": "a2_dun04",
        "name": "Sun King's Sanctum",
        "act": 2,
-       "power": 986
+       "power": 985
       }
      ],
      "total": 1
@@ -36905,7 +36905,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1131
+       "power": 1130
       }
      ],
      "total": 2
@@ -36957,7 +36957,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1131
+       "power": 1130
       }
      ],
      "total": 2
@@ -36980,7 +36980,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1131
+       "power": 1130
       }
      ],
      "total": 1
@@ -37003,7 +37003,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1131
+       "power": 1130
       }
      ],
      "total": 1
@@ -37049,7 +37049,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1131
+       "power": 1130
       }
      ],
      "total": 1
@@ -37072,7 +37072,7 @@
        "map": "a3_dun03",
        "name": "Tyrant's Throne",
        "act": 3,
-       "power": 1188
+       "power": 1189
       }
      ],
      "total": 1
@@ -37095,7 +37095,7 @@
        "map": "a3_dun03",
        "name": "Tyrant's Throne",
        "act": 3,
-       "power": 1188
+       "power": 1189
       }
      ],
      "total": 1
@@ -37118,7 +37118,7 @@
        "map": "a3_dun03",
        "name": "Tyrant's Throne",
        "act": 3,
-       "power": 1188
+       "power": 1189
       }
      ],
      "total": 1
@@ -37141,7 +37141,7 @@
        "map": "a3_dun03",
        "name": "Tyrant's Throne",
        "act": 3,
-       "power": 1188
+       "power": 1189
       }
      ],
      "total": 1
@@ -39901,7 +39901,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -39957,7 +39957,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -40016,7 +40016,7 @@
        "map": "a1_ember01",
        "name": "Emberfall Road",
        "act": 1,
-       "power": 2297
+       "power": 2296
       }
      ],
      "total": 1
@@ -40036,7 +40036,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -40095,7 +40095,7 @@
        "map": "a1_ember01",
        "name": "Emberfall Road",
        "act": 1,
-       "power": 2297
+       "power": 2296
       },
       {
        "map": "a4_ring",
@@ -40121,7 +40121,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -40180,7 +40180,7 @@
        "map": "a1_ember01",
        "name": "Emberfall Road",
        "act": 1,
-       "power": 2297
+       "power": 2296
       },
       {
        "map": "a4_ring",
@@ -40206,7 +40206,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -40285,7 +40285,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -40344,7 +40344,7 @@
        "map": "a1_ember03",
        "name": "Forgefall Crater",
        "act": 1,
-       "power": 2447
+       "power": 2446
       },
       {
        "map": "a4_ring",
@@ -40370,7 +40370,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -40455,7 +40455,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -40514,7 +40514,7 @@
        "map": "a1_ember03",
        "name": "Forgefall Crater",
        "act": 1,
-       "power": 2447
+       "power": 2446
       },
       {
        "map": "a4_ring",
@@ -40540,7 +40540,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -40599,7 +40599,7 @@
        "map": "a2_glass01",
        "name": "Glassrain Flats",
        "act": 2,
-       "power": 2591
+       "power": 2590
       }
      ],
      "total": 1
@@ -40619,7 +40619,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -40678,7 +40678,7 @@
        "map": "a2_glass01",
        "name": "Glassrain Flats",
        "act": 2,
-       "power": 2591
+       "power": 2590
       },
       {
        "map": "a4_ring",
@@ -40704,7 +40704,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -40763,7 +40763,7 @@
        "map": "a2_glass01",
        "name": "Glassrain Flats",
        "act": 2,
-       "power": 2591
+       "power": 2590
       },
       {
        "map": "a4_ring",
@@ -40789,7 +40789,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -40848,7 +40848,7 @@
        "map": "a2_glass02",
        "name": "Glasstorm Wastes",
        "act": 2,
-       "power": 3362
+       "power": 3361
       }
      ],
      "total": 1
@@ -40868,7 +40868,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -40927,7 +40927,7 @@
        "map": "a2_glass02",
        "name": "Glasstorm Wastes",
        "act": 2,
-       "power": 3362
+       "power": 3361
       },
       {
        "map": "a4_ring",
@@ -40953,7 +40953,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -41012,7 +41012,7 @@
        "map": "a2_glass02",
        "name": "Glasstorm Wastes",
        "act": 2,
-       "power": 3362
+       "power": 3361
       },
       {
        "map": "a4_ring",
@@ -41038,7 +41038,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -41097,7 +41097,7 @@
        "map": "a2_sealed",
        "name": "The Sealed Tomb",
        "act": 2,
-       "power": 3075
+       "power": 3074
       },
       {
        "map": "a4_ring",
@@ -41167,7 +41167,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -41226,7 +41226,7 @@
        "map": "a1_ember03",
        "name": "Forgefall Crater",
        "act": 1,
-       "power": 2447
+       "power": 2446
       },
       {
        "map": "a4_ring",
@@ -41252,7 +41252,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -41311,7 +41311,7 @@
        "map": "a1_ember03",
        "name": "Forgefall Crater",
        "act": 1,
-       "power": 2447
+       "power": 2446
       },
       {
        "map": "a4_ring",
@@ -41337,7 +41337,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -41396,7 +41396,7 @@
        "map": "a2_glass02",
        "name": "Glasstorm Wastes",
        "act": 2,
-       "power": 3362
+       "power": 3361
       },
       {
        "map": "a4_ring",
@@ -41422,7 +41422,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -41501,7 +41501,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -41560,7 +41560,7 @@
        "map": "a2_glass02",
        "name": "Glasstorm Wastes",
        "act": 2,
-       "power": 3362
+       "power": 3361
       }
      ],
      "total": 1
@@ -41580,7 +41580,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -41639,7 +41639,7 @@
        "map": "a2_glass02",
        "name": "Glasstorm Wastes",
        "act": 2,
-       "power": 3362
+       "power": 3361
       }
      ],
      "total": 1
@@ -41659,7 +41659,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -41765,7 +41765,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -41844,7 +41844,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -41903,7 +41903,7 @@
        "map": "a2_glass02",
        "name": "Glasstorm Wastes",
        "act": 2,
-       "power": 3362
+       "power": 3361
       },
       {
        "map": "a4_ring",
@@ -41929,7 +41929,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -41988,7 +41988,7 @@
        "map": "a1_ember03",
        "name": "Forgefall Crater",
        "act": 1,
-       "power": 2447
+       "power": 2446
       },
       {
        "map": "a4_ring",
@@ -42014,7 +42014,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -42073,7 +42073,7 @@
        "map": "a2_glass01",
        "name": "Glassrain Flats",
        "act": 2,
-       "power": 2591
+       "power": 2590
       },
       {
        "map": "a4_ring",
@@ -42099,7 +42099,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -42179,7 +42179,7 @@
        "map": "a1_ember03",
        "name": "Forgefall Crater",
        "act": 1,
-       "power": 2447
+       "power": 2446
       },
       {
        "map": "a4_ring",
@@ -42205,7 +42205,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -42264,7 +42264,7 @@
        "map": "a2_glass01",
        "name": "Glassrain Flats",
        "act": 2,
-       "power": 2591
+       "power": 2590
       }
      ],
      "total": 1
@@ -42284,7 +42284,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -42343,7 +42343,7 @@
        "map": "a1_ember03",
        "name": "Forgefall Crater",
        "act": 1,
-       "power": 2447
+       "power": 2446
       },
       {
        "map": "a4_ring",
@@ -42369,7 +42369,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -42428,7 +42428,7 @@
        "map": "a2_glass02",
        "name": "Glasstorm Wastes",
        "act": 2,
-       "power": 3362
+       "power": 3361
       }
      ],
      "total": 1
@@ -42448,7 +42448,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -42528,7 +42528,7 @@
        "map": "a1_ember01",
        "name": "Emberfall Road",
        "act": 1,
-       "power": 2297
+       "power": 2296
       }
      ],
      "total": 1
@@ -42548,7 +42548,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -42607,7 +42607,7 @@
        "map": "a1_ember01",
        "name": "Emberfall Road",
        "act": 1,
-       "power": 2297
+       "power": 2296
       },
       {
        "map": "a4_ring",
@@ -42633,7 +42633,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -42692,7 +42692,7 @@
        "map": "a1_ember01",
        "name": "Emberfall Road",
        "act": 1,
-       "power": 2297
+       "power": 2296
       },
       {
        "map": "a4_ring",
@@ -42718,7 +42718,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -42797,7 +42797,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -42856,7 +42856,7 @@
        "map": "a1_ember01",
        "name": "Emberfall Road",
        "act": 1,
-       "power": 2297
+       "power": 2296
       }
      ],
      "total": 1
@@ -42876,7 +42876,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -42935,7 +42935,7 @@
        "map": "a1_ember01",
        "name": "Emberfall Road",
        "act": 1,
-       "power": 2297
+       "power": 2296
       },
       {
        "map": "a4_ring",
@@ -42961,7 +42961,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -43020,7 +43020,7 @@
        "map": "a2_glass01",
        "name": "Glassrain Flats",
        "act": 2,
-       "power": 2591
+       "power": 2590
       }
      ],
      "total": 1
@@ -43040,7 +43040,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -43099,7 +43099,7 @@
        "map": "a2_glass01",
        "name": "Glassrain Flats",
        "act": 2,
-       "power": 2591
+       "power": 2590
       },
       {
        "map": "a4_ring",
@@ -43125,7 +43125,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -43184,7 +43184,7 @@
        "map": "a2_glass02",
        "name": "Glasstorm Wastes",
        "act": 2,
-       "power": 3362
+       "power": 3361
       },
       {
        "map": "a4_ring",
@@ -43210,7 +43210,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -43290,7 +43290,7 @@
        "map": "a2_glass01",
        "name": "Glassrain Flats",
        "act": 2,
-       "power": 2591
+       "power": 2590
       },
       {
        "map": "a4_ring",
@@ -43452,7 +43452,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -43537,7 +43537,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -43616,7 +43616,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -43716,7 +43716,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -43801,7 +43801,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -43886,7 +43886,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -43971,7 +43971,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -44050,7 +44050,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -44129,7 +44129,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -44214,7 +44214,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -44299,7 +44299,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -44379,7 +44379,7 @@
        "map": "a4_crypt01",
        "name": "Pale Crypt F1",
        "act": 4,
-       "power": 3850
+       "power": 3849
       },
       {
        "map": "a4_ring",
@@ -44405,7 +44405,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -44505,7 +44505,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -44584,7 +44584,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -44643,7 +44643,7 @@
        "map": "a4_crypt01",
        "name": "Pale Crypt F1",
        "act": 4,
-       "power": 3850
+       "power": 3849
       },
       {
        "map": "a4_ring",
@@ -44690,7 +44690,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -44775,7 +44775,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -44854,7 +44854,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -44933,7 +44933,7 @@
       "map": "a2_rift013",
       "name": "Memory Rift: Fortu Luna",
       "act": 2,
-      "power": 1660
+      "power": 1661
      },
      {
       "map": "a3_rift028",
@@ -45405,7 +45405,7 @@
        "map": "a4_crypt01",
        "name": "Pale Crypt F1",
        "act": 4,
-       "power": 3850
+       "power": 3849
       },
       {
        "map": "a4_ring",
@@ -45509,7 +45509,7 @@
        "map": "a5_isles",
        "name": "Windscar Adrift",
        "act": 5,
-       "power": 4088
+       "power": 4087
       },
       {
        "map": "a4_ring",
@@ -45564,7 +45564,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -45576,13 +45576,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -45594,19 +45594,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -45623,7 +45623,7 @@
        "map": "a5_rime",
        "name": "Rimeholt Asunder",
        "act": 5,
-       "power": 4226
+       "power": 4225
       }
      ],
      "total": 1
@@ -45643,7 +45643,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -45655,13 +45655,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -45673,19 +45673,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -45702,7 +45702,7 @@
        "map": "a5_rime",
        "name": "Rimeholt Asunder",
        "act": 5,
-       "power": 4226
+       "power": 4225
       }
      ],
      "total": 1
@@ -45722,7 +45722,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -45734,13 +45734,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -45752,19 +45752,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -45781,7 +45781,7 @@
        "map": "a5_rime",
        "name": "Rimeholt Asunder",
        "act": 5,
-       "power": 4226
+       "power": 4225
       }
      ],
      "total": 1
@@ -45801,7 +45801,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -45813,13 +45813,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -45831,19 +45831,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -45880,7 +45880,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -45892,13 +45892,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -45910,19 +45910,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -45959,7 +45959,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -45971,13 +45971,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -45989,19 +45989,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -46018,7 +46018,7 @@
        "map": "a5_vault01",
        "name": "Allfather's Vault F1",
        "act": 5,
-       "power": 3906
+       "power": 3905
       }
      ],
      "total": 1
@@ -46038,7 +46038,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -46050,13 +46050,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -46068,19 +46068,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -46097,7 +46097,7 @@
        "map": "a5_vault01",
        "name": "Allfather's Vault F1",
        "act": 5,
-       "power": 3906
+       "power": 3905
       }
      ],
      "total": 1
@@ -46117,7 +46117,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -46129,13 +46129,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -46147,19 +46147,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -46196,7 +46196,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -46208,13 +46208,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -46226,19 +46226,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -46255,7 +46255,7 @@
        "map": "a5_rime",
        "name": "Rimeholt Asunder",
        "act": 5,
-       "power": 4226
+       "power": 4225
       }
      ],
      "total": 1
@@ -46275,7 +46275,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -46287,13 +46287,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -46305,19 +46305,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -46334,7 +46334,7 @@
        "map": "a5_rime",
        "name": "Rimeholt Asunder",
        "act": 5,
-       "power": 4226
+       "power": 4225
       }
      ],
      "total": 1
@@ -46354,7 +46354,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -46366,13 +46366,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -46384,19 +46384,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -46413,7 +46413,7 @@
        "map": "a5_rime",
        "name": "Rimeholt Asunder",
        "act": 5,
-       "power": 4226
+       "power": 4225
       }
      ],
      "total": 1
@@ -46433,7 +46433,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -46445,13 +46445,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -46463,19 +46463,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -46492,7 +46492,7 @@
        "map": "a5_vault01",
        "name": "Allfather's Vault F1",
        "act": 5,
-       "power": 3906
+       "power": 3905
       }
      ],
      "total": 1
@@ -46512,7 +46512,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -46524,13 +46524,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -46542,19 +46542,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -46571,7 +46571,7 @@
        "map": "a5_vault01",
        "name": "Allfather's Vault F1",
        "act": 5,
-       "power": 3906
+       "power": 3905
       }
      ],
      "total": 1
@@ -46591,7 +46591,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -46603,13 +46603,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -46621,19 +46621,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -46650,7 +46650,7 @@
        "map": "a5_vault01",
        "name": "Allfather's Vault F1",
        "act": 5,
-       "power": 3906
+       "power": 3905
       }
      ],
      "total": 1
@@ -46670,7 +46670,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -46682,13 +46682,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -46700,19 +46700,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -46729,7 +46729,7 @@
        "map": "a5_vault01",
        "name": "Allfather's Vault F1",
        "act": 5,
-       "power": 3906
+       "power": 3905
       }
      ],
      "total": 1
@@ -46749,7 +46749,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -46761,13 +46761,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -46779,19 +46779,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -46808,7 +46808,7 @@
        "map": "a5_rime",
        "name": "Rimeholt Asunder",
        "act": 5,
-       "power": 4226
+       "power": 4225
       }
      ],
      "total": 1
@@ -46828,7 +46828,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -46840,13 +46840,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -46858,19 +46858,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -46907,7 +46907,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -46919,13 +46919,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -46937,19 +46937,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -46986,7 +46986,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -46998,13 +46998,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -47016,19 +47016,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -47045,7 +47045,7 @@
        "map": "a5_vault01",
        "name": "Allfather's Vault F1",
        "act": 5,
-       "power": 3906
+       "power": 3905
       }
      ],
      "total": 1
@@ -47065,7 +47065,7 @@
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_vault02",
@@ -47077,13 +47077,13 @@
       "map": "a5_vault01",
       "name": "Allfather's Vault F1",
       "act": 5,
-      "power": 3906
+      "power": 3905
      },
      {
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -47095,19 +47095,19 @@
       "map": "a5_rime",
       "name": "Rimeholt Asunder",
       "act": 5,
-      "power": 4226
+      "power": 4225
      },
      {
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 4818
+      "power": 4817
      },
      {
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      }
     ],
     "total": 15
@@ -47147,7 +47147,7 @@
        "map": "a5_rime",
        "name": "Rimeholt Asunder",
        "act": 5,
-       "power": 4226
+       "power": 4225
       },
       {
        "map": "a4_ring",
@@ -47176,7 +47176,7 @@
        "map": "a5_vault01",
        "name": "Allfather's Vault F1",
        "act": 5,
-       "power": 3906
+       "power": 3905
       },
       {
        "map": "a4_ring",
@@ -47274,7 +47274,7 @@
        "map": "a2_fild01",
        "name": "Sunscorch Flats",
        "act": 2,
-       "power": 663
+       "power": 662
       }
      ],
      "total": 1
@@ -47453,7 +47453,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -47465,37 +47465,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -47512,7 +47512,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       }
      ],
      "total": 1
@@ -47532,7 +47532,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -47544,37 +47544,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -47591,7 +47591,7 @@
        "map": "a5_works",
        "name": "The Unlit Forge",
        "act": 5,
-       "power": 4101
+       "power": 4100
       }
      ],
      "total": 1
@@ -47611,7 +47611,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -47623,37 +47623,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -47690,7 +47690,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -47702,37 +47702,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -47769,7 +47769,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -47781,37 +47781,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -47828,7 +47828,7 @@
        "map": "a5_works",
        "name": "The Unlit Forge",
        "act": 5,
-       "power": 4101
+       "power": 4100
       }
      ],
      "total": 1
@@ -47848,7 +47848,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -47860,37 +47860,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -47927,7 +47927,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -47939,37 +47939,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -47986,7 +47986,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       }
      ],
      "total": 1
@@ -48006,7 +48006,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -48018,37 +48018,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -48065,7 +48065,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       }
      ],
      "total": 1
@@ -48085,7 +48085,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -48097,37 +48097,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -48144,7 +48144,7 @@
        "map": "a5_works",
        "name": "The Unlit Forge",
        "act": 5,
-       "power": 4101
+       "power": 4100
       }
      ],
      "total": 1
@@ -48164,7 +48164,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -48176,37 +48176,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -48223,7 +48223,7 @@
        "map": "a5_works",
        "name": "The Unlit Forge",
        "act": 5,
-       "power": 4101
+       "power": 4100
       }
      ],
      "total": 1
@@ -48243,7 +48243,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -48255,37 +48255,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -48302,7 +48302,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       }
      ],
      "total": 1
@@ -48322,7 +48322,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -48334,37 +48334,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -48381,7 +48381,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       }
      ],
      "total": 1
@@ -48401,7 +48401,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -48413,37 +48413,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -48460,7 +48460,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       }
      ],
      "total": 1
@@ -48480,7 +48480,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -48492,37 +48492,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -48539,7 +48539,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       }
      ],
      "total": 1
@@ -48559,7 +48559,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -48571,37 +48571,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -48618,7 +48618,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       }
      ],
      "total": 1
@@ -48638,7 +48638,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -48650,37 +48650,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -48697,7 +48697,7 @@
        "map": "a5_works",
        "name": "The Unlit Forge",
        "act": 5,
-       "power": 4101
+       "power": 4100
       }
      ],
      "total": 1
@@ -48717,7 +48717,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -48729,37 +48729,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -48776,7 +48776,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       }
      ],
      "total": 1
@@ -48796,7 +48796,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -48808,37 +48808,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -48875,7 +48875,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -48887,37 +48887,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -48934,7 +48934,7 @@
        "map": "a5_works",
        "name": "The Unlit Forge",
        "act": 5,
-       "power": 4101
+       "power": 4100
       }
      ],
      "total": 1
@@ -48954,7 +48954,7 @@
       "map": "a5_works",
       "name": "The Unlit Forge",
       "act": 5,
-      "power": 4101
+      "power": 4100
      },
      {
       "map": "a5_beds",
@@ -48966,37 +48966,37 @@
       "map": "a5_heart",
       "name": "The Forge's Heart",
       "act": 5,
-      "power": 5283
+      "power": 5284
      },
      {
       "map": "a5_rift2_07",
       "name": "Memory Rift: Second Warehouse F2",
       "act": 5,
-      "power": 7290
+      "power": 7288
      },
      {
       "map": "a5_rift3_01",
       "name": "Memory Rift: Glast Heim Abyss",
       "act": 5,
-      "power": 8103
+      "power": 8101
      },
      {
       "map": "a5_rift3_03",
       "name": "Memory Rift: Einbech Mine F3",
       "act": 5,
-      "power": 8126
+      "power": 8123
      },
      {
       "map": "a5_rift3_00",
       "name": "Memory Rift: Gray Wolf Forest 1",
       "act": 5,
-      "power": 8233
+      "power": 8234
      },
      {
       "map": "a5_rift3_02",
       "name": "Memory Rift: Gray Wolf Forest 2",
       "act": 5,
-      "power": 8233
+      "power": 8234
      }
     ],
     "total": 9
@@ -49013,7 +49013,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       }
      ],
      "total": 1
@@ -49036,7 +49036,7 @@
        "map": "a5_works",
        "name": "The Unlit Forge",
        "act": 5,
-       "power": 4101
+       "power": 4100
       },
       {
        "map": "a4_ring",
@@ -49094,7 +49094,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       },
       {
        "map": "a4_ring",
@@ -49508,6 +49508,64 @@
    ]
   },
   {
+   "id": 61681,
+   "name": "Willa's Garland",
+   "kind": "unique",
+   "tier": 4
+  },
+  {
+   "id": 61682,
+   "name": "Temple Guardian's Seal",
+   "kind": "unique",
+   "tier": 4
+  },
+  {
+   "id": 61683,
+   "name": "Templeborn Mantle",
+   "kind": "unique",
+   "tier": 4,
+   "monsters": [
+    {
+     "name": "Mossbound Idol",
+     "level": 69,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a3_fild04",
+       "name": "Overgrown Ruins",
+       "act": 3,
+       "power": 1053
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61684,
+   "name": "Sella's Bearing",
+   "kind": "unique",
+   "tier": 4,
+   "monsters": [
+    {
+     "name": "Raider Captain Sella",
+     "level": 67,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a3_fild04",
+       "name": "Overgrown Ruins",
+       "act": 3,
+       "power": 1053
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",
@@ -49860,7 +49918,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -49922,7 +49980,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -49984,7 +50042,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift108",
@@ -50406,7 +50464,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -50468,7 +50526,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -50530,7 +50588,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -50580,7 +50638,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -50642,7 +50700,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -50704,7 +50762,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -50766,7 +50824,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 673
+      "power": 674
      },
      {
       "map": "a2_fild07",
@@ -51876,7 +51934,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -51938,7 +51996,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -52000,7 +52058,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -52062,7 +52120,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -52124,7 +52182,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -52186,7 +52244,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -52248,7 +52306,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -52310,7 +52368,7 @@
       "map": "a1_rift137",
       "name": "Memory Rift: Geffen Field 6",
       "act": 1,
-      "power": 945
+      "power": 946
      },
      {
       "map": "a1_rift100",
@@ -52390,13 +52448,13 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3210
+      "power": 3211
      },
      {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_rift005",
@@ -52453,13 +52511,13 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3210
+      "power": 3211
      },
      {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_rift005",
@@ -52516,13 +52574,13 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3210
+      "power": 3211
      },
      {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_rift005",
@@ -52579,13 +52637,13 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3210
+      "power": 3211
      },
      {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_rift005",
@@ -52642,13 +52700,13 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3210
+      "power": 3211
      },
      {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_rift005",
@@ -52705,13 +52763,13 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3210
+      "power": 3211
      },
      {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_rift005",
@@ -52768,13 +52826,13 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3210
+      "power": 3211
      },
      {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_rift005",
@@ -52831,13 +52889,13 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3210
+      "power": 3211
      },
      {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_rift005",
@@ -52894,13 +52952,13 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3210
+      "power": 3211
      },
      {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_rift005",
@@ -52957,13 +53015,13 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3210
+      "power": 3211
      },
      {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_rift005",
@@ -53020,13 +53078,13 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3210
+      "power": 3211
      },
      {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_rift005",
@@ -53083,13 +53141,13 @@
       "map": "a2_rift071",
       "name": "Memory Rift: Thor Volcano Dungeon",
       "act": 2,
-      "power": 3210
+      "power": 3211
      },
      {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
-      "power": 3255
+      "power": 3254
      },
      {
       "map": "a5_rift005",
@@ -54220,7 +54278,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1131
+       "power": 1130
       }
      ],
      "total": 2
@@ -54270,7 +54328,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1131
+       "power": 1130
       }
      ],
      "total": 2
@@ -54298,7 +54356,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1131
+       "power": 1130
       }
      ],
      "total": 2
@@ -54320,7 +54378,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1131
+       "power": 1130
       }
      ],
      "total": 1
@@ -54342,7 +54400,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1131
+       "power": 1130
       }
      ],
      "total": 1
@@ -54364,7 +54422,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1131
+       "power": 1130
       }
      ],
      "total": 1
@@ -54392,7 +54450,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1131
+       "power": 1130
       }
      ],
      "total": 2
@@ -54436,7 +54494,7 @@
        "map": "a3_dun02",
        "name": "Drowned Temple F2",
        "act": 3,
-       "power": 1131
+       "power": 1130
       }
      ],
      "total": 1
@@ -54458,7 +54516,7 @@
        "map": "a3_dun03",
        "name": "Tyrant's Throne",
        "act": 3,
-       "power": 1188
+       "power": 1189
       }
      ],
      "total": 1
@@ -54480,7 +54538,7 @@
        "map": "a3_dun03",
        "name": "Tyrant's Throne",
        "act": 3,
-       "power": 1188
+       "power": 1189
       }
      ],
      "total": 1
@@ -54502,7 +54560,7 @@
        "map": "a3_dun03",
        "name": "Tyrant's Throne",
        "act": 3,
-       "power": 1188
+       "power": 1189
       }
      ],
      "total": 1
@@ -54524,7 +54582,7 @@
        "map": "a3_dun03",
        "name": "Tyrant's Throne",
        "act": 3,
-       "power": 1188
+       "power": 1189
       }
      ],
      "total": 1
@@ -57064,7 +57122,7 @@
        "map": "a1_ember01",
        "name": "Emberfall Road",
        "act": 1,
-       "power": 2297
+       "power": 2296
       }
      ],
      "total": 1
@@ -57086,7 +57144,7 @@
        "map": "a1_ember01",
        "name": "Emberfall Road",
        "act": 1,
-       "power": 2297
+       "power": 2296
       }
      ],
      "total": 1
@@ -57108,13 +57166,13 @@
        "map": "a1_ember01",
        "name": "Emberfall Road",
        "act": 1,
-       "power": 2297
+       "power": 2296
       },
       {
        "map": "a1_ember03",
        "name": "Forgefall Crater",
        "act": 1,
-       "power": 2447
+       "power": 2446
       }
      ],
      "total": 2
@@ -57136,7 +57194,7 @@
        "map": "a1_ember01",
        "name": "Emberfall Road",
        "act": 1,
-       "power": 2297
+       "power": 2296
       }
      ],
      "total": 1
@@ -57158,13 +57216,13 @@
        "map": "a1_ember01",
        "name": "Emberfall Road",
        "act": 1,
-       "power": 2297
+       "power": 2296
       },
       {
        "map": "a1_ember03",
        "name": "Forgefall Crater",
        "act": 1,
-       "power": 2447
+       "power": 2446
       }
      ],
      "total": 2
@@ -57230,7 +57288,7 @@
        "map": "a1_ember03",
        "name": "Forgefall Crater",
        "act": 1,
-       "power": 2447
+       "power": 2446
       },
       {
        "map": "a1_ember02",
@@ -57280,7 +57338,7 @@
        "map": "a1_ember03",
        "name": "Forgefall Crater",
        "act": 1,
-       "power": 2447
+       "power": 2446
       }
      ],
      "total": 1
@@ -57302,7 +57360,7 @@
        "map": "a1_ember01",
        "name": "Emberfall Road",
        "act": 1,
-       "power": 2297
+       "power": 2296
       }
      ],
      "total": 1
@@ -57324,7 +57382,7 @@
        "map": "a1_ember01",
        "name": "Emberfall Road",
        "act": 1,
-       "power": 2297
+       "power": 2296
       },
       {
        "map": "a4_ring",
@@ -57352,7 +57410,7 @@
        "map": "a1_ember01",
        "name": "Emberfall Road",
        "act": 1,
-       "power": 2297
+       "power": 2296
       },
       {
        "map": "a4_ring",
@@ -57402,7 +57460,7 @@
        "map": "a1_ember03",
        "name": "Forgefall Crater",
        "act": 1,
-       "power": 2447
+       "power": 2446
       },
       {
        "map": "a4_ring",
@@ -57458,7 +57516,7 @@
        "map": "a1_ember03",
        "name": "Forgefall Crater",
        "act": 1,
-       "power": 2447
+       "power": 2446
       },
       {
        "map": "a4_ring",
@@ -57486,7 +57544,7 @@
        "map": "a2_glass01",
        "name": "Glassrain Flats",
        "act": 2,
-       "power": 2591
+       "power": 2590
       }
      ],
      "total": 1
@@ -57508,7 +57566,7 @@
        "map": "a2_glass01",
        "name": "Glassrain Flats",
        "act": 2,
-       "power": 2591
+       "power": 2590
       }
      ],
      "total": 1
@@ -57530,7 +57588,7 @@
        "map": "a2_glass01",
        "name": "Glassrain Flats",
        "act": 2,
-       "power": 2591
+       "power": 2590
       }
      ],
      "total": 1
@@ -57552,7 +57610,7 @@
        "map": "a2_glass01",
        "name": "Glassrain Flats",
        "act": 2,
-       "power": 2591
+       "power": 2590
       }
      ],
      "total": 1
@@ -57574,7 +57632,7 @@
        "map": "a2_glass01",
        "name": "Glassrain Flats",
        "act": 2,
-       "power": 2591
+       "power": 2590
       }
      ],
      "total": 1
@@ -57596,7 +57654,7 @@
        "map": "a2_glass02",
        "name": "Glasstorm Wastes",
        "act": 2,
-       "power": 3362
+       "power": 3361
       }
      ],
      "total": 1
@@ -57618,7 +57676,7 @@
        "map": "a2_glass02",
        "name": "Glasstorm Wastes",
        "act": 2,
-       "power": 3362
+       "power": 3361
       }
      ],
      "total": 1
@@ -57640,7 +57698,7 @@
        "map": "a2_glass02",
        "name": "Glasstorm Wastes",
        "act": 2,
-       "power": 3362
+       "power": 3361
       }
      ],
      "total": 1
@@ -57662,7 +57720,7 @@
        "map": "a2_glass02",
        "name": "Glasstorm Wastes",
        "act": 2,
-       "power": 3362
+       "power": 3361
       }
      ],
      "total": 1
@@ -57684,7 +57742,7 @@
        "map": "a2_glass02",
        "name": "Glasstorm Wastes",
        "act": 2,
-       "power": 3362
+       "power": 3361
       }
      ],
      "total": 1
@@ -57706,7 +57764,7 @@
        "map": "a2_glass01",
        "name": "Glassrain Flats",
        "act": 2,
-       "power": 2591
+       "power": 2590
       }
      ],
      "total": 1
@@ -57728,7 +57786,7 @@
        "map": "a2_glass01",
        "name": "Glassrain Flats",
        "act": 2,
-       "power": 2591
+       "power": 2590
       },
       {
        "map": "a4_ring",
@@ -57756,7 +57814,7 @@
        "map": "a2_glass01",
        "name": "Glassrain Flats",
        "act": 2,
-       "power": 2591
+       "power": 2590
       },
       {
        "map": "a4_ring",
@@ -57784,7 +57842,7 @@
        "map": "a2_glass02",
        "name": "Glasstorm Wastes",
        "act": 2,
-       "power": 3362
+       "power": 3361
       }
      ],
      "total": 1
@@ -57806,7 +57864,7 @@
        "map": "a2_glass02",
        "name": "Glasstorm Wastes",
        "act": 2,
-       "power": 3362
+       "power": 3361
       },
       {
        "map": "a4_ring",
@@ -57834,7 +57892,7 @@
        "map": "a2_glass02",
        "name": "Glasstorm Wastes",
        "act": 2,
-       "power": 3362
+       "power": 3361
       },
       {
        "map": "a4_ring",
@@ -57862,7 +57920,7 @@
        "map": "a2_sealed",
        "name": "The Sealed Tomb",
        "act": 2,
-       "power": 3075
+       "power": 3074
       }
      ],
      "total": 1
@@ -57884,7 +57942,7 @@
        "map": "a2_sealed",
        "name": "The Sealed Tomb",
        "act": 2,
-       "power": 3075
+       "power": 3074
       }
      ],
      "total": 1
@@ -57906,7 +57964,7 @@
        "map": "a2_sealed",
        "name": "The Sealed Tomb",
        "act": 2,
-       "power": 3075
+       "power": 3074
       }
      ],
      "total": 1
@@ -57928,7 +57986,7 @@
        "map": "a2_sealed",
        "name": "The Sealed Tomb",
        "act": 2,
-       "power": 3075
+       "power": 3074
       }
      ],
      "total": 1
@@ -57950,7 +58008,7 @@
        "map": "a2_sealed",
        "name": "The Sealed Tomb",
        "act": 2,
-       "power": 3075
+       "power": 3074
       },
       {
        "map": "a4_ring",
@@ -59280,7 +59338,7 @@
        "map": "a4_crypt01",
        "name": "Pale Crypt F1",
        "act": 4,
-       "power": 3850
+       "power": 3849
       }
      ],
      "total": 1
@@ -59302,7 +59360,7 @@
        "map": "a4_crypt01",
        "name": "Pale Crypt F1",
        "act": 4,
-       "power": 3850
+       "power": 3849
       }
      ],
      "total": 1
@@ -59324,7 +59382,7 @@
        "map": "a4_crypt01",
        "name": "Pale Crypt F1",
        "act": 4,
-       "power": 3850
+       "power": 3849
       }
      ],
      "total": 1
@@ -59346,7 +59404,7 @@
        "map": "a4_crypt01",
        "name": "Pale Crypt F1",
        "act": 4,
-       "power": 3850
+       "power": 3849
       }
      ],
      "total": 1
@@ -59368,7 +59426,7 @@
        "map": "a4_crypt01",
        "name": "Pale Crypt F1",
        "act": 4,
-       "power": 3850
+       "power": 3849
       }
      ],
      "total": 1
@@ -59390,7 +59448,7 @@
        "map": "a4_crypt01",
        "name": "Pale Crypt F1",
        "act": 4,
-       "power": 3850
+       "power": 3849
       },
       {
        "map": "a4_ring",
@@ -59556,7 +59614,7 @@
        "map": "a5_isles",
        "name": "Windscar Adrift",
        "act": 5,
-       "power": 4088
+       "power": 4087
       }
      ],
      "total": 1
@@ -59578,7 +59636,7 @@
        "map": "a5_isles",
        "name": "Windscar Adrift",
        "act": 5,
-       "power": 4088
+       "power": 4087
       }
      ],
      "total": 1
@@ -59600,7 +59658,7 @@
        "map": "a5_isles",
        "name": "Windscar Adrift",
        "act": 5,
-       "power": 4088
+       "power": 4087
       }
      ],
      "total": 1
@@ -59622,7 +59680,7 @@
        "map": "a5_isles",
        "name": "Windscar Adrift",
        "act": 5,
-       "power": 4088
+       "power": 4087
       }
      ],
      "total": 1
@@ -59644,7 +59702,7 @@
        "map": "a5_isles",
        "name": "Windscar Adrift",
        "act": 5,
-       "power": 4088
+       "power": 4087
       }
      ],
      "total": 1
@@ -59666,7 +59724,7 @@
        "map": "a5_isles",
        "name": "Windscar Adrift",
        "act": 5,
-       "power": 4088
+       "power": 4087
       },
       {
        "map": "a4_ring",
@@ -59854,7 +59912,7 @@
        "map": "a5_rime",
        "name": "Rimeholt Asunder",
        "act": 5,
-       "power": 4226
+       "power": 4225
       }
      ],
      "total": 1
@@ -59876,7 +59934,7 @@
        "map": "a5_rime",
        "name": "Rimeholt Asunder",
        "act": 5,
-       "power": 4226
+       "power": 4225
       }
      ],
      "total": 1
@@ -59898,7 +59956,7 @@
        "map": "a5_rime",
        "name": "Rimeholt Asunder",
        "act": 5,
-       "power": 4226
+       "power": 4225
       }
      ],
      "total": 1
@@ -59920,7 +59978,7 @@
        "map": "a5_rime",
        "name": "Rimeholt Asunder",
        "act": 5,
-       "power": 4226
+       "power": 4225
       }
      ],
      "total": 1
@@ -59942,7 +60000,7 @@
        "map": "a5_rime",
        "name": "Rimeholt Asunder",
        "act": 5,
-       "power": 4226
+       "power": 4225
       }
      ],
      "total": 1
@@ -59964,7 +60022,7 @@
        "map": "a5_rime",
        "name": "Rimeholt Asunder",
        "act": 5,
-       "power": 4226
+       "power": 4225
       },
       {
        "map": "a4_ring",
@@ -59992,7 +60050,7 @@
        "map": "a5_vault01",
        "name": "Allfather's Vault F1",
        "act": 5,
-       "power": 3906
+       "power": 3905
       }
      ],
      "total": 1
@@ -60014,7 +60072,7 @@
        "map": "a5_vault01",
        "name": "Allfather's Vault F1",
        "act": 5,
-       "power": 3906
+       "power": 3905
       }
      ],
      "total": 1
@@ -60036,7 +60094,7 @@
        "map": "a5_vault01",
        "name": "Allfather's Vault F1",
        "act": 5,
-       "power": 3906
+       "power": 3905
       }
      ],
      "total": 1
@@ -60058,7 +60116,7 @@
        "map": "a5_vault01",
        "name": "Allfather's Vault F1",
        "act": 5,
-       "power": 3906
+       "power": 3905
       }
      ],
      "total": 1
@@ -60080,7 +60138,7 @@
        "map": "a5_vault01",
        "name": "Allfather's Vault F1",
        "act": 5,
-       "power": 3906
+       "power": 3905
       }
      ],
      "total": 1
@@ -60102,7 +60160,7 @@
        "map": "a5_vault01",
        "name": "Allfather's Vault F1",
        "act": 5,
-       "power": 3906
+       "power": 3905
       },
       {
        "map": "a4_ring",
@@ -60262,7 +60320,7 @@
        "map": "a5_works",
        "name": "The Unlit Forge",
        "act": 5,
-       "power": 4101
+       "power": 4100
       }
      ],
      "total": 1
@@ -60284,7 +60342,7 @@
        "map": "a5_works",
        "name": "The Unlit Forge",
        "act": 5,
-       "power": 4101
+       "power": 4100
       }
      ],
      "total": 1
@@ -60306,7 +60364,7 @@
        "map": "a5_works",
        "name": "The Unlit Forge",
        "act": 5,
-       "power": 4101
+       "power": 4100
       }
      ],
      "total": 1
@@ -60328,7 +60386,7 @@
        "map": "a5_works",
        "name": "The Unlit Forge",
        "act": 5,
-       "power": 4101
+       "power": 4100
       }
      ],
      "total": 1
@@ -60350,7 +60408,7 @@
        "map": "a5_works",
        "name": "The Unlit Forge",
        "act": 5,
-       "power": 4101
+       "power": 4100
       }
      ],
      "total": 1
@@ -60372,7 +60430,7 @@
        "map": "a5_works",
        "name": "The Unlit Forge",
        "act": 5,
-       "power": 4101
+       "power": 4100
       }
      ],
      "total": 1
@@ -60394,7 +60452,7 @@
        "map": "a5_works",
        "name": "The Unlit Forge",
        "act": 5,
-       "power": 4101
+       "power": 4100
       },
       {
        "map": "a4_ring",
@@ -60582,7 +60640,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       }
      ],
      "total": 1
@@ -60604,7 +60662,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       }
      ],
      "total": 1
@@ -60626,7 +60684,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       }
      ],
      "total": 1
@@ -60648,7 +60706,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       }
      ],
      "total": 1
@@ -60670,7 +60728,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       }
      ],
      "total": 1
@@ -60692,7 +60750,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       }
      ],
      "total": 1
@@ -60714,7 +60772,7 @@
        "map": "a5_heart",
        "name": "The Forge's Heart",
        "act": 5,
-       "power": 5283
+       "power": 5284
       },
       {
        "map": "a4_ring",
@@ -61029,6 +61087,50 @@
        "name": "Spider Grotto",
        "act": 3,
        "power": 1130
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63348,
+   "name": "Raider Captain Sella Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Raider Captain Sella",
+     "level": 67,
+     "chance": 0.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a3_fild04",
+       "name": "Overgrown Ruins",
+       "act": 3,
+       "power": 1053
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63349,
+   "name": "Mossbound Idol Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Mossbound Idol",
+     "level": 69,
+     "chance": 0.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a3_fild04",
+       "name": "Overgrown Ruins",
+       "act": 3,
+       "power": 1053
       }
      ],
      "total": 1
@@ -63142,7 +63244,7 @@
        "map": "a2_fild01",
        "name": "Sunscorch Flats",
        "act": 2,
-       "power": 663
+       "power": 662
       }
      ],
      "total": 1
@@ -63164,7 +63266,7 @@
        "map": "a2_fild01",
        "name": "Sunscorch Flats",
        "act": 2,
-       "power": 663
+       "power": 662
       }
      ],
      "total": 1
@@ -63186,7 +63288,7 @@
        "map": "a2_fild01",
        "name": "Sunscorch Flats",
        "act": 2,
-       "power": 663
+       "power": 662
       }
      ],
      "total": 1
@@ -63208,7 +63310,7 @@
        "map": "a2_fild01",
        "name": "Sunscorch Flats",
        "act": 2,
-       "power": 663
+       "power": 662
       }
      ],
      "total": 1
@@ -63252,7 +63354,7 @@
        "map": "a2_fild01",
        "name": "Sunscorch Flats",
        "act": 2,
-       "power": 663
+       "power": 662
       }
      ],
      "total": 1
@@ -63318,7 +63420,7 @@
        "map": "a2_fild01",
        "name": "Sunscorch Flats",
        "act": 2,
-       "power": 663
+       "power": 662
       }
      ],
      "total": 1
@@ -63340,7 +63442,7 @@
        "map": "a2_fild01",
        "name": "Sunscorch Flats",
        "act": 2,
-       "power": 663
+       "power": 662
       }
      ],
      "total": 1
@@ -63362,7 +63464,7 @@
        "map": "a2_fild01",
        "name": "Sunscorch Flats",
        "act": 2,
-       "power": 663
+       "power": 662
       }
      ],
      "total": 1
@@ -63604,7 +63706,7 @@
        "map": "a2_fild02",
        "name": "Chittering Canyon",
        "act": 2,
-       "power": 636
+       "power": 635
       }
      ],
      "total": 1
@@ -63626,7 +63728,7 @@
        "map": "a2_fild02",
        "name": "Chittering Canyon",
        "act": 2,
-       "power": 636
+       "power": 635
       }
      ],
      "total": 1
@@ -63648,7 +63750,7 @@
        "map": "a2_fild02",
        "name": "Chittering Canyon",
        "act": 2,
-       "power": 636
+       "power": 635
       }
      ],
      "total": 1
@@ -63670,7 +63772,7 @@
        "map": "a2_fild02",
        "name": "Chittering Canyon",
        "act": 2,
-       "power": 636
+       "power": 635
       }
      ],
      "total": 1
@@ -63714,7 +63816,7 @@
        "map": "a2_fild02",
        "name": "Chittering Canyon",
        "act": 2,
-       "power": 636
+       "power": 635
       }
      ],
      "total": 1
@@ -63736,7 +63838,7 @@
        "map": "a2_fild02",
        "name": "Chittering Canyon",
        "act": 2,
-       "power": 636
+       "power": 635
       }
      ],
      "total": 1
@@ -63780,7 +63882,7 @@
        "map": "a2_fild02",
        "name": "Chittering Canyon",
        "act": 2,
-       "power": 636
+       "power": 635
       }
      ],
      "total": 1
@@ -63802,7 +63904,7 @@
        "map": "a2_fild02",
        "name": "Chittering Canyon",
        "act": 2,
-       "power": 636
+       "power": 635
       }
      ],
      "total": 1
@@ -63824,7 +63926,7 @@
        "map": "a2_fild02",
        "name": "Chittering Canyon",
        "act": 2,
-       "power": 636
+       "power": 635
       }
      ],
      "total": 1
@@ -65048,7 +65150,7 @@
        "map": "a2_dun04",
        "name": "Sun King's Sanctum",
        "act": 2,
-       "power": 986
+       "power": 985
       }
      ],
      "total": 1
@@ -65070,7 +65172,7 @@
        "map": "a2_dun04",
        "name": "Sun King's Sanctum",
        "act": 2,
-       "power": 986
+       "power": 985
       }
      ],
      "total": 1
@@ -65092,7 +65194,7 @@
        "map": "a2_dun04",
        "name": "Sun King's Sanctum",
        "act": 2,
-       "power": 986
+       "power": 985
       }
      ],
      "total": 1
@@ -65114,7 +65216,7 @@
        "map": "a2_dun04",
        "name": "Sun King's Sanctum",
        "act": 2,
-       "power": 986
+       "power": 985
       }
      ],
      "total": 1
@@ -65136,7 +65238,7 @@
        "map": "a2_dun04",
        "name": "Sun King's Sanctum",
        "act": 2,
-       "power": 986
+       "power": 985
       }
      ],
      "total": 1
@@ -65818,7 +65920,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 8126
+       "power": 8123
       }
      ],
      "total": 1
@@ -65840,7 +65942,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 8126
+       "power": 8123
       }
      ],
      "total": 1
@@ -65862,7 +65964,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 8126
+       "power": 8123
       }
      ],
      "total": 1
@@ -65884,7 +65986,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 8126
+       "power": 8123
       }
      ],
      "total": 1
@@ -65899,7 +66001,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 8126
+       "power": 8123
       }
      ],
      "total": 1
@@ -65914,7 +66016,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 8126
+       "power": 8123
       }
      ],
      "total": 1
@@ -65929,7 +66031,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 8126
+       "power": 8123
       }
      ],
      "total": 1
@@ -65951,7 +66053,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 8126
+       "power": 8123
       }
      ],
      "total": 1
@@ -65973,7 +66075,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 8126
+       "power": 8123
       }
      ],
      "total": 1
@@ -65995,7 +66097,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 8126
+       "power": 8123
       }
      ],
      "total": 1
@@ -66017,13 +66119,13 @@
        "map": "a5_rift2_06",
        "name": "Memory Rift: Second Warehouse F1",
        "act": 5,
-       "power": 7290
+       "power": 7288
       },
       {
        "map": "a5_rift2_07",
        "name": "Memory Rift: Second Warehouse F2",
        "act": 5,
-       "power": 7290
+       "power": 7288
       }
      ],
      "total": 2
@@ -66045,13 +66147,13 @@
        "map": "a5_rift2_06",
        "name": "Memory Rift: Second Warehouse F1",
        "act": 5,
-       "power": 7290
+       "power": 7288
       },
       {
        "map": "a5_rift2_07",
        "name": "Memory Rift: Second Warehouse F2",
        "act": 5,
-       "power": 7290
+       "power": 7288
       }
      ],
      "total": 2
@@ -66073,7 +66175,7 @@
        "map": "a3_rift2_09",
        "name": "Memory Rift: Varmundt's Great Bath",
        "act": 3,
-       "power": 4163
+       "power": 4164
       }
      ],
      "total": 1
@@ -66088,7 +66190,7 @@
        "map": "a3_rift2_09",
        "name": "Memory Rift: Varmundt's Great Bath",
        "act": 3,
-       "power": 4163
+       "power": 4164
       }
      ],
      "total": 1
@@ -66154,7 +66256,7 @@
        "map": "a5_rift2_02",
        "name": "Memory Rift: Lost Farm",
        "act": 5,
-       "power": 4576
+       "power": 4575
       }
      ],
      "total": 1
@@ -66176,7 +66278,7 @@
        "map": "a5_rift2_02",
        "name": "Memory Rift: Lost Farm",
        "act": 5,
-       "power": 4576
+       "power": 4575
       }
      ],
      "total": 1
@@ -66198,7 +66300,7 @@
        "map": "a5_rift3_04",
        "name": "Memory Rift: Magic Power Plant",
        "act": 5,
-       "power": 8885
+       "power": 8882
       }
      ],
      "total": 1
@@ -66220,7 +66322,7 @@
        "map": "a5_rift3_04",
        "name": "Memory Rift: Magic Power Plant",
        "act": 5,
-       "power": 8885
+       "power": 8882
       }
      ],
      "total": 1
@@ -66242,7 +66344,7 @@
        "map": "a5_rift3_04",
        "name": "Memory Rift: Magic Power Plant",
        "act": 5,
-       "power": 8885
+       "power": 8882
       }
      ],
      "total": 1
@@ -66264,7 +66366,7 @@
        "map": "a5_rift3_04",
        "name": "Memory Rift: Magic Power Plant",
        "act": 5,
-       "power": 8885
+       "power": 8882
       }
      ],
      "total": 1
@@ -66286,7 +66388,7 @@
        "map": "a3_rift2_09",
        "name": "Memory Rift: Varmundt's Great Bath",
        "act": 3,
-       "power": 4163
+       "power": 4164
       }
      ],
      "total": 1
@@ -66308,7 +66410,7 @@
        "map": "a3_rift2_09",
        "name": "Memory Rift: Varmundt's Great Bath",
        "act": 3,
-       "power": 4163
+       "power": 4164
       }
      ],
      "total": 1
@@ -66330,7 +66432,7 @@
        "map": "a3_rift2_09",
        "name": "Memory Rift: Varmundt's Great Bath",
        "act": 3,
-       "power": 4163
+       "power": 4164
       }
      ],
      "total": 1
@@ -66352,7 +66454,7 @@
        "map": "a3_rift2_09",
        "name": "Memory Rift: Varmundt's Great Bath",
        "act": 3,
-       "power": 4163
+       "power": 4164
       }
      ],
      "total": 1
@@ -66374,7 +66476,7 @@
        "map": "a5_rift2_02",
        "name": "Memory Rift: Lost Farm",
        "act": 5,
-       "power": 4576
+       "power": 4575
       }
      ],
      "total": 1
@@ -66396,7 +66498,7 @@
        "map": "a5_rift2_02",
        "name": "Memory Rift: Lost Farm",
        "act": 5,
-       "power": 4576
+       "power": 4575
       }
      ],
      "total": 1
@@ -66418,7 +66520,7 @@
        "map": "a5_rift2_02",
        "name": "Memory Rift: Lost Farm",
        "act": 5,
-       "power": 4576
+       "power": 4575
       }
      ],
      "total": 1
@@ -66440,7 +66542,7 @@
        "map": "a5_rift2_02",
        "name": "Memory Rift: Lost Farm",
        "act": 5,
-       "power": 4576
+       "power": 4575
       }
      ],
      "total": 1
@@ -66462,7 +66564,7 @@
        "map": "a5_rift3_00",
        "name": "Memory Rift: Gray Wolf Forest 1",
        "act": 5,
-       "power": 8233
+       "power": 8234
       }
      ],
      "total": 1
@@ -66484,13 +66586,13 @@
        "map": "a5_rift3_00",
        "name": "Memory Rift: Gray Wolf Forest 1",
        "act": 5,
-       "power": 8233
+       "power": 8234
       },
       {
        "map": "a5_rift3_02",
        "name": "Memory Rift: Gray Wolf Forest 2",
        "act": 5,
-       "power": 8233
+       "power": 8234
       }
      ],
      "total": 2
@@ -66512,13 +66614,13 @@
        "map": "a5_rift3_00",
        "name": "Memory Rift: Gray Wolf Forest 1",
        "act": 5,
-       "power": 8233
+       "power": 8234
       },
       {
        "map": "a5_rift3_02",
        "name": "Memory Rift: Gray Wolf Forest 2",
        "act": 5,
-       "power": 8233
+       "power": 8234
       }
      ],
      "total": 2
@@ -66540,7 +66642,7 @@
        "map": "a5_rift3_02",
        "name": "Memory Rift: Gray Wolf Forest 2",
        "act": 5,
-       "power": 8233
+       "power": 8234
       }
      ],
      "total": 1
@@ -66562,7 +66664,7 @@
        "map": "a5_rift3_02",
        "name": "Memory Rift: Gray Wolf Forest 2",
        "act": 5,
-       "power": 8233
+       "power": 8234
       }
      ],
      "total": 1
@@ -66584,7 +66686,7 @@
        "map": "a5_rift3_02",
        "name": "Memory Rift: Gray Wolf Forest 2",
        "act": 5,
-       "power": 8233
+       "power": 8234
       }
      ],
      "total": 1

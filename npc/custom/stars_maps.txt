@@ -261,10 +261,11 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[276], 156, 138, 62; setarray $@StarSpotY[276], 19, 49, 37; $@StarSpots[69] = 3;
 	$@StarMaps$[35] = "a3_fild04"; $@StarNames$[35] = "Overgrown Ruins";
 	$@StarRegion[35] = 3; $@StarHunt[35] = 500; $@StarTier[35] = 2;
-	$@StarMobs$[35] = " 31294 31295 31296 31297 31298 31299 31300 31301 ";
-	$@StarQuests$[35] = "93004"; $@StarQuestCount[35] = 1;
+	$@StarMobs$[35] = " 31295 31298 31296 31299 31294 31297 31300 31301 ";
+	$@StarBosses$[35] = " 31740 31741 ";
+	$@StarQuests$[35] = "93004 93050 93051 93052 93053 93054 93055 93056"; $@StarQuestCount[35] = 8;
 	$@StarChests[35] = 1;
-	setarray $@StarSpotX[280], 237, 55, 326, 179; setarray $@StarSpotY[280], 42, 309, 283, 192; $@StarSpots[70] = 4;
+	setarray $@StarSpotX[280], 319, 52, 217, 156; setarray $@StarSpotY[280], 58, 354, 227, 115; $@StarSpots[70] = 4;
 	$@StarMaps$[36] = "a3_fild05"; $@StarNames$[36] = "Wreckers' Coast";
 	$@StarRegion[36] = 3; $@StarHunt[36] = 500; $@StarTier[36] = 2;
 	$@StarMobs$[36] = " 31302 31303 31304 31305 31306 31307 31308 31309 ";
@@ -923,6 +924,13 @@ function	script	F_StarData	{
 	$@StarQuestName$[93047] = "Into the Nest - The Grandweaver";
 	$@StarQuestName$[93048] = "A Better Antivenom";
 	$@StarQuestName$[93049] = "Leave the Eggs";
+	$@StarQuestName$[93050] = "Wolves Among Raiders - A Raider's Colors";
+	$@StarQuestName$[93051] = "Wolves Among Raiders - Inside the Dig";
+	$@StarQuestName$[93052] = "Wolves Among Raiders - The Water";
+	$@StarQuestName$[93053] = "Wolves Among Raiders - What They Woke";
+	$@StarQuestName$[93054] = "Drain the Old City";
+	$@StarQuestName$[93055] = "The Dryad's Grove";
+	$@StarQuestName$[93056] = "Statues That Breathe";
 	$@StarQuestName$[94001] = "The Hanged of the Heath";
 	$@StarQuestName$[94002] = "The Dullahan's Plate";
 	$@StarQuestName$[94003] = "Still the Dead";
@@ -1019,7 +1027,7 @@ a3_fild02,24,266,0	duplicate(StarChest)	Treasure Chest#a3_fild02_0	1324,8,8
 a3_fild03,129,345,0	duplicate(StarChest)	Treasure Chest#a3_fild03_0	1324,8,8
 a3_nest,104,41,0	duplicate(StarChest)	Treasure Chest#a3_nest_0	1324,8,8
 a3_nest,156,19,0	duplicate(StarChest)	Treasure Chest#a3_nest_1	1324,8,8
-a3_fild04,237,42,0	duplicate(StarChest)	Treasure Chest#a3_fild04_0	1324,8,8
+a3_fild04,319,58,0	duplicate(StarChest)	Treasure Chest#a3_fild04_0	1324,8,8
 a3_fild05,340,258,0	duplicate(StarChest)	Treasure Chest#a3_fild05_0	1324,8,8
 a3_cove,153,241,0	duplicate(StarChest)	Treasure Chest#a3_cove_0	1324,8,8
 a3_cove,261,255,0	duplicate(StarChest)	Treasure Chest#a3_cove_1	1324,8,8

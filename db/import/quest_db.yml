@@ -893,6 +893,21 @@ Body:
     Title: A Better Antivenom
   - Id: 93049
     Title: Leave the Eggs
+  # The Overgrown Ruins (npc/custom/ruins.txt).
+  - Id: 93050
+    Title: Wolves Among Raiders - A Raider's Colors
+  - Id: 93051
+    Title: Wolves Among Raiders - Inside the Dig
+  - Id: 93052
+    Title: Wolves Among Raiders - The Water
+  - Id: 93053
+    Title: Wolves Among Raiders - What They Woke
+  - Id: 93054
+    Title: Drain the Old City
+  - Id: 93055
+    Title: The Dryad's Grove
+  - Id: 93056
+    Title: Statues That Breathe
   # Act 4's side quests (npc/custom/act4_side.txt).
   - Id: 94001
     Title: The Hanged of the Heath
@@ -1342,6 +1357,10 @@ Body:
     Title: "Cut Loose: The Last Page"
   - Id: 97057
     Title: The Open Ledger - Nine Picks
+  - Id: 97058
+    Title: The Open Ledger - The Page
+  - Id: 97059
+    Title: Wolves Among Raiders - Overheard
   - Id: 97048
     Title: "A Way Through: The Fifth Ribbon"
   - Id: 97047

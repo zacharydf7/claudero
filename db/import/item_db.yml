@@ -2699,6 +2699,48 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Overgrown Ruins (#256, npc/custom/ruins.txt)
+  - Id: 60704
+    AegisName: Raider_Armband
+    Name: Raider Armband
+    Type: Etc
+    Buy: 1200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60705
+    AegisName: Raiders_Colors
+    Name: "Raider's Colors"
+    Type: Usable
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Delay:
+      Duration: 120000
+    Script: |
+      callfunc "F_RaidersColors";
+  - Id: 60706
+    AegisName: Sellas_Compass
+    Name: "Sella's Compass"
+    Type: Etc
+    Buy: 3000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60707
+    AegisName: Idols_Eye
+    Name: "Idol's Eye"
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -10586,6 +10628,34 @@ Body:
       bonus bVit,2;
       bonus2 bSubRace,RC_Insect,25;
       bonus3 bAutoSpellWhenHit,"PF_SPIDERWEB",1,50;
+  - Id: 63348
+    AegisName: Raider_Captain_Sella_Card
+    Name: Raider Captain Sella Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFlee,8;
+      bonus2 bAddRace,RC_DemiHuman,6;
+      bonus2 bAddEffWhenHit,Eff_Blind,500;
+  - Id: 63349
+    AegisName: Mossbound_Idol_Card
+    Name: Mossbound Idol Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,12;
+      bonus2 bSubEle,Ele_Water,12;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -25834,6 +25904,111 @@ Body:
       bonus bLongAtkRate,14;
       bonus2 bAddRace,RC_Insect,8; bonus2 bAddRace,RC_Brute,8;
       autobonus "{}",1000,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61680; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61681
+    AegisName: Willas_Garland
+    Name: Willa's Garland
+    Type: Armor
+    Buy: 20
+    Weight: 300
+    Defense: 12
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 325
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bMaxSP,50;
+      bonus bInt,3; bonus bDex,2;
+      bonus bMaxSPrate,8;
+      bonus2 bAddEffWhenHit,Eff_Sleep,1000;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61682
+    AegisName: Temple_Guardians_Seal
+    Name: Temple Guardian's Seal
+    Type: Armor
+    Buy: 30000
+    Weight: 200
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 63
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,1;
+      bonus bVit,3; bonus bDef,4;
+      bonus bMaxHPrate,6;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61682; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61683
+    AegisName: Templeborn_Mantle
+    Name: Templeborn Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Water,10;
+      autobonus2 "{ bonus bDefRate,25; bonus bMdefRate,25; }",80,6000,BF_WEAPON|BF_MAGIC;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61684
+    AegisName: Sellas_Bearing
+    Name: Sella's Bearing
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 64
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus bAgi,3; bonus bDex,3;
+      bonus2 bAddRace,RC_DemiHuman,8; bonus2 bMagicAddRace,RC_DemiHuman,8;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -63513,6 +63688,179 @@ Body:
       bonus bLongAtkRate,14;
       bonus2 bAddRace,RC_Insect,8; bonus2 bAddRace,RC_Brute,8;
       autobonus "{}",1000,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61680; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686811
+    AegisName: Willas_Garland_S1
+    Original: Willas_Garland
+    Name: Willa's Garland
+    Type: Armor
+    Buy: 20
+    Weight: 300
+    Defense: 12
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 325
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bMaxSP,50;
+      bonus bInt,3; bonus bDex,2;
+      bonus bMaxSPrate,8;
+      bonus2 bAddEffWhenHit,Eff_Sleep,1000;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686812
+    AegisName: Willas_Garland_S2
+    Original: Willas_Garland
+    Name: Willa's Garland
+    Type: Armor
+    Buy: 20
+    Weight: 300
+    Defense: 12
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 325
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bMaxSP,50;
+      bonus bInt,3; bonus bDex,2;
+      bonus bMaxSPrate,8;
+      bonus2 bAddEffWhenHit,Eff_Sleep,1000;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686822
+    AegisName: Temple_Guardians_Seal_S2
+    Original: Temple_Guardians_Seal
+    Name: Temple Guardian's Seal
+    Type: Armor
+    Buy: 30000
+    Weight: 200
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 63
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,1;
+      bonus bVit,3; bonus bDef,4;
+      bonus bMaxHPrate,6;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61682; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686831
+    AegisName: Templeborn_Mantle_S1
+    Original: Templeborn_Mantle
+    Name: Templeborn Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Water,10;
+      autobonus2 "{ bonus bDefRate,25; bonus bMdefRate,25; }",80,6000,BF_WEAPON|BF_MAGIC;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686832
+    AegisName: Templeborn_Mantle_S2
+    Original: Templeborn_Mantle
+    Name: Templeborn Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Water,10;
+      autobonus2 "{ bonus bDefRate,25; bonus bMdefRate,25; }",80,6000,BF_WEAPON|BF_MAGIC;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686842
+    AegisName: Sellas_Bearing_S2
+    Original: Sellas_Bearing
+    Name: Sella's Bearing
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 64
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus bAgi,3; bonus bDex,3;
+      bonus2 bAddRace,RC_DemiHuman,8; bonus2 bMagicAddRace,RC_DemiHuman,8;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -106003,6 +106351,38 @@ Body:
       bonus bVit,3;
       bonus2 bSubRace,RC_Insect,30;
       bonus3 bAutoSpellWhenHit,"PF_SPIDERWEB",1,60;
+  - Id: 73348
+    AegisName: Foil_Raider_Captain_Sella_Card
+    Name: Foil Raider Captain Sella Card
+    Original: Raider_Captain_Sella_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFlee,9;
+      bonus2 bAddRace,RC_DemiHuman,7;
+      bonus2 bAddEffWhenHit,Eff_Blind,600;
+  - Id: 73349
+    AegisName: Foil_Mossbound_Idol_Card
+    Name: Foil Mossbound Idol Card
+    Original: Mossbound_Idol_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus2 bSubEle,Ele_Earth,14;
+      bonus2 bSubEle,Ele_Water,14;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

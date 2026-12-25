@@ -658,6 +658,11 @@ OnNPCKillEvent:
 		if (getmonsterinfo(killedrid, MOB_RACE) == RC_Insect)
 			percentheal 2, 0;
 	}
+	// Sella's Bearing
+	if (isequipped(61684)) {
+		if (getmonsterinfo(killedrid, MOB_RACE) == RC_DemiHuman)
+			bonus_script "{ bonus bCritical,25; bonus bSpeedAddRate,15; }", 5, 1|8|1024, 1;
+	}
 	// Pitcher-Vine Robe
 	if (isequipped(61346)) {
 		if (rand(100) < 15)
@@ -1853,6 +1858,10 @@ OnInit:
 	.Rolls$[61678] = "4 12 24 1 900 1800 21 10 16";
 	.Rolls$[61679] = "1 900 1800 5 12 24 3 12 24";
 	.Rolls$[61680] = "6 12 24 17 60 120 18 30 60";
+	.Rolls$[61681] = "6 12 24 4 12 24 22 30 60";
+	.Rolls$[61682] = "1 900 1800 5 12 24 21 10 16";
+	.Rolls$[61683] = "1 900 1800 5 12 24 21 10 16";
+	.Rolls$[61684] = "4 12 24 6 12 24 17 60 120";
 	.Rolls$[61675] = "3 12 24 17 60 120 5 12 24";
 	.Rolls$[61676] = "1 900 1800 5 12 24 21 10 16";
 	.Rolls$[61677] = "3 12 24 6 12 24 1 900 1800";
@@ -2966,6 +2975,15 @@ function	script	F_UniqueEvent	{
 			end;
 		@weavershots = 0;
 		sc_start SC_STOP, 1000, 1, 10000, SCSTART_NONE, @hittarget;
+		break;
+	case 61682:	// Temple Guardian's Seal
+		if (@uniquecast)
+			break;
+		if (gettimetick(2) < @guardianready || getstatus(SC_KYRIE))
+			end;
+		@guardianready = gettimetick(2) + 60;
+		sc_start SC_KYRIE, 10000, 10;
+		specialeffect2 EF_STONECURSE;
 		break;
 	case 61675:	// Aldric's Oath
 		if (@uniquecast)

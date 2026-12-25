@@ -310,19 +310,24 @@ a3_nest,160,250,50,28	monster	Spider Egg Sac	31291,15,45000,75000
 a3_nest,256,131,3,5	boss_monster	Venomhide	31734,1,600000,0,0,2
 a3_nest,242,236	boss_monster	Grandweaver	31735,1,1500000,600000
 
-// Overgrown Ruins (64-68): the old temple's guards, raiders and overgrowth (db/import/mob_db.yml).
-// Temple Wardens stun and break armor, Ruin Raiders strike twice and cause bleeding, Rubble Crawlers
-// strike with earth and raise Earth Spikes, Mossy Colossi stun, Vine Dryads put their prey to sleep from
-// range, Vine-Choked Statues never move and throw blinding stones, Lost Temple Blades strike with wind,
-// and Cursed Scriptures curse and silence.
-a3_fild04,0,0	monster	Temple Warden	31294,12
-a3_fild04,0,0	monster	Ruin Raider	31295,16
-a3_fild04,0,0	monster	Rubble Crawler	31296,16
-a3_fild04,0,0	monster	Mossy Colossus	31297,10
-a3_fild04,0,0	monster	Vine Dryad	31298,12
-a3_fild04,0,0	monster	Vine-Choked Statue	31299,10
+// The Overgrown Ruins (64-68, #256): Ruin Raiders, who strike twice and open bleeding wounds, dig all over the city and most
+// of all in their camp in the northwest, and Vine Dryads, which put people to sleep, keep to themselves everywhere. Rubble
+// Crawlers lie in the fallen halls in the west, Vine-Choked Statues, which blind, stand in the court around the canals,
+// Temple Wardens, which stun and wear armor down, guard the temple steps, and Mossy Colossi, which stun, walk the garden in
+// the southeast. Lost Temple Blades and Cursed Scriptures, the rare ones, will move to the Sunken Archive. What the canals,
+// the raiders and the things that sleep do, and the bosses' fights, are in ruins.txt.
+a3_fild04,0,0	monster	Ruin Raider	31295,40
+a3_fild04,110,360,60,28	monster	Ruin Raider	31295,12,15000,15000
+a3_fild04,300,310,25,25	monster	Ruin Raider	31295,10,15000,15000
+a3_fild04,0,0	monster	Vine Dryad	31298,45
+a3_fild04,65,240,42,60	monster	Rubble Crawler	31296,28,10000,30000
+a3_fild04,235,280,60,60	monster	Vine-Choked Statue	31299,28,30000,60000
+a3_fild04,235,215,28,48	monster	Temple Warden	31294,22,15000,30000
+a3_fild04,320,90,45,50	monster	Mossy Colossus	31297,14,40000,50000
 a3_fild04,0,0	monster	Lost Temple Blade	31300,4
 a3_fild04,0,0	monster	Cursed Scripture	31301,4
+a3_fild04,110,360,3,3	boss_monster	Raider Captain Sella	31740,1,600000
+a3_fild04,235,215	boss_monster	Mossbound Idol	31741,1,1500000,600000,0,2
 
 // Wreckers' Coast (63-67): the wreckers and the shore's creatures (db/import/mob_db.yml). Wrecker
 // Cutthroats strike twice and cause bleeding, Bull Seals stun and strike with water, Rockpool Stars

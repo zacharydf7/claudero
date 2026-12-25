@@ -792,13 +792,22 @@ Body:
   - Mob: A3_RUIN_RAIDER
     Sprite: ARMAIA
   - Mob: A3_RUBBLE_CRAWLER
-    Sprite: SLEEPER
+    Sprite: STAPO
   - Mob: A3_MOSSY_COLOSSUS
     Sprite: STALACTIC_GOLEM
   - Mob: A3_VINE_DRYAD
     Sprite: MAVKA
   - Mob: A3_VINE_STATUE
     Sprite: MEGALITH
+  - Mob: A3_CAPTAIN_SELLA
+    Sprite: JOB_ROGUE
+    Sex: Female
+    HairStyle: 4
+    HairColor: 1
+    ClothColor: 1
+    Weapon: Main_Gauche
+  - Mob: A3_MOSSBOUND_IDOL
+    Sprite: TAO_GUNKA
   - Mob: A3_LOST_TEMPLE_BLADE
     Sprite: WANDER_MAN
   - Mob: A3_CURSED_SCRIPTURE

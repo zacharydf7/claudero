@@ -2695,6 +2695,40 @@ for (.@i = 0; .@i < .@n; .@i++)
               '\tend;\n'
               '@weavershots = 0;\n'
               'sc_start SC_STOP, 1000, 1, 10000, SCSTART_NONE, @hittarget;', exclusive=True),
+    # The garland is Willa's thanks for The Dryad's Grove in the Overgrown Ruins (npc/custom/ruins.txt), and the seal is
+    # Sister Ione's for Statues That Breathe. The Mossbound Idol drops the mantle, which Sister Ione also makes, and Raider
+    # Captain Sella the bearing, which Corin also makes.
+    Unique(61681, "Willa's Garland", 5303, 63, [], "It's still growing. Don't stand in the dirt.", [
+        ('INT +3, DEX +2', 'bonus bInt,3; bonus bDex,2;'),
+        ('Max SP +8%', 'bonus bMaxSPrate,8;'),
+        ('When hit, 10% chance to put the attacker to Sleep', 'bonus2 bAddEffWhenHit,Eff_Sleep,1000;'),
+    ], [(6, 12, 24), (4, 12, 24), (22, 30, 60)], exclusive=True),
+    Unique(61682, "Temple Guardian's Seal", 2621, 63, [], 'It means that one of them is always looking out for you.', [
+        ('VIT +3, DEF +4', 'bonus bVit,3; bonus bDef,4;'),
+        ('Max HP +6%', 'bonus bMaxHPrate,6;'),
+        ('When you are hit, a stone guardian steps in for 10 seconds and absorbs physical damage: up to 10 hits or 30% of '
+         'your Max HP, whichever comes first. At most once every 60 seconds', 'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], [(1, 900, 1800), (5, 12, 24), (21, 10, 16)],
+        event='if (gettimetick(2) < @guardianready || getstatus(SC_KYRIE))\n'
+              '\tend;\n'
+              '@guardianready = gettimetick(2) + 60;\n'
+              'sc_start SC_KYRIE, 10000, 10;\n'
+              'specialeffect2 EF_STONECURSE;', exclusive=True),
+    Unique(61683, 'Templeborn Mantle', 2505, 66, [], 'The first new one in twenty years. Stand up straight.', [
+        ('VIT +3, INT +3', 'bonus bVit,3; bonus bInt,3;'),
+        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+        ('Damage taken from Earth and Water attacks -10%', 'bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Water,10;'),
+        ('When hit, 8% chance to turn to stone inside: DEF and MDEF +25% for 6 seconds',
+         'autobonus2 "{ bonus bDefRate,25; bonus bMdefRate,25; }",80,6000,BF_WEAPON|BF_MAGIC;'),
+    ], [(1, 900, 1800), (5, 12, 24), (21, 10, 16)], exclusive=True),
+    Unique(61684, "Sella's Bearing", 2607, 64, [], "It doesn't point north.", [
+        ('AGI +3, DEX +3', 'bonus bAgi,3; bonus bDex,3;'),
+        ('Damage against Demihuman monsters +8%', 'bonus2 bAddRace,RC_DemiHuman,8; bonus2 bMagicAddRace,RC_DemiHuman,8;'),
+        ('Killing a Demihuman monster turns the needle to the next one: Critical +25 and movement speed +15% for 5 seconds',
+         None),
+    ], [(4, 12, 24), (6, 12, 24), (17, 60, 120)],
+        kill='if (getmonsterinfo(killedrid, MOB_RACE) == RC_DemiHuman)\n'
+             '\tbonus_script "{ bonus bCritical,25; bonus bSpeedAddRate,15; }", 5, 1|8|1024, 1;', exclusive=True),
     # The Cocooned Knight drops the sword in the Webwood (npc/custom/webwood.txt), and Squire Dalla makes it. Corso sews the
     # shawl, and the torch is Dalla's thanks for Burn It All.
     Unique(61675, "Aldric's Oath", 1129, 66, [], 'Never turn your back on a crowd. Never turn your back at all.', [

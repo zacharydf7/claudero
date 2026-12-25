@@ -1,0 +1,1372 @@
+//===== Overgrown Ruins ======================================
+//= What happens in the Overgrown Ruins (a3_fild04, act3.txt, #256), a drowned temple city whose canals still work:
+//= - Four sluice gates. Each empties its own canal for ten minutes and lets the water into the next one. An empty bed
+//=   has salvage in it, and a flooded canal has a current.
+//= - Rubble Crawlers and Vine-Choked Statues, which stand still until somebody is close, and Vine Dryads, which hold
+//=   whoever hits them.
+//= - Ruin Raiders, who leave whoever wears the Raider's Colors alone.
+//= - Raider Captain Sella, and the Mossbound Idol, whose element changes.
+//= - Sister Ione: Wolves Among Raiders (93050 to 93053), Drain the Old City (93054), Statues That Breathe (93056) and the
+//=   Templeborn Mantle.
+//= - Corin, who sews the Raider's Colors and makes Sella's Bearing, and Willa: The Dryad's Grove (93055).
+//= - Two caches that open once for each character.
+//= The Big-Game Hunter and his tiger (93004) are in act3_side.txt.
+//============================================================
+
+//===== The map ==============================================
+-	script	Ruins	-1,{
+OnInit:
+	.Map$ = "a3_fild04";
+	// The canals: $@Water[] is what each of the four is now, 0 calm, 1 empty or 2 flooded, until $@WaterTill[].
+	// $@WaterAt[] is when it was last emptied, which tells one emptying from the next.
+	setarray $@Canal$, "the North Basin", "the Temple Canal", "the East Canal", "the South Canal";
+	setarray $@GateX, 190, 235, 299, 310;
+	setarray $@GateY, 330, 250, 250, 140;
+	$@GateHolds = 600;
+	.FloodTakes = 120;
+	// Their salvage, six piles in each, and who comes for it
+	setarray $@PileX, 226, 211, 239, 196, 212, 259, 198, 227, 252, 214, 189, 241, 310, 276, 335, 305, 323, 278, 311, 281,
+		242, 317, 295, 297;
+	setarray $@PileY, 299, 316, 334, 332, 338, 320, 218, 248, 268, 237, 245, 279, 260, 217, 335, 202, 210, 277, 169, 185,
+		174, 147, 162, 186;
+	.DigAfter = 60;
+	.DigEvery = 30;
+	.Diggers = 5;
+	// What sleeps, and wakes
+	.WakesAt = 3;
+	.Awake = MD_CANMOVE | MD_CANATTACK | MD_AGGRESSIVE;
+	.RaiderSees = 8;
+	.HoldEvery = 8;
+	// Inside the Dig: where to listen, and what's said there
+	setarray $@ListenX, 127, 92, 168;
+	setarray $@ListenY, 373, 374, 357;
+	.ListenFor = 10;
+	setarray .Heard$,
+		"One page. That's all she wants out of there. Leave the gold where it is, she says. Who leaves gold?",
+		"It's under the temple steps. The tunnel goes in under the North Basin, and then it's straight on.",
+		"I've never seen who pays. Nobody has. There's a letter every week, and all it's signed with is a letter.";
+	// Raider Captain Sella
+	.SmokeEvery = 15;
+	.SmokeHurt = 10;
+	.WhistleAt = 50;
+	.WhistleMen = 3;
+	// The Mossbound Idol: the HP percent each stage ends at
+	setarray .IdolMark, 60, 30, 0;
+	.StompEvery = 12;
+	.StompReach = 4;
+	.StompHurt = 13;
+	.CourtAtOnce = 4;
+	.CourtEvery = 25;
+	.IdolStage = -1;	// at rest
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	.Tick++;
+	freeloop(1);
+	callsub S_Canals;
+	if (!getmapusers(.Map$))
+		end;
+	callsub S_Players;
+	if (.Tick % 2 == 0)
+		callsub S_Monsters;
+	callsub S_Sella;
+	callsub S_Idol;
+	end;
+
+//===== The canals
+// S_Canals: water that has been up or down long enough settles, and an empty bed is dug.
+S_Canals:
+	for (.@k = 0; .@k < 4; .@k++) {
+		if ($@Water[.@k] && .Now >= $@WaterTill[.@k]) {
+			$@Water[.@k] = 0;
+			.@turned = true;
+		}
+		if ($@Water[.@k] == 1 && .BedAt[.@k] != $@WaterAt[.@k]) {
+			callsub S_Empty, .@k;
+			.@turned = true;
+		} else if ($@Water[.@k] != 1 && .BedAt[.@k]) {
+			callsub S_Fill, .@k;
+			.@turned = true;
+		}
+		if ($@Water[.@k] == 1 && .Now >= .DigNext[.@k])
+			.@turned |= callsub(S_Dig, .@k);
+		if ($@Water[.@k] == 2 && .Tick % 4 == 0)
+			for (.@p = 0; .@p < 6; .@p++)
+				specialeffect EF_WATER_SMOKE, AREA, "#ruwater" + (.@k * 6 + .@p);
+	}
+	if (!.@turned)
+		return;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (attachrid(.@aids[.@i])) {
+			callfunc "F_RuinMarks";
+			detachrid;
+		}
+	return;
+
+// S_Empty <canal>: the water runs out, and six Rubble Crawlers were lying under it.
+S_Empty:
+	.@k = getarg(0);
+	callsub S_Leave, .@k;	// it has been emptied again before anybody saw it settle
+	.BedAt[.@k] = $@WaterAt[.@k];
+	.DigNext[.@k] = .Now + .DigAfter;
+	.Digging[.@k] = false;
+	$@PileGone[.@k] = 0;
+	for (.@p = .@k * 6; .@p < .@k * 6 + 6; .@p++) {
+		hideoffnpc "Salvage#ru" + .@p;
+		monster .Map$, $@PileX[.@p] + 1, $@PileY[.@p], "--ja--", 31296, 1;
+		callsub S_Keep, .@k, $@mobid[0];
+	}
+	if (.@k == 3)
+		hideoffnpc "Silted Chest#ru0";
+	return;
+
+// S_Fill <canal>: there's water in it again.
+S_Fill:
+	.@k = getarg(0);
+	.BedAt[.@k] = 0;
+	callsub S_Leave, .@k;
+	for (.@p = .@k * 6; .@p < .@k * 6 + 6; .@p++)
+		hideonnpc "Salvage#ru" + .@p;
+	if (.@k == 3)
+		hideonnpc "Silted Chest#ru0";
+	return;
+
+// S_Dig <canal>: .DigAfter seconds after it was emptied the raiders come for the salvage, and as long as one of them is
+// alive they take a pile every .DigEvery seconds. Returns whether they took one.
+S_Dig:
+	.@k = getarg(0);
+	.DigNext[.@k] = .Now + .DigEvery;
+	for (.@p = 0; .@p < 6 && $@PileGone[.@k] & 1 << .@p; .@p++)
+		continue;
+	if (.@p == 6)
+		return false;
+	.@pile = .@k * 6 + .@p;
+	if (!.Digging[.@k]) {
+		.Digging[.@k] = true;
+		areamonster .Map$, $@PileX[.@pile] - 3, $@PileY[.@pile] - 3, $@PileX[.@pile] + 3, $@PileY[.@pile] + 3, "--ja--",
+			31295, .Diggers;
+		copyarray .@men, $@mobid, .Diggers;
+		for (.@i = 0; .@i < .Diggers; .@i++)
+			callsub S_Keep, .@k, .@men[.@i];
+		mapannounce .Map$, "Raiders are climbing down into " + $@Canal$[.@k] + ". They want the salvage.", bc_map,
+			0xE0B060;
+		return false;
+	}
+	for (.@i = 0; .@i < getarraysize(.BedGid) && !.@digs; .@i++)
+		if (.BedOf[.@i] == .@k && callfunc("F_Alive", .BedGid[.@i])) {
+			getunitdata .BedGid[.@i], .@mob;
+			.@digs = .@mob[UMOB_MOBID] == 31295;
+		}
+	if (!.@digs)
+		return false;
+	$@PileGone[.@k] |= 1 << .@p;
+	hideonnpc "Salvage#ru" + .@pile;
+	return true;
+
+// S_Keep <canal>, <monster>: it came with that bed, and goes when the water comes back (S_Leave).
+S_Keep:
+	.@n = getarraysize(.BedGid);
+	.BedGid[.@n] = getarg(1);
+	.BedOf[.@n] = getarg(0);
+	return;
+
+// S_Leave <canal>: whatever came with its empty bed and isn't fighting is gone.
+S_Leave:
+	for (.@i = getarraysize(.BedGid) - 1; .@i >= 0; .@i--) {
+		if (.BedOf[.@i] != getarg(0))
+			continue;
+		if (callfunc("F_Alive", .BedGid[.@i])) {
+			getunitdata .BedGid[.@i], .@mob;
+			if (!.@mob[UMOB_TARGETID])
+				removemonster .BedGid[.@i];
+		}
+		deletearray .BedGid[.@i], 1;
+		deletearray .BedOf[.@i], 1;
+	}
+	return;
+
+// S_Monsters: every 2 seconds, monsters in a flooded canal take .FloodTakes percent of the damage. Every half minute,
+// statues and crawlers that are up with nobody to fight settle down again.
+S_Monsters:
+	.@settle = .Tick % 30 == 0;
+	.@flood = $@Water[0] == 2 || $@Water[1] == 2 || $@Water[2] == 2 || $@Water[3] == 2;
+	if (!.@flood && !.Flooded && !.@settle)
+		return;
+	.Flooded = .@flood;
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		.@in = .@flood && callsub(S_InCurrent, .@mob[UMOB_X], .@mob[UMOB_Y]);
+		if (.@in && .@mob[UMOB_DAMAGETAKEN] == 100)
+			setunitdata .@gid, UMOB_DAMAGETAKEN, .FloodTakes;
+		else if (!.@in && .@mob[UMOB_DAMAGETAKEN] == .FloodTakes)
+			setunitdata .@gid, UMOB_DAMAGETAKEN, 100;
+		if (.@settle && !.@mob[UMOB_TARGETID] && .@mob[UMOB_MODE] == .Awake && !.@mob[UMOB_MASTERAID] &&
+			inarray($@BroodGid, .@gid) < 0) {
+			setunitdata .@gid, UMOB_MODE, getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE);
+			setunitdata .@gid, UMOB_HP, .@mob[UMOB_MAXHP];	// a hurt one would wake again at once (S_Players)
+		}
+	}
+	return;
+
+// S_InCurrent <x>, <y>: whether that's in a flooded canal.
+S_InCurrent:
+	return checkcell(.Map$, getarg(0), getarg(1), cell_chkwater) &&
+		$@Water[callfunc("F_Canal", getarg(0), getarg(1))] == 2;
+
+//===== A second for everybody here
+// The raiders and the Dryads are passive in mob_db.yml. This sends the idle raiders near a player after them, unless
+// they wear the Raider's Colors. Elites and their men don't care about colors, and a hidden elite (act3_elites.txt)
+// can't be hurt, so it's left alone here.
+S_Players:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@aid = .@aids[.@i];
+		if (!attachrid(.@aid))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@alive = Hp > 0;
+		.@seen = Hp > 0 && !checkoption(Option_Hide | Option_Cloak | Option_Chasewalk);
+		.@colors = callfunc("F_InColors");
+		.@held = @dryadhold > .Now;
+		.@pulled = .@alive && callsub(S_InCurrent, .@x, .@y);
+		if (.@pulled) {
+			sc_start SC_SLOWDOWN, 1500, 100, 10000, SCSTART_NOAVOID;
+			if (!@current)
+				dispbottom "The water is up to your chest, and it wants to go somewhere. You're slow in it, and " +
+					"whatever follows you in is easier to hurt.", 0x9CD8E8;
+		}
+		@current = .@pulled;
+		if (checkquest(93051) == 1)
+			callsub S_Listen, .@x, .@y, .@alive && .@colors;
+		if (checkquest(93056) == 1 && .Tick % 10 == 0)
+			callsub S_Breathe, .@x, .@y;
+		detachrid;
+		if (!.@alive)
+			continue;
+		.@m = getareaunits(BL_MOB, .Map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@gids);
+		for (.@j = 0; .@j < .@m; .@j++) {
+			.@gid = .@gids[.@j];
+			getunitdata .@gid, .@mob;
+			if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_DMGIMMUNE] || .@mob[UMOB_AI])
+				continue;
+			.@after = .@mob[UMOB_TARGETID] == .@aid;
+			.@far = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
+			switch (.@mob[UMOB_MOBID]) {
+			case 31295:
+				if (!.@colors || .@mob[UMOB_ELITE] || inarray($@BroodGid, .@gid) >= 0) {	// Sella's own too
+					if (.@seen && !.@mob[UMOB_TARGETID] && .@far <= .RaiderSees)
+						unitattack .@gid, .@aid;
+				} else if (.@after) {
+					attachrid .@aid;
+					callfunc "F_ColorsOff", "Nobody hits a friend like that. The colors are off.";
+					detachrid;
+					.@colors = false;
+				}
+				break;
+			case 31296:
+			case 31299:
+				// It can't walk, so it loses an attacker who's out of its reach at once, and only its HP shows the hit.
+				.@hurt = .@mob[UMOB_HP] < .@mob[UMOB_MAXHP];
+				if (.@mob[UMOB_MODE] & MD_CANMOVE || !.@after && (!.@seen || .@far > .WakesAt && !.@hurt))
+					break;
+				setunitdata .@gid, UMOB_MODE, .Awake;
+				unittalk .@gid, getunitname(.@gid) + (.@mob[UMOB_MOBID] == 31296 ? " : *gets up out of its own rubble*" :
+					" : *turns its head*");
+				unitattack .@gid, .@aid;
+				break;
+			case 31298:
+				if (!.@after || .@held || .@far > 9)
+					break;
+				.@held = true;
+				attachrid .@aid;
+				@dryadhold = .Now + .HoldEvery;
+				sc_start SC_ANKLE, 1000, 0, 10000, SCSTART_NOTICKDEF;
+				detachrid;
+				break;
+			}
+		}
+	}
+	return;
+
+// S_Listen <x>, <y>, <in colors>: Inside the Dig (93051) for the attached player: .ListenFor seconds within 3 cells of
+// a tent, in colors. A3Camp has a bit for each of the three crates, and then one for each thing overheard.
+S_Listen:
+	for (.@k = 0; .@k < 3; .@k++)
+		if (!(A3Camp & 8 << .@k) && distance(getarg(0), getarg(1), $@ListenX[.@k], $@ListenY[.@k]) <= 3)
+			break;
+	if (.@k == 3) {
+		@listened = 0;
+		return;
+	}
+	if (!getarg(2)) {
+		if (.Tick % 10 == 0)
+			dispbottom "The voices in the tent stop. Not in front of a stranger. You'd need the Raider's Colors.",
+				0xE0B060;
+		@listened = 0;
+		return;
+	}
+	if (++@listened < .ListenFor) {
+		if (@listened == 1)
+			dispbottom "You bend down to lace up your boot, next to the tent. Take your time.", 0xE0B060;
+		showscript "Listening: " + @listened + " of " + .ListenFor, getcharid(3), SELF;
+		return;
+	}
+	@listened = 0;
+	A3Camp |= 8 << .@k;
+	dispbottom "\"" + .Heard$[.@k] + "\"", 0xE0B060;
+	if (A3Camp >> 3 == 7)
+		callfunc "F_ClueNotes", 97059, true;
+	callfunc "F_CampStep";
+	return;
+
+// S_Breathe <x>, <y>: the sleeping guardians near the attached player that they haven't woken yet (93056).
+S_Breathe:
+	for (.@k = 0; .@k < getarraysize($@StatueX); .@k++)
+		if (callfunc("F_Breathes", .@k) && !(A3Statues & 1 << .@k) &&
+			distance(getarg(0), getarg(1), $@StatueX[.@k], $@StatueY[.@k]) <= 12)
+			npctalk "Old Statue : *breathes out, and a little dust comes with it*", "Old Statue#ru" + .@k, bc_self;
+	return;
+
+//===== Raider Captain Sella
+// Every .SmokeEvery seconds she marks a player, and a second later smoke blinds whoever is within 3 cells of the mark.
+// If there's anybody in it, she's behind one of them. At .WhistleAt percent of her HP .WhistleMen of her raiders come.
+S_Sella:
+	.@last = .Sella;
+	.Sella = callfunc("F_Boss", .Map$, 31740, .SellaFights ? .@last : 0);
+	if (.Sella)
+		getunitdata .Sella, .@mob;
+	if (.Sella != .@last || .@mob[UMOB_HP] <= 0) {
+		if (.@last && .SellaFights)
+			callfunc "F_BroodLeft", .@last, true;
+		.SellaFights = .Whistled = .SmokeAt = .SellaAlone = 0;
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	if (!callfunc("F_Living", .Map$, .@x, .@y, 18)) {
+		if (!.SellaFights || ++.SellaAlone < 60)
+			return;
+		callfunc "F_BroodLeft", .Sella, true;
+		.SellaFights = .Whistled = .SmokeAt = .SellaAlone = 0;
+		setunitdata .Sella, UMOB_HP, .@mob[UMOB_MAXHP];
+		return;
+	}
+	.SellaAlone = 0;
+	if (!.SellaFights) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] && !.@mob[UMOB_TARGETID])
+			return;
+		.SellaFights = true;
+		.SmokeNext = .Now + 6;
+		unittalk .Sella, "Raider Captain Sella : You're not one of mine. I know all of mine.";
+	}
+	if (!.Whistled && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 100 * .WhistleAt) {
+		.Whistled = true;
+		unittalk .Sella, "Raider Captain Sella : *whistles through her teeth*";
+		callfunc "F_BroodCall", .Sella, .Map$, 31295, .WhistleMen, callfunc("F_Living", .Map$, .@x, .@y, 18);
+	}
+	if (.SmokeAt) {
+		if (.Now < .SmokeAt)
+			return;
+		.SmokeAt = 0;
+		specialeffect EF_DRAGONSMOKE, AREA, "#rusmoke";
+		.@n = getareaunits(BL_PC, .Map$, .SmokeX - 3, .SmokeY - 3, .SmokeX + 3, .SmokeY + 3, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			if (!isdead(.@aids[.@i]))
+				sc_start SC_BLIND, 2000, 0, 10000, SCSTART_NOTICKDEF, .@aids[.@i];
+		.@who = callfunc("F_Living", .Map$, .SmokeX, .SmokeY, 3);
+		if (!.@who)
+			return;
+		getmapxy .@m$, .@px, .@py, BL_PC, .@who;
+		unitwarp .Sella, .Map$, .@px, .@py;
+		callfunc "F_Struck", .@who, .SmokeHurt,
+			"Sella is behind you. When something lands at your feet, get 4 cells away from it.";
+		unitattack .Sella, .@who;
+		return;
+	}
+	if (.Now < .SmokeNext)
+		return;
+	.@who = callfunc("F_Living", .Map$, .@x, .@y, 12);
+	if (!.@who)
+		return;
+	.SmokeNext = .Now + .SmokeEvery;
+	.SmokeAt = .Now + 1;
+	getmapxy .@m$, .SmokeX, .SmokeY, BL_PC, .@who;
+	movenpc "#rusmoke", .SmokeX, .SmokeY;
+	specialeffect EF_LOCKON, AREA, "#rusmoke";
+	unittalk .Sella, "Raider Captain Sella : *drops something round*";
+	return;
+
+//===== The Mossbound Idol
+// It walks slowly, and in every stage it stops every .StompEvery seconds and stomps 2 seconds later.
+// - Mossbound, down to .IdolMark[0] percent.
+// - The court, down to .IdolMark[1]: .CourtAtOnce statues around it get up, and two more every .CourtEvery seconds
+//   while there are fewer than that.
+// - The stone core: the moss is off, and the canal runs out of the cracks. It's Water 3 instead of Earth 3, with half
+//   as much DEF again.
+S_Idol:
+	.@last = .Idol;
+	.Idol = callfunc("F_Boss", .Map$, 31741, .IdolStage < 0 ? 0 : .@last);
+	if (.Idol)
+		getunitdata .Idol, .@mob;
+	if (.Idol != .@last || .@mob[UMOB_HP] <= 0)
+		callsub S_IdolEnds, .@last;
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	if (!callfunc("F_Living", .Map$, .@x, .@y, 18)) {
+		if (.IdolStage < 0 || ++.IdolAlone < 60)
+			return;
+		callsub S_IdolEnds, .Idol;
+		setunitdata .Idol, UMOB_MODE, getmonsterinfo(31741, MOB_MODE);
+		setunitdata .Idol, UMOB_ELETYPE, Ele_Earth;
+		setunitdata .Idol, UMOB_DEF, getmonsterinfo(31741, MOB_DEF);
+		setunitdata .Idol, UMOB_HPMARK, 0;
+		setunitdata .Idol, UMOB_HP, .@mob[UMOB_MAXHP];
+		unitwarp .Idol, .Map$, 235, 215;
+		return;
+	}
+	.IdolAlone = 0;
+	if (.IdolStage < 0) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] && !.@mob[UMOB_TARGETID])
+			return;
+		.IdolStage = 0;
+		.StompNext = .Now + 6;
+		setunitdata .Idol, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .IdolMark[0];
+		unittalk .Idol, "Mossbound Idol : *opens one eye, and then the other one*";
+	}
+	if (.IdolStage < 2 && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 100 * .IdolMark[.IdolStage]) {
+		.IdolStage++;
+		setunitdata .Idol, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .IdolMark[.IdolStage];
+		if (.IdolStage == 1) {
+			callfunc "F_BroodCall", .Idol, .Map$, 31299, .CourtAtOnce, callfunc("F_Living", .Map$, .@x, .@y, 18);
+			.CourtNext = .Now + .CourtEvery;
+			unittalk .Idol, "Mossbound Idol : *hums, and the court stands up*";
+		} else {
+			setunitdata .Idol, UMOB_ELETYPE, Ele_Water;
+			setunitdata .Idol, UMOB_DEF, getmonsterinfo(31741, MOB_DEF) * 3 / 2;
+			movenpc "#rustomp", .@x, .@y;
+			specialeffect EF_WATER_SMOKE, AREA, "#rustomp";
+			unittalk .Idol, "Mossbound Idol : *the moss slides off it, and water runs out of the cracks*";
+			mapannounce .Map$, "The Idol's moss is gone, and there's a canal inside it. Fire won't burn that. Wind " +
+				"will crack it.", bc_map, 0x9CD8E8;
+		}
+	}
+	if (.IdolStage == 1 && .Now >= .CourtNext) {
+		.CourtNext = .Now + .CourtEvery;
+		if (callfunc("F_BroodLeft", .Idol) < .CourtAtOnce)
+			callfunc "F_BroodCall", .Idol, .Map$, 31299, 2, callfunc("F_Living", .Map$, .@x, .@y, 18);
+	}
+	if (.StompAt) {
+		if (.Now < .StompAt)
+			return;
+		.StompAt = 0;
+		callfunc "F_Burst", .Map$, .StompX, .StompY, .StompReach, .StompHurt,
+			"The Idol comes down on you. When it draws itself up, get 5 cells away.";
+		soundeffectall "earth_quake.wav", 0, .Map$, .@x - 20, .@y - 20, .@x + 20, .@y + 20;
+		setunitdata .Idol, UMOB_MODE, getmonsterinfo(31741, MOB_MODE);
+		return;
+	}
+	if (.Now < .StompNext || !callfunc("F_Living", .Map$, .@x, .@y, 9))
+		return;
+	.StompNext = .Now + .StompEvery;
+	.StompAt = .Now + 2;
+	callfunc "F_BossHold", .Idol;
+	.StompX = .@x;
+	.StompY = .@y;
+	movenpc "#rustomp", .@x, .@y;
+	specialeffect EF_LOCKON, AREA, "#rustomp";
+	unittalk .Idol, "Mossbound Idol : *draws itself up*";
+	return;
+
+// S_IdolEnds <idol>: its fight is over, one way or the other.
+S_IdolEnds:
+	if (.IdolStage < 0)
+		return;
+	callfunc "F_BroodLeft", getarg(0), true;
+	.IdolStage = -1;
+	.StompAt = .IdolAlone = 0;
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	callfunc "F_RuinMarks";
+	if (@ruins)
+		end;
+	@ruins = true;
+	addtimer rand(240, 420) * 1000, "Ruins::OnMoment";
+	end;
+
+// OnMoment: a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@ruins = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "Ruins::OnMoment";
+	switch (rand(5)) {
+	case 0:
+		dispbottom "Water roars through a gate somewhere in the city, and then thinks better of it.", 0x9CD8E8;
+		break;
+	case 1:
+		dispbottom "A statue's head turns slowly to follow you. When you look back, it's facing the way it always did.",
+			0x9CD8E8;
+		break;
+	case 2:
+		dispbottom "Two raiders argue over a find. Then a third voice says something, and nobody argues.", 0x9CD8E8;
+		break;
+	case 3:
+		dispbottom "A temple bell rings. Nobody has rung it for four hundred years.", 0x9CD8E8;
+		break;
+	case 4:
+		dispbottom "There's a street under the moss here, with worn steps on both sides. A lot of people used to " +
+			"live here.", 0x9CD8E8;
+		break;
+	}
+	end;
+}
+
+// Where Sella's smoke lands and the Idol stomps, and the current in each canal, over its piles
+a3_fild04,1,1,0	script	#rusmoke	HIDDEN_NPC,{
+	end;
+}
+a3_fild04,1,1,0	duplicate(#rusmoke)	#rustomp	HIDDEN_NPC
+a3_fild04,226,299,0	duplicate(#rusmoke)	#ruwater0	HIDDEN_NPC
+a3_fild04,211,316,0	duplicate(#rusmoke)	#ruwater1	HIDDEN_NPC
+a3_fild04,239,334,0	duplicate(#rusmoke)	#ruwater2	HIDDEN_NPC
+a3_fild04,196,332,0	duplicate(#rusmoke)	#ruwater3	HIDDEN_NPC
+a3_fild04,212,338,0	duplicate(#rusmoke)	#ruwater4	HIDDEN_NPC
+a3_fild04,259,320,0	duplicate(#rusmoke)	#ruwater5	HIDDEN_NPC
+a3_fild04,198,218,0	duplicate(#rusmoke)	#ruwater6	HIDDEN_NPC
+a3_fild04,227,248,0	duplicate(#rusmoke)	#ruwater7	HIDDEN_NPC
+a3_fild04,252,268,0	duplicate(#rusmoke)	#ruwater8	HIDDEN_NPC
+a3_fild04,214,237,0	duplicate(#rusmoke)	#ruwater9	HIDDEN_NPC
+a3_fild04,189,245,0	duplicate(#rusmoke)	#ruwater10	HIDDEN_NPC
+a3_fild04,241,279,0	duplicate(#rusmoke)	#ruwater11	HIDDEN_NPC
+a3_fild04,310,260,0	duplicate(#rusmoke)	#ruwater12	HIDDEN_NPC
+a3_fild04,276,217,0	duplicate(#rusmoke)	#ruwater13	HIDDEN_NPC
+a3_fild04,335,335,0	duplicate(#rusmoke)	#ruwater14	HIDDEN_NPC
+a3_fild04,305,202,0	duplicate(#rusmoke)	#ruwater15	HIDDEN_NPC
+a3_fild04,323,210,0	duplicate(#rusmoke)	#ruwater16	HIDDEN_NPC
+a3_fild04,278,277,0	duplicate(#rusmoke)	#ruwater17	HIDDEN_NPC
+a3_fild04,311,169,0	duplicate(#rusmoke)	#ruwater18	HIDDEN_NPC
+a3_fild04,281,185,0	duplicate(#rusmoke)	#ruwater19	HIDDEN_NPC
+a3_fild04,242,174,0	duplicate(#rusmoke)	#ruwater20	HIDDEN_NPC
+a3_fild04,317,147,0	duplicate(#rusmoke)	#ruwater21	HIDDEN_NPC
+a3_fild04,295,162,0	duplicate(#rusmoke)	#ruwater22	HIDDEN_NPC
+a3_fild04,297,186,0	duplicate(#rusmoke)	#ruwater23	HIDDEN_NPC
+
+//===== The canals ===========================================
+// F_Canal <x>, <y>: which canal a cell with water belongs to: 0 the North Basin, 1 the Temple Canal, 2 the East Canal
+// or 3 the South Canal.
+function	script	F_Canal	{
+	if (getarg(1) < 195)
+		return 3;
+	if (getarg(0) >= 267)
+		return 2;
+	return getarg(1) < 290;
+}
+
+// F_TurnGate <canal>: its water runs into the next one, and the last one's into the first.
+function	script	F_TurnGate	{
+	.@k = getarg(0);
+	.@next = (.@k + 1) % 4;
+	$@WaterAt[.@k] = gettimetick(2);
+	$@Water[.@k] = 1;
+	$@Water[.@next] = 2;
+	$@WaterTill[.@k] = $@WaterTill[.@next] = $@WaterAt[.@k] + $@GateHolds;
+	mapannounce "a3_fild04", "Somewhere in the city a gate goes up. The water leaves " + $@Canal$[.@k] + ", and " +
+		$@Canal$[.@next] + " rises.", bc_map, 0x9CD8E8;
+	return;
+}
+
+// Each gate turns once in ten minutes ($@GateHolds), apart from the two that The Water needs. A flooded canal can be emptied, so at most three are empty at a
+// time.
+-	script	SluiceGate	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	.@left = ($@WaterAt[.@k] + $@GateHolds - gettimetick(2) + 59) / 60;
+	// The Water (93052): "Give the south its fill, then let the south give it back." That's the East Canal's gate, which
+	// fills the south, and then the south's own. Whichever of the two is next turns, however lately it did before.
+	.@verse = checkquest(93052) == 1 && !A3RuinWater;
+	.@next = !.@verse ? -1 : $@Water[3] == 2 ? 3 : 2;
+	mes "[Sluice Gate]";
+	if (.@left > 0 && .@k != .@next) {
+		mes $@Water[.@k] == 1 ? "The gate is up, and there's nothing but mud in " + $@Canal$[.@k] + "." :
+			"The gate has come down again under the weight of the water, and the wheel won't bite.";
+		mes "It will turn again in ^0000FF" + .@left + (.@left > 1 ? " minutes" : " minute") + "^000000.";
+		close;
+	}
+	mes "A bronze wheel, green all over. It holds " + $@Canal$[.@k] + ($@Water[.@k] ? ", which is over its banks and " +
+		"pushing." : ".");
+	mes "Turned, it lets that water into " + $@Canal$[(.@k + 1) % 4] + ", for ten minutes.";
+	next;
+	if (select("Turn the wheel:Leave it") == 2)
+		close;
+	close2;
+	progressbar "0x9CD8E8", checkquest(93054) == 2 ? 1 : 5;
+	.@next = !.@verse ? -1 : $@Water[3] == 2 ? 3 : 2;
+	if ($@WaterAt[.@k] + $@GateHolds > gettimetick(2) && .@k != .@next) {	// somebody else was faster
+		dispbottom "The wheel spins free. Somebody else has just turned it.", 0x9CD8E8;
+		end;
+	}
+	callfunc "F_TurnGate", .@k;
+	if (!.@verse)
+		end;
+	if (.@k == 2)
+		dispbottom "The Water: the south has its fill. That's the first half of the verse.", 0x9CD8E8;
+	else if (.@k == 3 && .@next == 3) {
+		A3RuinWater = true;
+		dispbottom "The Water: the south gives it back, all at once, and far under the North Basin something caves " +
+			"in. Tell Sister Ione.", 0x9CD8E8;
+		questinfo_refresh;
+	} else
+		dispbottom "The Water: that isn't how the verse goes. It's in your quest log.", 0x9CD8E8;
+	end;
+}
+a3_fild04,190,330,4	duplicate(SluiceGate)	Sluice Gate#ru0	4_MACHINE_DEVICE
+a3_fild04,235,250,4	duplicate(SluiceGate)	Sluice Gate#ru1	4_MACHINE_DEVICE
+a3_fild04,299,250,4	duplicate(SluiceGate)	Sluice Gate#ru2	4_MACHINE_DEVICE
+a3_fild04,310,140,4	duplicate(SluiceGate)	Sluice Gate#ru3	4_MACHINE_DEVICE
+
+// F_PileSearched <pile>: whether the attached player has been through it since its canal was emptied. A3PileBits[] has
+// a bit for each of a canal's six piles, from the emptying at A3PileAt[].
+function	script	F_PileSearched	{
+	.@k = getarg(0) / 6;
+	if (A3PileAt[.@k] != $@WaterAt[.@k]) {
+		A3PileAt[.@k] = $@WaterAt[.@k];
+		A3PileBits[.@k] = 0;
+	}
+	return A3PileBits[.@k] & 1 << getarg(0) % 6;
+}
+
+// F_TabletPile <canal>: which of its six piles has the tablet of Drain the Old City (93054) in it, always the same one
+// for a character.
+function	script	F_TabletPile	{
+	return (getcharid(0) / (1 + getarg(0) * 7) + getarg(0) * 5) % 6;
+}
+
+// The salvage in the four beds, out of sight while there's water over it or once the raiders have it (Ruins).
+-	script	SalvagePile	-1,{
+	.@p = atoi(substr(strnpcinfo(2), 2, getstrlen(strnpcinfo(2)) - 1));
+	.@k = .@p / 6;
+	if (callfunc("F_PileSearched", .@p)) {
+		dispbottom "You've been through this one.", 0x9CD8E8;
+		end;
+	}
+	if (!checkweight(60118, 8, 60022, 1)) {
+		dispbottom "You couldn't carry what's in there. Make some room first.", 0x9CD8E8;
+		end;
+	}
+	progressbar "0x9CD8E8", 2;
+	if ($@Water[.@k] != 1 || $@PileGone[.@k] & 1 << .@p % 6 || callfunc("F_PileSearched", .@p))
+		end;	// the water or the raiders have it now
+	A3PileBits[.@k] |= 1 << .@p % 6;
+	callfunc "F_RuinMarks";
+	if (checkquest(93054) == 1 && !(A3Tablets & 1 << .@k) && callfunc("F_TabletPile", .@k) == .@p % 6) {
+		A3Tablets |= 1 << .@k;
+		dispbottom "A stone tablet, with a quarter of a city on it." + (A3Tablets == 15 ?
+			" Drain the Old City: that's the last of them. Take them to Sister Ione." : ""), 0x9CD8E8;
+		showscript "Tablets: " + callfunc("F_BitCount", A3Tablets) + " of 4", getcharid(3), SELF;
+		questinfo_refresh;
+	}
+	if (rand(6))
+		getitem .Goods[rand(3)], 2;
+	else if (rand(4))
+		getitem 60118, 8;	// Tarnished Sigil
+	else
+		getitem 60022, 1;	// Bronze Key
+	end;
+
+OnInit:
+	setarray .Goods, 60117, 60118, 60119;	// Crumbled Masonry, Tarnished Sigil, Glowmoss
+	hideonnpc strnpcinfo(0);
+	end;
+}
+a3_fild04,226,299,4	duplicate(SalvagePile)	Salvage#ru0	4_SOIL
+a3_fild04,211,316,4	duplicate(SalvagePile)	Salvage#ru1	4_SOIL
+a3_fild04,239,334,4	duplicate(SalvagePile)	Salvage#ru2	4_SOIL
+a3_fild04,196,332,4	duplicate(SalvagePile)	Salvage#ru3	4_SOIL
+a3_fild04,212,338,4	duplicate(SalvagePile)	Salvage#ru4	4_SOIL
+a3_fild04,259,320,4	duplicate(SalvagePile)	Salvage#ru5	4_SOIL
+a3_fild04,198,218,4	duplicate(SalvagePile)	Salvage#ru6	4_SOIL
+a3_fild04,227,248,4	duplicate(SalvagePile)	Salvage#ru7	4_SOIL
+a3_fild04,252,268,4	duplicate(SalvagePile)	Salvage#ru8	4_SOIL
+a3_fild04,214,237,4	duplicate(SalvagePile)	Salvage#ru9	4_SOIL
+a3_fild04,189,245,4	duplicate(SalvagePile)	Salvage#ru10	4_SOIL
+a3_fild04,241,279,4	duplicate(SalvagePile)	Salvage#ru11	4_SOIL
+a3_fild04,310,260,4	duplicate(SalvagePile)	Salvage#ru12	4_SOIL
+a3_fild04,276,217,4	duplicate(SalvagePile)	Salvage#ru13	4_SOIL
+a3_fild04,335,335,4	duplicate(SalvagePile)	Salvage#ru14	4_SOIL
+a3_fild04,305,202,4	duplicate(SalvagePile)	Salvage#ru15	4_SOIL
+a3_fild04,323,210,4	duplicate(SalvagePile)	Salvage#ru16	4_SOIL
+a3_fild04,278,277,4	duplicate(SalvagePile)	Salvage#ru17	4_SOIL
+a3_fild04,311,169,4	duplicate(SalvagePile)	Salvage#ru18	4_SOIL
+a3_fild04,281,185,4	duplicate(SalvagePile)	Salvage#ru19	4_SOIL
+a3_fild04,242,174,4	duplicate(SalvagePile)	Salvage#ru20	4_SOIL
+a3_fild04,317,147,4	duplicate(SalvagePile)	Salvage#ru21	4_SOIL
+a3_fild04,295,162,4	duplicate(SalvagePile)	Salvage#ru22	4_SOIL
+a3_fild04,297,186,4	duplicate(SalvagePile)	Salvage#ru23	4_SOIL
+
+//===== Marks ================================================
+// F_RuinMarks: what the attached player looks for in the Ruins: the gates, brown over an empty canal, red over a
+// flooded one and blue otherwise, the salvage they haven't been through (with the Sluicekeeper's Key, 93054), and their
+// quests' places.
+function	script	F_RuinMarks	{
+	if (strcharinfo(3) != "a3_fild04")
+		return;
+	setarray .@color, 0x66AAFF, 0xB08050, 0xFF5544;
+	for (.@k = 0; .@k < 4; .@k++)
+		viewpoint 1, $@GateX[.@k], $@GateY[.@k], 399 + .@k, .@color[$@Water[.@k]];
+	.@key = checkquest(93054) == 2;
+	for (.@p = 0; .@p < 24; .@p++)
+		viewpoint .@key && $@Water[.@p / 6] == 1 && !($@PileGone[.@p / 6] & 1 << .@p % 6) &&
+			!callfunc("F_PileSearched", .@p) ? 1 : 2, $@PileX[.@p], $@PileY[.@p], 403 + .@p, 0xE0C080;
+	viewpoint checkquest(93050) == 1 ? 1 : 2, 114, 60, 427, 0xFFD27F;
+	viewpoint checkquest(93055) == 1 && A3PondRaiders < 20 ? 1 : 2, 300, 310, 446, 0xFF8844;
+	.@camp = checkquest(93051) == 1;
+	for (.@k = 0; .@k < 3; .@k++) {
+		viewpoint .@camp && !(A3Camp & 1 << .@k) ? 1 : 2, $@CrateX[.@k], $@CrateY[.@k], 428 + .@k, 0xFFD27F;
+		viewpoint .@camp && !(A3Camp & 8 << .@k) ? 1 : 2, $@ListenX[.@k], $@ListenY[.@k], 431 + .@k, 0xFF9966;
+	}
+	.@boss = checkquest(93053) == 1;
+	viewpoint .@boss && !(A3RuinBoss & 1) ? 1 : 2, 110, 360, 434, 0xFF8844;
+	viewpoint .@boss && !(A3RuinBoss & 2) ? 1 : 2, 235, 215, 435, 0xFF8844;
+	.@statues = checkquest(93056) == 1;
+	for (.@k = 0; .@k < getarraysize($@StatueX); .@k++)
+		viewpoint .@statues && !((A3Statues | A3StatueNo) & 1 << .@k) ? 1 : 2, $@StatueX[.@k], $@StatueY[.@k], 436 + .@k,
+			0xC8C8C8;
+	return;
+}
+
+//===== The Raider's Colors ==================================
+// They make their wearer look like one of the raiders for ten minutes: the monster ARMAIA, whose sprite they have.
+
+// F_InColors: whether the attached player wears them.
+function	script	F_InColors	{
+	return getstatus(SC_ACTIVE_MONSTER_TRANSFORM, 1) == 1654;
+}
+
+// F_RaidersColors: the attached player puts them on (60705). The raiders after them lose them in the crowd, apart from
+// elites and their men, and Sella's own.
+function	script	F_RaidersColors	{
+	active_transform 1654, 600000;
+	specialeffect2 EF_SMOKE;
+	dispbottom "You're one of them, for 10 minutes or until you hit one. Slouch a little.", 0xE0B060;
+	getmapxy .@map$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .@map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31295 && .@mob[UMOB_TARGETID] == getcharid(3) && !.@mob[UMOB_ELITE] &&
+			inarray($@BroodGid, .@gids[.@i]) < 0)
+			unitstopattack .@gids[.@i];
+	}
+	return;
+}
+
+// F_ColorsOff <text>: the attached player's are off.
+function	script	F_ColorsOff	{
+	active_transform 1654, 1;	// sc_end leaves this status alone
+	dispbottom getarg(0), 0xFF9966;
+	showscript "The colors are off!", getcharid(3), SELF;
+	return;
+}
+
+// F_CampStep: the attached player has done one more thing Inside the Dig (93051).
+function	script	F_CampStep	{
+	showscript "Crates: " + callfunc("F_BitCount", A3Camp & 7) + " of 3, overheard: " +
+		callfunc("F_BitCount", A3Camp >> 3) + " of 3", getcharid(3), SELF;
+	if (A3Camp == 63)
+		dispbottom "Inside the Dig: that's all of it. Walk out of here slowly, and tell Sister Ione.", 0xE0B060;
+	callfunc "F_RuinMarks";
+	questinfo_refresh;
+	return;
+}
+
+// F_RuinKill: a hook of killhook.txt. A dead raider ends his killer's disguise, or counts for The Dryad's Grove. The
+// two bosses count for What They Woke, and Sella has the Open Ledger's seal on her.
+function	script	F_RuinKill	{
+	if (strcharinfo(3) != "a3_fild04")
+		return;
+	switch (getarg(0)) {
+	case 31295:
+		if (callfunc("F_InColors")) {
+			callfunc "F_ColorsOff", "That was one of yours, a second ago. The colors are off.";
+			return;
+		}
+		for (.@i = 0; .@i < getarg(5); .@i++) {
+			attachrid getelementofarray(getarg(4), .@i);
+			if (checkquest(93055) != 1 || A3PondRaiders >= 20 || distance(getarg(1), getarg(2), 300, 310) > 30)
+				continue;
+			A3PondRaiders++;
+			showscript "Raiders by the pond: " + A3PondRaiders + " of 20", getcharid(3), SELF;
+			if (A3PondRaiders == 20) {
+				dispbottom "The Dryad's Grove: it's quiet around the pond. Tell Willa.", 0x99DD77;
+				callfunc "F_RuinMarks";
+				questinfo_refresh;
+			}
+		}
+		return;
+	case 31740:
+	case 31741:
+		.@bit = getarg(0) == 31740 ? 1 : 2;
+		for (.@i = 0; .@i < getarg(5); .@i++) {
+			attachrid getelementofarray(getarg(4), .@i);
+			if (checkquest(93053) != 1 || A3RuinBoss & .@bit)
+				continue;
+			A3RuinBoss |= .@bit;
+			if (.@bit == 1)
+				callfunc "F_LedgerSeal", 4;
+			dispbottom "What They Woke: " + (.@bit == 1 ? "Sella is dead, and there's a letter in her coat. " :
+				"the Idol lies down, and the water stops. ") + (A3RuinBoss == 3 ? "Tell Sister Ione." :
+				"There's still " + (.@bit == 1 ? "the Idol." : "Captain Sella.")), 0x9CD8E8;
+			callfunc "F_RuinMarks";
+			questinfo_refresh;
+		}
+		return;
+	}
+	return;
+}
+
+//===== Inside the Dig =======================================
+// The three who are waiting for a crate (93051). A3Camp has a bit for each.
+-	script	RaiderMate	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[" + strnpcinfo(1) + "]";
+	if (!callfunc("F_InColors")) {
+		mes .Stranger$[.@k];
+		close;
+	}
+	if (checkquest(93051) != 1 || A3Camp & 1 << .@k) {
+		mes .Friend$[.@k];
+		close;
+	}
+	mes .Crate$[.@k];
+	next;
+	select "Put the crate down";
+	A3Camp |= 1 << .@k;
+	callfunc "F_CampStep";
+	mes "[" + strnpcinfo(1) + "]";
+	mes .After$[.@k];
+	close;
+
+OnInit:
+	setarray $@CrateX, 109, 74, 139;
+	setarray $@CrateY, 345, 352, 350;
+	setarray .Stranger$,
+		"Who let ^0000FFyou^000000 in? Boys! We've got a visitor!",
+		"You're not on my ^0000FFlist^000000. I've got everybody on my list.",
+		"*He looks at you, and then at his shovel.*";
+	setarray .Friend$,
+		"Stew's at sundown. It's ^0000FFfrog^000000. It's always frog.",
+		"Name? No, I've got you. You're down as \"^0000FFand others^000000.\"",
+		"Dig, she says. So I dig. Ask me something ^0000FFeasier^000000.";
+	setarray .Crate$,
+		"Is that the ^0000FFonions^000000? Tell me it's the onions.",
+		"One crate, contents unknown, carried by, uh. You. ^0000FFSign here^000000. No, never mind, none of us can " +
+			"write.",
+		"More ^0000FFprops^000000? About time. The roof's been talking to me all night.";
+	setarray .After$,
+		"It's rope. Why is it always rope? Go and stand by the tents or something. You look like you're ^0000FFworking" +
+			"^000000 when you stand still.",
+		"I'll put it down as biscuits. Mind the tents in the corners, they're having a ^0000FFprivate^000000 talk.",
+		"Good man. They're saying we'll be through in three days. They said that ^0000FFthree days^000000 ago.";
+	end;
+}
+a3_fild04,109,345,4	duplicate(RaiderMate)	Raider Cook#ru0	4_M_ROGUE
+a3_fild04,74,352,4	duplicate(RaiderMate)	Raider Clerk#ru1	4_M_YOYOROGUE
+a3_fild04,139,350,4	duplicate(RaiderMate)	Raider Digger#ru2	4_M_ROGUE
+
+//===== The ten old statues ==================================
+// Statues That Breathe (93056): five of the ten only sleep. Which five is a character's own (F_Breathes), and those
+// breathe now and then (S_Breathe in Ruins). A3Statues has a bit for each one they've woken, and A3StatueNo for each
+// one that turned out to be something else.
+
+// F_Breathes <statue>: whether that one is asleep, and not dead, for the attached player.
+function	script	F_Breathes	{
+	return (getarg(0) + 10 - getcharid(0) % 10) * 7 % 10 < 5;
+}
+
+-	script	OldStatue	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(93056) != 1 || (A3Statues | A3StatueNo) & 1 << .@k) {
+		dispbottom A3Statues & 1 << .@k ? "Its eyes are open. It nods, once." :
+			A3StatueNo & 1 << .@k ? "Only stone, now." : "A stone guardian, with its eyes shut.", 0xC8C8C8;
+		end;
+	}
+	mes "[Old Statue]";
+	mes "A stone guardian, with its eyes shut. There's moss in its ears. Is it ^0000FFasleep^000000, or is it just a " +
+		"statue?";
+	next;
+	if (select("Wake it:Watch it a little longer") == 2)
+		close;
+	if (callfunc("F_Breathes", .@k)) {
+		A3Statues |= 1 << .@k;
+		.@n = callfunc("F_BitCount", A3Statues);
+		mes "[Old Statue]";
+		mes "It takes a breath that has been waiting for four hundred years. Then it looks toward the temple, and " +
+			"^0000FFnods^000000.";
+		showscript "Guardians awake: " + .@n + " of 5", getcharid(3), SELF;
+		if (.@n == 5)
+			dispbottom "Statues That Breathe: that's all five. Tell Sister Ione.", 0xC8C8C8;
+		callfunc "F_RuinMarks";
+		questinfo_refresh;
+		close;
+	}
+	A3StatueNo |= 1 << .@k;
+	callfunc "F_RuinMarks";
+	close2;
+	dispbottom "There's nobody asleep in there. But there was something behind it.", 0xFF9966;
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	areamonster .@m$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", 31299, 1;
+	unitattack $@mobid[0], getcharid(3);
+	end;
+
+OnInit:
+	setarray $@StatueX, 175, 202, 191, 230, 262, 232, 244, 265, 269, 290;
+	setarray $@StatueY, 314, 269, 222, 304, 200, 234, 181, 233, 313, 283;
+	end;
+}
+a3_fild04,175,314,4	duplicate(OldStatue)	Old Statue#ru0	4_GARGOYLE_STATUE
+a3_fild04,202,269,4	duplicate(OldStatue)	Old Statue#ru1	4_GARGOYLE_STATUE
+a3_fild04,191,222,4	duplicate(OldStatue)	Old Statue#ru2	4_GARGOYLE_STATUE
+a3_fild04,230,304,4	duplicate(OldStatue)	Old Statue#ru3	4_GARGOYLE_STATUE
+a3_fild04,262,200,4	duplicate(OldStatue)	Old Statue#ru4	4_GARGOYLE_STATUE
+a3_fild04,232,234,4	duplicate(OldStatue)	Old Statue#ru5	4_GARGOYLE_STATUE
+a3_fild04,244,181,4	duplicate(OldStatue)	Old Statue#ru6	4_GARGOYLE_STATUE
+a3_fild04,265,233,4	duplicate(OldStatue)	Old Statue#ru7	4_GARGOYLE_STATUE
+a3_fild04,269,313,4	duplicate(OldStatue)	Old Statue#ru8	4_GARGOYLE_STATUE
+a3_fild04,290,283,4	duplicate(OldStatue)	Old Statue#ru9	4_GARGOYLE_STATUE
+
+//===== The caches ===========================================
+// A3RuinCache has a bit for each, once for each character: on the bed of the South Canal, only while it's empty
+// (Ruins), and behind the Idol.
+-	script	RuinCache	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[" + strnpcinfo(1) + "]";
+	if (A3RuinCache & 1 << .@k) {
+		mes "Empty, apart from some very old water.";
+		close;
+	}
+	.@key = .@k ? 60023 : 60022;	// Silver Key, Bronze Key
+	.@goods = .@k ? 60118 : 60117;	// Tarnished Sigil, Crumbled Masonry
+	if (!checkweight(.@key, 1, .@goods, 8)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A3RuinCache |= 1 << .@k;
+	getitem .@key, 1;
+	getitem .@goods, 8;
+	mes .@k ? "Offerings. Somebody was still bringing them, long after everybody had left." :
+		"It went into the canal with its owner's name on the lid. The water has kept everything but the name.";
+	close;
+
+OnInit:
+	if (strnpcinfo(2) == "ru0")
+		hideonnpc strnpcinfo(0);
+	end;
+}
+a3_fild04,303,175,4	duplicate(RuinCache)	Silted Chest#ru0	4_WOODBOX
+a3_fild04,235,223,4	duplicate(RuinCache)	Offering Chest#ru1	4_WOODBOX
+
+//===== Sister Ione =========================================
+// Wolves Among Raiders: A Raider's Colors (93050, with Corin), Inside the Dig (93051, A3Camp), The Water (93052,
+// A3RuinWater) and What They Woke (93053, A3RuinBoss). Drain the Old City (93054, A3Tablets) and Statues That Breathe
+// (93056, A3Statues). She also makes the Templeborn Mantle.
+a3_fild04,269,192,3	script	Sister Ione#ru	4_F_SISTER,{
+	mes "[Sister Ione]";
+	.@colors = checkquest(93050);
+	.@dig = checkquest(93051);
+	.@water = checkquest(93052);
+	.@woke = checkquest(93053);
+	.@city = checkquest(93054);
+	.@statues = checkquest(93056);
+	if (.@woke == 1 && A3RuinBoss == 3) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		completequest 93053;
+		callfunc "F_ClueNotes", 97059, false;
+		callfunc "F_QuestReward", 93053, 62, 70;
+		callfunc "F_AreaLegacy", "#RuinsLegacy", 1, 300, "Wolves Among Raiders";
+		getexp 200000, 160000;
+		callfunc "F_RuinMarks";
+		questinfo_refresh;
+		mes "\"^0000FFThe page, not the gold. B.^000000\" ^777777She reads it twice, and folds it along the old " +
+			"folds.^000000 So there's a letter after all. And that's all it says.";
+		next;
+		mes "[Sister Ione]";
+		mes "I went down, while you were busy with him. Under the steps there's a room, and in the room there's a " +
+			"stand, for a ^0000FFbook^000000. I've dusted around that door for twenty years and never opened it.";
+		mes "The stand is ^0000FFempty^000000. The dust on it is as old as the city. They dug all this way for " +
+			"something that was gone before I was born.";
+		next;
+		mes "[Sister Ione]";
+		mes "He'll sleep again, you know. The Idol. He always has. I'll sweep up the ^0000FFmoss^000000.";
+		mes "Take this. People used to leave things here for whoever kept the water. I think that's been " +
+			"^0000FFyou^000000, lately.";
+		close;
+	}
+	if (.@dig == 1 && A3Camp == 63) {
+		completequest 93051;
+		getexp 100000, 80000;
+		A3RuinWater = 0;
+		setquest 93052;
+		callfunc "F_RuinMarks";
+		questinfo_refresh;
+		mes "A page. Under ^0000FFmy^000000 steps. ^777777She puts the broom down, very carefully.^000000 I sweep " +
+			"those steps every morning.";
+		next;
+		mes "[Sister Ione]";
+		mes "They're under the ^0000FFNorth Basin^000000 already? Then we needn't dig them out. We only have to give " +
+			"them the basin.";
+		mes "There's a verse the gatekeepers used to teach their children, so they wouldn't drown each other. ^0000FF" +
+			"\"Give the south its fill, then let the south give it back.\"^000000";
+		next;
+		mes "[Sister Ione]";
+		mes "Four gates. Each one empties its own canal into the ^0000FFnext^000000: north into the temple's, the " +
+			"temple's into the east, the east into the south, and the south into the north again.";
+		mes "It's ^0000FFtwo^000000 wheels, one after the other, while the south's still full. If the first one " +
+			"won't turn, the south is ^0000FFfull^000000 already. Go and try the second.";
+		close;
+	}
+	if (.@water == 1 && A3RuinWater) {
+		completequest 93052;
+		getexp 120000, 96000;
+		A3RuinBoss = 0;
+		setquest 93053;
+		callfunc "F_RuinMarks";
+		questinfo_refresh;
+		mes "I heard it go. ^777777She's smiling, a little.^000000 I haven't heard the south gate give back since I " +
+			"was a girl.";
+		next;
+		mes "[Sister Ione]";
+		mes "They'll have worked out who did it. She'll have ^0000FFyour face^000000 by now, this captain of theirs, " +
+			"and no coat will help you with ^0000FFher^000000.";
+		mes "And the water went where their tunnel went. It went under the ^0000FFsteps^000000. ^777777The floor " +
+			"hums. She stops smiling.^000000 That's him. They've woken him up.";
+		next;
+		mes "[Sister Ione]";
+		mes "He's the ^0000FFIdol^000000. He's not wicked. He guards the door, and he can't tell anybody apart. " +
+			"While the moss is on him, he burns. When it comes off he's all ^0000FFwater^000000 inside, and then " +
+			"you'll want ^0000FFwind^000000.";
+		mes "Sella, and then him. Or him, and then Sella. I don't mind. Only do be back before it's " +
+			"^0000FFdark^000000.";
+		close;
+	}
+	if (.@city == 1 && A3Tablets == 15) {
+		callfunc "F_SideDone", 93054, "#RuinsLegacy", 2, 100, "Drain the Old City";
+		getitem 60022, 2;	// Bronze Key
+		getexp 110000, 88000;
+		callfunc "F_RuinMarks";
+		questinfo_refresh;
+		mes "^777777She lays the four pieces on the ground and pushes them together. They're a map. There are " +
+			"^0000FFhouses^777777 on it, and names on the houses.^000000";
+		mes "There. That's ^0000FFeverybody^000000.";
+		next;
+		mes "[Sister Ione]";
+		mes "Then you should have this. It's the ^0000FFSluicekeeper's Key^000000. There's nothing to carry. It's a " +
+			"knack, with the thumb.";
+		mes "A gate will turn for you in a ^0000FFsecond^000000 now, and you'll know what's lying in the beds before " +
+			"you've climbed down. It'll be on your map.";
+		close;
+	}
+	if (.@statues == 1 && callfunc("F_BitCount", A3Statues) == 5) {
+		callfunc "F_SideDone", 93056, "#RuinsLegacy", 8, 100, "Statues That Breathe";
+		callfunc "F_GetUnique", 61682;	// Temple Guardian's Seal
+		getexp 110000, 88000;
+		callfunc "F_RuinMarks";
+		questinfo_refresh;
+		mes "Five! They came up the steps ^0000FFone by one^000000 and stood where they used to stand. One of them " +
+			"had a bird's nest. I've let him keep it.";
+		next;
+		mes "[Sister Ione]";
+		mes "They'd like you to have their ^0000FFseal^000000. It means that one of them is always looking out for " +
+			"you. Quite literally, I'm afraid. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	if (.@colors == 1)
+		mes "^0000FFCorin^000000 is by the way out in the southwest. He'll jump when you speak to him. He jumps when " +
+			"anybody does.";
+	else if (.@dig == 1)
+		mes "In the colors, slowly, and with a ^0000FFcrate^000000. Nobody has ever stopped anybody who was carrying " +
+			"a crate.";
+	else if (.@water == 1)
+		mes "\"Give the ^0000FFsouth^000000 its fill, then let the south give it back.\" Which gate fills the south, " +
+			"I wonder?";
+	else if (.@woke == 1)
+		mes "The Captain is in the ^0000FFDig^000000, in the northwest. The Idol's on the ^0000FFsteps^000000. " +
+			"You'll hear him before you see him.";
+	else if (.@woke == 2)
+		mes "It's quiet again. ^0000FFLoud^000000 quiet, with frogs in it. That's how it should be.";
+	else
+		mes "Mind the step. That one's older than your ^0000FFcountry^000000.";
+	next;
+	switch (select("What is this place?", .@colors == -1 && BaseLevel >= 63 ? "Wolves Among Raiders" : "",
+		.@city == -1 && BaseLevel >= 63 ? "Drain the Old City" : "",
+		.@statues == -1 && BaseLevel >= 63 ? "Statues That Breathe" : "", "Can you make me something?", "Goodbye")) {
+	case 1:
+		mes "[Sister Ione]";
+		mes "It was a city, and then it was a ^0000FFlake^000000, and now it's mostly frogs. Everybody left, the " +
+			"year the canals came up. My order stayed to look after the temple. There were forty of us when I came. " +
+			"Now I'm the forty.";
+		mes "The canals still work. There's a ^0000FFgate^000000 on each. Empty one, and all of it goes into the " +
+			"next, so you'll never have them all dry. I've tried. I wanted to sweep them.";
+		next;
+		mes "[Sister Ione]";
+		mes "There's no end of things lying in the beds. The raiders know it, too: give them a ^0000FFminute^000000, " +
+			"and they'll be down there with their shovels.";
+		mes "And when a canal is full it ^0000FFpulls^000000. You'll be slow in it. So will anything that's chasing " +
+			"you, and it won't be watching its back.";
+		close;
+	case 2:
+		mes "[Sister Ione]";
+		mes "They came three weeks ago. They've put up ^0000FFtents^000000. They've dug up the garden, and a street, " +
+			"and somebody's grandmother. And they aren't taking the gold. They throw it in a ^0000FFheap^000000.";
+		mes "I'd like to know who sends people all this way to throw gold in a heap. I can't very well go and ask. " +
+			"They know my face. I've ^0000FFshouted^000000 at them.";
+		next;
+		mes "[Sister Ione]";
+		mes "But one of theirs has run off. ^0000FFCorin^000000. He's hiding by the way out in the southwest, and he " +
+			"can sew. He could make you look like the rest of them.";
+		mes "^777777(" + callfunc("F_PowerLine", 64, 68, callfunc("F_MapPower", "a3_fild04", 64, 68)) + ")^000000";
+		next;
+		if (select("I'll talk to him:Not now") == 2)
+			close;
+		setquest 93050;
+		callfunc "F_RuinMarks";
+		questinfo_refresh;
+		mes "[Sister Ione]";
+		mes "He's on your map. Tell him I'm not cross. ^777777She thinks about it.^000000 Tell him I'm not " +
+			"^0000FFvery^000000 cross.";
+		close;
+	case 3:
+		mes "[Sister Ione]";
+		mes "When the water came, the clerks cut the plan of the city into ^0000FFfour^000000, and put a quarter " +
+			"into each canal, so that the city would always be in there somewhere. That's clerks for you.";
+		mes "I'd like to see it once. All of it, with the ^0000FFnames^000000 on it. The quarters are in the beds, " +
+			"under the salvage. You'll have to empty all four, one after another.";
+		mes "^777777(" + callfunc("F_PowerLine", 64, 68, callfunc("F_MapPower", "a3_fild04", 64, 68)) + ")^000000";
+		next;
+		if (select("I'll look for them:Not now") == 2)
+			close;
+		setquest 93054;
+		A3Tablets = 0;
+		questinfo_refresh;
+		mes "[Sister Ione]";
+		mes "The ^0000FFgates^000000 are on your map. Look under everything. If you don't find it the first time, " +
+			"it's still in the same place. It has been for four hundred years.";
+		close;
+	case 4:
+		mes "[Sister Ione]";
+		mes "There used to be five ^0000FFguardians^000000 on these steps. They weren't carved. They were asked. One " +
+			"day they sat down somewhere in the city, and went to sleep, and I couldn't tell you which ones they are.";
+		mes "I've put ten old statues on your map. Five are only stone. But the others ^0000FFbreathe^000000. Not " +
+			"often. You have to stand there for a bit, and watch.";
+		mes "^777777(" + callfunc("F_PowerLine", 64, 68, callfunc("F_MapPower", "a3_fild04", 64, 68)) + ")^000000";
+		next;
+		if (select("I'll wake them:Not now") == 2)
+			close;
+		setquest 93056;
+		A3Statues = A3StatueNo = 0;
+		callfunc "F_RuinMarks";
+		questinfo_refresh;
+		mes "[Sister Ione]";
+		mes "Be sure before you touch one. There are things in this city that like to stand ^0000FFbehind^000000 " +
+			"statues.";
+		close;
+	case 5:
+		mes "[Sister Ione]";
+		mes "I can still sew the ^0000FFtemple's mantle^000000. It wants proper clasps, though, and the " +
+			"^0000FFIdol's^000000 wearing them. In his head. They're his ^0000FFeyes^000000. Three would do. They " +
+			"grow back.";
+		next;
+		.@g = callfunc("F_TradeFor", "Sister Ione", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Sister Ione]";
+		mes "There. That's the first new one in ^0000FFtwenty years^000000. Stand up straight in it, please. " +
+			"^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	close;
+
+OnInit:
+	setarray .Gear, 61683;	// Templeborn Mantle
+	setarray .Recipe$, "60707 3 60118 30 60117 30";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 63 && (checkquest(93050) == -1 || checkquest(93054) == -1 || " +
+		"checkquest(93056) == -1)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"checkquest(93051) == 1 && A3Camp >= 63 || checkquest(93052) == 1 && A3RuinWater == 1 || " +
+		"checkquest(93053) == 1 && A3RuinBoss >= 3 || checkquest(93054) == 1 && A3Tablets >= 15 || " +
+		"checkquest(93056) == 1 && callfunc(\"F_BitCount\", A3Statues) >= 5";
+	end;
+}
+
+//===== Corin ===============================================
+// A raider who has left. A Raider's Colors (93050) ends with him, and he sends people on Inside the Dig (93051). After
+// that he sells the colors to them, and he makes Sella's Bearing.
+a3_fild04,114,60,5	script	Corin#ru	4_M_YOYOROGUE,{
+	mes "[Corin]";
+	.@colors = checkquest(93050);
+	.@dig = checkquest(93051);
+	if (.@colors == 1 && F_Have(60704) >= 8) {
+		if (!checkweight(60705, 1)) {
+			mes "You've got too much on you already. A raider travels ^0000FFlight^000000. Make some room.";
+			close;
+		}
+		F_Take(60704, 8);	// Raider Armband
+		completequest 93050;
+		getexp 90000, 72000;
+		getitem 60705, 1;	// Raider's Colors
+		A3Camp = 0;
+		setquest 93051;
+		callfunc "F_RuinMarks";
+		questinfo_refresh;
+		mes "Eight. All right. ^777777He sews. He's very quick, and he pricks himself every time.^000000 There. " +
+			"Collar up. Now ^0000FFslouch^000000. No, like you've been digging for three weeks and nobody's paid you.";
+		next;
+		mes "[Corin]";
+		mes "They'll hold for ^0000FFten minutes^000000. After that they look at your boots. And don't hit any of " +
+			"them. Nobody hits a friend. Well. Not like ^0000FFthat^000000.";
+		mes "Take these three ^0000FFcrates^000000 in with you, there's one for the cook, one for the clerk and one " +
+			"for the digger. Nobody stops a man with a crate.";
+		next;
+		mes "[Corin]";
+		mes "Then go and stand by the ^0000FFtents^000000, the three in the corners. Lace up your boot. They talk, " +
+			"in there. Ten seconds, and you'll have heard something.";
+		mes "If the colors give out, come back. I'll make you another. And keep away from the ^0000FFCaptain^000000. " +
+			"She knows every one of us by our ^0000FFfeet^000000.";
+		close;
+	}
+	if (.@colors == 1)
+		mes "^0000FF" + F_Have(60704) + "^000000 of 8 armbands. Not the ones with blood on them, if you can help it. " +
+			"I've got to wash those.";
+	else if (.@dig == 1)
+		mes "In and out. ^0000FFCrates^000000 first, then the tents. You're still slouching, that's good.";
+	else if (checkquest(93053) == 2)
+		mes "She's really gone? ^777777He takes his needle out of his collar, and puts it back.^000000 Then I " +
+			"suppose I'm just a ^0000FFtailor^000000.";
+	else
+		mes "^777777He jumps.^000000 I'm not here. You haven't seen me. Is that a ^0000FFshovel^000000? Oh. Good.";
+	next;
+	switch (select("Who are you hiding from?", .@dig == 1 && !F_Have(60705) ? "I need the colors again" : "",
+		.@colors == 2 ? "Can you make me something?" : "", "Goodbye")) {
+	case 1:
+		mes "[Corin]";
+		mes "Captain ^0000FFSella^000000. I signed on for treasure. She says, dig there. So we dig, and there's " +
+			"treasure! And she says, not that. Dig ^0000FFdeeper^000000. Nobody digs past treasure. Not unless " +
+			"there's something wrong with them.";
+		mes "She throws ^0000FFsmoke^000000, if you ever meet her. When something lands at your feet, get " +
+			"away before it goes off. If you're still in the smoke, so is she.";
+		if (.@colors == -1)
+			mes "Did the ^0000FFsister^000000 send you? She's by the canals, east of the temple. Tell her I'm sorry " +
+				"about the garden.";
+		close;
+	case 2:
+		mes "[Corin]";
+		if (callfunc("F_InColors") || !checkweight(60705, 1)) {
+			mes "You're wearing them! Or you couldn't carry them. One or the other. ^0000FFGo on^000000.";
+			close;
+		}
+		getitem 60705, 1;	// Raider's Colors
+		mes "Took one look at your boots, did they? Here. I made ^0000FFspares^000000.";
+		close;
+	case 3:
+		mes "[Corin]";
+		mes "I've got two things I can do. One's the ^0000FFcolors^000000. They'll walk you past any raider out " +
+			"here, for ten minutes.";
+		mes "The other's a ^0000FFbearing^000000, like the Captain's. Hers always points at whoever's behind her. " +
+			"She had spares made. I'd want three of her ^0000FFcompasses^000000 to get one right.";
+		next;
+		.@g = callfunc("F_TradeFor", "Corin", .Goods, .Price$);
+		if (.@g < 0)
+			close;
+		if (.Goods[.@g] == 60705)
+			getitem 60705, 1;	// Raider's Colors
+		else
+			callfunc "F_GetUnique", .Goods[.@g];
+		mes "[Corin]";
+		mes .@g ? "Don't look at it too long. It looks ^0000FFback^000000. ^777777(It's unidentified: a Magnifier " +
+			"shows its bonuses.)^000000" : "There you go. Collar up. ^0000FFSlouch^000000.";
+		close;
+	}
+	close;
+
+OnInit:
+	setarray .Goods, 60705, 61684;	// Raider's Colors, Sella's Bearing
+	setarray .Price$, "60704 5", "60706 3 60704 25 60117 25";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93050) == 1 && F_Have(60704, 1) >= 8";
+	end;
+}
+
+//===== Willa ===============================================
+// A Dryad who talks. The Dryad's Grove (93055): A3PondRaiders counts the raiders killed within 30 cells of her pond.
+a3_fild04,300,310,3	script	Willa#ru	1884,{
+	mes "[Willa]";
+	.@grove = checkquest(93055);
+	if (.@grove == 1 && A3PondRaiders >= 20) {
+		callfunc "F_SideDone", 93055, "#RuinsLegacy", 4, 100, "The Dryad's Grove";
+		callfunc "F_GetUnique", 61681;	// Willa's Garland
+		getexp 110000, 88000;
+		questinfo_refresh;
+		mes "I counted them ^0000FFfalling down^000000. Twenty. I had to use my toes, and then I had to use a frog's.";
+		next;
+		mes "[Willa]";
+		mes "This grew while I was waiting. It's for your ^0000FFtop^000000. If you stand in the dirt long enough it " +
+			"will root, so don't. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	if (.@grove == 1)
+		mes "^0000FF" + A3PondRaiders + "^000000 of the loud ones. I can still hear the rest. Do it with your own " +
+			"face on, please.";
+	else if (.@grove == 2)
+		mes "Listen. ^777777You can't hear anything.^000000 Yes! That's ^0000FFit^000000.";
+	else
+		mes "You're walking on my ^0000FFaunt^000000. No, it's all right. She likes it.";
+	next;
+	switch (select("You can talk?", .@grove == -1 && BaseLevel >= 63 ? "The Dryad's Grove" : "", "Goodbye")) {
+	case 1:
+		mes "[Willa]";
+		mes "The sister taught me. She thought I was a ^0000FFbush^000000. She talked to me for eleven years. Then I " +
+			"answered, and she dropped the watering can.";
+		mes "My sisters don't talk. They ^0000FFhold^000000. If you don't hit them, they won't. It isn't a hard " +
+			"rule. I don't know why people find it so hard.";
+		close;
+	case 2:
+		mes "[Willa]";
+		mes "The loud ones come to my pond. They wash their ^0000FFshovels^000000 in it. The frogs have stopped " +
+			"singing, and it was the good part of the song.";
+		mes "Make it ^0000FFtwenty^000000 fewer. Here, by the pond. And do it as you. If you come in one of their " +
+			"coats I won't know who it was, and then I'll have to be cross with everybody.";
+		mes "^777777(" + callfunc("F_PowerLine", 64, 68, callfunc("F_MapPower", "a3_fild04", 64, 68)) + ")^000000";
+		next;
+		if (select("Twenty it is:Not now") == 2)
+			close;
+		setquest 93055;
+		A3PondRaiders = 0;
+		callfunc "F_RuinMarks";
+		questinfo_refresh;
+		mes "[Willa]";
+		mes "As far as you can hear me ^0000FFhum^000000. ^777777(Within 30 cells of the pond.)^000000";
+		close;
+	}
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 63 && checkquest(93055) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93055) == 1 && A3PondRaiders >= 20";
+	end;
+}

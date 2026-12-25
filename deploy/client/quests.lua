@@ -1851,6 +1851,60 @@ QuestInfoList[93049] = {
 	Summary = "Spider Grotto"
 }
 
+-- The Overgrown Ruins (npc/custom/ruins.txt)
+QuestInfoList[93050] = {
+	Title = "Wolves Among Raiders: A Raider's Colors",
+	Description = {
+		"Bring 8 Raider Armbands to Corin (114, 60), who has left the raiders and can sew you their colors. Ruin Raiders drop them. What's in your storage counts."
+	},
+	Summary = "Overgrown Ruins"
+}
+QuestInfoList[93051] = {
+	Title = "Wolves Among Raiders: Inside the Dig",
+	Description = {
+		"Wear the Raider's Colors in the raiders' camp in the northwest. Bring the three crates to the cook, the clerk and the digger, and stand by each of three tents for 10 seconds to listen. All six are marked on your minimap. Then return to Sister Ione (269, 192).",
+		"The colors last 10 minutes, and hitting a raider ends them. Corin (114, 60) has more."
+	},
+	Summary = "Overgrown Ruins"
+}
+QuestInfoList[93052] = {
+	Title = "Wolves Among Raiders: The Water",
+	Description = {
+		"Flood the raiders' tunnel under the North Basin the way the gatekeepers' verse says:",
+		"- \"Give the south its fill, then let the south give it back.\"",
+		"Each of the four sluice gates empties its own canal into the next one: north into the temple's, the temple's into the east, the east into the south, and the south into the north. It takes two gates, the second while the south is still flooded. If the south is flooded already, you only need the second. They're on your minimap. Then return to Sister Ione (269, 192)."
+	},
+	Summary = "Overgrown Ruins"
+}
+QuestInfoList[93053] = {
+	Title = "Wolves Among Raiders: What They Woke",
+	Description = {
+		"Defeat Raider Captain Sella in the raiders' camp (110, 360) and the Mossbound Idol on the temple steps (235, 215), in either order. Then return to Sister Ione (269, 192)."
+	},
+	Summary = "Overgrown Ruins"
+}
+QuestInfoList[93054] = {
+	Title = "Drain the Old City",
+	Description = {
+		"Find a stone tablet in each of the city's four canals. Each lies in one of six piles of salvage on the bed, and you can only search them while the canal is empty: turn its sluice gate. A tablet is always in the same pile for you. Then return to Sister Ione (269, 192)."
+	},
+	Summary = "Overgrown Ruins"
+}
+QuestInfoList[93055] = {
+	Title = "The Dryad's Grove",
+	Description = {
+		"Defeat 20 Ruin Raiders within 30 cells of Willa's pond (300, 310). Raiders you kill in the Raider's Colors don't count. Then return to Willa."
+	},
+	Summary = "Overgrown Ruins"
+}
+QuestInfoList[93056] = {
+	Title = "Statues That Breathe",
+	Description = {
+		"Ten old statues are marked on your minimap, and five of them are only asleep. Stand near one and watch: a sleeping one breathes out a little dust every 10 seconds. Wake the five. Then return to Sister Ione (269, 192)."
+	},
+	Summary = "Overgrown Ruins"
+}
+
 -- Act 4's side quests (npc/custom/act4_side.txt)
 QuestInfoList[94001] = {
 	Title = "The Hanged of the Heath",
@@ -3327,6 +3381,24 @@ QuestInfoList[97057] = {
 		"- \"Nine picks, on loan. Return them clean, or not at all. B.\""
 	},
 	Summary = "Spider Grotto"
+}
+QuestInfoList[97058] = {
+	Title = "The Open Ledger: The Page",
+	Description = {
+		"A letter from Raider Captain Sella's coat, sealed in black wax with the mark of an open ledger:",
+		"- \"The page, not the gold. B.\""
+	},
+	Summary = "Overgrown Ruins"
+}
+QuestInfoList[97059] = {
+	Title = "Wolves Among Raiders: Overheard",
+	Description = {
+		"What the raiders say in their tents, when they think you're one of them:",
+		"- \"One page. That's all she wants out of there. Leave the gold where it is, she says. Who leaves gold?\"",
+		"- \"It's under the temple steps. The tunnel goes in under the North Basin, and then it's straight on.\"",
+		"- \"I've never seen who pays. Nobody has. There's a letter every week, and all it's signed with is a letter.\""
+	},
+	Summary = "Overgrown Ruins"
 }
 QuestInfoList[98001] = {
 	Title = "The Under-Gardener: The Packet",

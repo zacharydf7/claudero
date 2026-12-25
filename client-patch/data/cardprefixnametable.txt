@@ -2117,6 +2117,8 @@
 63345#Stringbound#
 63346#Curled#
 63347#Woven#
+63348#Two-Faced#
+63349#Mossbound#
 63171#Forged#
 63172#Slagforged#
 63173#Cinder#
@@ -3151,6 +3153,8 @@
 73345#Stringbound#
 73346#Curled#
 73347#Woven#
+73348#Two-Faced#
+73349#Mossbound#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#

@@ -754,6 +754,8 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Vine-Choked Statue | Overgrown Ruins | Garment | Damage taken from ranged attacks -10%; Resistance to Blind +50%; VIT +1 |
 | Lost Temple Blade (chase) | Overgrown Ruins | Weapon | Critical +12; ATK +15; Damage against Demon monsters +20% |
 | Cursed Scripture (chase) | Overgrown Ruins | Accessory | INT +3; MATK +5%; Resistance to Curse +50% |
+| Raider Captain Sella | Overgrown Ruins | Accessory | Flee +8; Damage against Demi-Human monsters +6%; When hit, 5% chance to blind the attacker |
+| Mossbound Idol | Overgrown Ruins | Armor | Max HP +8%; Damage taken from Earth attacks -12%; Damage taken from Water attacks -12% |
 | Wrecker Cutthroat | Wreckers' Coast | Weapon | ATK +20; Damage against Demi-Human monsters +15%; Critical +5 |
 | Bull Seal | Wreckers' Coast | Armor | Max HP +6%; Damage taken from Water attacks -10%; VIT +3 |
 | Rockpool Star | Wreckers' Coast | Footgear | Resistance to Freeze +50%; AGI +2; FLEE +8 |
