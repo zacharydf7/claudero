@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { BANDS } from "../src/calc/benchmark.ts";
 import {
-  affixPool, catalystGroup, craftChoices, craftedRange, craftOffer, dropRange, entryBonuses, fuseChoices, loadCrafting,
-  openOptions, ownEffects, poolShares, pullCost, rankSpares,
+  affixPool, catalystGroup, craftChoices, craftedRange, craftOffer, dropRange, effectText, entryBonuses, fuseChoices,
+  gearTotals, loadCrafting, openOptions, ownEffects, poolShares, pullCost, rankSpares,
   refinedOption, reforgeReview, refineGain, refineScale, refineTry, reviewGear, rollTier, stepValue,
   salvageAll, salvageYield, scaleAmount, craftTrade, tierStones, uniqueRank,
-  type AffixFamily, type CraftingData,
+  type AffixFamily, type CraftingData, type GearEffect, type Wearer,
 } from "../src/crafting.ts";
-import { indexDatabase } from "../src/database.ts";
+import { type DbItem, indexDatabase, loadDatabase, plainLine } from "../src/database.ts";
 
 const family = (name: string, options: number[], weight: number, ranges = [10, 20, 0, 0, 0, 0, 0, 0]): AffixFamily =>
   ({ name, options, weights: [weight, ...Array(10).fill(0)], ranges, exclusive: false, skill: false });
@@ -271,11 +271,121 @@ test("ownEffects_ShouldRefineTheAmountsItsBonusesRaise_WhenGivenARefinedUnique",
   const item = { ...DB.item.get(680012)!, description: ["^1E9E1ETier 1 Wayfarer Unique^000000",
     "^C47A00Mammonite damage +80%^000000", "^C47A00ATK +1 for every 20,000 Zeny you carry, up to 100^000000",
     "^C47A00After-cast delay -2.1 seconds, STR +20, Kills have a 20% chance^000000", "^C47A00LUK +5~10^000000"] };
-  assert.deepEqual(ownEffects(data, item, 140), [
+  assert.deepEqual(ownEffects(data, item, 140).map(({ parts }) => parts), [
     ["Mammonite damage ", { amount: 112, gain: 32, percent: true }],
     ["ATK +1 for every 20,000 Zeny you carry, up to 100"],
     ["After-cast delay -2.1 seconds, STR ", { amount: 28, gain: 8, percent: false }, ", Kills have a 20% chance"]]);
-  assert.deepEqual(ownEffects(data, item, 0)[0], ["Mammonite damage +80%"]);
+  assert.deepEqual(ownEffects(data, item, 0)[0].parts, ["Mammonite damage +80%"]);
+});
+
+const text = (effects: GearEffect[]) => effects.map((effect) => `${effect.on ? "" : "not yet: "}${effectText(effect)}`);
+
+test("ownEffects_ShouldIncludeWhatItsBaseItemGives_WhenGivenAUnique", () => {
+  const data = { ...DATA, refine: { ...DATA.refine, amounts: { 61001: [5, 11, 20] } } };
+  const item = { ...DB.item.get(680012)!, description: ["^C2386BTier 6 Empyrean Unique^000000", "None of them stayed.",
+    "^C47A00All stats +11^000000", "^2E8B57At +15: 15 seconds^000000", "^777777Holds 1 fused bonus^000000",
+    "Damage taken from the Water element -20%", "MDEF +5", "Jobs:^6666CC All except Novice^000000"] };
+  assert.deepEqual(text(ownEffects(data, item, 180, 8)),
+    ["All stats +20", "not yet: At +15: 15 seconds", "Damage taken from the Water element -36%", "MDEF +9"]);
+  assert.equal(ownEffects(data, item, 250, 15)[1].on, true);
+});
+
+const SHADOW_SHOES: DbItem = { id: 62048, name: "Warcry Shadow Shoes", type: "ShadowGear", buy: 10, weight: 0,
+  refineable: true, description: ["^178C8CTier 5 Celestial Set: Warcry Shadows^000000", "They never step back.",
+    "^2E8B57Max HP +100 for each refine level^000000", "^2E8B57ATK +1% for each refine level^000000",
+    "^777777Warcry Shadow Armor^000000", "^777777Warcry Shadow Shoes^000000",
+    "^2E8B572 pieces: ATK +10%, After-cast delay -5%^000000"] };
+
+const wearer = (...worn: DbItem[]): Wearer =>
+  ({ level: 99, stats: [70, 1, 1, 1, 1, 1], worn: worn.map((item) => ({ item, bothHands: false })) });
+
+test("ownEffects_ShouldMultiplyEachLevelsBonusesAndCheckTheSet_WhenGivenShadowGear", () => {
+  const armor = { ...SHADOW_SHOES, id: 62047, name: "Warcry Shadow Armor" };
+  assert.deepEqual(text(ownEffects(DATA, SHADOW_SHOES, 0, 5, wearer(SHADOW_SHOES))),
+    ["Max HP +500", "ATK +5%", "not yet: 2 pieces: ATK +10%, After-cast delay -5%"]);
+  assert.deepEqual(text(ownEffects(DATA, SHADOW_SHOES, 0, 0, wearer(SHADOW_SHOES, armor))),
+    ["not yet: For each Refine Level: Max HP +100", "not yet: For each Refine Level: ATK +1%",
+      "2 pieces: ATK +10%, After-cast delay -5%"]);
+});
+
+test("ownEffects_ShouldPutAConditionInFrontOfItsLines_WhenGivenAnOfficialDescription", () => {
+  const item = { ...DB.item.get(2201)!, description: ["A mysterious hat.", "_______________________", "MDEF +8",
+    "_______________________", "^0000FFRefine Level +5^000000:", "ATK +3", "MATK +3", " ", "HIT +1",
+    "^0000FFFor each 2 Refine Levels^000000:", "CRI +2", " ", "^0000FFBase STR at least 70^000000:", "FLEE +5",
+    "_______________________", "^0000CCType:^000000 Headgear", "Base Level 60"] };
+  assert.deepEqual(text(ownEffects(DATA, item, 0, 4, wearer())), ["MDEF +8", "not yet: Refine Level +5: ATK +3",
+    "not yet: Refine Level +5: MATK +3", "HIT +1", "CRI +4", "Base STR at least 70: FLEE +5"]);
+});
+
+const REAL = loadDatabase();
+const real = (id: number, refine: number, who = wearer(REAL.item.get(id)!)) =>
+  text(ownEffects(DATA, REAL.item.get(id)!, 0, refine, who));
+
+test("ownEffects_ShouldGiveEveryBonusItsScriptDoes_WhenGivenTheGamesOwnDescriptions", () => {
+  // Ironstride Boots: a Masterwork's bonuses for stats, refine levels and another piece
+  const boots = real(67000, 7, wearer(REAL.item.get(67000)!, REAL.item.get(67118)!));
+  assert.deepEqual(boots, ["STR +6", "Max HP +300", "Base STR 50: ATK +20", "Base STR 70: ATK +20",
+    "not yet: Base STR 90: ATK +5%", "Refine +5: STR +2", "Refine +7: Max HP +4%", "not yet: Refine +9: ATK +20",
+    "Worn with Forgeheart Ring (any focus): Melee physical damage +5%"]);
+  assert.ok(real(62050, 5).includes("MATK +5% and INT +10"));  // Spellweave Shadow Armor
+  // Fang of Dusk, alone and with Fang of Dawn
+  assert.match(real(62004, 0).at(-1)!, /^not yet: 2 pieces \(one in each hand, so Assassins only\): Critical \+10/);
+  assert.match(real(62004, 0, wearer(REAL.item.get(62004)!, REAL.item.get(62005)!)).at(-1)!, /^2 pieces/);
+  // The Grotto set, with one of its pieces in the Moonlit version
+  const grotto = [60441, 60445, 60443].map((id) => REAL.item.get(id)!);
+  assert.match(real(60441, 0, wearer(...grotto.slice(1))).at(-1)!, /^not yet: Part of the Grotto set/);
+  assert.match(real(60441, 0, wearer(...grotto)).at(-1)!, /^Part of the Grotto set/);
+  // The Adventurer's Kit, whose two-handed Battle Axe counts for the Shield too
+  const kit = [2393, 2416, 2512, 5119, 2628].map((id) => ({ item: REAL.item.get(id)!, bothHands: false }));
+  const axe = { item: REAL.item.get(1381)!, bothHands: true };
+  assert.match(real(1381, 0, { ...wearer(), worn: [...kit, axe] }).at(-1)!, /^7 pieces: ATK \+5%/);
+  assert.match(real(1381, 0, { ...wearer(), worn: [...kit.slice(1), axe] }).at(-1)!, /^not yet: 7 pieces/);
+  // The Delver's set, whose second bonus needs all three pieces ambered
+  const delver = (...ids: number[]) => real(60490, 0, wearer(...ids.map((id) => REAL.item.get(id)!))).slice(-2)
+    .map((line) => !line.startsWith("not yet"));
+  assert.deepEqual([delver(60490), delver(60490, 60494, 60492), delver(60493, 60494, 60495)],
+    [[false, false], [true, false], [true, true]]);
+  // An amount without a sign isn't multiplied, so its condition stays (Cannon Spear).
+  assert.ok(real(1435, 10).some((line) => /^For each Refine Level: Increases Damage of Cannon Spear by 3%/.test(line)));
+  // Crossroad Grimoire: refining raises what +15 adds too.
+  assert.equal(effectText(ownEffects(DATA, REAL.item.get(61634)!, 225, 15).at(-1)!),
+    "At +15: Fire and Wind magic damage +34%");
+  // Cards, which go by the refine of what they're in: Hardrock Mammoth, Kathryne Keyron, Seyren Windsor and Fanat
+  assert.ok(real(4462, 0).includes("not yet: Refine Level +12: DEF +20"));
+  assert.equal(real(4159, 8)[2], "not yet: At refine +9 or higher: FLEE +20 more");  // Nine Tail
+  assert.deepEqual(real(4366, 5).slice(0, 2), ["Cast time -5%", "Cast time -5%"]);
+  assert.ok(real(4358, 10).includes("STR +10"));
+  assert.deepEqual(real(4465, 12), ["ATK +10",
+    "Refine Level +10: When compounded on a Two-Handed Sword class weapon: ASPD +1",
+    "not yet: Refine Level +14: When compounded on a Two-Handed Sword class weapon: ASPD +1"]);
+});
+
+test("ownEffects_ShouldLeaveNoAmountOut_WhenGivenEveryItemWithATier", () => {
+  const amounts = (lines: string[]) => lines.flatMap((line) => line.match(/[+-]\d[\d,.]*%?/g) ?? []).length;
+  for (const item of REAL.item.values()) {
+    if (!/^Tier \d/.test(plainLine(item.description[0] ?? ""))
+      || !["Weapon", "Armor", "ShadowGear"].includes(item.type)) continue;
+    // What it can roll and hold, and the Artisan's note on attuning it, are on the page elsewhere.
+    const lines = item.description.slice(2).map(plainLine)
+      .filter((line) => !/~|^The Artisan can|^Holds \d/.test(line));
+    const shown = ownEffects(DATA, item, 0).map((effect) => effectText({ ...effect, when: "" }));
+    const named = lines.map((line) => line.replace(/^(?:At|Refine) \+\d+: /, ""));
+    assert.equal(amounts(shown), amounts(named), `${item.id} ${item.name}`);
+  }
+});
+
+test("gearTotals_ShouldAddUpTheSameBonusesAndKeepTheRest_WhenGivenEveryPiecesEffects", () => {
+  const effect = (bonus: string, when = "", on = true): GearEffect => ({ when, parts: [bonus], on });
+  const set = effect("ATK +10%, After-cast delay -5%", "2 pieces: ");
+  const chance = "Attacks have an 8% chance to run out the guns: ATK +12%";
+  assert.deepEqual(gearTotals([["Shoes", effect("Max HP +500")], ["Shoes", set], ["Armor", set],
+    ["Armor", effect("MaxHP +100, ATK +3")], ["Hat", effect(chance)], ["Hat", effect("Tier bonus: ATK +5%")],
+    ["Hat", effect("After-cast delay +5%")], ["Hat", effect("ATK +3% and INT +2", "Refine +7: ")],
+    ["Hat", effect("INT +9", "Refine +9: ", false)], ["Boots", effect("Might focus: ATK +3%")],
+    ["Card", effect("LUK and Critical +5")], ["Card", effect("FLEE +20 more", "At refine +9 or higher: ")],
+    ["Shield", effect("ATK +1%.")], ["Belt", effect("Melee and ranged physical damage +4%")]]), {
+    totals: ["Max HP +600", "ATK +22%", "ATK +3", "INT +2", "LUK +5", "Critical +5", "FLEE +20",
+      "Melee and ranged physical damage +4%"], others: [["Hat", chance]] });
 });
 
 test("craftedRange_ShouldRunFromTheMiddleToAQuarterPastTheTop_WhenGivenATier", () => {
@@ -337,14 +447,13 @@ test("refineGain_ShouldGiveTheLevelsAtkOrDefAndAUniquesShare_WhenGivenARefinedIt
   const db = indexDatabase({ items: [{ ...item, id: 1201, name: "Knife", type: "Weapon", weaponLevel: 1 },
     { ...item, id: 1999, name: "Blade", type: "Weapon", weaponLevel: 4 },
     { ...item, id: 2201, name: "Sunglasses", type: "Armor" }, { ...item, id: 680012, name: "Sandals", type: "Armor" },
-    { ...item, id: 62047, name: "Shadow Armor", type: "ShadowGear" },
+    SHADOW_SHOES,
     { id: 2202, name: "Glasses", type: "Armor", buy: 10, weight: 1, description: [] }],
   monsters: [], maps: [], options: {}, mapNames: {}, acts: [], bandRifts: [], riftWeekly: 0 });
   assert.equal(refineGain(DATA, db, 1201, 4), "+8 ATK");
   assert.equal(refineGain(DATA, db, 1999, 5), "+35 ATK (up to 14 more a hit)");
   assert.equal(refineGain(DATA, db, 2201, 4), "+4 DEF");
-  assert.equal(refineGain(DATA, db, 62047, 4), "its per-level bonuses, counted 4 times");
-  assert.equal(refineGain(DATA, db, 62047, 1), "its per-level bonuses, counted 1 time");
+  assert.equal(refineGain(DATA, db, SHADOW_SHOES.id, 4), "Max HP +400, ATK +4%");
   assert.equal(refineGain(DATA, db, 680012, 3),
     "+3 DEF, +30% to its own bonuses (proc and autospell chances stay the same)");
   assert.equal(refineGain(DATA, db, 680012, 20), "+60 DEF, +150% to its own bonuses and +100% to its rolled ones "

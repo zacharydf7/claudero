@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
-import { slotCards } from "./accountViews.ts";
+import { slotCards, STAT_NAMES } from "./accountViews.ts";
 import type { GearStep } from "./calc/game.ts";
 import { firstStep, refineScale as scaleAt, rolledScaleMax, stepScale, stepStats, UNIQUE_RANKS } from "./calc/status.ts";
-import type { Database, DbItem } from "./database.ts";
+import { type Database, type DbItem, plainLine } from "./database.ts";
 import { GEAR_LOCKER } from "./lockers.ts";
 import type { AccountCharacter, ItemHolding, ItemStack } from "./store.ts";
 import type { UniqueEntry } from "./uniques.ts";
@@ -129,7 +129,7 @@ export interface GearReview {
 const within = (id: number, [first, last]: [number, number]) => id >= first && id <= last;
 
 /** The item a copy was made from, such as a unique with more card slots (originalitem); else the item itself. */
-const originalOf = (data: CraftingData, id: number) => data.originals.find(([copy]) => copy === id)?.[1] ?? id;
+export const originalOf = (data: CraftingData, id: number) => data.originals.find(([copy]) => copy === id)?.[1] ?? id;
 
 /** Whether an item's power is set (F_FixedPower), given its original. */
 const isFixed = (data: CraftingData, original: number) => data.fixedPower.some((range) => within(original, range));
@@ -215,35 +215,171 @@ const AMOUNT = /([+-])(\d+)(?!\d|[.,]\d)(%?)/g;
 /** One piece of an effect's text: plain text, or an amount refining raises, with its refined value and the gain. */
 export type EffectPart = string | { amount: number; gain: number; percent: boolean };
 
-/**
- * An item's own effects: its description's bonus lines, less the rolled bonuses (those with a range). On an item
- * whose refine scales its bonuses by `scale` percent, each amount its script's bonuses give that refining raises
- * (data.refine.amounts) comes with its refined value. Amounts only words give ("Immune"), amounts worked out as you
- * play, and kill effects' buffs, which refining doesn't raise, stay as written.
- */
-export function ownEffects(data: CraftingData, item: DbItem, scale: number): EffectPart[][] {
-  const raised = scale ? data.refine.amounts[originalOf(data, item.id)] ?? [] : [];
-  return item.description.filter((line) => /^\^C47A00/i.test(line) && !line.includes("~")).map((line) => {
-    const text = line.replace(/\^[0-9a-f]{6}/gi, "");
-    const parts: EffectPart[] = [];
-    let at = 0;
-    for (const match of text.matchAll(AMOUNT)) {
-      const amount = Number(match[1] + match[2]);
-      if (!raised.includes(Math.abs(amount))) continue;
-      parts.push(text.slice(at, match.index));
-      const refined = scaleAmount(amount, scale);
-      parts.push({ amount: refined, gain: refined - amount, percent: match[3] === "%" });
-      at = match.index + match[0].length;
-    }
-    parts.push(text.slice(at));
-    return parts.filter((part) => part !== "");
+/** One line of what an item gives. `when` is what it depends on that the page can tell (condition), and `on` whether
+ * that's so now; a condition the page can't tell, such as a weapon type, stays in its text. */
+export interface GearEffect { when: string; parts: EffectPart[]; on: boolean }
+
+/** Who wears the gear: their base level and stats (as STAT_NAMES orders them), and everything they wear, with whether
+ * it takes both hands. */
+export interface Wearer { level: number; stats: number[]; worn: { item: DbItem; bothHands: boolean }[] }
+
+export const NOBODY: Wearer = { level: 0, stats: [], worn: [] };
+
+/** The line that members of the Adventurer's Kit, and of the Grotto, Gaol, Court and Delver's sets, share. The other
+ * sets list their pieces. */
+const FAMILY = /^(?:Adventurer's Kit: |Part of the \w+ set\. |Delver's set, )/;
+
+/** The pieces of an item's set that are worn, by name. A two-handed weapon counts for the Adventurer's Kit's Shield
+ * too, so it comes twice. */
+function piecesWorn(item: DbItem, { worn }: Wearer) {
+  const family = item.description.map(plainLine).find((line) => FAMILY.test(line));
+  if (family) {
+    return worn.filter(({ item: { description } }) => description.some((line) => plainLine(line) === family))
+      .flatMap(({ item: { name }, bothHands }) => bothHands ? [name, name] : [name]);
+  }
+  const names = item.description.filter((line) => /^\^777777/.test(line)).map(plainLine);
+  return names.filter((name) => worn.some((piece) => piece.item.name === name));
+}
+
+/** How many times a condition of a description holds now: 0 or 1, or the count of an "each" one. Undefined if the page
+ * can't tell. */
+function condition(text: string, item: DbItem, refine: number, wearer: Wearer) {
+  const value = (name: string) => /^level/i.test(name) ? wearer.level : wearer.stats[STAT_NAMES.indexOf(name)] ?? 0;
+  const level = /^(?:At|At refine|Refine|Refine Level) \+(\d+)(?: or higher)?$/.exec(text);
+  if (level) return Number(refine >= Number(level[1]));
+  const base = /^(?:Base|With base) (Level|[A-Z]{3})(?: at least)? (\d+)(?: or more)?$/.exec(text);
+  if (base) return Number(value(base[1]) >= Number(base[2]));
+  const each = /^For each (?:(\d+) )?(?:Refine Levels?|Base (Levels?|[A-Z]{3}))$/i.exec(text);
+  if (each) return Math.floor((each[2] ? value(each[2]) : refine) / Number(each[1] ?? 1));
+  const pieces = /^(?:(\d) pieces(?: \(.*\))?|Part of the \w+ set\. With all three pieces|All three( ambered)?)$/
+    .exec(text);
+  if (pieces) {
+    const worn = piecesWorn(item, wearer).filter((name) => !pieces[2] || name.startsWith("Ambered "));
+    return Number(worn.length >= Number(pieces[1] ?? 3));
+  }
+  if (/^Delver's set, /.test(text)) return 1;  // the heading of its two "All three" lines
+  const partner = /^Worn with (.+) \(any focus\)$/.exec(text);
+  if (partner) return Number(wearer.worn.some((piece) => piece.item.name.startsWith(partner[1])));
+  return undefined;
+}
+
+/** Our own wording of a bonus for each refine level, such as "Cast time -5%, and -1% more for each refine level". */
+const EACH_LEVEL = /^(?:(.*?)([+-]\d+%?), and (?=[+-]))?(.*?)(?: more)? for each refine level$/;
+
+/** An item's description lines that say what it gives, each with the conditions in front of it: without its tier, its
+ * story, the bonuses it can roll (those with a range), notes, set pieces, the Adventurer's Kit's list and facts such as
+ * its jobs. A line that ends in
+ * a colon is a condition for the ones below it, down to the next blank line or rule. One right below another adds to
+ * it, and the first of the two then goes on after the blank line. */
+function effectLines(item: DbItem) {
+  const facts = item.description.findIndex((line) => /^\^0000CC\w/i.test(line));
+  const lines = item.description.slice(0, facts < 0 ? undefined : facts);
+  const rule = lines.findIndex((line) => /^_+$/.test(line));
+  const first = /^\^[0-9a-f]{6}Tier \d/i.test(lines[0] ?? "") ? 1 : 0;
+  // The story is a line with no color and no amount.
+  const story = item.type === "Card" ? 0 : rule >= 0 ? rule + 1 : /^\^|[+-]\d/.test(lines[first] ?? "") ? first
+    : first + 1;
+  let when: string[] = [];
+  let adds = false;  // whether a condition here adds to the ones above it
+  return lines.slice(story).flatMap((line) => {
+    const text = plainLine(line);
+    const header = /:$/.test(text);
+    if (header) when = [...adds ? when : when.slice(0, -1), text.slice(0, -1)];
+    else if (/^_+$/.test(line)) when = [];
+    else if (!text.trim()) when = when.slice(0, -1);
+    adds = header || !text.trim();
+    // Gray text is a note or a set's piece, unless there's a bonus after it.
+    if (header || !text.trim() || text.startsWith("Adventurer's Kit: ")
+      || /^_+$|^\^777777[^^]*(?:\^000000)?$|~|^[\w ]+:\^[0-9a-f]{6}/i.test(line)) return [];
+    const each = EACH_LEVEL.exec(text);
+    if (!each) return [{ when, text }];
+    const [, name = "", amount, bonus] = each;
+    return [...amount ? [{ when, text: name + amount }] : [],
+      { when: [...when, "For each Refine Level"], text: name + bonus }];
   });
+}
+
+/** An effect's text with each amount that `change` gives a new value for, and what refining adds to it. */
+function changeAmounts(text: string, change: (amount: number) => [amount: number, gain: number] | undefined) {
+  const parts: EffectPart[] = [];
+  let at = 0;
+  for (const match of text.matchAll(AMOUNT)) {
+    const changed = change(Number(match[1] + match[2]));
+    if (!changed) continue;
+    parts.push(text.slice(at, match.index), { amount: changed[0], gain: changed[1], percent: match[3] === "%" });
+    at = match.index + match[0].length;
+  }
+  return [...parts, text.slice(at)].filter((part) => part !== "");
+}
+
+/**
+ * An item's own effects: every bonus line of its description. On an item whose refine scales its bonuses by `scale`
+ * percent, each amount its script's bonuses give that refining raises (data.refine.amounts) comes with its refined
+ * value. A bonus for each refine level, base level or base stat comes as what it gives `wearer` at +`refine`, which for
+ * a card is the refine of the gear it's in. Amounts only words give ("Immune"), amounts worked out as you play, and
+ * kill effects' buffs, which refining doesn't raise, stay as written.
+ */
+export function ownEffects(data: CraftingData, item: DbItem, scale: number, refine = 0, wearer = NOBODY): GearEffect[] {
+  const raised = scale ? data.refine.amounts[originalOf(data, item.id)] ?? [] : [];
+  const judge = (name: string) => ({ name, times: condition(name, item, refine, wearer) });
+  return effectLines(item).map(({ when, text }) => {
+    const [, first, rest] = /^(.+?): (.*)$/.exec(text) ?? [];
+    const inline = first !== undefined && judge(first).times !== undefined;
+    const conditions = [...when, ...inline ? [first] : []].map(judge);
+    const known = conditions.filter(({ times }) => times !== undefined);
+    const body = [...conditions.filter((one) => !known.includes(one)).map(({ name }) => name), inline ? rest : text]
+      .join(": ");
+    const on = known.every(({ times }) => times);
+    // An amount with a limit, such as "ATK +3 (up to +15 Refine Level)", or without a sign, such as "Increases damage
+    // by 3%", stays as written, with its condition.
+    const each = on && !/up to/i.test(body) && body.search(AMOUNT) >= 0
+      ? known.find(({ name }) => /^For each/.test(name)) : undefined;
+    return { when: known.filter((one) => one !== each).map(({ name }) => `${name}: `).join(""), on,
+      parts: changeAmounts(body, (amount) => {
+        if (each) return [amount * each.times!, /Refine/.test(each.name) ? amount * each.times! : 0];
+        if (!raised.includes(Math.abs(amount))) return undefined;
+        const refined = scaleAmount(amount, scale);
+        return [refined, refined - amount];
+      }) };
+  });
+}
+
+/** An effect as plain text. */
+export const effectText = ({ when, parts }: GearEffect) => when + parts.map((part) => typeof part === "string" ? part
+  : `${part.amount > 0 ? "+" : ""}${part.amount}${part.percent ? "%" : ""}`).join("");
+
+/** One bonus of a list such as "ATK +10%, ASPD +15%": a name with nothing that makes it conditional, and an amount. */
+const PLAIN_BONUS = /^([^:%\d]+) ([+-]\d+)(%?)$/;
+
+/** What several effects, each with where it's from, add up to: the same bonuses summed, in the order they first come,
+ * and the effects that can't be, such as chances, as they are. Effects that don't count now are left out, and one that
+ * several pieces of a set give counts once. */
+export function gearTotals(effects: [string, GearEffect][]) {
+  const sums = new Map<string, number>();
+  const others: [string, string][] = [];
+  const sets = new Set<string>();
+  for (const [from, effect] of effects) {
+    const text = effectText(effect);
+    if (!effect.on || sets.has(text)) continue;
+    if (/pieces/.test(effect.when)) sets.add(text);
+    const bonuses = effectText({ ...effect, when: "" }).replace(/^(?:Tier bonus|\w+ focus): | more$|\.$/g, "")
+      .replace(/([A-Z]{3,4}) and ([A-Z]\w+)( [+-]\d+%?)/g, "$1$3, $2$3")  // "LUK and Critical +5"
+      .split(/, |(?<=\d%?) and /).map((part) => PLAIN_BONUS.exec(part));
+    if (bonuses.every((bonus) => bonus !== null)) {
+      for (const [, name, amount, unit] of bonuses) {
+        const key = `${name.replace(/^Max(?=[HS]P$)/, "Max ")} |${unit}`;  // the rolled bonuses say MaxHP
+        sums.set(key, (sums.get(key) ?? 0) + Number(amount));
+      }
+    } else others.push([from, text]);
+  }
+  const totals = [...sums].filter(([, sum]) => sum).map(([key, sum]) => key.replace("|", (sum > 0 ? "+" : "") + sum));
+  return { totals, others };
 }
 
 /**
  * What an item gains from being refined to +`level`, as text: ATK by its weapon level, with the most a hit adds on top
- * past refine.yml's safe level for that weapon level, or DEF (none on shadow gear, whose own bonuses grow with each
- * level instead), and on a unique or mythic what its own and rolled bonuses gain, all but proc and autospell chances
+ * past refine.yml's safe level for that weapon level, or DEF (on shadow gear, what its own bonuses for each level come
+ * to instead), and on a unique or mythic what its own and rolled bonuses gain, all but proc and autospell chances
  * (script_refine_scaled). Empty at +0 or for an item that can't be refined.
  */
 export function refineGain(data: CraftingData, db: Database, itemId: number, level: number) {
@@ -255,7 +391,8 @@ export function refineGain(data: CraftingData, db: Database, itemId: number, lev
     const random = weaponRandom[item.weaponLevel! - 1][level] / 100;
     gains.push(`+${weapon[item.weaponLevel! - 1][level] / 100} ATK${random ? ` (up to ${random} more a hit)` : ""}`);
   } else if (item.type === "ShadowGear") {
-    gains.push(`its per-level bonuses, counted ${level} time${level === 1 ? "" : "s"}`);
+    gains.push(...ownEffects(data, item, 0, level).filter(({ parts }) => parts.some((part) => typeof part !== "string"))
+      .map(effectText));
   } else gains.push(`+${armor[level] / 100} DEF`);
   const scale = refineScale(data, itemId, level);
   if (scale) {

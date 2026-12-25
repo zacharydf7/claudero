@@ -30,7 +30,12 @@ Hanging Tree and three Wisps, and under 25% he flickers around the clearing and 
 
 ## The Witching Hour
 
-At midnight, and at a random time every 3 to 4 hours, the chapel bells toll for 20 minutes:
+Every two hours, at even hours UTC, the chapel bells toll for 20 minutes. A message warns everyone in the woods five
+minutes before, and the music changes when it starts. The Woods Hermit can tell you how long until the next one. For 20
+Ectoplasm and 5 Wisp Essence he rings the bells early, but only once before each regular Witching Hour, and not in the
+last 27 minutes before it.
+
+During the Witching Hour:
 
 - The woods go darker, more of their Ghost and Undead monsters rise, Grave Spores and Forest Wraiths come over
   from the grove, and Pumpkin Wraiths swarm in fives.

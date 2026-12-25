@@ -107,14 +107,25 @@ function	script	F_LockerSqlTake	{
 	return getarg(1) - .@left;
 }
 
+// F_CraftMark(<item>): what a crafter's menu adds to the name of a piece of gear that the attached player's account has
+// had made (#Crafted), or that they have with them. Nothing for goods such as Wet Blankets.
+function	script	F_CraftMark	{
+	.@type = getiteminfo(getarg(0), ITEMINFO_TYPE);
+	if (.@type != IT_WEAPON && .@type != IT_ARMOR && .@type != IT_SHADOWGEAR)
+		return "";
+	return #Crafted[getarg(0)] ? " (made before)" : countitem(getarg(0)) ? " (you have one)" : "";
+}
+
 // F_TradeFor <NPC>, <items>, <recipes>{, <amount>}: an NPC's offer to make one of <items> from materials, inside its
 // dialog. Each recipe is a string of "<item> <count>" pairs, and makes <amount>, 1 by default. Shows the picked item's
 // materials against what the attached player has, takes them once they agree, and returns the item's index for the NPC to
-// give, or -1.
+// give, or -1. The menu says which gear the account has had made (F_CraftMark).
 function	script	F_TradeFor	{
 	.@n = getarraysize(getarg(1));
-	for (.@g = 0; .@g < .@n; .@g++)
-		.@menu$ += getitemname(getelementofarray(getarg(1), .@g)) + ":";
+	for (.@g = 0; .@g < .@n; .@g++) {
+		.@make = getelementofarray(getarg(1), .@g);
+		.@menu$ += getitemname(.@make) + F_CraftMark(.@make) + ":";
+	}
 	.@g = select(.@menu$ + "Never mind") - 1;
 	if (.@g == .@n)
 		return -1;
@@ -149,6 +160,7 @@ function	script	F_TradeFor	{
 	}
 	for (.@i = 0; .@i < .@parts; .@i++)
 		F_Take(.@item[.@i], .@need[.@i]);
+	#Crafted[.@make] = true;
 	return .@g;
 }
 
@@ -164,7 +176,7 @@ function	script	F_WornWork	{
 		.@pick[.@n] = .@slots[.@i];
 		.@from[.@n] = getelementofarray(getarg(1), .@k);
 		.@into[.@n] = getelementofarray(getarg(2), .@k);
-		.@menu$ += getitemname(.@into[.@n]) + ":";
+		.@menu$ += getitemname(.@into[.@n]) + F_CraftMark(.@into[.@n]) + ":";
 		.@n++;
 	}
 	if (!.@n)
@@ -193,6 +205,7 @@ function	script	F_WornWork	{
 		return -1;
 	}
 	F_Take(getarg(3), getarg(4));
+	#Crafted[.@into[.@c]] = true;
 	.@on = callfunc("F_SwapWorn", .@pick[.@c], .@into[.@c]);
 	specialeffect2 EF_REPAIRWEAPON;
 	return .@on ? 1 : 2;

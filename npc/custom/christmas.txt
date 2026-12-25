@@ -439,7 +439,8 @@ xm_town,154,136,3	script	Workshop Elf#xm	4_F_KID3,{
 	next;
 	.@count = getarraysize(.Items);
 	for (.@i = 0; .@i < .@count; .@i++)
-		.@menu$ += (.Amount[.@i] > 1 ? .Amount[.@i] + " " : "") + getitemname(.Items[.@i]) + ":";
+		.@menu$ += (.Amount[.@i] > 1 ? .Amount[.@i] + " " : "") + getitemname(.Items[.@i]) +
+			F_CraftMark(.Items[.@i]) + ":";
 	.@i = select(.@menu$ + "Never mind") - 1;
 	if (.@i == .@count)
 		close;
@@ -479,6 +480,7 @@ xm_town,154,136,3	script	Workshop Elf#xm	4_F_KID3,{
 	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2)
 		F_Take(atoi(.@mats$[.@m]), atoi(.@mats$[.@m + 1]) * .@times);
 	Zeny -= .Zeny[.@i] * .@times;
+	#Crafted[.Items[.@i]] = true;
 	if (.Bonuses[.@i]) {
 		callfunc "F_AddBonuses", .Items[.@i], .@id, .@value, .Bonuses[.@i];
 		getitem3 .Items[.@i], 1, 1, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;

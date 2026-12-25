@@ -197,7 +197,8 @@ a1_fild04,42,220,4	script	Woods Hermit	4_M_EINOLD,{
 	mes "[Woods Hermit]";
 	mes "Lost? Everyone is, in here. The trick is to leave with something to show for it.";
 	next;
-	switch (select("Make something:Buy supplies:Trade Witching Hour Tokens:Ask about the candles:Leave")) {
+	switch (select("Make something:Buy supplies:Trade Witching Hour Tokens:Ask about the candles:" +
+		"When will the bells toll?:Leave")) {
 	case 1:
 		copyarray .@recipe$, .Recipe$, getarraysize(.Recipe$);
 		// Followed the candles, so the Lantern of the Lost costs half.
@@ -221,8 +222,57 @@ a1_fild04,42,220,4	script	Woods Hermit	4_M_EINOLD,{
 	case 4:
 		callsub S_Candles;
 		break;
+	case 5:
+		callsub S_Bells;
+		break;
 	}
 	close;
+
+// S_Bells: when the next Witching Hour comes, and an early one for .Call$'s materials: once between two of them, and only
+// if it's over in time.
+S_Bells:
+	mes "[Woods Hermit]";
+	.@now = gettimetick(2);
+	.@left = getvariableofnpc(.End, "WitchingHour") - .@now;
+	if (getvariableofnpc(.Active, "WitchingHour")) {
+		mes "You can't hear them? That's the ^0000FFWitching Hour^000000. Another " + max(2, .@left / 60) +
+			" minutes or so, and it's dawn.";
+		return;
+	}
+	.@wait = getvariableofnpc(.Every, "WitchingHour");
+	.@wait -= .@now % .@wait;
+	mes "I feel it in my knees. About ^0000FF" + max(2, .@wait / 60) + " minutes^000000. They toll every two hours, on " +
+		"the hour. When the music turns, it has started.";
+	// It has to be over before the next one's warning, however long the player takes to answer (NPC_SECURE_TIMEOUT).
+	if (.@wait <= getvariableofnpc(.Duration, "WitchingHour") + 420) {
+		mes "No sense in calling them now. Sharpen something.";
+		return;
+	}
+	if (getvariableofnpc(.Called, "WitchingHour")) {
+		mes "I rang them early once already. They won't answer me again until they've tolled on their own.";
+		return;
+	}
+	explode(.@part$, .Call$, " ");
+	mes "Or I ring them early. The dead expect to be paid for that: " + .@part$[1] + " " + getitemname(atoi(.@part$[0])) +
+		" and " + .@part$[3] + " " + getitemname(atoi(.@part$[2])) + ".";
+	next;
+	if (select("Ring them now:I'll wait") == 2)
+		return;
+	mes "[Woods Hermit]";
+	if (getvariableofnpc(.Active, "WitchingHour")) {
+		mes "Listen. Somebody was faster than you.";
+		return;
+	}
+	for (.@i = 0; .@i < 4; .@i += 2)
+		if (F_Have(atoi(.@part$[.@i])) < atoi(.@part$[.@i + 1])) {
+			mes "That's not enough. They count.";
+			return;
+		}
+	for (.@i = 0; .@i < 4; .@i += 2)
+		F_Take(atoi(.@part$[.@i]), atoi(.@part$[.@i + 1]));
+	donpcevent "WitchingHour::OnCall";
+	mes "There. Now run, or don't.";
+	return;
 
 // S_Candles: Follow the Candles, a side quest. The candles light for whoever walks up to one of five marked places
 // (#hwlight0 to 4), and the paths count in WoodsScares' S_Candles.
@@ -269,7 +319,7 @@ S_Tokens:
 	.@pick--;
 	mes "[Woods Hermit]";
 	if (F_Have(60036) < .@costs[.@pick]) {
-		mes "That takes " + .@costs[.@pick] + " tokens. Come back after a few more Witching Hours.";
+		mes "That takes " + .@costs[.@pick] + " tokens. You earn them in the Witching Hour, and I can tell you when the next one is.";
 		return;
 	}
 	if (!checkweight(.@items[.@pick], 1)) {
@@ -287,6 +337,7 @@ OnInit:
 	setarray .Gear, 61216, 61217, 61218, 61219;
 	setarray .Recipe$, "60026 1 7220 40 60030 15", "60026 1 60025 60 60028 20", "60026 2 7220 30 60029 15 60027 10",
 		"60026 3 7220 60 60027 15 60031 5";
+	.Call$ = "7220 20 60027 5";	// what the bells cost: Ectoplasm and Wisp Essence
 	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91050) == -1";
 	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91050) == 1 && A1Candles == 31";
 	end;
@@ -294,12 +345,12 @@ OnInit:
 -	shop	Woods Hermit#shop	-1,60032:-1,60033:-1,60034:-1
 
 //===== Witching Hour ========================================
-// Twenty minutes when the woods turns against everyone in it, at midnight and at a random time every 3 to 4 hours.
-// The woods goes dark and its music changes. More of its Ghost and Undead monsters rise, Grave Spores and Forest
-// Wraiths come over from the Hangman's Grove, Pumpkin Wraiths walk in packs of five, and a procession of eight Mourning
-// Spirits walks the Horseman's loop: laying them all to rest raises a Spirit Chest. Monsters give 25% more base EXP and
-// drop their items 25% more often, every 50 kills earn a Witching Hour Token, and the scares come every minute. At dawn
-// the event's monsters still standing fade away.
+// Twenty minutes when the woods turns against everyone in it, every two hours on the hour (even hours of UTC), or
+// when somebody has the Woods Hermit call it (S_Bells). The woods goes dark and its music changes. More of its Ghost
+// and Undead monsters rise, Grave Spores and Forest Wraiths come over from the Hangman's Grove, Pumpkin Wraiths walk
+// in packs of five, and a procession of eight Mourning Spirits walks the Horseman's loop: laying them all to rest
+// raises a Spirit Chest. Monsters give 25% more base EXP and drop their items 25% more often, every 50 kills earn a
+// Witching Hour Token, and the scares come every minute. At dawn the event's monsters still standing fade away.
 -	script	WitchingHour	-1,{
 OnInit:
 	.Map$ = "a1_fild04";
@@ -315,20 +366,24 @@ OnInit:
 	setarray .Deep, 31109, 200, 222, 74, 20, 31110, 202, 134, 76, 20, 31111, 285, 140, 20, 20;
 	.WraithPacks = 4;
 	.Spirits = 8;
-	.Next = gettimetick(2) + rand(10800, 14400);
+	.Every = 7200;
+	.Turn = gettimetick(2) / .Every;
 	initnpctimer;
-	end;
-
-OnClock0000:
-	callsub S_Start;
 	end;
 
 OnTimer2000:
 	.@now = gettimetick(2);
-	if (!.Active && .@now >= .Next)
-		callsub S_Start;
-	else if (.Active && .@now >= .End)
+	if (.Active && .@now >= .End)
 		callsub S_End;
+	if (.@now / .Every != .Turn) {
+		.Turn = .@now / .Every;
+		.Warned = .Called = false;
+		callsub S_Start;
+	} else if (!.Warned && !.Active && .Every - .@now % .Every <= 300) {
+		.Warned = true;
+		mapannounce .Map$, "The candles all lean toward the old chapel. Its bells will toll in five minutes.", bc_map,
+			0xB0A0FF;
+	}
 	if (.Active)
 		callsub S_Procession;
 	if (.ChestUntil && .@now >= .ChestUntil) {
@@ -340,6 +395,12 @@ OnTimer2000:
 		viewpointmap .Map$, 1, .@x, .@y, 90, 0xB0A0FF;
 	}
 	initnpctimer;
+	end;
+
+// OnCall: somebody has paid the Woods Hermit for an early one.
+OnCall:
+	.Called = true;
+	callsub S_Start;
 	end;
 
 OnNPCKillEvent:
@@ -371,7 +432,6 @@ S_Start:
 		return;
 	.Active = 1;
 	.End = gettimetick(2) + .Duration;
-	.Next = gettimetick(2) + rand(10800, 14400);
 	mapannounce .Map$, "The bells of the old chapel toll. The Witching Hour begins.", bc_map, 0xB0A0FF;
 	setmapflag .Map$, MF_DARK;
 	setmapflag .Map$, MF_BEXP, 125;

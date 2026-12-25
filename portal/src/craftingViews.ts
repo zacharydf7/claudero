@@ -2,16 +2,17 @@ import { html, raw } from "hono/html";
 import { lookPicture, optionText, slotCards, slotName, slotOrder } from "./accountViews.ts";
 import {
   catalystGroup, catalystKey, catalystThirds, craftChoices, craftedRange, dropRange, ELEMENTS, entryBonuses, fuseChoices,
-  gearStepName, haveIn, isTrade, materialGroups, materialIds, POOLS, poolShares, craftTrade, ownEffects, pullCost,
-  refinedOption, refineGain, refinerGoods, refineTry, reviewGear, salvageAll, salvageYield, tierStones, uniqueRank,
-  type TradeKind,
+  gearStepName, haveIn, isTrade, materialGroups, materialIds, originalOf, POOLS, poolShares, craftTrade, ownEffects,
+  pullCost, refinedOption, refineGain, refinerGoods, refineTry, reviewGear, salvageAll, salvageYield, tierStones,
+  uniqueRank, type TradeKind,
   type AffixFamily, type CatalystChoice, type CraftChoices, type CraftingData, type CraftOffer, type EffectPart,
-  type FuseChoices, type FusePlace, type FuseSource, type GearReview, reforgeReview, type ReforgeReview,
+  effectText, type FuseChoices, type FusePlace, type FuseSource, type GearEffect, type GearReview, gearTotals,
+  reforgeReview, type ReforgeReview, type Wearer,
 } from "./crafting.ts";
 import { BANDS } from "./calc/benchmark.ts";
 import { MARKS, MARKS_SOURCES, type MarksSource, savedMarks } from "./calc/marks.ts";
 import { savedMaterials } from "./calc/pace.ts";
-import type { Database } from "./database.ts";
+import type { Database, DbItem } from "./database.ts";
 import { facts, holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
 import { meter } from "./journalViews.ts";
 import { jobName } from "./jobs.ts";
@@ -74,20 +75,24 @@ const STYLE = `
   .doll label, .doll .slot { width: 3rem; height: 3rem; margin: 0; padding: 0; justify-content: center;
     display: flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; }
   .doll .slot { border-style: dashed; color: var(--muted); }
+  .gear-totals { margin-top: 1rem; }
+  ul.totals { list-style: none; margin: 0 0 .6rem; padding: 0; columns: 15rem; }
   @media (max-width: 1000px) { .bench, .bench-cols { grid-template-columns: 1fr; } }
 `;
 
 // The paper doll's slots (rAthena's EQP_ bits), down its left side and then its right, around the character as the
 // game's equipment window places them.
 const DOLL_SIDES = [[0x100, 0x200, 0x1, 0x2, 0x8], [0x4, 0x10, 0x20, 0x40, 0x80]];
+// The same for its shadow gear tab.
+const SHADOW_SIDES = [[0x20000, 0x40000, 0x10000], [0x80000, 0x100000, 0x200000]];
+const BOTH_HANDS = 0x22;
 
-// Keeps the List or Paper doll view picked across the page's reloads, which every job sends: the server never sees
-// the switch. Without scripts the page opens on the list.
+// Keeps the List or Paper doll view and the doll's tab picked across the page's reloads, which every job sends: the
+// server never sees the switches. Without scripts the page opens on the list.
 const EQUIP_VIEW_SCRIPT = `(() => {
-  const doll = document.getElementById("equip-doll");
-  if (localStorage.getItem("equipView") === doll.id) doll.checked = true;
-  for (const id of ["equip-list", "equip-doll"]) {
-    document.getElementById(id).addEventListener("change", () => localStorage.setItem("equipView", id));
+  for (const [key, ids] of [["equipView", ["equip-list", "equip-doll"]], ["dollView", ["doll-gear", "doll-shadow"]]]) {
+    if (localStorage.getItem(key) === ids[1]) document.getElementById(ids[1]).checked = true;
+    for (const id of ids) document.getElementById(id).addEventListener("change", () => localStorage.setItem(key, id));
   }
 })();`;
 
@@ -340,13 +345,42 @@ function optionLine(data: CraftingData, db: Database, review: GearReview, option
 }
 
 /** An own effect's text (ownEffects), each amount refining raises shown refined with what refining adds. */
-const effectLine = (parts: EffectPart[], source: string) => parts.map((part) => typeof part === "string" ? part
-  : html`${part.amount > 0 ? "+" : ""}${part.amount}${part.percent ? "%" : ""}${refineShare(part.gain,
-    part.percent, source)}`);
+const effectLine = ({ when, parts }: GearEffect, source: string) => [when, ...parts.map((part) =>
+  typeof part === "string" ? part : html`${part.amount > 0 ? "+" : ""}${part.amount}${part.percent ? "%" : ""}${
+    refineShare(part.gain, part.percent, source)}`)];
+
+/** A worn item's own effects, and its cards', which go by the item's refine. */
+const stackEffects = (data: CraftingData, db: Database, stack: ItemStack, scale: number, wearer: Wearer) =>
+  [db.item.get(stack.itemId)].flatMap((item) => item ? ownEffects(data, item, scale, stack.refine, wearer) : []);
+const cardEffects = (data: CraftingData, card: DbItem, stack: ItemStack, wearer: Wearer) =>
+  ownEffects(data, card, 0, stack.refine, wearer);
+
+/** Everything the worn gear gives, added up: its rolled bonuses, its own effects and its cards', and under those what
+ * can't be added up, with the piece it's from. */
+function totalsPane(data: CraftingData, db: Database, worn: ItemStack[], reviews: GearReview[], wearer: Wearer) {
+  const { totals, others } = gearTotals(worn.flatMap((stack, i) => {
+    const { bonuses, corruption, rolledScale, scale } = reviews[i];
+    const rolled = [...bonuses.map(({ option, value }) => [option, value]), ...corruption ? [corruption] : []];
+    return [
+      ...rolled.map(([option, value]) => ({ when: "", on: true,
+        parts: [optionText(db, option, refinedOption(data, rolledScale, option, value))] })),
+      ...stackEffects(data, db, stack, scale, wearer),
+      ...slotCards(stack).flatMap((id) => db.item.get(id) ?? [])
+        .flatMap((card) => cardEffects(data, card, stack, wearer)),
+    ].map((effect): [string, GearEffect] => [itemName(db, stack.itemId), effect]);
+  }));
+  return totals.length + others.length ? html`<details class="gear-totals"><summary>Bonuses from everything you're
+    wearing, added up</summary><p class="muted">Each piece's bonuses at their refined values, plus its cards' and any set
+      bonuses. Effects that can't be added up, such as chances, are listed at the end with the piece they come from. The
+      gear's own ATK, MATK and DEF aren't included.</p>
+    <ul class="totals">${totals.map((text) => html`<li>${text}</li>`)}</ul>
+    <ul class="bonus-list">${others.map(([from, text]) => html`<li><span>${text} <span class="muted">(${from})</span>
+      </span></li>`)}</ul></details>` : "";
+}
 
 /** The workbench's item column: a worn item's tags, its bonuses against the best a shard rolls (refined, with what
  * refining adds), its own effects, its cards and facts. */
-function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: GearReview) {
+function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: GearReview, wearer: Wearer) {
   const item = db.item.get(stack.itemId);
   const quality = bonusQuality(review);
   const tier = review.rolls === review.tier ? `Tier ${review.tier}`
@@ -356,13 +390,14 @@ function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: Ge
     review.rank ? `Rank ${review.rank}` : null].filter(Boolean);
   const cards = slotCards(stack).flatMap((id) => db.item.get(id) ?? []);
   const slots = item?.slots ?? 0;
-  const effects = item ? ownEffects(data, item, review.scale) : [];
+  const effects = stackEffects(data, db, stack, review.scale, wearer);
   const source = gainSource(stack, review.rank);
   return html`<section class="bench-item">
     <div class="bench-title">${item ? itemIcon(item) : ""}<div><h3>${stack.refine ? `+${stack.refine} ` : ""}${item
       ? itemLink(item) : `Item ${stack.itemId}`}</h3>
       <p class="tags">${tags.map((tag) => html`<span class="tag">${tag}</span>`)}</p></div></div>
-    <div class="row"><h4>Current bonuses</h4>${quality ? html`<span class="tag">Bonus quality: ${quality}</span>` : ""}
+    <div class="row"><h4>Rolled and fused bonuses</h4>${quality ? html`<span class="tag">Bonus quality: ${
+      quality}</span>` : ""}
     </div>
     ${review.bonuses.length || review.corruption ? html`<ul class="bonus-list">${review.bonuses.map(({ option, value,
       best }, i) => html`<li><span>${optionLine(data, db, review, option, value, source)}${i === stack.moved
@@ -371,11 +406,13 @@ function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: Ge
         `${count(value)} of the ${count(best)} a shard can roll`)}`}</li>`)}
       ${review.corruption ? html`<li class="down">${optionLine(data, db, review, ...review.corruption,
         source)}</li>` : ""}</ul>`
-      : html`<p class="muted">No bonuses yet.</p>`}
-    ${effects.length ? html`<h4>Built-in effects</h4><ul class="bonus-list">${effects.map((parts) =>
-      html`<li><span>${effectLine(parts, source)}</span></li>`)}</ul>` : ""}
+      : html`<p class="muted">No rolled or fused bonuses.</p>`}
+    ${effects.length ? html`<h4>Built-in effects</h4><ul class="bonus-list">${effects.map((effect) =>
+      html`<li><span${effect.on ? "" : raw(' class="muted"')}>${effectLine(effect, source)}${effect.on ? ""
+        : " (not yet)"}</span></li>`)}</ul>` : ""}
     ${slots ? html`<h4>Card slots (${cards.length} of ${slots})</h4><ul class="bench-cards">${cards.map((card) =>
-      html`<li>${itemIcon(card)} ${itemLink(card)}</li>`)}${Array.from({ length: Math.max(0, slots - cards.length) },
+      html`<li>${itemIcon(card)} ${itemLink(card)} <span class="muted">${cardEffects(data, card, stack, wearer)
+        .map((effect) => `${effectText(effect)}${effect.on ? "" : " (not yet)"}`).join(", ")}</span></li>`)}${Array.from({ length: Math.max(0, slots - cards.length) },
       () => html`<li class="muted">Empty slot</li>`)}</ul>` : ""}
     ${facts([["Refine bonus", refineGain(data, db, stack.itemId, stack.refine)],
       ["Refine limit", item?.refineable ? `+${data.refine.chance.length - 1}` : "Can't be refined"],
@@ -694,8 +731,7 @@ function jobs(data: CraftingData, db: Database, stack: ItemStack, character: Acc
  * showing. Gives the pane and its jobs' radio IDs. */
 function benchPane(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
   inventory: ItemStack[], have: (id: number) => number, fails: number, forge: ForgeState,
-  rank: number, job: string | null) {
-  const review = reviewGear(data, db, stack, character.baseLevel, rank);
+  review: GearReview, job: string | null, wearer: Wearer) {
   const list = jobs(data, db, stack, character, inventory, have, review, fails, forge);
   const group = `job-${stack.equip}`;
   const on = list.find(({ key }) => key === job) ?? list[0];
@@ -706,7 +742,7 @@ function benchPane(data: CraftingData, db: Database, stack: ItemStack, character
   return {
     ids: list.map(({ key }) => `${group}-${key}`),
     pane: html`<div class="pane" id="gear-${stack.equip}-pane"><div class="bench-cols">${itemPane(data, db, stack,
-      review)}
+      review, wearer)}
       <section class="bench-jobs"><h3>Choose a job</h3>
         ${list.length ? html`${list.map((j) => switchInput(group, `${group}-${j.key}`, j === on))}
           <div class="tiles">${list.map((j) => html`<label for="${group}-${j.key}">${icon(j.icon)}
@@ -736,10 +772,17 @@ function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsen
     .sort((a, b) => slotOrder(a.equip) - slotOrder(b.equip));
   const on = worn.find((stack) => stack.equip === view.gear) ?? worn[0];
   const have = character ? haveIn(holdings, character) : () => 0;
-  const panes = character ? worn.map((stack) => benchPane(data, db, stack, character, inventory, have,
-    arsenal.fails.get(stack.uniqueId) ?? 0, arsenal.forge, uniqueRank(data, arsenal.ranks, stack.itemId),
-    stack === on ? view.job : null)) : [];
-  const ids = ["equip-list", "equip-doll", ...worn.map((stack) => `gear-${stack.equip}`),
+  const reviews = character ? worn.map((stack) => reviewGear(data, db, stack, character.baseLevel,
+    uniqueRank(data, arsenal.ranks, stack.itemId))) : [];
+  const wearer: Wearer = { level: character?.baseLevel ?? 0,
+    stats: [...character?.stats ?? [], ...character?.traits ?? []],
+    worn: worn.flatMap((stack) => {
+      const item = db.item.get(originalOf(data, stack.itemId));
+      return item ? [{ item, bothHands: (stack.equip & BOTH_HANDS) === BOTH_HANDS }] : [];
+    }) };
+  const panes = character ? worn.map((stack, i) => benchPane(data, db, stack, character, inventory, have,
+    arsenal.fails.get(stack.uniqueId) ?? 0, arsenal.forge, reviews[i], stack === on ? view.job : null, wearer)) : [];
+  const ids = ["equip-list", "equip-doll", "doll-gear", "doll-shadow", ...worn.map((stack) => `gear-${stack.equip}`),
     ...panes.flatMap((pane) => pane.ids)];
   // A doll slot picks what's worn there, as the list does; an item that fills two slots shows in both.
   const dollSlot = (bit: number) => {
@@ -750,6 +793,8 @@ function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsen
       class="visually-hidden">${text}</span></label>` : html`<span class="slot" title="${text}"><span
       class="visually-hidden">${text}</span></span>`}</li>`;
   };
+  const doll = (sides: number[][]) => html`<div class="doll">${sides.map((side, i) => html`${i && character
+    ? html`<div>${lookPicture(arsenal.looks, character)}</div>` : ""}<ul>${side.map(dollSlot)}</ul>`)}</div>`;
   return html`<div class="card" id="arsenal"><h2>Workbench</h2>
     ${characters.length ? html`<nav class="journal-filters" aria-label="Character">${characters.map((ch) =>
       html`<a href="${`/crafting?char=${ch.charId}&${pickQuery(pick)}#arsenal`}"${ch.charId === character?.charId
@@ -763,17 +808,21 @@ function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsen
           <div class="bench-list"><h3>Equipment</h3>
             <div class="tiles tab-strip equip-strip"><label for="equip-list">List</label><label
               for="equip-doll">Paper doll</label></div>
-            <ul class="pane" id="equip-list-pane">${worn.map((stack) => {
+            <ul class="pane" id="equip-list-pane">${worn.map((stack, i) => {
             const item = db.item.get(stack.itemId);
-            const review = reviewGear(data, db, stack, character.baseLevel);
+            const review = reviews[i];
             return html`<li><label for="gear-${stack.equip}">${item ? itemIcon(item) : ""}<span><strong>${wornName(db,
               stack)}</strong><span class="muted">${slotName(stack.equip)} · ${review.fixed ? "Set power"
               : `Tier ${review.tier}`}</span></span></label></li>`;
           })}</ul>
-            <div class="pane" id="equip-doll-pane"><div class="doll">${DOLL_SIDES.map((side, i) => html`${i
-              ? html`<div>${lookPicture(arsenal.looks, character)}</div>` : ""}<ul>${side.map(dollSlot)}</ul>`)}</div>
-            </div></div>
+            <div class="pane" id="equip-doll-pane">${switchInput("doll", "doll-gear", true)}${switchInput("doll",
+              "doll-shadow", false)}
+              <div class="tiles tab-strip equip-strip"><label for="doll-gear">General</label><label
+                for="doll-shadow">Shadow</label></div>
+              <div><div class="pane" id="doll-gear-pane">${doll(DOLL_SIDES)}</div>
+                <div class="pane" id="doll-shadow-pane">${doll(SHADOW_SIDES)}</div></div></div></div>
           <div class="bench-panes">${panes.map((pane) => pane.pane)}</div></div>
+        ${totalsPane(data, db, worn, reviews, wearer)}
         <script>${raw(EQUIP_VIEW_SCRIPT)}</script>`
       : html`<p class="muted">${character.name} isn't wearing anything the Artisan works on.</p>` : ""}
   </div>`;

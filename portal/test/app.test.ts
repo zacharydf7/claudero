@@ -949,7 +949,7 @@ test("crafting_ShouldPlaceTheWornGearAroundTheCharacter_WhenGivenThePaperDoll", 
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];
   // A +4 Knife held in both hands and a helm worn as upper and middle headgear: each fills two of the doll's slots.
   store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 0x22, refine: 4 },
-    { ...STACK, itemId: 2101, equip: 0x300 }]);
+    { ...STACK, itemId: 2101, equip: 0x300 }, { ...STACK, itemId: 62047, equip: 0x10000 }]);
   const body = await (await get("/crafting", await signIn())).text();
   // The list shows first; the doll is a second view of the same picks.
   assert.match(body, /id="equip-list" checked>/);
@@ -961,7 +961,21 @@ test("crafting_ShouldPlaceTheWornGearAroundTheCharacter_WhenGivenThePaperDoll", 
     .map((m) => `${m[1] ?? "empty"} ${m[2]}`), ["gear-768 Upper headgear: item 2101",
     "gear-768 Middle headgear: item 2101", "empty Lower headgear: nothing", "gear-34 Weapon: +4 Knife",
     "empty Accessory: nothing", "empty Garment: nothing", "empty Armor: nothing", "gear-34 Shield: +4 Knife",
-    "empty Footgear: nothing", "empty Accessory: nothing"]);
+    "empty Footgear: nothing", "empty Accessory: nothing", "empty Shadow weapon: nothing",
+    "empty Shadow shield: nothing", "gear-65536 Shadow armor: Warcry Shadow Armor", "empty Shadow footgear: nothing",
+    "empty Shadow accessory: nothing", "empty Shadow accessory: nothing"]);
+  assert.match(doll, /<label for="doll-gear">General<\/label><label\s+for="doll-shadow">Shadow<\/label>/);
+  assert.match(body, /#doll-shadow:checked ~ \* #doll-shadow-pane \{ display: block; \}/);
+});
+
+test("crafting_ShouldAddUpWhatTheGearGives_WhenGivenWornGear", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 61010, equip: 2, refine: 4, options: [[1, 100], [9, 5]] },
+    { ...STACK, itemId: 1201, equip: 0x20, options: [[1, 60]] }]);
+  const body = await (await get("/crafting", await signIn())).text();
+  assert.match(body, /<ul class="totals"><li>Max HP \+200<\/li><li>Max HP \+7%<\/li><\/ul>/);
+  assert.match(body, /<li><span>Knocks the wind out of anyone <span class="muted">\([^)]+\)<\/span>/);
 });
 
 test("crafting_ShouldSayWhyNoShardTakes_WhenGivenACorruptedItem", async () => {

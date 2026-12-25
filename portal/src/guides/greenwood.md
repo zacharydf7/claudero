@@ -40,6 +40,10 @@ The Tinker, a little north of the gate, makes six pieces of gear from the road's
 - **Tusk Pendant:** a Tusker's Tusk and 10 Piglet Bristles.
 - **Briar Shawl:** 2 Briar Silk and 20 Nettle Stingers.
 
+The Tinker's menu, like every crafter's and the Hatter's, adds "(made before)" to gear your account has already had made.
+The game didn't always keep track, so a piece with no record says "(you have one)" instead if there's one in your bag or
+you're wearing it.
+
 ## Road events
 
 - **Highwayman Ambush:** every 20 to 30 minutes you spend on the road, three Highwaymen jump you and steal a few zeny

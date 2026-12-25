@@ -635,19 +635,19 @@ to the next, so a new player always knows where to go and never has to look up a
   west entrance makes four more uniques from the materials and the King's shards, and sells the candles, tonics and
   wards. Arrow Crafting turns Cursed Bark and the five materials into arrows. Every few minutes the woods scares whoever
   is in it: whispers, a ghost that's gone in a blink, a lost girl who turns into a Weeping Maiden, footsteps, a chest
-  that bites, or a candle path that sometimes ends at a cache. At midnight and at a random time every 3 to 4 hours, the
-  20-minute Witching Hour darkens the woods and changes its music, doubles its Ghost and Undead monsters and sends a
-  procession of Mourning Spirits along the Horseman's loop; the last spirit to fall leaves a Spirit Chest. During it,
-  monsters give 25% more base EXP and drop items 25% more often, and every 50 kills earn a token that the hermit trades
-  for a Silver Chest Key or a costume Witch's Hat. Graves, a broken wagon and the old chapel's ruins in the King's
-  clearing dress the map. Six side quests (#201) end some of the woods' ghost stories: the Weeping Mother by the chapel
-  wants her child's keepsakes from the Weeping Maidens (and the lost girl stops appearing to that account), a
-  woodcutter's ghost wants his axe back and the willows cleared from his cabin, the hermit asks players to follow the
-  candles from five marked places (the Lantern of the Lost then costs half), a ghost-hunter at the south entrance wants
-  five Lantern Ghosts and a Possessed elite beaten after all its Wisps, a stablehand at the north entrance wants the
-  Horseman beaten while the bells toll, in a Witching Hour or when the player pulls the old bell rope (the Rider's Spur
-  is faster in the woods only), and a farmer at the east entrance wants 15 gourds back from the Pumpkin Wraiths and
-  Jack-o'-Lurkers.
+  that bites, or a candle path that sometimes ends at a cache. Every two hours, or when somebody pays the hermit to
+  ring the bells early, once in between (#264), the 20-minute Witching Hour darkens the woods and changes its music,
+  doubles its Ghost and Undead monsters and sends a procession of Mourning Spirits along the Horseman's loop; the last
+  spirit to fall leaves a Spirit Chest. During it, monsters give 25% more base EXP and drop items 25% more often, and
+  every 50 kills earn a token that the hermit trades for a Silver Chest Key or a costume Witch's Hat. Graves, a broken
+  wagon and the old chapel's ruins in the King's clearing dress the map. Six side quests (#201) end some of the woods'
+  ghost stories: the Weeping Mother by the chapel wants her child's keepsakes from the Weeping Maidens (and the lost
+  girl stops appearing to that account), a woodcutter's ghost wants his axe back and the willows cleared from his
+  cabin, the hermit asks players to follow the candles from five marked places (the Lantern of the Lost then costs
+  half), a ghost-hunter at the south entrance wants five Lantern Ghosts and a Possessed elite beaten after all its
+  Wisps, a stablehand at the north entrance wants the Horseman beaten while the bells toll, in a Witching Hour or when
+  the player pulls the old bell rope (the Rider's Spur is faster in the woods only), and a farmer at the east entrance
+  wants 15 gourds back from the Pumpkin Wraiths and Jack-o'-Lurkers.
 - The Moonlit Hollows' first floor (levels 22 to 26, #203), a flooded cave past the Haunted Woods, has five monsters of
   its own: Moon Jellies, which slow their prey; Silt Crabs, which hide in the silt until a Moon Jelly dies within 5
   cells of them; Ink Squids, which blind; Mire Kappas, which curse and every 15 seconds of a fight stop to bow for 3

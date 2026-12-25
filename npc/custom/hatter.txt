@@ -50,7 +50,8 @@ OnTalk:
 		}
 		.@hats[.@n] = .@i;
 		.@n++;
-		.@menu$ += getitemname(.Hats[.@i]) + (checkquest(.Quest + .@i) >= 0 ? ", tracked" : "") + ":";
+		.@mark$ = checkquest(.Quest + .@i) >= 0 ? ", tracked" : F_CraftMark(.Hats[.@i]);
+		.@menu$ += getitemname(.Hats[.@i]) + .@mark$ + ":";
 	}
 	.@i = select(.@menu$ + "Never mind") - 1;
 	if (.@i == .@n)
@@ -92,6 +93,7 @@ OnTalk:
 	if (.@tracked)
 		erasequest .Quest + .@i;
 	getitem .Hats[.@i], 1;
+	#Crafted[.Hats[.@i]] = true;
 	mes "There you are. Wear it well.";
 	close;
 
