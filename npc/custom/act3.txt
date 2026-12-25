@@ -410,16 +410,16 @@ a3_cove,80,70	boss_monster	Captain Saltbones	31020,1,1200000,600000
 // the last two in the east, around the Wreckmonger. The rest is in shipgraveyard.txt.
 a3_wreck,0,0	monster	Cove Otter	31312,12
 a3_wreck,0,0	monster	Bilge Squatter	31313,10
-a3_wreck,31,37,9,7	monster	Cove Otter	31312,2,3000
-a3_wreck,31,37,9,7	monster	Bilge Squatter	31313,2,3000
-a3_wreck,105,37,9,7	monster	Cove Otter	31312,2,3000
-a3_wreck,105,37,9,7	monster	Bilge Squatter	31313,2,3000
-a3_wreck,33,111,7,5	monster	Cove Otter	31312,1,3000
-a3_wreck,33,111,7,5	monster	Bilge Squatter	31313,2,3000
-a3_wreck,104,111,6,4	monster	Cove Otter	31312,2,3000
-a3_wreck,104,111,6,4	monster	Bilge Squatter	31313,1,3000
-a3_wreck,22,165,4,4	monster	Cove Otter	31312,1,3000
-a3_wreck,22,165,4,4	monster	Bilge Squatter	31313,1,3000
+a3_wreck,31,37,9,7	monster	Cove Otter	31312,2,1500,3000
+a3_wreck,31,37,9,7	monster	Bilge Squatter	31313,2,1500,3000
+a3_wreck,105,37,9,7	monster	Cove Otter	31312,2,1500,3000
+a3_wreck,105,37,9,7	monster	Bilge Squatter	31313,2,1500,3000
+a3_wreck,33,111,7,5	monster	Cove Otter	31312,1,1500,3000
+a3_wreck,33,111,7,5	monster	Bilge Squatter	31313,2,1500,3000
+a3_wreck,104,111,6,4	monster	Cove Otter	31312,2,1500,3000
+a3_wreck,104,111,6,4	monster	Bilge Squatter	31313,1,1500,3000
+a3_wreck,22,165,4,4	monster	Cove Otter	31312,1,1500,3000
+a3_wreck,22,165,4,4	monster	Bilge Squatter	31313,1,1500,3000
 a3_wreck,69,113,7,12	monster	Brine Whelp	31322,5,10000,30000
 a3_wreck,69,162,20,21	monster	Brine Whelp	31322,9,10000,30000
 a3_wreck,155,140,12,25	monster	Tidewrack Lurker	31306,5,20000,40000

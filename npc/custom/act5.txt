@@ -262,14 +262,14 @@ a5_dun04,48,52,4,8	boss_monster	Valkyrie Queen	31055,1,300000,150000
 // come in packs, Skymares hold the open grass and Brinkhorn Rams the rims, and Updraft Herons shoot from the high
 // ground. Driftpetal Moths hang around where the flights land. Everything attacks on sight, except on the rest island,
 // which has nothing on it.
-a5_isles,155,95,28,27	monster	Cloudmane Cub	31604,12
-a5_isles,222,52,18,12	monster	Cloudmane Cub	31604,4
-a5_isles,88,115,18,30	monster	Cloudmane Cub	31604,8
-a5_isles,138,160,20,18	monster	Cloudmane Cub	31604,3
-a5_isles,95,187,14,12	monster	Cloudmane Cub	31604,4
-a5_isles,65,232,25,8	monster	Cloudmane Cub	31604,3
-a5_isles,190,215,35,20	monster	Cloudmane Cub	31604,8
-a5_isles,212,108,12,14	monster	Cloudmane Cub	31604,3
+a5_isles,155,95,28,27	monster	Cloudmane Cub	31604,12,10000,5000
+a5_isles,222,52,18,12	monster	Cloudmane Cub	31604,4,10000,5000
+a5_isles,88,115,18,30	monster	Cloudmane Cub	31604,8,10000,5000
+a5_isles,138,160,20,18	monster	Cloudmane Cub	31604,3,10000,5000
+a5_isles,95,187,14,12	monster	Cloudmane Cub	31604,4,10000,5000
+a5_isles,65,232,25,8	monster	Cloudmane Cub	31604,3,10000,5000
+a5_isles,190,215,35,20	monster	Cloudmane Cub	31604,8,10000,5000
+a5_isles,212,108,12,14	monster	Cloudmane Cub	31604,3,10000,5000
 a5_isles,119,57,3,3	monster	Driftpetal Moth	31605,5,45000,15000
 a5_isles,56,124,3,3	monster	Driftpetal Moth	31605,5,45000,15000
 a5_isles,58,154,3,3	monster	Driftpetal Moth	31605,5,45000,15000
@@ -295,14 +295,14 @@ a5_isles,194,227,0,0	boss_monster	The Unmoored	31609,1,1200000,300000
 // Cloudbreak Coil (165-169): the giants and the wardens (cloudbreak_coil.txt). The giants hold the maze in the west,
 // the stairs and the pass's middle, and the wardens its southern road and its east. They meet in the west gallery, on
 // the round island and along the long terrace. Hollowhorn waits in his ring in the northeast.
-a5_coil,95,325,22,8	monster	Skerry Ogre	31611,8
-a5_coil,120,262,8,24	monster	Skerry Ogre	31611,8
-a5_coil,88,210,18,18	monster	Skerry Ogre	31611,6
-a5_coil,73,145,9,40	monster	Skerry Ogre	31611,6
-a5_coil,135,148,28,10	monster	Skerry Ogre	31611,4
-a5_coil,92,150,8,32	monster	Skerry Ogre	31611,3
-a5_coil,150,192,45,8	monster	Skerry Ogre	31611,3
-a5_coil,250,215,14,12	monster	Skerry Ogre	31611,2
+a5_coil,95,325,22,8	monster	Skerry Ogre	31611,8,10000,5000
+a5_coil,120,262,8,24	monster	Skerry Ogre	31611,8,10000,5000
+a5_coil,88,210,18,18	monster	Skerry Ogre	31611,6,10000,5000
+a5_coil,73,145,9,40	monster	Skerry Ogre	31611,6,10000,5000
+a5_coil,135,148,28,10	monster	Skerry Ogre	31611,4,10000,5000
+a5_coil,92,150,8,32	monster	Skerry Ogre	31611,3,10000,5000
+a5_coil,150,192,45,8	monster	Skerry Ogre	31611,3,10000,5000
+a5_coil,250,215,14,12	monster	Skerry Ogre	31611,2,10000,5000
 a5_coil,73,290,29,8	monster	Screeborer	31613,5,20000,10000
 a5_coil,73,250,29,8	monster	Screeborer	31613,5,20000,10000
 a5_coil,120,262,8,24	monster	Screeborer	31613,3,20000,10000
@@ -316,13 +316,13 @@ a5_coil,135,148,28,10	monster	Riven Jotun	31615,1,25000,10000
 a5_coil,150,192,45,8	monster	Riven Jotun	31615,2,25000,10000
 a5_coil,250,215,14,12	monster	Riven Jotun	31615,2,25000,10000
 a5_coil,252,342,20,12	monster	Riven Jotun	31615,2,25000,10000
-a5_coil,73,145,9,40	monster	Boltfeather	31610,8
-a5_coil,130,82,30,10	monster	Boltfeather	31610,10
-a5_coil,185,130,14,38	monster	Boltfeather	31610,8
-a5_coil,135,148,28,10	monster	Boltfeather	31610,5
-a5_coil,92,150,8,32	monster	Boltfeather	31610,4
-a5_coil,150,192,45,8	monster	Boltfeather	31610,4
-a5_coil,252,342,20,12	monster	Boltfeather	31610,3
+a5_coil,73,145,9,40	monster	Boltfeather	31610,8,10000,5000
+a5_coil,130,82,30,10	monster	Boltfeather	31610,10,10000,5000
+a5_coil,185,130,14,38	monster	Boltfeather	31610,8,10000,5000
+a5_coil,135,148,28,10	monster	Boltfeather	31610,5,10000,5000
+a5_coil,92,150,8,32	monster	Boltfeather	31610,4,10000,5000
+a5_coil,150,192,45,8	monster	Boltfeather	31610,4,10000,5000
+a5_coil,252,342,20,12	monster	Boltfeather	31610,3,10000,5000
 a5_coil,130,82,30,10	monster	Storm Scrivener	31612,3,20000,10000
 a5_coil,185,130,14,38	monster	Storm Scrivener	31612,3,20000,10000
 a5_coil,135,148,28,10	monster	Storm Scrivener	31612,2,20000,10000
@@ -345,17 +345,17 @@ a5_coil,252,284,0,0	boss_monster	Hollowhorn	31616,1,1200000,300000
 // threes everywhere, Glimmerdrifts drift through the west, and one Hoarhorn stands at each narrow place, where whatever
 // slides ends up against it. Snowbell Anglers hang over the water in the south, and the Avalanche Apes, too heavy to
 // slide, hold the glacial basin. The Coldest Guest sits at the far end of the lake.
-a5_rime,240,262,10,14	monster	Frostfoal	31617,5
-a5_rime,212,258,7,12	monster	Frostfoal	31617,3
-a5_rime,176,240,8,12	monster	Frostfoal	31617,4
-a5_rime,150,262,20,12	monster	Frostfoal	31617,5
-a5_rime,135,225,14,12	monster	Frostfoal	31617,4
-a5_rime,142,192,6,20	monster	Frostfoal	31617,4
-a5_rime,228,200,10,16	monster	Frostfoal	31617,4
-a5_rime,212,165,8,14	monster	Frostfoal	31617,4
-a5_rime,120,110,20,10	monster	Frostfoal	31617,4
-a5_rime,175,80,25,8	monster	Frostfoal	31617,4
-a5_rime,80,225,18,12	monster	Frostfoal	31617,4
+a5_rime,240,262,10,14	monster	Frostfoal	31617,5,10000,5000
+a5_rime,212,258,7,12	monster	Frostfoal	31617,3,10000,5000
+a5_rime,176,240,8,12	monster	Frostfoal	31617,4,10000,5000
+a5_rime,150,262,20,12	monster	Frostfoal	31617,5,10000,5000
+a5_rime,135,225,14,12	monster	Frostfoal	31617,4,10000,5000
+a5_rime,142,192,6,20	monster	Frostfoal	31617,4,10000,5000
+a5_rime,228,200,10,16	monster	Frostfoal	31617,4,10000,5000
+a5_rime,212,165,8,14	monster	Frostfoal	31617,4,10000,5000
+a5_rime,120,110,20,10	monster	Frostfoal	31617,4,10000,5000
+a5_rime,175,80,25,8	monster	Frostfoal	31617,4,10000,5000
+a5_rime,80,225,18,12	monster	Frostfoal	31617,4,10000,5000
 a5_rime,60,240,12,22	monster	Glimmerdrift	31618,6,12000,8000
 a5_rime,95,270,14,14	monster	Glimmerdrift	31618,6,12000,8000
 a5_rime,103,235,6,20	monster	Glimmerdrift	31618,4,12000,8000
@@ -448,20 +448,20 @@ a5_vault01,139,145,0,0	boss_monster	The Armsbearer	31628,1,1500000,300000
 // Allfather's Vault F2 (180-185): four courts and the bridges between them (vault_orders.txt). Dying Stars and Hearsay
 // Ravens are everywhere, Unread Fates and a few Runewheels keep the courts, and Oathfangs the bridges' ends and the last
 // two courts. All five kinds live in every court, so no order means a long walk. The garden and the summit are empty.
-a5_vault02,62,247,12,13	monster	Dying Star	31629,5
-a5_vault02,62,265,28,10	monster	Dying Star	31629,5
-a5_vault02,62,215,28,8	monster	Dying Star	31629,4
-a5_vault02,36,240,4,28	monster	Dying Star	31629,2
-a5_vault02,140,253,60,3	monster	Dying Star	31629,5
-a5_vault02,252,232,12,12	monster	Dying Star	31629,3
-a5_vault02,215,235,8,24	monster	Dying Star	31629,4
-a5_vault02,245,256,20,4	monster	Dying Star	31629,2
-a5_vault02,258,160,3,40	monster	Dying Star	31629,3
-a5_vault02,236,72,12,12	monster	Dying Star	31629,3
-a5_vault02,235,46,28,4	monster	Dying Star	31629,3
-a5_vault02,150,65,54,3	monster	Dying Star	31629,3
-a5_vault02,62,104,12,12	monster	Dying Star	31629,3
-a5_vault02,62,65,28,7	monster	Dying Star	31629,3
+a5_vault02,62,247,12,13	monster	Dying Star	31629,5,10000,5000
+a5_vault02,62,265,28,10	monster	Dying Star	31629,5,10000,5000
+a5_vault02,62,215,28,8	monster	Dying Star	31629,4,10000,5000
+a5_vault02,36,240,4,28	monster	Dying Star	31629,2,10000,5000
+a5_vault02,140,253,60,3	monster	Dying Star	31629,5,10000,5000
+a5_vault02,252,232,12,12	monster	Dying Star	31629,3,10000,5000
+a5_vault02,215,235,8,24	monster	Dying Star	31629,4,10000,5000
+a5_vault02,245,256,20,4	monster	Dying Star	31629,2,10000,5000
+a5_vault02,258,160,3,40	monster	Dying Star	31629,3,10000,5000
+a5_vault02,236,72,12,12	monster	Dying Star	31629,3,10000,5000
+a5_vault02,235,46,28,4	monster	Dying Star	31629,3,10000,5000
+a5_vault02,150,65,54,3	monster	Dying Star	31629,3,10000,5000
+a5_vault02,62,104,12,12	monster	Dying Star	31629,3,10000,5000
+a5_vault02,62,65,28,7	monster	Dying Star	31629,3,10000,5000
 a5_vault02,62,265,28,10	monster	Hearsay Raven	31630,4,8000,4000
 a5_vault02,62,215,28,8	monster	Hearsay Raven	31630,4,8000,4000
 a5_vault02,87,240,4,28	monster	Hearsay Raven	31630,3,8000,4000
@@ -513,44 +513,44 @@ a5_vault02,62,65,28,7	monster	Runewheel	31631,1,30000,10000
 // spawns (unlit_forge.txt). Nameless Blades and Hammers are everywhere, Flasks work the floor's west and south sides
 // and Shields its east, one Bow stands at a time along the road and in the north room, and two Forge Hands keep near
 // each station. Piecework waits in the middle.
-a5_works,65,225,18,14	monster	Nameless Blade	31640,4
-a5_works,110,250,36,8	monster	Nameless Blade	31640,4
-a5_works,182,240,28,16	monster	Nameless Blade	31640,4
-a5_works,150,232,45,8	monster	Nameless Blade	31640,5
-a5_works,112,212,8,10	monster	Nameless Blade	31640,2
-a5_works,162,210,10,10	monster	Nameless Blade	31640,3
-a5_works,235,150,5,30	monster	Nameless Blade	31640,4
-a5_works,225,100,12,22	monster	Nameless Blade	31640,3
-a5_works,190,65,25,12	monster	Nameless Blade	31640,3
-a5_works,28,180,8,18	monster	Nameless Blade	31640,3
-a5_works,27,140,5,22	monster	Nameless Blade	31640,3
-a5_works,38,100,12,16	monster	Nameless Blade	31640,3
-a5_works,82,58,16,9	monster	Nameless Blade	31640,3
-a5_works,180,29,40,3	monster	Nameless Blade	31640,4
-a5_works,130,190,30,6	monster	Nameless Blade	31640,4
-a5_works,85,165,8,28	monster	Nameless Blade	31640,3
-a5_works,130,88,22,6	monster	Nameless Blade	31640,4
-a5_works,215,150,6,28	monster	Nameless Blade	31640,3
-a5_works,65,225,18,14	monster	Nameless Hammer	31641,3
-a5_works,110,250,36,8	monster	Nameless Hammer	31641,4
-a5_works,182,240,28,16	monster	Nameless Hammer	31641,4
-a5_works,150,232,45,8	monster	Nameless Hammer	31641,4
-a5_works,112,212,8,10	monster	Nameless Hammer	31641,2
-a5_works,162,210,10,10	monster	Nameless Hammer	31641,2
-a5_works,235,150,5,30	monster	Nameless Hammer	31641,3
-a5_works,225,100,12,22	monster	Nameless Hammer	31641,3
-a5_works,190,65,25,12	monster	Nameless Hammer	31641,3
-a5_works,255,189,12,7	monster	Nameless Hammer	31641,2
-a5_works,28,180,8,18	monster	Nameless Hammer	31641,2
-a5_works,27,140,5,22	monster	Nameless Hammer	31641,2
-a5_works,38,100,12,16	monster	Nameless Hammer	31641,2
-a5_works,82,58,16,9	monster	Nameless Hammer	31641,2
-a5_works,112,38,12,7	monster	Nameless Hammer	31641,2
-a5_works,180,29,40,3	monster	Nameless Hammer	31641,3
-a5_works,130,190,30,6	monster	Nameless Hammer	31641,3
-a5_works,100,150,8,24	monster	Nameless Hammer	31641,3
-a5_works,130,67,22,5	monster	Nameless Hammer	31641,3
-a5_works,170,150,6,24	monster	Nameless Hammer	31641,4
+a5_works,65,225,18,14	monster	Nameless Blade	31640,4,10000,5000
+a5_works,110,250,36,8	monster	Nameless Blade	31640,4,10000,5000
+a5_works,182,240,28,16	monster	Nameless Blade	31640,4,10000,5000
+a5_works,150,232,45,8	monster	Nameless Blade	31640,5,10000,5000
+a5_works,112,212,8,10	monster	Nameless Blade	31640,2,10000,5000
+a5_works,162,210,10,10	monster	Nameless Blade	31640,3,10000,5000
+a5_works,235,150,5,30	monster	Nameless Blade	31640,4,10000,5000
+a5_works,225,100,12,22	monster	Nameless Blade	31640,3,10000,5000
+a5_works,190,65,25,12	monster	Nameless Blade	31640,3,10000,5000
+a5_works,28,180,8,18	monster	Nameless Blade	31640,3,10000,5000
+a5_works,27,140,5,22	monster	Nameless Blade	31640,3,10000,5000
+a5_works,38,100,12,16	monster	Nameless Blade	31640,3,10000,5000
+a5_works,82,58,16,9	monster	Nameless Blade	31640,3,10000,5000
+a5_works,180,29,40,3	monster	Nameless Blade	31640,4,10000,5000
+a5_works,130,190,30,6	monster	Nameless Blade	31640,4,10000,5000
+a5_works,85,165,8,28	monster	Nameless Blade	31640,3,10000,5000
+a5_works,130,88,22,6	monster	Nameless Blade	31640,4,10000,5000
+a5_works,215,150,6,28	monster	Nameless Blade	31640,3,10000,5000
+a5_works,65,225,18,14	monster	Nameless Hammer	31641,3,10000,5000
+a5_works,110,250,36,8	monster	Nameless Hammer	31641,4,10000,5000
+a5_works,182,240,28,16	monster	Nameless Hammer	31641,4,10000,5000
+a5_works,150,232,45,8	monster	Nameless Hammer	31641,4,10000,5000
+a5_works,112,212,8,10	monster	Nameless Hammer	31641,2,10000,5000
+a5_works,162,210,10,10	monster	Nameless Hammer	31641,2,10000,5000
+a5_works,235,150,5,30	monster	Nameless Hammer	31641,3,10000,5000
+a5_works,225,100,12,22	monster	Nameless Hammer	31641,3,10000,5000
+a5_works,190,65,25,12	monster	Nameless Hammer	31641,3,10000,5000
+a5_works,255,189,12,7	monster	Nameless Hammer	31641,2,10000,5000
+a5_works,28,180,8,18	monster	Nameless Hammer	31641,2,10000,5000
+a5_works,27,140,5,22	monster	Nameless Hammer	31641,2,10000,5000
+a5_works,38,100,12,16	monster	Nameless Hammer	31641,2,10000,5000
+a5_works,82,58,16,9	monster	Nameless Hammer	31641,2,10000,5000
+a5_works,112,38,12,7	monster	Nameless Hammer	31641,2,10000,5000
+a5_works,180,29,40,3	monster	Nameless Hammer	31641,3,10000,5000
+a5_works,130,190,30,6	monster	Nameless Hammer	31641,3,10000,5000
+a5_works,100,150,8,24	monster	Nameless Hammer	31641,3,10000,5000
+a5_works,130,67,22,5	monster	Nameless Hammer	31641,3,10000,5000
+a5_works,170,150,6,24	monster	Nameless Hammer	31641,4,10000,5000
 a5_works,60,228,3,3	monster	Nameless Bow	31642,1,25000,10000
 a5_works,85,243,3,3	monster	Nameless Bow	31642,1,25000,10000
 a5_works,115,252,3,3	monster	Nameless Bow	31642,1,25000,10000
@@ -599,44 +599,44 @@ a5_works,129,145,0,0	boss_monster	Piecework	31646,1,1200000,300000
 // small rooms where nothing spawns (restless_hall.txt). Templars and Dancers are everywhere, Pipers mostly in the feast
 // halls, Cutthroats on the ring road, Outriders in the lanes and Warlocks around the gallery, one to a screen. The Third
 // Bench sits in the north. The way back up is the south hall's door.
-a5_beds,60,172,18,9	monster	Slain Templar	31649,3
-a5_beds,239,172,18,9	monster	Slain Templar	31649,3
-a5_beds,95,172,14,9	monster	Slain Templar	31649,3
-a5_beds,204,172,14,9	monster	Slain Templar	31649,3
-a5_beds,60,127,18,8	monster	Slain Templar	31649,3
-a5_beds,239,127,18,8	monster	Slain Templar	31649,3
-a5_beds,95,127,14,8	monster	Slain Templar	31649,3
-a5_beds,204,127,14,8	monster	Slain Templar	31649,3
-a5_beds,98,222,20,5	monster	Slain Templar	31649,3
-a5_beds,201,222,20,5	monster	Slain Templar	31649,3
-a5_beds,98,78,20,5	monster	Slain Templar	31649,3
-a5_beds,201,78,20,5	monster	Slain Templar	31649,3
-a5_beds,150,104,30,6	monster	Slain Templar	31649,4
-a5_beds,104,150,6,26	monster	Slain Templar	31649,2
-a5_beds,195,150,6,26	monster	Slain Templar	31649,2
-a5_beds,76,99,5,12	monster	Slain Templar	31649,1
-a5_beds,223,99,5,12	monster	Slain Templar	31649,1
-a5_beds,76,200,5,12	monster	Slain Templar	31649,1
-a5_beds,223,200,5,12	monster	Slain Templar	31649,1
-a5_beds,120,242,3,12	monster	Slain Templar	31649,1
-a5_beds,179,242,3,12	monster	Slain Templar	31649,1
-a5_beds,60,172,18,9	monster	Slain Dancer	31650,3
-a5_beds,239,172,18,9	monster	Slain Dancer	31650,3
-a5_beds,95,172,14,9	monster	Slain Dancer	31650,3
-a5_beds,204,172,14,9	monster	Slain Dancer	31650,3
-a5_beds,60,127,18,8	monster	Slain Dancer	31650,3
-a5_beds,239,127,18,8	monster	Slain Dancer	31650,3
-a5_beds,95,127,14,8	monster	Slain Dancer	31650,3
-a5_beds,204,127,14,8	monster	Slain Dancer	31650,3
-a5_beds,98,222,20,5	monster	Slain Dancer	31650,2
-a5_beds,201,222,20,5	monster	Slain Dancer	31650,2
-a5_beds,98,78,20,5	monster	Slain Dancer	31650,2
-a5_beds,201,78,20,5	monster	Slain Dancer	31650,2
-a5_beds,150,104,30,6	monster	Slain Dancer	31650,4
-a5_beds,104,150,6,26	monster	Slain Dancer	31650,2
-a5_beds,195,150,6,26	monster	Slain Dancer	31650,2
-a5_beds,118,188,8,6	monster	Slain Dancer	31650,2
-a5_beds,181,188,8,6	monster	Slain Dancer	31650,2
+a5_beds,60,172,18,9	monster	Slain Templar	31649,3,10000,5000
+a5_beds,239,172,18,9	monster	Slain Templar	31649,3,10000,5000
+a5_beds,95,172,14,9	monster	Slain Templar	31649,3,10000,5000
+a5_beds,204,172,14,9	monster	Slain Templar	31649,3,10000,5000
+a5_beds,60,127,18,8	monster	Slain Templar	31649,3,10000,5000
+a5_beds,239,127,18,8	monster	Slain Templar	31649,3,10000,5000
+a5_beds,95,127,14,8	monster	Slain Templar	31649,3,10000,5000
+a5_beds,204,127,14,8	monster	Slain Templar	31649,3,10000,5000
+a5_beds,98,222,20,5	monster	Slain Templar	31649,3,10000,5000
+a5_beds,201,222,20,5	monster	Slain Templar	31649,3,10000,5000
+a5_beds,98,78,20,5	monster	Slain Templar	31649,3,10000,5000
+a5_beds,201,78,20,5	monster	Slain Templar	31649,3,10000,5000
+a5_beds,150,104,30,6	monster	Slain Templar	31649,4,10000,5000
+a5_beds,104,150,6,26	monster	Slain Templar	31649,2,10000,5000
+a5_beds,195,150,6,26	monster	Slain Templar	31649,2,10000,5000
+a5_beds,76,99,5,12	monster	Slain Templar	31649,1,10000,5000
+a5_beds,223,99,5,12	monster	Slain Templar	31649,1,10000,5000
+a5_beds,76,200,5,12	monster	Slain Templar	31649,1,10000,5000
+a5_beds,223,200,5,12	monster	Slain Templar	31649,1,10000,5000
+a5_beds,120,242,3,12	monster	Slain Templar	31649,1,10000,5000
+a5_beds,179,242,3,12	monster	Slain Templar	31649,1,10000,5000
+a5_beds,60,172,18,9	monster	Slain Dancer	31650,3,10000,5000
+a5_beds,239,172,18,9	monster	Slain Dancer	31650,3,10000,5000
+a5_beds,95,172,14,9	monster	Slain Dancer	31650,3,10000,5000
+a5_beds,204,172,14,9	monster	Slain Dancer	31650,3,10000,5000
+a5_beds,60,127,18,8	monster	Slain Dancer	31650,3,10000,5000
+a5_beds,239,127,18,8	monster	Slain Dancer	31650,3,10000,5000
+a5_beds,95,127,14,8	monster	Slain Dancer	31650,3,10000,5000
+a5_beds,204,127,14,8	monster	Slain Dancer	31650,3,10000,5000
+a5_beds,98,222,20,5	monster	Slain Dancer	31650,2,10000,5000
+a5_beds,201,222,20,5	monster	Slain Dancer	31650,2,10000,5000
+a5_beds,98,78,20,5	monster	Slain Dancer	31650,2,10000,5000
+a5_beds,201,78,20,5	monster	Slain Dancer	31650,2,10000,5000
+a5_beds,150,104,30,6	monster	Slain Dancer	31650,4,10000,5000
+a5_beds,104,150,6,26	monster	Slain Dancer	31650,2,10000,5000
+a5_beds,195,150,6,26	monster	Slain Dancer	31650,2,10000,5000
+a5_beds,118,188,8,6	monster	Slain Dancer	31650,2,10000,5000
+a5_beds,181,188,8,6	monster	Slain Dancer	31650,2,10000,5000
 a5_beds,60,172,18,9	monster	Slain Piper	31651,4,20000,10000
 a5_beds,239,172,18,9	monster	Slain Piper	31651,4,20000,10000
 a5_beds,95,172,14,9	monster	Slain Piper	31651,4,20000,10000
@@ -684,98 +684,98 @@ a5_beds,150,19,0	warp	a5_beds_works	1,1,a5_works,243,30
 // (forges_heart.txt). Reavers and Flensers are everywhere, Maws in the West and Upper chambers, Coalpaws in the East one
 // and the Sink, Hoops in the Lower and Upper ones, one to a screen, and Crucibles by the valves. Nothing spawns in the
 // south hall, where the way back up is, or around the Last Order in the northwest.
-a5_heart,86,41,6,6	monster	Misforged Reaver	31668,1
-a5_heart,144,74,6,6	monster	Misforged Reaver	31668,1
-a5_heart,190,55,6,6	monster	Misforged Reaver	31668,1
-a5_heart,121,39,6,6	monster	Misforged Reaver	31668,1
-a5_heart,57,25,6,6	monster	Misforged Reaver	31668,1
-a5_heart,117,66,6,6	monster	Misforged Reaver	31668,1
-a5_heart,203,29,6,6	monster	Misforged Reaver	31668,1
-a5_heart,173,79,6,6	monster	Misforged Reaver	31668,1
-a5_heart,140,48,6,6	monster	Misforged Reaver	31668,1
-a5_heart,103,37,6,6	monster	Misforged Reaver	31668,1
-a5_heart,70,173,6,6	monster	Misforged Reaver	31668,1
-a5_heart,96,125,6,6	monster	Misforged Reaver	31668,1
-a5_heart,118,175,6,6	monster	Misforged Reaver	31668,1
-a5_heart,156,132,6,6	monster	Misforged Reaver	31668,1
-a5_heart,50,70,6,6	monster	Misforged Reaver	31668,1
-a5_heart,44,133,6,6	monster	Misforged Reaver	31668,1
-a5_heart,170,176,6,6	monster	Misforged Reaver	31668,1
-a5_heart,39,164,6,6	monster	Misforged Reaver	31668,1
-a5_heart,60,102,6,6	monster	Misforged Reaver	31668,1
-a5_heart,125,131,6,6	monster	Misforged Reaver	31668,1
-a5_heart,144,158,6,6	monster	Misforged Reaver	31668,1
-a5_heart,98,150,6,6	monster	Misforged Reaver	31668,1
-a5_heart,85,100,6,6	monster	Misforged Reaver	31668,1
-a5_heart,141,107,6,6	monster	Misforged Reaver	31668,1
-a5_heart,171,154,6,6	monster	Misforged Reaver	31668,1
-a5_heart,85,216,6,6	monster	Misforged Reaver	31668,1
-a5_heart,126,213,6,6	monster	Misforged Reaver	31668,1
-a5_heart,142,253,6,6	monster	Misforged Reaver	31668,1
-a5_heart,182,227,6,6	monster	Misforged Reaver	31668,1
-a5_heart,233,252,6,6	monster	Misforged Reaver	31668,1
-a5_heart,45,234,6,6	monster	Misforged Reaver	31668,1
-a5_heart,199,261,6,6	monster	Misforged Reaver	31668,1
-a5_heart,85,187,6,6	monster	Misforged Reaver	31668,1
-a5_heart,154,225,6,6	monster	Misforged Reaver	31668,1
-a5_heart,214,224,6,6	monster	Misforged Reaver	31668,1
-a5_heart,116,186,6,6	monster	Misforged Reaver	31668,1
-a5_heart,45,257,6,6	monster	Misforged Reaver	31668,1
-a5_heart,170,203,6,6	monster	Misforged Reaver	31668,1
-a5_heart,65,220,6,6	monster	Misforged Reaver	31668,1
-a5_heart,202,116,6,6	monster	Misforged Reaver	31668,1
-a5_heart,244,118,6,6	monster	Misforged Reaver	31668,1
-a5_heart,211,173,6,6	monster	Misforged Reaver	31668,1
-a5_heart,251,158,6,6	monster	Misforged Reaver	31668,1
-a5_heart,243,190,6,6	monster	Misforged Reaver	31668,1
-a5_heart,212,142,6,6	monster	Misforged Reaver	31668,1
-a5_heart,223,108,6,6	monster	Misforged Reaver	31668,1
-a5_heart,243,36,6,6	monster	Misforged Reaver	31668,1
-a5_heart,230,76,6,6	monster	Misforged Reaver	31668,1
-a5_heart,262,75,6,6	monster	Misforged Reaver	31668,1
-a5_heart,241,56,6,6	monster	Misforged Reaver	31668,1
-a5_heart,101,52,6,6	monster	Misforged Flenser	31669,1
-a5_heart,158,72,6,6	monster	Misforged Flenser	31669,1
-a5_heart,72,35,6,6	monster	Misforged Flenser	31669,1
-a5_heart,204,43,6,6	monster	Misforged Flenser	31669,1
-a5_heart,145,61,6,6	monster	Misforged Flenser	31669,1
-a5_heart,120,53,6,6	monster	Misforged Flenser	31669,1
-a5_heart,131,74,6,6	monster	Misforged Flenser	31669,1
-a5_heart,145,87,6,6	monster	Misforged Flenser	31669,1
-a5_heart,116,149,6,6	monster	Misforged Flenser	31669,1
-a5_heart,92,168,6,6	monster	Misforged Flenser	31669,1
-a5_heart,56,156,6,6	monster	Misforged Flenser	31669,1
-a5_heart,62,86,6,6	monster	Misforged Flenser	31669,1
-a5_heart,54,171,6,6	monster	Misforged Flenser	31669,1
-a5_heart,52,117,6,6	monster	Misforged Flenser	31669,1
-a5_heart,41,149,6,6	monster	Misforged Flenser	31669,1
-a5_heart,122,116,6,6	monster	Misforged Flenser	31669,1
-a5_heart,84,183,6,6	monster	Misforged Flenser	31669,1
-a5_heart,142,144,6,6	monster	Misforged Flenser	31669,1
-a5_heart,157,162,6,6	monster	Misforged Flenser	31669,1
-a5_heart,105,163,6,6	monster	Misforged Flenser	31669,1
-a5_heart,83,113,6,6	monster	Misforged Flenser	31669,1
-a5_heart,149,206,6,6	monster	Misforged Flenser	31669,1
-a5_heart,215,243,6,6	monster	Misforged Flenser	31669,1
-a5_heart,189,244,6,6	monster	Misforged Flenser	31669,1
-a5_heart,216,260,6,6	monster	Misforged Flenser	31669,1
-a5_heart,233,235,6,6	monster	Misforged Flenser	31669,1
-a5_heart,118,229,6,6	monster	Misforged Flenser	31669,1
-a5_heart,249,251,6,6	monster	Misforged Flenser	31669,1
-a5_heart,138,237,6,6	monster	Misforged Flenser	31669,1
-a5_heart,110,202,6,6	monster	Misforged Flenser	31669,1
-a5_heart,197,217,6,6	monster	Misforged Flenser	31669,1
-a5_heart,77,201,6,6	monster	Misforged Flenser	31669,1
-a5_heart,168,223,6,6	monster	Misforged Flenser	31669,1
-a5_heart,255,138,6,6	monster	Misforged Flenser	31669,1
-a5_heart,260,122,6,6	monster	Misforged Flenser	31669,1
-a5_heart,207,100,6,6	monster	Misforged Flenser	31669,1
-a5_heart,212,189,6,6	monster	Misforged Flenser	31669,1
-a5_heart,203,129,6,6	monster	Misforged Flenser	31669,1
-a5_heart,219,155,6,6	monster	Misforged Flenser	31669,1
-a5_heart,243,94,6,6	monster	Misforged Flenser	31669,1
-a5_heart,249,69,6,6	monster	Misforged Flenser	31669,1
-a5_heart,230,65,6,6	monster	Misforged Flenser	31669,1
+a5_heart,86,41,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,144,74,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,190,55,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,121,39,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,57,25,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,117,66,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,203,29,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,173,79,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,140,48,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,103,37,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,70,173,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,96,125,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,118,175,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,156,132,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,50,70,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,44,133,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,170,176,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,39,164,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,60,102,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,125,131,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,144,158,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,98,150,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,85,100,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,141,107,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,171,154,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,85,216,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,126,213,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,142,253,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,182,227,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,233,252,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,45,234,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,199,261,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,85,187,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,154,225,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,214,224,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,116,186,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,45,257,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,170,203,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,65,220,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,202,116,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,244,118,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,211,173,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,251,158,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,243,190,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,212,142,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,223,108,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,243,36,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,230,76,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,262,75,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,241,56,6,6	monster	Misforged Reaver	31668,1,10000,5000
+a5_heart,101,52,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,158,72,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,72,35,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,204,43,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,145,61,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,120,53,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,131,74,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,145,87,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,116,149,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,92,168,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,56,156,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,62,86,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,54,171,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,52,117,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,41,149,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,122,116,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,84,183,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,142,144,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,157,162,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,105,163,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,83,113,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,149,206,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,215,243,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,189,244,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,216,260,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,233,235,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,118,229,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,249,251,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,138,237,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,110,202,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,197,217,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,77,201,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,168,223,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,255,138,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,260,122,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,207,100,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,212,189,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,203,129,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,219,155,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,243,94,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,249,69,6,6	monster	Misforged Flenser	31669,1,10000,5000
+a5_heart,230,65,6,6	monster	Misforged Flenser	31669,1,10000,5000
 a5_heart,44,133,6,6	monster	Misforged Maw	31671,1,20000,10000
 a5_heart,170,176,6,6	monster	Misforged Maw	31671,1,20000,10000
 a5_heart,39,164,6,6	monster	Misforged Maw	31671,1,20000,10000

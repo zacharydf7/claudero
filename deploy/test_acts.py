@@ -9,6 +9,22 @@ acts = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(acts)
 
 
+class ZoneTests(unittest.TestCase):
+    # An act map's spawn line: the map, place, monster and the random extra on its respawn delay. The Memory
+    # Rifts keep official Ragnarok's spawns.
+    ZONE = re.compile(r'^(a\d_(?!rift)\w+),(\d+),(\d+),\d+,\d+\t(?:miniboss_)?monster\t([^\t]+)\t\d+,\d+'
+                      r'(?:,\d+(?:,(\d+))?)?', re.M)
+
+    def test_zones_should_respawn_one_by_one_when_given_act_maps(self):
+        zones = [zone for act in range(1, acts.ACTS + 1) for zone in self.ZONE.findall(
+            (acts.ROOT / f'npc/custom/act{act}.txt').read_text(encoding='utf-8')) if (zone[1], zone[2]) != ('0', '0')]
+        self.assertGreater(len(zones), 500)
+        self.assertEqual([zone for zone in zones if not int(zone[4] or 0)], [])
+        # Without its second bit, the server drops the random extra from every monster that isn't a boss.
+        settings = (acts.ROOT / 'conf/import/battle_conf.txt').read_text(encoding='utf-8')
+        self.assertRegex(settings, r'(?m)^mob_spawn_variance: [23]$')
+
+
 class ActQuestTests(unittest.TestCase):
     SCRIPTS = acts.npcs(1)
 

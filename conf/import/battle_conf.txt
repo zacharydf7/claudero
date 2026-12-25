@@ -52,6 +52,10 @@ client_sort_storage: yes
 // The client has hairstyles 1 to 45, and the Hatter offers all of them (board #62).
 max_hair_style: 45
 
+// --- Respawns ---
+// Every monster's respawn delay has its random part, not only bosses', so a zone's monsters come back one by one (MAPS.md).
+mob_spawn_variance: 3
+
 // --- Refining ---
 // Gear is refined only at our Refiner (npc/custom/refiner.txt), so the client's own refine window stays shut (#196).
 feature.refineui: off

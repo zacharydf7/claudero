@@ -1,8 +1,8 @@
 # Map design
 
-The rules and habits for designing or overhauling any map, from the owners' guidelines of 2026-12-21. They come from
-the Act 1 overhauls and the feedback on them. The server is built for one player, sometimes two, so every rule assumes
-a solo player who farms gear and cards.
+The rules and habits for designing or overhauling any map, from the owners' guidelines of 2026-12-21, as revised on
+2026-12-25 (#271). They come from the Act 1 overhauls and the feedback on them. The server is built for one player,
+sometimes two, so every rule assumes a solo player who farms gear and cards.
 
 They apply to every map from now on: overhauls of Acts 2 to 5 and of the third-class areas (Emberfall first, then the
 Glassfall and the Tidefall, each queued as a board item), and every new map or area in a later band from its first
@@ -35,7 +35,9 @@ map's story and give quests a place to happen.
 **Zoned spawns**
 
 - The rest of the roster, each type in a part of the map that fits it (a camp, a nest, a shore, a ridge).
-- Never instant respawn. Every zone gets a delay.
+- Never instant respawn. Every zone gets a respawn range, such as 5-40 seconds, so its monsters come back one
+  by one at different times instead of all at once. In a spawn line that's the base delay and then the most it
+  can add at random (delay1 and delay2): `10000,5000` is 10-15 seconds. deploy/test_acts.py checks it.
 - Tune each zone to its monster and space. Don't default every zone to the same count and delay.
 
 | Monster type                     | Count          | Respawn delay   | Example                                                  |
@@ -47,12 +49,26 @@ map's story and give quests a place to happen.
 
 **Map size and roster**
 
-- About 5 monster types per map. 4 is fine for a small map or a boss floor, and 6 is fine for a large one.
+- About 5 monster types per map. 4 is fine for a small map or a boss floor, and 6 is fine for a large one. Too many
+  types make a map feel muddled, so trim crowded maps and give the overflow new maps. A larger roster is fine now and
+  then when variety is the map's point, like a puzzle dungeon with different occupants in each chamber.
 - Scale total spawns to the map's walkable size. Act 1 fields landed between 140 and 200, and dungeon floors between
   150 and 200.
 - A map should never feel empty. If a zone is crowded, cut its count before raising its delay. If the map feels empty,
   add to the map-wide spawns first.
 - Keep spawn boxes at least 5 cells from NPCs, chests and paths that quests send players along.
+
+**Familiar groupings**
+
+Watch for rosters that copy a classic RO map's monsters together, even under new names. A renamed Ice Dungeon with
+renamed Ice Titans and Gazeti, or a jungle tribe that's Umbala's Wootans with a new chief, is predictable to anyone who
+played the original. When a map's sprites read as one classic map, do one of these:
+
+- Swap some sprites so the group no longer matches.
+- Replace a monster with a new one built for the map.
+- Trim the most recognizable members to a new map where they're mixed with others.
+
+Also avoid a sprite that another monster on the server already uses.
 
 **Third-class bands (Emberfall and later)** are denser and harder, as the owners decided on 2026-12-18: about half again
 the spawns of a comparable earlier map, and every monster aggressive (looters, assisters and immobile monsters keep
@@ -81,8 +97,9 @@ A solo player has no healer and no tank, so pressure must be readable and escapa
 **Cards**
 
 - Every monster's card stays farmable, on its map or another one.
-- A monster that leaves a map needs a new home first, with enough spawns to farm: a map-wide spawn of 40 or more, or a
-  zone sized as in Spawns.
+- Trimming crowded maps is encouraged. A removed monster goes to a new map built around it, like Adderstone Gulch, never
+  into another existing map. The new home needs enough spawns to farm: a map-wide spawn of 40 or more, or a zone sized
+  as in Spawns.
 - Delete a moved monster's old spawn lines only after its new map spawns it.
 - New monsters and bosses get new cards on free card IDs.
 
@@ -121,6 +138,16 @@ A solo player has no healer and no tank, so pressure must be readable and escapa
 - If a prefixed name would pass 23 characters, use the prefix plus the monster's plain name.
 - Elite kills count toward map mastery's 10-elite goal.
 - A trait should change how the fight plays (a summon, a debuff, a trail, a reflect), not only add stats.
+
+## The Chronicler star
+
+Every map with quests has a Chronicler star in map mastery, earned once per account when one character completes all of
+the map's story and side quests. It gives +4% drops and +5% base and job EXP on that map, and counts toward mastering
+it. deploy/stars/build.py lists each map's quests from the act's quest list.
+
+- Give every new map enough quests to make the star worth chasing: a story quest or chain and a few side quests.
+- Dailies, bounties and repeatables don't count toward it, so keep the map's one-time quests distinct from its
+  repeatables.
 
 ## Events and rewards
 
@@ -191,7 +218,9 @@ Place NPCs from the map's minimap so they spread out and pull players around the
 1. Search all NPC scripts for the IDs of every monster and item the change touches.
 2. Point quests for moved monsters to their new maps, and update item names in dialogue after renames.
 3. Update quests that relied on a converted rare spawn: raise counts, lower rewards.
-4. Update the portal guides.
+4. Update the portal guides, and write the map's walkthrough for the Wiki (portal/src/wiki): a page for players who just
+   want to know what to do. It says where to go and who to talk to, with coordinates, what to hunt and where it drops,
+   the answers to puzzles and choices, and how each boss fights, with pictures. Answers stay folded as spoilers.
 5. Test every new or changed quest from start to finish on a fresh character.
 
 ## Keeping maps from feeling samey
@@ -468,14 +497,16 @@ choosing (Vary what the player does). Act 1 shares one row, from its overhaul sk
 
 **Rules**
 
-- [ ] 1-2 map-wide types at 40+, and zoned types tuned to their monster and space, with no instant zoned respawns.
+- [ ] 1-2 map-wide types at 40+, and zoned types tuned to their monster and space, with a respawn range on every zone.
 - [ ] Total spawns fit the map's size (half again more in a third-class band), and the map never feels empty.
 - [ ] At most one ranged type, and no ranged summons or event monsters.
 - [ ] Every big attack has a warning, and two monsters use Guided Attack.
-- [ ] Every card is farmable on this map or another one.
+- [ ] Every card is farmable on this map or another one, and no monster was moved into another existing map.
+- [ ] The roster doesn't read as one classic map, and no sprite is one another monster already uses.
 - [ ] No low-count rare spawns outside bosses.
 - [ ] Loot per hour is within about 10% of the old map or a similar-level neighbor.
 - [ ] NPCs follow the placement rules, placed from the minimap.
 - [ ] Every quest objective on the map is marked on the minimap until it's done.
-- [ ] Drops, names and quests pass the audits.
-- [ ] The Variety and Format registries have a new row for this map.
+- [ ] Drops, names and quests pass the audits, and the Wiki has the map's walkthrough.
+- [ ] The Variety and Format registries have a new row for this map, and its one-time quests count for its Chronicler
+  star.

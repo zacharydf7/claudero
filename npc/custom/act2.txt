@@ -179,10 +179,10 @@ a2_sealed,6,7,0	warp	a2_sealed_glass02	1,1,a2_glass02,215,184
 // Shimmers to the Haze in the middle and the Gilded Scarabs to the Gilded Sands in the south-east.
 a2_fild01,0,0	monster	Dune Crawler	31173,50
 a2_fild01,0,0	monster	Sunscale Lizard	31174,45
-a2_fild01,245,281,50,11	monster	Scrapper Kobold	31175,24,10000
-a2_fild01,245,281,50,11	monster	Kobold Slinger	31176,8,15000
-a2_fild01,165,172,50,38	monster	Heat Shimmer	31178,25,10000
-a2_fild01,312,105,38,32	monster	Gilded Scarab	31182,16,25000
+a2_fild01,245,281,50,11	monster	Scrapper Kobold	31175,24,5000,10000
+a2_fild01,245,281,50,11	monster	Kobold Slinger	31176,8,7000,15000
+a2_fild01,165,172,50,38	monster	Heat Shimmer	31178,25,5000,10000
+a2_fild01,312,105,38,32	monster	Gilded Scarab	31182,16,12000,25000
 // The Sunback Packleader is on his rock in the west 10 minutes after he dies, and the Dune Wyrm comes up anywhere
 // every 22 to 30.
 a2_fild01,88,178	boss_monster	Sunback Packleader	31181,1,600000
@@ -195,11 +195,11 @@ a2_fild01,0,0	boss_monster	Dune Wyrm	31183,1,1350000,450000
 // Spirewing when all of them are empty (whistling_spires.txt).
 a2_fild06,0,0	monster	Glass Scorpion	31177,40
 a2_fild06,0,0	monster	Dust Devil	31179,40
-a2_fild06,275,245,35,22	monster	Dustwing	31194,14,12000
-a2_fild06,275,150,50,18	monster	Dustwing	31194,12,12000
-a2_fild06,150,245,30,24	monster	Scrub Drake	31213,10,20000
-a2_fild06,240,70,38,24	monster	Scrub Drake	31213,12,20000
-a2_fild06,180,70,60,16	monster	Carrion Bat	31180,16,10000
+a2_fild06,275,245,35,22	monster	Dustwing	31194,14,6000,12000
+a2_fild06,275,150,50,18	monster	Dustwing	31194,12,6000,12000
+a2_fild06,150,245,30,24	monster	Scrub Drake	31213,10,10000,20000
+a2_fild06,240,70,38,24	monster	Scrub Drake	31213,12,10000,20000
+a2_fild06,180,70,60,16	monster	Carrion Bat	31180,16,5000,10000
 
 // The Embalmer's Crypt (35-40, #222): its own monsters (db/import/mob_db.yml), and what happens here is in
 // embalmers_crypt.txt. Crypt Mummies, which strike twice, are everywhere. The others keep to their own rooms: the
@@ -208,18 +208,18 @@ a2_fild06,180,70,60,16	monster	Carrion Bat	31180,16,10000
 // which poison, to the ossuary in the southeast, and the Sun Priests, which cast Fire Bolt, to the round chapel. The
 // Asp Matrons, which poison, are behind the seven sealed doors in the north.
 a2_crypt,0,0	monster	Crypt Mummy	31074,42
-a2_crypt,35,68,25,30	monster	Embalmer's Acolyte	31184,22,10000
-a2_crypt,218,135,15,15	monster	Bound Servant	31075,18,15000
-a2_crypt,118,110,13,11	monster	Jackal Warden	31185,14,15000
-a2_crypt,213,28,13,15	monster	Crypt Ghoul	31076,14,20000
-a2_crypt,77,160,14,14	monster	Sun Priest	31187,12,20000
-a2_crypt,11,228,6,5	monster	Asp Matron	31186,2,30000
-a2_crypt,47,228,6,5	monster	Asp Matron	31186,1,30000
-a2_crypt,83,228,6,5	monster	Asp Matron	31186,2,30000
-a2_crypt,119,228,6,5	monster	Asp Matron	31186,1,30000
-a2_crypt,155,228,6,5	monster	Asp Matron	31186,2,30000
-a2_crypt,191,228,6,5	monster	Asp Matron	31186,1,30000
-a2_crypt,227,228,6,5	monster	Asp Matron	31186,1,30000
+a2_crypt,35,68,25,30	monster	Embalmer's Acolyte	31184,22,5000,10000
+a2_crypt,218,135,15,15	monster	Bound Servant	31075,18,7000,15000
+a2_crypt,118,110,13,11	monster	Jackal Warden	31185,14,7000,15000
+a2_crypt,213,28,13,15	monster	Crypt Ghoul	31076,14,10000,20000
+a2_crypt,77,160,14,14	monster	Sun Priest	31187,12,10000,20000
+a2_crypt,11,228,6,5	monster	Asp Matron	31186,2,15000,30000
+a2_crypt,47,228,6,5	monster	Asp Matron	31186,1,15000,30000
+a2_crypt,83,228,6,5	monster	Asp Matron	31186,2,15000,30000
+a2_crypt,119,228,6,5	monster	Asp Matron	31186,1,15000,30000
+a2_crypt,155,228,6,5	monster	Asp Matron	31186,2,15000,30000
+a2_crypt,191,228,6,5	monster	Asp Matron	31186,1,15000,30000
+a2_crypt,227,228,6,5	monster	Asp Matron	31186,1,15000,30000
 // The Jackal Lord is back every 10 minutes. The Tomb Guardian and the Embalmer only come to the ritual.
 a2_crypt,118,110,13,11	boss_monster	Jackal Lord	31188,1,600000
 
@@ -229,10 +229,10 @@ a2_crypt,118,110,13,11	boss_monster	Jackal Lord	31188,1,600000
 // the west, the Ridge Mantises, which strike twice, to the ridge in the middle, and the Spine Cacti to the south.
 a2_fild02,0,0	monster	Canyon Chitterer	31190,45
 a2_fild02,0,0	monster	Shellback Beetle	31193,40
-a2_fild02,160,303,42,14	monster	Cliff Hornet	31192,22,10000
-a2_fild02,88,205,22,28	monster	Canyon Strider	31195,18,10000
-a2_fild02,195,142,45,34	monster	Ridge Mantis	31196,16,20000
-a2_fild02,168,80,34,14	monster	Spine Cactus	31191,24,40000
+a2_fild02,160,303,42,14	monster	Cliff Hornet	31192,22,5000,10000
+a2_fild02,88,205,22,28	monster	Canyon Strider	31195,18,5000,10000
+a2_fild02,195,142,45,34	monster	Ridge Mantis	31196,16,10000,20000
+a2_fild02,168,80,34,14	monster	Spine Cactus	31191,24,20000,40000
 // The Scythe Matriarch is back every 10 minutes and the Canyon Chimera every 22 to 30. The Chirring Elder comes to
 // noise.
 a2_fild02,195,142,45,34	boss_monster	Scythe Matriarch	31198,1,600000
@@ -244,17 +244,17 @@ a2_fild02,262,245,12,12	boss_monster	Canyon Chimera	31200,1,1350000,450000
 // the second.
 a2_hive01,0,0	monster	Burrow Roller	31201,40
 a2_hive01,0,0	monster	Hive Drone	31202,40
-a2_hive01,210,164,120,15	monster	Glowback Beetle	31204,22,10000
-a2_hive01,219,227,16,15	monster	Brood Pupa	31203,20,45000
+a2_hive01,210,164,120,15	monster	Glowback Beetle	31204,22,5000,10000
+a2_hive01,219,227,16,15	monster	Brood Pupa	31203,20,22000,45000
 a2_hive01,60,100,10,3	boss_monster	Crimson Moth	31208,1,600000
 // Second floor: Hive Soldiers, which strike with fire, are everywhere. Chitin Thieves live in the fungus in the east,
 // Burrow Rollers and Glowback Beetles in the waste runs in the northwest, and Ironclaw Scorpions in their den in the
 // southwest, with the Broodmaw. The Hive Regent is in the southeast.
 a2_hive02,0,0	monster	Hive Soldier	31206,40
-a2_hive02,192,103,24,20	monster	Chitin Thief	31205,20,10000
-a2_hive02,62,160,34,34	monster	Burrow Roller	31201,18,10000
-a2_hive02,62,160,34,34	monster	Glowback Beetle	31204,16,10000
-a2_hive02,64,45,34,16	monster	Ironclaw Scorpion	31207,14,30000
+a2_hive02,192,103,24,20	monster	Chitin Thief	31205,20,5000,10000
+a2_hive02,62,160,34,34	monster	Burrow Roller	31201,18,5000,10000
+a2_hive02,62,160,34,34	monster	Glowback Beetle	31204,16,5000,10000
+a2_hive02,64,45,34,16	monster	Ironclaw Scorpion	31207,14,15000,30000
 a2_hive02,90,30,8,6	boss_monster	Broodmaw	31209,1,900000
 a2_hive02,214,36,5,5	boss_monster	Hive Regent	31004,1,1200000
 
@@ -263,10 +263,10 @@ a2_hive02,214,36,5,5	boss_monster	Hive Regent	31004,1,1200000
 // the ridge, Howling Shades, which curse, in the crater, and Stormmane Wolves, which strike twice, up on the ridge.
 a2_fild03,0,0	monster	Gale Hound	31212,50
 a2_fild03,0,0	monster	Sky Drake	31215,42
-a2_fild03,205,232,55,24	monster	Thornwhip Vine	31214,26,35000
-a2_fild03,186,112,20,26	monster	Howling Shade	31216,22,15000
-a2_fild03,165,312,40,16	monster	Stormmane Wolf	31217,7,30000
-a2_fild03,255,320,28,18	monster	Stormmane Wolf	31217,7,30000
+a2_fild03,205,232,55,24	monster	Thornwhip Vine	31214,26,17000,35000
+a2_fild03,186,112,20,26	monster	Howling Shade	31216,22,7000,15000
+a2_fild03,165,312,40,16	monster	Stormmane Wolf	31217,7,15000,30000
+a2_fild03,255,320,28,18	monster	Stormmane Wolf	31217,7,15000,30000
 // Galefang and the Gale Serpent start on the ridge. The Tempest Drake only comes with the Tempest.
 a2_fild03,165,312,5,5	boss_monster	Galefang	31218,1,600000
 a2_fild03,150,310,5,5	boss_monster	Gale Serpent	31220,1,1350000,450000
@@ -277,11 +277,11 @@ a2_fild03,150,310,5,5	boss_monster	Gale Serpent	31220,1,1350000,450000
 // move, on the lake's east edge, Bladefins, which pierce armor, in its shallows, and Reed Sirens, which put their prey to
 // sleep, in the reeds.
 a2_fild04,0,0	monster	Shore Crab	31223,40
-a2_fild04,300,212,52,20	monster	Date Thief	31225,20,15000
-a2_fild04,292,140,46,40	monster	Mirage Mote	31224,20,10000
-a2_fild04,212,75,26,22	monster	Oasis Sundew	31222,18,40000
-a2_fild04,60,77,28,15	monster	Bladefin	31228,14,15000
-a2_fild04,52,118,18,20	monster	Reed Siren	31227,12,25000
+a2_fild04,300,212,52,20	monster	Date Thief	31225,20,7000,15000
+a2_fild04,292,140,46,40	monster	Mirage Mote	31224,20,5000,10000
+a2_fild04,212,75,26,22	monster	Oasis Sundew	31222,18,20000,40000
+a2_fild04,60,77,28,15	monster	Bladefin	31228,14,7000,15000
+a2_fild04,52,118,18,20	monster	Reed Siren	31227,12,12000,25000
 // The Oasis Leviathan only comes for Rare Bait.
 a2_fild04,165,135,5,5	boss_monster	Grand Toad	31229,1,600000
 a2_fild04,60,95,5,5	boss_monster	Old Sawtooth	31005,1,1200000
@@ -292,11 +292,11 @@ a2_fild04,60,95,5,5	boss_monster	Old Sawtooth	31005,1,1200000
 // cells away. More of them climb out of a well when a bucket tips over, and Deepdrinker on a fifth bucket.
 a2_fild07,0,0	monster	Mire Toad	31221,45
 a2_fild07,0,0	monster	Miasma Cloud	31226,40
-a2_fild07,120,215,40,40	monster	Gravel Viper	31210,18,12000
-a2_fild07,80,110,30,30	monster	Gravel Viper	31210,12,12000
-a2_fild07,270,150,30,30	monster	Bitter Leech	31703,12,15000
-a2_fild07,205,105,20,18	monster	Bitter Leech	31703,6,15000
-a2_fild07,330,250,28,40	monster	Bitter Leech	31703,10,15000
+a2_fild07,120,215,40,40	monster	Gravel Viper	31210,18,6000,12000
+a2_fild07,80,110,30,30	monster	Gravel Viper	31210,12,6000,12000
+a2_fild07,270,150,30,30	monster	Bitter Leech	31703,12,7000,15000
+a2_fild07,205,105,20,18	monster	Bitter Leech	31703,6,7000,15000
+a2_fild07,330,250,28,40	monster	Bitter Leech	31703,10,7000,15000
 
 // Valley of Kings (47-52, #221): its own monsters (db/import/mob_db.yml), the dead and the guardians of the royal tombs,
 // and what happens here is in valley_of_kings.txt. That's also where the eight squads come from, 32 Tomb Legionnaires,
@@ -306,11 +306,11 @@ a2_fild07,330,250,28,40	monster	Bitter Leech	31703,10,15000
 // strike twice and pierce armor, before the Royal Tomb.
 a2_fild05,0,0	monster	Tomb Legionnaire	31231,20
 a2_fild05,0,0	monster	Bone Archer	31232,6,20000
-a2_fild05,112,168,24,18	monster	Tomb Wraith	31235,10,15000
-a2_fild05,75,362,45,12	monster	Tomb Wraith	31235,10,15000
-a2_fild05,322,300,30,26	monster	Obelisk Golem	31234,15,30000
-a2_fild05,250,205,34,40	monster	Gorgon	31237,12,30000
-a2_fild05,143,85,28,26	monster	Royal Guard	31238,12,25000
+a2_fild05,112,168,24,18	monster	Tomb Wraith	31235,10,7000,15000
+a2_fild05,75,362,45,12	monster	Tomb Wraith	31235,10,7000,15000
+a2_fild05,322,300,30,26	monster	Obelisk Golem	31234,15,15000,30000
+a2_fild05,250,205,34,40	monster	Gorgon	31237,12,15000,30000
+a2_fild05,143,85,28,26	monster	Royal Guard	31238,12,12000,25000
 // The Tomb Champion guards the way to the Royal Tomb, and Pharaoh's Shade is inside. The Tomb Hierophant leads a squad.
 a2_fild05,150,100,5,5	boss_monster	Tomb Champion	31239,1,600000
 a2_fild05,120,30,5,5	boss_monster	Pharaoh's Shade	31241,1,1350000,450000
@@ -320,15 +320,15 @@ a2_fild05,120,30,5,5	boss_monster	Pharaoh's Shade	31241,1,1350000,450000
 // the southwest and the northeast, and Dune Runners, which peck with fire, along the wall and south of it. Inside are the
 // dead: Burial Dolls, which cast Soul Strike and blind, around the avenue, and Tomb Chargers, which strike with darkness
 // and put their prey to sleep, behind it.
-a2_fild08,75,320,40,38	monster	Canyon Brute	31197,16,15000
-a2_fild08,60,228,30,27	monster	Canyon Brute	31197,12,15000
-a2_fild08,345,327,30,30	monster	Canyon Brute	31197,14,15000
-a2_fild08,127,215,18,60	monster	Dune Runner	31211,10,10000
-a2_fild08,284,215,18,60	monster	Dune Runner	31211,10,10000
-a2_fild08,205,130,60,20	monster	Dune Runner	31211,14,10000
-a2_fild08,205,190,30,24	monster	Burial Doll	31233,24,10000
-a2_fild08,205,245,34,12	monster	Tomb Charger	31236,12,30000
-a2_fild08,205,281,14,20	monster	Tomb Charger	31236,10,30000
+a2_fild08,75,320,40,38	monster	Canyon Brute	31197,16,7000,15000
+a2_fild08,60,228,30,27	monster	Canyon Brute	31197,12,7000,15000
+a2_fild08,345,327,30,30	monster	Canyon Brute	31197,14,7000,15000
+a2_fild08,127,215,18,60	monster	Dune Runner	31211,10,5000,10000
+a2_fild08,284,215,18,60	monster	Dune Runner	31211,10,5000,10000
+a2_fild08,205,130,60,20	monster	Dune Runner	31211,14,5000,10000
+a2_fild08,205,190,30,24	monster	Burial Doll	31233,24,5000,10000
+a2_fild08,205,245,34,12	monster	Tomb Charger	31236,12,15000,30000
+a2_fild08,205,281,14,20	monster	Tomb Charger	31236,10,15000,30000
 a2_fild08,205,248,5,5	boss_monster	The Last Vizier	31707,1,1350000,450000
 
 // Sun King's Descent (49-54, #224), the fire that guards the way down. Its ceilings, its smoke, its vents and its bosses'
@@ -336,27 +336,27 @@ a2_fild08,205,248,5,5	boss_monster	The Last Vizier	31707,1,1350000,450000
 // which poison and strike with fire, dig in the ore veins in the northeast, Forge Drudges, which pierce armor, haul along
 // the cart tracks in the middle, and Furnace Hounds, which strike twice and with fire, keep the forges in the south.
 a2_dun01,0,0	monster	Ember Wisp	31242,45
-a2_dun01,225,195,40,28	monster	Cinder Scorpion	31243,26,10000
-a2_dun01,128,160,36,26	monster	Forge Drudge	31710,10,15000
-a2_dun01,205,118,42,20	monster	Forge Drudge	31710,14,15000
-a2_dun01,125,62,42,24	monster	Furnace Hound	31244,20,20000
+a2_dun01,225,195,40,28	monster	Cinder Scorpion	31243,26,5000,10000
+a2_dun01,128,160,36,26	monster	Forge Drudge	31710,10,7000,15000
+a2_dun01,205,118,42,20	monster	Forge Drudge	31710,14,7000,15000
+a2_dun01,125,62,42,24	monster	Furnace Hound	31244,20,10000,20000
 // F2, the Ash Halls: Cinder Scorpions are everywhere, Sun Djinns in the northeast, Ember Wisps in the middle and the
 // east, and Ash Drakes, which breathe fire and stun, in the smoke in the west. The Molten Salamander is in the southwest.
 a2_dun02,0,0	monster	Cinder Scorpion	31243,45
-a2_dun02,165,180,45,20	monster	Sun Djinn	31245,22,15000
-a2_dun02,110,70,30,28	monster	Ember Wisp	31242,12,10000
-a2_dun02,190,110,20,28	monster	Ember Wisp	31242,10,10000
-a2_dun02,70,122,45,24	monster	Ash Drake	31246,18,20000
+a2_dun02,165,180,45,20	monster	Sun Djinn	31245,22,7000,15000
+a2_dun02,110,70,30,28	monster	Ember Wisp	31242,12,5000,10000
+a2_dun02,190,110,20,28	monster	Ember Wisp	31242,10,5000,10000
+a2_dun02,70,122,45,24	monster	Ash Drake	31246,18,10000,20000
 a2_dun02,62,45,5,5	boss_monster	Molten Salamander	31250,1,600000
 // F3, the Magma Heart: Sun Djinns and Ash Drakes are everywhere, Pyre Spirits, which cast Fire Ball and blind, in the two
 // halls of vents in the east, Brand Imps, which strike with fire and cast Fire Wall, in the west, and Magma Colossi, which
 // strike with fire, stun and pierce armor, in the southwest. Cinderhorn is in the south.
 a2_dun03,0,0	monster	Sun Djinn	31245,45
 a2_dun03,0,0	monster	Ash Drake	31246,26,15000
-a2_dun03,225,220,38,34	monster	Pyre Spirit	31247,13,10000
-a2_dun03,235,95,30,38	monster	Pyre Spirit	31247,13,10000
-a2_dun03,100,205,45,18	monster	Brand Imp	31248,14,15000
-a2_dun03,66,72,40,38	monster	Magma Colossus	31249,8,45000
+a2_dun03,225,220,38,34	monster	Pyre Spirit	31247,13,5000,10000
+a2_dun03,235,95,30,38	monster	Pyre Spirit	31247,13,5000,10000
+a2_dun03,100,205,45,18	monster	Brand Imp	31248,14,7000,15000
+a2_dun03,66,72,40,38	monster	Magma Colossus	31249,8,22000,45000
 a2_dun03,200,45,5,5	boss_monster	Cinderhorn	31251,1,1200000
 
 // The Sun King's Sanctum (53-56, #224), the act's best experience, with the act's boss every 20 minutes in the throne
@@ -364,13 +364,13 @@ a2_dun03,200,45,5,5	boss_monster	Cinderhorn	31251,1,1200000
 // foes to sleep, are everywhere. Gilded Sentinels, which stun and pierce armor, stand in the two halls in the northwest
 // and northeast, Royal Mummies, which breathe darkness, in the crypts in the south, and Gilded Mimics in the four vaults.
 a2_dun04,0,0	monster	Sun Courtier	31252,45
-a2_dun04,72,220,24,28	monster	Gilded Sentinel	31253,12,25000
-a2_dun04,225,222,24,28	monster	Gilded Sentinel	31253,12,25000
-a2_dun04,150,28,30,18	monster	Royal Mummy	31078,12,30000
-a2_dun04,70,167,17,17	monster	Gilded Mimic	31079,2,60000
-a2_dun04,230,167,17,17	monster	Gilded Mimic	31079,2,60000
-a2_dun04,70,100,17,17	monster	Gilded Mimic	31079,2,60000
-a2_dun04,230,100,17,17	monster	Gilded Mimic	31079,2,60000
+a2_dun04,72,220,24,28	monster	Gilded Sentinel	31253,12,12000,25000
+a2_dun04,225,222,24,28	monster	Gilded Sentinel	31253,12,12000,25000
+a2_dun04,150,28,30,18	monster	Royal Mummy	31078,12,15000,30000
+a2_dun04,70,167,17,17	monster	Gilded Mimic	31079,2,30000,60000
+a2_dun04,230,167,17,17	monster	Gilded Mimic	31079,2,30000,60000
+a2_dun04,70,100,17,17	monster	Gilded Mimic	31079,2,30000,60000
+a2_dun04,230,100,17,17	monster	Gilded Mimic	31079,2,30000,60000
 a2_dun04,149,232,8,4	boss_monster	Sun King	31006,1,1200000
 
 // Glassrain Flats (112-115): Sunscorch Flats' creatures, glassed by the forge's fire (db/import/mob_db.yml). Everything
@@ -383,24 +383,24 @@ a2_dun04,149,232,8,4	boss_monster	Sun King	31006,1,1200000
 // the Glassfall, #215).
 a2_glass01,0,0	monster	Glassback Crawler	31505,46
 a2_glass01,0,0	monster	Shardaxe Kobold	31507,40
-a2_glass01,66,131,8,8	monster	Glassfire Salamander	31506,6,12000
-a2_glass01,86,95,9,9	monster	Glassfire Salamander	31506,6,12000
-a2_glass01,165,82,8,8	monster	Glassfire Salamander	31506,6,12000
-a2_glass01,160,112,6,6	monster	Glassfire Salamander	31506,5,12000
-a2_glass01,290,90,9,9	monster	Glassfire Salamander	31506,6,12000
-a2_glass01,311,115,8,8	monster	Glassfire Salamander	31506,6,12000
-a2_glass01,212,212,9,9	monster	Prism Moth	31508,6,12000
-a2_glass01,212,235,8,8	monster	Prism Moth	31508,5,12000
-a2_glass01,280,272,9,9	monster	Prism Moth	31508,6,12000
-a2_glass01,312,243,9,9	monster	Prism Moth	31508,6,12000
-a2_glass01,60,210,9,9	monster	Prism Moth	31508,6,12000
-a2_glass01,322,212,8,8	monster	Mirage Caller	31509,7,15000
-a2_glass01,235,200,8,8	monster	Mirage Caller	31509,5,15000
-a2_glass01,165,215,8,8	monster	Mirage Caller	31509,5,15000
-a2_glass01,80,172,8,8	monster	Mirage Caller	31509,6,15000
-a2_glass01,275,62,9,9	monster	Sunfire Scarab	31515,4,40000
-a2_glass01,340,96,7,7	monster	Sunfire Scarab	31515,4,40000
-a2_glass01,330,132,7,7	monster	Sunfire Scarab	31515,4,40000
+a2_glass01,66,131,8,8	monster	Glassfire Salamander	31506,6,6000,12000
+a2_glass01,86,95,9,9	monster	Glassfire Salamander	31506,6,6000,12000
+a2_glass01,165,82,8,8	monster	Glassfire Salamander	31506,6,6000,12000
+a2_glass01,160,112,6,6	monster	Glassfire Salamander	31506,5,6000,12000
+a2_glass01,290,90,9,9	monster	Glassfire Salamander	31506,6,6000,12000
+a2_glass01,311,115,8,8	monster	Glassfire Salamander	31506,6,6000,12000
+a2_glass01,212,212,9,9	monster	Prism Moth	31508,6,6000,12000
+a2_glass01,212,235,8,8	monster	Prism Moth	31508,5,6000,12000
+a2_glass01,280,272,9,9	monster	Prism Moth	31508,6,6000,12000
+a2_glass01,312,243,9,9	monster	Prism Moth	31508,6,6000,12000
+a2_glass01,60,210,9,9	monster	Prism Moth	31508,6,6000,12000
+a2_glass01,322,212,8,8	monster	Mirage Caller	31509,7,7000,15000
+a2_glass01,235,200,8,8	monster	Mirage Caller	31509,5,7000,15000
+a2_glass01,165,215,8,8	monster	Mirage Caller	31509,5,7000,15000
+a2_glass01,80,172,8,8	monster	Mirage Caller	31509,6,7000,15000
+a2_glass01,275,62,9,9	monster	Sunfire Scarab	31515,4,20000,40000
+a2_glass01,340,96,7,7	monster	Sunfire Scarab	31515,4,20000,40000
+a2_glass01,330,132,7,7	monster	Sunfire Scarab	31515,4,20000,40000
 a2_glass01,0,0	boss_monster	Glasshide Mammoth	31516,1,600000
 a2_glass01,300,100,3,3	boss_monster	Glassmaw	31517,1,1350000,450000
 
@@ -412,21 +412,21 @@ a2_glass01,300,100,3,3	boss_monster	Glassmaw	31517,1,1350000,450000
 // spires have been shattered.
 a2_glass02,0,0	monster	Shardmane Wolf	31510,42
 a2_glass02,0,0	monster	Whirling Shard	31514,40
-a2_glass02,250,335,10,10	monster	Shardwing Gargoyle	31512,7,12000
-a2_glass02,165,325,9,9	monster	Shardwing Gargoyle	31512,6,12000
-a2_glass02,72,316,9,9	monster	Shardwing Gargoyle	31512,6,12000
-a2_glass02,100,326,8,8	monster	Shardwing Gargoyle	31512,6,12000
-a2_glass02,262,312,9,9	monster	Shardwing Gargoyle	31512,6,12000
-a2_glass02,239,168,9,9	monster	Glass Wanderer	31513,8,15000
-a2_glass02,180,172,8,8	monster	Glass Wanderer	31513,8,15000
-a2_glass02,130,172,9,9	monster	Glass Wanderer	31513,7,15000
-a2_glass02,128,125,9,9	monster	Glass Wanderer	31513,8,15000
-a2_glass02,172,220,10,10	monster	Tempest Eye	31511,6,15000
-a2_glass02,331,250,10,10	monster	Tempest Eye	31511,7,15000
-a2_glass02,350,268,9,9	monster	Tempest Eye	31511,6,15000
-a2_glass02,72,225,10,10	monster	Tempest Eye	31511,6,15000
-a2_glass02,188,122,9,9	monster	Squall Wisp	31518,6,40000
-a2_glass02,188,96,8,8	monster	Squall Wisp	31518,6,40000
+a2_glass02,250,335,10,10	monster	Shardwing Gargoyle	31512,7,6000,12000
+a2_glass02,165,325,9,9	monster	Shardwing Gargoyle	31512,6,6000,12000
+a2_glass02,72,316,9,9	monster	Shardwing Gargoyle	31512,6,6000,12000
+a2_glass02,100,326,8,8	monster	Shardwing Gargoyle	31512,6,6000,12000
+a2_glass02,262,312,9,9	monster	Shardwing Gargoyle	31512,6,6000,12000
+a2_glass02,239,168,9,9	monster	Glass Wanderer	31513,8,7000,15000
+a2_glass02,180,172,8,8	monster	Glass Wanderer	31513,8,7000,15000
+a2_glass02,130,172,9,9	monster	Glass Wanderer	31513,7,7000,15000
+a2_glass02,128,125,9,9	monster	Glass Wanderer	31513,8,7000,15000
+a2_glass02,172,220,10,10	monster	Tempest Eye	31511,6,7000,15000
+a2_glass02,331,250,10,10	monster	Tempest Eye	31511,7,7000,15000
+a2_glass02,350,268,9,9	monster	Tempest Eye	31511,6,7000,15000
+a2_glass02,72,225,10,10	monster	Tempest Eye	31511,6,7000,15000
+a2_glass02,188,122,9,9	monster	Squall Wisp	31518,6,20000,40000
+a2_glass02,188,96,8,8	monster	Squall Wisp	31518,6,20000,40000
 a2_glass02,0,0	boss_monster	Old Stormfang	31519,1,600000
 a2_glass02,188,110,3,3	boss_monster	Glasstorm Serpent	31520,1,1350000,450000
 
@@ -437,18 +437,18 @@ a2_glass02,188,110,3,3	boss_monster	Glasstorm Serpent	31520,1,1350000,450000
 // to walk the maze.
 a2_sealed,0,0	monster	Woken Legionnaire	31521,42
 a2_sealed,0,0	monster	Glass-Bound Mummy	31522,38
-a2_sealed,38,122,5,5	monster	Tomb Seer	31523,5,15000
-a2_sealed,52,108,5,5	monster	Tomb Seer	31523,5,15000
-a2_sealed,24,150,5,5	monster	Tomb Seer	31523,5,15000
-a2_sealed,52,164,5,5	monster	Tomb Seer	31523,5,15000
-a2_sealed,80,136,5,5	monster	Tomb Seer	31523,5,15000
-a2_sealed,94,94,5,5	monster	Tomb Seer	31523,5,15000
-a2_sealed,108,178,5,5	monster	Obsidian Sentinel	31524,5,20000
-a2_sealed,136,178,5,5	monster	Obsidian Sentinel	31524,5,20000
-a2_sealed,206,94,5,5	monster	Obsidian Sentinel	31524,5,20000
-a2_sealed,192,80,5,5	monster	Obsidian Sentinel	31524,5,20000
-a2_sealed,192,38,5,5	monster	Obsidian Sentinel	31524,5,20000
-a2_sealed,206,24,5,5	monster	Obsidian Sentinel	31524,5,20000
+a2_sealed,38,122,5,5	monster	Tomb Seer	31523,5,7000,15000
+a2_sealed,52,108,5,5	monster	Tomb Seer	31523,5,7000,15000
+a2_sealed,24,150,5,5	monster	Tomb Seer	31523,5,7000,15000
+a2_sealed,52,164,5,5	monster	Tomb Seer	31523,5,7000,15000
+a2_sealed,80,136,5,5	monster	Tomb Seer	31523,5,7000,15000
+a2_sealed,94,94,5,5	monster	Tomb Seer	31523,5,7000,15000
+a2_sealed,108,178,5,5	monster	Obsidian Sentinel	31524,5,10000,20000
+a2_sealed,136,178,5,5	monster	Obsidian Sentinel	31524,5,10000,20000
+a2_sealed,206,94,5,5	monster	Obsidian Sentinel	31524,5,10000,20000
+a2_sealed,192,80,5,5	monster	Obsidian Sentinel	31524,5,10000,20000
+a2_sealed,192,38,5,5	monster	Obsidian Sentinel	31524,5,10000,20000
+a2_sealed,206,24,5,5	monster	Obsidian Sentinel	31524,5,10000,20000
 a2_sealed,220,219,4,4	boss_monster	The Sealed King	31525,1,1800000,900000
 
 //===== Areas ================================================

@@ -170,20 +170,20 @@ a1_ember03,47,29,0	warp	a1_ember03_ember02	1,1,a1_ember02,137,141
 // tricks and the road's NPCs and events are in greenwood.txt.
 // The Old Tusker, in the meadow, comes back every 10 minutes, and the road's boss, the Briar Matron, every 22 to 30.
 // The official monsters that drop the twelve common cards (Poring, Fabre and the rest) moved to the Memory Rift.
-a1_fild01,70,88,30,38	monster	Dew Slime	31117,29
-a1_fild01,130,68,28,20	monster	Dew Slime	31117,11
-a1_fild01,145,68,44,20	monster	Hedge Piglet	31119,17
-a1_fild01,225,85,34,34	monster	Hedge Piglet	31119,13
-a1_fild01,110,100,8,8	monster	Dust Moth	31120,3
-a1_fild01,105,135,8,8	monster	Dust Moth	31120,3
-a1_fild01,130,115,8,8	monster	Dust Moth	31120,3
-a1_fild01,150,125,8,8	monster	Dust Moth	31120,3
-a1_fild01,125,150,8,8	monster	Dust Moth	31120,3
-a1_fild01,172,120,8,8	monster	Dust Moth	31120,3
-a1_fild01,150,165,8,8	monster	Dust Moth	31120,3
-a1_fild01,172,160,8,8	monster	Dust Moth	31120,3
-a1_fild01,120,185,8,8	monster	Dust Moth	31120,3
-a1_fild01,160,190,8,8	monster	Dust Moth	31120,3
+a1_fild01,70,88,30,38	monster	Dew Slime	31117,29,5000,5000
+a1_fild01,130,68,28,20	monster	Dew Slime	31117,11,5000,5000
+a1_fild01,145,68,44,20	monster	Hedge Piglet	31119,17,5000,5000
+a1_fild01,225,85,34,34	monster	Hedge Piglet	31119,13,5000,5000
+a1_fild01,110,100,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,105,135,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,130,115,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,150,125,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,125,150,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,172,120,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,150,165,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,172,160,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,120,185,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,160,190,8,8	monster	Dust Moth	31120,3,5000,5000
 a1_fild01,72,150,5,5	monster	Nettle Wasp	31123,5,60000,30000
 a1_fild01,61,174,5,5	monster	Nettle Wasp	31123,5,60000,30000
 a1_fild01,85,172,5,5	monster	Nettle Wasp	31123,5,60000,30000
@@ -191,12 +191,12 @@ a1_fild01,75,195,5,5	monster	Nettle Wasp	31123,5,60000,30000
 a1_fild01,70,222,5,5	monster	Nettle Wasp	31123,5,60000,30000
 a1_fild01,85,235,5,5	monster	Nettle Wasp	31123,5,60000,30000
 a1_fild01,62,245,5,5	monster	Nettle Wasp	31123,5,60000,30000
-a1_fild01,145,235,46,26	monster	Grove Monkey	31126,12
-a1_fild01,125,310,62,42	monster	Grove Monkey	31126,13
-a1_fild01,181,283,27,29	monster	Briar Spider	31127,15
-a1_fild01,214,275,22,74	monster	Briar Spider	31127,10
-a1_fild01,180,75,75,34	monster	Lucky Hare	31128,5
-a1_fild01,140,145,46,60	monster	Lucky Hare	31128,5
+a1_fild01,145,235,46,26	monster	Grove Monkey	31126,12,5000,5000
+a1_fild01,125,310,62,42	monster	Grove Monkey	31126,13,5000,5000
+a1_fild01,181,283,27,29	monster	Briar Spider	31127,15,10000,5000
+a1_fild01,214,275,22,74	monster	Briar Spider	31127,10,10000,5000
+a1_fild01,180,75,75,34	monster	Lucky Hare	31128,5,5000,5000
+a1_fild01,140,145,46,60	monster	Lucky Hare	31128,5,5000,5000
 a1_fild01,200,78,30,20	boss_monster	Old Tusker	31129,1,600000
 a1_fild01,183,285,15,15	boss_monster	Briar Matron	31130,1,1350000,450000
 
@@ -207,9 +207,9 @@ a1_fild01,183,285,15,15	boss_monster	Briar Matron	31130,1,1350000,450000
 // cutpurses pick up loot. fallowfield.txt has the rest.
 a1_fild05,0,0	monster	Clover Grub	31118,50
 a1_fild05,0,0	monster	Burrow Mole	31125,45
-a1_fild05,85,250,28,38	monster	Thornback Beetle	31122,25,8000
-a1_fild05,266,228,22,24	monster	Brook Toad	31121,20,8000
-a1_fild05,62,55,28,32	monster	Roadside Cutpurse	31124,25,12000
+a1_fild05,85,250,28,38	monster	Thornback Beetle	31122,25,4000,8000
+a1_fild05,266,228,22,24	monster	Brook Toad	31121,20,4000,8000
+a1_fild05,62,55,28,32	monster	Roadside Cutpurse	31124,25,6000,12000
 a1_fild05,55,50,8,8	boss_monster	Rook	31552,1,600000,0,0,2
 a1_fild05,115,140,20,20	boss_monster	Furrow	31553,1,900000,300000,0,2
 
@@ -220,34 +220,34 @@ a1_fild05,115,140,20,20	boss_monster	Furrow	31553,1,900000,300000,0,2
 // Glowflies come to the aid of their own kind. The monsters' tricks and the hollow's NPCs and events are in
 // spore_hollow.txt.
 // The Bloodwing, in the sinkhole, comes back every 10 minutes, and the hollow's boss, the Glowfly Queen, every 22 to 30.
-a1_fild02,345,225,35,35	monster	Capspore	31131,20
-a1_fild02,325,325,45,25	monster	Capspore	31131,20
-a1_fild02,325,140,40,45	monster	Capspore	31131,20
-a1_fild02,255,255,45,35	monster	Rot Roach	31132,25
-a1_fild02,115,315,35,35	monster	Rot Roach	31132,12
-a1_fild02,355,50,15,40	monster	Rot Roach	31132,8
-a1_fild02,230,294,5,5	monster	Glowfly	31135,3
-a1_fild02,212,334,5,5	monster	Glowfly	31135,3
-a1_fild02,211,298,5,5	monster	Glowfly	31135,3
-a1_fild02,250,294,5,5	monster	Glowfly	31135,3
-a1_fild02,195,335,5,5	monster	Glowfly	31135,3
-a1_fild02,170,322,5,5	monster	Glowfly	31135,3
-a1_fild02,176,290,5,5	monster	Glowfly	31135,3
-a1_fild02,168,304,5,5	monster	Glowfly	31135,3
-a1_fild02,228,325,5,5	monster	Glowfly	31135,3
-a1_fild02,164,235,5,5	monster	Glowfly	31135,3
-a1_fild02,170,263,5,5	monster	Glowfly	31135,3
-a1_fild02,155,281,5,5	monster	Glowfly	31135,3
-a1_fild02,157,253,5,5	monster	Glowfly	31135,3
-a1_fild02,176,295,5,5	monster	Glowfly	31135,3
-a1_fild02,155,224,5,5	monster	Glowfly	31135,3
-a1_fild02,235,195,30,20	monster	Pearl Snail	31140,15
-a1_fild02,215,130,45,40	monster	Shriekroot	31137,22
-a1_fild02,277,50,20,40	monster	Shriekroot	31137,8
-a1_fild02,60,280,30,70	monster	Hollow Bat	31139,8
-a1_fild02,60,130,30,70	monster	Hollow Bat	31139,9
-a1_fild02,115,165,40,35	monster	Hollow Bat	31139,10
-a1_fild02,100,70,50,30	monster	Hollow Bat	31139,8
+a1_fild02,345,225,35,35	monster	Capspore	31131,20,5000,5000
+a1_fild02,325,325,45,25	monster	Capspore	31131,20,5000,5000
+a1_fild02,325,140,40,45	monster	Capspore	31131,20,5000,5000
+a1_fild02,255,255,45,35	monster	Rot Roach	31132,25,10000,5000
+a1_fild02,115,315,35,35	monster	Rot Roach	31132,12,10000,5000
+a1_fild02,355,50,15,40	monster	Rot Roach	31132,8,10000,5000
+a1_fild02,230,294,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,212,334,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,211,298,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,250,294,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,195,335,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,170,322,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,176,290,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,168,304,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,228,325,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,164,235,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,170,263,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,155,281,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,157,253,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,176,295,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,155,224,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,235,195,30,20	monster	Pearl Snail	31140,15,5000,5000
+a1_fild02,215,130,45,40	monster	Shriekroot	31137,22,30000,15000
+a1_fild02,277,50,20,40	monster	Shriekroot	31137,8,30000,15000
+a1_fild02,60,280,30,70	monster	Hollow Bat	31139,8,10000,5000
+a1_fild02,60,130,30,70	monster	Hollow Bat	31139,9,10000,5000
+a1_fild02,115,165,40,35	monster	Hollow Bat	31139,10,10000,5000
+a1_fild02,100,70,50,30	monster	Hollow Bat	31139,8,10000,5000
 a1_fild02,115,165,30,25	boss_monster	Bloodwing	31141,1,600000
 a1_fild02,165,260,15,15	boss_monster	Glowfly Queen	31142,1,1350000,450000
 
@@ -257,11 +257,11 @@ a1_fild02,165,260,15,15	boss_monster	Glowfly Queen	31142,1,1350000,450000
 // mossgate.txt brings up the Thornmother when all five garden beds are in bloom, and has the rest.
 a1_fild06,0,0	monster	Mosshopper	31133,50
 a1_fild06,0,0	monster	Rootworm	31136,45
-a1_fild06,175,308,24,16	monster	Nutthief	31134,25,10000
-a1_fild06,318,228,16,22	monster	Bloomtrap	31138,10,30000
-a1_fild06,306,160,20,14	monster	Bloomtrap	31138,8,30000
-a1_fild06,252,58,22,14	monster	Bloomtrap	31138,12,30000
-a1_fild06,75,112,22,20	monster	Root Lurker	31148,18,15000
+a1_fild06,175,308,24,16	monster	Nutthief	31134,25,5000,10000
+a1_fild06,318,228,16,22	monster	Bloomtrap	31138,10,15000,30000
+a1_fild06,306,160,20,14	monster	Bloomtrap	31138,8,15000,30000
+a1_fild06,252,58,22,14	monster	Bloomtrap	31138,12,15000,30000
+a1_fild06,75,112,22,20	monster	Root Lurker	31148,18,7000,15000
 a1_fild06,185,310,8,8	boss_monster	The Hoarder	31554,1,600000,0,0,2
 
 // Rotwood Den (15-20): an ant nest that swallowed an old mine (#208). Brood Workers carry food along every tunnel, and
@@ -272,13 +272,13 @@ a1_fild06,185,310,8,8	boss_monster	The Hoarder	31554,1,600000,0,0,2
 // The Delver Foreman comes back to the Old Dig every 10 minutes, and the den's boss, the Brood Queen, to the hatchery's
 // far corner every 22 to 30. Their tricks are in rotwood_den.txt.
 a1_den,0,0	monster	Brood Worker	31143,45
-a1_den,106,145,14,17	monster	Brood Soldier	31145,10,12000
-a1_den,171,29,21,9	monster	Brood Soldier	31145,10,12000
-a1_den,62,69,18,23	monster	Dead Delver	31147,20,20000
-a1_den,137,78,13,26	monster	Corpse Bloom	31144,10,25000
-a1_den,168,56,8,8	monster	Corpse Bloom	31144,5,25000
-a1_den,153,130,17,24	monster	Brood Nurse	31146,10,15000
-a1_den,153,130,17,24	monster	Amber Egg Sac	31150,12,25000
+a1_den,106,145,14,17	monster	Brood Soldier	31145,10,6000,12000
+a1_den,171,29,21,9	monster	Brood Soldier	31145,10,6000,12000
+a1_den,62,69,18,23	monster	Dead Delver	31147,20,10000,20000
+a1_den,137,78,13,26	monster	Corpse Bloom	31144,10,12000,25000
+a1_den,168,56,8,8	monster	Corpse Bloom	31144,5,12000,25000
+a1_den,153,130,17,24	monster	Brood Nurse	31146,10,7000,15000
+a1_den,153,130,17,24	monster	Amber Egg Sac	31150,12,12000,25000
 a1_den,60,65,12,12	boss_monster	Delver Foreman	31151,1,600000
 a1_den,158,146,7,6	boss_monster	Brood Queen	31152,1,1350000,450000
 // Wolfrun Hills (20-26): its own monsters (db/import/mob_db.yml), the beasts of the rocky hills and the poachers who
@@ -291,17 +291,17 @@ a1_den,158,146,7,6	boss_monster	Brood Queen	31152,1,1350000,450000
 // Two rare ones respawn slowly: the Poacher Chief, at his camp, every 10 minutes and Old Greyback, in the bears'
 // bowl, every 15. The hills' boss, the Pack Leader, comes to the Howling Crown in the north-east every 15 to 20
 // minutes. Their tricks are in wolfrun_hills.txt.
-a1_fild03,150,180,150,165	monster	Hill Wolf	31153,50
-a1_fild03,82,285,18,50	monster	Hill Wolf	31153,14,12000
-a1_fild03,42,197,15,13	monster	Hill Wolf	31153,6,12000
-a1_fild03,190,340,22,45	monster	Crag Condor	31157,14,10000
-a1_fild03,245,157,20,12	monster	Crag Condor	31157,8,10000
-a1_fild03,220,122,21,12	monster	Poacher Trapper	31551,16,15000
-a1_fild03,220,122,21,12	monster	Poacher	31158,10,15000
-a1_fild03,165,182,22,12	monster	Poacher Trapper	31551,4,15000
-a1_fild03,125,62,35,25	monster	Cave Bear	31154,18,20000
-a1_fild03,82,125,22,22	monster	Cairn Golem	31159,12,25000
-a1_fild03,140,150,25,15	monster	Cairn Golem	31159,5,25000
+a1_fild03,150,180,150,165	monster	Hill Wolf	31153,50,5000,5000
+a1_fild03,82,285,18,50	monster	Hill Wolf	31153,14,6000,12000
+a1_fild03,42,197,15,13	monster	Hill Wolf	31153,6,6000,12000
+a1_fild03,190,340,22,45	monster	Crag Condor	31157,14,5000,10000
+a1_fild03,245,157,20,12	monster	Crag Condor	31157,8,5000,10000
+a1_fild03,220,122,21,12	monster	Poacher Trapper	31551,16,7000,15000
+a1_fild03,220,122,21,12	monster	Poacher	31158,10,7000,15000
+a1_fild03,165,182,22,12	monster	Poacher Trapper	31551,4,7000,15000
+a1_fild03,125,62,35,25	monster	Cave Bear	31154,18,10000,20000
+a1_fild03,82,125,22,22	monster	Cairn Golem	31159,12,12000,25000
+a1_fild03,140,150,25,15	monster	Cairn Golem	31159,5,12000,25000
 a1_fild03,220,122,8,6	boss_monster	Poacher Chief	31160,1,600000
 a1_fild03,130,50,8,8	boss_monster	Old Greyback	31161,1,900000
 a1_fild03,230,258,10,10	boss_monster	Pack Leader	31002,1,900000,300000
@@ -312,13 +312,13 @@ a1_fild03,230,258,10,10	boss_monster	Pack Leader	31002,1,900000,300000
 // southeast. adderstone.txt has the rest.
 a1_fild07,0,0	monster	Snow Hare	31557,40
 a1_fild07,0,0	monster	Scrub Raccoon	31156,45
-a1_fild07,62,92,8,8	monster	Rock Adder	31155,10,15000
-a1_fild07,110,128,9,8	monster	Rock Adder	31155,10,15000
-a1_fild07,180,114,8,7	monster	Rock Adder	31155,10,15000
-a1_fild07,192,200,8,7	monster	Rock Adder	31155,10,15000
-a1_fild07,228,111,20,11	monster	Frost Wisp	31558,16,5000
-a1_fild07,252,146,14,20	monster	Frost Wisp	31558,14,5000
-a1_fild07,248,240,22,14	monster	Ridge Ape	31559,15,30000
+a1_fild07,62,92,8,8	monster	Rock Adder	31155,10,7000,15000
+a1_fild07,110,128,9,8	monster	Rock Adder	31155,10,7000,15000
+a1_fild07,180,114,8,7	monster	Rock Adder	31155,10,7000,15000
+a1_fild07,192,200,8,7	monster	Rock Adder	31155,10,7000,15000
+a1_fild07,228,111,20,11	monster	Frost Wisp	31558,16,2000,5000
+a1_fild07,252,146,14,20	monster	Frost Wisp	31558,14,2000,5000
+a1_fild07,248,240,22,14	monster	Ridge Ape	31559,15,15000,30000
 a1_fild07,250,242,8,8	boss_monster	Whiteface	31560,1,600000
 a1_fild07,222,72,8,8	boss_monster	Rimecoil	31561,1,900000,300000
 
@@ -331,21 +331,21 @@ a1_fild07,222,72,8,8	boss_monster	Rimecoil	31561,1,900000,300000
 // the clearing at the woods' heart.
 a1_fild04,0,0	monster	Lost Woodsman	31100,50
 a1_fild04,0,0	monster	Wisp	31102,45
-a1_fild04,96,206,8,8	monster	Ghost Wolf	31103,5,10000
-a1_fild04,118,82,9,8	monster	Ghost Wolf	31103,5,10000
-a1_fild04,236,78,9,8	monster	Ghost Wolf	31103,5,10000
-a1_fild04,318,196,8,9	monster	Ghost Wolf	31103,5,10000
-a1_fild04,158,306,9,8	monster	Ghost Wolf	31103,5,10000
-a1_fild04,323,326,16,14	monster	Pumpkin Wraith	31104,25,10000
-a1_fild04,323,326,16,14	monster	Jack-o'-Lurker	31107,10,20000
-a1_fild04,150,222,24,20	monster	Lantern Ghost	31109,10,15000
-a1_fild04,252,222,22,20	monster	Lantern Ghost	31109,10,15000
-a1_fild04,152,132,26,20	monster	Night Mare	31110,8,20000
-a1_fild04,258,136,20,20	monster	Night Mare	31110,7,20000
-a1_fild04,316,72,15,20	monster	Wailing Banshee	31112,15,20000
-a1_fild04,72,336,26,14	monster	Weeping Maiden	31106,15,20000
+a1_fild04,96,206,8,8	monster	Ghost Wolf	31103,5,5000,10000
+a1_fild04,118,82,9,8	monster	Ghost Wolf	31103,5,5000,10000
+a1_fild04,236,78,9,8	monster	Ghost Wolf	31103,5,5000,10000
+a1_fild04,318,196,8,9	monster	Ghost Wolf	31103,5,5000,10000
+a1_fild04,158,306,9,8	monster	Ghost Wolf	31103,5,5000,10000
+a1_fild04,323,326,16,14	monster	Pumpkin Wraith	31104,25,5000,10000
+a1_fild04,323,326,16,14	monster	Jack-o'-Lurker	31107,10,10000,20000
+a1_fild04,150,222,24,20	monster	Lantern Ghost	31109,10,7000,15000
+a1_fild04,252,222,22,20	monster	Lantern Ghost	31109,10,7000,15000
+a1_fild04,152,132,26,20	monster	Night Mare	31110,8,10000,20000
+a1_fild04,258,136,20,20	monster	Night Mare	31110,7,10000,20000
+a1_fild04,316,72,15,20	monster	Wailing Banshee	31112,15,10000,20000
+a1_fild04,72,336,26,14	monster	Weeping Maiden	31106,15,10000,20000
 // A few Withered Willows have followed the woodcutter home. The rest of the dead trees are in the Hangman's Grove.
-a1_fild04,95,130,16,9	monster	Withered Willow	31099,8,10000
+a1_fild04,95,130,16,9	monster	Withered Willow	31099,8,5000,10000
 a1_fild04,0,0	boss_monster	Headless Horseman	31113,1,1800000,900000
 a1_fild04,204,152,10,10	boss_monster	Hollow King	31114,1,1800000,900000
 
@@ -354,49 +354,49 @@ a1_fild04,204,152,10,10	boss_monster	Hollow King	31114,1,1800000,900000
 // drift by the way in and sting to slow, Silt Crabs bury themselves in the silt of the southern pools, Ink Squids
 // blind from the eastern rings and the northern water, Mire Kappas bow to whoever fights them on the western islands,
 // and Fen Drakes hold the far north-east. The Giant Dragonfly comes every 5 minutes, at the crossing before them.
-a1_dun01,60,45,45,30	monster	Moon Jelly	31163,20
-a1_dun01,75,120,40,35	monster	Moon Jelly	31163,20
-a1_dun01,165,75,45,25	monster	Silt Crab	31011,36
-a1_dun01,240,75,45,25	monster	Ink Squid	31009,18
-a1_dun01,150,225,40,30	monster	Ink Squid	31009,14
-a1_dun01,75,200,40,30	monster	Mire Kappa	31010,18
-a1_dun01,140,160,25,20	monster	Mire Kappa	31010,10
-a1_dun01,235,200,45,60	monster	Fen Drake	31007,24
+a1_dun01,60,45,45,30	monster	Moon Jelly	31163,20,5000,5000
+a1_dun01,75,120,40,35	monster	Moon Jelly	31163,20,5000,5000
+a1_dun01,165,75,45,25	monster	Silt Crab	31011,36,10000,5000
+a1_dun01,240,75,45,25	monster	Ink Squid	31009,18,10000,5000
+a1_dun01,150,225,40,30	monster	Ink Squid	31009,14,10000,5000
+a1_dun01,75,200,40,30	monster	Mire Kappa	31010,18,10000,5000
+a1_dun01,140,160,25,20	monster	Mire Kappa	31010,10,10000,5000
+a1_dun01,235,200,45,60	monster	Fen Drake	31007,24,10000,5000
 a1_dun01,195,200,15,15	boss_monster	Giant Dragonfly	31012,1,300000
 
 // The sunken gaol (F2, 28-31): Drowned Prisoners fill the cell block in the west and leave slowing puddles, Chained
 // Mourners swing their chains in the halls before it, Tomb Hoppers curse in the eastern caves and Funeral Puppets
 // snare between them. The Deadeye Warden keeps the watch post outside the cells, every 10 minutes.
-a1_dun02,215,240,45,35	monster	Tomb Hopper	31066,20
-a1_dun02,215,105,50,40	monster	Tomb Hopper	31066,19
-a1_dun02,225,165,35,25	monster	Funeral Puppet	31068,22
-a1_dun02,115,85,35,35	monster	Chained Mourner	31071,23
-a1_dun02,100,145,30,20	monster	Chained Mourner	31071,20
-a1_dun02,70,200,40,45	monster	Drowned Prisoner	31067,43
+a1_dun02,215,240,45,35	monster	Tomb Hopper	31066,20,10000,5000
+a1_dun02,215,105,50,40	monster	Tomb Hopper	31066,19,10000,5000
+a1_dun02,225,165,35,25	monster	Funeral Puppet	31068,22,10000,5000
+a1_dun02,115,85,35,35	monster	Chained Mourner	31071,23,10000,5000
+a1_dun02,100,145,30,20	monster	Chained Mourner	31071,20,10000,5000
+a1_dun02,70,200,40,45	monster	Drowned Prisoner	31067,43,5000,5000
 a1_dun02,125,180,5,5	boss_monster	Deadeye Warden	31170,1,600000
 
 // The moon shrine (F3, 29-35): Tomb Hoppers in the eastern halls, Moonstone Sentinels standing still along the
 // southern run, Funeral Puppets in the chambers above them, and Moon Acolytes blessing whatever fights beside them in
 // the western temple. Moon Hermits, no longer rare, keep to the northern chambers. The Crypt Warden guards the sealed
 // door in the north-west, every 20 to 30 minutes.
-a1_dun03,245,150,45,130	monster	Tomb Hopper	31066,24
-a1_dun03,100,50,95,40	monster	Moonstone Sentinel	31069,28
-a1_dun03,80,130,75,35	monster	Funeral Puppet	31068,38
-a1_dun03,60,220,55,70	monster	Moon Acolyte	31070,42
-a1_dun03,150,220,35,70	monster	Moon Hermit	31171,20
+a1_dun03,245,150,45,130	monster	Tomb Hopper	31066,24,10000,5000
+a1_dun03,100,50,95,40	monster	Moonstone Sentinel	31069,28,30000,15000
+a1_dun03,80,130,75,35	monster	Funeral Puppet	31068,38,10000,5000
+a1_dun03,60,220,55,70	monster	Moon Acolyte	31070,42,10000,5000
+a1_dun03,150,220,35,70	monster	Moon Hermit	31171,20,5000,5000
 a1_dun03,40,268,12,12	boss_monster	Crypt Warden	31172,1,1200000,600000
 
 // The Lady's court (F4, 33-36): Moon Foxes in the southern halls, Foxfires in the middle and northern rooms, Masked
 // Dancers along the eastern wing, and Lady's Sworn guarding the doorways to her court. The act's boss
 // (db/import/mob_db.yml, moonlit_hollows.txt) comes every 20 to 25 minutes, in her court in the north-west.
-a1_dun04,165,70,55,35	monster	Moon Fox	31072,18
-a1_dun04,50,75,35,30	monster	Moon Fox	31072,15
-a1_dun04,150,160,45,25	monster	Foxfire	31073,15
-a1_dun04,165,225,50,35	monster	Foxfire	31073,14
-a1_dun04,245,150,25,100	monster	Masked Dancer	31168,26
-a1_dun04,65,215,30,40	monster	Lady's Sworn	31169,12
-a1_dun04,55,140,20,22	monster	Lady's Sworn	31169,5
-a1_dun04,115,240,15,15	monster	Lady's Sworn	31169,5
+a1_dun04,165,70,55,35	monster	Moon Fox	31072,18,10000,5000
+a1_dun04,50,75,35,30	monster	Moon Fox	31072,15,10000,5000
+a1_dun04,150,160,45,25	monster	Foxfire	31073,15,10000,5000
+a1_dun04,165,225,50,35	monster	Foxfire	31073,14,10000,5000
+a1_dun04,245,150,25,100	monster	Masked Dancer	31168,26,10000,5000
+a1_dun04,65,215,30,40	monster	Lady's Sworn	31169,12,10000,5000
+a1_dun04,55,140,20,22	monster	Lady's Sworn	31169,5,10000,5000
+a1_dun04,115,240,15,15	monster	Lady's Sworn	31169,5,10000,5000
 a1_dun04,55,247,15,7	boss_monster	Moonlit Lady	31001,1,1200000,300000
 
 // Mirefen (16-25, #212), a drowned village in a marsh off Spore Hollow's southwest. Bog Rats, which stand up for each
@@ -405,19 +405,19 @@ a1_dun04,55,247,15,7	boss_monster	Moonlit Lady	31001,1,1200000,300000
 // Vashk's. Carrion Flies have the northern marsh. mirefen.txt has the rest.
 a1_fild08,0,0	monster	Bog Rat	31162,45
 a1_fild08,0,0	monster	Pale Newt	31008,40
-a1_fild08,270,109,5,5	monster	Gloom Eel	31164,6,10000
-a1_fild08,307,128,5,5	monster	Gloom Eel	31164,6,10000
-a1_fild08,292,172,5,5	monster	Gloom Eel	31164,6,10000
-a1_fild08,250,205,5,5	monster	Gloom Eel	31164,6,10000
-a1_fild08,250,228,5,5	monster	Gloom Eel	31164,6,10000
-a1_fild08,233,220,5,5	monster	Gloom Eel	31164,5,10000
-a1_fild08,270,45,40,16	monster	Mossback Turtle	31165,16,25000
-a1_fild08,185,80,24,16	monster	Mossback Turtle	31165,9,25000
-a1_fild08,158,234,9,12	monster	Reedcutter	31562,10,15000
-a1_fild08,186,243,9,6	monster	Reedcutter	31562,7,15000
-a1_fild08,160,270,6,16	monster	Reedcutter	31562,7,15000
-a1_fild08,102,265,8,8	monster	Reedcutter	31562,6,15000
-a1_fild08,175,160,30,20	monster	Carrion Fly	31149,15,12000
+a1_fild08,270,109,5,5	monster	Gloom Eel	31164,6,5000,10000
+a1_fild08,307,128,5,5	monster	Gloom Eel	31164,6,5000,10000
+a1_fild08,292,172,5,5	monster	Gloom Eel	31164,6,5000,10000
+a1_fild08,250,205,5,5	monster	Gloom Eel	31164,6,5000,10000
+a1_fild08,250,228,5,5	monster	Gloom Eel	31164,6,5000,10000
+a1_fild08,233,220,5,5	monster	Gloom Eel	31164,5,5000,10000
+a1_fild08,270,45,40,16	monster	Mossback Turtle	31165,16,12000,25000
+a1_fild08,185,80,24,16	monster	Mossback Turtle	31165,9,12000,25000
+a1_fild08,158,234,9,12	monster	Reedcutter	31562,10,7000,15000
+a1_fild08,186,243,9,6	monster	Reedcutter	31562,7,7000,15000
+a1_fild08,160,270,6,16	monster	Reedcutter	31562,7,7000,15000
+a1_fild08,102,265,8,8	monster	Reedcutter	31562,6,7000,15000
+a1_fild08,175,160,30,20	monster	Carrion Fly	31149,15,6000,12000
 a1_fild08,290,48,6,6	boss_monster	Shrineback	31563,1,600000
 a1_fild08,160,234,4,4	boss_monster	Vashk	31564,1,900000,300000
 
@@ -427,17 +427,17 @@ a1_fild08,160,234,4,4	boss_monster	Vashk	31564,1,900000,300000
 // south; and Forest Wraiths to the eastern woods. The Hangman comes when he's called. hangmans_grove.txt has the rest.
 a1_fild09,0,0	monster	Withered Willow	31099,45
 a1_fild09,0,0	monster	Shroud Moth	31565,40
-a1_fild09,150,248,24,12	monster	Hanging Tree	31108,7,30000
-a1_fild09,146,276,28,12	monster	Hanging Tree	31108,7,30000
-a1_fild09,170,300,22,9	monster	Hanging Tree	31108,6,30000
-a1_fild09,322,104,16,14	monster	Grave Spore	31101,12,30000
-a1_fild09,326,70,16,12	monster	Grave Spore	31101,10,30000
-a1_fild09,270,110,16,14	monster	Grave Spore	31101,8,30000
-a1_fild09,90,146,24,10	monster	Hollow Elder	31105,8,15000
-a1_fild09,182,134,12,18	monster	Hollow Elder	31105,7,15000
-a1_fild09,228,150,9,18	monster	Hollow Elder	31105,7,15000
-a1_fild09,304,254,14,16	monster	Forest Wraith	31111,8,20000
-a1_fild09,312,176,8,24	monster	Forest Wraith	31111,8,20000
+a1_fild09,150,248,24,12	monster	Hanging Tree	31108,7,15000,30000
+a1_fild09,146,276,28,12	monster	Hanging Tree	31108,7,15000,30000
+a1_fild09,170,300,22,9	monster	Hanging Tree	31108,6,15000,30000
+a1_fild09,322,104,16,14	monster	Grave Spore	31101,12,15000,30000
+a1_fild09,326,70,16,12	monster	Grave Spore	31101,10,15000,30000
+a1_fild09,270,110,16,14	monster	Grave Spore	31101,8,15000,30000
+a1_fild09,90,146,24,10	monster	Hollow Elder	31105,8,7000,15000
+a1_fild09,182,134,12,18	monster	Hollow Elder	31105,7,7000,15000
+a1_fild09,228,150,9,18	monster	Hollow Elder	31105,7,7000,15000
+a1_fild09,304,254,14,16	monster	Forest Wraith	31111,8,10000,20000
+a1_fild09,312,176,8,24	monster	Forest Wraith	31111,8,10000,20000
 
 // Emberfall Road (105-107): Greenwood Road's beasts, forged by the fallen fire, and the unfinished Einherjar who fell
 // with it (db/import/mob_db.yml). Everything in Emberfall attacks on sight, and its maps are crowded. Ember Boars and
@@ -447,22 +447,22 @@ a1_fild09,312,176,8,24	monster	Forest Wraith	31111,8,20000
 // become one, and how the pair fights, is in emberfall.txt, with everything else that happens in Emberfall (#214).
 a1_ember01,0,0	monster	Ember Boar	31487,45
 a1_ember01,0,0	monster	Cinderwasp	31489,38
-a1_ember01,231,88,8,8	monster	Slagback Beetle	31488,6,12000
-a1_ember01,195,77,8,8	monster	Slagback Beetle	31488,6,12000
-a1_ember01,154,63,8,8	monster	Slagback Beetle	31488,6,12000
-a1_ember01,220,114,8,8	monster	Slagback Beetle	31488,6,12000
-a1_ember01,128,72,8,8	monster	Slagback Beetle	31488,6,12000
-a1_ember01,159,328,8,8	monster	Scorched Ape	31490,7,12000
-a1_ember01,210,327,8,8	monster	Scorched Ape	31490,7,12000
-a1_ember01,187,288,8,8	monster	Scorched Ape	31490,7,12000
-a1_ember01,223,275,8,8	monster	Scorched Ape	31490,7,12000
-a1_ember01,146,156,8,8	monster	Unfinished Einherjar	31491,6,15000
-a1_ember01,119,153,8,8	monster	Unfinished Einherjar	31491,5,15000
-a1_ember01,118,176,8,8	monster	Unfinished Einherjar	31491,5,15000
-a1_ember01,126,118,8,8	monster	Unfinished Einherjar	31491,6,15000
-a1_ember01,71,275,8,8	monster	Molten Hare	31497,4,40000
-a1_ember01,69,239,8,8	monster	Molten Hare	31497,3,40000
-a1_ember01,103,244,8,8	monster	Molten Hare	31497,3,40000
+a1_ember01,231,88,8,8	monster	Slagback Beetle	31488,6,6000,12000
+a1_ember01,195,77,8,8	monster	Slagback Beetle	31488,6,6000,12000
+a1_ember01,154,63,8,8	monster	Slagback Beetle	31488,6,6000,12000
+a1_ember01,220,114,8,8	monster	Slagback Beetle	31488,6,6000,12000
+a1_ember01,128,72,8,8	monster	Slagback Beetle	31488,6,6000,12000
+a1_ember01,159,328,8,8	monster	Scorched Ape	31490,7,6000,12000
+a1_ember01,210,327,8,8	monster	Scorched Ape	31490,7,6000,12000
+a1_ember01,187,288,8,8	monster	Scorched Ape	31490,7,6000,12000
+a1_ember01,223,275,8,8	monster	Scorched Ape	31490,7,6000,12000
+a1_ember01,146,156,8,8	monster	Unfinished Einherjar	31491,6,7000,15000
+a1_ember01,119,153,8,8	monster	Unfinished Einherjar	31491,5,7000,15000
+a1_ember01,118,176,8,8	monster	Unfinished Einherjar	31491,5,7000,15000
+a1_ember01,126,118,8,8	monster	Unfinished Einherjar	31491,6,7000,15000
+a1_ember01,71,275,8,8	monster	Molten Hare	31497,4,20000,40000
+a1_ember01,69,239,8,8	monster	Molten Hare	31497,3,20000,40000
+a1_ember01,103,244,8,8	monster	Molten Hare	31497,3,20000,40000
 a1_ember01,195,229,6,6	boss_monster	Slag Tusker	31498,1,1500000
 a1_ember01,195,229,6,6	boss_monster	Emberweaver	31499,1,1500000
 
@@ -473,20 +473,20 @@ a1_ember01,195,229,6,6	boss_monster	Emberweaver	31499,1,1500000
 // sleep, brings Kindleflies, and walks behind the walking fire (emberfall.txt), every 22 to 30 minutes.
 a1_ember02,0,0	monster	Soulcap	31492,50
 a1_ember02,0,0	monster	Kindlefly	31493,42
-a1_ember02,341,311,9,9	monster	Coal Roach	31494,8,12000
-a1_ember02,295,338,9,9	monster	Coal Roach	31494,8,12000
-a1_ember02,335,340,9,9	monster	Coal Roach	31494,8,12000
-a1_ember02,301,285,9,9	monster	Coal Roach	31494,8,12000
-a1_ember02,105,124,8,8	monster	Blazeroot	31495,4,20000
-a1_ember02,123,150,8,8	monster	Blazeroot	31495,4,20000
-a1_ember02,54,132,8,8	monster	Blazeroot	31495,4,20000
-a1_ember02,55,166,8,8	monster	Blazeroot	31495,4,20000
-a1_ember02,108,101,8,8	monster	Blazeroot	31495,4,20000
-a1_ember02,161,148,8,8	monster	Blazeroot	31495,4,20000
-a1_ember02,301,136,8,8	monster	Cinderdrop	31500,4,40000
-a1_ember02,274,124,8,8	monster	Cinderdrop	31500,3,40000
-a1_ember02,338,137,8,8	monster	Cinderdrop	31500,4,40000
-a1_ember02,282,226,8,8	monster	Cinderdrop	31500,3,40000
+a1_ember02,341,311,9,9	monster	Coal Roach	31494,8,6000,12000
+a1_ember02,295,338,9,9	monster	Coal Roach	31494,8,6000,12000
+a1_ember02,335,340,9,9	monster	Coal Roach	31494,8,6000,12000
+a1_ember02,301,285,9,9	monster	Coal Roach	31494,8,6000,12000
+a1_ember02,105,124,8,8	monster	Blazeroot	31495,4,10000,20000
+a1_ember02,123,150,8,8	monster	Blazeroot	31495,4,10000,20000
+a1_ember02,54,132,8,8	monster	Blazeroot	31495,4,10000,20000
+a1_ember02,55,166,8,8	monster	Blazeroot	31495,4,10000,20000
+a1_ember02,108,101,8,8	monster	Blazeroot	31495,4,10000,20000
+a1_ember02,161,148,8,8	monster	Blazeroot	31495,4,10000,20000
+a1_ember02,301,136,8,8	monster	Cinderdrop	31500,4,20000,40000
+a1_ember02,274,124,8,8	monster	Cinderdrop	31500,3,20000,40000
+a1_ember02,338,137,8,8	monster	Cinderdrop	31500,4,20000,40000
+a1_ember02,282,226,8,8	monster	Cinderdrop	31500,3,20000,40000
 a1_ember02,0,0	boss_monster	Kindled Queen	31502,1,1350000,450000
 
 // Forgefall Crater (107-109): the Einherjar and the archers who fell with the forge guard what's left of it. Cinderwasps
@@ -496,12 +496,12 @@ a1_ember02,0,0	boss_monster	Kindled Queen	31502,1,1350000,450000
 // Unfinished Einherjar when hurt. It's back, asleep, 30 minutes after it dies.
 a1_ember03,0,0	monster	Unfinished Einherjar	31491,42
 a1_ember03,0,0	monster	Unfinished Archer	31496,34
-a1_ember03,81,66,6,6	monster	Cinderwasp	31489,10,12000
-a1_ember03,94,85,5,5	monster	Cinderwasp	31489,8,12000
-a1_ember03,72,94,5,5	monster	Cinderwasp	31489,6,12000
-a1_ember03,76,184,5,5	monster	Coal Roach	31494,6,12000
-a1_ember03,124,201,5,5	monster	Coal Roach	31494,6,12000
-a1_ember03,139,151,5,5	monster	Coal Roach	31494,5,12000
+a1_ember03,81,66,6,6	monster	Cinderwasp	31489,10,6000,12000
+a1_ember03,94,85,5,5	monster	Cinderwasp	31489,8,6000,12000
+a1_ember03,72,94,5,5	monster	Cinderwasp	31489,6,6000,12000
+a1_ember03,76,184,5,5	monster	Coal Roach	31494,6,6000,12000
+a1_ember03,124,201,5,5	monster	Coal Roach	31494,6,6000,12000
+a1_ember03,139,151,5,5	monster	Coal Roach	31494,5,6000,12000
 a1_ember03,174,178,5,5	boss_monster	Ashwing	31501,1,600000
 a1_ember03,212,30,6,6	boss_monster	Heartfire	31503,1,1800000
 
