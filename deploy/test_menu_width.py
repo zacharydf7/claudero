@@ -151,8 +151,8 @@ def wide_options(text, everywhere=()):
         building = {name for statement in parts for arguments in menu_arguments(statement)
                     for name in re.findall(r"[.@$']*\w+\$", STRING.sub('', arguments))}
         # A menu that's put together piece by piece is measured where each piece is added.
-        listed = {name for statement in parts for arguments in menu_arguments(statement)
-                  for name in re.findall(r"implode\(([.@$']*\w+\$)", arguments)}
+        listed = {name for statement in parts if menu_arguments(statement)
+                  for name in re.findall(r"(?:implode\(|\"F_PickLine\",\s*)([.@$']*\w+\$)", statement)}
         pieces = building & several | listed
         known = shared | known | dict.fromkeys(pieces, '')
         for statement in parts:
@@ -178,6 +178,11 @@ class MenuWidthTests(unittest.TestCase):
 
     def test_wide_options_should_measure_each_entry_when_given_a_menu_joined_from_a_list(self):
         script = '.@menu$[.@i] = "Hearth loaf (+100% HP and SP recovery, even while walking)";\nselect(implode(.@menu$, ":"));'
+        self.assertEqual(wide_options(script), ['Hearth loaf (+100% HP and SP recovery, even while walking)'])
+
+    def test_wide_options_should_measure_each_line_when_given_lines_for_the_menu_helper(self):
+        script = ('.@list$[.@i] = "Hearth loaf (+100% HP and SP recovery, even while walking)";\n'
+                  '.@pick = callfunc("F_PickLine", .@list$, .@n);')
         self.assertEqual(wide_options(script), ['Hearth loaf (+100% HP and SP recovery, even while walking)'])
 
     def test_menus_should_fit_their_window_when_given_every_script(self):

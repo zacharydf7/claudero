@@ -1726,10 +1726,26 @@ function	script	F_ItemBonuses	{
 // callfunc("F_EntryUsed", <entry>): whether inventory entry <entry> (from getinventorylist) is worn, marked as a
 // favorite, refined, re-forged, carded or rented, which keeps it from being used up.
 function	script	F_EntryUsed	{
+	return callfunc("F_EntryNote", getarg(0)) != "";
+}
+
+// callfunc("F_EntryNote", <entry>): F_EntryUsed's reasons, such as "worn, refined to +7", or "" if there are none.
+function	script	F_EntryNote	{
 	.@e = getarg(0);
-	return @inventorylist_equip[.@e] || @inventorylist_favorite[.@e] || @inventorylist_refine[.@e]
-		|| @inventorylist_card1[.@e] || @inventorylist_card2[.@e] || @inventorylist_card3[.@e]
-		|| @inventorylist_card4[.@e] || @inventorylist_expire[.@e] || @inventorylist_enchantgrade[.@e];
+	if (@inventorylist_equip[.@e])
+		.@note$ += ", worn";
+	if (@inventorylist_favorite[.@e])
+		.@note$ += ", a favorite";
+	if (@inventorylist_refine[.@e])
+		.@note$ += ", refined to +" + @inventorylist_refine[.@e];
+	if (@inventorylist_enchantgrade[.@e])
+		.@note$ += ", re-forged";
+	if (@inventorylist_card1[.@e] || @inventorylist_card2[.@e] || @inventorylist_card3[.@e]
+		|| @inventorylist_card4[.@e])
+		.@note$ += ", carded";
+	if (@inventorylist_expire[.@e])
+		.@note$ += ", rented";
+	return substr(.@note$, 2, getstrlen(.@note$) - 1);
 }
 
 // callfunc("F_SalvageYield", <entry>{, <bulk>}): the Shard Dust the Salvager gives for inventory entry <entry> (from

@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { BANDS } from "../src/calc/benchmark.ts";
 import {
-  affixPool, catalystGroup, craftChoices, craftedRange, craftOffer, dropRange, effectText, entryBonuses, fuseChoices,
-  gearTotals, loadCrafting, openOptions, ownEffects, poolShares, pullCost, rankSpares,
-  refinedOption, reforgeReview, refineGain, refineScale, refineTry, reviewGear, rollTier, stepValue,
-  salvageAll, salvageYield, scaleAmount, craftTrade, tierStones, uniqueRank,
+  affixPool, canRank, catalystGroup, craftChoices, craftedRange, craftOffer, dropRange, effectText, entryBonuses,
+  fuseChoices, gearTotals, loadCrafting, openOptions, ownEffects, ownedCopies, poolShares, pullCost, refinedOption,
+  reforgeReview, refineGain, refineScale, refineTry, reviewGear, rollTier, stepValue, salvageAll, salvageYield,
+  scaleAmount, craftTrade, tierStones, uniqueRank,
   type AffixFamily, type CraftingData, type GearEffect, type Wearer,
 } from "../src/crafting.ts";
 import { type DbItem, indexDatabase, loadDatabase, plainLine } from "../src/database.ts";
@@ -267,22 +267,29 @@ test("reviewGear_ShouldRaiseOnlyASetPiecesOwnBonuses_WhenGivenItsRank", () => {
   assert.deepEqual(ownEffects(data, each, 110, 10).map(effectText), ["DEF +55"]);
 });
 
-test("rankSpares_ShouldListEachDifferentUnusedSpareOnceWhereItIsFirst_WhenGivenAnAccountsPlaces", () => {
+test("ownedCopies_ShouldCountCopiesAlikeAndSayWhatKeepsOneFromUse_WhenGivenAnAccountsPlaces", () => {
   const spare = { ...STACK, equip: 0, itemId: 61001 };
   const rolled = { ...spare, options: [[3, 5]] as [number, number][] };
   const bag = [spare, spare, rolled, { ...spare, itemId: 680012 }, { ...spare, equip: 4 }, { ...spare, favorite: true },
-    { ...spare, refine: 1 }, { ...spare, identified: false }, { ...spare, itemId: 2201 }];
+    { ...spare, refine: 1, step: 1, rental: true, cards: [4001, 0, 0, 0] }, { ...spare, identified: false },
+    { ...spare, itemId: 2201 }];
   // The dust goes by the unique's own tier, not the tier 1 its price gives it.
   const uniques = { classes: [], uniques: [{ id: 61001, tier: 4, skills: [], classes: [] }], shadowSets: [],
     setTiers: { 62059: 3 } };
   const places = [{ where: "Kay's bag", items: bag },
     { where: "Kafra storage", items: [spare, { ...spare, itemId: 62059 }, { ...spare, options: [[4, 1]] as [number, number][] }] }];
-  assert.deepEqual(rankSpares(DATA, DB, uniques, places, [0, 2]).map(({ stack, where, unique, rank, dust, bonus }) =>
-    [stack.itemId, stack.options.length, where, unique, rank, dust, bonus]),
-  [[61001, 0, "Kay's bag", 61001, 3, 240, 6], [61001, 1, "Kay's bag", 61001, 3, 240, 6],
-    [680012, 0, "Kay's bag", 61001, 3, 240, 6], [62059, 0, "Kafra storage", 62059, 1, 60, 10],
-    [61001, 1, "Kafra storage", 61001, 3, 240, 6]]);
-  assert.deepEqual(rankSpares(DATA, DB, uniques, places.slice(0, 1), [0, 5]), []);
+  const copies = ownedCopies(DATA, DB, uniques, places, [0, 2]);
+  assert.deepEqual(copies.map(({ stack, count, places: where, unique, note }) =>
+    [stack.itemId, stack.options.length, count, where.join(", "), unique, note]),
+  [[61001, 0, 3, "Kay's bag, Kafra storage", 61001, ""], [61001, 1, 1, "Kay's bag", 61001, ""],
+    [680012, 0, 1, "Kay's bag", 61001, ""], [61001, 0, 1, "Kay's bag", 61001, "worn"], [61001, 0, 1, "Kay's bag", 61001, "a favorite"],
+    [61001, 0, 1, "Kay's bag", 61001, "refined to +1, re-forged, carded, rented"],
+    [61001, 0, 1, "Kay's bag", 61001, "not identified"], [62059, 0, 1, "Kafra storage", 62059, ""],
+    [61001, 1, 1, "Kafra storage", 61001, ""]]);
+  assert.deepEqual(copies.filter(canRank).length, 5);
+  assert.deepEqual([copies[0], copies[7]].map(({ rank, dust, bonus }) => [rank, dust, bonus]),
+    [[3, 240, 6], [1, 60, 10]]);
+  assert.deepEqual(ownedCopies(DATA, DB, uniques, places.slice(0, 1), [0, 5]).filter(canRank), []);
 });
 
 test("ownEffects_ShouldRefineTheAmountsItsBonusesRaise_WhenGivenARefinedUnique", () => {

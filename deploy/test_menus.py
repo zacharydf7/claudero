@@ -45,9 +45,11 @@ def blank(statement):
 
 
 def menu_arguments(statement):
-    """The text inside each select( or prompt( call of a statement, or the rest of a menu command."""
+    """The text inside each select( or prompt( call of a statement, or the rest of a menu command. F_PickLine
+    (collections.txt) shows the lines it's given as a menu, so its arguments count too."""
     found = []
-    for match in re.finditer(r'\b(?:select|prompt)\s*\(', blank(statement)):
+    for match in [*re.finditer(r'\b(?:select|prompt)\s*\(', blank(statement)),
+                  *re.finditer(r'\bcallfunc\s*\(\s*"F_PickLine",', statement)]:
         depth, j = 1, match.end()
         while j < len(statement) and depth:
             if statement[j] == '"':
@@ -97,6 +99,10 @@ class MenuTests(unittest.TestCase):
     def test_colon_options_should_find_a_prose_colon_when_given_an_array_a_menu_is_built_from(self):
         script = 'setarray .@does$, "x: y", "z";\n.@menu$ += .@does$[0] + ":";\n.@q = select(.@menu$);'
         self.assertEqual(colon_options(script), ['"x: y"'])
+
+    def test_colon_options_should_find_a_prose_colon_when_given_lines_for_the_menu_helper(self):
+        script = '.@list$[.@i] = .@name$ + " rank: " + .@rank;\n.@pick = callfunc("F_PickLine", .@list$, .@n);'
+        self.assertEqual(colon_options(script), ['" rank: "'])
 
     def test_colon_options_should_find_nothing_when_given_separators_and_messages(self):
         script = ('mes "Note: this is fine.";\n.@q = select("Yes:No: ~ ^777777Cancel^000000");\n'

@@ -182,29 +182,44 @@ const ranked = (db: Database, original: number, rank: number) =>
 export const uniqueRank = (data: CraftingData, ranks: number[], itemId: number) =>
   ranks[originalOf(data, itemId) - data.uniques[0]] ?? 0;
 
-/** A unique or set piece that can be given up for its next rank: where the copy is, the item it counts as (`unique`),
- * that rank, the Shard Dust it takes and the percentage it brings the item's rank bonus to. */
-export interface RankSpare { stack: ItemStack; where: string; unique: number; rank: number; dust: number; bonus: number }
+/** A unique or set piece an account owns: how many copies are alike, the places they're in, the item they count as
+ * (`unique`) and what keeps them from being used up (usedNote). Giving one up takes that item to `rank`, one above its
+ * rank now, for `dust` Shard Dust, which brings its rank bonus to `bonus` percent. */
+export interface OwnedCopy {
+  stack: ItemStack; count: number; places: string[]; unique: number; note: string;
+  rank: number; dust: number; bonus: number;
+}
 
-/** Items in one place, such as "Kafra storage", in the order F_FindSpares searches the places. */
+/** Items in one place, such as "Kafra storage", in the order F_FindCopies searches the places. */
 export interface ItemPlace { where: string; items: ItemStack[] }
 
-/** The uniques and set pieces in an account's `places` that can raise a rank (F_FindSpares), and of any that are alike,
- * the first. */
-export function rankSpares(data: CraftingData, db: Database, { uniques, setTiers }: UniqueData, places: ItemPlace[],
+/** Whether a copy can raise its item's rank now. */
+export const canRank = ({ note, rank }: OwnedCopy) => !note && rank <= UNIQUE_RANKS.most;
+
+/** The uniques and set pieces in an account's `places` (F_FindCopies), with those alike in item, bonuses and note as
+ * one. */
+export function ownedCopies(data: CraftingData, db: Database, { uniques, setTiers }: UniqueData, places: ItemPlace[],
   ranks: number[]) {
-  const spares = places.flatMap(({ where, items }) => items.flatMap((stack): RankSpare[] => {
+  const copies = new Map<string, OwnedCopy>();
+  for (const { where, items } of places) for (const stack of items) {
     const unique = originalOf(data, stack.itemId);
-    const rank = uniqueRank(data, ranks, unique) + 1;
     const tier = setTiers[unique] ?? uniques.find((entry) => entry.id === unique)?.tier;
-    return tier && stack.identified && !isUsed(stack) && rank <= UNIQUE_RANKS.most
-      ? [{ stack, where, unique, rank, dust: data.rankDust * tier * rank, bonus: ranked(db, unique, rank) }] : [];
-  }));
-  return spares.filter((spare, i) => spares.findIndex((other) => spareKey(other) === spareKey(spare)) === i);
+    if (!tier) continue;
+    const rank = uniqueRank(data, ranks, unique) + 1;
+    const note = stack.identified ? usedNote(stack) : "not identified";
+    const key = `${spareKey({ stack, rank })},${note}`;
+    const alike = copies.get(key);
+    if (alike) {
+      alike.count++;
+      if (!alike.places.includes(where)) alike.places.push(where);
+    } else copies.set(key, { stack, count: 1, places: [where], unique, note, rank, dust: data.rankDust * tier * rank,
+      bonus: ranked(db, unique, rank) });
+  }
+  return [...copies.values()];
 }
 
 /** What tells a spare from others: the item, the rank it raises to and its bonuses, as F_WebUniqueRank takes them. */
-export const spareKey = ({ stack, rank }: Pick<RankSpare, "stack" | "rank">) =>
+export const spareKey = ({ stack, rank }: Pick<OwnedCopy, "stack" | "rank">) =>
   `${stack.itemId},${rank},${entryBonuses(stack)}`;
 
 /** The percentage refining to +`level` scales an item's own bonuses by on a unique or mythic (pc_refine_scale); 0 at +0
@@ -573,8 +588,12 @@ export function craftChoices(data: CraftingData, db: Database, stack: ItemStack,
 
 /** Whether an item is worn, a favorite, refined, re-forged, carded or rented, which keeps it from being used up
  * (F_EntryUsed). */
-const isUsed = (stack: ItemStack) => Boolean(stack.equip || stack.favorite || stack.refine || stack.cards.some(Boolean)
-  || stack.rental || stack.step);
+const isUsed = (stack: ItemStack) => usedNote(stack) !== "";
+
+/** The reasons an item is used, such as "worn, refined to +7", or "" (F_EntryNote). */
+const usedNote = (stack: ItemStack) => [stack.equip && "worn", stack.favorite && "a favorite",
+  stack.refine && `refined to +${stack.refine}`, stack.step && "re-forged", stack.cards.some(Boolean) && "carded",
+  stack.rental && "rented"].filter(Boolean).join(", ");
 
 /**
  * The Shard Dust the Salvager gives for a carried item (F_SalvageYield): its tier times 1 plus its bonuses, twice that

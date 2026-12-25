@@ -1550,7 +1550,11 @@ test("uniques_ShouldAskWhoGetsItAndSendThePurchase_WhenTheAccountHasTheMarks", a
   assert.match(await (await get("/crafting", cookie)).text(), /Shade&#39;s Mantle for 525 Marks/);
 });
 
-test("uniques_ShouldAskThenRaiseARankWithASpare_WhenACharacterCarriesOne", async () => {
+/** The page's first link to a rank-up page with this text. */
+const rankLink = (body: string, text: string) =>
+  new RegExp(`href="(/uniques/rank[^"]+)">${text}</a>`).exec(body)![1].replaceAll("&amp;", "&");
+
+test("uniques_ShouldShowTheCopiesThenAskThenRaiseARank_WhenACharacterCarriesASpare", async () => {
   const { get, post, signIn, store } = setup();
   const cookie = await signIn();
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];
@@ -1558,8 +1562,10 @@ test("uniques_ShouldAskThenRaiseARankWithASpare_WhenACharacterCarriesOne", async
   store.accountNumberVars.set(2000000, new Map([["#UniqueRank", [...Array(10).fill(0), 1]]]));
   const listed = await (await get("/uniques?tier=1", cookie)).text();
   assert.match(listed, /<span class="badge">Rank 1<\/span>/);
-  assert.match(listed, /Rank 2, 40 Shard Dust/);
-  const link = /href="(\/uniques\/rank[^"]+)"/.exec(listed)![1].replaceAll("&amp;", "&");
+  assert.match(listed, /<td>1<\/td>\s*<td>Rank 2, 40 Shard Dust/);
+  const copies = await (await get(rankLink(listed, "Pick a copy"), cookie)).text();
+  assert.match(copies, /Your copies of Brawler&#39;s Club[^]*It&#39;s at rank 1\. Rank 2 uses up one copy and 40/);
+  const link = rankLink(copies, "Use this one");
   assert.match(await (await get(link, cookie)).text(), /You need 40 more Shard Dust/);
   store.storages.set(2000000, [{ ...STACK, itemId: CRAFTING.materials.dust, amount: 40 }]);
   assert.match(await (await get(link, cookie)).text(), /rank bonus to 4% on every copy[^]*<button type="submit">Use it up/);
@@ -1573,14 +1579,23 @@ test("uniques_ShouldFindSparesInStorageAndOnOtherCharacters_WhenTheChosenOneCarr
   const { get, post, signIn, store } = setup();
   const cookie = await signIn();
   store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, accountId: 2000000, charId: 150001, name: "Mule" }];
-  // Hive Warden's Mail in storage and on the other character, and a unique that the other character wears.
+  // Hive Warden's Mail in storage and on the other character, who has a unique that's worn, one at +4 and one that isn't
+  // identified.
   store.storages.set(2000000, [{ ...STACK, itemId: 62059 }, { ...STACK, itemId: CRAFTING.materials.dust, amount: 60 }]);
   store.inventories.set(150001, [{ ...STACK, itemId: 62059 }, { ...STACK, itemId: 62059, options: [[1, 5]] },
-    { ...STACK, itemId: 61010, equip: 2 }]);
+    { ...STACK, itemId: 61010, equip: 2 }, { ...STACK, itemId: 61010, refine: 4 },
+    { ...STACK, itemId: 61010, identified: false, options: [[1, 4321]] }]);
   const listed = await (await get("/uniques?char=150000", cookie)).text();
-  assert.equal(listed.match(/Rank 1, 60 Shard Dust/g)?.length, 2);
-  assert.match(listed, /<td>Kafra storage<\/td>[^]*<td>Mule&#39;s bag<\/td>/);
-  const link = /href="(\/uniques\/rank[^"]+)"/.exec(listed)![1].replaceAll("&amp;", "&");
+  // The one to rank up now, then the one it can only look at.
+  assert.match(listed,
+    /a spare for these[^]*<td>3<\/td>\s*<td>Rank 1, 60 Shard Dust[^]*1 you can't rank up now[^]*<td>3<\/td>/);
+  const kept = await (await get(rankLink(listed, "See copies"), cookie)).text();
+  assert.match(kept, /None of these can raise it\.[^]*Mule&#39;s bag[^]*>worn<[^]*>refined to \+4</);
+  assert.match(kept, />Unknown<[^]*>not identified</);
+  assert.doesNotMatch(kept, /Use this one|4321/);
+  const copies = await (await get(rankLink(listed, "Pick a copy"), cookie)).text();
+  assert.match(copies, /<td>2 alike, in Kafra storage, Mule&#39;s bag<\/td>[^]*<td>Mule&#39;s bag<\/td>/);
+  const link = rankLink(copies, "Use this one");
   assert.match(await (await get(link, cookie)).text(), /spare copy from Kafra storage for good[^]*rank bonus to 10%/);
   await post("/uniques/rank", { char: "150000", spare: "62059,1," }, cookie);
   assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[150000, "UniqueRank", "62059,1,"]]);

@@ -178,13 +178,15 @@ characters wears:
 
 Here's how to raise a rank:
 
-- **Where:** talk to the Collector in any act's camp, or use the [Uniques page](/uniques), which shows your ranks too.
+- **Where:** talk to the Collector in any act's camp, or use the [Uniques page](/uniques). Both list every unique and
+  set piece you own, with your copies and your ranks. Pick one to see each copy, its bonuses and where it is, then pick
+  the copy to use up.
 - **What it takes:** a spare, and Shard Dust from your bag, Kafra storage or bought lockers: 20 times the item's tier,
   times the rank you're going to. The first rank of a Tier 1 unique takes 20, and the fifth rank of an Empyrean one takes 600.
 - **Where the spare can be:** anywhere on your account. That's your bag, cart, Kafra storage or lockers, or another
-  character's bag or cart. The game tells you where a copy is before it takes it.
+  character's bag or cart.
 - **Which copy:** its rolls and card slots don't matter, so give up the worst one. It has to be identified. A copy
-  that's worn, marked as a favorite, refined, re-forged or carded is never taken.
+  that's worn, marked as a favorite, refined, re-forged, carded or rented is never taken, and the list says so.
 - **What grows:** the item's fixed bonuses, a unique's rolled bonuses, and any drawbacks. Fused bonuses, and the
   chances of its effects, stay the same.
 

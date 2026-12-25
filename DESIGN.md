@@ -2137,7 +2137,7 @@ in depth; a few starting points:
   every 10 uniques, Item Find +3% for each full set and ATK and MATK +1% for every 25 cards. The Collector in the camp
   shows the log. The reliquary could later keep learned mechanics account-wide.
 - Ranks (npc/custom/collections.txt, #268): each unique and set piece has an account-wide rank from 0 to 5. A spare copy
-  and Shard Dust (20 a tier and rank) raise it at the Collector or on the site, and F_FindSpares looks for the copy
+  and Shard Dust (20 a tier and rank) raise it at the Collector or on the site, and F_FindCopies looks for the copy
   everywhere the account keeps items. A rank adds 2% to a unique's or shadow gear piece's own bonuses, and 10% to any
   other set piece's, since refining doesn't raise those and most are too small for 2% to show. Set bonuses stay as they
   are: norefinescale in the pieces' scripts stops the scaling before them.

@@ -149,11 +149,12 @@ class CraftingTests(unittest.TestCase):
         self.assertIn(f'ITEMINFO_TYPE) != IT_SHADOWGEAR ? {set_bonus} : {bonus};',
                       (crafting.CUSTOM / 'bonuses.txt').read_text(encoding='utf-8'))
         collector = (crafting.CUSTOM / 'collections.txt').read_text(encoding='utf-8')
-        self.assertIn(f'callfunc("F_UniqueRank", .@id) < {most};', collector)
+        self.assertIn(f'callfunc("F_UniqueRank", .@id) < {most})', collector)
+        self.assertIn(f'if (getarg(1) > {most})\n\t\treturn', collector[collector.index('F_RankUp\t{'):])
         self.assertIn(f'by {bonus}% for uniques and shadow gear, and "\n\t\t+ "by {set_bonus}% for other set pieces.',
                       collector)
         # Regional Albums have IDs among the set pieces', but no tier.
-        self.assertIn('$@LootGear[.@id]', collector[collector.index('F_CanRank\t{'):].split('\n}')[0])
+        self.assertIn('$@LootGear[.@id]', collector[collector.index('F_HasRank\t{'):].split('\n}')[0])
         # Shadow gear's own branch has to set the scale too, or its ranks do nothing.
         shadow = (crafting.ROOT / 'src/map/status.cpp').read_text(encoding='utf-8')
         shadow = shadow[shadow.index('type == IT_SHADOWGEAR ) { // Shadow System'):]

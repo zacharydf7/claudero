@@ -70,75 +70,106 @@ S_Rank:
 		+ "by 10% for other set pieces. The spare's rolls don't matter.";
 	next;
 	mes "[Collector]";
-	if (callfunc("F_FindSpares") < 0) {
-		mes "Close your storage first, so I can look for spares there.";
+	if (callfunc("F_FindCopies") < 0) {
+		mes "Close your storage first, so I can look in there.";
 		next;
 		return;
 	}
-	// F_FindSpares also runs for the site while the menus below wait, so they use their own copy of its lists.
-	.@spares = @Spares;
-	copyarray .@item, @SpareItem, .@spares;
-	copyarray .@bonuses$, @SpareBonuses$, .@spares;
-	copyarray .@where$, @SpareWhere$, .@spares;
-	// The items to pick from.
-	for (.@i = 0; .@i < .@spares; .@i++) {
+	// F_FindCopies also runs for the site while the menus below wait, so they use their own copy of its lists.
+	.@copies = @Copies;
+	copyarray .@item, @CopyItem, .@copies;
+	copyarray .@count, @CopyCount, .@copies;
+	copyarray .@bonuses$, @CopyBonuses$, .@copies;
+	copyarray .@where$, @CopyWhere$, .@copies;
+	copyarray .@places$, @CopyPlaces$, .@copies;
+	copyarray .@note$, @CopyNote$, .@copies;
+	// What the account owns, with how many copies of each and whether one can raise its rank now.
+	for (.@i = 0; .@i < .@copies; .@i++) {
 		.@id = originalitem(.@item[.@i]);
-		for (.@k = 0; .@k < .@n && .@items[.@k] != .@id; .@k++);
+		for (.@k = 0; .@k < .@n && .@owned[.@k] != .@id; .@k++);
 		if (.@k == .@n) {
-			.@items[.@n] = .@id;
+			.@owned[.@n] = .@id;
 			.@n++;
 		}
+		.@total[.@k] += .@count[.@i];
+		if (.@note$[.@i] == "" && callfunc("F_UniqueRank", .@id) < 5)
+			.@ready[.@k] = 1;
 	}
 	if (!.@n) {
-		mes "I can't find a spare I can use on any of your characters, in your storage or in your lockers. A spare has to "
-			+ "be identified. I leave alone any copy that's worn, marked as a favorite, refined, re-forged or carded, and any "
-			+ "item already at rank 5.";
+		mes "I can't find a unique or a set piece on any of your characters, in your storage or in your lockers.";
 		next;
 		return;
 	}
-	mes "Which one shall I rank up?";
+	// The ones to rank up now first, then the rest, each from A to Z.
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@name$ = (.@ready[.@i] ? "0" : "1") + getitemname(.@owned[.@i]);
+		for (.@k = .@i; .@k; .@k--) {
+			if (strcmp(.@sorted$[.@k - 1], .@name$) <= 0)
+				break;
+			.@sorted$[.@k] = .@sorted$[.@k - 1];
+			.@order[.@k] = .@order[.@k - 1];
+		}
+		.@sorted$[.@k] = .@name$;
+		.@order[.@k] = .@i;
+	}
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@k = .@order[.@i];
+		.@name$ = getitemname(.@owned[.@k]) + " x" + .@total[.@k] + ", rank " + callfunc("F_UniqueRank", .@owned[.@k]);
+		.@list$[.@i] = .@ready[.@k] ? "^0000FF" + .@name$ + "^000000" : .@name$;
+	}
+	mes "Here's every unique and set piece you own, and how many copies. The ones in blue have a copy I can use for "
+		+ "their next rank. Pick one, and I'll show you your copies.";
 	next;
 	while (true) {
-		// 20 to a page: the client cuts a long menu.
-		.@menu$ = "";
-		.@last = min(.@from + 20, .@n);
-		for (.@k = .@from; .@k < .@last; .@k++)
-			.@menu$ += getitemname(.@items[.@k]) + " (rank " + callfunc("F_UniqueRank", .@items[.@k]) + "):";
-		.@choice = select(.@menu$ + (.@n > 20 ? "Next page" : "") + ":Never mind") - 1;
-		if (.@choice < .@last - .@from)
-			break;
-		if (.@choice > .@last - .@from)
+		.@pick = callfunc("F_PickLine", .@list$, .@n);
+		if (.@pick < 0)
 			return;
-		.@from = .@last < .@n ? .@last : 0;
-	}
-	.@pick = .@from + .@choice;
-	.@menu$ = "";
-	for (.@i = 0; .@i < .@spares; .@i++) {
-		if (originalitem(.@item[.@i]) != .@items[.@pick])
-			continue;
-		.@e[.@shown] = .@i;
-		.@shown++;
-		.@menu$ += .@where$[.@i] + ", " + callfunc("F_SpareCount", .@bonuses$[.@i]) + ":";
-	}
-	if (.@shown > 1) {
+		.@id = .@owned[.@order[.@pick]];
+		.@rank = callfunc("F_UniqueRank", .@id) + 1;
 		mes "[Collector]";
-		mes "Your copies differ. Which one do I take? I'll show you its bonuses first.";
+		mes "Your " + mesitemlink(.@id, false) + (.@rank > 5 ? " is at rank 5, the highest there is."
+			: " is at rank " + (.@rank - 1) + ". These are your copies:");
+		deletearray .@e;
+		deletearray .@choice$;
+		.@shown = 0;
+		.@spares = 0;
+		for (.@i = 0; .@i < .@copies; .@i++) {
+			if (originalitem(.@item[.@i]) != .@id)
+				continue;
+			.@shown++;
+			mes " ";
+			mes "^0000FF" + .@shown + ".^000000 " + (.@count[.@i] > 1 ? .@count[.@i] + " alike, in " : "")
+				+ .@places$[.@i] + (.@note$[.@i] != "" ? " ^777777(" + .@note$[.@i] + ")^000000" : "");
+			// An unidentified copy keeps its bonuses to itself.
+			if (.@note$[.@i] != "not identified")
+				callsub S_Bonuses, .@item[.@i], .@bonuses$[.@i];
+			if (.@rank <= 5 && .@note$[.@i] == "") {
+				.@e[.@spares] = .@i;
+				.@choice$[.@spares] = "Copy " + .@shown + ", " + .@where$[.@i];
+				.@spares++;
+			}
+		}
+		if (!.@spares && .@rank <= 5) {
+			mes " ";
+			mes "None of these can raise its rank. I need a copy that's identified, and I leave alone any that's worn, "
+				+ "marked as a favorite, refined, re-forged, carded or rented.";
+		}
 		next;
-		.@choice = select(.@menu$ + "Never mind") - 1;
-		if (.@choice == .@shown)
-			return;
-		.@spare = .@e[.@choice];
-	} else
-		.@spare = .@e[0];
-	.@id = .@item[.@spare];
-	.@rank = callfunc("F_UniqueRank", .@id) + 1;
-	mes "[Collector]";
-	mes getitemname(.@id) + ", from " + .@where$[.@spare] + (.@bonuses$[.@spare] != "" ? ", with:" : ".");
-	explode(.@bonus$, .@bonuses$[.@spare], " ");
-	for (.@k = 0; .@k < getarraysize(.@bonus$); .@k++) {
-		explode(.@part$, .@bonus$[.@k], ":");
-		mes "- " + callfunc("F_OptionText", atoi(.@part$[0]), atoi(.@part$[1]));
+		if (!.@spares)
+			continue;
+		mes "[Collector]";
+		mes "Which copy do I use up?";
+		next;
+		.@pick = callfunc("F_PickLine", .@choice$, .@spares);
+		if (.@pick >= 0)
+			break;
 	}
+	.@spare = .@e[.@pick];
+	.@id = .@item[.@spare];
+	mes "[Collector]";
+	mes "This one, from " + .@where$[.@spare] + ":";
+	mes mesitemlink(.@id, false);
+	callsub S_Bonuses, .@id, .@bonuses$[.@spare];
 	mes "I keep it for good, with " + callfunc("F_RankDust", .@id) + " Shard Dust (you have " + F_Have(60006)
 		+ "). That brings its rank bonus to " + callfunc("F_RankBonus", .@id) * .@rank
 		+ "% on every copy your characters wear.";
@@ -150,6 +181,39 @@ S_Rank:
 	mes .@error$ != "" ? .@error$ : getitemname(originalitem(.@id)) + " is at rank " + .@rank + " now.";
 	next;
 	return;
+
+// S_Bonuses <item>, <bonuses>: a line for each of a copy's own bonuses, and one for card slots its original doesn't
+// have.
+S_Bonuses:
+	if (getarg(0) != originalitem(getarg(0)))
+		mes "- Card slots: " + getitemslots(getarg(0));
+	if (getarg(1) == "")
+		mes "- No bonuses of its own";
+	explode(.@bonus$, getarg(1), " ");
+	for (.@k = 0; .@k < getarraysize(.@bonus$); .@k++) {
+		explode(.@part$, .@bonus$[.@k], ":");
+		mes "- " + callfunc("F_OptionText", atoi(.@part$[0]), atoi(.@part$[1]));
+	}
+	return;
+}
+
+// callfunc("F_PickLine", <lines>, <how many>): lets the player pick one of the lines, 20 to a page since the client
+// cuts a long menu. Returns its index, or -1 for "Never mind".
+function	script	F_PickLine	{
+	.@n = getarg(1);
+	copyarray .@line$, getarg(0), .@n;
+	while (true) {
+		.@menu$ = "";
+		.@last = min(.@from + 20, .@n);
+		for (.@i = .@from; .@i < .@last; .@i++)
+			.@menu$ += .@line$[.@i] + ":";
+		.@choice = select(.@menu$ + (.@n > 20 ? "Next page" : "") + ":Never mind") - 1;
+		if (.@choice < .@last - .@from)
+			return .@from + .@choice;
+		if (.@choice > .@last - .@from)
+			return -1;
+		.@from = .@last < .@n ? .@last : 0;
+	}
 }
 
 -	script	Collection	-1,{
@@ -289,8 +353,8 @@ function	script	F_CollSetFound	{
 	return .@found;
 }
 
-// callfunc("F_UniqueRank", <item ID>): the attached player's account's rank for a unique or set piece, 0 to 5, and 0 for
-// anything else. pc_unique_rank in src/map/pc.cpp repeats it.
+// callfunc("F_UniqueRank", <item ID>): the attached player's account's rank for a unique or set piece, 0 to 5, and 0
+// for anything else. pc_unique_rank in src/map/pc.cpp repeats it.
 function	script	F_UniqueRank	{
 	.@id = originalitem(getarg(0));
 	if (.@id < 61000 || .@id >= 63000)
@@ -304,26 +368,31 @@ function	script	F_RankDust	{
 	return 20 * $@LootGear[originalitem(getarg(0))] * (callfunc("F_UniqueRank", getarg(0)) + 1);
 }
 
-// callfunc("F_CanRank", <item ID>): whether the item is a unique or set piece whose rank can go up. $@LootGear leaves out
+// callfunc("F_HasRank", <item ID>): whether the item is a unique or set piece, which have ranks. $@LootGear leaves out
 // the Regional Albums, which have IDs among the set pieces'.
-function	script	F_CanRank	{
+function	script	F_HasRank	{
 	.@id = originalitem(getarg(0));
-	return .@id >= 61000 && .@id < 63000 && $@LootGear[.@id] && callfunc("F_UniqueRank", .@id) < 5;
+	return .@id >= 61000 && .@id < 63000 && $@LootGear[.@id];
 }
 
-// F_FindSpares: lists the spare copies that can raise a rank, wherever the attached player's account keeps them, as
-// @SpareItem, @SpareBonuses$ (as F_EntryBonuses gives them), @SpareWhere$ (such as "your cart"), @SpareFrom$ (what
-// F_RankUp takes it from) and @SpareKey. Copies alike in item and bonuses are listed once, where they're found first:
-// the bag, the cart, Kafra storage, the lockers, then the bags and carts of the other characters. Returns @Spares, their
-// number, or -1 while a storage window is open or loading. The locker in memory and what the player carries are read as
-// they are now, and the rest as last saved.
-function	script	F_FindSpares	{
-	deletearray @SpareItem;
-	deletearray @SpareBonuses$;
-	deletearray @SpareWhere$;
-	deletearray @SpareFrom$;
-	deletearray @SpareKey;
-	@Spares = 0;
+// F_FindCopies: lists the attached player's account's uniques and set pieces, wherever they are, as @CopyItem,
+// @CopyCount, @CopyBonuses$ (as F_EntryBonuses gives them), @CopyNote$ (what keeps the copy from raising a rank, or ""
+// if nothing does), @CopyWhere$ (such as "your cart"), @CopyFrom$ (what F_RankUp takes it from) and @CopyKey. Copies
+// alike in item, bonuses and note share an entry, for the one found first: the bag, the cart, Kafra storage, the
+// lockers, then the bags and carts of the other characters. @CopyPlaces$ has every place an entry's copies are in.
+// Returns @Copies, the number of entries, or -1 while a storage window is open or loading. The locker in memory and what
+// the player carries are read as they are now, and the rest as last saved.
+function	script	F_FindCopies	{
+	deletearray @CopyItem;
+	deletearray @CopyCount;
+	deletearray @CopyBonuses$;
+	deletearray @CopyNote$;
+	deletearray @CopyWhere$;
+	deletearray @CopyPlaces$;
+	deletearray @CopyLast$;
+	deletearray @CopyFrom$;
+	deletearray @CopyKey;
+	@Copies = 0;
 	if (lockercountitem(60006, 4) == -2)
 		return -1;
 	getinventorylist;
@@ -348,18 +417,19 @@ function	script	F_FindSpares	{
 		callsub S_Saved, "inventory", "`char_id` = " + .@char[.@i], .@name$[.@i] + "'s bag";
 	for (.@i = 0; .@i < .@others; .@i++)
 		callsub S_Saved, "cart_inventory", "`char_id` = " + .@char[.@i], .@name$[.@i] + "'s cart";
-	return @Spares;
+	return @Copies;
 
-// S_Listed <from>, <where>: adds the spares in the @inventorylist_* arrays.
+// S_Listed <from>, <where>: adds the copies in the @inventorylist_* arrays.
 S_Listed:
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
-		.@id = @inventorylist_id[.@i];
-		if (callfunc("F_CanRank", .@id) && @inventorylist_identify[.@i] && !callfunc("F_EntryUsed", .@i))
-			callsub S_Add, .@id, callfunc("F_EntryBonuses", .@i), getarg(1), getarg(0), @inventorylist_idx[.@i];
+		if (callfunc("F_HasRank", @inventorylist_id[.@i]))
+			callsub S_Add, @inventorylist_id[.@i], callfunc("F_EntryBonuses", .@i),
+				@inventorylist_identify[.@i] ? callfunc("F_EntryNote", .@i) : "not identified", getarg(1), getarg(0),
+				@inventorylist_idx[.@i];
 	}
 	return;
 
-// S_Saved <table>, <whose, in SQL>, <where>: adds the spares in a table, as last saved.
+// S_Saved <table>, <whose, in SQL>, <where>: adds the copies in a table, as last saved.
 S_Saved:
 	@inventorylist_count = query_sql("SELECT `id`, `nameid`, `identify`, `equip`, "
 		+ (getarg(0) == "inventory" ? "`favorite`" : "0") + ", `refine`, `enchantgrade`, `expire_time`, `card0`, `card1`, "
@@ -374,52 +444,55 @@ S_Saved:
 	callsub S_Listed, getarg(0), getarg(2);
 	return;
 
-// S_Add <item>, <bonuses>, <where>, <from>, <key>: adds a spare, unless one like it is listed.
+// S_Add <item>, <bonuses>, <note>, <where>, <from>, <key>: adds a copy, or counts it if one like it is listed.
 S_Add:
-	for (.@k = 0; .@k < @Spares; .@k++)
-		if (@SpareItem[.@k] == getarg(0) && @SpareBonuses$[.@k] == getarg(1))
-			return;
-	@SpareItem[@Spares] = getarg(0);
-	@SpareBonuses$[@Spares] = getarg(1);
-	@SpareWhere$[@Spares] = getarg(2);
-	@SpareFrom$[@Spares] = getarg(3);
-	@SpareKey[@Spares] = getarg(4);
-	@Spares++;
+	for (.@k = 0; .@k < @Copies; .@k++)
+		if (@CopyItem[.@k] == getarg(0) && @CopyBonuses$[.@k] == getarg(1) && @CopyNote$[.@k] == getarg(2))
+			break;
+	@CopyCount[.@k]++;
+	if (@CopyLast$[.@k] != getarg(3)) {
+		@CopyLast$[.@k] = getarg(3);
+		@CopyPlaces$[.@k] += (.@k < @Copies ? ", " : "") + getarg(3);
+	}
+	if (.@k < @Copies)
+		return;
+	@CopyItem[.@k] = getarg(0);
+	@CopyBonuses$[.@k] = getarg(1);
+	@CopyNote$[.@k] = getarg(2);
+	@CopyWhere$[.@k] = getarg(3);
+	@CopyFrom$[.@k] = getarg(4);
+	@CopyKey[.@k] = getarg(5);
+	@Copies++;
 	return;
 }
 
-// callfunc("F_SpareCount", <bonuses>): how many bonuses a spare has, such as "2 bonuses", from its @SpareBonuses$.
-function	script	F_SpareCount	{
-	explode(.@bonus$, getarg(0), " ");
-	.@n = getarraysize(.@bonus$);
-	return .@n ? .@n + (.@n == 1 ? " bonus" : " bonuses") : "no bonuses";
-}
-
 // callfunc("F_RankUp", <item>, <rank>, <bonuses>): raises a unique or set piece to <rank> with a spare <item> that has
-// exactly those bonuses, from wherever F_FindSpares finds one, and the Shard Dust. Returns "", or why it did nothing.
+// exactly those bonuses, from wherever F_FindCopies finds one, and the Shard Dust. Returns "", or why it did nothing.
 function	script	F_RankUp	{
 	freeloop(1);
 	.@id = originalitem(getarg(0));
 	if (callfunc("F_UniqueRank", .@id) != getarg(1) - 1)
 		return "The rank of your " + getitemname(.@id) + " has changed since. Start over.";
-	if (callfunc("F_FindSpares") < 0)
+	if (getarg(1) > 5)
+		return "Your " + getitemname(.@id) + " is at rank 5, the highest there is.";
+	if (callfunc("F_FindCopies") < 0)
 		return "Close your storage first.";
-	for (.@i = 0; .@i < @Spares; .@i++)
-		if (@SpareItem[.@i] == getarg(0) && @SpareBonuses$[.@i] == getarg(2))
+	for (.@i = 0; .@i < @Copies; .@i++)
+		if (@CopyItem[.@i] == getarg(0) && @CopyBonuses$[.@i] == getarg(2) && @CopyNote$[.@i] == "")
 			break;
-	if (.@i == @Spares)
+	if (.@i == @Copies)
 		return "That spare copy isn't there anymore.";
 	.@dust = callfunc("F_RankDust", .@id);
 	if (F_Have(60006) < .@dust)
 		return "That takes " + .@dust + " Shard Dust, and you have " + F_Have(60006) + ".";
 	// The spare goes first: taking the dust can move the bag's entries.
-	.@from$ = @SpareFrom$[.@i];
+	.@from$ = @CopyFrom$[.@i];
 	if (.@from$ == "bag")
-		delitemidx @SpareKey[.@i], 1;
+		delitemidx @CopyKey[.@i], 1;
 	else if (.@from$ == "0" || atoi(.@from$))
-		delstoreditem atoi(.@from$), @SpareKey[.@i], 1;
+		delstoreditem atoi(.@from$), @CopyKey[.@i], 1;
 	else
-		query_sql "DELETE FROM `" + .@from$ + "` WHERE `id` = " + @SpareKey[.@i];
+		query_sql "DELETE FROM `" + .@from$ + "` WHERE `id` = " + @CopyKey[.@i];
 	F_Take(60006, .@dust);
 	#UniqueRank[.@id - 61000]++;
 	recalculatestat;

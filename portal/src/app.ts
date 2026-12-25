@@ -17,8 +17,9 @@ import { Game } from "./calc/game.ts";
 import { savedAccountLayer } from "./calc/status.ts";
 import { COMMUNITY_PLAYERS, communityPage } from "./communityViews.ts";
 import {
-  catalystKey, craftChoices, craftOffer, craftTrade, fuseChoices, haveIn, isCrafting, isTrade, materialIds, POOLS,
-  pullCost, rankSpares, reforgeReview, refineTry, salvageAll, salvageYield, spareKey, type CraftingData, uniqueRank,
+  canRank, catalystKey, craftChoices, craftOffer, craftTrade, fuseChoices, haveIn, isCrafting, isTrade, materialIds,
+  ownedCopies, POOLS, pullCost, reforgeReview, refineTry, salvageAll, salvageYield, spareKey, type CraftingData,
+  uniqueRank,
 } from "./crafting.ts";
 import {
   corruptConfirmPage, craftingPage, fuseConfirmPage, fuseValue, pullConfirmPage, salvageConfirmPage, type BenchView,
@@ -35,7 +36,7 @@ import { monsterYou } from "./drops.ts";
 import type { ItemUses } from "./items.ts";
 import type { Obtainable } from "./obtainable.ts";
 import { ENDGAME_TIER, findUniques, shadowSetRows, UNIQUE_TIERS, type UniqueData, uniquePrice } from "./uniques.ts";
-import { uniqueBuyPage, uniqueRankPage, uniquesPage } from "./uniquesViews.ts";
+import { uniqueBuyPage, uniqueCopiesPage, uniqueRankPage, uniquesPage } from "./uniquesViews.ts";
 import { databasePage, itemPage, mapPage, monsterPage } from "./databaseViews.ts";
 import {
   decodeSession, encodeSession, FailedLoginLimiter, generatePassword, GM_GROUP, md5Hex, passwordMatches,
@@ -449,13 +450,13 @@ export function createApp(options: AppOptions): Hono<Env> {
     (await store.accountNumbers(accountId, ["#UniqueRank"])).get("#UniqueRank") ?? [];
 
   /** The account's own character with an ID or, with none asked for, the one chosenCharacter picks, with the uniques and
-   * set pieces it can raise a rank with, wherever the account has them. */
-  const loadSpares = async (c: Context<Env>, accountId: number, charId?: number | null) => {
+   * set pieces the account has, wherever they are. */
+  const loadCopies = async (c: Context<Env>, accountId: number, charId?: number | null) => {
     const [characters, ranks, lockers] = await Promise.all([store.accountCharacters(accountId), uniqueRanks(accountId),
       store.accountLockers(accountId)]);
     const character = charId === undefined ? chosenCharacter(c, characters)
       : characters.find((ch) => ch.charId === charId) ?? null;
-    // In the order F_FindSpares searches: what the character carries, storage, then the other characters.
+    // In the order F_FindCopies searches: what the character carries, storage, then the other characters.
     const carried = (ch: AccountCharacter, places: ("inventory" | "cart")[]) => places.map(async (place) =>
       ({ where: `${ch.name}'s ${place === "cart" ? "cart" : "bag"}`,
         items: await store.characterItems(accountId, ch.charId, place) }));
@@ -465,12 +466,12 @@ export function createApp(options: AppOptions): Hono<Env> {
       stored("Kafra storage", 0), stored("the Gear Locker", GEAR_LOCKER),
       ...lockers.filter(({ id }) => id !== GARDEN_CHEST).map(({ id, name }) => stored(name, id)),
       ...others.flatMap((ch) => carried(ch, ["inventory"])), ...others.flatMap((ch) => carried(ch, ["cart"]))]);
-    return { characters, character, spares: rankSpares(crafting, database, uniques, places, ranks),
+    return { characters, character, copies: ownedCopies(crafting, database, uniques, places, ranks),
       rank: (id: number) => uniqueRank(crafting, ranks, id) };
   };
 
   // Every unique, Celestial ones first shown: ?tier= (0 for all), ?class= and ?q= narrow the list. Signed in, it also
-  // shows the ranks and the spares of a character (chosenCharacter).
+  // shows what the account owns and its ranks, for a character to raise (chosenCharacter).
   app.get("/uniques", async (c) => {
     const account = c.get("account");
     const tier = wholeNumber(c.req.query("tier")) ?? ENDGAME_TIER;
@@ -482,7 +483,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const shadow = !pick.className && [0, ENDGAME_TIER].includes(pick.tier)
       ? shadowSetRows(uniques, database, (id) => obtainable.isHidden("items", id), pick.search) : [];
     return page(c, "Uniques", uniquesPage(uniques, database, pick, rows, shadow, account
-      ? { marks: await store.accountMarks(account.accountId), ...await loadSpares(c, account.accountId) } : null));
+      ? { marks: await store.accountMarks(account.accountId), ...await loadCopies(c, account.accountId) } : null));
   });
 
   // Everything below requires a signed-in account.
@@ -1401,11 +1402,14 @@ export function createApp(options: AppOptions): Hono<Env> {
     return sendCrafting(c, accountId, character.charId, "UniqueBuy", `${item},${price}`, { tab: "marks" });
   });
 
-  // A Rank up link by a spare unique: the page that asks, then the rank.
+  // The account's copies of a unique or set piece (?item=), or the page that asks before one is used up (?spare=), then
+  // the rank.
   app.get("/uniques/rank", async (c) => {
     const { accountId } = me(c);
-    const { character, spares } = await loadSpares(c, accountId, wholeNumber(c.req.query("char")));
-    const spare = spares.find((s) => spareKey(s) === c.req.query("spare"));
+    const { character, copies } = await loadCopies(c, accountId, wholeNumber(c.req.query("char")));
+    const ofItem = copies.filter(({ unique }) => unique === wholeNumber(c.req.query("item")));
+    if (character && ofItem.length) return page(c, "Uniques", uniqueCopiesPage(database, character, ofItem));
+    const spare = copies.find((copy) => canRank(copy) && spareKey(copy) === c.req.query("spare"));
     if (!character || !spare) return c.redirect("/uniques");
     const have = haveIn(await store.itemHoldings(accountId, [crafting.materials.dust]), character);
     return page(c, "Uniques", uniqueRankPage(database, character, spare, have(crafting.materials.dust)));
@@ -1415,8 +1419,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     const { accountId } = me(c);
     const form = await c.req.parseBody();
     const charId = wholeNumber(form.char);
-    const { character, spares } = await loadSpares(c, accountId, charId);
-    const spare = spares.find((s) => spareKey(s) === form.spare);
+    const { character, copies } = await loadCopies(c, accountId, charId);
+    const spare = copies.find((copy) => canRank(copy) && spareKey(copy) === form.spare);
     if (!character || !spare) {
       return showCrafting(c, charId, "That copy can't raise a rank anymore. Reload the Uniques page and try again.");
     }
