@@ -24786,6 +24786,12 @@ Body:
       - Item: The_Last_Order_Card
         Rate: 1
         StealProtected: true
+  # The light the Mothlight Brooch leaves (uniques.txt), which monsters go for.
+  - Id: 31713
+    AegisName: MOTHLIGHT
+    Name: Mothlight
+    Level: 1
+    Hp: 5000000
   # The Heart's anvils: the client draws an NPC by a monster's name.
   - Id: 31675
     AegisName: HEART_ANVIL
@@ -31468,6 +31474,46 @@ Body:
     MvpExp: 350000
     Drops:
       - Item: Mantle_of_the_Unnamed
+        Rate: 200
+  # The Water Garden's hard mode, set to the Forge's Heart's levels and to one player: its monsters had up to 3,700,000 HP
+  # and its boss 74,700,000.
+  - Id: 20632  # S. Broken Gardener Beta
+    Hp: 480000
+    BaseExp: 108800
+    JobExp: 140400
+    Defense: 229
+  - Id: 20666  # Verporte
+    Hp: 490000
+    BaseExp: 111000
+    JobExp: 143200
+    Defense: 229
+  - Id: 20670  # Senior Papila
+    Hp: 490000
+    BaseExp: 111000
+    JobExp: 143200
+    Defense: 200
+  - Id: 20672  # Senior Papila Ruba
+    Hp: 560000
+    BaseExp: 126900
+    JobExp: 163700
+    Defense: 249
+  - Id: 20675  # Senior Papila Cae
+    Hp: 520000
+    BaseExp: 117800
+    JobExp: 152000
+    Defense: 233
+  - Id: 20678  # Senior Aries
+    Hp: 540000
+    BaseExp: 122400
+    JobExp: 157900
+    Defense: 245
+  - Id: 20668  # Gran Papilia
+    Hp: 13000000
+    BaseExp: 750000
+    JobExp: 967500
+    MvpExp: 375000
+    Drops:
+      - Item: Mothlight_Brooch
         Rate: 200
   # Newer official monsters that only lend their looks (mob_avail.yml): db/re/mob_db.yml has them commented out or leaves
   # them out.

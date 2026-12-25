@@ -4,6 +4,8 @@
 //= [Walkthrough Conversion]
 //= Episode 17.2 Water Garden
 //= Episode 17.2 Water Garden Hard Mode
+//= The changes marked Custom fit the hard mode to one player, as a Memory Instance (npc/custom/memory_instances.txt,
+//= #237). Nothing opens the normal mode, so they don't leave it as it was.
 //===== Changelog: ===========================================
 //= 1.0 Initial release [crazyarashi]
 //= 1.1 Optimizations and cleanup [Everade]
@@ -118,8 +120,9 @@ ba_maison,238,44,5	script	Harad#jh_ba1	4_EP17_BASIC_B,{
 1@ghg,1,1,0	script	#172_water_garden_control	-1,{
 	end;
 OnInstanceInit:
-	// 'mode = 0;	// not resetted
-	'water_garden = 0;
+	// Custom: the mode comes from the instance itself, not from Harad's quest, and the garden is open from the start.
+	'mode = instance_live_info(ILI_NAME, instance_id()) == "Water Garden Hard";
+	'water_garden = 'mode;
 	'map_ghg$ = instance_mapname("1@ghg");
 
 	// warps
@@ -191,6 +194,9 @@ OnTouch:
 	if ('water_garden == 0)
 		end;
 	if ('water_garden == 1) {
+		// Custom: whoever has cleared the garden before goes straight to the fight, here and at the talks below.
+		if (callfunc("F_MemSeen", "Water Garden Hard"))
+			goto L_Start;
 		mes "[Hetilla]";
 		mes " Guests, welcome to the water garden,";
 		mes "Are you going to see Papilla? Papilla's been very sensitive about the intruders lately...";
@@ -206,6 +212,7 @@ OnTouch:
 		mes "Pruning all overgrown plants and animals opens the door to the next area at 3 o'clock.";
 		npctalk "I warned you on advanced, but be careful. Pruning all overgrown plants and animals opens the door to the next area at 3 o'clock.";
 		close2;
+L_Start:
 		if ('water_garden == 1) {
 			'water_garden = 2;
 			donpcevent instance_npcname("#172_wg_mob_1") + "::OnStart";
@@ -242,7 +249,6 @@ OnStart:
 		monster 'map_ghg$,257,65,"--ja--","MD_ARIES_H",1, .@event$;
 		monster 'map_ghg$,253,64,"--ja--","MD_ARIES_H",1, .@event$;
 		monster 'map_ghg$,245,77,"--ja--","MD_ARIES_H",1, .@event$;
-		monster 'map_ghg$,245,78,"--ja--","MD_ARIES_H",1, .@event$;
 		monster 'map_ghg$,249,70,"--ja--","MD_PAPILA_H",1, .@event$;
 		monster 'map_ghg$,257,87,"--ja--","MD_ARIES_H",1, .@event$;
 		monster 'map_ghg$,250,81,"--ja--","MD_ARIES_H",1, .@event$;
@@ -253,7 +259,6 @@ OnStart:
 		monster 'map_ghg$,239,54,"--ja--","MD_ARIES_H",1, .@event$;
 		monster 'map_ghg$,237,53,"--ja--","MD_ARIES_H",1, .@event$;
 		monster 'map_ghg$,242,52,"--ja--","MD_PAPILA_H",1, .@event$;
-		monster 'map_ghg$,241,52,"--ja--","MD_PAPILA_H",1, .@event$;
 		monster 'map_ghg$,239,51,"--ja--","MD_PAPILA_H",1, .@event$;
 		monster 'map_ghg$,234,69,"--ja--","MD_PAPILA_H",1, .@event$;
 		monster 'map_ghg$,231,61,"--ja--","MD_PAPILA_H",1, .@event$;
@@ -340,10 +345,13 @@ S_Spawn:
 	.@y = getarg(1);
 
 	monster 'map_ghg$,.@x,.@y, "", getarg(2),1, instance_npcname("#172_wg_area_1") + "::OnMobDead";
+	// Custom: a meteor takes about a seventh of a player's HP, not half
+	setunitdata $@mobid[0], UMOB_MATKMIN, 280;
+	setunitdata $@mobid[0], UMOB_MATKMAX, 340;
 	unitskillusepos $@mobid[0],"NPC_RAINOFMETEOR",getarg(3),.@x,.@y,-10000;
 	return;
 
-OnTimer24000:
+OnTimer40000:	// Custom: officially every 24 seconds
 	stopnpctimer;
 	donpcevent instance_npcname("#172_wg_area_1") + "::OnStart";
 	end;
@@ -359,6 +367,8 @@ OnMobDead:
 // Area 2
 1@ghg,316,69,3	script(DISABLED)	Gardener#ghg_g2	4_EP17_SCISSORE,{
 	if ('water_garden == 3) {
+		if (callfunc("F_MemSeen", "Water Garden Hard"))
+			goto L_Start;
 		mes "[Juventus]";
 		mes "Be careful, Papillas' and other type of Papillas seems to be wandering around.";
 		npctalk "Be careful, Papillas' and other type of Papillas seems to be wandering around.";
@@ -375,6 +385,7 @@ OnMobDead:
 		mes "If they ever attack the guest, they're all broken gardeners, so don't hesitate to take it down.";
 		npctalk "If they ever attack the guest, they're all broken gardeners, so don't hesitate to take it down.";
 		close2;
+L_Start:
 		if ('water_garden == 3) {
 			'water_garden = 4;
 			donpcevent instance_npcname("#172_wg_mob_2") + "::OnStart";	// mobs
@@ -411,7 +422,6 @@ OnStart:
 	}
 	else {
 		monster 'map_ghg$,322,82,"--ja--","MD_ARIES_H",1, .@event$;
-		monster 'map_ghg$,322,82,"--ja--","MD_BETA_SCISSORE_NG_H",1, .@event$;
 		monster 'map_ghg$,327,73,"--ja--","MD_BETA_SCISSORE_NG_H",1, .@event$;
 		monster 'map_ghg$,327,73,"--ja--","MD_VERPORTE_H",1, .@event$;
 		monster 'map_ghg$,328,69,"--ja--","MD_BETA_SCISSORE_NG_H",1, .@event$;
@@ -423,7 +433,6 @@ OnStart:
 		monster 'map_ghg$,333,74,"--ja--","MD_ARIES_H",1, .@event$;
 		monster 'map_ghg$,334,69,"--ja--","MD_BETA_SCISSORE_NG_H",1, .@event$;
 		monster 'map_ghg$,334,78,"--ja--","MD_VERPORTE_H",1, .@event$;
-		monster 'map_ghg$,333,83,"--ja--","MD_BETA_SCISSORE_NG_H",1, .@event$;
 		monster 'map_ghg$,332,83,"--ja--","MD_VERPORTE_H",1, .@event$;
 		monster 'map_ghg$,336,74,"--ja--","MD_VERPORTE_H",1, .@event$;
 		monster 'map_ghg$,338,84,"--ja--","MD_ARIES_H",1, .@event$;
@@ -432,7 +441,6 @@ OnStart:
 		monster 'map_ghg$,341,78,"--ja--","MD_ARIES_H",1, .@event$;
 		monster 'map_ghg$,341,83,"--ja--","MD_BETA_SCISSORE_NG_H",1, .@event$;
 		monster 'map_ghg$,333,86,"--ja--","MD_VERPORTE_H",1, .@event$;
-		monster 'map_ghg$,332,86,"--ja--","MD_VERPORTE_H",1, .@event$;
 		monster 'map_ghg$,344,78,"--ja--","MD_BETA_SCISSORE_NG_H",1, .@event$;
 		monster 'map_ghg$,332,89,"--ja--","MD_ARIES_H",1, .@event$;
 		monster 'map_ghg$,335,90,"--ja--","MD_VERPORTE_H",1, .@event$;
@@ -482,6 +490,8 @@ OnStart:
 		else	// (blue) Diagonal Pattern
 			monster 'map_ghg$,.@xy[.@r],.@xy[.@r+1],"Papilla",20676,1, .@event$;
 		'gid_area_2[.@i] = $@mobid[0];
+		setunitdata $@mobid[0], UMOB_MATKMIN, 280;	// Custom: as for the meteors above
+		setunitdata $@mobid[0], UMOB_MATKMAX, 340;
 		deletearray .@xy[.@r],2;
 		.@size -= 2;
 	}
@@ -591,10 +601,8 @@ OnTouch_:	// note: hidden player doesn't trigger it!
 	else {
 		monster 'map_ghg$,318,147,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,317,147,"--ja--","MD_VERPORTE_H",1;
-		monster 'map_ghg$,318,149,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,316,150,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 		monster 'map_ghg$,317,149,"--ja--","MD_BETA_SCISSORE_NG_H",1;
-		monster 'map_ghg$,315,148,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 	}
 	end;
 }
@@ -610,10 +618,8 @@ OnTouch_:
 	else {
 		monster 'map_ghg$,298,151,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,296,151,"--ja--","MD_VERPORTE_H",1;
-		monster 'map_ghg$,297,150,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,296,148,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 		monster 'map_ghg$,296,150,"--ja--","MD_BETA_SCISSORE_NG_H",1;
-		monster 'map_ghg$,298,148,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 	}
 	end;
 }
@@ -630,10 +636,8 @@ OnTouch_:
 	else {
 		monster 'map_ghg$,278,151,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,278,148,"--ja--","MD_VERPORTE_H",1;
-		monster 'map_ghg$,276,148,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,275,151,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 		monster 'map_ghg$,278,150,"--ja--","MD_BETA_SCISSORE_NG_H",1;
-		monster 'map_ghg$,277,151,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 	}
 	end;
 }
@@ -650,9 +654,7 @@ OnTouch_:
 	else {
 		monster 'map_ghg$,256,151,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,254,149,"--ja--","MD_VERPORTE_H",1;
-		monster 'map_ghg$,256,147,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,256,151,"--ja--","MD_BETA_SCISSORE_NG_H",1;
-		monster 'map_ghg$,256,147,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 		monster 'map_ghg$,256,147,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 	}
 	end;
@@ -670,10 +672,8 @@ OnTouch_:
 	else {
 		monster 'map_ghg$,232,163,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,229,159,"--ja--","MD_VERPORTE_H",1;
-		monster 'map_ghg$,232,159,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,231,160,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 		monster 'map_ghg$,230,162,"--ja--","MD_BETA_SCISSORE_NG_H",1;
-		monster 'map_ghg$,231,159,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 	}
 	end;
 }
@@ -690,10 +690,8 @@ OnTouch_:
 	else {
 		monster 'map_ghg$,254,173,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,254,173,"--ja--","MD_VERPORTE_H",1;
-		monster 'map_ghg$,256,171,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,254,172,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 		monster 'map_ghg$,253,174,"--ja--","MD_BETA_SCISSORE_NG_H",1;
-		monster 'map_ghg$,252,174,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 	}
 	end;
 }
@@ -710,10 +708,8 @@ OnTouch_:
 	else {
 		monster 'map_ghg$,276,171,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,275,175,"--ja--","MD_VERPORTE_H",1;
-		monster 'map_ghg$,274,173,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,274,175,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 		monster 'map_ghg$,274,171,"--ja--","MD_BETA_SCISSORE_NG_H",1;
-		monster 'map_ghg$,274,173,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 	}
 	end;
 }
@@ -730,10 +726,8 @@ OnTouch_:
 	else {
 		monster 'map_ghg$,295,171,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,296,172,"--ja--","MD_VERPORTE_H",1;
-		monster 'map_ghg$,293,171,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,292,171,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 		monster 'map_ghg$,294,172,"--ja--","MD_BETA_SCISSORE_NG_H",1;
-		monster 'map_ghg$,296,173,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 	}
 	end;
 }
@@ -750,10 +744,8 @@ OnTouch_:
 	else {
 		monster 'map_ghg$,314,171,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,313,175,"--ja--","MD_VERPORTE_H",1;
-		monster 'map_ghg$,312,173,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,315,172,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 		monster 'map_ghg$,314,173,"--ja--","MD_BETA_SCISSORE_NG_H",1;
-		monster 'map_ghg$,314,175,"--ja--","MD_BETA_SCISSORE_NG_H",1;
 	}
 	end;
 }
@@ -764,6 +756,8 @@ OnTouch_:
 		end;
 	}
 	progressbar_npc "00FF00",5;
+	if (callfunc("F_MemSeen", "Water Garden Hard"))
+		goto L_Start;
 	mes "[Higel]";
 	mes "Next garden... portal creation complete... Move into the 12 o'clock direction... to use... Thank you...";
 	npctalk "Next garden... portal creation complete... Move into the 12 o'clock direction... to use... Thank you...";
@@ -771,6 +765,7 @@ OnTouch_:
 	mes "[Higel]";
 	mes "After the move... Papilla in the maze... Please prune all of them.";
 	close2;
+L_Start:
 	if ('water_garden == 6) {
 		// note: mobs from traps are not killed
 		disablenpc();
@@ -807,25 +802,17 @@ OnStart:
 	}
 	else {
 		monster 'map_ghg$,334,304,"--ja--","MD_ARIES_H",1;
-		monster 'map_ghg$,333,310,"--ja--","MD_ARIES_H",1;
 		monster 'map_ghg$,327,304,"--ja--","MD_ARIES_H",1;
-		monster 'map_ghg$,327,303,"--ja--","MD_ARIES_H",1;
-		monster 'map_ghg$,326,302,"--ja--","MD_ARIES_H",1;
 		monster 'map_ghg$,321,299,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,318,295,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,314,296,"--ja--","MD_VERPORTE_H",1;
-		monster 'map_ghg$,318,291,"--ja--","MD_VERPORTE_H",1;
-		monster 'map_ghg$,313,297,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,315,271,"--ja--","MD_ARIES_H",1;
 		monster 'map_ghg$,320,271,"--ja--","MD_ARIES_H",1;
 		monster 'map_ghg$,318,266,"--ja--","MD_ARIES_H",1;
-		monster 'map_ghg$,322,264,"--ja--","MD_ARIES_H",1;
 		monster 'map_ghg$,311,269,"--ja--","MD_ARIES_H",1;
 		monster 'map_ghg$,275,273,"--ja--","MD_VERPORTE_H",1;
-		monster 'map_ghg$,275,277,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,285,279,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,275,282,"--ja--","MD_VERPORTE_H",1;
-		monster 'map_ghg$,286,282,"--ja--","MD_VERPORTE_H",1;
 		monster 'map_ghg$,278,301,"--ja--","MD_PAPILA_CAE_H",1, .@event$;	// other monsters are not required
 		monster 'map_ghg$,278,241,"--ja--","MD_PAPILA_RUBA_H",1, .@event$;
 	}
@@ -875,6 +862,8 @@ OnMobDead:
 // Area 5 (boss)
 1@ghg,186,287,3	script(DISABLED)	Gardener#ghg_gb	4_EP17_SCISSORE,{
 	if ('water_garden == 8) {
+		if (callfunc("F_MemSeen", "Water Garden Hard"))
+			goto L_Start;
 		mes "[Velkina]";
 		mes "If a Papilla shows up during the battle, make it follow you to the pillar of the same color.";
 		next;
@@ -887,6 +876,7 @@ OnMobDead:
 		mes "[Velkina]";
 		mes "Then, I'll burn the incense that calls out Silva Papilla...";
 		close2;
+L_Start:
 		if ('water_garden == 8) {
 			'water_garden = 9;
 			cloakonnpcself();
@@ -902,6 +892,13 @@ OnMobDead:
 OnStart:
 	monster 'map_ghg$,180,288,"--ja--",(20667+'mode),1, instance_npcname("#172_wg_boss") + "::OnBossDead";
 	'boss_id = $@mobid[0];
+	// Custom: the hard mode has a fight of its own (#wg_hard), without the hit nobody can avoid.
+	if ('mode) {
+		setunitdata 'boss_id, UMOB_KILLEVENT, 1;	// so the kill hooks count her (memory_instances.txt)
+		callfunc "F_MemBossHp", 'boss_id, 'map_ghg$;
+		donpcevent instance_npcname("#wg_hard") + "::OnStart";
+		end;
+	}
 	donpcevent instance_npcname("#172_wg_boss") + "::OnSlave";
 	end;
 OnBossDead:	// note: other events continue
@@ -912,6 +909,8 @@ OnBossDead:	// note: other events continue
 		'water_garden = 10;
 	enablenpc instance_npcname("Gardener#ghg_gb1");
 	disablenpc instance_npcname("#ghg_bosshw");
+	if ('mode)
+		donpcevent instance_npcname("#wg_hard") + "::OnStop";
 	end;
 OnSlave:
 	'red = rand(1,3);
@@ -974,6 +973,114 @@ OnMobDead:
 	end;
 }
 
+// Custom: the hard mode's fight. Every 40 seconds the butterflies' magic drops everyone on one of the room's four sides,
+// where poison fog follows 2 seconds later. At 70% and at 35% of her HP Gran Papilia folds her wings and nothing hurts
+// her, until both of her butterflies have been led into the light of their own color or 40 seconds have passed. With both
+// burned in time, she takes half as much damage again for 10 seconds. Otherwise the one left can be hurt, and fights on.
+1@ghg,1,1,0	script	#wg_hard	-1,{
+	end;
+OnStart:
+	'folds = 'folded = 'dazed = 'moved = 0;
+	initnpctimer;
+	end;
+OnTimer1000:
+	if (!unitexists('boss_id)) {
+		stopnpctimer;
+		end;
+	}
+	getunitdata 'boss_id, .@boss;
+	if ('dazed) {
+		'dazed--;
+		if ('dazed == 0)
+			setunitdata 'boss_id, UMOB_DAMAGETAKEN, 100;
+	}
+	if ('folded)
+		callsub S_Wait;
+	else if (.@boss[UMOB_HP] <= .@boss[UMOB_MAXHP] / 100 * ('folds ? 35 : 70) && 'folds < 2)
+		callsub S_Fold;
+	else
+		callsub S_Move;
+	initnpctimer;
+	end;
+
+S_Fold:
+	'folds++;
+	'folded = 40;
+	killmonster 'map_ghg$, instance_npcname("#wg_hard") + "::OnFog";
+	callfunc "F_BossHold", 'boss_id;
+	unitwarp 'boss_id, 'map_ghg$, 182, 287;
+	setunitdata 'boss_id, UMOB_DMGIMMUNE, 1;
+	.@event$ = instance_npcname("#wg_hard") + "::OnButterfly";
+	monster 'map_ghg$, 180, 286, "Red Papilla", 20672, 1, .@event$;
+	'moths[0] = $@mobid[0];
+	monster 'map_ghg$, 184, 286, "Blue Papilla", 20675, 1, .@event$;
+	'moths[1] = $@mobid[0];
+	for (.@i = 0; .@i < 2; .@i++) {
+		setunitdata 'moths[.@i], UMOB_DMGIMMUNE, 1;
+		setunitdata 'moths[.@i], UMOB_MODE, MD_CANMOVE | MD_CANATTACK | MD_AGGRESSIVE;	// the blue one follows nobody
+	}
+	'red = rand(1, 3);
+	'blue = rand(1, 3);
+	enablenpc instance_npcname("#red" + 'red + "ghg");
+	enablenpc instance_npcname("#blue" + 'blue + "ghg");
+	mapannounce 'map_ghg$, "Gran Papilia folds her wings, and nothing can hurt her. Lead each butterfly into the light of its own color!", bc_map, 0xFFFF99;
+	return;
+
+S_Wait:
+	'folded--;
+	.@left = unitexists('moths[0]) + unitexists('moths[1]);
+	if (.@left && 'folded) {
+		showscript (unitexists('moths[0]) ? "Red" : "") + (.@left == 2 ? " and " : "") + (unitexists('moths[1]) ? "Blue" : "")
+			+ ": " + 'folded + " s", 'boss_id, AREA;
+		return;
+	}
+	'folded = 'moved = 0;
+	disablenpc instance_npcname("#red" + 'red + "ghg");
+	disablenpc instance_npcname("#blue" + 'blue + "ghg");
+	setunitdata 'boss_id, UMOB_DMGIMMUNE, 0;
+	setunitdata 'boss_id, UMOB_MODE, getmonsterinfo(20668, MOB_MODE);
+	if (!.@left) {
+		'dazed = 10;
+		setunitdata 'boss_id, UMOB_DAMAGETAKEN, 150;
+		mapannounce 'map_ghg$, "Both butterflies burned! Gran Papilia takes 50% more damage for 10 seconds.", bc_map, 0xFFFF99;
+		return;
+	}
+	for (.@i = 0; .@i < 2; .@i++) {
+		if (unitexists('moths[.@i]))
+			setunitdata 'moths[.@i], UMOB_DMGIMMUNE, 0;
+	}
+	mapannounce 'map_ghg$, "The lights go out, and Gran Papilia opens her wings again.", bc_map, 0xFFFF99;
+	return;
+
+S_Move:
+	'moved++;
+	if ('moved == 37)
+		mapannounce 'map_ghg$, "The magic of the Papillas is gathering. Get ready to run from the fog!", bc_map, 0xFFFF99;
+	else if ('moved == 40) {
+		.@side = rand(4);
+		setarray .@x, 152, 183, 183, 214;
+		setarray .@y, 287, 256, 317, 287;
+		'fogx = .@x[.@side];
+		'fogy = .@y[.@side];
+		instance_warpall 'map_ghg$, 'fogx, 'fogy, instance_id(), IWA_NOTDEAD;
+	} else if ('moved == 42)
+		monster 'map_ghg$, 'fogx, 'fogy, "", 2537, 1, instance_npcname("#wg_hard") + "::OnFog";
+	else if ('moved == 52) {
+		'moved = 12;
+		killmonster 'map_ghg$, instance_npcname("#wg_hard") + "::OnFog";
+	}
+	return;
+
+OnStop:
+	stopnpctimer;
+	killmonster 'map_ghg$, instance_npcname("#wg_hard") + "::OnFog";
+	killmonster 'map_ghg$, instance_npcname("#wg_hard") + "::OnButterfly";
+	end;
+OnFog:
+OnButterfly:
+	end;
+}
+
 1@ghg,183,286,0	script(DISABLED)	#ghg_bosshw	HIDDEN_WARP_NPC,4,4,{
 	end;
 OnTouch:
@@ -1011,14 +1118,8 @@ OnTouchNPC:
 
 1@ghg,187,287,3	script(DISABLED)	Gardener#ghg_gb1	4_EP17_SCISSORE,2,2,{
 	if ('water_garden == 10) {
-		mes "[Velkina]";
-		mes "You didn't forget your request from Seiyu, and came in here, right?";
-		next;
-		mes "[Velkina]";
-		mes "Don't forget to go out and talk to Seiyu to ^0000CDReceive your rewards^000000 from todays work.";
-		next;
-		mes "[Velkina]";
-		mes "Then, I'll show you the way outside again!";
+		mes "[Velkina]";	// Custom: without her two pages about Seiyu's request
+		mes "I'll show you the way outside!";
 		close2;
 		warp "ba_maison",233,46;
 		end;

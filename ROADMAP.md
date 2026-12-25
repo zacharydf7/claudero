@@ -34,7 +34,8 @@ item on the board.
   Fortress and the Temple of the Demon God as Memory Instances, and the Atlas tree for Waystone runs. Then the Forge's
   Heart (levels 185 to 200): the Unlit Forge, a line of machines players break piece by piece, the Restless Hall, where
   the dead leave their weapons standing and sit down to a truce, and the Heart itself, whose doors turn over when a player
-  strikes an anvil, with their bosses, the whole story, four side quests, a hat and the sixth re-forging step.
+  strikes an anvil, with their bosses, the whole story, four side quests, a hat and the sixth re-forging step, then the
+  Water Garden as a Memory Instance.
 
 ## Next
 

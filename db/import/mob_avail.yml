@@ -1630,6 +1630,8 @@ Body:
     Sprite: ECO_LAVA_GOLEM
   - Mob: A5_LAST_ORDER
     Sprite: CH1_MD_HEMEL
+  - Mob: MOTHLIGHT
+    Sprite: 4_ENERGY_YELLOW
   - Mob: A2_SPIREWING
     Sprite: FIRE_CONDOR
   - Mob: A2_BITTER_LEECH

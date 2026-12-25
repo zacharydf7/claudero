@@ -1167,9 +1167,9 @@ test("runMinutes_ShouldUseTheKindsOwnMedian_WhenItHasThreeClears", () => {
 
 test("relicTimes_ShouldTakeTenClearsAndFifteenHoursAtMost_WhenGivenTheLoggedClears", () => {
   const times = relicTimes(game, loadRuns(), loadRelics());
-  // The twelve instances' uniques, with the hospital's boots, tattoo and cap and the Temporal Boots.
-  assert.equal(times.length, 16);
-  assert.equal(new Set(times.map((time) => time.instance)).size, 12);
+  // The thirteen instances' uniques, with the hospital's boots, tattoo and cap and the Temporal Boots.
+  assert.equal(times.length, 17);
+  assert.equal(new Set(times.map((time) => time.instance)).size, 13);
   for (const time of times) {
     assert.ok(time.clears >= 10, `${time.name}: ${time.clears} clears`);
     assert.ok(time.hours <= 15, `${time.name}: ${time.hours} hours`);

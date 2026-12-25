@@ -245,6 +245,8 @@ finding them is the quest. You'll have to beat the Heart to get through after hi
   Forge's Heart](/guide/crafting).
 - **Rich spots:** every monster can drop a material for Forging in the Unlit Forge, for Cooking in the Restless Hall
   and for Elements in the Forge's Heart.
+- **The Water Garden:** the Wyrm Hunter in Skyreach opens it as a [Memory Instance](/guide/rifts) from level 185. Every
+  clear pays materials for Brewing, and its [relics](/guide/relics) buy the Mothlight Brooch.
 - **Two dishes** at Skyreach's [Camp Cook](/guide/camp), once you've finished Down the Line: Ashproof broth against Fire
   and burning, and Hearth loaf for natural recovery. They take materials from the first two maps.
 - **A hat:** the [Hatter](/guide/hatter) in Skyreach sews a Small Loud Heart, once you've finished The Last Order.

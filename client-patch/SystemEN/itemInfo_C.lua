@@ -7994,6 +7994,17 @@ tbl_custom = {
 		ClassNum = 40,
 		costume = false
 	},
+	[61654] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^C2386BTier 6 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mothlight Brooch",
+		identifiedResourceName = "이어링",
+		identifiedDescriptionName = { "^C2386BTier 6 Empyrean Unique^000000", "They know what it does to them. They come anyway.", "^C47A00All stats +11, ATK +11%, MATK +11%^000000", "^C47A00When you're hit, a 10% chance to leave a light where you stand for 3 seconds, at most once every 8 seconds. Up to 8 monsters within 5 cells go for it instead of you. Bosses are immune^000000", "^2E8B57At +15: 5 seconds^000000", "^C47A00Tier bonus: All stats +4^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 185^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -32080,6 +32091,28 @@ tbl_custom = {
 		identifiedDescriptionName = { "^C2386BTier 6 Empyrean Unique^000000", "He was told to kneel. It's the only part of the story they agree on.", "^C47A00All stats +11, ATK +11%, MATK +11%^000000", "^C47A00Once every 30 seconds, a stun, freeze, stone curse, root or sleep on you fails, and whoever tried it is stunned for 2 seconds. Bosses can't be stunned this way^000000", "^2E8B57At +15: stunned for 4 seconds^000000", "^C47A00Tier bonus: Max HP +2%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 23^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 185^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 2,
 		ClassNum = 40,
+		costume = false
+	},
+	[686541] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^C2386BTier 6 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mothlight Brooch",
+		identifiedResourceName = "이어링",
+		identifiedDescriptionName = { "^C2386BTier 6 Empyrean Unique^000000", "They know what it does to them. They come anyway.", "^C47A00All stats +11, ATK +11%, MATK +11%^000000", "^C47A00When you're hit, a 10% chance to leave a light where you stand for 3 seconds, at most once every 8 seconds. Up to 8 monsters within 5 cells go for it instead of you. Bosses are immune^000000", "^2E8B57At +15: 5 seconds^000000", "^C47A00Tier bonus: All stats +4^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 185^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[686542] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^C2386BTier 6 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mothlight Brooch",
+		identifiedResourceName = "이어링",
+		identifiedDescriptionName = { "^C2386BTier 6 Empyrean Unique^000000", "They know what it does to them. They come anyway.", "^C47A00All stats +11, ATK +11%, MATK +11%^000000", "^C47A00When you're hit, a 10% chance to leave a light where you stand for 3 seconds, at most once every 8 seconds. Up to 8 monsters within 5 cells go for it instead of you. Bosses are immune^000000", "^2E8B57At +15: 5 seconds^000000", "^C47A00Tier bonus: All stats +4^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 185^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
 		costume = false
 	},
 	[681921] = {

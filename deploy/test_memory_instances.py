@@ -20,6 +20,7 @@ def module(name, path):
 
 relics = module('relics_build', 'deploy/relics/build.py')
 clears = module('clears', 'deploy/calc/clears.py')
+items_build = module('items_build', 'deploy/items/build.py')
 
 
 def tables():
@@ -142,7 +143,8 @@ class RelicTests(unittest.TestCase):
         for path in ('instances/OrcsMemory', 'instances/EndlessTower', 'instances/SealedShrine',
                      'instances/NydhoggsNest', 're/instances/BangungotHospital', 're/instances/OldGlastHeim',
                      're/instances/BuwayaCave', 're/instances/MalangdoCulvert', 're/instances/HorrorToyFactory',
-                     're/instances/IsleOfBios', 're/instances/SkyFortress', 're/instances/TempleOfDemonGod'):
+                     're/instances/IsleOfBios', 're/instances/SkyFortress', 're/instances/TempleOfDemonGod',
+                     're/instances/WaterGarden'):
             text = (ROOT / f'npc/{path}.txt').read_text(encoding='utf-8')
             exits.update(re.findall(r'\b(?:instance_warpall|warp)\s*\(?\s*"([a-z]\w*)"|\twarp2?\t[^\t\n]*\t\d+,\d+,([a-z]\w*),', text))
         exits = {a or b for a, b in exits}
@@ -284,6 +286,48 @@ class RelicTests(unittest.TestCase):
         # Every soldier of the last fight but its first eight comes through the cap.
         fight = script[script.index('L_Fight:'):]
         self.assertEqual(re.findall(r'34(?:76|85),([^,]+),', fight), ['8', '.@n', '.@n', '.@n'])
+
+    def test_gran_papilia_should_run_the_kill_hooks_when_she_spawns_in_the_hard_mode(self):
+        script = (ROOT / 'npc/re/instances/WaterGarden.txt').read_text(encoding='utf-8')
+        garden = tables()['MemName$'].index('Water Garden Hard')
+        spawn = script[script.index('"--ja--",(20667+\'mode),1'):]
+
+        self.assertEqual(tables()['MemBoss'][garden], '20668')
+        self.assertLess(spawn.index("setunitdata 'boss_id, UMOB_KILLEVENT, 1;"), spawn.index('"::OnSlave"'))
+
+    def test_gran_papilia_should_have_no_earthquake_when_she_fights(self):
+        rows = [line for line in (ROOT / 'db/import/mob_skill_db.txt').read_text(encoding='utf-8').splitlines()
+                if line.startswith('20668,')]
+
+        self.assertEqual(rows[0].split(',')[1], 'clear')
+        self.assertGreater(len(rows), 5)
+        self.assertNotIn('NPC_EARTHQUAKE', ''.join(rows))
+
+    def test_gran_papilias_butterflies_should_burn_in_the_lights_when_they_reach_their_own(self):
+        script = (ROOT / 'npc/re/instances/WaterGarden.txt').read_text(encoding='utf-8')
+        fold = script[script.index('S_Fold:'):script.index('S_Wait:')]
+        spawned = dict(re.findall(r'"(Red|Blue) Papilla", (\d+), 1', fold))
+        burned = {color.capitalize(): str(int(base) + 1) for color, base in re.findall(
+            r"\t#(red|blue)1ghg\t.*?\((\d+)\+'mode\)", script, re.S)}
+
+        self.assertEqual(spawned, burned)
+        self.assertEqual(len(spawned), 2)
+
+    def test_the_mothlight_should_be_the_monster_attacks_pass_over_when_the_brooch_leaves_one(self):
+        mobs = (ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8')
+        light = re.search(r'- Id: (\d+)\s+AegisName: MOTHLIGHT\n', mobs)[1]
+
+        self.assertIn(f'MOBID_MOTHLIGHT = {light},', (ROOT / 'src/map/mob.hpp').read_text(encoding='utf-8'))
+        self.assertIn(f'summon("Mothlight", {light},', (ROOT / 'npc/custom/uniques.txt').read_text(encoding='utf-8'))
+
+    def test_water_garden_should_pay_a_trade_when_the_forges_heart_has_no_rich_spot_for_it(self):
+        table = tables()
+        trades = items_build.bodies('trades.txt')['Trades']
+        rich = dict(zip(items_build.array(trades, '$@RichMap$'), items_build.array(trades, '$@RichTrade'), strict=True))
+        without = {'0'} | {str(rich[name]) for name in ('a5_works', 'a5_beds', 'a5_heart')}
+
+        self.assertNotIn(table['MemTrade'][table['MemName$'].index('Water Garden Hard')], without)
+        self.assertIn("callfunc \"F_MemTradePay\", $@MemTrade[.@i];", SCRIPT.read_text(encoding='utf-8'))
 
     def test_gates_should_each_be_a_real_quest_when_an_instance_waits_for_one(self):
         quests = {entry['Id'] for entry in yaml.safe_load((ROOT / 'db/import/quest_db.yml').read_text(

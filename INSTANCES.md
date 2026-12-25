@@ -49,7 +49,7 @@ The act instances (instances.txt) and Waystones (waystones.txt) already provide 
   through UMOB_KILLEVENT.
 - **Around the runs:** the power score and recommended power per area, the hunt planner (portal and @hunt), Map Stars,
   the Bestiary, Legacy, Paragon and the mercenaries.
-- **Memory Instances:** twelve official instances, opened from the camps' instance guides (section 4).
+- **Memory Instances:** thirteen official instances, opened from the camps' instance guides (section 4).
 
 What was missing has since been built (section 17): runs with more than one stage, scripted scenes, escorts, choices
 that change the run, and a way to find all of it. Allies (Rescue) are still to come.
@@ -74,7 +74,7 @@ Venture. One who wants to grind a tier or a map picks a Waystone.
 
 ## 4. Official instances: what to borrow (questions 1 and 3)
 
-Ventures borrow ideas, not scripts: the official instances assume party compositions we don't have. Twelve of them are
+Ventures borrow ideas, not scripts: the official instances assume party compositions we don't have. Thirteen of them are
 also open as they are, as Memory Instances (below). The client already has every official instance map, renewal ones
 included, and the server's map cache has them too, so any of them can be copied for a Venture at no client cost.
 
@@ -101,7 +101,7 @@ included, and the server's map cache has them too, so any of them can be copied 
 What translates best: story in short scenes, stages that change what you do, bosses that summon or split, things to
 destroy or defend, and choices. What doesn't: mechanics that need four specific classes, and long walking puzzles.
 
-**Memory Instances (#173).** Twelve official instances are open as they are, from the camps' instance guides
+**Memory Instances (#173).** Thirteen official instances are open as they are, from the camps' instance guides
 (npc/custom/memory_instances.txt). Each has a lowest base level and the party size it was built for:
 
 - **Hunter's Rest:** Bangungot Hospital (level 100, party of 3)
@@ -111,7 +111,8 @@ destroy or defend, and choices. What doesn't: mechanics that need four specific 
 - **Lanternhold:** once the Valkyrie Queen has fallen, the Horror Toy Factory (140, 4) and the Isle of Bios (160, 4),
   Soulfall's (#205)
 - **Skyreach:** the Endless Tower (50, 4) and, once the Valkyrie Queen has fallen, the Sky Fortress (160, 4) and the
-  Temple of the Demon God (170, 4), Skyfall's (#236)
+  Temple of the Demon God (170, 4), Skyfall's (#236), and the Water Garden's hard service (185, 4), the Forge's Heart's
+  (#237)
 
 They need a party, even a party of one, but skip the official prerequisite quests. They keep the official monsters,
 drops and time limits (except in the Horror Toy Factory, where Kimi and her phantom meet halfway when they share HP, only
@@ -122,7 +123,7 @@ chances. An account's first clear of each pays 1,000 Legacy XP, like an MVP's fi
 pays the 7 Ancient Grudge its official quest gives, though not that quest's 500,000 EXP. They aren't Ventures: they have
 no tiers, party scaling, stars or Adventure Board entry.
 
-The two in Skyreach are changed more (#236), as their official numbers are for a party of geared fourth classes. The
+Skyfall's two are changed more (#236), as their official numbers are for a party of geared fourth classes. The
 changes are marked Custom in npc/re/instances/SkyFortress.txt and TempleOfDemonGod.txt:
 
 - **Bosses.** Each takes the middle third class 1 to 3 minutes alone. The fortress keeps its official 20 million HP. The
@@ -135,6 +136,17 @@ changes are marked Custom in npc/re/instances/SkyFortress.txt and TempleOfDemonG
   at most 8 soldiers.
 - **Runs back to back.** The long scenes on the way play only until the account's first clear, the fortress's gold boxes
   hold a fifth of the official card albums, and each of its side rooms costs a relic, the Sky Fortress Key.
+
+The Water Garden is changed the same way (#237), in npc/re/instances/WaterGarden.txt:
+
+- **Monsters.** They have the Forge's Heart's HP and EXP, there are about 100 of them, and the butterflies' Meteor Storms
+  and Heaven's Drives deal about a third as much. Gran Papilia has 13 million HP, 3 minutes alone for the middle third class
+  and 8 for the slowest, plus half as much for each player after the first. She lost her Earthquake, which took 80,000 HP.
+- **Her fight.** Officially she halves everyone's HP every time her butterflies outlive their 15 seconds, and never
+  changes. Here (#wg_hard) she can't be hurt while her butterflies are out, at 70% and 35% of her HP, and burning both in
+  the lights is worth 10 seconds of 150% damage. Everyone still gets moved into the poison fog, with a warning first.
+- **Brewing.** The Forge's Heart has no rich spot for that trade, so every clear also pays 24 of its materials
+  ($@MemTrade).
 
 **Relics (#193).** Bangungot Hospital was the pilot for PROGRESSION.md's relic exchanges, and phase 6 gave the other
 five theirs, as every one added since has its own: 3 relics for every clear (12 in the Endless Tower, less what its
@@ -160,6 +172,7 @@ portal's Relics page:
 | Hood of the Last Hour (Isle of Bios) | 240 Token Of Hero | 60 |
 | Stormcoal Sabatons (Sky Fortress) | 335 Sky Fortress Key | 60 |
 | Mantle of the Unnamed (Temple of the Demon God) | 180 Condensed Magic Blood | 60 |
+| Mothlight Brooch (Water Garden) | 180 Pretty Little Candle | 60 |
 | Night Nurse's Lamp | 300 Ancient Grudge | 52 |
 | Bayani Bangungot Boots of Nightmare | 60 Ancient Grudge, 2 Piece of Bangungot's Spirit, the plain boots | 11 |
 | Bangungot Agimat Tattoo | 60 Ancient Grudge, 3 Bangungot Doll | 11 |
@@ -187,7 +200,7 @@ and Speed of Light's ASPD and FLEE are cut too, by eye.
 - **Monsters.** Every official sprite is in the client. Official monsters work as they are, and a Venture's are clones
   with our stats. The Biolab's job-sprite monsters (Seyren, Eremes, Howard and the rest) give class-looking opponents
   without new sprites.
-- **Scripts.** The official instance scripts (npc/instances and npc/re/instances) are loaded, but only the twelve Memory
+- **Scripts.** The official instance scripts (npc/instances and npc/re/instances) are loaded, but only the thirteen Memory
   Instances have a way in. All are worth reading for how each mechanic was done: spawn timing, NPC movement, phase
   triggers.
 - **Effects.** Every client effect (specialeffect, misceffect and skill animations cast by a hidden unit) is

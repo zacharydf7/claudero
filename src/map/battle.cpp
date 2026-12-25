@@ -8147,18 +8147,20 @@ static int32 battle_army_target_sub(block_list* bl, va_list ap)
 }
 
 /**
- * Custom: the client locks on to an army's monsters even when the player carries its banner (battle_side), so an attack
- * aimed at one of them goes to the nearest enemy instead.
+ * Custom: the client locks on to an army's monsters even when the player carries its banner (battle_side), and to the
+ * light a Mothlight Brooch leaves, so an attack aimed at one of them goes to the nearest enemy instead.
  * @param sd: Player who attacks
  * @param target_id: What the client aimed at
- * @return The enemy nearest to the player among those they see and have a clear line to, or target_id when it isn't an
- * ally or there's no such enemy
+ * @return The enemy nearest to the player among those they see and have a clear line to, or target_id when it's neither
+ * an ally nor a light, or there's no such enemy
  */
 int32 battle_army_target(const map_session_data& sd, int32 target_id)
 {
 	const mob_data* ally = map_id2md(target_id);
 
-	if (ally == nullptr || ally->m != sd.m || battle_side(*ally) == 0 || battle_side(*ally) != battle_side(sd))
+	if (ally == nullptr || ally->m != sd.m)
+		return target_id;
+	if (ally->mob_id != MOBID_MOTHLIGHT && (battle_side(*ally) == 0 || battle_side(*ally) != battle_side(sd)))
 		return target_id;
 
 	const block_list* nearest = nullptr;

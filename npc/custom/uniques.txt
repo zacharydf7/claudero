@@ -3859,6 +3859,18 @@ function	script	F_UniqueEvent	{
 			recalculatestat;
 		}
 		break;
+	case 61654:	// Mothlight Brooch
+		if (@uniquecast)
+			break;
+		if (gettimetick(0) < @mothlight)
+			break;
+		@mothlight = gettimetick(0) + 8000;
+		getmapxy(.@map$, .@x, .@y);
+		.@n = callfunc("F_UniqueFoes", .@x, .@y, 5, 8, 1, .@gid);
+		.@light = summon("Mothlight", 31713, 3000 + 2000 * callfunc("F_UniqueStep", 61654));
+		for (.@i = 0; .@i < .@n; .@i++)
+			unitattack .@gid[.@i], .@light;
+		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)
 			break;

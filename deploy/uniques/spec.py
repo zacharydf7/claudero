@@ -4694,8 +4694,8 @@ OnPillar:
     # The other Memory Instances' uniques (npc/custom/relics.txt), each on its instance's own trick: Orc's Memory's
     # crowds, the Endless Tower's climb, the Sealed Shrine's seals, Nidhogg's shadow, Old Glast Heim's turned-back
     # time, Buwaya Cave's crocodile, who drags its prey under, the Malangdo Culvert's angry sea god, the Horror Toy
-    # Factory's presents and the Isle of Bios's laughing reaper (#205). The Sky Fortress's and the Temple of the Demon
-    # God's are with the Tier 6 ones (#236).
+    # Factory's presents and the Isle of Bios's laughing reaper (#205). The Sky Fortress's, the Temple of the Demon
+    # God's and the Water Garden's are with the Tier 6 ones (#236, #237).
     Unique(61543, 'Warband Drape', 2501, 50, [], 'Cut from a banner that never once stood alone.', [
         ('For each monster within 5 cells, up to 8: ATK and MATK +2%, and damage taken from monsters -1%',
          'bonus bAtkRate,2*@horde; bonus bMatkRate,2*@horde; bonus2 bSubRace,RC_All,@horde;'),
@@ -5502,6 +5502,20 @@ if (.@fresh >= 5) {
          "for 2 seconds. Bosses can't be stunned this way", 'bonus bOrderRefused,2;'),
         (None, 'if (getrefine() >= 15) bonus bOrderRefused,4;'),
     ], step='stunned for 4 seconds', exclusive=True, look=2229),
+    # The Water Garden's butterflies die in the light of their own color (npc/custom/relics.txt).
+    Unique(61654, 'Mothlight Brooch', 2611, 185, [], 'They know what it does to them. They come anyway.', [
+        ('All stats +11, ATK +11%, MATK +11%', 'bonus bAllStats,11; bonus bAtkRate,11; bonus bMatkRate,11;'),
+        ("When you're hit, a 10% chance to leave a light where you stand for 3 seconds, at most once every 8 seconds. Up "
+         'to 8 monsters within 5 cells go for it instead of you. Bosses are immune',
+         'autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], step='5 seconds', event='''if (gettimetick(0) < @mothlight)
+	break;
+@mothlight = gettimetick(0) + 8000;
+getmapxy(.@map$, .@x, .@y);
+.@n = callfunc("F_UniqueFoes", .@x, .@y, 5, 8, 1, .@gid);
+.@light = summon("Mothlight", 31713, 3000 + 2000 * callfunc("F_UniqueStep", 61654));
+for (.@i = 0; .@i < .@n; .@i++)
+	unitattack .@gid[.@i], .@light;''', exclusive=True, look=2602),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

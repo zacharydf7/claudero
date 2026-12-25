@@ -599,10 +599,13 @@ def loot(tables):
 
 
 def trades(tables, names):
-    """Each crafting trade's rich spots and materials crate (trades.txt), and the trades for the portal's crate card."""
+    """Each crafting trade's rich spots, materials crate (trades.txt) and the Memory Instances whose clears pay it, and the
+    trades for the portal's crate card."""
     body = bodies('trades.txt')['Trades']
     shown = array(body, '$@TradeName$')
     spots = list(zip(*(array(body, name) for name in ('$@RichMap$', '$@RichTrade', '$@RichChance'))))
+    memories = bodies('memory_instances.txt')['MemoryInstances']
+    clears = list(zip(array(memories, '$@MemLabel$'), array(memories, '$@MemTrade'), strict=True))
     for trade, trade_name in enumerate(shown[1:], start=1):
         items, odds = (array(body, f'$@{name}_{trade}') for name in ('TradeItem', 'TradeOdds'))
         for item, weight in zip(items, odds, strict=True):
@@ -611,6 +614,9 @@ def trades(tables, names):
                                                 note=f'{chance * weight / sum(odds):.2g}% from any monster there'))
             tables.sources[item].append(row('Materials crate', 'Act instances, Ventures and Waystone runs',
                                             note=f'in the crate for {trade_name.lower()}'))
+            for instance in (label for label, paid in clears if paid == trade):
+                tables.sources[item].append(row(instance, 'Every clear',
+                                                note=f'may be among the materials for {trade_name.lower()}'))
     return [{'name': name, 'for': uses} for name, uses in zip(shown[1:], array(body, '$@TradeFor$')[1:], strict=True)]
 
 

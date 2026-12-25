@@ -4,7 +4,7 @@ What each Memory Instance pays at every clear, and what its relics buy.
 
 ## Earning relics
 
-The twelve Memory Instances open from the camps' instance guides, with no cooldowns (see the
+The thirteen Memory Instances open from the camps' instance guides, with no cooldowns (see the
 [Rifts guide](/guide/rifts)). Every clear pays each player on the last boss's map, even if they've fallen, at any
 level:
 
@@ -30,6 +30,8 @@ level:
   hold a treasure box, and the other two hide a boss. Skyreach's guide opens the fortress and the Temple of the Demon
   God once you've beaten the Valkyrie Queen.
 - **Temple of the Demon God:** 3 Condensed Magic Blood.
+- **Water Garden:** 3 Pretty Little Candle, plus 24 materials for Brewing. Skyreach's guide opens it once you've beaten
+  the Valkyrie Queen.
 
 Bosses drop fewer relics the further your level is from theirs, down to half from 16 levels away.
 
@@ -56,6 +58,18 @@ bolts. Many skills that show several hits, such as Sonic Blow, Judex and Comet, 
 nothing to it, so switch to plain attacks if you see no damage.
 
 The first hospital clear on your account also pays 7 Ancient Grudge.
+
+### The butterflies in the Water Garden
+
+Gran Papilia, the garden's last boss, folds her wings at 70% and again at 35% of her HP, and nothing can hurt her while
+they're folded. A red and a blue butterfly come at you, and a red and a blue light go on near the middle of the room.
+Walk through the light of a butterfly's own color with the butterfly behind you, and it burns. You have 40 seconds:
+
+- **Burn both,** and she opens her wings at once and takes 50% more damage for 10 seconds.
+- **Run out of time,** and she opens her wings anyway. Any butterfly that's left keeps fighting, but now you can hurt it.
+
+Every 40 seconds or so, everybody is thrown to one side of the room. A line on the screen warns you 3 seconds before.
+Poison fog comes up where you land 2 seconds later, so walk away at once.
 
 ## Trading relics
 
@@ -92,6 +106,8 @@ Spirit) drops it 2% of the time, less often from 6 levels past the boss and neve
 - **Mantle of the Unnamed**, from the Temple of the Demon God: 180 Condensed Magic Blood. A garment that makes the
   nearest other monster lose 25% of its max HP each time you kill one. It can't finish a monster off, and bosses are
   immune.
+- **Mothlight Brooch**, from the Water Garden: 180 Pretty Little Candle. An accessory that sometimes leaves a light where
+  you stand when you're hit. Up to 8 monsters near it go for the light instead of you, and bosses are immune.
 
 The hospital's relics also buy official gear:
 

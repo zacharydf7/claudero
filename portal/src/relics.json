@@ -544,5 +544,36 @@
    }
   ],
   "hats": []
+ },
+ {
+  "instance": "Water Garden",
+  "guide": "Wyrm Hunter in Skyreach",
+  "boss": 20668,
+  "bossLevel": 195,
+  "run": "Mem12",
+  "pays": [
+   25781,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 25781,
+    "dust": 5,
+    "perClear": 3
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61654,
+    "price": [
+     [
+      25781,
+      180
+     ]
+    ]
+   }
+  ],
+  "hats": []
  }
 ]

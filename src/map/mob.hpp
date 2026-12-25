@@ -93,6 +93,7 @@ enum MOBID {
 	MOBID_BIONIC_WOODEN_FAIRY,
 	MOBID_BIONIC_CREEPER,
 	MOBID_BIONIC_HELLTREE,
+	MOBID_MOTHLIGHT = 31713,	// Custom: the light the Mothlight Brooch leaves
 };
 
 ///Mob skill states.

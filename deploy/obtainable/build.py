@@ -44,7 +44,7 @@ EVERY_CAMP = 'Every camp'
 RENDER_CONFIG = ROOT / 'deploy/render-config.sh'
 GIVES = re.compile(r'\b(?:getitem[23]?|makeitem[234]?|rentitem2?|getnameditem)\s*\(?\s*(\d+)\s*,')
 NUMBER = re.compile(r'\b(\d{5,6})\b')
-SPAWNS = re.compile(r'\b(?:area)?monster\b[^;"]*"[^"]*",(\d+),')
+SPAWNS = re.compile(r'\b(?:area)?monster\b[^;"]*"[^"]*",(\d+|"\w+"),')
 OPENS = re.compile(r'\bget(?:rand)?groupitem\s*\(?\s*(IG_\w+)')
 # Scripts that list items as data, not as rewards.
 DATA_TABLES = {'sockets.txt', 'uniques.txt', 'power.txt', 'area_power.txt', 'hunt_data.txt', 'tombs.txt', 'loot_filter.txt'}
@@ -88,15 +88,18 @@ def groups(by_aegis):
 
 
 def memory_monsters():
-    """The monsters the Memory Instances' official scripts spawn by number."""
+    """The monsters the Memory Instances' official scripts spawn, by number or by AegisName, and the last bosses."""
+    by_name = {f'"{monster["AegisName"]}"': monster['Id'] for monster in hunt.load('db/re/mob_db.yml')}
     text = (ROOT / 'npc/custom/memory_instances.txt').read_text(encoding='utf-8')
     names = re.findall(r'"([^"]+)"', re.search(r'setarray \$@MemName\$, ([^;]+);', text)[1])
-    found = set()
+    found = set(hunt.INSTANCE_MOBS)
     for path in hunt.bestiary.loaded_files('npc/re/scripts_main.conf', set()):
         if '/instances/' in path:
             script = (ROOT / path).read_text(encoding='utf-8', errors='replace')
+            # The Water Garden's normal mode, which nothing opens, spawns other monsters than its hard one.
+            script = re.sub(r"if \('mode == 0\) \{.*?\n\t\}", '', script, flags=re.S)
             if any(f'"{name}"' in script for name in names):
-                found |= {int(n) for n in SPAWNS.findall(script)}
+                found |= {by_name[n] if n in by_name else int(n) for n in SPAWNS.findall(script)}
     return found
 
 
