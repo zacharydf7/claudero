@@ -4,7 +4,8 @@ Run inside Blender, which reads the model:
     blender -b --factory-startup -P deploy/sprites/render.py -- <monster>.json <model folder> <output folder>
 
 The .json names the model file (an FBX), its color texture, and the sprite's actions in the order the client plays them
-(idle, walk, attack, hurt, die). An action of a rigged model names a motion in the FBX and the frames of it to draw.
+(idle, walk, attack, hurt, die). An action of a rigged model names a motion in the FBX and the frames of it to draw,
+or names none to draw the model in the pose it was made in, as a model with no armature is drawn (below).
 Each action may also move the whole body, frame by frame, with lists as long as its frames: lean (degrees back), roll
 (degrees onto its left side), stretch (its height, as a share of its own; the width eases in or out to keep the volume),
 lift (up) and reach (forward), these two as shares of the model's height, and flap (degrees the wings swing back). A
@@ -182,13 +183,22 @@ def poses(action):
     return list(zip(action['frames'] if 'motion' in action else [None] * count, *columns, strict=True))
 
 
+def pose(armature, motions, action):
+    """Sets a rigged model to play the action's motion, or to stand in its rest pose, the one it was made in, for an
+    action with none."""
+    if armature:
+        armature.data.pose_position = 'POSE' if 'motion' in action else 'REST'
+        if 'motion' in action:
+            armature.animation_data.action = motions[action['motion']]
+
+
 def main(definition, model_folder, out):
     monster = json.loads(open(definition, encoding='utf-8').read())
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.fbx(filepath=os.path.join(model_folder, monster['model']))
     armature = next((o for o in bpy.data.objects if o.type == 'ARMATURE'), None)
-    if armature and any('motion' not in action for action in monster['actions']):
-        raise ValueError('every action of a rigged model needs a motion: without one it keeps the last pose drawn')
+    if not armature and any('motion' in action for action in monster['actions']):
+        raise ValueError('only a rigged model has motions: this model has no armature, so it would stand still')
     meshes = [o for o in bpy.data.objects if o.type == 'MESH']
     motions = {action.name.split('|')[1]: action for action in bpy.data.actions}
     # Turning, leaning and the other moves happen on a pivot at the feet, after the importer's own rotation.
@@ -202,8 +212,8 @@ def main(definition, model_folder, out):
     # upright height: the camera's tilt shortens it on screen, by about a fifth at 35 degrees. The model is stood on
     # the ground there, as many models, rigged ones too, are centered on their origin.
     first = monster['actions'][0]
+    pose(armature, motions, first)
     if 'motion' in first:
-        armature.animation_data.action = motions[first['motion']]
         bpy.context.scene.frame_set(first['frames'][0])
     depsgraph = bpy.context.evaluated_depsgraph_get()
     heights = [(mesh.evaluated_get(depsgraph).matrix_world @ v.co).z
@@ -224,8 +234,7 @@ def main(definition, model_folder, out):
     wing_rest = wings(meshes, monster['wing_hinge']) if 'wing_hinge' in monster else None
 
     for action in monster['actions']:
-        if 'motion' in action:
-            armature.animation_data.action = motions[action['motion']]
+        pose(armature, motions, action)
         for side, turn in SIDES.items():
             facing = math.radians(turn)
             for index, (frame, lean, roll, stretch, lift, reach, wingbeat) in enumerate(poses(action)):
