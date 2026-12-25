@@ -80,7 +80,9 @@ def needs(mob, skill_use):
     kill = mob.get('Hp', 1) / KILL_SECONDS
     if int(mob.get('Ai', 6)) == 6:
         return kill, 0
-    per_second = swing(mob) * 1000 / (mob.get('AttackDelay') or 1500) * (1 + min(SKILL_MOST, skill_use * SKILL_BOOST))
+    # The server attacks no faster than the animation lasts (mob.cpp).
+    delay = max(mob.get('AttackDelay') or 1500, mob.get('AttackMotion') or 0)
+    per_second = swing(mob) * 1000 / delay * (1 + min(SKILL_MOST, skill_use * SKILL_BOOST))
     return kill, per_second * SURVIVE_SECONDS
 
 

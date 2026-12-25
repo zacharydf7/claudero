@@ -17456,7 +17456,7 @@ Body:
     Element: Earth
     ElementLevel: 1
     WalkSpeed: 120
-    AttackDelay: 576
+    AttackDelay: 1100
     AttackMotion: 432
     ClientAttackMotion: 240
     DamageMotion: 288
@@ -17694,7 +17694,7 @@ Body:
     Element: Wind
     ElementLevel: 2
     WalkSpeed: 100
-    AttackDelay: 672
+    AttackDelay: 1200
     AttackMotion: 500
     ClientAttackMotion: 672
     DamageMotion: 192
@@ -17978,7 +17978,7 @@ Body:
     Element: Poison
     ElementLevel: 2
     WalkSpeed: 400
-    AttackDelay: 832
+    AttackDelay: 1000
     AttackMotion: 500
     ClientAttackMotion: 336
     DamageMotion: 600
@@ -18596,7 +18596,7 @@ Body:
     Element: Dark
     ElementLevel: 2
     WalkSpeed: 200
-    AttackDelay: 676
+    AttackDelay: 1100
     AttackMotion: 648
     ClientAttackMotion: 432
     DamageMotion: 432
@@ -18832,7 +18832,7 @@ Body:
     Element: Dark
     ElementLevel: 2
     WalkSpeed: 250
-    AttackDelay: 770
+    AttackDelay: 1200
     AttackMotion: 720
     ClientAttackMotion: 540
     DamageMotion: 336
@@ -19211,7 +19211,7 @@ Body:
     Element: Dark
     ElementLevel: 3
     WalkSpeed: 250
-    AttackDelay: 828
+    AttackDelay: 1000
     AttackMotion: 528
     ClientAttackMotion: 288
     DamageMotion: 192

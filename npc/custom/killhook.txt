@@ -25,7 +25,7 @@ OnInit:
 		"F_GreenKill", "F_HollowKill", "F_WoodsKill", "F_WolfKill", "F_DenKill", "F_FarmKill", "F_MossKill",
 		"F_GulchKill", "F_FenKill", "F_HollowsKill", "F_EmberKill", "F_TideKill", "F_SoulKill", "F_CryptKill",
 		"F_CoilKill", "F_VaultKill", "F_OrderKill", "F_WorksKill", "F_SlainKill",
-		"F_HeartKill", "F_SunKill", "F_JarKill",
+		"F_HeartKill", "F_SunKill", "F_JarKill", "F_A3EliteKill",
 		"F_CanyonKill", "F_BurrowKill", "F_WasteKill", "F_OasisKill", "F_ValleyKill",
 		"F_DescentKill", "F_FinaleKill";
 	end;

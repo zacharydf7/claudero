@@ -96,8 +96,11 @@ function	script	F_EliteName	{
 		return false;
 	getunitdata getarg(0), .@mob;
 	.@name$ = getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME);
-	// Names stop at 23 characters, so a long one keeps only its last word.
+	// Names stop at 23 characters, so a long one keeps only its last word, or what's before its "of".
 	if (getstrlen(.@word$ + .@name$) > 23) {
+		.@of = strpos(.@name$, " of ");
+		if (.@of > 0)
+			.@name$ = substr(.@name$, 0, .@of - 1);
 		explode(.@part$, .@name$, " ");
 		.@name$ = .@part$[getarraysize(.@part$) - 1];
 	}

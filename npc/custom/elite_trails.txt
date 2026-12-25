@@ -1,15 +1,26 @@
-//===== Sunscorched elites ===================================
-//= Act 2's elite trait (#217), shared by the maps the Sun King's fire still reaches ($@SunMaps$): every elite there is
-//= Sunscorched. It leaves fire on the ground it walks off, which burns players for a few seconds, and it has a Sun Coin
-//= (60594, mirage_oasis.txt) for everyone who helped. The Molten Salamander (descent.txt) burns the ground the same way.
+//===== Elites that leave a trail ============================
+//= Two regional elite traits. Each leaves something on the ground the elite walks off:
+//= - Sunscorched (Act 2, #217), on the maps the Sun King's fire still reaches ($@SunMaps$): fire, which burns players. It
+//=   has a Sun Coin (60594, mirage_oasis.txt) for everyone who helped. The Molten Salamander (descent.txt) burns the
+//=   ground the same way.
+//= - Tidecursed (Act 3, #254), on the shore and in the drowned temple ($@TideMaps$): seawater, which slows players.
+//=   What it gives is in act3_elites.txt.
 //============================================================
 
--	script	Sunscorched	-1,{
+-	script	EliteTrails	-1,{
 OnInit:
 	setarray $@SunMaps$, "a2_fild01", "a2_fild03", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03";
-	.Flames = 6;	// on each map, enough for two elites at a time
-	.FireFor = 3;	// seconds
+	setarray $@TideMaps$, "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03";
+	// The common material of each (act3_elites.txt): Seal Blubber, Blasting Powder, Blessed Salt, Blotted Hymnal, Font
+	// Bile and Tortoise Scute
+	setarray $@TideGoods, 60121, 60123, 60126, 60128, 60130, 60132;
+	.Spots = 6;	// on each map, enough for two elites at a time
+	// Fire, then seawater
+	setarray .Word$, "Sunscorched", "Tidecursed";
+	setarray .Spot$, "Scorched Ground#", "Seawater#";
+	.LitFor = 3;	// seconds
 	.BurnHurt = 3;	// percent of Max HP a second
+	.SlowFor = 2000;	// milliseconds, from the last second in the water
 	initnpctimer;
 	end;
 
@@ -17,25 +28,31 @@ OnTimer1000:
 	initnpctimer;
 	freeloop(1);
 	.Tick++;
-	for (.@m = 0; .@m < getarraysize($@SunMaps$); .@m++)
+	.@suns = getarraysize($@SunMaps$);
+	for (.@m = 0; .@m < .@suns; .@m++)
 		if (getmapusers($@SunMaps$[.@m]))
-			callsub S_Map, .@m, $@SunMaps$[.@m];
+			callsub S_Map, .@m, $@SunMaps$[.@m], 0;
+	for (.@m = 0; .@m < getarraysize($@TideMaps$); .@m++)
+		if (getmapusers($@TideMaps$[.@m]))
+			callsub S_Map, .@suns + .@m, $@TideMaps$[.@m], 1;
 	end;
 
-// S_Map <n>, <map>: names the map's new elites, moves the fire behind those near a player, and burns whoever's in it.
-// Flame <k> of map <n> is <n> * .Flames + <k>, and is lit while .Until is ahead of .Tick.
+// S_Map <n>, <map>, <trail>: names the map's new elites, moves the trail behind those near a player, and burns or slows
+// whoever's in it. Spot <k> of map <n> is <n> * .Spots + <k>, and is there while .Until is ahead of .Tick.
 S_Map:
 	.@m = getarg(0);
 	.@map$ = getarg(1);
-	.@from = .@m * .Flames;
+	.@wet = getarg(2);
+	.@spot$ = .Spot$[.@wet];
+	.@from = .@m * .Spots;
 	if (.Tick % 2 == 0)
-		callsub S_Find, .@m, .@map$;
-	for (.@k = .@from; .@k < .@from + .Flames; .@k++) {
+		callsub S_Find, .@m, .@map$, .Word$[.@wet];
+	for (.@k = .@from; .@k < .@from + .Spots; .@k++) {
 		if (.Until[.@k] > .Tick)
 			.@lit++;
 		else if (.Until[.@k]) {
 			.Until[.@k] = 0;
-			cloakonnpc "Scorched Ground#" + .@k;
+			cloakonnpc .@spot$ + .@k;
 		}
 	}
 	for (.@i = 0; .@i < getd(".Elites" + .@m); .@i++) {
@@ -53,11 +70,11 @@ S_Map:
 		if (!getareaunits(BL_PC, .@map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14))
 			continue;
 		.@k = .@from + .Next[.@m];
-		.Next[.@m] = (.Next[.@m] + 1) % .Flames;
+		.Next[.@m] = (.Next[.@m] + 1) % .Spots;
 		.At[.@k] = .@was;
-		.Until[.@k] = .Tick + .FireFor;
-		movenpc "Scorched Ground#" + .@k, .@x, .@y;
-		cloakoffnpc "Scorched Ground#" + .@k;
+		.Until[.@k] = .Tick + .LitFor;
+		movenpc .@spot$ + .@k, .@x, .@y;
+		cloakoffnpc .@spot$ + .@k;
 		.@lit++;
 	}
 	if (!.@lit)
@@ -65,10 +82,18 @@ S_Map:
 	.@n = getmapunits(BL_PC, .@map$, .@aids);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
-		for (.@k = .@from; .@k < .@from + .Flames; .@k++) {
+		for (.@k = .@from; .@k < .@from + .Spots; .@k++) {
 			if (.Until[.@k] <= .Tick || distance(.@x, .@y, .At[.@k] / 1000, .At[.@k] % 1000) > 1)
 				continue;
 			attachrid .@aids[.@i];
+			if (.@wet) {
+				if (Hp && !getstatus(SC_SLOWDOWN))
+					dispbottom "The seawater drags at your legs. Step out of it!", 0x88CCFF;
+				if (Hp)
+					sc_start SC_SLOWDOWN, .SlowFor, 150, 10000, SCSTART_NOAVOID;
+				detachrid;
+				break;
+			}
 			.@hurt = callfunc("F_Cooled", .BurnHurt + 0, true);
 			if (Hp && .@hurt) {
 				specialeffect2 EF_FIREHIT;
@@ -80,7 +105,7 @@ S_Map:
 	}
 	return;
 
-// S_Find <n>, <map>: lists the map's elites and the Molten Salamander, and gives new elites their name.
+// S_Find <n>, <map>, <word>: lists the map's elites and the Molten Salamander, and gives new elites their name.
 S_Find:
 	.@m = getarg(0);
 	.@n = getmapunits(BL_MOB, getarg(1), .@gids);
@@ -93,7 +118,7 @@ S_Find:
 		.@found++;
 		if (!.@elite)
 			continue;
-		if (callfunc("F_EliteName", .@gids[.@i], "Sunscorched"))
+		if (callfunc("F_EliteName", .@gids[.@i], getarg(2)))
 			setd ".Cell" + .@gids[.@i], 0;
 	}
 	setd ".Elites" + .@m, .@found;
@@ -166,3 +191,46 @@ a2_dun03,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#32	4_BONFIRE
 a2_dun03,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#33	4_BONFIRE
 a2_dun03,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#34	4_BONFIRE
 a2_dun03,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#35	4_BONFIRE
+
+a3_fild05,1,1,0	script	Seawater#36	4_ENERGY_BLUE,{
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a3_fild05,1,1,0	duplicate(Seawater#36)	Seawater#37	4_ENERGY_BLUE
+a3_fild05,1,1,0	duplicate(Seawater#36)	Seawater#38	4_ENERGY_BLUE
+a3_fild05,1,1,0	duplicate(Seawater#36)	Seawater#39	4_ENERGY_BLUE
+a3_fild05,1,1,0	duplicate(Seawater#36)	Seawater#40	4_ENERGY_BLUE
+a3_fild05,1,1,0	duplicate(Seawater#36)	Seawater#41	4_ENERGY_BLUE
+a3_cove,1,1,0	duplicate(Seawater#36)	Seawater#42	4_ENERGY_BLUE
+a3_cove,1,1,0	duplicate(Seawater#36)	Seawater#43	4_ENERGY_BLUE
+a3_cove,1,1,0	duplicate(Seawater#36)	Seawater#44	4_ENERGY_BLUE
+a3_cove,1,1,0	duplicate(Seawater#36)	Seawater#45	4_ENERGY_BLUE
+a3_cove,1,1,0	duplicate(Seawater#36)	Seawater#46	4_ENERGY_BLUE
+a3_cove,1,1,0	duplicate(Seawater#36)	Seawater#47	4_ENERGY_BLUE
+a3_isle,1,1,0	duplicate(Seawater#36)	Seawater#48	4_ENERGY_BLUE
+a3_isle,1,1,0	duplicate(Seawater#36)	Seawater#49	4_ENERGY_BLUE
+a3_isle,1,1,0	duplicate(Seawater#36)	Seawater#50	4_ENERGY_BLUE
+a3_isle,1,1,0	duplicate(Seawater#36)	Seawater#51	4_ENERGY_BLUE
+a3_isle,1,1,0	duplicate(Seawater#36)	Seawater#52	4_ENERGY_BLUE
+a3_isle,1,1,0	duplicate(Seawater#36)	Seawater#53	4_ENERGY_BLUE
+a3_dun01,1,1,0	duplicate(Seawater#36)	Seawater#54	4_ENERGY_BLUE
+a3_dun01,1,1,0	duplicate(Seawater#36)	Seawater#55	4_ENERGY_BLUE
+a3_dun01,1,1,0	duplicate(Seawater#36)	Seawater#56	4_ENERGY_BLUE
+a3_dun01,1,1,0	duplicate(Seawater#36)	Seawater#57	4_ENERGY_BLUE
+a3_dun01,1,1,0	duplicate(Seawater#36)	Seawater#58	4_ENERGY_BLUE
+a3_dun01,1,1,0	duplicate(Seawater#36)	Seawater#59	4_ENERGY_BLUE
+a3_dun02,1,1,0	duplicate(Seawater#36)	Seawater#60	4_ENERGY_BLUE
+a3_dun02,1,1,0	duplicate(Seawater#36)	Seawater#61	4_ENERGY_BLUE
+a3_dun02,1,1,0	duplicate(Seawater#36)	Seawater#62	4_ENERGY_BLUE
+a3_dun02,1,1,0	duplicate(Seawater#36)	Seawater#63	4_ENERGY_BLUE
+a3_dun02,1,1,0	duplicate(Seawater#36)	Seawater#64	4_ENERGY_BLUE
+a3_dun02,1,1,0	duplicate(Seawater#36)	Seawater#65	4_ENERGY_BLUE
+a3_dun03,1,1,0	duplicate(Seawater#36)	Seawater#66	4_ENERGY_BLUE
+a3_dun03,1,1,0	duplicate(Seawater#36)	Seawater#67	4_ENERGY_BLUE
+a3_dun03,1,1,0	duplicate(Seawater#36)	Seawater#68	4_ENERGY_BLUE
+a3_dun03,1,1,0	duplicate(Seawater#36)	Seawater#69	4_ENERGY_BLUE
+a3_dun03,1,1,0	duplicate(Seawater#36)	Seawater#70	4_ENERGY_BLUE
+a3_dun03,1,1,0	duplicate(Seawater#36)	Seawater#71	4_ENERGY_BLUE

@@ -2,7 +2,7 @@
 //= The act's hub on the Mirage Oasis (a2_fild04, act2.txt), at the foot of the road from the Wastes (#217, #220):
 //= - Ten pools in the sand, of which four are false, and which four changes every 10 minutes. Real ones heal.
 //= - Its bosses, the Grand Toad, Old Sawtooth and the Oasis Leviathan, which only comes for Rare Bait.
-//= - Trademistress Ayla, who trades for Sun Coins (60594). Sunscorched elites (sunscorched.txt) and her board pay them.
+//= - Trademistress Ayla, who trades for Sun Coins (60594). Sunscorched elites (elite_trails.txt) and her board pay them.
 //=   The first talk with her says what they are, and opens the site's Sun Coins guide (#A2SunCoin is 2). She gives
 //=   Sticky Fingers (92051) and Which Water? (92052), and makes the Sunwalker costume pieces.
 //= - The Bounty Board (92016), three jobs around Act 2 every day, the same three for everyone.

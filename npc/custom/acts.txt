@@ -98,7 +98,7 @@ function	script	F_ClueNotes	{
 // F_WhereNext: characters who have beaten the Valkyrie Queen (90404) get a quest log entry that says where the
 // Glassfall (97007), the Tidefall (97008), Soulfall (97009), Skyfall (97012) and the Forge's Heart (97018) are once
 // they're the level for them, until the account has found their waypoints. An account that has found its first Sun Coin
-// (#A2SunCoin is 1, sunscorched.txt) gets one that points to Ayla (97025), until it has met her (2, mirage_oasis.txt).
+// (#A2SunCoin is 1, elite_trails.txt) gets one that points to Ayla (97025), until it has met her (2, mirage_oasis.txt).
 function	script	F_WhereNext	{
 	.@beaten = checkquest(90404) == 2;
 	callfunc "F_ClueNotes", 97007, .@beaten && BaseLevel >= 112 && !(#A2Waypoints & 1 << 13);

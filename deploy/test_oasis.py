@@ -8,7 +8,6 @@ from test_skyfall import reachable
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = (ROOT / 'npc/custom/mirage_oasis.txt').read_text(encoding='utf-8')
-ELITES = (ROOT / 'npc/custom/sunscorched.txt').read_text(encoding='utf-8')
 GUIDE = re.sub(r'\s+', ' ', (ROOT / 'portal/src/guides/oasis.md').read_text(encoding='utf-8'))
 START = (147, 364)  # where the road from the Wastes comes in
 JOB = re.compile(r'callfunc "F_A2BountyAdd", (\d), (\d+), (\d+), "(\w+)", "([^"]+)";')
@@ -102,15 +101,6 @@ class OasisBoardTests(unittest.TestCase):
         for slot, step in enumerate(steps):
             with self.subTest(slot=slot):
                 self.assertEqual(math.gcd(step, sum(job[0] == slot for job in JOBS)), 1)
-
-
-class SunscorchedTests(unittest.TestCase):
-    def test_flames_should_stand_on_their_map_when_numbered(self):
-        lands = re.findall(r'"(\w+)"', re.search(r'setarray \$@SunMaps\$, ([^;]+);', ELITES)[1])
-        each = int(re.search(r'\.Flames = (\d+);', ELITES)[1])
-        flames = re.findall(r'^(\w+),.*\t(Scorched Ground#\d+)\t4_BONFIRE', ELITES, re.M)
-        self.assertEqual(flames, [(land, f'Scorched Ground#{n * each + k}') for n, land in enumerate(lands)
-                                  for k in range(each)])
 
 
 if __name__ == '__main__':

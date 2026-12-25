@@ -1,0 +1,116 @@
+//===== Act 3's elites =======================================
+//= Act 3's two regional elite traits (#254): in the jungle and under it ($@JungleMaps$) every elite is Junglebred, and on
+//= the shore and in the drowned temple it's Tidecursed (elite_trails.txt). Both give everyone who helped one more of the
+//= map's common material.
+//============================================================
+
+// A Junglebred elite lies hidden, where nothing can hurt it, until a living player comes within .Reach cells. It rustles,
+// and a second later it's out: one player still that close is struck for .Hurt percent of their Max HP. After that it
+// fights in the open for the rest of its life. One that's already after somebody when it's found never hides.
+// .Hides<GID> is 1 while it waits and 2 while it rustles.
+-	script	Junglebred	-1,{
+OnInit:
+	setarray $@JungleMaps$, "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest", "a3_fild04";
+	// The common material of each: Canopy Carapace, Borer Grit, Deep Ore, Ironwood Splinter, Sleepmoth Powder, Black
+	// Eggshell and Crumbled Masonry
+	setarray $@JungleGoods, 60104, 60105, 60107, 60110, 60111, 60114, 60117;
+	.Reach = 4;
+	.Hurt = 12;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.Tick++;
+	for (.@m = 0; .@m < getarraysize($@JungleMaps$); .@m++)
+		if (getmapusers($@JungleMaps$[.@m]))
+			callsub S_Map, .@m, $@JungleMaps$[.@m];
+	end;
+
+S_Map:
+	.@m = getarg(0);
+	.@map$ = getarg(1);
+	if (.Tick % 2 == 0)
+		callsub S_Find, .@m, .@map$;
+	for (.@i = 0; .@i < getd(".Elites" + .@m); .@i++) {
+		.@gid = getd(".Elite" + .@m + "[" + .@i + "]");
+		.@hides = getd(".Hides" + .@gid);
+		if (!.@hides || !unitexists(.@gid))
+			continue;
+		getunitdata .@gid, .@mob;
+		.@x = .@mob[UMOB_X];
+		.@y = .@mob[UMOB_Y];
+		.@who = callfunc("F_Living", .@map$, .@x, .@y, .Reach);
+		if (.@hides == 2) {
+			setd ".Hides" + .@gid, 0;
+			callfunc "F_BossShow", .@gid, .@map$, .@x, .@y;
+			if (.@who) {
+				callfunc "F_Struck", .@who, .Hurt, getunitname(.@gid) + " was lying in wait for you. When you hear a rustle, " +
+					"back away.";
+				unitattack .@gid, .@who;
+			}
+		} else if (.@who) {
+			setd ".Hides" + .@gid, 2;
+			movenpc "Rustle#jb" + .@m, .@x, .@y;
+			specialeffect EF_LOCKON, AREA, "Rustle#jb" + .@m;
+			soundeffectall "se_pay_grass_01.wav", 0, .@map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14;
+		}
+	}
+	return;
+
+// S_Find <n>, <map>: lists the map's elites, and names and hides the new ones.
+S_Find:
+	.@m = getarg(0);
+	.@n = getmapunits(BL_MOB, getarg(1), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_ELITE] != 1 || .@mob[UMOB_HP] <= 0)
+			continue;
+		setd ".Elite" + .@m + "[" + .@found + "]", .@gids[.@i];
+		.@found++;
+		if (!callfunc("F_EliteName", .@gids[.@i], "Junglebred"))
+			continue;
+		setd ".Hides" + .@gids[.@i], !.@mob[UMOB_TARGETID];
+		if (!.@mob[UMOB_TARGETID])
+			callfunc "F_BossHide", .@gids[.@i], getarg(1), .@mob[UMOB_X], .@mob[UMOB_Y];
+	}
+	setd ".Elites" + .@m, .@found;
+	return;
+}
+
+a3_fild01,1,1,0	script	Rustle#jb0	HIDDEN_WARP_NPC,{
+	end;
+}
+a3_root01,1,1,0	duplicate(Rustle#jb0)	Rustle#jb1	HIDDEN_WARP_NPC
+a3_root02,1,1,0	duplicate(Rustle#jb0)	Rustle#jb2	HIDDEN_WARP_NPC
+a3_fild02,1,1,0	duplicate(Rustle#jb0)	Rustle#jb3	HIDDEN_WARP_NPC
+a3_fild03,1,1,0	duplicate(Rustle#jb0)	Rustle#jb4	HIDDEN_WARP_NPC
+a3_nest,1,1,0	duplicate(Rustle#jb0)	Rustle#jb5	HIDDEN_WARP_NPC
+a3_fild04,1,1,0	duplicate(Rustle#jb0)	Rustle#jb6	HIDDEN_WARP_NPC
+
+// F_A3EliteKill (a kill hook, killhook.txt): one more of the map's common material, for the killer and each party member
+// on the map. Characters well above the elite's level find one less often, as with other rare loot (F_OverLevel in
+// loot.txt).
+function	script	F_A3EliteKill	{
+	if (getarg(3) != 1)
+		return;
+	.@jungle = inarray($@JungleMaps$, strcharinfo(3));
+	.@shore = inarray($@TideMaps$, strcharinfo(3));
+	if (.@jungle >= 0)
+		.@good = $@JungleGoods[.@jungle];
+	else if (.@shore >= 0)
+		.@good = $@TideGoods[.@shore];
+	else
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (rand(100) >= callfunc("F_OverLevel", BaseLevel - getarg(6)))
+			continue;
+		if (checkweight(.@good, 1))
+			getitem .@good, 1;
+		else
+			dispbottom "You don't have room for the " + getitemname(.@good) + " it was carrying.", 0xFFD27F;
+	}
+	return;
+}

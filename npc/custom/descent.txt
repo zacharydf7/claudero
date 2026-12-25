@@ -331,7 +331,7 @@ OnSmoke:
 //===== The Molten Salamander
 // Every .LavaEvery seconds of a fight it breathes in, and 2 seconds later a line of lava .LavaLong cells long burns for
 // .LavaFor seconds. At half its HP it's under for .DiveFor seconds, and three Ember Wisps come up. Its trail is the
-// Sunscorched elites' (sunscorched.txt).
+// Sunscorched elites' (elite_trails.txt).
 S_Salamander:
 	.@map$ = .Map$[1];
 	if (.LavaTill) {

@@ -1231,7 +1231,7 @@ to the next, so a new player always knows where to go and never has to look up a
   lead to his sealed vault (a unique, once per account). The Well Digger, Tanner and Cartographer
   stand by their maps' waypoints.
 - Act 2's own coin is the Sun Coin (#217, npc/custom/mirage_oasis.txt): Sunscorched elites pay it on the six maps the Sun
-  King's fire still reaches (sunscorched.txt), and so does the Mirage Oasis's bounty board, three jobs a day picked by
+  King's fire still reaches (elite_trails.txt), and so does the Mirage Oasis's bounty board, three jobs a day picked by
   the date from three lists, so they lead to three different maps and one always suits a new arrival. Trademistress Ayla
   trades it for keys, potions, converters and materials from maps the account has been to. A Sunscorched elite leaves fire
   on the ground it walks off, never where it stands, so holding your ground is safe and chasing isn't. The first coin puts
@@ -1489,6 +1489,11 @@ to the next, so a new player always knows where to go and never has to look up a
   and a few from lower levels are scaled up: the Wootan tribe, the grotto's spiders, the cove's drowned pirates and
   mermen. The Shaman's quests send players after its four bosses, each dropping a unique of its own: the Rotheart for
   a skill point, Chief Ironhide for a unique, Captain Saltbones for a set item, and the Drowned Tyrant.
+- Act 3 has two elite traits, one for each half of the act (#254), so an elite's name says how it fights wherever it's
+  found. In the jungle and under it every elite is Junglebred (npc/custom/act3_elites.txt): it lies hidden until somebody
+  comes within 4 cells, rustles, and a second later strikes for 12% of their Max HP if they're still that close. It never
+  hides again. On the shore and in the Drowned Temple it's Tidecursed (elite_trails.txt), and leaves seawater where it
+  walks, which slows whoever steps in it. Both give one more of the map's common material to everyone who helped.
 - Act 3's side quests (npc/custom/act3_side.txt) follow Act 2's: poison, honey and tongues for the Jungle Medic's
   antivenom (potions and Yggdrasil Berries), Wootan drops for the Outfitter (gear with bonuses), four travelers cut
   down from guarded cocoons in the Spider Grotto (Shard Dust and shards), an old tiger baited out with meat in the
