@@ -91,7 +91,9 @@ S_Find:
 			continue;
 		setd ".Elite" + .@m + "[" + .@found + "]", .@gids[.@i];
 		.@found++;
-		if (.@elite && callfunc("F_EliteName", .@gids[.@i], "Sunscorched"))
+		if (!.@elite)
+			continue;
+		if (callfunc("F_EliteName", .@gids[.@i], "Sunscorched"))
 			setd ".Cell" + .@gids[.@i], 0;
 	}
 	setd ".Elites" + .@m, .@found;

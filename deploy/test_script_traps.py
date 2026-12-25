@@ -164,6 +164,11 @@ class ScriptTrapTests(unittest.TestCase):
         for path in SCRIPTS:
             self.assertEqual(lost_zeros(path.read_text(encoding='utf-8')), [], path.name)
 
+    def test_scripts_should_not_name_an_elite_after_a_condition_when_loaded(self):
+        # && and || work out both sides, so the name would go to monsters that aren't elites too.
+        for path in SCRIPTS:
+            self.assertNotRegex(path.read_text(encoding='utf-8'), r'(?:&&|\|\|)\s*!?callfunc\("F_EliteName"', path.name)
+
     def test_scripts_should_not_take_an_mvps_reward_when_it_stands_still(self):
         for path in SCRIPTS:
             self.assertEqual(lost_rewards(path.read_text(encoding='utf-8')), [], path.name)
