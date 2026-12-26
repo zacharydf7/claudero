@@ -63,18 +63,18 @@ class ActTests(unittest.TestCase):
 
 class AnimationTests(unittest.TestCase):
     def setUp(self):
-        sides = ('S', 'SW', 'W', 'NW', 'N')
+        sides = ('SW', 'NW')
         self.placed = {(action['name'], side, index): (n, 5 + n, -20, 8, 9)
                        for action in MONSTER['actions'] for n, side in enumerate(sides)
                        for index in range(len(action['frames']))}
 
-    def test_animation_should_mirror_the_west_facing_pictures_when_facing_east(self):
+    def test_animation_should_share_a_front_and_a_back_view_when_facing_the_eight_directions(self):
         actions, _events, _delays = build.animation(MONSTER, self.placed)
 
         # Idle, facing each direction from south going clockwise: the picture, its x and whether it's mirrored.
         idle = [(layers[0][2], layers[0][0], layers[0][3]) for (layers, _event), in actions[:8]]
-        self.assertEqual(idle, [(0, 5, 0), (1, 6, 0), (2, 7, 0), (3, 8, 0), (4, 9, 0), (3, -8, 1), (2, -7, 1),
-                                (1, -6, 1)])
+        self.assertEqual(idle, [(0, 5, 0), (0, 5, 0), (1, 6, 0), (1, 6, 0), (1, -6, 1), (1, -6, 1), (0, -5, 1),
+                                (0, -5, 1)])
 
     def test_animation_should_mark_the_hit_and_play_each_sound_when_given_the_five_actions(self):
         actions, events, delays = build.animation(MONSTER, self.placed)
@@ -97,7 +97,7 @@ class AnimationTests(unittest.TestCase):
         monster = dict(MONSTER, sounds=dict(MONSTER['sounds'], move='m.wav'),
                        actions=[walk if a['name'] == 'walk' else a for a in MONSTER['actions']])
         placed = self.placed | {('walk', side, index): (0, 0, 0, 1, 1)
-                                for side in ('S', 'SW', 'W', 'NW', 'N') for index in range(3)}
+                                for side in ('SW', 'NW') for index in range(3)}
 
         actions, events, _delays = build.animation(monster, placed)
 
@@ -108,7 +108,7 @@ class AnimationTests(unittest.TestCase):
         die = {'name': 'die', 'roll': [0, 45, 90], 'delay': 90}
         monster = dict(MONSTER, actions=[die if a['name'] == 'die' else a for a in MONSTER['actions']])
         placed = self.placed | {('die', side, index): (0, 0, 0, 1, 1)
-                                for side in ('S', 'SW', 'W', 'NW', 'N') for index in range(3)}
+                                for side in ('SW', 'NW') for index in range(3)}
 
         actions, _events, _delays = build.animation(monster, placed)
 
@@ -118,7 +118,7 @@ class AnimationTests(unittest.TestCase):
         die = {'name': 'die', 'flap': [0, 30, 0], 'delay': 90}
         monster = dict(MONSTER, actions=[die if a['name'] == 'die' else a for a in MONSTER['actions']])
         placed = self.placed | {('die', side, index): (0, 0, 0, 1, 1)
-                                for side in ('S', 'SW', 'W', 'NW', 'N') for index in range(3)}
+                                for side in ('SW', 'NW') for index in range(3)}
 
         actions, _events, _delays = build.animation(monster, placed)
 
@@ -128,7 +128,7 @@ class AnimationTests(unittest.TestCase):
         walk = {'name': 'walk', 'spin': [0, 120, 240], 'delay': 60}
         monster = dict(MONSTER, actions=[walk if a['name'] == 'walk' else a for a in MONSTER['actions']])
         placed = self.placed | {('walk', side, index): (0, 0, 0, 1, 1)
-                                for side in ('S', 'SW', 'W', 'NW', 'N') for index in range(3)}
+                                for side in ('SW', 'NW') for index in range(3)}
 
         actions, _events, _delays = build.animation(monster, placed)
 

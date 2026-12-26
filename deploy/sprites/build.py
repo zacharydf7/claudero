@@ -9,10 +9,10 @@ a darker edge on its shadowed sides, below and to the right, and none on its lit
 cropped. All of them share one palette of COLORS colors, plus color 0, the transparent one.
 
 The .act has the client's five monster actions (idle, walk, attack, hurt, die), each facing the eight directions
-from south going clockwise: south, southwest, west, northwest, north, northeast, east, southeast. The east-facing
-ones mirror the west-facing pictures. The attack marks the .json's hit frame, when the client shows the damage, and
-plays its sound on the next frame; the hurt and die sounds play on their second frame, as official sprites' do. A
-.json that gives a move sound plays it on the walk's step frame, as a Poring's hop does.
+from south going clockwise: south, southwest, west, northwest, north, northeast, east, southeast. They share a front
+view and a back view, which the eastern half mirrors. The attack marks the .json's hit frame, when the client shows
+the damage, and plays its sound on the next frame; the hurt and die sounds play on their second frame, as official
+sprites' do. A .json that gives a move sound plays it on the walk's step frame, as a Poring's hop does.
 """
 import json
 import math
@@ -22,8 +22,10 @@ from pathlib import Path
 
 from PIL import Image
 
-# The picture each direction shows, and whether it's mirrored.
-DIRECTIONS = [('S', False), ('SW', False), ('W', False), ('NW', False), ('N', False), ('NW', True), ('W', True),
+# The picture each direction shows, and whether it's mirrored: a front or a back view, as nine in ten official monsters
+# have. A path at an angle turns between diagonal and straight steps. With a view of its own for each direction, a
+# monster changed pictures at every such turn; sharing two views leaves half of those changes, as official ones have.
+DIRECTIONS = [('SW', False), ('SW', False), ('NW', False), ('NW', False), ('NW', True), ('NW', True), ('SW', True),
               ('SW', True)]
 OUTLINE = 0.6           # how dark the shadowed edge is, as a share of the color it borders
 COLORS = 96             # colors in the palette, besides the transparent one
@@ -222,7 +224,7 @@ def main(definition, render_folder, out):
     # (picture, left, top) per action, side and frame, before the palette is known.
     drawn = {}
     for action in monster['actions']:
-        for side, _mirrored in DIRECTIONS[:5]:
+        for side in dict.fromkeys(side for side, _mirrored in DIRECTIONS):
             for index in range(picture_count(action)):
                 picture = outline(shrink(Image.open(render_folder / action['name'] / f'{side}_{index:02d}.png'),
                                          supersample))

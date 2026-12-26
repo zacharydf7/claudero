@@ -20,8 +20,8 @@ beside it, stay put. A model with no armature has no motions: each of its
 actions draws the model as it was made, one picture for each entry of those lists, which is how a slime, a flyer or
 another body with no limbs is animated. The .json may also give an exposure, in stops, that brightens a dark texture to
 match official sprites, and a shine for a glossy body such as a slime's: how bright a small band facing the light is, a
-highlight like official slimes have. Every frame is drawn from five sides, facing south, southwest, west, northwest and
-north, under a camera tilted down like the game's; build.py mirrors the west-facing ones for the east.
+highlight like official slimes have. Every frame is drawn from two sides, facing southwest and northwest, under a camera
+tilted down like the game's; build.py makes all eight directions from them.
 
 The model is drawn in the flat colors of the texture deploy/sprites/flatten.py made, shaded in a few hard bands of
 light from one side (toon shading) rather than lit smoothly, as hand-drawn sprites are: cool, dark shadows and warm
@@ -46,7 +46,7 @@ CANVAS = 4              # each picture's width and height, as a multiple of the 
                         # falls flat, or is thrown up and over
 ELEVATION = 35          # how far the camera looks down, in degrees
 # Which way the model is turned to face each side; it faces the camera (south) unturned.
-SIDES = {'S': 0, 'SW': -45, 'W': -90, 'NW': -135, 'N': 180}
+SIDES = {'SW': -45, 'NW': -135}
 # Toward the light: from above, in front and to the left, as official sprites are lit. It stays put as the model
 # turns, so every side is lit from the same corner of the screen.
 LIGHT = Vector((-0.55, -0.65, 0.75)).normalized()
