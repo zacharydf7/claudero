@@ -162,7 +162,7 @@ xm_town,155,132,4	duplicate(Healer)	Healer#xm	909
 xm_town,158,128,4	duplicate(Tool Dealer#camp)	Tool Dealer#xm	53
 
 // F_WebCaneDust "<amount>": trades the attached player's Candy Canes for Shard Dust, from January to November, while
-// Santa's shop is closed. They come from the bag, Kafra storage and bought lockers. Returns what happened, and sets
+// Santa's shop is closed. They come from the bag, Kafra storage and lockers. Returns what happened, and sets
 // @web_ok on a trade. Santa calls it, and so does the portal (webrequests.txt).
 function	script	F_WebCaneDust	{
 	.@n = atoi(getarg(0));

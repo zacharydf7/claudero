@@ -43,13 +43,12 @@ Header:
 #     Max: 300
 
 Body:
-  # The Gear Locker (npc/custom/commands.txt): 600 more slots for the account, beside Kafra storage.
+  # The lockers (npc/custom/lockers.txt): one every account starts with, and five that players buy. Each can grow to 600
+  # slots; src/map/storage.cpp sizes it from the account variable #LockerSlots<ID> and titles it with #LockerName<ID>$.
   - ID: 4
     Name: "Gear Locker"
     Table: gear_locker
     Max: 600
-  # The lockers players buy (npc/custom/lockers.txt). Each can grow to 600 slots; src/map/storage.cpp sizes it from
-  # the account variable #LockerSlots<ID>.
   - ID: 5
     Name: "Locker 1"
     Table: locker1

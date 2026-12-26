@@ -5,7 +5,6 @@ import {
   firstStep, rankBonus, refineScale as scaleAt, refineScales, rolledScaleMax, stepScale, stepStats, UNIQUE_RANKS,
 } from "./calc/status.ts";
 import { type Database, type DbItem, plainLine } from "./database.ts";
-import { GEAR_LOCKER } from "./lockers.ts";
 import type { AccountCharacter, ItemHolding, ItemStack } from "./store.ts";
 import type { UniqueData } from "./uniques.ts";
 
@@ -530,9 +529,9 @@ export interface CraftChoices {
   offering: number | null;
 }
 
-/** How many of an item `character` has in its bag, Kafra storage and bought lockers, as F_Have counts them. */
+/** How many of an item `character` has in its bag, Kafra storage and lockers, as F_Have counts them. */
 export const haveIn = (holdings: ItemHolding[], character: AccountCharacter) => (id: number) => holdings
-  .filter((h) => h.itemId === id && (h.place === "storage" || (h.place === "locker" && h.tab !== GEAR_LOCKER)
+  .filter((h) => h.itemId === id && (h.place === "storage" || h.place === "locker"
     || (h.place === "inventory" && h.character === character.name))).reduce((sum, h) => sum + h.amount, 0);
 
 /** A pick of three waiting for the player's choice (F_CraftApply's CraftOffer): the item it's for, the bonus that goes to

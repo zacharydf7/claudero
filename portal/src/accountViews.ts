@@ -10,7 +10,7 @@ import { meter } from "./journalViews.ts";
 import { lookPieces, type LooksData } from "./looks.ts";
 import { expNeeded, jobBonus, openTrees, type PlanStep, type SkillData, skillPlan, type SkillTree, skillTrees, statCost,
   TREE_COLUMNS } from "./skills.ts";
-import { GARDEN_CHEST, GEAR_LOCKER, GEAR_LOCKER_SLOTS, growCost, LOCKER_COUNT, LOCKER_GROW, LOCKER_HOLDS, LOCKER_KINDS,
+import { fillOrder, FIRST_LOCKER, GARDEN_CHEST, growCost, LOCKER_COUNT, LOCKER_GROW, LOCKER_HOLDS, LOCKER_KINDS,
   LOCKER_MARKS, LOCKER_MOST, lockerDefaultName, nextLocker } from "./lockers.ts";
 import { MAX_RESTOCK_AMOUNT, restockChoices, type RestockPurchase, restockShown } from "./restock.ts";
 import type {
@@ -590,8 +590,8 @@ export function restockCopyPage(character: AccountCharacter, database: Database,
 
 /** What the Storage page shows. */
 export interface StorageView {
-  /** The tab: a storage id (0 for Kafra storage, 4 for the Gear Locker, 5 to 9 for the bought lockers and 10 for the Garden
-   * Chest), or null for buying a locker. */
+  /** The tab: a storage id (0 for Kafra storage, 4 to 9 for the lockers and 10 for the Garden Chest), or null for buying
+   * a locker. */
   tab: number | null;
   /** The tab's items, and the search that filters them. */
   stored: ItemStack[];
@@ -627,7 +627,7 @@ function lockerFill(used: number, slots: number) {
   return html`<div class="muted"><span aria-hidden="true">${label}</span>${meter(used, slots, label)}</div>`;
 }
 
-/** A bought locker's settings: its name, the kinds of item Quick Stash puts in it and its slots, each with a form that
+/** A locker's settings: its name, the kinds of item Quick Stash puts in it and its slots, each with a form that
  * sends the change to the game. */
 function lockerCard(view: StorageView, locker: Locker) {
   const fields = (what: string) => html`<input type="hidden" name="locker" value="${locker.id}">
@@ -644,19 +644,19 @@ function lockerCard(view: StorageView, locker: Locker) {
     <form method="post" action="/storage/locker" class="checks">${fields("kinds")}
       ${LOCKER_KINDS.map((kind, k) => {
         // Quick Stash fills lockers in order, so an earlier locker that takes this kind gets it first, unless this one
-        // already holds the item.
-        const first = view.lockers.find((other) => k !== LOCKER_HOLDS && other.id < locker.id
+        // already holds the item. The first locker comes after the others, whatever it holds.
+        const first = view.lockers.find((other) => k !== LOCKER_HOLDS && fillOrder(other.id) < fillOrder(locker.id)
           && other.kinds & (1 << k))?.name;
         return html`<label><input type="checkbox" name="kind-${k}" value="1"${locker.kinds & (1 << k)
-          ? raw(" checked") : ""}> ${kind}${first ? html` <span class="muted">(${first} gets them first, except what
-          this locker already holds)</span>` : ""}</label>`;
+          ? raw(" checked") : ""}> ${kind}${first ? html` <span class="muted">(${first} gets them first${
+          locker.id === FIRST_LOCKER ? "" : ", except what this locker already holds"})</span>` : ""}</label>`;
       })}
       <p class="muted">Crafting materials are shards, Shard Dust, essences, catalysts, tempering stones, Warding Seals,
         metals and elemental stones. Monster loot is every other material.</p>
       <p class="muted">With “Anything it already holds” on, a locker gets more of each item in it, whatever its kind. Put
         one of something in by hand, and the rest follows.</p>
       <p class="muted">Quick Stash keeps as many of each item as your Restock list asks for and puts away the rest.</p>
-      <p class="muted">Quests, recipes and trades count the items in your bought lockers too, apart from refined,
+      <p class="muted">Quests, recipes and trades count the items in your lockers too, apart from refined,
         carded, broken or random-option copies. The Album Keeper takes cards
         only from your bag, but the Journal’s Album tab takes them from your lockers too.</p>
       <button type="submit">Save</button>
@@ -695,7 +695,7 @@ function buyCard(view: StorageView) {
   </div>`;
 }
 
-/** The account's storages, each a tab: Kafra storage, the Gear Locker, the bought lockers and the Garden Chest,
+/** The account's storages, each a tab: Kafra storage, the lockers and the Garden Chest,
  * showing what in the tab matches `view.search`, plus a tab that buys another locker. */
 export function storagePage(view: StorageView, database: Database) {
   const { tab, search, lockers } = view;
@@ -711,15 +711,15 @@ export function storagePage(view: StorageView, database: Database) {
   const matching = wanted
     ? stacks.filter((stack) => database.item.get(stack.itemId)?.name.toLowerCase().includes(wanted)) : stacks;
   const stackCount = (n: number) => `${count(n)} ${n === 1 ? "stack" : "stacks"}`;
-  const place = !tab ? "your Kafra storage" : tab === GEAR_LOCKER ? "the Gear Locker" : locker?.name ?? "this tab";
+  const place = !tab ? "your Kafra storage" : locker?.name ?? "this tab";
   const waiting = (request: WebRequest) => (request.charId
     ? `Waiting for ${view.characters.find((ch) => ch.charId === request.charId)?.name ?? "that character"} to log in.`
     : "Waiting for one of your characters to log in.");
   return html`<div class="card">
     <h1>Storage</h1>
     ${accountTabs("storage")}
-    <nav class="tabs" aria-label="Storage">${tabLink(0, "Kafra storage")}${tabLink(GEAR_LOCKER,
-      "Gear Locker")}${lockers.map((one) => tabLink(one.id, one.name))}${nextLocker(lockers) === null ? ""
+    <nav class="tabs" aria-label="Storage">${tabLink(0, "Kafra storage")}${
+      lockers.map((one) => tabLink(one.id, one.name))}${nextLocker(lockers) === null ? ""
       : tabLink(null, "Buy a locker")}</nav>
     ${tab === null ? "" : html`<form method="get" action="/storage" class="row">
       ${tab ? html`<input type="hidden" name="tab" value="${tab}">` : ""}
@@ -735,8 +735,6 @@ export function storagePage(view: StorageView, database: Database) {
       go here. Take them out in the greenhouse, from Fennel in the Market Square or with @locker. Quests, recipes, trades
       and Restock count them where they are.</p>
       ${lockerFill(view.stored.length, locker!.slots)}` : ""}
-    ${tab === GEAR_LOCKER ? html`<p class="muted">Quick Stash puts gear here when none of your lockers takes it.</p>
-      ${lockerFill(view.stored.length, GEAR_LOCKER_SLOTS)}` : ""}
     ${!stacks.length ? html`<p class="muted">${place[0].toUpperCase()}${place.slice(1)} is empty.</p>`
       : !matching.length ? html`<p class="muted">Nothing in ${place} has "${search}" in its name.</p>`
       : html`<p class="muted">${wanted

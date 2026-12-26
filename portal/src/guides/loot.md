@@ -187,7 +187,7 @@ Here's how to raise a rank:
 - **Where:** talk to the Collector in any act's camp, or use the [Uniques page](/uniques). Both list every unique and
   set piece you own, with your copies and your ranks. Pick one to see each copy, its bonuses and where it is, then pick
   the copy to use up.
-- **What it takes:** a spare, and Shard Dust from your bag, Kafra storage or bought lockers: 20 times the item's tier,
+- **What it takes:** a spare, and Shard Dust from your bag, Kafra storage or lockers: 20 times the item's tier,
   times the rank you're going to. The first rank of a Tier 1 unique takes 20, the fifth rank of an Empyrean one takes
   600, and that of an Unwritten one 700.
 - **Where the spare can be:** anywhere on your account. That's your bag, cart, Kafra storage or lockers, or another

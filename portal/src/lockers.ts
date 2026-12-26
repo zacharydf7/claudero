@@ -1,11 +1,9 @@
 // The lockers of npc/custom/lockers.txt (#150), which deploy/test_lockers.py checks these against.
 import type { AccountCharacter, Locker, WebRequest } from "./store.ts";
 
-/** The free Gear Locker's storage id and size. */
-export const GEAR_LOCKER = 4;
-export const GEAR_LOCKER_SLOTS = 600;
-/** The bought lockers' storage ids ($@LockerFirst to $@LockerLast). */
-export const FIRST_LOCKER = 5;
+/** The lockers' storage ids ($@LockerFirst to $@LockerLast). Every account starts with the first (#291) and buys the
+ * others. */
+export const FIRST_LOCKER = 4;
 export const LAST_LOCKER = 9;
 /** The Garden Chest's storage id ($@GardenChest): a locker only the garden puts things in (#242). */
 export const GARDEN_CHEST = 10;
@@ -45,8 +43,14 @@ export function stackKind(id: number, type: string | undefined) {
 /** Whether a locker with the rules `kinds` takes items of `kind` when it already holds them. */
 export const takesMoreOf = (kinds: number, kind: number) => (kinds & (1 << kind | 1 << LOCKER_HOLDS)) !== 0;
 
-/** A bought locker's default name, and the name it has until its owner renames it. */
-export const lockerDefaultName = (id: number) => `Locker ${id - FIRST_LOCKER + 1}`;
+/** The name a locker has until its owner renames it. */
+export const lockerDefaultName = (id: number) => (id === FIRST_LOCKER ? "Gear Locker" : `Locker ${id - FIRST_LOCKER}`);
+
+/** The kinds the first locker takes until its owner changes them: every kind of gear. */
+export const FIRST_LOCKER_KINDS = (1 << LOCKER_HOLDS) - (1 << LOCKER_GEAR);
+
+/** Where a locker comes in the order Quick Stash fills them (F_QuickStash): by storage id, but the first one last. */
+export const fillOrder = (id: number) => (id === FIRST_LOCKER ? LAST_LOCKER + 1 : id);
 
 /** What a locker's next 100 slots cost, or null when it has LOCKER_MOST. */
 export const growCost = (slots: number) => (slots < LOCKER_MOST ? LOCKER_GROW[slots / 100 - 1] : null);
@@ -63,7 +67,7 @@ export function nextLocker(lockers: Locker[]) {
 }
 
 /**
- * The web request a form on a bought locker's tab asks for, or why the site refuses it: `form.do` "name" renames it to
+ * The web request a form on a locker's tab asks for, or why the site refuses it: `form.do` "name" renames it to
  * `form.name`, "kinds" sets what Quick Stash puts in it from its kind-<n> checkboxes, and "grow" adds 100 slots to the
  * `form.slots` it had, paid by `form.char`, one of `characters`. The game checks the rest, such as the payer's zeny
  * when it's online.

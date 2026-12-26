@@ -52,7 +52,7 @@ function	script	F_RelicPrice	{
 }
 
 // F_WebRelicBuy "<reward>": trades the attached player's relics for the reward, taking them from the bag, Kafra storage
-// and bought lockers (F_Have, F_Take) and putting it in the bag. The item a reward is made from must be in the bag,
+// and lockers (F_Have, F_Take) and putting it in the bag. The item a reward is made from must be in the bag,
 // with no refine, cards or bonuses, so nothing put into one is lost. Returns what happened, and sets @web_ok on a
 // trade. The guide calls it too.
 function	script	F_WebRelicBuy	{

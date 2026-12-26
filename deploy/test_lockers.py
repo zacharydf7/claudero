@@ -29,14 +29,29 @@ class LockerTests(unittest.TestCase):
                              (ROOT / 'conf/import/inter_server.yml').read_text(encoding='utf-8'))
         lockers = [(int(id), table, int(most)) for id, table, most in entries if first <= int(id) <= last]
 
-        self.assertEqual(lockers, [(id, 'locker%d' % (id - first + 1), 100 * (steps + 1))
+        self.assertEqual(lockers, [(id, 'locker%d' % (id - first) if id > first else 'gear_locker', 100 * (steps + 1))
                                    for id in range(first, last + 1)])
+
+    def test_first_locker_should_start_with_what_the_site_shows_when_given_the_script_and_lockers_ts(self):
+        id = self.setting('LockerFirst')
+        kinds = re.search(r'if \(!#LockerSlots%d\) \{\n\t\t#LockerSlots%d = \$@LockerMost;\n\t\t#LockerTakes%d = ([^;]+);'
+                          % (id, id, id), self.SCRIPT)[1]
+        name = re.search(r'#LockerName%d\$ = ("[^"]+");' % id, self.SCRIPT)[1]
+
+        self.assertEqual(self.portal_setting('FIRST_LOCKER_KINDS'),
+                         kinds.replace('$@LockerHolds', 'LOCKER_HOLDS').replace('$@LockerGear', 'LOCKER_GEAR'))
+        self.assertIn('id === FIRST_LOCKER ? %s :' % name, self.portal_setting('lockerDefaultName'))
+
+    def test_web_requests_should_set_the_first_locker_up_first_when_they_come_before_the_login_event(self):
+        apply = (ROOT / 'npc/custom/webrequests.txt').read_text(encoding='utf-8').split('F_WebApply\t{')[1]
+
+        self.assertLess(apply.index('callfunc "F_LockerStart";'), apply.index('callfunc("F_Web"'))
 
     def test_garden_chest_should_be_the_storage_after_the_lockers_when_given_every_place_that_names_it(self):
         chest = self.setting('GardenChest')
         self.assertEqual(chest, self.setting('LockerLast') + 1)
         self.assertRegex((ROOT / 'conf/import/inter_server.yml').read_text(encoding='utf-8'),
-                         r'- ID: %d\n\s+Name: "Garden Chest"\n\s+Table: locker%d\n' % (chest, chest - self.setting('LockerFirst') + 1))
+                         r'- ID: %d\n\s+Name: "Garden Chest"\n\s+Table: locker%d\n' % (chest, chest - self.setting('LockerFirst')))
         self.assertEqual(int(self.portal_setting('GARDEN_CHEST')), chest)
 
     def test_engine_should_size_the_scripts_lockers_when_given_storage_cpp(self):
@@ -47,8 +62,6 @@ class LockerTests(unittest.TestCase):
     def test_portal_should_match_the_script_when_given_lockers_ts(self):
         grow = re.search(r'setarray \$@LockerGrow, ([^;]+);', self.SCRIPT)[1]
         kinds = re.search(r'setarray \$@LockerKind\$, ([^;]+);', self.SCRIPT)[1]
-        gear = re.search(r'- ID: (\d+)\n\s+Name: "Gear Locker"\n\s+Table: gear_locker\n\s+Max: (\d+)',
-                         (ROOT / 'conf/import/inter_server.yml').read_text(encoding='utf-8'))
 
         self.assertEqual(int(self.portal_setting('FIRST_LOCKER')), self.setting('LockerFirst'))
         self.assertEqual(int(self.portal_setting('LAST_LOCKER')), self.setting('LockerLast'))
@@ -57,8 +70,6 @@ class LockerTests(unittest.TestCase):
                          [int(n) for n in grow.split(',')])
         self.assertEqual(re.findall(r'"([^"]+)"', self.portal_setting('LOCKER_KINDS')), re.findall(r'"([^"]+)"', kinds))
         self.assertEqual(int(self.portal_setting('LOCKER_GEAR')), self.setting('LockerGear'))
-        self.assertEqual((int(self.portal_setting('GEAR_LOCKER')), int(self.portal_setting('GEAR_LOCKER_SLOTS'))),
-                         (int(gear[1]), int(gear[2])))
 
     def items(self, name):
         return [int(id) for id in re.search(r'setarray %s, ([^;]+);' % re.escape(name), self.SCRIPT)[1].split(',')]

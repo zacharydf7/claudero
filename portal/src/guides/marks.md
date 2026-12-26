@@ -37,7 +37,7 @@ Collector also takes spare copies of uniques and set pieces to raise their [rank
 
 ## Selling shards
 
-Pick **Sell shards for Marks** at the Artisan. It counts the shards in your Kafra storage and bought lockers as well as
+Pick **Sell shards for Marks** at the Artisan. It counts the shards in your Kafra storage and lockers as well as
 in your bag, and pays:
 
 - **Awakening Shard:** 1 Mark for 20.

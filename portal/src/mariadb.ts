@@ -11,7 +11,8 @@ import type {
 import { monsterRecord } from "./drops.ts";
 import type { GardenGate, GardenRecord, SlateLine } from "./garden.ts";
 import { journalRecord, type JournalRecord } from "./journal.ts";
-import { FIRST_LOCKER, GARDEN_CHEST, GEAR_LOCKER, LAST_LOCKER, lockerDefaultName } from "./lockers.ts";
+import { FIRST_LOCKER, FIRST_LOCKER_KINDS, GARDEN_CHEST, LAST_LOCKER, LOCKER_MOST, lockerDefaultName }
+  from "./lockers.ts";
 
 // The portal's own tables live beside rAthena's in the same database, prefixed with portal_.
 const SCHEMA = [
@@ -90,8 +91,7 @@ const OPTION_WUGRIDER = 0x00200000;
 const OPTION_MADOGEAR = 0x00400000;
 const MOUNTED_OPTIONS = OPTION_RIDING | OPTION_DRAGON | OPTION_WUGRIDER | OPTION_MADOGEAR;
 
-// By the game's storage id: Kafra storage, then the Gear Locker and the bought lockers (npc/custom/lockers.txt makes
-// them).
+// By the game's storage id: Kafra storage, then the lockers (npc/custom/lockers.txt makes them).
 const STORAGE_TABLES: Record<number, string> = { 0: "storage", 4: "gear_locker", 5: "locker1", 6: "locker2",
   7: "locker3", 8: "locker4", 9: "locker5", [GARDEN_CHEST]: "locker6" };
 
@@ -528,6 +528,11 @@ export class MariaDbStore implements Store {
       this.pool.query<RowDataPacket[]>("SELECT `key`, value FROM acc_reg_str WHERE account_id = ? AND `index` = 0 "
         + "AND `key` IN (?)", [accountId, ids.map((id) => `#LockerName${id}$`)])]);
     const value = new Map<string, string>([...numbers, ...names].map((row) => [row.key, String(row.value)]));
+    // The game sets the first locker up at the account's next login.
+    if (!value.has(`#LockerSlots${FIRST_LOCKER}`)) {
+      value.set(`#LockerSlots${FIRST_LOCKER}`, String(LOCKER_MOST));
+      value.set(`#LockerTakes${FIRST_LOCKER}`, String(FIRST_LOCKER_KINDS));
+    }
     return ids.filter((id) => Number(value.get(`#LockerSlots${id}`) ?? 0) > 0).map((id) => ({ id,
       name: value.get(`#LockerName${id}$`) ?? lockerDefaultName(id), slots: Number(value.get(`#LockerSlots${id}`)),
       kinds: Number(value.get(`#LockerTakes${id}`) ?? 0) }));
@@ -757,7 +762,7 @@ export class MariaDbStore implements Store {
     return rows.filter((row) => Number(row.amount) > 0).map((row) => {
       const tab = Number(row.tab);
       return { itemId: Number(row.nameid), place: row.place, tab, character: row.name, amount: Number(row.amount),
-        equipped: Number(row.equipped), ...row.place === "locker" && tab !== GEAR_LOCKER
+        equipped: Number(row.equipped), ...row.place === "locker"
           ? { locker: lockers.find((locker) => locker.id === tab)?.name ?? lockerDefaultName(tab) } : {} };
     });
   }

@@ -61,7 +61,7 @@ import {
   bestiaryAreas, binderPanel, CODEX_KINDS, CODEX_SORTS, CODEX_STATES, elsewhereGroups, JOURNAL_SHOWS, JOURNAL_TABS,
   journalFrame, journalPage, PIN_LIMIT, REGION_NAMES, type AlbumView,
 } from "./journalViews.ts";
-import { GARDEN_CHEST, GEAR_LOCKER, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
+import { GARDEN_CHEST, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
 import type { LooksData } from "./looks.ts";
 import { EQUIP_BITS } from "./calc/character.ts";
 import type { Runs } from "./calc/runs.ts";
@@ -476,8 +476,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const stored = async (where: string, id: number) => ({ where, items: await store.storageItems(accountId, id) });
     const others = characters.filter((ch) => ch !== character);
     const places = !character ? [] : await Promise.all([...carried(character, ["inventory", "cart"]),
-      stored("Kafra storage", 0), stored("the Gear Locker", GEAR_LOCKER),
-      ...lockers.filter(({ id }) => id !== GARDEN_CHEST).map(({ id, name }) => stored(name, id)),
+      stored("Kafra storage", 0), ...lockers.filter(({ id }) => id !== GARDEN_CHEST).map(({ id, name }) => stored(name, id)),
       ...others.flatMap((ch) => carried(ch, ["inventory"])), ...others.flatMap((ch) => carried(ch, ["cart"]))]);
     return { characters, character, copies: ownedCopies(crafting, database, uniques, places, ranks),
       rank: (id: number) => uniqueRank(crafting, ranks, id) };
@@ -599,7 +598,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const [numbers, lockers, requests, characters] = await Promise.all([
       store.accountNumbers(accountId, ["#AlbC", "#AlbSpare"]), store.accountLockers(accountId),
       store.webRequests(accountId, REQUESTS_READ), store.accountCharacters(accountId)]);
-    const storages = [0, GEAR_LOCKER, ...lockers.map(({ id }) => id).filter((id) => id !== GARDEN_CHEST)];
+    const storages = [0, ...lockers.map(({ id }) => id).filter((id) => id !== GARDEN_CHEST)];
     const storage = (await Promise.all(storages.map((id) => store.storageItems(accountId, id)))).flat();
     const stored = new Map<number, number>();
     for (const stack of storage.filter((s) => s.itemId in bonuses.album.cards)) {
@@ -1179,18 +1178,16 @@ export function createApp(options: AppOptions): Hono<Env> {
   const applyingFor = (characters: AccountCharacter[]) => (r: WebRequest) =>
     characters.some((ch) => ch.online && (!r.charId || ch.charId === r.charId));
 
-  // The Storage page's tab `tab`: Kafra storage when it's undefined, else a storage id the account has (the
-  // Gear Locker, a bought locker or the Garden Chest), or "new" to buy a locker. After a refused locker change it shows the
-  // game's `error`; while a change is settling, the page reloads until the game has saved it.
+  // The Storage page's tab `tab`: Kafra storage when it's undefined, else the storage id of one of the account's lockers
+  // or its Garden Chest, or "new" to buy a locker. After a refused locker change it shows the game's `error`; while a
+  // change is settling, the page reloads until the game has saved it.
   const showStorage = async (c: Context<Env>, tab: string | undefined, search = "", error: string | null = null) => {
     const { accountId } = me(c);
     const [lockers, all, characters, marks] = await Promise.all([
       store.accountLockers(accountId), store.webRequests(accountId, REQUESTS_READ), store.accountCharacters(accountId),
       store.accountMarks(accountId)]);
     const id = tab === undefined ? 0 : tab === "new" ? null : wholeNumber(tab) ?? -1;
-    if (id !== null && id !== 0 && id !== GEAR_LOCKER && !lockers.some((one) => one.id === id)) {
-      return notFound(c);
-    }
+    if (id !== null && id !== 0 && !lockers.some((one) => one.id === id)) return notFound(c);
     const requests = all.filter((r) => LOCKER_REQUESTS.includes(r.kind));
     const applying = applyingFor(characters);
     const reload = !error && requests.some((r) => applying(r) && settling(r)) ? PENDING_REFRESH_SECONDS : 0;
@@ -1219,7 +1216,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     return c.redirect("/storage?tab=new#requests");
   });
 
-  // A form on a bought locker's tab (lockerRequest): rename it, set what Quick Stash puts in it, or add slots.
+  // A form on a locker's tab (lockerRequest): rename it, set what Quick Stash puts in it, or add slots.
   app.post("/storage/locker", async (c) => {
     const { accountId } = me(c);
     const form = await c.req.parseBody();

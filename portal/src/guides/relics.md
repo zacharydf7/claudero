@@ -114,7 +114,7 @@ and Khalitzburg blocks every other swing of his sword. The [walkthrough](/wiki/g
 
 Talk to the guide who opens the instance and choose **Memory Instances**, then **Trade relics**. You can also trade on
 the [Relics page](/relics), which shows how close you are to each reward. Both count the relics in your bag, Kafra
-storage and bought lockers.
+storage and lockers.
 
 Each instance has a unique of its own that any class can wear. Its last boss (in the hospital, the Pillar of
 Spirit) drops it 2% of the time, less often from 6 levels past the boss and never from 21 past (see the

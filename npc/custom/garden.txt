@@ -597,7 +597,7 @@ function	script	F_ChestHeld	{
 	.@held = lockercountitem(getarg(0), $@GardenChest);
 	if (.@held < 0) {
 		.@held = 0;
-		query_sql "SELECT `amount` FROM `locker" + ($@GardenChest - $@LockerFirst + 1) + "` WHERE `account_id` = "
+		query_sql "SELECT `amount` FROM `" + callfunc("F_LockerTable", $@GardenChest) + "` WHERE `account_id` = "
 			+ getcharid(3) + " AND `nameid` = " + getarg(0) + " LIMIT 1", .@held;
 	}
 	return .@held;
@@ -615,7 +615,7 @@ function	script	F_ChestAdd	{
 		savestorage;
 		return 1;
 	}
-	.@table$ = "`locker" + ($@GardenChest - $@LockerFirst + 1) + "`";
+	.@table$ = "`" + callfunc("F_LockerTable", $@GardenChest) + "`";
 	.@row = 0;
 	.@held = 0;
 	query_sql "SELECT `id`, `amount` FROM " + .@table$ + " WHERE `account_id` = " + getcharid(3) + " AND `nameid` = "
@@ -638,7 +638,7 @@ function	script	F_ChestTake	{
 		lockerdelitem getarg(0), getarg(1), $@GardenChest;
 		savestorage;
 	} else
-		callfunc "F_LockerSqlTake", getarg(0), getarg(1), $@GardenChest - $@LockerFirst + 1;
+		callfunc "F_LockerSqlTake", getarg(0), getarg(1), $@GardenChest;
 	setd "@LockerHave" + getarg(0) + "At", 0;
 	return;
 }
@@ -736,7 +736,7 @@ function	script	F_CompostMake	{
 	// Only the drops the lockers hold need a look there each.
 	for (.@id = $@LockerFirst; .@id <= $@GardenChest; .@id++)
 		if (getd("#LockerSlots" + .@id))
-			.@from$ += (.@from$ == "" ? "" : " UNION ") + "SELECT `nameid` FROM `locker" + (.@id - $@LockerFirst + 1)
+			.@from$ += (.@from$ == "" ? "" : " UNION ") + "SELECT `nameid` FROM `" + callfunc("F_LockerTable", .@id)
 				+ "` WHERE `account_id` = " + getcharid(3);
 	if (.@from$ != "") {
 		.@n = query_sql(.@from$, .@stored);

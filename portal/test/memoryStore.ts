@@ -9,7 +9,7 @@ import type {
 import { monsterRecord } from "../src/drops.ts";
 import type { GardenGate, GardenRecord, SlateLine } from "../src/garden.ts";
 import { journalRecord, type AccountVariable, type JournalRecord } from "../src/journal.ts";
-import { GEAR_LOCKER, LAST_LOCKER } from "../src/lockers.ts";
+import { FIRST_LOCKER, FIRST_LOCKER_KINDS, LAST_LOCKER, LOCKER_MOST } from "../src/lockers.ts";
 
 /** An in-memory Store for tests. */
 export class MemoryStore implements Store {
@@ -67,10 +67,9 @@ export class MemoryStore implements Store {
    * its seller. */
   listings: Listing[] = [];
   sales: (Sale & { charId: number })[] = [];
-  /** Items in accounts' other storages, by account id, then storage id less one: 4 for the Gear Locker and 5 to 9
-   * for the bought lockers. */
+  /** Items in accounts' other storages, by account id, then storage id less one: 4 to 9 for the lockers. */
   storageTabs = new Map<number, ItemStack[][]>();
-  /** Accounts' bought lockers, by account id. */
+  /** Accounts' lockers, by account id, without the first unless a test changes it. */
   lockers = new Map<number, Locker[]>();
   /** Accounts' act progress and own Waystone records, by account id. */
   acts = new Map<number, ActProgress[]>();
@@ -258,7 +257,9 @@ export class MemoryStore implements Store {
   }
 
   async accountLockers(accountId: number) {
-    return this.lockers.get(accountId) ?? [];
+    const lockers = this.lockers.get(accountId) ?? [];
+    return lockers.some((locker) => locker.id === FIRST_LOCKER) ? lockers
+      : [{ id: FIRST_LOCKER, name: "Gear Locker", slots: LOCKER_MOST, kinds: FIRST_LOCKER_KINDS }, ...lockers];
   }
 
   async restockList(accountId: number, charId: number) {
@@ -396,14 +397,15 @@ export class MemoryStore implements Store {
   }
 
   async itemHoldings(accountId: number, itemIds: number[]) {
+    const lockers = await this.accountLockers(accountId);
     const holdings = itemIds.flatMap((itemId): ItemHolding[] => {
       const total = (stacks: ItemStack[] | undefined, worn = false) => (stacks ?? [])
         .filter((stack) => stack.itemId === itemId && (!worn || stack.equip))
         .reduce((sum, stack) => sum + stack.amount, 0);
       return [
         { itemId, place: "storage", tab: 0, character: null, amount: total(this.storages.get(accountId)), equipped: 0 },
-        ...Array.from({ length: LAST_LOCKER - GEAR_LOCKER + 1 }, (_, i) => GEAR_LOCKER + i).map((tab): ItemHolding => {
-          const locker = this.lockers.get(accountId)?.find((l) => l.id === tab)?.name;
+        ...Array.from({ length: LAST_LOCKER - FIRST_LOCKER + 1 }, (_, i) => FIRST_LOCKER + i).map((tab): ItemHolding => {
+          const locker = lockers.find((l) => l.id === tab)?.name;
           return { itemId, place: "locker", tab, character: null,
             amount: total(this.storageTabs.get(accountId)?.[tab - 1]), equipped: 0, ...locker ? { locker } : {} };
         }),

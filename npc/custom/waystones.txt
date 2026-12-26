@@ -1832,7 +1832,7 @@ S_Work:
 	setarray .@does$, "add a first modifier", "add a second modifier", "add a third or fourth modifier",
 		"reroll its modifiers", "reroll modifier values", "corrupt it";
 	mes "[Star Atlas]";
-	mes "Shards work a Waystone much as they work gear. I take them from your bag, Kafra storage or bought lockers.";
+	mes "Shards work a Waystone much as they work gear. I take them from your bag, Kafra storage or lockers.";
 	for (.@i = 0; .@i < 6; .@i++) {
 		.@name$ = getitemname(.@shard[.@i]) + (.@cost[.@i] > 1 ? "s" : "");
 		mes "^0000FF" + .@name$ + "^000000: " + .@does$[.@i] + ".";

@@ -268,7 +268,7 @@ OnTomb:
 		close;
 	}
 	if (callfunc("F_Have", .@item) < .@need) {
-		mes "You don't have enough, even counting your Kafra storage and bought lockers.";
+		mes "You don't have enough, even counting your Kafra storage and lockers.";
 		close;
 	}
 	callfunc "F_Take", .@item, .@need;

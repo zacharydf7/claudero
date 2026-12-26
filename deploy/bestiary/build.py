@@ -154,6 +154,8 @@ def main():
         'bonuses': {key.lower(): table(script, 'Best' + key) for key in ('Drop', 'Damage', 'Defense', 'Exp', 'Elite')},
         'foundAt': table(script, 'BestFoundAt'),
         'foundMarks': table(script, 'BestFoundMarks'),
+        # One elite in this many calls up an Echo on an Exalted map (#99, F_BestEcho).
+        'echoChance': number(script, 'BestEchoChance'),
         # What a monster's sure foil and elite cards take (#287, F_SureCard).
         'sureFoil': number(script, 'SureFoil'), 'sureElite': number(script, 'SureElite'),
         'monsters': [dict({'id': i, 'kind': kind(i), 'maps': list(dict.fromkeys(maps.get(i, [])))},

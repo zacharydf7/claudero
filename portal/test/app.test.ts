@@ -18,7 +18,7 @@ import type { HuntData } from "../src/hunt.ts";
 import { loadGarden } from "../src/garden.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
 import { FRONT_MONSTERS } from "../src/journalViews.ts";
-import { LOCKER_HOLDS, LOCKER_KINDS, stackKind } from "../src/lockers.ts";
+import { LOCKER_GEAR, LOCKER_HOLDS, LOCKER_KINDS, stackKind } from "../src/lockers.ts";
 import { loadLooks } from "../src/looks.ts";
 import { loadAtlas } from "../src/atlas.ts";
 import type { RelicInstance } from "../src/relics.ts";
@@ -843,8 +843,8 @@ test("databaseItem_ShouldSayWhereTheAccountKeepsIt_WhenSignedIn", async () => {
   store.carts.set(150001, [{ ...STACK, amount: 1200 }]);
   store.inventories.set(150002, [{ ...STACK, amount: 7 }]);
   const body = await (await get("/database/items/909", await signIn())).text();
-  assert.match(body, /<strong>You have 1,220:<\/strong> 7 in Kafra storage, 4 in the Gear Locker, /);
-  assert.match(body, /4 in the Gear Locker, 6 in your locker "Loot", 3 on Suyin \(1 equipped\), 1,200 in Kestrel's cart\./);
+  assert.match(body, /<strong>You have 1,220:<\/strong> 7 in Kafra storage, 4 in your locker "Gear Locker", /);
+  assert.match(body, /4 in your locker "Gear Locker", 6 in your locker "Loot", 3 on Suyin \(1 equipped\), 1,200 in Kestrel's cart\./);
   assert.doesNotMatch(body, /Stranger/);
 });
 
@@ -1045,14 +1045,14 @@ test("relics_ShouldShowWhatEachRewardTakes_WhenSignedOut", async () => {
   assert.doesNotMatch(body, /<form method="post" action="\/relics/);
 });
 
-test("relics_ShouldCountTheBagStorageAndBoughtLockers_WhenSignedIn", async () => {
+test("relics_ShouldCountTheBagStorageAndLockers_WhenSignedIn", async () => {
   const { get, signIn, store } = setup();
   const cookie = await signIn();
   store.characters = [{ ...CHARACTER, accountId: 2000000, online: false }];
   store.itemHoldings = async () => [
     { itemId: 909, place: "storage", tab: 0, character: null, amount: 8, equipped: 0 },
-    { itemId: 909, place: "locker", tab: 5, locker: "Loot", character: null, amount: 3, equipped: 0 },
-    { itemId: 909, place: "locker", tab: 4, character: null, amount: 100, equipped: 0 },
+    { itemId: 909, place: "locker", tab: 4, locker: "Gear Locker", character: null, amount: 1, equipped: 0 },
+    { itemId: 909, place: "locker", tab: 5, locker: "Loot", character: null, amount: 2, equipped: 0 },
     { itemId: 909, place: "inventory", tab: 0, character: CHARACTER.name, amount: 4, equipped: 0 },
     { itemId: 909, place: "inventory", tab: 0, character: "Someone Else", amount: 100, equipped: 0 },
     { itemId: 4001, place: "inventory", tab: 0, character: CHARACTER.name, amount: 1, equipped: 0 }];
@@ -2915,7 +2915,7 @@ test("storage_ShouldReturnNotFound_WhenGivenALockerTheAccountHasNotBought", asyn
   store.storageTabs.set(2000000, [[], [], [], [{ ...STACK, itemId: 1201 }]]);
   const gear = await get("/storage?tab=4", cookie);
   assert.equal(gear.status, 200);
-  assert.match(await gear.text(), /Quick Stash puts gear here[^]*1 of 600 slots used/);
+  assert.match(await gear.text(), /<h2>Gear Locker<\/h2>[^]*1 of 600 slots used/);
   assert.equal((await get("/storage?tab=5", cookie)).status, 404);
   assert.equal((await get("/storage?tab=gear", cookie)).status, 404);
 });
@@ -2930,12 +2930,27 @@ test("storage_ShouldShowALockersSettings_WhenGivenItsTab", async () => {
   const body = await (await get("/storage?tab=6", await signIn())).text();
   assert.match(body, /<h2>Cards<\/h2>[^]*2 of 200 slots used/);
   assert.match(body, /name="kind-2" value="1" checked> Cards\s*<\/label>/);
-  assert.match(body, /name="kind-0" value="1" checked> Consumables <span class="muted">\(Potions gets them first, except what\s+this locker already holds\)<\/span>/);
+  assert.match(body, /name="kind-0" value="1" checked> Consumables <span class="muted">\(Potions gets them first, except what this locker already holds\)<\/span>/);
   assert.match(body, /name="kind-3" value="1"> Crafting materials/);
   // Both lockers take what they hold, and neither gets it before the other.
   assert.match(body, /value="1" checked> Anything it already holds<\/label>/);
   assert.match(body, /<option value="150000">Suyin\s+\(1,234,567 zeny\)<\/option><option value="150001">Kestrel/);
   assert.match(body, /Add 100 slots for 2,000,000 zeny/);
+});
+
+test("storage_ShouldFillTheFirstLockerLast_WhenABoughtOneTakesTheSameKind", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.lockers.set(2000000, [{ id: 5, name: "Blades", slots: 100, kinds: 1 << LOCKER_GEAR }]);
+  assert.match(await (await get("/storage?tab=4", cookie)).text(),
+    /name="kind-6" value="1" checked> Weapons <span class="muted">\(Blades gets them first\)/);
+  assert.match(await (await get("/storage?tab=5", cookie)).text(), /name="kind-6" value="1" checked> Weapons\s*<\/label>/);
+});
+
+test("storage_ShouldRenameTheFirstLocker_WhenTheAccountHasBoughtNone", async () => {
+  const { post, signIn, store } = setup();
+  await post("/storage/locker", { locker: "4", do: "name", name: "Everything" }, await signIn());
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[0, "LockerName", "4,Everything"]]);
 });
 
 test("storage_ShouldSendTheLockerChange_WhenGivenEachForm", async () => {
@@ -3014,7 +3029,7 @@ test("storage_ShouldShowTheGardenChestWithoutALockersSettings_WhenGivenAnOpenGar
   assert.match(body, /Buy a locker<\/a>/);
   assert.doesNotMatch(body, /Quick Stash/);
   assert.equal((await post("/storage/locker", { locker: "10", do: "name", name: "Mine" }, cookie)).status, 400);
-  // The first locker is still for sale.
+  // The first locker to buy is still for sale.
   store.marks.set(2000000, 1000);
   await post("/storage/buy", { locker: "5" }, cookie);
   assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["LockerBuy", "5"]]);
@@ -3346,7 +3361,7 @@ test("journal_ShouldGuideTheAreaTowardDevotedThenExalted_WhenGivenAnArea", async
     assert.match(body, /<strong>0 of 1<\/strong> bosses and rare spawns at Mastery IV,\s+for Exalted/);
     assert.match(body, /hunting streaks here reach \+\d+% instead of\s+\+\d+%, elites come 100% more often and rare/);
     // With no boss, the Echo is one of its rare spawns.
-    assert.match(body, /an Echo of one of this\s+area's rare spawns\./);
+    assert.match(body, /about 1 in \d+ of those you kill here\s+calls up an Echo of one of this area's rare spawns\./);
     // Those closest to Mastery IV come first.
     assert.match(body, /Hunt next, for Devoted<\/h3>\s*<ul class="star-goals"><li><a\s+href="[^"]*monster=1006#/);
     assert.match(body, /Monster 1006<\/a>: 5 more kills\s+for Mastery IV<\/li><li>[^]*?Poring<\/a>: 10 more kills/);
@@ -3738,8 +3753,8 @@ test("journal_ShouldCountCardsInEveryLocker_WhenGivenTheAlbumTab", async () => {
   const spares = Array(1802).fill(0);
   spares[1799] = 3;
   store.accountNumberVars.set(2000000, new Map([["#AlbC", [...Array(58).fill(0), 1 << 1]], ["#AlbSpare", spares]]));
-  // Copies of the Poring Card in Kafra storage, the Gear Locker and a bought locker, which also has the foil. Nothing
-  // but the garden goes in the Garden Chest, and the game doesn't look for cards there.
+  // Copies of the Poring Card in Kafra storage and two lockers, one of which also has the foil. Nothing but the garden
+  // goes in the Garden Chest, and the game doesn't look for cards there.
   store.lockers.set(2000000, [{ id: 6, name: "Cards", slots: 100, kinds: 0 },
     { id: 10, name: "Garden Chest", slots: 100, kinds: 1 << LOCKER_HOLDS }]);
   store.storages.set(2000000, [{ ...STACK, itemId: 4001 }]);

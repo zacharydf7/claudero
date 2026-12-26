@@ -1,9 +1,10 @@
 //===== Lockers ==============================================
-//= Storage beside Kafra storage, shared by an account's characters (#150): the free Gear Locker (storage 4, 600
-//= slots) and up to five lockers a player buys (storages 5 to 9, conf/import/inter_server.yml). A bought locker
-//= unlocks for $@LockerMarks Marks with 100 slots and grows 100 at a time to 600, for $@LockerGrow zeny a step.
-//= Each has a name and rules that say which kinds of item Quick Stash puts in it (F_QuickStash in stash.txt).
-//= Account variables, for each bought locker <id> (5 to 9):
+//= Storage beside Kafra storage, shared by an account's characters (#150), in storages 4 to 9 of
+//= conf/import/inter_server.yml. Every account starts with the first (#291), with 600 slots and set to take gear, and can
+//= buy up to five more. A bought locker unlocks for $@LockerMarks Marks with 100 slots and grows 100 at a time to 600, for
+//= $@LockerGrow zeny a step. Each has a name and rules that say which kinds of item Quick Stash puts in it (F_QuickStash
+//= in stash.txt).
+//= Account variables, for each locker <id> (4 to 9):
 //=   #LockerSlots<id>   its slots, 0 while it's locked (src/map/storage.cpp sizes the storage from it)
 //=   #LockerName<id>$   its name
 //=   #LockerTakes<id>   the kinds Quick Stash puts in it, a bit for each of $@LockerKind$ (F_LockerKind)
@@ -18,8 +19,8 @@
 
 OnInit:
 	bindatcmd "locker", strnpcinfo(3) + "::OnLocker";
-	// The bought lockers' storage ids, as in conf/import/inter_server.yml (and src/map/storage.cpp, which sizes them).
-	$@LockerFirst = 5;
+	// The lockers' storage ids, as in conf/import/inter_server.yml (and src/map/storage.cpp, which sizes them).
+	$@LockerFirst = 4;
 	$@LockerLast = 9;
 	$@GardenChest = 10;
 	$@LockerMarks = 250;
@@ -52,15 +53,24 @@ OnInit:
 		"| IF(`value` & 8, 2496, 0) | IF(`value` & 16, 512, 0) | IF(`value` & 32, 1024, 0), " +
 		"`key` = REPLACE(`key`, '#LockerKinds', '#LockerTakes') WHERE `key` LIKE '#LockerKinds%'";
 	// The storages' tables, with the same columns as `storage`.
-	query_sql "CREATE TABLE IF NOT EXISTS `gear_locker` LIKE `storage`";
 	for (.@id = $@LockerFirst; .@id <= $@GardenChest; .@id++)
-		query_sql "CREATE TABLE IF NOT EXISTS `locker" + (.@id - $@LockerFirst + 1) + "` LIKE `storage`";
+		query_sql "CREATE TABLE IF NOT EXISTS `" + callfunc("F_LockerTable", .@id) + "` LIKE `storage`";
 	end;
 
 // @locker: the locker menu (F_LockerMenu).
 OnLocker:
 	callfunc "F_LockerMenu", "[Lockers]";
 	close;
+}
+
+// F_LockerStart: gives the attached player's account the locker every account starts with, if it doesn't have it yet.
+function	script	F_LockerStart	{
+	if (!#LockerSlots4) {
+		#LockerSlots4 = $@LockerMost;
+		#LockerTakes4 = (1 << $@LockerHolds) - (1 << $@LockerGear);	// every kind of gear
+		#LockerName4$ = "Gear Locker";
+	}
+	return;
 }
 
 // F_LockerKind <item id>: which of $@LockerKind$ an item is, by index.
@@ -91,17 +101,15 @@ function	script	F_LockerKind	{
 	return .@type == IT_WEAPON ? 6 : 7;
 }
 
-// F_LockerName <storage id>: a storage's name for the attached player: "the Gear Locker", or a locker's own name.
-function	script	F_LockerName	{
-	if (getarg(0) == 4)
-		return "the Gear Locker";
-	return getd("#LockerName" + getarg(0) + "$");
+// F_LockerTable <storage id>: the database table a locker's items are in.
+function	script	F_LockerTable	{
+	return getarg(0) == $@LockerFirst ? "gear_locker" : "locker" + (getarg(0) - $@LockerFirst);
 }
 
 // F_LockerFill <storage id>: how many of a storage's slots the attached player's account uses, as last saved.
 function	script	F_LockerFill	{
-	.@table$ = getarg(0) == 4 ? "gear_locker" : "locker" + (getarg(0) - $@LockerFirst + 1);
-	query_sql "SELECT COUNT(*) FROM `" + .@table$ + "` WHERE `account_id` = " + getcharid(3), .@used;
+	query_sql "SELECT COUNT(*) FROM `" + callfunc("F_LockerTable", getarg(0)) + "` WHERE `account_id` = " + getcharid(3),
+		.@used;
 	return .@used;
 }
 
@@ -122,26 +130,23 @@ function	script	F_LockerMenu	{
 	while (true) {
 		mes getarg(0);
 		mes "Lockers are shared by all your characters. Quick Stash puts each item in a locker set to take its " +
-			"kind: one that already holds the same item, if it has room, or else the first with room. Gear that no " +
-			"locker takes goes to the Gear Locker, and anything else to storage.";
+			"kind: one that already holds the same item, if it has room, or else the first with room. The " +
+			"locker you started with is always filled last. Anything no locker takes goes to storage.";
 		deletearray .@ids;
 		deletearray .@opts$;
-		.@ids[0] = 4;
-		.@opts$[0] = "Gear Locker (" + callfunc("F_LockerFill", 4) + "/600)";
 		for (.@id = $@LockerFirst; .@id <= $@LockerLast; .@id++)
 			if (getd("#LockerSlots" + .@id)) {
 				.@ids[getarraysize(.@ids)] = .@id;
 				.@opts$[getarraysize(.@opts$)] = getd("#LockerName" + .@id + "$") + " (" +
 					callfunc("F_LockerFill", .@id) + "/" + getd("#LockerSlots" + .@id) + ")";
 			}
-		.@bought = getarraysize(.@ids) - 1;
+		.@owned = getarraysize(.@ids);
 		if (#LockerSlots10) {
-			.@ids[.@bought + 1] = $@GardenChest;
-			.@opts$[.@bought + 1] = "Garden Chest";
+			.@ids[.@owned] = $@GardenChest;
+			.@opts$[.@owned] = "Garden Chest";
 		}
-		.@buy$ = .@bought <= $@LockerLast - $@LockerFirst ? "Buy a locker (" + $@LockerMarks + " Marks)" : "";
-		.@pick = select(implode(.@opts$, ":") + ":" + .@buy$ + ":" + (.@bought ? "Manage my lockers" : "") +
-			":Never mind") - 1;
+		.@buy$ = .@owned <= $@LockerLast - $@LockerFirst ? "Buy a locker (" + $@LockerMarks + " Marks)" : "";
+		.@pick = select(implode(.@opts$, ":") + ":" + .@buy$ + ":Manage my lockers:Never mind") - 1;
 		if (.@pick < getarraysize(.@ids)) {
 			cutin "", 255;
 			close2;
@@ -178,7 +183,7 @@ function	script	F_LockerBuy	{
 	next;
 	mes getarg(0);
 	callfunc "F_LockerUnlock", .@id;
-	mes "Your new locker, \"Locker " + (.@id - $@LockerFirst + 1) + "\", is ready, with 100 slots. You have " +
+	mes "Your new locker, \"Locker " + (.@id - $@LockerFirst) + "\", is ready, with 100 slots. You have " +
 		callfunc("F_InsertComma", #CASHPOINTS) + " Marks left.";
 	mes "Under Manage my lockers you can rename it and choose what Quick Stash puts in it. Until then it only " +
 		"holds what you put in by hand.";
@@ -190,7 +195,7 @@ function	script	F_LockerBuy	{
 // slots, its first name and no rules.
 function	script	F_LockerUnlock	{
 	#CASHPOINTS -= $@LockerMarks;
-	setd "#LockerName" + getarg(0) + "$", "Locker " + (getarg(0) - $@LockerFirst + 1);
+	setd "#LockerName" + getarg(0) + "$", "Locker " + (getarg(0) - $@LockerFirst);
 	setd "#LockerTakes" + getarg(0), 0;
 	setd "#LockerSlots" + getarg(0), 100;
 	return;
@@ -203,7 +208,7 @@ function	script	F_LockerNameOk	{
 		strpos(getarg(0), "^") < 0;
 }
 
-// F_LockerManage <speaker>: renames the attached player's bought lockers, sets what Quick Stash puts in them and
+// F_LockerManage <speaker>: renames the attached player's lockers, sets what Quick Stash puts in them and
 // adds slots.
 function	script	F_LockerManage	{
 	while (true) {
@@ -248,7 +253,7 @@ function	script	F_LockerManage	{
 	}
 }
 
-// F_LockerRename <speaker>, <storage id>: names one of the attached player's bought lockers.
+// F_LockerRename <speaker>, <storage id>: names one of the attached player's lockers.
 function	script	F_LockerRename	{
 	mes getarg(0);
 	mes "Type a new name for " + getd("#LockerName" + getarg(1) + "$") + ", up to 20 characters.";
@@ -267,7 +272,7 @@ function	script	F_LockerRename	{
 }
 
 // F_LockerRules <speaker>, <storage id>: picks the kinds of item Quick Stash puts in one of the attached player's
-// bought lockers, saying which kinds an earlier locker gets first.
+// lockers, saying which kinds another locker gets first.
 function	script	F_LockerRules	{
 	.@var$ = "#LockerTakes" + getarg(1);
 	while (true) {
@@ -278,20 +283,20 @@ function	script	F_LockerRules	{
 		mes "A locker that takes ^0000FF" + $@LockerKind$[$@LockerHolds] + "^000000 gets more of each item it holds, " +
 			"whatever its kind. Put one of something in by hand, and the rest follows.";
 		mes "Quick Stash keeps as many of each item as your Restock list asks for and puts away the rest.";
-		mes "Quests, recipes and trades count the items in your bought lockers too, apart from refined, carded, broken "
+		mes "Quests, recipes and trades count the items in your lockers too, apart from refined, carded, broken "
 			+ "or random-option copies. The Album Keeper takes cards only from your bag, but the Album tab on the site "
 			+ "takes them from your lockers too.";
 		.@menu$ = "";
 		for (.@k = 0; .@k < getarraysize($@LockerKind$); .@k++) {
-			// Quick Stash fills lockers in order, so an earlier locker that takes this kind gets it first, unless this one
-			// already holds the item.
+			// Quick Stash fills the bought lockers in order, so an earlier one that takes this kind gets it first, unless
+			// this one already holds the item. The first locker comes after them all.
 			.@first$ = "";
-			for (.@id = $@LockerFirst; .@id < getarg(1) && .@first$ == ""; .@id++)
+			for (.@id = $@LockerFirst + 1; .@id <= $@LockerLast && .@id != getarg(1) && .@first$ == ""; .@id++)
 				if (.@k != $@LockerHolds && getd("#LockerSlots" + .@id) && (getd("#LockerTakes" + .@id) & (1 << .@k)))
 					.@first$ = getd("#LockerName" + .@id + "$");
 			if (.@first$ != "")
-				mes "^0000FF" + $@LockerKind$[.@k] + "^000000: " + .@first$ + " gets them first, except what this locker "
-					+ "already holds.";
+				mes "^0000FF" + $@LockerKind$[.@k] + "^000000: " + .@first$ + " gets them first"
+					+ (getarg(1) == $@LockerFirst ? "." : ", except what this locker already holds.");
 			.@menu$ += (getd(.@var$) & (1 << .@k) ? "^0000FF" + $@LockerKind$[.@k] + " - on^000000" :
 				$@LockerKind$[.@k] + " - off") + ":";
 		}
@@ -305,7 +310,7 @@ function	script	F_LockerRules	{
 	}
 }
 
-// F_LockerGrow <speaker>, <storage id>: adds 100 slots to one of the attached player's bought lockers for zeny, after
+// F_LockerGrow <speaker>, <storage id>: adds 100 slots to one of the attached player's lockers for zeny, after
 // showing the price.
 function	script	F_LockerGrow	{
 	.@slots = getd("#LockerSlots" + getarg(1));
@@ -345,11 +350,11 @@ function	script	F_WebLockerBuy	{
 			".";
 	callfunc "F_LockerUnlock", .@id;
 	@web_ok = 1;
-	return "Bought Locker " + (.@id - $@LockerFirst + 1) + ", with 100 slots. You have " +
+	return "Bought Locker " + (.@id - $@LockerFirst) + ", with 100 slots. You have " +
 		callfunc("F_InsertComma", #CASHPOINTS) + " Marks left.";
 }
 
-// F_WebLockerGrow "<storage id>,<slots>": adds 100 slots to one of the attached player's bought lockers, which must
+// F_WebLockerGrow "<storage id>,<slots>": adds 100 slots to one of the attached player's lockers, which must
 // have <slots>, for the attached character's zeny.
 function	script	F_WebLockerGrow	{
 	explode .@arg$, getarg(0), ",";
@@ -373,7 +378,7 @@ function	script	F_WebLockerGrow	{
 		callfunc("F_InsertComma", .@cost) + " zeny.";
 }
 
-// F_WebLockerName "<storage id>,<name>": renames one of the attached player's bought lockers.
+// F_WebLockerName "<storage id>,<name>": renames one of the attached player's lockers.
 function	script	F_WebLockerName	{
 	.@comma = strpos(getarg(0), ",");
 	if (.@comma < 1)
@@ -387,13 +392,14 @@ function	script	F_WebLockerName	{
 	.@name$ = substr(getarg(0), .@comma + 1, getstrlen(getarg(0)) - 1);
 	if (!callfunc("F_LockerNameOk", .@name$))
 		return "Names can be 1 to 20 characters long, without : or ^.";
+	.@old$ = getd("#LockerName" + .@id + "$");
 	setd "#LockerName" + .@id + "$", .@name$;
 	@web_ok = 1;
-	return "Locker " + (.@id - $@LockerFirst + 1) + " is now called \"" + .@name$ + "\".";
+	return .@old$ + " is now called \"" + .@name$ + "\".";
 }
 
 // F_WebLockerKinds "<storage id>,<kinds>": sets the kinds of item Quick Stash puts in one of the attached player's
-// bought lockers, a bit for each of $@LockerKind$.
+// lockers, a bit for each of $@LockerKind$.
 function	script	F_WebLockerKinds	{
 	explode .@arg$, getarg(0), ",";
 	.@id = atoi(.@arg$[0]);

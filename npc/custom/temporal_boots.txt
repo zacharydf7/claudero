@@ -100,7 +100,7 @@ function	script	F_BootsRung	{
 }
 
 // F_WebRelicBoots "<unique ID>,<rung>,<pick>": takes the attached player's worn pair up a rung (F_BootsRung), with the
-// relics from the bag, Kafra storage and bought lockers. The unique ID is the pair's as the portal showed it. Returns
+// relics from the bag, Kafra storage and lockers. The unique ID is the pair's as the portal showed it. Returns
 // what happened, and sets @web_ok on an upgrade. The guide calls it too.
 function	script	F_WebRelicBoots	{
 	explode(.@arg$, getarg(0), ",");

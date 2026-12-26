@@ -34,6 +34,8 @@ export interface Bestiary {
    * elite card takes (#287). */
   sureFoil: number;
   sureElite: number;
+  /** One elite in this many calls up an Echo of a boss on an Exalted map (#292). */
+  echoChance: number;
   monsters: BestiaryMonster[];
 }
 

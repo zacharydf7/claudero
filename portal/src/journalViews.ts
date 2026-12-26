@@ -341,8 +341,8 @@ function areaGuide(bestiary: Bestiary, stars: Stars, database: Database, record:
     <p class="muted">Once this area turns Devoted, hunting streaks here reach +${stars.streakMaxDevoted}% instead of
       +${stars.streakMax}%${rares ? "," : " and"} elites come 100% more often${rares
         ? " and rare spawns return in half the time" : ""}.${rare.length ? html` Once it turns Exalted, elites come
-      200% more often and roll at least two modifiers, and an elite killed here can call up an Echo of one of this
-      area's ${bosses ? "bosses" : "rare spawns"}.`
+      200% more often and roll at least two modifiers, and about 1 in ${bestiary.echoChance} of those you kill here
+      calls up an Echo of one of this area's ${bosses ? "bosses" : "rare spawns"}.`
       : " It has no bosses or rare spawns, so Devoted is as far as it goes."}</p>
     <h3>Hunt next${targets.length ? `, for ${goal === regular ? "Devoted" : "Exalted"}` : ""}</h3>
     ${targets.length ? html`<ul class="star-goals">${targets.map(({ monster, left }) => html`<li><a

@@ -109,7 +109,7 @@ export function relicsPage(data: RelicInstance[], db: Database, runs: Runs, view
           html`<a href="/relics?char=${ch.charId}"${ch.charId === character?.charId
             ? raw(' class="here" aria-current="page"') : ""}>${ch.name}</a>`)}</nav>`
         : html`<p class="muted">Make a character in the game to trade relics here.</p>`}
-      ${character ? html`<p class="muted">Trades sent from here use ${character.name}'s bag, Kafra storage and bought
+      ${character ? html`<p class="muted">Trades sent from here use ${character.name}'s bag, Kafra storage and
         lockers, and put the reward in the bag. The game makes each within seconds while ${character.name} is online, or
         when ${character.name} next logs in.</p>
       <h3>Trade for Shard Dust</h3>${trade("RelicDust", html`

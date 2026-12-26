@@ -29,7 +29,7 @@ while a ranged weapon is equipped. Each new rank also pays 500 Legacy XP (see th
   more of it or brings it back in under 5 minutes. Monsters that give no EXP, such as plants, count for nothing.
 - **Trials:** each pays Marksman XP when you finish it (below).
 - **Donations:** the Armory takes act materials for 3 Marksman XP each, Awakening Shards for 5 and Growth Shards for
-  10, from your bag, Kafra storage or bought lockers.
+  10, from your bag, Kafra storage or lockers.
 
 ## Buying ammo
 
@@ -50,7 +50,7 @@ Ammo that needs no trial:
 A trial licenses special ammo for your whole account. Kills with a ranged weapon equipped count toward every
 unfinished trial your rank has opened, all at once, and the Armory's "Trials" list shows your progress. Monsters that
 give no EXP, such as plants, don't count. Once a trial's kills are done, finish it at the Armory, bringing its
-materials if it asks for some. Materials in your Kafra storage and bought lockers count too.
+materials if it asks for some. Materials in your Kafra storage and lockers count too.
 
 - **Ember Hunt** (rank 2, 250 XP): kill 300 Earth-element monsters. Licenses Fire Arrow, Flare Sphere and Heat Wave
   Kunai.

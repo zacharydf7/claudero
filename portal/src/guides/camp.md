@@ -7,7 +7,7 @@ Master who hires out mercenaries.
 
 Each meal lasts an hour and takes zeny plus monster drops. Every cook makes the menu of the furthest act whose camp
 you've opened, at that act's prices and with its drops, so coming back to an earlier camp gets you the same dishes as
-the furthest one. Ingredients in your Kafra storage and bought lockers count too. You can order a single dish,
+the furthest one. Ingredients in your Kafra storage and lockers count too. You can order a single dish,
 everything the cook makes at once, or your usual: a set of dishes you choose for each character and can change at any
 cook; a cook serves the ones on its menu.
 

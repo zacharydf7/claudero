@@ -38,6 +38,7 @@ OnTimer2000:
 
 OnPCLoginEvent:
 	freeloop(1);
+	callfunc "F_LockerStart";
 	.@n = query_sql("SELECT `id` FROM `web_request` WHERE `state` = 0 AND (`char_id` = " + getcharid(0)
 		+ " OR (`char_id` = 0 AND `account_id` = " + getcharid(3) + ")) ORDER BY `id`", .@id);
 	for (.@i = 0; .@i < .@n; .@i++)
@@ -52,6 +53,7 @@ function	script	F_WebApply	{
 		+ " AND `state` = 0", .@aid, .@cid, .@kind$, .@arg$);
 	if (!.@n || .@aid != getcharid(3) || (.@cid && .@cid != getcharid(0)))
 		return;
+	callfunc "F_LockerStart";	// the request may be for that locker, and the timer can come before OnPCLoginEvent
 	// The kinds a row may name, each with its function F_Web<kind>.
 	setarray .@kinds$, "ParagonSpend", "ParagonReset", "ParagonKey", "ShardBuy", "ShardUp", "StoneSell", "StoneMarks",
 		"Refine", "Reforge", "Fuse", "PullCards", "Salvage", "SalvageOne", "Craft", "CraftKeep", "Reset", "StatUp", "SkillUp",

@@ -1161,7 +1161,7 @@ void storage_guild_storage_quit(map_session_data* sd, int32 flag)
 }
 
 /**
- * Custom (#150): sizes a locker a player bought (npc/custom/lockers.txt) or their Garden Chest, storages 5 to 10 in
+ * Custom (#150): sizes one of a player's lockers (npc/custom/lockers.txt) or their Garden Chest, storages 4 to 10 in
  * conf/import/inter_server.yml. The file gives each its most slots; the account variable #LockerSlots<id> holds how
  * many the account has (0 while it's locked).
  * @param sd Player whose premium storage is loaded
@@ -1169,12 +1169,24 @@ void storage_guild_storage_quit(map_session_data* sd, int32 flag)
 static void storage_premiumStorage_size(map_session_data& sd) {
 	uint8 id = sd.premiumStorage.stor_id;
 
-	if (id < 5 || id > 10 || !storage_exists(id))
+	if (id < 4 || id > 10 || !storage_exists(id))
 		return;
 	std::string slots = "#LockerSlots" + std::to_string(id);
 	int64 bought = pc_readreg2(&sd, slots.c_str());
 
 	sd.premiumStorage.max_amount = static_cast<uint16>(std::clamp<int64>(bought, 0, storage_db[id]->max_num));
+}
+
+/**
+ * Custom (#291): the title of the premium storage a player has open: the name they gave that locker
+ * (npc/custom/lockers.txt), or else the one in conf/import/inter_server.yml.
+ * @param sd Player whose premium storage is loaded
+ **/
+const char* storage_premiumStorage_name(const map_session_data& sd) {
+	std::string variable = "#LockerName" + std::to_string(sd.premiumStorage.stor_id) + "$";
+	const char* name = pc_readaccountregstr(&sd, add_str(variable.c_str()));
+
+	return name != nullptr ? name : storage_getName(sd.premiumStorage.stor_id);
 }
 
 /**
@@ -1187,7 +1199,7 @@ void storage_premiumStorage_open(map_session_data *sd) {
 	storage_premiumStorage_size(*sd); // Custom (#150)
 	sd->state.storage_flag = 3;
 	storage_sortitem(*sd, sd->premiumStorage.u.items_storage, ARRAYLENGTH(sd->premiumStorage.u.items_storage));
-	clif_storagelist(sd, sd->premiumStorage.u.items_storage, ARRAYLENGTH(sd->premiumStorage.u.items_storage), storage_getName(sd->premiumStorage.stor_id));
+	clif_storagelist(sd, sd->premiumStorage.u.items_storage, ARRAYLENGTH(sd->premiumStorage.u.items_storage), storage_premiumStorage_name(*sd));
 	clif_updatestorageamount(*sd, sd->premiumStorage.amount, sd->premiumStorage.max_amount);
 }
 

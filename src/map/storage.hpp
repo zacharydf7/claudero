@@ -99,6 +99,7 @@ bool storage_guild_storagesave(uint32 account_id, int32 guild_id, int32 flag);
 void storage_guild_storagesaved(int32 guild_id); //Ack from char server that guild store was saved.
 
 // Premium Storage [Cydh]
+const char* storage_premiumStorage_name(const map_session_data& sd); // Custom (#291)
 void storage_premiumStorage_open(map_session_data *sd);
 bool storage_premiumStorage_load(map_session_data *sd, uint8 num, uint8 mode);
 void storage_premiumStorage_save(map_session_data *sd);

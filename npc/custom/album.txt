@@ -231,7 +231,7 @@ S_Books:
 	case 1:
 		mes "[Album Keeper]";
 		if (.@pages < $@AlbPages) {
-			mes "A Worn Album takes " + $@AlbPages + " Album Pages, and your bag, Kafra storage and bought lockers "
+			mes "A Worn Album takes " + $@AlbPages + " Album Pages, and your bag, Kafra storage and lockers "
 				+ "hold " + .@pages + ". Monsters in the five acts drop them now and then.";
 			next;
 			return;
@@ -1214,8 +1214,8 @@ function	script	F_AlbReport	{
 	return .@text$;
 }
 
-// Fills @AlbStock with how many of each item, by ID, the attached player's Kafra storage, Gear Locker and bought lockers
-// hold together (#273), and returns 1, or returns 0 while a storage, trade or shop window is open. The locker in memory
+// Fills @AlbStock with how many of each item, by ID, the attached player's Kafra storage and lockers hold together
+// (#273), and returns 1, or returns 0 while a storage, trade or shop window is open. The locker in memory
 // is counted as it is now, and the others as last saved. A card is never refined or carded, so every copy counts. Full
 // lockers hold more than the loop guard allows, so it leaves freeloop on, as F_AlbStored does.
 function	script	F_AlbStock	{
@@ -1224,13 +1224,12 @@ function	script	F_AlbStock	{
 	if (getstoredlist(0) < 0)
 		return 0;
 	callsub S_Add;
-	for (.@place = 4; .@place <= $@LockerLast; .@place++) {
+	for (.@place = $@LockerFirst; .@place <= $@LockerLast; .@place++) {
 		if (lockercountitem($@CardFirst[0], .@place) >= 0)
 			getstoredlist .@place;
-		else if (.@place == 4 || getd("#LockerSlots" + .@place))
-			@inventorylist_count = query_sql("SELECT `nameid`, `amount` FROM `" + (.@place == 4 ? "gear_locker"
-				: "locker" + (.@place - $@LockerFirst + 1)) + "` WHERE `account_id` = " + getcharid(3),
-				@inventorylist_id, @inventorylist_amount);
+		else if (getd("#LockerSlots" + .@place))
+			@inventorylist_count = query_sql("SELECT `nameid`, `amount` FROM `" + callfunc("F_LockerTable", .@place)
+				+ "` WHERE `account_id` = " + getcharid(3), @inventorylist_id, @inventorylist_amount);
 		else
 			continue;
 		callsub S_Add;
@@ -1252,13 +1251,13 @@ function	script	F_AlbTake	{
 	if (.@take)
 		storagedelitem .@id, .@take;
 	.@left -= .@take;
-	for (.@place = 4; .@place <= $@LockerLast && .@left > 0; .@place++) {
+	for (.@place = $@LockerFirst; .@place <= $@LockerLast && .@left > 0; .@place++) {
 		if (lockercountitem(.@id, .@place) >= 0) {
 			.@take = lockerdelitem(.@id, .@left, .@place);
 			if (.@take)
 				.@save = 1;
 		} else
-			.@take = callfunc("F_LockerSqlTake", .@id, .@left, .@place - $@LockerFirst + 1);
+			.@take = callfunc("F_LockerSqlTake", .@id, .@left, .@place);
 		.@left -= .@take;
 	}
 	return .@save;

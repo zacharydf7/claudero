@@ -1,12 +1,12 @@
 //===== Fetch helpers ========================================
-//= Fetch quests, recipe NPCs and a few trades (DESIGN.md lists them) count the player's Kafra storage and bought
+//= Fetch quests, recipe NPCs and a few trades (DESIGN.md lists them) count the player's Kafra storage and
 //= lockers (lockers.txt), the Garden Chest among them, as well as the inventory, so players don't have to carry
 //= materials around. Every new hand-in should use these. They load before the other scripts in npc/custom, so those can
 //= call them by name; npc/other/gympass.txt loads earlier and uses callfunc. Closing storage refreshes quest marks
 //= (clif_parse_CloseKafra in src/map/clif.cpp).
 //============================================================
 
-// F_Have(<item>{, <cached>}): how many of <item> the attached player has in the inventory, Kafra storage and bought
+// F_Have(<item>{, <cached>}): how many of <item> the attached player has in the inventory, Kafra storage and
 // lockers together. While any storage window is open, storagecountitem returns -1 and lockers can't be taken from, so
 // only the inventory counts then. Quest-mark conditions pass <cached> 1: marks are checked on every item gained or
 // lost, so they reuse F_LockerHave's recent count of the saved lockers instead of asking the database each time.
@@ -18,7 +18,7 @@ function	script	F_Have	{
 }
 
 // F_LockerHave(<item>{, <cached>}): how many plain copies of <item> (not refined, carded, broken or with random
-// options, the only ones F_Take uses) the attached player's bought lockers hold: the loaded one as it is in memory, the
+// options, the only ones F_Take uses) the attached player's lockers hold: the loaded one as it is in memory, the
 // others as last saved. None count while lockercountitem says no locker may be used (-2), as F_Take takes none then.
 // With <cached> 1, the saved lockers' count found within the last 30 seconds is reused while the same locker stays
 // loaded; the loaded one always counts as it is now.
@@ -33,8 +33,8 @@ function	script	F_LockerHave	{
 			.@held = .@mem;
 			.@loaded = .@id;
 		} else
-			.@from$ += (.@from$ == "" ? "" : " UNION ALL ") + "SELECT `amount` FROM `locker"
-				+ (.@id - $@LockerFirst + 1) + "` WHERE `account_id` = " + getcharid(3) + " AND `nameid` = " + getarg(0)
+			.@from$ += (.@from$ == "" ? "" : " UNION ALL ") + "SELECT `amount` FROM `"
+				+ callfunc("F_LockerTable", .@id) + "` WHERE `account_id` = " + getcharid(3) + " AND `nameid` = " + getarg(0)
 				+ " AND `refine` = 0 AND `attribute` = 0 AND `card0` = 0 AND `card1` = 0 AND `card2` = 0"
 				+ " AND `card3` = 0 AND `option_id0` = 0";
 	}
@@ -51,7 +51,7 @@ function	script	F_LockerHave	{
 }
 
 // F_Take(<item>, <amount>): takes <amount> of <item> from the attached player. What the inventory and Kafra storage
-// can't cover comes from the bought lockers, then the rest from the inventory and then Kafra storage. Check F_Have
+// can't cover comes from the lockers, then the rest from the inventory and then Kafra storage. Check F_Have
 // first. It never waits: the loaded locker changes in memory (lockerdelitem), and the others, which no copy in memory
 // could save over, change in the database directly. Those database changes leave no pick log entry.
 function	script	F_Take	{
@@ -71,7 +71,7 @@ function	script	F_Take	{
 				if (.@took)
 					.@save = 1;
 			} else
-				.@took = callfunc("F_LockerSqlTake", .@item, .@locker, .@id - $@LockerFirst + 1);
+				.@took = callfunc("F_LockerSqlTake", .@item, .@locker, .@id);
 			.@locker -= .@took;
 			.@need -= .@took;
 		}
@@ -87,11 +87,10 @@ function	script	F_Take	{
 	return;
 }
 
-// F_LockerSqlTake(<item>, <amount>, <locker number>): removes up to <amount> plain copies of <item> from the attached
-// player's bought locker table locker<number>, or from the Gear Locker's with number 0. It must not be the locker in
-// memory. Returns how many it removed.
+// F_LockerSqlTake(<item>, <amount>, <storage id>): removes up to <amount> plain copies of <item> from one of the attached
+// player's lockers, in the database. It must not be the locker in memory. Returns how many it removed.
 function	script	F_LockerSqlTake	{
-	.@table$ = getarg(2) ? "`locker" + getarg(2) + "`" : "`gear_locker`";
+	.@table$ = "`" + callfunc("F_LockerTable", getarg(2)) + "`";
 	.@n = query_sql("SELECT `id`, `amount` FROM " + .@table$ + " WHERE `account_id` = " + getcharid(3)
 		+ " AND `nameid` = " + getarg(0) + " AND `refine` = 0 AND `attribute` = 0 AND `card0` = 0 AND `card1` = 0"
 		+ " AND `card2` = 0 AND `card3` = 0 AND `option_id0` = 0", .@row, .@amount);

@@ -258,9 +258,7 @@ export function holdingPlaces(holdings: ItemHolding[]) {
   const places = holdings.map((h) => {
     const amount = count(h.amount);
     if (h.place === "storage") return html`${amount} in Kafra storage`;
-    if (h.place === "locker") {
-      return h.locker ? html`${amount} in your locker "${h.locker}"` : html`${amount} in the Gear Locker`;
-    }
+    if (h.place === "locker") return html`${amount} in your locker "${h.locker}"`;
     if (h.place === "cart") return html`${amount} in ${h.character}'s cart`;
     return html`${amount} on ${h.character}${h.equipped ? ` (${count(h.equipped)} equipped)` : ""}`;
   });

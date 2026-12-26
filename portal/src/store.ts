@@ -266,9 +266,9 @@ export interface Sale {
 export interface ItemHolding {
   itemId: number;
   place: "storage" | "locker" | "inventory" | "cart";
-  /** The locker's storage id (4 for the Gear Locker, 5 to 9 for a bought locker, 10 for the Garden Chest) when `place` is "locker", else 0. */
+  /** The locker's storage id (4 to 9, or 10 for the Garden Chest) when `place` is "locker", else 0. */
   tab: number;
-  /** A bought locker's name, when `place` is "locker". */
+  /** The locker's name, when `place` is "locker". */
   locker?: string;
   /** The character holding it, in an inventory or a cart; else null. */
   character: string | null;
@@ -277,8 +277,8 @@ export interface ItemHolding {
   equipped: number;
 }
 
-/** A locker the account bought (npc/custom/lockers.txt): its storage id (5 to 9), name and slots, and the kinds of
- * item Quick Stash puts in it, a bit for each of LOCKER_KINDS. */
+/** One of an account's lockers (npc/custom/lockers.txt): its storage id (4 to 9), name and slots, and the kinds of item
+ * Quick Stash puts in it, a bit for each of LOCKER_KINDS. */
 export interface Locker {
   id: number;
   name: string;
@@ -381,10 +381,10 @@ export interface Store {
   refineFails(uniqueIds: string[]): Promise<Map<string, number>>;
   /** The highest gear step the account has re-forged to, by kind of slot (#ReforgeBest, as gearKind numbers them). */
   accountReforged(accountId: number): Promise<number[]>;
-  /** The items in one of the account's storages, by the game's storage id: 0 (the default) for Kafra storage, 4 for
-   * the Gear Locker and 5 to 9 for the bought lockers. */
+  /** The items in one of the account's storages, by the game's storage id: 0 (the default) for Kafra storage and 4 to 9
+   * for the lockers. */
   storageItems(accountId: number, storage?: number): Promise<ItemStack[]>;
-  /** The lockers the account bought, by storage id. */
+  /** The account's lockers, by storage id: the one every account starts with, then those it bought. */
   accountLockers(accountId: number): Promise<Locker[]>;
   /** A character's Restock list, by item ID, if the character is the account's; else none. */
   restockList(accountId: number, charId: number): Promise<RestockEntry[]>;

@@ -394,7 +394,7 @@ function	script	F_FindCopies	{
 	deletearray @CopyFrom$;
 	deletearray @CopyKey;
 	@Copies = 0;
-	if (lockercountitem(60006, 4) == -2)
+	if (lockercountitem(60006, $@LockerFirst) == -2)
 		return -1;
 	getinventorylist;
 	callsub S_Listed, "bag", "your bag";
@@ -402,15 +402,13 @@ function	script	F_FindCopies	{
 	callsub S_Listed, "-1", "your cart";
 	getstoredlist 0;
 	callsub S_Listed, "0", "Kafra storage";
-	for (.@place = 4; .@place <= $@LockerLast; .@place++) {
-		.@where$ = callfunc("F_LockerName", .@place);
+	for (.@place = $@LockerFirst; .@place <= $@LockerLast; .@place++) {
+		.@where$ = getd("#LockerName" + .@place + "$");
 		if (lockercountitem(60006, .@place) >= 0) {
 			getstoredlist .@place;
 			callsub S_Listed, "" + .@place, .@where$;
-		} else if (.@place == 4 || getd("#LockerSlots" + .@place)) {
-			.@table$ = .@place == 4 ? "gear_locker" : "locker" + (.@place - $@LockerFirst + 1);
-			callsub S_Saved, .@table$, "`account_id` = " + getcharid(3), .@where$;
-		}
+		} else if (getd("#LockerSlots" + .@place))
+			callsub S_Saved, callfunc("F_LockerTable", .@place), "`account_id` = " + getcharid(3), .@where$;
 	}
 	.@others = query_sql("SELECT `char_id`, `name` FROM `char` WHERE `account_id` = " + getcharid(3) + " AND `char_id` <> "
 		+ getcharid(0) + " AND `online` = 0 ORDER BY `char_num`", .@char, .@name$);
