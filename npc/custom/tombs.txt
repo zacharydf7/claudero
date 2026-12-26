@@ -161,6 +161,8 @@ OnInit:
 	setarray .Cost31782, 60734, 25;	// Overseer
 	// First Drafts (a6_draft): Eraser Crumb
 	setarray .Cost31791, 60737, 25;	// Master Copy
+	// The Gnawed Heart (a6_gnawed): Root Bulb
+	setarray .Cost31799, 60739, 40;	// Gnawer
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

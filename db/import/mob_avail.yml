@@ -1781,3 +1781,19 @@ Body:
     Sprite: EP19_MD_JUNCEA
   - Mob: A6_CARBON_COPY
     Sprite: EP19_MD_JUNCEA
+  - Mob: A6_NIBBLER
+    Sprite: EP20_ICEBEAR
+  - Mob: A6_SWALLOW
+    Sprite: EP19_LIMACINA
+  - Mob: A6_RINDBACK
+    Sprite: EP19_DOLLOCARIS
+  - Mob: A6_AFTERTASTE
+    Sprite: EP21_YOSCOPUS_B
+  - Mob: A6_GAP
+    Sprite: EP21_YORMI_B
+  - Mob: A6_BELLYACHE
+    Sprite: EP21_YOR_TAN
+  - Mob: A6_GNAWER
+    Sprite: EP20_BOSS_CLANER
+  - Mob: A6_CRUMB
+    Sprite: EP19_ICE_GANGU

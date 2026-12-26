@@ -4217,4 +4217,8 @@ a6_draft.rsw#bl_depth1.rsw#
 a6_draft.gat#bl_depth1.gat#
 a6_draft.gnd#bl_depth1.gnd#
 유저인터페이스\map\a6_draft.bmp#유저인터페이스\map\bl_depth1.bmp#
+a6_gnawed.rsw#jor_sanct.rsw#
+a6_gnawed.gat#jor_sanct.gat#
+a6_gnawed.gnd#jor_sanct.gnd#
+유저인터페이스\map\a6_gnawed.bmp#유저인터페이스\map\jor_sanct.bmp#
 // --- End of custom maps ---

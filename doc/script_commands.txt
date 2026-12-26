@@ -8338,6 +8338,18 @@ Example:
 
 ---------------------------------------
 
+*groundunit "<NPC name>"{,<unit>};
+
+Draws four of a skill's ground unit (a UNT_ constant) around an NPC, one cell out on the diagonals, for everybody who sees
+that spot. They're only a picture: they do nothing to whoever stands on them, a click goes through them, and no skill can
+clear them. The next call for the same NPC replaces them, and a call with only the NPC's name takes them away.
+
+Example:
+
+	groundunit "Pit#x", UNT_MANHOLE;	// a hole of five by five cells
+
+---------------------------------------
+
 =====================
 |6.- Other commands.|
 =====================

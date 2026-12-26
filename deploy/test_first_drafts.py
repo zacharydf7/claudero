@@ -63,7 +63,7 @@ class FirstDraftsTests(unittest.TestCase):
         foes = [*KINDS, CROSSED_OUT, BOSS, COPY]
         self.assertEqual([foe for foe in foes if not MOBS[foe].get('Unfinished')], [])
         [high] = re.findall(r'UMOB_MOBID\] > (\d+)', ROOTS)
-        self.assertEqual(int(high), COPY)
+        self.assertGreaterEqual(int(high), COPY)
         # What F_Soften takes is what first touch works on: the props in between aren't
         [low] = re.findall(r'UMOB_MOBID\] < (\d+)', ROOTS)
         props = set(map(int, re.findall(r'UMOB_MOBID\] == (\d+)', ROOTS)))

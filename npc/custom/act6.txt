@@ -2,7 +2,7 @@
 //= The region for fourth classes (levels 200 to 215, #276): what the Allfather started and never finished, beside the
 //= world. The hole in the Forge's Heart (forges_heart.txt) leads to its hub, Selvage. Here are the hub's services, the
 //= warps, waypoints and spawns; the maps' own scripts are in loose_roots.txt, two_vales.txt,
-//= raising_ground.txt and first_drafts.txt.
+//= raising_ground.txt, first_drafts.txt and gnawed_heart.txt.
 //============================================================
 a6_camp	mapflag	town
 a6_camp	mapflag	autotrade
@@ -13,6 +13,7 @@ a6_vale1	mapflag	loadevent
 a6_vale2	mapflag	loadevent
 a6_ground	mapflag	loadevent
 a6_draft	mapflag	loadevent
+a6_gnawed	mapflag	loadevent
 
 //===== The Loose Roots ======================================
 // Levels 200 to 205: three bundles of root over nothing, between the ledge you come in on and the one where Stitchbeak
@@ -628,22 +629,217 @@ a6_draft,56,148,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,272,122,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,180,178,0,0	boss_monster	Master Copy	31791,1,3600000
 
+//===== The Gnawed Heart =====================================
+// Levels 212 to 215: a long nave from the south, and tunnels that loop back to it. Nibblers in the nave, Swallows in
+// the east, Rindbacks in the west and Aftertastes in the north. Gaps are everywhere, with a Bellyache here and there.
+// Nothing spawns where you arrive, or in the hall in the north, which is the Gnawer's.
+a6_gnawed,153,173,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,138,71,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,138,123,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,169,213,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,131,208,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,166,83,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,163,129,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,135,150,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,130,185,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,144,99,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,150,208,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,164,148,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,162,109,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,159,189,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,137,170,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,149,85,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,146,187,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,152,157,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,150,124,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,154,144,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,164,199,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,163,119,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,162,73,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,130,195,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,121,198,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,93,74,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,44,154,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,101,143,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,38,107,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,85,186,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,127,84,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,93,110,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,59,75,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,66,105,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,75,155,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,123,126,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,242,127,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,183,197,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,175,127,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,236,186,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,211,85,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,198,160,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,179,86,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,212,122,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,238,158,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,264,159,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,175,150,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,217,152,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,196,105,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,183,197,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,264,159,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,209,151,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,253,115,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,175,150,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,236,186,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,238,148,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,223,125,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,175,127,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,203,179,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,211,85,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,179,86,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,191,124,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,188,153,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,200,192,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,173,185,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,226,145,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,242,127,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,209,167,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,212,122,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,186,96,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,254,155,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,238,158,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,38,107,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,110,201,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,127,84,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,101,143,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,44,154,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,81,86,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,80,175,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,83,114,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,114,119,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,59,75,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,60,114,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,33,128,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,122,151,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,102,76,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,75,155,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,50,137,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,61,166,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,54,100,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,96,194,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,121,188,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,101,111,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,89,152,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,94,132,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,85,186,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,111,151,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,104,121,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,150,224,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,27,267,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,93,277,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,59,262,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,179,255,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,179,206,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,123,207,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,125,250,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,39,244,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,126,225,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,168,223,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,75,273,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,28,255,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,140,215,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,93,185,5,5	monster	Aftertaste	31796,1,5000,3000
+a6_gnawed,93,74,5,5	monster	Aftertaste	31796,1,5000,3000
+a6_gnawed,33,128,5,5	monster	Aftertaste	31796,1,5000,3000
+a6_gnawed,94,132,5,5	monster	Aftertaste	31796,1,5000,3000
+a6_gnawed,127,84,5,5	monster	Aftertaste	31796,1,5000,3000
+a6_gnawed,59,75,5,5	monster	Aftertaste	31796,1,5000,3000
+a6_gnawed,200,192,5,5	monster	Aftertaste	31796,1,5000,3000
+a6_gnawed,211,85,5,5	monster	Aftertaste	31796,1,5000,3000
+a6_gnawed,264,159,5,5	monster	Aftertaste	31796,1,5000,3000
+a6_gnawed,213,143,5,5	monster	Aftertaste	31796,1,5000,3000
+a6_gnawed,253,115,5,5	monster	Aftertaste	31796,1,5000,3000
+a6_gnawed,175,150,5,5	monster	Aftertaste	31796,1,5000,3000
+a6_gnawed,42,138,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,264,159,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,83,278,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,154,134,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,179,255,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,110,201,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,59,75,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,138,71,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,191,196,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,211,85,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,27,267,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,101,143,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,213,143,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,125,250,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,150,208,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,253,115,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,102,76,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,153,173,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,93,110,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,179,86,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,46,106,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,80,175,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,183,130,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,236,186,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,144,99,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,54,254,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,238,158,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,126,225,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,209,167,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,206,113,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,123,126,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,81,86,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,188,153,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,122,151,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,56,158,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,103,277,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,130,185,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,233,124,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,75,155,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,169,213,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,66,105,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,187,104,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,162,109,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,173,185,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,119,80,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,131,208,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,162,73,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,161,157,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,150,224,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,75,263,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,138,123,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,39,244,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,150,224,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,27,267,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,93,277,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,61,166,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,93,74,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,122,151,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,246,147,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,173,185,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,179,86,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,143,160,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,138,71,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,150,274,0,0	boss_monster	Gnawer	31799,1,7200000,600000
+
 //===== Areas ================================================
 // The Unmade's areas and waypoints, for the area banners and waypoints in acts.txt, where it's act 6.
 -	script	The Unmade	-1,{
 	end;
 
 OnInit:
-	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft";
+	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
+		"a6_gnawed";
 	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale", "The Raising Ground",
-		"First Drafts";
-	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210;
-	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214;
+		"First Drafts", "The Gnawed Heart";
+	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212;
+	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215;
 	// Every area opens for a character with Outward (forges_heart.txt).
-	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601;
-	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft";
-	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132;
-	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65;
+	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601;
+	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
+		"a6_gnawed";
+	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150;
+	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54;
 	end;
 }
 
@@ -655,11 +851,13 @@ a6_vale1,160,28,4	duplicate(Waypoint)	Waypoint#502	1_JOURNEY_STONE_D,3,3
 a6_vale2,160,28,4	duplicate(Waypoint)	Waypoint#503	1_JOURNEY_STONE_D,3,3
 a6_ground,41,213,4	duplicate(Waypoint)	Waypoint#504	1_JOURNEY_STONE_D,3,3
 a6_draft,139,68,4	duplicate(Waypoint)	Waypoint#505	1_JOURNEY_STONE_D,3,3
+a6_gnawed,141,56,4	duplicate(Waypoint)	Waypoint#506	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // South of Selvage, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots, and from
 // their southeast, the Day Vale, which leads on to the Raising Ground in its northwest, and that to First Drafts
-// through the tunnel in its northeast. The seams between the vales are in two_vales.txt.
+// through the tunnel in its northeast, with the Gnawed Heart under its north. The seams between the vales are in
+// two_vales.txt.
 a6_camp,80,27,0	warp	a6_camp_heart	3,1,a5_heart,168,21
 a6_camp,80,137,0	warp	a6_camp_roots	3,1,a6_roots,60,286
 a6_roots,60,293,0	warp	a6_roots_camp	2,1,a6_camp,80,131
@@ -669,6 +867,8 @@ a6_vale1,24,377,0	warp	a6_vale1_ground	1,1,a6_ground,37,208
 a6_ground,29,208,0	warp	a6_ground_vale1	1,1,a6_vale1,24,371
 a6_ground,303,345,0	warp	a6_ground_draft	1,1,a6_draft,132,65
 a6_draft,132,57,0	warp	a6_draft_ground	1,1,a6_ground,303,335
+a6_draft,180,300,0	warp	a6_draft_gnawed	1,1,a6_gnawed,150,54
+a6_gnawed,150,45,0	warp	a6_gnawed_draft	2,1,a6_draft,180,290
 
 //===== Selvage ==============================================
 // A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine

@@ -11337,7 +11337,7 @@ int32 skill_cell_overlap(block_list *bl, va_list ap)
 	if (unit == nullptr || unit->group == nullptr || (*alive) == 0)
 		return 0;
 
-	if (unit->group->state.guildaura) /* guild auras are not cancelled! */
+	if (unit->group->state.guildaura || unit->group->state.picture) /* guild auras are not cancelled! */
 		return 0;
 
 	switch (skill_id) {
@@ -12339,7 +12339,7 @@ static int32 skill_unit_timer_sub(DBKey key, DBData *data, va_list ap)
 
 	std::shared_ptr<s_skill_unit_group> group = unit->group;
 
-	if (group == nullptr)
+	if (group == nullptr || group->state.picture)
 		return 0;
 
 	// Check for expiration

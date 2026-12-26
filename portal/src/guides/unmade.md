@@ -1,8 +1,8 @@
 # The Unmade
 
 Beyond the world's edge there's more of it, and nobody ever finished it. This is where fourth classes hunt from level
-200. Its camp, Selvage, and its first four areas, the Loose Roots, the Two Vales, the Raising Ground and First Drafts,
-are open now. More comes in later updates, up to level 215.
+200. Its camp, Selvage, and its five areas, the Loose Roots, the Two Vales, the Raising Ground, First Drafts and
+the Gnawed Heart, take you from there to level 215.
 
 You get in from [the Forge's Heart](/guide/forge). Nib sits by the hole she found there, at 170, 18, and once you're
 level 200 and a [fourth class](/guide/fourth), she has found another one. Taking **Outward** from her opens it for that
@@ -164,11 +164,34 @@ every 15 seconds like Stitchbeak.
 - **It crosses out a bridge.** Step onto the other one. From the fourth draft on, it crosses out both, one after the other.
 - **It turns its pen around** from the third draft on, and rubs out everything within 5 cells. Get away from it.
 
+## The Gnawed Heart
+
+Levels 212 to 215, through the door at the north end of First Drafts. Something is eating it. A long nave runs north,
+with tunnels that loop back to it, and everything attacks on sight.
+
+- **Bites:** a spot of floor near you shakes, and three seconds later it's a hole, for two minutes. Standing in one costs
+  4% of your HP and SP a second. Any creature standing there when it opens goes soft for good.
+- **Root Bulbs** drop from everything here. One grows the nearest hole over, within 6 cells, and for 30 seconds that floor
+  heals whoever stands on it.
+
+### The Gnawer
+
+The Unmade's MVP lives in the hall in the north, and comes back about 2 hours after it falls. It starts with 150 RES and
+MRES, and hardens every 15 seconds like Stitchbeak.
+
+- **It eats the hall,** a quarter of it at a time, below three quarters, half, a quarter and a tenth of its HP. That stays
+  eaten until the fight's over, so keep some Root Bulbs for the end.
+- **It opens its mouth,** then bites everything in front of it. Get behind it.
+- **It dives,** and comes up where somebody was standing. Grow the floor there and it chips a tooth: it's soft for 10
+  seconds.
+
+It always drops a Chipped Tooth, which is for the Hatter and for the stall in Selvage.
+
 ## Quests
 
 1. **Outward** (Nib, then Embla): learn what first touch does.
-2. **What Nobody Finished,** the story (Embla). Its first five parts are **The Edge**, **Half**, **Dan**,
-   **Half a Plan** and **The Eraser**.
+2. **What Nobody Finished,** the story (Embla). Its six parts are **The Edge**, **Half**, **Dan**, **Half a Plan**,
+   **The Eraser** and **The Gnawed Heart**, where you decide who moves to Selvage.
 3. **Something in Here** (an egg by the way into the Loose Roots, once you've finished Outward): carry it somewhere and
    see what comes out.
 4. **Spot the Difference** (Embla, once you've finished Half): find twelve things that each appear in only one
@@ -177,7 +200,9 @@ every 15 seconds like Stitchbeak.
    what gets built.
 6. **Room for Improvement** (a worm in a jar in First Drafts, once you've finished Half a Plan): show him how the others
    get arms.
-7. **Wanted: Elites** (Selvage's Bounty Board).
+7. **Picky Eater** (a very thin Nibbler in the northwest of the Gnawed Heart, once you've finished The Eraser): find out
+   what it likes.
+8. **Wanted: Elites** (Selvage's Bounty Board).
 
 The walkthroughs of [Selvage and the Loose Roots](/wiki/unmade), [the Two Vales](/wiki/vales), [the Raising
-Ground](/wiki/ground) and [First Drafts](/wiki/drafts) take you through all of them.
+Ground](/wiki/ground), [First Drafts](/wiki/drafts) and [the Gnawed Heart](/wiki/gnawed) take you through all of them.

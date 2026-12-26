@@ -346,7 +346,6 @@ function	script	F_SpotMarks	{
 function	script	F_Lesser	{
 	getunitdata getarg(0), .@mob;
 	.@hp = .@mob[UMOB_MAXHP] * getarg(1) / 100;
-	// HP before Max HP: lowering Max HP doesn't take HP away.
 	setunitdata getarg(0), UMOB_HP, .@hp;
 	setunitdata getarg(0), UMOB_MAXHP, .@hp;
 	setunitdata getarg(0), UMOB_EXPRATE, 0;

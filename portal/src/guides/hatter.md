@@ -118,6 +118,9 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 - **Safety Helmet:** 40 Cut Stone, 40 Loose Nail and 3 Plumb Bob, plus 500,000 zeny. Its materials drop on the Raising
   Ground, the last one from the Overseer, and the Hatter offers it once you've finished **What Nobody Finished: Half a
   Plan**.
+- **Well-Chewed Pencil:** 60 Root Bulb, 10 Fair Page and 2 Chipped Tooth, plus 550,000 zeny. Bulbs drop in the Gnawed
+  Heart, pages in First Drafts and teeth from the Gnawer, and the Hatter offers it once you've finished **What Nobody
+  Finished: The Gnawed Heart**. It goes in your mouth, so it leaves room for another hat.
 
 ## Costumes
 

@@ -1527,3 +1527,12 @@ Body:
     Script: |
       bonus bAllStats,3;
       bonus bDelayrate,-4;
+  - Combos:
+      - Combo:
+          - Nibbler_Card
+          - Swallow_Card
+          - Aftertaste_Card
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;

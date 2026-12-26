@@ -1797,4 +1797,5 @@ a6_vale1.rsw#The Day Vale#
 a6_vale2.rsw#The Dusk Vale#
 a6_ground.rsw#The Raising Ground#
 a6_draft.rsw#First Drafts#
+a6_gnawed.rsw#The Gnawed Heart#
 // --- End of custom maps ---

@@ -412,6 +412,7 @@ struct s_skill_unit_group {
 		unsigned ammo_consume : 1; // Need to consume ammo
 		unsigned song_dance : 2; //0x1 Song/Dance, 0x2 Ensemble
 		unsigned guildaura : 1; // Guild Aura
+		unsigned picture : 1; // Custom: only a drawing on the floor (groundunit)
 	} state;
 
 	~s_skill_unit_group() {

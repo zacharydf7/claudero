@@ -1095,6 +1095,8 @@ Body:
     Title: "What Nobody Finished: Half a Plan"
   - Id: 90606
     Title: "What Nobody Finished: The Eraser"
+  - Id: 90607
+    Title: "What Nobody Finished: The Gnawed Heart"
   - Id: 99001
     Title: Something in Here
   - Id: 99002
@@ -1103,6 +1105,8 @@ Body:
     Title: The Blank Half
   - Id: 99004
     Title: Room for Improvement
+  - Id: 99006
+    Title: Picky Eater
   - Id: 99005
     Title: "Wanted: Elites"
   - Id: 90101
@@ -1337,6 +1341,8 @@ Body:
     Title: "Hat: Octopus Hat"
   - Id: 96065
     Title: "Hat: Valkyrie Feather Band"
+  - Id: 96070
+    Title: "Hat: Well-Chewed Pencil"
   - Id: 96069
     Title: "Hat: Safety Helmet"
   - Id: 96068

@@ -1435,13 +1435,14 @@ int32 status_set_maxhp(block_list *bl, uint32 maxhp, int32 flag)
 	if (maxhp == status->max_hp)
 		return 0;
 
-	heal = maxhp - status->max_hp;
+	// Custom: the unsigned difference healed billions when Max HP went down. Now HP is only cut to the new Max HP (#276).
+	heal = static_cast<int64>(maxhp) - status->max_hp;
 	status->max_hp = maxhp;
 
 	if (heal > 0)
 		status_heal(bl, heal, 0, 1|flag);
-	else
-		status_zap(bl, -heal, 0);
+	else if (status->hp > maxhp)
+		status_zap(bl, status->hp - maxhp, 0);
 
 	return maxhp;
 }

@@ -374,6 +374,7 @@ a6_vale2,1,1,0	duplicate(#twmark00)	#twmark12	HIDDEN_NPC
 // By day he's cheerful, and missing things (90603). Four traces around the vale say why: somebody else lives here, in
 // the evenings. A6Traces has a bit for each trace, and .Met once he has asked about them.
 a6_vale1,148,40,4	script	Half#tv	4_M_04,{
+	callfunc "F_HeartAsk", 1;	// gnawed_heart.txt
 	mes "[Half]";
 	switch (checkquest(90603)) {
 	case -1:
@@ -470,11 +471,15 @@ OnInit:
 	.Met = 16;
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90603) == 1 && (A6Traces < 16 || A6Traces == 31)";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90603) == 2 && checkquest(90604) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "(A6Heart == 0 || A6Heart == 2) && checkquest(90607) == 1";
 	end;
 
 OnPCLoadMapEvent:
 	if (strcharinfo(3) == "a6_vale1")
 		callfunc "F_TraceMarks";
+	// After The Gnawed Heart they've moved to Selvage
+	if (compare(strcharinfo(3), "a6_vale") && checkquest(90607) == 2)
+		cloakonnpcself strcharinfo(3) == "a6_vale1" ? "Half#tv" : "Dan#tv";
 	end;
 }
 
@@ -526,6 +531,7 @@ function	script	F_TraceMarks	{
 // dusk, and together they give the name that the two of them share. A6Stones has a bit for each half read (0 to 2 by
 // day, 3 to 5 at dusk), and .Met once he has asked. A stone's whole sentence goes into the quest log (97068 to 97070).
 a6_vale2,148,40,4	script	Dan#tv	4_M_NFMAN,{
+	callfunc "F_HeartAsk", 2;	// gnawed_heart.txt
 	mes "[Dan]";
 	if (checkquest(90604) == 2) {
 		mes "I sleep better, I think. I've never been sure what I do when I'm not here. Now I know I'm having " +
@@ -612,6 +618,7 @@ S_Meet:
 OnInit:
 	.Met = 64;
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90604) == 1 && (A6Stones < 64 || A6Stones == 127)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "A6Heart < 2 && checkquest(90607) == 1";
 	end;
 }
 

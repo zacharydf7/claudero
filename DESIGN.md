@@ -1012,6 +1012,11 @@ to the next, so a new player always knows where to go and never has to look up a
 - First Drafts (#276, first_drafts.txt) keeps a draft for each of its five kinds ($@DraftAt), raised by kills
   (F_DraftKill). DraftWork gives every unhurt creature of the kind its draft's level, HP, ATK, rates and look, since a
   respawn sets HP, ATK and rates back but not the level and look. The Master Copy's draft ($MasterDraft) is saved, one for everybody.
+- The Gnawed Heart (#276, gnawed_heart.txt) has 114 hidden #bite NPCs, 46 in its tunnels and 68 across the Gnawer's hall.
+  $@BiteIs has each one's state (BiteWork, F_BiteSet), and groundunit, a script command of ours, draws a hole or a grown
+  floor over one, a picture that nobody can click, hit or cancel. F_FloorAt says what somebody stands on. An eaten quarter
+  of the hall ($@HallEaten) is a hole from wall to wall, whatever its tiles look like. #A6Halfdan is which ending an
+  account picked, and F_SelvageGrows shows who that brings to the camp.
 - Every act map but Selvage is a clone of an official map with its own name, monsters and NPCs, so official content stays
   where it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

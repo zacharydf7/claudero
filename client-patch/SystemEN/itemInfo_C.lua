@@ -1316,6 +1316,28 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60739] = {
+		unidentifiedDisplayName = "Root Bulb",
+		unidentifiedResourceName = "가시나무씨앗",
+		unidentifiedDescriptionName = { "Drop it, and it's a root before it lands. Everything in the Gnawed Heart has been hiding some.", "Use it within 6 cells of a hole there. The floor grows back, and for 30 seconds it heals whoever stands on it.", "Weight:^009900 0.1^000000" },
+		identifiedDisplayName = "Root Bulb",
+		identifiedResourceName = "가시나무씨앗",
+		identifiedDescriptionName = { "Drop it, and it's a root before it lands. Everything in the Gnawed Heart has been hiding some.", "Use it within 6 cells of a hole there. The floor grows back, and for 30 seconds it heals whoever stands on it.", "Weight:^009900 0.1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60740] = {
+		unidentifiedDisplayName = "Chipped Tooth",
+		unidentifiedResourceName = "오우거의이빨",
+		unidentifiedDescriptionName = { "It broke on something that had just grown. From the Gnawer, who has plenty more.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Chipped Tooth",
+		identifiedResourceName = "오우거의이빨",
+		identifiedDescriptionName = { "It broke on something that had just grown. From the Gnawer, who has plenty more.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60738] = {
 		unidentifiedDisplayName = "Fair Page",
 		unidentifiedResourceName = "나사",
@@ -18669,6 +18691,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "The crucible of the Unlit Forge made it. It fits you. It would fit anybody.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Middle, Lower^000000", "Weight:^009900 0^000000" },
 		slotCount = 0,
 		ClassNum = 79,
+		costume = true
+	},
+	[60741] = {
+		unidentifiedDisplayName = "Costume Well-Chewed Pencil",
+		unidentifiedResourceName = "입에무는연필",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Well-Chewed Pencil.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Lower^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Well-Chewed Pencil",
+		identifiedResourceName = "입에무는연필",
+		identifiedDescriptionName = { "A costume the Hatter made from a Well-Chewed Pencil.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Lower^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 555,
 		costume = true
 	},
 	[60736] = {
@@ -54727,6 +54760,83 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[73390] = {
+		unidentifiedDisplayName = "Foil Nibbler Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max SP +6%", "After-cast delay -4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Nibbler Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max SP +6%", "After-cast delay -4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73391] = {
+		unidentifiedDisplayName = "Foil Swallow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +18", "Damage taken from Water attacks -12%", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Swallow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +18", "Damage taken from Water attacks -12%", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73392] = {
+		unidentifiedDisplayName = "Foil Rindback Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +96", "RES +35", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rindback Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +96", "RES +35", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73393] = {
+		unidentifiedDisplayName = "Foil Aftertaste Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "MATK +36", "Ignores 6% of MRES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Aftertaste Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "MATK +36", "Ignores 6% of MRES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73394] = {
+		unidentifiedDisplayName = "Foil Gap Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from melee attacks -7%", "Damage taken from ranged attacks -7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gap Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from melee attacks -7%", "Damage taken from ranged attacks -7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73395] = {
+		unidentifiedDisplayName = "Foil Bellyache Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +9%", "VIT +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bellyache Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +9%", "VIT +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73396] = {
+		unidentifiedDisplayName = "Foil Gnawer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Ignores 12% of RES", "Ignores 12% of MRES", "Physical damage against bosses +7%", "Magic damage against bosses +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gnawer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Ignores 12% of RES", "Ignores 12% of MRES", "Physical damage against bosses +7%", "Magic damage against bosses +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -69420,6 +69530,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[83390] = {
+		unidentifiedDisplayName = "Elite Nibbler Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max SP +7%", "After-cast delay -5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Nibbler Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max SP +7%", "After-cast delay -5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83391] = {
+		unidentifiedDisplayName = "Elite Swallow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +21", "Damage taken from Water attacks -14%", "Max HP +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Swallow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +21", "Damage taken from Water attacks -14%", "Max HP +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83392] = {
+		unidentifiedDisplayName = "Elite Rindback Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +112", "RES +35", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Rindback Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +112", "RES +35", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83393] = {
+		unidentifiedDisplayName = "Elite Aftertaste Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "MATK +42", "Ignores 6% of MRES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Aftertaste Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "MATK +42", "Ignores 6% of MRES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83394] = {
+		unidentifiedDisplayName = "Elite Gap Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from melee attacks -8%", "Damage taken from ranged attacks -8%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Gap Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from melee attacks -8%", "Damage taken from ranged attacks -8%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83395] = {
+		unidentifiedDisplayName = "Elite Bellyache Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +11%", "VIT +11", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Bellyache Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +11%", "VIT +11", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -72634,6 +72810,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[62125] = {
+		unidentifiedDisplayName = "The Gnawed Heart Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from The Gnawed Heart with one card still tucked inside.", "Opens into a random regular card from the Gnawed Heart set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Gnawed Heart Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from The Gnawed Heart with one card still tucked inside.", "Opens into a random regular card from the Gnawed Heart set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of card albums.
 }
 
@@ -73812,6 +73999,17 @@ tbl_override = {
 		identifiedDescriptionName = { "The cap of the last nurse to leave Bangungot Hospital, or the first to come back. The Act 1 camp's Hatter can sew one.", "INT +2", "Max SP +5%", "ATK +3%, MATK +3%", "Damage taken from Dark attacks -15%", "When hit, 10% chance to cast Heal Lv 5 on yourself", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 1,
 		ClassNum = 64,
+		costume = false
+	},
+	[5574] = {
+		unidentifiedDisplayName = "Pencil",
+		unidentifiedResourceName = "입에무는연필",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Well-Chewed Pencil",
+		identifiedResourceName = "입에무는연필",
+		identifiedDescriptionName = { "One of Embla's. She says she never does that, and that it was like that when she got it. Selvage's Hatter can fit one to you.", "All stats +2", "ATK and MATK +3%", "After-cast delay -2%", "Class:^6666CC Headgear^000000", "Position:^6666CC Lower^000000", "Weight:^009900 10^000000", "Required level:^009900 200^000000" },
+		slotCount = 0,
+		ClassNum = 555,
 		costume = false
 	},
 	[5009] = {
@@ -77391,6 +77589,83 @@ tbl_override = {
 		identifiedDisplayName = "Crossed Out Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "Critical damage +8%", "CRIT +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63390] = {
+		unidentifiedDisplayName = "Nibbler Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max SP +5%", "After-cast delay -3%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Nibbler Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max SP +5%", "After-cast delay -3%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63391] = {
+		unidentifiedDisplayName = "Swallow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +15", "Damage taken from Water attacks -10%", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Swallow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +15", "Damage taken from Water attacks -10%", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63392] = {
+		unidentifiedDisplayName = "Rindback Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +80", "RES +35", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Rindback Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +80", "RES +35", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63393] = {
+		unidentifiedDisplayName = "Aftertaste Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "MATK +30", "Ignores 6% of MRES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Aftertaste Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "MATK +30", "Ignores 6% of MRES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63394] = {
+		unidentifiedDisplayName = "Gap Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from melee attacks -6%", "Damage taken from ranged attacks -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gap Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from melee attacks -6%", "Damage taken from ranged attacks -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63395] = {
+		unidentifiedDisplayName = "Bellyache Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "VIT +8", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Bellyache Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "VIT +8", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63396] = {
+		unidentifiedDisplayName = "Gnawer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Ignores 12% of RES", "Ignores 12% of MRES", "Physical damage against bosses +6%", "Magic damage against bosses +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gnawer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Ignores 12% of RES", "Ignores 12% of MRES", "Physical damage against bosses +6%", "Magic damage against bosses +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false

@@ -27569,6 +27569,328 @@ Body:
     DamageMotion: 360
     Unfinished: true
     Ai: 13
+  # The Gnawed Heart's (npc/custom/gnawed_heart.txt, #276), level 212 to 215: what's left of whatever was finished here. The
+  # Gnawer is the region's MVP, and Crumbs come away from the floor it eats.
+  - Id: 31793
+    AegisName: A6_NIBBLER
+    Name: Nibbler
+    Level: 212
+    Hp: 4000000
+    BaseExp: 222000
+    JobExp: 286380
+    Attack: 5100
+    Attack2: 460
+    Defense: 640
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 222
+    Agi: 222
+    Vit: 132
+    Int: 84
+    Dex: 264
+    Luk: 102
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 130
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Root_Bulb
+        Rate: 2000
+      - Item: Nibbler_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31794
+    AegisName: A6_SWALLOW
+    Name: Swallow
+    Level: 213
+    Hp: 4600000
+    BaseExp: 248000
+    JobExp: 319920
+    Attack: 5250
+    Attack2: 480
+    Defense: 650
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 206
+    Agi: 222
+    Vit: 130
+    Int: 95
+    Dex: 264
+    Luk: 95
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 130
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Root_Bulb
+        Rate: 2000
+      - Item: Swallow_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31795
+    AegisName: A6_RINDBACK
+    Name: Rindback
+    Level: 213
+    Hp: 6000000
+    BaseExp: 322000
+    JobExp: 415380
+    Attack: 5650
+    Attack2: 440
+    Defense: 780
+    MagicDefense: 10
+    Resistance: 100
+    MagicResistance: 100
+    Str: 252
+    Agi: 122
+    Vit: 186
+    Int: 68
+    Dex: 264
+    Luk: 72
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1500
+    AttackMotion: 1000
+    ClientAttackMotion: 720
+    DamageMotion: 480
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Root_Bulb
+        Rate: 2000
+      - Item: Rindback_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31796
+    AegisName: A6_AFTERTASTE
+    Name: Aftertaste
+    Level: 214
+    Hp: 4300000
+    BaseExp: 250000
+    JobExp: 322500
+    Attack: 4800
+    Attack2: 2100
+    Defense: 610
+    MagicDefense: 24
+    Resistance: 100
+    MagicResistance: 100
+    Str: 168
+    Agi: 222
+    Vit: 116
+    Int: 212
+    Dex: 264
+    Luk: 98
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Poison
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Unfinished: true
+    Ai: 05
+    Drops:
+      - Item: Root_Bulb
+        Rate: 2000
+      - Item: Aftertaste_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31797
+    AegisName: A6_GAP
+    Name: Gap
+    Level: 214
+    Hp: 4900000
+    BaseExp: 262000
+    JobExp: 337980
+    Attack: 5400
+    Attack2: 480
+    Defense: 660
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 206
+    Agi: 222
+    Vit: 130
+    Int: 95
+    Dex: 264
+    Luk: 95
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Root_Bulb
+        Rate: 2000
+      - Item: Gap_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31798
+    AegisName: A6_BELLYACHE
+    Name: Bellyache
+    Level: 215
+    Hp: 9500000
+    BaseExp: 540000
+    JobExp: 696600
+    Attack: 6000
+    Attack2: 560
+    Defense: 720
+    MagicDefense: 16
+    Resistance: 100
+    MagicResistance: 100
+    Str: 252
+    Agi: 122
+    Vit: 186
+    Int: 68
+    Dex: 264
+    Luk: 72
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1500
+    AttackMotion: 1000
+    ClientAttackMotion: 720
+    DamageMotion: 480
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Root_Bulb
+        Rate: 5000
+      - Item: Bellyache_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31799
+    AegisName: A6_GNAWER
+    Name: Gnawer
+    Level: 215
+    Hp: 600000000
+    BaseExp: 4200000
+    JobExp: 5418000
+    MvpExp: 2100000
+    Attack: 6300
+    Attack2: 2400
+    Defense: 700
+    MagicDefense: 36
+    Resistance: 150
+    MagicResistance: 150
+    Str: 276
+    Agi: 190
+    Vit: 204
+    Int: 196
+    Dex: 258
+    Luk: 120
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Neutral
+    ElementLevel: 4
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Unfinished: true
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    Drops:
+      - Item: Chipped_Tooth
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 5000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 2000
+      - Item: Gnawer_Card
+        Rate: 1
+        StealProtected: true
+    MvpDrops:
+      - Item: Selvage_Tempering_Stone
+        Rate: 6000
+  - Id: 31800
+    AegisName: A6_CRUMB
+    Name: Crumb
+    Level: 213
+    Hp: 1600000
+    Attack: 4300
+    Attack2: 900
+    Defense: 400
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 206
+    Agi: 200
+    Vit: 130
+    Int: 95
+    Dex: 254
+    Luk: 95
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Root_Bulb
+        Rate: 10000
   # The client's looks for those, and for the egg nobody has touched yet: their official entries are empty in db/re.
   - Id: 21522
     AegisName: EP19_CALMARING
@@ -27681,6 +28003,38 @@ Body:
   - Id: 22363
     AegisName: EP21_B_YORTUS_A
     Name: Yortus Bishop
+    Level: 200
+  - Id: 21520
+    AegisName: EP19_LIMACINA
+    Name: Limacina
+    Level: 200
+  - Id: 21525
+    AegisName: EP19_ICE_GANGU
+    Name: Ice Gangu
+    Level: 200
+  - Id: 21545
+    AegisName: EP19_DOLLOCARIS
+    Name: Dollocaris
+    Level: 200
+  - Id: 21971
+    AegisName: EP20_ICEBEAR
+    Name: Ice Bear
+    Level: 200
+  - Id: 21980
+    AegisName: EP20_BOSS_CLANER
+    Name: Sanctuary Cleaning Chief
+    Level: 200
+  - Id: 22354
+    AegisName: EP21_YORMI_B
+    Name: Yormi Guide
+    Level: 200
+  - Id: 22359
+    AegisName: EP21_YOSCOPUS_B
+    Name: Yoscopus
+    Level: 200
+  - Id: 22371
+    AegisName: EP21_YOR_TAN
+    Name: Yor Tan
     Level: 200
   - Id: 21526
     AegisName: EP19_RGAN_A

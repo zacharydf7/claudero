@@ -100,7 +100,7 @@ S_Revise:
 	.@atk = .Atk[getarg(1)] / 100 * (100 + 10 * .@d);
 	setunitdata getarg(0), UMOB_LEVEL, .Level[getarg(1)] + .@d;
 	.@hp = .Hp[getarg(1)] / 100 * (100 + 25 * .@d);
-	setunitdata getarg(0), UMOB_HP, .@hp;	// before Max HP, or a lower one leaves it with billions
+	setunitdata getarg(0), UMOB_HP, .@hp;
 	setunitdata getarg(0), UMOB_MAXHP, .@hp;
 	setunitdata getarg(0), UMOB_ATKMIN, .@atk;
 	setunitdata getarg(0), UMOB_ATKMAX, .@atk * 3 / 2;
@@ -329,7 +329,7 @@ S_Tell:
 	mes "[Margin]";
 	mes "This is for the one who draws. ^777777It's a pot of ink. It's full.^000000 I've only ever used " +
 		"it for dots. She should have it. I'll have it sent to Selvage.";
-	mes "^777777(The story goes on in a later update.)^000000";
+	mes "^777777(Embla in Selvage has the last part of the story.)^000000";
 	close;
 
 // S_Pages: Fair Pages for stones, or for a second one of a card.
@@ -400,7 +400,8 @@ OnInit:
 		63360, 63361, 63362, 63363, 63364, 63365,
 		63367, 63368, 63369, 63370, 63371, 63372, 63373, 63374,
 		63376, 63377, 63378, 63379, 63380, 63381,
-		63383, 63384, 63385, 63386, 63387, 63388;
+		63383, 63384, 63385, 63386, 63387, 63388,
+		63390, 63391, 63392, 63393, 63394, 63395;
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90606) == 1 && !A6Page";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90606) == 1 && A6Notes == 31";
 	end;
@@ -679,7 +680,7 @@ S_Revise:
 	.Draft = getarg(0);
 	.@atk = .Atk / 100 * (92 + 8 * .Draft);
 	.@hp = .Hp / 100 * (88 + 12 * .Draft);
-	setunitdata .Boss, UMOB_HP, .@hp;	// before Max HP, as in DraftWork
+	setunitdata .Boss, UMOB_HP, .@hp;
 	setunitdata .Boss, UMOB_MAXHP, .@hp;
 	setunitdata .Boss, UMOB_ATKMIN, .@atk;
 	setunitdata .Boss, UMOB_ATKMAX, .@atk * 3 / 2;

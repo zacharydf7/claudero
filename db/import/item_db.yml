@@ -1530,6 +1530,13 @@ Body:
       bonus bRes,25;
       bonus bMRes,25;
       bonus bUnbreakableHelm;
+  - Id: 5574
+    EquipLevelMin: 200
+    Script: |
+      bonus bAllStats,2;
+      bonus bAtkRate,3;
+      bonus bMatkRate,3;
+      bonus bDelayrate,-2;
   # Bangungot Hospital's official rewards, which its relics buy (npc/custom/relics.txt, #193), scaled to its level. The
   # boots officially quicken at +12; here at +9, which a player of their level reaches.
   - Id: 2492
@@ -3016,6 +3023,28 @@ Body:
   - Id: 60738
     AegisName: Fair_Page
     Name: Fair Page
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  # The Gnawed Heart (npc/custom/gnawed_heart.txt, #276)
+  - Id: 60739
+    AegisName: Root_Bulb
+    Name: Root Bulb
+    Type: Usable
+    Buy: 500
+    Sell: 250
+    Weight: 1
+    Flags:
+      BuyingStore: true
+    Delay:
+      Duration: 1000
+    Script: |
+      callfunc "F_RootBulb";
+  - Id: 60740
+    AegisName: Chipped_Tooth
+    Name: Chipped Tooth
     Type: Etc
     Buy: 6000
     Weight: 10
@@ -8171,6 +8200,15 @@ Body:
       Costume_Head_Mid: true
     ArmorLevel: 1
     View: 1035
+  - Id: 60741
+    AegisName: C_Chewed_Pencil_Sewn
+    Name: Costume Well-Chewed Pencil
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 555
   - Id: 60736
     AegisName: C_Safety_Helmet_Sewn
     Name: Costume Safety Helmet
@@ -11498,6 +11536,100 @@ Body:
       bonus bAllStats,4;
       bonus bAtkRate,3;
       bonus bMatkRate,3;
+  - Id: 63390
+    AegisName: Nibbler_Card
+    Name: Nibbler Card
+    Type: Card
+    Buy: 84400
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxSPrate,5;
+      bonus bDelayrate,-3;
+  - Id: 63391
+    AegisName: Swallow_Card
+    Name: Swallow Card
+    Type: Card
+    Buy: 84800
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFlee,15;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bMaxHPrate,5;
+  - Id: 63392
+    AegisName: Rindback_Card
+    Name: Rindback Card
+    Type: Card
+    Buy: 85200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,80;
+      bonus bRes,35;
+  - Id: 63393
+    AegisName: Aftertaste_Card
+    Name: Aftertaste Card
+    Type: Card
+    Buy: 85600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMatk,30;
+      bonus2 bIgnoreMResRaceRate,RC_All,6;
+  - Id: 63394
+    AegisName: Gap_Card
+    Name: Gap Card
+    Type: Card
+    Buy: 86000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bNearAtkDef,6;
+      bonus bLongAtkDef,6;
+  - Id: 63395
+    AegisName: Bellyache_Card
+    Name: Bellyache Card
+    Type: Card
+    Buy: 86400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bVit,8;
+  - Id: 63396
+    AegisName: Gnawer_Card
+    Name: Gnawer Card
+    Type: Card
+    Buy: 86800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bIgnoreResRaceRate,RC_All,12;
+      bonus2 bIgnoreMResRaceRate,RC_All,12;
+      bonus2 bAddClass,Class_Boss,6;
+      bonus2 bMagicAddClass,Class_Boss,6;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -109820,6 +109952,114 @@ Body:
       bonus bAllStats,5;
       bonus bAtkRate,4;
       bonus bMatkRate,4;
+  - Id: 73390
+    AegisName: Foil_Nibbler_Card
+    Name: Foil Nibbler Card
+    Original: Nibbler_Card
+    Type: Card
+    Buy: 84400
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxSPrate,6;
+      bonus bDelayrate,-4;
+  - Id: 73391
+    AegisName: Foil_Swallow_Card
+    Name: Foil Swallow Card
+    Original: Swallow_Card
+    Type: Card
+    Buy: 84800
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFlee,18;
+      bonus2 bSubEle,Ele_Water,12;
+      bonus bMaxHPrate,6;
+  - Id: 73392
+    AegisName: Foil_Rindback_Card
+    Name: Foil Rindback Card
+    Original: Rindback_Card
+    Type: Card
+    Buy: 85200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,96;
+      bonus bRes,35;
+  - Id: 73393
+    AegisName: Foil_Aftertaste_Card
+    Name: Foil Aftertaste Card
+    Original: Aftertaste_Card
+    Type: Card
+    Buy: 85600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMatk,36;
+      bonus2 bIgnoreMResRaceRate,RC_All,6;
+  - Id: 73394
+    AegisName: Foil_Gap_Card
+    Name: Foil Gap Card
+    Original: Gap_Card
+    Type: Card
+    Buy: 86000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bNearAtkDef,7;
+      bonus bLongAtkDef,7;
+  - Id: 73395
+    AegisName: Foil_Bellyache_Card
+    Name: Foil Bellyache Card
+    Original: Bellyache_Card
+    Type: Card
+    Buy: 86400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus bVit,9;
+  - Id: 73396
+    AegisName: Foil_Gnawer_Card
+    Name: Foil Gnawer Card
+    Original: Gnawer_Card
+    Type: Card
+    Buy: 86800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bIgnoreResRaceRate,RC_All,12;
+      bonus2 bIgnoreMResRaceRate,RC_All,12;
+      bonus2 bAddClass,Class_Boss,7;
+      bonus2 bMagicAddClass,Class_Boss,7;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -125726,6 +125966,97 @@ Body:
     Script: |
       bonus bCritAtkRate,11;
       bonus bCritical,7;
+  - Id: 83390
+    AegisName: Elite_Nibbler_Card
+    Name: Elite Nibbler Card
+    Original: Nibbler_Card
+    Type: Card
+    Buy: 84400
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSPrate,7;
+      bonus bDelayrate,-5;
+  - Id: 83391
+    AegisName: Elite_Swallow_Card
+    Name: Elite Swallow Card
+    Original: Swallow_Card
+    Type: Card
+    Buy: 84800
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bFlee,21;
+      bonus2 bSubEle,Ele_Water,14;
+      bonus bMaxHPrate,7;
+  - Id: 83392
+    AegisName: Elite_Rindback_Card
+    Name: Elite Rindback Card
+    Original: Rindback_Card
+    Type: Card
+    Buy: 85200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,112;
+      bonus bRes,35;
+  - Id: 83393
+    AegisName: Elite_Aftertaste_Card
+    Name: Elite Aftertaste Card
+    Original: Aftertaste_Card
+    Type: Card
+    Buy: 85600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatk,42;
+      bonus2 bIgnoreMResRaceRate,RC_All,6;
+  - Id: 83394
+    AegisName: Elite_Gap_Card
+    Name: Elite Gap Card
+    Original: Gap_Card
+    Type: Card
+    Buy: 86000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bNearAtkDef,8;
+      bonus bLongAtkDef,8;
+  - Id: 83395
+    AegisName: Elite_Bellyache_Card
+    Name: Elite Bellyache Card
+    Original: Bellyache_Card
+    Type: Card
+    Buy: 86400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus bVit,11;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -129672,6 +130003,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 74;
+  - Id: 62125
+    AegisName: Album_TheGnawedHeart
+    Name: The Gnawed Heart Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 75;
   # End of card albums.
 
 

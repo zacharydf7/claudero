@@ -43,8 +43,9 @@ item on the board.
   a boss with a body in each, three quests and a hat. Then the Raising Ground, where whoever brings three stones to a
   site decides what goes up, with six monsters, a boss who builds, a race, two quests and a hat. Then First Drafts, a hall
   where five kinds of monster come back a draft better the more of them fall, with a boss who does the same from fight to
-  fight, two quests and pages that copy a card. The Gnawed Heart below comes next, then the region's uniques, instances
-  and Waystones past Tier 25.
+  fight, two quests and pages that copy a card. Last, the Gnawed Heart, where the floor gets eaten and roots grow it back,
+  with six monsters, the region's MVP, the end of its story with two endings, a side quest and a hat. The region's
+  uniques, instances and Waystones past Tier 25 come next.
 
 ## Next
 

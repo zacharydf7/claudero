@@ -2456,6 +2456,13 @@ QuestInfoList[90606] = {
 	},
 	Summary = "First Drafts"
 }
+QuestInfoList[90607] = {
+	Title = "What Nobody Finished: The Gnawed Heart",
+	Description = {
+		"The two vales are coming apart. Ask Half in the Day Vale and Dan in the Dusk Vale what Embla should draw, one man or two, and tell her in Selvage. Then go through the door in the north of First Drafts, down to the Gnawed Heart, and beat the Gnawer in its hall in the far north. You can do that alone or in a party. Then talk to what is left of it, and go back to Embla. The last two notes in First Drafts were: \"I've finished! It's all done, and it's good. I've nothing left to throw away. I'd better tell it.\" and \"I didn't tell it.\""
+	},
+	Summary = "The Gnawed Heart"
+}
 QuestInfoList[99001] = {
 	Title = "Something in Here",
 	Description = {
@@ -2483,6 +2490,13 @@ QuestInfoList[99004] = {
 		"Scratch is a worm in a jar, and he wants to see how the others get arms. With him in your pocket, stand still for 4 seconds within 3 cells of a Scribble that nobody has hurt: first on its second draft, then on its third, its fourth and its fifth. They live in the southeast of First Drafts, and the pile there says what draft they are on. Then take him back to where his jar was."
 	},
 	Summary = "First Drafts"
+}
+QuestInfoList[99006] = {
+	Title = "Picky Eater",
+	Description = {
+		"In the room at the far northwest of the Gnawed Heart there is a very thin Nibbler that does not eat floor. It wants one thing that ordinary creatures in the Unmade leave behind. Hold them out to it, one at a time. How it chews tells you whether its food is hard or soft, and what it does next tells you whether it is long, small or flat. It keeps what you give it."
+	},
+	Summary = "The Gnawed Heart"
 }
 QuestInfoList[99005] = {
 	Title = "Wanted: Elites",
@@ -3098,6 +3112,13 @@ QuestInfoList[96066] = {
 		"The Hatter in the Act 5 camp will make you a Gossip Raven for 40 Everfrost Splinter, 20 Updraft Feather, 20 Storm Barley, 20 Bronze Nail, 20 Star Ash and 350,000 zeny. Type @hats to see how much of each you have."
 	},
 	Summary = "Act 5"
+}
+QuestInfoList[96070] = {
+	Title = "Hat: Well-Chewed Pencil",
+	Description = {
+		"The Hatter in Selvage will make you a Well-Chewed Pencil for 60 Root Bulb, 10 Fair Page, 2 Chipped Tooth and 550,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Unmade"
 }
 QuestInfoList[96069] = {
 	Title = "Hat: Safety Helmet",

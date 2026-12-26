@@ -145,7 +145,8 @@ PLACES = {
     'vales-stone': ('two_vales', 'Milestone#ms3'), 'ground-site': ('raising_ground', 'Site#rg0'),
     'ground-bell': ('raising_ground', 'Bell#rgt'), 'ground-tally': ('raising_ground', 'Tally#rg'),
     'drafts-pile': ('first_drafts', "The Worm's Pile#fd0"), 'drafts-margin': ('first_drafts', 'Margin#fd'),
-    'drafts-jar': ('first_drafts', 'Worm in a Jar#fd')}
+    'drafts-jar': ('first_drafts', 'Worm in a Jar#fd'),
+    'gnawed-small': ('gnawed_heart', 'Something Small#gh'), 'gnawed-picky': ('gnawed_heart', 'Picky Eater#gh')}
 
 
 def pictures():
@@ -167,6 +168,7 @@ def pictures():
     all_of['vales-twain'] = wild('a6_vale1', 248, 204, '21996', 0)
     all_of['ground-overseer'] = wild('a6_ground', 164, 181, '22363', 0)
     all_of['drafts-master'] = wild('a6_draft', 180, 178, '21532', 0)
+    all_of['gnawed-gnawer'] = wild('a6_gnawed', 150, 274, '21980', 0)
     return all_of
 
 

@@ -1162,6 +1162,13 @@ OnInit:
 	callsub S_Card, 63387, 117, 1, 2, 3, 4, 5, 8, 1, 2, 3, 3, 3;	// Tangle Card
 	callsub S_Card, 63388, 20, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5;	// Crossed Out Card
 	callsub S_Card, 63389, 6, 1, 2, 3, 4, 4, 14, 1, 2, 3, 3, 3, 16, 1, 2, 3, 3, 3;	// Master Copy Card
+	callsub S_Card, 63390, 10, 1, 2, 3, 4, 5, 26, -1, -2, -3, -3, -3;	// Nibbler Card
+	callsub S_Card, 63391, 30, 2, 3, 5, 6, 8, 110, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Swallow Card
+	callsub S_Card, 63392, 28, 8, 16, 24, 32, 40;	// Rindback Card
+	callsub S_Card, 63393, 15, 3, 6, 9, 12, 15;	// Aftertaste Card
+	callsub S_Card, 63394, 32, 1, 2, 3, 4, 5, 33, 1, 2, 3, 4, 5;	// Gap Card
+	callsub S_Card, 63395, 8, 1, 2, 3, 4, 5, 2, 1, 2, 3, 4, 5;	// Bellyache Card
+	callsub S_Card, 63396, 121, 1, 2, 3, 4, 5;	// Gnawer Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 145, 150, 300, 450, 600, 750;	// Grave Spore Card

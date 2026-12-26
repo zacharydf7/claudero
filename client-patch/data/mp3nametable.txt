@@ -1944,4 +1944,5 @@ a6_vale1.rsw#bgm\\31.mp3#
 a6_vale2.rsw#bgm\\31.mp3#
 a6_ground.rsw#bgm\\172.mp3#
 a6_draft.rsw#bgm\\183.mp3#
+a6_gnawed.rsw#bgm\\190.mp3#
 // --- End of custom maps ---

@@ -14,7 +14,7 @@
 // boss, hardened or not, for that many seconds, if any. Returns whether it did.
 function	script	F_Soften	{
 	getunitdata getarg(0), .@mob;
-	if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] < 31759 || .@mob[UMOB_MOBID] > 31792 || .@mob[UMOB_TOUCH] == 3)
+	if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] < 31759 || .@mob[UMOB_MOBID] > 31800 || .@mob[UMOB_TOUCH] == 3)
 		return false;
 	if (.@mob[UMOB_MOBID] == 31783 || .@mob[UMOB_MOBID] == 31784)	// the Overseer's horn and kiln, which never harden
 		return false;
@@ -329,7 +329,6 @@ a6_camp,80,98,4	script	Embla#a6	4_EP21_MARISTELLA,{
 	default:
 		mes "Something ate those knots. I keep my maps under my pillow now.";
 	}
-	mes "^777777(The story goes on in a later update.)^000000";
 	close;
 
 S_Meet:
@@ -555,6 +554,7 @@ S_Vales:
 		close;
 	}
 	callsub S_Eraser;
+	callfunc "F_HeartEmbla";	// the last part, in gnawed_heart.txt
 	if (checkquest(90605) == 2 && !rand(3)) {
 		mes "So I've written \"The Raising Ground\" on it. It's what they do, and it's where they do it. ^777777She " +
 			"looks at the gate on the bridge path.^000000 I've closed that twice today.";
@@ -569,8 +569,8 @@ S_Eraser:
 			"hill under it, in ink. ^0000FFNow there's a hole in the paper.^000000";
 		next;
 		mes "[Embla]";
-		mes "I went and looked. There's a hole in the hill as well. It's got ^0000FFtooth marks^000000 all around it. " +
-			"I thought whoever made this place just never finished things. But that crane was finished!";
+		mes "I went and looked. There's a hole in the hill as well. It's got ^0000FFtooth marks^000000 all around " +
+			"it. I thought whoever made this place just never finished things. But that crane was finished!";
 		mes "There's a tunnel in the ^0000FFnortheast of the Raising Ground^000000, and crumbs all the way down it.";
 		mes "^777777(" + callfunc("F_PowerLine", 210, 214) + ")^000000";
 		next;
@@ -588,7 +588,7 @@ S_Eraser:
 			"map. She has put her thumb over it.^000000 Margin's just inside. She'll know where to start.";
 		close;
 	}
-	if (checkquest(90606) == 2 && !rand(2)) {
+	if (checkquest(90607) == 2 && !rand(3)) {
 		mes "An eraser. ^777777She looks at her pencil. There's a small pink one on the end of it.^000000 It isn't " +
 			"its fault. But I've started using the ink.";
 		close;
@@ -602,7 +602,9 @@ OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "(checkquest(90601) == 2 && checkquest(90602) == -1) || " +
 		"(checkquest(90602) == 2 && checkquest(90603) == -1) || " +
 		"(checkquest(90603) == 2 && checkquest(99002) == -1) || " +
-		"(checkquest(90604) == 2 && checkquest(90605) == -1) || (checkquest(90605) == 2 && checkquest(90606) == -1)";
+		"(checkquest(90604) == 2 && checkquest(90605) == -1) || " +
+		"(checkquest(90605) == 2 && checkquest(90606) == -1) || (checkquest(90606) == 2 && checkquest(90607) == -1)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "(A6Heart == 3 || A6Heart == 6) && checkquest(90607) == 1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99002) == 1 && A6Odd == 4095";
 	end;
 }
@@ -898,12 +900,17 @@ a6_camp,77,86,5	duplicate(Chick)	Glimmer#ch4	21970
 // Each part of the story brings something to Selvage, for the accounts that have done it (#UnmadeLegacy): after Outward
 // Brokka comes through the hole, with goods for the market, after The Edge there are lights along the north bridge,
 // after Dan somebody has put up a stall, after Half a Plan the crew has built a gate, and after The Eraser Embla has
-// ink. Scratch moves in after Room for Improvement (first_drafts.txt).
-// F_SelvageGrows shows the attached player what theirs has so far.
+// ink. Scratch moves in after Room for Improvement (first_drafts.txt), and after The Gnawed Heart the Eraser lives
+// under Embla's table, and somebody minds the stall. F_SelvageGrows shows the attached player what theirs has so far.
 function	script	F_SelvageGrows	{
 	for (.@i = 0; .@i < getarraysize($@Grown$); .@i++) {
 		if (#UnmadeLegacy & $@GrownBit[.@i])
 			cloakoffnpcself $@Grown$[.@i];
+	}
+	// Whoever Embla drew has the stall: one man, or Half by day and Dan at night
+	if (#UnmadeLegacy & 1024) {
+		.@day = gettime(DT_HOUR) >= 6 && gettime(DT_HOUR) < 18;
+		cloakoffnpcself #A6Halfdan != 2 ? "Halfdan#gr" : .@day ? "Half#gr" : "Dan#gr";
 	}
 	return;
 }
@@ -926,8 +933,8 @@ OnInit:
 	cloakonnpc;
 	setarray $@Grown$, "Brokka#a6", "Goods#gr0", "Goods#gr1", "Goods#gr2", "#grlight0", "#grlight1", "#grlight2",
 		"#grlight3", "#grlight4", "#grlight5", "Empty Stall#gr", "Gate#gr",
-		"Pot of Ink#gr", "Scratch#gr";
-	setarray $@GrownBit, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 16, 64, 256, 512;
+		"Pot of Ink#gr", "Scratch#gr", "Eraser#gr";
+	setarray $@GrownBit, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 16, 64, 256, 512, 1024;
 	end;
 
 OnPCLoadMapEvent:
@@ -951,29 +958,112 @@ a6_camp,91,97,4	duplicate(Goods)	Goods#gr1	4_WOODBOX
 a6_camp,98,95,4	duplicate(Goods)	Goods#gr2	4_ROPEPILE
 
 a6_camp,69,88,4	script	Empty Stall#gr	4_EP18_WAGON,{
-	mes "^777777There's nobody at it. There are two signs. One says \"OPEN ALL DAY!\", and the other one, " +
-		"underneath, says \"Evenings only. Please close the gate.\"^000000";
-	mes "^777777There's a chalk line down the middle of the counter. On one side it says ^0000FFHALF A " +
-		"SHADOW^777777 (you have " + F_Have(60731) + "). On the other, there are ^0000FF" + .Stones + " " +
-		getitemname(60728) + "s^777777.^000000";
-	if (F_Have(60731) < 1)
-		close;
+	mes "^777777" + (#UnmadeLegacy & 1024 ? "Somebody keeps it very tidy." : "There's nobody at it.") + " There are " +
+		"two signs. One says \"OPEN ALL DAY!\", and the other one, underneath, says \"Evenings only. Please close " +
+		"the gate.\"^000000";
+	mes "^777777There's a chalk line down the middle of the counter. On one side it says ^0000FFHALF A SHADOW, " +
+		.Stones + " STONES^777777 (you have " + F_Have(60731) + ") and ^0000FFTOOTH, " + .ToothStones + " " +
+		"STONES^777777 (you have " + F_Have(60740) + "). On the other, there's a row of " + getitemname(60728) +
+		"s.^000000";
 	next;
-	if (select("Put Half a Shadow down:Leave it") == 2)
+	.@pick = select((F_Have(60731) ? "Put Half a Shadow down" : "") + ":" +
+		(F_Have(60740) ? "Put a Chipped Tooth down" : "") + ":Leave it");
+	if (.@pick == 3)
 		close;
+	.@item = .@pick == 1 ? 60731 : 60740;
+	.@stones = .@pick == 1 ? .Stones : .ToothStones;
 	mes "[Empty Stall]";
-	if (!checkweight(60728, .Stones)) {
+	if (!F_Have(.@item))
+		close;
+	if (!checkweight(60728, .@stones)) {
 		mes "^777777You couldn't carry the stones.^000000";
 		close;
 	}
-	F_Take(60731, 1);
-	getitem 60728, .Stones;
+	F_Take(.@item, 1);
+	getitem 60728, .@stones;
 	mes "^777777You put it down, and look at the signs for a moment. When you look back, it's gone, and the stones " +
 		"are on your side.^000000";
 	close;
 
 OnInit:
 	.Stones = 3;
+	.ToothStones = 6;
+	cloakonnpc;
+	end;
+}
+
+a6_camp,71,86,5	script	Halfdan#gr	4_M_04,{
+	mes "[Halfdan]";
+	switch (rand(4)) {
+	case 0:
+		mes "Good morning! ^777777He thinks about it.^000000 Good evening. I like having both. I say them all day.";
+		break;
+	case 1:
+		mes "I found out who moved the chair. It was me. I've forgiven him.";
+		break;
+	case 2:
+		mes "I've got two hands. I keep passing things from one to the other. ^777777He shows you. It's a " +
+			"stone.^000000";
+		break;
+	default:
+		mes "I remember every morning there's been, and every evening. I've got twice as much to remember as " +
+			"anybody. ^777777He looks pleased, and then a bit tired.^000000";
+	}
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+a6_camp,71,86,5	script	Half#gr	4_M_04,{
+	mes "[Half]";
+	switch (rand(3)) {
+	case 0:
+		mes "Morning! He's left it all so tidy. I'm going to move the chair.";
+		break;
+	case 1:
+		mes "There's half a sandwich here with my name on it. Well, it says ^0000FFHALF^000000. I think it's for me.";
+		break;
+	default:
+		mes "I tried to stay up and meet him. I sat right here. And then it was morning, and somebody had put a " +
+			"blanket on me.";
+	}
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+a6_camp,71,86,5	script	Dan#gr	4_M_NFMAN,{
+	mes "[Dan]";
+	switch (rand(3)) {
+	case 0:
+		mes "Good evening. Would you close the gate, when you've been through it? Thank you. People don't.";
+		break;
+	case 1:
+		mes "He's moved the chair again. ^777777He puts it back. He's nearly smiling.^000000";
+		break;
+	default:
+		mes "He left me a note. It says ^0000FF\"Morning!\"^000000 I've kept it. I'm going to open it again tomorrow.";
+	}
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+a6_camp,82,97,4	script	Eraser#gr	21980,{
+	mes "[Eraser]";
+	mes rand(2) ? "^777777It's lying on a pile of crossed-out bridges. It opens one eye, eats one, and closes it " +
+		"again.^000000" : "^777777It holds very still, and looks at your shoes. You've got a little bit of floor on " +
+		"them.^000000";
+	close;
+
+OnInit:
+	setnpcdisplay strnpcinfo(3), 21980, 1;	// small
 	cloakonnpc;
 	end;
 }

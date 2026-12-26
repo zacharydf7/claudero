@@ -16452,6 +16452,34 @@ BUILDIN_FUNC(movenpc)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+// groundunit "<npc>"{,<unit>}: draws four of a skill's ground unit around an NPC until the next call takes them away.
+// Nothing happens to whoever stands on them, and no skill can clear them.
+BUILDIN_FUNC(groundunit)
+{
+	npc_data* nd = npc_name2id(script_getstr(st, 2));
+
+	if (nd == nullptr || nd->m < 0) {
+		ShowError("buildin_groundunit: NPC '%s' was not found on a map.\n", script_getstr(st, 2));
+		return SCRIPT_CMD_FAILURE;
+	}
+
+	skill_clear_unitgroup(nd);
+	if (!script_hasdata(st, 3))
+		return SCRIPT_CMD_SUCCESS;
+
+	// The skill is only there because a group needs one
+	std::shared_ptr<s_skill_unit_group> group = skill_initunitgroup(nd, 4, SC_MANHOLE, 1, script_getnum(st, 3), -1, -1);
+
+	if (group == nullptr)
+		return SCRIPT_CMD_FAILURE;
+
+	group->bl_flag = BL_NUL;
+	group->state.picture = 1;	// it doesn't run out, and nothing cancels it
+	for (int32 i = 0; i < 4; i++)
+		skill_initunit(group, i, nd->x + (i % 2 ? 1 : -1), nd->y + (i / 2 ? 1 : -1), 0, 0, false, 1, -1);
+	return SCRIPT_CMD_SUCCESS;
+}
+
 /*==========================================
  * message [MouseJstr]
  *------------------------------------------*/
@@ -29038,6 +29066,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(atcommand,"s"), // [MouseJstr]
 	BUILDIN_DEF2(atcommand,"charcommand","s"), // [MouseJstr]
 	BUILDIN_DEF(movenpc,"sii?"), // [MouseJstr]
+	BUILDIN_DEF(groundunit,"s?"),
 	BUILDIN_DEF(message,"ss"), // [MouseJstr]
 	BUILDIN_DEF(npctalk,"s???"), // [Valaris]
 	BUILDIN_DEF(chatmes,"s?"), // [Jey]

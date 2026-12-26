@@ -562,8 +562,8 @@ OnInit:
 	bindatcmd "act", strnpcinfo(3) + "::OnCommand";
 	// How many main and side quests each act has, numbered from 1 (F_MainQuest). deploy/test_act_quests.py checks them
 	// against db/import/quest_db.yml.
-	setarray .Main[1], 12, 4, 4, 4, 4, 6;
-	setarray .Side[1], 120, 70, 75, 16, 30, 5;
+	setarray .Main[1], 12, 4, 4, 4, 4, 7;
+	setarray .Side[1], 120, 70, 75, 16, 30, 6;
 	end;
 
 OnCommand:

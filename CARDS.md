@@ -1107,6 +1107,13 @@ Skyfall, Act 5's areas for third classes (#236), has cards a step above Soulfall
 | Tangle | First Drafts | Garment | Damage taken from Large enemies -10%; Max HP +3% |
 | Crossed Out | First Drafts | Weapon | Critical damage +8%; CRIT +5 |
 | Master Copy | First Drafts | Shield | All stats +4; ATK +3%; MATK +3% |
+| Nibbler | The Gnawed Heart | Accessory | Max SP +5%; After-cast delay -3% |
+| Swallow | The Gnawed Heart | Footgear | FLEE +15; Damage taken from Water attacks -10%; Max HP +5% |
+| Rindback | The Gnawed Heart | Armor | DEF +80; RES +35 |
+| Aftertaste | The Gnawed Heart | Weapon | MATK +30; Ignores 6% of MRES |
+| Gap | The Gnawed Heart | Garment | Damage taken from melee attacks -6%; Damage taken from ranged attacks -6% |
+| Bellyache | The Gnawed Heart | Shield | Max HP +8%; VIT +8 |
+| Gnawer | The Gnawed Heart | Weapon | Ignores 12% of RES; Ignores 12% of MRES; Physical damage against bosses +6%; Magic damage against bosses +6% |
 
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 
@@ -1185,6 +1192,7 @@ cards and the bonus.
 | Both Sides | The Two Vales | Overwound, Flushling, Bruise | ATK and MATK +4%; damage taken from Holy and Shadow attacks -10% |
 | On the Clock | The Raising Ground | Hodman, Plasterer, Shutterer | RES and MRES +40; Max HP +5% |
 | Second Thoughts | First Drafts | Scribble, Doodle, Ditto | All stats +3; after-cast delay -4% |
+| Second Helpings | The Gnawed Heart | Nibbler, Swallow, Aftertaste | Max HP +6%; ATK and MATK +4% |
 
 ## Next
 

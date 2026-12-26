@@ -1,0 +1,823 @@
+//===== EvermoreRO Script ====================================
+//= The Gnawed Heart (a6_gnawed, act6.txt, #276): the last of the Unmade's five maps, where something is eating the
+//= floor.
+//= - Bites: near whoever's walking, a spot of floor shakes, and then it's a hole for two minutes (BiteWork, F_BiteSet).
+//=   Creatures caught on it go soft. A Root Bulb (F_RootBulb) grows the floor back, and that heals for a while.
+//= - The Gnawer, the region's MVP (GnawFight): it eats its hall a quarter at a time.
+//= - The Gnawed Heart (90607), the last part of What Nobody Finished. A6Heart is how far it is: a bit each for having
+//=   heard Half (1) and Dan (2), then 4 with the vales drawn, 5 with the Gnawer beaten and 6 with it told. #A6Halfdan
+//=   is what Embla drew: 1 for one man, 2 for two. Embla, Half and Dan's lines are in F_HeartEmbla and F_HeartAsk.
+//= - Picky Eater (99006): a Nibbler that eats only one thing. A6Picky is which, and A6Tried has a bit for each thing it
+//=   has turned down.
+//============================================================
+
+//===== Bites ================================================
+// The first $@BiteHall of the #bite spots are in the tunnels, and the rest are the Gnawer's hall. $@BiteIs is each
+// one's state: 0 floor, 1 shaking, 2 a hole, 3 grown back. $@BiteTill is when that ends, and $@BiteRest when a spot
+// that has been grown back can be bitten again.
+-	script	BiteWork	-1,{
+OnInit:
+	.Map$ = "a6_gnawed";
+	$@BiteHall = 46;
+	$@BiteMark = 113;
+	.Every = 12;	// seconds between two bites near the same player
+	.Reach = 13;
+	.Warn = 3;
+	.Open = 120;
+	.Cost = 4;
+	.Heal = 3;
+	while (getnpcid(0, "#bite" + .All)) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, "#bite" + .All;
+		$@BiteX[.All] = .@x;
+		$@BiteY[.All] = .@y;
+		.All++;
+	}
+	$@BiteAll = .All;
+	setarray $@HallTo, 136, 151, 166, 999;	// where each quarter of the hall ends
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.@now = gettimetick(2);
+	for (.@k = 0; .@k < .All; .@k++) {
+		if (!$@BiteIs[.@k] || .@now < $@BiteTill[.@k])
+			continue;
+		if ($@BiteIs[.@k] == 1) {
+			callfunc "F_BiteSet", .@k, 2, .Open;
+			callfunc "F_SoftenAt", .Map$, $@BiteX[.@k], $@BiteY[.@k], 2;
+		} else if (.@k >= $@BiteHall && $@HallEaten & 1 << callfunc("F_HallQuarter", $@BiteX[.@k]))
+			callfunc "F_BiteSet", .@k, 2, 86400;	// a grown spot in an eaten quarter doesn't last
+		else
+			callfunc "F_BiteSet", .@k, 0;
+	}
+	if (!getmapusers(.Map$))
+		end;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (Hp)
+			callsub S_Stand;
+		detachrid;
+	}
+	end;
+
+// S_Stand: a second of the attached player on whatever is under them, and maybe a bite near them.
+S_Stand:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@on = callfunc("F_FloorAt", .@x, .@y);
+	if (.@on == 2) {
+		percentheal -.Cost, -.Cost;
+		if (@FloorOn != 2)
+			dispbottom "You're in a hole! It takes " + .Cost + "% of your HP and SP a second.", 0xFFAA66;
+	} else if (.@on == 3) {
+		percentheal .Heal, 1;
+		if (@FloorOn != 3)
+			dispbottom "The new roots heal you.", 0x99DD77;
+	}
+	@FloorOn = .@on;
+	if (++@BiteWait < .Every)
+		return;
+	for (.@k = 0; .@k < $@BiteHall; .@k++) {
+		if ($@BiteIs[.@k] || gettimetick(2) < $@BiteRest[.@k])
+			continue;
+		if (distance(.@x, .@y, $@BiteX[.@k], $@BiteY[.@k]) <= .Reach)
+			.@near[.@found++] = .@k;
+	}
+	if (!.@found)
+		return;
+	@BiteWait = 0;
+	callfunc "F_BiteSet", .@near[rand(.@found)], 1, .Warn;
+	return;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	@FloorOn = @BiteWait = 0;
+	for (.@k = 0; .@k < $@BiteHall; .@k++) {
+		if ($@BiteIs[.@k] == 2)
+			viewpoint 1, $@BiteX[.@k], $@BiteY[.@k], $@BiteMark + .@k, 0xFFFFFF;
+	}
+	end;
+}
+
+// F_BiteSet <spot>, <state>{, <seconds>}: what that spot is now, for everybody to see.
+function	script	F_BiteSet	{
+	.@k = getarg(0);
+	.@npc$ = "#bite" + .@k;
+	$@BiteIs[.@k] = getarg(1);
+	$@BiteTill[.@k] = gettimetick(2) + getarg(2, 0);
+	switch (getarg(1)) {
+	case 0:
+		groundunit .@npc$;
+		break;
+	case 1:
+		specialeffect EF_LOCKON, AREA, .@npc$;
+		break;
+	case 2:
+		groundunit .@npc$, UNT_MANHOLE;
+		specialeffect EF_HEAVENSDRIVE, AREA, .@npc$;
+		break;
+	case 3:
+		groundunit .@npc$, UNT_SANCTUARY;
+	}
+	if (.@k < $@BiteHall)
+		viewpointmap "a6_gnawed", getarg(1) == 2 ? 1 : 2, $@BiteX[.@k], $@BiteY[.@k], $@BiteMark + .@k, 0xFFFFFF;
+	return;
+}
+
+// F_HallQuarter <x>: which quarter of the hall that is, 0 in the west to 3 in the east.
+function	script	F_HallQuarter	{
+	while (getarg(0) >= $@HallTo[.@q])
+		.@q++;
+	return .@q;
+}
+
+// F_FloorAt <x>, <y>: 2 for a hole, 3 for a floor that has grown back, and 0 for any other. In the hall an eaten
+// quarter is a hole from wall to wall.
+function	script	F_FloorAt	{
+	for (.@k = 0; .@k < $@BiteAll; .@k++) {
+		if ($@BiteIs[.@k] < 2 || distance(getarg(0), getarg(1), $@BiteX[.@k], $@BiteY[.@k]) > 2)
+			continue;
+		if ($@BiteIs[.@k] == 3)
+			return 3;
+		.@hole = 2;
+	}
+	if ($@HallEaten && callfunc("F_InHall", getarg(0), getarg(1)) &&
+		$@HallEaten & 1 << callfunc("F_HallQuarter", getarg(0)))
+		return 2;
+	return .@hole;
+}
+
+// F_InHall <x>, <y>: whether that's in the Gnawer's hall.
+function	script	F_InHall	{
+	return getarg(0) >= 112 && getarg(0) <= 189 && getarg(1) >= 256;
+}
+
+// F_RootBulb (item 60739): grows back the nearest hole within 6 cells, or one that's still shaking, for 30 seconds, and
+// then it can't be bitten for 5 minutes. In the hall it takes the spot the player stands on, eaten or not.
+function	script	F_RootBulb	{
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@best = 7;
+	.@hall = callfunc("F_InHall", .@x, .@y);
+	if (.@m$ == "a6_gnawed") {
+		for (.@k = .@hall ? $@BiteHall : 0; .@k < (.@hall ? $@BiteAll : $@BiteHall); .@k++) {
+			if ($@BiteIs[.@k] == 3 || !.@hall && !$@BiteIs[.@k])
+				continue;
+			.@away = distance(.@x, .@y, $@BiteX[.@k], $@BiteY[.@k]);
+			if (.@away >= .@best)
+				continue;
+			.@best = .@away;
+			.@spot = .@k;
+		}
+	}
+	if (.@best == 7) {
+		dispbottom "There's no hole within 6 cells to grow over. You keep the bulb.", 0xCCCCCC;
+		getitem 60739, 1;
+		return;
+	}
+	callfunc "F_BiteSet", .@spot, 3, 30;
+	$@BiteRest[.@spot] = gettimetick(2) + 330;
+	specialeffect2 EF_HEAL;
+	dispbottom "The floor grows back. For 30 seconds, it heals whoever stands on it.", 0x99DD77;
+	return;
+}
+
+a6_gnawed,43,116,0	script	#bite0	HIDDEN_NPC,{
+	end;
+}
+a6_gnawed,126,212,0	duplicate(#bite0)	#bite1	HIDDEN_NPC
+a6_gnawed,42,134,0	duplicate(#bite0)	#bite2	HIDDEN_NPC
+a6_gnawed,148,170,0	duplicate(#bite0)	#bite3	HIDDEN_NPC
+a6_gnawed,164,127,0	duplicate(#bite0)	#bite4	HIDDEN_NPC
+a6_gnawed,163,228,0	duplicate(#bite0)	#bite5	HIDDEN_NPC
+a6_gnawed,189,102,0	duplicate(#bite0)	#bite6	HIDDEN_NPC
+a6_gnawed,145,106,0	duplicate(#bite0)	#bite7	HIDDEN_NPC
+a6_gnawed,134,190,0	duplicate(#bite0)	#bite8	HIDDEN_NPC
+a6_gnawed,239,179,0	duplicate(#bite0)	#bite9	HIDDEN_NPC
+a6_gnawed,146,146,0	duplicate(#bite0)	#bite10	HIDDEN_NPC
+a6_gnawed,134,231,0	duplicate(#bite0)	#bite11	HIDDEN_NPC
+a6_gnawed,138,84,0	duplicate(#bite0)	#bite12	HIDDEN_NPC
+a6_gnawed,223,150,0	duplicate(#bite0)	#bite13	HIDDEN_NPC
+a6_gnawed,183,198,0	duplicate(#bite0)	#bite14	HIDDEN_NPC
+a6_gnawed,106,200,0	duplicate(#bite0)	#bite15	HIDDEN_NPC
+a6_gnawed,214,123,0	duplicate(#bite0)	#bite16	HIDDEN_NPC
+a6_gnawed,79,157,0	duplicate(#bite0)	#bite17	HIDDEN_NPC
+a6_gnawed,187,157,0	duplicate(#bite0)	#bite18	HIDDEN_NPC
+a6_gnawed,115,121,0	duplicate(#bite0)	#bite19	HIDDEN_NPC
+a6_gnawed,96,146,0	duplicate(#bite0)	#bite20	HIDDEN_NPC
+a6_gnawed,117,82,0	duplicate(#bite0)	#bite21	HIDDEN_NPC
+a6_gnawed,162,87,0	duplicate(#bite0)	#bite22	HIDDEN_NPC
+a6_gnawed,165,208,0	duplicate(#bite0)	#bite23	HIDDEN_NPC
+a6_gnawed,81,182,0	duplicate(#bite0)	#bite24	HIDDEN_NPC
+a6_gnawed,212,85,0	duplicate(#bite0)	#bite25	HIDDEN_NPC
+a6_gnawed,158,187,0	duplicate(#bite0)	#bite26	HIDDEN_NPC
+a6_gnawed,87,88,0	duplicate(#bite0)	#bite27	HIDDEN_NPC
+a6_gnawed,90,108,0	duplicate(#bite0)	#bite28	HIDDEN_NPC
+a6_gnawed,181,126,0	duplicate(#bite0)	#bite29	HIDDEN_NPC
+a6_gnawed,201,186,0	duplicate(#bite0)	#bite30	HIDDEN_NPC
+a6_gnawed,139,123,0	duplicate(#bite0)	#bite31	HIDDEN_NPC
+a6_gnawed,60,111,0	duplicate(#bite0)	#bite32	HIDDEN_NPC
+a6_gnawed,241,155,0	duplicate(#bite0)	#bite33	HIDDEN_NPC
+a6_gnawed,236,123,0	duplicate(#bite0)	#bite34	HIDDEN_NPC
+a6_gnawed,114,147,0	duplicate(#bite0)	#bite35	HIDDEN_NPC
+a6_gnawed,55,158,0	duplicate(#bite0)	#bite36	HIDDEN_NPC
+a6_gnawed,210,168,0	duplicate(#bite0)	#bite37	HIDDEN_NPC
+a6_gnawed,164,149,0	duplicate(#bite0)	#bite38	HIDDEN_NPC
+a6_gnawed,267,157,0	duplicate(#bite0)	#bite39	HIDDEN_NPC
+a6_gnawed,148,208,0	duplicate(#bite0)	#bite40	HIDDEN_NPC
+a6_gnawed,139,67,0	duplicate(#bite0)	#bite41	HIDDEN_NPC
+a6_gnawed,255,114,0	duplicate(#bite0)	#bite42	HIDDEN_NPC
+a6_gnawed,65,74,0	duplicate(#bite0)	#bite43	HIDDEN_NPC
+a6_gnawed,95,127,0	duplicate(#bite0)	#bite44	HIDDEN_NPC
+a6_gnawed,162,109,0	duplicate(#bite0)	#bite45	HIDDEN_NPC
+a6_gnawed,118,258,0	duplicate(#bite0)	#bite46	HIDDEN_NPC
+a6_gnawed,118,263,0	duplicate(#bite0)	#bite47	HIDDEN_NPC
+a6_gnawed,118,268,0	duplicate(#bite0)	#bite48	HIDDEN_NPC
+a6_gnawed,118,273,0	duplicate(#bite0)	#bite49	HIDDEN_NPC
+a6_gnawed,118,278,0	duplicate(#bite0)	#bite50	HIDDEN_NPC
+a6_gnawed,123,258,0	duplicate(#bite0)	#bite51	HIDDEN_NPC
+a6_gnawed,123,263,0	duplicate(#bite0)	#bite52	HIDDEN_NPC
+a6_gnawed,123,278,0	duplicate(#bite0)	#bite53	HIDDEN_NPC
+a6_gnawed,128,258,0	duplicate(#bite0)	#bite54	HIDDEN_NPC
+a6_gnawed,128,268,0	duplicate(#bite0)	#bite55	HIDDEN_NPC
+a6_gnawed,128,273,0	duplicate(#bite0)	#bite56	HIDDEN_NPC
+a6_gnawed,128,278,0	duplicate(#bite0)	#bite57	HIDDEN_NPC
+a6_gnawed,128,283,0	duplicate(#bite0)	#bite58	HIDDEN_NPC
+a6_gnawed,133,263,0	duplicate(#bite0)	#bite59	HIDDEN_NPC
+a6_gnawed,133,268,0	duplicate(#bite0)	#bite60	HIDDEN_NPC
+a6_gnawed,133,273,0	duplicate(#bite0)	#bite61	HIDDEN_NPC
+a6_gnawed,133,278,0	duplicate(#bite0)	#bite62	HIDDEN_NPC
+a6_gnawed,133,283,0	duplicate(#bite0)	#bite63	HIDDEN_NPC
+a6_gnawed,138,263,0	duplicate(#bite0)	#bite64	HIDDEN_NPC
+a6_gnawed,138,268,0	duplicate(#bite0)	#bite65	HIDDEN_NPC
+a6_gnawed,138,273,0	duplicate(#bite0)	#bite66	HIDDEN_NPC
+a6_gnawed,138,278,0	duplicate(#bite0)	#bite67	HIDDEN_NPC
+a6_gnawed,138,283,0	duplicate(#bite0)	#bite68	HIDDEN_NPC
+a6_gnawed,143,258,0	duplicate(#bite0)	#bite69	HIDDEN_NPC
+a6_gnawed,143,263,0	duplicate(#bite0)	#bite70	HIDDEN_NPC
+a6_gnawed,143,268,0	duplicate(#bite0)	#bite71	HIDDEN_NPC
+a6_gnawed,143,273,0	duplicate(#bite0)	#bite72	HIDDEN_NPC
+a6_gnawed,143,278,0	duplicate(#bite0)	#bite73	HIDDEN_NPC
+a6_gnawed,143,283,0	duplicate(#bite0)	#bite74	HIDDEN_NPC
+a6_gnawed,148,263,0	duplicate(#bite0)	#bite75	HIDDEN_NPC
+a6_gnawed,148,268,0	duplicate(#bite0)	#bite76	HIDDEN_NPC
+a6_gnawed,148,273,0	duplicate(#bite0)	#bite77	HIDDEN_NPC
+a6_gnawed,148,278,0	duplicate(#bite0)	#bite78	HIDDEN_NPC
+a6_gnawed,153,263,0	duplicate(#bite0)	#bite79	HIDDEN_NPC
+a6_gnawed,153,268,0	duplicate(#bite0)	#bite80	HIDDEN_NPC
+a6_gnawed,153,273,0	duplicate(#bite0)	#bite81	HIDDEN_NPC
+a6_gnawed,153,278,0	duplicate(#bite0)	#bite82	HIDDEN_NPC
+a6_gnawed,153,283,0	duplicate(#bite0)	#bite83	HIDDEN_NPC
+a6_gnawed,158,258,0	duplicate(#bite0)	#bite84	HIDDEN_NPC
+a6_gnawed,158,263,0	duplicate(#bite0)	#bite85	HIDDEN_NPC
+a6_gnawed,158,268,0	duplicate(#bite0)	#bite86	HIDDEN_NPC
+a6_gnawed,158,273,0	duplicate(#bite0)	#bite87	HIDDEN_NPC
+a6_gnawed,158,278,0	duplicate(#bite0)	#bite88	HIDDEN_NPC
+a6_gnawed,158,283,0	duplicate(#bite0)	#bite89	HIDDEN_NPC
+a6_gnawed,163,263,0	duplicate(#bite0)	#bite90	HIDDEN_NPC
+a6_gnawed,163,268,0	duplicate(#bite0)	#bite91	HIDDEN_NPC
+a6_gnawed,163,273,0	duplicate(#bite0)	#bite92	HIDDEN_NPC
+a6_gnawed,163,278,0	duplicate(#bite0)	#bite93	HIDDEN_NPC
+a6_gnawed,163,283,0	duplicate(#bite0)	#bite94	HIDDEN_NPC
+a6_gnawed,168,258,0	duplicate(#bite0)	#bite95	HIDDEN_NPC
+a6_gnawed,168,268,0	duplicate(#bite0)	#bite96	HIDDEN_NPC
+a6_gnawed,168,273,0	duplicate(#bite0)	#bite97	HIDDEN_NPC
+a6_gnawed,168,278,0	duplicate(#bite0)	#bite98	HIDDEN_NPC
+a6_gnawed,168,283,0	duplicate(#bite0)	#bite99	HIDDEN_NPC
+a6_gnawed,173,258,0	duplicate(#bite0)	#bite100	HIDDEN_NPC
+a6_gnawed,173,263,0	duplicate(#bite0)	#bite101	HIDDEN_NPC
+a6_gnawed,173,273,0	duplicate(#bite0)	#bite102	HIDDEN_NPC
+a6_gnawed,173,278,0	duplicate(#bite0)	#bite103	HIDDEN_NPC
+a6_gnawed,173,283,0	duplicate(#bite0)	#bite104	HIDDEN_NPC
+a6_gnawed,178,258,0	duplicate(#bite0)	#bite105	HIDDEN_NPC
+a6_gnawed,178,263,0	duplicate(#bite0)	#bite106	HIDDEN_NPC
+a6_gnawed,178,268,0	duplicate(#bite0)	#bite107	HIDDEN_NPC
+a6_gnawed,178,278,0	duplicate(#bite0)	#bite108	HIDDEN_NPC
+a6_gnawed,183,258,0	duplicate(#bite0)	#bite109	HIDDEN_NPC
+a6_gnawed,183,263,0	duplicate(#bite0)	#bite110	HIDDEN_NPC
+a6_gnawed,183,268,0	duplicate(#bite0)	#bite111	HIDDEN_NPC
+a6_gnawed,183,273,0	duplicate(#bite0)	#bite112	HIDDEN_NPC
+a6_gnawed,183,278,0	duplicate(#bite0)	#bite113	HIDDEN_NPC
+
+//===== The Gnawer ===========================================
+// Below three quarters, half, a quarter and a tenth of its HP it eats a quarter of the hall, in any order, and that
+// stays eaten until the fight's over. In between, over .Beats seconds: it bites everything in front of it, dives and
+// comes up where somebody stood, and shakes Crumbs loose, which carry Root Bulbs. Where it comes up through a floor
+// that has been grown back, it chips a tooth: it's soft for .Chipped seconds, against weapons and magic.
+-	script	GnawFight	-1,{
+OnInit:
+	.Map$ = "a6_gnawed";
+	.Mob = 31799;
+	.X = 150;
+	.Y = 274;
+	setarray .HalfX, 131, 170;
+	.HalfY = 275;
+	.HalfRange = 19;
+	.Beats = 26;
+	.IdleFor = 60;
+	.Chipped = 10;
+	.Crumbs = 3;
+	setarray .Below, 75, 50, 25, 10;
+	setarray .Part$, "west end", "center-west", "center-east", "east end";
+	setarray .MarkX, 127, 143, 158, 176;
+	setarray .Told$[1], "Gnawer : (It shuts its mouth. Weapons slide off.)",
+		"Gnawer : (It shuts its eyes. Magic slides off.)", "Gnawer : (It holds its jaw. It's soft!)";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == .Map$) {
+		for (.@q = 0; .@q < 4; .@q++)
+			viewpoint $@HallEaten & 1 << .@q ? 1 : 2, .MarkX[.@q], .Y, 170 + .@q, 0xFFFFFF;
+	}
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	if (!.At) {
+		if (!.@mob[UMOB_TARGETID])
+			return;
+		.At = gettimetick(2);
+		mapannounce .Map$, "The Gnawer stops chewing. It hasn't had anybody down here before.", bc_map, 0xFFB366;
+	}
+	if (!callfunc("F_InHall", .@mob[UMOB_X], .@mob[UMOB_Y]))
+		unitslide .Boss, .X, .Y;
+	// Somebody in its hall, which is twice as wide as it's deep: one half, or else the other
+	.@half = rand(2);
+	.@near = callfunc("F_Living", .Map$, .HalfX[.@half], .HalfY, .HalfRange);
+	if (!.@near)
+		.@near = callfunc("F_Living", .Map$, .HalfX[!.@half], .HalfY, .HalfRange);
+	if (!.Down && .Shut != !.@near) {
+		.Shut = !.@near;
+		setunitdata .Boss, UMOB_DMGIMMUNE, .Shut;
+		if (.Shut)
+			mapannounce .Map$, "Nobody's left in the hall. The Gnawer can't be hurt from outside it.", bc_map, 0xFFB366;
+	}
+	if (!.@near) {
+		if (++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			callsub S_Up, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (.@mob[UMOB_TOUCH] != .Touch) {
+		.Touch = .@mob[UMOB_TOUCH];
+		if (.Touch)
+			unittalk .Boss, .Told$[.Touch];
+	}
+	if (.EatAt) {
+		if (gettimetick(2) >= .EatAt)
+			callsub S_Eat;
+	} else if (.Eaten < 4 && .@mob[UMOB_HP] < .@mob[UMOB_MAXHP] / 100 * .Below[.Eaten])
+		callsub S_Hungry;
+	callsub S_Beat, .@near;
+	return;
+
+S_Beat:
+	switch (.Beat++ % .Beats) {
+	case 3:
+		callfunc "F_BossHold", .Boss;
+		unittalk .Boss, "Gnawer : (It opens its mouth, and it goes on opening it. Get behind it!)";
+		emotion ET_HUK, .Boss;
+		break;
+	case 6:
+		.@n = callfunc("F_Facing", .Boss, .Map$, 7, false, .@front);
+		for (.@i = 0; .@i < .@n; .@i++)
+			callfunc "F_Struck", .@front[.@i], 45,
+				"It bit everything in front of it. Get behind it when it opens its mouth!";
+		callsub S_Free, getarg(0);
+		break;
+	case 11:
+		// Down it goes, and it'll come up where somebody's standing now
+		getmapxy .@m$, .UpX, .UpY, BL_PC, getarg(0);
+		getunitdata .Boss, .@mob;
+		callfunc "F_BossHide", .Boss, .Map$, .@mob[UMOB_X], .@mob[UMOB_Y];
+		.Down = 1;
+		movenpc "#gnawup", .UpX, .UpY;
+		specialeffect EF_LOCKON, AREA, "#gnawup";
+		mapannounce .Map$, "The Gnawer dives. The floor shakes where it's coming up!", bc_map, 0xFFB366;
+		break;
+	case 14:
+		callsub S_Up, .UpX, .UpY;
+		if (callfunc("F_FloorAt", .UpX, .UpY) == 3) {
+			callfunc "F_Soften", .Boss, .Chipped;
+			mapannounce .Map$, "It came up through a floor you grew, and chipped a tooth! It's soft for " + .Chipped +
+				" seconds.", bc_map, 0x99DD77;
+		}
+		callfunc "F_Burst", .Map$, .UpX, .UpY, 3, 45,
+			"It came up under you. Get 4 cells away from the mark when it dives!";
+		unitattack .Boss, getarg(0);
+		break;
+	case 18:
+		.@left = callfunc("F_BroodLeft", .Boss);
+		if (.@left >= .Crumbs)
+			break;
+		callfunc "F_BroodCall", .Boss, .Map$, 31800, .Crumbs - .@left;
+		mapannounce .Map$, "It shakes some Crumbs loose. They've got Root Bulbs.", bc_map, 0xFFB366;
+	}
+	return;
+
+// S_Hungry: which quarter goes next. It shakes for four seconds.
+S_Hungry:
+	do {
+		.Quarter = rand(4);
+	} while ($@HallEaten & 1 << .Quarter);
+	.EatAt = gettimetick(2) + 4;
+	for (.@k = $@BiteHall; .@k < $@BiteAll; .@k++) {
+		if (callfunc("F_HallQuarter", $@BiteX[.@k]) == .Quarter && $@BiteIs[.@k] != 3)
+			callfunc "F_BiteSet", .@k, 1, 5;
+	}
+	mapannounce .Map$, .Eaten < 3 ? "The Gnawer is about to eat the " + .Part$[.Quarter] + " of the hall!" :
+		"The Gnawer is about to eat what's left of the hall! Grow some of it back!", bc_map, 0xFF7755;
+	return;
+
+S_Eat:
+	.EatAt = 0;
+	.Eaten++;
+	$@HallEaten |= 1 << .Quarter;
+	for (.@k = $@BiteHall; .@k < $@BiteAll; .@k++) {
+		if (callfunc("F_HallQuarter", $@BiteX[.@k]) == .Quarter && $@BiteIs[.@k] != 3)
+			callfunc "F_BiteSet", .@k, 2, 86400;
+	}
+	viewpointmap .Map$, 1, .MarkX[.Quarter], .Y, 170 + .Quarter, 0xFFFFFF;
+	soundeffectall "earth_quake.wav", 0, .Map$;
+	return;
+
+// S_Up <x>, <y>: it's back above the floor, if it was under it.
+S_Up:
+	if (!.Down)
+		return;
+	.Down = 0;
+	callfunc "F_BossRise", .Boss, .Map$, getarg(0), getarg(1), "#gnawup";
+	return;
+
+// S_Free <target>: it can move again.
+S_Free:
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	unitattack .Boss, getarg(0);
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come. The floor comes back.
+S_Rested:
+	.At = .Idle = .Shut = .Beat = .Touch = .Eaten = .EatAt = .Down = 0;
+	$@HallEaten = 0;
+	for (.@k = $@BiteHall; .@k < $@BiteAll; .@k++) {
+		if ($@BiteIs[.@k])
+			callfunc "F_BiteSet", .@k, 0;
+	}
+	for (.@q = 0; .@q < 4; .@q++)
+		viewpointmap .Map$, 2, .MarkX[.@q], .Y, 170 + .@q, 0xFFFFFF;
+	if (!.Boss)
+		return;
+	callfunc "F_BroodLeft", .Boss, true;
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	setunitdata .Boss, UMOB_DMGIMMUNE, 0;
+	return;
+}
+a6_gnawed,1,1,0	script	#gnawup	HIDDEN_NPC,{
+	end;
+}
+
+// F_GnawKill (a kill hook, killhook.txt): the Gnawer's down, and it's time to talk to it (90607).
+function	script	F_GnawKill	{
+	if (getarg(0) != 31799)
+		return;
+	copyarray .@aids, getarg(4), getarg(5);
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid .@aids[.@i];
+		if (checkquest(90607) != 1 || A6Heart != 4)
+			continue;
+		A6Heart = 5;
+		cloakoffnpcself "Something Small#gh";
+		viewpoint 1, 150, 281, 174, 0xFFCC44;
+		questinfo_refresh;
+		dispbottom "Something small is left, at the back of the hall. Go and talk to it.", 0xFFE070;
+	}
+	return;
+}
+
+//===== The Gnawed Heart =====================================
+// F_HeartEmbla: what Embla (loose_roots.txt) has for the attached player in the last part. It returns when that's
+// nothing.
+function	script	F_HeartEmbla	{
+	if (checkquest(90606) != 2)
+		return;
+	switch (checkquest(90607)) {
+	case -1:
+		mes "Margin's ink came. It's real ink! ^777777She has two pages in front of her, a green one and a gray " +
+			"one. There are holes all the way down the side where they'd meet.^000000";
+		next;
+		mes "[Embla]";
+		mes "The two vales were one page once. It's eating along the fold. ^0000FFThey're coming apart^000000, and " +
+			"those two are each standing on half of it.";
+		next;
+		mes "[Embla]";
+		mes "I've got enough ink to draw that valley once, so that it stays. So I have to know what to draw. One man " +
+			"in it? Or two? ^0000FFGo and ask them.^000000 Both of them. I'm not going to guess.";
+		mes "^777777(" + callfunc("F_PowerLine", 212, 215) + ")^000000";
+		next;
+		if (select("I'll go and ask them:Not now") == 2)
+			close;
+		setquest 90607;
+		A6Heart = 0;
+		questinfo_refresh;
+		mes "[Embla]";
+		mes "They're both where you left them: ^0000FFHalf by day, and Dan at dusk^000000. I'll sharpen something.";
+		close;
+	case 1:
+		break;
+	default:
+		if (rand(2))
+			return;
+		mes "It eats what I get wrong. ^777777She drops a page on the floor. There's a small, happy noise.^000000 I " +
+			"get a lot wrong. We're both very pleased.";
+		close;
+	}
+	switch (A6Heart) {
+	case 3:
+		break;
+	case 4:
+		mes "It's drawn, and it's dry. Now ^0000FFstop that thing before it eats the paper^000000. It's in the hall " +
+			"at the far end of the Gnawed Heart: down past First Drafts, through the door in the north.";
+		close;
+	case 5:
+		mes "You beat it? And it's still down there? ^0000FFThen go and talk to it.^000000 Somebody has to.";
+		close;
+	case 6:
+		callsub S_Told;
+	default:
+		mes "Have you asked ^0000FFboth of them^000000? Half's in the Day Vale, and Dan's in the Dusk Vale, near the " +
+			"way in. " + (A6Heart ? (A6Heart == 1 ? "Dan" : "Half") + " hasn't answered yet." : "");
+		close;
+	}
+	mes "Well? What do they want?";
+	next;
+	mes "[Embla]";
+	mes "^777777You tell her.^000000 So they've each left it to the other one. ^777777She looks at the ink for a " +
+		"while.^000000 You've met them both. I've only met one, and I don't know which. ^0000FFYou say.^000000";
+	mes "^777777(Both are good endings, with the same reward. What changes is who moves to Selvage.)^000000";
+	next;
+	.@pick = select("Draw one man. His name's Halfdan:Draw two. Half and Dan:Let me think about it");
+	mes "[Embla]";
+	if (.@pick == 3) {
+		mes "Good. It's ink. I can't rub it out.";
+		close;
+	}
+	mes .@pick == 1 ? "One man, one valley, and a whole day in it. Is that it?" :
+		"Two men, one valley, and a gate between the morning and the evening. Is that it?";
+	next;
+	if (select("That's it:Wait") == 2)
+		close;
+	#A6Halfdan = .@pick;
+	A6Heart = 4;
+	questinfo_refresh;
+	mes "[Embla]";
+	mes .@pick == 1 ? "^777777She draws for a long time. When she lifts the pen there's one man on the page. He has " +
+		"two shadows.^000000" : "^777777She draws for a long time. When she lifts the pen there are two men on the " +
+		"page, one on each side of a gate. The gate's open.^000000";
+	next;
+	mes "[Embla]";
+	mes "There. That'll last as long as the paper does. ^0000FFAnd something's eating the paper.^000000 It's down " +
+		"past First Drafts, through the door in the ^0000FFnorth^000000. Go and make it stop.";
+	close;
+
+S_Told:
+	mes "It's stopped. ^777777She turns the map over, twice.^000000 No new holes since this morning. What did you do " +
+		"to it?";
+	next;
+	select "I told it that it's finished";
+	mes "[Embla]";
+	mes "That's all? All this time, and that's all it wanted? ^777777Something under the table says \"mlem\".^000000 " +
+		"... It followed you home.";
+	next;
+	if (!callfunc("F_ChairReward", "Embla", 60728))
+		close;
+	completequest 90607;
+	callfunc "F_AreaLegacy", "#UnmadeLegacy", 1024, 500, "What Nobody Finished";
+	callfunc "F_SelvageGrows";
+	questinfo_refresh;
+	mes "[Embla]";
+	mes "It can stay. I throw away nine pages out of ten. ^777777She puts one on the floor, and it's gone.^000000 " +
+		"See? ^0000FFSomebody's got to eat the mistakes.^000000 That was never the problem.";
+	next;
+	mes "[Embla]";
+	mes #A6Halfdan == 1 ? "And there's a man at the stall. He says his name's ^0000FFHalfdan^000000. He said good " +
+		"morning to me, and then he said good evening, and then he had to sit down." : "And there's somebody at the " +
+		"stall. ^0000FFHalf has it by day, and Dan has it at night.^000000 They've never met. They leave each other " +
+		"sandwiches.";
+	next;
+	mes "[Embla]";
+	mes "I finished it, by the way. The map. All of it, right to the edges. ^777777She holds it up. It's very good. " +
+		"Then she takes a pencil, and writes in the corner: DRAFT 1.^000000";
+	close;
+}
+
+// F_HeartAsk <1 for Half, 2 for Dan>: he says what he wants Embla to draw, once.
+function	script	F_HeartAsk	{
+	if (checkquest(90607) != 1 || A6Heart >= 4 || A6Heart & getarg(0))
+		return;
+	.@name$ = getarg(0) == 1 ? "[Half]" : "[Dan]";
+	mes .@name$;
+	mes getarg(0) == 1 ? "Morning! Mind the crack. ^777777There's a long one, right across the path. He steps over " +
+		"it without looking down.^000000 It's new. I've been calling it the river." : "Good evening. Please keep to " +
+		"this side. ^777777There's a crack across the path. He has put a small fence along it.^000000 It's wider " +
+		"than last night.";
+	next;
+	select "Embla can draw the valley so that it stays";
+	mes .@name$;
+	mes "With one man in it, or two? ^777777" + (getarg(0) == 1 ? "He laughs, and then he stops." :
+		"He sits down before he answers.") + "^000000";
+	next;
+	mes .@name$;
+	if (getarg(0) == 1)
+		mes "One of me, with the evenings in? I'd see the sun go down! I'd have a left hand! ... Only then there'd " +
+			"be nobody to leave the other half of the sandwich for. I've gotten used to him, and I've never even met him.";
+	else
+		mes "I'd know what a morning is. I'd know who moves the chair. ... But it's nice, having somebody move the " +
+			"chair. If I were him, I'd have to do it myself, and I'd know I had.";
+	next;
+	mes .@name$;
+	mes getarg(0) == 1 ? "Tell her ^0000FFI'll have whatever he's having^000000." :
+		"Tell her ^0000FFI'd like whatever he'd like^000000. And that it should have a gate.";
+	A6Heart |= getarg(0);
+	questinfo_refresh;
+	mes "^777777(" + (A6Heart == 3 ? "That's both of them. Embla's waiting in Selvage." : "You still have to ask " +
+		(getarg(0) == 1 ? "Dan, at dusk" : "Half, by day") + ".") + ")^000000";
+	close;
+}
+
+a6_gnawed,150,281,4	script	Something Small#gh	21980,{
+	mes "[Something Small]";
+	if (checkquest(90607) != 1 || A6Heart != 5) {
+		mes "^777777It's asleep.^000000";
+		close;
+	}
+	mes "^777777It's a lot smaller without any floor in it. It has backed up against the wall, and it's shaking. " +
+		"There's a bit of hill in its mouth. It looks at you, and takes one more very small bite, in case that's " +
+		"what you came for.^000000";
+	next;
+	switch (select("Stop eating things!:You're a bad eraser:It's finished. You did it all")) {
+	case 1:
+		mes "[Something Small]";
+		mes "^777777It stops. It looks at the wall, and then at you, and then at the wall. It only has the one " +
+			"job. After a moment it starts again, more quietly.^000000";
+		mes "^777777(Your quest log says what it was never told.)^000000";
+		close;
+	case 2:
+		mes "[Something Small]";
+		mes "^777777It thinks it missed a bit. It licks the floor where you're standing, all around your shoes, " +
+			"until there isn't a crumb.^000000";
+		mes "^777777(Your quest log says what it was never told.)^000000";
+		close;
+	}
+	mes "[Something Small]";
+	mes "^777777It looks at you for a long time. Then it sits down. You hadn't noticed that it had never once sat " +
+		"down.^000000";
+	next;
+	mes "[Something Small]";
+	mes "^777777It opens its mouth, and very carefully it puts the bit of hill on the floor in front of you. It's a " +
+		"little wet. There's a crane on it.^000000";
+	A6Heart = 6;
+	viewpoint 2, 150, 281, 174, 0xFFCC44;
+	questinfo_refresh;
+	next;
+	mes "[Something Small]";
+	mes "^777777When you turn to go, there's a pattering behind you. Each time you look around, it's looking at " +
+		"something else. (Embla will want to hear this.)^000000";
+	close2;
+	cloakonnpcself strnpcinfo(3);
+	end;
+
+OnInit:
+	setnpcdisplay strnpcinfo(3), 21980, 1;	// small
+	cloakonnpc;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "A6Heart == 5 && checkquest(90607) == 1";
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != "a6_gnawed" || checkquest(90607) != 1 || A6Heart < 4)
+		end;
+	if (A6Heart == 4) {	// the Gnawer comes first
+		viewpoint 1, 150, 274, 174, 0xFFCC44;
+		end;
+	}
+	cloakoffnpcself strnpcinfo(3);
+	viewpoint 1, 150, 281, 174, 0xFFCC44;
+	end;
+}
+
+//===== Picky Eater ==========================================
+// Everything here eats everything, but for one Nibbler (99006). It wants one of the twelve things in .Food, a different
+// one for each character, and what it does with the wrong ones tells how hard its food is and what shape it has.
+a6_gnawed,27,284,4	script	Picky Eater#gh	21971,{
+	mes "[Picky Eater]";
+	switch (checkquest(99006)) {
+	case -1:
+		if (checkquest(90606) != 2) {
+			mes "^777777It's a very thin Nibbler. It looks at the floor, and then away.^000000";
+			close;
+		}
+		mes "^777777It's a Nibbler, and it's the thinnest one you've seen. There isn't a bite out of this room. It " +
+			"sniffs the floor, and then it looks at you, and then at your bags.^000000";
+		next;
+		mes "[Picky Eater]";
+		mes "^777777It's hungry. It just doesn't want ^0000FFfloor^777777. There must be something in the Unmade " +
+			"that it does like. (" + callfunc("F_PowerLine", 212, 215) + ")^000000";
+		next;
+		if (select("Find out what it likes:Not now") == 2)
+			close;
+		setquest 99006;
+		A6Picky = rand(1, 12);
+		A6Tried = 0;
+		mes "[Picky Eater]";
+		mes "^777777It sits down and opens its mouth.^000000";
+		next;
+		break;
+	case 1:
+		mes "^777777It has turned down " + callfunc("F_BitCount", A6Tried) + " of 12 things so far.^000000";
+		for (.@i = 0; .@i < 12; .@i++) {
+			if (A6Tried & 1 << .@i)
+				mes getitemname(.Food[.@i]) + ": ^777777" + callsub(S_Says, .@i) + "^000000";
+		}
+		next;
+		break;
+	case 2:
+		mes "^777777It's asleep on its back. It's quite round.^000000";
+		close;
+	}
+	for (.@i = 0; .@i < 12; .@i++) {
+		.@menu$[.@i] = A6Tried & 1 << .@i || !F_Have(.Food[.@i]) ? "" : getitemname(.Food[.@i]);
+		.@any += .@menu$[.@i] != "";
+	}
+	mes "[Picky Eater]";
+	mes .@any ? "^777777What do you hold out? It keeps whatever it tastes, so you won't get it back.^000000" :
+		"^777777You don't have anything it hasn't tried. It would have to be something else that you find on " +
+		"ordinary creatures in the Unmade.^000000";
+	if (!.@any)
+		close;
+	.@menu$[12] = "Nothing";
+	.@pick = select(implode(.@menu$, ":")) - 1;
+	if (.@pick == 12)
+		close;
+	next;
+	mes "[Picky Eater]";
+	if (!F_Have(.Food[.@pick]))
+		close;
+	if (.@pick + 1 == A6Picky)
+		callsub S_Yum, .@pick;
+	F_Take(.Food[.@pick], 1);
+	A6Tried |= 1 << .@pick;
+	mes "^777777" + callsub(S_Says, .@pick) + "^000000";
+	close;
+
+// S_Says <food>: what it did with that one.
+S_Says:
+	.@hard = .Hard[getarg(0)] == .Hard[A6Picky - 1];
+	.@shape = .Shape[getarg(0)] == .Shape[A6Picky - 1];
+	return (.@hard ? "It chews happily for a moment. " : .Hard[getarg(0)] ? "It bites down, and yelps. Too hard. " :
+		"It chews, and there's nothing to crunch. Too soft. ") + (.@shape ?
+		"It likes the shape, though it's the wrong thing." : .Turns$[.Shape[getarg(0)]]);
+
+S_Yum:
+	callfunc "F_SideDone", 99006, "#UnmadeLegacy", 2048, 250, "Picky Eater";
+	F_Take(.Food[getarg(0)], 1);
+	callfunc "F_SkySidePay", 60728;
+	questinfo_refresh;
+	mes "^777777It sniffs it. It licks it. It looks up at you, with very wide eyes, and then it's gone. The " +
+		getitemname(.Food[getarg(0)]) + ", that is. All of it, in one go.^000000";
+	next;
+	mes "[Picky Eater]";
+	mes "^777777It turns around three times and lies down on your feet. ^0000FFYou may be the only person who has " +
+		"ever asked it.^777777 It's some time before you can leave.^000000";
+	close;
+
+OnInit:
+	// Soft and long, soft and small, soft and flat, then the same three but hard
+	setarray .Food, 60723, 60724, 60737, 60739, 60722, 60738, 60725, 60734, 60729, 60727, 60730, 60733;
+	setarray .Hard, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1;
+	setarray .Shape, 0, 0, 1, 1, 2, 2, 0, 0, 1, 1, 1, 2;
+	setarray .Turns$, "The Nibbler gets tangled up in it. Not something long.",
+		"It rolls away, and the Nibbler has to chase it. Not something small.",
+		"It doesn't fit in the Nibbler's mouth. Not something flat.";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(99006) == -1 && checkquest(90606) == 2";
+	end;
+}

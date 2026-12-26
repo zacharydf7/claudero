@@ -10796,6 +10796,19 @@
      ]
     },
     {
+     "id": 90607,
+     "title": "What Nobody Finished: The Gnawed Heart",
+     "kind": "main",
+     "daily": null,
+     "giver": "Embla",
+     "place": "Selvage",
+     "area": "The Gnawed Heart",
+     "description": "The two vales are coming apart. Ask Half in the Day Vale and Dan in the Dusk Vale what Embla should draw, one man or two, and tell her in Selvage. Then go through the door in the north of First Drafts, down to the Gnawed Heart, and beat the Gnawer in its hall in the far north. You can do that alone or in a party. Then talk to what is left of it, and go back to Embla. The last two notes in First Drafts were: \"I've finished! It's all done, and it's good. I've nothing left to throw away. I'd better tell it.\" and \"I didn't tell it.\"",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -10880,6 +10893,19 @@
        "bits": false
       }
      ]
+    },
+    {
+     "id": 99006,
+     "title": "Picky Eater",
+     "kind": "side",
+     "daily": null,
+     "giver": "Picky Eater",
+     "place": "The Gnawed Heart",
+     "area": "The Gnawed Heart",
+     "description": "In the room at the far northwest of the Gnawed Heart there is a very thin Nibbler that does not eat floor. It wants one thing that ordinary creatures in the Unmade leave behind. Hold them out to it, one at a time. How it chews tells you whether its food is hard or soft, and what it does next tells you whether it is long, small or flat. It keeps what you give it.",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -10921,6 +10947,16 @@
      "minutes": [
       60,
       60
+     ]
+    },
+    {
+     "map": "a6_gnawed",
+     "place": "The Gnawed Heart",
+     "mob": 31799,
+     "amount": 1,
+     "minutes": [
+      120,
+      130
      ]
     }
    ]
