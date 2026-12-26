@@ -52,5 +52,27 @@
     { "job": "Soul_Reaper", "weapon": "Staff", "stats": { "int": 1, "dex": 0.8, "vit": 0.4 } },
     { "job": "Super_Novice_E", "weapon": "Dagger", "shield": true, "stats": { "str": 1, "agi": 0.7, "dex": 0.5, "luk": 0.3 } },
     { "job": "Summoner", "weapon": "Staff", "physical": true, "shield": true, "stats": { "str": 1, "dex": 0.7, "agi": 0.6, "luk": 0.3 } }
+  ],
+  "fourth": [
+    { "job": "Dragon_Knight", "weapon": "2hSword", "stats": { "luk": 1, "str": 0.9, "agi": 0.6, "dex": 0.3 }, "traits": { "pow": 1, "con": 0.3 } },
+    { "job": "Imperial_Guard", "weapon": "1hSpear", "shield": true, "stats": { "str": 1, "vit": 0.8, "dex": 0.5, "int": 0.4 }, "traits": { "pow": 1, "con": 0.3 } },
+    { "job": "Arch_Mage", "weapon": "Staff", "stats": { "int": 1, "dex": 0.8, "vit": 0.4 }, "traits": { "spl": 1, "con": 0.3 } },
+    { "job": "Elemental_Master", "weapon": "Staff", "stats": { "int": 1, "dex": 0.8, "vit": 0.4 }, "traits": { "spl": 1, "con": 0.3 } },
+    { "job": "Windhawk", "weapon": "Bow", "ammo": "Arrow", "stats": { "dex": 1, "agi": 0.5, "luk": 0.4, "int": 0.3 }, "traits": { "pow": 1, "con": 0.6 } },
+    { "job": "Troubadour", "weapon": "Musical", "ammo": "Arrow", "stats": { "dex": 1, "agi": 0.5, "int": 0.4, "vit": 0.3 }, "traits": { "pow": 1, "con": 0.6 } },
+    { "job": "Trouvere", "weapon": "Whip", "ammo": "Arrow", "stats": { "dex": 1, "agi": 0.5, "int": 0.4, "vit": 0.3 }, "traits": { "pow": 1, "con": 0.6 } },
+    { "job": "Cardinal", "weapon": "Staff", "stats": { "int": 1, "dex": 0.8, "vit": 0.5 }, "traits": { "spl": 1, "con": 0.3 } },
+    { "job": "Inquisitor", "weapon": "Knuckle", "stats": { "agi": 1, "str": 0.8, "dex": 0.4, "luk": 0.4 }, "traits": { "pow": 1, "con": 0.3 } },
+    { "job": "Meister", "weapon": "2hAxe", "ammo": "Cannon_Ball", "stats": { "agi": 1, "str": 0.8, "dex": 0.4, "luk": 0.4 }, "traits": { "pow": 1, "con": 0.3 } },
+    { "job": "Biolo", "weapon": "1hSword", "ammo": "Cannon_Ball", "stats": { "luk": 1, "str": 0.9, "agi": 0.6, "dex": 0.3 }, "traits": { "pow": 1, "con": 0.3 } },
+    { "job": "Shadow_Cross", "weapon": "Katar", "stats": { "str": 1, "agi": 0.7, "luk": 0.5, "dex": 0.4 }, "traits": { "pow": 1, "con": 0.3 } },
+    { "job": "Abyss_Chaser", "weapon": "Bow", "ammo": "Arrow", "stats": { "agi": 1, "dex": 0.8, "str": 0.5, "luk": 0.3 }, "traits": { "pow": 1, "con": 0.3 } },
+    { "job": "Shinkiro", "weapon": "Dagger", "ammo": "Kunai", "stats": { "str": 1, "dex": 0.7, "agi": 0.5, "vit": 0.3 }, "traits": { "pow": 1, "con": 0.3 } },
+    { "job": "Shiranui", "weapon": "Dagger", "ammo": "Kunai", "stats": { "str": 1, "dex": 0.7, "agi": 0.5, "vit": 0.3 }, "traits": { "pow": 1, "con": 0.3 } },
+    { "job": "Night_Watch", "weapon": "Revolver", "ammo": "Bullet", "stats": { "dex": 1, "agi": 0.5, "luk": 0.3, "vit": 0.3 }, "traits": { "pow": 1, "con": 0.6 } },
+    { "job": "Sky_Emperor", "weapon": "Book", "stats": { "luk": 1, "str": 0.9, "agi": 0.6, "dex": 0.3 }, "traits": { "pow": 1, "con": 0.3 } },
+    { "job": "Soul_Ascetic", "weapon": "Staff", "stats": { "int": 1, "dex": 0.8, "vit": 0.4 }, "traits": { "spl": 1, "con": 0.3 } },
+    { "job": "Hyper_Novice", "weapon": "Dagger", "shield": true, "stats": { "str": 1, "agi": 0.7, "dex": 0.5, "luk": 0.3 }, "traits": { "pow": 1, "con": 0.3 } },
+    { "job": "Spirit_Handler", "weapon": "Staff", "physical": true, "shield": true, "stats": { "str": 1, "dex": 0.7, "agi": 0.6, "luk": 0.3 }, "traits": { "pow": 1, "con": 0.3 } }
   ]
 }

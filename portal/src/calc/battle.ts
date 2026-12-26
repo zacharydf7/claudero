@@ -38,6 +38,13 @@ export function targetOf(monster: MonsterData): Target {
   };
 }
 
+/** The target's RES or MRES after the character's bonus that ignores a share of it, which the server caps. */
+function resistance(game: Game, status: Status, target: Target, magic: boolean): number {
+  const ignored = status.bonuses.with(magic ? "bIgnoreMResRaceRate" : "bIgnoreResRaceRate", raceKey(target.race), ALL.race);
+  const left = magic ? target.mres : target.res;
+  return Math.trunc(left - left * Math.min(ignored, game.data.battle.max_res_mres_ignored) / 100);
+}
+
 /** What a skill's ratio and constant formulas can read: calculateSkillRatio's inputs. */
 export type SkillContext = {
   level: number;
@@ -383,6 +390,7 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
   const rangeRate = status.bonuses.get(ranged ? "bLongAtkRate" : "bShortAtkRate");
   const ignore = Math.min(100, status.bonuses.with("bIgnoreDefRaceRate", raceKey(target.race), ALL.race) +
     status.bonuses.with("bIgnoreDefClassRate", target.boss ? "Class_Boss" : "Class_Normal", ALL.class));
+  const res = flags.has("SimpleDefense") ? 0 : resistance(game, status, target, false);
   const one = (roll: number, overrefine: number): number => {
     const weaponRaw = base ?? Math.trunc((roll + overrefine) * sizeFix / 100);
     // Enchant Deadly Poison adds 25% of weapon ATK as Poison damage (SC_SUB_WEAPONPROPERTY).
@@ -426,7 +434,7 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
     if (ranged && status.build.skills.SU_POWEROFLIFE && summonerPoints(status.build.skills, "life") >= 20) {
       damage += Math.trunc(damage * 20 / 100);
     }
-    if (target.res > 0) damage -= Math.trunc(target.res / (target.res + 400) * 0.8 * damage);
+    if (res > 0) damage -= Math.trunc(res / (res + 400) * 0.8 * damage);
     if (!ignoreDef) {
       // Expiatio cuts what the bonuses leave.
       const left = (def: number) =>
@@ -476,6 +484,7 @@ export function magicDamage(game: Game, status: Status, target: Target, skill: S
     status.bonuses.with("bIgnoreMdefClassRate", target.boss ? "Class_Boss" : "Class_Normal", ALL.class) +
     5 * (context.sc.SC_EXPIATIO ?? 0));
   const account = accountDamage(status, target, { element: skillElement });
+  const mres = resistance(game, status, target, true);
   const one = (matk: number): number => {
     let damage = magicCardfix(status, target, matk + constant, skillElement, ignoreElement, layers);
     if (status.weapon.type === "2hStaff" && status.build.skills.AG_TWOHANDSTAFF) {
@@ -483,7 +492,7 @@ export function magicDamage(game: Game, status: Status, target: Target, skill: S
     }
     if (status.smatk > 0) damage += Math.trunc(damage * status.smatk / 100);
     damage = Math.trunc(damage * ratio / 100);
-    if (target.mres > 0) damage -= Math.trunc(target.mres / (target.mres + 400) * 0.8 * damage);
+    if (mres > 0) damage -= Math.trunc(mres / (mres + 400) * 0.8 * damage);
     const mdef = Math.max(0, target.mdef - target.mdef * ignoreMdef / 100);
     damage = Math.trunc(damage * (1000 + mdef) / (1000 + mdef * 10)) - target.mdef2;
     damage = Math.trunc(damage * (100 + account) / 100);

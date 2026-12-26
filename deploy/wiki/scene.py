@@ -1,6 +1,6 @@
 """Draws a spot in the game as the client shows it, from the client's own maps, models and sprites, for the wiki's
-pictures (pictures.py). It reads the formats this server's maps use: .gat 1.2, .rsw 2.1, .gnd 1.7 and .rsm 1.4.
-raster.mjs does the drawing.
+pictures (pictures.py). It reads the formats this server's maps use, all but a2_rift005's: .gat 1.2 and 1.3, .rsw 2.1 to
+2.7, .gnd 1.7 to 1.9, .rsm 1.4 and 1.5, and .rsm2 2.2 and 2.3. raster.mjs does the drawing.
 
 Units are the client's: 5 to a map cell, x to the east, z to the north, and y down.
 """
@@ -39,8 +39,9 @@ class Reader:
     def one(self, layout='i'):
         return self.take(layout)[0]
 
-    def name(self, size):
-        return text(self.take('%ds' % size)[0])
+    def name(self, size=None):
+        """A name of a fixed size, or without one, a name with its length before it."""
+        return text(self.take('%ds' % (self.one() if size is None else size))[0])
 
 
 # Matrices are three rows of four: a turn and scale, and a move.
@@ -76,14 +77,17 @@ def apply(m, p):
 
 
 class Model:
-    """An .rsm: its faces as (texture name, both sides, three points, three (u, v)), standing on its middle."""
+    """An .rsm or .rsm2: its faces as (texture name, both sides, three points, three (u, v)). An .rsm stands on its middle."""
 
     def __init__(self, data):
         r = Reader(data)
         magic, major, minor = r.take('4s2B')
-        if magic != b'GRSM' or (major, minor) != (1, 4):
+        if magic != b'GRSM' or (major, minor) not in ((1, 4), (1, 5), (2, 2), (2, 3)):
             raise ValueError(f'a model of version {major}.{minor}')
         r.take('ii')
+        if major == 2:
+            self.newer(r, minor)
+            return
         r.take('B16s')
         self.textures = [r.name(40) for _ in range(r.one())]
         main = r.name(40)
@@ -107,6 +111,36 @@ class Model:
             ps = [(p[0] - middle[0], p[1] - bottom, p[2] - middle[1]) for p in ps]
             self.faces += [(self.textures[node['textures'][texture]], both, [ps[i] for i in at],
                             [node['uvs'][i] for i in uv]) for at, uv, texture, both in node['faces']]
+
+    def newer(self, r, minor):
+        """An .rsm2's faces. Its nodes hold their place in the whole model, so its tree doesn't matter while it stands
+        still."""
+        r.take('Bf')
+        self.textures, self.faces = [r.name() for _ in range(r.one())] if minor == 2 else [], []
+        for _ in range(r.one()):
+            r.name()
+        for _ in range(r.one()):
+            r.name(), r.name()
+            own = [r.one() if minor == 2 else r.name() for _ in range(r.one())]
+            textures = [self.textures[i] for i in own] if minor == 2 else own
+            m, at = r.take('9f'), r.take('3f')
+            place = tuple((m[i], m[i + 3], m[i + 6], at[i]) for i in range(3))
+            points = [(x, -y, z) for x, y, z in (apply(place, r.take('3f')) for _ in range(r.one()))]      # y is up here
+            uvs = [r.take('4x2f') for _ in range(r.one())]
+            for _ in range(r.one()):
+                size = r.one()
+                face = r.take('8H2i')
+                r.take('%dx' % (size - 24))
+                self.faces.append((textures[face[6]], face[8], [points[i] for i in face[:3]], [uvs[i] for i in face[3:6]]))
+            for layout in ('i4f', 'i4f', 'i3fi'):       # how it grows, turns and moves
+                for _ in range(r.one()):
+                    r.take(layout)
+            for _ in range(r.one() if minor == 3 else 0):       # how its textures move
+                r.take('i')
+                for _ in range(r.one()):
+                    r.take('i')
+                    for _ in range(r.one()):
+                        r.take('if')
 
     @staticmethod
     def node(r):
@@ -133,7 +167,9 @@ class Model:
 class Ground:
     def __init__(self, data):
         r = Reader(data)
-        r.take('4s2B')
+        _, major, minor = r.take('4s2B')
+        if major != 1 or minor not in (7, 8, 9):
+            raise ValueError(f'a ground of version {major}.{minor}')
         self.width, self.height = r.take('2i')
         r.one('f')
         count, size = r.take('2i')
@@ -142,6 +178,11 @@ class Ground:
         self.lights = [r.take('%ds' % (w * h * 4))[0] for _ in range(count)]
         self.surfaces = [r.take('8f2H4B') for _ in range(r.one())]
         self.cells = [r.take('4f3i') for _ in range(self.width * self.height)]
+        self.water = None       # its zones across, how many down, and each one's level and kind
+        if minor >= 8:
+            level, kind, *_, across, down = r.take('fi3f3i')
+            zones = [r.take('fi3fi')[:2] if minor == 9 else (r.one('f'), kind) for _ in range(across * down)]
+            self.water = across, down, zones or [(level, kind)]
 
     def cell(self, x, z):
         return self.cells[z * self.width + x] if 0 <= x < self.width and 0 <= z < self.height else None
@@ -152,18 +193,25 @@ class World:
 
     def __init__(self, data):
         r = Reader(data)
-        r.take('4s2B160s')
-        self.water, self.water_kind = r.take('fi')
-        r.take('3fi')
+        _, major, minor = r.take('4s2B')
+        if major != 2 or not 1 <= minor <= 7:
+            raise ValueError(f'a map of version {major}.{minor}')
+        build = r.one() if minor >= 5 else 0
+        r.take('%ds' % (161 if minor >= 2 else 160))
+        self.water, self.water_kind = r.take('fi') if minor < 6 else (None, None)       # then the .gnd has it
+        if minor < 6:
+            r.take('3fi')
         around, up = (math.radians(v) for v in r.take('2i'))
         self.diffuse, self.ambient = r.take('3f'), r.take('3f')
         self.sun = -math.cos(around) * math.sin(up), -math.cos(up), -math.sin(around) * math.sin(up)
         r.take('f4i')
+        if minor >= 7:
+            r.take('%di' % r.one())     # colors
         self.models = []
         for _ in range(r.one()):
             kind = r.one()
             if kind == 1:
-                r.take('52s')
+                r.take('%dx' % (52 + (minor >= 6 and build >= 187) + 4 * (minor >= 7)))
                 self.models.append((r.name(80), r.take('80s9f')[1:]))
             else:
                 r.take({2: '108s', 3: '192s', 4: '116s'}[kind])
@@ -256,7 +304,7 @@ class Scene:
                 total = normals.setdefault(corner, [0, 0, 0])
                 for i in range(3):
                     total[i] += normal[i]
-        wet = self.named('워터\\water%d00.jpg' % self.world.water_kind)
+        across, down, zones = ground.water or (1, 1, [(self.world.water, self.world.water_kind)])
         for x, z in spots:
             cell, points = ground.cell(x, z), tops(x, z)
             if cell[4] >= 0:
@@ -270,8 +318,10 @@ class Scene:
                 a, b = points[3], points[1]
                 self.add_quad(ground.surfaces[cell[6]], [a, b, (a[0], east[2], a[2]), (b[0], east[0], b[2])],
                               [(-1, 0, 0)] * 4)
-            if max(cell[:4]) > self.world.water:
-                level = [(p[0], self.world.water, p[2]) for p in points]
+            water, kind = zones[z * down // ground.height * across + x * across // ground.width]
+            if max(cell[:4]) > water:
+                wet = self.named('워터\\water%d00.jpg' % kind)
+                level = [(p[0], water, p[2]) for p in points]
                 corners = [(level[i], ((x % 4 + i % 2) / 4, (z % 4 + i // 2) / 4), (0, 0), (1, 1, 1)) for i in range(4)]
                 for three in ((0, 1, 2), (2, 1, 3)):
                     self.add(wet, -2, 1, [corners[i] for i in three])

@@ -21,8 +21,9 @@ export type Band = {
   name: string;
   minLevel: number;
   maxLevel: number;
-  /** Which classes play it: first classes in Act 1, second classes in the other acts, third classes after. */
-  classes: "first" | "second" | "third";
+  /** Which classes play it: first classes in Act 1, second classes in the other acts, third classes up to level 200 and
+   * fourth classes after. */
+  classes: "first" | "second" | "third" | "fourth";
   /** The most-spawned monster of the band's first map. Fresh builds are measured on the maps it spawns on. */
   entry: number;
   /** The most-spawned monster of the band's last open map, which picks the maps of invested and capped builds. */
@@ -39,6 +40,8 @@ export type Kit = {
   ammo?: string;
   /** How much of the stat cap each stat aims for, relative to the others. */
   stats: Partial<Record<Stat, number>>;
+  /** The same for a fourth class's traits and their cap. */
+  traits?: Partial<Record<Stat, number>>;
 };
 
 export type Kind = "fresh" | "invested" | "capped";
@@ -46,6 +49,8 @@ export type Kind = "fresh" | "invested" | "capped";
 /** A JSON file beside the calculator's modules. */
 export const readJson = (name: string) => JSON.parse(readFileSync(new URL(name, import.meta.url), "utf8"));
 export const BANDS: Band[] = readJson("./bands.json").bands;
+/** The bands past the acts. */
+const LATER = BANDS.filter(({ classes }) => classes === "third" || classes === "fourth");
 export const KITS: Record<Band["classes"], Kit[]> = readJson("./kits.json");
 const crafting = loadCrafting();
 
@@ -131,20 +136,26 @@ function pickBase(game: Game, level: number, job: string, fits: (item: ItemData)
 /** Spends the level's status points by the kit's weights: each point goes to the stat furthest below its aim. */
 export function allocateStats(game: Game, level: number, cap: number, weights: Partial<Record<Stat, number>>) {
   const stats = Object.fromEntries(STATS.map((stat, i) => [stat, i < 6 ? 1 : 0])) as Record<Stat, number>;
-  let points = game.data.statPoints[Math.min(level, game.data.statPoints.length) - 1] ?? 0;
+  const points = game.data.statPoints[Math.min(level, game.data.statPoints.length) - 1] ?? 0;
+  return spend(stats, points, cap, weights, statCost);
+}
+
+/** Spends points on the stats by the weights, as allocateStats says. `cost` gives a stat's next point's price. */
+function spend(stats: Record<Stat, number>, points: number, cap: number, weights: Partial<Record<Stat, number>>,
+  cost: (value: number) => number) {
   const aims = Object.entries(weights) as Array<[Stat, number]>;
   for (;;) {
     let pick: Stat | undefined;
     let lowest = Infinity;
     for (const [stat, weight] of aims) {
       const share = stats[stat] / (weight * cap);
-      if (stats[stat] < Math.round(weight * cap) && share < lowest && statCost(stats[stat]) <= points) {
+      if (stats[stat] < Math.round(weight * cap) && share < lowest && cost(stats[stat]) <= points) {
         lowest = share;
         pick = stat;
       }
     }
     if (!pick) break;
-    points -= statCost(stats[pick]);
+    points -= cost(stats[pick]);
     stats[pick]++;
   }
   return stats;
@@ -565,18 +576,30 @@ function baseGear(game: Game, kit: Kit, level: number, refine: number, step?: nu
 let skillData: SkillData | undefined;
 
 /**
+ * The job level a fourth class has at a base level. It changes class at 200 and reaches about job 22 in its first hour
+ * and 43 in twenty (#237), when it's near base level 215.
+ */
+export const fourthJobLevel = (baseLevel: number, most: number): number =>
+  Math.min(most, 22 + Math.trunc((baseLevel - 200) * 1.5));
+
+/**
  * The kit's build at a level with every skill it can learn at its top level, and its gear before affixes. A second or
  * third class left its first class at job level 50, so it has Full training once, and its own line's mastery ranks.
  */
 export function bareBuild(game: Game, kit: Kit, level: number, refine: number, step?: number): Build {
   const job = game.job(game.jobIds[kit.job.toUpperCase()]);
-  const cap = (skillData ??= loadSkills()).jobs[job.id].statCap;
+  const { jobs, traitCap } = skillData ??= loadSkills();
   const baseLevel = Math.min(level, job.maxBaseLevel ?? level);
   const build: Build = {
-    job: job.id, baseLevel, jobLevel: job.maxJobLevel ?? 50, skills: { ...(job.skills ?? {}) },
-    stats: allocateStats(game, baseLevel, cap, kit.stats), equipment: baseGear(game, kit, baseLevel, refine, step),
+    job: job.id, baseLevel, jobLevel: kit.traits ? fourthJobLevel(baseLevel, jobs[job.id].maxJobLevel) : job.maxJobLevel ?? 50,
+    skills: { ...(job.skills ?? {}) }, stats: allocateStats(game, baseLevel, jobs[job.id].statCap, kit.stats),
+    equipment: baseGear(game, kit, baseLevel, refine, step),
     trained: trainedClass(game, job.id) ? 1 : 0, caps: FIXED_CAPS,
   };
+  if (kit.traits) {
+    const points = game.data.traitPoints[baseLevel - 1] + game.data.battle.trait_points_job_change;
+    spend(build.stats as Record<Stat, number>, points, traitCap, kit.traits, () => 1);
+  }
   return { ...build, mastery: ownMastery(game, build) };
 }
 
@@ -740,9 +763,8 @@ export function bandRefine(game: Game, band: Band): number {
     .findLastIndex((tier, level) => level <= ASSUMPTIONS.refine && tier <= at);
 }
 
-/** The gear step a band's invested build has re-forged its gear to: one for each third-class band, in order. */
-export const bandStep = (band: Band): number | undefined =>
-  band.classes === "third" ? 1 + BANDS.filter((b) => b.classes === "third").indexOf(band) : undefined;
+/** The gear step a band's invested build has re-forged its gear to: one for each band past the acts, in order. */
+export const bandStep = (band: Band): number | undefined => 1 + LATER.indexOf(band) || undefined;
 
 /** First classes start at the job change, base level 10. */
 const JOB_CHANGE_LEVEL = 10;

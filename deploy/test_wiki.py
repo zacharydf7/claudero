@@ -1,6 +1,7 @@
 """Tests for the wiki's pictures (deploy/wiki). Run from the repo root: python -m unittest discover -s deploy"""
 import json
 import re
+import struct
 import sys
 import unittest
 from pathlib import Path
@@ -112,6 +113,47 @@ class SceneTests(unittest.TestCase):
     def test_turned_should_turn_x_to_y_when_given_a_quarter_turn_around_z(self):
         point = scene.apply(scene.turned(scene.math.pi / 2, 0, 0, 1), (1, 0, 0))
         self.assertEqual([round(v, 6) for v in point], [0, 1, 0])
+
+    def test_model_should_stand_above_the_ground_when_given_a_newer_model(self):
+        name = lambda text: struct.pack('<i', len(text)) + text
+        for minor in (2, 3):
+            data = b'GRSM' + struct.pack('<2B2iBf', 2, minor, 0, 0, 255, 30)
+            data += (struct.pack('<i', 1) + name(b'bark.bmp') if minor == 2 else b'') + struct.pack('<i', 1) + name(b'tree')
+            data += struct.pack('<i', 1) + name(b'tree') + name(b'')
+            data += struct.pack('<2i', 1, 0) if minor == 2 else struct.pack('<i', 1) + name(b'bark.bmp')
+            data += struct.pack('<9f3f', 1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+            data += struct.pack('<i9f', 3, 0, 0, 0, 1, 0, 0, 0, 40, 0)
+            data += struct.pack('<i', 1) + struct.pack('<4B2f', 0, 0, 0, 0, .5, .25)
+            data += struct.pack('<2i8H2i', 1, 24, 0, 1, 2, 0, 0, 0, 0, 0, 1, 0)
+            data += struct.pack('<4i', 0, 0, 0, 0)
+            [(texture, both, points, uvs)] = scene.Model(data).faces
+            self.assertEqual((texture, both, points[2], uvs[0][-2:]), ('bark.bmp', 1, (5, -40, 0), (.5, .25)))
+
+    def test_world_should_find_its_models_when_given_each_version(self):
+        for minor, build, extra in ((1, 0, 0), (5, 271, 0), (6, 197, 1), (7, 227, 5)):
+            data = b'GRSW' + struct.pack('<2B', 2, minor) + (struct.pack('<i', build) if minor >= 5 else b'')
+            data += bytes(161 if minor >= 2 else 160) + (struct.pack('<fi3fi', 7, 3, 0, 0, 0, 0) if minor < 6 else b'')
+            data += struct.pack('<2i6f', 45, 45, *[1] * 6) + bytes(20)
+            data += struct.pack('<3i', 2, 8, 9) if minor >= 7 else b''
+            data += struct.pack('<2i', 1, 1) + bytes(52 + extra) + b'tree.rsm'.ljust(80, b'\0') + bytes(80)
+            data += struct.pack('<9f', *range(1, 10))
+            world = scene.World(data)
+            self.assertEqual(world.models, [('tree.rsm', tuple(range(1, 10)))], (minor, build))
+            self.assertEqual(world.water, 7 if minor < 6 else None)
+
+    def test_ground_should_hold_each_zones_water_when_given_a_newer_one(self):
+        zones = {8: struct.pack('<2f', 5, -4), 9: struct.pack('<fi3fifi3fi', 5, 1, 0, 0, 0, 0, -4, 2, 0, 0, 0, 0)}
+        for minor, water in ((7, None), (8, (2, 1, [(5, 3), (-4, 3)])), (9, (2, 1, [(5, 1), (-4, 2)]))):
+            data = b'GRGN' + struct.pack('<2B2if', 1, minor, 1, 1, 10) + struct.pack('<2i', 0, 80)
+            data += struct.pack('<4i', 0, 8, 8, 1) + struct.pack('<i', 0) + struct.pack('<4f3i', 0, 0, 0, 0, -1, -1, -1)
+            data += struct.pack('<fi3f3i', 7, 3, 1, 2, 50, 3, 2, 1) + zones[minor] if water else b''
+            self.assertEqual(scene.Ground(data).water, water)
+
+    def test_readers_should_name_the_version_when_they_cannot_read_it(self):
+        for reader, data in ((scene.World, b'GRSW\x01\x09'), (scene.Ground, b'GRGN\x01\x05'),
+                             (scene.Model, b'GRSM\x01\x03')):
+            with self.assertRaisesRegex(ValueError, r'version \d\.\d'):
+                reader(data)
 
 
 if __name__ == '__main__':

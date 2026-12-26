@@ -3,9 +3,10 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { critChance, expectedDamage, magicDamage, type SkillModel, targetOf, weaponDamage } from "../src/calc/battle.ts";
 import {
-  affixCandidates, ASSUMPTIONS, ATTACKS, attackSkills, bandCaps, BANDS, bandRefine, bandStep, type Benchmark, canWear,
-  capBuild, capFor, capsFor, castCycle, fieldMix, MAX_TOGETHER, median, middleSeconds, type Mix, monsterHit, power,
-  type Power, RARE_DELAY_MS, readJson, secondsToDie, usableSkills, WINDOW, windowMisses, womenOnly,
+  affixCandidates, ASSUMPTIONS, ATTACKS, attackSkills, bandCaps, BANDS, bandRefine, bandStep, bareBuild, type Benchmark,
+  canWear, capBuild, capFor, capsFor, castCycle, fieldMix, KITS, MAX_TOGETHER, median, middleSeconds,
+  type Mix, monsterHit, power, type Power, RARE_DELAY_MS, readJson, secondsToDie, usableSkills, WINDOW, windowMisses,
+  womenOnly,
 } from "../src/calc/benchmark.ts";
 import { type mythicPowers, MYTHICS } from "../src/calc/mythics.ts";
 import { selfBuffs, withSelfBuffs } from "../src/calc/buffs.ts";
@@ -1144,6 +1145,37 @@ test("attackSkills_ShouldLeaveOutComboSteps_WhenTheJobHasACombo", () => {
   }
   assert.ok(!attackSkills(game, "Star_Emperor").some(({ skill }) => skill.name === "SJ_SOLARBURST"));
   assert.ok(!attackSkills(game, "Rebellion").some(({ skill }) => skill.name === "RL_QD_SHOT"));
+});
+
+test("weaponDamage_ShouldIgnoreAtMostHalfOfRes_WhenTheBonusIgnoresMore", () => {
+  const deals = (res: number, ignored: number) => weaponDamage(game,
+    computeStatus(game, novice([bonus("bIgnoreResRaceRate", "RC_All", ignored)])), { ...DUMMY_10, def2: 0, res }).damage;
+  // 80% x 400 / (400 + 400) less, or 80% x 200 / (200 + 400) with half ignored.
+  assert.ok(Math.abs(deals(400, 0) / deals(0, 0) - 0.6) < 0.02);
+  assert.ok(Math.abs(deals(400, 50) / deals(0, 0) - (1 - 0.8 / 3)) < 0.02);
+  assert.equal(deals(400, 90), deals(400, 50));
+});
+
+test("magicDamage_ShouldIgnoreHalfOfMres_WhenTheBonusIgnoresHalf", () => {
+  const deals = (mres: number, ignored: number) => magicDamage(game,
+    computeStatus(game, novice([bonus("bIgnoreMResRaceRate", "RC_All", ignored)])), { ...DUMMY_10, mres },
+    SKILLS.MG_FIREBOLT, 1).damage;
+  assert.equal(deals(400, 50), deals(200, 0));
+  assert.ok(deals(400, 0) < deals(400, 50));
+});
+
+test("bareBuild_ShouldSpendEveryTraitPoint_WhenGivenEachFourthClass", () => {
+  assert.equal(KITS.fourth.length, 20);
+  for (const kit of KITS.fourth) {
+    const { stats, jobLevel } = bareBuild(game, kit, 205, 0);
+    // 7 at the job change and 19 by level 205.
+    assert.equal(stats.pow + stats.sta + stats.wis + stats.spl + stats.con + stats.crt, 26, kit.job);
+    assert.equal(jobLevel, 29, kit.job);
+  }
+});
+
+test("bareBuild_ShouldStopAtTheJobsHighestLevel_WhenAFourthClassIsFarPastTheChange", () => {
+  assert.deepEqual([200, 214, 240].map((level) => bareBuild(game, KITS.fourth[0], level, 0).jobLevel), [22, 43, 60]);
 });
 
 test("computeStatus_ShouldRaiseMaxHpByAQuarter_WhenTheClassIsAPrimaryFourthClass", () => {

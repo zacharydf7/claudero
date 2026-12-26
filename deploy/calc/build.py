@@ -23,7 +23,8 @@ Loader = getattr(yaml, 'CSafeLoader', yaml.SafeLoader)
 # The battle settings the calculator and the pace simulation read.
 BATTLE_SETTINGS = ('max_aspd', 'max_third_aspd', 'max_extended_aspd', 'max_summoner_aspd', 'item_rate_equip',
                    'item_rate_equip_boss', 'item_rate_equip_mvp', 'item_rate_card', 'agi_penalty_count',
-                   'agi_penalty_num', 'elite_chance', 'elite_minion_min', 'elite_minion_max')
+                   'agi_penalty_num', 'elite_chance', 'elite_minion_min', 'elite_minion_max', 'max_res_mres_ignored',
+                   'trait_points_job_change')
 
 # What each hit of a field monster's attack skill deals: % of ATK (MATK for magic) at level 1, and what each further
 # level adds (calculateSkillRatio in src/map/skills). The build stops at an attack that isn't here.
@@ -445,10 +446,11 @@ def combos():
     return out
 
 
-def stat_points():
+def stat_points(key='Points'):
+    """The status or trait points a character has by each level."""
     points = {}
     for path in ('db/re/statpoint.yml', 'db/import/statpoint.yml'):
-        points.update({entry['Level']: entry['Points'] for entry in body(ROOT / path)})
+        points.update({entry['Level']: entry.get(key, 0) for entry in body(ROOT / path)})
     return [points[level] for level in sorted(points)]
 
 
@@ -582,7 +584,8 @@ def main():
                                             [settings['SealItem'], 60006]))
     data = {'items': item_list, 'monsters': monsters(card_ids), 'skills': skills(item_ids), 'jobs': jobs(),
             'refine': refine(), 'sizeFix': size_fix(), 'attributes': attributes(), 'options': random_options(),
-            'combos': combos(), 'statPoints': stat_points(), 'battle': battle_settings(), 'loot': loot_data,
+            'combos': combos(), 'statPoints': stat_points(),
+            'traitPoints': stat_points('TraitPoints'), 'battle': battle_settings(), 'loot': loot_data,
             'gearSteps': gear_steps(), 'spawns': spawns(), 'scriptConstants': class_maps()[3]}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, separators=(',', ':'), ensure_ascii=False) + '\n', encoding='utf-8')

@@ -139,6 +139,8 @@ type GameData = {
   combos: Array<{ items: string[]; script: string }>;
   /** Status points by base level, from level 1. */
   statPoints: number[];
+  /** A fourth class's trait points by base level, without the ones the job change gives. */
+  traitPoints: number[];
   /** Battle settings by conf name, as max_third_aspd. */
   battle: Record<string, number>;
   loot: LootData;
