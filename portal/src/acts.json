@@ -8131,6 +8131,26 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 93067,
+     "title": "The Road Home",
+     "kind": "side",
+     "daily": null,
+     "giver": "Pilgrim Teodor",
+     "place": "Drowned Isle",
+     "area": "Drowned Isle",
+     "description": "Find the three things Teodor's family left on the road. What he remembers about each of them is in your quest log, under The Road Home: What Teodor Said. The Drowned Pilgrims stop near them and stare. Look where they look. Teodor is at the edge of the chapel ruins on the Drowned Isle (105, 165).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Home",
+       "count": 3,
+       "label": "home",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [
@@ -8678,6 +8698,16 @@
      "map": "a3_wreck",
      "place": "The Shipgraveyard",
      "mob": 31748,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
+     ]
+    },
+    {
+     "map": "a3_isle",
+     "place": "Drowned Isle",
+     "mob": 31749,
      "amount": 1,
      "minutes": [
       10,

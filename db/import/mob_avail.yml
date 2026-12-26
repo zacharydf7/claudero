@@ -820,6 +820,8 @@ Body:
     Sprite: BYORGUE
   - Mob: A3_WRECKMONGER
     Sprite: 4JOB_WRAITH
+  - Mob: A3_HYMNBREAKER
+    Sprite: MG_F_UNDEAD_KNIGHT
   - Mob: A3_LOST_TEMPLE_BLADE
     Sprite: WANDER_MAN
   - Mob: A3_CURSED_SCRIPTURE

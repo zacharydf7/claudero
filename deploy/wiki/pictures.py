@@ -21,8 +21,8 @@ NPC = re.compile(r'^(\w+),(\d+),(\d+),\d+\t(?:script|duplicate\([^)]*\))\t([^\t]
 SPROUT = '1080'     # $@GardenSprout in npc/custom/garden.txt
 # What each trade's plants look like ripe: $@GardenLook there
 RIPE = ['4_RED_FLOWER', '1084', '4_BLUE_FLOWER', '1915', '4_YELL_FLOWER', '1914']
-# The wild plants that trees hide from the south: which way to turn the camera, in degrees
-TURNS = {'3': 135, '10': 135, '29': 225}
+# The wild plants and other spots that trees hide from the south: which way to turn the camera, in degrees
+TURNS = {'3': 135, '10': 135, '29': 225, 'isle-bundle': 90}
 DARK = '#5a3d00'
 GOLD = '#ffd76a'
 
@@ -127,6 +127,15 @@ def wild(place, x, y, look, turn):
     return lambda art: art.spot(place, x, y, 26, look, turn)
 
 
+# The pictures of the map walkthroughs: the script (npc/custom) and the NPC each one points at
+PLACES = {
+    'isle-cannon': ('drowned_isle', 'Cannon#is1'),
+    'isle-teodor': ('drowned_isle', 'Pilgrim Teodor#is'), 'isle-maren': ('drowned_isle', 'Sister Maren#is'),
+    'isle-comb': ('drowned_isle', 'Something Small#is0'), 'isle-pipe': ('drowned_isle', 'Something Small#is1'),
+    'isle-whistle': ('drowned_isle', 'Something Small#is2'), 'isle-chest': ('drowned_isle', "Gunners' Chest#is0"),
+    'isle-bundle': ('drowned_isle', "Pilgrim's Bundle#is1")}
+
+
 def pictures():
     """{picture: what draws it}."""
     all_of = {'fennel': lambda art: art.spot('market', *GARDEN['Fennel'][1:3], 26, GARDEN['Fennel'][3]),
@@ -136,6 +145,9 @@ def pictures():
     for name, spot in npcs('garden_finds').items():
         number = re.search(r'#wild(\d+)$', name)[1]
         all_of[f'wild-{number}'] = wild(*spot, TURNS.get(number, 0))
+    for name, (script, person) in PLACES.items():
+        all_of[name] = wild(*npcs(script)[person], TURNS.get(name, 0))
+    all_of['isle-gate'] = wild('a3_isle', 155, 225, '2474', 0)  # the Hymnbreaker's sprite
     return all_of
 
 

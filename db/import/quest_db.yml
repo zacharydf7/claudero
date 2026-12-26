@@ -932,6 +932,9 @@ Body:
   # The Shipgraveyard (npc/custom/shipgraveyard.txt)
   - Id: 93066
     Title: What She Carried
+  # The Drowned Isle (npc/custom/drowned_isle.txt)
+  - Id: 93067
+    Title: The Road Home
   # Act 4's side quests (npc/custom/act4_side.txt).
   - Id: 94001
     Title: The Hanged of the Heath
@@ -1383,6 +1386,8 @@ Body:
     Title: The Open Ledger - Nine Picks
   - Id: 97058
     Title: The Open Ledger - The Page
+  - Id: 97063
+    Title: The Road Home - What Teodor Said
   - Id: 97062
     Title: What She Carried - Whose They Were
   - Id: 97061

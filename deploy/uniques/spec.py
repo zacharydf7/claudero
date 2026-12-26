@@ -2762,6 +2762,21 @@ for (.@i = 0; .@i < .@n; .@i++)
          '-10%', 'autobonus "{ bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15; bonus bCastrate,-10; }",'
          '100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";'),
     ], [(6, 12, 24), (2, 160, 320), (170, 14, 21)], exclusive=True),
+    # The shell is Pilgrim Teodor's thanks for The Road Home on the Drowned Isle (npc/custom/drowned_isle.txt). The
+    # Hymnbreaker drops the mace, and Sister Maren makes it.
+    Unique(61695, "Pilgrim's Shell", 2608, 66, [], 'Hold it to your ear. That humming is them.', [
+        ('INT +3, VIT +2', 'bonus bInt,3; bonus bVit,2;'),
+        ('Max HP +4%, Max SP +4%', 'bonus bMaxHPrate,4; bonus bMaxSPrate,4;'),
+        ('Damage taken from Undead monsters -6%', 'bonus2 bSubRace,RC_Undead,6;'),
+        ("Tyrant's Hounds and Smuggler Lookouts can't call others after you", None),
+    ], [(1, 900, 1800), (6, 12, 24), (22, 30, 60)], exclusive=True),
+    Unique(61696, 'Hymnbreaker', 1522, 68, [], 'It hits the same note every time.', [
+        ('STR +4, INT +3', 'bonus bStr,4; bonus bInt,3;'),
+        ('ATK +10%, MATK +8%', 'bonus bAtkRate,10; bonus bMatkRate,8;'),
+        ('Damage against Undead monsters +12%', 'bonus2 bAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Undead,12;'),
+        ('Attacks have an 8% chance to break the hymn around you: Napalm Vulcan, level 5',
+         'bonus3 bAutoSpell,"HW_NAPALMVULCAN",5,80;'),
+    ], [(3, 12, 24), (17, 60, 120), (6, 12, 24)], exclusive=True),
     # The Wreckmonger drops the sword in the Shipgraveyard (npc/custom/shipgraveyard.txt), and Skipper Nance makes it. The
     # lifeline is her thanks for What She Carried.
     Unique(61693, 'The Haggler', 1119, 67, [], 'It never pays the asking price.', [

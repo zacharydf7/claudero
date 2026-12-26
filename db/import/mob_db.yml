@@ -19354,6 +19354,54 @@ Body:
         StealProtected: true
       - Item: The_Haggler
         Rate: 100
+  # The Drowned Isle's boss (npc/custom/drowned_isle.txt)
+  - Id: 31749
+    AegisName: A3_HYMNBREAKER
+    Name: The Hymnbreaker
+    Level: 71
+    Hp: 130000
+    BaseExp: 6900
+    JobExp: 5500
+    Attack: 228
+    Attack2: 28
+    Defense: 94
+    MagicDefense: 35
+    Str: 84
+    Agi: 50
+    Vit: 60
+    Int: 30
+    Dex: 72
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Medium
+    Race: Undead
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 190
+    AttackDelay: 1400
+    AttackMotion: 576
+    ClientAttackMotion: 432
+    DamageMotion: 360
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Hymnbreakers_Seal
+        Rate: 10000
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Blotted_Hymnal
+        Rate: 10000
+      - Item: Hymnbreaker_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Hymnbreaker
+        Rate: 100
   # Smugglers' Cove (npc/custom/act3.txt): its own monsters for levels 66 to 69, the smugglers and the cave's
   # creatures (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31310
@@ -19765,7 +19813,7 @@ Body:
     AttackMotion: 576
     ClientAttackMotion: 336
     DamageMotion: 420
-    Ai: 04
+    Ai: 01
     Drops:
       - Item: Rotten_Bandage
         Rate: 4500
@@ -20002,6 +20050,8 @@ Body:
     ClientAttackMotion: 480
     DamageMotion: 576
     Ai: 04
+    Modes:
+      NoRandomWalk: true
     Drops:
       - Item: Skel_Bone
         Rate: 3500
@@ -20110,7 +20160,7 @@ Body:
       - Item: Hood_
         Rate: 3
       - Item: Rime_Fur
-        Rate: 1500
+        Rate: 2500
       - Item: Tyrants_Hound_Card
         Rate: 1
         StealProtected: true

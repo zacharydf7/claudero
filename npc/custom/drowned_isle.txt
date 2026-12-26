@@ -1,0 +1,624 @@
+//===== The Drowned Isle =====================================
+//= What happens on the Drowned Isle (a3_isle, act3.txt, #261):
+//= - Four cannons that fire at the road while a Drowned Gunner stands by them, until somebody takes one and picks where
+//=   it fires.
+//= - Hounds that howl for Pilgrims, Bonefins under the shallows, Acolytes that silence and Templars that shove.
+//= - The Hymnbreaker.
+//= - Sister Maren, who makes gear out of his seals, and Pilgrim Teodor's The Road Home (93067).
+//============================================================
+
+//===== The map ==============================================
+-	script	DrownedIsle	-1,{
+OnInit:
+	.Map$ = "a3_isle";
+	// The cannons, and the three places each of them can fire at. $@GunState[] is 0 while a Gunner has it, 1 while it's
+	// free, 2 while a player has it and 3 while it's out of powder.
+	setarray $@GunX, 83, 217, 95, 211;
+	setarray $@GunY, 188, 185, 70, 71;
+	setarray $@AimX, 86, 133, 151, 213, 203, 154, 75, 114, 102, 220, 143, 214;
+	setarray $@AimY, 179, 191, 141, 171, 143, 227, 63, 75, 109, 77, 83, 113;
+	.Guns = 4;
+	// Theirs: the seconds between two shots, and what one takes of a player's Max HP, within how many cells
+	.TheirsEvery = 10;
+	.TheirsHurt = 12;
+	.TheirsReach = 3;
+	// A player's: how long it's theirs, and what a shot takes of a monster's Max HP, an elite's and a boss's
+	.OursFor = 60;
+	.OursEvery = 5;
+	.OursReach = 4;
+	.OursKill = 40;
+	.OursElite = 15;
+	.OursBoss = 2;
+	.EmptyFor = 300;
+	// The monsters' tricks
+	.TrickEvery = 8;
+	.HushReach = 3;
+	.HushFor = 2;
+	.Shove = 3;
+	.HowlReach = 8;
+	.LeapReach = 4;
+	// The Hymnbreaker
+	.HymnEvery = 15;
+	.HymnReach = 5;
+	.HymnHurt = 10;
+	.HymnHush = 3;
+	// The three keepsakes of The Road Home
+	setarray .LostX, 186, 105, 152;
+	setarray .LostY, 74, 114, 232;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	if (!getmapusers(.Map$)) {
+		// Nothing lands the moment somebody comes back.
+		deletearray .ShotAt;
+		if (.HymnAt && callfunc("F_Alive", .Breaker))
+			setunitdata .Breaker, UMOB_MODE, getmonsterinfo(31749, MOB_MODE);
+		.HymnAt = 0;
+		end;
+	}
+	callsub S_Guns;
+	callsub S_Breaker;
+	callsub S_Players;
+	if (.Now % 2) {
+		callsub S_Monsters;
+		callsub S_Stare;
+	}
+	end;
+
+//===== The cannons
+S_Guns:
+	for (.@c = 0; .@c < .Guns; .@c++) {
+		if (.ShotAt[.@c] && .Now >= .ShotAt[.@c])
+			callsub S_Lands, .@c;
+		.@state = $@GunState[.@c];
+		if (.@state == 2) {
+			if (.Now >= .Till[.@c]) {
+				.@state = 3;
+				.Till[.@c] = .Now + .EmptyFor;
+				npctalk "Cannon : *click*", "Cannon#is" + .@c;
+			} else if (.Now >= .Next[.@c]) {
+				.Next[.@c] = .Now + .OursEvery;
+				callsub S_Fires, .@c, .@c * 3 + $@GunAim[.@c], $@GunBy[.@c];
+			}
+		} else if (.@state != 3 || .Now >= .Till[.@c]) {
+			.@gunner = callsub(S_Gunner, .@c);
+			.@state = .@gunner ? 0 : 1;
+			if (.@gunner && .Now >= .Next[.@c]) {
+				.@aim = callsub(S_Aim, .@c);
+				if (.@aim >= 0) {
+					.Next[.@c] = .Now + .TheirsEvery;
+					unittalk .@gunner, "Drowned Gunner : *lights the fuse*";
+					callsub S_Fires, .@c, .@aim, 0;
+				}
+			}
+		}
+		if (.@state != $@GunState[.@c]) {
+			$@GunState[.@c] = .@state;
+			callsub S_MarkAll;
+		}
+	}
+	return;
+
+// S_Gunner <cannon>: a Gunner within 7 cells of it, or 0.
+S_Gunner:
+	.@n = getareaunits(BL_MOB, .Map$, $@GunX[getarg(0)] - 7, $@GunY[getarg(0)] - 7, $@GunX[getarg(0)] + 7,
+		$@GunY[getarg(0)] + 7, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31323 && .@mob[UMOB_HP] > 0)
+			return .@gids[.@i];
+	}
+	return 0;
+
+// S_Aim <cannon>: which of its three places has somebody within 6 cells, or -1.
+S_Aim:
+	.@from = rand(3);
+	for (.@i = 0; .@i < 3; .@i++) {
+		.@a = getarg(0) * 3 + (.@from + .@i) % 3;
+		if (callfunc("F_Living", .Map$, $@AimX[.@a], $@AimY[.@a], 6))
+			return .@a;
+	}
+	return -1;
+
+// S_Fires <cannon>, <place>, <player>: a shot lands there 2 seconds later.
+S_Fires:
+	.ShotAt[getarg(0)] = .Now + 2;
+	.ShotAim[getarg(0)] = getarg(1);
+	.ShotBy[getarg(0)] = getarg(2);
+	specialeffect EF_SUI_EXPLOSION, AREA, "Cannon#is" + getarg(0);
+	movenpc "#isshot" + getarg(0), $@AimX[getarg(1)], $@AimY[getarg(1)];
+	specialeffect EF_LOCKON, AREA, "#isshot" + getarg(0);
+	return;
+
+S_Lands:
+	.@c = getarg(0);
+	.ShotAt[.@c] = 0;
+	.@x = $@AimX[.ShotAim[.@c]];
+	.@y = $@AimY[.ShotAim[.@c]];
+	specialeffect EF_SUI_EXPLOSION, AREA, "#isshot" + .@c;
+	if (!.ShotBy[.@c]) {
+		callfunc "F_Burst", .Map$, .@x, .@y, .TheirsReach, .TheirsHurt,
+			"A cannonball. When a mark lands on the road, get " + (.TheirsReach + 1) + " cells away. Or take the cannon.";
+		return;
+	}
+	if (!attachrid(.ShotBy[.@c]))
+		return;
+	if (strcharinfo(3) == .Map$)
+		callfunc "F_MobBlast", .@x, .@y, .OursReach, .OursKill, .OursElite, .OursBoss, "cannon";
+	detachrid;
+	return;
+
+// OnTaken: the attached player has taken the cannon @gun, and picked where it fires.
+OnTaken:
+	// The dialog that led here can stay open while Gunners or another player take the cannon.
+	if ($@GunState[@gun] != 1) {
+		dispbottom "Too late. The cannon isn't free anymore.", 0xFFAA66;
+		end;
+	}
+	$@GunState[@gun] = 2;
+	$@GunBy[@gun] = getcharid(3);
+	.Till[@gun] = gettimetick(2) + .OursFor;
+	.Next[@gun] = 0;
+	freeloop(1);
+	callsub S_MarkAll;
+	end;
+
+S_MarkAll:
+	.@m = getmapunits(BL_PC, .Map$, .@who);
+	for (.@j = 0; .@j < .@m; .@j++)
+		if (attachrid(.@who[.@j])) {
+			callfunc "F_GunMarks";
+			detachrid;
+		}
+	return;
+
+//===== The monsters
+// S_Monsters: every 2 seconds, the Hounds, the Bonefins and the Gunners, who go back to their cannon after a chase. A Hound that sees somebody howls for the idle Pilgrims around
+// it. A Bonefin with nobody around lies under water, and leaps at whoever comes close.
+S_Monsters:
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_MOBID] == 31325) {
+			.@who = .@mob[UMOB_TARGETID];
+			if (.@who && getd(".Cry" + .@gid) != .@who)
+				callfunc "F_CallHelp", .@gid, .@who, 31318, .HowlReach, "*howls*";
+			setd ".Cry" + .@gid, .@who;
+		} else if (.@mob[UMOB_MOBID] == 31320) {
+			.@under = .@mob[UMOB_SCOPTION] & OPTION_HIDE;
+			if (!.@under && .@mob[UMOB_TARGETID])
+				continue;
+			.@who = callfunc("F_Living", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], .LeapReach);
+			if (.@under && .@who) {
+				callfunc "F_BossShow", .@gid, .Map$, .@mob[UMOB_X], .@mob[UMOB_Y];
+				unittalk .@gid, getunitname(.@gid) + " : *splash*";
+				unitattack .@gid, .@who;
+			} else if (!.@under && !.@who)
+				callfunc "F_MobHide", .@gid;
+		} else if (.@mob[UMOB_MOBID] == 31323 && !.@mob[UMOB_TARGETID]) {
+			.@near = 0;
+			for (.@c = 1; .@c < .Guns; .@c++)
+				if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], $@GunX[.@c], $@GunY[.@c])
+						< distance(.@mob[UMOB_X], .@mob[UMOB_Y], $@GunX[.@near], $@GunY[.@near]))
+					.@near = .@c;
+			if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], $@GunX[.@near], $@GunY[.@near]) <= 5)
+				continue;
+			// The way back can be too long to walk. When nobody's looking, it's just there again.
+			if (callfunc("F_Living", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 16))
+				callfunc "F_WalkTo", .@gid, $@GunX[.@near] + 2, $@GunY[.@near] - 1;
+			else
+				unitwarp .@gid, .Map$, $@GunX[.@near] + 2, $@GunY[.@near] - 1;
+		}
+	}
+	return;
+
+// S_Players: a second for everybody here: what the monsters next to them are up to. An Acolyte silences whoever it's after
+// a second later, and a Templar shoves them.
+S_Players:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (@trick) {
+			.@gid = @trick;
+			@trick = 0;
+			if (Hp && callfunc("F_Alive", .@gid))
+				callsub S_Trick, .@gid;
+		} else if (Hp && .Now >= @tricked) {
+			@trick = callfunc("F_Attacker", 2, " 31319 31324 ");
+			if (@trick) {
+				@tricked = .Now + .TrickEvery;
+				getunitdata @trick, .@mob;
+				unittalk @trick, getunitname(@trick) + " : " +
+					(.@mob[UMOB_MOBID] == 31319 ? "*puts a finger to its lips*" : "*lowers its shoulder*");
+			}
+		}
+		detachrid;
+	}
+	return;
+
+S_Trick:
+	getunitdata getarg(0), .@mob;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@far = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
+	if (.@mob[UMOB_MOBID] == 31319) {
+		if (.@far > .HushReach)
+			return;
+		sc_start SC_SILENCE, .HushFor * 1000, 1, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF;
+		dispbottom "Hush. When an Acolyte puts a finger to its lips, get " + (.HushReach + 1) + " cells away.", 0xFFAA66;
+	} else if (.@far <= 2) {
+		.@dx = .@x - .@mob[UMOB_X];
+		.@dy = .@y - .@mob[UMOB_Y];
+		pushpc .@dx || .@dy ? callfunc("F_Dir", .@dx, .@dy) : .@mob[UMOB_LOOKDIR], .Shove;
+		dispbottom "The Templar shoves you. When it lowers its shoulder, get 3 cells away.", 0xFFAA66;
+	}
+	return;
+
+// S_Stare: Pilgrims without a target stop next to one of Teodor's keepsakes, and look at it.
+S_Stare:
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (!callfunc("F_Living", .Map$, .LostX[.@k], .LostY[.@k], 16))
+			continue;
+		.@n = getareaunits(BL_MOB, .Map$, .LostX[.@k] - 8, .LostY[.@k] - 8, .LostX[.@k] + 8, .LostY[.@k] + 8, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (.@mob[UMOB_MOBID] != 31318 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID])
+				continue;
+			.@dx = .LostX[.@k] - .@mob[UMOB_X];
+			.@dy = .LostY[.@k] - .@mob[UMOB_Y];
+			if (!.@dx && !.@dy)
+				continue;
+			unitstopwalk .@gids[.@i], USW_FIXPOS | USW_FORCE_STOP;
+			setunitdata .@gids[.@i], UMOB_LOOKDIR, callfunc("F_Dir", .@dx, .@dy);
+			if (rand(3) == 0)
+				emotion ET_STARE, .@gids[.@i];
+		}
+	}
+	return;
+
+//===== The Hymnbreaker ======================================
+// Every .HymnEvery seconds he raises his arms, and 2 seconds later breaks a hymn: it hurts and silences everybody around
+// him. At half his HP he calls two Templars.
+S_Breaker:
+	.@last = .Breaker;
+	.Breaker = callfunc("F_Boss", .Map$, 31749, .Fights ? .@last : 0);
+	if (.Breaker)
+		getunitdata .Breaker, .@mob;
+	if (.Breaker != .@last || .@mob[UMOB_HP] <= 0) {
+		if (.@last && .Fights)
+			callfunc "F_BroodLeft", .@last, true;
+		.Fights = .Called = .HymnAt = .Alone = 0;
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	.@near = callfunc("F_Living", .Map$, .@x, .@y, 14);
+	if (!.@near) {
+		// What he was about to do doesn't wait for them to come back.
+		if (.HymnAt)
+			setunitdata .Breaker, UMOB_MODE, getmonsterinfo(31749, MOB_MODE);
+		.HymnAt = 0;
+		if (!.Fights || ++.Alone < 60)
+			return;
+		callfunc "F_BroodLeft", .Breaker, true;
+		.Fights = .Called = .Alone = 0;
+		setunitdata .Breaker, UMOB_HP, .@mob[UMOB_MAXHP];
+		return;
+	}
+	.Alone = 0;
+	if (!.Fights) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] && !.@mob[UMOB_TARGETID])
+			return;
+		.Fights = true;
+		.HymnNext = .Now + 5;
+		unittalk .Breaker, "The Hymnbreaker : We sang for him for two hundred years. He never sang back.";
+	}
+	if (!.Called && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2) {
+		.Called = true;
+		unittalk .Breaker, "The Hymnbreaker : Brothers! Another one who hums!";
+		callfunc "F_BroodCall", .Breaker, .Map$, 31324, 2, .@near;
+	}
+	if (.HymnAt) {
+		if (.Now < .HymnAt)
+			return;
+		.HymnAt = 0;
+		setunitdata .Breaker, UMOB_MODE, getmonsterinfo(31749, MOB_MODE);
+		.@n = getareaunits(BL_PC, .Map$, .@x - .HymnReach, .@y - .HymnReach, .@x + .HymnReach, .@y + .HymnReach, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_SILENCE, .HymnHush * 1000, 1, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@aids[.@i];
+		callfunc "F_Burst", .Map$, .@x, .@y, .HymnReach, .HymnHurt,
+			"A hymn, broken in half. When the Hymnbreaker raises his arms, get " + (.HymnReach + 1) + " cells away.";
+		return;
+	}
+	if (.Now < .HymnNext)
+		return;
+	.HymnNext = .Now + .HymnEvery;
+	.HymnAt = .Now + 2;
+	callfunc "F_BossHold", .Breaker;
+	movenpc "#ishymn", .@x, .@y;
+	specialeffect EF_BEGINSPELL, AREA, "#ishymn";
+	unittalk .Breaker, "The Hymnbreaker : *raises his arms*";
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	@trick = 0;
+	callfunc "F_GunMarks";
+	if (@isle)
+		end;
+	@isle = true;
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	end;
+
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@isle = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	setarray .@line$,
+		"Somebody hums a hymn, a long way off. They've forgotten the words.",
+		"A howl, and then a lot of slow feet, all going the same way.",
+		"A gun goes off on the other side of the island. The echo takes its time.",
+		"The tide has left a row of shoes on the road, in pairs, pointing at the temple.";
+	dispbottom .@line$[rand(getarraysize(.@line$))], 0xE0C080;
+	end;
+}
+
+// Where the cannonballs and the hymn land
+a3_isle,1,1,0	script	#isshot0	HIDDEN_NPC,{
+	end;
+}
+a3_isle,1,1,0	duplicate(#isshot0)	#isshot1	HIDDEN_NPC
+a3_isle,1,1,0	duplicate(#isshot0)	#isshot2	HIDDEN_NPC
+a3_isle,1,1,0	duplicate(#isshot0)	#isshot3	HIDDEN_NPC
+a3_isle,1,1,0	duplicate(#isshot0)	#ishymn	HIDDEN_NPC
+
+// F_GunMarks: the cannons on the attached player's minimap: red while Gunners have one, yellow while it's free, green while
+// a player has it, and none while it's out of powder.
+function	script	F_GunMarks	{
+	if (strcharinfo(3) != "a3_isle")
+		return;
+	setarray .@color, 0xFF4444, 0xFFE060, 0x66DD66, 0;
+	for (.@c = 0; .@c < getarraysize($@GunX); .@c++)
+		viewpoint $@GunState[.@c] == 3 ? 2 : 1, $@GunX[.@c], $@GunY[.@c], 490 + .@c, .@color[$@GunState[.@c]];
+	return;
+}
+
+-	script	IsleCannon	-1,{
+	.@c = atoi(charat(strnpcinfo(2), 2));
+	switch ($@GunState[.@c]) {
+	case 0:
+		dispbottom "A Gunner still has it. Both of them have to go first.", 0xE0C080;
+		end;
+	case 1:
+		progressbar "0xE0C080", 3;
+		if ($@GunState[.@c] != 1)
+			end;
+		break;
+	case 3:
+		dispbottom "Out of powder. The next Gunners will bring some, in a few minutes.", 0xE0C080;
+		end;
+	}
+	// The three places, on the minimap for 15 seconds
+	setarray .@color, 0xFF66FF, 0x66FFFF, 0xFFFFFF;
+	for (.@i = 0; .@i < 3; .@i++)
+		viewpoint 0, $@AimX[.@c * 3 + .@i], $@AimY[.@c * 3 + .@i], 494 + .@i, .@color[.@i];
+	mes "[Cannon]";
+	mes "Where should it fire? The three places are on your minimap for a moment, in ^AA00AApink^000000, ^008888blue^000000 " +
+		"and ^777777white^000000.";
+	next;
+	.@aim = select(.Place$[.@c * 3], .Place$[.@c * 3 + 1], .Place$[.@c * 3 + 2], "Leave it") - 1;
+	if (.@aim == 3)
+		close;
+	if ($@GunState[.@c] != 1 && $@GunState[.@c] != 2) {
+		mes "[Cannon]";
+		mes "Too late. It isn't yours to aim anymore.";
+		close;
+	}
+	$@GunAim[.@c] = .@aim;
+	if ($@GunState[.@c] == 1) {
+		@gun = .@c;
+		doevent "DrownedIsle::OnTaken";
+	}
+	close;
+
+OnInit:
+	setarray .Place$,
+		"Pink, the west shore", "Blue, the north road", "White, the chapel's east side",
+		"Pink, the shore right here", "Blue, the east road", "White, the Templars' Gate",
+		"Pink, the southwest beach", "Blue, the road below the shallows", "White, the shallows",
+		"Pink, the southeast point", "Blue, the south road", "White, the east road";
+	end;
+}
+// The cannons are models in a3_isle.rsw (deploy/maps.py), and these the powder next to them.
+a3_isle,85,187,4	duplicate(IsleCannon)	Cannon#is0	4_WOODBOX
+a3_isle,219,184,4	duplicate(IsleCannon)	Cannon#is1	4_WOODBOX
+a3_isle,97,69,4	duplicate(IsleCannon)	Cannon#is2	4_WOODBOX
+a3_isle,213,70,4	duplicate(IsleCannon)	Cannon#is3	4_WOODBOX
+
+//===== Sister Maren =========================================
+a3_isle,152,66,4	script	Sister Maren#is	4_F_SISTER,{
+	mes "[Sister Maren]";
+	mes "You came by the ferry too? I told him not to take anybody else. He said you'd ^0000FFpaid^000000.";
+	next;
+	switch (select("What is this place?", "Can you make me something?", "Goodbye")) {
+	case 1:
+		mes "[Sister Maren]";
+		mes "Our order's isle. The faithful walked this road to the temple, and sang. Then the sea came in, and they " +
+			"never stopped ^0000FFwalking^000000.";
+		mes "The ones in rags won't touch you unless you start it. The ^0000FFHounds^000000 are another matter, and " +
+			"when they howl, everybody comes.";
+		next;
+		mes "[Sister Maren]";
+		mes "And mind the four ^0000FFcannons^000000. Our own, once. Two Gunners stand by each, and fire at whoever's on " +
+			"the road. Get rid of both, and it'll fire where ^0000FFyou^000000 say, for a minute.";
+		mes "I'm a sister. I didn't tell you that.";
+		next;
+		mes "[Sister Maren]";
+		mes "At the gate in the north stands the ^0000FFHymnbreaker^000000. He was our cantor. He had such a voice.";
+		close;
+	case 2:
+		mes "[Sister Maren]";
+		mes "The Hymnbreaker wears the order's ^0000FFseals^000000 on his coat. He broke every one of them himself. Three " +
+			"of those, and I can make you what he carries. He'll hate that.";
+		next;
+		.@g = callfunc("F_TradeFor", "Sister Maren", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Sister Maren]";
+		mes "There. It isn't blessed. I tried, and it ^0000FFlaughed^000000. ^777777(It's unidentified: a Magnifier shows " +
+			"its bonuses.)^000000";
+		close;
+	}
+	close;
+
+OnInit:
+	setarray .Gear, 61696;	// Hymnbreaker
+	setarray .Recipe$, "60717 3 60128 30 60126 20";
+	end;
+}
+
+//===== The Road Home ========================================
+// Pilgrim Teodor's quest (93067): three keepsakes his family left on the road, without a mark. The Pilgrims look at them
+// (S_Stare). A3Home has a bit for each that he has back or that the character carries.
+a3_isle,105,165,4	script	Pilgrim Teodor#is	4_M_OLDFRIAR,{
+	mes "[Pilgrim Teodor]";
+	switch (checkquest(93067)) {
+	case -1:
+		mes "You're warm. I can tell from here. I'm not, but I'm ^0000FFpolite^000000 about it.";
+		if (BaseLevel < 66)
+			close;
+		next;
+		mes "[Pilgrim Teodor]";
+		mes "We came here together, the four of us. Then the water came, and we lost each other on the road. I've waited " +
+			"by the chapel ever since. It's what we'd agreed on.";
+		mes "They each left something behind. If I had those, I could stop ^0000FFwaiting^000000.";
+		mes "^777777(" + callfunc("F_PowerLine", 67, 70, callfunc("F_MapPower", "a3_isle", 67, 70)) + ")^000000";
+		next;
+		if (select("I'll look for them:Not now") == 2)
+			close;
+		setquest 93067;
+		A3Home = 0;
+		callfunc "F_ClueNotes", 97063, true;
+		questinfo_refresh;
+		mes "[Pilgrim Teodor]";
+		mes .Hint$[0];
+		mes .Hint$[1];
+		mes .Hint$[2];
+		next;
+		mes "[Pilgrim Teodor]";
+		mes .Hint$[3];
+		mes "^777777(What he said is in your quest log.)^000000";
+		close;
+	case 1:
+		if (A3Home != 7) {
+			mes "^0000FF" + callfunc("F_BitCount", A3Home) + "^000000 of 3. Take your time. I've got ^0000FFplenty^000000.";
+			next;
+			mes "[Pilgrim Teodor]";
+			for (.@i = 0; .@i < 3; .@i++)
+				if (!(A3Home & 1 << .@i))
+					mes .Hint$[.@i];
+			mes .Hint$[3];
+			close;
+		}
+		callfunc "F_SideDone", 93067, "#DrownedLegacy", 1, 100, "The Road Home";
+		callfunc "F_ClueNotes", 97063, false;
+		callfunc "F_GetUnique", 61695;	// Pilgrim's Shell
+		getexp 165000, 132000;
+		questinfo_refresh;
+		mes "The comb. The pipe. And that awful ^0000FFwhistle^000000. ^777777He holds it for a while, and doesn't blow " +
+			"it.^000000";
+		next;
+		mes "[Pilgrim Teodor]";
+		mes "Take my shell. Whoever wears one is a pilgrim, and the others won't come running when something howls for " +
+			"you. They'll think you're one of ^0000FFus^000000.";
+		mes "^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		mes "I'll go in a minute. It's a nice ^0000FFevening^000000. It's been a nice evening for two hundred years.";
+		close;
+	}
+
+OnInit:
+	setarray .Hint$,
+		"My mother sat down on the south road and wouldn't go another step. She left her comb where she sat.",
+		"My father never took a road if he could wade. His pipe is in the shallows in the west.",
+		"My sister ran ahead, all the way to the gate where the templars stood. She had a tin whistle.",
+		"The others remember us. When they stop and stare at nothing, look where they look.";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 66 && checkquest(93067) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93067) == 1 && A3Home == 7";
+	end;
+}
+
+-	script	Keepsake	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(93067) != 1) {
+		dispbottom .Look$[.@k], 0xE0C080;
+		end;
+	}
+	if (A3Home & 1 << .@k) {
+		dispbottom "You have what lay here.", 0xE0C080;
+		end;
+	}
+	progressbar "0xE0C080", 2;
+	if (A3Home & 1 << .@k)
+		end;
+	A3Home |= 1 << .@k;
+	dispbottom .Found$[.@k] + " The Road Home: " + callfunc("F_BitCount", A3Home) + " of 3.", 0xE0C080;
+	if (A3Home == 7)
+		dispbottom "The Road Home: that's all of them. Teodor is at the edge of the chapel (105, 165).", 0xE0C080;
+	questinfo_refresh;
+	end;
+
+OnInit:
+	setarray .Look$, "Something small, half in the sand.", "Something small, between two stones under the water.",
+		"Something small, trodden into the ground.";
+	setarray .Found$, "A bone comb, with a few gray hairs in it.", "A clay pipe. It still smells of tobacco.",
+		"A tin whistle. You try it. A Hound answers, far away.";
+	end;
+}
+a3_isle,186,74,4	duplicate(Keepsake)	Something Small#is0	4_POINT_WHITE
+a3_isle,105,114,4	duplicate(Keepsake)	Something Small#is1	4_POINT_WHITE
+a3_isle,152,232,4	duplicate(Keepsake)	Something Small#is2	4_POINT_WHITE
+
+//===== The caches ===========================================
+// A3IsleCache has a bit for each: they open once for each character.
+-	script	IsleCache	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[" + strnpcinfo(1) + "]";
+	if (A3IsleCache & 1 << .@k) {
+		mes "Empty. The sea will have it back soon.";
+		close;
+	}
+	.@key = .@k ? 60022 : 60023;	// three Bronze Keys, or a Silver one
+	.@many = .@k ? 3 : 1;
+	if (!checkweight(.@key, .@many, 60126, 8)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A3IsleCache |= 1 << .@k;
+	getitem .@key, .@many;
+	getitem 60126, 8;	// Blessed Salt
+	mes .Note$[.@k];
+	close;
+
+OnInit:
+	setarray .Note$,
+		"The Gunners' pay, never collected. The last entry in the book says: ^0000FFno ships seen. Fired anyway.^000000",
+		"A pilgrim's bundle: bread, salt, and a map to the temple with ^0000FFalmost there!^000000 written next to it.";
+	end;
+}
+a3_isle,219,208,4	duplicate(IsleCache)	Gunners' Chest#is0	4_WOODBOX
+a3_isle,92,125,4	duplicate(IsleCache)	Pilgrim's Bundle#is1	4_WOODBOX

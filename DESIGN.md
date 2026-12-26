@@ -1575,7 +1575,7 @@ to the next, so a new player always knows where to go and never has to look up a
   around him until he's at 60%. The Peacemaker (93031 to 93033) hears both sides out and holds seal 2 of the Open Ledger.
 - The Sinkmire (levels 62 to 67, #262, npc/custom/sinkmire.txt) lies south of the Deep Jungle's glade and took that map's
   Mudback Bears, which stun and strike with earth, and Bog Hydras, which cast Cold Bolt but never move, and the Rootdeep's
-  Rot Miasmas. Pitcher Traps and Bog Fumes live here too, and Saltmarsh Toads here and in the Drowned Isle. The
+  Rot Miasmas. Pitcher Traps and Bog Fumes live here too, and Saltmarsh Toads. The
   Bog Hydra card is its chase card, and the Mudback Hide Coat drops from the Bears.
 - 26 patches of mud hold whoever stands still in one: players after 3 seconds, and Bears, Toads and Hydras that are
   fighting, which then take 25% more damage for 4 seconds, elites for 6. The Mire Hag, every 10 minutes, makes three more
@@ -1685,24 +1685,27 @@ to the next, so a new player always knows where to go and never has to look up a
 - The Shipgraveyard (levels 66 to 68, #262, npc/custom/shipgraveyard.txt) is eleven decks joined by planks. Its monsters
   come from its neighbors, cards and uniques included: Cove Otters, which pick up what lies around (the Otterskin Muffler),
   Bilge Squatters (the Clamshell Guard), Tidewrack Lurkers that poison from range (the Tidewrack Hood), Drift Krakens that curse
-  and drain blood, and Brine Whelps, which also live on the isle. Kraken Ink becomes Immaterial Arrows and Pike Fangs Sharp
+  and drain blood, and Brine Whelps. Kraken Ink becomes Immaterial Arrows and Pike Fangs Sharp
   Arrows.
 - Five of the decks are loose wrecks. Twelve kills aboard ($@WreckKills[], F_WreckKill) send one down: for 20 seconds her
   crates and trunk are open ($@WreckDown[] is 1), what a player takes stays in @hold[] until they're off her (F_HoldOut), and
   then she's under for 3 minutes, with both ends of her plank disabled. Shipgraveyard's timer runs them, the Lurkers' hold
   and the Krakens' ink, and the Wreckmonger, whose ghost sells sea materials for a minute. Skipper Nance has What She
   Carried (93066) and makes the Haggler.
-- The Drowned Isle (levels 67 to 70) has eight monsters of its own, each with a card: Drowned Pilgrims that curse and
-  strike with water, Hymnless Acolytes that silence and blind, Bonefins that strike twice and cause bleeding,
-  Saltmarsh Toads that poison and strike with water, Brine Whelps that freeze and strike with water, Drowned Gunners
-  that shoot from range with fire, Faithless Templars that stun and break armor, and Tyrant's Hounds that freeze and
-  cast cold bolts. The Faithless Templar and Tyrant's Hound cards are the isle's chase cards, and the Drowned Pilgrim,
+- The Drowned Isle (levels 67 to 71) has six monsters of its own, each with a card: Drowned Pilgrims that curse and
+  strike with water, Hymnless Acolytes that silence and blind, Bonefins that strike twice and cause bleeding, Drowned
+  Gunners that shoot from range with fire, Faithless Templars that stun and break armor, and Tyrant's Hounds that cast
+  cold bolts. The Faithless Templar and Tyrant's Hound cards are the isle's chase cards, and the Drowned Pilgrim,
   Hymnless Acolyte and Drowned Gunner cards make the Drowned Order set. The isle's monsters also drop Blessed Salt,
-  Rime Fur and Blotted Hymnals, which Arrow Crafting turns into Holy Arrows, Frozen Arrows and Silence Arrows. Seven
+  Rime Fur and Blotted Hymnals, which Arrow Crafting turns into Holy Arrows, Frozen Arrows and Silence Arrows. Five
   uniques drop only there: the Pilgrim's Sodden Robe from the Drowned Pilgrims, the Hymnless Censer from the Hymnless
-  Acolytes, the Bonefin Katar from the Bonefins, the Toadstone Ring from the Saltmarsh Toads, the Whelp-Pelt Manteau
-  from the Brine Whelps, the Drowned Gunner's Firelock from the Drowned Gunners and the Oathbreaker's Claymore from the
-  Faithless Templars.
+  Acolytes, the Bonefin Katar from the Bonefins, the Drowned Gunner's Firelock from the Drowned Gunners and the
+  Oathbreaker's Claymore from the Faithless Templars.
+- Four cannons fire at the isle's road (#261, npc/custom/drowned_isle.txt) while a Gunner stands by them. $@GunState[] says
+  who has one: Gunners, nobody, a player for a minute, or nobody for 5 minutes after that. Each has three fixed places,
+  because players can't click the ground for a script. A player's shot is F_MobBlast (area_tools.txt), as the Cove's kegs
+  are. DrownedIsle's timer runs them, the monsters and the Hymnbreaker. Teodor has The Road Home (93067), and Sister Maren
+  makes the Hymnbreaker's mace. a3_isle.rsw is the original's with four cannon models.
 - The Drowned Temple (levels 68 to 72) has eight monsters of its own, each with a card: Drowned Choristers that put
   their prey to sleep and strike with water, Bell-Bound Penitents that silence and curse, Ossuary Hoppers that stun and
   strike twice, Font Horrors that poison and cast cold bolts, Abyssal Deacons that cast soul strikes and blind,

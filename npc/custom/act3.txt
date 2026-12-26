@@ -428,18 +428,21 @@ a3_wreck,155,140,12,25	monster	Drift Kraken	31309,2,60000,60000
 a3_wreck,164,60,13,22	monster	Drift Kraken	31309,4,60000,60000
 a3_wreck,163,55	boss_monster	The Wreckmonger	31748,1,600000
 
-// Drowned Isle (67-70): the drowned order and the Tyrant's sea creatures (db/import/mob_db.yml). Drowned Pilgrims
-// curse and strike with water, Hymnless Acolytes silence and blind, Bonefins strike twice and cause bleeding,
-// Saltmarsh Toads poison and strike with water, Brine Whelps freeze and strike with water, Drowned Gunners shoot
-// from range with fire, Faithless Templars stun and break armor, and Tyrant's Hounds freeze and cast cold bolts.
-a3_isle,0,0	monster	Drowned Pilgrim	31318,14
-a3_isle,0,0	monster	Hymnless Acolyte	31319,10
-a3_isle,0,0	monster	Bonefin	31320,12
-a3_isle,0,0	monster	Saltmarsh Toad	31321,12
-a3_isle,0,0	monster	Brine Whelp	31322,10
-a3_isle,0,0	monster	Drowned Gunner	31323,8
-a3_isle,0,0	monster	Faithless Templar	31324,4
-a3_isle,0,0	monster	Tyrant's Hound	31325,4
+// The Drowned Isle (67-71, #261): Drowned Pilgrims, who start no fight, walk the road all over it, and so do Tyrant's
+// Hounds, which howl for them. Bonefins lie in the shallows in the middle and the west, Hymnless Acolytes around the chapel
+// ruins, and Faithless Templars at the gate in the north, around the Hymnbreaker. Drowned Gunners, the only ones who fight
+// from a distance, serve the four cannons. What they do, and the cannons, are in drowned_isle.txt.
+a3_isle,0,0	monster	Drowned Pilgrim	31318,45
+a3_isle,0,0	monster	Tyrant's Hound	31325,40
+a3_isle,165,175,35,18	monster	Bonefin	31320,8,10000,30000
+a3_isle,128,110,20,25	monster	Bonefin	31320,5,10000,30000
+a3_isle,120,143,22,17	monster	Hymnless Acolyte	31319,10,15000,30000
+a3_isle,83,188,5,5	monster	Drowned Gunner	31323,2,30000,60000
+a3_isle,217,185,5,5	monster	Drowned Gunner	31323,2,30000,60000
+a3_isle,95,70,5,5	monster	Drowned Gunner	31323,2,30000,60000
+a3_isle,211,71,5,5	monster	Drowned Gunner	31323,2,30000,60000
+a3_isle,155,227,22,22	monster	Faithless Templar	31324,12,20000,40000
+a3_isle,155,225	boss_monster	The Hymnbreaker	31749,1,600000
 
 // Drowned Temple (68-72): the drowned order's clergy and the things that took their temple
 // (db/import/mob_db.yml). Drowned Choristers put their prey to sleep and strike with water, Bell-Bound

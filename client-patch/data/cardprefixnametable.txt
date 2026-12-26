@@ -2126,6 +2126,7 @@
 63354#Quartermaster's#
 63355#Captain's#
 63356#Salvaged#
+63357#Hymnless#
 63171#Forged#
 63172#Slagforged#
 63173#Cinder#
@@ -3169,6 +3170,7 @@
 73354#Quartermaster's#
 73355#Captain's#
 73356#Salvaged#
+73357#Hymnless#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#

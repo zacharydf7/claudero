@@ -781,11 +781,12 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Quartermaster Rusk | Smugglers' Cove | Armor | VIT +2; Damage taken from Fire attacks -10%; Resistance to Stun +30% |
 | Captain Saltbones | Smugglers' Cove | Weapon | STR +2; Critical +5; Damage against Demi-Human monsters +8% |
 | The Wreckmonger | The Shipgraveyard | Footgear | LUK +3; Max HP +4%; Damage taken from Water attacks -10% |
+| The Hymnbreaker | Drowned Isle | Garment | MDEF +6; Max SP +5%; Resistance to Silence +30% |
 | Drowned Pilgrim | Drowned Isle | Armor | VIT +2; Max HP +4%; Resistance to Curse +50% |
 | Hymnless Acolyte | Drowned Isle | Headgear | INT +3; MDEF +3; Resistance to Silence +50% |
 | Bonefin | Drowned Isle | Weapon | ATK +20; Damage against Undead monsters +10%; HIT +10 |
-| Saltmarsh Toad | Drowned Isle, the Sinkmire | Footgear | AGI +2; Max HP +5%; Resistance to Poison +50% |
-| Brine Whelp | Drowned Isle, the Shipgraveyard | Garment | AGI +2; FLEE +8; Resistance to Freeze +50% |
+| Saltmarsh Toad | The Sinkmire | Footgear | AGI +2; Max HP +5%; Resistance to Poison +50% |
+| Brine Whelp | The Shipgraveyard | Garment | AGI +2; FLEE +8; Resistance to Freeze +50% |
 | Drowned Gunner | Drowned Isle | Accessory | DEX +3; HIT +10; Ranged physical damage +5% |
 | Faithless Templar (chase) | Drowned Isle | Weapon | STR +3; Damage against Undead monsters +15%; Ignores 30% of Undead monsters' DEF |
 | Tyrant's Hound (chase) | Drowned Isle | Footgear | AGI +4; ASPD +5%; FLEE +10; Attacks have a 5% chance to Freeze the target |

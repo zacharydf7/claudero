@@ -2824,6 +2824,15 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Drowned Isle (#261, npc/custom/drowned_isle.txt)
+  - Id: 60717
+    AegisName: Hymnbreakers_Seal
+    Name: "Hymnbreaker's Seal"
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -10837,6 +10846,20 @@ Body:
       bonus bLuk,3;
       bonus bMaxHPrate,4;
       bonus2 bSubEle,Ele_Water,10;
+  - Id: 63357
+    AegisName: Hymnbreaker_Card
+    Name: The Hymnbreaker Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMdef,6;
+      bonus bMaxSPrate,5;
+      bonus2 bResEff,Eff_Silence,3000;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -26319,6 +26342,61 @@ Body:
       bonus bMatkRate,12;
       bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15;
       autobonus "{ bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15; bonus bCastrate,-10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61695
+    AegisName: Pilgrims_Shell
+    Name: Pilgrim's Shell
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 66
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bInt,3; bonus bVit,2;
+      bonus bMaxHPrate,4; bonus bMaxSPrate,4;
+      bonus2 bSubRace,RC_Undead,6;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61696
+    AegisName: Hymnbreaker
+    Name: Hymnbreaker
+    Type: Weapon
+    SubType: Mace
+    Buy: 60000
+    Weight: 2000
+    Attack: 140
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 68
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddEff,Eff_Stun,1000;
+      bonus bStr,4; bonus bInt,3;
+      bonus bAtkRate,10; bonus bMatkRate,8;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Undead,12;
+      bonus3 bAutoSpell,"HW_NAPALMVULCAN",5,80;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -64746,6 +64824,186 @@ Body:
       bonus bMatkRate,12;
       bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15;
       autobonus "{ bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Wind,15; bonus bCastrate,-10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686951
+    AegisName: Pilgrims_Shell_S1
+    Original: Pilgrims_Shell
+    Name: Pilgrim's Shell
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 66
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bInt,3; bonus bVit,2;
+      bonus bMaxHPrate,4; bonus bMaxSPrate,4;
+      bonus2 bSubRace,RC_Undead,6;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686952
+    AegisName: Pilgrims_Shell_S2
+    Original: Pilgrims_Shell
+    Name: Pilgrim's Shell
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 66
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bInt,3; bonus bVit,2;
+      bonus bMaxHPrate,4; bonus bMaxSPrate,4;
+      bonus2 bSubRace,RC_Undead,6;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686961
+    AegisName: Hymnbreaker_S1
+    Original: Hymnbreaker
+    Name: Hymnbreaker
+    Type: Weapon
+    SubType: Mace
+    Buy: 60000
+    Weight: 2000
+    Attack: 140
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 68
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddEff,Eff_Stun,1000;
+      bonus bStr,4; bonus bInt,3;
+      bonus bAtkRate,10; bonus bMatkRate,8;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Undead,12;
+      bonus3 bAutoSpell,"HW_NAPALMVULCAN",5,80;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686962
+    AegisName: Hymnbreaker_S2
+    Original: Hymnbreaker
+    Name: Hymnbreaker
+    Type: Weapon
+    SubType: Mace
+    Buy: 60000
+    Weight: 2000
+    Attack: 140
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 68
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddEff,Eff_Stun,1000;
+      bonus bStr,4; bonus bInt,3;
+      bonus bAtkRate,10; bonus bMatkRate,8;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Undead,12;
+      bonus3 bAutoSpell,"HW_NAPALMVULCAN",5,80;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686963
+    AegisName: Hymnbreaker_S3
+    Original: Hymnbreaker
+    Name: Hymnbreaker
+    Type: Weapon
+    SubType: Mace
+    Buy: 60000
+    Weight: 2000
+    Attack: 140
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 68
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddEff,Eff_Stun,1000;
+      bonus bStr,4; bonus bInt,3;
+      bonus bAtkRate,10; bonus bMatkRate,8;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Undead,12;
+      bonus3 bAutoSpell,"HW_NAPALMVULCAN",5,80;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686964
+    AegisName: Hymnbreaker_S4
+    Original: Hymnbreaker
+    Name: Hymnbreaker
+    Type: Weapon
+    SubType: Mace
+    Buy: 60000
+    Weight: 2000
+    Attack: 140
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 68
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddEff,Eff_Stun,1000;
+      bonus bStr,4; bonus bInt,3;
+      bonus bAtkRate,10; bonus bMatkRate,8;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Undead,12;
+      bonus3 bAutoSpell,"HW_NAPALMVULCAN",5,80;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -107885,6 +108143,22 @@ Body:
       bonus bLuk,4;
       bonus bMaxHPrate,5;
       bonus2 bSubEle,Ele_Water,12;
+  - Id: 73357
+    AegisName: Foil_Hymnbreaker_Card
+    Name: Foil The Hymnbreaker Card
+    Original: Hymnbreaker_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMdef,7;
+      bonus bMaxSPrate,6;
+      bonus2 bResEff,Eff_Silence,3600;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

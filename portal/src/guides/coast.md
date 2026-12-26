@@ -4,7 +4,7 @@ Cliff country for levels 63 to 67, where false lights lead ships onto the rocks,
 
 It's south of [the Overgrown Ruins](/guide/ruins), and Vinehaven's west road ends in its southeast corner. Exits in the
 northwest and the east lead to [Smugglers' Cove](/guide/cove), and the gate in the southwest, at 60,60, to
-[the Shipgraveyard](/guide/shipgraveyard). The Ferryman, at 38,312, rows to the Drowned Isle.
+[the Shipgraveyard](/guide/shipgraveyard). The Ferryman, at 38,312, rows to [the Drowned Isle](/guide/isle).
 
 ## The false beacons
 

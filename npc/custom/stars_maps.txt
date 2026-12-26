@@ -283,9 +283,11 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[300], 25, 250, 162; setarray $@StarSpotY[300], 258, 217, 154; $@StarSpots[75] = 3;
 	$@StarMaps$[38] = "a3_isle"; $@StarNames$[38] = "Drowned Isle";
 	$@StarRegion[38] = 3; $@StarHunt[38] = 500; $@StarTier[38] = 2;
-	$@StarMobs$[38] = " 31318 31319 31320 31321 31322 31323 31324 31325 ";
+	$@StarMobs$[38] = " 31318 31325 31320 31319 31323 31324 ";
+	$@StarBosses$[38] = " 31749 ";
+	$@StarQuests$[38] = "93067"; $@StarQuestCount[38] = 1;
 	$@StarChests[38] = 1;
-	setarray $@StarSpotX[304], 145, 73, 212, 78; setarray $@StarSpotY[304], 241, 54, 121, 181; $@StarSpots[76] = 4;
+	setarray $@StarSpotX[304], 164, 68, 216, 76; setarray $@StarSpotY[304], 240, 61, 105, 186; $@StarSpots[76] = 4;
 	$@StarMaps$[39] = "a3_dun01"; $@StarNames$[39] = "Drowned Temple F1";
 	$@StarRegion[39] = 3; $@StarHunt[39] = 500; $@StarTier[39] = 2;
 	$@StarMobs$[39] = " 31326 31327 31328 31329 31333 ";
@@ -958,6 +960,7 @@ function	script	F_StarData	{
 	$@StarQuestName$[93064] = "Turncoat";
 	$@StarQuestName$[93065] = "Powder Monkey";
 	$@StarQuestName$[93066] = "What She Carried";
+	$@StarQuestName$[93067] = "The Road Home";
 	$@StarQuestName$[94001] = "The Hanged of the Heath";
 	$@StarQuestName$[94002] = "The Dullahan's Plate";
 	$@StarQuestName$[94003] = "Still the Dead";
@@ -1058,7 +1061,7 @@ a3_fild04,253,57,0	duplicate(StarChest)	Treasure Chest#a3_fild04_0	1324,8,8
 a3_fild05,163,349,0	duplicate(StarChest)	Treasure Chest#a3_fild05_0	1324,8,8
 a3_cove,145,251,0	duplicate(StarChest)	Treasure Chest#a3_cove_0	1324,8,8
 a3_cove,25,258,0	duplicate(StarChest)	Treasure Chest#a3_cove_1	1324,8,8
-a3_isle,145,241,0	duplicate(StarChest)	Treasure Chest#a3_isle_0	1324,8,8
+a3_isle,164,240,0	duplicate(StarChest)	Treasure Chest#a3_isle_0	1324,8,8
 a3_dun01,241,36,0	duplicate(StarChest)	Treasure Chest#a3_dun01_0	1324,8,8
 a3_dun01,166,27,0	duplicate(StarChest)	Treasure Chest#a3_dun01_1	1324,8,8
 a3_dun02,36,27,0	duplicate(StarChest)	Treasure Chest#a3_dun02_0	1324,8,8

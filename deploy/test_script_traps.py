@@ -126,6 +126,15 @@ def lasting_statuses():
 
 
 class ScriptTrapTests(unittest.TestCase):
+    def test_scripts_should_not_name_a_constant_when_the_server_has_none_by_that_name(self):
+        # A misspelled one is read as a variable: 0.
+        exported = (ROOT / 'src/map/script_constants.hpp').read_text(encoding='utf-8')
+        known = set(re.findall(r'\bexport_(?:deprecated_)?constant2?\("?(\w+)', exported))
+        for path in SCRIPTS:
+            code = re.sub(r'//.*', '', path.read_text(encoding='utf-8'))
+            used = set(re.findall(r'(?<![\w"$@.#])(?:ET|EF|SC|SCSTART|QMARK|QTYPE)_\w+', code))
+            self.assertEqual(used - known, set(), path.name)
+
     def test_scripts_should_not_name_a_monsters_field_when_the_server_has_none_by_that_name(self):
         exported = (ROOT / 'src/map/script_constants.hpp').read_text(encoding='utf-8')
         known = set(re.findall(r'\bexport_(?:deprecated_)?constant2?\("?(U?MOB_\w+)', exported))

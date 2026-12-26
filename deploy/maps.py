@@ -15,6 +15,7 @@ light. a1_fild04.rsw is pay_fild07.rsw with darker, blue-green diffuse and ambie
 a1_ember02.rsw are pay_fild08.rsw and pay_fild01.rsw with ember-red light. a2_glass01.rsw is rockrdg1.rsw with
 white-gold glare, and a2_glass02.rsw is ve_fild01.rsw with cold blue storm light. a3_tide01.rsw is um_fild02.rsw with
 murky green-brown light, and a3_tide02.rsw is cmd_fild01.rsw with gray-teal storm light.
+a3_isle.rsw is tur_dun01.rsw with a cannon model at each of its four gun places (npc/custom/drowned_isle.txt).
 a4_soul01.rsw is nif_fild02.rsw with cold teal moonlight, a4_soul02.rsw is nif_fild01.rsw with dull mauve dusk, 
 a4_soul03.rsw is nameless_n.rsw with low amber light, a4_crypt01.rsw is nif_dun01.rsw by candlelight and
 a4_crypt02.rsw is nif_dun02.rsw in cold gray light.

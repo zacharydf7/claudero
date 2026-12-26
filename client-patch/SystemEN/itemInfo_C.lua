@@ -1140,6 +1140,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60717] = {
+		unidentifiedDisplayName = "Hymnbreaker's Seal",
+		unidentifiedResourceName = "태양신의상징",
+		unidentifiedDescriptionName = { "Broken across the middle, on purpose, by somebody who knew where to press.", "Sister Maren on the Drowned Isle can use it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hymnbreaker's Seal",
+		identifiedResourceName = "태양신의상징",
+		identifiedDescriptionName = { "Broken across the middle, on purpose, by somebody who knew where to press.", "Sister Maren on the Drowned Isle can use it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60578] = {
 		unidentifiedDisplayName = "Forgeheart Tempering Stone",
 		unidentifiedResourceName = "붉은색보석",
@@ -5429,6 +5440,28 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "You would have to like the way it sings.", "^C47A00INT +5^000000", "^C47A00MATK +12%^000000", "^C47A00Water and Wind magic damage +15%^000000", "^C47A00Magic attacks have a 10% chance to raise the song for 5 seconds: Water and Wind magic damage +15% and cast time -10%^000000", "^C47A00INT +12~24^000000", "^C47A00Max SP +160~320^000000", "^C47A00Cast time -14~21%^000000", "INT +3", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "MATK:^CC0000 170^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 67^000000", "Jobs:^6666CC Magician, Acolyte and Soul Linker^000000" },
 		slotCount = 1,
 		ClassNum = 69,
+		costume = false
+	},
+	[61695] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Pilgrim's Shell",
+		identifiedResourceName = "로자리",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Hold it to your ear. That humming is them.", "^C47A00INT +3, VIT +2^000000", "^C47A00Max HP +4%, Max SP +4%^000000", "^C47A00Damage taken from Undead monsters -6%^000000", "^C47A00Tyrant's Hounds and Smuggler Lookouts can't call others after you^000000", "^C47A00Max HP +900~1800^000000", "^C47A00INT +12~24^000000", "^C47A00FLEE +30~60^000000", "MDEF +5", "LUK +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 66^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61696] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hymnbreaker",
+		identifiedResourceName = "스터너",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It hits the same note every time.", "^C47A00STR +4, INT +3^000000", "^C47A00ATK +10%, MATK +8%^000000", "^C47A00Damage against Undead monsters +12%^000000", "^C47A00Attacks have an 8% chance to break the hymn around you: Napalm Vulcan, level 5^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00INT +12~24^000000", "10% chance to cause stun when attacking", "Class:^6666CC Mace^000000", "Attack:^CC0000 140^000000", "Weight:^009900 200^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 68^000000", "Jobs:^6666CC Acolyte^000000" },
+		slotCount = 0,
+		ClassNum = 65,
 		costume = false
 	},
 	[61693] = {
@@ -27075,6 +27108,72 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "You would have to like the way it sings.", "^C47A00INT +5^000000", "^C47A00MATK +12%^000000", "^C47A00Water and Wind magic damage +15%^000000", "^C47A00Magic attacks have a 10% chance to raise the song for 5 seconds: Water and Wind magic damage +15% and cast time -10%^000000", "^C47A00INT +12~24^000000", "^C47A00Max SP +160~320^000000", "^C47A00Cast time -14~21%^000000", "INT +3", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "MATK:^CC0000 170^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 67^000000", "Jobs:^6666CC Magician, Acolyte and Soul Linker^000000" },
 		slotCount = 4,
 		ClassNum = 69,
+		costume = false
+	},
+	[686951] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Pilgrim's Shell",
+		identifiedResourceName = "로자리",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Hold it to your ear. That humming is them.", "^C47A00INT +3, VIT +2^000000", "^C47A00Max HP +4%, Max SP +4%^000000", "^C47A00Damage taken from Undead monsters -6%^000000", "^C47A00Tyrant's Hounds and Smuggler Lookouts can't call others after you^000000", "^C47A00Max HP +900~1800^000000", "^C47A00INT +12~24^000000", "^C47A00FLEE +30~60^000000", "MDEF +5", "LUK +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 66^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[686952] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Pilgrim's Shell",
+		identifiedResourceName = "로자리",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Hold it to your ear. That humming is them.", "^C47A00INT +3, VIT +2^000000", "^C47A00Max HP +4%, Max SP +4%^000000", "^C47A00Damage taken from Undead monsters -6%^000000", "^C47A00Tyrant's Hounds and Smuggler Lookouts can't call others after you^000000", "^C47A00Max HP +900~1800^000000", "^C47A00INT +12~24^000000", "^C47A00FLEE +30~60^000000", "MDEF +5", "LUK +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 66^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[686961] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hymnbreaker",
+		identifiedResourceName = "스터너",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It hits the same note every time.", "^C47A00STR +4, INT +3^000000", "^C47A00ATK +10%, MATK +8%^000000", "^C47A00Damage against Undead monsters +12%^000000", "^C47A00Attacks have an 8% chance to break the hymn around you: Napalm Vulcan, level 5^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00INT +12~24^000000", "10% chance to cause stun when attacking", "Class:^6666CC Mace^000000", "Attack:^CC0000 140^000000", "Weight:^009900 200^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 68^000000", "Jobs:^6666CC Acolyte^000000" },
+		slotCount = 1,
+		ClassNum = 65,
+		costume = false
+	},
+	[686962] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hymnbreaker",
+		identifiedResourceName = "스터너",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It hits the same note every time.", "^C47A00STR +4, INT +3^000000", "^C47A00ATK +10%, MATK +8%^000000", "^C47A00Damage against Undead monsters +12%^000000", "^C47A00Attacks have an 8% chance to break the hymn around you: Napalm Vulcan, level 5^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00INT +12~24^000000", "10% chance to cause stun when attacking", "Class:^6666CC Mace^000000", "Attack:^CC0000 140^000000", "Weight:^009900 200^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 68^000000", "Jobs:^6666CC Acolyte^000000" },
+		slotCount = 2,
+		ClassNum = 65,
+		costume = false
+	},
+	[686963] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hymnbreaker",
+		identifiedResourceName = "스터너",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It hits the same note every time.", "^C47A00STR +4, INT +3^000000", "^C47A00ATK +10%, MATK +8%^000000", "^C47A00Damage against Undead monsters +12%^000000", "^C47A00Attacks have an 8% chance to break the hymn around you: Napalm Vulcan, level 5^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00INT +12~24^000000", "10% chance to cause stun when attacking", "Class:^6666CC Mace^000000", "Attack:^CC0000 140^000000", "Weight:^009900 200^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 68^000000", "Jobs:^6666CC Acolyte^000000" },
+		slotCount = 3,
+		ClassNum = 65,
+		costume = false
+	},
+	[686964] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hymnbreaker",
+		identifiedResourceName = "스터너",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It hits the same note every time.", "^C47A00STR +4, INT +3^000000", "^C47A00ATK +10%, MATK +8%^000000", "^C47A00Damage against Undead monsters +12%^000000", "^C47A00Attacks have an 8% chance to break the hymn around you: Napalm Vulcan, level 5^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00INT +12~24^000000", "10% chance to cause stun when attacking", "Class:^6666CC Mace^000000", "Attack:^CC0000 140^000000", "Weight:^009900 200^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 68^000000", "Jobs:^6666CC Acolyte^000000" },
+		slotCount = 4,
+		ClassNum = 65,
 		costume = false
 	},
 	[686932] = {
@@ -53811,6 +53910,18 @@ tbl_custom = {
 		costume = false,
 		EffectID = 1186
 	},
+	[73357] = {
+		unidentifiedDisplayName = "Foil The Hymnbreaker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "MDEF +7", "Max SP +6%", "Resistance to Silence +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil The Hymnbreaker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "MDEF +7", "Max SP +6%", "Resistance to Silence +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -75812,6 +75923,18 @@ tbl_override = {
 		identifiedDisplayName = "The Wreckmonger Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "LUK +3", "Max HP +4%", "Damage taken from Water attacks -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[63357] = {
+		unidentifiedDisplayName = "The Hymnbreaker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "MDEF +6", "Max SP +5%", "Resistance to Silence +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "The Hymnbreaker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "MDEF +6", "Max SP +5%", "Resistance to Silence +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false,

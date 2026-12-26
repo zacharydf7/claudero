@@ -23,6 +23,13 @@ class PictureTests(unittest.TestCase):
         self.assertEqual(shown | {f'wild-{plant["id"]}' for plant in PLANTS if 'spot' in plant},
                          set(pictures.pictures()))
 
+    def test_captions_should_say_where_they_stand_when_given_a_walkthroughs_places(self):
+        pages = '\n'.join(path.read_text(encoding='utf-8') for path in (ROOT / 'portal/src/wiki').glob('*.md'))
+        for name, (script, person) in pictures.PLACES.items():
+            _, x, y, _ = pictures.npcs(script)[person]
+            with self.subTest(name):
+                self.assertRegex(pages, rf'!\[[^\]]*at {x}, {y}\.\]\(/img/wiki/{name}\.webp\)')
+
     def test_page_should_say_where_they_stand_when_given_bryony_and_fennel(self):
         for person in (pictures.npcs('mossgate')['Groundskeeper Bryony'], pictures.GARDEN['Fennel']):
             self.assertIn(f'at {person[1]}, {person[2]}.', PAGE)

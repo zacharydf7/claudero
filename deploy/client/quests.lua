@@ -1998,6 +1998,17 @@ QuestInfoList[93066] = {
 	Summary = "The Shipgraveyard"
 }
 
+-- The Drowned Isle (npc/custom/drowned_isle.txt)
+QuestInfoList[93067] = {
+	Title = "The Road Home",
+	Description = {
+		"Find the three things Teodor's family left on the road. What he remembers about each of them is in your quest log, under The Road Home: What Teodor Said.",
+		"The Drowned Pilgrims stop near them and stare. Look where they look.",
+		"Teodor is at the edge of the chapel ruins on the Drowned Isle (105, 165)."
+	},
+	Summary = "Drowned Isle"
+}
+
 -- Act 4's side quests (npc/custom/act4_side.txt)
 QuestInfoList[94001] = {
 	Title = "The Hanged of the Heath",
@@ -3492,6 +3503,17 @@ QuestInfoList[97059] = {
 		"- \"I've never seen who pays. Nobody has. There's a letter every week, and all it's signed with is a letter.\""
 	},
 	Summary = "Overgrown Ruins"
+}
+QuestInfoList[97063] = {
+	Title = "The Road Home: What Teodor Said",
+	Description = {
+		"Pilgrim Teodor said:",
+		"- My mother sat down on the south road and wouldn't go another step. She left her comb where she sat.",
+		"- My father never took a road if he could wade. His pipe is in the shallows in the west.",
+		"- My sister ran ahead, all the way to the gate where the templars stood. She had a tin whistle.",
+		"- The others remember us. When they stop and stare at nothing, look where they look."
+	},
+	Summary = "Drowned Isle"
 }
 QuestInfoList[97062] = {
 	Title = "What She Carried: Whose They Were",

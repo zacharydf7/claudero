@@ -35,7 +35,7 @@ class StarTests(unittest.TestCase):
 
     def test_maps_should_have_quests_when_they_are_not_known_to_have_none(self):
         none = {stars.FLOOR.sub('', row['name']) for row in self.DATA['maps'] if not row['quests']}
-        self.assertEqual(none, {'Drowned Isle', "Allfather's Temple", 'Einherjar Forge', 'Lutie Snowfield', 'Toy Factory'})
+        self.assertEqual(none, {"Allfather's Temple", 'Einherjar Forge', 'Lutie Snowfield', 'Toy Factory'})
 
     def test_star_names_should_agree_in_the_script_and_the_portal_when_given_their_bits(self):
         def names(text, pattern):

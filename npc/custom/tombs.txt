@@ -121,6 +121,8 @@ OnInit:
 	setarray .Cost31020, 60123, 15;	// Captain Saltbones
 	// a3_wreck: Kraken Ink
 	setarray .Cost31748, 60122, 10;	// The Wreckmonger
+	// a3_isle: Blotted Hymnal
+	setarray .Cost31749, 60128, 10;	// The Hymnbreaker
 	// a3_dun01: Dirge Candle
 	setarray .Cost31334, 60131, 10;	// Belfry Gremlin
 	// a3_dun02: Font Bile

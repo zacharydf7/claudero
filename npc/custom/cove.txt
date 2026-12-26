@@ -169,8 +169,8 @@ S_Blast:
 		return;
 	if (strcharinfo(3) == .Map$) {
 		.@more = 100 + .LinkMore * .@links;
-		callfunc "F_KegBlast", .@x, .@y, .Reach, .Kill * .@more / 100, .KillElite * .@more / 100,
-			.KillBoss * .@more / 100, .@by > 0;
+		callfunc "F_MobBlast", .@x, .@y, .Reach, .Kill * .@more / 100, .KillElite * .@more / 100,
+			.KillBoss * .@more / 100, .@by > 0 ? "keg" : "";
 	}
 	detachrid;
 	return;
@@ -289,28 +289,11 @@ S_Monsters:
 			continue;
 		if (.@mob[UMOB_MOBID] == 31310) {
 			.@who = .@mob[UMOB_TARGETID];
-			if (.@who && getd(".Cry" + .@gid) != .@who) {
-				unittalk .@gid, getunitname(.@gid) + " : Company!";
-				callsub S_Company, .@mob[UMOB_X], .@mob[UMOB_Y], .@who;
-			}
+			if (.@who && getd(".Cry" + .@gid) != .@who)
+				callfunc "F_CallHelp", .@gid, .@who, 31016, 14, "Company!";
 			setd ".Cry" + .@gid, .@who;
 		} else if (.@mob[UMOB_MOBID] == 31311)
 			callsub S_Imp, .@gid, .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_TARGETID];
-	}
-	return;
-
-S_Company:
-	getmapxy .@m$, .@px, .@py, BL_PC, getarg(2);
-	.@n = getareaunits(BL_MOB, .Map$, getarg(0) - 14, getarg(1) - 14, getarg(0) + 14, getarg(1) + 14, .@gids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		getunitdata .@gids[.@i], .@mob;
-		if (.@mob[UMOB_MOBID] != 31016 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID])
-			continue;
-		// From too far away it would give up at once, so it goes to the Lookout and sees them from there.
-		if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .@px, .@py) <= 10)
-			unitattack .@gids[.@i], getarg(2);
-		else
-			unitwalk .@gids[.@i], getarg(0), getarg(1);
 	}
 	return;
 
@@ -844,27 +827,6 @@ function	script	F_KegDown	{
 	return;
 }
 
-// F_KegBlast <x>, <y>, <range>, <percent>, <elite percent>, <boss percent>, <own>: a blast on the attached player's map
-// takes that much of the Max HP of every monster within range, and what it kills is theirs. With <own> they lit the keg
-// themselves, which counts for Powder Monkey (F_CoveKill). A mine goes off in its own time (S_Mines).
-function	script	F_KegBlast	{
-	.@m$ = strcharinfo(3);
-	.@n = getareaunits(BL_MOB, .@m$, getarg(0) - getarg(2), getarg(1) - getarg(2), getarg(0) + getarg(2),
-		getarg(1) + getarg(2), .@gids);
-	@kegblast = getarg(6);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		getunitdata .@gids[.@i], .@mob;
-		.@id = .@mob[UMOB_MOBID];
-		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_DMGIMMUNE] || .@id == 31314)
-			continue;
-		.@boss = (getmonsterinfo(.@id, MOB_MODE) & $@BossModes) == $@BossModes;
-		.@kill = getarg(.@boss ? 5 : .@mob[UMOB_ELITE] == 1 ? 4 : 3);
-		unitdamage .@gids[.@i], max(1, .@mob[UMOB_MAXHP] / 100 * min(100, .@kill + 0));
-	}
-	@kegblast = false;
-	return;
-}
-
 //===== The Fused Keg ========================================
 // F_FusedKeg: the item script of a Fused Keg (60714), which Brannock makes. It stands where it's put, and goes off 2
 // seconds later. It only works in Act 3's own areas, and doesn't hurt players.
@@ -908,7 +870,7 @@ OnBlast:
 		end;
 	unitwarp getnpcid(0, "#fusedkeg"), @fusedmap$, @fusedx, @fusedy;
 	specialeffect EF_SUI_EXPLOSION, AREA, "#fusedkeg";
-	callfunc "F_KegBlast", @fusedx, @fusedy, .Reach, .Kill, .KillElite, .KillBoss, true;
+	callfunc "F_MobBlast", @fusedx, @fusedy, .Reach, .Kill, .KillElite, .KillBoss, "keg";
 	end;
 
 OnPCLogoutEvent:
@@ -963,7 +925,7 @@ function	script	F_CoveKill	{
 	for (.@i = 0; .@i < getarg(5); .@i++) {
 		attachrid getelementofarray(getarg(4), .@i);
 		if (.@mob == 31317) {
-			if (!@kegblast || checkquest(93065) != 1 || A3Monkey >= 15)
+			if (@blast$ != "keg" || checkquest(93065) != 1 || A3Monkey >= 15)
 				continue;
 			A3Monkey++;
 			showscript "Brutes blown up: " + A3Monkey + " of 15", getcharid(3), SELF;
