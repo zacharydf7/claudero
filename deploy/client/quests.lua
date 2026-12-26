@@ -2428,12 +2428,33 @@ QuestInfoList[90602] = {
 	},
 	Summary = "The Loose Roots"
 }
+QuestInfoList[90603] = {
+	Title = "What Nobody Finished: Half",
+	Description = {
+		"Embla drew a valley twice, once by day and once in the evening, an hour apart. Go through the southeast of the Loose Roots and talk to Half, just inside the Day Vale. Then look at the four things in his valley that he never put there. They're marked on your map once he has asked. Go back and tell him what they mean."
+	},
+	Summary = "The Day Vale"
+}
+QuestInfoList[90604] = {
+	Title = "What Nobody Finished: Dan",
+	Description = {
+		"Step through any seam from the Day Vale, and somebody is standing in the Dusk Vale right where Half stands. Talk to him. Then read the three milestones in both vales: each has the first half of a sentence by day and the second at dusk. They're marked on your map in both. Then tell Dan who made the road."
+	},
+	Summary = "The Dusk Vale"
+}
 QuestInfoList[99001] = {
 	Title = "Something in Here",
 	Description = {
 		"The egg by the way into the Loose Roots is waiting for something to touch it, and it doesn't want that to be a sword. Bring it 10 Lengths of Fur, pick it up, and carry it to the place you like best of four: warm, humming, windy or cold. They're marked on your map while you carry it. After 10 knocks it rolls back to where it was. It does the same if you teleport, die or leave the map."
 	},
 	Summary = "The Loose Roots"
+}
+QuestInfoList[99002] = {
+	Title = "Spot the Difference",
+	Description = {
+		"Twelve things are only in one of the Two Vales, six by day and six at dusk. Find them and look at each one. They aren't marked on your map: finding them is the point. The count shows on your screen after each. Embla in Selvage can tell you which quarter of which vale to try. Go back to her once you have all twelve."
+	},
+	Summary = "The Two Vales"
 }
 QuestInfoList[99005] = {
 	Title = "Wanted: Elites",
@@ -3050,6 +3071,13 @@ QuestInfoList[96066] = {
 	},
 	Summary = "Act 5"
 }
+QuestInfoList[96068] = {
+	Title = "Hat: Umbrella Hat",
+	Description = {
+		"The Hatter in Selvage will make you an Umbrella Hat for 40 Bead of Noon, 40 Bead of Dusk, 3 Half a Shadow and 450,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Unmade"
+}
 QuestInfoList[96067] = {
 	Title = "Hat: Small Loud Heart",
 	Description = {
@@ -3138,6 +3166,34 @@ QuestInfoList[97067] = {
 		"Embla: \"It hardens against the first thing that touches it. RES is against weapons, MRES against magic. Everything out here has a little of both, about a sixth off your damage. Touch it first, and it's a third. If something that isn't you gets there first, it stays soft: no RES, no MRES, and you learn a bit more from it. There are three ways: root snares, gravel, and Halfhatches, when they pop.\""
 	},
 	Summary = "Selvage"
+}
+QuestInfoList[97068] = {
+	Title = "Dan: The First Stone",
+	Description = {
+		"By day: \"Here the day lies down, and it isn't\". At dusk: \"sorry to be going.\""
+	},
+	Summary = "The Two Vales"
+}
+QuestInfoList[97069] = {
+	Title = "Dan: The Second Stone",
+	Description = {
+		"By day: \"What one hand puts away\". At dusk: \"the other will look for.\""
+	},
+	Summary = "The Two Vales"
+}
+QuestInfoList[97070] = {
+	Title = "Dan: The Third Stone",
+	Description = {
+		"By day: \"Halfdan made this road, as far as\". At dusk: \"he could see it.\""
+	},
+	Summary = "The Two Vales"
+}
+QuestInfoList[97071] = {
+	Title = "Half: Four Things",
+	Description = {
+		"A lamp on a hook. It's been trimmed and filled, and the glass is clean. It's never dark here. A door, leaning on a rock. There are two names scratched on it. One says HALF. The other one's lower down, and neater, and somebody has painted over it from this side. A glove, folded up small. It's for the left hand. A letter, in Half's handwriting: \"To whoever keeps moving my chair back. Thank you. I never remember where I\" And there it stops."
+	},
+	Summary = "The Day Vale"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

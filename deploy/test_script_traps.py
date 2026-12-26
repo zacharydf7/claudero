@@ -137,7 +137,20 @@ def lasting_statuses():
             if 'NoClearbuff: true' in status and 'NoForcedEnd: true' in status}
 
 
+def shared_arrays(texts):
+    """The server-wide arrays that one of the texts fills with setarray, and another one that way or by index: they
+    overwrite each other."""
+    filled = [set(re.findall(r'setarray (\$@\w+\$?)', text)) for text in texts]
+    written = [names | set(re.findall(r'^\s*(\$@\w+\$?)\[.*\] = ', text, re.M)) for names, text in zip(filled, texts)]
+    return sorted(name for name in set().union(*filled) if sum(name in names for names in written) > 1)
+
+
 class ScriptTrapTests(unittest.TestCase):
+    def test_arrays_should_be_filled_by_one_script_when_given_every_server_wide_one(self):
+        self.assertEqual(shared_arrays(['setarray $@A$[1], "x";', 'setarray $@A$, "y";', 'setarray $@B, 1;',
+                                        '\t$@B[.@w] = .@x;', '\t$@C[0] = 1;', '\t$@C[1] = 1;']), ['$@A$', '$@B'])
+        self.assertEqual(shared_arrays([path.read_text(encoding='utf-8') for path in SCRIPTS]), [])
+
     def test_scripts_should_not_name_a_constant_when_the_server_has_none_by_that_name(self):
         # A misspelled one is read as a variable: 0.
         exported = (ROOT / 'src/map/script_constants.hpp').read_text(encoding='utf-8')

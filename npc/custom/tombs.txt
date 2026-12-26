@@ -155,6 +155,8 @@ OnInit:
 	setarray .Cost31674, 60583, 25;	// The Last Order
 	// The Loose Roots (a6_roots): Soft Shell
 	setarray .Cost31765, 60722, 25;	// Stitchbeak
+	// The Two Vales (a6_vale1): Bead of Noon
+	setarray .Cost31774, 60729, 25;	// Twain
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

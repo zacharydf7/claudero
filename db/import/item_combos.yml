@@ -1500,3 +1500,13 @@ Body:
       bonus2 bIgnoreResRaceRate,RC_All,5;
       bonus2 bIgnoreMResRaceRate,RC_All,5;
       bonus bDelayrate,-4;
+  - Combos:
+      - Combo:
+          - Overwound_Card
+          - Flushling_Card
+          - Bruise_Card
+    Script: |
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
+      bonus2 bSubEle,Ele_Holy,10;
+      bonus2 bSubEle,Ele_Dark,10;

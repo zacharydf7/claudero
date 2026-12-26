@@ -59,8 +59,8 @@ OnTimer1000:
 S_Taken:
 	.@w = getarg(0);
 	.@k = $@HallKind[.@w] - 1;
-	.@x = $@HallX[.@w];
-	.@y = $@HallY[.@w];
+	.@x = $@HallWeaponX[.@w];
+	.@y = $@HallWeaponY[.@w];
 	callfunc "F_HallGone", .@w;
 	if ($@FeastStage)
 		return;
@@ -130,8 +130,8 @@ function	script	F_HallLeave	{
 	if (.@w >= $@HallWeapons)
 		return;
 	$@HallKind[.@w] = getarg(0) + 1;
-	$@HallX[.@w] = getarg(1);
-	$@HallY[.@w] = getarg(2);
+	$@HallWeaponX[.@w] = getarg(1);
+	$@HallWeaponY[.@w] = getarg(2);
 	$@HallEnds[.@w] = gettimetick(2) + 20;
 	.@npc$ = "#hallw" + .@w;
 	setnpcdisplay .@npc$, 31661 + getarg(0);

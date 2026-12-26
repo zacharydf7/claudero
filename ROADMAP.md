@@ -38,8 +38,9 @@ item on the board.
   Water Garden and the Villa of Deception as Memory Instances.
 - The first part of the Unmade (#276, levels 200 to 215, for fourth classes): RES and MRES in the balance calculator,
   then Selvage, its hub, on a map of its own, and the Loose Roots, where what touches a monster first decides what it
-  hardens against, with six monsters, a boss, three quests, two dishes and the seventh re-forging step. The Two Vales,
-  the Raising Ground and the dungeon below come next, then its uniques, instances and Waystones past Tier 25.
+  hardens against, with six monsters, a boss, three quests, two dishes and the seventh re-forging step. Then the
+  Two Vales, one valley by day and at dusk, where what falls in one leaves a soft copy in the other, with eight monsters,
+  a boss with a body in each, three quests and a hat. The Raising Ground and the dungeon below come next, then its uniques, instances and Waystones past Tier 25.
 
 ## Next
 

@@ -1084,6 +1084,15 @@ Skyfall, Act 5's areas for third classes (#236), has cards a step above Soulfall
 | Root Cutter | The Loose Roots | Armor | RES +25; MRES +25; Max HP +6% |
 | Root Knotter | The Loose Roots | Shield | Damage taken from ranged attacks -10%; VIT +6 |
 | Stitchbeak | The Loose Roots | Headgear | ATK +5%; MATK +5%; Ignores 6% of RES; Ignores 6% of MRES |
+| Flushling | The Two Vales | Footgear | Max HP +6%; Max SP +6%; VIT +4 |
+| Wickmouth | The Two Vales | Shield | Damage taken from Fire attacks -20%; RES +25 |
+| Overwound | The Two Vales | Weapon | Attack speed +8%; Ignores 6% of RES |
+| Goggler | The Two Vales | Accessory | DEX +5; Long-range physical damage +4% |
+| Bruise | The Two Vales | Armor | Damage taken from Shadow attacks -20%; MRES +25; Max HP +4% |
+| Afterglow | The Two Vales | Accessory | INT +5; Variable cast time -6% |
+| Erratum | The Two Vales | Weapon | Ignores 10% of MRES; MATK +20 |
+| Leftover | The Two Vales | Garment | Damage taken from Neutral attacks -8%; RES +15; MRES +15 |
+| Twain | The Two Vales | Headgear | All stats +3; Max HP +10%; Ignores 8% of RES; Ignores 8% of MRES |
 
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 
@@ -1159,6 +1168,7 @@ cards and the bonus.
 | Drinking Song | The Restless Hall | Slain Templar, Slain Piper, Slain Warlock | Variable cast time -8%, Max SP +8%, after-cast delay -4% |
 | Hot Metal | The Forge's Heart | Misforged Reaver, Misforged Maw, Walking Crucible | Damage taken from Fire attacks -15%; while you burn, ATK and MATK +5% |
 | Unpicked | The Loose Roots | Lonesocket, Wrongleg, Root Knotter | Ignores 5% of RES and MRES; after-cast delay -4% |
+| Both Sides | The Two Vales | Overwound, Flushling, Bruise | ATK and MATK +4%; damage taken from Holy and Shadow attacks -10% |
 
 ## Next
 

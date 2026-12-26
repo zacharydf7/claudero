@@ -26541,7 +26541,441 @@ Body:
       - Item: Stitchbeak_Card
         Rate: 1
         StealProtected: true
+  # The Two Vales' (npc/custom/two_vales.txt, #276), level 205 to 210: four kinds by day and four at dusk, unfinished like the
+  # Loose Roots', and Twain, who has a body in each vale. The dusk one is a third of the HP, and gives nothing.
+  - Id: 31766
+    AegisName: A6_FLUSHLING
+    Name: Flushling
+    Level: 205
+    Hp: 2850000
+    BaseExp: 152000
+    JobExp: 196080
+    Attack: 4650
+    Attack2: 500
+    Defense: 600
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 222
+    Agi: 220
+    Vit: 132
+    Int: 84
+    Dex: 262
+    Luk: 102
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Bead_Of_Noon
+        Rate: 3000
+      - Item: Flushling_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31767
+    AegisName: A6_WICKMOUTH
+    Name: Wickmouth
+    Level: 206
+    Hp: 5900000
+    BaseExp: 290000
+    JobExp: 374100
+    Attack: 5400
+    Attack2: 420
+    Defense: 750
+    MagicDefense: 10
+    Resistance: 100
+    MagicResistance: 100
+    Str: 252
+    Agi: 120
+    Vit: 186
+    Int: 68
+    Dex: 262
+    Luk: 72
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Fish
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 170
+    AttackDelay: 1500
+    AttackMotion: 1000
+    ClientAttackMotion: 720
+    DamageMotion: 480
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Bead_Of_Noon
+        Rate: 3000
+      - Item: Wickmouth_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31768
+    AegisName: A6_OVERWOUND
+    Name: Overwound
+    Level: 207
+    Hp: 4500000
+    BaseExp: 222000
+    JobExp: 286380
+    Attack: 5150
+    Attack2: 500
+    Defense: 640
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 222
+    Agi: 220
+    Vit: 132
+    Int: 84
+    Dex: 262
+    Luk: 102
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 120
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Bead_Of_Noon
+        Rate: 3000
+      - Item: Overwound_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31769
+    AegisName: A6_GOGGLER
+    Name: Goggler
+    Level: 208
+    Hp: 3900000
+    BaseExp: 220000
+    JobExp: 283800
+    Attack: 4700
+    Attack2: 2000
+    Defense: 560
+    MagicDefense: 26
+    Resistance: 100
+    MagicResistance: 100
+    Str: 168
+    Agi: 220
+    Vit: 116
+    Int: 212
+    Dex: 262
+    Luk: 98
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Fish
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 170
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Unfinished: true
+    Ai: 05
+    Drops:
+      - Item: Bead_Of_Noon
+        Rate: 3000
+      - Item: Goggler_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31770
+    AegisName: A6_BRUISE
+    Name: Bruise
+    Level: 206
+    Hp: 2950000
+    BaseExp: 157000
+    JobExp: 202530
+    Attack: 4700
+    Attack2: 500
+    Defense: 610
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 222
+    Agi: 220
+    Vit: 132
+    Int: 84
+    Dex: 262
+    Luk: 102
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Bead_Of_Dusk
+        Rate: 3000
+      - Item: Bruise_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31771
+    AegisName: A6_AFTERGLOW
+    Name: Afterglow
+    Level: 208
+    Hp: 3900000
+    BaseExp: 222000
+    JobExp: 286380
+    Attack: 4600
+    Attack2: 2100
+    Defense: 560
+    MagicDefense: 28
+    Resistance: 100
+    MagicResistance: 100
+    Str: 168
+    Agi: 220
+    Vit: 116
+    Int: 212
+    Dex: 262
+    Luk: 98
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Unfinished: true
+    Ai: 05
+    Drops:
+      - Item: Bead_Of_Dusk
+        Rate: 3000
+      - Item: Afterglow_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31772
+    AegisName: A6_ERRATUM
+    Name: Erratum
+    Level: 209
+    Hp: 4900000
+    BaseExp: 245000
+    JobExp: 316050
+    Attack: 5100
+    Attack2: 500
+    Defense: 670
+    MagicDefense: 16
+    Resistance: 100
+    MagicResistance: 100
+    Str: 206
+    Agi: 220
+    Vit: 130
+    Int: 95
+    Dex: 262
+    Luk: 95
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Bead_Of_Dusk
+        Rate: 3000
+      - Item: Erratum_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31773
+    AegisName: A6_LEFTOVER
+    Name: Leftover
+    Level: 210
+    Hp: 6300000
+    BaseExp: 318000
+    JobExp: 410220
+    Attack: 5500
+    Attack2: 430
+    Defense: 790
+    MagicDefense: 10
+    Resistance: 100
+    MagicResistance: 100
+    Str: 252
+    Agi: 120
+    Vit: 186
+    Int: 68
+    Dex: 262
+    Luk: 72
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Poison
+    ElementLevel: 2
+    WalkSpeed: 165
+    AttackDelay: 1500
+    AttackMotion: 1000
+    ClientAttackMotion: 720
+    DamageMotion: 480
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Bead_Of_Dusk
+        Rate: 3000
+      - Item: Leftover_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31774
+    AegisName: A6_TWAIN
+    Name: Twain
+    Level: 210
+    Hp: 290000000
+    BaseExp: 1650000
+    JobExp: 2128500
+    Attack: 5700
+    Attack2: 2200
+    Defense: 660
+    MagicDefense: 32
+    Resistance: 150
+    MagicResistance: 150
+    Str: 268
+    Agi: 180
+    Vit: 198
+    Int: 182
+    Dex: 254
+    Luk: 118
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Angel
+    Element: Holy
+    ElementLevel: 4
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Unfinished: true
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Half_A_Shadow
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Twain_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31775
+    AegisName: A6_TWAIN_DUSK
+    Name: Twain
+    Level: 210
+    Hp: 96000000
+    BaseExp: 0
+    JobExp: 0
+    Attack: 5700
+    Attack2: 2200
+    Defense: 660
+    MagicDefense: 32
+    Resistance: 150
+    MagicResistance: 150
+    Str: 268
+    Agi: 180
+    Vit: 198
+    Int: 182
+    Dex: 254
+    Luk: 118
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 4
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Unfinished: true
+    Ai: 21
+    Class: Boss
   # The client's looks for those, and for the egg nobody has touched yet: their official entries are empty in db/re.
+  - Id: 21522
+    AegisName: EP19_CALMARING
+    Name: Calmaring
+    Level: 200
+  - Id: 21523
+    AegisName: EP19_ICE_STRAW
+    Name: Ice Straw
+    Level: 200
+  - Id: 21540
+    AegisName: EP19_CAVE_CALMARING
+    Name: Cave Calmaring
+    Level: 200
+  - Id: 21541
+    AegisName: EP19_CAVE_FLOWER
+    Name: Cave Flower
+    Level: 200
+  - Id: 21996
+    AegisName: EP20_SNOW_ANGEL
+    Name: Snow Angel
+    Level: 200
+  - Id: 21983
+    AegisName: EP20_ANGEL_ICESLUG
+    Name: Angel Ice Slug
+    Level: 200
+  - Id: 22314
+    AegisName: EP21_SCALLEG
+    Name: Scalleg
+    Level: 200
+  - Id: 22315
+    AegisName: EP21_VELELLING
+    Name: Velelling
+    Level: 200
+  - Id: 22316
+    AegisName: EP21_LETTERSTER
+    Name: Letterster
+    Level: 200
+  - Id: 22319
+    AegisName: EP21_SKIPSKIPPER
+    Name: Skip Skipper
+    Level: 200
   - Id: 21542
     AegisName: EP19_HALLUCIGENIA
     Name: Hallucigenia

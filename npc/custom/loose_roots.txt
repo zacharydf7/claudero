@@ -10,18 +10,18 @@
 //= that has given its Legacy XP.
 //============================================================
 
-// F_Soften <monster>{, <boss too>}: something that isn't a player touches it. An untouched one goes soft for good, and
-// a boss, hardened or not, for 10 seconds, if <boss too>. Returns whether it did.
+// F_Soften <monster>{, <seconds>}: something that isn't a player touches it. An untouched one goes soft for good, and a
+// boss, hardened or not, for that many seconds, if any. Returns whether it did.
 function	script	F_Soften	{
 	getunitdata getarg(0), .@mob;
-	if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] < 31759 || .@mob[UMOB_MOBID] > 31765 || .@mob[UMOB_TOUCH] == 3)
+	if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] < 31759 || .@mob[UMOB_MOBID] > 31775 || .@mob[UMOB_TOUCH] == 3)
 		return false;
-	if (.@mob[UMOB_MOBID] == 31765) {
-		if (!getarg(1, false))
+	if (getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE) & MD_STATUSIMMUNE) {
+		if (!getarg(1, 0))
 			return false;
 		sc_end SC_HARD_WEAPON, getarg(0);
 		sc_end SC_HARD_MAGIC, getarg(0);
-		sc_start SC_SOFT, 10000, 1, 10000, SCSTART_NOAVOID, getarg(0);
+		sc_start SC_SOFT, getarg(1) * 1000, 1, 10000, SCSTART_NOAVOID, getarg(0);
 		return true;
 	}
 	if (.@mob[UMOB_TOUCH])
@@ -30,13 +30,13 @@ function	script	F_Soften	{
 	return true;
 }
 
-// F_SoftenAt <map>, <x>, <y>, <range>{, <boss too>}: the same for every monster that close, and returns how many it
+// F_SoftenAt <map>, <x>, <y>, <range>{, <seconds>}: the same for every monster that close, and returns how many it
 // was.
 function	script	F_SoftenAt	{
 	.@n = getareaunits(BL_MOB, getarg(0), getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3),
 		getarg(2) + getarg(3), .@gids);
 	for (.@i = 0; .@i < .@n; .@i++)
-		.@soft += callfunc("F_Soften", .@gids[.@i], getarg(4, false));
+		.@soft += callfunc("F_Soften", .@gids[.@i], getarg(4, 0));
 	return .@soft;
 }
 
@@ -78,7 +78,7 @@ OnTouchNPC:
 	if (.@now < .Ready[.@k])
 		end;
 	getmapxy .@m$, .@x, .@y, BL_NPC;
-	if (!callfunc("F_SoftenAt", .@m$, .@x, .@y, .Reach, .@k >= .Nest))
+	if (!callfunc("F_SoftenAt", .@m$, .@x, .@y, .Reach, .@k >= .Nest ? 10 : 0))
 		end;
 	.Ready[.@k] = .@now + (.@k >= .Nest ? .NestRest : .Rest);
 	specialeffect EF_SPRINGTRAP, AREA, strnpcinfo(0);
@@ -262,7 +262,7 @@ function	script	F_LooseKill	{
 		return;
 	getunitdata killedgid, .@mob;
 	if (getarg(0) == 31759)
-		callfunc "F_SoftenAt", "a6_roots", getarg(1), getarg(2), 2, true;
+		callfunc "F_SoftenAt", "a6_roots", getarg(1), getarg(2), 2, 10;
 	for (.@i = 0; .@i < getarg(5); .@i++) {
 		attachrid getelementofarray(getarg(4), .@i);
 		if (checkquest(90601) != 1 || A6Out < 2 || !.@mob[UMOB_TOUCH])
@@ -315,6 +315,7 @@ a6_camp,80,98,4	script	Embla#a6	4_EP21_MARISTELLA,{
 		}
 		callsub S_Knots;
 	}
+	callsub S_Vales;
 	switch (rand(3)) {
 	case 0:
 		mes "I've used up the ink and most of the soot. If you find anything black out there, and it doesn't mind, " +
@@ -338,8 +339,8 @@ S_Meet:
 	mes "[Embla]";
 	mes "Somebody started all this, and got called away. Roots with no tree on them. Birds with the seams showing. " +
 		"Nobody's ever told any of it to stop, so it hasn't.";
-	mes "We call this place ^0000FFSelvage^000000. That's the strip along the edge of a cloth that keeps the rest from " +
-		"coming undone. It's a joke. ... It was a joke when there were two tents.";
+	mes "We call this place ^0000FFSelvage^000000. That's the strip along the edge of a cloth that keeps the rest " +
+		"from coming undone. It's a joke. ... It was a joke when there were two tents.";
 	A6Out = 1;
 	next;
 	mes "[Embla]";
@@ -463,15 +464,78 @@ S_Knots:
 		"and then, after a while, something with teeth, and a question mark.^000000";
 	mes "And look at the bridge. ^777777There are lights along it. They weren't there when you left.^000000 Tove " +
 		"says if you can tie a root to nothing, she can hang a lamp off it.";
-	mes "There's ground past the southeast, too. It's further than I can draw yet. ^777777(The story goes on in a " +
-		"later update.)^000000";
+	mes "There's ground past the southeast, too. It's further than I can draw. Come and see me when you've got your " +
+		"breath back.";
 	close;
+
+// S_Vales: what Embla has for the attached player in the Two Vales (two_vales.txt), and it returns when that's nothing.
+S_Vales:
+	if (checkquest(90603) == -1) {
+		mes "You know the ground past the ^0000FFsoutheast^000000? I went. I stood there and drew it. A nice green " +
+			"valley, a lake, a bridge. Then I turned the page and drew it again, and ^0000FFit was evening^000000.";
+		next;
+		mes "[Embla]";
+		mes "I hadn't been there an hour. There's a man near the way in who can tell you about it. He's very " +
+			"friendly. He's also... I don't know how to put it. Look at his hands.";
+		mes "^777777(" + callfunc("F_PowerLine", 205, 210) + ")^000000";
+		next;
+		if (select("I'll go and talk to him:Not now") == 2)
+			close;
+		setquest 90603;
+		questinfo_refresh;
+		mes "[Embla]";
+		mes "He's only there by day. The way in is in the ^0000FFsoutheast of the Loose Roots^000000.";
+		close;
+	}
+	if (checkquest(90603) == 1) {
+		mes "Have you talked to him? ^0000FFBy day, just inside the valley.^000000 His name's Half. He introduced " +
+			"himself twice.";
+		close;
+	}
+	if (checkquest(99002) == -1) {
+		mes "I've got two drawings of that valley, and they ought to be the same. They aren't. ^0000FFTwelve things " +
+			"are only in one of the two^000000, and I can't tell which twelve, because I didn't draw them. I drew " +
+			"the gaps.";
+		next;
+		mes "[Embla]";
+		mes "Would you walk it twice for me? Anything that's there by day and not at dusk, or the other way around. " +
+			"^0000FFGo up to it and have a good look.^000000 There's nothing on the map, because that's the whole " +
+			"trouble.";
+		next;
+		if (select("I'll find all twelve:Not now") == 1) {
+			setquest 99002;
+			questinfo_refresh;
+			mes "[Embla]";
+			mes "If you get stuck, come back. I can usually tell which corner looks wrong.";
+			close;
+		}
+		return;
+	}
+	if (checkquest(99002) == 1) {
+		if (A6Odd < 4095) {
+			mes "That's " + callfunc("F_BitCount", A6Odd) + " of 12. ^777777She holds the two drawings up to the " +
+				"light, one over the other.^000000 There's something wrong in ^0000FF" + callfunc("F_OddHint") +
+				"^000000. Try there.";
+			close;
+		}
+		callfunc "F_SideDone", 99002, "#UnmadeLegacy", 32, 250, "Spot the Difference";
+		callfunc "F_SkySidePay", 60728;
+		mes "A camel? ^777777She draws the camel.^000000 And the snowman's in the sun, and he's fine?";
+		next;
+		mes "[Embla]";
+		mes "You know what that is? That's somebody trying things. A bit here, a bit there, stand back, squint. " +
+			"^0000FFAnd then they'd pick the one they liked^000000, and rub out the other. Only they never did.";
+		close;
+	}
+	return;
 
 OnInit:
 	$@OutwardKills = 8;
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "(checkquest(90601) == 1 && (A6Out < 2 || A6Own + A6Else >= " +
 		$@OutwardKills * 2 + ")) || (checkquest(90602) == 1 && A6Ties == 7)";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90601) == 2 && checkquest(90602) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "(checkquest(90601) == 2 && checkquest(90602) == -1) || " +
+		"(checkquest(90602) == 2 && checkquest(90603) == -1) || (checkquest(90603) == 2 && checkquest(99002) == -1)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99002) == 1 && A6Odd == 4095";
 	end;
 }
 
@@ -764,7 +828,8 @@ a6_camp,77,86,5	duplicate(Chick)	Glimmer#ch4	21970
 
 //===== Selvage grows ========================================
 // Each part of the story brings something to Selvage, for the accounts that have done it (#UnmadeLegacy): after Outward
-// Brokka comes through the hole, with goods for the market, and after The Edge there are lights along the north bridge.
+// Brokka comes through the hole, with goods for the market, after The Edge there are lights along the north bridge,
+// and after Dan somebody has put up a stall.
 // F_SelvageGrows shows the attached player what theirs has so far.
 function	script	F_SelvageGrows	{
 	for (.@i = 0; .@i < getarraysize($@Grown$); .@i++) {
@@ -791,8 +856,8 @@ a6_camp,59,63,7	script	Brokka#a6	4_M_DWARF,{
 OnInit:
 	cloakonnpc;
 	setarray $@Grown$, "Brokka#a6", "Goods#gr0", "Goods#gr1", "Goods#gr2", "#grlight0", "#grlight1", "#grlight2",
-		"#grlight3", "#grlight4", "#grlight5";
-	setarray $@GrownBit, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2;
+		"#grlight3", "#grlight4", "#grlight5", "Empty Stall#gr";
+	setarray $@GrownBit, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 16;
 	end;
 
 OnPCLoadMapEvent:
@@ -814,6 +879,34 @@ OnInit:
 a6_camp,93,98,4	duplicate(Goods)	Goods#gr0	4_WOODBOX
 a6_camp,91,97,4	duplicate(Goods)	Goods#gr1	4_WOODBOX
 a6_camp,98,95,4	duplicate(Goods)	Goods#gr2	4_ROPEPILE
+
+a6_camp,69,88,4	script	Empty Stall#gr	4_EP18_WAGON,{
+	mes "^777777There's nobody at it. There are two signs. One says \"OPEN ALL DAY!\", and the other one, " +
+		"underneath, says \"Evenings only. Please close the gate.\"^000000";
+	mes "^777777There's a chalk line down the middle of the counter. On one side it says ^0000FFHALF A " +
+		"SHADOW^777777 (you have " + F_Have(60731) + "). On the other, there are ^0000FF" + .Stones + " " +
+		getitemname(60728) + "s^777777.^000000";
+	if (F_Have(60731) < 1)
+		close;
+	next;
+	if (select("Put Half a Shadow down:Leave it") == 2)
+		close;
+	mes "[Empty Stall]";
+	if (!checkweight(60728, .Stones)) {
+		mes "^777777You couldn't carry the stones.^000000";
+		close;
+	}
+	F_Take(60731, 1);
+	getitem 60728, .Stones;
+	mes "^777777You put it down, and look at the signs for a moment. When you look back, it's gone, and the stones " +
+		"are on your side.^000000";
+	close;
+
+OnInit:
+	.Stones = 3;
+	cloakonnpc;
+	end;
+}
 
 a6_camp,78,123,4	script	#grlight0	4_ENERGY_YELLOW,{
 	end;

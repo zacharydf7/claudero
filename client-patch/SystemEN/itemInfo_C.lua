@@ -1261,6 +1261,39 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60729] = {
+		unidentifiedDisplayName = "Bead of Noon",
+		unidentifiedResourceName = "황수정",
+		unidentifiedDescriptionName = { "It's warm, and it doesn't cast a shadow. From the creatures of the Day Vale.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Bead of Noon",
+		identifiedResourceName = "황수정",
+		identifiedDescriptionName = { "It's warm, and it doesn't cast a shadow. From the creatures of the Day Vale.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60730] = {
+		unidentifiedDisplayName = "Bead of Dusk",
+		unidentifiedResourceName = "흑운모",
+		unidentifiedDescriptionName = { "It's cold, and its shadow is on the wrong side. From the creatures of the Dusk Vale.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Bead of Dusk",
+		identifiedResourceName = "흑운모",
+		identifiedDescriptionName = { "It's cold, and its shadow is on the wrong side. From the creatures of the Dusk Vale.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60731] = {
+		unidentifiedDisplayName = "Half a Shadow",
+		unidentifiedResourceName = "암흑의의지",
+		unidentifiedDescriptionName = { "It stops where the other half should start. From Twain in the Two Vales.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Half a Shadow",
+		identifiedResourceName = "암흑의의지",
+		identifiedDescriptionName = { "It stops where the other half should start. From Twain in the Two Vales.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60728] = {
 		unidentifiedDisplayName = "Selvage Tempering Stone",
 		unidentifiedResourceName = "터키석",
@@ -18581,6 +18614,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "The crucible of the Unlit Forge made it. It fits you. It would fit anybody.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Middle, Lower^000000", "Weight:^009900 0^000000" },
 		slotCount = 0,
 		ClassNum = 79,
+		costume = true
+	},
+	[60732] = {
+		unidentifiedDisplayName = "Costume Umbrella Hat",
+		unidentifiedResourceName = "우산모자",
+		unidentifiedDescriptionName = { "A costume the Hatter made from an Umbrella Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Umbrella Hat",
+		identifiedResourceName = "우산모자",
+		identifiedDescriptionName = { "A costume the Hatter made from an Umbrella Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 338,
 		costume = true
 	},
 	[60593] = {
@@ -54364,6 +54408,105 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[73367] = {
+		unidentifiedDisplayName = "Foil Flushling Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +7%", "Max SP +7%", "VIT +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Flushling Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +7%", "Max SP +7%", "VIT +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73368] = {
+		unidentifiedDisplayName = "Foil Wickmouth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fire attacks -24%", "RES +25", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Wickmouth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fire attacks -24%", "RES +25", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73369] = {
+		unidentifiedDisplayName = "Foil Overwound Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Attack speed +9%", "Ignores 6% of RES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Overwound Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Attack speed +9%", "Ignores 6% of RES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73370] = {
+		unidentifiedDisplayName = "Foil Goggler Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +6", "Long-range physical damage +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Goggler Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +6", "Long-range physical damage +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73371] = {
+		unidentifiedDisplayName = "Foil Bruise Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Shadow attacks -24%", "MRES +25", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bruise Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Shadow attacks -24%", "MRES +25", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73372] = {
+		unidentifiedDisplayName = "Foil Afterglow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +6", "Variable cast time -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Afterglow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +6", "Variable cast time -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73373] = {
+		unidentifiedDisplayName = "Foil Erratum Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Ignores 10% of MRES", "MATK +24", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Erratum Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Ignores 10% of MRES", "MATK +24", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73374] = {
+		unidentifiedDisplayName = "Foil Leftover Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Neutral attacks -9%", "RES +15", "MRES +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Leftover Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Neutral attacks -9%", "RES +15", "MRES +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73375] = {
+		unidentifiedDisplayName = "Foil Twain Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All stats +4", "Max HP +12%", "Ignores 8% of RES", "Ignores 8% of MRES", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Twain Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All stats +4", "Max HP +12%", "Ignores 8% of RES", "Ignores 8% of MRES", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -68837,6 +68980,94 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[83367] = {
+		unidentifiedDisplayName = "Elite Flushling Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "Max SP +8%", "VIT +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Flushling Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "Max SP +8%", "VIT +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83368] = {
+		unidentifiedDisplayName = "Elite Wickmouth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fire attacks -28%", "RES +25", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Wickmouth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fire attacks -28%", "RES +25", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83369] = {
+		unidentifiedDisplayName = "Elite Overwound Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Attack speed +11%", "Ignores 6% of RES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Overwound Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Attack speed +11%", "Ignores 6% of RES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83370] = {
+		unidentifiedDisplayName = "Elite Goggler Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +7", "Long-range physical damage +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Goggler Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +7", "Long-range physical damage +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83371] = {
+		unidentifiedDisplayName = "Elite Bruise Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Shadow attacks -28%", "MRES +25", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Bruise Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Shadow attacks -28%", "MRES +25", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83372] = {
+		unidentifiedDisplayName = "Elite Afterglow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +7", "Variable cast time -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Afterglow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +7", "Variable cast time -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83373] = {
+		unidentifiedDisplayName = "Elite Erratum Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Ignores 10% of MRES", "MATK +28", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Erratum Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Ignores 10% of MRES", "MATK +28", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83374] = {
+		unidentifiedDisplayName = "Elite Leftover Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Neutral attacks -11%", "RES +15", "MRES +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Leftover Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Neutral attacks -11%", "RES +15", "MRES +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -72018,6 +72249,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[62122] = {
+		unidentifiedDisplayName = "The Two Vales Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from The Two Vales with one card still tucked inside.", "Opens into a random regular card from the Two Vales set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Two Vales Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from The Two Vales with one card still tucked inside.", "Opens into a random regular card from the Two Vales set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of card albums.
 }
 
@@ -73196,6 +73438,17 @@ tbl_override = {
 		identifiedDescriptionName = { "The cap of the last nurse to leave Bangungot Hospital, or the first to come back. The Act 1 camp's Hatter can sew one.", "INT +2", "Max SP +5%", "ATK +3%, MATK +3%", "Damage taken from Dark attacks -15%", "When hit, 10% chance to cast Heal Lv 5 on yourself", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 1,
 		ClassNum = 64,
+		costume = false
+	},
+	[5316] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "우산모자",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Umbrella Hat",
+		identifiedResourceName = "우산모자",
+		identifiedDescriptionName = { "One half's for the sun, and the other's for whatever comes after it. Selvage's Hatter can sew one.", "All stats +3", "Max HP and Max SP +5%", "ATK +4%, MATK +4%", "RES and MRES +10", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^6666CC 2^000000", "Weight:^009900 10^000000", "Required level:^009900 200^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 338,
 		costume = false
 	},
 	[15920] = {
@@ -76533,6 +76786,105 @@ tbl_override = {
 		identifiedDisplayName = "Root Knotter Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "Damage taken from ranged attacks -10%", "VIT +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63367] = {
+		unidentifiedDisplayName = "Flushling Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "Max SP +6%", "VIT +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Flushling Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "Max SP +6%", "VIT +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63368] = {
+		unidentifiedDisplayName = "Wickmouth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fire attacks -20%", "RES +25", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Wickmouth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fire attacks -20%", "RES +25", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63369] = {
+		unidentifiedDisplayName = "Overwound Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Attack speed +8%", "Ignores 6% of RES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Overwound Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Attack speed +8%", "Ignores 6% of RES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63370] = {
+		unidentifiedDisplayName = "Goggler Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +5", "Long-range physical damage +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Goggler Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +5", "Long-range physical damage +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63371] = {
+		unidentifiedDisplayName = "Bruise Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Shadow attacks -20%", "MRES +25", "Max HP +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Bruise Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Shadow attacks -20%", "MRES +25", "Max HP +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63372] = {
+		unidentifiedDisplayName = "Afterglow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +5", "Variable cast time -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Afterglow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +5", "Variable cast time -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63373] = {
+		unidentifiedDisplayName = "Erratum Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Ignores 10% of MRES", "MATK +20", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Erratum Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Ignores 10% of MRES", "MATK +20", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63374] = {
+		unidentifiedDisplayName = "Leftover Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Neutral attacks -8%", "RES +15", "MRES +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Leftover Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Neutral attacks -8%", "RES +15", "MRES +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63375] = {
+		unidentifiedDisplayName = "Twain Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All stats +3", "Max HP +10%", "Ignores 8% of RES", "Ignores 8% of MRES", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Twain Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All stats +3", "Max HP +10%", "Ignores 8% of RES", "Ignores 8% of MRES", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false

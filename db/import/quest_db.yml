@@ -1087,8 +1087,14 @@ Body:
     Title: Outward
   - Id: 90602
     Title: "What Nobody Finished: The Edge"
+  - Id: 90603
+    Title: "What Nobody Finished: Half"
+  - Id: 90604
+    Title: "What Nobody Finished: Dan"
   - Id: 99001
     Title: Something in Here
+  - Id: 99002
+    Title: Spot the Difference
   - Id: 99005
     Title: "Wanted: Elites"
   - Id: 90101
@@ -1323,6 +1329,8 @@ Body:
     Title: "Hat: Octopus Hat"
   - Id: 96065
     Title: "Hat: Valkyrie Feather Band"
+  - Id: 96068
+    Title: "Hat: Umbrella Hat"
   - Id: 96067
     Title: "Hat: Small Loud Heart"
   - Id: 96066
@@ -1374,6 +1382,14 @@ Body:
     Title: "Where Next: The Unmade"
   - Id: 97067
     Title: "Outward: What Touches Them First"
+  - Id: 97068
+    Title: "Dan: The First Stone"
+  - Id: 97069
+    Title: "Dan: The Second Stone"
+  - Id: 97070
+    Title: "Dan: The Third Stone"
+  - Id: 97071
+    Title: "Half: Four Things"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

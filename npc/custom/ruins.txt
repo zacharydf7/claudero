@@ -20,8 +20,8 @@ OnInit:
 	// The canals: $@Water[] is what each of the four is now, 0 calm, 1 empty or 2 flooded, until $@WaterTill[].
 	// $@WaterAt[] is when it was last emptied, which tells one emptying from the next.
 	setarray $@Canal$, "the North Basin", "the Temple Canal", "the East Canal", "the South Canal";
-	setarray $@GateX, 190, 235, 299, 310;
-	setarray $@GateY, 330, 250, 250, 140;
+	setarray $@SluiceX, 190, 235, 299, 310;
+	setarray $@SluiceY, 330, 250, 250, 140;
 	$@GateHolds = 600;
 	.FloodTakes = 120;
 	// Their salvage, six piles in each, and who comes for it
@@ -729,7 +729,7 @@ function	script	F_RuinMarks	{
 		return;
 	setarray .@color, 0x66AAFF, 0xB08050, 0xFF5544;
 	for (.@k = 0; .@k < 4; .@k++)
-		viewpoint 1, $@GateX[.@k], $@GateY[.@k], 399 + .@k, .@color[$@Water[.@k]];
+		viewpoint 1, $@SluiceX[.@k], $@SluiceY[.@k], 399 + .@k, .@color[$@Water[.@k]];
 	.@key = checkquest(93054) == 2;
 	for (.@p = 0; .@p < 24; .@p++)
 		viewpoint .@key && $@Water[.@p / 6] == 1 && !($@PileGone[.@p / 6] & 1 << .@p % 6) &&

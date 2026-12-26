@@ -1,13 +1,15 @@
 //===== The Unmade ===========================================
 //= The region for fourth classes (levels 200 to 215, #276): what the Allfather started and never finished, beside the
 //= world. The hole in the Forge's Heart (forges_heart.txt) leads to its hub, Selvage. Here are the hub's services, the
-//= warps, waypoints and spawns; the maps' own scripts are in loose_roots.txt.
+//= warps, waypoints and spawns; the maps' own scripts are in loose_roots.txt and two_vales.txt.
 //============================================================
 a6_camp	mapflag	town
 a6_camp	mapflag	autotrade
 a6_camp	mapflag	nobranch
 a6_camp	mapflag	loadevent
 a6_roots	mapflag	loadevent
+a6_vale1	mapflag	loadevent
+a6_vale2	mapflag	loadevent
 
 //===== The Loose Roots ======================================
 // Levels 200 to 205: three bundles of root over nothing, between the ledge you come in on and the one where Stitchbeak
@@ -109,21 +111,191 @@ a6_roots,278,249,5,5	monster	Root Knotter	31764,1,15000,8000
 a6_roots,267,209,5,5	monster	Root Knotter	31764,1,15000,8000
 a6_roots,253,186,0,0	boss_monster	Stitchbeak	31765,1,3600000
 
+//===== The Two Vales ========================================
+// Levels 205 to 210: a loop of paths in the south around the ring where Twain waits, and one long bridge to the
+// northern arm. By day Flushlings and Overwounds are everywhere, Wickmouths in the south and Gogglers in the north; at
+// dusk Bruises and Leftovers are everywhere, Afterglows in the south and Errata in the north. Nothing spawns where you
+// arrive, or in the ring.
+a6_vale1,71,78,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,371,228,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,80,369,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,251,60,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,221,216,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,44,222,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,230,354,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,347,354,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,344,84,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,161,57,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,131,201,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,143,291,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,296,210,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,152,369,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,275,138,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,59,300,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,68,159,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,356,288,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,287,318,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,29,357,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,323,135,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,89,30,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,146,195,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,371,228,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,152,369,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,89,30,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,338,66,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,347,354,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,29,357,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,221,72,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,263,237,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,44,222,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,248,342,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,44,129,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,131,276,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,248,153,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,119,102,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,323,135,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,65,288,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,356,288,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,86,357,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,212,228,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,170,75,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,35,78,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,281,87,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,299,318,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,68,159,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,344,84,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,206,81,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,77,36,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,296,198,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,182,192,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,143,78,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,281,87,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,71,96,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,239,168,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,287,138,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,134,186,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,125,39,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,89,198,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,35,111,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,65,288,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,371,228,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,215,363,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,212,228,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,347,354,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,80,369,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,284,237,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,143,291,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,152,369,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,278,339,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,356,288,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,29,357,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,308,300,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,107,333,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,149,327,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,251,261,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,44,324,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,74,318,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,248,342,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,311,330,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale2,29,357,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,371,228,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,65,48,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,251,60,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,209,348,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,53,198,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,221,201,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,347,354,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,158,75,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,344,84,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,119,342,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,134,186,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,296,159,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,56,126,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,278,339,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,131,276,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,293,222,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,356,288,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,59,300,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,104,108,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,248,153,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,206,81,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,308,129,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,29,357,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,35,78,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,257,354,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,119,216,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,173,63,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,368,285,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,239,246,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,137,357,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,44,222,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,104,84,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,251,60,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,239,168,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,347,354,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,143,291,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,65,288,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,338,66,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,71,144,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,359,225,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,296,210,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,74,339,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,371,228,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,224,234,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,215,363,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,347,354,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,146,276,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,152,369,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,278,339,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,356,288,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,284,237,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,65,288,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,131,324,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,29,357,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,308,300,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,44,324,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,311,330,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,248,342,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,353,318,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,80,369,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,251,249,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,71,96,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,344,84,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,206,81,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,203,195,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,89,198,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,296,198,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,89,30,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,281,87,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,146,195,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,128,90,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,275,138,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,71,144,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,323,135,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,245,180,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,134,51,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,170,75,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,35,90,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,53,198,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,239,66,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,80,63,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale1,248,204,0,0	boss_monster	Twain	31774,1,3600000
+
 //===== Areas ================================================
 // The Unmade's areas and waypoints, for the area banners and waypoints in acts.txt, where it's act 6.
 -	script	The Unmade	-1,{
 	end;
 
 OnInit:
-	setarray $@A6Maps$, "a6_camp", "a6_roots";
-	setarray $@A6Names$, "Selvage", "The Loose Roots";
-	setarray $@A6MinLevel, 0, 200;
-	setarray $@A6MaxLevel, 0, 205;
+	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2";
+	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale";
+	setarray $@A6MinLevel, 0, 200, 205, 206;
+	setarray $@A6MaxLevel, 0, 205, 208, 210;
 	// Every area opens for a character with Outward (forges_heart.txt).
-	setarray $@A6Unlock, 0, 90601;
-	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots";
-	setarray $@A6WaypointX, 80, 63;
-	setarray $@A6WaypointY, 74, 284;
+	setarray $@A6Unlock, 0, 90601, 90601, 90601;
+	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2";
+	setarray $@A6WaypointX, 80, 63, 155, 155;
+	setarray $@A6WaypointY, 74, 284, 25, 25;
 	end;
 }
 
@@ -131,17 +303,22 @@ OnInit:
 // The name after # is 500 plus the waypoint's bit in #A6Waypoints.
 a6_camp,80,78,4	duplicate(Waypoint)	Waypoint#500	1_JOURNEY_STONE_F,3,3
 a6_roots,66,284,4	duplicate(Waypoint)	Waypoint#501	1_JOURNEY_STONE_D,3,3
+a6_vale1,160,28,4	duplicate(Waypoint)	Waypoint#502	1_JOURNEY_STONE_D,3,3
+a6_vale2,160,28,4	duplicate(Waypoint)	Waypoint#503	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
-// South, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots.
+// South of Selvage, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots, and from
+// their southeast, the Day Vale. The seams between the vales are in two_vales.txt.
 a6_camp,80,27,0	warp	a6_camp_heart	3,1,a5_heart,168,21
 a6_camp,80,137,0	warp	a6_camp_roots	3,1,a6_roots,60,286
 a6_roots,60,293,0	warp	a6_roots_camp	2,1,a6_camp,80,131
+a6_roots,262,64,0	warp	a6_roots_vale1	1,1,a6_vale1,155,25
+a6_vale1,152,19,0	warp	a6_vale1_roots	1,1,a6_roots,256,58
 
 //===== Selvage ==============================================
-// A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine in
-// the middle, and around the ring, clockwise from the north, the boards, the market, the workshop, travel, expeditions,
-// training and the keepers. More people come as the story goes on (loose_roots.txt).
+// A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine
+// in the middle, and around the ring, clockwise from the north, the boards, the market, the workshop, travel,
+// expeditions, training and the keepers. More people come as the story goes on (loose_roots.txt).
 a6_camp,75,81,4	script	Kafra Employee::kaf_a6_camp	112,{
 	cutin "kafra_06", 2;
 	callfunc "F_KafSet";

@@ -105,7 +105,7 @@ AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_h
                     'vault_orders.txt', 'unlit_forge.txt', 'restless_hall.txt',
                     'forges_heart.txt'),
                 # Nib, in the Forge's Heart, starts the Unmade's first quest.
-                6: ('act6.txt', 'loose_roots.txt', 'forges_heart.txt')}
+                6: ('act6.txt', 'loose_roots.txt', 'two_vales.txt', 'forges_heart.txt')}
 
 
 def npcs(act):

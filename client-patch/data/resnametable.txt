@@ -4202,4 +4202,11 @@ a6_roots.rsw#jor_root1.rsw#
 a6_roots.gat#jor_root1.gat#
 a6_roots.gnd#jor_root1.gnd#
 유저인터페이스\map\a6_roots.bmp#유저인터페이스\map\jor_root1.bmp#
+a6_vale1.rsw#bl_grass.rsw#
+a6_vale1.gat#bl_grass.gat#
+a6_vale1.gnd#bl_grass.gnd#
+유저인터페이스\map\a6_vale1.bmp#유저인터페이스\map\bl_grass.bmp#
+a6_vale2.gat#bl_grass.gat#
+a6_vale2.gnd#bl_grass.gnd#
+유저인터페이스\map\a6_vale2.bmp#유저인터페이스\map\bl_grass.bmp#
 // --- End of custom maps ---

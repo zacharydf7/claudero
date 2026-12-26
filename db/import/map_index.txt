@@ -448,3 +448,5 @@ a3_wreck
 drill_yard
 a6_roots
 a6_camp
+a6_vale1
+a6_vale2

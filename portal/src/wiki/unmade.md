@@ -44,7 +44,7 @@ account, you also get 250 Legacy XP, and Brokka moves to Selvage with goods for 
 
 ## What Nobody Finished
 
-What Nobody Finished is the Unmade's story. Its first part is open now, and the others come with later maps.
+What Nobody Finished is the Unmade's story. Part 1 is below, parts 2 and 3 are in [the Two Vales](/wiki/vales), and the rest come with later maps.
 
 ### Part 1: The Edge
 
@@ -95,7 +95,7 @@ characters can hatch an egg, but only the latest one lives there.
 
 ## Wanted: Elites
 
-Take this from the Bounty Board in Selvage, at 76, 98, and defeat 5 elites in the Loose Roots. There's a new one every day. The first gives
+Take this from the Bounty Board in Selvage, at 76, 98, and defeat 5 elites anywhere in the Unmade. There's a new one every day. The first gives
 you 45,000,000 base EXP, 58,000,000 job EXP, 300,000 zeny and a Turmoil Shard. After that it's 300,000 zeny, 8 Awakening Shards and 10 Shard
 Dust.
 
@@ -139,9 +139,9 @@ It always drops a Stitched Feather. Ropemaker Tove in Selvage, at 62, 60, gives 
 There are two chests. Each moves between its spots at midnight, and fills again. They take a Gold Key.
 
 :::spoiler The first chest
-At 39, 34, at 279, 253, at 253, 49 or at 55, 152.
+At 41, 30, at 279, 253, at 253, 49 or at 55, 152.
 :::
 
 :::spoiler The second chest
-At 80, 68, at 45, 93 or at 276, 67.
+At 80, 68, at 45, 93 or at 278, 70.
 :::

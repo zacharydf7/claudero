@@ -11,6 +11,6 @@
     { "key": "soulfall", "name": "Soulfall", "minLevel": 140, "maxLevel": 160, "classes": "third", "entry": 31567, "reference": 31579, "boss": 31596 },
     { "key": "skyfall", "name": "Skyfall", "minLevel": 160, "maxLevel": 185, "classes": "third", "entry": 31604, "reference": 31617, "boss": 31634 },
     { "key": "forge", "name": "The Forge's Heart", "minLevel": 185, "maxLevel": 200, "classes": "third", "entry": 31640, "reference": 31641, "boss": 31646 },
-    { "key": "unmade", "name": "The Unmade", "minLevel": 200, "maxLevel": 215, "classes": "fourth", "entry": 31759, "reference": 31759, "boss": 31765 }
+    { "key": "unmade", "name": "The Unmade", "minLevel": 200, "maxLevel": 215, "classes": "fourth", "entry": 31759, "reference": 31770, "boss": 31774 }
   ]
 }

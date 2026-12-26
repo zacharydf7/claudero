@@ -1139,6 +1139,15 @@ OnInit:
 	callsub S_Card, 63364, 8, 1, 2, 3, 4, 5;	// Root Cutter Card
 	callsub S_Card, 63365, 33, 1, 2, 3, 4, 5, 2, 1, 2, 3, 4, 5;	// Root Knotter Card
 	callsub S_Card, 63366, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// Stitchbeak Card
+	callsub S_Card, 63367, 8, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5, 2, 1, 2, 3, 4, 4;	// Flushling Card
+	callsub S_Card, 63368, 104, 2, 4, 6, 8, 10;	// Wickmouth Card
+	callsub S_Card, 63369, 21, 1, 2, 3, 4, 5;	// Overwound Card
+	callsub S_Card, 63370, 4, 1, 2, 3, 4, 5, 24, 1, 2, 3, 4, 4;	// Goggler Card
+	callsub S_Card, 63371, 102, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 4;	// Bruise Card
+	callsub S_Card, 63372, 3, 1, 2, 3, 4, 5, 25, -1, -2, -3, -4, -5;	// Afterglow Card
+	callsub S_Card, 63373, 15, 2, 4, 6, 8, 10;	// Erratum Card
+	callsub S_Card, 63374, 107, 1, 2, 3, 4, 5;	// Leftover Card
+	callsub S_Card, 63375, 6, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5;	// Twain Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 145, 150, 300, 450, 600, 750;	// Grave Spore Card

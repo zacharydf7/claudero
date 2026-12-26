@@ -1,0 +1,721 @@
+//===== EvermoreRO Script ====================================
+//= The Two Vales (a6_vale1 by day and a6_vale2 at dusk, act6.txt, #276): two drafts of one valley, cell for cell the
+//= same.
+//= - Seams: eight warps that lead to the same spot in the other vale.
+//= - Copies (F_ValeKill): what dies in one vale leaves a soft copy of itself in the other, where it stood.
+//= - Ways: something done in one vale opens a shortcut over the water in the other, for good and for the account
+//=   (#A6Ways, a bit for each, by the number in its name).
+//= - Twain, the boss, has a body in each vale (TwainFight).
+//= - Half and Dan, parts of What Nobody Finished (90603 and 90604), and Spot the Difference (99002), whose twelve odd
+//=   things are only in one of the two. A6Traces, A6Stones and A6Odd have a bit for each that the character has found.
+//============================================================
+
+//===== Copies ===============================================
+// F_ValeKill (a kill hook, killhook.txt): the creature's copy waits in the other vale, where it died, and it's soft
+// from the start. A copy leaves none. Up to $@ValeCopies wait on each side, and then a new one takes the oldest one's
+// place.
+function	script	F_ValeKill	{
+	.@side = compare("a6_vale1 a6_vale2", strcharinfo(3)) ? atoi(charat(strcharinfo(3), 7)) : 0;
+	if (!.@side || getarg(0) < 31766 || getarg(0) > 31773)
+		return;
+	.@k = inarray(getd("$@ValeCopy" + .@side), killedgid);
+	if (.@k >= 0) {
+		deletearray getd("$@ValeCopy" + .@side + "[" + .@k + "]"), 1;
+		return;
+	}
+	.@other = 3 - .@side;
+	.@there$ = "$@ValeCopy" + .@other;
+	if (getarraysize(getd(.@there$)) >= $@ValeCopies) {
+		if (unitexists(getd(.@there$ + "[0]")))
+			removemonster getd(.@there$ + "[0]");
+		deletearray getd(.@there$ + "[0]"), 1;
+	}
+	monster "a6_vale" + .@other, getarg(1), getarg(2), "--ja--", getarg(0), 1;
+	.@copy = $@mobid[0];
+	callfunc "F_Soften", .@copy;
+	setd .@there$ + "[" + getarraysize(getd(.@there$)) + "]", .@copy;
+	return;
+}
+
+-	script	ValeCopies	-1,{
+	end;
+
+OnInit:
+	$@ValeCopies = 40;
+	end;
+}
+
+//===== Seams ================================================
+// Each leads to the same spot in the other vale, four cells south of the seam there, so that nobody walks straight
+// back.
+a6_vale1,118,60,0	warp	vale1_seam0	1,1,a6_vale2,118,56
+a6_vale2,118,60,0	warp	vale2_seam0	1,1,a6_vale1,118,56
+a6_vale1,293,92,0	warp	vale1_seam1	1,1,a6_vale2,293,88
+a6_vale2,293,92,0	warp	vale2_seam1	1,1,a6_vale1,293,88
+a6_vale1,80,182,0	warp	vale1_seam2	1,1,a6_vale2,80,178
+a6_vale2,80,182,0	warp	vale2_seam2	1,1,a6_vale1,80,178
+a6_vale1,203,215,0	warp	vale1_seam3	1,1,a6_vale2,203,211
+a6_vale2,203,215,0	warp	vale2_seam3	1,1,a6_vale1,203,211
+a6_vale1,360,244,0	warp	vale1_seam4	1,1,a6_vale2,360,240
+a6_vale2,360,244,0	warp	vale2_seam4	1,1,a6_vale1,360,240
+a6_vale1,305,343,0	warp	vale1_seam5	1,1,a6_vale2,305,339
+a6_vale2,305,343,0	warp	vale2_seam5	1,1,a6_vale1,305,339
+a6_vale1,149,338,0	warp	vale1_seam6	1,1,a6_vale2,149,334
+a6_vale2,149,338,0	warp	vale2_seam6	1,1,a6_vale1,149,334
+a6_vale1,62,318,0	warp	vale1_seam7	1,1,a6_vale2,62,314
+a6_vale2,62,318,0	warp	vale2_seam7	1,1,a6_vale1,62,314
+
+//===== Ways =================================================
+// Six things to do, three in each vale. Each takes $@WayBeads beads from the other vale, and opens a crossing in that
+// one: what's done by day has always been so at dusk, and the other way around. Only accounts that have opened a
+// crossing see it.
+-	script	ValeWay	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "way", ""));
+	mes "[" + strnpcinfo(1) + "]";
+	if (#A6Ways & 1 << .@k) {
+		mes .Done$[.@k];
+		close;
+	}
+	mes .See$[.@k];
+	.@bead = .@k % 2 ? 60729 : 60730;
+	mes "^777777It takes " + $@WayBeads + " Beads of " + (.@k % 2 ? "Noon" : "Dusk") + " (you have " + F_Have(.@bead) +
+		"). They drop in the other vale.^000000";
+	if (F_Have(.@bead) < $@WayBeads)
+		close;
+	next;
+	if (select(.Do$[.@k] + ":Leave it") == 2)
+		close;
+	close2;
+	progressbar "FFE070", 4;
+	if (#A6Ways & 1 << .@k || F_Have(.@bead) < $@WayBeads)
+		end;
+	F_Take(.@bead, $@WayBeads);
+	#A6Ways |= 1 << .@k;
+	specialeffect2 EF_ENDURE;
+	callfunc "F_WayMarks";
+	dispbottom .Open$[.@k] + " " + callfunc("F_BitCount", #A6Ways) + " of 6 ways are open.", 0xFFE070;
+	end;
+
+OnInit:
+	$@WayBeads = 5;
+	setarray .See$,
+		"^777777A tall tree, leaning out over the water. Half its roots are in the air. One good push, and somebody " +
+			"to tell it that it's evening.^000000",
+		"^777777A lantern on a post, right at the edge. It's cold, and there's something big and flat under the " +
+			"water that you can't quite make out.^000000",
+		"^777777A row of boulders at the top of the bank. The first one rocks when you touch it. The water below " +
+			"isn't deep.^000000",
+		"^777777A spring, stopped up with leaves. The lake here has nowhere to go, so it stays.^000000",
+		"^777777A coil of rope with a hook on it, and a post on the far side. It's a long throw. It'll need years to " +
+			"look like a bridge.^000000",
+		"^777777A man, asleep in a boat. There's a sign by his head: \"FERRY. DAYS ONLY.\"^000000";
+	setarray .Do$, "Push it over", "Light it", "Roll them in", "Clear the leaves", "Throw it across", "Wake him up";
+	setarray .Open$, "The tree goes over. At dusk, it's been lying across the water for years.",
+		"The lantern catches. By day, there are stepping stones just under the water.",
+		"They go in one after the other. At dusk, moss has grown over all of them.",
+		"The water starts to move. By day, there's a dry strip across the lake.",
+		"The hook holds. At dusk, somebody has built a bridge around your rope.",
+		"\"Is it morning?\" he says. By day, it is, and he's working.";
+	setarray .Done$, "^777777The stump. It still leans.^000000", "^777777It's burning. It won't go out now.^000000",
+		"^777777Nothing left but the dents they sat in.^000000", "^777777The spring's running.^000000",
+		"^777777The rope goes out over the water, and it's holding.^000000",
+		"^777777An empty boat, and a dent in the cushion.^000000";
+	end;
+
+OnPCLoadMapEvent:
+	if (strnpcinfo(2) == "way0" && compare("a6_vale1 a6_vale2", strcharinfo(3)))
+		callfunc "F_WayMarks";
+	end;
+}
+a6_vale1,69,205,4	duplicate(ValeWay)	Leaning Tree#way0	4_CH1_BRANCH
+a6_vale2,97,215,4	duplicate(ValeWay)	Cold Lantern#way1	4_ED_ORB
+a6_vale1,189,213,4	duplicate(ValeWay)	Row of Boulders#way2	4_BRICKPILE
+a6_vale2,232,258,4	duplicate(ValeWay)	Blocked Spring#way3	4_CREEPER
+a6_vale1,262,250,4	duplicate(ValeWay)	Coil of Rope#way4	4_ROPEPILE
+a6_vale2,158,176,4	duplicate(ValeWay)	Sleeping Ferryman#way5	4_M_SEAMAN
+
+// F_WayMarks: what's still to do in the attached player's vale, on their minimap.
+function	script	F_WayMarks	{
+	.@day = strcharinfo(3) == "a6_vale1";
+	for (.@k = 0; .@k < 6; .@k++) {
+		.@n$ = $@ValeWayName$[.@k] + "#way" + .@k;
+		getmapxy .@m$, .@x, .@y, BL_NPC, .@n$;
+		viewpoint .@k % 2 != .@day && !(#A6Ways & 1 << .@k) ? 1 : 2, .@x, .@y, 69 + .@k, 0x99DDFF;
+	}
+	return;
+}
+
+// The two ends of each crossing. Walking onto one takes you to the other.
+-	script	Crossing	-1,2,2,{
+	end;
+
+OnTouch:
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (!(#A6Ways & 1 << .@k))
+		end;
+	.@end = atoi(charat(strnpcinfo(2), 3));
+	.@to = 1 - .@end;
+	getmapxy .@m$, .@x, .@y, BL_NPC, $@CrossName$[.@k] + "#cr" + .@k + .@to;
+	dispbottom .Say$[.@k], 0x99DDFF;
+	warp .@m$, .@x, .@y + .Beside[.@k * 2 + .@to];
+	end;
+
+OnInit:
+	setarray $@ValeWayName$, "Leaning Tree", "Cold Lantern", "Row of Boulders", "Blocked Spring", "Coil of Rope",
+		"Sleeping Ferryman";
+	setarray $@CrossName$, "Fallen Tree", "Stepping Stones", "Mossy Boulders", "Dry Strip", "Old Bridge", "Ferryman";
+	setarray .Say$, "You walk across on the trunk. It hardly moves.",
+		"You step from stone to stone. Your boots stay dry, mostly.", "You hop across. The moss is soft.",
+		"You cross where the water used to be.", "The planks creak. Somewhere in there is your rope.",
+		"\"Didn't you wake me up once?\" says the ferryman, and rows you over.";
+	// Where you land beside each end, so that you don't walk straight back
+	setarray .Beside, -4, -4, -4, 4, -4, 4, -4, 4, -4, 4, 4, -4;
+	if (strnpcinfo(2) != "")
+		cloakonnpc;
+	end;
+
+OnPCLoadMapEvent:
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (compare("a6_vale1 a6_vale2", strcharinfo(3)) && strnpcinfo(2) != "" && #A6Ways & 1 << .@k)
+		cloakoffnpcself strnpcinfo(0);
+	end;
+}
+a6_vale2,60,214,4	duplicate(Crossing)	Fallen Tree#cr00	4_WOODPILE,2,2
+a6_vale2,53,278,4	duplicate(Crossing)	Fallen Tree#cr01	4_WOODPILE,2,2
+a6_vale1,108,220,4	duplicate(Crossing)	Stepping Stones#cr10	4_BRICKPILE,2,2
+a6_vale1,128,264,4	duplicate(Crossing)	Stepping Stones#cr11	4_BRICKPILE,2,2
+a6_vale2,196,228,4	duplicate(Crossing)	Mossy Boulders#cr20	4_BRICKPILE,2,2
+a6_vale2,151,263,4	duplicate(Crossing)	Mossy Boulders#cr21	4_BRICKPILE,2,2
+a6_vale1,240,266,4	duplicate(Crossing)	Dry Strip#cr30	4_SOIL,2,2
+a6_vale1,239,328,4	duplicate(Crossing)	Dry Strip#cr31	4_SOIL,2,2
+a6_vale2,267,255,4	duplicate(Crossing)	Old Bridge#cr40	4_WOODPILE,2,2
+a6_vale2,296,306,4	duplicate(Crossing)	Old Bridge#cr41	4_WOODPILE,2,2
+a6_vale1,168,168,4	duplicate(Crossing)	Ferryman#cr50	4_M_SEAMAN,2,2
+a6_vale1,174,89,4	duplicate(Crossing)	Ferryman#cr51	4_M_SEAMAN,2,2
+
+//===== Twain ================================================
+// One creature with a body in each vale. The day one fights until .Over percent of its HP, and then the dusk one, which
+// has a third as much, takes over at the same spot in the other vale. When that one falls, the day one is back for the
+// last .Back percent. Every .Cycle seconds it strikes at up to three marked players, and two seconds later at the spots
+// straight across from those, on its other side. If neither hits anybody, it goes soft for .Miss seconds.
+-	script	TwainFight	-1,{
+OnInit:
+	setarray .Map$, "a6_vale1", "a6_vale2";
+	.Mob = 31774;
+	.Dusk = 31775;
+	.X = 248;
+	.Y = 204;
+	.Range = 17;
+	.Over = 67;
+	.Back = 33;
+	.Cycle = 12;
+	.Miss = 8;
+	.IdleFor = 60;
+	setarray .Told$[1], "Twain : (Its edges draw together. Weapons slide off.)",
+		"Twain : (It goes flat, like a drawing. Magic slides off.)",
+		"Twain : (It loses its place. It's soft all over!)";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$[0], .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@day;
+	if (.@day[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	.@now = gettimetick(2);
+	// The hidden day body stays where there are players: an empty map clears its monsters away after five minutes.
+	// So it follows them to the dusk, and is back by day once somebody's there.
+	if (.Stage == 1 && !.Waits && getmapusers(.Map$[1])) {
+		.Waits = true;
+		callfunc "F_BossHide", .Boss, .Map$[1], .X, .Y;
+	}
+	if (.Stage == 1 && !unitexists(.Other)) {
+		if (.Other) {
+			.Other = .Idle = 0;
+			callsub S_Announce,
+				"Twain is back in the day, and there's nowhere left for it to go. Take the seam west of the ring!";
+		}
+		if (getmapusers(.Map$[0])) {
+			.Stage = 2;
+			.Idle = .Beat = .Touch = .Marks = 0;
+			callfunc "F_BossShow", .Boss, .Map$[0], .X, .Y;
+		} else if (++.Idle >= .IdleFor)
+			callsub S_Reset;
+		return;
+	}
+	.@side = .Stage == 1;
+	.@body = .@side ? .Other : .Boss;
+	getunitdata .@body, .@mob;
+	.@near = callfunc("F_Living", .Map$[.@side], .X, .Y, .Range);
+	if (!.At) {
+		if (!.@mob[UMOB_TARGETID])
+			return;
+		.At = .@now;
+		mapannounce .Map$[0], "Twain has noticed you. Where it strikes, it strikes again on its other side!", bc_map,
+			0xFFB366;
+	}
+	if (!.@near) {
+		if (++.Idle >= .IdleFor)
+			callsub S_Reset;
+		return;
+	}
+	.Idle = 0;
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X, .Y) > .Range + 2)
+		unitslide .@body, .X, .Y;
+	if (!.@mob[UMOB_TARGETID])
+		unitattack .@body, .@near;
+	if (.@mob[UMOB_TOUCH] != .Touch) {
+		.Touch = .@mob[UMOB_TOUCH];
+		if (.Touch)
+			unittalk .@body, .Told$[.Touch];
+	}
+	if (!.Stage && .@mob[UMOB_HP] <= callsub(S_Part, .@mob[UMOB_MAXHP], .Over)) {
+		callsub S_Cross, .@mob[UMOB_MAXHP];
+		return;
+	}
+	switch (.Beat++ % .Cycle) {
+	case 4:
+		.Hits = 0;
+		.Marks = callfunc("F_MarkPlayers", .Map$[.@side], .X, .Y, .Range, "#twmark" + .@side, .MarkX, .MarkY);
+		unittalk .@body, "Twain : (It raises one hand. So does its shadow, on the other side.)";
+		break;
+	case 6:
+		callsub S_Strike, .@side, "Twain's hand comes down on you. Keep off the marks!";
+		// Straight across, through its body.
+		for (.@i = 0; .@i < .Marks; .@i++) {
+			.MarkX[.@i] = .@mob[UMOB_X] * 2 - .MarkX[.@i];
+			.MarkY[.@i] = .@mob[UMOB_Y] * 2 - .MarkY[.@i];
+			movenpc "#twmark" + .@side + .@i, .MarkX[.@i], .MarkY[.@i];
+			specialeffect EF_LOCKON, AREA, "#twmark" + .@side + .@i;
+		}
+		break;
+	case 8:
+		callsub S_Strike, .@side, "The other hand hits you. It always lands straight across from the first marks!";
+		if (.Marks && !.Hits)
+			callfunc "F_Soften", .@body, .Miss;
+		.Marks = 0;
+	}
+	return;
+
+// S_Part <max HP>, <percent>
+S_Part:
+	return getarg(0) / 100 * getarg(1);
+
+// S_Strike <side>, <text>: at every marked spot.
+S_Strike:
+	for (.@i = 0; .@i < .Marks; .@i++) {
+		.Hits += callfunc("F_Living", .Map$[getarg(0)], .MarkX[.@i], .MarkY[.@i], 2) != 0;
+		specialeffect EF_HOLYHIT, AREA, "#twmark" + getarg(0) + .@i;
+		callfunc "F_Burst", .Map$[getarg(0)], .MarkX[.@i], .MarkY[.@i], 2, 25, getarg(1);
+	}
+	return;
+
+S_Announce:
+	mapannounce .Map$[0], getarg(0), bc_map, 0xFFE070;
+	mapannounce .Map$[1], getarg(0), bc_map, 0xFFE070;
+	return;
+
+// S_Cross <max HP>: the day body waits out of sight, with what it has left, and the dusk one fights.
+S_Cross:
+	.Stage = 1;
+	.Beat = .Touch = .Marks = 0;
+	// The mark comes off first: HP can't be set below it.
+	setunitdata .Boss, UMOB_HPMARK, 0;
+	setunitdata .Boss, UMOB_HP, callsub(S_Part, getarg(0), .Back);
+	unitstopattack .Boss;
+	callfunc "F_MobHide", .Boss;
+	monster .Map$[1], .X, .Y, "--ja--", .Dusk, 1;
+	.Other = $@mobid[0];
+	callsub S_Announce, "Twain steps through to the dusk! Follow it through the seam west of the ring.";
+	return;
+
+S_Reset:
+	if (.Stage == 1)
+		callfunc "F_BossShow", .Boss, .Map$[0], .X, .Y;
+	getunitdata .Boss, .@mob;
+	setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+	unitslide .Boss, .X, .Y;
+	callsub S_Rested;
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come.
+S_Rested:
+	if (unitexists(.Other))
+		removemonster .Other;
+	.At = .Idle = .Beat = .Stage = .Waits = .Other = .Touch = .Marks = .Hits = 0;
+	if (!.Boss)
+		return;
+	getunitdata .Boss, .@mob;
+	setunitdata .Boss, UMOB_HPMARK, callsub(S_Part, .@mob[UMOB_MAXHP], .Over);
+	return;
+}
+a6_vale1,1,1,0	script	#twmark00	HIDDEN_NPC,{
+	end;
+}
+a6_vale1,1,1,0	duplicate(#twmark00)	#twmark01	HIDDEN_NPC
+a6_vale1,1,1,0	duplicate(#twmark00)	#twmark02	HIDDEN_NPC
+a6_vale2,1,1,0	duplicate(#twmark00)	#twmark10	HIDDEN_NPC
+a6_vale2,1,1,0	duplicate(#twmark00)	#twmark11	HIDDEN_NPC
+a6_vale2,1,1,0	duplicate(#twmark00)	#twmark12	HIDDEN_NPC
+
+//===== Half =================================================
+// By day he's cheerful, and missing things (90603). Four traces around the vale say why: somebody else lives here, in
+// the evenings. A6Traces has a bit for each trace, and .Met once he has asked about them.
+a6_vale1,148,40,4	script	Half#tv	4_M_04,{
+	mes "[Half]";
+	switch (checkquest(90603)) {
+	case -1:
+		mes "Morning! It's always morning. Isn't it lovely? Mind the pink ones, they burst into tears.";
+		close;
+	case 1:
+		if (!(A6Traces & .Met))
+			callsub S_Ask;
+		if ((A6Traces & 15) != 15) {
+			mes "Found any yet? They're ^0000FFmarked on your map^000000: things in my valley that I never put " +
+				"there. That's " + callfunc("F_BitCount", A6Traces & 15) + " of 4.";
+			close;
+		}
+		callsub S_Answer;
+	}
+	switch (checkquest(90604)) {
+	case -1:
+		callsub S_Send;
+	case 1:
+		mes "Have you seen him? What's he like? ^777777He doesn't wait for the answer.^000000 I left him half of my " +
+			"breakfast. I always have half left over. I thought I was just bad at portions.";
+		mes "The stones have ^0000FFone half of a sentence here, and the other half on his side^000000. I've only " +
+			"ever had the first halves. I thought they were very modern.";
+		close;
+	}
+	mes "He left me a note! ^777777He shows you. It says: \"Please close the gate.\"^000000 I've got a gate!";
+	mes "^777777(The story goes on in a later update.)^000000";
+	close;
+
+S_Ask:
+	mes "Morning! You came from the roots? Good for you. I'm Half. It's short for something. I forget what for.";
+	next;
+	mes "[Half]";
+	mes "Can I ask you something? You've got one on each side, so you'd know. ^777777He holds up his right " +
+		"hand.^000000 What's this one's friend like? I've never seen mine. I've never seen the sun go down, either. " +
+		"People say it does.";
+	next;
+	mes "[Half]";
+	mes "And there are ^0000FFthings in my valley that I didn't put there^000000. Four of them. I can't make head or " +
+		"tail of it. You have a look, and tell me what you think. ^777777(They're marked on your map.)^000000";
+	A6Traces |= .Met;
+	callfunc "F_TraceMarks";
+	questinfo_refresh;
+	close;
+
+S_Answer:
+	mes "All four? A lamp, a door, a glove and a letter. So what do they mean?";
+	next;
+	switch (select("Somebody's playing tricks on you:You've got a very bad memory:" +
+		"Somebody lives here in the evenings")) {
+	case 1:
+		mes "[Half]";
+		mes "For all these years? And never once jumped out? That's not a trick, that's a job. ^777777(Your quest " +
+			"log has what you found.)^000000";
+		close;
+	case 2:
+		mes "[Half]";
+		mes "I remember every morning there's ever been! Ask me one. No? Then it isn't that. ^777777(Your quest log " +
+			"has what you found.)^000000";
+		close;
+	}
+	mes "[Half]";
+	mes "In the evenings. ^777777He turns that over for a while.^000000 There's an evening. And there's somebody in " +
+		"it. And he's got my door.";
+	next;
+	if (!callfunc("F_ChairReward", "Half", 60728))
+		close;
+	completequest 90603;
+	erasequest 97071;
+	callfunc "F_AreaLegacy", "#UnmadeLegacy", 8, 300, "What Nobody Finished";
+	questinfo_refresh;
+	mes "[Half]";
+	mes "I'd like to meet him. I'd like it very much. Only I can't get through ^0000FFthe seams^000000. I walk in, " +
+		"and I'm just here again, in the morning.";
+	next;
+	mes "[Half]";
+
+S_Send:
+	mes "Would you go? ^0000FFStep through any seam, and he'll be standing right where I'm standing.^000000 Tell him " +
+		"good morning. I don't suppose anybody has.";
+	next;
+	if (select("I'll go and see him:Not now") == 2)
+		close;
+	setquest 90604;
+	A6Stones = 0;
+	questinfo_refresh;
+	mes "[Half]";
+	mes "Take him this. ^777777It's half a sandwich.^000000 The nearest seam's in the southwest. No, wait, I'll eat " +
+		"that. Just say hello.";
+	close;
+
+OnInit:
+	.Met = 16;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90603) == 1 && (A6Traces < 16 || A6Traces == 31)";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90603) == 2 && checkquest(90604) == -1";
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_vale1")
+		callfunc "F_TraceMarks";
+	end;
+}
+
+-	script	Trace	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "tr", ""));
+	mes "[" + strnpcinfo(1) + "]";
+	mes .See$[.@k];
+	if (checkquest(90603) != 1 || A6Traces < 16 || A6Traces & 1 << .@k)
+		close;
+	A6Traces |= 1 << .@k;
+	callfunc "F_TraceMarks";
+	.@n = callfunc("F_BitCount", A6Traces & 15);
+	if (.@n == 4) {
+		setquest 97071;	// all four, word for word
+		questinfo_refresh;
+	}
+	close2;
+	dispbottom "Half: " + .@n + " of 4 found." + (.@n < 4 ? "" : " Go and tell him what you think."), 0xFFE070;
+	end;
+
+OnInit:
+	setarray .See$,
+		"^777777A lamp on a hook. It's been trimmed and filled, and the glass is clean. It's never dark here.^000000",
+		"^777777A door, leaning on a rock. There are two names scratched on it. One says HALF. The other one's lower " +
+			"down, and neater, and somebody has painted over it from this side.^000000",
+		"^777777A glove, folded up small. It's for the left hand.^000000",
+		"^777777A letter, in Half's handwriting: \"To whoever keeps moving my chair back. Thank you. I never " +
+			"remember where I\" And there it stops.^000000";
+	end;
+}
+a6_vale1,100,95,4	duplicate(Trace)	Trimmed Lamp#tr0	4_ED_ORB
+a6_vale1,88,150,4	duplicate(Trace)	Leaning Door#tr1	4_BOARD3
+a6_vale1,302,141,4	duplicate(Trace)	Folded Glove#tr2	4_SOIL
+a6_vale1,268,196,4	duplicate(Trace)	Unfinished Letter#tr3	4_EP18_PAPERS
+
+// F_TraceMarks: the traces still to find, on the attached player's minimap.
+function	script	F_TraceMarks	{
+	setarray .@n$, "Trimmed Lamp", "Leaning Door", "Folded Glove", "Unfinished Letter";
+	for (.@k = 0; .@k < 4; .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, .@n$[.@k] + "#tr" + .@k;
+		viewpoint checkquest(90603) == 1 && A6Traces & 16 && !(A6Traces & 1 << .@k) ? 1 : 2, .@x, .@y, 75 + .@k,
+			0xFFCC44;
+	}
+	return;
+}
+
+//===== Dan ==================================================
+// At dusk he's careful, and sad (90604). Three milestones have the first half of a sentence by day, and the second at
+// dusk, and together they give the name that the two of them share. A6Stones has a bit for each half read (0 to 2 by
+// day, 3 to 5 at dusk), and .Met once he has asked. A stone's whole sentence goes into the quest log (97068 to 97070).
+a6_vale2,148,40,4	script	Dan#tv	4_M_NFMAN,{
+	mes "[Dan]";
+	if (checkquest(90604) == 2) {
+		mes "I sleep better, I think. I've never been sure what I do when I'm not here. Now I know I'm having " +
+			"breakfast.";
+		mes "^777777(The story goes on in a later update.)^000000";
+		close;
+	}
+	if (checkquest(90604) != 1) {
+		mes "Good evening. It'll be dark soon. It's always going to be dark soon. ^777777He checks the latch on a " +
+			"gate that isn't there.^000000";
+		close;
+	}
+	if (!(A6Stones & .Met))
+		callsub S_Meet;
+	if ((A6Stones & 63) != 63) {
+		mes "Three stones. ^0000FFRead each of them on both sides^000000, please, and then tell me what they say. " +
+			"You've read " + callfunc("F_BitCount", A6Stones & 63) + " of 6 halves.";
+		mes "I'd like to be sure. I like to be sure of things. ^777777(They're marked on your map, in both " +
+			"vales.)^000000";
+		close;
+	}
+	mes "You've read them all? Then you'll know. Who made the road?";
+	next;
+	switch (select("Half:Dan:Halfdan")) {
+	case 1:
+		mes "[Dan]";
+		mes "Then why have I got the blisters? No. That's only the first part of it. ^777777(Your quest log has what " +
+			"the stones say.)^000000";
+		close;
+	case 2:
+		mes "[Dan]";
+		mes "I'd remember. I remember everything I've ever locked. No, there's something in front of that. " +
+			"^777777(Your quest log has what the stones say.)^000000";
+		close;
+	}
+	mes "[Dan]";
+	mes "Halfdan. ^777777He says it again, slowly, like somebody trying on a coat.^000000 It fits. It's a bit long " +
+		"in one arm.";
+	next;
+	mes "[Dan]";
+	mes "So there was one of us. And somebody hadn't decided about the light yet, and drew the valley twice to see, " +
+		"and put ^0000FFhalf of him in each^000000. And never came back to choose.";
+	next;
+	if (!callfunc("F_ChairReward", "Dan", 60728))
+		close;
+	completequest 90604;
+	for (.@i = 97068; .@i <= 97070; .@i++) {
+		if (checkquest(.@i) != -1)
+			erasequest .@i;
+	}
+	callfunc "F_AreaLegacy", "#UnmadeLegacy", 16, 300, "What Nobody Finished";
+	questinfo_refresh;
+	mes "[Dan]";
+	mes "Would you take him a note? ^777777He writes one. It takes him a long time. It says: \"Please close the " +
+		"gate.\"^000000";
+	mes "It's important. And tell him good morning back. I've never had one to give away before.";
+	next;
+	mes "[Dan]";
+	mes "There are people hammering, past the northwest. You can hear it when it's quiet, and it's always quiet. " +
+		"They never stop. ^777777(The story goes on in a later update.)^000000";
+	close;
+
+S_Meet:
+	mes "Good evening. Please don't leave that open. ^777777There's nothing there to close.^000000";
+	next;
+	select "Half says good morning";
+	mes "[Dan]";
+	mes "Good ^0000FFwhat^000000?";
+	next;
+	mes "[Dan]";
+	mes "I find his crusts. I thought it was birds. I put the chair back every night, and every evening it's out " +
+		"again. So there's somebody. All this time. ^777777He sits down.^000000 I'm not even whole on my own, am I?";
+	next;
+	mes "[Dan]";
+	mes "There are three milestones on the road. Mine have only got ^0000FFthe ends of sentences^000000. If he's got " +
+		"the beginnings... Would you read them, on both sides? I'd like to know who made the road. I've got the " +
+		"blisters for it, and I don't remember making one.";
+	A6Stones |= .Met;
+	callfunc "F_StoneMarks";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	.Met = 64;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90604) == 1 && (A6Stones < 64 || A6Stones == 127)";
+	end;
+}
+
+-	script	Milestone	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "ms", ""));
+	mes "[Milestone]";
+	mes "^777777It's worn smooth, all but one line: \"" + .Says$[.@k] + "\"" + (.@k < 3 ? " It stops at the edge." :
+		" It starts at the edge.") + "^000000";
+	if (checkquest(90604) != 1 || A6Stones < 64 || A6Stones & 1 << .@k)
+		close;
+	A6Stones |= 1 << .@k;
+	.@stone = .@k % 3;
+	if (A6Stones & 1 << .@stone && A6Stones & 1 << .@stone + 3)
+		setquest 97068 + .@stone;	// the whole sentence
+	callfunc "F_StoneMarks";
+	questinfo_refresh;
+	.@n = callfunc("F_BitCount", A6Stones & 63);
+	close2;
+	dispbottom "Dan: " + .@n + " of 6 halves read." + (.@n < 6 ? "" : " Go and tell him what they say."), 0xFFE070;
+	end;
+
+OnInit:
+	setarray .Says$, "Here the day lies down, and it isn't", "What one hand puts away",
+		"Halfdan made this road, as far as", "sorry to be going.", "the other will look for.", "he could see it.";
+	end;
+
+OnPCLoadMapEvent:
+	if (strnpcinfo(2) == "ms0" && compare("a6_vale1 a6_vale2", strcharinfo(3)))
+		callfunc "F_StoneMarks";
+	end;
+}
+a6_vale1,266,86,4	duplicate(Milestone)	Milestone#ms0	4_RUNESTONE
+a6_vale1,105,345,4	duplicate(Milestone)	Milestone#ms1	4_RUNESTONE
+a6_vale1,342,317,4	duplicate(Milestone)	Milestone#ms2	4_RUNESTONE
+a6_vale2,266,86,4	duplicate(Milestone)	Milestone#ms3	4_RUNESTONE
+a6_vale2,105,345,4	duplicate(Milestone)	Milestone#ms4	4_RUNESTONE
+a6_vale2,342,317,4	duplicate(Milestone)	Milestone#ms5	4_RUNESTONE
+
+// F_StoneMarks: the halves still to read in the attached player's vale, on their minimap.
+function	script	F_StoneMarks	{
+	.@here = strcharinfo(3) == "a6_vale2" ? 56 : 7;
+	callfunc "F_SpotMarks", "Milestone#ms", 6, checkquest(90604) == 1 && A6Stones & 64 ? ~A6Stones & .@here : 0, 79,
+		0xFFCC44;
+	return;
+}
+
+//===== Spot the Difference ==================================
+// Embla's side quest (99002, loose_roots.txt): twelve things are only in one of the two vales, six in each. They aren't
+// marked, since finding them is the quest, but Embla says which quarter to look in. A6Odd has a bit for each one found.
+-	script	OddThing	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "od", ""));
+	mes "[" + strnpcinfo(1) + "]";
+	mes .See$[.@k];
+	if (checkquest(99002) != 1 || A6Odd & 1 << .@k)
+		close;
+	A6Odd |= 1 << .@k;
+	questinfo_refresh;
+	.@n = callfunc("F_BitCount", A6Odd);
+	close2;
+	specialeffect2 EF_ENDURE;
+	dispbottom "Spot the Difference: " + .@n + " of 12 found." + (.@n < 12 ? "" : " Embla will want to hear about " +
+		"this."), 0xFFE070;
+	end;
+
+OnInit:
+	setarray .See$,
+		"^777777A cat. At dusk there's only a warm patch in the grass, and it's in the right place.^000000",
+		"^777777A letter box. By day there isn't even a hole where the post would be. There's one letter in it, " +
+			"addressed to \"Me, in the morning.\"^000000",
+		"^777777A slate on two legs. Somebody has chalked up a sum: one minus a half. They've left the answer for " +
+			"later. At dusk there's just chalk dust.^000000",
+		"^777777A camel. Nobody who's here by day has ever said a word about a camel.^000000",
+		"^777777Half a flower, and it doesn't seem to mind. At dusk it's shut so tight that it isn't there.^000000",
+		"^777777A crate, nailed shut from the inside. By day the grass here isn't even flat.^000000",
+		"^777777A snowman, in full sun, in no hurry. At dusk there's a hat's worth of nothing.^000000",
+		"^777777A machine with a glass top. It wants a coin that nobody's made yet. By day there's a square of dead " +
+			"grass.^000000",
+		"^777777A stack of drawings of this valley, all by day. The last one's called \"evening?\" and it's " +
+			"blank.^000000",
+		"^777777A fire, burning low, with one log pulled up to it. By day there's no ash.^000000",
+		"^777777A stone creature with its mouth open, about to say something. At dusk it's thought better of it, and " +
+			"gone.^000000",
+		"^777777A bunch of dry leaves around something that glows a little. By day you'd be standing in it.^000000";
+	end;
+}
+a6_vale1,194,354,4	duplicate(OddThing)	Cat#od0	4_CAT
+a6_vale2,218,84,4	duplicate(OddThing)	Letter Box#od1	2_POSTBOX
+a6_vale1,224,168,4	duplicate(OddThing)	Slate#od2	4_BOARD3
+a6_vale2,77,48,4	duplicate(OddThing)	Camel#od3	4_DST_CAMEL
+a6_vale1,110,306,4	duplicate(OddThing)	Half a Flower#od4	4_EP18_HALFFLOWER
+a6_vale2,263,156,4	duplicate(OddThing)	Nailed Crate#od5	4_WOODBOX
+a6_vale1,65,366,4	duplicate(OddThing)	Snowman#od6	4_M_SNOWMAN
+a6_vale2,341,282,4	duplicate(OddThing)	Machine#od7	4_VENDING_MACHINE
+a6_vale1,368,210,4	duplicate(OddThing)	Stack of Drawings#od8	4_EP18_PAPERS
+a6_vale2,56,144,4	duplicate(OddThing)	Low Fire#od9	4_BONFIRE
+a6_vale1,59,81,4	duplicate(OddThing)	Stone Creature#od10	4_GARGOYLE_STATUE
+a6_vale2,137,369,4	duplicate(OddThing)	Glowing Leaves#od11	4_FAIRYDEADLEAF
+
+// F_OddHint: where one that the attached player hasn't found is, as "the northeast of the Day Vale".
+function	script	F_OddHint	{
+	setarray .@n$, "Cat", "Letter Box", "Slate", "Camel", "Half a Flower", "Nailed Crate", "Snowman", "Machine",
+		"Stack of Drawings", "Low Fire", "Stone Creature", "Glowing Leaves";
+	.@k = rand(12);
+	while (A6Odd & 1 << .@k)
+		.@k = (.@k + 1) % 12;
+	getmapxy .@m$, .@x, .@y, BL_NPC, .@n$[.@k] + "#od" + .@k;
+	return "the " + (.@y < 200 ? "south" : "north") + (.@x < 200 ? "west" : "east") + " of the " +
+		(.@k % 2 ? "Dusk" : "Day") + " Vale";
+}

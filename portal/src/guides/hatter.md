@@ -111,6 +111,11 @@ Every hat also carries bonuses of its own; the site's Database shows them.
   plus 400,000 zeny. Its materials drop in the Forge's Heart, the last three from its bosses, and the Hatter offers it once
   you've finished **The Last Order**.
 
+### Selvage
+
+- **Umbrella Hat:** 40 Bead of Noon, 40 Bead of Dusk and 3 Half a Shadow, plus 450,000 zeny. Its materials drop in the
+  Two Vales, the last one from Twain, and the Hatter offers it once you've finished **What Nobody Finished: Dan**.
+
 ## Costumes
 
 Pick **Make a costume of a hat** and give the Hatter one of the hats above to get its costume, such as the Costume

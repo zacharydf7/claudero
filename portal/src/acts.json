@@ -10730,6 +10730,32 @@
      ]
     },
     {
+     "id": 90603,
+     "title": "What Nobody Finished: Half",
+     "kind": "main",
+     "daily": null,
+     "giver": "Embla",
+     "place": "Selvage",
+     "area": "The Day Vale",
+     "description": "Embla drew a valley twice, once by day and once in the evening, an hour apart. Go through the southeast of the Loose Roots and talk to Half, just inside the Day Vale. Then look at the four things in his valley that he never put there. They're marked on your map once he has asked. Go back and tell him what they mean.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90604,
+     "title": "What Nobody Finished: Dan",
+     "kind": "main",
+     "daily": null,
+     "giver": "Half",
+     "place": "The Day Vale",
+     "area": "The Dusk Vale",
+     "description": "Step through any seam from the Day Vale, and somebody is standing in the Dusk Vale right where Half stands. Talk to him. Then read the three milestones in both vales: each has the first half of a sentence by day and the second at dusk. They're marked on your map in both. Then tell Dan who made the road.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -10741,6 +10767,26 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 99002,
+     "title": "Spot the Difference",
+     "kind": "side",
+     "daily": null,
+     "giver": "Embla",
+     "place": "Selvage",
+     "area": "The Two Vales",
+     "description": "Twelve things are only in one of the Two Vales, six by day and six at dusk. Find them and look at each one. They aren't marked on your map: finding them is the point. The count shows on your screen after each. Embla in Selvage can tell you which quarter of which vale to try. Go back to her once you have all twelve.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Odd",
+       "count": 12,
+       "label": "odd",
+       "bits": true
+      }
+     ]
     },
     {
      "id": 99005,
@@ -10768,6 +10814,16 @@
      "map": "a6_roots",
      "place": "The Loose Roots",
      "mob": 31765,
+     "amount": 1,
+     "minutes": [
+      60,
+      60
+     ]
+    },
+    {
+     "map": "a6_vale1",
+     "place": "The Day Vale",
+     "mob": 31774,
      "amount": 1,
      "minutes": [
       60,

@@ -1727,3 +1727,23 @@ Body:
     Sprite: EP21_YORKER_B
   - Mob: A6_STITCHBEAK
     Sprite: EP21_SEAWIND
+  - Mob: A6_FLUSHLING
+    Sprite: EP19_CALMARING
+  - Mob: A6_WICKMOUTH
+    Sprite: EP19_CAVE_FLOWER
+  - Mob: A6_OVERWOUND
+    Sprite: EP21_SKIPSKIPPER
+  - Mob: A6_GOGGLER
+    Sprite: EP21_SCALLEG
+  - Mob: A6_BRUISE
+    Sprite: EP19_CAVE_CALMARING
+  - Mob: A6_AFTERGLOW
+    Sprite: EP19_ICE_STRAW
+  - Mob: A6_ERRATUM
+    Sprite: EP21_LETTERSTER
+  - Mob: A6_LEFTOVER
+    Sprite: EP21_VELELLING
+  - Mob: A6_TWAIN
+    Sprite: EP20_SNOW_ANGEL
+  - Mob: A6_TWAIN_DUSK
+    Sprite: EP20_ANGEL_ICESLUG

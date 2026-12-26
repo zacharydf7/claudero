@@ -311,7 +311,7 @@ Body:
     AccountToughness: 20
   # The Unmade
   - Level: 200
-    Race: 215
+    Race: 250
     Size: 235
     Element: 205
     Class: 30
@@ -320,9 +320,9 @@ Body:
     Range: 110
     CritDamage: 60
     Patk: 40
-    MagicRace: 215
+    MagicRace: 250
     MagicSize: 225
-    MagicElement: 250
+    MagicElement: 215
     MagicClass: 30
     MagicSkillElement: 290
     MatkRate: 40

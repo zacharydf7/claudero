@@ -185,7 +185,7 @@ def hatter(tables, ventures):
     body = bodies('hatter.txt')['Hatter#camp']
     for hat, act, mats, zeny, costume in zip(array(body, 'Hats'), array(body, 'Where$'), array(body, 'Mats$'),
                                              array(body, 'Zeny'), array(body, 'Costume')):
-        tables.trade('Hatter', f'{act} camp', pairs(mats), hat, zeny=zeny)
+        tables.trade('Hatter', 'Selvage' if act == 'Act 6' else f'{act} camp', pairs(mats), hat, zeny=zeny)
         tables.trade('Hatter', EVERY_CAMP, [[hat, 1]], costume, zeny=zeny, note='turns the hat into its costume')
     for venture, costume in enumerate(array(body, 'VenCostume')):
         if costume:

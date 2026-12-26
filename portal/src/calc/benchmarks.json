@@ -190680,7 +190680,7 @@
      "refine": 10,
      "step": 7,
      "cards": [
-      63362
+      63369
      ],
      "options": [
       {
@@ -190722,8 +190722,8 @@
        "value": 56
       },
       {
-       "id": 220,
-       "value": 21
+       "id": 9,
+       "value": 27
       }
      ]
     },
@@ -190756,8 +190756,8 @@
        "value": 252
       },
       {
-       "id": 9,
-       "value": 27
+       "id": 220,
+       "value": 21
       }
      ]
     },
@@ -190767,16 +190767,16 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 219,
-       "value": 28
+       "id": 97,
+       "value": 56
       },
       {
-       "id": 633,
-       "value": 56
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -190786,15 +190786,15 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 219,
+       "value": 28
       },
       {
-       "id": 158,
+       "id": 97,
        "value": 56
       }
      ]
@@ -190814,17 +190814,17 @@
   },
   "power": {
    "skill": "DK_STORMSLASH",
-   "damage": 3439753,
-   "seconds": 0.65,
-   "dps": 8599383,
-   "ehp": 178980,
-   "hitTaken": 4.4,
+   "damage": 3417563,
+   "seconds": 0.62,
+   "dps": 8762981,
+   "ehp": 175460,
+   "hitTaken": 4.5,
    "layers": {
-    "race": 0,
-    "size": 56,
+    "race": 112,
+    "size": 0,
     "element": 0,
     "boss": 0,
-    "skill": 224,
+    "skill": 168,
     "atkRate": 0,
     "range": 56,
     "critDamage": 0,
@@ -190833,7 +190833,7 @@
     "magicSize": 0,
     "magicElement": 0,
     "magicBoss": 0,
-    "magicSkillElement": 24,
+    "magicSkillElement": 0,
     "matkRate": 0,
     "smatk": 0,
     "subRace": 0,
@@ -191206,18 +191206,18 @@
      "refine": 10,
      "step": 7,
      "cards": [
-      63362,
+      63369,
       63362,
       63362
      ],
      "options": [
       {
-       "id": 17,
-       "value": 252
-      },
-      {
        "id": 171,
        "value": 22
+      },
+      {
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -191246,8 +191246,8 @@
      "cards": [],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 7,
+       "value": 29
       },
       {
        "id": 220,
@@ -191263,8 +191263,8 @@
      "cards": [],
      "options": [
       {
-       "id": 158,
-       "value": 56
+       "id": 171,
+       "value": 22
       },
       {
        "id": 9,
@@ -191280,8 +191280,8 @@
      "cards": [],
      "options": [
       {
-       "id": 219,
-       "value": 28
+       "id": 97,
+       "value": 56
       },
       {
        "id": 20,
@@ -191303,7 +191303,7 @@
        "value": 252
       },
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       }
      ]
@@ -191318,12 +191318,12 @@
      ],
      "options": [
       {
-       "id": 158,
-       "value": 56
+       "id": 17,
+       "value": 252
       },
       {
-       "id": 171,
-       "value": 22
+       "id": 219,
+       "value": 28
       }
      ]
     },
@@ -191335,8 +191335,8 @@
      "cards": [],
      "options": [
       {
-       "id": 7,
-       "value": 29
+       "id": 158,
+       "value": 56
       },
       {
        "id": 9,
@@ -191360,15 +191360,15 @@
   },
   "power": {
    "skill": "IG_IMPERIAL_CROSS",
-   "damage": 2968269,
-   "seconds": 0.77,
-   "dps": 7239680,
-   "ehp": 642793,
+   "damage": 2880975,
+   "seconds": 0.8,
+   "dps": 7202438,
+   "ehp": 629337,
    "hitTaken": 1.2,
    "layers": {
-    "race": 0,
-    "size": 112,
-    "element": 56,
+    "race": 112,
+    "size": 56,
+    "element": 0,
     "boss": 0,
     "skill": 0,
     "atkRate": 0,
@@ -191796,11 +191796,11 @@
      "cards": [],
      "options": [
       {
-       "id": 224,
+       "id": 107,
        "value": 56
       },
       {
-       "id": 61,
+       "id": 223,
        "value": 56
       }
      ]
@@ -191813,7 +191813,7 @@
      "cards": [],
      "options": [
       {
-       "id": 109,
+       "id": 107,
        "value": 56
       },
       {
@@ -191830,7 +191830,7 @@
      "cards": [],
      "options": [
       {
-       "id": 224,
+       "id": 223,
        "value": 56
       },
       {
@@ -191847,7 +191847,7 @@
      "cards": [],
      "options": [
       {
-       "id": 61,
+       "id": 188,
        "value": 56
       },
       {
@@ -191864,7 +191864,7 @@
      "cards": [],
      "options": [
       {
-       "id": 188,
+       "id": 107,
        "value": 56
       },
       {
@@ -191879,16 +191879,16 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63363
      ],
      "options": [
       {
-       "id": 109,
+       "id": 223,
        "value": 56
       },
       {
-       "id": 224,
-       "value": 56
+       "id": 14,
+       "value": 24
       }
      ]
     },
@@ -191898,16 +191898,16 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63363
      ],
      "options": [
       {
-       "id": 61,
+       "id": 188,
        "value": 56
       },
       {
-       "id": 14,
-       "value": 24
+       "id": 67,
+       "value": 56
       }
      ]
     }
@@ -191927,12 +191927,12 @@
    ]
   },
   "power": {
-   "skill": "AG_CRIMSON_ARROW",
-   "damage": 5848719,
-   "seconds": 5.55,
-   "dps": 2324291,
-   "ehp": 199311,
-   "hitTaken": 3.9,
+   "skill": "AG_ROCK_DOWN",
+   "damage": 4999067,
+   "seconds": 4.92,
+   "dps": 1932846,
+   "ehp": 195357,
+   "hitTaken": 4,
    "layers": {
     "race": 0,
     "size": 0,
@@ -191943,11 +191943,11 @@
     "range": 0,
     "critDamage": 0,
     "patk": 0,
-    "magicRace": 112,
-    "magicSize": 56,
-    "magicElement": 168,
+    "magicRace": 168,
+    "magicSize": 112,
+    "magicElement": 56,
     "magicBoss": 0,
-    "magicSkillElement": 192,
+    "magicSkillElement": 168,
     "matkRate": 24,
     "smatk": 0,
     "subRace": 0,
@@ -192367,11 +192367,11 @@
      "cards": [],
      "options": [
       {
-       "id": 224,
+       "id": 107,
        "value": 56
       },
       {
-       "id": 711,
+       "id": 224,
        "value": 56
       }
      ]
@@ -192384,7 +192384,7 @@
      "cards": [],
      "options": [
       {
-       "id": 61,
+       "id": 711,
        "value": 56
       },
       {
@@ -192401,7 +192401,7 @@
      "cards": [],
      "options": [
       {
-       "id": 109,
+       "id": 107,
        "value": 56
       },
       {
@@ -192454,12 +192454,12 @@
      ],
      "options": [
       {
-       "id": 61,
+       "id": 188,
        "value": 56
       },
       {
-       "id": 188,
-       "value": 56
+       "id": 19,
+       "value": 252
       }
      ]
     },
@@ -192473,11 +192473,11 @@
      ],
      "options": [
       {
-       "id": 19,
-       "value": 252
+       "id": 107,
+       "value": 56
       },
       {
-       "id": 109,
+       "id": 224,
        "value": 56
       }
      ]
@@ -192500,11 +192500,11 @@
   },
   "power": {
    "skill": "EM_CONFLAGRATION",
-   "damage": 52751826,
+   "damage": 34984932,
    "seconds": 4.07,
-   "dps": 12968538,
-   "ehp": 205176,
-   "hitTaken": 3.8,
+   "dps": 8600715,
+   "ehp": 201106,
+   "hitTaken": 3.9,
    "layers": {
     "race": 0,
     "size": 0,
@@ -192515,11 +192515,11 @@
     "range": 0,
     "critDamage": 0,
     "patk": 0,
-    "magicRace": 112,
+    "magicRace": 168,
     "magicSize": 56,
-    "magicElement": 112,
+    "magicElement": 0,
     "magicBoss": 0,
-    "magicSkillElement": 136,
+    "magicSkillElement": 192,
     "matkRate": 0,
     "smatk": 0,
     "subRace": 0,
@@ -192985,7 +192985,7 @@
      "cards": [],
      "options": [
       {
-       "id": 732,
+       "id": 97,
        "value": 56
       },
       {
@@ -193017,15 +193017,15 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 158,
+       "id": 732,
        "value": 56
       },
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       }
      ]
@@ -193036,7 +193036,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
@@ -193044,7 +193044,7 @@
        "value": 252
       },
       {
-       "id": 99,
+       "id": 157,
        "value": 56
       }
      ]
@@ -193068,26 +193068,26 @@
   },
   "power": {
    "skill": "WH_HAWKRUSH",
-   "damage": 949375,
-   "seconds": 1.35,
-   "dps": 3273706,
-   "ehp": 141767,
-   "hitTaken": 4.3,
+   "damage": 1059231,
+   "seconds": 1.41,
+   "dps": 3652522,
+   "ehp": 140199,
+   "hitTaken": 4.4,
    "layers": {
-    "race": 56,
+    "race": 112,
     "size": 56,
-    "element": 56,
+    "element": 0,
     "boss": 0,
     "skill": 168,
     "atkRate": 0,
-    "range": 28,
+    "range": 36,
     "critDamage": 0,
     "patk": 0,
     "magicRace": 0,
     "magicSize": 0,
     "magicElement": 0,
     "magicBoss": 0,
-    "magicSkillElement": 24,
+    "magicSkillElement": 0,
     "matkRate": 0,
     "smatk": 0,
     "subRace": 0,
@@ -193570,11 +193570,11 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 746,
+       "id": 97,
        "value": 56
       },
       {
@@ -193589,15 +193589,15 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 158,
+       "id": 746,
        "value": 56
       },
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       }
      ]
@@ -193622,26 +193622,26 @@
   },
   "power": {
    "skill": "TR_RHYTHMSHOOTING",
-   "damage": 2978842,
-   "seconds": 0.75,
-   "dps": 8510978,
-   "ehp": 191521,
-   "hitTaken": 4.1,
+   "damage": 3124102,
+   "seconds": 0.7,
+   "dps": 8926007,
+   "ehp": 187700,
+   "hitTaken": 4.2,
    "layers": {
-    "race": 0,
-    "size": 56,
-    "element": 56,
+    "race": 112,
+    "size": 0,
+    "element": 0,
     "boss": 0,
     "skill": 168,
     "atkRate": 0,
-    "range": 28,
+    "range": 36,
     "critDamage": 0,
     "patk": 0,
     "magicRace": 0,
     "magicSize": 0,
     "magicElement": 0,
     "magicBoss": 0,
-    "magicSkillElement": 24,
+    "magicSkillElement": 0,
     "matkRate": 0,
     "smatk": 0,
     "subRace": 0,
@@ -194130,11 +194130,11 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 746,
+       "id": 97,
        "value": 56
       },
       {
@@ -194149,15 +194149,15 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 158,
+       "id": 746,
        "value": 56
       },
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       }
      ]
@@ -194194,26 +194194,26 @@
   },
   "power": {
    "skill": "TR_RHYTHMSHOOTING",
-   "damage": 2900251,
-   "seconds": 0.75,
-   "dps": 8286431,
-   "ehp": 191452,
-   "hitTaken": 4.1,
+   "damage": 3040943,
+   "seconds": 0.78,
+   "dps": 8688409,
+   "ehp": 187636,
+   "hitTaken": 4.2,
    "layers": {
-    "race": 0,
-    "size": 56,
-    "element": 56,
+    "race": 112,
+    "size": 0,
+    "element": 0,
     "boss": 0,
     "skill": 168,
     "atkRate": 0,
-    "range": 28,
+    "range": 36,
     "critDamage": 0,
     "patk": 0,
     "magicRace": 0,
     "magicSize": 0,
     "magicElement": 0,
     "magicBoss": 0,
-    "magicSkillElement": 24,
+    "magicSkillElement": 0,
     "matkRate": 0,
     "smatk": 0,
     "subRace": 0,
@@ -194631,11 +194631,11 @@
      "cards": [],
      "options": [
       {
-       "id": 760,
+       "id": 107,
        "value": 56
       },
       {
-       "id": 227,
+       "id": 760,
        "value": 56
       }
      ]
@@ -194648,7 +194648,7 @@
      "cards": [],
      "options": [
       {
-       "id": 188,
+       "id": 227,
        "value": 56
       },
       {
@@ -194665,7 +194665,7 @@
      "cards": [],
      "options": [
       {
-       "id": 61,
+       "id": 107,
        "value": 56
       },
       {
@@ -194699,7 +194699,7 @@
      "cards": [],
      "options": [
       {
-       "id": 227,
+       "id": 187,
        "value": 56
       },
       {
@@ -194718,11 +194718,11 @@
      ],
      "options": [
       {
-       "id": 109,
+       "id": 71,
        "value": 56
       },
       {
-       "id": 61,
+       "id": 227,
        "value": 56
       }
      ]
@@ -194737,12 +194737,12 @@
      ],
      "options": [
       {
-       "id": 19,
-       "value": 252
+       "id": 187,
+       "value": 56
       },
       {
-       "id": 760,
-       "value": 56
+       "id": 19,
+       "value": 252
       }
      ]
     }
@@ -194767,24 +194767,24 @@
   },
   "power": {
    "skill": "CD_ARBITRIUM",
-   "damage": 14354708,
-   "seconds": 2.74,
-   "dps": 5229882,
-   "ehp": 228000,
-   "hitTaken": 3.4,
+   "damage": 19818368,
+   "seconds": 3.35,
+   "dps": 7220469,
+   "ehp": 223444,
+   "hitTaken": 3.5,
    "layers": {
     "race": 0,
     "size": 0,
     "element": 0,
     "boss": 0,
-    "skill": 168,
+    "skill": 112,
     "atkRate": 0,
     "range": 0,
     "critDamage": 0,
     "patk": 0,
-    "magicRace": 56,
-    "magicSize": 56,
-    "magicElement": 112,
+    "magicRace": 112,
+    "magicSize": 112,
+    "magicElement": 56,
     "magicBoss": 0,
     "magicSkillElement": 127,
     "matkRate": 0,
@@ -195281,12 +195281,12 @@
      ],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 97,
+       "value": 56
       },
       {
-       "id": 219,
-       "value": 28
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -195295,15 +195295,17 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
-       "id": 158,
+       "id": 97,
        "value": 56
       },
       {
-       "id": 41,
-       "value": 56
+       "id": 17,
+       "value": 252
       }
      ]
     }
@@ -195329,19 +195331,19 @@
   },
   "power": {
    "skill": "IQ_FIRST_BRAND",
-   "damage": 1094655,
-   "seconds": 1.22,
-   "dps": 3648850,
-   "ehp": 152671,
+   "damage": 1164408,
+   "seconds": 1.29,
+   "dps": 3881360,
+   "ehp": 150963,
    "hitTaken": 4,
    "layers": {
-    "race": 12,
-    "size": 56,
-    "element": 56,
+    "race": 112,
+    "size": 0,
+    "element": 0,
     "boss": 0,
     "skill": 168,
     "atkRate": 0,
-    "range": 56,
+    "range": 28,
     "critDamage": 0,
     "patk": 0,
     "magicRace": 0,
@@ -195775,8 +195777,8 @@
        "value": 126
       },
       {
-       "id": 791,
-       "value": 56
+       "id": 219,
+       "value": 28
       }
      ]
     },
@@ -195792,8 +195794,8 @@
      "cards": [],
      "options": [
       {
-       "id": 791,
-       "value": 56
+       "id": 17,
+       "value": 252
       },
       {
        "id": 9,
@@ -195809,8 +195811,8 @@
      "cards": [],
      "options": [
       {
-       "id": 219,
-       "value": 28
+       "id": 97,
+       "value": 56
       },
       {
        "id": 5,
@@ -195826,8 +195828,8 @@
      "cards": [],
      "options": [
       {
-       "id": 791,
-       "value": 56
+       "id": 17,
+       "value": 252
       },
       {
        "id": 20,
@@ -195843,8 +195845,8 @@
      "cards": [],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 97,
+       "value": 56
       },
       {
        "id": 220,
@@ -195857,15 +195859,17 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
-       "id": 219,
-       "value": 28
+       "id": 157,
+       "value": 56
       },
       {
-       "id": 791,
-       "value": 56
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -195874,14 +195878,16 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 51,
+       "value": 56
       },
       {
-       "id": 158,
+       "id": 97,
        "value": 56
       }
      ]
@@ -195908,20 +195914,20 @@
    ]
   },
   "power": {
-   "skill": "MT_AXE_STOMP",
-   "damage": 3690535,
-   "seconds": 0.96,
-   "dps": 5272193,
-   "ehp": 165845,
-   "hitTaken": 3.6,
+   "skill": "MT_RUSH_STRIKE",
+   "damage": 17383974,
+   "seconds": 1,
+   "dps": 17383974,
+   "ehp": 163983,
+   "hitTaken": 3.7,
    "layers": {
-    "race": 0,
+    "race": 168,
     "size": 56,
-    "element": 0,
+    "element": 56,
     "boss": 0,
-    "skill": 224,
+    "skill": 0,
     "atkRate": 0,
-    "range": 56,
+    "range": 28,
     "critDamage": 0,
     "patk": 0,
     "magicRace": 0,
@@ -196437,14 +196443,16 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
        "id": 219,
        "value": 28
       },
       {
-       "id": 818,
+       "id": 97,
        "value": 56
       }
      ]
@@ -196454,14 +196462,16 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
        "id": 17,
        "value": 252
       },
       {
-       "id": 158,
+       "id": 97,
        "value": 56
       }
      ]
@@ -196490,17 +196500,17 @@
   },
   "power": {
    "skill": "BO_DUST_EXPLOSION",
-   "damage": 3190465,
-   "seconds": 0.81,
-   "dps": 6380930,
-   "ehp": 144978,
-   "hitTaken": 4.2,
+   "damage": 3126597,
+   "seconds": 0.91,
+   "dps": 6253193,
+   "ehp": 143369,
+   "hitTaken": 4.3,
    "layers": {
-    "race": 0,
-    "size": 56,
+    "race": 112,
+    "size": 0,
     "element": 0,
     "boss": 0,
-    "skill": 224,
+    "skill": 168,
     "atkRate": 0,
     "range": 56,
     "critDamage": 0,
@@ -196916,8 +196926,8 @@
      "cards": [],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 97,
+       "value": 56
       },
       {
        "id": 5,
@@ -196933,8 +196943,8 @@
      "cards": [],
      "options": [
       {
-       "id": 158,
-       "value": 56
+       "id": 17,
+       "value": 252
       },
       {
        "id": 9,
@@ -196950,7 +196960,7 @@
      "cards": [],
      "options": [
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       },
       {
@@ -196984,12 +196994,12 @@
      "cards": [],
      "options": [
       {
-       "id": 99,
-       "value": 56
-      },
-      {
        "id": 219,
        "value": 28
+      },
+      {
+       "id": 158,
+       "value": 56
       }
      ]
     },
@@ -197001,12 +197011,12 @@
      "cards": [],
      "options": [
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       },
       {
-       "id": 158,
-       "value": 56
+       "id": 17,
+       "value": 252
       }
      ]
     }
@@ -197035,15 +197045,15 @@
   },
   "power": {
    "skill": "SHC_SHADOW_STAB",
-   "damage": 15391005,
+   "damage": 13346028,
    "seconds": 0.35,
-   "dps": 43974301,
-   "ehp": 158471,
-   "hitTaken": 3.8,
+   "dps": 38131510,
+   "ehp": 156709,
+   "hitTaken": 3.9,
    "layers": {
-    "race": 56,
-    "size": 112,
-    "element": 112,
+    "race": 168,
+    "size": 56,
+    "element": 0,
     "boss": 0,
     "skill": 0,
     "atkRate": 0,
@@ -197531,16 +197541,16 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 97,
+       "value": 56
       },
       {
-       "id": 41,
-       "value": 56
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -197550,16 +197560,16 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 97,
+       "value": 56
       },
       {
-       "id": 99,
-       "value": 56
+       "id": 17,
+       "value": 252
       }
      ]
     }
@@ -197589,26 +197599,26 @@
   },
   "power": {
    "skill": "ABC_DEFT_STAB",
-   "damage": 5433472,
-   "seconds": 0.87,
-   "dps": 7762103,
-   "ehp": 160809,
+   "damage": 5784107,
+   "seconds": 0.86,
+   "dps": 8263010,
+   "ehp": 159004,
    "hitTaken": 3.8,
    "layers": {
-    "race": 56,
+    "race": 112,
     "size": 20,
-    "element": 56,
+    "element": 0,
     "boss": 0,
     "skill": 168,
     "atkRate": 0,
-    "range": 0,
+    "range": 8,
     "critDamage": 0,
     "patk": 0,
     "magicRace": 0,
     "magicSize": 0,
     "magicElement": 0,
     "magicBoss": 0,
-    "magicSkillElement": 24,
+    "magicSkillElement": 0,
     "matkRate": 0,
     "smatk": 0,
     "subRace": 0,
@@ -198021,8 +198031,8 @@
        "value": 126
       },
       {
-       "id": 219,
-       "value": 28
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -198038,8 +198048,8 @@
      "cards": [],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 219,
+       "value": 28
       },
       {
        "id": 9,
@@ -198055,8 +198065,8 @@
      "cards": [],
      "options": [
       {
-       "id": 219,
-       "value": 28
+       "id": 97,
+       "value": 56
       },
       {
        "id": 20,
@@ -198089,7 +198099,7 @@
      "cards": [],
      "options": [
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       },
       {
@@ -198103,10 +198113,12 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
-       "id": 99,
+       "id": 157,
        "value": 56
       },
       {
@@ -198120,14 +198132,16 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
-       "id": 41,
+       "id": 51,
        "value": 56
       },
       {
-       "id": 158,
+       "id": 157,
        "value": 56
       }
      ]
@@ -198162,19 +198176,19 @@
   },
   "power": {
    "skill": "SS_KAGEGISSEN",
-   "damage": 2620181,
-   "seconds": 1.2,
-   "dps": 5240361,
-   "ehp": 182831,
-   "hitTaken": 4.3,
+   "damage": 3080178,
+   "seconds": 1.38,
+   "dps": 6160355,
+   "ehp": 179194,
+   "hitTaken": 4.4,
    "layers": {
-    "race": 56,
-    "size": 56,
-    "element": 112,
+    "race": 112,
+    "size": 112,
+    "element": 56,
     "boss": 0,
     "skill": 0,
     "atkRate": 0,
-    "range": 56,
+    "range": 28,
     "critDamage": 0,
     "patk": 0,
     "magicRace": 0,
@@ -198593,8 +198607,8 @@
        "value": 126
       },
       {
-       "id": 219,
-       "value": 28
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -198610,8 +198624,8 @@
      "cards": [],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 219,
+       "value": 28
       },
       {
        "id": 9,
@@ -198627,8 +198641,8 @@
      "cards": [],
      "options": [
       {
-       "id": 219,
-       "value": 28
+       "id": 97,
+       "value": 56
       },
       {
        "id": 20,
@@ -198661,7 +198675,7 @@
      "cards": [],
      "options": [
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       },
       {
@@ -198680,7 +198694,7 @@
      ],
      "options": [
       {
-       "id": 99,
+       "id": 157,
        "value": 56
       },
       {
@@ -198694,14 +198708,16 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
-       "id": 41,
+       "id": 51,
        "value": 56
       },
       {
-       "id": 158,
+       "id": 157,
        "value": 56
       }
      ]
@@ -198736,19 +198752,19 @@
   },
   "power": {
    "skill": "SS_KAGEGISSEN",
-   "damage": 2507934,
-   "seconds": 1.2,
-   "dps": 5015867,
-   "ehp": 181570,
-   "hitTaken": 4.3,
+   "damage": 2956836,
+   "seconds": 1.49,
+   "dps": 5913672,
+   "ehp": 177958,
+   "hitTaken": 4.4,
    "layers": {
-    "race": 56,
-    "size": 56,
-    "element": 112,
+    "race": 112,
+    "size": 112,
+    "element": 56,
     "boss": 0,
     "skill": 0,
     "atkRate": 0,
-    "range": 56,
+    "range": 28,
     "critDamage": 0,
     "patk": 0,
     "magicRace": 0,
@@ -199208,8 +199224,8 @@
      "cards": [],
      "options": [
       {
-       "id": 166,
-       "value": 28
+       "id": 97,
+       "value": 56
       },
       {
        "id": 220,
@@ -199225,8 +199241,8 @@
      "cards": [],
      "options": [
       {
-       "id": 899,
-       "value": 56
+       "id": 166,
+       "value": 28
       },
       {
        "id": 220,
@@ -199240,16 +199256,16 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 899,
+       "value": 56
       },
       {
-       "id": 158,
-       "value": 56
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -199259,15 +199275,15 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       },
       {
-       "id": 99,
+       "id": 157,
        "value": 56
       }
      ]
@@ -199301,26 +199317,26 @@
   },
   "power": {
    "skill": "NW_ONLY_ONE_BULLET",
-   "damage": 8270175,
+   "damage": 9560937,
    "seconds": 1.5,
-   "dps": 5513450,
-   "ehp": 169884,
-   "hitTaken": 4.6,
+   "dps": 6373958,
+   "ehp": 166499,
+   "hitTaken": 4.7,
    "layers": {
-    "race": 56,
+    "race": 112,
     "size": 56,
-    "element": 56,
+    "element": 0,
     "boss": 0,
     "skill": 168,
     "atkRate": 0,
-    "range": 28,
+    "range": 36,
     "critDamage": 0,
     "patk": 0,
     "magicRace": 0,
     "magicSize": 0,
     "magicElement": 0,
     "magicBoss": 0,
-    "magicSkillElement": 24,
+    "magicSkillElement": 0,
     "matkRate": 0,
     "smatk": 0,
     "subRace": 0,
@@ -199812,8 +199828,8 @@
        "value": 252
       },
       {
-       "id": 219,
-       "value": 28
+       "id": 97,
+       "value": 56
       }
      ]
     },
@@ -199827,11 +199843,11 @@
      ],
      "options": [
       {
-       "id": 858,
-       "value": 56
+       "id": 17,
+       "value": 252
       },
       {
-       "id": 158,
+       "id": 97,
        "value": 56
       }
      ]
@@ -199863,19 +199879,19 @@
   },
   "power": {
    "skill": "SKE_NOON_BLAST",
-   "damage": 3234751,
-   "seconds": 1.14,
-   "dps": 4621072,
-   "ehp": 140532,
-   "hitTaken": 4.3,
+   "damage": 3498250,
+   "seconds": 1.11,
+   "dps": 4997500,
+   "ehp": 138981,
+   "hitTaken": 4.4,
    "layers": {
-    "race": 0,
-    "size": 56,
+    "race": 112,
+    "size": 0,
     "element": 0,
     "boss": 0,
-    "skill": 224,
+    "skill": 168,
     "atkRate": 0,
-    "range": 56,
+    "range": 28,
     "critDamage": 0,
     "patk": 0,
     "magicRace": 0,
@@ -200294,11 +200310,11 @@
      "cards": [],
      "options": [
       {
-       "id": 891,
+       "id": 107,
        "value": 56
       },
       {
-       "id": 188,
+       "id": 891,
        "value": 56
       }
      ]
@@ -200311,7 +200327,7 @@
      "cards": [],
      "options": [
       {
-       "id": 61,
+       "id": 107,
        "value": 56
       },
       {
@@ -200345,7 +200361,7 @@
      "cards": [],
      "options": [
       {
-       "id": 109,
+       "id": 187,
        "value": 56
       },
       {
@@ -200362,7 +200378,7 @@
      "cards": [],
      "options": [
       {
-       "id": 61,
+       "id": 71,
        "value": 56
       },
       {
@@ -200381,11 +200397,11 @@
      ],
      "options": [
       {
-       "id": 891,
+       "id": 107,
        "value": 56
       },
       {
-       "id": 109,
+       "id": 891,
        "value": 56
       }
      ]
@@ -200400,12 +200416,12 @@
      ],
      "options": [
       {
-       "id": 19,
-       "value": 252
+       "id": 187,
+       "value": 56
       },
       {
-       "id": 188,
-       "value": 56
+       "id": 19,
+       "value": 252
       }
      ]
     }
@@ -200437,11 +200453,11 @@
   },
   "power": {
    "skill": "SOA_TALISMAN_OF_BLUE_DRAGON",
-   "damage": 5705277,
-   "seconds": 2.93,
-   "dps": 2822706,
-   "ehp": 165993,
-   "hitTaken": 4.7,
+   "damage": 6190672,
+   "seconds": 3.42,
+   "dps": 3062857,
+   "ehp": 162695,
+   "hitTaken": 4.8,
    "layers": {
     "race": 0,
     "size": 0,
@@ -200452,9 +200468,9 @@
     "range": 0,
     "critDamage": 0,
     "patk": 0,
-    "magicRace": 112,
+    "magicRace": 168,
     "magicSize": 112,
-    "magicElement": 112,
+    "magicElement": 56,
     "magicBoss": 0,
     "magicSkillElement": 0,
     "matkRate": 0,
@@ -200950,8 +200966,8 @@
        "value": 28
       },
       {
-       "id": 220,
-       "value": 21
+       "id": 5,
+       "value": 29
       }
      ]
     },
@@ -200963,12 +200979,12 @@
      "cards": [],
      "options": [
       {
-       "id": 943,
-       "value": 56
+       "id": 17,
+       "value": 252
       },
       {
-       "id": 220,
-       "value": 21
+       "id": 20,
+       "value": 180
       }
      ]
     },
@@ -200980,12 +200996,12 @@
      "cards": [],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 943,
+       "value": 56
       },
       {
-       "id": 5,
-       "value": 29
+       "id": 220,
+       "value": 21
       }
      ]
     },
@@ -200995,7 +201011,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
@@ -201003,8 +201019,8 @@
        "value": 28
       },
       {
-       "id": 943,
-       "value": 56
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -201018,12 +201034,12 @@
      ],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 97,
+       "value": 56
       },
       {
-       "id": 41,
-       "value": 56
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -201035,12 +201051,12 @@
      "cards": [],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 97,
+       "value": 56
       },
       {
-       "id": 20,
-       "value": 180
+       "id": 220,
+       "value": 21
       }
      ]
     }
@@ -201075,17 +201091,17 @@
   },
   "power": {
    "skill": "HN_MEGA_SONIC_BLOW",
-   "damage": 2161448,
-   "seconds": 0.81,
-   "dps": 5542174,
-   "ehp": 168749,
-   "hitTaken": 4.6,
+   "damage": 2385578,
+   "seconds": 1.05,
+   "dps": 6116867,
+   "ehp": 165344,
+   "hitTaken": 4.7,
    "layers": {
-    "race": 0,
+    "race": 112,
     "size": 0,
-    "element": 56,
+    "element": 0,
     "boss": 0,
-    "skill": 224,
+    "skill": 168,
     "atkRate": 0,
     "range": 56,
     "critDamage": 0,
@@ -201094,7 +201110,7 @@
     "magicSize": 0,
     "magicElement": 0,
     "magicBoss": 0,
-    "magicSkillElement": 24,
+    "magicSkillElement": 12,
     "matkRate": 0,
     "smatk": 0,
     "subRace": 0,
@@ -201541,7 +201557,7 @@
      "refine": 10,
      "step": 7,
      "cards": [
-      63362,
+      63369,
       63362,
       63362
      ],
@@ -201598,12 +201614,12 @@
      "cards": [],
      "options": [
       {
-       "id": 974,
+       "id": 97,
        "value": 56
       },
       {
-       "id": 220,
-       "value": 21
+       "id": 20,
+       "value": 180
       }
      ]
     },
@@ -201615,8 +201631,8 @@
      "cards": [],
      "options": [
       {
-       "id": 166,
-       "value": 28
+       "id": 17,
+       "value": 252
       },
       {
        "id": 220,
@@ -201629,15 +201645,17 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 974,
+       "value": 56
       },
       {
-       "id": 158,
-       "value": 56
+       "id": 166,
+       "value": 28
       }
      ]
     },
@@ -201646,10 +201664,12 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       },
       {
@@ -201666,12 +201686,12 @@
      "cards": [],
      "options": [
       {
-       "id": 99,
+       "id": 157,
        "value": 56
       },
       {
-       "id": 20,
-       "value": 180
+       "id": 220,
+       "value": 21
       }
      ]
     }
@@ -201688,15 +201708,15 @@
   },
   "power": {
    "skill": "SH_CHUL_HO_SONIC_CLAW",
-   "damage": 6926601,
-   "seconds": 0.59,
-   "dps": 13320387,
-   "ehp": 266558,
-   "hitTaken": 2.9,
+   "damage": 7601524,
+   "seconds": 0.61,
+   "dps": 15203048,
+   "ehp": 261237,
+   "hitTaken": 3,
    "layers": {
-    "race": 56,
+    "race": 112,
     "size": 56,
-    "element": 56,
+    "element": 0,
     "boss": 0,
     "skill": 168,
     "atkRate": 0,
@@ -202078,7 +202098,7 @@
      "refine": 10,
      "step": 7,
      "cards": [
-      63362
+      63369
      ],
      "options": [
       {
@@ -202120,8 +202140,8 @@
        "value": 56
       },
       {
-       "id": 220,
-       "value": 21
+       "id": 9,
+       "value": 27
       }
      ]
     },
@@ -202154,8 +202174,8 @@
        "value": 252
       },
       {
-       "id": 9,
-       "value": 27
+       "id": 220,
+       "value": 21
       }
      ]
     },
@@ -202165,16 +202185,16 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 219,
-       "value": 28
+       "id": 97,
+       "value": 56
       },
       {
-       "id": 633,
-       "value": 56
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -202184,15 +202204,15 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 219,
+       "value": 28
       },
       {
-       "id": 158,
+       "id": 97,
        "value": 56
       }
      ]
@@ -202200,7 +202220,7 @@
    ],
    "trained": 1,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -202209,9 +202229,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -202233,7 +202253,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -202265,7 +202285,7 @@
      "name": "bSkillAtk",
      "args": [
       "DK_STORMSLASH",
-      181
+      237
      ]
     },
     {
@@ -202301,7 +202321,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -202317,7 +202337,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -202333,7 +202353,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      266
+      290
      ]
     },
     {
@@ -202400,13 +202420,13 @@
   },
   "power": {
    "skill": "DK_STORMSLASH",
-   "damage": 216499650,
-   "seconds": 0.4,
-   "dps": 541249126,
-   "ehp": 1697375,
-   "hitTaken": 0.3,
+   "damage": 221321279,
+   "seconds": 0.39,
+   "dps": 567490459,
+   "ehp": 1695196,
+   "hitTaken": 0.4,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -202415,9 +202435,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -202536,18 +202556,18 @@
      "refine": 10,
      "step": 7,
      "cards": [
-      63362,
+      63369,
       63362,
       63362
      ],
      "options": [
       {
-       "id": 17,
-       "value": 252
-      },
-      {
        "id": 171,
        "value": 22
+      },
+      {
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -202576,8 +202596,8 @@
      "cards": [],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 7,
+       "value": 29
       },
       {
        "id": 220,
@@ -202593,8 +202613,8 @@
      "cards": [],
      "options": [
       {
-       "id": 158,
-       "value": 56
+       "id": 171,
+       "value": 22
       },
       {
        "id": 9,
@@ -202610,8 +202630,8 @@
      "cards": [],
      "options": [
       {
-       "id": 219,
-       "value": 28
+       "id": 97,
+       "value": 56
       },
       {
        "id": 20,
@@ -202633,7 +202653,7 @@
        "value": 252
       },
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       }
      ]
@@ -202648,12 +202668,12 @@
      ],
      "options": [
       {
-       "id": 158,
-       "value": 56
+       "id": 17,
+       "value": 252
       },
       {
-       "id": 171,
-       "value": 22
+       "id": 219,
+       "value": 28
       }
      ]
     },
@@ -202665,8 +202685,8 @@
      "cards": [],
      "options": [
       {
-       "id": 7,
-       "value": 29
+       "id": 158,
+       "value": 56
       },
       {
        "id": 9,
@@ -202677,7 +202697,7 @@
    ],
    "trained": 1,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -202686,9 +202706,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -202711,7 +202731,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -202779,7 +202799,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -202795,7 +202815,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -202877,14 +202897,14 @@
    ]
   },
   "power": {
-   "skill": "IG_IMPERIAL_CROSS",
-   "damage": 392653055,
-   "seconds": 0.41,
-   "dps": 957690378,
-   "ehp": 6096543,
+   "skill": "LG_HESPERUSLIT",
+   "damage": 19417695,
+   "seconds": 0.39,
+   "dps": 49788961,
+   "ehp": 6081289,
    "hitTaken": 0.1,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -202893,9 +202913,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -203024,11 +203044,11 @@
      "cards": [],
      "options": [
       {
-       "id": 224,
+       "id": 107,
        "value": 56
       },
       {
-       "id": 61,
+       "id": 223,
        "value": 56
       }
      ]
@@ -203041,7 +203061,7 @@
      "cards": [],
      "options": [
       {
-       "id": 109,
+       "id": 107,
        "value": 56
       },
       {
@@ -203058,7 +203078,7 @@
      "cards": [],
      "options": [
       {
-       "id": 224,
+       "id": 223,
        "value": 56
       },
       {
@@ -203075,7 +203095,7 @@
      "cards": [],
      "options": [
       {
-       "id": 61,
+       "id": 188,
        "value": 56
       },
       {
@@ -203092,7 +203112,7 @@
      "cards": [],
      "options": [
       {
-       "id": 188,
+       "id": 107,
        "value": 56
       },
       {
@@ -203107,16 +203127,16 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63363
      ],
      "options": [
       {
-       "id": 109,
+       "id": 223,
        "value": 56
       },
       {
-       "id": 224,
-       "value": 56
+       "id": 14,
+       "value": 24
       }
      ]
     },
@@ -203126,23 +203146,23 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63363
      ],
      "options": [
       {
-       "id": 61,
+       "id": 188,
        "value": 56
       },
       {
-       "id": 14,
-       "value": 24
+       "id": 67,
+       "value": 56
       }
      ]
     }
    ],
    "trained": 1,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -203151,9 +203171,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -203177,7 +203197,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -203208,7 +203228,7 @@
      "command": 2,
      "name": "bSkillAtk",
      "args": [
-      "AG_CRIMSON_ARROW",
+      "AG_ROCK_DOWN",
       405
      ]
     },
@@ -203245,7 +203265,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -203261,7 +203281,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -203277,7 +203297,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      98
+      122
      ]
     },
     {
@@ -203344,13 +203364,13 @@
   },
   "power": {
    "skill": "WL_SOULEXPANSION",
-   "damage": 11798544,
-   "seconds": 0.76,
-   "dps": 15561816,
-   "ehp": 1890204,
+   "damage": 11403836,
+   "seconds": 0.79,
+   "dps": 14377219,
+   "ehp": 1887469,
    "hitTaken": 0.3,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -203359,9 +203379,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -203505,11 +203525,11 @@
      "cards": [],
      "options": [
       {
-       "id": 224,
+       "id": 107,
        "value": 56
       },
       {
-       "id": 711,
+       "id": 224,
        "value": 56
       }
      ]
@@ -203522,7 +203542,7 @@
      "cards": [],
      "options": [
       {
-       "id": 61,
+       "id": 711,
        "value": 56
       },
       {
@@ -203539,7 +203559,7 @@
      "cards": [],
      "options": [
       {
-       "id": 109,
+       "id": 107,
        "value": 56
       },
       {
@@ -203592,12 +203612,12 @@
      ],
      "options": [
       {
-       "id": 61,
+       "id": 188,
        "value": 56
       },
       {
-       "id": 188,
-       "value": 56
+       "id": 19,
+       "value": 252
       }
      ]
     },
@@ -203611,11 +203631,11 @@
      ],
      "options": [
       {
-       "id": 19,
-       "value": 252
+       "id": 107,
+       "value": 56
       },
       {
-       "id": 109,
+       "id": 224,
        "value": 56
       }
      ]
@@ -203623,7 +203643,7 @@
    ],
    "trained": 1,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -203632,9 +203652,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -203659,7 +203679,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -203727,7 +203747,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -203743,7 +203763,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -203759,7 +203779,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      154
+      98
      ]
     },
     {
@@ -203825,14 +203845,14 @@
    ]
   },
   "power": {
-   "skill": "MG_FIREBALL",
-   "damage": 2120850,
-   "seconds": 2.25,
-   "dps": 2140481,
-   "ehp": 1945826,
+   "skill": "EM_DIAMOND_STORM",
+   "damage": 68504669,
+   "seconds": 3.07,
+   "dps": 22331122,
+   "ehp": 1943011,
    "hitTaken": 0.3,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -203841,9 +203861,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -204017,7 +204037,7 @@
      "cards": [],
      "options": [
       {
-       "id": 732,
+       "id": 97,
        "value": 56
       },
       {
@@ -204049,15 +204069,15 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 158,
+       "id": 732,
        "value": 56
       },
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       }
      ]
@@ -204068,7 +204088,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
@@ -204076,7 +204096,7 @@
        "value": 252
       },
       {
-       "id": 99,
+       "id": 157,
        "value": 56
       }
      ]
@@ -204084,7 +204104,7 @@
    ],
    "trained": 1,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -204093,9 +204113,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -204121,7 +204141,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -204167,7 +204187,7 @@
      "command": 1,
      "name": "bLongAtkRate",
      "args": [
-      82
+      74
      ]
     },
     {
@@ -204189,7 +204209,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -204205,7 +204225,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -204221,7 +204241,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      266
+      290
      ]
     },
     {
@@ -204295,13 +204315,13 @@
   },
   "power": {
    "skill": "WH_HAWKRUSH",
-   "damage": 63538077,
+   "damage": 68471070,
    "seconds": 0.29,
-   "dps": 219096817,
-   "ehp": 1743101,
+   "dps": 236107138,
+   "ehp": 1740394,
    "hitTaken": 0.3,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -204310,9 +204330,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -204523,11 +204543,11 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 746,
+       "id": 97,
        "value": 56
       },
       {
@@ -204542,15 +204562,15 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 158,
+       "id": 746,
        "value": 56
       },
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       }
      ]
@@ -204558,7 +204578,7 @@
    ],
    "trained": 1,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -204567,9 +204587,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -204596,7 +204616,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -204642,7 +204662,7 @@
      "command": 1,
      "name": "bLongAtkRate",
      "args": [
-      82
+      74
      ]
     },
     {
@@ -204664,7 +204684,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -204680,7 +204700,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -204696,7 +204716,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      266
+      290
      ]
     },
     {
@@ -204763,13 +204783,13 @@
   },
   "power": {
    "skill": "TR_RHYTHMSHOOTING",
-   "damage": 216828405,
+   "damage": 217006191,
    "seconds": 0.35,
-   "dps": 619509730,
-   "ehp": 1816339,
+   "dps": 620017690,
+   "ehp": 1813518,
    "hitTaken": 0.3,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -204778,9 +204798,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -204991,11 +205011,11 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 746,
+       "id": 97,
        "value": 56
       },
       {
@@ -205010,15 +205030,15 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 158,
+       "id": 746,
        "value": 56
       },
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       }
      ]
@@ -205026,7 +205046,7 @@
    ],
    "trained": 1,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -205035,9 +205055,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -205076,7 +205096,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -205122,7 +205142,7 @@
      "command": 1,
      "name": "bLongAtkRate",
      "args": [
-      82
+      74
      ]
     },
     {
@@ -205144,7 +205164,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -205160,7 +205180,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -205176,7 +205196,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      266
+      290
      ]
     },
     {
@@ -205243,13 +205263,13 @@
   },
   "power": {
    "skill": "TR_RHYTHMSHOOTING",
-   "damage": 209300233,
+   "damage": 209450732,
    "seconds": 0.35,
-   "dps": 598000666,
-   "ehp": 1815690,
+   "dps": 598430664,
+   "ehp": 1812890,
    "hitTaken": 0.3,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -205258,9 +205278,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -205388,11 +205408,11 @@
      "cards": [],
      "options": [
       {
-       "id": 760,
+       "id": 107,
        "value": 56
       },
       {
-       "id": 227,
+       "id": 760,
        "value": 56
       }
      ]
@@ -205405,7 +205425,7 @@
      "cards": [],
      "options": [
       {
-       "id": 188,
+       "id": 227,
        "value": 56
       },
       {
@@ -205422,7 +205442,7 @@
      "cards": [],
      "options": [
       {
-       "id": 61,
+       "id": 107,
        "value": 56
       },
       {
@@ -205456,7 +205476,7 @@
      "cards": [],
      "options": [
       {
-       "id": 227,
+       "id": 187,
        "value": 56
       },
       {
@@ -205475,11 +205495,11 @@
      ],
      "options": [
       {
-       "id": 109,
+       "id": 71,
        "value": 56
       },
       {
-       "id": 61,
+       "id": 227,
        "value": 56
       }
      ]
@@ -205494,19 +205514,19 @@
      ],
      "options": [
       {
-       "id": 19,
-       "value": 252
+       "id": 187,
+       "value": 56
       },
       {
-       "id": 760,
-       "value": 56
+       "id": 19,
+       "value": 252
       }
      ]
     }
    ],
    "trained": 1,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -205515,9 +205535,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -205545,7 +205565,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -205577,7 +205597,7 @@
      "name": "bSkillAtk",
      "args": [
       "CD_ARBITRIUM",
-      237
+      293
      ]
     },
     {
@@ -205613,7 +205633,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -205629,7 +205649,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -205712,13 +205732,13 @@
   },
   "power": {
    "skill": "AB_JUDEX",
-   "damage": 9991444,
+   "damage": 11266405,
    "seconds": 1.25,
-   "dps": 8009983,
-   "ehp": 2162308,
+   "dps": 9032099,
+   "ehp": 2158878,
    "hitTaken": 0.3,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -205727,9 +205747,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -205945,12 +205965,12 @@
      ],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 97,
+       "value": 56
       },
       {
-       "id": 219,
-       "value": 28
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -205959,22 +205979,24 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
-       "id": 158,
+       "id": 97,
        "value": 56
       },
       {
-       "id": 41,
-       "value": 56
+       "id": 17,
+       "value": 252
       }
      ]
     }
    ],
    "trained": 1,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -205983,9 +206005,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -206014,7 +206036,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -206060,7 +206082,7 @@
      "command": 1,
      "name": "bShortAtkRate",
      "args": [
-      54
+      82
      ]
     },
     {
@@ -206082,7 +206104,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -206098,7 +206120,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -206187,14 +206209,14 @@
    ]
   },
   "power": {
-   "skill": "IQ_FIRST_BRAND",
-   "damage": 69758450,
-   "seconds": 0.3,
-   "dps": 232528167,
-   "ehp": 1877181,
+   "skill": "SR_DRAGONCOMBO",
+   "damage": 2576108,
+   "seconds": 0.27,
+   "dps": 21467564,
+   "ehp": 1874035,
    "hitTaken": 0.3,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -206203,9 +206225,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -206351,8 +206373,8 @@
        "value": 126
       },
       {
-       "id": 791,
-       "value": 56
+       "id": 219,
+       "value": 28
       }
      ]
     },
@@ -206368,8 +206390,8 @@
      "cards": [],
      "options": [
       {
-       "id": 791,
-       "value": 56
+       "id": 17,
+       "value": 252
       },
       {
        "id": 9,
@@ -206385,8 +206407,8 @@
      "cards": [],
      "options": [
       {
-       "id": 219,
-       "value": 28
+       "id": 97,
+       "value": 56
       },
       {
        "id": 5,
@@ -206402,8 +206424,8 @@
      "cards": [],
      "options": [
       {
-       "id": 791,
-       "value": 56
+       "id": 17,
+       "value": 252
       },
       {
        "id": 20,
@@ -206419,8 +206441,8 @@
      "cards": [],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 97,
+       "value": 56
       },
       {
        "id": 220,
@@ -206433,15 +206455,17 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
-       "id": 219,
-       "value": 28
+       "id": 157,
+       "value": 56
       },
       {
-       "id": 791,
-       "value": 56
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -206450,14 +206474,16 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 51,
+       "value": 56
       },
       {
-       "id": 158,
+       "id": 97,
        "value": 56
       }
      ]
@@ -206465,7 +206491,7 @@
    ],
    "trained": 1,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -206474,9 +206500,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -206506,7 +206532,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -206537,8 +206563,8 @@
      "command": 2,
      "name": "bSkillAtk",
      "args": [
-      "MT_AXE_STOMP",
-      181
+      "MT_RUSH_STRIKE",
+      405
      ]
     },
     {
@@ -206552,7 +206578,7 @@
      "command": 1,
      "name": "bShortAtkRate",
      "args": [
-      54
+      82
      ]
     },
     {
@@ -206574,7 +206600,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -206590,7 +206616,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -206680,13 +206706,13 @@
   },
   "power": {
    "skill": "WS_CARTTERMINATION",
-   "damage": 1503050,
-   "seconds": 0.65,
-   "dps": 6534998,
-   "ehp": 2039156,
+   "damage": 2062276,
+   "seconds": 0.59,
+   "dps": 9373982,
+   "ehp": 2035660,
    "hitTaken": 0.3,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -206695,9 +206721,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -206907,14 +206933,16 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
        "id": 219,
        "value": 28
       },
       {
-       "id": 818,
+       "id": 97,
        "value": 56
       }
      ]
@@ -206924,14 +206952,16 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
        "id": 17,
        "value": 252
       },
       {
-       "id": 158,
+       "id": 97,
        "value": 56
       }
      ]
@@ -206939,7 +206969,7 @@
    ],
    "trained": 1,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -206948,9 +206978,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -206981,7 +207011,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -207013,7 +207043,7 @@
      "name": "bSkillAtk",
      "args": [
       "BO_DUST_EXPLOSION",
-      181
+      237
      ]
     },
     {
@@ -207049,7 +207079,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -207065,7 +207095,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -207155,13 +207185,13 @@
   },
   "power": {
    "skill": "BO_DUST_EXPLOSION",
-   "damage": 172990243,
+   "damage": 172400680,
    "seconds": 0.5,
-   "dps": 345980487,
-   "ehp": 1782581,
+   "dps": 344801360,
+   "ehp": 1779752,
    "hitTaken": 0.3,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -207170,9 +207200,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -207297,8 +207327,8 @@
      "cards": [],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 97,
+       "value": 56
       },
       {
        "id": 5,
@@ -207314,8 +207344,8 @@
      "cards": [],
      "options": [
       {
-       "id": 158,
-       "value": 56
+       "id": 17,
+       "value": 252
       },
       {
        "id": 9,
@@ -207331,7 +207361,7 @@
      "cards": [],
      "options": [
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       },
       {
@@ -207365,12 +207395,12 @@
      "cards": [],
      "options": [
       {
-       "id": 99,
-       "value": 56
-      },
-      {
        "id": 219,
        "value": 28
+      },
+      {
+       "id": 158,
+       "value": 56
       }
      ]
     },
@@ -207382,19 +207412,19 @@
      "cards": [],
      "options": [
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       },
       {
-       "id": 158,
-       "value": 56
+       "id": 17,
+       "value": 252
       }
      ]
     }
    ],
    "trained": 1,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -207403,9 +207433,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -207437,7 +207467,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -207505,7 +207535,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -207521,7 +207551,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -207611,13 +207641,13 @@
   },
   "power": {
    "skill": "GC_ROLLINGCUTTER",
-   "damage": 7043532,
+   "damage": 7699429,
    "seconds": 0.26,
-   "dps": 27090509,
-   "ehp": 1948488,
+   "dps": 29613190,
+   "ehp": 1945350,
    "hitTaken": 0.3,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -207626,9 +207656,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -207842,16 +207872,16 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 97,
+       "value": 56
       },
       {
-       "id": 41,
-       "value": 56
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -207861,23 +207891,23 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 97,
+       "value": 56
       },
       {
-       "id": 99,
-       "value": 56
+       "id": 17,
+       "value": 252
       }
      ]
     }
    ],
    "trained": 1,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -207886,9 +207916,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -207921,7 +207951,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -207967,7 +207997,7 @@
      "command": 1,
      "name": "bLongAtkRate",
      "args": [
-      110
+      102
      ]
     },
     {
@@ -207989,7 +208019,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -208005,7 +208035,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -208021,7 +208051,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      266
+      290
      ]
     },
     {
@@ -208095,13 +208125,13 @@
   },
   "power": {
    "skill": "SC_TRIANGLESHOT",
-   "damage": 6406361,
-   "seconds": 0.35,
-   "dps": 18303887,
-   "ehp": 1977244,
+   "damage": 6882637,
+   "seconds": 0.43,
+   "dps": 19664678,
+   "ehp": 1973854,
    "hitTaken": 0.3,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -208110,9 +208140,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -208238,8 +208268,8 @@
        "value": 126
       },
       {
-       "id": 219,
-       "value": 28
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -208255,8 +208285,8 @@
      "cards": [],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 219,
+       "value": 28
       },
       {
        "id": 9,
@@ -208272,8 +208302,8 @@
      "cards": [],
      "options": [
       {
-       "id": 219,
-       "value": 28
+       "id": 97,
+       "value": 56
       },
       {
        "id": 20,
@@ -208306,7 +208336,7 @@
      "cards": [],
      "options": [
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       },
       {
@@ -208320,10 +208350,12 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
-       "id": 99,
+       "id": 157,
        "value": 56
       },
       {
@@ -208337,14 +208369,16 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
-       "id": 41,
+       "id": 51,
        "value": 56
       },
       {
-       "id": 158,
+       "id": 157,
        "value": 56
       }
      ]
@@ -208352,7 +208386,7 @@
    ],
    "trained": 0,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -208361,9 +208395,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -208400,7 +208434,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -208446,7 +208480,7 @@
      "command": 1,
      "name": "bShortAtkRate",
      "args": [
-      54
+      82
      ]
     },
     {
@@ -208468,7 +208502,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -208484,7 +208518,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -208567,13 +208601,13 @@
   },
   "power": {
    "skill": "SS_KAGEGARI",
-   "damage": 22028717,
+   "damage": 25266928,
    "seconds": 0.32,
-   "dps": 68839739,
-   "ehp": 1733924,
+   "dps": 78959149,
+   "ehp": 1731321,
    "hitTaken": 0.3,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -208582,9 +208616,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -208710,8 +208744,8 @@
        "value": 126
       },
       {
-       "id": 219,
-       "value": 28
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -208727,8 +208761,8 @@
      "cards": [],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 219,
+       "value": 28
       },
       {
        "id": 9,
@@ -208744,8 +208778,8 @@
      "cards": [],
      "options": [
       {
-       "id": 219,
-       "value": 28
+       "id": 97,
+       "value": 56
       },
       {
        "id": 20,
@@ -208778,7 +208812,7 @@
      "cards": [],
      "options": [
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       },
       {
@@ -208797,7 +208831,7 @@
      ],
      "options": [
       {
-       "id": 99,
+       "id": 157,
        "value": 56
       },
       {
@@ -208811,14 +208845,16 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
-       "id": 41,
+       "id": 51,
        "value": 56
       },
       {
-       "id": 158,
+       "id": 157,
        "value": 56
       }
      ]
@@ -208826,7 +208862,7 @@
    ],
    "trained": 0,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -208835,9 +208871,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -208874,7 +208910,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -208920,7 +208956,7 @@
      "command": 1,
      "name": "bShortAtkRate",
      "args": [
-      54
+      82
      ]
     },
     {
@@ -208942,7 +208978,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -208958,7 +208994,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -209041,13 +209077,13 @@
   },
   "power": {
    "skill": "SS_KAGEGARI",
-   "damage": 21321233,
+   "damage": 24457882,
    "seconds": 0.32,
-   "dps": 66628854,
-   "ehp": 1721964,
+   "dps": 76430881,
+   "ehp": 1719378,
    "hitTaken": 0.3,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -209056,9 +209092,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -209225,8 +209261,8 @@
      "cards": [],
      "options": [
       {
-       "id": 166,
-       "value": 28
+       "id": 97,
+       "value": 56
       },
       {
        "id": 220,
@@ -209242,8 +209278,8 @@
      "cards": [],
      "options": [
       {
-       "id": 899,
-       "value": 56
+       "id": 166,
+       "value": 28
       },
       {
        "id": 220,
@@ -209257,16 +209293,16 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 899,
+       "value": 56
       },
       {
-       "id": 158,
-       "value": 56
+       "id": 17,
+       "value": 252
       }
      ]
     },
@@ -209276,15 +209312,15 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63370
      ],
      "options": [
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       },
       {
-       "id": 99,
+       "id": 157,
        "value": 56
       }
      ]
@@ -209292,7 +209328,7 @@
    ],
    "trained": 0,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -209301,9 +209337,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -209339,7 +209375,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -209385,7 +209421,7 @@
      "command": 1,
      "name": "bLongAtkRate",
      "args": [
-      82
+      74
      ]
     },
     {
@@ -209407,7 +209443,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -209423,7 +209459,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -209439,7 +209475,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      266
+      290
      ]
     },
     {
@@ -209506,13 +209542,13 @@
   },
   "power": {
    "skill": "NW_BASIC_GRENADE",
-   "damage": 30860645,
+   "damage": 33131677,
    "seconds": 1.33,
-   "dps": 23203493,
-   "ehp": 1611136,
+   "dps": 24911035,
+   "ehp": 1608672,
    "hitTaken": 0.4,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -209521,9 +209557,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -209740,8 +209776,8 @@
        "value": 252
       },
       {
-       "id": 219,
-       "value": 28
+       "id": 97,
+       "value": 56
       }
      ]
     },
@@ -209755,11 +209791,11 @@
      ],
      "options": [
       {
-       "id": 858,
-       "value": 56
+       "id": 17,
+       "value": 252
       },
       {
-       "id": 158,
+       "id": 97,
        "value": 56
       }
      ]
@@ -209767,7 +209803,7 @@
    ],
    "trained": 1,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -209776,9 +209812,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -209812,7 +209848,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -209844,7 +209880,7 @@
      "name": "bSkillAtk",
      "args": [
       "SKE_NOON_BLAST",
-      181
+      237
      ]
     },
     {
@@ -209858,7 +209894,7 @@
      "command": 1,
      "name": "bShortAtkRate",
      "args": [
-      54
+      82
      ]
     },
     {
@@ -209880,7 +209916,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -209896,7 +209932,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -209986,13 +210022,13 @@
   },
   "power": {
    "skill": "SKE_SUNSET_BLAST",
-   "damage": 16525458,
+   "damage": 23911524,
    "seconds": 0.5,
-   "dps": 33050916,
-   "ehp": 1727916,
+   "dps": 47823047,
+   "ehp": 1725266,
    "hitTaken": 0.3,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -210001,9 +210037,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -210132,11 +210168,11 @@
      "cards": [],
      "options": [
       {
-       "id": 891,
+       "id": 107,
        "value": 56
       },
       {
-       "id": 188,
+       "id": 891,
        "value": 56
       }
      ]
@@ -210149,7 +210185,7 @@
      "cards": [],
      "options": [
       {
-       "id": 61,
+       "id": 107,
        "value": 56
       },
       {
@@ -210183,7 +210219,7 @@
      "cards": [],
      "options": [
       {
-       "id": 109,
+       "id": 187,
        "value": 56
       },
       {
@@ -210200,7 +210236,7 @@
      "cards": [],
      "options": [
       {
-       "id": 61,
+       "id": 71,
        "value": 56
       },
       {
@@ -210219,11 +210255,11 @@
      ],
      "options": [
       {
-       "id": 891,
+       "id": 107,
        "value": 56
       },
       {
-       "id": 109,
+       "id": 891,
        "value": 56
       }
      ]
@@ -210238,19 +210274,19 @@
      ],
      "options": [
       {
-       "id": 19,
-       "value": 252
+       "id": 187,
+       "value": 56
       },
       {
-       "id": 188,
-       "value": 56
+       "id": 19,
+       "value": 252
       }
      ]
     }
    ],
    "trained": 1,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -210259,9 +210295,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -210296,7 +210332,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -210364,7 +210400,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -210380,7 +210416,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -210463,13 +210499,13 @@
   },
   "power": {
    "skill": "SP_SPA",
-   "damage": 34797549,
+   "damage": 34015129,
    "seconds": 1.46,
-   "dps": 23905913,
-   "ehp": 1574229,
+   "dps": 23368390,
+   "ehp": 1571903,
    "hitTaken": 0.4,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -210478,9 +210514,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -210687,86 +210723,14 @@
        "value": 28
       },
       {
-       "id": 220,
-       "value": 21
-      }
-     ]
-    },
-    {
-     "slot": "EQI_SHOES",
-     "item": 2403,
-     "refine": 10,
-     "step": 7,
-     "cards": [],
-     "options": [
-      {
-       "id": 943,
-       "value": 56
-      },
-      {
-       "id": 220,
-       "value": 21
-      }
-     ]
-    },
-    {
-     "slot": "EQI_HEAD_TOP",
-     "item": 5114,
-     "refine": 10,
-     "step": 7,
-     "cards": [],
-     "options": [
-      {
-       "id": 17,
-       "value": 252
-      },
-      {
        "id": 5,
        "value": 29
       }
      ]
     },
     {
-     "slot": "EQI_ACC_L",
-     "item": 2607,
-     "refine": 0,
-     "step": 7,
-     "cards": [
-      63328
-     ],
-     "options": [
-      {
-       "id": 219,
-       "value": 28
-      },
-      {
-       "id": 943,
-       "value": 56
-      }
-     ]
-    },
-    {
-     "slot": "EQI_ACC_R",
-     "item": 2607,
-     "refine": 0,
-     "step": 7,
-     "cards": [
-      63328
-     ],
-     "options": [
-      {
-       "id": 17,
-       "value": 252
-      },
-      {
-       "id": 41,
-       "value": 56
-      }
-     ]
-    },
-    {
-     "slot": "EQI_HAND_L",
-     "item": 2101,
+     "slot": "EQI_SHOES",
+     "item": 2403,
      "refine": 10,
      "step": 7,
      "cards": [],
@@ -210780,11 +210744,83 @@
        "value": 180
       }
      ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "step": 7,
+     "cards": [],
+     "options": [
+      {
+       "id": 943,
+       "value": 56
+      },
+      {
+       "id": 220,
+       "value": 21
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "step": 7,
+     "cards": [
+      63370
+     ],
+     "options": [
+      {
+       "id": 219,
+       "value": 28
+      },
+      {
+       "id": 17,
+       "value": 252
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "step": 7,
+     "cards": [
+      63328
+     ],
+     "options": [
+      {
+       "id": 97,
+       "value": 56
+      },
+      {
+       "id": 17,
+       "value": 252
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "step": 7,
+     "cards": [],
+     "options": [
+      {
+       "id": 97,
+       "value": 56
+      },
+      {
+       "id": 220,
+       "value": 21
+      }
+     ]
     }
    ],
    "trained": 0,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -210793,9 +210829,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -210833,7 +210869,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -210865,7 +210901,7 @@
      "name": "bSkillAtk",
      "args": [
       "HN_MEGA_SONIC_BLOW",
-      181
+      237
      ]
     },
     {
@@ -210901,7 +210937,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -210917,7 +210953,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -210933,7 +210969,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      266
+      278
      ]
     },
     {
@@ -211000,13 +211036,13 @@
   },
   "power": {
    "skill": "HN_MEGA_SONIC_BLOW",
-   "damage": 137822811,
+   "damage": 158290229,
    "seconds": 0.39,
-   "dps": 353391822,
-   "ehp": 1600407,
+   "dps": 405872381,
+   "ehp": 1597564,
    "hitTaken": 0.4,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -211015,9 +211051,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -211117,7 +211153,7 @@
      "refine": 10,
      "step": 7,
      "cards": [
-      63362,
+      63369,
       63362,
       63362
      ],
@@ -211174,12 +211210,12 @@
      "cards": [],
      "options": [
       {
-       "id": 974,
+       "id": 97,
        "value": 56
       },
       {
-       "id": 220,
-       "value": 21
+       "id": 20,
+       "value": 180
       }
      ]
     },
@@ -211191,8 +211227,8 @@
      "cards": [],
      "options": [
       {
-       "id": 166,
-       "value": 28
+       "id": 17,
+       "value": 252
       },
       {
        "id": 220,
@@ -211205,15 +211241,17 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
-       "id": 17,
-       "value": 252
+       "id": 974,
+       "value": 56
       },
       {
-       "id": 158,
-       "value": 56
+       "id": 166,
+       "value": 28
       }
      ]
     },
@@ -211222,10 +211260,12 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63370
+     ],
      "options": [
       {
-       "id": 41,
+       "id": 97,
        "value": 56
       },
       {
@@ -211242,19 +211282,19 @@
      "cards": [],
      "options": [
       {
-       "id": 99,
+       "id": 157,
        "value": 56
       },
       {
-       "id": 20,
-       "value": 180
+       "id": 220,
+       "value": 21
       }
      ]
     }
    ],
    "trained": 0,
    "caps": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -211263,9 +211303,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,
@@ -211285,7 +211325,7 @@
      "name": "bAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -211353,7 +211393,7 @@
      "name": "bMagicAddRace",
      "args": [
       "RC_All",
-      215
+      250
      ]
     },
     {
@@ -211369,7 +211409,7 @@
      "name": "bMagicAddEle",
      "args": [
       "Ele_All",
-      250
+      215
      ]
     },
     {
@@ -211452,13 +211492,13 @@
   },
   "power": {
    "skill": "SH_CHUL_HO_SONIC_CLAW",
-   "damage": 276812703,
-   "seconds": 0.52,
-   "dps": 532332121,
-   "ehp": 2527975,
+   "damage": 308906857,
+   "seconds": 0.5,
+   "dps": 617813715,
+   "ehp": 2524017,
    "hitTaken": 0.2,
    "layers": {
-    "race": 215,
+    "race": 250,
     "size": 235,
     "element": 205,
     "boss": 30,
@@ -211467,9 +211507,9 @@
     "range": 110,
     "critDamage": 60,
     "patk": 40,
-    "magicRace": 215,
+    "magicRace": 250,
     "magicSize": 225,
-    "magicElement": 250,
+    "magicElement": 215,
     "magicBoss": 30,
     "magicSkillElement": 290,
     "matkRate": 40,

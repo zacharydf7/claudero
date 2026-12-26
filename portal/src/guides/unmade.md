@@ -1,8 +1,8 @@
 # The Unmade
 
 Beyond the world's edge there's more of it, and nobody ever finished it. This is where fourth classes hunt from level
-200. Its camp, Selvage, and its first map, the Loose Roots, are open now. More maps come in later updates, up to level
-215.
+200. Its camp, Selvage, and its first two areas, the Loose Roots and the Two Vales, are open now. More maps come in later
+updates, up to level 215.
 
 You get in from [the Forge's Heart](/guide/forge). Nib sits by the hole she found there, at 170, 18, and once you're
 level 200 and a [fourth class](/guide/fourth), she has found another one. Taking **Outward** from her opens it for that
@@ -40,20 +40,22 @@ so does one of the cook's dishes.
 
 ## First touch
 
-The creatures of the Loose Roots start with 100 RES and 100 MRES. **What touches one first decides what it hardens
+The creatures of the Unmade start with 100 RES and 100 MRES. **What touches one first decides what it hardens
 against, until it dies:**
 
 - **Your weapon:** 300 RES.
 - **Your magic:** 300 MRES.
 - **Something that isn't you:** it stays soft, with no RES or MRES at all, and gives 20% more EXP.
 
-So let something else go first. There are three ways:
+So let something else go first:
 
 - **Root snares** lie on the ground. Lead a creature over one, and it stays soft along with everything untouched within
   3 cells. A snare is ready again after 5 seconds.
 - **A Handful of Gravel** does the same to everything untouched within 5 cells of you. You keep it if there's
   nothing untouched in range. Root Knotters drop it, and Tove sells it.
 - **Halfhatches** burst when they die. Everything untouched within 2 cells of one stays soft.
+
+Snares and Halfhatches are only in the Loose Roots. In the Two Vales, copies are soft from the start.
 
 Attacks that are neither weapon nor magic, such as an archer's Blitz Beat, keep creatures soft too. In a party with both
 kinds of damage, you can also split it: one of you opens with a weapon, and the other finishes with magic.
@@ -81,12 +83,41 @@ hardens to 350 against whatever has hurt it more, weapons or magic.**
 - **It spreads its wings** and stops. Get behind it, or the gust hits you.
 - **At 75%, 50% and 25% HP** it calls four Halfhatches. Save them for when it's hard.
 
+## The Two Vales
+
+Levels 205 to 210, past the southeast of the Loose Roots. It's one valley twice: the Day Vale and the Dusk Vale have the
+same paths, but different creatures, and everything attacks on sight.
+
+- **Seams** take you to the same spot in the other vale. There are eight, always open.
+- **Copies:** what you defeat in one vale leaves a copy in the other, in the same place. It's soft from the start, gives
+  20% more EXP like anything soft, and leaves no copy of its own. Up to 40 wait on each side.
+- **Six ways** across the lake can be opened, once for your whole account. Do something in one vale, at a cost of 5 beads
+  from the other, and the crossing appears in that other vale as if it had always been there.
+
+Creatures by day drop **Beads of Noon**, and those at dusk **Beads of Dusk**. Besides the ways, [the
+Hatter](/guide/hatter) in Selvage uses both.
+
+### Twain
+
+It waits in the ring in the middle by day, and comes back an hour after it falls. It starts with 150 RES and MRES, and
+hardens every 15 seconds like Stitchbeak.
+
+- **It has two bodies.** At 67% HP it goes over to the dusk, where it's Dark instead of Holy, and it comes back for the
+  last third. The nearest seam is west of the ring, at 203, 215.
+- **It strikes twice:** at up to three marked spots, and two seconds later straight across from them, on its other side.
+- **If both miss everybody,** it has no RES or MRES for 8 seconds.
+
+It always drops Half a Shadow, which is for the Hatter and for a stall that opens in Selvage after the story's third part.
+
 ## Quests
 
 1. **Outward** (Nib, then Embla): learn what first touch does.
-2. **What Nobody Finished,** the story (Embla). Its first part is **The Edge**.
+2. **What Nobody Finished,** the story (Embla). Its first three parts are **The Edge**, **Half** and **Dan**.
 3. **Something in Here** (an egg by the way into the Loose Roots, once you've finished Outward): carry it somewhere and
    see what comes out.
-4. **Wanted: Elites** (Selvage's Bounty Board).
+4. **Spot the Difference** (Embla, once you've finished Half): find twelve things that each appear in only one
+   of the two vales.
+5. **Wanted: Elites** (Selvage's Bounty Board).
 
-The [walkthrough](/wiki/unmade) takes you through all of them.
+The walkthroughs of [Selvage and the Loose Roots](/wiki/unmade) and [the Two Vales](/wiki/vales) take you through all of
+them.

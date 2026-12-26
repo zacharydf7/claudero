@@ -702,10 +702,13 @@ test("power_ShouldTakeInvestedBuildsOverSixSecondsOnlyInKnownCases_WhenGivenEach
     }
   }
   // The benchmarks wear no uniques. On these maps a monster resists what the class deals, or lives through a Cloud Kill,
-  // which a Sorcerer casts every 5.4 seconds.
+  // which a Sorcerer casts every 5.4 seconds. The Unmade's builds are fitted to a Bruise, a Dark monster in the Dusk
+  // Vale, so an Arch Mage (6.1 seconds in the Loose Roots, 9.2 in the Day Vale) and a Soul Ascetic (6.6 in the Loose
+  // Roots) are slower on the other maps, but both hit a whole group.
   assert.deepEqual(slow, ["a1_ember03 Sorcerer", "a2_sealed Sorcerer", "a3_tide01 Sorcerer", "a3_tide01 Arch_Bishop",
     "a4_soul01 Sorcerer", "a4_soul02 Sorcerer", "a4_soul02 Wanderer", "a5_coil Sorcerer", "a5_vault01 Sorcerer",
-    "a5_vault02 Sorcerer", "a5_vault02 Arch_Bishop"]);
+    "a5_vault02 Sorcerer", "a5_vault02 Arch_Bishop", "a6_roots Arch_Mage", "a6_roots Soul_Ascetic",
+    "a6_vale1 Arch_Mage"]);
 });
 
 test("secondsToDie_ShouldStayAboveFifteenOrBarelyDrop_WhenFieldMonstersHaveGuidedAttack", () => {
@@ -1259,9 +1262,7 @@ test("marksIncome_ShouldBeASteadyStreamThatMakesPurchasesAChoice_WhenGivenTheSav
     // find of the third-class bands: a band past it needs lower pay, not a higher limit.
     assert.ok(perHour >= 15 && perHour <= 24, `${band}: ${perHour} Marks an hour`);
     // About 40 hours, but less in the first acts, which have the lowest prices.
-    // The Unmade has fewer monsters and cards to find while the first of its maps is its only one (#276).
-    const firstMapOnly = band === "unmade" && ![...fieldMaps().keys()].some((map) => /^a6_(?!roots)/.test(map));
-    assert.ok(chase.hours <= (firstMapOnly ? 50 : 40 * 1.1), `${band}: ${chase.hours} hours to its dearest unique`);
+    assert.ok(chase.hours <= 40 * 1.1, `${band}: ${chase.hours} hours to its dearest unique`);
     assert.ok(wantsOverIncome >= 2, `${band}: ${wantsOverIncome} times its income`);
   }
 });

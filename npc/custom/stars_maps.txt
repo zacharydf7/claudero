@@ -690,8 +690,23 @@ function	script	F_StarData	{
 	$@StarBosses$[94] = " 31765 ";
 	$@StarQuests$[94] = "90601 90602 99001"; $@StarQuestCount[94] = 3;
 	$@StarChests[94] = 2;
-	setarray $@StarSpotX[752], 39, 279, 253, 55; setarray $@StarSpotY[752], 34, 253, 49, 152; $@StarSpots[188] = 4;
-	setarray $@StarSpotX[756], 80, 45, 276; setarray $@StarSpotY[756], 68, 93, 67; $@StarSpots[189] = 3;
+	setarray $@StarSpotX[752], 41, 279, 253, 55; setarray $@StarSpotY[752], 30, 253, 49, 152; $@StarSpots[188] = 4;
+	setarray $@StarSpotX[756], 80, 45, 278; setarray $@StarSpotY[756], 68, 93, 70; $@StarSpots[189] = 3;
+	$@StarMaps$[95] = "a6_vale1"; $@StarNames$[95] = "The Day Vale";
+	$@StarRegion[95] = 13; $@StarHunt[95] = 500; $@StarTier[95] = 3;
+	$@StarMobs$[95] = " 31766 31768 31767 31769 ";
+	$@StarBosses$[95] = " 31774 ";
+	$@StarQuests$[95] = "90603"; $@StarQuestCount[95] = 1;
+	$@StarChests[95] = 2;
+	setarray $@StarSpotX[760], 46, 284, 347, 352; setarray $@StarSpotY[760], 342, 181, 333, 68; $@StarSpots[190] = 4;
+	setarray $@StarSpotX[764], 145, 154, 113; setarray $@StarSpotY[764], 274, 370, 325; $@StarSpots[191] = 3;
+	$@StarMaps$[96] = "a6_vale2"; $@StarNames$[96] = "The Dusk Vale";
+	$@StarRegion[96] = 13; $@StarHunt[96] = 500; $@StarTier[96] = 3;
+	$@StarMobs$[96] = " 31770 31773 31772 31771 ";
+	$@StarQuests$[96] = "90604 99002"; $@StarQuestCount[96] = 2;
+	$@StarChests[96] = 2;
+	setarray $@StarSpotX[768], 37, 362, 138, 245; setarray $@StarSpotY[768], 342, 233, 195, 354; $@StarSpots[192] = 4;
+	setarray $@StarSpotX[772], 149, 83, 78; setarray $@StarSpotY[772], 321, 289, 370; $@StarSpots[193] = 3;
 	$@StarQuestName$[90001] = "The Road Out";
 	$@StarQuestName$[90002] = "The Rotwood Den";
 	$@StarQuestName$[90003] = "The Pack Leader";
@@ -722,6 +737,8 @@ function	script	F_StarData	{
 	$@StarQuestName$[90404] = "The Valkyrie Queen";
 	$@StarQuestName$[90601] = "Outward";
 	$@StarQuestName$[90602] = "What Nobody Finished: The Edge";
+	$@StarQuestName$[90603] = "What Nobody Finished: Half";
+	$@StarQuestName$[90604] = "What Nobody Finished: Dan";
 	$@StarQuestName$[91001] = "Spoiled Rations";
 	$@StarQuestName$[91002] = "The Herbalist's Satchel";
 	$@StarQuestName$[91003] = "The Lost Caravan";
@@ -1025,6 +1042,7 @@ function	script	F_StarData	{
 	$@StarQuestName$[95028] = "Nobody's Hammer: The Last Order";
 	$@StarQuestName$[95029] = "Cold Footprints";
 	$@StarQuestName$[99001] = "Something in Here";
+	$@StarQuestName$[99002] = "Spot the Difference";
 	return;
 }
 
@@ -1173,5 +1191,9 @@ a5_beds,192,261,0	duplicate(StarChest)	Treasure Chest#a5_beds_0	1324,8,8
 a5_beds,266,240,0	duplicate(StarChest)	Treasure Chest#a5_beds_1	1324,8,8
 a5_heart,81,258,0	duplicate(StarChest)	Treasure Chest#a5_heart_0	1324,8,8
 a5_heart,241,249,0	duplicate(StarChest)	Treasure Chest#a5_heart_1	1324,8,8
-a6_roots,39,34,0	duplicate(StarChest)	Treasure Chest#a6_roots_0	1324,8,8
+a6_roots,41,30,0	duplicate(StarChest)	Treasure Chest#a6_roots_0	1324,8,8
 a6_roots,80,68,0	duplicate(StarChest)	Treasure Chest#a6_roots_1	1324,8,8
+a6_vale1,46,342,0	duplicate(StarChest)	Treasure Chest#a6_vale1_0	1324,8,8
+a6_vale1,145,274,0	duplicate(StarChest)	Treasure Chest#a6_vale1_1	1324,8,8
+a6_vale2,37,342,0	duplicate(StarChest)	Treasure Chest#a6_vale2_0	1324,8,8
+a6_vale2,149,321,0	duplicate(StarChest)	Treasure Chest#a6_vale2_1	1324,8,8

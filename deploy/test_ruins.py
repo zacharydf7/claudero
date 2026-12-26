@@ -39,7 +39,7 @@ class PlaceTests(unittest.TestCase):
     def test_places_should_be_reachable_when_given_everything_a_player_goes_to(self):
         found = reachable('a3_fild04', (36, 145))
         people = sum((placed(f'{name}#') for name in ('Sister Ione', 'Corin', 'Willa', r'Raider \w+')), [])
-        places = cells('$@Gate') + cells('$@Pile') + cells('$@Statue') + cells('$@Crate') + cells('$@Listen')
+        places = cells('$@Sluice') + cells('$@Pile') + cells('$@Statue') + cells('$@Crate') + cells('$@Listen')
         places += people + placed('Silted Chest#') + placed('Offering Chest#')
         self.assertEqual(len(places), 4 + 24 + 10 + 3 + 3 + 6 + 2)
         for x, y in places:
@@ -47,7 +47,7 @@ class PlaceTests(unittest.TestCase):
                 self.assertTrue(any((x + dx, y + dy) in found for dx in (-1, 0, 1) for dy in (-1, 0, 1)))
 
     def test_places_should_stand_where_the_minimap_marks_them_when_called(self):
-        for name, marks in (('Sluice Gate#', '$@Gate'), ('Salvage#', '$@Pile'), ('#ruwater', '$@Pile'),
+        for name, marks in (('Sluice Gate#', '$@Sluice'), ('Salvage#', '$@Pile'), ('#ruwater', '$@Pile'),
                             ('Old Statue#', '$@Statue'), (r'Raider \w+#', '$@Crate')):
             with self.subTest(name):
                 self.assertEqual(placed(name), cells(marks))
@@ -61,7 +61,7 @@ class TextTests(unittest.TestCase):
     def test_guide_should_give_the_scripts_numbers_when_called(self):
         names = ('the North Basin', 'the Temple Canal', 'the East Canal', 'the South Canal')
         stages = numbers('.IdolMark')
-        gates = [f'| {x},{y} | {names[k]} | {names[(k + 1) % 4]} |' for k, (x, y) in enumerate(cells('$@Gate'))]
+        gates = [f'| {x},{y} | {names[k]} | {names[(k + 1) % 4]} |' for k, (x, y) in enumerate(cells('$@Sluice'))]
         for text in (*gates, f'the flood both last {number("$@GateHolds") // 60} minutes',
                      f'After {number(".DigAfter")} seconds five', f'take a pile every {number(".DigEvery")} seconds',
                      f'takes {number(".FloodTakes") - 100}% more damage', f'for you within {number(".RaiderSees")} cells',

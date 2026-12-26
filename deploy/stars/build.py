@@ -69,7 +69,7 @@ FAR = (0.3, 0.8)          # how far out from the waypoint each chest's spots sta
 NOT_CHRONICLED = {95030}
 SPANNING_QUESTS = {91003: 'Greenwood Road', 91021: 'Emberfall Hollow', 92007: 'Windswept Wastes',
                    92011: 'Glasstorm Wastes', 93011: 'Stormtide Coast', 93012: 'Rotmire Mangrove',
-                   94007: 'Weeping Fields', 95007: "Wyrm's Roost"}
+                   94007: 'Weeping Fields', 95007: "Wyrm's Roost", 99002: 'The Dusk Vale'}
 FLOOR = re.compile(r' F\d+$')
 TIER_LEVELS = (40, 70)    # the average monster level at which chests turn Silver, then Gold
 

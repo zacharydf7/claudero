@@ -1508,6 +1508,16 @@ Body:
       bonus bAtkRate,3;
       bonus bMatkRate,3;
       bonus2 bSubRace,RC_Formless,8;
+  - Id: 5316
+    EquipLevelMin: 200
+    Script: |
+      bonus bAllStats,3;
+      bonus bMaxHPrate,5;
+      bonus bMaxSPrate,5;
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
+      bonus bRes,10;
+      bonus bMRes,10;
   # Bangungot Hospital's official rewards, which its relics buy (npc/custom/relics.txt, #193), scaled to its level. The
   # boots officially quicken at +12; here at +9, which a player of their level reaches.
   - Id: 2492
@@ -2932,6 +2942,31 @@ Body:
       DropEffect: RED_PILLAR
     Trade:
       NoSell: true
+  # The Two Vales (npc/custom/two_vales.txt, #276)
+  - Id: 60729
+    AegisName: Bead_Of_Noon
+    Name: Bead of Noon
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60730
+    AegisName: Bead_Of_Dusk
+    Name: Bead of Dusk
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60731
+    AegisName: Half_A_Shadow
+    Name: Half a Shadow
+    Type: Etc
+    Buy: 9000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -8082,6 +8117,15 @@ Body:
       Costume_Head_Mid: true
     ArmorLevel: 1
     View: 1035
+  - Id: 60732
+    AegisName: C_Umbrella_Hat_Sewn
+    Name: Costume Umbrella Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 338
   - Id: 60593
     AegisName: C_Small_Loud_Heart_Sewn
     Name: Costume Small Loud Heart
@@ -11082,6 +11126,128 @@ Body:
       bonus bMatkRate,5;
       bonus2 bIgnoreResRaceRate,RC_All,6;
       bonus2 bIgnoreMResRaceRate,RC_All,6;
+  - Id: 63367
+    AegisName: Flushling_Card
+    Name: Flushling Card
+    Type: Card
+    Buy: 75200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus bMaxSPrate,6;
+      bonus bVit,4;
+  - Id: 63368
+    AegisName: Wickmouth_Card
+    Name: Wickmouth Card
+    Type: Card
+    Buy: 75600
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus bRes,25;
+  - Id: 63369
+    AegisName: Overwound_Card
+    Name: Overwound Card
+    Type: Card
+    Buy: 76000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAspdRate,8;
+      bonus2 bIgnoreResRaceRate,RC_All,6;
+  - Id: 63370
+    AegisName: Goggler_Card
+    Name: Goggler Card
+    Type: Card
+    Buy: 76400
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,5;
+      bonus bLongAtkRate,4;
+  - Id: 63371
+    AegisName: Bruise_Card
+    Name: Bruise Card
+    Type: Card
+    Buy: 76800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Dark,20;
+      bonus bMRes,25;
+      bonus bMaxHPrate,4;
+  - Id: 63372
+    AegisName: Afterglow_Card
+    Name: Afterglow Card
+    Type: Card
+    Buy: 77200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,5;
+      bonus bVariableCastrate,-6;
+  - Id: 63373
+    AegisName: Erratum_Card
+    Name: Erratum Card
+    Type: Card
+    Buy: 77600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bIgnoreMResRaceRate,RC_All,10;
+      bonus bMatk,20;
+  - Id: 63374
+    AegisName: Leftover_Card
+    Name: Leftover Card
+    Type: Card
+    Buy: 78000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Neutral,8;
+      bonus bRes,15;
+      bonus bMRes,15;
+  - Id: 63375
+    AegisName: Twain_Card
+    Name: Twain Card
+    Type: Card
+    Buy: 78400
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAllStats,3;
+      bonus bMaxHPrate,10;
+      bonus2 bIgnoreResRaceRate,RC_All,8;
+      bonus2 bIgnoreMResRaceRate,RC_All,8;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -109049,6 +109215,146 @@ Body:
       bonus bMatkRate,6;
       bonus2 bIgnoreResRaceRate,RC_All,6;
       bonus2 bIgnoreMResRaceRate,RC_All,6;
+  - Id: 73367
+    AegisName: Foil_Flushling_Card
+    Name: Foil Flushling Card
+    Original: Flushling_Card
+    Type: Card
+    Buy: 75200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,7;
+      bonus bMaxSPrate,7;
+      bonus bVit,5;
+  - Id: 73368
+    AegisName: Foil_Wickmouth_Card
+    Name: Foil Wickmouth Card
+    Original: Wickmouth_Card
+    Type: Card
+    Buy: 75600
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,24;
+      bonus bRes,25;
+  - Id: 73369
+    AegisName: Foil_Overwound_Card
+    Name: Foil Overwound Card
+    Original: Overwound_Card
+    Type: Card
+    Buy: 76000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAspdRate,9;
+      bonus2 bIgnoreResRaceRate,RC_All,6;
+  - Id: 73370
+    AegisName: Foil_Goggler_Card
+    Name: Foil Goggler Card
+    Original: Goggler_Card
+    Type: Card
+    Buy: 76400
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,6;
+      bonus bLongAtkRate,5;
+  - Id: 73371
+    AegisName: Foil_Bruise_Card
+    Name: Foil Bruise Card
+    Original: Bruise_Card
+    Type: Card
+    Buy: 76800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,24;
+      bonus bMRes,25;
+      bonus bMaxHPrate,5;
+  - Id: 73372
+    AegisName: Foil_Afterglow_Card
+    Name: Foil Afterglow Card
+    Original: Afterglow_Card
+    Type: Card
+    Buy: 77200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,6;
+      bonus bVariableCastrate,-6;
+  - Id: 73373
+    AegisName: Foil_Erratum_Card
+    Name: Foil Erratum Card
+    Original: Erratum_Card
+    Type: Card
+    Buy: 77600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bIgnoreMResRaceRate,RC_All,10;
+      bonus bMatk,24;
+  - Id: 73374
+    AegisName: Foil_Leftover_Card
+    Name: Foil Leftover Card
+    Original: Leftover_Card
+    Type: Card
+    Buy: 78000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Neutral,9;
+      bonus bRes,15;
+      bonus bMRes,15;
+  - Id: 73375
+    AegisName: Foil_Twain_Card
+    Name: Foil Twain Card
+    Original: Twain_Card
+    Type: Card
+    Buy: 78400
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,4;
+      bonus bMaxHPrate,12;
+      bonus2 bIgnoreResRaceRate,RC_All,8;
+      bonus2 bIgnoreMResRaceRate,RC_All,8;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -124649,6 +124955,129 @@ Body:
     Script: |
       bonus bLongAtkDef,14;
       bonus bVit,8;
+  - Id: 83367
+    AegisName: Elite_Flushling_Card
+    Name: Elite Flushling Card
+    Original: Flushling_Card
+    Type: Card
+    Buy: 75200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bMaxSPrate,8;
+      bonus bVit,6;
+  - Id: 83368
+    AegisName: Elite_Wickmouth_Card
+    Name: Elite Wickmouth Card
+    Original: Wickmouth_Card
+    Type: Card
+    Buy: 75600
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,28;
+      bonus bRes,25;
+  - Id: 83369
+    AegisName: Elite_Overwound_Card
+    Name: Elite Overwound Card
+    Original: Overwound_Card
+    Type: Card
+    Buy: 76000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAspdRate,11;
+      bonus2 bIgnoreResRaceRate,RC_All,6;
+  - Id: 83370
+    AegisName: Elite_Goggler_Card
+    Name: Elite Goggler Card
+    Original: Goggler_Card
+    Type: Card
+    Buy: 76400
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,7;
+      bonus bLongAtkRate,6;
+  - Id: 83371
+    AegisName: Elite_Bruise_Card
+    Name: Elite Bruise Card
+    Original: Bruise_Card
+    Type: Card
+    Buy: 76800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,28;
+      bonus bMRes,25;
+      bonus bMaxHPrate,6;
+  - Id: 83372
+    AegisName: Elite_Afterglow_Card
+    Name: Elite Afterglow Card
+    Original: Afterglow_Card
+    Type: Card
+    Buy: 77200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,7;
+      bonus bVariableCastrate,-6;
+  - Id: 83373
+    AegisName: Elite_Erratum_Card
+    Name: Elite Erratum Card
+    Original: Erratum_Card
+    Type: Card
+    Buy: 77600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bIgnoreMResRaceRate,RC_All,10;
+      bonus bMatk,28;
+  - Id: 83374
+    AegisName: Elite_Leftover_Card
+    Name: Elite Leftover Card
+    Original: Leftover_Card
+    Type: Card
+    Buy: 78000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Neutral,11;
+      bonus bRes,15;
+      bonus bMRes,15;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -128565,6 +128994,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 71;
+  - Id: 62122
+    AegisName: Album_TheTwoVales
+    Name: The Two Vales Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 72;
   # End of card albums.
 
 

@@ -23,7 +23,7 @@ a5_isles.rsw is gld2_ald.rsw without its 73 bridge models, a5_isles.gnd is gld2_
 joined islands beside two bridges, and a5_isles.gat is gld2_ald.gat with every cell that has no ground under it closed.
 a5_vault02.rsw is herosria.rsw with a chair at the summit.
 a6_camp is a map of our own, built from official tiles and models with their textures and tinted models in texture/hubs and
-model/hubs, all named in its files. The minimaps of a5_isles and a5_coil are drawn from their ground's textures.
+model/hubs, all named in its files. a6_vale2.rsw is bl_grass.rsw with blue dusk light. The minimaps of a5_isles and a5_coil are drawn from their ground's textures.
 """
 import struct
 import zlib
@@ -420,6 +420,8 @@ CLONES += [
 CLONES += [
     ("a6_roots", "jor_root1", "The Loose Roots", None),
     ("a6_camp", "uknw_ruin", "Selvage", None),
+    ("a6_vale1", "bl_grass", "The Day Vale", None),
+    ("a6_vale2", "bl_grass", "The Dusk Vale", None),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

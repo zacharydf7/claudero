@@ -140,7 +140,9 @@ PLACES = {
     'throne-maren': ('tyrants_throne', 'Sister Maren#tt'), 'throne-coffer': ('tyrants_throne', "King's Coffer#tt"),
     'throne-stone': ('tyrants_throne', 'Dry Stone#tt1'), 'throne-camp': ('tyrants_throne', 'Cold Fire#tc0'),
     'roots-embla': ('loose_roots', 'Embla#a6'), 'roots-egg': ('loose_roots', 'Egg#lr'),
-    'roots-end': ('loose_roots', "Root's End#lr1"), 'roots-nest': ('loose_roots', 'Root Snare#sn24')}
+    'roots-end': ('loose_roots', "Root's End#lr1"), 'roots-nest': ('loose_roots', 'Root Snare#sn24'),
+    'vales-tree': ('two_vales', 'Leaning Tree#way0'), 'vales-half': ('two_vales', 'Half#tv'),
+    'vales-stone': ('two_vales', 'Milestone#ms3')}
 
 
 def pictures():
@@ -159,6 +161,7 @@ def pictures():
     all_of['temple-belfry'] = wild('a3_dun01', 220, 250, '1632', 0)
     all_of['temple-devourer'] = wild('a3_dun02', 213, 90, '1301', 0)
     all_of['throne-tyrant'] = wild('a3_dun03', 99, 93, '20118', 45)
+    all_of['vales-twain'] = wild('a6_vale1', 248, 204, '21996', 0)
     return all_of
 
 
