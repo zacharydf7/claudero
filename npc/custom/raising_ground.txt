@@ -738,7 +738,8 @@ a6_ground,44,200,4	script	Tally#rg	4_EP21_WORKER_KID_A,{
 		mes "The one with the string is the Overseer. He stands in the west, between two sites, and looks at things " +
 			"to see if they're straight. They aren't, so he stays.";
 	}
-	mes "^777777(The story goes on in a later update.)^000000";
+	if (checkquest(90606) == -1)
+		mes "^777777(Embla in Selvage has the next part of the story.)^000000";
 	if (!F_Have(60735))
 		close;
 	mes "Is that the Overseer's string? I could hang it up, and then I'd know which way down is. I'd give you ^0000FF" +

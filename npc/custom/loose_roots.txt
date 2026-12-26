@@ -14,7 +14,9 @@
 // boss, hardened or not, for that many seconds, if any. Returns whether it did.
 function	script	F_Soften	{
 	getunitdata getarg(0), .@mob;
-	if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] < 31759 || .@mob[UMOB_MOBID] > 31782 || .@mob[UMOB_TOUCH] == 3)
+	if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] < 31759 || .@mob[UMOB_MOBID] > 31792 || .@mob[UMOB_TOUCH] == 3)
+		return false;
+	if (.@mob[UMOB_MOBID] == 31783 || .@mob[UMOB_MOBID] == 31784)	// the Overseer's horn and kiln, which never harden
 		return false;
 	if (getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE) & MD_STATUSIMMUNE) {
 		if (!getarg(1, 0))
@@ -552,9 +554,43 @@ S_Vales:
 			"name tag all cut out. It just needs a name.";
 		close;
 	}
+	callsub S_Eraser;
 	if (checkquest(90605) == 2 && !rand(3)) {
 		mes "So I've written \"The Raising Ground\" on it. It's what they do, and it's where they do it. ^777777She " +
 			"looks at the gate on the bridge path.^000000 I've closed that twice today.";
+		close;
+	}
+	return;
+
+// S_Eraser: and what she has in First Drafts (first_drafts.txt).
+S_Eraser:
+	if (checkquest(90605) == 2 && checkquest(90606) == -1) {
+		mes "Look at this. ^777777She turns the map around.^000000 The Raising Ground. I drew a crane here, and a " +
+			"hill under it, in ink. ^0000FFNow there's a hole in the paper.^000000";
+		next;
+		mes "[Embla]";
+		mes "I went and looked. There's a hole in the hill as well. It's got ^0000FFtooth marks^000000 all around it. " +
+			"I thought whoever made this place just never finished things. But that crane was finished!";
+		mes "There's a tunnel in the ^0000FFnortheast of the Raising Ground^000000, and crumbs all the way down it.";
+		mes "^777777(" + callfunc("F_PowerLine", 210, 214) + ")^000000";
+		next;
+		if (select("I'll follow the crumbs:Not now") == 2)
+			close;
+		setquest 90606;
+		questinfo_refresh;
+		mes "[Embla]";
+		mes "I'm going to draw everything twice from now on. ^0000FFFind out what's eating it.^000000 And if you see " +
+			"somebody standing very close to the edge of the page, she's called Margin. She writes to me.";
+		close;
+	}
+	if (checkquest(90606) == 1) {
+		mes "The tunnel in the ^0000FFnortheast of the Raising Ground^000000. ^777777There's another hole in the " +
+			"map. She has put her thumb over it.^000000 Margin's just inside. She'll know where to start.";
+		close;
+	}
+	if (checkquest(90606) == 2 && !rand(2)) {
+		mes "An eraser. ^777777She looks at her pencil. There's a small pink one on the end of it.^000000 It isn't " +
+			"its fault. But I've started using the ink.";
 		close;
 	}
 	return;
@@ -566,7 +602,7 @@ OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "(checkquest(90601) == 2 && checkquest(90602) == -1) || " +
 		"(checkquest(90602) == 2 && checkquest(90603) == -1) || " +
 		"(checkquest(90603) == 2 && checkquest(99002) == -1) || " +
-		"(checkquest(90604) == 2 && checkquest(90605) == -1)";
+		"(checkquest(90604) == 2 && checkquest(90605) == -1) || (checkquest(90605) == 2 && checkquest(90606) == -1)";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99002) == 1 && A6Odd == 4095";
 	end;
 }
@@ -861,7 +897,8 @@ a6_camp,77,86,5	duplicate(Chick)	Glimmer#ch4	21970
 //===== Selvage grows ========================================
 // Each part of the story brings something to Selvage, for the accounts that have done it (#UnmadeLegacy): after Outward
 // Brokka comes through the hole, with goods for the market, after The Edge there are lights along the north bridge,
-// after Dan somebody has put up a stall, and after Half a Plan the crew has built a gate.
+// after Dan somebody has put up a stall, after Half a Plan the crew has built a gate, and after The Eraser Embla has
+// ink. Scratch moves in after Room for Improvement (first_drafts.txt).
 // F_SelvageGrows shows the attached player what theirs has so far.
 function	script	F_SelvageGrows	{
 	for (.@i = 0; .@i < getarraysize($@Grown$); .@i++) {
@@ -888,8 +925,9 @@ a6_camp,59,63,7	script	Brokka#a6	4_M_DWARF,{
 OnInit:
 	cloakonnpc;
 	setarray $@Grown$, "Brokka#a6", "Goods#gr0", "Goods#gr1", "Goods#gr2", "#grlight0", "#grlight1", "#grlight2",
-		"#grlight3", "#grlight4", "#grlight5", "Empty Stall#gr", "Gate#gr";
-	setarray $@GrownBit, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 16, 64;
+		"#grlight3", "#grlight4", "#grlight5", "Empty Stall#gr", "Gate#gr",
+		"Pot of Ink#gr", "Scratch#gr";
+	setarray $@GrownBit, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 16, 64, 256, 512;
 	end;
 
 OnPCLoadMapEvent:
@@ -943,6 +981,38 @@ OnInit:
 a6_camp,80,108,4	script	Gate#gr	4_ED_FENCE,{
 	mes "^777777It's a gate, right across the path. It's very well made. There's no fence on either side of it. A " +
 		"label's tied to the latch: \"FOR DAN. IT CLOSES.\"^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+a6_camp,77,101,4	script	Pot of Ink#gr	4_VR_BOOK_BLUE,{
+	mes "^777777Embla's sketchbook, held down with a pot of ink. The crane's back, and so is the hill. She has gone " +
+		"over the holes in ink, and written beside them: \"DO NOT EAT.\"^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+a6_camp,72,92,4	script	Scratch#gr	21529,{
+	mes "[Scratch]";
+	switch (rand(4)) {
+	case 0:
+		mes "Dear Everybody. How are you? I'm fine. I've got elbows. That's all the news. Yours, Scratch.";
+		break;
+	case 1:
+		mes "I wrote to the worms. They ate it. I think that means they liked it!";
+		break;
+	case 2:
+		mes "I had a letter back! It's from Tally. It says \"4,006\". I'm going to write and ask what happened.";
+		break;
+	default:
+		mes "Do you use all of your fingers? I use most of them. I'm saving one.";
+	}
 	close;
 
 OnInit:

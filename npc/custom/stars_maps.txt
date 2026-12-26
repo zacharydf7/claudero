@@ -713,8 +713,16 @@ function	script	F_StarData	{
 	$@StarBosses$[97] = " 31782 ";
 	$@StarQuests$[97] = "90605 99003"; $@StarQuestCount[97] = 2;
 	$@StarChests[97] = 2;
-	setarray $@StarSpotX[776], 353, 42, 145, 237; setarray $@StarSpotY[776], 155, 89, 267, 56; $@StarSpots[194] = 4;
-	setarray $@StarSpotX[780], 295, 310, 307; setarray $@StarSpotY[780], 326, 231, 105; $@StarSpots[195] = 3;
+	setarray $@StarSpotX[776], 354, 42, 145, 306; setarray $@StarSpotY[776], 135, 89, 267, 316; $@StarSpots[194] = 4;
+	setarray $@StarSpotX[780], 313, 312, 305; setarray $@StarSpotY[780], 207, 91, 151; $@StarSpots[195] = 3;
+	$@StarMaps$[98] = "a6_draft"; $@StarNames$[98] = "First Drafts";
+	$@StarRegion[98] = 13; $@StarHunt[98] = 500; $@StarTier[98] = 3;
+	$@StarMobs$[98] = " 31785 31786 31787 31788 31789 31790 ";
+	$@StarBosses$[98] = " 31791 ";
+	$@StarQuests$[98] = "90606 99004"; $@StarQuestCount[98] = 2;
+	$@StarChests[98] = 2;
+	setarray $@StarSpotX[784], 229, 55, 252, 109; setarray $@StarSpotY[784], 288, 158, 95, 254; $@StarSpots[196] = 4;
+	setarray $@StarSpotX[788], 155, 165, 200; setarray $@StarSpotY[788], 307, 270, 276; $@StarSpots[197] = 3;
 	$@StarQuestName$[90001] = "The Road Out";
 	$@StarQuestName$[90002] = "The Rotwood Den";
 	$@StarQuestName$[90003] = "The Pack Leader";
@@ -748,6 +756,7 @@ function	script	F_StarData	{
 	$@StarQuestName$[90603] = "What Nobody Finished: Half";
 	$@StarQuestName$[90604] = "What Nobody Finished: Dan";
 	$@StarQuestName$[90605] = "What Nobody Finished: Half a Plan";
+	$@StarQuestName$[90606] = "What Nobody Finished: The Eraser";
 	$@StarQuestName$[91001] = "Spoiled Rations";
 	$@StarQuestName$[91002] = "The Herbalist's Satchel";
 	$@StarQuestName$[91003] = "The Lost Caravan";
@@ -1053,6 +1062,7 @@ function	script	F_StarData	{
 	$@StarQuestName$[99001] = "Something in Here";
 	$@StarQuestName$[99002] = "Spot the Difference";
 	$@StarQuestName$[99003] = "The Blank Half";
+	$@StarQuestName$[99004] = "Room for Improvement";
 	return;
 }
 
@@ -1207,5 +1217,7 @@ a6_vale1,46,342,0	duplicate(StarChest)	Treasure Chest#a6_vale1_0	1324,8,8
 a6_vale1,145,274,0	duplicate(StarChest)	Treasure Chest#a6_vale1_1	1324,8,8
 a6_vale2,37,342,0	duplicate(StarChest)	Treasure Chest#a6_vale2_0	1324,8,8
 a6_vale2,149,321,0	duplicate(StarChest)	Treasure Chest#a6_vale2_1	1324,8,8
-a6_ground,353,155,0	duplicate(StarChest)	Treasure Chest#a6_ground_0	1324,8,8
-a6_ground,295,326,0	duplicate(StarChest)	Treasure Chest#a6_ground_1	1324,8,8
+a6_ground,354,135,0	duplicate(StarChest)	Treasure Chest#a6_ground_0	1324,8,8
+a6_ground,313,207,0	duplicate(StarChest)	Treasure Chest#a6_ground_1	1324,8,8
+a6_draft,229,288,0	duplicate(StarChest)	Treasure Chest#a6_draft_0	1324,8,8
+a6_draft,155,307,0	duplicate(StarChest)	Treasure Chest#a6_draft_1	1324,8,8

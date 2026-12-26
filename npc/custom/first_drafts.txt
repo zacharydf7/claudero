@@ -1,0 +1,745 @@
+//===== EvermoreRO Script ====================================
+//= First Drafts (a6_draft, act6.txt, #276): a round hall where five kinds of creature get another draft.
+//= - Drafts: each kind has its own fifth of the hall. The more of them fall, the better the next ones are, up to the
+//=   fair copies, and then it starts over (DraftWork, F_DraftKill). A pile in each fifth says how far they are.
+//= - The Master Copy, the boss, does the same from one fight to the next, for everybody, until Monday (MasterFight).
+//= - The Eraser (90606), part five of What Nobody Finished: a note at each pile, which only reads well once the kind is
+//=   on its third draft. A6Notes has a bit for each one read.
+//= - Room for Improvement (99004): Scratch, a worm in a jar, wants to see each of the next four drafts up close.
+//=   A6Scratch is how many he has seen.
+//= - Margin trades in Fair Pages, and copies cards for them.
+//============================================================
+
+//===== Drafts ===============================================
+// $@DraftAt is each kind's draft, 1 to 5, and $@DraftDone how many of them have fallen on it. The creatures of a kind
+// that nobody has hurt follow it, whether they were there or have just come back.
+-	script	DraftWork	-1,{
+OnInit:
+	.Map$ = "a6_draft";
+	$@DraftFirst = 31785;	// the first kind's monster; the others follow it
+	$@DraftKills = 12;
+	$@DraftFair = 15;
+	$@DraftFairExp = 300;	// a fair copy's EXP rate, which also tells F_DraftKill that it was one
+	.Slip = 180;
+	$@DraftMark = 103;
+	setarray $@DraftName$, "Scribble", "Doodle", "Ditto", "Footnote", "Tangle";
+	setarray $@DraftX, 230, 261, 180, 98, 129;
+	setarray $@DraftY, 108, 204, 264, 204, 108;
+	setarray $@DraftColor, 0xBBBBBB, 0x99CCFF, 0x66DD66, 0xFFCC44, 0xFF77DD;
+	// What each looks like, draft by draft
+	setarray .Look,
+		21526, 21527, 21528, 21530, 21529,
+		21984, 21968, 21965, 21974, 21975,
+		22356, 22355, 22357, 22360, 22361,
+		21986, 21985, 21988, 21987, 21989,
+		21538, 21539, 21990, 21535, 21534;
+	for (.@k = 0; .@k < 5; .@k++) {
+		$@DraftAt[.@k] = 1;
+		.Level[.@k] = getmonsterinfo($@DraftFirst + .@k, MOB_LV);
+		.Hp[.@k] = getmonsterinfo($@DraftFirst + .@k, MOB_MAXHP);
+		.Atk[.@k] = getmonsterinfo($@DraftFirst + .@k, MOB_ATKMIN);
+	}
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.@now = gettimetick(2);
+	for (.@k = 0; .@k < 5; .@k++) {
+		if ($@DraftAt[.@k] > 1 && .@now - $@DraftLast[.@k] >= .Slip) {
+			$@DraftLast[.@k] = .@now;
+			callfunc "F_DraftSet", .@k, $@DraftAt[.@k] - 1;
+		}
+	}
+	if (!getmapusers(.Map$))
+		end;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (@DraftTell) {
+			.@k = @DraftTell - 1;
+			@DraftTell = 0;
+			dispbottom $@DraftName$[.@k] + "s: " + ($@DraftAt[.@k] == 5 ? "fair copies, " : "draft " + $@DraftAt[.@k] +
+				", ") + $@DraftDone[.@k] + " of " + ($@DraftAt[.@k] == 5 ? $@DraftFair : $@DraftKills) + ".",
+				$@DraftColor[$@DraftAt[.@k] - 1];
+		}
+		if (checkquest(99004) == 1)
+			callfunc "F_ScratchLooks";
+		detachrid;
+	}
+	// Every other second, whoever isn't on their kind's draft
+	if (.@now % 2)
+		end;
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		.@k = .@mob[UMOB_MOBID] - $@DraftFirst;
+		if (.@k < 0 || .@k > 4)
+			continue;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_HP] < .@mob[UMOB_MAXHP])
+			continue;
+		if (.@mob[UMOB_ELITE]) {
+			// An elite is never on a draft, and the level and the look of an earlier life stay unless they're set back
+			if (.@mob[UMOB_LEVEL] != .Level[.@k]) {
+				setunitdata .@gids[.@i], UMOB_LEVEL, .Level[.@k];
+				setunitdata .@gids[.@i], UMOB_CLASS, .Look[.@k * 5];
+			}
+			continue;
+		}
+		.@d = $@DraftAt[.@k] - 1;
+		// The level stays from one life to the next, and the HP doesn't
+		if (.@mob[UMOB_LEVEL] != .Level[.@k] + .@d || .@mob[UMOB_MAXHP] != .Hp[.@k] / 100 * (100 + 25 * .@d))
+			callsub S_Revise, .@gids[.@i], .@k, .@d;
+	}
+	end;
+
+// S_Revise <monster>, <kind>, <draft - 1>
+S_Revise:
+	.@d = getarg(2);
+	.@atk = .Atk[getarg(1)] / 100 * (100 + 10 * .@d);
+	setunitdata getarg(0), UMOB_LEVEL, .Level[getarg(1)] + .@d;
+	.@hp = .Hp[getarg(1)] / 100 * (100 + 25 * .@d);
+	setunitdata getarg(0), UMOB_HP, .@hp;	// before Max HP, or a lower one leaves it with billions
+	setunitdata getarg(0), UMOB_MAXHP, .@hp;
+	setunitdata getarg(0), UMOB_ATKMIN, .@atk;
+	setunitdata getarg(0), UMOB_ATKMAX, .@atk * 3 / 2;
+	setunitdata getarg(0), UMOB_EXPRATE, .@d == 4 ? $@DraftFairExp : 100 + 30 * .@d;
+	setunitdata getarg(0), UMOB_DROPRATE, .@d == 4 ? 200 : 100 + 15 * .@d;
+	setunitdata getarg(0), UMOB_CLASS, .Look[getarg(1) * 5 + .@d];
+	setunitname getarg(0), .@d == 4 ? "Fair " + $@DraftName$[getarg(1)] : $@DraftName$[getarg(1)] +
+		(.@d ? " (" + (.@d + 1) + ")" : "");
+	return;
+}
+
+// F_DraftSet <kind>, <draft>: that's the draft they're on now, for everybody to see.
+function	script	F_DraftSet	{
+	.@k = getarg(0);
+	$@DraftAt[.@k] = getarg(1);
+	$@DraftDone[.@k] = 0;
+	viewpointmap "a6_draft", 1, $@DraftX[.@k], $@DraftY[.@k], $@DraftMark + .@k, $@DraftColor[getarg(1) - 1];
+	if (getarg(1) == 5)
+		mapannounce "a6_draft", "The " + $@DraftName$[.@k] + "s are fair copies now! After " + $@DraftFair +
+			" of them, it starts over.", bc_map, 0xFF77DD;
+	return;
+}
+
+// F_DraftKill (a kill hook, killhook.txt): one more of its kind has fallen, and maybe it was the last on this draft. A
+// fair copy leaves a Fair Page with some of those who beat it.
+function	script	F_DraftKill	{
+	if (strcharinfo(3) != "a6_draft")
+		return;
+	if (getarg(0) == 31791) {
+		callfunc "F_MasterDown", getarg(4), getarg(5);
+		return;
+	}
+	.@k = getarg(0) - $@DraftFirst;
+	if (.@k < 0 || .@k > 4)
+		return;
+	$@DraftLast[.@k] = gettimetick(2);
+	copyarray .@aids, getarg(4), getarg(5);
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid .@aids[.@i];
+		@DraftTell = .@k + 1;
+		if (getarg(7) == $@DraftFairExp && rand(100) < 25 && checkweight(60738, 1))
+			getitem 60738, 1;
+	}
+	$@DraftDone[.@k] = $@DraftDone[.@k] + 1;
+	if ($@DraftDone[.@k] < ($@DraftAt[.@k] == 5 ? $@DraftFair : $@DraftKills))
+		return;
+	callfunc "F_DraftSet", .@k, $@DraftAt[.@k] % 5 + 1;
+	return;
+}
+
+//===== Piles ================================================
+// One in each fifth of the hall. Whoever has Eraser Crumbs can mark the kind up a draft there, and anybody can rub it
+// out. At the bottom is one of the five notes of The Eraser.
+-	script	DraftPile	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	.@name$ = "[" + strnpcinfo(1) + "]";
+	.@d = $@DraftAt[.@k];
+	mes .@name$;
+	mes "^777777" + .See$[.@k] + "^000000";
+	mes .@d == 5 ? "It says ^0000FFFAIR COPY^000000. " + ($@DraftFair - $@DraftDone[.@k]) + " to go, and then it " +
+		"starts over." : "It says ^0000FFDRAFT " + .@d + "^000000. The next one's due in " +
+		($@DraftKills - $@DraftDone[.@k]) + " " + $@DraftName$[.@k] + ($@DraftKills - $@DraftDone[.@k] == 1 ? "." :
+		"s.");
+	if (checkquest(90606) == 1 && A6Page && !(A6Notes & 1 << .@k))
+		callsub S_Note, .@k;
+	next;
+	.@up$ = .@d < 5 && F_Have(60737) >= .Crumbs ? "Mark it up (" + .Crumbs + " Eraser Crumbs)" : "";
+	.@pick = select(.@up$ + ":" + (.@d > 1 ? "Rub it all out" : "") + ":Leave it");
+	if (.@pick == 3)
+		close;
+	mes .@name$;
+	if ($@DraftAt[.@k] != .@d) {
+		mes "Somebody else got here while you were thinking. Have another look.";
+		close;
+	}
+	if (.@pick == 1) {
+		if (F_Have(60737) < .Crumbs)
+			close;
+		F_Take(60737, .Crumbs);
+	}
+	$@DraftLast[.@k] = gettimetick(2);
+	callfunc "F_DraftSet", .@k, .@pick == 1 ? .@d + 1 : 1;
+	mes .@pick == 1 ? "^777777You write \"BETTER\" in the corner, and all around you they get better.^000000" :
+		"^777777You rub it all out. It takes a while. Behind you, something forgets that it had arms.^000000";
+	close;
+
+S_Note:
+	next;
+	mes .@name$;
+	if ($@DraftAt[getarg(0)] < 3) {
+		mes "^777777There's a note at the bottom of the pile. You can't read a word of it: the hand's as bad as the " +
+			"drafts are. ^0000FFIt might get better when they do^777777. A third draft should be enough.^000000";
+		return;
+	}
+	mes "^777777There's a note at the bottom of the pile, and you can read it:^000000";
+	mes "\"" + .Note$[getarg(0)] + "\"";
+	A6Notes |= 1 << getarg(0);
+	callfunc "F_PileMarks";
+	if (A6Notes == 31) {
+		if (checkquest(97072) == -1)
+			setquest 97072;
+		mes "^777777That's all five. They're in your quest log. Margin will want to hear them.^000000";
+	} else
+		mes "^777777That's " + callfunc("F_BitCount", A6Notes) + " of 5.^000000";
+	questinfo_refresh;
+	return;
+
+OnInit:
+	.Crumbs = 20;
+	setarray .See$,
+		"A lot of paper, and every sheet starts with the same worm.",
+		"A lot of paper. Somebody has drawn an egg on all of it, and then on the floor.",
+		"A lot of paper that all says the same thing.",
+		"A lot of paper. There's one line of writing at the very bottom of each sheet.",
+		"A lot of paper. You can't find the end of anything in it.";
+	setarray .Note$,
+		"Another bad one. I put it on the floor, and it was gone in the morning. How very handy.",
+		"It only takes what I've crossed out. I've been leaving a bit extra. It looks hungry.",
+		"It's bigger. I don't think I'll make one of those again.",
+		"I've finished! It's all done, and it's good. I've nothing left to throw away. I'd better tell it.",
+		"I didn't tell it.";
+	end;
+
+OnPCLoadMapEvent:
+	if (strnpcinfo(3) == "The Worm's Pile#fd0" && strcharinfo(3) == "a6_draft")
+		callfunc "F_PileMarks";
+	end;
+}
+a6_draft,230,108,4	duplicate(DraftPile)	The Worm's Pile#fd0	4_EP18_PAPERS
+a6_draft,261,204,4	duplicate(DraftPile)	The Egg's Pile#fd1	4_EP18_PAPERS
+a6_draft,180,264,4	duplicate(DraftPile)	The Same Pile#fd2	4_EP18_PAPERS
+a6_draft,98,204,4	duplicate(DraftPile)	The Small Pile#fd3	4_EP18_PAPERS
+a6_draft,129,108,4	duplicate(DraftPile)	The Long Pile#fd4	4_EP18_PAPERS
+
+// F_PileMarks: every pile on the attached player's minimap, in the color of its draft, and those whose note they still
+// have to read as well.
+function	script	F_PileMarks	{
+	for (.@k = 0; .@k < 5; .@k++) {
+		viewpoint 1, $@DraftX[.@k], $@DraftY[.@k], $@DraftMark + .@k, $@DraftColor[$@DraftAt[.@k] - 1];
+		viewpoint checkquest(90606) == 1 && A6Page && !(A6Notes & 1 << .@k) ? 1 : 2, $@DraftX[.@k], $@DraftY[.@k] + 6,
+			$@DraftMark + 5 + .@k, 0xFF4444;
+	}
+	return;
+}
+
+//===== Margin ===============================================
+// She lives in the margins (90606). A6Page is 1 once she has told a character about the notes.
+a6_draft,125,72,5	script	Margin#fd	4_EP21_WORKER_KID_B,{
+	mes "[Margin]";
+	switch (checkquest(90606)) {
+	case -1:
+		mes "I'm not in the text. ^777777She stays close to the wall.^000000 I'm only here for the corrections.";
+		if (checkquest(90605) == 2)
+			mes "^777777(Embla in Selvage has lost something off her map. Talk to her first.)^000000";
+		close;
+	case 1:
+		if (!A6Page)
+			callsub S_Meet;
+		if (A6Notes == 31)
+			callsub S_Tell;
+		mes "Five piles, five notes. You've read " + callfunc("F_BitCount", A6Notes) + ". The ^FF0000red " +
+			"marks^000000 on your map are the ones you haven't.";
+		mes "The hand's only as good as the drafts are, so you've got to get them to a ^0000FFthird^000000. Keep at " +
+			"one kind, or mark it up at the pile. If you leave them alone, they slip.";
+		close;
+	}
+	switch (rand(3)) {
+	case 0:
+		mes "Everybody's better the fifth time. I'm a first draft. I don't mind. Nobody expects anything.";
+		break;
+	case 1:
+		mes "The one in the middle's the Master Copy. Each time somebody beats it, it comes back better. On Mondays " +
+			"it has forgotten all of it. I like Mondays.";
+		break;
+	default:
+		mes "If you ever hear something chewing, it's behind you. It's always behind you. That's how it works.";
+	}
+	callsub S_Pages;
+
+S_Meet:
+	mes "You can see me? Most people don't read the margins. I'm ^0000FFMargin^000000. What have you lost?";
+	next;
+	select "A crane, off a map. And the hill under it";
+	mes "[Margin]";
+	mes "Oh. ^777777She looks at the floor behind you.^000000 That was finished, wasn't it? The hill. It'd had its " +
+		"last draft. It shouldn't be able to do that.";
+	next;
+	mes "[Margin]";
+	mes "Whoever made all this kept notes. There's one ^0000FFat the bottom of each pile^000000 of drafts. " +
+		"I've never managed to read them. When they're on a first draft, everything is. Even the handwriting.";
+	mes "But if you ^0000FFget them to a third draft^000000 ... ^777777(The piles are marked on your map.)^000000";
+	A6Page = 1;
+	A6Notes = 0;
+	callfunc "F_PileMarks";
+	questinfo_refresh;
+	close;
+
+S_Tell:
+	mes "You've read all five? Then tell me. I've been hearing it chew for years. ^0000FFWhat is it?^000000";
+	next;
+	.@one = select("It made all this:It eats what's been crossed out:It keeps the hall clean");
+	mes "[Margin]";
+	mes "And why's it eating hills?";
+	next;
+	.@two = select("Somebody told it to:It doesn't like hills:There's nothing left to throw away");
+	mes "[Margin]";
+	if (.@one != 2 || .@two != 3) {
+		mes "I don't think that's what they say. ^777777She taps your quest log.^000000 Have another look, and tell " +
+			"me again. There's no hurry. Well. There's a bit of a hurry.";
+		close;
+	}
+	mes "So it's an ^0000FFeraser^000000. He fed it his mistakes, and then he got good. And nobody told it.";
+	next;
+	mes "[Margin]";
+	mes "It isn't bad. It's hungry, and it's still doing its job. It's just that ^0000FFthe only things left are the " +
+		"ones that were finished^000000.";
+	mes "^777777Somewhere behind you, something is chewing.^000000";
+	next;
+	if (!callfunc("F_ChairReward", "Margin", 60728))
+		close;
+	completequest 90606;
+	if (checkquest(97072) >= 0)
+		erasequest 97072;
+	callfunc "F_AreaLegacy", "#UnmadeLegacy", 256, 300, "What Nobody Finished";
+	questinfo_refresh;
+	mes "[Margin]";
+	mes "This is for the one who draws. ^777777It's a pot of ink. It's full.^000000 I've only ever used " +
+		"it for dots. She should have it. I'll have it sent to Selvage.";
+	mes "^777777(The story goes on in a later update.)^000000";
+	close;
+
+// S_Pages: Fair Pages for stones, or for a second one of a card.
+S_Pages:
+	mes "^777777(You have " + F_Have(60738) + " Fair Pages.)^000000";
+	if (checkquest(90606) != 2)
+		close;
+	next;
+	switch (select(.PerStones + " Fair Pages for " + .Stones + " " + getitemname(60728) + "s:Copy a card (" + .PerCard
+		+ " Fair Pages):Goodbye")) {
+	case 1:
+		mes "[Margin]";
+		if (F_Have(60738) < .PerStones || !checkweight(60728, .Stones)) {
+			mes F_Have(60738) < .PerStones ? "You haven't got enough. The fair copies have them, and the Master Copy." :
+				"You couldn't carry them.";
+			close;
+		}
+		F_Take(60738, .PerStones);
+		getitem 60728, .Stones;
+		mes "There. They used to be corrections. Now they're ^0000FF" + getitemname(60728) + "s^000000.";
+		close;
+	case 2:
+		callsub S_Copy;
+	}
+	close;
+
+S_Copy:
+	mes "[Margin]";
+	mes "I can copy anything that somebody else has drawn, if it's from out here. Not the big ones. You've got to " +
+		"^0000FFhave it with you^000000, so that I can look at it. You get it back.";
+	next;
+	for (.@i = 0; .@i < getarraysize(.Cards); .@i++) {
+		if (countitem(.Cards[.@i])) {
+			.@have[.@n] = .Cards[.@i];
+			.@menu$[.@n] = getitemname(.Cards[.@i]);
+			.@n++;
+		}
+	}
+	mes "[Margin]";
+	if (!.@n || F_Have(60738) < .PerCard) {
+		mes .@n ? "It takes ^0000FF" + .PerCard + "^000000 Fair Pages. It's a lot of small lines." : "You haven't " +
+			"got any with you that I can copy.";
+		close;
+	}
+	mes "Which one?";
+	.@menu$[.@n] = "Never mind";
+	.@pick = select(implode(.@menu$, ":")) - 1;
+	if (.@pick == .@n)
+		close;
+	next;
+	mes "[Margin]";
+	if (!countitem(.@have[.@pick]) || F_Have(60738) < .PerCard)
+		close;
+	if (!checkweight(.@have[.@pick], 1)) {
+		mes "You couldn't carry it.";
+		close;
+	}
+	F_Take(60738, .PerCard);
+	getitem .@have[.@pick], 1;
+	mes "^777777She draws it in one go, without looking up.^000000 There. Now I can't tell which is which. Can you?";
+	close;
+
+OnInit:
+	.PerStones = 10;
+	.Stones = 2;
+	.PerCard = 60;
+	setarray .Cards,
+		63360, 63361, 63362, 63363, 63364, 63365,
+		63367, 63368, 63369, 63370, 63371, 63372, 63373, 63374,
+		63376, 63377, 63378, 63379, 63380, 63381,
+		63383, 63384, 63385, 63386, 63387, 63388;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90606) == 1 && !A6Page";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90606) == 1 && A6Notes == 31";
+	end;
+}
+
+//===== Room for Improvement =================================
+// A worm that somebody kept (99004). In his jar he looks at each draft of a Scribble that's better than he is: for
+// $@ScratchLook seconds, with whoever carries him standing still within 3 cells of one that nobody has hurt. In the end
+// he's a fifth draft himself, and moves to Selvage.
+a6_draft,148,78,4	script	Worm in a Jar#fd	21526,{
+	switch (checkquest(99004)) {
+	case 1:
+		mes "[An Empty Jar]";
+		mes "^777777The ring in the dust is where he used to stand.^000000";
+		if (A6Scratch < 4) {
+			mes "^777777\"I've seen " + A6Scratch + " of 4!\" says your pocket. \"" + callfunc("F_ScratchNext") +
+				"\"^000000";
+			close;
+		}
+		next;
+		callsub S_Done;
+	case 2:
+		mes "^777777An empty jar. There's a note in it: \"Gone to Selvage. I've got arms now!\"^000000";
+		close;
+	}
+	mes "^777777A jar, and a worm in it. He presses himself against the glass when he sees you. There's a label: " +
+		"\"SCRATCH. Do not improve.\"^000000";
+	if (checkquest(90605) != 2) {
+		mes "^777777He looks hopeful, and then he looks at the door. (Come back once you've finished Half a Plan.)^000000";
+		close;
+	}
+	next;
+	mes "[Scratch]";
+	mes "You've got ^0000FFarms^000000! Two of them! How did you do that?";
+	next;
+	mes "[Scratch]";
+	mes "They get arms. The others, out there. They get arms, and then they get half a face. I've seen it through " +
+		"the glass. I've never been out, so I'm still a first draft. ^0000FFI only need to see how it's done.^000000";
+	mes "Take me along? You'd have to ^0000FFstand very still next to one^000000, so I can look. And don't hurt it " +
+		"while I'm looking!";
+	mes "^777777(" + callfunc("F_PowerLine", 210, 214) + ")^000000";
+	next;
+	if (select("Put the jar in your pocket:Not now") == 2)
+		close;
+	setquest 99004;
+	A6Scratch = 0;
+	questinfo_refresh;
+	mes "[Scratch]";
+	mes callfunc("F_ScratchNext");
+	mes "^777777(They're in the southeast of the hall. Their pile is marked on your map.)^000000";
+	close;
+
+S_Done:
+	mes "[Scratch]";
+	mes "I've got it. I think I've got it. Put me down. Don't look!";
+	next;
+	callfunc "F_SideDone", 99004, "#UnmadeLegacy", 512, 250, "Room for Improvement";
+	callfunc "F_SkySidePay", 60728;
+	questinfo_refresh;
+	mes "^777777You look at the wall for a while. There's a lot of noise, and then there isn't.^000000";
+	mes "[Scratch]";
+	mes "Hello. ^777777He's holding his own hands.^000000 It says not to improve, on the label. ^0000FFI wonder who " +
+		"that was for.^000000";
+	next;
+	mes "[Scratch]";
+	mes "I'm going to live somewhere with other people in it. And I'm going to write to everybody. I've got " +
+		"^0000FFtwo hands^000000. I could write to two people at once!";
+	close;
+
+OnInit:
+	$@ScratchLook = 4;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(99004) == -1 && checkquest(90605) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99004) == 1 && A6Scratch == 4";
+	end;
+}
+
+function	script	F_ScratchWord	{
+	setarray .@word$, "second", "third", "fourth", "fifth";
+	return .@word$[getarg(0)];
+}
+
+// F_ScratchNext: what Scratch wants to see next.
+function	script	F_ScratchNext	{
+	return "A Scribble on its ^0000FF" + F_ScratchWord(A6Scratch) + " draft^000000! Stand still next to one for " +
+		$@ScratchLook + " seconds.";
+}
+
+// F_ScratchLooks: a second of the attached player carrying him.
+function	script	F_ScratchLooks	{
+	if (A6Scratch > 3 || $@DraftAt[0] != A6Scratch + 2 || !Hp)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@at = .@x * 1000 + .@y;
+	.@n = @ScratchAt == .@at ? getareaunits(BL_MOB, .@m$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, .@gids) : 0;
+	@ScratchAt = .@at;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != $@DraftFirst || .@mob[UMOB_HP] < .@mob[UMOB_MAXHP])
+			continue;
+		if (.@mob[UMOB_LEVEL] == getmonsterinfo($@DraftFirst, MOB_LV) + A6Scratch + 1)
+			break;
+	}
+	if (.@i >= .@n) {
+		@ScratchSeen = 0;
+		return;
+	}
+	if (++@ScratchSeen < $@ScratchLook) {
+		dispbottom "Scratch is looking: " + @ScratchSeen + " of " + $@ScratchLook + " seconds.", 0xCCCCCC;
+		return;
+	}
+	@ScratchSeen = 0;
+	A6Scratch++;
+	specialeffect2 EF_POTION_BERSERK;
+	setarray .@says$, "Arms! They just come out of the sides!", "It's got a face. Half of one. I'd be happy with half.",
+		"It's standing up. On purpose!", "Oh. Oh, it's holding something. I'm going to have so many things.";
+	dispbottom "Scratch : " + .@says$[A6Scratch - 1], 0xFFE070;
+	dispbottom A6Scratch < 4 ? "That's " + A6Scratch + " of 4. Next, a Scribble on its " + F_ScratchWord(A6Scratch) +
+		" draft." : "That's all four. Take him back to where his jar was.", 0x99DD77;
+	questinfo_refresh;
+	return;
+}
+
+//===== The Master Copy ======================================
+// It stands where the two bridges cross. $MasterDraft is the draft it's on, for everybody: one better each time it
+// falls, up to the fifth, and back to the first on Mondays. Each draft adds something to the fight, .Beats seconds
+// long: a crossed-out bridge on the first, two Carbon Copies on the second, a circle rubbed out around it on the third,
+// the other bridge as well on the fourth, and on the fifth it puts whoever's farthest away next to it, and hurries
+// below a quarter of its HP.
+-	script	MasterFight	-1,{
+OnInit:
+	.Map$ = "a6_draft";
+	.Mob = 31791;
+	.X = 180;
+	.Y = 178;
+	.Range = 18;
+	.Beats = 24;
+	.IdleFor = 60;
+	.Hp = getmonsterinfo(.Mob, MOB_MAXHP);
+	.Atk = getmonsterinfo(.Mob, MOB_ATKMIN);
+	setarray .Told$[1], "Master Copy : (It turns the page. Weapons slide off.)",
+		"Master Copy : (It turns the page. Magic slides off.)", "Master Copy : (It's lost its place. It's soft!)";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	if (!.At) {
+		// Untouched: it has whatever draft it's on by now. Its Max HP goes back when it comes back.
+		.@d = callfunc("F_MasterDraft");
+		if (.@mob[UMOB_MAXHP] != .Hp / 100 * (88 + 12 * .@d) || .Draft != .@d)
+			callsub S_Revise, .@d;
+		if (!.@mob[UMOB_TARGETID])
+			return;
+		.At = gettimetick(2);
+		mapannounce .Map$, "The Master Copy looks up from draft " + .Draft + ". You're not in it.", bc_map, 0xFFB366;
+	}
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X, .Y) > .Range + 2)
+		unitslide .Boss, .X, .Y;
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.@near) {
+		if (++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			unitslide .Boss, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (.@mob[UMOB_TOUCH] != .Touch) {
+		.Touch = .@mob[UMOB_TOUCH];
+		if (.Touch)
+			unittalk .Boss, .Told$[.Touch];
+	}
+	.@n = 1 + (.Draft == 5 && .@mob[UMOB_HP] < .@mob[UMOB_MAXHP] / 4 && gettimetick(2) % 2);
+	for (.@i = 0; .@i < .@n; .@i++)
+		callsub S_Beat, .@near;
+	return;
+
+S_Beat:
+	switch (.Beat++ % .Beats) {
+	case 2:
+		// The bridge that whoever's farthest away stands on
+		.@far = callfunc("F_Farthest", .Map$, .X, .Y, .Range);
+		if (!.@far)
+			break;
+		getmapxy .@m$, .@px, .@py, BL_PC, .@far;
+		.Down = distance(0, .@py, 0, .Y) > distance(.@px, 0, .X, 0);
+		callsub S_Mark;
+		unittalk .Boss, "Master Copy : (It holds up a pen, and shuts one eye.)";
+		break;
+	case 4:
+		callsub S_Cross;
+		break;
+	case 5:
+		if (.Draft < 4)
+			break;
+		.Down = !.Down;
+		callsub S_Mark;
+		break;
+	case 7:
+		if (.Draft >= 4)
+			callsub S_Cross;
+		break;
+	case 9:
+		if (.Draft < 2 || callfunc("F_BroodLeft", .Boss))
+			break;
+		callfunc "F_BroodCall", .Boss, .Map$, 31792, 2;
+		mapannounce .Map$, "Two carbon copies come away from it!", bc_map, 0xFFB366;
+		break;
+	case 14:
+		if (.Draft < 5)
+			break;
+		.@far = callfunc("F_Farthest", .Map$, .X, .Y, .Range);
+		if (!.@far)
+			break;
+		getunitdata .Boss, .@mob;
+		unitslide .@far, .@mob[UMOB_X] + 1, .@mob[UMOB_Y];
+		unittalk .Boss, "Master Copy : (It cuts you out, and sticks you back in next to it.)";
+		break;
+	case 15:
+		if (.Draft < 3)
+			break;
+		callfunc "F_BossHold", .Boss;
+		getunitdata .Boss, .@mob;
+		.RubX = .@mob[UMOB_X];
+		.RubY = .@mob[UMOB_Y];
+		for (.@i = 0; .@i < 4; .@i++) {
+			movenpc "#drring" + .@i, .RubX + (.@i % 2 ? 4 : -4), .RubY + (.@i / 2 ? 4 : -4);
+			specialeffect EF_LOCKON, AREA, "#drring" + .@i;
+		}
+		unittalk .Boss, "Master Copy : (It turns the pen around, and rubs. Get away from it!)";
+		break;
+	case 18:
+		if (!.RubX)
+			break;
+		callfunc "F_Burst", .Map$, .RubX, .RubY, 5, 45,
+			"It rubbed out everything around it, and you were there. Get 6 cells away when it turns the pen around!";
+		.RubX = 0;
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+		unitattack .Boss, getarg(0);
+	}
+	return;
+
+// S_Mark: marks the bridge it's going to cross out, the one that runs north and south if it's .Down.
+S_Mark:
+	for (.@i = 0; .@i < 7; .@i++)
+		specialeffect EF_LOCKON, AREA, "#dr" + (.Down ? "down" : "over") + .@i;
+	return;
+
+// S_Cross: it's crossed out. Whoever's within three cells of its middle is hit.
+S_Cross:
+	.@wide = .Down ? 3 : .Range;
+	.@high = .Down ? .Range : 3;
+	.@n = getareaunits(BL_PC, .Map$, .X - .@wide, .Y - .@high, .X + .@wide, .Y + .@high, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		callfunc "F_Struck", .@aids[.@i], 35, "It crossed out the bridge you were on. Step off the marks!";
+	return;
+
+// S_Revise <draft>
+S_Revise:
+	.Draft = getarg(0);
+	.@atk = .Atk / 100 * (92 + 8 * .Draft);
+	.@hp = .Hp / 100 * (88 + 12 * .Draft);
+	setunitdata .Boss, UMOB_HP, .@hp;	// before Max HP, as in DraftWork
+	setunitdata .Boss, UMOB_MAXHP, .@hp;
+	setunitdata .Boss, UMOB_ATKMIN, .@atk;
+	setunitdata .Boss, UMOB_ATKMAX, .@atk * 3 / 2;
+	setunitdata .Boss, UMOB_DROPRATE, 80 + 20 * .Draft;
+	setunitdata .Boss, UMOB_EXPRATE, 80 + 20 * .Draft;
+	setunitname .Boss, "Master Copy" + (.Draft > 1 ? " (" + .Draft + ")" : "");
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come.
+S_Rested:
+	.At = .Idle = .Beat = .Touch = .RubX = .Draft = 0;
+	if (!.Boss)
+		return;
+	callfunc "F_BroodLeft", .Boss, true;
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	return;
+}
+
+// F_MasterDraft: the draft it's on this week.
+function	script	F_MasterDraft	{
+	.@week = callfunc("F_CardBountyWeek");
+	if ($MasterWeek != .@week) {
+		$MasterWeek = .@week;
+		$MasterDraft = 1;
+	}
+	return $MasterDraft;
+}
+
+// F_MasterDown <account ids>, <count>: the Master Copy has fallen, so the next one's better.
+function	script	F_MasterDown	{
+	.@d = callfunc("F_MasterDraft");
+	copyarray .@aids, getarg(0), getarg(1);
+	for (.@i = 0; .@i < getarg(1); .@i++) {
+		attachrid .@aids[.@i];
+		if (checkweight(60738, .@d * 2))
+			getitem 60738, .@d * 2;
+	}
+	$MasterDraft = min(5, .@d + 1);
+	mapannounce "a6_draft", "The Master Copy is down. " + (.@d < 5 ? "The next one's on draft " + $MasterDraft + "." :
+		"That was its last draft, so the next one's no better and no worse."), bc_map, 0xFFE070;
+	return;
+}
+
+a6_draft,1,1,0	script	#drring0	HIDDEN_NPC,{
+	end;
+}
+a6_draft,1,1,0	duplicate(#drring0)	#drring1	HIDDEN_NPC
+a6_draft,1,1,0	duplicate(#drring0)	#drring2	HIDDEN_NPC
+a6_draft,1,1,0	duplicate(#drring0)	#drring3	HIDDEN_NPC
+a6_draft,180,163,0	duplicate(#drring0)	#drdown0	HIDDEN_NPC
+a6_draft,180,168,0	duplicate(#drring0)	#drdown1	HIDDEN_NPC
+a6_draft,180,173,0	duplicate(#drring0)	#drdown2	HIDDEN_NPC
+a6_draft,180,178,0	duplicate(#drring0)	#drdown3	HIDDEN_NPC
+a6_draft,180,183,0	duplicate(#drring0)	#drdown4	HIDDEN_NPC
+a6_draft,180,188,0	duplicate(#drring0)	#drdown5	HIDDEN_NPC
+a6_draft,180,193,0	duplicate(#drring0)	#drdown6	HIDDEN_NPC
+a6_draft,165,178,0	duplicate(#drring0)	#drover0	HIDDEN_NPC
+a6_draft,170,178,0	duplicate(#drring0)	#drover1	HIDDEN_NPC
+a6_draft,175,178,0	duplicate(#drring0)	#drover2	HIDDEN_NPC
+a6_draft,180,178,0	duplicate(#drring0)	#drover3	HIDDEN_NPC
+a6_draft,185,178,0	duplicate(#drring0)	#drover4	HIDDEN_NPC
+a6_draft,190,178,0	duplicate(#drring0)	#drover5	HIDDEN_NPC
+a6_draft,195,178,0	duplicate(#drring0)	#drover6	HIDDEN_NPC

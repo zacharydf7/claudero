@@ -96,6 +96,7 @@ AREAS = [
     (12, 'The Loose Roots', 'Loose End', ['a6_roots'], ('atk', None, 5)),
     (12, 'The Two Vales', 'Light Sleeper', ['a6_vale1', 'a6_vale2'], ('maxhp', None, 5)),
     (12, 'The Raising Ground', 'On the Crew', ['a6_ground'], ('matk', None, 5)),
+    (12, 'First Drafts', 'Fair Copy', ['a6_draft'], ('cast', None, 5)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

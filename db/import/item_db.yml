@@ -3004,6 +3004,23 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # First Drafts (npc/custom/first_drafts.txt, #276)
+  - Id: 60737
+    AegisName: Eraser_Crumb
+    Name: Eraser Crumb
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60738
+    AegisName: Fair_Page
+    Name: Fair Page
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -11388,6 +11405,99 @@ Body:
       bonus bAtkRate,6;
       bonus bMatkRate,6;
       bonus bDelayrate,-5;
+  - Id: 63383
+    AegisName: Scribble_Card
+    Name: Scribble Card
+    Type: Card
+    Buy: 81600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus bMaxSPrate,6;
+  - Id: 63384
+    AegisName: Doodle_Card
+    Name: Doodle Card
+    Type: Card
+    Buy: 82000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAllStats,2;
+      bonus bFlee,10;
+  - Id: 63385
+    AegisName: Ditto_Card
+    Name: Ditto Card
+    Type: Card
+    Buy: 82400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      bonus2 bSubEle,Ele_Neutral,5;
+  - Id: 63386
+    AegisName: Footnote_Card
+    Name: Footnote Card
+    Type: Card
+    Buy: 82800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMatkRate,4;
+      bonus bVariableCastrate,-8;
+  - Id: 63387
+    AegisName: Tangle_Card
+    Name: Tangle Card
+    Type: Card
+    Buy: 83200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubSize,Size_Large,10;
+      bonus bMaxHPrate,3;
+  - Id: 63388
+    AegisName: Crossed_Out_Card
+    Name: Crossed Out Card
+    Type: Card
+    Buy: 83600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bCritAtkRate,8;
+      bonus bCritical,5;
+  - Id: 63389
+    AegisName: Master_Copy_Card
+    Name: Master Copy Card
+    Type: Card
+    Buy: 84000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAllStats,4;
+      bonus bAtkRate,3;
+      bonus bMatkRate,3;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -109603,6 +109713,113 @@ Body:
       bonus bAtkRate,7;
       bonus bMatkRate,7;
       bonus bDelayrate,-6;
+  - Id: 73383
+    AegisName: Foil_Scribble_Card
+    Name: Foil Scribble Card
+    Original: Scribble_Card
+    Type: Card
+    Buy: 81600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,7;
+      bonus bMaxSPrate,7;
+  - Id: 73384
+    AegisName: Foil_Doodle_Card
+    Name: Foil Doodle Card
+    Original: Doodle_Card
+    Type: Card
+    Buy: 82000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,3;
+      bonus bFlee,12;
+  - Id: 73385
+    AegisName: Foil_Ditto_Card
+    Name: Foil Ditto Card
+    Original: Ditto_Card
+    Type: Card
+    Buy: 82400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      bonus2 bSubEle,Ele_Neutral,6;
+  - Id: 73386
+    AegisName: Foil_Footnote_Card
+    Name: Foil Footnote Card
+    Original: Footnote_Card
+    Type: Card
+    Buy: 82800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMatkRate,5;
+      bonus bVariableCastrate,-8;
+  - Id: 73387
+    AegisName: Foil_Tangle_Card
+    Name: Foil Tangle Card
+    Original: Tangle_Card
+    Type: Card
+    Buy: 83200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubSize,Size_Large,12;
+      bonus bMaxHPrate,4;
+  - Id: 73388
+    AegisName: Foil_Crossed_Out_Card
+    Name: Foil Crossed Out Card
+    Original: Crossed_Out_Card
+    Type: Card
+    Buy: 83600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bCritAtkRate,9;
+      bonus bCritical,6;
+  - Id: 73389
+    AegisName: Foil_Master_Copy_Card
+    Name: Foil Master Copy Card
+    Original: Master_Copy_Card
+    Type: Card
+    Buy: 84000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,5;
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -125418,6 +125635,97 @@ Body:
     Script: |
       bonus bMatkRate,7;
       bonus2 bIgnoreMResRaceRate,RC_All,7;
+  - Id: 83383
+    AegisName: Elite_Scribble_Card
+    Name: Elite Scribble Card
+    Original: Scribble_Card
+    Type: Card
+    Buy: 81600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bMaxSPrate,8;
+  - Id: 83384
+    AegisName: Elite_Doodle_Card
+    Name: Elite Doodle Card
+    Original: Doodle_Card
+    Type: Card
+    Buy: 82000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,4;
+      bonus bFlee,14;
+  - Id: 83385
+    AegisName: Elite_Ditto_Card
+    Name: Elite Ditto Card
+    Original: Ditto_Card
+    Type: Card
+    Buy: 82400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      bonus2 bSubEle,Ele_Neutral,7;
+  - Id: 83386
+    AegisName: Elite_Footnote_Card
+    Name: Elite Footnote Card
+    Original: Footnote_Card
+    Type: Card
+    Buy: 82800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatkRate,6;
+      bonus bVariableCastrate,-8;
+  - Id: 83387
+    AegisName: Elite_Tangle_Card
+    Name: Elite Tangle Card
+    Original: Tangle_Card
+    Type: Card
+    Buy: 83200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubSize,Size_Large,14;
+      bonus bMaxHPrate,5;
+  - Id: 83388
+    AegisName: Elite_Crossed_Out_Card
+    Name: Elite Crossed Out Card
+    Original: Crossed_Out_Card
+    Type: Card
+    Buy: 83600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bCritAtkRate,11;
+      bonus bCritical,7;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -129354,6 +129662,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 73;
+  - Id: 62124
+    AegisName: Album_FirstDrafts
+    Name: First Drafts Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 74;
   # End of card albums.
 
 

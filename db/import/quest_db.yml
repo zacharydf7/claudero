@@ -1093,12 +1093,16 @@ Body:
     Title: "What Nobody Finished: Dan"
   - Id: 90605
     Title: "What Nobody Finished: Half a Plan"
+  - Id: 90606
+    Title: "What Nobody Finished: The Eraser"
   - Id: 99001
     Title: Something in Here
   - Id: 99002
     Title: Spot the Difference
   - Id: 99003
     Title: The Blank Half
+  - Id: 99004
+    Title: Room for Improvement
   - Id: 99005
     Title: "Wanted: Elites"
   - Id: 90101
@@ -1396,6 +1400,8 @@ Body:
     Title: "Dan: The Third Stone"
   - Id: 97071
     Title: "Half: Four Things"
+  - Id: 97072
+    Title: "The Eraser: Five Notes"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

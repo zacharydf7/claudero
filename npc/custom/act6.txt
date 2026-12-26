@@ -1,8 +1,8 @@
 //===== The Unmade ===========================================
 //= The region for fourth classes (levels 200 to 215, #276): what the Allfather started and never finished, beside the
 //= world. The hole in the Forge's Heart (forges_heart.txt) leads to its hub, Selvage. Here are the hub's services, the
-//= warps, waypoints and spawns; the maps' own scripts are in loose_roots.txt, two_vales.txt and
-//= raising_ground.txt.
+//= warps, waypoints and spawns; the maps' own scripts are in loose_roots.txt, two_vales.txt,
+//= raising_ground.txt and first_drafts.txt.
 //============================================================
 a6_camp	mapflag	town
 a6_camp	mapflag	autotrade
@@ -12,6 +12,7 @@ a6_roots	mapflag	loadevent
 a6_vale1	mapflag	loadevent
 a6_vale2	mapflag	loadevent
 a6_ground	mapflag	loadevent
+a6_draft	mapflag	loadevent
 
 //===== The Loose Roots ======================================
 // Levels 200 to 205: three bundles of root over nothing, between the ledge you come in on and the one where Stitchbeak
@@ -447,21 +448,202 @@ a6_ground,89,51,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,122,177,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,164,181,0,0	boss_monster	Overseer	31782,1,3600000
 
+//===== First Drafts =========================================
+// Levels 210 to 214: a round hall in five fifths, each with one kind and its pile: Scribbles in the southeast, Doodles
+// in the east, Dittos in the north, Footnotes in the west and Tangles in the southwest. Crossed Outs are everywhere.
+// Nothing spawns where you arrive, at the piles, or where the bridges cross, which is the Master Copy's.
+a6_draft,264,82,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,186,128,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,248,150,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,216,78,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,294,134,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,258,118,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,218,108,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,214,144,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,190,86,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,186,150,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,272,142,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,242,74,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,284,114,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,236,90,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,232,124,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,234,142,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,214,130,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,244,108,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,274,102,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,272,122,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,230,66,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,236,154,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,246,124,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,204,88,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,186,138,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,284,126,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,284,254,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,286,150,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,208,176,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,224,230,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,282,202,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,248,162,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,248,200,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,254,262,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,298,176,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,218,200,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,304,198,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,290,232,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,246,222,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,268,170,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,226,180,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,264,224,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,244,178,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,248,240,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,258,186,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,232,196,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,306,162,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,258,276,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,300,150,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,298,210,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,276,182,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,274,154,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,164,256,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,246,282,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,112,286,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,208,236,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,150,296,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,210,274,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,158,222,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,220,302,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,140,262,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,182,214,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,184,236,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,172,276,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,142,242,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,202,218,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,216,258,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,188,252,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,194,274,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,230,282,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,126,264,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,234,296,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,154,270,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,158,236,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,170,224,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,138,298,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,152,256,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,220,246,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,110,204,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,98,274,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,52,176,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,96,158,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,60,214,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,146,176,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,108,240,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,146,208,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,56,148,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,70,242,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,76,186,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,120,166,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,136,230,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,92,218,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,94,180,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,54,194,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,118,222,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,74,166,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,100,256,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,76,218,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,130,180,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,124,206,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,64,124,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,174,122,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,118,140,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,112,70,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,174,78,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,118,106,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,148,150,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,84,94,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,144,114,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,88,126,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,136,84,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,172,100,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,174,142,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,154,90,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,96,142,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,126,122,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,106,92,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,74,138,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,142,96,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,82,114,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,106,106,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,148,126,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,108,118,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,160,112,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,112,130,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,140,140,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,244,178,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,52,176,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,220,302,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,230,66,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,112,286,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,112,70,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,146,176,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,284,254,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,308,176,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,184,236,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,172,100,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,246,124,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,106,228,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,64,124,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,168,286,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,236,228,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,126,122,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,96,170,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,294,134,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,186,150,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,60,214,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,148,232,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,208,108,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,298,210,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,264,82,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,212,188,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,74,252,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,216,258,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,254,262,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,84,94,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,140,288,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,264,224,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,98,132,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,276,182,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,214,144,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,148,150,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,140,262,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,86,198,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,248,150,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,142,96,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,100,256,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,134,208,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,164,124,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,110,204,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,120,166,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,236,90,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,56,148,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,272,122,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,180,178,0,0	boss_monster	Master Copy	31791,1,3600000
+
 //===== Areas ================================================
 // The Unmade's areas and waypoints, for the area banners and waypoints in acts.txt, where it's act 6.
 -	script	The Unmade	-1,{
 	end;
 
 OnInit:
-	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground";
-	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale", "The Raising Ground";
-	setarray $@A6MinLevel, 0, 200, 205, 206, 208;
-	setarray $@A6MaxLevel, 0, 205, 208, 210, 212;
+	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft";
+	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale", "The Raising Ground",
+		"First Drafts";
+	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210;
+	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214;
 	// Every area opens for a character with Outward (forges_heart.txt).
-	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601;
-	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground";
-	setarray $@A6WaypointX, 80, 63, 155, 155, 37;
-	setarray $@A6WaypointY, 74, 284, 25, 25, 208;
+	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601;
+	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft";
+	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132;
+	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65;
 	end;
 }
 
@@ -472,11 +654,12 @@ a6_roots,66,284,4	duplicate(Waypoint)	Waypoint#501	1_JOURNEY_STONE_D,3,3
 a6_vale1,160,28,4	duplicate(Waypoint)	Waypoint#502	1_JOURNEY_STONE_D,3,3
 a6_vale2,160,28,4	duplicate(Waypoint)	Waypoint#503	1_JOURNEY_STONE_D,3,3
 a6_ground,41,213,4	duplicate(Waypoint)	Waypoint#504	1_JOURNEY_STONE_D,3,3
+a6_draft,139,68,4	duplicate(Waypoint)	Waypoint#505	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // South of Selvage, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots, and from
-// their southeast, the Day Vale, which leads on to the Raising Ground in its northwest. The seams between the vales are
-// in two_vales.txt.
+// their southeast, the Day Vale, which leads on to the Raising Ground in its northwest, and that to First Drafts
+// through the tunnel in its northeast. The seams between the vales are in two_vales.txt.
 a6_camp,80,27,0	warp	a6_camp_heart	3,1,a5_heart,168,21
 a6_camp,80,137,0	warp	a6_camp_roots	3,1,a6_roots,60,286
 a6_roots,60,293,0	warp	a6_roots_camp	2,1,a6_camp,80,131
@@ -484,6 +667,8 @@ a6_roots,262,64,0	warp	a6_roots_vale1	1,1,a6_vale1,155,25
 a6_vale1,152,19,0	warp	a6_vale1_roots	1,1,a6_roots,256,58
 a6_vale1,24,377,0	warp	a6_vale1_ground	1,1,a6_ground,37,208
 a6_ground,29,208,0	warp	a6_ground_vale1	1,1,a6_vale1,24,371
+a6_ground,303,345,0	warp	a6_ground_draft	1,1,a6_draft,132,65
+a6_draft,132,57,0	warp	a6_draft_ground	1,1,a6_ground,303,335
 
 //===== Selvage ==============================================
 // A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine

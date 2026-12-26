@@ -4213,4 +4213,8 @@ a6_ground.rsw#rockrdg2.rsw#
 a6_ground.gat#rockrdg2.gat#
 a6_ground.gnd#rockrdg2.gnd#
 유저인터페이스\map\a6_ground.bmp#유저인터페이스\map\rockrdg2.bmp#
+a6_draft.rsw#bl_depth1.rsw#
+a6_draft.gat#bl_depth1.gat#
+a6_draft.gnd#bl_depth1.gnd#
+유저인터페이스\map\a6_draft.bmp#유저인터페이스\map\bl_depth1.bmp#
 // --- End of custom maps ---

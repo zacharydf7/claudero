@@ -70,7 +70,7 @@ class RaisingGroundTests(unittest.TestCase):
                 yaml.safe_load((ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))['Body']}
         self.assertEqual([foe for foe in FOES if not mobs[foe].get('Unfinished')], [])
         [high] = re.findall(r'UMOB_MOBID\] > (\d+)', ROOTS)
-        self.assertEqual(int(high), FOES[-1])
+        self.assertGreaterEqual(int(high), FOES[-1])
         self.assertIn(f'.@mob[UMOB_MOBID] < {FOES[0]} || .@mob[UMOB_MOBID] > {FOES[-2]}', SITES)
         self.assertEqual(number('.Mob', FIGHT), FOES[-1])
         self.assertIn('"F_GroundKill"', HOOKS)

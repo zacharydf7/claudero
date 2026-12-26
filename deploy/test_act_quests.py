@@ -39,12 +39,11 @@ class ActQuestTests(unittest.TestCase):
         self.assertEqual({name for name, files in scripts.items() if len(files) > 1}, shared)
 
     def test_act_progress_should_count_every_side_quest_when_given_quest_db(self):
-        gaps = {6: 1}    # .Gap: the side quests an act's later maps will bring, below the bounty's number
         for act, count in enumerate(table('Side'), 1):
             ids = acts_build.side_ids(act)
             found = sorted(i for i in self.ids if i in ids)
             self.assertEqual(len(found), count)
-            self.assertEqual(found[-1], ids[count + gaps.get(act, 0) - 1])
+            self.assertEqual(found[-1], ids[count - 1])
 
 
 if __name__ == '__main__':

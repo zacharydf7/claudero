@@ -1009,6 +1009,9 @@ to the next, so a new player always knows where to go and never has to look up a
   and three make one the crew's; three of the players' make it theirs for ten minutes. What stands on a site works through
   first touch where it can: a crossbow softens (F_Soften), a screen hardens. In Topping Out (TopWork), a carrier's stone
   goes to whoever kills it (F_GroundKill). What an account answered in The Blank Half stands in Selvage (#A6Blank).
+- First Drafts (#276, first_drafts.txt) keeps a draft for each of its five kinds ($@DraftAt), raised by kills
+  (F_DraftKill). DraftWork gives every unhurt creature of the kind its draft's level, HP, ATK, rates and look, since a
+  respawn sets HP, ATK and rates back but not the level and look. The Master Copy's draft ($MasterDraft) is saved, one for everybody.
 - Every act map but Selvage is a clone of an official map with its own name, monsters and NPCs, so official content stays
   where it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

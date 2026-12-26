@@ -1,8 +1,8 @@
 # The Unmade
 
 Beyond the world's edge there's more of it, and nobody ever finished it. This is where fourth classes hunt from level
-200. Its camp, Selvage, and its first three areas, the Loose Roots, the Two Vales and the Raising Ground, are open now.
-More maps come in later updates, up to level 215.
+200. Its camp, Selvage, and its first four areas, the Loose Roots, the Two Vales, the Raising Ground and First Drafts,
+are open now. More comes in later updates, up to level 215.
 
 You get in from [the Forge's Heart](/guide/forge). Nib sits by the hole she found there, at 170, 18, and once you're
 level 200 and a [fourth class](/guide/fourth), she has found another one. Taking **Outward** from her opens it for that
@@ -140,18 +140,44 @@ He stands in the west, and comes back an hour after he falls. He starts with 150
 
 He always drops a Plumb Bob, which is for the Hatter and for Tally.
 
+## First Drafts
+
+Levels 210 to 214, through the tunnel in the northeast of the Raising Ground. It's a round hall, split into fifths. Each has one
+kind of creature and a pile of drafts, and everything attacks on sight.
+
+- **Drafts:** after every 12 of a kind you defeat, that kind moves to its next draft: a level higher, tougher and worth
+  more. The fifth draft is the **fair copies**, which give three times the EXP and twice the drops. After 15 of those it
+  starts over.
+- **Slipping:** if nobody defeats one for 3 minutes, the kind goes back a draft.
+- **The piles** are on your map, in the color of the draft: gray, blue, green, yellow, then pink. At a pile, 20 Eraser
+  Crumbs mark its kind up a draft, and rubbing it all out is free.
+- **Fair Pages** come from fair copies and the boss. After the story's fifth part, Margin by the entrance gives 2 Selvage
+  Tempering Stones for 10, and for 60 she copies an Unmade card that you bring her.
+
+### The Master Copy
+
+It stands where the two bridges cross, and comes back an hour after it falls. It starts with 150 RES and MRES, and hardens
+every 15 seconds like Stitchbeak.
+
+- **It has drafts, too,** the same for everybody. Each time it falls it comes back on the next one, up to the fifth, with
+  more HP, more pages and one more move. On Mondays it's back to the first.
+- **It crosses out a bridge.** Step onto the other one. From the fourth draft on, it crosses out both, one after the other.
+- **It turns its pen around** from the third draft on, and rubs out everything within 5 cells. Get away from it.
+
 ## Quests
 
 1. **Outward** (Nib, then Embla): learn what first touch does.
-2. **What Nobody Finished,** the story (Embla). Its first four parts are **The Edge**, **Half**, **Dan**
-   and **Half a Plan**.
+2. **What Nobody Finished,** the story (Embla). Its first five parts are **The Edge**, **Half**, **Dan**,
+   **Half a Plan** and **The Eraser**.
 3. **Something in Here** (an egg by the way into the Loose Roots, once you've finished Outward): carry it somewhere and
    see what comes out.
 4. **Spot the Difference** (Embla, once you've finished Half): find twelve things that each appear in only one
    of the two vales.
 5. **The Blank Half** (Tally, on the Raising Ground, once you've finished Half a Plan): answer three questions, and see
    what gets built.
-6. **Wanted: Elites** (Selvage's Bounty Board).
+6. **Room for Improvement** (a worm in a jar in First Drafts, once you've finished Half a Plan): show him how the others
+   get arms.
+7. **Wanted: Elites** (Selvage's Bounty Board).
 
-The walkthroughs of [Selvage and the Loose Roots](/wiki/unmade), [the Two Vales](/wiki/vales) and [the Raising
-Ground](/wiki/ground) take you through all of them.
+The walkthroughs of [Selvage and the Loose Roots](/wiki/unmade), [the Two Vales](/wiki/vales), [the Raising
+Ground](/wiki/ground) and [First Drafts](/wiki/drafts) take you through all of them.

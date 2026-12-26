@@ -2449,6 +2449,13 @@ QuestInfoList[90605] = {
 	},
 	Summary = "The Raising Ground"
 }
+QuestInfoList[90606] = {
+	Title = "What Nobody Finished: The Eraser",
+	Description = {
+		"Something is eating holes in what was finished. Follow the crumbs through the tunnel in the northeast of the Raising Ground, and talk to Margin, just inside First Drafts. There is a note at the bottom of each of the five piles of drafts, marked on your map, and you can only read it while the kind around that pile is on its third draft or later. Then tell Margin what the notes say."
+	},
+	Summary = "First Drafts"
+}
 QuestInfoList[99001] = {
 	Title = "Something in Here",
 	Description = {
@@ -2469,6 +2476,13 @@ QuestInfoList[99003] = {
 		"Tell the crew what to put on the blank half of the plan. The crane, the cart of stone and the signpost each have a question, and want 10 Cut Stones and 5 Loose Nails to go with the answer. They're marked on your map. Hodmen always carry a Cut Stone. There's no wrong answer. Then go back to Tally."
 	},
 	Summary = "The Raising Ground"
+}
+QuestInfoList[99004] = {
+	Title = "Room for Improvement",
+	Description = {
+		"Scratch is a worm in a jar, and he wants to see how the others get arms. With him in your pocket, stand still for 4 seconds within 3 cells of a Scribble that nobody has hurt: first on its second draft, then on its third, its fourth and its fifth. They live in the southeast of First Drafts, and the pile there says what draft they are on. Then take him back to where his jar was."
+	},
+	Summary = "First Drafts"
 }
 QuestInfoList[99005] = {
 	Title = "Wanted: Elites",
@@ -3215,6 +3229,13 @@ QuestInfoList[97071] = {
 		"A lamp on a hook. It's been trimmed and filled, and the glass is clean. It's never dark here. A door, leaning on a rock. There are two names scratched on it. One says HALF. The other one's lower down, and neater, and somebody has painted over it from this side. A glove, folded up small. It's for the left hand. A letter, in Half's handwriting: \"To whoever keeps moving my chair back. Thank you. I never remember where I\" And there it stops."
 	},
 	Summary = "The Day Vale"
+}
+QuestInfoList[97072] = {
+	Title = "The Eraser: Five Notes",
+	Description = {
+		"The notes at the bottom of the piles in First Drafts, in order, counterclockwise from the southeast. Southeast: \"Another bad one. I put it on the floor, and it was gone in the morning. How very handy.\" East: \"It only takes what I've crossed out. I've been leaving a bit extra. It looks hungry.\" North: \"It's bigger. I don't think I'll make one of those again.\" West: \"I've finished! It's all done, and it's good. I've nothing left to throw away. I'd better tell it.\" Southwest: \"I didn't tell it.\" Margin wants to know what is doing the eating, and why."
+	},
+	Summary = "First Drafts"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

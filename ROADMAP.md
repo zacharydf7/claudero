@@ -41,8 +41,10 @@ item on the board.
   hardens against, with six monsters, a boss, three quests, two dishes and the seventh re-forging step. Then the
   Two Vales, one valley by day and at dusk, where what falls in one leaves a soft copy in the other, with eight monsters,
   a boss with a body in each, three quests and a hat. Then the Raising Ground, where whoever brings three stones to a
-  site decides what goes up, with six monsters, a boss who builds, a race, two quests and a hat. The dungeon below comes
-  next, then its uniques, instances and Waystones past Tier 25.
+  site decides what goes up, with six monsters, a boss who builds, a race, two quests and a hat. Then First Drafts, a hall
+  where five kinds of monster come back a draft better the more of them fall, with a boss who does the same from fight to
+  fight, two quests and pages that copy a card. The Gnawed Heart below comes next, then the region's uniques, instances
+  and Waystones past Tier 25.
 
 ## Next
 

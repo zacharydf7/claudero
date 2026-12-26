@@ -21,6 +21,8 @@ your answers builds and the chests stay hidden until you click.
 1. Cross the Day Vale in [the Two Vales](/wiki/vales) to its northwest corner, and leave at 24, 377.
 2. Touch the Waypoint at 41, 213.
 
+The tunnel in the northeast, at 303, 345, goes on to [First Drafts](/wiki/drafts).
+
 ## The six sites
 
 Your map marks all six, and the color says whose each one is: white is open, red works for the crew, and green works for you.
@@ -171,6 +173,6 @@ He always drops a Plumb Bob. For 25 Loose Nails, his gravestone calls him back.
 There are two chests. Each moves between its spots at midnight, and fills again. They take a Gold Key.
 
 :::spoiler The Raising Ground's chests
-- **The first:** At 353, 155, at 42, 89, at 145, 267 or at 237, 56.
-- **The second:** At 295, 326, at 310, 231 or at 307, 105.
+- **The first:** At 354, 135, at 42, 89, at 145, 267 or at 306, 316.
+- **The second:** At 313, 207, at 312, 91 or at 305, 151.
 :::

@@ -451,3 +451,4 @@ a6_camp
 a6_vale1
 a6_vale2
 a6_ground
+a6_draft

@@ -1765,3 +1765,19 @@ Body:
     Sprite: 4_EP20_DEVICE_BLACK
   - Mob: A6_FIELD_KILN
     Sprite: 4_BONFIRE
+  - Mob: A6_SCRIBBLE
+    Sprite: EP19_RGAN_A
+  - Mob: A6_DOODLE
+    Sprite: EP20_ICEEGG
+  - Mob: A6_DITTO
+    Sprite: EP21_YORDOS_B
+  - Mob: A6_FOOTNOTE
+    Sprite: EP20_RGAN_HEALER
+  - Mob: A6_TANGLE
+    Sprite: EP19_WASTED_RGAN_A
+  - Mob: A6_CROSSED_OUT
+    Sprite: EP21_YORMI_A
+  - Mob: A6_MASTER_COPY
+    Sprite: EP19_MD_JUNCEA
+  - Mob: A6_CARBON_COPY
+    Sprite: EP19_MD_JUNCEA

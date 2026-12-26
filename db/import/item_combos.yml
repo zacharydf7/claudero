@@ -1519,3 +1519,11 @@ Body:
       bonus bRes,40;
       bonus bMRes,40;
       bonus bMaxHPrate,5;
+  - Combos:
+      - Combo:
+          - Scribble_Card
+          - Doodle_Card
+          - Ditto_Card
+    Script: |
+      bonus bAllStats,3;
+      bonus bDelayrate,-4;

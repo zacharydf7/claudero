@@ -27255,6 +27255,320 @@ Body:
       IgnoreMisc: true
       IgnoreRanged: true
       KnockBackImmune: true
+  # First Drafts' (npc/custom/first_drafts.txt, #276), level 210 to 214. Five kinds come back a little better the more of
+  # them fall: the script gives them their draft's level, HP, ATK and look, up to four levels over these. Crossed Out never
+  # gets a second draft. The Master Copy, with its Carbon Copies, does the same from one fight to the next, until Monday.
+  - Id: 31785
+    AegisName: A6_SCRIBBLE
+    Name: Scribble
+    Level: 210
+    Hp: 3600000
+    BaseExp: 190000
+    JobExp: 245100
+    Attack: 4900
+    Attack2: 450
+    Defense: 630
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 222
+    Agi: 220
+    Vit: 132
+    Int: 84
+    Dex: 262
+    Luk: 102
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Eraser_Crumb
+        Rate: 3000
+      - Item: Scribble_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31786
+    AegisName: A6_DOODLE
+    Name: Doodle
+    Level: 210
+    Hp: 3900000
+    BaseExp: 205000
+    JobExp: 264450
+    Attack: 5000
+    Attack2: 460
+    Defense: 640
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 206
+    Agi: 220
+    Vit: 130
+    Int: 95
+    Dex: 262
+    Luk: 95
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Eraser_Crumb
+        Rate: 3000
+      - Item: Doodle_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31787
+    AegisName: A6_DITTO
+    Name: Ditto
+    Level: 211
+    Hp: 5600000
+    BaseExp: 290000
+    JobExp: 374100
+    Attack: 5500
+    Attack2: 430
+    Defense: 760
+    MagicDefense: 10
+    Resistance: 100
+    MagicResistance: 100
+    Str: 252
+    Agi: 120
+    Vit: 186
+    Int: 68
+    Dex: 262
+    Luk: 72
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1500
+    AttackMotion: 1000
+    ClientAttackMotion: 720
+    DamageMotion: 480
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Eraser_Crumb
+        Rate: 3000
+      - Item: Ditto_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31788
+    AegisName: A6_FOOTNOTE
+    Name: Footnote
+    Level: 212
+    Hp: 4000000
+    BaseExp: 225000
+    JobExp: 290250
+    Attack: 4700
+    Attack2: 2000
+    Defense: 600
+    MagicDefense: 24
+    Resistance: 100
+    MagicResistance: 100
+    Str: 168
+    Agi: 220
+    Vit: 116
+    Int: 212
+    Dex: 262
+    Luk: 98
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Dragon
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Unfinished: true
+    Ai: 05
+    Drops:
+      - Item: Eraser_Crumb
+        Rate: 3000
+      - Item: Footnote_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31789
+    AegisName: A6_TANGLE
+    Name: Tangle
+    Level: 213
+    Hp: 5400000
+    BaseExp: 285000
+    JobExp: 367650
+    Attack: 5400
+    Attack2: 520
+    Defense: 690
+    MagicDefense: 16
+    Resistance: 100
+    MagicResistance: 100
+    Str: 206
+    Agi: 220
+    Vit: 130
+    Int: 95
+    Dex: 262
+    Luk: 95
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Eraser_Crumb
+        Rate: 3000
+      - Item: Tangle_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31790
+    AegisName: A6_CROSSED_OUT
+    Name: Crossed Out
+    Level: 211
+    Hp: 4300000
+    BaseExp: 220000
+    JobExp: 283800
+    Attack: 5100
+    Attack2: 460
+    Defense: 650
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 206
+    Agi: 220
+    Vit: 130
+    Int: 95
+    Dex: 262
+    Luk: 95
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 130
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Eraser_Crumb
+        Rate: 5000
+      - Item: Crossed_Out_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31791
+    AegisName: A6_MASTER_COPY
+    Name: Master Copy
+    Level: 212
+    Hp: 290000000
+    BaseExp: 1800000
+    JobExp: 2322000
+    Attack: 6000
+    Attack2: 2300
+    Defense: 680
+    MagicDefense: 34
+    Resistance: 150
+    MagicResistance: 150
+    Str: 268
+    Agi: 190
+    Vit: 198
+    Int: 192
+    Dex: 254
+    Luk: 118
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Angel
+    Element: Neutral
+    ElementLevel: 4
+    WalkSpeed: 160
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Unfinished: true
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Fair_Page
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Master_Copy_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31792
+    AegisName: A6_CARBON_COPY
+    Name: Carbon Copy
+    Level: 212
+    Hp: 9000000
+    Attack: 4500
+    Attack2: 1200
+    Defense: 600
+    MagicDefense: 20
+    Resistance: 100
+    MagicResistance: 100
+    Str: 206
+    Agi: 200
+    Vit: 130
+    Int: 95
+    Dex: 254
+    Luk: 95
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Angel
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Unfinished: true
+    Ai: 13
   # The client's looks for those, and for the egg nobody has touched yet: their official entries are empty in db/re.
   - Id: 21522
     AegisName: EP19_CALMARING
@@ -27367,6 +27681,106 @@ Body:
   - Id: 22363
     AegisName: EP21_B_YORTUS_A
     Name: Yortus Bishop
+    Level: 200
+  - Id: 21526
+    AegisName: EP19_RGAN_A
+    Name: Primitive Rgan
+    Level: 200
+  - Id: 21527
+    AegisName: EP19_RGAN_B
+    Name: Lowest Rgan
+    Level: 200
+  - Id: 21528
+    AegisName: EP19_RGAN_C
+    Name: Lesser Rgan
+    Level: 200
+  - Id: 21529
+    AegisName: EP19_RGAN_D
+    Name: Advanced Rgan
+    Level: 200
+  - Id: 21530
+    AegisName: EP19_RGAN_E
+    Name: Intermediate Rgan
+    Level: 200
+  - Id: 21532
+    AegisName: EP19_MD_JUNCEA
+    Name: Simulation Juncea
+    Level: 200
+  - Id: 21534
+    AegisName: EP19_MD_RGAN_E
+    Name: Modified Lesser Rgan
+    Level: 200
+  - Id: 21535
+    AegisName: EP19_MD_RGAN_D
+    Name: Modified Advanced Rgan
+    Level: 200
+  - Id: 21538
+    AegisName: EP19_WASTED_RGAN_A
+    Name: Wasted Primitive Rgan
+    Level: 200
+  - Id: 21539
+    AegisName: EP19_WASTED_RGAN_C
+    Name: Wasted Intermediate Rgan
+    Level: 200
+  - Id: 21974
+    AegisName: EP20_FAKE_IWIN_SN
+    Name: Suspicious Iwin
+    Level: 200
+  - Id: 21975
+    AegisName: EP20_FAKE_IWIN_SY
+    Name: Suspicious Iwin Captain
+    Level: 200
+  - Id: 21984
+    AegisName: EP20_ICEEGG
+    Name: "Icewind's Egg"
+    Level: 200
+  - Id: 21985
+    AegisName: EP20_RGAN_WARLOCK
+    Name: Superior Rgan Shaman
+    Level: 200
+  - Id: 21986
+    AegisName: EP20_RGAN_HEALER
+    Name: Superior Rgan Healer
+    Level: 200
+  - Id: 21987
+    AegisName: EP20_JORGAN_WARLOCK
+    Name: Jormungandr Shaman
+    Level: 200
+  - Id: 21988
+    AegisName: EP20_JORGAN_HEALER
+    Name: Jormungandr Healer
+    Level: 200
+  - Id: 21989
+    AegisName: EP20_JORGAN_GUARDIAN
+    Name: Sanctuary Guardian
+    Level: 200
+  - Id: 21990
+    AegisName: EP20_JORGAN_CLEANER
+    Name: Sanctuary Cleaner
+    Level: 200
+  - Id: 22353
+    AegisName: EP21_YORMI_A
+    Name: Yormi
+    Level: 200
+  - Id: 22355
+    AegisName: EP21_YORDOS_A
+    Name: Yordos Investigator
+    Level: 200
+  - Id: 22356
+    AegisName: EP21_YORDOS_B
+    Name: Yordos Judge
+    Level: 200
+  - Id: 22357
+    AegisName: EP21_YORDOS_C
+    Name: Yordos Executor
+    Level: 200
+  - Id: 22360
+    AegisName: EP21_YORTUS_A
+    Name: Yortus Warlock
+    Level: 200
+  - Id: 22361
+    AegisName: EP21_YORTUS_B
+    Name: Yortus Bailiff
     Level: 200
   - Id: 23060
     AegisName: EP20_ARMOERDCOPO

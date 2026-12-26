@@ -190680,7 +190680,7 @@
      "refine": 10,
      "step": 7,
      "cards": [
-      63369
+      63388
      ],
      "options": [
       {
@@ -190786,7 +190786,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -190814,11 +190814,11 @@
   },
   "power": {
    "skill": "DK_STORMSLASH",
-   "damage": 3419233,
+   "damage": 3558474,
    "seconds": 0.62,
-   "dps": 8767264,
-   "ehp": 175662,
-   "hitTaken": 4.5,
+   "dps": 9124292,
+   "ehp": 178273,
+   "hitTaken": 4.4,
    "layers": {
     "race": 112,
     "size": 0,
@@ -190827,7 +190827,7 @@
     "skill": 168,
     "atkRate": 0,
     "range": 56,
-    "critDamage": 0,
+    "critDamage": 8,
     "patk": 0,
     "magicRace": 0,
     "magicSize": 0,
@@ -191295,7 +191295,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63384
      ],
      "options": [
       {
@@ -191314,7 +191314,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63384
      ],
      "options": [
       {
@@ -191360,10 +191360,10 @@
   },
   "power": {
    "skill": "IG_IMPERIAL_CROSS",
-   "damage": 2895013,
+   "damage": 2921769,
    "seconds": 0.8,
-   "dps": 7237532,
-   "ehp": 630000,
+   "dps": 7304423,
+   "ehp": 641038,
    "hitTaken": 1.2,
    "layers": {
     "race": 112,
@@ -191379,7 +191379,7 @@
     "magicSize": 0,
     "magicElement": 0,
     "magicBoss": 0,
-    "magicSkillElement": 24,
+    "magicSkillElement": 0,
     "matkRate": 0,
     "smatk": 0,
     "subRace": 0,
@@ -195277,7 +195277,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63384
      ],
      "options": [
       {
@@ -195296,7 +195296,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -195331,11 +195331,11 @@
   },
   "power": {
    "skill": "IQ_FIRST_BRAND",
-   "damage": 1162413,
+   "damage": 1180883,
    "seconds": 1.3,
-   "dps": 3874712,
-   "ehp": 151040,
-   "hitTaken": 4,
+   "dps": 3936276,
+   "ehp": 155577,
+   "hitTaken": 3.9,
    "layers": {
     "race": 112,
     "size": 0,
@@ -195350,7 +195350,7 @@
     "magicSize": 0,
     "magicElement": 0,
     "magicBoss": 0,
-    "magicSkillElement": 12,
+    "magicSkillElement": 0,
     "matkRate": 0,
     "smatk": 0,
     "subRace": 0,
@@ -195860,7 +195860,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -195879,7 +195879,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -195915,11 +195915,11 @@
   },
   "power": {
    "skill": "MT_RUSH_STRIKE",
-   "damage": 17210002,
+   "damage": 17392813,
    "seconds": 1,
-   "dps": 17210002,
-   "ehp": 164066,
-   "hitTaken": 3.7,
+   "dps": 17392813,
+   "ehp": 168799,
+   "hitTaken": 3.6,
    "layers": {
     "race": 168,
     "size": 56,
@@ -196444,7 +196444,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -196463,7 +196463,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -196500,11 +196500,11 @@
   },
   "power": {
    "skill": "BO_DUST_EXPLOSION",
-   "damage": 3127078,
-   "seconds": 0.92,
-   "dps": 6254156,
-   "ehp": 143443,
-   "hitTaken": 4.3,
+   "damage": 3157428,
+   "seconds": 0.8,
+   "dps": 6314856,
+   "ehp": 147641,
+   "hitTaken": 4.1,
    "layers": {
     "race": 112,
     "size": 0,
@@ -196991,7 +196991,9 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63384
+     ],
      "options": [
       {
        "id": 158,
@@ -197008,7 +197010,9 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63384
+     ],
      "options": [
       {
        "id": 97,
@@ -197045,11 +197049,11 @@
   },
   "power": {
    "skill": "SHC_SHADOW_STAB",
-   "damage": 13419865,
+   "damage": 13573332,
    "seconds": 0.35,
-   "dps": 38342472,
-   "ehp": 156789,
-   "hitTaken": 3.9,
+   "dps": 38780950,
+   "ehp": 161502,
+   "hitTaken": 3.8,
    "layers": {
     "race": 168,
     "size": 56,
@@ -198114,7 +198118,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -198133,7 +198137,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -198176,11 +198180,11 @@
   },
   "power": {
    "skill": "SS_KAGEGISSEN",
-   "damage": 3036371,
+   "damage": 3068413,
    "seconds": 1.4,
-   "dps": 6072742,
-   "ehp": 179397,
-   "hitTaken": 4.4,
+   "dps": 6136825,
+   "ehp": 184532,
+   "hitTaken": 4.3,
    "layers": {
     "race": 112,
     "size": 112,
@@ -198690,7 +198694,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63384
      ],
      "options": [
       {
@@ -198709,7 +198713,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -198752,11 +198756,11 @@
   },
   "power": {
    "skill": "SS_KAGEGISSEN",
-   "damage": 2914544,
+   "damage": 2946018,
    "seconds": 1.52,
-   "dps": 5829089,
-   "ehp": 178160,
-   "hitTaken": 4.4,
+   "dps": 5892036,
+   "ehp": 183234,
+   "hitTaken": 4.3,
    "layers": {
     "race": 112,
     "size": 112,
@@ -198771,7 +198775,7 @@
     "magicSize": 0,
     "magicElement": 0,
     "magicBoss": 0,
-    "magicSkillElement": 12,
+    "magicSkillElement": 0,
     "matkRate": 0,
     "smatk": 0,
     "subRace": 0,
@@ -199731,9 +199735,9 @@
      "refine": 10,
      "step": 7,
      "cards": [
-      63362,
-      63362,
-      63362
+      63388,
+      63388,
+      63388
      ],
      "options": [
       {
@@ -199820,7 +199824,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63384
      ],
      "options": [
       {
@@ -199839,7 +199843,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63384
      ],
      "options": [
       {
@@ -199879,11 +199883,11 @@
   },
   "power": {
    "skill": "SKE_NOON_BLAST",
-   "damage": 3492156,
-   "seconds": 1.12,
-   "dps": 4988794,
-   "ehp": 139053,
-   "hitTaken": 4.4,
+   "damage": 3704830,
+   "seconds": 1.04,
+   "dps": 5292614,
+   "ehp": 143290,
+   "hitTaken": 4.3,
    "layers": {
     "race": 112,
     "size": 0,
@@ -199892,13 +199896,13 @@
     "skill": 168,
     "atkRate": 0,
     "range": 28,
-    "critDamage": 0,
+    "critDamage": 24,
     "patk": 0,
     "magicRace": 0,
     "magicSize": 0,
     "magicElement": 0,
     "magicBoss": 0,
-    "magicSkillElement": 24,
+    "magicSkillElement": 0,
     "matkRate": 0,
     "smatk": 0,
     "subRace": 0,
@@ -200923,8 +200927,8 @@
      "refine": 10,
      "step": 7,
      "cards": [
-      63377,
-      63377
+      63388,
+      63388
      ],
      "options": [
       {
@@ -201030,7 +201034,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63384
      ],
      "options": [
       {
@@ -201091,10 +201095,10 @@
   },
   "power": {
    "skill": "HN_MEGA_SONIC_BLOW",
-   "damage": 2388780,
+   "damage": 2464900,
    "seconds": 1.06,
-   "dps": 6125078,
-   "ehp": 165528,
+   "dps": 6320256,
+   "ehp": 167777,
    "hitTaken": 4.7,
    "layers": {
     "race": 112,
@@ -201102,15 +201106,15 @@
     "element": 0,
     "boss": 0,
     "skill": 168,
-    "atkRate": 10,
+    "atkRate": 0,
     "range": 56,
-    "critDamage": 0,
+    "critDamage": 16,
     "patk": 0,
     "magicRace": 0,
     "magicSize": 0,
     "magicElement": 0,
     "magicBoss": 0,
-    "magicSkillElement": 12,
+    "magicSkillElement": 0,
     "matkRate": 0,
     "smatk": 0,
     "subRace": 0,
@@ -201558,8 +201562,8 @@
      "step": 7,
      "cards": [
       63369,
-      63377,
-      63377
+      63388,
+      63388
      ],
      "options": [
       {
@@ -201708,9 +201712,9 @@
   },
   "power": {
    "skill": "SH_CHUL_HO_SONIC_CLAW",
-   "damage": 7666881,
+   "damage": 7820158,
    "seconds": 0.62,
-   "dps": 15333762,
+   "dps": 15640316,
    "ehp": 261531,
    "hitTaken": 3,
    "layers": {
@@ -201719,9 +201723,9 @@
     "element": 0,
     "boss": 0,
     "skill": 168,
-    "atkRate": 10,
+    "atkRate": 0,
     "range": 0,
-    "critDamage": 0,
+    "critDamage": 16,
     "patk": 0,
     "magicRace": 0,
     "magicSize": 0,
@@ -202098,7 +202102,7 @@
      "refine": 10,
      "step": 7,
      "cards": [
-      63369
+      63388
      ],
      "options": [
       {
@@ -202204,7 +202208,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -202306,7 +202310,7 @@
      "command": 1,
      "name": "bCritAtkRate",
      "args": [
-      60
+      52
      ]
     },
     {
@@ -202420,11 +202424,11 @@
   },
   "power": {
    "skill": "DK_STORMSLASH",
-   "damage": 221423395,
+   "damage": 229449499,
    "seconds": 0.39,
-   "dps": 567752295,
-   "ehp": 1695025,
-   "hitTaken": 0.4,
+   "dps": 588332048,
+   "ehp": 1720222,
+   "hitTaken": 0.3,
    "layers": {
     "race": 250,
     "size": 235,
@@ -202645,7 +202649,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63384
      ],
      "options": [
       {
@@ -202664,7 +202668,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63384
      ],
      "options": [
       {
@@ -202831,7 +202835,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      266
+      290
      ]
     },
     {
@@ -202898,10 +202902,10 @@
   },
   "power": {
    "skill": "LG_HESPERUSLIT",
-   "damage": 19441977,
+   "damage": 19630807,
    "seconds": 0.39,
-   "dps": 49851223,
-   "ehp": 6080096,
+   "dps": 50335402,
+   "ehp": 6186657,
    "hitTaken": 0.1,
    "layers": {
     "race": 250,
@@ -205961,7 +205965,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63384
      ],
      "options": [
       {
@@ -205980,7 +205984,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -206136,7 +206140,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      278
+      290
      ]
     },
     {
@@ -206210,10 +206214,10 @@
   },
   "power": {
    "skill": "SR_DRAGONCOMBO",
-   "damage": 2570586,
+   "damage": 2599802,
    "seconds": 0.27,
-   "dps": 21421552,
-   "ehp": 1873788,
+   "dps": 21665020,
+   "ehp": 1930075,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -206456,7 +206460,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -206475,7 +206479,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -206706,10 +206710,10 @@
   },
   "power": {
    "skill": "WS_CARTTERMINATION",
-   "damage": 2057854,
+   "damage": 2080591,
    "seconds": 0.6,
-   "dps": 9353880,
-   "ehp": 2035386,
+   "dps": 9457231,
+   "ehp": 2094117,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -206934,7 +206938,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -206953,7 +206957,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -207185,10 +207189,10 @@
   },
   "power": {
    "skill": "BO_DUST_EXPLOSION",
-   "damage": 172615969,
+   "damage": 174536856,
    "seconds": 0.5,
-   "dps": 345231937,
-   "ehp": 1779530,
+   "dps": 349073713,
+   "ehp": 1831605,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -207392,7 +207396,9 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63384
+     ],
      "options": [
       {
        "id": 158,
@@ -207409,7 +207415,9 @@
      "item": 2607,
      "refine": 0,
      "step": 7,
-     "cards": [],
+     "cards": [
+      63384
+     ],
      "options": [
       {
        "id": 97,
@@ -207641,10 +207649,10 @@
   },
   "power": {
    "skill": "GC_ROLLINGCUTTER",
-   "damage": 7688003,
+   "damage": 7776004,
    "seconds": 0.26,
-   "dps": 29569243,
-   "ehp": 1945104,
+   "dps": 29907709,
+   "ehp": 2003575,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -208351,7 +208359,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -208370,7 +208378,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -208601,10 +208609,10 @@
   },
   "power": {
    "skill": "SS_KAGEGARI",
-   "damage": 25128573,
+   "damage": 25401696,
    "seconds": 0.32,
-   "dps": 78526790,
-   "ehp": 1731117,
+   "dps": 79380301,
+   "ehp": 1780672,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -208827,7 +208835,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63384
      ],
      "options": [
       {
@@ -208846,7 +208854,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63370
+      63384
      ],
      "options": [
       {
@@ -209010,7 +209018,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      278
+      290
      ]
     },
     {
@@ -209077,10 +209085,10 @@
   },
   "power": {
    "skill": "SS_KAGEGARI",
-   "damage": 24323911,
+   "damage": 24592880,
    "seconds": 0.32,
-   "dps": 76012221,
-   "ehp": 1719176,
+   "dps": 76852749,
+   "ehp": 1768147,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -209679,9 +209687,9 @@
      "refine": 10,
      "step": 7,
      "cards": [
-      63362,
-      63362,
-      63362
+      63388,
+      63388,
+      63388
      ],
      "options": [
       {
@@ -209768,7 +209776,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63384
      ],
      "options": [
       {
@@ -209787,7 +209795,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63384
      ],
      "options": [
       {
@@ -209901,7 +209909,7 @@
      "command": 1,
      "name": "bCritAtkRate",
      "args": [
-      60
+      36
      ]
     },
     {
@@ -209948,7 +209956,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      266
+      290
      ]
     },
     {
@@ -210022,10 +210030,10 @@
   },
   "power": {
    "skill": "SKE_SUNSET_BLAST",
-   "damage": 23877621,
+   "damage": 24940595,
    "seconds": 0.5,
-   "dps": 47755242,
-   "ehp": 1725058,
+   "dps": 49881190,
+   "ehp": 1777625,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -210680,8 +210688,8 @@
      "refine": 10,
      "step": 7,
      "cards": [
-      63377,
-      63377
+      63388,
+      63388
      ],
      "options": [
       {
@@ -210787,7 +210795,7 @@
      "refine": 0,
      "step": 7,
      "cards": [
-      63328
+      63384
      ],
      "options": [
       {
@@ -210908,7 +210916,7 @@
      "command": 1,
      "name": "bAtkRate",
      "args": [
-      30
+      40
      ]
     },
     {
@@ -210922,7 +210930,7 @@
      "command": 1,
      "name": "bCritAtkRate",
      "args": [
-      60
+      44
      ]
     },
     {
@@ -210969,7 +210977,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      278
+      290
      ]
     },
     {
@@ -211036,10 +211044,10 @@
   },
   "power": {
    "skill": "HN_MEGA_SONIC_BLOW",
-   "damage": 152170799,
+   "damage": 161097990,
    "seconds": 0.39,
-   "dps": 390181535,
-   "ehp": 1597342,
+   "dps": 413071770,
+   "ehp": 1619051,
    "hitTaken": 0.4,
    "layers": {
     "race": 250,
@@ -211154,8 +211162,8 @@
      "step": 7,
      "cards": [
       63369,
-      63377,
-      63377
+      63388,
+      63388
      ],
      "options": [
       {
@@ -211364,7 +211372,7 @@
      "command": 1,
      "name": "bAtkRate",
      "args": [
-      30
+      40
      ]
     },
     {
@@ -211378,7 +211386,7 @@
      "command": 1,
      "name": "bCritAtkRate",
      "args": [
-      60
+      44
      ]
     },
     {
@@ -211492,9 +211500,9 @@
   },
   "power": {
    "skill": "SH_CHUL_HO_SONIC_CLAW",
-   "damage": 302949675,
+   "damage": 320202033,
    "seconds": 0.5,
-   "dps": 605899349,
+   "dps": 640404066,
    "ehp": 2523706,
    "hitTaken": 0.2,
    "layers": {

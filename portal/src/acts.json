@@ -10776,6 +10776,26 @@
      ]
     },
     {
+     "id": 90606,
+     "title": "What Nobody Finished: The Eraser",
+     "kind": "main",
+     "daily": null,
+     "giver": "Embla",
+     "place": "Selvage",
+     "area": "First Drafts",
+     "description": "Something is eating holes in what was finished. Follow the crumbs through the tunnel in the northeast of the Raising Ground, and talk to Margin, just inside First Drafts. There is a note at the bottom of each of the five piles of drafts, marked on your map, and you can only read it while the kind around that pile is on its third draft or later. Then tell Margin what the notes say.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Notes",
+       "count": 5,
+       "label": "notes",
+       "bits": true
+      }
+     ]
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -10820,6 +10840,26 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 99004,
+     "title": "Room for Improvement",
+     "kind": "side",
+     "daily": null,
+     "giver": "Worm in a Jar",
+     "place": "First Drafts",
+     "area": "First Drafts",
+     "description": "Scratch is a worm in a jar, and he wants to see how the others get arms. With him in your pocket, stand still for 4 seconds within 3 cells of a Scribble that nobody has hurt: first on its second draft, then on its third, its fourth and its fifth. They live in the southeast of First Drafts, and the pile there says what draft they are on. Then take him back to where his jar was.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Scratch",
+       "count": 4,
+       "label": "scratch",
+       "bits": false
+      }
+     ]
     },
     {
      "id": 99005,
@@ -10867,6 +10907,16 @@
      "map": "a6_ground",
      "place": "The Raising Ground",
      "mob": 31782,
+     "amount": 1,
+     "minutes": [
+      60,
+      60
+     ]
+    },
+    {
+     "map": "a6_draft",
+     "place": "First Drafts",
+     "mob": 31791,
      "amount": 1,
      "minutes": [
       60,

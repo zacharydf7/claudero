@@ -561,10 +561,9 @@ function	script	F_QuestRoom	{
 OnInit:
 	bindatcmd "act", strnpcinfo(3) + "::OnCommand";
 	// How many main and side quests each act has, numbered from 1 (F_MainQuest). deploy/test_act_quests.py checks them
-	// against db/import/quest_db.yml. The Unmade's side quest 4 is for a map still to come (.Gap).
-	setarray .Main[1], 12, 4, 4, 4, 4, 5;
-	setarray .Side[1], 120, 70, 75, 16, 30, 4;
-	.Gap[6] = 1;
+	// against db/import/quest_db.yml.
+	setarray .Main[1], 12, 4, 4, 4, 4, 6;
+	setarray .Side[1], 120, 70, 75, 16, 30, 5;
 	end;
 
 OnCommand:
@@ -626,7 +625,7 @@ OnCommand:
 	// Side quest 5 is the daily bounty, which the Bounty Board erases and sets again for each new bounty; it counts as
 	// done once the first one is handed in. So do Act 2's 16, the Oasis board's three (mirage_oasis.txt), 24, the Wyrm
 	// Bounty (sunscorch.txt), and 34, the Canyon Cull (canyon.txt).
-	for (.@q = 1; .@q <= .Side[.@act] + .Gap[.@act]; .@q++)
+	for (.@q = 1; .@q <= .Side[.@act]; .@q++)
 		.@side += checkquest(callfunc("F_SideQuest", .@act, .@q)) == 2 || .@q == 5 && getd("A" + .@act + "BountyDay") ||
 			.@act == 2 && (.@q == 16 && A2OasisDone || .@q == 24 && A2WyrmDay || .@q == 34 && A2CullDay);
 	.@done = .@wp + .@got + .@seen + .@main + .@side;

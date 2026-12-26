@@ -143,7 +143,9 @@ PLACES = {
     'roots-end': ('loose_roots', "Root's End#lr1"), 'roots-nest': ('loose_roots', 'Root Snare#sn24'),
     'vales-tree': ('two_vales', 'Leaning Tree#way0'), 'vales-half': ('two_vales', 'Half#tv'),
     'vales-stone': ('two_vales', 'Milestone#ms3'), 'ground-site': ('raising_ground', 'Site#rg0'),
-    'ground-bell': ('raising_ground', 'Bell#rgt'), 'ground-tally': ('raising_ground', 'Tally#rg')}
+    'ground-bell': ('raising_ground', 'Bell#rgt'), 'ground-tally': ('raising_ground', 'Tally#rg'),
+    'drafts-pile': ('first_drafts', "The Worm's Pile#fd0"), 'drafts-margin': ('first_drafts', 'Margin#fd'),
+    'drafts-jar': ('first_drafts', 'Worm in a Jar#fd')}
 
 
 def pictures():
@@ -164,6 +166,7 @@ def pictures():
     all_of['throne-tyrant'] = wild('a3_dun03', 99, 93, '20118', 45)
     all_of['vales-twain'] = wild('a6_vale1', 248, 204, '21996', 0)
     all_of['ground-overseer'] = wild('a6_ground', 164, 181, '22363', 0)
+    all_of['drafts-master'] = wild('a6_draft', 180, 178, '21532', 0)
     return all_of
 
 

@@ -423,6 +423,7 @@ CLONES += [
     ("a6_vale1", "bl_grass", "The Day Vale", None),
     ("a6_vale2", "bl_grass", "The Dusk Vale", None),
     ("a6_ground", "rockrdg2", "The Raising Ground", None),
+    ("a6_draft", "bl_depth1", "First Drafts", None),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

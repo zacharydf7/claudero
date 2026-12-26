@@ -1100,6 +1100,13 @@ Skyfall, Act 5's areas for third classes (#236), has cards a step above Soulfall
 | Shutterer | The Raising Ground | Shield | Damage taken from melee attacks -8%; Damage taken from ranged attacks -8% |
 | Gaffer | The Raising Ground | Weapon | MATK +5%; Ignores 7% of MRES |
 | Overseer | The Raising Ground | Headgear | ATK +6%; MATK +6%; After-cast delay -5% |
+| Scribble | First Drafts | Footgear | Max HP +6%; Max SP +6% |
+| Doodle | First Drafts | Accessory | All stats +2; FLEE +10 |
+| Ditto | First Drafts | Armor | RES +25; MRES +25; Damage taken from Neutral attacks -5% |
+| Footnote | First Drafts | Weapon | MATK +4%; Variable cast time -8% |
+| Tangle | First Drafts | Garment | Damage taken from Large enemies -10%; Max HP +3% |
+| Crossed Out | First Drafts | Weapon | Critical damage +8%; CRIT +5 |
+| Master Copy | First Drafts | Shield | All stats +4; ATK +3%; MATK +3% |
 
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 
@@ -1177,6 +1184,7 @@ cards and the bonus.
 | Unpicked | The Loose Roots | Lonesocket, Wrongleg, Root Knotter | Ignores 5% of RES and MRES; after-cast delay -4% |
 | Both Sides | The Two Vales | Overwound, Flushling, Bruise | ATK and MATK +4%; damage taken from Holy and Shadow attacks -10% |
 | On the Clock | The Raising Ground | Hodman, Plasterer, Shutterer | RES and MRES +40; Max HP +5% |
+| Second Thoughts | First Drafts | Scribble, Doodle, Ditto | All stats +3; after-cast delay -4% |
 
 ## Next
 
