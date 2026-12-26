@@ -940,6 +940,9 @@ Body:
     Title: Ring Them Again
   - Id: 93069
     Title: Still Waters
+  # The Tyrant's Throne (npc/custom/tyrants_throne.txt)
+  - Id: 93070
+    Title: Above the Tide
   # Act 4's side quests (npc/custom/act4_side.txt).
   - Id: 94001
     Title: The Hanged of the Heath

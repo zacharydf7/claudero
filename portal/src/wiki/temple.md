@@ -16,7 +16,7 @@ caches are stays hidden until you click.
 ## Getting there
 
 The doors are in the north of [the Drowned Isle](/wiki/isle), at 154, 241. You come in at the north end of the first floor.
-The stairs down are at its south end, at 167, 19. The second floor's other door, at 217, 71, leads to the Tyrant's Throne.
+The stairs down are at its south end, at 167, 19. The second floor's other door, at 217, 71, leads to [the Tyrant's Throne](/wiki/throne).
 
 ## Breaking the dirge
 

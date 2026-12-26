@@ -2028,6 +2028,16 @@ QuestInfoList[93069] = {
 	Summary = "Drowned Temple"
 }
 
+-- The Tyrant's Throne (npc/custom/tyrants_throne.txt)
+QuestInfoList[93070] = {
+	Title = "Above the Tide",
+	Description = {
+		"Defeat the Drowned Tyrant (99, 93) without spending more than 10 seconds of any high tide in the water. The first comes when he's down to 70% of his HP, and each lasts 30 seconds. Three stones by the throne stay dry, each for 10 seconds once you stand on it. They're on your minimap while they're up.",
+		"Then return to Sister Maren (100, 182)."
+	},
+	Summary = "Tyrant's Throne"
+}
+
 -- Act 4's side quests (npc/custom/act4_side.txt)
 QuestInfoList[94001] = {
 	Title = "The Hanged of the Heath",

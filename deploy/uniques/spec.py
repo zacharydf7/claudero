@@ -2784,6 +2784,13 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Undead monsters -8%', 'bonus2 bSubRace,RC_Undead,8;'),
         ('Clear Notes in the Drowned Temple last twice as long', None),
     ], [(1, 900, 1800), (6, 12, 24), (22, 30, 60)], exclusive=True),
+    # Sister Maren's thanks for Above the Tide in the Tyrant's Throne (npc/custom/tyrants_throne.txt)
+    Unique(61698, 'Tidewalker Boots', 2405, 69, [], 'Made for a priest who never wore them.', [
+        ('AGI +3, VIT +3', 'bonus bAgi,3; bonus bVit,3;'),
+        ('Max HP +5%', 'bonus bMaxHPrate,5;'),
+        ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
+        ("Floods, tides and an elite's seawater don't slow you in Act 3", None),
+    ], [(1, 900, 1800), (6, 12, 24), (22, 30, 60)], exclusive=True),
     # The Wreckmonger drops the sword in the Shipgraveyard (npc/custom/shipgraveyard.txt), and Skipper Nance makes it. The
     # lifeline is her thanks for What She Carried.
     Unique(61693, 'The Haggler', 1119, 67, [], 'It never pays the asking price.', [
@@ -3412,7 +3419,7 @@ for (.@i = 0; .@i < .@n; .@i++)
          'bResEff,Eff_Silence,10000; '
          '}",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL2; }";'),
     ], [(5, 12, 24), (1, 900, 1800), (22, 30, 60)], exclusive=True),
-    # The Tyrant's Throne (npc/custom/act3.txt): the Shell Vanguards drop the katar, the Coral Bulwarks the plate, the
+    # The Tyrant's Throne (npc/custom/act3.txt): the Honor Guards drop the katar, the Coral Bulwarks the plate, the
     # Knights of the Deep the broadsword and the Tide Elementals the rod.
     Unique(61383, 'Riptide Katar', 1250, 71, [], 'It strikes twice before the tide has turned once.', [
         ('AGI +2, ASPD +5%', 'bonus bAgi,2; bonus bAspdRate,5;'),

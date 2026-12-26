@@ -5473,6 +5473,7 @@ JobNameTable = {
 	[jobtbl.JT_CLEAN_FONT] = "CLEAN_FONT",
 	[jobtbl.JT_CLOVER_GRUB] = "CLOVER_GRUB",
 	[jobtbl.JT_DEW_SLIME] = "DEW_SLIME",
+	[jobtbl.JT_DRY_STONE] = "DRY_STONE",
 	[jobtbl.JT_DUST_MOTH] = "DUST_MOTH",
 	[jobtbl.JT_EMBER_IMP] = "EMBER_IMP",
 	[jobtbl.JT_EMPTY_PLINTH] = "EMPTY_PLINTH",

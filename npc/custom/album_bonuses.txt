@@ -832,7 +832,7 @@ OnInit:
 	callsub S_Card, 63057, 3, 1, 2, 2, 2, 2, 16, 1, 2, 3, 4, 5, 25, -1, -2, -3, -4, -5;	// Drowned Abbess Card
 	callsub S_Card, 63058, 1, 1, 2, 3, 3, 3, 30, 2, 3, 5, 6, 8, 75, 2, 4, 6, 8, 10, 135, 500, 1000, 1500, 2000, 2500;	// Belfry Gremlin Card
 	callsub S_Card, 63059, 0, 1, 2, 3, 3, 3, 91, 3, 5, 8, 10, 13, 51, 2, 3, 5, 6, 8, 42, 2, 4, 6, 8, 10, 43, 2, 4, 6, 8, 10, 44, 2, 4, 6, 8, 10;	// Font Devourer Card
-	callsub S_Card, 63060, 1, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Shell Vanguard Card
+	callsub S_Card, 63060, 1, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Honor Guard Card
 	callsub S_Card, 63061, 28, 1, 2, 3, 3, 3, 2, 1, 1, 1, 1, 1, 110, 2, 3, 5, 6, 8;	// Coral Bulwark Card
 	callsub S_Card, 63062, 0, 1, 2, 2, 2, 2, 13, 2, 3, 5, 6, 8, 113, 1, 2, 3, 4, 5, 91, 2, 3, 5, 6, 8;	// Knight of the Deep Card
 	callsub S_Card, 63063, 3, 1, 2, 3, 3, 3, 16, 1, 2, 3, 4, 5, 100, 2, 3, 5, 6, 8;	// Tide Elemental Card
@@ -1131,6 +1131,7 @@ OnInit:
 	callsub S_Card, 63356, 5, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 4, 110, 1, 2, 3, 4, 5;	// The Wreckmonger Card
 	callsub S_Card, 63357, 29, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5, 135, 300, 600, 900, 1200, 1500;	// The Hymnbreaker Card
 	callsub S_Card, 63358, 10, 1, 2, 3, 4, 4, 12, 3, 5, 8, 10, 13, 29, 1, 2, 3, 3, 3;	// Font Spawn Card
+	callsub S_Card, 63359, 110, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5, 8, 1, 2, 3, 3, 3;	// Tide Herald Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 145, 150, 300, 450, 600, 750;	// Grave Spore Card

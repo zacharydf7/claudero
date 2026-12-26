@@ -6929,8 +6929,8 @@ Body:
       BuyingStore: true
   # The Tyrant's Throne materials, for Arrow Crafting (db/import/create_arrow_db.yml).
   - Id: 60132
-    AegisName: Tortoise_Scute
-    Name: Tortoise Scute
+    AegisName: Barnacled_Plate
+    Name: Barnacled Plate
     Type: Etc
     Buy: 1100
     Weight: 10
@@ -10883,6 +10883,20 @@ Body:
       bonus bMaxSPrate,4;
       bonus bSPrecovRate,25;
       bonus bMdef,3;
+  - Id: 63359
+    AegisName: Tide_Herald_Card
+    Name: Tide Herald Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bFlee,8;
+      bonus bMaxHPrate,3;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -13300,8 +13314,8 @@ Body:
       bonus bLongHPGainValue,20;
       bonus bMagicHPGainValue,20;
   - Id: 63060
-    AegisName: Shell_Vanguard_Card
-    Name: Shell Vanguard Card
+    AegisName: Honor_Guard_Card
+    Name: Honor Guard Card
     Type: Card
     Buy: 14200
     Weight: 10
@@ -26442,6 +26456,44 @@ Body:
       bonus bInt,3; bonus bVit,3;
       bonus bAtkRate,5; bonus bMatkRate,5;
       bonus2 bSubRace,RC_Undead,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61698
+    AegisName: Tidewalker_Boots
+    Name: Tidewalker Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 69
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,10;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -65124,6 +65176,86 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686981
+    AegisName: Tidewalker_Boots_S1
+    Original: Tidewalker_Boots
+    Name: Tidewalker Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 69
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686982
+    AegisName: Tidewalker_Boots_S2
+    Original: Tidewalker_Boots
+    Name: Tidewalker Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 69
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 686932
     AegisName: The_Haggler_S2
     Original: The_Haggler
@@ -103370,9 +103502,9 @@ Body:
       bonus bLongHPGainValue,24;
       bonus bMagicHPGainValue,24;
   - Id: 73060
-    AegisName: Foil_Shell_Vanguard_Card
-    Name: Foil Shell Vanguard Card
-    Original: Shell_Vanguard_Card
+    AegisName: Foil_Honor_Guard_Card
+    Name: Foil Honor Guard Card
+    Original: Honor_Guard_Card
     Type: Card
     Buy: 14200
     Weight: 10
@@ -108292,6 +108424,22 @@ Body:
       bonus bMaxSPrate,5;
       bonus bSPrecovRate,30;
       bonus bMdef,4;
+  - Id: 73359
+    AegisName: Foil_Tide_Herald_Card
+    Name: Foil Tide Herald Card
+    Original: Tide_Herald_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,12;
+      bonus bFlee,9;
+      bonus bMaxHPrate,4;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -119774,9 +119922,9 @@ Body:
       bonus bMatkRate,7;
       bonus bCastrate,-11;
   - Id: 83060
-    AegisName: Elite_Shell_Vanguard_Card
-    Name: Elite Shell Vanguard Card
-    Original: Shell_Vanguard_Card
+    AegisName: Elite_Honor_Guard_Card
+    Name: Elite Honor Guard Card
+    Original: Honor_Guard_Card
     Type: Card
     Buy: 14200
     Weight: 10
@@ -123784,6 +123932,22 @@ Body:
       bonus bMaxSPrate,6;
       bonus bSPrecovRate,35;
       bonus bMdef,5;
+  - Id: 83359
+    AegisName: Elite_Tide_Herald_Card
+    Name: Elite Tide Herald Card
+    Original: Tide_Herald_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,14;
+      bonus bFlee,11;
+      bonus bMaxHPrate,5;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

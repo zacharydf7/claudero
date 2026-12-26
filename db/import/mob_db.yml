@@ -3604,12 +3604,12 @@ Body:
         StealProtected: true
       - Item: Saltbones_Tricorn
         Rate: 150
-  # Act 3's boss, the Turtle General scaled down to the end of the act: Water Ball, stunning blows and his Assaulters.
+  # Act 3's boss (npc/custom/tyrants_throne.txt)
   - Id: 31021
     AegisName: A3_DROWNED_TYRANT
     Name: Drowned Tyrant
-    Level: 72
-    Hp: 325400
+    Level: 76
+    Hp: 750000
     BaseExp: 60000
     JobExp: 40000
     MvpExp: 27000
@@ -3625,11 +3625,11 @@ Body:
     Luk: 80
     AttackRange: 2
     SkillRange: 10
-    ChaseRange: 12
+    ChaseRange: 14
     Size: Large
-    Race: Brute
-    Element: Earth
-    ElementLevel: 2
+    Race: DemiHuman
+    Element: Water
+    ElementLevel: 4
     WalkSpeed: 200
     AttackDelay: 900
     AttackMotion: 1000
@@ -3646,15 +3646,15 @@ Body:
         Rate: 3000
     Drops:
       - Item: Drowned_Tyrants_Shell
-        Rate: 400
+        Rate: 1000
       - Item: Elunium
-        Rate: 3500
+        Rate: 8800
       - Item: Oridecon
-        Rate: 3000
+        Rate: 7500
       - Item: Old_Blue_Box
-        Rate: 2500
+        Rate: 6300
       - Item: Old_Card_Album
-        Rate: 75
+        Rate: 190
   # Act 4's own monsters (npc/custom/act4.txt): monsters from lower levels scaled up to about level 74-82,
   # each borrowing an official sprite (mob_avail.yml) and drops.
   - Id: 31022
@@ -14216,6 +14216,12 @@ Body:
   - Id: 3971
     AegisName: SKELION
     Name: Skelion
+  - Id: 20118
+    AegisName: GOBLIN_KING
+    Name: Goblin King
+  - Id: 20823
+    AegisName: 4JOB_KINGS_NIGHT
+    Name: King's Night
   - Id: 20886
     AegisName: MD_AIRBOAT_TREE
     Name: Airship Tree
@@ -19459,6 +19465,51 @@ Body:
     AegisName: TEMPLE_BELL
     Name: Temple Bell
     Level: 70
+  # The Tyrant's Throne (npc/custom/tyrants_throne.txt): who calls the tide, and the stones that stay dry in it
+  - Id: 31754
+    AegisName: A3_TIDE_HERALD
+    Name: Tide Herald
+    Level: 71
+    Hp: 21000
+    BaseExp: 1150
+    JobExp: 1030
+    Attack: 225
+    Attack2: 37
+    Defense: 93
+    MagicDefense: 22
+    Str: 102
+    Agi: 39
+    Vit: 8
+    Int: 21
+    Dex: 86
+    Luk: 30
+    AttackRange: 7
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: DemiHuman
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 155
+    AttackDelay: 1300
+    AttackMotion: 900
+    ClientAttackMotion: 540
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Zargon
+        Rate: 2000
+      - Item: Elunium_Stone
+        Rate: 100
+      - Item: Abyssal_Brine
+        Rate: 2000
+      - Item: Tide_Herald_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31755
+    AegisName: DRY_STONE
+    Name: Dry Stone
+    Level: 70
   # Smugglers' Cove (npc/custom/act3.txt): its own monsters for levels 66 to 69, the smugglers and the cave's
   # creatures (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31310
@@ -20703,11 +20754,11 @@ Body:
         StealProtected: true
       - Item: Font_Stone_Buckler
         Rate: 100
-  # The Tyrant's Throne (npc/custom/act3.txt): its own monsters for levels 70 to 72, the Drowned Tyrant's
+  # The Tyrant's Throne (npc/custom/act3.txt): its own monsters for levels 71 to 76, the Drowned Tyrant's
   # court (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31336
-    AegisName: A3_SHELL_VANGUARD
-    Name: Shell Vanguard
+    AegisName: A3_HONOR_GUARD
+    Name: Honor Guard
     Level: 71
     Hp: 19500
     BaseExp: 1070
@@ -20746,9 +20797,9 @@ Body:
         Rate: 150
       - Item: Huuma_Bird_Wing
         Rate: 5
-      - Item: Tortoise_Scute
+      - Item: Barnacled_Plate
         Rate: 3000
-      - Item: Shell_Vanguard_Card
+      - Item: Honor_Guard_Card
         Rate: 1
         StealProtected: true
       - Item: Riptide_Katar
@@ -20842,7 +20893,7 @@ Body:
         Rate: 25
       - Item: Broad_Sword_
         Rate: 1
-      - Item: Tortoise_Scute
+      - Item: Barnacled_Plate
         Rate: 1500
       - Item: Deep_Knight_Card
         Rate: 1

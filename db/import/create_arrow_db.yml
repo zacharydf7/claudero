@@ -364,7 +364,7 @@ Body:
     Make:
       - Item: Curse_Arrow
         Amount: 25
-  - Source: Tortoise_Scute
+  - Source: Barnacled_Plate
     Make:
       - Item: Oridecon_Arrow
         Amount: 10

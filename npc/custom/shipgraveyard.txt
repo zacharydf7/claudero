@@ -334,7 +334,11 @@ S_Flood:
 		.Soaked[getarraysize(.Soaked)] = .@aids[.@i];
 		callfunc "F_Struck", .@aids[.@i], .SaleHurt,
 			"That half of the deck is sold, and under water. When he says which one it is, cross to the other.";
-		sc_start SC_SLOWDOWN, .SaleFor * 1000, 50, 10000, SCSTART_NOAVOID, .@aids[.@i];
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (!isequipped(61698))	// Tidewalker Boots
+			sc_start SC_SLOWDOWN, .SaleFor * 1000, 50, 10000, SCSTART_NOAVOID;
+		detachrid;
 	}
 	return;
 

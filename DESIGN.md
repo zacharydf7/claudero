@@ -1735,15 +1735,23 @@ to the next, so a new player always knows where to go and never has to look up a
   clean. Foul ones also send out Font Spawn (31750), and all six feed the Font Devourer. Old Marit has Ring Them Again
   (93068), and Sister Maren has Still Waters (93069) and makes Holy Salt (60718). deploy/sprites/temple.py draws the
   fonts and the bells.
-- The Tyrant's Throne (levels 70 to 72) has four monsters of its own, each with a card: Shell Vanguards that strike
+- The Tyrant's Throne (levels 71 to 76) has five monsters of its own, each with a card: Honor Guards that strike
   twice and stun, Coral Bulwarks that strike with water and brace against ranged attacks, Knights of the Deep that break
-  armor and strike with shadow, and Tide Elementals that cast Water Ball and Frost Diver. The Knights of the Deep and
-  Tide Elementals spawn in smaller numbers and drop the throne's chase cards, and the Shell Vanguard, Coral Bulwark and
+  armor and strike with shadow, Tide Elementals that cast Water Ball and Frost Diver, and the Tide Heralds. The Knights of the Deep and
+  Tide Elementals spawn in smaller numbers and drop the throne's chase cards, and the Honor Guard, Coral Bulwark and
   Knight of the Deep cards make the Tyrant's Court set. Four uniques drop only in the throne room: the Riptide Katar
-  from the Shell Vanguards, the Coral-Grown Plate from the Coral Bulwarks, the Deepsworn Broadsword from the Knights of
+  from the Honor Guards, the Coral-Grown Plate from the Coral Bulwarks, the Deepsworn Broadsword from the Knights of
   the Deep and the Undertow Rod from the Tide Elementals. The katar is built for attack speed, HIT and Perfect Dodge
-  rather than critical hits. The throne's monsters also drop Tortoise Scutes and Abyssal Brine, which Arrow Crafting
-  turns into 10 Oridecon Arrows and 25 Crystal Arrows. The Drowned Tyrant, the act's boss, comes every 5 to 7.5 minutes.
+  rather than critical hits. The throne's monsters also drop Barnacled Plates and Abyssal Brine, which Arrow Crafting
+  turns into 10 Oridecon Arrows and 25 Crystal Arrows.
+- The Throne's trick is the tide (#261, npc/custom/tyrants_throne.txt): it rises from the throne in three rings by
+  walking distance, slows players and takes their HP, and heals monsters. deploy/tide/build.py works the rings out from
+  the map and writes them into throne_tide.txt, a digit for every four cells. The client can't draw water on a dry floor,
+  so foam runs along its edge near each player. A Tide Herald's horn raises it by a ring, and while the Drowned Tyrant
+  fights it's his. He has four stages, held at 70, 40 and 15% of his HP: a trident along a line, high tides that leave
+  three stones dry, whirlpools, and a tide that stays. He comes every 20 to 30 minutes. Sister Maren has Above the Tide
+  (93070) for the Tidewalker Boots (61698), which water doesn't slow anywhere in Act 3: tyrants_throne.txt, ruins.txt,
+  shipgraveyard.txt and elite_trails.txt each check for them.
 - Act 4 is the underworld, for levels 73 to 86. Once a character has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

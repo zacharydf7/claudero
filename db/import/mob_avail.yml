@@ -244,7 +244,7 @@ Body:
   - Mob: A3_SALTBONES
     Sprite: EP21_MD_CAPTAIN
   - Mob: A3_DROWNED_TYRANT
-    Sprite: TURTLE_GENERAL
+    Sprite: GOBLIN_KING
   # Act 4's own monsters and bosses (mob_db.yml).
   - Mob: A4_GALLOWS_TREE
     Sprite: GIBBET
@@ -902,10 +902,12 @@ Body:
   - Mob: A3_FONT_DEVOURER
     Sprite: AM_MUT
   # The monsters of the Tyrant's Throne (mob_db.yml).
-  - Mob: A3_SHELL_VANGUARD
-    Sprite: ASSULTER
+  - Mob: A3_HONOR_GUARD
+    Sprite: 4JOB_KINGS_NIGHT
+  - Mob: A3_TIDE_HERALD
+    Sprite: RHYNCHO
   - Mob: A3_CORAL_BULWARK
-    Sprite: PERMETER
+    Sprite: FIRE_GOLEM
   - Mob: A3_DEEP_KNIGHT
     Sprite: KNIGHT_OF_ABYSS
   - Mob: A3_TIDE_ELEMENTAL

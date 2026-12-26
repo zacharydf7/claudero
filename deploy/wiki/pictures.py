@@ -136,7 +136,9 @@ PLACES = {
     'isle-bundle': ('drowned_isle', "Pilgrim's Bundle#is1"),
     'temple-stand': ('drowned_temple', 'Choir Stand#tp'), 'temple-marit': ('drowned_temple', 'Old Marit#tp'),
     'temple-font': ('drowned_temple', 'Font#tf0'), 'temple-maren': ('drowned_temple', 'Sister Maren#tf'),
-    'temple-box': ('drowned_temple', 'Collection Box#tc0'), 'temple-chest': ('drowned_temple', 'Chewed Chest#tc1')}
+    'temple-box': ('drowned_temple', 'Collection Box#tc0'), 'temple-chest': ('drowned_temple', 'Chewed Chest#tc1'),
+    'throne-maren': ('tyrants_throne', 'Sister Maren#tt'), 'throne-coffer': ('tyrants_throne', "King's Coffer#tt"),
+    'throne-stone': ('tyrants_throne', 'Dry Stone#tt1')}
 
 
 def pictures():
@@ -154,6 +156,7 @@ def pictures():
     all_of['isle-gate'] = wild('a3_isle', 155, 225, '2474', 0)
     all_of['temple-belfry'] = wild('a3_dun01', 220, 250, '1632', 0)
     all_of['temple-devourer'] = wild('a3_dun02', 213, 90, '1301', 0)
+    all_of['throne-tyrant'] = wild('a3_dun03', 99, 93, '20118', 45)
     return all_of
 
 

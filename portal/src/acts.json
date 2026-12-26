@@ -8177,6 +8177,19 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 93070,
+     "title": "Above the Tide",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Maren",
+     "place": "Tyrant's Throne",
+     "area": "Tyrant's Throne",
+     "description": "Defeat the Drowned Tyrant (99, 93) without spending more than 10 seconds of any high tide in the water. The first comes when he's down to 70% of his HP, and each lasts 30 seconds. Three stones by the throne stay dry, each for 10 seconds once you stand on it. They're on your minimap while they're up. Then return to Sister Maren (100, 182).",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -8766,8 +8779,8 @@
      "mob": 31021,
      "amount": 1,
      "minutes": [
-      5,
-      7
+      20,
+      30
      ]
     },
     {

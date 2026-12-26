@@ -1,10 +1,11 @@
-"""Draws the Drowned Temple's fonts and bells (npc/custom/drowned_temple.txt), sprites the client draws: a stone basin on
-a foot, with black water that bubbles or clear water that glints, and a bronze bell in a wooden frame.
+"""Draws the Drowned Temple's fonts and bells (npc/custom/drowned_temple.txt) and the Tyrant's Throne's dry stones
+(tyrants_throne.txt), sprites the client draws: a stone basin on a foot, with black water that bubbles or clear water that
+glints, a bronze bell in a wooden frame, and a round slab with the sea running off its edge.
 
 python deploy/sprites/temple.py
 
-foul_font.json, clean_font.json and temple_bell.json in deploy/sprites give each one's name, its size and how many frames
-its loop takes. pool.py packs them, and deploy/sprites/tables.py adds the names.
+foul_font.json, clean_font.json, temple_bell.json and dry_stone.json in deploy/sprites give each one's name, its size and
+how many frames its loop takes. pool.py packs them, and deploy/sprites/tables.py adds the names.
 """
 import json
 import math
@@ -137,8 +138,36 @@ def bell(width, height, phase):
     return small(picture, width, height)
 
 
+def slab(width, height, phase):
+    """The dry stone at a point of its loop: foam runs around it."""
+    picture = Image.new('RGBA', (width * SCALE, height * SCALE))
+    s = SCALE
+    middle, rim, top = width * s / 2, (width / 2 - 5) * s, (width / 2 - 5) * FLAT * s + 3 * s
+    pixels = picture.load()
+    foot = top + 9 * s
+    for y in range(picture.height):
+        for x in range(picture.width):
+            across, down = (x - middle) / (rim + 4 * s), (y - foot) / ((rim + 4 * s) * FLAT)
+            reach, angle = math.hypot(across, down), math.atan2(down, across)
+            if reach < 1 + 0.03 * math.sin(7 * angle + 2 * math.pi * phase):
+                light = math.sin(11 * angle - 2 * math.pi * phase) > -0.2 and reach > 0.9
+                pixels[x, y] = (GLINT if light else CLEAN_LIGHT) + (255,)
+    turned(picture, middle, top, foot, lambda level: rim * (0.96 + 0.04 * level),
+           lambda across, level: mixed(shade(across, STONE_LIGHT, STONE, STONE_DARK), MOSS, 0.5 * (level > 0.7)))
+    draw = ImageDraw.Draw(picture)
+    for size, color in ((1, STONE_LIGHT), (0.94, STONE), (0.62, STONE_DARK), (0.59, STONE)):
+        draw.ellipse([middle - rim * size, top - rim * size * FLAT, middle + rim * size, top + rim * size * FLAT],
+                     fill=color + (255,))
+    for turn in range(8):   # the ring's marks
+        angle = math.pi * turn / 4
+        x, y = middle + math.cos(angle) * rim * 0.77, top + math.sin(angle) * rim * 0.77 * FLAT
+        draw.ellipse([x - 2 * s, y - 0.9 * s, x + 2 * s, y + 0.9 * s], fill=STONE_DARK + (255,))
+    return small(picture, width, height)
+
+
 def main():
-    for name, draw in (('foul_font', font(False)), ('clean_font', font(True)), ('temple_bell', bell)):
+    for name, draw in (('foul_font', font(False)), ('clean_font', font(True)), ('temple_bell', bell),
+                       ('dry_stone', slab)):
         thing = json.loads((Path(__file__).parent / f'{name}.json').read_text(encoding='utf-8'))
         save(thing, [draw(thing['width'], thing['height'], index / thing['frames']) for index in range(thing['frames'])])
 

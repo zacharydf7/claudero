@@ -1,0 +1,606 @@
+//===== The Tyrant's Throne ==================================
+//= What happens in the Tyrant's Throne (a3_dun03, act3.txt, #261):
+//= - The tide, which rises in rings from the throne and drains again (throne_tide.txt), takes HP from players and gives it
+//=   to monsters.
+//= - Honor Guards' sweeps, Coral Bulwarks' spikes and the Tide Heralds' horns.
+//= - The Drowned Tyrant, in four stages.
+//= - Sister Maren with Above the Tide (93070), and a cache behind the throne that opens once for each character.
+//============================================================
+
+-	script	TyrantsThrone	-1,{
+OnInit:
+	.Map$ = "a3_dun03";
+	// The tide's round: how long it stays low, and at each of its three stages
+	setarray .StageFor, 80, 60, 40, 60;
+	.WetEvery = 3;
+	.WetHurt = 2;	// percent of Max HP, for players to lose and monsters to gain
+	.WetLeast = 10;	// percent of Max HP that it leaves, but for the Tyrant's last stage
+	.WetSlow = 30;
+	.LowAfter = 300;	// after the Tyrant has fallen
+	// The monsters
+	.TrickEvery = 8;
+	.SweepReach = 2;
+	.SweepHurt = 8;
+	.SpikesEvery = 15;
+	.SpikesFor = 5;
+	.HornFor = 20;
+	.HornEvery = 60;	// for each Herald
+	// The Drowned Tyrant: the HP percent each stage ends at, and how long it lasts at least
+	setarray .Mark, 70, 40, 15;
+	.StageLeast = 10;
+	.TridentEvery = 12;
+	.TridentReach = 10;
+	.TridentHurt = 15;
+	.HighEvery = 60;
+	.HighFor = 30;
+	setarray .StoneX, 85, 113, 99;
+	setarray .StoneY, 93, 93, 78;
+	.StoneFor = 10;
+	.WhirlEvery = 10;
+	.WhirlReach = 5;
+	.WhirlHurt = 12;
+	.WorseEvery = 10;
+	.DryMost = 10;	// Above the Tide: seconds of a high tide in the water that are still dry enough
+	.Stage = -1;
+	for (.@k = 0; .@k < 3; .@k++)
+		disablenpc "Dry Stone#tt" + .@k;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	.Tick++;
+	freeloop(1);
+	callsub S_Tyrant;	// in an empty hall too: he goes back to his throne
+	if (!getmapusers(.Map$))
+		end;
+	callsub S_Tide;
+	callsub S_Players;
+	if (.Tick % .WetEvery == 0)
+		callsub S_Monsters;
+	if (.Tick % 2)
+		callsub S_Foam;
+	end;
+
+//===== The tide
+// S_Tide: how high the water is now (.Level, 0 to 3). While the Tyrant fights it's his: it comes and goes when he says.
+S_Tide:
+	if (.Now >= .TurnsAt) {
+		.Turn = (.Turn + 1) % 4;
+		.TurnsAt = .Now + .StageFor[.Turn];
+	}
+	.@was = .Level;
+	if (.Stage >= 0)
+		.Level = .Stage == 3 || .HighTill > .Now ? 3 : 0;
+	else if (.LowTill > .Now)
+		.Level = 0;
+	else
+		.Level = min(3, .Turn + (.HornTill > .Now));
+	if (.Level == .@was || .Stage >= 0)
+		return;
+	if (!.Level)
+		callsub S_Tell, "The water drains away, all of it at once.", 0x99CCFF;
+	else if (.Level < .@was)
+		callsub S_Tell, "The water sinks a little.", 0x99CCFF;
+	else {
+		setarray .@line$, "", "Water wells up around the throne.", "The water reaches the galleries.",
+			"The water stands in every hall but the first.";
+		callsub S_Tell, .@line$[.Level], 0xFF8866;
+	}
+	return;
+
+// S_Wet <x>, <y>: whether that cell is under water.
+S_Wet:
+	.@ring = atoi(charat($@Tide$[getarg(1) / 4], getarg(0) / 4));
+	return .@ring > 0 && .@ring <= .Level;
+
+// S_OnStone <x>, <y>: whether a player there stands on one of the three stones of the Tyrant's high tide. The first to
+// stand on one sets it off, and it sinks .StoneFor seconds later.
+S_OnStone:
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (distance(getarg(0), getarg(1), .StoneX[.@k], .StoneY[.@k]) > 1)
+			continue;
+		if (!.StoneTill[.@k]) {
+			.StoneTill[.@k] = .Now + .StoneFor;
+			npctalk "*it shifts under your feet*", "Dry Stone#tt" + .@k;
+		}
+		return .Now < .StoneTill[.@k];
+	}
+	return false;
+
+// S_Players: every second for everybody here: the water, and an Honor Guard that has reached them.
+S_Players:
+	.OnStone = 0;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (!Hp) {
+			detachrid;
+			continue;
+		}
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@wet = callsub(S_Wet, .@x, .@y);
+		if (.@wet && .Stage == 1) {
+			if (callsub(S_OnStone, .@x, .@y)) {
+				.@wet = false;
+				.OnStone = .@aids[.@i];
+			}
+		}
+		if (.@wet) {
+			if (!isequipped(61698))	// Tidewalker Boots
+				sc_start SC_SLOWDOWN, 1500, .WetSlow, 10000, SCSTART_NOAVOID;
+			if (.Tick % .WetEvery == 0) {
+				.@hurt = .WetHurt + (.Stage == 3 ? (.Now - .Since) / .WorseEvery : 0);
+				if (.Stage == 3 || Hp / (MaxHp / 100 + 1) > .WetLeast) {
+					specialeffect2 EF_WATER_SMOKE;
+					percentheal -.@hurt, 0;
+				}
+			}
+		}
+		if (.Stage == 1 && .HighTill > .Now)
+			callsub S_Count, .@wet;
+		callsub S_Sweep;
+		detachrid;
+	}
+	return;
+
+// S_Count <wet>: Above the Tide (93070): how many seconds of this high tide the attached player has spent in the water.
+S_Count:
+	if (checkquest(93070) != 1 || A3Dry || @dryfight != .Fight)
+		return;
+	if (@wet > .DryMost)
+		return;
+	@wet += getarg(0);
+	if (@wet > .DryMost)
+		dispbottom "Above the Tide: too wet. Come back when the Tyrant does.", 0xFFAA66;
+	else
+		showscript "" + @wet + " / " + .DryMost, getcharid(3), SELF;
+	return;
+
+S_Sweep:
+	if (@sweep) {
+		.@gid = @sweep;
+		@sweep = 0;
+		if (!callfunc("F_Alive", .@gid))
+			return;
+		getunitdata .@gid, .@mob;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		if (distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) > .SweepReach)
+			return;
+		specialeffect2 EF_BASH;
+		percentheal -.SweepHurt, 0;
+		dispbottom "The halberd comes around. When an Honor Guard draws it back, get " + (.SweepReach + 1) + " cells away.",
+			0xFFAA66;
+		return;
+	}
+	if (.Now < @swept)
+		return;
+	@sweep = callfunc("F_Attacker", .SweepReach, " 31336 ");
+	if (!@sweep)
+		return;
+	@swept = .Now + .TrickEvery;
+	unittalk @sweep, getunitname(@sweep) + " : *draws back its halberd*";
+	return;
+
+// S_Monsters: every .WetEvery seconds. The water heals whatever stands in it but the Tyrant. A Tide Herald that sees
+// somebody raises its horn, and blows it the next time around if it's still alive: the water is a stage higher for
+// .HornFor seconds. A Coral Bulwark that has been hit glows, and then its spikes throw back some of what hits it up close.
+// .Began<gid> is when it raised its horn or began to glow. A monster keeps its GID when it comes back, so one that was
+// killed meanwhile mustn't go on where it left off.
+S_Monsters:
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		.@id = .@mob[UMOB_MOBID];
+		if (.@mob[UMOB_HP] <= 0 || .@id == 31021)
+			continue;
+		if (.@mob[UMOB_HP] < .@mob[UMOB_MAXHP] && callsub(S_Wet, .@mob[UMOB_X], .@mob[UMOB_Y]))
+			setunitdata .@gid, UMOB_HP,
+				min(.@mob[UMOB_MAXHP] + 0, .@mob[UMOB_HP] + max(1, .@mob[UMOB_MAXHP] / 100 * .WetHurt));
+		if (.@id != 31754 && .@id != 31337)
+			continue;
+		.@began = getd(".Began" + .@gid);
+		if (.@began) {
+			setd ".Began" + .@gid, 0;
+			if (.@id == 31754)
+				setunitdata .@gid, UMOB_MODE, getmonsterinfo(31754, MOB_MODE);
+			if (.Now - .@began > .WetEvery + 1)
+				continue;
+			setd ".Next" + .@gid, .Now + (.@id == 31754 ? .HornEvery : .SpikesEvery);
+			if (.@id == 31337) {
+				sc_start SC_REFLECTSHIELD, .SpikesFor * 1000, 1, 10000, SCSTART_NOAVOID, .@gid;
+				continue;
+			}
+			unittalk .@gid, getunitname(.@gid) + " : *blows*";
+			if (.Stage < 0 && .HornTill <= .Now && .LowTill <= .Now && .Level < 3)
+				callsub S_Tell, "A horn, somewhere in the halls. The sea answers it.", 0xFF8866;
+			.HornTill = .Now + .HornFor;
+		} else if (.@mob[UMOB_TARGETID] && .Now >= getd(".Next" + .@gid)) {
+			if (.@id == 31337 && .@mob[UMOB_HP] >= .@mob[UMOB_MAXHP])
+				continue;
+			setd ".Began" + .@gid, .Now;
+			if (.@id == 31754)
+				callfunc "F_BossHold", .@gid;
+			unittalk .@gid, getunitname(.@gid) + (.@id == 31754 ? " : *raises its horn*" : " : *glows*");
+		}
+	}
+	return;
+
+// S_Foam: every 2 seconds, foam along the water's edge near each player, up to twelve in all.
+S_Foam:
+	if (!.Level)
+		return;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n && .@foam < 12; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		for (.@k = 0; .@k < 25 && .@foam < 12; .@k++) {
+			.@bx = .@x / 4 - 2 + .@k % 5;
+			.@by = .@y / 4 - 2 + .@k / 5;
+			if (.@bx < 1 || .@by < 1 || .@bx > 48 || .@by > 48)
+				continue;
+			.@ring = atoi(charat($@Tide$[.@by], .@bx));
+			if (!.@ring || .@ring > .Level || !checkcell(.Map$, .@bx * 4 + 2, .@by * 4 + 2, cell_chkpass))
+				continue;
+			// It's an edge if one of the four beside it can be walked on and is dry.
+			.@edge = false;
+			for (.@s = 0; .@s < 4; .@s++) {
+				.@nx = .@bx + (.@s == 0) - (.@s == 1);
+				.@ny = .@by + (.@s == 2) - (.@s == 3);
+				.@next = atoi(charat($@Tide$[.@ny], .@nx));
+				if ((!.@next || .@next > .Level) && checkcell(.Map$, .@nx * 4 + 2, .@ny * 4 + 2, cell_chkpass))
+					.@edge = true;
+			}
+			if (!.@edge)
+				continue;
+			movenpc "#ttfoam" + .@foam, .@bx * 4 + rand(4), .@by * 4 + rand(4);
+			specialeffect EF_WATER_SMOKE, AREA, "#ttfoam" + .@foam;
+			.@foam++;
+		}
+	}
+	return;
+
+S_Tell:
+	.@n = getmapunits(BL_PC, .Map$, .@who);
+	for (.@j = 0; .@j < .@n; .@j++)
+		dispbottom getarg(0), getarg(1), convertpcinfo(.@who[.@j], CPC_CHAR);
+	return;
+
+//===== The Drowned Tyrant ===================================
+// - Court, down to .Mark[0] percent: every .TridentEvery seconds he thrusts his trident along a line of up to
+//   .TridentReach cells.
+// - High tide, down to .Mark[1]: the same, and every .HighEvery seconds the water stands at its highest for .HighFor
+//   seconds. Three stones rise out of the floor (S_OnStone), and he goes for whoever stands on one.
+// - Whirlpools, down to .Mark[2]: every .WhirlEvery seconds up to three spots pull in everybody around them.
+// - The god drowns: the same, and the water comes back and stays. Every .WorseEvery seconds it takes 1% more, down to the
+//   last.
+S_Tyrant:
+	.@last = .Tyrant;
+	.Tyrant = callfunc("F_Boss", .Map$, 31021, .Stage < 0 ? 0 : .@last);
+	if (.Tyrant)
+		getunitdata .Tyrant, .@mob;
+	if (.Tyrant != .@last || .@mob[UMOB_HP] <= 0) {
+		if (.@last && .Stage >= 0)
+			callsub S_Falls;
+		callsub S_Rests;
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	.@near = callfunc("F_Living", .Map$, .@x, .@y, 20);
+	if (!.@near) {
+		// What he was about to do doesn't wait for them to come back.
+		if (.TridentAt)
+			setunitdata .Tyrant, UMOB_MODE, getmonsterinfo(31021, MOB_MODE);
+		.TridentAt = .WhirlAt = 0;
+		if (.Stage < 0 || ++.Alone < 60)
+			return;
+		callsub S_Rests;
+		setunitdata .Tyrant, UMOB_HPMARK, 0;
+		setunitdata .Tyrant, UMOB_HP, .@mob[UMOB_MAXHP];
+		unitwarp .Tyrant, .Map$, 99, 93;
+		return;
+	}
+	.Alone = 0;
+	if (.Stage < 0) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] && !.@mob[UMOB_TARGETID])
+			return;
+		.Fight++;
+		.TridentNext = .Now + 5;
+		callsub S_Stage, 0, .@mob[UMOB_MAXHP];
+	}
+	if (.Stage < 3 && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 100 * .Mark[.Stage] && .Now >= .Since + .StageLeast)
+		callsub S_Stage, .Stage + 1, .@mob[UMOB_MAXHP];
+	if (.Stage == 1)
+		callsub S_High;
+	if (.Stage < 2)
+		callsub S_Trident, .@x, .@y, .@near;
+	else
+		callsub S_Whirl, .@x, .@y;
+	return;
+
+// S_Stage <stage>, <his Max HP>: the next stage begins. No hit takes him below the end of it (UMOB_HPMARK).
+S_Stage:
+	.Stage = getarg(0);
+	.Since = .Now;
+	setunitdata .Tyrant, UMOB_HPMARK, .Stage < 3 ? getarg(1) / 100 * .Mark[.Stage] : 0;
+	if (.TridentAt)
+		setunitdata .Tyrant, UMOB_MODE, getmonsterinfo(31021, MOB_MODE);
+	.TridentAt = 0;
+	.HighNext = .Now + 3;
+	.WhirlNext = .Now + 3;
+	setarray .@line$, "Who comes to pray?", "Kneel, then. The sea will do the rest.", "Deeper. You're not deep enough to be heard.",
+		"I signed for you. For ALL of you. So DROWN with me!";
+	unittalk .Tyrant, "Drowned Tyrant : " + .@line$[.Stage];
+	if (.Stage == 1) {
+		.@n = getareaunits(BL_PC, .Map$, 99 - 30, 93 - 28, 99 + 30, 93 + 28, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			if (attachrid(.@aids[.@i])) {
+				@dryfight = .Fight;
+				@wet = 0;
+				detachrid;
+			}
+	} else {
+		.HighTill = 0;
+		callsub S_Stones, 0;
+	}
+	if (.Stage == 3)
+		callsub S_Tell, "The sea comes in and doesn't leave. It takes more every " + .WorseEvery + " seconds.", 0xFF6644;
+	return;
+
+// S_Rests: he isn't fighting anybody.
+S_Rests:
+	.Stage = -1;
+	.TridentAt = .WhirlAt = .HighTill = .Alone = 0;
+	callsub S_Stones, 0;
+	return;
+
+// S_Falls: he has fallen. The water stays away for .LowAfter seconds.
+S_Falls:
+	.LowTill = .Now + .LowAfter;
+	callsub S_Tell, "The sea lets go of the hall. It's quiet, and it stays dry for " + .LowAfter / 60 + " minutes.", 0x99CCFF;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (checkquest(93070) == 1 && !A3Dry && @dryfight == .Fight && @wet <= .DryMost && .Stage > 1) {
+			A3Dry = 1;
+			questinfo_refresh;
+			dispbottom "Above the Tide: he's down, and your feet are dry. Tell Sister Maren, by the entrance (100, 182).",
+				0x99FF99;
+		}
+		@dryfight = 0;
+		detachrid;
+	}
+	return;
+
+// S_Trident <x>, <y>, <player near him>
+S_Trident:
+	if (.TridentAt) {
+		if (.Now < .TridentAt)
+			return;
+		.TridentAt = 0;
+		setunitdata .Tyrant, UMOB_MODE, getmonsterinfo(31021, MOB_MODE);
+		callfunc "F_Line", .Map$, getarg(0), getarg(1), .TridentTo / 1000, .TridentTo % 1000, .TridentHurt,
+			"His trident. When the Tyrant levels it, get off the line.";
+		return;
+	}
+	if (.Now < .TridentNext)
+		return;
+	getmapxy .@m$, .@px, .@py, BL_PC, getarg(2);
+	if (.@px == getarg(0) && .@py == getarg(1))
+		return;
+	.TridentNext = .Now + .TridentEvery;
+	.TridentAt = .Now + 2;
+	callfunc "F_BossHold", .Tyrant;
+	.TridentTo = callfunc("F_LineMark", .Map$, getarg(0), getarg(1), .@px - getarg(0), .@py - getarg(1), .TridentReach, "#ttline");
+	unittalk .Tyrant, "Drowned Tyrant : *levels his trident*";
+	return;
+
+S_High:
+	if (.Now >= .HighNext) {
+		.HighNext = .Now + .HighEvery;
+		.HighTill = .Now + .HighFor;
+		.@n = getmapunits(BL_PC, .Map$, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			if (attachrid(.@aids[.@i])) {
+				if (@wet <= .DryMost)
+					@wet = 0;	// each high tide counts for itself
+				detachrid;
+			}
+		deletearray .StoneTill;
+		callsub S_Stones, 7;
+		callsub S_Tell, "The sea rises to the Tyrant's knees. Three stones by the throne stay dry, each for " + .StoneFor +
+			" seconds.", 0xFF6644;
+		return;
+	}
+	if (!.HighTill)
+		return;
+	if (.Now >= .HighTill) {
+		.HighTill = 0;
+		callsub S_Stones, 0;
+		return;
+	}
+	for (.@k = 0; .@k < 3; .@k++)
+		if (!.StoneTill[.@k] || .Now < .StoneTill[.@k])
+			.@up |= 1 << .@k;
+	callsub S_Stones, .@up;
+	if (.OnStone && !.TridentAt)
+		unitattack .Tyrant, .OnStone;
+	return;
+
+// S_Stones <bits>: each of the three stones whose bit is set is up, on the floor and on everybody's minimap, and the
+// others are gone.
+S_Stones:
+	if (getarg(0) == .StonesUp)
+		return;
+	.StonesUp = getarg(0);
+	for (.@k = 0; .@k < 3; .@k++)
+		if (.StonesUp & 1 << .@k)
+			enablenpc "Dry Stone#tt" + .@k;
+		else
+			disablenpc "Dry Stone#tt" + .@k;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (attachrid(.@aids[.@i])) {
+			callfunc "F_SpotMarks", "Dry Stone#tt", 3, .StonesUp, 510, 0xFFFFFF;
+			detachrid;
+		}
+	return;
+
+// S_Whirl <x>, <y>: spots under up to three players, and 2 seconds later everybody within .WhirlReach cells of one is
+// pulled into its middle.
+S_Whirl:
+	if (.WhirlAt) {
+		if (.Now < .WhirlAt)
+			return;
+		.WhirlAt = 0;
+		for (.@k = 0; .@k < .Whirls; .@k++) {
+			specialeffect EF_WATERBALL2, AREA, "#ttwhirl" + .@k;
+			.@n = getareaunits(BL_PC, .Map$, .WhirlX[.@k] - .WhirlReach, .WhirlY[.@k] - .WhirlReach,
+				.WhirlX[.@k] + .WhirlReach, .WhirlY[.@k] + .WhirlReach, .@aids);
+			for (.@i = 0; .@i < .@n; .@i++) {
+				if (inarray(.@pulled, .@aids[.@i]) >= 0)
+					continue;
+				.@pulled[getarraysize(.@pulled)] = .@aids[.@i];
+				unitslide .@aids[.@i], .WhirlX[.@k], .WhirlY[.@k];
+				callfunc "F_Struck", .@aids[.@i], .WhirlHurt,
+					"The whirlpool drags you in. When a mark appears, get " + (.WhirlReach + 1) + " cells away from it.";
+			}
+		}
+		return;
+	}
+	if (.Now < .WhirlNext)
+		return;
+	.WhirlNext = .Now + .WhirlEvery;
+	.WhirlAt = .Now + 2;
+	.Whirls = callfunc("F_MarkPlayers", .Map$, getarg(0), getarg(1), 14, "#ttwhirl", .WhirlX, .WhirlY);
+	unittalk .Tyrant, "Drowned Tyrant : *turns his trident in the water*";
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$ || @throne)
+		end;
+	@throne = true;
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	end;
+
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@throne = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	setarray .@line$,
+		"Something drips. A little louder each time.",
+		"A voice from the end of the hall: Who comes to pray?",
+		"Footprints on the wet floor, going in. None come out.",
+		"Every torch leans toward the throne. There's no wind down here.";
+	dispbottom .@line$[rand(getarraysize(.@line$))], 0xE0C080;
+	end;
+}
+
+// The foam, the trident's line and the whirlpools
+a3_dun03,1,1,0	script	#ttfoam0	HIDDEN_NPC,{
+	end;
+}
+a3_dun03,1,1,0	duplicate(#ttfoam0)	#ttfoam1	HIDDEN_NPC
+a3_dun03,1,1,0	duplicate(#ttfoam0)	#ttfoam2	HIDDEN_NPC
+a3_dun03,1,1,0	duplicate(#ttfoam0)	#ttfoam3	HIDDEN_NPC
+a3_dun03,1,1,0	duplicate(#ttfoam0)	#ttfoam4	HIDDEN_NPC
+a3_dun03,1,1,0	duplicate(#ttfoam0)	#ttfoam5	HIDDEN_NPC
+a3_dun03,1,1,0	duplicate(#ttfoam0)	#ttfoam6	HIDDEN_NPC
+a3_dun03,1,1,0	duplicate(#ttfoam0)	#ttfoam7	HIDDEN_NPC
+a3_dun03,1,1,0	duplicate(#ttfoam0)	#ttfoam8	HIDDEN_NPC
+a3_dun03,1,1,0	duplicate(#ttfoam0)	#ttfoam9	HIDDEN_NPC
+a3_dun03,1,1,0	duplicate(#ttfoam0)	#ttfoam10	HIDDEN_NPC
+a3_dun03,1,1,0	duplicate(#ttfoam0)	#ttfoam11	HIDDEN_NPC
+a3_dun03,1,1,0	duplicate(#ttfoam0)	#ttline0	HIDDEN_NPC
+a3_dun03,1,1,0	duplicate(#ttfoam0)	#ttline1	HIDDEN_NPC
+a3_dun03,1,1,0	duplicate(#ttfoam0)	#ttline2	HIDDEN_NPC
+a3_dun03,1,1,0	duplicate(#ttfoam0)	#ttwhirl0	HIDDEN_NPC
+a3_dun03,1,1,0	duplicate(#ttfoam0)	#ttwhirl1	HIDDEN_NPC
+a3_dun03,1,1,0	duplicate(#ttfoam0)	#ttwhirl2	HIDDEN_NPC
+
+// The three stones of his high tide (S_High)
+a3_dun03,85,93,4	script	Dry Stone#tt0	31755,{
+	end;
+}
+a3_dun03,113,93,4	duplicate(Dry Stone#tt0)	Dry Stone#tt1	31755
+a3_dun03,99,78,4	duplicate(Dry Stone#tt0)	Dry Stone#tt2	31755
+
+//===== Above the Tide =======================================
+// Sister Maren's quest (93070): beat the Tyrant with no more than .DryMost seconds of each high tide in the water (S_Count).
+a3_dun03,100,182,4	script	Sister Maren#tt	4_F_SISTER,{
+	mes "[Sister Maren]";
+	switch (checkquest(93070)) {
+	case -1:
+		mes "This far, and no further. The water has never come up to this step. I've counted.";
+		if (BaseLevel < 69)
+			close;
+		next;
+		mes "[Sister Maren]";
+		mes "When the Tyrant is losing, he calls it. ^0000FFThe sea comes up over the whole hall^000000, and everybody he ever " +
+			"beat was beaten then.";
+		mes "Three stones by his throne stay ^0000FFdry^000000. For a while. He was a king before he was a god, and a king has " +
+			"to stand somewhere.";
+		mes "^777777(" + callfunc("F_PowerLine", 70, 75, callfunc("F_MapPower", "a3_dun03", 70, 75)) + ")^000000";
+		next;
+		if (select("I'll beat him dry", "Not now") == 2)
+			close;
+		setquest 93070;
+		questinfo_refresh;
+		mes "[Sister Maren]";
+		mes "Beat him, and don't spend more than ^0000FF10 seconds^000000 of any high tide in the water. A stone sinks after ten, so " +
+			"know which one is next before you need it.";
+		mes "^777777(The seconds show over your head, and the stones on your minimap.)^000000";
+		close;
+	case 1:
+		if (!A3Dry) {
+			mes "Your boots are wet. So he's still sitting there, or you swam. Ten seconds, no more.";
+			close;
+		}
+		callfunc "F_SideDone", 93070, "#DrownedLegacy", 8, 100, "Above the Tide";
+		callfunc "F_GetUnique", 61698;	// Tidewalker Boots
+		getexp 180000, 144000;
+		questinfo_refresh;
+		mes "Dry. Look at you. ^0000FFDry.^000000 Not one of us ever thought of just... standing somewhere else.";
+		next;
+		mes "[Sister Maren]";
+		mes "These were made for the priest who was meant to talk to him. He never wore them. Water ^0000FFdoesn't slow you^000000 " +
+			"in them, down here or anywhere in these lands.";
+		mes "^777777(They're unidentified: a Magnifier shows their bonuses.)^000000";
+		close;
+	default:
+		mes "The tide will bring him in again. It always does. Only smaller, I think.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 69 && checkquest(93070) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93070) == 1 && A3Dry";
+	end;
+}
+
+//===== The cache ============================================
+// A3ThroneCache: it opens once for each character.
+a3_dun03,100,55,4	script	King's Coffer#tt	4_TREASURE_BOX,{
+	mes "[King's Coffer]";
+	if (A3ThroneCache) {
+		mes "Empty. The lid says ^0000FFFOR THE WALL^000000.";
+		close;
+	}
+	if (!checkweight(60024, 1, 60133, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A3ThroneCache = 1;
+	getitem 60024, 1;	// Gold Key
+	getitem 60133, 10;	// Abyssal Brine
+	mes "On the lid, in good plain letters: ^0000FFFOR THE WALL^000000. There was never a wall. He bought something else.";
+	close;
+}

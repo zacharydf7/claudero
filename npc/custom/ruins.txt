@@ -238,7 +238,8 @@ S_Players:
 		.@held = @dryadhold > .Now;
 		.@pulled = .@alive && callsub(S_InCurrent, .@x, .@y);
 		if (.@pulled) {
-			sc_start SC_SLOWDOWN, 1500, 100, 10000, SCSTART_NOAVOID;
+			if (!isequipped(61698))	// Tidewalker Boots
+				sc_start SC_SLOWDOWN, 1500, 100, 10000, SCSTART_NOAVOID;
 			if (!@current)
 				dispbottom "The water is up to your chest, and it wants to go somewhere. You're slow in it, and " +
 					"whatever follows you in is easier to hurt.", 0x9CD8E8;

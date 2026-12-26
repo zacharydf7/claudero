@@ -462,15 +462,16 @@ a3_dun02,205,190,28,45	monster	Tidebound Knight	31332,14,20000,40000
 a3_dun02,130,70,30,35	monster	Font Spawn	31750,10,5000,25000
 a3_dun02,213,90	boss_monster	Font Devourer	31335,1,900000
 
-// The Tyrant's Throne (70-72): the Drowned Tyrant's court (db/import/mob_db.yml), and the act's boss every
-// 5 to 7.5 minutes in the great hall. Shell Vanguards strike twice and stun, Coral Bulwarks strike with
-// water and brace against ranged attacks, Knights of the Deep break armor and strike with shadow, and Tide
-// Elementals cast Water Ball and Frost Diver.
-a3_dun03,0,0	monster	Shell Vanguard	31336,25
-a3_dun03,0,0	monster	Coral Bulwark	31337,20
-a3_dun03,0,0	monster	Knight of the Deep	31338,4
-a3_dun03,0,0	monster	Tide Elemental	31339,4
-a3_dun03,99,93,20,20	boss_monster	Drowned Tyrant	31021,1,300000,150000
+// The Tyrant's Throne (71-76, #261). Honor Guards walk every hall, Coral Bulwarks stand in the galleries west and east,
+// Tide Elementals fill the south halls, Tide Heralds the way in, and the Knights of the Deep the floor around the throne.
+// The Drowned Tyrant, the act's boss, sits on it. The tide and what they all do are in tyrants_throne.txt.
+a3_dun03,0,0	monster	Honor Guard	31336,40
+a3_dun03,35,95,25,55	monster	Coral Bulwark	31337,14,20000,40000
+a3_dun03,165,95,25,55	monster	Coral Bulwark	31337,14,20000,40000
+a3_dun03,100,30,65,20	monster	Tide Elemental	31339,20,15000,45000
+a3_dun03,100,92,30,28	monster	Knight of the Deep	31338,16,20000,40000
+a3_dun03,100,150,45,24	monster	Tide Herald	31754,15,30000,60000
+a3_dun03,99,93	boss_monster	Drowned Tyrant	31021,1,1200000,600000,0,2
 
 // The Rotmire Mangrove (125-129): the Deep Jungle rotted under the returning sea (db/import/mob_db.yml). Everything
 // in the Tidefall attacks on sight, and its maps are crowded. Bogback Toads, which strike with water and stun, and

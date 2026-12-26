@@ -12,7 +12,7 @@ OnInit:
 	setarray $@SunMaps$, "a2_fild01", "a2_fild03", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03";
 	setarray $@TideMaps$, "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03", "a3_lib", "a3_wreck";
 	// The common material of each (act3_elites.txt): Seal Blubber, Blasting Powder, Blessed Salt, Blotted Hymnal, Font
-	// Bile, Tortoise Scute, Tarnished Sigil and Kraken Ink
+	// Bile, Barnacled Plate, Tarnished Sigil and Kraken Ink
 	setarray $@TideGoods, 60121, 60123, 60126, 60128, 60130, 60132, 60118, 60122;
 	.Spots = 6;	// on each map, enough for two elites at a time
 	// Fire, then seawater
@@ -87,6 +87,10 @@ S_Map:
 				continue;
 			attachrid .@aids[.@i];
 			if (.@wet) {
+				if (isequipped(61698)) {	// Tidewalker Boots
+					detachrid;
+					break;
+				}
 				if (Hp && !getstatus(SC_SLOWDOWN))
 					dispbottom "The seawater drags at your legs. Step out of it!", 0x88CCFF;
 				if (Hp)

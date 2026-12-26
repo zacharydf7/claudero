@@ -3,7 +3,7 @@
 Two floors under the sea, for levels 68 to 72. Upstairs they sing, and downstairs they drink.
 
 The doors are in the north of [the Drowned Isle](/guide/isle), at 154,241. The stairs down are on the far side of the first
-floor, at 167,19, and the way on to the Tyrant's Throne is on the second, at 217,71.
+floor, at 167,19, and the way on to [the Tyrant's Throne](/guide/throne) is on the second, at 217,71.
 
 ## The first floor: the dirge
 

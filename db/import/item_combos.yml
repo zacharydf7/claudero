@@ -1037,7 +1037,7 @@ Body:
       bonus2 bResEff,Eff_Silence,5000;
   - Combos:
       - Combo:
-          - Shell_Vanguard_Card
+          - Honor_Guard_Card
           - Coral_Bulwark_Card
           - Deep_Knight_Card
     Script: |
