@@ -4,7 +4,7 @@ What each Memory Instance pays at every clear, and what its relics buy.
 
 ## Earning relics
 
-The fourteen Memory Instances open from the camps' instance guides, with no cooldowns (see the
+The fifteen Memory Instances open from the camps' instance guides, with no cooldowns (see the
 [Rifts guide](/guide/rifts)). Every clear pays each player on the last boss's map, even if they've fallen, at any
 level:
 
@@ -33,6 +33,7 @@ level:
 - **Water Garden:** 3 Pretty Little Candle, plus 24 materials for Brewing. Skyreach's guide opens it and the Villa of
   Deception once you've beaten the Valkyrie Queen.
 - **Villa of Deception:** 3 Amethyst Fragment, plus 24 materials for Runes.
+- **The Fall of Glast Heim:** 3 Supper Invitation. Torhild opens it in Selvage, once you've finished Outward.
 
 Bosses drop fewer relics the further your level is from theirs, down to half from 16 levels away.
 
@@ -88,6 +89,27 @@ Poison fog comes up where you land 2 seconds later, so walk away at once.
    HP and lands back in Schulang's hall. Any of the four stones beside the chandelier takes the circles away for 20
    seconds, for 10% of your max HP and SP.
 
+### The night in the Fall of Glast Heim
+
+You come up a drain into the castle on its last night. Four people need you, each in a hall of their own. **You can't fail
+the run:** whoever you save helps you in the last fight, and whoever you don't comes for you there.
+
+1. **Sister Agneta,** in the infirmary, comes first. Three waves of guards head for her wounded, who lose 2% a second for
+   each guard within 6 cells of the beds. Keep them from reaching 0%.
+2. **Tam,** in the stables, is in one of eight feed boxes. A wrong box tells you which way he is, and how far. Every 12
+   seconds the Searcher opens one itself, so stay at least 4 cells away from the one it picks.
+3. **The White Knight,** in the barracks, is held by four roots. Have all four down at once: each grows back after
+   35 seconds. You have 150 seconds.
+4. **Khalitzburg,** in the training hall, has to be beaten down to 30% of her HP in 200 seconds. When she's on a burning
+   seal nothing hurts her, and it heals her. Stand on it with her for 2 seconds, and it goes out. She takes 50% more damage
+   for 8 seconds after that.
+5. **King Schmidt** waits in the throne room once you've been through all four. When he lifts his sword, get behind him.
+   When the spot you're standing on is marked, the ceiling is about to land there, so get 4 cells away.
+6. **The way out** is down the drains, with the roof falling in behind you. Run south and don't stop to fight.
+
+Agneta heals you, Tam's bell stuns the king's guards, the White Knight makes the king take 30% more damage for a while,
+and Khalitzburg blocks every other swing of his sword. The [walkthrough](/wiki/glast) has the details.
+
 ## Trading relics
 
 Talk to the guide who opens the instance and choose **Memory Instances**, then **Trade relics**. You can also trade on
@@ -127,6 +149,8 @@ Spirit) drops it 2% of the time, less often from 6 levels past the boss and neve
   you stand when you're hit. Up to 8 monsters near it go for the light instead of you, and bosses are immune.
 - **Silver Cloche**, from the Villa of Deception: 180 Amethyst Fragment. A shield that stops monsters more than 3
   cells away from noticing you until you attack. Bosses notice you anyway.
+- **Livery of the Four**, from the Fall of Glast Heim: 180 Supper Invitation. Armor that calls on one of the four every 8
+  skills: a heal, a stun around you, a burst of ATK and MATK, or a shield.
 
 The hospital's relics also buy official gear:
 

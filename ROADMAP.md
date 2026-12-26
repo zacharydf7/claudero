@@ -44,8 +44,10 @@ item on the board.
   site decides what goes up, with six monsters, a boss who builds, a race, two quests and a hat. Then First Drafts, a hall
   where five kinds of monster come back a draft better the more of them fall, with a boss who does the same from fight to
   fight, two quests and pages that copy a card. Last, the Gnawed Heart, where the floor gets eaten and roots grow it back,
-  with six monsters, the region's MVP, the end of its story with two endings, a side quest and a hat. The region's
-  uniques, instances and Waystones past Tier 25 come next.
+  with six monsters, the region's MVP, the end of its story with two endings, a side quest and a hat. Then Tier 7,
+  Unwritten: twenty uniques for the fourth classes and five from the bosses, and the Fall of Glast Heim, a Memory Instance
+  made for one player, where whoever gets saved helps against the king. A second instance and Waystones past Tier 25 come
+  next.
 
 ## Next
 

@@ -106,14 +106,15 @@ class RelicTests(unittest.TestCase):
     def test_instances_should_each_sell_their_bosss_unique_when_called(self):
         items, ids = relics.hunt.item_table()
         settings = relics.hunt.battle_settings()
-        mobs = {mob['Id']: mob for mob in relics.hunt.load('db/re/mob_db.yml')}
-        added = {mob['Id']: mob.get('Drops', []) for mob in relics.hunt.load('db/import/mob_db.yml')}
+        official, custom = ({mob['Id']: mob for mob in relics.hunt.load(f'db/{folder}/mob_db.yml')}
+                            for folder in ('re', 'import'))
         for run in self.DATA:
             with self.subTest(run['instance']):
                 uniques = [reward['id'] for reward in run['rewards'] if 61000 <= reward['id'] < 62000]
                 chances = {ids[drop['Item']]: relics.hunt.drop_rate(drop['Rate'], items[ids[drop['Item']]],
-                                                                    mobs[run['boss']], False, settings)
-                           for drop in added[run['boss']]}
+                                                                    official.get(run['boss'], custom[run['boss']]), False,
+                                                                    settings)
+                           for drop in custom[run['boss']].get('Drops', [])}
 
                 self.assertEqual(len(uniques), 1)
                 self.assertEqual(chances.get(uniques[0]), 200)

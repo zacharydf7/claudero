@@ -27941,6 +27941,380 @@ Body:
     Drops:
       - Item: Root_Bulb
         Rate: 10000
+  # The Fall of Glast Heim's (npc/custom/glast_fall.txt, #276), level 204 to 214: the night's guards and guests, the root
+  # that holds the White Knight, the ones who weren't saved, and the king. Nobody forgot to finish these.
+  - Id: 31801
+    AegisName: GF_PAGE
+    Name: Drowned Page
+    Level: 204
+    Hp: 3000000
+    BaseExp: 165000
+    JobExp: 212850
+    Attack: 4900
+    Attack2: 460
+    Defense: 600
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 206
+    Agi: 222
+    Vit: 130
+    Int: 95
+    Dex: 264
+    Luk: 95
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Worn_Out_Page
+        Rate: 1500
+  - Id: 31802
+    AegisName: GF_GUARD
+    Name: Night Guard
+    Level: 206
+    Hp: 4200000
+    BaseExp: 205000
+    JobExp: 264450
+    Attack: 5300
+    Attack2: 420
+    Defense: 720
+    MagicDefense: 10
+    Resistance: 100
+    MagicResistance: 100
+    Str: 252
+    Agi: 122
+    Vit: 186
+    Int: 68
+    Dex: 264
+    Luk: 72
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1500
+    AttackMotion: 1000
+    ClientAttackMotion: 720
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Brigan
+        Rate: 1500
+  - Id: 31803
+    AegisName: GF_ARCHER
+    Name: Night Archer
+    Level: 207
+    Hp: 3200000
+    BaseExp: 185000
+    JobExp: 238650
+    Attack: 4700
+    Attack2: 460
+    Defense: 560
+    MagicDefense: 20
+    Resistance: 100
+    MagicResistance: 100
+    Str: 168
+    Agi: 222
+    Vit: 116
+    Int: 212
+    Dex: 264
+    Luk: 98
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Ai: 05
+    Drops:
+      - Item: Brigan
+        Rate: 1500
+  - Id: 31804
+    AegisName: GF_UNINVITED
+    Name: Uninvited Guest
+    Level: 208
+    Hp: 5600000
+    BaseExp: 262000
+    JobExp: 337980
+    Attack: 5200
+    Attack2: 900
+    Defense: 650
+    MagicDefense: 16
+    Resistance: 100
+    MagicResistance: 100
+    Str: 222
+    Agi: 222
+    Vit: 132
+    Int: 84
+    Dex: 264
+    Luk: 102
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 130
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    Drops:
+      - Item: Old_Portrait
+        Rate: 800
+  - Id: 31806
+    AegisName: GF_SEARCHER
+    Name: The Searcher
+    Level: 212
+    Hp: 80000000
+    Attack: 5900
+    Attack2: 900
+    Defense: 680
+    MagicDefense: 32
+    Resistance: 120
+    MagicResistance: 120
+    Str: 260
+    Agi: 176
+    Vit: 190
+    Int: 170
+    Dex: 254
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 130
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+  - Id: 31807
+    AegisName: GF_ROOT
+    Name: Grasping Root
+    Level: 206
+    Hp: 1200000
+    Attack: 3200
+    Attack2: 400
+    Defense: 600
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 206
+    Agi: 90
+    Vit: 150
+    Int: 60
+    Dex: 240
+    Luk: 60
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1400
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Ai: 10
+  - Id: 31808
+    AegisName: GF_KHALITZBURG
+    Name: Captain Khalitzburg
+    Level: 212
+    Hp: 80000000
+    Attack: 5800
+    Attack2: 900
+    Defense: 720
+    MagicDefense: 28
+    Resistance: 120
+    MagicResistance: 120
+    Str: 260
+    Agi: 176
+    Vit: 190
+    Int: 170
+    Dex: 254
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 130
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+  - Id: 31809
+    AegisName: GF_WHITE_KNIGHT
+    Name: The White Knight
+    Level: 212
+    Hp: 80000000
+    Attack: 6000
+    Attack2: 900
+    Defense: 700
+    MagicDefense: 28
+    Resistance: 120
+    MagicResistance: 120
+    Str: 260
+    Agi: 176
+    Vit: 190
+    Int: 170
+    Dex: 254
+    Luk: 110
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Holy
+    ElementLevel: 3
+    WalkSpeed: 120
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+  - Id: 31810
+    AegisName: GF_AGNETA
+    Name: Sister Agneta
+    Level: 212
+    Hp: 80000000
+    Attack: 4800
+    Attack2: 2200
+    Defense: 620
+    MagicDefense: 40
+    Resistance: 120
+    MagicResistance: 120
+    Str: 260
+    Agi: 176
+    Vit: 190
+    Int: 170
+    Dex: 254
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Holy
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+  - Id: 31811
+    AegisName: GF_KING
+    Name: King Schmidt
+    Level: 214
+    Hp: 300000000
+    BaseExp: 14000000
+    JobExp: 18060000
+    MvpExp: 4000000
+    Attack: 6200
+    Attack2: 1800
+    Defense: 700
+    MagicDefense: 36
+    Resistance: 150
+    MagicResistance: 150
+    Str: 276
+    Agi: 190
+    Vit: 204
+    Int: 196
+    Dex: 258
+    Luk: 120
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 4
+    WalkSpeed: 130
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    Drops:
+      - Item: Gold_Chest_Key
+        Rate: 5000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 2000
+      - Item: Livery_of_the_Four
+        Rate: 200
+    MvpDrops:
+      - Item: Selvage_Tempering_Stone
+        Rate: 6000
+  - Id: 31812
+    AegisName: GF_ROYAL_GUARD
+    Name: Schmidt's Guard
+    Level: 210
+    Hp: 3200000
+    Attack: 5000
+    Attack2: 500
+    Defense: 660
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 228
+    Agi: 120
+    Vit: 150
+    Int: 68
+    Dex: 264
+    Luk: 72
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 3
+    WalkSpeed: 140
+    AttackDelay: 1200
+    AttackMotion: 800
+    ClientAttackMotion: 600
+    DamageMotion: 420
+    Ai: 13
   # The client's looks for those, and for the egg nobody has touched yet: their official entries are empty in db/re.
   - Id: 21522
     AegisName: EP19_CALMARING
@@ -28085,6 +28459,50 @@ Body:
   - Id: 22371
     AegisName: EP21_YOR_TAN
     Name: Yor Tan
+    Level: 200
+  - Id: 3148
+    AegisName: MG_M_UNDEAD_KNIGHT
+    Name: Undead Knight
+    Level: 200
+  - Id: 20385
+    AegisName: md_gh_king_schmidt
+    Name: King Schmidt
+    Level: 200
+  - Id: 20574
+    AegisName: c_whiteknight
+    Name: White Knight
+    Level: 200
+  - Id: 20575
+    AegisName: c_corruption
+    Name: Corruption
+    Level: 200
+  - Id: 20576
+    AegisName: c_khalitzburg
+    Name: Khalitzburg
+    Level: 200
+  - Id: 20577
+    AegisName: c_raydric
+    Name: Raydric
+    Level: 200
+  - Id: 20578
+    AegisName: c_raydric_archer
+    Name: Raydric Archer
+    Level: 200
+  - Id: 20579
+    AegisName: c_zombie
+    Name: Zombie
+    Level: 200
+  - Id: 20893
+    AegisName: MD_TIARA
+    Name: Tiara
+    Level: 200
+  - Id: 20899
+    AegisName: MD_UNDEAD_NOBLE
+    Name: Undead Noble
+    Level: 200
+  - Id: 22488
+    AegisName: CH1_ABYSS_KNIGHT
+    Name: Abyss Knight
     Level: 200
   - Id: 21526
     AegisName: EP19_RGAN_A

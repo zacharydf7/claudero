@@ -1327,6 +1327,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60742] = {
+		unidentifiedDisplayName = "Supper Invitation",
+		unidentifiedResourceName = "¿¬È¸ÃÊÃ»Àå",
+		unidentifiedDescriptionName = { "The King of Glast Heim asks for the pleasure of your company tonight. There's a wine stain where the date was. A relic of the Fall of Glast Heim, for the guide in Selvage.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Supper Invitation",
+		identifiedResourceName = "¿¬È¸ÃÊÃ»Àå",
+		identifiedDescriptionName = { "The King of Glast Heim asks for the pleasure of your company tonight. There's a wine stain where the date was. A relic of the Fall of Glast Heim, for the guide in Selvage.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60740] = {
 		unidentifiedDisplayName = "Chipped Tooth",
 		unidentifiedResourceName = "¿À¿ì°ÅÀÇÀÌ»¡",
@@ -9398,6 +9409,17 @@ tbl_custom = {
 		identifiedDisplayName = "The Last Bite",
 		identifiedResourceName = "Å¬¸³",
 		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "There is always room for it.", "^C47A00All stats +13, ATK +13%, MATK +13%^000000", "^C47A00What you hit is swallowed whole once it has less than 10% of its HP left. Bosses are too big^000000", "^2E8B57At +15: 15% of its HP^000000", "^C47A00Tier bonus: All stats +5^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 200^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61724] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Livery of the Four",
+		identifiedResourceName = "¾îµå¹êÃÄ½´Ã÷",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Everybody who wore it that night was supposed to be serving supper.", "^C47A00All stats +13, ATK +13%, MATK +13%^000000", "^C47A00Every 8th skill you aim at a monster, one of the four helps you, in turn. Sister Agneta heals 15% of your Max HP. Tam's bell stuns up to 8 monsters within 4 cells for 2 seconds, but not bosses. The White Knight gives you ATK and MATK +20% for 5 seconds. Khalitzburg shields you, and you take 25% less damage for 5 seconds^000000", "^2E8B57At +15: every 6th^000000", "^C47A00Tier bonus: Max HP +17%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 187^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 200^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -35291,6 +35313,39 @@ tbl_custom = {
 		identifiedResourceName = "Å¬¸³",
 		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "There is always room for it.", "^C47A00All stats +13, ATK +13%, MATK +13%^000000", "^C47A00What you hit is swallowed whole once it has less than 10% of its HP left. Bosses are too big^000000", "^2E8B57At +15: 15% of its HP^000000", "^C47A00Tier bonus: All stats +5^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 200^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[687241] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Livery of the Four",
+		identifiedResourceName = "¾îµå¹êÃÄ½´Ã÷",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Everybody who wore it that night was supposed to be serving supper.", "^C47A00All stats +13, ATK +13%, MATK +13%^000000", "^C47A00Every 8th skill you aim at a monster, one of the four helps you, in turn. Sister Agneta heals 15% of your Max HP. Tam's bell stuns up to 8 monsters within 4 cells for 2 seconds, but not bosses. The White Knight gives you ATK and MATK +20% for 5 seconds. Khalitzburg shields you, and you take 25% less damage for 5 seconds^000000", "^2E8B57At +15: every 6th^000000", "^C47A00Tier bonus: Max HP +17%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 187^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 200^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[687242] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Livery of the Four",
+		identifiedResourceName = "¾îµå¹êÃÄ½´Ã÷",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Everybody who wore it that night was supposed to be serving supper.", "^C47A00All stats +13, ATK +13%, MATK +13%^000000", "^C47A00Every 8th skill you aim at a monster, one of the four helps you, in turn. Sister Agneta heals 15% of your Max HP. Tam's bell stuns up to 8 monsters within 4 cells for 2 seconds, but not bosses. The White Knight gives you ATK and MATK +20% for 5 seconds. Khalitzburg shields you, and you take 25% less damage for 5 seconds^000000", "^2E8B57At +15: every 6th^000000", "^C47A00Tier bonus: Max HP +17%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 187^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 200^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[687243] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Livery of the Four",
+		identifiedResourceName = "¾îµå¹êÃÄ½´Ã÷",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Everybody who wore it that night was supposed to be serving supper.", "^C47A00All stats +13, ATK +13%, MATK +13%^000000", "^C47A00Every 8th skill you aim at a monster, one of the four helps you, in turn. Sister Agneta heals 15% of your Max HP. Tam's bell stuns up to 8 monsters within 4 cells for 2 seconds, but not bosses. The White Knight gives you ATK and MATK +20% for 5 seconds. Khalitzburg shields you, and you take 25% less damage for 5 seconds^000000", "^2E8B57At +15: every 6th^000000", "^C47A00Tier bonus: Max HP +17%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 187^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 200^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 3,
 		ClassNum = 0,
 		costume = false
 	},

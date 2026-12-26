@@ -285,3 +285,11 @@ Body:
       Map: drill_yard
       X: 107
       Y: 43
+  - Id: 142
+    Name: Fall of Glast Heim
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: 1@gl_prq
+      X: 296
+      Y: 187

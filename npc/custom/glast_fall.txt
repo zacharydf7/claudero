@@ -1,0 +1,863 @@
+//===== The Fall of Glast Heim ===============================
+//= A Memory Instance (memory_instances.txt, #276) for fourth classes, made for one player: the night the castle fell,
+//= on the official map. Four people are in trouble, each in a hall of their own: Sister Agneta's wounded (S_Beds), a
+//= boy in hiding (S_Search), the White Knight (S_Roots) and Captain Khalitzburg (S_Duel). The ones who are saved help
+//= in the last fight, King Schmidt's (S_King), and the ones who aren't come for the players there. Then the way out
+//= falls in behind them (S_Fall). 'Hall is what's going on: 0 nothing, 1 to 4 a hall, 5 the king, 6 the way out, 7 all
+//= over. 'Saved and 'Lost have a bit for each of the four, in that order.
+//============================================================
+
+1@gl_prq	mapflag	loadevent
+// The Searcher and Khalitzburg get where they're going with unitwarp.
+1@gl_prq	mapflag	monster_noteleport	off
+
+// OnPCLoadMapEvent doesn't run in an instance's own scripts, so this one passes it on.
+-	script	GlastFallLoad	-1,{
+	end;
+
+OnPCLoadMapEvent:
+	.@run = instance_id(IM_PARTY);
+	if (strcharinfo(3) == instance_mapname("1@gl_prq", .@run))
+		doevent instance_npcname("GlastFall", .@run) + "::OnMarks";
+	end;
+}
+
+1@gl_prq,1,1,0	script	GlastFall	-1,{
+	end;
+
+OnInstanceInit:
+	'Map$ = instance_mapname("1@gl_prq");
+	'MemOpen = true;	// F_MemEnter keeps the run until somebody's out by the chest
+	// where each of them is, for the minimap
+	setarray 'WhoX, 171, 67, 40, 160;
+	setarray 'WhoY, 154, 174, 46, 24;
+	setarray 'BoxX, 22, 46, 66, 66, 62, 26, 18, 46;
+	setarray 'BoxY, 180, 180, 178, 150, 120, 128, 146, 165;
+	setarray 'RootX, 22, 60, 38, 70;
+	setarray 'RootY, 34, 28, 58, 46;
+	setarray 'SealX, 137, 177, 177, 137;
+	setarray 'SealY, 62, 63, 22, 25;
+	setarray 'Bearing$, "north", "northwest", "west", "southwest", "south", "southeast", "east", "northeast";
+	for (.@i = 0; .@i < 4; .@i++) {
+		disablenpc instance_npcname(.Name$[.@i] + "#gfa");
+		disablenpc instance_npcname(.Name$[.@i] + "#gfg");
+		disablenpc instance_npcname("Seal#gfs" + .@i);
+	}
+	for (.@i = 0; .@i < 8; .@i++)
+		disablenpc instance_npcname("Feed Box#gfb" + .@i);
+	disablenpc instance_npcname("#gfthrone");
+	disablenpc instance_npcname("#gfdrain");
+	// who's about: pages in the drains, and the night's guests and guards in the halls
+	areamonster 'Map$, 285, 186, 305, 222, "--ja--", 31801, 7;
+	areamonster 'Map$, 284, 232, 303, 290, "--ja--", 31801, 9;
+	areamonster 'Map$, 112, 110, 145, 145, "--ja--", 31802, 6;
+	areamonster 'Map$, 14, 114, 76, 184, "--ja--", 31804, 10;
+	areamonster 'Map$, 14, 14, 80, 76, "--ja--", 31802, 8;
+	areamonster 'Map$, 14, 14, 80, 76, "--ja--", 31803, 4;
+	areamonster 'Map$, 120, 14, 184, 74, "--ja--", 31802, 5;
+	areamonster 'Map$, 120, 14, 184, 74, "--ja--", 31803, 5;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!getmapusers('Map$)) {
+		// Nobody's here: it all waits for whoever died to come back.
+		'Until++;
+		'WaveAt++;
+		for (.@i = 0; .@i < 4; .@i++)
+			'RootAt[.@i] = 'RootAt[.@i] ? 'RootAt[.@i] + 1 : 0;
+		end;
+	}
+	if ('Hall > 5 && getareausers('Map$, 266, 78, 284, 92))
+		'MemOpen = false;
+	switch ('Hall) {
+	case 1: callsub S_Beds; break;
+	case 2: callsub S_Search; break;
+	case 3: callsub S_Roots; break;
+	case 4: callsub S_Duel; break;
+	case 5: callsub S_King; break;
+	case 6: callsub S_Fall; break;
+	}
+	end;
+
+// OnMarks: the attached player has just come onto the map (GlastFallLoad).
+OnMarks:
+	callsub S_Marks;
+	end;
+
+// S_Marks: the attached player's minimap shows who's still to be helped, the box Tam may be in, the roots, the seals,
+// and then the throne room and the way out.
+S_Marks:
+	for (.@i = 0; .@i < 4; .@i++) {
+		viewpoint ('Saved | 'Lost) & 1 << .@i ? 2 : 1, 'WhoX[.@i], 'WhoY[.@i], 1 + .@i, 0xFFCC44;
+		.@root = 'Hall == 3 ? callfunc("F_Alive", 'Root[.@i]) : false;
+		viewpoint .@root ? 1 : 2, 'RootX[.@i], 'RootY[.@i], 5 + .@i, 0xFF5544;
+		viewpoint 'Hall == 4 && !('Out & 1 << .@i) ? 1 : 2, 'SealX[.@i], 'SealY[.@i], 9 + .@i, 0xFF5544;
+	}
+	for (.@i = 0; .@i < 8; .@i++)
+		viewpoint 'Hall == 2 && !('Looked & 1 << .@i) ? 1 : 2, 'BoxX[.@i], 'BoxY[.@i], 13 + .@i, 0x66CCFF;
+	viewpoint ('Saved | 'Lost) == 15 && 'Hall < 6 ? 1 : 2, 124, 182, 21, 0xFF7755;
+	viewpoint ('Saved | 'Lost) == 15 && 'Hall < 6 ? 1 : 2, 52, 290, 22, 0xFF7755;
+	viewpoint 'Hall > 5 ? 1 : 2, 274, 84, 23, 0x99DD77;
+	return;
+
+S_Remark:
+	.@n = getmapunits(BL_PC, 'Map$, .@aids);
+	for (.@k = 0; .@k < .@n; .@k++) {
+		if (attachrid(.@aids[.@k]))
+			callsub S_Marks;
+	}
+	if (.@n)
+		detachrid;
+	return;
+
+// S_Say "<text>"{, <color>}
+S_Say:
+	mapannounce 'Map$, getarg(0), bc_map, getarg(1, 0xFFCC44);
+	return;
+
+// S_Start <hall>: its trouble starts.
+S_Start:
+	'Hall = getarg(0);
+	'Tick = 0;
+	callsub S_Remark;
+	return;
+
+// S_Done <who>, <saved>: how it went for one of the four.
+S_Done:
+	.@who = getarg(0);
+	'Hall = 0;
+	if (getarg(1)) {
+		'Saved |= 1 << .@who;
+		specialeffect EF_HEALSP, AREA, instance_npcname(.Asks$[.@who] + "#gf");
+	} else
+		'Lost |= 1 << .@who;
+	disablenpc instance_npcname(.Asks$[.@who] + "#gf");
+	if (('Saved | 'Lost) == 15) {
+		enablenpc instance_npcname("#gfthrone");
+		callsub S_Say, "The throne room is open. It's marked on your map.";
+	}
+	callsub S_Remark;
+	return;
+
+OnInit:
+	setarray .Name$, "Sister Agneta", "Tam", "White Knight", "Khalitzburg";
+	setarray .Asks$, "Sister Agneta", "Stable Hand", "White Knight", "Khalitzburg";	// who starts each hall's trouble
+	// what comes to the throne room for each of them who wasn't saved, and how it's announced
+	setarray .Fallen, 31810, 31806, 31809, 31808;
+	setarray .Comes$, "Sister Agneta comes in with her hands out. She doesn't know you.",
+		"The Searcher has nobody left to look for but you.",
+		"The White Knight rides in. There's nobody holding the reins.",
+		"Captain Khalitzburg reports for duty, and draws.";
+	end;
+
+//----- 1. The infirmary: everything that gets to the beds costs the wounded -----
+OnBeds:
+	'Strength = 100;
+	deletearray 'Foe;
+	deletearray 'WasX;
+	'Wave = 'WaveAt = 0;
+	callsub S_Start, 1;
+	end;
+
+S_Beds:
+	for (.@i = 0; .@i < getarraysize('Foe); .@i++) {
+		if (!callfunc("F_Alive", 'Foe[.@i]))
+			continue;
+		.@left++;
+		getunitdata 'Foe[.@i], .@mob;
+		.@away = distance(.@mob[UMOB_X], .@mob[UMOB_Y], 171, 154);
+		if (.@away <= 6)
+			.@near++;
+		else if (!.@mob[UMOB_TARGETID]) {
+			// A walk is 14 steps at most, so it comes a part of the way at a time. One that didn't get anywhere in the
+			// last second is behind a wall, where a fight has left it, so it comes in by the west door again.
+			if (.@mob[UMOB_X] == 'WasX[.@i] && .@mob[UMOB_Y] == 'WasY[.@i])
+				unitwarp 'Foe[.@i], 'Map$, 148, 166;
+			else {
+				.@step = min(12, .@away + 0);
+				callfunc "F_WalkTo", 'Foe[.@i], .@mob[UMOB_X] + (171 - .@mob[UMOB_X]) * .@step / .@away,
+					.@mob[UMOB_Y] + (157 - .@mob[UMOB_Y]) * .@step / .@away;
+			}
+			'WasX[.@i] = .@mob[UMOB_X];
+			'WasY[.@i] = .@mob[UMOB_Y];
+		} else
+			'WasX[.@i] = 0;
+	}
+	if (.@near) {
+		.@was = 'Strength;
+		'Strength -= 2 * .@near;
+		if (.@was / 10 != 'Strength / 10 && 'Strength > 0)
+			callsub S_Say, "They're at the beds! The wounded: " + 'Strength + "%.", 0xFFB366;
+	}
+	if ('Strength <= 0) {
+		callsub S_Say, "Sister Agneta : Then we'll go together. All of us.", 0xFF7755;
+		callsub S_Done, 0, false;
+		return;
+	}
+	if ('Wave == 3) {
+		if (.@left)
+			return;
+		callsub S_Say, "Sister Agneta : That's the last bed down the drain. Bless you. I'll see you at the end of it.",
+			0x99DD77;
+		callsub S_Done, 0, true;
+		return;
+	}
+	if (.@left && gettimetick(2) < 'WaveAt)
+		return;
+	'Wave++;
+	'WaveAt = gettimetick(2) + 40;
+	callsub S_Say, "Wave " + 'Wave + " of 3, from the "
+		+ ('Wave == 1 ? "west" : 'Wave == 2 ? "north" : "west and the north") + ". Keep them off the beds!", 0xFFB366;
+	.@n = 5 + 'Wave + 2 * (min(6, getmapusers('Map$) + 0) - 1);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@west = 'Wave == 1 || 'Wave == 3 && .@i % 2;
+		monster 'Map$, .@west ? 148 : 176, .@west ? 166 : 178, "--ja--", 31802, 1;
+		'Foe[getarraysize('Foe)] = $@mobid[0];
+	}
+	return;
+
+//----- 2. The stables: Tam is in one of eight feed boxes, and the Searcher opens them one by one -----
+OnSearch:
+	'Looked = 0;
+	for (.@i = 0; .@i < 8; .@i++) {
+		'Order[.@i] = .@i;
+		enablenpc instance_npcname("Feed Box#gfb" + .@i);
+	}
+	for (.@i = 7; .@i > 0; .@i--) {
+		.@k = rand(.@i + 1);
+		.@was = 'Order[.@i];
+		'Order[.@i] = 'Order[.@k];
+		'Order[.@k] = .@was;
+	}
+	'Boy = 'Order[rand(4, 7)];	// four others are opened first, by it or by a player
+	'Next = -1;
+	monster 'Map$, 46, 150, "--ja--", 31806, 1;
+	'Searcher = $@mobid[0];
+	setunitdata 'Searcher, UMOB_MODE, 0;
+	setunitdata 'Searcher, UMOB_DMGIMMUNE, 1;
+	callsub S_Start, 2;
+	end;
+
+S_Search:
+	switch ('Tick++ % 12) {
+	case 2:
+		do {
+			'Next++;
+		} while ('Looked & 1 << 'Order['Next]);
+		.@box = 'Order['Next];
+		unitwarp 'Searcher, 'Map$, 'BoxX[.@box], 'BoxY[.@box] - 1;
+		specialeffect EF_LOCKON, AREA, instance_npcname("Feed Box#gfb" + .@box);
+		callsub S_Say, "The Searcher : This one, then. (It's at the " + callsub(S_Where, .@box)
+			+ " box. Get 4 cells away!)", 0xFFB366;
+		break;
+	case 7:
+		.@box = 'Order['Next];
+		'Looked |= 1 << .@box;
+		specialeffect EF_HITLINE7, AREA, instance_npcname("Feed Box#gfb" + .@box);
+		callfunc "F_Burst", 'Map$, 'BoxX[.@box], 'BoxY[.@box], 3, 25,
+			"The Searcher's sword came down on the box, and on you.";
+		disablenpc instance_npcname("Feed Box#gfb" + .@box);
+		if (.@box != 'Boy) {
+			callsub S_Remark;
+			break;
+		}
+		callsub S_Say, "The Searcher : There you are.", 0xFF7755;
+		callsub S_Searched, false;
+	}
+	return;
+
+// S_Where <box>: which one that is.
+S_Where:
+	.@x = 'BoxX[getarg(0)];
+	.@y = 'BoxY[getarg(0)];
+	.@where$ = (.@y > 165 ? "north" : .@y < 135 ? "south" : "") + (.@x < 35 ? "west" : .@x > 55 ? "east" : "");
+	return .@where$ == "" ? "center" : .@where$;
+
+S_Searched:
+	for (.@i = 0; .@i < 8; .@i++)
+		disablenpc instance_npcname("Feed Box#gfb" + .@i);
+	removemonster 'Searcher;
+	callsub S_Done, 1, getarg(0);
+	return;
+
+// OnLook: the attached player has opened box @gfbox.
+OnLook:
+	if ('Hall != 2 || 'Looked & 1 << @gfbox)
+		end;
+	'Looked |= 1 << @gfbox;
+	disablenpc instance_npcname("Feed Box#gfb" + @gfbox);
+	if (@gfbox == 'Boy) {
+		specialeffect2 EF_HEAL2;
+		callsub S_Say, "Tam : Is it gone? I counted all the way to a thousand. I know the way out from here!", 0x99DD77;
+		callsub S_Searched, true;
+		end;
+	}
+	.@dx = 'BoxX['Boy] - 'BoxX[@gfbox];
+	.@dy = 'BoxY['Boy] - 'BoxY[@gfbox];
+	dispbottom "Only oats. Then somebody small sneezes, " + (distance(0, 0, .@dx, .@dy) > 32 ? "a long way" : "not " +
+		"far") + " to the " + 'Bearing$[callfunc("F_Dir", .@dx, .@dy)] + ".", 0x66CCFF;
+	callsub S_Remark;
+	end;
+
+//----- 3. The barracks: four roots hold the White Knight, and each grows back unless all of them are down -----
+OnRoots:
+	for (.@i = 0; .@i < 4; .@i++)
+		callsub S_Root, .@i;
+	'Until = gettimetick(2) + 150;
+	callsub S_Start, 3;
+	end;
+
+S_Root:
+	.@i = getarg(0);
+	monster 'Map$, 'RootX[.@i], 'RootY[.@i], "--ja--", 31807, 1;
+	'Root[.@i] = $@mobid[0];
+	'RootAt[.@i] = 0;
+	return;
+
+S_Roots:
+	for (.@i = 0; .@i < 4; .@i++) {
+		if (callfunc("F_Alive", 'Root[.@i]))
+			continue;
+		.@down++;
+		if (!'RootAt[.@i]) {
+			'RootAt[.@i] = gettimetick(2);
+			.@news = true;
+		}
+	}
+	if (.@down == 4) {
+		callsub S_Say, "The White Knight : My legs are my own again. Keep yours moving. I'll be where the king is.",
+			0x99DD77;
+		callsub S_Done, 2, true;
+		return;
+	}
+	for (.@i = 0; .@i < 4; .@i++) {
+		if (!'RootAt[.@i] || gettimetick(2) < 'RootAt[.@i] + 35)
+			continue;
+		callsub S_Root, .@i;
+		.@back = .@news = true;
+	}
+	if (.@news) {
+		callsub S_Say, .@back ? "A root has grown back! All four have to be down at once." :
+			"Roots down: " + .@down + " of 4. Each grows back after 35 seconds.", .@back ? 0xFF7755 : 0xFFB366;
+		callsub S_Remark;
+	}
+	if (callsub(S_Late)) {
+		for (.@i = 0; .@i < 4; .@i++)
+			removemonster 'Root[.@i];
+		callsub S_Say, "The White Knight : No... It's all right. It's stopped hurting.", 0xFF7755;
+		callsub S_Done, 2, false;
+	}
+	return;
+
+// S_Late: whether 'Until has come. It counts down the last minute.
+S_Late:
+	.@left = 'Until - gettimetick(2);
+	if (.@left == 60 || .@left == 30 || .@left == 10)
+		callsub S_Say, .@left + " seconds left!", 0xFFB366;
+	return .@left <= 0;
+
+//----- 4. The training hall: Khalitzburg can't stop fighting while the four seals burn -----
+OnDuel:
+	'Out = 'OnSeal = 'Trod = 0;
+	for (.@i = 0; .@i < 4; .@i++)
+		enablenpc instance_npcname("Seal#gfs" + .@i);
+	disablenpc instance_npcname("Khalitzburg#gf");
+	monster 'Map$, 'WhoX[3], 'WhoY[3], "Khalitzburg", 31808, 1;
+	'Captain = $@mobid[0];
+	callfunc "F_MemBossHp", 'Captain, 'Map$;
+	getunitdata 'Captain, .@mob;
+	setunitdata 'Captain, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * 30;
+	unitattack 'Captain, getcharid(3);
+	'Until = gettimetick(2) + 200;
+	callsub S_Start, 4;
+	end;
+
+S_Duel:
+	getunitdata 'Captain, .@mob;
+	if (.@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 100 * 30) {
+		callsub S_Say, "Khalitzburg : Enough. That's enough. I can hear myself think. Thank you.", 0x99DD77;
+		callsub S_Dueled, true;
+		return;
+	}
+	if (callsub(S_Late)) {
+		callsub S_Say, "Khalitzburg : She says you're to come upstairs. She says to bring your sword.", 0xFF7755;
+		callsub S_Dueled, false;
+		return;
+	}
+	if ('OnSeal) {
+		.@k = 'OnSeal - 1;
+		.@max = .@mob[UMOB_MAXHP];
+		setunitdata 'Captain, UMOB_HP, min(.@max, .@mob[UMOB_HP] + .@max / 50);
+		'Trod = callfunc("F_Living", 'Map$, 'SealX[.@k], 'SealY[.@k], 2) ? 'Trod + 1 : 0;
+		if ('Trod < 2)
+			return;
+		'Out |= 1 << .@k;
+		'OnSeal = 'Trod = 0;
+		disablenpc instance_npcname("Seal#gfs" + .@k);
+		setunitdata 'Captain, UMOB_DMGIMMUNE, 0;
+		setunitdata 'Captain, UMOB_MODE, getmonsterinfo(31808, MOB_MODE);
+		setunitdata 'Captain, UMOB_DAMAGETAKEN, 150;
+		'Tick = 0;
+		callsub S_Say, "The seal is out, and she reels: she takes 50% more damage for 8 seconds.", 0x99DD77;
+		callsub S_Remark;
+		return;
+	}
+	'Tick++;
+	if ('Tick == 8)
+		setunitdata 'Captain, UMOB_DAMAGETAKEN, 100;
+	if ('Tick < 14 || 'Out == 15)
+		return;
+	.@near = 999;
+	for (.@i = 0; .@i < 4; .@i++) {
+		.@away = distance(.@mob[UMOB_X], .@mob[UMOB_Y], 'SealX[.@i], 'SealY[.@i]);
+		if ('Out & 1 << .@i || .@away >= .@near)
+			continue;
+		.@near = .@away;
+		'OnSeal = .@i + 1;
+	}
+	callfunc "F_BossHold", 'Captain;
+	setunitdata 'Captain, UMOB_DMGIMMUNE, 1;
+	unitwarp 'Captain, 'Map$, 'SealX['OnSeal - 1], 'SealY['OnSeal - 1];
+	specialeffect EF_LOCKON, AREA, instance_npcname("Seal#gfs" + ('OnSeal - 1));
+	callsub S_Say, "Khalitzburg is on a burning seal. Nothing hurts her there, and it heals her. Stand on it with her!",
+		0xFFB366;
+	return;
+
+S_Dueled:
+	for (.@i = 0; .@i < 4; .@i++)
+		disablenpc instance_npcname("Seal#gfs" + .@i);
+	removemonster 'Captain;
+	callsub S_Done, 3, getarg(0);
+	return;
+
+//----- 5. The throne room -----
+OnKing:
+	for (.@i = 0; .@i < 4; .@i++) {
+		if ('Saved & 1 << .@i)
+			enablenpc instance_npcname(.Name$[.@i] + "#gfa");
+	}
+	disablenpc instance_npcname("King Schmidt#gf");
+	monster 'Map$, 52, 288, "King Schmidt", 31811, 1;
+	'King = $@mobid[0];
+	callfunc "F_MemBossHp", 'King, 'Map$;
+	unitattack 'King, getcharid(3);
+	'Beat = 'Came = 'Shield = 'HealAt = 0;
+	callsub S_Start, 5;
+	end;
+
+S_King:
+	if ('MemDone) {	// F_MemClear
+		callsub S_Won;
+		return;
+	}
+	.@near = callfunc("F_Living", 'Map$, 52, 276, 42);
+	if (!.@near)
+		return;
+	getunitdata 'King, .@mob;
+	// The ones who weren't saved come one at a time, at 80, 60, 40 and 20% of his HP.
+	if (.@mob[UMOB_HP] < .@mob[UMOB_MAXHP] / 100 * (80 - 20 * 'Came)) {
+		.@i = 'Came++;
+		if ('Lost & 1 << .@i) {
+			callfunc "F_BroodCall", 'King, 'Map$, .Fallen[.@i], 1, .@near;
+			callsub S_Say, .Comes$[.@i], 0xFF7755;
+		}
+	}
+	if ('Saved & 1 && gettimetick(2) >= 'HealAt)
+		callsub S_Heal;
+	switch ('Beat++ % 26) {
+	case 3:
+		setunitdata 'King, UMOB_DAMAGETAKEN, 100;
+		callfunc "F_BossHold", 'King;
+		callsub S_Say, "King Schmidt lifts his sword in both hands. Get behind him!", 0xFFB366;
+		emotion ET_ANGER, 'King;
+		break;
+	case 5:
+		.@n = callfunc("F_Facing", 'King, 'Map$, 8, false, .@front);
+		// Khalitzburg stops every other one of these.
+		if ('Saved & 8 && .@n && 'Shield++ % 2 == 0) {
+			specialeffect EF_GUARD, AREA, instance_npcname("Khalitzburg#gfa");
+			callsub S_Say, "Khalitzburg : Not them, Your Majesty. (She takes the blow on her shield.)", 0x99DD77;
+		} else {
+			for (.@i = 0; .@i < .@n; .@i++)
+				callfunc "F_Struck", .@front[.@i], 45,
+					"The king's sword came down in front of him. Get behind him when he lifts it!";
+		}
+		setunitdata 'King, UMOB_MODE, getmonsterinfo(31811, MOB_MODE);
+		unitattack 'King, .@near;
+		break;
+	case 9:
+		.@n = getareaunits(BL_PC, 'Map$, 10, 246, 95, 306, .@aids);
+		for ('Stones = 0; 'Stones < 3 && 'Stones < .@n; 'Stones++) {
+			getmapxy .@m$, 'StoneX['Stones], 'StoneY['Stones], BL_PC, .@aids['Stones];
+			movenpc instance_npcname("#gfstone" + 'Stones), 'StoneX['Stones], 'StoneY['Stones];
+			specialeffect EF_LOCKON, AREA, instance_npcname("#gfstone" + 'Stones);
+		}
+		callsub S_Say, "The ceiling is coming down where you stand! Get 4 cells away!", 0xFFB366;
+		break;
+	case 11:
+		for (.@i = 0; .@i < 'Stones; .@i++) {
+			specialeffect EF_HEAVENSDRIVE, AREA, instance_npcname("#gfstone" + .@i);
+			callfunc "F_Burst", 'Map$, 'StoneX[.@i], 'StoneY[.@i], 3, 35, "A piece of the ceiling landed on you.";
+		}
+		break;
+	case 15:
+		.@left = callfunc("F_BroodLeft", 'King);
+		if (.@left > 3)
+			break;
+		callfunc "F_BroodCall", 'King, 'Map$, 31812, 4, .@near;
+		callsub S_Say, "King Schmidt : Guards!", 0xFFB366;
+		break;
+	case 17:
+		if ('Saved & 2)
+			callsub S_Bell;
+		break;
+	case 20:
+		if (!('Saved & 4))
+			break;
+		specialeffect EF_BASH3D, AREA, instance_npcname("White Knight#gfa");
+		setunitdata 'King, UMOB_DAMAGETAKEN, 130;
+		callsub S_Say, "The White Knight rides the king down! The king takes 30% more damage for 8 seconds.", 0x99DD77;
+	}
+	return;
+
+// S_Heal: 30% of their HP for the first player below half of it, every 15 seconds at most.
+S_Heal:
+	.@n = getmapunits(BL_PC, 'Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		.@low = Hp > 0 && Hp < MaxHp / 2;
+		if (.@low) {
+			percentheal 30, 0;
+			specialeffect2 EF_HEAL2;
+			dispbottom "Sister Agneta gives you back 30% of your HP.", 0x99DD77;
+		}
+		detachrid;
+		if (.@low) {
+			'HealAt = gettimetick(2) + 15;
+			return;
+		}
+	}
+	return;
+
+// S_Bell: Tam rings the king's own bell, and the guards stop and listen.
+S_Bell:
+	.@n = getareaunits(BL_MOB, 'Map$, 10, 246, 95, 306, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@gids[.@i] == 'King)
+			continue;
+		sc_start SC_STUN, 6000, 1, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .@gids[.@i];
+		.@stood++;
+	}
+	if (!.@stood)
+		return;
+	soundeffectall "se_prtchbell_02.wav", 0, 'Map$;
+	callsub S_Say, "Tam rings the supper bell. The guards stop where they are, and listen.", 0x99DD77;
+	return;
+
+S_Won:
+	callfunc "F_BroodLeft", 'King, true;
+	for (.@i = 0; .@i < 4; .@i++) {
+		disablenpc instance_npcname(.Name$[.@i] + "#gfa");
+		if ('Saved & 1 << .@i)
+			enablenpc instance_npcname(.Name$[.@i] + "#gfg");
+	}
+	enablenpc instance_npcname("#gfdrain");
+	'Front = 0;
+	callsub S_Say, "King Schmidt : It's quiet. ...Get out. All of it is coming down. The door behind my chair goes to "
+		+ "the drains.", 0x99DD77;
+	callsub S_Start, 6;
+	return;
+
+//----- 6. The way out: once somebody's in the drains, the roof comes down behind them, 5 rows a second -----
+S_Fall:
+	if (!'Front) {
+		if (!getareausers('Map$, 266, 72, 308, 298))
+			return;
+		'Front = 330;	// so they have 8 seconds before it gets to them
+		callsub S_Say, "The roof is coming down behind you. Run, and don't stop to fight!", 0xFFB366;
+		return;
+	}
+	'Front -= 5;
+	if ('Front < 292) {
+		for (.@i = 0; .@i < 4; .@i++) {
+			movenpc instance_npcname("#gfroof" + .@i), 278 + 7 * .@i, 'Front;
+			specialeffect EF_HEAVENSDRIVE, AREA, instance_npcname("#gfroof" + .@i);
+		}
+		.@n = getareaunits(BL_PC, 'Map$, 266, 'Front, 308, 298, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			callfunc "F_Struck", .@aids[.@i], 12, "The roof is landing on you. Keep going south!";
+	}
+	if ('Front > 90)
+		return;
+	callsub S_Say, "Behind you there isn't a castle anymore.";
+	callsub S_Start, 7;
+	return;
+}
+
+1@gl_prq,1,2,0	script	#gfstone0	HIDDEN_NPC,{
+	end;
+}
+1@gl_prq,1,2,0	duplicate(#gfstone0)	#gfstone1	HIDDEN_NPC
+1@gl_prq,1,2,0	duplicate(#gfstone0)	#gfstone2	HIDDEN_NPC
+1@gl_prq,1,2,0	duplicate(#gfstone0)	#gfroof0	HIDDEN_NPC
+1@gl_prq,1,2,0	duplicate(#gfstone0)	#gfroof1	HIDDEN_NPC
+1@gl_prq,1,2,0	duplicate(#gfstone0)	#gfroof2	HIDDEN_NPC
+1@gl_prq,1,2,0	duplicate(#gfstone0)	#gfroof3	HIDDEN_NPC
+
+//----- The doors -----
+1@gl_prq,290,291,0	warp	#gfin	1,1,1@gl_prq,180,182
+
+// The four halls' doors out of the infirmary, and back. They open when Sister Agneta's wounded are away, or lost.
+1@gl_prq,112,127,0	script	#gfd1	WARPNPC,1,1,{
+	end;
+
+OnTouch:
+	if (!(('Saved | 'Lost) & 1)) {
+		dispbottom "It's barred. Sister Agneta needs your help first. She's at the beds, at 171, 154.";
+		end;
+	}
+	switch (atoi(charat(strnpcinfo(2), 3))) {
+	case 1:
+		warp instance_mapname("1@gl_prq"), 77, 174;
+		end;
+	case 2:
+		warp instance_mapname("1@gl_prq"), 40, 72;
+		end;
+	case 3:
+		warp instance_mapname("1@gl_prq"), 180, 71;
+	}
+	end;
+}
+1@gl_prq,135,185,0	duplicate(#gfd1)	#gfd2	WARPNPC,1,1
+1@gl_prq,172,107,0	duplicate(#gfd1)	#gfd3	WARPNPC,1,1
+
+1@gl_prq,82,174,0	warp	#gfb1	1,1,1@gl_prq,117,127
+1@gl_prq,40,77,0	warp	#gfb2	1,1,1@gl_prq,135,180
+1@gl_prq,184,76,0	warp	#gfb3	1,1,1@gl_prq,172,112
+
+1@gl_prq,124,182,0	warp	#gfthrone	1,1,1@gl_prq,52,254
+1@gl_prq,52,248,0	script	#gfb4	WARPNPC,1,1,{
+	end;
+
+OnTouch:
+	if ('Hall == 5) {
+		dispbottom "The door won't open while he's on his feet.";
+		end;
+	}
+	warp instance_mapname("1@gl_prq"), 126, 177;
+	end;
+}
+1@gl_prq,52,304,0	warp	#gfdrain	1,1,1@gl_prq,290,286
+
+// The way back to Selvage, at both ends of the drains.
+1@gl_prq,293,187,4	script	Drain Grate#gf0	4_ED_FENCE,{
+	mes "[Drain Grate]";
+	mes "There's air on the other side of it, and Selvage.";
+	if ('MemOpen)
+		mes "^777777(Your run stays open while your party has somebody in here, and for 5 minutes after.)^000000";
+	next;
+	if (select("Leave:Stay") == 2)
+		close;
+	MemBack = 0;
+	warp "a6_camp", $@MemBackX[6], $@MemBackY[6];
+	end;
+}
+1@gl_prq,270,83,4	duplicate(Drain Grate#gf0)	Drain Grate#gf1	4_ED_FENCE
+
+//----- The four of them -----
+1@gl_prq,171,154,4	script	Sister Agneta#gf	4_F_SISTER,{
+	if ('Hall == 1) {
+		mes "[Sister Agneta]";
+		mes "Keep them off the beds! Every one that gets here costs somebody.";
+		close;
+	}
+	mes "[Sister Agneta]";
+	if (!callfunc("F_MemSeen", "Fall of Glast Heim")) {
+		mes "You came up the drain? Then there's a way down it. Oh, thank God.";
+		next;
+		mes "[Sister Agneta]";
+		mes "A woman came to supper. The king poured her wine himself. By the second course the guards had started " +
+			"killing the guests, and they don't stop when you ask them to.";
+		next;
+		mes "[Sister Agneta]";
+		mes "I have nine wounded, and none of them can walk. I'll get them down the drain, but it takes me both hands.";
+		next;
+		mes "[Sister Agneta]";
+	}
+	mes "Three waves of guards are coming. Kill them before they get to the beds. When they're within 6 cells, my " +
+		"people start dying.";
+	mes "^777777(The wounded start at 100%, and lose 2% a second for each guard at the beds.)^000000";
+	next;
+	if (select("I'll hold them:Give me a moment") == 2)
+		close;
+	close2;
+	if ('Hall || 'Saved & 1 || 'Lost & 1)
+		end;
+	doevent instance_npcname("GlastFall") + "::OnBeds";
+	end;
+}
+
+1@gl_prq,67,174,4	script	Stable Hand#gf	4_M_NFDEADMAN2,{
+	mes "[Stable Hand]";
+	if ('Hall == 2) {
+		mes "Look in the boxes! Each one you open, listen for him.";
+		close;
+	}
+	if ('Hall) {
+		mes "^777777(He can't hear you over the noise. Finish what you started first.)^000000";
+		close;
+	}
+	mes "Tam's in here. My sister's boy. He got into one of the feed boxes when it came in.";
+	next;
+	mes "[Stable Hand]";
+	mes "It's opening them one by one. It isn't in a hurry. You can't hurt it. I had a pitchfork.";
+	mes "^777777(There are eight boxes. A wrong one still tells you which way he is. Every 12 seconds the Searcher " +
+		"opens one itself.)^000000";
+	next;
+	if (select("I'll find him:Give me a moment") == 2)
+		close;
+	close2;
+	if ('Hall || ('Saved | 'Lost) & 2)
+		end;
+	doevent instance_npcname("GlastFall") + "::OnSearch";
+	end;
+}
+
+1@gl_prq,40,46,4	script	White Knight#gf	4_WHITEKNIGHT,{
+	mes "[White Knight]";
+	if ('Hall == 3) {
+		mes "Four of them! Quickly, before the first one is back!";
+		close;
+	}
+	if ('Hall) {
+		mes "^777777(He shakes his head. Finish what you started first.)^000000";
+		close;
+	}
+	mes "Not too close. It came up through the floor and took the horse first. Now it's trying on the rest of me.";
+	mes "It has four roots in this hall. Cut one, and it's back in a breath. It would have to lose all four at once.";
+	mes "^777777(A root grows back 35 seconds after it falls. You have 150 seconds.)^000000";
+	next;
+	if (select("I'll cut them down:Give me a moment") == 2)
+		close;
+	close2;
+	if ('Hall || ('Saved | 'Lost) & 4)
+		end;
+	doevent instance_npcname("GlastFall") + "::OnRoots";
+	end;
+}
+
+1@gl_prq,160,24,4	script	Khalitzburg#gf	4_F_KHALITZBURG,{
+	mes "[Khalitzburg]";
+	if ('Hall) {
+		mes "^777777(She doesn't look around. Finish what you started first.)^000000";
+		close;
+	}
+	mes "Captain of the guard. Stay where you are. She's told my arm to kill whoever comes in, and it's listening to " +
+		"her.";
+	mes "I've lit all four seals to keep her voice out. They don't. They only keep me on my feet.";
+	next;
+	mes "[Khalitzburg]";
+	mes "So put me on the floor. Not all the way, if it's no trouble.";
+	mes "^777777(Get her down to 30% of her HP in 200 seconds. On a burning seal nothing hurts her: stand on it with " +
+		"her for 2 seconds, and it goes out.)^000000";
+	next;
+	if (select("Draw:Give me a moment") == 2)
+		close;
+	close2;
+	if ('Hall || ('Saved | 'Lost) & 8)
+		end;
+	doevent instance_npcname("GlastFall") + "::OnDuel";
+	end;
+}
+
+1@gl_prq,22,180,4	script	Feed Box#gfb0	4_WOODBOX,{
+	@gfbox = atoi(charat(strnpcinfo(2), 3));
+	progressbar "ffffff", 1;
+	doevent instance_npcname("GlastFall") + "::OnLook";
+	end;
+}
+1@gl_prq,46,180,4	duplicate(Feed Box#gfb0)	Feed Box#gfb1	4_WOODBOX
+1@gl_prq,66,178,4	duplicate(Feed Box#gfb0)	Feed Box#gfb2	4_WOODBOX
+1@gl_prq,66,150,4	duplicate(Feed Box#gfb0)	Feed Box#gfb3	4_WOODBOX
+1@gl_prq,62,120,4	duplicate(Feed Box#gfb0)	Feed Box#gfb4	4_WOODBOX
+1@gl_prq,26,128,4	duplicate(Feed Box#gfb0)	Feed Box#gfb5	4_WOODBOX
+1@gl_prq,18,146,4	duplicate(Feed Box#gfb0)	Feed Box#gfb6	4_WOODBOX
+1@gl_prq,46,165,4	duplicate(Feed Box#gfb0)	Feed Box#gfb7	4_WOODBOX
+
+1@gl_prq,137,62,4	script	Seal#gfs0	4_ENERGY_RED,{
+	end;
+}
+1@gl_prq,177,63,4	duplicate(Seal#gfs0)	Seal#gfs1	4_ENERGY_RED
+1@gl_prq,177,22,4	duplicate(Seal#gfs0)	Seal#gfs2	4_ENERGY_RED
+1@gl_prq,137,25,4	duplicate(Seal#gfs0)	Seal#gfs3	4_ENERGY_RED
+
+//----- The king -----
+1@gl_prq,52,296,4	script	King Schmidt#gf	20385,{
+	mes "[King Schmidt]";
+	if (!callfunc("F_MemSeen", "Fall of Glast Heim")) {
+		mes "Is it still going on, down there? I can't hear anything over her.";
+		next;
+		mes "[King Schmidt]";
+		mes "She asked me for one thing. I said it was hers, whatever it was. A king shouldn't say that to a guest.";
+		next;
+		mes "[King Schmidt]";
+	}
+	mes "Did you get any of them out?";
+	next;
+	mes "[King Schmidt]";
+	switch (F_BitCount('Saved)) {
+	case 0:
+		mes "No. Then they'll be coming up the stairs. She's sent for them.";
+		break;
+	case 4:
+		mes "All four? Then that's the only good thing anybody will say about tonight. Thank you.";
+		break;
+	default:
+		mes "Some. Then some of them will be behind you, and the rest will be behind me.";
+	}
+	mes "I'm about to stand up. I'd rather not. Please don't be kind about it.";
+	next;
+	if (select("Stand up, then:Give me a moment") == 2)
+		close;
+	close2;
+	if ('Hall)
+		end;
+	doevent instance_npcname("GlastFall") + "::OnKing";
+	end;
+}
+
+// Who helps in the throne room, and who's waiting at the end of the drains.
+1@gl_prq,46,286,5	script	Sister Agneta#gfa	4_F_SISTER,{
+	end;
+}
+1@gl_prq,62,288,3	script	Tam#gfa	4_M_KID1,{
+	end;
+}
+1@gl_prq,66,282,3	script	White Knight#gfa	4_WHITEKNIGHT,{
+	end;
+}
+1@gl_prq,38,282,5	script	Khalitzburg#gfa	4_F_KHALITZBURG,{
+	end;
+}
+1@gl_prq,274,86,5	script	Sister Agneta#gfg	4_F_SISTER,{
+	mes "[Sister Agneta]";
+	mes "Nine. I've counted them four times. Nine.";
+	close;
+}
+1@gl_prq,276,86,4	script	Tam#gfg	4_M_KID1,{
+	mes "[Tam]";
+	mes "I rang the big bell. You're not allowed to ring the big bell.";
+	close;
+}
+1@gl_prq,278,84,3	script	White Knight#gfg	4_WHITEKNIGHT,{
+	mes "[White Knight]";
+	mes "The horse is fine. I asked him first.";
+	close;
+}
+1@gl_prq,278,82,3	script	Khalitzburg#gfg	4_F_KHALITZBURG,{
+	mes "[Khalitzburg]";
+	mes "Somebody has to remember what he was like before supper. I've started writing it down.";
+	close;
+}

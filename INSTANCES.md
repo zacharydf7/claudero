@@ -49,7 +49,8 @@ The act instances (instances.txt) and Waystones (waystones.txt) already provide 
   through UMOB_KILLEVENT.
 - **Around the runs:** the power score and recommended power per area, the hunt planner (portal and @hunt), Map Stars,
   the Bestiary, Legacy, Paragon and the mercenaries.
-- **Memory Instances:** fourteen official instances, opened from the camps' instance guides (section 4).
+- **Memory Instances:** fourteen official instances and one of ours on an official map, opened from the camps' instance
+  guides (section 4).
 
 What was missing has since been built (section 17): runs with more than one stage, scripted scenes, escorts, choices
 that change the run, and a way to find all of it. Allies (Rescue) are still to come.
@@ -161,6 +162,19 @@ room:
 - **Drops.** db/import/map_drops.yml turns off its official map drops, 39 weapons among them (PROGRESSION.md, Selected
   official gear). Its relic comes from clears and the chest alone, and it pays Runes as the Water Garden pays Brewing.
 
+**The Fall of Glast Heim (#276)** is the Unmade's, opened by Torhild in Selvage from level 200, once a character has found
+the way there. It's ours (npc/custom/glast_fall.txt), on the official map of the castle's last night, with eleven monsters
+of its own at levels 204 to 214, and it's made for one player.
+
+- **Four halls.** Each has somebody in trouble and its own format: guards to keep off Sister Agneta's wounded, eight boxes
+  to find a boy in before the Searcher does, four roots to cut at once, and a duel with Captain Khalitzburg, who heals on
+  four seals until a player stands on each. The infirmary is first, and the rest go in any order.
+- **Nothing ends the run.** Whoever is saved helps against King Schmidt, and whoever isn't comes to the throne room as
+  an enemy, at 80, 60, 40 and 20% of his HP.
+- **The way out** falls in behind the players, 5 rows a second, slower than anybody walks.
+- **Pay.** The four, the roots and Schmidt's Guards give no EXP or drops, so a run's worth is the pages, guards and guests
+  on the way, the king, and the relics.
+
 **Relics (#193).** Bangungot Hospital was the pilot for PROGRESSION.md's relic exchanges, and phase 6 gave the other
 five theirs, as every one added since has its own: 3 relics for every clear (12 in the Endless Tower, less what its
 brazier skips), 5 more in the last boss's locked chest (20), and a unique the boss drops 2% of the time and the relics
@@ -187,6 +201,7 @@ portal's Relics page:
 | Mantle of the Unnamed (Temple of the Demon God) | 180 Condensed Magic Blood | 60 |
 | Mothlight Brooch (Water Garden) | 180 Pretty Little Candle | 60 |
 | Silver Cloche (Villa of Deception) | 180 Amethyst Fragment | 60 |
+| Livery of the Four (the Fall of Glast Heim) | 180 Supper Invitation | 60 |
 | Night Nurse's Lamp | 300 Ancient Grudge | 52 |
 | Bayani Bangungot Boots of Nightmare | 60 Ancient Grudge, 2 Piece of Bangungot's Spirit, the plain boots | 11 |
 | Bangungot Agimat Tattoo | 60 Ancient Grudge, 3 Bangungot Doll | 11 |

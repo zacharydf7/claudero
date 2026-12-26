@@ -3050,6 +3050,15 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Fall of Glast Heim (npc/custom/glast_fall.txt, #276)
+  - Id: 60742
+    AegisName: Supper_Invitation
+    Name: Supper Invitation
+    Type: Etc
+    Buy: 10
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -36408,6 +36417,24 @@ Body:
       bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
       autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61723; }";
       bonus bAllStats,5; // Tier bonus
+  - Id: 61724
+    AegisName: Livery_of_the_Four
+    Name: Livery of the Four
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 187
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 200
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61724; }";
+      bonus bMaxHPrate,17; // Tier bonus
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -86275,6 +86302,66 @@ Body:
       bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
       autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61723; }";
       bonus bAllStats,5; // Tier bonus
+  - Id: 687241
+    AegisName: Livery_of_the_Four_S1
+    Original: Livery_of_the_Four
+    Name: Livery of the Four
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 187
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 200
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61724; }";
+      bonus bMaxHPrate,17; // Tier bonus
+  - Id: 687242
+    AegisName: Livery_of_the_Four_S2
+    Original: Livery_of_the_Four
+    Name: Livery of the Four
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 187
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 200
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61724; }";
+      bonus bMaxHPrate,17; // Tier bonus
+  - Id: 687243
+    AegisName: Livery_of_the_Four_S3
+    Original: Livery_of_the_Four
+    Name: Livery of the Four
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 187
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 200
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61724; }";
+      bonus bMaxHPrate,17; // Tier bonus
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash

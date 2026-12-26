@@ -6180,6 +6180,39 @@ getunitdata @hittarget, .@foe;
 if (.@foe[UMOB_HP] > 0 && !.@foe[UMOB_DMGIMMUNE] && !(.@foe[UMOB_MODE] & MD_STATUSIMMUNE)
 	&& .@foe[UMOB_HP] < .@foe[UMOB_MAXHP] / 100 * (10 + 5 * callfunc("F_UniqueStep", 61723)))
 	unitdamage @hittarget, .@foe[UMOB_HP];''', exclusive=True, look=2607),
+    # The Fall of Glast Heim's four help as they do in its last fight (npc/custom/glast_fall.txt).
+    Unique(61724, 'Livery of the Four', 2305, 200, [], "Everybody who wore it that night was supposed to be serving supper.", [
+        ('All stats +13, ATK +13%, MATK +13%', 'bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;'),
+        ("Every 8th skill you aim at a monster, one of the four helps you, in turn. Sister Agneta heals 15% of your Max "
+         "HP. Tam's bell stuns up to 8 monsters within 4 cells for 2 seconds, but not bosses. The White Knight gives you ATK "
+         "and MATK +20% for 5 seconds. Khalitzburg shields you, and you take 25% less damage for 5 seconds",
+         'autobonus3 "{}",1000,1,0,EVENT;'),
+    ], step='every 6th', event='''if (!@skilltarget || getunittype(@skilltarget) != BL_MOB)
+	break;
+''' + every(61724, 8, 6, '''switch (@livery++ % 4) {
+case 0:
+	percentheal 15, 0;
+	specialeffect2 EF_HEAL2;
+	showscript "Sister Agneta : Hold still.", getcharid(3), SELF;
+	break;
+case 1:
+	getmapxy(.@map$, .@x, .@y);
+	.@n = callfunc("F_UniqueFoes", .@x, .@y, 4, 8, 1, .@gid);
+	for (.@i = 0; .@i < .@n; .@i++)
+		sc_start SC_STUN, 2000, 1, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .@gid[.@i];
+	specialeffect2 EF_SONICBLOWHIT;
+	showscript "Tam : Supper!", getcharid(3), SELF;
+	break;
+case 2:
+	bonus_script "{ bonus bAtkRate,20; bonus bMatkRate,20; }", 5, 1|8|1024, 1;
+	specialeffect2 EF_CONCENTRATION;
+	showscript "White Knight : With me!", getcharid(3), SELF;
+	break;
+case 3:
+	bonus_script "{ bonus2 bSubRace,RC_All,25; }", 5, 1|8|1024, 1;
+	specialeffect2 EF_GUARD;
+	showscript "Khalitzburg : Behind me.", getcharid(3), SELF;
+}'''), jobs='all', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

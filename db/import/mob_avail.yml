@@ -1797,3 +1797,25 @@ Body:
     Sprite: EP20_BOSS_CLANER
   - Mob: A6_CRUMB
     Sprite: EP19_ICE_GANGU
+  - Mob: GF_PAGE
+    Sprite: c_zombie
+  - Mob: GF_GUARD
+    Sprite: c_raydric
+  - Mob: GF_ARCHER
+    Sprite: c_raydric_archer
+  - Mob: GF_UNINVITED
+    Sprite: MD_UNDEAD_NOBLE
+  - Mob: GF_SEARCHER
+    Sprite: CH1_ABYSS_KNIGHT
+  - Mob: GF_ROOT
+    Sprite: c_corruption
+  - Mob: GF_KHALITZBURG
+    Sprite: c_khalitzburg
+  - Mob: GF_WHITE_KNIGHT
+    Sprite: c_whiteknight
+  - Mob: GF_AGNETA
+    Sprite: MD_TIARA
+  - Mob: GF_ROYAL_GUARD
+    Sprite: MG_M_UNDEAD_KNIGHT
+  - Mob: GF_KING
+    Sprite: md_gh_king_schmidt

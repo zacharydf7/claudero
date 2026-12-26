@@ -4311,6 +4311,40 @@ function	script	F_UniqueEvent	{
 			&& .@foe[UMOB_HP] < .@foe[UMOB_MAXHP] / 100 * (10 + 5 * callfunc("F_UniqueStep", 61723)))
 			unitdamage @hittarget, .@foe[UMOB_HP];
 		break;
+	case 61724:	// Livery of the Four
+		if (@uniquecast || !@skillcast)
+			break;
+		if (!@skilltarget || getunittype(@skilltarget) != BL_MOB)
+			break;
+		.@up = callfunc("F_UniqueStep", 61724);
+		if (++@n61724 >= 8 - 2 * .@up) {
+			@n61724 = 0;
+			switch (@livery++ % 4) {
+			case 0:
+				percentheal 15, 0;
+				specialeffect2 EF_HEAL2;
+				showscript "Sister Agneta : Hold still.", getcharid(3), SELF;
+				break;
+			case 1:
+				getmapxy(.@map$, .@x, .@y);
+				.@n = callfunc("F_UniqueFoes", .@x, .@y, 4, 8, 1, .@gid);
+				for (.@i = 0; .@i < .@n; .@i++)
+					sc_start SC_STUN, 2000, 1, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .@gid[.@i];
+				specialeffect2 EF_SONICBLOWHIT;
+				showscript "Tam : Supper!", getcharid(3), SELF;
+				break;
+			case 2:
+				bonus_script "{ bonus bAtkRate,20; bonus bMatkRate,20; }", 5, 1|8|1024, 1;
+				specialeffect2 EF_CONCENTRATION;
+				showscript "White Knight : With me!", getcharid(3), SELF;
+				break;
+			case 3:
+				bonus_script "{ bonus2 bSubRace,RC_All,25; }", 5, 1|8|1024, 1;
+				specialeffect2 EF_GUARD;
+				showscript "Khalitzburg : Behind me.", getcharid(3), SELF;
+			}
+		}
+		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)
 			break;

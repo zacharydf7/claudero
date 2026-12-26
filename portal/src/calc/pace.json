@@ -5318,6 +5318,15 @@
    "p90": 321.3
   },
   {
+   "item": 61724,
+   "name": "Livery of the Four",
+   "kind": "exclusive",
+   "source": "King Schmidt (L214), 2.00% a kill, once a run",
+   "median": 8.46,
+   "p90": 27.55,
+   "sure": 14.5
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",
@@ -5474,6 +5483,13 @@
    "item": 61655,
    "name": "Silver Cloche",
    "instance": "Villa of Deception",
+   "clears": 60,
+   "hours": 14.5
+  },
+  {
+   "item": 61724,
+   "name": "Livery of the Four",
+   "instance": "The Fall of Glast Heim",
    "clears": 60,
    "hours": 14.5
   }

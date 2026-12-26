@@ -17,6 +17,7 @@ once you've been. Here's what's only in Selvage:
 - **Ropemaker Tove** sells 30 Handfuls of Gravel for 60,000 zeny, and trades a Stitched Feather for 3 Selvage Tempering
   Stones. She's in the southwest.
 - **The camp's cook** makes two dishes for fighting out here. The [camp guide](/guide/camp) has them.
+- **Torhild** opens [the Fall of Glast Heim](/guide/relics), a Memory Instance for one player or more. She's in the west.
 - **Whatever came out of your egg,** once you've finished Something in Here. It gives your account 15 Handfuls of Gravel
   a day.
 
@@ -193,6 +194,7 @@ It always drops a Chipped Tooth, which is for the Hatter and for the stall in Se
   Shinkiros and Shiranuis. Most tie two of the class's skills together: every third Storm Slash also brings down Madness
   Crusher, say. Most of the Unmade's creatures carry one, and the [Uniques page](/uniques) lists them all.
 - **Five more from the bosses,** one each, for any class. They aren't sold anywhere.
+- **The Livery of the Four,** armor for any class. It comes from the Fall of Glast Heim, whose relics always buy it.
 - **Selvage Tempering Stones** from any of its creatures, for refining past +10 and for [re-forging gear into the
   Unmade](/guide/crafting).
 
@@ -214,4 +216,5 @@ It always drops a Chipped Tooth, which is for the Hatter and for the stall in Se
 8. **Wanted: Elites** (Selvage's Bounty Board).
 
 The walkthroughs of [Selvage and the Loose Roots](/wiki/unmade), [the Two Vales](/wiki/vales), [the Raising
-Ground](/wiki/ground), [First Drafts](/wiki/drafts) and [the Gnawed Heart](/wiki/gnawed) take you through all of them.
+Ground](/wiki/ground), [First Drafts](/wiki/drafts) and [the Gnawed Heart](/wiki/gnawed) take you through all of them. [The Fall of Glast
+Heim](/wiki/glast) has one too.

@@ -31,7 +31,7 @@ const CRAFT = new Set([60001, 60002, 60003, 60004, 60005, 60006, 60007, 60008, 6
   6224, 6225, 6226, 6240, 6241, 7619, 7620]);
 const TOKENS = new Set([60022, 60023, 60024, 60036, 60353, 60381, 60270, 60534, 60594, 60016, 60021, 60669, 60692,
   60693, 60709, 968, 6000, 6004, 6091, 6499, 6517, 6524, 6607, 6608, 6518, 6423, 60544, 6684, 6960, 25212, 25781,
-  1000405]);
+  1000405, 60742]);
 const CONSUMABLE_TYPES = new Set(["Healing", "Usable", "Delayconsume", "Cash"]);
 
 /** Which of LOCKER_KINDS an item that stacks is, by index, as F_LockerKind (npc/custom/lockers.txt) says. */

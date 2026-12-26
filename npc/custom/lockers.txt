@@ -45,7 +45,7 @@ OnInit:
 	// Instances' relics.
 	setarray $@LockerToken, 60022, 60023, 60024, 60036, 60353, 60381, 60270, 60534, 60594, 60016, 60021, 60669,
 		60692, 60693, 60709, 968, 6000, 6004, 6091, 6499, 6517, 6524, 6607, 6608, 6518, 6423, 60544, 6684, 6960, 25212,
-		25781, 1000405;
+		25781, 1000405, 60742;
 	// #263 split the kinds that #LockerKinds kept a bit for (cards, consumables, materials and loot, gear, uniques,
 	// costumes): a locker keeps taking all it took before.
 	query_sql "UPDATE `acc_reg_num` SET `value` = IF(`value` & 1, 4, 0) | IF(`value` & 2, 3, 0) | IF(`value` & 4, 56, 0) " +

@@ -606,5 +606,36 @@
    }
   ],
   "hats": []
+ },
+ {
+  "instance": "The Fall of Glast Heim",
+  "guide": "Torhild in Selvage",
+  "boss": 31811,
+  "bossLevel": 214,
+  "run": "Mem14",
+  "pays": [
+   60742,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 60742,
+    "dust": 5,
+    "perClear": 3
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61724,
+    "price": [
+     [
+      60742,
+      180
+     ]
+    ]
+   }
+  ],
+  "hats": []
  }
 ]

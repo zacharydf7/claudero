@@ -893,3 +893,19 @@ a6_camp,98,60,1	duplicate(Caravan Master)	Caravan Master#a6	4_M_DESERT
 a6_camp,56,73,6	duplicate(Mastery Keeper)	Mastery Keeper#a6	4_M_SAGE_A
 a6_camp,56,77,6	duplicate(Job Master)	Job Master#a6	123
 a6_camp,60,88,5	duplicate(Collector)	Collector#a6	4_M_EINOLD
+
+// The Unmade's Memory Instances (memory_instances.txt).
+a6_camp,57,81,6	script	Torhild#a6	4_EP21_ILSE,{
+	mes "[Torhild]";
+	mes "Everybody else in Selvage is waiting for something to get finished. I look after what already was.";
+	next;
+	switch (select("Memory Instances:Choose a materials crate:Not now")) {
+	case 1:
+		clear;
+		callfunc "F_MemInst", 6, "Torhild";
+	case 2:
+		clear;
+		callfunc "F_CrateChoose", "Torhild";
+	}
+	close;
+}

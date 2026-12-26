@@ -3,7 +3,7 @@ Instance, its relics, what its guide trades them for, and how many of each a cle
 - npc/custom/relics.txt: the relics, their Shard Dust, the rewards and their prices;
 - npc/custom/temporal_boots.txt: Old Glast Heim's upgrades for the Temporal Boots and their prices;
 - npc/custom/memory_instances.txt: what a clear and the boss's chest pay, and the camp that opens each instance;
-- npc/custom/instances.txt and deploy/maps.py: that camp's guide and name;
+- npc/custom/instances.txt, npc/custom/act6.txt and deploy/maps.py: that camp's guide and name;
 - npc/custom/hatter.txt: the Nurse Cap's price, so the page can show every use of a relic;
 - db/re/mob_db.yml and conf/import/battle_conf.txt: what the bosses drop, at the server's rates.
 
@@ -24,11 +24,11 @@ OUT = ROOT / 'portal/src/relics.json'
 # Old Glast Heim's Corrupted Soul. The Culvert's last boss is either of its two Coelacanths, at random ($@MemBossAlt),
 # and only Celine Kimi of the toy factory's pair leaves loot.
 BOSSES = ((1984,), (1956,), (1929,), (2022,), (2317, 2327), (2475, 2476), (2319,), (2189, 2190), (2996,),
-          (3029,), (3473,), (3097,), (20668,), (21317,))
+          (3029,), (3473,), (3097,), (20668,), (21317,), (31811,))
 # The relics the official scripts hand every player on the way: an Ashes of Darkness at the tower's 25th, 50th, 75th and
 # 99th floors, Varmundt's and Hugin's pay in Old Glast Heim with the seven cracks of its treasure room, Vrid's token
 # on the Isle of Bios, and the Sky Fortress's Key Keepers: one always, and eight that each come a fifth of the time.
-HANDED = ({}, {6000: 4}, {}, {}, {}, {6607: 2, 6608: 9}, {}, {}, {}, {6684: 1}, {6960: 2.6}, {}, {}, {})
+HANDED = ({}, {6000: 4}, {}, {}, {}, {6607: 2, 6608: 9}, {}, {}, {}, {6684: 1}, {6960: 2.6}, {}, {}, {}, {})
 # The Hatter's hats made from relics: the instance whose relics they take and the act whose camp sells them.
 HATS = {2277: (4, '1')}
 
@@ -74,11 +74,11 @@ def boots(text):
 
 
 def render():
-    relics, instances, hatter, guides, ladder = (
+    relics, instances, hatter, guides, ladder, unmade = (
         (ROOT / 'npc/custom' / name).read_text(encoding='utf-8') for name in
-        ('relics.txt', 'memory_instances.txt', 'hatter.txt', 'instances.txt', 'temporal_boots.txt'))
+        ('relics.txt', 'memory_instances.txt', 'hatter.txt', 'instances.txt', 'temporal_boots.txt', 'act6.txt'))
     boots_of = int(re.search(r'\.BootsOf = (\d+);', relics)[1])
-    guide = dict(re.findall(r'"F_GuideMenu", (\d), "([^"]+)"', guides))
+    guide = dict(re.findall(r'"F_(?:GuideMenu|MemInst)", (\d), "([^"]+)"', guides + unmade))
     camp = dict(re.findall(r'"a(\d)_camp", "\w+", "([^"]+)"', (ROOT / 'deploy/maps.py').read_text(encoding='utf-8')))
     table = {name: array(instances, f'$@Mem{name}') for name in ('Label$', 'Act', 'Boss', 'BossAlt', 'BossLv', 'Relic',
                                                                  'RelicN', 'ChestN')}

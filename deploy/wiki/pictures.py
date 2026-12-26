@@ -17,7 +17,7 @@ from scene import Scene  # noqa: E402
 
 OUT = ROOT / 'deploy/generated/images/wiki'
 MINIMAP = '유저인터페이스\\map\\{}.bmp'
-NPC = re.compile(r'^(\w+),(\d+),(\d+),\d+\t(?:script|duplicate\([^)]*\))\t([^\t]+)\t(\w+)', re.M)
+NPC = re.compile(r'^([\w@]+),(\d+),(\d+),\d+\t(?:script|duplicate\([^)]*\))\t([^\t]+)\t(\w+)', re.M)
 SPROUT = '1080'     # $@GardenSprout in npc/custom/garden.txt
 # What each trade's plants look like ripe: $@GardenLook there
 RIPE = ['4_RED_FLOWER', '1084', '4_BLUE_FLOWER', '1915', '4_YELL_FLOWER', '1914']
@@ -146,7 +146,10 @@ PLACES = {
     'ground-bell': ('raising_ground', 'Bell#rgt'), 'ground-tally': ('raising_ground', 'Tally#rg'),
     'drafts-pile': ('first_drafts', "The Worm's Pile#fd0"), 'drafts-margin': ('first_drafts', 'Margin#fd'),
     'drafts-jar': ('first_drafts', 'Worm in a Jar#fd'),
-    'gnawed-small': ('gnawed_heart', 'Something Small#gh'), 'gnawed-picky': ('gnawed_heart', 'Picky Eater#gh')}
+    'gnawed-small': ('gnawed_heart', 'Something Small#gh'), 'gnawed-picky': ('gnawed_heart', 'Picky Eater#gh'),
+    'glast-agneta': ('glast_fall', 'Sister Agneta#gf'), 'glast-stable': ('glast_fall', 'Stable Hand#gf'),
+    'glast-knight': ('glast_fall', 'White Knight#gf'), 'glast-captain': ('glast_fall', 'Khalitzburg#gf'),
+    'glast-king': ('glast_fall', 'King Schmidt#gf')}
 
 
 def pictures():
