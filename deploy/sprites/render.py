@@ -5,7 +5,9 @@ Run inside Blender, which reads the model:
 
 The .json names the model file (an FBX), its color texture, and the sprite's actions in the order the client plays them
 (idle, walk, attack, hurt, die). An action of a rigged model names a motion in the FBX and the frames of it to draw,
-or names none to draw the model in the pose it was made in, as a model with no armature is drawn (below).
+or names none to draw the model in the pose it was made in, as a model with no armature is drawn (below). With a motion,
+hold may list bones to keep in the pose the model was made in, such as an arm carrying a tray or legs the motion bends.
+List every bone of the limb: one below a held bone still moves unless it's listed too.
 Each action may also move the whole body, frame by frame, with lists as long as its frames: lean (degrees back), roll
 (degrees onto its left side), stretch (its height, as a share of its own; the width eases in or out to keep the volume),
 lift (up) and reach (forward), these two as shares of the model's height, and flap (degrees the wings swing back). A
@@ -34,7 +36,7 @@ import sys
 
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 SUPERSAMPLE = 4
 CANVAS = 128            # each picture's width and height in sprite pixels
@@ -184,12 +186,17 @@ def poses(action):
 
 
 def pose(armature, motions, action):
-    """Sets a rigged model to play the action's motion, or to stand in its rest pose, the one it was made in, for an
-    action with none."""
+    """Sets a rigged model to play the action's motion, all but the bones it holds, or to stand in its rest pose, the
+    one it was made in, for an action with none."""
     if armature:
         armature.data.pose_position = 'POSE' if 'motion' in action else 'REST'
         if 'motion' in action:
-            armature.animation_data.action = motions[action['motion']]
+            motion = armature.animation_data.action = motions[action['motion']]
+            held = [armature.pose.bones[name] for name in action.get('hold', [])]
+            for curve in motion.layers[0].strips[0].channelbags[0].fcurves:
+                curve.mute = any(curve.data_path.startswith(bone.path_from_id() + '.') for bone in held)
+            for bone in held:
+                bone.matrix_basis = Matrix()
 
 
 def main(definition, model_folder, out):
