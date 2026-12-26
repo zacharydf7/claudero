@@ -132,6 +132,15 @@ Behind the throne, in the south, at 100, 55.
 ![The King's Coffer, at 100, 55.](/img/wiki/throne-coffer.webp)
 :::
 
+## The Treasure Chests
+
+They move around at midnight, and fill again. Each takes a Gold Key.
+
+:::spoiler Where they can be
+- One is at 35, 77, at 168, 157, at 175, 16 or at 130, 89.
+- The other is at 77, 19, at 127, 31 or at 73, 102.
+:::
+
 ## Older quests that end here
 
 **The Drowned Hymns**, from the Pilgrim on the isle, ends at the Reliquary, at 170, 30. The three words are in

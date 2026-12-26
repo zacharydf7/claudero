@@ -65,7 +65,7 @@ Defeat [the Bloodwing](#bloodwing). You get a weapon and a Magnifier.
 
 ### Part 7: The Last Page
 
-Defeat [the Glowfly Queen](#glowfly-queen). You get a Silver Chest Key, an Album Page and, once for your account, 500 Legacy XP.
+Defeat [the Glowfly Queen](#glowfly-queen). You get a Silver Key, an Album Page and, once for your account, 500 Legacy XP.
 
 ## Bloodwing
 
@@ -98,7 +98,7 @@ It starts every hour, on the hour, and lasts 15 minutes.
 - 30 patches of Glowcaps come up all over the map. Click one and wait 2 seconds for 1 to 3 Glowcaps.
 - Every 5 patches give you 1 to 3 Bloom Tokens. 50 monsters give you one more, once for each bloom.
 
-The Mycologist takes 5 tokens for a Silver Chest Key, or 20 for a Costume Glowcap Hat.
+The Mycologist takes 5 tokens for a Silver Key, or 20 for a Costume Glowcap Hat.
 
 ## Side quests
 
@@ -159,7 +159,7 @@ Shards and 1,000 zeny.
 
 ### Lights Out
 
-The Woodcutter is at 361, 203. Defeat 15 Glowflies and [the Glowfly Queen](#glowfly-queen). You get 2 Bronze Chest Keys and 6,000
+The Woodcutter is at 361, 203. Defeat 15 Glowflies and [the Glowfly Queen](#glowfly-queen). You get 2 Bronze Keys and 6,000
 zeny.
 
 ## The Mycologist's gear
@@ -184,7 +184,9 @@ At 60, 330, in the northwest. Three Capspores may jump you when you open it.
 :::
 
 :::spoiler The Treasure Chest
-At 47, 141, near the way to the Rotwood Den. It takes a Bronze Chest Key, and fills again at midnight.
+At 47, 141 (near the way to the Rotwood Den), at 366, 27, at 174, 280 or at 216, 102.
+
+It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::
 
 ## The monsters' tricks

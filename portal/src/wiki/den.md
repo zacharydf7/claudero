@@ -74,7 +74,7 @@ If the fuse goes out, light all three again. You get a piece of gear for your cl
 
 ### Part 5: The Queen Below
 
-Defeat [the Brood Queen](#brood-queen). You get a Silver Chest Key, an Album Page and, once for your account, 500 Legacy XP.
+Defeat [the Brood Queen](#brood-queen). You get a Silver Key, an Album Page and, once for your account, 500 Legacy XP.
 
 ## Delver Foreman
 
@@ -198,8 +198,10 @@ Wear all three for 5% more damage against Insects, or 10% when all three are set
 ## What's hidden here
 
 :::spoiler The Treasure Chests
-One is at 183, 24, by the way out to the hills, and one is at 150, 44, above it. Each takes a Bronze Chest Key, and fills again at
-midnight.
+- One is at 183, 24 (by the way out to the hills), at 100, 165, at 37, 70 or at 166, 122.
+- The other is at 150, 44, at 168, 36 or at 165, 14.
+
+They move between these spots at midnight, and fill again. Each takes a Bronze Key.
 :::
 
 ## The monsters' tricks

@@ -16,6 +16,20 @@ RULES = garden.rules()
 PLANTS = json.loads((ROOT / 'portal/src/garden.json').read_text(encoding='utf-8'))['plants']
 
 
+def chests():
+    """{map: the (x, y) spots its treasure chests move between} from npc/custom/stars_maps.txt."""
+    found, name = {}, None
+    for line in (ROOT / 'npc/custom/stars_maps.txt').read_text(encoding='utf-8').splitlines():
+        if named := re.search(r'\$@StarMaps\$\[\d+\] = "(\w+)"', line):
+            name = named[1]
+        elif spots := re.search(r'StarSpotX\[\d+\], ([\d, ]+); setarray \$@StarSpotY\[\d+\], ([\d, ]+);', line):
+            found.setdefault(name, []).extend(zip(spots[1].split(', '), spots[2].split(', ')))
+    return found
+
+
+CHESTS = chests()
+
+
 class PictureTests(unittest.TestCase):
     def test_pictures_should_be_the_ones_the_pages_show_when_called(self):
         pages = '\n'.join(path.read_text(encoding='utf-8') for path in (ROOT / 'portal/src/wiki').glob('*.md'))
@@ -40,7 +54,16 @@ class PictureTests(unittest.TestCase):
             if not maps:
                 continue
             placed = {tuple(at) for line in scripts if maps[1] in line for at in re.findall(r'(?<=,)(\d+),\s?(\d+)', line)}
+            placed |= {at for name, spots in CHESTS.items() if name.startswith(maps[1]) for at in spots}
             self.assertEqual({at for at in re.findall(r'\b(\d{1,3}), (\d{1,3})\b', text)} - placed, set(), page.stem)
+
+    def test_pages_should_give_every_spot_a_treasure_chest_moves_between_when_given_a_maps_walkthrough(self):
+        for page in (ROOT / 'portal/src/wiki').glob('*.md'):
+            text = page.read_text(encoding='utf-8')
+            maps = re.search(r'^Maps: (.+)$', text, re.M)
+            for name in maps[1].strip().split(', ') if maps else []:
+                with self.subTest(page.stem, map=name):
+                    self.assertEqual([at for at in CHESTS[name] if ', '.join(at) not in text], [])
 
     def test_page_should_say_where_they_stand_when_given_bryony_and_fennel(self):
         for person in (pictures.npcs('mossgate')['Groundskeeper Bryony'], pictures.GARDEN['Fennel']):

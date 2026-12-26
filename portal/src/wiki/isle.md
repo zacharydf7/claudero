@@ -156,6 +156,14 @@ In the west, at 92, 125, under the palms. Turn your camera to see it. It has 3 B
 ![The Pilgrim's Bundle, at 92, 125.](/img/wiki/isle-bundle.webp)
 :::
 
+## The Treasure Chest
+
+:::spoiler Where it can be
+At 164, 240, at 68, 61, at 216, 105 or at 76, 186.
+
+It moves between these spots at midnight, and fills again. It takes a Silver Key.
+:::
+
 ## The monsters' tricks
 
 | Monster | Watch for | What to do |

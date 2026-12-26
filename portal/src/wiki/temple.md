@@ -153,6 +153,18 @@ On the second floor, next to the door to the Throne, at 223, 74.
 ![The Chewed Chest, at 223, 74.](/img/wiki/temple-chest.webp)
 :::
 
+## The Treasure Chests
+
+They move around at midnight, and fill again. Each chest on the first floor takes a Silver Key, and each one on the second floor takes
+a Gold Key.
+
+:::spoiler Where they can be
+| Floor | The first chest | The second chest |
+| --- | --- | --- |
+| First | At 243, 49, at 34, 233, at 56, 27 or at 254, 248 | At 203, 26, at 112, 25 or at 257, 83 |
+| Second | At 24, 35, at 213, 219, at 75, 154 or at 189, 76 | At 38, 207, at 22, 178 or at 63, 32 |
+:::
+
 ## Older quests that pass through here
 
 **The Drowned Hymns**, from the Pilgrim on the isle, has a hymn stone on each floor: at 150, 138 on the first and at 106, 110

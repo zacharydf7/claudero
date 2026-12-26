@@ -67,7 +67,7 @@ Defeat [the Old Tusker](#old-tusker). You get a weapon and a Magnifier.
 
 ### Part 7: The Briar Matron
 
-Defeat [the Briar Matron](#briar-matron). You get a Bronze Chest Key, an Album Page and, once for your account, 500 Legacy XP.
+Defeat [the Briar Matron](#briar-matron). You get a Bronze Key, an Album Page and, once for your account, 500 Legacy XP.
 Keep the key for the chest on this map.
 
 ## Old Tusker
@@ -90,7 +90,7 @@ Poison.
    she calls no more.
 3. Below half her HP she calls five at a time. Save your best attacks for then, and finish her quickly.
 
-Bring Green Herbs. She always drops Briar Silk, and sometimes a Bronze Chest Key.
+Bring Green Herbs. She always drops Briar Silk, and sometimes a Bronze Key.
 
 ## Side quests
 
@@ -177,7 +177,9 @@ At 230, 320, in the northeast corner, past the thorns. Three Grove Monkeys may j
 :::
 
 :::spoiler The Treasure Chest
-At 219, 329, close to the crate. It takes a Bronze Chest Key, and fills again at midnight.
+At 219, 329 (close to the crate), at 114, 112, at 69, 265 or at 202, 187.
+
+It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::
 
 ## The monsters' tricks

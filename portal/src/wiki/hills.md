@@ -59,7 +59,7 @@ You get an Oridecon.
 1. Defeat [the Poacher Chief](#poacher-chief).
 2. Open the strongbox in his tent, at 226, 128.
 
-You get a Silver Chest Key.
+You get a Silver Key.
 
 ### Part 6: The Wolf Den
 
@@ -68,7 +68,7 @@ Potions.
 
 ### Part 7: The Howling Crown
 
-Defeat [the Pack Leader](#pack-leader), then go to her and decide what becomes of her. You get a Silver Chest Key, an Album Page
+Defeat [the Pack Leader](#pack-leader), then go to her and decide what becomes of her. You get a Silver Key, an Album Page
 and, once for your account, 1,000 Legacy XP.
 
 ## Poacher Chief
@@ -137,7 +137,7 @@ Clear one kind, whichever is closer to you:
 - **Snare lines:** at 205, 124, at 235, 140, at 160, 190, at 140, 225, at 100, 230, at 75, 280, at 45, 195, at 110, 140, at 150, 80 and
   at 190, 330.
 
-The Quartermaster takes 5 tokens for a Silver Chest Key, or 20 for a Costume Wolf Pup Hat.
+The Quartermaster takes 5 tokens for a Silver Key, or 20 for a Costume Wolf Pup Hat.
 
 ## Side quests
 
@@ -235,7 +235,9 @@ At 226, 276, at the north end of the Howling Crown. Three Hill Wolves may jump y
 :::
 
 :::spoiler The Treasure Chest
-At 246, 116, east of the poachers' camp. It takes a Bronze Chest Key, and fills again at midnight.
+At 246, 116 (east of the poachers' camp), at 166, 357, at 62, 198 or at 126, 75.
+
+It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::
 
 ## The monsters' tricks
