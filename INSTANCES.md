@@ -124,6 +124,12 @@ chances. An account's first clear of each pays 1,000 Legacy XP, like an MVP's fi
 pays the 7 Ancient Grudge its official quest gives, though not that quest's 500,000 EXP. They aren't Ventures: they have
 no tiers, party scaling, stars or Adventure Board entry.
 
+The Endless Tower remembers each character's unfinished climb, through deaths, closed runs and restarts (F_TowerUp in
+EndlessTower.txt). The Immortal Brazier takes them back up to the highest level they or their party opened for free, with
+the quarters they had cleared. Beating Naght Sieger finishes the climb for everybody who was on it, and other runs on the
+same climb then save and pay nothing. Riding up in a run that's on another climb joins the two into one. The levels' MVPs
+come back with each new run, so from the second time on the same level they drop nothing.
+
 Skyfall's two are changed more (#236), as their official numbers are for a party of geared fourth classes. The
 changes are marked Custom in npc/re/instances/SkyFortress.txt and TempleOfDemonGod.txt:
 

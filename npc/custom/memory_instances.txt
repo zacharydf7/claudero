@@ -174,7 +174,7 @@ function	script	F_MemEnter	{
 		mes .@guide$;
 	}
 	// The guide closes a finished run once everyone is out, so the next one can open. One with 'MemOpen set has
-	// more to come after its boss.
+	// more to come after its boss. An Endless Tower climb can also have been finished in another run.
 	.@old = instance_id(IM_PARTY);
 	if (.@old) {
 		// The party's run can be of any instance, and all of its maps count. IIT_MAP leaves out the one it's entered by.
@@ -182,7 +182,10 @@ function	script	F_MemEnter	{
 		.@inside = getmapusers(instance_mapname(instance_info(.@name$, IIT_ENTER_MAP), .@old));
 		for (.@m = 0; .@m < instance_info(.@name$, IIT_MAPCOUNT); .@m++)
 			.@inside += getmapusers(instance_mapname(instance_info(.@name$, IIT_MAP, .@m), .@old));
-		if (getinstancevar('MemDone, .@old) && !getinstancevar('MemOpen, .@old) && !.@inside)
+		.@climb = getinstancevar('TowerClimb, .@old);
+		.@done = getinstancevar('MemDone, .@old) && !getinstancevar('MemOpen, .@old)
+			|| .@climb && !callfunc("F_TowerClimb", .@climb);
+		if (.@done && !.@inside)
 			instance_destroy .@old;
 	}
 	if (!instance_id(IM_PARTY)) {
@@ -221,6 +224,12 @@ function	script	F_MemEnter	{
 		end;
 	}
 	setd .@run$, .@key$;
+	if ($@MemName$[.@i] == "Endless Tower") {
+		.@top = callfunc("F_TowerBest", .@run);
+		if (.@top)
+			dispbottom "The brazier by the entrance can take you up to the " + callfunc("F_GetNumSuffix", .@top)
+				+ " Level for free.", 0xFFCC44;
+	}
 	end;
 }
 
@@ -255,6 +264,16 @@ function	script	F_MemClear	{
 	if (getinstancevar('MemDone, .@run))
 		return;
 	setinstancevar 'MemDone, 1, .@run;
+	.@climb = getinstancevar('TowerClimb, .@run);	// EndlessTower.txt
+	if (.@climb) {
+		.@climb = callfunc("F_TowerClimb", .@climb);
+		if (!.@climb) {
+			mapannounce instance_mapname($@MemBossMap$[.@i], .@run), "This climb was already finished in another run, "
+				+ "so this clear pays no relics and opens no chest.", bc_map, 0xFF7755;
+			return;
+		}
+		setd "$TowerInto_" + .@climb, -1;
+	}
 	.@map$ = instance_mapname($@MemBossMap$[.@i], .@run);
 	.@n = getmapunits(BL_PC, .@map$, .@aids);
 	logmes "Run cleared: Mem" + .@i + " F_MemClear, " + .@n + " inside at the end, top level "

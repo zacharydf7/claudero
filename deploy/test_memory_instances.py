@@ -71,7 +71,7 @@ class MemoryInstanceTests(unittest.TestCase):
     def test_clear_should_count_once_a_run_when_it_pays_relics(self):
         clear = SCRIPT.read_text(encoding='utf-8').split('script	F_MemClear')[1]
         steps = ["if (getinstancevar('MemDone, .@run))", "setinstancevar 'MemDone, 1",
-                 'callfunc "F_GiveOrDrop", $@MemRelic[.@i]', 'enablenpc']
+                 'setd "$TowerInto_"', 'callfunc "F_GiveOrDrop", $@MemRelic[.@i]', 'enablenpc']
 
         self.assertEqual(sorted(steps, key=clear.index), steps)
 
@@ -145,6 +145,15 @@ class RelicTests(unittest.TestCase):
             self.assertIn(f"""OnEnable:
 	enablenpc instance_npcname("{floor}FGate102tower");
 	'MemSkip = 'MemSkip & ~{bit};""", script)
+
+    def test_tower_should_save_the_climb_at_every_gate_when_it_opens(self):
+        script = (ROOT / 'npc/instances/EndlessTower.txt').read_text(encoding='utf-8')
+        gates = dict(re.findall(r'\tscript\t(\d+)FGate102tower\t(.*?)\n}', script, re.S))
+        saved = {int(gate): int(level) for gate, block in gates.items()
+                 for level in re.findall(r'"F_TowerUp", (\d+);', block)}
+        self.assertEqual(saved, {25: 26, 50: 51, 75: 76, 99: 100})
+        # The first gate, which the rest are copies of, works its level out from its name.
+        self.assertIn('"F_TowerUp", atoi(replacestr(strnpcinfo(0), "FGate102tower", "")) + 1;', gates['1'])
 
     def test_exits_should_all_lead_to_the_guide_when_leaving_an_instance(self):
         caught = re.search(r'setarray \.Exits\$, ([^;]+);', SCRIPT.read_text(encoding='utf-8'))[1]

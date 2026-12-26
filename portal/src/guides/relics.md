@@ -45,8 +45,8 @@ pick, such as a weapon, a card or shards. It asks before it takes the charge.
 
 The Immortal Brazier on the tower's first floor still burns Ashes of Darkness to take you straight to the 26th, 51st or
 76th floor, for 1, 2 or 3 of them. Every 25 floors your party leaves uncleared takes a quarter off what the clear
-and the chest pay. If you fall after an honest climb, riding back up past floors you've already cleared costs only the
-Ashes.
+and the chest pay. If you fall or leave, the brazier takes you back up to the highest floor you've opened for free, and
+the floors you've already cleared still count.
 
 ### The hospital's pillar
 

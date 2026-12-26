@@ -1087,6 +1087,114 @@ function	script	F_Tower_Monster	{
 	return;
 }
 
+// Custom: each character's unfinished climb, which outlasts the run. TowerBest is the highest level it opened, TowerRun
+// the climb's number, and TowerSkip the run's 'MemSkip then. TowerAgain is the level it last came back to in a new run.
+// $TowerInto_<number> is the climb that one was joined to, or -1 once it's finished.
+// F_TowerClimb <number>: the climb it's part of now, or 0 for none or a finished one.
+function	script	F_TowerClimb	{
+	.@climb = getarg(0);
+	while (.@climb > 0 && getd("$TowerInto_" + .@climb))
+		.@climb = getd("$TowerInto_" + .@climb);
+	return .@climb > 0 ? .@climb : 0;
+}
+
+// F_TowerUp <level>: the gate below that level has opened, for everybody on the gate's map.
+function	script	F_TowerUp	{
+	if (getarg(0) > 'TowerTop)
+		'TowerTop = getarg(0);
+	.@n = getmapunits(BL_PC, strnpcinfo(4), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (attachrid(.@aids[.@i]))
+			callfunc "F_TowerSave", getarg(0);
+	}
+	if (.@n)
+		detachrid;
+	return;
+}
+
+// F_TowerSave <level>: the attached player has got there on this run's climb, which replaces an older one that got less
+// far. A run whose climb is finished saves nothing.
+function	script	F_TowerSave	{
+	if (!'TowerClimb)
+		'TowerClimb = gettimetick(2);
+	.@climb = callfunc("F_TowerClimb", 'TowerClimb);
+	if (!.@climb) {
+		if (!'MemDone)	// else its own chest may still be waiting
+			dispbottom "This climb is already finished. This run saves no more floors and pays no more relics.", 0xFF7755;
+		return;
+	}
+	.@mine = callfunc("F_TowerClimb", TowerRun);
+	if (.@mine == .@climb)
+		TowerSkip = TowerSkip & 'MemSkip;
+	else if (TowerBest < getarg(0) || !.@mine) {
+		TowerRun = 'TowerClimb;
+		TowerSkip = 'MemSkip;
+		TowerBest = TowerAgain = 0;
+	} else
+		return;
+	if (TowerBest < getarg(0))
+		TowerBest = getarg(0);
+	return;
+}
+
+// F_TowerJoin: the attached player's unfinished climb and this run's become one, with the quarters cleared on either.
+// That goes for everybody on them, so one clear finishes both.
+function	script	F_TowerJoin	{
+	.@mine = callfunc("F_TowerClimb", TowerRun);
+	if (!'TowerClimb)
+		'TowerClimb = .@mine;
+	.@climb = callfunc("F_TowerClimb", 'TowerClimb);
+	if (!.@mine || !.@climb)
+		return;
+	if (.@mine != .@climb)
+		setd "$TowerInto_" + .@mine, .@climb;
+	'MemSkip = 'MemSkip & TowerSkip;
+	TowerRun = 'TowerClimb;
+	return;
+}
+
+// F_TowerBest <run>: the highest level the attached player can go up to in that run, or 0.
+function	script	F_TowerBest	{
+	.@top = getinstancevar('TowerTop, getarg(0));
+	if (TowerBest > .@top && callfunc("F_TowerClimb", TowerRun))
+		.@top = TowerBest;
+	return .@top;
+}
+
+// F_TowerBack: the attached player goes up there.
+function	script	F_TowerBack	{
+	.@top = callfunc("F_TowerBest", instance_id());
+	callfunc "F_TowerJoin";
+	.@new = .@top > 'TowerTop;
+	if (.@new)
+		'TowerTop = .@top;
+	callfunc "F_TowerSave", .@top;
+	.@map$ = instance_mapname(.@top == 100 ? "5@tower" : (.@top - 1) / 25 + 1 + "@tower");
+	if (.@top == 100)
+		warp .@map$, 101, 72;
+	else if (.@top % 25 == 1)
+		warp .@map$, 52, 354;
+	else {
+		callfunc "F_Tower_Warp", .@top, .@map$;
+		// Each map's first level has its monsters from the start. The others get theirs from the gate below.
+		if (.@new)
+			donpcevent instance_npcname(.@top - 1 + "FGate102tower") + "::OnEnable";
+	}
+	if (!.@new)
+		return;
+	// A new run brings the level's MVPs back. From the second time there on, they drop nothing.
+	if (TowerAgain == .@top) {
+		.@n = getmapunits(BL_MOB, .@map$, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gid[.@i], .@unit;
+			if (.@unit[UMOB_MODE] & MD_MVP)
+				setunitdata .@gid[.@i], UMOB_DROPRATE, 0;
+		}
+	}
+	TowerAgain = .@top;
+	return;
+}
+
 function	script	F_Tower_Warp	{
 
 	set .@level, getarg(0);
@@ -1209,7 +1317,17 @@ function	script	F_Tower_Warp	{
 
 	setarray .@level$[1],"26th","51st","76th";
 	setarray .@map$[1],"2@tower","3@tower","4@tower";
-	set .@i, select("26th Level:51st Level:76th Level");
+	// Custom
+	.@top = callfunc("F_TowerBest", instance_id());
+	set .@i, select((.@top ? callfunc("F_GetNumSuffix", .@top) + " Level, highest reached, for free" : "")
+		+ ":26th Level:51st Level:76th Level:Stay here") - 1;
+	if (.@i == 4)
+		close;
+	if (!.@i) {
+		close2;
+		callfunc "F_TowerBack";
+		end;
+	}
 
 	if (countitem(6000) < .@i) {
 		mes "-Warning-";
@@ -1217,6 +1335,8 @@ function	script	F_Tower_Warp	{
 		close;
 	}
 	delitem 6000,.@i; //Dark_Ashes
+	callfunc "F_TowerJoin";	// Custom
+	callfunc "F_TowerSave", 25 * .@i + 1;	// Custom
 	mapannounce instance_mapname("1@tower"), strcharinfo(0)+". You will be warped to the "+.@level$[.@i]+" Level.",bc_map,"0x00ff99";
 	warp instance_mapname(.@map$[.@i]),52,354;
 	close;
@@ -1268,6 +1388,7 @@ OnInstanceInit:
 
 OnEnable:
 	enablenpc();
+	callfunc "F_TowerUp", atoi(replacestr(strnpcinfo(0), "FGate102tower", "")) + 1;	// Custom
 	callfunc "F_Tower_Monster",
 		atoi(replacestr(strnpcinfo(0),"FGate102tower","")) + 1,
 		strnpcinfo(4),
@@ -1332,6 +1453,7 @@ OnInstanceInit:
 OnEnable:
 	enablenpc instance_npcname("25FGate102tower");
 	'MemSkip = 'MemSkip & ~1;	// Custom
+	callfunc "F_TowerUp", 26;	// Custom
 	initnpctimer;
 	end;
 
@@ -1466,6 +1588,7 @@ OnInstanceInit:
 OnEnable:
 	enablenpc instance_npcname("50FGate102tower");
 	'MemSkip = 'MemSkip & ~2;	// Custom
+	callfunc "F_TowerUp", 51;	// Custom
 	initnpctimer;
 	end;
 
@@ -1583,6 +1706,7 @@ OnInstanceInit:
 OnEnable:
 	enablenpc instance_npcname("75FGate102tower");
 	'MemSkip = 'MemSkip & ~4;	// Custom
+	callfunc "F_TowerUp", 76;	// Custom
 	initnpctimer;
 	end;
 
@@ -1698,6 +1822,7 @@ OnInstanceInit:
 
 OnEnable:
 	enablenpc instance_npcname("99FGate102tower");
+	callfunc "F_TowerUp", 100;	// Custom
 	initnpctimer;
 	end;
 
