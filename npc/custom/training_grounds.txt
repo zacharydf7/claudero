@@ -178,7 +178,7 @@ drill_yard,110,48,4	script	Drill Master#yard	8W_SOLDIER,{
 	mes "Had enough? They haven't.";
 	next;
 	while (1) {
-		switch (select("Back to a camp:How it works:Leave")) {
+		switch (select("Leave the grounds:How it works:Stay")) {
 		case 1:
 			callfunc "F_CampsOpen";
 			callfunc "F_CampRide";
@@ -238,7 +238,7 @@ drill_yard,80,55,4	script	Training Post#tg0	2_BOARD1,{
 	while (1) {
 		mes "^0000FF" + callfunc("F_DrillText", .@p) + "^000000";
 		next;
-		switch (select("Start a test:Change the dummy:Reset the dummy:Leave")) {
+		switch (select("Start a test:Change the dummy:Reset the dummy:Never mind")) {
 		case 1:
 			// Someone else may have started one while this menu was open.
 			if ('Stage[.@p])
