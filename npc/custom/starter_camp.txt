@@ -1,8 +1,10 @@
 //===== Starter camp =========================================
 //= New characters start in Hunter's Rest (a1_camp, start_point_pre in char_conf.txt), the Act 1 camp (act1.txt),
 //= with everything they need in small groups around its fire, like a Diablo 2 town: this Kafra, Hire Master and
-//= Tool Dealer to the west, the Healer (healer.txt) and Job Master (jobmaster.txt) by the fire, and the Artisan
-//= (crafting.txt), who does every gear job, to the east with the Gambler (marks.txt).
+//= Tool Dealer to the west, and the Healer (healer.txt) and Job Master (jobmaster.txt) by the fire. What isn't needed on
+//= every visit stands out of the way (#165): the workshop corner in the northwest, with the Artisan (crafting.txt), who
+//= does every gear job, the Hatter, the Gambler and the Drill Master, and the records corner in the north, with the five
+//= who keep the Bestiary, the Album, the Collections, Legacy and Mastery.
 //============================================================
 
 // F_AdventurerKit <item>: the starter kit's set bonus (db/import/item_db.yml), which only the first equipped piece in

@@ -153,7 +153,7 @@ QuestInfoList[91017] = {
 QuestInfoList[91018] = {
 	Title = "The Falling Star",
 	Description = {
-		"A burning piece of the Valkyrie Queen's forge fell into the Greenwood's north-west corner, and the woods there burn without burning out. Go through the scorched trail at the top of Greenwood Road, defeat 15 Ember Boars and 15 Unfinished Einherjar on Emberfall Road, then return to Scout Ylva in Hunter's Rest."
+		"A burning piece of the Valkyrie Queen's forge fell into the Greenwood's northwest corner, and the woods there burn without burning out. Go through the scorched trail at the top of Greenwood Road, defeat 15 Ember Boars and 15 Unfinished Einherjar on Emberfall Road, then return to Scout Ylva by the trail."
 	},
 	Summary = "Emberfall Road"
 }
@@ -174,7 +174,7 @@ QuestInfoList[91020] = {
 QuestInfoList[91021] = {
 	Title = "Where the Fire Fell",
 	Description = {
-		"Find the three pieces of Cooling Slag, one in the middle of Emberfall Road and two in Emberfall Hollow, and return to Scout Ylva in Hunter's Rest."
+		"Find the three pieces of Cooling Slag, one in the middle of Emberfall Road and two in Emberfall Hollow, and return to Scout Ylva by the scorched trail on Greenwood Road."
 	},
 	Summary = "Emberfall"
 }
@@ -3087,6 +3087,13 @@ QuestInfoList[97006] = {
 		"The branches are crooked, and there's a nest in every fork. Some of them must be older than you are. Nobody's ever disturbed them."
 	},
 	Summary = "Hangman's Grove"
+}
+QuestInfoList[97065] = {
+	Title = "Where Next: Emberfall",
+	Description = {
+		"When the Valkyrie Queen fell, a burning piece of her forge came down in Act 1. Scout Ylva waits by the scorched trail in the northwest corner of Greenwood Road, the field outside Hunter's Rest. The trail leads to Emberfall, for third classes from level 105 to 112."
+	},
+	Summary = "Greenwood Road"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

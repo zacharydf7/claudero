@@ -598,9 +598,9 @@
      "kind": "side",
      "daily": null,
      "giver": "Scout Ylva",
-     "place": "Hunter's Rest",
+     "place": "Greenwood Road",
      "area": "Emberfall Road",
-     "description": "A burning piece of the Valkyrie Queen's forge fell into the Greenwood's north-west corner, and the woods there burn without burning out. Go through the scorched trail at the top of Greenwood Road, defeat 15 Ember Boars and 15 Unfinished Einherjar on Emberfall Road, then return to Scout Ylva in Hunter's Rest.",
+     "description": "A burning piece of the Valkyrie Queen's forge fell into the Greenwood's northwest corner, and the woods there burn without burning out. Go through the scorched trail at the top of Greenwood Road, defeat 15 Ember Boars and 15 Unfinished Einherjar on Emberfall Road, then return to Scout Ylva by the trail.",
      "targets": [
       {
        "count": 15,
@@ -662,9 +662,9 @@
      "kind": "side",
      "daily": null,
      "giver": "Scout Ylva",
-     "place": "Hunter's Rest",
+     "place": "Greenwood Road",
      "area": "Emberfall",
-     "description": "Find the three pieces of Cooling Slag, one in the middle of Emberfall Road and two in Emberfall Hollow, and return to Scout Ylva in Hunter's Rest.",
+     "description": "Find the three pieces of Cooling Slag, one in the middle of Emberfall Road and two in Emberfall Hollow, and return to Scout Ylva by the scorched trail on Greenwood Road.",
      "targets": [],
      "items": [],
      "counters": [

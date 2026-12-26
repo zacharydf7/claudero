@@ -23,11 +23,11 @@ by the gate.
 | Fallowfield Farms | The track on the west side, at 41, 115 |
 | Spore Hollow | The east end of the road, at 262, 91 |
 | The Haunted Woods | The south edge, at 160, 16 |
-| Emberfall Road | The scorched trail in the northwest corner, at 49, 352, once you've beaten the Valkyrie Queen |
+| Emberfall Road | The scorched trail in the northwest corner, at 49, 352, once you've beaten the Valkyrie Queen. Scout Ylva, next to it at 45, 349, has two quests there |
 
 ## The Road Out
 
-The first part of Act 1's story, from the Camp Elder in Hunter's Rest. Defeat any 20 monsters on the road and go back to her.
+The first part of Act 1's story, from the Camp Elder in Hunter's Rest. Defeat any 20 monsters on the road and go back to him.
 The Dew Slimes just inside the gate are the quickest to beat. You get 10 Health Potions, 5 Fly Wings, 2 Butterfly Wings and 2 Awakening
 Shards.
 
@@ -177,7 +177,7 @@ At 230, 320, in the northeast corner, past the thorns. Three Grove Monkeys may j
 :::
 
 :::spoiler The Treasure Chest
-At 219, 329 (close to the crate), at 114, 112, at 69, 265 or at 202, 187.
+At 219, 309 (close to the crate), at 114, 112, at 69, 265 or at 212, 60.
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

@@ -46,7 +46,7 @@ OnInit:
 		"Repair broken gear";
 	end;
 }
-a1_camp,80,136,2	duplicate(Artisan)	Artisan#a1	4_M_JOB_BLACKSMITH
+a1_camp,46,147,5	duplicate(Artisan)	Artisan#a1	4_M_JOB_BLACKSMITH
 a2_camp,343,199,1	duplicate(Artisan)	Artisan#a2	4_M_JOB_BLACKSMITH
 a3_camp,153,92,3	duplicate(Artisan)	Artisan#a3	4_M_JOB_BLACKSMITH
 a4_camp,201,196,3	duplicate(Artisan)	Artisan#a4	4_M_JOB_BLACKSMITH

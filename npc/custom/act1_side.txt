@@ -7,8 +7,8 @@
 //= Fletcher wait by the waypoints in Spore Hollow, Greenwood Road and Wolfrun Hills, the Woodcutter stands by the
 //= Herbalist, the Forager by the waypoint in Mossgate Gardens, the Peddler by the track to Fallowfield Farms, the Weaver
 //= where Greenwood Road's Briar Spiders start, and the Game Warden and the Stonecutter by the Fletcher; the others are in
-//= Hunter's Rest or where their quest happens. Scout Ylva, on the camp's road south, speaks only to characters who have
-//= beaten Act 5, and so do Brandr and Scout Eir by the waypoints of Emberfall Road and Emberfall Hollow.
+//= Hunter's Rest or where their quest happens. Scout Ylva, by the scorched trail on Greenwood Road, speaks only to
+//= characters who have beaten Act 5, and so do Brandr and Scout Eir by the waypoints of Emberfall Road and Emberfall Hollow.
 //=
 //= Greenwood Road's own side quests are in greenwood.txt, and the Rotwood Den's others in rotwood_den.txt.
 //=
@@ -1221,23 +1221,23 @@ OnInit:
 
 //===== The Falling Star =====================================
 // Emberfall (act1.txt), for characters who have beaten the Valkyrie Queen (quest 90404): Scout Ylva and her
-// Skyreach scouts followed the burning piece of the Einherjar Forge down to the Greenwood, and camp beside the road
-// south out of Hunter's Rest. Everyone else hears that something fell, and where the smoke rises.
+// Skyreach scouts followed the burning piece of the Einherjar Forge down to the Greenwood, and she watches the scorched
+// trail it left (#165). F_WhereNext (acts.txt) sends them to her. Everyone else hears that something fell, and where the smoke rises.
 
-a1_camp,76,117,6	script	Scout Ylva	4_F_JOB_HUNTER,{
+a1_fild01,45,349,5	script	Scout Ylva	4_F_JOB_HUNTER,{
 	mes "[Scout Ylva]";
 	if (checkquest(90404) != 2) {
 		mes "We're scouts from Skyreach, far up the mountain. We followed a burning star down out of the sky, " +
 			"all the way to these woods.";
-		mes "You can see the smoke rising from Greenwood Road's north-west corner. Nothing there is as it was, and " +
-			"it's no place for you yet. Come back when you've stood at the top of the world.";
+		mes "It came down past this trail, where the smoke is. Nothing in there is as it was, and it's no place for " +
+			"you yet. Come back when you've stood at the top of the world.";
 		close;
 	}
 	switch (checkquest(91018)) {
 	case -1:
 		mes "You're the one who cast down the Valkyrie Queen. Then you should hear this first.";
-		mes "When she fell, her forge broke. A piece of its fire fell out of the sky and came down here, in the " +
-			"Greenwood's north-west corner. The woods there burn and don't burn out.";
+		mes "When she fell, her forge broke. A piece of its fire fell out of the sky and came down here, past this " +
+			"trail. The woods in there burn and don't burn out.";
 		next;
 		mes "[Scout Ylva]";
 		mes "The boars and beetles you grew up hunting came back forged, bigger and burning. And the Einherjar " +
@@ -1249,12 +1249,11 @@ a1_camp,76,117,6	script	Scout Ylva	4_F_JOB_HUNTER,{
 			close;
 		setquest 91018;
 		mes "[Scout Ylva]";
-		mes "The trail is at the top of Greenwood Road, in the north-west corner. Follow the smoke.";
+		mes "The trail is right here beside me. Follow the smoke.";
 		close;
 	case 1:
 		if (checkquest(91018, HUNTING) != 2) {
-			mes "15 Ember Boars and 15 Unfinished Einherjar, through the scorched trail in Greenwood Road's " +
-				"north-west corner.";
+			mes "15 Ember Boars and 15 Unfinished Einherjar, down this trail. I'll be here.";
 			close;
 		}
 		completequest 91018;

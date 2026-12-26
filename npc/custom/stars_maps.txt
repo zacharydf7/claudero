@@ -12,7 +12,7 @@ function	script	F_StarData	{
 	$@StarBosses$[0] = " 31130 ";
 	$@StarQuests$[0] = "90001 91001 91003 91011 91012 91022 91023 91024 91025 91026 91027 91028 91029 91030 91032 91033 91034"; $@StarQuestCount[0] = 17;
 	$@StarChests[0] = 1;
-	setarray $@StarSpotX[0], 219, 114, 69, 202; setarray $@StarSpotY[0], 329, 112, 265, 187; $@StarSpots[0] = 4;
+	setarray $@StarSpotX[0], 219, 114, 69, 212; setarray $@StarSpotY[0], 309, 112, 265, 60; $@StarSpots[0] = 4;
 	$@StarMaps$[1] = "a1_fild02"; $@StarNames$[1] = "Spore Hollow";
 	$@StarRegion[1] = 1; $@StarHunt[1] = 500; $@StarTier[1] = 1;
 	$@StarMobs$[1] = " 31131 31132 31135 31140 31137 31139 ";
@@ -1017,7 +1017,7 @@ function	script	F_StarData	{
 	return;
 }
 
-a1_fild01,219,329,0	duplicate(StarChest)	Treasure Chest#a1_fild01_0	1324,8,8
+a1_fild01,219,309,0	duplicate(StarChest)	Treasure Chest#a1_fild01_0	1324,8,8
 a1_fild02,47,141,0	duplicate(StarChest)	Treasure Chest#a1_fild02_0	1324,8,8
 a1_den,183,24,0	duplicate(StarChest)	Treasure Chest#a1_den_0	1324,8,8
 a1_den,150,44,0	duplicate(StarChest)	Treasure Chest#a1_den_1	1324,8,8

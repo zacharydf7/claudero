@@ -94,7 +94,7 @@ function	script	F_GymPass	{
 	return;
 }
 
-a1_camp,86,137,2	script	Gambler#camp	4_M_ROGUE,{
+a1_camp,54,148,4	script	Gambler#camp	4_M_ROGUE,{
 	// Picking from every base item takes more loop steps than the script engine's runaway-loop guard allows.
 	freeloop(1);
 	.@price = .ZenyPrice + .ZenyPerLevel * BaseLevel;

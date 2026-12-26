@@ -12,7 +12,7 @@
 //= Emberfall, for characters who have beaten Act 5 (the Valkyrie Queen, quest 90404): when the Queen fell, a burning
 //= piece of her Einherjar Forge came down in the Greenwood. Emberfall Road and Emberfall Hollow are Greenwood Road and
 //= Spore Hollow where it burned, with forged versions of their monsters and the unfinished Einherjar who fell with
-//= it. A scorched trail in Greenwood Road's north-west corner leads in, and Scout Ylva in Hunter's Rest
+//= it. A scorched trail in Greenwood Road's north-west corner leads in, and Scout Ylva beside it
 //= (act1_side.txt) sends players there.
 //============================================================
 
@@ -151,7 +151,8 @@ a1_ember02,379,201,0	warp	a1_ember02_ember01	2,6,a1_ember01,256,91
 a1_ember02,136,137,0	script	Root Cleft	WARPNPC,1,1,{
 OnTouch:
 	if (callfunc("F_ActLocked", 1, inarray($@A1Maps$, "a1_ember03"))) {
-		dispbottom "The roots are packed tight here, and heat pours up between them from somewhere far below.";
+		dispbottom "The roots are packed tight here, and heat pours up between them from somewhere far below. " +
+			"Scout Ylva, by the scorched trail on Greenwood Road, has been looking for where the fire came down.";
 		end;
 	}
 	warp "a1_ember03", 48, 40;

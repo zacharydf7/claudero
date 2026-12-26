@@ -32,7 +32,7 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 			break;
 	if (.@next == 0 && checkquest(.@quests[0]) == -1) {
 		mes "Welcome to Hunter's Rest, " + strcharinfo(0) + ". Hunters, traders and a few stubborn old folks like me " +
-			"keep this camp, and you'll find everything you need around the fire.";
+			"keep this camp, and you'll find everything you need in camp.";
 		next;
 		mes "[Camp Elder]";
 		mes "The woods around us have gone bad. Ask me about anything you don't know, and when you're ready, I'll " +
@@ -55,10 +55,16 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 			mes "^0000FFHire Master^000000, west of the fire: rents Peco Pecos, falcons and pushcarts, and hires " +
 				"out a Guardian, Hunter or Cleric for 30 minutes.";
 			mes "^0000FFTool Dealer^000000, west of the fire: potions, wings and Magnifiers.";
-			mes "^0000FFArtisan^000000, east of the fire: every gear job, from crafting with shards to refining, " +
+			next;
+			mes "[Camp Elder]";
+			mes "The rest stand a little out of the way.";
+			mes "^0000FFArtisan^000000, in the northwest corner: every gear job, from crafting with shards to refining, " +
 				"salvaging, pulling cards out of gear and trading shards for Marks.";
 			mes "^0000FFHatter^000000, beside the Artisan: sews hats from monster drops and makes costumes of them.";
 			mes "^0000FFGambler^000000, beside the Hatter: a gamble on rare gear for Marks or zeny.";
+			mes "^0000FFDrill Master^000000, beside the Artisan: training dummies that count your damage.";
+			mes "The north end has the keepers of the ^0000FFBestiary^000000, the ^0000FFAlbum^000000, " +
+				"^0000FFCollections^000000, ^0000FFLegacy^000000 and ^0000FFMastery^000000.";
 			next;
 			break;
 		case 3:

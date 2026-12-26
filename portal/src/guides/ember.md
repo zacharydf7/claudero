@@ -64,7 +64,7 @@ pieces of gear.
 
 ## Side quests
 
-- **The Falling Star and Where the Fire Fell:** Scout Ylva, on the road south out of Hunter's Rest.
+- **The Falling Star and Where the Fire Fell:** Scout Ylva, by the scorched trail on Greenwood Road.
 - **Roots of Fire:** Scout Eir, by the hollow's waypoint, wants 8 Blazeroots beaten while they're Charred.
 
 The [Quests page](/quests) tracks them all.

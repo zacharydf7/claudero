@@ -772,8 +772,9 @@ a1_ember01,57,345,6	script	Brandr the Unfinished	4_M_KNIGHT_SILVER,{
 		close;
 	if (checkquest(.@quest) == -1) {
 		if (.@step == 3 && callfunc("F_ActLocked", 1, inarray($@A1Maps$, "a1_ember03"))) {
-			mes "The next part's down where the forge fell, and I don't know where that is. The scout at your camp " +
-				"has been following the slag. Ask her. I'll sit here and be nearly finished.";
+			mes "The next part's down where the forge fell, and I don't know where that is. The scout just " +
+				"outside, where the scorched trail starts, has been following the slag. Ask her. " +
+				"I'll sit here and be nearly finished.";
 			close;
 		}
 		mes .Offer$[.@step];

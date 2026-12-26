@@ -4,11 +4,13 @@ Where you start, how acts, waypoints and power work, and the commands that help 
 
 ## Your first camp
 
-New characters start in Hunter's Rest, the camp of Act 1. Everything you need is close to its fire:
+New characters start in Hunter's Rest, the camp of Act 1. What you'll need most is close to its fire:
 
 - **West:** the Kafra, the Hire Master and the Tool Dealer.
 - **By the fire:** the Healer and the Job Master.
-- **East:** the Artisan, who handles crafting, refining, salvaging and card pulling for your gear, and the Gambler.
+- **The northwest corner:** the Artisan, who handles crafting, refining, salvaging and card pulling for your gear, with
+  the Hatter, the Gambler and the Drill Master.
+- **The north end:** the keepers of the Bestiary, the Album, Collections, Legacy and Mastery.
 
 The road south leads to Greenwood Road, where the Trail Warden by the gate gives new hunters a few short lessons. The
 [Greenwood Road guide](/guide/greenwood) says what else is out there.

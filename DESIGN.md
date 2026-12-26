@@ -471,10 +471,10 @@ to the next, so a new player always knows where to go and never has to look up a
   character's portal page, but raising a price costs 2% of the raise and happens only at the clerk. Equipped, favorite,
   broken, bound, rental and untradable items and pet eggs can't be listed.
 - Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
-  the Kafra, Healer, Job Master, shops and the Artisan, who does every gear job, in small groups around its fire, and
-  leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.
-  Every exit a minimap marks leads somewhere, so the act has side ways too: Rotwood Den is a cave passage from Spore
-  Hollow to Wolfrun Hills.
+  the Kafra, Healer, Job Master and shops in small groups around its fire and the Artisan, who does every gear job, in
+  the northwest corner, and leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the
+  Moonlit Hollows. Every exit a minimap marks leads somewhere, so the act has side ways too: Rotwood Den is a cave
+  passage from Spore Hollow to Wolfrun Hills.
 - Greenwood Road, the act's first field (levels 1 to 12), is a sunny forest road where new characters find their feet
   (#199). Its seven monsters live in bands that get harder the farther they are from the camp's gate: Dew Slimes, Hedge
   Piglets, Dust Moths, Nettle Wasps around the hives up the west side, Grove Monkeys, and Briar Spiders in the thorns,
@@ -792,26 +792,25 @@ to the next, so a new player always knows where to go and never has to look up a
   Devoted and Exalted. A scorched trail in Greenwood Road's north-west corner leads in, and the way back stands on the
   same spot of the burned copy. Only characters who have beaten the Valkyrie Queen get through or travel there by
   waypoint (F_ActLocked in acts.txt, from $@A1Unlock), and everyone else is turned back by the heat. Scout Ylva, a
-  Skyreach scout camped on the road south out of Hunter's Rest, tells everyone where the smoke rises and sends those who
-  have beaten the Queen in (The Falling Star: 15 Ember Boars and 15 Unfinished Einherjar). The road has forged versions
-  of Greenwood Road's beasts (Ember Boars, Slagback Beetles, Cinderwasps and Scorched Apes) and the Unfinished Einherjar
-  who fell with the forge; the hollow has Soulcaps, Kindleflies, Coal Roaches, Cinderdrops and rooted Blazeroots that
-  cast Fire Ball. Fire mixes with Earth and Ghost, so no one weapon element answers everything. Each has a card; the
-  chase cards are the Slagback Beetle's and the Unfinished Einherjar's on the road and the Blazeroot's and the Kindled
-  Queen's in the hollow, and each map has a three-card set. They drop Smoldering Hide, Slag Chitin, Soulfire Spores,
-  Kindled Wings and Blazeroot Fiber, and all of them Forge Heartcoal, the Einherjar most often. Map Stars gives
-  Emberfall a region of its own after Lutie, so mastering Act 1 never waits on it; @act 1 does count its waypoints,
-  monsters and side quests, so Act 1 shows what's left for after Act 5. Once The Falling Star is done, Ylva sends
-  players after three pieces of cooling slag, one on the road and two in the hollow (Where the Fire Fell). Finishing it
-  opens a cleft in the hollow's south-west roots into Forgefall Crater (levels 107 to 109), the cave where the piece
-  came down, with Unfinished Einherjar, Unfinished Archers, Cinderwasps, Coal Roaches and its own waypoint. Hunter's
-  Rest's Camp Cook makes two dishes from Emberfall drops for characters who have beaten the Queen (meals.txt): a
-  forgefire roast (ATK and MATK +5%) and an ashcap broth (10% less damage from bosses). The camp's Hatter sews those
-  characters a Camp Fire Hat from Emberfall drops (VIT, Max HP, ATK and MATK, fire resistance and a Fire Ball when hit).
-  The card album lists two Emberfall sets, Emberfall Road and Emberfall Hollow (which takes in the crater's cards),
-  under an Emberfall heading after Act 5: they belong to no act, so they don't hold back Act 1's title and bonus.
-  Emberfall's unfound monsters already show as ??? in the Bestiary, like every area's. What happens on the three maps is
-  the next item's.
+  Skyreach scout beside the trail, turns everyone else away and sends those who have beaten the Queen in (The Falling
+  Star: 15 Ember Boars and 15 Unfinished Einherjar). The road has forged versions of Greenwood Road's beasts (Ember
+  Boars, Slagback Beetles, Cinderwasps and Scorched Apes) and the Unfinished Einherjar who fell with the forge; the
+  hollow has Soulcaps, Kindleflies, Coal Roaches, Cinderdrops and rooted Blazeroots that cast Fire Ball. Fire mixes with
+  Earth and Ghost, so no one weapon element answers everything. Each has a card; the chase cards are the Slagback
+  Beetle's and the Unfinished Einherjar's on the road and the Blazeroot's and the Kindled Queen's in the hollow, and
+  each map has a three-card set. They drop Smoldering Hide, Slag Chitin, Soulfire Spores, Kindled Wings and Blazeroot
+  Fiber, and all of them Forge Heartcoal, the Einherjar most often. Map Stars gives Emberfall a region of its own after
+  Lutie, so mastering Act 1 never waits on it; @act 1 does count its waypoints, monsters and side quests, so Act 1 shows
+  what's left for after Act 5. Once The Falling Star is done, Ylva sends players after three pieces of cooling slag, one
+  on the road and two in the hollow (Where the Fire Fell). Finishing it opens a cleft in the hollow's south-west roots
+  into Forgefall Crater (levels 107 to 109), the cave where the piece came down, with Unfinished Einherjar, Unfinished
+  Archers, Cinderwasps, Coal Roaches and its own waypoint. Hunter's Rest's Camp Cook makes two dishes from Emberfall
+  drops for characters who have beaten the Queen (meals.txt): a forgefire roast (ATK and MATK +5%) and an ashcap broth
+  (10% less damage from bosses). The camp's Hatter sews those characters a Camp Fire Hat from Emberfall drops (VIT, Max
+  HP, ATK and MATK, fire resistance and a Fire Ball when hit). The card album lists two Emberfall sets, Emberfall Road
+  and Emberfall Hollow (which takes in the crater's cards), under an Emberfall heading after Act 5: they belong to no
+  act, so they don't hold back Act 1's title and bonus. Emberfall's unfound monsters already show as ??? in the
+  Bestiary, like every area's. What happens on the three maps is the next item's.
 - Emberfall's three maps were reworked together (#214, npc/custom/emberfall.txt), each with its own pace, and none has a
   scheduled event, an elite trait or map tokens. Every monster attacks on sight. On the road, two of a kind in the same
   fight within 2 cells of each other for 5 seconds melt into one (EmberRoad), up to five: it has the HP they had left,
@@ -1243,6 +1242,10 @@ to the next, so a new player always knows where to go and never has to look up a
   the job, and then generated ones that recolor the same parts of the outfit the client's colors change. Generated
   colors match across jobs: wherever the client has no color of its own, 2 is rust, 3 slate, 4 crimson, 5 navy, 6
   forest, 7 violet, 8 charcoal, 9 ivory, 10 gold and 11 teal (deploy/palettes/build.py, #67).
+- Act 1's camp keeps what players use on most visits around its waypoint and the rest out of the way (#165): the workshop
+  corner in the northwest (Artisan, Hatter, Gambler and Drill Master) and the records corner in the north (Bestiary,
+  Album, Collections, Legacy and Mastery). Side-quest givers stand on the map their quest is about or at the
+  way into it, except those who offer something repeatable, such as a Venture.
 - Every camp has a Shrine of Plenty (npc/custom/shrine.txt), and they share one offering bowl, a zeny sink for the
   whole server. The player whose offering fills it (1,000,000 zeny) picks +10% experience or +10% drops for everyone
   for an hour, announced with thanks to the top three donors; picking a blessing that's still running adds an hour to

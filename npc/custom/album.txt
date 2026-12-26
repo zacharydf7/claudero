@@ -28,7 +28,7 @@
 //= would need its own patch.
 //============================================================
 
-a1_camp,82,146,3	script	Album Keeper	1_F_LIBRARYGIRL,{
+a1_camp,76,155,4	script	Album Keeper	1_F_LIBRARYGIRL,{
 	mes "[Album Keeper]";
 	mes "Bring me monster cards and I'll bind them into your album for good.";
 	mes "Every card pays Marks, and every quarter of a set makes everyone on your account stronger.";
