@@ -1024,7 +1024,7 @@ function	script	F_AlbSay	{
 	return;
 }
 
-// Registers the cards in @AlbIds, one of each still in the bag or, getarg(0) true, in Kafra storage: pays their Marks
+// Registers the cards in @AlbIds, one of each still in the bag or, getarg(0) true, in @AlbStock: pays their Marks
 // and every stage, tier and act they fill, and leaves what the Album Keeper says about it in @AlbSaid$. A card the
 // album holds by now is skipped, so a copy is never used up for nothing. From storage, the cards' own bonuses are
 // left out: the portal shows them.
@@ -1050,13 +1050,13 @@ function	script	F_AlbBind	{
 		if (callfunc("F_AlbHas", .@id))
 			continue;
 		if (.@store)
-			.@have = storagecountitem(.@id);
+			.@have = @AlbStock[.@id];
 		else
 			.@have = countitem(.@id);
 		if (.@have < 1)
 			continue;
 		if (.@store)
-			storagedelitem .@id, 1;
+			.@save |= callfunc("F_AlbTake", .@id, 1);
 		else
 			delitem .@id, 1;
 		.@got[.@done] = .@id;
@@ -1064,6 +1064,8 @@ function	script	F_AlbBind	{
 		#AlbC[.@b / 31] = #AlbC[.@b / 31] | (1 << (.@b % 31));
 		.@done++;
 	}
+	if (.@save)
+		savestorage;
 	.@marks = callfunc("F_AlbRecount") - .@paid;
 	recalculatestat;
 	#CASHPOINTS += .@marks;
@@ -1140,8 +1142,8 @@ function	script	F_AlbBind	{
 	return;
 }
 
-// Ranks up the album's cards with the spares in @AlbIds, @AlbUse of each, from the bag or, getarg(0) true, from Kafra
-// storage (#60): each spare pays the card's Marks again, and a card takes no more than it still needs, however many it
+// Ranks up the album's cards with the spares in @AlbIds, @AlbUse of each, from the bag or, getarg(0) true, from
+// @AlbStock (#60): each spare pays the card's Marks again, and a card takes no more than it still needs, however many it
 // was offered. A foil in @AlbIds takes its card from rank 3 to rank 4, an elite card from 4 to 5 (#158). Leaves what
 // the Album Keeper says about it in @AlbSaid$, without the cards' bonuses from storage.
 function	script	F_AlbSpend	{
@@ -1150,7 +1152,7 @@ function	script	F_AlbSpend	{
 	for (.@i = 0; .@i < getarraysize(@AlbIds); .@i++) {
 		.@id = @AlbIds[.@i];
 		if (.@store)
-			.@have = storagecountitem(.@id);
+			.@have = @AlbStock[.@id];
 		else
 			.@have = countitem(.@id);
 		.@card = originalitem(.@id);
@@ -1165,7 +1167,7 @@ function	script	F_AlbSpend	{
 		if (.@use <= 0)
 			continue;
 		if (.@store)
-			storagedelitem .@id, .@use;
+			.@save |= callfunc("F_AlbTake", .@id, .@use);
 		else
 			delitem .@id, .@use;
 		#AlbSpare[.@bit] += .@use;
@@ -1175,6 +1177,8 @@ function	script	F_AlbSpend	{
 		.@got[.@done] = .@card;
 		.@done++;
 	}
+	if (.@save)
+		savestorage;
 	callfunc "F_AlbRecount";
 	recalculatestat;
 	#CASHPOINTS += .@marks;
@@ -1209,7 +1213,57 @@ function	script	F_AlbReport	{
 	return .@text$;
 }
 
-// Fills @AlbIds with the album's cards in Kafra storage and @AlbHave with how many of each: those the album is
+// Fills @AlbStock with how many of each item, by ID, the attached player's Kafra storage, Gear Locker and bought lockers
+// hold together (#273), and returns 1, or returns 0 while a storage, trade or shop window is open. The locker in memory
+// is counted as it is now, and the others as last saved. A card is never refined or carded, so every copy counts. Full
+// lockers hold more than the loop guard allows, so it leaves freeloop on, as F_AlbStored does.
+function	script	F_AlbStock	{
+	deletearray @AlbStock;
+	freeloop(1);
+	if (getstoredlist(0) < 0)
+		return 0;
+	callsub S_Add;
+	for (.@place = 4; .@place <= $@LockerLast; .@place++) {
+		if (lockercountitem($@CardFirst[0], .@place) >= 0)
+			getstoredlist .@place;
+		else if (.@place == 4 || getd("#LockerSlots" + .@place))
+			@inventorylist_count = query_sql("SELECT `nameid`, `amount` FROM `" + (.@place == 4 ? "gear_locker"
+				: "locker" + (.@place - $@LockerFirst + 1)) + "` WHERE `account_id` = " + getcharid(3),
+				@inventorylist_id, @inventorylist_amount);
+		else
+			continue;
+		callsub S_Add;
+	}
+	return 1;
+
+S_Add:
+	for (.@i = 0; .@i < @inventorylist_count; .@i++)
+		@AlbStock[@inventorylist_id[.@i]] += @inventorylist_amount[.@i];
+	return;
+}
+
+// F_AlbTake <card>, <count>: takes copies that F_AlbStock counted, from Kafra storage first and then from the lockers in
+// order. Returns whether the locker in memory changed, so that the caller calls savestorage after the last card.
+function	script	F_AlbTake	{
+	.@id = getarg(0);
+	.@left = getarg(1);
+	.@take = min(storagecountitem(.@id), .@left);
+	if (.@take)
+		storagedelitem .@id, .@take;
+	.@left -= .@take;
+	for (.@place = 4; .@place <= $@LockerLast && .@left > 0; .@place++) {
+		if (lockercountitem(.@id, .@place) >= 0) {
+			.@take = lockerdelitem(.@id, .@left, .@place);
+			if (.@take)
+				.@save = 1;
+		} else
+			.@take = callfunc("F_LockerSqlTake", .@id, .@left, .@place - $@LockerFirst + 1);
+		.@left -= .@take;
+	}
+	return .@save;
+}
+
+// Fills @AlbIds with the album's cards in @AlbStock and @AlbHave with how many of each: those the album is
 // missing, or with getarg(1) true, those it holds. getarg(0): the one card to look for, or 0 for all of them. It leaves
 // freeloop on, as F_CollScan does: its callers loop over what it found, and freeloop(0) would turn the loop guard back
 // on for them too.
@@ -1223,7 +1277,7 @@ function	script	F_AlbStored	{
 				continue;
 			if (callfunc("F_AlbHas", .@id) != getarg(1))
 				continue;
-			.@have = storagecountitem(.@id);
+			.@have = @AlbStock[.@id];
 			if (.@have < 1)
 				continue;
 			.@n = getarraysize(@AlbIds);
@@ -1234,11 +1288,11 @@ function	script	F_AlbStored	{
 	return;
 }
 
-// The portal's album actions (#126) work on Kafra storage, as the Album Keeper does on the bag. All four are the
-// account's requests (char_id 0). A traded card or Shard Dust goes in the bag of the character that applies the
-// request: a script can take from Kafra storage but can't add to it.
+// The portal's album actions (#126) work on Kafra storage and the lockers (F_AlbStock), as the Album Keeper does on the
+// bag. All four are the account's requests (char_id 0). A traded card or Shard Dust goes in the bag of the character
+// that applies the request: a script can take from Kafra storage but can't add to it.
 
-// F_WebAlbumRegister <card, or empty for all>: registers one of each card in Kafra storage the album is missing.
+// F_WebAlbumRegister <card, or empty for all>: registers one of each stored card the album is missing.
 function	script	F_WebAlbumRegister	{
 	.@only = atoi(getarg(0));
 	if (callfunc("F_CardBit", .@only) < 0 && .@only)
@@ -1246,11 +1300,11 @@ function	script	F_WebAlbumRegister	{
 	if (.@only && !$@AlbCard[.@only])
 		return "The album doesn't take that.";
 	// The engine can't count or take from a storage window that's open.
-	if (storagecountitem($@CardFirst[0]) < 0)
-		return "Close your Kafra storage in the game, then try again.";
+	if (!callfunc("F_AlbStock"))
+		return "Close your storage, trade or shop first.";
 	callfunc "F_AlbStored", .@only, 0;
 	if (!getarraysize(@AlbIds))
-		return "Your Kafra storage has no card your album is missing.";
+		return "Your storage and lockers have no card your album is missing.";
 	// A set's reward item is lost if the bag can't take it (getitem gives up), and from storage no card leaves the bag
 	// to make room, so each set's rewards these cards would earn have to fit first. Two sets' rewards aren't checked
 	// together: only the Christmas set has any.
@@ -1291,7 +1345,7 @@ function	script	F_WebAlbumRegister	{
 	return callfunc("F_AlbReport");
 }
 
-// F_WebAlbumRank <card, or empty for all>: ranks up the album's cards with their spares in Kafra storage, each taking
+// F_WebAlbumRank <card, or empty for all>: ranks up the album's cards with their stored spares, each taking
 // as many as it still can. Given a foil or an elite card, it takes that card up a rank (#158).
 function	script	F_WebAlbumRank	{
 	.@only = atoi(getarg(0));
@@ -1300,15 +1354,15 @@ function	script	F_WebAlbumRank	{
 		return "The album doesn't take that.";
 	if (.@only && !$@AlbCard[.@card])
 		return "The album doesn't take that.";
-	if (storagecountitem($@CardFirst[0]) < 0)
-		return "Close your Kafra storage in the game, then try again.";
+	if (!callfunc("F_AlbStock"))
+		return "Close your storage, trade or shop first.";
 	if (.@card != .@only) {
 		.@to = callfunc("F_AlbCopyRank", .@only);
 		if (callfunc("F_AlbRank", .@card) != .@to - 1)
 			return getitemname(.@card) + " takes " + (.@to == 5 ? "an elite card" : "a foil") + " only at rank "
 				+ (.@to - 1) + " in your album, and only one.";
-		if (storagecountitem(.@only) < 1)
-			return "Your Kafra storage has no " + getitemname(.@only) + ".";
+		if (@AlbStock[.@only] < 1)
+			return "Your storage and lockers have no " + getitemname(.@only) + ".";
 		deletearray @AlbIds;
 		deletearray @AlbUse;
 		setarray @AlbIds, .@only;
@@ -1327,13 +1381,13 @@ function	script	F_WebAlbumRank	{
 			.@n++;
 	}
 	if (!.@n)
-		return "Your Kafra storage has no spare of any card your album holds below rank 3.";
+		return "Your storage and lockers have no spare of any card your album holds below rank 3.";
 	callfunc "F_AlbSpend", 1;
 	@web_ok = 1;
 	return callfunc("F_AlbReport");
 }
 
-// F_WebAlbumTrade <wanted card>,<spare>,<spare>,<spare>: trades $@AlbTrade spares in Kafra storage for a regular card
+// F_WebAlbumTrade <wanted card>,<spare>,<spare>,<spare>: trades $@AlbTrade stored spares for a regular card
 // of their set, as S_Exchange does.
 function	script	F_WebAlbumTrade	{
 	explode(.@arg$, getarg(0), ",");
@@ -1360,26 +1414,28 @@ function	script	F_WebAlbumTrade	{
 		}
 		.@used[.@j]++;
 	}
-	if (storagecountitem(.@want) < 0)
-		return "Close your Kafra storage in the game, then try again.";
+	if (!callfunc("F_AlbStock"))
+		return "Close your storage, trade or shop first.";
 	for (.@j = 0; .@j < getarraysize(.@ids); .@j++)
-		if (storagecountitem(.@ids[.@j]) < .@used[.@j])
-			return "Your Kafra storage doesn't have the spares you picked.";
+		if (@AlbStock[.@ids[.@j]] < .@used[.@j])
+			return "Your storage and lockers don't have the spares you picked.";
 	if (!checkweight(.@want, 1))
 		return strcharinfo(0) + " can't carry another card.";
 	for (.@j = 0; .@j < getarraysize(.@ids); .@j++)
-		storagedelitem .@ids[.@j], .@used[.@j];
+		.@save |= callfunc("F_AlbTake", .@ids[.@j], .@used[.@j]);
 	getitem .@want, 1;
+	if (.@save)
+		savestorage;
 	@web_ok = 1;
 	return "Traded " + $@AlbTrade + " " + $@AlbName$[.@s] + " spares for " + getitemname(.@want) + ", now in "
 		+ strcharinfo(0) + "'s bag.";
 }
 
-// F_WebAlbumSalvage <card>,<count>, or rank3: breaks spares in Kafra storage down into Shard Dust, some copies of one
+// F_WebAlbumSalvage <card>,<count>, or rank3: breaks stored spares down into Shard Dust, some copies of one
 // card or every spare of the cards already at rank 3 or higher, as S_Salvage does.
 function	script	F_WebAlbumSalvage	{
-	if (storagecountitem($@CardFirst[0]) < 0)
-		return "Close your Kafra storage in the game, then try again.";
+	if (!callfunc("F_AlbStock"))
+		return "Close your storage, trade or shop first.";
 	if (getarg(0) == "rank3") {
 		callfunc "F_AlbStored", 0, 1;
 		for (.@i = 0; .@i < getarraysize(@AlbIds); .@i++) {
@@ -1390,7 +1446,7 @@ function	script	F_WebAlbumSalvage	{
 			.@counts[.@n] = @AlbHave[.@i];
 		}
 		if (!getarraysize(.@ids))
-			return "Your Kafra storage has no spares of cards at rank 3 or higher.";
+			return "Your storage and lockers have no spares of cards at rank 3 or higher.";
 	} else {
 		explode(.@arg$, getarg(0), ",");
 		.@id = atoi(.@arg$[0]);
@@ -1399,9 +1455,9 @@ function	script	F_WebAlbumSalvage	{
 			return "That isn't a valid salvage.";
 		if (!$@AlbCard[.@id] || !callfunc("F_AlbHas", .@id))
 			return "Only spares of cards your album holds break down, so a first copy is never lost.";
-		.@have = storagecountitem(.@id);
+		.@have = @AlbStock[.@id];
 		if (.@have < .@count)
-			return "Your Kafra storage has only " + .@have + (.@have == 1 ? " copy" : " copies") + " of "
+			return "Your storage and lockers have only " + .@have + (.@have == 1 ? " copy" : " copies") + " of "
 				+ getitemname(.@id) + ".";
 		setarray .@ids, .@id;
 		setarray .@counts, .@count;
@@ -1413,8 +1469,10 @@ function	script	F_WebAlbumSalvage	{
 	if (!checkweight(60006, .@dust))	// Shard Dust
 		return strcharinfo(0) + " can't carry " + .@dust + " Shard Dust.";
 	for (.@i = 0; .@i < getarraysize(.@ids); .@i++)
-		storagedelitem .@ids[.@i], .@counts[.@i];
+		.@save |= callfunc("F_AlbTake", .@ids[.@i], .@counts[.@i]);
 	getitem 60006, .@dust;
+	if (.@save)
+		savestorage;
 	@web_ok = 1;
 	return .@spares + (.@spares == 1 ? " spare" : " spares") + " broken down into " + .@dust + " Shard Dust, now in "
 		+ strcharinfo(0) + "'s bag.";

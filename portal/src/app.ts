@@ -591,13 +591,16 @@ export function createApp(options: AppOptions): Hono<Env> {
       waiting.has(charId)));
   });
 
-  // The account's card album for the Journal's Album tab, with the album's cards in its Kafra storage and its latest
-  // album requests, after a refused request's `error`. While a character is online and a request is settling, the tab
-  // reloads until the game has saved it; a refused post's page stays put, since reloading it would post again.
+  // The account's card album for the Journal's Album tab, with the album's cards in its Kafra storage and lockers (as
+  // F_AlbStock counts them) and its latest album requests, after a refused request's `error`. While a character is
+  // online and a request is settling, the tab reloads until the game has saved it; a refused post's page stays put,
+  // since reloading it would post again.
   const loadAlbum = async (accountId: number, error: string | null): Promise<AlbumView> => {
-    const [numbers, storage, requests, characters] = await Promise.all([
-      store.accountNumbers(accountId, ["#AlbC", "#AlbSpare"]), store.storageItems(accountId),
+    const [numbers, lockers, requests, characters] = await Promise.all([
+      store.accountNumbers(accountId, ["#AlbC", "#AlbSpare"]), store.accountLockers(accountId),
       store.webRequests(accountId, REQUESTS_READ), store.accountCharacters(accountId)]);
+    const storages = [0, GEAR_LOCKER, ...lockers.map(({ id }) => id).filter((id) => id !== GARDEN_CHEST)];
+    const storage = (await Promise.all(storages.map((id) => store.storageItems(accountId, id)))).flat();
     const stored = new Map<number, number>();
     for (const stack of storage.filter((s) => s.itemId in bonuses.album.cards)) {
       stored.set(stack.itemId, (stored.get(stack.itemId) ?? 0) + stack.amount);
@@ -759,7 +762,7 @@ export function createApp(options: AppOptions): Hono<Env> {
   });
 
   // An Album tab button: the game registers, ranks up, trades or salvages with the cards in the account's Kafra
-  // storage. A button in the binder's panel names its card in `back`, so the page comes back to it (#137).
+  // storage and lockers. A button in the binder's panel names its card in `back`, so the page comes back to it (#137).
   app.post("/journal/album", async (c) => {
     const { accountId } = me(c);
     const form = await c.req.parseBody();

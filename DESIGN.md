@@ -2003,37 +2003,37 @@ to the next, so a new player always knows where to go and never has to look up a
   of the Toy Factory, the Blizzard Knight and Krampus. Lutie, the snowfield and both Toy Factory floors have waypoint
   stones like the acts': once found, each one can be reached from the others. Every event monster drops candy canes,
   which Santa trades for costume hats, Christmas Presents and the event's uniques, and he hands out a daily present.
-  Krampus drops his Bell, a unique, and always two of his Horns; five Horns buy the Bell, so bad luck never costs more
-  than a few kills. Santa's hat is the reward for beating Krampus. Two rare monsters, tougher than the regulars but not
+  Krampus drops his Bell, a unique, and always one of his Horns; 15 Horns buy the Bell, so bad luck never costs more
+  than 15 kills. Santa's hat is the reward for beating Krampus. Two rare monsters, tougher than the regulars but not
   bosses, roam three of each at a time, and every one comes back 2.5 minutes after it dies: the Wicked Snowmen on the
   snowfield, which freeze their prey and call Snowdrop Jellies at half HP, and the Patchwork Bears on the Toy Factory's
   first floor, which stun, call Jacks-in-the-Box at half HP and lash out once badly hurt. Each event monster also drops
-  a card of its own instead of an official one, 0.2% of the time from the regular monsters and 10% from the rare
-  monsters and the two bosses, the Blizzard Knight and Krampus, so all twelve can be collected within the month. The
-  Blizzard Knight comes back every 5 to 7.5 minutes and Krampus every 7.5 to 10. None of their drops are official items
-  anymore. Besides candy canes and their cards, each drops one or two of six materials of the event's own (Frost Gel,
-  Stolen Ribbons, Gingerbread Crumbs, Yeti Fur, Clockwork Cogs and Sugar Frosting), 30% to 75% of the time for each
-  player, and now and then a treat; the rare monsters and the two bosses drop several materials and at least two candy
-  canes. For a little zeny, the Workshop Elf by Santa makes the materials into Hot Cocoa, Gingerbread Cookies and Frost
-  Tonics, and for 20 candy canes and 5,000 zeny more, into an Elfspun Scarf, Nutcracker Boots or a Candied Holly Ring,
-  each with two random bonuses. A piece of gear takes about an evening's drops. Besides Krampus's Bell, the event has
-  six uniques of its own for levels 40 to 46, each with a winter or holiday twist: the Icicle Shiv, a dagger that
-  freezes; the Yetiwool Coat, which bristles when hit; the Fireside Shawl, which shares its warmth with the party; the
-  Sleighrunner Boots, whose bells cast Increase AGI on the party; the Mistletoe Ring, stronger in a party; and the
-  Gingersnap Cap, which bakes Gingerbread Cookies. Each regular monster drops one or two of them, each 0.2% of the time
-  for each player; the rare monsters drop two, each 1.6% of the time, and the Blizzard Knight and Krampus one each, 10%
-  of the time. Santa gives one for his second and third quests (once per account) and for 40 candy canes, and the
-  Christmas album set gives the cap when full and the ring when complete. The Christmas Present, the event's own gift
-  box, holds only the event's things: mostly materials, treats or candy canes, 1% of the time one of its uniques and 1%
-  a card. Some event monsters drop it now and then, elites on the event's maps always do, Santa sells it for 5 candy
-  canes and puts one in each daily present, and the Christmas album set's full tier adds it to every monster's drops. On
-  the event's maps, the extra loot every kill rolls is the event's own too: treats and materials in place of potions,
-  shards and gear, and one of its uniques in place of the act uniques, 0.02% of the time (1% from elites, 5% from the
-  Blizzard Knight and 30% from Krampus). The Map Stars chests there hold materials, treats, candy canes and a Christmas
-  Present, and sometimes a unique (2%) or a card (1%); only the keys that open them are the server's usual ones. Kills
-  pay zeny there as on every other map, and every future event's will too (#55). The maps stay open
-  all year (#179): only Santa's quests, present and trades and the Workshop Elf wait for December. The Events page
-  lists, for each character, his quests and the seven items only he and the Elf give (the four costume hats and the
+  a card of its own instead of an official one. The maps stay open all year, so cards and uniques drop about as often as
+  from other monsters of these levels (#274), the cards at the usual 0.1%, 0.5% from the Blizzard Knight and 1% from
+  Krampus. The Blizzard Knight comes back every 5 to 7.5 minutes and Krampus every 7.5 to 10. None of their drops are
+  official items anymore. Besides candy canes and their cards, each drops one or two of six materials of the event's own
+  (Frost Gel, Stolen Ribbons, Gingerbread Crumbs, Yeti Fur, Clockwork Cogs and Sugar Frosting), 30% to 75% of the time
+  for each player, and now and then a treat; the rare monsters drop several materials and a candy cane, and the two
+  bosses at least one. For a little zeny, the Workshop Elf by Santa makes the materials into Hot Cocoa, Gingerbread
+  Cookies and Frost Tonics, and for 20 candy canes and 5,000 zeny more, into an Elfspun Scarf, Nutcracker Boots or a
+  Candied Holly Ring, each with two random bonuses. A piece of gear takes about an evening's drops. Besides Krampus's
+  Bell, the event has six uniques of its own for levels 40 to 46, each with a winter or holiday twist: the Icicle Shiv,
+  a dagger that freezes; the Yetiwool Coat, which bristles when hit; the Fireside Shawl, which shares its warmth with
+  the party; the Sleighrunner Boots, whose bells cast Increase AGI on the party; the Mistletoe Ring, stronger in a
+  party; and the Gingersnap Cap, which bakes Gingerbread Cookies. Each regular monster drops one or two of them, each
+  0.1% of the time for each player; the rare monsters drop two, each 0.2% of the time, and the Blizzard Knight and
+  Krampus one each, 1% of the time. Santa gives one for his second and third quests (once per account) and for 150 candy
+  canes, and the Christmas album set gives the cap when full and the ring when complete. The Christmas Present, the
+  event's own gift box, holds only the event's things: mostly materials, treats or candy canes, 0.2% of the time one
+  of its uniques and 0.2% a card. Some event monsters drop it now and then, elites on the event's maps always do, Santa sells
+  it for 5 candy canes and puts one in each daily present, and the Christmas album set's full tier adds it to every
+  monster's drops. On the event's maps, the extra loot every kill rolls is the event's own too: treats and materials in
+  place of potions, shards and gear, and one of its uniques in place of the act uniques, 0.01% of the time (0.5% from
+  elites, 1.5% from the Blizzard Knight and 4% from Krampus). The Map Stars chests there hold materials, treats, candy
+  canes and a Christmas Present, and sometimes a unique (2%) or a card (1%); only the keys that open them are the
+  server's usual ones. Kills pay zeny there as on every other map, and every future event's will too (#55). The maps
+  stay open all year (#179): only Santa's quests, present and trades and the Workshop Elf wait for December. The Events
+  page lists, for each character, his quests and the seven items only he and the Elf give (the four costume hats and the
   Elf's three pieces of gear), marking the ones the character or its storage has. Candy canes, materials and Krampus's
   Horns drop all year and keep until December.
 

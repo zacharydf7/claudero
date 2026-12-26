@@ -66,8 +66,8 @@ up, but the cards' own EXP and Item Find stop at 25% each.
 Once you're signed in, the site's [Bonuses](/bonuses) page shows how far along each set is, along with all your album
 bonuses and everything else that adds to your characters. The Journal's [Album](/journal?tab=album) tab holds your
 binder, one spread per set, with each card's art and the missing ones as silhouettes. Pick a card to see what it gives
-at each rank, where it drops and what your Kafra storage holds of it, and to register it or rank it up. The tab's List
-view registers, ranks up, trades and salvages the cards in your Kafra storage.
+at each rank, where it drops and how many you have stored, and to register it or rank it up. The tab's List view
+registers, ranks up, trades and salvages the cards in your Kafra storage and lockers.
 
 ## Spare cards
 

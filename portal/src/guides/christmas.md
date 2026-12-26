@@ -31,7 +31,7 @@ and the last gives a Costume Santa Hat.
 ## Santa's daily present
 
 Once a day, Santa gives each account a Christmas Present and 10 candy canes. A Christmas Present holds only the
-event's own things: materials, treats, candy canes, and now and then one of its cards or uniques.
+event's own things: materials, treats, candy canes and, rarely, one of its cards or uniques.
 
 ## Monsters
 
@@ -45,23 +45,25 @@ Krampus 7.5 to 10. The [Events](/events) page counts down to the two bosses.
 
 ## Drops
 
-Every event monster drops candy canes. Apart from the zeny and Map Stars keys that every map gives, everything on
-the event's maps is the event's own. The extra loot on kills brings treats and materials in place of the usual
-potions, shards and gear. An elite always drops a Christmas Present, and the Map Stars chests hold materials, candy
-canes, a treat and a Christmas Present.
+Every event monster can drop candy canes, and the rare ones and the two bosses always do. Apart from the zeny and Map
+Stars keys that every map gives, everything on the event's maps is the event's own. The extra loot on kills brings
+treats and materials in place of the usual potions, shards and gear. An elite always drops a Christmas Present, and the
+Map Stars chests hold materials, candy canes, a treat and a Christmas Present.
 
-Krampus always drops two **Krampus's Horns**. Each of the following drops one time in ten: an Icicle Shiv from the Blizzard
-Knight, a pair of Sleighrunner Boots from Krampus, each boss's card, and [Krampus's Bell](/database/items/61191).
+Krampus always drops one of **Krampus's Horns**. The Blizzard Knight drops an Icicle Shiv 1% of the time, and Krampus a
+pair of Sleighrunner Boots and [his Bell](/database/items/61191) 1% of the time each. The event's cards are as rare as
+other monsters' cards: 0.5% from the Blizzard Knight, 1% from Krampus and 0.1% from everything else, the rare monsters
+included.
 
 ## Santa's shop and the Workshop Elf
 
 Santa trades candy canes for:
 
 - Costume Antlers (60 canes), a Costume Snowman Hat (100) or a Costume Rudolph Santa Hat (100);
-- one of the event's uniques (40 canes);
+- one of the event's uniques (150 canes);
 - a Christmas Present (5 canes).
 
-He also trades five Krampus's Horns for Krampus's Bell, so the Bell never takes more than three Krampus kills.
+He also trades 15 Krampus's Horns for Krampus's Bell, so 15 Krampus kills always bring enough Horns for one Bell.
 
 The Workshop Elf beside Santa makes the materials into treats (Hot Cocoa, Gingerbread Cookies and Frost Tonics) for a
 few hundred zeny, and into gear (the Elfspun Scarf, Nutcracker Boots and the Candied Holly Ring) with 20 candy canes
@@ -69,10 +71,10 @@ and 5,000 zeny. The gear comes with two random bonuses.
 
 ## Uniques
 
-The event has six uniques of its own: the Icicle Shiv, Yetiwool Coat, Fireside Shawl, Sleighrunner Boots, Mistletoe
-Ring and Gingersnap Cap, plus Krampus's Bell. Any event monster can drop one, and the rare monsters, elites and bosses
-far more often. Santa gives them for his second and third quests and sells them for candy canes, and Christmas
-Presents hold them now and then. Whether Santa gives one for a quest or sells it, he picks one your character can
+The event has six uniques of its own: the Icicle Shiv, Yetiwool Coat, Fireside Shawl, Sleighrunner Boots, Mistletoe Ring
+and Gingersnap Cap, plus Krampus's Bell. Any event monster can drop one. The rare monsters do so more often, and elites
+and bosses far more often. Santa gives them for his second and third quests and sells them for candy canes, and
+Christmas Presents rarely hold one. Whether Santa gives one for a quest or sells it, he picks one your character can
 wear, if any of the six fit.
 
 ## The Christmas album set

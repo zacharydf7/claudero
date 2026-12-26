@@ -279,7 +279,8 @@ function	script	F_LockerRules	{
 			"whatever its kind. Put one of something in by hand, and the rest follows.";
 		mes "Quick Stash keeps as many of each item as your Restock list asks for and puts away the rest.";
 		mes "Quests, recipes and trades count the items in your bought lockers too, apart from refined, carded, broken "
-			+ "or random-option copies. Album card registration still needs them taken out.";
+			+ "or random-option copies. The Album Keeper takes cards only from your bag, but the Album tab on the site "
+			+ "takes them from your lockers too.";
 		.@menu$ = "";
 		for (.@k = 0; .@k < getarraysize($@LockerKind$); .@k++) {
 			// Quick Stash fills lockers in order, so an earlier locker that takes this kind gets it first, unless this one

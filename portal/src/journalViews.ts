@@ -708,9 +708,9 @@ export interface AlbumView {
   held: Set<number>;
   /** The spares a card has taken. */
   taken: (card: number) => number;
-  /** The album's cards in the account's Kafra storage, by ID, with how many of each. */
+  /** The album's cards in the account's Kafra storage and lockers, by ID, with how many of each. */
   stored: Map<number, number>;
-  /** The foils and elite cards of the album's cards in the account's Kafra storage, by ID (#158). */
+  /** The foils and elite cards of the album's cards in the account's Kafra storage and lockers, by ID (#158). */
   copies: Map<number, AlbumCopy>;
   /** The album's cards that have an elite version, so can reach rank 5. */
   elites: Set<number>;
@@ -750,7 +750,7 @@ function rankUp(album: AlbumView, card: number, count: number) {
   return { uses, rank: rankFrom(album.data, taken), after: rankFrom(album.data, taken + uses) };
 }
 
-/** The album's totals, then what the cards in Kafra storage could do there and the sets closest to full. */
+/** The album's totals, then what the stored cards could do there and the sets closest to full. */
 function albumSummary(album: AlbumView, database: Database) {
   const { data, held, stored } = album;
   const stages = data.sets.map((set) => setStage(set, held));
@@ -777,18 +777,18 @@ function albumSummary(album: AlbumView, database: Database) {
     .sort((a, b) => a.missing.length - b.missing.length).slice(0, 3);
   const steps = [
     fresh.length ? html`<li><strong>Register:</strong> ${cards(fresh.length)} in your
-      Kafra storage ${fresh.length === 1 ? "is" : "are"} new to your album: ${fresh.map(name).sort().join(", ")}.
+      storage and lockers ${fresh.length === 1 ? "is" : "are"} new to your album: ${fresh.map(name).sort().join(", ")}.
       ${albumButton({ action: "register" }, fresh.length === 1 ? "Register it" : "Register them all", "", true)}</li>`
       : "",
-    ranking.length ? html`<li><strong>Rank up:</strong> spares in your Kafra storage can ${up
+    ranking.length ? html`<li><strong>Rank up:</strong> spares in your storage and lockers can ${up
       ? `rank up ${cards(up)}${partway ? `, and bring ${partway} more partway to the next rank` : ""}`
       : `bring ${cards(partway)} partway to the next rank`}.
       ${albumButton({ action: "rank" }, "Use them", "Rank up with every spare", true)}</li>` : "",
-    copiesReady.length ? html`<li><strong>Ranks 4 and 5:</strong> foils and elite cards in your Kafra storage can
+    copiesReady.length ? html`<li><strong>Ranks 4 and 5:</strong> foils and elite cards in your storage and lockers can
       rank up ${cards(copiesReady.length)}: ${copiesReady.map(([copy]) => name(copy)).sort().join(", ")}. Each has its
       button under Foils and elite cards below.</li>` : "",
     trades.length ? html`<li><strong>Trade:</strong> ${data.trade} spares from one set trade for any regular card of
-      that set, and your Kafra storage has enough for ${trades.map(({ set, spares }) => `${set.name} (${spares})`)
+      that set, and you have enough stored for ${trades.map(({ set, spares }) => `${set.name} (${spares})`)
         .join(", ")}: pick the card you want in that set's section below.</li>` : "",
     ...closest.map(({ set, missing }) => html`<li><strong>${set.name}</strong> is ${cards(missing.length)} from full:
       ${missing.map(name).join(", ")}.</li>`),
@@ -810,13 +810,14 @@ function albumSummary(album: AlbumView, database: Database) {
     ${steps.length ? html`<h3>Next steps</h3><ul class="album-steps">${steps}</ul>` : ""}
     ${requestLog("Your album requests", album.requests, (request) => albumRequestText(database, request), album.online,
       "Waiting for one of your characters to log in.", "/journal/album/cancel")}
-    <p class="muted">The buttons here use the cards in your Kafra storage; the Album Keeper in each camp uses the ones
-      you carry. A traded card or Shard Dust goes to the bag of whichever character is online, or the next one to log
-      in.</p>
+    <p class="muted">The buttons here use the cards in your Kafra storage and lockers; the Album Keeper in each camp uses
+      the ones you carry. A traded card or Shard Dust goes to the bag of whichever character is online, or the next one
+      to log in.</p>
   </section>`;
 }
 
-/** The album's cards in Kafra storage: those new to it, and spares of those it holds with what each can still do. */
+/** The album's cards in Kafra storage and the lockers: those new to it, and spares of those it holds with what each can
+ * still do. */
 function albumStorage(album: AlbumView, database: Database) {
   const { data, held, stored } = album;
   const setName = new Map(data.sets.flatMap((set) => setCards(set).map((card) => [card, set.name])));
@@ -849,7 +850,7 @@ function albumStorage(album: AlbumView, database: Database) {
   const newNote = (card: number, n: number) =>
     `${setName.get(card) ?? "no set"}${n > 1 ? `, ${n - 1} spare${n === 2 ? "" : "s"} once it's in` : ""}`;
   return html`<section class="card">
-    <h2>Cards in Kafra storage</h2>
+    <h2>Cards in storage and lockers</h2>
     <p class="muted">Only cards the album takes. A spare is a copy of a card your album already holds. Spares rank
       their card up to rank 3, trade ${data.trade} at a time for any regular card of their set, or break down into
       Shard Dust. A foil copy then takes a rank 3 card to rank 4, and an elite copy a rank 4 card to rank 5.</p>
@@ -898,13 +899,13 @@ function albumSetCard(album: AlbumView, set: AlbumData["sets"][number], database
       const boss = set.bosses.includes(card) ? "boss, " : "";
       const status = held.has(card) ? `${boss}rank ${rankFrom(data, album.taken(card))}` : `${boss}missing`;
       return html`<li${held.has(card) ? "" : raw(' class="missing"')}><span>${item ? itemLink(item) : `Card ${card}`
-        }</span><span class="muted">${status}${n ? `, ${n} in storage` : ""}</span></li>`;
+        }</span><span class="muted">${status}${n ? `, ${n} stored` : ""}</span></li>`;
     })}</ul>
     ${albumTrade(album, set, database)}
   </section>`;
 }
 
-/** A set's trade form, once Kafra storage holds enough of its spares: the card to get, missing ones first chosen, and
+/** A set's trade form, once enough of its spares are stored: the card to get, missing ones first chosen, and
  * the spares to pay with, chosen so they don't include it. */
 function albumTrade(album: AlbumView, set: AlbumData["sets"][number], database: Database) {
   const { data, held, stored } = album;
@@ -1014,14 +1015,14 @@ function binderSpread(album: AlbumView, database: Database, spreads: Spread[], i
 }
 
 /**
- * The selected card's panel (#137): its art, set and rank, what it gives the album at each rank, where it drops, what
- * Kafra storage holds of it and its foil or elite card, and the buttons that register or rank it up. Empty `card`
+ * The selected card's panel (#137): its art, set and rank, what it gives the album at each rank, where it drops, how
+ * many are stored of it and its foil or elite card, and the buttons that register or rank it up. Empty `card`
  * gives the hint shown before one is picked.
  */
 export function binderPanel(album: AlbumView, database: Database, card: number | null) {
   if (card === null) {
-    return html`<p class="muted">Pick a card to see what it gives at each rank, where it drops and what your Kafra
-      storage holds of it.</p>`;
+    return html`<p class="muted">Pick a card to see what it gives at each rank, where it drops and how many you
+      have stored.</p>`;
   }
   const { data, held, stored } = album;
   const item = database.item.get(card);
@@ -1042,20 +1043,20 @@ export function binderPanel(album: AlbumView, database: Database, card: number |
     has ? `rank ${rank} of ${top}` : "missing"].filter((part) => part).join(" · ");
   const copies = (k: number) => `${k} ${k === 1 ? "copy" : "copies"}`;
   const next = !has
-    ? html`<p>${n ? `${copies(n)} in your Kafra storage.` : "None in your Kafra storage."}</p>${n
+    ? html`<p>${n ? `${copies(n)} in your storage and lockers.` : "None in your storage or lockers."}</p>${n
       ? albumButton({ action: "register", card, back: card }, "Register it", `Register ${name}`, true) : ""}`
     : rank < spareTop
-      ? html`<p>${n ? `${n} ${n === 1 ? "spare" : "spares"} in your Kafra storage.`
-        : "No spares in your Kafra storage."} Rank ${rank + 1} takes ${data.rankSpares[rank] - taken} more.</p>${n
+      ? html`<p>${n ? `${n} ${n === 1 ? "spare" : "spares"} in your storage and lockers.`
+        : "No spares in your storage or lockers."} Rank ${rank + 1} takes ${data.rankSpares[rank] - taken} more.</p>${n
         ? albumButton({ action: "rank", card, back: card }, "Rank up", `Rank up ${name}`, true) : ""}`
       : rank < top
-        ? html`<p>${copy ? `Its ${copyKind} is in your Kafra storage.`
+        ? html`<p>${copy ? `Its ${copyKind} is in your storage or a locker.`
           : `${copyKind === "foil" ? "A foil" : "An elite"} copy takes it to rank ${rank + 1}.`}</p>${copy
           ? albumButton({ action: "rank", card: copy, back: card }, `Rank up with the ${copyKind}`,
             `Rank up ${name} with its ${copyKind}`, true)
           : ""}`
-        : html`<p>At rank ${top}, the highest.${n ? ` ${n} ${n === 1 ? "spare" : "spares"} in your Kafra storage, to
-          trade or salvage in the List view.` : ""}</p>`;
+        : html`<p>At rank ${top}, the highest.${n ? ` ${n} ${n === 1 ? "spare" : "spares"} in your storage and lockers,
+          to trade or salvage in the List view.` : ""}</p>`;
   const drops = (item?.drops ?? []).slice(0, 5).flatMap(([id, chance]) => {
     const monster = database.monster.get(id);
     return monster ? [html`<li>${monsterLink(monster)} <span class="muted">${chance}%</span></li>`] : [];

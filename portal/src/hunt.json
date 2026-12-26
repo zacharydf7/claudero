@@ -31580,7 +31580,7 @@
     {
      "name": "Krampus",
      "level": 52,
-     "chance": 10.0,
+     "chance": 1.0,
      "boss": true,
      "places": [
       {
@@ -33399,7 +33399,7 @@
     {
      "name": "Blizzard Knight",
      "level": 48,
-     "chance": 10.0,
+     "chance": 1.0,
      "boss": true,
      "places": [
       {
@@ -33414,7 +33414,7 @@
     {
      "name": "Wicked Snowman",
      "level": 46,
-     "chance": 1.6,
+     "chance": 0.2,
      "boss": false,
      "places": [
       {
@@ -33429,7 +33429,7 @@
     {
      "name": "Frostback Yeti",
      "level": 44,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -33443,7 +33443,7 @@
     }
    ],
    "event": {
-    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP",
+    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.01% of the time, 0.5% from an elite, 1.5% from a boss and 4% from an MVP",
     "places": [
      {
       "map": "xm_toy01",
@@ -33475,7 +33475,7 @@
     {
      "name": "Wicked Snowman",
      "level": 46,
-     "chance": 1.6,
+     "chance": 0.2,
      "boss": false,
      "places": [
       {
@@ -33490,7 +33490,7 @@
     {
      "name": "Frostback Yeti",
      "level": 44,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -33504,7 +33504,7 @@
     }
    ],
    "event": {
-    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP",
+    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.01% of the time, 0.5% from an elite, 1.5% from a boss and 4% from an MVP",
     "places": [
      {
       "map": "xm_toy01",
@@ -33536,7 +33536,7 @@
     {
      "name": "Snowdrop Jelly",
      "level": 40,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -33551,7 +33551,7 @@
     {
      "name": "Clockwork Doll",
      "level": 49,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -33565,7 +33565,7 @@
     }
    ],
    "event": {
-    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP",
+    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.01% of the time, 0.5% from an elite, 1.5% from a boss and 4% from an MVP",
     "places": [
      {
       "map": "xm_toy01",
@@ -33597,7 +33597,7 @@
     {
      "name": "Krampus",
      "level": 52,
-     "chance": 10.0,
+     "chance": 1.0,
      "boss": true,
      "places": [
       {
@@ -33612,7 +33612,7 @@
     {
      "name": "Present Thief",
      "level": 42,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -33627,7 +33627,7 @@
     {
      "name": "Toy Soldier",
      "level": 48,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -33641,7 +33641,7 @@
     }
    ],
    "event": {
-    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP",
+    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.01% of the time, 0.5% from an elite, 1.5% from a boss and 4% from an MVP",
     "places": [
      {
       "map": "xm_toy01",
@@ -33673,7 +33673,7 @@
     {
      "name": "Patchwork Bear",
      "level": 48,
-     "chance": 1.6,
+     "chance": 0.2,
      "boss": false,
      "places": [
       {
@@ -33688,7 +33688,7 @@
     {
      "name": "Jack-in-the-Box",
      "level": 46,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -33708,7 +33708,7 @@
     }
    ],
    "event": {
-    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP",
+    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.01% of the time, 0.5% from an elite, 1.5% from a boss and 4% from an MVP",
     "places": [
      {
       "map": "xm_toy01",
@@ -33740,7 +33740,7 @@
     {
      "name": "Patchwork Bear",
      "level": 48,
-     "chance": 1.6,
+     "chance": 0.2,
      "boss": false,
      "places": [
       {
@@ -33755,7 +33755,7 @@
     {
      "name": "Gingerbread Man",
      "level": 43,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -33770,7 +33770,7 @@
     {
      "name": "Frosted Cookie",
      "level": 45,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -33784,7 +33784,7 @@
     }
    ],
    "event": {
-    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP",
+    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.01% of the time, 0.5% from an elite, 1.5% from a boss and 4% from an MVP",
     "places": [
      {
       "map": "xm_toy01",
@@ -63005,7 +63005,7 @@
     {
      "name": "Snowdrop Jelly",
      "level": 40,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -63027,7 +63027,7 @@
     {
      "name": "Present Thief",
      "level": 42,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -63049,7 +63049,7 @@
     {
      "name": "Gingerbread Man",
      "level": 43,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -63071,7 +63071,7 @@
     {
      "name": "Frostback Yeti",
      "level": 44,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -63093,7 +63093,7 @@
     {
      "name": "Frosted Cookie",
      "level": 45,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -63115,7 +63115,7 @@
     {
      "name": "Jack-in-the-Box",
      "level": 46,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -63143,7 +63143,7 @@
     {
      "name": "Toy Soldier",
      "level": 48,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -63165,7 +63165,7 @@
     {
      "name": "Clockwork Doll",
      "level": 49,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -63187,7 +63187,7 @@
     {
      "name": "Blizzard Knight",
      "level": 48,
-     "chance": 10.0,
+     "chance": 0.5,
      "boss": true,
      "places": [
       {
@@ -63209,7 +63209,7 @@
     {
      "name": "Krampus",
      "level": 52,
-     "chance": 10.0,
+     "chance": 1.0,
      "boss": true,
      "places": [
       {
@@ -63231,7 +63231,7 @@
     {
      "name": "Wicked Snowman",
      "level": 46,
-     "chance": 10.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -63253,7 +63253,7 @@
     {
      "name": "Patchwork Bear",
      "level": 48,
-     "chance": 10.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {

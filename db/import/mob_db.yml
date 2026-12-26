@@ -5319,8 +5319,8 @@ Body:
   # The Christmas event's monsters (npc/custom/christmas.txt): Lutie's and the Toy Factory's, scaled to about level
   # 40-50 for a party of two, each borrowing its original's sprite (mob_avail.yml). They drop the event's own things
   # (item_db.yml): Candy Canes, a card of their own, materials for the Workshop Elf, a few of her treats and one or two
-  # of the event's uniques (deploy/uniques/spec.py), each 0.2% of the time. Some drop the event's Christmas Present now
-  # and then, in place of the originals' gift boxes.
+  # of the event's uniques (deploy/uniques/spec.py), each 0.1% of the time (0.2% from the rare ones).
+  # Some drop the event's Christmas Present now and then, in place of the originals' gift boxes.
   - Id: 31056
     AegisName: XM_SNOWDROP_JELLY
     Name: Snowdrop Jelly
@@ -5353,15 +5353,15 @@ Body:
     Ai: 01
     Drops:
       - Item: Festive_Candy_Cane
-        Rate: 600
+        Rate: 200
       - Item: Frost_Gel
         Rate: 2000
       - Item: Frost_Tonic
         Rate: 100
       - Item: Fireside_Shawl
-        Rate: 10
+        Rate: 5
       - Item: Snowdrop_Jelly_Card
-        Rate: 2
+        Rate: 1
         StealProtected: true
   - Id: 31057
     AegisName: XM_PRESENT_THIEF
@@ -5395,17 +5395,17 @@ Body:
     Ai: 01
     Drops:
       - Item: Festive_Candy_Cane
-        Rate: 600
+        Rate: 200
       - Item: Stolen_Ribbon
         Rate: 2000
       - Item: Hot_Cocoa
         Rate: 100
       - Item: Sleighrunner_Boots
-        Rate: 10
+        Rate: 5
       - Item: Christmas_Present
         Rate: 10
       - Item: Present_Thief_Card
-        Rate: 2
+        Rate: 1
         StealProtected: true
   - Id: 31058
     AegisName: XM_GINGERBREAD_MAN
@@ -5439,15 +5439,15 @@ Body:
     Ai: 03
     Drops:
       - Item: Festive_Candy_Cane
-        Rate: 600
+        Rate: 200
       - Item: Gingerbread_Crumb
         Rate: 2000
       - Item: Gingerbread_Cookie
         Rate: 150
       - Item: Gingersnap_Cap
-        Rate: 10
+        Rate: 5
       - Item: Gingerbread_Man_Card
-        Rate: 2
+        Rate: 1
         StealProtected: true
   - Id: 31059
     AegisName: XM_FROSTBACK_YETI
@@ -5481,17 +5481,17 @@ Body:
     Ai: 21
     Drops:
       - Item: Festive_Candy_Cane
-        Rate: 600
+        Rate: 200
       - Item: Yeti_Fur
         Rate: 2500
       - Item: Frost_Tonic
         Rate: 100
       - Item: Yetiwool_Coat
-        Rate: 10
+        Rate: 5
       - Item: Icicle_Shiv
-        Rate: 10
+        Rate: 5
       - Item: Frostback_Yeti_Card
-        Rate: 2
+        Rate: 1
         StealProtected: true
   - Id: 31060
     AegisName: XM_FROSTED_COOKIE
@@ -5525,7 +5525,7 @@ Body:
     Ai: 17
     Drops:
       - Item: Festive_Candy_Cane
-        Rate: 600
+        Rate: 200
       - Item: Sugar_Frosting
         Rate: 2000
       - Item: Gingerbread_Crumb
@@ -5533,11 +5533,11 @@ Body:
       - Item: Gingerbread_Cookie
         Rate: 100
       - Item: Gingersnap_Cap
-        Rate: 10
+        Rate: 5
       - Item: Christmas_Present
         Rate: 5
       - Item: Frosted_Cookie_Card
-        Rate: 2
+        Rate: 1
         StealProtected: true
   - Id: 31061
     AegisName: XM_JACK_IN_THE_BOX
@@ -5571,17 +5571,17 @@ Body:
     Ai: 17
     Drops:
       - Item: Festive_Candy_Cane
-        Rate: 600
+        Rate: 200
       - Item: Clockwork_Cog
         Rate: 1500
       - Item: Stolen_Ribbon
         Rate: 1000
       - Item: Mistletoe_Ring
-        Rate: 10
+        Rate: 5
       - Item: Christmas_Present
         Rate: 20
       - Item: Jack_In_The_Box_Card
-        Rate: 2
+        Rate: 1
         StealProtected: true
   - Id: 31062
     AegisName: XM_TOY_SOLDIER
@@ -5615,15 +5615,15 @@ Body:
     Ai: 05
     Drops:
       - Item: Festive_Candy_Cane
-        Rate: 600
+        Rate: 200
       - Item: Clockwork_Cog
         Rate: 2000
       - Item: Hot_Cocoa
         Rate: 100
       - Item: Sleighrunner_Boots
-        Rate: 10
+        Rate: 5
       - Item: Toy_Soldier_Card
-        Rate: 2
+        Rate: 1
         StealProtected: true
   - Id: 31063
     AegisName: XM_CLOCKWORK_DOLL
@@ -5657,15 +5657,15 @@ Body:
     Ai: 21
     Drops:
       - Item: Festive_Candy_Cane
-        Rate: 600
+        Rate: 200
       - Item: Clockwork_Cog
         Rate: 2000
       - Item: Hot_Cocoa
         Rate: 150
       - Item: Fireside_Shawl
-        Rate: 10
+        Rate: 5
       - Item: Clockwork_Doll_Card
-        Rate: 2
+        Rate: 1
         StealProtected: true
   # The Blizzard Knight, the Toy Factory's Stormy Knight scaled down to ride Lutie's snowfield.
   - Id: 31064
@@ -5702,8 +5702,6 @@ Body:
     Drops:
       - Item: Festive_Candy_Cane
         Rate: 10000
-      - Item: Festive_Candy_Cane
-        Rate: 10000
       - Item: Frost_Gel
         Rate: 10000
       - Item: Frost_Gel
@@ -5715,14 +5713,14 @@ Body:
       - Item: Stolen_Ribbon
         Rate: 10000
       - Item: Icicle_Shiv
-        Rate: 1000
+        Rate: 100
       - Item: Christmas_Present
         Rate: 500
       - Item: Blizzard_Knight_Card
-        Rate: 20
+        Rate: 1
         StealProtected: true
   # Krampus, the event boss: a scaled-down Baphomet waiting at the bottom of the Toy Factory with his Present
-  # Thieves. He always drops two horns, so both players of a pair get closer to his Bell (npc/custom/christmas.txt).
+  # Thieves. He always drops one of his Horns, which buy his Bell (npc/custom/christmas.txt).
   - Id: 31065
     AegisName: XM_KRAMPUS
     Name: Krampus
@@ -5762,12 +5760,8 @@ Body:
         Rate: 5500
     Drops:
       - Item: Krampuss_Bell
-        Rate: 1000
+        Rate: 100
       - Item: Krampus_Horn
-        Rate: 10000
-      - Item: Krampus_Horn
-        Rate: 10000
-      - Item: Festive_Candy_Cane
         Rate: 10000
       - Item: Festive_Candy_Cane
         Rate: 10000
@@ -5776,15 +5770,15 @@ Body:
       - Item: Sugar_Frosting
         Rate: 10000
       - Item: Sleighrunner_Boots
-        Rate: 1000
+        Rate: 100
       - Item: Christmas_Present
         Rate: 1500
       - Item: Krampus_Card
-        Rate: 10
+        Rate: 1
         StealProtected: true
   # The event's rare monsters, on Lutie's snowfield and the Toy Factory's first floor: tougher than the regulars but not
-  # bosses (spawns in npc/custom/christmas.txt). Each always drops two Candy Canes and a few materials, two of
-  # the event's uniques 1.6% of the time each, and its card 10% of the time.
+  # bosses (spawns in npc/custom/christmas.txt). Each always drops a Candy Cane and a few materials, and two
+  # of the event's uniques twice as often as the regulars do (#274).
   - Id: 31166
     AegisName: XM_WICKED_SNOWMAN
     Name: Wicked Snowman
@@ -5818,8 +5812,6 @@ Body:
     Drops:
       - Item: Festive_Candy_Cane
         Rate: 10000
-      - Item: Festive_Candy_Cane
-        Rate: 10000
       - Item: Frost_Gel
         Rate: 10000
       - Item: Frost_Gel
@@ -5831,11 +5823,11 @@ Body:
       - Item: Frost_Tonic
         Rate: 1000
       - Item: Icicle_Shiv
-        Rate: 80
+        Rate: 10
       - Item: Yetiwool_Coat
-        Rate: 80
+        Rate: 10
       - Item: Wicked_Snowman_Card
-        Rate: 100
+        Rate: 1
         StealProtected: true
   - Id: 31167
     AegisName: XM_PATCHWORK_BEAR
@@ -5870,8 +5862,6 @@ Body:
     Drops:
       - Item: Festive_Candy_Cane
         Rate: 10000
-      - Item: Festive_Candy_Cane
-        Rate: 10000
       - Item: Clockwork_Cog
         Rate: 10000
       - Item: Clockwork_Cog
@@ -5883,11 +5873,11 @@ Body:
       - Item: Gingerbread_Cookie
         Rate: 1000
       - Item: Gingersnap_Cap
-        Rate: 80
+        Rate: 10
       - Item: Mistletoe_Ring
-        Rate: 80
+        Rate: 10
       - Item: Patchwork_Bear_Card
-        Rate: 100
+        Rate: 1
         StealProtected: true
   # Moonlit Hollows F4's Masked Dancer and Lady's Sworn (see the F2 to F4 note above Id 31066).
   - Id: 31168

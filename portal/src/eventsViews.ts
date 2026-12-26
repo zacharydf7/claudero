@@ -10,11 +10,11 @@ import { riftDate } from "./rifts.ts";
 import type { AccountCharacter, RespawnTimer } from "./store.ts";
 import { count } from "./views.ts";
 
-// The Christmas items Santa Claus counts (npc/custom/christmas.txt): candy canes pay for his shop, and five
+// The Christmas items Santa Claus counts (npc/custom/christmas.txt): candy canes pay for his shop, and 15
 // Krampus Horns buy Krampus's Bell.
 const CANDY_CANE = 60016;
 const KRAMPUS_HORN = 60021;
-const HORNS_FOR_BELL = 5;
+const HORNS_FOR_BELL = 15;
 
 const EVENTS_STYLE = `
   .album { columns: 2; margin: .2rem 0 .4rem; }

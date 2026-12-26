@@ -4663,7 +4663,7 @@ OnInit:
 		"Valkyrie Queen, 4%, in Hall of the Slain (Act 5, power 2052).";
 	setarray $@Hunt_61191$,
 		"Tier 3 Heroic unique",
-		"Krampus, 10%, in Toy Factory F2 (power 888).";
+		"Krampus, 1%, in Toy Factory F2 (power 888).";
 	setarray $@Hunt_61192$,
 		"Tier 1 Wayfarer unique",
 		"Any monster of level 8 to 40.",
@@ -4851,37 +4851,37 @@ OnInit:
 		"Old Greyback, 2%, in Wolfrun Hills (Act 1, power 433).";
 	setarray $@Hunt_61242$,
 		"Tier 2 Veteran unique",
-		"Blizzard Knight, 10%, in Lutie Snowfield (power 670).",
-		"Wicked Snowman, 1.6%, in Lutie Snowfield (power 670).",
-		"Frostback Yeti, 0.2%, in Lutie Snowfield (power 670).",
-		"Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP.";
+		"Blizzard Knight, 1%, in Lutie Snowfield (power 670).",
+		"Wicked Snowman, 0.2%, in Lutie Snowfield (power 670).",
+		"Frostback Yeti, 0.1%, in Lutie Snowfield (power 670).",
+		"Any monster on the Christmas event's maps drops one of the event's uniques 0.01% of the time, 0.5% from an elite, 1.5% from a boss and 4% from an MVP.";
 	setarray $@Hunt_61243$,
 		"Tier 2 Veteran unique",
-		"Wicked Snowman, 1.6%, in Lutie Snowfield (power 670).",
-		"Frostback Yeti, 0.2%, in Lutie Snowfield (power 670).",
-		"Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP.";
+		"Wicked Snowman, 0.2%, in Lutie Snowfield (power 670).",
+		"Frostback Yeti, 0.1%, in Lutie Snowfield (power 670).",
+		"Any monster on the Christmas event's maps drops one of the event's uniques 0.01% of the time, 0.5% from an elite, 1.5% from a boss and 4% from an MVP.";
 	setarray $@Hunt_61244$,
 		"Tier 2 Veteran unique",
-		"Snowdrop Jelly, 0.2%, in Lutie Snowfield (power 670).",
-		"Clockwork Doll, 0.2%, in Toy Factory F2 (power 888).",
-		"Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP.";
+		"Snowdrop Jelly, 0.1%, in Lutie Snowfield (power 670).",
+		"Clockwork Doll, 0.1%, in Toy Factory F2 (power 888).",
+		"Any monster on the Christmas event's maps drops one of the event's uniques 0.01% of the time, 0.5% from an elite, 1.5% from a boss and 4% from an MVP.";
 	setarray $@Hunt_61245$,
 		"Tier 2 Veteran unique",
-		"Krampus, 10%, in Toy Factory F2 (power 888).",
-		"Present Thief, 0.2%, in Lutie Snowfield (power 670).",
-		"Toy Soldier, 0.2%, in Toy Factory F2 (power 888).",
-		"Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP.";
+		"Krampus, 1%, in Toy Factory F2 (power 888).",
+		"Present Thief, 0.1%, in Lutie Snowfield (power 670).",
+		"Toy Soldier, 0.1%, in Toy Factory F2 (power 888).",
+		"Any monster on the Christmas event's maps drops one of the event's uniques 0.01% of the time, 0.5% from an elite, 1.5% from a boss and 4% from an MVP.";
 	setarray $@Hunt_61246$,
 		"Tier 3 Heroic unique",
-		"Patchwork Bear, 1.6%, in Toy Factory F1 (power 662).",
-		"Jack-in-the-Box, 0.2%, in Toy Factory F1 (power 662), Toy Factory F2 (power 888).",
-		"Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP.";
+		"Patchwork Bear, 0.2%, in Toy Factory F1 (power 662).",
+		"Jack-in-the-Box, 0.1%, in Toy Factory F1 (power 662), Toy Factory F2 (power 888).",
+		"Any monster on the Christmas event's maps drops one of the event's uniques 0.01% of the time, 0.5% from an elite, 1.5% from a boss and 4% from an MVP.";
 	setarray $@Hunt_61247$,
 		"Tier 2 Veteran unique",
-		"Patchwork Bear, 1.6%, in Toy Factory F1 (power 662).",
-		"Gingerbread Man, 0.2%, in Toy Factory F1 (power 662).",
-		"Frosted Cookie, 0.2%, in Toy Factory F1 (power 662).",
-		"Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP.";
+		"Patchwork Bear, 0.2%, in Toy Factory F1 (power 662).",
+		"Gingerbread Man, 0.1%, in Toy Factory F1 (power 662).",
+		"Frosted Cookie, 0.1%, in Toy Factory F1 (power 662).",
+		"Any monster on the Christmas event's maps drops one of the event's uniques 0.01% of the time, 0.5% from an elite, 1.5% from a boss and 4% from an MVP.";
 	setarray $@Hunt_61248$,
 		"Tier 1 Wayfarer unique",
 		"Tomb Hopper, 0.1%, in Moonlit Hollows F2 (Act 1, power 538), Moonlit Hollows F3 (Act 1, power 594).";
@@ -8066,40 +8066,40 @@ OnInit:
 		"Fen Drake, 0.1%, in Moonlit Hollows F1 (Act 1, power 552).";
 	setarray $@Hunt_63855$,
 		"Card",
-		"Snowdrop Jelly, 0.2%, in Lutie Snowfield (power 670).";
+		"Snowdrop Jelly, 0.1%, in Lutie Snowfield (power 670).";
 	setarray $@Hunt_63856$,
 		"Card",
-		"Present Thief, 0.2%, in Lutie Snowfield (power 670).";
+		"Present Thief, 0.1%, in Lutie Snowfield (power 670).";
 	setarray $@Hunt_63857$,
 		"Card",
-		"Gingerbread Man, 0.2%, in Toy Factory F1 (power 662).";
+		"Gingerbread Man, 0.1%, in Toy Factory F1 (power 662).";
 	setarray $@Hunt_63858$,
 		"Card",
-		"Frostback Yeti, 0.2%, in Lutie Snowfield (power 670).";
+		"Frostback Yeti, 0.1%, in Lutie Snowfield (power 670).";
 	setarray $@Hunt_63859$,
 		"Card",
-		"Frosted Cookie, 0.2%, in Toy Factory F1 (power 662).";
+		"Frosted Cookie, 0.1%, in Toy Factory F1 (power 662).";
 	setarray $@Hunt_63860$,
 		"Card",
-		"Jack-in-the-Box, 0.2%, in Toy Factory F1 (power 662), Toy Factory F2 (power 888).";
+		"Jack-in-the-Box, 0.1%, in Toy Factory F1 (power 662), Toy Factory F2 (power 888).";
 	setarray $@Hunt_63861$,
 		"Card",
-		"Toy Soldier, 0.2%, in Toy Factory F2 (power 888).";
+		"Toy Soldier, 0.1%, in Toy Factory F2 (power 888).";
 	setarray $@Hunt_63862$,
 		"Card",
-		"Clockwork Doll, 0.2%, in Toy Factory F2 (power 888).";
+		"Clockwork Doll, 0.1%, in Toy Factory F2 (power 888).";
 	setarray $@Hunt_63863$,
 		"Card",
-		"Blizzard Knight, 10%, in Lutie Snowfield (power 670).";
+		"Blizzard Knight, 0.5%, in Lutie Snowfield (power 670).";
 	setarray $@Hunt_63864$,
 		"Card",
-		"Krampus, 10%, in Toy Factory F2 (power 888).";
+		"Krampus, 1%, in Toy Factory F2 (power 888).";
 	setarray $@Hunt_63865$,
 		"Card",
-		"Wicked Snowman, 10%, in Lutie Snowfield (power 670).";
+		"Wicked Snowman, 0.1%, in Lutie Snowfield (power 670).";
 	setarray $@Hunt_63866$,
 		"Card",
-		"Patchwork Bear, 10%, in Toy Factory F1 (power 662).";
+		"Patchwork Bear, 0.1%, in Toy Factory F1 (power 662).";
 	setarray $@Hunt_63867$,
 		"Card",
 		"Tomb Hopper, 0.1%, in Moonlit Hollows F2 (Act 1, power 538), Moonlit Hollows F3 (Act 1, power 594).";

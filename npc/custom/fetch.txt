@@ -88,9 +88,10 @@ function	script	F_Take	{
 }
 
 // F_LockerSqlTake(<item>, <amount>, <locker number>): removes up to <amount> plain copies of <item> from the attached
-// player's bought locker table locker<number>, which must not be the locker in memory. Returns how many it removed.
+// player's bought locker table locker<number>, or from the Gear Locker's with number 0. It must not be the locker in
+// memory. Returns how many it removed.
 function	script	F_LockerSqlTake	{
-	.@table$ = "`locker" + getarg(2) + "`";
+	.@table$ = getarg(2) ? "`locker" + getarg(2) + "`" : "`gear_locker`";
 	.@n = query_sql("SELECT `id`, `amount` FROM " + .@table$ + " WHERE `account_id` = " + getcharid(3)
 		+ " AND `nameid` = " + getarg(0) + " AND `refine` = 0 AND `attribute` = 0 AND `card0` = 0 AND `card1` = 0"
 		+ " AND `card2` = 0 AND `card3` = 0 AND `option_id0` = 0", .@row, .@amount);

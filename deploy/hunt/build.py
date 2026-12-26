@@ -95,8 +95,8 @@ CRAFTED.update({
     61500: ("The Spirit of the Abbey leaves it only in an Empowered run of the Fallen Monastery: 1% of the time at"
             " Tier 1, up to 3% at Tier 5", 'a5_abbey')})
 # How F_XmasLoot (christmas.txt) drops the event's uniques on its maps.
-EVENT_TEXT = ("Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an"
-              " elite, 5% from a boss and 30% from an MVP")
+EVENT_TEXT = ("Any monster on the Christmas event's maps drops one of the event's uniques 0.01% of the time, 0.5% from an"
+              " elite, 1.5% from a boss and 4% from an MVP")
 # The middle word of the battle settings that scale a drop list's rates, by item type (conf/battle/drops.conf).
 RATE_KINDS = {'Healing': 'heal', 'Usable': 'use', 'Cash': 'use', 'Weapon': 'equip', 'Armor': 'equip',
               'PetArmor': 'equip', 'Card': 'card'}

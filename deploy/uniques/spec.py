@@ -1234,7 +1234,7 @@ OnLastBreath:
         kill='if (rand(100) < 25)\n\tcallfunc "F_UniqueSummon", "@einherjar", 3, 31046, 30000;', exclusive=True),
 
     # The Christmas event's boss, Krampus (npc/custom/christmas.txt), the only monster that drops it. Santa Claus also
-    # trades it for five of Krampus's Horns.
+    # trades it for 15 of Krampus's Horns.
     Unique(61191, "Krampus's Bell", 2636, 45, [], 'Naughty children hear it a moment too late.', [
         ('LUK +3, All stats +3, Max HP +5%', 'bonus bLuk,3; bonus bAllStats,3; bonus bMaxHPrate,5;'),
         ('Damage against Demon and Demi-Human monsters +12%', 'bonus2 bAddRace,RC_Demon,12; '

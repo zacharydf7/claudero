@@ -3668,17 +3668,17 @@ test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbu
   assert.match(body, /<a href="\/journal\?tab=album" class="here" aria-current="page">Album<\/a>/);
   assert.match(body, /<strong>2 of 1,117<\/strong> cards in your album/);
   assert.match(body,
-    /Register:<\/strong> 2 cards in your\s+Kafra storage are new to your album: Card 63804, Poring Card\./);
+    /Register:<\/strong> 2 cards in your\s+storage and lockers are new to your album: Card 63804, Poring Card\./);
   assert.match(body,
-    /Rank up:<\/strong> spares in your Kafra storage can rank up 1 card, and bring 1 more partway to the next rank\./);
+    /Rank up:<\/strong> spares in your storage and lockers can rank up 1 card, and bring 1 more partway to the next rank\./);
   assert.match(body,
-    /your Kafra storage has enough for Greenwood Road \(6\): pick the card you want in that set's section below\./);
+    /you have enough stored for Greenwood Road \(6\): pick the card you want in that set's section below\./);
   assert.match(body, /Poring Card<\/a> × 2<\/span><span><span class="muted">no set, 1 spare once it&#39;s in</);
   assert.match(body, /Card 63801 × 5<\/span><span><span class="muted">rank 2 to 3 with 2 of them</);
   assert.match(body, /Card 63803 × 1<\/span><span><span class="muted">rank 2, partway to 3</);
   assert.match(body, /<h2>Act 1: Greenwood<\/h2>/);
-  assert.match(body, /Card 63801<\/span><span class="muted">rank 2, 5 in storage</);
-  assert.match(body, /<li class="missing"><span>Card 63804<\/span><span class="muted">missing, 1 in storage</);
+  assert.match(body, /Card 63801<\/span><span class="muted">rank 2, 5 stored</);
+  assert.match(body, /<li class="missing"><span>Card 63804<\/span><span class="muted">missing, 1 stored</);
   assert.doesNotMatch(body, /<h2>Christmas<\/h2>|Jellopy/);
   // The buttons send requests for the cards in storage, and the trade form picks a missing card to get and three spares
   // that aren't it.
@@ -3688,6 +3688,25 @@ test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbu
   assert.match(body, /<input type="number" name="count" min="1" max="5" value="5"\s+aria-label="Copies of Card 63801/);
   assert.match(body, /<option value="63804" selected>Card 63804 \(missing\)<\/option>/);
   assert.equal(body.match(/<option value="63801" selected>Card 63801 ×\s+5<\/option>/g)?.length, 3);
+});
+
+test("journal_ShouldCountCardsInEveryLocker_WhenGivenTheAlbumTab", async () => {
+  const { get, signIn, store } = setup();
+  // The album holds 63801 at rank 3, so its foil can go in.
+  const spares = Array(1802).fill(0);
+  spares[1799] = 3;
+  store.accountNumberVars.set(2000000, new Map([["#AlbC", [...Array(58).fill(0), 1 << 1]], ["#AlbSpare", spares]]));
+  // Copies of the Poring Card in Kafra storage, the Gear Locker and a bought locker, which also has the foil. Nothing
+  // but the garden goes in the Garden Chest, and the game doesn't look for cards there.
+  store.lockers.set(2000000, [{ id: 6, name: "Cards", slots: 100, kinds: 0 },
+    { id: 10, name: "Garden Chest", slots: 100, kinds: 1 << LOCKER_HOLDS }]);
+  store.storages.set(2000000, [{ ...STACK, itemId: 4001 }]);
+  store.storageTabs.set(2000000, [[], [], [], [{ ...STACK, itemId: 4001, amount: 2 }], [],
+    [{ ...STACK, itemId: 4001, amount: 3 }, { ...STACK, itemId: 73801 }], [], [], [],
+    [{ ...STACK, itemId: 4001, amount: 50 }]]);
+  const body = await (await get("/journal?tab=album", await signIn())).text();
+  assert.match(body, /Poring Card<\/a> × 6<\/span>/);
+  assert.match(body, /Ranks 4 and 5:<\/strong> foils and elite cards in your storage and lockers can\s+rank up 1 card: Card 73801\./);
 });
 
 test("journal_ShouldOfferEachStoredFoilAndEliteCardForItsCard_WhenGivenTheAlbumTab", async () => {
@@ -3704,7 +3723,7 @@ test("journal_ShouldOfferEachStoredFoilAndEliteCardForItsCard_WhenGivenTheAlbumT
   const body = await (await get("/journal?tab=album", cookie)).text();
   assert.match(body, new RegExp(/<strong>1<\/strong> card at rank 3<\/div>\s*<div><strong>1<\/strong> card at rank 4/
     .source + /<\/div>\s*<div><strong>0<\/strong> cards at rank 5/.source));
-  assert.match(body, new RegExp(/Ranks 4 and 5:<\/strong> foils and elite cards in your Kafra storage can\s+/.source
+  assert.match(body, new RegExp(/Ranks 4 and 5:<\/strong> foils and elite cards in your storage and lockers can\s+/.source
     + /rank up 2 cards: Card 73801, Card 83803\./.source));
   assert.match(body, /<h3>Foils and elite cards \(5\)<\/h3>/);
   assert.match(body,
@@ -3760,7 +3779,7 @@ test("journal_ShouldShowTheBinderAndThePickedCardsPanel_WhenGivenACard", async (
   // The panel: its rank's bonus marked, and the button that ranks it up with the foil.
   assert.match(body, /<li class="here"><strong>Rank 3:<\/strong>/);
   assert.match(body, /<strong>Rank 4 \(foil\):<\/strong>[^]*?<strong>Rank 5 \(elite card\):<\/strong>/);
-  assert.match(body, new RegExp(/Its foil is in your Kafra storage\.[^]*?name="card" value="73801"><input /.source
+  assert.match(body, new RegExp(/Its foil is in your storage or a locker\.[^]*?name="card" value="73801"><input /.source
     + /type="hidden" name="back" value="63801"><button type="submit"\s+aria-label="Rank up Card 63801 with its foil">/
       .source));
   // The script loads the same panel for any card, and refuses one the album doesn't take.
@@ -3780,9 +3799,9 @@ test("journal_ShouldSayWhatEachCardCanDoNext_WhenGivenCardsAtEachStanding", asyn
   const cookie = await signIn();
   const panel = async (card: number) => (await (await get(`/journal/album/card/${card}`, cookie)).text())
     .replace(/\s+/g, " ");
-  assert.match(await panel(63801), /2 spares in your Kafra storage\. Rank 2 takes 1 more\.[^]*name="back" value="63801"/);
+  assert.match(await panel(63801), /2 spares in your storage and lockers\. Rank 2 takes 1 more\.[^]*name="back" value="63801"/);
   assert.match(await panel(63803), /An elite copy takes it to rank 5\./);
-  assert.match(await panel(63802), /1 copy in your Kafra storage\.[^]*Register it/);
+  assert.match(await panel(63802), /1 copy in your storage and lockers\.[^]*Register it/);
   spares[1801] = 5;
   assert.match(await panel(63803), /At rank 5, the highest\./);
 });
@@ -3872,7 +3891,7 @@ test("events_ShouldShowSantasQuestsAndTheAccountsProgress_WhenTheEventIsRunning"
   assert.match(body, /<strong>Suyin: 33% done<\/strong> <span class="muted">1 of 3 in all,[^]*?aria-label="33% done"/);
   assert.match(body, /<h2>Santa's quests<\/h2>[\s\S]*?12 \/ 30 <a href="\/database\/monsters\/1002">Poring<\/a>/);
   assert.match(body, /Today's present:<\/strong> <span class="up">taken<\/span>/);
-  assert.match(body, /2 of 5 on Suyin and in Kafra storage,\s+to trade with Santa/);
+  assert.match(body, /2 of 15 on Suyin and in Kafra storage,\s+to trade with Santa/);
   assert.match(body, /1 of 1 cards, 0 of\s+1 boss cards\./);
   assert.match(body, /Poring Card<\/a> \(in your album\)/);
   assert.match(body, /Lutie Snowfield<\/a><\/td>[\s\S]*?2 of 3 alive, next back/);

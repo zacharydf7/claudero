@@ -656,7 +656,8 @@ function lockerCard(view: StorageView, locker: Locker) {
         one of something in by hand, and the rest follows.</p>
       <p class="muted">Quick Stash keeps as many of each item as your Restock list asks for and puts away the rest.</p>
       <p class="muted">Quests, recipes and trades count the items in your bought lockers too, apart from refined,
-        carded, broken or random-option copies. Album card registration still needs them taken out.</p>
+        carded, broken or random-option copies. The Album Keeper takes cards
+        only from your bag, but the Journal’s Album tab takes them from your lockers too.</p>
       <button type="submit">Save</button>
     </form>
     <h3>Slots</h3>

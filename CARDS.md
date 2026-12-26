@@ -26,9 +26,7 @@ when in doubt a card takes the stronger version.
 ## Drop rates
 
 Every card drops at 0.1% from normal monsters, 0.5% from minibosses and 1% from MVPs (`item_rate_card*` in
-[conf/import/battle_conf.txt](conf/import/battle_conf.txt); official rates are 0.01%). The Christmas event's own cards
-(4855 to 4866) drop more often, so they can be collected within the month: 0.2% from its regular monsters and 10%
-from its two rare monsters and its two bosses, the Blizzard Knight and Krampus.
+[conf/import/battle_conf.txt](conf/import/battle_conf.txt); official rates are 0.01%).
 
 A card on the ground shows a pillar of light colored by the strongest monster that drops it (#56,
 `mob_set_card_drop_effect` in [src/map/mob.cpp](src/map/mob.cpp)): yellow if that's a normal monster, purple if it's a
