@@ -2917,6 +2917,22 @@ void mob_copy_announce( const map_session_data& sd, t_itemid nameid, bool elite 
 	intif_broadcast( message, strlen( message ) + 1, BC_DEFAULT );
 }
 
+/// Tells everyone online that <sd> found the item <card> when it's a card and <md>, which dropped it, is a boss or an MVP
+/// (#290). A crowd of boss-class monsters drops like normal ones (MD_CROWD), so its cards aren't announced.
+static void mob_boss_card_announce( const map_session_data& sd, const item_data& card, const mob_data& md ){
+	const e_mob_bosstype boss = md.get_bosstype();
+
+	if( card.type != IT_CARD || boss == BOSSTYPE_NONE
+		|| ( boss == BOSSTYPE_MINIBOSS && status_has_mode( &md.status, MD_CROWD ) ) )
+		return;
+
+	char message[CHAT_SIZE_MAX];
+
+	safesnprintf( message, sizeof( message ), "%s card drops! %s found the %s.", boss == BOSSTYPE_MVP ? "An MVP" : "A boss",
+		sd.status.name, card.ename.c_str() );
+	intif_broadcast( message, strlen( message ) + 1, BC_DEFAULT );
+}
+
 /*==========================================
  * Initializes the delay drop structure for mob-dropped items.
  *------------------------------------------*/
@@ -3972,8 +3988,12 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 				std::shared_ptr<s_item_drop> ditem = mob_setdropitem(entry, 1, md->mob_id);
 				ditem->owner = roller != nullptr ? roller->status.char_id : 0;
 				ditem->item_data.nameid = mob_foil_card(entry->nameid);
-				if (owner_sd != nullptr && ditem->item_data.nameid != entry->nameid)
-					mob_copy_announce(*owner_sd, ditem->item_data.nameid, false);
+				if (owner_sd != nullptr) {
+					if (ditem->item_data.nameid != entry->nameid)
+						mob_copy_announce(*owner_sd, ditem->item_data.nameid, false);
+					else
+						mob_boss_card_announce(*owner_sd, *it, *md);
+				}
 
 				//A Rare Drop Global Announce by Lupus
 				if (owner_sd != nullptr && entry->rate <= battle_config.rare_drop_announce) {
@@ -4171,6 +4191,8 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 				item.identify= itemdb_isidentified(item.nameid);
 				if (item.nameid != entry->nameid)
 					mob_copy_announce(*mvp_sd, item.nameid, false);
+				else
+					mob_boss_card_announce(*mvp_sd, *i_data, *md);
 				clif_mvp_item(mvp_sd,item.nameid);
 				log_mvp_nameid = item.nameid;
 				mob_count_drop(*mvp_sd, "#DropM_", md->mob_id, entry->nameid, 1);

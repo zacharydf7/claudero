@@ -17,6 +17,7 @@ import { loadCrafting, type CraftingData } from "../src/crafting.ts";
 import type { HuntData } from "../src/hunt.ts";
 import { loadGarden } from "../src/garden.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
+import { FRONT_MONSTERS } from "../src/journalViews.ts";
 import { LOCKER_HOLDS, LOCKER_KINDS, stackKind } from "../src/lockers.ts";
 import { loadLooks } from "../src/looks.ts";
 import { loadAtlas } from "../src/atlas.ts";
@@ -1712,13 +1713,21 @@ test("databaseMonster_ShouldShowTheAccountsKillsChancesAndDrops_WhenSignedIn", a
   store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, charId: 150001, name: "Kestrel",
     online: false, accountId: 2000000 }];
   store.monsterVars.set(2000000, [{ key: "#BestSlain", index: 1002, value: 1234 },
+    { key: "#EliteSlain", index: 1002, value: 9 },
     { key: "#Drop_1002", index: 909, value: 40 }, { key: "#DropX_1002", index: 909, value: 380000 },
     { key: "#CardLuck", index: 4001, value: 1000 }, { key: "#Loot_1002", index: 1201, value: 2 }]);
   store.characterArrayVars.set(150000, new Map([["DropFind", [0, 0, 0, 10]]]));
   store.journals.set(2000000, { ...journalRecord([]), vows: new Map([[1002, 1]]) });
+  // The card's foil and elite versions, only here, as they'd turn up in the searches for a Poring.
+  const copies: [number, string][] = [[74001, "Foil"], [84001, "Elite"]];
+  for (const [id, kind] of copies)
+    DATABASE.item.set(id, { id, name: `${kind} Poring Card`, type: "Card", weight: 1, description: [] });
   const body = await (await get("/database/monsters/1002", await signIn())).text();
+  for (const [id] of copies) DATABASE.item.delete(id);
   assert.match(body, /Best in the\s*<a href="\/guide\/reckoning">Reckoning Ring<\/a>: 1 vow kept\./);
   assert.match(body, /<h2>Your hunting<\/h2>\s*<p>You've defeated <strong>1,234<\/strong>\./);
+  assert.match(body, /Guaranteed <a [^>]*>Foil Poring Card<\/a>: 1,234 of 2,500 kills\./);
+  assert.match(body, /Guaranteed <a [^>]*>Elite Poring Card<\/a>: 9 of 75 elites\./);
   assert.match(body, /<a href="\/database\/monsters\/1002\?char=150001&amp;map=a1_rift3">Kestrel<\/a>/);
   assert.match(body, /Item Find from Suyin's gear: <strong>\+10%<\/strong>/);
   // The card: 0.1%, raised by Suyin's 10% Item Find against Plants, then doubled by 100% card luck (1,000 misses at
@@ -3499,7 +3508,9 @@ test("journal_ShouldPinAndUnpinMonstersUpToTheLimit_WhenGivenPinRequests", async
   const cookie = await signIn();
   const pin = (monster: number, on: boolean, back = "/journal?tab=bestiary&monster=1002") =>
     post("/journal/pin", { monster: String(monster), pin: on ? "1" : "0", back }, cookie);
-  assert.match(await (await get("/journal", cookie)).text(), /Pick a monster and choose Pin to keep it here\./);
+  const unpinned = await (await get("/journal", cookie)).text();
+  assert.doesNotMatch(unpinned, /<h2>Pinned<\/h2>/);
+  assert.match(unpinned, /or to pin it to the top of this page\./);
   const response = await pin(1004, true);
   assert.equal(response.status, 302);
   assert.equal(response.headers.get("location"), "/journal?tab=bestiary&monster=1002#monster");
@@ -3531,17 +3542,48 @@ test("journal_ShouldPinAndUnpinMonstersUpToTheLimit_WhenGivenPinRequests", async
   assert.equal((await pin(9999, true)).status, 404);
 });
 
+test("journal_ShouldFoldAreasAndKeepProgressAndStreaksAtTheBottom_WhenGivenNoFilters", async () => {
+  const { get, signIn } = setup();
+  const cookie = await signIn();
+  const body = await (await get("/journal", cookie)).text();
+  assert.deepEqual([...body.matchAll(/<h2>([^<]+)<\/h2>/g)].map(([, title]) => title).slice(-4),
+    ["Areas", "Monsters", "Recent progress", "Hunting streaks"]);
+  assert.match(body, /<details class="card fold">\s*<summary><h2>Areas<\/h2>/);
+  assert.match(await (await get("/journal?act=1", cookie)).text(),
+    /<details class="card fold" open>\s*<summary><h2>Areas<\/h2>/);
+  assert.match(await (await get("/journal?tab=stars", cookie)).text(),
+    /<details class="card fold">\s*<summary><h2>Hunting streaks<\/h2>/);
+});
+
+test("journal_ShouldFoldTheMonstersPastTheFirstOnes_WhenGivenNoFilters", async () => {
+  const { get, signIn } = setup();
+  const cookie = await signIn();
+  const extra = Array.from({ length: FRONT_MONSTERS }, (_, i) => ({ id: 9000 + i, kind: "normal" as const, maps: [] }));
+  const listed = JOURNAL.bestiary.monsters.length;
+  JOURNAL.bestiary.monsters.push(...extra);
+  try {
+    const list = async (path: string) => (await (await get(path, cookie)).text()).split("<h2>Monsters</h2>")[1]
+      .split("</section>")[0];
+    const [open, folded] = (await list("/journal")).split(`<summary>Show the other ${listed}</summary>`);
+    assert.equal(open.match(/#monster"/g)?.length, FRONT_MONSTERS);
+    assert.equal(folded.match(/#monster"/g)?.length, listed);
+    assert.doesNotMatch(await list("/journal?act=0"), /Show the other/);
+  } finally {
+    JOURNAL.bestiary.monsters.splice(-extra.length);
+  }
+});
+
 test("journal_ShouldListTheAccountsRecentProgress_WhenGivenBestiaryEvents", async () => {
   const { get, signIn, store } = setup();
   const cookie = await signIn();
   assert.match(await (await get("/journal", cookie)).text(),
-    /<h2>Recent progress<\/h2>\s*<p class="muted">Nothing yet\./);
+    /<details class="card fold">\s*<summary><h2>Recent progress<\/h2><\/summary>\s*<p class="muted">Nothing yet\./);
   const at = new Date("2026-12-16T18:30:00Z");
   store.bestiaryEvents.set(2000000, [{ at, character: "Zach", monster: 1002, tier: 4, map: "" },
     { at, character: "Zach", monster: 0, tier: 2, map: "a1_fild01" },
     { at, character: "Kit", monster: 1002, tier: 1, map: "" }]);
   const recent = (await (await get("/journal", cookie)).text()).split("<h2>Recent progress</h2>")[1]
-    .split("</section>")[0];
+    .split("</details>")[0];
   assert.match(recent,
     /<strong>Zach<\/strong>\s*<span>brought <a\s+href="[^"]*monster=1002#monster">Poring<\/a> to Mastery II<\/span>/);
   assert.match(recent, /<span>turned Greenwood Road Exalted<\/span>/);

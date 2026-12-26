@@ -73,7 +73,9 @@ function	script	F_CardBounties	{
 					: #CBCard[.@b]) + " and " + callfunc("F_CardBountyMarks", #CBMob[.@b]) + " Marks.";
 			.@done += !(#CBPaid & 1 << .@b) && #CBKills[.@b] >= #CBNeed[.@b];
 		}
-		mes "^777777(New bounties every Monday. Kills count from every character on your account.)^000000";
+		mes "^777777(New bounties every Monday at 00:00 UTC. The next ones go up in " + callfunc("F_WaitText",
+			604800 - (gettimetick(2) + 3 * 86400) % 604800)
+			+ ". Kills count from every character on your account.)^000000";
 		switch (select((.@done ? "Collect the rewards" : "") + ":" + (#CBSwap ? "" : "Swap a bounty for a new one")
 			+ ":Leave")) {
 		case 1:

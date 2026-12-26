@@ -1,6 +1,8 @@
+import type { AlbumCopy } from "./album.ts";
 import type { Database, DbMonster } from "./database.ts";
 import {
-  bestiaryTier, mapStars, streakBonus, streakLeft, type AccountVariable, type JournalData, type JournalRecord,
+  bestiarySteps, bestiaryTier, mapStars, streakBonus, streakLeft, type AccountVariable, type Bestiary,
+  type BestiaryMonster,  type JournalData, type JournalRecord,
 } from "./journal.ts";
 import type { AccountCharacter, MonsterRecord, Streak } from "./store.ts";
 
@@ -9,14 +11,15 @@ export const DROPS_COUNTED_FROM = "December 15, 2026";
 
 /** The record an account's variables for a monster make up (Store.monsterRecord). */
 export function monsterRecord(monsterId: number, variables: AccountVariable[]): MonsterRecord {
-  const record: MonsterRecord = { slain: 0, drops: new Map(), expected: new Map(), prizes: new Map(), loot: new Map(),
-    cardLuck: new Map() };
+  const record: MonsterRecord = { slain: 0, elites: 0, drops: new Map(), expected: new Map(), prizes: new Map(),
+    loot: new Map(), cardLuck: new Map() };
   for (const { key, index, value } of variables) {
     if (key === `#Drop_${monsterId}`) record.drops.set(index, value);
     else if (key === `#DropX_${monsterId}`) record.expected.set(index, value / 10000);
     else if (key === `#DropM_${monsterId}`) record.prizes.set(index, value);
     else if (key === `#Loot_${monsterId}`) record.loot.set(index, value);
     else if (key === "#BestSlain" && index === monsterId) record.slain = value;
+    else if (key === "#EliteSlain" && index === monsterId) record.elites = value;
     else if (key === "#CardLuck") record.cardLuck.set(index, value);
   }
   return record;
@@ -55,6 +58,10 @@ export function starBonus(journal: JournalData, record: JournalRecord, map: stri
   return starMap ? mapStars(journal.stars, starMap, record).drops : 0;
 }
 
+/** The bestiary's entry for a monster, or a regular one's when it isn't listed. */
+const listed = (bestiary: Bestiary, monster: DbMonster): Omit<BestiaryMonster, "id" | "maps"> =>
+  bestiary.monsters.find((m) => m.id === monster.id) ?? { kind: "normal" };
+
 /** A character's hunting streak on a map and its drop bonus, while it lasts. */
 export function characterStreak(journal: JournalData, record: JournalRecord, streaks: Streak[], name: string,
   map: string, nowSeconds: number) {
@@ -68,8 +75,7 @@ export function characterStreak(journal: JournalData, record: JournalRecord, str
 
 /** The account's bestiary tier of a monster, with its drop bonus. */
 export function bestiaryDrop(journal: JournalData, record: JournalRecord, monster: DbMonster) {
-  const listed = journal.bestiary.monsters.find((m) => m.id === monster.id) ?? { kind: "normal" };
-  const { tier } = bestiaryTier(journal.bestiary, listed, record.kills.get(monster.id) ?? 0);
+  const { tier } = bestiaryTier(journal.bestiary, listed(journal.bestiary, monster), record.kills.get(monster.id) ?? 0);
   return { bonus: journal.bestiary.bonuses.drop[tier] ?? 0, tier: journal.bestiary.tierNames[tier] || "Undiscovered" };
 }
 
@@ -121,12 +127,38 @@ export function dropRows(db: Database, monster: DbMonster, record: MonsterRecord
 export const alsoFound = (record: MonsterRecord) => [...record.loot].filter(([, amount]) => amount > 0)
   .sort((a, b) => b[1] - a[1]);
 
+/** A foil or elite card an account gets for sure once `done` reaches `needed` kills of its monster, or of its elites. */
+export interface SureCard {
+  card: number;
+  elite: boolean;
+  done: number;
+  needed: number;
+}
+
+/**
+ * How far the account is toward a monster's next sure foil and elite cards (#287, F_SureCard in
+ * npc/custom/bestiary.txt). `copies` has every card's foil and elite version (albumCopies), and the monster gives those
+ * of the first card on its drop list that has one.
+ */
+export function sureCards(bestiary: Bestiary, monster: DbMonster, copies: Map<number, AlbumCopy>, slain: number,
+  elites: number): SureCard[] {
+  const entry = listed(bestiary, monster);
+  const mastery = (entry.crowd ? bestiary.tiers : bestiarySteps(bestiary, entry)).at(-1)!;
+  const next = (rank: number, count: number, needed: number) => {
+    const card = monster.drops.map(([item]) => [...copies].find(([, copy]) => copy.card === item && copy.rank === rank))
+      .find((copy) => copy)?.[0];
+    return card === undefined ? [] : [{ card, elite: rank === 5, done: count % needed, needed }];
+  };
+  return [...next(4, slain, Math.floor(mastery * bestiary.sureFoil / 100)), ...next(5, elites, bestiary.sureElite)];
+}
+
 /** Everything the signed-in account's part of a monster's page shows. */
 export interface MonsterYou {
   record: MonsterRecord;
   /** Every kill counted, or the bestiary's count before the first one, and the account's bestiary tier of it. */
   slain: number;
   tier: string;
+  sure: SureCard[];
   /** The most vows kept while beating it in the Reckoning Ring, or null when it hasn't fallen there. */
   vows: number | null;
   characters: AccountCharacter[];
@@ -145,6 +177,8 @@ export interface MonsterYouInput {
   journal: JournalData;
   journalRecord: JournalRecord;
   record: MonsterRecord;
+  /** Every card's foil and elite version (albumCopies). */
+  copies: Map<number, AlbumCopy>;
   streaks: Streak[];
   characters: AccountCharacter[];
   character: AccountCharacter | null;
@@ -175,8 +209,9 @@ export function monsterYou(db: Database, monster: DbMonster, input: MonsterYouIn
     itemFind: itemFind(input.dropFind, monster), lootFind: input.lootFind, bestiary: bestiary.bonus,
     stars: map ? starBonus(journal, account, map) : 0, streak: map ? streakOn(map) : null,
     shrine: shrineLeft > 0 ? { percent: journal.stars.shrineDrop, left: shrineLeft } : null };
-  return { record: input.record, slain: input.record.slain || (account.kills.get(monster.id) ?? 0),
-    tier: bestiary.tier, vows: account.vows.get(monster.id) ?? null, characters: input.characters, character, map,
+  const slain = input.record.slain || (account.kills.get(monster.id) ?? 0);
+  return { record: input.record, slain, tier: bestiary.tier,
+    sure: sureCards(journal.bestiary, monster, input.copies, slain, input.record.elites), vows: account.vows.get(monster.id) ?? null, characters: input.characters, character, map,
     bonuses,
     rows: dropRows(db, monster, input.record, bonuses, journal.stars.cardLuckMax, journal.stars.dropCap),
     dropCap: journal.stars.dropCap, cardLuckMax: journal.stars.cardLuckMax };

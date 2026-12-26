@@ -93,6 +93,14 @@ Each elite you kill has a small chance to drop the elite version of its card, a 
 a card is at rank 4, the same choice takes one elite copy of it to reach rank 5, the highest. Boss and MVP cards have no
 elite copy, so they stop at rank 4.
 
+You don't have to rely on luck for either. Every 2,500 kills of a monster give you the foil of its card. For a boss or
+rare spawn it's every 250 kills, and for an event boss every 62. Boss monsters that spawn in crowds, such as Salamander,
+take 2,500 like regular ones. Every 75 elites of a monster give you its elite card.
+
+The kills count for your whole account, and a party member's kill counts for you too when you're on the same map.
+Finding one of these cards on the way doesn't reset the count. You'll see the count in chat as you hunt, in `@drops` for
+the monster you last killed, and on the monster's page in the [Database](/database) once you're signed in.
+
 Ranks 4 and 5 take their bonuses from the card's own numbers, not the copy's, and each copy pays the card's Marks
 again. She never takes a foil or elite card from your inventory's Favorites tab.
 

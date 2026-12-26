@@ -278,4 +278,5 @@ treasure keys and whatever your open quests ask for are always picked up.
 - `@lootfilter`: changes the [loot filter](/guide/loot#loot-filters) this character uses, or switches to another.
 - `@rareloot`: turns on or off a chat line for each item you get that drops less than 1% of the time, with its chance.
 - `@magnify`: identifies everything you carry, using a Magnifier each and paying zeny for any you're short of.
-- `@drops`: what raises your drops on this map, and your card luck for the monster you last killed.
+- `@drops`: what raises your drops on this map, plus your card luck and your progress toward a guaranteed
+  [foil or elite card](/guide/album#foil-and-elite-cards) for the monster you last killed.

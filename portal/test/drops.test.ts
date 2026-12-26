@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { indexDatabase, type DbMonster } from "../src/database.ts";
 import {
-  alsoFound, dropRows, itemFind, lootChance, monsterRecord, monsterYou, rollChance, type DropBonuses,
+  alsoFound, dropRows, itemFind, lootChance, monsterRecord, monsterYou, rollChance, sureCards, type DropBonuses,
 } from "../src/drops.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
 import type { AccountCharacter, Streak } from "../src/store.ts";
@@ -52,8 +52,9 @@ test("monsterRecord_ShouldReadEachVariable_WhenGivenTheAccountsVariables", () =>
     { key: "#DropX_1002", index: 909, value: 25000 }, { key: "#BestSlain", index: 1002, value: 40 },
     { key: "#BestSlain", index: 1063, value: 9 }, { key: "#CardLuck", index: 4001, value: 500 },
     { key: "#Drop_1063", index: 909, value: 8 }, { key: "#Loot_1002", index: 60001, value: 2 },
-    { key: "#DropM_1002", index: 607, value: 1 }]);
-  assert.deepEqual(record, { slain: 40, drops: new Map([[909, 3]]), expected: new Map([[909, 2.5]]),
+    { key: "#DropM_1002", index: 607, value: 1 }, { key: "#EliteSlain", index: 1002, value: 6 },
+    { key: "#EliteSlain", index: 1063, value: 2 }]);
+  assert.deepEqual(record, { slain: 40, elites: 6, drops: new Map([[909, 3]]), expected: new Map([[909, 2.5]]),
     prizes: new Map([[607, 1]]), loot: new Map([[60001, 2]]), cardLuck: new Map([[4001, 500]]) });
 });
 
@@ -93,9 +94,25 @@ function youFor(askedMap: string | null) {
   return monsterYou(DB, MONSTER, { journal: JOURNAL, journalRecord: journalRecord([
     { key: "#StarGot_a1_fild01", index: 0, value: 1 }, { key: "#BestKill", index: 1002, value: 30 },
     { key: "#ReckonBest", index: 1002, value: 1 }]),
-  record: monsterRecord(1002, []), streaks: [STREAK], characters: [SUYIN], character: SUYIN, dropFind: [],
+  record: monsterRecord(1002, []), copies: new Map(), streaks: [STREAK], characters: [SUYIN], character: SUYIN, dropFind: [],
   lootFind: 0, askedMap, shrineEnd: NOW + 600, nowSeconds: NOW });
 }
+
+test("sureCards_ShouldCountTowardTheNextOfEach_WhenGivenACardWithBothCopies", () => {
+  const copies = new Map([[74001, { card: 4001, rank: 4 }], [84001, { card: 4001, rank: 5 }],
+    [74002, { card: 4002, rank: 4 }]]);
+  const bestiary = { ...GAME.bestiary, sureFoil: 250, sureElite: 75 };
+  assert.deepEqual(sureCards(bestiary, MONSTER, copies, 2600, 80), [
+    { card: 74001, elite: false, done: 100, needed: 2500 }, { card: 84001, elite: true, done: 5, needed: 75 }]);
+  // A boss takes a tenth of the kills, and has no elite card.
+  copies.delete(84001);
+  const boss = { ...bestiary, monsters: [{ id: 1002, kind: "boss" as const, maps: [] }] };
+  assert.deepEqual(sureCards(boss, MONSTER, copies, 60, 0), [{ card: 74001, elite: false, done: 60, needed: 250 }]);
+  // One that spawns in crowds takes as many as a regular monster.
+  const crowd = { ...bestiary, monsters: [{ ...boss.monsters[0], crowd: true }] };
+  assert.equal(sureCards(crowd, MONSTER, copies, 60, 0)[0].needed, 2500);
+  assert.deepEqual(sureCards(bestiary, MONSTER, new Map(), 60, 0), []);
+});
 
 test("monsterYou_ShouldPickTheMapWhereDropsRiseMost_WhenNoMapIsAsked", () => {
   const you = youFor(null);

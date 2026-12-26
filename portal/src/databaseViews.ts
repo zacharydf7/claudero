@@ -10,6 +10,7 @@ import type { ItemRow, ItemUses } from "./items.ts";
 import { SHOWN, type ObtainableKind, type Seen } from "./obtainable.ts";
 import type { ItemHolding } from "./store.ts";
 import { NO_SLOW_SPAWNS, RESPAWN_SCRIPT, respawnStatus, waitText, type SlowSpawns } from "./respawnViews.ts";
+import { meter } from "./journalViews.ts";
 import { riftDate, riftState, type RiftState } from "./rifts.ts";
 import { count, huntPlace, time } from "./views.ts";
 
@@ -426,6 +427,14 @@ function bonusList(db: Database, you: MonsterYou) {
   </ul>`;
 }
 
+// How far the account is toward the monster's next sure foil and elite cards.
+const sureList = (db: Database, monster: DbMonster, you: MonsterYou) => you.sure.flatMap(({ card, elite, done, needed }) => {
+  const item = db.item.get(card);
+  const what = elite ? "elites" : "kills";
+  return item ? [html`<p>Guaranteed ${itemLink(item)}: ${count(done)} of ${count(needed)} ${what}.</p>
+    ${meter(done, needed, `${count(done)} of ${count(needed)} ${what} of ${monster.name}`)}`] : [];
+});
+
 // The signed-in account's kills of the monster, and what raises a character's chances at its drops on one map.
 function yourHunting(db: Database, monster: DbMonster, you: MonsterYou) {
   const charId = you.character?.charId;
@@ -436,6 +445,7 @@ function yourHunting(db: Database, monster: DbMonster, you: MonsterYou) {
     <p>${you.slain ? html`You've defeated <strong>${count(you.slain)}</strong>.` : "You haven't defeated one yet."}
       Bestiary: ${you.tier}.${you.vows === null ? "" : html` Best in the
       <a href="/guide/reckoning">Reckoning Ring</a>: ${you.vows} ${you.vows === 1 ? "vow" : "vows"} kept.`}</p>
+    ${sureList(db, monster, you)}
     ${you.characters.length > 1 ? html`<nav class="journal-filters" aria-label="Character">${you.characters.map((ch) =>
       html`<a href="${monsterHref(monster.id, ch.charId, you.map)}"${ch.charId === charId
         ? raw(' class="here" aria-current="page"') : ""}>${ch.name}</a>`)}</nav>` : ""}

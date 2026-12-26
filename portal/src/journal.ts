@@ -11,6 +11,8 @@ export interface BestiaryMonster {
   group?: string;
   /** A calendar event's boss, which takes the event's counts for each tier. */
   event?: boolean;
+  /** A boss-class monster that spawns in numbers and drops like a normal one (MD_CROWD in db/import/mob_db.yml). */
+  crowd?: boolean;
 }
 
 /** The bestiary's monsters, with its tiers, bonuses and milestones from npc/custom/bestiary.txt. */
@@ -28,6 +30,10 @@ export interface Bestiary {
   /** Monsters discovered for each milestone, and the Marks each pays. */
   foundAt: number[];
   foundMarks: number[];
+  /** What a monster's sure foil card takes, in percent of the kills for Mastery IV, and how many of its elites its sure
+   * elite card takes (#287). */
+  sureFoil: number;
+  sureElite: number;
   monsters: BestiaryMonster[];
 }
 

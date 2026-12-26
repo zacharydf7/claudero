@@ -23,6 +23,8 @@
 //= @bestiary opens it anywhere, as does the Bestiary Keeper in each camp. The monsters it lists, with their maps, are
 //= in bestiary_spawns.txt (deploy/bestiary/build.py). Kills are kept in #BestKill[<monster>], and the mastered
 //= monsters in #BestMastered. The map server applies each tier's bonuses (pc_bestiary_bonus in src/map/pc.cpp).
+//= Every $@SureFoil percent of Mastery IV's kills of a monster also give its foil card, and every $@SureElite of its
+//= elites, kept in #EliteSlain[<monster>], its elite card (#287, F_SureCard).
 //= Each tier reached and each area turned Devoted or Exalted goes into bestiary_log too, which the portal's Bestiary
 //= shows as the account's recent progress (#163, F_BestLog).
 //============================================================
@@ -50,6 +52,10 @@ OnInit:
 	$@BestAreaMarks = 5;
 	$@BestEchoChance = 100;	// 1 elite in this many, on an Exalted map, calls up an Echo of one of its bosses (#99)
 	$@BestEchoDropRate = 50;	// the percent of its boss's drop chances an Echo keeps
+	// Sure foil and elite cards (#287, F_SureCard): a monster's foil card comes for every so many kills of it, this
+	// percent of Mastery IV's, and its elite card for every so many of its elites killed.
+	$@SureFoil = 250;
+	$@SureElite = 75;
 	$@BestLogKept = 20;	// the most recent bestiary_log rows kept for each account
 	query_sql "CREATE TABLE IF NOT EXISTS `bestiary_log` (`id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, "
 		+ "`account_id` INT UNSIGNED NOT NULL, `char_name` VARCHAR(30) NOT NULL, `mob_id` INT UNSIGNED NOT NULL, "
@@ -125,6 +131,7 @@ function	script	F_BestKill	{
 		if (!#BestSlain[.@mob])
 			#BestSlain[.@mob] = #BestKill[.@mob];
 		#BestSlain[.@mob]++;
+		callfunc "F_SureFoil", .@mob;
 		callfunc "F_BestCount", .@mob;
 		if (isequipped(61195))
 			callfunc "F_BestCount", .@mob;	// Naturalist's Spectacles: kills count twice
@@ -132,6 +139,84 @@ function	script	F_BestKill	{
 	}
 	attachrid .@here[0];
 	return;
+}
+
+// F_SureFoil <monster>: counts the attached player's account toward the monster's sure foil card, from #BestSlain, and
+// shows the count 25 times on the way.
+function	script	F_SureFoil	{
+	.@kills = #BestSlain[getarg(0)];
+	.@need = callfunc("F_SureFoilKills", getarg(0));
+	if (.@kills % (.@need / 25) == 0 || .@kills % .@need == 0)
+		callfunc "F_SureCard", getarg(0), 0, .@kills, .@need;
+	return;
+}
+
+// F_SureFoilKills <monster>: the kills of it that each give its foil card.
+function	script	F_SureFoilKills	{
+	.@at$ = callfunc("F_BestLadder", getarg(0));
+	// A crowd of boss-class monsters (MD_CROWD in db/import/mob_db.yml) drops like normal monsters, so it takes as many.
+	if (getmonsterinfo(getarg(0), MOB_MODE) & MD_CROWD)
+		.@at$ = "$@BestTier";
+	return getd(.@at$ + "[" + (getarraysize(getd(.@at$)) - 1) + "]") * $@SureFoil / 100;
+}
+
+// F_SureElite (a kill hook, killhook.txt): counts an elite in #EliteSlain, by monster, toward its sure elite card, for
+// the killer and each party member on the map.
+function	script	F_SureElite	{
+	if (getarg(3) != 1)
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		#EliteSlain[getarg(0)]++;
+		callfunc "F_SureCard", getarg(0), 1, #EliteSlain[getarg(0)], $@SureElite;
+	}
+	return;
+}
+
+// F_SureCard <monster>, <elite>, <count>, <needed>: gives the attached player the monster's foil card, or its elite one,
+// each time the count reaches another <needed>, and shows the count otherwise.
+function	script	F_SureCard	{
+	if (getarg(2) % getarg(3)) {
+		.@text$ = callfunc("F_SureText", getarg(0), getarg(1), getarg(2), getarg(3));
+		if (.@text$ != "")
+			dispbottom .@text$;
+		return;
+	}
+	.@card = callfunc("F_CopyCard", getarg(0), getarg(1));
+	if (!.@card)
+		return;
+	announce (getarg(1) ? "An elite card blazes! " : "A foil card glimmers! ") + strcharinfo(0) + " earned the "
+		+ getitemname(.@card) + ".", bc_all;
+	callfunc "F_GiveOrDrop", .@card, 1;
+	return;
+}
+
+// F_SureText <monster>, <elite>, <count>, <needed>: "Guaranteed Foil Poring Card: 1,200 of 2,500 kills.", or "" when the
+// monster has no such card.
+function	script	F_SureText	{
+	.@card = callfunc("F_CopyCard", getarg(0), getarg(1));
+	if (!.@card)
+		return "";
+	return "Guaranteed " + getitemname(.@card) + ": " + callfunc("F_InsertComma", getarg(2) % getarg(3)) + " of "
+		+ callfunc("F_InsertComma", getarg(3)) + (getarg(1) ? " elites." : " kills.");
+}
+
+// F_CopyCard <monster>, <elite>: the foil of the card the monster drops, or its elite version, or 0 without one.
+function	script	F_CopyCard	{
+	if (!getmobdrops(getarg(0)))
+		return 0;
+	for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
+		.@card = $@MobDrop_item[.@d];
+		if (getiteminfo(.@card, ITEMINFO_TYPE) != IT_CARD)
+			continue;
+		if (getarg(1))
+			.@copy = callfunc("F_CardBountyCopy", .@card, $@AlbEliteOffset);
+		else
+			.@copy = callfunc("F_CardBountyCopy", .@card, $@CBFoilOffset);
+		if (callfunc("F_AlbCopyRank", .@copy))	// other cards' IDs plus the offset can be enchant stones
+			return .@copy;
+	}
+	return 0;
 }
 
 // F_BestCount <monster>: counts a kill of it for the attached player's account, and reports each new tier.

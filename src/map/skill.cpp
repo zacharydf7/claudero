@@ -9979,6 +9979,9 @@ struct s_skill_condition skill_get_requirement(map_session_data* sd, uint16 skil
 		req.ammo = AMMO_TYPE_ALL; //Enable use on all ammo types.
 		req.ammo_qty = 1;
 	}
+	// Custom: fun mode (npc/custom/fun_mode.txt) gives its characters Desperado, to use with any weapon and no bullets.
+	if (skill_id == GS_DESPERADO && pc_readaccountreg(sd, add_str("#FunMode")) != 0)
+		req.weapon = req.ammo = req.ammo_qty = 0;
 
 	req.status = skill->require.status;
 	req.eqItem = skill->require.eqItem;

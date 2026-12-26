@@ -487,12 +487,19 @@ function	script	F_OrderText	{
 		$@Station$[getarg(0) % 10 - 1];
 }
 
-// F_WaitText <seconds>: "3 minutes" or "20 seconds".
+// F_WaitText <seconds>: "20 seconds", "3 minutes", "5 hours 12 minutes" (F_GardenWait) or, rounded up to the hour,
+// "2 days 5 hours".
 function	script	F_WaitText	{
 	if (getarg(0) < 60)
 		return getarg(0) + " second" + (getarg(0) == 1 ? "" : "s");
 	.@n = (getarg(0) + 59) / 60;
-	return .@n + " minute" + (.@n == 1 ? "" : "s");
+	if (.@n < 60)
+		return .@n + " minute" + (.@n == 1 ? "" : "s");
+	.@h = (getarg(0) + 3599) / 3600;
+	if (.@h <= 24)
+		return callfunc("F_GardenWait", getarg(0));
+	return .@h / 24 + " day" + (.@h / 24 == 1 ? "" : "s")
+		+ (.@h % 24 ? " " + .@h % 24 + " hour" + (.@h % 24 == 1 ? "" : "s") : "");
 }
 
 // F_Jumped "<variable>": whether the attached player is farther from where they were a second ago (<variable>X and Y)

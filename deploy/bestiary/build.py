@@ -154,8 +154,11 @@ def main():
         'bonuses': {key.lower(): table(script, 'Best' + key) for key in ('Drop', 'Damage', 'Defense', 'Exp', 'Elite')},
         'foundAt': table(script, 'BestFoundAt'),
         'foundMarks': table(script, 'BestFoundMarks'),
+        # What a monster's sure foil and elite cards take (#287, F_SureCard).
+        'sureFoil': number(script, 'SureFoil'), 'sureElite': number(script, 'SureElite'),
         'monsters': [dict({'id': i, 'kind': kind(i), 'maps': list(dict.fromkeys(maps.get(i, [])))},
-                          **({'group': groups[i]} if groups[i] else {}), **({'event': True} if event(i) else {}))
+                          **({'group': groups[i]} if groups[i] else {}), **({'event': True} if event(i) else {}),
+                          **({'crowd': True} if (mobs[i].get('Modes') or {}).get('Crowd') else {}))
                      for i in listed],
     }
     JSON_OUT.write_text(json.dumps(data, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')

@@ -1,15 +1,64 @@
 //===== Fun mode =============================================
 //= For an account that plays just for fun, whose #FunMode is 1 in acc_reg_num. Damage that would kill its characters
 //= fills their HP instead (status_damage in src/map/status.cpp). They deal three times the damage to monsters and don't
-//= use up arrows (src/map/battle.cpp). They also move faster, use skills without spending SP and earn double EXP. Every
-//= 10th kill sets off fireworks, and every 50th turns them into a monster for a minute, in looks only.
+//= use up arrows (src/map/battle.cpp). They also move faster, carry 1,000,000 more weight, use skills without spending
+//= SP, have Teleport and Desperado, which hits everything around them, and earn double EXP. Every 10th kill sets off
+//= fireworks, and every 50th turns them into a monster for a minute, in looks only. A bag that's half full goes to storage
+//= by itself, and party members can go to them with @buddy and fetch them with @bring.
 //============================================================
 
 -	script	Fun Mode	-1,{
 	end;
 
+OnInit:
+	bindatcmd "buddy", strnpcinfo(3) + "::OnBuddy";
+	bindatcmd "bring", strnpcinfo(3) + "::OnBuddy";
+	end;
+
+// @buddy takes the player to the fun mode character in their party, and @bring brings that character to them, unless
+// either is on a map that doesn't allow teleporting. Areas' locks don't stop them, and they can join a run under way in
+// the instances that allow teleporting, such as the acts' own.
+OnBuddy:
+	if (!getcharid(1) || !query_sql("SELECT c.`char_id`, c.`name` FROM `char` c JOIN `acc_reg_num` r "
+		+ "ON r.`account_id` = c.`account_id` AND r.`key` = '#FunMode' AND r.`value` = 1 WHERE c.`online` = 1 "
+		+ "AND c.`party_id` = " + getcharid(1) + " AND c.`char_id` != " + getcharid(0) + " LIMIT 1", .@char, .@name$)) {
+		dispbottom "Your buddy has to be online and in your party.";
+		end;
+	}
+	if (isdead()) {
+		dispbottom "You can't do that while dead.";
+		end;
+	}
+	getmapxy .@map$[0], .@x[0], .@y[0], BL_PC;
+	getmapxy .@map$[1], .@x[1], .@y[1], BL_PC, .@name$;
+	for (.@i = 0; .@i < 2; .@i++)
+		if (getmapflag(.@map$[.@i], mf_noteleport) || getmapflag(.@map$[.@i], mf_nowarp)
+			|| getmapflag(.@map$[.@i], mf_nowarpto)) {
+			dispbottom (.@i ? .@name$ + " is" : "You're") + " somewhere that doesn't allow teleporting.";
+			end;
+		}
+	if (strtolower(.@atcmd_command$) == "@bring")
+		warpchar .@map$[0], .@x[0], .@y[0], .@char;
+	else
+		warp .@map$[1], .@x[1], .@y[1];
+	end;
+
+// The bag goes to storage (Quick Stash, stash.txt), which waits for the lockers to load.
+OnStash:
+	.@weight = Weight;
+	.@text$ = callfunc("F_QuickStash", 1);
+	if (Weight < .@weight)
+		dispbottom .@text$;
+	end;
+
 OnPCStatCalcEvent:
 	if (#FunMode) {
+		bonus bAddMaxWeight, 10000000;
+		// Classes that learn these themselves don't get them, since the skills after them need levels they learned.
+		if ((eaclass() & EAJ_BASEMASK) != EAJ_ACOLYTE && (eaclass() & EAJ_UPPERMASK) != EAJ_SUPER_NOVICE)
+			skill "AL_TELEPORT", 2;
+		if ((eaclass() & EAJ_BASEMASK) != EAJ_GUNSLINGER)
+			skill "GS_DESPERADO", 10;	// skill_get_requirement in src/map/skill.cpp drops its revolver and bullets
 		bonus bSpeedAddRate, 25;
 		bonus bUseSPrate, -100;
 		bonus2 bExpAddRace, RC_All, 100;
@@ -24,8 +73,12 @@ function	script	F_FunKill	{
 		return;
 	FunKills++;
 	.@text$ = FunKills + "!";
-	if (FunKills % 10 == 0)
+	if (FunKills % 10 == 0) {
 		specialeffect2 EF_POKJUK;
+		getinventorylist;
+		if (@inventorylist_count >= 100)
+			addtimer 1, "Fun Mode::OnStash";
+	}
 	// The Raider's Colors (ruins.txt) are a transformation too, which this one would end.
 	if (FunKills % 50 == 0 && !callfunc("F_InColors")) {
 		.@mob = callfunc("F_Rand", 1002, 1019, 1056, 1057, 1063, 1101, 1109, 1155, 1167);

@@ -564,7 +564,8 @@ a1_den,60,40,4	duplicate(ThiefStash)	Stash#2	4_WOODBOX
 		close;
 	case 2:
 		if (getd(.@day$) == .@today) {
-			mes "No new bounty today. Check back tomorrow.";
+			mes "No new bounty today. The next one goes up in " + callfunc("F_WaitText", 86400
+				- gettimetick(1)) + ".";
 			close;
 		}
 		erasequest .@quest;

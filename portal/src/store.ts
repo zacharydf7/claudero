@@ -97,6 +97,8 @@ export interface Streak {
 export interface MonsterRecord {
   /** Every kill of it, from #BestSlain (npc/custom/bestiary.txt), or 0 before the first one it counted. */
   slain: number;
+  /** Its elites killed since the game began counting them (#EliteSlain, bestiary.txt). */
+  elites: number;
   /** How many of each item on its drop list dropped for the account (#Drop_<monster>, mob.cpp and loot.txt). */
   drops: Map<number, number>;
   /** How many of each to expect from the same rolls: each roll's chance added up (#DropX_<monster>). */
