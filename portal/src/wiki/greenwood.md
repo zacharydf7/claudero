@@ -23,7 +23,7 @@ by the gate.
 | Fallowfield Farms | The track on the west side, at 41, 115 |
 | Spore Hollow | The east end of the road, at 262, 91 |
 | The Haunted Woods | The south edge, at 160, 16 |
-| Emberfall Road | The scorched trail in the northwest corner, at 49, 352, once you've beaten the Valkyrie Queen. Scout Ylva, next to it at 45, 349, has two quests there |
+| Emberfall Road | The scorched trail in the northwest corner, at 49, 352, once you've beaten the Valkyrie Queen. Scout Ylva, next to it at 45, 349, has two [quests](/wiki/ember#scout-ylvas-quests) there |
 
 ## The Road Out
 

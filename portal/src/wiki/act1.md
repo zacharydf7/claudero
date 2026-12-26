@@ -1,0 +1,76 @@
+# Act 1: The Greenwood
+Updated: 2026-12-26
+Kind: quest
+
+The story of Act 1 from the first task in Hunter's Rest to the Moonlit Lady, in order, plus two quests to do along the way: The Wooden
+Guard and The Lost Caravan. Where the caravan's crates lie stays hidden until you click.
+
+:::fold The short version
+- Talk to the Camp Elder in Hunter's Rest, at 60, 128. He gives you one task at a time.
+- His fourth task sends you to Sister Avel in the [Moonlit Hollows](/wiki/hollows), who has the rest of the story.
+- Beating the Moonlit Lady at the end opens the road to Act 2. The Caravan Master in camp takes you there.
+- Take The Lost Caravan on your first walk down Greenwood Road. You pass all four of its maps anyway.
+- Alt+U opens the quest window. It keeps count of what you've defeated.
+:::
+
+| Task | Level | Where |
+| --- | --- | --- |
+| [The Road Out](#the-road-out) | 1 | [Greenwood Road](/wiki/greenwood) |
+| [The Rotwood Den](#the-rotwood-den) | 15 | [Rotwood Den](/wiki/den) |
+| [The Pack Leader](#the-pack-leader) | 20 | [Wolfrun Hills](/wiki/hills) |
+| [Missing Pilgrims](#missing-pilgrims) | 22 | [Moonlit Hollows](/wiki/hollows) |
+| [The Moonlit Vigil](/wiki/hollows#the-moonlit-vigil) | 22 to 36 | [Moonlit Hollows](/wiki/hollows) |
+
+## The Camp Elder's tasks
+
+### The Road Out
+
+Defeat 20 monsters on Greenwood Road, south of camp. Any of them count.
+
+You get 10 Health Potions, 5 Fly Wings, 2 Butterfly Wings and 2 Awakening Shards.
+
+### The Rotwood Den
+
+Defeat 50 monsters in the Rotwood Den, the cave west of Spore Hollow. Any of them count here too. Go at level 15 to 20, and bring
+Green Herbs against poison.
+
+You get a skill point and a Growth Shard.
+
+### The Pack Leader
+
+Defeat [the Pack Leader](/wiki/hills#pack-leader) at the Howling Crown, in the northeast of Wolfrun Hills. Take this task before you fight
+her, because an earlier win doesn't count. You get a unique item, once for your account.
+
+### Missing Pilgrims
+
+Talk to Sister Avel, just inside the Moonlit Hollows. The way in is on the east side of [the Haunted Woods](/wiki/woods). That finishes the
+task, and she has the next one: [the Moonlit Vigil](/wiki/hollows#the-moonlit-vigil), the last part of the story.
+
+## The Wooden Guard
+
+This one turns up in your quest log by itself once you've finished The Road Out. It shows you the Training Grounds, where wooden dummies
+count your damage.
+
+1. Talk to the Drill Master by the Artisan in any camp (in Hunter's Rest, at 43, 144). He gives you two fire converters.
+2. Have him take you to the Training Grounds. Click one of the three posts south of the river, start a test and hit the dummy for 30
+   seconds.
+3. Set the same dummy to Earth at its post. Use a fire converter on your weapon, or cast a fire spell, and test it again.
+4. Tell the Drill Master.
+
+Any two different elements count. You get 5 Elemental Converters of each kind and, once for your account, 100 Legacy XP. Once one
+of your characters has finished it, your others don't get the quest, but they can use the grounds just the same.
+
+## The Lost Caravan
+
+The Caravan Hand is on Greenwood Road, at 36, 72, near the way to camp. Find four wrecked crates: one each on Greenwood Road, in Spore
+Hollow, in Wolfrun Hills and in the Haunted Woods. Your map marks each one while you're looking for it. Prying one open pays 500 zeny, and
+sometimes three monsters jump you.
+
+:::spoiler Where the crates are
+- Greenwood Road: at 230, 320, in the northeast
+- Spore Hollow: at 60, 330, in the northwest
+- Wolfrun Hills: at 226, 276, in the northeast, next to the Howling Crown
+- The Haunted Woods: at 300, 320, in the northeast
+:::
+
+Then go back to the Caravan Hand. You get a piece of gear with bonuses, 5 Magnifiers and 5,000 zeny.
