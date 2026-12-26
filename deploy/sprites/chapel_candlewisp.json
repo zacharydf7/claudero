@@ -1,0 +1,16 @@
+{
+  "sprite": "CHAPEL_CANDLEWISP", "id": 31835, "model": "model.fbx", "texture": "texture_base_color.png", "height": 68,
+  "sounds": {"attack": "explosion_attack.wav", "hurt": "ch1_fireloop_damage.wav", "die": "explosion_die.wav"},
+  "actions": [
+    {"name": "idle", "delay": 120, "stretch": [1, 1.02, 1.04, 1.03, 1, 0.98, 0.97, 0.98],
+     "roll": [0, 1.5, 2.5, 1.5, 0, -1.5, -2.5, -1.5]},
+    {"name": "walk", "delay": 80, "lift": [0, 0.05, 0.13, 0.17, 0.13, 0.05, 0, 0],
+     "stretch": [0.93, 1.05, 1.07, 1, 1.02, 1.05, 0.9, 0.88], "lean": [0, -6, -8, -4, 0, 3, 0, 0]},
+    {"name": "attack", "delay": 70, "stretch": [0.94, 0.88, 0.84, 1.06, 0.86, 1.14, 1.28, 1.22, 1.08, 1],
+     "lean": [4, 8, 10, 2, 10, -6, -14, -12, -6, 0],
+     "reach": [0, -0.03, -0.05, -0.03, -0.05, 0.1, 0.2, 0.18, 0.08, 0], "hit": 6},
+    {"name": "hurt", "delay": 70, "lean": [16, 10, 5, 0], "stretch": [0.9, 0.96, 1.03, 1]},
+    {"name": "die", "delay": 100, "stretch": [1, 0.93, 1.06, 0.86, 0.72, 0.6, 0.5, 0.42, 0.36, 0.33],
+     "roll": [0, -5, 5, -3, 0, 0, 0, 0, 0, 0]}
+  ]
+}

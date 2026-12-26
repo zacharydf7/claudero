@@ -181,7 +181,8 @@ def picture_count(action):
     each entry of its lists of moves."""
     if 'motion' in action:
         return len(action['frames'])
-    return len(next(action[move] for move in ('lean', 'roll', 'stretch', 'lift', 'reach', 'flap') if move in action))
+    return len(next(action[move] for move in ('lean', 'roll', 'stretch', 'lift', 'reach', 'spin', 'flap')
+                    if move in action))
 
 
 def animation(monster, placed):

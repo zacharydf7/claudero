@@ -1,0 +1,17 @@
+{
+  "sprite": "LORD_CORVIN_VANE", "id": 31839, "model": "animated.blend", "texture": "texture_base_color.png",
+  "height": 124,
+  "sounds": {"attack": "dracula_attack.wav", "hurt": "dark_lord_damage.wav", "die": "dracula_die.wav"},
+  "actions": [
+    {"name": "idle", "delay": 140, "stretch": [1, 1.005, 1.01, 1.015, 1.015, 1.01, 1.005, 1]},
+    {"name": "walk", "delay": 80, "motion": "Casual_Walk_inplace", "frames": [1, 6, 11, 17, 22, 27, 33, 38],
+     "hold": ["RightShoulder", "RightArm", "RightForeArm", "RightHand"]},
+    {"name": "attack", "delay": 60, "motion": "Thrust_Slash", "frames": [25, 30, 36, 41, 46, 53, 60, 64, 66, 68],
+     "hit": 7, "reach": [-0.68, -0.76, -0.76, -0.74, -0.64, -0.55, -0.45, -0.37, -0.37, -0.37]},
+    {"name": "hurt", "delay": 70, "lean": [14, 9, 4, 0]},
+    {"name": "die", "delay": 90, "motion": "Dead", "frames": [1, 13, 28, 40, 46, 52, 58, 64, 76, 88],
+     "reach": [0, 0, 0, -0.02, -0.05, -0.1, -0.18, -0.35, -0.35, -0.35],
+     "hold": ["RightShoulder", "RightArm", "RightForeArm", "RightHand"],
+     "lift": [0, 0, 0, 0, 0, 0, 0, 0.02, 0.06, 0.06]}
+  ]
+}

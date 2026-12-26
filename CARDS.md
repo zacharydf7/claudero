@@ -1194,6 +1194,34 @@ cards and the bonus.
 | Second Thoughts | First Drafts | Scribble, Doodle, Ditto | All stats +3; after-cast delay -4% |
 | Second Helpings | The Gnawed Heart | Nibbler, Swallow, Aftertaste | Max HP +6%; ATK and MATK +4% |
 
+## Gloamhaven Manor (#269)
+
+The manor's monsters and their cards are in the game's data, but nothing spawns the monsters or drops the cards until the
+dungeon opens. The bonuses are its design's and will be tuned with it.
+
+| Card | Slot | Bonuses |
+|---|---|---|
+| Frozen Guest | Armor | Damage taken from Ghost attacks -10%; Resistance to Freeze +5% |
+| Footman | Shield | Damage taken from Demi-Human monsters and players -10%; Max HP +100 |
+| Portrait Watcher | Headgear | Ranged physical damage +5%; DEX +2 |
+| Lace Moth | Garment | Damage taken from Wind attacks -10%; Resistance to Blind +5% |
+| Cake Rot | Accessory | HP recovered from healing items +5%; VIT +1 |
+| Wallcreeper | Footgear | When hit by melee, 3% chance to root the attacker for 1 second |
+| Glasswight | Shield | Reflects 3% of melee physical damage taken |
+| Ladies' Maid | Garment | Resistance to Stun +10%; AGI +1 |
+| Valet | Weapon | Critical damage +5%; Critical +3 |
+| Music Box Dancer | Accessory | ASPD +3% |
+| Mildew Widow | Weapon | Attacks have a 3% chance to cast Decrease AGI level 1 |
+| Hollow Suit | Armor | Damage taken from Undead attacks -10%; STR +1 |
+| Mirespawn | Armor | Damage taken from Water attacks -10%; Resistance to Poison +5% |
+| Weeping Bridesmaid | Headgear | Resistance to Silence +10%; Max SP +30 |
+| Choir Echo | Weapon | Damage +5% while 2 or more monsters are within 3 cells of you |
+| Chapel Candlewisp | Weapon | Attacks have a 3% chance to cast Fire Bolt level 3 |
+| Pew Rot | Footgear | Max HP +150; VIT +1 |
+| Butler Graves | Accessory | Cast time -5%; Attacks have a 5% chance to Silence the target |
+| Gnasher | Footgear | Movement speed +5%; Damage against Brute monsters +10% |
+| Lord Corvin Vane | Armor | Damage against Demi-Human monsters and players +10%; Damage against Ghost monsters +10%; When hit, 1% chance to take no damage for 2 seconds while your shadow takes the hits |
+
 ## Next
 
 - Playtesting, then tuning. Cards with no monster to drop them (89) are left as they are.

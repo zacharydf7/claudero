@@ -1617,6 +1617,26 @@
 31013#Mega Flare#
 31014#of Golden End#
 31015#of God of Fate#
+63400#Frosted#
+63401#Liveried#
+63402#Staring#
+63403#Lacewinged#
+63404#Moldering#
+63405#Creeping#
+63406#Shattered#
+63407#Fussing#
+63408#Razored#
+63409#Pirouetting#
+63410#Mildewed#
+63411#Tailored#
+63412#Mireborn#
+63413#Tearful#
+63414#Echoing#
+63415#Waxen#
+63416#Creaking#
+63417#Impeccable#
+63418#Slavering#
+63419#Betrothed#
 63786#Barkskin#
 63787#Lost#
 63788#Graveborn#

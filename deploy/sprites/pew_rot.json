@@ -1,0 +1,19 @@
+{
+  "sprite": "PEW_ROT", "id": 31836, "model": "model.fbx", "texture": "texture_base_color.png", "height": 66,
+  "sounds": {"attack": "elder_wilow_attack.wav", "hurt": "elder_wilow_damage.wav", "die": "elder_wilow_die.wav",
+             "move": "wooden_golem_move.wav"},
+  "actions": [
+    {"name": "idle", "delay": 130, "roll": [0, 1, 1.5, 1, 0, -1, -1.5, -1],
+     "stretch": [1, 1.01, 1.02, 1.01, 1, 0.99, 0.98, 0.99]},
+    {"name": "walk", "delay": 80, "step": 4, "roll": [0, 4, 6, 3, 0, -4, -6, -3],
+     "lift": [0, 0.04, 0.06, 0.03, 0, 0.04, 0.06, 0.03], "spin": [0, 4, 6, 4, 0, -4, -6, -4],
+     "reach": [0, 0.01, 0.02, 0.01, 0, 0.01, 0.02, 0.01]},
+    {"name": "attack", "delay": 75, "hit": 5, "lean": [0, 8, 18, 28, 32, 0, -26, -22, -10, 0],
+     "lift": [0, 0.04, 0.1, 0.16, 0.18, 0.12, 0.06, 0.03, 0, 0],
+     "reach": [0, -0.02, -0.05, -0.08, -0.09, 0.08, 0.24, 0.2, 0.08, 0]},
+    {"name": "hurt", "delay": 90, "lean": [13, 8, 4, 0], "roll": [4, 3, 1, 0]},
+    {"name": "die", "delay": 95, "lean": [0, 5, -4, 8, 24, 48, 74, 92, 87, 90],
+     "roll": [0, -4, 5, -3, 0, 0, 0, 0, 0, 0], "lift": [0, 0, 0, 0, 0.05, 0.1, 0.16, 0.2, 0.2, 0.2],
+     "reach": [0, 0, 0, 0.02, 0.06, 0.13, 0.2, 0.25, 0.25, 0.25]}
+  ]
+}

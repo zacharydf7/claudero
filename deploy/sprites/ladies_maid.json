@@ -1,0 +1,16 @@
+{
+  "sprite": "LADIES_MAID", "id": 31827, "model": "animated.fbx", "texture": "texture_base_color.png", "height": 88,
+  "sounds": {"attack": "sohee_attack.wav", "hurt": "alice_damage.wav", "die": "alice_die1.wav"},
+  "actions": [
+    {"name": "idle", "delay": 140, "lift": [0, 0.01, 0.02, 0.03, 0.03, 0.02, 0.01, 0]},
+    {"name": "walk", "delay": 80, "lift": [0, 0.01, 0.02, 0.03, 0.03, 0.02, 0.01, 0],
+     "lean": [-5, -5, -5, -5, -5, -5, -5, -5]},
+    {"name": "attack", "delay": 60, "motion": "Right_Hand_Sword_Slash",
+     "frames": [1, 7, 10, 13, 16, 19, 22, 28, 34, 40],
+     "hold": ["Hips", "LeftUpLeg", "LeftLeg", "LeftFoot", "LeftToeBase", "RightUpLeg", "RightLeg", "RightFoot", "RightToeBase"],
+     "reach": [0, -0.02, -0.04, -0.04, 0.05, 0.14, 0.16, 0.12, 0.05, 0], "hit": 5},
+    {"name": "hurt", "delay": 70, "lean": [14, 9, 4, 0]},
+    {"name": "die", "delay": 90, "motion": "Dead", "frames": [1, 13, 28, 40, 46, 52, 58, 64, 76, 88],
+     "reach": [0, 0, 0, -0.02, -0.05, -0.1, -0.18, -0.35, -0.35, -0.35]}
+  ]
+}

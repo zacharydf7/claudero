@@ -3,7 +3,7 @@ which search leaves out, and the ones only a calendar event brings, which show w
 
 A monster can be met when it spawns somewhere (database.json's maps, which include the instances' bosses), a Memory
 Instance's script spawns it, or it's one of this server's own (IDs from CUSTOM_MONSTERS), which scripts spawn in
-Ventures, side quests and events. An item can be had when:
+Ventures, side quests and events, except those still waiting for their dungeon (UNOPENED). An item can be had when:
 - a monster that can be met drops it, or drops it to players on a quest (database.json);
 - items.json names a source for it: quests, shops, crafting, the Hatter, the extra loot every kill rolls and so on;
 - a script npc/scripts_custom.conf loads gives it by number (getitem, makeitem and the like), or names one of this
@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / 'portal/src'
 JSON_OUT = SRC / 'obtainable.json'
 CUSTOM_MONSTERS = 30000
+UNOPENED = range(31820, 31840)   # Gloamhaven Manor's (#269); nothing spawns them yet
 CUSTOM_ITEMS = 60000
 # The town each event's NPCs stand in, as items.json writes it in a row's `where`.
 EVENT_PLACES = {'christmas': 'Lutie'}
@@ -116,7 +117,7 @@ def render():
     memories = memory_monsters()
     for monster in db['monsters']:
         maps = {name for name, _ in monster['maps']}
-        if maps or monster['id'] >= CUSTOM_MONSTERS or monster['id'] in memories:
+        if maps or monster['id'] in memories or monster['id'] >= CUSTOM_MONSTERS and monster['id'] not in UNOPENED:
             met[monster['id']] = {key for key, prefix in prefixes.items()
                                   if maps and all(name.startswith(prefix) for name in maps)} or {NORMAL}
 

@@ -1,0 +1,15 @@
+{
+  "sprite": "GLASSWIGHT", "id": 31826, "model": "animated.fbx", "texture": "texture_base_color.png", "height": 108,
+  "sounds": {"attack": "ice_titan_attack.wav", "hurt": "ice_crack.wav", "die": "ep20_iceegg_die1.wav"},
+  "actions": [
+    {"name": "idle", "delay": 140, "stretch": [1, 1.005, 1.01, 1.015, 1.015, 1.01, 1.005, 1]},
+    {"name": "walk", "delay": 100, "motion": "Mummy_Stagger_inplace", "frames": [1, 7, 13, 19, 24, 30, 36, 41]},
+    {"name": "attack", "delay": 60, "motion": "Right_Hand_Sword_Slash",
+     "frames": [1, 7, 10, 13, 16, 19, 22, 28, 34, 40], "hit": 5,
+     "hold": ["Hips", "LeftUpLeg", "LeftLeg", "LeftFoot", "LeftToeBase", "RightUpLeg", "RightLeg", "RightFoot", "RightToeBase"],
+     "reach": [0, 0, -0.02, -0.04, 0, 0.12, 0.14, 0.1, 0.04, 0]},
+    {"name": "hurt", "delay": 70, "lean": [14, 9, 4, 0]},
+    {"name": "die", "delay": 90, "motion": "Dead", "frames": [1, 13, 28, 40, 46, 52, 58, 64, 76, 88],
+     "reach": [0, 0, 0, -0.02, -0.05, -0.1, -0.18, -0.35, -0.35, -0.35]}
+  ]
+}

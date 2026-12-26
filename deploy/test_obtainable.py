@@ -31,6 +31,10 @@ class ObtainableTests(unittest.TestCase):
         self.assertNotIn(1002, self.HIDDEN_MONSTERS)
         self.assertIn(1062, self.HIDDEN_MONSTERS)
 
+    def test_written_file_should_hide_monsters_and_their_cards_when_their_dungeon_is_not_open_yet(self):
+        self.assertLessEqual(set(range(31820, 31840)), self.HIDDEN_MONSTERS)
+        self.assertLessEqual(set(range(63400, 63420)), self.HIDDEN_ITEMS)   # Gloamhaven Manor's cards (#269)
+
     def test_written_file_should_give_christmas_its_own_when_given_its_monsters_and_cards(self):
         christmas = self.DATA['events']['christmas']
         self.assertIn(31065, christmas['monsters'])   # Krampus

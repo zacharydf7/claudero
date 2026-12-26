@@ -12,10 +12,11 @@ such as an arm carrying a tray or legs the motion bends. List every bone of the 
 unless it's listed too.
 Each action may also move the whole body, frame by frame, with lists as long as its frames: lean (degrees back), roll
 (degrees onto its left side), stretch (its height, as a share of its own; the width eases in or out to keep the volume),
-lift (up) and reach (forward), these two as shares of the model's height, and flap (degrees the wings swing back). A
-winged model's .json gives a wing_hinge for flap: how far from its middle, as a share of its width, the wings start; the
-parts beyond it on either side, in the back half of the model, where wings grow, swing about upright lines there. Legs
-and antennae, in front of the middle or beside it, stay put. A model with no armature has no motions: each of its
+lift (up) and reach (forward), these two as shares of the model's height, spin (degrees it turns about its own upright
+line, before it leans or rolls) and flap (degrees the wings swing back). A winged model's .json gives a wing_hinge for
+flap: how far from its middle, as a share of its width, the wings start; the parts beyond it on either side, in the back
+half of the model, where wings grow, swing about upright lines there. Legs and antennae, in front of the middle or
+beside it, stay put. A model with no armature has no motions: each of its
 actions draws the model as it was made, one picture for each entry of those lists, which is how a slime, a flyer or
 another body with no limbs is animated. The .json may also give an exposure, in stops, that brightens a dark texture to
 match official sprites, and a shine for a glossy body such as a slime's: how bright a small band facing the light is, a
@@ -38,7 +39,7 @@ import sys
 
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
-from mathutils import Matrix, Vector
+from mathutils import Euler, Matrix, Vector
 
 SUPERSAMPLE = 4
 CANVAS = 4              # each picture's width and height, as a multiple of the monster's height: room for a death that
@@ -180,9 +181,9 @@ def flap(wing_rest, degrees):
 
 
 def poses(action):
-    """Each picture of the action: its motion frame (None without a motion), lean, roll, stretch, lift, reach and
+    """Each picture of the action: its motion frame (None without a motion), lean, roll, stretch, lift, reach, spin and
     flap."""
-    moves = {'lean': 0, 'roll': 0, 'stretch': 1, 'lift': 0, 'reach': 0, 'flap': 0}
+    moves = {'lean': 0, 'roll': 0, 'stretch': 1, 'lift': 0, 'reach': 0, 'spin': 0, 'flap': 0}
     count = len(action['frames'] if 'motion' in action else next(action[move] for move in moves if move in action))
     columns = [action.get(move, [still] * count) for move, still in moves.items()]
     return list(zip(action['frames'] if 'motion' in action else [None] * count, *columns, strict=True))
@@ -251,8 +252,9 @@ def main(definition, model_folder, out):
         pose(armature, motions, action)
         for side, turn in SIDES.items():
             facing = math.radians(turn)
-            for index, (frame, lean, roll, stretch, lift, reach, wingbeat) in enumerate(poses(action)):
-                pivot.rotation_euler = (-math.radians(lean), math.radians(roll), facing)
+            for index, (frame, lean, roll, stretch, lift, reach, spin, wingbeat) in enumerate(poses(action)):
+                tilted = Euler((-math.radians(lean), math.radians(roll), facing)).to_matrix()
+                pivot.rotation_euler = (tilted @ Matrix.Rotation(math.radians(spin), 3, 'Z')).to_euler()
                 pivot.scale = (1 / math.sqrt(stretch), 1 / math.sqrt(stretch), stretch)
                 # Forward is toward the camera (-y) turned by the side's angle.
                 pivot.location = (reach * model_height * math.sin(facing), -reach * model_height * math.cos(facing),

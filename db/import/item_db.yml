@@ -11639,6 +11639,274 @@ Body:
       bonus2 bIgnoreMResRaceRate,RC_All,12;
       bonus2 bAddClass,Class_Boss,6;
       bonus2 bMagicAddClass,Class_Boss,6;
+  # Gloamhaven Manor's cards (#269). No monster drops them until the dungeon opens.
+  - Id: 63400
+    AegisName: Frozen_Guest_Card
+    Name: Frozen Guest Card
+    Type: Card
+    Buy: 7600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,10;
+      bonus2 bResEff,Eff_Freeze,500;
+  - Id: 63401
+    AegisName: Footman_Card
+    Name: Footman Card
+    Type: Card
+    Buy: 7800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus bMaxHP,100;
+  - Id: 63402
+    AegisName: Portrait_Watcher_Card
+    Name: Portrait Watcher Card
+    Type: Card
+    Buy: 8000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLongAtkRate,5;
+      bonus bDex,2;
+  - Id: 63403
+    AegisName: Lace_Moth_Card
+    Name: Lace Moth Card
+    Type: Card
+    Buy: 7600
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus2 bResEff,Eff_Blind,500;
+  - Id: 63404
+    AegisName: Cake_Rot_Card
+    Name: Cake Rot Card
+    Type: Card
+    Buy: 7800
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAddItemHealRate,5;
+      bonus bVit,1;
+  - Id: 63405
+    AegisName: Wallcreeper_Card
+    Name: Wallcreeper Card
+    Type: Card
+    Buy: 8000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus4 bAddEffWhenHit,SC_STOP,300,ATF_SHORT|ATF_WEAPON,1000;
+  - Id: 63406
+    AegisName: Glasswight_Card
+    Name: Glasswight Card
+    Type: Card
+    Buy: 8200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bShortWeaponDamageReturn,3;
+  - Id: 63407
+    AegisName: Ladies_Maid_Card
+    Name: Ladies' Maid Card
+    Type: Card
+    Buy: 8200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Stun,1000;
+      bonus bAgi,1;
+  - Id: 63408
+    AegisName: Valet_Card
+    Name: Valet Card
+    Type: Card
+    Buy: 8400
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bCritAtkRate,5;
+      bonus bCritical,3;
+  - Id: 63409
+    AegisName: Music_Box_Dancer_Card
+    Name: Music Box Dancer Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAspdRate,3;
+  - Id: 63410
+    AegisName: Mildew_Widow_Card
+    Name: Mildew Widow Card
+    Type: Card
+    Buy: 8200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus3 bAutoSpell,"AL_DECAGI",1,30;
+  - Id: 63411
+    AegisName: Hollow_Suit_Card
+    Name: Hollow Suit Card
+    Type: Card
+    Buy: 8400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Undead,10;
+      bonus bStr,1;
+  - Id: 63412
+    AegisName: Mirespawn_Card
+    Name: Mirespawn Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bResEff,Eff_Poison,500;
+  - Id: 63413
+    AegisName: Weeping_Bridesmaid_Card
+    Name: Weeping Bridesmaid Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Silence,1000;
+      bonus bMaxSP,30;
+  - Id: 63414
+    AegisName: Choir_Echo_Card
+    Name: Choir Echo Card
+    Type: Card
+    Buy: 9000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    # The space keeps this bonus apart from a weapon's own "{}": of two with the same text, only the first counts.
+    Script: |
+      if (getmapxy(.@m$, .@x, .@y) == 0) .@n = getareaunits(BL_MOB, .@m$, .@x - 3, .@y - 3, .@x + 3, .@y + 3);
+      if (.@n > 1) {
+         bonus2 bAddClass,Class_All,5;
+         bonus2 bMagicAddClass,Class_All,5;
+      }
+      autobonus "{ }",1000,100,BF_WEAPON|BF_MAGIC;
+  - Id: 63415
+    AegisName: Chapel_Candlewisp_Card
+    Name: Chapel Candlewisp Card
+    Type: Card
+    Buy: 9000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,30;
+  - Id: 63416
+    AegisName: Pew_Rot_Card
+    Name: Pew Rot Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHP,150;
+      bonus bVit,1;
+  - Id: 63417
+    AegisName: Butler_Graves_Card
+    Name: Butler Graves Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bCastrate,-5;
+      bonus2 bAddEff,Eff_Silence,500;
+  - Id: 63418
+    AegisName: Gnasher_Card
+    Name: Gnasher Card
+    Type: Card
+    Buy: 9000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bSpeedRate,5;
+      bonus2 bAddRace,RC_Brute,10;
+  - Id: 63419
+    AegisName: Lord_Corvin_Vane_Card
+    Name: Lord Corvin Vane Card
+    Type: Card
+    Buy: 9600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddRace,RC_DemiHuman,10;
+      bonus2 bAddRace,RC_Player_Human,10;
+      bonus2 bAddEle,Ele_Ghost,10;
+      autobonus2 "{ bonus2 bSubEle,Ele_All,100; }",10,2000,BF_WEAPON|BF_MAGIC|BF_MISC;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card

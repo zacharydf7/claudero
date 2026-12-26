@@ -124,6 +124,16 @@ class AnimationTests(unittest.TestCase):
 
         self.assertEqual([event for _layers, event in actions[32]], [-1, 3, -1])
 
+    def test_animation_should_draw_a_picture_for_each_spin_when_given_a_walk_that_only_spins(self):
+        walk = {'name': 'walk', 'spin': [0, 120, 240], 'delay': 60}
+        monster = dict(MONSTER, actions=[walk if a['name'] == 'walk' else a for a in MONSTER['actions']])
+        placed = self.placed | {('walk', side, index): (0, 0, 0, 1, 1)
+                                for side in ('S', 'SW', 'W', 'NW', 'N') for index in range(3)}
+
+        actions, _events, _delays = build.animation(monster, placed)
+
+        self.assertEqual([event for _layers, event in actions[8]], [-1, -1, -1])
+
     def test_animation_should_mark_only_the_hit_when_given_a_hit_on_the_last_frame(self):
         monster = dict(MONSTER, actions=[dict(a, hit=2) if a['name'] == 'attack' else a for a in MONSTER['actions']])
 

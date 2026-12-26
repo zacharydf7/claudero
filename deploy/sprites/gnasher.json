@@ -1,0 +1,12 @@
+{
+  "sprite": "GNASHER", "id": 31838, "model": "animated.blend", "texture": "texture_base_color.png", "height": 76,
+  "sounds": {"attack": "phantom_wolf_attack.wav", "hurt": "phantom_wolf_damage.wav", "die": "phantom_wolf_die.wav"},
+  "actions": [
+    {"name": "idle", "delay": 140, "stretch": [1, 1.005, 1.01, 1.015, 1.015, 1.01, 1.005, 1]},
+    {"name": "walk", "delay": 80, "motion": "wolf_walk_forward", "frames": [1, 6, 10, 15, 19, 24, 28, 33]},
+    {"name": "attack", "delay": 60, "motion": "leopard_pounce02", "frames": [1, 3, 5, 7, 9, 11, 13, 16, 20, 26],
+     "hit": 6},
+    {"name": "hurt", "delay": 70, "lean": [14, 9, 4, 0]},
+    {"name": "die", "delay": 90, "motion": "wolf_dead", "frames": [1, 4, 8, 11, 15, 18, 22, 25, 30, 39]}
+  ]
+}

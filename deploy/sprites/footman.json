@@ -1,0 +1,13 @@
+{
+  "sprite": "FOOTMAN", "id": 31821, "model": "animated.fbx", "texture": "texture_base_color.png", "height": 94,
+  "sounds": {"attack": "monster_metal.wav", "hurt": "marduk_damage.wav", "die": "marduk_die.wav"},
+  "actions": [
+    {"name": "idle", "delay": 140, "stretch": [1, 1.005, 1.01, 1.015, 1.015, 1.01, 1.005, 1]},
+    {"name": "walk", "delay": 80, "motion": "Casual_Walk_inplace", "frames": [1, 6, 11, 17, 22, 27, 33, 38]},
+    {"name": "attack", "delay": 60, "lean": [4, 9, 13, 14, 14, -8, -18, -18, -10, -3],
+     "reach": [-0.02, -0.05, -0.08, -0.09, -0.09, 0.12, 0.26, 0.26, 0.12, 0.03], "hit": 6},
+    {"name": "hurt", "delay": 70, "lean": [14, 9, 4, 0]},
+    {"name": "die", "delay": 90, "motion": "Dead", "frames": [1, 13, 28, 40, 46, 52, 58, 64, 76, 88],
+     "reach": [0, 0, 0, -0.02, -0.05, -0.1, -0.18, -0.35, -0.35, -0.35]}
+  ]
+}
