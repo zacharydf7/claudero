@@ -67,8 +67,8 @@ test("indexWiki_ShouldPointQuestsAndBossesToTheirSections_WhenTheyHaveOne", () =
   assert.equal(href("Ring Them Again"), "/wiki/temple#ring-them-again");
   assert.equal(href("Font Devourer"), "/wiki/temple#the-font-devourer");
   assert.equal(href("The Lodgers: Three Complaints"), "/wiki/garden#part-2-three-complaints");
-  assert.equal(href("Dead to Rights: Three Complaints"), "/wiki/grove#facts");    // another story's part by that name
-  assert.equal(href("Follow the Candles"), "/wiki/woods#facts");
+  assert.equal(href("Dead to Rights: Three Complaints"), "/wiki/grove#part-1-three-complaints"); // another story's part by that name
+  assert.equal(href("Six Full Cups"), "/wiki/restless-hall#facts");
 });
 
 test("indexWiki_ShouldKeepToTheNameAndTheAct_WhenAHeadingOnlyLooksLikeAQuest", () => {

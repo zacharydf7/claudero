@@ -3,7 +3,7 @@ Updated: 2026-12-26
 Maps: a1_fild03
 
 The hills of wolves and poachers, step by step: the Wolfrun Hunt, every side quest, the Moonrise Hunt, the Poacher Chief, Old
-Greyback and the Pack Leader. Where the crate and the chest are stays hidden until you click.
+Greyback and the Pack Leader. What each choice gives, and where the crate and the chest are, stay hidden until you click.
 
 :::fold The short version
 - Go at level 20 to 26.
@@ -109,12 +109,14 @@ The Camp Elder in Hunter's Rest wants her beaten too, for the story quest **The 
 
 ### Her fate
 
-After your first win she lies at the heart of the Crown, at 232, 262. Each character decides once:
+After your first win she lies at the heart of the Crown, at 232, 262. Each character decides once.
 
+:::spoiler What each choice gives
 | What you do | What you get |
 | --- | --- |
 | Pull out the arrowhead and let her go | **Moonfang Pendant**: 5% more damage against Demi-Humans, 5% less damage from Brutes |
 | Take her pelt for the bounty | **Pack Leader's Mantle**: 5% more damage against Brutes, Max HP +3% |
+:::
 
 The hunt pays the same either way.
 
