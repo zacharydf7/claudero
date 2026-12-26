@@ -207,7 +207,8 @@ Place NPCs from the map's minimap so they spread out and pull players around the
   around the fire, fountain or lantern, in the same order and on the same cells in every camp: the services by the fire,
   the leader and boards north, the market northeast, the workshop east, travel southeast, expeditions southwest,
   training west and the keepers northwest. Players arrive at 80, 74, just south of the fire. A new NPC joins the side
-  its job belongs to in all of them (deploy/test_camps.py).
+  its job belongs to in all of them (deploy/test_camps.py). Players can get on the seats around the fire: a seat's cells
+  are open and as high as its top.
 
 ## Audits
 
@@ -542,6 +543,7 @@ choosing (Vary what the player does). Act 1 shares one row, from its overhaul sk
 - [ ] Loot per hour is within about 10% of the old map or a similar-level neighbor.
 - [ ] NPCs follow the placement rules, placed from the minimap.
 - [ ] Every quest objective on the map is marked on the minimap until it's done.
+- [ ] A minimap of our own has a red dot on every visible warp, as official ones have (deploy/test_camps.py).
 - [ ] Drops, names and quests pass the audits, and the Wiki has the map's walkthrough.
 - [ ] The Variety and Format registries have a new row for this map, and its one-time quests count for its Chronicler
   star.

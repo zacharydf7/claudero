@@ -1,20 +1,29 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import re
+import struct
 import unittest
 from collections import defaultdict
+from math import dist
 from pathlib import Path
 
-from stars.build import walk_steps
+from PIL import Image
+
+from stars.build import map_cells, walk_steps
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = '\n'.join(path.read_text(encoding='utf-8') for path in sorted((ROOT / 'npc/custom').glob('*.txt')))
 CAMPS = ['a1_camp', 'a2_camp', 'a3_camp', 'a4_camp', 'a5_camp']    # test_loose_roots.py walks Selvage, a6_camp
 ARRIVAL = (80, 74)    # where the waypoint, the Kafras and @go bring players
+FIRE = (80, 84)
 # "Hatter#a2" and "Hatter#a3" are the same person; a leader or an expedition's giver is only in their own camp.
 NPC = re.compile(r'^(a[1-6]_camp),(\d+),(\d+),\d+\t(?:script|shop|duplicate\([^)]*\))\t([^\t#:]+)', re.M)
 SPOT = re.compile(r'"?(a[1-5]_camp)"?, ?(\d+), ?(\d+)')
 VENTURE_EXIT = re.compile(r"""'ExitMap\$ = "(a[1-5]_camp)";\s+'ExitX = (\d+);\s+'ExitY = (\d+);""")
 INSTANCE_EXIT = re.compile(r"""'ExitMap\$ = "a" \+ 'Act \+ "_camp";\s+'ExitX = (\d+);\s+'ExitY = (\d+);""")
+
+WARP = re.compile(r'^([\w@]+),(\d+),(\d+),\d+\t(?:warp\t|(?:script|duplicate\([^)]*\))\t[^\t]+\tWARPNPC)', re.M)
+MINIMAPS = ROOT / 'client-patch/data/texture/유저인터페이스/map'
+VILLA = ROOT / 'npc/re/instances/VillaofDeception.txt'    # an official script on a map whose minimap is ours
 
 
 def row(name):
@@ -57,6 +66,30 @@ class CampsTests(unittest.TestCase):
         source = (ROOT / 'src/map/atcommand.cpp').read_text(encoding='utf-8')
         go = re.findall(r'\{ "(a\d_camp)",\s+(\d+),\s+(\d+) \}', source)
         self.assertEqual(go, [(camp, *map(str, ARRIVAL)) for camp in CAMPS])
+
+    def test_fireside_seats_should_be_raised_and_reachable_when_players_arrive(self):
+        for camp in [*CAMPS, 'a6_camp']:
+            ground = (ROOT / f'client-patch/data/{camp}.gat').read_bytes()
+            width, = struct.unpack_from('<I', ground, 6)
+
+            def height(x, y):
+                return -struct.unpack_from('<f', ground, 14 + (y * width + x) * 20)[0]
+            seats = [cell for cell in walk_steps(camp, ARRIVAL)
+                     if dist(cell, FIRE) <= 10 and height(*cell) > height(*ARRIVAL) + 3]
+            self.assertGreaterEqual(len(seats), 8, camp)
+
+    def test_minimaps_should_show_a_red_dot_when_a_warp_stands_there(self):
+        scripts = SCRIPTS + '\n' + VILLA.read_text(encoding='utf-8')
+        warps = [warp for warp in WARP.findall(scripts) if (MINIMAPS / f'{warp[0]}.bmp').exists()]
+        self.assertLessEqual({*CAMPS, 'a6_camp'}, {name for name, _, _ in warps})
+        for name, x, y in warps:
+            width, height, _ = map_cells(name)
+            with Image.open(MINIMAPS / f'{name}.bmp') as image:
+                # The picture is a square as wide as the map's longer side, with the map in its middle.
+                cell = image.width / max(width, height)
+                dot = (int(image.width / 2 + (int(x) + 0.5 - width / 2) * cell),
+                       int(image.height / 2 - (int(y) + 0.5 - height / 2) * cell))
+                self.assertEqual(image.convert('RGB').getpixel(dot), (255, 0, 0), (name, x, y))
 
 
 if __name__ == '__main__':
