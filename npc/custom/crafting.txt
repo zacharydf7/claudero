@@ -1327,7 +1327,8 @@ function	script	F_StepName	{
 }
 
 // callfunc("F_NextStep", <item>, <step>): the gear step an item at <step> goes to when it's re-forged, or 0 when it's at
-// the last one or can't be re-forged. A Tier 5 unique starts as Emberfall gear and a Tier 6 one as Skyfall gear.
+// the last one or can't be re-forged. A Tier 5 unique starts as Emberfall gear, a Tier 6 one as Skyfall gear and
+// a Tier 7 one as Selvage gear.
 function	script	F_NextStep	{
 	.@id = originalitem(getarg(0));
 	.@type = getiteminfo(.@id, ITEMINFO_TYPE);

@@ -130,7 +130,7 @@ The bonuses wait for you, at any Artisan or on the Crafting page. Until you've c
 Essence, move a bonus, attune or re-forge. To add one, wear the piece with its bonuses unchanged.
 
 **Uniques, set items and mythics** have set power, so most shards won't take to them. A Radiant Shard rerolls a unique's
-rolled bonuses within their ranges, and none comes out lower. Celestial and Empyrean uniques have no rolled bonuses, so
+rolled bonuses within their ranges, and none comes out lower. Uniques of Tier 5 or higher have no rolled bonuses, so
 they take [moved ones](#moving-a-bonus) instead. The Socket and Corruption Shards work on them all as below.
 
 ## Moving a bonus
@@ -148,7 +148,7 @@ can't wear.
 - **How strong:** it keeps its value, up to the best a drop of your item's tier can have. Re-forging your item raises that
   limit, and a Radiant Shard can still take the bonus past it.
 - **What doesn't work:** corrupted pieces, set items, mythics and uniques from the acts. A weapon's element can't be
-  moved, an Essence's bonus only goes into a Celestial or Empyrean unique, and an item can't have the same bonus twice.
+  moved, an Essence's bonus only goes into a unique of Tier 5 or higher, and an item can't have the same bonus twice.
 - **Cost by the item's tier:**
 
 | Tier | Zeny | Shard Dust |
@@ -160,8 +160,8 @@ can't wear.
 | 5 | 600,000 | 250 |
 | 6 | 1,000,000 | 300 |
 
-**Celestial and Empyrean uniques** take a moved bonus into a fusion slot instead, so nothing has to make room. They have
-one slot, and a second at +20. It costs 300,000 zeny (500,000 for an Empyrean one) and no dust, and corrupted pieces can
+**Uniques of Tier 5 or higher** take a moved bonus into a fusion slot instead, so nothing has to make room. They have
+one slot, and a second at +20. It costs 300,000 zeny (500,000 from Tier 6 up) and no dust, and corrupted pieces can
 give one too. Moving into a filled slot replaces the bonus there. Refining doesn't raise these fused bonuses, and a
 corrupted unique can't take any more.
 
@@ -255,7 +255,7 @@ Selvage's from 216. The Crafting page's Marks tab sells them too.
 
 On a unique or mythic, each level up to +10 also raises all the item's bonuses by 10%, so +10 doubles them. Each level
 past +10 raises its own bonuses by another 5%, up to two and a half times at +20, but its rolled bonuses stop growing.
-Fused bonuses don't grow at all. The effect of a Celestial or Empyrean unique also gets stronger at +15, and at +20 it
+Fused bonuses don't grow at all. The effect of a unique of Tier 5 or higher also gets stronger at +15, and at +20 it
 can hold a second fused bonus. Tooltips show base values, so ask the Artisan for your gear's refined bonuses, or type
 `@refined`.
 
@@ -296,6 +296,7 @@ Each step replaces the one before, and wearing the piece then takes that level.
 - **Empyrean uniques** start out as Skyfall gear, so their first re-forge is to the Forge's Heart. It adds 10% to their
   base ATK, MATK and DEF and 5% to their own bonuses, and the next one, to the Unmade, adds the
   same again.
+- **Unwritten uniques** start out as the Unmade's gear, so there's nothing to re-forge them to yet.
 - **Forest Hunter's Recurve, Vesper's Shroud and Agathe's Rosary** are the only uniques from the acts that re-forge,
   because their skills are still among a third class's best. Their bonuses go up by 10% in Emberfall, and by 5% more in
   each area after it.

@@ -135,7 +135,8 @@ goes back to the first. Each draft has 12% more HP and 8% more ATK, 20% more EXP
 | 4 | It crosses out the other bridge right after the first | 8 |
 | 5 | It cuts out whoever's farthest away, and sticks them back in next to it | 10 |
 
-Everybody in the party gets that many pages for themselves, and it always drops at least one more. Its moves come around every 24 seconds:
+Everybody in the party gets that many pages for themselves, and it always drops at least one more.
+It sometimes drops The Fair Copy, a unique hat. Its moves come around every 24 seconds:
 
 - **Crossing out.** Marks appear along the whole bridge that whoever's farthest away is on. Two seconds later it hits everybody within 3 cells
   of the bridge's center line for 35% of their HP. Step onto the other bridge. From the fourth draft on, that one follows 3 seconds later, so step back again.

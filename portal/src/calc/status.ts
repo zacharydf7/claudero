@@ -130,13 +130,13 @@ export const UNIQUE_RANKS = { most: 5, bonus: 2, set: 10 };
 export const rankBonus = (itemId: number, type: string): number =>
   itemId >= 62000 && itemId < 63000 && type.toLowerCase() !== "shadowgear" ? UNIQUE_RANKS.set : UNIQUE_RANKS.bonus;
 
-/** The gear step an endgame unique starts at, Emberfall's for Tier 5 and Skyfall's for Tier 6, or 0 for any other item
- * (F_FirstStep). */
+/** The gear step an endgame unique starts at, Emberfall's for Tier 5, Skyfall's for Tier 6 and Selvage's for Tier 7, or 0
+ * for any other item (F_FirstStep). */
 export const firstStep = (itemId: number, equipLevel: number): number =>
-  itemId < 61000 || itemId >= 62000 || equipLevel < 100 ? 0 : equipLevel >= 170 ? 5 : 1;
+  itemId < 61000 || itemId >= 62000 || equipLevel < 100 ? 0 : equipLevel >= 200 ? 7 : equipLevel >= 170 ? 5 : 1;
 
-/** The percentage a gear step adds to an item's base ATK, MATK and DEF (F_StepStats). A Tier 6 unique gets only what it
- * adds past the step it starts at. */
+/** The percentage a gear step adds to an item's base ATK, MATK and DEF (F_StepStats). A unique of Tier 6 or 7 gets only
+ * what it adds past the step it starts at. */
 export function stepStats(steps: GearStep[], itemId: number, equipLevel: number, step = 0): number {
   const first = firstStep(itemId, equipLevel);
   return Math.max((steps[step - 1]?.stats ?? 0) - (first > 1 ? steps[first - 1].stats : 0), 0);

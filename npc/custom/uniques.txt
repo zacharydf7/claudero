@@ -964,6 +964,38 @@ OnNPCKillEvent:
 			}
 		}
 	}
+	// Cloak of Falling Quills
+	if (isequipped(61703)) {
+		.@now = gettimetick(0);
+		if (.@now < @quills && .@now >= @quillrest) {
+			@quillrest = .@now + 1000;
+			callfunc "F_UniqueAreaCast", "WH_HAWKRUSH", max(1, getskilllv("WH_HAWKRUSH")), .@x, .@y, 7,
+				1 + callfunc("F_UniqueStep", 61703), 0;
+		}
+	}
+	// Blank Nameplate
+	if (isequipped(61710)) {
+		if (gettimetick(0) < @nameplate) {
+			.@up = callfunc("F_UniqueStep", 61710);
+			healap 5 + 3 * .@up;
+			.@left = getstatus(SC_SHADOW_EXCEED, 5);
+			if (.@left > 0) {
+				.@left += 3000 + 2000 * .@up;
+				sc_start SC_SHADOW_EXCEED, min(300000, .@left + 0), getstatus(SC_SHADOW_EXCEED, 1);
+			}
+		}
+	}
+	// Exclamation Point
+	if (isequipped(61714)) {
+		if (gettimetick(0) < @loud)
+			bonus_script "{ bonus2 bVariableCastrate,\"NW_ONLY_ONE_BULLET\",-100; "
+				+ "bonus2 bFixedCastrate,\"NW_ONLY_ONE_BULLET\",-100; bonus2 bSkillDelay,\"NW_ONLY_ONE_BULLET\",-500; }",
+				3 + 2 * callfunc("F_UniqueStep", 61714), 1|8|1024, 1;
+	}
+	// Overseer's Whistle
+	if (isequipped(61721)) {
+		callfunc "F_UniqueCharge", 61721, 5 + 2 * callfunc("F_UniqueStep", 61721), 10, "Overtime";
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -1451,6 +1483,48 @@ OnStormcoal:
 OnPCLogoutEvent:
 OnTruce:
 	callfunc "F_UniqueTruce";
+	end;
+
+// Circlet of the First Letter: the brands, once the blow has landed.
+OnBrand:
+	getmapxy(.@map$, .@x, .@y);
+	if (!isdead() && isequipped(61707) && .@map$ == @brandmap$)
+		{
+			.@sc = callfunc("F_UniqueStep", 61707) ? SC_SECOND_BRAND : SC_FIRST_BRAND;
+			.@n = callfunc("F_UniqueFoes", @brandx, @brandy, 3, 5, 0, .@gid, @brandgid);
+			for (.@i = 0; .@i < .@n; .@i++)
+				sc_start .@sc, 10000, 5, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .@gid[.@i];
+		}
+	end;
+
+// Second-Draft Sandals: the shadow has a go.
+OnRedraft:
+	getmapxy(.@map$, .@x, .@y);
+	if (!isdead() && isequipped(61712) && .@map$ == @redraftmap$)
+		{
+			.@gid = callfunc("F_UniqueNearest", @redraftx, @redrafty, 3, 0, 0);
+			if (.@gid)
+				uniquecast "SS_KAGEGISSEN", max(1, getskilllv("SS_KAGEGISSEN")), .@gid;
+			if (callfunc("F_UniqueStep", 61712))
+				uniquecastpos "SS_KAGEGARI", max(5, getskilllv("SS_KAGEGARI")), @redraftx, @redrafty;
+		}
+	end;
+
+// Crown of Unnamed Stars: the cannon goes off.
+OnGalaxy:
+	getmapxy(.@map$, .@x, .@y);
+	if (!isdead() && isequipped(61715) && .@map$ == @galaxymap$)
+		uniquecast "SKE_STAR_CANNON", 5, getcharid(3);
+	end;
+
+// Stitchbeak's Thimble: a second of its healing. A bRegenPercentHP would start its second over at each hit taken.
+OnStitch:
+	if (isdead() || !isequipped(61719))
+		end;
+	percentheal 5 + 3 * callfunc("F_UniqueStep", 61719), 0;
+	specialeffect2 EF_HEAL2;
+	if (--@stitches > 0)
+		addtimer 1000, "Uniques::OnStitch";
 	end;
 
 // Apothecary's Bandolier: drinks the biggest healing potion in the bag.
@@ -2178,6 +2252,26 @@ OnInit:
 	.Marks[61648] = 600;	// Last Candle
 	.Marks[61649] = 600;	// Honest Stick
 	.Marks[61650] = 600;	// Picky Eater's Fork
+	.Marks[61699] = 675;	// Struck-Through Blade
+	.Marks[61700] = 675;	// Full Stop
+	.Marks[61701] = 675;	// Four-Color Quill
+	.Marks[61702] = 675;	// Halo of Wet Ink
+	.Marks[61703] = 675;	// Cloak of Falling Quills
+	.Marks[61704] = 675;	// Unfinished Sonata
+	.Marks[61705] = 675;	// Encore Ribbon
+	.Marks[61706] = 675;	// Footnote Slippers
+	.Marks[61707] = 675;	// Circlet of the First Letter
+	.Marks[61708] = 675;	// Landing Boots
+	.Marks[61709] = 675;	// Second Fuse
+	.Marks[61710] = 675;	// Blank Nameplate
+	.Marks[61711] = 675;	// Coat of Cut Corners
+	.Marks[61712] = 675;	// Second-Draft Sandals
+	.Marks[61713] = 675;	// Dragon in the Margin
+	.Marks[61714] = 675;	// Exclamation Point
+	.Marks[61715] = 675;	// Crown of Unnamed Stars
+	.Marks[61716] = 675;	// Inkwash Stole
+	.Marks[61717] = 675;	// Cloak of Borrowed Pages
+	.Marks[61718] = 675;	// Tiger-Eared Hood
 	.Marks[62047] = 200;	// Warcry Shadow Armor
 	.Marks[62048] = 200;	// Warcry Shadow Shoes
 	.Marks[62049] = 200;	// Warcry Shadow Earring
@@ -3986,6 +4080,236 @@ function	script	F_UniqueEvent	{
 		.@light = summon("Mothlight", 31713, 3000 + 2000 * callfunc("F_UniqueStep", 61654));
 		for (.@i = 0; .@i < .@n; .@i++)
 			unitattack .@gid[.@i], .@light;
+		break;
+	case 61699:	// Struck-Through Blade
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61699);
+		if (++@n61699 >= 3 - .@up) {
+			@n61699 = 0;
+			uniquecast "DK_MADNESS_CRUSHER", max(3, getskilllv("DK_MADNESS_CRUSHER")), @skilltarget;
+		}
+		break;
+	case 61700:	// Full Stop
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61700);
+		if (++@n61700 >= 5) {
+			@n61700 = 0;
+			uniquecast "IG_GRAND_JUDGEMENT", 5 + 5 * .@up, @skilltarget;
+		}
+		break;
+	case 61701:	// Four-Color Quill
+		if (@uniquecast || !@skillcast)
+			break;
+		if (@quill != getarg(1)) {
+			@quill = getarg(1);
+			recalculatestat;
+		}
+		break;
+	case 61702:	// Halo of Wet Ink
+		if (@uniquecast || !@skillcast)
+			break;
+		.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 9, 30, 0, .@gid);
+		.@left = 1 + callfunc("F_UniqueStep", 61702);
+		for (.@i = 0; .@i < .@n && .@left; .@i++) {
+			getunitdata .@gid[.@i], .@foe;
+			if (distance(@skillx, @skilly, .@foe[UMOB_X], .@foe[UMOB_Y]) > 4) {
+				uniquecastpos @skillused, @skilllevel, .@foe[UMOB_X], .@foe[UMOB_Y];
+				.@left--;
+			}
+		}
+		break;
+	case 61703:	// Cloak of Falling Quills
+		if (@uniquecast || !@skillcast)
+			break;
+		@quills = gettimetick(0) + 2000;
+		break;
+	case 61704:	// Unfinished Sonata
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61704);
+		if (++@n61704 >= 3) {
+			@n61704 = 0;
+			callfunc "F_UniqueAreaCast", "TR_SOUNDBLEND", 5,
+				@skillx, @skilly, 4, 4 + 4 * .@up, 0;
+		}
+		break;
+	case 61705:	// Encore Ribbon
+		if (@uniquecast || !@skillcast)
+			break;
+		if (getarg(1) == 1)
+			@roses = 2 + callfunc("F_UniqueStep", 61705);
+		else if (@roses) {
+			@roses--;
+			uniquecast "TR_RHYTHMSHOOTING", max(1, getskilllv("TR_RHYTHMSHOOTING")), @skilltarget;
+		}
+		break;
+	case 61706:	// Footnote Slippers
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61706);
+		if (gettimetick(0) >= @footnote) {
+			@footnote = gettimetick(0) + 4000 - 2000 * .@up;
+			uniquecast "CD_DILECTIO_HEAL", 5, getcharid(3);
+		}
+		break;
+	case 61707:	// Circlet of the First Letter
+		if (@uniquecast || !@skillcast)
+			break;
+		@brandgid = @skilltarget;
+		getmapxy(@brandmap$, .@x, .@y);
+		@brandx = @skillx;
+		@brandy = @skilly;
+		deltimer "Uniques::OnBrand";
+		addtimer 400, "Uniques::OnBrand";
+		break;
+	case 61708:	// Landing Boots
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61708);
+		if (gettimetick(0) >= @landing) {
+			@landing = gettimetick(0) + 3000 - 2000 * .@up;
+			uniquecast "MT_AXE_STOMP", max(3, getskilllv("MT_AXE_STOMP")), getcharid(3);
+		}
+		break;
+	case 61709:	// Second Fuse
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61709);
+		if (++@n61709 >= 5 - .@up) {
+			@n61709 = 0;
+			uniquecast "BO_MYSTERY_POWDER", max(3, getskilllv("BO_MYSTERY_POWDER")), @skilltarget;
+		}
+		break;
+	case 61710:	// Blank Nameplate
+		if (@uniquecast || !@skillcast)
+			break;
+		@nameplate = gettimetick(0) + 2000;
+		break;
+	case 61711:	// Coat of Cut Corners
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61711);
+		if (++@n61711 >= 4 - .@up) {
+			@n61711 = 0;
+			uniquecast "ABC_CHAIN_REACTION_SHOT", 5, @skilltarget;
+		}
+		break;
+	case 61712:	// Second-Draft Sandals
+		if (@uniquecast || !@skillcast)
+			break;
+		getmapxy(@redraftmap$, .@x, .@y);
+		@redraftx = @skillx;
+		@redrafty = @skilly;
+		deltimer "Uniques::OnRedraft";
+		addtimer 400, "Uniques::OnRedraft";
+		break;
+	case 61713:	// Dragon in the Margin
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61713);
+		if (++@n61713 >= 4 - .@up) {
+			@n61713 = 0;
+			uniquecast "SS_ANKOKURYUUAKUMU", 1, getcharid(3);
+		}
+		break;
+	case 61714:	// Exclamation Point
+		if (@uniquecast || !@skillcast)
+			break;
+		@loud = gettimetick(0) + 2000;
+		break;
+	case 61715:	// Crown of Unnamed Stars
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61715);
+		if (++@n61715 >= 5 - .@up && gettimetick(0) >= @cannon) {
+			@n61715 = 0;
+			@cannon = gettimetick(0) + 2000;
+			uniquecast "SKE_TWINKLING_GALAXY", 5, getcharid(3);
+			getmapxy(@galaxymap$, .@x, .@y);
+			@galaxyx = @skillx;
+			@galaxyy = @skilly;
+			deltimer "Uniques::OnGalaxy";
+			addtimer 1900, "Uniques::OnGalaxy";
+		}
+		break;
+	case 61716:	// Inkwash Stole
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61716);
+		if (gettimetick(0) >= @inkwash) {
+			@inkwash = gettimetick(0) + 2000;
+			uniquecast "SOA_TALISMAN_OF_WHITE_TIGER", 3 + 2 * .@up, getcharid(3);
+		}
+		break;
+	case 61717:	// Cloak of Borrowed Pages
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61717);
+		if (++@n61717 >= 3) {
+			@n61717 = 0;
+			setarray .@page$, "HN_DOUBLEBOWLINGBASH", "HN_SPIRAL_PIERCE_MAX", "HN_SHIELD_CHAIN_RUSH";
+			uniquecast .@page$[@page], 5 + 5 * .@up, @skilltarget;
+			@page = (@page + 1) % 3;
+		}
+		break;
+	case 61718:	// Tiger-Eared Hood
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61718);
+		if (++@n61718 >= 4 - .@up) {
+			@n61718 = 0;
+			uniquecast "SH_HOWLING_OF_CHUL_HO", 5, getcharid(3);
+		}
+		break;
+	case 61719:	// Stitchbeak's Thimble
+		if (@uniquecast)
+			break;
+		if (Hp * 2 < MaxHp && gettimetick(2) >= @thimble) {
+			@thimble = gettimetick(2) + 20;
+			@stitches = 5;
+			addtimer 1000, "Uniques::OnStitch";
+			showscript "Stitched up!", getcharid(3), SELF;
+		}
+		break;
+	case 61720:	// Cloak of Two Evenings
+		if (@uniquecast || !@skillcast)
+			break;
+		if (getunittype(@skilltarget) != BL_MOB)
+			break;
+		.@up = callfunc("F_UniqueStep", 61720);
+		if (++@n61720 >= 6 - .@up) {
+			@n61720 = 0;
+			uniquecast @skillused, @skilllevel, @skilltarget;
+		}
+		break;
+	case 61722:	// The Fair Copy
+		if (@uniquecast || !@skillcast)
+			break;
+		// Blessing yourself isn't writing. A ground skill has no target, and getunittype(0) would be the wearer's type.
+		if (@skilltarget && getunittype(@skilltarget) == BL_PC)
+			break;
+		if (@skillused != @fairskill) {
+			@fairskill = @skillused;
+			@faircopies = 0;
+		}
+		if (@faircopies < 5 + 2 * callfunc("F_UniqueStep", 61722)) {
+			@faircopies++;	// this use's damage is already worked out, so it's the next one that gains
+			if (@faircopies > 1)
+				showscript "Draft " + @faircopies, getcharid(3), SELF;
+			recalculatestat;
+		}
+		break;
+	case 61723:	// The Last Bite
+		if (@uniquecast)
+			break;
+		if (getunittype(@hittarget) != BL_MOB)
+			break;
+		getunitdata @hittarget, .@foe;
+		if (.@foe[UMOB_HP] > 0 && !.@foe[UMOB_DMGIMMUNE] && !(.@foe[UMOB_MODE] & MD_STATUSIMMUNE)
+			&& .@foe[UMOB_HP] < .@foe[UMOB_MAXHP] / 100 * (10 + 5 * callfunc("F_UniqueStep", 61723)))
+			unitdamage @hittarget, .@foe[UMOB_HP];
 		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)

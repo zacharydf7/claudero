@@ -93,11 +93,32 @@ FIXED_SKY = {
 }
 
 
+# A Tier 7 unique's: 10% over what re-forging a Tier 6 one to Selvage makes of the above.
+FIXED_UNMADE = {
+    'weapon': (39, 31, ('ATK +190', 'bonus bBaseAtk,190;')),
+    'staff': (39, 31, ('MATK +190', 'bonus bMatk,190;')),
+    'head': (31, 24, ('Max HP +2400, Max SP +390', 'bonus bMaxHP,2400; bonus bMaxSP,390;')),
+    'garment': (31, 24, ('Max HP +2400, FLEE +48', 'bonus bMaxHP,2400; bonus bFlee,48;')),
+    'shoes': (31, 24, ('Max HP +3100, movement speed +10%', 'bonus bMaxHP,3100; bonus bSpeedRate,10;')),
+    'accessory': (39, 31, ('Max HP +2400', 'bonus bMaxHP,2400;')),
+}
+
+
 def fixed(slot, first, second, tier=5):
     """An endgame unique's fixed bonuses, as effects: its two stats, then its slot's."""
-    a, b, rest = (FIXED_SKY if tier == 6 else FIXED)[slot]
+    a, b, rest = {5: FIXED, 6: FIXED_SKY, 7: FIXED_UNMADE}[tier][slot]
     return [('%s +%d, %s +%d' % (first, a, second, b), 'bonus b%s,%d; bonus b%s,%d;'
              % (first.capitalize(), a, second.capitalize(), b)), rest]
+
+
+def unmade(slot, first, second, trait):
+    """A Tier 7 class unique's fixed bonuses: fixed()'s and the fourth classes' trait its skill grows with."""
+    return fixed(slot, first, second, 7) + [('%s +10' % trait, 'bonus b%s,10;' % trait.capitalize())]
+
+
+def stronger(percent, *skills):
+    """Item script lines raising the skills' damage by percent."""
+    return ' '.join('bonus2 bSkillAtk,"%s",%d;' % (skill, percent) for skill in skills)
 
 
 def step(item):
@@ -155,6 +176,16 @@ ENSEMBLES = ['BD_LULLABY', 'BD_RICHMANKIM', 'BD_ETERNALCHAOS', 'BD_DRUMBATTLEFIE
 
 # The Super Novice's borrowed attacks that Jack-of-All Charm chains.
 JACK = ['RG_BACKSTAP', 'MC_MAMMONITE', 'CR_HOLYCROSS']
+
+# The fourth classes' skills that a Tier 7 unique takes together: the Arch Mage's four colors, the Elemental Master's
+# five storms, the Inquisitor's third blows, the ninjas' cannons, the Sky Emperor's sun and moon, and what the Hyper
+# Novice has borrowed.
+QUILL = ['AG_ROCK_DOWN', 'AG_STORM_CANNON', 'AG_CRIMSON_ARROW', 'AG_FROZEN_SLASH']
+WET_INK = ['EM_DIAMOND_STORM', 'EM_LIGHTNING_LAND', 'EM_VENOM_SWAMP', 'EM_CONFLAGRATION', 'EM_TERRA_DRIVE']
+BRANDED = ['IQ_THIRD_PUNISH', 'IQ_THIRD_FLAME_BOMB', 'IQ_THIRD_CONSECRATION']
+CANNONS = ['SS_SEKIENHOU', 'SS_REIKETSUHOU', 'SS_RAIDENPOU', 'SS_KINRYUUHOU']
+SKY = ['SKE_NOON_BLAST', 'SKE_SUNSET_BLAST', 'SKE_MIDNIGHT_KICK', 'SKE_DAWN_BREAK']
+PAGES = ['HN_DOUBLEBOWLINGBASH', 'HN_SPIRAL_PIERCE_MAX', 'HN_SHIELD_CHAIN_RUSH']
 
 
 def on_skills(skills):
@@ -5892,6 +5923,263 @@ for (.@i = 0; .@i < .@n; .@i++)
          'this works again. Bosses always notice', 'bonus bUnnoticed,5;'),
         (None, 'if (getrefine() >= 15) bonus bUnnoticed,2;'),
     ], step='2 seconds', exclusive=True, look=2107),
+    # The Unmade's (Tier 7): one for each fourth class, around two of the skills it only learns after level 200. Free
+    # casts give no AP, so none of them fills the bar by itself.
+    Unique(61699, 'Struck-Through Blade', 1163, 200, ['DK_STORMSLASH', 'DK_MADNESS_CRUSHER'],
+           'The first two lines were only practice.', unmade('weapon', 'STR', 'VIT', 'POW') + [
+        ('Storm Slash damage +60%', stronger(60, 'DK_STORMSLASH')),
+        ('Every 3rd Storm Slash brings Madness Crusher down on its target at your level (at least Lv 3)',
+         on_skills(['DK_STORMSLASH'])),
+    ], step='every 2nd', event=every(61699, 3, 2, 'uniquecast "DK_MADNESS_CRUSHER", %s, @skilltarget;'
+                                     % lv('DK_MADNESS_CRUSHER', 3))),
+    Unique(61700, 'Full Stop', 1408, 200, ['IG_IMPERIAL_CROSS', 'IG_GRAND_JUDGEMENT'],
+           'Nobody has ever gone on after it.', unmade('weapon', 'STR', 'VIT', 'POW') + [
+        ('Imperial Cross damage +60%', stronger(60, 'IG_IMPERIAL_CROSS')),
+        ('Every 5th Imperial Cross ends in Grand Judgement Lv 5, with its Spear Scar, for no AP',
+         on_skills(['IG_IMPERIAL_CROSS'])),
+    ], step='Grand Judgement Lv 10', event=every(61700, 5, 5,
+                                                 'uniquecast "IG_GRAND_JUDGEMENT", 5 + 5 * .@up, @skilltarget;')),
+    Unique(61701, 'Four-Color Quill', 1473, 200, QUILL,
+           'It writes in red, green, blue and brown, and sulks if you ask for the same one twice.',
+           unmade('staff', 'INT', 'DEX', 'SPL') + [
+        ('Rock Down, Storm Cannon, Crimson Arrow and Frozen Slash damage +50%', stronger(50, *QUILL)),
+        ('Each of the four casts 50% faster, fixed cast time included, unless it was the last of them you cast',
+         '.@faster = getrefine() >= 15 ? -70 : -50;\n' + '\n'.join(
+             'if (@quill != %d) { bonus2 bVariableCastrate,"%s",.@faster; bonus2 bFixedCastrate,"%s",.@faster; }\n'
+             'autobonus3 "{}",1000,1,"%s",EVENT:%d;' % (i, skill, skill, skill, i) for i, skill in enumerate(QUILL, 1))),
+    ], step='70% faster', event='''if (@quill != getarg(1)) {
+	@quill = getarg(1);
+	recalculatestat;
+}'''),
+    Unique(61702, 'Halo of Wet Ink', 2235, 200, WET_INK,
+           'Mind your sleeves. It gets on everything.', unmade('head', 'INT', 'DEX', 'SPL') + [
+        ('Diamond Storm, Lightning Land, Venom Swamp, Conflagration and Terra Drive damage +60%',
+         stronger(60, *WET_INK)),
+        ('Each of the five also comes down on a monster that is 5 to 9 cells away from where you cast it',
+         on_skills(WET_INK)),
+    ], step='on 2 monsters', event='''.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 9, 30, 0, .@gid);
+.@left = 1 + callfunc("F_UniqueStep", 61702);
+for (.@i = 0; .@i < .@n && .@left; .@i++) {
+	getunitdata .@gid[.@i], .@foe;
+	if (distance(@skillx, @skilly, .@foe[UMOB_X], .@foe[UMOB_Y]) > 4) {
+		uniquecastpos @skillused, @skilllevel, .@foe[UMOB_X], .@foe[UMOB_Y];
+		.@left--;
+	}
+}'''),
+    Unique(61703, 'Cloak of Falling Quills', 2503, 200, ['WH_HAWKRUSH'],
+           'Some of them are still looking for their bird.', unmade('garment', 'DEX', 'AGI', 'CON') + [
+        ('Hawk Rush damage +80%', stronger(80, 'WH_HAWKRUSH')),
+        ('When you kill a monster within 2 seconds of a Hawk Rush, the hawk goes for another within 7 cells of it, up to '
+         'once a second', on_skills(['WH_HAWKRUSH'])),
+    ], step='for 2 others', event='@quills = gettimetick(0) + 2000;', kill='''.@now = gettimetick(0);
+if (.@now < @quills && .@now >= @quillrest) {
+	@quillrest = .@now + 1000;
+	callfunc "F_UniqueAreaCast", "WH_HAWKRUSH", %s, .@x, .@y, 7,
+		1 + callfunc("F_UniqueStep", 61703), 0;
+}''' % lv('WH_HAWKRUSH')),
+    Unique(61704, 'Unfinished Sonata', 1907, 200, ['TR_RHYTHMSHOOTING', 'TR_SOUNDBLEND'],
+           'The last page is missing. It keeps trying other ones.', unmade('weapon', 'DEX', 'AGI', 'CON') + [
+        ('Rhythm Shooting damage +80%', stronger(80, 'TR_RHYTHMSHOOTING')),
+        ('Every 3rd Rhythm Shooting leaves Sound Blend Lv 5 on up to 4 monsters within 4 cells of its target',
+         on_skills(['TR_RHYTHMSHOOTING'])),
+    ], step='up to 8 monsters', event=every(61704, 3, 3, area('TR_SOUNDBLEND', 5, 4, '4 + 4 * .@up', 0))),
+    Unique(61705, 'Encore Ribbon', 1957, 200, ['TR_ROSEBLOSSOM', 'TR_RHYTHMSHOOTING'],
+           'They threw roses. She threw them back.', unmade('weapon', 'DEX', 'AGI', 'CON') + [
+        ('Rose Blossom and Rhythm Shooting damage +80%', stronger(80, 'TR_ROSEBLOSSOM', 'TR_RHYTHMSHOOTING')),
+        ('After each Rose Blossom, your next 2 Rhythm Shootings strike twice',
+         'autobonus3 "{}",1000,1,"TR_ROSEBLOSSOM",EVENT:1;\nautobonus3 "{}",1000,1,"TR_RHYTHMSHOOTING",EVENT:2;'),
+    ], step='your next 3', event='''if (getarg(1) == 1)
+	@roses = 2 + callfunc("F_UniqueStep", 61705);
+else if (@roses) {
+	@roses--;
+	uniquecast "TR_RHYTHMSHOOTING", %s, @skilltarget;
+}''' % lv('TR_RHYTHMSHOOTING')),
+    Unique(61706, 'Footnote Slippers', 2403, 200, ['CD_ARBITRIUM', 'CD_FRAMEN', 'CD_DILECTIO_HEAL'],
+           'See below.', unmade('shoes', 'INT', 'DEX', 'SPL') + [
+        ('Arbitrium and Framen damage +100%', stronger(100, 'CD_ARBITRIUM', 'CD_FRAMEN')),
+        ('Arbitrium and Framen also heal you and the party members within 3 cells of you with Dilectio Heal Lv 5, once '
+         'every 4 seconds', on_skills(['CD_ARBITRIUM', 'CD_FRAMEN'])),
+    ], step='once every 2 seconds', event=ground(61706, 'footnote', 4, 2,
+                                                 'uniquecast "CD_DILECTIO_HEAL", 5, getcharid(3);')),
+    Unique(61707, 'Circlet of the First Letter', 2220, 200, BRANDED, 'Everything it touches gets a capital.',
+           unmade('head', 'STR', 'VIT', 'POW') + [
+        ('Third Punish, Third Flame Bomb and Third Consecration damage +80%', stronger(80, *BRANDED)),
+        ('Each of the three leaves the First Brand on up to 5 other monsters within 3 cells of its target, so your next '
+         'combo can start at the second blow', on_skills(BRANDED)),
+    ], step='the Second Brand, so it can start at the third',
+        # After the skill's own strike, which takes the brands off everything within the same 3 cells. Farther out, a First
+        # Brand could take the place of a Second one.
+        event='@brandgid = @skilltarget;\n' + later('brand', 'OnBrand', 400),
+        labels=echo("Circlet of the First Letter: the brands, once the blow has landed.", 'OnBrand', 61707, 'brand', '''{
+			.@sc = callfunc("F_UniqueStep", 61707) ? SC_SECOND_BRAND : SC_FIRST_BRAND;
+			.@n = callfunc("F_UniqueFoes", @brandx, @brandy, 3, 5, 0, .@gid, @brandgid);
+			for (.@i = 0; .@i < .@n; .@i++)
+				sc_start .@sc, 10000, 5, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .@gid[.@i];
+		}'''), look=2232),
+    Unique(61708, 'Landing Boots', 2405, 200, ['MT_RUSH_STRIKE', 'MT_AXE_STOMP'],
+           'They have never once come down quietly.', unmade('shoes', 'STR', 'DEX', 'POW') + [
+        ('Rush Strike damage +60%, Axe Stomp damage +120%',
+         stronger(60, 'MT_RUSH_STRIKE') + ' ' + stronger(120, 'MT_AXE_STOMP')),
+        ('Rush Strike lands with Axe Stomp at your level (at least Lv 3), once every 3 seconds',
+         on_skills(['MT_RUSH_STRIKE'])),
+    ], step='once a second', event=ground(61708, 'landing', 3, 1, 'uniquecast "MT_AXE_STOMP", %s, getcharid(3);'
+                                          % lv('MT_AXE_STOMP', 3))),
+    Unique(61709, 'Second Fuse', 2611, 200, ['BO_DUST_EXPLOSION', 'BO_MYSTERY_POWDER'],
+           'The first one is so you look the other way.', unmade('accessory', 'STR', 'DEX', 'POW') + [
+        ('Dust Explosion damage +120%', stronger(120, 'BO_DUST_EXPLOSION')),
+        ('Every 5th Dust Explosion sets off Mystery Powder at your level (at least Lv 3)',
+         on_skills(['BO_DUST_EXPLOSION'])),
+    ], step='every 4th', event=every(61709, 5, 4, 'uniquecast "BO_MYSTERY_POWDER", %s, @skilltarget;'
+                                     % lv('BO_MYSTERY_POWDER', 3)), look=2602),
+    Unique(61710, 'Blank Nameplate', 2611, 200, ['SHC_SHADOW_STAB', 'SHC_SHADOW_EXCEED'],
+           'Nobody has written you down yet.', unmade('accessory', 'STR', 'AGI', 'POW') + [
+        ('Shadow Stab damage +40%', stronger(40, 'SHC_SHADOW_STAB')),
+        ('When you kill a monster within 2 seconds of a Shadow Stab, you get 5 AP, and Shadow Exceed lasts 3 seconds '
+         'longer', on_skills(['SHC_SHADOW_STAB'])),
+    ], step='8 AP and 5 seconds', event='@nameplate = gettimetick(0) + 2000;', kill='''if (gettimetick(0) < @nameplate) {
+	.@up = callfunc("F_UniqueStep", 61710);
+	healap 5 + 3 * .@up;
+	.@left = getstatus(SC_SHADOW_EXCEED, 5);
+	if (.@left > 0) {
+		.@left += 3000 + 2000 * .@up;
+		sc_start SC_SHADOW_EXCEED, min(300000, .@left + 0), getstatus(SC_SHADOW_EXCEED, 1);
+	}
+}''', look=2605),
+    Unique(61711, 'Coat of Cut Corners', 2503, 200, ['ABC_DEFT_STAB', 'ABC_FRENZY_SHOT', 'ABC_CHAIN_REACTION_SHOT'],
+           'It was finished in an afternoon. It shows.', unmade('garment', 'DEX', 'STR', 'CON') + [
+        ('Deft Stab and Frenzy Shot damage +80%', stronger(80, 'ABC_DEFT_STAB', 'ABC_FRENZY_SHOT')),
+        ('Every 4th of them goes on as Chain Reaction Shot Lv 5, whatever weapon you hold',
+         on_skills(['ABC_DEFT_STAB', 'ABC_FRENZY_SHOT'])),
+    ], step='every 3rd', event=every(61711, 4, 3, 'uniquecast "ABC_CHAIN_REACTION_SHOT", 5, @skilltarget;')),
+    Unique(61712, 'Second-Draft Sandals', 2401, 200, ['SS_KAGEGISSEN', 'SS_KAGEGARI'],
+           'The left one is a copy of the right one. It is a little better.', unmade('shoes', 'STR', 'AGI', 'POW') + [
+        ('Shadow Flash damage +50%', stronger(50, 'SS_KAGEGISSEN')),
+        ('A moment after each Shadow Flash, your shadow does it again to a monster within 3 cells of where it landed',
+         on_skills(['SS_KAGEGISSEN'])),
+    ], step='it also leaves a Shadow Hunting there',
+        # Sooner than its 500 ms cooldown is up, or the next one would start the timer over.
+        event=later('redraft', 'OnRedraft', 400),
+        labels=echo('Second-Draft Sandals: the shadow has a go.', 'OnRedraft', 61712, 'redraft', '''{
+			.@gid = callfunc("F_UniqueNearest", @redraftx, @redrafty, 3, 0, 0);
+			if (.@gid)
+				uniquecast "SS_KAGEGISSEN", %s, .@gid;
+			if (callfunc("F_UniqueStep", 61712))
+				uniquecastpos "SS_KAGEGARI", %s, @redraftx, @redrafty;
+		}''' % (lv('SS_KAGEGISSEN'), lv('SS_KAGEGARI', 5)))),
+    Unique(61713, 'Dragon in the Margin', 2235, 200, CANNONS + ['SS_ANKOKURYUUAKUMU'],
+           'Somebody drew it when they were bored. It has been bored ever since.', unmade('head', 'INT', 'DEX', 'SPL') + [
+        ('Red Flame Cannon, Cold Blooded Cannon, Thundering Cannon and Golden Dragon Cannon damage +80%',
+         stronger(80, *CANNONS)),
+        ('Every 4th of them wakes Dark Dragon - Nightmare around you, for no AP', on_skills(CANNONS)),
+    ], step='every 3rd', event=every(61713, 4, 3, 'uniquecast "SS_ANKOKURYUUAKUMU", 1, getcharid(3);'), look=2234),
+    Unique(61714, 'Exclamation Point', 13150, 200, ['NW_ONLY_ONE_BULLET'],
+           'Said once. Loudly.', unmade('weapon', 'DEX', 'AGI', 'CON') + [
+        ('Only One Bullet damage +150%', stronger(150, 'NW_ONLY_ONE_BULLET')),
+        ('When you kill a monster within 2 seconds of an Only One Bullet, the skill has no cast time or after-cast '
+         'delay for 3 seconds', on_skills(['NW_ONLY_ONE_BULLET'])),
+    ], step='for 5 seconds', event='@loud = gettimetick(0) + 2000;', kill='''if (gettimetick(0) < @loud)
+	bonus_script "{ bonus2 bVariableCastrate,\\"NW_ONLY_ONE_BULLET\\",-100; "
+		+ "bonus2 bFixedCastrate,\\"NW_ONLY_ONE_BULLET\\",-100; bonus2 bSkillDelay,\\"NW_ONLY_ONE_BULLET\\",-500; }",
+		3 + 2 * callfunc("F_UniqueStep", 61714), 1|8|1024, 1;'''),
+    Unique(61715, 'Crown of Unnamed Stars', 2235, 200, SKY + ['SKE_TWINKLING_GALAXY', 'SKE_STAR_CANNON'],
+           'There were more of them than there were names.', unmade('head', 'STR', 'AGI', 'POW') + [
+        ('Noon Blast, Sunset Blast, Midnight Kick and Dawn Break damage +80%', stronger(80, *SKY)),
+        ('Every 5th of them opens a Twinkling Galaxy Lv 5 around you, and 2 seconds later fires Star Cannon Lv 5 '
+         'into it if you are still inside', on_skills(SKY)),
+    ], step='every 4th', event=every(61715, 5, 4, '@cannon = gettimetick(0) + 2000;\n'
+                                     'uniquecast "SKE_TWINKLING_GALAXY", 5, getcharid(3);\n'
+                                     + later('galaxy', 'OnGalaxy', 1900),
+                                     # Not before the last Galaxy's cannon, or a fast attacker would keep putting it off.
+                                     'gettimetick(0) >= @cannon'),
+        # Star Cannon ends the Galaxy it's fired into, so that one gets half of its hits in first.
+        labels=echo('Crown of Unnamed Stars: the cannon goes off.', 'OnGalaxy', 61715, 'galaxy',
+                    'uniquecast "SKE_STAR_CANNON", 5, getcharid(3);'), look=2229),
+    Unique(61716, 'Inkwash Stole', 2503, 200, ['SOA_TALISMAN_OF_BLUE_DRAGON', 'SOA_TALISMAN_OF_WHITE_TIGER'],
+           "Blue first. White while it's wet.", unmade('garment', 'INT', 'DEX', 'SPL') + [
+        ('Talisman of Blue Dragon damage +100%, and it casts 50% faster, fixed cast time included',
+         stronger(100, 'SOA_TALISMAN_OF_BLUE_DRAGON') + ' bonus2 bVariableCastrate,"SOA_TALISMAN_OF_BLUE_DRAGON",-50; '
+         'bonus2 bFixedCastrate,"SOA_TALISMAN_OF_BLUE_DRAGON",-50;'),
+        ('Talisman of Blue Dragon is followed by Talisman of White Tiger Lv 3 around you, once every 2 seconds',
+         on_skills(['SOA_TALISMAN_OF_BLUE_DRAGON'])),
+    ], step='Talisman of White Tiger Lv 5', event=ground(
+        61716, 'inkwash', 2, 2, 'uniquecast "SOA_TALISMAN_OF_WHITE_TIGER", 3 + 2 * .@up, getcharid(3);')),
+    Unique(61717, 'Cloak of Borrowed Pages', 2501, 200, ['HN_MEGA_SONIC_BLOW'] + PAGES,
+           'You mean to give them back.', unmade('garment', 'STR', 'AGI', 'POW') + [
+        ('Mega Sonic Blow damage +80%', stronger(80, 'HN_MEGA_SONIC_BLOW')),
+        ('Every 3rd Mega Sonic Blow reads out another page: Double Bowling Bash, Spiral Pierce Max and Shield Chain Rush '
+         'take turns, at Lv 5', on_skills(['HN_MEGA_SONIC_BLOW'])),
+    ], step='at Lv 10', event=every(61717, 3, 3, '''setarray .@page$, %s;
+uniquecast .@page$[@page], 5 + 5 * .@up, @skilltarget;
+@page = (@page + 1) %% 3;''' % ', '.join('"%s"' % skill for skill in PAGES))),
+    Unique(61718, 'Tiger-Eared Hood', 2220, 200, ['SH_CHUL_HO_SONIC_CLAW', 'SH_HOWLING_OF_CHUL_HO'],
+           'It does the roaring for you.', unmade('head', 'STR', 'AGI', 'POW') + [
+        ('Chulho Sonic Claw damage +60%, Howling of Chulho damage +120%',
+         stronger(60, 'SH_CHUL_HO_SONIC_CLAW') + ' ' + stronger(120, 'SH_HOWLING_OF_CHUL_HO')),
+        ('Every 4th Chulho Sonic Claw, the tiger howls around you: Howling of Chulho Lv 5',
+         on_skills(['SH_CHUL_HO_SONIC_CLAW'])),
+    ], step='every 3rd', event=every(61718, 4, 3, 'uniquecast "SH_HOWLING_OF_CHUL_HO", 5, getcharid(3);'), look=2224),
+    # The Unmade's bosses carry their own.
+    Unique(61719, "Stitchbeak's Thimble", 2101, 200, [], 'It has a dent for every needle.', [
+        ('All stats +13, ATK +13%, MATK +13%', 'bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;'),
+        ('When a hit leaves you with less than half of your HP, the thread catches: 25% of Max HP comes back over 5 '
+         'seconds, once every 20 seconds', 'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+        ('Max HP +3100, MDEF +24', 'bonus bMaxHP,3100; bonus bMdef,24;'),
+    ], step='40% of Max HP', event='''if (Hp * 2 < MaxHp && gettimetick(2) >= @thimble) {
+	@thimble = gettimetick(2) + 20;
+	@stitches = 5;
+	addtimer 1000, "Uniques::OnStitch";
+	showscript "Stitched up!", getcharid(3), SELF;
+}''', labels='''// Stitchbeak's Thimble: a second of its healing. A bRegenPercentHP would start its second over at each hit taken.
+OnStitch:
+	if (isdead() || !isequipped(61719))
+		end;
+	percentheal 5 + 3 * callfunc("F_UniqueStep", 61719), 0;
+	specialeffect2 EF_HEAL2;
+	if (--@stitches > 0)
+		addtimer 1000, "Uniques::OnStitch";
+	end;''', exclusive=True),
+    Unique(61720, 'Cloak of Two Evenings', 2503, 200, [], 'One for each of him.', [
+        ('All stats +13, ATK +13%, MATK +13%', 'bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;'),
+        ('Every 6th skill you aim at a monster, your other self uses too, for no SP or AP',
+         'autobonus3 "{}",1000,1,0,EVENT;'),
+    ], step='every 5th', event='''if (getunittype(@skilltarget) != BL_MOB)
+	break;
+''' + every(61720, 6, 5, 'uniquecast @skillused, @skilllevel, @skilltarget;'), jobs='all', exclusive=True, look=2501),
+    Unique(61721, "Overseer's Whistle", 2611, 200, [], 'Everybody has heard it start. Nobody has ever heard it stop.', [
+        ('All stats +13, ATK +13%, MATK +13%', 'bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;'),
+        ('Each kill puts you on overtime: after-cast delay -2% and cast time -2% for 10 seconds, stacking up to 5 times',
+         'bonus bDelayrate,-2*@charge61721; bonus bVariableCastrate,-2*@charge61721;'),
+    ], step='up to 7 times',
+        kill='callfunc "F_UniqueCharge", 61721, 5 + 2 * callfunc("F_UniqueStep", 61721), 10, "Overtime";',
+        exclusive=True, look=2603),
+    Unique(61722, 'The Fair Copy', 2235, 200, [], 'By now, every line of it is yours.', [
+        ('All stats +13, ATK +13%, MATK +13%', 'bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;'),
+        ('Use the same skill again, and it does 8% more damage each time, up to 40%. Another skill starts a new page',
+         'autobonus3 "{}",1000,1,0,EVENT;'),
+        (None, 'if (@faircopies) bonus2 bSkillAtk,@fairskill,8*@faircopies;'),
+    ], step='up to 56%', event='''// Blessing yourself isn't writing. A ground skill has no target, and getunittype(0) would be the wearer's type.
+if (@skilltarget && getunittype(@skilltarget) == BL_PC)
+	break;
+if (@skillused != @fairskill) {
+	@fairskill = @skillused;
+	@faircopies = 0;
+}
+if (@faircopies < 5 + 2 * callfunc("F_UniqueStep", 61722)) {
+	@faircopies++;	// this use's damage is already worked out, so it's the next one that gains
+	if (@faircopies > 1)
+		showscript "Draft " + @faircopies, getcharid(3), SELF;
+	recalculatestat;
+}''', jobs='all', exclusive=True, look=2234),
+    Unique(61723, 'The Last Bite', 2611, 200, [], 'There is always room for it.', [
+        ('All stats +13, ATK +13%, MATK +13%', 'bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;'),
+        ('What you hit is swallowed whole once it has less than 10% of its HP left. Bosses are too big',
+         'autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+    ], step='15% of its HP', event='''if (getunittype(@hittarget) != BL_MOB)
+	break;
+getunitdata @hittarget, .@foe;
+if (.@foe[UMOB_HP] > 0 && !.@foe[UMOB_DMGIMMUNE] && !(.@foe[UMOB_MODE] & MD_STATUSIMMUNE)
+	&& .@foe[UMOB_HP] < .@foe[UMOB_MAXHP] / 100 * (10 + 5 * callfunc("F_UniqueStep", 61723)))
+	unitdamage @hittarget, .@foe[UMOB_HP];''', exclusive=True, look=2607),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -6164,6 +6452,24 @@ TARGETS = {
     'Soul_Reaper': ['SP_SPA', 'SL_SMA', 'SP_CURSEEXPLOSION', 'SP_SWHOO', 'SP_SHA'],
     'Super_Novice': ['RG_BACKSTAP', 'MC_MAMMONITE', 'CR_HOLYCROSS', 'HW_MAGICCRASHER'],
     'Summoner': ['SU_PICKYPECK', 'SU_LUNATICCARROTBEAT', 'SU_SCRATCH', 'SU_CN_METEOR', 'SU_SV_STEMSPEAR'],
+    'Dragon_Knight': ['DK_STORMSLASH', 'DK_MADNESS_CRUSHER'],
+    'Imperial_Guard': ['IG_IMPERIAL_CROSS', 'IG_GRAND_JUDGEMENT'],
+    'Arch_Mage': QUILL,
+    'Elemental_Master': WET_INK,
+    'Windhawk': ['WH_HAWKRUSH'],
+    'Troubadour_and_Trouvere': ['TR_RHYTHMSHOOTING', 'TR_SOUNDBLEND', 'TR_ROSEBLOSSOM'],
+    'Cardinal': ['CD_ARBITRIUM', 'CD_FRAMEN', 'CD_DILECTIO_HEAL'],
+    'Inquisitor': BRANDED,
+    'Meister': ['MT_RUSH_STRIKE', 'MT_AXE_STOMP'],
+    'Biolo': ['BO_DUST_EXPLOSION', 'BO_MYSTERY_POWDER'],
+    'Shadow_Cross': ['SHC_SHADOW_STAB', 'SHC_SHADOW_EXCEED'],
+    'Abyss_Chaser': ['ABC_DEFT_STAB', 'ABC_FRENZY_SHOT', 'ABC_CHAIN_REACTION_SHOT'],
+    'Shinkiro_and_Shiranui': ['SS_KAGEGISSEN', 'SS_KAGEGARI', *CANNONS, 'SS_ANKOKURYUUAKUMU'],
+    'Night_Watch': ['NW_ONLY_ONE_BULLET'],
+    'Sky_Emperor': [*SKY, 'SKE_TWINKLING_GALAXY', 'SKE_STAR_CANNON'],
+    'Soul_Ascetic': ['SOA_TALISMAN_OF_BLUE_DRAGON', 'SOA_TALISMAN_OF_WHITE_TIGER'],
+    'Hyper_Novice': ['HN_MEGA_SONIC_BLOW', *PAGES],
+    'Spirit_Handler': ['SH_CHUL_HO_SONIC_CLAW', 'SH_HOWLING_OF_CHUL_HO'],
 }
 
 

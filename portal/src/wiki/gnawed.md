@@ -133,7 +133,8 @@ floor as well: any spot in the hall will take a bulb.
 It hardens every 15 seconds against whichever has hurt it more, weapons or magic, like the Unmade's other bosses. It never leaves its hall, and you
 can't hurt it while nobody's in there. If everybody leaves or dies, it heals after a minute, the floor comes back, and it starts over.
 
-It always drops a Chipped Tooth. That's for the Hatter in Selvage, or put it down at the stall there, at 69, 88, for 6 Selvage Tempering Stones.
+It always drops a Chipped Tooth, and sometimes The Last Bite, a unique accessory.
+The tooth is for the Hatter in Selvage, or put it down at the stall there, at 69, 88, for 6 Selvage Tempering Stones.
 For 40 Root Bulbs, its gravestone calls it back.
 
 ## What's hidden here

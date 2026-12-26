@@ -171,7 +171,9 @@ contradicts it, and then the decision rules pick the change.
   with the first band they can enter, since they start at level 200. Tier 6 (Empyrean, from level 170) starts with one
   for each third and expanded class, mostly for a skill its Tier 5 ones don't support, and the Forge's Heart adds a
   second (from level 185). When a tier gets a second wave, its roll doubles from the level that wave starts at, so the
-  first keeps dropping as often. Every one changes how its skill plays (goal 3). A unique's own damage bonus for a skill
+  first keeps dropping as often. Tier 7 (Unwritten, from level 200) starts with one for each fourth and expanded class,
+  and two for those with two weapons or two ways to play; most tie two of its fourth-class skills together, some through
+  AP. Every one changes how its skill plays (goal 3). A unique's own damage bonus for a skill
   stays under the band's cap even at +15, where it's 2.25 times as large, so every refine level counts: at most 180% at
   level 185. A weak skill that needs more gets extra strikes or a shorter cooldown.
 - **A unique tied to particular skills fits only the jobs that have them** (#204): those it strengthens or reacts to when
@@ -189,8 +191,9 @@ contradicts it, and then the decision rules pick the change.
 ### Gear growth
 
 - **Gear steps:** tiers stay as DESIGN.md sets them (tier 5 from level 100, tier 6 from 170). Each band is one step: the
-  acts are tiers 1 to 4, and each third-class band is a step inside tier 5 or 6, with slightly higher base stats and
-  affix ranges than the one before. A character's level still caps the step its gear uses (#183).
+  acts are tiers 1 to 4, and each later band is a step inside tier 5 or 6, with slightly higher base stats and affix
+  ranges than the one before. Uniques alone have a tier 7, from level 200, which starts at Selvage's step. A character's
+  level still caps the step its gear uses (#183).
 - **Re-forging:** the Artisan, and the portal, move an item up one step at a time, up to the highest band the character
   has opened. It works on rolled gear, Masterworks and endgame uniques, and on Act uniques only under the older-skills
   rule above. It costs that band's Tempering Stone, and half where the account already owns a higher-band item for the

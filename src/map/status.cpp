@@ -656,18 +656,18 @@ uint64 GearStepDatabase::parseBodyNode(const ryml::NodeRef& node) {
 
 GearStepDatabase gear_step_db;
 
-/// Custom: the gear step an endgame unique starts at (Emberfall's for Tier 5, Skyfall's for Tier 6), or 0 for any other
-/// item. F_FirstStep (npc/custom/bonuses.txt) follows it.
+/// Custom: the gear step an endgame unique starts at (Emberfall's for Tier 5, Skyfall's for Tier 6, Selvage's for Tier 7),
+/// or 0 for any other item. F_FirstStep (npc/custom/bonuses.txt) follows it.
 uint16 status_first_step(const item_data& data) {
 	t_itemid nameid = itemdb_original(&data);
 
 	if (nameid < 61000 || nameid >= 62000 || data.elv < 100)
 		return 0;
-	return data.elv >= 170 ? 5 : 1;
+	return data.elv >= 200 ? 7 : data.elv >= 170 ? 5 : 1;
 }
 
-/// Custom: an item's base ATK, MATK or DEF with what its gear step adds (gear_steps.yml). A Tier 6 unique gets only what
-/// the step adds past the one it starts at (F_StepStats, npc/custom/bonuses.txt).
+/// Custom: an item's base ATK, MATK or DEF with what its gear step adds (gear_steps.yml). A unique of Tier 6 or 7 gets only
+/// what the step adds past the one it starts at (F_StepStats, npc/custom/bonuses.txt).
 static int32 status_step_stat(const struct item& item, const item_data& data, int32 base) {
 	std::shared_ptr<s_gear_step> step = gear_step_db.find(item.enchantgrade);
 

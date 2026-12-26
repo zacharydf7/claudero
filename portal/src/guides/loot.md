@@ -117,7 +117,7 @@ need the same base level to wear it. Shadow gear sets go in the same slots, and 
 
 ## Uniques and set items
 
-Uniques come in six tiers. Each tier rolls once per kill, but only on monsters in its level range:
+Uniques come in seven tiers. Each tier rolls once per kill, but only on monsters in its level range:
 
 - **Tier 1, Wayfarer** (green): monsters of level 1 to 40, about one kill in 10,000.
 - **Tier 2, Veteran** (blue): monsters of level 30 to 60, about one kill in 12,500.
@@ -126,12 +126,15 @@ Uniques come in six tiers. Each tier rolls once per kill, but only on monsters i
 - **Tier 5, Celestial** (teal): monsters of level 105 and up, about one kill in 50,000. You need base level 105 to
   wear one.
 - **Tier 6, Empyrean** (rose): monsters of level 170 and up, about one kill in 50,000, or one in 25,000 from level 185,
-  where twice as many uniques share the tier. You need base level 170 to wear one, or 185 for those from the Forge's Heart.
+  where twice as many uniques share the tier. You need base level 170 to wear one, or 185 for those from the Forge's
+  Heart.
+- **Tier 7, Unwritten** (gold): monsters of level 200 and up, about one kill in 50,000. You need base level 200 to wear
+  one.
 
 Each unique also has a lowest monster level, so a monster drops only uniques it's high enough level for. Elites roll
-0.5% for each of the first three tiers, 0.1% for Tier 4 and 0.2% for Tiers 5 and 6. Mini-bosses roll 1.5% for Tier 2, 1%
-for Tier 3, 0.25% for Tier 4 and 0.5% for Tiers 5 and 6, and MVPs 4% for Tier 3, 1.5% for Tier 4 and 2% for Tiers 5 and
-6. From level 185, the chances for Tier 6 are twice these.
+0.5% for each of the first three tiers, 0.1% for Tier 4 and 0.2% for Tiers 5 to 7. Mini-bosses roll 1.5% for Tier 2, 1%
+for Tier 3, 0.25% for Tier 4 and 0.5% for Tiers 5 to 7, and MVPs 4% for Tier 3, 1.5% for Tier 4 and 2% for Tiers 5 to
+7. From level 185, the chances for Tier 6 are twice these.
 
 Set items roll separately, at the same chance as their tier's uniques. Shadow gear set pieces are the exception: only
 elites, mini-bosses and MVPs drop them, on a roll of their own of 8% for an elite, 15% for a mini-boss and 30% for an
@@ -143,19 +146,22 @@ The Gambler trades zeny for a random item of the kind you pick: mostly plain gea
 item. For 40 Marks, the item is always a unique or set item. Some quests give a random unique or set item, once per
 account.
 
-### Celestial and Empyrean uniques
+### Celestial, Empyrean and Unwritten uniques
 
 Every third class has three Celestial uniques, and so do the Super Novice and the Summoner: one for each main skill.
 Each class also has two Empyrean uniques so far, and Kagerou and Oboro have four. Most are for a skill the class's
-Celestial ones don't support. All of them change how a skill plays: Arm Cannon leaves burning ground, say, or every 4th
-Judex calls down Adoramus. The [Uniques page](/uniques) lists them all by class and skill.
+Celestial ones don't support. Every fourth class has an Unwritten unique, Troubadours and Trouveres share two, and so do
+Shinkiros and Shiranuis. Most tie two of the class's skills together. All of these uniques change how a skill plays: Arm
+Cannon leaves burning ground, say, or every 4th Judex calls down Adoramus. The [Uniques page](/uniques) lists them all by
+class and skill.
 
 - **Where to find them:** their tier's roll, or a rare monster that carries one. Each one's page in the
   [Database](/database) names the monster. You can also buy them in the Cash Shop or on the Uniques page: a Celestial
-  one for 525 Marks or an Empyrean one for 600, about 40 hours of hunting either way.
+  one for 525 Marks, an Empyrean one for 600 or an Unwritten one for 675, about 40 hours of hunting each time. The
+  Unmade's bosses carry one each that isn't for sale.
 - **Fixed bonuses:** they have no rolled bonuses, so every copy starts out the same. Instead, the Artisan can [move a
-  bonus](/guide/crafting) from another piece of gear into them, and re-forge a Celestial one into Glassfall, Tidefall,
-  Soulfall and Skyfall.
+  bonus](/guide/crafting) from another piece of gear into them, and [re-forge](/guide/crafting) a
+  Celestial or Empyrean one for each later area.
 - **+15 and +20:** refining one to +15 makes its effect stronger, as its description says. At +20 it can hold a second
   fused bonus.
 
@@ -182,7 +188,8 @@ Here's how to raise a rank:
   set piece you own, with your copies and your ranks. Pick one to see each copy, its bonuses and where it is, then pick
   the copy to use up.
 - **What it takes:** a spare, and Shard Dust from your bag, Kafra storage or bought lockers: 20 times the item's tier,
-  times the rank you're going to. The first rank of a Tier 1 unique takes 20, and the fifth rank of an Empyrean one takes 600.
+  times the rank you're going to. The first rank of a Tier 1 unique takes 20, the fifth rank of an Empyrean one takes
+  600, and that of an Unwritten one 700.
 - **Where the spare can be:** anywhere on your account. That's your bag, cart, Kafra storage or lockers, or another
   character's bag or cart.
 - **Which copy:** its rolls and card slots don't matter, so give up the worst one. It has to be identified. A copy

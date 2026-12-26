@@ -294,6 +294,18 @@ Body:
         Price: 600
       - Item: Picky_Eaters_Fork
         Price: 600
+      - Item: Struck_Through_Blade
+        Price: 675
+      - Item: Full_Stop
+        Price: 675
+      - Item: Four_Color_Quill
+        Price: 675
+      - Item: Unfinished_Sonata
+        Price: 675
+      - Item: Encore_Ribbon
+        Price: 675
+      - Item: Exclamation_Point
+        Price: 675
   # Armor (uniques)
   - Tab: Hot
     Items:
@@ -493,6 +505,30 @@ Body:
         Price: 600
       - Item: Last_Candle
         Price: 600
+      - Item: Halo_of_Wet_Ink
+        Price: 675
+      - Item: Cloak_of_Falling_Quills
+        Price: 675
+      - Item: Footnote_Slippers
+        Price: 675
+      - Item: Circlet_of_the_First_Letter
+        Price: 675
+      - Item: Landing_Boots
+        Price: 675
+      - Item: Coat_of_Cut_Corners
+        Price: 675
+      - Item: Second_Draft_Sandals
+        Price: 675
+      - Item: Dragon_in_the_Margin
+        Price: 675
+      - Item: Crown_of_Unnamed_Stars
+        Price: 675
+      - Item: Inkwash_Stole
+        Price: 675
+      - Item: Cloak_of_Borrowed_Pages
+        Price: 675
+      - Item: Tiger_Eared_Hood
+        Price: 675
   # Accessories (uniques)
   - Tab: Limited
     Items:
@@ -624,6 +660,10 @@ Body:
         Price: 600
       - Item: Moneyed_Hand
         Price: 600
+      - Item: Second_Fuse
+        Price: 675
+      - Item: Blank_Nameplate
+        Price: 675
   # Set items
   - Tab: Rental
     Items:

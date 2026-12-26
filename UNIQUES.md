@@ -551,3 +551,147 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Scratch | Clawkeeper's Bell |
 | Catnip Meteor | Comet-Tail Collar |
 | Silvervine Stem Spear | Picky Eater's Fork |
+
+## Dragon Knight
+
+| Skill | Uniques |
+| --- | --- |
+| Storm Slash | Struck-Through Blade |
+| Madness Crusher | Struck-Through Blade |
+
+## Imperial Guard
+
+| Skill | Uniques |
+| --- | --- |
+| Imperial Cross | Full Stop |
+| Grand Judgement | Full Stop |
+
+## Arch Mage
+
+| Skill | Uniques |
+| --- | --- |
+| Rock Down | Four-Color Quill |
+| Storm Cannon | Four-Color Quill |
+| Crimson Arrow | Four-Color Quill |
+| Frozen Slash | Four-Color Quill |
+
+## Elemental Master
+
+| Skill | Uniques |
+| --- | --- |
+| Diamond Storm | Halo of Wet Ink |
+| Lightning Land | Halo of Wet Ink |
+| Venom Swamp | Halo of Wet Ink |
+| Conflagration | Halo of Wet Ink |
+| Terra Drive | Halo of Wet Ink |
+
+## Windhawk
+
+| Skill | Uniques |
+| --- | --- |
+| Hawk Rush | Cloak of Falling Quills |
+
+## Troubadour and Trouvere
+
+| Skill | Uniques |
+| --- | --- |
+| Rhythm Shooting | Encore Ribbon, Unfinished Sonata |
+| Sound Blend | Unfinished Sonata |
+| Rose Blossom | Encore Ribbon |
+
+## Cardinal
+
+| Skill | Uniques |
+| --- | --- |
+| Arbitrium | Footnote Slippers |
+| Framen | Footnote Slippers |
+| Dilectio Heal | Footnote Slippers |
+
+## Inquisitor
+
+| Skill | Uniques |
+| --- | --- |
+| Third Punish | Circlet of the First Letter |
+| Third Flame Bomb | Circlet of the First Letter |
+| Third Consecration | Circlet of the First Letter |
+
+## Meister
+
+| Skill | Uniques |
+| --- | --- |
+| Rush Strike | Landing Boots |
+| Axe Stomp | Landing Boots |
+
+## Biolo
+
+| Skill | Uniques |
+| --- | --- |
+| Dust Explosion | Second Fuse |
+| Mystery Powder | Second Fuse |
+
+## Shadow Cross
+
+| Skill | Uniques |
+| --- | --- |
+| Shadow Stab | Blank Nameplate |
+| Shadow Exceed | Blank Nameplate |
+
+## Abyss Chaser
+
+| Skill | Uniques |
+| --- | --- |
+| Deft Stab | Coat of Cut Corners |
+| Frenzy Shot | Coat of Cut Corners |
+| Chain Reaction Shot | Coat of Cut Corners |
+
+## Shinkiro and Shiranui
+
+| Skill | Uniques |
+| --- | --- |
+| Shadow Flash | Second-Draft Sandals |
+| Shadow Hunting | Second-Draft Sandals |
+| Red Flame Cannon | Dragon in the Margin |
+| Cold Blooded Cannon | Dragon in the Margin |
+| Thundering Cannon | Dragon in the Margin |
+| Golden Dragon Cannon | Dragon in the Margin |
+| Dark Dragon - Nightmare | Dragon in the Margin |
+
+## Night Watch
+
+| Skill | Uniques |
+| --- | --- |
+| Only One Bullet | Exclamation Point |
+
+## Sky Emperor
+
+| Skill | Uniques |
+| --- | --- |
+| Noon Blast | Crown of Unnamed Stars |
+| Sunset Blast | Crown of Unnamed Stars |
+| Midnight Kick | Crown of Unnamed Stars |
+| Dawn Break | Crown of Unnamed Stars |
+| Twinkling Galaxy | Crown of Unnamed Stars |
+| Star Cannon | Crown of Unnamed Stars |
+
+## Soul Ascetic
+
+| Skill | Uniques |
+| --- | --- |
+| Talisman Of Blue Dragon | Inkwash Stole |
+| Talisman Of White Tiger | Inkwash Stole |
+
+## Hyper Novice
+
+| Skill | Uniques |
+| --- | --- |
+| Mega Sonic Blow | Cloak of Borrowed Pages |
+| Double Bowling Bash | Cloak of Borrowed Pages |
+| Spiral Pierce Max | Cloak of Borrowed Pages |
+| Shield Chain Rush | Cloak of Borrowed Pages |
+
+## Spirit Handler
+
+| Skill | Uniques |
+| --- | --- |
+| Chulho Sonic Claw | Tiger-Eared Hood |
+| Howling of Chulho | Tiger-Eared Hood |

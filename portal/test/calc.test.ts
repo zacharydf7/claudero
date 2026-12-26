@@ -1198,6 +1198,12 @@ test("canWear_ShouldAcceptAnAllJobsItem_WhenTheLevelIsHighEnough", () => {
   assert.equal(canWear(game, "Knight", item, 19), false);
 });
 
+test("canWear_ShouldLetTheSuperNoviceLineWearItsOwnGear_WhenGivenItsUnique", () => {
+  const cloak = game.item(61717);  // Cloak of Borrowed Pages
+  assert.deepEqual(["Super_Novice_E", "Hyper_Novice", "Knight"].map((job) => canWear(game, job, cloak, 200)),
+    [true, true, false]);
+});
+
 test("canWear_ShouldKeepWhipsForWomenAndInstrumentsForMen_WhenGivenABardOrDancer", () => {
   const [violin, whip] = [1901, 1950].map((id) => game.items.get(id)!);
   assert.deepEqual(["Bard", "Dancer"].map((job) => canWear(game, job, violin, 200)), [true, false]);

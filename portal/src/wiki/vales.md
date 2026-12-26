@@ -166,7 +166,7 @@ The easiest way is to step to the side: if the mark was north of it, go east or 
 The rest of the time it hardens every 15 seconds against whichever has hurt it more, weapons or magic, just like Stitchbeak. If everybody
 leaves or dies, it heals after a minute and starts over.
 
-It always drops Half a Shadow. For 25 Beads of Noon, its gravestone calls another one.
+It always drops Half a Shadow, and sometimes the Cloak of Two Evenings, a unique. For 25 Beads of Noon, its gravestone calls it back.
 
 ## What's hidden here
 

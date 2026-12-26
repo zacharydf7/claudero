@@ -132,7 +132,8 @@ It nests around 253, 186, and comes back an hour after it falls. It's level 205 
 
 Its hits hurt a lot, so bring armor against Wind. If everybody leaves or dies, it heals after a minute.
 
-It always drops a Stitched Feather. Ropemaker Tove in Selvage, at 62, 60, gives you 3 Selvage Tempering Stones for one.
+It always drops a Stitched Feather, and sometimes Stitchbeak's Thimble, a unique shield.
+Ropemaker Tove in Selvage, at 62, 60, gives you 3 Selvage Tempering Stones for a feather.
 
 ## What's hidden here
 

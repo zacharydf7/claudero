@@ -26295,6 +26295,8 @@ Body:
     Drops:
       - Item: Soft_Shell
         Rate: 3000
+      - Item: Circlet_of_the_First_Letter
+        Rate: 2
       - Item: Halfhatch_Card
         Rate: 1
         StealProtected: true
@@ -26334,6 +26336,8 @@ Body:
     Drops:
       - Item: Length_Of_Fur
         Rate: 3000
+      - Item: Tiger_Eared_Hood
+        Rate: 1
       - Item: Overlong_Card
         Rate: 1
         StealProtected: true
@@ -26373,6 +26377,8 @@ Body:
     Drops:
       - Item: Loose_Strand
         Rate: 3000
+      - Item: Encore_Ribbon
+        Rate: 2
       - Item: Lonesocket_Card
         Rate: 1
         StealProtected: true
@@ -26412,6 +26418,8 @@ Body:
     Drops:
       - Item: Loose_Strand
         Rate: 3000
+      - Item: Landing_Boots
+        Rate: 2
       - Item: Wrongleg_Card
         Rate: 1
         StealProtected: true
@@ -26538,6 +26546,8 @@ Body:
         Rate: 1500
       - Item: Oridecon
         Rate: 1000
+      - Item: Stitchbeaks_Thimble
+        Rate: 150
       - Item: Stitchbeak_Card
         Rate: 1
         StealProtected: true
@@ -26618,6 +26628,8 @@ Body:
     Drops:
       - Item: Bead_Of_Noon
         Rate: 3000
+      - Item: Second_Fuse
+        Rate: 2
       - Item: Wickmouth_Card
         Rate: 1
         StealProtected: true
@@ -26657,6 +26669,8 @@ Body:
     Drops:
       - Item: Bead_Of_Noon
         Rate: 3000
+      - Item: Unfinished_Sonata
+        Rate: 1
       - Item: Overwound_Card
         Rate: 1
         StealProtected: true
@@ -26735,6 +26749,8 @@ Body:
     Drops:
       - Item: Bead_Of_Dusk
         Rate: 3000
+      - Item: Inkwash_Stole
+        Rate: 1
       - Item: Bruise_Card
         Rate: 1
         StealProtected: true
@@ -26774,6 +26790,8 @@ Body:
     Drops:
       - Item: Bead_Of_Dusk
         Rate: 3000
+      - Item: Crown_of_Unnamed_Stars
+        Rate: 2
       - Item: Afterglow_Card
         Rate: 1
         StealProtected: true
@@ -26813,6 +26831,8 @@ Body:
     Drops:
       - Item: Bead_Of_Dusk
         Rate: 3000
+      - Item: Full_Stop
+        Rate: 1
       - Item: Erratum_Card
         Rate: 1
         StealProtected: true
@@ -26852,6 +26872,8 @@ Body:
     Drops:
       - Item: Bead_Of_Dusk
         Rate: 3000
+      - Item: Blank_Nameplate
+        Rate: 1
       - Item: Leftover_Card
         Rate: 1
         StealProtected: true
@@ -26898,6 +26920,8 @@ Body:
         Rate: 1500
       - Item: Oridecon
         Rate: 1000
+      - Item: Cloak_of_Two_Evenings
+        Rate: 150
       - Item: Twain_Card
         Rate: 1
         StealProtected: true
@@ -27051,6 +27075,8 @@ Body:
     Drops:
       - Item: Loose_Nail
         Rate: 3000
+      - Item: Coat_of_Cut_Corners
+        Rate: 2
       - Item: Plasterer_Card
         Rate: 1
         StealProtected: true
@@ -27090,6 +27116,8 @@ Body:
     Drops:
       - Item: Loose_Nail
         Rate: 5000
+      - Item: Exclamation_Point
+        Rate: 2
       - Item: Nailer_Card
         Rate: 1
         StealProtected: true
@@ -27218,6 +27246,8 @@ Body:
         Rate: 1500
       - Item: Oridecon
         Rate: 1000
+      - Item: Overseers_Whistle
+        Rate: 150
       - Item: Overseer_Card
         Rate: 1
         StealProtected: true
@@ -27294,6 +27324,8 @@ Body:
     Drops:
       - Item: Eraser_Crumb
         Rate: 3000
+      - Item: Four_Color_Quill
+        Rate: 2
       - Item: Scribble_Card
         Rate: 1
         StealProtected: true
@@ -27333,6 +27365,8 @@ Body:
     Drops:
       - Item: Eraser_Crumb
         Rate: 3000
+      - Item: Dragon_in_the_Margin
+        Rate: 2
       - Item: Doodle_Card
         Rate: 1
         StealProtected: true
@@ -27372,6 +27406,8 @@ Body:
     Drops:
       - Item: Eraser_Crumb
         Rate: 3000
+      - Item: Second_Draft_Sandals
+        Rate: 2
       - Item: Ditto_Card
         Rate: 1
         StealProtected: true
@@ -27411,6 +27447,8 @@ Body:
     Drops:
       - Item: Eraser_Crumb
         Rate: 3000
+      - Item: Footnote_Slippers
+        Rate: 2
       - Item: Footnote_Card
         Rate: 1
         StealProtected: true
@@ -27450,6 +27488,8 @@ Body:
     Drops:
       - Item: Eraser_Crumb
         Rate: 3000
+      - Item: Halo_of_Wet_Ink
+        Rate: 2
       - Item: Tangle_Card
         Rate: 1
         StealProtected: true
@@ -27489,6 +27529,8 @@ Body:
     Drops:
       - Item: Eraser_Crumb
         Rate: 5000
+      - Item: Struck_Through_Blade
+        Rate: 2
       - Item: Crossed_Out_Card
         Rate: 1
         StealProtected: true
@@ -27535,6 +27577,8 @@ Body:
         Rate: 1500
       - Item: Oridecon
         Rate: 1000
+      - Item: The_Fair_Copy
+        Rate: 150
       - Item: Master_Copy_Card
         Rate: 1
         StealProtected: true
@@ -27646,6 +27690,8 @@ Body:
     Drops:
       - Item: Root_Bulb
         Rate: 2000
+      - Item: Cloak_of_Falling_Quills
+        Rate: 2
       - Item: Swallow_Card
         Rate: 1
         StealProtected: true
@@ -27763,6 +27809,8 @@ Body:
     Drops:
       - Item: Root_Bulb
         Rate: 2000
+      - Item: Cloak_of_Borrowed_Pages
+        Rate: 2
       - Item: Gap_Card
         Rate: 1
         StealProtected: true
@@ -27851,6 +27899,8 @@ Body:
         Rate: 3000
       - Item: Oridecon
         Rate: 2000
+      - Item: The_Last_Bite
+        Rate: 150
       - Item: Gnawer_Card
         Rate: 1
         StealProtected: true

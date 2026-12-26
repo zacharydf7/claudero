@@ -187,6 +187,15 @@ MRES, and hardens every 15 seconds like Stitchbeak.
 
 It always drops a Chipped Tooth, which is for the Hatter and for the stall in Selvage.
 
+## What it's good for
+
+- **Twenty Unwritten uniques,** from level 200: one for each fourth class, two for Troubadours and Trouveres, and two for
+  Shinkiros and Shiranuis. Most tie two of the class's skills together: every third Storm Slash also brings down Madness
+  Crusher, say. Most of the Unmade's creatures carry one, and the [Uniques page](/uniques) lists them all.
+- **Five more from the bosses,** one each, for any class. They aren't sold anywhere.
+- **Selvage Tempering Stones** from any of its creatures, for refining past +10 and for [re-forging gear into the
+  Unmade](/guide/crafting).
+
 ## Quests
 
 1. **Outward** (Nib, then Embla): learn what first touch does.

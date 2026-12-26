@@ -8,7 +8,7 @@ import {
   type Mix, outfit, outfitFor, power, withPiece,
 } from "./benchmark.ts";
 import type { Game, ItemData } from "./game.ts";
-import { type Build, type Equipped, refineScales } from "./status.ts";
+import { type Build, type Equipped, firstStep, refineScales } from "./status.ts";
 
 /** Each mythic with the skill it's built around, the third class that has both in reborn form and, when only a fourth
  * class has the skill, that class. */
@@ -38,14 +38,15 @@ function dpsOf(game: Game, build: Build, mix: Mix, skill: string): number {
 }
 
 /**
- * A unique in a rolled piece's place: a Tier 5 one at the band's gear step or a Tier 6 one as it drops, each with the
- * piece's best affix fused in, or an Act one with its own rolls at about their median, re-forged only if the Artisan
+ * A unique in a rolled piece's place: an endgame one at the band's gear step, or its own first one if that's later, with
+ * the piece's best affix fused in, or an Act one with its own rolls at about their median, re-forged only if the Artisan
  * takes it.
  */
 function uniquePiece(band: Band, rolled: Equipped, unique: ItemData): Equipped {
   const level = unique.equipLevel ?? 0, endgame = level >= 100;
   return { ...rolled, item: unique.id, cards: (rolled.cards ?? []).slice(0, unique.slots ?? 0),
-    step: (endgame && level < crafting.tierLevels[1]) || crafting.reforged.includes(unique.id) ? bandStep(band) : undefined,
+    step: endgame ? Math.max(bandStep(band) ?? 0, firstStep(unique.id, level))
+      : crafting.reforged.includes(unique.id) ? bandStep(band) : undefined,
     options: endgame ? (rolled.options ?? []).slice(0, 1)
       : (crafting.uniqueRolls[unique.id] ?? []).map(([id, top]) => ({ id, value: Math.trunc(top * 0.75) })) };
 }

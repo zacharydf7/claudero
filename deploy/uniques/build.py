@@ -60,8 +60,8 @@ SET_INFO_START = '\t-- Sets, written by deploy/uniques/build.py.\r\n'
 SET_INFO_END = '\t-- End of sets.\r\n'
 SET_INFO_BEFORE = '\t[64001] = {\r\n'
 U, G, GRAY, E = '^C47A00', '^2E8B57', '^777777', '^000000'
-# The tiers' description colors, by tier: green, blue, purple, orange, teal and rose.
-TIER_COLORS = [None, '^1E9E1E', '^1E64D2', '^8A2BC2', '^D2691E', '^178C8C', '^C2386B']
+# The tiers' description colors, by tier: green, blue, purple, orange, teal, rose and gold.
+TIER_COLORS = [None, '^1E9E1E', '^1E64D2', '^8A2BC2', '^D2691E', '^178C8C', '^C2386B', '^A67C00']
 
 # Random options (db/import/item_randomopt_db.yml) as description lines.
 OPTIONS = {1: 'Max HP +%s', 2: 'Max SP +%s', 3: 'STR +%s', 4: 'AGI +%s', 5: 'VIT +%s', 6: 'INT +%s', 7: 'DEX +%s',
@@ -101,36 +101,38 @@ STAT_LINES = ('Class:', 'Attack:', 'Defense:', 'Position:', 'Weight:', 'Weapon L
 STAT_TEXT = {'Attack': lambda v: 'Attack:^CC0000 %d^000000' % v, 'Defense': lambda v: 'Defense:^0000FF %d^000000' % v,
              'MagicAttack': lambda v: 'MATK:^CC0000 %d^000000' % v,
              'WeaponLevel': lambda v: 'Weapon Level:^009900 %d^000000' % v}
-# The minimum base Attack for a weapon, by weapon type and tier (1 to 6): mostly about the median Attack of official
+# The minimum base Attack for a weapon, by weapon type and tier (1 to 7): mostly about the median Attack of official
 # pre-renewal weapons of that type at the tier's weapon level, set by hand where there are few of them, and never below
-# the tier under it. Tier 6's, here and below, are 10% over a Tier 5 one re-forged to Skyfall. A weapon's level is
-# likewise at least its tier, up to the highest there is, 5.
-ATTACK_FLOOR = {'Dagger': (39, 73, 114, 114, 130, 215), '1hSword': (39, 85, 120, 140, 160, 265),
-                '2hSword': (60, 115, 160, 195, 225, 370), '1hSpear': (44, 102, 160, 160, 185, 305),
-                '2hSpear': (52, 104, 165, 170, 195, 320), '1hAxe': (38, 115, 115, 140, 160, 265),
-                '2hAxe': (80, 120, 185, 200, 230, 380), 'Mace': (37, 69, 130, 140, 160, 265),
-                'Staff': (15, 40, 60, 60, 70, 115), '2hStaff': (15, 40, 60, 120, 140, 230),
-                'Bow': (29, 57, 100, 145, 165, 270), 'Knuckle': (30, 57, 83, 120, 140, 230),
-                'Musical': (50, 97, 112, 115, 130, 215), 'Whip': (45, 87, 110, 127, 145, 240),
-                'Book': (45, 85, 90, 125, 145, 240), 'Katar': (105, 125, 125, 140, 160, 265),
-                'Revolver': (30, 57, 68, 68, 80, 130), 'Rifle': (50, 120, 160, 160, 185, 305),
-                'Gatling': (30, 50, 75, 75, 85, 140), 'Shotgun': (135, 195, 195, 200, 230, 380),
-                'Grenade': (150, 220, 220, 220, 255, 420), 'Huuma': (30, 45, 55, 55, 65, 105)}
+# the tier under it. Tier 6's, here and below, are 10% over a Tier 5 one re-forged to Skyfall, and
+# Tier 7's 10% over a Tier 6 one re-forged to Selvage. A weapon's level is likewise at least its tier, up to the highest
+# there is, 5.
+ATTACK_FLOOR = {'Dagger': (39, 73, 114, 114, 130, 215, 285), '1hSword': (39, 85, 120, 140, 160, 265, 350),
+                '2hSword': (60, 115, 160, 195, 225, 370, 490), '1hSpear': (44, 102, 160, 160, 185, 305, 405),
+                '2hSpear': (52, 104, 165, 170, 195, 320, 425), '1hAxe': (38, 115, 115, 140, 160, 265, 350),
+                '2hAxe': (80, 120, 185, 200, 230, 380, 500), 'Mace': (37, 69, 130, 140, 160, 265, 350),
+                'Staff': (15, 40, 60, 60, 70, 115, 150), '2hStaff': (15, 40, 60, 120, 140, 230, 305),
+                'Bow': (29, 57, 100, 145, 165, 270, 355), 'Knuckle': (30, 57, 83, 120, 140, 230, 305),
+                'Musical': (50, 97, 112, 115, 130, 215, 285), 'Whip': (45, 87, 110, 127, 145, 240, 315),
+                'Book': (45, 85, 90, 125, 145, 240, 315), 'Katar': (105, 125, 125, 140, 160, 265, 350),
+                'Revolver': (30, 57, 68, 68, 80, 130, 170), 'Rifle': (50, 120, 160, 160, 185, 305, 405),
+                'Gatling': (30, 50, 75, 75, 85, 140, 185), 'Shotgun': (135, 195, 195, 200, 230, 380, 500),
+                'Grenade': (150, 220, 220, 220, 255, 420, 555), 'Huuma': (30, 45, 55, 55, 65, 105, 140)}
 # The minimum MATK for a staff, by type and tier, on the scale of renewal's staves.
-MAGIC_FLOOR = {'Staff': (50, 110, 145, 170, 195, 320), '2hStaff': (60, 140, 190, 215, 245, 405)}
+MAGIC_FLOOR = {'Staff': (50, 110, 145, 170, 195, 320, 420), '2hStaff': (60, 140, 190, 215, 245, 405, 535)}
 # The minimum Defense for an armor piece, by slot and tier, on the scale of renewal's armor. Accessories have none.
-DEFENSE_FLOOR = {'Armor': (25, 40, 55, 75, 86, 142), 'Left_Hand': (25, 45, 70, 90, 103, 170),
-                 'Garment': (10, 14, 18, 24, 28, 46), 'Shoes': (8, 12, 17, 22, 25, 41), 'Head': (4, 6, 8, 12, 14, 23)}
-# The least power a unique's own bonuses add, by slot kind and tier (1 to 6), scored as npc/custom/power.txt scores them
+DEFENSE_FLOOR = {'Armor': (25, 40, 55, 75, 86, 142, 187), 'Left_Hand': (25, 45, 70, 90, 103, 170, 224),
+                 'Garment': (10, 14, 18, 24, 28, 46, 61),
+                 'Shoes': (8, 12, 17, 22, 25, 41, 54), 'Head': (4, 6, 8, 12, 14, 23, 30)}
+# The least power a unique's own bonuses add, by slot kind and tier (1 to 7), scored as npc/custom/power.txt scores them
 # (deploy/power): its script plus its rolls at their midpoints, leaving out what its base item gives (own_lines,
 # hand_written_own) and the base Attack or Defense set above. Each was set at 10% over the median of the tier below
-# (Tiers 2-4 in #48, once that tier's weak uniques were raised, and Tier 5 in #171), or for Tier 6 over a Tier 5 unique's
-# floor at Skyfall's gear step, and they stay put so a new unique doesn't shift the others. Set pieces have none: their
-# strength is in the set's bonuses.
-BONUS_FLOOR = {'weapon': (0, 136, 151, 166, 438, 578), 'body': (0, 97, 136, 150, 364, 480),
-               'shield': (0, 96, 106, 117, 349, 461), 'head': (0, 106, 132, 145, 353, 466),
-               'garment': (0, 82, 97, 107, 345, 455), 'shoes': (0, 103, 113, 124, 383, 506),
-               'accessory': (0, 75, 143, 157, 397, 524)}
+# (Tiers 2-4 in #48, once that tier's weak uniques were raised, and Tier 5 in #171), or for Tiers 6 and 7 over
+# the floor a unique of the tier below reaches at Skyfall's or Selvage's gear step, and they stay put so a new unique
+# doesn't shift the others. Set pieces have none: their strength is in the set's bonuses.
+BONUS_FLOOR = {'weapon': (0, 136, 151, 166, 438, 578, 699), 'body': (0, 97, 136, 150, 364, 480, 581),
+               'shield': (0, 96, 106, 117, 349, 461, 558), 'head': (0, 106, 132, 145, 353, 466, 564),
+               'garment': (0, 82, 97, 107, 345, 455, 551), 'shoes': (0, 103, 113, 124, 383, 506, 612),
+               'accessory': (0, 75, 143, 157, 397, 524, 634)}
 # A unique whose own bonuses add more than twice the next tier's floor belongs in a higher tier: deploy/test_uniques.py
 # flags it, to be moved up by raising its level (generated uniques) or minimum monster level (hand-written ones). The
 # top tier, with no next one, stops at twice its own floor.
@@ -165,7 +167,7 @@ def aegis(name):
 
 
 # An endgame unique, by tier, costs about 40 hours of Marks in the bands it's for (PROGRESSION.md, portal/src/calc).
-ENDGAME_PRICES = {5: 525, 6: 600}
+ENDGAME_PRICES = {5: 525, 6: 600, 7: 675}
 # A shadow set piece: a set's three pieces take about 40 hours of the band's Marks left for chase items (PROGRESSION.md,
 # portal/src/calc/pace.ts shadowSetTimes).
 SHADOW_PRICE = 200
@@ -437,6 +439,12 @@ REBORN = {'Knight': ['Lord_Knight', 'reborn Rune_Knight', 'Dragon_Knight'],
           'Assassin': ['Assassin_Cross', 'reborn Guillotine_Cross', 'Shadow_Cross'],
           'Rogue': ['Stalker', 'reborn Shadow_Chaser', 'Abyss_Chaser']}
 REBORN_CLASSES = ('Upper', 'Third_Upper', 'Fourth')
+# The names from level 200 on, when only fourth classes are left.
+FOURTH = {'SuperNovice': 'Hyper Novice', 'Knight': 'Dragon Knight', 'Crusader': 'Imperial Guard', 'Wizard': 'Arch Mage',
+          'Sage': 'Elemental Master', 'Hunter': 'Windhawk', 'BardDancer': 'Troubadour and Trouvere', 'Priest': 'Cardinal',
+          'Monk': 'Inquisitor', 'Blacksmith': 'Meister', 'Alchemist': 'Biolo', 'Assassin': 'Shadow Cross',
+          'Rogue': 'Abyss Chaser', 'StarGladiator': 'Sky Emperor', 'SoulLinker': 'Soul Ascetic', 'Rebellion': 'Night Watch',
+          'KagerouOboro': 'Shinkiro and Shiranui', 'Spirit_Handler': 'Spirit Handler'}
 # A bonus that strengthens the wearer's own skill or reacts to it, rather than casting one for them.
 OWN_SKILL = re.compile(r'bonus2 b\w+,"([A-Z]+_\w+)"|bAutoSpellOnSkill,"(\w+)"|autobonus3 ".*?",\d+,\d+,"(\w+)"')
 
@@ -484,6 +492,9 @@ def own_skills(script, skills=()):
 
 def jobs_text(limits, level):
     """The Jobs line of an item with these skill_limits and this level."""
+    if level >= 200:
+        jobs = [FOURTH[job] for job in ITEM_JOBS if job in limits['Jobs'] and job in FOURTH]
+        return 'Jobs:^6666CC %s^000000' % ', '.join(jobs)
     names = [name for job in ITEM_JOBS if job in limits['Jobs']
              for name in (REBORN[job] if 'Classes' in limits else ITEM_JOBS[job] if level >= 100
                           else JOB_NAMES.get(job, [job]))]
@@ -495,7 +506,10 @@ def unique_limits(u):
     """The skill_limits of a spec unique, or empty where its own jobs or its base's stand."""
     base = equip_db()[u.base]
     skills = not u.jobs and own_skills('\n'.join(script_lines(u, base)), u.skills)
-    return skill_limits(skills, base) if skills else {}
+    limits = skill_limits(skills, base) if skills else {}
+    if u.level >= 200 and 'Classes' in limits:
+        limits['Classes'] = {'Fourth': True}
+    return limits
 
 
 class Literal(str):
@@ -991,9 +1005,10 @@ def wearers():
 
 
 def in_group(job, jobs):
-    """Whether a unique worn by jobs belongs with a class of TARGETS. Super Novices learn other classes' skills, so their
-    gear is kept apart from those classes'."""
-    return bool(jobs & {'SuperNovice', 'All'}) if job == 'Super_Novice' else jobs != {'SuperNovice'}
+    """Whether a unique worn by jobs belongs with a class of TARGETS. Super Novices and Hyper Novices learn other classes'
+    skills, so their gear is kept apart from those classes'."""
+    novice = job in ('Super_Novice', 'Hyper_Novice')
+    return bool(jobs & {'SuperNovice', 'All'}) if novice else jobs != {'SuperNovice'}
 
 
 def write_browser():

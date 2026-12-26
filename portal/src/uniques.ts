@@ -24,7 +24,7 @@ export const loadUniques = (): UniqueData =>
   JSON.parse(readFileSync(new URL("./uniques.json", import.meta.url), "utf8")) as UniqueData;
 
 /** The tiers' names, from tier 1. */
-export const UNIQUE_TIERS = ["Wayfarer", "Veteran", "Heroic", "Legendary", "Celestial", "Empyrean"];
+export const UNIQUE_TIERS = ["Wayfarer", "Veteran", "Heroic", "Legendary", "Celestial", "Empyrean", "Unwritten"];
 
 /** The first endgame tier: the portal sells its uniques and those above, and the shadow gear sets are of this one. */
 export const ENDGAME_TIER = 5;

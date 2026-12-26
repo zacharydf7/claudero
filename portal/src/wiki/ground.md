@@ -166,7 +166,7 @@ take turns, so he's soft about half the time. Have somebody keep an eye on the c
 
 If everybody leaves or dies, he heals after a minute and starts over.
 
-He always drops a Plumb Bob. For 25 Loose Nails, his gravestone calls him back.
+He always drops a Plumb Bob, and sometimes the Overseer's Whistle, a unique accessory. For 25 Loose Nails, his gravestone calls him back.
 
 ## What's hidden here
 

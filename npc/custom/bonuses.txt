@@ -739,16 +739,18 @@ function	script	F_OwnScale	{
 	return .@refined * callfunc("F_StepScale", getarg(0), getarg(2)) / 100;
 }
 
-// callfunc("F_FirstStep", <item ID>): the gear step an endgame unique starts at, Emberfall's for Tier 5 and Skyfall's for
-// Tier 6, or 0 for any other item, as status_first_step in src/map/status.cpp works it out.
+// callfunc("F_FirstStep", <item ID>): the gear step an endgame unique starts at, Emberfall's for Tier 5, Skyfall's for
+// Tier 6 and Selvage's for Tier 7, or 0 for any other item, as status_first_step in src/map/status.cpp works it out.
 function	script	F_FirstStep	{
 	if (!callfunc("F_IsEndgame", getarg(0)))
 		return 0;
-	return callfunc("F_ItemTier", originalitem(getarg(0))) == 6 ? 5 : 1;
+	.@level = getiteminfo(originalitem(getarg(0)), ITEMINFO_EQUIPLEVELMIN);
+	return .@level >= 200 ? 7 : .@level >= 170 ? 5 : 1;
 }
 
 // callfunc("F_StepStats", <item ID>, <step>): the percentage a gear step adds to the item's base ATK, MATK and DEF
-// (status_step_stat in src/map/status.cpp). A Tier 6 unique gets only what it adds past the step it starts at.
+// (status_step_stat in src/map/status.cpp). A unique of Tier 6 or 7 gets only what it adds past
+// the step it starts at.
 function	script	F_StepStats	{
 	.@first = callfunc("F_FirstStep", getarg(0));
 	.@stats = getgearstep(getarg(1), "Stats") - (.@first > 1 ? getgearstep(.@first, "Stats") : 0);

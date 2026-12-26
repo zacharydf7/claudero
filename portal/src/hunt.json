@@ -6,7 +6,8 @@
   "Heroic",
   "Legendary",
   "Celestial",
-  "Empyrean"
+  "Empyrean",
+  "Unwritten"
  ],
  "items": [
   {
@@ -49732,6 +49733,1461 @@
    "name": "Tidewalker Boots",
    "kind": "unique",
    "tier": 4
+  },
+  {
+   "id": 61699,
+   "name": "Struck-Through Blade",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Crossed Out",
+     "level": 211,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_draft",
+       "name": "First Drafts",
+       "act": 6,
+       "power": 7438
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61700,
+   "name": "Full Stop",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Erratum",
+     "level": 209,
+     "chance": 0.02,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_vale2",
+       "name": "The Dusk Vale",
+       "act": 6,
+       "power": 7799
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61701,
+   "name": "Four-Color Quill",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Scribble",
+     "level": 210,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_draft",
+       "name": "First Drafts",
+       "act": 6,
+       "power": 7438
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61702,
+   "name": "Halo of Wet Ink",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Tangle",
+     "level": 213,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_draft",
+       "name": "First Drafts",
+       "act": 6,
+       "power": 7438
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61703,
+   "name": "Cloak of Falling Quills",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Swallow",
+     "level": 213,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_gnawed",
+       "name": "The Gnawed Heart",
+       "act": 6,
+       "power": 7633
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61704,
+   "name": "Unfinished Sonata",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Overwound",
+     "level": 207,
+     "chance": 0.02,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_vale1",
+       "name": "The Day Vale",
+       "act": 6,
+       "power": 7620
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61705,
+   "name": "Encore Ribbon",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Lonesocket",
+     "level": 202,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_roots",
+       "name": "The Loose Roots",
+       "act": 6,
+       "power": 7259
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61706,
+   "name": "Footnote Slippers",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Footnote",
+     "level": 212,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_draft",
+       "name": "First Drafts",
+       "act": 6,
+       "power": 7438
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61707,
+   "name": "Circlet of the First Letter",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Halfhatch",
+     "level": 200,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_roots",
+       "name": "The Loose Roots",
+       "act": 6,
+       "power": 7259
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61708,
+   "name": "Landing Boots",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Wrongleg",
+     "level": 203,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_roots",
+       "name": "The Loose Roots",
+       "act": 6,
+       "power": 7259
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61709,
+   "name": "Second Fuse",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Wickmouth",
+     "level": 206,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_vale1",
+       "name": "The Day Vale",
+       "act": 6,
+       "power": 7620
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61710,
+   "name": "Blank Nameplate",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Leftover",
+     "level": 210,
+     "chance": 0.02,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_vale2",
+       "name": "The Dusk Vale",
+       "act": 6,
+       "power": 7799
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61711,
+   "name": "Coat of Cut Corners",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Plasterer",
+     "level": 209,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_ground",
+       "name": "The Raising Ground",
+       "act": 6,
+       "power": 7890
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61712,
+   "name": "Second-Draft Sandals",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Ditto",
+     "level": 211,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_draft",
+       "name": "First Drafts",
+       "act": 6,
+       "power": 7438
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61713,
+   "name": "Dragon in the Margin",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Doodle",
+     "level": 210,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_draft",
+       "name": "First Drafts",
+       "act": 6,
+       "power": 7438
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61714,
+   "name": "Exclamation Point",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Nailer",
+     "level": 210,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_ground",
+       "name": "The Raising Ground",
+       "act": 6,
+       "power": 7890
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61715,
+   "name": "Crown of Unnamed Stars",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Afterglow",
+     "level": 208,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_vale2",
+       "name": "The Dusk Vale",
+       "act": 6,
+       "power": 7799
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61716,
+   "name": "Inkwash Stole",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Bruise",
+     "level": 206,
+     "chance": 0.02,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_vale2",
+       "name": "The Dusk Vale",
+       "act": 6,
+       "power": 7799
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61717,
+   "name": "Cloak of Borrowed Pages",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Gap",
+     "level": 214,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_gnawed",
+       "name": "The Gnawed Heart",
+       "act": 6,
+       "power": 7633
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61718,
+   "name": "Tiger-Eared Hood",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 7259
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 7438
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 7620
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 7633
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 7799
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 7890
+     }
+    ],
+    "total": 6
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Overlong",
+     "level": 201,
+     "chance": 0.02,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_roots",
+       "name": "The Loose Roots",
+       "act": 6,
+       "power": 7259
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61719,
+   "name": "Stitchbeak's Thimble",
+   "kind": "unique",
+   "tier": 7,
+   "monsters": [
+    {
+     "name": "Stitchbeak",
+     "level": 205,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a6_roots",
+       "name": "The Loose Roots",
+       "act": 6,
+       "power": 7259
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61720,
+   "name": "Cloak of Two Evenings",
+   "kind": "unique",
+   "tier": 7,
+   "monsters": [
+    {
+     "name": "Twain",
+     "level": 210,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a6_vale1",
+       "name": "The Day Vale",
+       "act": 6,
+       "power": 7620
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61721,
+   "name": "Overseer's Whistle",
+   "kind": "unique",
+   "tier": 7,
+   "monsters": [
+    {
+     "name": "Overseer",
+     "level": 212,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a6_ground",
+       "name": "The Raising Ground",
+       "act": 6,
+       "power": 7890
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61722,
+   "name": "The Fair Copy",
+   "kind": "unique",
+   "tier": 7,
+   "monsters": [
+    {
+     "name": "Master Copy",
+     "level": 212,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a6_draft",
+       "name": "First Drafts",
+       "act": 6,
+       "power": 7438
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61723,
+   "name": "The Last Bite",
+   "kind": "unique",
+   "tier": 7,
+   "monsters": [
+    {
+     "name": "Gnawer",
+     "level": 215,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a6_gnawed",
+       "name": "The Gnawed Heart",
+       "act": 6,
+       "power": 7633
+      }
+     ],
+     "total": 1
+    }
+   ]
   },
   {
    "id": 62001,

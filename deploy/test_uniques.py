@@ -320,6 +320,13 @@ class ThirdClassUniqueTests(unittest.TestCase):
                'Shadow_Chaser': 'Rogue', 'Kagerou_and_Oboro': 'KagerouOboro', 'Rebellion': 'Rebellion',
                'Star_Emperor': 'StarGladiator', 'Soul_Reaper': 'SoulLinker',
                'Super_Novice': 'SuperNovice', 'Summoner': 'Summoner'}
+    # The same for the fourth classes.
+    FOURTH_CLASSES = {'Dragon_Knight': 'Knight', 'Imperial_Guard': 'Crusader', 'Arch_Mage': 'Wizard',
+                      'Elemental_Master': 'Sage', 'Windhawk': 'Hunter', 'Troubadour_and_Trouvere': 'BardDancer',
+                      'Cardinal': 'Priest', 'Inquisitor': 'Monk', 'Meister': 'Blacksmith', 'Biolo': 'Alchemist',
+                      'Shadow_Cross': 'Assassin', 'Abyss_Chaser': 'Rogue', 'Shinkiro_and_Shiranui': 'KagerouOboro',
+                      'Night_Watch': 'Rebellion', 'Sky_Emperor': 'StarGladiator', 'Soul_Ascetic': 'SoulLinker',
+                      'Hyper_Novice': 'SuperNovice', 'Spirit_Handler': 'Spirit_Handler'}
 
     def test_uniques_should_give_each_third_class_three_to_buy_when_built(self):
         db = {item['Id']: item for item in uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']}
@@ -338,8 +345,26 @@ class ThirdClassUniqueTests(unittest.TestCase):
                 self.assertGreaterEqual(len(prices), 3)
                 self.assertEqual(prices, expected)
 
-    def test_endgame_uniques_should_belong_to_a_third_class_when_built_around_a_skill(self):
-        skills = {skill for group in self.CLASSES for skill in uniques.TARGETS[group]}
+    def test_uniques_should_give_each_fourth_class_its_own_to_buy_when_built(self):
+        db = {item['Id']: item for item in uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']}
+        sold = dict(re.findall(r'- Item: (\w+)\n        Price: (\d+)', uniques.CASH.read_text(encoding='utf-8')))
+        for group, job in self.FOURTH_CLASSES.items():
+            with self.subTest(group):
+                own = [u for u in uniques.UNIQUES if uniques.tier(u.level) == 7
+                       and set(u.skills) & set(uniques.TARGETS[group])]
+
+                self.assertEqual({skill for u in own for skill in u.skills}, set(uniques.TARGETS[group]))
+                self.assertEqual({sold.get(uniques.aegis(u.name)) for u in own}, {'675'})
+                self.assertEqual({job for u in own if job not in db[u.id]['Jobs']}, set())
+
+    def test_jobs_text_should_name_fourth_classes_when_a_unique_needs_level_200(self):
+        limits = {'Jobs': {'KagerouOboro': True}}
+
+        self.assertTrue(uniques.jobs_text(limits, 200).endswith('Shinkiro and Shiranui^000000'))
+        self.assertTrue(uniques.jobs_text(limits, 170).endswith('Kagerou and Oboro^000000'))
+
+    def test_endgame_uniques_should_belong_to_a_class_when_built_around_a_skill(self):
+        skills = {skill for group in {**self.CLASSES, **self.FOURTH_CLASSES} for skill in uniques.TARGETS[group]}
 
         self.assertEqual([u.name for u in uniques.UNIQUES if uniques.tier(u.level) >= 5 and u.skills
                           and not u.exclusive and not set(u.skills) & skills], [])
@@ -369,6 +394,27 @@ class ThirdClassUniqueTests(unittest.TestCase):
                 with self.subTest(u.name, skill=skill):
                     # A +15 unique's own bonuses are 2.25 times its base ones (pc_refine_scale).
                     self.assertLessEqual(value * 2.25, cap)
+
+    def test_healing_uniques_should_not_use_a_timed_bonus_when_every_hit_taken_triggers_them(self):
+        # Every trigger works the wearer's bonuses out again, and each time starts a bRegenPercentHP's interval over.
+        for u in uniques.UNIQUES:
+            if any('autobonus2 "{}",1000,1,' in line for _, line in u.effects if line):
+                with self.subTest(u.name):
+                    self.assertNotIn('bRegenPercent', u.event)
+
+    def test_repeating_uniques_should_wait_for_their_echo_when_they_start_it_with_a_timer(self):
+        # Starting an echo's timer again puts it off, so a fast attacker would never get it.
+        for u in uniques.UNIQUES:
+            if '++@n%d' % u.id in u.event and 'deltimer' in u.event:
+                with self.subTest(u.name):
+                    self.assertRegex(u.event, r'gettimetick\(\d\) >= @\w+')
+
+    def test_boss_uniques_of_the_unmade_should_fit_every_fourth_class_when_built(self):
+        db = {item['Id']: item for item in uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']}
+        for u in uniques.UNIQUES:
+            if uniques.tier(u.level) == 7 and u.exclusive:
+                with self.subTest(u.name):
+                    self.assertNotIn(False, db[u.id].get('Jobs', {}).values())
 
     def test_endgame_uniques_should_count_casts_and_name_targets_when_triggered_by_skills(self):
         cases = dict(re.findall(r'^\tcase (\d+):(.*?)^\t\tbreak;', uniques.UNIQUES_NPC.read_text(encoding='utf-8'),
@@ -450,6 +496,7 @@ class BrowserTests(unittest.TestCase):
         knife, veilpiercer = 61560, 61046  # both for Back Stab
 
         self.assertEqual(classes[knife], ['Super Novice'])
+        self.assertEqual(classes[61717], ['Hyper Novice'])  # Cloak of Borrowed Pages
         self.assertIn('Rogue', classes[veilpiercer])
         self.assertNotIn('Super Novice', classes[veilpiercer])
 

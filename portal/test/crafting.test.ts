@@ -190,6 +190,15 @@ test("reforgeReview_ShouldAddOnlyWhatsPastSkyfall_WhenGivenAnEmpyreanUnique", ()
   assert.deepEqual([to.name, stats, own], ["Forgeheart", [0, 10], [100, 105]]);
 });
 
+test("reforgeReview_ShouldFindNoLaterStep_WhenGivenAnUnwrittenUnique", () => {
+  const { steps } = loadCrafting();
+  const at = (level: number) => {
+    const db = { ...DB, item: new Map(DB.item).set(61001, { ...DB.item.get(2201)!, id: 61001, level }) };
+    return reforgeReview({ ...STEPPED, steps: steps.slice(0, 7) }, db, { ...STACK, itemId: 61001 }, []);
+  };
+  assert.deepEqual([at(170)!.to.step, at(200)], [6, null]);
+});
+
 test("dropRange_ShouldGrowBothTopTiersAlike_WhenTheStepIsPastTierSixsRange", () => {
   const family = { ranges: [1, 2, 3, 4, 5, 6, 7, 8, 40, 80, 60, 120] } as AffixFamily;
   assert.deepEqual([dropRange(family, 5, 100), dropRange(family, 6, 100)], [[60, 120], [60, 120]]);

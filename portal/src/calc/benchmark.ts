@@ -99,6 +99,7 @@ function itemJobs(game: Game, job: string): Set<string> {
     out.add(plain);
     if (["Bard", "Dancer", "Minstrel", "Wanderer"].includes(plain)) out.add("BardDancer");
     if (["Kagerou", "Oboro"].includes(plain)) out.add("KagerouOboro");
+    if (plain === "Supernovice") out.add("SuperNovice");
   }
   return out;
 }
