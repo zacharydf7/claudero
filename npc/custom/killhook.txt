@@ -2,11 +2,14 @@
 //= One OnNPCKillEvent for the systems that act on a kill. It reads the kill once (the monster, where it fell and
 //= whether it's an elite) and finds the killer's party members on the map once (F_PartyHere in loot.txt), then calls
 //= each function in .Hooks$, attached to the killer:
-//=   callfunc <hook>, <monster>, <x>, <y>, <elite>, <account ids>, <count>, <level>, <exp rate>, <drop rate>
+//=   callfunc <hook>, <monster>, <x>, <y>, <elite>, <account ids>, <count>, <level>, <exp rate>, <drop rate>, <wild>,
+//=     <branch>
 //= <x> and <y> are 0 when the monster can't be found any more, <elite> is UMOB_ELITE (1 for an elite, 2 for its
 //= minions), <level> is UMOB_LEVEL, which a Waystone run raises, and <exp rate> is UMOB_EXPRATE, the percent of its EXP
 //= the monster gives (50 in a run's packs, F_RunHalf in instances.txt), and <drop rate> is UMOB_DROPRATE, the
-//= percent of its drop chances it keeps; all four are 0 when the monster can't be found.
+//= percent of its drop chances it keeps; all four are 0 when the monster can't be found. <wild> is UMOB_WILD, 1 for a
+//= monster from its map's spawn list, and <branch> is UMOB_BRANCH, 1 for one a branch called up (branches.txt), which
+//= only .Branch$'s hooks hear of: those of a map, a story or a quest stay with the monsters that belong there (#294).
 //= <account ids> holds the killer and each party member on the map and alive, and <count> says how many. A hook may
 //= attach any of them, and the killer is attached again before the next hook runs. A hook ends with return: end would
 //= skip the hooks after it. The hooks run in .Hooks$'s order: the Bestiary's comes before Map Stars', since a map's
@@ -33,7 +36,9 @@ OnInit:
 		"F_BriarKill", "F_RootKill", "F_JungleKill", "F_WebwoodKill", "F_GrottoKill",
 		"F_RuinKill", "F_ArchiveKill", "F_CoastKill", "F_CoveKill", "F_WreckKill",
 		"F_IsleKill", "F_LooseKill", "F_ValeKill", "F_GroundKill",
-		"F_DraftKill", "F_GnawKill";
+		"F_DraftKill", "F_GnawKill", "F_BranchKill";
+	setarray .Branch$, "F_FunKill", "F_BestHook", "F_SureElite", "F_StarKill", "F_CardBountyKill", "F_MasteryKill",
+		"F_WayKill", "F_MercKill", "F_HerbKill", "F_RebirthSphere";
 	end;
 
 OnNPCKillEvent:
@@ -43,8 +48,10 @@ OnNPCKillEvent:
 	// Every hook's work for a whole party can take more jumps than one script run allows.
 	freeloop(1);
 	for (.@h = 0; .@h < getarraysize(.Hooks$); .@h++) {
+		if (.@unit[UMOB_BRANCH] && inarray(.Branch$, .Hooks$[.@h]) < 0)
+			continue;
 		callfunc .Hooks$[.@h], .@mob, .@unit[UMOB_X], .@unit[UMOB_Y], .@unit[UMOB_ELITE], .@aids, .@n,
-			.@unit[UMOB_LEVEL], .@unit[UMOB_EXPRATE], .@unit[UMOB_DROPRATE];
+			.@unit[UMOB_LEVEL], .@unit[UMOB_EXPRATE], .@unit[UMOB_DROPRATE], .@unit[UMOB_WILD], .@unit[UMOB_BRANCH];
 		attachrid .@aids[0];
 	}
 	end;

@@ -43,7 +43,7 @@ for (let attempt = 1; ; attempt++) {
   }
 }
 
-const database = loadDatabase(), garden = loadGarden();
+const database = loadDatabase(), garden = loadGarden(), journal = loadJournal();
 const app = createApp({
   store,
   probe: tcpProbe(process.env),
@@ -54,7 +54,7 @@ const app = createApp({
   itemUses: loadItemUses(),
   adventures: loadAdventures(),
   paragon: loadParagon(),
-  journal: loadJournal(),
+  journal,
   garden,
   acts: loadActs(),
   events: loadEvents(),
@@ -68,7 +68,7 @@ const app = createApp({
   uniques: loadUniques(),
   runs: loadRuns(),
   guides: loadGuides(),
-  wiki: loadWiki(garden, database),
+  wiki: loadWiki(garden, database, journal.bestiary),
   serverName: process.env.SERVER_NAME || "EvermoreRO",
   secret,
   publicOrigin: process.env.PUBLIC_ORIGIN || undefined,

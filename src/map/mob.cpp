@@ -1455,6 +1455,13 @@ bool mob_elite_exorcised(const mob_data& md)
 	return md.possessed_spirits > 0 && map_foreachinmap(mob_count_spirits_sub, md.m, BL_MOB, md.id) == 0;
 }
 
+/// Whether a branch called the monster up, or it's a helper of one that a branch did (UMOB_BRANCH, #294).
+bool mob_from_branch(const mob_data& md)
+{
+	const mob_data* master = map_id2md(md.master_id);
+	return md.state.branch || (master != nullptr && master->state.branch);
+}
+
 /// Spawns elite_minion_min to elite_minion_max copies of an elite around it, as its slaves.
 static void mob_spawn_minions(mob_data& leader)
 {
@@ -3940,6 +3947,10 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 				if (it == nullptr)
 					continue;
 
+				// Custom: a branch's monster drops no branch of its own either, or one could call up the next (#294).
+				if (it->flag.dead_branch && mob_from_branch(*md))
+					continue;
+
 				// The loot script (npc/custom/loot.txt) drops the items it marks in $@ScriptDrop itself, with their
 				// bonuses rolled, and announces them. It runs on OnNPCKillEvent, so only kills that raise that event
 				// (below: no event label of their own, or UMOB_KILLEVENT) leave them out here.
@@ -4263,10 +4274,13 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 			}
 
 			// Party members anywhere on the map count the kill toward their quests, not just those nearby.
-			if (sd->status.party_id)
-				map_foreachinmap(quest_update_objective_sub, md->m, BL_PC, sd->status.party_id, md, sd->status.char_id);
-			else if (sd->avail_quests)
-				quest_update_objective(sd, md);
+			// One a branch called up counts toward none (UMOB_BRANCH, #294).
+			if (!mob_from_branch(*md)) {
+				if (sd->status.party_id)
+					map_foreachinmap(quest_update_objective_sub, md->m, BL_PC, sd->status.party_id, md, sd->status.char_id);
+				else if (sd->avail_quests)
+					quest_update_objective(sd, md);
+			}
 
 			if (achievement_db.mobexists(md->mob_id)) {
 				if (battle_config.achievement_mob_share > 0 && sd->status.party_id > 0)
@@ -4737,6 +4751,9 @@ int32 mob_summonslave(mob_data *md2,int32 *value,int32 amount,uint16 skill_id)
 			md->special_state.ai = md2->special_state.ai;
 		}
 		mob_spawn(md);
+		// Custom: kept on each, since a helper can call up its own, and only NPC_SUMMONSLAVE's know their master (#294).
+		if (mob_from_branch(*md2))
+			md->state.branch = 1;
 
 		if (hp_rate) //Scale HP
 			md->status.hp = md->status.max_hp*hp_rate/100;

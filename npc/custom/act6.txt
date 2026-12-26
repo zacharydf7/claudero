@@ -14,6 +14,7 @@ a6_vale2	mapflag	loadevent
 a6_ground	mapflag	loadevent
 a6_draft	mapflag	loadevent
 a6_gnawed	mapflag	loadevent
+a6_gnawed	mapflag	nobranch	// its MVP's own room (#294)
 
 //===== The Loose Roots ======================================
 // Levels 200 to 205: three bundles of root over nothing, between the ledge you come in on and the one where Stitchbeak

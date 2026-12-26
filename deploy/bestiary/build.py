@@ -3,9 +3,9 @@ spawns in the NPC files the map server loads, plus our own (db/import/mob_db.yml
 level, with the maps each spawns on, whether it's a boss or a rare spawn (one that only spawns on a respawn
 delay of RARE_DELAY or more, or is listed in RARE_ANYWAY), and whether it's a calendar event's boss (EVENTS), which
 takes fewer kills for each tier. A script can't list spawns itself, since monsters on maps
-nobody is on aren't spawned (dynamic_mobs). The same list goes to portal/src/bestiary.json, for the portal's Journal,
-with the tiers, bonuses and milestones from bestiary.txt, and each monster's group for the Journal's filters of the
-monsters outside the acts (GROUPS).
+nobody is on aren't spawned (dynamic_mobs). The branches' pools (branches.txt) come from the same list. The list goes to
+portal/src/bestiary.json too, for the portal's Journal, with the tiers, bonuses and milestones from bestiary.txt, each
+monster's group for the Journal's filters of the monsters outside the acts (GROUPS), and which pool it's in.
 
 Rerun it after adding spawns or monsters, from anywhere:
 python deploy/bestiary/build.py
@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'npc/custom/bestiary_spawns.txt'
 JSON_OUT = ROOT / 'portal/src/bestiary.json'
 SCRIPT = ROOT / 'npc/custom/bestiary.txt'
+BRANCHES = ROOT / 'npc/custom/branches.txt'
 # A spawn line's map, monster, amount, and respawn delay and its random extra, if it has them.
 SPAWN = re.compile(r'^([\w@-]+),\d+,\d+(?:,\d+,\d+)?\t(?:boss_|miniboss_)?monster\t[^\t]*\t(\d+),(\d+)'
                    r'(?:,(\d+)(?:,(\d+))?)?')
@@ -90,6 +91,19 @@ def is_rare(spawn):
     return int(spawn[4] or 0) >= RARE_DELAY or int(spawn[2]) in RARE_ANYWAY
 
 
+def branch(mob, kind, maps):
+    """The kind of branch (npc/custom/branches.txt) that can call the monster up: 'mvp', 'normal' or None. It has to spawn
+    on an act's map or in a Memory Rift, and be able to attack: egg sacs, mines and totems only make sense where they
+    are."""
+    if not any(re.match(r'a\d_', name) for name in maps):
+        return None
+    if mob.get('MvpExp', 0) > 0:
+        return 'mvp'
+    # Mode 06 of the AI types (doc/mob_db_mode_list.txt) can neither move nor attack.
+    can_attack = str(mob.get('Ai', '06')).zfill(2) != '06' and (mob.get('Modes') or {}).get('CanAttack', True)
+    return 'normal' if kind == 'normal' and can_attack else None
+
+
 def is_boss(mob):
     return mob.get('Class') in ('Boss', 'Guardian') or mob.get('MvpExp', 0) > 0
 
@@ -121,14 +135,20 @@ def main():
     listed.sort(key=lambda i: (mobs[i].get('Level', 1), i))
     lines = ['//===== Bestiary spawns ======================================',
              '//= Written by deploy/bestiary/build.py: the monsters the bestiary (bestiary.txt) lists, by level, with the',
-             "//= maps each spawns on, the bosses and the rare spawns. Don't edit it; rerun the script after adding",
+             "//= maps each spawns on, the bosses and the rare spawns, and the monsters the branches (branches.txt) can",
+             "//= call up. Don't edit it; rerun the script after adding",
              '//= spawns or monsters.',
              '//============================================================', '',
              '-\tscript\tBestiary Spawns\t-1,{', '\tend;', '', 'OnInit:']
-    ids = [str(i) for i in listed]
-    rows = [', '.join(ids[i:i + 14]) for i in range(0, len(ids), 14)]
-    lines.append('\tsetarray $@BestMobs, ' + ',\n\t\t'.join(rows) + ';')
+    def setarray(name, ids):
+        rows = [', '.join(map(str, ids[i:i + 14])) for i in range(0, len(ids), 14)]
+        lines.append('\tsetarray $@%s, ' % name + ',\n\t\t'.join(rows) + ';')
+
     kind = lambda i: 'boss' if is_boss(mobs[i]) else 'rare' if rare.get(i) == {True} else 'normal'
+    branches = {i: branch(mobs[i], kind(i), maps.get(i, [])) for i in listed}
+    setarray('BestMobs', listed)
+    setarray('BranchMobs', [i for i in listed if branches[i] == 'normal'])
+    setarray('BranchMvps', [i for i in listed if branches[i] == 'mvp'])
     # The scripts that name a monster without a spawn line, by its ID.
     naming = lambda i: {name for name, text in scripts.items() if re.search(r'(?<![\d.])%d(?!\d)' % i, text)}
     groups = {i: group(spawned_by.get(i) or naming(i)) for i in listed}
@@ -144,7 +164,7 @@ def main():
             lines.append('\t$@BestEvent[%d] = 1;' % i)
     lines += ['\tend;', '}', '']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
-    script = SCRIPT.read_text(encoding='utf-8')
+    script, branch_script = SCRIPT.read_text(encoding='utf-8'), BRANCHES.read_text(encoding='utf-8')
     data = {
         'tiers': table(script, 'BestTier'),
         'bossTiers': table(script, 'BestBossTier'),
@@ -156,10 +176,14 @@ def main():
         'foundMarks': table(script, 'BestFoundMarks'),
         # One elite in this many calls up an Echo on an Exalted map (#99, F_BestEcho).
         'echoChance': number(script, 'BestEchoChance'),
+        # The branches' items, their chances out of 10000 and how far from the user's level they reach (#294).
+        'branches': [dict(zip(('item', 'chance', 'levels'), kind)) for kind in
+                     zip(*(table(branch_script, 'Branch' + key) for key in ('Item', 'Chance', 'Levels')))],
         # What a monster's sure foil and elite cards take (#287, F_SureCard).
         'sureFoil': number(script, 'SureFoil'), 'sureElite': number(script, 'SureElite'),
         'monsters': [dict({'id': i, 'kind': kind(i), 'maps': list(dict.fromkeys(maps.get(i, [])))},
                           **({'group': groups[i]} if groups[i] else {}), **({'event': True} if event(i) else {}),
+                          **({'branch': branches[i]} if branches[i] else {}),
                           **({'crowd': True} if (mobs[i].get('Modes') or {}).get('Crowd') else {}))
                      for i in listed],
     }

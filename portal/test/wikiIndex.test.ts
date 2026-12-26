@@ -13,7 +13,7 @@ import { indexWiki, searchWiki, type WikiPick } from "../src/wikiIndex.ts";
 
 const DATABASE = loadDatabase(), ACTS = loadActs(), GUIDES = loadGuides();
 const { bestiary: BESTIARY } = loadJournal();
-const PAGES = loadWiki(loadGarden(), DATABASE);
+const PAGES = loadWiki(loadGarden(), DATABASE, BESTIARY);
 const INDEX = indexWiki(PAGES, GUIDES, DATABASE, ACTS, BESTIARY);
 
 /** A page of the Sinkmire's with a spoiler of each sort, and what the Wiki makes of it. */

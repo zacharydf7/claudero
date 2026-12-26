@@ -385,7 +385,8 @@ OnNPCKillEvent:
 	.@race = getmonsterinfo(.@mob, MOB_RACE);
 	.@rank = F_MarkRank();
 	for (.@t = 0; .@t < .Trials; .@t++) {
-		if (.TRank[.@t] > .@rank || #MarkTrials & (1 << .@t))
+		// What a branch called up counts for no trial (#294).
+		if (.@unit[UMOB_BRANCH] || .TRank[.@t] > .@rank || #MarkTrials & (1 << .@t))
 			continue;
 		if (.@t == .Exorcist) {
 			if (.@race == RC_Demon)

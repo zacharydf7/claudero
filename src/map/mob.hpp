@@ -417,6 +417,7 @@ struct mob_data : public block_list {
 		uint32 boss : 1;
 		uint32 copy_master_mode : 1; ///< Whether the spawned monster should copy the master's mode.
 		uint32 killevent : 1; // Custom: runs the OnNPCKillEvent labels after its own event label (UMOB_KILLEVENT)
+		uint32 branch : 1; // Custom: a branch called it up, so its death counts toward no quest (UMOB_BRANCH)
 		enum MobSkillState skillstate;
 		unsigned char steal_flag; //number of steal tries (to prevent steal exploit on mobs with few items) [Lupus]
 		unsigned char attacked_count; //For rude attacked.
@@ -617,6 +618,7 @@ void mob_elite_hit(mob_data& md, block_list& target, int64 damage, uint16 skill_
 void mob_elite_struck(mob_data& md, block_list& src, t_tick tick);
 void mob_elite_damaged(mob_data& md);
 bool mob_elite_exorcised(const mob_data& md);
+bool mob_from_branch(const mob_data& md);
 void mob_make_elite(mob_data& md, int32 mods);
 int32 mob_dead(mob_data *md, block_list *src, int32 type);
 void mob_revive(mob_data *md, uint32 hp);

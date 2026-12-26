@@ -4698,6 +4698,26 @@ Body:
       EliteLure = gettimetick(2) + 1800;
       dispbottom "Elite Lure: +" + $@EliteLureBoost + "% elite spawns on whatever map you're on, for 30 minutes.";
       specialeffect2 EF_BLOODDRAIN;
+  # The branches (#294) call up a monster near their user's level (npc/custom/branches.txt). The Elite Dead Branch's client
+  # name and sprite are in client-patch/SystemEN/itemInfo_C.lua.
+  - Id: 604
+    Type: Usable
+    Script: |
+      callfunc "F_Branch", 0;
+  - Id: 60743
+    AegisName: Elite_Dead_Branch
+    Name: Elite Dead Branch
+    Type: Usable
+    Buy: 1000
+    Weight: 100
+    Flags:
+      DeadBranch: true
+    Script: |
+      callfunc "F_Branch", 1;
+  - Id: 12103
+    Type: Usable
+    Script: |
+      callfunc "F_Branch", 2;
   # The Herb Pouch: the Alchemy Supplier sells it, and for an hour, which another adds to, the monsters its user's
   # party kills may drop herbs (F_HerbKill in npc/custom/market.txt). Its client name and sprite are in
   # client-patch/SystemEN/itemInfo_C.lua.

@@ -30,6 +30,7 @@ a5_tem02	mapflag	loadevent
 a5_tem03	mapflag	loadevent
 a5_forge	mapflag	loadevent
 a5_dun04	mapflag	loadevent
+a5_dun04	mapflag	nobranch	// its MVP's own room (#294)
 a5_isles	mapflag	loadevent
 a5_coil	mapflag	loadevent
 a5_rime	mapflag	loadevent

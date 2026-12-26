@@ -4099,6 +4099,8 @@
 	export_constant(UMOB_ELITEMODS);
 	export_constant(UMOB_EXORCISED);
 	export_constant(UMOB_MOBID);
+	export_constant(UMOB_WILD);
+	export_constant(UMOB_BRANCH);
 	export_constant(UMOB_KILLEVENT);
 	export_constant(UMOB_DROPRATE);
 	export_constant(UMOB_EXPRATE);

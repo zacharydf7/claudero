@@ -231,10 +231,16 @@ For example, on a Devoted map you've mastered, hunting a monster at Mastery IV, 
 0.5) = 4.5% of the time. When several players hunt the same map, the one whose boosts add up highest sets the
 chance.
 
+## Branches
+
+Ordinary monsters can drop a Dead Branch, elites an Elite Dead Branch and MVPs a Bloody Branch. Each calls up another
+monster of the same kind, near your level. No drop bonus changes the chances. The [Branches page](/wiki/branches) lists
+them, along with where branches work and what they can call up.
+
 ## Raising your chances
 
-- **Item Find:** raises everything above except zeny and supplies. It comes from gear bonuses, Rogue mastery, the
-  collection, the card album, Legacy, and the map's stars and your hunting streak there.
+- **Item Find:** raises everything above except zeny, supplies and branches. It comes from gear bonuses, Rogue mastery,
+  the collection, the card album, Legacy, and the map's stars and your hunting streak there.
 - **Shard Find:** raises shards and catalysts on top of Item Find. **Zeny Find** raises how much zeny a kill pays.
 - **Map stars and hunting streak:** each star raises every drop on its map by 4%, and the Conqueror star by 8%.
   Earning every star on a map adds 10% more, and earning every star in its region adds another 2%. Every 50 kills

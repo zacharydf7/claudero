@@ -3,10 +3,11 @@ import { test } from "node:test";
 import { loadDatabase } from "../src/database.ts";
 import { loadGarden } from "../src/garden.ts";
 import { loadGuides, renderMarkdown } from "../src/guides.ts";
-import { gardenTables, loadWiki, parseWiki } from "../src/wiki.ts";
+import { loadJournal } from "../src/journal.ts";
+import { branchTables, gardenTables, loadWiki, parseWiki } from "../src/wiki.ts";
 
-const GARDEN = loadGarden(), DATABASE = loadDatabase();
-const PAGES = loadWiki(GARDEN, DATABASE), TABLES = gardenTables(GARDEN, DATABASE);
+const GARDEN = loadGarden(), DATABASE = loadDatabase(), { bestiary: BESTIARY } = loadJournal();
+const PAGES = loadWiki(GARDEN, DATABASE, BESTIARY), TABLES = gardenTables(GARDEN, DATABASE);
 const page = PAGES.find(({ slug }) => slug === "garden")!;
 const named = (name: string) => GARDEN.plants.find((plant) => plant.name === name)!;
 
@@ -76,6 +77,25 @@ test("gardenTables_ShouldPairEveryPlantThatCanBe_WhenCalled", () => {
   for (const plant of GARDEN.plants) {
     const mate = GARDEN.plants.some(({ trade, likes }) => trade === plant.likes[0] && likes[0] === plant.trade);
     assert.equal(listed.includes(plant.name), mate, plant.name);
+  }
+});
+
+test("branchTables_ShouldListEachPoolsNamesByLevel_WhenGivenTheBestiary", () => {
+  const { branchDrops, branchMobs, branchMvps } = branchTables(BESTIARY, DATABASE);
+  assert.match(branchDrops, /\| \[Elite Dead Branch\]\(\/database\/items\/60743\) \| Any elite \| 5% \| an elite within 15 levels of yours \|/);
+  for (const [text, branch] of [[branchMobs, "normal"], [branchMvps, "mvp"]]) {
+    const listed = text.split("\n").slice(2).flatMap((row) => {
+      const [, from, to] = /^\| (\d+)–(\d+) \|/.exec(row)!.map(Number);
+      const names = [...row.matchAll(/\[([^\]]+)\]\(\/database\/monsters\/(\d+)\)/g)].map(([, name, id]) => {
+        const { level } = DATABASE.monster.get(Number(id))!;
+        assert.ok(level >= from && level <= to, `${name} in ${from} to ${to}`);
+        return name;
+      });
+      assert.equal(new Set(names).size, names.length);
+      return names;
+    });
+    const pool = BESTIARY.monsters.filter((monster) => monster.branch === branch);
+    assert.deepEqual(new Set(listed), new Set(pool.map(({ id }) => DATABASE.monster.get(id)!.name)));
   }
 });
 

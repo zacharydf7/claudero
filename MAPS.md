@@ -544,6 +544,7 @@ choosing (Vary what the player does). Act 1 shares one row, from its overhaul sk
 - [ ] NPCs follow the placement rules, placed from the minimap.
 - [ ] Every quest objective on the map is marked on the minimap until it's done.
 - [ ] A minimap of our own has a red dot on every visible warp, as official ones have (deploy/test_camps.py).
+- [ ] A town, a camp or an MVP's own room has the `nobranch` flag with its others (deploy/test_branches.py).
 - [ ] Drops, names and quests pass the audits, and the Wiki has the map's walkthrough.
 - [ ] The Variety and Format registries have a new row for this map, and its one-time quests count for its Chronicler
   star.

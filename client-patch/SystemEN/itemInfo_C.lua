@@ -73937,6 +73937,39 @@ tbl_override = {
 		ClassNum = 0,
 		costume = false
 	},
+	[604] = {
+		unidentifiedDisplayName = "Dead Branch",
+		unidentifiedResourceName = "고목나무가지",
+		unidentifiedDescriptionName = { "A twig which contains the mysterious power of eternity. It can summon a living creature...", "Summons a random monster within 15 levels of yours. It doesn't work in towns, instances or MVPs' own rooms, or on event maps.", "Any ordinary monster can drop one.", "Weight:^009900 5^000000" },
+		identifiedDisplayName = "Dead Branch",
+		identifiedResourceName = "고목나무가지",
+		identifiedDescriptionName = { "A twig which contains the mysterious power of eternity. It can summon a living creature...", "Summons a random monster within 15 levels of yours. It doesn't work in towns, instances or MVPs' own rooms, or on event maps.", "Any ordinary monster can drop one.", "Weight:^009900 5^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60743] = {
+		unidentifiedDisplayName = "Elite Dead Branch",
+		unidentifiedResourceName = "정예고목나무가지",
+		unidentifiedDescriptionName = { "A dead branch with a vein of gold in it. Whatever hears this one isn't small.", "Summons a random elite within 15 levels of yours. It doesn't work in towns, instances or MVPs' own rooms, or on event maps.", "Any elite can drop one.", "Weight:^009900 10^000000" },
+		identifiedDisplayName = "Elite Dead Branch",
+		identifiedResourceName = "정예고목나무가지",
+		identifiedDescriptionName = { "A dead branch with a vein of gold in it. Whatever hears this one isn't small.", "Summons a random elite within 15 levels of yours. It doesn't work in towns, instances or MVPs' own rooms, or on event maps.", "Any elite can drop one.", "Weight:^009900 10^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[12103] = {
+		unidentifiedDisplayName = "Bloody Branch",
+		unidentifiedResourceName = "피묻은나뭇가지",
+		unidentifiedDescriptionName = { "An ancient, gnarled branch with a contract written in blood upon the bark that can summon stronger creatures than regular Dead Branches.", "Summons a random ^FF0000MVP^000000 within 25 levels of yours. It doesn't work in towns, instances or MVPs' own rooms, or on event maps.", "Any MVP can drop one.", "Weight:^009900 20^000000" },
+		identifiedDisplayName = "Bloody Branch",
+		identifiedResourceName = "피묻은나뭇가지",
+		identifiedDescriptionName = { "An ancient, gnarled branch with a contract written in blood upon the bark that can summon stronger creatures than regular Dead Branches.", "Summons a random ^FF0000MVP^000000 within 25 levels of yours. It doesn't work in towns, instances or MVPs' own rooms, or on event maps.", "Any MVP can drop one.", "Weight:^009900 20^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[7776] = {
 		unidentifiedDisplayName = "Gym Pass",
 		unidentifiedResourceName = "카프라이용권",

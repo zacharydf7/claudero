@@ -6,7 +6,7 @@ it ("Used for") and where it comes from besides the monsters' drop lists ("Obtai
 - the scripts npc/scripts_custom.conf loads: quest rewards (the bounties and wave events too), the Hatter, the Artisan's
   jobs (crafting.txt, refiner.txt, marks.txt), the Armory, the Camp Cooks, the card album, Christmas, the Woods Hermit,
   Soulfall's Ferryman, the Mirage Oasis's Ayla, Map Stars' keys and chests, the Star Atlas's Waystone work, @magnify,
-  the NPC shops and loot.txt's extra monster loot;
+  the NPC shops, loot.txt's extra monster loot and the branches;
 - db/import/item_cash.yml: the Cash Shop.
 Random rewards (what chests, Ventures, delves and boxes hold, and quests' random uniques and gear) aren't
 lists of items, so they're left out.
@@ -601,6 +601,14 @@ def loot(tables):
             tables.sources[item].append(row('Monsters', 'Any map', note=note))
 
 
+def branches(tables):
+    body = bodies('branches.txt')['Branches']
+    for item, chance, kind in zip(array(body, '$@BranchItem'), array(body, '$@BranchChance'),
+                                  ('ordinary monster', 'elite', 'MVP'), strict=True):
+        tables.sources[item].append(row('Monsters', 'Any map', note=f'{chance / 100:g}% from any {kind}, outside '
+                                        'instances and events'))
+
+
 def trades(tables, names):
     """Each crafting trade's rich spots, materials crate (trades.txt) and the Memory Instances whose clears pay it, and the
     trades for the portal's crate card."""
@@ -671,6 +679,7 @@ def render():
     magnifier(tables)
     shops(tables, names, buy)
     loot(tables)
+    branches(tables)
     crates = trades(tables, names)
     garden(tables)
     cash_shop(tables)

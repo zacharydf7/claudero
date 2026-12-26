@@ -1,0 +1,81 @@
+//===== Branches =============================================
+//= Dead, Elite Dead and Bloody Branches (#294): what drops them, and what they call up. Every ordinary monster from a
+//= map's spawn list can drop a Dead Branch, every elite an Elite Dead Branch and every MVP a Bloody Branch (F_BranchKill),
+//= whatever its own drop list says. A branch calls up a monster near its user's level (F_Branch), from pools that
+//= deploy/bestiary/build.py writes to bestiary_spawns.txt: every ordinary monster, or every MVP, that players can find on
+//= an act's maps or in a Memory Rift. So a branch never brings anything that only an instance, a quest or an event has.
+//= A summoned monster (UMOB_BRANCH, as are any it summons) gives what one in the wild does, but drops no branch and counts
+//= toward no quest, and the kill hook leaves out every hook that isn't in its .Branch$ (killhook.txt).
+//= Branches don't work on a map with the nobranch flag, or in an instance (pc_isUseitem in src/map/pc.cpp).
+//============================================================
+
+// The two official towns that npc/mapflag/nobranch.txt leaves out. Our own maps have the flag with their others.
+moc_ruins	mapflag	nobranch
+wolfvill	mapflag	nobranch
+
+-	script	Branches	-1,{
+	end;
+
+OnInit:
+	// By kind: a Dead Branch, an Elite Dead Branch and a Bloody Branch.
+	setarray $@BranchItem, 604, 60743, 12103;
+	setarray $@BranchChance, 50, 500, 1000;	// how often its monsters drop one, out of 10000
+	setarray $@BranchLevels, 15, 15, 25;	// how far from its user's level the monster it calls up can be
+	end;
+}
+
+// F_Branch <kind>: the branches' item script. Calls up a random monster of the kind's pool beside the attached player,
+// within $@BranchLevels levels of theirs. A user below or above the whole pool, which is in order of level, gets what one
+// at its nearest end would. An Elite Dead Branch's is an elite. It's aggressive for a minute, as a branch's monster is in
+// the official game (dead_branch_active in conf/battle/items.conf).
+function	script	F_Branch	{
+	.@kind = getarg(0);
+	.@pool$ = .@kind == 2 ? "$@BranchMvps" : "$@BranchMobs";
+	.@count = getarraysize(getd(.@pool$));
+	.@from = getmonsterinfo(getd(.@pool$ + "[0]"), MOB_LV);
+	.@to = getmonsterinfo(getd(.@pool$ + "[" + (.@count - 1) + "]"), MOB_LV);
+	.@at = cap_value(BaseLevel, .@from, .@to);
+	freeloop(1);
+	for (.@i = 0; .@i < .@count; .@i++) {
+		.@mob = getd(.@pool$ + "[" + .@i + "]");
+		.@level = getmonsterinfo(.@mob, MOB_LV);
+		if (.@level >= .@at - $@BranchLevels[.@kind] && .@level <= .@at + $@BranchLevels[.@kind]) {
+			.@near[.@n] = .@mob;
+			.@n++;
+		}
+	}
+	monster "this", -1, -1, "--en--", .@near[rand(.@n)], 1;
+	.@gid = $@mobid[0];
+	setunitdata .@gid, UMOB_BRANCH, 1;
+	if (.@kind == 1)
+		setunitdata .@gid, UMOB_ELITE, 1;
+	sc_start4 SC_MODECHANGE, 60000, 1, 0, MD_AGGRESSIVE | MD_CANATTACK | MD_CANMOVE | MD_ANGRY, 0, 10000, SCSTART_NOAVOID,
+		.@gid;
+	return;
+}
+
+// F_BranchKill (a kill hook, killhook.txt): a monster from its map's spawn list can drop its kind's branch. Bosses and
+// rare spawns that aren't MVPs drop none, apart from the boss-class crowds that drop like normal monsters (MD_CROWD), and
+// neither do monsters in towns, those that give no experience, or Christmas's, which drop only the event's own loot.
+// The killer rolls for it, and so does each party member on the map while personal loot is on (F_LootRollers in loot.txt).
+// It counts as the monster's extra loot on the portal, as loot.txt's drops do (@DropMob).
+function	script	F_BranchKill	{
+	.@mob = getarg(0);
+	if (!getarg(9) || getmonsterinfo(.@mob, MOB_BASEEXP) <= 0 || getmapflag(strcharinfo(3), MF_TOWN)
+		|| callfunc("F_XmasMap", strcharinfo(3)))
+		return;
+	if (getmonsterinfo(.@mob, MOB_MVPEXP) > 0)
+		.@kind = 2;
+	else if ($@BestRare[.@mob] || ($@BestBoss[.@mob] && !(getmonsterinfo(.@mob, MOB_MODE) & MD_CROWD)))
+		return;
+	else
+		.@kind = getarg(3) == 1;
+	for (.@i = 0; .@i < callfunc("F_LootRollers", getarg(5)); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		@DropMob = .@mob;
+		if (rand(10000) < $@BranchChance[.@kind])
+			makeitem $@BranchItem[.@kind], 1, "this", getarg(1), getarg(2), true, getcharid(0), $@BranchChance[.@kind];
+		@DropMob = 0;
+	}
+	return;
+}

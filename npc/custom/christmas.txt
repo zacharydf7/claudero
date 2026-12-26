@@ -27,6 +27,9 @@ xm_town	mapflag	nomemo
 xm_fild01	mapflag	nomemo
 xm_toy01	mapflag	nomemo
 xm_toy02	mapflag	nomemo
+xm_fild01	mapflag	nobranch
+xm_toy01	mapflag	nobranch
+xm_toy02	mapflag	nobranch
 xm_town	mapflag	loadevent
 xm_fild01	mapflag	loadevent
 xm_toy01	mapflag	loadevent

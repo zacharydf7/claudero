@@ -19484,6 +19484,8 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_ELITEMODS, mob_elite_modifier_count(*md));
 			getunitdata_sub(UMOB_EXORCISED, mob_elite_exorcised(*md));
 			getunitdata_sub(UMOB_MOBID, md->mob_id);
+			getunitdata_sub(UMOB_WILD, md->spawn != nullptr);
+			getunitdata_sub(UMOB_BRANCH, mob_from_branch(*md));
 			getunitdata_sub(UMOB_KILLEVENT, md->state.killevent);
 			getunitdata_sub(UMOB_DROPRATE, md->droprate);
 			getunitdata_sub(UMOB_EXPRATE, md->exprate);
@@ -19875,6 +19877,7 @@ BUILDIN_FUNC(setunitdata)
 			case UMOB_RES: md->base_status->res = (int16)value; calc_status = true; break;
 			case UMOB_MRES: md->base_status->mres = (int16)value; calc_status = true; break;
 			case UMOB_DAMAGETAKEN: md->damagetaken = (uint16)value; break;
+			case UMOB_BRANCH: md->state.branch = value > 0; break;
 			case UMOB_KILLEVENT: md->state.killevent = value > 0; break;
 			case UMOB_DROPRATE: md->droprate = (uint16)value; break;
 			case UMOB_EXPRATE: md->exprate = (uint16)value; break;

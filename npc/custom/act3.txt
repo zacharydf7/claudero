@@ -38,6 +38,7 @@ a3_isle	mapflag	loadevent
 a3_dun01	mapflag	loadevent
 a3_dun02	mapflag	loadevent
 a3_dun03	mapflag	loadevent
+a3_dun03	mapflag	nobranch	// its MVP's own room (#294)
 a3_tide01	mapflag	loadevent
 a3_tide02	mapflag	loadevent
 a3_shrine	mapflag	loadevent

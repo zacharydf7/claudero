@@ -34,6 +34,7 @@ a2_dun02	mapflag	loadevent
 a2_dun02	mapflag	fog
 a2_dun03	mapflag	loadevent
 a2_dun04	mapflag	loadevent
+a2_dun04	mapflag	nobranch	// its MVP's own room (#294)
 a2_glass01	mapflag	loadevent
 a2_glass02	mapflag	loadevent
 a2_sealed	mapflag	loadevent

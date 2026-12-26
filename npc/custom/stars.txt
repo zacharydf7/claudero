@@ -362,10 +362,12 @@ function	script	F_StarFind	{
 }
 
 // F_StarKill (a kill hook, killhook.txt): a kill on a star map counts toward its stars and the hunting streak, for
-// the killer and each party member on the map.
+// the killer and each party member on the map. A monster a branch called up counts only on a map where it spawns too.
 function	script	F_StarKill	{
 	.@i = callfunc("F_StarAt", strcharinfo(3));
 	if (.@i < 0 || getmonsterinfo(getarg(0), MOB_BASEEXP) <= 0)
+		return;
+	if (getarg(10) && !compare($@BestMaps$[getarg(0)], " " + strcharinfo(3) + " "))
 		return;
 	.@elite = getarg(3) == 1;	// not its minions
 	.@map$ = $@StarMaps$[.@i];

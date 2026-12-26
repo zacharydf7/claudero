@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import type { Database } from "./database.ts";
 import { type GardenData, type GardenPlant, nextPlot, parentsOf, RESTS } from "./garden.ts";
 import { type Guide, parseGuide } from "./guides.ts";
+import type { Bestiary, BestiaryMonster } from "./journal.ts";
 
 /** What the Wiki sorts by, in the order it lists them. */
 export const WIKI_KINDS = { map: "Maps", quest: "Quests", boss: "Bosses", gear: "Gear and crafting" };
@@ -32,8 +33,8 @@ export interface WikiPage extends Guide {
 }
 
 /** Every page in src/wiki, with its tables filled in from the game's data. */
-export function loadWiki(garden: GardenData, database: Database): WikiPage[] {
-  const tables = gardenTables(garden, database);
+export function loadWiki(garden: GardenData, database: Database, bestiary: Bestiary): WikiPage[] {
+  const tables = { ...gardenTables(garden, database), ...branchTables(bestiary, database) };
   const folder = new URL("./wiki/", import.meta.url);
   return readdirSync(folder).map((file) => parseWiki(file.replace(/\.md$/, ""), readFileSync(new URL(file, folder), "utf8"),
     tables));
@@ -111,6 +112,32 @@ const table = (head: string[], rows: (string | number)[][]) =>
 const spoiler = (text: string) => `>!${text}!<`;
 const listed = (names: string[]) => new Intl.ListFormat("en-US").format(names);
 const box = (title: string, body: string) => `:::spoiler ${title}\n${body}\n:::`;
+
+/** The branches page's tables, by name, in Markdown: what drops each and what it calls up, and the monsters that can
+ * answer, by level. */
+export function branchTables({ branches, monsters }: Bestiary, database: Database): Record<string, string> {
+  const kinds = [["Any ordinary monster", "a monster"], ["Any elite", "an elite"], ["Any MVP", "an MVP"]];
+  const pool = (branch: BestiaryMonster["branch"], step: number) => {
+    // Monsters that share a name, as Dimiks do, show once a row.
+    const levels = new Map<number, Map<string, number>>();
+    for (const { id } of monsters.filter((monster) => monster.branch === branch)) {
+      const { name, level } = database.monster.get(id)!, from = Math.floor(level / step) * step;
+      const row = levels.get(from) ?? new Map<string, number>();
+      if (!row.has(name)) row.set(name, id);
+      levels.set(from, row);
+    }
+    return table(["Levels", "Monsters"], [...levels].map(([from, row]) =>
+      [`${Math.max(1, from)}–${from + step - 1}`,
+        [...row].map(([name, id]) => `[${name}](/database/monsters/${id})`).join(", ")]));
+  };
+  return {
+    branchDrops: table(["Branch", "Dropped by", "Chance", "Calls up"], branches.map(({ item, chance, levels }, kind) =>
+      [`[${database.item.get(item)!.name}](/database/items/${item})`, kinds[kind][0], `${chance / 100}%`,
+        `${kinds[kind][1]} within ${levels} levels of yours`])),
+    branchMobs: pool("normal", 10),
+    branchMvps: pool("mvp", 25),
+  };
+}
 
 /** The garden page's tables, by name, in Markdown. */
 export function gardenTables(garden: GardenData, database: Database): Record<string, string> {

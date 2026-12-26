@@ -168,6 +168,21 @@ Elites should feel like Diablo 2's champion and unique packs: a rare, tougher gr
 - Elites in the Haunted Woods are also Possessed: they shed Wisps as they lose HP, and killing every Wisp before the
   elite earns one more gear piece.
 
+## Branches
+
+Branches (#294, npc/custom/branches.txt) let a solo player call up one more fight: a Dead Branch an ordinary monster, an
+Elite Dead Branch an elite and a Bloody Branch an MVP.
+
+- **Drops:** one rule for every monster on a map's spawn list, whatever its own drop list says: 0.5% from ordinary
+  monsters, 5% from elites and 10% from MVPs. Mini-bosses and rare spawns drop none, and neither does anything a
+  script or another monster brings, so nothing can be farmed in a loop.
+- **What answers:** a random monster within 15 levels of the user (25 for an MVP), who counts as no lower or
+  higher than the pool's own ends. The pools are every ordinary monster or MVP on the acts' maps and in the Memory
+  Rifts, from the same spawn data as the bestiary, so a new map's monsters join when deploy/bestiary/build.py runs.
+- **What it counts for:** loot, experience, cards, the bestiary and card bounties, as in the wild. Never a quest, an
+  Armory trial, an act's boss, an Echo or an MVP's first kill, which stay where the monster lives (.Branch$ in
+  killhook.txt). The same goes for any helpers it summons.
+
 ## Marks
 
 Marks give players agency over rare finds: a lucky shard can be traded toward something they choose.

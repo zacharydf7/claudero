@@ -106,16 +106,36 @@ OnPCStatCalcEvent:
 	end;
 }
 
-// F_BestHook (a kill hook, killhook.txt): counts the kill of a monster that gives experience, as F_BestKill does.
+// F_BestHook (a kill hook, killhook.txt): counts the kill of a monster that gives experience, as F_BestKill does. An MVP
+// a branch called up counts only for accounts that have beaten it before: the first kill, which pays Legacy XP
+// (F_BestReach), earns its map a star (stars.txt) and lets the Reckoner call it (reckoning.txt), has to be where it lives.
+// Accounts that haven't still get the kill's own Legacy XP.
 function	script	F_BestHook	{
-	if (getmonsterinfo(getarg(0), MOB_BASEEXP) > 0)
-		callfunc "F_BestKill", getarg(0), getarg(4), getarg(5), getarg(7);
+	if (getmonsterinfo(getarg(0), MOB_BASEEXP) <= 0)
+		return;
+	.@n = getarg(5);
+	copyarray .@aids, getarg(4), .@n;
+	if (getarg(10) && getmonsterinfo(getarg(0), MOB_MVPEXP) > 0) {
+		for (.@i = .@n - 1; .@i >= 0; .@i--) {
+			attachrid .@aids[.@i];
+			if (#BestKill[getarg(0)])
+				continue;
+			dispbottom "Bestiary: this kill doesn't count. Beat " + getmonsterinfo(getarg(0), MOB_NAME)
+				+ " where it lives first.";
+			callfunc "F_LegacyKill", getarg(0), getarg(5), getarg(7);
+			deletearray .@aids[.@i], 1;
+			.@n--;
+		}
+	}
+	if (.@n)
+		callfunc "F_BestKill", getarg(0), .@aids, .@n, getarg(7), getarg(5);
 	return;
 }
 
-// F_BestKill <monster>{, <account ids>, <count>{, <exp rate>}}: counts a kill of it for the attached player and every
+// F_BestKill <monster>{, <account ids>, <count>{, <exp rate>{, <sharers>}}}: counts a kill of it for the attached player and every
 // party member on the same map and alive (F_PartyHere in loot.txt, unless the kill hook already found them), and gives
-// each their Legacy XP for it (legacy.txt), at <exp rate> percent (UMOB_EXPRATE) when it's given. A monster spawned
+// each their Legacy XP for it (legacy.txt), at <exp rate> percent (UMOB_EXPRATE) when it's given and as one of <sharers>,
+// where some of them don't count the kill. A monster spawned
 // with a death event doesn't run OnNPCKillEvent, so the scripts that spawn such bosses call this from their event.
 function	script	F_BestKill	{
 	.@mob = getarg(0);
@@ -135,7 +155,7 @@ function	script	F_BestKill	{
 		callfunc "F_BestCount", .@mob;
 		if (isequipped(61195))
 			callfunc "F_BestCount", .@mob;	// Naturalist's Spectacles: kills count twice
-		callfunc "F_LegacyKill", .@mob, .@n, getarg(3, 100);
+		callfunc "F_LegacyKill", .@mob, getarg(4, .@n), getarg(3, 100);
 	}
 	attachrid .@here[0];
 	return;

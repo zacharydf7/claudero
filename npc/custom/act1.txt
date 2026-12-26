@@ -36,6 +36,7 @@ a1_dun01	mapflag	loadevent
 a1_dun02	mapflag	loadevent
 a1_dun03	mapflag	loadevent
 a1_dun04	mapflag	loadevent
+a1_dun04	mapflag	nobranch	// its MVP's own room (#294)
 a1_guest	mapflag	nobranch
 a1_guest	mapflag	nomemo
 a1_guest	mapflag	noteleport

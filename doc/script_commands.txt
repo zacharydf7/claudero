@@ -9109,6 +9109,10 @@ Parameters (indexes) for monsters are:
 	UMOB_ELITEMODS (read only: the number of an elite's or minion's random modifiers)
 	UMOB_EXORCISED (read only: 1 when a Possessed elite has shed spirits and all of them are dead)
 	UMOB_MOBID (read only: the monster's ID, where UMOB_CLASS is the look it shows)
+	UMOB_WILD (read only: 1 when the monster comes from its map's spawn list, 0 when a script, a skill or an elite
+		brought it)
+	UMOB_BRANCH (1: a branch called up the monster or the one it's a slave of (npc/custom/branches.txt), so its death
+	             counts toward no quest)
 	UMOB_KILLEVENT (1: a monster with its own event label also runs the OnNPCKillEvent labels, after its label, when
 		a player kills it)
 	UMOB_DROPRATE (the percent of its drop chances the monster keeps, 100 normally: its own and MVP drops, and

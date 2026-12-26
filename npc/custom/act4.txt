@@ -31,6 +31,7 @@ a4_fire02	mapflag	loadevent
 a4_dun02	mapflag	loadevent
 a4_dun03	mapflag	loadevent
 a4_dun04	mapflag	loadevent
+a4_dun04	mapflag	nobranch	// its MVP's own room (#294)
 a4_soul01	mapflag	loadevent
 a4_soul02	mapflag	loadevent
 a4_soul03	mapflag	loadevent

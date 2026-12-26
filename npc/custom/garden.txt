@@ -953,6 +953,7 @@ OnInit:
 
 // Fennel in the garden, who draws its plots: a look for each, by what's in it, and its name.
 garden	mapflag	loadevent
+garden	mapflag	nobranch
 garden	mapflag	noteleport	// a Fly Wing would find the east house, and count as leaving
 
 garden,45,51,4	script	Fennel#garden	4_M_ALCHE_B,{

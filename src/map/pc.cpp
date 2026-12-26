@@ -6918,8 +6918,11 @@ bool pc_isUseitem(map_session_data *sd,int32 n)
 		return false; // You cannot use this item while storage is open.
 	}
 
-	if (item->flag.dead_branch && (mapdata->getMapFlag(MF_NOBRANCH) || mapdata_flag_gvg2(mapdata)))
+	// Custom: nor inside an instance, and the player is told (#294)
+	if (item->flag.dead_branch && (mapdata->getMapFlag(MF_NOBRANCH) || mapdata_flag_gvg2(mapdata) || mapdata->instance_id > 0)) {
+		clif_displaymessage(sd->fd, "You can't call up monsters here.");
 		return false;
+	}
 
 	if( itemdb_group.item_exists( IG_MF_NOTELEPORT, nameid ) ){
 		if( ( mapdata->getMapFlag(MF_NOTELEPORT) || mapdata_flag_gvg2( mapdata ) ) ){
