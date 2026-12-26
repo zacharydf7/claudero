@@ -76,8 +76,8 @@ OnInit:
 		"3010,3011,3012,3013,3014,3015,3016,3017,3018", "", "3091,3092,3105,3106",
 		"20632,20666,20670,20672,20675,20678", "", "";
 	// Where each act's guide stands, as the instance guides' own exits (instances.txt).
-	setarray $@MemBackX, 0, 48, 346, 170, 214, 115, 60;
-	setarray $@MemBackY, 0, 126, 206, 95, 188, 154, 80;
+	setarray $@MemBackX, 0, 62, 62, 62, 62, 62, 60;
+	setarray $@MemBackY, 0, 66, 66, 66, 66, 66, 80;
 	// Instance IDs start again from 1 when the server starts, so a character's run is kept with the start time.
 	$@MemBoot = gettimetick(2);
 	// The classic maps the official exits lead to.

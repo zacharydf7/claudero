@@ -261,7 +261,7 @@ OnInit:
 //===== Wanted: Elites =======================================
 // The Bounty Board template is in act1_side.txt.
 
-a3_camp,144,100,4	duplicate(BountyBoard)	Bounty Board#a3	2_BULLETIN_BOARD
+a3_camp,76,98,4	duplicate(BountyBoard)	Bounty Board#a3	2_BULLETIN_BOARD
 
 //===== Hold the Beacon ======================================
 // Act 3's wave event: three waves and the Tide Caller around the wreckers' beacon. The WaveEvent template, with each

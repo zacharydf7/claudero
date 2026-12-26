@@ -1798,4 +1798,10 @@ a6_vale2.rsw#The Dusk Vale#
 a6_ground.rsw#The Raising Ground#
 a6_draft.rsw#First Drafts#
 a6_gnawed.rsw#The Gnawed Heart#
+a1_man1l.rsw#Gloamhaven Manor: The Living Hall#
+a1_man1r.rsw#Gloamhaven Manor: The Ruined Hall#
+a1_man2l.rsw#Gloamhaven Manor: The Living Wings#
+a1_man2r.rsw#Gloamhaven Manor: The Ruined Wings#
+a1_man3l.rsw#Gloamhaven Manor: The Living Chapel#
+a1_man3r.rsw#Gloamhaven Manor: The Ruined Chapel#
 // --- End of custom maps ---

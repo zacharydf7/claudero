@@ -356,6 +356,22 @@ function	script	F_CampRide	{
 	end;
 }
 
+// F_CampRing "<middle>", "<leader's place>", "<travel>", "<expeditions>", "<who's there>", "<records>": a camp leader's
+// directions around the ring every camp shares (MAPS.md), with that camp's names for its places. The Camp Elder's own
+// (act1_quests.txt) also say what everyone does.
+function	script	F_CampRing	{
+	mes "^0000FFBy " + getarg(0) + "^000000: the waypoint, the Kafra, the Healer and the Shrine of Plenty.";
+	mes "^0000FFNorth, by " + getarg(1) + "^000000: me, the Bounty Board and the Adventure Board.";
+	mes "^0000FFNortheast, the market^000000: the Tool Dealer, the Armory, the Camp Cook and the Market Porter.";
+	mes "^0000FFEast, the workshop^000000: the Drill Master, the Artisan, the Hatter and the Gambler.";
+	mes "^0000FFSoutheast, " + getarg(2) + "^000000: the Hire Master, the Caravan Master and the Event Courier.";
+	mes "^0000FFSouthwest, " + getarg(3) + "^000000: " + getarg(4) + ".";
+	mes "^0000FFWest, the training yard^000000: the Mastery Keeper and the Job Master.";
+	mes "^0000FFNorthwest, " + getarg(5) + "^000000: the keepers of legacies, collections, the Bestiary and the " +
+		"card album.";
+	return;
+}
+
 // F_ActGate <act>, "<map>", <x>, <y>: warps to the act's area on <map> once the account has reached it, or else says
 // where the gate leads. A camp's gate into a late area is a shortcut back there, not a way to skip the act.
 function	script	F_ActGate	{

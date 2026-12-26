@@ -12,8 +12,8 @@ OnInit:
 	$@AdvName$[1] = "The Poring King's Feast";
 	$@AdvNpc$[1] = "Farmer Hetty";
 	$@AdvMap$[1] = "a1_camp";
-	$@AdvX[1] = 92;
-	$@AdvY[1] = 131;
+	$@AdvX[1] = 62;
+	$@AdvY[1] = 60;
 	$@AdvPlace$[1] = "Hunter's Rest";
 	$@AdvLow[1] = 15;
 	$@AdvHigh[1] = 25;
@@ -29,8 +29,8 @@ OnInit:
 	$@AdvName$[2] = "The Forgotten Mines";
 	$@AdvNpc$[2] = "Prospector Wyn";
 	$@AdvMap$[2] = "a4_camp";
-	$@AdvX[2] = 214;
-	$@AdvY[2] = 184;
+	$@AdvX[2] = 62;
+	$@AdvY[2] = 60;
 	$@AdvPlace$[2] = "Lanternhold";
 	$@AdvLow[2] = 76;
 	$@AdvHigh[2] = 84;
@@ -97,8 +97,8 @@ OnInit:
 	$@AdvName$[6] = "The Last Caravan";
 	$@AdvNpc$[6] = "Merchant Zafir";
 	$@AdvMap$[6] = "a2_camp";
-	$@AdvX[6] = 359;
-	$@AdvY[6] = 212;
+	$@AdvX[6] = 62;
+	$@AdvY[6] = 60;
 	$@AdvPlace$[6] = "Dunewatch";
 	$@AdvLow[6] = 45;
 	$@AdvHigh[6] = 52;
@@ -114,8 +114,8 @@ OnInit:
 	$@AdvName$[7] = "The Sunken Temple";
 	$@AdvNpc$[7] = "Sister Maren";
 	$@AdvMap$[7] = "a3_camp";
-	$@AdvX[7] = 124;
-	$@AdvY[7] = 93;
+	$@AdvX[7] = 62;
+	$@AdvY[7] = 60;
 	$@AdvPlace$[7] = "Vinehaven";
 	$@AdvLow[7] = 62;
 	$@AdvHigh[7] = 70;
@@ -131,8 +131,8 @@ OnInit:
 	$@AdvName$[8] = "The Fallen Monastery";
 	$@AdvNpc$[8] = "Brother Anselm";
 	$@AdvMap$[8] = "a5_camp";
-	$@AdvX[8] = 107;
-	$@AdvY[8] = 121;
+	$@AdvX[8] = 62;
+	$@AdvY[8] = 60;
 	$@AdvPlace$[8] = "Skyreach";
 	$@AdvLow[8] = 90;
 	$@AdvHigh[8] = 99;

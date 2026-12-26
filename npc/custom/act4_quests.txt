@@ -6,7 +6,7 @@
 //= act boss)
 //============================================================
 
-a4_camp,190,193,4	script	Lantern Warden#a4	4_M_NFDEADSWDMAN,{
+a4_camp,80,98,4	script	Lantern Warden#a4	4_M_NFDEADSWDMAN,{
 	setarray .@quests, 90301, 90302, 90303, 90304;
 	setarray .@names$, "The Headless Rider", "The Ash Bishop", "The Emberlord", "The Pale King";
 	mes "[Lantern Warden]";
@@ -46,11 +46,9 @@ a4_camp,190,193,4	script	Lantern Warden#a4	4_M_NFDEADSWDMAN,{
 			close;
 		case 2:
 			mes "[Lantern Warden]";
-			mes "You will find everything the other camps have, around the waypoint. The Kafra, Healer and Job " +
-				"Master are right by it, the Tool Dealer, Gambler and Camp Cook to the west, " +
-				"and the Artisan and Hatter to the northeast. The Mastery Keeper, Collector and the other " +
-				"keepers are to the north, and the Caravan Master, to the south, can take you to the other camps. " +
-				"The Hire Master near him rents mounts, falcons and carts, and hires out mercenaries.";
+			mes "We keep close to the light here. You will find everyone in a ring around the great lantern:";
+			callfunc "F_CampRing", "the great lantern", "my hall", "the stable", "the graveyard",
+				"the Reckoner, Prospector Wyn, the Turnkey and the Lamplighter", "the records house";
 			next;
 			break;
 		case 3:

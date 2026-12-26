@@ -1,8 +1,9 @@
 //===== Act 1 ================================================
 //= The first act, like Diablo 2's: new characters start in a camp, Hunter's Rest, with every service they need, and
-//= walk out through connected fields and a dungeon to about level 30. Every Act 1 map is a clone of an official one
-//= (deploy/maps.py), so the official NPCs, warps and spawns of the original stay where they are. The camp's NPCs live
-//= in their own files (starter_camp.txt, jobmaster.txt, healer.txt, crafting.txt, pull_cards.txt and marks.txt).
+//= walk out through connected fields and a dungeon to about level 30. Every Act 1 map but the camp is a clone of an
+//= official one (deploy/maps.py), so the official NPCs, warps and spawns of the original stay where they are. The
+//= camp's NPCs live in their own files (starter_camp.txt, jobmaster.txt, healer.txt, crafting.txt, pull_cards.txt and
+//= marks.txt).
 //=
 //= Hunter's Rest > Greenwood Road > Spore Hollow > Wolfrun Hills > Haunted Woods > Moonlit Hollows, with side ways:
 //= Rotwood Den is a cave passage from Spore Hollow to Wolfrun Hills, Mossgate Gardens is another way there, Greenwood Road's south edge leads into the
@@ -53,8 +54,8 @@ a1_fild09	mapflag	loadevent
 // Each warp sits where the original map's own warp was, with the same size, so every exit the minimaps mark leads
 // somewhere. Where the originals' neighbors aren't part of the act, exits are paired across the act instead.
 
-a1_camp,81,18,0	warp	a1_camp_fild01	5,2,a1_fild01,22,75
-a1_fild01,17,75,0	warp	a1_fild01_camp	1,1,a1_camp,81,22
+a1_camp,80,24,0	warp	a1_camp_fild01	5,1,a1_fild01,22,75
+a1_fild01,17,75,0	warp	a1_fild01_camp	1,1,a1_camp,80,29
 a1_fild01,262,91,0	warp	a1_fild01_fild02	2,4,a1_fild02,373,201
 // The farm track leaves the road through the gap in its west side. The farm's other two roads, west and south, are
 // closed (the Farmer, greenwood.txt).
@@ -65,10 +66,9 @@ a1_fild02,13,152,0	warp	a1_fild02_den	2,7,a1_den,32,168
 a1_den,32,172,0	warp	a1_den_fild02	3,1,a1_fild02,19,152
 a1_den,183,8,0	warp	a1_den_fild03	4,2,a1_fild03,19,175
 a1_fild03,16,175,0	warp	a1_fild03_den	2,4,a1_den,183,11
-// The road north, to Payon on the original, leads to the camp's north gate at the end of the path north from the
-// fire. That gate brings the player back here.
-a1_fild02,333,360,0	warp	a1_fild02_camp	5,3,a1_camp,92,165
-a1_camp,92,170,0	warp	a1_camp_fild02	2,2,a1_fild02,333,356
+// The road north, to Payon on the original, leads to the camp's north gate, which brings the player back here.
+a1_fild02,333,360,0	warp	a1_fild02_camp	5,3,a1_camp,96,125
+a1_camp,96,130,0	warp	a1_camp_fild02	5,2,a1_fild02,333,356
 a1_fild02,278,14,0	warp	a1_fild02_fild03	13,2,a1_fild03,83,382
 a1_fild03,83,386,0	warp	a1_fild03_fild02	13,2,a1_fild02,278,18
 // The hollow's other south exit and the hills' other north one meet in Mossgate Gardens. Its original has one exit, so
@@ -115,10 +115,10 @@ OnTouch:
 }
 a1_dun04,165,35,0	warp	a1_dun04_dun03	1,1,a1_dun03,165,266
 
-// The camp's cave, the way into the Moonlit Hollows on the original map, opens once the account has been there
+// The camp's cave, in its west, opens once the account has been in the Moonlit Hollows
 // (#A1Hollows, set by Act 1 below), as a shortcut back. It has its own gate in the Hollows' west alcove, apart from
 // the way in from the Haunted Woods, so each gate leads back to where the player came in.
-a1_camp,36,131,0	script	a1_camp_dun01	HIDDEN_WARP_NPC,2,2,{
+a1_camp,34,82,0	script	a1_camp_dun01	HIDDEN_WARP_NPC,2,2,{
 OnTouch:
 	if (#A1Hollows)
 		warp "a1_dun01", 22, 35;
@@ -126,7 +126,7 @@ OnTouch:
 		dispbottom "Something stirs deep in the cave. Find the Moonlit Hollows through the Haunted Woods first.";
 	end;
 }
-a1_dun01,17,35,0	warp	a1_dun01_camp	1,1,a1_camp,40,131
+a1_dun01,17,35,0	warp	a1_dun01_camp	1,1,a1_camp,36,76
 
 // Emberfall: the scorched trail in Greenwood Road's north-west corner and the way back stand on the same spot of the
 // two copies of the map, so walking through feels like stepping into the same woods, burned. Only characters who have
@@ -532,8 +532,8 @@ OnInit:
 	setarray $@A1WaypointMaps$, "a1_camp", "a1_fild02", "a1_fild03", "a1_fild04", "a1_dun02", "a1_fild01", "a1_den",
 		"a1_dun01", "a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02", "a1_ember03", "a1_fild05",
 		"a1_fild06", "a1_fild07", "a1_fild08", "a1_fild09";
-	setarray $@A1WaypointX, 66, 375, 90, 22, 214, 28, 36, 44, 281, 160, 53, 375, 48, 354, 42, 72, 84, 268;
-	setarray $@A1WaypointY, 129, 201, 371, 202, 195, 70, 162, 19, 19, 38, 347, 201, 47, 309, 236, 33, 35, 53;
+	setarray $@A1WaypointX, 80, 375, 90, 22, 214, 28, 36, 44, 281, 160, 53, 375, 48, 354, 42, 72, 84, 268;
+	setarray $@A1WaypointY, 74, 201, 371, 202, 195, 70, 162, 19, 19, 38, 347, 201, 47, 309, 236, 33, 35, 53;
 	end;
 
 // The camp's cave opens once the account has been in the Moonlit Hollows.
@@ -567,7 +567,7 @@ function	script	F_A1BowKill	{
 
 //===== Waypoints ============================================
 // The name after # is the waypoint's bit in #A1Waypoints.
-a1_camp,66,132,4	duplicate(Waypoint)	Waypoint#0	1_JOURNEY_STONE_F,3,3
+a1_camp,80,78,4	duplicate(Waypoint)	Waypoint#0	1_JOURNEY_STONE_F,3,3
 a1_fild02,375,204,4	duplicate(Waypoint)	Waypoint#1	1_JOURNEY_STONE_F,3,3
 a1_fild03,90,374,4	duplicate(Waypoint)	Waypoint#2	1_JOURNEY_STONE_F,3,3
 a1_fild04,22,205,4	duplicate(Waypoint)	Waypoint#3	1_JOURNEY_STONE_F,3,3
@@ -594,7 +594,7 @@ prontera,156,181,4	script	Camp Guide	105,{
 	mes "Want me to take you there?";
 	if (select("Go to Hunter's Rest:Cancel") == 1) {
 		close2;
-		warp "a1_camp", 66, 128;
+		warp "a1_camp", 80, 74;
 		end;
 	}
 	close;

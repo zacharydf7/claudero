@@ -2431,10 +2431,6 @@ bossnia_04.gat#gef_dun03.gat#
 bossnia_04.rsw#gef_dun03.rsw#
 유저인터페이스\map\bossnia_04.bmp#유저인터페이스\map\gef_dun03.bmp#
 // --- Custom maps, written by deploy/maps.py ---
-a1_camp.rsw#pay_arche.rsw#
-a1_camp.gat#pay_arche.gat#
-a1_camp.gnd#pay_arche.gnd#
-유저인터페이스\map\a1_camp.bmp#유저인터페이스\map\pay_arche.bmp#
 a1_fild01.gat#pay_fild08.gat#
 a1_fild01.gnd#pay_fild08.gnd#
 유저인터페이스\map\a1_fild01.bmp#유저인터페이스\map\pay_fild08.bmp#
@@ -2472,10 +2468,6 @@ a1_guest.rsw#ama_in02.rsw#
 a1_guest.gat#ama_in02.gat#
 a1_guest.gnd#ama_in02.gnd#
 유저인터페이스\map\a1_guest.bmp#유저인터페이스\map\ama_in02.bmp#
-a2_camp.rsw#harboro1.rsw#
-a2_camp.gat#harboro1.gat#
-a2_camp.gnd#harboro1.gnd#
-유저인터페이스\map\a2_camp.bmp#유저인터페이스\map\harboro1.bmp#
 a2_fild01.rsw#rockrdg1.rsw#
 a2_fild01.gat#rockrdg1.gat#
 a2_fild01.gnd#rockrdg1.gnd#
@@ -2524,10 +2516,6 @@ a2_dun04.rsw#ayo_dun02.rsw#
 a2_dun04.gat#ayo_dun02.gat#
 a2_dun04.gnd#ayo_dun02.gnd#
 유저인터페이스\map\a2_dun04.bmp#유저인터페이스\map\ayo_dun02.bmp#
-a3_camp.rsw#umbala.rsw#
-a3_camp.gat#umbala.gat#
-a3_camp.gnd#umbala.gnd#
-유저인터페이스\map\a3_camp.bmp#유저인터페이스\map\umbala.bmp#
 a3_fild01.rsw#um_fild04.rsw#
 a3_fild01.gat#um_fild04.gat#
 a3_fild01.gnd#um_fild04.gnd#
@@ -2579,10 +2567,6 @@ a3_dun03.rsw#tur_dun04.rsw#
 a3_dun03.gat#tur_dun04.gat#
 a3_dun03.gnd#tur_dun04.gnd#
 유저인터페이스\map\a3_dun03.bmp#유저인터페이스\map\tur_dun04.bmp#
-a4_camp.rsw#niflheim.rsw#
-a4_camp.gat#niflheim.gat#
-a4_camp.gnd#niflheim.gnd#
-유저인터페이스\map\a4_camp.bmp#유저인터페이스\map\niflheim.bmp#
 a4_fild01.rsw#nif_fild02.rsw#
 a4_fild01.gat#nif_fild02.gat#
 a4_fild01.gnd#nif_fild02.gnd#
@@ -2627,10 +2611,6 @@ a4_dun04.rsw#gefenia04.rsw#
 a4_dun04.gat#gefenia04.gat#
 a4_dun04.gnd#gefenia04.gnd#
 유저인터페이스\map\a4_dun04.bmp#유저인터페이스\map\gefenia04.bmp#
-a5_camp.rsw#hugel.rsw#
-a5_camp.gat#hugel.gat#
-a5_camp.gnd#hugel.gnd#
-유저인터페이스\map\a5_camp.bmp#유저인터페이스\map\hugel.bmp#
 a5_fild01.rsw#hu_fild06.rsw#
 a5_fild01.gat#hu_fild06.gat#
 a5_fild01.gnd#hu_fild06.gnd#

@@ -654,7 +654,7 @@ function	script	F_BestEntry	{
 	return;
 }
 
-a1_camp,72,155,4	script	Bestiary Keeper	4_M_SAGE_C,{
+a1_camp,63,91,5	script	Bestiary Keeper	4_M_SAGE_C,{
 	mes "[Bestiary Keeper]";
 	mes "Every monster you and yours hunt goes in the book. Hunt enough of one and you'll learn how to hurt it.";
 	mes "You can open it anywhere with @bestiary, too.";
@@ -662,8 +662,8 @@ a1_camp,72,155,4	script	Bestiary Keeper	4_M_SAGE_C,{
 	callfunc "F_Bestiary";
 	end;
 }
-a2_camp,340,222,4	duplicate(Bestiary Keeper)	Bestiary Keeper#a2	4_M_SAGE_C
-a3_camp,136,109,4	duplicate(Bestiary Keeper)	Bestiary Keeper#a3	4_M_SAGE_C
-a4_camp,195,201,4	duplicate(Bestiary Keeper)	Bestiary Keeper#a4	4_M_SAGE_C
-a5_camp,105,147,2	duplicate(Bestiary Keeper)	Bestiary Keeper#a5	4_M_SAGE_C
+a2_camp,63,91,5	duplicate(Bestiary Keeper)	Bestiary Keeper#a2	4_M_SAGE_C
+a3_camp,63,91,5	duplicate(Bestiary Keeper)	Bestiary Keeper#a3	4_M_SAGE_C
+a4_camp,63,91,5	duplicate(Bestiary Keeper)	Bestiary Keeper#a4	4_M_SAGE_C
+a5_camp,63,91,5	duplicate(Bestiary Keeper)	Bestiary Keeper#a5	4_M_SAGE_C
 a6_camp,63,91,5	duplicate(Bestiary Keeper)	Bestiary Keeper#a6	4_M_SAGE_C

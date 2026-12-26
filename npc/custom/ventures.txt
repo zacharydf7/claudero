@@ -42,8 +42,8 @@ function	script	F_VenSetup	{
 		'Daily$ = "V1Feast";
 		'TopLevel = 25;	// its highest level, past which its payouts fall off (F_RunTop in loot.txt)
 		'ExitMap$ = "a1_camp";
-		'ExitX = 92;
-		'ExitY = 128;
+		'ExitX = 65;
+		'ExitY = 62;
 		'Home$ = "Hunter's Rest";
 		'GuideShort$ = "Bram";
 		'Chest$ = "Feast Chest#201";
@@ -103,8 +103,8 @@ function	script	F_VenSetup	{
 		'Daily$ = "V2Mines";
 		'TopLevel = 84;	// its highest level, past which its payouts fall off (F_RunTop in loot.txt)
 		'ExitMap$ = "a4_camp";
-		'ExitX = 216;
-		'ExitY = 186;
+		'ExitX = 65;
+		'ExitY = 62;
 		'Home$ = "Lanternhold";
 		'GuideShort$ = "Holt";
 		'Chest$ = "Ore Chest#202";
@@ -254,8 +254,8 @@ function	script	F_VenSetup	{
 		'Daily$ = "V6Caravan";
 		'TopLevel = 52;	// its highest level, past which its payouts fall off (F_RunTop in loot.txt)
 		'ExitMap$ = "a2_camp";
-		'ExitX = 358;
-		'ExitY = 210;
+		'ExitX = 65;
+		'ExitY = 62;
 		'Home$ = "Dunewatch";
 		'GuideShort$ = "Odile";
 		'Chest$ = "Cargo Chest#206";
@@ -326,8 +326,8 @@ function	script	F_VenSetup	{
 		'Daily$ = "V7Temple";
 		'TopLevel = 70;	// its highest level, past which its payouts fall off (F_RunTop in loot.txt)
 		'ExitMap$ = "a3_camp";
-		'ExitX = 123;
-		'ExitY = 91;
+		'ExitX = 65;
+		'ExitY = 62;
 		'Home$ = "Vinehaven";
 		'GuideShort$ = "Talo";
 		'Chest$ = "Temple Chest#207";
@@ -390,8 +390,8 @@ function	script	F_VenSetup	{
 		'Daily$ = "V8Abbey";
 		'TopLevel = 99;	// its highest level, past which its payouts fall off (F_RunTop in loot.txt)
 		'ExitMap$ = "a5_camp";
-		'ExitX = 106;
-		'ExitY = 119;
+		'ExitX = 65;
+		'ExitY = 62;
 		'Home$ = "Skyreach";
 		'GuideShort$ = "Ilse";
 		'Chest$ = "Abbey Chest#208";
@@ -1011,9 +1011,9 @@ function	script	F_FeastKingComes	{
 	return;
 }
 
-// Farmer Hetty, by the road out of Hunter's Rest, sends players to Mossbrook once the account has found the way
+// Farmer Hetty, in the southwest of Hunter's Rest, sends players to Mossbrook once the account has found the way
 // past Wolfrun Hills (its waypoint, bit 2 of #A1Waypoints).
-a1_camp,92,131,4	script	Farmer Hetty	4_F_FRUIT,{
+a1_camp,62,60,7	script	Farmer Hetty	4_F_FRUIT,{
 	mes "[Farmer Hetty]";
 	if (!(#A1Waypoints & (1 << 2))) {
 		mes "Porings have overrun Mossbrook, my village down the road past Wolfrun Hills. Find your way out to the " +
@@ -1410,7 +1410,7 @@ OnInstanceInit:
 
 // Prospector Wyn, by the Turnkey in Lanternhold, sends players down into the Forgotten Mines once the account has
 // found the Burning Deep (its waypoint, bit 7 of #A4Waypoints).
-a4_camp,214,184,4	script	Prospector Wyn	4_M_EINMINER,{
+a4_camp,62,60,7	script	Prospector Wyn	4_M_EINMINER,{
 	mes "[Prospector Wyn]";
 	if (!(#A4Waypoints & (1 << 7))) {
 		mes "The old mines under Lanternhold caved in years ago, and the richest seams went down with them. Find " +
@@ -2707,9 +2707,9 @@ OnInstanceInit:
 	end;
 }
 
-// Merchant Zafir, beside the Caravan Master in Dunewatch, sends players out with the Last Caravan once the account has
+// Merchant Zafir, in the southwest of Dunewatch, sends players out with the Last Caravan once the account has
 // reached the Mirage Oasis (its waypoint, bit 7 of #A2Waypoints).
-a2_camp,359,212,4	script	Merchant Zafir	1_M_MERCHANT,{
+a2_camp,62,60,7	script	Merchant Zafir	1_M_MERCHANT,{
 	mes "[Merchant Zafir]";
 	if (!(#A2Waypoints & (1 << 7))) {
 		mes "My last caravan of the season leaves for the oasis soon, and I need guards who know the desert. Find " +
@@ -3101,9 +3101,9 @@ function	script	F_TemSerpent	{
 	return;
 }
 
-// Sister Maren, beside the Caravan Master in Vinehaven, sends players into the Sunken Temple once the account has
+// Sister Maren, in the southwest of Vinehaven, sends players into the Sunken Temple once the account has
 // reached the Rootdeep (its first waypoint, bit 2 of #A3Waypoints).
-a3_camp,124,93,4	script	Sister Maren	4_F_SISTER,{
+a3_camp,62,60,7	script	Sister Maren	4_F_SISTER,{
 	mes "[Sister Maren]";
 	if (!(#A3Waypoints & (1 << 2))) {
 		mes "The temple under the lake has gone dark, and the sisters who kept it haven't come back. I need people " +
@@ -3626,9 +3626,9 @@ function	script	F_AbbRing	{
 	close;
 }
 
-// Brother Anselm, beside the Caravan Master in Skyreach, sends players into the Fallen Monastery once the account has
+// Brother Anselm, in the southwest of Skyreach, sends players into the Fallen Monastery once the account has
 // reached Rimeholt (its first waypoint, bit 5 of #A5Waypoints).
-a5_camp,107,121,4	script	Brother Anselm	4_M_MONK,{
+a5_camp,62,60,7	script	Brother Anselm	4_M_MONK,{
 	mes "[Brother Anselm]";
 	if (!(#A5Waypoints & (1 << 5))) {
 		mes "I fled my abbey when the crusade came, and I need fighters who can stand against what the abbey has become. " +

@@ -470,11 +470,13 @@ to the next, so a new player always knows where to go and never has to look up a
   listings that run out or are taken back. Prices can be lowered and listings taken back at the clerk or on the
   character's portal page, but raising a price costs 2% of the raise and happens only at the clerk. Equipped, favorite,
   broken, bound, rental and untradable items and pet eggs can't be listed.
-- Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
-  the Kafra, Healer, Job Master and shops in small groups around its fire and the Artisan, who does every gear job, in
-  the northwest corner, and leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the
-  Moonlit Hollows. Every exit a minimap marks leads somewhere, so the act has side ways too: Rotwood Den is a cave
-  passage from Spore Hollow to Wolfrun Hills.
+- The five acts' camps are maps made for them, each built from its region's own tiles and buildings, and all share one
+  order (MAPS.md): everyone stands in a ring around the fire, fountain or lantern, on the same cells in every camp, so a
+  player who knows one knows them all.
+- Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, its camp, and
+  leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows. Every exit a
+  minimap marks leads somewhere, so the act has side ways too: Rotwood Den is a cave passage from Spore Hollow to Wolfrun
+  Hills.
 - Greenwood Road, the act's first field (levels 1 to 12), is a sunny forest road where new characters find their feet
   (#199). Its seven monsters live in bands that get harder the farther they are from the camp's gate: Dew Slimes, Hedge
   Piglets, Dust Moths, Nettle Wasps around the hives up the west side, Grove Monkeys, and Briar Spiders in the thorns,
@@ -994,7 +996,7 @@ to the next, so a new player always knows where to go and never has to look up a
   source: bSplitTrail, bTrapEncore and bOrderRefused.
 - The Unmade (#276, npc/custom/act6.txt) is act 6 in the scripts' tables, a region for fourth classes at levels 200 to
   215, reached through a second hole Nib finds (Outward, 90601). The Christmas event, which had slot 6, moved to 9. Its
-  hub, Selvage (a6_camp), is a map made for it, with everybody where the five acts' hubs will have them; it grows for each
+  hub, Selvage (a6_camp), is a map made for it, with everybody where the five acts' hubs have them; it grows for each
   account as the story goes on (F_SelvageGrows), in people, lights and goods, since a building can't be hidden from one
   player.
 - Its monsters have RES and MRES, with a trait for each map (Unfinished in mob_db.yml, battle_first_touch in battle.cpp).
@@ -1023,8 +1025,9 @@ to the next, so a new player always knows where to go and never has to look up a
   the calculator picks for it, and most tie a second fourth-class skill to that one, which nothing in Tier 5 or 6 does. A
   skill they cast costs no AP and needs no status or weapon (uniquecast). Twenty of the Unmade's normal monsters carry
   one each, and each of its bosses has one of its own.
-- Every act map but Selvage is a clone of an official map with its own name, monsters and NPCs, so official content stays
-  where it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
+- Every act map but the camps and Gloamhaven Manor is a clone of an official map with its own name, monsters and NPCs, so
+  official content stays where it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server
+  and in the client.
 - Each area shows its name and recommended power when a player walks in.
 - Gravestones (#180, npc/custom/tombs.txt): a rare monster or field boss leaves a gravestone where it fell until it
   respawns, showing who killed it, when, and how long until it returns. For a cost in its own map's materials (Kafra
@@ -1205,7 +1208,7 @@ to the next, so a new player always knows where to go and never has to look up a
   The Adventure Board (npc/custom/adventure.txt) lists every Venture in one place: deploy/adventure/build.py reads
   each one's entrance, levels, uniques and stars from its scripts, for the portal's Adventures page (with the
   account's stars, clears and best times), @adventure (the Ventures the character can run now) and a board beside
-  the Market Porter in each camp and beside the Venture entrances in the Market Square.
+  the leader in each camp and beside the Venture entrances in the Market Square.
 - The portal's Database pages (#104) list every item and monster in the databases and every map with monsters:
   deploy/database/build.py writes them to portal/src/database.json, with drop chances scaled as the map server scales
   them and each item's description from the client. It also cuts the pictures out of the game client (item icons and
@@ -1273,10 +1276,8 @@ to the next, so a new player always knows where to go and never has to look up a
   the job, and then generated ones that recolor the same parts of the outfit the client's colors change. Generated
   colors match across jobs: wherever the client has no color of its own, 2 is rust, 3 slate, 4 crimson, 5 navy, 6
   forest, 7 violet, 8 charcoal, 9 ivory, 10 gold and 11 teal (deploy/palettes/build.py, #67).
-- Act 1's camp keeps what players use on most visits around its waypoint and the rest out of the way (#165): the workshop
-  corner in the northwest (Artisan, Hatter, Gambler and Drill Master) and the records corner in the north (Bestiary,
-  Album, Collections, Legacy and Mastery). Side-quest givers stand on the map their quest is about or at the
-  way into it, except those who offer something repeatable, such as a Venture.
+- Side-quest givers stand on the map their quest is about or at the way into it, not in a camp, except those who offer
+  something repeatable, such as a Venture.
 - Every camp has a Shrine of Plenty (npc/custom/shrine.txt), and they share one offering bowl, a zeny sink for the
   whole server. The player whose offering fills it (1,000,000 zeny) picks +10% experience or +10% drops for everyone
   for an hour, announced with thanks to the top three donors; picking a blessing that's still running adds an hour to

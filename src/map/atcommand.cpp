@@ -2151,11 +2151,11 @@ ACMD_FUNC(go)
 		{ MAP_MALAYA,      242, 211 }, // 34=Malaya Port
 		{ MAP_ECLAGE,      110,  39 }, // 35=Eclage
 		{ MAP_LASAGNA,     193, 182 }, // 36=Lasagna
-		{ "a1_camp",       66, 128 }, // 37=Hunter's Rest, the Act 1 camp
-		{ "a2_camp",      334, 204 }, // 38=Dunewatch, the Act 2 camp
-		{ "a3_camp",      132,  83 }, // 39=Vinehaven, the Act 3 camp
-		{ "a4_camp",      192, 183 }, // 40=Lanternhold, the Act 4 camp
-		{ "a5_camp",      100, 160 }, // 41=Skyreach, the Act 5 camp
+		{ "a1_camp",       80,  74 }, // 37=Hunter's Rest, the Act 1 camp
+		{ "a2_camp",       80,  74 }, // 38=Dunewatch, the Act 2 camp
+		{ "a3_camp",       80,  74 }, // 39=Vinehaven, the Act 3 camp
+		{ "a4_camp",       80,  74 }, // 40=Lanternhold, the Act 4 camp
+		{ "a5_camp",       80,  74 }, // 41=Skyreach, the Act 5 camp
 	};
 
 	nullpo_retr(-1, sd);

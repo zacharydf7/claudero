@@ -1,8 +1,8 @@
 //===== Act 4 ================================================
 //= The fourth act, the underworld, for about levels 73 to 86. The Caravan Masters travel to Lanternhold, the Act 4
 //= camp, once the character has beaten the Drowned Tyrant, and the far end of Act 3's Rootdeep opens onto the Weeping
-//= Fields. As in the other acts, every map is a clone of an official one (deploy/maps.py), and the camp has every
-//= service Hunter's Rest has.
+//= Fields. As in the other acts, every map but the camp is a clone of an official one (deploy/maps.py), and the camp
+//= has every service Hunter's Rest has.
 //=
 //= Lanternhold > Gallows Heath > Weeping Fields > (the ferry) > Nameless Shore > Ashen Cathedral F1 and F2 > Damned
 //= City F1 to F3 > Pale Throne, with side ways: the Burning Deep below the city's first and second floors, the roots
@@ -42,8 +42,8 @@ a4_crypt02	mapflag	loadevent
 // aren't part of the act are paired across the act. The Nameless Shore, which has no way in on the original, is
 // reached by the ferry below, and where a map has a second way in, its gate sits at a dead end of the original.
 
-a4_camp,18,151,0	warp	a4_camp_fild01	1,1,a4_fild01,376,235
-a4_fild01,379,235,0	warp	a4_fild01_camp	1,1,a4_camp,20,153
+a4_camp,15,81,0	warp	a4_camp_fild01	1,4,a4_fild01,376,235
+a4_fild01,379,235,0	warp	a4_fild01_camp	1,1,a4_camp,20,81
 a4_fild01,21,312,0	warp	a4_fild01_fild02	1,1,a4_fild02,343,322
 a4_fild02,345,323,0	warp	a4_fild02_fild01	1,1,a4_fild01,23,312
 
@@ -94,10 +94,10 @@ a4_fire01,12,160,0	warp	a4_fire01_dun02	1,1,a4_dun02,240,23
 a4_fire01,242,241,0	warp	a4_fire01_fire02	1,1,a4_fire02,47,30
 a4_fire02,47,28,0	warp	a4_fire02_fire01	1,1,a4_fire01,242,239
 
-// The Pale Throne's back door leads out to the camp's east gate, at the north end of a lane in its southeast. The gate
-// opens once the account has reached the throne (F_ActGate in acts.txt).
-a4_dun04,287,95,0	warp	a4_dun04_camp	1,1,a4_camp,297,82
-a4_camp,297,87,0	script	a4_camp_dun04	WARPNPC,1,1,{
+// The Pale Throne's back door leads out to the camp's east gate, which opens once the account has reached the throne
+// (F_ActGate in acts.txt).
+a4_dun04,287,95,0	warp	a4_dun04_camp	1,1,a4_camp,140,81
+a4_camp,145,81,0	script	a4_camp_dun04	WARPNPC,1,4,{
 OnTouch:
 	callfunc "F_ActGate", 4, "a4_dun04", 284, 95;
 	end;
@@ -107,7 +107,7 @@ a4_dun04,283,93,4	script	To Lanternhold#a4	2_BOARD1,{
 	mes "^777777Through the back door: Lanternhold, the camp.^000000";
 	close;
 }
-a4_camp,300,85,4	script	To the Pale Throne#a4	2_BOARD1,{
+a4_camp,138,84,4	script	To the Pale Throne#a4	2_BOARD1,{
 	mes "^777777East: the Pale Throne, by its back door.^000000";
 	close;
 }
@@ -388,14 +388,14 @@ OnInit:
 	setarray $@A4WaypointMaps$, "a4_camp", "a4_fild01", "a4_fild02", "a4_shore", "a4_abbey01", "a4_abbey02",
 		"a4_dun01", "a4_fire01", "a4_fire02", "a4_dun02", "a4_dun03", "a4_dun04", "a4_soul01", "a4_soul02",
 		"a4_soul03", "a4_crypt01", "a4_crypt02";
-	setarray $@A4WaypointX, 192, 376, 343, 255, 51, 149, 40, 126, 47, 203, 266, 33, 359, 343, 255, 146, 146;
-	setarray $@A4WaypointY, 183, 235, 322, 215, 12, 11, 103, 68, 30, 34, 168, 270, 266, 322, 215, 38, 22;
+	setarray $@A4WaypointX, 80, 376, 343, 255, 51, 149, 40, 126, 47, 203, 266, 33, 359, 343, 255, 146, 146;
+	setarray $@A4WaypointY, 74, 235, 322, 215, 12, 11, 103, 68, 30, 34, 168, 270, 266, 322, 215, 38, 22;
 	end;
 }
 
 //===== Waypoints ============================================
 // The name after # is 300 plus the waypoint's bit in #A4Waypoints.
-a4_camp,190,186,4	duplicate(Waypoint)	Waypoint#300	1_JOURNEY_STONE_F,3,3
+a4_camp,80,78,4	duplicate(Waypoint)	Waypoint#300	1_JOURNEY_STONE_F,3,3
 a4_fild01,373,235,4	duplicate(Waypoint)	Waypoint#301	1_JOURNEY_STONE_F,3,3
 a4_fild02,340,322,4	duplicate(Waypoint)	Waypoint#302	1_JOURNEY_STONE_F,3,3
 a4_shore,250,216,4	duplicate(Waypoint)	Waypoint#303	1_JOURNEY_STONE_F,3,3
@@ -414,11 +414,9 @@ a4_crypt01,137,40,4	duplicate(Waypoint)	Waypoint#315	1_JOURNEY_STONE_D,3,3
 a4_crypt02,141,24,4	duplicate(Waypoint)	Waypoint#316	1_JOURNEY_STONE_D,3,3
 
 //===== Lanternhold ==========================================
-// Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups around the waypoint: the
-// Kafra, Healer and Job Master by it, the traders to the west, the crafters to the northeast, the keepers to the north
-// and the Caravan Master (act2.txt) to the south.
+// Every service Hunter's Rest has (starter_camp.txt and the files it names), on the same cells.
 
-a4_camp,184,190,5	script	Kafra Employee::kaf_a4_camp	4_F_NFDEADKAFRA,{
+a4_camp,75,81,4	script	Kafra Employee::kaf_a4_camp	4_F_NFDEADKAFRA,{
 	callfunc "F_KafSet";
 	mes "[Kafra Employee]";
 	mes "Welcome to Lanternhold!";
@@ -427,14 +425,14 @@ a4_camp,184,190,5	script	Kafra Employee::kaf_a4_camp	4_F_NFDEADKAFRA,{
 	mes "you. So how can I be";
 	mes "of service today?";
 	callfunc "F_Kafra",5,11,0,40,800;
-	savepoint "a4_camp",192,183,1,1;
+	savepoint "a4_camp",80,74,1,1;
 	callfunc "F_KafEnd",0,1,"at Lanternhold";
 }
-a4_camp,196,172,1	duplicate(Hire Master#camp)	Hire Master#a4	105
-a4_camp,196,190,3	duplicate(Healer)	Healer#a4	909
-a4_camp,184,182,7	duplicate(Job Master)	Job Master#a4	123
-a4_camp,185,201,4	duplicate(Mastery Keeper)	Mastery Keeper#a4	4_M_SAGE_A
-a4_camp,190,200,4	duplicate(Collector)	Collector#a4	4_M_EINOLD
-a4_camp,177,184,6	duplicate(Gambler#camp)	Gambler#a4	4_M_ROGUE
-a4_camp,177,188,6	duplicate(Tool Dealer#camp)	Tool Dealer#a4	53
-a4_camp,186,172,0	duplicate(Caravan Master)	Caravan Master#a4	4_M_DESERT
+a4_camp,101,63,1	duplicate(Hire Master#camp)	Hire Master#a4	105
+a4_camp,85,81,4	duplicate(Healer)	Healer#a4	909
+a4_camp,56,77,6	duplicate(Job Master)	Job Master#a4	123
+a4_camp,56,73,6	duplicate(Mastery Keeper)	Mastery Keeper#a4	4_M_SAGE_A
+a4_camp,60,88,5	duplicate(Collector)	Collector#a4	4_M_EINOLD
+a4_camp,104,67,2	duplicate(Gambler#camp)	Gambler#a4	4_M_ROGUE
+a4_camp,94,94,3	duplicate(Tool Dealer#camp)	Tool Dealer#a4	53
+a4_camp,98,60,1	duplicate(Caravan Master)	Caravan Master#a4	4_M_DESERT

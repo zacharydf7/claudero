@@ -203,6 +203,11 @@ Place NPCs from the map's minimap so they spread out and pull players around the
   Hand, the White Knight, Khalitzburg, the feed boxes and the seals stand in their halls among the guests and guards:
   nothing starts before the player says so, and the halls stay empty once they're cleared.
 - On a dead-end map with one warp, make the route itself the journey: put NPCs along the way, not all near the warp.
+- The camps are the exception to the spacing above. Players come there for the services, so everyone stands in one ring
+  around the fire, fountain or lantern, in the same order and on the same cells in every camp: the services by the fire,
+  the leader and boards north, the market northeast, the workshop east, travel southeast, expeditions southwest,
+  training west and the keepers northwest. Players arrive at 80, 74, just south of the fire. A new NPC joins the side
+  its job belongs to in all of them (deploy/test_camps.py).
 
 ## Audits
 

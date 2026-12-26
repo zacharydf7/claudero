@@ -18,7 +18,7 @@ click.
 ## Getting there
 
 The way in is on the east side of [the Haunted Woods](/wiki/woods), at 382, 290. Once anybody on your account has been here, the cave in
-Hunter's Rest at 36, 131 takes you here too.
+Hunter's Rest at 34, 82 takes you here too.
 
 | Floor | Levels | The way down | The Waypoint |
 | --- | --- | --- | --- |

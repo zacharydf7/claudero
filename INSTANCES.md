@@ -377,9 +377,8 @@ the most replayable Venture, so it belongs at 99, where people replay.
 | Act 5 | 90-99 | The Fallen Monastery | Reaching Rimeholt |
 | 99 | Paragon | The endgame Ventures (so far the Labyrinth, the Dragon's Hoard and the Tournament) | A Paragon character who has beaten Act 5, or whose account has opened Waystones before |
 
-- **Entrances** stand near each act's camp hub, in the small themed groups NPC placement asks for, not beside the
-  instance guide (Act 4's Prospector Wyn is the exception). The 99 catalog's entrances are in the Market Square, beside
-  the Star Atlas.
+- **Entrances** stand in the southwest of each act's camp, next to the instance guide (MAPS.md has the camps' order).
+  The 99 catalog's entrances are in the Market Square, beside the Star Atlas.
 - **One per act at first.** A second Venture per act (the Carnival, the Airship) comes only after the first round
   has been played and tuned.
 - **Staying relevant at 99:** every leveling Venture has an Empowered version (section 9). Its own uniques keep
@@ -712,7 +711,7 @@ adding the next Venture is mostly data.
   - **@adventure**: the Ventures the character can run now (a Normal one from its lowest level, the Empowered ones
     once it can open Waystones), each with where to go and the account's stars, and the rest in one line each with
     what opens them.
-  - **The Adventure Board**, a notice board beside the Market Porter in each camp and beside the Venture entrances in
+  - **The Adventure Board**, a notice board beside the leader in each camp and beside the Venture entrances in
     the Market Square, with the same list as a menu. Picking one shows its details and, when its entrance is on the same
     map, marks it on the minimap.
   - **The featured Venture** waits for the Omens (section 12), so the page and the board leave it out until then.
@@ -722,7 +721,7 @@ adding the next Venture is mostly data.
 ### Phase C: the rest of the act Ventures
 
 - **The Last Caravan** first, the Escort Venture (Act 2, levels 45 to 52, about 15 minutes).
-  - **How it plays.** Merchant Zafir stands beside the Caravan Master in Dunewatch and sends players out once the
+  - **How it plays.** Merchant Zafir stands in the southwest of Dunewatch and sends players out once the
     account has reached the Mirage Oasis. The map is a copy of the Sograt Desert's long field (moc_fild12): a road
     from the south gate across open sand and through two ridges to an oasis at the north end. Caravan Master Odile
     leads the last caravan that dares the crossing, a pack camel carrying five crates, and walks beside it. A run is
@@ -757,7 +756,7 @@ adding the next Venture is mostly data.
   - **Builds.** One (live 2026-12-14): the map, the run (Escort, the sandstorm, the camp and Ashur), the chest, the
     uniques, the stars, the secret and mastery.
 - **The Sunken Temple** next, the shielded-boss Venture (Act 3, levels 62 to 70, about 15 minutes).
-  - **How it plays.** Sister Maren, a lake priestess, stands beside the Caravan Master in Vinehaven and sends players
+  - **How it plays.** Sister Maren, a lake priestess, stands in the southwest of Vinehaven and sends players
     out once the account has reached the Rootdeep. The map is a copy of Bakonawa Lake (1@ma_b): a ring of shore and
     flooded temple steps around a lake, with side courts off the ring. The temple was built to keep Bakonawa, the
     serpent that swallows the moon, asleep under the lake; the Drowned Tyrant's cult has flooded it and fed the
@@ -792,7 +791,7 @@ adding the next Venture is mostly data.
     and the Costume Shark Hat at the Hatter.
   - **Builds.** One (live 2026-12-14): the map, the run, the chest, the uniques, the stars, the secret and mastery.
 - **The Fallen Monastery** next, the class-themed Venture (Act 5, levels 90 to 99, about 20 minutes).
-  - **How it plays.** Brother Anselm, a monk who escaped, stands beside the Caravan Master in Skyreach and sends
+  - **How it plays.** Brother Anselm, a monk who escaped, stands in the southwest of Skyreach and sends
     players out once the account has reached Rimeholt. The map is a copy of St. Capitolina Abbey's grounds (prt_monk),
     the Monk guild's mountain monastery: a path up from the south gate, a court of pillars, and side courts around the
     abbey hall. Act 4's Ashen Cathedral already uses the Nameless Island abbey, so this Venture takes St. Capitolina

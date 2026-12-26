@@ -1,7 +1,7 @@
 //===== Act 3 ================================================
 //= The third act, a jungle coast, for about levels 57 to 72. The Caravan Masters travel to Vinehaven, the Act 3 camp,
-//= once the character has beaten the Sun King. As in the other acts, every map is a clone of an official one
-//= (deploy/maps.py), and the camp has every service Hunter's Rest has.
+//= once the character has beaten the Sun King. As in the other acts, every map but the camp is a clone of an official
+//= one (deploy/maps.py), and the camp has every service Hunter's Rest has.
 //=
 //= Vinehaven > Strangler's Path > Deep Jungle > Overgrown Ruins > Wreckers' Coast > (the ferry) > Drowned Isle >
 //= Drowned Temple F1 and F2 > Tyrant's Throne, with side ways: the Rootdeep under Vinehaven, the Webwood and the Spider
@@ -45,10 +45,10 @@ a3_shrine	mapflag	loadevent
 //===== Warps ================================================
 // As in the other acts, each warp sits where the original map's own warp was, and exits whose original neighbors
 // aren't part of the act are paired across the act. The Drowned Isle, which has no way in on the original, is reached
-// by the ferry below, and the camp's second gate sits at a dead end of the original.
+// by the ferry below.
 
-a3_camp,130,79,0	warp	a3_camp_fild01	1,1,a3_fild01,215,336
-a3_fild01,215,339,0	warp	a3_fild01_camp	1,1,a3_camp,130,82
+a3_camp,80,25,0	warp	a3_camp_fild01	4,1,a3_fild01,215,336
+a3_fild01,215,339,0	warp	a3_fild01_camp	1,1,a3_camp,80,30
 a3_fild01,182,13,0	warp	a3_fild01_fild02	1,1,a3_fild02,190,371
 a3_fild02,188,374,0	warp	a3_fild02_fild01	1,1,a3_fild01,182,16
 // The Briarwood lies between Strangler's Path's east side and the Webwood's north.
@@ -73,8 +73,8 @@ a3_lib,156,8,0	warp	a3_lib_fild04	1,1,a3_fild04,225,374
 
 // The Rootdeep: down from the north end of Vinehaven, with the second floor's tunnels as on the original. Its far
 // end, where the original's roots lead on to Yggdrasil, goes down to Act 4's Weeping Fields (act4.txt).
-a3_camp,106,285,0	warp	a3_camp_root01	1,1,a3_root01,42,30
-a3_root01,42,27,0	warp	a3_root01_camp	1,1,a3_camp,109,284
+a3_camp,104,126,0	warp	a3_camp_root01	3,1,a3_root01,42,30
+a3_root01,42,27,0	warp	a3_root01_camp	1,1,a3_camp,104,121
 a3_root01,149,198,0	warp	a3_root01_root02	1,1,a3_root02,52,22
 a3_root02,55,19,0	warp	a3_root02_root01	1,1,a3_root01,152,198
 a3_root02,103,208,0	warp	a3_root02_1	1,1,a3_root02,180,38
@@ -130,10 +130,10 @@ a3_wreck,98,111,0	warp	a3_wreck_off3	1,3,a3_wreck,74,111
 a3_wreck,38,164,0	warp	a3_wreck_on4	1,4,a3_wreck,25,164
 a3_wreck,27,164,0	warp	a3_wreck_off4	1,4,a3_wreck,40,164
 
-// The coast's east road leads to the camp's southwest gate, at the south end of the town's west loop. The gate opens
-// once the account has reached the coast (F_ActGate in acts.txt).
-a3_fild05,362,73,0	warp	a3_fild05_camp	1,1,a3_camp,69,106
-a3_camp,69,102,0	script	a3_camp_fild05	WARPNPC,1,1,{
+// The coast's east road leads to the camp's southwest gate, which opens once the account has reached the coast
+// (F_ActGate in acts.txt).
+a3_fild05,362,73,0	warp	a3_fild05_camp	1,1,a3_camp,32,64
+a3_camp,27,63,0	script	a3_camp_fild05	WARPNPC,1,4,{
 OnTouch:
 	callfunc "F_ActGate", 3, "a3_fild05", 359, 76;
 	end;
@@ -143,7 +143,7 @@ a3_fild05,358,71,4	script	To Vinehaven#a3	2_BOARD1,{
 	mes "^777777East: Vinehaven, the camp.^000000";
 	close;
 }
-a3_camp,65,103,4	script	To Wreckers' Coast#a3	2_BOARD1,{
+a3_camp,33,68,5	script	To Wreckers' Coast#a3	2_BOARD1,{
 	mes "^777777Southwest: Wreckers' Coast, and the ferry to the Drowned Isle.^000000";
 	close;
 }
@@ -560,14 +560,14 @@ OnInit:
 	setarray $@A3WaypointMaps$, "a3_camp", "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest",
 		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03", "a3_tide01", "a3_tide02",
 		"a3_shrine", "a3_fild06", "a3_fild07", "a3_lib", "a3_wreck";
-	setarray $@A3WaypointX, 132, 215, 42, 52, 190, 366, 254, 36, 74, 281, 157, 148, 132, 100, 210, 74, 30, 186, 30, 160, 71;
-	setarray $@A3WaypointY, 83, 336, 30, 22, 371, 277, 244, 145, 363, 56, 39, 264, 189, 192, 358, 363, 30, 24, 274, 14, 26;
+	setarray $@A3WaypointX, 80, 215, 42, 52, 190, 366, 254, 36, 74, 281, 157, 148, 132, 100, 210, 74, 30, 186, 30, 160, 71;
+	setarray $@A3WaypointY, 74, 336, 30, 22, 371, 277, 244, 145, 363, 56, 39, 264, 189, 192, 358, 363, 30, 24, 274, 14, 26;
 	end;
 }
 
 //===== Waypoints ============================================
 // The name after # is 200 plus the waypoint's bit in #A3Waypoints.
-a3_camp,137,82,4	duplicate(Waypoint)	Waypoint#200	1_JOURNEY_STONE_F,3,3
+a3_camp,80,78,4	duplicate(Waypoint)	Waypoint#200	1_JOURNEY_STONE_F,3,3
 a3_fild01,216,332,4	duplicate(Waypoint)	Waypoint#201	1_JOURNEY_STONE_F,3,3
 a3_root01,46,32,4	duplicate(Waypoint)	Waypoint#202	1_JOURNEY_STONE_D,3,3
 a3_root02,53,25,4	duplicate(Waypoint)	Waypoint#203	1_JOURNEY_STONE_D,3,3
@@ -590,12 +590,9 @@ a3_lib,162,16,4	duplicate(Waypoint)	Waypoint#219	1_JOURNEY_STONE_D,3,3
 a3_wreck,73,28,4	duplicate(Waypoint)	Waypoint#220	1_JOURNEY_STONE_D,3,3
 
 //===== Vinehaven ============================================
-// Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups near the south gate: the
-// Kafra, Healer and Job Master up the east lane and the traders up the west lane. Past them is the square, with the
-// crafters at its east end, the Caravan Master (act2.txt) at its west end and the keepers up the lane north of the
-// square.
+// Every service Hunter's Rest has (starter_camp.txt and the files it names), on the same cells.
 
-a3_camp,140,87,3	script	Kafra Employee::kaf_a3_camp	112,{
+a3_camp,75,81,4	script	Kafra Employee::kaf_a3_camp	112,{
 	cutin "kafra_06",2;
 	callfunc "F_KafSet";
 	mes "[Kafra Employee]";
@@ -605,14 +602,14 @@ a3_camp,140,87,3	script	Kafra Employee::kaf_a3_camp	112,{
 	mes "you. So how can I be";
 	mes "of service today?";
 	callfunc "F_Kafra",5,11,0,40,800;
-	savepoint "a3_camp",132,83,1,1;
+	savepoint "a3_camp",80,74,1,1;
 	callfunc "F_KafEnd",0,1,"at Vinehaven";
 }
-a3_camp,112,95,5	duplicate(Hire Master#camp)	Hire Master#a3	105
-a3_camp,140,91,4	duplicate(Healer)	Healer#a3	909
-a3_camp,144,91,3	duplicate(Job Master)	Job Master#a3	123
-a3_camp,131,102,4	duplicate(Mastery Keeper)	Mastery Keeper#a3	4_M_SAGE_A
-a3_camp,132,106,4	duplicate(Collector)	Collector#a3	4_M_EINOLD
-a3_camp,125,90,5	duplicate(Gambler#camp)	Gambler#a3	4_M_ROGUE
-a3_camp,125,86,6	duplicate(Tool Dealer#camp)	Tool Dealer#a3	53
-a3_camp,120,93,5	duplicate(Caravan Master)	Caravan Master#a3	4_M_DESERT
+a3_camp,101,63,1	duplicate(Hire Master#camp)	Hire Master#a3	105
+a3_camp,85,81,4	duplicate(Healer)	Healer#a3	909
+a3_camp,56,77,6	duplicate(Job Master)	Job Master#a3	123
+a3_camp,56,73,6	duplicate(Mastery Keeper)	Mastery Keeper#a3	4_M_SAGE_A
+a3_camp,60,88,5	duplicate(Collector)	Collector#a3	4_M_EINOLD
+a3_camp,104,67,2	duplicate(Gambler#camp)	Gambler#a3	4_M_ROGUE
+a3_camp,94,94,3	duplicate(Tool Dealer#camp)	Tool Dealer#a3	53
+a3_camp,98,60,1	duplicate(Caravan Master)	Caravan Master#a3	4_M_DESERT

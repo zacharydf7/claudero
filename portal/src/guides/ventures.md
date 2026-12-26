@@ -20,7 +20,7 @@ The other three are endgame Ventures, entered from the Market Square: the Labyri
 Tournament of Champions. They're for characters at Ascendancy who can open Waystones (see the
 [Waystones guide](/guide/waystones)).
 
-The Adventure Boards beside each camp's Market Porter and in the Market Square list every Venture, what it's like and
+The Adventure Boards in the north of each camp and in the Market Square list every Venture, what it's like and
 what opens it, and can mark its entrance on your minimap. `@adventure` lists the ones you can run now, and the site's
 [Adventures](/adventures) page shows them all in full.
 

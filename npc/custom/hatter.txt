@@ -401,15 +401,15 @@ function	script	F_HatReady	{
 	return Zeny >= getelementofarray(getvariableofnpc(.Zeny, "Hatter#camp"), getarg(0));
 }
 
-// The Hatter stands beside the Artisan in every camp (checked walkable, within about 21 steps of the waypoint).
+// The Hatter stands beside the Artisan in every camp.
 // Hatter#camp above holds the hats and @hats; each Hatter here opens its menu.
 -	script	Hatter	-1,{
 	doevent "Hatter#camp::OnTalk";
 	end;
 }
-a1_camp,50,148,4	duplicate(Hatter)	Hatter#a1	2_M_DYEINGER
-a2_camp,346,204,4	duplicate(Hatter)	Hatter#a2	2_M_DYEINGER
-a3_camp,158,92,4	duplicate(Hatter)	Hatter#a3	2_M_DYEINGER
-a4_camp,204,201,4	duplicate(Hatter)	Hatter#a4	2_M_DYEINGER
-a5_camp,105,129,2	duplicate(Hatter)	Hatter#a5	2_M_DYEINGER
+a1_camp,104,71,2	duplicate(Hatter)	Hatter#a1	2_M_DYEINGER
+a2_camp,104,71,2	duplicate(Hatter)	Hatter#a2	2_M_DYEINGER
+a3_camp,104,71,2	duplicate(Hatter)	Hatter#a3	2_M_DYEINGER
+a4_camp,104,71,2	duplicate(Hatter)	Hatter#a4	2_M_DYEINGER
+a5_camp,104,71,2	duplicate(Hatter)	Hatter#a5	2_M_DYEINGER
 a6_camp,104,71,2	duplicate(Hatter)	Hatter#a6	2_M_DYEINGER

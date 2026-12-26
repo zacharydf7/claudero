@@ -71,7 +71,7 @@ function	script	F_ReckonBreak	{
 }
 
 // The Reckoner in Lanternhold, near the Turnkey.
-a4_camp,212,196,4	script	Reckoner	4_F_VALKYRIE,{
+a4_camp,65,57,7	script	Reckoner	4_F_VALKYRIE,{
 	mes "[Reckoner]";
 	if (checkquest(90404) != 2 || !callfunc("F_ParagonReady")) {
 		mes "I used to choose the dead. Now I only settle their accounts.";
@@ -154,7 +154,7 @@ a4_ring,55,37,4	script	Reckoner#ring	4_F_VALKYRIE,{
 
 S_Leave:
 	close2;
-	warp "a4_camp", 212, 193;
+	warp "a4_camp", 67, 60;
 	end;
 
 // S_Call: the boss, its vows and its price, then the fight.

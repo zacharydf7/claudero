@@ -48,11 +48,11 @@ OnMarketCommand:
 	end;
 }
 
-a1_camp,84,132,2	duplicate(MarketPorter)	Market Porter#1	4_M_KNIGHT_GOLD
-a2_camp,335,213,4	duplicate(MarketPorter)	Market Porter#2	4_M_KNIGHT_GOLD
-a3_camp,133,82,4	duplicate(MarketPorter)	Market Porter#3	4_M_KNIGHT_GOLD
-a4_camp,197,182,1	duplicate(MarketPorter)	Market Porter#4	4_M_KNIGHT_GOLD
-a5_camp,105,158,1	duplicate(MarketPorter)	Market Porter#5	4_M_KNIGHT_GOLD
+a1_camp,103,85,3	duplicate(MarketPorter)	Market Porter#1	4_M_KNIGHT_GOLD
+a2_camp,103,85,3	duplicate(MarketPorter)	Market Porter#2	4_M_KNIGHT_GOLD
+a3_camp,103,85,3	duplicate(MarketPorter)	Market Porter#3	4_M_KNIGHT_GOLD
+a4_camp,103,85,3	duplicate(MarketPorter)	Market Porter#4	4_M_KNIGHT_GOLD
+a5_camp,103,85,3	duplicate(MarketPorter)	Market Porter#5	4_M_KNIGHT_GOLD
 a6_camp,103,85,3	duplicate(MarketPorter)	Market Porter#6	4_M_KNIGHT_GOLD
 
 // The Painter's reward for Bloom Chaser (spore_hollow.txt), which only the accounts that earned it see.

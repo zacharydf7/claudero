@@ -8,7 +8,7 @@
 //= moonlit_hollows.txt)
 //============================================================
 
-a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
+a1_camp,80,98,4	script	Camp Elder	1_M_PAY_ELDER,{
 	setarray .@quests, 90001, 90002, 90003, 90004;
 	setarray .@names$, "The Road Out", "The Rotwood Den", "The Pack Leader", "Missing Pilgrims";
 	mes "[Camp Elder]";
@@ -48,23 +48,25 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 			close;
 		case 2:
 			mes "[Camp Elder]";
-			mes "Everything you need is in camp:";
-			mes "^0000FFHealer^000000, by the fire: free healing.";
-			mes "^0000FFJob Master^000000, just north of the fire: changes your job when you're ready.";
-			mes "^0000FFKafra^000000, west of the fire: storage.";
-			mes "^0000FFHire Master^000000, west of the fire: rents Peco Pecos, falcons and pushcarts, and hires " +
-				"out a Guardian, Hunter or Cleric for 30 minutes.";
-			mes "^0000FFTool Dealer^000000, west of the fire: potions, wings and Magnifiers.";
+			mes "Everything you need is in camp, in a ring around the fire:";
+			mes "^0000FFBy the fire^000000: the waypoint, the Shrine of Plenty, the Kafra for storage and the " +
+				"Healer, who heals for free.";
+			mes "^0000FFNorth, by the lodge^000000: me, the Bounty Board and the Adventure Board.";
+			mes "^0000FFNortheast, the market^000000: the Armory, the Camp Cook, the Market Porter and the Tool " +
+				"Dealer, who sells potions, wings and Magnifiers.";
+			mes "^0000FFEast, the workshop^000000: the Artisan does every gear job, from crafting with shards to " +
+				"refining, salvaging and pulling cards out of gear. The Hatter sews hats from monster drops and makes " +
+				"costumes of them. The Gambler takes Marks or zeny for a chance at rare gear. The Drill Master's " +
+				"training dummies count your damage.";
 			next;
 			mes "[Camp Elder]";
-			mes "The rest stand a little out of the way.";
-			mes "^0000FFArtisan^000000, in the northwest corner: every gear job, from crafting with shards to refining, " +
-				"salvaging, pulling cards out of gear and trading shards for Marks.";
-			mes "^0000FFHatter^000000, beside the Artisan: sews hats from monster drops and makes costumes of them.";
-			mes "^0000FFGambler^000000, beside the Hatter: a gamble on rare gear for Marks or zeny.";
-			mes "^0000FFDrill Master^000000, beside the Artisan: training dummies that count your damage.";
-			mes "The north end has the keepers of the ^0000FFBestiary^000000, the ^0000FFAlbum^000000, " +
-				"^0000FFCollections^000000, ^0000FFLegacy^000000 and ^0000FFMastery^000000.";
+			mes "^0000FFSoutheast, the stable^000000: the Caravan Master, the Event Courier and the Hire Master, who " +
+				"rents mounts, falcons and carts and hires out mercenaries.";
+			mes "^0000FFSouthwest, the tents^000000: Farmer Hetty and the Old Delver.";
+			mes "^0000FFWest, the training yard^000000: the Job Master, who changes your job when you're ready, and " +
+				"the Mastery Keeper.";
+			mes "^0000FFNorthwest, the records hall^000000: the keepers of legacies, collections, the Bestiary and " +
+				"the card album.";
 			next;
 			break;
 		case 3:

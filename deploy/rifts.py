@@ -33,8 +33,9 @@ bestiary = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bestiary)
 
 OUT = ROOT / 'npc/custom/rift_maps.txt'
-# Where each act's exits land: beside the camp's instance guide (instances.txt), who opens its Memory Rift.
-CAMPS = {1: (49, 127), 2: (347, 207), 3: (172, 94), 4: (214, 188), 5: (115, 154)}
+# Where each act's exits land: beside the camp's instance guide (instances.txt), who opens its Memory Rift and
+# stands on the same cell in every camp.
+CAMP_X, CAMP_Y = 62, 66
 # Maps an official NPC sends players into, or a warp this script can't use: where they land, and the exit beside it
 # with its reach.
 NPC_DOORS = {'dic_dun02': ((101, 142), (102, 148, 1, 1)), 'dic_dun03': ((101, 142), (101, 148, 1, 1)),
@@ -153,11 +154,10 @@ def main():
             rifts.append((act, name, source, arrive, level, boss))
             lines += ['', f'// {name}: {source}']
             home = BAND_RIFTS[act][0] if act in BAND_RIFTS else act
-            camp_x, camp_y = CAMPS[home]
             lines.append(f'{name}\tmapflag\tnomemo')
-            lines.append(f'{name}\tmapflag\tnosave\ta{home}_camp,{camp_x},{camp_y}')
+            lines.append(f'{name}\tmapflag\tnosave\ta{home}_camp,{CAMP_X},{CAMP_Y}')
             lines.append(f'{name},{leave[0]},{leave[1]},0\twarp\t{name}_camp\t{leave[2]},{leave[3]},'
-                         f'a{home}_camp,{camp_x},{camp_y}')
+                         f'a{home}_camp,{CAMP_X},{CAMP_Y}')
             inside = [w for w in warps if w[0] == source and w[5] == source]
             lines += [f'{name},{x},{y},0\twarp\t{name}_w{n}\t{sx},{sy},{name},{dx},{dy}'
                       for n, (_, x, y, sx, sy, _, dx, dy) in enumerate(inside)]

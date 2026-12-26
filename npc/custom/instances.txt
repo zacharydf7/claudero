@@ -214,6 +214,8 @@ function	script	F_DeepSetup	{
 	'Tier = 'Act;
 	'Daily$ = "A" + 'Act + "Deep";
 	'ExitMap$ = "a" + 'Act + "_camp";
+	'ExitX = 62;
+	'ExitY = 66;
 	'Home$ = "camp";
 	setarray 'ObjPool$, "F_DeepHold", "F_DeepRelics", "F_DeepBraziers", "F_DeepBoss", "F_DeepRift", "F_DeepTotems",
 		"F_DeepChampions", "F_DeepStand", "F_DeepEscort";
@@ -229,8 +231,6 @@ function	script	F_DeepSetup	{
 		'BossX = 59;
 		'BossY = 64;
 		setarray 'Roam, 53, 58, 183, 188;
-		'ExitX = 48;
-		'ExitY = 126;
 		// Aggressive monsters from the Moonlit Hollows (Fen Drake, Ink Squid, Mire Kappa), the Gloom Eel and a Mantis
 		setarray 'Mobs, 31007, 31009, 31010, 31164, 1139;
 		// Two kinds per wave: Gloom Eels and Mire Kappas, Ink Squids and Smokies, Fen Drakes and Mantises, Mire Kappas
@@ -280,8 +280,6 @@ function	script	F_DeepSetup	{
 		'BossX = 78;
 		'BossY = 132;
 		setarray 'Roam, 58, 26, 139, 138;
-		'ExitX = 346;
-		'ExitY = 206;
 		// The Valley of Kings' tomb monsters: Tomb Legionnaire, Bone Archer, Burial Doll, Tomb Wraith and Tomb Charger
 		setarray 'Mobs, 31231, 31232, 31233, 31235, 31236;
 		// Two kinds per wave: Legionnaires and Bone Archers, Burial Dolls and Tomb Wraiths, Tomb Chargers and Bone
@@ -331,8 +329,6 @@ function	script	F_DeepSetup	{
 		'BossX = 197;
 		'BossY = 93;
 		setarray 'Roam, 74, 87, 203, 217;
-		'ExitX = 170;
-		'ExitY = 95;
 		// Smugglers' Cove's and the Drowned Isle's sea monsters: Drowned Pirate, Grotto Pike, Bonefin, Brine Whelp and
 		// Drowned Gunner
 		setarray 'Mobs, 31016, 31315, 31320, 31322, 31323;
@@ -384,8 +380,6 @@ function	script	F_DeepSetup	{
 		'BossX = 183;
 		'BossY = 108;
 		setarray 'Roam, 103, 101, 191, 191;
-		'ExitX = 214;
-		'ExitY = 188;
 		// The Ashen Cathedral's and the Damned City's undead and hounds: Damned Sellsword, Flagellant, Relic Keeper,
 		// Charred Monk and Gate Hound
 		setarray 'Mobs, 31366, 31361, 31363, 31359, 31367;
@@ -437,8 +431,6 @@ function	script	F_DeepSetup	{
 		'BossX = 86;
 		'BossY = 173;
 		setarray 'Roam, 80, 52, 175, 179;
-		'ExitX = 115;
-		'ExitY = 154;
 		// The Wyrm's Roost's monsters: Roost Drake, Venom Wyrm, Roost Wyrmling and Goldscale Drake
 		setarray 'Mobs, 31040, 31041, 31389, 31390;
 		// Two kinds per wave: Wyrmlings and Roost Drakes, Venom Wyrms and Wyrmlings, Goldscale Drakes and Roost
@@ -1608,7 +1600,7 @@ function	script	F_GuideMenu	{
 }
 
 //===== Act 1: the Rotwood Depths ============================
-a1_camp,46,128,6	script	Old Delver	4_M_DWARF,{
+a1_camp,59,63,7	script	Old Delver	4_M_DWARF,{
 	callfunc "F_GuideMenu", 1, "Old Delver",
 		"I can take you down into the caverns under the Rotwood Den, or open the Memory Rift for you.",
 		"Go down to the Rotwood Depths";
@@ -1650,7 +1642,7 @@ a1_deep,112,84,4	duplicate(DeepBrazier)	Brazier#13	4_ENERGY_WHITE
 a1_deep,117,125,4	duplicate(DeepChest)	Depths Chest#1	4_TREASURE_BOX
 
 //===== Act 2: the Sphinx Vaults =============================
-a2_camp,344,207,4	script	Tomb Digger	4_M_MOCASS1,{
+a2_camp,59,63,7	script	Tomb Digger	4_M_MOCASS1,{
 	callfunc "F_GuideMenu", 2, "Tomb Digger",
 		"I can show you the way down to the Sphinx Vaults, or open the Memory Rift for you.",
 		"Go down to the Sphinx Vaults";
@@ -1691,7 +1683,7 @@ a2_deep,86,74,4	duplicate(DeepBrazier)	Sun Brazier#23	4_ENERGY_WHITE
 a2_deep,107,77,4	duplicate(DeepChest)	Vault Chest#2	4_TREASURE_BOX
 
 //===== Act 3: the Coral Depths ==============================
-a3_camp,172,96,4	script	Pearl Diver	4_F_UMWOMAN,{
+a3_camp,59,63,7	script	Pearl Diver	4_F_UMWOMAN,{
 	callfunc "F_GuideMenu", 3, "Pearl Diver",
 		"I can take you down to the Coral Depths, or open the Memory Rift for you.",
 		"Dive to the Coral Depths";
@@ -1732,7 +1724,7 @@ a3_deep,180,148,4	duplicate(DeepBrazier)	Coral Lamp#33	4_ENERGY_WHITE
 a3_deep,140,161,4	duplicate(DeepChest)	Coral Chest#3	4_TREASURE_BOX
 
 //===== Act 4: the Gallows Jail ==============================
-a4_camp,216,190,3	script	Turnkey	4_M_NFDEADMAN2,{
+a4_camp,59,63,7	script	Turnkey	4_M_NFDEADMAN2,{
 	callfunc "F_GuideMenu", 4, "Turnkey", "I can unlock the Gallows Jail for you, or open the Memory Rift.",
 		"Go down to the Gallows Jail";
 	mes "[Turnkey]";
@@ -1772,7 +1764,7 @@ a4_deep,147,163,4	duplicate(DeepBrazier)	Vigil Candle#43	4_ENERGY_WHITE
 a4_deep,144,141,4	duplicate(DeepChest)	Jail Chest#4	4_TREASURE_BOX
 
 //===== Act 5: the Hoard Hollow ==============================
-a5_camp,117,154,4	script	Wyrm Hunter	4_M_HUOLDARMY,{
+a5_camp,59,63,7	script	Wyrm Hunter	4_M_HUOLDARMY,{
 	callfunc "F_GuideMenu", 5, "Wyrm Hunter", "I can lead you into the Hoard Hollow, or open the Memory Rift for you.",
 		"Go into the Hoard Hollow";
 	mes "[Wyrm Hunter]";

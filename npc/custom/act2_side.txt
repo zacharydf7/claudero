@@ -113,7 +113,7 @@ OnInit:
 //===== Wanted: Elites =======================================
 // The Bounty Board template is in act1_side.txt.
 
-a2_camp,346,214,1	duplicate(BountyBoard)	Bounty Board#a2	2_BULLETIN_BOARD
+a2_camp,76,98,4	duplicate(BountyBoard)	Bounty Board#a2	2_BULLETIN_BOARD
 
 //===== Hold the Oasis =======================================
 // Act 2's wave event: three waves and the Oasis Lurker around the spring stone. The WaveEvent template, with each
@@ -198,7 +198,7 @@ a2_fild05,110,56,4	duplicate(SurveyCairn)	Survey Cairn#3	2_BOARD2,2,2
 // A chronicle tablet on each of the Sun King's Descent's three floors (bits 0 to 2 of A2Tablets, the number after each
 // tablet's #). The last tells where the king's vault is sealed, on the third floor.
 
-a2_camp,345,222,4	script	Archivist	4_M_ORIENT01,{
+a2_camp,65,57,7	script	Archivist	4_M_ORIENT01,{
 	mes "[Archivist]";
 	switch (checkquest(92008)) {
 	case -1:

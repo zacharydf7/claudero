@@ -148,11 +148,11 @@ OnClock0000:
 	end;
 }
 
-a1_camp,90,126,2	duplicate(Event Courier)	Event Courier#a1	4_M_MIDDLE1
-a2_camp,356,214,2	duplicate(Event Courier)	Event Courier#a2	4_M_MIDDLE1
-a3_camp,116,94,5	duplicate(Event Courier)	Event Courier#a3	4_M_MIDDLE1
-a4_camp,191,171,0	duplicate(Event Courier)	Event Courier#a4	4_M_MIDDLE1
-a5_camp,104,114,2	duplicate(Event Courier)	Event Courier#a5	4_M_MIDDLE1
+a1_camp,95,57,1	duplicate(Event Courier)	Event Courier#a1	4_M_MIDDLE1
+a2_camp,95,57,1	duplicate(Event Courier)	Event Courier#a2	4_M_MIDDLE1
+a3_camp,95,57,1	duplicate(Event Courier)	Event Courier#a3	4_M_MIDDLE1
+a4_camp,95,57,1	duplicate(Event Courier)	Event Courier#a4	4_M_MIDDLE1
+a5_camp,95,57,1	duplicate(Event Courier)	Event Courier#a5	4_M_MIDDLE1
 a6_camp,95,57,1	duplicate(Event Courier)	Event Courier#a6	4_M_MIDDLE1
 xm_town,145,132,4	duplicate(Event Courier)	Event Courier#xm	4_M_REINDEER
 

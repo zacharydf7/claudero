@@ -20,7 +20,7 @@
 //= titles at levels 100, 200 and 300 show only in the Legacy Keeper and the announcement, like the album's titles.
 //============================================================
 
-a1_camp,64,152,5	script	Legacy Keeper	4_M_OLDFRIAR,{
+a1_camp,57,85,5	script	Legacy Keeper	4_M_OLDFRIAR,{
 	mes "[Legacy Keeper]";
 	mes "Whatever any of your characters does adds to your account's legacy,";
 	mes "and every level of it makes all of them a little stronger.";
@@ -29,10 +29,10 @@ a1_camp,64,152,5	script	Legacy Keeper	4_M_OLDFRIAR,{
 	callfunc "F_Legacy";
 	end;
 }
-a2_camp,325,220,5	duplicate(Legacy Keeper)	Legacy Keeper#a2	4_M_OLDFRIAR
-a3_camp,132,98,4	duplicate(Legacy Keeper)	Legacy Keeper#a3	4_M_OLDFRIAR
-a4_camp,180,200,5	duplicate(Legacy Keeper)	Legacy Keeper#a4	4_M_OLDFRIAR
-a5_camp,84,143,6	duplicate(Legacy Keeper)	Legacy Keeper#a5	4_M_OLDFRIAR
+a2_camp,57,85,5	duplicate(Legacy Keeper)	Legacy Keeper#a2	4_M_OLDFRIAR
+a3_camp,57,85,5	duplicate(Legacy Keeper)	Legacy Keeper#a3	4_M_OLDFRIAR
+a4_camp,57,85,5	duplicate(Legacy Keeper)	Legacy Keeper#a4	4_M_OLDFRIAR
+a5_camp,57,85,5	duplicate(Legacy Keeper)	Legacy Keeper#a5	4_M_OLDFRIAR
 a6_camp,57,85,5	duplicate(Legacy Keeper)	Legacy Keeper#a6	4_M_OLDFRIAR
 
 -	script	Legacy	-1,{

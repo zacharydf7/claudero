@@ -6,7 +6,7 @@ The story of Act 1 from the first task in Hunter's Rest to the Moonlit Lady, in 
 Guard and The Lost Caravan. Where the caravan's crates lie stays hidden until you click.
 
 :::fold The short version
-- Talk to the Camp Elder in Hunter's Rest, at 60, 128. He gives you one task at a time.
+- Talk to the Camp Elder in Hunter's Rest, at 80, 98. He gives you one task at a time.
 - His fourth task sends you to Sister Avel in the [Moonlit Hollows](/wiki/hollows), who has the rest of the story.
 - Beating the Moonlit Lady at the end opens the road to Act 2. The Caravan Master in camp takes you there.
 - Take The Lost Caravan on your first walk down Greenwood Road. You pass all four of its maps anyway.
@@ -51,7 +51,7 @@ task, and she has the next one: [the Moonlit Vigil](/wiki/hollows#the-moonlit-vi
 This one turns up in your quest log by itself once you've finished The Road Out. It shows you the Training Grounds, where wooden dummies
 count your damage.
 
-1. Talk to the Drill Master by the Artisan in any camp (in Hunter's Rest, at 43, 144). He gives you two fire converters.
+1. Talk to the Drill Master by the Artisan in any camp (in Hunter's Rest, at 104, 79). He gives you two fire converters.
 2. Have him take you to the Training Grounds. Click one of the three posts south of the river, start a test and hit the dummy for 30
    seconds.
 3. Set the same dummy to Earth at its post. Use a fire converter on your weapon, or cast a fire spell, and test it again.

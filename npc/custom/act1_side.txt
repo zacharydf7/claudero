@@ -74,7 +74,7 @@ function	script	F_SideGear	{
 
 //===== Spoiled Rations ======================================
 
-a1_camp,54,128,6	script	Camp Cook	1_F_MERCHANT_01,{
+a1_camp,100,88,3	script	Camp Cook	1_F_MERCHANT_01,{
 	if (select("Order a meal:Talk") == 1) {
 		callfunc "F_CampMeal", 1;
 		end;
@@ -621,7 +621,7 @@ function	script	F_BountyKill	{
 	return;
 }
 
-a1_camp,72,128,1	duplicate(BountyBoard)	Bounty Board#a1	2_BULLETIN_BOARD
+a1_camp,76,98,4	duplicate(BountyBoard)	Bounty Board#a1	2_BULLETIN_BOARD
 
 //===== Hold the Ward Fire ===================================
 // Each act's wave event, the act's number after its "#a" (Ward Fire#a1 is Act 1's, Spring Stone#a2 Act 2's in

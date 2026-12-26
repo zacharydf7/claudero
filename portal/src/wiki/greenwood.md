@@ -15,7 +15,7 @@ the chest are stays hidden until you click.
 
 ## Getting there
 
-Leave Hunter's Rest by the south gate, at 81, 22. You come in on the west side of the road, at 17, 75, and there's a Waypoint right
+Leave Hunter's Rest by the south gate, at 80, 24. You come in on the west side of the road, at 17, 75, and there's a Waypoint right
 by the gate.
 
 | Where to | The way |

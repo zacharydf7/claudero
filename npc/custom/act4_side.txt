@@ -260,7 +260,7 @@ a4_dun02,231,200,4	duplicate(FaintLight)	Faint Light#3	4_ENERGY_BLUE
 //===== Wanted: Elites =======================================
 // The Bounty Board template is in act1_side.txt.
 
-a4_camp,201,188,4	duplicate(BountyBoard)	Bounty Board#a4	2_BULLETIN_BOARD
+a4_camp,76,98,4	duplicate(BountyBoard)	Bounty Board#a4	2_BULLETIN_BOARD
 
 //===== Ring the Drowned Bell ================================
 // Act 4's wave event: three waves and the Bellringer around a bell half sunk in the sand of the Nameless Shore. The
@@ -273,7 +273,7 @@ a4_shore,110,175,4	duplicate(WaveEvent)	Drowned Bell#a4	4_ENERGY_WHITE
 // Nameless Shore and the cathedral's first floor, each relit once per character with a Burning Heart (bits 0 to 3 of
 // A4Lanterns, the number after each lantern's #).
 
-a4_camp,182,177,4	script	Lamplighter	4_M_03,{
+a4_camp,56,67,6	script	Lamplighter	4_M_03,{
 	mes "[Lamplighter]";
 	switch (checkquest(94007)) {
 	case -1:

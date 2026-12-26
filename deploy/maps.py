@@ -22,9 +22,11 @@ a4_crypt02.rsw is nif_dun02.rsw in cold gray light.
 a5_isles.rsw is gld2_ald.rsw without its 73 bridge models, a5_isles.gnd is gld2_ald.gnd without the nine ground tiles that
 joined islands beside two bridges, and a5_isles.gat is gld2_ald.gat with every cell that has no ground under it closed.
 a5_vault02.rsw is herosria.rsw with a chair at the summit.
-a6_camp is a map of our own, built from official tiles and models with their textures and tinted models in texture/hubs and
-model/hubs, all named in its files. a6_vale2.rsw is bl_grass.rsw with blue dusk light. The minimaps of a5_isles and a5_coil,
-and of the official 1@gl_prq, which the client has none for, are drawn from their ground's textures.
+The camps (a1_camp to a6_camp) and Gloamhaven Manor (a1_man1l to a1_man3r) are maps of our own, built from official
+tiles and models. Their textures and changed models are in texture/hubs, texture/manor, model/hubs and model/manor.
+A camp takes only its sky, and its music unless it has a track, from the map it's listed as a copy of.
+a6_vale2.rsw is bl_grass.rsw with blue dusk light. The minimaps of a5_isles and a5_coil, and of the official 1@gl_prq,
+which the client has none for, are drawn from their ground's textures.
 """
 import struct
 import zlib
@@ -426,6 +428,17 @@ CLONES += [
     ("a6_ground", "rockrdg2", "The Raising Ground", None),
     ("a6_draft", "bl_depth1", "First Drafts", None),
     ("a6_gnawed", "jor_sanct", "The Gnawed Heart", None),
+]
+
+# Gloamhaven Manor (#269): three floors, each once living (l) and once ruined (r) on the same plan. Nothing leads in until
+# the dungeon is built. The music stands in for the owner's own tracks. Last for the same reason.
+CLONES += [
+    ("a1_man1l", "prt_in", "Gloamhaven Manor: The Living Hall", "101"),
+    ("a1_man1r", "prt_in", "Gloamhaven Manor: The Ruined Hall", "30"),
+    ("a1_man2l", "prt_in", "Gloamhaven Manor: The Living Wings", "90"),
+    ("a1_man2r", "prt_in", "Gloamhaven Manor: The Ruined Wings", "85"),
+    ("a1_man3l", "prt_in", "Gloamhaven Manor: The Living Chapel", "10"),
+    ("a1_man3r", "prt_in", "Gloamhaven Manor: The Ruined Chapel", "113"),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

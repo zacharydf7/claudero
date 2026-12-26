@@ -189,7 +189,7 @@ function	script	F_WebSkillPlan	{
 		+ (.@stopped$ == "" ? "." : ", then stopped: " + .@stopped$ + ".");
 }
 
-a1_camp,66,142,4	script	Job Master	123,{
+a1_camp,56,77,6	script	Job Master	123,{
 function Get_Job_Equip;
 function Reset_Menu;
 // Checks if the Player has the required level.
