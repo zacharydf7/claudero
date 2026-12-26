@@ -1,5 +1,7 @@
 # The Gathering Garden and the Almanac
 Updated: 2026-12-24
+Kind: gear
+Also: Fennel, farm, farming, compost, greenhouse, showpieces
 
 This is everything we know about Fennel's garden, from the first packet of seeds to a full Almanac. You can follow the
 steps without spoiling anything. The answers are all here too, but each one stays hidden until you click it.
@@ -141,7 +143,7 @@ Click a box to see one answer, or use the switch at the top of the page to see t
 Some plants like each other's trades. Put two of those side by side and both have the neighbor they want, with no third
 plot to waste.
 
-:::spoiler Show the pairs
+:::spoiler The pairs
 {{pairs}}
 
 Fennel's starters alone have four pairs: Twinwort and Saucepot, Soothestalk and Kitweed, Runewood and Spellreed, and
@@ -159,8 +161,11 @@ Plant and take a cutting. Nothing guards them, but the monsters around them are 
 
 ## The 14 crosses
 
-A cross comes up between two plants of the same trade. The lesson **A New Plant** starts once you've studied two that
-can be crossed, and Fennel tells you which two to try.
+A cross comes up between two plants of the same trade.
+
+### A New Plant
+
+This lesson starts once you've studied two plants that can be crossed, and Fennel tells you which ones to try.
 
 1. Study both parents: the Almanac has to know all three likes of each.
 2. Plant them next to each other.
@@ -195,12 +200,17 @@ Every tier of every plant adds up, and the total opens most of what's below. A p
 
 ## Giants
 
-The lesson **A Good Eye** starts with your first plant at Mastery I. Grow one more perfect harvest of it, and it's a
-**giant**, for sure this time. A giant gives three times as much.
+From Mastery I on, a perfect harvest can turn out to be a **giant**, which gives three times as much.
 
-After that, every perfect harvest of a plant at Mastery I or better has a chance. It starts at 2% and goes up by 0.25%
-for each one that isn't a giant, and the 40th is always one. Your Almanac keeps your record weight for
-every plant.
+### A Good Eye
+
+This lesson starts with your first plant at Mastery I. Grow one more perfect harvest of it, and it's a giant, for sure
+this time.
+
+### Your chance of a giant
+
+After that first one, every perfect harvest of a plant at Mastery I or better has a chance. It starts at 2% and goes up by
+0.25% for each one that isn't a giant, and the 40th is always one. Your Almanac keeps your record weight for every plant.
 
 A giant you give to the greenhouse counts as three harvests toward your next plot.
 
@@ -270,13 +280,17 @@ You also get a crate of materials for each of the six trades.
 - **The Loam plot** gives 25% more from every harvest. Grow whatever you use the most of there.
 - **The Deep plot** makes giants twice as likely. Clear straight down from the Loam plot, and it's your twelfth plot.
 
-:::spoiler See the east house, with everybody who lives there
+:::spoiler The east house, with everybody who lives there
 ![The Loam plot is by the door to the book room, and the Deep plot is at the south end.](/img/wiki/east-house.webp)
 :::
 
 ## Showpieces
 
-Your first plant at Mastery IV starts the lesson **Six Empty Stands**. All you have to do is click the show bench.
+### Six Empty Stands
+
+Your first plant at Mastery IV starts this lesson. All you have to do is click the show bench.
+
+### Breeding a showpiece
 
 To breed a showpiece you need two plants at Mastery IV, one from each of its trades:
 
@@ -297,7 +311,9 @@ Widow's Lantern you still need one lot of the right compost on hand, even when a
 
 ## Friends' gardens
 
-The lesson **Company** starts once a friend, or somebody in your party or guild, has a garden you may visit. Ask Fennel
+### Company
+
+This lesson starts once a friend, or somebody in your party or guild, has a garden you may visit. Ask Fennel
 in the Market Square to take you.
 
 - Plant one of your Studied plants in their **guest pot**, by the door. It takes one lot of the compost that plant

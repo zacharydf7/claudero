@@ -46,7 +46,9 @@ import type { ListDownloads } from "./downloads.ts";
 import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./files.ts";
 import type { HuntData } from "./hunt.ts";
 import { GUIDE_OPENS, type Guide } from "./guides.ts";
-import type { WikiPage } from "./wiki.ts";
+import { WIKI_KINDS, type WikiKind, type WikiPage } from "./wiki.ts";
+import { indexWiki } from "./wikiIndex.ts";
+import { withMentions, wikiIndexPage, wikiPage } from "./wikiViews.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
 import {
   barrowRounds, compostLots, GARDEN_KEYS, type GardenData, gardenLevel, gardenOpen, type GardenRecord, gardenRequest,
@@ -80,8 +82,7 @@ import type { Account, AccountCharacter, Store, WebRequest } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
 import {
   accountPage, adventuresPage, boardPage, count, downloadPage, guideIndexPage, guidePage, homePage,
-  issuePage, layout, loginPage, messagePage, newAccountPage, newIssuePage, recordsPage, updatesPage, welcomePage, wikiIndexPage,
-  wikiPage,
+  issuePage, layout, loginPage, messagePage, newAccountPage, newIssuePage, recordsPage, updatesPage, welcomePage,
 } from "./views.ts";
 
 export interface AppOptions {
@@ -291,8 +292,8 @@ export function createApp(options: AppOptions): Hono<Env> {
       && database.item.get(copy)?.name === item.name).map(([copy]) => copy);
     const holdings = account ? await store.itemHoldings(account.accountId, [item.id, ...copyIds]) : null;
     const found = hunt.items.find((entry) => entry.id === item.id);
-    return page(c, item.name, itemPage(database, itemUses, item, found, holdings,
-      obtainable.seen("items", item.id, now())));
+    return page(c, item.name, withMentions(itemPage(database, itemUses, item, found, holdings,
+      obtainable.seen("items", item.id, now())), wikiIndex, `/database/items/${item.id}`));
   });
 
   const wholeNumber = (value: unknown) => (typeof value === "string" && /^\d+$/.test(value) ? Number(value) : null);
@@ -328,15 +329,17 @@ export function createApp(options: AppOptions): Hono<Env> {
     const monster = database.monster.get(Number(c.req.param("id")));
     if (!monster) return page(c, "Not found", messagePage("Not found", "There's no monster with that ID."), 404);
     const account = c.get("account");
-    return page(c, monster.name, monsterPage(database, monster,
+    return page(c, monster.name, withMentions(monsterPage(database, monster,
       account ? await accountMonster(c, account.accountId, monster) : null,
-      obtainable.seen("monsters", monster.id, now()), await slowSpawns((spawn) => spawn.mob === monster.id)));
+      obtainable.seen("monsters", monster.id, now()), await slowSpawns((spawn) => spawn.mob === monster.id)),
+      wikiIndex, `/database/monsters/${monster.id}`));
   });
 
   app.get("/database/maps/:map", async (c) => {
     const place = database.place.get(c.req.param("map"));
     if (!place) return page(c, "Not found", messagePage("Not found", "No monsters spawn on a map by that name."), 404);
-    return page(c, place.name, mapPage(database, place, await slowSpawns((spawn) => spawn.map === place.map)));
+    return page(c, place.name, withMentions(mapPage(database, place, await slowSpawns((spawn) => spawn.map === place.map)),
+      wikiIndex, `/database/maps/${place.map}`));
   });
 
   app.get("/adventures", async (c) => {
@@ -360,14 +363,19 @@ export function createApp(options: AppOptions): Hono<Env> {
   app.get("/guide/:slug", async (c) => {
     const guide = (await openGuides(c)).find((g) => g.slug === c.req.param("slug"));
     if (!guide) return page(c, "Not found", messagePage("Not found", "There's no guide by that name."), 404);
-    return page(c, guide.title, guidePage(guide));
+    return page(c, guide.title, guidePage(guide, wiki.some(({ slug }) => slug === guide.slug)));
   });
 
-  app.get("/wiki", (c) => page(c, "Wiki", wikiIndexPage(wiki)));
+  const wikiIndex = indexWiki(wiki, guides, database, acts, journal.bestiary);
+  app.get("/wiki", (c) => {
+    const [act, kind] = [wholeNumber(c.req.query("act")), c.req.query("kind") ?? ""];
+    return page(c, "Wiki", wikiIndexPage(wikiIndex, database, { act: database.acts.some((a) => a.act === act) ? act : null,
+      kind: Object.hasOwn(WIKI_KINDS, kind) ? kind as WikiKind : null, search: (c.req.query("q") ?? "").trim().slice(0, 60) }));
+  });
   app.get("/wiki/:slug", (c) => {
-    const entry = wiki.find(({ slug }) => slug === c.req.param("slug"));
+    const entry = wikiIndex.pages.find(({ slug }) => slug === c.req.param("slug"));
     if (!entry) return page(c, "Not found", messagePage("Not found", "There's no wiki page by that name."), 404);
-    return page(c, entry.title, wikiPage(entry));
+    return page(c, entry.title, wikiPage(entry, wikiIndex, database));
   });
 
   // The pick of three waiting for a character's choice (F_CraftApply), or null.
@@ -1120,7 +1128,7 @@ export function createApp(options: AppOptions): Hono<Env> {
       : questZones(listed[0], database).find((z) => z.zone === c.req.query("zone"))?.zone ?? null;
     const show = QUEST_SHOWS.find((s) => character && s.show === c.req.query("show"))?.show ?? "all";
     return page(c, "Quests", questsPage(acts, database, { act, zone, show, query: (c.req.query("q") ?? "").trim()
-      .slice(0, 60), characters, character, log, numbers, board, carried, stored }));
+      .slice(0, 60), walkthroughs: wikiIndex.quests, characters, character, log, numbers, board, carried, stored }));
   });
 
   // How far one of the account's characters (chosenCharacter) has come in an act (chosenAct).

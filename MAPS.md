@@ -223,7 +223,9 @@ Place NPCs from the map's minimap so they spread out and pull players around the
 3. Update quests that relied on a converted rare spawn: raise counts, lower rewards.
 4. Update the portal guides, and write the map's walkthrough for the Wiki (portal/src/wiki): a page for players who just
    want to know what to do. It says where to go and who to talk to, with coordinates, what to hunt and where it drops,
-   the answers to puzzles and choices, and how each boss fights, with pictures. Answers stay folded as spoilers.
+   the answers to puzzles and choices, and how each boss fights, with pictures. Answers stay folded as spoilers (DESIGN.md's
+   Wiki entry says what is one). Give each quest and boss a heading with its name, and take them off
+   portal/test/wikiMissing.json.
 5. Test every new or changed quest from start to finish on a fresh character.
 
 ## Keeping maps from feeling samey

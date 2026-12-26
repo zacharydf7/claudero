@@ -4,7 +4,6 @@ import { formatSize, type DownloadFile } from "./downloads.ts";
 import type { AdventureData, AdventureItem, Venture } from "./adventures.ts";
 import type { Database } from "./database.ts";
 import type { Guide } from "./guides.ts";
-import type { WikiPage } from "./wiki.ts";
 import type { HuntPlace } from "./hunt.ts";
 import { isImage, MAX_FILE_MB, MAX_FILES, type Attachment } from "./files.ts";
 import { isClosed, STATUSES, statusLabel, type Issue, type Kind, type Status } from "./issues.ts";
@@ -1077,34 +1076,14 @@ export function guideIndexPage(guides: Guide[]) {
     <p class="muted">${raw(guide.summary)}</p></a>`)}`;
 }
 
-/** One guide's page. */
-export function guidePage(guide: Guide) {
+/** One guide's page. `walkthrough` is whether the Wiki has one by the same name. */
+export function guidePage(guide: Guide, walkthrough: boolean) {
   return html`<div class="card guide">
     <p class="muted"><a href="/guide">Guide</a></p>
     <h1>${guide.title}</h1>
+    ${walkthrough ? html`<p>The <a href="/wiki/${guide.slug}">Wiki</a> has a full walkthrough, with every answer hidden until you
+      click it.</p>` : ""}
     ${raw(guide.html)}
-  </div>`;
-}
-
-/** The Wiki page: every page by category. */
-export function wikiIndexPage(pages: WikiPage[]) {
-  return html`${[...Map.groupBy(pages, ({ category }) => category)].map(([category, listed]) => html`<h2>${category}</h2>
-    ${listed.map((entry) => html`<a class="card character" href="/wiki/${entry.slug}"><h2>${entry.title}</h2>
-      <p class="muted">${raw(entry.summary)}</p></a>`)}`)}
-  <p class="muted">Something missing or wrong? <a href="/issues/new">Tell us on the board</a>.</p>`;
-}
-
-/** One page of the wiki. The switch at the top shows all its spoilers. */
-export function wikiPage(entry: WikiPage) {
-  return html`<div class="card guide wiki">
-    <p class="muted"><a href="/wiki">Wiki</a> › ${entry.category}</p>
-    <h1>${entry.title}</h1>
-    <p class="muted">Last updated ${entry.updated}. Something missing or wrong?
-      <a href="/issues/new">Tell us on the board</a>.</p>
-    <nav class="contents" aria-label="Contents"><strong>Contents</strong>
-      <ol>${entry.sections.map(({ id, title }) => html`<li><a href="#${id}">${raw(title)}</a></li>`)}</ol></nav>
-    <label class="all-spoilers"><input type="checkbox"> Show every spoiler on this page</label>
-    ${raw(entry.html)}
   </div>`;
 }
 

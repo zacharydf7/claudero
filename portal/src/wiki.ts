@@ -1,41 +1,109 @@
-// The Wiki (#245): in-depth pages in a player's voice, in src/wiki, with their spoilers hidden until they're clicked.
-import { readFileSync } from "node:fs";
+// The Wiki (#245, #272): in-depth pages in a player's voice, in src/wiki, with their spoilers hidden until they're clicked.
+import { readdirSync, readFileSync } from "node:fs";
 import type { Database } from "./database.ts";
 import { type GardenData, type GardenPlant, nextPlot, parentsOf, RESTS } from "./garden.ts";
 import { type Guide, parseGuide } from "./guides.ts";
 
-/** A wiki page: a guide with its category, the day it was last changed and its sections, by the ID of their heading. */
-export type WikiPage = Guide & { category: string; updated: string; sections: { id: string; title: string }[] };
+/** What the Wiki sorts by, in the order it lists them. */
+export const WIKI_KINDS = { map: "Maps", quest: "Quests", boss: "Bosses", gear: "Gear and crafting" };
+export type WikiKind = keyof typeof WIKI_KINDS;
 
-/** The pages by category, in the order the Wiki lists them, by file name without .md. */
-export const WIKI_PAGES: Record<string, string[]> = { Maps: ["isle", "temple"],
-  "Gathering and crafting": ["garden"] };
-
-/** Every page, with its tables filled in from the game's data. */
-export function loadWiki(garden: GardenData, database: Database): WikiPage[] {
-  const tables = gardenTables(garden, database);
-  return Object.entries(WIKI_PAGES).flatMap(([category, slugs]) => slugs.map((slug) =>
-    parseWiki(slug, category, readFileSync(new URL(`./wiki/${slug}.md`, import.meta.url), "utf8"), tables)));
+/** A heading of a page with the text under it, up to the next one: what anybody can read, and what a spoiler hides.
+ * What comes before the first heading has no ID. */
+export interface WikiSection {
+  id: string;
+  /** As HTML. */
+  title: string;
+  level: number;
+  open: string;
+  hidden: string;
+  /** Where its open text links to. */
+  links: string[];
 }
 
-/** A page from its Markdown: a "# Title" line, an "Updated: <date>" line and the text renderMarkdown takes, where
- * {{name}} is one of `tables`. */
-export function parseWiki(slug: string, category: string, text: string, tables: Record<string, string>): WikiPage {
-  const [title, updated, ...rest] = text.replaceAll("\r\n", "\n").split("\n");
-  const date = /^Updated: (\d{4}-\d\d-\d\d)$/.exec(updated)?.[1];
-  if (!date) throw new Error(`Wiki page ${slug} needs an "Updated: 2026-12-24" line under its title.`);
-  const body = rest.join("\n").replace(/\{\{(\w+)\}\}/g, (_, name: string) => {
+/** A wiki page: a guide with its kind, the maps it covers, other names people look for it by, the day it was last
+ * changed (null for a map whose walkthrough isn't written yet) and its sections. */
+export interface WikiPage extends Guide {
+  kind: WikiKind;
+  maps: string[];
+  also: string[];
+  updated: string | null;
+  sections: WikiSection[];
+}
+
+/** Every page in src/wiki, with its tables filled in from the game's data. */
+export function loadWiki(garden: GardenData, database: Database): WikiPage[] {
+  const tables = gardenTables(garden, database);
+  const folder = new URL("./wiki/", import.meta.url);
+  return readdirSync(folder).map((file) => parseWiki(file.replace(/\.md$/, ""), readFileSync(new URL(file, folder), "utf8"),
+    tables));
+}
+
+/** Text from HTML, without its tags. */
+export const plainText = (html: string) => html.replace(/<[^>]+>/g, " ").replaceAll("&lt;", "<").replaceAll("&gt;", ">")
+  .replaceAll("&quot;", '"').replaceAll("&amp;", "&").replace(/\s+/g, " ").trim();
+
+const INLINE_SPOILER = /<label class="spoiler">.*?<\/label>/g;
+
+/**
+ * A page from its Markdown: a "# Title" line, a line for each thing the Wiki keeps about it ("Updated: 2026-12-24", and
+ * "Maps: a3_isle" or "Kind: gear", and "Also: other name, another"), and the text renderMarkdown takes, where {{name}} is
+ * one of `tables`.
+ */
+export function parseWiki(slug: string, text: string, tables: Record<string, string>): WikiPage {
+  const [head, ...rest] = text.replaceAll("\r\n", "\n").split("\n\n");
+  const [title, ...lines] = head.split("\n");
+  const about = new Map(lines.map((line) => line.split(": ", 2) as [string, string]));
+  const updated = /^\d{4}-\d\d-\d\d$/.exec(about.get("Updated") ?? "")?.[0];
+  if (!updated) throw new Error(`Wiki page ${slug} needs an "Updated: 2026-12-24" line under its title.`);
+  const list = (name: string) => about.get(name)?.split(", ") ?? [];
+  const kind = about.has("Maps") ? "map" : about.get("Kind") ?? "";
+  if (!(kind in WIKI_KINDS)) throw new Error(`Wiki page ${slug} needs a "Maps:" line, or a "Kind:" line with a WIKI_KINDS.`);
+  const body = rest.join("\n\n").replace(/\{\{(\w+)\}\}/g, (_, name: string) => {
     if (!(name in tables)) throw new Error(`Wiki page ${slug} asks for a table that doesn't exist: ${name}.`);
     return tables[name];
   });
-  const guide = parseGuide(slug, `${title}\n${body}`);
-  const sections: WikiPage["sections"] = [];
-  const html = guide.html.replace(/<h2>(.+?)<\/h2>/g, (_, heading: string) => {
-    const id = heading.toLowerCase().replace(/&#?\w+;/g, "").replace(/[^a-z0-9]+/g, "-");
-    sections.push({ id, title: heading });
-    return `<h2 id="${id}">${heading}</h2>`;
-  });
-  return { ...guide, html, category, updated: date, sections };
+  const guide = parseGuide(slug, `${title}\n\n${body}`);
+  const found = findSections(guide.html);
+  // The lists and the search show these to everybody.
+  if ([guide.summary, ...found.sections.map((section) => section.title)].some((shown) => shown.includes('class="spoiler"'))) {
+    throw new Error(`Wiki page ${slug} has a spoiler in its first paragraph or in a heading.`);
+  }
+  return { ...guide, ...found, kind: kind as WikiKind, maps: list("Maps"), also: list("Also"), updated };
+}
+
+/** The sections of a page's HTML, and the HTML with an ID on each one's heading. A heading inside a spoiler starts no
+ * section, so that it doesn't show in the contents. */
+function findSections(html: string) {
+  const sections: WikiSection[] = [{ id: "", title: "", level: 1, open: "", hidden: "", links: [] }];
+  const add = (open: string) => {
+    const section = sections.at(-1)!;
+    section.open += ` ${plainText(open.replace(INLINE_SPOILER, " "))}`;
+    section.hidden += ` ${(open.match(INLINE_SPOILER) ?? []).map(plainText).join(" ")}`;
+    section.links.push(...[...open.replace(INLINE_SPOILER, "").matchAll(/href="([^"]+)"/g)].map(([, href]) => href));
+  };
+  let end = 0;
+  const parts: string[] = [];
+  for (const found of html.matchAll(
+    /<div class="spoiler-box">(<label>.*?<\/label>)<div>([\s\S]*?)<\/div><\/div>|<h([23])>(.+?)<\/h\3>/g)) {
+    const [whole, label, inside, level, title] = found;
+    add(html.slice(end, found.index));
+    parts.push(html.slice(end, found.index));
+    end = found.index + whole.length;
+    if (label) {
+      add(label);
+      sections.at(-1)!.hidden += ` ${plainText(inside)}`;
+      parts.push(whole);
+      continue;
+    }
+    const name = title.toLowerCase().replace(/<[^>]+>|&#?\w+;/g, "").replace(/[^a-z0-9]+/g, "-");
+    const same = sections.filter(({ id }) => id === name || new RegExp(`^${name}-\\d+$`).test(id)).length;
+    const id = same ? `${name}-${same + 1}` : name;
+    sections.push({ id, title, level: Number(level), open: "", hidden: "", links: [] });
+    parts.push(`<h${level} id="${id}">${title}</h${level}>`);
+  }
+  add(html.slice(end));
+  return { html: parts.join("") + html.slice(end), sections };
 }
 
 const table = (head: string[], rows: (string | number)[][]) =>

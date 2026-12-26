@@ -30,6 +30,18 @@ class PictureTests(unittest.TestCase):
             with self.subTest(name):
                 self.assertRegex(pages, rf'!\[[^\]]*at {x}, {y}\.\]\(/img/wiki/{name}\.webp\)')
 
+    def test_pages_should_give_only_places_from_the_scripts_when_given_a_maps_walkthrough(self):
+        # A walkthrough also sends players to the other maps of its act, so a place on any of them will do.
+        scripts = [line for path in (ROOT / 'npc/custom').glob('*.txt')
+                   for line in path.read_text(encoding='utf-8', errors='replace').splitlines()]
+        for page in (ROOT / 'portal/src/wiki').glob('*.md'):
+            text = page.read_text(encoding='utf-8')
+            maps = re.search(r'^Maps: (a\d_)', text, re.M)
+            if not maps:
+                continue
+            placed = {tuple(at) for line in scripts if maps[1] in line for at in re.findall(r'(?<=,)(\d+),\s?(\d+)', line)}
+            self.assertEqual({at for at in re.findall(r'\b(\d{1,3}), (\d{1,3})\b', text)} - placed, set(), page.stem)
+
     def test_page_should_say_where_they_stand_when_given_bryony_and_fennel(self):
         for person in (pictures.npcs('mossgate')['Groundskeeper Bryony'], pictures.GARDEN['Fennel']):
             self.assertIn(f'at {person[1]}, {person[2]}.', PAGE)

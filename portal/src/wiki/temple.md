@@ -1,5 +1,6 @@
 # The Drowned Temple
 Updated: 2026-12-25
+Maps: a3_dun01, a3_dun02
 
 Both floors of the Drowned Temple, step by step: the dirge, the bells, the fonts, both bosses and both caches. Where the
 caches are stays hidden until you click.

@@ -29,6 +29,8 @@ export interface QuestView {
   board?: Map<string, number[]>;
   carried: ItemStack[];
   stored: ItemStack[];
+  /** Where the Wiki walks through each quest that it does, by quest. */
+  walkthroughs?: Map<number, string>;
 }
 
 /** What the Acts page shows: the act, the account's progress there, and one character's quest log to count from. */
@@ -79,6 +81,7 @@ export function questList(quests: ActQuest[], view: QuestView, database: Databas
     <div><strong>${quest.title}</strong>${kinds && quest.kind === "main" ? html` <span class="badge">Main</span>`
       : ""}${quest.daily ? html` <span class="badge">Daily</span>` : ""}
       <div class="muted">${quest.giver} in ${quest.place}${quest.area !== quest.place ? ` · ${quest.area}` : ""}</div>
+      ${view.walkthroughs?.has(quest.id) ? html`<a href="${view.walkthroughs.get(quest.id)}">Walkthrough</a>` : ""}
     </div>
     ${view.character ? statusCell(quest, statusOf(quest, view), database) : ""}</li>`)}</ul>`;
 }

@@ -17,7 +17,7 @@ test("renderMarkdown_ShouldHideTheText_WhenGivenASpoiler", () => {
 
 test("renderMarkdown_ShouldBoxWhatIsBetweenTheMarks_WhenGivenASpoilerBoxOrAFold", () => {
   assert.equal(renderMarkdown("Before.\n\n:::spoiler The *answer*\nOne.\n\n- Two.\n:::\n\n:::fold More\nThree.\n:::"),
-    '<p>Before.</p>\n<div class="spoiler-box"><label><input type="checkbox"> The *answer*</label><div><p>One.</p>\n'
+    '<p>Before.</p>\n<div class="spoiler-box"><label><input type="checkbox"> Spoiler: The *answer*</label><div><p>One.</p>\n'
     + "<ul><li>Two.</li></ul></div></div>\n<details><summary>More</summary><p>Three.</p></details>");
 });
 
@@ -30,8 +30,8 @@ test("renderMarkdown_ShouldBuildListsTablesAndPictures_WhenGivenTheirMarkdown", 
 });
 
 test("parseWiki_ShouldThrow_WhenGivenNoDateOrAnUnknownTable", () => {
-  assert.throws(() => parseWiki("bad", "", "# Bad\n\nText.", {}), /needs an "Updated/);
-  assert.throws(() => parseWiki("bad", "", "# Bad\nUpdated: 2026-12-24\n\n{{nothing}}", {}), /doesn't exist: nothing/);
+  assert.throws(() => parseWiki("bad", "# Bad\n\nText.", {}), /needs an "Updated/);
+  assert.throws(() => parseWiki("bad", "# Bad\nUpdated: 2026-12-24\nKind: gear\n\n{{nothing}}", {}), /doesn't exist: nothing/);
 });
 
 test("loadWiki_ShouldLeaveNoMarkdownInTheHtml_WhenCalled", () => {

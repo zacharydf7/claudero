@@ -2,8 +2,6 @@
 
 Two floors under the sea, for levels 68 to 72. Upstairs they sing, and downstairs they drink.
 
-The [Wiki](/wiki/temple) has a full walkthrough, with every answer.
-
 The doors are in the north of [the Drowned Isle](/guide/isle), at 154,241. The stairs down are on the far side of the first
 floor, at 167,19, and the way on to the Tyrant's Throne is on the second, at 217,71.
 

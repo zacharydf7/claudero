@@ -2,8 +2,6 @@
 
 The road to the Drowned Temple, for levels 67 to 71, with four cannons pointed at it.
 
-The [Wiki](/wiki/isle) has a full walkthrough, with every answer.
-
 The ferryman on [the Wreckers' Coast](/guide/coast), at 38,312, rows you over. The temple's doors are in the north, at
 154,241.
 

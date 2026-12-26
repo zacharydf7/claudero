@@ -74,7 +74,7 @@ function renderBlocks(text: string) {
 /**
  * The guides' and the wiki's Markdown as HTML: "## " and "### " headings, "- " and "1. " lists, tables, pictures
  * (![caption](file), alone in their block), and paragraphs (lines up to a blank one), each with the inline marks above.
- * ":::spoiler <title>" hides everything up to a ":::" line until it's clicked, and ":::fold <title>" folds it away.
+ * ":::spoiler <title>" hides everything up to a ":::" line until it's clicked, under a title that says so, and ":::fold <title>" folds it away.
  * Nothing else: the pages are written for it.
  */
 export function renderMarkdown(text: string) {
@@ -84,7 +84,7 @@ export function renderMarkdown(text: string) {
     const title = inline(box[2]), inside = renderBlocks(box[3]);
     out.push(renderBlocks(text.slice(end, box.index)), box[1] === "fold"
       ? `<details><summary>${title}</summary>${inside}</details>`
-      : `<div class="spoiler-box"><label><input type="checkbox"> ${title}</label><div>${inside}</div></div>`);
+      : `<div class="spoiler-box"><label><input type="checkbox"> Spoiler: ${title}</label><div>${inside}</div></div>`);
     end = box.index + box[0].length;
   }
   return [...out, renderBlocks(text.slice(end))].filter(Boolean).join("\n");

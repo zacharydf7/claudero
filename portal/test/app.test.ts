@@ -222,7 +222,7 @@ function atParagon(fields: Omit<OwnParagonCharacter, "charId" | "online" | "rese
 }
 
 function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), paragon = PARAGON,
-  now?: () => number) {
+  now?: () => number, more: Partial<Parameters<typeof createApp>[0]> = {}) {
   const store = new MemoryStore();
   store.addAccount("zach", "correct-horse");
   const probes = { count: 0 };
@@ -254,13 +254,14 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     runs: { logged: { Mem4: [600, 600, 600], Mem1: [600] }, before: {} },
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire."),
       parseGuide("sun-coins", "# Sun Coins\n\nOld money.")],
-    wiki: [parseWiki("camp", "Places", "# The camp\nUpdated: 2026-12-24\n\nWhere we meet.\n\n## The fire\n\nIt's >!warm!<.",
+    wiki: [parseWiki("camp", "# The camp\nUpdated: 2026-12-24\nKind: gear\n\nWhere we meet.\n\n## The fire\n\nIt's >!warm!<.",
       {})],
     serverName: "TestRO",
     secret: "x".repeat(32),
     publicOrigin: ORIGIN,
     limiter: new FailedLoginLimiter(3, 60_000),
     now,
+    ...more,
   });
   const post = (path: string, fields: Record<string, string>, cookie = "", origin = ORIGIN,
     headers: Record<string, string> = {}) =>
@@ -3206,10 +3207,24 @@ test("guide_ShouldReturnNotFound_WhenGivenAnUnknownName", async () => {
   assert.equal((await get("/guide/no-such-guide")).status, 404);
 });
 
-test("wiki_ShouldListEveryPageByCategory_WhenNotSignedIn", async () => {
+test("wiki_ShouldListTheActsAndThePagesThatArentMaps_WhenNotSignedIn", async () => {
   const { get } = setup();
   const body = await (await get("/wiki")).text();
-  assert.match(body, /<h2>Places<\/h2>\s*<a class="card character" href="\/wiki\/camp"><h2>The camp<\/h2>/);
+  assert.match(body, /href="\/wiki\?act=1"><h2>Act 1: /);
+  assert.match(body, /href="\/wiki\/camp"><h2>The camp<\/h2>/);
+});
+
+test("wiki_ShouldListAnActsQuests_WhenGivenAnAct", async () => {
+  const { get } = setup();
+  const body = await (await get("/wiki?act=1")).text();
+  for (const { title } of ACTS.acts[0].quests) assert.ok(body.includes(`<strong>${title}</strong>`), title);
+});
+
+test("wiki_ShouldFindASpoilerWithoutQuotingIt_WhenSearched", async () => {
+  const { get } = setup();
+  const body = await (await get("/wiki?q=warm")).text();
+  assert.match(body, /href="\/wiki\/camp#the-fire"[\s\S]*in a spoiler there/);
+  assert.doesNotMatch(body, /It's warm/);
 });
 
 test("wiki_ShouldShowThePageWithItsContentsAndASwitchForItsSpoilers_WhenGivenItsName", async () => {
@@ -3218,6 +3233,31 @@ test("wiki_ShouldShowThePageWithItsContentsAndASwitchForItsSpoilers_WhenGivenIts
   assert.match(body, /<li><a href="#the-fire">The fire<\/a><\/li>/);
   assert.match(body, /class="all-spoilers"><input type="checkbox">/);
   assert.match(body, /<h2 id="the-fire">The fire<\/h2>\s*<p>It's <label class="spoiler">/);
+});
+
+/** The app with a walkthrough of the Wolfrun Hills, and none of the Poring King's Feast. */
+const withMapPages = () => setup(undefined, undefined, undefined, {
+  database: { ...DATABASE, acts: [{ ...DATABASE.acts[0],
+    areas: [["a1_fild02", "Wolfrun Hills"], ["a1_feast", "the Poring King's Feast"]] }] },
+  wiki: [parseWiki("first-steps", "# Wolfrun Hills\nUpdated: 2026-12-26\nMaps: a1_fild02\n\nHills.\n\n## The Pack Leader\n\n"
+    + "It's a [Poring](/database/monsters/1002) with [Jellopy](/database/items/909).", {})],
+});
+
+test("wiki_ShouldBeLinkedFromTheQuestTheGuideAndTheDatabase_WhenAPageCoversThem", async () => {
+  const { get, signIn } = withMapPages();
+  const cookie = await signIn();
+  const section = 'href="/wiki/first-steps#the-pack-leader"';
+  for (const [path, link] of [["/quests?act=1", `${section}>Walkthrough`], ["/guide/first-steps", 'href="/wiki/first-steps">Wiki'],
+    ["/database/monsters/1002", section], ["/database/items/909", section], ["/database/maps/a1_fild02", 'href="/wiki/first-steps"']]) {
+    assert.ok((await (await get(path, cookie)).text()).includes(link), path);
+  }
+  assert.doesNotMatch(await (await setup().get("/guide/first-steps")).text(), /href="\/wiki\//);
+});
+
+test("wiki_ShouldShowWhatTheGameKnows_WhenAMapHasNoWalkthrough", async () => {
+  const { get } = withMapPages();
+  const body = await (await get("/wiki/poring-kings-feast")).text();
+  assert.match(body, /no walkthrough for this place yet[\s\S]*href="\/database\/monsters\/1063"/);
 });
 
 test("wiki_ShouldReturnNotFound_WhenGivenAnUnknownName", async () => {

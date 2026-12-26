@@ -1,5 +1,6 @@
 # The Drowned Isle
 Updated: 2026-12-25
+Maps: a3_isle
 
 Everything on the Drowned Isle, step by step: the cannons, The Road Home, the Hymnbreaker and both caches. Where the
 keepsakes and the caches are stays hidden until you click.
@@ -94,11 +95,14 @@ Maren is up the road from the landing, at 152, 66. She makes the **Hymnbreaker**
 
 ## Older quests that pass through here
 
-- **The Drowned Hymns** starts with the Pilgrim by the landing, at 152, 45. Its three hymn stones are at 150, 200 here, at
-  150, 138 on the temple's first floor and at 106, 110 on its second. The reliquary they open is on the next map, the
-  Tyrant's Throne, at 170, 30.
-- **Salvage the Wrecks** starts with the Wreck Diver on [the Wreckers' Coast](/guide/coast). One of his four wrecks is here,
-  at 82, 78.
+**Salvage the Wrecks** starts with the Wreck Diver on [the Wreckers' Coast](/guide/coast). One of his four wrecks is here,
+at 82, 78.
+
+### The Drowned Hymns
+
+This one starts with the Pilgrim by the landing, at 152, 45. Its three hymn stones are at 150, 200 here, at 150, 138 on the
+temple's first floor and at 106, 110 on its second. The reliquary they open is on the next map, the Tyrant's Throne, at
+170, 30.
 
 :::spoiler The reliquary's three words, in order
 Tide, Salt, Silence.

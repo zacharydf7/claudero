@@ -1166,10 +1166,20 @@ to the next, so a new player always knows where to go and never has to look up a
   pictures, monster sprites, minimaps) into deploy/generated/images, which stays out of the repo:
   deploy/database/publish.sh uploads them, and Caddy serves them under /img/.
 - The portal's Wiki (#245) holds long walkthroughs with every answer, written the way a player would write them for
-  others: portal/src/wiki/<page>.md, listed under a category in portal/src/wiki.ts. The Guide teaches a system and never
-  spoils it; the Wiki answers everything, with `>!spoiler!<` tags and `:::spoiler Title` boxes around whatever the game
-  leaves players to find out. A `{{name}}` line puts in a table made from the game's data, so answers stay right when a
-  system changes. deploy/wiki/pictures.py draws the pictures from the client's own maps, models and sprites.
+  others: portal/src/wiki/<page>.md, with a "Maps:" or "Kind:" line that says where it's listed. The Guide teaches a
+  system and never spoils it; the Wiki answers everything, with `>!spoiler!<` tags and `:::spoiler Title` boxes around
+  whatever the game leaves players to find out: the answers to puzzles and riddles, where something is that the game
+  makes you look for, what each side of a choice leads to, secret quests and bosses, and how a story turns out. Where
+  people stand, what to hunt, what drops where, how a boss fights and how a system works are no spoilers. A box's title,
+  a picture's file name and caption, and a page's summary show before anybody clicks, so they can't give an answer away.
+  A `{{name}}` line puts in a table made from the game's data, so answers stay right when a system changes.
+  deploy/wiki/pictures.py draws the pictures from the client's own maps, models and sprites.
+- The Wiki covers everything (#272): portal/src/wikiIndex.ts gives every map of the acts a page from the game's data, with
+  its walkthrough once somebody writes it, and lists every quest and boss, pointing to the section whose heading is its
+  name. The search looks through titles, other names ("Also:" under a page's title), text and spoilers, and never quotes a
+  spoiler. The Quests page, the Guide and the Database link to the walkthroughs by themselves.
+  portal/test/wikiMissing.json lists what has no walkthrough yet: writing one takes its names off, and a new map, quest or
+  boss without one fails the test. A boss that only a script summons isn't in any map's monster list, so it isn't checked.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from an act's common drops plus
   zeny, as a zeny sink. Every cook makes the menu of the furthest act whose camp the character has opened (#192). A
   stew raises every stat and a broth resists every element, Neutral included. A feast that gave
