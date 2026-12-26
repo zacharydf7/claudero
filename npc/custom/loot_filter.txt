@@ -236,6 +236,7 @@ OnInit:
 	setarray $@LootGroup[60711], 3, 3;
 	setarray $@LootGroup[60714], 3, 3, 3, 3;
 	setarray $@LootGroup[60719], 3, 3, 3, 1, 1, 1, 1, 3, 3, 3, 1, 1, 3;
+	setarray $@LootGroup[60733], 1, 1, 3;
 	setarray $@LootGroup[100796], 3;
 	setarray $@LootGroup[101331], 3;
 	setarray $@LootGroup[1000225], 3;
@@ -323,7 +324,7 @@ OnInit:
 	setarray $@LootItem[1040], 60657, 60662, 60664, 60665, 60666, 60668, 60683, 60684, 60685, 60687, 60688, 60689, 60690;
 	setarray $@LootItem[1053], 60691, 60695, 60698, 60699, 60702, 60703, 60704, 60706, 60707, 60708, 60711, 60712, 60714;
 	setarray $@LootItem[1066], 60715, 60716, 60717, 60719, 60720, 60721, 60722, 60723, 60724, 60725, 60726, 60727, 60728;
-	setarray $@LootItem[1079], 60729, 60730, 60731, 100796, 101331, 1000225;
+	setarray $@LootItem[1079], 60729, 60730, 60731, 60733, 60734, 60735, 100796, 101331, 1000225;
 	$@LootUnsold[553] = 1;
 	$@LootUnsold[603] = 1;
 	$@LootUnsold[617] = 1;
@@ -588,9 +589,11 @@ OnInit:
 	setarray $@QuestItem[768528], 60567, 60557, 60560, 60563, 60565;
 	setarray $@QuestItem[768536], 60580, 60582, 60584, 60585, 60586, 60587;
 	setarray $@QuestItem[768544], 60729, 60730, 60731;
+	setarray $@QuestItem[768552], 60733, 60734, 60735;
 	setarray $@QuestItem[776112], 947;
 	setarray $@QuestItem[776288], 1041;
 	setarray $@QuestItem[776400], 998;
 	setarray $@QuestItem[792008], 6020;
+	setarray $@QuestItem[792024], 60733, 60734;
 	end;
 }

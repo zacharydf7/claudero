@@ -1091,10 +1091,14 @@ Body:
     Title: "What Nobody Finished: Half"
   - Id: 90604
     Title: "What Nobody Finished: Dan"
+  - Id: 90605
+    Title: "What Nobody Finished: Half a Plan"
   - Id: 99001
     Title: Something in Here
   - Id: 99002
     Title: Spot the Difference
+  - Id: 99003
+    Title: The Blank Half
   - Id: 99005
     Title: "Wanted: Elites"
   - Id: 90101
@@ -1329,6 +1333,8 @@ Body:
     Title: "Hat: Octopus Hat"
   - Id: 96065
     Title: "Hat: Valkyrie Feather Band"
+  - Id: 96069
+    Title: "Hat: Safety Helmet"
   - Id: 96068
     Title: "Hat: Umbrella Hat"
   - Id: 96067

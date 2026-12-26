@@ -1510,3 +1510,12 @@ Body:
       bonus bMatkRate,4;
       bonus2 bSubEle,Ele_Holy,10;
       bonus2 bSubEle,Ele_Dark,10;
+  - Combos:
+      - Combo:
+          - Hodman_Card
+          - Plasterer_Card
+          - Shutterer_Card
+    Script: |
+      bonus bRes,40;
+      bonus bMRes,40;
+      bonus bMaxHPrate,5;

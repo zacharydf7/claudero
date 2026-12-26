@@ -26935,6 +26935,326 @@ Body:
     Unfinished: true
     Ai: 21
     Class: Boss
+  # The Raising Ground's (npc/custom/raising_ground.txt, #276), level 208 to 212: a crew that can't stop building, unfinished like
+  # everything out here, and the Overseer, with what he puts up during his fight. Every Hodman carries a Cut Stone.
+  - Id: 31776
+    AegisName: A6_HODMAN
+    Name: Hodman
+    Level: 208
+    Hp: 3300000
+    BaseExp: 175000
+    JobExp: 225750
+    Attack: 4750
+    Attack2: 450
+    Defense: 620
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 222
+    Agi: 220
+    Vit: 132
+    Int: 84
+    Dex: 262
+    Luk: 102
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Cut_Stone
+        Rate: 10000
+      - Item: Hodman_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31777
+    AegisName: A6_SAWYER
+    Name: Sawyer
+    Level: 209
+    Hp: 4700000
+    BaseExp: 240000
+    JobExp: 309600
+    Attack: 5200
+    Attack2: 460
+    Defense: 650
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 206
+    Agi: 220
+    Vit: 130
+    Int: 95
+    Dex: 262
+    Luk: 95
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Loose_Nail
+        Rate: 3000
+      - Item: Sawyer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31778
+    AegisName: A6_PLASTERER
+    Name: Plasterer
+    Level: 209
+    Hp: 4000000
+    BaseExp: 205000
+    JobExp: 264450
+    Attack: 4900
+    Attack2: 480
+    Defense: 640
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 222
+    Agi: 220
+    Vit: 132
+    Int: 84
+    Dex: 262
+    Luk: 102
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Loose_Nail
+        Rate: 3000
+      - Item: Plasterer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31779
+    AegisName: A6_NAILER
+    Name: Nailer
+    Level: 210
+    Hp: 4100000
+    BaseExp: 230000
+    JobExp: 296700
+    Attack: 4800
+    Attack2: 1900
+    Defense: 590
+    MagicDefense: 24
+    Resistance: 100
+    MagicResistance: 100
+    Str: 168
+    Agi: 220
+    Vit: 116
+    Int: 212
+    Dex: 262
+    Luk: 98
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Unfinished: true
+    Ai: 05
+    Drops:
+      - Item: Loose_Nail
+        Rate: 5000
+      - Item: Nailer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31780
+    AegisName: A6_SHUTTERER
+    Name: Shutterer
+    Level: 211
+    Hp: 6500000
+    BaseExp: 330000
+    JobExp: 425700
+    Attack: 5600
+    Attack2: 430
+    Defense: 800
+    MagicDefense: 10
+    Resistance: 100
+    MagicResistance: 100
+    Str: 252
+    Agi: 120
+    Vit: 186
+    Int: 68
+    Dex: 262
+    Luk: 72
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1500
+    AttackMotion: 1000
+    ClientAttackMotion: 720
+    DamageMotion: 480
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Loose_Nail
+        Rate: 3000
+      - Item: Cut_Stone
+        Rate: 2000
+      - Item: Shutterer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31781
+    AegisName: A6_GAFFER
+    Name: Gaffer
+    Level: 212
+    Hp: 5400000
+    BaseExp: 280000
+    JobExp: 361200
+    Attack: 5200
+    Attack2: 700
+    Defense: 690
+    MagicDefense: 18
+    Resistance: 100
+    MagicResistance: 100
+    Str: 206
+    Agi: 220
+    Vit: 130
+    Int: 95
+    Dex: 262
+    Luk: 95
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Loose_Nail
+        Rate: 3000
+      - Item: Cut_Stone
+        Rate: 2000
+      - Item: Gaffer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31782
+    AegisName: A6_OVERSEER
+    Name: Overseer
+    Level: 212
+    Hp: 300000000
+    BaseExp: 1750000
+    JobExp: 2257500
+    Attack: 5900
+    Attack2: 2200
+    Defense: 680
+    MagicDefense: 32
+    Resistance: 150
+    MagicResistance: 150
+    Str: 268
+    Agi: 180
+    Vit: 198
+    Int: 182
+    Dex: 254
+    Luk: 118
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Earth
+    ElementLevel: 4
+    WalkSpeed: 190
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Unfinished: true
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Plumb_Bob
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Overseer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31783
+    AegisName: A6_WORK_HORN
+    Name: Work Horn
+    Level: 212
+    Hp: 8
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 1000
+    Ai: 06
+    Modes:
+      IgnoreMagic: true
+      IgnoreMelee: true
+      IgnoreMisc: true
+      IgnoreRanged: true
+      KnockBackImmune: true
+  - Id: 31784
+    AegisName: A6_FIELD_KILN
+    Name: Field Kiln
+    Level: 212
+    Hp: 8
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 1000
+    Ai: 06
+    Modes:
+      IgnoreMagic: true
+      IgnoreMelee: true
+      IgnoreMisc: true
+      IgnoreRanged: true
+      KnockBackImmune: true
   # The client's looks for those, and for the egg nobody has touched yet: their official entries are empty in db/re.
   - Id: 21522
     AegisName: EP19_CALMARING
@@ -27019,6 +27339,34 @@ Body:
   - Id: 22322
     AegisName: EP21_YORKER_B
     Name: Yorker Trader
+    Level: 200
+  - Id: 22323
+    AegisName: EP21_YOSTER_A
+    Name: Yoster Cleaner
+    Level: 200
+  - Id: 22324
+    AegisName: EP21_YOSTER_B
+    Name: Yoster Fixer
+    Level: 200
+  - Id: 22325
+    AegisName: EP21_YOSTER_C
+    Name: Yoster Collector
+    Level: 200
+  - Id: 22326
+    AegisName: EP21_YOSTER_D
+    Name: Yoster Negotiator
+    Level: 200
+  - Id: 22327
+    AegisName: EP21_YOSTER_E
+    Name: Yoster Cook
+    Level: 200
+  - Id: 22358
+    AegisName: EP21_YOSCOPUS_A
+    Name: Yoscopus
+    Level: 200
+  - Id: 22363
+    AegisName: EP21_B_YORTUS_A
+    Name: Yortus Bishop
     Level: 200
   - Id: 23060
     AegisName: EP20_ARMOERDCOPO

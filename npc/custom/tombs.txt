@@ -157,6 +157,8 @@ OnInit:
 	setarray .Cost31765, 60722, 25;	// Stitchbeak
 	// The Two Vales (a6_vale1): Bead of Noon
 	setarray .Cost31774, 60729, 25;	// Twain
+	// The Raising Ground (a6_ground): Loose Nail
+	setarray .Cost31782, 60734, 25;	// Overseer
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

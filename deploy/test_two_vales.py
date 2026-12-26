@@ -81,7 +81,7 @@ class TwoValesTests(unittest.TestCase):
                 yaml.safe_load((ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))['Body']}
         self.assertEqual([foe for foe in FOES if not mobs[foe].get('Unfinished')], [])
         [high] = re.findall(r'UMOB_MOBID\] > (\d+)', ROOTS)
-        self.assertEqual(int(high), FOES[-1])
+        self.assertGreaterEqual(int(high), FOES[-1])
         self.assertEqual((number('.Mob', SCRIPT), number('.Dusk', SCRIPT)), tuple(FOES)[-2:])
         self.assertIn(f'getarg(0) < {FOES[0]} || getarg(0) > {FOES[-3]}', SCRIPT)
         self.assertFalse({'BaseExp', 'Drops'} & {key for key, value in mobs[FOES[-1]].items() if value})

@@ -1,7 +1,8 @@
 //===== The Unmade ===========================================
 //= The region for fourth classes (levels 200 to 215, #276): what the Allfather started and never finished, beside the
 //= world. The hole in the Forge's Heart (forges_heart.txt) leads to its hub, Selvage. Here are the hub's services, the
-//= warps, waypoints and spawns; the maps' own scripts are in loose_roots.txt and two_vales.txt.
+//= warps, waypoints and spawns; the maps' own scripts are in loose_roots.txt, two_vales.txt and
+//= raising_ground.txt.
 //============================================================
 a6_camp	mapflag	town
 a6_camp	mapflag	autotrade
@@ -10,6 +11,7 @@ a6_camp	mapflag	loadevent
 a6_roots	mapflag	loadevent
 a6_vale1	mapflag	loadevent
 a6_vale2	mapflag	loadevent
+a6_ground	mapflag	loadevent
 
 //===== The Loose Roots ======================================
 // Levels 200 to 205: three bundles of root over nothing, between the ledge you come in on and the one where Stitchbeak
@@ -281,21 +283,185 @@ a6_vale2,239,66,5,5	monster	Afterglow	31771,1,15000,8000
 a6_vale2,80,63,5,5	monster	Afterglow	31771,1,15000,8000
 a6_vale1,248,204,0,0	boss_monster	Twain	31774,1,3600000
 
+//===== The Raising Ground ===================================
+// Levels 208 to 212: a quarry on two levels, with six sites that Hodmen carry stone to. Hodmen and Sawyers are
+// everywhere, Plasterers in the west, Shutterers in the east and Gaffers in the north, with one Nailer to a screen.
+// Nothing spawns where you arrive, around the bell, at the gate and the hill behind it, or where the Overseer stands.
+a6_ground,191,105,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,95,300,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,284,300,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,365,138,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,32,144,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,263,204,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,146,204,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,89,51,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,197,294,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,275,66,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,59,222,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,353,213,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,113,120,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,206,36,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,296,141,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,200,192,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,149,51,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,245,132,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,110,252,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,185,249,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,50,273,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,44,87,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,308,240,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,248,249,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,155,297,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,239,297,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,197,147,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,74,177,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,305,195,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,125,165,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,152,105,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,68,129,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,110,207,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,311,99,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,182,282,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,128,30,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,311,99,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,38,174,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,314,252,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,164,156,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,50,300,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,221,39,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,44,87,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,248,177,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,347,171,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,104,222,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,248,249,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,236,102,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,110,90,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,122,285,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,182,222,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,38,240,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,167,99,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,299,156,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,116,138,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,239,297,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,173,51,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,284,300,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,68,129,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,290,198,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,263,60,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,209,150,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,122,177,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,89,51,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,353,213,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,251,213,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,74,177,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,335,135,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,167,294,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,128,30,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,38,228,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,185,156,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,68,129,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,110,207,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,95,300,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,56,54,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,182,222,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,188,93,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,128,99,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,119,153,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,176,39,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,62,180,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,50,285,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,110,252,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,146,204,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,170,258,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,32,144,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,89,96,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,245,132,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,284,300,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,365,150,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,206,36,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,194,273,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,284,222,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,197,204,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,275,66,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,353,213,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,308,141,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,191,105,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,239,273,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,248,177,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,242,225,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,200,162,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,302,183,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,311,99,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,296,258,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,242,36,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,236,102,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,152,279,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,329,222,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,38,267,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,242,225,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,284,300,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,158,216,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,221,294,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,95,300,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,104,222,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,59,222,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,284,237,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,92,261,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,194,216,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,206,252,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,245,261,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,50,300,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,182,282,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,314,252,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,122,285,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,125,258,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,281,96,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,32,156,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,284,300,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,50,300,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,128,30,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,164,156,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,167,294,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,290,198,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,47,69,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,365,138,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,203,66,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,38,228,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,215,225,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,104,222,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,353,213,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,95,132,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,230,162,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,110,297,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,221,294,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,257,42,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,158,216,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,140,81,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,296,141,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,260,243,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,308,240,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,239,120,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,74,177,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,182,117,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,89,51,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,122,177,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,164,181,0,0	boss_monster	Overseer	31782,1,3600000
+
 //===== Areas ================================================
 // The Unmade's areas and waypoints, for the area banners and waypoints in acts.txt, where it's act 6.
 -	script	The Unmade	-1,{
 	end;
 
 OnInit:
-	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2";
-	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale";
-	setarray $@A6MinLevel, 0, 200, 205, 206;
-	setarray $@A6MaxLevel, 0, 205, 208, 210;
+	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground";
+	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale", "The Raising Ground";
+	setarray $@A6MinLevel, 0, 200, 205, 206, 208;
+	setarray $@A6MaxLevel, 0, 205, 208, 210, 212;
 	// Every area opens for a character with Outward (forges_heart.txt).
-	setarray $@A6Unlock, 0, 90601, 90601, 90601;
-	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2";
-	setarray $@A6WaypointX, 80, 63, 155, 155;
-	setarray $@A6WaypointY, 74, 284, 25, 25;
+	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601;
+	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground";
+	setarray $@A6WaypointX, 80, 63, 155, 155, 37;
+	setarray $@A6WaypointY, 74, 284, 25, 25, 208;
 	end;
 }
 
@@ -305,15 +471,19 @@ a6_camp,80,78,4	duplicate(Waypoint)	Waypoint#500	1_JOURNEY_STONE_F,3,3
 a6_roots,66,284,4	duplicate(Waypoint)	Waypoint#501	1_JOURNEY_STONE_D,3,3
 a6_vale1,160,28,4	duplicate(Waypoint)	Waypoint#502	1_JOURNEY_STONE_D,3,3
 a6_vale2,160,28,4	duplicate(Waypoint)	Waypoint#503	1_JOURNEY_STONE_D,3,3
+a6_ground,41,213,4	duplicate(Waypoint)	Waypoint#504	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // South of Selvage, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots, and from
-// their southeast, the Day Vale. The seams between the vales are in two_vales.txt.
+// their southeast, the Day Vale, which leads on to the Raising Ground in its northwest. The seams between the vales are
+// in two_vales.txt.
 a6_camp,80,27,0	warp	a6_camp_heart	3,1,a5_heart,168,21
 a6_camp,80,137,0	warp	a6_camp_roots	3,1,a6_roots,60,286
 a6_roots,60,293,0	warp	a6_roots_camp	2,1,a6_camp,80,131
 a6_roots,262,64,0	warp	a6_roots_vale1	1,1,a6_vale1,155,25
 a6_vale1,152,19,0	warp	a6_vale1_roots	1,1,a6_roots,256,58
+a6_vale1,24,377,0	warp	a6_vale1_ground	1,1,a6_ground,37,208
+a6_ground,29,208,0	warp	a6_ground_vale1	1,1,a6_vale1,24,371
 
 //===== Selvage ==============================================
 // A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine

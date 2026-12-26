@@ -1518,6 +1518,18 @@ Body:
       bonus bMatkRate,4;
       bonus bRes,10;
       bonus bMRes,10;
+  - Id: 5009
+    EquipLevelMin: 200
+    Jobs:
+      Novice: true
+      SuperNovice: true
+    Script: |
+      bonus bAllStats,3;
+      bonus bMaxHPrate,8;
+      bonus bMaxSPrate,3;
+      bonus bRes,25;
+      bonus bMRes,25;
+      bonus bUnbreakableHelm;
   # Bangungot Hospital's official rewards, which its relics buy (npc/custom/relics.txt, #193), scaled to its level. The
   # boots officially quicken at +12; here at +9, which a player of their level reaches.
   - Id: 2492
@@ -2962,6 +2974,31 @@ Body:
   - Id: 60731
     AegisName: Half_A_Shadow
     Name: Half a Shadow
+    Type: Etc
+    Buy: 9000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  # The Raising Ground (npc/custom/raising_ground.txt, #276)
+  - Id: 60733
+    AegisName: Cut_Stone
+    Name: Cut Stone
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60734
+    AegisName: Loose_Nail
+    Name: Loose Nail
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60735
+    AegisName: Plumb_Bob
+    Name: Plumb Bob
     Type: Etc
     Buy: 9000
     Weight: 10
@@ -8117,6 +8154,15 @@ Body:
       Costume_Head_Mid: true
     ArmorLevel: 1
     View: 1035
+  - Id: 60736
+    AegisName: C_Safety_Helmet_Sewn
+    Name: Costume Safety Helmet
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 95
   - Id: 60732
     AegisName: C_Umbrella_Hat_Sewn
     Name: Costume Umbrella Hat
@@ -11248,6 +11294,100 @@ Body:
       bonus bMaxHPrate,10;
       bonus2 bIgnoreResRaceRate,RC_All,8;
       bonus2 bIgnoreMResRaceRate,RC_All,8;
+  - Id: 63376
+    AegisName: Hodman_Card
+    Name: Hodman Card
+    Type: Card
+    Buy: 78800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,7;
+      bonus bRes,20;
+      bonus bAddMaxWeight,2000;
+  - Id: 63377
+    AegisName: Sawyer_Card
+    Name: Sawyer Card
+    Type: Card
+    Buy: 79200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtkRate,5;
+      bonus2 bIgnoreResRaceRate,RC_All,7;
+  - Id: 63378
+    AegisName: Plasterer_Card
+    Name: Plasterer Card
+    Type: Card
+    Buy: 79600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Water,20;
+      bonus bRes,15;
+      bonus bMRes,15;
+  - Id: 63379
+    AegisName: Nailer_Card
+    Name: Nailer Card
+    Type: Card
+    Buy: 80000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLongAtkRate,5;
+      bonus bDex,3;
+  - Id: 63380
+    AegisName: Shutterer_Card
+    Name: Shutterer Card
+    Type: Card
+    Buy: 80400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bNearAtkDef,8;
+      bonus bLongAtkDef,8;
+  - Id: 63381
+    AegisName: Gaffer_Card
+    Name: Gaffer Card
+    Type: Card
+    Buy: 80800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMatkRate,5;
+      bonus2 bIgnoreMResRaceRate,RC_All,7;
+  - Id: 63382
+    AegisName: Overseer_Card
+    Name: Overseer Card
+    Type: Card
+    Buy: 81200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtkRate,6;
+      bonus bMatkRate,6;
+      bonus bDelayrate,-5;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -109355,6 +109495,114 @@ Body:
       bonus bMaxHPrate,12;
       bonus2 bIgnoreResRaceRate,RC_All,8;
       bonus2 bIgnoreMResRaceRate,RC_All,8;
+  - Id: 73376
+    AegisName: Foil_Hodman_Card
+    Name: Foil Hodman Card
+    Original: Hodman_Card
+    Type: Card
+    Buy: 78800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bRes,20;
+      bonus bAddMaxWeight,2400;
+  - Id: 73377
+    AegisName: Foil_Sawyer_Card
+    Name: Foil Sawyer Card
+    Original: Sawyer_Card
+    Type: Card
+    Buy: 79200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,6;
+      bonus2 bIgnoreResRaceRate,RC_All,7;
+  - Id: 73378
+    AegisName: Foil_Plasterer_Card
+    Name: Foil Plasterer Card
+    Original: Plasterer_Card
+    Type: Card
+    Buy: 79600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,24;
+      bonus bRes,15;
+      bonus bMRes,15;
+  - Id: 73379
+    AegisName: Foil_Nailer_Card
+    Name: Foil Nailer Card
+    Original: Nailer_Card
+    Type: Card
+    Buy: 80000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLongAtkRate,6;
+      bonus bDex,4;
+  - Id: 73380
+    AegisName: Foil_Shutterer_Card
+    Name: Foil Shutterer Card
+    Original: Shutterer_Card
+    Type: Card
+    Buy: 80400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bNearAtkDef,9;
+      bonus bLongAtkDef,9;
+  - Id: 73381
+    AegisName: Foil_Gaffer_Card
+    Name: Foil Gaffer Card
+    Original: Gaffer_Card
+    Type: Card
+    Buy: 80800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMatkRate,6;
+      bonus2 bIgnoreMResRaceRate,RC_All,7;
+  - Id: 73382
+    AegisName: Foil_Overseer_Card
+    Name: Foil Overseer Card
+    Original: Overseer_Card
+    Type: Card
+    Buy: 81200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,7;
+      bonus bMatkRate,7;
+      bonus bDelayrate,-6;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -125078,6 +125326,98 @@ Body:
       bonus2 bSubEle,Ele_Neutral,11;
       bonus bRes,15;
       bonus bMRes,15;
+  - Id: 83376
+    AegisName: Elite_Hodman_Card
+    Name: Elite Hodman Card
+    Original: Hodman_Card
+    Type: Card
+    Buy: 78800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus bRes,20;
+      bonus bAddMaxWeight,2800;
+  - Id: 83377
+    AegisName: Elite_Sawyer_Card
+    Name: Elite Sawyer Card
+    Original: Sawyer_Card
+    Type: Card
+    Buy: 79200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,7;
+      bonus2 bIgnoreResRaceRate,RC_All,7;
+  - Id: 83378
+    AegisName: Elite_Plasterer_Card
+    Name: Elite Plasterer Card
+    Original: Plasterer_Card
+    Type: Card
+    Buy: 79600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,28;
+      bonus bRes,15;
+      bonus bMRes,15;
+  - Id: 83379
+    AegisName: Elite_Nailer_Card
+    Name: Elite Nailer Card
+    Original: Nailer_Card
+    Type: Card
+    Buy: 80000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLongAtkRate,7;
+      bonus bDex,5;
+  - Id: 83380
+    AegisName: Elite_Shutterer_Card
+    Name: Elite Shutterer Card
+    Original: Shutterer_Card
+    Type: Card
+    Buy: 80400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bNearAtkDef,11;
+      bonus bLongAtkDef,11;
+  - Id: 83381
+    AegisName: Elite_Gaffer_Card
+    Name: Elite Gaffer Card
+    Original: Gaffer_Card
+    Type: Card
+    Buy: 80800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatkRate,7;
+      bonus2 bIgnoreMResRaceRate,RC_All,7;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -129004,6 +129344,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 72;
+  - Id: 62123
+    AegisName: Album_TheRaisingGround
+    Name: The Raising Ground Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 73;
   # End of card albums.
 
 

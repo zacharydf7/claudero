@@ -1148,6 +1148,13 @@ OnInit:
 	callsub S_Card, 63373, 15, 2, 4, 6, 8, 10;	// Erratum Card
 	callsub S_Card, 63374, 107, 1, 2, 3, 4, 5;	// Leftover Card
 	callsub S_Card, 63375, 6, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5;	// Twain Card
+	callsub S_Card, 63376, 8, 1, 2, 3, 4, 5, 38, 200, 400, 600, 800, 1000;	// Hodman Card
+	callsub S_Card, 63377, 14, 1, 2, 3, 4, 5;	// Sawyer Card
+	callsub S_Card, 63378, 110, 2, 4, 6, 8, 10;	// Plasterer Card
+	callsub S_Card, 63379, 24, 1, 2, 3, 4, 5, 4, 1, 2, 3, 3, 3;	// Nailer Card
+	callsub S_Card, 63380, 32, 1, 2, 3, 4, 5, 33, 1, 2, 3, 4, 5;	// Shutterer Card
+	callsub S_Card, 63381, 16, 1, 2, 3, 4, 5;	// Gaffer Card
+	callsub S_Card, 63382, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 26, -1, -2, -3, -4, -5;	// Overseer Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 145, 150, 300, 450, 600, 750;	// Grave Spore Card

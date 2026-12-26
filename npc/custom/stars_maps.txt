@@ -707,6 +707,14 @@ function	script	F_StarData	{
 	$@StarChests[96] = 2;
 	setarray $@StarSpotX[768], 37, 362, 138, 245; setarray $@StarSpotY[768], 342, 233, 195, 354; $@StarSpots[192] = 4;
 	setarray $@StarSpotX[772], 149, 83, 78; setarray $@StarSpotY[772], 321, 289, 370; $@StarSpots[193] = 3;
+	$@StarMaps$[97] = "a6_ground"; $@StarNames$[97] = "The Raising Ground";
+	$@StarRegion[97] = 13; $@StarHunt[97] = 500; $@StarTier[97] = 3;
+	$@StarMobs$[97] = " 31776 31777 31778 31780 31781 31779 ";
+	$@StarBosses$[97] = " 31782 ";
+	$@StarQuests$[97] = "90605 99003"; $@StarQuestCount[97] = 2;
+	$@StarChests[97] = 2;
+	setarray $@StarSpotX[776], 353, 42, 145, 237; setarray $@StarSpotY[776], 155, 89, 267, 56; $@StarSpots[194] = 4;
+	setarray $@StarSpotX[780], 295, 310, 307; setarray $@StarSpotY[780], 326, 231, 105; $@StarSpots[195] = 3;
 	$@StarQuestName$[90001] = "The Road Out";
 	$@StarQuestName$[90002] = "The Rotwood Den";
 	$@StarQuestName$[90003] = "The Pack Leader";
@@ -739,6 +747,7 @@ function	script	F_StarData	{
 	$@StarQuestName$[90602] = "What Nobody Finished: The Edge";
 	$@StarQuestName$[90603] = "What Nobody Finished: Half";
 	$@StarQuestName$[90604] = "What Nobody Finished: Dan";
+	$@StarQuestName$[90605] = "What Nobody Finished: Half a Plan";
 	$@StarQuestName$[91001] = "Spoiled Rations";
 	$@StarQuestName$[91002] = "The Herbalist's Satchel";
 	$@StarQuestName$[91003] = "The Lost Caravan";
@@ -1043,6 +1052,7 @@ function	script	F_StarData	{
 	$@StarQuestName$[95029] = "Cold Footprints";
 	$@StarQuestName$[99001] = "Something in Here";
 	$@StarQuestName$[99002] = "Spot the Difference";
+	$@StarQuestName$[99003] = "The Blank Half";
 	return;
 }
 
@@ -1197,3 +1207,5 @@ a6_vale1,46,342,0	duplicate(StarChest)	Treasure Chest#a6_vale1_0	1324,8,8
 a6_vale1,145,274,0	duplicate(StarChest)	Treasure Chest#a6_vale1_1	1324,8,8
 a6_vale2,37,342,0	duplicate(StarChest)	Treasure Chest#a6_vale2_0	1324,8,8
 a6_vale2,149,321,0	duplicate(StarChest)	Treasure Chest#a6_vale2_1	1324,8,8
+a6_ground,353,155,0	duplicate(StarChest)	Treasure Chest#a6_ground_0	1324,8,8
+a6_ground,295,326,0	duplicate(StarChest)	Treasure Chest#a6_ground_1	1324,8,8

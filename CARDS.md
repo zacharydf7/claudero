@@ -1093,6 +1093,13 @@ Skyfall, Act 5's areas for third classes (#236), has cards a step above Soulfall
 | Erratum | The Two Vales | Weapon | Ignores 10% of MRES; MATK +20 |
 | Leftover | The Two Vales | Garment | Damage taken from Neutral attacks -8%; RES +15; MRES +15 |
 | Twain | The Two Vales | Headgear | All stats +3; Max HP +10%; Ignores 8% of RES; Ignores 8% of MRES |
+| Hodman | The Raising Ground | Garment | Max HP +7%; RES +20; Weight limit +200 |
+| Sawyer | The Raising Ground | Weapon | ATK +5%; Ignores 7% of RES |
+| Plasterer | The Raising Ground | Armor | Damage taken from Water attacks -20%; RES +15; MRES +15 |
+| Nailer | The Raising Ground | Accessory | Long-range physical damage +5%; DEX +3 |
+| Shutterer | The Raising Ground | Shield | Damage taken from melee attacks -8%; Damage taken from ranged attacks -8% |
+| Gaffer | The Raising Ground | Weapon | MATK +5%; Ignores 7% of MRES |
+| Overseer | The Raising Ground | Headgear | ATK +6%; MATK +6%; After-cast delay -5% |
 
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 
@@ -1169,6 +1176,7 @@ cards and the bonus.
 | Hot Metal | The Forge's Heart | Misforged Reaver, Misforged Maw, Walking Crucible | Damage taken from Fire attacks -15%; while you burn, ATK and MATK +5% |
 | Unpicked | The Loose Roots | Lonesocket, Wrongleg, Root Knotter | Ignores 5% of RES and MRES; after-cast delay -4% |
 | Both Sides | The Two Vales | Overwound, Flushling, Bruise | ATK and MATK +4%; damage taken from Holy and Shadow attacks -10% |
+| On the Clock | The Raising Ground | Hodman, Plasterer, Shutterer | RES and MRES +40; Max HP +5% |
 
 ## Next
 

@@ -40,7 +40,9 @@ item on the board.
   then Selvage, its hub, on a map of its own, and the Loose Roots, where what touches a monster first decides what it
   hardens against, with six monsters, a boss, three quests, two dishes and the seventh re-forging step. Then the
   Two Vales, one valley by day and at dusk, where what falls in one leaves a soft copy in the other, with eight monsters,
-  a boss with a body in each, three quests and a hat. The Raising Ground and the dungeon below come next, then its uniques, instances and Waystones past Tier 25.
+  a boss with a body in each, three quests and a hat. Then the Raising Ground, where whoever brings three stones to a
+  site decides what goes up, with six monsters, a boss who builds, a race, two quests and a hat. The dungeon below comes
+  next, then its uniques, instances and Waystones past Tier 25.
 
 ## Next
 

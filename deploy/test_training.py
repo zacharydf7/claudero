@@ -76,7 +76,7 @@ class TrainingGroundsTest(unittest.TestCase):
                 take = areas.needs(mob, uses[mob_id])[1]
                 if take and not mob.get('MvpExp'):
                     bands[(mob['Level'] - 1) // 10] += [(mob['Hp'], take / areas.SURVIVE_SECONDS)] * n
-        self.assertEqual(21, len(bands))
+        self.assertEqual(22, len(bands))
         for band, found in bands.items():
             for name, values in zip(('Hp', 'Dps'), zip(*found)):
                 ratio = median(typical(name)[band * 10:band * 10 + 10]) / median(values)

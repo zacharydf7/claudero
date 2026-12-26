@@ -130,7 +130,7 @@ OnInit:
 		31643, 20379, 20380, 31644, 31646, 20594, 20595, 20596, 20597, 20603, 31649, 31650, 20598, 31651,
 		20691, 31652, 20693, 20694, 31653, 20422, 20692, 31654, 31655, 20421, 31668, 31669, 31672, 20601,
 		31670, 31671, 31673, 31674, 31759, 31760, 31761, 31762, 31763, 31764, 31765, 31766, 31767, 31770,
-		31768, 31769, 31771, 31772, 31773, 31774;
+		31768, 31769, 31771, 31776, 31772, 31777, 31778, 31773, 31774, 31779, 31780, 31781, 31782;
 	$@BestMaps$[1002] = " sec_in02 prt_maze01 xmas_dun01 gef_fild00 gef_fild07 pay_fild01 pay_fild03 pay_fild04 prt_fild01 prt_fild06 prt_fild08 a1_rift a1_rift001 a1_rift002 a1_rift003 a1_rift005 a1_rift010 a1_rift017 a1_rift034 a1_rift044 a1_rift073 ";
 	$@BestMaps$[2398] = " prt_fild08 a1_rift ";
 	$@BestMaps$[2696] = " lhz_fild01 prt_fild08 a1_rift a1_rift088 ";
@@ -2077,9 +2077,17 @@ OnInit:
 	$@BestMaps$[31768] = " a6_vale1 ";
 	$@BestMaps$[31769] = " a6_vale1 ";
 	$@BestMaps$[31771] = " a6_vale2 ";
+	$@BestMaps$[31776] = " a6_ground ";
 	$@BestMaps$[31772] = " a6_vale2 ";
+	$@BestMaps$[31777] = " a6_ground ";
+	$@BestMaps$[31778] = " a6_ground ";
 	$@BestMaps$[31773] = " a6_vale2 ";
 	$@BestMaps$[31774] = " a6_vale1 ";
 	$@BestBoss[31774] = 1;
+	$@BestMaps$[31779] = " a6_ground ";
+	$@BestMaps$[31780] = " a6_ground ";
+	$@BestMaps$[31781] = " a6_ground ";
+	$@BestMaps$[31782] = " a6_ground ";
+	$@BestBoss[31782] = 1;
 	end;
 }

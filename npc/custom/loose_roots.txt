@@ -14,7 +14,7 @@
 // boss, hardened or not, for that many seconds, if any. Returns whether it did.
 function	script	F_Soften	{
 	getunitdata getarg(0), .@mob;
-	if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] < 31759 || .@mob[UMOB_MOBID] > 31775 || .@mob[UMOB_TOUCH] == 3)
+	if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] < 31759 || .@mob[UMOB_MOBID] > 31782 || .@mob[UMOB_TOUCH] == 3)
 		return false;
 	if (getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE) & MD_STATUSIMMUNE) {
 		if (!getarg(1, 0))
@@ -527,6 +527,36 @@ S_Vales:
 			"^0000FFAnd then they'd pick the one they liked^000000, and rub out the other. Only they never did.";
 		close;
 	}
+	if (checkquest(90604) == 2 && checkquest(90605) == -1) {
+		mes "You can hear it from the bridge now, if the wind's right. ^0000FFHammering.^000000 It comes from past " +
+			"the ^0000FFnorthwest of the Day Vale^000000. I walked up there and looked over the edge.";
+		next;
+		mes "[Embla]";
+		mes "There's a whole crew of them. Cranes, carts, everything. I sat and watched for a day, and I drew what " +
+			"they were building, and the next time I looked up ^0000FFit was gone, and they were building it " +
+			"again^000000.";
+		mes "I couldn't write a name on it. What are they building? Somebody down there must know.";
+		mes "^777777(" + callfunc("F_PowerLine", 208, 212) + ")^000000";
+		next;
+		if (select("I'll go and ask:Not now") == 2)
+			close;
+		setquest 90605;
+		questinfo_refresh;
+		mes "[Embla]";
+		mes "There's a child just inside, by herself, counting. She waved at me. ^0000FFStart with her.^000000 And " +
+			"if they offer you a hat, don't put it on. I've got a feeling about the hats.";
+		close;
+	}
+	if (checkquest(90605) == 1) {
+		mes "The ^0000FFnorthwest of the Day Vale^000000, and over the edge. Ask the child who counts. I've got the " +
+			"name tag all cut out. It just needs a name.";
+		close;
+	}
+	if (checkquest(90605) == 2 && !rand(3)) {
+		mes "So I've written \"The Raising Ground\" on it. It's what they do, and it's where they do it. ^777777She " +
+			"looks at the gate on the bridge path.^000000 I've closed that twice today.";
+		close;
+	}
 	return;
 
 OnInit:
@@ -534,7 +564,9 @@ OnInit:
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "(checkquest(90601) == 1 && (A6Out < 2 || A6Own + A6Else >= " +
 		$@OutwardKills * 2 + ")) || (checkquest(90602) == 1 && A6Ties == 7)";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "(checkquest(90601) == 2 && checkquest(90602) == -1) || " +
-		"(checkquest(90602) == 2 && checkquest(90603) == -1) || (checkquest(90603) == 2 && checkquest(99002) == -1)";
+		"(checkquest(90602) == 2 && checkquest(90603) == -1) || " +
+		"(checkquest(90603) == 2 && checkquest(99002) == -1) || " +
+		"(checkquest(90604) == 2 && checkquest(90605) == -1)";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99002) == 1 && A6Odd == 4095";
 	end;
 }
@@ -829,7 +861,7 @@ a6_camp,77,86,5	duplicate(Chick)	Glimmer#ch4	21970
 //===== Selvage grows ========================================
 // Each part of the story brings something to Selvage, for the accounts that have done it (#UnmadeLegacy): after Outward
 // Brokka comes through the hole, with goods for the market, after The Edge there are lights along the north bridge,
-// and after Dan somebody has put up a stall.
+// after Dan somebody has put up a stall, and after Half a Plan the crew has built a gate.
 // F_SelvageGrows shows the attached player what theirs has so far.
 function	script	F_SelvageGrows	{
 	for (.@i = 0; .@i < getarraysize($@Grown$); .@i++) {
@@ -856,8 +888,8 @@ a6_camp,59,63,7	script	Brokka#a6	4_M_DWARF,{
 OnInit:
 	cloakonnpc;
 	setarray $@Grown$, "Brokka#a6", "Goods#gr0", "Goods#gr1", "Goods#gr2", "#grlight0", "#grlight1", "#grlight2",
-		"#grlight3", "#grlight4", "#grlight5", "Empty Stall#gr";
-	setarray $@GrownBit, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 16;
+		"#grlight3", "#grlight4", "#grlight5", "Empty Stall#gr", "Gate#gr";
+	setarray $@GrownBit, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 16, 64;
 	end;
 
 OnPCLoadMapEvent:
@@ -904,6 +936,16 @@ a6_camp,69,88,4	script	Empty Stall#gr	4_EP18_WAGON,{
 
 OnInit:
 	.Stones = 3;
+	cloakonnpc;
+	end;
+}
+
+a6_camp,80,108,4	script	Gate#gr	4_ED_FENCE,{
+	mes "^777777It's a gate, right across the path. It's very well made. There's no fence on either side of it. A " +
+		"label's tied to the latch: \"FOR DAN. IT CLOSES.\"^000000";
+	close;
+
+OnInit:
 	cloakonnpc;
 	end;
 }

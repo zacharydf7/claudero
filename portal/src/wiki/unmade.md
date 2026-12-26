@@ -44,7 +44,7 @@ account, you also get 250 Legacy XP, and Brokka moves to Selvage with goods for 
 
 ## What Nobody Finished
 
-What Nobody Finished is the Unmade's story. Part 1 is below, parts 2 and 3 are in [the Two Vales](/wiki/vales), and the rest come with later maps.
+What Nobody Finished is the Unmade's story. Part 1 is below, parts 2 and 3 are in [the Two Vales](/wiki/vales), part 4 is on [the Raising Ground](/wiki/ground), and the rest come with later maps.
 
 ### Part 1: The Edge
 

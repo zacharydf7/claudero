@@ -95,6 +95,7 @@ AREAS = [
     (3, 'The Shipgraveyard', 'Wreckwalker', ['a3_wreck'], ('subele', 'Water', 4)),
     (12, 'The Loose Roots', 'Loose End', ['a6_roots'], ('atk', None, 5)),
     (12, 'The Two Vales', 'Light Sleeper', ['a6_vale1', 'a6_vale2'], ('maxhp', None, 5)),
+    (12, 'The Raising Ground', 'On the Crew', ['a6_ground'], ('matk', None, 5)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

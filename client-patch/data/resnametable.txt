@@ -4209,4 +4209,8 @@ a6_vale1.gnd#bl_grass.gnd#
 a6_vale2.gat#bl_grass.gat#
 a6_vale2.gnd#bl_grass.gnd#
 유저인터페이스\map\a6_vale2.bmp#유저인터페이스\map\bl_grass.bmp#
+a6_ground.rsw#rockrdg2.rsw#
+a6_ground.gat#rockrdg2.gat#
+a6_ground.gnd#rockrdg2.gnd#
+유저인터페이스\map\a6_ground.bmp#유저인터페이스\map\rockrdg2.bmp#
 // --- End of custom maps ---

@@ -1283,6 +1283,39 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60733] = {
+		unidentifiedDisplayName = "Cut Stone",
+		unidentifiedResourceName = "미지의조각",
+		unidentifiedDescriptionName = { "Square on five sides. Nobody told them about the sixth. Every Hodman on the Raising Ground carries one, and three of them build something.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Cut Stone",
+		identifiedResourceName = "미지의조각",
+		identifiedDescriptionName = { "Square on five sides. Nobody told them about the sixth. Every Hodman on the Raising Ground carries one, and three of them build something.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60734] = {
+		unidentifiedDisplayName = "Loose Nail",
+		unidentifiedResourceName = "나사",
+		unidentifiedDescriptionName = { "It's holding nothing to nothing, and doing it well. From the builders of the Raising Ground.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Loose Nail",
+		identifiedResourceName = "나사",
+		identifiedDescriptionName = { "It's holding nothing to nothing, and doing it well. From the builders of the Raising Ground.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60735] = {
+		unidentifiedDisplayName = "Plumb Bob",
+		unidentifiedResourceName = "수정조각",
+		unidentifiedDescriptionName = { "It hangs straight down, wherever down is today. From the Overseer on the Raising Ground.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Plumb Bob",
+		identifiedResourceName = "수정조각",
+		identifiedDescriptionName = { "It hangs straight down, wherever down is today. From the Overseer on the Raising Ground.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60731] = {
 		unidentifiedDisplayName = "Half a Shadow",
 		unidentifiedResourceName = "암흑의의지",
@@ -18614,6 +18647,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "The crucible of the Unlit Forge made it. It fits you. It would fit anybody.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Middle, Lower^000000", "Weight:^009900 0^000000" },
 		slotCount = 0,
 		ClassNum = 79,
+		costume = true
+	},
+	[60736] = {
+		unidentifiedDisplayName = "Costume Safety Helmet",
+		unidentifiedResourceName = "안전모",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Safety Helmet.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Safety Helmet",
+		identifiedResourceName = "안전모",
+		identifiedDescriptionName = { "A costume the Hatter made from a Safety Helmet.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 95,
 		costume = true
 	},
 	[60732] = {
@@ -54507,6 +54551,83 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[73376] = {
+		unidentifiedDisplayName = "Foil Hodman Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "RES +20", "Weight limit +240", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hodman Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "RES +20", "Weight limit +240", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73377] = {
+		unidentifiedDisplayName = "Foil Sawyer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +6%", "Ignores 7% of RES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Sawyer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +6%", "Ignores 7% of RES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73378] = {
+		unidentifiedDisplayName = "Foil Plasterer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Water attacks -24%", "RES +15", "MRES +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Plasterer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Water attacks -24%", "RES +15", "MRES +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73379] = {
+		unidentifiedDisplayName = "Foil Nailer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Long-range physical damage +6%", "DEX +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Nailer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Long-range physical damage +6%", "DEX +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73380] = {
+		unidentifiedDisplayName = "Foil Shutterer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from melee attacks -9%", "Damage taken from ranged attacks -9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Shutterer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from melee attacks -9%", "Damage taken from ranged attacks -9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73381] = {
+		unidentifiedDisplayName = "Foil Gaffer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "MATK +6%", "Ignores 7% of MRES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gaffer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "MATK +6%", "Ignores 7% of MRES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73382] = {
+		unidentifiedDisplayName = "Foil Overseer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +7%", "MATK +7%", "After-cast delay -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Overseer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +7%", "MATK +7%", "After-cast delay -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -69068,6 +69189,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[83376] = {
+		unidentifiedDisplayName = "Elite Hodman Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +9%", "RES +20", "Weight limit +280", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Hodman Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +9%", "RES +20", "Weight limit +280", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83377] = {
+		unidentifiedDisplayName = "Elite Sawyer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +7%", "Ignores 7% of RES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Sawyer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +7%", "Ignores 7% of RES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83378] = {
+		unidentifiedDisplayName = "Elite Plasterer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Water attacks -28%", "RES +15", "MRES +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Plasterer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Water attacks -28%", "RES +15", "MRES +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83379] = {
+		unidentifiedDisplayName = "Elite Nailer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Long-range physical damage +7%", "DEX +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Nailer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Long-range physical damage +7%", "DEX +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83380] = {
+		unidentifiedDisplayName = "Elite Shutterer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from melee attacks -11%", "Damage taken from ranged attacks -11%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Shutterer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from melee attacks -11%", "Damage taken from ranged attacks -11%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83381] = {
+		unidentifiedDisplayName = "Elite Gaffer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "MATK +7%", "Ignores 7% of MRES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Gaffer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "MATK +7%", "Ignores 7% of MRES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -72260,6 +72447,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[62123] = {
+		unidentifiedDisplayName = "The Raising Ground Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from The Raising Ground with one card still tucked inside.", "Opens into a random regular card from the Raising Ground set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Raising Ground Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from The Raising Ground with one card still tucked inside.", "Opens into a random regular card from the Raising Ground set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of card albums.
 }
 
@@ -73438,6 +73636,17 @@ tbl_override = {
 		identifiedDescriptionName = { "The cap of the last nurse to leave Bangungot Hospital, or the first to come back. The Act 1 camp's Hatter can sew one.", "INT +2", "Max SP +5%", "ATK +3%, MATK +3%", "Damage taken from Dark attacks -15%", "When hit, 10% chance to cast Heal Lv 5 on yourself", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 1,
 		ClassNum = 64,
+		costume = false
+	},
+	[5009] = {
+		unidentifiedDisplayName = "Helmet",
+		unidentifiedResourceName = "안전모",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Safety Helmet",
+		identifiedResourceName = "안전모",
+		identifiedDescriptionName = { "Everybody on the crew has one. None of them has ever asked what from. Selvage's Hatter can make one.", "All stats +3", "Max HP +8%, Max SP +3%", "RES and MRES +25", "Never breaks", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^6666CC 7^000000", "Weight:^009900 50^000000", "Required level:^009900 200^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 95,
 		costume = false
 	},
 	[5316] = {
@@ -76874,6 +77083,83 @@ tbl_override = {
 		identifiedDisplayName = "Leftover Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "Damage taken from Neutral attacks -8%", "RES +15", "MRES +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63376] = {
+		unidentifiedDisplayName = "Hodman Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +7%", "RES +20", "Weight limit +200", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hodman Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +7%", "RES +20", "Weight limit +200", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63377] = {
+		unidentifiedDisplayName = "Sawyer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +5%", "Ignores 7% of RES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Sawyer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +5%", "Ignores 7% of RES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63378] = {
+		unidentifiedDisplayName = "Plasterer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Water attacks -20%", "RES +15", "MRES +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Plasterer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Water attacks -20%", "RES +15", "MRES +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63379] = {
+		unidentifiedDisplayName = "Nailer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Long-range physical damage +5%", "DEX +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Nailer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Long-range physical damage +5%", "DEX +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63380] = {
+		unidentifiedDisplayName = "Shutterer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from melee attacks -8%", "Damage taken from ranged attacks -8%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Shutterer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from melee attacks -8%", "Damage taken from ranged attacks -8%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63381] = {
+		unidentifiedDisplayName = "Gaffer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "MATK +5%", "Ignores 7% of MRES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gaffer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "MATK +5%", "Ignores 7% of MRES", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63382] = {
+		unidentifiedDisplayName = "Overseer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +6%", "MATK +6%", "After-cast delay -5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Overseer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +6%", "MATK +6%", "After-cast delay -5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false

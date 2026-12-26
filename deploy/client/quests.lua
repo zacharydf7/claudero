@@ -2442,6 +2442,13 @@ QuestInfoList[90604] = {
 	},
 	Summary = "The Dusk Vale"
 }
+QuestInfoList[90605] = {
+	Title = "What Nobody Finished: Half a Plan",
+	Description = {
+		"A crew is hammering past the northwest of the Day Vale, and Embla wants to know what they are building. Ask Tally, just inside the Raising Ground. Then have the Timekeeper at the gate in the northeast take you on: do only what the plan says, six orders running. Fetch the other half of the plan from the Overseer's desk on the hill behind the gate, and take it to Tally. The next place to go is marked on your map."
+	},
+	Summary = "The Raising Ground"
+}
 QuestInfoList[99001] = {
 	Title = "Something in Here",
 	Description = {
@@ -2455,6 +2462,13 @@ QuestInfoList[99002] = {
 		"Twelve things are only in one of the Two Vales, six by day and six at dusk. Find them and look at each one. They aren't marked on your map: finding them is the point. The count shows on your screen after each. Embla in Selvage can tell you which quarter of which vale to try. Go back to her once you have all twelve."
 	},
 	Summary = "The Two Vales"
+}
+QuestInfoList[99003] = {
+	Title = "The Blank Half",
+	Description = {
+		"Tell the crew what to put on the blank half of the plan. The crane, the cart of stone and the signpost each have a question, and want 10 Cut Stones and 5 Loose Nails to go with the answer. They're marked on your map. Hodmen always carry a Cut Stone. There's no wrong answer. Then go back to Tally."
+	},
+	Summary = "The Raising Ground"
 }
 QuestInfoList[99005] = {
 	Title = "Wanted: Elites",
@@ -3070,6 +3084,13 @@ QuestInfoList[96066] = {
 		"The Hatter in the Act 5 camp will make you a Gossip Raven for 40 Everfrost Splinter, 20 Updraft Feather, 20 Storm Barley, 20 Bronze Nail, 20 Star Ash and 350,000 zeny. Type @hats to see how much of each you have."
 	},
 	Summary = "Act 5"
+}
+QuestInfoList[96069] = {
+	Title = "Hat: Safety Helmet",
+	Description = {
+		"The Hatter in Selvage will make you a Safety Helmet for 40 Cut Stone, 40 Loose Nail, 3 Plumb Bob and 500,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Unmade"
 }
 QuestInfoList[96068] = {
 	Title = "Hat: Umbrella Hat",

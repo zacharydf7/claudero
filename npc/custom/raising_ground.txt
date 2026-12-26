@@ -1,0 +1,1103 @@
+//===== EvermoreRO Script ====================================
+//= The Raising Ground (a6_ground, act6.txt, #276): a crew that builds, and can't stop.
+//= - Sites: six places to build on (BuildSite, SiteWork). Hodmen carry stones to an open one, and at the third it's
+//=   theirs, and works for them. Players' stones make it what the one who puts down the third wants, for a while.
+//= - Topping Out: a race between two towers that anybody can start at the bell (TopWork).
+//= - The Overseer, the boss, builds during the fight (OverseerFight).
+//= - Half a Plan (90605), part four of What Nobody Finished, and The Blank Half (99003). A6Plan is how far the first
+//=   is: 1 once Tally has explained, 2 once the crew has taken the character on and 3 with the plan in hand. A6Draw has
+//=   the three answers of the second, two bits each, and #A6Blank what came of them, for the account.
+//============================================================
+
+//===== Sites ================================================
+// $@SiteIs has what stands on each site: 0 for nothing, 1 to 3 for what the crew puts there (always the same on one
+// site, so two of each) and 4 to 6 for the players' choice, until $@SiteUntil. $@SiteOurs and $@SiteTheirs count the
+// stones put down for the next one: the players can take a site back from the crew.
+-	script	BuildSite	-1,{
+	.@k = atoi(charat(strnpcinfo(3), 7));	// setnpcdisplay changes the other names
+	.@is = $@SiteIs[.@k];
+	.@name$ = "[" + $@SiteName$[.@is] + "]";
+	mes .@name$;
+	mes .See$[.@is];
+	if (.@is > 3) {
+		.@left = ($@SiteUntil[.@k] - gettimetick(2) + 59) / 60;
+		mes "^777777It'll stand for " + .@left + " more minute" + (.@left == 1 ? "" : "s") + ".^000000";
+		if (.@is == 6)
+			callsub S_Hoist, .@k;
+		close;
+	}
+	.@have = F_Have(60733);
+	mes (.@is ? "" : "The crew has put down ^FF0000" + $@SiteTheirs[.@k] + " of " + $@SiteStones + "^000000 stones. ") +
+		"You need ^0000FF" + ($@SiteStones - $@SiteOurs[.@k]) + " more Cut Stone" +
+		($@SiteStones - $@SiteOurs[.@k] == 1 ? "" : "s") + "^000000 to build here (you have " + .@have + ").";
+	if (!.@have)
+		close;
+	next;
+	.@n = min($@SiteStones - $@SiteOurs[.@k], .@have);
+	if (select("Put down " + .@n + ":Leave it") == 2)
+		close;
+	mes .@name$;
+	if (.@n < $@SiteStones - $@SiteOurs[.@k]) {
+		if ($@SiteIs[.@k] != .@is || F_Have(60733) < .@n)
+			callsub S_Changed;
+		F_Take(60733, .@n);
+		$@SiteOurs[.@k] = $@SiteOurs[.@k] + .@n;
+		mes "That's " + $@SiteOurs[.@k] + " of " + $@SiteStones + ". Whoever puts down the last one says what it's " +
+			"going to be.";
+		close;
+	}
+	mes "That's the last one, so you say what it's going to be. It'll stand for ^0000FF" + .Minutes + " " +
+		"minutes^000000:";
+	mes "^0000FFA well^000000 gives everybody within 6 cells 4% of their HP and SP back every 2 seconds.";
+	mes "^0000FFA crossbow^000000 touches creatures within 10 cells before you do, three every 4 seconds, so they " +
+		"stay soft. At the two sites beside the Overseer, it reaches him, too.";
+	mes "^0000FFA hoist^000000 carries anybody to any other site.";
+	next;
+	.@pick = select("A well:A crossbow:A hoist:Not yet");
+	if (.@pick == 4)
+		close;
+	.@n = $@SiteStones - $@SiteOurs[.@k];
+	if ($@SiteIs[.@k] != .@is || F_Have(60733) < .@n) {
+		mes .@name$;
+		callsub S_Changed;
+	}
+	F_Take(60733, .@n);
+	callfunc "F_SiteSet", .@k, .@pick + 3;
+	$@SiteUntil[.@k] = gettimetick(2) + .Minutes * 60;
+	close2;
+	specialeffect EF_POTION_BERSERK, AREA, strnpcinfo(3);
+	dispbottom "You put the last stone down, and there it stands: the " + strtolower($@SiteName$[.@pick + 3]) + ".",
+		0x99DD77;
+	end;
+
+S_Changed:
+	mes "Somebody else got here while you were thinking. Have another look.";
+	close;
+
+// S_Hoist <site>: a ride to one of the others.
+S_Hoist:
+	next;
+	for (.@i = 0; .@i < 6; .@i++) {
+		if (.@i == getarg(0))
+			continue;
+		.@to[getarraysize(.@menu$)] = .@i;
+		.@menu$[getarraysize(.@menu$)] = $@SiteWhere$[.@i] + " (" + callfunc("F_SiteWord", .@i) + ")";
+	}
+	.@menu$[5] = "Stay here";
+	.@pick = select(implode(.@menu$, ":")) - 1;
+	if (.@pick == 5)
+		close;
+	close2;
+	if ($@SiteIs[getarg(0)] != 6) {
+		dispbottom "The hoist is gone.", 0xCCCCCC;
+		end;
+	}
+	.@k = .@to[.@pick];
+	warp "a6_ground", $@SiteX[.@k], $@SiteY[.@k] - 3;
+	end;
+
+OnInit:
+	.Minutes = 10;
+	setarray .See$,
+		"^777777A square of flat ground, with pegs at the corners and string between them. Somebody means to build " +
+			"here.^000000",
+		"^777777A horn on a post, as long as you are. ^FF0000It calls three more of the crew every 30 seconds^777777, " +
+			"when somebody's close and the last three are down.^000000",
+		"^777777A kiln. Nothing's in it but the fire. ^FF0000Every creature within 8 cells heals, 5% every 3 " +
+			"seconds.^000000",
+		"^777777A screen of iron. The crew walks past it and comes away plated. ^FF0000Every creature that comes " +
+			"within 8 cells is hard against weapons and magic^777777, unless something's kept it soft.^000000",
+		"^777777A well, and the water in it is real. Everybody close by gets better.^000000",
+		"^777777A big crossbow that looks around by itself. It shoots at what nobody's touched yet.^000000",
+		"^777777A basket, a rope and a wheel. It goes to every other site on the Raising Ground.^000000";
+	end;
+
+OnPCLoadMapEvent:
+	if (strnpcinfo(3) == "Site#rg0" && strcharinfo(3) == "a6_ground") {
+		for (.@k = 0; .@k < 6; .@k++)
+			viewpoint 1, $@SiteX[.@k], $@SiteY[.@k], $@SiteMark + .@k, callfunc("F_SiteColor", .@k);
+		if ($@TopOn) {
+			viewpoint 1, 250, 70, 96, 0x66DD66;
+			viewpoint 1, 214, 70, 97, 0xFF5544;
+		}
+	}
+	end;
+}
+a6_ground,88,232,4	duplicate(BuildSite)	Site#rg0	4_BRICKPILE
+a6_ground,165,282,4	duplicate(BuildSite)	Site#rg1	4_BRICKPILE
+a6_ground,262,262,4	duplicate(BuildSite)	Site#rg2	4_BRICKPILE
+a6_ground,320,203,4	duplicate(BuildSite)	Site#rg3	4_BRICKPILE
+a6_ground,170,215,4	duplicate(BuildSite)	Site#rg4	4_BRICKPILE
+a6_ground,150,152,4	duplicate(BuildSite)	Site#rg5	4_BRICKPILE
+
+// F_SiteWord <site>: "open", "theirs" or "yours".
+function	script	F_SiteWord	{
+	.@is = $@SiteIs[getarg(0)];
+	return .@is ? (.@is < 4 ? "theirs" : "yours") : "open";
+}
+
+function	script	F_SiteColor	{
+	.@is = $@SiteIs[getarg(0)];
+	return .@is ? (.@is < 4 ? 0xFF5544 : 0x66DD66) : 0xEEEEEE;
+}
+
+// F_CarryOn <monster>, <x>, <y>, <was>: every 2 seconds for one that carries a stone. It goes on to the point when
+// nobody has its attention and it's still where it <was>: another order while it walks would stop it. Returns where it
+// is, as x * 1000 + y, or 0 once it's there.
+function	script	F_CarryOn	{
+	getunitdata getarg(0), .@mob;
+	if (.@mob[UMOB_TARGETID])
+		return getarg(3) + 0;
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], getarg(1), getarg(2)) <= 2)
+		return 0;
+	.@at = .@mob[UMOB_X] * 1000 + .@mob[UMOB_Y];
+	if (.@at == getarg(3))
+		callfunc "F_WalkTo", getarg(0), getarg(1), getarg(2);
+	return .@at;
+}
+
+// F_SiteSet <site>, <what>: that stands there now, for everybody to see.
+function	script	F_SiteSet	{
+	.@k = getarg(0);
+	$@SiteIs[.@k] = getarg(1);
+	$@SiteTheirs[.@k] = 0;
+	// The crew's last stone doesn't take away those that players have put down.
+	if (!getarg(1) || getarg(1) > 3)
+		$@SiteOurs[.@k] = 0;
+	setnpcdisplay "Site#rg" + .@k, $@SiteName$[getarg(1)], $@SiteLook[getarg(1)];
+	viewpointmap "a6_ground", 1, $@SiteX[.@k], $@SiteY[.@k], $@SiteMark + .@k, callfunc("F_SiteColor", .@k);
+	return;
+}
+
+// While anybody is on the map, every .Every seconds a Hodman starts for each open site that has a player within .Seen
+// cells, and gets to the others unseen, at a quarter of the pace. One that nobody stops puts its stone down. And what
+// stands on the sites works.
+-	script	SiteWork	-1,{
+OnInit:
+	.Map$ = "a6_ground";
+	.Every = 30;
+	.Seen = 30;
+	.Slow = 700;
+	$@SiteMark = 90;
+	$@SiteStones = 3;
+	setarray $@SiteX, 88, 165, 262, 320, 170, 150;
+	setarray $@SiteY, 232, 282, 262, 203, 215, 152;
+	setarray $@SiteName$, "Site", "Horn", "Kiln", "Screen", "Well", "Crossbow", "Hoist";
+	setarray $@SiteLook, 4_BRICKPILE, 4_EP20_DEVICE_BLACK, 4_BONFIRE, 4_ED_FENCE, 4_ENERGY_BLUE, 4_EP20_DEVICE_RED,
+		4_ROPEPILE;
+	setarray $@SiteWhere$, "The west", "The northwest", "The north", "The east", "North of the Overseer",
+		"South of the Overseer";
+	// Where the Hodmen start, three places for each site
+	setarray .FromX, 74, 74, 102, 151, 151, 179, 249, 248, 275, 306, 306, 334, 156, 156, 184, 136, 145, 164;
+	setarray .FromY, 246, 218, 220, 296, 268, 268, 276, 248, 249, 217, 189, 189, 229, 201, 201, 166, 138, 166;
+	// The crew has been busy: every other site is theirs already.
+	for (.@k = 0; .@k < 6; .@k++)
+		callfunc "F_SiteSet", .@k, .@k % 2 ? 0 : .@k % 3 + 1;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.Now = gettimetick(2);
+	.@anyone = getmapusers(.Map$) > 0;
+	.Tick += .@anyone;
+	for (.@k = 0; .@k < 6; .@k++) {
+		.@is = $@SiteIs[.@k];
+		if (.@is > 3 && .Now >= $@SiteUntil[.@k]) {
+			callfunc "F_SiteSet", .@k, 0;
+			npctalk "The crew has carried it all off, stone by stone.", "Site#rg" + .@k;
+		} else if (.@anyone)
+			callsub S_Site, .@k, .@is, $@SiteX[.@k], $@SiteY[.@k];
+	}
+	if (.Now % 2)
+		callsub S_Walkers;
+	end;
+
+// S_Site <site>, <what>, <x>, <y>: a second of what stands there.
+S_Site:
+	.@k = getarg(0);
+	.@x = getarg(2);
+	.@y = getarg(3);
+	if (!getarg(1)) {
+		if ((.Tick + .@k * 5) % .Every)
+			return;
+		if (callfunc("F_Living", .Map$, .@x, .@y, .Seen))
+			callsub S_Send, .@k;
+		else if (.Unseen[.@k]++ % 4 == 3)
+			callsub S_Stone, .@k;
+		return;
+	}
+	.@near = callfunc("F_Living", .Map$, .@x, .@y, 14);
+	if (!.@near)
+		return;
+	switch (getarg(1)) {
+	case 1:
+		if (.Now < .Horn[.@k])
+			return;
+		for (.@i = 0; .@i < 3; .@i++) {
+			if (callfunc("F_Alive", .Called[.@k * 3 + .@i]))
+				return;
+		}
+		.Horn[.@k] = .Now + 30;
+		npctalk "(It blows. Somebody's coming.)", "Site#rg" + .@k;
+		areamonster .Map$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, "--ja--", 31776 + rand(2), 3;
+		for (.@i = 0; .@i < 3; .@i++) {
+			.Called[.@k * 3 + .@i] = $@mobid[.@i];
+			unitattack $@mobid[.@i], .@near;
+		}
+		return;
+	case 2:
+		if (.Tick % 3)
+			return;
+		.@n = getareaunits(BL_MOB, .Map$, .@x - 8, .@y - 8, .@x + 8, .@y + 8, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (.@mob[UMOB_HP] > 0 && .@mob[UMOB_HP] < .@mob[UMOB_MAXHP])
+				setunitdata .@gids[.@i], UMOB_HP, min(.@mob[UMOB_MAXHP] + 0, .@mob[UMOB_HP] + .@mob[UMOB_MAXHP] / 20);
+		}
+		return;
+	case 3:
+		if (.Tick % 2)
+			return;
+		.@n = getareaunits(BL_MOB, .Map$, .@x - 8, .@y - 8, .@x + 8, .@y + 8, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_TOUCH] == 3 || .@mob[UMOB_MOBID] < 31776 || .@mob[UMOB_MOBID] > 31781)
+				continue;
+			sc_start SC_HARD_WEAPON, INFINITE_TICK, 100, 10000, SCSTART_NOAVOID, .@gids[.@i];
+			sc_start SC_HARD_MAGIC, INFINITE_TICK, 100, 10000, SCSTART_NOAVOID, .@gids[.@i];
+		}
+		return;
+	case 4:
+		if (.Tick % 2)
+			return;
+		.@n = getareaunits(BL_PC, .Map$, .@x - 6, .@y - 6, .@x + 6, .@y + 6, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			attachrid .@aids[.@i];
+			if (!isdead() && (Hp < MaxHp || Sp < MaxSp)) {
+				percentheal 4, 4;
+				specialeffect2 EF_HEAL;
+			}
+			detachrid;
+		}
+		return;
+	case 5:
+		if (.Tick % 4)
+			return;
+		.@n = getareaunits(BL_MOB, .Map$, .@x - 10, .@y - 10, .@x + 10, .@y + 10, .@gids);
+		for (.@i = 0; .@i < .@n && .@shot < 3; .@i++)
+			.@shot += callfunc("F_Soften", .@gids[.@i]);
+		if (.@shot)
+			specialeffect EF_PIERCE, AREA, "Site#rg" + .@k;
+	}
+	return;
+
+// S_Send <site>: a Hodman with a stone starts for the site.
+S_Send:
+	.@from = getarg(0) * 3 + rand(3);
+	monster .Map$, .FromX[.@from], .FromY[.@from], "--ja--", 31776, 1;
+	.@n = getarraysize(.Walker);
+	.Walker[.@n] = $@mobid[0];
+	.WalkTo[.@n] = getarg(0);
+	.Was[.@n] = 1;
+	setunitdata $@mobid[0], UMOB_SPEED, .Slow;
+	callfunc "F_WalkTo", $@mobid[0], $@SiteX[getarg(0)], $@SiteY[getarg(0)];
+	return;
+
+// S_Walkers: those that carry a stone go on when nobody has their attention, and put it down once they're there.
+S_Walkers:
+	for (.@i = getarraysize(.Walker) - 1; .@i >= 0; .@i--) {
+		.@gid = .Walker[.@i];
+		.@k = .WalkTo[.@i];
+		if (callfunc("F_Alive", .@gid)) {
+			.@at = callfunc("F_CarryOn", .@gid, $@SiteX[.@k], $@SiteY[.@k], .Was[.@i]);
+			if (.@at) {
+				.Was[.@i] = .@at;
+				continue;
+			}
+			if (!$@SiteIs[.@k])
+				callsub S_Stone, .@k;
+			removemonster .@gid;
+		}
+		deletearray .Walker[.@i], 1;
+		deletearray .WalkTo[.@i], 1;
+		deletearray .Was[.@i], 1;
+	}
+	return;
+
+// S_Stone <site>: the crew has put down one more.
+S_Stone:
+	.@k = getarg(0);
+	$@SiteTheirs[.@k] = $@SiteTheirs[.@k] + 1;
+	if ($@SiteTheirs[.@k] < $@SiteStones) {
+		npctalk "(The crew puts a stone down: " + $@SiteTheirs[.@k] + " of " + $@SiteStones + ".)", "Site#rg" + .@k;
+		return;
+	}
+	callfunc "F_SiteSet", .@k, .@k % 3 + 1;
+	npctalk "(The crew steps back. That's a " + strtolower($@SiteName$[.@k % 3 + 1]) + ".)", "Site#rg" + .@k;
+	return;
+}
+
+//===== Topping Out ==========================================
+// Whoever rings the bell starts it, at most once every .Rest minutes. Hodmen carry stones to their tower. Killing one
+// leaves its stone with whoever did (F_GroundKill), up to .Most at a time, and they take it to the other tower. The
+// first to .Stones wins. $@TopRound is which race this is, @TopRound the one the character is in, and #TopDay the last
+// day the account got its stones for one.
+a6_ground,232,84,4	script	Bell#rgt	4_ED_ORB,{
+	mes "[Bell]";
+	mes "^777777A slate hangs off it: \"TOPPING OUT. " + $@TopStones + " STONES. FIRST TOWER UP WINS. RING TO " +
+		"START.\"^000000";
+	if ($@TopOn) {
+		mes "They're building! ^0000FFKill the ones that carry a stone, and take it to the tower in the east.^000000";
+		close;
+	}
+	.@wait = $@TopNext - gettimetick(2);
+	if (.@wait > 0) {
+		mes "They're still sweeping up. You can ring it again in ^0000FF" + (.@wait + 59) / 60 + " minute" +
+			(.@wait > 60 ? "s" : "") + "^000000.";
+		close;
+	}
+	mes "The crew's tower is in the ^0000FFwest^000000, yours is in the ^0000FFeast^000000. Every Hodman you kill on " +
+		"its way leaves its stone with you, and you can carry ^0000FF" + $@TopMost + "^000000. You've got ^0000FF" +
+		$@TopFor / 60 + " minutes^000000.";
+	if (#TopDay != gettime(DT_YYYYMMDD))
+		mes "^777777Your first win today is worth 2 " + getitemname(60728) + "s.^000000";
+	next;
+	if (select("Ring it:Leave it") == 2 || $@TopOn || $@TopNext > gettimetick(2))
+		close;
+	close2;
+	donpcevent "TopWork::OnStart";
+	end;
+}
+
+-	script	TopWork	-1,{
+OnInit:
+	.Map$ = "a6_ground";
+	$@TopStones = 12;
+	$@TopMost = 3;
+	$@TopFor = 240;
+	.Rest = 30;
+	.Slow = 500;
+	setarray .FromX, 200, 200, 202;
+	setarray .FromY, 84, 56, 70;
+	.X = 214;
+	.Y = 70;
+	end;
+
+OnStart:
+	$@TopOn = true;
+	$@TopRound++;
+	$@TopEnd = gettimetick(2) + $@TopFor;
+	$@TopNext = gettimetick(2) + .Rest * 60;
+	$@TopOurs = .Theirs = .Beat = 0;
+	mapannounce .Map$, "The bell! The crew is raising a tower, and so are you. First to " + $@TopStones + " stones!",
+		bc_map, 0xFFE070;
+	viewpointmap .Map$, 1, 250, 70, 96, 0x66DD66;
+	viewpointmap .Map$, 1, .X, .Y, 97, 0xFF5544;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	freeloop(1);
+	if ($@TopOurs >= $@TopStones)
+		callsub S_Over, true;
+	if (.Beat++ % 8 == 0) {
+		for (.@i = 0; .@i < 2; .@i++) {
+			.@from = rand(3);
+			monster .Map$, .FromX[.@from], .FromY[.@from], "--ja--", 31776, 1;
+			callfunc "F_Lesser", $@mobid[0], 60;
+			setunitdata $@mobid[0], UMOB_SPEED, .Slow;
+			callfunc "F_WalkTo", $@mobid[0], .X, .Y;
+			.@n = getarraysize($@TopGid);
+			$@TopGid[.@n] = $@mobid[0];
+			.Was[.@n] = 1;
+		}
+	}
+	for (.@i = getarraysize($@TopGid) - 1; .Beat % 2 && .@i >= 0; .@i--) {
+		if (callfunc("F_Alive", $@TopGid[.@i])) {
+			.@at = callfunc("F_CarryOn", $@TopGid[.@i], .X, .Y, .Was[.@i]);
+			if (.@at) {
+				.Was[.@i] = .@at;
+				continue;
+			}
+			removemonster $@TopGid[.@i];
+			.Theirs++;
+			mapannounce .Map$, "The crew: " + .Theirs + " of " + $@TopStones + ". You: " + $@TopOurs + ".", bc_map,
+				0xFFB366;
+		}
+		deletearray $@TopGid[.@i], 1;
+		deletearray .Was[.@i], 1;
+	}
+	if (.Theirs >= $@TopStones || gettimetick(2) >= $@TopEnd)
+		callsub S_Over, false;
+	initnpctimer;
+	end;
+
+// S_Over <won>: it ends here, whoever won.
+S_Over:
+	$@TopOn = false;
+	stopnpctimer;
+	for (.@i = 0; .@i < getarraysize($@TopGid); .@i++) {
+		if (unitexists($@TopGid[.@i]))
+			removemonster $@TopGid[.@i];
+	}
+	deletearray $@TopGid;
+	deletearray .Was;
+	viewpointmap .Map$, 2, 250, 70, 96, 0x66DD66;
+	viewpointmap .Map$, 2, .X, .Y, 97, 0xFF5544;
+	mapannounce .Map$, getarg(0) ? "Your tower is up! The crew stands around it and claps, a bit too long." : "The " +
+		"race is over, and your tower isn't up. The crew takes theirs down at once, and starts again.", bc_map,
+		0xFFE070;
+	if (!getarg(0))
+		end;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (@TopRound == $@TopRound && @TopGave)
+			callsub S_Pay;
+		detachrid;
+	}
+	end;
+
+S_Pay:
+	specialeffect2 EF_POTION_BERSERK;
+	getexp NextBaseExp / 100, NextJobExp / 100;
+	Zeny += 100000;
+	.@first = #TopDay != gettime(DT_YYYYMMDD);
+	if (.@first && !checkweight(60728, 2)) {
+		.@first = false;
+		dispbottom "You couldn't carry the 2 " + getitemname(60728) + "s for your first win today. Make room, and " +
+			"your next win pays them.", 0xFFAA66;
+	}
+	if (.@first) {
+		#TopDay = gettime(DT_YYYYMMDD);
+		getitem 60728, 2;
+	}
+	dispbottom "Topping Out: you carried " + @TopGave + ". You get 1% EXP and 100,000 zeny" + (.@first ? ", and 2 " +
+		getitemname(60728) + "s for your first win today." : "."), 0xFFE070;
+	return;
+}
+
+a6_ground,214,70,4	script	The Crew's Tower#rgt	2_MONEMUS,{
+	mes "[The Crew's Tower]";
+	mes "^777777A stack of stones, with chalk marks where the next ones go. There are a lot of chalk marks. They go " +
+		"up past where you can see.^000000";
+	close;
+}
+
+a6_ground,250,70,4	script	Your Tower#rgt	4_BRICKPILE,3,3,{
+	mes "[Your Tower]";
+	mes "^777777A few stones, and a sign: \"YOURS\". Somebody on the crew has tried to be welcoming.^000000";
+	close;
+
+OnTouch:
+	if (!$@TopOn || @TopRound != $@TopRound || !@TopLoad)
+		end;
+	.@n = min(@TopLoad + 0, $@TopStones - $@TopOurs);
+	$@TopOurs += .@n;
+	@TopGave += .@n;
+	@TopLoad = 0;
+	specialeffect EF_STONECURSE, AREA, strnpcinfo(0);
+	mapannounce "a6_ground", strcharinfo(0) + " brings " + .@n + ". Your tower: " + $@TopOurs + " of " + $@TopStones +
+		".", bc_map, 0x99DD77;
+	end;
+}
+
+// F_GroundKill (a kill hook, killhook.txt): in a race, a Hodman's stone goes to whoever killed it.
+function	script	F_GroundKill	{
+	if (!$@TopOn || getarg(0) != 31776 || strcharinfo(3) != "a6_ground" || inarray($@TopGid, killedgid) < 0)
+		return;
+	if (@TopRound != $@TopRound) {
+		@TopRound = $@TopRound;
+		@TopLoad = @TopGave = 0;
+	}
+	if (@TopLoad >= $@TopMost) {
+		dispbottom "You can't carry any more stones. Take them to the tower in the east!", 0xFFB366;
+		return;
+	}
+	@TopLoad++;
+	dispbottom "Stones: " + @TopLoad + " of " + $@TopMost + (@TopLoad == $@TopMost ? ". Take them to the tower in " +
+		"the east!" : "."), 0x99DD77;
+	return;
+}
+
+//===== The Overseer =========================================
+// He builds during the fight: every .Cycle seconds a horn, which calls .Brood Hodmen after 8 seconds unless it's down
+// by then, or a kiln, which heals him .Heal thousandths of his HP every 2 seconds until it is; from half his HP on,
+// both. Twice in that time his plumb line falls: a line on the ground, and 2 seconds later everybody on it is hit. Each
+// crossbow that players have on the two sites beside him makes him soft for .Soft seconds, every .BowRest.
+-	script	OverseerFight	-1,{
+OnInit:
+	.Map$ = "a6_ground";
+	.Mob = 31782;
+	.X = 164;
+	.Y = 181;
+	.Range = 17;
+	.Cycle = 20;
+	.Brood = 4;
+	.Heal = 6;
+	.Soft = 8;
+	.BowRest = 30;
+	.IdleFor = 60;
+	setarray .Told$[1], "Overseer : (He turns his coat around. Weapons slide off.)",
+		"Overseer : (He folds the plan up small. Magic slides off.)",
+		"Overseer : (He's lost his place in the plan. He's soft!)";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	.@now = gettimetick(2);
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X, .Y) > .Range + 2)
+		unitslide .Boss, .X, .Y;
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.At) {
+		if (!.@mob[UMOB_TARGETID])
+			return;
+		.At = .@now;
+		mapannounce .Map$, "The Overseer has seen you, and you're not on the plan. Break what he builds!", bc_map,
+			0xFFB366;
+	}
+	if (!.@near) {
+		if (++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			unitslide .Boss, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (.HeldTo && .@now >= .HeldTo) {
+		.HeldTo = 0;
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	}
+	if (!.HeldTo && !.@mob[UMOB_TARGETID])
+		unitattack .Boss, .@near;
+	if (.@mob[UMOB_TOUCH] != .Touch) {
+		.Touch = .@mob[UMOB_TOUCH];
+		if (.Touch)
+			unittalk .Boss, .Told$[.Touch];
+	}
+	for (.@k = 4; .@k < 6; .@k++) {
+		if ($@SiteIs[.@k] != 5 || .@now < .Bow[.@k])
+			continue;
+		// While he's still soft from the other one, it waits.
+		if (!callfunc("F_Soften", .Boss, .Soft))
+			continue;
+		.Bow[.@k] = .@now + .BowRest;
+		specialeffect EF_PIERCE, AREA, "Site#rg" + .@k;
+	}
+	if (.Kiln && !callfunc("F_Alive", .Kiln))
+		.Kiln = 0;
+	if (.Kiln && .Beat % 2)
+		setunitdata .Boss, UMOB_HP, min(.@mob[UMOB_MAXHP] + 0, .@mob[UMOB_HP] + .@mob[UMOB_MAXHP] / 1000 * .Heal);
+	switch (.Beat++ % .Cycle) {
+	case 2:
+	case 14:
+		callsub S_Aim, .@mob[UMOB_X], .@mob[UMOB_Y], .@now;
+		break;
+	case 4:
+	case 16:
+		if (.EndX)
+			callfunc "F_Line", .Map$, .FromX, .FromY, .EndX, .EndY, 35,
+				"The plumb line comes down on you like a wall. Step off the line when he marks it!";
+		.EndX = 0;
+		break;
+	case 7:
+		.@both = .@mob[UMOB_HP] < .@mob[UMOB_MAXHP] / 2;
+		.Built = !.Built;
+		if (.Built || .@both)
+			callsub S_Raise, 31783, .@mob[UMOB_X], .@mob[UMOB_Y];
+		if (!.Built || .@both)
+			callsub S_Raise, 31784, .@mob[UMOB_X], .@mob[UMOB_Y];
+		mapannounce .Map$, "The Overseer raises " + (.@both ? "a horn and a kiln" : .Built ? "a horn" : "a kiln") +
+			". Break " + (.@both ? "them!" : "it!"), bc_map, 0xFFE070;
+		break;
+	case 15:
+		if (!callfunc("F_Alive", .Horn))
+			break;
+		removemonster .Horn;
+		if (callfunc("F_BroodLeft", .Boss) >= .Brood * 2)
+			break;
+		callfunc "F_BroodCall", .Boss, .Map$, 31776, .Brood;
+		for (.@i = 0; .@i < .Brood; .@i++)
+			callfunc "F_Lesser", $@mobid[.@i], 40;
+		mapannounce .Map$, "The horn blows, and the crew comes running!", bc_map, 0xFFB366;
+	}
+	return;
+
+// S_Aim <x>, <y>, <now>: he stands still and marks a line from him through whoever's farthest away.
+S_Aim:
+	.@far = callfunc("F_Farthest", .Map$, .X, .Y, .Range);
+	if (!.@far)
+		return;
+	getmapxy .@m$, .@px, .@py, BL_PC, .@far;
+	.FromX = getarg(0);
+	.FromY = getarg(1);
+	.@end = callfunc("F_LineMark", .Map$, .FromX, .FromY, .@px - .FromX, .@py - .FromY, 14, "#rgline");
+	.EndX = .@end / 1000;
+	.EndY = .@end % 1000;
+	.HeldTo = getarg(2) + 2;
+	callfunc "F_BossHold", .Boss;
+	unittalk .Boss, "Overseer : (He holds up a string with a weight on it, and shuts one eye.)";
+	return;
+
+// S_Raise <what>, <x>, <y>: he builds one, a few steps away from him.
+S_Raise:
+	areamonster .Map$, getarg(1) - 6, getarg(2) - 6, getarg(1) + 6, getarg(2) + 6, "--ja--", getarg(0), 1;
+	if (getarg(0) == 31783) {
+		.Horn = $@mobid[0];
+		return;
+	}
+	if (callfunc("F_Alive", .Kiln))
+		removemonster .Kiln;
+	.Kiln = $@mobid[0];
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come.
+S_Rested:
+	if (callfunc("F_Alive", .Horn))
+		removemonster .Horn;
+	if (callfunc("F_Alive", .Kiln))
+		removemonster .Kiln;
+	.At = .Idle = .Beat = .HeldTo = .Touch = .EndX = .Horn = .Kiln = .Built = 0;
+	deletearray .Bow;
+	if (!.Boss)
+		return;
+	callfunc "F_BroodLeft", .Boss, true;
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	return;
+}
+a6_ground,1,1,0	script	#rgline0	HIDDEN_NPC,{
+	end;
+}
+a6_ground,1,1,0	duplicate(#rgline0)	#rgline1	HIDDEN_NPC
+a6_ground,1,1,0	duplicate(#rgline0)	#rgline2	HIDDEN_NPC
+
+//===== Half a Plan ==========================================
+// Tally is "some children" on the crew's plan, and whoever drew it only got as far as one. She counts (90605). The crew
+// builds what its half of the plan says, and the Overseer has the other half in his desk. Nobody gets to that who isn't
+// on the crew, so the Timekeeper has to take you on first.
+a6_ground,44,200,4	script	Tally#rg	4_EP21_WORKER_KID_A,{
+	mes "[Tally]";
+	switch (checkquest(90605)) {
+	case -1:
+		mes "Four thousand and six. Four thousand and seven. Don't stand on that one, I haven't counted it.";
+		if (checkquest(90604) == 2)
+			mes "^777777(Embla in Selvage would like to know what they're building. Talk to her first.)^000000";
+		close;
+	case 1:
+		if (!A6Plan)
+			callsub S_Meet;
+		if (A6Plan == 3)
+			callsub S_Blank;
+		mes A6Plan == 1 ? "The ^0000FFTimekeeper's^000000 in the northeast, by the gate. The one with the slate. " +
+			"^0000FFDo what the plan says, and nothing else^000000. Nobody's ever failed. Nobody's ever tried, " +
+			"except them." : "You're on the crew! I've counted you. Now the ^0000FFdesk^000000. It's past the gate, " +
+			"up the hill.";
+		mes "^777777(It's marked on your map.)^000000";
+		close;
+	}
+	switch (checkquest(99003)) {
+	case -1:
+		callsub S_Draw;
+	case 1:
+		if (callfunc("F_DrawAnswers") < 3) {
+			mes "Three things. You've told them " + callfunc("F_DrawAnswers") + ". The ^0000FFcrane^000000, the " +
+				"^0000FFcart^000000 and the ^0000FFsignpost^000000. ^777777(They're marked on your map.)^000000 It " +
+				"can be anything. That's what's so horrible about it.";
+			close;
+		}
+		callsub S_Built;
+	}
+	switch (rand(3)) {
+	case 0:
+		mes "Four thousand and eight. They took one away. Four thousand and seven. This is a good job.";
+		break;
+	case 1:
+		mes "If you ring that bell, they build a tower as fast as they can. Then they take it down. I asked them " +
+			"why, and they said \"tower\".";
+		break;
+	default:
+		mes "The one with the string is the Overseer. He stands in the west, between two sites, and looks at things " +
+			"to see if they're straight. They aren't, so he stays.";
+	}
+	mes "^777777(The story goes on in a later update.)^000000";
+	if (!F_Have(60735))
+		close;
+	mes "Is that the Overseer's string? I could hang it up, and then I'd know which way down is. I'd give you ^0000FF" +
+		.Stones + " " + getitemname(60728) + "s^000000 for it. ^777777(You have " + F_Have(60735) + ".)^000000";
+	next;
+	if (select("Give Tally a Plumb Bob:Keep it") == 2)
+		close;
+	mes "[Tally]";
+	if (!checkweight(60728, .Stones)) {
+		mes "You're too full. You'd fall over, and I'd have to count you twice.";
+		close;
+	}
+	F_Take(60735, 1);
+	getitem 60728, .Stones;
+	mes "^777777She holds it up and waits until it stops swinging.^000000 Down. I thought so.";
+	close;
+
+S_Meet:
+	mes "Five thousand and ... you talked. Now I've got to start again. ^777777She doesn't seem to mind.^000000 I'm " +
+		"Tally. On the plan I'm \"some children, playing\". They only got as far as me.";
+	next;
+	select "What are they building?";
+	mes "[Tally]";
+	mes "Yes. ^777777She waits. Then she points at a sheet of paper, nailed to a post.^000000 That's the plan. It's " +
+		"torn down the middle. This half says ^0000FFBUILD^000000. So they do.";
+	mes "And when something's done, they look at the plan, and it says BUILD. So they take it down.";
+	next;
+	mes "[Tally]";
+	mes "The other half would say ^0000FFwhat^000000. And it'd say ^0000FFwhen to stop^000000. There's always a bit " +
+		"at the bottom that says when to stop, isn't there? The Overseer has it. It's in his desk.";
+	next;
+	mes "[Tally]";
+	mes "I can't fetch it, because I'm playing. And they don't let anybody up there who isn't on the crew. So " +
+		"^0000FFget on the crew^000000. There's one with a slate, by the gate in the ^0000FFnortheast^000000. " +
+		"^777777(It's marked on your map.)^000000";
+	A6Plan = 1;
+	callfunc "F_PlanMarks";
+	questinfo_refresh;
+	close;
+
+S_Blank:
+	mes "You've got it! What does it say? Don't tell me. Tell me.";
+	next;
+	select "It doesn't say anything";
+	mes "[Tally]";
+	mes "^777777You give it to her. She turns it over, and over again, and holds it up to the light. It's " +
+		"blank.^000000";
+	mes "Maybe it's the wrong half.";
+	next;
+	select "The edges fit, and it's been folded a lot";
+	mes "[Tally]";
+	mes "So he's looked. ^777777She counts the creases.^000000 Four hundred and eleven. He's looked at it four " +
+		"hundred and eleven times, and put it back, and gone out and told them to carry on.";
+	next;
+	mes "[Tally]";
+	mes "There isn't a \"what\". Nobody got that far. They wrote BUILD, and went to think about it, and " +
+		"^0000FFthey're still thinking^000000.";
+	next;
+	if (!callfunc("F_ChairReward", "Tally", 60728))
+		close;
+	completequest 90605;
+	callfunc "F_AreaLegacy", "#UnmadeLegacy", 64, 300, "What Nobody Finished";
+	questinfo_refresh;
+	mes "[Tally]";
+	mes "I'll keep it. I like it, actually. Half of everything I've got is on there. ^777777She folds it. Four " +
+		"hundred and twelve.^000000";
+	mes "Some of them were asking where you live. They want to make you something. I said ^0000FFSelvage^000000. I " +
+		"hope you've got room for a gate.";
+	next;
+	mes "[Tally]";
+
+S_Draw:
+	mes "I've been thinking. ^0000FFIt's blank.^000000 So anybody could draw on it. You could. And they'd build it, " +
+		"and then it'd say what, and it'd be done.";
+	next;
+	mes "[Tally]";
+	mes "It's three questions. I wrote them down: ^0000FFWhich way does it go? Who's it for? And when do we " +
+		"stop?^000000 The crew at the crane, the cart and the signpost will want to know. They'll want stones, too. " +
+		"They always do.";
+	mes "^777777(" + callfunc("F_PowerLine", 208, 212) + ")^000000";
+	next;
+	if (select("I'll tell them:Not now") == 2)
+		close;
+	setquest 99003;
+	A6Draw = 0;
+	callfunc "F_DrawMarks";
+	questinfo_refresh;
+	mes "[Tally]";
+	mes "It's ^0000FF" + $@DrawStones + " Cut Stones and " + $@DrawNails + " Loose Nails^000000 at each. And there's " +
+		"no wrong answer. I checked. There's no answer at all.";
+	close;
+
+S_Built:
+	.@what = (A6Draw >> 4 & 3) == 2 ? 5 : (A6Draw & 3) + (A6Draw >> 2 & 3) * 2 - 2;
+	callfunc "F_SideDone", 99003, "#UnmadeLegacy", 128, 250, "The Blank Half";
+	callfunc "F_SkySidePay", 60728;
+	#A6Blank = .@what;
+	#A6BlankDay = gettimetick(2) / 86400;
+	questinfo_refresh;
+	mes "They built it. I watched the whole thing. ^0000FFIt's " + $@BlankA$[.@what] + ".^000000 " + .Said$[.@what];
+	next;
+	mes "[Tally]";
+	mes "They looked at the plan, after. " + (.@what == 5 ? "It said to carry on, and you should've seen their " +
+		"faces. They've never been so happy." : "It said \"stop\". One of them sat down. He asked me what you do " +
+		"when you're sitting.");
+	mes "They've carried it over to ^0000FFSelvage^000000 for you, by the fire. All of it. They wouldn't let me help.";
+	close;
+
+OnInit:
+	.Stones = 3;
+	$@DrawStones = 10;
+	$@DrawNails = 5;
+	setarray .Said$[1],
+		"It's very small. You'd have to like whoever you're in there with. That's all right, there's only "
+		+ "room for you.", "It doesn't go around anything. You just sit on it. I sat on it.",
+		"You can see it from the vales. Dan came out and looked at it. He said it was a bit bright.",
+		"Every arm on it says the same thing, so nobody can get lost.",
+		"It's got a face now. Yesterday it didn't have a face.";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90605) == 1 && !A6Plan";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90605) == 1 && A6Plan == 3";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90605) == 2 && checkquest(99003) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99003) == 1 && A6Draw & 3 && A6Draw & 12 && A6Draw & 48";
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_ground") {
+		callfunc "F_PlanMarks";
+		callfunc "F_DrawMarks";
+	}
+	end;
+}
+
+// F_PlanMarks: the Timekeeper or the desk, whichever is next, on the attached player's minimap.
+function	script	F_PlanMarks	{
+	viewpoint checkquest(90605) == 1 && A6Plan == 1 ? 1 : 2, 312, 280, 98, 0xFFCC44;
+	viewpoint checkquest(90605) == 1 && A6Plan == 2 ? 1 : 2, 322, 298, 99, 0xFFCC44;
+	return;
+}
+
+// The Timekeeper takes on anybody who does what the plan says .Orders times running, and only that: an order without
+// "The plan says" in front of it is one to ignore. Each gives .Time milliseconds, and the last second of them counts.
+a6_ground,312,280,3	script	Timekeeper#rg	22327,{
+	mes "[Timekeeper]";
+	if (checkquest(90605) != 1 || !A6Plan) {
+		mes checkquest(90605) == 2 ? "On the crew. Late. ^777777It writes that down.^000000" : "Not on the crew. " +
+			"^777777It looks at its slate until you go away.^000000";
+		close;
+	}
+	if (A6Plan > 1) {
+		mes "On the crew. The desk's up the hill. ^777777It doesn't ask what you want there. The plan doesn't say " +
+			"to.^000000";
+		close;
+	}
+	mes "Crew? The crew does what the plan says. ^0000FFSit^000000, when the plan says sit. ^0000FFStand " +
+		"still^000000, when the plan says stand. ^0000FFWalk^000000, when the plan says walk, and don't stop walking " +
+		"until it says something else.";
+	mes "If I say it, and the plan doesn't, that's just me talking. ^0000FFThen you carry on as you were.^000000 " +
+		.Orders + " times, and you're on.";
+	next;
+	if (select("I'm ready:Not yet") == 2)
+		close;
+	close2;
+	if (@drill)
+		end;
+	@drill = true;
+	npctalk "The plan says stand!", "", bc_self;
+	.@do = 0;
+	for (.@i = 0; .@i < .Orders; .@i++) {
+		sleep2 .@i ? 500 : 2500;
+		.@new = (.@do + 1 + rand(2)) % 3;
+		// Never two of its own in a row, and one of them for sure
+		.@own = .@i == .Orders - 2 && !.@owns || (.@i && !.@own && !rand(3));
+		.@owns += .@own;
+		if (!.@own)
+			.@do = .@new;
+		npctalk (.@own ? .Own$[.@new] : "The plan says " + .Do$[.@new] + "!"), "", bc_self;
+		sleep2 .Time - 1000;
+		// Two looks, half a second apart, so that somebody who walks up and down isn't back on the same cell
+		.@walked = 0;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		for (.@look = 0; .@look < 2; .@look++) {
+			.@wasx = .@x;
+			.@wasy = .@y;
+			sleep2 500;
+			getmapxy .@m$, .@x, .@y, BL_PC;
+			.@walked |= .@x != .@wasx || .@y != .@wasy;
+		}
+		.@did = readparam(Sitting) ? 1 : .@walked * 2;
+		if (.@m$ != "a6_ground" || distance(.@x, .@y, 312, 280) > 14 || isdead()) {
+			dispbottom "You've left the Timekeeper standing there.", 0xFF8888;
+			@drill = false;
+			end;
+		}
+		if (.@did != .@do) {
+			npctalk .@own ? "Did the plan say that? I said that. Again, from the start." : "The plan said "
+				+ .Do$[.@do] + ". Again, from the start.", "", bc_self;
+			@drill = false;
+			end;
+		}
+		dispbottom "Orders: " + (.@i + 1) + " of " + .Orders + ".", 0x99DD77;
+	}
+	@drill = false;
+	A6Plan = 2;
+	callfunc "F_PlanMarks";
+	questinfo_refresh;
+	npctalk "On the crew. The desk's up the hill, if the plan says so.", "", bc_self;
+	specialeffect2 EF_ENDURE;
+	end;
+
+OnInit:
+	.Orders = 6;
+	.Time = 3500;
+	setarray .Do$, "stand", "sit", "walk";
+	setarray .Own$, "Stand up straight!", "Have a seat!", "Off you go!";
+	// The site counts the quest's steps from the check that comes right after the quest's (deploy/acts/build.py):
+	// Tally's.
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "A6Plan == 1 && checkquest(90605) == 1";
+	end;
+}
+
+a6_ground,322,298,4	script	Overseer's Desk#rg	4_BOARD3,{
+	mes "[Overseer's Desk]";
+	if (checkquest(90605) != 1 || A6Plan < 2) {
+		mes checkquest(90605) == 2 ? "^777777The drawer's still open. Nobody's shut it, because nobody's been told " +
+			"to.^000000" : "^777777A drawing board, and a drawer with a sign: \"CREW ONLY\". Everybody on the hill " +
+			"has stopped working to look at you.^000000";
+		close;
+	}
+	if (A6Plan == 3) {
+		mes "^777777The drawer's empty. You've got what was in it. Tally's waiting, back at the way in.^000000";
+		close;
+	}
+	mes "^777777A drawing board. There's nothing on it. There's a chair, and the seat's worn right through.^000000";
+	mes "^777777In the drawer are a stub of pencil, never used, and ^0000FFhalf of a plan^777777.^000000";
+	next;
+	mes "[Overseer's Desk]";
+	mes "^777777You unfold it. It's soft at the creases, like something that gets taken out every night. It fits the " +
+		"other half exactly. ^0000FFThere's nothing on it.^000000";
+	A6Plan = 3;
+	callfunc "F_PlanMarks";
+	questinfo_refresh;
+	close2;
+	dispbottom "You've got the other half of the plan. Take it to Tally, by the way in.", 0xFFE070;
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "A6Plan == 2 && checkquest(90605) == 1";
+	end;
+}
+
+//===== The Blank Half =======================================
+// What goes on the blank half of the plan (99003). The crew asks one question at each of three places, and the answers
+// make one of five things: which way it goes and who it's for make four, and the fifth is what comes of never stopping.
+// It ends up in Selvage, where only its own account sees it, and Tally will take new answers from another character.
+-	script	BlankPlace	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[" + strnpcinfo(1) + "]";
+	if (checkquest(99003) != 1) {
+		mes .See$[.@k];
+		close;
+	}
+	if (A6Draw & 3 << .@k * 2) {
+		mes "They've got their answer, and they're hammering. One of them's humming.";
+		close;
+	}
+	mes .Ask$[.@k];
+	mes "It takes " + $@DrawStones + " Cut Stones (you have " + F_Have(60733) + ") and " + $@DrawNails + " Loose " +
+		"Nails (you have " + F_Have(60734) + ").";
+	if (F_Have(60733) < $@DrawStones || F_Have(60734) < $@DrawNails)
+		close;
+	next;
+	.@pick = select(.Say$[.@k] + ":I'll think about it");
+	if (.@pick == 3)
+		close;
+	close2;
+	progressbar "FFE070", 4;
+	if (A6Draw & 3 << .@k * 2 || F_Have(60733) < $@DrawStones || F_Have(60734) < $@DrawNails)
+		end;
+	F_Take(60733, $@DrawStones);
+	F_Take(60734, $@DrawNails);
+	A6Draw |= .@pick << .@k * 2;
+	callfunc "F_DrawMarks";
+	questinfo_refresh;
+	specialeffect2 EF_ENDURE;
+	.@n = callfunc("F_DrawAnswers");
+	dispbottom .Heard$[.@k * 2 + .@pick - 1] + " " + .@n + " of 3." + (.@n < 3 ? "" : " Go and see Tally."), 0xFFE070;
+	end;
+
+OnInit:
+	setarray .See$,
+		"^777777Ropes, a wheel and a hook. There's a stone on the hook. It's been on the hook for a while.^000000",
+		"^777777A cart of stone. The label says \"FOR:\", and then there's a line, and nothing on it.^000000",
+		"^777777A signpost, and a hammer lying next to it. There's nothing on the sign.^000000";
+	setarray .Ask$,
+		"\"Which way does it go?\" says the one at the wheel. \"^0000FFUp, or along?^000000\"",
+		"\"Who's it for?\" says the one on the cart. It has the label ready, and a pencil. \"^0000FFSomebody, or " +
+			"everybody?^000000\"",
+		"\"When do we stop?\" says the one with the hammer. They've all put their tools down to hear this. " +
+			"\"^0000FFWhen it's done? Or not?^000000\"";
+	setarray .Say$, "Up:Along", "Somebody:Everybody", "When it's done, stop:Don't stop";
+	setarray .Heard$, "\"Up,\" they tell each other.", "\"Along,\" they tell each other.",
+		"\"Somebody,\" it writes. It looks at you for a bit, to get you right.",
+		"\"Everybody,\" it writes, and then has to fetch a bigger label.",
+		"\"Stop,\" they say, trying it out. \"Stop. Stop.\"", "They all breathe out at once.";
+	end;
+}
+a6_ground,330,179,4	duplicate(BlankPlace)	Crane#bp0	4_ROPEPILE
+a6_ground,120,60,4	duplicate(BlankPlace)	Cart of Stone#bp1	4_EP18_WAGON
+a6_ground,255,290,4	duplicate(BlankPlace)	Signpost#bp2	2_BOARD1
+
+// F_DrawAnswers: how many of the three questions the attached player has answered.
+function	script	F_DrawAnswers	{
+	return (A6Draw & 3 ? 1 : 0) + (A6Draw & 12 ? 1 : 0) + (A6Draw & 48 ? 1 : 0);
+}
+
+// F_DrawMarks: the places still waiting for an answer, on the attached player's minimap.
+function	script	F_DrawMarks	{
+	.@on = checkquest(99003) == 1;
+	viewpoint .@on && !(A6Draw & 3) ? 1 : 2, 330, 179, 100, 0xFFCC44;
+	viewpoint .@on && !(A6Draw & 12) ? 1 : 2, 120, 60, 101, 0xFFCC44;
+	viewpoint .@on && !(A6Draw & 48) ? 1 : 2, 255, 290, 102, 0xFFCC44;
+	return;
+}
+
+-	script	BlankThing	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[" + strnpcinfo(1) + "]";
+	mes .See$[.@k];
+	if (.@k == 5) {
+		.@days = gettimetick(2) / 86400 - #A6BlankDay + 1;
+		mes "^777777There's a tally on the back of it. They've been at it for " + .@days + " day" + (.@days == 1 ? "" :
+			"s") + ".^000000";
+	}
+	close;
+
+OnInit:
+	setarray $@BlankA$[1], "a house for one", "a wall to sit on", "a light", "a signpost", "not done yet";
+	setarray .See$[1],
+		"^777777A house with one room and one window. The door's exactly your height. There's a hook inside, with " +
+			"nothing on it, for whatever you'd hang there.^000000",
+		"^777777A low wall. It doesn't keep anything in or out. It's warm from the fire, and one of the stones is " +
+			"worn a little, to your shape.^000000",
+		"^777777A bowl of light, on a stand. On the rim, very small, it says who it's for: everybody. They ran out " +
+			"of rim, so it's written twice.^000000",
+		"^777777A signpost with a lot of arms, and every one of them says SELVAGE. They wanted to be sure that " +
+			"nobody got lost.^000000",
+		"^777777It goes up. It had one face yesterday. There's a small one on the crew who sleeps next to it, with " +
+			"the hammer in its hand, smiling.^000000";
+	if (strnpcinfo(2) != "")
+		cloakonnpc;
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_camp" && strnpcinfo(2) == "bt" + #A6Blank)
+		cloakoffnpcself strnpcinfo(0);
+	end;
+}
+a6_camp,93,74,4	duplicate(BlankThing)	A House for One#bt1	4_COOKIEHOUSE
+a6_camp,93,74,4	duplicate(BlankThing)	A Wall to Sit On#bt2	4_BRICKPILE
+a6_camp,93,74,4	duplicate(BlankThing)	A Light#bt3	4_ED_ORB
+a6_camp,93,74,4	duplicate(BlankThing)	A Signpost#bt4	2_BOARD1
+a6_camp,93,74,4	duplicate(BlankThing)	Not Done Yet#bt5	2_MONEMUS

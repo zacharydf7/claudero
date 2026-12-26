@@ -1,8 +1,8 @@
 # The Unmade
 
 Beyond the world's edge there's more of it, and nobody ever finished it. This is where fourth classes hunt from level
-200. Its camp, Selvage, and its first two areas, the Loose Roots and the Two Vales, are open now. More maps come in later
-updates, up to level 215.
+200. Its camp, Selvage, and its first three areas, the Loose Roots, the Two Vales and the Raising Ground, are open now.
+More maps come in later updates, up to level 215.
 
 You get in from [the Forge's Heart](/guide/forge). Nib sits by the hole she found there, at 170, 18, and once you're
 level 200 and a [fourth class](/guide/fourth), she has found another one. Taking **Outward** from her opens it for that
@@ -55,7 +55,8 @@ So let something else go first:
   nothing untouched in range. Root Knotters drop it, and Tove sells it.
 - **Halfhatches** burst when they die. Everything untouched within 2 cells of one stays soft.
 
-Snares and Halfhatches are only in the Loose Roots. In the Two Vales, copies are soft from the start.
+Snares and Halfhatches are only in the Loose Roots. In the Two Vales, copies are soft from the start, and on the Raising
+Ground you can build a crossbow that touches creatures for you.
 
 Attacks that are neither weapon nor magic, such as an archer's Blitz Beat, keep creatures soft too. In a party with both
 kinds of damage, you can also split it: one of you opens with a weapon, and the other finishes with magic.
@@ -109,15 +110,48 @@ hardens every 15 seconds like Stitchbeak.
 
 It always drops Half a Shadow, which is for the Hatter and for a stall that opens in Selvage after the story's third part.
 
+## The Raising Ground
+
+Levels 208 to 212, past the northwest of the Day Vale. A crew here builds things, takes them down and
+starts again, and everybody on it attacks on sight.
+
+There are **six building sites**. Your map marks them: white is open, red works for the crew, and green works for you.
+
+- **The crew** carries stones to every open site, and at the third it's theirs. A **horn** calls more of them, a **kiln**
+  heals every creature near it, and a **screen** makes them hard against weapons and magic.
+- **You** can put down 3 Cut Stones at a site, on theirs too. Every Hodman drops one. Whoever puts down the last one
+  chooses, and it stands for 10 minutes: a **well** heals everybody near it, a **crossbow** keeps creatures soft, and a
+  **hoist** takes you to any other site.
+
+**Topping Out** is a race between two towers. Ring the bell in the south to start it, at most once every 30 minutes.
+Hodmen carry stones to the crew's tower in the west. Defeat them on the way, and take their stones to yours in the east.
+The first tower with 12 stones wins. Your account's first win of the day gives 2 Selvage Tempering Stones.
+
+### The Overseer
+
+He stands in the west, and comes back an hour after he falls. He starts with 150 RES and MRES, and hardens every
+15 seconds like Stitchbeak.
+
+- **He builds.** Every 20 seconds he puts up a horn, which calls four Hodmen after 8 seconds, or a kiln, which heals him.
+  Below half his HP it's both. 8 hits break one, however hard they are.
+- **His plumb line** falls two seconds after he marks it. Step off it.
+- **A crossbow** of yours on either site beside him makes him soft for 8 seconds, every 30 seconds.
+  With one on each, they take turns.
+
+He always drops a Plumb Bob, which is for the Hatter and for Tally.
+
 ## Quests
 
 1. **Outward** (Nib, then Embla): learn what first touch does.
-2. **What Nobody Finished,** the story (Embla). Its first three parts are **The Edge**, **Half** and **Dan**.
+2. **What Nobody Finished,** the story (Embla). Its first four parts are **The Edge**, **Half**, **Dan**
+   and **Half a Plan**.
 3. **Something in Here** (an egg by the way into the Loose Roots, once you've finished Outward): carry it somewhere and
    see what comes out.
 4. **Spot the Difference** (Embla, once you've finished Half): find twelve things that each appear in only one
    of the two vales.
-5. **Wanted: Elites** (Selvage's Bounty Board).
+5. **The Blank Half** (Tally, on the Raising Ground, once you've finished Half a Plan): answer three questions, and see
+   what gets built.
+6. **Wanted: Elites** (Selvage's Bounty Board).
 
-The walkthroughs of [Selvage and the Loose Roots](/wiki/unmade) and [the Two Vales](/wiki/vales) take you through all of
-them.
+The walkthroughs of [Selvage and the Loose Roots](/wiki/unmade), [the Two Vales](/wiki/vales) and [the Raising
+Ground](/wiki/ground) take you through all of them.

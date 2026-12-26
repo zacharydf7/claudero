@@ -10756,6 +10756,26 @@
      "counters": []
     },
     {
+     "id": 90605,
+     "title": "What Nobody Finished: Half a Plan",
+     "kind": "main",
+     "daily": null,
+     "giver": "Embla",
+     "place": "Selvage",
+     "area": "The Raising Ground",
+     "description": "A crew is hammering past the northwest of the Day Vale, and Embla wants to know what they are building. Ask Tally, just inside the Raising Ground. Then have the Timekeeper at the gate in the northeast take you on: do only what the plan says, six orders running. Fetch the other half of the plan from the Overseer's desk on the hill behind the gate, and take it to Tally. The next place to go is marked on your map.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Plan",
+       "count": 3,
+       "label": "plan",
+       "bits": false
+      }
+     ]
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -10787,6 +10807,19 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 99003,
+     "title": "The Blank Half",
+     "kind": "side",
+     "daily": null,
+     "giver": "Tally",
+     "place": "The Raising Ground",
+     "area": "The Raising Ground",
+     "description": "Tell the crew what to put on the blank half of the plan. The crane, the cart of stone and the signpost each have a question, and want 10 Cut Stones and 5 Loose Nails to go with the answer. They're marked on your map. Hodmen always carry a Cut Stone. There's no wrong answer. Then go back to Tally.",
+     "targets": [],
+     "items": [],
+     "counters": []
     },
     {
      "id": 99005,
@@ -10824,6 +10857,16 @@
      "map": "a6_vale1",
      "place": "The Day Vale",
      "mob": 31774,
+     "amount": 1,
+     "minutes": [
+      60,
+      60
+     ]
+    },
+    {
+     "map": "a6_ground",
+     "place": "The Raising Ground",
+     "mob": 31782,
      "amount": 1,
      "minutes": [
       60,

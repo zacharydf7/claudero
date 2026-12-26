@@ -561,10 +561,10 @@ function	script	F_QuestRoom	{
 OnInit:
 	bindatcmd "act", strnpcinfo(3) + "::OnCommand";
 	// How many main and side quests each act has, numbered from 1 (F_MainQuest). deploy/test_act_quests.py checks them
-	// against db/import/quest_db.yml. The Unmade's side quests 3 and 4 are for the maps still to come (.Gap).
-	setarray .Main[1], 12, 4, 4, 4, 4, 4;
-	setarray .Side[1], 120, 70, 75, 16, 30, 3;
-	.Gap[6] = 2;
+	// against db/import/quest_db.yml. The Unmade's side quest 4 is for a map still to come (.Gap).
+	setarray .Main[1], 12, 4, 4, 4, 4, 5;
+	setarray .Side[1], 120, 70, 75, 16, 30, 4;
+	.Gap[6] = 1;
 	end;
 
 OnCommand:

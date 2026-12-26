@@ -400,7 +400,8 @@ a6_vale1,148,40,4	script	Half#tv	4_M_04,{
 		close;
 	}
 	mes "He left me a note! ^777777He shows you. It says: \"Please close the gate.\"^000000 I've got a gate!";
-	mes "^777777(The story goes on in a later update.)^000000";
+	if (checkquest(90605) == -1)
+		mes "^777777(Embla in Selvage has the next part of the story.)^000000";
 	close;
 
 S_Ask:
@@ -529,7 +530,8 @@ a6_vale2,148,40,4	script	Dan#tv	4_M_NFMAN,{
 	if (checkquest(90604) == 2) {
 		mes "I sleep better, I think. I've never been sure what I do when I'm not here. Now I know I'm having " +
 			"breakfast.";
-		mes "^777777(The story goes on in a later update.)^000000";
+		if (checkquest(90605) == -1)
+			mes "^777777(Embla in Selvage has the next part of the story.)^000000";
 		close;
 	}
 	if (checkquest(90604) != 1) {
@@ -584,7 +586,7 @@ a6_vale2,148,40,4	script	Dan#tv	4_M_NFMAN,{
 	next;
 	mes "[Dan]";
 	mes "There are people hammering, past the northwest. You can hear it when it's quiet, and it's always quiet. " +
-		"They never stop. ^777777(The story goes on in a later update.)^000000";
+		"They never stop. The lady who draws will want to know.";
 	close;
 
 S_Meet:

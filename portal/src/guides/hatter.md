@@ -115,6 +115,9 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 
 - **Umbrella Hat:** 40 Bead of Noon, 40 Bead of Dusk and 3 Half a Shadow, plus 450,000 zeny. Its materials drop in the
   Two Vales, the last one from Twain, and the Hatter offers it once you've finished **What Nobody Finished: Dan**.
+- **Safety Helmet:** 40 Cut Stone, 40 Loose Nail and 3 Plumb Bob, plus 500,000 zeny. Its materials drop on the Raising
+  Ground, the last one from the Overseer, and the Hatter offers it once you've finished **What Nobody Finished: Half a
+  Plan**.
 
 ## Costumes
 

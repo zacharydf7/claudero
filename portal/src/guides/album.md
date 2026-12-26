@@ -15,7 +15,7 @@ Each card pays 2 Marks, or 5 for a boss or MVP card.
 ## Sets
 
 Every place you hunt in the five acts and in the areas after them, from Emberfall to the Unmade, has a set of the cards
-its monsters drop: 72 sets in all. A set pays Marks as you fill in its regular cards:
+its monsters drop: 73 sets in all. A set pays Marks as you fill in its regular cards:
 
 - **A quarter:** 5 Marks.
 - **Half:** 10 Marks.
@@ -42,9 +42,9 @@ Emberfall's two sets (Emberfall Road and Emberfall Hollow), the Glassfall's thre
 and the Sealed Tomb), the Tidefall's three (the Rotmire Mangrove, the Stormtide Coast and the Coral Sanctum), Soulfall's
 five (the Wakeful Heath, the Burdened Fields, the Listening Shore and the Pale Crypt's two floors), Skyfall's five
 (Windscar Adrift, Cloudbreak Coil, Rimeholt Asunder and the Allfather's Vault's two floors), the Forge's Heart's
-three (the Unlit Forge, the Restless Hall and the Forge's Heart itself) and the Unmade's two (the Loose Roots and the Two
-Vales) each have a heading of their own after Act 5. They belong to no act: each gives its own title and bonus when full, but they don't
-count toward any act's title and bonus.
+three (the Unlit Forge, the Restless Hall and the Forge's Heart itself) and the Unmade's three (the Loose Roots, the
+Two Vales and the Raising Ground) each have a heading of their own after Act 5. They belong to no act: each gives its own
+title and bonus when full, but they don't count toward any act's title and bonus.
 
 Fill every set in all five acts for the title Master Archivist, and the Hatter will sew you the Costume Spare Card for
 free.

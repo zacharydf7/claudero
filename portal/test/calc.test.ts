@@ -703,12 +703,12 @@ test("power_ShouldTakeInvestedBuildsOverSixSecondsOnlyInKnownCases_WhenGivenEach
   }
   // The benchmarks wear no uniques. On these maps a monster resists what the class deals, or lives through a Cloud Kill,
   // which a Sorcerer casts every 5.4 seconds. The Unmade's builds are fitted to a Bruise, a Dark monster in the Dusk
-  // Vale, so an Arch Mage (6.1 seconds in the Loose Roots, 9.2 in the Day Vale) and a Soul Ascetic (6.6 in the Loose
-  // Roots) are slower on the other maps, but both hit a whole group.
+  // Vale, so an Arch Mage (6.1 seconds in the Loose Roots, 9.2 in the Day Vale, 7.8 on the Raising Ground) and a Soul
+  // Ascetic (6.6 in the Loose Roots, 8.4 on the Raising Ground) are slower on the other maps, but both hit a whole group.
   assert.deepEqual(slow, ["a1_ember03 Sorcerer", "a2_sealed Sorcerer", "a3_tide01 Sorcerer", "a3_tide01 Arch_Bishop",
     "a4_soul01 Sorcerer", "a4_soul02 Sorcerer", "a4_soul02 Wanderer", "a5_coil Sorcerer", "a5_vault01 Sorcerer",
     "a5_vault02 Sorcerer", "a5_vault02 Arch_Bishop", "a6_roots Arch_Mage", "a6_roots Soul_Ascetic",
-    "a6_vale1 Arch_Mage"]);
+    "a6_vale1 Arch_Mage", "a6_ground Arch_Mage", "a6_ground Soul_Ascetic"]);
 });
 
 test("secondsToDie_ShouldStayAboveFifteenOrBarelyDrop_WhenFieldMonstersHaveGuidedAttack", () => {

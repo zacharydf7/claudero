@@ -1747,3 +1747,21 @@ Body:
     Sprite: EP20_SNOW_ANGEL
   - Mob: A6_TWAIN_DUSK
     Sprite: EP20_ANGEL_ICESLUG
+  - Mob: A6_HODMAN
+    Sprite: EP21_YOSTER_D
+  - Mob: A6_SAWYER
+    Sprite: EP21_YOSTER_A
+  - Mob: A6_PLASTERER
+    Sprite: EP21_YOSTER_E
+  - Mob: A6_NAILER
+    Sprite: EP21_YOSTER_B
+  - Mob: A6_SHUTTERER
+    Sprite: EP21_YOSTER_C
+  - Mob: A6_GAFFER
+    Sprite: EP21_YOSCOPUS_A
+  - Mob: A6_OVERSEER
+    Sprite: EP21_B_YORTUS_A
+  - Mob: A6_WORK_HORN
+    Sprite: 4_EP20_DEVICE_BLACK
+  - Mob: A6_FIELD_KILN
+    Sprite: 4_BONFIRE
