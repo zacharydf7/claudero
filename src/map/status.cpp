@@ -1662,9 +1662,14 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 		dhp = max(dhp, static_cast<int64>(hp));
 	}
 
+	bool refill = dummy != nullptr;
+
 	if ((uint32)hp >= status->hp) {
 		if (flag&2) return 0;
 		hp = status->hp;
+		// Custom: in fun mode (npc/custom/fun_mode.txt), damage that would kill a character fills its HP instead.
+		if (map_session_data* sd = BL_CAST(BL_PC, target); sd != nullptr && hp > 0)
+			refill = pc_readaccountreg(sd, add_str("#FunMode")) != 0;
 	}
 
 	if ((uint32)sp > status->sp) {
@@ -1768,7 +1773,7 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 		status->sp = 1;
 		if (!sp) sp = 1; // To make sure the status bar is updated
 	}
-	if (dummy != nullptr)
+	if (refill)
 		status->hp = status->max_hp;
 
 	if (sc && hp && status->hp) {

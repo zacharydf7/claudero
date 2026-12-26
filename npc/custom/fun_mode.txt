@@ -1,0 +1,37 @@
+//===== Fun mode =============================================
+//= For an account that plays just for fun, whose #FunMode is 1 in acc_reg_num. Damage that would kill its characters
+//= fills their HP instead (status_damage in src/map/status.cpp). They deal three times the damage to monsters and don't
+//= use up arrows (src/map/battle.cpp). They also move faster, use skills without spending SP and earn double EXP. Every
+//= 10th kill sets off fireworks, and every 50th turns them into a monster for a minute, in looks only.
+//============================================================
+
+-	script	Fun Mode	-1,{
+	end;
+
+OnPCStatCalcEvent:
+	if (#FunMode) {
+		bonus bSpeedAddRate, 25;
+		bonus bUseSPrate, -100;
+		bonus2 bExpAddRace, RC_All, 100;
+	}
+	end;
+}
+
+// F_FunKill (a kill hook, killhook.txt): counts a fun mode character's kills in FunKills and shows the count over its
+// head.
+function	script	F_FunKill	{
+	if (!#FunMode)
+		return;
+	FunKills++;
+	.@text$ = FunKills + "!";
+	if (FunKills % 10 == 0)
+		specialeffect2 EF_POKJUK;
+	// The Raider's Colors (ruins.txt) are a transformation too, which this one would end.
+	if (FunKills % 50 == 0 && !callfunc("F_InColors")) {
+		.@mob = callfunc("F_Rand", 1002, 1019, 1056, 1057, 1063, 1101, 1109, 1155, 1167);
+		active_transform .@mob, 60000;
+		.@text$ += " You're a " + getmonsterinfo(.@mob, MOB_NAME) + "!";
+	}
+	showscript .@text$, getcharid(3), SELF;
+	return;
+}

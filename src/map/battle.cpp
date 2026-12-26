@@ -2251,6 +2251,9 @@ int64 battle_calc_damage(block_list *src,block_list *bl,struct Damage *d,int64 d
 
 		if (md && md->damagetaken != 100)
 			damage = i64max(damage * md->damagetaken / 100, 1);
+		// Custom: fun mode (npc/custom/fun_mode.txt). As a script bonus, this would stop at the account bonuses' cap.
+		if (tsd != nullptr && pc_readaccountreg(tsd, add_str("#FunMode")) != 0)
+			damage *= 3;
 	}
 	else if (bl->type == BL_ELEM) {
 		s_elemental_data* ed = BL_CAST(BL_ELEM, bl);
@@ -2867,7 +2870,8 @@ void battle_consume_ammo(map_session_data*sd, int32 skill, int32 lv)
 		}
 	}
 
-	if (sd->equip_index[EQI_AMMO] >= 0) //Qty check should have been done in skill_check_condition
+	// Custom: fun mode (npc/custom/fun_mode.txt) doesn't use up arrows, nor Fear Breeze's extra ones.
+	if (sd->equip_index[EQI_AMMO] >= 0 && pc_readaccountreg(sd, add_str("#FunMode")) == 0) //Qty check should have been done in skill_check_condition
 		pc_delitem(sd,sd->equip_index[EQI_AMMO],qty,0,1,LOG_TYPE_CONSUME);
 
 	sd->state.arrow_atk = 0;
@@ -7673,7 +7677,8 @@ enum damage_lv battle_weapon_attack(block_list* src, block_list* target, t_tick 
 		if( sd && battle_config.arrow_decrement && sc->getSCE(SC_FEARBREEZE) && sc->getSCE(SC_FEARBREEZE)->val4 > 0) {
 			int16 idx = sd->equip_index[EQI_AMMO];
 			if (idx >= 0 && sd->inventory.u.items_inventory[idx].amount >= sc->getSCE(SC_FEARBREEZE)->val4) {
-				pc_delitem(sd,idx,sc->getSCE(SC_FEARBREEZE)->val4,0,1,LOG_TYPE_CONSUME);
+				if (pc_readaccountreg(sd, add_str("#FunMode")) == 0)
+					pc_delitem(sd,idx,sc->getSCE(SC_FEARBREEZE)->val4,0,1,LOG_TYPE_CONSUME);
 				sc->getSCE(SC_FEARBREEZE)->val4 = 0;
 			}
 		}

@@ -19,7 +19,8 @@
 	end;
 
 OnInit:
-	setarray .Hooks$, "F_BestHook", "F_BestEcho", "F_StarKill", "F_BountyKill", "F_CardBountyKill",
+	// F_FunKill comes first, so that a quest's count over the head replaces its own.
+	setarray .Hooks$, "F_FunKill", "F_BestHook", "F_BestEcho", "F_StarKill", "F_BountyKill", "F_CardBountyKill",
 		"F_A2BountyKill", "F_ActBossKill", "F_A1BowKill", "F_MasteryKill", "F_WayKill", "F_LabKill", "F_MercKill",
 		"F_HerbKill", "F_RebirthBossKill", "F_RebirthSphere", "F_MemKill",
 		"F_GreenKill", "F_HollowKill", "F_WoodsKill", "F_WolfKill", "F_DenKill", "F_FarmKill", "F_MossKill",
