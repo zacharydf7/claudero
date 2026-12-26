@@ -10692,6 +10692,89 @@
      ]
     }
    ]
+  },
+  {
+   "act": 6,
+   "quests": [
+    {
+     "id": 90601,
+     "title": "Outward",
+     "kind": "main",
+     "daily": null,
+     "giver": "Nib",
+     "place": "The Forge's Heart",
+     "area": "The Loose Roots",
+     "description": "Nib in the Forge's Heart found a hole that leads out of the world. Talk to Embla in Selvage, the camp on the other side. Then go north over the bridge to the Loose Roots, and defeat 8 creatures that you touched first and 8 that something else did: a root snare, a handful of gravel, or a Halfhatch that bursts beside them. The count shows on your screen after each. Then go back to Embla.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90602,
+     "title": "What Nobody Finished: The Edge",
+     "kind": "main",
+     "daily": null,
+     "giver": "Embla",
+     "place": "Selvage",
+     "area": "The Loose Roots",
+     "description": "Three roots hold up Selvage, and nobody knows what they're tied to. Go to the end of each: in the northeast of the Loose Roots, in the west in a hollow off the path, and in the far southwest. They're marked on your map. Tying one takes 3 Loose Strands and 3 Bent Stitches. Then tell Embla in Selvage what you saw.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Ties",
+       "count": 3,
+       "label": "ties",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 99001,
+     "title": "Something in Here",
+     "kind": "side",
+     "daily": null,
+     "giver": "Egg",
+     "place": "The Loose Roots",
+     "area": "The Loose Roots",
+     "description": "The egg by the way into the Loose Roots is waiting for something to touch it, and it doesn't want that to be a sword. Bring it 10 Lengths of Fur, pick it up, and carry it to the place you like best of four: warm, humming, windy or cold. They're marked on your map while you carry it. After 10 knocks it rolls back to where it was. It does the same if you teleport, die or leave the map.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 99005,
+     "title": "Wanted: Elites",
+     "kind": "side",
+     "daily": "A6BountyDay",
+     "giver": "Bounty Board",
+     "place": "Selvage",
+     "area": "The Unmade",
+     "description": "The Bounty Board in Selvage pays for elite monsters. Defeat 5 elites anywhere in the Unmade, then return to the Bounty Board. It posts a new bounty every day.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Elites",
+       "count": 5,
+       "label": "elites",
+       "bits": false
+      }
+     ]
+    }
+   ],
+   "respawns": [
+    {
+     "map": "a6_roots",
+     "place": "The Loose Roots",
+     "mob": 31765,
+     "amount": 1,
+     "minutes": [
+      60,
+      60
+     ]
+    }
+   ]
   }
  ]
 }

@@ -36,7 +36,7 @@ _spec.loader.exec_module(bestiary)
 
 JSON_OUT = ROOT / 'portal/src/acts.json'
 EVENTS_OUT = ROOT / 'portal/src/events.json'
-ACTS = 5
+ACTS = 6    # the sixth is the Unmade, which goes on from all five
 HEADER = re.compile(r'^(\S+)\t(?:script|duplicate\(([^)]*)\))\t([^\t]+)\t', re.M)
 # Side quests that every act's copy of one script gives, by their number within the act's side quests: that script,
 # whose copy for act <N> has a name ending in #a<N>.
@@ -61,11 +61,18 @@ RESPAWN_LISTED = 300000
 
 
 def main_ids(act):
-    return range(90001 + (act - 1) * 100, 90100 + (act - 1) * 100)
+    """F_MainQuest's numbers (npc/custom/acts.txt), which leave 90501 to 90600 to the Christmas event."""
+    first = 90000 + (act - (act <= 5)) * 100
+    return range(first + 1, first + 100)
+
+
+def side_base(act):
+    """What an act's side quests count on from (F_SideQuest in npc/custom/acts.txt)."""
+    return 99000 if act == 6 else (90 + act) * 1000
 
 
 def side_ids(act):
-    return range((90 + act) * 1000 + 1, (90 + act) * 1000 + 1000)
+    return range(side_base(act) + 1, side_base(act) + 1000)
 
 
 def lua_quests():
@@ -96,12 +103,15 @@ AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_h
                 4: ('soulfall.txt', 'pale_crypt.txt'),
                 5: ('windscar_adrift.txt', 'cloudbreak_coil.txt', 'rimeholt_asunder.txt', 'allfathers_vault.txt',
                     'vault_orders.txt', 'unlit_forge.txt', 'restless_hall.txt',
-                    'forges_heart.txt')}
+                    'forges_heart.txt'),
+                # Nib, in the Forge's Heart, starts the Unmade's first quest.
+                6: ('act6.txt', 'loose_roots.txt', 'forges_heart.txt')}
 
 
 def npcs(act):
     """The act's quest scripts as (map, name, copied script, body) for each NPC, the map None for one with no place."""
-    return script_npcs((f'act{act}_quests.txt', f'act{act}_side.txt', *AREA_SCRIPTS.get(act, ())))
+    own = () if act == 6 else (f'act{act}_quests.txt', f'act{act}_side.txt')    # none for the Unmade
+    return script_npcs((*own, *AREA_SCRIPTS.get(act, ())))
 
 
 def script_npcs(files):
@@ -128,7 +138,7 @@ def giver(scripts, act, qid):
     The (name, map) of the NPC that gives quest <qid>: the act's copy of its SHARED script, else the one whose "!"
     waits for it, else the one that starts it, as each part of a story does the next. An event's quests have no act.
     """
-    shared = act and SHARED.get(qid - (90 + act) * 1000)
+    shared = act and SHARED.get(qid - side_base(act))
     tests = (lambda name, copied, body: shared and copied == shared and name.endswith(f'#a{act}'),
              lambda name, copied, body: any(f'checkquest({qid}) == -1' in s for s in statements(body, 'QTYPE_QUEST')),
              lambda name, copied, body: f'setquest {qid};' in body)
@@ -157,7 +167,7 @@ def counters(scripts, act, qid):
     or BOUNTY's for the act's bounty. A1Elites >= 5 counts 5 elites. The scripts set A1Crates with |=, one bit per crate
     found, so A1Crates == 15 counts 4 crates and bits is true.
     """
-    if qid == (90 + act) * 1000 + DAILY:
+    if qid == side_base(act) + DAILY:
         found = [(f'A{act}{BOUNTY[0]}', BOUNTY[1])]
     else:
         found = [(var, int(count)) for _place, _name, _copied, body in scripts
@@ -239,7 +249,7 @@ def day_variable(act, qid):
         return 'A2WyrmDay'
     if qid == CANYON_CULL:
         return 'A2CullDay'
-    return f'A{act}BountyDay' if act and qid == (90 + act) * 1000 + DAILY else None
+    return f'A{act}BountyDay' if act and qid == side_base(act) + DAILY else None
 
 
 def board_jobs(names):

@@ -25,7 +25,7 @@ MELEE_RANGE = 3
 def field_maps():
     """{map: Counter of its monsters} for the acts' field maps, rares and the starter maps left out."""
     maps = defaultdict(Counter)
-    for path in (ROOT / 'npc/custom').glob('act[1-5].txt'):
+    for path in (ROOT / 'npc/custom').glob('act[1-6].txt'):
         for name, mob, count, delay in SPAWN.findall(path.read_text(encoding='utf-8')):
             if name not in STARTER_MAPS and int(delay or 0) < RARE_DELAY:
                 maps[name][int(mob)] += int(count)

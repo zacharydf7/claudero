@@ -148,6 +148,7 @@ a2_camp,349,200,2	duplicate(Drill Master)	Drill Master#a2	8W_SOLDIER
 a3_camp,163,92,4	duplicate(Drill Master)	Drill Master#a3	8W_SOLDIER
 a4_camp,208,197,2	duplicate(Drill Master)	Drill Master#a4	8W_SOLDIER
 a5_camp,105,137,2	duplicate(Drill Master)	Drill Master#a5	8W_SOLDIER
+a6_camp,104,79,2	duplicate(Drill Master)	Drill Master#a6	8W_SOLDIER
 
 // F_DrillHelp: how the Training Grounds work.
 function	script	F_DrillHelp	{

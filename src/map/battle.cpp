@@ -1822,6 +1822,41 @@ static int64 battle_forge_damage(block_list& src, block_list& bl, int64 damage)
 }
 
 /**
+ * Custom: an unfinished monster (mob_db.yml's Unfinished, the Unmade's) hardens against the first thing that touches it:
+ * against weapons (SC_HARD_WEAPON) or magic (SC_HARD_MAGIC) from a player and what fights for them. Anything else keeps
+ * it soft (SC_SOFT), as do its map's snares and gravel (npc/custom/loose_roots.txt). It stays that way until it dies.
+ * A boss hardens against whichever has hurt it more since the last time, again every BOSS_HARDENS.
+ */
+static void battle_first_touch(block_list& src, mob_data& md, int32 attack_type, int64 damage)
+{
+	if (!md.db->unfinished || md.sc.hasSCE(SC_SOFT))
+		return;
+
+	const bool boss = status_has_mode(&md.status, MD_STATUSIMMUNE);
+	const bool magic = attack_type == BF_MAGIC;
+
+	if (boss && attack_type != BF_MISC)
+		md.touches[magic] += damage;
+	if (md.sc.hasSCE(SC_HARD_WEAPON) || md.sc.hasSCE(SC_HARD_MAGIC))
+		return;
+
+	sc_type touch = magic ? SC_HARD_MAGIC : SC_HARD_WEAPON;
+
+	if (boss) {
+		if (attack_type == BF_MISC)
+			return;
+		touch = md.touches[1] > md.touches[0] ? SC_HARD_MAGIC : SC_HARD_WEAPON;
+		md.touches[0] = md.touches[1] = 0;
+	} else {
+		const block_list* master = battle_get_master(&src);
+
+		if ((master != nullptr ? master : &src)->type != BL_PC || attack_type == BF_MISC)
+			touch = SC_SOFT;
+	}
+	sc_start(&src, &md, touch, 100, 1, boss ? BOSS_HARDENS : INFINITE_TICK);
+}
+
+/**
  * Check damage through status.
  * ATK may be MISS, BLOCKED FAIL, reduc, increase, end status.
  * After this we apply bg/gvg reduction
@@ -7008,6 +7043,7 @@ struct Damage battle_calc_attack(int32 attack_type,block_list *bl,block_list *ta
 	if (tmd != nullptr && d.damage + d.damage2 > 0) {
 		element = battle_get_attack_element(d, *bl, *target, skill_id, skill_lv, attack_type);
 		tmd->hit_ele = static_cast<uint8>(element);
+		battle_first_touch(*bl, *tmd, attack_type, d.damage + d.damage2);
 	}
 
 	if (bl != target) {

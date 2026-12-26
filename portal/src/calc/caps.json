@@ -341,6 +341,37 @@
     "ranged": 40,
     "magicReduction": 40
    }
+  },
+  {
+   "band": "unmade",
+   "name": "The Unmade",
+   "minLevel": 200,
+   "maxLevel": 215,
+   "caps": {
+    "race": 215,
+    "size": 235,
+    "element": 205,
+    "boss": 30,
+    "skill": 405,
+    "atkRate": 40,
+    "range": 110,
+    "critDamage": 60,
+    "patk": 40,
+    "magicRace": 215,
+    "magicSize": 225,
+    "magicElement": 250,
+    "magicBoss": 30,
+    "magicSkillElement": 290,
+    "matkRate": 40,
+    "smatk": 40,
+    "subRace": 40,
+    "subElement": 45,
+    "subSize": 40,
+    "subBoss": 40,
+    "melee": 40,
+    "ranged": 40,
+    "magicReduction": 40
+   }
   }
  ]
 }

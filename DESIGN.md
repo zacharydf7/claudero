@@ -992,8 +992,17 @@ to the next, so a new player always knows where to go and never has to look up a
 - Nameless Bows, Forge Hands, Slain Warlocks, Cinder Hoops, Coalpaws and Walking Crucibles, the scarcest monsters of the
   three maps, carry the second twenty Empyrean class uniques, and each boss its own. Three of them need a rule in the
   source: bSplitTrail, bTrapEncore and bOrderRefused.
-- Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
-  it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
+- The Unmade (#276, npc/custom/act6.txt) is act 6 in the scripts' tables, a region for fourth classes at levels 200 to
+  215, reached through a second hole Nib finds (Outward, 90601). The Christmas event, which had slot 6, moved to 9. Its
+  hub, Selvage (a6_camp), is a map made for it, with everybody where the five acts' hubs will have them; it grows for each
+  account as the story goes on (F_SelvageGrows), in people, lights and goods, since a building can't be hidden from one
+  player.
+- Its monsters have RES and MRES, with a trait for each map (Unfinished in mob_db.yml, battle_first_touch in battle.cpp).
+  In the Loose Roots (loose_roots.txt) the first hit from a player hardens a creature against weapons or magic, SC_HARD_WEAPON
+  or SC_HARD_MAGIC, and anything else, SC_SOFT, leaves it with neither and 20% more EXP: a snare, thrown gravel, a Halfhatch
+  that bursts, a trap. Its creatures have high DEF and low MDEF, or classes that hit with magic would fall behind.
+- Every act map but Selvage is a clone of an official map with its own name, monsters and NPCs, so official content stays
+  where it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
 - Gravestones (#180, npc/custom/tombs.txt): a rare monster or field boss leaves a gravestone where it fell until it
   respawns, showing who killed it, when, and how long until it returns. For a cost in its own map's materials (Kafra

@@ -266,7 +266,8 @@ test("capsFor_ShouldUseTheHighestBandReached_WhenTheLevelIsBetweenBands", () => 
   assert.deepEqual(capsFor(1), of("act1"));
   assert.deepEqual(capsFor(BANDS[1].minLevel - 1), of("act1"));
   assert.deepEqual(capsFor(BANDS[1].minLevel), of("act2"));
-  assert.deepEqual(capsFor(200), of("forge"));
+  assert.deepEqual(capsFor(199), of("forge"));
+  assert.deepEqual(capsFor(200), of("unmade"));
 });
 
 test("capsYaml_ShouldMatchTheGamesFile_WhenGivenTheSavedCaps", () => {
@@ -692,7 +693,7 @@ test("power_ShouldTakeInvestedBuildsOverSixSecondsOnlyInKnownCases_WhenGivenEach
   const benchmarks: Benchmark[] = readJson("./benchmarks.json").filter((b: Benchmark) => b.kind === "invested");
   const slow: string[] = [];
   for (const [map, mix] of fieldMaps()) {
-    const band = BANDS.find(({ classes, minLevel, maxLevel }) => classes === "third"
+    const band = BANDS.find(({ classes, minLevel, maxLevel }) => (classes === "third" || classes === "fourth")
       && mix.every(({ monster }) => monster.level! >= minLevel && monster.level! <= maxLevel));
     assert.ok(band || mix.some(({ monster }) => monster.level! < 105), `${map} is in no band`);
     for (const { job, build } of benchmarks.filter((b) => b.band === band?.key)) {
@@ -1243,7 +1244,7 @@ test("materialRows_ShouldKeepEachSupplyWithinTheRule_WhenGivenTheSavedBenchmarks
 
 test("refineTimes_ShouldReachPlus15InAboutTenHoursAndPlus20InAboutThirtyMore_WhenGivenTheSavedBenchmarks", () => {
   const times = refineTimes(game, materialRows(game, readJson("./benchmarks.json")));
-  assert.equal(times.length, 12);
+  assert.equal(times.length, 14);
   for (const { band, to, median } of times) {
     const goal = to === 15 ? 10 : 30;
     assert.ok(median >= goal * 0.8 && median <= goal * 1.2, `${band} to +${to}: ${median} hours`);
@@ -1258,8 +1259,8 @@ test("marksIncome_ShouldBeASteadyStreamThatMakesPurchasesAChoice_WhenGivenTheSav
     // find of the third-class bands: a band past it needs lower pay, not a higher limit.
     assert.ok(perHour >= 15 && perHour <= 24, `${band}: ${perHour} Marks an hour`);
     // About 40 hours, but less in the first acts, which have the lowest prices.
-    // The Forge's Heart has fewer monsters and cards to find while the first of its maps is its only one (#237).
-    const firstMapOnly = band === "forge" && BANDS.find((b) => b.key === band)!.maxLevel < 190;
+    // The Unmade has fewer monsters and cards to find while the first of its maps is its only one (#276).
+    const firstMapOnly = band === "unmade" && ![...fieldMaps().keys()].some((map) => /^a6_(?!roots)/.test(map));
     assert.ok(chase.hours <= (firstMapOnly ? 50 : 40 * 1.1), `${band}: ${chase.hours} hours to its dearest unique`);
     assert.ok(wantsOverIncome >= 2, `${band}: ${wantsOverIncome} times its income`);
   }

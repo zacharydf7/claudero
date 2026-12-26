@@ -70,12 +70,13 @@ function withUniques(game: Game, rolled: Build, band: Band, mix: Mix, skill: str
 
 /**
  * Each mythic's power in each third-class band over the best unique build's, both at +10 on a reborn character. A fourth
- * class's is measured in the last band alone, against the class's best skill, before the class has any trait points.
+ * class's is measured in the last of them alone, against the class's best skill, before the class has any trait points.
  */
 export function mythicPowers(game: Game, benchmarks: Benchmark[]): { item: number; band: string; ratio: number }[] {
-  return BANDS.filter((band) => band.classes === "third").flatMap((band) => {
+  const bands = BANDS.filter((band) => band.classes === "third");
+  return bands.flatMap((band) => {
     const mix = fieldMix(game, game.monster(band.reference));
-    return MYTHICS.filter(({ fourth }) => !fourth || band === BANDS.at(-1)).map(({ item, skill, job, fourth }) => {
+    return MYTHICS.filter(({ fourth }) => !fourth || band === bands.at(-1)).map(({ item, skill, job, fourth }) => {
       const kit = KITS.third.find((k) => k.job === job)!;
       const reborn = game.job(game.jobIds[fourth?.toUpperCase() ?? `${job.toUpperCase()}_T`]);
       const bare: Build = { ...bareBuild(game, kit, band.maxLevel, ASSUMPTIONS.refine, bandStep(band)), job: reborn.id,

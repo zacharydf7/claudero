@@ -106,7 +106,8 @@ def band_rifts():
 def acts():
     """Each act's areas ([map, name], in the order of their bits in #A<act>Reached) and waypoint maps (in the order of
     their bits in #A<act>Waypoints), from the $@A<act> arrays its script (npc/custom/act<act>.txt) sets, and its Memory
-    Rift's maps, and which of those keep pre-renewal's monsters (deploy/maps.py's CLASSIC)."""
+    Rift's maps, and which of those keep pre-renewal's monsters (deploy/maps.py's CLASSIC). Act 6 has no rift: the pools
+    from 6 on are the bands'."""
     rifts = rift_pools()
     classic = {rift_name(act, i) for act, sources in RIFTS.items() for i, source in enumerate(sources)
                if source in CLASSIC}
@@ -118,8 +119,9 @@ def acts():
         def strings(name):
             return re.findall(r'"([^"]*)"', re.search(r'setarray \$@A%d%s\$,(.*?);' % (act, name), text, re.S)[1])
         areas = list(zip(strings('Maps'), strings('Names'), strict=True))
+        own = [] if act in BAND_RIFTS else rifts[act]
         entries.append({'act': act, 'areas': [list(area) for area in areas], 'waypoints': strings('WaypointMaps'),
-                        'rifts': rifts[act], 'classic': [rift for rift in rifts[act] if rift in classic]})
+                        'rifts': own, 'classic': [rift for rift in own if rift in classic]})
     return entries
 
 

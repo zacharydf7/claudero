@@ -302,6 +302,22 @@ Body:
     Script: |
       bonus bHPrecovRate, getstatus(SC_CAMP_LOAF, 1);
       bonus bSPrecovRate, getstatus(SC_CAMP_LOAF, 1);
+  - Status: Camp_Noodle
+    Icon: EFST_PUTTI_TAILS_NOODLES
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
+    Script: |
+      bonus2 bIgnoreResRaceRate, RC_All, getstatus(SC_CAMP_NOODLE, 1);
+      bonus2 bIgnoreMResRaceRate, RC_All, getstatus(SC_CAMP_NOODLE, 1);
+  - Status: Camp_Shell
+    Icon: EFST_DROCERA_HERB_STEAMED
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
+    Script: |
+      bonus bRes, getstatus(SC_CAMP_SHELL, 1);
+      bonus bMRes, getstatus(SC_CAMP_SHELL, 1);
   # The rules of the Allfather's Vault (npc/custom/allfathers_vault.txt), a bit for each relic. The Spear's (1) are here,
   # and the Hammer's, Ring's and Cloak's in battle_relic_damage: nothing misses, and everyone's armor counts 20% less.
   - Status: Relic_Rule
@@ -336,6 +352,52 @@ Body:
       NoClearance: true
       NoBanishingBuster: true
       RemoveOnMapWarp: true
+  # What an unfinished monster is once something has touched it (battle_first_touch in battle.cpp): hardened against
+  # weapons or magic, or soft against both.
+  - Status: Hard_Weapon
+    Icon: EFST_STEELBODY
+    CalcFlags:
+      Res: true
+    Opt3:
+      SteelBody: true
+    Flags:
+      BlEffect: true
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+    Fail:
+      Soft: true
+  - Status: Hard_Magic
+    Icon: EFST_ENERGYCOAT
+    CalcFlags:
+      Mres: true
+    Opt3:
+      EnergyCoat: true
+    Flags:
+      BlEffect: true
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+    Fail:
+      Soft: true
+  - Status: Soft
+    Icon: EFST_TWOHANDQUICKEN
+    CalcFlags:
+      Res: true
+      Mres: true
+    Opt3:
+      Quicken: true
+    Flags:
+      BlEffect: true
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+    Fail:
+      Hard_Weapon: true
+      Hard_Magic: true
   # Each Light only works in its own stance or Universe Stance, so it must not end them. db/re/status.yml marks its own
   # lists as incorrect: with them, Light of Moon ends the Lunar Stance that the moon kicks it strengthens need.
   - Status: Lightofmoon

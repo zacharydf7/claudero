@@ -2413,6 +2413,36 @@ QuestInfoList[95030] = {
 	Summary = "The Forge's Heart"
 }
 
+-- The Unmade (npc/custom/loose_roots.txt)
+QuestInfoList[90601] = {
+	Title = "Outward",
+	Description = {
+		"Nib in the Forge's Heart found a hole that leads out of the world. Talk to Embla in Selvage, the camp on the other side. Then go north over the bridge to the Loose Roots, and defeat 8 creatures that you touched first and 8 that something else did: a root snare, a handful of gravel, or a Halfhatch that bursts beside them. The count shows on your screen after each. Then go back to Embla."
+	},
+	Summary = "The Loose Roots"
+}
+QuestInfoList[90602] = {
+	Title = "What Nobody Finished: The Edge",
+	Description = {
+		"Three roots hold up Selvage, and nobody knows what they're tied to. Go to the end of each: in the northeast of the Loose Roots, in the west in a hollow off the path, and in the far southwest. They're marked on your map. Tying one takes 3 Loose Strands and 3 Bent Stitches. Then tell Embla in Selvage what you saw."
+	},
+	Summary = "The Loose Roots"
+}
+QuestInfoList[99001] = {
+	Title = "Something in Here",
+	Description = {
+		"The egg by the way into the Loose Roots is waiting for something to touch it, and it doesn't want that to be a sword. Bring it 10 Lengths of Fur, pick it up, and carry it to the place you like best of four: warm, humming, windy or cold. They're marked on your map while you carry it. After 10 knocks it rolls back to where it was. It does the same if you teleport, die or leave the map."
+	},
+	Summary = "The Loose Roots"
+}
+QuestInfoList[99005] = {
+	Title = "Wanted: Elites",
+	Description = {
+		"The Bounty Board in Selvage pays for elite monsters. Defeat 5 elites anywhere in the Unmade, then return to the Bounty Board. It posts a new bounty every day."
+	},
+	Summary = "The Unmade"
+}
+
 -- Act 2 (npc/custom/act2_quests.txt)
 QuestInfoList[90101] = {
 	Title = "The Embalmer",
@@ -3094,6 +3124,20 @@ QuestInfoList[97065] = {
 		"When the Valkyrie Queen fell, a burning piece of her forge came down in Act 1. Scout Ylva waits by the scorched trail in the northwest corner of Greenwood Road, the field outside Hunter's Rest. The trail leads to Emberfall, for third classes from level 105 to 112."
 	},
 	Summary = "Greenwood Road"
+}
+QuestInfoList[97066] = {
+	Title = "Where Next: The Unmade",
+	Description = {
+		"Nib has found a second hole in the Forge's Heart, and this one goes outside. Talk to her at the south end, near the way in. It leads to Selvage and the Unmade, for fourth classes from level 200 to 215."
+	},
+	Summary = "The Forge's Heart"
+}
+QuestInfoList[97067] = {
+	Title = "Outward: What Touches Them First",
+	Description = {
+		"Embla: \"It hardens against the first thing that touches it. RES is against weapons, MRES against magic. Everything out here has a little of both, about a sixth off your damage. Touch it first, and it's a third. If something that isn't you gets there first, it stays soft: no RES, no MRES, and you learn a bit more from it. There are three ways: root snares, gravel, and Halfhatches, when they pop.\""
+	},
+	Summary = "Selvage"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

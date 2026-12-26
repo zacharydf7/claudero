@@ -230,8 +230,8 @@ that level:
 - **Fine Tempering Stone:** 3 for +7 and 4 for +8.
 - **Flawless Tempering Stone:** 4 for +9.
 - **Divine Tempering Stone:** 5 for +10.
-- **Emberfall, Glassfall, Tidefall, Soulfall, Skyfall or Forgeheart Tempering Stone,** in any mix: 2 each for +11 to
-  +15, 4 each for +16 to +18, and 5 each for +19 and +20.
+- **Emberfall, Glassfall, Tidefall, Soulfall, Skyfall, Forgeheart or Selvage Tempering Stone,** in any mix: 2 each for
+  +11 to +15, 4 each for +16 to +18, and 5 each for +19 and +20.
 
 Up to +4 it always works, and the Artisan can take an item there in one go. After that the chances are:
 
@@ -246,12 +246,12 @@ A failure takes one level off, but never below +4. Use a **Warding Seal** on the
 instead. A lost level is expensive to win back past +10, so keep a seal ready for every try there.
 
 The Refiners and the Artisan trade Shard Dust for stones, at 8, 15, 25, 40 and 60 dust from Rough to Divine and 120 for
-Emberfall, Glassfall, Tidefall, Soulfall, Skyfall and Forgeheart stones, and for Warding Seals at 150 dust. They buy
-your spares for half that, rounded down. The Crafting page's Trade tab makes both trades too.
+Emberfall, Glassfall, Tidefall, Soulfall, Skyfall, Forgeheart and Selvage stones, and for Warding Seals at 150 dust.
+They buy your spares for half that, rounded down. The Crafting page's Trade tab makes both trades too.
 
-Once you've outgrown one of those six areas, they also sell its stones for 12 Marks each: Emberfall's from level 110,
-Glassfall's from 124, Tidefall's from 139, Soulfall's from 161, Skyfall's from 186 and the Forge's Heart's from 201. The
-Crafting page's Marks tab sells them too.
+Once you've outgrown one of those seven areas, they also sell its stones for 12 Marks each: Emberfall's from level 110,
+Glassfall's from 124, Tidefall's from 139, Soulfall's from 161, Skyfall's from 186, the Forge's Heart's from 201 and
+Selvage's from 216. The Crafting page's Marks tab sells them too.
 
 On a unique or mythic, each level up to +10 also raises all the item's bonuses by 10%, so +10 doubles them. Each level
 past +10 raises its own bonuses by another 5%, up to two and a half times at +20, but its rolled bonuses stop growing.
@@ -264,8 +264,8 @@ A +20 item gives whoever wears it a golden aura. `@aura` hides it or shows it ag
 ## Re-forging gear
 
 **Re-forge gear into a new area** takes a piece you're wearing into Emberfall, then Glassfall, Tidefall, Soulfall,
-Skyfall and the Forge's Heart, so the gear you've built up stays good there. It always works, and the piece keeps its
-refine level, cards and bonuses. The [Crafting page](/crafting) shows every new value before you pay.
+Skyfall, the Forge's Heart and the Unmade, so the gear you've built up stays good there. It always works, and the piece
+keeps its refine level, cards and bonuses. The [Crafting page](/crafting) shows every new value before you pay.
 
 It starts once you've beaten the Valkyrie Queen in Act 5:
 
@@ -275,8 +275,9 @@ It starts once you've beaten the Valkyrie Queen in Act 5:
 - **Soulfall, from level 140:** +40% base ATK, MATK and DEF.
 - **Skyfall, from level 160:** +50% base ATK, MATK and DEF.
 - **The Forge's Heart, from level 185:** +60% base ATK, MATK and DEF.
+- **The Unmade, from level 200:** +70% base ATK, MATK and DEF. The Artisan calls this step Selvage.
 
-In the game, a re-forged piece's badge shows its area, but the last two have no badge. Those pieces keep Soulfall's, and
+In the game, a re-forged piece's badge shows its area, but the last three have no badge. Those pieces keep Soulfall's, and
 the Artisan and this site tell you which ones they are.
 
 Each step replaces the one before, and wearing the piece then takes that level.
@@ -290,10 +291,11 @@ Each step replaces the one before, and wearing the piece then takes that level.
 - **Random bonuses** move up to the new area's range and keep their place in it: a bonus that was near the top stays
   near the top. Shards you use on the piece afterward roll in the new range too.
 - **Celestial uniques** start out as Emberfall gear, so their first re-forge is to Glassfall. Their own bonuses go up by
-  5% there and by 5% more in each area after that, up to 25% at the Forge's Heart, on top of refining, and fused bonuses
-  move up like random ones.
+  5% there and by 5% more in each area after that, up to 30% in the Unmade, on top of refining, and fused bonuses move up
+  like random ones.
 - **Empyrean uniques** start out as Skyfall gear, so their first re-forge is to the Forge's Heart. It adds 10% to their
-  base ATK, MATK and DEF and 5% to their own bonuses.
+  base ATK, MATK and DEF and 5% to their own bonuses, and the next one, to the Unmade, adds the
+  same again.
 - **Forest Hunter's Recurve, Vesper's Shroud and Agathe's Rosary** are the only uniques from the acts that re-forge,
   because their skills are still among a third class's best. Their bonuses go up by 10% in Emberfall, and by 5% more in
   each area after it.

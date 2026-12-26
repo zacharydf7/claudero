@@ -1,5 +1,5 @@
 import { html, raw } from "hono/html";
-import { questStatus, type ActQuest, type ActRespawn, type ActsData, type QuestStatus } from "./acts.ts";
+import { actName, questStatus, type ActQuest, type ActRespawn, type ActsData, type QuestStatus } from "./acts.ts";
 import type { Database } from "./database.ts";
 import { itemLink, monsterLink } from "./databaseViews.ts";
 import { bitCount } from "./journal.ts";
@@ -104,7 +104,7 @@ function respawnCard(data: ActsData, view: ActsView, database: Database) {
   return html`<section class="card"><h2>Respawns</h2>
     <nav class="journal-filters" aria-label="Respawns">${[false, true].map((all) => html`<a href="${actsHref(view.act,
       charId, all)}"${all === view.allActs ? raw(' class="here" aria-current="page"') : ""}>${all ? "All acts"
-      : `Act ${view.act}`}</a>`)}</nav>
+      : actName(view.act)}</a>`)}</nav>
     <table class="data"><thead><tr>${view.allActs ? html`<th>Act</th>` : ""}<th>Monster</th><th>Where</th>
       <th>Comes back in</th><th>Now</th></tr></thead><tbody>
       ${acts.flatMap((a) => listedRespawns(a.respawns, database).map((spawn) => respawnRow(view.allActs ? a.act : null,
@@ -127,9 +127,9 @@ export function actsPage(data: ActsData, database: Database, view: ActsView) {
   };
   return html`<style>${raw(JOURNAL_STYLE)}</style>
     <nav class="tabs" aria-label="Act">${data.acts.map((a) => html`<a href="${actsHref(a.act, charId,
-      view.allActs)}"${a.act === view.act ? raw(' class="here" aria-current="page"') : ""}>Act ${a.act}</a>`)}</nav>
+      view.allActs)}"${a.act === view.act ? raw(' class="here" aria-current="page"') : ""}>${actName(a.act)}</a>`)}</nav>
     <section class="card">
-      <h2>Act ${view.act}${area ? `: ${area.areas[0][1]}` : ""}</h2>
+      <h2>${actName(view.act)}${area ? `: ${area.areas[0][1]}` : ""}</h2>
       ${view.characters.length ? html`<nav class="journal-filters" aria-label="Character">${view.characters.map((ch) =>
         html`<a href="${actsHref(view.act, ch.charId, view.allActs)}"${ch.charId === charId
           ? raw(' class="here" aria-current="page"') : ""}>${ch.name}</a>`)}</nav>`

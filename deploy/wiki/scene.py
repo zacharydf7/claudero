@@ -109,8 +109,9 @@ class Model:
         bottom = max(p[1] for p in points)
         for node, ps in placed:
             ps = [(p[0] - middle[0], p[1] - bottom, p[2] - middle[1]) for p in ps]
-            self.faces += [(self.textures[node['textures'][texture]], both, [ps[i] for i in at],
-                            [node['uvs'][i] for i in uv]) for at, uv, texture, both in node['faces']]
+            # The side of a face that shows is the one its corners go around the other way from an .rsm2's.
+            self.faces += [(self.textures[node['textures'][texture]], both, [ps[i] for i in at[::-1]],
+                            [node['uvs'][i] for i in uv[::-1]]) for at, uv, texture, both in node['faces']]
 
     def newer(self, r, minor):
         """An .rsm2's faces. Its nodes hold their place in the whole model, so its tree doesn't matter while it stands

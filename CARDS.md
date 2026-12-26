@@ -1077,6 +1077,13 @@ Skyfall, Act 5's areas for third classes (#236), has cards a step above Soulfall
 | Coalpaw | The Forge's Heart | Footgear | Movement speed +4%; AGI +4; Max HP +3% |
 | Walking Crucible | The Forge's Heart | Shield | DEF +15; Damage taken from Fire attacks -12%; Resistance to Burning +50% |
 | The Last Order | The Forge's Heart | Headgear | ATK +4%; MATK +4%; After-cast delay -5% |
+| Halfhatch | The Loose Roots | Garment | FLEE +15; Damage taken from Neutral attacks -5%; Max HP +4% |
+| Overlong | The Loose Roots | Footgear | Max HP +10%; AGI +5 |
+| Lonesocket | The Loose Roots | Weapon | Ignores 10% of RES; ATK +20 |
+| Wrongleg | The Loose Roots | Accessory | Ignores 8% of MRES; MATK +20 |
+| Root Cutter | The Loose Roots | Armor | RES +25; MRES +25; Max HP +6% |
+| Root Knotter | The Loose Roots | Shield | Damage taken from ranged attacks -10%; VIT +6 |
+| Stitchbeak | The Loose Roots | Headgear | ATK +5%; MATK +5%; Ignores 6% of RES; Ignores 6% of MRES |
 
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 
@@ -1151,6 +1158,7 @@ cards and the bonus.
 | Assembled | The Unlit Forge | Nameless Blade, Nameless Hammer, Nameless Shield | Max HP +5%, damage against Demi-Human monsters +8%, 3% chance to stun with physical attacks |
 | Drinking Song | The Restless Hall | Slain Templar, Slain Piper, Slain Warlock | Variable cast time -8%, Max SP +8%, after-cast delay -4% |
 | Hot Metal | The Forge's Heart | Misforged Reaver, Misforged Maw, Walking Crucible | Damage taken from Fire attacks -15%; while you burn, ATK and MATK +5% |
+| Unpicked | The Loose Roots | Lonesocket, Wrongleg, Root Knotter | Ignores 5% of RES and MRES; after-cast delay -4% |
 
 ## Next
 

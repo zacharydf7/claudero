@@ -52,7 +52,7 @@ class TrainingGroundsTest(unittest.TestCase):
             artisans.update({camp: (int(x), int(y)) for camp, x, y in re.findall(
                 r'^(a\d_camp),(\d+),(\d+),\d\t(?:script|duplicate\(\w+\))\tArtisan#', path.read_text(encoding='utf-8'), re.M)})
         masters = re.findall(r'^(a\d_camp),(\d+),(\d+),\d\tduplicate\(Drill Master\)', SCRIPT, re.M)
-        self.assertEqual(5, len(masters))
+        self.assertEqual(6, len(masters))
         for camp, x, y in masters:
             steps = walk_steps(camp, (int(x), int(y))).get(artisans[camp])
             self.assertIsNotNone(steps, camp)
@@ -76,7 +76,7 @@ class TrainingGroundsTest(unittest.TestCase):
                 take = areas.needs(mob, uses[mob_id])[1]
                 if take and not mob.get('MvpExp'):
                     bands[(mob['Level'] - 1) // 10] += [(mob['Hp'], take / areas.SURVIVE_SECONDS)] * n
-        self.assertEqual(20, len(bands))
+        self.assertEqual(21, len(bands))
         for band, found in bands.items():
             for name, values in zip(('Hp', 'Dps'), zip(*found)):
                 ratio = median(typical(name)[band * 10:band * 10 + 10]) / median(values)

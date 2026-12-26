@@ -40,7 +40,7 @@ OnInit:
 	// By bit in #StarGot_<map>. The sixth is $@StarPaid's, so it has no star.
 	setarray $@StarStar$, "Hunter", "Elite Slayer", "Explorer", "Bestiary", "Conqueror", "", "Chronicler";
 	setarray $@StarRegionName$[1], "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie", "Emberfall", "Glassfall",
-		"Tidefall", "Soulfall", "Skyfall", "The Forge's Heart";
+		"Tidefall", "Soulfall", "Skyfall", "The Forge's Heart", "The Unmade";
 	$@StarElites = 10;		// elite kills for the Elite Slayer star
 	$@StarBestiary = 50;	// bestiary kills of each monster for the Bestiary star
 	$@StarPaid = 1 << 5;	// in #StarGot_<map>: the map's mastery has paid out
@@ -568,9 +568,9 @@ function	script	F_StarLoot	{
 	.@level = getmonsterinfo(.@mobs[rand(getarraysize(.@mobs))], MOB_LV);
 	if (.@tier == 1)
 		getitem (.@level < 30 ? 60010 : 60011), 3;	// Health Potions
-	// The act's Tempering Stone (refiner.txt's .Stones; none for Lutie's or Emberfall's maps, past Act 5) and Shard
-	// Dust.
-	.@stone = getelementofarray(getvariableofnpc(.Stones, "Refiner#camp"), $@StarRegion[.@i] - 1);
+	// The region's Tempering Stone (refiner.txt's .Stones, which has none for Lutie, region 6) and Shard Dust
+	.@region = $@StarRegion[.@i];
+	.@stone = getelementofarray(getvariableofnpc(.Stones, "Refiner#camp"), .@region - (.@region > 6 ? 2 : 1));
 	setarray .@stones, 0, rand(2), 1, 2;
 	setarray .@dust, 0, rand(5, 10), rand(10, 20), rand(20, 40);
 	if (.@stone && .@stones[.@tier])

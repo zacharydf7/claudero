@@ -21,7 +21,9 @@ a4_soul03.rsw is nameless_n.rsw with low amber light, a4_crypt01.rsw is nif_dun0
 a4_crypt02.rsw is nif_dun02.rsw in cold gray light.
 a5_isles.rsw is gld2_ald.rsw without its 73 bridge models, a5_isles.gnd is gld2_ald.gnd without the nine ground tiles that
 joined islands beside two bridges, and a5_isles.gat is gld2_ald.gat with every cell that has no ground under it closed.
-a5_vault02.rsw is herosria.rsw with a chair at the summit. The minimaps of a5_isles and a5_coil are drawn from their ground's textures.
+a5_vault02.rsw is herosria.rsw with a chair at the summit.
+a6_camp is a map of our own, built from official tiles and models with their textures and tinted models in texture/hubs and
+model/hubs, all named in its files. The minimaps of a5_isles and a5_coil are drawn from their ground's textures.
 """
 import struct
 import zlib
@@ -410,6 +412,14 @@ CLONES += [
 # The Training Grounds (npc/custom/training_grounds.txt, #188), last for the same reason. It keeps its own music.
 CLONES += [
     ("drill_yard", "tra_fild", "Training Grounds", None),
+]
+
+# The Unmade (levels 200 to 215, #276), past the hole in the Forge's Heart: the Loose Roots (npc/custom/loose_roots.txt),
+# and Selvage, its camp, which has its own ground and takes only its sky and music from the Unknown Ruins. Last for the same
+# reason. They keep their own music.
+CLONES += [
+    ("a6_roots", "jor_root1", "The Loose Roots", None),
+    ("a6_camp", "uknw_ruin", "Selvage", None),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

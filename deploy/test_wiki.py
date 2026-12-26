@@ -129,6 +129,19 @@ class SceneTests(unittest.TestCase):
             [(texture, both, points, uvs)] = scene.Model(data).faces
             self.assertEqual((texture, both, points[2], uvs[0][-2:]), ('bark.bmp', 1, (5, -40, 0), (.5, .25)))
 
+    def test_model_should_turn_its_corners_around_when_given_an_older_one(self):
+        # A deck, from above: one face with only its upper side to show.
+        name = lambda text: text.ljust(40, b'\0')
+        data = b'GRSM' + struct.pack('<2B2iB', 1, 4, 0, 0, 255) + bytes(16)
+        data += struct.pack('<i', 1) + name(b'deck.bmp') + name(b'deck') + struct.pack('<i', 1) + name(b'deck') + name(b'')
+        data += struct.pack('<2i', 1, 0) + struct.pack('<9f', 1, 0, 0, 0, 1, 0, 0, 0, 1) + bytes(24)
+        data += struct.pack('<4f3f', 0, 0, 1, 0, 1, 1, 1)
+        data += struct.pack('<i9f', 3, -5, 0, -5, 5, 0, -5, 5, 0, 5)
+        data += struct.pack('<i', 3) + b''.join(struct.pack('<4B2f', 0, 0, 0, 0, u, v) for u, v in ((0, 1), (1, 1), (1, 0)))
+        data += struct.pack('<i8H2i', 1, 0, 1, 2, 0, 1, 2, 0, 0, 0, 0) + struct.pack('<i', 0)
+        [(_, both, points, uvs)] = scene.Model(data).faces
+        self.assertEqual((both, points, uvs), (0, [(5, 0, 5), (5, 0, -5), (-5, 0, -5)], [(1, 0), (1, 1), (0, 1)]))
+
     def test_world_should_find_its_models_when_given_each_version(self):
         for minor, build, extra in ((1, 0, 0), (5, 271, 0), (6, 197, 1), (7, 227, 5)):
             data = b'GRSW' + struct.pack('<2B', 2, minor) + (struct.pack('<i', build) if minor >= 5 else b'')

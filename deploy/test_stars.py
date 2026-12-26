@@ -31,7 +31,7 @@ class StarTests(unittest.TestCase):
             self.assertEqual({stars.FLOOR.sub('', name) for name in maps}, {place}, self.TITLES[quest])
 
     def test_quests_should_leave_out_features_and_classes_when_an_act_has_them(self):
-        self.assertFalse({quest for quest in self.TITLES if quest >= 98000 or quest in stars.NOT_CHRONICLED})
+        self.assertFalse({quest for quest in self.TITLES if 98000 <= quest < 99000 or quest in stars.NOT_CHRONICLED})
 
     def test_maps_should_have_quests_when_they_are_not_known_to_have_none(self):
         none = {stars.FLOOR.sub('', row['name']) for row in self.DATA['maps'] if not row['quests']}

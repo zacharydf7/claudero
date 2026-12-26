@@ -93,6 +93,7 @@ AREAS = [
     (3, 'The Sinkmire', 'Bogtreader', ['a3_fild07'], ('subrace', 'Fish', 4)),
     (3, 'The Sunken Archive', 'Lorekeeper', ['a3_lib'], ('subele', 'Ghost', 4)),
     (3, 'The Shipgraveyard', 'Wreckwalker', ['a3_wreck'], ('subele', 'Water', 4)),
+    (12, 'The Loose Roots', 'Loose End', ['a6_roots'], ('atk', None, 5)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.
@@ -106,8 +107,8 @@ ACTS = [
 
 # The headings after the acts, for area sets that belong to no act (numbered on from the last act in AREAS), so their
 # sets don't hold back an act's title and bonus: Emberfall (#164), the Glassfall (#191), the Tidefall (#205),
-# Soulfall (#205), Skyfall (#236) and the Forge's Heart (#237) open only after Act 5.
-GROUPS = ['Emberfall', 'Glassfall', 'Tidefall', 'Soulfall', 'Skyfall', "The Forge's Heart"]
+# Soulfall (#205), Skyfall (#236), the Forge's Heart (#237) and the Unmade (#276) open only after Act 5.
+GROUPS = ['Emberfall', 'Glassfall', 'Tidefall', 'Soulfall', 'Skyfall', "The Forge's Heart", 'The Unmade']
 
 RACES = {'Insect': 'Insects', 'Plant': 'Plants', 'Brute': 'Brutes', 'Fish': 'Fish', 'DemiHuman': 'Demi-Humans',
          'Undead': 'the Undead', 'Demon': 'Demons', 'Formless': 'Formless', 'Dragon': 'Dragons', 'Angel': 'Angels'}

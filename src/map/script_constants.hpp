@@ -2044,6 +2044,11 @@
 	export_constant(SC_CAMP_LOAF);
 	export_constant(SC_RELIC_RULE);
 	export_constant(SC_FORGE_BREAK);
+	export_constant(SC_HARD_WEAPON);
+	export_constant(SC_HARD_MAGIC);
+	export_constant(SC_SOFT);
+	export_constant(SC_CAMP_NOODLE);
+	export_constant(SC_CAMP_SHELL);
 
 /// Do not modify code below this, until the end of the API hook, since it will be automatically generated again
 /// @APIHOOK_START(EFST_CONST)
@@ -4108,6 +4113,7 @@
 	export_constant(UMOB_TOPTAKEN);
 	export_constant(UMOB_HITSDEALT);
 	export_constant(UMOB_TOPDEALT);
+	export_constant(UMOB_TOUCH);
 
 	/* unit control - homunculus */
 	export_constant(UHOM_SIZE);

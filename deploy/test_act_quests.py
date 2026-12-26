@@ -1,9 +1,13 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
+import importlib.util
 import re
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+_spec = importlib.util.spec_from_file_location('acts_build', ROOT / 'deploy/acts/build.py')
+acts_build = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(acts_build)
 
 
 def table(name):
@@ -19,8 +23,8 @@ class ActQuestTests(unittest.TestCase):
 
     def test_act_progress_should_count_every_main_quest_when_given_quest_db(self):
         for act, count in enumerate(table('Main'), 1):
-            first = 90000 + (act - 1) * 100
-            self.assertEqual({i for i in self.ids if first < i < first + 100}, set(range(first + 1, first + count + 1)))
+            ids = acts_build.main_ids(act)
+            self.assertEqual({i for i in self.ids if i in ids}, set(ids[:count]))
 
     def test_quest_variables_should_belong_to_one_script_when_given_custom_scripts(self):
         # A1Pilgrim, A4Open, A3Buyer and A3Done carry a character from one script's part of a quest to the other's, and
@@ -35,10 +39,12 @@ class ActQuestTests(unittest.TestCase):
         self.assertEqual({name for name, files in scripts.items() if len(files) > 1}, shared)
 
     def test_act_progress_should_count_every_side_quest_when_given_quest_db(self):
+        gaps = {6: 3}    # .Gap: the side quests an act's later maps will bring, below the bounty's number
         for act, count in enumerate(table('Side'), 1):
-            first = (90 + act) * 1000
-            self.assertEqual({i for i in self.ids if first < i < first + 1000},
-                             set(range(first + 1, first + count + 1)))
+            ids = acts_build.side_ids(act)
+            found = sorted(i for i in self.ids if i in ids)
+            self.assertEqual(len(found), count)
+            self.assertEqual(found[-1], ids[count + gaps.get(act, 0) - 1])
 
 
 if __name__ == '__main__':

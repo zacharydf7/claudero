@@ -153,6 +153,8 @@ OnInit:
 	setarray .Cost31646, 60580, 20;	// Piecework
 	setarray .Cost31655, 60581, 25;	// The Third Bench
 	setarray .Cost31674, 60583, 25;	// The Last Order
+	// The Loose Roots (a6_roots): Soft Shell
+	setarray .Cost31765, 60722, 25;	// Stitchbeak
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

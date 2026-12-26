@@ -53,6 +53,12 @@ OnTalk:
 		.@mark$ = checkquest(.Quest + .@i) >= 0 ? ", tracked" : F_CraftMark(.Hats[.@i]);
 		.@menu$ += getitemname(.Hats[.@i]) + .@mark$ + ":";
 	}
+	if (!.@n) {
+		mes "[Hatter]";
+		mes "Nothing of my own from out here yet. I'm still waiting to see what blows in. The other camps' hats are " +
+			"back in the other camps.";
+		close;
+	}
 	.@i = select(.@menu$ + "Never mind") - 1;
 	if (.@i == .@n)
 		close;
@@ -397,3 +403,4 @@ a2_camp,346,204,4	duplicate(Hatter)	Hatter#a2	2_M_DYEINGER
 a3_camp,158,92,4	duplicate(Hatter)	Hatter#a3	2_M_DYEINGER
 a4_camp,204,201,4	duplicate(Hatter)	Hatter#a4	2_M_DYEINGER
 a5_camp,105,129,2	duplicate(Hatter)	Hatter#a5	2_M_DYEINGER
+a6_camp,104,71,2	duplicate(Hatter)	Hatter#a6	2_M_DYEINGER

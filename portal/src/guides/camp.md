@@ -67,6 +67,12 @@ that place's drops, at 400,000 zeny each:
   Frayed Banner.
 - **Hearth loaf:** natural HP and SP recovery +100%, even while you walk. Takes 5 Casting Sand and 5 Mead Dregs.
 
+The cook in [Selvage](/guide/unmade) has Act 5's menu, and two dishes from the Loose Roots' drops, at 500,000 zeny each:
+
+- **Unpicked noodles:** your attacks and magic ignore 10% of every monster's RES and MRES. Takes 5 Loose Strand and 5
+  Bent Stitch.
+- **Soft-shell soup:** +60 RES and MRES of your own. Takes 5 Soft Shell and 5 Length of Fur.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.

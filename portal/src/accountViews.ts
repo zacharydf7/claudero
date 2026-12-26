@@ -1,4 +1,5 @@
 import { html, raw } from "hono/html";
+import { actName } from "./acts.ts";
 import { type AffixFamily, gearStepName } from "./crafting.ts";
 import type { Database } from "./database.ts";
 import { facts, itemIcon, itemLink } from "./databaseViews.ts";
@@ -51,7 +52,7 @@ function progressCard(progress: AccountProgress, database: Database, now: number
     const act = database.acts.find((a) => a.act === p.act);
     if (!act) return [];
     const found = act.areas.filter((_, i) => p.reached & (1 << i)).map(([, name]) => name);
-    return [html`<li><strong>Act ${p.act}:</strong> ${found.length} of ${act.areas.length} areas found,
+    return [html`<li><strong>${actName(p.act)}:</strong> ${found.length} of ${act.areas.length} areas found,
       ${bitCount(p.waypoints)} of ${act.waypoints.length} waypoints.
       <span class="muted">${found.join(", ")}</span></li>`];
   });

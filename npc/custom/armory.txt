@@ -567,4 +567,5 @@ a2_camp,326,206,6	duplicate(ArmoryDoor)	Armory#a2	4_M_JOB_HUNTER
 a3_camp,128,86,6	duplicate(ArmoryDoor)	Armory#a3	4_M_JOB_HUNTER
 a4_camp,180,188,6	duplicate(ArmoryDoor)	Armory#a4	4_M_JOB_HUNTER
 a5_camp,87,129,6	duplicate(ArmoryDoor)	Armory#a5	4_M_JOB_HUNTER
+a6_camp,97,91,3	duplicate(ArmoryDoor)	Armory#a6	4_M_JOB_HUNTER
 market,158,95,2	duplicate(ArmoryDoor)	Armory#mk	4_M_JOB_HUNTER

@@ -33,6 +33,7 @@ a2_camp,325,220,5	duplicate(Legacy Keeper)	Legacy Keeper#a2	4_M_OLDFRIAR
 a3_camp,132,98,4	duplicate(Legacy Keeper)	Legacy Keeper#a3	4_M_OLDFRIAR
 a4_camp,180,200,5	duplicate(Legacy Keeper)	Legacy Keeper#a4	4_M_OLDFRIAR
 a5_camp,84,143,6	duplicate(Legacy Keeper)	Legacy Keeper#a5	4_M_OLDFRIAR
+a6_camp,57,85,5	duplicate(Legacy Keeper)	Legacy Keeper#a6	4_M_OLDFRIAR
 
 -	script	Legacy	-1,{
 	end;

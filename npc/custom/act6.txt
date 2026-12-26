@@ -1,0 +1,163 @@
+//===== The Unmade ===========================================
+//= The region for fourth classes (levels 200 to 215, #276): what the Allfather started and never finished, beside the
+//= world. The hole in the Forge's Heart (forges_heart.txt) leads to its hub, Selvage. Here are the hub's services, the
+//= warps, waypoints and spawns; the maps' own scripts are in loose_roots.txt.
+//============================================================
+a6_camp	mapflag	town
+a6_camp	mapflag	autotrade
+a6_camp	mapflag	nobranch
+a6_camp	mapflag	loadevent
+a6_roots	mapflag	loadevent
+
+//===== The Loose Roots ======================================
+// Levels 200 to 205: three bundles of root over nothing, between the ledge you come in on and the one where Stitchbeak
+// nests. Halfhatches and Overlongs are everywhere; Lonesockets on the northern and middle roots; Wronglegs on the two
+// ledges in the north and east; Cutters on the southern roots; and one Knotter to a screen. Nothing spawns where you
+// arrive, or in the nest.
+a6_roots,40,254,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,69,189,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,86,247,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,133,256,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,227,203,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,227,264,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,156,196,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,195,160,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,60,136,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,128,141,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,211,118,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,142,82,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,227,47,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,80,79,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,81,28,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,76,55,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,28,72,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,44,15,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,230,219,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,236,43,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,228,131,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,57,205,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,36,260,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,83,252,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,224,199,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,90,220,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,157,237,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,65,136,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,227,176,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,146,152,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,178,54,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,80,79,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,133,107,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,81,28,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,40,62,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,44,15,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,239,53,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,232,265,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,252,159,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,174,248,5,5	monster	Lonesocket	31761,2,5000,3000
+a6_roots,90,220,5,5	monster	Lonesocket	31761,2,5000,3000
+a6_roots,212,180,5,5	monster	Lonesocket	31761,2,5000,3000
+a6_roots,227,233,5,5	monster	Lonesocket	31761,2,5000,3000
+a6_roots,156,196,5,5	monster	Lonesocket	31761,2,5000,3000
+a6_roots,91,265,5,5	monster	Lonesocket	31761,2,5000,3000
+a6_roots,123,128,5,5	monster	Lonesocket	31761,2,5000,3000
+a6_roots,227,176,5,5	monster	Lonesocket	31761,2,5000,3000
+a6_roots,60,136,5,5	monster	Lonesocket	31761,2,5000,3000
+a6_roots,211,118,5,5	monster	Lonesocket	31761,2,5000,3000
+a6_roots,179,166,5,5	monster	Lonesocket	31761,2,5000,3000
+a6_roots,170,121,5,5	monster	Lonesocket	31761,2,5000,3000
+a6_roots,36,219,5,5	monster	Wrongleg	31762,2,5000,3000
+a6_roots,89,221,5,5	monster	Wrongleg	31762,2,5000,3000
+a6_roots,36,260,5,5	monster	Wrongleg	31762,2,5000,3000
+a6_roots,74,259,5,5	monster	Wrongleg	31762,2,5000,3000
+a6_roots,231,135,5,5	monster	Wrongleg	31762,3,5000,3000
+a6_roots,232,265,5,5	monster	Wrongleg	31762,3,5000,3000
+a6_roots,236,43,5,5	monster	Wrongleg	31762,3,5000,3000
+a6_roots,228,200,5,5	monster	Wrongleg	31762,3,5000,3000
+a6_roots,274,217,5,5	monster	Wrongleg	31762,3,5000,3000
+a6_roots,248,86,5,5	monster	Wrongleg	31762,3,5000,3000
+a6_roots,272,163,5,5	monster	Wrongleg	31762,3,5000,3000
+a6_roots,99,66,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,227,47,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,163,81,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,122,107,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,137,43,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,81,28,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,204,84,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,169,49,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,47,67,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,44,15,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,79,31,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,144,126,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,60,136,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,227,176,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,159,224,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,90,220,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,227,203,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,227,264,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,116,111,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,211,118,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,60,136,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,81,28,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,226,47,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,146,46,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,161,91,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,99,70,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,45,82,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,43,18,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,266,146,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,278,249,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,267,209,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,253,186,0,0	boss_monster	Stitchbeak	31765,1,3600000
+
+//===== Areas ================================================
+// The Unmade's areas and waypoints, for the area banners and waypoints in acts.txt, where it's act 6.
+-	script	The Unmade	-1,{
+	end;
+
+OnInit:
+	setarray $@A6Maps$, "a6_camp", "a6_roots";
+	setarray $@A6Names$, "Selvage", "The Loose Roots";
+	setarray $@A6MinLevel, 0, 200;
+	setarray $@A6MaxLevel, 0, 205;
+	// Every area opens for a character with Outward (forges_heart.txt).
+	setarray $@A6Unlock, 0, 90601;
+	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots";
+	setarray $@A6WaypointX, 80, 63;
+	setarray $@A6WaypointY, 74, 284;
+	end;
+}
+
+//===== Waypoints ============================================
+// The name after # is 500 plus the waypoint's bit in #A6Waypoints.
+a6_camp,80,78,4	duplicate(Waypoint)	Waypoint#500	1_JOURNEY_STONE_F,3,3
+a6_roots,66,284,4	duplicate(Waypoint)	Waypoint#501	1_JOURNEY_STONE_D,3,3
+
+//===== Warps ================================================
+// South, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots.
+a6_camp,80,27,0	warp	a6_camp_heart	3,1,a5_heart,168,21
+a6_camp,80,137,0	warp	a6_camp_roots	3,1,a6_roots,60,286
+a6_roots,60,293,0	warp	a6_roots_camp	2,1,a6_camp,80,131
+
+//===== Selvage ==============================================
+// A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine in
+// the middle, and around the ring, clockwise from the north, the boards, the market, the workshop, travel, expeditions,
+// training and the keepers. More people come as the story goes on (loose_roots.txt).
+a6_camp,75,81,4	script	Kafra Employee::kaf_a6_camp	112,{
+	cutin "kafra_06", 2;
+	callfunc "F_KafSet";
+	mes "[Kafra Employee]";
+	mes "Welcome to Selvage! They told me it was a transfer to the coast.";
+	mes "The Kafra Services are always here to support you. Even here. How can I help?";
+	callfunc "F_Kafra", 5, 11, 0, 40, 800;
+	savepoint "a6_camp", 80, 74, 1, 1;
+	callfunc "F_KafEnd", 0, 1, "at Selvage";
+}
+a6_camp,85,81,4	duplicate(Healer)	Healer#a6	909
+a6_camp,76,98,4	duplicate(BountyBoard)	Bounty Board#a6	2_BULLETIN_BOARD
+a6_camp,94,94,3	duplicate(Tool Dealer#camp)	Tool Dealer#a6	53
+a6_camp,104,67,2	duplicate(Gambler#camp)	Gambler#a6	4_M_ROGUE
+a6_camp,101,63,1	duplicate(Hire Master#camp)	Hire Master#a6	105
+a6_camp,98,60,1	duplicate(Caravan Master)	Caravan Master#a6	4_M_DESERT
+a6_camp,56,73,6	duplicate(Mastery Keeper)	Mastery Keeper#a6	4_M_SAGE_A
+a6_camp,56,77,6	duplicate(Job Master)	Job Master#a6	123
+a6_camp,60,88,5	duplicate(Collector)	Collector#a6	4_M_EINOLD

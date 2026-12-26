@@ -235,6 +235,13 @@ away, once in its life, and runs the OnNPCSlideEvent labels.
 
 ---------------------------------------
 
+Unfinished: Whether the first thing that touches the monster decides what it hardens against (custom): 200 more RES
+after a player's weapon, 200 more MRES after their magic. Anything else, or SC_SOFT from a script, leaves it without
+either, and it gives 20% more EXP. A boss hardens every 15 seconds, against whichever has hurt it more since the last
+time.
+
+---------------------------------------
+
 GroupId: Group ID applied on the monster. It will only work on mobs if battle_config.show_mob_info is not enabled.
 
 ---------------------------------------

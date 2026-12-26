@@ -26257,6 +26257,339 @@ Body:
     AegisName: SOLLITH
     Name: Sollith
     Level: 199
+  # The Loose Roots' (npc/custom/loose_roots.txt, #276), level 200 to 205: six kinds of creature that nobody finished, and
+  # Stitchbeak. The first thing that touches one decides what it hardens against (Unfinished in doc/mob_db.txt).
+  - Id: 31759
+    AegisName: A6_HALFHATCH
+    Name: Halfhatch
+    Level: 200
+    Hp: 2400000
+    BaseExp: 120000
+    JobExp: 154800
+    Attack: 4450
+    Attack2: 480
+    Defense: 570
+    MagicDefense: 10
+    Resistance: 100
+    MagicResistance: 100
+    Str: 222
+    Agi: 220
+    Vit: 132
+    Int: 84
+    Dex: 262
+    Luk: 102
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Soft_Shell
+        Rate: 3000
+      - Item: Halfhatch_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31760
+    AegisName: A6_OVERLONG
+    Name: Overlong
+    Level: 201
+    Hp: 3950000
+    BaseExp: 185000
+    JobExp: 238650
+    Attack: 5000
+    Attack2: 490
+    Defense: 600
+    MagicDefense: 12
+    Resistance: 100
+    MagicResistance: 100
+    Str: 222
+    Agi: 227
+    Vit: 132
+    Int: 84
+    Dex: 267
+    Luk: 102
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 130
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Length_Of_Fur
+        Rate: 3000
+      - Item: Overlong_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31761
+    AegisName: A6_LONESOCKET
+    Name: Lonesocket
+    Level: 202
+    Hp: 4200000
+    BaseExp: 195000
+    JobExp: 251550
+    Attack: 4900
+    Attack2: 460
+    Defense: 630
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 206
+    Agi: 206
+    Vit: 130
+    Int: 95
+    Dex: 258
+    Luk: 95
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Loose_Strand
+        Rate: 3000
+      - Item: Lonesocket_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31762
+    AegisName: A6_WRONGLEG
+    Name: Wrongleg
+    Level: 203
+    Hp: 4150000
+    BaseExp: 195000
+    JobExp: 251550
+    Attack: 4850
+    Attack2: 470
+    Defense: 610
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 206
+    Agi: 209
+    Vit: 130
+    Int: 95
+    Dex: 259
+    Luk: 95
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Loose_Strand
+        Rate: 3000
+      - Item: Wrongleg_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31763
+    AegisName: A6_ROOT_CUTTER
+    Name: Root Cutter
+    Level: 204
+    Hp: 5200000
+    BaseExp: 255000
+    JobExp: 328950
+    Attack: 5300
+    Attack2: 400
+    Defense: 720
+    MagicDefense: 8
+    Resistance: 100
+    MagicResistance: 100
+    Str: 252
+    Agi: 116
+    Vit: 186
+    Int: 68
+    Dex: 250
+    Luk: 72
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1500
+    AttackMotion: 1000
+    ClientAttackMotion: 720
+    DamageMotion: 480
+    Unfinished: true
+    Ai: 13
+    Drops:
+      - Item: Bent_Stitch
+        Rate: 3000
+      - Item: Root_Cutter_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31764
+    AegisName: A6_ROOT_KNOTTER
+    Name: Root Knotter
+    Level: 205
+    Hp: 3350000
+    BaseExp: 190000
+    JobExp: 245100
+    Attack: 4500
+    Attack2: 1950
+    Defense: 530
+    MagicDefense: 24
+    Resistance: 100
+    MagicResistance: 100
+    Str: 168
+    Agi: 165
+    Vit: 116
+    Int: 212
+    Dex: 281
+    Luk: 98
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Unfinished: true
+    Ai: 05
+    Drops:
+      - Item: Bent_Stitch
+        Rate: 3000
+      - Item: Handful_Of_Gravel
+        Rate: 2000
+      - Item: Root_Knotter_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31765
+    AegisName: A6_STITCHBEAK
+    Name: Stitchbeak
+    Level: 205
+    Hp: 240000000
+    BaseExp: 1300000
+    JobExp: 1677000
+    Attack: 5600
+    Attack2: 2100
+    Defense: 620
+    MagicDefense: 30
+    Resistance: 150
+    MagicResistance: 150
+    Str: 268
+    Agi: 180
+    Vit: 198
+    Int: 182
+    Dex: 254
+    Luk: 118
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Wind
+    ElementLevel: 4
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Unfinished: true
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Stitched_Feather
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Stitchbeak_Card
+        Rate: 1
+        StealProtected: true
+  # The client's looks for those, and for the egg nobody has touched yet: their official entries are empty in db/re.
+  - Id: 21542
+    AegisName: EP19_HALLUCIGENIA
+    Name: Hallucigenia
+    Level: 200
+  - Id: 21543
+    AegisName: EP19_HALLUCIGENIA_BABY
+    Name: Young Hallucigenia
+    Level: 200
+  - Id: 21544
+    AegisName: EP19_ONE_EYE_DOLLOCARIS
+    Name: One-Eye Dollocaris
+    Level: 200
+  - Id: 21965
+    AegisName: EP20_COPO
+    Name: Copo
+    Level: 200
+  - Id: 21968
+    AegisName: EP20_EGGCOPO
+    Name: Copo Egg
+    Level: 200
+  - Id: 21970
+    AegisName: EP20_MELIBE_ICESLUG
+    Name: Melibe Ice Slug
+    Level: 200
+  - Id: 22006
+    AegisName: EP20_NYAR
+    Name: Nyar
+    Level: 200
+  - Id: 22313
+    AegisName: EP21_SEAWIND
+    Name: Seawind
+    Level: 200
+  - Id: 22320
+    AegisName: EP21_CLIOLIMA
+    Name: Clio Lima
+    Level: 200
+  - Id: 22321
+    AegisName: EP21_YORKER_A
+    Name: Yorker Worker
+    Level: 200
+  - Id: 22322
+    AegisName: EP21_YORKER_B
+    Name: Yorker Trader
+    Level: 200
+  - Id: 23060
+    AegisName: EP20_ARMOERDCOPO
+    Name: Armored Copo
+    Level: 200
   # The client's look for the Slain Outrider: the official entry is empty in db/re.
   - Id: 21652
     AegisName: GH_WHITEKNIGHT

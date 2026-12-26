@@ -279,8 +279,8 @@ def main():
 
 
 def where(p):
-    details = ([] if p['act'] is None else ['Act %d' % p['act']]) + ([] if p['power'] is None else
-                                                                      ['power %d' % p['power']])
+    details = [] if p['act'] is None else ['the Unmade' if p['act'] == 6 else 'Act %d' % p['act']]
+    details += [] if p['power'] is None else ['power %d' % p['power']]
     return p['name'] + (' (%s)' % ', '.join(details) if details else '')
 
 

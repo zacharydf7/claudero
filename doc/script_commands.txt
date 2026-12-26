@@ -9118,6 +9118,8 @@ Parameters (indexes) for monsters are:
 	UMOB_HITSTAKEN, UMOB_TOPTAKEN (read only: the damage a training dummy has taken and the biggest single hit)
 	UMOB_HITSDEALT, UMOB_TOPDEALT (read only: the damage a training dummy has dealt and its biggest single hit, before
 		they stop at the target's last HP)
+	UMOB_TOUCH (read only: what an unfinished monster, mob_db.yml's Unfinished, is: 0 untouched, 1 hardened against
+		weapons, 2 against magic, 3 soft)
 
 -----
 

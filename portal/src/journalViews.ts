@@ -1,4 +1,5 @@
 import { html, raw } from "hono/html";
+import { actName } from "./acts.ts";
 import {
   type AlbumCopy, cardBonusTexts, christmasBonuses, copyName, mvpCard, rankFrom, setCards, setStage, topRank, tradeCards,
   tradeOffer, type AlbumData,
@@ -124,7 +125,7 @@ tick();
 setInterval(tick, 1000);`;
 
 export const REGION_NAMES = ["", "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie", "Emberfall",
-  "Glassfall", "Tidefall", "Soulfall"];
+  "Glassfall", "Tidefall", "Soulfall", "Skyfall", "The Forge's Heart", "The Unmade"];
 
 export const JOURNAL_TABS = ["bestiary", "stars", "album", "almanac"] as const;
 export type JournalTab = (typeof JOURNAL_TABS)[number];
@@ -326,7 +327,7 @@ function areaGuide(bestiary: Bestiary, stars: Stars, database: Database, record:
   const bosses = rare.some((monster) => monster.kind === "boss");
   const rares = rare.some((monster) => monster.kind === "rare");
   return html`<section class="card">
-    <div class="row"><h2>Act ${area.act}: ${area.name}</h2> ${devotedBadge(record.devoted.get(area.map))}</div>
+    <div class="row"><h2>${actName(area.act)}: ${area.name}</h2> ${devotedBadge(record.devoted.get(area.map))}</div>
     <div class="summary">
       <div><strong>${done} of ${needed}</strong> regular monsters at Mastery IV, for Devoted
         ${meter(done, needed, `${done} of ${needed} regular monsters at Mastery IV`)}</div>
@@ -361,7 +362,7 @@ function areasCard(bestiary: Bestiary, database: Database, record: JournalRecord
       your hunting streaks there. Get its bosses and rare spawns to Mastery IV too and it turns Exalted.</p>
     <ul class="areas">${areas.map((area) => html`<li>
       <div class="row"><a href="${journalHref({ ...view, act: area.act, area: area.map })}">${act === null
-        ? `Act ${area.act}: ` : ""}${area.name}</a>
+        ? `${actName(area.act)}: ` : ""}${area.name}</a>
         ${devotedBadge(record.devoted.get(area.map))}</div>
       ${meter(area.done, area.needed, `${area.done} of ${area.needed} at Mastery IV`)}
       <div class="muted">${area.done} of ${area.needed} at Mastery IV</div>
@@ -497,7 +498,7 @@ function monsterPanel(bestiary: Bestiary, database: Database, record: JournalRec
     })}</ol>
     <h3>Where it spawns</h3>
     ${areas.length || elsewhere.length ? html`<ul class="binder-drops">${areas.map((area) => html`<li><a
-      href="${journalHref({ ...close, act: area.act, area: area.map })}">Act ${area.act}: ${area.name}</a></li>`)}${
+      href="${journalHref({ ...close, act: area.act, area: area.map })}">${actName(area.act)}: ${area.name}</a></li>`)}${
       elsewhere.slice(0, PANEL_MAPS).map((name) => html`<li>${name}</li>`)}${elsewhere.length > PANEL_MAPS
         ? html`<li class="muted">and ${elsewhere.length - PANEL_MAPS} more ${elsewhere.length - PANEL_MAPS === 1 ? "map"
           : "maps"}</li>` : ""}</ul>`
@@ -546,7 +547,7 @@ function goalsCard(bestiary: Bestiary, database: Database, record: JournalRecord
     <h2>Goals</h2>
     <ul class="star-goals">
       <li>${area ? html`<div class="row"><span>Closest to Devoted: <a href="${journalHref({ ...view, act: area.act,
-        area: area.map })}">Act ${area.act}: ${area.name}</a></span><span>${area.done} of ${area.needed}</span></div>
+        area: area.map })}">${actName(area.act)}: ${area.name}</a></span><span>${area.done} of ${area.needed}</span></div>
         ${meter(area.done, area.needed, `${area.done} of ${area.needed} at Mastery IV`)}
         ${next ? html`<div class="muted">Next: <a href="${panelHref(view, next.monster.id)}">${monsterName(database,
           next.monster.id)}</a>, ${count(next.left)} more ${next.left === 1 ? "kill" : "kills"} for Mastery IV.</div>`
@@ -614,7 +615,7 @@ function bestiaryTab(bestiary: Bestiary, stars: Stars, database: Database, recor
     : view.act ? [{ key: null, name: "Whole act" }, ...bestiaryAreas(bestiary, database, view.act)
       .map(({ map, name }) => ({ key: map, name }))] : [];
   return html`${bestiarySummary(bestiary, record)}
-    ${filters(view, [0, "Elsewhere"])}
+    ${filters(view, [6, actName(6)], [0, "Elsewhere"])}
     ${narrow.length ? html`<nav class="journal-filters" aria-label="${view.act ? "Area" : "Group"}">${narrow.map(({ key,
       name }) => html`<a href="${journalHref({ ...view, area: key })}"${key === view.area
         ? raw(' class="here" aria-current="page"') : ""}>${name}</a>`)}</nav>` : ""}
@@ -669,8 +670,7 @@ function starsTab(data: Stars, record: JournalRecord, view: JournalView) {
     .filter((region) => view.act === null || region === view.act);
   const entries = data.maps.filter((map) => regions.includes(map.region))
     .map((map) => ({ map, ...mapStars(data, map, record) }));
-  const nav = html`${filters(view, [6, "Lutie"], [7, "Emberfall"], [8, "Glassfall"],
-    [9, "Tidefall"], [10, "Soulfall"])}
+  const nav = html`${filters(view, ...REGION_NAMES.slice(6).map((name, i): [number, string] => [i + 6, name]))}
     <nav class="journal-filters" aria-label="Show">${JOURNAL_SHOWS.map(({ show, label }) => html`<a
       href="${journalHref({ ...view, show })}"${show === view.show ? raw(' class="here" aria-current="page"') : ""}>${
       label}</a>`)}</nav>`;
@@ -963,7 +963,7 @@ const OTHER_CARDS = -1;
 
 /** The album's headings by number: each act's, then the headings after the acts, for the sets in no act. */
 const albumHeadings = (data: AlbumData): [number, string][] => [
-  ...data.acts.map((_, a): [number, string] => [a + 1, `Act ${a + 1}`]),
+  ...data.acts.map((_, a): [number, string] => [a + 1, actName(a + 1)]),
   ...data.groups.map((name, g): [number, string] => [data.acts.length + g + 1, name])];
 
 const binderTabs = (data: AlbumData): [number, string][] => [...albumHeadings(data), [0, "Christmas"],
@@ -1182,7 +1182,7 @@ function albumTab(album: AlbumView, database: Database, view: JournalView) {
       const info = data.acts[act - 1];
       const full = sets.filter(({ s }) => stages[s] >= 4).length;
       return html`<section>
-        <div class="row"><h2>${info ? `Act ${act}: ${info.name}`
+        <div class="row"><h2>${info ? `${actName(act)}: ${info.name}`
           : headings.find(([key]) => key === act)?.[1] ?? "Christmas"}</h2>
           ${info ? html`<span class="muted">${full} of ${sets.length} sets full; all of them give ${
             info.bonuses.join(", ")} and the title ${info.title}</span>`

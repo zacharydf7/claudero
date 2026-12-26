@@ -21,11 +21,11 @@ Morocc do.
   Divine, so an act's monsters drop its own stone and every earlier one. An hour of fighting gives a few of each. Once
   you've beaten the Valkyrie Queen at the end of Act 5, any monster can drop all five. The Refiners trade Shard Dust for
   any of them too. The monsters of Emberfall and every area after it also drop their area's own stone, for re-forging
-  gear and refining past +10: about one kill in 140, or one in 130 at the Forge's Heart, but 10% from mini-bosses and
-  40% from MVPs. The [Crafting page](/crafting?tab=refining) shows how many to expect in each act and area.
+  gear and refining past +10: about one kill in 140, or one in 130 from the Forge's Heart on, but 10% from mini-bosses
+  and 40% from MVPs. The [Crafting page](/crafting?tab=refining) shows how many to expect in each act and area.
 - **Warding Seals:** about one kill in 1,600 in Acts 1 to 3, one in 800 in Act 4 and one in 450 in Act 5, rising to one
-  in 280 in the third-class areas and one in 250 at the Forge's Heart, but 2% from elites, 10% from mini-bosses and 40%
-  from MVPs.
+  in 280 in the third-class areas and the Unmade and one in 250 at the Forge's Heart, but 2% from elites, 10% from
+  mini-bosses and 40% from MVPs.
 - **Catalysts:** one for the monster's race and one for its element, each about one kill in 330. Elites drop each one 4%
   of the time, mini-bosses 15%, and MVPs drop both. Elites, mini-bosses and MVPs also drop a Skill Catalyst, Force or
   Flow, as often as their race catalyst.
@@ -74,7 +74,7 @@ Materials for class crafting, such as poison herbs, Elder Branches for runes and
 Brewing, Poisons, Runes, Elements, Cooking and Forging. There are three good ways to stock up:
 
 - **Rich spots:** on some maps, every monster can also drop a material from one particular trade. The chance runs from
-  8% in the Rotwood Den to 22% in Skyfall and the Forge's Heart, and falls off as it does for other crafting materials
+  8% in the Rotwood Den to 24% in the Unmade, and falls off as it does for other crafting materials
   when you're well above the monster's level. To find a spot, look up the material in the [item database](/database):
   its page names the maps.
 - **The materials crate:** tell the guide who takes you into your act's instance what you craft, or pick it on your

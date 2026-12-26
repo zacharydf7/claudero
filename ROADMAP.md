@@ -36,6 +36,10 @@ item on the board.
   the dead leave their weapons standing and sit down to a truce, and the Heart itself, whose doors turn over when a player
   strikes an anvil, with their bosses, the whole story, four side quests, a hat and the sixth re-forging step, then the
   Water Garden and the Villa of Deception as Memory Instances.
+- The first part of the Unmade (#276, levels 200 to 215, for fourth classes): RES and MRES in the balance calculator,
+  then Selvage, its hub, on a map of its own, and the Loose Roots, where what touches a monster first decides what it
+  hardens against, with six monsters, a boss, three quests, two dishes and the seventh re-forging step. The Two Vales,
+  the Raising Ground and the dungeon below come next, then its uniques, instances and Waystones past Tier 25.
 
 ## Next
 

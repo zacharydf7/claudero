@@ -2867,6 +2867,71 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Loose Roots and Selvage (npc/custom/loose_roots.txt, #276)
+  - Id: 60722
+    AegisName: Soft_Shell
+    Name: Soft Shell
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60723
+    AegisName: Length_Of_Fur
+    Name: Length of Fur
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60724
+    AegisName: Loose_Strand
+    Name: Loose Strand
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60725
+    AegisName: Bent_Stitch
+    Name: Bent Stitch
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60726
+    AegisName: Stitched_Feather
+    Name: Stitched Feather
+    Type: Etc
+    Buy: 9000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60727
+    AegisName: Handful_Of_Gravel
+    Name: Handful of Gravel
+    Type: Usable
+    Buy: 500
+    Sell: 250
+    Weight: 1
+    Flags:
+      BuyingStore: true
+    Delay:
+      Duration: 3000
+    Script: |
+      callfunc "F_Gravel";
+  - Id: 60728
+    AegisName: Selvage_Tempering_Stone
+    Name: Selvage Tempering Stone
+    Type: Etc
+    Buy: 1500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Trade:
+      NoSell: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -10922,6 +10987,101 @@ Body:
       bonus2 bSubEle,Ele_Water,10;
       bonus bFlee,8;
       bonus bMaxHPrate,3;
+  - Id: 63360
+    AegisName: Halfhatch_Card
+    Name: Halfhatch Card
+    Type: Card
+    Buy: 72400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFlee,15;
+      bonus2 bSubEle,Ele_Neutral,5;
+      bonus bMaxHPrate,4;
+  - Id: 63361
+    AegisName: Overlong_Card
+    Name: Overlong Card
+    Type: Card
+    Buy: 72800
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus bAgi,5;
+  - Id: 63362
+    AegisName: Lonesocket_Card
+    Name: Lonesocket Card
+    Type: Card
+    Buy: 73200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bIgnoreResRaceRate,RC_All,10;
+      bonus bBaseAtk,20;
+  - Id: 63363
+    AegisName: Wrongleg_Card
+    Name: Wrongleg Card
+    Type: Card
+    Buy: 73600
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bIgnoreMResRaceRate,RC_All,8;
+      bonus bMatk,20;
+  - Id: 63364
+    AegisName: Root_Cutter_Card
+    Name: Root Cutter Card
+    Type: Card
+    Buy: 74000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      bonus bMaxHPrate,6;
+  - Id: 63365
+    AegisName: Root_Knotter_Card
+    Name: Root Knotter Card
+    Type: Card
+    Buy: 74400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLongAtkDef,10;
+      bonus bVit,6;
+  - Id: 63366
+    AegisName: Stitchbeak_Card
+    Name: Stitchbeak Card
+    Type: Card
+    Buy: 74800
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
+      bonus2 bIgnoreResRaceRate,RC_All,6;
+      bonus2 bIgnoreMResRaceRate,RC_All,6;
   - Id: 63891
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
@@ -108780,6 +108940,115 @@ Body:
       bonus2 bSubEle,Ele_Water,12;
       bonus bFlee,9;
       bonus bMaxHPrate,4;
+  - Id: 73360
+    AegisName: Foil_Halfhatch_Card
+    Name: Foil Halfhatch Card
+    Original: Halfhatch_Card
+    Type: Card
+    Buy: 72400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFlee,18;
+      bonus2 bSubEle,Ele_Neutral,6;
+      bonus bMaxHPrate,5;
+  - Id: 73361
+    AegisName: Foil_Overlong_Card
+    Name: Foil Overlong Card
+    Original: Overlong_Card
+    Type: Card
+    Buy: 72800
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus bAgi,6;
+  - Id: 73362
+    AegisName: Foil_Lonesocket_Card
+    Name: Foil Lonesocket Card
+    Original: Lonesocket_Card
+    Type: Card
+    Buy: 73200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bIgnoreResRaceRate,RC_All,10;
+      bonus bBaseAtk,24;
+  - Id: 73363
+    AegisName: Foil_Wrongleg_Card
+    Name: Foil Wrongleg Card
+    Original: Wrongleg_Card
+    Type: Card
+    Buy: 73600
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bIgnoreMResRaceRate,RC_All,8;
+      bonus bMatk,24;
+  - Id: 73364
+    AegisName: Foil_Root_Cutter_Card
+    Name: Foil Root Cutter Card
+    Original: Root_Cutter_Card
+    Type: Card
+    Buy: 74000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      bonus bMaxHPrate,7;
+  - Id: 73365
+    AegisName: Foil_Root_Knotter_Card
+    Name: Foil Root Knotter Card
+    Original: Root_Knotter_Card
+    Type: Card
+    Buy: 74400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLongAtkDef,12;
+      bonus bVit,7;
+  - Id: 73366
+    AegisName: Foil_Stitchbeak_Card
+    Name: Foil Stitchbeak Card
+    Original: Stitchbeak_Card
+    Type: Card
+    Buy: 74800
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,6;
+      bonus bMatkRate,6;
+      bonus2 bIgnoreResRaceRate,RC_All,6;
+      bonus2 bIgnoreMResRaceRate,RC_All,6;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -124288,6 +124557,98 @@ Body:
       bonus2 bSubEle,Ele_Water,14;
       bonus bFlee,11;
       bonus bMaxHPrate,5;
+  - Id: 83360
+    AegisName: Elite_Halfhatch_Card
+    Name: Elite Halfhatch Card
+    Original: Halfhatch_Card
+    Type: Card
+    Buy: 72400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bFlee,21;
+      bonus2 bSubEle,Ele_Neutral,7;
+      bonus bMaxHPrate,6;
+  - Id: 83361
+    AegisName: Elite_Overlong_Card
+    Name: Elite Overlong Card
+    Original: Overlong_Card
+    Type: Card
+    Buy: 72800
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,14;
+      bonus bAgi,7;
+  - Id: 83362
+    AegisName: Elite_Lonesocket_Card
+    Name: Elite Lonesocket Card
+    Original: Lonesocket_Card
+    Type: Card
+    Buy: 73200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bIgnoreResRaceRate,RC_All,10;
+      bonus bBaseAtk,28;
+  - Id: 83363
+    AegisName: Elite_Wrongleg_Card
+    Name: Elite Wrongleg Card
+    Original: Wrongleg_Card
+    Type: Card
+    Buy: 73600
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bIgnoreMResRaceRate,RC_All,8;
+      bonus bMatk,28;
+  - Id: 83364
+    AegisName: Elite_Root_Cutter_Card
+    Name: Elite Root Cutter Card
+    Original: Root_Cutter_Card
+    Type: Card
+    Buy: 74000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      bonus bMaxHPrate,8;
+  - Id: 83365
+    AegisName: Elite_Root_Knotter_Card
+    Name: Elite Root Knotter Card
+    Original: Root_Knotter_Card
+    Type: Card
+    Buy: 74400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLongAtkDef,14;
+      bonus bVit,8;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -128194,6 +128555,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 70;
+  - Id: 62121
+    AegisName: Album_TheLooseRoots
+    Name: The Loose Roots Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 71;
   # End of card albums.
 
 

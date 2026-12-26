@@ -35,7 +35,7 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "flats", "spires", "crypt", "canyon", "burrow", "wastes", "oasis", "wells", "valley", "road", "descent", "sun-coins", "strangler", "briarwood", "webwood", "grotto", "rootdeep", "jungle", "sinkmire", "ruins", "archive", "coast", "shipgraveyard", "cove", "isle", "temple", "throne", "ember", "glass", "tide", "soul", "sky", "forge", "fourth", "reckoning", "commands", "camp", "loot", "garden", "shadow-gear", "training", "masterworks",
+    ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "flats", "spires", "crypt", "canyon", "burrow", "wastes", "oasis", "wells", "valley", "road", "descent", "sun-coins", "strangler", "briarwood", "webwood", "grotto", "rootdeep", "jungle", "sinkmire", "ruins", "archive", "coast", "shipgraveyard", "cove", "isle", "temple", "throne", "ember", "glass", "tide", "soul", "sky", "forge", "fourth", "unmade", "reckoning", "commands", "camp", "loot", "garden", "shadow-gear", "training", "masterworks",
       "stars", "crafting", "hatter", "marks", "album", "legacy", "mastery", "lasting", "armory", "ascendancy",
       "ventures", "waystones", "rifts", "relics", "christmas"]);
 });
@@ -126,7 +126,8 @@ test("legacyGuide_ShouldMatchTheGamesLegacy_WhenGivenItsLegacyData", () => {
 
 test("riftsGuide_ShouldMatchTheGamesRifts_WhenGivenItsDatabase", () => {
   const db = loadDatabase();
-  const { acts, bandRifts, riftWeekly } = db;
+  const { bandRifts, riftWeekly } = db;
+  const acts = db.acts.filter(({ rifts }) => rifts.length);     // the Unmade has none yet
   const text = readFileSync(new URL("../src/guides/rifts.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   for (const { act, rifts } of acts) assert.ok(text.includes(`**Act ${act}:** ${rifts.length} maps,`), `Act ${act}`);
   for (const { name, rifts } of bandRifts) assert.ok(text.includes(`**${name}:** ${rifts.length} maps,`), name);
@@ -332,10 +333,11 @@ test("armoryGuide_ShouldMatchTheGamesArmory_WhenGivenItsRanksAndStock", () => {
 });
 
 test("craftingGuide_ShouldMatchTheRefinersPrices_WhenStonesSellForMarks", () => {
-  const { stoneMarks, stoneLevel: [first, second, third, fourth, fifth, sixth] } = loadCrafting().refine;
+  const { stoneMarks, stoneLevel: [first, second, third, fourth, fifth, sixth, seventh] } = loadCrafting().refine;
   const text = readFileSync(new URL("../src/guides/crafting.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   assert.ok(text.includes(`for ${stoneMarks} Marks each: Emberfall's from level ${first}, Glassfall's from ${second}, `
-    + `Tidefall's from ${third}, Soulfall's from ${fourth}, Skyfall's from ${fifth} and the Forge's Heart's from ${sixth}.`));
+    + `Tidefall's from ${third}, Soulfall's from ${fourth}, Skyfall's from ${fifth}, the Forge's Heart's from ${sixth} and `
+    + `Selvage's from ${seventh}.`));
 });
 
 test("lootGuide_ShouldGiveTheGamesOverLevelSteps_WhenMaterialsDropLess", () => {
@@ -354,7 +356,7 @@ test("lootGuide_ShouldGiveTheGamesOverLevelSteps_WhenMaterialsDropLess", () => {
 test("lootGuide_ShouldGiveTheAreaStonesDropRate_WhenGivenEveryThirdClassArea", () => {
   const script = readFileSync(new URL("../../npc/custom/loot.txt", import.meta.url), "utf8");
   const loot = readFileSync(new URL("../src/guides/loot.md", import.meta.url), "utf8").replace(/\s+/g, " ");
-  const [kills, forge] = loot.match(/: about one kill in (\d+), or one in (\d+) at the Forge's Heart, but/)!.slice(1)
+  const [kills, forge] = loot.match(/: about one kill in (\d+), or one in (\d+) from the Forge's Heart on, but/)!.slice(1)
     .map(Number);
   const chance = Number(script.match(/\.BandStoneChance = (\d+);/)![1]);  // out of 10,000
   const rates = script.match(/setarray \.MaterialRate,(.*);/)![1].split(",").map(Number).slice(5);
@@ -378,7 +380,7 @@ test("waystonesGuide_ShouldGiveTheGamesDropsAndTiers_WhenGivenTheKillHookAndEach
   const { monsters } = loadDatabase();
   const areas = [
     /^a1_ember/, /^a2_(glass|sealed)/, /^a3_(tide|shrine)/, /^a4_(soul|crypt)/, /^a5_(isles|coil|rime|vault)/,
-    /^a5_(works|beds|heart)/,
+    /^a5_(works|beds|heart)/, /^a6_/,
   ].map((maps) => {
     const found = monsters.filter((mob) => mob.maps.some(([map]) => maps.test(map)));
     assert.ok(found.some((mob) => mob.kind === "boss"), `a boss on ${maps}`);
@@ -388,7 +390,8 @@ test("waystonesGuide_ShouldGiveTheGamesDropsAndTiers_WhenGivenTheKillHookAndEach
     return low === high ? `${low}` : `${low} to ${high}`;
   });
   assert.ok(guide.includes(`That's Tier ${areas[0]} in Emberfall, ${areas[1]} in the Glassfall, ${areas[2]} in the `
-    + `Tidefall, ${areas[3]} in Soulfall, ${areas[4]} in Skyfall and ${areas[5]} at the Forge's Heart.`), areas.join("; "));
+    + `Tidefall, ${areas[3]} in Soulfall, ${areas[4]} in Skyfall, ${areas[5]} at the Forge's Heart and ${areas[6]} in the `
+    + `Unmade.`), areas.join("; "));
 });
 
 test("ascendancyGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {

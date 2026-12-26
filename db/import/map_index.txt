@@ -446,3 +446,5 @@ a3_fild07
 a3_lib
 a3_wreck
 drill_yard
+a6_roots
+a6_camp

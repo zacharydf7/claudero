@@ -35,11 +35,11 @@ OnInit:
 	$@LockerHolds = getarraysize($@LockerKind$) - 1;
 	// Crafting materials: the Artificer's shards, Shard Dust, essences and catalysts, the Refiner's stones, Warding Seals
 	// and metals, and the elemental stones and metals that weapons are forged from.
-	setarray $@LockerCraft, 60001, 60002, 60003, 60004, 60005, 60006, 60007, 60008, 60181, 60182, 60183, 60184, 60185,
-		60186, 60187, 60188, 60189, 60190, 60191, 60192, 60193, 60194, 60195, 60196, 60197, 60198, 60199, 60200, 60201,
-		60202, 60203, 60204, 60205, 60406, 60407, 60051, 60052, 60053, 60054, 60055, 60420, 60421, 60422, 60538, 60556,
-		60578, 60056, 756, 757, 984, 985, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1000, 1001, 1002, 1003, 1010,
-		1011, 6223, 6224, 6225, 6226, 6240, 6241, 7619, 7620;
+	setarray $@LockerCraft, 60001, 60002, 60003, 60004, 60005, 60006, 60007, 60008, 60181, 60182, 60183, 60184,
+		60185, 60186, 60187, 60188, 60189, 60190, 60191, 60192, 60193, 60194, 60195, 60196, 60197, 60198, 60199, 60200,
+		60201, 60202, 60203, 60204, 60205, 60406, 60407, 60051, 60052, 60053, 60054, 60055, 60420, 60421, 60422, 60538,
+		60556, 60578, 60728, 60056, 756, 757, 984, 985, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1000, 1001,
+		1002, 1003, 1010, 1011, 6223, 6224, 6225, 6226, 6240, 6241, 7619, 7620;
 	// Keys, tokens and relics: chest keys, what the camps' and maps' traders take (Witching Hour, Bloom and Moon Tokens,
 	// Album Pages, Ferry Pennies, Sun Coins, Candy Canes, Krampus's Horns, the Night Raid's goods), and the Memory
 	// Instances' relics.

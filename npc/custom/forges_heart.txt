@@ -855,10 +855,47 @@ a5_heart,170,18,4	script	Nib#fh	20939,{
 			"I'd have told her. ... No, I wouldn't."));
 		close;
 	}
+	if (checkquest(90601) != -1 || (BaseLevel >= 200 && callfunc("F_FourthClass", eaclass())))
+		callsub S_Outside;
 	mes "I found a hole! It's between the ^0000FFwest and the east chamber^000000, and it's always open, whatever " +
 		"the Heart does. Your map has it.";
 	mes "You've got to breathe out first. Brokka can't do it. We tried. He's all right.";
+	mes "There's another one, too. ^777777She looks over her shoulder at the wall.^000000 That one goes outside. " +
+		"^0000FFCome back when you're a fourth class, and level 200.^000000 The lady said.";
 	close;
+
+// The second hole leads out of the world, to Selvage (act6.txt). Taking Outward opens it for good.
+S_Outside:
+	if (checkquest(90601) == -1) {
+		mes "I found another hole! No, not that one. ^0000FFAnother^000000 another one. This one goes " +
+			"^0000FFoutside^000000. I put my head through and there wasn't any floor.";
+		mes "There's a lady on the other side. She draws. She says things keep growing out there that nobody ever " +
+			"finished, and she needs somebody who's been made over properly. I said I know one.";
+		next;
+		mes "[Nib]";
+		mes "^777777(The Unmade: levels 200 to 215, for fourth classes. Its camp, Selvage, has everything the others " +
+			"have, and the caravans go there once you've been.)^000000";
+		next;
+		if (select("Show me:Not now") == 2)
+			close;
+		setquest 90601;
+		callfunc "F_CampsOpen";
+		callfunc "F_WhereNext";
+		mes "[Nib]";
+		mes "Hold on to the rope. Tove says so. I don't know who Tove is, she shouted it through.";
+		next;
+	} else {
+		mes "Back outside? They've got a cook now. And somebody put a rope across the bit with no floor.";
+		if (select("Go through:Stay here") == 2)
+			close;
+	}
+	warp "a6_camp", 80, 33;
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95028) == 2 && checkquest(90601) == -1 && BaseLevel >= 200 && " +
+		"callfunc(\"F_FourthClass\", eaclass())";
+	end;
 }
 
 //===== Reforged =============================================
@@ -923,8 +960,8 @@ function	script	F_Reforged	{
 		mes "[Svava]";
 		mes "It heard you. ^777777Behind her, something that was only slag puts one hand on the floor, and then the " +
 			"other.^000000";
-		mes "So it had started on that order after all. ^0000FFIt's wearing your face.^000000 It has to go before you " +
-			"can lie where it was lying.";
+		mes "So it had started on that order after all. ^0000FFIt's wearing your face.^000000 It has to go before " +
+			"you can lie where it was lying.";
 		next;
 		mes "[Svava]";
 	}
@@ -1051,7 +1088,8 @@ S_Strokes:
 	mes "That's how you know it's done.";
 	if (.@first)
 		mes "^777777(From now on, the Job Master can change your account's other characters, once they're far " +
-			"enough. Svava will too, if they'd rather ask her. The portal's Guide has a new page on fourth classes.)^000000";
+			"enough. Svava will too, if they'd rather ask her. The portal's Guide has a new page on fourth " +
+			"classes.)^000000";
 	close2;
 	callsub S_Leave;
 

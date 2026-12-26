@@ -3660,6 +3660,8 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 		}
 		if(battle_config.mobs_level_up && md->level > md->db->lv) // [Valaris]
 			bonus += (md->level-md->db->lv)*battle_config.mobs_level_up_exp_rate;
+		if (md->sc.hasSCE(SC_SOFT))	// Custom: battle_first_touch
+			bonus += SOFT_EXP;
 
 		for( i = 0; i < md->dmglog.size(); i++ ){
 			const s_dmglog& entry = md->dmglog[i];
@@ -5642,6 +5644,7 @@ s_mob_db::s_mob_db()
 	this->damagetaken = 100;
 	this->side = 0;
 	this->footing = false;
+	this->unfinished = false;
 	this->group_id = {};
 	this->title = {};
 }
@@ -6114,6 +6117,15 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 			return 0;
 
 		mob->footing = footing;
+	}
+
+	if (this->nodeExists(node, "Unfinished")) {
+		bool unfinished;
+
+		if (!this->asBool(node, "Unfinished", unfinished))
+			return 0;
+
+		mob->unfinished = unfinished;
 	}
 
 	if (this->nodeExists(node, "GroupId")) {

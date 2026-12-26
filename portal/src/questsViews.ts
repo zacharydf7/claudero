@@ -1,5 +1,5 @@
 import { html, raw } from "hono/html";
-import { questStory, questZone, type ActQuest, type ActsData, type QuestStatus } from "./acts.ts";
+import { actName, questStory, questZone, type ActQuest, type ActsData, type QuestStatus } from "./acts.ts";
 import { ACTS_STYLE, questList, statusOf, type QuestView } from "./actsViews.ts";
 import type { Database } from "./database.ts";
 import { JOURNAL_STYLE } from "./journalViews.ts";
@@ -75,7 +75,7 @@ export function questsPage(data: ActsData, database: Database, view: QuestsView)
     .filter(({ quests }) => quests.length);
   return html`<style>${raw(JOURNAL_STYLE)}${raw(ACTS_STYLE)}${raw(QUESTS_STYLE)}</style>
     <nav class="tabs" aria-label="Act">${data.acts.map((a) => link(questsHref(view, { act: a.act, zone: null }),
-      a.act === view.act, `Act ${a.act}`))}${link(questsHref(view, { act: null, zone: null }), view.act === null,
+      a.act === view.act, actName(a.act)))}${link(questsHref(view, { act: null, zone: null }), view.act === null,
       "All acts")}</nav>
     <section class="card">
       ${view.characters.length ? html`<nav class="journal-filters" aria-label="Character">${view.characters.map((ch) =>
@@ -99,6 +99,6 @@ export function questsPage(data: ActsData, database: Database, view: QuestsView)
         <p class="muted">Everything here is as the game last saved it.</p>` : ""}
     </section>
     ${shown.length ? shown.map(({ act, zone, quests }) => html`<section class="card">
-      <h2>${view.act === null ? `Act ${act}: ` : ""}${zone}</h2>${zoneQuests(quests, view, database)}</section>`)
+      <h2>${view.act === null ? `${actName(act)}: ` : ""}${zone}</h2>${zoneQuests(quests, view, database)}</section>`)
       : html`<section class="card"><p class="muted">No quests match.</p></section>`}`;
 }

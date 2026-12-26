@@ -19470,6 +19470,7 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_TOPDEALT, md->hits_dealt.top);
 			getunitdata_sub(UMOB_DUELIST, md->duelist);
 			getunitdata_sub(UMOB_SIDE, md->side);
+			getunitdata_sub(UMOB_TOUCH, md->sc.hasSCE(SC_SOFT) ? 3 : md->sc.hasSCE(SC_HARD_MAGIC) ? 2 : md->sc.hasSCE(SC_HARD_WEAPON));
 			} break;
 
 		case BL_HOM: {

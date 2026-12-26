@@ -24,8 +24,8 @@ class ItemUseTests(unittest.TestCase):
         self.assertEqual(items.array(body, 'Mats$'), ['1,2', '3,4'])
         self.assertEqual(items.array(body, 'Cost'), [None, None, 5, -6])
 
-    def test_places_should_say_every_camp_when_given_all_five_camps_and_another_map(self):
-        maps = ['a1_camp', 'a2_camp', 'a3_camp', 'a4_camp', 'a5_camp', 'xm_town']
+    def test_places_should_say_every_camp_when_given_all_six_camps_and_another_map(self):
+        maps = ['a1_camp', 'a2_camp', 'a3_camp', 'a4_camp', 'a5_camp', 'a6_camp', 'xm_town']
         self.assertEqual(items.places({'xm_town': 'Lutie'}, maps), 'Every camp, Lutie')
 
     def test_trade_should_add_a_use_for_each_item_it_takes_and_a_source_for_what_it_gives_when_called(self):
@@ -68,7 +68,7 @@ class ItemUseTests(unittest.TestCase):
 
     def test_written_file_should_list_every_band_stone_for_each_level_past_ten_when_given_the_refiner(self):
         levels = [f'refining to +{level}' for level in range(11, 21)]
-        for stone in (60420, 60421, 60422, 60538, 60556, 60578):
+        for stone in (60420, 60421, 60422, 60538, 60556, 60578, 60728):
             self.assertEqual([r['name'] for r in self.rows('uses', stone) if r['how'] == 'Refiner'], levels)
         self.assertIn({'how': 'Artisan', 'where': 'Every camp', 'name': 're-forging gear into Glassfall', 'amount': 6},
                       self.rows('uses', 60421))

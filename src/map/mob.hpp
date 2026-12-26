@@ -52,6 +52,10 @@ const uint32 RESPAWN_LISTED_DELAY = 300000;
 
 /// Custom: how many cells a monster that lost its footing slides (mob_slide)
 const int32 MOB_SLIDE = 8;
+/// Custom: what an unfinished monster hardens by, how long a boss stays hardened, and the percent more EXP a soft one gives
+const int32 HARD_RES = 200;
+const t_tick BOSS_HARDENS = 15000;
+const int32 SOFT_EXP = 20;
 
 /**
  * Mob constants
@@ -317,6 +321,7 @@ struct s_mob_db {
 	uint16 damagetaken;
 	uint8 side; // Custom: the army it fights for, 0 for none (battle_side)
 	bool footing; // Custom: it loses its footing at half HP (mob_footing)
+	bool unfinished; // Custom: it hardens against what touches it first (battle_first_touch)
 	int32 group_id;
 	std::string title;
 
@@ -463,6 +468,7 @@ struct mob_data : public block_list {
 	uint32 duelist; // Custom: the account of the only player it fights and can be hurt by (UMOB_DUELIST), 0 for all
 	uint8 side; // Custom: the army it fights for (UMOB_SIDE) instead of its monster's own, 0 for that one
 	uint8 footing; // Custom: 0 while it stands, 1 once it slips and 2 once it has slid (mob_footing)
+	int64 touches[2]; // Custom: the weapon and magic damage an unfinished boss has taken since it last hardened
 	bool dummy; // Custom: a training dummy (UMOB_DUMMY): no hit lowers its HP or, from it, kills, and it counts both
 	s_hit_count hits_taken, hits_dealt; // Custom: what a training dummy has counted since a script last set UMOB_DUMMY
 

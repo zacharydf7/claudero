@@ -635,7 +635,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (tab === "almanac") return showAlmanac(c);
     const act = Number(c.req.query("act") ?? "-1");
     const acts = tab === "stars" ? REGION_NAMES.map((_, region) => region).slice(1)
-      : tab === "album" ? [0, ...bonuses.album.sets.map((set) => set.act)] : [0, 1, 2, 3, 4, 5];
+      : tab === "album" ? [0, ...bonuses.album.sets.map((set) => set.act)] : [0, 1, 2, 3, 4, 5, 6];
     const [record, streaks, album, log, pins] = await Promise.all([store.accountJournal(accountId),
       store.accountStreaks(accountId), tab === "album" ? loadAlbum(accountId, error) : undefined,
       tab === "bestiary" ? store.bestiaryLog(accountId) : [], tab === "bestiary" ? listedPins(accountId) : []]);

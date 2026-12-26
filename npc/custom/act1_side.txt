@@ -528,7 +528,7 @@ a1_den,60,40,4	duplicate(ThiefStash)	Stash#2	4_WOODBOX
 
 -	script	BountyBoard	-1,{
 	.@act = atoi(charat(strnpcinfo(2), 1));
-	.@quest = 90005 + .@act * 1000;
+	.@quest = callfunc("F_SideQuest", .@act, 5);
 	.@elites$ = "A" + .@act + "Elites";
 	.@day$ = "A" + .@act + "BountyDay";
 	.@wanted$ = "WANTED: 5 elites, anywhere in the lands around " + getd("$@A" + .@act + "Names$[0]") + ".";
@@ -577,21 +577,21 @@ a1_den,60,40,4	duplicate(ThiefStash)	Stash#2	4_WOODBOX
 	setquest .@quest;
 	setd .@elites$, 0;
 	mes "[Bounty Board]";
-	mes "You tear off a notice. Elites you defeat in Act " + .@act + " now count toward it.";
+	mes "You tear off a notice. Elites you defeat in " + callfunc("F_ActName", .@act) + " now count toward it.";
 	close;
 
 OnInit:
 	// Rewards by act: EXP for the first bounty, zeny for every bounty, and Awakening Shards and Shard Dust for each one
 	// after the first.
-	setarray .FirstExp[1], 2500, 30000, 110000, 260000, 560000;
-	setarray .FirstJobExp[1], 1800, 20000, 88000, 210000, 460000;
-	setarray .Zeny[1], 3000, 10000, 25000, 50000, 100000;
-	setarray .Awakening[1], 2, 3, 4, 5, 6;
-	setarray .Dust[1], 1, 2, 3, 4, 5;
+	setarray .FirstExp[1], 2500, 30000, 110000, 260000, 560000, 45000000;
+	setarray .FirstJobExp[1], 1800, 20000, 88000, 210000, 460000, 58000000;
+	setarray .Zeny[1], 3000, 10000, 25000, 50000, 100000, 300000;
+	setarray .Awakening[1], 2, 3, 4, 5, 6, 8;
+	setarray .Dust[1], 1, 2, 3, 4, 5, 10;
 	.@act = atoi(charat(strnpcinfo(2), 1));
 	if (!.@act)
 		end;
-	.@quest$ = "checkquest(" + (90005 + .@act * 1000) + ")";
+	.@quest$ = "checkquest(" + callfunc("F_SideQuest", .@act, 5) + ")";
 	questinfo QTYPE_QUEST, QMARK_YELLOW,
 		.@quest$ + " == -1 || " + .@quest$ + " == 2 && A" + .@act + "BountyDay != gettime(DT_YYYYMMDD)";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, .@quest$ + " == 1 && A" + .@act + "Elites >= 5";
@@ -608,7 +608,7 @@ function	script	F_BountyKill	{
 			break;
 	if (.@act > $@Acts)
 		return;
-	.@quest = 90005 + .@act * 1000;
+	.@quest = callfunc("F_SideQuest", .@act, 5);
 	.@elites$ = "A" + .@act + "Elites";
 	for (.@i = 0; .@i < getarg(5); .@i++) {
 		attachrid getelementofarray(getarg(4), .@i);

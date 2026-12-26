@@ -156,7 +156,7 @@ test("reforgeReview_ShouldGiveNothing_WhenTheItemCantBeReforged", () => {
     reforgeReview(STEPPED, { ...DB, item: new Map(DB.item).set(itemId, { ...DB.item.get(2201)!, id: itemId, type }) },
       { ...STACK, itemId, step, options }, []);
   assert.ok(review(2201));
-  assert.equal(review(2201, 6), null, "the last step");
+  assert.equal(review(2201, 7), null, "the last step");
   assert.equal(review(2201, 0, []), null, "no bonus");
   assert.equal(review(2201, 0, [[STEPPED.corruptions[0], 4]]), null, "only a corruption");
   assert.equal(review(2201, 0, [[3, 12]], "Shadowgear"), null, "a charm");
@@ -446,8 +446,7 @@ test("craftTrade_ShouldRefuse_WhenGivenAnUnknownShardTheLastInTheLineOrABadAmoun
 });
 
 test("stoneLevel_ShouldFollowEachThirdClassBand_WhenGivenItsHighestMonsterLevel", () => {
-  // The Forge's Heart goes to 200, though its monsters stop at 189 until the Restless Hall opens (#237).
-  assert.deepEqual(DATA.refine.stoneLevel, BANDS.slice(5).map((band) => band.key === "forge" ? 201 : band.maxLevel + 1));
+  assert.deepEqual(DATA.refine.stoneLevel, BANDS.slice(5).map((band) => band.maxLevel + 1));
 });
 
 test("refineTry_ShouldCountEveryLevelsStonesAndFees_WhenGivenEachKindOfTry", () => {

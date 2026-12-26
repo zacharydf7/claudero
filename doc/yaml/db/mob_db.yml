@@ -44,6 +44,7 @@
 #   DamageTaken             Rate at which the monster will receive incoming damage. (Default: 100)
 #   Side                    Custom: the army it fights for (doc/mob_db.txt). (Default: 0, none)
 #   Footing                 Custom: whether it slips at half HP (doc/mob_db.txt). (Default: false)
+#   Unfinished              Custom: whether it hardens against its first touch (doc/mob_db.txt). (Default: false)
 #   GroupId                 Monster group ID. (Default: 0)
 #   Title                   Monster title. (Default: None)
 #   Ai                      Aegis monster type AI behavior. (Default: 06)

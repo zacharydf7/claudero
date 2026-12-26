@@ -1,4 +1,5 @@
 import { html, raw } from "hono/html";
+import { actName } from "./acts.ts";
 import type { IssueWithComments } from "./digest.ts";
 import { formatSize, type DownloadFile } from "./downloads.ts";
 import type { AdventureData, AdventureItem, Venture } from "./adventures.ts";
@@ -1005,7 +1006,7 @@ export function updatesPage({ released, roadmap }: Updates, waiting: Issue[]) {
 
 /** A place's name, with its act and recommended power when it has them. */
 export function huntPlace(place: HuntPlace) {
-  const details = [place.act === null ? "" : `Act ${place.act}`, place.power === null ? "" : `power ${place.power}`]
+  const details = [place.act === null ? "" : actName(place.act), place.power === null ? "" : `power ${place.power}`]
     .filter(Boolean);
   return details.length ? `${place.name} (${details.join(", ")})` : place.name;
 }
@@ -1049,7 +1050,7 @@ function ventureCard(venture: Venture, record: VentureRecord | undefined, signed
     ${picture ? html`<img class="venture-boss" src="/img/monster/${picture}.png" alt="">` : ""}
     <h2>${venture.name}</h2>
     <p>Opened by <strong>${venture.npc}</strong> in ${venture.place}${
-      venture.act === null ? "" : ` (Act ${venture.act})`}.
+      venture.act === null ? "" : ` (${actName(venture.act)})`}.
       ${venture.waypoint ? `${venture.npc} offers it once you've found ${venture.waypoint.name}.` : ""}
       ${venture.levels
         ? `Levels ${venture.levels[0]} to ${venture.levels[1]}, recommended power ${venture.power}. At Ascendancy, once

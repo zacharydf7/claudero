@@ -1082,6 +1082,15 @@ Body:
     Title: Cold Footprints
   - Id: 95030
     Title: Reforged
+  # The Unmade (npc/custom/loose_roots.txt)
+  - Id: 90601
+    Title: Outward
+  - Id: 90602
+    Title: "What Nobody Finished: The Edge"
+  - Id: 99001
+    Title: Something in Here
+  - Id: 99005
+    Title: "Wanted: Elites"
   - Id: 90101
     Title: The Embalmer
     Targets:
@@ -1361,6 +1370,10 @@ Body:
     Title: "Notes: The Dead Trees"
   - Id: 97065
     Title: "Where Next: Emberfall"
+  - Id: 97066
+    Title: "Where Next: The Unmade"
+  - Id: 97067
+    Title: "Outward: What Touches Them First"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

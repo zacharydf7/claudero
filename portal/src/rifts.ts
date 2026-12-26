@@ -1,3 +1,4 @@
+import { actName } from "./acts.ts";
 import type { Database } from "./database.ts";
 
 const WEEK = 604800;
@@ -15,7 +16,7 @@ export type RiftState = { owner: string }
 
 /** The rift state of a map at `now`, or null if no Memory Rift leads there. */
 export function riftState(db: Database, map: string, now = Date.now()): RiftState | null {
-  const pools = [...db.acts.map(({ act, rifts }) => ({ owner: `Act ${act}`, rifts })),
+  const pools = [...db.acts.map(({ act, rifts }) => ({ owner: actName(act), rifts })),
     ...db.bandRifts.map(({ name, rifts }) => ({ owner: name, rifts }))];
   for (const { owner, rifts } of pools) {
     const place = rifts.indexOf(map);

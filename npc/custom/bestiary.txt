@@ -412,7 +412,7 @@ function	script	F_Bestiary	{
 			// pass select()'s 2047 characters.
 			deletearray .@menu$;
 			for (.@act = 1; .@act <= $@Acts; .@act++)
-				.@menu$[.@act - 1] = "Act " + .@act;
+				.@menu$[.@act - 1] = callfunc("F_ActName", .@act);
 			.@menu$[$@Acts] = "Another map (type its name)";
 			.@act = select(implode(.@menu$, ":"));
 			if (.@act > $@Acts)
@@ -666,3 +666,4 @@ a2_camp,340,222,4	duplicate(Bestiary Keeper)	Bestiary Keeper#a2	4_M_SAGE_C
 a3_camp,136,109,4	duplicate(Bestiary Keeper)	Bestiary Keeper#a3	4_M_SAGE_C
 a4_camp,195,201,4	duplicate(Bestiary Keeper)	Bestiary Keeper#a4	4_M_SAGE_C
 a5_camp,105,147,2	duplicate(Bestiary Keeper)	Bestiary Keeper#a5	4_M_SAGE_C
+a6_camp,63,91,5	duplicate(Bestiary Keeper)	Bestiary Keeper#a6	4_M_SAGE_C

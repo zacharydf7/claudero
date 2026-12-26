@@ -1491,3 +1491,12 @@ Body:
         bonus bAtkRate,5;
         bonus bMatkRate,5;
       }
+  - Combos:
+      - Combo:
+          - Lonesocket_Card
+          - Wrongleg_Card
+          - Root_Knotter_Card
+    Script: |
+      bonus2 bIgnoreResRaceRate,RC_All,5;
+      bonus2 bIgnoreMResRaceRate,RC_All,5;
+      bonus bDelayrate,-4;

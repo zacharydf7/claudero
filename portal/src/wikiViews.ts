@@ -1,4 +1,5 @@
 import { html, raw } from "hono/html";
+import { actName } from "./acts.ts";
 import type { Database } from "./database.ts";
 import { monsterLink } from "./databaseViews.ts";
 import type { WikiPage } from "./wiki.ts";
@@ -40,7 +41,7 @@ function listing(index: WikiIndex, pick: WikiPick, acts: number[]) {
   const entries = pickEntries(index.entries, pick);
   if (!entries.length) return html`<section class="card"><p class="muted">Nothing here yet.</p></section>`;
   if (pick.act === null) {
-    return html`${acts.map((act) => listCard(`Act ${act}`, entries.filter((entry) => entry.act === act)))}${
+    return html`${acts.map((act) => listCard(actName(act), entries.filter((entry) => entry.act === act)))}${
       listCard(pick.kind ? WIKI_KINDS[pick.kind] : "", entries.filter((entry) => entry.act === null))}`;
   }
   const quests = entries.filter(({ kind }) => kind === "quest");
@@ -65,7 +66,7 @@ export function wikiIndexPage(index: WikiIndex, database: Database, pick: WikiPi
         <button type="submit">Search</button>
       </form>
       <nav class="journal-filters" aria-label="Act">${link(wikiHref(pick, { act: null }), pick.act === null, "Every act")}${
-        acts.map((act) => link(wikiHref(pick, { act }), act === pick.act, `Act ${act}`))}</nav>
+        acts.map((act) => link(wikiHref(pick, { act }), act === pick.act, actName(act)))}</nav>
       <nav class="journal-filters" aria-label="Kind">${link(wikiHref(pick, { kind: null }), pick.kind === null, "Everything")}${
         kinds.map(([kind, label]) => link(wikiHref(pick, { kind }), kind === pick.kind, label))}</nav>
     </section>
@@ -77,7 +78,7 @@ export function wikiIndexPage(index: WikiIndex, database: Database, pick: WikiPi
     : pick.act === null && pick.kind === null ? html`${database.acts.map(({ act, areas }) => {
       const listed = index.entries.filter((entry) => entry.act === act);
       const count = (kind: WikiKind) => listed.filter((entry) => entry.kind === kind).length;
-      return html`<a class="card character" href="/wiki?act=${act}"><h2>Act ${act}: ${areas[0][1]}</h2>
+      return html`<a class="card character" href="/wiki?act=${act}"><h2>${actName(act)}: ${areas[0][1]}</h2>
         <p class="muted">${count("map")} maps, ${count("quest")} quests and ${count("boss")} bosses</p></a>`;
     })}${index.pages.filter(({ kind }) => kind !== "map").map((page) => html`<a class="card character"
       href="/wiki/${page.slug}"><h2>${page.title}</h2><p class="muted">${raw(page.summary)}</p></a>`)}`
@@ -109,7 +110,7 @@ function mapFacts(index: WikiIndex, { places, levels: [from, to], bosses, quests
 /** One page of the Wiki. The switch at the top shows all its spoilers. */
 export function wikiPage(entry: WikiPage, index: WikiIndex, database: Database) {
   const about = index.facts.get(entry);
-  const place = about ? { href: `/wiki?act=${about.act}`, label: `Act ${about.act}` }
+  const place = about ? { href: `/wiki?act=${about.act}`, label: actName(about.act) }
     : { href: `/wiki?kind=${entry.kind}`, label: WIKI_KINDS[entry.kind] };
   return html`<div class="card guide wiki">
     <p class="muted"><a href="/wiki">Wiki</a> › <a href="${place.href}">${place.label}</a></p>

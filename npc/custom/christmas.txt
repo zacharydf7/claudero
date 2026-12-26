@@ -32,23 +32,31 @@ xm_fild01	mapflag	loadevent
 xm_toy01	mapflag	loadevent
 xm_toy02	mapflag	loadevent
 
-// Shows each event area's name and levels on entry, as Acts does for the act maps (acts.txt). The event uses act
-// slot 6 so the waypoint stones in acts.txt work here too. $@Acts stays 5, so Acts skips these maps: it doesn't show
-// a second banner or set a save point, and Lutie isn't offered as a camp ride.
+// Shows each event area's name and levels on entry, as Acts does for the act maps (acts.txt). The event uses act slot 9
+// so the waypoint stones in acts.txt work here too. $@Acts is below that, so Acts skips these maps: it doesn't show a
+// second banner or set a save point, and Lutie isn't offered as a camp ride.
 -	script	Christmas	-1,{
 	end;
 
 OnInit:
 	$@CaneDust = 1;	// what a Candy Cane trades for while Santa's shop is closed (F_WebCaneDust)
-	setarray $@A6Maps$, "xm_town", "xm_fild01", "xm_toy01", "xm_toy02";
-	setarray $@A6Names$, "Lutie", "Lutie Snowfield", "Toy Factory F1", "Toy Factory F2";
-	setarray $@A6MinLevel, 0, 40, 43, 46;
-	setarray $@A6MaxLevel, 0, 44, 46, 50;
-	// Waypoints, in the order of their bits in #A6Waypoints (new ones go at the end): the map and where travel
+	setarray $@A9Maps$, "xm_town", "xm_fild01", "xm_toy01", "xm_toy02";
+	setarray $@A9Names$, "Lutie", "Lutie Snowfield", "Toy Factory F1", "Toy Factory F2";
+	setarray $@A9MinLevel, 0, 40, 43, 46;
+	setarray $@A9MaxLevel, 0, 44, 46, 50;
+	// Waypoints, in the order of their bits in #A9Waypoints (new ones go at the end): the map and where travel
 	// lands, next to its stone.
-	setarray $@A6WaypointMaps$, "xm_town", "xm_fild01", "xm_toy01", "xm_toy02";
-	setarray $@A6WaypointX, 146, 82, 207, 133;
-	setarray $@A6WaypointY, 125, 243, 21, 125;
+	setarray $@A9WaypointMaps$, "xm_town", "xm_fild01", "xm_toy01", "xm_toy02";
+	setarray $@A9WaypointX, 146, 82, 207, 133;
+	setarray $@A9WaypointY, 125, 243, 21, 125;
+	end;
+
+// The event used act slot 6 until the Unmade took it (#276): an account's waypoints move over once.
+OnPCLoginEvent:
+	if (#A6Waypoints && !#A6Reached) {
+		#A9Waypoints |= #A6Waypoints;
+		#A6Waypoints = 0;
+	}
 	end;
 
 OnPCLoadMapEvent:
@@ -56,19 +64,19 @@ OnPCLoadMapEvent:
 	if (.@map$ == @xmas_area$)
 		end;
 	@xmas_area$ = .@map$;
-	.@i = inarray($@A6Maps$, .@map$);
+	.@i = inarray($@A9Maps$, .@map$);
 	if (.@i < 0)
 		end;
-	announce $@A6Names$[.@i], bc_self, 0xFFE070;
-	callfunc "F_AreaPower", $@A6MinLevel[.@i], $@A6MaxLevel[.@i];
+	announce $@A9Names$[.@i], bc_self, 0xFFE070;
+	callfunc "F_AreaPower", $@A9MinLevel[.@i], $@A9MaxLevel[.@i];
 	end;
 }
 
-// Waypoint stones (acts.txt): Waypoint#500 is the event's bit 0, Lutie.
-xm_town,146,128,4	duplicate(Waypoint)	Waypoint#500	1_JOURNEY_STONE_F,3,3
-xm_fild01,82,246,4	duplicate(Waypoint)	Waypoint#501	1_JOURNEY_STONE_F,3,3
-xm_toy01,207,18,4	duplicate(Waypoint)	Waypoint#502	1_JOURNEY_STONE_D,3,3
-xm_toy02,133,128,4	duplicate(Waypoint)	Waypoint#503	1_JOURNEY_STONE_D,3,3
+// Waypoint stones (acts.txt): Waypoint#800 is the event's bit 0, Lutie.
+xm_town,146,128,4	duplicate(Waypoint)	Waypoint#800	1_JOURNEY_STONE_F,3,3
+xm_fild01,82,246,4	duplicate(Waypoint)	Waypoint#801	1_JOURNEY_STONE_F,3,3
+xm_toy01,207,18,4	duplicate(Waypoint)	Waypoint#802	1_JOURNEY_STONE_D,3,3
+xm_toy02,133,128,4	duplicate(Waypoint)	Waypoint#803	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // Each warp sits where the original map's own warp was. The Snowfield's south road to Aldebaran gets none.
@@ -145,6 +153,7 @@ a2_camp,356,214,2	duplicate(Event Courier)	Event Courier#a2	4_M_MIDDLE1
 a3_camp,116,94,5	duplicate(Event Courier)	Event Courier#a3	4_M_MIDDLE1
 a4_camp,191,171,0	duplicate(Event Courier)	Event Courier#a4	4_M_MIDDLE1
 a5_camp,104,114,2	duplicate(Event Courier)	Event Courier#a5	4_M_MIDDLE1
+a6_camp,95,57,1	duplicate(Event Courier)	Event Courier#a6	4_M_MIDDLE1
 xm_town,145,132,4	duplicate(Event Courier)	Event Courier#xm	4_M_REINDEER
 
 //===== Lutie ================================================

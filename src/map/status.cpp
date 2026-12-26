@@ -2944,6 +2944,7 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 		md->duelist = 0;
 		md->side = 0;
 		md->footing = 0;
+		md->touches[0] = md->touches[1] = 0;
 		md->dummy = false;
 		md->ud.group_id = md->db->group_id;
 	}
@@ -9207,6 +9208,8 @@ static int16 status_calc_res(block_list *bl, status_change *sc, int32 res)
 	if (sc == nullptr || sc->empty())
 		return cap_value(res, 0, SHRT_MAX);
 
+	if (sc->hasSCE(SC_HARD_WEAPON))	// Custom: battle_first_touch
+		res += HARD_RES;
 	if (sc->getSCE(SC_FIRM_FAITH))
 		res += sc->getSCE(SC_FIRM_FAITH)->val3;
 	if (sc->getSCE(SC_D_MACHINE))
@@ -9222,7 +9225,7 @@ static int16 status_calc_res(block_list *bl, status_change *sc, int32 res)
 	if (sc->getSCE(SC_TOXIN_OF_MANDARA))
 		res -= sc->getSCE(SC_TOXIN_OF_MANDARA)->val2;
 
-	return (int16)cap_value(res, 0, SHRT_MAX);
+	return sc->hasSCE(SC_SOFT) ? 0 : (int16)cap_value(res, 0, SHRT_MAX);
 }
 
 /**
@@ -9237,6 +9240,8 @@ static int16 status_calc_mres(block_list *bl, status_change *sc, int32 mres)
 	if (sc == nullptr || sc->empty())
 		return cap_value(mres, 0, SHRT_MAX);
 
+	if (sc->hasSCE(SC_HARD_MAGIC))	// Custom: battle_first_touch
+		mres += HARD_RES;
 	if (sc->getSCE(SC_GOLDENE_TONE))
 		mres += sc->getSCE(SC_GOLDENE_TONE)->val2;
 	if (sc->getSCE(SC_SHADOW_STRIP) && bl->type != BL_PC)
@@ -9244,7 +9249,7 @@ static int16 status_calc_mres(block_list *bl, status_change *sc, int32 mres)
 	if (sc->getSCE(SC_GEF_NOCTURN))
 		mres -= sc->getSCE(SC_GEF_NOCTURN)->val2;
 
-	return (int16)cap_value(mres, 0, SHRT_MAX);
+	return sc->hasSCE(SC_SOFT) ? 0 : (int16)cap_value(mres, 0, SHRT_MAX);
 }
 
 /**

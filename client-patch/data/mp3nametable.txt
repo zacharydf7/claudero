@@ -1938,4 +1938,6 @@ a3_fild07.rsw#bgm\\63.mp3#
 a3_lib.rsw#bgm\\180.mp3#
 a3_wreck.rsw#bgm\\17.mp3#
 drill_yard.rsw#bgm\\08.mp3#
+a6_roots.rsw#bgm\\195.mp3#
+a6_camp.rsw#bgm\\206.mp3#
 // --- End of custom maps ---

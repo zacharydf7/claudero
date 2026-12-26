@@ -51,11 +51,11 @@ PLACED = re.compile(r'^([\w@-]+),(\d+),(\d+)(?:,\d+)?\t(?:script|warp|warp2|dupl
 EVENT_MAPS = [('xm_fild01', 'Lutie Snowfield', (80, 248)), ('xm_toy01', 'Toy Factory F1', (205, 16)),
               ('xm_toy02', 'Toy Factory F2', (131, 130))]
 # The regions of the third-class act areas (from level THIRD_CLASS) that a quest unlocks ($@A<act>Unlock), by act:
-# Emberfall's, the Glassfall's, the Tidefall's, Soulfall's and Skyfall's after Act 5, so that mastering an act doesn't wait
-# on them. They're stars.txt's last region names. An earlier area behind a story quest, such as the Lady's court, stays in its act.
+# Emberfall's, the Glassfall's, the Tidefall's, Soulfall's and Skyfall's after Act 5, and the Unmade's, so that mastering an
+# act doesn't wait on them. They're stars.txt's last region names. An earlier area behind a story quest, such as the Lady's court, stays in its act.
 # From level FORGE on, Act 5's are the Forge's Heart's (region 12).
 THIRD_CLASS = 100
-UNLOCKED_REGIONS = {1: 7, 2: 8, 3: 9, 4: 10, 5: 11}
+UNLOCKED_REGIONS = {1: 7, 2: 8, 3: 9, 4: 10, 5: 11, 6: 13}
 FORGE = 185
 # Every other area is a dungeon floor, with two chests.
 FIELDS = ('fild', 'shore', 'isle', 'ember', 'glass', 'tide', 'soul', 'coil')
@@ -111,7 +111,7 @@ def act_areas():
     then Lutie's (region 6), then the third-class areas a quest unlocks (UNLOCKED_REGIONS). They come last so that
     adding one doesn't move the chests' saved spots ($StarSpot, by map index) on the maps after it."""
     areas, unlocked = [], []
-    for act in range(1, 6):
+    for act in range(1, acts_build.ACTS + 1):
         text = (ROOT / f'npc/custom/act{act}.txt').read_text(encoding='utf-8')
 
         def array(name):
@@ -125,7 +125,7 @@ def act_areas():
         for i, (m, n) in enumerate(zip(array('Maps$'), array('Names$'))):
             if i:
                 if i in locked and levels[i] >= THIRD_CLASS:
-                    unlocked.append((m, n, 12 if levels[i] >= FORGE else UNLOCKED_REGIONS[act], waypoints[m]))
+                    unlocked.append((m, n, 12 if act == 5 and levels[i] >= FORGE else UNLOCKED_REGIONS[act], waypoints[m]))
                 else:
                     areas.append((m, n, act, waypoints[m]))
     return areas + [(m, n, 6, at) for m, n, at in EVENT_MAPS] + unlocked

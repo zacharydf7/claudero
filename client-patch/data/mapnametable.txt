@@ -1791,4 +1791,6 @@ a3_fild07.rsw#The Sinkmire#
 a3_lib.rsw#The Sunken Archive#
 a3_wreck.rsw#The Shipgraveyard#
 drill_yard.rsw#Training Grounds#
+a6_roots.rsw#The Loose Roots#
+a6_camp.rsw#Selvage#
 // --- End of custom maps ---

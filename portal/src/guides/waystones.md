@@ -21,7 +21,8 @@ modifier (the [Loot guide](/guide/loot) says which monsters count as mini-bosses
 
 - **Level 105 and up, anywhere outside an instance:** the tier follows the monster's level, up to the highest your
   account can open. That's Tier 1 to 5 in Emberfall, 3 to 8 in the Glassfall, 6 to 12 in the Tidefall, 10 to 17 in
-  Soulfall, 15 to 23 in Skyfall and 21 to 25 at the Forge's Heart. High-level monsters in the Memory Rifts count too.
+  Soulfall, 15 to 23 in Skyfall, 21 to 25 at the Forge's Heart and 25 in the Unmade. High-level monsters in the Memory
+  Rifts count too.
 - **Below level 105, on Act 5's maps and in Act 4's and Act 5's Memory Rifts:** Tier 1, 2 or 3.
 
 The Reckoning Ring is an instance, so bosses you call back there don't drop Waystones.

@@ -47,7 +47,7 @@ hunt = _module('hunt_build', 'deploy/hunt/build.py')
 waystones = _module('waystones', 'deploy/waystones.py')
 
 EVERY_CAMP = 'Every camp'
-CAMPS = [f'a{act}_camp' for act in range(1, 6)]
+CAMPS = [f'a{act}_camp' for act in range(1, acts_build.ACTS + 1)]
 LUTIE = 'Lutie, in December'
 ALBUM = 'Album Keeper, every camp'
 DUST = 60006  # Shard Dust
@@ -173,11 +173,12 @@ def quests(tables, quest_list):
     first = re.search(r'if \(!getd\(\.@day\$\)\) \{(.*?)\} else \{(.*?)\}', bounty, re.S)
     daily = re.findall(r'getitem (\d+), \.(\w+)\[\.@act\];', first[2])
     waves = cases(wave)
-    for act in range(1, 6):
-        reward((90 + act) * 1000 + shared['BountyBoard'], GETITEM.findall(first[1]), note='the first bounty only')
-        reward((90 + act) * 1000 + shared['BountyBoard'], [(item, array(bounty, key)[act]) for item, key in daily],
-               note='each bounty after the first')
-        reward((90 + act) * 1000 + shared['WaveEvent'], GETITEM.findall(waves[act]))
+    for act in range(1, acts_build.ACTS + 1):
+        board = acts_build.side_base(act) + shared['BountyBoard']
+        reward(board, GETITEM.findall(first[1]), note='the first bounty only')
+        reward(board, [(item, array(bounty, key)[act]) for item, key in daily], note='each bounty after the first')
+        if act in waves:
+            reward(acts_build.side_base(act) + shared['WaveEvent'], GETITEM.findall(waves[act]))
 
 
 def hatter(tables, ventures):

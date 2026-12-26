@@ -65,3 +65,11 @@ Body:
     Stats: 60
     Range: 125
     Bonus: 35
+  - Step: 7
+    Name: Selvage
+    Level: 200
+    Stone: 60728
+    Stones: 6
+    Stats: 70
+    Range: 150
+    Bonus: 40

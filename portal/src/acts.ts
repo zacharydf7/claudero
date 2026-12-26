@@ -50,6 +50,9 @@ export interface ActsData {
   acts: { act: number; quests: ActQuest[]; respawns: ActRespawn[] }[];
 }
 
+/** What an act is called: the one after the five is the Unmade (F_ActName in npc/custom/acts.txt). */
+export const actName = (act: number) => (act === 6 ? "The Unmade" : `Act ${act}`);
+
 export function loadActs(): ActsData {
   return JSON.parse(readFileSync(new URL("./acts.json", import.meta.url), "utf8"));
 }

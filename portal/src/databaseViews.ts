@@ -1,4 +1,5 @@
 import { html, raw } from "hono/html";
+import { actName } from "./acts.ts";
 import { type Database, type DbItem, type DbMap, type DbMonster, effectPattern, raceName } from "./database.ts";
 import {
   type DatabaseFound, type DatabaseKind, type DatabasePick, FILTERS, isFiltered, pickAddress, picksAny,
@@ -605,7 +606,7 @@ export function mapPage(db: Database, place: DbMap, slow: SlowSpawns = NO_SLOW_S
       ${place.minimap ? html`<img class="db-minimap" src="/img/map/${place.minimap}.webp" alt="">` : ""}
       <div>
         <h1>${place.name}</h1>
-        <p class="muted">${[place.act === null ? "" : `Act ${place.act}`,
+        <p class="muted">${[place.act === null ? "" : actName(place.act),
           place.power === null ? "" : `recommended power ${place.power}`, place.map].filter(Boolean).join(" · ")}</p>
         ${riftLine(db, place.map)}
       </div>

@@ -135,7 +135,7 @@ def guided_attacks():
 def field_attacks():
     """{monster: its attack skills at their highest level}, for the ordinary monsters of the acts' maps."""
     mobs = merged(['db/re/mob_db.yml', 'db/import/mob_db.yml'])
-    field = {spawn['mob'] for spawn in spawns() if re.match(r'a[1-5]_(?!rift)', spawn['map'])
+    field = {spawn['mob'] for spawn in spawns() if re.match(r'a[1-6]_(?!rift)', spawn['map'])
              and mobs[spawn['mob']].get('Class') != 'Boss'}
     entries = merged(['db/re/skill_db.yml', 'db/import/skill_db.yml'])
     levels = {mob: {} for mob in sorted(field)}

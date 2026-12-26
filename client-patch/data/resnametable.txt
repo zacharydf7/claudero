@@ -4198,4 +4198,8 @@ drill_yard.rsw#tra_fild.rsw#
 drill_yard.gat#tra_fild.gat#
 drill_yard.gnd#tra_fild.gnd#
 유저인터페이스\map\drill_yard.bmp#유저인터페이스\map\tra_fild.bmp#
+a6_roots.rsw#jor_root1.rsw#
+a6_roots.gat#jor_root1.gat#
+a6_roots.gnd#jor_root1.gnd#
+유저인터페이스\map\a6_roots.bmp#유저인터페이스\map\jor_root1.bmp#
 // --- End of custom maps ---

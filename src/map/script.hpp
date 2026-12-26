@@ -525,6 +525,7 @@ enum unitdata_mobtypes {
 	UMOB_TOPTAKEN,
 	UMOB_HITSDEALT,
 	UMOB_TOPDEALT,
+	UMOB_TOUCH,
 };
 
 enum unitdata_homuntypes {

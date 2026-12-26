@@ -1542,6 +1542,11 @@ enum sc_type : int16 {
 	SC_FORGE_BREAK,
 	SC_CAMP_COAL,	// more meals: saved statuses keep their numbers
 	SC_CAMP_LOAF,
+	SC_HARD_WEAPON,
+	SC_HARD_MAGIC,
+	SC_SOFT,
+	SC_CAMP_NOODLE,	// more meals
+	SC_CAMP_SHELL,
 
 	SC_MAX, //Automatically updated max, used in for's to check we are within bounds.
 };

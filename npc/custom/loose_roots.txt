@@ -1,0 +1,886 @@
+//===== EvermoreRO Script ====================================
+//= The Loose Roots (a6_roots, act6.txt, #276), the Unmade's first map. Nothing here is finished, and what touches a
+//= creature first decides what it hardens against: a player's weapon, or their magic (battle_first_touch in
+//= battle.cpp). What something else touches first stays soft: no RES or MRES, and 20% more EXP. That can be a root
+//= snare (Snare), a handful of gravel (F_Gravel), or a Halfhatch that bursts beside it (F_LooseKill). Stitchbeak, the
+//= boss, hardens again and again, and the snares around its nest undo it (BeakFight). Outward (90601), the first part
+//= of What Nobody Finished (90602) and Something in Here (99001) are here too, with the people of Selvage who give
+//= them. A6Out is how far Outward's lesson has come (2 once it's learned), A6Own and A6Else the kills it counts, A6Ties
+//= a bit for each root tied, and #A6Chick what an account's egg turned into. #UnmadeLegacy has a bit for each quest
+//= that has given its Legacy XP.
+//============================================================
+
+// F_Soften <monster>{, <boss too>}: something that isn't a player touches it. An untouched one goes soft for good, and
+// a boss, hardened or not, for 10 seconds, if <boss too>. Returns whether it did.
+function	script	F_Soften	{
+	getunitdata getarg(0), .@mob;
+	if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] < 31759 || .@mob[UMOB_MOBID] > 31765 || .@mob[UMOB_TOUCH] == 3)
+		return false;
+	if (.@mob[UMOB_MOBID] == 31765) {
+		if (!getarg(1, false))
+			return false;
+		sc_end SC_HARD_WEAPON, getarg(0);
+		sc_end SC_HARD_MAGIC, getarg(0);
+		sc_start SC_SOFT, 10000, 1, 10000, SCSTART_NOAVOID, getarg(0);
+		return true;
+	}
+	if (.@mob[UMOB_TOUCH])
+		return false;
+	sc_start SC_SOFT, INFINITE_TICK, 1, 10000, SCSTART_NOAVOID, getarg(0);
+	return true;
+}
+
+// F_SoftenAt <map>, <x>, <y>, <range>{, <boss too>}: the same for every monster that close, and returns how many it
+// was.
+function	script	F_SoftenAt	{
+	.@n = getareaunits(BL_MOB, getarg(0), getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3),
+		getarg(2) + getarg(3), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		.@soft += callfunc("F_Soften", .@gids[.@i], getarg(4, false));
+	return .@soft;
+}
+
+// F_Gravel (item 60727): thrown, it touches whatever nobody has touched yet within 5 cells.
+function	script	F_Gravel	{
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = callfunc("F_SoftenAt", .@m$, .@x, .@y, 5);
+	if (!.@n) {
+		dispbottom "There's nothing close by that hasn't been touched yet. You keep the gravel.", 0xCCCCCC;
+		getitem 60727, 1;
+		return;
+	}
+	specialeffect2 EF_STONECURSE;
+	dispbottom .@n + (.@n == 1 ? " creature stays" : " creatures stay") + " soft: the gravel got to " +
+		(.@n == 1 ? "it" : "them") + " first.", 0x99DD77;
+	return;
+}
+
+//===== Root snares ==========================================
+// A loop of root on the ground that snaps shut on the first creature to walk in, and touches everything within .Reach
+// cells of it. It's set again .Rest seconds later, and one by the nest (from .Nest on) .NestRest seconds, since those
+// undo Stitchbeak's hardening. Duplicates share their variables, so .Ready is each one's, by the number in its name.
+-	script	Snare	-1,1,1,{
+	mes "[Root Snare]";
+	mes "^777777A loop of root, lying in wait for nobody in particular. ^0000FFLead a creature over it before you " +
+		"touch it^777777, and it's the snare that got there first: the creature and everything within " + .Reach + " " +
+		"cells of it stay soft.^000000";
+	mes "^777777Once it snaps, it takes " + (atoi(replacestr(strnpcinfo(2), "sn", "")) >= .Nest ? .NestRest : .Rest) +
+		" seconds to be ready again.^000000";
+	close;
+
+// A player's own feet don't set it off.
+OnTouch:
+	end;
+
+OnTouchNPC:
+	.@k = atoi(replacestr(strnpcinfo(2), "sn", ""));
+	.@now = gettimetick(2);
+	if (.@now < .Ready[.@k])
+		end;
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	if (!callfunc("F_SoftenAt", .@m$, .@x, .@y, .Reach, .@k >= .Nest))
+		end;
+	.Ready[.@k] = .@now + (.@k >= .Nest ? .NestRest : .Rest);
+	specialeffect EF_SPRINGTRAP, AREA, strnpcinfo(0);
+	end;
+
+OnInit:
+	.Reach = 3;
+	.Rest = 5;
+	.Nest = 24;
+	.NestRest = 25;
+	end;
+}
+a6_roots,31,17,0	duplicate(Snare)	Root Snare#sn0	4_ROPEPILE,1,1
+a6_roots,32,74,0	duplicate(Snare)	Root Snare#sn1	4_ROPEPILE,1,1
+a6_roots,36,262,0	duplicate(Snare)	Root Snare#sn2	4_ROPEPILE,1,1
+a6_roots,45,208,0	duplicate(Snare)	Root Snare#sn3	4_ROPEPILE,1,1
+a6_roots,61,137,0	duplicate(Snare)	Root Snare#sn4	4_ROPEPILE,1,1
+a6_roots,78,89,0	duplicate(Snare)	Root Snare#sn5	4_ROPEPILE,1,1
+a6_roots,84,34,0	duplicate(Snare)	Root Snare#sn6	4_ROPEPILE,1,1
+a6_roots,94,264,0	duplicate(Snare)	Root Snare#sn7	4_ROPEPILE,1,1
+a6_roots,99,221,0	duplicate(Snare)	Root Snare#sn8	4_ROPEPILE,1,1
+a6_roots,111,76,0	duplicate(Snare)	Root Snare#sn9	4_ROPEPILE,1,1
+a6_roots,124,119,0	duplicate(Snare)	Root Snare#sn10	4_ROPEPILE,1,1
+a6_roots,136,45,0	duplicate(Snare)	Root Snare#sn11	4_ROPEPILE,1,1
+a6_roots,150,200,0	duplicate(Snare)	Root Snare#sn12	4_ROPEPILE,1,1
+a6_roots,162,90,0	duplicate(Snare)	Root Snare#sn13	4_ROPEPILE,1,1
+a6_roots,162,243,0	duplicate(Snare)	Root Snare#sn14	4_ROPEPILE,1,1
+a6_roots,181,52,0	duplicate(Snare)	Root Snare#sn15	4_ROPEPILE,1,1
+a6_roots,185,157,0	duplicate(Snare)	Root Snare#sn16	4_ROPEPILE,1,1
+a6_roots,226,123,0	duplicate(Snare)	Root Snare#sn17	4_ROPEPILE,1,1
+a6_roots,226,171,0	duplicate(Snare)	Root Snare#sn18	4_ROPEPILE,1,1
+a6_roots,227,48,0	duplicate(Snare)	Root Snare#sn19	4_ROPEPILE,1,1
+a6_roots,231,211,0	duplicate(Snare)	Root Snare#sn20	4_ROPEPILE,1,1
+a6_roots,238,265,0	duplicate(Snare)	Root Snare#sn21	4_ROPEPILE,1,1
+a6_roots,267,154,0	duplicate(Snare)	Root Snare#sn22	4_ROPEPILE,1,1
+a6_roots,274,219,0	duplicate(Snare)	Root Snare#sn23	4_ROPEPILE,1,1
+a6_roots,246,180,0	duplicate(Snare)	Root Snare#sn24	4_ROPEPILE,1,1
+a6_roots,260,180,0	duplicate(Snare)	Root Snare#sn25	4_ROPEPILE,1,1
+a6_roots,246,193,0	duplicate(Snare)	Root Snare#sn26	4_ROPEPILE,1,1
+a6_roots,260,193,0	duplicate(Snare)	Root Snare#sn27	4_ROPEPILE,1,1
+
+//===== Stitchbeak ===========================================
+// A bird sewn together out of what was left over. It hardens every 15 seconds against whichever has hurt it more,
+// weapons or magic (battle_first_touch), and a snare or a Halfhatch that bursts beside it undoes that for 10 seconds.
+// Every .Cycle seconds it dives at up to three marked players, and spreads its wings to throw a gust at whoever is in
+// front of it. At each .Mark percent of its HP, where hits stop for at least .StageFor seconds, it calls .Brood
+// Halfhatches.
+-	script	BeakFight	-1,{
+OnInit:
+	.Map$ = "a6_roots";
+	.Mob = 31765;
+	.X = 253;
+	.Y = 186;
+	.Range = 17;
+	setarray .Mark, 75, 50, 25, 0;
+	.StageFor = 20;
+	.Cycle = 14;
+	.Brood = 4;
+	.IdleFor = 60;
+	setarray .Told$[1], "Stitchbeak : (The seams pull tight. Weapons slide off.)",
+		"Stitchbeak : (The feathers go dull. Magic slides off.)", "Stitchbeak : (Something gives. It's soft all over!)";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	.@now = gettimetick(2);
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X, .Y) > .Range + 2)
+		unitslide .Boss, .X, .Y;
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.At) {
+		if (!.@mob[UMOB_TARGETID])
+			return;
+		.At = .StageAt = .@now;
+		mapannounce .Map$, "Stitchbeak is off its nest! Lead it over the snares when it hardens.", bc_map, 0xFFB366;
+	}
+	if (!.@near) {
+		if (++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			unitslide .Boss, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (.HeldTo && .@now >= .HeldTo) {
+		.HeldTo = 0;
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	}
+	if (!.HeldTo && !.@mob[UMOB_TARGETID])
+		unitattack .Boss, .@near;
+	if (.@mob[UMOB_TOUCH] != .Touch) {
+		.Touch = .@mob[UMOB_TOUCH];
+		if (.Touch)
+			unittalk .Boss, .Told$[.Touch];
+	}
+	if (.@now >= .StageAt + .StageFor && .Stage < 3 && .@mob[UMOB_HP] <= callsub(S_Mark, .@mob[UMOB_MAXHP])) {
+		.Stage++;
+		.StageAt = .@now;
+		setunitdata .Boss, UMOB_HPMARK, .Stage < 3 ? callsub(S_Mark, .@mob[UMOB_MAXHP]) : 0;
+		callsub S_Call;
+	}
+	switch (.Beat++ % .Cycle) {
+	case 2:
+		.Dives = callfunc("F_MarkPlayers", .Map$, .X, .Y, .Range, "#lrdive", .DiveX, .DiveY);
+		break;
+	case 4:
+		for (.@i = 0; .@i < .Dives; .@i++) {
+			specialeffect EF_WINDHIT, AREA, "#lrdive" + .@i;
+			callfunc "F_Burst", .Map$, .DiveX[.@i], .DiveY[.@i], 2, 30,
+				"Stitchbeak comes down on you, beak first. Keep off the spots it marks!";
+		}
+		.Dives = 0;
+		break;
+	case 8:
+		.HeldTo = .@now + 2;
+		callfunc "F_BossHold", .Boss;
+		if (getunittype(.@mob[UMOB_TARGETID]) == BL_PC) {
+			getmapxy .@m$, .@x, .@y, BL_PC, .@mob[UMOB_TARGETID];
+			setunitdata .Boss, UMOB_LOOKDIR, callfunc("F_Dir", .@x - .@mob[UMOB_X], .@y - .@mob[UMOB_Y]);
+		}
+		unittalk .Boss, "Stitchbeak : (It spreads its wings. You can see daylight through the seams.)";
+		break;
+	case 10:
+		.@n = callfunc("F_Facing", .Boss, .Map$, 10, false, .@hit);
+		for (.@i = 0; .@i < .@n; .@i++)
+			callfunc "F_Struck", .@hit[.@i], 25,
+				"The gust goes through you, and it's full of needles. Get behind it when it spreads its wings!";
+		movenpc "#lrdive0", .@mob[UMOB_X], .@mob[UMOB_Y];
+		specialeffect EF_DUSTSTORM, AREA, "#lrdive0";
+	}
+	return;
+
+// S_Mark <max HP>: the HP that this stage's hits stop at.
+S_Mark:
+	return max(1, getarg(0) / 100 * .Mark[.Stage]);
+
+S_Call:
+	callfunc "F_BroodCall", .Boss, .Map$, 31759, .Brood;
+	for (.@i = 0; .@i < .Brood; .@i++)
+		callfunc "F_Lesser", $@mobid[.@i], 40;
+	mapannounce .Map$, "Stitchbeak calls its young. Burst one next to it, and it goes soft!", bc_map, 0xFFE070;
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come.
+S_Rested:
+	.At = .Idle = .Beat = .Stage = .HeldTo = .Dives = .Touch = 0;
+	if (!.Boss)
+		return;
+	callfunc "F_BroodLeft", .Boss, true;
+	getunitdata .Boss, .@mob;
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	setunitdata .Boss, UMOB_HPMARK, callsub(S_Mark, .@mob[UMOB_MAXHP]);
+	return;
+}
+a6_roots,1,1,0	script	#lrdive0	HIDDEN_NPC,{
+	end;
+}
+a6_roots,1,1,0	duplicate(#lrdive0)	#lrdive1	HIDDEN_NPC
+a6_roots,1,1,0	duplicate(#lrdive0)	#lrdive2	HIDDEN_NPC
+
+// F_LooseKill (a kill hook, killhook.txt): a Halfhatch bursts, and touches everything within 2 cells before anybody
+// else can. Outward counts what its players kill, by what touched it first.
+function	script	F_LooseKill	{
+	if (strcharinfo(3) != "a6_roots" || getarg(0) < 31759 || getarg(0) > 31765)
+		return;
+	getunitdata killedgid, .@mob;
+	if (getarg(0) == 31759)
+		callfunc "F_SoftenAt", "a6_roots", getarg(1), getarg(2), 2, true;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (checkquest(90601) != 1 || A6Out < 2 || !.@mob[UMOB_TOUCH])
+			continue;
+		if (.@mob[UMOB_TOUCH] == 3) {
+			if (A6Else >= $@OutwardKills)
+				continue;
+			A6Else++;
+			dispbottom "Outward: something else touched it first. " + A6Else + " of " + $@OutwardKills + ".", 0x99DD77;
+		} else {
+			if (A6Own >= $@OutwardKills)
+				continue;
+			A6Own++;
+			dispbottom "Outward: you touched it first. " + A6Own + " of " + $@OutwardKills + ".", 0x99CCFF;
+		}
+		if (A6Own + A6Else == $@OutwardKills * 2)
+			dispbottom "Outward: that's enough of both. Go back to Embla in Selvage.", 0xFFE070;
+	}
+	return;
+}
+
+//===== Outward, and What Nobody Finished ====================
+// Embla came to draw a map of the edge of the world, and there turned out to be more of it. Outward (90601, begun by
+// Nib in the Forge's Heart) teaches RES and MRES. The Edge (90602) is the first part of the Unmade's story: tie the
+// three roots that lead nowhere.
+a6_camp,80,98,4	script	Embla#a6	4_EP21_MARISTELLA,{
+	mes "[Embla]";
+	switch (checkquest(90601)) {
+	case -1:
+		// Somebody else's character opened the way here.
+		mes "You didn't come through the hole, did you? You've got no soot on you. ^0000FFGo and see Nib, down in " +
+			"the Forge's Heart.^000000 She likes to show it to people herself.";
+		close;
+	case 1:
+		if (!A6Out)
+			callsub S_Meet;
+		if (A6Out == 1)
+			callsub S_Lesson;
+		callsub S_Outward;
+	}
+	switch (checkquest(90602)) {
+	case -1:
+		callsub S_Edge;
+	case 1:
+		if (A6Ties < 7) {
+			mes "Three roots, three ends. You've tied " + callfunc("F_BitCount", A6Ties) + ". ^0000FFThey're marked " +
+				"on your map when you're down there.^000000 Each takes 3 Loose Strands and 3 Bent Stitches.";
+			mes "Don't look down for long. There's nothing wrong with it. It's just that there's nothing in it.";
+			close;
+		}
+		callsub S_Knots;
+	}
+	switch (rand(3)) {
+	case 0:
+		mes "I've used up the ink and most of the soot. If you find anything black out there, and it doesn't mind, " +
+			"bring it.";
+		break;
+	case 1:
+		mes "I drew it all again last night, from the bridge. It's bigger than yesterday. I measured twice.";
+		break;
+	default:
+		mes "Something ate those knots. I keep my maps under my pillow now.";
+	}
+	mes "^777777(The story goes on in a later update.)^000000";
+	close;
+
+S_Meet:
+	mes "Stop. Don't lean on that, we haven't tied it yet. ^777777She has ink on her chin, three pencils in her hair " +
+		"and a roll of paper under each arm.^000000 You came through the hole! Nib said she'd find somebody.";
+	mes "I'm Embla. I draw maps. I came out here to draw the edge of the world, and I walked up to it, and ^0000FFit " +
+		"keeps going^000000.";
+	next;
+	mes "[Embla]";
+	mes "Somebody started all this, and got called away. Roots with no tree on them. Birds with the seams showing. " +
+		"Nobody's ever told any of it to stop, so it hasn't.";
+	mes "We call this place ^0000FFSelvage^000000. That's the strip along the edge of a cloth that keeps the rest from " +
+		"coming undone. It's a joke. ... It was a joke when there were two tents.";
+	A6Out = 1;
+	next;
+	mes "[Embla]";
+	return;
+
+S_Lesson:
+	mes "Before you go down there, look at this. ^777777There's something small and round in the crate beside her, " +
+		"asleep. It's half in its shell and half out of it.^000000";
+	mes "Watch. I throw a pebble at it.";
+	specialeffect EF_STONECURSE, SELF, "Something in a Crate#a6";
+	next;
+	mes "[Embla]";
+	mes "Nothing, see? It just looks at me. Now give me that stick. ^777777She lets it go back to sleep, picks " +
+		"another one out of the crate, and gives that one a tap with the stick.^000000";
+	specialeffect EF_GUARD, SELF, "Something in a Crate#a6";
+	mes "^777777Its shell goes gray and dull, like iron. She taps it again, and the stick bounces.^000000";
+	next;
+	while (true) {
+		mes "[Embla]";
+		mes "So, what happened? You look like somebody who hits things. Tell me.";
+		next;
+		.@pick = select("It got angry with you:It hardened against sticks:It hardened against everything");
+		mes "[Embla]";
+		if (.@pick == 2)
+			break;
+		mes .@pick == 1 ? "It's asleep. It does this in its sleep. Look at the shell, not at the face." :
+			"^777777She flicks a spark at the gray one with two fingers. It squeaks.^000000 No, magic still gets " +
+			"through. Think about which thing touched it first.";
+		next;
+	}
+	A6Out = 2;
+	A6Own = A6Else = 0;
+	setquest 97067;
+	questinfo_refresh;
+	mes "^0000FFIt hardens against the first thing that touches it.^000000 They're not finished, so whatever gets to " +
+		"them first, they think that's what the world's made of.";
+	mes "There's a word for it on your own status page. ^0000FFRES^000000 is against weapons, ^0000FFMRES^000000 " +
+		"against magic. Everything out here has a little of both, about a sixth off your damage. Touch it first, and " +
+		"it's a third.";
+	next;
+	mes "[Embla]";
+	mes "But the pebble did nothing. ^0000FFIf something that isn't you gets there first, it stays soft^000000: no " +
+		"RES, no MRES, and you learn a bit more from it. There are three ways:";
+	mes "^0000FFRoot snares^000000 lie around down there. Lead one over it. ^0000FFGravel^000000, you just throw. " +
+		"And ^0000FFHalfhatches^000000, the little ones: when they pop, they go all over whoever's next to them.";
+	next;
+	mes "[Embla]";
+	mes "Go and see for yourself. ^0000FF" + $@OutwardKills + " that you touched first, and " + $@OutwardKills + " " +
+		"that something else did.^000000 Over the bridge, north. Tove's got gravel if you need more than this.";
+	mes "^777777(" + callfunc("F_PowerLine", 200, 205) + ")^000000";
+	getitem 60727, 10;
+	close;
+
+S_Outward:
+	if (A6Own + A6Else < $@OutwardKills * 2) {
+		mes "Touched first by you: ^0000FF" + A6Own + " of " + $@OutwardKills + "^000000. By something else: ^0000FF" +
+			A6Else + " of " + $@OutwardKills + "^000000. Over the bridge, north.";
+		mes "Snares, gravel, or a Halfhatch that pops beside it. ^777777(Your quest log has what she told you.)^000000";
+		close;
+	}
+	mes "You feel it, don't you? The soft ones, it's like hitting bread. ^777777She writes that down. \"Like. " +
+		"Hitting. Bread.\"^000000";
+	next;
+	if (!callfunc("F_ChairReward", "Embla", 60728))
+		close;
+	completequest 90601;
+	if (checkquest(97067) != -1)
+		erasequest 97067;
+	callfunc "F_AreaLegacy", "#UnmadeLegacy", 1, 250, "Outward";
+	callfunc "F_SelvageGrows";
+	questinfo_refresh;
+	mes "[Embla]";
+	mes "There are stones out here, too. The Artisan says they'll take your gear further than it's ever been. " +
+		"^0000FFRe-forging it into Selvage^000000, he calls it. He's very excited. Go and be nice to him.";
+	next;
+	mes "[Embla]";
+
+S_Edge:
+	mes "I have a real job for you. Look. ^777777She unrolls a map. Everything on it is roots, and three of them run " +
+		"off the paper.^000000";
+	mes "Those hold up everything we're standing on. ^0000FFSo what are they tied to?^000000 I can see three ends " +
+		"from the bridge with a glass, and I can't see what's on them.";
+	next;
+	mes "[Embla]";
+	mes "Go to all three. If one's loose, ^0000FFtie it^000000: 3 Loose Strands and 3 Bent Stitches will do for " +
+		"each. The things down there are full of both.";
+	mes "^777777(" + callfunc("F_PowerLine", 200, 205) + ")^000000";
+	next;
+	if (select("I'll go and look:Not now") == 2)
+		close;
+	setquest 90602;
+	A6Ties = 0;
+	questinfo_refresh;
+	mes "[Embla]";
+	mes "One's in the ^0000FFnortheast^000000, one's in the ^0000FFwest^000000, in a hollow off the path, and one's " +
+		"in the far ^0000FFsouthwest^000000. And tell me exactly what you see. Don't make it nicer.";
+	close;
+
+S_Knots:
+	mes "All three? And what are they tied to?";
+	next;
+	select "Nothing. They just stop";
+	mes "[Embla]";
+	mes "^777777She sits down on a roll of paper.^000000 Nothing. So we've been standing on it the whole time, and " +
+		"it's been staying up out of habit.";
+	mes "Tell me about the last one again. The one that ^0000FFhad^000000 a knot.";
+	next;
+	select "Something chewed through it";
+	mes "[Embla]";
+	mes "So they were tied. Once. Somebody did it properly, and went away, and since then ^0000FFsomething's been " +
+		"coming along and eating the knots^000000.";
+	next;
+	if (!callfunc("F_ChairReward", "Embla", 60728))
+		close;
+	completequest 90602;
+	callfunc "F_AreaLegacy", "#UnmadeLegacy", 2, 300, "What Nobody Finished";
+	callfunc "F_SelvageGrows";
+	questinfo_refresh;
+	mes "[Embla]";
+	mes "Yours will hold. I'll have Tove look at them every morning. ^777777She draws three small knots on the map, " +
+		"and then, after a while, something with teeth, and a question mark.^000000";
+	mes "And look at the bridge. ^777777There are lights along it. They weren't there when you left.^000000 Tove " +
+		"says if you can tie a root to nothing, she can hang a lamp off it.";
+	mes "There's ground past the southeast, too. It's further than I can draw yet. ^777777(The story goes on in a " +
+		"later update.)^000000";
+	close;
+
+OnInit:
+	$@OutwardKills = 8;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "(checkquest(90601) == 1 && (A6Out < 2 || A6Own + A6Else >= " +
+		$@OutwardKills * 2 + ")) || (checkquest(90602) == 1 && A6Ties == 7)";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90601) == 2 && checkquest(90602) == -1";
+	end;
+}
+
+a6_camp,83,100,3	script	Something in a Crate#a6	23060,{
+	mes "^777777It's asleep. One of its feet is still in the shell. There's a label on the crate, in Embla's hand: " +
+		"\"DO NOT TOUCH. I MEAN IT. THAT'S THE WHOLE POINT.\"^000000";
+	close;
+}
+
+// The ends of the three roots. A6Ties has a bit for each one tied, by the number after #lr.
+-	script	RootEnd	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "lr", ""));
+	mes "[Root's End]";
+	if (checkquest(90602) != 1) {
+		mes checkquest(90602) == 2 ? "^777777Your knot's still there. You give it a pull. It holds.^000000" :
+			"^777777The root goes out over the edge for a few steps, and stops.^000000";
+		close;
+	}
+	if (A6Ties & 1 << .@k) {
+		mes "^777777You've tied this one. It isn't pretty.^000000";
+		close;
+	}
+	mes .See$[.@k];
+	if (F_Have(60724) < 3 || F_Have(60725) < 3) {
+		mes "Tying it takes 3 Loose Strands (you have " + F_Have(60724) + ") and 3 Bent Stitches (you have " +
+			F_Have(60725) + ").";
+		close;
+	}
+	next;
+	if (select("Tie it (3 Loose Strands, 3 Bent Stitches):Leave it") == 2)
+		close;
+	close2;
+	progressbar "FFE070", 4;
+	if (A6Ties & 1 << .@k || F_Have(60724) < 3 || F_Have(60725) < 3)
+		end;
+	F_Take(60724, 3);
+	F_Take(60725, 3);
+	A6Ties |= 1 << .@k;
+	specialeffect2 EF_ENDURE;
+	callfunc "F_EdgeMarks";
+	questinfo_refresh;
+	.@n = callfunc("F_BitCount", A6Ties);
+	dispbottom .Tied$[.@k] + " " + .@n + " of 3." + (.@n < 3 ? "" : " Go and tell Embla."), 0xFFE070;
+	end;
+
+OnInit:
+	setarray .See$,
+		"^777777The root goes out over the edge, nine steps, ten, and stops. It isn't broken. It stops like a " +
+			"sentence when somebody's called away. Nothing's holding it. Nothing's even near it.^000000",
+		"^777777There are pencil lines in the air where the rest of the root should be. You can put your hand " +
+			"through them. Next to them somebody's written, very neatly: \"and so on.\"^000000",
+		"^777777There's a knot in this one already. It's small and tight, and better than any you could make. " +
+			"^0000FFSomething has chewed right through it.^777777 The tooth marks are as wide as your hand.^000000";
+	setarray .Tied$, "You tie it to the only thing there is: itself.", "You tie it off where the pencil starts.",
+		"You tie it again, above the tooth marks.";
+	end;
+
+OnPCLoadMapEvent:
+	if (strnpcinfo(2) == "lr0" && strcharinfo(3) == "a6_roots")
+		callfunc "F_EdgeMarks";
+	end;
+}
+a6_roots,278,264,4	duplicate(RootEnd)	Root's End#lr0	4_ENERGY_WHITE
+a6_roots,62,152,4	duplicate(RootEnd)	Root's End#lr1	4_ENERGY_WHITE
+a6_roots,35,45,4	duplicate(RootEnd)	Root's End#lr2	4_ENERGY_WHITE
+
+// F_EdgeMarks: the ends that still need tying, on the attached player's minimap.
+function	script	F_EdgeMarks	{
+	callfunc "F_SpotMarks", "Root's End#lr", 3, checkquest(90602) == 1 ? ~A6Ties & 7 : 0, 61, 0xFFCC44;
+	return;
+}
+
+//===== Something in Here ====================================
+// The egg by the way in talks (99001). Whoever carries it (@egg, 1 or more: one plus the knocks it has taken) takes it
+// to one of four places, and what touches it first there decides what comes out. A hit cracks it, once every 2 seconds
+// at most, and at .Knocks it goes back to where it was; so it does when its carrier dies, teleports or leaves the map.
+a6_roots,48,270,4	script	Egg#lr	21968,{
+	mes "[Egg]";
+	switch (checkquest(99001)) {
+	case -1:
+		mes "Hello? You're standing in my light. I think it's my light. I haven't been out yet.";
+		if (checkquest(90601) != 2) {
+			mes "^777777It sounds busy. (Finish Outward first.)^000000";
+			close;
+		}
+		mes "I'm supposed to be something. Nobody's said what. I've been lying here waiting for whoever was going to " +
+			"tell me, and I think they've gone home.";
+		next;
+		mes "[Egg]";
+		mes "The lady with the pencils says it's ^0000FFwhatever touches me first^000000. And then I heard you all " +
+			"walking around with your swords and I thought, not that. Please not that.";
+		mes "There are four good places. I've been listening. ^0000FFWarm, humming, windy and cold.^000000 You pick. " +
+			"I've got no legs.";
+		next;
+		mes "[Egg]";
+		mes "And bring ^0000FF10 Lengths of Fur^000000 to put under me. I'm not hatching on a floor.";
+		mes "^777777(" + callfunc("F_PowerLine", 200, 205) + ")^000000";
+		next;
+		if (select("I'll carry you:Not now") == 2)
+			close;
+		setquest 99001;
+		questinfo_refresh;
+		mes "[Egg]";
+		break;
+	case 1:
+		if (@egg) {
+			mes "^777777There's a round dent in the moss where it was.^000000";
+			close;
+		}
+		break;
+	case 2:
+		mes "^777777An empty shell. You could swear it's still a bit smug.^000000";
+		close;
+	}
+	if (F_Have(60723) < 10) {
+		mes "You've got " + F_Have(60723) + " Length" + (F_Have(60723) == 1 ? "" : "s") + " of Fur. I said 10. The " +
+			"long ones have plenty. They can't even see where it ends.";
+		close;
+	}
+	mes "Right. Pick me up. Mind my shell: ^0000FFit takes " + .Knocks + " knocks, and then I'm rolling back " +
+		"here^000000. And no wings, no teleporting. I get sick.";
+	next;
+	if (select("Pick it up:Not yet") == 2 || checkquest(99001) != 1)
+		close;
+	close2;
+	getmapxy .@m$, @eggX, @eggY, BL_PC;
+	@egg = 1;
+	@eggHp = Hp;
+	@eggHit = 0;
+	callfunc "F_EggMarks";
+	cloakonnpcself "Egg#lr";
+	dispbottom "You're carrying the egg. The four places are on your map: warm, humming, windy and cold.", 0xFFE070;
+	end;
+
+OnInit:
+	.Map$ = "a6_roots";
+	.Knocks = 10;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(99001) == -1 && checkquest(90601) == 2";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(99001) == 1 && !@egg";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.@now = gettimetick(2);
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (@egg)
+			callsub S_Carried, .@now;
+		detachrid;
+	}
+	end;
+
+// S_Carried <now>: a second of carrying it.
+S_Carried:
+	.@far = callfunc("F_Jumped", "@egg");
+	if (isdead() || .@far) {
+		callsub S_Back, .@far ? "The egg gets sick when you teleport." : "You drop the egg.";
+		return;
+	}
+	if (Hp < @eggHp && getarg(0) >= @eggHit + 2) {
+		@eggHit = getarg(0);
+		@egg++;
+		if (@egg > .Knocks) {
+			callsub S_Back, "One knock too many.";
+			return;
+		}
+		dispbottom "The egg: \"Ow.\" That's " + (@egg - 1) + " of " + .Knocks + " knocks.", 0xFFAA66;
+	}
+	@eggHp = Hp;
+	return;
+
+S_Back:
+	@egg = 0;
+	cloakoffnpcself "Egg#lr";
+	callfunc "F_EggMarks";
+	dispbottom getarg(0) + " It rolls all the way back to where you found it, complaining.", 0xFF8866;
+	return;
+
+// It's back where it was for whoever left with it.
+OnPCLoadMapEvent:
+	if (@egg)
+		callsub S_Back, "The egg didn't come with you.";
+	end;
+}
+
+// F_EggMarks: the four places, on the attached player's minimap while they carry the egg.
+function	script	F_EggMarks	{
+	callfunc "F_SpotMarks", "#lregg", 4, @egg ? 15 : 0, 65, 0x99DDFF;
+	return;
+}
+
+-	script	EggPlace	-1,2,2,{
+	end;
+
+OnTouch:
+	if (!@egg || checkquest(99001) != 1)
+		end;
+	.@k = atoi(replacestr(strnpcinfo(2), "lregg", ""));
+	mes "[Egg]";
+	mes .Here$[.@k];
+	mes "^777777(It hatches where you put it down, and stays what it becomes.)^000000";
+	next;
+	if (select("Put it down here:Keep walking") == 2)
+		close;
+	if (!@egg || checkquest(99001) != 1 || F_Have(60723) < 10) {
+		mes "[Egg]";
+		mes "Where's my fur? You had fur. I'm not lying on that.";
+		close;
+	}
+	callfunc "F_SideDone", 99001, "#UnmadeLegacy", 4, 250, "Something in Here";
+	F_Take(60723, 10);
+	callfunc "F_SkySidePay", 60728;
+	@egg = 0;
+	#A6Chick = .@k + 1;
+	callfunc "F_EggMarks";
+	specialeffect2 EF_GUARD;
+	mes "[Egg]";
+	mes .Out$[.@k];
+	next;
+	mes "[" + $@ChickName$[.@k + 1] + "]";
+	mes .First$[.@k];
+	mes "^777777It looks at its feet for a while. Then it sets off for the bridge without you. (You'll find it in " +
+		"Selvage.)^000000";
+	close;
+
+OnInit:
+	setarray $@ChickName$[1], "Crumb", "Many", "Draft", "Glimmer";
+	setarray .Here$, "Ooh. It's warm. Something's running along inside the root, and it smells of bread.",
+		"There's a thread here that hums. If you hold still, it's nearly a tune.",
+		"Wind! It's coming from where there isn't anywhere.",
+		"It's cold here, and it's bright, and there's nothing shining. I like it. I don't know why.";
+	setarray .Out$,
+		"^777777The warm sap comes up around the shell. It cracks all at once, and there's a lot of fluff in it, far " +
+			"more than would've fit.^000000",
+		"^777777The thread touches the shell, and goes on humming. One leg comes out. Then another. It keeps " +
+			"going.^000000",
+		"^777777The wind gets there first. The top of the shell blows off and doesn't come down, and what's inside " +
+			"opens two very small wings.^000000",
+		"^777777Frost runs over the shell in a pattern, like a page being written. What comes out is the same color " +
+			"as the light, and you can see the root through it.^000000";
+	setarray .First$, "I'm ROUND! Is this it? Is this what I am? This is so good.",
+		"How many is that? Did you count? I've got more than you. I've got MORE than you.",
+		"I'm up! I'm... no. I'm up! No. Is it always this much work?",
+		"Oh. I thought I'd be bigger. ... No, it's nice. I can see right through myself. There's nothing bad in there.";
+	end;
+}
+a6_roots,85,198,0	duplicate(EggPlace)	#lregg0	HIDDEN_NPC,2,2
+a6_roots,157,126,0	duplicate(EggPlace)	#lregg1	HIDDEN_NPC,2,2
+a6_roots,253,118,0	duplicate(EggPlace)	#lregg2	HIDDEN_NPC,2,2
+a6_roots,30,25,0	duplicate(EggPlace)	#lregg3	HIDDEN_NPC,2,2
+
+// What came out of it lives in Selvage, where only its own account sees it. Once a day it coughs up some gravel.
+-	script	Chick	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[" + $@ChickName$[.@k] + "]";
+	if (#A6ChickDay == gettime(DT_YYYYMMDD) || !checkweight(60727, 15)) {
+		mes .Talk$[(.@k - 1) * 2 + rand(2)];
+		close;
+	}
+	#A6ChickDay = gettime(DT_YYYYMMDD);
+	getitem 60727, 15;
+	mes "I found something! Hold out your hand. ^777777It coughs up a lot of gravel, and looks extremely proud. " +
+		"(Once a day.)^000000";
+	close;
+
+OnInit:
+	setarray .Talk$, "I rolled all the way around the fire. Nobody stopped me. I don't think they could.",
+		"The cook says I'm not allowed in the kitchen because of the fluff. What fluff? This is all me.",
+		"I know which foot goes first now. It's this one. No. This one.",
+		"Tove measured me with a rope. She ran out of rope.",
+		"I flew to the tent and back. I walked back. But I flew to the tent.",
+		"There's a bird out there with stitches in it. I waved. It didn't wave.",
+		"At night I'm the only thing you can see from the bridge. People say good night to me.",
+		"I'm teaching the lamps to do it too. They're not very good.";
+	if (strnpcinfo(2) != "")
+		cloakonnpc;
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_camp" && strnpcinfo(2) == "ch" + #A6Chick)
+		cloakoffnpcself strnpcinfo(0);
+	end;
+}
+a6_camp,77,86,5	duplicate(Chick)	Crumb#ch1	21965
+a6_camp,77,86,5	duplicate(Chick)	Many#ch2	21543
+a6_camp,77,86,5	duplicate(Chick)	Draft#ch3	22320
+a6_camp,77,86,5	duplicate(Chick)	Glimmer#ch4	21970
+
+//===== Selvage grows ========================================
+// Each part of the story brings something to Selvage, for the accounts that have done it (#UnmadeLegacy): after Outward
+// Brokka comes through the hole, with goods for the market, and after The Edge there are lights along the north bridge.
+// F_SelvageGrows shows the attached player what theirs has so far.
+function	script	F_SelvageGrows	{
+	for (.@i = 0; .@i < getarraysize($@Grown$); .@i++) {
+		if (#UnmadeLegacy & $@GrownBit[.@i])
+			cloakoffnpcself $@Grown$[.@i];
+	}
+	return;
+}
+
+a6_camp,59,63,7	script	Brokka#a6	4_M_DWARF,{
+	mes "[Brokka]";
+	switch (rand(3)) {
+	case 0:
+		mes "There is a floor. She told me there wasn't a floor. It's just that it's all in the one place.";
+		break;
+	case 1:
+		mes "Nib's gone back for the good hammer. That's the ninth good hammer. I've stopped asking.";
+		break;
+	default:
+		mes "The Artisan's got new stones. He's hitting them, and he's singing. I'm standing over here.";
+	}
+	close;
+
+OnInit:
+	cloakonnpc;
+	setarray $@Grown$, "Brokka#a6", "Goods#gr0", "Goods#gr1", "Goods#gr2", "#grlight0", "#grlight1", "#grlight2",
+		"#grlight3", "#grlight4", "#grlight5";
+	setarray $@GrownBit, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2;
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_camp")
+		callfunc "F_SelvageGrows";
+	end;
+}
+
+-	script	Goods	-1,{
+	mes "^777777It's stamped \"Skyreach\", and under that \"Hunter's Rest\", and under that, by hand, \"wherever " +
+		"Nib is\".^000000";
+	close;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		cloakonnpc;
+	end;
+}
+a6_camp,93,98,4	duplicate(Goods)	Goods#gr0	4_WOODBOX
+a6_camp,91,97,4	duplicate(Goods)	Goods#gr1	4_WOODBOX
+a6_camp,98,95,4	duplicate(Goods)	Goods#gr2	4_ROPEPILE
+
+a6_camp,78,123,4	script	#grlight0	4_ENERGY_YELLOW,{
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a6_camp,82,123,4	duplicate(#grlight0)	#grlight1	4_ENERGY_YELLOW
+a6_camp,78,128,4	duplicate(#grlight0)	#grlight2	4_ENERGY_YELLOW
+a6_camp,82,128,4	duplicate(#grlight0)	#grlight3	4_ENERGY_YELLOW
+a6_camp,78,133,4	duplicate(#grlight0)	#grlight4	4_ENERGY_YELLOW
+a6_camp,82,133,4	duplicate(#grlight0)	#grlight5	4_ENERGY_YELLOW
+
+//===== The ropeworks ========================================
+// Tove makes the ropes that hold Selvage together. She sells gravel, and trades Stitchbeak's feathers for Selvage
+// Tempering Stones.
+a6_camp,62,60,7	script	Ropemaker Tove#a6	4_EP21_F_WORKER_A,{
+	mes "[Tove]";
+	mes "Hold this. ^777777You're holding a rope.^000000 Good. That's one tent that isn't going anywhere. What do " +
+		"you need?";
+	next;
+	switch (select(.Packs + " Handfuls of Gravel (" + callfunc("F_InsertComma", .Price) + " zeny):" +
+		"Trade a Stitched Feather for " + .Stones + " stones:How do the snares work?:Nothing, thanks")) {
+	case 1:
+		mes "[Tove]";
+		if (Zeny < .Price || !checkweight(60727, .Packs)) {
+			mes Zeny < .Price ? "It's cheap, but it isn't free. Somebody has to pick it all up." : "You can't carry " +
+				"that. It's stones.";
+			close;
+		}
+		Zeny -= .Price;
+		getitem 60727, .Packs;
+		mes "Throw it before you hit anything. ^0000FFEverything within 5 cells that nobody's touched yet^000000 " +
+			"stays soft. What you've already hit, you've already hit.";
+		close;
+	case 2:
+		mes "[Tove]";
+		if (F_Have(60726) < 1) {
+			mes "Off the big one, with the stitches. Its nest is on the far side, in the east. It leaves one every " +
+				"time. Bring me that, and I'll give you ^0000FF" + .Stones + " " + getitemname(60728) + "s^000000.";
+			close;
+		}
+		if (!checkweight(60728, .Stones)) {
+			mes "Make some room first.";
+			close;
+		}
+		F_Take(60726, 1);
+		getitem 60728, .Stones;
+		mes "Look at that stitching. It's awful. It's the strongest thread I've ever seen, and whoever did it had " +
+			"never held a needle.";
+		close;
+	case 3:
+		mes "[Tove]";
+		mes "They're not mine. They grow like that. ^0000FFLead something over one before you hit it^000000, and it " +
+			"snaps, and whatever's within 3 cells stays soft. It's ready again in 5 seconds.";
+		mes "There are four around the nest. Those take 25, but they work on ^0000FFStitchbeak^000000 too, even " +
+			"after it's gone hard. Ten seconds. Make them count.";
+		close;
+	}
+	mes "[Tove]";
+	mes "Mind the edge. I've only got the one rope that long.";
+	close;
+
+OnInit:
+	.Packs = 30;
+	.Price = 60000;
+	.Stones = 3;
+	end;
+}
