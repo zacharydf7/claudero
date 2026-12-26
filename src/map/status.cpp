@@ -1638,6 +1638,20 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 			hp = min(static_cast<uint32>(hp), status->hp > mark ? status->hp - mark : 0);
 	}
 
+	// Custom: a training dummy counts the hits on it, which is whole again after each, and its own, which leave 1 HP.
+	mob_data* dummy = BL_CAST(BL_MOB, target);
+
+	if (dummy != nullptr && !dummy->dummy)
+		dummy = nullptr;
+	if (hp > 0) {
+		if (dummy != nullptr)
+			dummy->hits_taken.add(hp);
+		else if (mob_data* trainer = BL_CAST(BL_MOB, src); trainer != nullptr && trainer->dummy) {
+			trainer->hits_dealt.add(hp);
+			hp = min(static_cast<uint32>(hp), max(status->hp, 1u) - 1);
+		}
+	}
+
 	map_session_data* killer = target->type == BL_MOB ? BL_CAST(BL_PC, src) : nullptr;
 	const int64 overkill = dhp - status->hp;
 
@@ -1753,6 +1767,8 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 		status->sp = 1;
 		if (!sp) sp = 1; // To make sure the status bar is updated
 	}
+	if (dummy != nullptr)
+		status->hp = status->max_hp;
 
 	if (sc && hp && status->hp) {
 		if (sc->getSCE(SC_BERSERK) && status->hp <= 100)
@@ -2928,6 +2944,7 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 		md->duelist = 0;
 		md->side = 0;
 		md->footing = 0;
+		md->dummy = false;
 		md->ud.group_id = md->db->group_id;
 	}
 
@@ -2956,8 +2973,9 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 		flag |= 64;
 
 	if (!flag) { // No special status required.
-		// Custom: a player's clone keeps what setunitdata gave it when it buffs itself (#237).
-		if (md->base_status && !md->special_state.clone) {
+		// Custom: a player's clone (#237) and a training dummy (#188) keep what setunitdata gave them when a buff or debuff
+		// recalculates everything.
+		if (md->base_status && !md->special_state.clone && !md->dummy) {
 			aFree(md->base_status);
 			md->base_status = nullptr;
 		}

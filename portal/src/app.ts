@@ -46,6 +46,7 @@ import type { ListDownloads } from "./downloads.ts";
 import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./files.ts";
 import type { HuntData } from "./hunt.ts";
 import { GUIDE_OPENS, type Guide } from "./guides.ts";
+import { trainingCard, trainingTests } from "./training.ts";
 import { WIKI_KINDS, type WikiKind, type WikiPage } from "./wiki.ts";
 import { indexWiki } from "./wikiIndex.ts";
 import { withMentions, wikiIndexPage, wikiPage } from "./wikiViews.ts";
@@ -353,8 +354,12 @@ export function createApp(options: AppOptions): Hono<Env> {
     const account = c.get("account");
     const met = account ? await store.accountNumbers(account.accountId, Object.values(GUIDE_OPENS).map((o) => o.key))
       : new Map<string, number[]>();
-    return guides.filter(({ slug }) => !GUIDE_OPENS[slug]
-      || (met.get(GUIDE_OPENS[slug].key)?.[0] ?? 0) >= GUIDE_OPENS[slug].from);
+    return guides.filter(({ slug }) => {
+      const opens = GUIDE_OPENS[slug];
+      if (!opens) return true;
+      const value = met.get(opens.key)?.[0] ?? 0;
+      return "bit" in opens ? (value & opens.bit) > 0 : value >= opens.from;
+    });
   };
   app.get("/guide", async (c) => page(c, "Guide", guideIndexPage(await openGuides(c))));
 
@@ -896,12 +901,14 @@ export function createApp(options: AppOptions): Hono<Env> {
     const character = await pathCharacter(c);
     if (!character) return notFound(c);
     const { charId } = character;
-    const [inventory, cart, learned, all, restock, storage, lockers, numbers, market, lootFilters] = await Promise.all([
+    const [inventory, cart, learned, all, restock, storage, lockers, numbers, market, lootFilters,
+      trained] = await Promise.all([
       store.characterItems(accountId, charId, "inventory"), store.characterItems(accountId, charId, "cart"),
       store.characterSkills(accountId, charId), store.webRequests(accountId, REQUESTS_READ),
       store.restockList(accountId, charId), store.storageItems(accountId), store.accountLockers(accountId),
       store.characterNumbers(accountId, charId, ["RestockBuy", "RunCrate"]),
-      store.characterMarket(accountId, charId, SALES_SHOWN), store.lootFilters(accountId)]);
+      store.characterMarket(accountId, charId, SALES_SHOWN), store.lootFilters(accountId),
+      store.trainingLog(accountId, charId)]);
     const inLockers = await Promise.all(lockers.filter((locker) => locker.kinds & RESTOCK_KINDS)
       .map(async (locker) => ({ kinds: locker.kinds, stored: await store.storageItems(accountId, locker.id) })));
     const requests = all.filter((r) => TRAINING_KINDS.includes(r.kind) && r.charId === charId);
@@ -911,7 +918,8 @@ export function createApp(options: AppOptions): Hono<Env> {
       numbers.get("RestockBuy") === 1 ? restockPurchases(database, itemUses, restock) : null,
       lootFilterCard(character, lootFilters),
       { trade: currentCrate(numbers.get("RunCrate") ?? 0, requests), trades: itemUses.trades },
-      marketCard(character, database, market.listings, market.sales, now()), c.req.query("skills")),
+      marketCard(character, database, market.listings, market.sales, now()), trainingCard(trainingTests(trained)),
+      c.req.query("skills")),
       error ? 400 : 200, reload);
   };
 

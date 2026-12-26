@@ -277,3 +277,11 @@ Body:
       Map: a5_cast
       X: 128
       Y: 155
+  - Id: 141
+    Name: Training Grounds
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: drill_yard
+      X: 107
+      Y: 43

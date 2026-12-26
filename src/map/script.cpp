@@ -19463,6 +19463,11 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_RESISTRATE, md->resist_rate);
 			getunitdata_sub(UMOB_HITELEMENT, md->hit_ele);
 			getunitdata_sub(UMOB_HPMARK, md->hp_mark);
+			getunitdata_sub(UMOB_DUMMY, md->dummy);
+			getunitdata_sub(UMOB_HITSTAKEN, md->hits_taken.total);
+			getunitdata_sub(UMOB_TOPTAKEN, md->hits_taken.top);
+			getunitdata_sub(UMOB_HITSDEALT, md->hits_dealt.total);
+			getunitdata_sub(UMOB_TOPDEALT, md->hits_dealt.top);
 			getunitdata_sub(UMOB_DUELIST, md->duelist);
 			getunitdata_sub(UMOB_SIDE, md->side);
 			} break;
@@ -19804,7 +19809,7 @@ BUILDIN_FUNC(setunitdata)
 				calc_status = true;
 				break;
 			case UMOB_DMGIMMUNE: md->ud.immune_attack = value > 0; break;
-			case UMOB_ATKRANGE: md->base_status->rhw.range = (uint16)value; calc_status = true; break;
+			case UMOB_ATKRANGE: md->base_status->rhw.range = md->status.rhw.range = (uint16)value; break;	// Custom: status_calc_bl_ doesn't copy the range
 			case UMOB_ATKMIN: md->base_status->rhw.atk = (uint16)value; calc_status = true; break;
 			case UMOB_ATKMAX: md->base_status->rhw.atk2 = (uint16)value; calc_status = true; break;
 			case UMOB_MATKMIN: md->base_status->matk_min = (uint16)value; calc_status = true; break;
@@ -19850,6 +19855,17 @@ BUILDIN_FUNC(setunitdata)
 			case UMOB_HPMARK: md->hp_mark = value > 0 ? static_cast<uint32>(value) : 0; break;
 			case UMOB_DUELIST: md->duelist = value > 0 ? static_cast<uint32>(value) : 0; break;
 			case UMOB_SIDE: md->side = static_cast<uint8>(cap_value(value, 0, UINT8_MAX)); break;
+			case UMOB_DUMMY:
+				md->dummy = value > 0;
+				md->hits_taken = md->hits_dealt = {};
+				if (value > 0 && value != md->level) {
+					// Its ATK, HIT, FLEE and soft defenses become those of a monster of the level it's set to.
+					md->level = static_cast<uint16>(cap_value(value, 1, MAX_LEVEL));
+					status_calc_misc(md, md->base_status, md->level);
+					clif_name_area(md);
+					calc_status = true;
+				}
+				break;
 			default:
 				ShowError("buildin_setunitdata: Unknown data identifier %d for BL_MOB.\n", type);
 				return SCRIPT_CMD_FAILURE;

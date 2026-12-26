@@ -5,13 +5,15 @@ export type Guide = { slug: string; title: string; summary: string; html: string
 
 /** The guides in the order the Guide page lists them, by file name without .md. */
 export const GUIDE_ORDER = ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "flats", "spires", "crypt", "canyon", "burrow", "wastes", "oasis", "wells", "valley", "road", "descent", "sun-coins", "strangler", "briarwood", "webwood", "grotto", "rootdeep", "jungle", "sinkmire", "ruins", "archive", "coast", "shipgraveyard", "cove", "isle", "temple", "throne", "ember", "glass", "tide", "soul", "sky", "forge", "fourth", "reckoning", "commands", "camp",
-  "loot", "garden", "shadow-gear", "masterworks", "stars", "crafting", "hatter", "marks", "album", "legacy", "mastery", "lasting", "armory",
+  "loot", "garden", "shadow-gear", "training", "masterworks", "stars", "crafting", "hatter", "marks", "album", "legacy", "mastery", "lasting", "armory",
   "ascendancy", "ventures", "waystones", "rifts", "relics", "christmas"];
 
-/** The guides hidden until the account has met their feature in the game: the account variable that says so, and from what. */
-export const GUIDE_OPENS: Record<string, { key: string; from: number }> = {
+/** The guides hidden until the account has met their feature in the game: the account variable that says so, and the value
+ * it's open from, or the one bit that opens it. */
+export const GUIDE_OPENS: Record<string, { key: string } & ({ from: number } | { bit: number })> = {
   "sun-coins": { key: "#A2SunCoin", from: 2 },  // Ayla, npc/custom/mirage_oasis.txt
   "fourth": { key: "#Reforged", from: 1 },  // Svava, npc/custom/forges_heart.txt
+  "training": { key: "#Features", bit: 64 },  // The Wooden Guard, npc/custom/training_grounds.txt
 };
 
 export function loadGuides(): Guide[] {

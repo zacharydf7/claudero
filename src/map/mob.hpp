@@ -374,6 +374,17 @@ struct s_dmglog{
 	uint32 flag : 2; //0: Normal. 1: Homunc exp. 2: Pet exp
 };
 
+/// Custom: the damage a training dummy has counted, and the biggest single hit in it.
+struct s_hit_count {
+	int64 total, top;
+
+	void add(int32 damage) {
+		total += damage;
+		if (damage > top)
+			top = damage;
+	}
+};
+
 struct mob_data : public block_list {
 	struct unit_data  ud;
 	struct view_data *vd;
@@ -452,6 +463,8 @@ struct mob_data : public block_list {
 	uint32 duelist; // Custom: the account of the only player it fights and can be hurt by (UMOB_DUELIST), 0 for all
 	uint8 side; // Custom: the army it fights for (UMOB_SIDE) instead of its monster's own, 0 for that one
 	uint8 footing; // Custom: 0 while it stands, 1 once it slips and 2 once it has slid (mob_footing)
+	bool dummy; // Custom: a training dummy (UMOB_DUMMY): no hit lowers its HP or, from it, kills, and it counts both
+	s_hit_count hits_taken, hits_dealt; // Custom: what a training dummy has counted since a script last set UMOB_DUMMY
 
 	uint8 army() const { return side != 0 ? side : db->side; }
 	e_mob_bosstype get_bosstype() const;

@@ -415,6 +415,8 @@ export interface Store {
   characterQuests(accountId: number, charId: number): Promise<CharacterQuest[]>;
   /** The character's own number variables among `keys` that are set, if the character is the account's. */
   characterNumbers(accountId: number, charId: number, keys: string[]): Promise<Map<string, number>>;
+  /** The lines of the character's TrainLog$, its tests in the Training Grounds, newest first, if it's the account's. */
+  trainingLog(accountId: number, charId: number): Promise<string[]>;
   /** The account's number variables among `keys` that are set, each as its values by index (0 where unset). */
   accountNumbers(accountId: number, keys: string[]): Promise<Map<string, number[]>>;
   /** The account's plots in the Gathering Garden and the plants in its Almanac (#242). */

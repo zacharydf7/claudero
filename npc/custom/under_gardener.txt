@@ -31,7 +31,8 @@ function	script	F_FeatureQuests	{
 	callfunc "F_ShowQuest";
 	callfunc "F_LodgersQuest";
 	callfunc "F_VisitQuest";
-	if (.@has || callfunc("F_GardenOpen") || (BaseLevel < 20 && checkquest(90002) != 2))
+	callfunc "F_DrillOffer";
+	if (.@has || callfunc("F_GardenOpen") || (BaseLevel < 20 && checkquest(90002) != 2) || checkquest(98013) == 1)
 		return;
 	setquest 98001;
 	dispbottom "A packet of seeds is waiting in Mossgate Gardens. Your quest log says where.", 0x99DD77;

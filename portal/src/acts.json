@@ -2683,6 +2683,20 @@
      "items": [],
      "counters": [],
      "feature": 32
+    },
+    {
+     "id": 98013,
+     "title": "The Wooden Guard",
+     "kind": "side",
+     "daily": null,
+     "giver": "Drill Master",
+     "place": "Hunter's Rest",
+     "area": "The Training Grounds",
+     "description": "Talk to the ^0000FFDrill Master^000000 by the Artisan in any camp and go to the Training Grounds, where the dummies count every hit. Start a test at one of the three Training Posts south of the river. Then set that dummy to ^0000FFEarth^000000 at its post, use a ^0000FFfire converter^000000 on your weapon (or cast a fire spell) and test it again. Any two different elements will do. Then tell the Drill Master which one hurt more.",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "feature": 64
     }
    ],
    "respawns": [

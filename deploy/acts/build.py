@@ -50,7 +50,8 @@ FEATURES = {1: {98001: ('Groundskeeper Bryony', 'a1_fild06', 1), 98002: ('Ground
                 98003: ('Fennel', 'market', 1), 98004: ('Fennel', 'market', 1), 98005: ('Bryony', 'market', 1),
                 98006: ('Fennel', 'market', 2), 98007: ('Fennel', 'market', 4),
                 98008: ('Fennel', 'market', 8), 98009: ('Fennel', 'market', 8), 98010: ('Fennel', 'market', 8),
-                98011: ('Show Bench', 'market', 16), 98012: ('Fennel', 'market', 32)}}
+                98011: ('Show Bench', 'market', 16), 98012: ('Fennel', 'market', 32),
+                98013: ('Drill Master', 'a1_camp', 64)}}
 WYRM_BOUNTY = 92024
 CANYON_CULL = 92034
 # The bounty's counter, A<act>Elites, and the elites it asks for (BountyBoard in npc/custom/act1_side.txt).

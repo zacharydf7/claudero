@@ -1344,6 +1344,8 @@ Body:
     Title: Six Empty Stands
   - Id: 98012
     Title: Company
+  - Id: 98013
+    Title: The Wooden Guard
   # Notes: what a quest's clues say, in the quest log from the last clue until the quest is done (F_ClueNotes).
   - Id: 97001
     Title: "Notes: The Gardener's Journal"

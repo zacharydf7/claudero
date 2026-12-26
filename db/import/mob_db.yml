@@ -19516,6 +19516,44 @@ Body:
     AegisName: COLD_FIRE
     Name: Cold Fire
     Level: 70
+  # The Training Grounds' dummies (npc/custom/training_grounds.txt): a normal monster and a boss. The script sets the rest.
+  - Id: 31757
+    AegisName: TRAINING_DUMMY
+    Name: Training Dummy
+    Level: 1
+    Attack: 1
+    Attack2: 1
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    AttackDelay: 1000
+    AttackMotion: 1000
+    ClientAttackMotion: 500
+    Ai: 06
+    Modes:
+      KnockBackImmune: true
+  - Id: 31758
+    AegisName: TRAINING_DUMMY_BOSS
+    Name: Training Dummy
+    Level: 1
+    Attack: 1
+    Attack2: 1
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    AttackDelay: 1000
+    AttackMotion: 1000
+    ClientAttackMotion: 500
+    Ai: 06
+    Class: Boss
   # Smugglers' Cove (npc/custom/act3.txt): its own monsters for levels 66 to 69, the smugglers and the cave's
   # creatures (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31310

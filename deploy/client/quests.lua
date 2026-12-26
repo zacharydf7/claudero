@@ -3703,6 +3703,13 @@ QuestInfoList[98012] = {
 	},
 	Summary = "The Gathering Garden"
 }
+QuestInfoList[98013] = {
+	Title = "The Wooden Guard",
+	Description = {
+		"Talk to the ^0000FFDrill Master^000000 by the Artisan in any camp and go to the Training Grounds, where the dummies count every hit. Start a test at one of the three Training Posts south of the river. Then set that dummy to ^0000FFEarth^000000 at its post, use a ^0000FFfire converter^000000 on your weapon (or cast a fire spell) and test it again. Any two different elements will do. Then tell the Drill Master which one hurt more."
+	},
+	Summary = "The Training Grounds"
+}
 QuestInfoList[98008] = {
 	Title = "The Lodgers: Something Next Door",
 	Description = {

@@ -282,6 +282,22 @@ random, so gear keeps improving between drops and there's a reason to keep every
 - Since #231 the Catalyst Supplier doesn't sell what players craft or gather for it: Poison Bottles, Blank Scrolls,
   Poison Kits and Amoena. It keeps the elemental points, since skills use those up as they are.
 
+## The Training Grounds
+
+- The Training Grounds (npc/custom/training_grounds.txt, #188) measure a build. A Drill Master in every camp opens a clearing
+  for a party or a character, free and at any level, with three dummies that count what they take in 30 seconds and one that
+  hits back and counts what it deals. A Training Post by each one sets its level, element, race, size, rank and defenses.
+- The dummies are the engine's (UMOB_DUMMY), not monsters with endless HP: each hit counts in full and then the HP is back
+  at its maximum, so effects that go by a monster's HP see a full bar. A dummy gives no EXP, drops or kill effects, since
+  it never dies.
+- A dummy's "typical monster" is an average of the act maps' monsters that fight, within a few levels of its own
+  (area_power.txt). Power's typical monster is one smooth curve over all levels, which is too far off where a band's
+  monsters jump, as at level 100. The dummy that hits back swings as often as it takes to deal what that monster would, so
+  its number is what one monster does to you, not a map's.
+- The Wooden Guard (98013) introduces it right after The Road Out, before a player has gear to compare, because it also
+  teaches elements: the Drill Master hands over the fire converters for its second test. It's a feature quest like The
+  Under-Gardener, and the two never run at once.
+
 ## Refining
 
 Refining is a second way to improve gear, and a sink for zeny and materials late in the game.

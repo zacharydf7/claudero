@@ -1,0 +1,560 @@
+//===== The Training Grounds =================================
+//= A clearing of one's own, or one's party's, with four training dummies, for seeing what a build deals and takes (#188).
+//= - A Drill Master stands by the Artisan in every camp and in the clearing, an instance (drill_yard) found by its party or
+//=   character ($@DrillYard, by either's ID). It closes 5 minutes after the last player leaves.
+//= - Each dummy has a Training Post that sets it: level, element, race, size, normal or boss, DEF and MDEF. A test counts
+//=   30 seconds from the first hit. The dummies are the engine's (UMOB_DUMMY): each hit on one is counted and none lowers
+//=   its HP, so effects that go by a monster's HP see a full bar.
+//= - The dummy across the bridge hits back as hard and as often as a typical monster of its level (area_power.txt), up
+//=   close, from afar or with spells, and never kills. Its test counts what everybody in reach takes.
+//= - TrainLog$ keeps the character's last ten tests, newest first, for its page on the site: "<time>|<1 if it's damage
+//=   taken>|<a second>|<total>|<biggest hit>|<the dummy>".
+//= - The Wooden Guard (98013) starts by itself (F_FeatureQuests) and opens the site's guide to all this: bit 64 of
+//=   #Features. A1Tests counts its two tests, and A1TestEle and A1TestDps keep their elements and damage a
+//=   second. A1Converters says the Drill Master has handed over the fire converters to try.
+//============================================================
+
+// F_DrillEnter: sends the attached player into their party's Training Grounds, or their own when they're in no party.
+function	script	F_DrillEnter	{
+	.@who = getcharid(1) ? getcharid(1) : getcharid(0);
+	.@id = $@DrillYard[.@who];
+	if (instance_live_info(ILI_NAME, .@id) != "Training Grounds" || instance_live_info(ILI_OWNER, .@id) != .@who) {
+		.@id = instance_create("Training Grounds", IM_NONE, .@who);
+		if (.@id > 0) {
+			$@DrillYard[.@who] = .@id;
+			setinstancevar 'Start, cap_value(BaseLevel, 1, 250), .@id;
+			for (.@p = 0; .@p < 4; .@p++)
+				donpcevent instance_npcname("Training Post#tg" + .@p, .@id) + "::OnSetUp";
+		}
+	}
+	if (.@id <= 0 || instance_enter("Training Grounds", -1, -1, getcharid(0), .@id) != IE_OK) {
+		mes "[Drill Master]";
+		mes "The gate's stuck. Give it a moment and try again.";
+		close;
+	}
+	return;
+}
+
+// F_DrillOffer: gives the attached character The Wooden Guard once they've finished The Road Out (90001), unless another
+// feature's quest is under way (F_FeatureQuests), and takes it away once the account has finished it.
+function	script	F_DrillOffer	{
+	.@has = checkquest(98013);
+	if (#Features & 64) {
+		if (.@has == 1)
+			erasequest 98013;
+		return;
+	}
+	if (.@has != -1 || checkquest(90001) != 2)
+		return;
+	for (.@q = 98001; .@q <= 98012; .@q++)
+		if (checkquest(.@q) == 1)
+			return;
+	setquest 98013;
+	dispbottom "A Drill Master has set up by the Artisan in every camp. Your quest log says what for.", 0x99DD77;
+	return;
+}
+
+// F_DrillQuest: The Wooden Guard, for the Drill Master a player is talking to. Ends the conversation when it pays out.
+function	script	F_DrillQuest	{
+	callfunc "F_DrillOffer";
+	if (checkquest(98013) != 1)
+		return;
+	if (!A1Converters && A1Tests < 2) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "[Drill Master]";
+			mes "I've got something to hand you, and you've got nowhere to put it. Make some room.";
+			close;
+		}
+		mes "[Drill Master]";
+		mes "You've got two arms and a weapon. Good. I've got four soldiers made of wood, and nobody to hit them.";
+		mes "They don't get tired and they don't complain. They ^0000FFcount^000000. Every hit, down to the last point.";
+		next;
+		mes "[Drill Master]";
+		mes "Test one as it stands. Then set it to ^0000FFEarth^000000 on its post, use one of these ^0000FFfire " +
+			"converters^000000 on your weapon, and test it ^0000FFagain^000000. A fire spell works too.";
+		mes "Then come and tell me which one hurt more.";
+		A1Converters = 1;
+		getitem 12114, 2;	// Elemental Converter (fire)
+		next;
+		return;
+	}
+	if (A1Tests >= 2) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "[Drill Master]";
+			mes "You're carrying too much for what I've got for you. Make some room and come back.";
+			close;
+		}
+		mes "[Drill Master]";
+		mes "So? ^0000FF" + callfunc("F_InsertComma", A1TestDps[0]) + " a second^000000 against " +
+			$@BestElement$[A1TestEle[0]] + ", and ^0000FF" + callfunc("F_InsertComma", A1TestDps[1]) + "^000000 against " +
+			$@BestElement$[A1TestEle[1]] + ".";
+		next;
+		mes "[Drill Master]";
+		if (A1TestDps[0] * 20 > A1TestDps[1] * 21 || A1TestDps[1] * 20 > A1TestDps[0] * 21)	// 5% apart
+			mes "Same arms, same wood. All that changed was the element. Remember that before you go and blame your weapon.";
+		else
+			mes "Hardly a difference. Then bring an element next time: an arrow, a converter, a spell. Earth has opinions " +
+				"about ^0000FFfire^000000.";
+		mes "The grounds are yours whenever you like, and so are these: 5 converters of each kind. Come and try them out.";
+		completequest 98013;
+		#Features |= 64;
+		A1Tests = 0;
+		A1Converters = 0;
+		questinfo_refresh;
+		for (.@i = 12114; .@i <= 12117; .@i++)
+			getitem .@i, 5;	// Elemental Converters
+		getexp 600, 400;
+		callfunc "F_LegacyAddXP", 100, "The Wooden Guard";
+		callfunc "F_FeatureQuests";
+		close;
+	}
+	mes "[Drill Master]";
+	if (A1Tests)
+		mes "That's one test, against " + $@BestElement$[A1TestEle[0]] + ". Now change the dummy's ^0000FFelement^000000 on its " +
+			"post and test it again.";
+	else
+		mes "Two tests, two ^0000FFelements^000000. Then tell me which one hurt more.";
+	next;
+	return;
+}
+
+-	script	Drill Master	-1,{
+	callfunc "F_DrillQuest";
+	mes "[Drill Master]";
+	mes "The dummies are lined up and they aren't getting any younger.";
+	next;
+	while (1) {
+		switch (select("Go to the Training Grounds:How it works:Leave")) {
+		case 1:
+			callfunc "F_DrillEnter";
+			end;
+		case 2:
+			callfunc "F_DrillHelp";
+			break;
+		default:
+			close;
+		}
+	}
+
+OnInit:
+	if (strnpcinfo(2) != "") {	// the template itself is nowhere, so it can't have markers
+		questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(98013) == 1 && A1Tests < 2";
+		questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(98013) == 1 && A1Tests >= 2";
+	}
+	end;
+}
+a1_camp,78,141,4	duplicate(Drill Master)	Drill Master#a1	8W_SOLDIER
+a2_camp,349,200,2	duplicate(Drill Master)	Drill Master#a2	8W_SOLDIER
+a3_camp,163,92,4	duplicate(Drill Master)	Drill Master#a3	8W_SOLDIER
+a4_camp,208,197,2	duplicate(Drill Master)	Drill Master#a4	8W_SOLDIER
+a5_camp,105,137,2	duplicate(Drill Master)	Drill Master#a5	8W_SOLDIER
+
+// F_DrillHelp: how the Training Grounds work.
+function	script	F_DrillHelp	{
+	mes "[Drill Master]";
+	mes "Three dummies stand on the south side of the river. Each one has a ^0000FFpost^000000: click it to make the dummy " +
+		"anything you like, a level 80 Fire boss, for one.";
+	mes "Then start a ^0000FFtest^000000. It runs for 30 seconds from the first hit, and then tells you how much damage you " +
+		"did a second.";
+	next;
+	mes "[Drill Master]";
+	mes "The fourth stands ^0000FFacross the bridge^000000, and that one hits back, as hard as a monster of its level. It " +
+		"won't kill you. It tells you what you took.";
+	mes "In a party, you all share the same grounds. Your last ten tests are on your character's page on the site.";
+	next;
+	return;
+}
+
+drill_yard	mapflag	nosave	a1_camp,66,132
+drill_yard	mapflag	nomemo
+drill_yard	mapflag	noteleport
+drill_yard	mapflag	nobranch
+drill_yard	mapflag	nopenalty
+
+drill_yard,110,48,4	script	Drill Master#yard	8W_SOLDIER,{
+	callfunc "F_DrillQuest";
+	mes "[Drill Master]";
+	mes "Had enough? They haven't.";
+	next;
+	while (1) {
+		switch (select("Back to a camp:How it works:Leave")) {
+		case 1:
+			callfunc "F_CampsOpen";
+			callfunc "F_CampRide";
+			break;
+		case 2:
+			callfunc "F_DrillHelp";
+			break;
+		default:
+			close;
+		}
+	}
+
+OnInstanceInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(98013) == 1 && A1Tests >= 2";
+	end;
+}
+
+// F_DrillText <post>: what the post's dummy is, such as "Level 120, Medium Fire 2 Dragon, Boss, DEF 152, MDEF 65".
+function	script	F_DrillText	{
+	.@p = getarg(0);
+	.@text$ = "Level " + 'Level[.@p] + ", " + $@BestSize$['Size[.@p]] + " " + $@BestElement$['Ele[.@p]] + " " + 'EleLevel[.@p] +
+		" " + $@BestRace$['Race[.@p]] + ", " + ('Boss[.@p] ? "Boss" : "Normal");
+	if (.@p == 3)
+		return .@text$ + ", " + strtolower(getvariableofnpc(.Attack$['Attack], "Training Post#tg0"));
+	return .@text$ + ", DEF " + callfunc("F_DrillDef", .@p, "Def") + ", MDEF " + callfunc("F_DrillDef", .@p, "Mdef");
+}
+
+// F_DrillDef <post>, "Def" or "Mdef": the dummy's DEF or MDEF, a typical monster's of its level unless a player set it.
+function	script	F_DrillDef	{
+	.@set = getd("'" + getarg(1) + "[" + getarg(0) + "]");
+	return .@set >= 0 ? .@set : getd("$@Typical" + getarg(1) + "[" + 'Level[getarg(0)] + "]");
+}
+
+// F_DrillTell "<text>": a line for everybody in the Training Grounds.
+function	script	F_DrillTell	{
+	.@n = getmapunits(BL_PC, instance_mapname("drill_yard"), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		dispbottom getarg(0), 0xFFD070, convertpcinfo(.@aids[.@i], CPC_CHAR);
+	return;
+}
+
+// Where a post's test stands: 'Stage 0 for none, 1 while it waits for the first hit and 2 while it counts, from 'From (in
+// ms), started by the character 'Who. The dummy across the bridge ('Attack, .Attack$'s index) counts from 3 seconds after
+// the start instead, so that a fight nothing lands in counts too.
+drill_yard,80,55,4	script	Training Post#tg0	2_BOARD1,{
+	.@p = atoi(charat(strnpcinfo(2), 2));
+	mes "[Training Post]";
+	if ('Stage[.@p]) {
+		mes "A test is under way.";
+		next;
+		if (select("Let it run:Stop it") == 2) {
+			callsub S_Stop, .@p;
+			callfunc "F_DrillTell", "The test was stopped.";
+		}
+		close;
+	}
+	while (1) {
+		mes "^0000FF" + callfunc("F_DrillText", .@p) + "^000000";
+		next;
+		switch (select("Start a test:Change the dummy:Reset the dummy:Leave")) {
+		case 1:
+			// Someone else may have started one while this menu was open.
+			if ('Stage[.@p])
+				close;
+			callsub S_Start, .@p;
+			close2;
+			end;
+		case 2:
+			callsub S_Change, .@p;
+			break;
+		case 3:
+			'Start = cap_value(BaseLevel, 1, 250);
+			callsub S_Reset, .@p;
+			break;
+		default:
+			close;
+		}
+		mes "[Training Post]";
+	}
+
+S_Start:
+	.@p = getarg(0);
+	callsub S_SetUp, .@p;	// starts its counts over
+	'Who[.@p] = getcharid(0);
+	'Told[.@p] = 5;
+	'From[.@p] = gettimetick(0) + (.@p == 3 ? 3000 : 0);
+	'Stage[.@p] = 1;
+	if (.@p == 3)
+		callfunc "F_DrillTell", "The dummy across the bridge starts hitting in 3 seconds. " + ('Attack ?
+			"Stay within 9 cells of it." : "Stand next to it.");
+	else
+		callfunc "F_DrillTell", "Hit it when you're ready. The 30 seconds start with the first hit.";
+	initnpctimer;
+	return;
+
+// S_Stop <post>: ends its test. The dummy across the bridge rests, and everybody in the Training Grounds is healed.
+S_Stop:
+	'Stage[getarg(0)] = 0;
+	stopnpctimer;
+	if (getarg(0) == 3 && unitexists('Dummy[3])) {
+		setunitdata 'Dummy[3], UMOB_MODE, 'Mode;
+		setunitdata 'Dummy[3], UMOB_TARGETID, 0;
+		donpcevent strnpcinfo(3) + "::OnRest";
+	}
+	return;
+
+OnTimer100:
+	initnpctimer;
+	.@p = atoi(charat(strnpcinfo(2), 2));
+	if (!'Stage[.@p] || !unitexists('Dummy[.@p])) {
+		callsub S_Stop, .@p;
+		end;
+	}
+	.@now = gettimetick(0);
+	.@past = .@now - 'From[.@p];
+	getunitdata 'Dummy[.@p], .@mob;
+	.@total = .@mob[.@p == 3 ? UMOB_HITSDEALT : UMOB_HITSTAKEN];
+	if ('Stage[.@p] == 1) {
+		if (.@p != 3) {
+			if (!.@total) {
+				if (.@past > 60000) {
+					callsub S_Stop, .@p;
+					callfunc "F_DrillTell", "Nobody hit the dummy for a minute, so the test is off.";
+				}
+				end;
+			}
+			'From[.@p] = .@now;
+		} else {
+			if (.@past < 0)
+				end;
+			if ('Attack < 2)
+				setunitdata 'Dummy[3], UMOB_MODE, 'Mode | MD_CANATTACK | MD_AGGRESSIVE;
+			'CastAt = 0;
+		}
+		'Stage[.@p] = 2;
+		end;
+	}
+	if (.@p == 3 && .@now >= 'CastAt)
+		callsub S_Swing;
+	if (.@past < 30000) {
+		if (.@past >= 'Told[.@p] * 1000) {
+			unittalk 'Dummy[.@p], "Training Dummy : " + callfunc("F_InsertComma", .@total) + " after " + 'Told[.@p] + " seconds";
+			'Told[.@p] = 'Told[.@p] + 5;
+		}
+		end;
+	}
+	callsub S_Stop, .@p;
+	callsub S_Result, .@p, .@total, .@mob[.@p == 3 ? UMOB_TOPDEALT : UMOB_TOPTAKEN], .@total * 1000 / .@past;
+	end;
+
+// S_Swing: the dummy across the bridge picks whoever is nearest in its reach, and casts at them if spells are what it's
+// set to, as often as a typical monster attacks.
+S_Swing:
+	'CastAt = gettimetick(0) + 'Every;
+	.@r = 'Attack ? 9 : 2;
+	getunitdata 'Dummy[3], .@mob;
+	.@n = getareaunits(BL_PC, instance_mapname("drill_yard"), .@mob[UMOB_X] - .@r, .@mob[UMOB_Y] - .@r, .@mob[UMOB_X] + .@r,
+		.@mob[UMOB_Y] + .@r, .@aids);
+	if (!.@n)
+		return;
+	.@near = 99;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy(.@m$, .@x, .@y, BL_PC, .@aids[.@i]);
+		.@far = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
+		if (.@far < .@near) {
+			.@near = .@far;
+			.@whom = .@aids[.@i];
+		}
+	}
+	if ('Attack >= 2)
+		unitskilluseid 'Dummy[3], .Spell$['Attack], 1, .@whom, -10, false;
+	else if (!.@mob[UMOB_TARGETID])
+		unitattack 'Dummy[3], .@whom;
+	return;
+
+// S_Result <post>, <total>, <biggest hit>, <a second>: tells the room, and saves it for whoever started the test, if they're
+// still there.
+S_Result:
+	.@p = getarg(0);
+	.@per = getarg(3);
+	callfunc "F_DrillTell", (.@p == 3 ? "The dummy dealt " : "The dummy took ") + callfunc("F_InsertComma", getarg(1)) +
+		" damage in 30 seconds: " + callfunc("F_InsertComma", .@per) + " a second. The biggest hit was " +
+		callfunc("F_InsertComma", getarg(2)) + ".";
+	.@who = 'Who[.@p];
+	if (!isloggedin(convertpcinfo(.@who, CPC_ACCOUNT), .@who))
+		return;
+	attachrid convertpcinfo(.@who, CPC_ACCOUNT);
+	if (strcharinfo(3) != instance_mapname("drill_yard")) {
+		detachrid;
+		return;
+	}
+	.@hp = .@p == 3 ? MaxHp : $@TypicalHp['Level[.@p]];
+	if (.@per) {
+		.@tenths = .@hp * 10 / .@per;
+		.@time$ = .@tenths >= 36000 ? "over an hour" : .@tenths >= 600 ? .@tenths / 600 + " min " + .@tenths / 10 % 60 + " s" :
+			.@tenths / 10 + "." + .@tenths % 10 + " seconds";
+	}
+	if (.@p == 3) {
+		if (.@per)
+			dispbottom "If all of it hit you, you'd last " + .@time$ + " without healing.", 0xFFD070;
+		else
+			dispbottom "It didn't land a single hit. You dodged them all, or you stood out of its reach.", 0xFFD070;
+	} else if (.@per)
+		dispbottom "At that pace a typical level " + 'Level[.@p] + " monster (" + callfunc("F_InsertComma", .@hp) + " HP) lasts " +
+			.@time$ + ".", 0xFFD070;
+	for (.@i = 9; .@i > 0; .@i--)
+		TrainLog$[.@i] = TrainLog$[.@i - 1];
+	TrainLog$[0] = gettimetick(2) + "|" + (.@p == 3) + "|" + .@per + "|" + getarg(1) + "|" + getarg(2) + "|" +
+		callfunc("F_DrillText", .@p);
+	if (.@p != 3 && getarg(1) && checkquest(98013) == 1 && A1Tests < 2) {
+		if (A1Tests && A1TestEle[0] == 'Ele[.@p])
+			dispbottom "The Wooden Guard: that was " + $@BestElement$['Ele[.@p]] + " again. Change the dummy's element on its " +
+				"post first.", 0xFFD070;
+		else {
+			A1TestEle[A1Tests] = 'Ele[.@p];
+			A1TestDps[A1Tests] = .@per;
+			A1Tests++;
+			questinfo_refresh;
+			dispbottom "The Wooden Guard: " + A1Tests + " of 2 tests. " + (A1Tests == 1 ? "Now change the dummy's element on its " +
+				"post and test it again." : "Tell the Drill Master."), 0xFFD070;
+		}
+	}
+	detachrid;
+	return;
+
+S_Change:
+	.@p = getarg(0);
+	while (1) {
+		.@menu$ = "Level (" + 'Level[.@p] + "):Element (" + $@BestElement$['Ele[.@p]] + " " + 'EleLevel[.@p] + "):Race (" +
+			$@BestRace$['Race[.@p]] + "):Size (" + $@BestSize$['Size[.@p]] + "):" + ('Boss[.@p] ? "Make it a normal monster" :
+			"Make it a boss");
+		if (.@p == 3)
+			.@menu$ += ":Attack (" + .Attack$['Attack] + ")::Done";
+		else
+			.@menu$ += ":DEF (" + callfunc("F_DrillDef", .@p, "Def") + "):MDEF (" + callfunc("F_DrillDef", .@p, "Mdef") + "):Done";
+		.@pick = select(.@menu$);
+		if (.@pick == 8)
+			break;
+		switch (.@pick) {
+		case 1:
+			mes "[Training Post]";
+			mes "Its level, from 1 to 250. Its stats match a typical monster of that level, except a DEF or MDEF you've set " +
+				"yourself.";
+			input .@v, 1, 250;
+			next;
+			'Level[.@p] = .@v;
+			break;
+		case 2:
+			.@v = select(implode($@BestElement$, ":")) - 1;
+			.@level = select("Level 1:Level 2:Level 3:Level 4");
+			'Ele[.@p] = .@v;
+			'EleLevel[.@p] = .@level;
+			break;
+		case 3:
+			'Race[.@p] = select(implode($@BestRace$, ":")) - 1;
+			break;
+		case 4:
+			'Size[.@p] = select(implode($@BestSize$, ":")) - 1;
+			break;
+		case 5:
+			'Boss[.@p] = !'Boss[.@p];
+			break;
+		case 6:
+			if (.@p == 3) {
+				'Attack = select(implode(.Attack$, ":")) - 1;
+				break;
+			}
+			'Def[.@p] = callsub(S_Defense, "DEF");
+			break;
+		case 7:
+			'Mdef[.@p] = callsub(S_Defense, "MDEF");
+			break;
+		}
+		callsub S_SetUp, .@p;
+	}
+	return;
+
+// S_Defense "DEF" or "MDEF": what the player picks for it, or -1 for a typical monster's.
+S_Defense:
+	switch (select("Like a typical monster of its level:None:Type a number")) {
+	case 1:
+		return -1;
+	case 2:
+		return 0;
+	}
+	mes "[Training Post]";
+	mes "Its " + getarg(0) + ", from 0 to 1,000.";
+	input .@v, 0, 1000;
+	next;
+	return .@v;
+
+S_Reset:
+	.@p = getarg(0);
+	'Level[.@p] = 'Start;
+	'Ele[.@p] = Ele_Neutral;
+	'EleLevel[.@p] = 1;
+	'Race[.@p] = RC_Formless;
+	'Size[.@p] = Size_Medium;
+	'Boss[.@p] = 0;
+	'Def[.@p] = -1;
+	'Mdef[.@p] = -1;
+	if (.@p == 3)
+		'Attack = 0;
+	callsub S_SetUp, .@p;
+	return;
+
+// S_SetUp <post>: makes the dummy what the post says, with a new one when it changes between a normal monster and a boss.
+// Someone else may have started a test while the menu was open. It ends, since its dummy isn't the same anymore.
+S_SetUp:
+	.@p = getarg(0);
+	if ('Stage[.@p]) {
+		callsub S_Stop, .@p;
+		callfunc "F_DrillTell", "The dummy was changed, so its test was stopped.";
+	}
+	.@lv = 'Level[.@p];
+	.@id = 'Boss[.@p] ? 31758 : 31757;
+	if (!unitexists('Dummy[.@p]) || 'Kind[.@p] != .@id) {
+		if (unitexists('Dummy[.@p]))
+			removemonster 'Dummy[.@p];
+		monster instance_mapname("drill_yard"), .DummyX[.@p], .DummyY[.@p], "--ja--", .@id, 1;
+		'Dummy[.@p] = $@mobid[0];
+		'Kind[.@p] = .@id;
+	}
+	.@gid = 'Dummy[.@p];
+	setunitdata .@gid, UMOB_DUMMY, .@lv;
+	setunitdata .@gid, UMOB_MAXHP, $@TypicalHp[.@lv];
+	setunitdata .@gid, UMOB_SIZE, 'Size[.@p];
+	setunitdata .@gid, UMOB_RACE, 'Race[.@p];
+	setunitdata .@gid, UMOB_ELETYPE, 'Ele[.@p];
+	setunitdata .@gid, UMOB_ELELEVEL, 'EleLevel[.@p];
+	setunitdata .@gid, UMOB_FLEE, $@TypicalFlee[.@lv];
+	setunitdata .@gid, UMOB_DEF, callfunc("F_DrillDef", .@p, "Def");
+	setunitdata .@gid, UMOB_MDEF, callfunc("F_DrillDef", .@p, "Mdef");
+	if (.@p != 3)
+		return;
+	getunitdata .@gid, .@mob;
+	'Mode = .@mob[UMOB_MODE] & ~(MD_CANATTACK | MD_AGGRESSIVE);
+	'Every = cap_value($@TypicalAtk[.@lv] * 1000 / $@TypicalDps[.@lv], 400, 1500);
+	.@atk = $@TypicalAtk[.@lv] - .@lv;	// its level adds to its ATK, which rolls from 80% to 120%
+	setunitdata .@gid, UMOB_ATKMIN, .@atk > 0 ? .@atk * 4 / 5 : 1;
+	setunitdata .@gid, UMOB_ATKMAX, .@atk > 0 ? .@atk * 6 / 5 : 1;
+	.@matk = $@TypicalAtk[.@lv] * 100 / .Ratio['Attack];
+	setunitdata .@gid, UMOB_MATKMIN, .@matk;
+	setunitdata .@gid, UMOB_MATKMAX, .@matk;
+	setunitdata .@gid, UMOB_HIT, $@TypicalHit[.@lv];
+	setunitdata .@gid, UMOB_ATKRANGE, 'Attack == 1 ? 9 : 2;
+	setunitdata .@gid, UMOB_ADELAY, 'Every;
+	setunitdata .@gid, UMOB_AMOTION, 'Every;
+	return;
+
+// The dummy across the bridge rests: once a last blow already on its way has landed, everybody is healed.
+OnRest:
+	sleep 1600;
+	.@n = getmapunits(BL_PC, instance_mapname("drill_yard"), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		percentheal 100, 0, convertpcinfo(.@aids[.@i], CPC_CHAR);
+	end;
+
+OnSetUp:
+	callsub S_Reset, atoi(charat(strnpcinfo(2), 2));
+	end;
+
+OnInit:
+	setarray .DummyX, 77, 107, 137, 107;
+	setarray .DummyY, 55, 74, 55, 152;
+	// How the dummy across the bridge attacks: the spells' skills, each one hit at level 1, and the % of MATK they deal.
+	setarray .Attack$, "Hits up close", "Shots from afar", "Fire spells", "Water spells", "Wind spells", "Earth spells",
+		"Holy spells", "Ghost spells";
+	setarray .Spell$[2], "MG_FIREBOLT", "MG_COLDBOLT", "MG_LIGHTNINGBOLT", "WZ_EARTHSPIKE", "AL_HOLYLIGHT", "MG_SOULSTRIKE";
+	setarray .Ratio, 100, 100, 100, 100, 100, 200, 125, 100;
+	end;
+
+OnInstanceInit:
+	if (charat(strnpcinfo(2), 2) != "3")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(98013) == 1 && A1Tests < 2";
+	end;
+}
+drill_yard,110,77,4	duplicate(Training Post#tg0)	Training Post#tg1	2_BOARD1
+drill_yard,134,55,4	duplicate(Training Post#tg0)	Training Post#tg2	2_BOARD1
+drill_yard,107,141,4	duplicate(Training Post#tg0)	Training Post#tg3	2_BOARD1

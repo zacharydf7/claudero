@@ -9112,6 +9112,12 @@ Parameters (indexes) for monsters are:
 		nor their summons can hurt it, and it can't hurt them)
 	UMOB_SIDE (the army the monster fights for, like Side in mob_db.yml, up to 255: monsters of different armies fight
 		each other. 0 for its monster's own)
+	UMOB_DUMMY (a level above 0 makes the monster a training dummy of that level, with that level's HIT, FLEE and soft
+		defenses: no hit lowers its HP, and none of its own takes a target below 1 HP. Setting it, also to the same
+		level, starts the four counts below over. 0 makes it a normal monster again)
+	UMOB_HITSTAKEN, UMOB_TOPTAKEN (read only: the damage a training dummy has taken and the biggest single hit)
+	UMOB_HITSDEALT, UMOB_TOPDEALT (read only: the damage a training dummy has dealt and its biggest single hit, before
+		they stop at the target's last HP)
 
 -----
 

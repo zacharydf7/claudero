@@ -407,6 +407,11 @@ CLONES += [
     ("a3_wreck", "treasure01", "The Shipgraveyard", None),
 ]
 
+# The Training Grounds (npc/custom/training_grounds.txt, #188), last for the same reason. It keeps its own music.
+CLONES += [
+    ("drill_yard", "tra_fild", "Training Grounds", None),
+]
+
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
 MINIMAP = "유저인터페이스\\map\\{}.bmp"

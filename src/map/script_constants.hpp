@@ -4103,6 +4103,11 @@
 	export_constant(UMOB_HPMARK);
 	export_constant(UMOB_DUELIST);
 	export_constant(UMOB_SIDE);
+	export_constant(UMOB_DUMMY);
+	export_constant(UMOB_HITSTAKEN);
+	export_constant(UMOB_TOPTAKEN);
+	export_constant(UMOB_HITSDEALT);
+	export_constant(UMOB_TOPDEALT);
 
 	/* unit control - homunculus */
 	export_constant(UHOM_SIZE);

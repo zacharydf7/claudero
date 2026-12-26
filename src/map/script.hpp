@@ -520,6 +520,11 @@ enum unitdata_mobtypes {
 	UMOB_HPMARK,
 	UMOB_DUELIST,
 	UMOB_SIDE,
+	UMOB_DUMMY,
+	UMOB_HITSTAKEN,
+	UMOB_TOPTAKEN,
+	UMOB_HITSDEALT,
+	UMOB_TOPDEALT,
 };
 
 enum unitdata_homuntypes {

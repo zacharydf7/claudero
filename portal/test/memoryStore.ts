@@ -374,6 +374,13 @@ export class MemoryStore implements Store {
     return new Map([...this.numbers.get(charId) ?? []].filter(([key]) => keys.includes(key)));
   }
 
+  trainingLogs = new Map<number, string[]>();
+
+  async trainingLog(accountId: number, charId: number) {
+    return this.characters.some((c) => c.accountId === accountId && c.charId === charId)
+      ? this.trainingLogs.get(charId) ?? [] : [];
+  }
+
   async characterArrays(accountId: number, charId: number, keys: string[]) {
     if (!this.characters.some((c) => c.accountId === accountId && c.charId === charId)) return new Map();
     return new Map([...this.characterArrayVars.get(charId) ?? []].filter(([key]) => keys.includes(key)));

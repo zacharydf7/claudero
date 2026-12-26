@@ -18,6 +18,9 @@ A character's attack and defense are worked out in power.txt the same way, from 
 typical monster of their level (REF_LEVELS), whose HIT, FLEE, DEF, MDEF and ATK come from fits over the act maps'
 monsters, and their power is the average of the two.
 
+The dummies of the Training Grounds (#188) copy the act maps' monsters more closely than those fits do: each level's numbers
+(typical) are an average of the monsters that fight within about NEAR levels of it.
+
 Rerun it after changing monsters or spawns, from anywhere:
 python deploy/power/areas.py
 """
@@ -41,6 +44,7 @@ SKILL_MOST = 2
 TOP_SHARE = 0.1
 CURVE_LEVELS = 250
 REF_LEVELS = CURVE_LEVELS  # past every Waystone's and garden's level (F_WayScale): one not in the table reads 0
+NEAR = 3
 ACT_MAP = re.compile(r'^a\d_(?!rift)')
 SPAWN = re.compile(r'^([\w@-]+),\d+,\d+(?:,\d+,\d+)?\t(?:boss_)?monster\t[^\t]*\t(\d+),(\d+)', re.M)
 
@@ -114,6 +118,17 @@ def fit_line(points):
     return my - b * mx, b
 
 
+def typical(points, level, log):
+    """The average y of (level, y, weight) points, counted less the further they are from <level>: at NEAR levels, 60%. It's
+    the average of log(y) if <log>. Past the last point it grows as the line fitted over all of them does."""
+    near = min(level, max(p[0] for p in points))
+    shares = [(math.log(y) if log else y, n * math.exp(-((x - near) / NEAR) ** 2 / 2)) for x, y, n in points]
+    average = sum(y * share for y, share in shares) / sum(share for _, share in shares)
+    if log:
+        return math.exp(average) * (level / near) ** fit_line([(math.log(x), math.log(y), n) for x, y, n in points])[1]
+    return average + (level - near) * fit_line(points)[1]
+
+
 def wrapped(first, values, indent='\t'):
     """setarray lines of at most 120 columns, a tab counting as 4."""
     lines, line = [], indent + first
@@ -127,7 +142,8 @@ def wrapped(first, values, indent='\t'):
     return lines
 
 
-def main():
+def monsters():
+    """The merged monster table, each monster's damaging skill uses, and each map's spawns as (monster, count) pairs."""
     mobs = {}
     for db in ('db/re/mob_db.yml', 'db/import/mob_db.yml'):
         for mob in load(db):
@@ -138,8 +154,14 @@ def main():
     for path in sorted((ROOT / 'npc/custom').glob('*.txt')):
         for m in SPAWN.finditer(path.read_text(encoding='utf-8', errors='replace')):
             spawns[m.group(1)].append((int(m.group(2)), int(m.group(3))))
+    return mobs, uses, spawns
+
+
+def main():
+    mobs, uses, spawns = monsters()
     maps = {}
     ref = defaultdict(list)
+    fighters = defaultdict(list)
     for name, lines in spawns.items():
         sides = []
         count = levels = hit = 0
@@ -156,6 +178,10 @@ def main():
                 kill, take = sides[-1][:2]
                 if take > 0:
                     ref['split'].append((math.log(level), math.log(take / kill) / 2, n))
+                    for key, value in (('Hit', level + mob.get('Dex', 0) + 150), ('Flee', level + mob.get('Agi', 0) + 100),
+                                       ('Def', mob.get('Defense', 0)), ('Mdef', mob.get('MagicDefense', 0)),
+                                       ('Hp', mob.get('Hp', 1)), ('Atk', swing(mob)), ('Dps', take / SURVIVE_SECONDS)):
+                        fighters[key].append((level, value, n))
                 ref['hit'].append((level, level + mob.get('Dex', 0) + 150, n))
                 ref['flee'].append((level, level + mob.get('Agi', 0) + 100, n))
                 ref['def'].append((level, mob.get('Defense', 0), n))
@@ -203,6 +229,11 @@ def main():
     for key, var in (('hit', 'RefHit'), ('flee', 'RefFlee'), ('def', 'RefDef'), ('mdef', 'RefMdef'),
                      ('atk', 'RefAtk'), ('split', 'RefSplit')):
         lines += wrapped('setarray $@%s[1], ' % var, [at(key, level) for level in range(1, REF_LEVELS + 1)])
+    lines += ['\t// The dummies of the Training Grounds, from the act maps\' monsters around each level: those numbers again, HP',
+              '\t// and the damage they deal a second.']
+    for key, points in fighters.items():
+        values = [round(typical(points, level, key in ('Hp', 'Atk', 'Dps'))) for level in range(1, REF_LEVELS + 1)]
+        lines += wrapped('setarray $@Typical%s[1], ' % key, values)
     lines.append('\t// Each hunting map\'s recommended power (F_MapPower in acts.txt), the higher of the attack and')
     lines.append('\t// defense it takes; those two, for F_AreaPower\'s hint; and its biggest hit (F_HitWarning).')
     for name in sorted(maps):

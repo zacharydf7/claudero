@@ -253,7 +253,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     uniques: UNIQUES,
     runs: { logged: { Mem4: [600, 600, 600], Mem1: [600] }, before: {} },
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire."),
-      parseGuide("sun-coins", "# Sun Coins\n\nOld money.")],
+      parseGuide("sun-coins", "# Sun Coins\n\nOld money."), parseGuide("training", "# Training\n\nWood.")],
     wiki: [parseWiki("camp", "# The camp\nUpdated: 2026-12-24\nKind: gear\n\nWhere we meet.\n\n## The fire\n\nIt's >!warm!<.",
       {})],
     serverName: "TestRO",
@@ -382,6 +382,28 @@ test("guide_ShouldHideAFeaturesGuide_WhenTheAccountHasNotMetTheFeature", async (
   store.accountNumberVars.set(2000000, new Map([["#A2SunCoin", [2]]]));
   assert.equal((await get("/guide/sun-coins", cookie)).status, 200);
   assert.match(await (await get("/guide", cookie)).text(), /Sun Coins/);
+});
+
+test("guide_ShouldOpenOnlyForItsOwnBit_WhenTheFeatureIsOneOfABitmask", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, new Map([["#Features", [128 + 63]]]));
+  assert.equal((await get("/guide/training", cookie)).status, 404);
+  store.accountNumberVars.set(2000000, new Map([["#Features", [64]]]));
+  assert.equal((await get("/guide/training", cookie)).status, 200);
+});
+
+test("character_ShouldListItsTrainingTests_WhenItHasTakenSome", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  const charId = CHARACTER.charId;
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  assert.doesNotMatch(await (await get(`/characters/${charId}`, cookie)).text(), /id="training"/);
+  store.trainingLogs.set(charId, ["1766700000|1|512|15360|1200|Level 80, Medium Fire 2 Dragon, Boss, shots from afar",
+    "1766600000|0|12345|370350|40000|Level 80, Large Earth 1 Brute, Normal, DEF 102, MDEF 38"]);
+  const body = (await (await get(`/characters/${charId}`, cookie)).text()).replace(/\s+/g, " ");
+  assert.match(body, /Medium Fire 2 Dragon, Boss, shots from afar<\/td> <td>512 taken<\/td><td>15,360<\/td> <td>1,200<\/td>/);
+  assert.match(body, /DEF 102, MDEF 38<\/td> <td>12,345 dealt<\/td><td>370,350<\/td> <td>40,000<\/td>/);
 });
 
 test("layout_ShouldLeaveOutTheMoreMenu_WhenSignedOut", async () => {

@@ -663,6 +663,13 @@ export class MariaDbStore implements Store {
     return new Map(rows.map((row) => [row.key, Number(row.value)]));
   }
 
+  async trainingLog(accountId: number, charId: number): Promise<string[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT r.value FROM char_reg_str r JOIN `char` c ON c.char_id = r.char_id "
+      + "WHERE r.char_id = ? AND c.account_id = ? AND r.`key` = 'TrainLog$' ORDER BY r.`index`", [charId, accountId]);
+    return rows.map((row) => row.value);
+  }
+
   async accountNumbers(accountId: number, keys: string[]): Promise<Map<string, number[]>> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
       "SELECT `key`, `index`, value FROM acc_reg_num WHERE account_id = ? AND `key` IN (?)", [accountId, keys]);

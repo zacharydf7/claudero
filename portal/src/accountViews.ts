@@ -522,7 +522,7 @@ function reforgedText(character: AccountCharacter) {
 export function characterPage(character: AccountCharacter, inventory: ItemStack[], cart: ItemStack[],
   database: Database, skills: SkillData, learned: Map<number, number>, looks: LooksData, requests: WebRequest[],
   error: string | null, restock: RestockEntry[], storage: ItemStack[], restockBuys: RestockPurchase[] | null,
-  lootFilter: unknown, crate: CrateView, market: unknown, skillView?: string) {
+  lootFilter: unknown, crate: CrateView, market: unknown, training: unknown, skillView?: string) {
   const equipped = inventory.filter((stack) => stack.equip).sort((a, b) => slotOrder(a.equip) - slotOrder(b.equip));
   const carried = shown(inventory.filter((stack) => !stack.equip));
   return html`<div class="card">
@@ -547,6 +547,7 @@ export function characterPage(character: AccountCharacter, inventory: ItemStack[
       character.online, `Waiting for ${character.name} to log in.`, `/characters/${character.charId}/cancel`)}</div>` : ""}
   ${statsCard(character, skills)}
   ${skillsCard(character, skills, learned, skillView)}
+  ${training}
   ${resetCard(character, skills)}
   ${repairCard(character, database, shown(inventory).filter((stack) => stack.broken))}
   <div class="card">

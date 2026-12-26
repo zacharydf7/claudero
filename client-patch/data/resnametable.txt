@@ -4194,4 +4194,8 @@ a3_wreck.rsw#treasure01.rsw#
 a3_wreck.gat#treasure01.gat#
 a3_wreck.gnd#treasure01.gnd#
 유저인터페이스\map\a3_wreck.bmp#유저인터페이스\map\treasure01.bmp#
+drill_yard.rsw#tra_fild.rsw#
+drill_yard.gat#tra_fild.gat#
+drill_yard.gnd#tra_fild.gnd#
+유저인터페이스\map\drill_yard.bmp#유저인터페이스\map\tra_fild.bmp#
 // --- End of custom maps ---
