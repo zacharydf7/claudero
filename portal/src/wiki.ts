@@ -8,7 +8,7 @@ import { type Guide, parseGuide } from "./guides.ts";
 export type WikiPage = Guide & { category: string; updated: string; sections: { id: string; title: string }[] };
 
 /** The pages by category, in the order the Wiki lists them, by file name without .md. */
-export const WIKI_PAGES: Record<string, string[]> = { Maps: ["isle"],
+export const WIKI_PAGES: Record<string, string[]> = { Maps: ["isle", "temple"],
   "Gathering and crafting": ["garden"] };
 
 /** Every page, with its tables filled in from the game's data. */

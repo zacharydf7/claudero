@@ -101,3 +101,9 @@ Body:
     Rewards:
       TitleId: 1108
     Score: 20
+  # Still Waters (npc/custom/drowned_temple.txt)
+  - Id: 290010
+    Name: Font-Keeper
+    Rewards:
+      TitleId: 1109
+    Score: 20

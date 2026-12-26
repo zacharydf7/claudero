@@ -415,8 +415,9 @@ function	script	F_MobBlast	{
 	return;
 }
 
-// F_CallHelp <monster>, <player>, <helper>, <range>, "<text>": the monster says it, and those of kind <helper> within
-// range that aren't busy come after the player. Nobody comes for a player with the Pilgrim's Shell.
+// F_CallHelp <monster>, <player>, <helper>, <range>, "<text>"{, <most>}: the monster says it, and those of kind <helper>
+// within range that aren't busy come after the player, at most <most> of them. Nobody comes for a player with the
+// Pilgrim's Shell.
 function	script	F_CallHelp	{
 	getunitdata getarg(0), .@caller;
 	unittalk getarg(0), getunitname(getarg(0)) + " : " + getarg(4);
@@ -430,7 +431,8 @@ function	script	F_CallHelp	{
 	.@x = .@caller[UMOB_X];
 	.@y = .@caller[UMOB_Y];
 	.@n = getareaunits(BL_MOB, .@m$, .@x - getarg(3), .@y - getarg(3), .@x + getarg(3), .@y + getarg(3), .@gids);
-	for (.@i = 0; .@i < .@n; .@i++) {
+	.@most = getarg(5, .@n);
+	for (.@i = 0; .@i < .@n && .@most > 0; .@i++) {
 		getunitdata .@gids[.@i], .@mob;
 		if (.@mob[UMOB_MOBID] != getarg(2) || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID])
 			continue;
@@ -442,6 +444,7 @@ function	script	F_CallHelp	{
 			setunitdata .@gids[.@i], UMOB_MODE, .@mob[UMOB_MODE] | MD_AGGRESSIVE | MD_NORANDOMWALK;
 			callfunc "F_WalkTo", .@gids[.@i], .@x, .@y;
 		}
+		.@most--;
 	}
 	return;
 }

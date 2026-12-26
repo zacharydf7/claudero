@@ -133,7 +133,10 @@ PLACES = {
     'isle-teodor': ('drowned_isle', 'Pilgrim Teodor#is'), 'isle-maren': ('drowned_isle', 'Sister Maren#is'),
     'isle-comb': ('drowned_isle', 'Something Small#is0'), 'isle-pipe': ('drowned_isle', 'Something Small#is1'),
     'isle-whistle': ('drowned_isle', 'Something Small#is2'), 'isle-chest': ('drowned_isle', "Gunners' Chest#is0"),
-    'isle-bundle': ('drowned_isle', "Pilgrim's Bundle#is1")}
+    'isle-bundle': ('drowned_isle', "Pilgrim's Bundle#is1"),
+    'temple-stand': ('drowned_temple', 'Choir Stand#tp'), 'temple-marit': ('drowned_temple', 'Old Marit#tp'),
+    'temple-font': ('drowned_temple', 'Font#tf0'), 'temple-maren': ('drowned_temple', 'Sister Maren#tf'),
+    'temple-box': ('drowned_temple', 'Collection Box#tc0'), 'temple-chest': ('drowned_temple', 'Chewed Chest#tc1')}
 
 
 def pictures():
@@ -147,7 +150,10 @@ def pictures():
         all_of[f'wild-{number}'] = wild(*spot, TURNS.get(number, 0))
     for name, (script, person) in PLACES.items():
         all_of[name] = wild(*npcs(script)[person], TURNS.get(name, 0))
-    all_of['isle-gate'] = wild('a3_isle', 155, 225, '2474', 0)  # the Hymnbreaker's sprite
+    # The bosses, by their sprites
+    all_of['isle-gate'] = wild('a3_isle', 155, 225, '2474', 0)
+    all_of['temple-belfry'] = wild('a3_dun01', 220, 250, '1632', 0)
+    all_of['temple-devourer'] = wild('a3_dun02', 213, 90, '1301', 0)
     return all_of
 
 

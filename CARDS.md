@@ -794,6 +794,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Bell-Bound Penitent | Drowned Temple | Garment | VIT +2; MDEF +3; Resistance to Curse +50% |
 | Ossuary Hopper | Drowned Temple | Footgear | VIT +2; Max HP +5%; Resistance to Stun +30% |
 | Font Horror | Drowned Temple | Shield | Max HP +4%; Damage taken from Water attacks -10%; Resistance to Poison +50% |
+| Font Spawn | Drowned Temple | Footgear | Max SP +4%; Natural SP recovery +25%; MDEF +3 |
 | Abyssal Deacon | Drowned Temple | Accessory | INT +3; MATK +4%; MDEF +3 |
 | Reliquary Doll | Drowned Temple | Weapon | ATK +25; Damage against Demon monsters +10%; Critical +5 |
 | Tidebound Knight (chase) | Drowned Temple | Armor | VIT +4; Max HP +10%; Reflects 10% of melee damage taken |

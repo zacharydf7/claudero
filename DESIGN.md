@@ -1706,20 +1706,25 @@ to the next, so a new player always knows where to go and never has to look up a
   because players can't click the ground for a script. A player's shot is F_MobBlast (area_tools.txt), as the Cove's kegs
   are. DrownedIsle's timer runs them, the monsters and the Hymnbreaker. Teodor has The Road Home (93067), and Sister Maren
   makes the Hymnbreaker's mace. a3_isle.rsw is the original's with four cannon models.
-- The Drowned Temple (levels 68 to 72) has eight monsters of its own, each with a card: Drowned Choristers that put
+- The Drowned Temple (levels 68 to 73) has nine monsters of its own, each with a card: Drowned Choristers that put
   their prey to sleep and strike with water, Bell-Bound Penitents that silence and curse, Ossuary Hoppers that stun and
   strike twice, Font Horrors that poison and cast cold bolts, Abyssal Deacons that cast soul strikes and blind,
-  Reliquary Dolls that petrify and strike with shadow, Tidebound Knights that break armor and cause bleeding, and
-  Drowned Abbesses that drain blood and curse. The Tidebound Knight and Drowned Abbess cards are the temple's chase
+  Reliquary Dolls that petrify and strike with shadow, Tidebound Knights that break armor and cause bleeding,
+  Drowned Abbesses that drain blood and curse, and the Font Spawn. The Tidebound Knight and Drowned Abbess cards are the temple's chase
   cards, and the Drowned Chorister, Bell-Bound Penitent and Abyssal Deacon cards make the Temple Choir set. The
   temple's monsters also drop Reliquary Silver, Font Bile and Dirge Candles, which Arrow Crafting turns into Silver
-  Arrows, Poison Arrows and Cursed Arrows. Two rare monsters respawn slowly: the Belfry Gremlin on F1 every 10 minutes
-  and the Font Devourer on F2 every 15. The Belfry Gremlin silences, stuns and rings for the Bell-Bound
-  Penitents at half HP, and the Font Devourer poisons, strikes with water and calls Font Horrors at half HP. Each has
-  a card of its own. Seven uniques drop only in the temple: the Chorister's Hymnbook from the Drowned Choristers, the
+  Arrows, Poison Arrows and Cursed Arrows. Two bosses respawn slowly: the Belfry Gremlin on F1 every 10 minutes and the Font
+  Devourer on F2 every 15. Each has a card of its own, and drowned_temple.txt has what they do. Seven uniques drop only in the temple: the Chorister's Hymnbook from the Drowned Choristers, the
   Bell-Bound Rosary from the Bell-Bound Penitents, the Ossuary Sabatons from the Ossuary Hoppers, the Abyssal Stole
   from the Abyssal Deacons, the Reliquary Stiletto from the Reliquary Dolls, the Belfry Clapper from the Belfry
   Gremlin and the Font-Stone Buckler from the Font Devourer.
+- Each of the temple's floors has its own trick (#261, npc/custom/drowned_temple.txt). F1's is the dirge: DrownedChoir's
+  timer stands three lead singers up, makes the floor's monsters stronger while they sing (S_Louder), and gives whoever
+  helped silence two of them a Clear Note. The Belfry Gremlin leads it from half HP. F2's is six fonts: DrownedFonts'
+  timer heals the monsters around a foul one and the players around a clean one, and $@FontTill[] says until when each is
+  clean. Foul ones also send out Font Spawn (31750), and all six feed the Font Devourer. Old Marit has Ring Them Again
+  (93068), and Sister Maren has Still Waters (93069) and makes Holy Salt (60718). deploy/sprites/temple.py draws the
+  fonts and the bells.
 - The Tyrant's Throne (levels 70 to 72) has four monsters of its own, each with a card: Shell Vanguards that strike
   twice and stun, Coral Bulwarks that strike with water and brace against ranged attacks, Knights of the Deep that break
   armor and strike with shadow, and Tide Elementals that cast Water Ball and Frost Diver. The Knights of the Deep and

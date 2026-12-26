@@ -444,27 +444,23 @@ a3_isle,211,71,5,5	monster	Drowned Gunner	31323,2,30000,60000
 a3_isle,155,227,22,22	monster	Faithless Templar	31324,12,20000,40000
 a3_isle,155,225	boss_monster	The Hymnbreaker	31749,1,600000
 
-// Drowned Temple (68-72): the drowned order's clergy and the things that took their temple
-// (db/import/mob_db.yml). Drowned Choristers put their prey to sleep and strike with water, Bell-Bound
-// Penitents silence and curse, Ossuary Hoppers stun and strike twice, Font Horrors poison and cast Cold
-// Bolt, Abyssal Deacons cast Soul Strike and blind, Reliquary Dolls petrify and strike with shadow,
-// Tidebound Knights break armor and cause bleeding, and Drowned Abbesses drain blood and curse.
-a3_dun01,0,0	monster	Drowned Chorister	31326,20
-a3_dun01,0,0	monster	Bell-Bound Penitent	31327,20
-a3_dun01,0,0	monster	Ossuary Hopper	31328,15
-a3_dun01,0,0	monster	Font Horror	31329,10
-a3_dun01,0,0	monster	Drowned Abbess	31333,4
-a3_dun02,0,0	monster	Drowned Chorister	31326,8
-a3_dun02,0,0	monster	Ossuary Hopper	31328,10
-a3_dun02,0,0	monster	Font Horror	31329,20
-a3_dun02,0,0	monster	Abyssal Deacon	31330,20
-a3_dun02,0,0	monster	Reliquary Doll	31331,15
-a3_dun02,0,0	monster	Tidebound Knight	31332,5
-a3_dun02,0,0	monster	Drowned Abbess	31333,4
-// Two rare ones respawn slowly: the Belfry Gremlin on F1 every 10 minutes and the Font Devourer on F2
-// every 15.
-a3_dun01,0,0	boss_monster	Belfry Gremlin	31334,1,600000
-a3_dun02,0,0	boss_monster	Font Devourer	31335,1,900000
+// The Drowned Temple (68-73, #261). On F1 the choir, Drowned Choristers and Bell-Bound Penitents, walks the whole floor,
+// Ossuary Hoppers fill the ossuary in the west, and Drowned Abbesses the loft in the southeast. The Belfry Gremlin has the
+// belfry in the northeast.
+a3_dun01,0,0	monster	Drowned Chorister	31326,58
+a3_dun01,0,0	monster	Bell-Bound Penitent	31327,52
+a3_dun01,65,140,35,60	monster	Ossuary Hopper	31328,28,10000,30000
+a3_dun01,171,150,16,38	monster	Drowned Abbess	31333,15,20000,40000
+a3_dun01,220,250	boss_monster	Belfry Gremlin	31334,1,600000
+// On F2 Font Horrors and Abyssal Deacons are all over the hall. Reliquary Dolls stand among the Tidebound Knights in the
+// reliquary in the northeast, and the Font Spawn, which foul fonts also bring forth, are at home in the baptistry in the
+// south. The Font Devourer lies before the way down. What they all do, the dirge and the fonts are in drowned_temple.txt.
+a3_dun02,0,0	monster	Font Horror	31329,40
+a3_dun02,0,0	monster	Abyssal Deacon	31330,40
+a3_dun02,205,190,28,45	monster	Reliquary Doll	31331,22,15000,30000
+a3_dun02,205,190,28,45	monster	Tidebound Knight	31332,14,20000,40000
+a3_dun02,130,70,30,35	monster	Font Spawn	31750,10,5000,25000
+a3_dun02,213,90	boss_monster	Font Devourer	31335,1,900000
 
 // The Tyrant's Throne (70-72): the Drowned Tyrant's court (db/import/mob_db.yml), and the act's boss every
 // 5 to 7.5 minutes in the great hall. Shell Vanguards strike twice and stun, Coral Bulwarks strike with

@@ -507,6 +507,7 @@ OnInit:
 	setarray $@QuestItem[744400], 60704;
 	setarray $@QuestItem[744488], 60120, 935;
 	setarray $@QuestItem[744520], 60714;
+	setarray $@QuestItem[744552], 60126;
 	setarray $@QuestItem[752008], 7218, 7207, 7212;
 	setarray $@QuestItem[752016], 7221, 7209, 7210;
 	setarray $@QuestItem[752056], 7097;

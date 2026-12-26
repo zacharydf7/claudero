@@ -2768,7 +2768,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('INT +3, VIT +2', 'bonus bInt,3; bonus bVit,2;'),
         ('Max HP +4%, Max SP +4%', 'bonus bMaxHPrate,4; bonus bMaxSPrate,4;'),
         ('Damage taken from Undead monsters -6%', 'bonus2 bSubRace,RC_Undead,6;'),
-        ("Tyrant's Hounds and Smuggler Lookouts can't call others after you", None),
+        ("Tyrant's Hounds, Smuggler Lookouts and Drowned Abbesses can't call others after you", None),
     ], [(1, 900, 1800), (6, 12, 24), (22, 30, 60)], exclusive=True),
     Unique(61696, 'Hymnbreaker', 1522, 68, [], 'It hits the same note every time.', [
         ('STR +4, INT +3', 'bonus bStr,4; bonus bInt,3;'),
@@ -2777,6 +2777,13 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Attacks have an 8% chance to break the hymn around you: Napalm Vulcan, level 5',
          'bonus3 bAutoSpell,"HW_NAPALMVULCAN",5,80;'),
     ], [(3, 12, 24), (17, 60, 120), (6, 12, 24)], exclusive=True),
+    # Old Marit's thanks for Ring Them Again in the Drowned Temple (npc/custom/drowned_temple.txt)
+    Unique(61697, "Marit's Handbell", 2101, 67, [], 'Sixty-one years, and never late.', [
+        ('INT +3, VIT +3', 'bonus bInt,3; bonus bVit,3;'),
+        ('ATK +5%, MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
+        ('Damage taken from Undead monsters -8%', 'bonus2 bSubRace,RC_Undead,8;'),
+        ('Clear Notes in the Drowned Temple last twice as long', None),
+    ], [(1, 900, 1800), (6, 12, 24), (22, 30, 60)], exclusive=True),
     # The Wreckmonger drops the sword in the Shipgraveyard (npc/custom/shipgraveyard.txt), and Skipper Nance makes it. The
     # lifeline is her thanks for What She Carried.
     Unique(61693, 'The Haggler', 1119, 67, [], 'It never pays the asking price.', [
@@ -2834,8 +2841,11 @@ for (.@i = 0; .@i < .@n; .@i++)
         event='if (getunittype(@hittarget) != BL_MOB)\n'
               '\tend;\n'
               'getmapxy .@map$, .@x, .@y, BL_PC;\n'
+              '.@was = @oathcrowd;\n'
               '@oathcrowd = min(18, 3 * callfunc("F_UniqueFoes", .@x, .@y, 4, 6, 0, .@gid));\n'
-              'bonus_script "{ bonus bAtkRate,@oathcrowd; }", 3, 1|8|1024, 1;',
+              'bonus_script "{ bonus bAtkRate,@oathcrowd; }", 3, 1|8|1024, 1;\n'
+              'if (@oathcrowd != .@was)\n'
+              '\trecalculatestat;\t// the same script again doesn\'t',
         exclusive=True, stats={'Attack': 140}),
     Unique(61676, 'Silkwarden Shawl', 2503, 62, [], 'It was spun for somebody else. Several somebodies.', [
         ('AGI +2, VIT +2', 'bonus bAgi,2; bonus bVit,2;'),

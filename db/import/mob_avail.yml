@@ -883,9 +883,11 @@ Body:
   - Mob: A3_BELLBOUND_PENITENT
     Sprite: QUVE
   - Mob: A3_OSSUARY_HOPPER
-    Sprite: BON_GUN
+    Sprite: SKELION
   - Mob: A3_FONT_HORROR
     Sprite: MAGNOLIA
+  - Mob: A3_FONT_SPAWN
+    Sprite: PHYLLA
   - Mob: A3_ABYSSAL_DEACON
     Sprite: DARK_FRAME
   - Mob: A3_RELIQUARY_DOLL

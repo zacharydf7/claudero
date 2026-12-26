@@ -290,18 +290,20 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[304], 164, 68, 216, 76; setarray $@StarSpotY[304], 240, 61, 105, 186; $@StarSpots[76] = 4;
 	$@StarMaps$[39] = "a3_dun01"; $@StarNames$[39] = "Drowned Temple F1";
 	$@StarRegion[39] = 3; $@StarHunt[39] = 500; $@StarTier[39] = 2;
-	$@StarMobs$[39] = " 31326 31327 31328 31329 31333 ";
-	$@StarQuests$[39] = "93008"; $@StarQuestCount[39] = 1;
+	$@StarMobs$[39] = " 31326 31327 31328 31333 ";
+	$@StarBosses$[39] = " 31334 ";
+	$@StarQuests$[39] = "93008 93068 93069"; $@StarQuestCount[39] = 3;
 	$@StarChests[39] = 2;
-	setarray $@StarSpotX[312], 241, 46, 264, 71; setarray $@StarSpotY[312], 36, 165, 258, 30; $@StarSpots[78] = 4;
-	setarray $@StarSpotX[316], 166, 259, 199; setarray $@StarSpotY[316], 27, 83, 40; $@StarSpots[79] = 3;
+	setarray $@StarSpotX[312], 243, 34, 56, 254; setarray $@StarSpotY[312], 49, 233, 27, 248; $@StarSpots[78] = 4;
+	setarray $@StarSpotX[316], 203, 112, 257; setarray $@StarSpotY[316], 26, 25, 83; $@StarSpots[79] = 3;
 	$@StarMaps$[40] = "a3_dun02"; $@StarNames$[40] = "Drowned Temple F2";
 	$@StarRegion[40] = 3; $@StarHunt[40] = 500; $@StarTier[40] = 3;
-	$@StarMobs$[40] = " 31326 31328 31329 31330 31331 31332 31333 ";
-	$@StarQuests$[40] = "93008"; $@StarQuestCount[40] = 1;
+	$@StarMobs$[40] = " 31329 31330 31331 31332 31750 ";
+	$@StarBosses$[40] = " 31335 ";
+	$@StarQuests$[40] = "93008 93068 93069"; $@StarQuestCount[40] = 3;
 	$@StarChests[40] = 2;
-	setarray $@StarSpotX[320], 36, 217, 95, 186; setarray $@StarSpotY[320], 27, 216, 158, 84; $@StarSpots[80] = 4;
-	setarray $@StarSpotX[324], 37, 27, 27; setarray $@StarSpotY[324], 209, 172, 54; $@StarSpots[81] = 3;
+	setarray $@StarSpotX[320], 24, 213, 75, 189; setarray $@StarSpotY[320], 35, 219, 154, 76; $@StarSpots[80] = 4;
+	setarray $@StarSpotX[324], 38, 22, 63; setarray $@StarSpotY[324], 207, 178, 32; $@StarSpots[81] = 3;
 	$@StarMaps$[41] = "a3_dun03"; $@StarNames$[41] = "Tyrant's Throne";
 	$@StarRegion[41] = 3; $@StarHunt[41] = 500; $@StarTier[41] = 3;
 	$@StarMobs$[41] = " 31336 31337 31338 31339 ";
@@ -961,6 +963,8 @@ function	script	F_StarData	{
 	$@StarQuestName$[93065] = "Powder Monkey";
 	$@StarQuestName$[93066] = "What She Carried";
 	$@StarQuestName$[93067] = "The Road Home";
+	$@StarQuestName$[93068] = "Ring Them Again";
+	$@StarQuestName$[93069] = "Still Waters";
 	$@StarQuestName$[94001] = "The Hanged of the Heath";
 	$@StarQuestName$[94002] = "The Dullahan's Plate";
 	$@StarQuestName$[94003] = "Still the Dead";
@@ -1062,10 +1066,10 @@ a3_fild05,163,349,0	duplicate(StarChest)	Treasure Chest#a3_fild05_0	1324,8,8
 a3_cove,145,251,0	duplicate(StarChest)	Treasure Chest#a3_cove_0	1324,8,8
 a3_cove,25,258,0	duplicate(StarChest)	Treasure Chest#a3_cove_1	1324,8,8
 a3_isle,164,240,0	duplicate(StarChest)	Treasure Chest#a3_isle_0	1324,8,8
-a3_dun01,241,36,0	duplicate(StarChest)	Treasure Chest#a3_dun01_0	1324,8,8
-a3_dun01,166,27,0	duplicate(StarChest)	Treasure Chest#a3_dun01_1	1324,8,8
-a3_dun02,36,27,0	duplicate(StarChest)	Treasure Chest#a3_dun02_0	1324,8,8
-a3_dun02,37,209,0	duplicate(StarChest)	Treasure Chest#a3_dun02_1	1324,8,8
+a3_dun01,243,49,0	duplicate(StarChest)	Treasure Chest#a3_dun01_0	1324,8,8
+a3_dun01,203,26,0	duplicate(StarChest)	Treasure Chest#a3_dun01_1	1324,8,8
+a3_dun02,24,35,0	duplicate(StarChest)	Treasure Chest#a3_dun02_0	1324,8,8
+a3_dun02,38,207,0	duplicate(StarChest)	Treasure Chest#a3_dun02_1	1324,8,8
 a3_dun03,39,69,0	duplicate(StarChest)	Treasure Chest#a3_dun03_0	1324,8,8
 a3_dun03,82,41,0	duplicate(StarChest)	Treasure Chest#a3_dun03_1	1324,8,8
 a3_fild06,163,260,0	duplicate(StarChest)	Treasure Chest#a3_fild06_0	1324,8,8

@@ -8151,6 +8151,32 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 93068,
+     "title": "Ring Them Again",
+     "kind": "side",
+     "daily": null,
+     "giver": "Old Marit",
+     "place": "Drowned Temple F1",
+     "area": "Drowned Temple",
+     "description": "Ring the four bells on the first floor of the Drowned Temple in Old Marit's order: - The Nave's east bell, the west bell, the Ossuary's, and the Loft's. The last has to ring within 90 seconds of the first. They're on your minimap, and the next one is green. Then return to Old Marit (125, 160).",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 93069,
+     "title": "Still Waters",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Maren",
+     "place": "Drowned Temple F2",
+     "area": "Drowned Temple",
+     "description": "Keep all six fonts on the second floor of the Drowned Temple clean at the same time for a minute. Holy Salt cleans one for 3 minutes: click the font, and don't get hit while you pour. They're on your minimap: red is foul, green is clean. Sister Maren (138, 175) makes Holy Salt out of Blessed Salt, two for one. Return to her when it's done.",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [

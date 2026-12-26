@@ -1130,6 +1130,7 @@ OnInit:
 	callsub S_Card, 63355, 0, 1, 2, 2, 2, 2, 18, 1, 2, 3, 4, 5, 50, 1, 2, 3, 4, 5;	// Captain Saltbones Card
 	callsub S_Card, 63356, 5, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 4, 110, 1, 2, 3, 4, 5;	// The Wreckmonger Card
 	callsub S_Card, 63357, 29, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5, 135, 300, 600, 900, 1200, 1500;	// The Hymnbreaker Card
+	callsub S_Card, 63358, 10, 1, 2, 3, 4, 4, 12, 3, 5, 8, 10, 13, 29, 1, 2, 3, 3, 3;	// Font Spawn Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 145, 150, 300, 450, 600, 750;	// Grave Spore Card

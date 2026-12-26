@@ -2009,6 +2009,25 @@ QuestInfoList[93067] = {
 	Summary = "Drowned Isle"
 }
 
+-- The Drowned Temple (npc/custom/drowned_temple.txt)
+QuestInfoList[93068] = {
+	Title = "Ring Them Again",
+	Description = {
+		"Ring the four bells on the first floor of the Drowned Temple in Old Marit's order:",
+		"- The Nave's east bell, the west bell, the Ossuary's, and the Loft's.",
+		"The last has to ring within 90 seconds of the first. They're on your minimap, and the next one is green. Then return to Old Marit (125, 160)."
+	},
+	Summary = "Drowned Temple"
+}
+QuestInfoList[93069] = {
+	Title = "Still Waters",
+	Description = {
+		"Keep all six fonts on the second floor of the Drowned Temple clean at the same time for a minute. Holy Salt cleans one for 3 minutes: click the font, and don't get hit while you pour. They're on your minimap: red is foul, green is clean.",
+		"Sister Maren (138, 175) makes Holy Salt out of Blessed Salt, two for one. Return to her when it's done."
+	},
+	Summary = "Drowned Temple"
+}
+
 -- Act 4's side quests (npc/custom/act4_side.txt)
 QuestInfoList[94001] = {
 	Title = "The Hanged of the Heath",

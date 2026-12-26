@@ -14213,6 +14213,9 @@ Body:
   - Id: 20178
     AegisName: GENERAL_ORC
     Name: General Orc
+  - Id: 3971
+    AegisName: SKELION
+    Name: Skelion
   - Id: 20886
     AegisName: MD_AIRBOAT_TREE
     Name: Airship Tree
@@ -19402,6 +19405,60 @@ Body:
         StealProtected: true
       - Item: Hymnbreaker
         Rate: 100
+  # What the Drowned Temple's fonts bring forth (npc/custom/drowned_temple.txt)
+  - Id: 31750
+    AegisName: A3_FONT_SPAWN
+    Name: Font Spawn
+    Level: 70
+    Hp: 8000
+    BaseExp: 540
+    JobExp: 470
+    Attack: 180
+    Attack2: 53
+    Defense: 64
+    MagicDefense: 22
+    Str: 4
+    Agi: 38
+    Vit: 58
+    Int: 29
+    Dex: 83
+    Luk: 6
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1560
+    AttackMotion: 360
+    ClientAttackMotion: 192
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Garlet
+        Rate: 3000
+      - Item: Scell
+        Rate: 1000
+      - Item: Font_Bile
+        Rate: 700
+      - Item: Font_Spawn_Card
+        Rate: 1
+        StealProtected: true
+  # The Drowned Temple's fonts, foul and clean, and its bells: the client draws an NPC by a monster's name.
+  - Id: 31751
+    AegisName: FOUL_FONT
+    Name: Foul Font
+    Level: 70
+  - Id: 31752
+    AegisName: CLEAN_FONT
+    Name: Clean Font
+    Level: 70
+  - Id: 31753
+    AegisName: TEMPLE_BELL
+    Name: Temple Bell
+    Level: 70
   # Smugglers' Cove (npc/custom/act3.txt): its own monsters for levels 66 to 69, the smugglers and the cave's
   # creatures (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31310
@@ -20430,7 +20487,9 @@ Body:
     AttackMotion: 1536
     ClientAttackMotion: 540
     DamageMotion: 480
-    Ai: 04
+    Ai: 01
+    Modes:
+      NoRandomWalk: true
     Drops:
       - Item: Spool
         Rate: 4000
@@ -20541,16 +20600,14 @@ Body:
       - Item: Drowned_Abbess_Card
         Rate: 1
         StealProtected: true
-  # The Drowned Temple's rare monsters (npc/custom/act3.txt). The Belfry Gremlin silences, stuns and rings for
-  # the Bell-Bound Penitents at half HP; the Font Devourer poisons, strikes with water and calls Font Horrors at
-  # half HP (mob_skill_db.txt).
+  # The Drowned Temple's bosses (npc/custom/drowned_temple.txt)
   - Id: 31334
     AegisName: A3_BELFRY_GREMLIN
     Name: Belfry Gremlin
-    Level: 71
-    Hp: 32700
-    BaseExp: 860
-    JobExp: 1530
+    Level: 72
+    Hp: 120000
+    BaseExp: 7000
+    JobExp: 5600
     Attack: 225
     Attack2: 107
     Defense: 100
@@ -20563,7 +20620,7 @@ Body:
     Luk: 10
     AttackRange: 1
     SkillRange: 10
-    ChaseRange: 12
+    ChaseRange: 14
     Size: Large
     Race: Demon
     Element: Dark
@@ -20573,7 +20630,8 @@ Body:
     AttackMotion: 540
     ClientAttackMotion: 240
     DamageMotion: 432
-    Ai: 04
+    Ai: 21
+    Class: Boss
     Drops:
       - Item: Will_Of_Darkness
         Rate: 5000
@@ -20585,6 +20643,10 @@ Body:
         Rate: 50
       - Item: Dirge_Candle
         Rate: 3000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Silver_Chest_Key
+        Rate: 1000
       - Item: Belfry_Gremlin_Card
         Rate: 1
         StealProtected: true
@@ -20593,10 +20655,10 @@ Body:
   - Id: 31335
     AegisName: A3_FONT_DEVOURER
     Name: Font Devourer
-    Level: 72
-    Hp: 35000
-    BaseExp: 920
-    JobExp: 1670
+    Level: 73
+    Hp: 300000
+    BaseExp: 9000
+    JobExp: 8000
     Attack: 235
     Attack2: 44
     Defense: 103
@@ -20609,7 +20671,7 @@ Body:
     Luk: 26
     AttackRange: 1
     SkillRange: 10
-    ChaseRange: 12
+    ChaseRange: 14
     Size: Small
     Race: Demon
     Element: Water
@@ -20619,7 +20681,8 @@ Body:
     AttackMotion: 456
     ClientAttackMotion: 288
     DamageMotion: 384
-    Ai: 04
+    Ai: 21
+    Class: Boss
     Drops:
       - Item: Heart_Of_Mermaid
         Rate: 5000
@@ -20631,6 +20694,10 @@ Body:
         Rate: 50
       - Item: Font_Bile
         Rate: 3000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Silver_Chest_Key
+        Rate: 1000
       - Item: Font_Devourer_Card
         Rate: 1
         StealProtected: true

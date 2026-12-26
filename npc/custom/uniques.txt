@@ -1873,6 +1873,7 @@ OnInit:
 	.Rolls$[61690] = "6 12 24 2 160 320 170 14 21";
 	.Rolls$[61695] = "1 900 1800 6 12 24 22 30 60";
 	.Rolls$[61696] = "3 12 24 17 60 120 6 12 24";
+	.Rolls$[61697] = "1 900 1800 6 12 24 22 30 60";
 	.Rolls$[61693] = "3 12 24 24 11 22 243 100 200";
 	.Rolls$[61694] = "5 12 24 1 900 1800 21 10 16";
 	.Rolls$[61691] = "1 900 1800 5 12 24 21 10 16";
@@ -3008,8 +3009,11 @@ function	script	F_UniqueEvent	{
 		if (getunittype(@hittarget) != BL_MOB)
 			end;
 		getmapxy .@map$, .@x, .@y, BL_PC;
+		.@was = @oathcrowd;
 		@oathcrowd = min(18, 3 * callfunc("F_UniqueFoes", .@x, .@y, 4, 6, 0, .@gid));
 		bonus_script "{ bonus bAtkRate,@oathcrowd; }", 3, 1|8|1024, 1;
+		if (@oathcrowd != .@was)
+			recalculatestat;	// the same script again doesn't
 		break;
 	case 61677:	// Aldric's Torch
 		if (@uniquecast)

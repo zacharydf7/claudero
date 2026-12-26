@@ -1,0 +1,946 @@
+//===== The Drowned Temple ===================================
+//= What happens in the Drowned Temple (a3_dun01 and a3_dun02, act3.txt, #261):
+//= - F1: the dirge. Three lead singers carry it, and while it lasts the whole floor hits harder. Silence two of them for a
+//=   Clear Note. The Belfry Gremlin, and Old Marit's Ring Them Again (93068).
+//= - F2: six fonts that feed the monsters around them while they're foul, and heal players while they're clean. The Font
+//=   Devourer, and Sister Maren with Holy Salt and Still Waters (93069).
+//============================================================
+
+//===== F1: the choir ========================================
+-	script	DrownedChoir	-1,{
+OnInit:
+	.Map$ = "a3_dun01";
+	// Where the lead singers stand up: the first four are in the Nave, the last three in the Loft
+	setarray .LeadX, 137, 101, 181, 61, 163, 158, 177;
+	setarray .LeadY, 243, 231, 223, 232, 156, 125, 176;
+	.DirgeEvery = 120;
+	.DirgeFor = 60;
+	.DirgeHits = 120;	// percent of their ATK that the floor hits with while it lasts, and of its speed
+	.LeadHp = 133;
+	.NoteReach = 15;
+	.NoteFor = 300;
+	// What sings, or listens, on this floor
+	setarray .Choir, 31326, 31327, 31328, 31333;
+	// The monsters' tricks
+	.TrickEvery = 8;
+	.LeapReach = 6;
+	.LeapHurt = 7;
+	.CallReach = 12;
+	// The Belfry Gremlin
+	.RingEvery = 15;
+	.RingReach = 4;
+	.RingHurt = 8;
+	.DirgeNext = gettimetick(2) + 60;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	// Somebody who warps within the floor is off it for a moment, so it's only empty after 10 seconds.
+	.Empty = getmapusers(.Map$) ? 0 : .Empty + 1;
+	if (.Empty) {
+		if (.Empty < 10)
+			end;
+		if (.Till)
+			callsub S_Ends;
+		// Nothing lands the moment somebody comes back.
+		deletearray .LeapBy;
+		if (.RingAt && callfunc("F_Alive", .Gremlin))
+			setunitdata .Gremlin, UMOB_MODE, getmonsterinfo(31334, MOB_MODE);
+		.RingAt = .GremlinSings = 0;
+		end;
+	}
+	callsub S_Dirge;
+	callsub S_Gremlin;
+	callsub S_Players;
+	if (.Now % 2 && (.Till || .Loud))
+		callsub S_Louder;
+	if (.Now % 2)
+		callsub S_Abbesses;
+	end;
+
+//===== The dirge
+// S_Dirge: every .DirgeEvery seconds, or as soon as somebody sings the first line (OnSing), three singers stand up. Two of
+// them have to go before .Till.
+S_Dirge:
+	if (!.Till) {
+		if (.Now >= .DirgeNext && !.GremlinSings)
+			callsub S_Begins;
+		return;
+	}
+	if (.GremlinSings)
+		return;
+	for (.@i = 0; .@i < 3; .@i++) {
+		if (!.Lead[.@i] || callfunc("F_Alive", .Lead[.@i]))
+			continue;
+		.Lead[.@i] = 0;
+		.Silenced++;
+		callsub S_Heard, .LeadX[.LeadAt[.@i]], .LeadY[.LeadAt[.@i]];
+		callsub S_Tell, .Silenced == 1 ? "One voice down. One more, and it falls apart." :
+			"The dirge breaks off in the middle of a word.", 0x99CCFF;
+	}
+	if (.Silenced >= 2) {
+		callsub S_Notes;
+		callsub S_Ends;
+	} else if (.Now >= .Till) {
+		callsub S_Tell, "The dirge ends by itself. They look pleased.", 0xE0C080;
+		callsub S_Ends;
+	} else
+		callsub S_MarkAll;
+	return;
+
+S_Begins:
+	.Till = .Now + .DirgeFor;
+	.Silenced = 0;
+	deletearray .Heard;
+	// Two of the four in the Nave, and one of the three in the Loft
+	.LeadAt[0] = rand(4);
+	.LeadAt[1] = (.LeadAt[0] + rand(1, 3)) % 4;
+	.LeadAt[2] = 4 + rand(3);
+	for (.@i = 0; .@i < 3; .@i++) {
+		monster .Map$, .LeadX[.LeadAt[.@i]], .LeadY[.LeadAt[.@i]], "Lead Singer", 31326, 1, "", Size_Large;
+		.Lead[.@i] = $@mobid[0];
+		.@hp = getmonsterinfo(31326, MOB_MAXHP) * .LeadHp / 100;
+		setunitdata .Lead[.@i], UMOB_MAXHP, .@hp;
+		setunitdata .Lead[.@i], UMOB_HP, .@hp;
+		setunitdata .Lead[.@i], UMOB_MODE, getmonsterinfo(31326, MOB_MODE) & ~MD_CANMOVE;
+	}
+	callsub S_Tell, "A hymn swells. Three of them carry it, and everything down here walks and hits in time. Silence two in " +
+		.DirgeFor + " seconds.", 0xFF8866;
+	return;
+
+// S_Ends: it's quiet again, for .DirgeEvery seconds.
+S_Ends:
+	for (.@i = 0; .@i < 3; .@i++)
+		removemonster .Lead[.@i];
+	deletearray .Lead;
+	.Till = 0;
+	.DirgeNext = .Now + .DirgeEvery;
+	callsub S_MarkAll;
+	return;
+
+// S_Heard <x>, <y>: whoever is around when a singer goes silent has a share in it.
+S_Heard:
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - .NoteReach, getarg(1) - .NoteReach, getarg(0) + .NoteReach,
+		getarg(1) + .NoteReach, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (inarray(.Heard, .@aids[.@i]) < 0)
+			.Heard[getarraysize(.Heard)] = .@aids[.@i];
+	return;
+
+// S_Notes: a Clear Note for each of them: 3% more damage for .NoteFor seconds, up to three times.
+S_Notes:
+	for (.@i = 0; .@i < getarraysize(.Heard); .@i++) {
+		if (!attachrid(.Heard[.@i]))
+			continue;
+		if (strcharinfo(3) == .Map$ && Hp) {
+			@notes = @notetill > .Now ? min(3, @notes + 1) : 1;
+			.@for = .NoteFor * (isequipped(61697) ? 2 : 1);	// Marit's Handbell
+			@notetill = .Now + .@for;
+			bonus_script "{ .@n = @notes * 3; bonus2 bAddClass,Class_All,.@n; bonus2 bMagicAddClass,Class_All,.@n; }",
+				.@for, 8|1024, 1, EFST_SONG_OF_MANA;
+			recalculatestat;	// the same script again doesn't
+			dispbottom "A Clear Note: " + @notes * 3 + "% more damage for " + .@for / 60 + " minutes." +
+				(@notes == 3 ? " Under the hymn there's a second one, much softer. Nobody down here sings it." : ""), 0x99FF99;
+		}
+		detachrid;
+	}
+	return;
+
+// S_Louder: every 2 seconds while it lasts, whatever sings here hits harder and walks faster, and once after it, no more.
+S_Louder:
+	.Loud = .Till > 0;
+	.@hits = .Loud ? .DirgeHits : 100;
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		.@id = .@mob[UMOB_MOBID];
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_ELITE] || inarray(.Choir, .@id) < 0)
+			continue;
+		.@min = getmonsterinfo(.@id, MOB_ATKMIN) * .@hits / 100;
+		if (.@mob[UMOB_ATKMIN] == .@min)
+			continue;
+		setunitdata .@gids[.@i], UMOB_ATKMIN, .@min;
+		setunitdata .@gids[.@i], UMOB_ATKMAX, getmonsterinfo(.@id, MOB_ATKMAX) * .@hits / 100;
+		setunitdata .@gids[.@i], UMOB_SPEED, getmonsterinfo(.@id, MOB_SPEED) * 100 / .@hits;
+	}
+	return;
+
+S_Tell:
+	.@n = getmapunits(BL_PC, .Map$, .@who);
+	for (.@j = 0; .@j < .@n; .@j++)
+		dispbottom getarg(0), getarg(1), convertpcinfo(.@who[.@j], CPC_CHAR);
+	return;
+
+S_MarkAll:
+	.@m = getmapunits(BL_PC, .Map$, .@who);
+	for (.@j = 0; .@j < .@m; .@j++) {
+		if (!attachrid(.@who[.@j]))
+			continue;
+		if (.Till)
+			showscript "" + (.Till - .Now), .@who[.@j], SELF;
+		for (.@k = 0; .@k < 3; .@k++)
+			viewpoint .Till && .Lead[.@k] ? 1 : 2, .LeadX[.LeadAt[.@k]], .LeadY[.LeadAt[.@k]], 497 + .@k, 0xFF4444;
+		detachrid;
+	}
+	return;
+
+// OnSing: somebody has sung the first line at the choir stand.
+OnSing:
+	if (!.Till && !.GremlinSings)
+		.DirgeNext = 0;
+	end;
+
+//===== The monsters
+// S_Abbesses: every 2 seconds. When an Abbess sees somebody, two Choristers who aren't busy come.
+S_Abbesses:
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31333 || .@mob[UMOB_HP] <= 0)
+			continue;
+		.@who = .@mob[UMOB_TARGETID];
+		if (.@who && getd(".Cry" + .@gids[.@i]) != .@who)
+			callfunc "F_CallHelp", .@gids[.@i], .@who, 31326, .CallReach, "*raises a hand*", 2;
+		setd ".Cry" + .@gids[.@i], .@who;
+	}
+	return;
+
+// S_Players: an Ossuary Hopper that's after somebody leaps, and lands where they stood a second later.
+S_Players:
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (!.LeapBy[.@k])
+			continue;
+		.@gid = .LeapBy[.@k];
+		.LeapBy[.@k] = 0;
+		if (!callfunc("F_Alive", .@gid))
+			continue;
+		unitwarp .@gid, .Map$, .LeapX[.@k], .LeapY[.@k];
+		specialeffect EF_BASH3D, AREA, "#tphop" + .@k;
+		callfunc "F_Burst", .Map$, .LeapX[.@k], .LeapY[.@k], 1, .LeapHurt,
+			"All those bones, at once. When a Hopper crouches, get 2 cells away from the mark.";
+	}
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp && .Now >= @tricked) {
+			.@gid = callfunc("F_Attacker", .LeapReach, " 31328 ");
+			for (.@k = 0; .@k < 3; .@k++)
+				if (!.LeapBy[.@k])
+					break;
+			if (.@gid && .@k < 3) {
+				@tricked = .Now + .TrickEvery;
+				getmapxy .@m$, .@x, .@y, BL_PC;
+				.LeapBy[.@k] = .@gid;
+				.LeapX[.@k] = .@x;
+				.LeapY[.@k] = .@y;
+				movenpc "#tphop" + .@k, .@x, .@y;
+				specialeffect EF_LOCKON, AREA, "#tphop" + .@k;
+				unittalk .@gid, getunitname(.@gid) + " : *crouches*";
+			}
+		}
+		detachrid;
+	}
+	return;
+
+//===== The Belfry Gremlin
+// Every .RingEvery seconds it climbs the rope, and 2 seconds later rings. At half its HP it sings the dirge itself, until
+// somebody silences it.
+S_Gremlin:
+	.@last = .Gremlin;
+	.Gremlin = callfunc("F_Boss", .Map$, 31334, .Fights ? .@last : 0);
+	if (.Gremlin)
+		getunitdata .Gremlin, .@mob;
+	if (.Gremlin != .@last || .@mob[UMOB_HP] <= 0) {
+		if (.GremlinSings) {
+			.GremlinSings = false;
+			deletearray .Heard;
+			callsub S_Heard, .GremlinX, .GremlinY;
+			callsub S_Tell, "The bells stop, and the dirge with them.", 0x99CCFF;
+			callsub S_Notes;
+			callsub S_Ends;
+		}
+		.Fights = .RingAt = .Alone = 0;
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	.@near = callfunc("F_Living", .Map$, .@x, .@y, 14);
+	if (!.@near) {
+		// What it was about to do doesn't wait for them to come back.
+		if (.RingAt)
+			setunitdata .Gremlin, UMOB_MODE, getmonsterinfo(31334, MOB_MODE);
+		.RingAt = 0;
+		if (!.Fights || ++.Alone < 60)
+			return;
+		if (.GremlinSings) {
+			.GremlinSings = false;
+			callsub S_Ends;
+		}
+		.Fights = .Alone = 0;
+		setunitdata .Gremlin, UMOB_HP, .@mob[UMOB_MAXHP];
+		return;
+	}
+	.Alone = 0;
+	.GremlinX = .@x;
+	.GremlinY = .@y;
+	if (!.Fights) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] && !.@mob[UMOB_TARGETID])
+			return;
+		.Fights = true;
+		.RingNext = .Now + 5;
+		unittalk .Gremlin, "Belfry Gremlin : Ding dong! Who's late? You're late!";
+	}
+	if (!.GremlinSings && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2) {
+		if (.Till)
+			callsub S_Ends;
+		.GremlinSings = true;
+		.Till = .Now + 3600;	// until it's silent
+		unittalk .Gremlin, "Belfry Gremlin : Everybody! After me! LAAAAAA!";
+		callsub S_Tell, "The Belfry Gremlin leads the dirge itself. It won't stop until somebody makes it.", 0xFF8866;
+	}
+	if (.RingAt) {
+		if (.Now < .RingAt)
+			return;
+		.RingAt = 0;
+		setunitdata .Gremlin, UMOB_MODE, getmonsterinfo(31334, MOB_MODE);
+		.@n = getareaunits(BL_PC, .Map$, .@x - .RingReach, .@y - .RingReach, .@x + .RingReach, .@y + .RingReach, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_STUN, 1000, 0, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@aids[.@i];
+		callfunc "F_Burst", .Map$, .@x, .@y, .RingReach, .RingHurt,
+			"The bell, right next to your ear. When the Gremlin climbs the rope, get " + (.RingReach + 1) + " cells away.";
+		return;
+	}
+	if (.Now < .RingNext)
+		return;
+	.RingNext = .Now + .RingEvery;
+	.RingAt = .Now + 2;
+	callfunc "F_BossHold", .Gremlin;
+	movenpc "#tpring", .@x, .@y;
+	specialeffect EF_BEGINSPELL, AREA, "#tpring";
+	unittalk .Gremlin, "Belfry Gremlin : *climbs the rope*";
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$ || @choir)
+		end;
+	@choir = true;
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	end;
+
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@choir = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	setarray .@line$,
+		"Somebody turns a page. Nobody down here has a book.",
+		"A bell moves without a sound, as if it had thought better of it.",
+		"A hymnbook floats past. All the pages are stuck together.",
+		"The whole choir breathes in. Then nothing.";
+	dispbottom .@line$[rand(getarraysize(.@line$))], 0xE0C080;
+	end;
+}
+
+// Where the Hoppers land, and the bell
+a3_dun01,1,1,0	script	#tphop0	HIDDEN_NPC,{
+	end;
+}
+a3_dun01,1,1,0	duplicate(#tphop0)	#tphop1	HIDDEN_NPC
+a3_dun01,1,1,0	duplicate(#tphop0)	#tphop2	HIDDEN_NPC
+a3_dun01,1,1,0	duplicate(#tphop0)	#tpring	HIDDEN_NPC
+
+// So that nobody has to wait for the dirge: whoever sings its first line starts it.
+a3_dun01,134,240,4	script	Choir Stand#tp	2_BOARD1,{
+	mes "[Choir Stand]";
+	mes "The hymnbook is open at the first page. The ink has run, but the first line is still there.";
+	next;
+	if (getvariableofnpc(.Till, "DrownedChoir")) {
+		mes "[Choir Stand]";
+		mes "They're singing it already.";
+		close;
+	}
+	if (select("Sing the first line", "Leave it") == 1) {
+		emotion ET_THROB, getcharid(3);
+		donpcevent "DrownedChoir::OnSing";
+		dispbottom "You sing the first line. Somebody down the hall knows the second.", 0xE0C080;
+	}
+	close;
+}
+
+//===== Ring Them Again ======================================
+// Old Marit's quest (93068): the four bells in her order, all within 90 seconds of the first. @bells is how many have
+// rung, and @belltill when it's over.
+a3_dun01,125,160,4	script	Old Marit#tp	4_M_SOULREAPER,{
+	mes "[Old Marit]";
+	switch (checkquest(93068)) {
+	case -1:
+		mes "Hush, I'm counting. Sixty-one years I rang for this house, and I was never late.";
+		if (BaseLevel < 67)
+			close;
+		next;
+		mes "[Old Marit]";
+		mes "Then the water came up the stairs. I'd rung one of the four. A drowned bell-ringer who owes ^0000FFthree " +
+			"bells^000000, that's what I am.";
+		mes "My hands go through the ropes. Yours won't.";
+		mes "^777777(" + callfunc("F_PowerLine", 68, 72, callfunc("F_MapPower", "a3_dun01", 68, 72)) + ")^000000";
+		next;
+		if (select("I'll ring them", "Not now") == 2)
+			close;
+		setquest 93068;
+		callfunc "F_BellMarks";
+		questinfo_refresh;
+		mes "[Old Marit]";
+		mes "East, then west, then the two in the south: ^0000FFthe Nave's east bell^000000, ^0000FFthe west " +
+			"bell^000000, ^0000FFthe Ossuary's^000000, and ^0000FFthe Loft's^000000.";
+		mes "The last has to ring within ^0000FF90 seconds^000000 of the first. I did it in seventy, with a bad knee.";
+		mes "^777777(The four are on your minimap, and the next one to ring is green.)^000000";
+		close;
+	case 1:
+		if (!A3MaritBells) {
+			mes "East, west, the Ossuary's, the Loft's. Within ^0000FF90 seconds^000000. Don't stop to talk to the choir.";
+			callfunc "F_BellMarks";
+			close;
+		}
+		callfunc "F_SideDone", 93068, "#DrownedLegacy", 2, 100, "Ring Them Again";
+		callfunc "F_GetUnique", 61697;	// Marit's Handbell
+		getexp 170000, 136000;
+		questinfo_refresh;
+		mes "One, two, three, ^0000FFfour^000000. I heard them. I heard ^0000FFevery one^000000 of them.";
+		next;
+		mes "[Old Marit]";
+		mes "Take my handbell. When you get a ^0000FFClear Note^000000 out of that lot, it'll ring on for twice as long.";
+		mes "^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		mes "Listen. ^777777You listen. There's nothing.^000000 That's right. It's not the hour yet.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 67 && checkquest(93068) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93068) == 1 && A3MaritBells";
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a3_dun01" && checkquest(93068) == 1 && !A3MaritBells)
+		callfunc "F_BellMarks";
+	end;
+}
+
+// F_BellMarks: Marit's four bells on the attached player's minimap: green for the next one, yellow for the others.
+function	script	F_BellMarks	{
+	if (strcharinfo(3) != "a3_dun01")
+		return;
+	setarray .@x, 174, 60, 45, 165;
+	setarray .@y, 215, 233, 131, 127;
+	for (.@k = 0; .@k < 4; .@k++)
+		viewpoint checkquest(93068) == 1 && !A3MaritBells ? 1 : 2, .@x[.@k], .@y[.@k], 500 + .@k,
+			.@k == @bells ? 0x66DD66 : 0xFFE060;
+	return;
+}
+
+-	script	MaritBell	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(93068) != 1 || A3MaritBells) {
+		dispbottom "The rope is as thick as your arm. It isn't yours to pull.", 0xE0C080;
+		end;
+	}
+	if (.@k != @bells) {
+		dispbottom @bells ? "Not this one. The next one is green on your minimap." :
+			"Not this one first. Old Marit starts with the Nave's east bell.", 0xFFAA66;
+		callfunc "F_BellMarks";
+		end;
+	}
+	if (!@bells) {
+		@belltill = gettimetick(2) + 90;
+		addtimer 90000, "MaritBell::OnLate";
+	}
+	@bells++;
+	specialeffect EF_RESURRECTION, AREA, strnpcinfo(3);
+	soundeffect "effect\\ef_angelus.wav", 0;
+	if (@bells == 4) {
+		A3MaritBells = 1;
+		@bells = 0;
+		callfunc "F_BellMarks";
+		questinfo_refresh;
+		dispbottom "Ring Them Again: all four, with " + (@belltill - gettimetick(2)) + " seconds left. Old Marit is at " +
+			"125, 160.", 0x99FF99;
+		end;
+	}
+	callfunc "F_BellMarks";
+	dispbottom "Ring Them Again: " + @bells + " of 4. " + (@belltill - gettimetick(2)) + " seconds left.", 0xE0C080;
+	end;
+
+OnLate:
+	if (!@bells)
+		end;
+	@bells = 0;
+	callfunc "F_BellMarks";
+	dispbottom "Ring Them Again: your 90 seconds are up. Start again with the Nave's east bell.", 0xFFAA66;
+	end;
+}
+a3_dun01,174,215,4	duplicate(MaritBell)	Nave Bell#tb0	31753
+a3_dun01,60,233,4	duplicate(MaritBell)	West Bell#tb1	31753
+a3_dun01,45,131,4	duplicate(MaritBell)	Ossuary Bell#tb2	31753
+a3_dun01,165,127,4	duplicate(MaritBell)	Loft Bell#tb3	31753
+
+//===== F2: the fonts ========================================
+-	script	DrownedFonts	-1,{
+OnInit:
+	.Map$ = "a3_dun02";
+	// Six fonts. $@FontTill[] is until when one is clean, or 0 while it's foul.
+	setarray $@FontX, 150, 95, 40, 105, 133, 210;
+	setarray $@FontY, 150, 160, 140, 95, 65, 130;
+	.Fonts = 6;
+	.CleanFor = 180;
+	.Reach = 5;
+	.Heals = 2;	// percent of the Max HP a second, for monsters while it's foul and for players while it's clean
+	.SpawnEvery = 20;
+	.SpawnReach = 20;
+	.SpawnMost = 3;
+	.WatersFor = 60;	// Still Waters: how long all six have to stay clean
+	.DollReach = 3;
+	// The Font Devourer
+	.PullEvery = 15;
+	.PullReach = 8;
+	.PullHurt = 10;
+	.FontHeals = 5;	// a second for each foul font, in thousandths of its Max HP
+	.EarlyAfter = 300;	// dead for that long, it comes as soon as all six are clean
+	.HighFor = 300;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	.@clean = 0;
+	for (.@f = 0; .@f < .Fonts; .@f++) {
+		if ($@FontTill[.@f] && .Now >= $@FontTill[.@f]) {
+			$@FontTill[.@f] = 0;
+			callsub S_Look, .@f;
+			callsub S_MarkAll;
+		}
+		.@clean += $@FontTill[.@f] > 0;
+	}
+	.Foul = .Fonts - .@clean;
+	.Empty = getmapusers(.Map$) ? 0 : .Empty + 1;	// as on F1
+	if (.Empty) {
+		if (.Empty < 10)
+			end;
+		.Still = 0;
+		if (.PullAt && callfunc("F_Alive", .Devourer))
+			setunitdata .Devourer, UMOB_MODE, getmonsterinfo(31335, MOB_MODE);
+		.PullAt = 0;
+		end;
+	}
+	callsub S_Fonts;
+	callsub S_Devourer;
+	callsub S_Still;
+	if (.Now % 2)
+		callsub S_Dolls;
+	end;
+
+S_Fonts:
+	for (.@f = 0; .@f < .Fonts; .@f++) {
+		.@x = $@FontX[.@f];
+		.@y = $@FontY[.@f];
+		if ($@FontTill[.@f]) {
+			.@n = getareaunits(BL_PC, .Map$, .@x - .Reach, .@y - .Reach, .@x + .Reach, .@y + .Reach, .@aids);
+			for (.@i = 0; .@i < .@n; .@i++)
+				if (attachrid(.@aids[.@i])) {
+					if (Hp && Hp < MaxHp)
+						percentheal .Heals, 0;
+					detachrid;
+				}
+			continue;
+		}
+		if (!callfunc("F_Living", .Map$, .@x, .@y, .SpawnReach))
+			continue;
+		.@n = getareaunits(BL_MOB, .Map$, .@x - .Reach, .@y - .Reach, .@x + .Reach, .@y + .Reach, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			// The Devourer heals from all of them (S_Devourer).
+			if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_HP] >= .@mob[UMOB_MAXHP] || .@mob[UMOB_MOBID] == 31335)
+				continue;
+			setunitdata .@gids[.@i], UMOB_HP,
+				min(.@mob[UMOB_MAXHP] + 0, .@mob[UMOB_HP] + max(1, .@mob[UMOB_MAXHP] / 100 * .Heals));
+		}
+		if (.Now < .SpawnNext[.@f])
+			continue;
+		.SpawnNext[.@f] = .Now + .SpawnEvery;
+		.@slot = -1;
+		for (.@k = 0; .@k < .SpawnMost; .@k++) {
+			.@gid = .Spawned[.@f * .SpawnMost + .@k];
+			if (!.@gid || !callfunc("F_Alive", .@gid))
+				.@slot = .@f * .SpawnMost + .@k;
+		}
+		if (.@slot < 0)
+			continue;
+		areamonster .Map$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", 31750, 1;
+		.Spawned[.@slot] = $@mobid[0];
+		specialeffect EF_BUBBLE, AREA, "Font#tf" + .@f;
+	}
+	return;
+
+// S_Look <font>: how a font looks, foul (31751) or clean (31752): deploy/sprites/temple.py draws both.
+S_Look:
+	setnpcdisplay "Font#tf" + getarg(0), $@FontTill[getarg(0)] ? 31752 : 31751;
+	return;
+
+S_MarkAll:
+	.@m = getmapunits(BL_PC, .Map$, .@who);
+	for (.@j = 0; .@j < .@m; .@j++)
+		if (attachrid(.@who[.@j])) {
+			callfunc "F_FontMarks";
+			detachrid;
+		}
+	return;
+
+// OnCleaned: the attached player has cleaned the font @font.
+OnCleaned:
+	$@FontTill[@font] = gettimetick(2) + .CleanFor;
+	freeloop(1);
+	callsub S_Look, @font;
+	callsub S_MarkAll;
+	end;
+
+// S_Still: all six are clean. The Devourer comes, if it has been gone long enough, and those with Still Waters (93069)
+// see the seconds.
+S_Still:
+	if (.Foul) {
+		.Still = 0;
+		return;
+	}
+	.Still++;
+	if (.Still == 1)
+		mapannounce .Map$, "All six fonts run clear. Something at the back of the hall has noticed.", bc_map, 0x99CCFF;
+	if (!callfunc("F_Alive", .Devourer) && .Now >= .DiedAt + .EarlyAfter) {
+		monster .Map$, 213, 90, "--ja--", 31335, 1;
+		$@TombSummon[31335] = $@mobid[0];
+		.DiedAt = .Now;	// in case it dies before S_Devourer has seen it fight
+	}
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (checkquest(93069) == 1 && !A3Waters) {
+			if (.Still >= .WatersFor) {
+				A3Waters = 1;
+				questinfo_refresh;
+				dispbottom "Still Waters: a whole minute. Tell Sister Maren, by the stairs (138, 175).", 0x99FF99;
+			} else
+				showscript "" + .Still + " / " + .WatersFor, .@aids[.@i], SELF;
+		}
+		detachrid;
+	}
+	return;
+
+// S_Dolls: every 2 seconds. A Reliquary Doll stands still like an ornament until somebody is within .DollReach cells.
+S_Dolls:
+	.@n = getareaunits(BL_MOB, .Map$, 177, 145, 233, 235, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31331 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID])
+			continue;
+		.@who = callfunc("F_Living", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], .DollReach);
+		if (!.@who)
+			continue;
+		unittalk .@gids[.@i], getunitname(.@gids[.@i]) + " : *turns its head*";
+		unitattack .@gids[.@i], .@who;
+	}
+	return;
+
+//===== The Font Devourer
+// It heals from every foul font on the floor. Every .PullEvery seconds the water turns around it, and 2 seconds later
+// pulls everybody within .PullReach cells to it. At half its HP it spits out three Font Spawn.
+S_Devourer:
+	.@last = .Devourer;
+	.Devourer = callfunc("F_Boss", .Map$, 31335, .Fights ? .@last : 0);
+	if (.Devourer)
+		getunitdata .Devourer, .@mob;
+	if (.Devourer != .@last || .@mob[UMOB_HP] <= 0) {
+		if (.@last && .Fights) {
+			callfunc "F_BroodLeft", .@last, true;
+			.DiedAt = .Now;
+			.HighTill = .Now + .HighFor;
+			deletearray .Drank;
+			callsub S_High;
+		}
+		.Fights = .Spat = .PullAt = .Alone = 0;
+	}
+	if (.HighTill && .Now >= .HighTill) {
+		.HighTill = 0;
+		callsub S_High;
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	.@near = callfunc("F_Living", .Map$, .@x, .@y, 14);
+	if (!.@near) {
+		// What it was about to do doesn't wait for them to come back.
+		if (.PullAt)
+			setunitdata .Devourer, UMOB_MODE, getmonsterinfo(31335, MOB_MODE);
+		.PullAt = 0;
+		if (!.Fights || ++.Alone < 60)
+			return;
+		callfunc "F_BroodLeft", .Devourer, true;
+		.Fights = .Spat = .Alone = 0;
+		setunitdata .Devourer, UMOB_HP, .@mob[UMOB_MAXHP];
+		return;
+	}
+	.Alone = 0;
+	if (!.Fights) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] && !.@mob[UMOB_TARGETID])
+			return;
+		.Fights = true;
+		.PullNext = .Now + 5;
+		unittalk .Devourer, "Font Devourer : *swallows*";
+	}
+	if (.Foul && .@mob[UMOB_HP] < .@mob[UMOB_MAXHP]) {
+		setunitdata .Devourer, UMOB_HP,
+			min(.@mob[UMOB_MAXHP] + 0, .@mob[UMOB_HP] + .@mob[UMOB_MAXHP] / 1000 * .FontHeals * .Foul);
+		if (.Now % 10 == 0)
+			unittalk .Devourer, "Font Devourer : *drinks from " + .Foul + " foul " + (.Foul == 1 ? "font" : "fonts") + "*";
+	}
+	if (!.Spat && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2) {
+		.Spat = true;
+		unittalk .Devourer, "Font Devourer : *retches*";
+		callfunc "F_BroodCall", .Devourer, .Map$, 31750, 3, .@near;
+	}
+	if (.PullAt) {
+		if (.Now < .PullAt)
+			return;
+		.PullAt = 0;
+		setunitdata .Devourer, UMOB_MODE, getmonsterinfo(31335, MOB_MODE);
+		.@n = getareaunits(BL_PC, .Map$, .@x - .PullReach, .@y - .PullReach, .@x + .PullReach, .@y + .PullReach, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			unitslide .@aids[.@i], .@x, .@y;
+		callfunc "F_Burst", .Map$, .@x, .@y, 1, .PullHurt,
+			"The water drags you in. When it swirls around the Devourer, get " + (.PullReach + 1) + " cells away.";
+		return;
+	}
+	if (.Now < .PullNext)
+		return;
+	.PullNext = .Now + .PullEvery;
+	.PullAt = .Now + 2;
+	callfunc "F_BossHold", .Devourer;
+	movenpc "#tpturn", .@x, .@y;
+	specialeffect EF_WATERBALL2, AREA, "#tpturn";
+	unittalk .Devourer, "Font Devourer : *the water swirls*";
+	return;
+
+// S_High: the High Font is open until .HighTill.
+S_High:
+	setnpcdisplay "High Font#tf", .HighTill ? 31752 : 31751;
+	return;
+
+// OnDrink: the attached player drinks from the High Font, once each time it's open.
+OnDrink:
+	if (.Now >= .HighTill) {
+		dispbottom "Dry, and it smells. It runs for " + .HighFor / 60 + " minutes after the Devourer has fallen.", 0xE0C080;
+		end;
+	}
+	.@aid = getcharid(3);
+	if (inarray(.Drank, .@aid) >= 0) {
+		dispbottom "Once was plenty.", 0xE0C080;
+		end;
+	}
+	.Drank[getarraysize(.Drank)] = .@aid;
+	bonus_script "{ bonus bMaxHPrate,5; }", 600, 1|8|1024, 1, EFST_FOOD_VIT;
+	percentheal 100, 100;
+	specialeffect2 EF_HEAL3;
+	dispbottom "Cold, clean and a little salty: 5% more Max HP for 10 minutes.", 0x99FF99;
+	end;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	callfunc "F_FontMarks";
+	if (@fonts)
+		end;
+	@fonts = true;
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	end;
+
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@fonts = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	setarray .@line$,
+		"Water runs somewhere, uphill by the sound of it.",
+		"A doll in an alcove. You could swear it was facing the other way.",
+		"Rows of little cups on a shelf, each with a name on it. One of them is wet.",
+		"Something at the back of the hall swallows, and the water in every font drops by a finger.";
+	dispbottom .@line$[rand(getarraysize(.@line$))], 0xE0C080;
+	end;
+}
+
+a3_dun02,1,1,0	script	#tpturn	HIDDEN_NPC,{
+	end;
+}
+
+// F_FontMarks: the fonts on the attached player's minimap: red while foul, green while clean.
+function	script	F_FontMarks	{
+	if (strcharinfo(3) != "a3_dun02")
+		return;
+	for (.@f = 0; .@f < getarraysize($@FontX); .@f++)
+		viewpoint 1, $@FontX[.@f], $@FontY[.@f], 504 + .@f, $@FontTill[.@f] ? 0x66DD66 : 0xFF4444;
+	return;
+}
+
+-	script	DrownedFont	-1,{
+	.@f = atoi(charat(strnpcinfo(2), 2));
+	if ($@FontTill[.@f]) {
+		dispbottom "It's clean for another " + max(1, $@FontTill[.@f] - gettimetick(2)) + " seconds.", 0x99CCFF;
+		end;
+	}
+	if (!countitem(60718)) {
+		dispbottom "Black, and thick as soup. It takes Holy Salt. Sister Maren, by the stairs (138, 175), " +
+			"makes some.", 0xE0C080;
+		end;
+	}
+	progressbar "0x99CCFF", 5;
+	if ($@FontTill[.@f] || !countitem(60718))
+		end;
+	delitem 60718, 1;
+	@font = .@f;
+	specialeffect EF_HOLYHIT, AREA, strnpcinfo(3);
+	doevent "DrownedFonts::OnCleaned";
+	end;
+}
+a3_dun02,150,150,4	duplicate(DrownedFont)	Font#tf0	31751
+a3_dun02,95,160,4	duplicate(DrownedFont)	Font#tf1	31751
+a3_dun02,40,140,4	duplicate(DrownedFont)	Font#tf2	31751
+a3_dun02,105,95,4	duplicate(DrownedFont)	Font#tf3	31751
+a3_dun02,133,65,4	duplicate(DrownedFont)	Font#tf4	31751
+a3_dun02,210,130,4	duplicate(DrownedFont)	Font#tf5	31751
+a3_dun02,207,91,4	script	High Font#tf	31751,{
+	doevent "DrownedFonts::OnDrink";
+	end;
+}
+
+//===== Sister Maren and Still Waters ========================
+// She makes Holy Salt out of Blessed Salt, two for one, and has Still Waters (93069): all six fonts clean at once for a
+// minute (S_Still).
+a3_dun02,138,175,4	script	Sister Maren#tf	4_F_SISTER,{
+	mes "[Sister Maren]";
+	switch (checkquest(93069)) {
+	case -1:
+		mes "Six fonts, and the water in every one of them is ^0000FFblack^000000. It keeps the things down here fat.";
+		if (BaseLevel < 68)
+			break;
+		next;
+		mes "[Sister Maren]";
+		mes "^0000FFHoly Salt^000000 clears one for 3 minutes. I'd like to hear all six run clear ^0000FFat the same " +
+			"time^000000. Just for a minute. I used to fall asleep to that.";
+		mes "^777777(" + callfunc("F_PowerLine", 69, 73, callfunc("F_MapPower", "a3_dun02", 69, 73)) + ")^000000";
+		next;
+		if (select("I'll clean them", "Not now") == 2)
+			break;
+		if (!checkweight(60718, 6)) {
+			mes "[Sister Maren]";
+			mes "You couldn't carry the salt. Make some room first.";
+			close;
+		}
+		setquest 93069;
+		getitem 60718, 6;	// Holy Salt
+		questinfo_refresh;
+		mes "[Sister Maren]";
+		mes "Six pinches, one for each. Start far away and come back, or the first is foul again before you're done. And " +
+			"don't let anything ^0000FFhit^000000 you while you pour.";
+		mes "^777777(The fonts are on your minimap: red is foul, green is clean.)^000000";
+		close;
+	case 1:
+		if (!A3Waters) {
+			mes "All six, for a minute. The first is foul again after three, so don't stop to look around.";
+			break;
+		}
+		callfunc "F_SideDone", 93069, "#DrownedLegacy", 4, 100, "Still Waters";
+		getitem 60023, 1;	// Silver Key
+		getexp 175000, 140000;
+		achievementcomplete 290010;	// Font-Keeper
+		questinfo_refresh;
+		mes "Did you hear it? No. You were fighting something. ^0000FFI^000000 heard it.";
+		next;
+		mes "[Sister Maren]";
+		mes "This opened the vestry. There is no vestry anymore, but it's good silver.";
+		mes "^777777(You're a Font-Keeper now: the title is in your achievements.)^000000";
+		close;
+	default:
+		mes "It's quieter down here since. I still count them at night.";
+		break;
+	}
+	next;
+	.@have = callfunc("F_Have", 60126);
+	mes "[Sister Maren]";
+	mes "I make one ^0000FFHoly Salt^000000 out of two ^0000FFBlessed Salt^000000. You have " + .@have + ".";
+	if (.@have < 2)
+		close;
+	next;
+	if (select("Make some", "Goodbye") == 2)
+		close;
+	.@most = min(100, .@have / 2);
+	mes "[Sister Maren]";
+	mes "How many? Up to " + .@most + ".";
+	next;
+	input .@many, 0, .@most;
+	if (.@many < 1)
+		close;
+	if (!checkweight(60718, .@many)) {
+		mes "[Sister Maren]";
+		mes "You couldn't carry that many.";
+		close;
+	}
+	if (callfunc("F_Have", 60126) < .@many * 2)
+		close;
+	callfunc "F_Take", 60126, .@many * 2;
+	getitem 60718, .@many;
+	mes "[Sister Maren]";
+	mes "There. Don't put it on food.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 68 && checkquest(93069) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93069) == 1 && A3Waters";
+	end;
+}
+
+//===== The caches ===========================================
+// A3TempleCache has a bit for each: they open once for each character.
+-	script	TempleCache	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[" + strnpcinfo(1) + "]";
+	if (A3TempleCache & 1 << .@k) {
+		mes "Empty, except for the damp.";
+		close;
+	}
+	if (!checkweight(60023, 1, 60126, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A3TempleCache |= 1 << .@k;
+	getitem 60023, 1;	// Silver Key
+	getitem 60126, 10;	// Blessed Salt
+	mes .Note$[.@k];
+	close;
+
+OnInit:
+	setarray .Note$,
+		"The choir's collection box. Somebody wrote on it: ^0000FFFor the roof.^000000 The roof is fine. It's the sea.",
+		"The Devourer has swallowed the lock, and left the rest.";
+	end;
+}
+a3_dun01,45,22,4	duplicate(TempleCache)	Collection Box#tc0	4_WOODBOX
+a3_dun02,223,74,4	duplicate(TempleCache)	Chewed Chest#tc1	4_WOODBOX

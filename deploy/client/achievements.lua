@@ -144,3 +144,17 @@ achievement_tbl[290009] = {
 	reward = { title = 1108 },
 	score = 20
 }
+achievement_tbl[290010] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Font-Keeper",
+	content = {
+		summary = "Clean all six fonts of the Drowned Temple.",
+		details = "Keep all six fonts of the Drowned Temple clean for a minute, for Sister Maren."
+	},
+	resource = { [1] = { text = "Keep all six fonts of the Drowned Temple clean for a minute" } },
+	reward = { title = 1109 },
+	score = 20
+}

@@ -2127,6 +2127,7 @@
 63355#Captain's#
 63356#Salvaged#
 63357#Hymnless#
+63358#Font#
 63171#Forged#
 63172#Slagforged#
 63173#Cinder#
@@ -2191,6 +2192,8 @@
 74174#Deviant#
 74198#of True Sight#
 83182#Slagtusk#
+83058#Belfry#
+83059#Devouring#
 74001#Lucky#
 74002#Vital#
 74003#Hard#
@@ -3171,6 +3174,7 @@
 73355#Captain's#
 73356#Salvaged#
 73357#Hymnless#
+73358#Font#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -3891,8 +3895,6 @@
 83055#Reliquary#
 83056#Tidebound#
 83057#Abbess's#
-83058#Belfry#
-83059#Devouring#
 83060#Vanguard#
 83061#Coral#
 83062#Abyssal#
@@ -4136,6 +4138,7 @@
 83337#Hauling#
 83342#Leeching#
 83350#Inky#
+83358#Font#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

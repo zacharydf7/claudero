@@ -100,6 +100,18 @@ def guarded_indexes(text):
             for index in re.finditer(r'[$@.\'\w]\[([^\[\]]* - \d[^\[\]]*)\]', choice[0])]
 
 
+def stale_bonuses(text):
+    """The bonus scripts that read a variable and replace themselves (flag 1024) without a recalculatestat right after
+    them. The same text again only moves the timer, so the variable's new value wouldn't count."""
+    found = []
+    for match in re.finditer(r'bonus_script ((?:"(?:[^"\\]|\\.)*"|[^";])*);(?=((?:[^\n]*\n){4}))', text):
+        script = ''.join(re.findall(r'"((?:[^"\\]|\\.)*)"', match[1]))
+        if (re.search(r'(?<!\.)@\w', script) and re.search(r'\|\s*1024', match[1])
+                and 'recalculatestat;' not in match[2]):
+            found.append(script)
+    return found
+
+
 def lost_labels(texts):
     """The "NPC::OnLabel" strings whose NPC is in the texts without that label, so they only log an error."""
     labels, named = {}, []
@@ -218,6 +230,17 @@ class ScriptTrapTests(unittest.TestCase):
     def test_scripts_should_not_read_an_array_that_nothing_fills_when_loaded(self):
         for path in SCRIPTS:
             self.assertEqual(empty_arrays(path.read_text(encoding='utf-8')), [], path.name)
+
+    def test_stale_bonuses_should_find_only_those_that_keep_their_first_value_when_given_scripts(self):
+        bonus = '\tbonus_script "{ bonus bAtkRate,@up; }", 3, 8|1024, 1;\n'
+        for stale in (bonus, bonus.replace('|1024', ' | 1024'), bonus.replace('; }', ';" +\n\t\t" }')):
+            self.assertEqual(stale_bonuses(stale + '\n' * 4), ['{ bonus bAtkRate,@up; }'], stale)
+        for fresh in (bonus + '\trecalculatestat;\n\n\n\n', bonus.replace('|1024', '') + '\n' * 4, bonus.replace('@up', '.@up') + '\n' * 4):
+            self.assertEqual(stale_bonuses(fresh), [], fresh)
+
+    def test_scripts_should_not_keep_a_bonuss_first_value_when_it_reads_a_variable(self):
+        for path in SCRIPTS:
+            self.assertEqual(stale_bonuses(path.read_text(encoding='utf-8')), [], path.name)
 
     def test_scripts_should_not_name_an_elite_after_a_condition_when_loaded(self):
         # && and || work out both sides, so the name would go to monsters that aren't elites too.
