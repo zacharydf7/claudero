@@ -39,7 +39,8 @@ from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Matrix, Vector
 
 SUPERSAMPLE = 4
-CANVAS = 128            # each picture's width and height in sprite pixels
+CANVAS = 4              # each picture's width and height, as a multiple of the monster's height: room for a death that
+                        # falls flat, or is thrown up and over
 ELEVATION = 35          # how far the camera looks down, in degrees
 # Which way the model is turned to face each side; it faces the camera (south) unturned.
 SIDES = {'S': 0, 'SW': -45, 'W': -90, 'NW': -135, 'N': 180}
@@ -108,13 +109,13 @@ def stage(model_height, height, exposure):
     scene.render.engine = 'BLENDER_EEVEE'
     scene.eevee.taa_render_samples = 16
     scene.render.film_transparent = True
-    scene.render.resolution_x = scene.render.resolution_y = CANVAS * SUPERSAMPLE
+    scene.render.resolution_x = scene.render.resolution_y = CANVAS * height * SUPERSAMPLE
     scene.view_settings.view_transform = 'Standard'
     scene.view_settings.exposure = exposure
 
     camera = bpy.data.objects.new('Camera', bpy.data.cameras.new('Camera'))
     camera.data.type = 'ORTHO'
-    camera.data.ortho_scale = CANVAS * model_height / height
+    camera.data.ortho_scale = CANVAS * model_height
     tilt = math.radians(ELEVATION)
     camera.location = (0, -10 * math.cos(tilt), model_height * 0.4 + 10 * math.sin(tilt))
     camera.rotation_euler = (math.radians(90) - tilt, 0, 0)
@@ -235,7 +236,7 @@ def main(definition, model_folder, out):
         toon(material, flat, BANDS + shine, CREASE * model_height)
     bpy.context.view_layer.update()     # places the new camera, which the projection reads
     u, v, _ = world_to_camera_view(scene, camera, Vector((0, 0, 0)))
-    size = CANVAS * SUPERSAMPLE
+    size = scene.render.resolution_x
     if any('flap' in action for action in monster['actions']) and 'wing_hinge' not in monster:
         raise ValueError('a .json whose actions flap needs a wing_hinge: without one the wings stay still')
     wing_rest = wings(meshes, monster['wing_hinge']) if 'wing_hinge' in monster else None

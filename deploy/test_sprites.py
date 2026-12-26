@@ -233,6 +233,24 @@ class OutlineTests(unittest.TestCase):
         self.assertEqual([outlined.getpixel(p)[3] for p in ((0, 1), (1, 0), (0, 0), (2, 2))], [0, 0, 0, 0])
 
 
+class CroppedTests(unittest.TestCase):
+    def test_cropped_should_say_where_the_drawing_starts_when_given_one_clear_of_the_edges(self):
+        picture = Image.new('RGBA', (6, 5))
+        picture.paste((200, 100, 40, 255), (2, 1, 5, 3))
+
+        part, left, top = build.cropped(picture, 'die W 9')
+
+        self.assertEqual((part.size, left, top), ((3, 2), 2, 1))
+
+    def test_cropped_should_name_the_picture_when_given_one_that_reaches_an_edge(self):
+        for edge in ((0, 2), (5, 2), (2, 0), (2, 4)):
+            picture = Image.new('RGBA', (6, 5))
+            picture.putpixel(edge, (200, 100, 40, 255))
+
+            with self.subTest(edge=edge), self.assertRaisesRegex(ValueError, 'die W 9'):
+                build.cropped(picture, 'die W 9')
+
+
 class ShrinkTests(unittest.TestCase):
     def test_shrink_should_make_each_pixel_opaque_or_clear_when_given_a_soft_edge(self):
         # 4x2 shrunk by 2: the left half three-quarters covered, the right half one-quarter covered.

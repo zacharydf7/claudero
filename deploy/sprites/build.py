@@ -91,6 +91,14 @@ def outline(picture):
     return picture
 
 
+def cropped(picture, name):
+    """The part of the picture that's drawn on, with its left and top in the picture."""
+    left, top, right, bottom = picture.getbbox()
+    if left == 0 or top == 0 or right == picture.width or bottom == picture.height:
+        raise ValueError(f"{name} reaches the edge of its picture, which cuts it off: raise render.py's CANVAS")
+    return picture.crop((left, top, right, bottom)), left, top
+
+
 def palette_of(pictures):
     """COLORS colors that best cover every opaque pixel of the pictures, as a palette image to map them onto."""
     opaque = [pixel[:3] for picture in pictures for pixel in picture.get_flattened_data() if pixel[3]]
@@ -217,8 +225,7 @@ def main(definition, render_folder, out):
             for index in range(picture_count(action)):
                 picture = outline(shrink(Image.open(render_folder / action['name'] / f'{side}_{index:02d}.png'),
                                          supersample))
-                left, top, right, bottom = picture.getbbox()
-                drawn[action['name'], side, index] = (picture.crop((left, top, right, bottom)), left, top)
+                drawn[action['name'], side, index] = cropped(picture, f"{action['name']} {side} {index}")
     palette = palette_of([picture for picture, _left, _top in drawn.values()])
     raw = palette.getpalette()
     colors = [tuple(raw[i:i + 3]) for i in range(0, len(raw), 3)][:255]
