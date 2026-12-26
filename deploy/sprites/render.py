@@ -3,11 +3,13 @@
 Run inside Blender, which reads the model:
     blender -b --factory-startup -P deploy/sprites/render.py -- <monster>.json <model folder> <output folder>
 
-The .json names the model file (an FBX), its color texture, and the sprite's actions in the order the client plays them
-(idle, walk, attack, hurt, die). An action of a rigged model names a motion in the FBX and the frames of it to draw,
-or names none to draw the model in the pose it was made in, as a model with no armature is drawn (below). With a motion,
-hold may list bones to keep in the pose the model was made in, such as an arm carrying a tray or legs the motion bends.
-List every bone of the limb: one below a held bone still moves unless it's listed too.
+The .json names the model file, its color texture, and the sprite's actions in the order the client plays them (idle,
+walk, attack, hurt, die). The model file is an FBX, or a .blend one was imported into and corrected in: a file with
+nothing else in it, as everything in it is drawn, and with the motions' imported names. An action of a rigged model names
+a motion in the model file and the frames of it to draw, or names none to draw the model in the pose it was made in, as a
+model with no armature is drawn (below). With a motion, hold may list bones to keep in the pose the model was made in,
+such as an arm carrying a tray or legs the motion bends. List every bone of the limb: one below a held bone still moves
+unless it's listed too.
 Each action may also move the whole body, frame by frame, with lists as long as its frames: lean (degrees back), roll
 (degrees onto its left side), stretch (its height, as a share of its own; the width eases in or out to keep the volume),
 lift (up) and reach (forward), these two as shares of the model's height, and flap (degrees the wings swing back). A
@@ -202,8 +204,12 @@ def pose(armature, motions, action):
 
 def main(definition, model_folder, out):
     monster = json.loads(open(definition, encoding='utf-8').read())
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.import_scene.fbx(filepath=os.path.join(model_folder, monster['model']))
+    path = os.path.join(model_folder, monster['model'])
+    if path.endswith('.blend'):
+        bpy.ops.wm.open_mainfile(filepath=path)
+    else:
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        bpy.ops.import_scene.fbx(filepath=path)
     armature = next((o for o in bpy.data.objects if o.type == 'ARMATURE'), None)
     if not armature and any('motion' in action for action in monster['actions']):
         raise ValueError('only a rigged model has motions: this model has no armature, so it would stand still')
