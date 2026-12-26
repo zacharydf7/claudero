@@ -51,6 +51,15 @@ you're late, start again at the first bell. A wrong bell costs you nothing.
 
 You get **Marit's Handbell**, EXP and, once for your account, 100 Legacy XP.
 
+## Part 2: The Choir
+
+The second part of **The Drowned God**, which starts on [the isle](/wiki/isle#part-1-the-landing).
+
+1. Break the dirge three times, as above. You have to get the Clear Note yourself for it to count, so stay close to a Lead
+   Singer when it falls. The choir stand saves you the wait between two dirges.
+2. Defeat the Belfry Gremlin. It leads a dirge itself from half its HP, and that one counts too when it falls.
+3. Find Sister Maren on the second floor, at 138, 175. She has EXP for you, and six Holy Salt for the next part.
+
 ## The Belfry Gremlin
 
 It's in the belfry, around 220, 250, and comes back 10 minutes after it falls. If you don't want to wait, 10 Dirge Candles at
@@ -100,6 +109,16 @@ Sister Maren wants all six fonts clean at the same time for a minute, and gives 
 
 When all six are clean, the Font Devourer comes too, unless it died less than 5 minutes ago. Your reward is a Silver Key, EXP, the
 title **Font-Keeper** and, once for your account, 100 Legacy XP.
+
+## Part 3: The Rite
+
+The third part of The Drowned God, right after The Choir.
+
+1. Clean a font six times. Maren wants all six, but any font counts, and the same one counts again once it's foul.
+2. Defeat the Font Devourer.
+3. Go back to Maren for EXP and the next part, [An Empty Camp](/wiki/throne#part-4-an-empty-camp).
+
+If you're level 68, take **Still Waters** from her too before you clean the first font: the same six fonts count for both.
 
 ## The Font Devourer
 

@@ -1750,8 +1750,13 @@ to the next, so a new player always knows where to go and never has to look up a
   so foam runs along its edge near each player. A Tide Herald's horn raises it by a ring, and while the Drowned Tyrant
   fights it's his. He has four stages, held at 70, 40 and 15% of his HP: a trident along a line, high tides that leave
   three stones dry, whirlpools, and a tide that stays. He comes every 20 to 30 minutes. Sister Maren has Above the Tide
-  (93070) for the Tidewalker Boots (61698), which water doesn't slow anywhere in Act 3: tyrants_throne.txt, ruins.txt,
-  shipgraveyard.txt and elite_trails.txt each check for them.
+  (93070) for the Tidewalker Boots (61698), which water doesn't slow anywhere in Act 3: F_WaterSlow
+  (area_tools.txt) knows them.
+- The Drowned God (93071 to 93075, #261) is the coast's story, with Sister Maren on all three maps: her part of each is in
+  that map's script, and A3Done counts for whichever part is open. It ends at the empty camp in the throne's hall, whose letter has
+  the last of the Open Ledger's seven seals, and with the Drowned Tyrant. She makes the Tidebound set (62071 to 62074) from
+  what the four bosses of the isle, the temple and the throne always leave, and all four pieces halve how much water slows
+  you. All seven seals (A3Seals) give the title Paper Trail and a line from the Black Broker in the Pale Crypt.
 - Act 4 is the underworld, for levels 73 to 86. Once a character has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

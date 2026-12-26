@@ -144,6 +144,13 @@ S_Notes:
 			recalculatestat;	// the same script again doesn't
 			dispbottom "A Clear Note: " + @notes * 3 + "% more damage for " + .@for / 60 + " minutes." +
 				(@notes == 3 ? " Under the hymn there's a second one, much softer. Nobody down here sings it." : ""), 0x99FF99;
+			if (checkquest(93072) == 1 && A3Done < 3) {	// The Choir
+				A3Done++;
+				showscript "Dirges broken: " + A3Done + " of 3", getcharid(3), SELF;
+				if (A3Done == 3)
+					dispbottom "The Choir: three times. The line under it was in Maren's voice.", 0xE0C080;
+				questinfo_refresh;
+			}
 		}
 		detachrid;
 	}
@@ -372,6 +379,10 @@ a3_dun01,134,240,4	script	Choir Stand#tp	2_BOARD1,{
 		dispbottom "You sing the first line. Somebody down the hall knows the second.", 0xE0C080;
 	}
 	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93072) == 1 && A3Done < 3";
+	end;
 }
 
 //===== Ring Them Again ======================================
@@ -607,6 +618,13 @@ S_MarkAll:
 // OnCleaned: the attached player has cleaned the font @font.
 OnCleaned:
 	$@FontTill[@font] = gettimetick(2) + .CleanFor;
+	if (checkquest(93073) == 1 && A3Done < 6) {	// The Rite
+		A3Done++;
+		showscript "Fonts cleaned: " + A3Done + " of 6", getcharid(3), SELF;
+		if (A3Done == 6)
+			dispbottom "The Rite: six. For a moment there's writing at the bottom, and it isn't a prayer.", 0xE0C080;
+		questinfo_refresh;
+	}
 	freeloop(1);
 	callsub S_Look, @font;
 	callsub S_MarkAll;
@@ -836,6 +854,59 @@ a3_dun02,207,91,4	script	High Font#tf	31751,{
 // minute (S_Still).
 a3_dun02,138,175,4	script	Sister Maren#tf	4_F_SISTER,{
 	mes "[Sister Maren]";
+	// The Drowned God's second and third parts
+	if (checkquest(93072) == 1) {
+		if (A3Done < 3 || checkquest(93072, HUNTING) != 2) {
+			mes "I can still hear them. You've broken it ^0000FF" + A3Done + " of 3 times^000000" + (checkquest(93072, HUNTING) == 2 ?
+				", and the belfry's quiet." : ", and the ^0000FFGremlin^000000 is still ringing.");
+			next;
+			mes "[Sister Maren]";
+		} else {
+			if (!checkweight(60718, 6)) {
+				mes "You couldn't carry the salt I've got for you. Make some room first.";
+				close;
+			}
+			completequest 93072;
+			A3Done = 0;
+			setquest 93073;
+			getitem 60718, 6;	// Holy Salt
+			getexp 175000, 140000;
+			questinfo_refresh;
+			mes "I heard it. Every time they stopped, there it was, underneath. ^0000FFAs long as we sing, the sea stays calm.^000000 And " +
+				"then the line nobody told us about: ^0000FFand if we stop, the king pays.^000000";
+			mes "But we never stopped. We drowned, and we ^0000FFstill^000000 never stopped.";
+			next;
+			mes "[Sister Maren]";
+			mes "The six ^0000FFfonts^000000 are where the families signed. Clean every one of them, at any pace you like, and tell me " +
+				"what's written at the bottom. Here's salt for all six.";
+			mes "The ^0000FFDevourer^000000 has been drinking out of them. Whatever it swallowed, I want it to stop.";
+			mes "^777777(The fonts are on your minimap: red is foul, green is clean.)^000000";
+			close;
+		}
+	}
+	if (checkquest(93073) == 1) {
+		if (A3Done < 6 || checkquest(93073, HUNTING) != 2) {
+			mes "^0000FF" + A3Done + " of 6^000000 so far. It doesn't matter if they go black again. I only need to know what's written." +
+				(checkquest(93073, HUNTING) == 2 ? "" : " And the ^0000FFDevourer^000000 is still thirsty.");
+			next;
+			mes "[Sister Maren]";
+		} else {
+			completequest 93073;
+			A3Done = 0;
+			setquest 93074;
+			getexp 180000, 144000;
+			questinfo_refresh;
+			mes "Six family names, and then a seventh, bigger than the others. ^0000FFThe king's^000000. He signed below all of them, so " +
+				"that if it ever came due, it would come to ^0000FFhim^000000.";
+			mes "And over his name, in fresh ink? ^777777She says it before you can.^000000 Paid.";
+			next;
+			mes "[Sister Maren]";
+			mes "So he came to collect, your man with the strongbox. The door to the ^0000FFthrone^000000 is at 217, 71. Somebody made " +
+				"^0000FFcamp^000000 down there, in the west, at 30, 160. I've seen the soot on the ceiling.";
+			mes "Look at what he left behind. ^0000FFAll^000000 of it. I'll be at the entrance.";
+			close;
+		}
+	}
 	switch (checkquest(93069)) {
 	case -1:
 		mes "Six fonts, and the water in every one of them is ^0000FFblack^000000. It keeps the things down here fat.";
@@ -914,6 +985,8 @@ a3_dun02,138,175,4	script	Sister Maren#tf	4_F_SISTER,{
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 68 && checkquest(93069) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93069) == 1 && A3Waters";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93072) == 1 && A3Done >= 3 && checkquest(93072, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93073) == 1 && A3Done >= 6 && checkquest(93073, HUNTING) == 2";
 	end;
 }
 

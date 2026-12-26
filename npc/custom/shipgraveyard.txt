@@ -336,8 +336,9 @@ S_Flood:
 			"That half of the deck is sold, and under water. When he says which one it is, cross to the other.";
 		if (!attachrid(.@aids[.@i]))
 			continue;
-		if (!isequipped(61698))	// Tidewalker Boots
-			sc_start SC_SLOWDOWN, .SaleFor * 1000, 50, 10000, SCSTART_NOAVOID;
+		.@slow = callfunc("F_WaterSlow", 50);
+		if (.@slow)
+			sc_start SC_SLOWDOWN, .SaleFor * 1000, .@slow, 10000, SCSTART_NOAVOID;
 		detachrid;
 	}
 	return;

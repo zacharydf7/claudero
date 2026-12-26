@@ -1144,8 +1144,10 @@ OnInit:
 		   75,    75,    75,   125,   125,   125,   125,   125,   125,   125,   125,   125,   125,   125,   125;
 
 	// The crafted sets' pieces, which no monster drops, each with the monster level its tier goes by.
-	setarray .CraftedItems,     62059, 62060, 62061, 62062, 62063, 62064, 62065, 62066, 62067, 62068, 62069, 62070;
-	setarray .CraftedItemLevel,    48,    48,    48,    48,    48,    48,    50,    50,    50,    57,    57,    57;
+	setarray .CraftedItems,     62059, 62060, 62061, 62062, 62063, 62064, 62065, 62066, 62067, 62068, 62069, 62070, 62071,
+		62072, 62073, 62074;
+	setarray .CraftedItemLevel,    48,    48,    48,    48,    48,    48,    50,    50,    50,    57,    57,    57,    68,
+		   68,    68,    68;
 
 	// .Chase holds every unique except the exclusive ones, then, from index .ChaseSets on, the set pieces, and from
 	// .ChaseShadow on the shadow gear pieces, each with its minimum monster level (.ChaseLevel) and tier (.ChaseTier).

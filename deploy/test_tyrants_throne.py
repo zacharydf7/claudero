@@ -13,7 +13,7 @@ from tide import build as tide  # noqa: E402
 SCRIPT = (ROOT / 'npc/custom/tyrants_throne.txt').read_text(encoding='utf-8')
 GUIDE = re.sub(r'\s+', ' ', (ROOT / 'portal/src/guides/throne.md').read_text(encoding='utf-8'))
 DOOR = 100, 192
-CAMP = 30, 160  # the abandoned camp in the west
+CAMP = (30, 160), (26, 164), (34, 163)  # what's left in the empty camp
 STONE = [(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1)]
 
 
@@ -43,7 +43,7 @@ class TideTests(unittest.TestCase):
 
     def test_tide_should_stay_away_when_given_the_places_players_rest(self):
         maren, = placed('Sister Maren')
-        for at in (DOOR, maren, CAMP):
+        for at in (DOOR, maren, *CAMP):
             self.assertEqual(self.stage(*at), 0, at)
 
     def test_stones_should_be_walkable_and_in_the_first_ring_when_given_all_their_cells(self):
@@ -58,7 +58,7 @@ class TideTests(unittest.TestCase):
 class PlaceTests(unittest.TestCase):
     def test_places_should_be_reachable_when_given_everything_a_player_goes_to(self):
         places = placed()
-        self.assertEqual(len(places), 3 + 1 + 1)
+        self.assertEqual(len(places), 3 + 3 + 1 + 1)
         self.assertEqual([at for at in places if at not in reachable(tide.MAP, DOOR)], [])
 
 

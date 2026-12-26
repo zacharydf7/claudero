@@ -138,7 +138,7 @@ PLACES = {
     'temple-font': ('drowned_temple', 'Font#tf0'), 'temple-maren': ('drowned_temple', 'Sister Maren#tf'),
     'temple-box': ('drowned_temple', 'Collection Box#tc0'), 'temple-chest': ('drowned_temple', 'Chewed Chest#tc1'),
     'throne-maren': ('tyrants_throne', 'Sister Maren#tt'), 'throne-coffer': ('tyrants_throne', "King's Coffer#tt"),
-    'throne-stone': ('tyrants_throne', 'Dry Stone#tt1')}
+    'throne-stone': ('tyrants_throne', 'Dry Stone#tt1'), 'throne-camp': ('tyrants_throne', 'Cold Fire#tc0')}
 
 
 def pictures():

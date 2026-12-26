@@ -2842,6 +2842,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Drowned God's bosses (#261, npc/custom/drowned_isle.txt)
+  - Id: 60719
+    AegisName: Cracked_Bell_Clapper
+    Name: Cracked Bell Clapper
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60720
+    AegisName: Devourers_Tooth
+    Name: "Devourer's Tooth"
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60721
+    AegisName: Tyrants_Crown_Shard
+    Name: "Tyrant's Crown Shard"
+    Type: Etc
+    Buy: 9000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -37090,6 +37115,97 @@ Body:
       norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
       if (!isequipped(62068) && !isequipped(62069)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
+  - Id: 62071
+    AegisName: Tidebound_Mail
+    Name: Tidebound Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,5;
+      norefinescale;
+      .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
+      if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; }
+      if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; }
+  - Id: 62072
+    AegisName: Tidebound_Mantle
+    Name: Tidebound Mantle
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Undead,8;
+      norefinescale;
+      .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
+      if (!isequipped(62071)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
+  - Id: 62073
+    AegisName: Tidebound_Greaves
+    Name: Tidebound Greaves
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
+      if (!isequipped(62071) && !isequipped(62072)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
+  - Id: 62074
+    AegisName: Tidebound_Signet
+    Name: Tidebound Signet
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,15; bonus bMatk,15;
+      norefinescale;
+      .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
+      if (!isequipped(62071) && !isequipped(62072) && !isequipped(62073)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -88391,6 +88507,230 @@ Body:
       norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
       if (!isequipped(62068) && !isequipped(62069)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
+  - Id: 690711
+    AegisName: Tidebound_Mail_S1
+    Original: Tidebound_Mail
+    Name: Tidebound Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,5;
+      norefinescale;
+      .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
+      if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; }
+      if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; }
+  - Id: 690712
+    AegisName: Tidebound_Mail_S2
+    Original: Tidebound_Mail
+    Name: Tidebound Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,5;
+      norefinescale;
+      .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
+      if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; }
+      if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; }
+  - Id: 690713
+    AegisName: Tidebound_Mail_S3
+    Original: Tidebound_Mail
+    Name: Tidebound Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,5;
+      norefinescale;
+      .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
+      if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; }
+      if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; }
+  - Id: 690721
+    AegisName: Tidebound_Mantle_S1
+    Original: Tidebound_Mantle
+    Name: Tidebound Mantle
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Undead,8;
+      norefinescale;
+      .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
+      if (!isequipped(62071)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
+  - Id: 690722
+    AegisName: Tidebound_Mantle_S2
+    Original: Tidebound_Mantle
+    Name: Tidebound Mantle
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Undead,8;
+      norefinescale;
+      .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
+      if (!isequipped(62071)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
+  - Id: 690731
+    AegisName: Tidebound_Greaves_S1
+    Original: Tidebound_Greaves
+    Name: Tidebound Greaves
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
+      if (!isequipped(62071) && !isequipped(62072)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
+  - Id: 690732
+    AegisName: Tidebound_Greaves_S2
+    Original: Tidebound_Greaves
+    Name: Tidebound Greaves
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
+      if (!isequipped(62071) && !isequipped(62072)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
+  - Id: 690741
+    AegisName: Tidebound_Signet_S1
+    Original: Tidebound_Signet
+    Name: Tidebound Signet
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,15; bonus bMatk,15;
+      norefinescale;
+      .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
+      if (!isequipped(62071) && !isequipped(62072) && !isequipped(62073)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
+  - Id: 690742
+    AegisName: Tidebound_Signet_S2
+    Original: Tidebound_Signet
+    Name: Tidebound Signet
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,15; bonus bMatk,15;
+      norefinescale;
+      .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
+      if (!isequipped(62071) && !isequipped(62072) && !isequipped(62073)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm

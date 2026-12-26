@@ -73,6 +73,17 @@ class TextTests(unittest.TestCase):
             with self.subTest(text):
                 self.assertIn(text, GUIDE)
 
+    def test_wiki_should_list_the_scripts_recipes_when_given_the_tidebound_set(self):
+        items = (ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8')
+        names = dict(re.findall(r'  - Id: (\d+)\n    AegisName: .+\n    Name: "?([^"\n]+)', items))
+        recipes = re.search(r'setarray \.Recipe\$, (.+?);', SCRIPT, re.S)[1]
+        made = [[(count, names[item]) for item, count in re.findall(r'(\d+) (\d+)', recipe)]
+                for recipe in re.findall(r'"([\d ]+)"', recipes)]
+        wiki = (ROOT / 'portal/src/wiki/isle.md').read_text(encoding='utf-8')
+        rows = [[(count, name.replace('Teeth', 'Tooth').removesuffix('s')) for count, name in re.findall(r"(\d+) ([\w' ]+)", row)]
+                for row in re.findall(r'^\| Tidebound \w+ \| \w+ \| (.+) \|$', wiki, re.M)]
+        self.assertEqual(rows, made[1:])    # the first is the Hymnbreaker's mace
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -4,7 +4,8 @@
 //=   to monsters.
 //= - Honor Guards' sweeps, Coral Bulwarks' spikes and the Tide Heralds' horns.
 //= - The Drowned Tyrant, in four stages.
-//= - Sister Maren with Above the Tide (93070), and a cache behind the throne that opens once for each character.
+//= - Sister Maren with Above the Tide (93070) and the end of The Drowned God, the empty camp it leads to, and a cache
+//=   behind the throne that opens once for each character.
 //============================================================
 
 -	script	TyrantsThrone	-1,{
@@ -129,8 +130,9 @@ S_Players:
 			}
 		}
 		if (.@wet) {
-			if (!isequipped(61698))	// Tidewalker Boots
-				sc_start SC_SLOWDOWN, 1500, .WetSlow, 10000, SCSTART_NOAVOID;
+			.@slow = callfunc("F_WaterSlow", .WetSlow);
+			if (.@slow)
+				sc_start SC_SLOWDOWN, 1500, .@slow, 10000, SCSTART_NOAVOID;
 			if (.Tick % .WetEvery == 0) {
 				.@hurt = .WetHurt + (.Stage == 3 ? (.Now - .Since) / .WorseEvery : 0);
 				if (.Stage == 3 || Hp / (MaxHp / 100 + 1) > .WetLeast) {
@@ -537,6 +539,59 @@ a3_dun03,99,78,4	duplicate(Dry Stone#tt0)	Dry Stone#tt2	31755
 // Sister Maren's quest (93070): beat the Tyrant with no more than .DryMost seconds of each high tide in the water (S_Count).
 a3_dun03,100,182,4	script	Sister Maren#tt	4_F_SISTER,{
 	mes "[Sister Maren]";
+	// The Drowned God's last two parts
+	if (checkquest(93074) == 1) {
+		if (A3Traces != 7) {
+			mes "The camp is in the ^0000FFwest^000000, at 30, 160. A fire, a box and a letter. I want to know about ^0000FFall three^000000. " +
+				"You've seen " + callfunc("F_BitCount", A3Traces) + ".";
+			next;
+			mes "[Sister Maren]";
+		} else {
+			completequest 93074;
+			setquest 93075;
+			getexp 90000, 72000;
+			questinfo_refresh;
+			mes "Read it to me again. ^777777You read it to her again.^000000";
+			mes "\"The rest of him.\" So that's what you take from a god who can't pay. You take the part that made him one.";
+			next;
+			mes "[Sister Maren]";
+			mes "Then what's on that throne isn't our god. It's only the ^0000FFking^000000. He signed for all of us so that none of us " +
+				"would have to pay, and when it came due, he drowned for it. And they've kept him awake ever since. ^0000FFWe^000000 did. " +
+				"By singing.";
+			next;
+			mes "[Sister Maren]";
+			mes "He's at 99, 93. Don't fight a god, there isn't one. Let an old man ^0000FFgo^000000.";
+			mes "^777777(" + callfunc("F_PowerLine", 70, 76, callfunc("F_MapPower", "a3_dun03", 70, 76)) + ")^000000";
+			close;
+		}
+	}
+	if (checkquest(93075) == 1 && checkquest(93075, HUNTING) == 2) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much for what I've got for you. Make some room and come back.";
+			close;
+		}
+		completequest 93075;
+		callfunc "F_QuestReward", 93075, 66, 75;
+		callfunc "F_AreaLegacy", "#DrownedLegacy", 16, 300, "The Drowned God";
+		callfunc "F_AreaLegacy", "#DrownedLegacy", 32, 2500, "the Drowned Tyrant";
+		getexp 300000, 240000;
+		questinfo_refresh;
+		mes "It stopped. ^777777She doesn't say anything for a long time.^000000 He signed for ^0000FFthem all^000000. My grandmother's " +
+			"name was in that font. I never had to know what it cost.";
+		mes "The tide will put him back on that chair. It isn't him anymore. Only what the water remembers.";
+		next;
+		mes "[Sister Maren]";
+		mes "I kept this for whoever would do it. And come and see me on the isle: there's a ^0000FFring^000000 that goes with the " +
+			"Tidebound suit, and I can make it now.";
+		next;
+		mes "[Sister Maren]";
+		callsub S_Ledger;
+		close;
+	}
+	if (checkquest(93075) == 2 && A3Seals == 127 && !achievementexists(290011)) {
+		callsub S_Ledger;
+		close;
+	}
 	switch (checkquest(93070)) {
 	case -1:
 		mes "This far, and no further. The water has never come up to this step. I've counted.";
@@ -580,10 +635,79 @@ a3_dun03,100,182,4	script	Sister Maren#tt	4_F_SISTER,{
 		close;
 	}
 
+// S_Ledger: the seven seals of the Open Ledger (F_LedgerSeal in act3_quests.txt), read as one page. All of them give a title.
+S_Ledger:
+	if (A3Seals != 127) {
+		mes "That seal on the letter, the open ledger. There's more of this, isn't there? You've found ^0000FF" +
+			callfunc("F_BitCount", A3Seals) + " of 7^000000. If you find the rest, bring them to me.";
+		mes "^777777(The ones you've found are in your quest log. Each area of the jungle and the coast hides one at most.)^000000";
+		return;
+	}
+	mes "Seven. Put them in order. A ^0000FFmap^000000, to find the old temple. ^0000FFLanterns^000000 and ^0000FFpicks^000000, to dig there. " +
+		"^0000FFIron^000000, so the jungle would be too busy to look. One ^0000FFpage^000000. One ^0000FFvoyage^000000. And then this.";
+	mes "He bought all of it. The rot, the war, the wrecks. And it was only ever to get to ^0000FFone chair^000000, and collect.";
+	next;
+	mes "[Sister Maren]";
+	mes "I don't know who B. is. But you've read his mail now, and he strikes me as a man who'd ^0000FFmind^000000.";
+	achievementcomplete 290011;	// Paper Trail
+	mes "^777777(You've earned the title Paper Trail: it's in your achievements.)^000000";
+	questinfo_refresh;
+	return;
+
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 69 && checkquest(93070) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93070) == 1 && A3Dry";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93074) == 1 && A3Traces == 7";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93075) == 1 && checkquest(93075, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93075) == 2 && A3Seals == 127 && !achievementexists(290011)";
 	end;
+}
+
+//===== The empty camp =======================================
+// An Empty Camp (93074): the three things somebody left in the west of the hall. A3Traces has a bit for each that the
+// character has looked at. The letter has the last of the Open Ledger's seals, for anybody who finds it.
+-	script	EmptyCamp	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[" + strnpcinfo(1) + "]";
+	mes .Text$[.@k * 2];
+	mes .Text$[.@k * 2 + 1];
+	if (.@k == 2)
+		callfunc "F_LedgerSeal", 6;
+	if (checkquest(93074) == 1 && !(A3Traces & 1 << .@k)) {
+		A3Traces |= 1 << .@k;
+		callfunc "F_CampMark";
+		questinfo_refresh;
+		dispbottom "An Empty Camp: " + callfunc("F_BitCount", A3Traces) + " of 3." + (A3Traces == 7 ? " Read the letter to Sister Maren, at " +
+			"the entrance (100, 182)." : ""), 0xE0C080;
+	}
+	close;
+
+OnInit:
+	setarray .Text$,
+		"Cold for weeks. Whoever sat here had their back to the wall and their face to the door, and never moved their feet.",
+		"There's paper in the ash. All that's left is the bottom of each page, with a ^0000FFsum^000000 on it.",
+		"Open, and empty. Nobody broke the lock: it was opened with ^0000FFits own key^000000, and the key is still in it.",
+		"The velvet inside is pressed flat in the shape of ^0000FFone sheet of paper^000000. It's soaked with salt water.",
+		"One page, under a stone, where nobody could miss it. The ^0000FFseal^000000 is black wax: an open ledger.",
+		"\"Collected in full. Our client on the Pale Throne has been told to expect me. If the locals want the rest of him, they " +
+			"may have it. B.\"";
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93074) == 1 && !(A3Traces & " + (1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a3_dun03" && strnpcinfo(2) == "")
+		callfunc "F_CampMark";
+	end;
+}
+a3_dun03,30,160,4	duplicate(EmptyCamp)	Cold Fire#tc0	31756
+a3_dun03,26,164,4	duplicate(EmptyCamp)	Strongbox#tc1	4_TREASURE_BOX
+a3_dun03,34,163,4	duplicate(EmptyCamp)	Letter#tc2	4_EP18_PAPERS
+
+// F_CampMark: the camp on the attached player's minimap, while there's something left to look at in it.
+function	script	F_CampMark	{
+	viewpoint checkquest(93074) == 1 && A3Traces < 7 ? 1 : 2, 30, 160, 513, 0xE0C080;
+	return;
 }
 
 //===== The cache ============================================

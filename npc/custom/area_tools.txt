@@ -458,6 +458,14 @@ function	script	F_WalkTo	{
 	return;
 }
 
+// F_WaterSlow <percent>: how much slower water makes the attached player: not at all in the Tidewalker Boots, and half as
+// much in all four pieces of the Tidebound set.
+function	script	F_WaterSlow	{
+	if (isequipped(61698))
+		return 0;
+	return isequipped(62071, 62072, 62073, 62074) ? getarg(0) / 2 : getarg(0);
+}
+
 // F_TheName <monster's name>: "the Wolf", but "The Third Bench" as it is.
 function	script	F_TheName	{
 	return substr(getarg(0) + "    ", 0, 3) == "The " ? getarg(0) : "the " + getarg(0);

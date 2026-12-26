@@ -158,3 +158,17 @@ achievement_tbl[290010] = {
 	reward = { title = 1109 },
 	score = 20
 }
+achievement_tbl[290011] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Paper Trail",
+	content = {
+		summary = "Find all seven seals of the Open Ledger.",
+		details = "Find all seven of the Open Ledger's seals in Act 3 and read them to Sister Maren in the Tyrant's Throne."
+	},
+	resource = { [1] = { text = "Find all seven seals of the Open Ledger" } },
+	reward = { title = 1110 },
+	score = 20
+}

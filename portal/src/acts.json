@@ -8190,6 +8190,119 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 93071,
+     "title": "The Drowned God: The Landing",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Maren",
+     "place": "Drowned Isle",
+     "area": "Drowned Isle",
+     "description": "Take one of the Drowned Isle's four cannons, and defeat 10 monsters with it. Defeat the two Gunners beside it, then use the powder next to the cannon and pick where it fires for the next minute. The cannons are on your minimap. Defeat the Hymnbreaker at the gate in the north (155, 225). Then return to Sister Maren (152, 66).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31749
+      }
+     ],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Done",
+       "count": 10,
+       "label": "done",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93072,
+     "title": "The Drowned God: The Choir",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Maren",
+     "place": "Drowned Isle",
+     "area": "Drowned Temple F1",
+     "description": "Break the dirge on the Drowned Temple's first floor three times. Two of its three Lead Singers have to fall within a minute, and you have to be near one. They're red on your minimap, and the choir stand (134, 240) starts the dirge at once. The Belfry Gremlin's own dirge counts too when it falls. Defeat the Belfry Gremlin. Then find Sister Maren on the second floor (138, 175).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31334
+      }
+     ],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Done",
+       "count": 3,
+       "label": "done",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93073,
+     "title": "The Drowned God: The Rite",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Maren",
+     "place": "Drowned Temple F2",
+     "area": "Drowned Temple F2",
+     "description": "Clean a font on the Drowned Temple's second floor six times. It takes one Holy Salt each time, and Sister Maren has given you six. The same font counts again once it's foul. Defeat the Font Devourer. Then return to Sister Maren (138, 175).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31335
+      }
+     ],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Done",
+       "count": 6,
+       "label": "done",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93074,
+     "title": "The Drowned God: An Empty Camp",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Maren",
+     "place": "Drowned Temple F2",
+     "area": "Tyrant's Throne",
+     "description": "Somebody camped in the west of the Tyrant's Throne (30, 160). Look at the fire, the strongbox and the letter. The camp is on your minimap. Then return to Sister Maren at the entrance (100, 182).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Traces",
+       "count": 3,
+       "label": "traces",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 93075,
+     "title": "The Drowned God: The Drowned Tyrant",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Maren",
+     "place": "Tyrant's Throne",
+     "area": "Tyrant's Throne",
+     "description": "Defeat the Drowned Tyrant (99, 93). If he's gone, 20 Barnacled Plates at his gravestone bring him back at once. Then return to Sister Maren (100, 182).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31021
+      }
+     ],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [

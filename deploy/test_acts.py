@@ -61,7 +61,8 @@ class ActQuestTests(unittest.TestCase):
     def test_counters_should_only_read_bits_when_given_a_variable_whose_bits_are_set(self):
         # 93053's marker says A3RuinBoss >= 3 and 93063's A3Buyer == 3, but A3RuinBoss has a bit for each of two bosses,
         # and A3Buyer is a step from 0 to 3.
-        for quest, count, bits in ((93053, 2, True), (93063, 3, False)):
+        for quest, count, bits in ((93053, 2, True), (93063, 3, False), (93071, 10, False), (93072, 3, False),
+                                   (93073, 6, False)):
             with self.subTest(quest):
                 self.assertEqual([(c['count'], c['bits']) for c in acts.counters(acts.npcs(3), 3, quest)], [(count, bits)])
 

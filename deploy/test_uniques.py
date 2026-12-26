@@ -252,7 +252,7 @@ class EffectTests(unittest.TestCase):
                   61691: "takes the edge off the Cove's blasts (cove.txt)",
                   61694: "saves a hold's goods once a day (shipgraveyard.txt)",
                   61695: "Hounds, Lookouts and Abbesses can't call others after you (F_CallHelp in area_tools.txt)",
-                  61698: "isn't slowed by water (tyrants_throne.txt, elite_trails.txt, ruins.txt, shipgraveyard.txt)",
+                  61698: "isn't slowed by water (F_WaterSlow in area_tools.txt)",
                   61697: "Clear Notes last twice as long (S_Notes in drowned_temple.txt)",
                   61676: 'keeps the webs from slowing you (webwood.txt)'}
 

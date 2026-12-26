@@ -199,6 +199,7 @@ S_Broker:
 			if (!isdead() && callfunc("F_BitCount", @Deals) >= 3) {
 				.@who = .@aids[.@i];
 				getmapxy .@m$, .@x, .@y, BL_PC;
+				.@read = A3Seals == 127;	// every one of the Open Ledger's (act3_quests.txt)
 			}
 			detachrid;
 		}
@@ -210,6 +211,8 @@ S_Broker:
 		.Under = .Offered = .Idle = 0;
 		mapannounce .Map$, "Three signatures, and all of them yours. The Black Broker has come to collect.", bc_map,
 			0xCC99CC;
+		if (.@read)
+			unittalk .@boss, "The Black Broker : Seven of my letters. You read other people's mail, then.";
 		return;
 	}
 	if ($@BrokerOffer) {

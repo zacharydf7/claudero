@@ -2038,6 +2038,51 @@ QuestInfoList[93070] = {
 	Summary = "Tyrant's Throne"
 }
 
+-- The Drowned God (npc/custom/drowned_isle.txt, drowned_temple.txt and tyrants_throne.txt)
+QuestInfoList[93071] = {
+	Title = "The Drowned God: The Landing",
+	Description = {
+		"Take one of the Drowned Isle's four cannons, and defeat 10 monsters with it. Defeat the two Gunners beside it, then use the powder next to the cannon and pick where it fires for the next minute. The cannons are on your minimap.",
+		"Defeat the Hymnbreaker at the gate in the north (155, 225).",
+		"Then return to Sister Maren (152, 66)."
+	},
+	Summary = "Drowned Isle"
+}
+QuestInfoList[93072] = {
+	Title = "The Drowned God: The Choir",
+	Description = {
+		"Break the dirge on the Drowned Temple's first floor three times. Two of its three Lead Singers have to fall within a minute, and you have to be near one. They're red on your minimap, and the choir stand (134, 240) starts the dirge at once. The Belfry Gremlin's own dirge counts too when it falls.",
+		"Defeat the Belfry Gremlin.",
+		"Then find Sister Maren on the second floor (138, 175)."
+	},
+	Summary = "Drowned Temple F1"
+}
+QuestInfoList[93073] = {
+	Title = "The Drowned God: The Rite",
+	Description = {
+		"Clean a font on the Drowned Temple's second floor six times. It takes one Holy Salt each time, and Sister Maren has given you six. The same font counts again once it's foul.",
+		"Defeat the Font Devourer.",
+		"Then return to Sister Maren (138, 175)."
+	},
+	Summary = "Drowned Temple F2"
+}
+QuestInfoList[93074] = {
+	Title = "The Drowned God: An Empty Camp",
+	Description = {
+		"Somebody camped in the west of the Tyrant's Throne (30, 160). Look at the fire, the strongbox and the letter. The camp is on your minimap.",
+		"Then return to Sister Maren at the entrance (100, 182)."
+	},
+	Summary = "Tyrant's Throne"
+}
+QuestInfoList[93075] = {
+	Title = "The Drowned God: The Drowned Tyrant",
+	Description = {
+		"Defeat the Drowned Tyrant (99, 93). If he's gone, 20 Barnacled Plates at his gravestone bring him back at once.",
+		"Then return to Sister Maren (100, 182)."
+	},
+	Summary = "Tyrant's Throne"
+}
+
 -- Act 4's side quests (npc/custom/act4_side.txt)
 QuestInfoList[94001] = {
 	Title = "The Hanged of the Heath",
@@ -3532,6 +3577,14 @@ QuestInfoList[97059] = {
 		"- \"I've never seen who pays. Nobody has. There's a letter every week, and all it's signed with is a letter.\""
 	},
 	Summary = "Overgrown Ruins"
+}
+QuestInfoList[97064] = {
+	Title = "The Open Ledger: Collected in Full",
+	Description = {
+		"A letter from the empty camp in the Tyrant's Throne, sealed in black wax with the mark of an open ledger:",
+		"- \"Collected in full. Our client on the Pale Throne has been told to expect me. If the locals want the rest of him, they may have it. B.\""
+	},
+	Summary = "Tyrant's Throne"
 }
 QuestInfoList[97063] = {
 	Title = "The Road Home: What Teodor Said",

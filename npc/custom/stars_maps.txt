@@ -285,14 +285,14 @@ function	script	F_StarData	{
 	$@StarRegion[38] = 3; $@StarHunt[38] = 500; $@StarTier[38] = 2;
 	$@StarMobs$[38] = " 31318 31325 31320 31319 31323 31324 ";
 	$@StarBosses$[38] = " 31749 ";
-	$@StarQuests$[38] = "93067"; $@StarQuestCount[38] = 1;
+	$@StarQuests$[38] = "93067 93071"; $@StarQuestCount[38] = 2;
 	$@StarChests[38] = 1;
 	setarray $@StarSpotX[304], 164, 68, 216, 76; setarray $@StarSpotY[304], 240, 61, 105, 186; $@StarSpots[76] = 4;
 	$@StarMaps$[39] = "a3_dun01"; $@StarNames$[39] = "Drowned Temple F1";
 	$@StarRegion[39] = 3; $@StarHunt[39] = 500; $@StarTier[39] = 2;
 	$@StarMobs$[39] = " 31326 31327 31328 31333 ";
 	$@StarBosses$[39] = " 31334 ";
-	$@StarQuests$[39] = "93008 93068 93069"; $@StarQuestCount[39] = 3;
+	$@StarQuests$[39] = "93008 93068 93069 93072 93073"; $@StarQuestCount[39] = 5;
 	$@StarChests[39] = 2;
 	setarray $@StarSpotX[312], 243, 34, 56, 254; setarray $@StarSpotY[312], 49, 233, 27, 248; $@StarSpots[78] = 4;
 	setarray $@StarSpotX[316], 203, 112, 257; setarray $@StarSpotY[316], 26, 25, 83; $@StarSpots[79] = 3;
@@ -300,7 +300,7 @@ function	script	F_StarData	{
 	$@StarRegion[40] = 3; $@StarHunt[40] = 500; $@StarTier[40] = 3;
 	$@StarMobs$[40] = " 31329 31330 31331 31332 31750 ";
 	$@StarBosses$[40] = " 31335 ";
-	$@StarQuests$[40] = "93008 93068 93069"; $@StarQuestCount[40] = 3;
+	$@StarQuests$[40] = "93008 93068 93069 93072 93073"; $@StarQuestCount[40] = 5;
 	$@StarChests[40] = 2;
 	setarray $@StarSpotX[320], 24, 213, 75, 189; setarray $@StarSpotY[320], 35, 219, 154, 76; $@StarSpots[80] = 4;
 	setarray $@StarSpotX[324], 38, 22, 63; setarray $@StarSpotY[324], 207, 178, 32; $@StarSpots[81] = 3;
@@ -308,10 +308,10 @@ function	script	F_StarData	{
 	$@StarRegion[41] = 3; $@StarHunt[41] = 500; $@StarTier[41] = 3;
 	$@StarMobs$[41] = " 31336 31337 31339 31338 31754 ";
 	$@StarBosses$[41] = " 31021 ";
-	$@StarQuests$[41] = "90204 93070"; $@StarQuestCount[41] = 2;
+	$@StarQuests$[41] = "90204 93070 93074 93075"; $@StarQuestCount[41] = 4;
 	$@StarChests[41] = 2;
-	setarray $@StarSpotX[328], 34, 166, 127, 97; setarray $@StarSpotY[328], 78, 169, 22, 128; $@StarSpots[82] = 4;
-	setarray $@StarSpotX[332], 75, 25, 64; setarray $@StarSpotY[332], 44, 13, 100; $@StarSpots[83] = 3;
+	setarray $@StarSpotX[328], 35, 168, 175, 130; setarray $@StarSpotY[328], 77, 157, 16, 89; $@StarSpots[82] = 4;
+	setarray $@StarSpotX[332], 77, 127, 73; setarray $@StarSpotY[332], 19, 31, 102; $@StarSpots[83] = 3;
 	$@StarMaps$[42] = "a3_fild06"; $@StarNames$[42] = "The Briarwood";
 	$@StarRegion[42] = 3; $@StarHunt[42] = 500; $@StarTier[42] = 2;
 	$@StarMobs$[42] = " 31258 31256 31281 31283 31287 ";
@@ -966,6 +966,11 @@ function	script	F_StarData	{
 	$@StarQuestName$[93068] = "Ring Them Again";
 	$@StarQuestName$[93069] = "Still Waters";
 	$@StarQuestName$[93070] = "Above the Tide";
+	$@StarQuestName$[93071] = "The Drowned God: The Landing";
+	$@StarQuestName$[93072] = "The Drowned God: The Choir";
+	$@StarQuestName$[93073] = "The Drowned God: The Rite";
+	$@StarQuestName$[93074] = "The Drowned God: An Empty Camp";
+	$@StarQuestName$[93075] = "The Drowned God: The Drowned Tyrant";
 	$@StarQuestName$[94001] = "The Hanged of the Heath";
 	$@StarQuestName$[94002] = "The Dullahan's Plate";
 	$@StarQuestName$[94003] = "Still the Dead";
@@ -1071,8 +1076,8 @@ a3_dun01,243,49,0	duplicate(StarChest)	Treasure Chest#a3_dun01_0	1324,8,8
 a3_dun01,203,26,0	duplicate(StarChest)	Treasure Chest#a3_dun01_1	1324,8,8
 a3_dun02,24,35,0	duplicate(StarChest)	Treasure Chest#a3_dun02_0	1324,8,8
 a3_dun02,38,207,0	duplicate(StarChest)	Treasure Chest#a3_dun02_1	1324,8,8
-a3_dun03,34,78,0	duplicate(StarChest)	Treasure Chest#a3_dun03_0	1324,8,8
-a3_dun03,75,44,0	duplicate(StarChest)	Treasure Chest#a3_dun03_1	1324,8,8
+a3_dun03,35,77,0	duplicate(StarChest)	Treasure Chest#a3_dun03_0	1324,8,8
+a3_dun03,77,19,0	duplicate(StarChest)	Treasure Chest#a3_dun03_1	1324,8,8
 a3_fild06,163,260,0	duplicate(StarChest)	Treasure Chest#a3_fild06_0	1324,8,8
 a3_fild07,380,164,0	duplicate(StarChest)	Treasure Chest#a3_fild07_0	1324,8,8
 a3_lib,153,286,0	duplicate(StarChest)	Treasure Chest#a3_lib_0	1324,8,8

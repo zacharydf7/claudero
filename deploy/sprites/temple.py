@@ -1,11 +1,12 @@
-"""Draws the Drowned Temple's fonts and bells (npc/custom/drowned_temple.txt) and the Tyrant's Throne's dry stones
-(tyrants_throne.txt), sprites the client draws: a stone basin on a foot, with black water that bubbles or clear water that
-glints, a bronze bell in a wooden frame, and a round slab with the sea running off its edge.
+"""Draws the Drowned Temple's fonts and bells (npc/custom/drowned_temple.txt) and the Tyrant's Throne's dry stones and
+cold fire (tyrants_throne.txt), sprites the client draws: a stone basin on a foot, with black water that bubbles or clear
+water that glints, a bronze bell in a wooden frame, a round slab with the sea running off its edge, and charred logs on ash
+in a ring of stones.
 
 python deploy/sprites/temple.py
 
-foul_font.json, clean_font.json, temple_bell.json and dry_stone.json in deploy/sprites give each one's name, its size and
-how many frames its loop takes. pool.py packs them, and deploy/sprites/tables.py adds the names.
+foul_font.json, clean_font.json, temple_bell.json, dry_stone.json and cold_fire.json in deploy/sprites give each one's name,
+its size and how many frames its loop takes. pool.py packs them, and deploy/sprites/tables.py adds the names.
 """
 import json
 import math
@@ -22,6 +23,7 @@ FOUL, FOUL_LIGHT, BUBBLE = (24, 22, 34), (58, 52, 76), (112, 100, 136)
 CLEAN, CLEAN_LIGHT, GLINT = (70, 148, 178), (150, 212, 222), (240, 252, 250)
 BRONZE, BRONZE_LIGHT, BRONZE_DARK = (168, 124, 58), (240, 208, 128), (88, 58, 38)
 WOOD, WOOD_LIGHT, WOOD_DARK = (110, 78, 58), (164, 124, 88), (58, 40, 40)
+ASH, ASH_DARK, CHAR, CHAR_DARK = (142, 138, 132), (88, 84, 80), (62, 54, 50), (32, 27, 25)
 FLAT = 0.34     # how tall a level circle is drawn, as a share of its width
 
 
@@ -165,9 +167,37 @@ def slab(width, height, phase):
     return small(picture, width, height)
 
 
+def cold_fire(width, height, _phase):
+    """The camp's fire, long out."""
+    picture = Image.new('RGBA', (width * SCALE, height * SCALE))
+    s, draw = SCALE, ImageDraw.Draw(picture)
+    middle, level, ring = width * s / 2, height * s * 0.6, (width / 2 - 8) * s
+
+    def stones(back):
+        for turn in range(11):
+            angle = 2 * math.pi * turn / 11 + 0.2
+            if (math.sin(angle) < 0) != back:
+                continue
+            x, y, wide = middle + math.cos(angle) * ring, level + math.sin(angle) * ring * FLAT * 1.3, (5.5 + turn % 3) * s
+            for size, color, up in ((1, STONE_DARK, 0), (0.82, STONE, 1), (0.45, STONE_LIGHT, 2.5)):
+                draw.ellipse([x - wide * size, y - (wide * 0.75 * size + up * s), x + wide * size, y + wide * 0.6 * size - up * s],
+                             fill=color + (255,))
+    stones(True)
+    draw.ellipse([middle - ring * 0.9, level - ring * FLAT, middle + ring * 0.9, level + ring * FLAT * 1.1],
+                 fill=ASH_DARK + (255,))
+    draw.ellipse([middle - ring * 0.6, level - ring * FLAT * 0.7, middle + ring * 0.6, level + ring * FLAT * 0.6],
+                 fill=ASH + (255,))
+    for (ax, ay), (bx, by) in (((-0.66, 0.12), (0.4, -0.62)), ((0.68, 0.16), (-0.3, -0.7)), ((-0.1, 0.42), (0.1, -0.8))):
+        ends = [middle + ax * ring, level + ay * ring, middle + bx * ring, level + by * ring]
+        for wide, color, up in ((8, CHAR_DARK, 0), (5, CHAR, 1), (1.5, ASH, 2.4)):
+            draw.line([ends[0], ends[1] - up * s, ends[2], ends[3] - up * s], fill=color + (255,), width=int(wide * s))
+    stones(False)
+    return small(picture, width, height)
+
+
 def main():
     for name, draw in (('foul_font', font(False)), ('clean_font', font(True)), ('temple_bell', bell),
-                       ('dry_stone', slab)):
+                       ('dry_stone', slab), ('cold_fire', cold_fire)):
         thing = json.loads((Path(__file__).parent / f'{name}.json').read_text(encoding='utf-8'))
         save(thing, [draw(thing['width'], thing['height'], index / thing['frames']) for index in range(thing['frames'])])
 

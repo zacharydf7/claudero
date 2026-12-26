@@ -107,3 +107,9 @@ Body:
     Rewards:
       TitleId: 1109
     Score: 20
+  # All seven of the Open Ledger's seals, read to Sister Maren (npc/custom/tyrants_throne.txt)
+  - Id: 290011
+    Name: Paper Trail
+    Rewards:
+      TitleId: 1110
+    Score: 20

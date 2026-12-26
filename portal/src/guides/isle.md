@@ -45,7 +45,12 @@ Hymnbreaker's Seal, and sometimes his mace.
 ## The people
 
 **Sister Maren** is up the road from the landing, at 152,66. For 3 Hymnbreaker's Seals, 30 Blotted Hymnals and 20 Blessed Salt she makes the
-**Hymnbreaker**, a unique mace.
+**Hymnbreaker**, a unique mace. She also makes the **Tidebound** set, from what the bosses of the isle, the temple and the throne
+leave. All four pieces halve how much water slows you in Act 3. The last one, the Signet, waits until you've
+finished The Drowned God.
+
+She starts **The Drowned God** too, a story in five parts that ends in the Tyrant's Throne. You need level 66, and to
+have finished Captain Saltbones or The Buyer in Smugglers' Cove.
 
 **Pilgrim Teodor** is at the edge of the chapel ruins, at 105,165.
 

@@ -49,4 +49,7 @@ After he falls the hall stays dry for 5 minutes.
 seconds, and you get the **Tidewalker Boots** and 100 Legacy XP. While you wear them, floods, tides and an elite's seawater
 don't slow you, here or anywhere in Act 3.
 
+**The Drowned God**, Maren's story from the isle, ends here too. Somebody left a camp in the west of the hall, and it's on your
+minimap when she sends you there.
+
 A cache is hidden here. It opens once for each character.

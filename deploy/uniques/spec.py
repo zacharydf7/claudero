@@ -6319,6 +6319,22 @@ if (.@up)
         2: [('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;')],
         3: [('Damage against Earth monsters +8%', 'bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8;')],
     }, jobs='nonovice', crafted=True),
+    # Sister Maren makes it on the Drowned Isle from what the four bosses of the Isle, the Temple and the Throne leave
+    # (npc/custom/drowned_isle.txt). The Signet waits for the end of her story, The Drowned God.
+    Set('Tidebound', 68, [
+        Piece(62071, 'Tidebound Mail', 2314, 'Every link is stamped with a name. None of them is yours.',
+              [('Max HP +5%', 'bonus bMaxHPrate,5;')]),
+        Piece(62072, 'Tidebound Mantle', 2503, 'It moves a little after you do, like something under water.',
+              [('Damage taken from Undead monsters -8%', 'bonus2 bSubRace,RC_Undead,8;')]),
+        Piece(62073, 'Tidebound Greaves', 2403, 'They leave wet prints, even on sand.',
+              [('VIT +3, INT +3', 'bonus bVit,3; bonus bInt,3;')]),
+        Piece(62074, 'Tidebound Signet', 2601, 'It signs nothing. Maren made sure of that.',
+              [('ATK +15, MATK +15', 'bonus bBaseAtk,15; bonus bMatk,15;')]),
+    ], {
+        2: [('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;')],
+        4: [('Damage against Undead monsters +8%', 'bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8;'),
+            ("Floods, tides and an elite's seawater slow you half as much in Act 3", None)],
+    }, jobs='nonovice', crafted=True),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',
               [('STR +3', 'bonus bStr,3;')]),

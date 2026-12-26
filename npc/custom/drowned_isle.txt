@@ -448,8 +448,56 @@ a3_isle,97,69,4	duplicate(IsleCannon)	Cannon#is2	4_WOODBOX
 a3_isle,213,70,4	duplicate(IsleCannon)	Cannon#is3	4_WOODBOX
 
 //===== Sister Maren =========================================
+// She starts The Drowned God (93071 to 93075), which goes on with her in the temple and the throne's hall.
 a3_isle,152,66,4	script	Sister Maren#is	4_F_SISTER,{
 	mes "[Sister Maren]";
+	.@god = checkquest(93071);
+	if (.@god == -1 && BaseLevel >= 66 && (checkquest(90203) == 2 || checkquest(93063) == 2)) {
+		mes "You've met ^0000FFSaltbones^000000. He had one voyage to make, and he'd made it before you ever saw him. I stood right " +
+			"here. He put a man ashore with a ^0000FFstrongbox^000000 and a lantern.";
+		mes "The man said good evening. Then he walked up the road, and nothing on this isle touched him. ^0000FFNothing^000000.";
+		next;
+		mes "[Sister Maren]";
+		mes "That night, something under the temple started to scream. It hasn't stopped. It used to be our ^0000FFgod^000000.";
+		mes "I want to know what that man did to it. But the ^0000FFHymnbreaker^000000 has the gate, and I'm one old woman.";
+		mes "^777777(" + callfunc("F_PowerLine", 67, 71, callfunc("F_MapPower", "a3_isle", 67, 71)) + ")^000000";
+		next;
+		if (select("I'll open the gate", "Not now") == 1) {
+			setquest 93071;
+			A3Done = 0;
+			questinfo_refresh;
+			mes "[Sister Maren]";
+			mes "The four ^0000FFcannons^000000 were ours, to keep that road open. Take one, and get ^0000FFten^000000 of them with it. Then " +
+				"him. He'll be at the gate in the north, telling everybody to be quiet.";
+			close;
+		}
+		mes "[Sister Maren]";
+	} else if (.@god == 1) {
+		if (A3Done < 10 || checkquest(93071, HUNTING) != 2) {
+			mes "Ten of them with a cannon. That's " + A3Done + " so far. " + (checkquest(93071, HUNTING) == 2 ?
+				"The ^0000FFHymnbreaker^000000 has gone quiet already. I heard." : "And the ^0000FFHymnbreaker^000000, at the gate.");
+			next;
+			mes "[Sister Maren]";
+		} else {
+			completequest 93071;
+			A3Done = 0;
+			setquest 93072;
+			getexp 170000, 136000;
+			questinfo_refresh;
+			mes "It's quiet up there. He taught me to sing, you know. I was seven. ^777777She folds her hands, and unfolds " +
+				"them.^000000";
+			next;
+			mes "[Sister Maren]";
+			mes "The ^0000FFchoir^000000 is next. That hymn of theirs isn't a prayer. It's a ^0000FFcontract^000000, sung every day so that " +
+				"nobody could say they'd forgotten it. There's a line under it that we were told never to ask about.";
+			mes "Break it ^0000FFthree times^000000, so somebody can hear what's left. And get rid of the ^0000FFGremlin^000000 in the " +
+				"belfry, or it'll start them all over again.";
+			next;
+			mes "[Sister Maren]";
+			mes "I know a way down that isn't through them. I'll be by the stairs on the ^0000FFsecond floor^000000, at 138, 175.";
+			close;
+		}
+	}
 	mes "You came by the ferry too? I told him not to take anybody else. He said you'd ^0000FFpaid^000000.";
 	next;
 	switch (select("What is this place?", "Can you make me something?", "Goodbye")) {
@@ -472,12 +520,24 @@ a3_isle,152,66,4	script	Sister Maren#is	4_F_SISTER,{
 		mes "[Sister Maren]";
 		mes "The Hymnbreaker wears the order's ^0000FFseals^000000 on his coat. He broke every one of them himself. Three " +
 			"of those, and I can make you what he carries. He'll hate that.";
+		mes "Or I can put a ^0000FFTidebound^000000 suit together, for the water. It takes a piece of everything that thinks it owns " +
+			"this place.";
+		// The Signet waits for the end of The Drowned God.
+		.@signet = checkquest(93075) == 2;
+		if (!.@signet)
+			mes "There's a ring to it, too. I'll make that when it's over, and not before.";
 		next;
-		.@g = callfunc("F_TradeFor", "Sister Maren", .Gear, .Recipe$);
+		copyarray .@gear, .Gear, 4 + .@signet;
+		.@g = callfunc("F_TradeFor", "Sister Maren", .@gear, .Recipe$);
 		if (.@g < 0)
 			close;
 		callfunc "F_GetUnique", .Gear[.@g];
 		mes "[Sister Maren]";
+		if (.@g) {
+			mes "There. It's been under water for longer than you've been alive, and it's ^0000FFdry^000000. Don't ask me. " +
+				"^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+			close;
+		}
 		mes "There. It isn't blessed. I tried, and it ^0000FFlaughed^000000. ^777777(It's unidentified: a Magnifier shows " +
 			"its bonuses.)^000000";
 		close;
@@ -485,8 +545,12 @@ a3_isle,152,66,4	script	Sister Maren#is	4_F_SISTER,{
 	close;
 
 OnInit:
-	setarray .Gear, 61696;	// Hymnbreaker
-	setarray .Recipe$, "60717 3 60128 30 60126 20";
+	setarray .Gear, 61696, 62071, 62072, 62073, 62074;	// Hymnbreaker, and the Tidebound set
+	setarray .Recipe$, "60717 3 60128 30 60126 20", "60717 3 60129 30 60127 20", "60719 2 60131 30 60128 20",
+		"60720 2 60130 25 60126 20", "60721 1 60132 30 60133 30";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "(checkquest(90203) == 2 || checkquest(93063) == 2) && BaseLevel >= 66 && " +
+		"checkquest(93071) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93071) == 1 && A3Done >= 10 && checkquest(93071, HUNTING) == 2";
 	end;
 }
 
@@ -622,3 +686,20 @@ OnInit:
 }
 a3_isle,219,208,4	duplicate(IsleCache)	Gunners' Chest#is0	4_WOODBOX
 a3_isle,92,125,4	duplicate(IsleCache)	Pilgrim's Bundle#is1	4_WOODBOX
+
+// F_IsleKill: a hook of killhook.txt. What a player's cannon kills counts for The Landing (93071), up to 10.
+function	script	F_IsleKill	{
+	if (@blast$ != "cannon" || strcharinfo(3) != "a3_isle")
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (checkquest(93071) != 1 || A3Done >= 10)
+			continue;
+		A3Done++;
+		showscript "By cannon: " + A3Done + " of 10", getcharid(3), SELF;
+		if (A3Done == 10)
+			dispbottom "The Landing: ten. Up at the gate, somebody has stopped to listen.", 0xE0C080;
+		questinfo_refresh;
+	}
+	return;
+}

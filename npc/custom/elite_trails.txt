@@ -87,14 +87,12 @@ S_Map:
 				continue;
 			attachrid .@aids[.@i];
 			if (.@wet) {
-				if (isequipped(61698)) {	// Tidewalker Boots
-					detachrid;
-					break;
+				.@slow = callfunc("F_WaterSlow", 150);
+				if (Hp && .@slow) {
+					if (!getstatus(SC_SLOWDOWN))
+						dispbottom "The seawater drags at your legs. Step out of it!", 0x88CCFF;
+					sc_start SC_SLOWDOWN, .SlowFor, .@slow, 10000, SCSTART_NOAVOID;
 				}
-				if (Hp && !getstatus(SC_SLOWDOWN))
-					dispbottom "The seawater drags at your legs. Step out of it!", 0x88CCFF;
-				if (Hp)
-					sc_start SC_SLOWDOWN, .SlowFor, 150, 10000, SCSTART_NOAVOID;
 				detachrid;
 				break;
 			}

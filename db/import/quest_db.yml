@@ -943,6 +943,29 @@ Body:
   # The Tyrant's Throne (npc/custom/tyrants_throne.txt)
   - Id: 93070
     Title: Above the Tide
+  # The Drowned God, over the Isle, the Temple and the Throne (drowned_isle.txt, drowned_temple.txt, tyrants_throne.txt)
+  - Id: 93071
+    Title: "The Drowned God: The Landing"
+    Targets:
+      - Mob: A3_HYMNBREAKER
+        Count: 1
+  - Id: 93072
+    Title: "The Drowned God: The Choir"
+    Targets:
+      - Mob: A3_BELFRY_GREMLIN
+        Count: 1
+  - Id: 93073
+    Title: "The Drowned God: The Rite"
+    Targets:
+      - Mob: A3_FONT_DEVOURER
+        Count: 1
+  - Id: 93074
+    Title: "The Drowned God: An Empty Camp"
+  - Id: 93075
+    Title: "The Drowned God: The Drowned Tyrant"
+    Targets:
+      - Mob: A3_DROWNED_TYRANT
+        Count: 1
   # Act 4's side quests (npc/custom/act4_side.txt).
   - Id: 94001
     Title: The Hanged of the Heath
@@ -1394,6 +1417,8 @@ Body:
     Title: The Open Ledger - Nine Picks
   - Id: 97058
     Title: The Open Ledger - The Page
+  - Id: 97064
+    Title: "The Open Ledger: Collected in Full"
   - Id: 97063
     Title: The Road Home - What Teodor Said
   - Id: 97062

@@ -23,9 +23,9 @@ class ActQuestTests(unittest.TestCase):
             self.assertEqual({i for i in self.ids if first < i < first + 100}, set(range(first + 1, first + count + 1)))
 
     def test_quest_variables_should_belong_to_one_script_when_given_custom_scripts(self):
-        # A1Pilgrim, A4Open and A3Buyer carry a character from one script's part of a quest to the other's, and A2Vex
-        # counts what Vex Calloway owes a character all over Act 2.
-        shared = {'A1Pilgrim', 'A4Open', 'A3Buyer', 'A2Vex'}
+        # A1Pilgrim, A4Open, A3Buyer and A3Done carry a character from one script's part of a quest to the other's, and
+        # A2Vex counts what Vex Calloway owes a character all over Act 2.
+        shared = {'A1Pilgrim', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex'}
         scripts = {}
         for path in (ROOT / 'npc/custom').glob('*.txt'):
             code = re.sub(r'//.*', '', path.read_text(encoding='utf-8'))

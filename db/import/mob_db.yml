@@ -3645,6 +3645,8 @@ Body:
       - Item: Yggdrasilberry
         Rate: 3000
     Drops:
+      - Item: Tyrants_Crown_Shard
+        Rate: 10000
       - Item: Drowned_Tyrants_Shell
         Rate: 1000
       - Item: Elunium
@@ -19510,6 +19512,10 @@ Body:
     AegisName: DRY_STONE
     Name: Dry Stone
     Level: 70
+  - Id: 31756
+    AegisName: COLD_FIRE
+    Name: Cold Fire
+    Level: 70
   # Smugglers' Cove (npc/custom/act3.txt): its own monsters for levels 66 to 69, the smugglers and the cave's
   # creatures (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31310
@@ -20684,6 +20690,8 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
+      - Item: Cracked_Bell_Clapper
+        Rate: 10000
       - Item: Will_Of_Darkness
         Rate: 5000
       - Item: Elunium_Stone
@@ -20735,6 +20743,8 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
+      - Item: Devourers_Tooth
+        Rate: 10000
       - Item: Heart_Of_Mermaid
         Rate: 5000
       - Item: Oridecon_Stone

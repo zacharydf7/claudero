@@ -2,8 +2,8 @@
 Updated: 2026-12-25
 Maps: a3_dun03
 
-The hall under the Drowned Temple, step by step: when the tide comes and how far, the Drowned Tyrant's four stages, Above the Tide
-and the cache. Where the cache is stays hidden until you click.
+The hall under the Drowned Temple, step by step: when the tide comes and how far, the Drowned Tyrant's four stages, Above the
+Tide, the end of The Drowned God and the cache. Where the cache is stays hidden until you click.
 
 :::fold The short version
 - Go at level 71 or higher, with a Wind weapon and healing items. The Drowned Tyrant is level 76.
@@ -98,6 +98,29 @@ Sister Maren wants you to beat him without spending more than 10 seconds of any 
 
 You get the **Tidewalker Boots**, EXP and, once for your account, 100 Legacy XP. While you wear them, floods, tides and an
 elite's seawater don't slow you anywhere in Act 3.
+
+## Part 4: An Empty Camp
+
+The fourth part of **The Drowned God**, which starts on [the isle](/wiki/isle#part-1-the-landing).
+
+Somebody camped in the west of the hall, around 30, 160. The camp is on your minimap. Click the fire at 30, 160, the strongbox at
+26, 164 and the letter at 34, 163, in any order, and go back to Sister Maren at the entrance.
+
+![The camp, at 30, 160.](/img/wiki/throne-camp.webp)
+
+The letter has one of the seven black wax seals that are hidden in Act 3. You can find it without the quest, too.
+
+## Part 5: The Drowned Tyrant
+
+Defeat the Drowned Tyrant and go back to Maren. If you still have Above the Tide to do, one win can count for both, and for the main
+story's **The Drowned Tyrant** too.
+
+She gives you a random unique from monsters of level 66 to 75, once for your account, and EXP. Your account also gets 300 Legacy XP
+for the story and 2,500 for beating him. From then on she makes the last piece of [the Tidebound
+set](/wiki/isle#the-tidebound-set) on the isle.
+
+If you've found all seven of the seals by then, she reads them with you, and you get the title **Paper Trail**. If you haven't, come back to
+her when you have.
 
 ## The cache
 

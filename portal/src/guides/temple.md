@@ -72,6 +72,8 @@ When it has fallen, the **High Font** next to it runs for 5 minutes. Drink from 
 
 - **Still Waters:** keep all six fonts clean at once for a minute. She gives you six Holy Salt for it. You get a Silver Key,
   100 Legacy XP and the title **Font-Keeper**.
+- **The Drowned God:** the second and third parts of the story she starts on the isle. Break the dirge three times and defeat
+  the Belfry Gremlin, then clean fonts six times and defeat the Font Devourer.
 
 Two caches are hidden here, one on each floor. Each opens once for each character. A hymn stone for **The Drowned Hymns** is on
 each floor too.
