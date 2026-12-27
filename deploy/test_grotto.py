@@ -45,7 +45,7 @@ class PlaceTests(unittest.TestCase):
         people = placed('Squire Dalla#') + placed('Eskil#')
         places = cells('$@Captive') + cells('$@Dig') + cells('$@EggWalk') + cells('.End') + cells('.Egg')
         places += chests + people
-        self.assertEqual(len(places), 8 + 3 + 2 + 2 + 4 + 2 + 2)
+        self.assertEqual(len(places), 8 + 3 + 5 + 2 + 4 + 2 + 2)
         for x, y in places:
             with self.subTest((x, y)):
                 self.assertTrue(any((x + dx, y + dy) in self.found for dx in (-1, 0, 1) for dy in (-1, 0, 1)))

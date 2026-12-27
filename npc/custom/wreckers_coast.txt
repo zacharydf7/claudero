@@ -184,8 +184,7 @@ S_Monsters:
 	return;
 
 //===== A second for everybody here
-// A Cutthroat who's after somebody a few cells away swings a hook, and a second later pulls them in. And the count of
-// Four in the Dark (93062).
+// A Cutthroat who's after somebody a few cells away swings a hook, and a second later pulls them in.
 S_Players:
 	.Hunted = false;
 	.@n = getmapunits(BL_PC, .Map$, .@aids);
@@ -197,12 +196,6 @@ S_Players:
 		.@alive = Hp > 0;
 		if (checkquest(93059) == 1 && !A3Lampwing)
 			.Hunted = true;
-		if (@fourtill && .Now > @fourtill) {
-			@fourtill = @fourbits = 0;
-			dispbottom "Four in the Dark: three minutes are up. The count starts over with the next beacon you put " +
-				"out. If one is still dark, light it and put it out again.", 0xFFB060;
-		} else if (@fourtill && .Tick % 10 == 0)
-			callfunc "F_FourCount";
 		if (@hook) {
 			.@gid = @hook;
 			@hook = 0;
@@ -690,13 +683,18 @@ function	script	F_Relight	{
 }
 
 // F_LightOut <beacon>: the attached player has put it out. It counts for everybody alive within 14 cells: for the ship
-// that's still to pass it (A3SailAt), and for Four in the Dark (93062).
+// that's still to pass it (A3SailAt), and for Four in the Dark (93062), where A3Four has a bit for each beacon.
+// The first time one counts for whoever put it out, wreckers come to light it again.
 function	script	F_LightOut	{
 	.@k = getarg(0);
 	.@me = playerattached();
 	$@LightTill[.@k] = gettimetick(2) + $@LightOut;
 	setnpcdisplay "False Beacon#wc" + .@k, 4_ENERGY_BLACK;
 	specialeffect EF_SMOKE, AREA, "False Beacon#wc" + .@k;
+	if (checkquest(93062) == 1 && !(A3Four & 1 << .@k)) {
+		areamonster "a3_fild05", $@LightX[.@k] - 7, $@LightY[.@k] - 7, $@LightX[.@k] + 7, $@LightY[.@k] + 7, "--ja--",
+			31302, 3;	// Wrecker Cutthroat
+	}
 	.@n = getareaunits(BL_PC, "a3_fild05", $@LightX[.@k] - 14, $@LightY[.@k] - 14, $@LightX[.@k] + 14,
 		$@LightY[.@k] + 14, .@aids);
 	for (.@i = 0; .@i < .@n; .@i++) {
@@ -708,31 +706,17 @@ function	script	F_LightOut	{
 			A3SailAt = $@SailId;
 			dispbottom "That's one less light to lead that ship astray.", 0xFFE0A0;
 		}
-		if (checkquest(93062) != 1 || A3Four)
+		if (checkquest(93062) != 1 || A3Four & 1 << .@k)
 			continue;
-		if (!@fourtill)
-			@fourtill = gettimetick(2) + 180;
-		@fourbits |= 1 << .@k;
-		callfunc "F_FourCount";
-		if (@fourbits != 15)
-			continue;
-		A3Four = true;
-		@fourtill = @fourbits = 0;
-		dispbottom "Four in the Dark: all four, and the whole coast is black. Tell Oyelaran.", 0xFFB060;
+		A3Four |= 1 << .@k;
 		questinfo_refresh;
+		showscript "Lights out: " + callfunc("F_BitCount", A3Four) + " of 4", getcharid(3), SELF;
+		if (A3Four != 15)
+			continue;
+		dispbottom "Four in the Dark: that was the last of the four. Tell Oyelaran.", 0xFFB060;
 	}
 	attachrid .@me;
 	callfunc "F_CoastMarkAll";
-	return;
-}
-
-// F_FourCount: the attached player's count of Four in the Dark, on screen. One that burns again doesn't count anymore.
-function	script	F_FourCount	{
-	for (.@k = 0; .@k < 4; .@k++)
-		if (!$@LightTill[.@k])
-			@fourbits &= ~(1 << .@k);
-	showscript "Lights out: " + callfunc("F_BitCount", @fourbits) + " of 4, " + (@fourtill - gettimetick(2)) +
-		" seconds left", getcharid(3), SELF;
 	return;
 }
 
@@ -799,6 +783,10 @@ OnInit:
 			"^0000FFnine^000000.",
 		"A figurehead: a woman with a hand up to shade her eyes, looking out for something. They've put her in " +
 			"^0000FFfeet first^000000.";
+	// A mark over each beacon still to put out for Four in the Dark
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93062) == 1 && !(A3Four & " +
+			(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
 	end;
 }
 a3_fild05,95,315,4	duplicate(FalseBeacon)	False Beacon#wc0	4_BONFIRE
@@ -942,8 +930,8 @@ function	script	F_CoastKill	{
 
 //===== Harbormaster Oyelaran ================================
 // The False Lights: The Wrong Light (93058, A3Lights), The Lampwing (93059, A3Lampwing), Where the Cargo Goes (93060,
-// A3Cargo) and The Buyer (93063, A3Buyer), which plays in Smugglers' Cove (cove.txt). Four in the Dark (93062, A3Four).
-// Oyelaran also takes Harbor Tokens and strings the Keelsong.
+// A3Cargo) and The Buyer (93063, A3Buyer), which plays in Smugglers' Cove (cove.txt). Four in the Dark (93062,
+// A3Four). Oyelaran also takes Harbor Tokens and strings the Keelsong.
 a3_fild05,200,185,4	script	Oyelaran#wc	4_M_DST_GRAND,{
 	mes "[Harbormaster Oyelaran]";
 	.@wrong = checkquest(93058);
@@ -1067,18 +1055,18 @@ a3_fild05,200,185,4	script	Oyelaran#wc	4_M_DST_GRAND,{
 			"^000000 went down. I never knew who I was keeping it for.";
 		close;
 	}
-	if (.@four == 1 && A3Four) {
+	if (.@four == 1 && A3Four == 15) {
 		callfunc "F_SideDone", 93062, "#CoastLegacy", 4, 100, "Four in the Dark";
 		getitem 60023, 1;	// Silver Key
 		getexp 110000, 88000;
 		achievementcomplete 290009;	// Lightbreaker
 		questinfo_refresh;
-		mes "I saw it. I stood here, and it went ^0000FFdark^000000, one after the other, all along the cliffs. And " +
-			"then there was only mine.";
+		mes "I saw it. I stood here, and the lights went ^0000FFdark^000000, one after the other, all along the cliffs. The " +
+			"wreckers will light them again. But they'll be looking over their shoulders.";
 		next;
 		mes "[Harbormaster Oyelaran]";
-		mes "A ship came in while it was like that. Straight in, as if there was nothing to it. There's a word for " +
-			"somebody who does that. ^0000FFLightbreaker^000000. It's a title now. I've put it in the book.";
+		mes "And a ship came in tonight. Straight in, as if there was nothing to it. There's a word for " +
+			"somebody who puts out lights like those. ^0000FFLightbreaker^000000. It's a title now. I've put it in the book.";
 		close;
 	}
 	setarray .@say$,
@@ -1138,20 +1126,18 @@ a3_fild05,200,185,4	script	Oyelaran#wc	4_M_DST_GRAND,{
 		close;
 	case 3:
 		mes "[Harbormaster Oyelaran]";
-		mes "I'd like to see it once. All four of them dark, at the ^0000FFsame time^000000, and only the true one " +
-			"left. They light one again as fast as I can put out the next, so it would have to be quick.";
-		mes "^0000FFThree minutes^000000, from the first to the last. The four are about four hundred steps, all the " +
-			"way around. Bring a Wet Blanket, or a friend.";
+		mes "I'd like to see somebody put out ^0000FFall four beacons^000000. They'll light them again, they always do, and " +
+			"that's all right. I just want them looking over their shoulders while they do it.";
+		mes "They come running every time one goes dark. Bring a Wet Blanket, or a friend.";
 		mes "^777777(" + callfunc("F_PowerLine", 63, 67, callfunc("F_MapPower", "a3_fild05", 63, 67)) + ")^000000";
 		next;
 		if (select("I'll do it:Not now") == 2)
 			close;
 		setquest 93062;
-		A3Four = 0;
 		questinfo_refresh;
 		mes "[Harbormaster Oyelaran]";
-		mes "The clock starts with the ^0000FFfirst^000000 one you put out. If one's dark already, light it and put " +
-			"it out again. And if the bird's sitting on one, it'll have to go first.";
+		mes "Any order, any day. If one's dark already, light it and put it out again. And if the bird's sitting on one, " +
+			"it'll have to go first.";
 		close;
 	case 4:
 		mes "[Harbormaster Oyelaran]";
@@ -1203,7 +1189,7 @@ OnInit:
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
 		"checkquest(93058) == 1 && callfunc(\"F_BitCount\", A3Lights) >= 2 || " +
 		"checkquest(93059) == 1 && A3Lampwing >= 1 || checkquest(93060) == 1 && A3Cargo == 7 || " +
-		"checkquest(93062) == 1 && A3Four >= 1 || checkquest(93063) == 1 && A3Buyer == 3";
+		"checkquest(93062) == 1 && A3Four == 15 || checkquest(93063) == 1 && A3Buyer == 3";
 	end;
 }
 

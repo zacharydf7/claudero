@@ -123,12 +123,11 @@ next step. Two of its choices are for good, and the game tells you so before you
 - **Tools of the Trade,** from Bashir in the robbers' camp in the northwest of F1. His crew dropped five tools when they
   ran, and two of them lie under cracks. Your minimap marks them. You get Robber's Fireproof Gloves, and Bashir makes gear
   for you from then on.
-- **Breathing Room,** from the last Sunkeeper in the northwest of F3. Put out 10 Pyre Spirits. The game tells you your
-  count as it changes, and a burst that catches you takes one off. You get 6 Cooling Draughts, and he makes more from then
-  on.
-- **Every Chest a Question,** from the Seneschal, north of the crypts. Find the real chest in all four vaults. If a Mimic
-  bites you, the last one you found doesn't count anymore. It doesn't matter whether you've had your share that day. You
-  get the Gilded Key. As long as it's in your bag, you can hold it to one chest a day to find out what's inside.
+- **Breathing Room,** from the last Sunkeeper in the northwest of F3. Put out 10 Pyre Spirits, and step back
+  when one dies, before it bursts. You get 6 Cooling Draughts, and he makes more from then on.
+- **Every Chest a Question,** from the Seneschal, north of the crypts. Find the real chest in all four vaults. It doesn't
+  matter whether you've had your share that day. You get the Gilded Key. As long as it's in your bag, you can hold it to
+  one chest a day to find out what's inside.
 
 Four chests on the three floors open once for each character.
 

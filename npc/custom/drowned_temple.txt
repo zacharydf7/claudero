@@ -386,8 +386,8 @@ OnInit:
 }
 
 //===== Ring Them Again ======================================
-// Old Marit's quest (93068): the four bells in her order, all within 90 seconds of the first. @bells is how many have
-// rung, and @belltill when it's over.
+// Old Marit's quest (93068): the four bells in her order. A3Rung is how many have rung, and each brings more
+// of the choir than the last.
 a3_dun01,125,160,4	script	Old Marit#tp	4_M_SOULREAPER,{
 	mes "[Old Marit]";
 	switch (checkquest(93068)) {
@@ -410,12 +410,14 @@ a3_dun01,125,160,4	script	Old Marit#tp	4_M_SOULREAPER,{
 		mes "[Old Marit]";
 		mes "East, then west, then the two in the south: ^0000FFthe Nave's east bell^000000, ^0000FFthe west " +
 			"bell^000000, ^0000FFthe Ossuary's^000000, and ^0000FFthe Loft's^000000.";
-		mes "The last has to ring within ^0000FF90 seconds^000000 of the first. I did it in seventy, with a bad knee.";
+		mes "The ^0000FFchoir^000000 won't like it. They come to see who's ringing, and there'll be more of them every " +
+			"time. I had a stick for that.";
 		mes "^777777(The four are on your minimap, and the next one to ring is green.)^000000";
 		close;
 	case 1:
-		if (!A3MaritBells) {
-			mes "East, west, the Ossuary's, the Loft's. Within ^0000FF90 seconds^000000. Don't stop to talk to the choir.";
+		if (A3Rung < 4) {
+			mes "East, west, the Ossuary's, the Loft's. I've counted ^0000FF" + A3Rung + "^000000 of the four. Mind the " +
+				"choir.";
 			callfunc "F_BellMarks";
 			close;
 		}
@@ -436,11 +438,11 @@ a3_dun01,125,160,4	script	Old Marit#tp	4_M_SOULREAPER,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 67 && checkquest(93068) == -1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93068) == 1 && A3MaritBells";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93068) == 1 && A3Rung >= 4";
 	end;
 
 OnPCLoadMapEvent:
-	if (strcharinfo(3) == "a3_dun01" && checkquest(93068) == 1 && !A3MaritBells)
+	if (strcharinfo(3) == "a3_dun01" && checkquest(93068) == 1 && A3Rung < 4)
 		callfunc "F_BellMarks";
 	end;
 }
@@ -452,49 +454,34 @@ function	script	F_BellMarks	{
 	setarray .@x, 174, 60, 45, 165;
 	setarray .@y, 215, 233, 131, 127;
 	for (.@k = 0; .@k < 4; .@k++)
-		viewpoint checkquest(93068) == 1 && !A3MaritBells ? 1 : 2, .@x[.@k], .@y[.@k], 500 + .@k,
-			.@k == @bells ? 0x66DD66 : 0xFFE060;
+		viewpoint checkquest(93068) == 1 && A3Rung < 4 ? 1 : 2, .@x[.@k], .@y[.@k], 500 + .@k,
+			.@k == A3Rung ? 0x66DD66 : 0xFFE060;
 	return;
 }
 
 -	script	MaritBell	-1,{
 	.@k = atoi(charat(strnpcinfo(2), 2));
-	if (checkquest(93068) != 1 || A3MaritBells) {
+	if (checkquest(93068) != 1 || A3Rung >= 4) {
 		dispbottom "The rope is as thick as your arm. It isn't yours to pull.", 0xE0C080;
 		end;
 	}
-	if (.@k != @bells) {
-		dispbottom @bells ? "Not this one. The next one is green on your minimap." :
+	if (.@k != A3Rung) {
+		dispbottom A3Rung ? "Not this one. The next one is green on your minimap." :
 			"Not this one first. Old Marit starts with the Nave's east bell.", 0xFFAA66;
 		callfunc "F_BellMarks";
 		end;
 	}
-	if (!@bells) {
-		@belltill = gettimetick(2) + 90;
-		addtimer 90000, "MaritBell::OnLate";
-	}
-	@bells++;
+	A3Rung++;
 	specialeffect EF_RESURRECTION, AREA, strnpcinfo(3);
 	soundeffect "effect\\ef_angelus.wav", 0;
-	if (@bells == 4) {
-		A3MaritBells = 1;
-		@bells = 0;
-		callfunc "F_BellMarks";
+	if (A3Rung == 4) {
 		questinfo_refresh;
-		dispbottom "Ring Them Again: all four, with " + (@belltill - gettimetick(2)) + " seconds left. Old Marit is at " +
-			"125, 160.", 0x99FF99;
-		end;
-	}
+		dispbottom "Ring Them Again: all four. Old Marit is at 125, 160.", 0x99FF99;
+	} else
+		dispbottom "Ring Them Again: " + A3Rung + " of 4.", 0xE0C080;
 	callfunc "F_BellMarks";
-	dispbottom "Ring Them Again: " + @bells + " of 4. " + (@belltill - gettimetick(2)) + " seconds left.", 0xE0C080;
-	end;
-
-OnLate:
-	if (!@bells)
-		end;
-	@bells = 0;
-	callfunc "F_BellMarks";
-	dispbottom "Ring Them Again: your 90 seconds are up. Start again with the Nave's east bell.", 0xFFAA66;
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	areamonster .@m$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, "--ja--", 31326, 1 + A3Rung;	// Drowned Chorister
 	end;
 }
 a3_dun01,174,215,4	duplicate(MaritBell)	Nave Bell#tb0	31753

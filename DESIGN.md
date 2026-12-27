@@ -592,7 +592,7 @@ to the next, so a new player always knows where to go and never has to look up a
   The Shieldwright's forge in the Old Dig makes the Delver's set (Insect damage), the Foreman's Pick and the Broodplate
   Shield from the den's materials, and sets a worn piece of the set in Swarm Amber, its better version. The Mine Clerk's
   The Last Shift is five tasks: find the lost crew's tags, work out from them the order the crew was lost in, lay the
-  crew and the foreman to rest, light three charges in four minutes and beat the Queen. Two side quests come after its
+  crew and the foreman to rest, set three charges and beat the Queen. Two side quests come after its
   first task: a stolen wedding ring, with a choice of whom to give it back to, and nurses to beat before they heal.
   Every monster has a card of its own, the boss included. The den's monsters also drop Brood Chitin and Lamp Oil, which
   Arrow Crafting turns into Iron and Fire Arrows. Five uniques drop only there: the Soldier's Mandible from the Brood
@@ -728,8 +728,8 @@ to the next, so a new player always knows where to go and never has to look up a
   of them tells the truth, and that always settles which one he is (the script draws until it does). Pointing him out
   leaves him helpless for 8 seconds, taking half as much damage again; a wrong guess hurts everyone nearby and shuffles
   them. Wat Tolley's and Magistrate Thale's Dead to Rights is five tasks: hear three of the hanged, find what's wrong
-  with the court's ledger, walk the condemned's last walk without a tree getting hold of you, beat the Hangman, and give
-  a verdict on the magistrate, who hanged them all on his own word: the rope (Thale's Chain of Office) or reading out
+  with the court's ledger, walk the condemned's last walk past the trees, beat the Hangman, and give a
+  verdict on the magistrate, who hanged them all on his own word: the rope (Thale's Chain of Office) or reading out
   every name (The Names, Read Out). The side quests are Tansy's swing, on the one tree of three that nobody was hanged
   from, and the five exhibits of Barnaby Strix, an owl and counsel for the defense. The Black Hood drops only from the
   Hangman. It has the Gallowsbreaker album set and keeps the misty forest's official music.
@@ -1394,7 +1394,7 @@ to the next, so a new player always knows where to go and never has to look up a
   burst into needles. Flee doesn't stop the beetles, striders or mantises. The Scythe Matriarch, every 10 minutes, cuts along both diagonals, vanishes to strike whoever is farthest
   away, and calls three mantises at half HP. The Canyon Chimera, in the Bone Pit every 22 to 30 minutes, has three
   stages, one for each head: a roar in front, fire in front and a tail behind, and all of it faster. Nix, who's deaf
-  and writes on a slate, has two quests, Quiet Steps (around the ring with 30 kills and no swarm) and Queen of Blades
+  and writes on a slate, has two quests, Quiet Steps (around the ring with 30 kills) and Queen of Blades
   (the Matriarch), and the cull board has a daily one for the Elder. Two caches open once for each character. The Ridge
   Mantis card is the canyon's chase card, and the Canyon Chitterer, Cliff Hornet and Shellback Beetle cards make the
   Canyon Hunter set. The monsters also drop Canyon Spines and Chitin Edges, which Arrow Crafting turns into Sharp Arrows
@@ -1500,9 +1500,9 @@ to the next, so a new player always knows where to go and never has to look up a
   the last coffin, a questioning that ends with a choice (A2Robber: 1 handed over, 2 let go), the Champion and the Shade. It
   leads on to the Sun King's Descent, which is open to everybody either way. The robber's buyer pays in old, wet coins, and
   the boat's name, the Cold Lantern, is only for those who let him go. Broken Formation (92057), Don't Look (92058) and the
-  Cartographer's Charting the Dead (92059) are the side quests. No quest here starts over: counts are kept, and being
-  turned to stone takes two Gorgons off, not all of them. The Patrol Map and the Robber's Lockpick work while they're in the
-  bag.
+  Cartographer's Charting the Dead (92059) are the side quests. No quest here starts over: counts are kept, and a
+  Gorgon that turns somebody to stone only stops counting for them. The Patrol Map and the Robber's Lockpick work while
+  they're in the bag.
 - The Valley has six monsters of its own, each with a card. Obelisk Golems wake up 3 cells away, and a Gorgon's gaze
   turns whoever stays in front of her to stone. The Gorgon and Royal Guard cards are the Valley's chase cards, and the Tomb
   Legionnaire, Bone Archer and Tomb Wraith cards make the Valley Delver set. The monsters also drop Tarnished Legion Badges,
@@ -1538,9 +1538,9 @@ to the next, so a new player always knows where to go and never has to look up a
   dives at half HP. Cinderhorn on F3, every 20 minutes, charges and is then tired and takes 30% more damage, and at half HP
   it makes the south hall's vents twice as fast and calls Pyre Spirits.
 - Tools of the Trade (92061) is Bashir's: dig five tools out (A2Tools, a bit for each), two of them under cracks. Breathing
-  Room (92062) is the last Sunkeeper's: put out 10 Pyre Spirits (A2Breath), and lose one from the count when a burst catches
-  you. Bashir then makes the Sunforged set from Drudge Rivets, Ashen Scales and Royal
-  Resin, and Lava-Walker Boots, the Salamander Muffler and the Wyrmfang Lance from what the two bosses always drop.
+  Room (92062) is the last Sunkeeper's: put out 10 Pyre Spirits (A2Breath), whose bursts hurt. Bashir then
+  makes the Sunforged set from Drudge Rivets, Ashen Scales and Royal Resin, and Lava-Walker Boots, the Salamander Muffler
+  and the Wyrmfang Lance from what the two bosses always drop.
 - The Descent has nine monsters of its own, each with a card, and so has each boss: Forge Drudges, Neutral and slow, are the
   only ones that aren't Fire. The Brand Imp and Magma Colossus cards are the Descent's chase cards, and the Ember Wisp,
   Cinder Scorpion and Furnace Hound cards make the Descent Walker set. The monsters also drop Ember Motes, Ashen Scales,
@@ -1559,9 +1559,9 @@ to the next, so a new player always knows where to go and never has to look up a
   opens after The Robbed Tombs. Vex is dug out or left behind (A2Dug), and the crown is taken or shattered (A2Crown: the
   Whispering Crown, or the Shattered Sunstone and the title Sunbreaker). In Act 3 the Shaman and Captain Saltbones know
   about it, and an unpaid bill in the cove says who wanted it. Act 3 itself opens with The Sun King (90104) as before.
-- Every Chest a Question (92063) is the Seneschal's: the real chest of all four vaults (A2Every, a bit for each), and a
-  Mimic takes back the last. The Gilded Key names one chest a day while it's in the bag. Bashir makes the Sun King's Crown
-  from the Sun-Etched Discs he always drops.
+- Every Chest a Question (92063) is the Seneschal's: the real chest of all four vaults (A2Every, a bit for each). The
+  Gilded Key names one chest a day while it's in the bag. Bashir makes the Sun King's Crown from the Sun-Etched Discs he
+  always drops.
 - The Royal Mummy and Gilded Mimic, with fewer spawns, drop the Sanctum's chase cards. Every monster there has a card of its own, and the Sun Courtier, Gilded Sentinel and Royal Mummy cards
   make the Sun Court set. The Sanctum's monsters also drop Courtly Silk, Gilt Rivets and Royal Resin, which Arrow
   Crafting turns into Sleep Arrows, Silver Arrows and Arrows of Shadow. Besides the Sun King's Crown, four uniques

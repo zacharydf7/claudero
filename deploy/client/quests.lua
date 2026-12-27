@@ -281,7 +281,7 @@ QuestInfoList[91036] = {
 QuestInfoList[91037] = {
 	Title = "The Survey: Let Them Scream",
 	Description = {
-		"Defeat 10 Shriekroots in the root tangle in the south of Spore Hollow, then return to the Mycologist. If you are stunned more than three times, you start over. Let them scream before you step in."
+		"Defeat 10 Shriekroots in the root tangle in the south of Spore Hollow, then return to the Mycologist. Their scream stuns, so let them scream before you step in."
 	},
 	Summary = "Spore Hollow"
 }
@@ -330,7 +330,7 @@ QuestInfoList[91043] = {
 QuestInfoList[91044] = {
 	Title = "Quiet, Please",
 	Description = {
-		"Defeat 20 Shriekroots in the south of Spore Hollow, then return to the Wandering Bard. If you are stunned more than five times, you start over."
+		"Defeat 20 Shriekroots in the south of Spore Hollow, then return to the Wandering Bard. Their scream stuns, so let them scream before you step in."
 	},
 	Summary = "Spore Hollow"
 }
@@ -574,7 +574,7 @@ QuestInfoList[91076] = {
 QuestInfoList[91077] = {
 	Title = "The Last Shift: Fire in the Hole",
 	Description = {
-		"Light the crew's three blasting charges in the Rotwood Den: at the east end of the Old Dig, at the west mouth of the hatchery and in the east tunnel. All three have to be lit within 4 minutes of the first. Then return to the Mine Clerk."
+		"Set the crew's three blasting charges in the Rotwood Den, in any order: at the east end of the Old Dig, at the west mouth of the hatchery and in the east tunnel. What you've set stays set, and they blow together after the last one. Each of the first two brings Brood Soldiers. Then return to the Mine Clerk."
 	},
 	Summary = "Rotwood Den"
 }
@@ -862,7 +862,7 @@ QuestInfoList[91115] = {
 QuestInfoList[91116] = {
 	Title = "Dead to Rights: The Last Walk",
 	Description = {
-		"Talk to Wat Tolley in the Hangman's Grove, and walk from him to the gallows in the north within three minutes, without a Hanging Tree catching you from behind. They only move while you aren't looking at them. Then return to Wat."
+		"Walk from Wat Tolley in the Hangman's Grove to the gallows in the north, straight up the middle. Your minimap marks the next of the four points, and the ones you've passed stay done. The Hanging Trees only move while you aren't looking at them, and hurt you if they catch you from behind. Then return to Wat."
 	},
 	Summary = "Hangman's Grove"
 }
@@ -962,7 +962,7 @@ QuestInfoList[92001] = {
 QuestInfoList[92002] = {
 	Title = "Light the Crypt",
 	Description = {
-		"The Embalmer's dead shun the light. Light all four old braziers in the Embalmer's Crypt within 15 minutes, then return to Brother Halim."
+		"The Embalmer's dead shun the light. Light all four old braziers in the Embalmer's Crypt, then return to Brother Halim. They stay lit, but each one wakes more Crypt Mummies than the last."
 	},
 	Summary = "Embalmer's Crypt"
 }
@@ -1185,7 +1185,7 @@ QuestInfoList[92031] = {
 QuestInfoList[92032] = {
 	Title = "Quiet Steps",
 	Description = {
-		"Nix, a deaf guide in the west of Chittering Canyon, walks past the insects every day and never wakes them. Click the chalk mark in the north, by the way out to the Windswept Wastes, kill 30 monsters on your way around the ring, and click the chalk mark in the south. Your noise must never reach 100. If it does, or if you teleport, leave the canyon or log out, start again. What you kill matters as much as how fast."
+		"Nix, a deaf guide in the west of Chittering Canyon, walks past the insects every day and never wakes them. Click the chalk mark in the north, by the way out to the Windswept Wastes, kill 30 monsters on your way around the ring, and click the chalk mark in the south. If your noise reaches 100, the canyon wakes up and nothing you kill counts until it calms down a minute later. What you kill matters as much as how fast."
 	},
 	Summary = "Chittering Canyon"
 }
@@ -1214,7 +1214,7 @@ QuestInfoList[92035] = {
 QuestInfoList[92036] = {
 	Title = "The Thief Who Talks",
 	Description = {
-		"Wear Masking Musk and walk past ten different Hive Soldiers on the Burrow's second floor, within 4 cells of each. If one of them comes after you, start again. Then go back to Skitter, west of the fungus. If you run out of Musk, ask Skitter for more."
+		"Wear Masking Musk and walk past ten different Hive Soldiers on the Burrow's second floor, within 4 cells of each. One that's after you doesn't count until it has lost you. Then go back to Skitter, west of the fungus. If you run out of Musk, ask Skitter for more."
 	},
 	Summary = "The Burrow"
 }
@@ -1328,7 +1328,7 @@ QuestInfoList[92051] = {
 QuestInfoList[92052] = {
 	Title = "Which Water?",
 	Description = {
-		"Stand in five of the oasis's real pools for Trademistress Ayla. A real pool glints every few seconds, and a false one doesn't. Step in a false one, and you lose a real one you've already found. Which ones are false changes every 10 minutes. The pools are marked, and you keep your count if you leave."
+		"Stand in five of the oasis's real pools for Trademistress Ayla. A real pool glints every few seconds. A false one doesn't: it drains your SP, and a monster lives in it. Which ones are false changes every 10 minutes. The pools are marked, and you keep your count if you leave."
 	},
 	Summary = "Mirage Oasis"
 }
@@ -1372,7 +1372,7 @@ QuestInfoList[92057] = {
 QuestInfoList[92058] = {
 	Title = "Don't Look",
 	Description = {
-		"Defeat 10 Gorgons in the middle of the valley, which your minimap marks, for Inspector Farrow. Every time one of them turns you to stone, you lose two from your count. When her eyes glow you have two seconds to get behind her. The count stays when you leave or fall."
+		"Defeat 10 Gorgons in the middle of the valley, which your minimap marks, for Inspector Farrow. One that turns you to stone doesn't count. When her eyes glow you have two seconds to get behind her. The count stays when you leave or fall."
 	},
 	Summary = "Valley of Kings"
 }
@@ -1404,7 +1404,7 @@ QuestInfoList[92061] = {
 QuestInfoList[92062] = {
 	Title = "Breathing Room",
 	Description = {
-		"The last Sunkeeper wants quiet. Put out 10 Pyre Spirits on the third floor of the Sun King's Descent. They're in the two halls of vents in the east, which your minimap marks. A Pyre Spirit bursts half a second after it dies. If you're within 2 cells of it, the burst catches you and takes one off your count. Your party's kills on the map count too."
+		"The last Sunkeeper wants quiet. Put out 10 Pyre Spirits on the third floor of the Sun King's Descent. They're in the two halls of vents in the east, which your minimap marks. A Pyre Spirit bursts half a second after it dies. If you're within 2 cells of it, the burst hurts you. Your party's kills on the map count too."
 	},
 	Summary = "Sun King's Descent F3"
 }
@@ -1413,7 +1413,7 @@ QuestInfoList[92062] = {
 QuestInfoList[92063] = {
 	Title = "Every Chest a Question",
 	Description = {
-		"The Seneschal wants to see you tell a gift from a mouth. Open the king's gift in all four vaults of the Sanctum, which your minimap marks. In each vault one of the five chests holds the gift, two are Mimics and two are empty. A Mimic's lid breathes every few seconds. If one bites you, the last gift you found doesn't count anymore. A vault counts even if you've already had today's gift from it. Then go back to him."
+		"The Seneschal wants to see you tell a gift from a mouth. Open the king's gift in all four vaults of the Sanctum, which your minimap marks. In each vault one of the five chests holds the gift, two are Mimics and two are empty. A Mimic's lid breathes every few seconds. A vault counts even if you've already had today's gift from it. Then go back to him."
 	},
 	Summary = "Sun King's Sanctum"
 }
@@ -1572,7 +1572,7 @@ QuestInfoList[93014] = {
 QuestInfoList[93015] = {
 	Title = "The Last Ferry: The Blind Pilot",
 	Description = {
-		"Hesper's pilot, Blind Tobiah (60, 39), is lost in the Coral Sanctum, near its front steps. The Sunken Stair in the middle of the Rotmire Mangrove leads there, once you have finished The Sanctum Bells for Aldous. Ring the four bells in the right order within 5 minutes, so that he hears the way out, then talk to him. The bells are Slumber (80, 150), Calling (130, 104), Clear (206, 140) and Quick (180, 238). Their order changes: the Tide Oracles around them sometimes hum part of it when they die, and clicking any bell shows what you have heard."
+		"Hesper's pilot, Blind Tobiah (60, 39), is lost in the Coral Sanctum, near its front steps. The Sunken Stair in the middle of the Rotmire Mangrove leads there, once you have finished The Sanctum Bells for Aldous. Ring the four bells in the right order, so that he hears the way out, then talk to him. Each right one still counts after a wrong one. The bells are Slumber (80, 150), Calling (130, 104), Clear (206, 140) and Quick (180, 238). Their order changes: the Tide Oracles around them sometimes hum part of it when they die, and clicking any bell shows what you have heard."
 	},
 	Summary = "The Coral Sanctum"
 }
@@ -1846,7 +1846,7 @@ QuestInfoList[93048] = {
 QuestInfoList[93049] = {
 	Title = "Leave the Eggs",
 	Description = {
-		"Walk through the Brood Chamber from the first mark on your minimap (210, 246) to the second (114, 264) without an egg sac breaking near you. If one does, or if you teleport, start again at the first mark. Then return to Squire Dalla (252, 247)."
+		"Walk through the Brood Chamber from mark to mark, from (210, 246) to (114, 264), without an egg sac breaking near you. Your minimap shows the next mark. If a sac breaks, or if you teleport, go back to the last mark you reached and walk on from there. Then return to Squire Dalla (252, 247)."
 	},
 	Summary = "Spider Grotto"
 }
@@ -1951,7 +1951,7 @@ QuestInfoList[93061] = {
 QuestInfoList[93062] = {
 	Title = "Four in the Dark",
 	Description = {
-		"Get all four false beacons on the Wreckers' Coast dark at the same time, within three minutes of putting out the first one. The way around all four is about 400 steps. If one is already dark, light it and put it out again. If the Lampwing is sitting over one, kill it first. The count shows on your screen.",
+		"Put out all four false beacons on the Wreckers' Coast, in any order. Each time, three Wrecker Cutthroats come to light it again. A beacon you've put out still counts when it burns again. If one is already dark when you get there, light it and put it out again. If the Lampwing is sitting over one, kill it first.",
 		"Then return to Harbormaster Oyelaran (200, 185)."
 	},
 	Summary = "Wreckers' Coast"
@@ -2015,7 +2015,7 @@ QuestInfoList[93068] = {
 	Description = {
 		"Ring the four bells on the first floor of the Drowned Temple in Old Marit's order:",
 		"- The Nave's east bell, the west bell, the Ossuary's, and the Loft's.",
-		"The last has to ring within 90 seconds of the first. They're on your minimap, and the next one is green. Then return to Old Marit (125, 160)."
+		"They're on your minimap, and the next one is green. Each brings more Drowned Choristers than the last. Then return to Old Marit (125, 160)."
 	},
 	Summary = "Drowned Temple"
 }
@@ -2180,7 +2180,7 @@ QuestInfoList[94013] = {
 QuestInfoList[94014] = {
 	Title = "Six Fires",
 	Description = {
-		"Bettony, in the northwest of the Wakeful Heath, wants the six pyres lit from the one flame. Light a torch at her fire and click all six pyres within 3 minutes. If the torch burns out or you die, light another. Then return to her."
+		"Bettony, in the northwest of the Wakeful Heath, wants the six pyres lit from the one flame. Light a torch at her fire and click all six pyres. The torch burns for 3 minutes. If it goes out, light it again at her fire or at any pyre you've lit. Those stay lit. Then return to her."
 	},
 	Summary = "Wakeful Heath"
 }

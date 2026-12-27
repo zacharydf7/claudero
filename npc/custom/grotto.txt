@@ -18,9 +18,9 @@ OnInit:
 	// when ($@AllyTill[])
 	setarray .Kind$, "swordsman", "archer", "priest";
 	.PriestHeals = 4;
-	// Leave the Eggs: its two ends
-	setarray $@EggWalkX, 210, 114;
-	setarray $@EggWalkY, 246, 264;
+	// Leave the Eggs: its marks, from one end of the Brood Chamber to the other
+	setarray $@EggWalkX, 210, 186, 162, 138, 114;
+	setarray $@EggWalkY, 246, 249, 249, 256, 264;
 	.HornetWakes = 5;
 	.HornetDash = 3;
 	// Venomhide
@@ -243,32 +243,29 @@ S_Buzz:
 	return;
 
 // S_Eggs <x>, <y>: a second of Leave the Eggs (93049) for the attached player: from one end of the Brood Chamber to the
-// other on foot, without a sac breaking near them (F_GrottoKill). A3EggWalk is 1 on the way and 2 once they've done it.
+// other on foot, mark by mark, without a sac breaking near them (F_GrottoKill). A3EggMarks is how many of the
+// five they've reached. @eggleg says they're on the way to the next one: a broken sac, a wing or logging out ends that,
+// and it starts again at the last mark they reached.
 S_Eggs:
-	if (A3EggWalk == 2)
+	if (A3EggMarks >= 5)
 		return;
 	.@step = @eggx ? distance(getarg(0), getarg(1), @eggx, @eggy) : 0;
 	@eggx = getarg(0);
 	@eggy = getarg(1);
-	if (!A3EggWalk) {
-		if (distance(getarg(0), getarg(1), $@EggWalkX[0], $@EggWalkY[0]) > 2)
-			return;
-		A3EggWalk = 1;
-		dispbottom "Leave the Eggs: from here to the mark at the far end, on foot. Don't break a single one.", 0xC8D0A0;
+	if (@eggleg && .@step > 20)
+		callfunc "F_EggsAgain", "on foot, she said.";
+	.@mark = callfunc("F_EggMark");
+	if (distance(getarg(0), getarg(1), $@EggWalkX[.@mark], $@EggWalkY[.@mark]) > 3)
+		return;
+	A3EggMarks = .@mark + 1;
+	@eggleg = true;
+	if (A3EggMarks < 5) {
+		dispbottom A3EggMarks == 1 ? "Leave the Eggs: from mark to mark to the far end, on foot. Don't break a single one." :
+			"Leave the Eggs: mark " + A3EggMarks + " of 5. On to the next one.", 0xC8D0A0;
 		callfunc "F_GrottoMarks";
 		return;
 	}
-	if (.@step > 20) {
-		A3EggWalk = 0;
-		dispbottom "Leave the Eggs: on foot, she said. Start again at the first mark.", 0xC8D0A0;
-		callfunc "F_GrottoMarks";
-		return;
-	}
-	if (distance(getarg(0), getarg(1), $@EggWalkX[1], $@EggWalkY[1]) > 2)
-		return;
-	A3EggWalk = 2;
-	dispbottom "Leave the Eggs: you're through, and nothing has hatched. Tell Squire Dalla. You can breathe out.",
-		0xC8D0A0;
+	dispbottom "Leave the Eggs: you're through. Tell Squire Dalla. You can breathe out.", 0xC8D0A0;
 	callfunc "F_GrottoMarks";
 	questinfo_refresh;
 	return;
@@ -711,11 +708,8 @@ function	script	F_GrottoKill	{
 		.@n = getareaunits(BL_PC, "a3_nest", .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@near);
 		for (.@i = 0; .@i < .@n; .@i++) {
 			attachrid .@near[.@i];
-			if (checkquest(93049) != 1 || A3EggWalk != 1)
-				continue;
-			A3EggWalk = 0;
-			dispbottom "Leave the Eggs: that was an egg. Start again at the first mark.", 0xC8D0A0;
-			callfunc "F_GrottoMarks";
+			if (checkquest(93049) == 1 && @eggleg && A3EggMarks < 5)
+				callfunc "F_EggsAgain", "that was an egg.";
 		}
 		return;
 	case 31734:
@@ -778,9 +772,25 @@ function	script	F_GrottoMarks	{
 		viewpoint .@dig && !(A3Dig & 1 << .@k) ? 1 : 2, $@DigX[.@k], $@DigY[.@k], 392 + .@k, 0xFFCC44;
 	viewpoint .@dig && !(A3Dig & 8) ? 1 : 2, 256, 131, 395, 0xFF8844;
 	viewpoint checkquest(93047) == 1 && !A3Nest ? 1 : 2, 242, 236, 396, 0xFF8844;
-	.@eggs = checkquest(93049) == 1;
-	for (.@k = 0; .@k < 2; .@k++)
-		viewpoint .@eggs && A3EggWalk == .@k ? 1 : 2, $@EggWalkX[.@k], $@EggWalkY[.@k], 397 + .@k, 0xFFCC44;
+	.@mark = checkquest(93049) == 1 && A3EggMarks < 5 ? callfunc("F_EggMark") : -1;
+	for (.@k = 0; .@k < 5; .@k++)
+		viewpoint .@k == .@mark ? 1 : 2, $@EggWalkX[.@k], $@EggWalkY[.@k], 397 + .@k, 0xFFCC44;
+	return;
+}
+
+// F_EggMark: the mark of Leave the Eggs the attached player has to go to, from 0: the next one, or the last one they
+// reached while they aren't on the way (@eggleg).
+function	script	F_EggMark	{
+	if (@eggleg || !A3EggMarks)
+		return A3EggMarks;
+	return A3EggMarks - 1;
+}
+
+// F_EggsAgain "<why>": the attached player has to walk the way from the last mark again.
+function	script	F_EggsAgain	{
+	@eggleg = false;
+	dispbottom "Leave the Eggs: " + getarg(0) + " Go back to the last mark and try that bit again.", 0xC8D0A0;
+	callfunc "F_GrottoMarks";
 	return;
 }
 
@@ -934,7 +944,7 @@ a3_nest,230,268,4	duplicate(GrottoCache)	Silk-Bound Chest#gn1	4_WOODBOX
 //===== Squire Dalla ========================================
 // Into the Nest, the second half of Cut Loose: The Living Larder (93045, A3Larder, how many captives have lived through
 // their minute), Why the Spiders Rose (93046, A3Dig) and The Grandweaver (93047, A3Nest). It takes no first half
-// (webwood.txt): whoever comes without it hears it in short. Leave the Eggs (93049, A3EggWalk).
+// (webwood.txt): whoever comes without it hears it in short. Leave the Eggs (93049, A3EggMarks).
 a3_nest,252,247,3	script	Squire Dalla#gn	4_F_JOB_KNIGHT,{
 	mes "[Squire Dalla]";
 	.@larder = checkquest(93045);
@@ -967,12 +977,13 @@ a3_nest,252,247,3	script	Squire Dalla#gn	4_F_JOB_KNIGHT,{
 		mes "I think I'll stay a while. Somebody has to tell people about the eggs.";
 		close;
 	}
-	if (.@eggs == 1 && A3EggWalk == 2) {
+	if (.@eggs == 1 && A3EggMarks >= 5) {
 		callfunc "F_SideDone", 93049, "#GrottoLegacy", 2, 100, "Leave the Eggs";
 		callfunc "F_GetUnique", 61678;	// Dalla's Silk Cloak
 		getexp 100000, 80000;
 		questinfo_refresh;
-		mes "Not one? Not even a ^0000FFcrack^000000? I counted to four hundred, and nothing screamed.";
+		mes "All the way ^0000FFacross^000000? I counted to four hundred, and then I stopped counting. So a person can do " +
+			"it. I can tell people that now.";
 		next;
 		mes "[Squire Dalla]";
 		mes "I made this out of what I scraped off my boots. It's very light. You could walk past anything in it, as " +
@@ -1077,12 +1088,11 @@ a3_nest,252,247,3	script	Squire Dalla#gn	4_F_JOB_KNIGHT,{
 		if (select("I'll walk it:Not now") == 2)
 			close;
 		setquest 93049;
-		A3EggWalk = 0;
 		callfunc "F_GrottoMarks";
 		questinfo_refresh;
 		mes "[Squire Dalla]";
-		mes "The start's on your map. On ^0000FFfoot^000000, please. If one breaks anywhere near you, go back and " +
-			"start again. It doesn't matter who broke it. They won't ask, either.";
+		mes "The start's on your map. On ^0000FFfoot^000000, please. If one breaks anywhere near you, go back to " +
+			"the last mark and walk that bit again. It doesn't matter who broke it. They won't ask, either.";
 		close;
 	case 4:
 		mes "[Squire Dalla]";
@@ -1098,7 +1108,7 @@ OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 62 && (checkquest(93045) == -1 || checkquest(93049) == -1)";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
 		"checkquest(93045) == 1 && A3Larder >= 4 || checkquest(93046) == 1 && A3Dig == 15 || " +
-		"checkquest(93047) == 1 && A3Nest == 1 || checkquest(93049) == 1 && A3EggWalk >= 2";
+		"checkquest(93047) == 1 && A3Nest == 1 || checkquest(93049) == 1 && A3EggMarks >= 5";
 	end;
 }
 

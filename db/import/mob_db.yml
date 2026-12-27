@@ -6399,6 +6399,8 @@ Body:
     ClientAttackMotion: 288
     DamageMotion: 480
     Ai: 04
+    Modes:
+      Aggressive: false
     Drops:
       - Item: Pumpkin_Bucket
         Rate: 2000

@@ -57,8 +57,8 @@ one after the other. Beside it is the safe place to stand.
 
 ## Quests
 
-- **Quiet Steps:** Nix, in the west, wants you to walk the ring from north to south with 30 kills and never wake the
-  swarm.
+- **Quiet Steps:** Nix, in the west, wants you to walk the ring from north to south with 30 kills. If you wake the
+  swarm, your kills don't count until it calms down a minute later.
 - **Queen of Blades:** Nix wants the Scythe Matriarch dead, and three Scythe Shards from her or the Ridge Mantises.
   The reward is the Matriarch's Scythe, a unique two-handed sword.
 - **Canyon Cull:** 40 Canyon Chitterers and the Chirring Elder, once a day, for 3 Sun Coins. The board is in the south.

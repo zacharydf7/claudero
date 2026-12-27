@@ -356,14 +356,13 @@ OnPCLoadMapEvent:
 		@sporehollow = true;
 		addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
 	}
-// OnWatch: while one of the attached player's quests counts ailments, looks at them four times a second, since a
-// scream's stun can be that short. The map's loading and the quests' NPCs start it.
+// OnWatch: while one of the attached player's quests counts ailments, looks at them four times a second. The map's
+// loading and the quests' NPCs start it.
 OnWatch:
 	if (@hollowwatch)
 		end;
 	@hollowwatch = true;
-	while (strcharinfo(3) == .Map$ && (checkquest(91036) == 1 || checkquest(91037) == 1 || checkquest(91044) == 1
-		|| checkquest(91045) == 1)) {
+	while (strcharinfo(3) == .Map$ && (checkquest(91036) == 1 || checkquest(91045) == 1)) {
 		.@poison = getstatus(SC_POISON);
 		if (.@poisoned && !.@poison && Hp && checkquest(91036) == 1 && A1Cures < 3) {
 			A1Cures++;
@@ -371,12 +370,6 @@ OnWatch:
 			dispbottom "The poison's gone. " + A1Cures + " of 3 for the Mycologist.", 0x66DDBB;
 		}
 		.@poisoned = .@poison;
-		.@stun = getstatus(SC_STUN);
-		if (.@stun && !.@stunned) {
-			callsub S_Stunned, 91037, 3, "A1Stuns";
-			callsub S_Stunned, 91044, 5, "A1Hush";
-		}
-		.@stunned = .@stun;
 		if (checkquest(91045) == 1 && A1Dream == 1 && getstatus(SC_SLEEP)) {
 			A1Dream = 2;
 			questinfo_refresh;
@@ -388,24 +381,6 @@ OnWatch:
 	}
 	@hollowwatch = false;
 	end;
-
-// S_Stunned <quest>, <stuns allowed>, "<counter>": the attached player was stunned. If that quest is on, it counts, and
-// past the number allowed the quest's hunt starts over.
-S_Stunned:
-	if (checkquest(getarg(0)) != 1)
-		return;
-	if (checkquest(getarg(0), HUNTING) == 2)
-		return;
-	.@count = getd(getarg(2)) + 1;
-	if (.@count > getarg(1)) {
-		.@count = 0;
-		erasequest getarg(0);
-		setquest getarg(0);
-		dispbottom "Stunned once too often! Your Shriekroot count starts over.", 0xFFAA66;
-	} else
-		dispbottom "Stunned: " + .@count + " of the " + getarg(1) + " you can afford.", 0xFFAA66;
-	setd getarg(2), .@count;
-	return;
 
 // S_Dream: the Sleepy Hermit's dream, for Sweet Dreams.
 S_Dream:
@@ -826,7 +801,7 @@ OnInit:
 		"Next, the rotting logs. Rot Roaches bite, and the bite is poison. Beat 15 of them, and throw off the poison three "
 			+ "times while you're at it. Green Herbs help.",
 		"Now something that doesn't move. A Shriekroot screams when you come within three paces, then needs ten seconds to "
-			+ "breathe in again. Beat 10, and don't get stunned more than three times.",
+			+ "breathe in again. Beat 10. The scream stuns, so let them get it over with before you step in.",
 		"The spring in the middle of the hollow is full of Pearl Snails. Their shells turn a sword like a wall, but magic "
 			+ "goes right through. Beat 5.",
 		"The bats in the west are Dark, the first thing in these woods that is. Holy hurts them most. Bring me 10 Bat "
@@ -1039,7 +1014,7 @@ OnInit:
 	end;
 }
 
-// Quiet, Please. A1Hush counts the stuns (SporeHollow's S_Stunned).
+// Quiet, Please
 a1_fild02,222,138,4	script	Wandering Bard#sh	1_M_BARD,{
 	mes "[Wandering Bard]";
 	if (checkquest(91044) == -1 && !callfunc("F_HollowSide")) {
@@ -1049,22 +1024,19 @@ a1_fild02,222,138,4	script	Wandering Bard#sh	1_M_BARD,{
 	switch (checkquest(91044)) {
 	case -1:
 		mes "I came here for the quiet. The QUIET! Every time I reach the high note, a Shriekroot joins in. And it's flat.";
-		mes "Beat 20 of them for me, and mind the screaming. More than five stuns and you'll have forgotten how " +
-			"many you've done.";
+		mes "Beat 20 of them for me, and mind the screaming. It goes right through your head, and then you just stand " +
+			"there.";
 		mes "^777777(" + callfunc("F_PowerLine", 14, 18) + ")^000000";
 		next;
 		if (select("I'll quiet them down:Not now") == 2)
 			close;
-		A1Hush = 0;
 		setquest 91044;
 		mes "[Wandering Bard]";
 		mes "Let them scream first, then step in. It's all in the timing. Everything is.";
-		close2;
-		doevent "SporeHollow::OnWatch";	// keeps the player attached
-		end;
+		close;
 	case 1:
 		if (checkquest(91044, HUNTING) != 2) {
-			mes "Still flat. 20 Shriekroots, please, and no more than five stuns. You've had " + A1Hush + ".";
+			mes "Still flat. 20 Shriekroots, please. I can hear every one you've missed.";
 			close;
 		}
 		callfunc "F_SideDone", 91044, "#HollowLegacy", 8, 100, "Quiet, Please";

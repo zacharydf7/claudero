@@ -942,26 +942,21 @@ S_Oil:
 
 //===== Light the Crypt
 // S_Lamps <state of 92002>: four braziers around the crypt, each lit once (bits 0 to 3 of A2Lamps, the number after
-// each brazier's #). All four must burn within .Time seconds of the first (A2LampsEnd), or the lit ones go out.
-// Lighting one wakes three Crypt Mummies around it.
+// each brazier's #). Lighting one wakes Crypt Mummies around it, three for the first and one more each time.
 S_Lamps:
 	mes "[Brother Halim]";
 	if (getarg(0) == -1) {
 		mes "This crypt had four great braziers once, and while they burned, the dead stayed in their wraps. The " +
 			"Embalmer let them go cold. He says the heat's bad for the linen.";
-		mes "Light them again, all four, before the first burns out. A quarter of an hour, no more. The dead won't " +
-			"like it.";
+		mes "Light them again, all four. The dead won't like it, and with every one you light, more of them will get " +
+			"up to say so.";
 		next;
 		if (select("I'll light them:Not now") == 2)
 			close;
 		setquest 92002;
 		questinfo_refresh;
 		mes "[Brother Halim]";
-		mes "They stand in the far corners of the crypt. Be quick once you start.";
-		close;
-	}
-	if (A2Lamps != 15 && A2Lamps && gettimetick(2) > A2LampsEnd) {
-		mes "The braziers you lit have burned out. You'll have to light all four again, and be quicker.";
+		mes "They stand in the far corners of the crypt. What you've lit stays lit, so rest in between if you have to.";
 		close;
 	}
 	if (A2Lamps != 15) {
@@ -1041,12 +1036,6 @@ OnInit:
 		mes "A great iron brazier, cold and full of old ash.";
 		close;
 	}
-	if (A2Lamps != 15 && A2Lamps && gettimetick(2) > A2LampsEnd) {
-		A2Lamps = 0;
-		questinfo_refresh;
-		mes "The braziers you lit have burned out. You'll have to start again.";
-		next;
-	}
 	if (A2Lamps & 1 << .@bit) {
 		mes "The brazier burns bright.";
 		close;
@@ -1055,8 +1044,6 @@ OnInit:
 	next;
 	if (select("Light it:Leave it") == 2)
 		close;
-	if (!A2Lamps)
-		A2LampsEnd = gettimetick(2) + .Time;
 	A2Lamps |= 1 << .@bit;
 	questinfo_refresh;
 	close2;
@@ -1064,26 +1051,21 @@ OnInit:
 	if (.@lit == 4) {
 		dispbottom "All four braziers burn. Return to Brother Halim.";
 	} else {
-		.@left = (A2LampsEnd - gettimetick(2) + 59) / 60;
-		dispbottom "Braziers lit: " + .@lit + " of 4, with " + .@left + " minute" + (.@left == 1 ? "" : "s") +
-			" left.";
+		dispbottom "Braziers lit: " + .@lit + " of 4.";
 		dispbottom "Still unlit: " + callfunc("F_PiecesLeft", 92002) + ".";
 	}
 	getmapxy(.@map$, .@x, .@y, BL_NPC);
-	areamonster .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", 31074, 3;	// Crypt Mummy
+	areamonster .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", 31074, 2 + .@lit;	// Crypt Mummy
 	end;
 
 OnInit:
-	// A mark over each brazier still to light, and over all of them once the lit ones burn out (the template
-	// itself has no place on a map).
+	// A mark over each brazier still to light (the template itself has no place on a map)
 	if (strnpcinfo(2) != "")
-		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92002) == 1 && (!(A2Lamps & " + (1 << atoi(strnpcinfo(2)))
-			+ ") || A2Lamps != 15 && gettimetick(2) > A2LampsEnd)";
-	.Time = 900;
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92002) == 1 && !(A2Lamps & " + (1 << atoi(strnpcinfo(2))) + ")";
 	end;
 }
 
-// They stand among the dead on purpose: lighting them is meant to be a race.
+// They stand among the dead on purpose: lighting them is meant to be a fight.
 a2_crypt,40,61,4	duplicate(CryptBrazier)	Crypt Brazier#0	4_ENERGY_RED
 a2_crypt,200,42,4	duplicate(CryptBrazier)	Crypt Brazier#1	4_ENERGY_RED
 a2_crypt,40,209,4	duplicate(CryptBrazier)	Crypt Brazier#2	4_ENERGY_RED

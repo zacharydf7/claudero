@@ -125,10 +125,6 @@ S_Grip:
 		specialeffect2 EF_BASH;
 		percentheal -.GripHurts, 0;
 		dispbottom "A rope drops over your head from behind, and pulls. Turn around!", 0xFFAA66;
-		if (@grovewalk) {
-			@grovewalk = 0;
-			dispbottom "One of them caught you. Go back to Wat and walk it again.", 0xFFAA66;
-		}
 	}
 	detachrid;
 	return;
@@ -370,9 +366,8 @@ OnInit:
 //===== Dead to Rights =======================================
 // Five tasks. Magistrate Thale sends players to hear the three loudest of the hanged (91114, A1Hanged has a bit for
 // each) and to read his ledger (91115, A1Witness once they've seen what's wrong with it). Then Wat Tolley, one of the
-// three, has them walk the condemned's last walk without a tree catching them (91116, A1Walked) and beat the Hangman
-// (91117), and leaves the magistrate to them (91118). A1Verdict keeps what they did with him: 1 for the rope, 2 for
-// reading out the names.
+// three, has them walk the condemned's last walk (91116, A1Walked) and beat the Hangman (91117), and leaves the
+// magistrate to them (91118). A1Verdict keeps what they did with him: 1 for the rope, 2 for reading out the names.
 a1_fild09,222,188,4	script	Magistrate Thale	4_M_NFDEADMAN2,{
 	mes "[Magistrate Thale]";
 	if (checkquest(91118) == 2) {
@@ -592,18 +587,7 @@ a1_fild09,156,212,4	script	Wat Tolley	4_M_DIEMAN,{
 			mes .Hint$[.@k];
 			close;
 		}
-		if (.@k == 1 && !A1Walked) {
-			mes .Hint$[1];
-			next;
-			if (select("I'm ready to walk:Not yet") == 2)
-				close;
-			mes "[Wat Tolley]";
-			mes "Go on, then. I'll keep count. You've got three minutes. We only ever got the one.";
-			close2;
-			callfunc "F_LastWalk", 0;
-			end;
-		}
-		if (.@k == 2 && checkquest(91117, HUNTING) != 2 || .@k == 3) {
+		if (.@k == 1 && A1Walked < 4 || .@k == 2 && checkquest(91117, HUNTING) != 2 || .@k == 3) {
 			mes .Hint$[.@k];
 			close;
 		}
@@ -638,8 +622,8 @@ OnInit:
 		"That leaves the one who wrote it all down. He's standing in the middle of the village like he always did, " +
 			"waiting to be told he's right. I won't tell you what to do with him. Nobody asked me what I'd do with me.";
 	setarray .Hint$[1], "They only move when you're not looking. If you hear one behind you, turn around. If one " +
-			"gets hold of you, come back here and we'll start again. No wings and no shortcuts, they don't count " +
-			"those.",
+			"gets hold of you, shake it off and keep walking. Straight up the middle, mind. No wings and no " +
+			"shortcuts, they don't count those.",
 		"He won't come for nothing. The gallows want dressing, rope and cloth, like it's a proper day out. He'll " +
 			"hide in a row of hoods when it's going badly for him. Only one of the three ever tells the truth. Use " +
 			"your head. It's still on.",
@@ -649,40 +633,29 @@ OnInit:
 	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91114) == 1 && !(A1Hanged & 4)";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91115) == 1 && A1Witness";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91115) == 2 && checkquest(91116) == -1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91116) == 1 && A1Walked";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91116) == 1 && A1Walked >= 4";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91116) == 2 && checkquest(91117) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91117) == 1 && checkquest(91117, HUNTING) == 2";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91117) == 2 && checkquest(91118) == -1";
 	end;
 }
 
-// F_LastWalk <point>: the attached player is at a point of the last walk, 0 where it starts and 4 at the gallows. They
-// count in order, so nobody can fly over it. @grovewalk is the next point plus 10 times when the walk has to be over,
-// and 0 once a tree has caught them (GroveWatch).
+// F_LastWalk <point>: the attached player is at a point of the last walk, from 1 to 4, which is the gallows. They count
+// in order, so nobody can fly over it, and A1Walked keeps the last one passed.
 function	script	F_LastWalk	{
-	if (!getarg(0)) {
-		@grovewalk = (gettimetick(2) + 180) * 10 + 1;
-		dispbottom "Walk to the gallows in the north. Don't let the trees catch you from behind.", 0xBBAACC;
+	if (checkquest(91116) != 1 || A1Walked >= 4)
 		return;
-	}
-	if (@grovewalk % 10 != getarg(0)) {
-		if (getarg(0) == 4 && @grovewalk)
+	if (getarg(0) != A1Walked + 1) {
+		if (getarg(0) == 4)
 			dispbottom "You came around the side. It only counts up the middle, past the trees.", 0xFFAA66;
 		return;
 	}
-	if (gettimetick(2) >= @grovewalk / 10) {
-		@grovewalk = 0;
-		dispbottom "You've taken too long. Wat has lost count.", 0xFFAA66;
-		return;
-	}
-	@grovewalk++;
-	if (getarg(0) < 4) {
-		dispbottom "The trees on both sides lean in to look at you.", 0xBBAACC;
-		return;
-	}
-	@grovewalk = 0;
-	A1Walked = true;
+	A1Walked++;
 	questinfo_refresh;
+	if (A1Walked < 4) {
+		dispbottom "The trees on both sides lean in to look at you. " + A1Walked + " of 4.", 0xBBAACC;
+		return;
+	}
 	specialeffect2 EF_BLESSING;
 	dispbottom "You stand where they all stood. Behind you, every tree on the Walk is looking at its roots.", 0xBBAACC;
 	return;
@@ -699,7 +672,7 @@ OnInit:
 	// Only the next point is marked.
 	if (strnpcinfo(2) != "")
 		questinfo QTYPE_CLICKME, QMARK_PURPLE,
-			"@grovewalk % 10 == " + charat(strnpcinfo(2), 2) + " && gettimetick(2) < @grovewalk / 10";
+			"checkquest(91116) == 1 && A1Walked + 1 == " + charat(strnpcinfo(2), 2);
 	end;
 }
 a1_fild09,165,234,0	duplicate(LastWalk)	#gw1	HIDDEN_WARP_NPC,45,2

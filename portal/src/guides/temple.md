@@ -65,8 +65,8 @@ When it has fallen, the **High Font** next to it runs for 5 minutes. Drink from 
 
 **Old Marit** is on the first floor, at 125,160.
 
-- **Ring Them Again:** ring the four bells in her order, the last within 90 seconds of the first. They're on your minimap. You
-  get **Marit's Handbell** and 100 Legacy XP. With it on, your Clear Notes last twice as long.
+- **Ring Them Again:** ring the four bells in her order. They're on your minimap, and each brings more Drowned Choristers
+  than the last. You get **Marit's Handbell** and 100 Legacy XP. With it on, your Clear Notes last twice as long.
 
 **Sister Maren** is by the stairs on the second floor, at 138,175.
 

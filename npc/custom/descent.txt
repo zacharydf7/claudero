@@ -438,9 +438,6 @@ OnPyre:
 			continue;
 		callfunc "F_Heat", .@aids[.@i], .PyreHurt, "The Pyre Spirit bursts, and you're right beside it. Step back " +
 			"when it dies.";
-		attachrid .@aids[.@i];
-		callfunc "F_PyreCount", -1;
-		detachrid;
 	}
 	end;
 
@@ -603,7 +600,7 @@ function	script	F_DescentKill	{
 		copyarray .@aids, getarg(4), getarg(5);
 		for (.@i = 0; .@i < getarg(5); .@i++) {
 			attachrid .@aids[.@i];
-			callfunc "F_PyreCount", 1;
+			callfunc "F_PyreCount";
 		}
 		set getvariableofnpc(.PyreAt, "Descent"), .@at;
 		donpcevent "Descent::OnPyre";
@@ -619,14 +616,13 @@ function	script	F_PyreMarks	{
 	return;
 }
 
-// F_PyreCount <change>: Breathing Room's count (A2Breath, up to 10) for the attached player, shown as it changes. Being
-// caught in a burst takes one off, until it's 10.
+// F_PyreCount: one more for Breathing Room's count (A2Breath, up to 10) of the attached player, shown as it changes.
 function	script	F_PyreCount	{
-	if (checkquest(92062) != 1 || A2Breath >= 10 || (getarg(0) < 0 && !A2Breath))
+	if (checkquest(92062) != 1 || A2Breath >= 10)
 		return;
-	A2Breath += getarg(0);
-	dispbottom "Pyre Spirits: " + A2Breath + " of 10" + (getarg(0) < 0 ? ". That burst caught you, so one's off." :
-		(A2Breath == 10 ? ". The last Sunkeeper will want to hear it." : ".")), 0xE8D090;
+	A2Breath++;
+	dispbottom "Pyre Spirits: " + A2Breath + " of 10." + (A2Breath == 10 ? " The last Sunkeeper will want to hear it." :
+		""), 0xE8D090;
 	questinfo_refresh;
 	if (A2Breath == 10)
 		callfunc "F_PyreMarks";
@@ -794,8 +790,8 @@ a2_dun03,88,266,5	script	The Last Sunkeeper#dc	4_M_THAIOLD,{
 		close;
 	}
 	if (checkquest(92062) == 1)
-		mes "You've put down ^0000FF" + A2Breath + " of 10^000000. When one dies, ^0000FFstep back^000000. If the " +
-			"burst catches you, I take one off.";
+		mes "You've put down ^0000FF" + A2Breath + " of 10^000000. When one dies, ^0000FFstep back^000000. You " +
+			"only have the two eyebrows.";
 	else if (checkquest(92062) == 2)
 		mes "Mind the vents. They go off in the order we dug them, and we dug them in a very orderly fashion.";
 	else
@@ -815,8 +811,7 @@ a2_dun03,88,266,5	script	The Last Sunkeeper#dc	4_M_THAIOLD,{
 		mes "[The Last Sunkeeper]";
 		mes "Quiet. The ^0000FFPyre Spirits^000000 were candles once, and now they shout. And when you put one out, " +
 			"it ^0000FFbursts^000000, half a second later, on everybody within two steps.";
-		mes "Put out ^0000FF10^000000 for me. Each one counts, and if a burst catches you, that's one off. Do it " +
-			"from far away, or do it and step back.";
+		mes "Put out ^0000FF10^000000 for me. Do it from far away, or do it and step back.";
 		mes "^777777(" + callfunc("F_PowerLine", 51, 54) + ")^000000";
 		next;
 		if (select("I'll put them out:Not now") == 2)

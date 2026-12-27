@@ -1,5 +1,5 @@
 # Hangman's Grove
-Updated: 2026-12-26
+Updated: 2026-12-27
 Maps: a1_fild09
 
 The village where the trees remember everybody hanged from them, step by step: all five parts of Dead to Rights, both side
@@ -62,14 +62,15 @@ Then go to Wat Tolley, not to the magistrate. You get 5 Orange Potions.
 
 ### Part 3: The Last Walk
 
-Tell Wat you're ready, and walk from him to the gallows in the north within 3 minutes. Your minimap always shows the next point.
+Walk from Wat to the gallows in the north. Your minimap always shows the next of the four points, and the ones you've passed stay
+done.
 
 - Go straight up the middle of the Gallows Walk. Flying there doesn't count.
-- No tree may catch you from behind. When you hear a creak, stop, turn around until you've seen it stop, and go on.
-- It's easier once the closest trees are down, so clear the way first, then talk to Wat. Be quick: they come back within 45
-  seconds.
+- A tree that catches you from behind takes 12% of your Max HP. When you hear a creak, stop, turn around until you've seen it
+  stop, and go on.
+- It's easier once the closest trees are down. They come back within 45 seconds.
 
-If one catches you, go back to Wat and start over. You get 5 Orange Potions.
+You get 5 Orange Potions.
 
 ### Part 4: The Hangman
 

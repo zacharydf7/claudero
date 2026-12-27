@@ -14,8 +14,8 @@ Lost Woodsmen and Wisps are everywhere. Woodsmen are slow and tough, and beg for
 rest keep to their own part of the woods:
 
 - **The outer paths:** Ghost Wolves, which hunt in packs of five and fade from view between bites.
-- **The pumpkin patch,** by the east entrance: Pumpkin Wraiths, which are fast, and Jack-o'-Lurkers, which cast Fire
-  Wall.
+- **The pumpkin patch,** by the east entrance: Pumpkin Wraiths, which are fast but leave you alone until you hit one, and
+  Jack-o'-Lurkers, which cast Fire Wall.
 - **The pond,** in the northwest: Weeping Maidens, which drain SP.
 - **The graveyard,** in the southeast: Wailing Banshees, whose wail silences or curses everyone near them.
 - **The deep woods,** in the middle: Lantern Ghosts, which teleport away when hurt, and Night Mares.
@@ -38,7 +38,7 @@ last 27 minutes before it.
 During the Witching Hour:
 
 - The woods go darker, more of their Ghost and Undead monsters rise, Grave Spores and Forest Wraiths come over
-  from the grove, and Pumpkin Wraiths swarm in fives.
+  from the grove, and Pumpkin Wraiths swarm in fives and attack on sight.
 - Monsters give 25% more base EXP and drop their items 25% more often.
 - A procession of eight Mourning Spirits walks the Horseman's loop. Lay all of them to rest for a Spirit Chest.
 - Every 50 kills earn a Witching Hour Token. The Woods Hermit trades 5 for a Silver Chest Key, or 20 for a Costume

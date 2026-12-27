@@ -46,9 +46,8 @@ The four bells are on your minimap, and the next one to ring is green:
 3. The Ossuary's bell, at 45, 131.
 4. The Loft's bell, at 165, 127.
 
-The clock starts with the first bell, and you have 90 seconds. At normal walking speed it takes about 57, so run past
-everything. The Hoppers around the third bell can stun you, so don't stop there for longer than it takes to ring it. If
-you're late, start again at the first bell. A wrong bell costs you nothing.
+Each bell you ring brings Drowned Choristers: 2 at the first, and one more each time. The Hoppers around the third bell can stun
+you, so clear them out before you ring it. A bell you've rung stays rung, and a wrong one costs you nothing.
 
 You get **Marit's Handbell**, EXP and, once for your account, 100 Legacy XP.
 

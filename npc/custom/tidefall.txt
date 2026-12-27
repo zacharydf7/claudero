@@ -509,6 +509,7 @@ OnRing:
 	soundeffectall "se_prtchbell_02.wav", 0, .Map$, $@BellX[.@k] - 20, $@BellY[.@k] - 20, $@BellX[.@k] + 20,
 		$@BellY[.@k] + 20;
 	callsub S_Effect, .@k;
+	.@heard = callsub(S_Pilot, .@k);
 	if (.Shut)
 		end;
 	if ($@SongAt && .Now > .SongEnds)
@@ -516,6 +517,8 @@ OnRing:
 	if (.@k != $@SongOrder[$@SongAt]) {
 		// A wrong bell may still be the first one of a new try.
 		$@SongAt = .@k == $@SongOrder[0];
+		if (!$@SongAt && .@heard)
+			end;	// it was the right one for somebody's pilot
 		if (!$@SongAt) {
 			mapannounce .Map$, "The " + $@BellName$[.@k] + " rings, and the notes clash. The halls go quiet again.",
 				bc_map, 0xCC99FF;
@@ -536,17 +539,34 @@ OnRing:
 	.Shut = .Now + .ShutFor;
 	mapannounce .Map$, "The four bells answer each other. In the far corner, the Gorgon Matriarch's eyes fall shut.",
 		bc_map, 0xCC99FF;
+	end;
+
+// S_Pilot <bell>: The Blind Pilot (93015) for everybody here: each hears the bells in the song's order at their own
+// pace. A3Pilot has a bit for each bell heard, which neither a wrong bell, the clock nor a new song takes back.
+// Returns for how many it was the right one.
+S_Pilot:
 	.@n = getmapunits(BL_PC, .Map$, .@aids);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		attachrid .@aids[.@i];
-		if (checkquest(93015) == 1 && !A3Pilot) {
-			A3Pilot = true;
-			questinfo_refresh;
-			dispbottom "Somewhere by the front steps, an old man laughs out loud. Go and see Tobiah.", 0xCC99FF;
+		if (checkquest(93015) == 1 && !(A3Pilot & 1 << getarg(0))) {
+			.@next = 0;
+			while (A3Pilot & 1 << $@SongOrder[.@next])
+				.@next++;
+			if ($@SongOrder[.@next] != getarg(0))
+				dispbottom "The Blind Pilot: that one doesn't come next. The bells you've already gotten right still count.",
+					0xCC99FF;
+			else {
+				A3Pilot |= 1 << getarg(0);
+				questinfo_refresh;
+				dispbottom "The Blind Pilot: that's right. " + callfunc("F_BitCount", A3Pilot) + " of 4 bells.", 0xCC99FF;
+				if (A3Pilot == 15)
+					dispbottom "Somewhere by the front steps, an old man laughs out loud. Go and see Tobiah.", 0xCC99FF;
+				.@heard++;
+			}
 		}
 		detachrid;
 	}
-	end;
+	return .@heard;
 
 // OnFallen: the Matriarch has been killed.
 OnFallen:
@@ -672,7 +692,7 @@ OnInit:
 	if (strnpcinfo(2) != "") {
 		.@k = atoi(replacestr(strnpcinfo(2), "sb", ""));
 		getmapxy .@m$, $@BellX[.@k], $@BellY[.@k], BL_NPC, strnpcinfo(3);
-		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93015) == 1 && !A3Pilot";
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93015) == 1 && !(A3Pilot & " + (1 << .@k) + ")";
 	}
 	end;
 }
@@ -719,7 +739,8 @@ function	script	F_TideKill	{
 // waiting for her on the far side. The Last Ferry (93012) ends with it mended, and its three parts can be done in any
 // order: Sound Wood (93013, A3Planks has a bit for each ring tree cut clean of rot), Ahead of the Tide (93014, the sail
 // from the fourth wreck, TideWreck, brought to Tidewatcher Aldous before the tide turns) and The Blind Pilot (93015,
-// A3Pilot once he has heard the Sanctum's song). A3Ferry lets those who finish ride it between its landings.
+// A3Pilot has a bit for each bell of the Sanctum's song he has heard). A3Ferry lets those who finish ride it
+// between its landings.
 function	script	F_FerryPlank	{
 	if (checkquest(93013) != 1 || A3Planks & 1 << getarg(0))
 		return;
@@ -890,12 +911,15 @@ a3_shrine,60,39,4	script	Blind Tobiah	4_M_OLDFRIAR,{
 			"help humming it when they go.";
 		close;
 	}
-	if (!A3Pilot) {
+	if (A3Pilot != 15) {
 		mes "Hesper sent you? Is she still... Of course she is. Oh, that woman.";
 		mes "I can't see my way out of here, and I can't hear it either, not with these halls muttering. But when all " +
 			"four bells ring in the right order, the whole place goes quiet, and I can hear the sea at the door.";
 		mes "The Tide Oracles hum the order when they die, a bit at a time. Any bell will remind you what you've " +
-			"heard. Four bells inside 5 minutes. I'll be listening.";
+			"heard. Take as long as you like over it. I don't forget a right note, and I've had years to get used to " +
+			"wrong ones.";
+		if (A3Pilot)
+			mes "That's ^0000FF" + callfunc("F_BitCount", A3Pilot) + " of the four^000000 so far.";
 		close;
 	}
 	if (!callfunc("F_QuestRoom")) {
@@ -915,7 +939,7 @@ a3_shrine,60,39,4	script	Blind Tobiah	4_M_OLDFRIAR,{
 	close;
 
 OnInit:
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93015) == 1 && A3Pilot";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93015) == 1 && A3Pilot == 15";
 	end;
 }
 

@@ -44,6 +44,15 @@ function	script	F_Boss	{
 	return .@boss;
 }
 
+// F_Rouse <monster>, <count>: the last <count> monsters spawned, all <monster>, attack on sight, even if that monster
+// leaves players alone in the field.
+function	script	F_Rouse	{
+	.@mode = getmonsterinfo(getarg(0), MOB_MODE) | MD_AGGRESSIVE;
+	for (.@i = 0; .@i < getarg(1); .@i++)
+		setunitdata $@mobid[.@i], UMOB_MODE, .@mode;
+	return;
+}
+
 // F_BossHold <boss>: the boss stands still: it can't move, attack or look for anyone until UMOB_MODE is set back. Only
 // those modes go: without the rest it would be no boss and no MVP, and whoever killed it now would get no MVP reward.
 function	script	F_BossHold	{

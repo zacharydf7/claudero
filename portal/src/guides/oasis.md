@@ -65,8 +65,8 @@ another at once.
   Leviathan needs beating. You get Rourke's Harpoon. Until it's dead, he ties you another bait for free.
 - **Sticky Fingers:** Date Thieves have six of Ayla's crates. They run for the nearest palm when you come close, so
   defeat them before they get there. Ayla's keys and Sunwalker pieces cost you 5% less from then on.
-- **Which Water?:** find five real pools for Ayla, once you've brought her crates back. Step in a false one, and you
-  lose a real one you've already found. You keep your count if you leave. You get the Oasis Waterskin.
+- **Which Water?:** find five real pools for Ayla, once you've brought her crates back. A false one drains your SP,
+  and a monster lives in it. You keep your count if you leave. You get the Oasis Waterskin.
 
 The Waterskin gives back 3% of your Max HP a second for 10 seconds. Each drink takes 1 Sundew Nectar, and you can drink
 again after 30 seconds.

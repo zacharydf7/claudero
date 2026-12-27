@@ -73,11 +73,9 @@ OnSwarm:
 		end;
 	@noise = 40;
 	@noisecalm = gettimetick(2) + .Calm;
-	if (@quiet) {
-		@quiet = false;
-		dispbottom "Quiet Steps: you woke the canyon. Start again at the chalk mark in the north.", 0xC8D878;
-		questinfo_refresh;
-	}
+	if (checkquest(92032) == 1 && A2QuietWalk && !A2Quiet)
+		dispbottom "Quiet Steps: you woke the canyon. Nothing counts until it calms down in " + .Calm +
+			" seconds.", 0xC8D878;
 	getmapxy .@m$, .@x, .@y, BL_PC;
 	for (.@k = 0; .@k < getarraysize(.Swarm); .@k++) {
 		areamonster .Map$, .@x - 6, .@y - 6, .@x + 6, .@y + 6, "--ja--", .Swarm[.@k], .SwarmOf[.@k];
@@ -377,11 +375,6 @@ OnPCLoadMapEvent:
 	// A Fly Wing brings them back here too, and doesn't make them any quieter.
 	if (gettimetick(2) - @canyonat > 10)
 		@noise = 0;
-	if (@quiet) {
-		@quiet = false;
-		dispbottom "Quiet Steps: you have to walk it. Start again at the chalk mark in the north.", 0xC8D878;
-		questinfo_refresh;
-	}
 	if (@canyon)
 		end;
 	@canyon = true;
@@ -509,14 +502,13 @@ function	script	F_CanyonKill	{
 	}
 	if (getarg(7) == $@SwarmPays)
 		return;	// one of a swarm
-	if (@quiet) {
-		@quietkills++;
-		if (@quietkills <= 30)
-			dispbottom "Quiet Steps: " + @quietkills + " of 30.", 0xC8D878;
-		if (@quietkills == 30)
-			dispbottom "That's enough. Now get to the chalk mark in the south without waking anything.", 0xC8D878;
-	}
 	.@now = gettimetick(2);
+	if (checkquest(92032) == 1 && A2QuietWalk && A2QuietWalk <= 30 && .@now >= @noisecalm) {
+		A2QuietWalk++;
+		dispbottom "Quiet Steps: " + (A2QuietWalk - 1) + " of 30.", 0xC8D878;
+		if (A2QuietWalk == 31)
+			dispbottom "That's enough. Now get to the chalk mark in the south.", 0xC8D878;
+	}
 	.@noise = .@now - @noisekill < 3 ? 5 : 2;
 	@noisekill = .@now;
 	callfunc "F_CanyonNoise", .@mob == 31193 ? -3 : .@mob == 31190 ? .@noise * 2 : .@noise;
@@ -533,8 +525,8 @@ function	script	F_HushWax	{
 }
 
 //===== Nix ==================================================
-// Quiet Steps (92032): from the chalk mark by the north way in to the one in the south, with 30 kills on the way
-// (@quietkills), and never a swarm. @quiet says it's running, and a wing, leaving the canyon or logging out ends it.
+// Quiet Steps (92032): from the chalk mark by the north way in to the one in the south, with 30 kills on the way.
+// A2QuietWalk is 1 from the first mark on, and one more for each kill, except while a swarm calms down (@noisecalm).
 // A2Quiet is 1 once the second mark is reached. Queen of Blades (92033): the Scythe Matriarch and 3 Scythe Shards.
 a2_fild02,76,163,5	script	Nix#cn	4_F_DESERT,{
 	mes "[Nix]";
@@ -545,7 +537,7 @@ a2_fild02,76,163,5	script	Nix#cn	4_F_DESERT,{
 		callfunc "F_SideDone", 92032, "#CanyonLegacy", 1, 100, "Quiet Steps";
 		getexp 24000, 18000;
 		questinfo_refresh;
-		mes "\"YOU DID IT. I watched the walls the whole time. Nothing moved.\"";
+		mes "\"YOU DID IT. I watched the walls the whole time. They're quiet.\"";
 		mes "^777777She rubs it out with her sleeve and writes again, smaller.^000000 \"Now I can show you what I " +
 			"wear. Bring me 3 horns from the ^0000FFold one^000000, some plumes and some chitin, and I'll make you a ^0000FFcape^000000.\"";
 		close;
@@ -596,15 +588,14 @@ a2_fild02,76,163,5	script	Nix#cn	4_F_DESERT,{
 S_Steps:
 	mes "[Nix]";
 	if (getarg(0) == 1) {
-		mes @quiet ? "\"WHY ARE YOU STANDING HERE. Go. Quietly.\"" : "\"Start at the ^0000FFchalk mark in the " +
-			"north^000000. End at the one in the ^0000FFsouth^000000. 30 kills on the way, and don't wake them. If " +
-			"you leave the canyon, start again.\"";
+		mes A2QuietWalk ? "\"WHY ARE YOU STANDING HERE. You have ^0000FF" + (A2QuietWalk - 1) + " of 30^000000. Go. " +
+			"Quietly.\"" : "\"Start at the ^0000FFchalk mark in the north^000000. End at the one in the ^0000FFsouth" +
+			"^000000. 30 kills on the way. If you wake them, nothing counts until they've calmed down.\"";
 		close;
 	}
 	mes "\"The walls here LISTEN. I walk past them every day. Want to learn?\"";
 	mes "\"From the ^0000FFchalk mark in the north^000000, around the ring, to the one in the ^0000FFsouth^000000. " +
-		"Kill ^0000FF30^000000 on the way. Never wake the swarm. If you do, or you use a wing, or you leave the canyon, you start " +
-		"again.\"";
+		"Kill ^0000FF30^000000 on the way. If you wake the swarm, nothing counts until it has calmed down.\"";
 	mes "^777777(" + callfunc("F_PowerLine", 38, 43) + ")^000000";
 	next;
 	if (select("I'll be quiet:Not now") == 2)
@@ -653,40 +644,45 @@ a2_fild02,170,327,4	script	Chalk Mark#north	2_BOARD1,{
 		dispbottom "A chalk drawing of an ear, crossed out.", 0xC8D878;
 		end;
 	}
+	if (A2QuietWalk) {
+		dispbottom "Quiet Steps: " + (A2QuietWalk - 1) + " of 30. It ends at the chalk mark in the south.", 0xC8D878;
+		end;
+	}
 	if (@noise >= 50) {
 		dispbottom "You're too loud to start. Stand still for a moment, or sit down.", 0xC8D878;
 		end;
 	}
-	@quiet = true;
-	@quietkills = 0;
+	A2QuietWalk = 1;
 	questinfo_refresh;
 	dispbottom "Quiet Steps: kill 30 on your way to the chalk mark in the south, and don't wake the swarm.", 0xC8D878;
 	end;
 
 OnInit:
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92032) == 1 && !A2Quiet && !@quiet";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92032) == 1 && !A2Quiet && !A2QuietWalk";
 	end;
 }
 a2_fild02,110,60,4	script	Chalk Mark#south	2_BOARD1,{
-	if (checkquest(92032) != 1 || A2Quiet || !@quiet) {
+	if (checkquest(92032) != 1 || A2Quiet || !A2QuietWalk) {
 		dispbottom checkquest(92032) == 1 && !A2Quiet ? "This is where Quiet Steps ends. It starts at the chalk mark " +
 			"in the north." : "A chalk drawing of an ear, crossed out.", 0xC8D878;
 		end;
 	}
-	if (@quietkills < 30) {
-		dispbottom "You're quiet, but you've only killed " + @quietkills + " of 30. Go back and find a few more.",
-			0xC8D878;
+	if (A2QuietWalk <= 30) {
+		dispbottom "You've only killed " + (A2QuietWalk - 1) + " of 30. Go back and find a few more.", 0xC8D878;
 		end;
 	}
-	@quiet = false;
+	if (gettimetick(2) < @noisecalm) {
+		dispbottom "Not while they're awake. Give the canyon a moment.", 0xC8D878;
+		end;
+	}
 	A2Quiet = 1;
 	questinfo_refresh;
 	specialeffect2 EF_POTION_CON;
-	dispbottom "You've walked the whole ring, and the canyon never noticed. Go and tell Nix.", 0xC8D878;
+	dispbottom "You've walked the whole ring, and the canyon is quiet. Go and tell Nix.", 0xC8D878;
 	end;
 
 OnInit:
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92032) == 1 && !A2Quiet && @quiet";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92032) == 1 && !A2Quiet && A2QuietWalk";
 	end;
 }
 

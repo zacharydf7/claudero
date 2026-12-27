@@ -1,5 +1,5 @@
 # Spore Hollow
-Updated: 2026-12-26
+Updated: 2026-12-27
 Maps: a1_fild02
 
 The glowing hollow past Greenwood Road, step by step: the Mycologist's Survey, every side quest, the Glow Bloom, the Bloodwing and
@@ -42,7 +42,7 @@ Herb. It also counts when the poison wears off. You get the Surveyor's Pin.
 
 ### Part 3: Let Them Scream
 
-Defeat 10 Shriekroots around 215, 130, and don't get stunned more than 3 times. On the fourth, your count starts over.
+Defeat 10 Shriekroots around 215, 130. Their scream stuns everyone close by.
 
 1. Step within 3 cells of one, then back out at once.
 2. It screams. Now it needs ten seconds before it can scream again.
@@ -121,8 +121,7 @@ Nerina is at 222, 183, by the spring. Defeat 10 Pearl Snails and bring her 5 Pea
 
 ### Quiet, Please
 
-The Wandering Bard is at 222, 138. Defeat 20 Shriekroots without getting stunned more than 5 times, the same way as for the
-survey. If you take both at once, every Shriekroot counts for both. You get the Root Earplugs.
+The Wandering Bard is at 222, 138. Defeat 20 Shriekroots, the same way as for the survey. If you take both at once, every Shriekroot counts for both. You get the Root Earplugs.
 
 ### Sweet Dreams
 

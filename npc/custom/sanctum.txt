@@ -263,8 +263,7 @@ S_Eclipse:
 //===== The chests ===========================================
 // A chest of a vault, its number after #sv. The prize is one a day for each account and vault (#A2Vault). It stays open
 // for everybody else until the vault is laid out anew. Every Chest a Question (92063) counts the vaults whose prize a
-// character has opened (A2Every, a bit for each, and A2EveryLast is the latest). A Mimic takes the latest one back, and
-// the one after it nothing, until another prize is found.
+// character has opened (A2Every, a bit for each).
 -	script	CourtChest	-1,{
 	.@c = atoi(substr(strnpcinfo(2), 2, getstrlen(strnpcinfo(2)) - 1));
 	getmapxy .@m$, .@x, .@y, BL_NPC;
@@ -308,7 +307,6 @@ S_Eclipse:
 		disablenpc strnpcinfo(3);
 		monster .@m$, .@x, .@y, "--ja--", 31079, 1;
 		unitattack $@mobid[0], getcharid(3);
-		callfunc "F_VaultBitten";
 		callfunc "F_Struck", getcharid(3), getvariableofnpc(.BiteHurt, "Sanctum"), "It bites! A real chest doesn't " +
 			"breathe. Watch the lids for a while.";
 		end;
@@ -493,19 +491,18 @@ a2_dun04,150,72,4	script	The Seneschal#sk	4_M_NFDEADSWDMAN,{
 		if (checkquest(92063) == 1) {
 			mes "The gift in all four vaults. You've found ^0000FF" + callfunc("F_BitCount", A2Every) + " of 4" +
 				"^000000. Still to open: ^0000FF" + callfunc("F_PiecesLeft", 92063) + "^000000.";
-			mes "If a chest ^0000FFbites^000000 you, the last one doesn't count anymore.";
+			mes "Do count your ^0000FFfingers^000000 as you go.";
 			close;
 		}
 		mes "A courtier knows a gift from a mouth. Find the ^0000FFgift^000000 in all ^0000FFfour vaults^000000, and " +
 			"I'll believe that you're one.";
-		mes "If a chest ^0000FFbites^000000 you, the last gift you found doesn't count anymore. It doesn't matter " +
-			"whether you've had your share today. I'm interested in the ^0000FFchoosing^000000.";
+		mes "It doesn't matter whether you've had your share today, or how often a chest ^0000FFbites^000000 you first. " +
+			"I'm interested in the ^0000FFchoosing^000000.";
 		mes "^777777(" + callfunc("F_PowerLine", 53, 56) + ")^000000";
 		next;
 		if (select("I'll choose well:Not now") == 2)
 			close;
 		setquest 92063;
-		A2Every = A2EveryLast = 0;
 		callfunc "F_VaultMarks";
 		questinfo_refresh;
 		mes "[The Seneschal]";
@@ -595,22 +592,10 @@ function	script	F_VaultOpened	{
 	if (checkquest(92063) != 1 || A2Every & 1 << getarg(0))
 		return;
 	A2Every |= 1 << getarg(0);
-	A2EveryLast = getarg(0);
 	callfunc "F_VaultMarks";
 	questinfo_refresh;
 	dispbottom "The king's gifts: " + callfunc("F_BitCount", A2Every) + " of 4." + (A2Every == 15 ? " The Seneschal will " +
 		"want to know." : ""), 0xE8D090;
-	return;
-}
-
-// F_VaultBitten: a Mimic has bitten the attached player, and the latest prize no longer counts, unless all four do.
-function	script	F_VaultBitten	{
-	if (checkquest(92063) != 1 || A2Every == 15 || !(A2Every & 1 << A2EveryLast))
-		return;
-	A2Every &= ~(1 << A2EveryLast);
-	callfunc "F_VaultMarks";
-	dispbottom "That one bit you, so the last gift doesn't count anymore. The king's gifts: " +
-		callfunc("F_BitCount", A2Every) + " of 4.", 0xFFAA66;
 	return;
 }
 

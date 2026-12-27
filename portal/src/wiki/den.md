@@ -1,5 +1,5 @@
 # Rotwood Den
-Updated: 2026-12-26
+Updated: 2026-12-27
 Maps: a1_den
 
 An ant nest that swallowed an old mine, step by step: The Last Shift, every side quest, the Shift Bell, the Delver Foreman and the
@@ -64,13 +64,14 @@ Delvers and [the Delver Foreman](#delver-foreman). You get 5 Medium Health Potio
 
 ### Part 4: Fire in the Hole
 
-Light three charges within 4 minutes of the first. Each one takes 3 seconds, and a monster that hits you can stop you.
+Set three charges, in any order. Each one takes 3 seconds, and a monster that hits you can stop you. They stay set, even if you
+leave or log out.
 
-1. Go to the farthest first: the east tunnel, at 169, 74. Clear out the Corpse Blooms around it.
-2. Then the west mouth of the hatchery, at 127, 133.
-3. Then the east end of the Old Dig, at 95, 57.
+- **The east tunnel,** at 169, 74. Clear out the Corpse Blooms around it first.
+- **The west mouth of the hatchery,** at 127, 133.
+- **The east end of the Old Dig,** at 95, 57.
 
-If the fuse goes out, light all three again. You get a piece of gear for your class and a Magnifier.
+The first charge brings 2 Brood Soldiers and the second brings 3. After the last one, all three blow. You get a piece of gear for your class and a Magnifier.
 
 ### Part 5: The Queen Below
 

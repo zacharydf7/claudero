@@ -115,8 +115,7 @@ OnInit:
 	if (strnpcinfo(2) != "") {
 		.@k = atoi(replacestr(strnpcinfo(2), "py", ""));
 		getmapxy .@m$, $@PyreX[.@k], $@PyreY[.@k], BL_NPC, strnpcinfo(3);
-		questinfo QTYPE_CLICKME, QMARK_PURPLE,
-			"checkquest(94014) == 1 && @Torched != 63 && !(gettimetick(2) < @TorchUntil && @Torched & " + (1 << .@k) + ")";
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(94014) == 1 && !(A4Pyres & " + (1 << .@k) + ")";
 	}
 	end;
 }

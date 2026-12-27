@@ -60,7 +60,7 @@ away. At half HP two Jackal Wardens answer him.
 
 - **Oil and Fire:** Finish 20 Crypt Mummies with Fire, and 3 Embalmed elites with Fire or Holy. Only the last blow
   counts. Brother Halim sells Flame Converters.
-- **Light the Crypt:** Brother Halim again. Light four braziers within 15 minutes.
+- **Light the Crypt:** Brother Halim again. Light four braziers. Each one wakes more Crypt Mummies than the last.
 - **Lost Memories:** Sefu, a ghost northeast of the altar, has lost five things behind the sealed doors.
 
 ## What to make

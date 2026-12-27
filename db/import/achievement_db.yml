@@ -95,7 +95,7 @@ Body:
     Rewards:
       TitleId: 1107
     Score: 20
-  # The title for putting all four false beacons out within three minutes (npc/custom/wreckers_coast.txt)
+  # The title for putting all four false beacons out (npc/custom/wreckers_coast.txt)
   - Id: 290009
     Name: Lightbreaker
     Rewards:

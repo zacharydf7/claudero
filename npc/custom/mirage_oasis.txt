@@ -126,15 +126,11 @@ S_Pool:
 			.Mote[getarg(0)] = $@mobid[0];
 			unitattack $@mobid[0], getcharid(3);
 		}
-		// Which Water? (92052): A2Water has a bit for each real pool so far, and a false one costs one of them.
-		if (checkquest(92052) == 1 && A2Water && callfunc("F_BitCount", A2Water) < .Water) {
-			A2Water &= A2Water - 1;
-			showscript "Real pools: " + callfunc("F_BitCount", A2Water) + " of " + .Water, getcharid(3), SELF;
-		}
 		return;
 	}
 	if (Hp < MaxHp)
 		percentheal .Heals, 0;
+	// Which Water? (92052): A2Water has a bit for each real pool so far.
 	if (!getarg(1) || checkquest(92052) != 1 || A2Water & .@bit || callfunc("F_BitCount", A2Water) >= .Water)
 		return;
 	A2Water |= .@bit;
@@ -811,8 +807,8 @@ a2_fild04,150,312,3	script	Trademistress Ayla	4_F_MADAME,{
 		mes "People keep asking me which pools are real. I tell them to try it and see, and then they're angry with " +
 			"me.";
 		mes "Stand in ^0000FFfive real ones^000000 for me, and I'll have something to tell them. A real pool " +
-			"^0000FFglints^000000 every few seconds. A false one never does, and if you step in it, you lose one " +
-			"you've already found. Every ten minutes, which ones are false changes.";
+			"^0000FFglints^000000 every few seconds. A false one never does. It drains your SP, and there's " +
+			"something living in it. Every ten minutes, which ones are false changes.";
 		next;
 		if (select("I'll find you five:Not now") == 2)
 			break;

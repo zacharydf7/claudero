@@ -138,9 +138,9 @@ achievement_tbl[290009] = {
 	title = "Lightbreaker",
 	content = {
 		summary = "Put out the four false beacons.",
-		details = "Put out all four false beacons on the Wreckers' Coast within three minutes, for Harbormaster Oyelaran."
+		details = "Put out all four false beacons on the Wreckers' Coast, for Harbormaster Oyelaran."
 	},
-	resource = { [1] = { text = "Put out the four false beacons within three minutes" } },
+	resource = { [1] = { text = "Put out the four false beacons" } },
 	reward = { title = 1108 },
 	score = 20
 }

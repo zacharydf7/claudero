@@ -10,6 +10,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = sorted((ROOT / 'npc/custom').glob('*.txt'))
 # An array's element, or an argument, which can be one the caller passed.
 ELEMENT = re.compile(r"[.$@#']*\w+\$?\[(?:[^\[\]]|\[[^\[\]]*\])*\]|getarg\([^()]*\)")
+# The character variables that count a quest's finished steps where a mistake costs something else (MAPS.md), and the
+# writes of theirs that a check just before them keeps from lowering the count.
+KEPT_STEPS = dict.fromkeys(('A1Charges', 'A1Walked', 'A2Breath', 'A2Every', 'A2Gorgons', 'A2Lamps', 'A2Passed',
+                            'A2Water', 'A3Four', 'A3Pilot', 'A3Rung', 'A4Pyres', 'A5Runes'), ())
+KEPT_STEPS |= {'A2QuietWalk': ['A2QuietWalk = 1'], 'A3EggMarks': ['A3EggMarks = .@mark + 1']}
 
 
 def arguments(text, start):
@@ -137,6 +142,15 @@ def lasting_statuses():
             if 'NoClearbuff: true' in status and 'NoForcedEnd: true' in status}
 
 
+def lost_steps(text, counter):
+    """The writes that can lower a quest's counter: all but adding 1, setting bits, and 0 next to its setquest."""
+    code = re.sub(r'//[^\n]*', '', text)
+    code = re.sub(rf'setquest \d+;\n\s*{counter} = 0;|{counter} = 0;\n\s*setquest \d+;', '', code)
+    writes = re.findall(rf"(?<![\w@$#'.])(?:--\s*{counter}\b|{counter}\s*(?:--|[-+*/%|&^]?=(?!=)[^;]*))", code)
+    writes += re.findall(rf'\bset\w* ?\(?"?{counter}\b[^;]*', code)
+    return [write for write in writes if not write.startswith(f'{counter} |=')]
+
+
 def shared_arrays(texts):
     """The server-wide arrays that one of the texts fills with setarray, and another one that way or by index: they
     overwrite each other."""
@@ -230,6 +244,33 @@ class ScriptTrapTests(unittest.TestCase):
         hold = '\tsetunitdata .Boss, UMOB_MODE, 0;\n'
         self.assertEqual(lost_rewards(hold + '\tsetunitdata .Boss, UMOB_DAMAGETAKEN, 200;\n'), [hold.strip()])
         self.assertEqual(lost_rewards('\tsetunitdata .Boss, UMOB_DMGIMMUNE, 1;\n' + hold), [])
+
+    def test_lost_steps_should_find_only_what_lowers_a_counter_when_given_writes(self):
+        for lost in ('A1Walked = 0', 'A1Walked--', '--A1Walked', 'A1Walked -= 2', 'A1Walked &= A1Walked - 1',
+                     'A1Walked = max(0, .@now)', 'set A1Walked, 0', 'setd("A1Walked", 0)'):
+            self.assertEqual(len(lost_steps(f'\t{lost};\n', 'A1Walked')), 1, lost)
+        for kept in ('A1Walked++', 'A1Walked |= 1 << .@k', 'setquest 91116;\n\tA1Walked = 0',
+                     'if (A1Walked == 4)\n\t\tend', '@A1Walked = 0', 'A1WalkedFar = 0'):
+            self.assertEqual(lost_steps(f'\t{kept};\n', 'A1Walked'), [], kept)
+
+    def test_quests_should_never_take_back_a_finished_step_when_a_mistake_is_made(self):
+        text = '\n'.join(path.read_text(encoding='utf-8') for path in SCRIPTS)
+        for counter, kept in KEPT_STEPS.items():
+            self.assertRegex(text, rf"(?<![\w@$#'.]){counter}(?:\+\+| \|= | = )", counter)
+            self.assertCountEqual(lost_steps(text, counter), kept, counter)
+        # Let Them Scream and Quiet, Please count kills in the quest itself, which only starting it over takes back.
+        self.assertNotIn('erasequest', (ROOT / 'npc/custom/spore_hollow.txt').read_text(encoding='utf-8'))
+
+    def test_pumpkin_wraiths_should_attack_on_sight_only_when_an_event_calls_them(self):
+        monsters = (ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8')
+        self.assertIn('Aggressive: false', re.search(r'\n  - Id: 31104\n(.*?)\n  - Id: ', monsters, re.S)[1])
+        woods = (ROOT / 'npc/custom/haunted_woods.txt').read_text(encoding='utf-8')
+        called = re.findall(r'monster [^;]*\b31104, (\d+)[^;]*;\n([^\n]*)', woods)
+        self.assertTrue(called)
+        for count, after in called:
+            self.assertEqual(after.strip(), f'callfunc "F_Rouse", 31104, {count};')
+        waves = (ROOT / 'npc/custom/act1_side.txt').read_text(encoding='utf-8')
+        self.assertRegex(waves, r'if \(\.@mob == 31104\)[^\n]*\n\t*callfunc "F_Rouse", \.@mob, \.@count;')
 
     def test_lost_zeros_should_find_only_loops_from_0_when_given_scripts(self):
         add = '.@left[getarraysize(.@left)] = .@k;'

@@ -668,11 +668,6 @@ S_BellQuiet:
 OnPCLoadMapEvent:
 	if (strcharinfo(3) != .Map$)
 		end;
-	// Logging out drops OnFuse's timer.
-	if (A1Charges && A1Charges != 7) {
-		deltimer strnpcinfo(3) + "::OnFuse";
-		addtimer max(1, (A1Fuse - gettimetick(2) + 1) * 1000), strnpcinfo(3) + "::OnFuse";
-	}
 	if (!@rotwood) {
 		@rotwood = true;
 		addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
@@ -711,15 +706,6 @@ OnMoment:
 			0xE0B060;
 		break;
 	}
-	end;
-
-// OnFuse: the fuse of Fire in the Hole has burned down. Charges lit in time already blew.
-OnFuse:
-	if (checkquest(91077) != 1 || A1Charges == 7 || !A1Charges || A1Fuse > gettimetick(2))
-		end;
-	A1Charges = 0;
-	questinfo_refresh;
-	dispbottom "The fuse sputters out before the last charge is lit. You'll have to start over.", 0xFFAA66;
 	end;
 }
 
@@ -762,7 +748,7 @@ OnInit:
 //===== The Last Shift =======================================
 // The Mine Clerk's five tasks: Roll Call (91075, A1Tags has a bit for each crew tag found), The Shift Ledger (91076,
 // the order the crew was lost in), the Old Prospector's Laid to Rest (91013, below), Fire in the Hole (91077, A1Charges
-// has a bit for each charge lit before A1Fuse) and The Queen Below (91078).
+// has a bit for each charge set) and The Queen Below (91078).
 a1_den,60,132,4	script	Mine Clerk	4_F_EINWOMAN,{
 	mes "[Mine Clerk]";
 	mes "Seven went down on the last shift, counting the foreman, and one came back. I've had the ledger open on " +
@@ -872,16 +858,16 @@ OnInit:
 		"They were writing to whoever came after, so we can put them in order: who went first, who was left. Read " +
 			"the tags again if you need to, then we'll balance the page together.",
 		"",
-		"The crew was going to seal the breach. They set three charges, at the east end of the Old Dig, at the " +
-			"west mouth of the hatchery and in the east tunnel, and never got to light them. It's one long fuse. " +
-			"Light the first, and you'll have 4 minutes for the other two.",
+		"The crew was going to seal the breach. They packed three charges into the walls, at the east end of " +
+			"the Old Dig, at the west mouth of the hatchery and in the east tunnel, and never got to set them. It's " +
+			"one long fuse, so set all three and they'll go up together. The brood will hear you at it, though.",
 		"The nest's shut in with whatever's still inside, and that means her. As long as the Queen lives, she'll dig " +
 			"her way out again. She lays in the far northeast of the hatchery.";
 	setarray .Hint$, "Five brass tags: in the first tunnel, the Old Dig, the north gallery, on the way to the " +
 			"blooms in the Rot Garden, and above the back way out.",
 		"Come and talk to me when you know the order.",
 		"",
-		"Three charges, 4 minutes from the first. Know your way before you light it.",
+		"Three charges, in any order. What you've set stays set. Just be ready for the brood each time.",
 		"The Brood Queen, in the northeast of the hatchery. Break her eggs before they hatch, and beat the nurses " +
 		"first.";
 	setarray .Done$, "Bram, Odda, Pell, Tove. And Wick. He was fifteen. Take these, they were for the crew.",
@@ -948,27 +934,20 @@ a1_den,144,44,4	duplicate(CrewTag)	Crew Tag#rd4	4_SKULL_MUD
 		dispbottom "The crew packed a blasting charge into this wall, years ago.", 0xE0B060;
 		end;
 	}
-	if (A1Charges && A1Fuse <= gettimetick(2))
-		A1Charges = 0;
 	if (A1Charges & .@bit) {
-		dispbottom "This one's lit. " + (A1Fuse - gettimetick(2)) + " seconds left for the rest!", 0xE0B060;
+		dispbottom "This one's set. It'll go up with the others.", 0xE0B060;
 		end;
 	}
 	progressbar "FFAA66", 3;
-	if (!A1Charges || A1Fuse <= gettimetick(2)) {
-		A1Charges = 0;
-		A1Fuse = gettimetick(2) + 240;
-		deltimer "RotwoodDen::OnFuse";
-		addtimer 241000, "RotwoodDen::OnFuse";
-	}
 	A1Charges |= .@bit;
 	questinfo_refresh;
 	if (A1Charges != 7) {
-		dispbottom "The fuse catches. " + callfunc("F_BitCount", A1Charges) + " of 3 lit, and " +
-			(A1Fuse - gettimetick(2)) + " seconds left.", 0xE0B060;
+		.@set = callfunc("F_BitCount", A1Charges);
+		dispbottom "The charge is set, " + .@set + " of 3. Something heard you!", 0xE0B060;
+		getmapxy .@m$, .@x, .@y, BL_NPC;
+		areamonster .@m$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "--ja--", 31145, 1 + .@set;	// Brood Soldier
 		end;
 	}
-	deltimer "RotwoodDen::OnFuse";
 	specialeffect2 EF_SCREEN_QUAKE;
 	soundeffect "earth_quake.wav", 0;
 	dispbottom "Three dull thumps, one after another, and the whole den shakes. The breach is shut. The Mine Clerk " +

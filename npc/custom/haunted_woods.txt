@@ -453,6 +453,7 @@ S_Start:
 		.@spot = callsub(S_Open);
 		areamonster .Map$, .@spot / 1000 - 2, .@spot % 1000 - 2, .@spot / 1000 + 2, .@spot % 1000 + 2, "--ja--",
 			31104, 5;
+		callfunc "F_Rouse", 31104, 5;
 		callsub S_Track, 5;
 	}
 	// The procession starts at a random point of the Horseman's loop and walks it from there.

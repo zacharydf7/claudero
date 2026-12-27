@@ -196,8 +196,8 @@ OnInit:
 
 //===== The Frozen Runes =====================================
 // Four rune stones on Rimeholt's third floor, touched in the order the Rune-Reader's verse gives (.Order, by the number
-// after each stone's #). A5Runes counts the stones touched in order so far; a wrong stone resets it and wakes two Rime
-// Giants, unless any it woke before are still alive. The fourth wakes the Rune Warden, which the quest counts
+// after each stone's #). A5Runes counts the stones touched in order so far; a wrong stone wakes two Rime Giants, unless
+// any it woke before are still alive. The fourth right one wakes the Rune Warden, which the quest counts
 // (db/import/quest_db.yml). Only one Rune Warden is out on the server at a time. If it's already out and not fighting
 // anyone, the stones call it back, as the Tomb Robber's last tomb does (valley_of_kings.txt).
 
@@ -259,9 +259,8 @@ OnInit:
 		if (select("Touch the rune:Leave it") == 2)
 			close;
 		if (.@n != .Order[A5Runes]) {
-			A5Runes = 0;
-			mes "The rune flares and goes dark, and every other rune on the floor goes dark with it. Something huge " +
-				"stirs in the ice.";
+			mes "The rune flares, but it isn't the next one. Something huge stirs in the ice." +
+				(A5Runes ? " The runes you've already touched in order still count." : "");
 			close2;
 			getmapxy(.@map$, .@x, .@y, BL_NPC);
 			.@event$ = strnpcinfo(0) + "::OnGiantDead";

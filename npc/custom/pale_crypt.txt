@@ -1042,7 +1042,8 @@ OnInit:
 
 //===== Six Fires ============================================
 // Bettony keeps the heath's six pyres, and hasn't the legs for it any more. A torch lit at her fire has to touch all
-// six before it burns out (@TorchUntil; @Torched has a bit for each pyre, as HeathPyre in soulfall.txt numbers them).
+// six. It burns for 3 minutes (@TorchUntil), and can be lit again at her fire or at any pyre that's been touched.
+// A4Pyres has a bit for each of those, as HeathPyre in soulfall.txt numbers them.
 a4_soul01,39,312,4	script	Bettony	4_F_HUWOMAN,{
 	mes "[Bettony]";
 	if (checkquest(94014) == 2) {
@@ -1053,17 +1054,17 @@ a4_soul01,39,312,4	script	Bettony	4_F_HUWOMAN,{
 		mes "Six fires, six rounds a night, and every one of those rounds with something chewing on my skirts. I'm " +
 			"alive, before you ask. Somebody has to be.";
 		mes "They all want relighting from the one flame. It's got to be the same fire in all of them, or it doesn't " +
-			"hold the dead. And a torch out here lasts ^0000FF3 minutes^000000.";
+			"hold the dead. A torch out here lasts ^0000FF3 minutes^000000, but any fire you've lit will light it again.";
 		mes "^777777(" + callfunc("F_PowerLine", 140, 143) + ")^000000";
 		next;
 		if (select("I'll do your round:Not now") == 2)
 			close;
 		setquest 94014;
+		A4Pyres = 0;
 		mes "[Bettony]";
 	}
-	if (@Torched == 63) {
+	if (A4Pyres == 63) {
 		callfunc "F_SideDone", 94014, "#SoulLegacy", 2, 150, "Six Fires";
-		@Torched = @TorchUntil = 0;
 		mes "I can see all six from here. Would you look at that. I haven't sat down after dark in nine years.";
 		getexp 5400000, 4300000;
 		Zeny += 150000;
@@ -1071,52 +1072,52 @@ a4_soul01,39,312,4	script	Bettony	4_F_HUWOMAN,{
 		getitem 60056, 1;	// Warding Seal
 		close;
 	}
-	mes "Light the torch here, then touch it to all six pyres. The dead don't like it, but they won't put it out. " +
-		"Falling over will. Plan your way round before you start.";
+	mes (A4Pyres ? "You've lit ^0000FF" + callfunc("F_BitCount", A4Pyres) + " of 6^000000. " : "") + "Light the torch " +
+		"here, then touch it to all six pyres. If it goes out on you, light it again here, or at one you've done.";
 	next;
 	if (select("Light a torch:Not yet") == 2)
 		close;
-	@Torched = 0;
 	@TorchUntil = gettimetick(2) + 180;
 	close2;
 	specialeffect2 EF_FIREHIT;
-	dispbottom "The torch is lit. You have 3 minutes to touch all six pyres.", 0xFFCC66;
+	dispbottom "The torch is lit. It burns for 3 minutes.", 0xFFCC66;
 	end;
 
 OnPCDieEvent:
-	if (@TorchUntil && @Torched != 63) {
-		@TorchUntil = 0;
-		dispbottom "The torch goes out under you. Bettony has more.", 0xFFCC66;
-	}
+	if (@TorchUntil > gettimetick(2) && A4Pyres != 63)
+		dispbottom "The torch goes out under you. Light it again at Bettony's fire or a pyre you've lit.", 0xFFCC66;
+	@TorchUntil = 0;
 	end;
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(94014) == -1 && BaseLevel >= 138";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94014) == 1 && @Torched == 63";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94014) == 1 && A4Pyres == 63";
 	end;
 }
 
-// F_Torch <pyre>: the attached player touches a pyre. Returns whether they had a torch to touch it with.
+// F_Torch <pyre>: the attached player touches a pyre. Returns whether Six Fires needs them to.
 function	script	F_Torch	{
-	if (checkquest(94014) != 1 || !@TorchUntil || @Torched == 63)
+	if (checkquest(94014) != 1 || A4Pyres == 63)
 		return false;
+	if (A4Pyres & 1 << getarg(0)) {
+		@TorchUntil = gettimetick(2) + 180;
+		specialeffect2 EF_FIREHIT;
+		dispbottom "You light your torch again from this pyre. It burns for 3 minutes.", 0xFFCC66;
+		return true;
+	}
 	.@left = @TorchUntil - gettimetick(2);
 	if (.@left <= 0) {
-		@TorchUntil = 0;
-		dispbottom "Your torch burned out before you got here. Bettony has more.", 0xFFCC66;
+		dispbottom "You need a burning torch. Light it at Bettony's fire" + (A4Pyres ? " or a pyre you've lit" : "") + ".",
+			0xFFCC66;
 		return true;
 	}
-	if (@Torched & 1 << getarg(0)) {
-		dispbottom "This one's lit already. The torch has " + .@left + " seconds left.", 0xFFCC66;
-		return true;
-	}
-	@Torched |= 1 << getarg(0);
+	A4Pyres |= 1 << getarg(0);
+	questinfo_refresh;
 	specialeffect EF_FIREHIT;
-	.@n = callfunc("F_BitCount", @Torched);
-	if (.@n == 6) {
-		questinfo_refresh;
-		dispbottom "All six, from the one flame, with " + .@left + " seconds to spare. Tell Bettony.", 0xFFCC66;
-	} else
+	.@n = callfunc("F_BitCount", A4Pyres);
+	if (.@n == 6)
+		dispbottom "All six, from the one flame. Tell Bettony.", 0xFFCC66;
+	else
 		dispbottom "Lit: " + .@n + " of 6. The torch has " + .@left + " seconds left.", 0xFFCC66;
 	return true;
 }

@@ -49,8 +49,8 @@ He drops the Black Hood, a garment for dodging, and nobody else does.
 ## Dead to Rights
 
 Magistrate Thale, in the middle of the village, wants the dead to stop complaining. There are five tasks: hear them
-out, read his ledger, walk the last walk to the gallows without a tree getting hold of you, beat the Hangman, and decide
-what happens to the magistrate. Your verdict also decides your reward:
+out, read his ledger, walk the last walk past the trees to the gallows, beat the Hangman, and decide what happens to the
+magistrate. Your verdict also decides your reward:
 
 - **The rope:** Thale's Chain of Office, with STR +1, VIT +1 and 5% more damage against Demihuman monsters.
 - **The book:** The Names, Read Out, with INT +1, DEX +1 and 20% resistance to Curse.

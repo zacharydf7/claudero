@@ -335,8 +335,8 @@ a1_fild04,118,82,9,8	monster	Ghost Wolf	31103,5,5000,10000
 a1_fild04,236,78,9,8	monster	Ghost Wolf	31103,5,5000,10000
 a1_fild04,318,196,8,9	monster	Ghost Wolf	31103,5,5000,10000
 a1_fild04,158,306,9,8	monster	Ghost Wolf	31103,5,5000,10000
-a1_fild04,323,326,16,14	monster	Pumpkin Wraith	31104,25,5000,10000
-a1_fild04,323,326,16,14	monster	Jack-o'-Lurker	31107,10,10000,20000
+a1_fild04,323,326,16,14	monster	Pumpkin Wraith	31104,20,5000,10000
+a1_fild04,323,326,16,14	monster	Jack-o'-Lurker	31107,15,10000,20000
 a1_fild04,150,222,24,20	monster	Lantern Ghost	31109,10,7000,15000
 a1_fild04,252,222,22,20	monster	Lantern Ghost	31109,10,7000,15000
 a1_fild04,152,132,26,20	monster	Night Mare	31110,8,10000,20000

@@ -66,7 +66,7 @@ If nobody hurts him for a minute, he heals and starts over.
   You get a unique at the end, once per account.
 - **Broken Formation:** defeat the Hierophant and his whole squad within 30 seconds of the first. The count shows on
   your screen. You get the Hierophant's Standard, a shield that's better with somebody beside you.
-- **Don't Look:** defeat 10 Gorgons. Every time one turns you to stone, you lose two from your count. You get the
+- **Don't Look:** defeat 10 Gorgons. One that turns you to stone doesn't count. You get the
   Gorgon-Glass Goggles, which halve the time you're stone.
 - **Charting the Dead:** the Cartographer, by the western way in from the Wastes, once you've finished The Surveyor's
   Cairns. Walk up to all eight tombs. You get the Patrol Map, which shows every squad on your minimap while you carry

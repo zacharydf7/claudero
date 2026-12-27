@@ -76,8 +76,9 @@ She only comes when a ship is lost, and stays for 15 minutes, or longer if you'r
 
 - **The False Lights,** for level 62 and up, is a story. Three parts are here, and the last,
   **The Buyer,** is in [Smugglers' Cove](/guide/cove).
-- **Four in the Dark:** have all four beacons dark at once, within three minutes. You get the title
-  **Lightbreaker**, a Silver Key and 100 Legacy XP, once for each account.
+- **Four in the Dark:** put out all four beacons, in any order. Each time, three Wrecker Cutthroats come running. A beacon
+  you've put out still counts when it burns again. You get the title **Lightbreaker**, a Silver Key and 100 Legacy XP,
+  once for each account.
 - For Harbor Tokens: two Wet Blankets for 1, or the **Harbor Watch Coat** for 8, unique armor that keeps the hooks and the
   Widow's song from pulling you. For three Widow's Combs, 30 Brine Crystals and 30 Seal Blubber: the **Keelsong**, a unique
   staff for Water and Wind.

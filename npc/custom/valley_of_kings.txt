@@ -168,7 +168,11 @@ S_Gazes:
 			sc_start SC_STONE, isequipped(60660) ? 1000 : 2000, 0, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF;
 			dispbottom "She looks right at you, and your legs turn to stone. When her eyes glow, get behind her.",
 				0xFFAA66;
-			callfunc "F_GorgonSeen", -2;
+			.@saw$ = "$@GorgonSaw" + .@g + "$";
+			if (checkquest(92058) == 1 && A2Gorgons < 10 && !compare(getd(.@saw$), "|" + getcharid(3) + "|")) {
+				setd .@saw$, getd(.@saw$) + "|" + getcharid(3) + "|";
+				dispbottom "Don't Look: she's turned you to stone, so she won't count.", 0xE8D090;
+			}
 			detachrid;
 		}
 		if (.@n)
@@ -807,13 +811,14 @@ a2_fild05,1,1,0	duplicate(#vkshadow)	#vkdecree0	HIDDEN_NPC
 a2_fild05,1,1,0	duplicate(#vkshadow)	#vkdecree1	HIDDEN_NPC
 a2_fild05,1,1,0	duplicate(#vkshadow)	#vkdecree2	HIDDEN_NPC
 
-// F_GorgonSeen <change>: Don't Look (92058): A2Gorgons counts up with every Gorgon the attached player beats, and being
-// turned to stone costs two.
-function	script	F_GorgonSeen	{
-	if (checkquest(92058) != 1 || A2Gorgons >= 10)
+// F_GorgonBeaten <gid>: Don't Look (92058): A2Gorgons counts every Gorgon the attached player beats, unless she has
+// turned them to stone. $@GorgonSaw<gid>$ keeps the account IDs of those she has, until she dies (F_ValleyKill), since a
+// respawned one keeps her GID.
+function	script	F_GorgonBeaten	{
+	if (checkquest(92058) != 1 || A2Gorgons >= 10 ||
+			compare(getd("$@GorgonSaw" + getarg(0) + "$"), "|" + getcharid(3) + "|"))
 		return;
-	.@now = A2Gorgons + getarg(0);
-	A2Gorgons = max(0, .@now);
+	A2Gorgons++;
 	showscript "Gorgons: " + A2Gorgons + " of 10", getcharid(3), SELF;
 	if (A2Gorgons < 10)
 		return;
@@ -1242,15 +1247,14 @@ S_Formation:
 S_Look:
 	mes "[Inspector Farrow]";
 	if (checkquest(92058) == 1) {
-		mes "You've put down ^0000FF" + A2Gorgons + " of 10^000000. Every time one of them turns you to stone, I take " +
-			"two off.";
+		mes "You've put down ^0000FF" + A2Gorgons + " of 10^000000. One that turns you to stone doesn't count.";
 		mes "When her eyes ^0000FFglow^000000 you've got two seconds. ^0000FFGet behind her^000000.";
 		close;
 	}
 	mes "You'll have seen the statues, in the middle of the valley. Good work. Very lifelike. That one on the left " +
 		"used to be my assistant.";
-	mes "Put down ^0000FF10 Gorgons^000000 for me. Every time one of them ^0000FFturns you to stone^000000, I take " +
-		"two off the count. I want to know that it can be done. I'd like to tell his mother something.";
+	mes "Put down ^0000FF10 Gorgons^000000 for me. One that ^0000FFturns you to stone^000000 doesn't count. I want " +
+		"to know that it can be done. I'd like to tell his mother something.";
 	next;
 	if (select("I won't look:Not now") == 2)
 		close;
@@ -1407,7 +1411,8 @@ function	script	F_ValleyKill	{
 	.@map$ = strcharinfo(3);
 	.@valley = .@map$ == "a2_fild05";
 	.@race = getvariableofnpc(.RaceEnd, "Valley");
-	if (!.@valley || !.@race || inarray(getvariableofnpc(.Guard, "Valley"), killedgid) < 0)
+	.@gid = killedgid;
+	if (!.@valley || !.@race || inarray(getvariableofnpc(.Guard, "Valley"), .@gid) < 0)
 		.@race = 0;
 	.@pick = getarg(3) == 1 && inarray($@A2Maps$, .@map$) >= 0;
 	if (!.@valley && !.@pick)
@@ -1418,7 +1423,7 @@ function	script	F_ValleyKill	{
 		if (.@race)
 			set getvariableofnpc(.Helped[.@aid], "Valley"), .@race;
 		if (getarg(0) == 31237)
-			callfunc "F_GorgonSeen", 1;
+			callfunc "F_GorgonBeaten", .@gid;
 		if (getarg(0) == 31239 || getarg(0) == 31241)
 			callfunc "F_ValleyMarks";
 		if (getarg(0) == 31241 && checkquest(92056) == 1)
@@ -1431,6 +1436,8 @@ function	script	F_ValleyKill	{
 		getitem 60022, 1;	// Bronze Key
 		dispbottom "The Robber's Lockpick twitches in your bag. There was a Bronze Key on that one.", 0xFFD27F;
 	}
+	if (getarg(0) == 31237)
+		setd "$@GorgonSaw" + .@gid + "$", "";
 	return;
 }
 

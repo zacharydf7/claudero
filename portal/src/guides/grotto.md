@@ -64,8 +64,9 @@ She stands by the way out, with work for level 62 and up.
 - **Into the Nest** is the second half of Cut Loose, but you can start here. Keep four captives alive for their minute, find
   out in the eastern tunnels why the spiders came up, and end it. You get a random unique and 300 Legacy XP, each once for
   each account.
-- **Leave the Eggs:** walk the Brood Chamber from one end to the other without a sac breaking near you. You get **Dalla's Silk
-  Cloak**, a unique garment that makes you faster while nothing hits you, and 100 Legacy XP once for each account.
+- **Leave the Eggs:** walk the Brood Chamber from one end to the other, past five marks, without a sac breaking near you. If
+  one does, go back to the last mark you reached. You get **Dalla's Silk Cloak**, a unique garment that makes you faster
+  while nothing hits you, and 100 Legacy XP once for each account.
 
 ## Eskil
 
