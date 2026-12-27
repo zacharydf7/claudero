@@ -36,7 +36,7 @@ a1_camp,60,88,5	script	Collector	4_M_EINOLD,{
 			+ #CollSets + " full sets, Item Find +" + (3 * #CollSets) + "%.";
 		mes "Cards: ^0000FF" + #CollCN + "^000000, ATK and MATK +" + (#CollCN / 25) + "%.";
 		next;
-		switch (select("The sets:The rewards:Rank up a unique or set piece:Leave")) {
+		switch (select("The sets:The synergies:The rewards:Rank up a unique or set piece:Leave")) {
 		case 1:
 			mes "[Collector]";
 			for (.@s = 0; .@s < $@CollSets; .@s++)
@@ -46,6 +46,14 @@ a1_camp,60,88,5	script	Collector	4_M_EINOLD,{
 			break;
 		case 2:
 			mes "[Collector]";
+			mes "Some finds bring out the best in each other: one teaches you a skill, and the other makes it strong. "
+				+ "Wear both at once and I'll write the pair down.";
+			if (!callfunc("F_SynergyLog"))
+				mes "Your people haven't found any yet.";
+			next;
+			break;
+		case 3:
+			mes "[Collector]";
 			mes "Each new unique pays " + $@CollMarks[0] + " Marks, and every 10 give All stats +1.";
 			mes "Each new set item pays " + $@CollMarks[1] + " Marks, a set's last piece " + $@CollSetMarks
 				+ " more, and each full set gives Item Find +3%.";
@@ -53,7 +61,7 @@ a1_camp,60,88,5	script	Collector	4_M_EINOLD,{
 			mes "Every character on your account shares the record and its bonuses. A card counts loose or slotted.";
 			next;
 			break;
-		case 3:
+		case 4:
 			callsub S_Rank;
 			break;
 		default:

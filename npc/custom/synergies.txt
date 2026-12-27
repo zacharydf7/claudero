@@ -1,0 +1,118 @@
+//===== Synergies ============================================
+//= Pairs of an item that lets its wearer use a skill (an enabler) and a unique or set piece that strengthens that skill
+//= (#293). The first time a character on the account wears both halves, a message says so and the pair goes in the
+//= account's log, #Syn_<enabler>[<item>], which the Collector in each camp and the portal show. Nobody lists the rest in
+//= the game: finding them is the fun.
+//= deploy/uniques/build.py writes the pairs, with the class audit's rules (deploy/uniques/audit.py).
+//============================================================
+
+-	script	Synergies	-1,{
+	end;
+
+OnInit:
+	// $@Syn_<enabler> is what it strengthens. A set's bonus is one enabler, under its first piece's ID: $@SynSet_<enabler>
+	// has the other pieces to wear with it.
+	// Synergies, written by deploy/uniques/build.py.
+	setarray $@SynEnabler, 61031, 61017, 61725, 1366, 4053, 61726, 61020, 61023, 61005, 1131, 1133, 4414, 61176, 61728,
+		61091, 62009, 62015, 4088, 61727, 4048, 61007, 61729, 4084;
+	setarray $@Syn_61031, 61006, 61033, 61034, 61100, 61121, 61156, 61361, 61386, 61390, 61730, 61731;
+	setarray $@Syn_61017, 61026, 61051, 61055, 61076, 61184, 61260, 61686, 61397, 61409, 61457, 61463, 61485, 61499,
+		61732, 62056, 62057, 62058;
+	setarray $@Syn_61725, 61026, 61051, 61055, 61076, 61184, 61260, 61686, 61397, 61409, 61457, 61463, 61485, 61499,
+		61732, 62056, 62057, 62058;
+	setarray $@Syn_1366, 61026, 61055, 61076, 61260, 61686, 61457, 61463, 61485, 61499, 61732, 62056, 62057, 62058;
+	setarray $@Syn_4053, 61026, 61051, 61055, 61076, 61184, 61260, 61686, 61397, 61409, 61457, 61463, 61485, 61499,
+		61732, 62056, 62057, 62058;
+	setarray $@Syn_61726, 61042, 61733, 61735;
+	setarray $@Syn_61020, 61051, 61113;
+	setarray $@Syn_61023, 61053, 61152;
+	setarray $@Syn_61005, 61100, 61730;
+	setarray $@Syn_1131, 61100, 61731;
+	setarray $@Syn_1133, 61100, 61730;
+	setarray $@Syn_4414, 61106;
+	setarray $@Syn_61176, 61109;
+	setarray $@Syn_61728, 61110, 61736;
+	setarray $@Syn_61091, 61129;
+	setarray $@Syn_62009, 61143;
+	setarray $@SynSet_62009, 62010, 62011;
+	$@SynName_62009$ = "Gravewarden's Vigil";
+	setarray $@Syn_62015, 61144;
+	setarray $@SynSet_62015, 62016, 62017;
+	$@SynName_62015$ = "Nightstalker's Garb";
+	setarray $@Syn_4088, 61144;
+	setarray $@Syn_61727, 61733, 61734;
+	setarray $@Syn_4048, 61733, 61734;
+	setarray $@Syn_61007, 61734, 61735;
+	setarray $@Syn_61729, 61734, 61735;
+	setarray $@Syn_4084, 61734, 61735;
+	// End of synergies.
+	end;
+
+// At login the account's variables and the player's screen take a moment to load, and a message sent before then is lost.
+OnPCLoginEvent:
+	addtimer 5000, "Synergies::OnLoaded";
+	end;
+
+OnPCStatCalcEvent:
+	if (@SynLoaded) {
+		deltimer "Synergies::OnWorn";
+		addtimer 1000, "Synergies::OnWorn";
+	}
+	end;
+
+OnLoaded:
+	@SynLoaded = 1;
+OnWorn:
+	freeloop(1);
+	// What the player wears and the cards in it. A copy with more slots, or a foil or elite card, counts as the original,
+	// which isequipped does for no card. It also finds each card only once until the next stat calculation.
+	for (.@slot = 0; .@slot < EQI_MAX; .@slot++) {
+		if (!getequipisequiped(.@slot))
+			continue;
+		.@worn[getarraysize(.@worn)] = originalitem(getequipid(.@slot));
+		for (.@c = 0; .@c < 4; .@c++)
+			.@worn[getarraysize(.@worn)] = originalitem(getequipcardid(.@slot, .@c));
+	}
+	for (.@e = 0; .@e < getarraysize($@SynEnabler); .@e++) {
+		.@enabler = $@SynEnabler[.@e];
+		.@on = inarray(.@worn, .@enabler) >= 0;
+		for (.@i = 0; .@i < getarraysize(getd("$@SynSet_" + .@enabler)); .@i++) {
+			if (inarray(.@worn, getd("$@SynSet_" + .@enabler + "[" + .@i + "]")) < 0)
+				.@on = false;
+		}
+		if (!.@on)
+			continue;
+		for (.@i = 0; .@i < getarraysize(getd("$@Syn_" + .@enabler)); .@i++) {
+			.@item = getd("$@Syn_" + .@enabler + "[" + .@i + "]");
+			if (inarray(.@worn, .@item) < 0 || getd("#Syn_" + .@enabler + "[" + .@item + "]"))
+				continue;
+			setd "#Syn_" + .@enabler + "[" + .@item + "]", 1;
+			dispbottom "Synergy discovered: " + callfunc("F_SynergyName", .@enabler) + " + " + getitemname(.@item) + ".",
+				0xFFD700;
+			specialeffect2 EF_BLESSING;
+		}
+	}
+	end;
+}
+
+// F_SynergyLog: shows the pairs the attached player's account has found in the open dialog, and returns how many.
+function	script	F_SynergyLog	{
+	freeloop(1);
+	for (.@e = 0; .@e < getarraysize($@SynEnabler); .@e++) {
+		.@enabler = $@SynEnabler[.@e];
+		for (.@i = 0; .@i < getarraysize(getd("$@Syn_" + .@enabler)); .@i++) {
+			.@item = getd("$@Syn_" + .@enabler + "[" + .@i + "]");
+			if (!getd("#Syn_" + .@enabler + "[" + .@item + "]"))
+				continue;
+			mes "^0000FF" + callfunc("F_SynergyName", .@enabler) + "^000000 + ^0000FF" + getitemname(.@item) + "^000000";
+			.@found++;
+		}
+	}
+	return .@found;
+}
+
+// F_SynergyName <enabler>: its name, a set's for a set.
+function	script	F_SynergyName	{
+	.@set$ = getd("$@SynName_" + getarg(0) + "$");
+	return .@set$ != "" ? .@set$ : getitemname(getarg(0));
+}

@@ -491,14 +491,14 @@ class ProcFloorTests(unittest.TestCase):
 
 class BrowserTests(unittest.TestCase):
     def test_write_browser_should_keep_super_novice_gear_apart_when_other_classes_share_its_skills(self):
-        classes = {u['id']: u['classes'] for u in
-                   json.loads(uniques.BROWSER.read_text(encoding='utf-8'))['uniques']}
+        entries = {u['id']: u for u in json.loads(uniques.BROWSER.read_text(encoding='utf-8'))['uniques']}
+        classes = {item: u['classes'] for item, u in entries.items()}
         knife, veilpiercer = 61560, 61046  # both for Back Stab
 
         self.assertEqual(classes[knife], ['Super Novice'])
+        self.assertEqual(entries[knife]['wearers'], ['Super Novice'])
         self.assertEqual(classes[61717], ['Hyper Novice'])  # Cloak of Borrowed Pages
-        self.assertIn('Rogue', classes[veilpiercer])
-        self.assertNotIn('Super Novice', classes[veilpiercer])
+        self.assertEqual(classes[veilpiercer], ['Rogue', 'Super Novice'])
 
 
 class FoxtailTests(unittest.TestCase):
@@ -519,23 +519,141 @@ class FoxtailTests(unittest.TestCase):
         self.assertNotIn('MagicAttack', uniques.unique_stats(foxtail))
 
 
-class JobsTests(unittest.TestCase):
-    def test_item_db_should_give_uniques_tied_to_skills_only_jobs_that_learn_one_when_built(self):
-        db = uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']
-        tags = {u.name: u.skills for u in uniques.UNIQUES}
-        tied = 0
-        for item in db:
-            skills = uniques.own_skills(item.get('Script', ''), tags.get(item.get('Name'), []))
-            # Uniques and mythics, with their socketed versions, share this effect with MVP cards. Set pieces have their
-            # own, since they work without the set's skills.
-            if item.get('Flags', {}).get('DropEffect') == 'RED_PILLAR' and item['Type'] != 'Card' and skills:
-                tied += 1
-                with self.subTest(item['Name']):
-                    self.assertNotIn('All', item['Jobs'])
-                    learns = uniques.learns(reborn='Classes' in item)
-                    self.assertEqual([job for job in item['Jobs'] if not learns[job] & skills], [])
-        self.assertGreater(tied, 150)
+class AuditRuleTests(unittest.TestCase):
+    """The class audit's rules (audit.py) on made-up items: a rod and a ring for Fire Bolt, which only a Mage learns."""
+    ROD = {'Id': 1, 'Type': 'Weapon', 'SubType': 'Staff', 'Locations': {'Right_Hand': True}, 'Jobs': {'Mage': True},
+           'Script': 'bonus2 bSkillAtk,"MG_FIREBOLT",20;'}
+    LEARNS = {job: {'MG_FIREBOLT'} if job == 'Mage' else set() for job in uniques.audit.JOBS}
 
+    @staticmethod
+    def grants(**fields):
+        return {'Id': 2, 'Type': 'Armor', 'Locations': {'Both_Accessory': True}, 'Jobs': {'All': True},
+                'Script': 'skill "MG_FIREBOLT",3;', **fields}
+
+    def opened(self, item, *granters, needs={}):
+        own_skills = lambda item: uniques.own_skills(item.get('Script', ''))
+        return uniques.audit.decide({item['Id']: item}, granters, self.LEARNS, own_skills, needs)[item['Id']]
+
+    def test_decide_should_open_to_everyone_who_can_hold_it_when_no_skill_is_involved(self):
+        rod = {**self.ROD, 'Script': 'bonus bMatk,10;'}
+
+        self.assertEqual(self.opened(rod), {job: ('shared',) for job in uniques.audit.HOLDERS['Staff'] - {'Mage'}})
+
+    def test_decide_should_open_only_to_classes_that_hold_the_weapon_when_another_item_grants_the_skill(self):
+        found = self.opened(self.ROD, self.grants())
+
+        self.assertEqual(found['Acolyte'], ('granted', 'MG_FIREBOLT', 2))
+        self.assertEqual(set(found), uniques.audit.HOLDERS['Staff'] - {'Mage'})
+
+    def test_decide_should_keep_an_item_closed_when_its_new_wearers_cannot_get_the_skill(self):
+        self.assertEqual(self.opened(self.ROD), {})
+        self.assertEqual(self.opened(self.ROD, self.grants(Jobs={'Knight': True})), {})    # a Knight has no staff
+        # Both go in the right hand, or the granting shield needs a hand the two-handed staff takes.
+        self.assertEqual(self.opened(self.ROD, self.grants(Type='Weapon', SubType='Mace', Locations={'Right_Hand': True})), {})
+        self.assertEqual(self.opened({**self.ROD, 'SubType': '2hStaff', 'Locations': {'Both_Hand': True}},
+                                     self.grants(Locations={'Left_Hand': True})), {})
+
+    def test_decide_should_keep_an_item_closed_when_the_granted_skill_needs_a_weapon_the_class_does_not_hold(self):
+        ring = {**self.ROD, 'Type': 'Armor', 'Locations': {'Garment': True}}
+
+        self.assertEqual(set(self.opened(ring, self.grants(), needs={'MG_FIREBOLT': {'Book'}})), {'Sage', 'Priest'})
+        self.assertEqual(self.opened(self.ROD, self.grants(), needs={'MG_FIREBOLT': {'Book'}}), {})
+
+    def test_decide_should_keep_an_item_closed_when_only_a_card_for_a_shield_it_rules_out_grants_the_skill(self):
+        card = self.grants(Type='Card', Locations={'Left_Hand': True})
+        ring = {**self.ROD, 'Type': 'Armor', 'Locations': {'Garment': True}}
+
+        self.assertEqual(set(uniques.audit.JOBS) - set(self.opened(ring, card)), {'Mage', *uniques.audit.GUNS})
+        self.assertEqual(self.opened({**self.ROD, 'SubType': '2hStaff', 'Locations': {'Both_Hand': True}}, card), {})
+        self.assertIn('Acolyte', self.opened(self.ROD, card))
+
+    def test_synergies_should_leave_out_classes_that_learn_the_skill_when_given_a_pair(self):
+        rod = {**self.ROD, 'Jobs': {'Mage': True, 'Acolyte': True, 'Priest': True}}
+        own_skills = lambda item: uniques.own_skills(item.get('Script', ''))
+
+        self.assertEqual(uniques.audit.synergies({1: rod}, [self.grants(Jobs={'All': True, 'Priest': False})], self.LEARNS,
+                                                 own_skills, {}), [(2, 1, 'MG_FIREBOLT', ['Acolyte'])])
+
+
+class AuditTests(unittest.TestCase):
+    """The class audit's rules (#293) on the items as they are."""
+    # Open before the audit to classes that don't hold their type: two foxtails, which are staves made for Summoners, and
+    # those UNIQUE-AUDIT.md lists, since nothing closes without the owners' approval.
+    OPEN_BEFORE = {61563, 61650, 61007, 61014, 61090, 61182, 61224, 61255, 61274, 61305, 61311, 61320, 61337, 61343, 61365, 61376, 61391,
+                   61402, 61433, 61554, 61603, 61608, 61647, 61655, 61697, 61719}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.items, cls.granters, *cls.rest = uniques.audited()
+        cls.browser = json.loads(uniques.BROWSER.read_text(encoding='utf-8'))
+        info = uniques.ITEM_INFO.read_bytes().decode('cp949')
+        cls.listed = {int(item_id): jobs for item_id, jobs in
+                      re.findall(r'^\t\[(\d+)\] = \{(?:(?!^\t\},).)*?"Jobs:\^6666CC (.*?)\^000000"', info, re.M | re.S)}
+
+    def test_item_db_should_open_each_unique_to_exactly_the_classes_the_audit_finds_when_built(self):
+        bare = {item_id: {**item, 'Jobs': {'Novice': True}} for item_id, item in self.items.items()}
+        found = uniques.audit.decide(bare, self.granters, *self.rest)
+
+        for item_id, item in self.items.items():
+            with self.subTest(item['Name']):
+                fits = uniques.audit.wearers(item)
+                self.assertEqual(set(found[item_id]) - fits, set())
+                if item_id not in self.OPEN_BEFORE | set(uniques.audit.CLASS_ONLY):
+                    self.assertEqual(fits - set(found[item_id]), set())
+
+    def test_item_db_should_open_the_twinspark_rod_to_acolyte_classes_when_built(self):
+        self.assertLess({'Acolyte', 'Priest', 'Monk'}, uniques.audit.wearers(self.items[61006]))
+
+    def test_item_info_should_name_the_same_classes_as_the_item_db_when_built(self):
+        everyone = {'Novice', *uniques.audit.JOBS}
+        for item_id, item in self.items.items():
+            if item_id not in self.listed or item.keys() & {'Classes', 'Gender'}:    # a charm's description has no Jobs line
+                continue
+            called = {'All': everyone, 'Novice': {'Novice'}}
+            for job in uniques.audit.JOBS:
+                for name in uniques.job_names({'Jobs': {job}}, item.get('EquipLevelMin', 1)):
+                    called.update(dict.fromkeys(name.split(' and '), {job}))
+            _, but, names = self.listed[item_id].rpartition('All except ')
+            words = re.split(' and |, ', names)
+            # "Swordman and Thief classes, Novice" names two families and Novices.
+            families = max((n for n, word in enumerate(words, 1) if word.endswith(' classes')), default=0)
+            named = set().union(*(uniques.audit.FAMILIES[word.removesuffix(' classes')] for word in words[:families]),
+                                *(called[word] for word in words[families:]))
+            own = item.get('Jobs', {'All': True})
+            with self.subTest(item['Name']):
+                self.assertEqual(everyone - named if but else named, {job for job in everyone if own.get(job, own.get('All'))})
+
+    def test_item_info_should_name_no_class_of_the_other_gender_when_an_item_is_limited_to_one(self):
+        others = {'Male': {'Dancer', 'Gypsy', 'Wanderer', 'Trouvere'}, 'Female': {'Bard', 'Clown', 'Minstrel', 'Troubadour'}}
+        for item_id, item in self.items.items():
+            if 'Gender' in item:
+                with self.subTest(item['Name']):
+                    self.assertEqual(others[item['Gender']] & set(re.findall(r'\w+', self.listed[item_id])), set())
+
+    def test_new_uniques_should_each_drop_from_one_monster_on_a_map_of_its_own_when_built(self):
+        mobs = yaml.safe_load((uniques.ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))['Body']
+        names = {self.items[item_id]['AegisName'] for item_id in range(61725, 61737)}
+        droppers = [mob['Id'] for mob in mobs for drop in mob.get('Drops', []) if drop['Item'] in names]
+        database = json.loads((uniques.ROOT / 'portal/src/database.json').read_text(encoding='utf-8'))
+        maps = [monster['maps'][0][0] for monster in database['monsters'] if monster['id'] in droppers]
+
+        self.assertEqual((len(droppers), len(set(droppers)), len(set(maps))), (12, 12, 12))
+
+    def test_new_enablers_should_each_have_two_payoffs_when_built(self):
+        for enabler in range(61725, 61730):
+            pairs = [pair for pair in self.browser['synergies'] if pair['enabler'] == enabler]
+            with self.subTest(enabler):
+                self.assertGreaterEqual(len(pairs), 2)
+
+    def test_synergies_txt_should_have_every_pair_when_built(self):
+        script = uniques.SYNERGIES.read_text(encoding='utf-8')
+        scripted = {(int(enabler), int(item)) for enabler, items in re.findall(r'setarray \$@Syn_(\d+),([^;]+);', script)
+                    for item in items.split(',')}
+
+        self.assertEqual(scripted, {(pair['enabler'], pair['item']) for pair in self.browser['synergies']})
+
+
+class JobsTests(unittest.TestCase):
     def test_skill_limits_should_leave_out_jobs_without_the_skills_when_the_base_fits_more(self):
         spear = {'Name': 'Spear', 'Jobs': {'Crusader': True, 'Knight': True, 'Swordman': True}}
 

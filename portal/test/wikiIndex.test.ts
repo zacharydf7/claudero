@@ -7,13 +7,15 @@ import { loadDatabase } from "../src/database.ts";
 import { loadGarden } from "../src/garden.ts";
 import { loadGuides } from "../src/guides.ts";
 import { loadJournal } from "../src/journal.ts";
+import { loadObtainable } from "../src/obtainable.ts";
 import { loadRelics } from "../src/relics.ts";
+import { loadUniques } from "../src/uniques.ts";
 import { loadWiki, parseWiki, WIKI_KINDS } from "../src/wiki.ts";
 import { indexWiki, searchWiki, type WikiPick } from "../src/wikiIndex.ts";
 
 const DATABASE = loadDatabase(), ACTS = loadActs(), GUIDES = loadGuides();
 const { bestiary: BESTIARY } = loadJournal();
-const PAGES = loadWiki(loadGarden(), DATABASE, BESTIARY);
+const PAGES = loadWiki(loadGarden(), DATABASE, BESTIARY, loadUniques(), loadObtainable());
 const INDEX = indexWiki(PAGES, GUIDES, DATABASE, ACTS, BESTIARY);
 
 /** A page of the Sinkmire's with a spoiler of each sort, and what the Wiki makes of it. */

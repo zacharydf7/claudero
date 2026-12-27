@@ -8,10 +8,13 @@
   exclusive ones in .Exclusive;
 - db/import/item_cash.yml: each but the exclusive ones in the Cash Shop's weapon, armor or accessory tab, among the
   items of its price;
+- npc/custom/synergies.txt and portal/src/uniques.json: the pairs of an item that grants a skill and a unique or set piece
+  that strengthens it (audit.py's synergies);
 - UNIQUES.md: the skills each class can build around and the uniques that support them.
 Every unique and set piece, hand-written ones too, gets a tier from its minimum monster level in loot.txt, by the
 thresholds in .ChaseTierLevel: its description starts with the tier, and its level requirement is at least the tier's
 lowest level. A unique whose own bonuses fall under its tier's BONUS_FLOOR gets a tier bonus that makes up the rest.
+Each also opens to every class that could use it and can hold it (audit.py, #293).
 Its sets go to the same files: after the hand-written sets in item_db.yml and itemInfo_C.lua, their full-set kills
 and timer labels in uniques.txt, their IDs in loot.txt's .SetItems and their entries in the Cash Shop's set tab.
 
@@ -26,6 +29,7 @@ import math
 import re
 import runpy
 import sys
+import textwrap
 from pathlib import Path
 
 import yaml
@@ -34,17 +38,21 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'deploy'))
 sys.path.insert(0, str(ROOT / 'deploy/uniques'))
 from translation import translation_files  # noqa: E402
+import audit  # noqa: E402
 from spec import HAND_WRITTEN, REFORGED, SETS, TARGETS, UNIQUES  # noqa: E402
 
 EQUIP_DB = ROOT / 'db/re/item_db_equip.yml'
 SKILL_DB = ROOT / 'db/re/skill_db.yml'
 SKILL_TREE = ROOT / 'db/re/skill_tree.yml'
+ETC_DB = ROOT / 'db/re/item_db_etc.yml'
 ITEM_DB = ROOT / 'db/import/item_db.yml'
+OBTAINABLE = ROOT / 'portal/src/obtainable.json'
 ITEM_INFO = ROOT / 'client-patch/SystemEN/itemInfo_C.lua'
 UNIQUES_NPC = ROOT / 'npc/custom/uniques.txt'
 LOOT = ROOT / 'npc/custom/loot.txt'
 CASH = ROOT / 'db/import/item_cash.yml'
 DOC = ROOT / 'UNIQUES.md'
+SYNERGIES = ROOT / 'npc/custom/synergies.txt'
 BROWSER = ROOT / 'portal/src/uniques.json'
 
 DB_START = '\n  # Skill uniques, written by deploy/uniques/build.py from deploy/uniques/spec.py.\n'
@@ -445,6 +453,7 @@ FOURTH = {'SuperNovice': 'Hyper Novice', 'Knight': 'Dragon Knight', 'Crusader': 
           'Monk': 'Inquisitor', 'Blacksmith': 'Meister', 'Alchemist': 'Biolo', 'Assassin': 'Shadow Cross',
           'Rogue': 'Abyss Chaser', 'StarGladiator': 'Sky Emperor', 'SoulLinker': 'Soul Ascetic', 'Rebellion': 'Night Watch',
           'KagerouOboro': 'Shinkiro and Shiranui', 'Spirit_Handler': 'Spirit Handler'}
+FOURTH_BY_GENDER = {'Male': 'Troubadour', 'Female': 'Trouvere'}
 # A bonus that strengthens the wearer's own skill or reacts to it, rather than casting one for them.
 OWN_SKILL = re.compile(r'bonus2 b\w+,"([A-Z]+_\w+)"|bAutoSpellOnSkill,"(\w+)"|autobonus3 ".*?",\d+,\d+,"(\w+)"')
 
@@ -490,16 +499,40 @@ def own_skills(script, skills=()):
     return set() if skills & set(re.findall(r'\bskill "(\w+)"', script)) else skills
 
 
-def jobs_text(limits, level):
-    """The Jobs line of an item with these skill_limits and this level."""
+def in_words(names):
+    """'A, B and C'."""
+    return ' and '.join(filter(None, [', '.join(names[:-1]), *names[-1:]]))
+
+
+def job_names(limits, level):
+    """What the classes in these skill_limits are called at this level."""
     if level >= 200:
-        jobs = [FOURTH[job] for job in ITEM_JOBS if job in limits['Jobs'] and job in FOURTH]
-        return 'Jobs:^6666CC %s^000000' % ', '.join(jobs)
+        return [FOURTH[job] for job in ITEM_JOBS if job in limits['Jobs'] and job in FOURTH]
     names = [name for job in ITEM_JOBS if job in limits['Jobs']
              for name in (REBORN[job] if 'Classes' in limits else ITEM_JOBS[job] if level >= 100
                           else JOB_NAMES.get(job, [job]))]
-    names = [{'Supernovice': 'Super Novice'}.get(name, name).replace('_', ' ') for name in names]
-    return 'Jobs:^6666CC %s^000000' % ' and '.join(filter(None, [', '.join(names[:-1]), names[-1]]))
+    return [{'Supernovice': 'Super Novice'}.get(name, name).replace('_', ' ') for name in names]
+
+
+def jobs_text(limits, level, gender=None):
+    """The Jobs line of an item with these skill_limits, this level and, for an instrument or a whip, this Gender."""
+    names = [FOURTH_BY_GENDER[gender]] if gender and level >= 200 else job_names(limits, level)
+    return 'Jobs:^6666CC %s^000000' % in_words(names)
+
+
+def wearers_text(fits, level, novice=False):
+    """The Jobs line of an item these of audit.py's JOBS can wear, and Novices or not: a first class and all it leads to go
+    by one name, and where few are left out, the line names those instead."""
+    def listed(jobs, names=()):
+        whole = [name for name, family in audit.FAMILIES.items() if family <= jobs]
+        rest = jobs.difference(*(audit.FAMILIES[name] for name in whole))
+        return in_words([in_words(whole) + ' classes'] * bool(whole) + [*names, *job_names({'Jobs': rest}, level)])
+
+    left_out = set(audit.JOBS) - fits
+    if len(left_out) > 8:
+        return 'Jobs:^6666CC %s^000000' % listed(fits, ['Novice'] * novice)
+    but = listed(left_out, ['Novice'] * (not novice))
+    return 'Jobs:^6666CC All%s^000000' % (but and ' except ' + but)
 
 
 def unique_limits(u):
@@ -704,7 +737,8 @@ def item_info_block(official):
         lines += [] if base.stats else accessory_stats(equip_db()[u.base])
         lines += ['Level Requirement:^009900 %d^000000' % u.level]
         limits = unique_limits(u)
-        lines += ([JOBS_TEXT[u.jobs]] if u.jobs else [jobs_text(limits, u.level)] if limits
+        lines += ([JOBS_TEXT[u.jobs]] if u.jobs
+                  else [jobs_text(limits, u.level, equip_db()[u.base].get('Gender'))] if limits
                   else base_jobs(base, equip_db()[u.base]))
         kind = 'Unique %s' % base.get('unidentifiedDisplayName').strip('"').removeprefix('Unidentified ')
         look = Official(official, u.look) if u.look else None
@@ -979,6 +1013,137 @@ def write_cash():
     CASH.write_text(text, encoding='utf-8', newline='\n')
 
 
+def set_parts(item):
+    """An item's script as its own bonuses and, for a set piece, those of the whole set."""
+    own, of_set, bonuses = item.get('Script', '').partition('.@n = isequipped(')
+    return (own, bonuses) if of_set and item['Id'] >= 62000 else (item.get('Script', ''), '')
+
+
+def grants_skills(items):
+    """The entries of the items ({ID: item_db entry}) players can get that let their wearer use a skill, the uniques
+    first. Leaves out the copies with more slots, and a card's foil and elite copies. A set that grants one is a single
+    entry with all its pieces' slots, named after the set, with its first piece's ID and its pieces' IDs in Set."""
+    hidden = set(json.loads(OBTAINABLE.read_text(encoding='utf-8'))['hidden']['items'])
+    info, sets, items = ITEM_INFO.read_bytes().decode('cp949'), [], dict(items)
+    for item_id, item in list(items.items()):
+        own, bonuses = set_parts(item)
+        if not bonuses:
+            continue
+        items[item_id] = {**item, 'Script': own}
+        pieces = [int(n) for n in re.findall(r'\d+', bonuses.split(';')[0])]
+        grants = [line for line in bonuses.splitlines() if audit.granted(line)]
+        if grants and item_id == pieces[0]:
+            assert all('.@n >= %d)' % len(pieces) in line for line in grants), '%s: part of its set grants a skill' % item['Name']
+            sets.append({**item, 'Script': '\n'.join(grants), 'Set': pieces,
+                         'Name': re.search(r'\t\[%d\] = \{.*?Set: (.*?)\^000000' % item_id, info, re.S)[1],
+                         'Locations': {at: True for piece in pieces for at in items[piece]['Locations']}})
+    found = [item for item in items.values() if item.get('Type') in ('Weapon', 'Armor', 'Card') and 'Original' not in item
+             and audit.granted(item.get('Script')) and item['Id'] not in hidden]
+    return sorted(found + sets, key=lambda item: (not 61000 <= item['Id'] < 63000, item['Id']))
+
+
+def weapon_skills():
+    """The weapon types each skill that needs one works with."""
+    skills = {}
+    for path in ('db/re/skill_db.yml', 'db/import/skill_db.yml'):
+        for skill in yaml.safe_load((ROOT / path).read_text(encoding='utf-8'))['Body'] or []:
+            skills.setdefault(skill['Name'], {}).update(skill)
+    return {name: {kind for kind, on in skill['Requires']['Weapon'].items() if on}
+            for name, skill in skills.items() if 'Weapon' in skill.get('Requires', {})}
+
+
+def audited():
+    """What the class audit (audit.py) goes by, from the item entries as they are: the uniques and set pieces by ID, with
+    only a piece's own bonuses, the items that grant a skill, the skills each job learns, a function for the skills an item
+    is tied to, and the weapon types of the skills that need one."""
+    items = {}
+    for path in (EQUIP_DB, ETC_DB, ITEM_DB):
+        for item in yaml.safe_load(path.read_text(encoding='utf-8'))['Body']:
+            items.setdefault(item['Id'], {}).update(item)
+    made_for = {u.id: u.skills for u in UNIQUES if not u.jobs}
+    ids = {**hand_written_levels(), **{u.id: u.level for u in UNIQUES}, **{p.id: s.level for s in SETS for p in s.pieces}}
+    return ({item_id: {**items[item_id], 'Script': set_parts(items[item_id])[0]} for item_id in ids}, grants_skills(items),
+            learns(),
+            lambda item: own_skills(item.get('Script', ''), made_for.get(item['Id'], ())), weapon_skills())
+
+
+def write_classes():
+    """Opens each unique and set piece to the classes the audit finds for it in the item database, and writes the Jobs line
+    of each one's description from there."""
+    jobs = {}
+
+    def db_entry(m):
+        item_id = int(m[1])
+        if item_id not in found:
+            return m[0]
+        item = yaml.safe_load(m[0])[0]
+        fits = audit.wearers(item) | set(found[item_id])
+        own = item.get('Jobs', {'All': True})
+        novice = bool(own.get('Novice', own.get('All')))
+        # The line of one that's also limited to reborn classes, or to Bards or Dancers, says more than its jobs do.
+        if found[item_id] or not item.keys() & {'Classes', 'Gender'}:
+            jobs[item_id] = fits, item.get('EquipLevelMin', 1), novice
+        if not found[item_id]:
+            return m[0]
+        if fits == set(audit.JOBS):
+            listed = {'All': True, 'Novice': False}
+        else:
+            listed = {job: True for job in sorted(fits | {job for job in ('Novice',) if novice})}
+        block = '    Jobs:\n' + ''.join('      %s: %s\n' % (job, str(on).lower()) for job, on in listed.items())
+        entry = re.sub(r'^    Jobs:\n(?:      .*\n)+', block, m[0], count=1, flags=re.M)
+        # One that fits everyone is tied to no skill, so its base's reborn classes aren't a reason to limit it either.
+        return re.sub(r'^    Classes:\n(?:      .*\n)+', '', entry, flags=re.M) if 'All' in listed else entry
+
+    found = audit.decide(*audited())
+    db = ITEM_DB.read_text(encoding='utf-8')
+    ITEM_DB.write_text(re.sub(r'^  - Id: (\d+)\n(?:    .*\n)*', db_entry, db, flags=re.M), encoding='utf-8', newline='')
+
+    def info_line(m):
+        item_id = int(m[1])
+        if item_id not in jobs or '"Jobs:' not in m[0]:
+            return m[0]
+        return re.sub(r'"Jobs:[^"]*"', lua_string(wearers_text(*jobs[item_id])), m[0])
+
+    info = ITEM_INFO.read_bytes().decode('cp949')
+    info = re.sub(r'\t\[(\d+)\] = \{\r\n.*?\r\n\t\},', info_line, info, flags=re.S)
+    ITEM_INFO.write_bytes(info.encode('cp949'))
+    return sum(map(bool, found.values()))
+
+
+def synergy_pairs(items, granters, *rest):
+    """The class audit's synergies, from audited(), a list by pair: {'enabler', 'wear' (what to wear for its skill),
+    'name', 'item', 'skills', 'jobs'}."""
+    pairs = {}
+    for enabler, item, skill, jobs in audit.synergies(items, granters, *rest):
+        pair = pairs.setdefault((enabler, item), {'skills': [], 'jobs': []})
+        pair['skills'].append(skill)
+        pair['jobs'] = [job for job in audit.JOBS if job in {*pair['jobs'], *jobs}]
+    by_id = {granter['Id']: granter for granter in granters}
+    return [{'enabler': enabler, 'wear': by_id[enabler].get('Set', [enabler]), 'name': by_id[enabler]['Name'], 'item': item,
+             **pair} for (enabler, item), pair in pairs.items()]
+
+
+def write_synergies(pairs):
+    """synergies.txt's lists: the enablers, what each strengthens, and the rest of what to wear and the name of a set."""
+    enablers = {pair['enabler']: pair for pair in pairs}
+    lines = fill('\tsetarray $@SynEnabler,', enablers)
+    for enabler, pair in enablers.items():
+        lines += fill('\tsetarray $@Syn_%d,' % enabler, [p['item'] for p in pairs if p['enabler'] == enabler])
+        if len(pair['wear']) > 1:
+            lines += fill('\tsetarray $@SynSet_%d,' % enabler, pair['wear'][1:])
+            lines.append('\t$@SynName_%d$ = %s;' % (enabler, lua_string(pair['name'])))
+    text = SYNERGIES.read_text(encoding='utf-8')
+    start, end = ('\t// %s\n' % mark for mark in ('Synergies, written by deploy/uniques/build.py.', 'End of synergies.'))
+    SYNERGIES.write_text(text[:text.index(start) + len(start)] + '\n'.join(lines) + '\n' + text[text.index(end):],
+                         encoding='utf-8', newline='')
+
+
+def fill(head, numbers):
+    """A script statement with these numbers, as lines."""
+    return textwrap.wrap('%s %s;' % (head.strip(), ', '.join(map(str, numbers))), 116, initial_indent='\t',
+                         subsequent_indent='\t\t')
+
+
 def supporters():
     """The names of the uniques that support each skill."""
     db = ITEM_DB.read_text(encoding='utf-8')
@@ -1011,10 +1176,12 @@ def in_group(job, jobs):
     return bool(jobs & {'SuperNovice', 'All'}) if novice else jobs != {'SuperNovice'}
 
 
-def write_browser():
-    """What the portal's unique browser needs beyond the item database: each unique's tier, the skills it supports and
-    the classes whose skills they are, its price in Marks where the Cash Shop sells it, and a 1 for an exclusive one;
-    and each shadow gear set's name, pieces and the price of each piece."""
+def write_browser(items, pairs):
+    """What the portal's unique browser needs beyond the item database, from audited()'s items: each unique's tier, the skills it supports and
+    the classes whose skills they are, the classes that can wear it unless all but Novices can, its price in Marks where the
+    Cash Shop sells it, and a 1 for an exclusive one; the synergies; and each shadow gear set's name, pieces and the price of
+    each piece."""
+    called = lambda jobs: [in_words(job_names({'Jobs': {job}}, 1)) for job in audit.JOBS if job in jobs]
     levels = {**hand_written_levels(), **{u.id: u.level for u in UNIQUES}}
     exclusive = {int(n) for n in re.findall(r'^\t\.Exclusive\[(\d+)\] = 1;', LOOT.read_text(encoding='utf-8'), re.M)}
     prices = {name: int(cost) for name, cost in
@@ -1029,6 +1196,8 @@ def write_browser():
         entry = {'id': item_id, 'tier': tier(levels[item_id]), 'skills': sorted(names.get(s, s) for s in skills),
                  'classes': [job.replace('_', ' ') for job, own in TARGETS.items()
                              if set(own) & set(skills) and in_group(job, worn.get(m[3].strip('"'), {'All'}))]}
+        if (fits := audit.wearers(items[item_id])) != set(audit.JOBS):
+            entry['wearers'] = called(fits)
         if m[2] in prices:
             entry['price'] = prices[m[2]]
         if item_id in exclusive:
@@ -1036,6 +1205,9 @@ def write_browser():
         entries.append(entry)
     shadow = shadow_pieces()
     data = {'classes': [job.replace('_', ' ') for job in TARGETS], 'uniques': sorted(entries, key=lambda e: e['id']),
+            'wearers': called(audit.JOBS),
+            'synergies': [{**pair, 'skills': [names[skill] for skill in pair['skills']], 'jobs': called(pair['jobs'])}
+                          for pair in pairs],
             'shadowSets': [{'name': s.name, 'items': [p.id for p in s.pieces], 'price': SHADOW_PRICE}
                            for s in SETS if s.pieces[0] in shadow],
             'setTiers': {item_id: tier(level) for arrays in (('SetItems', 'SetItemMinLevel'), ('CraftedItems', 'CraftedItemLevel'))
@@ -1097,8 +1269,12 @@ def main():
     write_npc()
     write_loot()
     write_tiers()
+    write_classes()
     write_cash()
-    write_browser()
+    items, *rest = audited()
+    pairs = synergy_pairs(items, *rest)
+    write_synergies(pairs)
+    write_browser(items, pairs)
     missing = write_doc()
     print('%d skill uniques and %d sets written; %d tracked skills have no unique yet'
           % (len(UNIQUES), len(SETS), missing))

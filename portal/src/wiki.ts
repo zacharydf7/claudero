@@ -1,9 +1,11 @@
 // The Wiki (#245, #272): in-depth pages in a player's voice, in src/wiki, with their spoilers hidden until they're clicked.
 import { readdirSync, readFileSync } from "node:fs";
-import type { Database } from "./database.ts";
+import { type Database, plainLine } from "./database.ts";
 import { type GardenData, type GardenPlant, nextPlot, parentsOf, RESTS } from "./garden.ts";
 import { type Guide, parseGuide } from "./guides.ts";
 import type { Bestiary, BestiaryMonster } from "./journal.ts";
+import type { Obtainable } from "./obtainable.ts";
+import { canWear, UNIQUE_TIERS, type UniqueData } from "./uniques.ts";
 
 /** What the Wiki sorts by, in the order it lists them. */
 export const WIKI_KINDS = { map: "Maps", quest: "Quests", boss: "Bosses", gear: "Gear and crafting" };
@@ -33,8 +35,10 @@ export interface WikiPage extends Guide {
 }
 
 /** Every page in src/wiki, with its tables filled in from the game's data. */
-export function loadWiki(garden: GardenData, database: Database, bestiary: Bestiary): WikiPage[] {
-  const tables = { ...gardenTables(garden, database), ...branchTables(bestiary, database) };
+export function loadWiki(garden: GardenData, database: Database, bestiary: Bestiary, uniques: UniqueData,
+  obtainable: Obtainable): WikiPage[] {
+  const tables = { ...gardenTables(garden, database), ...branchTables(bestiary, database),
+    ...synergyTables(uniques, database, (id) => obtainable.isHidden("items", id)) };
   const folder = new URL("./wiki/", import.meta.url);
   return readdirSync(folder).map((file) => parseWiki(file.replace(/\.md$/, ""), readFileSync(new URL(file, folder), "utf8"),
     tables));
@@ -136,6 +140,40 @@ export function branchTables({ branches, monsters }: Bestiary, database: Databas
         `${kinds[kind][1]} within ${levels} levels of yours`])),
     branchMobs: pool("normal", 10),
     branchMvps: pool("mvp", 25),
+  };
+}
+
+/** The uniques the class audit added (#293), which connect the classes: the enablers, then the payoffs. */
+const CONNECTING_UNIQUES = Array.from({ length: 12 }, (_, i) => 61725 + i);
+
+/** The synergies page's tables, by name, in Markdown: what each enabler teaches and strengthens and for whom, how many
+ * uniques of each tier each class can wear and how many of them it needs an enabler for, leaving out those `hidden` says
+ * players can't get, and where the uniques made for synergies drop. */
+export function synergyTables(uniques: UniqueData, database: Database, hidden: (id: number) => boolean): Record<string, string> {
+  const link = (id: number, name = database.item.get(id)!.name) => `[${name}](/database/items/${id})`;
+  const wearers = (jobs: string[]) => {
+    const others = uniques.wearers.filter((name) => !jobs.includes(name));
+    return jobs.length > others.length ? `Everyone but ${listed(others)}` : listed(jobs);
+  };
+  const pairs = Map.groupBy(uniques.synergies, ({ enabler, skills, jobs }) => `${enabler} ${skills} ${jobs}`);
+  return {
+    synergies: table(["Wear", "It teaches", "Strengthened by", "New for"], [...pairs.values()].map((of) => [
+      `${link(of[0].enabler, of[0].name)}${of[0].wear.length > 1 ? " (the full set)" : ""}`, of[0].skills.join(", "),
+      of.map(({ item }) => link(item)).join(", "), wearers(of[0].jobs)])),
+    wearerCounts: table(["Class", ...UNIQUE_TIERS, "Through a synergy"], uniques.wearers.map((name) => {
+      const own = uniques.uniques.filter((unique) => canWear(unique, name) && !hidden(unique.id));
+      return [name, ...UNIQUE_TIERS.map((_, i) =>
+        `[${own.filter(({ tier }) => tier === i + 1).length}](/uniques?tier=${i + 1}&wearer=${encodeURIComponent(name)})`),
+        String(own.filter(({ id }) => uniques.synergies.some(({ item, jobs }) => item === id && jobs.includes(name))).length)];
+    })),
+    connectingUniques: table(["Unique", "What it does", "Drops from"], CONNECTING_UNIQUES.map((id) => {
+      const { description, drops } = database.item.get(id)!;
+      // Its tier and flavor text come first, and who can wear it last.
+      return [link(id), description.slice(2, -1).map(plainLine).join("; "), drops!.map(([monster, chance]) => {
+        const { name, maps } = database.monster.get(monster)!;
+        return `[${name}](/database/monsters/${monster}) in ${database.mapNames[maps[0][0]]}, ${chance}%`;
+      }).join("; ")];
+    })),
   };
 }
 

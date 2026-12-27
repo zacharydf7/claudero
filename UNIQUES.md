@@ -10,7 +10,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | --- | --- |
 | Bash | Duelist's Rapier, Headsman's Axe |
 | Provoke | Taunting Falchion |
-| Magnum Break | Headsman's Axe, Pulseheart Charm |
+| Magnum Break | Brimstone Treads, Crucible Cap, Headsman's Axe, Pulseheart Charm |
 | Endure | Dented Helm, Taunting Falchion |
 
 ## Mage
@@ -19,9 +19,9 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | --- | --- |
 | Napalm Beat | Whispering Grimoire |
 | Soul Strike | Puppeteer's Strings, Whispering Grimoire |
-| Cold Bolt | Prismatic Codex, Smoldering Pipe, Stormcaller, Stormwhisper Charm |
-| Fire Bolt | Emberfang, Prismatic Codex, Smoldering Pipe, Stormwhisper Charm, Twinspark Rod |
-| Lightning Bolt | Prismatic Codex, Smoldering Pipe, Sparkfang Charm, Stormwhisper Charm |
+| Cold Bolt | Prismatic Codex, Smoldering Pipe, Spark Ring, Stormcaller, Stormwhisper Charm |
+| Fire Bolt | Emberfang, Kindling Gauntlet, Prismatic Codex, Smoldering Pipe, Stormwhisper Charm, Twinspark Rod |
+| Lightning Bolt | Prismatic Codex, Smoldering Pipe, Spark Ring, Sparkfang Charm, Stormwhisper Charm |
 | Frost Diver | Shatterfrost |
 | Fire Ball | Twinspark Rod |
 | Fire Wall | Emberwarden's Rod |
@@ -43,10 +43,10 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 
 | Skill | Uniques |
 | --- | --- |
-| Heal | Agathe's Rosary, Gospel of Embers, Mitre of Absolution, Pilgrim's Muffler, Rosary of Mercy |
+| Heal | Agathe's Rosary, Gospel of Embers, Mender's Bracer, Mitre of Absolution, Pilgrim's Muffler, Rosary of Mercy |
 | Holy Light | Censer of the Faithful, Gospel of Embers, Mirror Buckler |
 | Blessing | Benediction Bell |
-| Increase AGI | Benediction Bell, Windrunner Tights |
+| Increase AGI | Benediction Bell, Courier's Whistle, Windrunner Tights |
 | Decrease AGI | Sloth Censer |
 | Angelus | Seraph's Vestment |
 | Signum Crucis | Crucible Rosary |
@@ -56,7 +56,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 
 | Skill | Uniques |
 | --- | --- |
-| Mammonite | Coinsplitter |
+| Mammonite | Coinsplitter, Crucible Cap, Toll-Taker's Clasp |
 | Cart Revolution | Forgefather's Axe, Packmule's Clip |
 
 ## Thief
@@ -65,7 +65,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | --- | --- |
 | Steal | Light Fingers Glove |
 | Hiding | Ambusher's Stiletto, Shadowstitched Garb |
-| Envenom | Mugger's Gauche |
+| Envenom | Brimstone Treads, Mugger's Gauche, Toll-Taker's Clasp |
 | Back Slide | Boots of the Hundred Steps |
 | Sand Attack | Desert Wind Kerchief |
 
@@ -537,9 +537,9 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 
 | Skill | Uniques |
 | --- | --- |
-| Back Stab | Jack-of-All Charm, Understudy's Knife |
-| Mammonite | Jack-of-All Charm, Spendthrift's Cap |
-| Holy Cross | Jack-of-All Charm, Unlikely Vow |
+| Back Stab | Jack-of-All Charm, Understudy's Knife, Veilpiercer |
+| Mammonite | Crucible Cap, Jack-of-All Charm, Spendthrift's Cap, Toll-Taker's Clasp |
+| Holy Cross | Bulwark of Dawn, Jack-of-All Charm, Unlikely Vow |
 | Stave Crasher | Honest Stick |
 
 ## Summoner

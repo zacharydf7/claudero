@@ -673,7 +673,8 @@ OnInit:
 		61648, 61649, 61650, 61651, 61652, 61653, 61654, 61655, 61699, 61700, 61701, 61702, 61703, 61704, 61705,
 		61706, 61707, 61708, 61709, 61710, 61711, 61712, 61713, 61714, 61715, 61716, 61717, 61718, 61719, 61720,
 		61721, 61722, 61723, 61724, 61192, 61193, 61194, 61195, 61196, 61197, 61198, 61199, 61200, 61201, 61202,
-		61203, 61204, 61205, 61206, 61207, 61208;
+		61203, 61204, 61205, 61206, 61207, 61208, 61725, 61726, 61727, 61728, 61729, 61730, 61731, 61732, 61733,
+		61734, 61735, 61736;
 	setarray .UniqueMinLevel,     1,     1,     1,     1,     1,     1,     1,    60,     1,     1,     1,     1,     1,
 		    1,     1,     1,     1,    45,     1,     1,     1,    20,     1,    20,    50,    30,     1,     1,
 		   20,     1,     1,    20,    50,    30,    40,    50,    30,    45,    30,    20,    40,    20,     1,
@@ -722,7 +723,8 @@ OnInit:
 		  185,   185,   185,   185,   185,   185,   185,   185,   200,   200,   200,   200,   200,   200,   200,
 		  200,   200,   200,   200,   200,   200,   200,   200,   200,   200,   200,   200,   200,   200,   200,
 		  200,   200,   200,   200,     8,    12,    22,    28,    35,    42,    48,    55,    60,    65,    68,
-		   72,    76,    80,    85,    90,    95;
+		   72,    76,    80,    85,    90,    95,    24,    17,    23,    27,    23,    29,    11,    14,    40,
+		   44,    46,    43;
 
 	// Uniques that drop only from their own monsters, never in the tier rolls, from the Gambler or as quest rewards.
 	// Exclusive uniques, written by deploy/uniques/build.py.
@@ -1141,6 +1143,18 @@ OnInit:
 	.Exclusive[61722] = 1;	// The Fair Copy
 	.Exclusive[61723] = 1;	// The Last Bite
 	.Exclusive[61724] = 1;	// Livery of the Four
+	.Exclusive[61725] = 1;	// Hymnal Locket
+	.Exclusive[61726] = 1;	// Ledger of Coin
+	.Exclusive[61727] = 1;	// Viper's Tooth Charm
+	.Exclusive[61728] = 1;	// Pilgrim's Sandals
+	.Exclusive[61729] = 1;	// Shoulder of the Storm
+	.Exclusive[61730] = 1;	// Kindling Gauntlet
+	.Exclusive[61731] = 1;	// Spark Ring
+	.Exclusive[61732] = 1;	// Mender's Bracer
+	.Exclusive[61733] = 1;	// Toll-Taker's Clasp
+	.Exclusive[61734] = 1;	// Brimstone Treads
+	.Exclusive[61735] = 1;	// Crucible Cap
+	.Exclusive[61736] = 1;	// Courier's Whistle
 	// End of exclusive uniques.
 
 	// Set pieces, each with its minimum monster level.

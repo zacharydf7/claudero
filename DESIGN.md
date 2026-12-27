@@ -68,6 +68,9 @@ and exciting to see.
   hits: Stone Curse that spreads, a Thunderstorm that follows you, Charge Attack that ends in Magnum Break, free Land
   Mines around every trap. Each drops from around the level its skill can be learned. UNIQUES.md tracks the skills
   and which uniques support them.
+- Gear connects the classes: some uniques, sets and cards lend another class's skill (Heal from the Hymnal Locket), and
+  any class that can get a skill can wear the uniques that strengthen it. The first time a character wears such a pair, a
+  message names it and the account's log keeps it (npc/custom/synergies.txt).
 - Mythics sit above every unique: chase weapons built around a class's iconic skills, one per skill, with fixed
   lines, and far rarer than a Tier 6 unique. MYTHICS.md has their standards and each mythic. Four are in the game (Last
   Rite, Tenfold Fury, Red Harvest and Crescendo) but drop nowhere yet: mythics get their sources together, once six are

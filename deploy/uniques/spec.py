@@ -6394,6 +6394,66 @@ if (.@race != @trophyrace || .@n != @trophy) {
 		1|8|1024, 1;
 	specialeffect2 EF_GLORIA;
 }''', look=5185, stats={'Defense': 5}),
+    # The class audit's pairs (#293): enablers let anyone use another class's skill at a fixed level, and payoffs strengthen
+    # those skills from slots every class has. Each drops from its own monster, on a map of its own.
+    Unique(61725, 'Hymnal Locket', 2603, 24, [], 'The page inside is folded so small that only the tune still shows.', [
+        ('Enables Heal Lv 3', 'skill "AL_HEAL",3;'),
+        ('Heal costs 25% less SP', 'bonus2 bSkillUseSPrate,"AL_HEAL",25;'),
+    ], [(5, 5, 10), (2, 35, 70), (12, 20, 40)], exclusive=True),
+    Unique(61726, 'Ledger of Coin', 2611, 17, [], 'Every page is a debt. None of them are yours.', [
+        ('Enables Mammonite Lv 5', 'skill "MC_MAMMONITE",5;'),
+        ('Attacks have an 8% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,800;'),
+    ], [(243, 50, 100), (3, 5, 10), (8, 5, 10)], exclusive=True),
+    Unique(61727, "Viper's Tooth Charm", 2501, 23, [], 'It hangs from the collar and points at whoever you dislike.', [
+        ('Enables Envenom Lv 5', 'skill "TF_POISON",5;'),
+        ('Attacks have an 8% chance to Poison the target', 'bonus2 bAddEff,Eff_Poison,800;'),
+    ], [(4, 5, 10), (17, 15, 30), (22, 10, 20)], exclusive=True),
+    Unique(61728, "Pilgrim's Sandals", 2401, 27, [], 'They know the way. You only have to keep up.', [
+        ('Enables Increase AGI Lv 3, on yourself only', 'skill "AL_INCAGI",3;'),
+        ('Movement speed +3%', 'bonus bSpeedAddRate,3;'),
+    ], [(4, 5, 10), (5, 5, 10), (11, 20, 40)], exclusive=True),
+    Unique(61729, 'Shoulder of the Storm', 2505, 23, [], 'The lining is scorched. The outside has never been warmer.', [
+        ('Enables Magnum Break Lv 5', 'skill "SM_MAGNUM",5;'),
+        ('Damage taken from Fire attacks -5%', 'bonus2 bSubEle,Ele_Fire,5;'),
+    ], [(3, 5, 10), (1, 150, 300), (17, 15, 30)], exclusive=True),
+    Unique(61730, 'Kindling Gauntlet', 2604, 29, ['MG_FIREBOLT'], 'Snap your fingers. Then snap them again.', [
+        ('Fire Bolt damage +30%', 'bonus2 bSkillAtk,"MG_FIREBOLT",30;'),
+        ('Fire Bolt has a 15% chance to strike again',
+         'bonus4 bAutoSpellOnSkill,"MG_FIREBOLT","MG_FIREBOLT",%s,150;' % lv('MG_FIREBOLT')),
+    ], [(14, 4, 8), (6, 5, 10), (2, 35, 70)], exclusive=True),
+    Unique(61731, 'Spark Ring', 2601, 11, ['MG_LIGHTNINGBOLT', 'MG_COLDBOLT'], 'Cold on one side, humming on the other.', [
+        ('Lightning Bolt and Cold Bolt damage +20%',
+         'bonus2 bSkillAtk,"MG_LIGHTNINGBOLT",20; bonus2 bSkillAtk,"MG_COLDBOLT",20;'),
+        ('Lightning Bolt and Cold Bolt each have a 15% chance to call down the other',
+         'bonus4 bAutoSpellOnSkill,"MG_LIGHTNINGBOLT","MG_COLDBOLT",%s,150; '
+         'bonus4 bAutoSpellOnSkill,"MG_COLDBOLT","MG_LIGHTNINGBOLT",%s,150;' % (lv('MG_COLDBOLT'), lv('MG_LIGHTNINGBOLT'))),
+    ], [(170, 6, 10), (6, 5, 10), (19, 15, 30)], exclusive=True),
+    Unique(61732, "Mender's Bracer", 2604, 14, ['AL_HEAL'], 'Wrapped by somebody who was in a hurry and still did it well.', [
+        ('Heal heals 15% more', 'bonus2 bSkillHeal,"AL_HEAL",15;'),
+        ('Heal can be cast again 20% sooner', 'bonus2 bSkillDelay,"AL_HEAL",-200;'),
+    ], [(6, 5, 10), (5, 5, 10), (21, 4, 7)], exclusive=True),
+    Unique(61733, "Toll-Taker's Clasp", 2607, 40, ['MC_MAMMONITE', 'TF_POISON'], 'The dead pay to pass. So does everybody else.', [
+        ('Mammonite and Envenom damage +40%', 'bonus2 bSkillAtk,"MC_MAMMONITE",40; bonus2 bSkillAtk,"TF_POISON",40;'),
+        ('Envenom has a 30% chance to also strike with Mammonite',
+         'bonus4 bAutoSpellOnSkill,"TF_POISON","MC_MAMMONITE",%s,300;' % lv('MC_MAMMONITE')),
+    ], [(3, 7, 14), (8, 7, 14), (18, 15, 30)], exclusive=True),
+    Unique(61734, 'Brimstone Treads', 2405, 44, ['SM_MAGNUM', 'TF_POISON'], 'Whatever it stepped in is still burning.', [
+        ('Magnum Break and Envenom damage +40%', 'bonus2 bSkillAtk,"SM_MAGNUM",40; bonus2 bSkillAtk,"TF_POISON",40;'),
+        ('Magnum Break has a 30% chance to Poison each target', 'bonus3 bAddEffOnSkill,"SM_MAGNUM",Eff_Poison,3000;'),
+        ('Envenom has a 25% chance to set off Magnum Break',
+         'bonus4 bAutoSpellOnSkill,"TF_POISON","SM_MAGNUM",%s,250;' % lv('SM_MAGNUM')),
+    ], [(5, 7, 14), (1, 300, 600), (22, 15, 30)], exclusive=True),
+    Unique(61735, 'Crucible Cap', 2226, 46, ['SM_MAGNUM', 'MC_MAMMONITE'], 'Poured from the bottom of the pot, where the coins ended up.', [
+        ('Magnum Break and Mammonite damage +40%',
+         'bonus2 bSkillAtk,"SM_MAGNUM",40; bonus2 bSkillAtk,"MC_MAMMONITE",40;'),
+        ('Mammonite has a 25% chance to set off Magnum Break',
+         'bonus4 bAutoSpellOnSkill,"MC_MAMMONITE","SM_MAGNUM",%s,250;' % lv('SM_MAGNUM')),
+    ], [(3, 9, 18), (17, 40, 80), (1, 550, 1100)], exclusive=True),
+    Unique(61736, "Courier's Whistle", 2607, 43, ['AL_INCAGI'], 'One blow to warn the road, and then you are past it.', [
+        ('Casting Increase AGI also gives ASPD +10% and FLEE +20 for 2 minutes',
+         'autobonus3 "{ bonus bAspdRate,10; bonus bFlee,20; }",1000,120000,"AL_INCAGI","{ specialeffect2 EF_HASTEUP; }";'),
+        ('AGI +5', 'bonus bAgi,5;'),
+    ], [(4, 7, 14), (16, 6, 9), (22, 15, 30)], exclusive=True),
 ]
 
 # The older skills that rank among a third class's top three in the calculator (portal/src/calc/report.ts) and have no

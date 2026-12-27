@@ -51213,6 +51213,282 @@
    ]
   },
   {
+   "id": 61725,
+   "name": "Hymnal Locket",
+   "kind": "unique",
+   "tier": 1,
+   "monsters": [
+    {
+     "name": "Shrineback",
+     "level": 24,
+     "chance": 1.4,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_fild08",
+       "name": "Mirefen",
+       "act": 1,
+       "power": 468
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61726,
+   "name": "Ledger of Coin",
+   "kind": "unique",
+   "tier": 1,
+   "monsters": [
+    {
+     "name": "The Hoarder",
+     "level": 17,
+     "chance": 1.4,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_fild06",
+       "name": "Mossgate Gardens",
+       "act": 1,
+       "power": 336
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61727,
+   "name": "Viper's Tooth Charm",
+   "kind": "unique",
+   "tier": 1,
+   "monsters": [
+    {
+     "name": "Rimecoil",
+     "level": 23,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a1_fild07",
+       "name": "Adderstone Gulch",
+       "act": 1,
+       "power": 357
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61728,
+   "name": "Pilgrim's Sandals",
+   "kind": "unique",
+   "tier": 1,
+   "monsters": [
+    {
+     "name": "Giant Dragonfly",
+     "level": 27,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a1_dun01",
+       "name": "Moonlit Hollows F1",
+       "act": 1,
+       "power": 566
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61729,
+   "name": "Shoulder of the Storm",
+   "kind": "unique",
+   "tier": 1,
+   "monsters": [
+    {
+     "name": "Poacher Chief",
+     "level": 23,
+     "chance": 2.0,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_fild03",
+       "name": "Wolfrun Hills",
+       "act": 1,
+       "power": 476
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61730,
+   "name": "Kindling Gauntlet",
+   "kind": "unique",
+   "tier": 1,
+   "monsters": [
+    {
+     "name": "The Hangman",
+     "level": 29,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a1_fild09",
+       "name": "Hangman's Grove",
+       "act": 1,
+       "power": 625
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61731,
+   "name": "Spark Ring",
+   "kind": "unique",
+   "tier": 1,
+   "monsters": [
+    {
+     "name": "Rook",
+     "level": 11,
+     "chance": 1.4,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_fild05",
+       "name": "Fallowfield Farms",
+       "act": 1,
+       "power": 233
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61732,
+   "name": "Mender's Bracer",
+   "kind": "unique",
+   "tier": 1,
+   "monsters": [
+    {
+     "name": "Old Tusker",
+     "level": 14,
+     "chance": 1.4,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_fild01",
+       "name": "Greenwood Road",
+       "act": 1,
+       "power": 278
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61733,
+   "name": "Toll-Taker's Clasp",
+   "kind": "unique",
+   "tier": 2,
+   "monsters": [
+    {
+     "name": "Jackal Lord",
+     "level": 40,
+     "chance": 2.0,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_crypt",
+       "name": "Embalmer's Crypt",
+       "act": 2,
+       "power": 626
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61734,
+   "name": "Brimstone Treads",
+   "kind": "unique",
+   "tier": 2,
+   "monsters": [
+    {
+     "name": "Canyon Chimera",
+     "level": 44,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a2_fild02",
+       "name": "Chittering Canyon",
+       "act": 2,
+       "power": 654
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61735,
+   "name": "Crucible Cap",
+   "kind": "unique",
+   "tier": 3,
+   "monsters": [
+    {
+     "name": "Tempest Drake",
+     "level": 46,
+     "chance": 3.0,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_fild03",
+       "name": "Windswept Wastes",
+       "act": 2,
+       "power": 782
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61736,
+   "name": "Courier's Whistle",
+   "kind": "unique",
+   "tier": 2,
+   "monsters": [
+    {
+     "name": "Spirewing",
+     "level": 43,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a2_fild06",
+       "name": "Whistling Spires",
+       "act": 2,
+       "power": 660
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

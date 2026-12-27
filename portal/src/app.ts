@@ -35,7 +35,9 @@ import { databasePick, searchDatabase } from "./databaseSearch.ts";
 import { monsterYou } from "./drops.ts";
 import type { ItemUses } from "./items.ts";
 import type { Obtainable } from "./obtainable.ts";
-import { ENDGAME_TIER, findUniques, shadowSetRows, UNIQUE_TIERS, type UniqueData, uniquePrice } from "./uniques.ts";
+import {
+  ENDGAME_TIER, findUniques, foundSynergies, shadowSetRows, synergyKey, UNIQUE_TIERS, type UniqueData, uniquePrice,
+} from "./uniques.ts";
 import { uniqueBuyPage, uniqueCopiesPage, uniqueRankPage, uniquesPage } from "./uniquesViews.ts";
 import { databasePage, itemPage, mapPage, monsterPage } from "./databaseViews.ts";
 import {
@@ -482,20 +484,24 @@ export function createApp(options: AppOptions): Hono<Env> {
       rank: (id: number) => uniqueRank(crafting, ranks, id) };
   };
 
-  // Every unique, Celestial ones first shown: ?tier= (0 for all), ?class= and ?q= narrow the list. Signed in, it also
-  // shows what the account owns and its ranks, for a character to raise (chosenCharacter).
+  // Every unique, Celestial ones first shown: ?tier= (0 for all), ?class= (whose skills), ?wearer= and ?q= narrow the list.
+  // Signed in, it also shows the synergies the account has found, and what it owns and its ranks, for a character to raise
+  // (chosenCharacter).
   app.get("/uniques", async (c) => {
     const account = c.get("account");
     const tier = wholeNumber(c.req.query("tier")) ?? ENDGAME_TIER;
     const className = uniques.classes.find((name) => name === c.req.query("class")) ?? "";
-    const pick = { tier: tier <= UNIQUE_TIERS.length ? tier : 0, className, search: (c.req.query("q") ?? "").trim() };
+    const wearer = uniques.wearers.find((name) => name === c.req.query("wearer")) ?? "";
+    const pick = { tier: tier <= UNIQUE_TIERS.length ? tier : 0, className, wearer, search: (c.req.query("q") ?? "").trim() };
     const rows = findUniques(uniques, database, pick).filter(({ id }) => !obtainable.isHidden("items", id));
     // The shadow gear sets are all Celestial and support no class's skills, so they show with that tier's or every
-    // tier's uniques unless a class narrows the list.
+    // tier's uniques unless a class's skills narrow the list.
     const shadow = !pick.className && [0, ENDGAME_TIER].includes(pick.tier)
       ? shadowSetRows(uniques, database, (id) => obtainable.isHidden("items", id), pick.search) : [];
     return page(c, "Uniques", uniquesPage(uniques, database, pick, rows, shadow, account
-      ? { marks: await store.accountMarks(account.accountId), ...await loadCopies(c, account.accountId) } : null));
+      ? { marks: await store.accountMarks(account.accountId), ...await loadCopies(c, account.accountId),
+        synergies: foundSynergies(uniques, await store.accountNumbers(account.accountId,
+          [...new Set(uniques.synergies.map(({ enabler }) => synergyKey(enabler)))])) } : null));
   });
 
   // Everything below requires a signed-in account.

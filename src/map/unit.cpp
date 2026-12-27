@@ -2136,6 +2136,11 @@ int32 unit_skilluse_id2(block_list *src, int32 target_id, uint16 skill_id, uint1
 			return 0;
 
 		switch(skill_id) { // Check for skills that auto-select target
+			case AL_INCAGI:
+				// Custom: from an item (Pilgrim's Sandals), it works only on its wearer (#293).
+				if (sd->status.skill[skill_get_index(AL_INCAGI)].flag == SKILL_FLAG_TEMPORARY)
+					target = sd;
+				break;
 			case MO_CHAINCOMBO:
 				if (sc && sc->getSCE(SC_BLADESTOP)) {
 					if ((target=map_id2bl(sc->getSCE(SC_BLADESTOP)->val4)) == nullptr)

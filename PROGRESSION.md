@@ -176,12 +176,18 @@ contradicts it, and then the decision rules pick the change.
   AP. Every one changes how its skill plays (goal 3). A unique's own damage bonus for a skill
   stays under the band's cap even at +15, where it's 2.25 times as large, so every refine level counts: at most 180% at
   level 185. A weak skill that needs more gets extra strikes or a shorter cooldown.
-- **A unique tied to particular skills fits only the jobs that have them** (#204): those it strengthens or reacts to when
-  the wearer uses them, or if its script names none, the ones it was made for. A job qualifies if the skill tree gives
-  it, or a class it advanced from, at least one of those skills; Plagiarism and Reproduce don't count. If only reborn
-  classes learn them, only those can wear it. The official base item's job list doesn't widen this, and a weapon still
-  needs a class that can hold it. Uniques that cast a skill by themselves or grant it work for anybody, so they keep
-  their base's jobs, as set pieces do. deploy/uniques/build.py works the jobs out from the skill tree.
+- **A unique or set piece fits every class that could use it and can hold it** (#293, which replaces #204's rule). One tied
+  to particular skills (those it strengthens or reacts to when the wearer uses them, or if its script names none, the ones
+  it was made for) is of use to the classes that learn one of them, and to those that can wear another item, card or set,
+  in another slot, that grants one with a weapon the skill works with. Anything else is of use to everyone. Plagiarism and
+  Reproduce don't count. A weapon needs a class with the client's picture for it, and gun classes can't use shields.
+  Novices, the Super Novice's own endgame uniques and the homunculus items are left out. deploy/uniques/audit.py works the
+  classes out on every build, and UNIQUE-AUDIT.md has the first audit's changes and what it rejected.
+- **An item never closes to a class it's open to** without the owners' approval, even when the rule wouldn't open it today.
+- **Uniques that connect classes:** an enabler grants one skill at level 3 to 5, never a mastery, in a slot anyone can
+  use, and has at least two uniques that strengthen the skill. A payoff in such a slot strengthens a skill an enabler
+  grants. Each has a source of its own, on a different map from the others. The game shows a synergy only once a character
+  wears both halves; the full list is a spoiler on the Wiki.
 - **The sure path for skill uniques:** each can also be bought with Marks at its band camp and on the portal, priced at
   about 40 hours of band play.
 - **Mythics are rebuilt for Renewal after wave 1:** each targets 1.5 times the best unique build its class can wear

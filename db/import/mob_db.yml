@@ -2812,6 +2812,8 @@ Body:
       - Item: Giant_Dragonfly_Card
         Rate: 1
         StealProtected: true
+      - Item: Pilgrims_Sandals
+        Rate: 150
   # Moonlit Hollows F2 to F4 (npc/custom/act1.txt): the drowned crypt below the first floor (F2 and F3, levels
   # 28-32) and the Moonlit Lady's court (F4, 32-36), each monster borrowing an official sprite (mob_avail.yml).
   # They pay more Job experience for their HP than anything else in the act, so its last areas are where Job
@@ -7638,6 +7640,8 @@ Body:
         StealProtected: true
       - Item: Tuskhide_Guard
         Rate: 70
+      - Item: Menders_Bracer
+        Rate: 70
   - Id: 31130
     AegisName: A1_BRIAR_MATRON
     Name: Briar Matron
@@ -7741,6 +7745,8 @@ Body:
         StealProtected: true
       - Item: Rooks_Pepper_Pouch
         Rate: 70
+      - Item: Spark_Ring
+        Rate: 70
   - Id: 31553
     AegisName: A1_FURROW
     Name: Furrow
@@ -7838,6 +7844,8 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Hoarders_Cheek_Pouch
+        Rate: 70
+      - Item: Ledger_of_Coin
         Rate: 70
   - Id: 31555
     AegisName: A1_THORNMOTHER
@@ -8140,6 +8148,8 @@ Body:
         StealProtected: true
       - Item: Rimecoils_Fang
         Rate: 150
+      - Item: Vipers_Tooth_Charm
+        Rate: 150
   # Mirefen's Reedcutters and its bosses (npc/custom/act1.txt and mirefen.txt, #212). Reedcutters leave players alone
   # until a drum wakes the village. Shrineback's shell takes most of what hits him, and Vashk sweeps the ground around
   # him.
@@ -8236,6 +8246,8 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Shrine_Roof
+        Rate: 70
+      - Item: Hymnal_Locket
         Rate: 70
   - Id: 31564
     AegisName: A1_VASHK
@@ -8383,6 +8395,8 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Black_Hood
+        Rate: 150
+      - Item: Kindling_Gauntlet
         Rate: 150
   # Soulfall's monsters (npc/custom/act4.txt and soulfall.txt, #205), level 140 to 151: the Wakeful Heath's, the Burdened
   # Fields' and the Listening Shore's, five and a boss each. The souls nobody chooses any more, and what feeds on them.
@@ -11166,6 +11180,8 @@ Body:
         StealProtected: true
       - Item: Poachers_Skinner
         Rate: 100
+      - Item: Shoulder_of_the_Storm
+        Rate: 100
   - Id: 31161
     AegisName: A1_OLD_GREYBACK
     Name: Old Greyback
@@ -11809,6 +11825,8 @@ Body:
         StealProtected: true
       - Item: Spireleap_Boots
         Rate: 150
+      - Item: Couriers_Whistle
+        Rate: 150
   # The Embalmer's Crypt (npc/custom/act2.txt): its own monsters for levels 35 to 39, the Embalmer's acolytes
   # and priests and the beasts that guard the tombs (mob_avail.yml, mob_skill_db.txt), each with its own card.
   # They spawn beside the retuned Crypt Mummy, Bound Servant and Crypt Ghoul.
@@ -12058,6 +12076,8 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Jackal_Lords_Morning_Star
+        Rate: 100
+      - Item: Toll_Takers_Clasp
         Rate: 100
   - Id: 31189
     AegisName: A2_TOMB_GUARDIAN
@@ -12640,6 +12660,8 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Chimera_Mane_Manteau
+        Rate: 150
+      - Item: Brimstone_Treads
         Rate: 150
   # The Burrow (npc/custom/act2.txt): its own monsters for levels 43 to 48, the hive's insects
   # (mob_avail.yml, mob_skill_db.txt), each with its own card.
@@ -13601,6 +13623,8 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Tempest_Scale_Coat
+        Rate: 150
+      - Item: Crucible_Cap
         Rate: 150
   - Id: 31220
     AegisName: A2_GALE_SERPENT

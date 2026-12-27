@@ -22,6 +22,7 @@ import { LOCKER_GEAR, LOCKER_HOLDS, LOCKER_KINDS, stackKind } from "../src/locke
 import { loadLooks } from "../src/looks.ts";
 import { loadAtlas } from "../src/atlas.ts";
 import type { RelicInstance } from "../src/relics.ts";
+import { DATABASE_RESULTS } from "../src/databaseViews.ts";
 import type { UniqueData } from "../src/uniques.ts";
 import { Obtainable } from "../src/obtainable.ts";
 import type { ParagonData } from "../src/paragon.ts";
@@ -209,11 +210,12 @@ const PARAGON: ParagonData = {
     { name: "Single Combat", text: "One at a time." }, { name: "Into the Thick", text: "The more, the better." }],
 };
 
-const UNIQUES: UniqueData = { classes: ["Rune Knight", "Shadow Chaser", "Genetic"], uniques: [
-  { id: 61010, tier: 1, skills: ["Mace Mastery"], classes: [], price: 100 },
+const UNIQUES: UniqueData = { classes: ["Rune Knight", "Shadow Chaser", "Genetic"], wearers: ["Knight", "Monk"], uniques: [
+  { id: 61010, tier: 1, skills: ["Mace Mastery"], classes: [], wearers: ["Monk"], price: 100 },
   { id: 61503, tier: 5, skills: ["Feint Bomb"], classes: ["Shadow Chaser"], price: 525 },
   { id: 61587, tier: 6, skills: ["Hundred Spear"], classes: ["Rune Knight"], price: 600 },
-], shadowSets: [{ name: "Warcry Shadows", items: [62047, 62048], price: 200 }], setTiers: { 62059: 3 } };
+], synergies: [{ enabler: 61587, wear: [61587], name: "Teaching Spear", item: 61010, skills: ["Mace Mastery"], jobs: ["Monk"] }],
+shadowSets: [{ name: "Warcry Shadows", items: [62047, 62048], price: 200 }], setTiers: { 62059: 3 } };
 
 let nextCharId = 150000;
 /** A character at Paragon for the store, offline and never reset unless `fields` says otherwise. */
@@ -1540,6 +1542,10 @@ test("uniques_ShouldListCelestialOnesFirstAndNarrowBySearchTierAndClass_WhenSign
   assert.deepEqual(await listed("?tier=0&class=Rune+Knight"), [61587]);
   assert.deepEqual(await listed("?tier=1"), [61010]);
   assert.deepEqual(await listed("?tier=0&class=Genetic"), []);
+  // Only a Monk can wear the club, and it takes the enabler for its skill.
+  assert.deepEqual(await listed("?tier=0&wearer=Knight"), [61587, 61503, 62047]);
+  assert.match(await (await get("/uniques?tier=1&wearer=Monk")).text(), /As Monk, pairs with:.*?Teaching Spear/s);
+  assert.doesNotMatch(await (await get("/uniques?tier=1")).text(), /Teaching Spear/);
   assert.deepEqual(await listed("?tier=0&q=mace"), [61010]);
   assert.deepEqual(await listed("?tier=0&q=second+image"), [61503]);
   assert.deepEqual(await listed("?q=warcry+shadows"), [62047]);
@@ -1548,6 +1554,27 @@ test("uniques_ShouldListCelestialOnesFirstAndNarrowBySearchTierAndClass_WhenSign
   const body = await (await get("/uniques")).text();
   assert.match(body, /525 Marks/);
   assert.doesNotMatch(body, /\/uniques\/buy/);
+});
+
+test("uniques_ShouldListEveryOneAClassCanWear_WhenGivenATierWithMoreThanAPageOfThem", async () => {
+  const club = UNIQUES.uniques.find((unique) => unique.id === 61010)!;
+  const { get } = setup(undefined, undefined, undefined,
+    { uniques: { ...UNIQUES, uniques: Array(DATABASE_RESULTS + 1).fill(club) } });
+  const shown = async (query: string) => (await (await get(`/uniques${query}`)).text())
+    .split('<a href="/database/items/61010"').length - 1;
+  assert.equal(await shown("?tier=1&wearer=Monk"), DATABASE_RESULTS + 1);
+  assert.equal(await shown("?tier=1"), DATABASE_RESULTS);
+});
+
+test("uniques_ShouldListTheSynergiesFound_WhenSignedIn", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  assert.doesNotMatch(await (await get("/uniques", cookie)).text(), /Teaching Spear/);
+  const found: number[] = [];
+  found[61010] = 1;
+  store.accountNumberVars.set(2000000, new Map([["#Syn_61587", found]]));
+  assert.match(await (await get("/uniques", cookie)).text(), /Synergies you've found[^]*Teaching Spear[^]*<\/ul>/);
 });
 
 test("uniques_ShouldAskWhoGetsItAndSendThePurchase_WhenTheAccountHasTheMarks", async () => {

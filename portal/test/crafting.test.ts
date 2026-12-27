@@ -283,8 +283,8 @@ test("ownedCopies_ShouldCountCopiesAlikeAndSayWhatKeepsOneFromUse_WhenGivenAnAcc
     { ...spare, refine: 1, step: 1, rental: true, cards: [4001, 0, 0, 0] }, { ...spare, identified: false },
     { ...spare, itemId: 2201 }];
   // The dust goes by the unique's own tier, not the tier 1 its price gives it.
-  const uniques = { classes: [], uniques: [{ id: 61001, tier: 4, skills: [], classes: [] }], shadowSets: [],
-    setTiers: { 62059: 3 } };
+  const uniques = { classes: [], uniques: [{ id: 61001, tier: 4, skills: [], classes: [] }], wearers: [],
+    synergies: [], shadowSets: [], setTiers: { 62059: 3 } };
   const places = [{ where: "Kay's bag", items: bag },
     { where: "Kafra storage", items: [spare, { ...spare, itemId: 62059 }, { ...spare, options: [[4, 1]] as [number, number][] }] }];
   const copies = ownedCopies(DATA, DB, uniques, places, [0, 2]);

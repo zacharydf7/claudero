@@ -4,10 +4,13 @@ import { loadDatabase } from "../src/database.ts";
 import { loadGarden } from "../src/garden.ts";
 import { loadGuides, renderMarkdown } from "../src/guides.ts";
 import { loadJournal } from "../src/journal.ts";
-import { branchTables, gardenTables, loadWiki, parseWiki } from "../src/wiki.ts";
+import { loadObtainable } from "../src/obtainable.ts";
+import { loadUniques } from "../src/uniques.ts";
+import { branchTables, gardenTables, loadWiki, parseWiki, synergyTables } from "../src/wiki.ts";
 
 const GARDEN = loadGarden(), DATABASE = loadDatabase(), { bestiary: BESTIARY } = loadJournal();
-const PAGES = loadWiki(GARDEN, DATABASE, BESTIARY), TABLES = gardenTables(GARDEN, DATABASE);
+const UNIQUES = loadUniques(), OBTAINABLE = loadObtainable();
+const PAGES = loadWiki(GARDEN, DATABASE, BESTIARY, UNIQUES, OBTAINABLE), TABLES = gardenTables(GARDEN, DATABASE);
 const page = PAGES.find(({ slug }) => slug === "garden")!;
 const named = (name: string) => GARDEN.plants.find((plant) => plant.name === name)!;
 
@@ -114,4 +117,23 @@ test("gardenPage_ShouldPairStartersThatLikeEachOther_WhenCalled", () => {
   for (const [a, b] of pairs) {
     assert.deepEqual([a.from, b.from, a.likes[0], b.likes[0]], ["Fennel", "Fennel", b.trade, a.trade], a.name);
   }
+});
+
+test("synergyTables_ShouldGiveEveryPairOnceAndEachNewUniquesMonster_WhenGivenTheUniques", () => {
+  const { synergies, wearerCounts, connectingUniques } = synergyTables(UNIQUES, DATABASE, () => false);
+  const rows = synergies.split("\n").slice(2);
+  assert.equal(rows.flatMap((row) => row.split(" | ")[2].split(", [")).length, UNIQUES.synergies.length);
+  assert.match(synergies, /\| \[Smoldering Pipe\]\(\/database\/items\/61031\) \| Fire Bolt.* \|.*\[Twinspark Rod\]/);
+  assert.match(synergies, /\[Gravewarden's Vigil\]\([^)]+\) \(the full set\)/);
+  assert.equal(wearerCounts.split("\n").length - 2, UNIQUES.wearers.length);
+  const worn = UNIQUES.uniques.filter(({ wearers, tier }) => tier === 1 && (wearers?.includes("Monk") ?? true)).length;
+  assert.ok(wearerCounts.includes(`| Monk | [${worn}](/uniques?tier=1&wearer=Monk) |`));
+  assert.match(connectingUniques, /\[Hymnal Locket\]\([^)]+\) \| Enables Heal Lv 3; [^|]*VIT \+2 \| \[Shrineback\]\([^)]+\) in .+, 1\.4% \|/);
+});
+
+test("loadWiki_ShouldKeepEveryPairInASpoiler_WhenGivenTheSynergiesPage", () => {
+  const { sections } = PAGES.find(({ slug }) => slug === "synergies")!;
+  const open = sections.map((section) => section.open).join(" "), hidden = sections.map((section) => section.hidden).join(" ");
+  assert.ok(hidden.includes("Twinspark Rod"));
+  assert.ok(!open.includes("Twinspark Rod"));
 });

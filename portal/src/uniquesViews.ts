@@ -9,7 +9,7 @@ import { DATABASE_RESULTS, descriptionLine, itemIcon, itemLink, option } from ".
 import type { Database, DbItem } from "./database.ts";
 import type { AccountCharacter } from "./store.ts";
 import {
-  ENDGAME_TIER, type ShadowSet, UNIQUE_TIERS, type UniqueData, type UniquePick, type UniqueRow,
+  ENDGAME_TIER, type ShadowSet, type Synergy, UNIQUE_TIERS, type UniqueData, type UniquePick, type UniqueRow,
 } from "./uniques.ts";
 import { count } from "./views.ts";
 
@@ -35,10 +35,11 @@ function shadowSets(sets: (ShadowSet & { pieces: DbItem[] })[], account: Uniques
         ? html`<br><a href="/uniques/buy?item=${item.id}">Buy</a>` : ""}</td></tr>`))}</tbody></table></div>`;
 }
 
-/** What a signed-in account's Uniques page adds: its Marks, an item's rank by ID, the character the game raises ranks
- * with, and every unique and set piece the account has. */
+/** What a signed-in account's Uniques page adds: its Marks, the synergies it has found, an item's rank by ID, the character
+ * the game raises ranks with, and every unique and set piece the account has. */
 export interface UniquesAccount {
   marks: number;
+  synergies: Synergy[];
   rank: (id: number) => number;
   characters: AccountCharacter[];
   character: AccountCharacter | null;
@@ -102,6 +103,21 @@ function rankCard(db: Database, { characters, character, copies }: UniquesAccoun
     </div>`;
 }
 
+/** An enabler's name, linked to its item, or to a set's first piece. */
+const enablerLink = ({ enabler, name }: Synergy) => html`<a href="/database/items/${enabler}">${name}</a>`;
+
+/** The synergies the account has found. */
+function synergyCard(db: Database, found: Synergy[]) {
+  return html`<div class="card" id="synergies"><h2>Synergies you've found</h2>
+    <p>Some items teach you another class's skill, and others make that skill strong. The first time one of your characters
+      wears both, the pair is logged here for your whole account. The Wiki lists <a href="/wiki/synergies">every
+      synergy</a>, if you don't mind spoilers.</p>
+    ${found.length ? html`<ul>${found.map((pair) => {
+      const item = db.item.get(pair.item);
+      return html`<li>${enablerLink(pair)} + ${item ? itemLink(item) : `Item ${pair.item}`}: ${pair.skills.join(", ")}</li>`;
+    })}</ul>` : html`<p class="muted">None yet.</p>`}</div>`;
+}
+
 /** The page with every copy of a unique or set piece the account has, to pick the one to use up for its next rank.
  * `copies` are its copies, at least one. */
 export function uniqueCopiesPage(db: Database, character: AccountCharacter, copies: OwnedCopy[]) {
@@ -144,6 +160,8 @@ export function uniqueRankPage(db: Database, character: AccountCharacter, spare:
 /** The list of uniques, then the shadow gear sets. `account` is null for a visitor. */
 export function uniquesPage(data: UniqueData, db: Database, pick: UniquePick, rows: UniqueRow[],
   shadow: (ShadowSet & { pieces: DbItem[] })[], account: UniquesAccount | null) {
+  // Everything a class can wear of one tier, which no other choice narrows down.
+  const most = pick.wearer && pick.tier ? rows.length : DATABASE_RESULTS;
   return html`<div class="card">
     <p>Uniques are rare drops that change how you play. Each one's name links to the monsters that drop it. The
       <a href="/guide/loot">Loot guide</a> has the chances, and the <a href="/guide/crafting">Crafting guide</a> explains
@@ -155,21 +173,26 @@ export function uniquesPage(data: UniqueData, db: Database, pick: UniquePick, ro
         ${UNIQUE_TIERS.map((name, i) => option(String(i + 1), `Tier ${i + 1}, ${name}`, pick.tier === i + 1))}</select>
       <select name="class" aria-label="Class skills" style="width: auto;">${option("", "Any class", !pick.className)}
         ${data.classes.map((name) => option(name, `${name} skills`, pick.className === name))}</select>
+      <select name="wearer" aria-label="Who can wear it" style="width: auto;">${option("", "Any wearer", !pick.wearer)}
+        ${data.wearers.map((name) => option(name, `${name} can wear`, pick.wearer === name))}</select>
       <button type="submit">Show</button>
     </form>
     <p class="muted">${rows.length === 0 ? `No uniques match${shadow.length ? ", but some shadow gear does" : ""}.`
-      : rows.length > DATABASE_RESULTS ? `${count(rows.length)} uniques match. Showing the first ${DATABASE_RESULTS}: `
+      : rows.length > most ? `${count(rows.length)} uniques match. Showing the first ${most}: `
         + "pick a tier or class, or search, to narrow it down."
       : `${count(rows.length)} ${rows.length === 1 ? "unique matches" : "uniques match"}.`}
       ${account ? ` You have ${count(account.marks)} Marks.` : ""}</p>
   </div>
-  ${account ? rankCard(db, account) : ""}
+  ${account ? html`${rankCard(db, account)}${synergyCard(db, account.synergies)}` : ""}
   ${rows.length ? html`<div class="card"><table class="data">
     <thead><tr><th></th><th>Unique</th><th>Skills</th><th>Price</th></tr></thead>
-    <tbody>${rows.slice(0, DATABASE_RESULTS).map((row) => html`<tr><td class="pic">${itemIcon(row.item)}</td>
+    <tbody>${rows.slice(0, most).map((row) => html`<tr><td class="pic">${itemIcon(row.item)}</td>
       <td><strong>${itemLink(row.item)}</strong>${rankBadge(account?.rank(row.id))}
         <div class="desc">${row.item.description.map(descriptionLine)}</div></td>
-      <td>${row.skills.length ? row.skills.join(", ") : html`<span class="muted">Any</span>`}</td>
+      <td>${row.skills.length ? row.skills.join(", ") : html`<span class="muted">Any</span>`}
+        ${row.synergies.length ? html`<div>As ${pick.wearer}, pairs with: <label class="spoiler"><input type="checkbox"
+          aria-label="Show the spoiler"><span>${row.synergies.map((pair) => pair.name).join(", ")}</span></label></div>`
+        : ""}</td>
       <td>${price(row, account !== null)}</td></tr>`)}</tbody></table></div>` : ""}
   ${shadow.length ? shadowSets(shadow, account) : ""}`;
 }
