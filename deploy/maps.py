@@ -13,7 +13,6 @@ original's, and the server's cells come from its .gat.
 a1_ember01.rsw and a1_ember02.rsw are pay_fild08.rsw and pay_fild01.rsw with ember-red light. a2_glass01.rsw is rockrdg1.rsw with
 white-gold glare, and a2_glass02.rsw is ve_fild01.rsw with cold blue storm light. a3_tide01.rsw is um_fild02.rsw with
 murky green-brown light, and a3_tide02.rsw is cmd_fild01.rsw with gray-teal storm light.
-a3_isle.rsw is tur_dun01.rsw with a cannon model at each of its four gun places (npc/custom/drowned_isle.txt).
 a4_soul01.rsw is nif_fild02.rsw with cold teal moonlight, a4_soul02.rsw is nif_fild01.rsw with dull mauve dusk, 
 a4_soul03.rsw is nameless_n.rsw with low amber light, a4_crypt01.rsw is nif_dun01.rsw by candlelight and
 a4_crypt02.rsw is nif_dun02.rsw in cold gray light.
@@ -22,10 +21,11 @@ joined islands beside two bridges, and a5_isles.gat is gld2_ald.gat with every c
 a5_vault02.rsw is herosria.rsw with a chair at the summit.
 The camps (a1_camp to a6_camp), Act 1's fields (a1_fild01 to a1_fild09), the Rotwood Den (a1_den), the Moonlit Hollows
 (a1_dun01 to a1_dun04), Act 2's fields (a2_fild01 to a2_fild08), its dungeons (a2_crypt, a2_hive01, a2_hive02 and
-a2_dun01 to a2_dun04), Act 3's fields (a3_fild01 to a3_fild07) and Gloamhaven Manor (a1_man1l to a1_man3r) are maps of
-our own, built from official tiles and models. Their textures and changed models are in the hubs, fields, act1dun, act2,
-act2dun, act3 and manor folders of texture/ and model/. All but the manor take only their sky, and their music unless
-they have a track, from the map they're listed as a copy of.
+a2_dun01 to a2_dun04), Act 3's fields (a3_fild01 to a3_fild07), its dungeons (a3_root01, a3_root02, a3_nest, a3_cove,
+a3_isle, a3_dun01 to a3_dun03, a3_lib and a3_wreck) and Gloamhaven Manor (a1_man1l to a1_man3r) are maps of our own, built
+from official tiles and models. Their textures and changed models are in the hubs, fields, act1dun, act2, act2dun, act3,
+act3dun and manor folders of texture/ and model/. All but the manor take only their sky, and their music unless they have
+a track, from the map they're listed as a copy of.
 a6_vale2.rsw is bl_grass.rsw with blue dusk light. The minimaps of a5_isles and a5_coil, and of the official 1@gl_prq,
 which the client has none for, are drawn from their ground's textures.
 """

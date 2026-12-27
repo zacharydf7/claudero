@@ -16,7 +16,7 @@ from stars.build import walk_steps  # noqa: E402
 
 OUT = ROOT / 'npc/custom/throne_tide.txt'
 MAP, THRONE, SIZE, BLOCK = 'a3_dun03', (99, 93), 200, 4
-STAGES = 60, 110, 160
+STAGES = 50, 80, 145
 
 
 def rows():

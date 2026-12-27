@@ -9,7 +9,7 @@ from test_skyfall import reachable
 
 CUSTOM = Path(__file__).resolve().parents[1] / 'npc/custom'
 SCRIPTS = '\n'.join(path.read_text(encoding='utf-8') for path in sorted(CUSTOM.rglob('*.txt')))
-OURS = r'a1_(?:fild|dun)0\d|a1_den|a2_fild0[1-8]|a2_crypt|a2_hive0\d|a2_dun0\d|a3_fild0\d'
+OURS = r'a1_(?:fild0\d|dun0\d|den)|a2_(?:fild0[1-8]|crypt|hive0\d|dun0\d)|a3_(?:(?:fild|root|dun)0\d|cove|isle|lib|nest|wreck)'
 WAYPOINTS = {name: waypoint for name, _, _, waypoint in act_areas() if re.fullmatch(OURS, name)}
 NOWHERE = {(0, 0), (1, 1), (2, 2)}    # anywhere on the map, and where scripts keep the NPCs they move into place
 LONGEST_WALK = 14  # what a monster walks around a corner (OFFICIAL_WALKPATH, src/map/unit.cpp)
@@ -20,7 +20,13 @@ SPOTS = {'a1_fild01': ('greenwood', ['.Sign']), 'a1_fild02': ('spore_hollow', ['
          'a1_fild07': ('adderstone', ['$@GulchWarm', '$@GulchFire']),
          'a1_fild08': ('mirefen', ['.Drum', '.Route', '.Ambush']),
          'a1_dun03': ('moonlit_hollows', ['.Route']), 'a1_dun04': ('moonlit_hollows', ['.Lantern']),
-         'a2_fild01': ('sunscorch', ['.Glint']), 'a2_hive02': ('burrow', ['.Water'])}
+         'a2_fild01': ('sunscorch', ['.Glint']), 'a2_hive02': ('burrow', ['.Water']),
+         'a3_root01': ('rootdeep', ['$@RootHole', '$@RootFree']), 'a3_root02': ('rootdeep', ['.Vein']),
+         'a3_nest': ('grotto', ['$@Captive', '$@Dig', '$@EggWalk', '.Egg', '.End', '.Mid', '.Mouth']),
+         'a3_cove': ('cove', ['$@Rack', '.Home', '.Quiet']), 'a3_isle': ('drowned_isle', ['$@Aim', '.Lost']),
+         'a3_dun01': ('drowned_temple', ['.Lead']), 'a3_dun02': ('drowned_temple', ['$@Font']),
+         'a3_dun03': ('tyrants_throne', ['.Stone']), 'a3_lib': ('archive', ['$@Lectern', '$@Psalm']),
+         'a3_wreck': ('shipgraveyard', ['.Flood', '.Out'])}
 
 
 def places(script, name):
@@ -44,7 +50,7 @@ class FieldsTests(unittest.TestCase):
     """These fields and dungeons stand on maps of our own, so nothing official vouches for their cells."""
 
     def test_field_spots_should_be_reachable_when_players_start_at_the_waypoint(self):
-        self.assertEqual(len(WAYPOINTS), 36)
+        self.assertEqual(len(WAYPOINTS), 46)
         for name, waypoint in WAYPOINTS.items():
             with self.subTest(name):
                 steps = reached(name, waypoint)

@@ -3,8 +3,8 @@
 A mine under Vinehaven, for levels 58 to 64. On the first floor the tunnels are yours to use. On the second, something beats
 like a heart, and you fight to its beat.
 
-You get here from the north end of Vinehaven. The way down is at the north end of the first floor. The far end of the second
-floor leads to Act 4, once you've beaten the Drowned Tyrant.
+You get here from the north end of Vinehaven. The way down is on the first floor, north of the Worm Gallery. The far
+end of the second floor leads to Act 4, once you've beaten the Drowned Tyrant.
 
 ## F1: the holes
 
@@ -27,7 +27,7 @@ hole, wherever that is.
 
 ### The Elder Rootworm
 
-In the Worm Gallery in the northeast. It comes back 10 minutes after it falls.
+In the Worm Gallery, in the middle of the floor. It comes back 10 minutes after it falls.
 
 - Every 15 seconds it dives, and 2 seconds later it comes up under one of you, for 13% of your Max HP within 2 cells.
 - At half its HP it leaves through a hole and comes up out of another, 4 times. A red mark on your minimap shows where. It

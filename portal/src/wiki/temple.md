@@ -1,5 +1,5 @@
 # The Drowned Temple
-Updated: 2026-12-25
+Updated: 2026-12-27
 Maps: a3_dun01, a3_dun02
 
 Both floors of the Drowned Temple, step by step: the dirge, the bells, the fonts, both bosses and both caches. Where the
@@ -22,7 +22,8 @@ The stairs down are at its south end, at 167, 19. The second floor's other door,
 
 1. Go to the choir stand at 134, 240 and sing the first line. The dirge also starts by itself, 2 minutes after the last
    one.
-2. Three Lead Singers stand up. They're red on your minimap: two in the Nave, and one in the Loft in the east.
+2. Three Lead Singers stand up. They're red on your minimap: two in the Nave, and one in the Loft, in the middle of the
+   floor.
 3. Go for the two in the Nave. They don't walk, and they have a third more HP than other Choristers.
 4. Silence two within 60 seconds, and be within 15 cells of at least one of them when it falls.
 5. You get a **Clear Note**: 3% more damage for 5 minutes. Do it again before it runs out for 6%, then 9%.
@@ -45,7 +46,7 @@ The four bells are on your minimap, and the next one to ring is green:
 3. The Ossuary's bell, at 45, 131.
 4. The Loft's bell, at 165, 127.
 
-The clock starts with the first bell, and you have 90 seconds. At normal walking speed it takes about 61, so run past
+The clock starts with the first bell, and you have 90 seconds. At normal walking speed it takes about 57, so run past
 everything. The Hoppers around the third bell can stun you, so don't stop there for longer than it takes to ring it. If
 you're late, start again at the first bell. A wrong bell costs you nothing.
 
@@ -102,9 +103,9 @@ Sister Maren wants all six fonts clean at the same time for a minute, and gives 
 
 1. Start with the east font, at 210, 130.
 2. Then the middle, the northwest, the west, the southwest and the south, in that order. It's the shortest way, about a
-   minute and a half with the pouring.
-3. Now all six are clean, and the seconds count up over your head. The first stays clean for another minute and a half, so
-   you have time to spare. You don't have to stay where you are, but don't leave the floor.
+   minute and a quarter with the pouring.
+3. Now all six are clean, and the seconds count up over your head. The first stays clean for another minute and three
+   quarters, so you have time to spare. You don't have to stay where you are, but don't leave the floor.
 4. If one turns foul too early, clean it again. The count starts over.
 
 When all six are clean, the Font Devourer comes too, unless it died less than 5 minutes ago. Your reward is a Silver Key, EXP, the
@@ -161,8 +162,8 @@ a Gold Key.
 :::spoiler Where they can be
 | Floor | The first chest | The second chest |
 | --- | --- | --- |
-| First | At 243, 49, at 34, 233, at 56, 27 or at 254, 248 | At 203, 26, at 112, 25 or at 257, 83 |
-| Second | At 24, 35, at 213, 219, at 75, 154 or at 189, 76 | At 38, 207, at 22, 178 or at 63, 32 |
+| First | At 247, 43, at 54, 223, at 60, 34 or at 168, 139 | At 167, 26, at 219, 82 or at 112, 30 |
+| Second | At 29, 26, at 233, 227, at 135, 122 or at 44, 207 | At 63, 42, at 25, 61 or at 13, 41 |
 :::
 
 ## Older quests that pass through here

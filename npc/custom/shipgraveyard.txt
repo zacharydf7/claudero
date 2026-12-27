@@ -15,12 +15,12 @@ OnInit:
 	// comes out, and its hold and trunk (OnInit of the crates). $@WreckKills[] counts the kills aboard (F_WreckKill).
 	setarray .Name$, "The Patient Margaret", "The Second Chance", "The Little Goose", "The Good Doctor",
 		"The Long Way Home";
-	setarray $@WreckX1, 22, 96, 26, 96, 18;
-	setarray $@WreckY1, 30, 30, 105, 105, 160;
-	setarray $@WreckX2, 41, 115, 41, 111, 27;
-	setarray $@WreckY2, 45, 45, 117, 115, 169;
-	setarray .OutX, 61, 77, 67, 74, 40;
-	setarray .OutY, 37, 37, 112, 111, 164;
+	setarray $@WreckX1, 55, 245, 56, 231, 126;
+	setarray $@WreckY1, 80, 59, 148, 147, 306;
+	setarray $@WreckX2, 108, 277, 92, 265, 179;
+	setarray $@WreckY2, 106, 107, 188, 188, 334;
+	setarray .OutX, 146, 196, 167, 176, 168;
+	setarray .OutY, 91, 92, 166, 164, 246;
 	.Wrecks = 5;
 	$@WreckHolds = 12;	// kills before she goes
 	// $@WreckDown[] is 0 while she floats, 1 while she goes down and 2 while she's under, until .Till[].
@@ -43,10 +43,11 @@ OnInit:
 	.SaleHurt = 12;
 	.GhostFor = 60;
 	// His room, and the row where its northern half begins
-	setarray .Room, 151, 38, 177, 73;
-	.Middle = 56;
-	setarray .FloodX, 155, 172, 155, 172, 164, 164;
-	setarray .FloodY, 69, 69, 60, 60, 66, 58, 50, 50, 42, 42, 50, 45;	// the northern half's six, then the southern's
+	setarray .Room, 319, 108, 349, 193;
+	.Middle = 148;
+	// The northern half's six, then the southern's
+	setarray .FloodX, 326, 343, 328, 344, 336, 336, 328, 344, 328, 343, 336, 343;
+	setarray .FloodY, 178, 180, 162, 164, 184, 156, 142, 142, 128, 128, 136, 121;
 	initnpctimer;
 	end;
 
@@ -306,7 +307,7 @@ S_Monger:
 		.South = .@py < .Middle;
 		.SaleAt = .Now + .SaleWarn;
 		for (.@i = 0; .@i < 6; .@i++) {
-			movenpc "#wrsale" + .@i, .FloodX[.@i], .FloodY[.@i + .South * 6];
+			movenpc "#wrsale" + .@i, .FloodX[.@i + .South * 6], .FloodY[.@i + .South * 6];
 			specialeffect EF_LOCKON, AREA, "#wrsale" + .@i;
 		}
 		unittalk .Monger, "The Wreckmonger : Going once, going twice... SOLD! The " + (.South ? "southern" : "northern") +
@@ -481,26 +482,26 @@ OnInit:
 	disablenpc strnpcinfo(0);
 	end;
 }
-a3_wreck,29,34,4	duplicate(WreckHold)	Hold#wr0	4_WOODBOX
-a3_wreck,29,40,4	duplicate(WreckHold)	Hold#wr1	4_WOODBOX
-a3_wreck,35,32,4	duplicate(WreckHold)	Hold#wr2	4_WOODBOX
-a3_wreck,24,36,4	duplicate(WreckHold)	Hold#wr3	4_WOODBOX
-a3_wreck,103,31,4	duplicate(WreckHold)	Hold#wr4	4_WOODBOX
-a3_wreck,110,32,4	duplicate(WreckHold)	Hold#wr5	4_WOODBOX
-a3_wreck,111,39,4	duplicate(WreckHold)	Hold#wr6	4_WOODBOX
-a3_wreck,104,39,4	duplicate(WreckHold)	Hold#wr7	4_WOODBOX
-a3_wreck,32,109,4	duplicate(WreckHold)	Hold#wr8	4_WOODBOX
-a3_wreck,29,111,4	duplicate(WreckHold)	Hold#wr9	4_WOODBOX
-a3_wreck,34,113,4	duplicate(WreckHold)	Hold#wr10	4_WOODBOX
-a3_wreck,32,107,4	duplicate(WreckHold)	Hold#wr11	4_WOODBOX
-a3_wreck,103,114,4	duplicate(WreckHold)	Hold#wr12	4_WOODBOX
-a3_wreck,110,113,4	duplicate(WreckHold)	Hold#wr13	4_WOODBOX
-a3_wreck,110,109,4	duplicate(WreckHold)	Hold#wr14	4_WOODBOX
-a3_wreck,106,112,4	duplicate(WreckHold)	Hold#wr15	4_WOODBOX
-a3_wreck,22,167,4	duplicate(WreckHold)	Hold#wr16	4_WOODBOX
-a3_wreck,20,163,4	duplicate(WreckHold)	Hold#wr17	4_WOODBOX
-a3_wreck,21,169,4	duplicate(WreckHold)	Hold#wr18	4_WOODBOX
-a3_wreck,25,166,4	duplicate(WreckHold)	Hold#wr19	4_WOODBOX
+a3_wreck,76,86,4	duplicate(WreckHold)	Hold#wr0	4_WOODBOX
+a3_wreck,74,100,4	duplicate(WreckHold)	Hold#wr1	4_WOODBOX
+a3_wreck,67,92,4	duplicate(WreckHold)	Hold#wr2	4_WOODBOX
+a3_wreck,84,91,4	duplicate(WreckHold)	Hold#wr3	4_WOODBOX
+a3_wreck,258,60,4	duplicate(WreckHold)	Hold#wr4	4_WOODBOX
+a3_wreck,273,90,4	duplicate(WreckHold)	Hold#wr5	4_WOODBOX
+a3_wreck,266,71,4	duplicate(WreckHold)	Hold#wr6	4_WOODBOX
+a3_wreck,264,89,4	duplicate(WreckHold)	Hold#wr7	4_WOODBOX
+a3_wreck,75,186,4	duplicate(WreckHold)	Hold#wr8	4_WOODBOX
+a3_wreck,73,162,4	duplicate(WreckHold)	Hold#wr9	4_WOODBOX
+a3_wreck,63,171,4	duplicate(WreckHold)	Hold#wr10	4_WOODBOX
+a3_wreck,79,177,4	duplicate(WreckHold)	Hold#wr11	4_WOODBOX
+a3_wreck,259,149,4	duplicate(WreckHold)	Hold#wr12	4_WOODBOX
+a3_wreck,257,174,4	duplicate(WreckHold)	Hold#wr13	4_WOODBOX
+a3_wreck,261,161,4	duplicate(WreckHold)	Hold#wr14	4_WOODBOX
+a3_wreck,246,170,4	duplicate(WreckHold)	Hold#wr15	4_WOODBOX
+a3_wreck,130,320,4	duplicate(WreckHold)	Hold#wr16	4_WOODBOX
+a3_wreck,162,324,4	duplicate(WreckHold)	Hold#wr17	4_WOODBOX
+a3_wreck,143,319,4	duplicate(WreckHold)	Hold#wr18	4_WOODBOX
+a3_wreck,157,332,4	duplicate(WreckHold)	Hold#wr19	4_WOODBOX
 
 // F_HoldOut <keep>: the attached player is off the wreck, and what they took out of its hold is theirs, or gone.
 function	script	F_HoldOut	{
@@ -546,7 +547,7 @@ function	script	F_TrunkLost	{
 	if ($@WreckDown[.@w] != 1 || A3Trunk)
 		end;
 	A3Trunk = .@w + 1;
-	dispbottom "What She Carried: you've got the trunk. Off the ship, and take it to Nance at the landing (63, 28).",
+	dispbottom "What She Carried: you've got the trunk. Off the ship, and take it to Nance at the landing (156, 38).",
 		0xE0C080;
 	callfunc "F_WreckMarks";
 	questinfo_refresh;
@@ -559,11 +560,11 @@ OnInit:
 			(1 << atoi(replacestr(strnpcinfo(2), "wr", ""))) + ")";
 	end;
 }
-a3_wreck,23,30,4	duplicate(WreckTrunk)	Sealed Trunk#wr0	4_WOODBOX
-a3_wreck,112,34,4	duplicate(WreckTrunk)	Sealed Trunk#wr1	4_WOODBOX
-a3_wreck,26,110,4	duplicate(WreckTrunk)	Sealed Trunk#wr2	4_WOODBOX
-a3_wreck,110,107,4	duplicate(WreckTrunk)	Sealed Trunk#wr3	4_WOODBOX
-a3_wreck,19,160,4	duplicate(WreckTrunk)	Sealed Trunk#wr4	4_WOODBOX
+a3_wreck,56,86,4	duplicate(WreckTrunk)	Sealed Trunk#wr0	4_WOODBOX
+a3_wreck,275,105,4	duplicate(WreckTrunk)	Sealed Trunk#wr1	4_WOODBOX
+a3_wreck,59,155,4	duplicate(WreckTrunk)	Sealed Trunk#wr2	4_WOODBOX
+a3_wreck,243,181,4	duplicate(WreckTrunk)	Sealed Trunk#wr3	4_WOODBOX
+a3_wreck,177,330,4	duplicate(WreckTrunk)	Sealed Trunk#wr4	4_WOODBOX
 
 // F_WreckKill: a hook of killhook.txt. A kill aboard a loose wreck counts toward her going down, whoever made it, and
 // where the Wreckmonger fell, his ghost opens a sale.
@@ -629,7 +630,7 @@ OnInit:
 
 //===== Skipper Nance ========================================
 // What She Carried (93066, A3Trunk and A3Trunks). She also makes The Haggler.
-a3_wreck,63,28,4	script	Skipper Nance#wr	4_F_EDEN_MASTER,{
+a3_wreck,156,38,4	script	Skipper Nance#wr	4_F_EDEN_MASTER,{
 	mes "[Skipper Nance]";
 	.@quest = checkquest(93066);
 	if (.@quest == 1 && A3Trunk) {
@@ -684,7 +685,7 @@ a3_wreck,63,28,4	script	Skipper Nance#wr	4_F_EDEN_MASTER,{
 		mes "She comes up again after three minutes. They always do. I've stopped asking.";
 		next;
 		mes "[Skipper Nance]";
-		mes "And there's a dead man in the last hull, in the southeast, who'll try to ^0000FFsell^000000 it to you.";
+		mes "And there's a dead man in the last hull, in the east, who'll try to ^0000FFsell^000000 it to you.";
 		close;
 	case 2:
 		mes "[Skipper Nance]";

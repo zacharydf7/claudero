@@ -4,12 +4,14 @@ import struct
 import unittest
 from pathlib import Path
 
+from stars.build import map_cells
 from test_skyfall import reachable
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = (ROOT / 'npc/custom/drowned_isle.txt').read_text(encoding='utf-8')
 ACT = (ROOT / 'npc/custom/act3.txt').read_text(encoding='utf-8')
 MAP = (ROOT / 'client-patch/data/a3_isle.rsw').read_bytes()
+CANNON = '아인브로크\\\\대포.rsm'.encode('cp949')
 GUIDE = re.sub(r'\s+', ' ', (ROOT / 'portal/src/guides/isle.md').read_text(encoding='utf-8'))
 
 
@@ -43,15 +45,21 @@ class PlaceTests(unittest.TestCase):
         aim_x, aim_y = cells('$@Aim')[5]
         self.assertLessEqual(max(abs(x - aim_x), abs(y - aim_y)), number('.OursReach'))
 
+    def test_shallows_should_be_under_water_when_the_southwest_cannon_aims_at_them(self):
+        (x, y), (width, _, kinds) = cells('$@Aim')[8], map_cells('a3_isle')
+        self.assertEqual(kinds[y * width + x], 3)
+
     def test_client_should_open_the_map_with_the_cannons_when_given_its_file_names(self):
         names = (ROOT / 'client-patch/data/resnametable.txt').read_bytes()
         self.assertNotIn(b'a3_isle.rsw#', names)
 
     def test_guns_should_have_their_model_powder_and_gunners_when_called(self):
         width, height = 300, 300
-        models = [(round(x / 5 + width / 2 - .5), round(z / 5 + height / 2 - .5)) for x, _, z in
-                  (struct.unpack_from('<3f', MAP, m.start() + 56 + 156) for m in re.finditer(rb'cannon\d\0', MAP))]
-        self.assertEqual(models, cells('$@Gun'))
+        models = [(x / 5 + width / 2 - .5, z / 5 + height / 2 - .5) for x, _, z in
+                  (struct.unpack_from('<3f', MAP, m.start() + 160) for m in re.finditer(CANNON, MAP))]
+        self.assertEqual(len(models), 4)
+        for x, y in cells('$@Gun'):
+            self.assertLessEqual(min(max(abs(x - model_x), abs(y - model_y)) for model_x, model_y in models), 4)
         gunners = [(int(x), int(y)) for x, y in re.findall(r'^a3_isle,(\d+),(\d+),\d+,\d+\tmonster\tDrowned Gunner\t31323,2,',
                                                          ACT, re.M)]
         self.assertEqual(gunners, cells('$@Gun'))

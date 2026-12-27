@@ -1118,8 +1118,8 @@ a3_root01,35,60,5	script	Foreman Hadley#dr1	4_M_EINMINER,{
 			close;
 		}
 		mes "[Foreman Hadley]";
-		mes "There's a ^0000FFworm^000000 in the big gallery, up in the northeast. An old one. We knew about it. We " +
-			"left it alone and it left us alone, for nine years.";
+		mes "There's a ^0000FFworm^000000 in the big gallery, in the middle of the floor. An old one. We knew about it. " +
+			"We left it alone and it left us alone, for nine years.";
 		mes "Then one night it came up out of the deep and went through three of my galleries like they were butter. " +
 			"It hasn't stopped since. ^0000FFThat^000000 night.";
 		next;

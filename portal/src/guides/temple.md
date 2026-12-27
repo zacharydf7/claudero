@@ -19,7 +19,7 @@ The monsters:
 - **Drowned Choristers** and **Bell-Bound Penitents** are everywhere.
 - **Ossuary Hoppers** live in the Ossuary, in the west. When one crouches, get 2 cells away from the mark within a second, or
   it lands on you for 7% of your Max HP.
-- **Drowned Abbesses** walk the Loft, in the east. When one sees you, two Choristers within 12 cells come.
+- **Drowned Abbesses** walk the Loft, in the middle of the floor. When one sees you, two Choristers within 12 cells come.
 
 ### The Belfry Gremlin
 

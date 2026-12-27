@@ -81,4 +81,4 @@ He keeps a corner in the southwest free of webs.
 The **Webwood Ranger**, by the east entrance of the Webwood, asks for all eight captives. That gives the title **Cutter of
 Cocoons** as well.
 
-Two caches open once for each character: one in a dead end in the west, and one behind the Grandweaver.
+Two caches open once for each character: one in a chamber in the west, and one behind the Grandweaver.

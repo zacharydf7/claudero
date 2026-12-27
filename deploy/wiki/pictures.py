@@ -21,8 +21,6 @@ NPC = re.compile(r'^([\w@]+),(\d+),(\d+),\d+\t(?:script|duplicate\([^)]*\))\t([^
 SPROUT = '1080'     # $@GardenSprout in npc/custom/garden.txt
 # What each trade's plants look like ripe: $@GardenLook there
 RIPE = ['4_RED_FLOWER', '1084', '4_BLUE_FLOWER', '1915', '4_YELL_FLOWER', '1914']
-# The wild plants and other spots that trees hide from the south: which way to turn the camera, in degrees
-TURNS = {'29': 225, 'isle-bundle': 90}
 DARK = '#5a3d00'
 GOLD = '#ffd76a'
 
@@ -123,7 +121,7 @@ def east_house(art):
     return art.scene('garden', 80, 19, 26, people, labels)[0]
 
 
-def wild(place, x, y, look, turn):
+def wild(place, x, y, look, turn=0):
     return lambda art: art.spot(place, x, y, 26, look, turn)
 
 
@@ -160,18 +158,18 @@ def pictures():
     all_of['bryony'] = lambda art: art.spot(*bryony[:3], 26, bryony[3])
     for name, spot in npcs('garden_finds').items():
         number = re.search(r'#wild(\d+)$', name)[1]
-        all_of[f'wild-{number}'] = wild(*spot, TURNS.get(number, 0))
+        all_of[f'wild-{number}'] = wild(*spot)
     for name, (script, person) in PLACES.items():
-        all_of[name] = wild(*npcs(script)[person], TURNS.get(name, 0))
+        all_of[name] = wild(*npcs(script)[person])
     # The bosses, by their sprites
-    all_of['isle-gate'] = wild('a3_isle', 155, 225, '2474', 0)
-    all_of['temple-belfry'] = wild('a3_dun01', 220, 250, '1632', 0)
-    all_of['temple-devourer'] = wild('a3_dun02', 213, 90, '1301', 0)
+    all_of['isle-gate'] = wild('a3_isle', 155, 225, '2474')
+    all_of['temple-belfry'] = wild('a3_dun01', 220, 250, '1632')
+    all_of['temple-devourer'] = wild('a3_dun02', 213, 90, '1301')
     all_of['throne-tyrant'] = wild('a3_dun03', 99, 93, '20118', 45)
-    all_of['vales-twain'] = wild('a6_vale1', 248, 204, '21996', 0)
-    all_of['ground-overseer'] = wild('a6_ground', 164, 181, '22363', 0)
-    all_of['drafts-master'] = wild('a6_draft', 180, 178, '21532', 0)
-    all_of['gnawed-gnawer'] = wild('a6_gnawed', 150, 274, '21980', 0)
+    all_of['vales-twain'] = wild('a6_vale1', 248, 204, '21996')
+    all_of['ground-overseer'] = wild('a6_ground', 164, 181, '22363')
+    all_of['drafts-master'] = wild('a6_draft', 180, 178, '21532')
+    all_of['gnawed-gnawer'] = wild('a6_gnawed', 150, 274, '21980')
     return all_of
 
 

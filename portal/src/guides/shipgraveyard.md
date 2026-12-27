@@ -7,7 +7,7 @@ The way in is [the Wreckers' Coast](/guide/coast), in the southwest, at 60,60.
 
 ## The loose wrecks
 
-Five small ones hang on one plank each, and they don't hold for long.
+Five small ones lie farther out, each at the end of a single plank, and they don't hold for long.
 
 - **12 kills aboard, by anybody,** and she starts to go. The count is over your head after each one.
 - **Then you've got 20 seconds.** Four crates and a trunk come loose. The trunk is for Skipper Nance's quest. A crate takes 2
@@ -23,8 +23,8 @@ is always open.
 
 - **Cove Otters** and **Bilge Squatters** are everywhere, and always back within seconds on the loose wrecks. The otters start
   no fights, but they take what lies on the ground. Kill one and it drops it all.
-- **Brine Whelps** hold the two big decks in the north.
-- **Tidewrack Lurkers** and **Drift Krakens** are on the last two hulls in the east. The Lurkers hit from 5 cells away. When
+- **Brine Whelps** hold the second and third hulls from the landing: the barge and the galleon north of it.
+- **Tidewrack Lurkers** and **Drift Krakens** are on the last two hulls, in the east. The Lurkers hit from 5 cells away. When
   one reaches for you, get 4 cells away within a second, or you can't walk for 2 seconds. When a Kraken swells up, get 2 cells
   away from the mark, or you can't see for 3.
 
@@ -33,7 +33,7 @@ behind it, which slows you.
 
 ## The Wreckmonger
 
-He's on the last hull, around 163,55, and comes back 10 minutes after he falls. Use Holy. He always drops a Ledger Hook, and
+He's on the last hull, around 336,138, and comes back 10 minutes after he falls. Use Holy. He always drops a Ledger Hook, and
 sometimes the Haggler.
 
 - Every 15 seconds he throws his hook along a marked line of 9 cells. 2 seconds later it costs whoever is on it 12% of their
@@ -45,7 +45,7 @@ sometimes the Haggler.
 
 ## Skipper Nance
 
-She's at the landing, at 63,28, next to where you come in.
+She's at the landing, at 156,38, next to where you come in.
 
 - **What She Carried:** bring her the trunk from each of the five loose wrecks, one at a time. It takes 3 seconds to get
   loose, you walk slower with it, and if you go down with the ship, so does the trunk, until the next time. The wrecks that

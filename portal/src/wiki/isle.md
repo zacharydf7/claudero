@@ -1,5 +1,5 @@
 # The Drowned Isle
-Updated: 2026-12-25
+Updated: 2026-12-27
 Maps: a3_isle
 
 Everything on the Drowned Isle, step by step: the cannons, The Road Home, the start of The Drowned God, the Hymnbreaker, what
@@ -52,10 +52,10 @@ On the south road, at 186, 74.
 :::
 
 :::spoiler His father's pipe
-In the shallows in the west, at 105, 114. Bonefins lie under the water around it, and leap out when you're within 4
+In the shallows in the west, at 114, 112. Bonefins lie under the water around it, and leap out when you're within 4
 cells.
 
-![The pipe, at 105, 114.](/img/wiki/isle-pipe.webp)
+![The pipe, at 114, 112.](/img/wiki/isle-pipe.webp)
 :::
 
 :::spoiler His sister's whistle
@@ -151,7 +151,7 @@ North of the northeast cannon, at 219, 208. It has a Silver Key.
 :::
 
 :::spoiler The Pilgrim's Bundle
-In the west, at 92, 125, under the palms. Turn your camera to see it. It has 3 Bronze Keys.
+In the west, at 92, 125, next to the path along the shore. It has 3 Bronze Keys.
 
 ![The Pilgrim's Bundle, at 92, 125.](/img/wiki/isle-bundle.webp)
 :::
@@ -159,7 +159,7 @@ In the west, at 92, 125, under the palms. Turn your camera to see it. It has 3 B
 ## The Treasure Chest
 
 :::spoiler Where it can be
-At 164, 240, at 68, 61, at 216, 105 or at 76, 186.
+At 139, 244, at 222, 97, at 92, 139 or at 182, 168.
 
 It moves between these spots at midnight, and fills again. It takes a Silver Key.
 :::

@@ -1043,12 +1043,12 @@ to the next, so a new player always knows where to go and never has to look up a
   the calculator picks for it, and most tie a second fourth-class skill to that one, which nothing in Tier 5 or 6 does. A
   skill they cast costs no AP and needs no status or weapon (uniquecast). Twenty of the Unmade's normal monsters carry
   one each, and each of its bosses has one of its own.
-- Every act map but the camps, Act 1's and Act 2's fields and dungeon floors, Act 3's fields and Gloamhaven Manor is a
+- Every act map but the camps, the fields and dungeon floors of Acts 1 to 3 and Gloamhaven Manor is a
   clone of an official map with its own name, monsters and NPCs, so official content stays where it was and can be
   replaced piece by piece. deploy/maps.py builds the clones on the server and in the client. Emberfall Road and Hollow,
   Glassrain Flats, Glasstorm Wastes, Rotmire Mangrove and Stormtide Coast still stand on the official ground that
   Greenwood Road, Spore Hollow, Sunscorch Flats, Windswept Wastes, the Deep Jungle and Wreckers' Coast had before their
-  own maps, and the Sealed Tomb is a clone too.
+  own maps, and the Sealed Tomb and the Coral Sanctum are clones too.
 - Each area shows its name and recommended power when a player walks in.
 - Gravestones (#180, npc/custom/tombs.txt): a rare monster or field boss leaves a gravestone where it fell until it
   respawns, showing who killed it, when, and how long until it returns. For a cost in its own map's materials (Kafra
@@ -1152,9 +1152,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Empowered, the boss sometimes leaves its chase unique (1% at Tier 1 to 3% at Tier 5): the Poring King's Crown and
   the Mine Tyrant's Pick.
   The third is the Labyrinth (npc/custom/labyrinth.txt, the first endgame Venture), opened by the Labyrinth Warden
-  beside the Star Atlas at a Waystone tier from 1 to 10. Its three floors are copies of the Rootdeep's first floor, the
-  Valley of Kings and the Pale Throne, with their monsters and bosses raised to the tier (deploy/labyrinth.py places
-  the rooms). Each floor has four rooms and its boss; after each, the leader picks the next from two or three doors:
+  beside the Star Atlas at a Waystone tier from 1 to 10. Its three floors stand on the official ground that the
+  Rootdeep's first floor, the Valley of Kings and the Pale Throne started on, with those areas' monsters and bosses
+  raised to the tier (deploy/labyrinth.py places the rooms). Each floor has four rooms and its boss; after each, the
+  leader picks the next from two or three doors:
   Fight (two waves, then a Favor), Elite (a champion and two waves, then a Greater Favor), Treasure (a guarded cache
   of Threads and a find), Rest (a spring with 30 Resolve), Shop (Favors and Resolve for Threads) and Bargain (a big
   Favor, or more Threads, for a curse that lasts the run). Favors (FAVORS.md) last for the run only. Resolve starts at
@@ -1765,7 +1766,7 @@ to the next, so a new player always knows where to go and never has to look up a
   the bosses have The Buyer (93063), the end of The False Lights, and Brannock has Turncoat (93064), Powder Monkey
   (93065) and the Fused Keg (60714), which works all over Act 3. The Drowned Readers and Grotto Pikes moved to the
   Sunken Archive.
-- The Shipgraveyard (levels 66 to 68, #262, npc/custom/shipgraveyard.txt) is eleven decks joined by planks. Its monsters
+- The Shipgraveyard (levels 66 to 68, #262, npc/custom/shipgraveyard.txt) is eleven ships in a black bay, joined by planks. Its monsters
   come from its neighbors, cards and uniques included: Cove Otters, which pick up what lies around (the Otterskin Muffler),
   Bilge Squatters (the Clamshell Guard), Tidewrack Lurkers that poison from range (the Tidewrack Hood), Drift Krakens that curse
   and drain blood, and Brine Whelps. Kraken Ink becomes Immaterial Arrows and Pike Fangs Sharp
@@ -1788,7 +1789,7 @@ to the next, so a new player always knows where to go and never has to look up a
   who has one: Gunners, nobody, a player for a minute, or nobody for 5 minutes after that. Each has three fixed places,
   because players can't click the ground for a script. A player's shot is F_MobBlast (area_tools.txt), as the Cove's kegs
   are. DrownedIsle's timer runs them, the monsters and the Hymnbreaker. Teodor has The Road Home (93067), and Sister Maren
-  makes the Hymnbreaker's mace. a3_isle.rsw is the original's with four cannon models.
+  makes the Hymnbreaker's mace.
 - The Drowned Temple (levels 68 to 73) has nine monsters of its own, each with a card: Drowned Choristers that put
   their prey to sleep and strike with water, Bell-Bound Penitents that silence and curse, Ossuary Hoppers that stun and
   strike twice, Font Horrors that poison and cast cold bolts, Abyssal Deacons that cast soul strikes and blind,

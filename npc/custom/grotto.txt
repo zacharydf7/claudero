@@ -213,8 +213,8 @@ S_Players:
 			callsub S_Eggs, .@x, .@y;
 		.@seen = Hp > 0 && !checkoption(Option_Hide | Option_Cloak | Option_Chasewalk);
 		// The Grandweaver pulls the floor of her cavern tight while one of its mouths is shut.
-		if (Hp > 0 && (.MouthTill[0] || .MouthTill[1]) && .@x >= 224 && .@x <= 258 && .@y >= 226 && .@y <= 271 &&
-			!isequipped(61676))	// the Silkwarden Shawl
+		if (Hp > 0 && (.MouthTill[0] || .MouthTill[1]) && .@x >= 216 && .@x <= 265 && .@y >= 224 && .@y <= 277 &&
+			(.@x > 223 || .@y > 257) && !isequipped(61676))	// the Silkwarden Shawl
 			sc_start SC_SLOWDOWN, 1500, 67, 10000, SCSTART_NOAVOID;
 		detachrid;
 		if (.@seen)
@@ -407,7 +407,7 @@ S_Weaver:
 		return;
 	.@x = .@mob[UMOB_X];
 	.@y = .@mob[UMOB_Y];
-	if (!callfunc("F_Living", .Map$, 242, 240, 20)) {
+	if (!callfunc("F_Living", .Map$, 243, 250, 27)) {
 		if (.WeaverStage < 0 || ++.WeaverAlone < 60)
 			return;
 		callsub S_WeaverEnds, .Weaver;
@@ -593,7 +593,7 @@ S_Drop:
 	}
 	if (.Now < .DropNext)
 		return;
-	.@who = callfunc("F_Living", .Map$, 242, 240, 18);
+	.@who = callfunc("F_Living", .Map$, 243, 250, 27);
 	if (!.@who)
 		return;
 	.DropNext = .Now + .DropEvery;
@@ -605,7 +605,7 @@ S_Drop:
 			.DropY[.@k] = .DropY[0] + rand(-7, 7);
 			.@try++;
 		} while (.@try < 60 && (!checkcell(.Map$, .DropX[.@k], .DropY[.@k], cell_chkpass) ||
-			distance(.DropX[.@k], .DropY[.@k], .DropX[0], .DropY[0]) < 4 || .DropX[.@k] < 224 || .DropX[.@k] > 258 ||
+			distance(.DropX[.@k], .DropY[.@k], .DropX[0], .DropY[0]) < 4 || .DropX[.@k] < 224 || .DropX[.@k] > 265 ||
 			.DropY[.@k] < 226));
 	unittalk .Weaver, "Grandweaver : *goes up*";
 	callfunc "F_BossHide", .Weaver, .Map$, getarg(0), getarg(1);
@@ -906,7 +906,7 @@ a3_nest,250,117,4	duplicate(DiggersTool)	Digger's Shovel#gn1	4_WOODBOX
 a3_nest,255,163,4	duplicate(DiggersTool)	Digger's Pick#gn2	4_WOODBOX
 
 //===== The caches ==========================================
-// A3NestCache has a bit for each, once for each character: in the dead end off the southwestern loop, and behind the
+// A3NestCache has a bit for each, once for each character: in the chamber off the southwestern loop, and behind the
 // Grandweaver.
 -	script	GrottoCache	-1,{
 	.@k = atoi(charat(strnpcinfo(2), 2));

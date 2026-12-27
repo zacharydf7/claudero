@@ -3,6 +3,7 @@ import re
 import unittest
 from pathlib import Path
 
+from stars.build import walk_steps
 from test_skyfall import reachable
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -62,6 +63,18 @@ class PlaceTests(unittest.TestCase):
                             seen.add(at)
                             queue.append(at)
                 self.assertTrue(any(abs(x - south[0]) <= 3 and abs(y - south[1]) <= 3 for x, y in seen))
+
+    def test_cavern_should_lie_within_the_fights_bounds_when_both_its_mouths_are_shut(self):
+        home = tuple(int(n) for n in re.search(r'^a3_nest,(\d+),(\d+)\tboss_monster\tGrandweaver', ACT, re.M).groups())
+        bounds = re.search(r'\.MouthTill\[1\]\) && (.+?) &&\s*!isequipped', SCRIPT, re.S)[1]
+        bounds = re.sub(r'\s+', ' ', bounds.replace('.@', '').replace('&&', 'and').replace('||', 'or'))
+        cavern = walk_steps('a3_nest', home, wall(0) | wall(1))
+        self.assertGreater(len(cavern), 1000)
+        self.assertEqual([(x, y) for x, y in cavern if not eval(bounds, {'x': x, 'y': y})], [])
+        areas = [[int(n) for n in area] for area in re.findall(r'"F_Living", \.Map\$, (\d+), (\d+), (\d+)\)', SCRIPT)]
+        self.assertEqual(len(areas), 2)
+        for x, y, reach in areas:
+            self.assertEqual([at for at in cavern if max(abs(at[0] - x), abs(at[1] - y)) > reach], [])
 
     def test_moments_should_stand_where_the_minimap_marks_them_when_called(self):
         self.assertEqual(placed('Cocoon#'), cells('$@Captive'))

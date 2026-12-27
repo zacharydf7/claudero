@@ -10,7 +10,8 @@ You come in from [the Drowned Temple](/guide/temple)'s second floor. The door th
 The water rises from the throne in three stages and then drains away, all of it at once. A round takes 4 minutes: it's gone for
 80 seconds, and the stages last 60, 40 and 60. It never comes as far as the entrance.
 
-- **Stage 1** covers the floor around the throne, **stage 2** reaches the galleries, and **stage 3** every hall but the first.
+- **Stage 1** covers the floor around the throne, **stage 2** reaches into the galleries and the halls in the
+  south, and **stage 3** every hall but the first.
 - **In the water** you walk 30% slower and lose 2% of your Max HP every 3 seconds. It stops at 10%, so it can't kill you.
 - **Monsters** in the water heal 2% of their Max HP every 3 seconds instead.
 - Foam runs along the water's edge near you, and a line in the chat says when it rises or sinks.

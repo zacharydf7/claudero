@@ -1,5 +1,5 @@
 # The Tyrant's Throne
-Updated: 2026-12-25
+Updated: 2026-12-27
 Maps: a3_dun03
 
 The hall under the Drowned Temple, step by step: when the tide comes and how far, the Drowned Tyrant's four stages, Above the
@@ -16,16 +16,16 @@ Tide, the end of The Drowned God and the cache. Where the cache is stays hidden 
 ## Getting there
 
 The door is on the second floor of [the Drowned Temple](/wiki/temple), at 217, 71. You come in at the north end, at 100, 192. The
-throne is in the middle, at 99, 93, but there's no straight way to it: you go around through a gallery, about 190 steps.
+throne is in the middle, at 99, 93, but there's no straight way to it: you go around through a gallery, about 180 steps.
 
 ## The tide
 
 | | For how long | Where the water is |
 | --- | --- | --- |
 | Low | 80 seconds | Nowhere |
-| Stage 1 | 60 seconds | Up to 60 steps from the throne |
-| Stage 2 | 40 seconds | Up to 110 steps: the galleries too |
-| Stage 3 | 60 seconds | Up to 160 steps: every hall but the first |
+| Stage 1 | 60 seconds | Up to 50 steps from the throne |
+| Stage 2 | 40 seconds | Up to 80 steps: into the galleries and the halls in the south |
+| Stage 3 | 60 seconds | Up to 145 steps: every hall but the first |
 
 In the water you walk 30% slower and lose 2% of your Max HP every 3 seconds, down to 10%. Monsters in it get 2% back in the same
 time.
@@ -137,8 +137,8 @@ Behind the throne, in the south, at 100, 55.
 They move around at midnight, and fill again. Each takes a Gold Key.
 
 :::spoiler Where they can be
-- One is at 35, 77, at 168, 157, at 175, 16 or at 130, 89.
-- The other is at 77, 19, at 127, 31 or at 73, 102.
+- One is at 20, 59, at 185, 115, at 78, 151 or at 128, 28.
+- The other is at 50, 11, at 57, 100 or at 150, 11.
 :::
 
 ## Older quests that end here

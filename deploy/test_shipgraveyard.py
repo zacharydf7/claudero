@@ -56,6 +56,11 @@ class PlaceTests(unittest.TestCase):
             # Whoever goes down with her comes out where the plank would have taken them
             self.assertEqual((numbers('.OutX')[wreck], numbers('.OutY')[wreck]), off[2:])
 
+    def test_quest_log_should_give_the_skippers_spot_when_called(self):
+        x, y = re.search(r'^a3_wreck,(\d+),(\d+),4\tscript\tSkipper Nance#', SCRIPT, re.M).groups()
+        self.assertIn(f'Nance is at the landing, where you come in ({x}, {y}).',
+                      (ROOT / 'deploy/client/quests.lua').read_text(encoding='utf-8'))
+
 
 class TextTests(unittest.TestCase):
     def test_guide_should_give_the_scripts_numbers_when_called(self):

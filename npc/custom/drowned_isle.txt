@@ -15,8 +15,8 @@ OnInit:
 	// free, 2 while a player has it and 3 while it's out of powder.
 	setarray $@GunX, 83, 217, 95, 211;
 	setarray $@GunY, 188, 185, 70, 71;
-	setarray $@AimX, 86, 133, 151, 213, 203, 154, 75, 114, 102, 220, 143, 214;
-	setarray $@AimY, 179, 191, 141, 171, 143, 227, 63, 75, 109, 77, 83, 113;
+	setarray $@AimX, 86, 133, 151, 213, 203, 154, 75, 114, 118, 220, 143, 214;
+	setarray $@AimY, 179, 191, 141, 171, 143, 227, 63, 75, 112, 77, 83, 113;
 	.Guns = 4;
 	// Theirs: the seconds between two shots, and what one takes of a player's Max HP, within how many cells
 	.TheirsEvery = 10;
@@ -43,8 +43,8 @@ OnInit:
 	.HymnHurt = 10;
 	.HymnHush = 3;
 	// The three keepsakes of The Road Home
-	setarray .LostX, 186, 105, 152;
-	setarray .LostY, 74, 114, 232;
+	setarray .LostX, 186, 114, 152;
+	setarray .LostY, 74, 112, 232;
 	initnpctimer;
 	end;
 
@@ -654,7 +654,7 @@ OnInit:
 	end;
 }
 a3_isle,186,74,4	duplicate(Keepsake)	Something Small#is0	4_POINT_WHITE
-a3_isle,105,114,4	duplicate(Keepsake)	Something Small#is1	4_POINT_WHITE
+a3_isle,114,112,4	duplicate(Keepsake)	Something Small#is1	4_POINT_WHITE
 a3_isle,152,232,4	duplicate(Keepsake)	Something Small#is2	4_POINT_WHITE
 
 //===== The caches ===========================================
