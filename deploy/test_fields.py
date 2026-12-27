@@ -12,7 +12,7 @@ SCRIPTS = '\n'.join(path.read_text(encoding='utf-8') for path in sorted(CUSTOM.r
 OURS = (r'a1_(?:(?:fild|dun|ember)0\d|den)|a2_(?:fild0[1-8]|crypt|(?:hive|dun|glass)0\d|sealed)|'
         r'a3_(?:(?:fild|root|dun|tide)0\d|cove|isle|lib|nest|shrine|wreck)|'
         r'a4_(?:(?:fild|abbey|dun|fire|soul|crypt)0\d|shore)|'
-        r'a5_(?:(?:fild|wyrm|ice|tem|dun)0\d|forge)')
+        r'a5_(?:(?:fild|wyrm|ice|tem|dun|vault)0\d|forge|isles|coil|rime)')
 WAYPOINTS = {name: waypoint for name, _, _, waypoint in act_areas() if re.fullmatch(OURS, name)}
 NOWHERE = {(0, 0), (1, 1), (2, 2)}    # anywhere on the map, and where scripts keep the NPCs they move into place
 LONGEST_WALK = 14  # what a monster walks around a corner (OFFICIAL_WALKPATH, src/map/unit.cpp)
@@ -30,7 +30,9 @@ SPOTS = {'a1_fild01': ('greenwood', ['.Sign']), 'a1_fild02': ('spore_hollow', ['
          'a3_cove': ('cove', ['$@Rack', '.Home', '.Quiet']), 'a3_isle': ('drowned_isle', ['$@Aim', '.Lost']),
          'a3_dun01': ('drowned_temple', ['.Lead']), 'a3_dun02': ('drowned_temple', ['$@Font']),
          'a3_dun03': ('tyrants_throne', ['.Stone']), 'a3_lib': ('archive', ['$@Lectern', '$@Psalm']),
-         'a3_wreck': ('shipgraveyard', ['.Flood', '.Out'])}
+         'a3_wreck': ('shipgraveyard', ['.Flood', '.Out']),
+         'a5_isles': ('windscar_adrift', ['$@Fly', '.Stop']), 'a5_coil': ('cloudbreak_coil', ['.To', '$@March']),
+         'a5_rime': ('rimeholt_asunder', ['.Start', '.Mark', '.Step']), 'a5_vault01': ('allfathers_vault', ['$@Hall'])}
 
 
 def places(script, name):
@@ -55,13 +57,13 @@ class FieldsTests(unittest.TestCase):
     """These fields and dungeons stand on maps of our own, so nothing official vouches for their cells."""
 
     def test_field_spots_should_be_reachable_when_players_start_at_the_waypoint(self):
-        self.assertEqual(len(WAYPOINTS), 83)
+        self.assertEqual(len(WAYPOINTS), 88)
         for name, waypoint in WAYPOINTS.items():
             with self.subTest(name):
                 steps = reached(name, waypoint)
-                # F_MapPower takes the map's levels, not a spot.
+                # F_MapPower takes the map's levels and getareaunits an area's corners, not a spot.
                 spots = {(int(x), int(y)) for x, y in re.findall(
-                    rf'(?<!F_MapPower", ")\b{name}"?, ?(\d+), ?(\d+)(?!,\d+,\d+\t(?:boss_)?monster|\d)', SCRIPTS)}
+                    rf'(?<!F_MapPower", ")\b{name}"?, ?(\d+), ?(\d+)(?!, ?\d+, ?\d+|\d)', SCRIPTS)}
                 if name in SPOTS:
                     script, arrays = SPOTS[name]
                     spots.update(*(places(script, array) for array in arrays))

@@ -629,7 +629,7 @@ S_Ask:
 
 // S_Where: a second before it looks, where everybody around it is.
 S_Where:
-	.Seen = getareaunits(BL_PC, .Map$, 116, 150, 183, 219, .Who);
+	.Seen = getareaunits(BL_PC, .Map$, 114, 148, 185, 219, .Who);
 	for (.@i = 0; .@i < .Seen; .@i++)
 		getmapxy .@map$, .WhoX[.@i], .WhoY[.@i], BL_PC, .Who[.@i];
 	return;
@@ -675,7 +675,7 @@ S_Look:
 // S_Sides: whoever each player stood with has come: the giants take the next blow for a wrong answer, and the wardens pin
 // it down for 10 seconds, in which it takes 30% more damage.
 S_Sides:
-	.@n = getareaunits(BL_PC, .Map$, 116, 150, 183, 219, .@aids);
+	.@n = getareaunits(BL_PC, .Map$, 114, 148, 185, 219, .@aids);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		attachrid .@aids[.@i];
 		if (A5Side == 1) {
@@ -721,7 +721,7 @@ OnInit:
 // F_SeatEmpty: The Seat-Taker is beaten: everybody on the summit on the last part of An Empty Chair has done it.
 function	script	F_SeatEmpty	{
 	.@me = getcharid(3);
-	.@n = getareaunits(BL_PC, "a5_vault02", 116, 150, 183, 219, .@aids);
+	.@n = getareaunits(BL_PC, "a5_vault02", 114, 148, 185, 219, .@aids);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		attachrid .@aids[.@i];
 		if (checkquest(95016) == 1) {

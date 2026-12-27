@@ -503,7 +503,7 @@ function	script	F_VisitFennel	{
 		break;
 	case 4:
 		close2;
-		warp "market", 153, 97;
+		warp "market", 117, 77;
 		end;
 	}
 	return;

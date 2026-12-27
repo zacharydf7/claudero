@@ -548,7 +548,7 @@ function	script	F_ConsignBrowse	{
 
 // The clerk, with the 60-second timer that ends listings whose .Days are up and the payments for sales whose seller
 // was online.
-market,122,99,3	script	Consignment Clerk#mk	4_M_MIDDLE1,{
+market,39,91,6	script	Consignment Clerk#mk	4_M_MIDDLE1,{
 	.@me$ = "[Consignment Clerk]";
 	while (true) {
 		query_sql "SELECT COUNT(*) FROM `consign` WHERE `char_id` = " + getcharid(0) + " AND `state` = 0", .@on;
@@ -725,15 +725,15 @@ OnRefresh:
 	end;
 }
 
-market,112,107,4	duplicate(ConsignStall)	Stall#0	4_M_MIDDLE1
-market,116,107,4	duplicate(ConsignStall)	Stall#1	4_M_MIDDLE1
-market,120,107,4	duplicate(ConsignStall)	Stall#2	4_M_MIDDLE1
-market,124,107,4	duplicate(ConsignStall)	Stall#3	4_M_MIDDLE1
-market,128,107,4	duplicate(ConsignStall)	Stall#4	4_M_MIDDLE1
-market,132,107,4	duplicate(ConsignStall)	Stall#5	4_M_MIDDLE1
-market,112,85,0	duplicate(ConsignStall)	Stall#6	4_M_MIDDLE1
-market,116,85,0	duplicate(ConsignStall)	Stall#7	4_M_MIDDLE1
-market,120,85,0	duplicate(ConsignStall)	Stall#8	4_M_MIDDLE1
-market,124,85,0	duplicate(ConsignStall)	Stall#9	4_M_MIDDLE1
-market,128,85,0	duplicate(ConsignStall)	Stall#10	4_M_MIDDLE1
-market,132,85,0	duplicate(ConsignStall)	Stall#11	4_M_MIDDLE1
+market,48,93,4	duplicate(ConsignStall)	Stall#0	4_M_MIDDLE1
+market,57,93,4	duplicate(ConsignStall)	Stall#1	4_M_MIDDLE1
+market,66,93,4	duplicate(ConsignStall)	Stall#2	4_M_MIDDLE1
+market,94,93,4	duplicate(ConsignStall)	Stall#3	4_M_MIDDLE1
+market,103,93,4	duplicate(ConsignStall)	Stall#4	4_M_MIDDLE1
+market,112,93,4	duplicate(ConsignStall)	Stall#5	4_M_MIDDLE1
+market,48,76,4	duplicate(ConsignStall)	Stall#6	4_M_MIDDLE1
+market,57,76,4	duplicate(ConsignStall)	Stall#7	4_M_MIDDLE1
+market,66,76,4	duplicate(ConsignStall)	Stall#8	4_M_MIDDLE1
+market,94,76,4	duplicate(ConsignStall)	Stall#9	4_M_MIDDLE1
+market,103,76,4	duplicate(ConsignStall)	Stall#10	4_M_MIDDLE1
+market,112,76,4	duplicate(ConsignStall)	Stall#11	4_M_MIDDLE1

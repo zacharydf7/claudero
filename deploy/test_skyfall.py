@@ -1,7 +1,8 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import re
+import struct
 import unittest
-from itertools import product
+from itertools import permutations, product
 from pathlib import Path
 
 from stars.build import flights, map_cells, walk_steps
@@ -19,6 +20,7 @@ GUIDE = ' '.join((ROOT / 'portal/src/guides/sky.md').read_text(encoding='utf-8')
 ENTRY = {'a5_isles': (142, 28), 'a5_coil': (58, 312), 'a5_rime': (216, 290), 'a5_vault01': (140, 27),
          'a5_vault02': (36, 183)}
 STEP = 17    # unitwalk's longest walk
+WAYS = [way for way in product((-1, 0, 1), repeat=2) if way != (0, 0)]
 
 
 def numbers(name, script):
@@ -41,6 +43,12 @@ def reachable(name, start, over=None):
         found |= walked
         queue += [to for cell, to in over.items() if cell in walked and to not in found]
     return found
+
+
+def garden_and_summit():
+    """The open cells in the middle of the Vault's second floor, inside the ring of courts and roads."""
+    width, _, cells = map_cells('a5_vault02')
+    return [(x, y) for x, y in product(range(112, 188), range(78, 222)) if cells[y * width + x] in (0, 3)]
 
 
 class SkyfallTests(unittest.TestCase):
@@ -79,11 +87,82 @@ class SkyfallTests(unittest.TestCase):
                 at = landing[flight]
             self.assertIn(post, walk_steps('a5_isles', at), course)
 
+    def test_flights_should_be_the_only_way_over_when_they_cross_a_gap(self):
+        for name in ('a5_isles', 'a5_coil'):
+            for takeoff, landing in flights(name).items():
+                self.assertNotIn(landing, walk_steps(name, takeoff), (name, takeoff))
+
     def test_boss_should_wait_where_a_flight_lands_when_it_flies_on(self):
         landing = set(zip(numbers('$@FlyX', ISLES), numbers('$@FlyY', ISLES)))
         stops = list(zip(numbers('.StopX', ISLES), numbers('.StopY', ISLES)))
         for stop in stops[1:]:
             self.assertIn(stop, landing)
+
+    def test_cracked_edges_should_drop_off_when_something_slides_over_them(self):
+        data = (ROOT / 'client-patch/data/a5_rime.gat').read_bytes()
+        width, = struct.unpack_from('<I', data, 6)
+
+        def cell(x, y):
+            *corners, kind = struct.unpack_from('<4fI', data, 14 + 20 * (y * width + x))
+            return -sum(corners) / 4, kind == 0     # the corners' heights grow downward
+
+        seals = [(int(x), int(y)) for x, y in re.findall(r"^a5_rime,(\d+),(\d+),\d\t\S+\tGiants' Seal#", RIME, re.M)]
+        self.assertEqual(len(seals), 3)
+        for x0, y0, x1, y1 in zip(*(numbers(f'.Sea{side}', RIME) for side in ('X1', 'Y1', 'X2', 'Y2')), strict=True):
+            drops = []    # for each slide that something stops in the box, whether that's the edge
+            for x, y in product(range(x0, x1 + 1), range(y0, y1 + 1)):
+                height, is_open = cell(x, y)
+                for u, v in WAYS:
+                    if is_open and cell(x - u, y - v)[1] and not cell(x + u, y + v)[1]:
+                        drops.append(min(cell(x + u * k, y + v * k)[0] for k in (1, 2, 3)) < height - 6)
+                        self.assertFalse([seal for seal in seals if max(abs(x - seal[0]), abs(y - seal[1])) <= 4], (x, y))
+            self.assertGreater(sum(drops), 0.9 * len(drops), (x0, y0))
+
+    def test_blocks_should_reach_their_marks_when_shoved_one_after_another(self):
+        width, _, cells = map_cells('a5_rime')
+        marks = list(zip(numbers('.MarkX', RIME), numbers('.MarkY', RIME), strict=True))
+        far = number('.Far', RIME)
+
+        def shoved(start, mark, others):
+            """Where the block ends up near its mark, or None if it can't get there."""
+            queue, seen = [start], {start}
+            free = lambda x, y: cells[y * width + x] in (0, 3) and (x, y) not in others  # noqa: E731
+            for x, y in queue:
+                if max(abs(x - mark[0]), abs(y - mark[1])) <= 1:
+                    return x, y
+                for u, v in WAYS:
+                    if free(x - u, y - v):    # where the player stands
+                        steps = next((k for k in range(far) if not free(x + u * (k + 1), y + v * (k + 1))), far)
+                        to = x + u * steps, y + v * steps
+                        if to not in seen:
+                            seen.add(to)
+                            queue.append(to)
+            return None
+
+        def solved(order):
+            blocks = list(zip(numbers('.StartX', RIME), numbers('.StartY', RIME), strict=True))
+            for k in order:
+                blocks[k] = shoved(blocks[k], marks[k], [block for i, block in enumerate(blocks) if i != k])
+                if not blocks[k]:
+                    return False
+            return True
+
+        self.assertTrue(any(solved(order) for order in permutations(range(3))))
+
+    def test_vaults_middle_should_stay_empty_when_given_every_spawn_box(self):
+        middle = garden_and_summit()
+        for x, y, w, h in re.findall(r'^a5_vault02,(\d+),(\d+),(\d+),(\d+)\tmonster', ACT, re.M):
+            x, y, w, h = int(x), int(y), int(w), int(h)
+            self.assertFalse([at for at in middle if abs(at[0] - x) <= w and abs(at[1] - y) <= h], (x, y))
+
+    def test_orders_should_cover_the_summit_when_the_chair_is_taken(self):
+        areas = {tuple(map(int, area)) for area in
+                 re.findall(r'getareaunits\(BL_PC, [^,]+, (\d+), (\d+), (\d+), (\d+),', ORDERS)}
+        areas = [area for area in areas if area[2] - area[0] > 10]    # the others are the chair
+        self.assertEqual(len(areas), 1)
+        x0, y0, x1, y1 = areas[0]
+        summit = [(x, y) for x, y in garden_and_summit() if y >= 148]
+        self.assertEqual([(x, y) for x, y in summit if not (x0 <= x <= x1 and y0 <= y <= y1)], [])
 
     def test_march_should_walk_its_route_when_given_each_leg(self):
         route = list(zip(numbers('$@MarchX', COIL), numbers('$@MarchY', COIL), strict=True))

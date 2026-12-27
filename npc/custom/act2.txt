@@ -136,8 +136,7 @@ a2_dun03,240,60,0	warp	a2_dun03_dun04	1,1,a2_dun04,24,27
 a2_dun04,24,22,0	warp	a2_dun04_dun03	1,1,a2_dun03,240,64
 a2_dun04,276,22,0	warp	a2_dun04_dun03b	1,1,a2_dun03,240,64
 
-// The Glassfall: the portal in Sunscorch Flats' north-west pocket and the way back have the same coordinates. Glassrain
-// Flats and the Glasstorm Wastes keep the ground Sunscorch Flats and the Windswept Wastes had before their own maps.
+// The Glassfall: the portal in Sunscorch Flats' north-west pocket and the way back have the same coordinates.
 // Only characters who have beaten the Valkyrie Queen get through (F_ActLocked in acts.txt). Glassrain Flats' east road
 // leads on to the Glasstorm Wastes, where the Windswept Wastes' south road comes in; the glassed maps' other exits stay
 // closed until the Glassfall spreads further.

@@ -46,8 +46,8 @@ OnInit:
 	$@AdvName$[3] = "The Labyrinth";
 	$@AdvNpc$[3] = "Labyrinth Warden";
 	$@AdvMap$[3] = "market";
-	$@AdvX[3] = 138;
-	$@AdvY[3] = 104;
+	$@AdvX[3] = 73;
+	$@AdvY[3] = 107;
 	$@AdvPlace$[3] = "the Market Square";
 	$@AdvLow[3] = 0;
 	$@AdvHigh[3] = 0;
@@ -63,8 +63,8 @@ OnInit:
 	$@AdvName$[4] = "The Dragon's Hoard";
 	$@AdvNpc$[4] = "Hoard Seeker";
 	$@AdvMap$[4] = "market";
-	$@AdvX[4] = 141;
-	$@AdvY[4] = 104;
+	$@AdvX[4] = 87;
+	$@AdvY[4] = 107;
 	$@AdvPlace$[4] = "the Market Square";
 	$@AdvLow[4] = 0;
 	$@AdvHigh[4] = 0;
@@ -80,8 +80,8 @@ OnInit:
 	$@AdvName$[5] = "The Tournament of Champions";
 	$@AdvNpc$[5] = "Tournament Herald";
 	$@AdvMap$[5] = "market";
-	$@AdvX[5] = 142;
-	$@AdvY[5] = 101;
+	$@AdvX[5] = 94;
+	$@AdvY[5] = 107;
 	$@AdvPlace$[5] = "the Market Square";
 	$@AdvLow[5] = 0;
 	$@AdvHigh[5] = 0;

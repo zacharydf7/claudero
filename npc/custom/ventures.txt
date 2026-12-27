@@ -158,8 +158,8 @@ function	script	F_VenSetup	{
 		'Tier = 5;
 		'Daily$ = "V4Hoard";
 		'ExitMap$ = "market";
-		'ExitX = 140;
-		'ExitY = 101;
+		'ExitX = 87;
+		'ExitY = 103;
 		'Home$ = "the Market Square";
 		'GuideShort$ = "Ragna";
 		'Chest$ = "Hoard Chest#204";
@@ -193,8 +193,8 @@ function	script	F_VenSetup	{
 		'Tier = 5;
 		'Daily$ = "V5Tourney";
 		'ExitMap$ = "market";
-		'ExitX = 140;
-		'ExitY = 98;
+		'ExitX = 94;
+		'ExitY = 103;
 		'Home$ = "the Market Square";
 		'GuideShort$ = "Liesl";
 		'Chest$ = "Purse Chest#205";
@@ -1823,7 +1823,7 @@ OnInstanceInit:
 
 // The Hoard Seeker, beside the Labyrinth Warden, sends a character who could open Waystones into the Dragon's Hoard, at
 // a Waystone tier up to one past the account's best, or back into the party's run while it's going.
-market,141,104,4	script	Hoard Seeker	4_M_SAGE_A,{
+market,87,107,4	script	Hoard Seeker	4_M_SAGE_A,{
 	mes "[Hoard Seeker]";
 	if (!callfunc("F_VenEmpReady")) {
 		mes "Under Nidhoggur's nest lies the richest hoard in the world, and the dragon that sleeps on it is far " +
@@ -2240,7 +2240,7 @@ tou_ring	mapflag	nobranch
 
 // The Tournament Herald, beside the Hoard Seeker, sends a character who could open Waystones into the Tournament of
 // Champions, at a Waystone tier up to one past the account's best, or back into the party's run while it's going.
-market,142,101,3	script	Tournament Herald	4_M_KNIGHT_SILVER,{
+market,94,107,4	script	Tournament Herald	4_M_KNIGHT_SILVER,{
 	mes "[Tournament Herald]";
 	if (!callfunc("F_VenEmpReady")) {
 		mes "The Tournament of Champions is for the best fighters alive, and its champions are stronger than " +

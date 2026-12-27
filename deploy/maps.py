@@ -10,18 +10,15 @@ CLONES; it rewrites, from db/map_cache.dat and the client tables in client-patch
   each copy given its original's sky, which would be black otherwise
 A copy that has its own client-patch/data/<map>.rsw, .gat, .gnd or minimap uses that file instead of pointing at the
 original's, and the server's cells come from its .gat.
-a5_isles.rsw is gld2_ald.rsw without its 73 bridge models, a5_isles.gnd is gld2_ald.gnd without the nine ground tiles that
-joined islands beside two bridges, and a5_isles.gat is gld2_ald.gat with every cell that has no ground under it closed.
-a5_vault02.rsw is herosria.rsw with a chair at the summit.
-The camps (a1_camp to a6_camp), Gloamhaven Manor (a1_man1l to a1_man3r), every field and dungeon of Acts 1 to 5, from
+The camps (a1_camp to a6_camp), the Market Square (market), Gloamhaven Manor (a1_man1l to a1_man3r), every field and dungeon of Acts 1 to 5, from
 Greenwood Road (a1_fild01) to the Hall of the Slain (a5_dun04), Emberfall (a1_ember01 to a1_ember03), the Glassfall
-(a2_glass01, a2_glass02 and a2_sealed), the Tidefall (a3_tide01, a3_tide02 and a3_shrine) and Soulfall (a4_soul01 to
-a4_crypt02) are maps of our own, built from official tiles and models. Their textures and changed models are in the hubs,
-manor, fields, act1dun, act2 to act5dun, ember, glass, tide and soul folders of texture/ and model/. All but the manor
-take only their music, unless they have a track, and their sky, unless SKIES gives them another, from the map they're
-listed as a copy of.
-a6_vale2.rsw is bl_grass.rsw with blue dusk light. The minimaps of a5_isles and a5_coil, and of the official 1@gl_prq,
-which the client has none for, are drawn from their ground's textures.
+(a2_glass01, a2_glass02 and a2_sealed), the Tidefall (a3_tide01, a3_tide02 and a3_shrine), Soulfall (a4_soul01 to
+a4_crypt02) and Skyfall (a5_isles, a5_coil, a5_rime, a5_vault01 and a5_vault02) are maps of our own, built from official
+tiles and models. Their textures and changed models are in the hubs, market, manor, fields, act1dun, act2 to act5dun,
+ember, glass, tide, soul and sky folders of texture/ and model/. All but the manor take only their music, unless they have
+a track, and their sky, unless SKIES gives them another, from the map they're listed as a copy of.
+a6_vale2.rsw is bl_grass.rsw with blue dusk light. The minimap of the official 1@gl_prq, which the client has none for, is
+drawn from its ground's textures.
 """
 import struct
 import zlib
@@ -192,7 +189,7 @@ CLONES = [
     ("xm_fild01", "xmas_fild01", "Lutie Snowfield", None),
     ("xm_toy01", "xmas_dun01", "Toy Factory F1", None),
     ("xm_toy02", "xmas_dun02", "Toy Factory F2", None),
-    # The Market Square (npc/custom/market.txt): a small village of shops and players' stalls (#153).
+    # The Market Square (npc/custom/market.txt): a trading quay of shops and players' stalls (#153).
     ("market", "mora", "Market Square", None),
     # The acts' repeatable instances (npc/custom/instances.txt): flooded caverns under the Rotwood Den, vaults under a
     # sphinx, a coral sea cave, the prison under Lanternhold's gallows, and a dragon's hoard cave. In all five, the
@@ -435,8 +432,9 @@ CLONES += [
     ("a1_man3r", "prt_in", "Gloamhaven Manor: The Ruined Chapel", "113"),
 ]
 
-# Our own maps in open sky whose original has none: the official map each takes its sky from.
-SKIES = dict.fromkeys(("a5_fild01", "a5_fild02", "a5_tem01", "a5_tem02", "a5_tem03"), "yuno")
+# Our own maps in open sky whose original has none, or one that doesn't suit them: the official map each takes its sky
+# from.
+SKIES = dict.fromkeys(("a5_fild01", "a5_fild02", "a5_tem01", "a5_tem02", "a5_tem03"), "yuno") | {"a5_vault02": "gonryun"}
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"

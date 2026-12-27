@@ -21,8 +21,8 @@ OnTouch:
 OnInit:
 	if (strnpcinfo(2) != "")
 		end;
-	setarray $@FlyX, 119, 165, 178, 56, 71, 101, 133, 252, 202, 244, 58, 134, 219, 218, 142, 77, 126, 202, 196;
-	setarray $@FlyY, 57, 40, 141, 124, 60, 241, 225, 104, 190, 167, 154, 233, 158, 60, 32, 87, 101, 160, 77;
+	setarray $@FlyX, 119, 165, 178, 56, 71, 101, 133, 252, 202, 244, 58, 134, 219, 218, 142, 78, 126, 202, 196;
+	setarray $@FlyY, 57, 40, 141, 124, 60, 241, 225, 104, 190, 167, 154, 233, 158, 60, 32, 90, 101, 160, 77;
 	setarray .@isle$, "the western crescent", "the rest island", "the middle island", "the far west round",
 		"the southwest round", "the northwest round", "the north island", "the eastern crescent", "the east round",
 		"the northwest island", "the southern bowl";
@@ -31,8 +31,8 @@ OnInit:
 		$@FlyTo$[.@i] = .@isle$[.@to[.@i]];
 	end;
 }
-a5_isles,130,52,4	duplicate(IsleFlight)	Updraft#sf0	4_ENERGY_WHITE,1,1
-a5_isles,153,36,4	duplicate(IsleFlight)	Updraft#sf1	4_ENERGY_WHITE,1,1
+a5_isles,134,52,4	duplicate(IsleFlight)	Updraft#sf0	4_ENERGY_WHITE,1,1
+a5_isles,151,36,4	duplicate(IsleFlight)	Updraft#sf1	4_ENERGY_WHITE,1,1
 a5_isles,167,130,4	duplicate(IsleFlight)	Updraft#sf2	4_ENERGY_WHITE,1,1
 a5_isles,72,125,4	duplicate(IsleFlight)	Updraft#sf3	4_ENERGY_WHITE,1,1
 a5_isles,55,75,4	duplicate(IsleFlight)	Updraft#sf4	4_ENERGY_WHITE,1,1
@@ -41,13 +41,13 @@ a5_isles,111,213,4	duplicate(IsleFlight)	Updraft#sf6	4_ENERGY_WHITE,1,1
 a5_isles,229,109,4	duplicate(IsleFlight)	Updraft#sf7	4_ENERGY_WHITE,1,1
 a5_isles,200,169,4	duplicate(IsleFlight)	Updraft#sf8	4_ENERGY_WHITE,1,1
 a5_isles,237,182,4	duplicate(IsleFlight)	Updraft#sf9	4_ENERGY_WHITE,1,1
-a5_isles,52,136,4	duplicate(IsleFlight)	Ledge#sf10	4_ENERGY_BLUE,1,1
-a5_isles,119,245,4	duplicate(IsleFlight)	Ledge#sf11	4_ENERGY_BLUE,1,1
+a5_isles,52,133,4	duplicate(IsleFlight)	Ledge#sf10	4_ENERGY_BLUE,1,1
+a5_isles,117,245,4	duplicate(IsleFlight)	Ledge#sf11	4_ENERGY_BLUE,1,1
 a5_isles,230,152,4	duplicate(IsleFlight)	Ledge#sf12	4_ENERGY_BLUE,1,1
 a5_isles,244,74,4	duplicate(IsleFlight)	Ledge#sf13	4_ENERGY_BLUE,1,1
 a5_isles,160,40,4	duplicate(IsleFlight)	Ledge#sf14	4_ENERGY_BLUE,1,1
 a5_isles,77,72,4	duplicate(IsleFlight)	Ledge#sf15	4_ENERGY_BLUE,1,1
-a5_isles,107,93,4	duplicate(IsleFlight)	Ledge#sf16	4_ENERGY_BLUE,1,1
+a5_isles,105,91,4	duplicate(IsleFlight)	Ledge#sf16	4_ENERGY_BLUE,1,1
 a5_isles,202,180,4	duplicate(IsleFlight)	Ledge#sf17	4_ENERGY_BLUE,1,1
 a5_isles,208,91,4	duplicate(IsleFlight)	Ledge#sf18	4_ENERGY_BLUE,1,1
 

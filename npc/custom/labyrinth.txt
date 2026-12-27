@@ -206,7 +206,7 @@ function	script	F_LabFall	{
 		recovery 0, getcharid(0);
 	dispbottom getarg(0) + " What the floors' chests gave you is yours to keep.", 0xFF9999;
 	instance_announce .@id, strcharinfo(0) + " is out of the Labyrinth.", bc_map, "0xFF9999";
-	warp "market", 138, 101;
+	warp "market", 73, 103;
 	recalculatestat;
 	if (getinstancevar('State, .@id) == 1)
 		setinstancevar 'Fell, 1, .@id;	// no challenge star for this run (F_LabStars)
@@ -1017,7 +1017,7 @@ S_Chest:
 	sleep2 3000;
 	if (callfunc("F_LabIn")) {
 		LabOut = 1;
-		warp "market", 138, 101;
+		warp "market", 73, 103;
 		recalculatestat;
 	}
 	end;
@@ -1028,7 +1028,7 @@ OnInstanceInit:
 }
 
 // The Labyrinth's entrance.
-market,138,104,4	script	Labyrinth Warden	4_M_SAGE_C,{
+market,73,107,4	script	Labyrinth Warden	4_M_SAGE_C,{
 	mes "[Labyrinth Warden]";
 	if (!callfunc("F_VenEmpReady")) {
 		mes "The Labyrinth is a maze of memories, and what waits inside is far stronger than anything in the five "

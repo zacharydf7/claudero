@@ -291,43 +291,43 @@ a5_isles,194,227,0,0	boss_monster	The Unmoored	31609,1,1200000,300000
 // Cloudbreak Coil (165-169): the giants and the wardens (cloudbreak_coil.txt). The giants hold the maze in the west,
 // the stairs and the pass's middle, and the wardens its southern road and its east. They meet in the west gallery, on
 // the round island and along the long terrace. Hollowhorn waits in his ring in the northeast.
-a5_coil,95,325,22,8	monster	Skerry Ogre	31611,8,10000,5000
-a5_coil,120,262,8,24	monster	Skerry Ogre	31611,8,10000,5000
-a5_coil,88,210,18,18	monster	Skerry Ogre	31611,6,10000,5000
-a5_coil,73,145,9,40	monster	Skerry Ogre	31611,6,10000,5000
-a5_coil,135,148,28,10	monster	Skerry Ogre	31611,4,10000,5000
+a5_coil,95,325,22,8	monster	Skerry Ogre	31611,9,10000,5000
+a5_coil,120,262,8,24	monster	Skerry Ogre	31611,9,10000,5000
+a5_coil,88,210,18,18	monster	Skerry Ogre	31611,7,10000,5000
+a5_coil,73,145,9,40	monster	Skerry Ogre	31611,7,10000,5000
+a5_coil,135,148,28,10	monster	Skerry Ogre	31611,5,10000,5000
 a5_coil,92,150,8,32	monster	Skerry Ogre	31611,3,10000,5000
 a5_coil,150,192,45,8	monster	Skerry Ogre	31611,3,10000,5000
 a5_coil,250,215,14,12	monster	Skerry Ogre	31611,2,10000,5000
-a5_coil,73,290,29,8	monster	Screeborer	31613,5,20000,10000
-a5_coil,73,250,29,8	monster	Screeborer	31613,5,20000,10000
-a5_coil,120,262,8,24	monster	Screeborer	31613,3,20000,10000
+a5_coil,73,290,29,8	monster	Screeborer	31613,6,20000,10000
+a5_coil,73,250,29,8	monster	Screeborer	31613,6,20000,10000
+a5_coil,120,262,8,24	monster	Screeborer	31613,4,20000,10000
 a5_coil,73,145,9,40	monster	Screeborer	31613,3,20000,10000
 a5_coil,135,148,28,10	monster	Screeborer	31613,2,20000,10000
 a5_coil,225,305,12,12	monster	Screeborer	31613,2,20000,10000
 a5_coil,278,305,12,12	monster	Screeborer	31613,2,20000,10000
-a5_coil,120,262,8,24	monster	Riven Jotun	31615,3,25000,10000
-a5_coil,88,210,18,18	monster	Riven Jotun	31615,3,25000,10000
+a5_coil,120,262,8,24	monster	Riven Jotun	31615,4,25000,10000
+a5_coil,88,210,18,18	monster	Riven Jotun	31615,4,25000,10000
 a5_coil,135,148,28,10	monster	Riven Jotun	31615,1,25000,10000
 a5_coil,150,192,45,8	monster	Riven Jotun	31615,2,25000,10000
 a5_coil,250,215,14,12	monster	Riven Jotun	31615,2,25000,10000
 a5_coil,252,342,20,12	monster	Riven Jotun	31615,2,25000,10000
-a5_coil,73,145,9,40	monster	Boltfeather	31610,8,10000,5000
-a5_coil,130,82,30,10	monster	Boltfeather	31610,10,10000,5000
-a5_coil,185,130,14,38	monster	Boltfeather	31610,8,10000,5000
-a5_coil,135,148,28,10	monster	Boltfeather	31610,5,10000,5000
-a5_coil,92,150,8,32	monster	Boltfeather	31610,4,10000,5000
-a5_coil,150,192,45,8	monster	Boltfeather	31610,4,10000,5000
+a5_coil,73,145,9,40	monster	Boltfeather	31610,9,10000,5000
+a5_coil,130,82,30,10	monster	Boltfeather	31610,11,10000,5000
+a5_coil,185,130,14,38	monster	Boltfeather	31610,9,10000,5000
+a5_coil,135,148,28,10	monster	Boltfeather	31610,6,10000,5000
+a5_coil,92,150,8,32	monster	Boltfeather	31610,5,10000,5000
+a5_coil,150,192,45,8	monster	Boltfeather	31610,5,10000,5000
 a5_coil,252,342,20,12	monster	Boltfeather	31610,3,10000,5000
-a5_coil,130,82,30,10	monster	Storm Scrivener	31612,3,20000,10000
-a5_coil,185,130,14,38	monster	Storm Scrivener	31612,3,20000,10000
+a5_coil,130,82,30,10	monster	Storm Scrivener	31612,4,20000,10000
+a5_coil,185,130,14,38	monster	Storm Scrivener	31612,4,20000,10000
 a5_coil,135,148,28,10	monster	Storm Scrivener	31612,2,20000,10000
 a5_coil,92,150,8,32	monster	Storm Scrivener	31612,2,20000,10000
 a5_coil,150,192,45,8	monster	Storm Scrivener	31612,2,20000,10000
 a5_coil,250,215,14,12	monster	Storm Scrivener	31612,1,20000,10000
 a5_coil,252,342,20,12	monster	Storm Scrivener	31612,2,20000,10000
-a5_coil,73,145,9,40	monster	Boltstone Brute	31614,3,25000,10000
-a5_coil,130,82,30,10	monster	Boltstone Brute	31614,4,25000,10000
+a5_coil,73,145,9,40	monster	Boltstone Brute	31614,4,25000,10000
+a5_coil,130,82,30,10	monster	Boltstone Brute	31614,5,25000,10000
 a5_coil,185,130,14,38	monster	Boltstone Brute	31614,3,25000,10000
 a5_coil,135,148,28,10	monster	Boltstone Brute	31614,2,25000,10000
 a5_coil,92,150,8,32	monster	Boltstone Brute	31614,1,25000,10000
@@ -341,51 +341,60 @@ a5_coil,252,284,0,0	boss_monster	Hollowhorn	31616,1,1200000,300000
 // threes everywhere, Glimmerdrifts drift through the west, and one Hoarhorn stands at each narrow place, where whatever
 // slides ends up against it. Snowbell Anglers hang over the water in the south, and the Avalanche Apes, too heavy to
 // slide, hold the glacial basin. The Coldest Guest sits at the far end of the lake.
-a5_rime,240,262,10,14	monster	Frostfoal	31617,5,10000,5000
-a5_rime,212,258,7,12	monster	Frostfoal	31617,3,10000,5000
-a5_rime,176,240,8,12	monster	Frostfoal	31617,4,10000,5000
-a5_rime,150,262,20,12	monster	Frostfoal	31617,5,10000,5000
-a5_rime,135,225,14,12	monster	Frostfoal	31617,4,10000,5000
-a5_rime,142,192,6,20	monster	Frostfoal	31617,4,10000,5000
-a5_rime,228,200,10,16	monster	Frostfoal	31617,4,10000,5000
-a5_rime,212,165,8,14	monster	Frostfoal	31617,4,10000,5000
-a5_rime,120,110,20,10	monster	Frostfoal	31617,4,10000,5000
-a5_rime,175,80,25,8	monster	Frostfoal	31617,4,10000,5000
-a5_rime,80,225,18,12	monster	Frostfoal	31617,4,10000,5000
-a5_rime,60,240,12,22	monster	Glimmerdrift	31618,6,12000,8000
-a5_rime,95,270,14,14	monster	Glimmerdrift	31618,6,12000,8000
-a5_rime,103,235,6,20	monster	Glimmerdrift	31618,4,12000,8000
-a5_rime,75,215,12,10	monster	Glimmerdrift	31618,4,12000,8000
-a5_rime,150,245,14,14	monster	Glimmerdrift	31618,5,12000,8000
-a5_rime,172,262,12,8	monster	Glimmerdrift	31618,3,12000,8000
-a5_rime,121,209,3,3	monster	Hoarhorn	31619,1,25000,10000
-a5_rime,158,213,4,4	monster	Hoarhorn	31619,1,25000,10000
-a5_rime,66,262,3,3	monster	Hoarhorn	31619,1,25000,10000
-a5_rime,102,260,3,3	monster	Hoarhorn	31619,1,25000,10000
-a5_rime,151,262,3,3	monster	Hoarhorn	31619,1,25000,10000
-a5_rime,176,222,3,3	monster	Hoarhorn	31619,1,25000,10000
-a5_rime,206,247,3,3	monster	Hoarhorn	31619,1,25000,10000
-a5_rime,206,183,3,3	monster	Hoarhorn	31619,1,25000,10000
-a5_rime,70,185,3,3	monster	Hoarhorn	31619,1,25000,10000
-a5_rime,116,170,3,3	monster	Hoarhorn	31619,1,25000,10000
-a5_rime,122,137,3,3	monster	Hoarhorn	31619,1,25000,10000
-a5_rime,208,140,3,3	monster	Hoarhorn	31619,1,25000,10000
-a5_rime,195,112,4,4	monster	Hoarhorn	31619,1,25000,10000
-a5_rime,197,85,3,3	monster	Hoarhorn	31619,1,25000,10000
-a5_rime,135,92,3,3	monster	Hoarhorn	31619,1,25000,10000
-a5_rime,68,176,8,12	monster	Snowbell Angler	31620,5,15000,8000
-a5_rime,95,147,12,8	monster	Snowbell Angler	31620,5,15000,8000
-a5_rime,115,125,14,10	monster	Snowbell Angler	31620,4,15000,8000
-a5_rime,150,90,20,10	monster	Snowbell Angler	31620,6,15000,8000
-a5_rime,170,80,20,6	monster	Snowbell Angler	31620,5,15000,8000
+a5_rime,240,262,10,14	monster	Frostfoal	31617,7,10000,5000
+a5_rime,212,258,7,12	monster	Frostfoal	31617,4,10000,5000
+a5_rime,176,240,8,12	monster	Frostfoal	31617,5,10000,5000
+a5_rime,150,262,20,12	monster	Frostfoal	31617,6,10000,5000
+a5_rime,135,225,14,12	monster	Frostfoal	31617,5,10000,5000
+a5_rime,142,192,6,20	monster	Frostfoal	31617,5,10000,5000
+a5_rime,228,200,10,16	monster	Frostfoal	31617,5,10000,5000
+a5_rime,212,165,8,14	monster	Frostfoal	31617,5,10000,5000
+a5_rime,120,110,20,10	monster	Frostfoal	31617,5,10000,5000
+a5_rime,175,80,25,8	monster	Frostfoal	31617,5,10000,5000
+a5_rime,80,225,18,12	monster	Frostfoal	31617,5,10000,5000
+a5_rime,192,262,8,8	monster	Frostfoal	31617,5,10000,5000
+a5_rime,60,240,12,22	monster	Glimmerdrift	31618,8,12000,8000
+a5_rime,95,270,14,14	monster	Glimmerdrift	31618,8,12000,8000
+a5_rime,103,235,6,20	monster	Glimmerdrift	31618,6,12000,8000
+a5_rime,75,215,12,10	monster	Glimmerdrift	31618,5,12000,8000
+a5_rime,150,245,14,14	monster	Glimmerdrift	31618,7,12000,8000
+a5_rime,172,262,12,8	monster	Glimmerdrift	31618,4,12000,8000
+a5_rime,111,219,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,161,226,4,4	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,71,207,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,117,204,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,161,261,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,150,251,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,212,264,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,206,155,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,141,145,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,117,155,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,214,222,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,212,127,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,193,102,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,200,71,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,135,106,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,161,122,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,116,180,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,224,186,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,192,247,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,113,257,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,209,200,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,68,176,8,12	monster	Snowbell Angler	31620,6,15000,8000
+a5_rime,98,164,13,8	monster	Snowbell Angler	31620,6,15000,8000
+a5_rime,115,125,14,10	monster	Snowbell Angler	31620,6,15000,8000
+a5_rime,150,90,20,10	monster	Snowbell Angler	31620,7,15000,8000
+a5_rime,170,80,20,6	monster	Snowbell Angler	31620,6,15000,8000
 a5_rime,105,182,12,8	monster	Snowbell Angler	31620,3,15000,8000
-a5_rime,230,50,18,8	monster	Snowbell Angler	31620,4,15000,8000
-a5_rime,160,122,6,12	monster	Avalanche Ape	31621,3,25000,10000
-a5_rime,187,122,6,12	monster	Avalanche Ape	31621,4,25000,10000
-a5_rime,195,145,8,10	monster	Avalanche Ape	31621,3,25000,10000
-a5_rime,95,147,12,8	monster	Avalanche Ape	31621,3,25000,10000
+a5_rime,230,50,18,8	monster	Snowbell Angler	31620,6,15000,8000
+a5_rime,166,151,14,10	monster	Snowbell Angler	31620,7,15000,8000
+a5_rime,160,122,6,12	monster	Avalanche Ape	31621,4,25000,10000
+a5_rime,187,122,6,12	monster	Avalanche Ape	31621,5,25000,10000
+a5_rime,195,145,8,10	monster	Avalanche Ape	31621,4,25000,10000
+a5_rime,98,164,13,8	monster	Avalanche Ape	31621,4,25000,10000
 a5_rime,130,98,10,8	monster	Avalanche Ape	31621,3,25000,10000
 a5_rime,90,183,12,6	monster	Avalanche Ape	31621,2,25000,10000
+a5_rime,141,150,8,10	monster	Avalanche Ape	31621,4,25000,10000
 a5_rime,251,67,0,0	boss_monster	The Coldest Guest	31622,1,1200000,300000
 
 // Allfather's Vault F1 (175-179): the twelve halls around the middle one, each under a relic's rule (allfathers_vault.txt).
@@ -444,61 +453,61 @@ a5_vault01,139,145,0,0	boss_monster	The Armsbearer	31628,1,1500000,300000
 // Allfather's Vault F2 (180-185): four courts and the bridges between them (vault_orders.txt). Dying Stars and Hearsay
 // Ravens are everywhere, Unread Fates and a few Runewheels keep the courts, and Oathfangs the bridges' ends and the last
 // two courts. All five kinds live in every court, so no order means a long walk. The garden and the summit are empty.
-a5_vault02,62,247,12,13	monster	Dying Star	31629,5,10000,5000
-a5_vault02,62,265,28,10	monster	Dying Star	31629,5,10000,5000
-a5_vault02,62,215,28,8	monster	Dying Star	31629,4,10000,5000
+a5_vault02,62,247,12,13	monster	Dying Star	31629,6,10000,5000
+a5_vault02,62,265,28,10	monster	Dying Star	31629,6,10000,5000
+a5_vault02,62,215,28,8	monster	Dying Star	31629,5,10000,5000
 a5_vault02,36,240,4,28	monster	Dying Star	31629,2,10000,5000
-a5_vault02,140,253,60,3	monster	Dying Star	31629,5,10000,5000
-a5_vault02,252,232,12,12	monster	Dying Star	31629,3,10000,5000
-a5_vault02,215,235,8,24	monster	Dying Star	31629,4,10000,5000
+a5_vault02,150,270,50,9	monster	Dying Star	31629,6,10000,5000
+a5_vault02,252,232,12,12	monster	Dying Star	31629,4,10000,5000
+a5_vault02,215,235,8,24	monster	Dying Star	31629,5,10000,5000
 a5_vault02,245,256,20,4	monster	Dying Star	31629,2,10000,5000
-a5_vault02,258,160,3,40	monster	Dying Star	31629,3,10000,5000
+a5_vault02,269,153,10,44	monster	Dying Star	31629,4,10000,5000
 a5_vault02,236,72,12,12	monster	Dying Star	31629,3,10000,5000
 a5_vault02,235,46,28,4	monster	Dying Star	31629,3,10000,5000
-a5_vault02,150,65,54,3	monster	Dying Star	31629,3,10000,5000
+a5_vault02,150,46,50,14	monster	Dying Star	31629,3,10000,5000
 a5_vault02,62,104,12,12	monster	Dying Star	31629,3,10000,5000
 a5_vault02,62,65,28,7	monster	Dying Star	31629,3,10000,5000
-a5_vault02,62,265,28,10	monster	Hearsay Raven	31630,4,8000,4000
-a5_vault02,62,215,28,8	monster	Hearsay Raven	31630,4,8000,4000
-a5_vault02,87,240,4,28	monster	Hearsay Raven	31630,3,8000,4000
-a5_vault02,140,253,60,3	monster	Hearsay Raven	31630,4,8000,4000
-a5_vault02,215,235,8,24	monster	Hearsay Raven	31630,4,8000,4000
+a5_vault02,62,265,28,10	monster	Hearsay Raven	31630,5,8000,4000
+a5_vault02,62,215,28,8	monster	Hearsay Raven	31630,5,8000,4000
+a5_vault02,87,240,4,28	monster	Hearsay Raven	31630,4,8000,4000
+a5_vault02,150,270,50,9	monster	Hearsay Raven	31630,5,8000,4000
+a5_vault02,215,235,8,24	monster	Hearsay Raven	31630,5,8000,4000
 a5_vault02,240,206,18,4	monster	Hearsay Raven	31630,2,8000,4000
 a5_vault02,252,232,12,12	monster	Hearsay Raven	31630,2,8000,4000
-a5_vault02,258,160,3,40	monster	Hearsay Raven	31630,3,8000,4000
+a5_vault02,269,153,10,44	monster	Hearsay Raven	31630,4,8000,4000
 a5_vault02,210,90,4,20	monster	Hearsay Raven	31630,2,8000,4000
 a5_vault02,236,72,12,12	monster	Hearsay Raven	31630,2,8000,4000
 a5_vault02,261,75,4,28	monster	Hearsay Raven	31630,2,8000,4000
-a5_vault02,150,65,54,3	monster	Hearsay Raven	31630,3,8000,4000
+a5_vault02,150,46,50,14	monster	Hearsay Raven	31630,3,8000,4000
 a5_vault02,62,65,28,7	monster	Hearsay Raven	31630,2,8000,4000
 a5_vault02,36,85,4,26	monster	Hearsay Raven	31630,2,8000,4000
-a5_vault02,100,109,22,3	monster	Hearsay Raven	31630,1,8000,4000
-a5_vault02,62,247,12,13	monster	Unread Fate	31632,3,12000,6000
+a5_vault02,101,96,10,7	monster	Hearsay Raven	31630,1,8000,4000
+a5_vault02,62,247,12,13	monster	Unread Fate	31632,4,12000,6000
 a5_vault02,62,215,28,8	monster	Unread Fate	31632,2,12000,6000
 a5_vault02,87,240,4,28	monster	Unread Fate	31632,2,12000,6000
-a5_vault02,252,232,12,12	monster	Unread Fate	31632,4,12000,6000
+a5_vault02,252,232,12,12	monster	Unread Fate	31632,5,12000,6000
 a5_vault02,215,235,8,24	monster	Unread Fate	31632,3,12000,6000
 a5_vault02,240,206,18,4	monster	Unread Fate	31632,2,12000,6000
-a5_vault02,236,72,12,12	monster	Unread Fate	31632,4,12000,6000
+a5_vault02,236,72,12,12	monster	Unread Fate	31632,5,12000,6000
 a5_vault02,210,90,4,20	monster	Unread Fate	31632,2,12000,6000
 a5_vault02,261,75,4,28	monster	Unread Fate	31632,2,12000,6000
-a5_vault02,62,104,12,12	monster	Unread Fate	31632,4,12000,6000
+a5_vault02,62,104,12,12	monster	Unread Fate	31632,5,12000,6000
 a5_vault02,87,82,4,18	monster	Unread Fate	31632,2,12000,6000
 a5_vault02,62,265,28,10	monster	Oathfang	31633,1,25000,10000
 a5_vault02,87,240,4,28	monster	Oathfang	31633,1,25000,10000
-a5_vault02,215,235,8,24	monster	Oathfang	31633,2,25000,10000
+a5_vault02,215,235,8,24	monster	Oathfang	31633,3,25000,10000
 a5_vault02,245,256,20,4	monster	Oathfang	31633,1,25000,10000
-a5_vault02,258,160,3,40	monster	Oathfang	31633,2,25000,10000
-a5_vault02,236,72,12,12	monster	Oathfang	31633,3,25000,10000
+a5_vault02,269,153,10,44	monster	Oathfang	31633,2,25000,10000
+a5_vault02,236,72,12,12	monster	Oathfang	31633,4,25000,10000
 a5_vault02,261,75,4,28	monster	Oathfang	31633,1,25000,10000
 a5_vault02,235,46,28,4	monster	Oathfang	31633,2,25000,10000
-a5_vault02,62,104,12,12	monster	Oathfang	31633,3,25000,10000
+a5_vault02,62,104,12,12	monster	Oathfang	31633,4,25000,10000
 a5_vault02,62,65,28,7	monster	Oathfang	31633,1,25000,10000
-a5_vault02,100,109,22,3	monster	Oathfang	31633,1,25000,10000
-a5_vault02,62,247,12,13	monster	Runewheel	31631,2,30000,10000
+a5_vault02,101,96,10,7	monster	Oathfang	31633,1,25000,10000
+a5_vault02,62,247,12,13	monster	Runewheel	31631,3,30000,10000
 a5_vault02,62,265,28,10	monster	Runewheel	31631,1,30000,10000
 a5_vault02,87,240,4,28	monster	Runewheel	31631,1,30000,10000
-a5_vault02,252,232,12,12	monster	Runewheel	31631,2,30000,10000
+a5_vault02,252,232,12,12	monster	Runewheel	31631,3,30000,10000
 a5_vault02,215,235,8,24	monster	Runewheel	31631,2,30000,10000
 a5_vault02,236,72,12,12	monster	Runewheel	31631,2,30000,10000
 a5_vault02,235,46,28,4	monster	Runewheel	31631,1,30000,10000

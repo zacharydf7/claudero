@@ -1,5 +1,5 @@
 # The Gathering Garden and the Almanac
-Updated: 2026-12-24
+Updated: 2026-12-27
 Kind: gear
 Also: Fennel, farm, farming, compost, greenhouse, showpieces
 
@@ -28,7 +28,7 @@ Talk to Groundskeeper Bryony in [Mossgate Gardens](/guide/moss) and pick "The se
 
 Then take the packet to Fennel, who stands beside the Catalyst Supplier in the Market Square.
 
-![Fennel is on the east side of the Market Square, at 154, 99.](/img/wiki/fennel.webp)
+![Fennel is on the east side of the Market Square, at 121, 77.](/img/wiki/fennel.webp)
 
 ### Part 2: First Crop
 

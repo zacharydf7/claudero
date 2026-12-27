@@ -36,7 +36,7 @@ class SkiesTests(unittest.TestCase):
     def test_with_skies_should_change_nothing_when_no_original_has_a_sky(self):
         self.assertEqual(with_skies(SKIES, [('copy', 'nowhere')]), SKIES)
 
-    def test_main_should_give_our_own_maps_their_sky_when_the_original_has_none(self):
+    def test_main_should_give_our_own_maps_their_sky_when_they_take_another_maps(self):
         shipped = copied(SHIPPED.read_bytes())
         for name, source in OURS.items():
             self.assertEqual(shipped.get(f'{name}.rsw'), f'{source}.rsw', name)

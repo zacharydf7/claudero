@@ -225,8 +225,8 @@ function	script	F_WaySetup	{
 	'Tier = 5;	// Act 5's chest; F_WayChest adds the tier's rewards
 	'Daily$ = "Way";
 	'ExitMap$ = "market";
-	'ExitX = 135;
-	'ExitY = 101;
+	'ExitX = 66;
+	'ExitY = 103;
 	'Home$ = "the Market Square";
 	setarray 'ObjPool$, "F_DeepHold", "F_DeepRelics", "F_DeepBraziers", "F_DeepBoss", "F_DeepRift";
 	'RelicCount = 5;

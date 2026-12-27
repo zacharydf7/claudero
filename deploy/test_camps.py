@@ -14,11 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = '\n'.join(path.read_text(encoding='utf-8') for path in sorted((ROOT / 'npc/custom').glob('*.txt')))
 CAMPS = ['a1_camp', 'a2_camp', 'a3_camp', 'a4_camp', 'a5_camp']    # test_loose_roots.py walks Selvage, a6_camp
 ARRIVAL = (80, 74)    # where the waypoint, the Kafras and @go bring players
+ARRIVALS = dict.fromkeys(CAMPS, ARRIVAL) | {'market': (80, 73)}    # @market and the Market Porters
 FIRE = (80, 84)
 # "Hatter#a2" and "Hatter#a3" are the same person; a leader or an expedition's giver is only in their own camp.
 NPC = re.compile(r'^(a[1-6]_camp),(\d+),(\d+),\d+\t(?:script|shop|duplicate\([^)]*\))\t([^\t#:]+)', re.M)
-SPOT = re.compile(r'"?(a[1-5]_camp)"?, ?(\d+), ?(\d+)')
-VENTURE_EXIT = re.compile(r"""'ExitMap\$ = "(a[1-5]_camp)";\s+'ExitX = (\d+);\s+'ExitY = (\d+);""")
+SPOT = re.compile(r'"?\b(a[1-5]_camp|market)"?, ?(\d+), ?(\d+)')
+VENTURE_EXIT = re.compile(r"""'ExitMap\$ = "(a[1-5]_camp|market)";\s+'ExitX = (\d+);\s+'ExitY = (\d+);""")
 INSTANCE_EXIT = re.compile(r"""'ExitMap\$ = "a" \+ 'Act \+ "_camp";\s+'ExitX = (\d+);\s+'ExitY = (\d+);""")
 
 WARP = re.compile(r'^([\w@]+),(\d+),(\d+),\d+\t(?:warp\t|(?:script|duplicate\([^)]*\))\t[^\t]+\tWARPNPC)', re.M)
@@ -31,7 +32,8 @@ def row(name):
 
 
 def spots():
-    """(camp, x, y) for every cell of the camps that scripts and warps name, together or in variables of their own."""
+    """(map, x, y) for every cell of the camps and the Market Square that scripts and warps name, together or in
+    variables of their own."""
     found = SPOT.findall(SCRIPTS) + VENTURE_EXIT.findall(SCRIPTS)
     exits = INSTANCE_EXIT.findall(SCRIPTS)
     back = list(zip(row('$@MemBackX'), row('$@MemBackY')))
@@ -52,10 +54,13 @@ class CampsTests(unittest.TestCase):
         self.assertEqual({name: cells[name] for name in shared if len(cells[name]) > 1}, {})
 
     def test_camp_spots_should_be_reachable_when_players_arrive(self):
-        self.assertEqual([exit[1:] for exit in VENTURE_EXIT.findall(SCRIPTS)], [('65', '62')] * 5)
+        self.assertEqual([exit[1:] for exit in VENTURE_EXIT.findall(SCRIPTS) if exit[0] != 'market'],
+                         [('65', '62')] * 5)
         self.assertEqual(len(INSTANCE_EXIT.findall(SCRIPTS)), 1)
-        steps = {camp: walk_steps(camp, ARRIVAL) for camp in CAMPS}
-        self.assertEqual([spot for spot in spots() if spot[1:] not in steps[spot[0]]], [])
+        found = spots()
+        self.assertLessEqual({(name, *arrival) for name, arrival in ARRIVALS.items()}, set(found))
+        steps = {name: walk_steps(name, arrival) for name, arrival in ARRIVALS.items()}
+        self.assertEqual([spot for spot in found if spot[1:] not in steps[spot[0]]], [])
 
     def test_players_should_arrive_by_the_fire_when_starting_returning_or_using_go(self):
         for path in ('deploy/render-config.sh', 'renewal/conf/char_conf.txt'):

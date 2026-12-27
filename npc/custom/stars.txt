@@ -670,7 +670,7 @@ OnInit:
 
 // The Star Atlas, in the Market Square: every map's stars, by region, the key exchange and the Waystones
 // (waystones.txt).
-market,135,104,4	script	Star Atlas	4_M_SAGE_C,{
+market,66,107,4	script	Star Atlas	4_M_SAGE_C,{
 	mes "[Star Atlas]";
 	mes "Every map our explorers know, and the stars your account has earned on each. @stars shows the map you're on.";
 	next;

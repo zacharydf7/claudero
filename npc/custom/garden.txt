@@ -904,7 +904,7 @@ function	script	F_GardenHelp	{
 }
 
 // Fennel in the Market Square, beside the Catalyst Supplier.
-market,154,99,2	script	Fennel	4_M_ALCHE_B,{
+market,121,77,2	script	Fennel	4_M_ALCHE_B,{
 	if (!callfunc("F_GardenOpen")) {
 		callfunc "F_UnderFennel";
 		end;
@@ -1045,7 +1045,7 @@ garden,45,51,4	script	Fennel#garden	4_M_ALCHE_B,{
 		break;
 	case 7:
 		close2;
-		warp "market", 153, 97;
+		warp "market", 117, 77;
 		end;
 	}
 	close;

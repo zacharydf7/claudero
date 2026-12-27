@@ -465,7 +465,7 @@ to the next, so a new player always knows where to go and never has to look up a
   character's opt-in setting buys what's still short from the server's own shops ($@RestockShop$ in stash.txt) and, for
   the ammo the account has unlocked, the Armory (#239). Players set the list in game from what they carry, or item by
   item on their character's portal page (npc/custom/stash.txt).
-- The Market Square (#153; `market`, a clone of Mora, reached from each camp's Market Porter or @market) holds the shops
+- The Market Square (#153; `market`, a map of our own, reached from each camp's Market Porter or @market) holds the shops
   no camp has (npc/custom/market.txt). The endgame's NPCs stand on its north side: the Star Atlas, the Labyrinth Warden,
   the Hoard Seeker and the Tournament Herald, whose runs all lead back out to it. They stood in the Guild Hall until it
   and its Expeditions were removed (#241); accounts keep the variables both used. Its eight NPC stalls, which looked
@@ -955,8 +955,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Skyfall's, the Sky Fortress and the Temple of the Demon God, for the Stormcoal Sabatons and the Mantle of the Unnamed,
   and the Forge's Heart's, the Water Garden and the Villa of Deception, for the Mothlight Brooch and the Silver Cloche.
 - Skyfall (#236) is Act 5's second part, for third classes at levels 160 to 185. Skyreach has broken loose, and Windscar
-  Adrift (levels 160 to 164) and Cloudbreak Coil (165 to 169) are its first two maps, Aldebaran's Guild Dungeon without
-  its bridges and the coil of an endless tower's quest map, both hanging in open sky. A portal on Windscar Heights leads
+  Adrift (levels 160 to 164) and Cloudbreak Coil (165 to 169) are its first two maps, eleven islands with
+  no bridges between them and a pass coiled round a floating mountain, both hanging in open sky. A portal on Windscar Heights leads
   in for characters who have beaten the Valkyrie Queen ($@A5Unlock). The spawns are in act5.txt, and what the maps do in
   npc/custom/windscar_adrift.txt and npc/custom/cloudbreak_coil.txt.
 - On Windscar Adrift players fly from island to island (unitslide), and each landing stuns what's within 7 cells and
@@ -970,7 +970,7 @@ to the next, so a new player always knows where to go and never has to look up a
   if somebody lands beside it. Hollowhorn fights one challenger at a time (UMOB_DUELIST), over three rounds with three
   stances to read.
 - Rimeholt Asunder (levels 170 to 174) and the two floors of the Allfather's Vault (175 to 179 and 180 to 185) follow, a
-  roofless Rimeholt and two halls of a temple kept for a hero's quests. Their scripts are rimeholt_asunder.txt,
+  roofless Rimeholt and the Allfather's treasury with the courts above it. Their scripts are rimeholt_asunder.txt,
   allfathers_vault.txt and vault_orders.txt in npc/custom. Rimeholt's monsters have Footing (mob_db.yml): at half HP one
   slips, and the next hit slides it (mob_slide), which the RimeSlide script turns into damage. On the Vault's first floor
   each hall puts its relic's rule on everybody in it (SC_RELIC_RULE, read in battle.cpp), and on the second a voice gives
@@ -1044,7 +1044,7 @@ to the next, so a new player always knows where to go and never has to look up a
   skill they cast costs no AP and needs no status or weapon (uniquecast). Twenty of the Unmade's normal monsters carry
   one each, and each of its bosses has one of its own.
 - Every act map but the camps, the fields and dungeon floors of Acts 1 to 5, Emberfall, the Glassfall, the Tidefall,
-  Soulfall and Gloamhaven Manor is a clone of an official map with its own name, monsters and NPCs, so official content
+  Soulfall, Skyfall and Gloamhaven Manor is a clone of an official map with its own name, monsters and NPCs, so official content
   stays where it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
   The Waystone maps named after Act 4's and Act 5's areas still stand on the official ground those areas had before their
   own maps.

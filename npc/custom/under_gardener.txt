@@ -93,7 +93,7 @@ function	script	F_UnderMarks	{
 		viewpoint .@part == 1 ? 1 : 2, 112, 286, 230, 0xBB77FF;
 		break;
 	case 2:
-		viewpoint .@part > 1 ? 1 : 2, 154, 99, 230, 0xBB77FF;
+		viewpoint .@part > 1 ? 1 : 2, 121, 77, 230, 0xBB77FF;
 	}
 	return;
 }
@@ -226,7 +226,7 @@ function	script	F_UnderInside	{
 	if (!.@part) {
 		callfunc "F_Page", "Fennel", "You're early. Come in through the front, would you?", 1;
 		close2;
-		warp "market", 153, 97;
+		warp "market", 117, 77;
 		end;
 	}
 	if (.@part == 2) {
