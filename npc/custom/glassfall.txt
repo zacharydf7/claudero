@@ -261,7 +261,7 @@ a2_glass01,105,205,4	duplicate(SunMirror)	Sun Mirror#gm0	4_ED_ORB
 a2_glass01,190,215,4	duplicate(SunMirror)	Sun Mirror#gm1	4_ED_ORB
 a2_glass01,115,135,4	duplicate(SunMirror)	Sun Mirror#gm2	4_ED_ORB
 a2_glass01,270,200,4	duplicate(SunMirror)	Sun Mirror#gm3	4_ED_ORB
-a2_glass01,285,140,4	duplicate(SunMirror)	Sun Mirror#gm4	4_ED_ORB
+a2_glass01,285,137,4	duplicate(SunMirror)	Sun Mirror#gm4	4_ED_ORB
 
 a2_glass01,1,1,0	script	#gmaw	HIDDEN_NPC,{
 	end;

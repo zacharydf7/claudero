@@ -60,14 +60,14 @@ OnInit:
 	setarray .Kind, 31487, 31488, 31489, 31490, 31491, 31497;
 	setarray .Stage$[2], "Double", "Triple", "Fourfold", "Fivefold";
 	// Where the kinds that keep to a zone live (act1.txt): up to five places each. The others are everywhere.
-	setarray .HomeX[5], 231, 195, 154, 220, 128;
-	setarray .HomeY[5], 88, 77, 63, 114, 72;
-	setarray .HomeX[15], 159, 210, 187, 223;
-	setarray .HomeY[15], 328, 327, 288, 275;
-	setarray .HomeX[20], 146, 119, 118, 126;
-	setarray .HomeY[20], 156, 153, 176, 118;
-	setarray .HomeX[25], 71, 69, 103;
-	setarray .HomeY[25], 275, 239, 244;
+	setarray .HomeX[5], 244, 222, 170, 112, 68;
+	setarray .HomeY[5], 70, 67, 50, 74, 78;
+	setarray .HomeX[15], 112, 92, 172, 246;
+	setarray .HomeY[15], 282, 254, 240, 214;
+	setarray .HomeX[20], 152, 134, 174, 188;
+	setarray .HomeY[20], 172, 142, 140, 162;
+	setarray .HomeX[25], 64, 70, 58;
+	setarray .HomeY[25], 150, 192, 236;
 	.MeltsFor = 20;	// seconds one of the pair stays down before it's back
 	initnpctimer;
 	end;
@@ -272,7 +272,7 @@ a1_ember01,1,1,0	script	#ermelt	HIDDEN_NPC,{
 
 //===== Emberfall Hollow =====================================
 // The walking fire: twelve flames in a line that goes round the map on .Path (x * 1000 + y, .Stride cells apart; one
-// step every 2 seconds, a lap in about 13 minutes). Each step, the last flame moves to the front. It burns whoever
+// step every 2 seconds, a lap in about 11 minutes). Each step, the last flame moves to the front. It burns whoever
 // stands in it, and the monsters it passes are Charred for .CharredFor seconds: they take more damage and drop more.
 -	script	EmberFire	-1,{
 OnInit:
@@ -283,34 +283,29 @@ OnInit:
 	.CharredTakes = 130;	// percent of the damage, and of the drop chances
 	.CharredDrops = 120;
 	setarray .Burns, 31492, 31493, 31494, 31495, 31500;
-	setarray .Path, 301167, 301172, 301177, 301182, 304187, 309192, 314197, 318202, 318207, 315213, 310215, 305215,
-		300212, 295210, 291212, 291217, 286222, 282225, 283219, 288214, 293210, 298210, 303215, 308215, 313215, 318215,
-		323215, 329218, 334223, 339223, 344223, 349228, 352233, 352238, 348243, 342246, 337246, 332251, 329256, 329261,
-		329266, 329271, 329276, 329281, 329287, 329292, 329297, 329302, 329307, 324309, 319307, 314303, 309298, 307292,
-		307287, 302282, 300283, 300288, 304293, 309298, 314302, 319307, 323313, 328318, 327320, 322320, 317320, 312320,
-		307324, 302324, 296324, 299325, 304325, 309325, 314322, 319317, 324312, 328307, 328302, 328296, 328291, 328286,
-		328281, 328276, 328271, 328266, 328261, 328256, 333250, 338247, 343247, 348243, 352238, 352233, 349228, 344225,
-		338225, 333225, 328225, 323225, 318225, 313224, 308219, 303215, 298210, 292210, 291215, 287220, 282225, 277230,
-		272235, 267240, 262245, 258250, 254256, 249261, 244266, 244271, 248276, 250281, 250286, 245291, 240293, 234296,
-		229296, 224296, 219296, 214296, 209295, 204295, 199295, 193295, 188292, 184287, 183282, 183277, 181272, 176267,
-		171262, 166257, 160251, 155246, 150241, 145236, 140231, 135227, 130224, 125224, 120227, 114232, 114237, 114242,
-		114247, 114252, 114257, 114262, 111267, 109272, 110278, 110283, 112288, 114293, 118298, 122303, 125308, 130313,
-		127319, 122324, 122329, 122334, 123339, 123344, 118349, 113349, 108349, 102348, 97345, 92344, 87344, 82344,
-		77344, 72344, 67340, 63335, 63329, 59324, 55319, 55314, 55309, 56304, 56299, 60294, 66288, 66283, 63278, 63273,
-		63268, 63263, 63258, 63253, 63248, 63242, 63237, 63232, 63227, 62222, 60217, 57212, 57207, 57202, 57196, 57191,
-		58186, 58181, 58176, 58171, 55166, 55161, 56156, 59150, 62145, 62140, 62135, 62130, 62125, 62120, 57115, 54109,
-		54104, 54099, 54094, 54089, 54084, 55079, 60074, 64069, 70064, 75059, 80056, 85053, 90053, 95053, 100054,
-		105059, 110064, 116070, 120075, 123080, 123085, 121090, 118095, 117100, 116105, 116110, 116116, 114121, 109126,
-		106130, 111130, 116130, 121130, 126130, 132134, 137139, 142140, 147140, 152140, 157144, 162148, 167146, 172141,
-		177135, 179130, 184125, 189120, 194116, 199113, 204113, 209113, 214112, 220106, 225101, 230096, 235091, 240089,
-		245089, 250084, 255081, 261081, 266081, 267086, 264091, 260096, 255101, 250104, 246109, 245114, 242120, 237125,
-		232130, 229135, 229140, 229145, 230150, 225150, 220150, 214150, 209152, 204157, 199162, 194167, 190172, 189177,
-		189182, 189187, 189193, 188198, 183203, 178208, 174213, 170218, 170223, 170228, 175234, 178239, 178244, 178249,
-		178254, 178259, 178264, 180269, 185273, 191275, 196277, 201282, 206284, 211284, 216284, 221286, 226291, 231295,
-		237296, 242294, 247289, 249284, 249279, 246274, 244269, 244264, 247259, 253253, 258248, 263243, 268238, 273233,
-		274228, 279223, 284218, 290212, 295210, 300212, 305215, 310215, 315213, 318208, 318203, 318198, 315192, 313187,
-		313182, 312177, 312172, 312167, 312162, 312157, 312152, 311146, 306141, 301136, 301141, 301146, 301151, 301156,
-		301161;
+	setarray .Path, 252210, 257210, 262207, 267207, 272207, 277206, 282203, 287203, 292203, 297203, 302203, 307204,
+		312204, 317204, 322204, 327204, 332204, 337204, 342204, 343209, 338214, 336219, 336224, 336229, 336234, 337239,
+		335244, 335249, 330254, 325259, 322264, 322269, 322274, 322279, 322284, 322289, 322294, 322299, 322304, 322309,
+		326314, 331319, 331324, 333329, 328329, 323329, 318330, 313330, 308326, 303326, 302321, 304316, 309313, 314312,
+		319307, 320302, 322297, 322292, 322287, 322282, 322277, 317276, 312276, 307274, 302269, 297265, 292267, 287268,
+		282268, 277269, 273264, 271259, 266256, 261256, 256256, 251258, 246259, 241263, 239268, 239273, 239278, 235283,
+		232288, 230293, 225298, 220303, 215308, 210312, 205312, 200312, 195312, 190315, 185319, 180319, 175319, 170319,
+		165319, 160322, 155322, 150322, 145322, 140322, 135319, 130315, 125315, 120315, 115317, 110318, 105318, 100318,
+		95318, 90318, 85318, 80318, 75318, 70317, 65317, 62312, 62307, 62302, 62297, 62292, 61287, 60282, 60277, 62272,
+		63267, 68262, 70257, 70252, 65247, 60242, 56237, 56232, 56227, 56222, 57217, 62212, 67212, 72212, 77212, 82211,
+		87210, 92205, 97204, 102204, 107204, 112204, 117202, 122202, 127202, 132202, 137202, 142202, 147202, 152202,
+		157202, 162204, 157199, 155194, 155189, 152184, 147184, 142180, 142175, 142170, 140165, 138160, 137155, 136150,
+		131145, 126143, 121141, 116141, 111136, 109131, 109126, 106121, 101116, 97111, 97106, 94101, 93096, 98093,
+		93092, 88092, 83092, 78087, 73085, 68085, 63088, 59093, 59098, 59103, 59108, 59113, 60118, 60123, 60128, 60133,
+		60138, 60143, 55148, 54143, 54138, 57133, 60128, 60123, 60118, 59113, 59108, 59103, 59098, 59093, 64088, 69085,
+		74085, 79088, 84090, 89092, 90087, 90082, 90077, 94072, 99072, 104071, 109071, 114070, 119070, 124070, 129069,
+		134068, 139067, 144066, 149066, 154066, 159066, 164068, 169071, 174072, 179074, 184076, 189077, 194078, 199079,
+		204079, 209079, 214079, 219079, 224079, 229079, 234078, 239078, 244078, 249078, 253083, 253088, 258091, 263091,
+		258093, 253093, 248096, 243101, 238104, 233107, 228109, 225114, 225119, 220124, 219119, 223114, 228111, 233108,
+		238106, 243106, 248106, 253106, 258105, 263103, 268098, 273098, 278098, 283098, 288098, 293098, 298098, 303098,
+		308100, 313104, 318109, 323113, 326118, 326123, 326128, 326133, 326138, 326143, 331147, 333152, 334157, 334162,
+		334167, 334172, 331177, 331182, 331187, 331192, 332197, 337202, 342204, 337206, 332206, 327206, 322206, 317206,
+		312206, 307205, 302204, 297204, 292204, 287203, 282203, 277203, 272203, 267203, 262205, 257210;
 	.Points = getarraysize(.Path);
 	initnpctimer;
 	end;
@@ -463,7 +458,7 @@ a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#11	4_BONFIRE
 //===== Forgefall Crater =====================================
 // The bellows: every .BreathEvery seconds the forge draws breath, and .BreathWarns seconds later fire fills the
 // tunnels. It takes .BreathHurts% of the Max HP of every player outside a cold vent (ColdVent below), and .BreathBurns%
-// of a monster's. The Heartfire's chamber at the end of the tunnels stays clear.
+// of a monster's. The Heartfire's chamber in the middle stays clear.
 -	script	EmberCrater	-1,{
 OnInit:
 	.Map$ = "a1_ember03";
@@ -532,7 +527,7 @@ S_Bellows:
 
 // S_Safe <x>, <y>: whether the fire can't get there: by a cold vent, by the way in, or in the Heartfire's chamber.
 S_Safe:
-	if (distance(getarg(0), getarg(1), 48, 40) <= 14 || (getarg(0) >= 194 && getarg(1) <= 54))
+	if (distance(getarg(0), getarg(1), 32, 29) <= 19 || distance(getarg(0), getarg(1), 130, 130) <= 26)
 		return true;
 	for (.@v = 0; .@v < $@EmberVents; .@v++) {
 		if (distance(getarg(0), getarg(1), $@EmberVentX[.@v], $@EmberVentY[.@v]) <= 4)
@@ -608,8 +603,8 @@ OnFed:
 	.Shield = 0;
 	setunitdata .Asleep, UMOB_DMGIMMUNE, 0;
 	setunitdata .Asleep, UMOB_MODE, .Mode;
-	mapannounce .Map$, "All three mouths are burning. In the last chamber, the Heartfire opens its " +
-		"eyes.", bc_map, 0xFF4422;
+	mapannounce .Map$, "All three mouths are burning. In the middle of the crater, the Heartfire opens " +
+		"its eyes.", bc_map, 0xFF4422;
 	soundeffectall "earth_quake.wav", 0, .Map$;
 	end;
 }
@@ -667,9 +662,9 @@ OnInit:
 			"$@EmberHeart && !$@EmberFed[" + charat(strnpcinfo(2), 2) + "]";
 	end;
 }
-a1_ember03,74,174,4	duplicate(FurnaceMouth)	Furnace Mouth#ef0	4_ENERGY_BLACK
-a1_ember03,207,214,4	duplicate(FurnaceMouth)	Furnace Mouth#ef1	4_ENERGY_BLACK
-a1_ember03,212,122,4	duplicate(FurnaceMouth)	Furnace Mouth#ef2	4_ENERGY_BLACK
+a1_ember03,34,143,4	duplicate(FurnaceMouth)	Furnace Mouth#ef0	4_ENERGY_BLACK
+a1_ember03,175,215,4	duplicate(FurnaceMouth)	Furnace Mouth#ef1	4_ENERGY_BLACK
+a1_ember03,202,65,4	duplicate(FurnaceMouth)	Furnace Mouth#ef2	4_ENERGY_BLACK
 
 // The cold vents, where the breath can't reach. The first four have the forge's marks on the wall (91112): A1Marks has
 // a bit for each.
@@ -705,53 +700,53 @@ OnInit:
 	}
 	end;
 }
-a1_ember03,80,194,4	duplicate(ColdVent)	Cold Vent#cv0	4_ENERGY_BLUE
-a1_ember03,134,192,4	duplicate(ColdVent)	Cold Vent#cv1	4_ENERGY_BLUE
-a1_ember03,190,198,4	duplicate(ColdVent)	Cold Vent#cv2	4_ENERGY_BLUE
-a1_ember03,246,60,4	duplicate(ColdVent)	Cold Vent#cv3	4_ENERGY_BLUE
-a1_ember03,76,78,4	duplicate(ColdVent)	Cold Vent#cv4	4_ENERGY_BLUE
-a1_ember03,74,134,4	duplicate(ColdVent)	Cold Vent#cv5	4_ENERGY_BLUE
-a1_ember03,214,76,4	duplicate(ColdVent)	Cold Vent#cv6	4_ENERGY_BLUE
-a1_ember03,128,134,4	duplicate(ColdVent)	Cold Vent#cv7	4_ENERGY_BLUE
-a1_ember03,212,132,4	duplicate(ColdVent)	Cold Vent#cv8	4_ENERGY_BLUE
-a1_ember03,136,74,4	duplicate(ColdVent)	Cold Vent#cv9	4_ENERGY_BLUE
-a1_ember03,206,161,4	duplicate(ColdVent)	Cold Vent#cv10	4_ENERGY_BLUE
-a1_ember03,162,132,4	duplicate(ColdVent)	Cold Vent#cv11	4_ENERGY_BLUE
-a1_ember03,186,60,4	duplicate(ColdVent)	Cold Vent#cv12	4_ENERGY_BLUE
-a1_ember03,184,174,4	duplicate(ColdVent)	Cold Vent#cv13	4_ENERGY_BLUE
-a1_ember03,124,108,4	duplicate(ColdVent)	Cold Vent#cv14	4_ENERGY_BLUE
-a1_ember03,104,206,4	duplicate(ColdVent)	Cold Vent#cv15	4_ENERGY_BLUE
-a1_ember03,82,126,4	duplicate(ColdVent)	Cold Vent#cv16	4_ENERGY_BLUE
+a1_ember03,36,168,4	duplicate(ColdVent)	Cold Vent#cv0	4_ENERGY_BLUE
+a1_ember03,144,230,4	duplicate(ColdVent)	Cold Vent#cv1	4_ENERGY_BLUE
+a1_ember03,230,119,4	duplicate(ColdVent)	Cold Vent#cv2	4_ENERGY_BLUE
+a1_ember03,143,89,4	duplicate(ColdVent)	Cold Vent#cv3	4_ENERGY_BLUE
+a1_ember03,95,35,4	duplicate(ColdVent)	Cold Vent#cv4	4_ENERGY_BLUE
+a1_ember03,34,99,4	duplicate(ColdVent)	Cold Vent#cv5	4_ENERGY_BLUE
+a1_ember03,65,207,4	duplicate(ColdVent)	Cold Vent#cv6	4_ENERGY_BLUE
+a1_ember03,102,227,4	duplicate(ColdVent)	Cold Vent#cv7	4_ENERGY_BLUE
+a1_ember03,207,195,4	duplicate(ColdVent)	Cold Vent#cv8	4_ENERGY_BLUE
+a1_ember03,225,165,4	duplicate(ColdVent)	Cold Vent#cv9	4_ENERGY_BLUE
+a1_ember03,222,89,4	duplicate(ColdVent)	Cold Vent#cv10	4_ENERGY_BLUE
+a1_ember03,185,45,4	duplicate(ColdVent)	Cold Vent#cv11	4_ENERGY_BLUE
+a1_ember03,89,115,4	duplicate(ColdVent)	Cold Vent#cv12	4_ENERGY_BLUE
+a1_ember03,106,166,4	duplicate(ColdVent)	Cold Vent#cv13	4_ENERGY_BLUE
+a1_ember03,139,173,4	duplicate(ColdVent)	Cold Vent#cv14	4_ENERGY_BLUE
+a1_ember03,172,141,4	duplicate(ColdVent)	Cold Vent#cv15	4_ENERGY_BLUE
+a1_ember03,170,114,4	duplicate(ColdVent)	Cold Vent#cv16	4_ENERGY_BLUE
 
 // Where the breath shows, between the vents.
-a1_ember03,67,128,0	script	#efire0	HIDDEN_NPC,{
+a1_ember03,84,57,0	script	#efire0	HIDDEN_NPC,{
 	end;
 }
-a1_ember03,69,71,0	duplicate(#efire0)	#efire1	HIDDEN_NPC
-a1_ember03,73,187,0	duplicate(#efire0)	#efire2	HIDDEN_NPC
-a1_ember03,104,199,0	duplicate(#efire0)	#efire3	HIDDEN_NPC
-a1_ember03,117,114,0	duplicate(#efire0)	#efire4	HIDDEN_NPC
-a1_ember03,127,193,0	duplicate(#efire0)	#efire5	HIDDEN_NPC
-a1_ember03,129,67,0	duplicate(#efire0)	#efire6	HIDDEN_NPC
-a1_ember03,130,141,0	duplicate(#efire0)	#efire7	HIDDEN_NPC
-a1_ember03,177,170,0	duplicate(#efire0)	#efire8	HIDDEN_NPC
-a1_ember03,184,191,0	duplicate(#efire0)	#efire9	HIDDEN_NPC
-a1_ember03,192,66,0	duplicate(#efire0)	#efire10	HIDDEN_NPC
-a1_ember03,202,154,0	duplicate(#efire0)	#efire11	HIDDEN_NPC
-a1_ember03,206,125,0	duplicate(#efire0)	#efire12	HIDDEN_NPC
-a1_ember03,240,67,0	duplicate(#efire0)	#efire13	HIDDEN_NPC
-a1_ember03,69,88,0	duplicate(#efire0)	#efire14	HIDDEN_NPC
-a1_ember03,70,204,0	duplicate(#efire0)	#efire15	HIDDEN_NPC
-a1_ember03,86,74,0	duplicate(#efire0)	#efire16	HIDDEN_NPC
-a1_ember03,144,186,0	duplicate(#efire0)	#efire17	HIDDEN_NPC
-a1_ember03,126,97,0	duplicate(#efire0)	#efire18	HIDDEN_NPC
-a1_ember03,209,65,0	duplicate(#efire0)	#efire19	HIDDEN_NPC
-a1_ember03,71,148,0	duplicate(#efire0)	#efire20	HIDDEN_NPC
-a1_ember03,72,111,0	duplicate(#efire0)	#efire21	HIDDEN_NPC
-a1_ember03,214,177,0	duplicate(#efire0)	#efire22	HIDDEN_NPC
-a1_ember03,199,212,0	duplicate(#efire0)	#efire23	HIDDEN_NPC
-a1_ember03,197,83,0	duplicate(#efire0)	#efire24	HIDDEN_NPC
-a1_ember03,149,144,0	duplicate(#efire0)	#efire25	HIDDEN_NPC
+a1_ember03,59,82,0	duplicate(#efire0)	#efire1	HIDDEN_NPC
+a1_ember03,45,115,0	duplicate(#efire0)	#efire2	HIDDEN_NPC
+a1_ember03,44,130,0	duplicate(#efire0)	#efire3	HIDDEN_NPC
+a1_ember03,47,154,0	duplicate(#efire0)	#efire4	HIDDEN_NPC
+a1_ember03,64,185,0	duplicate(#efire0)	#efire5	HIDDEN_NPC
+a1_ember03,87,204,0	duplicate(#efire0)	#efire6	HIDDEN_NPC
+a1_ember03,118,215,0	duplicate(#efire0)	#efire7	HIDDEN_NPC
+a1_ember03,157,212,0	duplicate(#efire0)	#efire8	HIDDEN_NPC
+a1_ember03,181,200,0	duplicate(#efire0)	#efire9	HIDDEN_NPC
+a1_ember03,204,173,0	duplicate(#efire0)	#efire10	HIDDEN_NPC
+a1_ember03,215,142,0	duplicate(#efire0)	#efire11	HIDDEN_NPC
+a1_ember03,213,109,0	duplicate(#efire0)	#efire12	HIDDEN_NPC
+a1_ember03,201,82,0	duplicate(#efire0)	#efire13	HIDDEN_NPC
+a1_ember03,185,64,0	duplicate(#efire0)	#efire14	HIDDEN_NPC
+a1_ember03,168,53,0	duplicate(#efire0)	#efire15	HIDDEN_NPC
+a1_ember03,84,101,0	duplicate(#efire0)	#efire16	HIDDEN_NPC
+a1_ember03,76,124,0	duplicate(#efire0)	#efire17	HIDDEN_NPC
+a1_ember03,91,168,0	duplicate(#efire0)	#efire18	HIDDEN_NPC
+a1_ember03,121,183,0	duplicate(#efire0)	#efire19	HIDDEN_NPC
+a1_ember03,169,168,0	duplicate(#efire0)	#efire20	HIDDEN_NPC
+a1_ember03,184,132,0	duplicate(#efire0)	#efire21	HIDDEN_NPC
+a1_ember03,173,97,0	duplicate(#efire0)	#efire22	HIDDEN_NPC
+a1_ember03,36,133,0	duplicate(#efire0)	#efire23	HIDDEN_NPC
+a1_ember03,165,217,0	duplicate(#efire0)	#efire24	HIDDEN_NPC
+a1_ember03,206,75,0	duplicate(#efire0)	#efire25	HIDDEN_NPC
 
 //===== Finishing Brandr =====================================
 // Brandr, one of the Einherjar who fell with the forge, woke before she finished him and kept his wits. Five tasks for
@@ -759,7 +754,7 @@ a1_ember03,149,144,0	duplicate(#efire0)	#efire25	HIDDEN_NPC
 // Once (91110, A1Weld once a weld of three or more is beaten), Tempered (91111, A1Temper once the plate's been carried
 // by the walking fire for 40 seconds), The Fourth on the Rack (91112, A1Marks has a bit for each mark read) and What
 // the Fire Was For (91113, the Heartfire). A1Brandr is 1 if he stays in the crater and 2 if he goes.
-a1_ember01,57,345,6	script	Brandr the Unfinished	4_M_KNIGHT_SILVER,{
+a1_ember01,54,282,6	script	Brandr the Unfinished	4_M_KNIGHT_SILVER,{
 	mes "[Brandr the Unfinished]";
 	if (checkquest(90404) != 2) {
 		mes "Turn back. The heat here would cook you where you stand.";
@@ -884,7 +879,7 @@ OnInit:
 		"The marks are in Forgefall Crater, in the cold vents. Blue lights. Read all four. And when the bellows draw " +
 			"in, be in a vent already.",
 		"Feed the three furnace mouths in Forgefall Crater, 10 " + getitemname(60178) + " each. That wakes it. I'll " +
-			"go ahead to the last chamber and find somewhere heroic to stand.";
+			"go ahead to the middle and find somewhere heroic to stand.";
 	setarray .Done$, "There. Whole at last, or as whole as I'll ever be. Take this, from what the forge dropped " +
 		"around me.",
 		"Look at that. You can still see the seams. That's going on the inside.",
@@ -911,8 +906,8 @@ OnPCLoadMapEvent:
 	end;
 }
 
-// In the last chamber, for those on What the Fire Was For, and for good for those who have him stay.
-a1_ember03,206,44,6	script	Brandr#heart	4_M_KNIGHT_SILVER,{
+// In the Heartfire's chamber, for those on What the Fire Was For, and for good for those who have him stay.
+a1_ember03,136,111,6	script	Brandr#heart	4_M_KNIGHT_SILVER,{
 	mes "[Brandr]";
 	if (checkquest(91113) == 2) {
 		if (A1Brandr == 1)
@@ -985,7 +980,7 @@ OnInit:
 //===== Roots of Fire ========================================
 // Emberfall Hollow, for characters who have beaten the Valkyrie Queen: Scout Eir, Ylva's partner, wants the Blazeroots
 // burned out with the hollow's own fire (91020, A1Roots counts the Charred ones beaten).
-a1_ember02,370,206,6	script	Scout Eir	4_F_JOB_HUNTER,{
+a1_ember02,368,212,6	script	Scout Eir	4_F_JOB_HUNTER,{
 	mes "[Scout Eir]";
 	if (checkquest(90404) != 2) {
 		mes "Ylva sent you? Then she should have told you to wait. This hollow isn't for you yet.";

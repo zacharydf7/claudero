@@ -841,7 +841,7 @@ QuestInfoList[91112] = {
 QuestInfoList[91113] = {
 	Title = "Finishing Brandr: What the Fire Was For",
 	Description = {
-		"Feed the three furnace mouths in Forgefall Crater 10 Forge Heartcoal each to wake the Heartfire, and beat it. Brandr is waiting in the last chamber."
+		"Feed the three furnace mouths in Forgefall Crater 10 Forge Heartcoal each to wake the Heartfire, and beat it. Brandr is waiting just south of it, in the middle of the crater."
 	},
 	Summary = "Forgefall Crater"
 }

@@ -14,18 +14,18 @@ that many times as likely, and you get an extra Smoldering Hide or Slag Chitin f
 fast, or gather them on purpose and see how big a one you can beat. Leave it alone for a minute and it falls apart.
 
 - **Everywhere:** Ember Boars and Cinderwasps.
-- **The slag in the southeast:** Slagback Beetles.
+- **The slag in the south:** Slagback Beetles.
 - **The woods in the north:** Scorched Apes.
 - **The middle of the road:** Unfinished Einherjar.
 - **The meadow in the west:** Molten Hares. They may vanish once they're hurt.
 
-**The Slag Tusker and the Emberweaver** come to the middle of the road together, 25 minutes after they were last beaten.
-The first one down to a quarter of its HP melts down and can't be hurt. After 20 seconds it's back with half its HP,
-unless you've got the other one down to a quarter by then. So wear them down evenly.
+**The Slag Tusker and the Emberweaver** come to the clearing in the northeast together, 25 minutes after they were last
+beaten. The first one down to a quarter of its HP melts down and can't be hurt. After 20 seconds it's back with half its
+HP, unless you've got the other one down to a quarter by then. So wear them down evenly.
 
 ## Emberfall Hollow
 
-A fire walks around the hollow, the same way every time, in about 13 minutes. Stand in it and you lose 4% of your HP a
+A fire walks around the hollow, the same way every time, in about 11 minutes. Stand in it and you lose 4% of your HP a
 second. Walk behind it, and whatever it has just passed is Charred for a minute: it takes 30% more damage and drops 20%
 more.
 
@@ -40,18 +40,22 @@ more.
 
 Finish Scout Ylva's quest Where the Fire Fell to open the way down, a cleft in the hollow's southwest roots.
 
+Two rings of tunnel run around the forge's heart. The way in leads to the outer ring, and three cracks lead from there
+to the inner one. The door to the heart is on the inner ring's south side. Neither ring goes all the way around, so go
+north from the way in.
+
 The forge still breathes. Every 90 seconds the bellows draw in, and 8 seconds later fire fills the tunnels. It takes 20%
 of your HP, and 25% from every monster in a fight, except the bosses. The cold vents, the blue lights along the tunnels,
-are safe, and so are the way in and the last chamber. They're safe for monsters too, so fight out in the tunnel near a
+are safe, and so are the way in and the heart. They're safe for monsters too, so fight out in the tunnel near a
 vent, and step over to it when the bellows draw in.
 
 - **Everywhere:** Unfinished Einherjar and Unfinished Archers.
-- **The caves by the way in:** Cinderwasps.
-- **The northwest:** Coal Roaches.
+- **The outer ring by the way in:** Cinderwasps.
+- **The north and east of the outer ring:** Coal Roaches.
 
-**The Ashwing** has the hall in the north. It drains blood, and it's back after 10 minutes.
+**The Ashwing** has the northeast of the outer ring. It drains blood, and it's back after 10 minutes.
 
-**The Heartfire** sleeps in the last chamber, and nothing hurts it there. Feed each of the three furnace mouths 10 Forge
+**The Heartfire** sleeps in the middle, and nothing hurts it there. Feed each of the three furnace mouths 10 Forge
 Heartcoal and it wakes up. Anyone can feed them. You have 30 minutes before it falls asleep again. Once beaten, it's
 back in 30 minutes, asleep.
 

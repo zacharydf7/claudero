@@ -166,7 +166,7 @@ function	script	F_PiecesLeft	{
 	case 91021:	// Where the Fire Fell
 		.@bits = A1Slag;
 		setarray .@at$, "the middle of Emberfall Road", "the north-east of Emberfall Hollow",
-			"the middle of Emberfall Hollow";
+			"the north of Emberfall Hollow";
 		break;
 	case 92017:	// The Sun Road's towers
 		.@bits = A2Towers;

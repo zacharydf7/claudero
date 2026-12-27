@@ -137,6 +137,7 @@ def render():
         if Path(path).name in DATA_TABLES:
             continue
         text = (ROOT / path).read_text(encoding='utf-8', errors='replace')
+        text = re.sub(r'setarray \.Path, [^;]+;', '', text)  # the walking fire's cells, packed like item IDs
         tag = Path(path).stem if Path(path).stem in prefixes else NORMAL
         own = {int(n) for n in NUMBER.findall(text) if int(n) >= CUSTOM_ITEMS}
         for found in {int(n) for n in GIVES.findall(text)} | own:

@@ -498,5 +498,5 @@ OnInit:
 }
 
 a2_glass01,165,253,4	duplicate(GlassSeal)	Glass Seal#0	4_ENERGY_BLUE
-a2_glass02,315,106,4	duplicate(GlassSeal)	Glass Seal#1	4_ENERGY_BLUE
+a2_glass02,315,105,4	duplicate(GlassSeal)	Glass Seal#1	4_ENERGY_BLUE
 a2_glass02,115,315,4	duplicate(GlassSeal)	Glass Seal#2	4_ENERGY_BLUE

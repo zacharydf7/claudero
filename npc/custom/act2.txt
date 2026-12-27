@@ -384,23 +384,23 @@ a2_dun04,149,232,8,4	boss_monster	Sun King	31006,1,1200000
 // the far south-east. The Glasshide Mammoth, which strikes the ground and calls Glassback Crawlers, comes back after 10
 // minutes. Glassmaw only comes up while the light ends on its lair (glassfall.txt, with everything else that happens in
 // the Glassfall, #215).
-a2_glass01,0,0	monster	Glassback Crawler	31505,46
-a2_glass01,0,0	monster	Shardaxe Kobold	31507,40
-a2_glass01,66,131,8,8	monster	Glassfire Salamander	31506,6,6000,12000
-a2_glass01,86,95,9,9	monster	Glassfire Salamander	31506,6,6000,12000
-a2_glass01,165,82,8,8	monster	Glassfire Salamander	31506,6,6000,12000
-a2_glass01,160,112,6,6	monster	Glassfire Salamander	31506,5,6000,12000
-a2_glass01,290,90,9,9	monster	Glassfire Salamander	31506,6,6000,12000
-a2_glass01,311,115,8,8	monster	Glassfire Salamander	31506,6,6000,12000
-a2_glass01,212,212,9,9	monster	Prism Moth	31508,6,6000,12000
-a2_glass01,212,235,8,8	monster	Prism Moth	31508,5,6000,12000
-a2_glass01,280,272,9,9	monster	Prism Moth	31508,6,6000,12000
-a2_glass01,312,243,9,9	monster	Prism Moth	31508,6,6000,12000
-a2_glass01,60,210,9,9	monster	Prism Moth	31508,6,6000,12000
+a2_glass01,0,0	monster	Glassback Crawler	31505,64
+a2_glass01,0,0	monster	Shardaxe Kobold	31507,56
+a2_glass01,66,131,8,8	monster	Glassfire Salamander	31506,8,6000,12000
+a2_glass01,86,95,9,9	monster	Glassfire Salamander	31506,8,6000,12000
+a2_glass01,165,82,8,8	monster	Glassfire Salamander	31506,8,6000,12000
+a2_glass01,160,112,6,6	monster	Glassfire Salamander	31506,8,6000,12000
+a2_glass01,290,90,9,9	monster	Glassfire Salamander	31506,8,6000,12000
+a2_glass01,311,115,8,8	monster	Glassfire Salamander	31506,8,6000,12000
+a2_glass01,212,212,9,9	monster	Prism Moth	31508,8,6000,12000
+a2_glass01,212,235,8,8	monster	Prism Moth	31508,8,6000,12000
+a2_glass01,280,272,9,9	monster	Prism Moth	31508,8,6000,12000
+a2_glass01,312,243,9,9	monster	Prism Moth	31508,8,6000,12000
+a2_glass01,60,210,9,9	monster	Prism Moth	31508,8,6000,12000
 a2_glass01,322,212,8,8	monster	Mirage Caller	31509,7,7000,15000
-a2_glass01,235,200,8,8	monster	Mirage Caller	31509,5,7000,15000
-a2_glass01,165,215,8,8	monster	Mirage Caller	31509,5,7000,15000
-a2_glass01,80,172,8,8	monster	Mirage Caller	31509,6,7000,15000
+a2_glass01,235,200,8,8	monster	Mirage Caller	31509,7,7000,15000
+a2_glass01,165,215,8,8	monster	Mirage Caller	31509,7,7000,15000
+a2_glass01,80,172,8,8	monster	Mirage Caller	31509,7,7000,15000
 a2_glass01,275,62,9,9	monster	Sunfire Scarab	31515,4,20000,40000
 a2_glass01,340,96,7,7	monster	Sunfire Scarab	31515,4,20000,40000
 a2_glass01,330,132,7,7	monster	Sunfire Scarab	31515,4,20000,40000
@@ -413,21 +413,21 @@ a2_glass01,300,100,3,3	boss_monster	Glassmaw	31517,1,1350000,450000
 // which may be gone before they can be finished, to the walled basin in the south. Old Stormfang, which calls Shardmane
 // Wolves and draws the lightning, comes back after 10 minutes. The Glasstorm Serpent waits under the basin until enough
 // spires have been shattered.
-a2_glass02,0,0	monster	Shardmane Wolf	31510,42
-a2_glass02,0,0	monster	Whirling Shard	31514,40
+a2_glass02,0,0	monster	Shardmane Wolf	31510,52
+a2_glass02,0,0	monster	Whirling Shard	31514,48
 a2_glass02,250,335,10,10	monster	Shardwing Gargoyle	31512,7,6000,12000
-a2_glass02,165,325,9,9	monster	Shardwing Gargoyle	31512,6,6000,12000
-a2_glass02,72,316,9,9	monster	Shardwing Gargoyle	31512,6,6000,12000
-a2_glass02,100,326,8,8	monster	Shardwing Gargoyle	31512,6,6000,12000
-a2_glass02,262,312,9,9	monster	Shardwing Gargoyle	31512,6,6000,12000
-a2_glass02,239,168,9,9	monster	Glass Wanderer	31513,8,7000,15000
-a2_glass02,180,172,8,8	monster	Glass Wanderer	31513,8,7000,15000
-a2_glass02,130,172,9,9	monster	Glass Wanderer	31513,7,7000,15000
-a2_glass02,128,125,9,9	monster	Glass Wanderer	31513,8,7000,15000
-a2_glass02,172,220,10,10	monster	Tempest Eye	31511,6,7000,15000
+a2_glass02,165,325,9,9	monster	Shardwing Gargoyle	31512,7,6000,12000
+a2_glass02,72,316,9,9	monster	Shardwing Gargoyle	31512,7,6000,12000
+a2_glass02,100,326,8,8	monster	Shardwing Gargoyle	31512,7,6000,12000
+a2_glass02,262,312,9,9	monster	Shardwing Gargoyle	31512,7,6000,12000
+a2_glass02,239,168,9,9	monster	Glass Wanderer	31513,9,7000,15000
+a2_glass02,180,172,8,8	monster	Glass Wanderer	31513,9,7000,15000
+a2_glass02,130,172,9,9	monster	Glass Wanderer	31513,9,7000,15000
+a2_glass02,128,125,9,9	monster	Glass Wanderer	31513,9,7000,15000
+a2_glass02,172,220,10,10	monster	Tempest Eye	31511,7,7000,15000
 a2_glass02,331,250,10,10	monster	Tempest Eye	31511,7,7000,15000
-a2_glass02,350,268,9,9	monster	Tempest Eye	31511,6,7000,15000
-a2_glass02,72,225,10,10	monster	Tempest Eye	31511,6,7000,15000
+a2_glass02,350,268,9,9	monster	Tempest Eye	31511,7,7000,15000
+a2_glass02,72,225,10,10	monster	Tempest Eye	31511,7,7000,15000
 a2_glass02,188,122,9,9	monster	Squall Wisp	31518,6,20000,40000
 a2_glass02,188,96,8,8	monster	Squall Wisp	31518,6,20000,40000
 a2_glass02,0,0	boss_monster	Old Stormfang	31519,1,600000
@@ -438,8 +438,8 @@ a2_glass02,188,110,3,3	boss_monster	Glasstorm Serpent	31520,1,1350000,450000
 // keep to the west, and Obsidian Sentinels stand around the three slabs of black glass. The Sealed King casts Meteor
 // Storm after a long warning, calls Woken Legionnaires when he's hurt, and gets up from his chamber in the north-east
 // to walk the maze.
-a2_sealed,0,0	monster	Woken Legionnaire	31521,42
-a2_sealed,0,0	monster	Glass-Bound Mummy	31522,38
+a2_sealed,0,0	monster	Woken Legionnaire	31521,56
+a2_sealed,0,0	monster	Glass-Bound Mummy	31522,52
 a2_sealed,38,122,5,5	monster	Tomb Seer	31523,5,7000,15000
 a2_sealed,52,108,5,5	monster	Tomb Seer	31523,5,7000,15000
 a2_sealed,24,150,5,5	monster	Tomb Seer	31523,5,7000,15000

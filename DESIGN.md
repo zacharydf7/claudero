@@ -838,7 +838,7 @@ to the next, so a new player always knows where to go and never has to look up a
   after the first ($@Weld<unit>, F_EmberKill). The spawned monsters that went into it are sent home at full HP, so the
   map never empties. The Slag Tusker, a boss now, and the Emberweaver (the Ember Matron until #214) spawn as a pair
   every 25 minutes, and the first one down to 25% HP melts down for 20 seconds and is back at 50% unless the other is
-  down too. In the hollow, twelve flames walk a loop of the map in about 13 minutes (EmberFire, .Path). They burn
+  down too. In the hollow, twelve flames walk a loop of the map in about 11 minutes (EmberFire, .Path). They burn
   whoever stands in them, and leave what they pass Charred for a minute (30% more damage taken, 20% more drops). The
   Kindled Queen follows them. In the crater, the bellows (EmberCrater) breathe fire down the tunnels every 90 seconds,
   after 8 seconds' warning: 20% of a player's Max HP and 25% of a monster's in a fight, except by the 17 cold vents, by
@@ -1043,14 +1043,12 @@ to the next, so a new player always knows where to go and never has to look up a
   the calculator picks for it, and most tie a second fourth-class skill to that one, which nothing in Tier 5 or 6 does. A
   skill they cast costs no AP and needs no status or weapon (uniquecast). Twenty of the Unmade's normal monsters carry
   one each, and each of its bosses has one of its own.
-- Every act map but the camps, the fields and dungeon floors of Acts 1 to 5 and Gloamhaven Manor is a
-  clone of an official map with its own name, monsters and NPCs, so official content stays where it was and can be
-  replaced piece by piece. deploy/maps.py builds the clones on the server and in the client. Emberfall Road and Hollow,
-  Glassrain Flats, Glasstorm Wastes, Rotmire Mangrove, Stormtide Coast, the Wakeful Heath, the Burdened Fields and the
-  Listening Shore still stand on the official ground that Greenwood Road, Spore Hollow, Sunscorch Flats, Windswept
-  Wastes, the Deep Jungle, Wreckers' Coast, Gallows Heath, the Weeping Fields and the Nameless Shore had before their own
-  maps, as do the Waystone maps named after Act 4's and Act 5's areas. The Sealed Tomb, the Coral Sanctum and the Pale Crypt are
-  clones too.
+- Every act map but the camps, the fields and dungeon floors of Acts 1 to 5, Emberfall, the Glassfall and Gloamhaven
+  Manor is a clone of an official map with its own name, monsters and NPCs, so official content stays where it was and can
+  be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client. Rotmire Mangrove,
+  Stormtide Coast, the Wakeful Heath, the Burdened Fields and the Listening Shore still stand on the official ground that
+  the Deep Jungle, Wreckers' Coast, Gallows Heath, the Weeping Fields and the Nameless Shore had before their own maps, as
+  do the Waystone maps named after Act 4's and Act 5's areas. The Coral Sanctum and the Pale Crypt are clones too.
 - Each area shows its name and recommended power when a player walks in.
 - Gravestones (#180, npc/custom/tombs.txt): a rare monster or field boss leaves a gravestone where it fell until it
   respawns, showing who killed it, when, and how long until it returns. For a cost in its own map's materials (Kafra

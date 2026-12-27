@@ -1335,6 +1335,6 @@ OnInit:
 	end;
 }
 
-a1_ember01,150,200,4	duplicate(CoolingSlag)	Cooling Slag#0	4_ENERGY_RED
-a1_ember02,250,250,4	duplicate(CoolingSlag)	Cooling Slag#1	4_ENERGY_RED
-a1_ember02,190,170,4	duplicate(CoolingSlag)	Cooling Slag#2	4_ENERGY_RED
+a1_ember01,152,190,4	duplicate(CoolingSlag)	Cooling Slag#0	4_ENERGY_RED
+a1_ember02,274,267,4	duplicate(CoolingSlag)	Cooling Slag#1	4_ENERGY_RED
+a1_ember02,176,262,4	duplicate(CoolingSlag)	Cooling Slag#2	4_ENERGY_RED

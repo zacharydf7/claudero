@@ -9,7 +9,7 @@ from test_skyfall import reachable
 
 CUSTOM = Path(__file__).resolve().parents[1] / 'npc/custom'
 SCRIPTS = '\n'.join(path.read_text(encoding='utf-8') for path in sorted(CUSTOM.rglob('*.txt')))
-OURS = (r'a1_(?:fild0\d|dun0\d|den)|a2_(?:fild0[1-8]|crypt|hive0\d|dun0\d)|'
+OURS = (r'a1_(?:(?:fild|dun|ember)0\d|den)|a2_(?:fild0[1-8]|crypt|(?:hive|dun|glass)0\d|sealed)|'
         r'a3_(?:(?:fild|root|dun)0\d|cove|isle|lib|nest|wreck)|a4_(?:(?:fild|abbey|dun|fire)0\d|shore)|'
         r'a5_(?:(?:fild|wyrm|ice|tem|dun)0\d|forge)')
 WAYPOINTS = {name: waypoint for name, _, _, waypoint in act_areas() if re.fullmatch(OURS, name)}
@@ -22,7 +22,8 @@ SPOTS = {'a1_fild01': ('greenwood', ['.Sign']), 'a1_fild02': ('spore_hollow', ['
          'a1_fild07': ('adderstone', ['$@GulchWarm', '$@GulchFire']),
          'a1_fild08': ('mirefen', ['.Drum', '.Route', '.Ambush']),
          'a1_dun03': ('moonlit_hollows', ['.Route']), 'a1_dun04': ('moonlit_hollows', ['.Lantern']),
-         'a2_fild01': ('sunscorch', ['.Glint']), 'a2_hive02': ('burrow', ['.Water']),
+         'a1_ember01': ('emberfall', ['.Home']),
+         'a2_fild01': ('sunscorch', ['.Glint']), 'a2_hive02': ('burrow', ['.Water']), 'a2_glass01': ('glassfall', ['.']),
          'a3_root01': ('rootdeep', ['$@RootHole', '$@RootFree']), 'a3_root02': ('rootdeep', ['.Vein']),
          'a3_nest': ('grotto', ['$@Captive', '$@Dig', '$@EggWalk', '.Egg', '.End', '.Mid', '.Mouth']),
          'a3_cove': ('cove', ['$@Rack', '.Home', '.Quiet']), 'a3_isle': ('drowned_isle', ['$@Aim', '.Lost']),
@@ -34,8 +35,9 @@ SPOTS = {'a1_fild01': ('greenwood', ['.Sign']), 'a1_fild02': ('spore_hollow', ['
 def places(script, name):
     """[(x, y)] of the arrays <name>X and <name>Y in one of npc/custom's files."""
     text = (CUSTOM / f'{script}.txt').read_text(encoding='utf-8')
-    xs, ys = ([int(n) for n in re.search(r'setarray %s,([\d,\s]+);' % re.escape(name + axis), text)[1].split(',')]
-              for axis in 'XY')
+    xs, ys = ([int(n) for part in re.findall(r'setarray %s(?:\[\d+\])?,([\d,\s]+);' % re.escape(name + axis), text)
+               for n in part.split(',')] for axis in 'XY')
+    assert xs, (script, name)
     return list(zip(xs, ys, strict=True))
 
 
@@ -52,7 +54,7 @@ class FieldsTests(unittest.TestCase):
     """These fields and dungeons stand on maps of our own, so nothing official vouches for their cells."""
 
     def test_field_spots_should_be_reachable_when_players_start_at_the_waypoint(self):
-        self.assertEqual(len(WAYPOINTS), 69)
+        self.assertEqual(len(WAYPOINTS), 75)
         for name, waypoint in WAYPOINTS.items():
             with self.subTest(name):
                 steps = reached(name, waypoint)
