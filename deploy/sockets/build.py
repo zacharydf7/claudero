@@ -1,6 +1,5 @@
-"""Writes socketed versions of the loot's armor and of uniques, set items and Masterworks. The Artificer's Socket Shard
-turns a piece into the next one, a slot at a time, and uniques and set items can also drop as one (F_RandomSlots in
-uniques.txt).
+"""Writes socketed versions of the gear players can get. The Artisan's Socket Shard turns a piece into the next one, a
+slot at a time, and uniques and set items can also drop as one (F_RandomSlots in uniques.txt).
 
 An item's slot count comes from its entry in the item database, so each extra slot needs an item of its own. For
 every armor base in loot.txt's .Bases, this keeps the official one-slot version where there is one (Cotton Shirt [1]
@@ -15,10 +14,16 @@ was copied from as its Original, so the engine counts it as the original for set
 original up through originalitem. Their item database entries and client entries are copied from the original's,
 between UNIQUE_DB_START and UNIQUE_DB_END and in tbl_custom.
 
+Every other weapon and piece of armor players can get (portal/src/obtainable.json) works the same way, between
+GEAR_DB_START and GEAR_DB_END. gear.txt lists them, and a piece's place in it numbers its copies from GEAR_COPY_FIRST
+(the first one's with 4 slots is 850004), so this only ever adds lines to it. Rerun this after deploy/obtainable/build.py
+when new gear can be had, and then deploy/obtainable/build.py again for the copies.
+
 deploy/uniques/build.py and deploy/masterwork/build.py run it, so a new or changed unique, set item or Masterwork gets
 its copies. Run it from anywhere after
 changing the bases or MAX_SLOTS: python deploy/sockets/build.py
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -34,6 +39,8 @@ EQUIP_DB = ROOT / 'db/re/item_db_equip.yml'
 ITEM_DB = ROOT / 'db/import/item_db.yml'
 ITEM_INFO = ROOT / 'client-patch/SystemEN/itemInfo_C.lua'
 SOCKETS = ROOT / 'npc/custom/sockets.txt'
+GEAR = ROOT / 'deploy/sockets/gear.txt'
+OBTAINABLE = ROOT / 'portal/src/obtainable.json'
 FIRST_ID = 65001
 DB_START = '\n  # Socketed armor: '
 DB_END = '\n  # End of socketed armor.\n'
@@ -47,10 +54,19 @@ UNIQUE_DB_START = '\n  # Socketed uniques: '
 UNIQUE_DB_END = '\n  # End of socketed uniques.\n'
 UNIQUE_INFO_START = '\t-- Socketed uniques and set items, written by deploy/sockets/build.py.\r\n'
 UNIQUE_INFO_END = '\t-- End of socketed uniques and set items.\r\n'
+# A copy of gear.txt's nth piece, from 0, is GEAR_COPY_FIRST + 10 * n + slots, in another range the client leaves free.
+GEAR_COPY_FIRST = 850000
+GEAR_DB_START = '\n  # Socketed gear: '
+GEAR_DB_END = '\n  # End of socketed gear.\n'
+GEAR_INFO_START = '\t-- Socketed gear, written by deploy/sockets/build.py.\r\n'
+GEAR_INFO_END = '\t-- End of socketed gear.\r\n'
 # The most slots a piece can reach, by where it's worn. Body armor and shields take the most cards, like Diablo 2's.
 MAX_SLOTS = {'Armor': 3, 'Left_Hand': 3, 'Head_Top': 2, 'Head_Mid': 2, 'Head_Low': 2, 'Garment': 2, 'Shoes': 2,
              'Both_Accessory': 2, 'Left_Accessory': 2, 'Right_Accessory': 2}
 MAX_WEAPON_SLOTS = 4
+# Gear the Socket Shard leaves alone: Temporal Boots have a ladder of their own, which opens their slot and knows them
+# by their IDs (npc/custom/temporal_boots.txt), and a Master's Quiver is bound to its character (npc/custom/armory.txt).
+UNSOCKETED = {2499, *range(22000, 22012), 60208}
 
 
 def loot_bases():
@@ -66,9 +82,8 @@ def chains(equip):
         item = equip[base]
         if item['Type'] != 'Armor':
             continue
-        most = max(MAX_SLOTS[location] for location in item['Locations'])
         steps = []
-        for slots in range(item.get('Slots', 0) + 1, most + 1):
+        for slots in range(item.get('Slots', 0) + 1, most_slots(item) + 1):
             official = equip.get(base + 1)
             if slots == 1 and official and official['Name'] == item['Name'] and official.get('Slots') == 1:
                 steps.append((slots, base + 1, True))
@@ -86,12 +101,63 @@ def unique_chains(custom):
     for item_id, item in custom.items():
         if (item_id not in UNIQUES and item_id not in MASTERWORKS) or item['Type'] not in ('Weapon', 'Armor'):
             continue
-        most = MAX_WEAPON_SLOTS if item['Type'] == 'Weapon' else max(MAX_SLOTS[l] for l in item['Locations'])
         steps = [(slots, UNIQUE_COPY_FIRST + 10 * (item_id - UNIQUES.start) + slots, False)
-                 for slots in range(item.get('Slots', 0) + 1, most + 1)]
+                 for slots in range(item.get('Slots', 0) + 1, most_slots(item) + 1)]
         if steps:
             out.append((item_id, steps))
     return out
+
+
+def most_slots(item):
+    """The most card slots an item can have, or 0 if it isn't a weapon or armor, like a costume."""
+    kind = item.get('Type')   # db/import's changes to official items other than equipment have none
+    if kind == 'Weapon':
+        return MAX_WEAPON_SLOTS
+    return max((MAX_SLOTS.get(place, 0) for place in item.get('Locations', {})), default=0) if kind == 'Armor' else 0
+
+
+def all_items(equip, custom):
+    """{item ID: item}: the official equipment with db/import's changes, as the map server merges them, and our own."""
+    items = {}
+    for table in (equip, custom):
+        for item_id, item in table.items():
+            merged = items.setdefault(item_id, {})
+            for key, value in item.items():
+                merged[key] = {**merged.get(key, {}), **value} if isinstance(value, dict) else value
+    return items
+
+
+def read_items():
+    """The official equipment and db/import's items, each as {item ID: item}."""
+    loader = getattr(yaml, 'CSafeLoader', yaml.SafeLoader)
+    return [{item['Id']: item for item in yaml.load(path.read_text(encoding='utf-8'), loader)['Body']}
+            for path in (EQUIP_DB, ITEM_DB)]
+
+
+def listed_gear():
+    """gear.txt's items, in order."""
+    return [int(line) for line in GEAR.read_text(encoding='utf-8').split()]
+
+
+def new_gear(items, listed, others):
+    """The gear players can get that has room for more slots and is neither in <listed> nor in the chains <others>."""
+    hidden = set(json.loads(OBTAINABLE.read_text(encoding='utf-8'))['hidden']['items'])
+    skipped = UNSOCKETED | set(listed)
+    skipped |= {item_id for base, steps in others for item_id in [base] + [step[1] for step in steps]}
+
+    def fits(item_id, item):
+        return (item_id not in skipped and item_id not in hidden and 'Original' not in item
+                and item.get('Slots', 0) < most_slots(item)
+                # Waystones are accessories nobody can wear.
+                and item.get('Jobs') != {'All': False})
+    return sorted(item_id for item_id, item in items.items() if fits(item_id, item))
+
+
+def gear_chains(items, listed):
+    """[(item, [(slots, id, False)...])] for each piece in <listed>, its steps from one more slot than it has."""
+    return [(item_id, [(slots, GEAR_COPY_FIRST + 10 * n + slots, False)
+                       for slots in range(items[item_id].get('Slots', 0) + 1, most_slots(items[item_id]) + 1)])
+            for n, item_id in enumerate(listed)]
 
 
 class Literal(str):
@@ -138,6 +204,13 @@ def unique_db_block(custom, chains):
     return '\n'.join(out + copies(custom, chains, True)) + UNIQUE_DB_END
 
 
+def gear_db_block(items, chains):
+    out = ['', '  # Socketed gear: the other gear players can get with more slots, from the Socket Shard',
+           '  # (npc/custom/sockets.txt).',
+           '  # Written by deploy/sockets/build.py; their client entries are in tbl_custom in itemInfo_C.lua.']
+    return '\n'.join(out + copies(items, chains, True)) + GEAR_DB_END
+
+
 def client_entry(source, item_id):
     """Item <item_id>'s entry in the client item info <source>, from its ID to its closing brace, with \\n line ends."""
     entry = re.search(r'\n\t?\[%d\] = \{\r?\n.*?\r?\n\t\},' % item_id, source, re.S).group(0)
@@ -157,14 +230,16 @@ def entry_copies(entry, base, steps):
     return out
 
 
+def for_anyone(entry, item):
+    """The client entry <entry> without "Female Only" or "Male Only" if anyone can wear <item>. The translation says it
+    on some such gear, like the Wedding Veil."""
+    return entry if 'Gender' in item else re.sub(r'"Jobs:\^6666CC (?:Fe)?[Mm]ale Only",\s*"', '"Jobs:^6666CC ', entry)
+
+
 def item_info_block(official, built, equip):
     out = [INFO_START]
     for base, steps in built:
-        entry = client_entry(official, base)
-        if 'Gender' not in equip[base]:
-            # The translation says "Female Only" or "Male Only" on some gear anyone can wear, such as the Wedding Veil.
-            entry = re.sub(r'"Jobs:\^6666CC (?:Fe)?[Mm]ale Only",\s*"', '"Jobs:^6666CC ', entry)
-        out += entry_copies(entry, base, steps)
+        out += entry_copies(for_anyone(client_entry(official, base), equip[base]), base, steps)
     return ''.join(out) + INFO_END
 
 
@@ -173,6 +248,15 @@ def unique_info_block(info, chains):
     for base, steps in chains:
         out += entry_copies(client_entry(info, base), base, steps)
     return ''.join(out) + UNIQUE_INFO_END
+
+
+def gear_info_block(info, official, chains, items):
+    """The copies' client entries, from ours in <info> or else the translation's."""
+    out = [GEAR_INFO_START]
+    for base, steps in chains:
+        source = info if '\t[%d] = {' % base in info else official
+        out += entry_copies(for_anyone(client_entry(source, base), items[base]), base, steps)
+    return ''.join(out) + GEAR_INFO_END
 
 
 def sockets_script(built):
@@ -184,9 +268,7 @@ def sockets_script(built):
             previous = item_id
     lines = ['//===== Sockets ==============================================',
              '//= Written by deploy/sockets/build.py; change that, not this file. The Socket Shard (crafting.txt) turns a',
-             '//= piece of the loot\'s armor (loot.txt), a Masterwork, or a unique or set item, into the version with one',
-             '//= more slot:',
-             '//= .From[i] into .To[i].',
+             '//= piece of gear into the version with one more slot: .From[i] into .To[i].',
              '//============================================================',
              '',
              '-\tscript\tSockets\t-1,{',
@@ -199,8 +281,8 @@ def sockets_script(built):
     lines += ['\tfreeloop(1);', '\tfor (.@i = 0; .@i < getarraysize(.From); .@i++)', '\t\t.Next[.From[.@i]] = .To[.@i];',
               '\tend;', '}',
               '',
-              '// callfunc("F_NextSocket", <item>): the version of <item> with one more slot, or 0 if it has no room for',
-              '// another or isn\'t the loot\'s armor, a Masterwork, or a unique or set item.',
+              '// callfunc("F_NextSocket", <item>): the version of <item> with one more slot, or 0 if it can\'t take',
+              '// another.',
               'function\tscript\tF_NextSocket\t{',
               '\treturn getelementofarray(getvariableofnpc(.Next, "Sockets"), getarg(0));',
               '}', '']
@@ -221,29 +303,38 @@ def put_block(text, start, end, block, at):
 
 
 def main():
-    equip = {item['Id']: item for item in yaml.safe_load(EQUIP_DB.read_text(encoding='utf-8'))['Body']}
+    equip, custom = read_items()
     built = chains(equip)
     official = translation_files(ROOT / 'deploy/generated/translation')['SystemEN/LuaFiles514/itemInfo.lua']
 
     text = ITEM_DB.read_text(encoding='utf-8')
-    custom = {item['Id']: item for item in yaml.safe_load(text)['Body']}
     uniques = unique_chains(custom)
+    items = all_items(equip, custom)
+    listed = listed_gear()
+    listed += new_gear(items, listed, built + uniques)
+    GEAR.write_text(''.join('%d\n' % item_id for item_id in listed), encoding='utf-8', newline='\n')
+    gear = gear_chains(items, listed)
     text = put_block(text, DB_START, DB_END, item_db_block(equip, built), len(text.rstrip('\n')))
     text = put_block(text, UNIQUE_DB_START, UNIQUE_DB_END, unique_db_block(custom, uniques), len(text.rstrip('\n')))
+    text = put_block(text, GEAR_DB_START, GEAR_DB_END, gear_db_block(items, gear), len(text.rstrip('\n')))
     ITEM_DB.write_text(text, encoding='utf-8', newline='')
 
     info = ITEM_INFO.read_bytes().decode('cp949')
     end = info.index('}\r\n\r\n-- Table for Official Overrides')
-    info = put_block(info, INFO_START, INFO_END, item_info_block(official.decode('cp949', 'replace'), built, equip), end)
+    official = official.decode('cp949', 'replace')
+    info = put_block(info, INFO_START, INFO_END, item_info_block(official, built, equip), end)
     end = info.index('}\r\n\r\n-- Table for Official Overrides')
     info = put_block(info, UNIQUE_INFO_START, UNIQUE_INFO_END, unique_info_block(info, uniques), end)
+    end = info.index('}\r\n\r\n-- Table for Official Overrides')
+    info = put_block(info, GEAR_INFO_START, GEAR_INFO_END, gear_info_block(info, official, gear, items), end)
     ITEM_INFO.write_bytes(info.encode('cp949'))
 
-    SOCKETS.write_text(sockets_script(built + uniques), encoding='utf-8', newline='\n')
+    SOCKETS.write_text(sockets_script(built + uniques + gear), encoding='utf-8', newline='\n')
     new = sum(1 for _, steps in built for step in steps if not step[2])
     print('%d armor bases, %d socketed versions written (%d official ones used); %d uniques, set items and '
-          'Masterworks, %d socketed versions' % (len(built), new, sum(len(steps) for _, steps in built) - new, len(uniques),
-                                 sum(len(steps) for _, steps in uniques)))
+          'Masterworks, %d socketed versions; %d other pieces, %d socketed versions'
+          % (len(built), new, sum(len(steps) for _, steps in built) - new, len(uniques),
+             sum(len(steps) for _, steps in uniques), len(gear), sum(len(steps) for _, steps in gear)))
 
 
 if __name__ == '__main__':

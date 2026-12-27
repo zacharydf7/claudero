@@ -74,6 +74,10 @@ test("reviewGear_ShouldTierByPriceAndGiveEachBonusItsShardBest_WhenGivenLootGear
   assert.deepEqual(review.bonuses, [{ option: 3, value: 12, best: 25 }, { option: 999, value: 5, best: null }]);
 });
 
+test("reviewGear_ShouldRefuseTheSocketShard_WhenGivenForgedGear", () => {
+  assert.equal(reviewGear(DATA, DB, { ...STACK, cards: [0x00ff, 0, 0, 0] }).canSocket, false);
+});
+
 test("reviewGear_ShouldFollowTheCopyToItsOriginal_WhenGivenACorruptedSocketedUnique", () => {
   const review = reviewGear(DATA, DB, { ...STACK, itemId: 680012, refine: 4, options: [[3, 5], [246, 4]] });
   assert.deepEqual(review, { fixed: true, unique: true, tier: null, rolls: null,

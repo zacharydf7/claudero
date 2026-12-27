@@ -6101,6 +6101,15 @@ int16 pc_search_inventory( const map_session_data* sd, t_itemid nameid) {
 	return ( i < MAX_INVENTORY ) ? i : -1;
 }
 
+/// Custom: the index of the item or its copy with more card slots in the inventory, or -1 if it holds neither.
+int16 pc_search_original( const map_session_data& sd, t_itemid nameid ){
+	for( int16 i = 0; i < MAX_INVENTORY; i++ ){
+		if( sd.inventory_data[i] != nullptr && itemdb_original( sd.inventory_data[i] ) == nameid )
+			return i;
+	}
+	return -1;
+}
+
 /** Attempt to add a new item to player inventory
  * @param sd
  * @param item_data
@@ -6340,7 +6349,8 @@ constexpr int32 LOOT_UNIQUE_DUST = 20;
 
 /// The IDs of the custom gear (db/import/item_db.yml): uniques, set items, mythics, Masterworks, charms and the rest.
 /// None of it is other official gear, so @lootfilter only touches what loot.txt lists of it.
-constexpr std::pair<t_itemid, t_itemid> LOOT_CUSTOM_GEAR[] = { { 60000, 69999 }, { 680000, 690999 } };
+constexpr t_itemid LOOT_CUSTOM_GEAR_FIRST = 60000;
+constexpr t_itemid LOOT_CUSTOM_GEAR_LAST = 69999;
 /// The lowest shop price of tiers 2, 3 and 4, and the lowest equip level of tiers 5 and 6, as F_ItemTier
 /// (npc/custom/bonuses.txt) has them.
 constexpr uint32 LOOT_TIER_PRICES[] = { 5000, 20000, 45000 };
@@ -6383,7 +6393,7 @@ static int32 pc_loot_kind(const struct item& item)
 
 /**
  * Whether an item is official gear that npc/custom/loot.txt doesn't list: a weapon or armor, not a costume, outside
- * the custom gear's IDs (LOOT_CUSTOM_GEAR). A custom item with an official ID comes from scripts, never off the floor,
+ * the custom gear's IDs (LOOT_CUSTOM_GEAR_FIRST on). A custom item with an official ID comes from scripts, never off the floor,
  * unless a monster drops the official one.
  */
 static bool pc_loot_other(const struct item& item)
@@ -6392,8 +6402,8 @@ static bool pc_loot_other(const struct item& item)
 
 	if (data == nullptr || (data->type != IT_WEAPON && data->type != IT_ARMOR) || (data->equip & EQP_COSTUME))
 		return false;
-	return std::none_of(std::begin(LOOT_CUSTOM_GEAR), std::end(LOOT_CUSTOM_GEAR),
-		[&](const auto& range) { return item.nameid >= range.first && item.nameid <= range.second; });
+	const t_itemid id = itemdb_original(data);
+	return id < LOOT_CUSTOM_GEAR_FIRST || id > LOOT_CUSTOM_GEAR_LAST;
 }
 
 /**
@@ -8129,7 +8139,8 @@ bool pc_checkequip2( const map_session_data* sd, t_itemid nameid, int32 min, int
 		if(equip_bitmask[i]) {
 			int32 idx = sd->equip_index[i];
 
-			if (sd->inventory.u.items_inventory[idx].nameid == nameid)
+			// Custom: a copy with more card slots counts as the item itself.
+			if (idx >= 0 && sd->inventory_data[idx] != nullptr && itemdb_original(sd->inventory_data[idx]) == nameid)
 				return true;
 		}
 	}

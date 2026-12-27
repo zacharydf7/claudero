@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { slotCards, STAT_NAMES } from "./accountViews.ts";
+import { NOT_CARDS, slotCards, STAT_NAMES } from "./accountViews.ts";
 import type { GearStep } from "./calc/game.ts";
 import {
   firstStep, rankBonus, refineScale as scaleAt, refineScales, rolledScaleMax, stepScale, stepStats, UNIQUE_RANKS,
@@ -170,7 +170,7 @@ export function reviewGear(data: CraftingData, db: Database, stack: ItemStack, p
   return { fixed, unique: within(original, data.uniques), tier, rolls, bonuses, corruption,
     scale, rolledScale: refineScales(original)
       ? Math.min(scale, most === 100 ? 100 : Math.trunc(most * stepped / 100)) : 0,
-    rank, canSocket: data.socketable.includes(stack.itemId) };
+    rank, canSocket: data.socketable.includes(stack.itemId) && !NOT_CARDS.includes(stack.cards[0]) };
 }
 
 /** The percentage `rank` adds to an item's own bonuses. */

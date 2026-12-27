@@ -22,7 +22,7 @@ void SkillEmergencyCool::castendNoDamageId(block_list *src, block_list *target, 
 	int32 i = 0;
 
 	for (const auto& reqItem : req.eqItem) {
-		if (pc_search_inventory(sd, reqItem) != -1) {
+		if (pc_search_original(*sd, reqItem) != -1) {
 			break;
 		}
 		i++;

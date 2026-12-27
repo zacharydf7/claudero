@@ -29,6 +29,10 @@ class ObtainableTests(unittest.TestCase):
         # emberfall.txt's .Path holds cells as x * 1000 + y, and these are also the IDs of official items.
         self.assertLessEqual({312204, 312206, 313330}, self.HIDDEN_ITEMS)
 
+    def test_written_file_should_hide_items_nothing_gives_when_given_round_amounts_of_exp_and_zeny(self):
+        self.assertLessEqual({420000, 500000, 600000}, self.HIDDEN_ITEMS)
+        self.assertFalse({820000, 840000} & self.HIDDEN_ITEMS)   # monsters drop these two
+
     def test_written_file_should_show_this_servers_monsters_when_given_ones_only_scripts_spawn(self):
         # A Venture boss (Dreadmare) and a spawned one (Poring) show; Santa Poring, which nothing spawns here, doesn't.
         self.assertNotIn(31424, self.HIDDEN_MONSTERS)

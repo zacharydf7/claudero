@@ -182,8 +182,12 @@ tiers.
 
 ## The Socket Shard
 
-A Socket Shard opens another card slot in armor that monsters drop, in any Masterwork, or in any unique or set item: up
-to 4 in a weapon, 3 in body armor and shields, and 2 in anything else. The item keeps its refine, cards and bonuses.
+A Socket Shard opens another card slot in a piece of gear: up to 4 in a weapon, 3 in body armor and shields, and 2 in
+headgear, garments, shoes and accessories. The item keeps its refine, cards and bonuses.
+
+It doesn't work on shadow gear or the charms that go in the same slots, on the Master's Quiver, or on gear with its
+maker's name on it, such as a forged weapon. Temporal Boots get their slot from the
+[guide who opens Old Glast Heim](/guide/relics) instead.
 
 ## Essences
 

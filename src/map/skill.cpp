@@ -9300,7 +9300,7 @@ bool skill_check_condition_castbegin( map_session_data& sd, uint16 skill_id, uin
 				case NC_MAGNETICFIELD:
 				case NC_NEUTRALBARRIER:
 				case NC_STEALTHFIELD:
-					if (pc_search_inventory(&sd, reqeqit) == -1) {
+					if (pc_search_original(sd, reqeqit) == -1) {
 						count--;
 						if (!count) {
 							clif_skill_fail( sd, skill_id, USESKILL_FAIL_NEED_EQUIPMENT, 0, require.eqItem[0] );

@@ -48,6 +48,47 @@ class UniqueChainsTests(unittest.TestCase):
         self.assertEqual(sockets.unique_chains(custom), [])
 
 
+class MostSlotsTests(unittest.TestCase):
+    def test_most_slots_should_return_the_most_of_where_it_is_worn_when_given_headgear_or_weapon(self):
+        self.assertEqual(sockets.most_slots(item(1, 'Armor', 0, 'Head_Top', 'Head_Mid')), 2)
+        self.assertEqual(sockets.most_slots(item(1, 'Weapon', 0, 'Both_Hand')), 4)
+
+    def test_most_slots_should_return_none_when_given_costume_or_other_item(self):
+        self.assertEqual(sockets.most_slots(item(1, 'Armor', 0, 'Costume_Head_Top')), 0)
+        self.assertEqual(sockets.most_slots({'Id': 1, 'AegisName': 'Item_1'}), 0)
+
+
+class GearTests(unittest.TestCase):
+    def test_gear_chains_should_number_copies_by_place_in_list_when_given_gear(self):
+        items = {1123: item(1123, 'Weapon', 1), 2607: item(2607, 'Armor', 0, 'Both_Accessory')}
+
+        self.assertEqual(sockets.gear_chains(items, [2607, 1123]), [
+            (2607, [(1, 850001, False), (2, 850002, False)]),
+            (1123, [(2, 850012, False), (3, 850013, False), (4, 850014, False)])])
+
+    def test_all_items_should_merge_a_change_into_the_official_item_when_given_both(self):
+        items = sockets.all_items({1: {'Id': 1, 'Slots': 1, 'Jobs': {'Thief': True}}},
+                                  {1: {'Id': 1, 'Jobs': {'Mage': True}}})
+
+        self.assertEqual(items, {1: {'Id': 1, 'Slots': 1, 'Jobs': {'Thief': True, 'Mage': True}}})
+
+    def test_new_gear_should_leave_out_temporal_boots_and_bound_gear_when_given_them(self):
+        items = {22000: item(22000, 'Armor', 0, 'Shoes'), 60208: item(60208, 'Armor', 0, 'Both_Accessory'),
+                 2607: item(2607, 'Armor', 0, 'Both_Accessory')}
+
+        self.assertEqual(sockets.new_gear(items, [], []), [2607])
+
+    def test_item_db_should_have_every_copy_of_the_gear_players_can_get_when_called(self):
+        # deploy/sockets/build.py adds new gear to gear.txt and writes its copies.
+        equip, custom = sockets.read_items()
+        items, listed = sockets.all_items(equip, custom), sockets.listed_gear()
+
+        self.assertEqual(sockets.new_gear(items, listed, sockets.chains(equip) + sockets.unique_chains(custom)), [])
+        missing = [copy for base, steps in sockets.gear_chains(items, listed) for _, copy, _ in steps
+                   if custom.get(copy, {}).get('Original') != items[base]['AegisName']]
+        self.assertEqual(missing, [])
+
+
 class SocketsScriptTests(unittest.TestCase):
     def test_sockets_script_should_lead_each_piece_to_the_copy_with_one_more_slot_when_given_unique(self):
         uniques = sockets.unique_chains({61001: item(61001, 'Weapon', 2)})

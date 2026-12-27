@@ -77,7 +77,7 @@ function progressCard(progress: AccountProgress, database: Database, now: number
 // card0 values that mark an item whose card fields hold something other than cards: a forged weapon, a made item and
 // a pet egg (rAthena's CARD0_FORGE, CARD0_CREATE and CARD0_PET).
 const PET_EGG = 0x0100;
-const NOT_CARDS = [0x00ff, 0x00fe, PET_EGG];
+export const NOT_CARDS = [0x00ff, 0x00fe, PET_EGG];
 
 // Equipment slots in the equipment window's order, by rAthena's EQP_ bit.
 const SLOTS: [number, string][] = [

@@ -165,16 +165,18 @@ function	script	F_TradeFor	{
 }
 
 // F_WornWork <NPC>, <pieces>, <better pieces>, <material>, <cost>: an NPC's offer to turn a piece the attached player
-// is wearing into its better version, which keeps its refine and cards, inside its dialog. Returns 0 when none of
-// <pieces> is worn, 1 when it's done, 2 when it's done but the piece is in the bag, and -1 when nothing came of it.
+// is wearing into its better version, which keeps its refine, card slots and cards, inside its dialog. Returns 0 when
+// none of <pieces> is worn, 1 when it's done, 2 when it's done but the piece is in the bag, and -1 when nothing came of
+// it.
 function	script	F_WornWork	{
 	setarray .@slots, EQI_ARMOR, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R;
 	for (.@i = 0; .@i < getarraysize(.@slots); .@i++) {
-		.@k = inarray(getarg(1), getequipid(.@slots[.@i]));
+		.@worn = getequipid(.@slots[.@i]);
+		.@k = inarray(getarg(1), originalitem(.@worn));	// a piece with more card slots is a copy of it (sockets.txt)
 		if (.@k < 0)
 			continue;
 		.@pick[.@n] = .@slots[.@i];
-		.@from[.@n] = getelementofarray(getarg(1), .@k);
+		.@from[.@n] = .@worn;
 		.@into[.@n] = getelementofarray(getarg(2), .@k);
 		.@menu$ += getitemname(.@into[.@n]) + F_CraftMark(.@into[.@n]) + ":";
 		.@n++;
@@ -206,7 +208,7 @@ function	script	F_WornWork	{
 	}
 	F_Take(getarg(3), getarg(4));
 	#Crafted[.@into[.@c]] = true;
-	.@on = callfunc("F_SwapWorn", .@pick[.@c], .@into[.@c]);
+	.@on = callfunc("F_SwapWorn", .@pick[.@c], callfunc("F_WithSlots", .@into[.@c], getitemslots(.@from[.@c])));
 	specialeffect2 EF_REPAIRWEAPON;
 	return .@on ? 1 : 2;
 }

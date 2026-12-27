@@ -5,7 +5,7 @@
 //= Corruption Shard, like Path of Exile's Vaal Orb, is a last gamble that also works on uniques and set items:
 //= it writes a corruption (db/import/item_randomopt_db.yml, IDs 245 to 256) in the fifth option slot, which
 //= nothing else uses, and no shard changes a corrupted item again (F_Corrupt). The Socket Shard opens another card slot
-//= in the loot's armor and in uniques and set items (sockets.txt). Bonuses a shard adds or rerolls use the crafted
+//= in any gear with room for one (sockets.txt). Bonuses a shard adds or rerolls use the crafted
 //= range (F_BonusValue), which runs higher than the drop range. The Salvager, below, breaks gear into Shard Dust that
 //= buys shards, and the Shard Exchange trades four of a shard for one of the next kind up. The Fuser moves a bonus from
 //= a carried item into a worn one: over one of its rolled bonuses, or into the fusion slots an endgame unique has
@@ -354,15 +354,19 @@ L_Offer:
 		: "Done. Take a look.");
 	close;
 
-// The Socket Shard: the loot's armor, a Masterwork, or a unique or set item gets one more slot (sockets.txt), keeping
-// its refine, cards and bonuses.
+// The Socket Shard: a piece of gear gets one more slot (sockets.txt), keeping its refine, cards and bonuses.
 L_Socket:
 	.@next = callfunc("F_NextSocket", .@item);
 	if (!.@next) {
 		mes "[Artisan]";
-		mes "A " + getitemname(60008) + " opens a slot in armor that monsters drop, and in uniques and set items: up "
-			+ "to 4 in a weapon, 3 in body armor and shields and 2 in anything else. Your " + getequipname(.@slot)
-			+ " can't take another.";
+		mes "A " + getitemname(60008) + " opens card slots: up to 4 in a weapon, 3 in body armor and shields, and 2 in "
+			+ "headgear, garments, shoes and accessories. It won't work on your " + getequipname(.@slot) + ".";
+		close;
+	}
+	if (callfunc("F_Signed", .@slot)) {
+		mes "[Artisan]";
+		mes "Your " + getequipname(.@slot) + " has its maker's name on it. Cards don't fit in gear like that, so I won't "
+			+ "waste your shard.";
 		close;
 	}
 	if (F_Have(60008) < 1) {
@@ -732,6 +736,13 @@ function	script	F_OfferEnd	{
 	return "";
 }
 
+// callfunc("F_Signed", <slot>): whether the item worn at <slot> (an EQI_ constant) is forged or signed. Its maker's name
+// takes up its card slots, so no card fits in it.
+function	script	F_Signed	{
+	.@first = getequipcardid(getarg(0), 0);
+	return .@first == 254 || .@first == 255;
+}
+
 // callfunc("F_SocketApply", <slot>, <next>): takes a Socket Shard from the attached player's bag and then Kafra
 // storage (F_Take) and swaps the item worn at <slot> (an EQI_ constant) for <next>, its version with one more card slot
 // (F_NextSocket), with F_SwapWorn. Returns whether <next> went back on.
@@ -880,6 +891,8 @@ function	script	F_WebCraft	{
 		.@next = callfunc("F_NextSocket", .@item);
 		if (.@shard == 60008 && !.@next)
 			return "Your " + getitemname(.@item) + " can't take another card slot, so nothing was used.";
+		if (.@shard == 60008 && callfunc("F_Signed", .@slot))
+			return "Cards don't fit in gear with its maker's name on it, so nothing was used.";
 		// The engine can't count or take from a storage window that's open.
 		if (storagecountitem(.@shard) < 0)
 			return "Close your Kafra storage in the game, then try again.";

@@ -376,10 +376,11 @@ cards keep their official 10 zeny.
 - The Artisan also pulls cards out of worn gear for zeny, so a card can move on to better gear. Each card costs 5
   times the square of the player's level. A quick pull crumbles the cards 15% of the time; a safe pull costs four times as much and always works. It's a zeny sink.
 - The loot's armor has no slots, so the Socket Shard, like Path of Exile's Jeweller's Orb, opens one at a time at the
-  Artisan: up to 3 in body armor and shields and 2 in anything else, keeping the piece's refine, cards and
-  bonuses. Each slot count needs an item of its own, so deploy/sockets/build.py writes a copy of each armor base per
-  slot count, using the official one-slot item where there is one. The Socket Shard opens slots in uniques and set
-  items too (see Loot).
+  Artisan: up to 4 in a weapon, 3 in body armor and shields and 2 in anything else, keeping the piece's refine, cards and
+  bonuses. It works on nearly all the gear players can get (UNSOCKETED in deploy/sockets/build.py lists the exceptions),
+  but not on shadow gear or gear with its maker's name on it. Each slot count needs an item of its own, so
+  deploy/sockets/build.py writes a copy of each piece per slot count, using the official one-slot item for armor bases
+  where there is one. deploy/sockets/gear.txt numbers the copies of the gear that isn't loot, a unique or a set item.
 
 ## Power
 
