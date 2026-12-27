@@ -1140,7 +1140,7 @@ a3_fild05,200,185,4	script	Oyelaran#wc	4_M_DST_GRAND,{
 		mes "[Harbormaster Oyelaran]";
 		mes "I'd like to see it once. All four of them dark, at the ^0000FFsame time^000000, and only the true one " +
 			"left. They light one again as fast as I can put out the next, so it would have to be quick.";
-		mes "^0000FFThree minutes^000000, from the first to the last. The four are about six hundred steps, all the " +
+		mes "^0000FFThree minutes^000000, from the first to the last. The four are about four hundred steps, all the " +
 			"way around. Bring a Wet Blanket, or a friend.";
 		mes "^777777(" + callfunc("F_PowerLine", 63, 67, callfunc("F_MapPower", "a3_fild05", 63, 67)) + ")^000000";
 		next;

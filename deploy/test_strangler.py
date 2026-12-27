@@ -83,6 +83,12 @@ class WallTests(unittest.TestCase):
     def test_dead_ends_should_cut_off_no_crossing_when_the_choking_closes_them(self):
         self.assertEqual(around(range(len(PATHS), len(WALLS))), set(CROSSINGS))
 
+    def test_dead_ends_should_shut_a_clearing_off_when_the_choking_closes_them(self):
+        for wall in range(len(PATHS), len(WALLS)):
+            with self.subTest(wall):
+                left = walk_steps(MAP, CROSSINGS[0], set(WALLS[wall]))
+                self.assertLess(len(left), len(OPEN) - len(WALLS[wall]) - 100)
+
     def test_trails_should_run_from_crossing_to_crossing_when_given_every_path(self):
         self.assertEqual(len(TRAILS), len(PATHS))
         for (a, b), trail in zip(PATHS, TRAILS):

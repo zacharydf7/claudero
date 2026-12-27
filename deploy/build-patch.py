@@ -36,13 +36,11 @@ files_dir = output / "files"
 EXTERNAL_SETTINGS = "data/luafiles514/lua files/service_korea/ExternalSettings_kr.lub"
 QUESTS = "SystemEN/OngoingQuests.lub"
 ACHIEVEMENTS = "SystemEN/achievements.lub"
-# What goes in an archive of its own instead of patch.grf, each listed in deploy/client/DATA.INI: Act 1's fields, its
-# dungeons, the same for Act 2, and the camps with Gloamhaven Manor.
+# What goes in an archive of its own instead of patch.grf, each listed in deploy/client/DATA.INI.
 ARCHIVES = {
-    "act1.grf": re.compile(r"data/(a1_fild\d+\.(gat|gnd|rsw)|(texture|model)/fields/.+)"),
-    "act1dun.grf": re.compile(r"data/(a1_(den|dun\d+)\.(gat|gnd|rsw)|(texture|model)/act1dun/.+)"),
-    "act2.grf": re.compile(r"data/(a2_fild\d+\.(gat|gnd|rsw)|(texture|model)/act2/.+)"),
-    "act2dun.grf": re.compile(r"data/(a2_(crypt|(hive|dun)\d+)\.(gat|gnd|rsw)|(texture|model)/act2dun/.+)"),
+    "act1.grf": re.compile(r"data/(a1_(den|(fild|dun)\d+)\.(gat|gnd|rsw)|(texture|model)/(fields|act1dun)/.+)"),
+    "act2.grf": re.compile(r"data/(a2_(crypt|(fild|hive|dun)\d+)\.(gat|gnd|rsw)|(texture|model)/act2(dun)?/.+)"),
+    "act3.grf": re.compile(r"data/(a3_fild\d+\.(gat|gnd|rsw)|(texture|model)/act3/.+)"),
     "camps.grf": re.compile(r"data/((a\d_camp|a1_man\d[lr])\.(gat|gnd|rsw)|(texture|model)/(hubs|manor)/.+)"),
 }
 GENERATED = {"patch.grf", *ARCHIVES, "iro.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml",

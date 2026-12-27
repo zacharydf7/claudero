@@ -674,8 +674,8 @@ a3_fild07,35,268,5	script	Benno#sm	4_M_BARYO_OLD,{
 		questinfo_refresh;
 		mes "[Benno]";
 		mes "The ^0000FFpipe^000000: I'd sat down to smoke it on the island with the stone ring, right up in its northeast " +
-			"corner. The ^0000FFhat^000000: blew off the smallest island, in the south, and came down in the water just east " +
-			"of it.";
+			"corner. The ^0000FFhat^000000: blew off the island in the south, the one with the footbridge, and came down in the " +
+			"water just east of it.";
 		next;
 		mes "[Benno]";
 		mes "The ^0000FFboot^000000: on dry land, would you believe it. Southwest corner, on the trail, a little way east of " +

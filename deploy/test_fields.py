@@ -9,9 +9,9 @@ from test_skyfall import reachable
 
 CUSTOM = Path(__file__).resolve().parents[1] / 'npc/custom'
 SCRIPTS = '\n'.join(path.read_text(encoding='utf-8') for path in sorted(CUSTOM.rglob('*.txt')))
-OURS = r'a1_(?:fild|dun)0\d|a1_den|a2_fild0[1-8]|a2_crypt|a2_hive0\d|a2_dun0\d'
+OURS = r'a1_(?:fild|dun)0\d|a1_den|a2_fild0[1-8]|a2_crypt|a2_hive0\d|a2_dun0\d|a3_fild0\d'
 WAYPOINTS = {name: waypoint for name, _, _, waypoint in act_areas() if re.fullmatch(OURS, name)}
-NOWHERE = {(0, 0), (1, 1)}    # anywhere on the map, and where scripts keep the NPCs they move into place
+NOWHERE = {(0, 0), (1, 1), (2, 2)}    # anywhere on the map, and where scripts keep the NPCs they move into place
 LONGEST_WALK = 14  # what a monster walks around a corner (OFFICIAL_WALKPATH, src/map/unit.cpp)
 # The spots each area's own script keeps apart from the map's name
 SPOTS = {'a1_fild01': ('greenwood', ['.Sign']), 'a1_fild02': ('spore_hollow', ['.Swarm']),
@@ -44,12 +44,13 @@ class FieldsTests(unittest.TestCase):
     """These fields and dungeons stand on maps of our own, so nothing official vouches for their cells."""
 
     def test_field_spots_should_be_reachable_when_players_start_at_the_waypoint(self):
-        self.assertEqual(len(WAYPOINTS), 29)
+        self.assertEqual(len(WAYPOINTS), 36)
         for name, waypoint in WAYPOINTS.items():
             with self.subTest(name):
                 steps = reached(name, waypoint)
+                # F_MapPower takes the map's levels, not a spot.
                 spots = {(int(x), int(y)) for x, y in re.findall(
-                    rf'\b{name}"?, ?(\d+), ?(\d+)(?!,\d+,\d+\t(?:boss_)?monster|\d)', SCRIPTS)}
+                    rf'(?<!F_MapPower", ")\b{name}"?, ?(\d+), ?(\d+)(?!,\d+,\d+\t(?:boss_)?monster|\d)', SCRIPTS)}
                 if name in SPOTS:
                     script, arrays = SPOTS[name]
                     spots.update(*(places(script, array) for array in arrays))

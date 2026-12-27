@@ -1043,11 +1043,12 @@ to the next, so a new player always knows where to go and never has to look up a
   the calculator picks for it, and most tie a second fourth-class skill to that one, which nothing in Tier 5 or 6 does. A
   skill they cast costs no AP and needs no status or weapon (uniquecast). Twenty of the Unmade's normal monsters carry
   one each, and each of its bosses has one of its own.
-- Every act map but the camps, Act 1's and Act 2's fields and dungeon floors, and Gloamhaven Manor is a clone of an
-  official map with its own name, monsters and NPCs, so official content stays where it was and can be replaced piece
-  by piece. deploy/maps.py builds the clones on the server and in the client. Emberfall Road and Hollow, and Glassrain
-  Flats and Glasstorm Wastes, still stand on the official ground that Greenwood Road, Spore Hollow, Sunscorch Flats and
-  Windswept Wastes had before their own maps, and the Sealed Tomb is a clone too.
+- Every act map but the camps, Act 1's and Act 2's fields and dungeon floors, Act 3's fields and Gloamhaven Manor is a
+  clone of an official map with its own name, monsters and NPCs, so official content stays where it was and can be
+  replaced piece by piece. deploy/maps.py builds the clones on the server and in the client. Emberfall Road and Hollow,
+  Glassrain Flats, Glasstorm Wastes, Rotmire Mangrove and Stormtide Coast still stand on the official ground that
+  Greenwood Road, Spore Hollow, Sunscorch Flats, Windswept Wastes, the Deep Jungle and Wreckers' Coast had before their
+  own maps, and the Sealed Tomb is a clone too.
 - Each area shows its name and recommended power when a player walks in.
 - Gravestones (#180, npc/custom/tombs.txt): a rare monster or field boss leaves a gravestone where it fell until it
   respawns, showing who killed it, when, and how long until it returns. For a cost in its own map's materials (Kafra
