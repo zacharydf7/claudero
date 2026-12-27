@@ -903,11 +903,11 @@ OnInit:
 			(1 << .@b) + "))";
 	end;
 }
-a5_beds,45,68,4	duplicate(HallBed)	Bed#hb0	HIDDEN_NPC
-a5_beds,78,271,4	duplicate(HallBed)	Bed#hb1	HIDDEN_NPC
-a5_beds,254,231,4	duplicate(HallBed)	Bed#hb2	HIDDEN_NPC
-a5_beds,236,47,4	duplicate(HallBed)	Bed#hb3	HIDDEN_NPC
-a5_beds,273,231,4	duplicate(HallBed)	Bed#hb4	HIDDEN_NPC
+a5_beds,36,91,4	duplicate(HallBed)	Bed#hb0	HIDDEN_NPC
+a5_beds,78,256,4	duplicate(HallBed)	Bed#hb1	HIDDEN_NPC
+a5_beds,228,206,4	duplicate(HallBed)	Bed#hb2	HIDDEN_NPC
+a5_beds,222,44,4	duplicate(HallBed)	Bed#hb3	HIDDEN_NPC
+a5_beds,255,222,4	duplicate(HallBed)	Bed#hb4	HIDDEN_NPC
 
 a5_beds,150,134,4	script	Pit#rh	HIDDEN_NPC,{
 	mes "[Pit]";

@@ -51,8 +51,8 @@ ARCHIVES = {
     # limit.
     "lands.grf": re.compile(
         r"data/((texture/유저인터페이스/map/)?(market|a1_ember\d+|a2_(glass\d+|sealed)|a3_(tide\d+|shrine)"
-        r"|a4_(soul|crypt)\d+|a5_(isles|coil|rime|vault\d+))\.(gat|gnd|rsw|bmp)"
-        r"|(texture|model)/(market|ember|glass|tide|soul|sky)/.+)"),
+        r"|a4_(soul|crypt)\d+|a5_(isles|coil|rime|vault\d+|works|beds|heart))\.(gat|gnd|rsw|bmp)"
+        r"|(texture|model)/(market|ember|glass|tide|soul|sky|forge)/.+)"),
 }
 GENERATED = {"patch.grf", *ARCHIVES, "iro.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml",
              EXTERNAL_SETTINGS.lower()}

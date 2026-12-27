@@ -141,7 +141,7 @@ function	script	F_Chamber	{
 		return 3;
 	if (.@y > 187 || (.@x >= 100 && .@y > 185))
 		return 2;
-	return .@y > 98 || (.@x <= 86 && .@y > 52) || (.@x <= 90 && .@y > 95);
+	return .@y > 98 || (.@x <= 86 && .@y > 52) || (.@x <= 110 && .@y > 88);
 }
 
 // F_HeartBeat <chamber>, <how many>: a stroke on that chamber's anvil: the valves turn over, and that many monsters

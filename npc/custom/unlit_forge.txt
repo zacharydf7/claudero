@@ -503,7 +503,7 @@ function	script	F_WaitText	{
 }
 
 // F_Jumped "<variable>": whether the attached player is farther from where they were a second ago (<variable>X and Y)
-// than anybody walks, or than the forge's own gates take them: they teleported.
+// than anybody walks: they teleported.
 function	script	F_Jumped	{
 	getmapxy .@map$, .@x, .@y, BL_PC;
 	.@far = distance(.@x, .@y, getd(getarg(0) + "X"), getd(getarg(0) + "Y"));
@@ -1081,28 +1081,3 @@ OnInit:
 		"checkquest(95023) == -1 && BaseLevel >= 189)";
 	end;
 }
-
-//===== Getting around =======================================
-// The works are in nine pieces with walls and pipes between them, joined by gates that always lead to the same place.
-a5_works,44,211,0	warp	wkgate1a	1,1,a5_works,39,198
-a5_works,41,203,0	warp	wkgate1b	1,1,a5_works,45,217
-a5_works,58,73,0	warp	wkgate2a	1,1,a5_works,69,62
-a5_works,65,66,0	warp	wkgate2b	1,1,a5_works,53,73
-a5_works,103,49,0	warp	wkgate3a	1,1,a5_works,120,50
-a5_works,114,50,0	warp	wkgate3b	1,1,a5_works,98,46
-a5_works,218,211,0	warp	wkgate4a	1,1,a5_works,207,219
-a5_works,211,216,0	warp	wkgate4b	1,1,a5_works,222,206
-a5_works,146,252,0	warp	wkgate5a	1,1,a5_works,157,252
-a5_works,151,252,0	warp	wkgate5b	1,1,a5_works,141,252
-a5_works,211,195,0	warp	wkgate6a	1,1,a5_works,211,183
-a5_works,211,188,0	warp	wkgate6b	1,1,a5_works,207,199
-a5_works,31,150,0	warp	wkgate7a	1,1,a5_works,45,150
-a5_works,40,150,0	warp	wkgate7b	1,1,a5_works,26,150
-a5_works,98,51,0	warp	wkgate8a	1,1,a5_works,101,69
-a5_works,100,64,0	warp	wkgate8b	1,1,a5_works,95,47
-a5_works,228,118,0	warp	wkgate9a	1,1,a5_works,216,121
-a5_works,221,120,0	warp	wkgate9b	1,1,a5_works,233,118
-a5_works,141,198,0	warp	wkgate10a	1,1,a5_works,141,210
-a5_works,141,205,0	warp	wkgate10b	1,1,a5_works,141,193
-a5_works,130,121,0	warp	wkgate11a	1,1,a5_works,129,138
-a5_works,130,134,0	warp	wkgate11b	1,1,a5_works,130,117

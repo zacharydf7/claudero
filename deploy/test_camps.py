@@ -83,18 +83,25 @@ class CampsTests(unittest.TestCase):
                      if dist(cell, FIRE) <= 10 and height(*cell) > height(*ARRIVAL) + 3]
             self.assertGreaterEqual(len(seats), 8, camp)
 
-    def test_minimaps_should_show_a_red_dot_when_a_warp_stands_there(self):
-        scripts = SCRIPTS + '\n' + VILLA.read_text(encoding='utf-8')
-        warps = [warp for warp in WARP.findall(scripts) if (MINIMAPS / f'{warp[0]}.bmp').exists()]
-        self.assertLessEqual({*CAMPS, 'a6_camp'}, {name for name, _, _ in warps})
-        for name, x, y in warps:
-            width, height, _ = map_cells(name)
-            with Image.open(MINIMAPS / f'{name}.bmp') as image:
+    def test_minimaps_should_show_a_red_dot_where_warps_stand_when_given_every_map(self):
+        warps = {}
+        for name, x, y in WARP.findall(SCRIPTS + '\n' + VILLA.read_text(encoding='utf-8')):
+            warps.setdefault(name, []).append((int(x), int(y)))
+        ours = [path for path in MINIMAPS.glob('*.bmp') if (ROOT / f'client-patch/data/{path.stem}.gat').exists()]
+        self.assertLessEqual({*CAMPS, 'a6_camp'}, {path.stem for path in ours} & set(warps))
+        for path in ours:
+            width, height, _ = map_cells(path.stem)
+            with Image.open(path) as image:
                 # The picture is a square as wide as the map's longer side, with the map in its middle.
                 cell = image.width / max(width, height)
-                dot = (int(image.width / 2 + (int(x) + 0.5 - width / 2) * cell),
-                       int(image.height / 2 - (int(y) + 0.5 - height / 2) * cell))
-                self.assertEqual(image.convert('RGB').getpixel(dot), (255, 0, 0), (name, x, y))
+                dots = [(int(image.width / 2 + (x + 0.5 - width / 2) * cell),
+                         int(image.height / 2 - (y + 0.5 - height / 2) * cell)) for x, y in warps.get(path.stem, [])]
+                pixels = image.convert('RGB').tobytes()
+                red = {(at % image.width, at // image.width) for at in range(len(pixels) // 3)
+                       if pixels[3 * at:3 * at + 3] == b'\xff\0\0'}
+            self.assertEqual([dot for dot in dots if dot not in red], [], path.stem)
+            self.assertEqual([spot for spot in red if all(max(abs(spot[0] - x), abs(spot[1] - y)) > 6 for x, y in dots)],
+                             [], path.stem)
 
 
 if __name__ == '__main__':

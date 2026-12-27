@@ -1315,9 +1315,9 @@
    "kind": "skill unique",
    "band": "skyfall",
    "job": "Arch_Bishop",
-   "source": "Cinder Hoop (L197), 0.10% a kill, farming a5_heart (drop alone: median 9.8 h, 90th percentile 33 h), or the Cash Shop",
+   "source": "Cinder Hoop (L197), 0.10% a kill, farming a5_heart (drop alone: median 10 h, 90th percentile 33 h), or the Cash Shop",
    "sure": 25.97,
-   "median": 9.84,
+   "median": 10.08,
    "p90": 25.97
   },
   {
@@ -1425,9 +1425,9 @@
    "kind": "skill unique",
    "band": "skyfall",
    "job": "Star_Emperor",
-   "source": "Cinder Hoop (L197), 0.10% a kill, farming a5_heart (drop alone: median 9.8 h, 90th percentile 33 h), or the Cash Shop",
+   "source": "Cinder Hoop (L197), 0.10% a kill, farming a5_heart (drop alone: median 10 h, 90th percentile 33 h), or the Cash Shop",
    "sure": 25.97,
-   "median": 9.84,
+   "median": 10.08,
    "p90": 25.97
   },
   {
@@ -1590,9 +1590,9 @@
    "kind": "skill unique",
    "band": "forge",
    "job": "Arch_Bishop",
-   "source": "Cinder Hoop (L197), 0.10% a kill, farming a5_heart (drop alone: median 9.8 h, 90th percentile 33 h), or the Cash Shop",
+   "source": "Cinder Hoop (L197), 0.10% a kill, farming a5_heart (drop alone: median 10 h, 90th percentile 33 h), or the Cash Shop",
    "sure": 28.15,
-   "median": 9.84,
+   "median": 10.08,
    "p90": 28.15
   },
   {
@@ -1700,9 +1700,9 @@
    "kind": "skill unique",
    "band": "forge",
    "job": "Star_Emperor",
-   "source": "Cinder Hoop (L197), 0.10% a kill, farming a5_heart (drop alone: median 9.8 h, 90th percentile 33 h), or the Cash Shop",
+   "source": "Cinder Hoop (L197), 0.10% a kill, farming a5_heart (drop alone: median 10 h, 90th percentile 33 h), or the Cash Shop",
    "sure": 28.15,
-   "median": 9.84,
+   "median": 10.08,
    "p90": 28.15
   },
   {

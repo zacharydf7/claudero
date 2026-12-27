@@ -1,12 +1,16 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import struct
+import sys
 import tempfile
 import unittest
 import zlib
 from pathlib import Path
 
 from database.client import _chunk_main
-from maps import CLONES, SKIES as OURS, gat_cells, with_skies
+from maps import CLONES, REPO, SKIES as OURS, gat_cells, read_cache, read_table, with_skies
+
+sys.path.append(str(Path(__file__).parent / 'wiki'))
+from scene import World  # noqa: E402
 
 SKIES = (Path(__file__).parent / 'client/mapskydata.lub').read_bytes()
 SHIPPED = Path(__file__).parents[1] / 'client-patch/data/luafiles514/lua files/mapskydata/mapskydata.lub'
@@ -54,6 +58,41 @@ class CellsTests(unittest.TestCase):
             path.with_suffix('.rsw').write_bytes(b'GRSW\2\1' + bytes(160) + struct.pack('<f', 5))
             width, height, packed = gat_cells(path)
         self.assertEqual((width, height, zlib.decompress(packed)), (5, 1, bytes([0, 0, 3, 1, 1])))
+
+
+def smallest_boxes(rsw):
+    """The 1,024 smallest of the boxes an .rsw ends with, which split the map in four, six levels deep. Each is its
+    highest x, lowest point (y grows downward), highest z, lowest x, highest point and lowest z, then its middle."""
+    rows = struct.iter_unpack('<12f', rsw[-1365 * 48:])
+
+    def split(depth):
+        box = next(rows)
+        return [box] if depth == 0 else [each for _ in range(4) for each in split(depth - 1)]
+    return split(5)
+
+
+class BoxesTests(unittest.TestCase):
+    def test_models_should_be_in_a_box_when_given_every_map_of_our_own(self):
+        """The client never draws one that isn't."""
+        near = 20    # how far outside a model's own spot can be, since the model reaches further
+        for path in sorted((REPO / 'client-patch/data').glob('*.rsw')):
+            data = path.read_bytes()
+            boxes = smallest_boxes(data)
+            self.assertEqual([(name, x, y, z) for name, (x, y, z, *_) in World(data).models
+                              if not any(west <= x <= east and south <= z <= north and top - near <= y <= bottom + near
+                                         for east, bottom, north, west, top, south, *_ in boxes)], [], path.stem)
+
+
+class CopiesTests(unittest.TestCase):
+    def test_main_should_give_copies_of_our_own_maps_their_ground_when_given_each(self):
+        names = {name for name, *_ in CLONES}
+        cells, files = read_cache(REPO / 'db/import/map_cache.dat'), read_table('resnametable.txt')
+        copies = [(name, source) for name, source, *_ in CLONES if source in names]
+        self.assertIn(('a5_cast', 'a5_heart'), copies)
+        for name, source in copies:
+            self.assertEqual(cells[name], cells[source], name)
+            self.assertEqual([files[f'{name}.{ext}'] for ext in ('rsw', 'gat', 'gnd')],
+                             [f'{source}.{ext}' for ext in ('rsw', 'gat', 'gnd')], name)
 
 
 if __name__ == '__main__':

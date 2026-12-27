@@ -666,24 +666,24 @@ function	script	F_StarData	{
 	$@StarBosses$[91] = " 31646 ";
 	$@StarQuests$[91] = "95020 95021 95022"; $@StarQuestCount[91] = 3;
 	$@StarChests[91] = 2;
-	setarray $@StarSpotX[728], 114, 289, 238, 151; setarray $@StarSpotY[728], 82, 180, 28, 243; $@StarSpots[182] = 4;
-	setarray $@StarSpotX[732], 185, 152, 148; setarray $@StarSpotY[732], 107, 68, 100; $@StarSpots[183] = 3;
+	setarray $@StarSpotX[728], 217, 33, 160, 285; setarray $@StarSpotY[728], 82, 158, 224, 189; $@StarSpots[182] = 4;
+	setarray $@StarSpotX[732], 242, 183, 234; setarray $@StarSpotY[732], 18, 32, 109; $@StarSpots[183] = 3;
 	$@StarMaps$[92] = "a5_beds"; $@StarNames$[92] = "The Restless Hall";
 	$@StarRegion[92] = 12; $@StarHunt[92] = 500; $@StarTier[92] = 3;
 	$@StarMobs$[92] = " 31649 31650 31651 31653 31654 31652 ";
 	$@StarBosses$[92] = " 31655 ";
 	$@StarQuests$[92] = "95023 95024 95025 95026"; $@StarQuestCount[92] = 4;
 	$@StarChests[92] = 2;
-	setarray $@StarSpotX[736], 192, 265, 33, 35; setarray $@StarSpotY[736], 261, 48, 83, 254; $@StarSpots[184] = 4;
-	setarray $@StarSpotX[740], 266, 103, 240; setarray $@StarSpotY[740], 240, 263, 277; $@StarSpots[185] = 3;
+	setarray $@StarSpotX[736], 146, 269, 44, 173; setarray $@StarSpotY[736], 268, 105, 124, 145; $@StarSpots[184] = 4;
+	setarray $@StarSpotX[740], 237, 60, 101; setarray $@StarSpotY[740], 230, 227, 252; $@StarSpots[185] = 3;
 	$@StarMaps$[93] = "a5_heart"; $@StarNames$[93] = "The Forge's Heart";
 	$@StarRegion[93] = 12; $@StarHunt[93] = 500; $@StarTier[93] = 3;
 	$@StarMobs$[93] = " 31668 31669 31671 31672 31670 31673 ";
 	$@StarBosses$[93] = " 31674 ";
 	$@StarQuests$[93] = "95027 95028 95029"; $@StarQuestCount[93] = 3;
 	$@StarChests[93] = 2;
-	setarray $@StarSpotX[744], 81, 254, 51, 213; setarray $@StarSpotY[744], 258, 38, 77, 180; $@StarSpots[186] = 4;
-	setarray $@StarSpotX[748], 241, 173, 202; setarray $@StarSpotY[748], 249, 230, 112; $@StarSpots[187] = 3;
+	setarray $@StarSpotX[744], 206, 60, 262, 113; setarray $@StarSpotY[744], 253, 31, 59, 162; $@StarSpots[186] = 4;
+	setarray $@StarSpotX[748], 260, 81, 171; setarray $@StarSpotY[748], 239, 272, 229; $@StarSpots[187] = 3;
 	$@StarMaps$[94] = "a6_roots"; $@StarNames$[94] = "The Loose Roots";
 	$@StarRegion[94] = 13; $@StarHunt[94] = 500; $@StarTier[94] = 3;
 	$@StarMobs$[94] = " 31759 31760 31761 31762 31763 31764 ";
@@ -1215,12 +1215,12 @@ a5_vault01,134,239,0	duplicate(StarChest)	Treasure Chest#a5_vault01_0	1324,8,8
 a5_vault01,126,195,0	duplicate(StarChest)	Treasure Chest#a5_vault01_1	1324,8,8
 a5_vault02,44,175,0	duplicate(StarChest)	Treasure Chest#a5_vault02_0	1324,8,8
 a5_vault02,29,273,0	duplicate(StarChest)	Treasure Chest#a5_vault02_1	1324,8,8
-a5_works,114,82,0	duplicate(StarChest)	Treasure Chest#a5_works_0	1324,8,8
-a5_works,185,107,0	duplicate(StarChest)	Treasure Chest#a5_works_1	1324,8,8
-a5_beds,192,261,0	duplicate(StarChest)	Treasure Chest#a5_beds_0	1324,8,8
-a5_beds,266,240,0	duplicate(StarChest)	Treasure Chest#a5_beds_1	1324,8,8
-a5_heart,81,258,0	duplicate(StarChest)	Treasure Chest#a5_heart_0	1324,8,8
-a5_heart,241,249,0	duplicate(StarChest)	Treasure Chest#a5_heart_1	1324,8,8
+a5_works,217,82,0	duplicate(StarChest)	Treasure Chest#a5_works_0	1324,8,8
+a5_works,242,18,0	duplicate(StarChest)	Treasure Chest#a5_works_1	1324,8,8
+a5_beds,146,268,0	duplicate(StarChest)	Treasure Chest#a5_beds_0	1324,8,8
+a5_beds,237,230,0	duplicate(StarChest)	Treasure Chest#a5_beds_1	1324,8,8
+a5_heart,206,253,0	duplicate(StarChest)	Treasure Chest#a5_heart_0	1324,8,8
+a5_heart,260,239,0	duplicate(StarChest)	Treasure Chest#a5_heart_1	1324,8,8
 a6_roots,41,30,0	duplicate(StarChest)	Treasure Chest#a6_roots_0	1324,8,8
 a6_roots,80,68,0	duplicate(StarChest)	Treasure Chest#a6_roots_1	1324,8,8
 a6_vale1,46,342,0	duplicate(StarChest)	Treasure Chest#a6_vale1_0	1324,8,8

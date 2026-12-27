@@ -26,11 +26,6 @@ def number(name, script=WORKS):
     return int(re.search(r'%s = (\d+);' % re.escape(name), script)[1])
 
 
-def gates():
-    return [tuple(int(n) for n in gate) for gate in
-            re.findall(r'^a5_works,(\d+),(\d+),0\twarp\twkgate\w+\t1,1,a5_works,(\d+),(\d+)', WORKS, re.M)]
-
-
 class UnlitForgeTests(unittest.TestCase):
     def test_places_should_be_reachable_when_given_every_npc_warp_station_and_boss(self):
         places = [(int(x), int(y)) for x, y in
@@ -38,15 +33,10 @@ class UnlitForgeTests(unittest.TestCase):
         places += [(int(x), int(y)) for x, y in
                    re.findall(r'^a5_works,(\d+),(\d+),(?:0\twarp|\d\tduplicate\(Waypoint)', ACT, re.M)]
         places += [(x, y - 2) for x, y in zip(numbers('$@StationX'), numbers('$@StationY'), strict=True)]
-        places += [(number('.X'), number('.Y')), *(gate[2:] for gate in gates())]
-        self.assertGreater(len(places), 30)
+        places += [(number('.X'), number('.Y'))]
+        self.assertGreater(len(places), 20)
         found = reachable(MAP, ENTRY)
         self.assertEqual([at for at in places if at not in found], [])
-
-    def test_gates_should_not_step_onto_another_gate_when_they_arrive(self):
-        for _, _, to_x, to_y in gates():
-            for x, y, _, _ in gates():
-                self.assertGreater(max(abs(to_x - x), abs(to_y - y)), 1, (to_x, to_y))
 
     def test_porters_should_reach_the_boss_when_they_go_by_their_stop(self):
         doors = zip(numbers('.DoorX'), numbers('.DoorY'), numbers('.ByX'), numbers('.ByY'), strict=True)

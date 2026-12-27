@@ -1044,7 +1044,7 @@ to the next, so a new player always knows where to go and never has to look up a
   skill they cast costs no AP and needs no status or weapon (uniquecast). Twenty of the Unmade's normal monsters carry
   one each, and each of its bosses has one of its own.
 - Every act map but the camps, the fields and dungeon floors of Acts 1 to 5, Emberfall, the Glassfall, the Tidefall,
-  Soulfall, Skyfall and Gloamhaven Manor is a clone of an official map with its own name, monsters and NPCs, so official content
+  Soulfall, Skyfall, the Forge's Heart and Gloamhaven Manor is a clone of an official map with its own name, monsters and NPCs, so official content
   stays where it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
   The Waystone maps named after Act 4's and Act 5's areas still stand on the official ground those areas had before their
   own maps.

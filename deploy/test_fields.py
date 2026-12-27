@@ -12,9 +12,10 @@ SCRIPTS = '\n'.join(path.read_text(encoding='utf-8') for path in sorted(CUSTOM.r
 OURS = (r'a1_(?:(?:fild|dun|ember)0\d|den)|a2_(?:fild0[1-8]|crypt|(?:hive|dun|glass)0\d|sealed)|'
         r'a3_(?:(?:fild|root|dun|tide)0\d|cove|isle|lib|nest|shrine|wreck)|'
         r'a4_(?:(?:fild|abbey|dun|fire|soul|crypt)0\d|shore)|'
-        r'a5_(?:(?:fild|wyrm|ice|tem|dun|vault)0\d|forge|isles|coil|rime)')
+        r'a5_(?:(?:fild|wyrm|ice|tem|dun|vault)0\d|forge|isles|coil|rime|works|beds|heart)')
 WAYPOINTS = {name: waypoint for name, _, _, waypoint in act_areas() if re.fullmatch(OURS, name)}
 NOWHERE = {(0, 0), (1, 1), (2, 2)}    # anywhere on the map, and where scripts keep the NPCs they move into place
+HANGING = {'a5_heart': {(160, 195)}}    # the Heart itself, over the fire
 LONGEST_WALK = 14  # what a monster walks around a corner (OFFICIAL_WALKPATH, src/map/unit.cpp)
 # The spots each area's own script keeps apart from the map's name
 SPOTS = {'a1_fild01': ('greenwood', ['.Sign']), 'a1_fild02': ('spore_hollow', ['.Swarm']),
@@ -57,7 +58,7 @@ class FieldsTests(unittest.TestCase):
     """These fields and dungeons stand on maps of our own, so nothing official vouches for their cells."""
 
     def test_field_spots_should_be_reachable_when_players_start_at_the_waypoint(self):
-        self.assertEqual(len(WAYPOINTS), 88)
+        self.assertEqual(len(WAYPOINTS), 91)
         for name, waypoint in WAYPOINTS.items():
             with self.subTest(name):
                 steps = reached(name, waypoint)
@@ -70,7 +71,7 @@ class FieldsTests(unittest.TestCase):
                     text = (CUSTOM / f'{script}.txt').read_text(encoding='utf-8')
                     spots.update((int(x), int(y)) for x, y in re.findall(r'movenpc [^;]*?, (\d+), (\d+);', text))
                 self.assertGreater(len(spots), 5)
-                self.assertEqual(sorted(spot for spot in spots - NOWHERE if spot not in steps), [])
+                self.assertEqual(sorted(spots - NOWHERE - HANGING.get(name, set()) - set(steps)), [])
 
     def test_loops_should_be_short_enough_to_walk_when_given_every_leg(self):
         for name, script, array in (('a1_fild03', 'wolfrun_hills', '.RouteA'), ('a1_fild03', 'wolfrun_hills', '.RouteB'),

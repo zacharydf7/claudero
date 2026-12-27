@@ -54,6 +54,27 @@ class ForgesHeartTests(unittest.TestCase):
         for anvil in ANVILS:
             self.assertEqual([at for at in ANVILS if at in walk_steps(MAP, anvil, walls)], [anvil])
 
+    def test_spawns_should_leave_the_quiet_places_alone_when_given_every_box(self):
+        boxes = [tuple(map(int, box)) for box in re.findall(r'^a5_heart,(\d+),(\d+),([1-9]\d*),(\d+)\tmonster', ACT, re.M)]
+        self.assertGreater(len(boxes), 150)
+        boss = tuple(map(int, re.search(r'^a5_heart,(\d+),(\d+),0,0\tboss_monster', ACT, re.M).groups()))
+        smith = tuple(map(int, re.search(r'^a5_heart,(\d+),(\d+),\d\tscript\tSmith#fh', SCRIPT, re.M).groups()))
+        reach = int(re.search(r'\.Reach = (\d+);', SCRIPT[SCRIPT.index('Smith#fh'):])[1])
+        for (at_x, at_y), clear in ((ENTRY, 20), (boss, number('.Range', SCRIPT)), (smith, reach)):
+            self.assertEqual([(x, y) for x, y, wide, high in boxes
+                              if max(abs(x - at_x) - wide, abs(y - at_y) - high) <= clear], [], (at_x, at_y))
+
+    def test_chamber_should_be_the_one_with_the_anvil_when_given_every_cell_around_it(self):
+        body = re.search(r'function\tscript\tF_Chamber\t{(.*?)\n}', SCRIPT, re.S)[1]
+        for script, python in (('.@', ''), ('&&', 'and'), ('||', 'or')):
+            body = body.replace(script, python)
+        rules = re.findall(r'(?:if \((.+)\)\n\s+)?return (.+);', body)
+        chamber_at = eval('lambda x, y: ' + ' else '.join(f'{number} if {rule}' if rule else number
+                                                          for rule, number in rules))
+        walls = set().union(*GATES.values()) | SLIT
+        for chamber, anvil in enumerate(ANVILS):
+            self.assertEqual([at for at in walk_steps(MAP, anvil, walls) if chamber_at(*at) != chamber], [])
+
     def test_gates_should_put_whoever_stands_in_them_on_open_ground_when_given_where(self):
         walls = set().union(*GATES.values())
         found = reachable(MAP, ENTRY)

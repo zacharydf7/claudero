@@ -13,10 +13,11 @@ original's, and the server's cells come from its .gat.
 The camps (a1_camp to a6_camp), the Market Square (market), Gloamhaven Manor (a1_man1l to a1_man3r), every field and dungeon of Acts 1 to 5, from
 Greenwood Road (a1_fild01) to the Hall of the Slain (a5_dun04), Emberfall (a1_ember01 to a1_ember03), the Glassfall
 (a2_glass01, a2_glass02 and a2_sealed), the Tidefall (a3_tide01, a3_tide02 and a3_shrine), Soulfall (a4_soul01 to
-a4_crypt02) and Skyfall (a5_isles, a5_coil, a5_rime, a5_vault01 and a5_vault02) are maps of our own, built from official
-tiles and models. Their textures and changed models are in the hubs, market, manor, fields, act1dun, act2 to act5dun,
-ember, glass, tide, soul and sky folders of texture/ and model/. All but the manor take only their music, unless they have
-a track, and their sky, unless SKIES gives them another, from the map they're listed as a copy of.
+a4_crypt02), Skyfall (a5_isles, a5_coil, a5_rime, a5_vault01 and a5_vault02) and the Forge's Heart (a5_works, a5_beds
+and a5_heart) are maps of our own, built from official tiles and models. Their textures and changed models are in the
+hubs, market, manor, fields, act1dun, act2 to act5dun, ember, glass, tide, soul, sky and forge folders of texture/ and
+model/. All but the manor take only their music, unless they have a track, and their sky, unless SKIES gives them
+another, from the map they're listed as a copy of.
 a6_vale2.rsw is bl_grass.rsw with blue dusk light. The minimap of the official 1@gl_prq, which the client has none for, is
 drawn from its ground's textures.
 """
@@ -373,7 +374,7 @@ CLONES += [
 # Reforged (npc/custom/forges_heart.txt, #237): a copy of the Forge's Heart, whose west chamber each player gets to
 # themselves for the change to a fourth class. Last for the same reason.
 CLONES += [
-    ("a5_cast", "bl_lava", "The West Chamber", 106),
+    ("a5_cast", "a5_heart", "The West Chamber", 106),
 ]
 
 # The Briarwood (npc/custom/briarwood.txt, #262): the wood between Strangler's Path and the Webwood, Act 3's, last for the
@@ -537,14 +538,13 @@ def with_skies(chunk, copies):
 
 def main():
     official = read_cache(REPO / "db/map_cache.dat") | read_cache(REPO / "db/re/map_cache.dat")
+    tables = REPO / "client-patch/data"
+    own = {name: gat_cells(tables / f"{name}.gat") for name, *_ in CLONES if (tables / f"{name}.gat").exists()}
     for name, source, _, _ in CLONES:
         assert len(name) <= 11, f"{name}: map names have 11 characters at most"
-        assert source in official, f"{source} isn't in the map cache"
-    tables = REPO / "client-patch/data"
-    own = {name: tables / f"{name}.gat" for name, *_ in CLONES}
+        assert source in official or source in own, f"{source} isn't in the map cache"
     write_cache(REPO / "db/import/map_cache.dat",
-                [(name, *(gat_cells(own[name]) if own[name].exists() else official[source]))
-                 for name, source, _, _ in CLONES])
+                [(name, *(own.get(name) or own.get(source) or official[source])) for name, source, _, _ in CLONES])
 
     index = ["// Custom maps, written by deploy/maps.py.", f"{CLONES[0][0]}\t{FIRST_INDEX}"]
     index += [name for name, *_ in CLONES[1:]]
@@ -558,13 +558,14 @@ def main():
     resources, names, songs = [], [], []
     for name, source, title, track in CLONES:
         title = title or "Memory Rift: " + rift_title(source, shown)
+        known = {} if source in own else files  # our own maps' files keep their own names
         # The client keeps some official maps' files under another map's name already, and follows only one step.
         for ext in ("rsw", "gat", "gnd"):
             if not (tables / f"{name}.{ext}").exists():
-                resources.append(f"{name}.{ext}#{files.get(f'{source}.{ext}', f'{source}.{ext}')}#")
+                resources.append(f"{name}.{ext}#{known.get(f'{source}.{ext}', f'{source}.{ext}')}#")
         minimap = MINIMAP.format(source)
         if not (tables / "texture" / MINIMAP.format(name).replace("\\", "/")).exists():
-            resources.append(f"{MINIMAP.format(name)}#{files.get(minimap, minimap)}#")
+            resources.append(f"{MINIMAP.format(name)}#{known.get(minimap, minimap)}#")
         names.append(f"{name}.rsw#{title}#")
         if track is not None:
             songs.append(f"{name}.rsw#bgm\\\\{track}.mp3#")

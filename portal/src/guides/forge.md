@@ -11,8 +11,8 @@ Valkyrie Queen. Nothing spawns where you come in, but everything down there atta
 Levels 185 to 189. It builds soldiers all day, and nobody tells it to. They all look like third classes, and they're red
 because they're still hot.
 
-The works are in nine pieces, joined by gates that always lead to the same place. The outer road runs in a loop around
-them.
+The outer road runs in a loop around the works. Inside it are six workrooms, five of them with a station, then an inner
+road, and in the middle a round room that you walk into from the south.
 
 **Break the line.** Five stations each put something into everything the forge makes. Hit the barrier in front of a
 station twelve times to stop it:
@@ -100,7 +100,7 @@ Who's up:
 - **The feast halls, west and east:** Slain Pipers. Their tune slows your attacks.
 - **The ring road:** Slain Cutthroats, who vanish and come back behind you.
 - **The wide lanes:** Slain Outriders. They're the big ones, and they charge.
-- **Around the pit:** Slain Warlocks, one at a time. Get off the spot they mark.
+- **Around the pit, in the wide lanes and in the south corridor:** Slain Warlocks, one at a time. Get off the spot they mark.
 
 ### The Feast
 
