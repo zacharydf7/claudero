@@ -7,8 +7,8 @@ import {
 const BESTIARY: Bestiary = { tiers: [1, 25, 100, 250, 500, 1000], bossTiers: [1, 3, 10, 25, 50, 100],
   eventTiers: [1, 2, 5, 10, 15, 25],
   tierNames: ["Undiscovered", "Discovered", "Studied", "Mastery I", "Mastery II", "Mastery III", "Mastery IV"],
-  bonuses: { drop: [], damage: [], defense: [], exp: [], elite: [] }, foundAt: [], foundMarks: [], echoChance: 100, branches: [], sureFoil: 250,
-  sureElite: 75, monsters: [] };
+  bonuses: { drop: [], damage: [], defense: [], exp: [], elite: [] }, foundAt: [], foundMarks: [], echoChance: 100,
+  branches: [], monsters: [] };
 // Each number different, so a mix-up shows.
 const STARS: Stars = { elites: 10, bestiary: 50, drop: 4, conquerorDrop: 5, masteredDrop: 10, regionDrop: 2,
   streakStep: 50, streakMax: 15, streakMaxDevoted: 25, streakHold: 3600, cardLuckMax: 200, shrineDrop: 10,

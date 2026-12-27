@@ -316,7 +316,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const character = chosenCharacter(c, characters);
     const finds = character ? await store.characterArrays(accountId, character.charId, ["DropFind", "LootFind"])
       : new Map<string, number[]>();
-    return monsterYou(database, monster, { journal, journalRecord, record, copies, streaks, characters, character,
+    return monsterYou(database, monster, { journal, journalRecord, record, streaks, characters, character,
       dropFind: finds.get("DropFind") ?? [], lootFind: finds.get("LootFind")?.[0] ?? 0,
       askedMap: c.req.query("map") ?? null, shrineEnd, nowSeconds: now() });
   };

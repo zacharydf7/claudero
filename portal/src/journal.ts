@@ -13,8 +13,6 @@ export interface BestiaryMonster {
   event?: boolean;
   /** The branches that can call it up: Dead and Elite Dead Branches, or Bloody ones (npc/custom/branches.txt). */
   branch?: "normal" | "mvp";
-  /** A boss-class monster that spawns in numbers and drops like a normal one (MD_CROWD in db/import/mob_db.yml). */
-  crowd?: boolean;
 }
 
 /** The bestiary's monsters, with its tiers, bonuses and milestones from npc/custom/bestiary.txt. */
@@ -32,10 +30,6 @@ export interface Bestiary {
   /** Monsters discovered for each milestone, and the Marks each pays. */
   foundAt: number[];
   foundMarks: number[];
-  /** What a monster's sure foil card takes, in percent of the kills for Mastery IV, and how many of its elites its sure
-   * elite card takes (#287). */
-  sureFoil: number;
-  sureElite: number;
   /** One elite in this many calls up an Echo of a boss on an Exalted map (#292). */
   echoChance: number;
   /** The Dead, Elite Dead and Bloody Branch (#294): the item, its drop chance out of 10000, and how many levels from its

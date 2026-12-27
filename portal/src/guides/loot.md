@@ -98,7 +98,10 @@ bonus. The [Masterworks guide](/guide/masterworks) lists every Masterwork.
 A piece rolls no bonuses 55% of the time, one 28%, two 12%, three 4% and four 1%. An item with no bonuses is **Normal**,
 with one or two **Magic**, and with three or more **Rare**. A Rare item rolls each bonus twice and keeps the better
 value. Gear with bonuses drops with a pillar of light: **blue** for one, **yellow** for two and **purple** for three or
-more. Uniques always show a red pillar, and set items a green one.
+more. Uniques always show a red pillar, and set items a green one. A card's pillar is yellow from a regular monster,
+purple from a mini-boss and red from an MVP, while foil cards are always green and elite cards red. Some other items,
+such as crafting shards and Waystones, have a color of their own. Anything else that drops less than 1% of the time gets
+a blue pillar.
 
 Bonuses cover stats, HP and SP, attack and magic attack, hit, critical and attack speed, damage against a race, size or
 element, defenses and resistances, drain, Zeny, Item and Shard Find, experience, and power for one of your class's
@@ -284,5 +287,4 @@ treasure keys and whatever your open quests ask for are always picked up.
 - `@lootfilter`: changes the [loot filter](/guide/loot#loot-filters) this character uses, or switches to another.
 - `@rareloot`: turns on or off a chat line for each item you get that drops less than 1% of the time, with its chance.
 - `@magnify`: identifies everything you carry, using a Magnifier each and paying zeny for any you're short of.
-- `@drops`: what raises your drops on this map, plus your card luck and your progress toward a guaranteed
-  [foil or elite card](/guide/album#foil-and-elite-cards) for the monster you last killed.
+- `@drops`: what raises your drops on this map, and your card luck for the monster you last killed.

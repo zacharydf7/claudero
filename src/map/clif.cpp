@@ -905,7 +905,9 @@ void clif_dropflooritem( const flooritem_data* fitem, bool canShowEffect ){
 	if( canShowEffect ){
 		uint8 dropEffect = itemdb_dropeffect( fitem->item.nameid );
 
-		if( dropEffect > 0 ){
+		// Custom: the client's own effect, which official items such as Oridecon have, is a short flash that looks like
+		// a rare drop, so it's left out (#304).
+		if( dropEffect > DROPEFFECT_CLIENT ){
 			p.showdropeffect = 1;
 			p.dropeffectmode = dropEffect - 1;
 		}else if (battle_config.rndopt_drop_pillar != 0){
@@ -932,6 +934,11 @@ void clif_dropflooritem( const flooritem_data* fitem, bool canShowEffect ){
 		} else {
 			p.showdropeffect = 0;
 			p.dropeffectmode = DROPEFFECT_NONE;
+		}
+		// Custom: a rare drop without a beam of its own gets a blue one (#302).
+		if( p.showdropeffect == 0 && pc_is_rare_drop( fitem->drop_rate ) ){
+			p.showdropeffect = 1;
+			p.dropeffectmode = DROPEFFECT_BLUE_PILLAR - 1;
 		}
 	}else{
 		p.showdropeffect = 0;

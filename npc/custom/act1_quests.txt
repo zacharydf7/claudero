@@ -87,7 +87,8 @@ a1_camp,80,98,4	script	Camp Elder	1_M_PAY_ELDER,{
 		case 4:
 			mes "[Camp Elder]";
 			mes "Gear often drops with bonuses, and a pillar of light shows how many: ^0000FFblue^000000 for one, " +
-				"^CCAA00yellow^000000 for two and ^AA00FFpurple^000000 for three or more.";
+				"^CCAA00yellow^000000 for two and ^AA00FFpurple^000000 for three or more. Anything else under a blue " +
+				"pillar is a rare find.";
 			next;
 			mes "[Camp Elder]";
 			mes "Now and then something rarer drops: a ^FF8800unique^000000, with a power no other item has, or a " +

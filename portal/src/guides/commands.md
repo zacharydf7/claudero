@@ -29,8 +29,7 @@ Every command the server adds for players, in one place. Type them in the chat b
 - `@stars`: the stars of the map you're on and what's left to earn. See the
   [Map stars and bestiary guide](/guide/stars).
 - `@showexp`: turns on or off a chat line after each kill with the base and job experience gained.
-- `@drops`: what raises your drops on this map, plus your card luck and your progress toward a guaranteed
-  [foil or elite card](/guide/album#foil-and-elite-cards) for the monster you last killed.
+- `@drops`: what raises your drops on this map, and your card luck for the monster you last killed.
 - `@bestiary`: the monsters your account has killed, and what each one's bestiary tier shows and gives.
 - `@adventure`: the Ventures you can run now and where to find them. See the [Ventures guide](/guide/ventures).
 - `@arealoot`: picking up an item also picks up the loot within 2 cells of it. This turns that off or back on.

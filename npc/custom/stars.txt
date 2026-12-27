@@ -159,8 +159,7 @@ OnCommand:
 		+ "drops.";
 	end;
 
-// @drops: what raises the player's drops on the map they're on, and the card luck and the counts toward a sure foil
-// and elite card for the monster they last killed.
+// @drops: what raises the player's drops on the map they're on, and the card luck for the monster they last killed.
 OnDrops:
 	.@i = callfunc("F_StarAt", strcharinfo(3));
 	dispbottom "What raises your drops here, cards included (a drop's chance stops at "
@@ -212,11 +211,6 @@ OnDrops:
 		dispbottom "  " + getitemname(.@card) + " from " + getmonsterinfo(.@mob, MOB_NAME) + ": "
 			+ (.@luck ? "+" + .@luck + "% from card luck" : "no card luck yet");
 	}
-	.@sure$[0] = callfunc("F_SureText", .@mob, 0, #BestSlain[.@mob], callfunc("F_SureFoilKills", .@mob));
-	.@sure$[1] = callfunc("F_SureText", .@mob, 1, #EliteSlain[.@mob], $@SureElite);
-	for (.@i = 0; .@i < 2; .@i++)
-		if (.@sure$[.@i] != "")
-			dispbottom "  " + .@sure$[.@i];
 	end;
 }
 

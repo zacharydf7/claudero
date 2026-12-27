@@ -8,8 +8,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'deploy'))
 from maps import WAYSTONES, read_cache  # noqa: E402
+from stars.build import walk_steps  # noqa: E402
 from waystones import (  # noqa: E402
-    CATALYST_LEAST, CATALYSTS, NAME_TABLE, OPTION_DB, REACH, WELL_FAR, WELL_NEAR, bestiary, steps_from)
+    CATALYST_LEAST, CATALYSTS, NAME_TABLE, OPTION_DB, REACH, WARD_ROOM, WARD_SIDES, WARD_WALK, WELL_FAR, WELL_NEAR,
+    bestiary, steps_from)
 
 SCRIPT = (ROOT / 'npc/custom/waystone_maps.txt').read_text(encoding='utf-8')
 INSTANCES = (ROOT / 'db/import/instance_db.yml').read_text(encoding='utf-8')
@@ -41,6 +43,23 @@ class WaystoneMapsTest(unittest.TestCase):
                 self.assertEqual(len(found), 22)
                 for spot in spots:
                     self.assertLessEqual(reach.get(spot, REACH + 1), REACH, spot)
+
+    def test_wards_should_have_room_for_a_pack_on_every_side_when_given_every_ward(self):
+        # A pack sent into a wall never comes, and the run waits for it forever (#303). The sides are S_Pack's.
+        script = (ROOT / 'npc/custom/instances.txt').read_text(encoding='utf-8')
+        pack = script.split('\nS_Pack:')[1]
+        sides = list(zip(*([int(n) for n in re.search(r'setarray \.@d%s, ([^;]+);' % axis, pack)[1].split(', ')]
+                           for axis in 'xy')))
+        self.assertEqual(sorted(sides), sorted(WARD_SIDES))
+        wards = re.findall(r'^(\w+),(\d+),(\d+),\d+\tduplicate\(DeepWard\)', script + SCRIPT, re.M)
+        self.assertEqual(len(wards), 5 + len(WAYSTONES))
+        for name, x, y in wards:
+            with self.subTest(name=name):
+                steps = walk_steps(name, (int(x), int(y)))
+                for dx, dy in sides:
+                    room = [steps.get((int(x) + dx + i, int(y) + dy + j), 99) <= WARD_WALK
+                            for i in range(-2, 3) for j in range(-2, 3)]
+                    self.assertGreaterEqual(sum(room), WARD_ROOM, (dx, dy))
 
     def test_maps_should_put_four_wells_a_short_walk_from_the_boss_when_called(self):
         for index, (name, *_rest) in enumerate(WAYSTONES, 1):

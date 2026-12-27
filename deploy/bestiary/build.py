@@ -179,12 +179,9 @@ def main():
         # The branches' items, their chances out of 10000 and how far from the user's level they reach (#294).
         'branches': [dict(zip(('item', 'chance', 'levels'), kind)) for kind in
                      zip(*(table(branch_script, 'Branch' + key) for key in ('Item', 'Chance', 'Levels')))],
-        # What a monster's sure foil and elite cards take (#287, F_SureCard).
-        'sureFoil': number(script, 'SureFoil'), 'sureElite': number(script, 'SureElite'),
         'monsters': [dict({'id': i, 'kind': kind(i), 'maps': list(dict.fromkeys(maps.get(i, [])))},
                           **({'group': groups[i]} if groups[i] else {}), **({'event': True} if event(i) else {}),
-                          **({'branch': branches[i]} if branches[i] else {}),
-                          **({'crowd': True} if (mobs[i].get('Modes') or {}).get('Crowd') else {}))
+                          **({'branch': branches[i]} if branches[i] else {}))
                      for i in listed],
     }
     JSON_OUT.write_text(json.dumps(data, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')

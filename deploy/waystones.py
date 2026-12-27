@@ -69,6 +69,12 @@ CATALYST_POOL = 10
 # third-class areas' monsters would turn up in Tier 1.
 CATALYST_LEVEL = 139
 CATALYST_LEAST = 4
+# Where the ward's packs come from: the middles of the 5x5 cells on its four sides (S_Pack in npc/custom/instances.txt)
+WARD_SIDES = ((0, 4), (4, 0), (0, -4), (-4, 0))
+# The fewest of each side's 25 cells that must be within WARD_WALK steps of the ward. A pack sent into a wall never
+# comes, and the run waits for it forever (#303).
+WARD_ROOM = 17
+WARD_WALK = 12
 # The Hell band's boss for each map whose own boss isn't an MVP (ENDGAME.md, section 7): an official MVP of about the
 # level and HP of the maps' own MVPs (68 to 98, up to about 1.3 million), which F_WayScale raises alike.
 HELL_BOSSES = {'ws_heath': 1373, 'ws_abbey': 1039, 'ws_damned': 1630, 'ws_cloud': 1059, 'ws_rime': 1252,
@@ -85,6 +91,14 @@ def open_ground(cells, xs, ys, x, y, r=1):
     """Whether every cell within <r> of the cell can be walked on: with the default, the cell and the eight around
     it, so an NPC or a pack fits there."""
     return all(walkable(cells, xs, ys, x + i, y + j) for i in range(-r, r + 1) for j in range(-r, r + 1))
+
+
+def ward_room(cells, xs, ys, ward):
+    """How many of the 25 cells a pack comes on are a short walk from the ward, on its tightest side."""
+    x, y = ward
+    close = steps_from(cells, xs, ys, ward, WARD_WALK)
+    return min(sum((x + i + a, y + j + b) in close for a in range(-2, 3) for b in range(-2, 3))
+               for i, j in WARD_SIDES)
 
 
 def area_monsters(mobs, here, plants):
@@ -114,12 +128,14 @@ def write_block(path, begin, end, lines):
     path.write_text(text, encoding='utf-8', newline='\n')
 
 
-def steps_from(cells, xs, ys, start):
-    """Walking steps (eight directions) from <start> to every cell reachable from it."""
+def steps_from(cells, xs, ys, start, most=float('inf')):
+    """Walking steps (eight directions) from <start> to every cell reachable from it in at most <most>."""
     steps = {start: 0}
     queue = deque([start])
     while queue:
         x, y = queue.popleft()
+        if steps[(x, y)] >= most:
+            break
         for i in (-1, 0, 1):
             for j in (-1, 0, 1):
                 cell = (x + i, y + j)
@@ -214,7 +230,8 @@ def main():
         reach = steps_from(cells, xs, ys, door)
         near = [c for c, s in reach.items() if 12 <= s <= REACH and open_ground(cells, xs, ys, *c)]
         boss_at = max(near, key=lambda c: reach[c])
-        ward, *braziers = spread(near, [door, boss_at], 5)
+        [ward] = spread([c for c in near if ward_room(cells, xs, ys, c) >= WARD_ROOM], [door, boss_at], 1)
+        braziers = spread(near, [door, boss_at, ward], 4)
         relics = spread(near, [door, boss_at, ward, *braziers], 10)
         spots = [boss_at, ward, *braziers, *relics]
         wells = spread([c for c, s in steps_from(cells, xs, ys, boss_at).items() if s <= WELL_FAR

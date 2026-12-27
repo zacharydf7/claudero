@@ -1740,21 +1740,13 @@ test("databaseMonster_ShouldShowTheAccountsKillsChancesAndDrops_WhenSignedIn", a
   store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, charId: 150001, name: "Kestrel",
     online: false, accountId: 2000000 }];
   store.monsterVars.set(2000000, [{ key: "#BestSlain", index: 1002, value: 1234 },
-    { key: "#EliteSlain", index: 1002, value: 9 },
     { key: "#Drop_1002", index: 909, value: 40 }, { key: "#DropX_1002", index: 909, value: 380000 },
     { key: "#CardLuck", index: 4001, value: 1000 }, { key: "#Loot_1002", index: 1201, value: 2 }]);
   store.characterArrayVars.set(150000, new Map([["DropFind", [0, 0, 0, 10]]]));
   store.journals.set(2000000, { ...journalRecord([]), vows: new Map([[1002, 1]]) });
-  // The card's foil and elite versions, only here, as they'd turn up in the searches for a Poring.
-  const copies: [number, string][] = [[74001, "Foil"], [84001, "Elite"]];
-  for (const [id, kind] of copies)
-    DATABASE.item.set(id, { id, name: `${kind} Poring Card`, type: "Card", weight: 1, description: [] });
   const body = await (await get("/database/monsters/1002", await signIn())).text();
-  for (const [id] of copies) DATABASE.item.delete(id);
   assert.match(body, /Best in the\s*<a href="\/guide\/reckoning">Reckoning Ring<\/a>: 1 vow kept\./);
   assert.match(body, /<h2>Your hunting<\/h2>\s*<p>You've defeated <strong>1,234<\/strong>\./);
-  assert.match(body, /Guaranteed <a [^>]*>Foil Poring Card<\/a>: 1,234 of 2,500 kills\./);
-  assert.match(body, /Guaranteed <a [^>]*>Elite Poring Card<\/a>: 9 of 75 elites\./);
   assert.match(body, /<a href="\/database\/monsters\/1002\?char=150001&amp;map=a1_rift3">Kestrel<\/a>/);
   assert.match(body, /Item Find from Suyin's gear: <strong>\+10%<\/strong>/);
   // The card: 0.1%, raised by Suyin's 10% Item Find against Plants, then doubled by 100% card luck (1,000 misses at

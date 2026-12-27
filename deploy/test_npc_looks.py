@@ -57,6 +57,14 @@ class NpcLookTests(unittest.TestCase):
 
         self.assertEqual(missing, {})
 
+    def test_consignment_stall_should_stay_hidden_until_dressed_when_refreshed(self):
+        # The client closes when a class with no women, like a Minstrel, shows as one for a moment (#300).
+        script = (ROOT / 'npc/custom/consign.txt').read_text(encoding='utf-8').split('\nOnRefresh:')[1].split('\n}')[0]
+        dressing = re.findall(r'(?m)^\t+(disablenpc|setnpcdisplay|setunitdata|enablenpc)\b', script)
+
+        # The first disablenpc puts an empty stall away.
+        self.assertRegex(' '.join(dressing), r'^disablenpc disablenpc setnpcdisplay (setunitdata )+enablenpc$')
+
     def test_monster_looks_should_have_hair_and_colors_only_on_a_job_when_given_every_custom_monster(self):
         entries = (ROOT / 'db/import/mob_avail.yml').read_text(encoding='utf-8').split('  - Mob: ')[1:]
         self.assertGreater(len(entries), 100)

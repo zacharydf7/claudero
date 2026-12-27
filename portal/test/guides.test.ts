@@ -86,12 +86,6 @@ test("albumGuide_ShouldMatchTheGamesAlbum_WhenGivenItsAlbumData", () => {
     for (const amount of act.bonuses.join(" ").match(/\d+%?/g) ?? []) assert.ok(line.includes(amount), act.title);
   });
   assert.match(text, new RegExp(`\\+${album.elementBonus}% damage against each element`));
-  const { sureElite, ...bestiary } = loadJournal().bestiary;
-  const [regular, boss, event] = [bestiary.tiers, bestiary.bossTiers, bestiary.eventTiers].map((steps) =>
-    Math.floor(steps.at(-1)! * bestiary.sureFoil / 100).toLocaleString("en-US"));
-  assert.ok(text.includes(`Every ${regular} kills of a monster give you the foil of its card. For a boss or rare spawn it's `
-    + `every ${boss} kills, and for an event boss every ${event}. Boss monsters that spawn in crowds, such as Salamander, `
-    + `take ${regular} like regular ones. Every ${sureElite} elites of a monster give you its elite card.`));
   assert.match(text, new RegExp(`\\+${album.sizeBonus}% damage .* once ${album.sizeCards} cards of that size`));
   assert.match(text, new RegExp(`All stats \\+1 for every ${album.mvpCards}\\.`));
   assert.match(text, new RegExp(`Every ${album.step} cards:\\*\\* EXP and Item Find \\+1%`));

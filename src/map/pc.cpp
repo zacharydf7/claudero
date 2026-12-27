@@ -6785,17 +6785,23 @@ bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance, 
 }
 
 /**
+ * Whether an item is a rare drop, one under 1%, for its beam of light (clif_dropflooritem) and @rareloot.
+ * @param drop_rate: Its chance to drop, out of 10000; 0 if not known, which counts as not rare
+ */
+bool pc_is_rare_drop(uint32 drop_rate)
+{
+	return drop_rate > 0 && drop_rate < 100;
+}
+
+/**
  * Tells a player who turned on @rareloot (npc/custom/commands.txt sets RareLoot) that they got a rare item.
  * @param sd: Player who got the item
  * @param nameid: Item they got
- * @param drop_rate: Its chance to drop, out of 10000; 0 if not known, which counts as not rare
+ * @param drop_rate: Its chance to drop (pc_is_rare_drop)
  */
 void pc_rareloot_notice(map_session_data& sd, t_itemid nameid, uint32 drop_rate)
 {
-	// Drops under 1% are rare.
-	constexpr uint32 RARE_LOOT_MAX_RATE = 100;
-
-	if (drop_rate == 0 || drop_rate >= RARE_LOOT_MAX_RATE || pc_readglobalreg(&sd, add_str("RareLoot")) == 0)
+	if (!pc_is_rare_drop(drop_rate) || pc_readglobalreg(&sd, add_str("RareLoot")) == 0)
 		return;
 
 	char message[CHAT_SIZE_MAX];

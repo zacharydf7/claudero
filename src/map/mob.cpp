@@ -4220,7 +4220,7 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 
 				if((temp = pc_additem(mvp_sd,&item,1,LOG_TYPE_PICKDROP_PLAYER)) != 0) {
 					clif_additem(mvp_sd,0,0,temp);
-					map_addflooritem(&item,1,mvp_sd->m,mvp_sd->x,mvp_sd->y,mvp_sd->status.char_id,(second_sd?second_sd->status.char_id:0),(third_sd?third_sd->status.char_id:0),1,0,true,DIR_CENTER);
+					map_addflooritem(&item,1,mvp_sd->m,mvp_sd->x,mvp_sd->y,mvp_sd->status.char_id,(second_sd?second_sd->status.char_id:0),(third_sd?third_sd->status.char_id:0),1,0,true,DIR_CENTER,BL_NUL,entry->rate);	// Custom: the rate, for its beam (#302)
 				}
 
 				if (i_data->flag.broadcast)
@@ -5337,6 +5337,12 @@ int32 mob_clone_spawn(map_session_data *sd, int16 m, int16 x, int16 y, const cha
 	status->hp = status->max_hp;
 	status->sp = status->max_sp;
 	memcpy(&db->vd, &sd->vd, sizeof(struct view_data));
+	// The client draws a class's look on a monster as a woman, and closes if the class has none (#298, #300), so a man's
+	// clone looks like a Doppelganger.
+	if (sd->status.sex == SEX_MALE) {
+		db->vd = {};
+		db->vd.look[LOOK_BASE] = MOBID_DOPPELGANGER;
+	}
 	db->base_exp=1;
 	db->job_exp=1;
 	db->range2=AREA_SIZE; //Let them have the same view-range as players.

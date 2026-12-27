@@ -53,8 +53,8 @@ The monster comes after you right away, so be ready before you use a Bloody Bran
 
 ## What it counts for
 
-What you called up gives the same experience, drops and cards as it would in the wild, and it counts for your bestiary,
-your foil and elite cards and your weekly card bounties. There are a few exceptions:
+What you called up gives the same experience, drops and cards as it would in the wild, and it counts for your bestiary
+and your weekly card bounties. There are a few exceptions:
 
 - **Quests, daily bounties and the Armory's trials:** nothing you call up counts for them, and neither do any helpers it
   summons.

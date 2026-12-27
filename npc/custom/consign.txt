@@ -709,9 +709,11 @@ OnRefresh:
 		+ "c.`head_mid`, c.`head_bottom`, IFNULL(s.`title`, '') FROM `char` c LEFT JOIN `consign_stall` s "
 		+ "ON s.`char_id` = c.`char_id` WHERE c.`char_id` = " + .@cid, .@name$, .@class, .@sex$, .@hair, .@hairColor,
 		.@clothColor, .@top, .@mid, .@bottom, .@title$;
+	// It stays out of sight until it's dressed: setnpcdisplay makes it a woman, and the client closes if the class has
+	// none, as for a Minstrel (#300).
+	disablenpc strnpcinfo(3);
 	// The display name keeps the stall's number after the #, which the client hides, for strnpcinfo(2).
 	setnpcdisplay strnpcinfo(3), .@name$ + "#" + strnpcinfo(2), .@class;
-	enablenpc strnpcinfo(3);
 	.@gid = getnpcid(0);
 	setunitdata .@gid, UNPC_SEX, .@sex$ == "M";
 	setunitdata .@gid, UNPC_HAIRSTYLE, .@hair;
@@ -721,6 +723,7 @@ OnRefresh:
 	setunitdata .@gid, UNPC_HEADMIDDLE, .@mid;
 	setunitdata .@gid, UNPC_HEADBOTTOM, .@bottom;
 	setunitdata .@gid, UNPC_DEADSIT, 2;
+	enablenpc strnpcinfo(3);
 	waitingroom .@title$ == "" ? .@name$ + "'s Stall" : .@title$, 0;
 	end;
 }

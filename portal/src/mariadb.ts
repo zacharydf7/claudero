@@ -731,7 +731,7 @@ export class MariaDbStore implements Store {
   async monsterRecord(accountId: number, monsterId: number, cards: number[]): Promise<MonsterRecord> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
       "SELECT `key`, `index`, value FROM acc_reg_num WHERE account_id = ? AND (`key` IN (?, ?, ?, ?) "
-      + "OR (`key` IN ('#BestSlain', '#EliteSlain') AND `index` = ?) OR (`key` = '#CardLuck' AND `index` IN (?)))",
+      + "OR (`key` = '#BestSlain' AND `index` = ?) OR (`key` = '#CardLuck' AND `index` IN (?)))",
       [accountId, `#Drop_${monsterId}`, `#DropX_${monsterId}`, `#DropM_${monsterId}`, `#Loot_${monsterId}`, monsterId,
         cards.length ? cards : [0]]);
     return monsterRecord(monsterId, rows.map((row) => ({ key: row.key, index: Number(row.index),

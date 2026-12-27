@@ -10,6 +10,41 @@ foils = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(foils)
 
 
+class HiddenRollTests(unittest.TestCase):
+    def setUp(self):
+        script = (foils.ROOT / 'npc/custom/bestiary.txt').read_text(encoding='utf-8')
+        number = lambda name: int(re.search(r'\$@%s = (\d+);' % name, script)[1])
+        last = lambda name: int(re.search(r'setarray \$@%s, ([\d, ]+);' % name, script)[1].split(', ')[-1])
+        self.needed = {name: last(name) * number('SureFoil') // 100
+                       for name in ('BestTier', 'BestBossTier', 'BestEventTier')} | {'elite': number('SureElite')}
+        steps, up, down = map(int, re.search(
+            r'\.@i < (\d+); \.@i\+\+\)\n\t\t\$@SureRise\[\.@i\] = \$@SureRise\[\.@i - 1\] \* (\d+) / (\d+);',
+            script).groups())
+        rise = [number(r'SureRise\[0\]')]
+        while len(rise) < steps:
+            rise.append(rise[-1] * up // down)
+        rolled = re.search(r'\.@count < \.@need && rand\(1000000\) >= (.+)\)\n', script)[1]
+        rolled = rolled.replace('$@SureRise', 'rise').replace('.@', '').replace('/', '//')
+        self.odds = lambda count, need: eval(rolled, {'rise': rise, 'count': count, 'need': need})
+
+    def test_hidden_roll_should_start_low_and_never_fall_when_given_every_count(self):
+        for name, need in self.needed.items():
+            with self.subTest(name=name):
+                odds = [self.odds(count, need) for count in range(1, need)]
+                self.assertEqual(odds[0], 1000000 // (2 * need))
+                self.assertEqual(odds, sorted(odds))
+                self.assertGreater(odds[-1], 100 * odds[0])
+
+    def test_hidden_roll_should_give_the_card_about_two_fifths_of_the_way_on_average_when_given_every_count(self):
+        for name, need in self.needed.items():
+            with self.subTest(name=name):
+                average, left = 0, 1
+                for count in range(1, need + 1):
+                    average += left
+                    left *= 1 - self.odds(count, need) / 1000000 if count < need else 0
+                self.assertAlmostEqual(average / need, 0.41, delta=0.01)
+
+
 class FoilTests(unittest.TestCase):
     def test_scale_script_should_raise_by_a_fifth_and_at_least_one_when_given_amounts(self):
         script, changes = foils.scale_script('bonus bDef,8; bonus bVit,2; bonus2 bSubEle,Ele_Neutral,40;')
