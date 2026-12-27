@@ -29,9 +29,10 @@ def number(name, script):
     return int(re.search(r'%s = (\d+);' % re.escape(name), script)[1])
 
 
-def reachable(name, start):
-    """Every cell of the map a player can get to from start, on foot and by its flights."""
-    over, found, queue = flights(name), set(), [start]
+def reachable(name, start, over=None):
+    """Every cell of the map a player can get to from start, on foot and by the {cell: landing} of over, its flights
+    by default."""
+    over, found, queue = over or flights(name), set(), [start]
     while queue:
         at = queue.pop()
         if at in found:

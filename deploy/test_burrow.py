@@ -38,7 +38,9 @@ class LaneTests(unittest.TestCase):
 
     def test_warps_should_land_outside_the_lanes_when_they_lead_to_the_first_floor(self):
         spots = [(int(x), int(y)) for x, y in re.findall(r',a2_hive01,(\d+),(\d+)$', ACT2, re.M)]
+        width, _height, cells = map_cells('a2_hive01')
         self.assertTrue(spots)
+        self.assertEqual([(x, y) for x, y in spots if cells[y * width + x] not in (0, 3, 6)], [])
         self.assertEqual([(x, y) for x, y in spots for x0, x1, y0, y1 in lanes()
                           if x0 <= x <= x1 and y0 <= y <= y1], [])
 

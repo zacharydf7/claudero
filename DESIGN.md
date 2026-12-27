@@ -1043,11 +1043,11 @@ to the next, so a new player always knows where to go and never has to look up a
   the calculator picks for it, and most tie a second fourth-class skill to that one, which nothing in Tier 5 or 6 does. A
   skill they cast costs no AP and needs no status or weapon (uniquecast). Twenty of the Unmade's normal monsters carry
   one each, and each of its bosses has one of its own.
-- Every act map but the camps, Act 1's nine fields, the Rotwood Den, the Moonlit Hollows, Act 2's eight fields and
-  Gloamhaven Manor is a clone of an official map with its own name, monsters and NPCs, so official content stays where
-  it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client. Emberfall
-  Road and Hollow, and Glassrain Flats and Glasstorm Wastes, still stand on the official ground that Greenwood Road,
-  Spore Hollow, Sunscorch Flats and Windswept Wastes had before their own maps.
+- Every act map but the camps, Act 1's and Act 2's fields and dungeon floors, and Gloamhaven Manor is a clone of an
+  official map with its own name, monsters and NPCs, so official content stays where it was and can be replaced piece
+  by piece. deploy/maps.py builds the clones on the server and in the client. Emberfall Road and Hollow, and Glassrain
+  Flats and Glasstorm Wastes, still stand on the official ground that Greenwood Road, Spore Hollow, Sunscorch Flats and
+  Windswept Wastes had before their own maps, and the Sealed Tomb is a clone too.
 - Each area shows its name and recommended power when a player walks in.
 - Gravestones (#180, npc/custom/tombs.txt): a rare monster or field boss leaves a gravestone where it fell until it
   respawns, showing who killed it, when, and how long until it returns. For a cost in its own map's materials (Kafra
@@ -1305,8 +1305,8 @@ to the next, so a new player always knows where to go and never has to look up a
 - Act 2 is a desert for levels 33 to 56. Once a character has beaten the Moonlit Lady, the Caravan Masters travel
   between Hunter's Rest and Dunewatch, a camp with every service Hunter's Rest has. The road leads from Sunscorch
   Flats through Chittering Canyon and the Windswept Wastes to the Valley of Kings and down the Sun King's Descent, with
-  the Embalmer's Crypt, the Burrow and the Mirage Oasis to the sides. Its eight fields are maps of our own and the
-  rest are clones of less familiar ones, so the act feels new. The Sheriff's quests send players after the act's four
+  the Embalmer's Crypt, the Burrow and the Mirage Oasis to the sides. Its eight fields and seven dungeon floors
+  are maps of our own. The Sheriff's quests send players after the act's four
   bosses, each with a unique of its own: the Embalmer for a skill point, the Hive Regent for a unique, Old Sawtooth for
   a set item, and the Sun King.
 - Act 2's side quests (npc/custom/act2_side.txt) follow Act 1's, harder and better paid: grit and hair for the Well
@@ -1359,12 +1359,12 @@ to the next, so a new player always knows where to go and never has to look up a
   Scorpion and Carrion Bat cards are the map's chase cards. The Desert Walker set takes the Dune Crawler and Sunscale
   Lizard cards from the flats and the Dust Devil card from here.
 - The Embalmer's Crypt (levels 35 to 40, #222, npc/custom/embalmers_crypt.txt) is a workshop of the dead that players
-  open one chamber at a time. Its seven monsters each have a card and a room: 22 Embalmer's Acolytes, which curse, in
+  open one chamber at a time. Its seven monsters each have a card and a room: 26 Embalmer's Acolytes, which curse, in
   the embalming rooms, 18 Bound Servants, which curse too, in the east, 14 Jackal Wardens, which come to each other's
   aid, in the great hall, 14 Crypt Ghouls, which poison, in the ossuary, 12 Sun Priests, which cast Fire Bolt, in the
-  chapel, and 10 Asp Matrons, which poison, in the sealed chambers. The 42 Crypt Mummies, which strike twice, are
-  everywhere. Seven chambers in the north are walled off (setwall) and each opens for good, per character, to the right
-  one of four canopic jars. A carving over the door is the clue, and a wrong jar breaks and has two Asp Matrons come
+  chapel, and 10 Asp Matrons, which poison, in the sealed chambers. The 58 Crypt Mummies, which strike twice, are
+  everywhere. Seven chambers in the north have no way in but their doors, and each opens for good, per character, to
+  the right one of four canopic jars. A carving over the door is the clue, and a wrong jar breaks and has two Asp Matrons come
   out of the wall. A chamber has a tablet and a chest, which opens free once and then for one more jar a day. Jars come
   from Bound Servants (12%), from every Embalmed elite, one for each player who helped, and from Brother Halim, who
   swaps two for one. An Embalmed elite's wraps crawl to the nearest ordinary monster, which then takes 40% less damage
@@ -1409,10 +1409,10 @@ to the next, so a new player always knows where to go and never has to look up a
   don't fight, and each one broken gives +10% ATK and MATK for 30 seconds, up to three times. On the second floor Hive
   Soldiers go by what a player smells of (@scent), one thing at a time: nothing (they attack within 7 cells), Masking
   Musk (never), an alarm (four at a time from 32 cells away, for 25% more base EXP) or a queen. Any water washes it
-  off. Elites on both floors are Hivebound: they spray whoever's near with alarm when they die. The monsters: 40 Burrow
-  Rollers and 40 Hive Drones in all the tunnels, 22 Glowback Beetles in the third and 20 Pupae in the fourth; below, 40
+  off. Elites on both floors are Hivebound: they spray whoever's near with alarm when they die. The monsters: 58 Burrow
+  Rollers and 58 Hive Drones in all the tunnels, 34 Glowback Beetles in the third and 20 Pupae in the fourth; below, 54
   Soldiers everywhere, 20 Chitin Thieves in the fungus, which run for the water, 18 Rollers and 16 Glowbacks in the
-  waste runs and 14 Ironclaw Scorpions in their den. Flee doesn't stop the rollers, glowbacks, soldiers or scorpions.
+  big nest and 14 Ironclaw Scorpions in their den. Flee doesn't stop the rollers, glowbacks, soldiers or scorpions.
   The Crimson Moth, every 10 minutes, puts whoever is farthest away to sleep, and a waste ball costs it 2%. The
   Broodmaw, every 15, spits puddles in front of it and digs under once. The Hive Regent, every 20, has three stages: its
   sting along a line, an alarm on one player that calls Soldiers until they wash, and attacks from under the floor,

@@ -8,7 +8,7 @@ from stars.build import map_cells, walk_steps
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = (ROOT / 'npc/custom/embalmers_crypt.txt').read_text(encoding='utf-8')
-MAP, ENTRANCE, WALL_ROW = 'a2_crypt', (119, 8), 220
+MAP, ENTRANCE, WALL_ROW = 'a2_crypt', (119, 8), 219    # the row between the corridor and the chambers
 
 
 def places(name):
@@ -31,12 +31,11 @@ class ChamberTests(unittest.TestCase):
             self.assertEqual(len(found), 7)
         self.assertEqual(set(array(SCRIPT, '$@CryptLock')), {0, 1, 2, 3})
 
-    def test_walls_should_close_every_chamber_and_nothing_else_when_up(self):
+    def test_chambers_should_be_shut_off_and_everything_else_open_when_walked_to_from_the_entrance(self):
         doors = array(SCRIPT, '$@CryptDoorX')
-        walls = {(door + i, WALL_ROW) for door in doors for i in range(4)}
-        outside = walk_steps(MAP, ENTRANCE, walls)
+        outside = walk_steps(MAP, ENTRANCE)
         self.assertFalse([at for at in outside if at[1] > WALL_ROW])
-        inside = [walk_steps(MAP, (door + 2, 224), walls) for door in doors]
+        inside = [walk_steps(MAP, (door + 2, 224)) for door in doors]
         npcs = [(int(x), int(y)) for x, y in re.findall(r'^%s,(\d+),(\d+),4\t' % MAP, SCRIPT, re.M)]
         self.assertGreater(len(npcs), 30)
         for at in npcs:

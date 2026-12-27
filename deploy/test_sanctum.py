@@ -3,6 +3,7 @@ import re
 import unittest
 from pathlib import Path
 
+from stars.build import map_cells, walk_steps
 from test_skyfall import reachable
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,6 +67,23 @@ class VaultTests(unittest.TestCase):
             with self.subTest(chest=k):
                 vault = k // number('Chests')
                 self.assertLessEqual(max(abs(x - marks[0][vault]), abs(y - marks[1][vault])), 17)
+
+
+class LightTests(unittest.TestCase):
+    def test_cover_should_be_close_when_the_king_gathers_his_light_anywhere_along_the_carpet(self):
+        width, _height, cells = map_cells('a2_dun04')
+
+        def sees(x, y, to_x, to_y):
+            """F_InSight (area_tools.txt)"""
+            far = max(abs(to_x - x), abs(to_y - y), 1)
+            return all(cells[(y + int((to_y - y) * s / far)) * width + x + int((to_x - x) * s / far)] != 1
+                       for s in range(1, far))
+        for x in (143, 149, 156):
+            for y in range(200, 237, 4):
+                with self.subTest(x=x, y=y):
+                    # A diagonal step, the slowest, takes 210 ms at normal speed.
+                    self.assertTrue([at for at, steps in walk_steps('a2_dun04', (x, y)).items()
+                                     if steps * 210 <= min(numbers('Gathers')) and not sees(x, y, *at)])
 
 
 class StoryTests(unittest.TestCase):

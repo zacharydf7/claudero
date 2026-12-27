@@ -3,11 +3,13 @@ import re
 import unittest
 from pathlib import Path
 
+from items.build import array
 from stars.build import act_areas, walk_steps
+from test_skyfall import reachable
 
 CUSTOM = Path(__file__).resolve().parents[1] / 'npc/custom'
 SCRIPTS = '\n'.join(path.read_text(encoding='utf-8') for path in sorted(CUSTOM.rglob('*.txt')))
-OURS = r'a1_(?:fild|dun)0\d|a1_den|a2_fild0[1-8]'
+OURS = r'a1_(?:fild|dun)0\d|a1_den|a2_fild0[1-8]|a2_crypt|a2_hive0\d|a2_dun0\d'
 WAYPOINTS = {name: waypoint for name, _, _, waypoint in act_areas() if re.fullmatch(OURS, name)}
 NOWHERE = {(0, 0), (1, 1)}    # anywhere on the map, and where scripts keep the NPCs they move into place
 LONGEST_WALK = 14  # what a monster walks around a corner (OFFICIAL_WALKPATH, src/map/unit.cpp)
@@ -18,7 +20,7 @@ SPOTS = {'a1_fild01': ('greenwood', ['.Sign']), 'a1_fild02': ('spore_hollow', ['
          'a1_fild07': ('adderstone', ['$@GulchWarm', '$@GulchFire']),
          'a1_fild08': ('mirefen', ['.Drum', '.Route', '.Ambush']),
          'a1_dun03': ('moonlit_hollows', ['.Route']), 'a1_dun04': ('moonlit_hollows', ['.Lantern']),
-         'a2_fild01': ('sunscorch', ['.Glint'])}
+         'a2_fild01': ('sunscorch', ['.Glint']), 'a2_hive02': ('burrow', ['.Water'])}
 
 
 def places(script, name):
@@ -29,14 +31,23 @@ def places(script, name):
     return list(zip(xs, ys, strict=True))
 
 
+def reached(name, waypoint):
+    """Every cell players get to from the waypoint, on foot, by the area's own warps and through the crypt's doors."""
+    over = {(int(x), int(y)): (int(to_x), int(to_y)) for x, y, to_x, to_y in re.findall(
+        rf'^{name},(\d+),(\d+),0\twarp\t[^\t]+\t\d+,\d+,{name},(\d+),(\d+)', SCRIPTS, re.M)}
+    if name == 'a2_crypt':
+        over |= {(door + 1, 212): (door + 2, 224) for door in array(SCRIPTS, '$@CryptDoorX')}
+    return reachable(name, waypoint, over)
+
+
 class FieldsTests(unittest.TestCase):
     """These fields and dungeons stand on maps of our own, so nothing official vouches for their cells."""
 
     def test_field_spots_should_be_reachable_when_players_start_at_the_waypoint(self):
-        self.assertEqual(len(WAYPOINTS), 22)
+        self.assertEqual(len(WAYPOINTS), 29)
         for name, waypoint in WAYPOINTS.items():
             with self.subTest(name):
-                steps = walk_steps(name, waypoint)
+                steps = reached(name, waypoint)
                 spots = {(int(x), int(y)) for x, y in re.findall(
                     rf'\b{name}"?, ?(\d+), ?(\d+)(?!,\d+,\d+\t(?:boss_)?monster|\d)', SCRIPTS)}
                 if name in SPOTS:
@@ -63,7 +74,7 @@ class FieldsTests(unittest.TestCase):
 
     def test_spawns_should_have_room_when_given_each_box(self):
         for name, waypoint in WAYPOINTS.items():
-            steps = walk_steps(name, waypoint)
+            steps = reached(name, waypoint)
             for x, y, xs, ys, amount in re.findall(
                     rf'^{name},(\d+),(\d+),(\d+),(\d+)\t(?:boss_)?monster\t[^\t]+\t\d+,(\d+)', SCRIPTS, re.M):
                 x, y, xs, ys = map(int, (x, y, xs, ys))

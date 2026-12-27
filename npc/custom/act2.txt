@@ -1,8 +1,8 @@
 //===== Act 2 ================================================
 //= The second act, a desert, for about levels 33 to 56. The Caravan Masters in both camps travel between Hunter's Rest
 //= and Dunewatch, the Act 2 camp, once the character has beaten the Moonlit Lady. The camp, which has every
-//= service Hunter's Rest has, and the eight fields are maps of our own. The rest are clones of official ones
-//= (deploy/maps.py).
+//= service Hunter's Rest has, the eight fields and the seven dungeon floors are maps of our own. The rest are clones
+//= of official ones (deploy/maps.py).
 //=
 //= Dunewatch > Sunscorch Flats > Chittering Canyon > Windswept Wastes > Valley of Kings > Sun King's Descent F1 to F3 >
 //= Sun King's Sanctum, with side ways: the Whistling Spires between Sunscorch Flats and Chittering Canyon, south of the
@@ -45,8 +45,8 @@ a2_fild08	mapflag	loadevent
 
 //===== Warps ================================================
 // As in Act 1, on a clone each warp sits where the original map's own warp was, and exits whose original neighbors
-// aren't part of the act are paired across the act. The crypt and the sanctum, which have no way in on the originals,
-// get portals, and where a map has a second way in, its gate sits at a dead end of the original.
+// aren't part of the act are paired across the act. Where a map has a second way in, its gate sits at a dead end of the
+// original.
 
 a2_camp,134,82,0	warp	a2_camp_fild01	1,4,a2_fild01,37,246
 a2_fild01,33,246,0	warp	a2_fild01_camp	1,1,a2_camp,129,82
@@ -69,7 +69,7 @@ a2_fild05,31,263,0	warp	a2_fild05_fild03	1,1,a2_fild03,361,267
 a2_fild03,243,368,0	warp	a2_fild03_fild05b	1,1,a2_fild05,380,308
 a2_fild05,385,308,0	warp	a2_fild05_fild03b	1,1,a2_fild03,243,363
 
-// The Burrow: down from Chittering Canyon, with the first floor's tunnels as on the original, and two ways down.
+// The Burrow: down from Chittering Canyon, with warps between the first floor's tunnels, and two ways down.
 a2_fild02,115,50,0	warp	a2_fild02_hive01	1,1,a2_hive01,367,44
 a2_hive01,371,44,0	warp	a2_hive01_fild02	1,1,a2_fild02,115,55
 a2_hive01,87,212,0	warp	a2_hive01_1	1,1,a2_hive01,169,227
@@ -207,10 +207,10 @@ a2_fild06,180,70,60,16	monster	Carrion Bat	31180,16,5000,10000
 // embalmers_crypt.txt. Crypt Mummies, which strike twice, are everywhere. The others keep to their own rooms: the
 // Embalmer's Acolytes, which curse, to the embalming rooms in the southwest, the Bound Servants, which curse too, to
 // their quarters in the east, the Jackal Wardens, which come to each other's aid, to the great hall, the Crypt Ghouls,
-// which poison, to the ossuary in the southeast, and the Sun Priests, which cast Fire Bolt, to the round chapel. The
-// Asp Matrons, which poison, are behind the seven sealed doors in the north.
-a2_crypt,0,0	monster	Crypt Mummy	31074,42
-a2_crypt,35,68,25,30	monster	Embalmer's Acolyte	31184,22,5000,10000
+// which poison, to the ossuary in the southeast, and the Sun Priests, which cast Fire Bolt, to the chapel in the
+// northwest. The Asp Matrons, which poison, are behind the seven sealed doors in the north.
+a2_crypt,0,0	monster	Crypt Mummy	31074,58
+a2_crypt,35,68,25,30	monster	Embalmer's Acolyte	31184,26,5000,10000
 a2_crypt,218,135,15,15	monster	Bound Servant	31075,18,7000,15000
 a2_crypt,118,110,13,11	monster	Jackal Warden	31185,14,7000,15000
 a2_crypt,213,28,13,15	monster	Crypt Ghoul	31076,14,10000,20000
@@ -244,15 +244,15 @@ a2_fild02,262,245,12,12	boss_monster	Canyon Chimera	31200,1,1350000,450000
 // floor: Burrow Rollers, which strike the ground, and Hive Drones, which poison, in all four tunnels, Glowback Beetles,
 // which blind, in the third, and Brood Pupae, which never move, in the fourth. The Crimson Moth is at the west end of
 // the second.
-a2_hive01,0,0	monster	Burrow Roller	31201,40
-a2_hive01,0,0	monster	Hive Drone	31202,40
-a2_hive01,210,164,120,15	monster	Glowback Beetle	31204,22,5000,10000
+a2_hive01,0,0	monster	Burrow Roller	31201,58
+a2_hive01,0,0	monster	Hive Drone	31202,58
+a2_hive01,210,164,120,15	monster	Glowback Beetle	31204,34,5000,10000
 a2_hive01,219,227,16,15	monster	Brood Pupa	31203,20,22000,45000
 a2_hive01,60,100,10,3	boss_monster	Crimson Moth	31208,1,600000
 // Second floor: Hive Soldiers, which strike with fire, are everywhere. Chitin Thieves live in the fungus in the east,
-// Burrow Rollers and Glowback Beetles in the waste runs in the northwest, and Ironclaw Scorpions in their den in the
+// Burrow Rollers and Glowback Beetles in the big nest in the northwest, and Ironclaw Scorpions in their den in the
 // southwest, with the Broodmaw. The Hive Regent is in the southeast.
-a2_hive02,0,0	monster	Hive Soldier	31206,40
+a2_hive02,0,0	monster	Hive Soldier	31206,54
 a2_hive02,192,103,24,20	monster	Chitin Thief	31205,20,5000,10000
 a2_hive02,62,160,34,34	monster	Burrow Roller	31201,18,5000,10000
 a2_hive02,62,160,34,34	monster	Glowback Beetle	31204,16,5000,10000
@@ -338,15 +338,15 @@ a2_fild08,205,248,5,5	boss_monster	The Last Vizier	31707,1,1350000,450000
 // fights are in descent.txt. F1, the Workings: Ember Wisps, which strike with fire, are everywhere. Cinder Scorpions,
 // which poison and strike with fire, dig in the ore veins in the northeast, Forge Drudges, which pierce armor, haul along
 // the cart tracks in the middle, and Furnace Hounds, which strike twice and with fire, keep the forges in the south.
-a2_dun01,0,0	monster	Ember Wisp	31242,45
-a2_dun01,225,195,40,28	monster	Cinder Scorpion	31243,26,5000,10000
+a2_dun01,0,0	monster	Ember Wisp	31242,58
+a2_dun01,225,195,40,28	monster	Cinder Scorpion	31243,32,5000,10000
 a2_dun01,128,160,36,26	monster	Forge Drudge	31710,10,7000,15000
 a2_dun01,205,118,42,20	monster	Forge Drudge	31710,14,7000,15000
-a2_dun01,125,62,42,24	monster	Furnace Hound	31244,20,10000,20000
+a2_dun01,125,62,42,24	monster	Furnace Hound	31244,26,10000,20000
 // F2, the Ash Halls: Cinder Scorpions are everywhere, Sun Djinns in the northeast, Ember Wisps in the middle and the
 // east, and Ash Drakes, which breathe fire and stun, in the smoke in the west. The Molten Salamander is in the southwest.
-a2_dun02,0,0	monster	Cinder Scorpion	31243,45
-a2_dun02,165,180,45,20	monster	Sun Djinn	31245,22,7000,15000
+a2_dun02,0,0	monster	Cinder Scorpion	31243,60
+a2_dun02,165,180,45,20	monster	Sun Djinn	31245,28,7000,15000
 a2_dun02,110,70,30,28	monster	Ember Wisp	31242,12,5000,10000
 a2_dun02,190,110,20,28	monster	Ember Wisp	31242,10,5000,10000
 a2_dun02,70,122,45,24	monster	Ash Drake	31246,18,10000,20000
@@ -354,8 +354,8 @@ a2_dun02,62,45,5,5	boss_monster	Molten Salamander	31250,1,600000
 // F3, the Magma Heart: Sun Djinns and Ash Drakes are everywhere, Pyre Spirits, which cast Fire Ball and blind, in the two
 // halls of vents in the east, Brand Imps, which strike with fire and cast Fire Wall, in the west, and Magma Colossi, which
 // strike with fire, stun and pierce armor, in the southwest. Cinderhorn is in the south.
-a2_dun03,0,0	monster	Sun Djinn	31245,45
-a2_dun03,0,0	monster	Ash Drake	31246,26,15000
+a2_dun03,0,0	monster	Sun Djinn	31245,52
+a2_dun03,0,0	monster	Ash Drake	31246,34,15000
 a2_dun03,225,220,38,34	monster	Pyre Spirit	31247,13,5000,10000
 a2_dun03,235,95,30,38	monster	Pyre Spirit	31247,13,5000,10000
 a2_dun03,100,205,45,18	monster	Brand Imp	31248,14,7000,15000
@@ -366,10 +366,10 @@ a2_dun03,200,45,5,5	boss_monster	Cinderhorn	31251,1,1200000
 // room. Its vaults, its boss's fight and its Seneschal are in sanctum.txt. Sun Courtiers, which cast Fire Bolt and put
 // foes to sleep, are everywhere. Gilded Sentinels, which stun and pierce armor, stand in the two halls in the northwest
 // and northeast, Royal Mummies, which breathe darkness, in the crypts in the south, and Gilded Mimics in the four vaults.
-a2_dun04,0,0	monster	Sun Courtier	31252,45
-a2_dun04,72,220,24,28	monster	Gilded Sentinel	31253,12,12000,25000
-a2_dun04,225,222,24,28	monster	Gilded Sentinel	31253,12,12000,25000
-a2_dun04,150,28,30,18	monster	Royal Mummy	31078,12,15000,30000
+a2_dun04,0,0	monster	Sun Courtier	31252,60
+a2_dun04,72,220,24,28	monster	Gilded Sentinel	31253,15,12000,25000
+a2_dun04,225,222,24,28	monster	Gilded Sentinel	31253,15,12000,25000
+a2_dun04,150,28,30,18	monster	Royal Mummy	31078,16,15000,30000
 a2_dun04,70,167,17,17	monster	Gilded Mimic	31079,2,30000,60000
 a2_dun04,230,167,17,17	monster	Gilded Mimic	31079,2,30000,60000
 a2_dun04,70,100,17,17	monster	Gilded Mimic	31079,2,30000,60000

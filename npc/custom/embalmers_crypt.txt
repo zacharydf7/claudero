@@ -16,10 +16,6 @@ OnInit:
 	.Map$ = "a2_crypt";
 	// The seven chambers: the west end of each doorway, which is four cells wide
 	setarray $@CryptDoorX, 6, 42, 78, 114, 150, 186, 222;
-	// Walls outlive a script reload.
-	for (.@i = 0; .@i < getarraysize($@CryptDoorX); .@i++)
-		if (!checkwall("cryptdoor" + .@i))
-			setwall .Map$, $@CryptDoorX[.@i], 220, 4, 6, false, "cryptdoor" + .@i;
 	// The jars, and the one each chamber takes, as an index into them
 	setarray $@CryptJar, 60609, 60610, 60611, 60612;	// Jackal, Falcon, Baboon and Human Jar
 	setarray $@CryptLock, 0, 2, 0, 3, 2, 1, 3;
@@ -440,7 +436,7 @@ a2_crypt,1,1,0	duplicate(Oil#ec0)	Oil#ec4	4_ENERGY_BLACK
 		specialeffect EF_STONECURSE, AREA;
 		dispbottom "The stone hands close, and the jar breaks. That's not what this one would have missed. Something " +
 			"slides out of the wall to complain.", 0xE8D9A0;
-		areamonster "a2_crypt", .@inX - 3, 215, .@inX + 1, 217, "--ja--", 31186, 2;	// Asp Matron
+		areamonster "a2_crypt", .@inX - 3, 207, .@inX + 1, 209, "--ja--", 31186, 2;	// Asp Matron
 		for (.@i = 0; .@i < 2; .@i++)
 			unitattack $@mobid[.@i], getcharid(3);
 		end;
@@ -470,22 +466,22 @@ OnInit:
 	}
 	end;
 }
-a2_crypt,7,218,4	duplicate(CryptDoor)	Sealed Door#ed0	4_GARGOYLE_STATUE
-a2_crypt,43,218,4	duplicate(CryptDoor)	Sealed Door#ed1	4_GARGOYLE_STATUE
-a2_crypt,79,218,4	duplicate(CryptDoor)	Sealed Door#ed2	4_GARGOYLE_STATUE
-a2_crypt,115,218,4	duplicate(CryptDoor)	Sealed Door#ed3	4_GARGOYLE_STATUE
-a2_crypt,151,218,4	duplicate(CryptDoor)	Sealed Door#ed4	4_GARGOYLE_STATUE
-a2_crypt,187,218,4	duplicate(CryptDoor)	Sealed Door#ed5	4_GARGOYLE_STATUE
-a2_crypt,223,218,4	duplicate(CryptDoor)	Sealed Door#ed6	4_GARGOYLE_STATUE
+a2_crypt,7,212,4	duplicate(CryptDoor)	Sealed Door#ed0	4_GARGOYLE_STATUE
+a2_crypt,43,212,4	duplicate(CryptDoor)	Sealed Door#ed1	4_GARGOYLE_STATUE
+a2_crypt,79,212,4	duplicate(CryptDoor)	Sealed Door#ed2	4_GARGOYLE_STATUE
+a2_crypt,115,212,4	duplicate(CryptDoor)	Sealed Door#ed3	4_GARGOYLE_STATUE
+a2_crypt,151,212,4	duplicate(CryptDoor)	Sealed Door#ed4	4_GARGOYLE_STATUE
+a2_crypt,187,212,4	duplicate(CryptDoor)	Sealed Door#ed5	4_GARGOYLE_STATUE
+a2_crypt,223,212,4	duplicate(CryptDoor)	Sealed Door#ed6	4_GARGOYLE_STATUE
 
 // The way out always works, since a Fly Wing can land anybody in a sealed chamber.
-a2_crypt,7,221,0	warp	cryptout0	1,0,a2_crypt,8,216
-a2_crypt,43,221,0	warp	cryptout1	1,0,a2_crypt,44,216
-a2_crypt,79,221,0	warp	cryptout2	1,0,a2_crypt,80,216
-a2_crypt,115,221,0	warp	cryptout3	1,0,a2_crypt,116,216
-a2_crypt,151,221,0	warp	cryptout4	1,0,a2_crypt,152,216
-a2_crypt,187,221,0	warp	cryptout5	1,0,a2_crypt,188,216
-a2_crypt,223,221,0	warp	cryptout6	1,0,a2_crypt,224,216
+a2_crypt,7,221,0	warp	cryptout0	1,0,a2_crypt,8,209
+a2_crypt,43,221,0	warp	cryptout1	1,0,a2_crypt,44,209
+a2_crypt,79,221,0	warp	cryptout2	1,0,a2_crypt,80,209
+a2_crypt,115,221,0	warp	cryptout3	1,0,a2_crypt,116,209
+a2_crypt,151,221,0	warp	cryptout4	1,0,a2_crypt,152,209
+a2_crypt,187,221,0	warp	cryptout5	1,0,a2_crypt,188,209
+a2_crypt,223,221,0	warp	cryptout6	1,0,a2_crypt,224,209
 
 -	script	CryptTablet	-1,{
 	.@k = atoi(charat(strnpcinfo(2), 2));
@@ -1090,8 +1086,8 @@ OnInit:
 // They stand among the dead on purpose: lighting them is meant to be a race.
 a2_crypt,40,61,4	duplicate(CryptBrazier)	Crypt Brazier#0	4_ENERGY_RED
 a2_crypt,200,42,4	duplicate(CryptBrazier)	Crypt Brazier#1	4_ENERGY_RED
-a2_crypt,40,213,4	duplicate(CryptBrazier)	Crypt Brazier#2	4_ENERGY_RED
-a2_crypt,200,213,4	duplicate(CryptBrazier)	Crypt Brazier#3	4_ENERGY_RED
+a2_crypt,40,209,4	duplicate(CryptBrazier)	Crypt Brazier#2	4_ENERGY_RED
+a2_crypt,200,209,4	duplicate(CryptBrazier)	Crypt Brazier#3	4_ENERGY_RED
 
 //===== Lost Memories ========================================
 // Sefu's quest (92030): five of his things, in five of the sealed chambers (A2Sefu has a bit for each). The one in the

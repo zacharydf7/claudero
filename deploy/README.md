@@ -70,7 +70,8 @@ ships as its own `iro.grf` after `patch.grf`, so players download those pictures
 (`python deploy/iro.py <iRO folder>`) after adding items whose pictures the client lacks.
 
 The maps we made are too large for `patch.grf` too: Act 1's fields go in `act1.grf`, the Rotwood Den and the
-Moonlit Hollows in `act1dun.grf`, Act 2's fields in `act2.grf`, and the camps and Gloamhaven Manor in `camps.grf`.
+Moonlit Hollows in `act1dun.grf`, Act 2's fields in `act2.grf`, its dungeons in `act2dun.grf`, and the camps and
+Gloamhaven Manor in `camps.grf`.
 `ARCHIVES` in [build-patch.py](build-patch.py) says which files each one takes. A new one also needs a line in DATA.INI.
 
 Two kinds of file stand in for ones the client can't find, which it answers with an error box (test_npc_looks.py and
