@@ -128,7 +128,7 @@ OnAura:
 	if (.@banner) {
 		.@n = callfunc("F_UniqueAllies", 9, .@ally);
 		for (.@i = 0; .@i < .@n; .@i++)
-			bonus_script "{ bonus2 bAddRace,RC_All,12; bonus bHit,20; }", 6, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];
+			bonus_script "{ " + callfunc("F_Grows", 61077) + "bonus2 bAddRace,RC_All,12; bonus bHit,20; }", 6, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];
 	}
 	@uniqueaura = 1;
 	addtimer 5000, "Uniques::OnAura";
@@ -189,7 +189,7 @@ OnNPCKillEvent:
 		sc_start SC_TWOHANDQUICKEN, 10000, 10;
 	// Hunter's Moon
 	if (isequipped(61064) && rand(100) < 25) {
-		bonus_script "{ bonus bAspdRate,10; bonus bSpeedAddRate,25; }", 6, 1|8|1024, 1;
+		bonus_script "{ " + callfunc("F_Grows", 61064) + "bonus bAspdRate,10; bonus bSpeedAddRate,25; }", 6, 1|8|1024, 1;
 		specialeffect2 EF_HASTEUP;
 	}
 	// Censer of the Faithful
@@ -411,20 +411,20 @@ OnNPCKillEvent:
 		if (rand(100) < 15) {
 			.@n = callfunc("F_UniqueAllies", 9, .@ally);
 			for (.@i = 0; .@i < .@n; .@i++)
-				bonus_script "{ bonus bAtkRate,8; }", 6, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];
+				bonus_script "{ " + callfunc("F_Grows", 61214) + "bonus bAtkRate,8; }", 6, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];
 		}
 	}
 	// Night Mare's Horseshoe
 	if (isequipped(61215)) {
 		if (rand(100) < 10)
-			bonus_script "{ bonus bSpeedAddRate,25; }", 3, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61215) + "bonus bSpeedAddRate,25; }", 3, 1|8|1024, 1;
 	}
 	// Lantern of the Lost
 	if (isequipped(61218)) {
 		.@element = getmonsterinfo(killedrid, MOB_ELEMENT);
 		if (.@element == Ele_Undead || .@element == Ele_Ghost) {
 			percentheal 0, 3;
-			bonus_script "{ bonus bSpeedAddRate,25; }", 4, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61218) + "bonus bSpeedAddRate,25; }", 4, 1|8|1024, 1;
 		}
 	}
 	// Cutpurse's Knife
@@ -435,7 +435,7 @@ OnNPCKillEvent:
 	// Greenwood Bow
 	if (isequipped(61222)) {
 		if (rand(100) < 15)
-			bonus_script "{ bonus bLongAtkRate,15; }", 6, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61222) + "bonus bLongAtkRate,15; }", 6, 1|8|1024, 1;
 	}
 	// Furrow's Claw
 	if (isequipped(61570)) {
@@ -455,12 +455,12 @@ OnNPCKillEvent:
 	// Rimecoil's Fang
 	if (isequipped(61574)) {
 		if (rand(100) < 15)
-			bonus_script "{ bonus bFlee,20; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61574) + "bonus bFlee,20; }", 5, 1|8|1024, 1;
 	}
 	// Vashk's Reach
 	if (isequipped(61576)) {
 		if (rand(100) < 15)
-			bonus_script "{ bonus bBaseAtk,30; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61576) + "bonus bBaseAtk,30; }", 5, 1|8|1024, 1;
 	}
 	// Sporecap Hat
 	if (isequipped(61226)) {
@@ -475,14 +475,14 @@ OnNPCKillEvent:
 	// Bloodwing Cloak
 	if (isequipped(61230)) {
 		if (rand(100) < 10)
-			bonus_script "{ bonus bAspdRate,10; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61230) + "bonus bAspdRate,10; }", 5, 1|8|1024, 1;
 	}
 	// Carrion Treads
 	if (isequipped(61234)) {
 		if (rand(100) < 20)
 			percentheal 3, 0;
 		if (rand(100) < 10)
-			bonus_script "{ bonus bFlee,20; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61234) + "bonus bFlee,20; }", 5, 1|8|1024, 1;
 	}
 	// Foreman's Axe
 	if (isequipped(61236)) {
@@ -511,7 +511,7 @@ OnNPCKillEvent:
 	if (isequipped(61613)) {
 		getmapxy(.@at$, .@px, .@py);
 		if (rand(100) < 30 && distance(.@x, .@y, .@px, .@py) >= 5)
-			bonus_script "{ bonus bSpeedAddRate,25; bonus bFlee2,10; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61613) + "bonus bSpeedAddRate,25; bonus bFlee2,10; }", 5, 1|8|1024, 1;
 	}
 	// Myrrh-Soaked Biretta
 	if (isequipped(61260)) {
@@ -529,17 +529,17 @@ OnNPCKillEvent:
 	// Shellback Buckler
 	if (isequipped(61267)) {
 		if (rand(100) < 10)
-			bonus_script "{ bonus bDef,15; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61267) + "bonus bDef,15; }", 5, 1|8|1024, 1;
 	}
 	// Hornet-Wing Muffler
 	if (isequipped(61268)) {
 		if (rand(100) < 10)
-			bonus_script "{ bonus bAspdRate,10; bonus bFlee,10; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61268) + "bonus bAspdRate,10; bonus bFlee,10; }", 5, 1|8|1024, 1;
 	}
 	// Strider's Shoes
 	if (isequipped(61269)) {
 		if (rand(100) < 10)
-			bonus_script "{ bonus bSpeedAddRate,25; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61269) + "bonus bSpeedAddRate,25; }", 5, 1|8|1024, 1;
 	}
 	// Cricket-Song Circlet
 	if (isequipped(61272)) {
@@ -552,7 +552,7 @@ OnNPCKillEvent:
 	// Rolled-Shell Guard
 	if (isequipped(61274)) {
 		if (rand(100) < 10)
-			bonus_script "{ bonus bLongAtkDef,20; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61274) + "bonus bLongAtkDef,20; }", 5, 1|8|1024, 1;
 	}
 	// Skitter's Lucky Mandible
 	if (isequipped(61616)) {
@@ -562,12 +562,12 @@ OnNPCKillEvent:
 	// Skyscale Muffler
 	if (isequipped(61284)) {
 		if (rand(100) < 10)
-			bonus_script "{ bonus bFlee,20; bonus bSpeedAddRate,15; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61284) + "bonus bFlee,20; bonus bSpeedAddRate,15; }", 5, 1|8|1024, 1;
 	}
 	// Windscale Bow
 	if (isequipped(61618)) {
 		if (rand(100) < 20)
-			bonus_script "{ bonus bLongAtkRate,15; bonus bSpeedRate,25; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61618) + "bonus bLongAtkRate,15; bonus bSpeedRate,25; }", 5, 1|8|1024, 1;
 	}
 	// Toadskin Sandals
 	if (isequipped(61288)) {
@@ -577,7 +577,7 @@ OnNPCKillEvent:
 	// Crabshell Buckler
 	if (isequipped(61289)) {
 		if (rand(100) < 10)
-			bonus_script "{ bonus bShortWeaponDamageReturn,10; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61289) + "bonus bShortWeaponDamageReturn,10; }", 5, 1|8|1024, 1;
 	}
 	// Date Thief's Hood
 	if (isequipped(61291)) {
@@ -597,7 +597,7 @@ OnNPCKillEvent:
 	// Vex's Lucky Compass
 	if (isequipped(61619)) {
 		if (rand(100) < 15)
-			bonus_script "{ bonus bSpeedRate,25; bonus bCritical,15; }", 8, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61619) + "bonus bSpeedRate,25; bonus bCritical,15; }", 8, 1|8|1024, 1;
 	}
 	// Grand Toad Pouch
 	if (isequipped(61623)) {
@@ -612,7 +612,7 @@ OnNPCKillEvent:
 	// Charger's Horseshoes
 	if (isequipped(61298)) {
 		if (rand(100) < 15)
-			bonus_script "{ bonus bSpeedAddRate,25; bonus bFlee,15; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61298) + "bonus bSpeedAddRate,25; bonus bFlee,15; }", 5, 1|8|1024, 1;
 	}
 	// Pharaoh's Diadem
 	if (isequipped(61301)) {
@@ -622,17 +622,17 @@ OnNPCKillEvent:
 	// Hound-Hide Boots
 	if (isequipped(61303)) {
 		if (rand(100) < 15)
-			bonus_script "{ bonus bAtkRate,10; }", 6, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61303) + "bonus bAtkRate,10; }", 6, 1|8|1024, 1;
 	}
 	// Ashscale Guard
 	if (isequipped(61305)) {
 		if (rand(100) < 10)
-			bonus_script "{ bonus2 bSubRace,RC_All,15; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61305) + "bonus2 bSubRace,RC_All,15; }", 5, 1|8|1024, 1;
 	}
 	// Sentinel's Gilded Mail
 	if (isequipped(61309)) {
 		if (rand(100) < 10)
-			bonus_script "{ bonus bDef,15; bonus bMdef,10; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61309) + "bonus bDef,15; bonus bMdef,10; }", 5, 1|8|1024, 1;
 	}
 	// Royal Funeral Beads
 	if (isequipped(61310)) {
@@ -661,7 +661,7 @@ OnNPCKillEvent:
 	// Sella's Bearing
 	if (isequipped(61684)) {
 		if (getmonsterinfo(killedrid, MOB_RACE) == RC_DemiHuman)
-			bonus_script "{ bonus bCritical,25; bonus bSpeedAddRate,15; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61684) + "bonus bCritical,25; bonus bSpeedAddRate,15; }", 5, 1|8|1024, 1;
 	}
 	// Tidepicker's Gloves
 	if (isequipped(61688)) {
@@ -671,7 +671,7 @@ OnNPCKillEvent:
 	// Pitcher-Vine Robe
 	if (isequipped(61346)) {
 		if (rand(100) < 15)
-			bonus_script "{ bonus bAddItemHealRate,30; }", 30, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61346) + "bonus bAddItemHealRate,30; }", 30, 1|8|1024, 1;
 	}
 	// Raider's Hatchet
 	if (isequipped(61348)) {
@@ -688,13 +688,13 @@ OnNPCKillEvent:
 		if (rand(100) < 15) {
 			.@n = callfunc("F_UniqueAllies", 9, .@ally);
 			for (.@i = 0; .@i < .@n; .@i++)
-				bonus_script "{ bonus bMatkRate,10; }", 10, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];
+				bonus_script "{ " + callfunc("F_Grows", 61376) + "bonus bMatkRate,10; }", 10, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];
 		}
 	}
 	// Ossuary Sabatons
 	if (isequipped(61378)) {
 		if (rand(100) < 15)
-			bonus_script "{ bonus bFlee2,10; }", 6, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61378) + "bonus bFlee2,10; }", 6, 1|8|1024, 1;
 	}
 	// Poring King's Signet
 	if (isequipped(61465)) {
@@ -734,7 +734,7 @@ OnNPCKillEvent:
 	// Caravaneer's Boots
 	if (isequipped(61489)) {
 		if (rand(100) < 15)
-			bonus_script "{ bonus bSpeedRate,25; bonus bFlee,15; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61489) + "bonus bSpeedRate,25; bonus bFlee,15; }", 5, 1|8|1024, 1;
 	}
 	// Poring King's Crown
 	if (isequipped(61470)) {
@@ -793,7 +793,7 @@ OnNPCKillEvent:
 	// Nightglass Talons
 	if (isequipped(61539)) {
 		if (gettimetick(0) < @nightglass)
-			bonus_script "{ bonus2 bSkillAtk,\"GC_CROSSIMPACT\",20; bonus2 bSkillUseSPrate,\"GC_CROSSIMPACT\",100; }",
+			bonus_script "{ " + callfunc("F_Grows", 61539) + "bonus2 bSkillAtk,\"GC_CROSSIMPACT\",20; bonus2 bSkillUseSPrate,\"GC_CROSSIMPACT\",100; }",
 				4 + 4 * callfunc("F_UniqueStep", 61539), 1|8|1024, 1;
 	}
 	// Night Nurse's Lamp
@@ -817,7 +817,7 @@ OnNPCKillEvent:
 		if (@floor >= 100) {
 			@floor = 0;
 			percentheal 100, 100;
-			bonus_script "{ bonus bAtkRate,30; bonus bMatkRate,30; bonus bSpeedAddRate,25; }", 30, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61544) + "bonus bAtkRate,30; bonus bMatkRate,30; bonus bSpeedAddRate,25; }", 30, 1|8|1024, 1;
 			specialeffect2 EF_ANGEL;
 			showscript "The 100th floor!", getcharid(3);
 			recalculatestat;
@@ -850,15 +850,15 @@ OnNPCKillEvent:
 				showscript "A cookie!", getcharid(3), SELF;
 				break;
 			case 1:
-				bonus_script "{ bonus bAtkRate,20; bonus bMatkRate,20; }", 15, 1|8|1024, 1;
+				bonus_script "{ " + callfunc("F_Grows", 61583) + "bonus bAtkRate,20; bonus bMatkRate,20; }", 15, 1|8|1024, 1;
 				showscript "A tin soldier!", getcharid(3), SELF;
 				break;
 			case 2:
-				bonus_script "{ bonus bAspdRate,15; bonus bDelayrate,-15; }", 15, 1|8|1024, 1;
+				bonus_script "{ " + callfunc("F_Grows", 61583) + "bonus bAspdRate,15; bonus bDelayrate,-15; }", 15, 1|8|1024, 1;
 				showscript "A spinning top!", getcharid(3), SELF;
 				break;
 			case 3:
-				bonus_script "{ bonus2 bSubRace,RC_All,20; }", 15, 1|8|1024, 1;
+				bonus_script "{ " + callfunc("F_Grows", 61583) + "bonus2 bSubRace,RC_All,20; }", 15, 1|8|1024, 1;
 				showscript "A stuffed bear!", getcharid(3), SELF;
 				break;
 			}
@@ -873,7 +873,7 @@ OnNPCKillEvent:
 			for (.@i = 0; .@i < .@n; .@i++)
 				sc_start SC_CURSE, 10000, 1, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@gid[.@i];
 			specialeffect2 EF_CURSEATTACK;
-			bonus_script "{ bonus bMatkRate,20; bonus bAtkRate,20; }", 6 + 3 * callfunc("F_UniqueStep", 61584), 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61584) + "bonus bMatkRate,20; bonus bAtkRate,20; }", 6 + 3 * callfunc("F_UniqueStep", 61584), 1|8|1024, 1;
 			showscript "Heh heh heh...", getcharid(3), SELF;
 		}
 	}
@@ -898,7 +898,7 @@ OnNPCKillEvent:
 	if (isequipped(61581)) {
 		if (++@clause >= 40 - 15 * callfunc("F_UniqueStep", 61581)) {
 			@clause = 0;
-			bonus_script "{ bonus2 bSubRace,RC_All,20; }", 30, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61581) + "bonus2 bSubRace,RC_All,20; }", 30, 1|8|1024, 1;
 			specialeffect2 EF_GUARD;
 			showscript "Clause nine!", getcharid(3), SELF;
 		}
@@ -988,7 +988,7 @@ OnNPCKillEvent:
 	// Exclamation Point
 	if (isequipped(61714)) {
 		if (gettimetick(0) < @loud)
-			bonus_script "{ bonus2 bVariableCastrate,\"NW_ONLY_ONE_BULLET\",-100; "
+			bonus_script "{ " + callfunc("F_Grows", 61714) + "bonus2 bVariableCastrate,\"NW_ONLY_ONE_BULLET\",-100; "
 				+ "bonus2 bFixedCastrate,\"NW_ONLY_ONE_BULLET\",-100; bonus2 bSkillDelay,\"NW_ONLY_ONE_BULLET\",-500; }",
 				3 + 2 * callfunc("F_UniqueStep", 61714), 1|8|1024, 1;
 	}
@@ -1010,13 +1010,13 @@ OnNPCKillEvent:
 	if (isequipped(61198)) {
 		if (.@unit[UMOB_ELITE] == 1 || ((getmonsterinfo(killedrid, MOB_MODE) & $@BossModes) == $@BossModes)) {
 			percentheal 20, 10;
-			bonus_script "{ bonus bAtkRate,15; bonus bMatkRate,15; bonus bSpeedRate,10; }", 30, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61198) + "bonus bAtkRate,15; bonus bMatkRate,15; bonus bSpeedRate,10; }", 30, 1|8|1024, 1;
 			showscript "Bounty!", getcharid(3);
 		}
 	}
 	// Flowstep Treads
 	if (isequipped(61201)) {
-		bonus_script "{ bonus bAspdRate,10; bonus bCastrate,-15; bonus bFlee,30; }", 8, 1|8|1024, 1;
+		bonus_script "{ " + callfunc("F_Grows", 61201) + "bonus bAspdRate,10; bonus bCastrate,-15; bonus bFlee,30; }", 8, 1|8|1024, 1;
 	}
 	// Trophy Hunter's Crest
 	if (isequipped(61203)) {
@@ -1033,7 +1033,7 @@ OnNPCKillEvent:
 	if (isequipped(61204)) {
 		if ((getmonsterinfo(killedrid, MOB_MODE) & $@BossModes) == $@BossModes) {
 			percentheal 100, 100;
-			bonus_script "{ bonus bAtkRate,10; bonus bMatkRate,10; bonus bSpeedRate,10; }", 30, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61204) + "bonus bAtkRate,10; bonus bMatkRate,10; bonus bSpeedRate,10; }", 30, 1|8|1024, 1;
 			specialeffect2 EF_ANGELUS;
 			showscript "Conquest!", getcharid(3);
 		}
@@ -1041,14 +1041,14 @@ OnNPCKillEvent:
 	// Sandals of Serenity
 	if (isequipped(61206)) {
 		if (rand(100) < 10) {
-			bonus_script "{ bonus bUseSPrate,-100; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61206) + "bonus bUseSPrate,-100; }", 5, 1|8|1024, 1;
 			showscript "Clarity!", getcharid(3);
 		}
 	}
 	// Ascendant's Laurel
 	if (isequipped(61208)) {
 		if (rand(100) < 10) {
-			bonus_script "{ bonus bAtkRate,10; bonus bMatkRate,10; bonus bAspdRate,10; bonus bCastrate,-10; }", 10,
+			bonus_script "{ " + callfunc("F_Grows", 61208) + "bonus bAtkRate,10; bonus bMatkRate,10; bonus bAspdRate,10; bonus bCastrate,-10; }", 10,
 				1|8|1024, 1;
 			specialeffect2 EF_GLORIA;
 		}
@@ -2553,7 +2553,7 @@ function	script	F_UniqueEvent	{
 	case 61099:	// Wanderstride Charm: Second Wind
 		if (Hp * 10 < MaxHp * 3 && @secondwind <= gettimetick(2)) {
 			@secondwind = gettimetick(2) + 20;
-			bonus_script "{ bonus bSpeedAddRate,50; bonus bFlee,30; }", 4, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61099) + "bonus bSpeedAddRate,50; bonus bFlee,30; }", 4, 1|8|1024, 1;
 			specialeffect2 EF_HASTEUP;
 			showscript "Second Wind", getcharid(3), SELF;
 		}
@@ -2621,7 +2621,7 @@ function	script	F_UniqueEvent	{
 		.@n = callfunc("F_UniqueAllies", 7, .@ally);
 		for (.@i = 0; .@i < .@n; .@i++) {
 			percentheal 10, 5, .@ally[.@i];
-			bonus_script "{ bonus bMaxHPrate,10; }", 60, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];
+			bonus_script "{ " + callfunc("F_Grows", 61111) + "bonus bMaxHPrate,10; }", 60, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];
 		}
 		break;
 	case 61112:	// Sloth Censer
@@ -3068,7 +3068,7 @@ function	script	F_UniqueEvent	{
 			if (!getmapxy(.@m$, .@ax, .@ay, .@kind[.@i]) && .@m$ == .@map$ && distance(.@x, .@y, .@ax, .@ay) <= 2)
 				.@close = true;
 		if (.@close)
-			bonus_script "{ bonus2 bSubRace,RC_All,10; }", 3, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61625) + "bonus2 bSubRace,RC_All,10; }", 3, 1|8|1024, 1;
 		break;
 	case 61626:	// The Last Word
 		if (@uniquecast)
@@ -3080,7 +3080,7 @@ function	script	F_UniqueEvent	{
 			end;
 		}
 		if (gettimetick(0) - @lastwordat >= 2000)
-			bonus_script "{ bonus bAtkRate,12; bonus bMatkRate,12; }", 3, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61626) + "bonus bAtkRate,12; bonus bMatkRate,12; }", 3, 1|8|1024, 1;
 		break;
 	case 61667:	// Totem Breaker
 		if (@uniquecast)
@@ -3089,7 +3089,7 @@ function	script	F_UniqueEvent	{
 			end;
 		getunitdata @hittarget, .@unit;
 		if (!(.@unit[UMOB_MODE] & MD_CANMOVE))
-			bonus_script "{ bonus bAtkRate,20; }", 3, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61667) + "bonus bAtkRate,20; }", 3, 1|8|1024, 1;
 		break;
 	case 61680:	// Grandweaver's Bow
 		if (@uniquecast)
@@ -3118,7 +3118,7 @@ function	script	F_UniqueEvent	{
 		getmapxy .@map$, .@x, .@y, BL_PC;
 		.@was = @oathcrowd;
 		@oathcrowd = min(18, 3 * callfunc("F_UniqueFoes", .@x, .@y, 4, 6, 0, .@gid));
-		bonus_script "{ bonus bAtkRate,@oathcrowd; }", 3, 1|8|1024, 1;
+		bonus_script "{ " + callfunc("F_Grows", 61675) + "bonus bAtkRate,@oathcrowd; }", 3, 1|8|1024, 1;
 		if (@oathcrowd != .@was)
 			recalculatestat;	// the same script again doesn't
 		break;
@@ -3134,7 +3134,7 @@ function	script	F_UniqueEvent	{
 			end;
 		getunitdata @hittarget, .@unit;
 		if (!(.@unit[UMOB_MODE] & MD_CANMOVE))
-			bonus_script "{ bonus bMatkRate,20; }", 3, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61673) + "bonus bMatkRate,20; }", 3, 1|8|1024, 1;
 		break;
 	case 61465:	// Poring King's Signet
 		if (@uniquecast)
@@ -3224,7 +3224,7 @@ function	script	F_UniqueEvent	{
 	case 61519:	// Banneret's Mantle
 		if (@uniquecast || !@skillcast)
 			break;
-		bonus_script "{ bonus2 bSkillAtk,\"LG_HESPERUSLIT\",25; bonus2 bSubRace,RC_All,10; }",
+		bonus_script "{ " + callfunc("F_Grows", 61519) + "bonus2 bSkillAtk,\"LG_HESPERUSLIT\",25; bonus2 bSubRace,RC_All,10; }",
 			3 + 3 * callfunc("F_UniqueStep", 61519), 1|8|1024, 1;
 		break;
 	case 61504:	// Slagtusk Guard
@@ -3309,10 +3309,10 @@ function	script	F_UniqueEvent	{
 	case 61507:	// Ashwing Bow
 		if (@uniquecast || !@skillcast)
 			break;
-		bonus_script "{ bonus2 bVariableCastrate,\"RA_AIMEDBOLT\",-100; bonus2 bFixedCastrate,\"RA_AIMEDBOLT\",-100; }",
+		bonus_script "{ " + callfunc("F_Grows", 61507) + "bonus2 bVariableCastrate,\"RA_AIMEDBOLT\",-100; bonus2 bFixedCastrate,\"RA_AIMEDBOLT\",-100; }",
 			4, 1|8|1024, 1;
 		if (callfunc("F_UniqueStep", 61507))
-			bonus_script "{ bonus2 bSkillAtk,\"RA_AIMEDBOLT\",25; }", 4, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61507) + "bonus2 bSkillAtk,\"RA_AIMEDBOLT\",25; }", 4, 1|8|1024, 1;
 		break;
 	case 61523:	// Wayfarer's Refrain
 		if (@uniquecast || !@skillcast)
@@ -3432,9 +3432,9 @@ function	script	F_UniqueEvent	{
 		if (@uniquecast || !@skillcast)
 			break;
 		if (callfunc("F_UniqueStep", 61511))
-			bonus_script "{ bonus2 bSubRace,RC_All,15; bonus bShortWeaponDamageReturn,20; }", 4, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61511) + "bonus2 bSubRace,RC_All,15; bonus bShortWeaponDamageReturn,20; }", 4, 1|8|1024, 1;
 		else
-			bonus_script "{ bonus2 bSubRace,RC_All,10; bonus bShortWeaponDamageReturn,10; }", 4, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61511) + "bonus2 bSubRace,RC_All,10; bonus bShortWeaponDamageReturn,10; }", 4, 1|8|1024, 1;
 		break;
 	case 61537:	// Powderkeg Satchel
 		if (@uniquecast || !@skillcast)
@@ -3489,18 +3489,19 @@ function	script	F_UniqueEvent	{
 	case 61542:	// Menace's Grin
 		if (@uniquecast || !@skillcast)
 			break;
+		// It's up all fight long and has no cap, so grown it would dodge nearly everything.
 		if (callfunc("F_UniqueStep", 61542)) {
 			percentheal 4, 0;
-			bonus_script "{ bonus bFlee2,40; }", 3, 1|8|1024, 1;
+			bonus_script "{ norefinescale; bonus bFlee2,40; }", 3, 1|8|1024, 1;
 		} else {
 			percentheal 2, 0;
-			bonus_script "{ bonus bFlee2,20; }", 3, 1|8|1024, 1;
+			bonus_script "{ norefinescale; bonus bFlee2,20; }", 3, 1|8|1024, 1;
 		}
 		break;
 	case 61503:	// Molten Hare's Foot
 		if (@uniquecast || !@skillcast)
 			break;
-		bonus_script "{ bonus bSpeedAddRate,25; bonus2 bSkillAtk,\"SC_TRIANGLESHOT\",20; bonus2 bSkillAtk,\"SC_FATALMENACE\",20; }",
+		bonus_script "{ " + callfunc("F_Grows", 61503) + "bonus bSpeedAddRate,25; bonus2 bSkillAtk,\"SC_TRIANGLESHOT\",20; bonus2 bSkillAtk,\"SC_FATALMENACE\",20; }",
 			4 + 4 * callfunc("F_UniqueStep", 61503), 1|8|1024, 1;
 		break;
 	case 61548:	// Hundred-Petal Tanto
@@ -3592,7 +3593,7 @@ function	script	F_UniqueEvent	{
 			break;
 		sc_start SC_SMA, 3000, 10;
 		if (callfunc("F_UniqueStep", 61558))
-			bonus_script "{ bonus2 bVariableCastrate,\"SL_SMA\",-100; bonus2 bFixedCastrate,\"SL_SMA\",-100; }",
+			bonus_script "{ " + callfunc("F_Grows", 61558) + "bonus2 bVariableCastrate,\"SL_SMA\",-100; bonus2 bFixedCastrate,\"SL_SMA\",-100; }",
 				3, 1|8|1024, 1;
 		break;
 	case 61559:	// Mourner's Rosary
@@ -3642,7 +3643,7 @@ function	script	F_UniqueEvent	{
 	case 61565:	// Clawkeeper's Bell
 		if (@uniquecast || !@skillcast)
 			break;
-		bonus_script "{ bonus2 bVariableCastrate,\"SU_PICKYPECK\",-100; bonus2 bFixedCastrate,\"SU_PICKYPECK\",-100; }",
+		bonus_script "{ " + callfunc("F_Grows", 61565) + "bonus2 bVariableCastrate,\"SU_PICKYPECK\",-100; bonus2 bFixedCastrate,\"SU_PICKYPECK\",-100; }",
 			5 + 3 * callfunc("F_UniqueStep", 61565), 1|8|1024, 1;
 		break;
 	case 61547:	// Vest of the Borrowed Hour
@@ -3653,7 +3654,7 @@ function	script	F_UniqueEvent	{
 			.@hp = max(@hourhp);
 			.@sp = max(@hoursp);
 			heal max(0, .@hp - Hp), max(0, .@sp - Sp);
-			bonus_script "{ bonus bAtkRate,20; bonus bMatkRate,20; bonus bVariableCastrate,-30; }", 8, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61547) + "bonus bAtkRate,20; bonus bMatkRate,20; bonus bVariableCastrate,-30; }", 8, 1|8|1024, 1;
 			specialeffect2 EF_TELEPORTATION;
 			showscript "Not yet!", getcharid(3);
 		}
@@ -3661,13 +3662,13 @@ function	script	F_UniqueEvent	{
 	case 61585:	// Slipwind Greaves
 		if (@uniquecast)
 			break;
-		bonus_script "{ bonus bSpeedRate,25; bonus bFlee,40; }", 5 + 3 * callfunc("F_UniqueStep", 61585), 1|8|1024, 1;
+		bonus_script "{ " + callfunc("F_Grows", 61585) + "bonus bSpeedRate,25; bonus bFlee,40; }", 5 + 3 * callfunc("F_UniqueStep", 61585), 1|8|1024, 1;
 		specialeffect2 EF_INCAGILITY;
 		break;
 	case 61586:	// Hollowhorn's Answer
 		if (@uniquecast)
 			break;
-		bonus_script "{ bonus2 bSubClass,Class_Boss,30; }", 5 + 3 * callfunc("F_UniqueStep", 61586), 1|8|1024, 1;
+		bonus_script "{ " + callfunc("F_Grows", 61586) + "bonus2 bSubClass,Class_Boss,30; }", 5 + 3 * callfunc("F_UniqueStep", 61586), 1|8|1024, 1;
 		specialeffect2 EF_GUARD;
 		break;
 	case 61587:	// Hundredfold Lance
@@ -3675,7 +3676,7 @@ function	script	F_UniqueEvent	{
 			break;
 		getmapxy(.@map$, .@x, .@y);
 		if (distance(.@x, .@y, @skillx, @skilly) >= 5)
-			bonus_script "{ bonus2 bSkillCooldown,\"RK_HUNDREDSPEAR\","
+			bonus_script "{ " + callfunc("F_Grows", 61587) + "bonus2 bSkillCooldown,\"RK_HUNDREDSPEAR\","
 				+ (-1000 - 1000 * callfunc("F_UniqueStep", 61587)) + "; }", 5, 1|8|1024, 1;
 		break;
 	case 61588:	// Bulwark Cannon
@@ -3731,7 +3732,7 @@ function	script	F_UniqueEvent	{
 		if (@uniquecast || !@skillcast)
 			break;
 		.@up = 30 + 15 * callfunc("F_UniqueStep", 61594);
-		bonus_script "{ bonus2 bSkillAtk,\"AB_JUDEX\"," + .@up + "; bonus2 bSkillAtk,\"AB_ADORAMUS\"," + .@up + "; }",
+		bonus_script "{ " + callfunc("F_Grows", 61594) + "bonus2 bSkillAtk,\"AB_JUDEX\"," + .@up + "; bonus2 bSkillAtk,\"AB_ADORAMUS\"," + .@up + "; }",
 			9, 1|8|1024, 1;
 		break;
 	case 61595:	// Hundred-Fist Wraps
@@ -3856,7 +3857,7 @@ function	script	F_UniqueEvent	{
 			"bonus2 bSubRace,RC_All,12;";
 		setarray .@name$, "The spear!", "The ring!", "The hammer!", "The cloak!";
 		.@i = rand(4);
-		bonus_script "{ " + .@arm$[.@i] + " }", 10 + 5 * callfunc("F_UniqueStep", 61608), 1|8|1024, 1;
+		bonus_script "{ " + callfunc("F_Grows", 61608) + .@arm$[.@i] + " }", 10 + 5 * callfunc("F_UniqueStep", 61608), 1|8|1024, 1;
 		showscript .@name$[.@i], getcharid(3), SELF;
 		break;
 	case 61609:	// The Empty Crown
@@ -3872,7 +3873,7 @@ function	script	F_UniqueEvent	{
 		if (@uniquecast || !@skillcast)
 			break;
 		.@skill$ = getarg(1) == 1 ? "RK_DRAGONBREATH_WATER" : "RK_DRAGONBREATH";
-		bonus_script "{ bonus2 bSkillAtk,\"" + .@skill$ + "\"," + (50 + 25 * callfunc("F_UniqueStep", 61631)) + "; }",
+		bonus_script "{ " + callfunc("F_Grows", 61631) + "bonus2 bSkillAtk,\"" + .@skill$ + "\"," + (50 + 25 * callfunc("F_UniqueStep", 61631)) + "; }",
 			4, 1|8|1024, 1;
 		break;
 	case 61632:	// Faultline Shield
@@ -4000,7 +4001,7 @@ function	script	F_UniqueEvent	{
 	case 61647:	// New Moon's Ledger
 		if (@uniquecast || !@skillcast)
 			break;
-		bonus_script "{ bonus2 bSkillAtk,\"SJ_FULLMOONKICK\","
+		bonus_script "{ " + callfunc("F_Grows", 61647) + "bonus2 bSkillAtk,\"SJ_FULLMOONKICK\","
 			+ (40 + 20 * callfunc("F_UniqueStep", 61647)) + "; }", 5, 1|8|1024, 1;
 		break;
 	case 61648:	// Last Candle
@@ -4346,12 +4347,12 @@ function	script	F_UniqueEvent	{
 				showscript "Tam : Supper!", getcharid(3), SELF;
 				break;
 			case 2:
-				bonus_script "{ bonus bAtkRate,20; bonus bMatkRate,20; }", 5, 1|8|1024, 1;
+				bonus_script "{ " + callfunc("F_Grows", 61724) + "bonus bAtkRate,20; bonus bMatkRate,20; }", 5, 1|8|1024, 1;
 				specialeffect2 EF_CONCENTRATION;
 				showscript "White Knight : With me!", getcharid(3), SELF;
 				break;
 			case 3:
-				bonus_script "{ bonus2 bSubRace,RC_All,25; }", 5, 1|8|1024, 1;
+				bonus_script "{ " + callfunc("F_Grows", 61724) + "bonus2 bSubRace,RC_All,25; }", 5, 1|8|1024, 1;
 				specialeffect2 EF_GUARD;
 				showscript "Khalitzburg : Behind me.", getcharid(3), SELF;
 			}
@@ -4389,7 +4390,7 @@ function	script	F_UniqueEvent	{
 			break;
 		if (Hp * 10 < MaxHp * 3 && gettimetick(2) >= @laststand) {
 			@laststand = gettimetick(2) + 30;
-			bonus_script "{ bonus2 bSubRace,RC_All,40; }", 6, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_Grows", 61205) + "bonus2 bSubRace,RC_All,40; }", 6, 1|8|1024, 1;
 			specialeffect2 EF_STEELBODY;
 			showscript "Last stand!", getcharid(3);
 		}

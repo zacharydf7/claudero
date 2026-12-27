@@ -10169,6 +10169,33 @@ BUILDIN_FUNC(norefinescale)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+// Custom: uniquescale(<unique>): the percentage of its base values that the bonuses of the unique or mythic of that ID
+// give (pc_refine_scale), from the most refined copy the attached player wears, or 0 when they wear none.
+BUILDIN_FUNC(uniquescale)
+{
+	map_session_data* sd;
+	t_itemid nameid = script_getnum(st, 2);
+	int32 scale = 0;
+
+	if (script_rid2sd(sd)) {
+		for (int16 index : sd->equip_index) {
+			if (index >= 0 && sd->inventory_data[index] != nullptr && itemdb_original(sd->inventory_data[index]) == nameid)
+				scale = std::max(scale, pc_refine_scale(sd, sd->inventory.u.items_inventory[index].equip));
+		}
+	}
+	script_pushint(st, scale);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+// Custom: refinescale <percent>; scales the bonuses after it as an item's own (script_refine_scaled). A timed bonus
+// (bonus_script) that a unique gives starts with it (F_Grows in npc/custom/bonuses.txt), since only item scripts and
+// autobonuses are scaled on their own. pc_bonus_script puts the scale back.
+BUILDIN_FUNC(refinescale)
+{
+	current_refine_scale = script_getnum(st, 2);
+	return SCRIPT_CMD_SUCCESS;
+}
+
 /// See 'doc/item_bonus.txt'
 ///
 /// bonus <bonus type>,<val1>;
@@ -29403,6 +29430,8 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(lockerdelitem,"iii"),
 	BUILDIN_DEF(lockeradditem,"iii"),
 	BUILDIN_DEF(norefinescale,""),
+	BUILDIN_DEF(refinescale,"i"),
+	BUILDIN_DEF(uniquescale,"i"),
 	BUILDIN_DEF(getstoredlist,"i"),
 	BUILDIN_DEF(delstoreditem,"iii"),
 	BUILDIN_DEF(savestorage,""),

@@ -376,6 +376,13 @@ def with_events(script, item_id):
     return re.sub(r'\bEVENT(?::(\d+))?', lambda m: event_call(item_id, m[1]), script)
 
 
+def growing(code, item_id):
+    """code with each timed bonus (bonus_script) it gives made to grow with the unique (F_Grows), as the bonuses in its
+    item script do. One that starts with norefinescale keeps its values."""
+    return re.sub(r'bonus_script "\{ (?!norefinescale)(" \+ )?',
+                  lambda m: 'bonus_script "{ " + callfunc("F_Grows", %d) + %s' % (item_id, '' if m[1] else '"'), code)
+
+
 def own_lines(u):
     """Spec unique u's script without its base's: what its own power is scored on."""
     lines = []
@@ -801,12 +808,12 @@ def write_npc():
                            '\t// End of the portal\'s prices.\n', marks)
     text = replace_between(text, '\t// by deploy/uniques/build.py.\n', '\t// End of Act uniques that re-forge.\n',
                            '\tsetarray .Reforge, %s;\n' % ', '.join(str(u.id) for u in REFORGED))
-    kills = ''.join('\t// %s\n\tif (isequipped(%d)) {\n%s\t}\n' % (u.name, u.id, indent(u.kill, 2))
+    kills = ''.join('\t// %s\n\tif (isequipped(%d)) {\n%s\t}\n' % (u.name, u.id, indent(growing(u.kill, u.id), 2))
                     for u in UNIQUES if u.kill)
     text = replace_between(text, '\t// Skill uniques\' kills, written by deploy/uniques/build.py.\n',
                            '\t// End of skill uniques\' kills.\n', kills)
     # (F_UniqueEvent case, name, event, labels) of the uniques and sets
-    scripted = [(u.id, u.name, u.event, u.labels) for u in UNIQUES]
+    scripted = [(u.id, u.name, growing(u.event, u.id), growing(u.labels, u.id)) for u in UNIQUES]
     scripted += [(s.pieces[0].id, s.name, s.event, s.labels) for s in SETS]
     # An endgame unique's on-skill event runs once a cast, not for every monster the cast hits (@skillcast, set by
     # src/map/skill.cpp). The older uniques are tuned for every hit.

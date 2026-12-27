@@ -15751,14 +15751,32 @@ void pc_bonus_script(map_session_data *sd) {
 				entry->tid = add_timer(entry->tick, pc_bonus_script_timer, sd->id, (intptr_t)entry);
 			}
 
-			if (entry->script)
+			if (entry->script) {
 				run_script(entry->script, 0, sd->id, 0);
-			else
+				current_refine_scale = 0;	// set by refinescale
+			} else
 				ShowError("pc_bonus_script: The script has been removed somewhere. \"%s\"\n", StringBuf_Value(entry->script_buf));
 		}
 
 		node = next;
 	}
+}
+
+void pc_bonus_script_free_entry(map_session_data *sd, struct s_bonus_script_entry *entry);
+
+/**
+ * Custom: moves a timed bonus's script past the refinescale it can start with, which F_Grows (npc/custom/bonuses.txt)
+ * writes, so that copies of a bonus at different scales are still the same one.
+ * @param script_str Script string, moved to the bonuses themselves
+ * @return The percentage the script gives refinescale, or 100
+ */
+static int32 pc_bonus_script_scale(const char*& script_str) {
+	int32 scale = 100, length = 0;
+
+	script_str += strspn(script_str, "{ ");
+	if (sscanf(script_str, "refinescale %11d; %n", &scale, &length) == 1)
+		script_str += length;
+	return scale;
 }
 
 /**
@@ -15787,10 +15805,25 @@ struct s_bonus_script_entry *pc_bonus_script_add(map_session_data *sd, const cha
 
 	// Duplication checks
 	if ((node = sd->bonus_script.head)) {
+		const char* bonuses = script_str;
+		const int32 scale = pc_bonus_script_scale(bonuses);
+
 		while (node) {
 			entry = (struct s_bonus_script_entry *)node->data;
-			if (strcmpi(script_str, StringBuf_Value(entry->script_buf)) == 0) {
+			const char* same = StringBuf_Value(entry->script_buf);
+			const int32 same_scale = pc_bonus_script_scale(same);
+
+			if (strcmpi(bonuses, same) == 0) {
 				t_tick newdur = gettick() + dur;
+				if (scale > same_scale && !(flag&BSF_FORCE_DUPLICATE)) { // Custom: the stronger one takes its place
+					linkdb_erase(&sd->bonus_script.head, (void *)((intptr_t)entry));
+					pc_bonus_script_free_entry(sd, entry);
+					break;
+				}
+				if (scale < same_scale && !(flag&BSF_FORCE_DUPLICATE)) { // Custom: the weaker one doesn't extend it
+					script_free_code(script);
+					return nullptr;
+				}
 				if (flag&BSF_FORCE_REPLACE && entry->tick < newdur) { // Change duration
 					settick_timer(entry->tid, newdur);
 					script_free_code(script);

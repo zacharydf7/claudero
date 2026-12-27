@@ -259,9 +259,11 @@ Selvage's from 216. The Crafting page's Marks tab sells them too.
 
 On a unique or mythic, each level up to +10 also raises all the item's bonuses by 10%, so +10 doubles them. Each level
 past +10 raises its own bonuses by another 5%, up to two and a half times at +20, but its rolled bonuses stop growing.
-Fused bonuses don't grow at all. The effect of a unique of Tier 5 or higher also gets stronger at +15, and at +20 it
-can hold a second fused bonus. Tooltips show base values, so ask the Artisan for your gear's refined bonuses, or type
-`@refined`.
+Its own bonuses include the timed ones, such as ATK +10% for a few seconds after a kill, but their chances and lengths
+stay the same. A bonus to one skill's cooldown or after-cast delay doesn't grow, nor do some to one skill's cast time, and
+the Perfect Dodge from Menace's Grin goes up only at +15. Fused bonuses don't grow at all. The effect of a unique of Tier
+5 or higher also gets stronger or lasts longer at +15, and at +20 it can hold a second fused bonus. Tooltips show base
+values, so check the [Crafting page](/crafting) for your gear's refined bonuses, ask the Artisan, or type `@refined`.
 
 A +20 item gives whoever wears it a golden aura. `@aura` hides it or shows it again.
 

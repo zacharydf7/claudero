@@ -395,6 +395,27 @@ class ThirdClassUniqueTests(unittest.TestCase):
                     # A +15 unique's own bonuses are 2.25 times its base ones (pc_refine_scale).
                     self.assertLessEqual(value * 2.25, cap)
 
+    def test_timed_bonuses_should_grow_with_the_unique_when_a_script_gives_them(self):
+        # The set bonuses keep their values, as they do in the pieces' scripts.
+        script = uniques.UNIQUES_NPC.read_text(encoding='utf-8')
+        timed = list(re.finditer(r'bonus_script "\{ (.*)', script))
+        self.assertGreater(len(timed), 60)
+        for bonus in timed:
+            giver = int(re.findall(r'(?:isequipped\(|case )(6\d{4})', script[:bonus.start()])[-1])
+            if '.@banner' in script[bonus.start() - 400:bonus.start()]:
+                giver = 61077  # the Warlord's Ring's aura, which runs under .@banner
+            if not 62000 <= giver < 63000:
+                with self.subTest(giver, bonus=bonus[1]):
+                    self.assertRegex(bonus[1], rf'^(" \+ callfunc\("F_Grows", {giver}\)|norefinescale;)')
+
+    def test_growing_should_leave_a_bonus_alone_when_it_starts_with_norefinescale(self):
+        self.assertEqual(uniques.growing('bonus_script "{ bonus bFlee,20; }", 5;', 61574),
+                         'bonus_script "{ " + callfunc("F_Grows", 61574) + "bonus bFlee,20; }", 5;')
+        self.assertEqual(uniques.growing('bonus_script "{ " + .@arm$ + " }", 5;', 61608),
+                         'bonus_script "{ " + callfunc("F_Grows", 61608) + .@arm$ + " }", 5;')
+        kept = 'bonus_script "{ norefinescale; bonus bFlee2,20; }", 3;'
+        self.assertEqual(uniques.growing(kept, 61542), kept)
+
     def test_healing_uniques_should_not_use_a_timed_bonus_when_every_hit_taken_triggers_them(self):
         # Every trigger works the wearer's bonuses out again, and each time starts a bRegenPercentHP's interval over.
         for u in uniques.UNIQUES:

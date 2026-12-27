@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { BANDS } from "../src/calc/benchmark.ts";
 import {
   affixPool, canRank, catalystGroup, craftChoices, craftedRange, craftOffer, dropRange, effectText, entryBonuses,
-  fuseChoices, gearTotals, loadCrafting, openOptions, ownEffects, ownedCopies, poolShares, pullCost, refinedOption,
-  reforgeReview, refineGain, refineScale, refineTry, reviewGear, rollTier, stepValue, salvageAll, salvageYield,
+  fuseChoices, gearTotals, loadCrafting, MOST, openOptions, ownEffects, ownedCopies, poolShares, pullCost,
+  refinedOption, reforgeReview, refineGain, refineScale, refineTry, reviewGear, rollTier, stepValue, salvageAll, salvageYield,
   scaleAmount, craftTrade, tierStones, uniqueRank,
   type AffixFamily, type CraftingData, type GearEffect, type Wearer,
 } from "../src/crafting.ts";
@@ -317,17 +318,62 @@ test("ownEffects_ShouldRefineTheAmountsItsBonusesRaise_WhenGivenARefinedUnique",
   assert.deepEqual(ownEffects(data, item, 0)[0].parts, ["Mammonite damage +80%"]);
 });
 
-test("ownEffects_ShouldRefineOnlyTheItemsOwnBonus_WhenAKillEffectGivesTheSameAmount", () => {
+test("ownEffects_ShouldRefineATimedBonus_WhenAKillEffectGivesIt", () => {
   const laurel = ownEffects(DATA, REAL.item.get(61208)!, 210, 12).map(effectText);
   assert.deepEqual(laurel, ["All stats +11", "Experience from monsters +21%", "Kills have a 10% chance to give "
-    + "Ascendance for 10 seconds: ATK +10%, MATK +10%, ASPD +10% and cast time -10%"]);
+    + "Ascendance for 10 seconds: ATK +21%, MATK +21%, ASPD +21% and cast time -21%"]);
+});
+
+test("ownEffects_ShouldRefineOnlyTheBonusThatGrows_WhenAnotherGivesTheSameAmount", () => {
+  // The Menace's Grin's Perfect Dodge doesn't grow.
+  const grin = ownEffects(DATA, REAL.item.get(61542)!, 210, 12).map(effectText);
+  assert.equal(grin[0], "STR +42, AGI +32");
+  assert.equal(grin.find((line) => /for 3 seconds/.test(line)),
+    "Fatal Menace restores 2% of Max HP and gives Perfect Dodge +20 for 3 seconds");
+});
+
+test("most_ShouldBeTheHighestCapOfItsLayers_WhenTheCapsAreRead", () => {
+  const caps: Record<string, number>[] = JSON.parse(readFileSync(new URL("../src/calc/caps.json", import.meta.url),
+    "utf8")).bands.map((band: { caps: Record<string, number> }) => band.caps);
+  const most = (...layers: string[]) => Math.max(...caps.flatMap((of) => layers.map((layer) => of[layer])));
+  assert.deepEqual(MOST, { attack: most("atkRate", "matkRate"), element: most("subElement"),
+    other: most("subRace", "subSize", "subBoss", "melee", "ranged", "magicReduction") });
+});
+
+test("ownEffects_ShouldRefineAnAmountWithoutASign_WhenItSaysHowMuchMoreOrLess", () => {
+  const lines = (id: number) => ownEffects(DATA, REAL.item.get(id)!, 210, 12).map(effectText);
+  // The game counts at most 40% less damage, and this would be 63%.
+  assert.ok(lines(61586).includes("When you're hit, a 10% chance to take 40% less damage from bosses for 5 seconds"));
+  assert.ok(lines(61199).includes("Reflects 32% of melee damage taken"));
+  assert.ok(lines(61026).includes("Healing skills heal 63% more"));
+  assert.ok(lines(61511).some((line) => /and you reflect 21% of melee/.test(line)));
+  assert.ok(lines(61025).includes("Drains 11% of all damage dealt as HP"));
+  assert.ok(lines(61010).includes("Recovers 4% of Max HP and 2% of Max SP every 4 seconds"));
+  assert.ok(lines(61338).some((line) => /regenerate 420 HP a second/.test(line)));
+  // The game rounds what a level gives, not what each 10 levels do.
+  assert.deepEqual(ownEffects(DATA, REAL.item.get(61028)!, 110, 1)[0].parts.slice(0, 2),
+    ["All stats ", { amount: 1.1, gain: 0.1, percent: false }]);
+  // Refining doesn't scale these cast times, although 50% is also its damage bonus.
+  assert.ok(lines(61701).some((line) => /^Each of the four casts 50% faster/.test(line)));
+  // Twice 50% is already free.
+  assert.ok(lines(61127).includes("Lex Aeterna has no cast time and costs 100% less SP"));
+  // Its healing doesn't grow, although its Ignition Break damage +20% does.
+  assert.ok(lines(61509).includes("At +15: up to 20%"));
+});
+
+test("ownEffects_ShouldStopAtTheMostTheGameCounts_WhenRefiningPassesIt", () => {
+  const amounts = (id: number, scale: number) => ownEffects(DATA, REAL.item.get(id)!, scale, 20)
+    .flatMap(({ parts }) => parts).filter((part) => typeof part !== "string");
+  // Its 50% less damage already passes the 40% that counts, so refining gains nothing.
+  assert.deepEqual(amounts(61003, 250).find(({ amount }) => amount === -50), { amount: -50, gain: 0, percent: true });
+  assert.deepEqual(amounts(61584, 250).find(({ amount }) => amount === 40), { amount: 40, gain: 20, percent: true });
 });
 
 test("ownEffects_ShouldRefineWhatEachChargeGives_WhenGivenAUniqueThatBuildsCharges", () => {
   const line = (id: number, scale: number, refine: number) =>
     ownEffects(DATA, REAL.item.get(id)!, scale, refine).map(effectText).find((text) => /charge|each stack/.test(text));
   assert.equal(line(61015, 210, 12), "Each kill gives a Bloodied charge for 8 seconds, up to 3: Critical +21 per charge");
-  assert.equal(line(61508, 225, 15), "At +15: each stack also adds Soul Expansion damage +5%");
+  assert.equal(line(61508, 225, 15), "At +15: each stack also adds Soul Expansion damage +4.5%");
 });
 
 const text = (effects: GearEffect[]) => effects.map((effect) => `${effect.on ? "" : "not yet: "}${effectText(effect)}`);

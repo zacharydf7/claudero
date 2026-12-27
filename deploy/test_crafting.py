@@ -109,14 +109,15 @@ class CraftingTests(unittest.TestCase):
         self.assertIn(3, refine['options'])
         self.assertNotIn(233, refine['options'])
         self.assertIn(243, refine['options'])
-        # The Coinsplitter's Mammonite +80% scales; its Zeny-based ATK is an expression, so it isn't listed.
-        self.assertEqual(refine['amounts']['61042'], [80])
+        # The Coinsplitter's Mammonite +80% scales, and so does its ATK +1 for every 20,000 Zeny and that one's limit.
+        self.assertEqual(refine['amounts']['61042'], [1, 80, 100])
         # Both of the Apothecary's Bandolier's +100% potion bonuses scale.
         self.assertIn(100, refine['amounts']['61200'])
-        # The Flowstep Treads' kill effect gives ASPD +10%, FLEE +30 and cast time -15% as a bonus_script, which
-        # refining doesn't raise, so the item script's FLEE +10, which it does, is listed apart.
-        self.assertNotIn(10, refine['amounts']['61201'])
-        self.assertEqual(refine['shared']['61201'], [10])
+        # The Flowstep Treads' kill effect gives ASPD +10%, FLEE +30 and cast time -15%, which grow (F_Grows).
+        self.assertLessEqual({10, 15, 30}, set(refine['amounts']['61201']))
+        # The Menace's Grin's Perfect Dodge +20 doesn't, so its STR +20, which does, is listed apart.
+        self.assertNotIn(20, refine['amounts']['61542'])
+        self.assertEqual(refine['shared']['61542'], [20])
         # The Cutthroat's Cutter's charges are in its item script, so what each gives scales.
         self.assertEqual(refine['amounts']['61015'], [10])
         # The Carrotpatch Cloak's cooldown of -3 seconds doesn't scale, and its Max HP +3% does.
@@ -229,6 +230,40 @@ class CraftingTests(unittest.TestCase):
         # Each amount the Bond scales by the refine, and nothing else, is listed.
         scaled = re.findall(r'\(\.@loyal \? (\d+) : (\d+)\) \* \.@scale', bond)
         self.assertEqual({int(n) for pair in scaled for n in pair}, set(crafting.SCRIPT_SCALED[61502]))
+
+    def test_script_scaled_should_list_every_unique_when_its_script_works_an_amount_out(self):
+        scaled = crafting.refine_scaled_types()
+        items, _ = crafting.hunt_build.item_table()
+        texts = {item['id']: ' '.join(item['description']) for item in json.loads(
+            (crafting.ROOT / 'portal/src/database.json').read_text(encoding='utf-8'))['items']}
+        for item_id, item in items.items():
+            if not (61000 <= item_id < 62000 or 66000 <= item_id < 67000) or 'Script' not in item:
+                continue
+            for m in crafting.SCALED.finditer(item['Script'].split('norefinescale;')[0]):
+                amount = crafting.scaled_amount(m, scaled)
+                if amount and not re.fullmatch(r'-?(?:\d+\*)?(?:\d+|getrefine\(\)|@charge\d+)', amount):
+                    with self.subTest(item['Name'], amount=amount):
+                        self.assertIn(item_id, crafting.SCRIPT_SCALED)
+        for item_id, amounts in crafting.SCRIPT_SCALED.items():
+            for amount in amounts:
+                with self.subTest(item_id, amount=amount):
+                    self.assertRegex(texts[item_id], rf'(?<!\d){amount}(?!\d)')
+
+    def test_timed_bonuses_should_be_listed_as_raised_when_they_grow(self):
+        # Every amount of a bonus_script that starts with F_Grows, whatever block of the scripts gives it. SCRIPT_SCALED has
+        # the uniques with one that a script works out.
+        scaled = crafting.refine_scaled_types()
+        refine = self.DATA['refine']
+        script = (crafting.CUSTOM / 'uniques.txt').read_text(encoding='utf-8')
+        timed = re.findall(r'callfunc\("F_Grows", (\d+)\) \+ "((?:\\.|[^"\\])*)"', script)
+        self.assertGreater(len(timed), 50)
+        for item_id, code in timed:
+            raised = refine['amounts'].get(item_id, []) + refine['shared'].get(item_id, [])
+            code = code.replace('\\"', '"') + 'worked_out;'
+            with self.subTest(item_id, code=code):
+                self.assertLessEqual(crafting.bonus_amounts(code, scaled)[0], set(raised))
+                if any('worked_out' in (crafting.scaled_amount(m, scaled) or '') for m in crafting.SCALED.finditer(code)):
+                    self.assertIn(int(item_id), crafting.SCRIPT_SCALED)
 
     def test_written_file_should_match_the_scripts_when_called(self):
         self.assertEqual(crafting.OUT.read_text(encoding='utf-8'), crafting.render(),

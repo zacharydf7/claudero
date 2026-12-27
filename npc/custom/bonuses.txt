@@ -739,6 +739,13 @@ function	script	F_OwnScale	{
 	return .@refined * callfunc("F_StepScale", getarg(0), getarg(2)) / 100;
 }
 
+// callfunc("F_Grows", <unique>): what to start a timed bonus (bonus_script) with to make it grow with the unique or mythic
+// that gives it, worn by the attached player, as the bonuses in its item script do. It goes by the unique as it is now,
+// and a bonus given to somebody else grows the same. Of two that differ only in this, the stronger counts (pc.cpp).
+function	script	F_Grows	{
+	return "refinescale " + uniquescale(getarg(0)) + "; ";
+}
+
 // callfunc("F_FirstStep", <item ID>): the gear step an endgame unique starts at, Emberfall's for Tier 5, Skyfall's for
 // Tier 6 and Selvage's for Tier 7, or 0 for any other item, as status_first_step in src/map/status.cpp works it out.
 function	script	F_FirstStep	{

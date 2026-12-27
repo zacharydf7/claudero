@@ -322,9 +322,11 @@ Refining is a second way to improve gear, and a sink for zeny and materials late
 
 - The Artisan in every camp, and a Refiner in each town refiner's place, take gear to +20. Each level adds the usual
   ATK or DEF and, on a unique or mythic (socketed copies included), 10% of every bonus it has, fixed and rolled, so
-  +10 doubles them (#96). Past +10 each level adds 5% of the fixed ones only, up to 2.5 times at +20. Proc chances stay the same; their effects scale. Other gear's bonuses, set bonuses and cards
-  keep their values. Every mythic and every unique outside the charm slots can be refined, accessories included, so
-  all of them grow the same way and their tiers compare them unrefined (#154).
+  +10 doubles them (#96). Past +10 each level adds 5% of the fixed ones only, up to 2.5 times at +20. Proc chances stay
+  the same; their effects scale, those that scripts give (F_Grows) included. A skill's cooldown, after-cast
+  delay and variable or fixed cast time keep their values, and so does the Menace's Grin's Perfect Dodge. Other gear's
+  bonuses, set bonuses and cards keep theirs too. Every mythic and every unique outside the charm slots can be refined,
+  accessories included, so all of them grow the same way and their tiers compare them unrefined (#154).
 - Each try costs Tempering Stones and zeny, both growing with the level (#142): 1,000 zeny times the level squared, and
   1 to 4 stones up to +4, then 2 to 5. The stone's tier, one for each act, follows the level aimed at: Rough to +4,
   then plain, Fine, Flawless and Divine. Past +10 it's the third-class bands' own stones, any of them in any mix, so

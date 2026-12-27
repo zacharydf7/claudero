@@ -81,9 +81,12 @@ calc_build = _module('calc_build', 'deploy/calc/build.py')
 # The album's bonus kinds, for the divisor each bonus's amount is shown with (bAddMaxWeight's 5000 reads +500)
 album_bonuses = _module('album_bonuses', 'deploy/album/bonuses.py')
 
-# The amounts of a unique's scripted effects that refining raises too, though no bonus call gives them: the
-# Bondkeeper's Locket's Bond (uniques.txt's OnBond).
-SCRIPT_SCALED = {61502: (10, 15, 25)}
+# The amounts that refining raises too in a unique's effects that scripts work out, as its description gives them, such as
+# the Bondkeeper's Locket's Bond (uniques.txt's OnBond) or what each kill adds to the Trophy Hunter's Crest and its limit.
+SCRIPT_SCALED = {61502: (10, 15, 25), 61016: (3, 5), 61028: (1,), 61042: (1, 100), 61194: (1, 5), 61195: (1, 15),
+                 61203: (2, 20), 61543: (1, 2), 61544: (2,), 61582: (12, 16), 61588: (1,), 61594: (30, 45),
+                 61631: (50, 75), 61647: (40, 60), 61660: (1,), 61672: (1,), 61675: (3, 18), 61722: (8, 40, 56),
+                 66002: (5,)}
 
 
 def numbers(text):
@@ -282,16 +285,36 @@ def scaled_amount(match, scaled):
 NUMBER = re.compile(r'(?<![\w.])-?\d+(?![\w.])')
 
 
-def script_numbers():
-    """{item ID: the amounts of the buffs npc/custom's scripts give for it}: the numbers in the bonus_script strings
-    and bonus calls of what they run under isequipped(<ID>), such as a unique's kill effects, and of its case in
-    uniques.txt's F_UniqueEvent, which its autobonus calls. Refining never scales these: bonus_script buffs apply after
-    the engine has set the refine scale back to none."""
+def bonus_amounts(code, scaled):
+    """(raised, others): the amounts that the bonus calls in code give, outright or for each refine level or charge, that
+    refining raises, and the numbers of its other bonus calls."""
+    raised, others = set(), set()
+    for m in SCALED.finditer(code):
+        amount = re.sub(r'^(-?)(?:(\d+)\*)?(?:getrefine\(\)|@charge\d+)$', lambda each: each[1] + (each[2] or '1'),
+                        scaled_amount(m, scaled) or '')
+        if re.fullmatch(r'-?\d+', amount):
+            kind = album_bonuses.KIND.get((m[2], bool(m[1])))
+            raised.add(abs(int(amount)) // (kind[3] if kind else 1))
+        else:
+            # A cooldown is in milliseconds, but its description gives seconds.
+            unit = 1000 if m[2] == 'bSkillCooldown' else 1
+            others.update(abs(int(n)) // unit for n in NUMBER.findall(m[3]))
+    return raised, others
+
+
+def script_amounts(scaled):
+    """{item ID: (raised, others)}, as bonus_amounts gives them, for the timed bonuses that npc/custom's scripts give for
+    it: those in what they run under isequipped(<ID>), such as a unique's kill effects, and in its case in uniques.txt's
+    F_UniqueEvent, which its autobonus calls. Refining raises only the ones that start with F_Grows."""
     found = {}
     def add(ids, code):
-        buffs = re.findall(r'bonus_script "([^"]*)"', code) + [m[3] for m in SCALED.finditer(code)]
+        raised, others = bonus_amounts(code, scaled)
+        if 'F_Grows' not in code or 'norefinescale' in code:
+            raised, others = set(), raised | others
         for item_id in ids:
-            found.setdefault(item_id, set()).update(abs(int(n)) for buff in buffs for n in NUMBER.findall(buff))
+            sets = found.setdefault(item_id, (set(), set()))
+            sets[0].update(raised)
+            sets[1].update(others)
     for path in CUSTOM.glob('*.txt'):
         text = path.read_text(encoding='utf-8', errors='replace')
         for m in re.finditer(r'isequipped\(([\d, ]+)\)', text):
@@ -308,10 +331,13 @@ def script_numbers():
                 add(numbers(m[1].replace(',', ' ')), text[start:end])
             else:
                 add(numbers(m[1].replace(',', ' ')), text[m.end():text.index(';', m.end())])
+        # Some run under a variable that holds what isequipped gave, such as the Warlord's Ring's aura.
+        for item_id, code in re.findall(r'callfunc\("F_Grows", (\d+)\) \+ ("(?:\\.|[^"\\])*")', text):
+            add([int(item_id)], f'F_Grows {code}')
     event = re.search(r'function\tscript\tF_UniqueEvent\t\{(.*?)\n\}', (CUSTOM / 'uniques.txt').read_text(
         encoding='utf-8'), re.S)[1]
     # Each case's code, from its labels (several can share one) to the next label.
-    for labels, code in re.findall(r'((?:\tcase \d+:[^\n]*\n)+)(.*?)(?=\tcase \d+:|\Z)', event, re.S):
+    for labels, code in re.findall(r'((?:^\tcase \d+:[^\n]*\n)+)(.*?)(?=^\tcase \d+:|\Z)', event, re.S | re.M):
         add([int(n) for n in re.findall(r'case (\d+):', labels)], code)
     return found
 
@@ -319,11 +345,11 @@ def script_numbers():
 def refine_scaling(scales):
     """The rolled options whose amount refining raises (their script's getrandomoptinfo amount scales, or a script
     adds them up with F_EquippedBonus, which scales the same), and for each item in the ID ranges `scales`, the amounts
-    its script's bonuses give, outright or for each refine level or charge, that refining or its rank raises, in two
-    parts: those nothing else gives, and those that a bonus they don't raise, or the code scripts run for the item
-    (script_numbers), also gives. A set piece's bonuses after its norefinescale are the set's."""
+    its bonuses give (bonus_amounts, script_amounts) that refining or its rank raises, in two parts: those nothing else
+    gives, and those that a bonus they don't raise also gives. A set piece's bonuses after its norefinescale are the
+    set's."""
     scaled = refine_scaled_types()
-    scripted = script_numbers()
+    scripted = script_amounts(scaled)
     options = []
     for entry in yaml.safe_load((ROOT / 'db/import/item_randomopt_db.yml').read_text(encoding='utf-8'))['Body']:
         if any('getrandomoptinfo' in (scaled_amount(m, scaled) or '') for m in SCALED.finditer(entry['Script'])):
@@ -335,18 +361,11 @@ def refine_scaling(scales):
     for item_id, item in sorted(items.items()):
         if not any(low <= item_id <= high for low, high in scales) or not item.get('Script'):
             continue
-        amounts, others = set(), set(scripted.get(item_id, ()))
-        for m in SCALED.finditer(item['Script'].split('norefinescale;')[0]):
-            amount = re.sub(r'^(-?)(?:(\d+)\*)?(?:getrefine\(\)|@charge\d+)$',
-                            lambda each: each[1] + (each[2] or '1'), scaled_amount(m, scaled) or '')
-            if re.fullmatch(r'-?\d+', amount):
-                kind = album_bonuses.KIND.get((m[2], bool(m[1])))
-                amounts.add(abs(int(amount)) // (kind[3] if kind else 1))
-            else:
-                # A cooldown is in milliseconds, but its description gives seconds.
-                unit = 1000 if m[2] == 'bSkillCooldown' else 1
-                others.update(abs(int(n)) // unit for n in NUMBER.findall(m[3]))
-        amounts.update(SCRIPT_SCALED.get(item_id, ()))
+        amounts, others = bonus_amounts(item['Script'].split('norefinescale;')[0], scaled)
+        raised, fixed = scripted.get(item_id, ((), ()))
+        worked_out = SCRIPT_SCALED.get(item_id, ())
+        amounts.update(raised, worked_out)
+        others = (others | set(fixed)) - set(worked_out)
         if amounts - others:
             uniques[str(item_id)] = sorted(amounts - others)
         if amounts & others:

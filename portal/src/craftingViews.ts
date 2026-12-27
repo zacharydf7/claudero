@@ -1,10 +1,10 @@
 import { html, raw } from "hono/html";
 import { lookPicture, optionText, slotCards, slotName, slotOrder } from "./accountViews.ts";
 import {
-  catalystGroup, catalystKey, catalystThirds, craftChoices, craftedRange, dropRange, ELEMENTS, entryBonuses, fuseChoices,
-  gearStepName, haveIn, isTrade, materialGroups, materialIds, originalOf, POOLS, poolShares, craftTrade, ownEffects,
-  pullCost, refinedOption, refineGain, refinerGoods, refineTry, reviewGear, salvageAll, salvageYield, tierStones,
-  uniqueRank, type TradeKind,
+  amountText, catalystGroup, catalystKey, catalystThirds, craftChoices, craftedRange, dropRange, ELEMENTS, entryBonuses,
+  fuseChoices, gearStepName, haveIn, isTrade, materialGroups, materialIds, originalOf, POOLS, poolShares, craftTrade,
+  ownEffects, pullCost, refinedOption, refineGain, refinerGoods, refineTry, reviewGear, salvageAll, salvageYield,
+  tierStones, uniqueRank, type TradeKind,
   type AffixFamily, type CatalystChoice, type CraftChoices, type CraftingData, type CraftOffer, type EffectPart,
   effectText, type FuseChoices, type FusePlace, type FuseSource, type GearEffect, type GearReview, gearTotals,
   reforgeReview, type ReforgeReview, type Wearer,
@@ -348,8 +348,7 @@ function optionLine(data: CraftingData, db: Database, review: GearReview, option
 
 /** An own effect's text (ownEffects), each amount refining raises shown refined with what refining adds. */
 const effectLine = ({ when, parts }: GearEffect, source: string) => [when, ...parts.map((part) =>
-  typeof part === "string" ? part : html`${part.amount > 0 ? "+" : ""}${part.amount}${part.percent ? "%" : ""}${
-    refineShare(part.gain, part.percent, source)}`)];
+  typeof part === "string" ? part : html`${amountText(part)}${refineShare(part.gain, part.percent, source)}`)];
 
 /** A worn item's own effects, and its cards', which go by the item's refine. */
 const stackEffects = (data: CraftingData, db: Database, stack: ItemStack, scale: number, wearer: Wearer) =>

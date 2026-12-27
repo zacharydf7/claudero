@@ -18,6 +18,7 @@ Each Unique has:
   @skilltarget, @skillx and @skilly to where the skill landed: for a cast's first hit, the monster it was cast on or a
   ground skill's cell, and after that each monster hit. An endgame unique's runs once a cast, on that first hit; an
   older one's runs for every monster hit;
+  A timed bonus (bonus_script) in it, in kill or in labels grows with the unique (build.py's growing);
 - kill: code run when its wearer kills a monster, with the corpse at .@x, .@y on .@map$. Item and zeny drops scale by
   .@drop, the monster's drop rate in percent (lower for a run's packs and the Bestiary's Echoes, #176);
 - labels: more labels for the Uniques NPC, for effects that run on a timer;
@@ -284,8 +285,8 @@ if (getarg(1) == 1)
 else
 	uniquecast "AL_HEAL", %s, @skilltarget;''' % lv('AL_HEAL')),
     Unique(61111, "Seraph's Vestment", 2325, 15, ['AL_ANGELUS'], 'It sings faintly when the wearer does.', [
-        ('Angelus also restores 10% of HP and 5% of SP to you and your party nearby, and raises their Max HP by 10% '
-         'for 60 seconds', 'autobonus3 "{}",1000,1,"AL_ANGELUS",EVENT;'),
+        ('Angelus also restores 10% of HP and 5% of SP to you and your party nearby, and gives them Max HP +10% for 60 '
+         'seconds', 'autobonus3 "{}",1000,1,"AL_ANGELUS",EVENT;'),
     ], [(5, 5, 10), (9, 5, 10), (6, 5, 10)],
         event='''.@n = callfunc("F_UniqueAllies", 7, .@ally);
 for (.@i = 0; .@i < .@n; .@i++) {
@@ -4900,12 +4901,13 @@ sc_start SC_ROLLINGCUTTER, 10000, min(.@counters, 10);'''),
            fixed('head', 'STR', 'AGI') + [
         ('Fatal Menace damage +30%', 'bonus2 bSkillAtk,"SC_FATALMENACE",30;'),
         ('Fatal Menace restores 2% of Max HP and gives Perfect Dodge +20 for 3 seconds', on_skills(['SC_FATALMENACE'])),
-    ], step='4% of Max HP and Perfect Dodge +40', event='''if (callfunc("F_UniqueStep", 61542)) {
+    ], step='4% of Max HP and Perfect Dodge +40', event='''// It's up all fight long and has no cap, so grown it would dodge nearly everything.
+if (callfunc("F_UniqueStep", 61542)) {
 	percentheal 4, 0;
-	bonus_script "{ bonus bFlee2,40; }", 3, 1|8|1024, 1;
+	bonus_script "{ norefinescale; bonus bFlee2,40; }", 3, 1|8|1024, 1;
 } else {
 	percentheal 2, 0;
-	bonus_script "{ bonus bFlee2,20; }", 3, 1|8|1024, 1;
+	bonus_script "{ norefinescale; bonus bFlee2,20; }", 3, 1|8|1024, 1;
 }''', look=5019),
     Unique(61503, "Molten Hare's Foot", 2611, 105, ['SC_FEINTBOMB'],
            'Still warm, and lucky for everyone but the hare.', fixed('accessory', 'DEX', 'AGI') + [
@@ -5315,7 +5317,7 @@ OnHour:
         ('Tilts to the other side every 10 kills. Light: ATK and MATK +12%. Heavy: 12% less damage taken',
          'bonus bAtkRate,@tiltby*(@tilt==1); bonus bMatkRate,@tiltby*(@tilt==1); bonus2 bSubRace,RC_All,@tiltby*(@tilt==2);'),
         ('Max SP +15%', 'bonus bMaxSPrate,15;'),
-    ], step='16% either way',
+    ], step='ATK and MATK +16%, or 16% less damage taken',
         kill='''if (++@tiltkills % 10 == 0 || !@tilt) {
 	@tilt = @tilt == 1 ? 2 : 1;
 	@tiltby = 12 + 4 * callfunc("F_UniqueStep", 61582);
@@ -5740,7 +5742,7 @@ if (killedgid == @clawgid && .@left > 0) {
     Unique(61643, 'Quarrelsome Brush', 2611, 185, ['SC_CHAOSPANIC'],
            'Paint a line down the middle of anything, and see how long the peace lasts.',
            fixed('accessory', 'STR', 'INT', 6) + [
-        ('Chaos Panic cast time and after-cast delay -50%',
+        ('Chaos Panic cast time -50%, and half its after-cast delay',
          'bonus2 bCastrate,"SC_CHAOSPANIC",-50; bonus2 bSkillDelay,"SC_CHAOSPANIC",-1000;'),
         ('Up to 8 monsters within 6 cells of where you paint Chaos Panic turn on each other for 5 seconds. Bosses keep '
          'their heads', on_skills(['SC_CHAOSPANIC'])),
@@ -6154,10 +6156,10 @@ OnStitch:
         exclusive=True, look=2603),
     Unique(61722, 'The Fair Copy', 2235, 200, [], 'By now, every line of it is yours.', [
         ('All stats +13, ATK +13%, MATK +13%', 'bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;'),
-        ('Use the same skill again, and it does 8% more damage each time, up to 40%. Another skill starts a new page',
+        ('Use the same skill again, and it does 8% more damage each time, up to +40%. Another skill starts a new page',
          'autobonus3 "{}",1000,1,0,EVENT;'),
         (None, 'if (@faircopies) bonus2 bSkillAtk,@fairskill,8*@faircopies;'),
-    ], step='up to 56%', event='''// Blessing yourself isn't writing. A ground skill has no target, and getunittype(0) would be the wearer's type.
+    ], step='up to +56%', event='''// Blessing yourself isn't writing. A ground skill has no target, and getunittype(0) would be the wearer's type.
 if (@skilltarget && getunittype(@skilltarget) == BL_PC)
 	break;
 if (@skillused != @fairskill) {

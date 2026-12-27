@@ -63,8 +63,8 @@ export interface CraftingData {
      * that it raises (script_refine_scaled), none of which a bonus it doesn't raise also gives. */
     options: number[];
     amounts: Record<string, number[]>;
-    /** By item ID, the amounts of its own bonuses that refining raises but that something else, such as a kill effect's
-     * buff, gives too. */
+    /** By item ID, the amounts of its own bonuses that refining raises but that something it doesn't raise, such as a
+     * skill's cooldown, gives too. */
     shared: Record<string, number[]>;
   };
   /** What moving a bonus into gear that rolls its own costs: this many first locks' zeny, and this much Shard Dust for
@@ -241,8 +241,31 @@ export const refinedOption = (data: CraftingData, scale: number, option: number,
 /** A signed amount in an effect's text, such as "+80%", not part of a longer number like "-2.1" or "+20,000". */
 const AMOUNT = /([+-])(\d+)(?!\d|[.,]\d)(%?)/g;
 
-/** One piece of an effect's text: plain text, or an amount refining raises, with its refined value and the gain. */
-export type EffectPart = string | { amount: number; gain: number; percent: boolean };
+/** An amount without a sign that says how much of something or how much more, such as "30% less damage", "reflect 10%",
+ * "raise MATK by 10%", "drains 5% of all damage dealt as HP" or "80 HP a second". */
+const UNSIGNED = [/(?<=\b(?:reflects?|returns|ignores?|another|by) )\d+%/,
+  /\b\d+%(?= (?:less|more|stronger|chance to reflect|of melee damage taken is reflected)\b)/,
+  /\b\d+%(?= of (?:all|their) damage(?: dealt)? as HP\b)/,
+  /\b\d+%(?= of (?:your )?Max [HS]P (?:and \d+% of Max SP )?(?:a second|every)\b)/, /\b\d+(?= HP a second\b)/];
+const ANY_AMOUNT = new RegExp([AMOUNT, ...UNSIGNED].map(({ source }) => source).join("|"), "gi");
+
+/** The most that ATK and MATK percentages and less damage count for, at any level (db/layer_caps.yml). */
+export const MOST = { attack: 40, element: 45, other: 40 };
+/** How an effect says that an amount lowers the damage its wearer takes, and that it's from an element. */
+const LESS_DAMAGE = /% less damage$|\bdamage taken[^,.:;]* -\d+%.{0,12}$/i;
+const RAISED_ATTACK = /(?<!\.)\bM?ATK (?:\+\d+%.*, up to )?\+\d+%$/;
+const ELEMENT_DAMAGE = /\b(?:Neutral|Water|Earth|Fire|Wind|Poison|Holy|Shadow|Dark|Ghost|Undead) (?:attacks|element|damage)\b/;
+
+/** How an effect says that it gives an amount for each of something. */
+const PER_UNIT = /\b(?:for (?:every|each)|per charge|each stack|stacking up to)\b/i;
+
+/** One piece of an effect's text: plain text, or an amount refining raises, with its refined value and the gain, and
+ * whether it's written without a sign. */
+export type EffectPart = string | { amount: number; gain: number; percent: boolean; unsigned?: boolean };
+
+/** An effect's amount as text, such as "+24%". */
+export const amountText = ({ amount, percent, unsigned }: Exclude<EffectPart, string>) =>
+  `${amount > 0 && !unsigned ? "+" : ""}${amount}${percent ? "%" : ""}`;
 
 /** One line of what an item gives. `when` is what it depends on that the page can tell (condition), and `on` whether
  * that's so now; a condition the page can't tell, such as a weapon type, stays in its text. */
@@ -329,14 +352,26 @@ function effectLines(item: DbItem) {
 }
 
 /** An effect's text with each amount that `change` gives a new value for, and what refining adds to it. */
-function changeAmounts(text: string, change: (amount: number) => [amount: number, gain: number] | undefined) {
+function changeAmounts(text: string, amounts: RegExp,
+  change: (amount: number, before: string) => [amount: number, gain: number] | undefined) {
   const parts: EffectPart[] = [];
   let at = 0;
-  for (const match of text.matchAll(AMOUNT)) {
-    const changed = change(Number(match[1] + match[2]));
+  for (const match of text.matchAll(amounts)) {
+    const end = match.index + match[0].length;
+    const changed = change(parseInt(match[0]), text.slice(0, match.index));
     if (!changed) continue;
-    parts.push(text.slice(at, match.index), { amount: changed[0], gain: changed[1], percent: match[3] === "%" });
-    at = match.index + match[0].length;
+    const percent = match[0].endsWith("%");
+    // Nothing gets more than 100% cheaper or faster.
+    const most = LESS_DAMAGE.test(text.slice(at, end + " less damage".length))
+      ? MOST[ELEMENT_DAMAGE.test(text) ? "element" : "other"]
+      : RAISED_ATTACK.test(text.slice(0, end)) ? MOST.attack
+      : percent && (match[1] === "-" || /^ less\b/.test(text.slice(end))) ? 100 : Infinity;
+    // An amount that starts past the most stays as it is.
+    const over = Math.sign(changed[0])
+      * Math.max(Math.abs(changed[0]) - Math.max(most, Math.abs(changed[0] - changed[1])), 0);
+    parts.push(text.slice(at, match.index), { amount: changed[0] - over, gain: changed[1] - over, percent,
+      ...match[1] ? {} : { unsigned: true } });
+    at = end;
   }
   return [...parts, text.slice(at)].filter((part) => part !== "");
 }
@@ -347,8 +382,7 @@ function changeAmounts(text: string, change: (amount: number) => [amount: number
  * value, except its set's, which keep theirs. One that something else gives too (data.refine.shared) is raised only in
  * a line that's nothing but bonuses. A bonus for each refine level, base level or base stat comes as what it gives
  * `wearer` at +`refine`, which for a card is the refine of the gear it's in. Amounts only words give ("Immune") and
- * kill effects' buffs, which refining doesn't raise, stay as written. So do amounts worked out as you play, except
- * what each charge gives, though refining raises most of them.
+ * those worked out as you play that the data doesn't list stay as written.
  */
 export function ownEffects(data: CraftingData, item: DbItem, scale: number, refine = 0, wearer = NOBODY): GearEffect[] {
   const [own, shared] = [data.refine.amounts, data.refine.shared]
@@ -368,7 +402,7 @@ export function ownEffects(data: CraftingData, item: DbItem, scale: number, refi
     const each = on && !/up to/i.test(body) && body.search(AMOUNT) >= 0
       ? known.find(({ name }) => /^For each/.test(name)) : undefined;
     return { when: known.filter((one) => one !== each).map(({ name }) => `${name}: `).join(""), on,
-      parts: changeAmounts(body, (amount) => {
+      parts: changeAmounts(body, each ? AMOUNT : ANY_AMOUNT, (amount, before) => {
         if (each) {
           const total = amount * each.times!;
           const refined = raised.includes(Math.abs(amount)) ? scaleAmount(total, scale) : total;
@@ -376,15 +410,17 @@ export function ownEffects(data: CraftingData, item: DbItem, scale: number, refi
         }
         if (known.some(({ name }) => /pieces/.test(name))) return undefined;
         if (!raised.includes(Math.abs(amount))) return undefined;
-        const refined = scaleAmount(amount, scale);
-        return [refined, refined - amount];
+        // The game rounds the total of a bonus for each of something, not what each adds.
+        const places = PER_UNIT.test(body) && !before.endsWith("up to ") ? 10 : 1;
+        const refined = scaleAmount(amount * places, scale) / places;
+        return [refined, Math.round((refined - amount) * places) / places];
       }) };
   });
 }
 
 /** An effect as plain text. */
-export const effectText = ({ when, parts }: GearEffect) => when + parts.map((part) => typeof part === "string" ? part
-  : `${part.amount > 0 ? "+" : ""}${part.amount}${part.percent ? "%" : ""}`).join("");
+export const effectText = ({ when, parts }: GearEffect) =>
+  when + parts.map((part) => typeof part === "string" ? part : amountText(part)).join("");
 
 /** One bonus of a list such as "ATK +10%, ASPD +15%": a name with nothing that makes it conditional, and an amount. */
 const PLAIN_BONUS = /^([^:%\d]+) ([+-]\d+)(%?)$/;
