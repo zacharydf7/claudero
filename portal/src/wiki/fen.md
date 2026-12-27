@@ -15,7 +15,7 @@ Shrineback and Vashk. What each ending gives and where the chest is stay hidden 
 
 ## Getting there
 
-There's one way in: the southwest corner of [Spore Hollow](/wiki/hollow), at 57, 33. You arrive in the southwest, next to the Waypoint at
+There's one way in: the southwest corner of [Spore Hollow](/wiki/hollow), at 55, 25. You arrive in the southwest, next to the Waypoint at
 84, 38, and leave the same way, at 72, 33.
 
 | Part of the fen | Where | What lives there |
@@ -39,7 +39,7 @@ get 2 Waterlogged Chests. Each holds 3 Red Potions, 300 to 600 zeny and sometime
 
 ### Part 2: The Man in the Cage
 
-1. Open the Reed Cage at 200, 236, by the village's east steps.
+1. Open the Reed Cage at 199, 236, by the village's east steps.
 2. Walk Old Toll home to Mira. He keeps up as long as you're within 10 cells, and you have 7 minutes. Go west through the village and
    along the west walk.
 3. Three times on the way, two Reedcutters attack you. He sits down until you've defeated both.
@@ -151,7 +151,7 @@ You get a Silver Key and 2 Waterlogged Chests.
 ## What's hidden here
 
 :::spoiler The Treasure Chest
-At 144, 303 (north of the village), at 302, 45, at 61, 116 or at 205, 132.
+At 318, 63, at 39, 223 (near Fenwarden Mira), at 186, 298 or at 152, 124.
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

@@ -86,8 +86,8 @@ OnInit:
 	.BroodEvery = 20;	// seconds between the Briar Matron's broods
 
 	// The signposts (Signpost#gw1 to #gw5 below) and their tips
-	setarray .SignX, 47, 112, 139, 74, 170;
-	setarray .SignY, 78, 64, 87, 132, 236;
+	setarray .SignX, 58, 112, 145, 68, 156;
+	setarray .SignY, 83, 72, 75, 126, 222;
 	setarray .Tips$, "Water slimes hate Wind. Earth piglets hate Fire. Every monster has a weakness!",
 		"Sit down to recover HP and SP faster.",
 		"A sparkle in the grass? It might be a Lucky Hare, or a hidden chest.",
@@ -313,7 +313,7 @@ OnGang:
 // own. Returns whether they came: never within 10 cells of the camp's gate.
 S_Ambush:
 	getmapxy(.@m$, .@x, .@y, BL_PC);
-	if (distance(.@x, .@y, 22, 75) <= 10)
+	if (distance(.@x, .@y, 27, 70) <= 10)
 		return false;
 	@greenambush = gettimetick(2) + rand(1200, 1800);
 	@ambushed = true;
@@ -444,7 +444,7 @@ a1_fild01,1,1,4	duplicate(Traveler#gw1)	Traveler#gw2	4_F_NOVICE
 //===== First Steps ==========================================
 // The Trail Warden's seven tasks (quests 91022 to 91028), each a small lesson with a useful reward. Nothing waits for
 // them: they're there for whoever wants them.
-a1_fild01,30,70,6	script	Trail Warden	4_M_JOB_HUNTER,{
+a1_fild01,37,64,6	script	Trail Warden	4_M_JOB_HUNTER,{
 	while (.@step < 7 && checkquest(91022 + .@step) == 2)
 		.@step++;
 	mes "[Trail Warden]";
@@ -585,18 +585,18 @@ OnInit:
 }
 
 //===== Signposts and the Wishing Flower =======================
-a1_fild01,47,78,4	script	Signpost#gw1	2_BOARD1,{
+a1_fild01,58,83,4	script	Signpost#gw1	2_BOARD1,{
 	mes "[Signpost]";
 	mes getelementofarray(getvariableofnpc(.Tips$, "GreenRoad"), atoi(charat(strnpcinfo(2), 2)) - 1);
 	close;
 }
-a1_fild01,112,64,4	duplicate(Signpost#gw1)	Signpost#gw2	2_BOARD1
-a1_fild01,139,87,4	duplicate(Signpost#gw1)	Signpost#gw3	2_BOARD1
-a1_fild01,74,132,4	duplicate(Signpost#gw1)	Signpost#gw4	2_BOARD1
-a1_fild01,170,236,4	duplicate(Signpost#gw1)	Signpost#gw5	2_BOARD1
+a1_fild01,112,72,4	duplicate(Signpost#gw1)	Signpost#gw2	2_BOARD1
+a1_fild01,145,75,4	duplicate(Signpost#gw1)	Signpost#gw3	2_BOARD1
+a1_fild01,68,126,4	duplicate(Signpost#gw1)	Signpost#gw4	2_BOARD1
+a1_fild01,156,222,4	duplicate(Signpost#gw1)	Signpost#gw5	2_BOARD1
 
 // Ten zeny for 5 minutes of 2% more EXP, once an hour, out in the quiet east of the road.
-a1_fild01,226,173,4	script	Wishing Flower	4_BLUE_FLOWER,{
+a1_fild01,264,179,4	script	Wishing Flower	4_BLUE_FLOWER,{
 	mes "[Wishing Flower]";
 	mes "A blue flower taller than the grass around it. Coins glint among its roots.";
 	next;
@@ -625,7 +625,7 @@ a1_fild01,226,173,4	script	Wishing Flower	4_BLUE_FLOWER,{
 
 //===== Roadside Tinker ======================================
 // Makes starter gear from the road's materials, each piece with one random bonus.
-a1_fild01,57,92,4	script	Roadside Tinker	4_M_DWARF,{
+a1_fild01,74,84,4	script	Roadside Tinker	4_M_DWARF,{
 	mes "[Roadside Tinker]";
 	mes "Don't sell those stingers and bristles to just anyone! Bring them to me and I'll make you something to wear.";
 	next;
@@ -662,7 +662,7 @@ function	script	F_GreenSide	{
 }
 
 // Hive Trouble. The hives to smoke out are Wasp Hive#gw0 to #gw2, the bits of A1Hives.
-a1_fild01,80,186,4	script	Beekeeper	4_F_HUGRANMA,{
+a1_fild01,76,198,4	script	Beekeeper	4_F_HUGRANMA,{
 	mes "[Beekeeper]";
 	if (checkquest(91029) == -1 && !callfunc("F_GreenSide")) {
 		mes "Careful, dearie, the wasps are in a mood. See the Trail Warden at the camp's gate first.";
@@ -729,16 +729,16 @@ OnInit:
 	end;
 }
 // 1008 is the Pupa's sprite, a papery cocoon that stands in for a wasp nest.
-a1_fild01,72,150,4	duplicate(WaspHive)	Wasp Hive#gw0	1008
-a1_fild01,85,172,4	duplicate(WaspHive)	Wasp Hive#gw1	1008
-a1_fild01,75,195,4	duplicate(WaspHive)	Wasp Hive#gw2	1008
-a1_fild01,61,174,4	duplicate(WaspHive)	Wasp Hive#gw3	1008
-a1_fild01,70,222,4	duplicate(WaspHive)	Wasp Hive#gw4	1008
-a1_fild01,85,235,4	duplicate(WaspHive)	Wasp Hive#gw5	1008
-a1_fild01,62,245,4	duplicate(WaspHive)	Wasp Hive#gw6	1008
+a1_fild01,52,148,4	duplicate(WaspHive)	Wasp Hive#gw0	1008
+a1_fild01,78,180,4	duplicate(WaspHive)	Wasp Hive#gw1	1008
+a1_fild01,56,200,4	duplicate(WaspHive)	Wasp Hive#gw2	1008
+a1_fild01,52,172,4	duplicate(WaspHive)	Wasp Hive#gw3	1008
+a1_fild01,82,222,4	duplicate(WaspHive)	Wasp Hive#gw4	1008
+a1_fild01,56,232,4	duplicate(WaspHive)	Wasp Hive#gw5	1008
+a1_fild01,74,250,4	duplicate(WaspHive)	Wasp Hive#gw6	1008
 
 // Monkey Business
-a1_fild01,147,224,4	script	Trinket Seller	1_M_MERCHANT,{
+a1_fild01,143,240,4	script	Trinket Seller	1_M_MERCHANT,{
 	mes "[Trinket Seller]";
 	if (checkquest(91030) == -1 && !callfunc("F_GreenSide")) {
 		mes "Keep your bags shut up here, friend. The Trail Warden at the camp's gate can tell you why.";
@@ -780,7 +780,7 @@ OnInit:
 }
 
 // Lucky Charm
-a1_fild01,50,82,4	script	Tam	4_M_KID1,{
+a1_fild01,66,90,4	script	Tam	4_M_KID1,{
 	mes "[Tam]";
 	if (checkquest(91032) == -1 && !callfunc("F_GreenSide")) {
 		mes "Are you a real hunter? The Trail Warden says you're not one till you've done his lessons.";
@@ -830,7 +830,7 @@ function	script	F_GangMarks	{
 	return;
 }
 
-a1_fild01,215,72,0	script	#gwgang0	HIDDEN_WARP_NPC,4,4,{
+a1_fild01,232,90,0	script	#gwgang0	HIDDEN_WARP_NPC,4,4,{
 OnTouch:
 	.@place = atoi(charat(strnpcinfo(2), 6));
 	if (checkquest(91033) != 1 || A1Gang & 1 << .@place)
@@ -839,10 +839,10 @@ OnTouch:
 	doevent "GreenRoad::OnGang";
 	end;
 }
-a1_fild01,178,72,0	duplicate(#gwgang0)	#gwgang1	HIDDEN_WARP_NPC,4,4
-a1_fild01,150,84,0	duplicate(#gwgang0)	#gwgang2	HIDDEN_WARP_NPC,4,4
+a1_fild01,184,79,0	duplicate(#gwgang0)	#gwgang1	HIDDEN_WARP_NPC,4,4
+a1_fild01,130,66,0	duplicate(#gwgang0)	#gwgang2	HIDDEN_WARP_NPC,4,4
 
-a1_fild01,246,94,4	script	Wanted Board#gw	4_BULLETIN_BOARD2,{
+a1_fild01,264,103,4	script	Wanted Board#gw	4_BULLETIN_BOARD2,{
 	mes "[Wanted Board]";
 	switch (checkquest(91033)) {
 	case -1:
@@ -887,7 +887,7 @@ OnInit:
 }
 
 // The Tusker's Grudge. F_GreenKill sets A1Grudge when the Old Tusker falls without its charge having hit the player.
-a1_fild01,56,106,6	script	Old Hunter	4_M_HUOLDARMY,{
+a1_fild01,86,86,6	script	Old Hunter	4_M_HUOLDARMY,{
 	mes "[Old Hunter]";
 	if (checkquest(91034) == -1 && !callfunc("F_GreenSide")) {
 		mes "Hm? Off with you. Come back when the Trail Warden says you can tell one end of a boar from the other.";

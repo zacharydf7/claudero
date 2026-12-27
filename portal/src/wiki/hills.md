@@ -159,14 +159,14 @@ You get the Ranger's Boots (AGI +1, FLEE +5).
 
 ### The Lost Pups
 
-Wren is at 80, 372. Free 5 pups. Defeat [the Poacher Chief](#poacher-chief) and open the three cages at his camp, at 214, 126, at
+Wren is at 80, 373. Free 5 pups. Defeat [the Poacher Chief](#poacher-chief) and open the three cages at his camp, at 214, 126, at
 222, 118 and at 230, 126. Do it again when he's back, or open two cages during a Moonrise Hunt. You get a Baby Desert Wolf's egg,
 which hatches into a pet.
 
 ### Stones of the Fallen
 
 It's the Stonecutter's second quest, after [Mending the Cairns](#mending-the-cairns). Bring 15 Cairn Shards from the Cairn Golems
-and rebuild five cairns with 3 each: at 60, 130, at 140, 160, at 99, 251, at 175, 312 and at 239, 139. You get the Cairnstone Amulet
+and rebuild five cairns with 3 each: at 60, 130, at 140, 160, at 99, 251, at 175, 311 and at 239, 139. You get the Cairnstone Amulet
 (VIT +2).
 
 ### Feathers on the Wind
@@ -229,7 +229,7 @@ Every 4 to 7 minutes something happens near you that only you can see. Two are w
 
 ## What's hidden here
 
-The crate is for **The Lost Caravan**, from the Caravan Hand on [Greenwood Road](/wiki/greenwood), at 36, 72. Without the quest, the
+The crate is for **The Lost Caravan**, from the Caravan Hand on [Greenwood Road](/wiki/greenwood), at 47, 65. Without the quest, the
 crate is empty.
 
 :::spoiler The Lost Caravan's crate
@@ -237,7 +237,7 @@ At 226, 276, at the north end of the Howling Crown. Three Hill Wolves may jump y
 :::
 
 :::spoiler The Treasure Chest
-At 246, 116 (east of the poachers' camp), at 166, 357, at 62, 198 or at 126, 75.
+At 108, 72, at 156, 387 (near the way to Mossgate Gardens), at 213, 208 (by the pond in the east) or at 19, 181.
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

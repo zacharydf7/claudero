@@ -153,7 +153,7 @@ to Pip, all within 160 seconds. The next flag is marked on your map.
 
 1. 100, 200
 2. 110, 260
-3. 142, 302
+3. 142, 300
 4. 214, 316
 5. 262, 286
 6. 306, 282
@@ -179,7 +179,7 @@ the next bloom. You get the Lady's Locket (INT +1, Max SP +3%) and, once for you
 ## What's hidden here
 
 :::spoiler The Treasure Chest
-At 206, 44 (west of the way to Wolfrun Hills), at 99, 318, at 322, 224 or at 39, 113.
+At 335, 168, at 132, 330, at 80, 100 or at 227, 59 (near the way to Wolfrun Hills).
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

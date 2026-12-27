@@ -32,11 +32,11 @@
 	close;
 }
 // Each looks like its trade in the garden ($@GardenLook in garden.txt).
-a1_fild02,83,70,4	duplicate(Wild Plant)	Strange Plant#wild3	4_RED_FLOWER
+a1_fild02,76,80,4	duplicate(Wild Plant)	Strange Plant#wild3	4_RED_FLOWER
 a4_fild02,128,358,4	duplicate(Wild Plant)	Strange Plant#wild4	4_RED_FLOWER
 a1_fild04,51,51,4	duplicate(Wild Plant)	Strange Plant#wild10	1084
 a4_fild01,348,117,4	duplicate(Wild Plant)	Strange Plant#wild11	1084
-a1_fild03,63,345,4	duplicate(Wild Plant)	Strange Plant#wild16	4_BLUE_FLOWER
+a1_fild03,64,330,4	duplicate(Wild Plant)	Strange Plant#wild16	4_BLUE_FLOWER
 a3_fild05,153,216,4	duplicate(Wild Plant)	Strange Plant#wild17	4_BLUE_FLOWER
 a2_fild04,211,50,4	duplicate(Wild Plant)	Strange Plant#wild23	1915
 a5_forge,46,227,4	duplicate(Wild Plant)	Strange Plant#wild24	1915

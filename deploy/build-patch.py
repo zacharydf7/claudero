@@ -4,8 +4,9 @@ This client reads data\\ files from its GRF archives before loose files, and new
 clientinfo.xml pointing at 127.0.0.1. So everything under client-patch/data/, plus clientinfo.xml and
 ExternalSettings_kr.lub rendered from deploy/client/, is packed into patch.grf, and deploy/client/DATA.INI makes the
 client load patch.grf before its other GRFs. Other files under client-patch/ (System/ Lua files, for example) ship
-loose. The item and headgear pictures copied from iRO (client-iro/, deploy/iro.py) go in iro.grf, loaded next, so a
-change to the patch doesn't make players download them again.
+loose. The large files that rarely change go in archives of their own, loaded next, so a change to the patch doesn't
+make players download them again: the maps we made (ARCHIVES), and the item and headgear pictures copied from iRO
+(client-iro/, deploy/iro.py) in iro.grf.
 
 The English translation's SystemEN/ files (see translation.py) ship too, unless client-patch/ has a file at the same
 path, and then each is copied to the System/ name this Ragexe loads. The server's own quests (deploy/client/quests.lua)
@@ -18,6 +19,7 @@ Run by setup.sh and update.sh with deploy/.env loaded into the environment. File
 import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -34,7 +36,14 @@ files_dir = output / "files"
 EXTERNAL_SETTINGS = "data/luafiles514/lua files/service_korea/ExternalSettings_kr.lub"
 QUESTS = "SystemEN/OngoingQuests.lub"
 ACHIEVEMENTS = "SystemEN/achievements.lub"
-GENERATED = {"patch.grf", "iro.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml", EXTERNAL_SETTINGS.lower()}
+# What goes in an archive of its own instead of patch.grf, each listed in deploy/client/DATA.INI: Act 1's fields, and the
+# camps with Gloamhaven Manor.
+ARCHIVES = {
+    "act1.grf": re.compile(r"data/(a1_fild\d+\.(gat|gnd|rsw)|(texture|model)/fields/.+)"),
+    "camps.grf": re.compile(r"data/((a\d_camp|a1_man\d[lr])\.(gat|gnd|rsw)|(texture|model)/(hubs|manor)/.+)"),
+}
+GENERATED = {"patch.grf", *ARCHIVES, "iro.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml",
+             EXTERNAL_SETTINGS.lower()}
 
 
 def render(name: str) -> str:
@@ -47,6 +56,7 @@ def render(name: str) -> str:
 
 def wanted_files() -> dict[str, bytes]:
     loose, packed = translation_files(repo / "deploy" / "generated" / "translation"), {}
+    maps: dict[str, dict[str, Path]] = {archive: {} for archive in ARCHIVES}
     if source.is_dir():
         for path in sorted(source.rglob("*")):
             if not path.is_file():
@@ -55,7 +65,12 @@ def wanted_files() -> dict[str, bytes]:
             if relative.lower() in GENERATED:
                 sys.exit(f"client-patch/{relative} is generated; see deploy/client/ instead.")
             if relative.lower().startswith("data/"):
-                packed[relative.replace("/", "\\")] = path.read_bytes()
+                name = relative.replace("/", "\\")
+                archive = next((archive for archive, files in ARCHIVES.items() if files.fullmatch(relative)), None)
+                if archive:
+                    maps[archive][name] = path  # read when it's packed, so only one archive's maps are in memory at a time
+                else:
+                    packed[name] = path.read_bytes()
             else:
                 loose[relative] = path.read_bytes()
 
@@ -70,6 +85,8 @@ def wanted_files() -> dict[str, bytes]:
     loose[ACHIEVEMENTS] = loose[ACHIEVEMENTS] + b"\n" + (client_config / "achievements.lua").read_bytes()
     add_system_copies(loose)
     loose["patch.grf"] = build_grf(packed)
+    for archive, files in maps.items():
+        loose[archive] = build_grf({name: path.read_bytes() for name, path in files.items()})
     loose["iro.grf"] = build_grf({path.relative_to(iro).as_posix().replace("/", "\\"): path.read_bytes()
                                   for path in sorted(iro.rglob("*")) if path.is_file()})
     loose["DATA.INI"] = (client_config / "DATA.INI").read_bytes()

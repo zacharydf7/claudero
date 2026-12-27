@@ -120,7 +120,7 @@ OnInit:
 
 //===== The Herbalist's Satchel ==============================
 
-a1_fild02,368,206,6	script	Herbalist	2_M_ALCHE,{
+a1_fild02,367,213,6	script	Herbalist	2_M_ALCHE,{
 	mes "[Herbalist]";
 	switch (checkquest(91002)) {
 	case -1:
@@ -210,7 +210,7 @@ OnInit:
 
 //===== Lights Out ===========================================
 
-a1_fild02,361,203,6	script	Woodcutter	4_M_MIDDLE1,{
+a1_fild02,358,199,6	script	Woodcutter	4_M_MIDDLE1,{
 	mes "[Woodcutter]";
 	switch (checkquest(91010)) {
 	case -1:
@@ -253,7 +253,7 @@ OnInit:
 // Four wrecked crates, one on each field map, each found once per character (bits 0 to 3 of A1Crates, the number after
 // each crate's #). Opening one can spring an ambush of three of its map's monsters.
 
-a1_fild01,36,72,2	script	Caravan Hand	4_M_03,{
+a1_fild01,47,65,2	script	Caravan Hand	4_M_03,{
 	mes "[Caravan Hand]";
 	switch (checkquest(91003)) {
 	case -1:
@@ -334,14 +334,14 @@ OnInit:
 	end;
 }
 
-a1_fild01,230,320,4	duplicate(LostCrate)	Lost Crate#0	4_WOODBOX
-a1_fild02,60,330,4	duplicate(LostCrate)	Lost Crate#1	4_WOODBOX
+a1_fild01,287,227,4	duplicate(LostCrate)	Lost Crate#0	4_WOODBOX
+a1_fild02,60,338,4	duplicate(LostCrate)	Lost Crate#1	4_WOODBOX
 a1_fild03,226,276,4	duplicate(LostCrate)	Lost Crate#2	4_WOODBOX
 a1_fild04,300,320,4	duplicate(LostCrate)	Lost Crate#3	4_WOODBOX
 
 //===== Cutpurses on the Road ===============================
 
-a1_fild01,50,114,6	script	Peddler	1_M_MERCHANT,{
+a1_fild01,40,131,6	script	Peddler	1_M_MERCHANT,{
 	mes "[Peddler]";
 	switch (checkquest(91011)) {
 	case -1:
@@ -381,7 +381,7 @@ OnInit:
 
 //===== Silk for the Weaver =================================
 
-a1_fild01,196,226,4	script	Weaver	4_F_01,{
+a1_fild01,206,236,4	script	Weaver	4_F_01,{
 	mes "[Weaver]";
 	switch (checkquest(91012)) {
 	case -1:
@@ -1225,7 +1225,7 @@ OnInit:
 // Skyreach scouts followed the burning piece of the Einherjar Forge down to the Greenwood, and she watches the scorched
 // trail it left (#165). F_WhereNext (acts.txt) sends them to her. Everyone else hears that something fell, and where the smoke rises.
 
-a1_fild01,45,349,5	script	Scout Ylva	4_F_JOB_HUNTER,{
+a1_fild01,50,291,5	script	Scout Ylva	4_F_JOB_HUNTER,{
 	mes "[Scout Ylva]";
 	if (checkquest(90404) != 2) {
 		mes "We're scouts from Skyreach, far up the mountain. We followed a burning star down out of the sky, " +

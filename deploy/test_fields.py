@@ -1,0 +1,67 @@
+"""Run with: python -m unittest discover -s deploy -p "test_*.py" """
+import re
+import unittest
+from pathlib import Path
+
+from stars.build import act_areas, walk_steps
+
+CUSTOM = Path(__file__).resolve().parents[1] / 'npc/custom'
+SCRIPTS = '\n'.join(path.read_text(encoding='utf-8') for path in sorted(CUSTOM.rglob('*.txt')))
+WAYPOINTS = {name: waypoint for name, _, _, waypoint in act_areas() if re.fullmatch(r'a1_fild0\d', name)}
+NOWHERE = {(0, 0), (1, 1)}    # anywhere on the map, and where scripts keep the NPCs they move into place
+LONGEST_WALK = 14  # what a monster walks around a corner (OFFICIAL_WALKPATH, src/map/unit.cpp)
+# The spots each field's own script keeps apart from the map's name
+SPOTS = {'a1_fild01': ('greenwood', ['.Sign']), 'a1_fild02': ('spore_hollow', ['.Swarm']),
+         'a1_fild03': ('wolfrun_hills', ['.RouteA', '.RouteB']), 'a1_fild04': ('haunted_woods', ['.Route']),
+         'a1_fild05': ('fallowfield', ['.Cart', '.Way', '.Stop']),
+         'a1_fild07': ('adderstone', ['$@GulchWarm', '$@GulchFire']),
+         'a1_fild08': ('mirefen', ['.Drum', '.Route', '.Ambush'])}
+
+
+def places(script, name):
+    """[(x, y)] of the arrays <name>X and <name>Y in one of npc/custom's files."""
+    text = (CUSTOM / f'{script}.txt').read_text(encoding='utf-8')
+    xs, ys = ([int(n) for n in re.search(r'setarray %s,([\d,\s]+);' % re.escape(name + axis), text)[1].split(',')]
+              for axis in 'XY')
+    return list(zip(xs, ys, strict=True))
+
+
+class FieldsTests(unittest.TestCase):
+    """Act 1's fields stand on maps of our own, so nothing official vouches for their cells."""
+
+    def test_field_spots_should_be_reachable_when_players_start_at_the_waypoint(self):
+        self.assertEqual(len(WAYPOINTS), 9)
+        for name, waypoint in WAYPOINTS.items():
+            with self.subTest(name):
+                steps = walk_steps(name, waypoint)
+                spots = {(int(x), int(y)) for x, y in re.findall(
+                    rf'\b{name}"?, ?(\d+), ?(\d+)(?!,\d+,\d+\t(?:boss_)?monster|\d)', SCRIPTS)}
+                if name in SPOTS:
+                    script, arrays = SPOTS[name]
+                    spots.update(*(places(script, array) for array in arrays))
+                    text = (CUSTOM / f'{script}.txt').read_text(encoding='utf-8')
+                    spots.update((int(x), int(y)) for x, y in re.findall(r'movenpc [^;]*?, (\d+), (\d+);', text))
+                self.assertGreater(len(spots), 10)
+                self.assertEqual(sorted(spot for spot in spots - NOWHERE if spot not in steps), [])
+
+    def test_loops_should_be_short_enough_to_walk_when_given_every_leg(self):
+        for name, script, array in (('a1_fild03', 'wolfrun_hills', '.RouteA'), ('a1_fild03', 'wolfrun_hills', '.RouteB'),
+                                    ('a1_fild04', 'haunted_woods', '.Route')):
+            points = places(script, array)
+            for a, b in zip(points, points[1:] + points[:1]):
+                with self.subTest(script=script, array=array, a=a, b=b):
+                    self.assertLessEqual(walk_steps(name, a).get(b, 99), LONGEST_WALK)
+
+    def test_spawns_should_have_room_when_given_each_box(self):
+        for name, waypoint in WAYPOINTS.items():
+            steps = walk_steps(name, waypoint)
+            for x, y, xs, ys, amount in re.findall(
+                    rf'^{name},(\d+),(\d+),(\d+),(\d+)\t(?:boss_)?monster\t[^\t]+\t\d+,(\d+)', SCRIPTS, re.M):
+                x, y, xs, ys = map(int, (x, y, xs, ys))
+                if xs:
+                    room = sum((i, j) in steps for i in range(x - xs, x + xs + 1) for j in range(y - ys, y + ys + 1))
+                    self.assertGreater(room, 5 * int(amount), (name, x, y))
+
+
+if __name__ == '__main__':
+    unittest.main()

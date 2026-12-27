@@ -300,7 +300,7 @@ No two maps in a row should share the same pace.
 Plan an act's maps together, not one by one. Spread mechanics, events and paces across the act, and let a few threads
 run through several maps, such as a villain glimpsed early, a currency earned everywhere, or a set collected piece by
 piece. A third-class area (Emberfall, the Glassfall, the Tidefall and later ones) counts as an act here. A map built on
-an earlier one (Emberfall Road is the Greenwood Road after the fire) shares its ground, not its design: it never reuses
+an earlier one (Emberfall Road is the Greenwood Road after the fire) shares its story, not its design: it never reuses
 its source map's signature mechanic, event type, elite trait or boss format.
 
 ### 7. Vary what the player does

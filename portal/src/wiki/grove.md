@@ -148,7 +148,7 @@ You get Counsel's Eyeglass (5% more damage against Demons, INT +1, DEX +1).
 ## What's hidden here
 
 :::spoiler The Treasure Chest
-At 176, 338 (behind the gallows), at 363, 139, at 161, 56 or at 293, 262.
+At 180, 354 (behind the gallows), at 368, 125, at 90, 99 or at 307, 270.
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

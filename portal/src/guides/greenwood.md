@@ -31,7 +31,7 @@ the farm. Find them all for her Lost Ducklings quest and she sews you a Costume 
 
 ## The Roadside Tinker
 
-The Tinker, a little north of the gate, makes six pieces of gear from the road's materials, each with one random bonus:
+The Tinker, a little way up the road from the gate, makes six pieces of gear from the road's materials, each with one random bonus:
 
 - **Wayfarer's Cap:** 20 Clovers and 10 Dewdrop Gel.
 - **Bristle Boots:** 30 Piglet Bristles and 5 Monkey Tails.

@@ -892,7 +892,7 @@ OnInit:
 }
 a1_fild06,100,200,4	duplicate(LapFlag)	Pip's Flag#mg1	1_FLAG_LION,9,9
 a1_fild06,110,260,4	duplicate(LapFlag)	Pip's Flag#mg2	1_FLAG_LION,9,9
-a1_fild06,142,302,4	duplicate(LapFlag)	Pip's Flag#mg3	1_FLAG_LION,9,9
+a1_fild06,142,300,4	duplicate(LapFlag)	Pip's Flag#mg3	1_FLAG_LION,9,9
 a1_fild06,214,316,4	duplicate(LapFlag)	Pip's Flag#mg4	1_FLAG_LION,9,9
 a1_fild06,262,286,4	duplicate(LapFlag)	Pip's Flag#mg5	1_FLAG_LION,9,9
 a1_fild06,306,282,4	duplicate(LapFlag)	Pip's Flag#mg6	1_FLAG_LION,9,9

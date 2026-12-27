@@ -663,7 +663,7 @@ a1_fild07,46,206,4	duplicate(GulchDrift)	Snowman#gd2	4_M_SNOWMAN
 a1_fild07,84,212,4	duplicate(GulchDrift)	Snowman#gd3	4_M_SNOWMAN
 a1_fild07,205,251,4	duplicate(GulchDrift)	Snowman#gd4	4_M_SNOWMAN
 a1_fild07,119,237,4	duplicate(GulchDrift)	Snowman#gd5	4_M_SNOWMAN
-a1_fild07,260,154,4	duplicate(GulchDrift)	Snowman#gd6	4_M_SNOWMAN
+a1_fild07,259,154,4	duplicate(GulchDrift)	Snowman#gd6	4_M_SNOWMAN
 a1_fild07,250,128,4	duplicate(GulchDrift)	Snowman#gd7	4_M_SNOWMAN
 a1_fild07,180,68,4	duplicate(GulchDrift)	Snowman#gd8	4_M_SNOWMAN
 a1_fild07,48,40,4	duplicate(GulchDrift)	Snowman#gd9	4_M_SNOWMAN
@@ -1032,6 +1032,6 @@ OnInit:
 	callfunc "F_GulchToken", .@bit, .@where$[.@bit];
 	end;
 }
-a1_fild07,260,144,4	duplicate(RopeToken)	Glint in the Ice#gr1	CLEAR_NPC
+a1_fild07,259,144,4	duplicate(RopeToken)	Glint in the Ice#gr1	CLEAR_NPC
 a1_fild07,183,185,4	duplicate(RopeToken)	Folded Towel#gr2	CLEAR_NPC
 a1_fild07,234,80,4	duplicate(RopeToken)	Glint in the Ice#gr3	CLEAR_NPC

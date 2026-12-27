@@ -17,7 +17,7 @@ beat Rook and Furrow. The answer to the farm's puzzle and where the chest is sta
 
 ## Getting there
 
-There's one way in: the track on the west side of [Greenwood Road](/wiki/greenwood), at 41, 115. You arrive at the northeast gate, next
+There's one way in: the track on the west side of [Greenwood Road](/wiki/greenwood), at 21, 126. You arrive at the northeast gate, next
 to the Waypoint at 354, 313, and you leave the same way, at 364, 308. The farm's other roads are shut.
 
 | Part of the farm | Where | What lives there |
@@ -133,7 +133,7 @@ every 12 to 25 seconds the ground shivers, and one comes up right where you step
 ### Lost Ducklings
 
 Posy is at 229, 223, at the foot of the pier. She talks to you once you've done the first two tasks of First Steps, from the
-Trail Warden on [Greenwood Road](/wiki/greenwood), or at level 12. Click her five ducklings: at 309, 271, at 262, 248, at 197, 297, at 138, 273 and at 222, 178. You get a Costume Duckling Hat.
+Trail Warden on [Greenwood Road](/wiki/greenwood), or at level 12. Click her five ducklings: at 309, 271, at 262, 248, at 197, 297, at 138, 273 and at 224, 178. You get a Costume Duckling Hat.
 
 ## Monsters worth knowing
 
@@ -147,7 +147,7 @@ Trail Warden on [Greenwood Road](/wiki/greenwood), or at level 12. Click her fiv
 ## What's hidden here
 
 :::spoiler The Treasure Chest
-At 60, 33 (in the south woods, right by Rook's camp), at 235, 321, at 153, 174 or at 94, 296.
+At 204, 19, at 85, 277, at 257, 221 or at 26, 56 (in the south woods, near Rook's camp).
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

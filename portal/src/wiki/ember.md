@@ -8,7 +8,7 @@ hidden until you click.
 
 :::fold The short version
 - Go at level 105 to 112, once you've beaten the Valkyrie Queen. Everything here attacks on sight, and there's a lot of it.
-- Start with Scout Ylva at 45, 349 on [Greenwood Road](/wiki/greenwood), next to the way in. Her second quest opens Forgefall Crater.
+- Start with Scout Ylva at 50, 291 on [Greenwood Road](/wiki/greenwood), next to the way in. Her second quest opens Forgefall Crater.
 - Talk to Brandr at 57, 345, just inside. You do his quests in the same places as hers.
 - Most monsters are Fire, so bring Water. Slagback Beetles, Coal Roaches and the Slag Tusker are Earth, so use Fire on them. The
   Unfinished Einherjar and Archers are Ghost: attacks without an element (Neutral) do less to them.
@@ -17,7 +17,7 @@ hidden until you click.
 
 ## Getting there
 
-The scorched trail is in the northwest corner of Greenwood Road, at 49, 352. Only characters who have beaten the Valkyrie Queen get
+The scorched trail is in the northwest corner of Greenwood Road, at 39, 297. Only characters who have beaten the Valkyrie Queen get
 through.
 
 | Place | Levels | The way on | The Waypoint |
@@ -28,7 +28,7 @@ through.
 
 ## Scout Ylva's quests
 
-She's on Greenwood Road, at 45, 349. She has work for you once you've beaten the Valkyrie Queen.
+She's on Greenwood Road, at 50, 291. She has work for you once you've beaten the Valkyrie Queen.
 
 ### The Falling Star
 

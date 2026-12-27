@@ -171,7 +171,7 @@ Every 3 to 6 minutes the woods plays a trick on you, and every minute during the
 
 ## What's hidden here
 
-The crate is for **The Lost Caravan**, from the Caravan Hand on [Greenwood Road](/wiki/greenwood), at 36, 72. Without the quest, the
+The crate is for **The Lost Caravan**, from the Caravan Hand on [Greenwood Road](/wiki/greenwood), at 47, 65. Without the quest, the
 crate is empty.
 
 :::spoiler The Lost Caravan's crate
@@ -179,7 +179,7 @@ At 300, 320, in the pumpkin patch, by a broken wagon. Three Lost Woodsmen may ju
 :::
 
 :::spoiler The Treasure Chest
-At 350, 83 (east of the graveyard), at 104, 361, at 57, 75 or at 211, 213.
+At 342, 84 (east of the graveyard), at 74, 330 (by the pond), at 108, 108 or at 234, 236.
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

@@ -22,7 +22,7 @@ SPROUT = '1080'     # $@GardenSprout in npc/custom/garden.txt
 # What each trade's plants look like ripe: $@GardenLook there
 RIPE = ['4_RED_FLOWER', '1084', '4_BLUE_FLOWER', '1915', '4_YELL_FLOWER', '1914']
 # The wild plants and other spots that trees hide from the south: which way to turn the camera, in degrees
-TURNS = {'3': 135, '10': 135, '29': 225, 'isle-bundle': 90}
+TURNS = {'29': 225, 'isle-bundle': 90}
 DARK = '#5a3d00'
 GOLD = '#ffd76a'
 

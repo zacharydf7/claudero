@@ -19,8 +19,8 @@ class QuestPlaceTests(unittest.TestCase):
 
     def test_places_should_be_reachable_when_given_the_quests_giver(self):
         for script, map_name, giver, name, count in (
-            ('greenwood.txt', 'a1_fild01', (246, 92), '#gwgang', 3),
-            ('spore_hollow.txt', 'a1_fild02', (222, 309), 'Sleeping Glowcaps#sh', 3),
+            ('greenwood.txt', 'a1_fild01', (264, 103), '#gwgang', 3),
+            ('spore_hollow.txt', 'a1_fild02', (222, 334), 'Sleeping Glowcaps#sh', 3),
             ('haunted_woods.txt', 'a1_fild04', (42, 219), '#hwlight', 5),
             ('haunted_woods.txt', 'a1_fild04', (284, 355), 'Bell Rope#hw', 1),
         ):

@@ -87,7 +87,7 @@ function	script	F_UnderMarks	{
 	.@part = callfunc("F_UnderPart");
 	switch (inarray(getvariableofnpc(.Map$, "UnderGardener"), strcharinfo(3))) {
 	case 0:
-		viewpoint .@part == 1 ? 1 : 2, 353, 14, 230, 0xBB77FF;
+		viewpoint .@part == 1 ? 1 : 2, 353, 13, 230, 0xBB77FF;
 		break;
 	case 1:
 		viewpoint .@part == 1 ? 1 : 2, 112, 286, 230, 0xBB77FF;

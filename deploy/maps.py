@@ -10,9 +10,7 @@ CLONES; it rewrites, from db/map_cache.dat and the client tables in client-patch
   each copy given its original's sky, which would be black otherwise
 A copy that has its own client-patch/data/<map>.rsw, .gat, .gnd or minimap uses that file instead of pointing at the
 original's, and the server's cells come from its .gat.
-a1_fild01.rsw is pay_fild08.rsw with warm morning light, and a1_fild02.rsw is pay_fild01.rsw with dim blue-green
-light. a1_fild04.rsw is pay_fild07.rsw with darker, blue-green diffuse and ambient light, and a1_ember01.rsw and
-a1_ember02.rsw are pay_fild08.rsw and pay_fild01.rsw with ember-red light. a2_glass01.rsw is rockrdg1.rsw with
+a1_ember01.rsw and a1_ember02.rsw are pay_fild08.rsw and pay_fild01.rsw with ember-red light. a2_glass01.rsw is rockrdg1.rsw with
 white-gold glare, and a2_glass02.rsw is ve_fild01.rsw with cold blue storm light. a3_tide01.rsw is um_fild02.rsw with
 murky green-brown light, and a3_tide02.rsw is cmd_fild01.rsw with gray-teal storm light.
 a3_isle.rsw is tur_dun01.rsw with a cannon model at each of its four gun places (npc/custom/drowned_isle.txt).
@@ -22,9 +20,10 @@ a4_crypt02.rsw is nif_dun02.rsw in cold gray light.
 a5_isles.rsw is gld2_ald.rsw without its 73 bridge models, a5_isles.gnd is gld2_ald.gnd without the nine ground tiles that
 joined islands beside two bridges, and a5_isles.gat is gld2_ald.gat with every cell that has no ground under it closed.
 a5_vault02.rsw is herosria.rsw with a chair at the summit.
-The camps (a1_camp to a6_camp) and Gloamhaven Manor (a1_man1l to a1_man3r) are maps of our own, built from official
-tiles and models. Their textures and changed models are in texture/hubs, texture/manor, model/hubs and model/manor.
-A camp takes only its sky, and its music unless it has a track, from the map it's listed as a copy of.
+The camps (a1_camp to a6_camp), Act 1's fields (a1_fild01 to a1_fild09) and Gloamhaven Manor (a1_man1l to a1_man3r) are
+maps of our own, built from official tiles and models. Their textures and changed models are in the hubs, fields and
+manor folders of texture/ and model/. A camp or a field takes only its sky, and its music unless it has a track, from the
+map it's listed as a copy of.
 a6_vale2.rsw is bl_grass.rsw with blue dusk light. The minimaps of a5_isles and a5_coil, and of the official 1@gl_prq,
 which the client has none for, are drawn from their ground's textures.
 """

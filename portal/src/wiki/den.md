@@ -16,7 +16,7 @@ Brood Queen. The answer to the ledger and the spots of the two chests stay hidde
 
 ## Getting there
 
-From [Spore Hollow](/wiki/hollow), take the west side at 13, 152. You come in next to the Waypoint at 36, 165. The way out to
+From [Spore Hollow](/wiki/hollow), take the west side at 12, 152. You come in next to the Waypoint at 36, 165. The way out to
 [Wolfrun Hills](/wiki/hills) is in the southeast, at 183, 8.
 
 | Part of the den | Where it is | Who's there |

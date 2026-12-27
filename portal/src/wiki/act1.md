@@ -62,13 +62,13 @@ of your characters has finished it, your others don't get the quest, but they ca
 
 ## The Lost Caravan
 
-The Caravan Hand is on Greenwood Road, at 36, 72, near the way to camp. Find four wrecked crates: one each on Greenwood Road, in Spore
+The Caravan Hand is on Greenwood Road, at 47, 65, near the way to camp. Find four wrecked crates: one each on Greenwood Road, in Spore
 Hollow, in Wolfrun Hills and in the Haunted Woods. Your map marks each one while you're looking for it. Prying one open pays 500 zeny, and
 sometimes three monsters jump you.
 
 :::spoiler Where the crates are
-- Greenwood Road: at 230, 320, in the northeast
-- Spore Hollow: at 60, 330, in the northwest
+- Greenwood Road: at 287, 227, on the east side, just south of the thorns
+- Spore Hollow: at 60, 338, in the northwest
 - Wolfrun Hills: at 226, 276, in the northeast, next to the Howling Crown
 - The Haunted Woods: at 300, 320, in the northeast
 :::

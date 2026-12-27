@@ -114,7 +114,7 @@ traveler can be at any of these places:
 | West | At 40, 142, at 70, 160, at 46, 206 and at 84, 212 |
 | North | At 119, 237 and at 205, 251 |
 | Middle | At 150, 196 and at 216, 196 |
-| East | At 260, 154 and at 250, 128 |
+| East | At 259, 154 and at 250, 128 |
 | South | At 180, 68 |
 
 Kessa rewards you as your page fills up:
@@ -152,7 +152,7 @@ The Climbers' Cairn is at 152, 264, at the top of the gulch. Find four tokens. T
 marked on your map, because that's the puzzle. You get a Silver Key and 5 Salted Cocoas.
 
 :::spoiler Where the tokens are
-- **Hedy** looked at the ice walls: the Glint in the Ice at 260, 144.
+- **Hedy** looked at the ice walls: the Glint in the Ice at 259, 144.
 - **Marsh** had a bath at the highest spring: the Folded Towel at 183, 185.
 - **Little Joss** went behind the frozen falls: the Glint in the Ice at 234, 80.
 - **Bram** made a friend on the ridge: defeat [Whiteface](#whiteface).
@@ -161,7 +161,7 @@ marked on your map, because that's the puzzle. You get a Silver Key and 5 Salted
 ## What's hidden here
 
 :::spoiler The Treasure Chest
-At 67, 206, at 220, 62, at 263, 232 or at 28, 79.
+At 55, 215, at 246, 70, at 236, 261 or at 173, 172.
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

@@ -809,8 +809,8 @@ to the next, so a new player always knows where to go and never has to look up a
   the Valkyrie Queen falls, a burning piece of her Einherjar Forge comes down in the Greenwood. Emberfall Road (levels
   105 to 107) and Emberfall Hollow (106 to 109) are Greenwood Road and Spore Hollow where it burned, with ember-red
   light and the volcano's music, and they are Act 1's areas like the rest, with waypoints, Map Stars and the Bestiary's
-  Devoted and Exalted. A scorched trail in Greenwood Road's north-west corner leads in, and the way back stands on the
-  same spot of the burned copy. Only characters who have beaten the Valkyrie Queen get through or travel there by
+  Devoted and Exalted. A scorched trail in Greenwood Road's north-west corner leads in, and the way back is in the
+  same corner of the burned road. Only characters who have beaten the Valkyrie Queen get through or travel there by
   waypoint (F_ActLocked in acts.txt, from $@A1Unlock), and everyone else is turned back by the heat. Scout Ylva, a
   Skyreach scout beside the trail, turns everyone else away and sends those who have beaten the Queen in (The Falling
   Star: 15 Ember Boars and 15 Unfinished Einherjar). The road has forged versions of Greenwood Road's beasts (Ember
@@ -1043,9 +1043,10 @@ to the next, so a new player always knows where to go and never has to look up a
   the calculator picks for it, and most tie a second fourth-class skill to that one, which nothing in Tier 5 or 6 does. A
   skill they cast costs no AP and needs no status or weapon (uniquecast). Twenty of the Unmade's normal monsters carry
   one each, and each of its bosses has one of its own.
-- Every act map but the camps and Gloamhaven Manor is a clone of an official map with its own name, monsters and NPCs, so
-  official content stays where it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server
-  and in the client.
+- Every act map but the camps, Act 1's nine fields and Gloamhaven Manor is a clone of an official map with its own name,
+  monsters and NPCs, so official content stays where it was and can be replaced piece by piece. deploy/maps.py builds the
+  clones on the server and in the client. Emberfall Road and Hollow still stand on the official ground that Greenwood Road
+  and Spore Hollow had before their own maps.
 - Each area shows its name and recommended power when a player walks in.
 - Gravestones (#180, npc/custom/tombs.txt): a rare monster or field boss leaves a gravestone where it fell until it
   respawns, showing who killed it, when, and how long until it returns. For a cost in its own map's materials (Kafra

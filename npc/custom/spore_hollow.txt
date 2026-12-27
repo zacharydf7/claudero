@@ -120,8 +120,8 @@ OnInit:
 	.BloomBGM$ = "128";
 	.MapBGM$ = "evermore_a1_spore_hollow";
 	// The Glowfly swarms of the map's spawns (act1.txt): a bloom adds half as many again around them.
-	setarray .SwarmX, 230, 212, 211, 250, 195, 170, 176, 168, 228, 164, 170, 155, 157, 176, 155;
-	setarray .SwarmY, 294, 334, 298, 294, 335, 322, 290, 304, 325, 235, 263, 281, 253, 295, 224;
+	setarray .SwarmX, 230, 206, 211, 240, 186, 170, 192, 200, 230, 163, 170, 162, 160, 178, 164;
+	setarray .SwarmY, 298, 320, 302, 312, 328, 322, 296, 310, 318, 236, 263, 256, 264, 322, 226;
 	.BloomFlies = 23;
 
 	// The signposts (Signpost#sh1 to #sh5 below) and their tips
@@ -633,50 +633,50 @@ OnInit:
 	end;
 }
 a1_fild02,164,260,4	duplicate(GlowcapPatch)	Glowcaps#sh0	1085
-a1_fild02,313,218,4	duplicate(GlowcapPatch)	Glowcaps#sh1	1085
+a1_fild02,316,215,4	duplicate(GlowcapPatch)	Glowcaps#sh1	1085
 a1_fild02,210,303,4	duplicate(GlowcapPatch)	Glowcaps#sh2	1085
 a1_fild02,99,126,4	duplicate(GlowcapPatch)	Glowcaps#sh3	1085
 a1_fild02,346,61,4	duplicate(GlowcapPatch)	Glowcaps#sh4	1085
 a1_fild02,214,185,4	duplicate(GlowcapPatch)	Glowcaps#sh5	1085
 a1_fild02,304,297,4	duplicate(GlowcapPatch)	Glowcaps#sh6	1085
-a1_fild02,39,208,4	duplicate(GlowcapPatch)	Glowcaps#sh7	1085
+a1_fild02,42,208,4	duplicate(GlowcapPatch)	Glowcaps#sh7	1085
 a1_fild02,45,316,4	duplicate(GlowcapPatch)	Glowcaps#sh8	1085
-a1_fild02,325,152,4	duplicate(GlowcapPatch)	Glowcaps#sh9	1085
+a1_fild02,324,152,4	duplicate(GlowcapPatch)	Glowcaps#sh9	1085
 a1_fild02,131,334,4	duplicate(GlowcapPatch)	Glowcaps#sh10	1085
 a1_fild02,180,138,4	duplicate(GlowcapPatch)	Glowcaps#sh11	1085
-a1_fild02,93,266,4	duplicate(GlowcapPatch)	Glowcaps#sh12	1085
+a1_fild02,79,268,4	duplicate(GlowcapPatch)	Glowcaps#sh12	1085
 a1_fild02,103,187,4	duplicate(GlowcapPatch)	Glowcaps#sh13	1085
 a1_fild02,279,46,4	duplicate(GlowcapPatch)	Glowcaps#sh14	1085
-a1_fild02,40,102,4	duplicate(GlowcapPatch)	Glowcaps#sh15	1085
+a1_fild02,45,104,4	duplicate(GlowcapPatch)	Glowcaps#sh15	1085
 a1_fild02,350,342,4	duplicate(GlowcapPatch)	Glowcaps#sh16	1085
 a1_fild02,343,222,4	duplicate(GlowcapPatch)	Glowcaps#sh17	1085
 a1_fild02,77,46,4	duplicate(GlowcapPatch)	Glowcaps#sh18	1085
 a1_fild02,256,229,4	duplicate(GlowcapPatch)	Glowcaps#sh19	1085
 a1_fild02,216,78,4	duplicate(GlowcapPatch)	Glowcaps#sh20	1085
 a1_fild02,144,66,4	duplicate(GlowcapPatch)	Glowcaps#sh21	1085
-a1_fild02,270,120,4	duplicate(GlowcapPatch)	Glowcaps#sh22	1085
-a1_fild02,363,285,4	duplicate(GlowcapPatch)	Glowcaps#sh23	1085
+a1_fild02,269,113,4	duplicate(GlowcapPatch)	Glowcaps#sh22	1085
+a1_fild02,361,298,4	duplicate(GlowcapPatch)	Glowcaps#sh23	1085
 a1_fild02,159,204,4	duplicate(GlowcapPatch)	Glowcaps#sh24	1085
-a1_fild02,297,351,4	duplicate(GlowcapPatch)	Glowcaps#sh25	1085
+a1_fild02,302,343,4	duplicate(GlowcapPatch)	Glowcaps#sh25	1085
 a1_fild02,57,159,4	duplicate(GlowcapPatch)	Glowcaps#sh26	1085
 a1_fild02,315,99,4	duplicate(GlowcapPatch)	Glowcaps#sh27	1085
-a1_fild02,261,168,4	duplicate(GlowcapPatch)	Glowcaps#sh28	1085
+a1_fild02,258,172,4	duplicate(GlowcapPatch)	Glowcaps#sh28	1085
 a1_fild02,213,252,4	duplicate(GlowcapPatch)	Glowcaps#sh29	1085
 
 //===== Signposts
-a1_fild02,366,198,4	script	Signpost#sh1	2_BOARD1,{
+a1_fild02,366,196,4	script	Signpost#sh1	2_BOARD1,{
 	mes "[Signpost]";
 	mes getelementofarray(getvariableofnpc(.Tips$, "SporeHollow"), atoi(charat(strnpcinfo(2), 2)) - 1);
 	close;
 }
-a1_fild02,231,158,4	duplicate(Signpost#sh1)	Signpost#sh2	2_BOARD1
-a1_fild02,253,215,4	duplicate(Signpost#sh1)	Signpost#sh3	2_BOARD1
-a1_fild02,148,188,4	duplicate(Signpost#sh1)	Signpost#sh4	2_BOARD1
-a1_fild02,215,290,4	duplicate(Signpost#sh1)	Signpost#sh5	2_BOARD1
+a1_fild02,234,158,4	duplicate(Signpost#sh1)	Signpost#sh2	2_BOARD1
+a1_fild02,258,210,4	duplicate(Signpost#sh1)	Signpost#sh3	2_BOARD1
+a1_fild02,148,206,4	duplicate(Signpost#sh1)	Signpost#sh4	2_BOARD1
+a1_fild02,222,294,4	duplicate(Signpost#sh1)	Signpost#sh5	2_BOARD1
 
 //===== Mycologist ===========================================
 // The Mycologist's Survey (quests 91035 to 91041), gear from the hollow's materials, and what Bloom Tokens trade for.
-a1_fild02,366,211,4	script	Mycologist	4_M_FAIRYSCHOLAR,{
+a1_fild02,362,214,4	script	Mycologist	4_M_FAIRYSCHOLAR,{
 	mes "[Mycologist]";
 	mes "Mind where you step, please. I'm counting them.";
 	next;
@@ -906,7 +906,7 @@ function	script	F_HollowLanterns	{
 	return;
 }
 
-a1_fild02,356,212,4	script	Lamplighter#sh	4_M_OILMAN,{
+a1_fild02,350,214,4	script	Lamplighter#sh	4_M_OILMAN,{
 	mes "[Lamplighter]";
 	if (checkquest(91042) == -1 && !callfunc("F_HollowSide")) {
 		mes "Evening. It's always evening in here. Talk to the Mycologist before you go any deeper.";
@@ -978,13 +978,13 @@ OnInit:
 			(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
 	end;
 }
-a1_fild02,296,227,4	duplicate(DeadLantern)	Dead Lantern#sh0	4_ENERGY_BLACK
-a1_fild02,291,304,4	duplicate(DeadLantern)	Dead Lantern#sh1	4_ENERGY_BLACK
-a1_fild02,190,195,4	duplicate(DeadLantern)	Dead Lantern#sh2	4_ENERGY_BLACK
-a1_fild02,150,235,4	duplicate(DeadLantern)	Dead Lantern#sh3	4_ENERGY_BLACK
-a1_fild02,285,100,4	duplicate(DeadLantern)	Dead Lantern#sh4	4_ENERGY_BLACK
+a1_fild02,302,210,4	duplicate(DeadLantern)	Dead Lantern#sh0	4_ENERGY_BLACK
+a1_fild02,312,298,4	duplicate(DeadLantern)	Dead Lantern#sh1	4_ENERGY_BLACK
+a1_fild02,194,200,4	duplicate(DeadLantern)	Dead Lantern#sh2	4_ENERGY_BLACK
+a1_fild02,164,230,4	duplicate(DeadLantern)	Dead Lantern#sh3	4_ENERGY_BLACK
+a1_fild02,296,104,4	duplicate(DeadLantern)	Dead Lantern#sh4	4_ENERGY_BLACK
 
-a1_fild02,296,227,4	script	Lit Lantern#sh0	4_ENERGY_YELLOW,{
+a1_fild02,302,210,4	script	Lit Lantern#sh0	4_ENERGY_YELLOW,{
 	dispbottom "The lantern burns with a steady golden light.", 0x66DDBB;
 	end;
 
@@ -992,13 +992,13 @@ OnInit:
 	cloakonnpc strnpcinfo(0);
 	end;
 }
-a1_fild02,291,304,4	duplicate(Lit Lantern#sh0)	Lit Lantern#sh1	4_ENERGY_YELLOW
-a1_fild02,190,195,4	duplicate(Lit Lantern#sh0)	Lit Lantern#sh2	4_ENERGY_YELLOW
-a1_fild02,150,235,4	duplicate(Lit Lantern#sh0)	Lit Lantern#sh3	4_ENERGY_YELLOW
-a1_fild02,285,100,4	duplicate(Lit Lantern#sh0)	Lit Lantern#sh4	4_ENERGY_YELLOW
+a1_fild02,312,298,4	duplicate(Lit Lantern#sh0)	Lit Lantern#sh1	4_ENERGY_YELLOW
+a1_fild02,194,200,4	duplicate(Lit Lantern#sh0)	Lit Lantern#sh2	4_ENERGY_YELLOW
+a1_fild02,164,230,4	duplicate(Lit Lantern#sh0)	Lit Lantern#sh3	4_ENERGY_YELLOW
+a1_fild02,296,104,4	duplicate(Lit Lantern#sh0)	Lit Lantern#sh4	4_ENERGY_YELLOW
 
 // Pearls of the Spring
-a1_fild02,225,188,6	script	Nerina	4_F_KID2,{
+a1_fild02,222,183,6	script	Nerina	4_F_KID2,{
 	mes "[Nerina]";
 	if (checkquest(91043) == -1 && !callfunc("F_HollowSide")) {
 		mes "Shh! You'll scare the snails. The Mycologist can tell you how to walk in here.";
@@ -1040,7 +1040,7 @@ OnInit:
 }
 
 // Quiet, Please. A1Hush counts the stuns (SporeHollow's S_Stunned).
-a1_fild02,222,140,4	script	Wandering Bard#sh	1_M_BARD,{
+a1_fild02,222,138,4	script	Wandering Bard#sh	1_M_BARD,{
 	mes "[Wandering Bard]";
 	if (checkquest(91044) == -1 && !callfunc("F_HollowSide")) {
 		mes "What? Sorry? I can't hear a thing in here. Try the Mycologist, by the entrance!";
@@ -1092,7 +1092,7 @@ OnInit:
 
 // Sweet Dreams. A1Dream is 1 once the hermit has the caps and 2 once the player has slept in the hollow (SporeHollow's
 // OnWatch).
-a1_fild02,262,262,4	script	Sleepy Hermit	4_M_EINOLD,{
+a1_fild02,280,268,4	script	Sleepy Hermit	4_M_EINOLD,{
 	mes "[Sleepy Hermit]";
 	if (checkquest(91045) == -1 && !callfunc("F_HollowSide")) {
 		mes "Not now. I'm trying to sleep. Go and bother the Mycologist.";
@@ -1152,7 +1152,7 @@ OnInit:
 }
 
 // Bat Census. F_BandBat counts the bats in A1Bats.
-a1_fild02,140,170,4	script	Bat-Watcher	4_M_LGTMAN,{
+a1_fild02,142,178,4	script	Bat-Watcher	4_M_LGTMAN,{
 	mes "[Bat-Watcher]";
 	if (checkquest(91046) == -1 && !callfunc("F_HollowSide")) {
 		mes "Mushrooms, mushrooms, mushrooms. That's all the Mycologist ever talks about. Go and get it over with, then " +
@@ -1222,7 +1222,7 @@ function	script	F_PainterCaps	{
 	return;
 }
 
-a1_fild02,168,256,4	script	Sleeping Glowcaps#sh0	1085,{
+a1_fild02,170,258,4	script	Sleeping Glowcaps#sh0	1085,{
 	.@k = atoi(charat(strnpcinfo(2), 2));
 	if (checkquest(91047) != 1 || A1Blooms & 1 << .@k)
 		end;
@@ -1248,10 +1248,10 @@ OnInit:
 		"checkquest(91047) == 1 && !(A1Blooms & " + (1 << atoi(charat(strnpcinfo(2), 2))) + ")";
 	end;
 }
-a1_fild02,213,240,4	duplicate(Sleeping Glowcaps#sh0)	Sleeping Glowcaps#sh1	1085
-a1_fild02,255,262,4	duplicate(Sleeping Glowcaps#sh0)	Sleeping Glowcaps#sh2	1085
+a1_fild02,222,242,4	duplicate(Sleeping Glowcaps#sh0)	Sleeping Glowcaps#sh1	1085
+a1_fild02,258,270,4	duplicate(Sleeping Glowcaps#sh0)	Sleeping Glowcaps#sh2	1085
 
-a1_fild02,222,310,4	script	Painter	4_F_02,{
+a1_fild02,222,334,4	script	Painter	4_F_02,{
 	mes "[Painter]";
 	if (checkquest(91047) == -1 && !callfunc("F_HollowSide")) {
 		mes "You're in my light. There isn't much of it, so it matters. Ask the Mycologist where it's safe to stand.";

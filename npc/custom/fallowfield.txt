@@ -941,7 +941,7 @@ OnInit:
 a1_fild05,262,248,4	duplicate(Duckling#1)	Duckling#2	4_LOCKE
 a1_fild05,197,297,4	duplicate(Duckling#1)	Duckling#3	4_LOCKE
 a1_fild05,138,273,4	duplicate(Duckling#1)	Duckling#4	4_LOCKE
-a1_fild05,222,178,4	duplicate(Duckling#1)	Duckling#5	4_LOCKE
+a1_fild05,224,178,4	duplicate(Duckling#1)	Duckling#5	4_LOCKE
 
 // Straw Men. Mabel's three scarecrows, stood in the orchard. A1Straw keeps a bit for each, and 8 once she's stuffed
 // them.

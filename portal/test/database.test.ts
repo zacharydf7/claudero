@@ -39,14 +39,14 @@ test("searchByEffect_ShouldFindNothing_WhenGivenAnEmptySearch", () => {
 
 test("monsterPage_ShouldMarkItsZonesOnTheMinimap_WhenItKeepsToPartsOfAMap", () => {
   const db = loadDatabase();
-  const slime = { ...db.monster.get(31117)!, maps: [["a1_fild01", 10]] as [string, number][],
-    zones: { a1_fild01: [[10, 20, 9, 5, 8], [30, 30, 0, 0, 1]] as [number, number, number, number, number][] } };
+  const slime = { ...db.monster.get(31117)!, maps: [["a1_fild03", 10]] as [string, number][],
+    zones: { a1_fild03: [[10, 20, 9, 5, 8], [30, 30, 0, 0, 1]] as [number, number, number, number, number][] } };
   const body = String(monsterPage(db, slime));
-  // Greenwood Road is 280 by 400 cells, so its minimap leaves 60 cells empty on each side, and y runs up from the
+  // Wolfrun Hills is 300 by 404 cells, so its minimap leaves 52 cells empty on each side, and y runs up from the
   // bottom.
-  assert.match(body, /<svg viewBox="0 0 400 400"/);
-  assert.match(body, /<rect x="61" y="374" width="19" height="11" opacity="0.75"/);
-  assert.match(body, /<circle cx="90.5" cy="369.5"/);
+  assert.match(body, /<svg viewBox="0 0 404 404"/);
+  assert.match(body, /<rect x="53" y="378" width="19" height="11" opacity="0.75"/);
+  assert.match(body, /<circle cx="82.5" cy="373.5"/);
   assert.match(body, /\(1 more spawns anywhere on the map\)/);
 });
 

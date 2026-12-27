@@ -1,8 +1,8 @@
 //===== Act 1 ================================================
 //= The first act, like Diablo 2's: new characters start in a camp, Hunter's Rest, with every service they need, and
-//= walk out through connected fields and a dungeon to about level 30. Every Act 1 map but the camp is a clone of an
-//= official one (deploy/maps.py), so the official NPCs, warps and spawns of the original stay where they are. The
-//= camp's NPCs live in their own files (starter_camp.txt, jobmaster.txt, healer.txt, crafting.txt, pull_cards.txt and
+//= walk out through connected fields and a dungeon to about level 30. The camp and the nine fields are maps of our own,
+//= and the rest are clones of official ones (deploy/maps.py), so the originals' NPCs, warps and spawns stay where they
+//= are. The camp's NPCs live in their own files (starter_camp.txt, jobmaster.txt, healer.txt, crafting.txt, pull_cards.txt and
 //= marks.txt).
 //=
 //= Hunter's Rest > Greenwood Road > Spore Hollow > Wolfrun Hills > Haunted Woods > Moonlit Hollows, with side ways:
@@ -52,30 +52,30 @@ a1_fild08	mapflag	loadevent
 a1_fild09	mapflag	loadevent
 
 //===== Warps ================================================
-// Each warp sits where the original map's own warp was, with the same size, so every exit the minimaps mark leads
-// somewhere. Where the originals' neighbors aren't part of the act, exits are paired across the act instead.
+// On a clone, each warp sits where the original map's own warp was, with the same size, so every exit the minimaps mark
+// leads somewhere. Where the originals' neighbors aren't part of the act, exits are paired across the act instead.
 
-a1_camp,80,24,0	warp	a1_camp_fild01	5,1,a1_fild01,22,75
-a1_fild01,17,75,0	warp	a1_fild01_camp	1,1,a1_camp,80,29
-a1_fild01,262,91,0	warp	a1_fild01_fild02	2,4,a1_fild02,373,201
+a1_camp,80,24,0	warp	a1_camp_fild01	5,1,a1_fild01,27,70
+a1_fild01,21,70,0	warp	a1_fild01_camp	1,1,a1_camp,80,29
+a1_fild01,299,98,0	warp	a1_fild01_fild02	2,4,a1_fild02,374,201
 // The farm track leaves the road through the gap in its west side. The farm's other two roads, west and south, are
 // closed (the Farmer, greenwood.txt).
-a1_fild01,41,115,0	warp	a1_fild01_fild05	1,2,a1_fild05,360,309
-a1_fild05,364,308,0	warp	a1_fild05_fild01	1,5,a1_fild01,45,114
-a1_fild02,379,201,0	warp	a1_fild02_fild01	2,6,a1_fild01,256,91
-a1_fild02,13,152,0	warp	a1_fild02_den	2,7,a1_den,32,168
-a1_den,32,172,0	warp	a1_den_fild02	3,1,a1_fild02,19,152
+a1_fild01,21,126,0	warp	a1_fild01_fild05	1,2,a1_fild05,360,309
+a1_fild05,364,308,0	warp	a1_fild05_fild01	1,5,a1_fild01,27,126
+a1_fild02,381,201,0	warp	a1_fild02_fild01	2,6,a1_fild01,293,98
+a1_fild02,12,152,0	warp	a1_fild02_den	2,7,a1_den,32,168
+a1_den,32,172,0	warp	a1_den_fild02	3,1,a1_fild02,18,152
 a1_den,183,8,0	warp	a1_den_fild03	4,2,a1_fild03,19,175
 a1_fild03,16,175,0	warp	a1_fild03_den	2,4,a1_den,183,11
 // The road north, to Payon on the original, leads to the camp's north gate, which brings the player back here.
-a1_fild02,333,360,0	warp	a1_fild02_camp	5,3,a1_camp,96,125
-a1_camp,96,130,0	warp	a1_camp_fild02	5,2,a1_fild02,333,356
-a1_fild02,278,14,0	warp	a1_fild02_fild03	13,2,a1_fild03,83,382
-a1_fild03,83,386,0	warp	a1_fild03_fild02	13,2,a1_fild02,278,18
+a1_fild02,333,361,0	warp	a1_fild02_camp	5,3,a1_camp,96,125
+a1_camp,96,130,0	warp	a1_camp_fild02	5,2,a1_fild02,333,355
+a1_fild02,278,13,0	warp	a1_fild02_fild03	13,2,a1_fild03,83,382
+a1_fild03,83,386,0	warp	a1_fild03_fild02	13,2,a1_fild02,278,19
 // The hollow's other south exit and the hills' other north one meet in Mossgate Gardens. Its original has one exit, so
 // the way south, by the jungle's end, is new.
-a1_fild02,353,14,0	warp	a1_fild02_fild06	20,3,a1_fild06,37,241
-a1_fild06,32,240,0	warp	a1_fild06_fild02	1,1,a1_fild02,353,18
+a1_fild02,353,13,0	warp	a1_fild02_fild06	20,3,a1_fild06,37,241
+a1_fild06,32,240,0	warp	a1_fild06_fild02	1,1,a1_fild02,353,19
 a1_fild06,244,32,0	warp	a1_fild06_fild03	2,1,a1_fild03,160,381
 a1_fild03,167,390,0	warp	a1_fild03_fild06	20,3,a1_fild06,244,38
 a1_fild03,284,108,0	warp	a1_fild03_fild04	2,7,a1_fild04,22,200
@@ -88,12 +88,12 @@ a1_fild03,50,124,0	warp	a1_fild03_fild07	1,2,a1_fild07,69,28
 a1_fild07,69,23,0	warp	a1_fild07_fild03	1,1,a1_fild03,54,124
 // Mirefen opens off the hollow's south-western tip, where the original has no exit, into the marsh's south-western
 // shallows.
-a1_fild02,55,28,0	warp	a1_fild02_fild08	1,1,a1_fild08,80,34
-a1_fild08,72,33,0	warp	a1_fild08_fild02	1,1,a1_fild02,57,33
+a1_fild02,55,25,0	warp	a1_fild02_fild08	1,1,a1_fild08,80,34
+a1_fild08,72,33,0	warp	a1_fild08_fild02	1,1,a1_fild02,57,31
 a1_fild04,113,380,0	warp	a1_fild04_fild09	1,1,a1_fild09,262,50
 a1_fild09,254,43,0	warp	a1_fild09_fild04	1,1,a1_fild04,113,374
-a1_fild01,160,16,0	warp	a1_fild01_fild04	4,2,a1_fild04,280,379
-a1_fild04,280,382,0	warp	a1_fild04_fild01	4,2,a1_fild01,160,19
+a1_fild01,168,21,0	warp	a1_fild01_fild04	4,2,a1_fild04,280,379
+a1_fild04,280,382,0	warp	a1_fild04_fild01	4,2,a1_fild01,168,27
 a1_fild04,382,290,0	warp	a1_fild04_dun01	2,5,a1_dun01,40,20
 a1_dun01,40,14,0	warp	a1_dun01_fild04	2,2,a1_fild04,376,290
 // The cave's only marked exit leads down into the tomb. Its ways out are where players arrive from the Haunted Woods
@@ -129,11 +129,10 @@ OnTouch:
 }
 a1_dun01,17,35,0	warp	a1_dun01_camp	1,1,a1_camp,36,76
 
-// Emberfall: the scorched trail in Greenwood Road's north-west corner and the way back stand on the same spot of the
-// two copies of the map, so walking through feels like stepping into the same woods, burned. Only characters who have
-// beaten the Valkyrie Queen get through (F_ActLocked in acts.txt). Emberfall Road leads on to Emberfall Hollow by the
-// same exit as Greenwood Road to Spore Hollow; the copies' other exits stay closed until Emberfall spreads further.
-a1_fild01,49,352,0	script	Scorched Trail	WARPNPC,1,1,{
+// Emberfall: the scorched trail in Greenwood Road's north-west corner leads to the same corner of the burned road. Only
+// characters who have beaten the Valkyrie Queen get through (F_ActLocked in acts.txt). Emberfall Road leads on to
+// Emberfall Hollow; its other exits stay closed until Emberfall spreads further.
+a1_fild01,39,297,0	script	Scorched Trail	WARPNPC,1,1,{
 OnTouch:
 	if (callfunc("F_ActLocked", 1, inarray($@A1Maps$, "a1_ember01"))) {
 		dispbottom "Smoke pours out of the trees here, and the heat drives you back. Only those who have stood " +
@@ -143,7 +142,7 @@ OnTouch:
 	warp "a1_ember01", 49, 348;
 	end;
 }
-a1_ember01,49,352,0	warp	a1_ember01_fild01	1,1,a1_fild01,49,348
+a1_ember01,49,352,0	warp	a1_ember01_fild01	1,1,a1_fild01,43,290
 a1_ember01,262,91,0	warp	a1_ember01_ember02	2,4,a1_ember02,373,201
 a1_ember02,379,201,0	warp	a1_ember02_ember01	2,6,a1_ember01,256,91
 
@@ -172,35 +171,35 @@ a1_ember03,47,29,0	warp	a1_ember03_ember02	1,1,a1_ember02,137,141
 // tricks and the road's NPCs and events are in greenwood.txt.
 // The Old Tusker, in the meadow, comes back every 10 minutes, and the road's boss, the Briar Matron, every 22 to 30.
 // The official monsters that drop the twelve common cards (Poring, Fabre and the rest) moved to the Memory Rift.
-a1_fild01,70,88,30,38	monster	Dew Slime	31117,29,5000,5000
-a1_fild01,130,68,28,20	monster	Dew Slime	31117,11,5000,5000
-a1_fild01,145,68,44,20	monster	Hedge Piglet	31119,17,5000,5000
-a1_fild01,225,85,34,34	monster	Hedge Piglet	31119,13,5000,5000
-a1_fild01,110,100,8,8	monster	Dust Moth	31120,3,5000,5000
-a1_fild01,105,135,8,8	monster	Dust Moth	31120,3,5000,5000
-a1_fild01,130,115,8,8	monster	Dust Moth	31120,3,5000,5000
-a1_fild01,150,125,8,8	monster	Dust Moth	31120,3,5000,5000
-a1_fild01,125,150,8,8	monster	Dust Moth	31120,3,5000,5000
-a1_fild01,172,120,8,8	monster	Dust Moth	31120,3,5000,5000
-a1_fild01,150,165,8,8	monster	Dust Moth	31120,3,5000,5000
-a1_fild01,172,160,8,8	monster	Dust Moth	31120,3,5000,5000
-a1_fild01,120,185,8,8	monster	Dust Moth	31120,3,5000,5000
-a1_fild01,160,190,8,8	monster	Dust Moth	31120,3,5000,5000
-a1_fild01,72,150,5,5	monster	Nettle Wasp	31123,5,60000,30000
-a1_fild01,61,174,5,5	monster	Nettle Wasp	31123,5,60000,30000
-a1_fild01,85,172,5,5	monster	Nettle Wasp	31123,5,60000,30000
-a1_fild01,75,195,5,5	monster	Nettle Wasp	31123,5,60000,30000
-a1_fild01,70,222,5,5	monster	Nettle Wasp	31123,5,60000,30000
-a1_fild01,85,235,5,5	monster	Nettle Wasp	31123,5,60000,30000
-a1_fild01,62,245,5,5	monster	Nettle Wasp	31123,5,60000,30000
-a1_fild01,145,235,46,26	monster	Grove Monkey	31126,12,5000,5000
-a1_fild01,125,310,62,42	monster	Grove Monkey	31126,13,5000,5000
-a1_fild01,181,283,27,29	monster	Briar Spider	31127,15,10000,5000
-a1_fild01,214,275,22,74	monster	Briar Spider	31127,10,10000,5000
-a1_fild01,180,75,75,34	monster	Lucky Hare	31128,5,5000,5000
-a1_fild01,140,145,46,60	monster	Lucky Hare	31128,5,5000,5000
-a1_fild01,200,78,30,20	boss_monster	Old Tusker	31129,1,600000
-a1_fild01,183,285,15,15	boss_monster	Briar Matron	31130,1,1350000,450000
+a1_fild01,64,84,40,34	monster	Dew Slime	31117,29,5000,5000
+a1_fild01,122,68,26,10	monster	Dew Slime	31117,11,5000,5000
+a1_fild01,158,72,38,13	monster	Hedge Piglet	31119,17,5000,5000
+a1_fild01,240,74,42,32	monster	Hedge Piglet	31119,13,5000,5000
+a1_fild01,124,138,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,136,128,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,120,158,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,134,168,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,166,168,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,182,158,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,168,138,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,182,132,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,152,150,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,150,184,8,8	monster	Dust Moth	31120,3,5000,5000
+a1_fild01,52,148,5,5	monster	Nettle Wasp	31123,5,60000,30000
+a1_fild01,52,172,5,5	monster	Nettle Wasp	31123,5,60000,30000
+a1_fild01,78,180,5,5	monster	Nettle Wasp	31123,5,60000,30000
+a1_fild01,56,200,5,5	monster	Nettle Wasp	31123,5,60000,30000
+a1_fild01,82,222,5,5	monster	Nettle Wasp	31123,5,60000,30000
+a1_fild01,56,232,5,5	monster	Nettle Wasp	31123,5,60000,30000
+a1_fild01,74,250,5,5	monster	Nettle Wasp	31123,5,60000,30000
+a1_fild01,150,236,50,24	monster	Grove Monkey	31126,12,5000,5000
+a1_fild01,112,272,58,24	monster	Grove Monkey	31126,13,5000,5000
+a1_fild01,250,266,32,30	monster	Briar Spider	31127,15,10000,5000
+a1_fild01,246,214,14,36	monster	Briar Spider	31127,10,10000,5000
+a1_fild01,170,76,85,30	monster	Lucky Hare	31128,5,5000,5000
+a1_fild01,152,150,46,36	monster	Lucky Hare	31128,5,5000,5000
+a1_fild01,244,68,30,22	boss_monster	Old Tusker	31129,1,600000
+a1_fild01,256,274,10,9	boss_monster	Briar Matron	31130,1,1350000,450000
 
 // Fallowfield Farms (2-9), off the road's west side: the farm's pests and the cutpurses camping in its woods
 // (db/import/mob_db.yml). Clover Grubs and Burrow Moles are everywhere, Thornback Beetles keep to the orchard in the
@@ -228,21 +227,21 @@ a1_fild02,325,140,40,45	monster	Capspore	31131,20,5000,5000
 a1_fild02,255,255,45,35	monster	Rot Roach	31132,25,10000,5000
 a1_fild02,115,315,35,35	monster	Rot Roach	31132,12,10000,5000
 a1_fild02,355,50,15,40	monster	Rot Roach	31132,8,10000,5000
-a1_fild02,230,294,5,5	monster	Glowfly	31135,3,5000,5000
-a1_fild02,212,334,5,5	monster	Glowfly	31135,3,5000,5000
-a1_fild02,211,298,5,5	monster	Glowfly	31135,3,5000,5000
-a1_fild02,250,294,5,5	monster	Glowfly	31135,3,5000,5000
-a1_fild02,195,335,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,230,298,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,206,320,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,211,302,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,240,312,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,186,328,5,5	monster	Glowfly	31135,3,5000,5000
 a1_fild02,170,322,5,5	monster	Glowfly	31135,3,5000,5000
-a1_fild02,176,290,5,5	monster	Glowfly	31135,3,5000,5000
-a1_fild02,168,304,5,5	monster	Glowfly	31135,3,5000,5000
-a1_fild02,228,325,5,5	monster	Glowfly	31135,3,5000,5000
-a1_fild02,164,235,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,192,296,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,200,310,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,230,318,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,163,236,5,5	monster	Glowfly	31135,3,5000,5000
 a1_fild02,170,263,5,5	monster	Glowfly	31135,3,5000,5000
-a1_fild02,155,281,5,5	monster	Glowfly	31135,3,5000,5000
-a1_fild02,157,253,5,5	monster	Glowfly	31135,3,5000,5000
-a1_fild02,176,295,5,5	monster	Glowfly	31135,3,5000,5000
-a1_fild02,155,224,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,162,256,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,160,264,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,178,322,5,5	monster	Glowfly	31135,3,5000,5000
+a1_fild02,164,226,5,5	monster	Glowfly	31135,3,5000,5000
 a1_fild02,235,195,30,20	monster	Pearl Snail	31140,15,5000,5000
 a1_fild02,215,130,45,40	monster	Shriekroot	31137,22,30000,15000
 a1_fild02,277,50,20,40	monster	Shriekroot	31137,8,30000,15000
@@ -533,8 +532,8 @@ OnInit:
 	setarray $@A1WaypointMaps$, "a1_camp", "a1_fild02", "a1_fild03", "a1_fild04", "a1_dun02", "a1_fild01", "a1_den",
 		"a1_dun01", "a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02", "a1_ember03", "a1_fild05",
 		"a1_fild06", "a1_fild07", "a1_fild08", "a1_fild09";
-	setarray $@A1WaypointX, 80, 375, 90, 22, 214, 28, 36, 44, 281, 160, 53, 375, 48, 354, 42, 72, 84, 268;
-	setarray $@A1WaypointY, 74, 201, 371, 202, 195, 70, 162, 19, 19, 38, 347, 201, 47, 309, 236, 33, 35, 53;
+	setarray $@A1WaypointX, 80, 372, 86, 25, 214, 34, 36, 44, 281, 160, 53, 375, 48, 351, 42, 72, 84, 268;
+	setarray $@A1WaypointY, 74, 204, 374, 205, 195, 73, 162, 19, 19, 38, 347, 201, 47, 313, 240, 36, 38, 56;
 	end;
 
 // The camp's cave opens once the account has been in the Moonlit Hollows.
@@ -569,11 +568,11 @@ function	script	F_A1BowKill	{
 //===== Waypoints ============================================
 // The name after # is the waypoint's bit in #A1Waypoints.
 a1_camp,80,78,4	duplicate(Waypoint)	Waypoint#0	1_JOURNEY_STONE_F,3,3
-a1_fild02,375,204,4	duplicate(Waypoint)	Waypoint#1	1_JOURNEY_STONE_F,3,3
+a1_fild02,375,207,4	duplicate(Waypoint)	Waypoint#1	1_JOURNEY_STONE_F,3,3
 a1_fild03,90,374,4	duplicate(Waypoint)	Waypoint#2	1_JOURNEY_STONE_F,3,3
 a1_fild04,22,205,4	duplicate(Waypoint)	Waypoint#3	1_JOURNEY_STONE_F,3,3
 a1_dun02,214,198,4	duplicate(Waypoint)	Waypoint#4	1_JOURNEY_STONE_D,3,3
-a1_fild01,28,73,4	duplicate(Waypoint)	Waypoint#5	1_JOURNEY_STONE_F,3,3
+a1_fild01,34,77,4	duplicate(Waypoint)	Waypoint#5	1_JOURNEY_STONE_F,3,3
 a1_den,36,165,4	duplicate(Waypoint)	Waypoint#6	1_JOURNEY_STONE_D,3,3
 a1_dun01,44,22,4	duplicate(Waypoint)	Waypoint#7	1_JOURNEY_STONE_D,3,3
 a1_dun03,281,22,4	duplicate(Waypoint)	Waypoint#8	1_JOURNEY_STONE_D,3,3

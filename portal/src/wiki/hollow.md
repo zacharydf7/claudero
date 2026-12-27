@@ -7,7 +7,7 @@ the Glowfly Queen. Where the crate and the chest are stays hidden until you clic
 
 :::fold The short version
 - Go at level 12 to 18. It gets harder the farther west you go.
-- Take the **Mycologist's Survey** at 366, 211, right by the entrance. Its seven tasks pay in gear, potions and converters.
+- Take the **Mycologist's Survey** at 362, 214, right by the entrance. Its seven tasks pay in gear, potions and converters.
 - After its first two tasks, or at level 16, six more quests open up around the map.
 - Drink a Wakeful Tonic before you fight Capspores or any elite. The Mycologist sells them.
 - Be here on the hour. The Glow Bloom lasts 15 minutes and gives you more EXP and drops.
@@ -15,20 +15,20 @@ the Glowfly Queen. Where the crate and the chest are stays hidden until you clic
 
 ## Getting there
 
-Take the east end of [Greenwood Road](/wiki/greenwood). You come in on the east side, at 379, 201, next to a Waypoint. Once you know
-the way, the north gate at 333, 360 is a shortcut from Hunter's Rest.
+Take the east end of [Greenwood Road](/wiki/greenwood). You come in on the east side, at 381, 201, next to a Waypoint. Once you know
+the way, the north gate at 333, 361 is a shortcut from Hunter's Rest.
 
 | Where to | The way |
 | --- | --- |
-| Hunter's Rest | The north, at 333, 360 |
-| The Rotwood Den | The west side, at 13, 152 |
-| Wolfrun Hills | The south edge, at 278, 14 |
-| Mossgate Gardens | The southeast corner, at 353, 14 |
-| Mirefen | The path in the southwest corner, at 55, 28 |
+| Hunter's Rest | The north, at 333, 361 |
+| The Rotwood Den | The west side, at 12, 152 |
+| Wolfrun Hills | The south edge, at 278, 13 |
+| Mossgate Gardens | The southeast corner, at 353, 13 |
+| Mirefen | The path in the southwest corner, at 55, 25 |
 
 ## The Mycologist's Survey
 
-The Mycologist is at 366, 211. The seven tasks come one at a time, and your quest log calls them **The Survey**.
+The Mycologist is at 362, 214. The seven tasks come one at a time, and your quest log calls them **The Survey**.
 
 ### Part 1: Sleepy Spores
 
@@ -107,26 +107,26 @@ account: 500 for Bloom Chaser, and 100 for each of the others.
 
 ### Lights in the Dark
 
-The Lamplighter is at 356, 212.
+The Lamplighter is at 350, 214.
 
 1. Collect 20 Glowdust from the Glowflies in the north.
-2. Light the five lanterns with 4 Glowdust each: at 296, 227, at 291, 304, at 190, 195, at 150, 235 and at 285, 100. Click one and
+2. Light the five lanterns with 4 Glowdust each: at 302, 210, at 312, 298, at 194, 200, at 164, 230 and at 296, 104. Click one and
    wait 3 seconds.
 
 You get 10 Health Potions, and the Mycologist makes the Glowdust Lantern for about half the price from then on.
 
 ### Pearls of the Spring
 
-Nerina is at 225, 188, by the spring. Defeat 10 Pearl Snails and bring her 5 Pearl Shells. You get the Pearlshell Ring.
+Nerina is at 222, 183, by the spring. Defeat 10 Pearl Snails and bring her 5 Pearl Shells. You get the Pearlshell Ring.
 
 ### Quiet, Please
 
-The Wandering Bard is at 222, 140. Defeat 20 Shriekroots without getting stunned more than 5 times, the same way as for the
+The Wandering Bard is at 222, 138. Defeat 20 Shriekroots without getting stunned more than 5 times, the same way as for the
 survey. If you take both at once, every Shriekroot counts for both. You get the Root Earplugs.
 
 ### Sweet Dreams
 
-The Sleepy Hermit is at 262, 262.
+The Sleepy Hermit is at 280, 268.
 
 1. Bring him 15 Spore Caps.
 2. Fight a Capspore up close until it puts you to sleep. It doesn't work during a Glow Bloom or after a Wakeful Tonic.
@@ -136,7 +136,7 @@ You get a Costume Dreamcap, and the Mycologist makes the Sporeguard Mask for 13 
 
 ### Bat Census
 
-The Bat-Watcher is at 140, 170, and gives you a Banding Kit.
+The Bat-Watcher is at 142, 178, and gives you a Banding Kit.
 
 1. Bring a Hollow Bat below 30% of its HP. Weak attacks help, because a dead bat doesn't count.
 2. Stay within 3 cells and use the kit from your bag. The bat heals and flies away. Do this 10 times.
@@ -146,20 +146,20 @@ You get the Batwing Cape.
 
 ### Bloom Chaser
 
-The Painter is at 222, 310. Sit down by three patches of Glowcaps, at 168, 256, at 213, 240 and at 255, 262: click one and wait 4
+The Painter is at 222, 334. Sit down by three patches of Glowcaps, at 170, 258, at 222, 242 and at 258, 270: click one and wait 4
 seconds without being hit. You don't need a Glow Bloom for it.
 
 A painting goes up in the Market Square that only accounts that did this can see.
 
 ### The Herbalist's Satchel
 
-The Herbalist is at 368, 206, by the entrance. Bring him 20 Mushroom Spores from the Capspores here and 10 Poison Spores, from [the
+The Herbalist is at 367, 213, by the entrance. Bring him 20 Mushroom Spores from the Capspores here and 10 Poison Spores, from [the
 Rotwood Den](/wiki/den) or the Briar Spiders on [Greenwood Road](/wiki/greenwood). You get 2 stat points, 10 Mana Potions, 2 Growth
 Shards and 1,000 zeny.
 
 ### Lights Out
 
-The Woodcutter is at 361, 203. Defeat 15 Glowflies and [the Glowfly Queen](#glowfly-queen). You get 2 Bronze Keys and 6,000
+The Woodcutter is at 358, 199. Defeat 15 Glowflies and [the Glowfly Queen](#glowfly-queen). You get 2 Bronze Keys and 6,000
 zeny.
 
 ## The Mycologist's gear
@@ -176,15 +176,15 @@ zeny.
 
 ## What's hidden here
 
-The crate is for **The Lost Caravan**, from the Caravan Hand on [Greenwood Road](/wiki/greenwood), at 36, 72. Without the quest, the
+The crate is for **The Lost Caravan**, from the Caravan Hand on [Greenwood Road](/wiki/greenwood), at 47, 65. Without the quest, the
 crate is empty.
 
 :::spoiler The Lost Caravan's crate
-At 60, 330, in the northwest. Three Capspores may jump you when you open it.
+At 60, 338, in the northwest. Three Capspores may jump you when you open it.
 :::
 
 :::spoiler The Treasure Chest
-At 47, 141 (near the way to the Rotwood Den), at 366, 27, at 174, 280 or at 216, 102.
+At 67, 37 (near the way to Mirefen), at 286, 313, at 357, 56 or at 43, 302.
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

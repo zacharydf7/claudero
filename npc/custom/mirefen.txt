@@ -453,7 +453,7 @@ OnFree:
 	.Toll = getcharid(3);	// his guide's account
 	.TollUntil = gettimetick(2) + 420;
 	.Ambushed = 0;	// a bit for each place where they've been attacked
-	movenpc "Old Toll#walk", 198, 234;
+	movenpc "Old Toll#walk", 198, 236;
 	enablenpc "Old Toll#walk";
 	npctalk "Old Toll : Lead on. Not too fast. I've got one good knee and I'm saving it.", "Old Toll#walk";
 	end;
@@ -851,7 +851,7 @@ OnInit:
 a1_fild08,104,263,4	duplicate(FenDoor)	Door#fo0	CLEAR_NPC
 a1_fild08,150,240,4	duplicate(FenDoor)	Door#fo1	CLEAR_NPC
 a1_fild08,185,246,4	duplicate(FenDoor)	Door#fo2	CLEAR_NPC
-a1_fild08,200,236,4	script	Reed Cage	4_WOODBOX,{
+a1_fild08,199,236,4	script	Reed Cage	4_WOODBOX,{
 	if (checkquest(91103) != 1 || A1Toll) {
 		dispbottom checkquest(91103) == 2 || A1Toll ? "The cage is empty. He's left it very tidy." :
 			"An old man's asleep in the cage, with his hat over his eyes.", 0x88CCBB;

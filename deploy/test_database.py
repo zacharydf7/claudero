@@ -217,8 +217,8 @@ class UniquesTests(unittest.TestCase):
 class SpawnZoneTests(unittest.TestCase):
     def test_spawn_zones_should_give_the_middle_and_reach_when_given_the_servers_spawn_lines(self):
         zones = build.spawn_zones(build.bestiary.monsters())
-        # Greenwood Road's Dew Slimes: a1_fild01,70,88,30,38 spawns them up to 29 and 37 cells away (npc_parse_mob).
-        self.assertIn([70, 88, 29, 37, 29], zones[31117]['a1_fild01'])
+        # Greenwood Road's Dew Slimes: a1_fild01,64,84,40,34 spawns them up to 39 and 33 cells away (npc_parse_mob).
+        self.assertIn([64, 84, 39, 33, 29], zones[31117]['a1_fild01'])
         # A Blue Plant of Memory Rift 1 has a single cell, and Clover Grubs have all of a1_fild05.
         self.assertIn([95, 128, 0, 0, 1], zones[1079]['a1_rift001'])
         self.assertNotIn('a1_fild05', zones.get(31118, {}))
