@@ -1,8 +1,8 @@
 //===== Act 4 ================================================
 //= The fourth act, the underworld, for about levels 73 to 86. The Caravan Masters travel to Lanternhold, the Act 4
 //= camp, once the character has beaten the Drowned Tyrant, and the far end of Act 3's Rootdeep opens onto the Weeping
-//= Fields. The camp, which has every service Hunter's Rest has, the three fields and the eight dungeon floors are maps
-//= of our own (deploy/maps.py), and Soulfall's are clones of official ones.
+//= Fields. The camp, which has every service Hunter's Rest has, the three fields, the eight dungeon floors and Soulfall
+//= are maps of our own (deploy/maps.py).
 //=
 //= Lanternhold > Gallows Heath > Weeping Fields > (the ferry) > Nameless Shore > Ashen Cathedral F1 and F2 > Damned
 //= City F1 to F3 > Pale Throne, with side ways: the Burning Deep below the city's first and second floors, the roots
@@ -13,7 +13,7 @@
 //= went up and which went down, and now nobody does. The Wakeful Heath, the Burdened Fields and the Listening Shore are
 //= Gallows Heath, the Weeping Fields and the Nameless Shore with the dead piling up on them. A portal north of the
 //= camp's end of Gallows Heath leads in, and soulfall.txt has what happens there. The abbey door on the shore leads down
-//= to the Pale Crypt (pale_crypt.txt), the two floors of Niflheim's dungeon.
+//= to the Pale Crypt (pale_crypt.txt), which has two floors.
 //============================================================
 
 a4_camp	mapflag	town
@@ -293,76 +293,76 @@ a4_dun04,192,72,10,5	boss_monster	Pale King	31033,1,300000,150000
 // Soulfall. Everything in it attacks on sight, and its maps are crowded.
 
 // The Wakeful Heath (140-143), where the dead get up again (soulfall.txt). Restless Bones and Gallows Wardens are
-// everywhere. Cairn Hounds run in packs at the east end, on the bridge and in the northwest; the Cutdown Hulks keep to
+// everywhere. Cairn Hounds run in packs at the east end, on the causeway and in the northwest; the Cutdown Hulks keep to
 // the southwest hollow and the west; and Heath Hexers, who cast Fire Bolt and curse from range, to the west and
 // southeast. Thrice-Hanged Jack comes out in the hollow every 20 to 25 minutes.
-a4_soul01,0,0	monster	Restless Bones	31567,40
-a4_soul01,0,0	monster	Gallows Warden	31568,40
-a4_soul01,225,220,75,25	monster	Cairn Hound	31569,8,10000,5000
-a4_soul01,110,275,35,20	monster	Cairn Hound	31569,8,10000,5000
-a4_soul01,345,190,25,70	monster	Cairn Hound	31569,8,10000,5000
-a4_soul01,118,150,25,45	monster	Cutdown Hulk	31570,10,20000,10000
-a4_soul01,58,265,30,25	monster	Cutdown Hulk	31570,6,25000,5000
-a4_soul01,60,130,30,50	monster	Heath Hexer	31571,10,15000,15000
-a4_soul01,55,80,25,20	monster	Heath Hexer	31571,4,15000,15000
-a4_soul01,345,150,20,30	monster	Heath Hexer	31571,4,15000,15000
-a4_soul01,118,130,15,15	boss_monster	Thrice-Hanged Jack	31572,1,1200000,300000
+a4_soul01,0,0	monster	Restless Bones	31567,62
+a4_soul01,0,0	monster	Gallows Warden	31568,60
+a4_soul01,232,220,90,28	monster	Cairn Hound	31569,12,10000,5000
+a4_soul01,112,284,40,22	monster	Cairn Hound	31569,10,10000,5000
+a4_soul01,340,193,27,64	monster	Cairn Hound	31569,12,10000,5000
+a4_soul01,120,150,30,50	monster	Cutdown Hulk	31570,14,20000,10000
+a4_soul01,62,264,32,26	monster	Cutdown Hulk	31570,9,25000,5000
+a4_soul01,54,140,30,60	monster	Heath Hexer	31571,14,15000,15000
+a4_soul01,72,78,40,20	monster	Heath Hexer	31571,6,15000,15000
+a4_soul01,346,138,28,30	monster	Heath Hexer	31571,6,15000,15000
+a4_soul01,118,134,14,12	boss_monster	Thrice-Hanged Jack	31572,1,1200000,300000
 
 // The Burdened Fields (144-147), where the souls of the killed cling to their killer (soulfall.txt). Clinging Shades
 // and Mourning Imps, who come to each other's aid, are everywhere. Grief-Eaters keep to the middle of the east and the
 // west; Driverless Coursers run the open north, the west and the southern road; and Pale Keeners, who cast Cold Bolt
 // and Soul Strike and silence from range, haunt the northeast and the west bank. The Toll-Taker waits out of sight.
-a4_soul02,0,0	monster	Clinging Shade	31573,50
-a4_soul02,0,0	monster	Mourning Imp	31574,45
-a4_soul02,285,145,50,25	monster	Grief-Eater	31575,10,20000,10000
-a4_soul02,120,170,30,45	monster	Grief-Eater	31575,8,20000,10000
-a4_soul02,220,315,90,20	monster	Driverless Courser	31576,12,10000,5000
-a4_soul02,145,320,25,20	monster	Driverless Courser	31576,6,10000,5000
-a4_soul02,200,105,50,12	monster	Driverless Courser	31576,6,15000,10000
-a4_soul02,225,250,35,22	monster	Pale Keener	31577,14,15000,15000
-a4_soul02,140,250,20,35	monster	Pale Keener	31577,6,15000,15000
+a4_soul02,0,0	monster	Clinging Shade	31573,72
+a4_soul02,0,0	monster	Mourning Imp	31574,65
+a4_soul02,296,148,46,34	monster	Grief-Eater	31575,14,20000,10000
+a4_soul02,114,176,34,50	monster	Grief-Eater	31575,11,20000,10000
+a4_soul02,220,316,90,22	monster	Driverless Courser	31576,18,10000,5000
+a4_soul02,136,322,30,24	monster	Driverless Courser	31576,8,10000,5000
+a4_soul02,210,104,60,16	monster	Driverless Courser	31576,9,15000,10000
+a4_soul02,214,256,56,22	monster	Pale Keener	31577,19,15000,15000
+a4_soul02,134,262,26,36	monster	Pale Keener	31577,9,15000,15000
 a4_soul02,0,0	boss_monster	The Toll-Taker	31578,1,1200000,300000
 
 // The Listening Shore (148-151), where a long fight wakes the sleepers in the sand (soulfall.txt). Sandsworn Blades and
 // Deaf Drowned are everywhere. Sandsworn Archers shoot Double Strafe in the northwest and the south;
 // Bone Anglers keep to the west and southeast water; and Breaker Brutes to three stretches of open sand. Captain Hark
 // waits under it.
-a4_soul03,0,0	monster	Sandsworn Blade	31579,45
-a4_soul03,0,0	monster	Deaf Drowned	31581,40
-a4_soul03,110,235,40,25	monster	Sandsworn Archer	31580,10,15000,15000
-a4_soul03,170,105,60,25	monster	Sandsworn Archer	31580,8,15000,15000
-a4_soul03,90,180,20,40	monster	Bone Angler	31582,10,12000,8000
-a4_soul03,245,75,25,30	monster	Bone Angler	31582,8,12000,8000
-a4_soul03,172,182,20,18	monster	Breaker Brute	31583,6,20000,10000
-a4_soul03,95,95,25,20	monster	Breaker Brute	31583,6,20000,10000
-a4_soul03,240,110,20,20	monster	Breaker Brute	31583,4,25000,10000
+a4_soul03,0,0	monster	Sandsworn Blade	31579,66
+a4_soul03,0,0	monster	Deaf Drowned	31581,58
+a4_soul03,112,240,40,28	monster	Sandsworn Archer	31580,15,15000,15000
+a4_soul03,165,104,60,24	monster	Sandsworn Archer	31580,12,15000,15000
+a4_soul03,86,176,24,46	monster	Bone Angler	31582,14,12000,8000
+a4_soul03,250,82,28,30	monster	Bone Angler	31582,11,12000,8000
+a4_soul03,184,184,34,30	monster	Breaker Brute	31583,9,20000,10000
+a4_soul03,98,98,32,26	monster	Breaker Brute	31583,9,20000,10000
+a4_soul03,240,118,24,25	monster	Breaker Brute	31583,6,25000,10000
 a4_soul03,0,0	boss_monster	Captain Hark	31584,1,1200000,300000
 
 // The Pale Crypt's first floor (152-155), where players sign for gifts with a price (pale_crypt.txt). Burning Debts,
 // who explode with nothing but their anger, and Grinning Lackeys are everywhere. Candle Readers, who cast Fire Bolt and
 // curse from range, keep to the middle of the nave; the Crypt Bailiffs to its north end and the north hall; and
 // Headless Ushers to its south and middle. The Black Broker waits out of sight in the north hall.
-a4_crypt01,0,0	monster	Burning Debt	31585,50
-a4_crypt01,0,0	monster	Grinning Lackey	31586,50
-a4_crypt01,146,150,30,25	monster	Candle Reader	31587,14,15000,15000
-a4_crypt01,146,215,30,20	monster	Crypt Bailiff	31588,8,20000,10000
-a4_crypt01,146,264,28,10	monster	Crypt Bailiff	31588,6,20000,10000
-a4_crypt01,146,90,32,30	monster	Headless Usher	31589,12,12000,8000
-a4_crypt01,146,165,32,15	monster	Headless Usher	31589,8,12000,8000
+a4_crypt01,0,0	monster	Burning Debt	31585,58
+a4_crypt01,0,0	monster	Grinning Lackey	31586,58
+a4_crypt01,147,150,22,40	monster	Candle Reader	31587,16,15000,15000
+a4_crypt01,147,206,24,20	monster	Crypt Bailiff	31588,10,20000,10000
+a4_crypt01,146,266,30,12	monster	Crypt Bailiff	31588,7,20000,10000
+a4_crypt01,147,96,24,28	monster	Headless Usher	31589,14,12000,8000
+a4_crypt01,147,160,24,20	monster	Headless Usher	31589,10,12000,8000
 a4_crypt01,0,0	boss_monster	The Black Broker	31590,1,1200000,300000
 
 // The second floor (156-160), where the dead are weighed (pale_crypt.txt). Pardoned Pilgrims, who count for the light
 // pan, and Condemned Pairs, for the heavy one, are everywhere. Pardoned Blades keep to the west wing and Condemned
 // Butchers to the east wing, and Pardoned Choristers, who cast Holy Light and silence from range, to the rooms in the
 // north. The False Chooser waits out of sight on the dais in the middle.
-a4_crypt02,0,0	monster	Pardoned Pilgrim	31591,50
-a4_crypt02,0,0	monster	Condemned Pair	31594,60
-a4_crypt02,52,85,25,28	monster	Pardoned Blade	31593,14,12000,8000
-a4_crypt02,83,125,6,45	monster	Pardoned Blade	31593,6,12000,8000
-a4_crypt02,243,85,25,28	monster	Condemned Butcher	31595,10,20000,10000
-a4_crypt02,216,125,6,45	monster	Condemned Butcher	31595,4,20000,10000
-a4_crypt02,146,265,110,15	monster	Pardoned Chorister	31592,12,15000,15000
-a4_crypt02,146,220,60,8	monster	Pardoned Chorister	31592,8,15000,15000
+a4_crypt02,0,0	monster	Pardoned Pilgrim	31591,60
+a4_crypt02,0,0	monster	Condemned Pair	31594,70
+a4_crypt02,52,84,30,30	monster	Pardoned Blade	31593,16,12000,8000
+a4_crypt02,52,176,10,46	monster	Pardoned Blade	31593,8,12000,8000
+a4_crypt02,240,84,30,30	monster	Condemned Butcher	31595,12,20000,10000
+a4_crypt02,240,176,10,46	monster	Condemned Butcher	31595,5,20000,10000
+a4_crypt02,146,250,100,26	monster	Pardoned Chorister	31592,14,15000,15000
+a4_crypt02,146,206,28,18	monster	Pardoned Chorister	31592,10,15000,15000
 a4_crypt02,0,0	boss_monster	The False Chooser	31596,1,1200000,300000
 
 //===== Areas ================================================

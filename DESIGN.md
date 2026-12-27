@@ -899,7 +899,7 @@ to the next, so a new player always knows where to go and never has to look up a
   rotted into a mangrove, with murky green-brown light, and the Stormtide Coast (130 to 134) is the Wreckers' Coast
   flooded, under gray-teal storm light. A tidal portal near the Deep Jungle's road from Strangler's Path leads in for
   characters who have beaten the Valkyrie Queen (F_ActLocked, from $@A3Unlock), and the mangrove's east road leads on to
-  the coast. Under the mangrove the sea took back the Coral Sanctum (135 to 140, Byalan's sunken ruins), whose stair
+  the coast. Under the mangrove the sea took back the Coral Sanctum (135 to 140), whose stair
   opens for those who found its three bronze bells (The Sanctum Bells, act3_side.txt). Its spawns are in act3.txt and
   everything it does is in npc/custom/tidefall.txt.
 - In the mangrove a rot spreads along the chain of fifteen root rings (MangroveRot): a rotten ring's monsters are tougher
@@ -922,8 +922,8 @@ to the next, so a new player always knows where to go and never has to look up a
 - Soulfall (#205) is Act 4's second part, for third classes at levels 140 to 160. The Valkyrie Queen chose which of the
   dead went up and which went down, and since she fell nobody does. The Wakeful Heath (levels 140 to 143), the Burdened
   Fields (144 to 147) and the Listening Shore (148 to 151) are Gallows Heath, the Weeping Fields and the Nameless Shore
-  with the dead piling up on them, under teal, mauve and amber light. The Pale Crypt (152 to 160) under the shore is the
-  two floors of Niflheim's dungeon, by candlelight and in cold gray light. A portal on Gallows Heath, north of the road
+  with the dead piling up on them, under teal, mauve and amber light. The Pale Crypt (152 to 160) under the shore has
+  two floors, one by candlelight and one in cold gray light. A portal on Gallows Heath, north of the road
   from Lanternhold, leads in for characters who have beaten the Valkyrie Queen (F_ActLocked, from $@A4Unlock). The spawns
   are in act4.txt, everything the three open maps do is in npc/custom/soulfall.txt, and the crypt and the area's quests
   are in npc/custom/pale_crypt.txt.
@@ -1043,12 +1043,11 @@ to the next, so a new player always knows where to go and never has to look up a
   the calculator picks for it, and most tie a second fourth-class skill to that one, which nothing in Tier 5 or 6 does. A
   skill they cast costs no AP and needs no status or weapon (uniquecast). Twenty of the Unmade's normal monsters carry
   one each, and each of its bosses has one of its own.
-- Every act map but the camps, the fields and dungeon floors of Acts 1 to 5, Emberfall, the Glassfall and Gloamhaven
-  Manor is a clone of an official map with its own name, monsters and NPCs, so official content stays where it was and can
-  be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client. Rotmire Mangrove,
-  Stormtide Coast, the Wakeful Heath, the Burdened Fields and the Listening Shore still stand on the official ground that
-  the Deep Jungle, Wreckers' Coast, Gallows Heath, the Weeping Fields and the Nameless Shore had before their own maps, as
-  do the Waystone maps named after Act 4's and Act 5's areas. The Coral Sanctum and the Pale Crypt are clones too.
+- Every act map but the camps, the fields and dungeon floors of Acts 1 to 5, Emberfall, the Glassfall, the Tidefall,
+  Soulfall and Gloamhaven Manor is a clone of an official map with its own name, monsters and NPCs, so official content
+  stays where it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
+  The Waystone maps named after Act 4's and Act 5's areas still stand on the official ground those areas had before their
+  own maps.
 - Each area shows its name and recommended power when a player walks in.
 - Gravestones (#180, npc/custom/tombs.txt): a rare monster or field boss leaves a gravestone where it fell until it
   respawns, showing who killed it, when, and how long until it returns. For a cost in its own map's materials (Kafra

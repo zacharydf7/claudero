@@ -10,18 +10,16 @@ CLONES; it rewrites, from db/map_cache.dat and the client tables in client-patch
   each copy given its original's sky, which would be black otherwise
 A copy that has its own client-patch/data/<map>.rsw, .gat, .gnd or minimap uses that file instead of pointing at the
 original's, and the server's cells come from its .gat.
-a3_tide01.rsw is um_fild02.rsw with murky green-brown light, and a3_tide02.rsw is cmd_fild01.rsw with gray-teal storm light.
-a4_soul01.rsw is nif_fild02.rsw with cold teal moonlight, a4_soul02.rsw is nif_fild01.rsw with dull mauve dusk, 
-a4_soul03.rsw is nameless_n.rsw with low amber light, a4_crypt01.rsw is nif_dun01.rsw by candlelight and
-a4_crypt02.rsw is nif_dun02.rsw in cold gray light.
 a5_isles.rsw is gld2_ald.rsw without its 73 bridge models, a5_isles.gnd is gld2_ald.gnd without the nine ground tiles that
 joined islands beside two bridges, and a5_isles.gat is gld2_ald.gat with every cell that has no ground under it closed.
 a5_vault02.rsw is herosria.rsw with a chair at the summit.
 The camps (a1_camp to a6_camp), Gloamhaven Manor (a1_man1l to a1_man3r), every field and dungeon of Acts 1 to 5, from
-Greenwood Road (a1_fild01) to the Hall of the Slain (a5_dun04), Emberfall (a1_ember01 to a1_ember03) and the Glassfall
-(a2_glass01, a2_glass02 and a2_sealed) are maps of our own, built from official tiles and models. Their textures and
-changed models are in the hubs, manor, fields, act1dun, act2 to act5dun, ember and glass folders of texture/ and model/. All but the manor take only their music, unless they have a track, and their sky, unless SKIES gives them
-another, from the map they're listed as a copy of.
+Greenwood Road (a1_fild01) to the Hall of the Slain (a5_dun04), Emberfall (a1_ember01 to a1_ember03), the Glassfall
+(a2_glass01, a2_glass02 and a2_sealed), the Tidefall (a3_tide01, a3_tide02 and a3_shrine) and Soulfall (a4_soul01 to
+a4_crypt02) are maps of our own, built from official tiles and models. Their textures and changed models are in the hubs,
+manor, fields, act1dun, act2 to act5dun, ember, glass, tide and soul folders of texture/ and model/. All but the manor
+take only their music, unless they have a track, and their sky, unless SKIES gives them another, from the map they're
+listed as a copy of.
 a6_vale2.rsw is bl_grass.rsw with blue dusk light. The minimaps of a5_isles and a5_coil, and of the official 1@gl_prq,
 which the client has none for, are drawn from their ground's textures.
 """

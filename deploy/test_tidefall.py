@@ -41,7 +41,7 @@ class TidefallTests(unittest.TestCase):
                     wide = sum(cells[(step[1] + j) * width + step[0] + i] in WALKABLE
                                for i in range(-6, 7) for j in range(-6, 7))
                     if step not in seen and cells[step[1] * width + step[0]] in WALKABLE and (
-                            ring_at(*step) is not None or wide < 110):
+                            ring_at(*step) is not None or wide < 128):
                         seen.add(step)
                         todo.append(step)
         spreads = {(start, to) for start, bits in enumerate(numbers('setarray .Next'))
@@ -60,6 +60,13 @@ class TidefallTests(unittest.TestCase):
         for name, x, y in landings:
             width, _, cells = map_cells(name)
             self.assertIn(cells[(int(y) - 3) * width + int(x)], WALKABLE, (name, x, y))
+
+    def test_quest_log_should_say_where_each_sanctum_bell_is_when_the_pilot_is_lost(self):
+        quests = (CUSTOM.parents[1] / 'deploy/client/quests.lua').read_text(encoding='utf-8')
+        bells = re.findall(r'^a3_shrine,(\d+),(\d+),\d\tduplicate\(SanctumBell\)\t(\w+)', SCRIPT, re.M)
+        self.assertEqual(len(bells), 4)
+        for x, y, name in bells:
+            self.assertIn(f'{name} ({x}, {y})', quests)
 
 
 if __name__ == '__main__':

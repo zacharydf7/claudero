@@ -1,7 +1,7 @@
 //===== Act 3 ================================================
 //= The third act, a jungle coast, for about levels 57 to 72. The Caravan Masters travel to Vinehaven, the Act 3 camp,
-//= once the character has beaten the Sun King. The camp, which has every service Hunter's Rest has, the seven fields and
-//= the ten dungeon floors are maps of our own (deploy/maps.py), and the Tidefall's are clones of official ones.
+//= once the character has beaten the Sun King. The camp, which has every service Hunter's Rest has, the seven fields,
+//= the ten dungeon floors and the Tidefall are maps of our own (deploy/maps.py).
 //=
 //= Vinehaven > Strangler's Path > Deep Jungle > Overgrown Ruins > Wreckers' Coast > (the ferry) > Drowned Isle >
 //= Drowned Temple F1 and F2 > Tyrant's Throne, with side ways: the Rootdeep under Vinehaven, the Webwood and the Spider
@@ -167,10 +167,8 @@ a3_fild05,38,312,4	duplicate(Ferryman)	Ferryman#a3coast	4_M_SEAMAN
 a3_isle,160,36,4	duplicate(Ferryman)	Ferryman#a3isle	4_M_SEAMAN
 
 // The Tidefall: the portal near the Deep Jungle's north road and the way back have the same coordinates, as the
-// Glassfall's do. The Rotmire Mangrove keeps the ground the Deep Jungle had before its own map. Only characters who
-// have beaten the Valkyrie Queen get through (F_ActLocked in acts.txt). The mangrove's east road, where the Deep
-// Jungle's leads to the Overgrown Ruins, comes out on the Stormtide Coast where the Wreckers' Coast's north road comes
-// in; the copies' other exits stay closed.
+// Glassfall's do. Only characters who have beaten the Valkyrie Queen get through (F_ActLocked in acts.txt). The
+// mangrove's east road comes out on the Stormtide Coast.
 a3_fild02,210,362,0	script	Tidal Portal	WARPNPC,1,1,{
 OnTouch:
 	if (callfunc("F_ActLocked", 3, inarray($@A3Maps$, "a3_tide01"))) {
@@ -504,13 +502,13 @@ a3_tide01,169,212	boss_monster	Drowned Banyan	31540,1,300000
 // range, Stormcaller Squids, which strike with wind and teleport away once they're hurt, and Keelbreaker, the boss, who
 // casts Storm Gust after a long warning and calls Tideborn Kaphas. Reef Swordfish, which strike with water, hunt at high
 // tide and lie stranded at low tide.
-a3_tide02,0,0	monster	Coralback Crab	31535,75
-a3_tide02,0,0	monster	Tideborn Kapha	31531,75
-a3_tide02,0,0	monster	Reef Swordfish	31533,45,10000,10000
-a3_tide02,200,130,160,100	monster	Drowned Bowman	31534,45,10000,10000
-a3_tide02,250,270,110,80	monster	Brine Siren	31532,20,15000,10000
-a3_tide02,90,190,70,150	monster	Brine Siren	31532,14,15000,10000
-a3_tide02,230,150,130,90	monster	Stormcaller Squid	31541,14,15000,10000
+a3_tide02,0,0	monster	Coralback Crab	31535,95
+a3_tide02,0,0	monster	Tideborn Kapha	31531,95
+a3_tide02,0,0	monster	Reef Swordfish	31533,57,10000,10000
+a3_tide02,200,130,160,100	monster	Drowned Bowman	31534,57,10000,10000
+a3_tide02,250,270,110,80	monster	Brine Siren	31532,26,15000,10000
+a3_tide02,90,190,70,150	monster	Brine Siren	31532,18,15000,10000
+a3_tide02,230,150,130,90	monster	Stormcaller Squid	31541,18,15000,10000
 a3_tide02,0,0	boss_monster	Ironclaw	31542,1,600000
 a3_tide02,0,0	boss_monster	Keelbreaker	31543,1,1350000,450000
 
@@ -520,14 +518,14 @@ a3_tide02,0,0	boss_monster	Keelbreaker	31543,1,1350000,450000
 // southern halls. Tide Oracles, who cast Cold Bolt and silence from range, keep the halls with the bells (tidefall.txt).
 // The Gorgon Matriarch waits in the shrine's far corner, turns whoever's close to stone unless the bells have shut her
 // eyes, and calls Shrine Gorgons when she's hurt.
-a3_shrine,0,0	monster	Drowned Templar	31544,44
-a3_shrine,0,0	monster	Shrine Gorgon	31545,40
-a3_shrine,130,150,25,85	monster	Coral Colossus	31547,18,15000,10000
-a3_shrine,190,55,45,30	monster	Coral Colossus	31547,8,15000,10000
-a3_shrine,95,150,28,40	monster	Tide Oracle	31546,9,15000,10000
-a3_shrine,200,130,35,55	monster	Tide Oracle	31546,9,15000,10000
-a3_shrine,180,230,40,30	monster	Tide Oracle	31546,9,15000,10000
-a3_shrine,240,232,4,4	boss_monster	The Gorgon Matriarch	31548,1,1800000,900000
+a3_shrine,0,0	monster	Drowned Templar	31544,55
+a3_shrine,0,0	monster	Shrine Gorgon	31545,50
+a3_shrine,130,140,20,50	monster	Coral Colossus	31547,20,15000,10000
+a3_shrine,206,58,38,18	monster	Coral Colossus	31547,9,15000,10000
+a3_shrine,80,150,18,18	monster	Tide Oracle	31546,10,15000,10000
+a3_shrine,206,140,32,34	monster	Tide Oracle	31546,10,15000,10000
+a3_shrine,180,238,18,18	monster	Tide Oracle	31546,10,15000,10000
+a3_shrine,238,236,4,4	boss_monster	The Gorgon Matriarch	31548,1,1800000,900000
 
 //===== Areas ================================================
 // Act 3's areas and waypoints, for the area banners and waypoints in acts.txt.

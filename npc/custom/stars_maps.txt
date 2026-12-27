@@ -570,59 +570,59 @@ function	script	F_StarData	{
 	$@StarBosses$[78] = " 31540 ";
 	$@StarQuests$[78] = "93009 93012 93013"; $@StarQuestCount[78] = 3;
 	$@StarChests[78] = 1;
-	setarray $@StarSpotX[624], 51, 319, 83, 202; setarray $@StarSpotY[624], 284, 68, 85, 193; $@StarSpots[156] = 4;
+	setarray $@StarSpotX[624], 52, 308, 247, 362; setarray $@StarSpotY[624], 196, 55, 195, 317; $@StarSpots[156] = 4;
 	$@StarMaps$[79] = "a3_tide02"; $@StarNames$[79] = "Stormtide Coast";
 	$@StarRegion[79] = 9; $@StarHunt[79] = 500; $@StarTier[79] = 3;
 	$@StarMobs$[79] = " 31535 31531 31533 31534 31532 31541 ";
 	$@StarBosses$[79] = " 31543 ";
 	$@StarQuests$[79] = "93010 93011 93014"; $@StarQuestCount[79] = 3;
 	$@StarChests[79] = 1;
-	setarray $@StarSpotX[632], 338, 63, 86, 159; setarray $@StarSpotY[632], 247, 70, 328, 193; $@StarSpots[158] = 4;
+	setarray $@StarSpotX[632], 87, 281, 363, 201; setarray $@StarSpotY[632], 51, 292, 69, 160; $@StarSpots[158] = 4;
 	$@StarMaps$[80] = "a3_shrine"; $@StarNames$[80] = "The Coral Sanctum";
 	$@StarRegion[80] = 9; $@StarHunt[80] = 500; $@StarTier[80] = 3;
 	$@StarMobs$[80] = " 31544 31545 31547 31546 ";
 	$@StarBosses$[80] = " 31548 ";
 	$@StarQuests$[80] = "93015"; $@StarQuestCount[80] = 1;
 	$@StarChests[80] = 2;
-	setarray $@StarSpotX[640], 196, 130, 33, 232; setarray $@StarSpotY[640], 223, 25, 172, 64; $@StarSpots[160] = 4;
-	setarray $@StarSpotX[644], 249, 197, 218; setarray $@StarSpotY[644], 272, 28, 170; $@StarSpots[161] = 3;
+	setarray $@StarSpotX[640], 240, 34, 256, 159; setarray $@StarSpotY[640], 259, 120, 52, 167; $@StarSpots[160] = 4;
+	setarray $@StarSpotX[644], 71, 190, 259; setarray $@StarSpotY[644], 265, 218, 208; $@StarSpots[161] = 3;
 	$@StarMaps$[81] = "a4_soul01"; $@StarNames$[81] = "Wakeful Heath";
 	$@StarRegion[81] = 10; $@StarHunt[81] = 500; $@StarTier[81] = 3;
 	$@StarMobs$[81] = " 31567 31568 31569 31570 31571 ";
 	$@StarBosses$[81] = " 31572 ";
 	$@StarQuests$[81] = "94009 94014"; $@StarQuestCount[81] = 2;
 	$@StarChests[81] = 1;
-	setarray $@StarSpotX[648], 52, 343, 130, 114; setarray $@StarSpotY[648], 63, 118, 286, 146; $@StarSpots[162] = 4;
+	setarray $@StarSpotX[648], 63, 366, 157, 35; setarray $@StarSpotY[648], 57, 138, 296, 196; $@StarSpots[162] = 4;
 	$@StarMaps$[82] = "a4_soul02"; $@StarNames$[82] = "Burdened Fields";
 	$@StarRegion[82] = 10; $@StarHunt[82] = 500; $@StarTier[82] = 3;
 	$@StarMobs$[82] = " 31573 31574 31575 31576 31577 ";
 	$@StarBosses$[82] = " 31578 ";
 	$@StarQuests$[82] = "94010"; $@StarQuestCount[82] = 1;
 	$@StarChests[82] = 1;
-	setarray $@StarSpotX[656], 318, 128, 120, 193; setarray $@StarSpotY[656], 91, 343, 134, 251; $@StarSpots[164] = 4;
+	setarray $@StarSpotX[656], 146, 227, 329, 111; setarray $@StarSpotY[656], 155, 332, 144, 302; $@StarSpots[164] = 4;
 	$@StarMaps$[83] = "a4_soul03"; $@StarNames$[83] = "Listening Shore";
 	$@StarRegion[83] = 10; $@StarHunt[83] = 500; $@StarTier[83] = 3;
 	$@StarMobs$[83] = " 31579 31581 31580 31582 31583 ";
 	$@StarBosses$[83] = " 31584 ";
 	$@StarQuests$[83] = "94011 94015"; $@StarQuestCount[83] = 2;
 	$@StarChests[83] = 1;
-	setarray $@StarSpotX[664], 72, 263, 141, 173; setarray $@StarSpotY[664], 110, 87, 256, 168; $@StarSpots[166] = 4;
+	setarray $@StarSpotX[664], 64, 236, 163, 117; setarray $@StarSpotY[664], 198, 72, 254, 102; $@StarSpots[166] = 4;
 	$@StarMaps$[84] = "a4_crypt01"; $@StarNames$[84] = "Pale Crypt F1";
 	$@StarRegion[84] = 10; $@StarHunt[84] = 500; $@StarTier[84] = 3;
 	$@StarMobs$[84] = " 31585 31586 31587 31588 31589 ";
 	$@StarBosses$[84] = " 31590 ";
 	$@StarQuests$[84] = "94012 94013 94016"; $@StarQuestCount[84] = 3;
 	$@StarChests[84] = 2;
-	setarray $@StarSpotX[672], 124, 217, 72, 144; setarray $@StarSpotY[672], 276, 153, 126, 187; $@StarSpots[168] = 4;
-	setarray $@StarSpotX[676], 75, 189, 176; setarray $@StarSpotY[676], 217, 236, 275; $@StarSpots[169] = 3;
+	setarray $@StarSpotX[672], 111, 222, 77, 191; setarray $@StarSpotY[672], 277, 92, 138, 213; $@StarSpots[168] = 4;
+	setarray $@StarSpotX[676], 57, 180, 132; setarray $@StarSpotY[676], 211, 272, 248; $@StarSpots[169] = 3;
 	$@StarMaps$[85] = "a4_crypt02"; $@StarNames$[85] = "Pale Crypt F2";
 	$@StarRegion[85] = 10; $@StarHunt[85] = 500; $@StarTier[85] = 3;
 	$@StarMobs$[85] = " 31591 31594 31593 31595 31592 ";
 	$@StarBosses$[85] = " 31596 ";
 	$@StarQuests$[85] = "94012 94013 94016"; $@StarQuestCount[85] = 3;
 	$@StarChests[85] = 2;
-	setarray $@StarSpotX[680], 122, 267, 51, 222; setarray $@StarSpotY[680], 188, 96, 51, 169; $@StarSpots[170] = 4;
-	setarray $@StarSpotX[684], 181, 139, 161; setarray $@StarSpotY[684], 212, 212, 196; $@StarSpots[171] = 3;
+	setarray $@StarSpotX[680], 55, 261, 39, 224; setarray $@StarSpotY[680], 275, 56, 52, 239; $@StarSpots[170] = 4;
+	setarray $@StarSpotX[684], 147, 253, 94; setarray $@StarSpotY[684], 263, 277, 254; $@StarSpots[171] = 3;
 	$@StarMaps$[86] = "a5_isles"; $@StarNames$[86] = "Windscar Adrift";
 	$@StarRegion[86] = 11; $@StarHunt[86] = 500; $@StarTier[86] = 3;
 	$@StarMobs$[86] = " 31604 31605 31607 31608 31606 ";
@@ -1196,17 +1196,17 @@ a2_glass01,263,57,0	duplicate(StarChest)	Treasure Chest#a2_glass01_0	1324,8,8
 a2_glass02,221,302,0	duplicate(StarChest)	Treasure Chest#a2_glass02_0	1324,8,8
 a2_sealed,106,162,0	duplicate(StarChest)	Treasure Chest#a2_sealed_0	1324,8,8
 a2_sealed,56,121,0	duplicate(StarChest)	Treasure Chest#a2_sealed_1	1324,8,8
-a3_tide01,51,284,0	duplicate(StarChest)	Treasure Chest#a3_tide01_0	1324,8,8
-a3_tide02,338,247,0	duplicate(StarChest)	Treasure Chest#a3_tide02_0	1324,8,8
-a3_shrine,196,223,0	duplicate(StarChest)	Treasure Chest#a3_shrine_0	1324,8,8
-a3_shrine,249,272,0	duplicate(StarChest)	Treasure Chest#a3_shrine_1	1324,8,8
-a4_soul01,52,63,0	duplicate(StarChest)	Treasure Chest#a4_soul01_0	1324,8,8
-a4_soul02,318,91,0	duplicate(StarChest)	Treasure Chest#a4_soul02_0	1324,8,8
-a4_soul03,72,110,0	duplicate(StarChest)	Treasure Chest#a4_soul03_0	1324,8,8
-a4_crypt01,124,276,0	duplicate(StarChest)	Treasure Chest#a4_crypt01_0	1324,8,8
-a4_crypt01,75,217,0	duplicate(StarChest)	Treasure Chest#a4_crypt01_1	1324,8,8
-a4_crypt02,122,188,0	duplicate(StarChest)	Treasure Chest#a4_crypt02_0	1324,8,8
-a4_crypt02,181,212,0	duplicate(StarChest)	Treasure Chest#a4_crypt02_1	1324,8,8
+a3_tide01,52,196,0	duplicate(StarChest)	Treasure Chest#a3_tide01_0	1324,8,8
+a3_tide02,87,51,0	duplicate(StarChest)	Treasure Chest#a3_tide02_0	1324,8,8
+a3_shrine,240,259,0	duplicate(StarChest)	Treasure Chest#a3_shrine_0	1324,8,8
+a3_shrine,71,265,0	duplicate(StarChest)	Treasure Chest#a3_shrine_1	1324,8,8
+a4_soul01,63,57,0	duplicate(StarChest)	Treasure Chest#a4_soul01_0	1324,8,8
+a4_soul02,146,155,0	duplicate(StarChest)	Treasure Chest#a4_soul02_0	1324,8,8
+a4_soul03,64,198,0	duplicate(StarChest)	Treasure Chest#a4_soul03_0	1324,8,8
+a4_crypt01,111,277,0	duplicate(StarChest)	Treasure Chest#a4_crypt01_0	1324,8,8
+a4_crypt01,57,211,0	duplicate(StarChest)	Treasure Chest#a4_crypt01_1	1324,8,8
+a4_crypt02,55,275,0	duplicate(StarChest)	Treasure Chest#a4_crypt02_0	1324,8,8
+a4_crypt02,147,263,0	duplicate(StarChest)	Treasure Chest#a4_crypt02_1	1324,8,8
 a5_isles,38,242,0	duplicate(StarChest)	Treasure Chest#a5_isles_0	1324,8,8
 a5_coil,245,343,0	duplicate(StarChest)	Treasure Chest#a5_coil_0	1324,8,8
 a5_rime,275,71,0	duplicate(StarChest)	Treasure Chest#a5_rime_0	1324,8,8

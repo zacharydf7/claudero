@@ -676,10 +676,10 @@ OnInit:
 	}
 	end;
 }
-a3_shrine,95,150,4	duplicate(SanctumBell)	Slumber Bell#sb0	4_ENERGY_BLUE
-a3_shrine,130,100,4	duplicate(SanctumBell)	Calling Bell#sb1	4_ENERGY_RED
-a3_shrine,222,140,4	duplicate(SanctumBell)	Clear Bell#sb2	4_ENERGY_WHITE
-a3_shrine,185,240,4	duplicate(SanctumBell)	Quick Bell#sb3	4_ENERGY_YELLOW
+a3_shrine,80,150,4	duplicate(SanctumBell)	Slumber Bell#sb0	4_ENERGY_BLUE
+a3_shrine,130,104,4	duplicate(SanctumBell)	Calling Bell#sb1	4_ENERGY_RED
+a3_shrine,206,140,4	duplicate(SanctumBell)	Clear Bell#sb2	4_ENERGY_WHITE
+a3_shrine,180,238,4	duplicate(SanctumBell)	Quick Bell#sb3	4_ENERGY_YELLOW
 
 // F_TideKill (a kill hook, killhook.txt): one Tide Oracle in five hums a part of the Sanctum's song that its killer and
 // their party haven't heard, and the Matriarch's death ends the song.
@@ -972,10 +972,10 @@ function	script	F_FerrySeen	{
 }
 a3_tide01,230,300,4	duplicate(FerryLanding)	The Last Ferry#fl0	4_M_OLDFRIAR
 a3_tide01,200,130,4	duplicate(FerryLanding)	The Last Ferry#fl1	4_M_OLDFRIAR
-a3_tide01,75,230,4	duplicate(FerryLanding)	The Last Ferry#fl2	4_M_OLDFRIAR
+a3_tide01,59,230,4	duplicate(FerryLanding)	The Last Ferry#fl2	4_M_OLDFRIAR
 a3_tide01,331,150,4	duplicate(FerryLanding)	The Last Ferry#fl3	4_M_OLDFRIAR
 a3_tide02,103,320,4	duplicate(FerryLanding)	The Last Ferry#fl4	4_M_OLDFRIAR
 a3_tide02,340,300,4	duplicate(FerryLanding)	The Last Ferry#fl5	4_M_OLDFRIAR
 a3_tide02,100,60,4	duplicate(FerryLanding)	The Last Ferry#fl6	4_M_OLDFRIAR
 a3_shrine,50,44,4	duplicate(FerryLanding)	The Last Ferry#fl7	4_M_OLDFRIAR
-a3_shrine,165,230,4	duplicate(FerryLanding)	The Last Ferry#fl8	4_M_OLDFRIAR
+a3_shrine,130,232,4	duplicate(FerryLanding)	The Last Ferry#fl8	4_M_OLDFRIAR

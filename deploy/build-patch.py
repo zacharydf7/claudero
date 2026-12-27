@@ -49,8 +49,8 @@ ARCHIVES = {
         r"data/(a5_(forge|(fild|wyrm|ice|tem|dun)\d+)\.(gat|gnd|rsw)|(texture|model)/act5(dun)?/.+)"),
     # The lands after Act 5. Their minimaps are here too, because patch.grf is nearly at its size limit.
     "lands.grf": re.compile(
-        r"data/((a1_ember\d+|a2_(glass\d+|sealed))\.(gat|gnd|rsw)|(texture|model)/(ember|glass)/.+"
-        r"|texture/유저인터페이스/map/(a1_ember\d+|a2_(glass\d+|sealed))\.bmp)"),
+        r"data/((texture/유저인터페이스/map/)?(a1_ember\d+|a2_(glass\d+|sealed)|a3_(tide\d+|shrine)|a4_(soul|crypt)\d+)"
+        r"\.(gat|gnd|rsw|bmp)|(texture|model)/(ember|glass|tide|soul)/.+)"),
 }
 GENERATED = {"patch.grf", *ARCHIVES, "iro.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml",
              EXTERNAL_SETTINGS.lower()}

@@ -851,7 +851,7 @@ OnInit:
 		"Clerk Ysmay, down. She watched me write it.";
 	setarray .Wind$, "wind to the southeast, down the slope.",
 		"wind to the west, a long gust. Lost sight of it by the broken ground.",
-		"wind to the northwest. Mild.", "wind to the northwest again, toward the bridge.",
+		"wind to the northwest. Mild.", "wind to the northwest again, toward the causeway.",
 		"wind to the northwest. A woman by the far wall picked something up.";
 	end;
 }

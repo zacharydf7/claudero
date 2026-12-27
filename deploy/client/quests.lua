@@ -1572,7 +1572,7 @@ QuestInfoList[93014] = {
 QuestInfoList[93015] = {
 	Title = "The Last Ferry: The Blind Pilot",
 	Description = {
-		"Hesper's pilot, Blind Tobiah (60, 39), is lost in the Coral Sanctum, near its front steps. The Sunken Stair in the middle of the Rotmire Mangrove leads there, once you have finished The Sanctum Bells for Aldous. Ring the four bells in the right order within 5 minutes, so that he hears the way out, then talk to him. The bells are Slumber (95, 150), Calling (130, 100), Clear (222, 140) and Quick (185, 240). Their order changes: the Tide Oracles around them sometimes hum part of it when they die, and clicking any bell shows what you have heard."
+		"Hesper's pilot, Blind Tobiah (60, 39), is lost in the Coral Sanctum, near its front steps. The Sunken Stair in the middle of the Rotmire Mangrove leads there, once you have finished The Sanctum Bells for Aldous. Ring the four bells in the right order within 5 minutes, so that he hears the way out, then talk to him. The bells are Slumber (80, 150), Calling (130, 104), Clear (206, 140) and Quick (180, 238). Their order changes: the Tide Oracles around them sometimes hum part of it when they die, and clicking any bell shows what you have heard."
 	},
 	Summary = "The Coral Sanctum"
 }
