@@ -1045,9 +1045,9 @@ to the next, so a new player always knows where to go and never has to look up a
   skill they cast costs no AP and needs no status or weapon (uniquecast). Twenty of the Unmade's normal monsters carry
   one each, and each of its bosses has one of its own.
 - The camps, every field and dungeon floor from Act 1 to the Unmade and Gloamhaven Manor are maps of our own, and so are the
-  Waystone maps and Labyrinth floors that copy them. The other act maps, the Memory Rifts and the other instances, are
-  clones of official maps with their own names, monsters and NPCs, so official content stays where it was. deploy/maps.py
-  builds all of them on the server and in the client.
+  five act instances and the Waystone maps and Labyrinth floors that copy an area. The other act maps, the Memory Rifts
+  and the other instances are clones of official maps with their own names, monsters and NPCs, so official content stays
+  where it was. deploy/maps.py builds all of them on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
 - Gravestones (#180, npc/custom/tombs.txt): a rare monster or field boss leaves a gravestone where it fell until it
   respawns, showing who killed it, when, and how long until it returns. For a cost in its own map's materials (Kafra
@@ -1103,13 +1103,18 @@ to the next, so a new player always knows where to go and never has to look up a
   They share one script (npc/custom/instances.txt), and each act brings its own map, monsters, boss and dialog: the
   Rotwood Depths under the Rotwood Den (Act 1), the Sphinx Vaults under a buried sphinx (Act 2), the Coral Depths
   under the reefs (Act 3), the Gallows Jail under Lanternhold's gallows (Act 4) and the Hoard Hollow, a dragon's cave
-  (Act 5). On every map the ward, relics, braziers and boss are all a short walk from the entrance.
-  Each one's entrance NPC stands in the act's camp and also opens the camp's Memory Rift. Each run draws one of four
+  (Act 5). Each map is our own, made around what the runs ask for (#306): room for a pack on every side
+  of the ward, for the last stand around the guide and for the boss, a road of about 70 steps to the boss's lair for
+  the escort, and at least two ways to everything. Each has a plan of its own: a ring around a lake with boardwalks
+  across it, a straight procession between two wings, an open cave of coral stacks, a round hall with four blocks of
+  cells, and a cave that climbs in three steps.
+  Each one's entrance NPC stands in the act's camp and also opens the camp's Memory Rift. Each run draws one of nine
   objectives: hold the act's ward against four waves, carry five guarded relics back to the entrance, light four
-  braziers in a given order, or kill the act's boss (the Rootmother,
-  Tomb Lord, Reef Horror, Head Jailer or Hoardmother, one per act). While a run is on, the mini-map marks the ward,
-  the relics still to dig, the next brazier to light or the boss's lair (talking to the guide sends the marks again
-  after a relog). Monster counts and the boss's HP grow with the party, and a wave comes at the ward a pack at a time
+  braziers in a given order, kill the act's boss (the Rootmother, Tomb Lord, Reef Horror, Head Jailer or Hoardmother, one
+  per act), close a rift, break three totems, hunt down three champions, hold out beside the guide for three minutes, or
+  escort the guide to the boss's lair. While a run is on, the mini-map marks the ward,
+  the relics still to dig, the next brazier to light, the totems, the champions, the boss's lair or, for a last stand or
+  an escort, the guide (talking to the guide sends the marks again after a relog). Monster counts and the boss's HP grow with the party, and a wave comes at the ward a pack at a time
   (three monsters for one player), so a player alone isn't swarmed. A clear brings out a chest where the run was won,
   and each player's share grows with the act (#79): Shard Dust (3-6 per act number) and Awakening Shards (one per
   act number), the act's Tempering Stone and a 50% chance at gear. Taking it sends the player back to camp. There's

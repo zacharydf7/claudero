@@ -345,8 +345,8 @@ each player, a daily bonus and a safe way out. Phase 0 turns instances.txt's F_D
 any mode can use. This part is built (phase 0): in instances.txt a run is defined by instance variables, its objective
 pool among them, each objective is a function the guide calls with an action, and the chest reads the run's tier and
 daily bonus key. The five act instances run on it unchanged. Phase 1 added placing objectives on any map: an NPC that a
-script duplicates at runtime doesn't belong to the instance, so each Waystone map has its own instance copy (as a1_deep
-copies bra_dun01) with the objective NPCs on it, moved to random cells with movenpc when a run starts.
+script duplicates at runtime doesn't belong to the instance, so each Waystone map has its own instance copy with the
+objective NPCs on it, moved to random cells with movenpc when a run starts.
 
 The framework:
 

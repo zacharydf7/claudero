@@ -45,8 +45,10 @@ ARCHIVES = {
     "act3-4.grf": re.compile(
         r"data/((a3_(cove|isle|lib|nest|wreck|(fild|root|dun)\d+)|a4_(shore|(fild|abbey|dun|fire)\d+))\.(gat|gnd|rsw)"
         r"|(texture|model)/act[34](dun)?/.+)"),
+    # Act 5, and the acts' instances with their minimaps
     "act5.grf": re.compile(
-        r"data/(a5_(forge|(fild|wyrm|ice|tem|dun)\d+)\.(gat|gnd|rsw)|(texture|model)/act5(dun)?/.+)"),
+        r"data/((a5_(forge|(fild|wyrm|ice|tem|dun)\d+)|a\d_deep)\.(gat|gnd|rsw)|texture/유저인터페이스/map/a\d_deep\.bmp"
+        r"|(texture|model)/(act5(dun)?|deep)/.+)"),
     # The lands after Act 5, and the Market Square. Their minimaps are here too, because patch.grf is nearly at its size
     # limit.
     "lands.grf": re.compile(

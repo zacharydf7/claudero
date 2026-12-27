@@ -50,40 +50,40 @@ Body:
     IdleTimeOut: 300
     Enter:
       Map: a1_deep
-      X: 122
-      Y: 127
+      X: 118
+      Y: 100
   - Id: 101
     Name: Gallows Jail
     TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: a4_deep
-      X: 139
-      Y: 136
+      X: 40
+      Y: 34
   - Id: 102
     Name: Sphinx Vaults
     TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: a2_deep
-      X: 110
-      Y: 82
+      X: 75
+      Y: 42
   - Id: 103
     Name: Coral Depths
     TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: a3_deep
-      X: 135
-      Y: 156
+      X: 44
+      Y: 88
   - Id: 104
     Name: Hoard Hollow
     TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: a5_deep
-      X: 119
-      Y: 113
+      X: 112
+      Y: 72
   # --- Waystone maps, written by deploy/waystones.py ---
   - Id: 110
     Name: "Waystone: Gallows Heath"

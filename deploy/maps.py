@@ -14,11 +14,11 @@ The camps (a1_camp to a6_camp), the Market Square (market), Gloamhaven Manor (a1
 Greenwood Road (a1_fild01) to the Hall of the Slain (a5_dun04), Emberfall (a1_ember01 to a1_ember03), the Glassfall
 (a2_glass01, a2_glass02 and a2_sealed), the Tidefall (a3_tide01, a3_tide02 and a3_shrine), Soulfall (a4_soul01 to
 a4_crypt02), Skyfall (a5_isles, a5_coil, a5_rime, a5_vault01 and a5_vault02), the Forge's Heart (a5_works, a5_beds and
-a5_heart) and the Unmade (a6_roots, a6_vale1, a6_vale2, a6_ground, a6_draft and a6_gnawed) are maps of our own, built
-from official tiles and models. Their textures and changed models are in the hubs, market, manor, fields, act1dun, act2
-to act5dun, ember, glass, tide, soul, sky, forge and unmade folders of texture/ and model/. All but the manor take only
-their music, unless they have a track, and their sky, unless SKIES gives them another, from the map they're listed as a
-copy of.
+a5_heart), the Unmade (a6_roots, a6_vale1, a6_vale2, a6_ground, a6_draft and a6_gnawed) and the acts' instances (a1_deep
+to a5_deep) are maps of our own, built from official tiles and models. Their textures and changed models are in the
+hubs, market, manor, fields, act1dun, act2 to act5dun, ember, glass, tide, soul, sky, forge, unmade and deep folders of
+texture/ and model/. All but the manor take only their music, unless they have a track, and their sky, unless SKIES
+gives them another, from the map they're listed as a copy of.
 The minimap of the official 1@gl_prq, which the client has none for, is drawn from its ground's textures.
 """
 import struct
@@ -192,9 +192,9 @@ CLONES = [
     ("xm_toy02", "xmas_dun02", "Toy Factory F2", None),
     # The Market Square (npc/custom/market.txt): a trading quay of shops and players' stalls (#153).
     ("market", "mora", "Market Square", None),
-    # The acts' repeatable instances (npc/custom/instances.txt): flooded caverns under the Rotwood Den, vaults under a
-    # sphinx, a coral sea cave, the prison under Lanternhold's gallows, and a dragon's hoard cave. In all five, the
-    # objectives are a short walk from the entrance.
+    # The acts' repeatable instances (npc/custom/instances.txt), on ground of our own made around their objectives: a
+    # ring around a flooded mine's lake, a straight procession with a wing on each side, an open cave of coral stacks, a
+    # round prison with four blocks, and a dragon's cave that climbs in three steps.
     ("a1_deep", "bra_dun01", "Rotwood Depths", "evermore_a1_rotwood_den"),  # the Rotwood Den's
     ("a2_deep", "2@cata", "Sphinx Vaults", None),
     ("a3_deep", "mal_dun01", "Coral Depths", None),
