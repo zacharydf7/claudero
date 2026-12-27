@@ -317,6 +317,19 @@ test("ownEffects_ShouldRefineTheAmountsItsBonusesRaise_WhenGivenARefinedUnique",
   assert.deepEqual(ownEffects(data, item, 0)[0].parts, ["Mammonite damage +80%"]);
 });
 
+test("ownEffects_ShouldRefineOnlyTheItemsOwnBonus_WhenAKillEffectGivesTheSameAmount", () => {
+  const laurel = ownEffects(DATA, REAL.item.get(61208)!, 210, 12).map(effectText);
+  assert.deepEqual(laurel, ["All stats +11", "Experience from monsters +21%", "Kills have a 10% chance to give "
+    + "Ascendance for 10 seconds: ATK +10%, MATK +10%, ASPD +10% and cast time -10%"]);
+});
+
+test("ownEffects_ShouldRefineWhatEachChargeGives_WhenGivenAUniqueThatBuildsCharges", () => {
+  const line = (id: number, scale: number, refine: number) =>
+    ownEffects(DATA, REAL.item.get(id)!, scale, refine).map(effectText).find((text) => /charge|each stack/.test(text));
+  assert.equal(line(61015, 210, 12), "Each kill gives a Bloodied charge for 8 seconds, up to 3: Critical +21 per charge");
+  assert.equal(line(61508, 225, 15), "At +15: each stack also adds Soul Expansion damage +5%");
+});
+
 const text = (effects: GearEffect[]) => effects.map((effect) => `${effect.on ? "" : "not yet: "}${effectText(effect)}`);
 
 test("ownEffects_ShouldIncludeWhatItsBaseItemGives_WhenGivenAUnique", () => {

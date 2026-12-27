@@ -63,6 +63,9 @@ export interface CraftingData {
      * that it raises (script_refine_scaled), none of which a bonus it doesn't raise also gives. */
     options: number[];
     amounts: Record<string, number[]>;
+    /** By item ID, the amounts of its own bonuses that refining raises but that something else, such as a kill effect's
+     * buff, gives too. */
+    shared: Record<string, number[]>;
   };
   /** What moving a bonus into gear that rolls its own costs: this many first locks' zeny, and this much Shard Dust for
    * each of its tiers (F_FusePrice, F_FuseDust). */
@@ -341,12 +344,15 @@ function changeAmounts(text: string, change: (amount: number) => [amount: number
 /**
  * An item's own effects: every bonus line of its description. On an item whose refine scales its bonuses by `scale`
  * percent, each amount its script's bonuses give that refining raises (data.refine.amounts) comes with its refined
- * value, except its set's, which keep theirs. A bonus for each refine level, base level or base stat comes as what it
- * gives `wearer` at +`refine`, which for a card is the refine of the gear it's in. Amounts only words give ("Immune"),
- * amounts worked out as you play, and kill effects' buffs, which refining doesn't raise, stay as written.
+ * value, except its set's, which keep theirs. One that something else gives too (data.refine.shared) is raised only in
+ * a line that's nothing but bonuses. A bonus for each refine level, base level or base stat comes as what it gives
+ * `wearer` at +`refine`, which for a card is the refine of the gear it's in. Amounts only words give ("Immune") and
+ * kill effects' buffs, which refining doesn't raise, stay as written. So do amounts worked out as you play, except
+ * what each charge gives, though refining raises most of them.
  */
 export function ownEffects(data: CraftingData, item: DbItem, scale: number, refine = 0, wearer = NOBODY): GearEffect[] {
-  const raised = scale ? data.refine.amounts[originalOf(data, item.id)] ?? [] : [];
+  const [own, shared] = [data.refine.amounts, data.refine.shared]
+    .map((amounts) => scale ? amounts[originalOf(data, item.id)] ?? [] : []);
   const judge = (name: string) => ({ name, times: condition(name, item, refine, wearer) });
   return effectLines(item).map(({ when, text }) => {
     const [, first, rest] = /^(.+?): (.*)$/.exec(text) ?? [];
@@ -356,6 +362,7 @@ export function ownEffects(data: CraftingData, item: DbItem, scale: number, refi
     const body = [...conditions.filter((one) => !known.includes(one)).map(({ name }) => name), inline ? rest : text]
       .join(": ");
     const on = known.every(({ times }) => times);
+    const raised = plainBonuses(body) ? [...own, ...shared] : own;
     // An amount with a limit, such as "ATK +3 (up to +15 Refine Level)", or without a sign, such as "Increases damage
     // by 3%", stays as written, with its condition.
     const each = on && !/up to/i.test(body) && body.search(AMOUNT) >= 0
@@ -382,6 +389,14 @@ export const effectText = ({ when, parts }: GearEffect) => when + parts.map((par
 /** One bonus of a list such as "ATK +10%, ASPD +15%": a name with nothing that makes it conditional, and an amount. */
 const PLAIN_BONUS = /^([^:%\d]+) ([+-]\d+)(%?)$/;
 
+/** The bonuses of a text that's nothing but bonuses, each as PLAIN_BONUS matches it; undefined for any other text. */
+function plainBonuses(text: string) {
+  const bonuses = text.replace(/^(?:Tier bonus|\w+ focus): | more$|\.$/g, "")
+    .replace(/([A-Z]{3,4}) and ([A-Z]\w+)( [+-]\d+%?)/g, "$1$3, $2$3")  // "LUK and Critical +5"
+    .split(/, |(?<=\d%?) and /).map((part) => PLAIN_BONUS.exec(part));
+  return bonuses.every((bonus) => bonus !== null) ? bonuses : undefined;
+}
+
 /** What several effects, each with where it's from, add up to: the same bonuses summed, in the order they first come,
  * and the effects that can't be, such as chances, as they are. Effects that don't count now are left out, and one that
  * several pieces of a set give counts once. */
@@ -393,10 +408,8 @@ export function gearTotals(effects: [string, GearEffect][]) {
     const text = effectText(effect);
     if (!effect.on || sets.has(text)) continue;
     if (/pieces/.test(effect.when)) sets.add(text);
-    const bonuses = effectText({ ...effect, when: "" }).replace(/^(?:Tier bonus|\w+ focus): | more$|\.$/g, "")
-      .replace(/([A-Z]{3,4}) and ([A-Z]\w+)( [+-]\d+%?)/g, "$1$3, $2$3")  // "LUK and Critical +5"
-      .split(/, |(?<=\d%?) and /).map((part) => PLAIN_BONUS.exec(part));
-    if (bonuses.every((bonus) => bonus !== null)) {
+    const bonuses = plainBonuses(effectText({ ...effect, when: "" }));
+    if (bonuses) {
       for (const [, name, amount, unit] of bonuses) {
         const key = `${name.replace(/^Max(?=[HS]P$)/, "Max ")} |${unit}`;  // the rolled bonuses say MaxHP
         sums.set(key, (sums.get(key) ?? 0) + Number(amount));

@@ -319,9 +319,9 @@ def script_numbers():
 def refine_scaling(scales):
     """The rolled options whose amount refining raises (their script's getrandomoptinfo amount scales, or a script
     adds them up with F_EquippedBonus, which scales the same), and for each item in the ID ranges `scales`, the amounts
-    its script's bonuses give, outright or for each refine level, that refining or its rank raises, leaving out any that
-    a bonus they don't raise, or the code scripts run for the item (script_numbers), also gives. A set piece's bonuses
-    after its norefinescale are the set's."""
+    its script's bonuses give, outright or for each refine level or charge, that refining or its rank raises, in two
+    parts: those nothing else gives, and those that a bonus they don't raise, or the code scripts run for the item
+    (script_numbers), also gives. A set piece's bonuses after its norefinescale are the set's."""
     scaled = refine_scaled_types()
     scripted = script_numbers()
     options = []
@@ -331,23 +331,27 @@ def refine_scaling(scales):
     loot = (CUSTOM / 'loot.txt').read_text(encoding='utf-8')
     options += [int(n) for n in re.findall(r'callfunc\("F_EquippedBonus", (\d+)\)', loot)]
     items, _ = hunt_build.item_table()
-    uniques = {}
+    uniques, shared = {}, {}
     for item_id, item in sorted(items.items()):
         if not any(low <= item_id <= high for low, high in scales) or not item.get('Script'):
             continue
         amounts, others = set(), set(scripted.get(item_id, ()))
         for m in SCALED.finditer(item['Script'].split('norefinescale;')[0]):
-            amount = re.sub(r'^(-?)(?:(\d+)\*)?getrefine\(\)$', lambda each: each[1] + (each[2] or '1'),
-                            scaled_amount(m, scaled) or '')
+            amount = re.sub(r'^(-?)(?:(\d+)\*)?(?:getrefine\(\)|@charge\d+)$',
+                            lambda each: each[1] + (each[2] or '1'), scaled_amount(m, scaled) or '')
             if re.fullmatch(r'-?\d+', amount):
                 kind = album_bonuses.KIND.get((m[2], bool(m[1])))
                 amounts.add(abs(int(amount)) // (kind[3] if kind else 1))
             else:
-                others.update(abs(int(n)) for n in NUMBER.findall(m[3]))
+                # A cooldown is in milliseconds, but its description gives seconds.
+                unit = 1000 if m[2] == 'bSkillCooldown' else 1
+                others.update(abs(int(n)) // unit for n in NUMBER.findall(m[3]))
         amounts.update(SCRIPT_SCALED.get(item_id, ()))
         if amounts - others:
             uniques[str(item_id)] = sorted(amounts - others)
-    return sorted(set(options)), uniques
+        if amounts & others:
+            shared[str(item_id)] = sorted(amounts & others)
+    return sorted(set(options)), uniques, shared
 
 
 def render():
@@ -360,7 +364,7 @@ def render():
     shards = array(artificer, '@shards')
     scales = id_ranges((CUSTOM / 'bonuses.txt').read_text(encoding='utf-8'), 'F_RefineScales', r'\.@id')
     sets = id_ranges((CUSTOM / 'bonuses.txt').read_text(encoding='utf-8'), 'F_RankBonus', r'\.@id')
-    scaled_options, scaled_amounts = refine_scaling(scales + sets)
+    scaled_options, scaled_amounts, shared_amounts = refine_scaling(scales + sets)
     lines, skill_options_of = skill_jobs()
     data = {
         'materials': {'shards': shards, 'dust': int(re.search(r'\.Dust = (\d+);', salvager)[1]),
@@ -389,6 +393,7 @@ def render():
         'refine': {'chance': array(refiner, 'Chance'), 'stoneTier': array(refiner, 'StoneTier'),
                    'stoneCount': array(refiner, 'StoneCount'), 'bonus': refine_bonuses(),
                    'scales': scales, 'options': scaled_options, 'amounts': scaled_amounts,
+                   'shared': shared_amounts,
                    'pity': int(re.search(r'\.Pity = (\d+);', refiner)[1]),
                    'bandTier': int(re.search(r'\.BandTier = (\d+);', refiner)[1]),
                    'stoneLevel': array(refiner, 'StoneLevel'),

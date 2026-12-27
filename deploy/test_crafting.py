@@ -114,8 +114,13 @@ class CraftingTests(unittest.TestCase):
         # Both of the Apothecary's Bandolier's +100% potion bonuses scale.
         self.assertIn(100, refine['amounts']['61200'])
         # The Flowstep Treads' kill effect gives ASPD +10%, FLEE +30 and cast time -15% as a bonus_script, which
-        # refining doesn't raise, so 10 is left out though its item script's FLEE +10 scales.
+        # refining doesn't raise, so the item script's FLEE +10, which it does, is listed apart.
         self.assertNotIn(10, refine['amounts']['61201'])
+        self.assertEqual(refine['shared']['61201'], [10])
+        # The Cutthroat's Cutter's charges are in its item script, so what each gives scales.
+        self.assertEqual(refine['amounts']['61015'], [10])
+        # The Carrotpatch Cloak's cooldown of -3 seconds doesn't scale, and its Max HP +3% does.
+        self.assertEqual(refine['shared']['61564'], [3])
         # The Forager's Harness's Weight limit +500 is bAddMaxWeight,5000, listed as the description shows it.
         self.assertEqual(refine['amounts']['61501'], [500])
         # The Bondkeeper's Locket's Bond amounts scale too (SCRIPT_SCALED).
