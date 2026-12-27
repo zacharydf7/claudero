@@ -19,7 +19,7 @@ A hit makes you stand up again, but it still counts if you sat down in time.
 ## The monsters
 
 - **Canyon Brutes** walk the desert in the northwest, the southwest and the northeast. Their hits can stun.
-- **Dune Runners** run along the outside of the walls, and south of them.
+- **Dune Runners** run along the outside of the walls, and in the desert north and south of them.
 - **Burial Dolls** are all around the avenue. They cast Soul Strike, and their hits can blind.
 - **Tomb Chargers** stand at the back of the court.
 

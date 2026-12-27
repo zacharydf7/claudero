@@ -7,7 +7,7 @@ from stars.build import act_areas, walk_steps
 
 CUSTOM = Path(__file__).resolve().parents[1] / 'npc/custom'
 SCRIPTS = '\n'.join(path.read_text(encoding='utf-8') for path in sorted(CUSTOM.rglob('*.txt')))
-OURS = r'a1_(?:fild|dun)0\d|a1_den|a2_fild0[1-5]'
+OURS = r'a1_(?:fild|dun)0\d|a1_den|a2_fild0[1-8]'
 WAYPOINTS = {name: waypoint for name, _, _, waypoint in act_areas() if re.fullmatch(OURS, name)}
 NOWHERE = {(0, 0), (1, 1)}    # anywhere on the map, and where scripts keep the NPCs they move into place
 LONGEST_WALK = 14  # what a monster walks around a corner (OFFICIAL_WALKPATH, src/map/unit.cpp)
@@ -33,7 +33,7 @@ class FieldsTests(unittest.TestCase):
     """These fields and dungeons stand on maps of our own, so nothing official vouches for their cells."""
 
     def test_field_spots_should_be_reachable_when_players_start_at_the_waypoint(self):
-        self.assertEqual(len(WAYPOINTS), 19)
+        self.assertEqual(len(WAYPOINTS), 22)
         for name, waypoint in WAYPOINTS.items():
             with self.subTest(name):
                 steps = walk_steps(name, waypoint)

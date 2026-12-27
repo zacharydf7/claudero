@@ -1043,7 +1043,7 @@ to the next, so a new player always knows where to go and never has to look up a
   the calculator picks for it, and most tie a second fourth-class skill to that one, which nothing in Tier 5 or 6 does. A
   skill they cast costs no AP and needs no status or weapon (uniquecast). Twenty of the Unmade's normal monsters carry
   one each, and each of its bosses has one of its own.
-- Every act map but the camps, Act 1's nine fields, the Rotwood Den, the Moonlit Hollows, Act 2's first five fields and
+- Every act map but the camps, Act 1's nine fields, the Rotwood Den, the Moonlit Hollows, Act 2's eight fields and
   Gloamhaven Manor is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client. Emberfall
   Road and Hollow, and Glassrain Flats and Glasstorm Wastes, still stand on the official ground that Greenwood Road,
@@ -1305,9 +1305,10 @@ to the next, so a new player always knows where to go and never has to look up a
 - Act 2 is a desert for levels 33 to 56. Once a character has beaten the Moonlit Lady, the Caravan Masters travel
   between Hunter's Rest and Dunewatch, a camp with every service Hunter's Rest has. The road leads from Sunscorch
   Flats through Chittering Canyon and the Windswept Wastes to the Valley of Kings and down the Sun King's Descent, with
-  the Embalmer's Crypt, the Burrow and the Mirage Oasis to the sides. Its first five fields are maps of our own and the
-  rest are clones of less familiar ones, so the act feels new. The Sheriff's quests send players after the act's four bosses, each with a unique of its own: the
-  Embalmer for a skill point, the Hive Regent for a unique, Old Sawtooth for a set item, and the Sun King.
+  the Embalmer's Crypt, the Burrow and the Mirage Oasis to the sides. Its eight fields are maps of our own and the
+  rest are clones of less familiar ones, so the act feels new. The Sheriff's quests send players after the act's four
+  bosses, each with a unique of its own: the Embalmer for a skill point, the Hive Regent for a unique, Old Sawtooth for
+  a set item, and the Sun King.
 - Act 2's side quests (npc/custom/act2_side.txt) follow Act 1's, harder and better paid: grit and hair for the Well
   Digger (potions and wings), hides for the Tanner (gear with bonuses), a daily bounty on five Act 2
   elites from Dunewatch's own Bounty Board, three waves and the Oasis Lurker at the Mirage Oasis (Turmoil and Radiant

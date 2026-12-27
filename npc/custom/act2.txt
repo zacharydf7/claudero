@@ -1,7 +1,7 @@
 //===== Act 2 ================================================
 //= The second act, a desert, for about levels 33 to 56. The Caravan Masters in both camps travel between Hunter's Rest
 //= and Dunewatch, the Act 2 camp, once the character has beaten the Moonlit Lady. The camp, which has every
-//= service Hunter's Rest has, and the first five fields are maps of our own. The rest are clones of official ones
+//= service Hunter's Rest has, and the eight fields are maps of our own. The rest are clones of official ones
 //= (deploy/maps.py).
 //=
 //= Dunewatch > Sunscorch Flats > Chittering Canyon > Windswept Wastes > Valley of Kings > Sun King's Descent F1 to F3 >
@@ -318,15 +318,16 @@ a2_fild05,150,100,5,5	boss_monster	Tomb Champion	31239,1,600000
 a2_fild05,120,30,5,5	boss_monster	Pharaoh's Shade	31241,1,1350000,450000
 
 // The Kings' Road (42-50, #221), the desert around a walled court, and what the court's statues want is in
-// kings_road.txt. Outside the wall there are beasts: Canyon Brutes, which stun, in the northwest,
-// the southwest and the northeast, and Dune Runners, which peck with fire, along the wall and south of it. Inside are the
-// dead: Burial Dolls, which cast Soul Strike and blind, around the avenue, and Tomb Chargers, which strike with darkness
-// and put their prey to sleep, behind it.
+// kings_road.txt. Outside the wall there are beasts: Canyon Brutes, which stun, in the northwest, the southwest and the
+// northeast, and Dune Runners, which peck with fire, along the wall and north and south of it. Inside are the dead:
+// Burial Dolls, which cast Soul Strike and blind, around the avenue, and Tomb Chargers, which strike with darkness and
+// put their prey to sleep, behind it.
 a2_fild08,75,320,40,38	monster	Canyon Brute	31197,16,7000,15000
 a2_fild08,60,228,30,27	monster	Canyon Brute	31197,12,7000,15000
 a2_fild08,345,327,30,30	monster	Canyon Brute	31197,14,7000,15000
-a2_fild08,127,215,18,60	monster	Dune Runner	31211,10,5000,10000
-a2_fild08,284,215,18,60	monster	Dune Runner	31211,10,5000,10000
+a2_fild08,140,215,26,60	monster	Dune Runner	31211,16,5000,10000
+a2_fild08,272,215,26,60	monster	Dune Runner	31211,16,5000,10000
+a2_fild08,220,332,80,14	monster	Dune Runner	31211,16,5000,10000
 a2_fild08,205,130,60,20	monster	Dune Runner	31211,14,5000,10000
 a2_fild08,205,190,30,24	monster	Burial Doll	31233,24,5000,10000
 a2_fild08,205,245,34,12	monster	Tomb Charger	31236,12,15000,30000
