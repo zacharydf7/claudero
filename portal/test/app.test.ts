@@ -3,13 +3,14 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import type { ActQuest, ActsData } from "../src/acts.ts";
+import { type ActQuest, type ActsData, loadActs } from "../src/acts.ts";
 import type { AdventureData } from "../src/adventures.ts";
 import type { EventsData } from "../src/events.ts";
 import { createApp } from "../src/app.ts";
 import { FailedLoginLimiter, md5Hex } from "../src/auth.ts";
 import { loadBonuses } from "../src/bonuses.ts";
-import { indexDatabase } from "../src/database.ts";
+import { indexDatabase, loadDatabase } from "../src/database.ts";
+import { loadBuildGuides } from "../src/buildGuides.ts";
 import { parseGuide } from "../src/guides.ts";
 import { parseWiki } from "../src/wiki.ts";
 import type { ItemUses } from "../src/items.ts";
@@ -259,6 +260,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
       parseGuide("sun-coins", "# Sun Coins\n\nOld money."), parseGuide("training", "# Training\n\nWood.")],
     wiki: [parseWiki("camp", "# The camp\nUpdated: 2026-12-24\nKind: gear\n\nWhere we meet.\n\n## The fire\n\nIt's >!warm!<.",
       {})],
+    builds: loadBuildGuides(),
     serverName: "TestRO",
     secret: "x".repeat(32),
     publicOrigin: ORIGIN,
@@ -3323,6 +3325,47 @@ test("wiki_ShouldShowWhatTheGameKnows_WhenAMapHasNoWalkthrough", async () => {
   const { get } = withMapPages();
   const body = await (await get("/wiki/poring-kings-feast")).text();
   assert.match(body, /no walkthrough for this place yet[\s\S]*href="\/database\/monsters\/1063"/);
+});
+
+test("builds_ShouldListOnlyTheGuidesThatFit_WhenGivenAClassStageStyleOrSearch", async () => {
+  const { get } = setup();
+  const shown = async (query: string) => (await (await get(`/guide/builds${query}`)).text())
+    .includes('href="/guide/builds/point-blank-gunslinger"');
+  for (const query of ["", "?class=24&stage=endgame&style=ranged", "?q=desperado", "?stage=nonsense"]) {
+    assert.ok(await shown(query), query);
+  }
+  for (const query of ["?class=7", "?style=caster", "?q=storm+gust"]) assert.ok(!await shown(query), query);
+});
+
+/** The portal with the whole database, which the guides' gear, monsters and maps come from. */
+const withBuildPages = () =>
+  setup(undefined, undefined, undefined, { database: loadDatabase(), acts: loadActs() });
+
+test("build_ShouldShowTheStageAskedForOrTheFirst_WhenGivenAStage", async () => {
+  const { get } = withBuildPages();
+  const text = async (query: string) => (await get(`/guide/builds/point-blank-gunslinger${query}`)).text();
+  assert.match(await text(""), /<h2 id="stage">Beginner: Act 1<\/h2>/);
+  assert.match(await text("?stage=endgame"), /<h2 id="stage">Endgame: Emberfall and later<\/h2>/);
+});
+
+test("build_ShouldReturnNotFound_WhenGivenAnUnknownName", async () => {
+  const { get } = setup();
+  assert.equal((await get("/guide/builds/no-such-build")).status, 404);
+});
+
+test("database_ShouldLinkTheBuildsThatUseIt_WhenAnItemMonsterOrMapIsInAGuide", async () => {
+  const { get } = withBuildPages();
+  const linked = async (path: string) => (await (await get(`/database/${path}`)).text())
+    .includes('href="/guide/builds/point-blank-gunslinger"');
+  for (const path of ["items/63793", "monsters/31106", "maps/a1_fild04"]) assert.ok(await linked(path), path);
+  for (const path of ["items/61547", "monsters/1002"]) assert.ok(!await linked(path), path);
+});
+
+test("caps_ShouldShowTheLimitOfEachBonus_WhenCalled", async () => {
+  const { get } = setup();
+  const body = await (await get("/guide/caps")).text();
+  assert.match(body, /<td>ATK %<\/td><td>40%<\/td>/);
+  assert.match(body, /<strong>ASPD:<\/strong> 195/);
 });
 
 test("wiki_ShouldReturnNotFound_WhenGivenAnUnknownName", async () => {

@@ -12,6 +12,7 @@ import { loadActs } from "./acts.ts";
 import { loadEvents } from "./events.ts";
 import { loadObtainable } from "./obtainable.ts";
 import { loadBonuses } from "./bonuses.ts";
+import { loadBuildGuides } from "./buildGuides.ts";
 import { loadCrafting } from "./crafting.ts";
 import { loadGarden } from "./garden.ts";
 import { loadJournal } from "./journal.ts";
@@ -70,6 +71,7 @@ const app = createApp({
   runs: loadRuns(),
   guides: loadGuides(),
   wiki: loadWiki(garden, database, journal.bestiary, uniques, obtainable),
+  builds: loadBuildGuides(),
   serverName: process.env.SERVER_NAME || "EvermoreRO",
   secret,
   publicOrigin: process.env.PUBLIC_ORIGIN || undefined,

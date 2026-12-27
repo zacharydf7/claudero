@@ -1071,9 +1071,11 @@ function ventureCard(venture: Venture, record: VentureRecord | undefined, signed
   </div>`;
 }
 
-/** The Guide page: every guide, with its summary. */
+/** The Guide page: the builds, then every guide, with its summary. */
 export function guideIndexPage(guides: Guide[]) {
-  return html`${guides.map((guide) => html`<a class="card character" href="/guide/${guide.slug}"><h2>${guide.title}</h2>
+  return html`<a class="card character" href="/guide/builds"><h2>Builds</h2>
+    <p class="muted">Complete plans for one way to play a class: stats, skills, gear, and where to level and farm.</p></a>
+  ${guides.map((guide) => html`<a class="card character" href="/guide/${guide.slug}"><h2>${guide.title}</h2>
     <p class="muted">${raw(guide.summary)}</p></a>`)}`;
 }
 

@@ -10,6 +10,8 @@ import {
 } from "./accountViews.ts";
 import { albumCardId, albumCards, albumCopies, albumRequest, cardRank, sparesTaken } from "./album.ts";
 import type { BonusData } from "./bonuses.ts";
+import { type BuildGuide, buildMentions, pickBuilds, STAGES, type StageKey, type Style, STYLES } from "./buildGuides.ts";
+import { type BuildData, buildPage, buildsPage, capsPage, withBuilds } from "./buildGuideViews.ts";
 import { bonusesPage } from "./bonusesViews.ts";
 import { buildCheckPage } from "./buildViews.ts";
 import { buildCheck } from "./calc/check.ts";
@@ -135,6 +137,8 @@ export interface AppOptions {
   guides: Guide[];
   /** The Wiki's pages, from src/wiki. */
   wiki: WikiPage[];
+  /** The build guides, from src/builds. */
+  builds: BuildGuide[];
   serverName: string;
   /** Signs the session cookie. */
   secret: string;
@@ -182,7 +186,7 @@ const SAVING_SECONDS = 5;
 export function createApp(options: AppOptions): Hono<Env> {
   const {
     store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, garden, acts,
-    events, obtainable, crafting, bonuses, skills, looks, relics, atlas, uniques, runs, guides, wiki, serverName, secret,
+    events, obtainable, crafting, bonuses, skills, looks, relics, atlas, uniques, runs, guides, wiki, builds, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const originals = new Map(crafting.originals);
@@ -295,8 +299,9 @@ export function createApp(options: AppOptions): Hono<Env> {
       && database.item.get(copy)?.name === item.name).map(([copy]) => copy);
     const holdings = account ? await store.itemHoldings(account.accountId, [item.id, ...copyIds]) : null;
     const found = hunt.items.find((entry) => entry.id === item.id);
-    return page(c, item.name, withMentions(itemPage(database, itemUses, item, found, holdings,
-      obtainable.seen("items", item.id, now())), wikiIndex, `/database/items/${item.id}`));
+    const href = `/database/items/${item.id}`;
+    return page(c, item.name, withBuilds(withMentions(itemPage(database, itemUses, item, found, holdings,
+      obtainable.seen("items", item.id, now())), wikiIndex, href), builtWith.get(href)));
   });
 
   const wholeNumber = (value: unknown) => (typeof value === "string" && /^\d+$/.test(value) ? Number(value) : null);
@@ -332,17 +337,19 @@ export function createApp(options: AppOptions): Hono<Env> {
     const monster = database.monster.get(Number(c.req.param("id")));
     if (!monster) return page(c, "Not found", messagePage("Not found", "There's no monster with that ID."), 404);
     const account = c.get("account");
-    return page(c, monster.name, withMentions(monsterPage(database, monster,
+    const href = `/database/monsters/${monster.id}`;
+    return page(c, monster.name, withBuilds(withMentions(monsterPage(database, monster,
       account ? await accountMonster(c, account.accountId, monster) : null,
       obtainable.seen("monsters", monster.id, now()), await slowSpawns((spawn) => spawn.mob === monster.id)),
-      wikiIndex, `/database/monsters/${monster.id}`));
+      wikiIndex, href), builtWith.get(href)));
   });
 
   app.get("/database/maps/:map", async (c) => {
     const place = database.place.get(c.req.param("map"));
     if (!place) return page(c, "Not found", messagePage("Not found", "No monsters spawn on a map by that name."), 404);
-    return page(c, place.name, withMentions(mapPage(database, place, await slowSpawns((spawn) => spawn.map === place.map)),
-      wikiIndex, `/database/maps/${place.map}`));
+    const href = `/database/maps/${place.map}`;
+    return page(c, place.name, withBuilds(withMentions(mapPage(database, place,
+      await slowSpawns((spawn) => spawn.map === place.map)), wikiIndex, href), builtWith.get(href)));
   });
 
   app.get("/adventures", async (c) => {
@@ -367,6 +374,25 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   // Paragon is Ascendancy to players since #184; old links still land.
   app.get("/guide/paragon", (c) => c.redirect("/guide/ascendancy", 301));
+
+  const builtWith = buildMentions(builds, database, skills);
+  // The game's data for the calculator loads with the first page that needs it.
+  const buildData = (): BuildData => ({ game: Game.load(), database, skills, crafting, itemUses,
+    hiddenMonster: (id) => obtainable.isHidden("monsters", id) });
+  const known = <T extends string>(names: Record<T, unknown>, value = "") =>
+    Object.hasOwn(names, value) ? value as T : null;
+  app.get("/guide/builds", (c) => {
+    const pick = { classId: wholeNumber(c.req.query("class")), stage: known<StageKey>(STAGES, c.req.query("stage")),
+      style: known<Style>(STYLES, c.req.query("style")), search: (c.req.query("q") ?? "").trim().slice(0, 60) };
+    return page(c, "Builds", buildsPage(builds, pick, pickBuilds(builds, pick, database, skills)));
+  });
+  app.get("/guide/builds/:slug", (c) => {
+    const guide = builds.find(({ slug }) => slug === c.req.param("slug"));
+    if (!guide) return page(c, "Not found", messagePage("Not found", "There's no build by that name."), 404);
+    return page(c, guide.name, buildPage(guide, known<StageKey>(STAGES, c.req.query("stage")), buildData()));
+  });
+  app.get("/guide/caps", (c) => page(c, "Limits", capsPage(buildData())));
+
   app.get("/guide/:slug", async (c) => {
     const guide = (await openGuides(c)).find((g) => g.slug === c.req.param("slug"));
     if (!guide) return page(c, "Not found", messagePage("Not found", "There's no guide by that name."), 404);

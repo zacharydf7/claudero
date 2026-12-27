@@ -289,6 +289,11 @@ function rangedSkill(status: Status, name: string, range: number): boolean {
   return range >= 4;
 }
 
+/** Whether an attack counts as ranged: a player's skill at a level, or without one, the weapon's plain attacks. */
+export function attackIsRanged(game: Game, status: Status, skill?: string, level = 1): boolean {
+  return skill ? rangedSkill(status, skill, Math.abs(atLevel(game.skill(skill).range, level, 1))) : status.ranged;
+}
+
 /** The Warg attacks bLongAtkRate doesn't raise. */
 const WUG_ATTACKS = new Set(["RA_WUGBITE", "RA_WUGSTRIKE"]);
 
@@ -338,7 +343,7 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
   const context: SkillContext = { level, status, target, sc };
   const canCrit = !skill || flags.has("Critical") && (skill.crits?.(context) ?? true) || furious(status, skill.name);
   const crit = canCrit ? (forceCritical ?? false) : false;
-  const ranged = skill ? rangedSkill(status, skill.name, Math.abs(atLevel(data?.range, level, 1))) : status.ranged;
+  const ranged = attackIsRanged(game, status, skill?.name, level);
   // Ammo and the bonuses it gives only count for a skill that uses it up, whatever weapon is worn.
   const arrows = skill ? Boolean(data?.ammo) : status.ranged;
   // Phantasmic Arrow counts the arrow's ATK without using one up (is_skill_using_arrow).

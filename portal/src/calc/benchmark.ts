@@ -2,7 +2,7 @@
 // class in every band, and the power numbers the band's window checks: DPS and seconds to kill against the ordinary
 // monsters of the band's maps, and EHP against their attacks.
 
-import { atLevel, type Game, type ItemData, type MonsterData } from "./game.ts";
+import { atLevel, type Game, type ItemData, type MonsterData, type SkillData as GameSkill } from "./game.ts";
 import { expectedDamage, lastsFor, type SkillModel, targetOf, type Target } from "./battle.ts";
 import { STATE_ENDS, withSelfBuffs } from "./buffs.ts";
 import { LAYERS, layerValues, type LayerTarget } from "./layers.ts";
@@ -231,6 +231,11 @@ export function attackSkills(game: Game, job: string): Array<{ skill: SkillModel
     .map(([name, level]) => ({ skill: SKILLS[name], level }));
 }
 
+/** A skill's after-cast delay in ms, after gear and Bragi. */
+export const skillDelay = ({ name, delay }: GameSkill, level: number, { bonuses, build }: Status) =>
+  Math.max(0, atLevel(delay, level, 0) + bonuses.get("bSkillDelay", name)) *
+    Math.max(0, 1 + (bonuses.get("bDelayrate") - 3 * (build.buffs?.SC_POEMBRAGI ?? 0)) / 100);
+
 /** Milliseconds between casts: cast time after DEX and INT, then the longest of after-cast delay, cooldown and motion. */
 export function castCycle(game: Game, status: Status, skill: SkillModel | undefined, level: number): number {
   if (!skill) return status.attackDelay;
@@ -249,8 +254,7 @@ export function castCycle(game: Game, status: Status, skill: SkillModel | undefi
       2 * bragi) / 100) * (buffs.SC_IZAYOI ? 0.5 : 1) * (1 - fairy / 100);
   const fixed = buffs.SC_IZAYOI ? 0 : Math.max(0, atLevel(data.fixedCast, level, 0) + b.get("bSkillFixedCast", skill.name)) *
     Math.max(0, 1 + b.get("bFixedCastrate") / 100);
-  const delay = Math.max(0, atLevel(data.delay, level, 0) + b.get("bSkillDelay", skill.name)) *
-    Math.max(0, 1 + (b.get("bDelayrate") - 3 * bragi) / 100);
+  const delay = skillDelay(data, level, status);
   const cooldown = Math.max(0, atLevel(data.cooldown, level, 0) + b.get("bSkillCooldown", skill.name));
   // Tenfold Fury's Unbound Spirit (bUnboundSpirit) takes Throw Spirit Sphere's whole cast time away.
   const cast = skill.name === "MO_FINGEROFFENSIVE" && b.get("bUnboundSpirit") ? 0 : variable + fixed;

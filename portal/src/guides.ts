@@ -36,7 +36,7 @@ const escape = (text: string) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
 /** **bold**, `code`, [text](link) and >!spoiler!< in escaped text. */
-function inline(text: string) {
+export function inline(text: string) {
   return escape(text.replace(/\s*\n\s*/g, " "))
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/`([^`]+)`/g, "<code>$1</code>")

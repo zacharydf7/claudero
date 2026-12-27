@@ -1,0 +1,681 @@
+{
+ "name": "Point-Blank Gunslinger",
+ "status": "draft",
+ "checked": "2026-12-27",
+ "classes": [24, 4215],
+ "styles": ["ranged", "melee"],
+ "given": {
+  "13101": "The Job Master, when you change to Gunslinger"
+ },
+ "focus": "Desperado, then Fire Dance",
+ "purpose": "Leveling and farming, up to act bosses",
+ "mode": "Solo",
+ "budget": "Starter to min-max",
+ "play": "Easy",
+ "gearing": "Cheap at first, moderate later",
+ "pitch": "Walk into the middle of a pack and spin. {skill:516} hits everything around you, needs no target and never makes you stop to cast, so you clear groups while other classes are still picking a monster.",
+ "audience": "A first character, or an alt that levels fast without borrowed gear.",
+ "strengths": [
+  "Hits every monster within 3 cells with one button, from job level 20 on.",
+  "No cast time, so nothing interrupts you.",
+  "Works with revolvers you find on the way. The first one is free.",
+  "Pays for its own SP with one Act 1 card."
+ ],
+ "weaknesses": [
+  "You fight in the middle of the pack with a gunner's HP, so HP and Flee matter as much as damage.",
+  "{skill:516} only hits hard up close, so you fight bosses standing next to them.",
+  "Bullets are Neutral, which Ghost monsters take less damage from. Bring an elemental converter for those."
+ ],
+ "statsWhy": {
+  "dex": "Your damage stat: guns add ATK for every point of DEX. Bring it to the class's limit first, and keep going when Rebellion raises the limit to 130.",
+  "agi": "Attack speed sets how fast you can fire once After Skill Delay is low, and Flee keeps a pack's hits off you.",
+  "vit": "You stand in the middle of every fight. Each point adds Max HP and makes stuns shorter.",
+  "luk": "A little ATK and Flee for few points. Stop between 30 and 40: past that, VIT does more for the same points."
+ },
+ "breakpoints": [
+  "The closer a monster stands, the more of {skill:516} hits it: right beside you, about three times as often as 3 cells away. Stand on top of what you want dead.",
+  "At first {skill:516} makes you wait a full second. Each piece with After Skill Delay cuts that, until your attack speed becomes the limit. At ASPD 160 that happens once your pieces add up to about 60%, at 167 to 67% and at 172 to 72%. Any more is wasted, so put Desperado damage or HP on your other pieces.",
+  "ASPD stops at 195, which none of the gear here reaches."
+ ],
+ "skillOrder": [
+  {"job": 24, "skill": 509, "to": 1, "why": "Opens {skill:511}."},
+  {"job": 24, "skill": 511, "to": 3, "why": "Opens {skill:515}, and doubles some of your plain shots until then."},
+  {"job": 24, "skill": 515, "to": 5, "why": "Your main attack for a few levels, and it opens {skill:516}."},
+  {"job": 24, "skill": 516, "to": 10, "why": "The build starts here, at job level 20. Take it straight to 10."},
+  {"job": 24, "skill": 500, "to": 5, "why": "Coins pay for the buffs below, and {skill:2552} needs level 5 later."},
+  {"job": 24, "skill": 506, "to": 1, "why": "DEX, AGI and HIT for a few coins. Keep it up."},
+  {"job": 24, "skill": 505, "to": 1, "why": "Flee, for when a pack hurts more than you'd like."},
+  {"job": 24, "skill": 504, "to": 1, "why": "ATK and attack speed when you're safe enough to stand still. It can't run together with {skill:505}."},
+  {"job": 24, "skill": 502, "to": 1, "why": "One point for a stronger shot at a single target."},
+  {"job": 24, "skill": 511, "to": 10, "why": "Helps plain shots, and {skill:2558} needs level 10."},
+  {"job": 24, "skill": 509, "to": 10, "why": "HIT and attack speed that always work."},
+  {"job": 24, "skill": 510, "to": 10, "why": "More HIT, and range for the shots you fire at bosses."},
+  {"job": 24, "skill": 515, "to": 10, "why": "For the bosses you'd rather not stand next to."},
+  {"job": 24, "skill": 512, "to": 10, "why": "The last points have nothing better to do."},
+  {"job": 4215, "skill": 2561, "to": 10, "why": "Replaces {skill:516}: half the delay, and every level of {skill:516} makes it stronger."},
+  {"job": 4215, "skill": 2552, "to": 1, "why": "Fills your coins at once and opens {skill:2568}."},
+  {"job": 4215, "skill": 2568, "to": 5, "why": "Attack speed and damage for your coins."},
+  {"job": 4215, "skill": 2564, "to": 1, "why": "Jump into a pack: {skill:516} does double damage right after."},
+  {"job": 4215, "skill": 2559, "to": 1, "why": "An extra shot after {skill:511}, for one point."},
+  {"job": 4215, "skill": 2558, "to": 10, "why": "Doubles more of your plain shots with any gun."}
+ ],
+ "skipped": "{skill:517} needs a gatling gun, {skill:518} and {skill:519} a shotgun, and {skill:521} a grenade launcher. This build never puts its revolver down. {skill:2563} only works with {item:13201}s loaded, which the Armory sells you from Marksman rank 3, once you've done the Gravewalker trial. A Rebellion has about 20 points left at job level 50, and nothing else in the tree adds to this build, so spend them on what you'd like to try.",
+ "rotation": [
+  "Buff up: {skill:500} until you have coins, then {skill:506}.",
+  "Run through a few monsters so they follow you, then stop in the middle of them.",
+  "Hold {skill:516} until they drop. Step toward the next group between shots.",
+  "On a boss, stand right next to it and do the same. If it hits too hard for that, step back and use {skill:515}.",
+  "As a Rebellion, open with {skill:2564} and one {skill:516}, then hold {skill:2561}."
+ ],
+ "granted": [
+  "{item:61332}: a chance to start a war dance that raises every stat.",
+  "{item:61551}: every 4th {skill:2561} ends with a {skill:516} at level 5."
+ ],
+ "consumables": [
+  "**{item:13200}:** 1 zeny each at the Armory in every camp. Each {skill:516} fires 10 and each {skill:2561} 3, so a few thousand go fast. Carry as many as your weight limit allows.",
+  "**{item:645} and {item:656}:** 30 minutes of attack speed. Any camp's shop sells them. Take the best one your level allows.",
+  "**{item:60013}s:** until you have the {item:63793}. The bigger ones drop as you level.",
+  "**{item:12114}s:** Trademistress Ayla in the {map:a2_fild04} makes all four elements. Use the one your target is weak to, and always one against Ghosts."
+ ],
+ "progress": [
+  "**Marksman rank** at the Armory adds ranged damage and opens special bullets. It rises as you kill with a gun.",
+  "**Gunslinger mastery** gives critical damage, which this build doesn't use. Don't chase it for this.",
+  "**Card album** and **map mastery** give stats that work for every class. Take what comes while you farm.",
+  "All of these together add at most 20% damage. The [Lasting bonuses](/guide/lasting) guide has the few bonuses that count on top."
+ ],
+ "duo": "The build is made for playing alone. In a pair, bring someone who gathers monsters or heals: you stand in the middle, they keep you there.",
+ "stages": [
+  {
+   "stage": "beginner",
+   "level": 36,
+   "job": 24,
+   "jobLevel": 40,
+   "attack": 516,
+   "stats": {"agi": 22, "vit": 13, "dex": 44, "luk": 13},
+   "intro": "The free revolver and the kit you start with carry you to level 20. From then on, wear anything that rolls After Skill Delay: it makes you fire faster than any Act 1 unique can.",
+   "gear": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 13102,
+     "budget": 13101,
+     "cards": [63867],
+     "refine": 6,
+     "rolls": [[171, 7], [126, 14]],
+     "why": "The strongest revolver you can wear in Act 1. The job change gives you the {item:13101}, which is fine until level 35."
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "budget": 5119,
+     "cards": [63815],
+     "refine": 4,
+     "rolls": [[171, 7], [126, 14]],
+     "why": "Any hat works: the bonuses are what you're after. {item:5119} is part of the starting kit, whose set bonus is good to about level 25."
+    },
+    {
+     "slot": "EQI_HEAD_LOW",
+     "item": 2237,
+     "why": "ATK +10 for some wolf fur and briar silk, and nothing else in Act 1 competes for this slot."
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 61241,
+     "budget": 2393,
+     "cards": [63822],
+     "refine": 4,
+     "why": "You're in the middle of every pack, so this slot is for staying alive: more HP, and 10% less damage from beasts and bandits. The {item:63822} alone makes you last more than half again as long, so give it the first slot you open."
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "budget": 2512,
+     "cards": [63832],
+     "refine": 4,
+     "rolls": [[171, 7], [126, 14]],
+     "why": "The second-easiest place to find After Skill Delay. {item:2512} is safer while Neutral hits still hurt."
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2405,
+     "budget": 2416,
+     "cards": [63868],
+     "refine": 4,
+     "rolls": [[171, 7], [126, 14]],
+     "why": "The same bonuses again. {item:2416} make you faster, which helps to gather a pack."
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "budget": 60460,
+     "cards": [63842],
+     "rolls": [[171, 7], [17, 20]],
+     "why": "The {item:63842} is the best damage card in the act: ranged damage +12%, and {skill:516} counts as ranged."
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "budget": 2628,
+     "cards": [63793],
+     "rolls": [[171, 7], [17, 20]],
+     "why": "The {item:63793} turns damage into SP. Every monster you hit rolls for it, so it pays for {skill:516} as soon as you hit two at a time."
+    }
+   ],
+   "effects": [
+    "After Skill Delay on every piece that can roll it",
+    "Desperado damage",
+    "ATK",
+    "DEX",
+    "Max HP on body armor"
+   ],
+   "roadmap": [
+    {
+     "levels": [1, 10],
+     "where": "{map:a1_fild01}",
+     "goal": "Follow the story up {map:a1_fild01}, and change to Gunslinger at the Job Master as soon as you can.",
+     "why": "The kit you start with is all you need here, and the change gives you a revolver."
+    },
+    {
+     "levels": [10, 18],
+     "where": "{map:a1_fild02}",
+     "goal": "Reach job level 20 in {map:a1_fild02} and {map:a1_den}.",
+     "why": "{skill:516} opens at job level 20.",
+     "upgrade": "{skill:516}",
+     "spike": true
+    },
+    {
+     "levels": [18, 24],
+     "where": "{map:a1_fild03}",
+     "goal": "Hunt Poachers in {map:a1_fild03} on your way to the {monster:31002}, and take down {monster:31161} when it's up.",
+     "why": "The best accessory card and the best armor of the act both drop here.",
+     "upgrade": "{item:63842}, {item:61241}"
+    },
+    {
+     "levels": [24, 28],
+     "where": "{map:a1_fild04}",
+     "goal": "Farm the {map:a1_fild04} until a {monster:31106} drops its card.",
+     "why": "From here on you stop running out of SP, which is worth more than any weapon.",
+     "upgrade": "{item:63793}",
+     "spike": true
+    },
+    {
+     "levels": [28, 36],
+     "where": "{map:a1_dun04}",
+     "goal": "Go down through the Moonlit Hollows to the {monster:31001}.",
+     "why": "It ends the act, and the packs down there are the densest so far.",
+     "upgrade": "{item:13102} at level 35"
+    }
+   ],
+   "farming": [
+    {
+     "monster": 31106,
+     "map": "a1_fild04",
+     "items": [63793],
+     "tip": "They're spread over the whole map, so walk a loop and take the pumpkins with them."
+    },
+    {
+     "monster": 31158,
+     "map": "a1_fild03",
+     "items": [63842],
+     "tip": "Few of them, but they're on the way to everything else in the hills."
+    },
+    {
+     "monster": 31161,
+     "map": "a1_fild03",
+     "items": [61241],
+     "tip": "One bear. Kill it whenever you pass, and don't stand around waiting for it."
+    },
+    {
+     "monster": 31138,
+     "map": "a1_fild06",
+     "items": [63822],
+     "tip": "The best armor card for a long time. The {monster:31148}s among them have the garment card."
+    },
+    {
+     "monster": 31067,
+     "map": "a1_dun02",
+     "items": [63868],
+     "tip": "On your way down the Hollows. {monster:31066}s on the same floor have the weapon card."
+    },
+    {
+     "monster": 31169,
+     "map": "a1_dun04",
+     "items": [63876],
+     "tip": "They stand around the {monster:31001}'s hall. The card is for the armor you'll wear in Act 4."
+    },
+    {
+     "monster": 31551,
+     "map": "a1_fild03",
+     "items": [63234],
+     "tip": "It does nothing for {skill:516}, but {skill:2561} wants three. Put any you find in storage."
+    }
+   ]
+  },
+  {
+   "stage": "intermediate",
+   "level": 72,
+   "job": 24,
+   "jobLevel": 65,
+   "attack": 516,
+   "stats": {"agi": 42, "vit": 25, "dex": 83, "luk": 26},
+   "intro": "Bonuses roll bigger once you reach level 41, and again at 71, so replace your gear at both. How big also depends on the piece: the bonuses on a {item:2503} or {item:2405} stay small, and Masterworks roll the biggest. Monsters from level 45 on drop Masterworks, and from here this build wears the ones made for DEX and ranged damage.",
+   "gear": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 13107,
+     "budget": 13102,
+     "cards": [63055, 63055],
+     "refine": 7,
+     "rolls": [[171, 7], [126, 14]],
+     "why": "The best ATK a revolver has before Act 5, with two slots. It drops without bonuses, so add them with an Awakening and a Growth Shard. They stay small on this gun, and it still beats a {item:13102} with bigger ones."
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "budget": 61692,
+     "cards": [63034, 63926],
+     "refine": 7,
+     "rolls": [[171, 10], [126, 20]],
+     "why": "The bonuses beat every hat of Act 3. If you haven't found them yet, {item:61692} gives ATK, HP and HIT for certain."
+    },
+    {
+     "slot": "EQI_HEAD_MID",
+     "item": 61332,
+     "budget": 5130,
+     "why": "ATK +14% and more on top. No other middle headgear comes near it."
+    },
+    {
+     "slot": "EQI_HEAD_LOW",
+     "item": 5305,
+     "budget": 2237,
+     "why": "A little more ATK than the {item:2237}. Buy it when you have the zeny."
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 61331,
+     "budget": 61241,
+     "cards": [63822],
+     "refine": 7,
+     "why": "You last about a third longer in it than in {item:61241}, and beasts and people hurt less."
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 67114,
+     "budget": 2503,
+     "cards": [63832],
+     "refine": 7,
+     "rolls": [[171, 13], [126, 25]],
+     "why": "DEX and ranged damage on top of the bonuses, and it rolls bigger ones than a {item:2503}. Attune it to Precision."
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 67108,
+     "budget": 2405,
+     "cards": [63868],
+     "refine": 7,
+     "rolls": [[171, 13], [1, 800]],
+     "why": "The first Masterwork you'll find, from Act 2 on. HP goes here in place of Desperado damage, but you still need the delay from this pair."
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 67126,
+     "budget": 2607,
+     "cards": [63842, 63793],
+     "rolls": [[171, 13], [126, 25]],
+     "why": "Ranged damage grows with your DEX, and once more with the {item:67108} on. Keep the {item:63793}: from here on it pays for {skill:516} even against a single monster."
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 67126,
+     "budget": 2607,
+     "cards": [63842, 63996],
+     "rolls": [[171, 13], [126, 25]],
+     "why": "The same glove again.",
+     "cap": "Two {item:63842}s bring your ranged damage almost to its limit, so the last slot takes the {item:63996}, from the same totems as your {item:61332}."
+    }
+   ],
+   "effects": [
+    "After Skill Delay until it reaches about two thirds",
+    "Desperado damage",
+    "ATK",
+    "Ranged damage",
+    "Max HP and Neutral resistance"
+   ],
+   "roadmap": [
+    {
+     "levels": [33, 42],
+     "where": "{map:a2_fild01}",
+     "goal": "Cross the {map:a2_fild01} and clear {map:a2_crypt}.",
+     "why": "Crowded maps with nothing that hits hard."
+    },
+    {
+     "levels": [42, 56],
+     "where": "{map:a2_dun04}",
+     "goal": "Work through the {map:a2_fild03} to the {monster:31006}.",
+     "why": "{map:a2_fild03} has a headgear card, monsters from level 45 can drop your boots, and beating the {monster:31006} opens Act 3.",
+     "upgrade": "{item:63926}, {item:67108}"
+    },
+    {
+     "levels": [57, 63],
+     "where": "{map:a3_fild02}",
+     "goal": "Stay in the {map:a3_fild02} until a {monster:31277} gives up its paint.",
+     "why": "It adds more than 10% damage by itself, and you'll never take it off again.",
+     "upgrade": "{item:61332}",
+     "spike": true
+    },
+    {
+     "levels": [62, 70],
+     "where": "{map:a3_cove}",
+     "goal": "Farm {map:a3_cove}, with {monster:31020} at the end of each round.",
+     "why": "Two cards and a hat in one place, and the monsters here are high enough to drop Masterwork cloaks and gloves.",
+     "upgrade": "{item:67114}, {item:67126}, {item:63034}",
+     "spike": true
+    },
+    {
+     "levels": [70, 76],
+     "where": "{map:a4_fild02}",
+     "goal": "Beat the {monster:31021}, then hunt in the {map:a4_fild02}.",
+     "why": "The next revolver drops there, and level 71 raises what your bonuses can roll.",
+     "upgrade": "{item:13107}",
+     "spike": true
+    }
+   ],
+   "farming": [
+    {
+     "monster": 31277,
+     "map": "a3_fild02",
+     "items": [61332, 63996],
+     "tip": "The totems don't move, so learn their places and run between them."
+    },
+    {
+     "monster": 31310,
+     "map": "a3_cove",
+     "items": [63034],
+     "tip": "Lookouts shoot from range. Close in before you spin."
+    },
+    {
+     "monster": 31317,
+     "map": "a3_cove",
+     "items": [63041],
+     "tip": "They come along with the lookouts. The card is for the armor you'll wear in Act 4."
+    },
+    {
+     "monster": 31020,
+     "map": "a3_cove",
+     "items": [61692],
+     "tip": "Jory in the cove also makes the hat, if luck won't."
+    },
+    {"monster": 31349, "map": "a4_fild02", "items": [13107], "tip": "They're undead, so a Fire converter helps."},
+    {
+     "monster": 31331,
+     "map": "a3_dun02",
+     "items": [63055],
+     "tip": "You want two now and two more at level 99, so get them while the dolls are near your level."
+    },
+    {
+     "monster": 31228,
+     "map": "a2_fild04",
+     "items": [63940],
+     "tip": "They stay near the water in the oasis. Your revolver takes four of their cards for {map:a1_ember01}, so put any you find in storage."
+    }
+   ]
+  },
+  {
+   "stage": "advanced",
+   "level": 99,
+   "job": 24,
+   "jobLevel": 70,
+   "attack": 516,
+   "stats": {"agi": 60, "vit": 60, "dex": 99, "luk": 30},
+   "intro": "DEX reaches its limit of 99 on the way here, so the last points go to VIT and AGI. You keep the Masterworks and wait for level 99, when their bonuses roll a tier higher.",
+   "gear": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 13127,
+     "budget": 13107,
+     "cards": [63055, 63055, 63055, 63055],
+     "refine": 10,
+     "rolls": [[171, 7], [126, 14]],
+     "why": "Its ATK grows with the square of its refine and with your level, so at +10 nothing you can wear before level 105 beats it. It only comes from Memory Rifts, so look at the week's rifts first, and add the bonuses with shards."
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 67132,
+     "budget": 5114,
+     "cards": [63034, 63034],
+     "refine": 10,
+     "rolls": [[171, 16], [126, 35]],
+     "why": "DEX, ranged damage and cheaper skills, and the biggest bonuses a hat can roll at this level. Attune it to Precision."
+    },
+    {
+     "slot": "EQI_HEAD_MID",
+     "item": 61332,
+     "cards": [63034],
+     "why": "Still the best. Open a slot in it for one more card."
+    },
+    {"slot": "EQI_HEAD_LOW", "item": 5305, "why": "Still a little free ATK."},
+    {
+     "slot": "EQI_ARMOR",
+     "item": 61410,
+     "budget": 61331,
+     "cards": [63041, 63876],
+     "refine": 10,
+     "why": "The most HP you can wear at this level, and it takes the edge off undead and demons, which is what Act 4 is full of."
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 67114,
+     "cards": [63832, 63098],
+     "refine": 10,
+     "rolls": [[171, 16], [1, 1200]],
+     "why": "The same cloak as before, with new bonuses: from level 99 they roll a tier higher."
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 67108,
+     "cards": [63868, 63997],
+     "refine": 10,
+     "rolls": [[126, 25], [1, 800]],
+     "why": "Your delay is low enough by now, so this pair takes damage and HP."
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 67126,
+     "cards": [63143, 63793],
+     "rolls": [[171, 16], [126, 35]],
+     "why": "One {item:63793} still pays for everything.",
+     "cap": "The gear and the {item:63034}s bring your ranged damage close to its limit. One {item:63143} fits. A {item:63842} would go over."
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 67126,
+     "cards": [63006, 63006],
+     "rolls": [[171, 16], [126, 35]],
+     "why": "The same glove, with cards that don't touch ranged damage: DEX, and more damage to demons."
+    }
+   ],
+   "effects": [
+    "Desperado damage",
+    "After Skill Delay until it reaches about 70%",
+    "ATK",
+    "Max HP",
+    "Demon and Undead resistance"
+   ],
+   "roadmap": [
+    {
+     "levels": [76, 84],
+     "where": "{map:a4_abbey01}",
+     "goal": "Clear {map:a4_abbey01} and {map:a4_abbey02}, then the {map:a4_dun01} below.",
+     "why": "The armor drops in the cathedral, and these are the most crowded maps of the act.",
+     "upgrade": "{item:61410}"
+    },
+    {
+     "levels": [84, 88],
+     "where": "{map:a4_dun04}",
+     "goal": "Beat the {monster:31033}. Clear the monsters around him first.",
+     "why": "It opens Act 5."
+    },
+    {
+     "levels": [88, 95],
+     "where": "{map:a5_tem01}",
+     "goal": "Level in {map:a5_tem01} and the floors above it.",
+     "why": "Large packs that suit you, and your last status points go in here."
+    },
+    {
+     "levels": [85, 99],
+     "where": "Memory Rifts",
+     "goal": "When a rift with {monster:1613}s or {monster:1628}s is open, farm it for the revolver.",
+     "why": "It does about a quarter more damage than the one you have.",
+     "upgrade": "{item:13127}",
+     "spike": true
+    },
+    {
+     "levels": [90, 99],
+     "where": "The Fallen Monastery",
+     "goal": "Run the Venture from Brother Anselm in Skyreach until its chest gives you the hood.",
+     "why": "It's the only place that has it. The sandals for later come from the same chest.",
+     "upgrade": "{item:67132}"
+    },
+    {
+     "levels": [95, 99],
+     "where": "{map:a5_dun04}",
+     "goal": "Finish the story in the {map:a5_dun04}, then reach base level 99 and job level 70.",
+     "why": "That's what the change to Rebellion asks for."
+    }
+   ],
+   "farming": [
+    {
+     "monster": 31361,
+     "map": "a4_abbey01",
+     "items": [61410],
+     "tip": "The first floor has more of them than the second."
+    },
+    {
+     "monster": 31369,
+     "map": "a4_dun03",
+     "items": [63098],
+     "tip": "They're everywhere on this floor, and it's on your way to the {monster:31033}."
+    },
+    {
+     "monster": 31050,
+     "map": "a5_forge",
+     "items": [63143],
+     "tip": "You want one, and it's the last map before the end of Act 5."
+    }
+   ]
+  },
+  {
+   "stage": "endgame",
+   "level": 110,
+   "job": 4215,
+   "jobLevel": 50,
+   "attack": 2561,
+   "stats": {"agi": 60, "vit": 60, "dex": 113, "luk": 30},
+   "intro": "{skill:2561} takes over from {skill:516}. It looks the same but counts as a melee attack, so your ranged cards stop working: swap them for melee and element cards the day you change class. Those cards drop in Acts 1 and 2, up to twice as often while you're near the monsters' level, so farm them early: they're in the farming lists under Beginner and Intermediate. This stage covers levels 99 to about 120.",
+   "gear": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 61551,
+     "budget": 13127,
+     "cards": [63940, 63940, 63940, 63940],
+     "refine": 10,
+     "why": "Made for this build: more {skill:2561} damage, ATK, DEX and AGI. The cards are for {map:a1_ember01} and {map:a1_ember02}, where most monsters are Fire. Change them when you move on."
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 67133,
+     "budget": 67132,
+     "cards": [63034, 63034],
+     "refine": 10,
+     "rolls": [[558, 16], [557, 35]],
+     "why": "The same hood, attuned to Thrift now: {skill:2561} gets nothing from ranged damage, but cheaper skills always help.",
+     "cap": "Hats with ATK % are wasted here: your revolver and the {item:61332} already reach the ATK % limit."
+    },
+    {
+     "slot": "EQI_HEAD_MID",
+     "item": 61332,
+     "cards": [63034],
+     "why": "The one source of ATK % besides the revolver.",
+     "cap": "The two together are exactly at the ATK % limit, so nothing else should add any."
+    },
+    {"slot": "EQI_HEAD_LOW", "item": 5305, "why": "Flat ATK, which has no limit."},
+    {
+     "slot": "EQI_ARMOR",
+     "item": 61410,
+     "cards": [63041, 63041],
+     "refine": 10,
+     "why": "Still the most HP for the slot.",
+     "cap": "{item:61547} and {item:61583} look better, but their ATK +8% would be over the limit."
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 67112,
+     "budget": 61552,
+     "cards": [63098, 63098],
+     "refine": 10,
+     "rolls": [[557, 35], [1, 1200]],
+     "why": "HP and damage. The {item:61552} is nearly as strong and more fun: {skill:516} drags up to 6 monsters to you. Take it if you'd rather save up Marks for one more unique than hunt for a mantle with the right bonuses."
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 67136,
+     "budget": 67108,
+     "cards": [63868, 63868],
+     "refine": 10,
+     "rolls": [[558, 16], [557, 35]],
+     "why": "Worn with the hood, they add attack speed, which sets the pace of {skill:2561} once four pieces cut its delay: the hood, these and both rings.",
+     "cap": "The {item:63997} from your old boots has ATK +5%, which would be over the limit."
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 67119,
+     "budget": 2607,
+     "cards": [63234, 63793],
+     "rolls": [[558, 16], [557, 35]],
+     "why": "ATK, STR and attack speed. {item:63234}s take over from the {item:63842}s: melee damage +10% each."
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 67119,
+     "budget": 2607,
+     "cards": [63234, 63234],
+     "rolls": [[558, 16], [219, 17]],
+     "why": "The same again, with melee damage in place of {skill:2561} damage.",
+     "cap": "Attune both to Flurry: Might is ATK %, which is already at its limit."
+    }
+   ],
+   "effects": [
+    "Fire Dance after-cast delay on four pieces",
+    "Fire Dance damage",
+    "Melee damage",
+    "ATK",
+    "Damage against Fire monsters, then against whatever the next area holds"
+   ],
+   "roadmap": [
+    {
+     "levels": [99, 105],
+     "where": "{map:a1_ember01}",
+     "goal": "Change to Rebellion, reset nothing, and put your first 10 points into {skill:2561}. Then start on {map:a1_ember01}.",
+     "why": "{skill:2561} gets stronger with every level of {skill:516}, so with that at 10 it hits hard from its first few levels.",
+     "upgrade": "{skill:2561}, melee cards",
+     "spike": true
+    },
+    {
+     "levels": [105, 109],
+     "where": "{map:a1_ember02}",
+     "goal": "Level in {map:a1_ember02} and collect Marks for the {item:61551}.",
+     "why": "The revolver more than doubles your damage. A lucky drop saves you the Marks.",
+     "upgrade": "{item:61551}",
+     "spike": true
+    },
+    {
+     "levels": [109, 120],
+     "where": "{map:a2_glass01}",
+     "goal": "Move on through the {map:a2_glass01} and the {map:a2_glass02}.",
+     "why": "Swap the weapon cards to suit whatever lives there, and have the Artisan re-forge your gear into the new area when you can.",
+     "upgrade": "{item:61552}"
+    }
+   ],
+   "farming": []
+  }
+ ]
+}
