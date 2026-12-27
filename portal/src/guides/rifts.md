@@ -119,9 +119,9 @@ Leaving brings you back beside the NPC.
 They have no cooldowns. Once a run is cleared and everyone has left, you can start another, and every clear pays
 relics. Trade them for a unique found nowhere else, among other rewards (see the [Relics guide](/guide/relics)).
 
-**The Endless Tower remembers how far each character got.** If you die, leave, or come back another day, go back in and use
-the Immortal Brazier on the first floor. It takes you up to the highest floor you or your party has opened, for free. Your
-climb ends when Naght Sieger falls, and the next one starts from the bottom.
+**You don't have to climb the Endless Tower again after a death.** Go back in and use the Immortal Brazier on the first
+floor. It takes you up for free to the highest floor you or your party has opened in that run. The run closes once everyone
+has been out for 5 minutes, or 4 hours after it opened, and the next one starts from the bottom.
 
 Apart from the relics and uniques, and everything in the Fall of Glast Heim, the monsters and drops are the classic
 ones, with two changes because you can go in as often as you like. Only the last boss gives a boss's extra loot, and the MVPs and mini-bosses on the way up the
