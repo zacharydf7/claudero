@@ -45,7 +45,7 @@ stand in it to heal.
   raises four Chained Mourners.
 - **The Moonlit Lady** holds the court at the bottom, and comes back every 20 to 25 minutes. Four Lady's Sworn come
   with her, and each one within 9 cells of her turns aside 15% of the damage she takes: kill them or pull them away
-  first. Below 60% HP she rises onto her dais, out of reach, and lights four moon lanterns around the court, each
+  first. Below 60% HP she rises onto her dais, out of reach, and lights four moon lanterns around it, each
   sending out a Foxfire every 10 seconds. Break all four within a minute, or she drinks their light, heals 10% and
   lights them again. Below 30% she shows all nine tails: she attacks faster, two Moon Foxes join her every 30 seconds,
   and every 12 seconds a red mark warns of a ring of foxfire around her. Step away before it erupts.
@@ -90,8 +90,8 @@ floors one step at a time, and the [Quests page](/quests) tracks every step.
 - **The Moon Cult:** beat 40 Moon Acolytes, and bring Avel 10 Moonstone Chips.
 - **The Shrine Seal:** beat the Crypt Warden and take its Shrine Seal. The door to the Lady's court, and its
   waypoint, open only for characters who have taken it.
-- **The Court:** beat 30 Moon Foxes and 20 Lady's Sworn, and find Brother Oren, hiding in a side room off the court's
-  southern halls.
+- **The Court:** beat 30 Moon Foxes and 20 Lady's Sworn, and find Brother Oren, hiding by the tea house in the
+  court's southwest.
 - **The Moonlit Lady:** beat her, then tell the ranger captain at Pilgrim's Rest.
 
 The Dragonfly, The Watch Post and The Shrine Seal each give a unique (once per account), a Silver Chest Key and
@@ -128,9 +128,8 @@ leads 6 Masked Dancers and 4 Lady's Sworn from the west halls to the Shrine Door
 your minimap marks her on the way. Her escort fights only when attacked. Beat all ten before she reaches the door, and
 everyone within 15 cells of her finds a Moonlit Invitation at their feet.
 
-Show the Invitation at the Fox-Sealed Door, in the side room northeast of the Lady's court, to spend 10 minutes in
-her guest room. Her gift box holds a Silver chest's loot from the court and 3 Moon Shards, and her diary tells her
-side of the story.
+Show the Invitation at the Fox-Sealed Door, at the back of the Lady's court, to spend 10 minutes in her guest room. Her
+gift box holds a Silver chest's loot from the court and 3 Moon Shards, and her diary tells her side of the story.
 
 ## Moments
 

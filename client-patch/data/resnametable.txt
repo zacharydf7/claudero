@@ -2431,26 +2431,6 @@ bossnia_04.gat#gef_dun03.gat#
 bossnia_04.rsw#gef_dun03.rsw#
 유저인터페이스\map\bossnia_04.bmp#유저인터페이스\map\gef_dun03.bmp#
 // --- Custom maps, written by deploy/maps.py ---
-a1_den.rsw#orcsdun01.rsw#
-a1_den.gat#orcsdun01.gat#
-a1_den.gnd#orcsdun01.gnd#
-유저인터페이스\map\a1_den.bmp#유저인터페이스\map\orcsdun01.bmp#
-a1_dun01.rsw#bra_dun02.rsw#
-a1_dun01.gat#bra_dun02.gat#
-a1_dun01.gnd#bra_dun02.gnd#
-유저인터페이스\map\a1_dun01.bmp#유저인터페이스\map\bra_dun02.bmp#
-a1_dun02.rsw#lou_dun01.rsw#
-a1_dun02.gat#lou_dun01.gat#
-a1_dun02.gnd#lou_dun01.gnd#
-유저인터페이스\map\a1_dun02.bmp#유저인터페이스\map\lou_dun01.bmp#
-a1_dun03.rsw#lou_dun02.rsw#
-a1_dun03.gat#lou_dun02.gat#
-a1_dun03.gnd#lou_dun02.gnd#
-유저인터페이스\map\a1_dun03.bmp#유저인터페이스\map\lou_dun02.bmp#
-a1_dun04.rsw#lou_dun03.rsw#
-a1_dun04.gat#lou_dun03.gat#
-a1_dun04.gnd#lou_dun03.gnd#
-유저인터페이스\map\a1_dun04.bmp#유저인터페이스\map\lou_dun03.bmp#
 a1_guest.rsw#ama_in02.rsw#
 a1_guest.gat#ama_in02.gat#
 a1_guest.gnd#ama_in02.gnd#

@@ -104,7 +104,7 @@ OnInit:
 	.LadyY = 240;
 	.DaisX = 49;
 	.DaisY = 247;
-	setarray .LanternX, 38, 58, 38, 58;	// her four moon lanterns, at the court's corners
+	setarray .LanternX, 38, 58, 38, 58;	// her four moon lanterns, around the dais
 	setarray .LanternY, 254, 254, 237, 237;
 	.SwornCut = 15;	// the percent of her damage each Lady's Sworn within 9 cells turns aside
 	.SwornMax = 60;
@@ -1049,7 +1049,7 @@ OnPCLoadMapEvent:
 	end;
 }
 
-// Where Brother Oren hides, in a side room off the court's southern halls, until the player finds him on the Vigil's
+// Where Brother Oren hides, by the tea house in the court's southwest, until the player finds him on the Vigil's
 // eighth step (A1Pilgrim). Then he's gone from here for them.
 a1_dun04,91,99,4	script	Brother Oren#hl4	1_M_PASTOR,{
 	mes "[Brother Oren]";
@@ -1061,7 +1061,7 @@ a1_dun04,91,99,4	script	Brother Oren#hl4	1_M_PASTOR,{
 	next;
 	mes "[Brother Oren]";
 	mes "There were seven of us. The Sworn took the others to the Lady's court, to dance for her. I slipped my rope " +
-		"in the dark and hid in here, and I've been hiding ever since.";
+		"in the dark and hid here, and I've been hiding ever since.";
 	mes "The halls are quieter now. I can find my way up. Tell Avel I'm coming.";
 	A1Pilgrim = 1;
 	questinfo_refresh;
@@ -1565,7 +1565,7 @@ a1_dun03,65,79,4	script	Lady's Herald	4_F_JPN2,{
 	mes "[Lady's Herald]";
 	if (.Won) {
 		mes "You broke the Lady's escort, so you are her guests tonight. Her room waits behind the Fox-Sealed Door " +
-			"beside her court.";
+			"at the back of her court.";
 		close;
 	}
 	mes "Make way for the Moonlit Lady's escort!";
@@ -1689,8 +1689,8 @@ S_Win:
 			continue;
 		getmapxy(.@m$, .@px, .@py);
 		makeitem 60470, 1, .@map$, .@px, .@py, true, getcharid(0);	// Moonlit Invitation
-		dispbottom "The Lady's Herald drops a Moonlit Invitation at your feet. Show it at the Fox-Sealed Door beside her " +
-			"court.", 0xAACCFF;
+		dispbottom "The Lady's Herald drops a Moonlit Invitation at your feet. Show it at the Fox-Sealed Door at the " +
+			"back of her court.", 0xAACCFF;
 		detachrid;
 	}
 	return;

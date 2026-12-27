@@ -1,9 +1,9 @@
 //===== Act 1 ================================================
 //= The first act, like Diablo 2's: new characters start in a camp, Hunter's Rest, with every service they need, and
-//= walk out through connected fields and a dungeon to about level 30. The camp and the nine fields are maps of our own,
-//= and the rest are clones of official ones (deploy/maps.py), so the originals' NPCs, warps and spawns stay where they
-//= are. The camp's NPCs live in their own files (starter_camp.txt, jobmaster.txt, healer.txt, crafting.txt, pull_cards.txt and
-//= marks.txt).
+//= walk out through connected fields and a dungeon to about level 30. The camp, the nine fields, the Rotwood Den and
+//= the Moonlit Hollows are maps of our own, and the rest are clones of official ones (deploy/maps.py), so the
+//= originals' NPCs, warps and spawns stay where they are. The camp's NPCs live in their own files (starter_camp.txt,
+//= jobmaster.txt, healer.txt, crafting.txt, pull_cards.txt and marks.txt).
 //=
 //= Hunter's Rest > Greenwood Road > Spore Hollow > Wolfrun Hills > Haunted Woods > Moonlit Hollows, with side ways:
 //= Rotwood Den is a cave passage from Spore Hollow to Wolfrun Hills, Mossgate Gardens is another way there, Greenwood Road's south edge leads into the
@@ -96,8 +96,6 @@ a1_fild01,168,21,0	warp	a1_fild01_fild04	4,2,a1_fild04,280,379
 a1_fild04,280,382,0	warp	a1_fild04_fild01	4,2,a1_fild01,168,27
 a1_fild04,382,290,0	warp	a1_fild04_dun01	2,5,a1_dun01,40,20
 a1_dun01,40,14,0	warp	a1_dun01_fild04	2,2,a1_fild04,376,290
-// The cave's only marked exit leads down into the tomb. Its ways out are where players arrive from the Haunted Woods
-// and the camp's gate in the west alcove (below).
 a1_dun01,261,265,0	warp	a1_dun01_dun02	1,1,a1_dun02,218,195
 a1_dun02,221,195,0	warp	a1_dun02_dun01	1,1,a1_dun01,261,262
 a1_dun02,40,201,0	warp	a1_dun02_dun03	1,1,a1_dun03,285,18
@@ -268,7 +266,7 @@ a1_fild06,185,310,8,8	boss_monster	The Hoarder	31554,1,600000,0,0,2
 // Rotwood Den (15-20): an ant nest that swallowed an old mine (#208). Brood Workers carry food along every tunnel, and
 // the rest keep to their own part of the den: Brood Soldiers guard the north gallery and the way out to the hills, and
 // come to the aid of their own kind; the Dead Delvers still work the Old Dig in the west; Corpse Blooms are rooted
-// around the ring in the middle; and the hatchery in the north-east has the Brood Nurses, which heal the hurt, and the
+// in the green caves in the middle; and the hatchery in the north-east has the Brood Nurses, which heal the hurt, and the
 // Amber Egg Sacs, which hatch if they're left alone.
 // The Delver Foreman comes back to the Old Dig every 10 minutes, and the den's boss, the Brood Queen, to the hatchery's
 // far corner every 22 to 30. Their tricks are in rotwood_den.txt.
@@ -353,7 +351,7 @@ a1_fild04,204,152,10,10	boss_monster	Hollow King	31114,1,1800000,900000
 // Moonlit Hollows (#203). Each floor keeps four or five kinds, each in its own part of the floor; their tricks are
 // in db/import/mob_skill_db.txt and moonlit_hollows.txt. The first floor (22-27), a flooded grotto: Moon Jellies
 // drift by the way in and sting to slow, Silt Crabs bury themselves in the silt of the southern pools, Ink Squids
-// blind from the eastern rings and the northern water, Mire Kappas bow to whoever fights them on the western islands,
+// blind from the south-eastern and northern pools, Mire Kappas bow to whoever fights them in the west and the middle,
 // and Fen Drakes hold the far north-east. The Giant Dragonfly comes every 5 minutes, at the crossing before them.
 a1_dun01,60,45,45,30	monster	Moon Jelly	31163,20,5000,5000
 a1_dun01,75,120,40,35	monster	Moon Jelly	31163,20,5000,5000
@@ -366,7 +364,7 @@ a1_dun01,235,200,45,60	monster	Fen Drake	31007,24,10000,5000
 a1_dun01,195,200,15,15	boss_monster	Giant Dragonfly	31012,1,300000
 
 // The sunken gaol (F2, 28-31): Drowned Prisoners fill the cell block in the west and leave slowing puddles, Chained
-// Mourners swing their chains in the halls before it, Tomb Hoppers curse in the eastern caves and Funeral Puppets
+// Mourners swing their chains in the halls before it, Tomb Hoppers curse in the eastern halls and Funeral Puppets
 // snare between them. The Deadeye Warden keeps the watch post outside the cells, every 10 minutes.
 a1_dun02,215,240,45,35	monster	Tomb Hopper	31066,20,10000,5000
 a1_dun02,215,105,50,40	monster	Tomb Hopper	31066,19,10000,5000
@@ -387,7 +385,7 @@ a1_dun03,60,220,55,70	monster	Moon Acolyte	31070,42,10000,5000
 a1_dun03,150,220,35,70	monster	Moon Hermit	31171,20,5000,5000
 a1_dun03,40,268,12,12	boss_monster	Crypt Warden	31172,1,1200000,600000
 
-// The Lady's court (F4, 33-36): Moon Foxes in the southern halls, Foxfires in the middle and northern rooms, Masked
+// The Lady's court (F4, 33-36): Moon Foxes in the southern gardens, Foxfires in the middle and the north, Masked
 // Dancers along the eastern wing, and Lady's Sworn guarding the doorways to her court. The act's boss
 // (db/import/mob_db.yml, moonlit_hollows.txt) comes every 20 to 25 minutes, in her court in the north-west.
 a1_dun04,165,70,55,35	monster	Moon Fox	31072,18,10000,5000

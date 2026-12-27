@@ -74,7 +74,7 @@ QuestInfoList[90010] = {
 QuestInfoList[90011] = {
 	Title = "The Court",
 	Description = {
-		"Defeat 30 Moon Foxes and 20 Lady's Sworn in the Lady's court, find Brother Oren in a side room off its southern halls, then return to Sister Avel."
+		"Defeat 30 Moon Foxes and 20 Lady's Sworn in the Lady's court, find Brother Oren by the tea house in the southwest, then return to Sister Avel."
 	},
 	Summary = "Moonlit Hollows"
 }

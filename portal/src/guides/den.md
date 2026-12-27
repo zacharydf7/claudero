@@ -11,8 +11,8 @@ it's carrying. The other monsters keep to their own part of the den:
 - **The Old Dig, the cave in the west:** Dead Delvers, the miners who never came out. They attack on sight.
 - **The north gallery, and the way out to the hills:** Brood Soldiers. They attack on sight too, and the others nearby
   join in.
-- **The Rot Garden, the ring in the middle:** Corpse Blooms. They're rooted in place but poison from range, and leave a
-  cloud of spores where they die, so step back.
+- **The Rot Garden, the green caves in the middle:** Corpse Blooms. They're rooted in place but poison from range, and
+  leave a cloud of spores where they die, so step back.
 - **The hatchery in the northeast:** Brood Nurses, which heal hurt ants, and Amber Egg Sacs.
 
 An egg sac hatches a Brood Worker once someone has been near it for 30 seconds. It cracks a few seconds before. Break it

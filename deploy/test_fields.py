@@ -7,15 +7,17 @@ from stars.build import act_areas, walk_steps
 
 CUSTOM = Path(__file__).resolve().parents[1] / 'npc/custom'
 SCRIPTS = '\n'.join(path.read_text(encoding='utf-8') for path in sorted(CUSTOM.rglob('*.txt')))
-WAYPOINTS = {name: waypoint for name, _, _, waypoint in act_areas() if re.fullmatch(r'a1_fild0\d|a2_fild0[1-5]', name)}
+OURS = r'a1_(?:fild|dun)0\d|a1_den|a2_fild0[1-5]'
+WAYPOINTS = {name: waypoint for name, _, _, waypoint in act_areas() if re.fullmatch(OURS, name)}
 NOWHERE = {(0, 0), (1, 1)}    # anywhere on the map, and where scripts keep the NPCs they move into place
 LONGEST_WALK = 14  # what a monster walks around a corner (OFFICIAL_WALKPATH, src/map/unit.cpp)
-# The spots each field's own script keeps apart from the map's name
+# The spots each area's own script keeps apart from the map's name
 SPOTS = {'a1_fild01': ('greenwood', ['.Sign']), 'a1_fild02': ('spore_hollow', ['.Swarm']),
          'a1_fild03': ('wolfrun_hills', ['.RouteA', '.RouteB']), 'a1_fild04': ('haunted_woods', ['.Route']),
          'a1_fild05': ('fallowfield', ['.Cart', '.Way', '.Stop']),
          'a1_fild07': ('adderstone', ['$@GulchWarm', '$@GulchFire']),
          'a1_fild08': ('mirefen', ['.Drum', '.Route', '.Ambush']),
+         'a1_dun03': ('moonlit_hollows', ['.Route']), 'a1_dun04': ('moonlit_hollows', ['.Lantern']),
          'a2_fild01': ('sunscorch', ['.Glint'])}
 
 
@@ -28,10 +30,10 @@ def places(script, name):
 
 
 class FieldsTests(unittest.TestCase):
-    """These fields stand on maps of our own, so nothing official vouches for their cells."""
+    """These fields and dungeons stand on maps of our own, so nothing official vouches for their cells."""
 
     def test_field_spots_should_be_reachable_when_players_start_at_the_waypoint(self):
-        self.assertEqual(len(WAYPOINTS), 14)
+        self.assertEqual(len(WAYPOINTS), 19)
         for name, waypoint in WAYPOINTS.items():
             with self.subTest(name):
                 steps = walk_steps(name, waypoint)
@@ -52,6 +54,12 @@ class FieldsTests(unittest.TestCase):
             for a, b in zip(points, points[1:] + points[:1]):
                 with self.subTest(script=script, array=array, a=a, b=b):
                     self.assertLessEqual(walk_steps(name, a).get(b, 99), LONGEST_WALK)
+
+    def test_herald_should_reach_the_shrine_door_when_given_every_leg(self):
+        points = places('moonlit_hollows', '.Route')
+        for a, b in zip(points, points[1:]):
+            with self.subTest(a=a, b=b):
+                self.assertLessEqual(walk_steps('a1_dun03', a).get(b, 99), LONGEST_WALK)
 
     def test_spawns_should_have_room_when_given_each_box(self):
         for name, waypoint in WAYPOINTS.items():

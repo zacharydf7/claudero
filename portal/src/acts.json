@@ -213,7 +213,7 @@
      "giver": "Sister Avel",
      "place": "Moonlit Hollows F1",
      "area": "Moonlit Hollows",
-     "description": "Defeat 30 Moon Foxes and 20 Lady's Sworn in the Lady's court, find Brother Oren in a side room off its southern halls, then return to Sister Avel.",
+     "description": "Defeat 30 Moon Foxes and 20 Lady's Sworn in the Lady's court, find Brother Oren by the tea house in the southwest, then return to Sister Avel.",
      "targets": [
       {
        "count": 30,

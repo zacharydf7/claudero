@@ -580,7 +580,7 @@ to the next, so a new player always knows where to go and never has to look up a
   tunnel, and six at a time are laden and drop it. The rest keep to their own part of the den: Brood Soldiers, which
   come to the aid of their own kind, in the north gallery and by the way out to the hills; the Dead Delvers, miners who
   never came out, in the Old Dig in the west; rooted Corpse Blooms, which poison from range and leave a cloud of spores
-  where they die, around the ring in the middle; and Brood Nurses, which heal the hurt, among the Amber Egg Sacs in the
+  where they die, in the green caves in the middle; and Brood Nurses, which heal the hurt, among the Amber Egg Sacs in the
   hatchery in the north-east. An egg sac hatches a Brood Worker once someone has been near it for 30 seconds. Every elite
   is a Broodcaller, which lays two eggs at half HP. The Delver Foreman comes back every 10 minutes: he brings the roof
   down on his target's spot every 15 seconds and whistles up three Dead Delvers at half HP. The den's boss, the Brood
@@ -791,7 +791,7 @@ to the next, so a new player always knows where to go and never has to look up a
   them back: 30 Moon Jellies and 20 Mire Kappas and the satchel the Kappa Elder found (A1Satchel), the Giant
   Dragonfly, 30 Drowned Prisoners and 30 Chained Mourners and the Ghostly Clerk's roll (A1Ledger), the Deadeye
   Warden, 40 Moon Acolytes and 10 Moonstone Chips, the Crypt Warden, and 30 Moon Foxes and 20 Lady's Sworn and
-  Brother Oren in a side room of the court (A1Pilgrim). Beating the Crypt Warden on its step takes its Shrine Seal
+  Brother Oren by the court's tea house (A1Pilgrim). Beating the Crypt Warden on its step takes its Shrine Seal
   (F_HollowsKill), which finishes the step and starts the next, and F_ActLocked keeps F4's door and waypoint shut
   until then. The ranger captain at Pilgrim's Rest takes the last step, the Lady, with the Elder's old reward. Steps
   3, 5 and 7 each give a unique from monsters of levels 20 to 40, a Silver Key and potions; Avel gives step 7's with
@@ -800,8 +800,8 @@ to the next, so a new player always knows where to go and never has to look up a
 - The Lady's Procession (#203) crosses F3 every even hour and the first time each character comes down to F3
   (A1Procession): the Lady's Herald, an NPC, walks from the west halls to the Shrine Door in about 5 minutes with 6
   Masked Dancers and 4 Lady's Sworn that fight only when attacked. Breaking the escort before she gets there drops a
-  Moonlit Invitation (60470) at the feet of everyone within 15 cells of her. On F4 the Fox-Sealed Door, in the side
-  room northeast of the court, takes one for 10 minutes in the Lady's guest room (a1_guest, a clone of Amatsu
+  Moonlit Invitation (60470) at the feet of everyone within 15 cells of her. On F4 the Fox-Sealed Door, at the back
+  of the Lady's court, takes one for 10 minutes in the Lady's guest room (a1_guest, a clone of Amatsu
   castle's top floor): a gift box with a Silver chest's loot from F4 (F_StarLoot in stars.txt) and 3 Moon Shards,
   and her diary.
 - Emberfall (#164) is the pilot of a world that changes after Act 5: rather than more acts, the acts players already
@@ -1043,11 +1043,11 @@ to the next, so a new player always knows where to go and never has to look up a
   the calculator picks for it, and most tie a second fourth-class skill to that one, which nothing in Tier 5 or 6 does. A
   skill they cast costs no AP and needs no status or weapon (uniquecast). Twenty of the Unmade's normal monsters carry
   one each, and each of its bosses has one of its own.
-- Every act map but the camps, Act 1's nine fields, Act 2's first five and Gloamhaven Manor is a clone of an official map
-  with its own name, monsters and NPCs, so official content stays where it was and can be replaced piece by piece.
-  deploy/maps.py builds the clones on the server and in the client. Emberfall Road and Hollow, and Glassrain Flats and
-  Glasstorm Wastes, still stand on the official ground that Greenwood Road, Spore Hollow, Sunscorch Flats and Windswept
-  Wastes had before their own maps.
+- Every act map but the camps, Act 1's nine fields, the Rotwood Den, the Moonlit Hollows, Act 2's first five fields and
+  Gloamhaven Manor is a clone of an official map with its own name, monsters and NPCs, so official content stays where
+  it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client. Emberfall
+  Road and Hollow, and Glassrain Flats and Glasstorm Wastes, still stand on the official ground that Greenwood Road,
+  Spore Hollow, Sunscorch Flats and Windswept Wastes had before their own maps.
 - Each area shows its name and recommended power when a player walks in.
 - Gravestones (#180, npc/custom/tombs.txt): a rare monster or field boss leaves a gravestone where it fell until it
   respawns, showing who killed it, when, and how long until it returns. For a cost in its own map's materials (Kafra

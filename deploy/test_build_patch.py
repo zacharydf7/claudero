@@ -1,5 +1,6 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import importlib
+import re
 import unittest
 from pathlib import Path
 
@@ -23,6 +24,15 @@ class BuildPatchTests(unittest.TestCase):
             left = [name for name in left if name not in taken]
 
         self.assertLess(sum((DATA.parent / name).stat().st_size for name in left), 50_000_000)
+
+    def test_patch_should_hold_every_model_and_texture_of_ours_when_a_map_or_model_names_it(self):
+        ours = "|".join({path.name for kind in ("model", "texture") for path in (DATA / kind).iterdir()}).encode()
+        for path in [*DATA.glob("*.rsw"), *DATA.glob("*.gnd"), *DATA.rglob("*.rsm")]:
+            named = {name.decode() for name in re.findall(rb"(?:%s)\\\w+\.(?:rsm|bmp)" % ours, path.read_bytes())}
+            missing = [name for name in named
+                       if not (DATA / {"rsm": "model", "bmp": "texture"}[name[-3:]] / name.replace("\\", "/")).is_file()]
+            with self.subTest(path.name):
+                self.assertEqual(missing, [])
 
 
 if __name__ == "__main__":

@@ -24,7 +24,7 @@ From [Spore Hollow](/wiki/hollow), take the west side at 12, 152. You come in ne
 | The north gallery | Around 106, 145 | Brood Soldiers |
 | The hatchery, in the northeast | Around 153, 130 | Brood Nurses, Amber Egg Sacs, the Brood Queen |
 | The Old Dig, the big cave in the west | Around 62, 69 | Dead Delvers, the Delver Foreman |
-| The Rot Garden, the ring in the middle | Around 137, 78 | Corpse Blooms |
+| The Rot Garden, the green caves in the middle | Around 137, 78 | Corpse Blooms |
 | The way out to the hills | Around 171, 29 | Brood Soldiers |
 
 If you have the Camp Elder's story quest **The Rotwood Den**, every monster you defeat here counts toward its 50. You get a skill
@@ -198,8 +198,8 @@ Wear all three for 5% more damage against Insects, or 10% when all three are set
 ## What's hidden here
 
 :::spoiler The Treasure Chests
-- One is at 183, 24 (by the way out to the hills), at 100, 165, at 37, 70 or at 166, 122.
-- The other is at 150, 44, at 168, 36 or at 165, 14.
+- One is at 162, 18 (by the way out to the hills), at 103, 171, at 22, 75 or at 122, 83.
+- The other is at 147, 51, at 189, 34 or at 178, 52.
 
 They move between these spots at midnight, and fill again. Each takes a Bronze Key.
 :::

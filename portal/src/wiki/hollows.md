@@ -76,7 +76,7 @@ then on. The next quest starts by itself, so go straight down.
 
 1. Defeat 30 Moon Foxes in the south of the fourth floor, around 165, 70 and 50, 75.
 2. Defeat 20 Lady's Sworn, around 65, 215, 55, 140 and 115, 240.
-3. Find Brother Oren, at 91, 99, in a side room off the southern halls.
+3. Find Brother Oren, at 91, 99, by the tea house in the southwest.
 
 Avel gives you the rewards for this one and the Shrine Seal together: a unique, a Silver Key, 5 Large Health Potions and 5 Large Mana Potions.
 
@@ -119,8 +119,8 @@ and Fire, with 90,000 HP. Use Water, and bring friends if you're near her level.
 
 1. **At first** four Lady's Sworn stand with her. Each one within 9 cells of her takes 15% off your damage. Defeat them first, or pull
    them away.
-2. **At 60% HP** she rises onto her dais, where nothing can hurt her, and lights four lanterns, one at each corner of
-   her court. Break all four within a minute, and she comes back down. If you don't, she heals 10% and lights
+2. **At 60% HP** she rises onto her dais, where nothing can hurt her, and lights four lanterns around it, one near
+   each corner. Break all four within a minute, and she comes back down. If you don't, she heals 10% and lights
    them again. Each lantern still burning sends out a Foxfire every 10 seconds.
 3. **Below 30% HP** she attacks faster and calls two Moon Foxes every 30 seconds. Every 12 seconds a red mark appears under her. Get more
    than 3 cells away from it within 2 seconds, or a ring of fire takes 25% of your Max HP.
@@ -211,7 +211,7 @@ from 65, 79 to the Shrine Door, marked on your minimap, with 6 Masked Dancers an
 They leave you alone until you attack. Defeat all ten before she arrives, and be within 15 cells of her when the last one falls. A
 Moonlit Invitation drops at your feet, so pick it up.
 
-Show it at the Fox-Sealed Door on the fourth floor, at 65, 258, next to the Lady's court. You have 10 minutes in her guest room. Her
+Show it at the Fox-Sealed Door on the fourth floor, at 65, 258, at the back of the Lady's court. You have 10 minutes in her guest room. Her
 gift box holds what a Silver Key chest would, and 3 Moon Shards.
 
 ## Ilse's gear
@@ -244,23 +244,23 @@ She's at 52, 20, at the entrance. Three pieces of one set give a bonus together,
 There are two chests on each floor. They move between their spots at midnight, and fill again. Each takes a Bronze Key.
 
 :::spoiler Floor 1
-- One at 261, 199, at 23, 99, at 192, 33 or at 57, 257.
-- One at 190, 275, at 247, 258 or at 112, 273.
+- One at 268, 201, at 50, 111, at 169, 56 or at 99, 220.
+- One at 188, 277, at 277, 73 or at 215, 163.
 :::
 
 :::spoiler Floor 2
-- One at 37, 211, at 215, 38, at 264, 263 or at 109, 116.
-- One at 117, 235, at 48, 138 or at 81, 189.
+- One at 86, 63, at 257, 264, at 74, 242 or at 210, 122.
+- One at 40, 167, at 30, 219 or at 144, 107.
 :::
 
 :::spoiler Floor 3
-- One at 12, 280, at 243, 49, at 86, 128 or at 205, 253.
-- One at 16, 67, at 118, 218 or at 176, 183.
+- One at 20, 261, at 260, 148, at 84, 49 or at 206, 278.
+- One at 20, 124, at 118, 229 or at 52, 196.
 :::
 
 :::spoiler Floor 4
-- One at 83, 206, at 248, 87, at 36, 57 or at 236, 255.
-- One at 30, 250, at 37, 204 or at 50, 230.
+- One at 52, 246, at 254, 88, at 20, 70 or at 225, 238.
+- One at 113, 228, at 80, 211 or at 87, 260.
 :::
 
 ## The monsters' tricks
