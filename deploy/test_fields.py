@@ -7,7 +7,7 @@ from stars.build import act_areas, walk_steps
 
 CUSTOM = Path(__file__).resolve().parents[1] / 'npc/custom'
 SCRIPTS = '\n'.join(path.read_text(encoding='utf-8') for path in sorted(CUSTOM.rglob('*.txt')))
-WAYPOINTS = {name: waypoint for name, _, _, waypoint in act_areas() if re.fullmatch(r'a1_fild0\d', name)}
+WAYPOINTS = {name: waypoint for name, _, _, waypoint in act_areas() if re.fullmatch(r'a1_fild0\d|a2_fild0[1-5]', name)}
 NOWHERE = {(0, 0), (1, 1)}    # anywhere on the map, and where scripts keep the NPCs they move into place
 LONGEST_WALK = 14  # what a monster walks around a corner (OFFICIAL_WALKPATH, src/map/unit.cpp)
 # The spots each field's own script keeps apart from the map's name
@@ -15,7 +15,8 @@ SPOTS = {'a1_fild01': ('greenwood', ['.Sign']), 'a1_fild02': ('spore_hollow', ['
          'a1_fild03': ('wolfrun_hills', ['.RouteA', '.RouteB']), 'a1_fild04': ('haunted_woods', ['.Route']),
          'a1_fild05': ('fallowfield', ['.Cart', '.Way', '.Stop']),
          'a1_fild07': ('adderstone', ['$@GulchWarm', '$@GulchFire']),
-         'a1_fild08': ('mirefen', ['.Drum', '.Route', '.Ambush'])}
+         'a1_fild08': ('mirefen', ['.Drum', '.Route', '.Ambush']),
+         'a2_fild01': ('sunscorch', ['.Glint'])}
 
 
 def places(script, name):
@@ -27,10 +28,10 @@ def places(script, name):
 
 
 class FieldsTests(unittest.TestCase):
-    """Act 1's fields stand on maps of our own, so nothing official vouches for their cells."""
+    """These fields stand on maps of our own, so nothing official vouches for their cells."""
 
     def test_field_spots_should_be_reachable_when_players_start_at_the_waypoint(self):
-        self.assertEqual(len(WAYPOINTS), 9)
+        self.assertEqual(len(WAYPOINTS), 14)
         for name, waypoint in WAYPOINTS.items():
             with self.subTest(name):
                 steps = walk_steps(name, waypoint)

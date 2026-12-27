@@ -20,10 +20,10 @@ a4_crypt02.rsw is nif_dun02.rsw in cold gray light.
 a5_isles.rsw is gld2_ald.rsw without its 73 bridge models, a5_isles.gnd is gld2_ald.gnd without the nine ground tiles that
 joined islands beside two bridges, and a5_isles.gat is gld2_ald.gat with every cell that has no ground under it closed.
 a5_vault02.rsw is herosria.rsw with a chair at the summit.
-The camps (a1_camp to a6_camp), Act 1's fields (a1_fild01 to a1_fild09) and Gloamhaven Manor (a1_man1l to a1_man3r) are
-maps of our own, built from official tiles and models. Their textures and changed models are in the hubs, fields and
-manor folders of texture/ and model/. A camp or a field takes only its sky, and its music unless it has a track, from the
-map it's listed as a copy of.
+The camps (a1_camp to a6_camp), Act 1's fields (a1_fild01 to a1_fild09), Act 2's first five (a2_fild01 to a2_fild05) and
+Gloamhaven Manor (a1_man1l to a1_man3r) are maps of our own, built from official tiles and models. Their textures and
+changed models are in the hubs, fields, act2 and manor folders of texture/ and model/. A camp or a field takes only its
+sky, and its music unless it has a track, from the map it's listed as a copy of.
 a6_vale2.rsw is bl_grass.rsw with blue dusk light. The minimaps of a5_isles and a5_coil, and of the official 1@gl_prq,
 which the client has none for, are drawn from their ground's textures.
 """
@@ -472,10 +472,13 @@ def read_table(name):
 
 
 def gat_cells(path):
-    """A client .gat file as (width, height, compressed cells), like read_cache's. It doesn't tell water from ground."""
+    """A client .gat file as (width, height, compressed cells), like read_cache's. Open ground that lies wholly below
+    the water level in the map's .rsw is water, where skills that need water work."""
     data = path.read_bytes()
     xs, ys = struct.unpack_from("<II", data, 6)
-    return xs, ys, zlib.compress(data[30:14 + 20 * xs * ys:20])
+    level = int(struct.unpack_from("<f", path.with_suffix(".rsw").read_bytes(), 166)[0])  # up to version 2.1
+    cells = struct.iter_unpack("<4fI", data[14:14 + 20 * xs * ys])  # its corners' heights, which grow downward, and type
+    return xs, ys, zlib.compress(bytes(3 if kind == 0 and min(corners) > level else kind for *corners, kind in cells))
 
 
 def set_block(path, lines):

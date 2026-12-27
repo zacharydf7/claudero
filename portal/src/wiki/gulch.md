@@ -161,7 +161,7 @@ marked on your map, because that's the puzzle. You get a Silver Key and 5 Salted
 ## What's hidden here
 
 :::spoiler The Treasure Chest
-At 55, 215, at 246, 70, at 236, 261 or at 173, 172.
+At 54, 197, at 219, 55, at 258, 246 or at 174, 166.
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

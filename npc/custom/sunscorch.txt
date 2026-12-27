@@ -84,8 +84,8 @@ OnInit:
 	// Where the Glare's glints can be, .Glints of them each time, of which .Caches are real
 	setarray .GlintX, 32, 44, 53, 60, 61, 80, 109, 111, 130, 131, 132, 159, 180, 212, 216, 219, 229, 282, 290, 292, 299,
 		341, 349, 351;
-	setarray .GlintY, 237, 102, 54, 285, 166, 232, 42, 139, 259, 91, 189, 141, 80, 193, 284, 134, 60, 78, 143, 199, 276,
-		118, 183, 241;
+	setarray .GlintY, 237, 102, 59, 285, 166, 232, 42, 139, 259, 91, 189, 141, 80, 193, 284, 134, 60, 78, 144, 199, 276,
+		118, 183, 242;
 	.Glints = 10;
 	.Caches = 3;
 	// The Packleader basks within .Bask cells of its rock.
@@ -749,7 +749,7 @@ a2_fild01,176,250,4	script	Noon Stone	4_RUNESTONE,{
 // - Swallowed Whole (92020): the Sunback Packleader ate the last one.
 // - The Legend (92021): put the six plates' lines in order. Quest 97026 keeps them, word for word, in the log.
 // $@SunPlate$ has the lines in the right order, and .Found how the plates were found: four heaps, the Haze, the wolf.
-a2_fild01,165,262,4	script	Archivist Nasrin	4_F_SCIENCE,{
+a2_fild01,164,262,4	script	Archivist Nasrin	4_F_SCIENCE,{
 	while (.@step < 5 && checkquest(.Quest[.@step]) == 2)
 		.@step++;
 	mes "[Archivist Nasrin]";

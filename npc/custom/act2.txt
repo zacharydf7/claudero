@@ -1,7 +1,8 @@
 //===== Act 2 ================================================
 //= The second act, a desert, for about levels 33 to 56. The Caravan Masters in both camps travel between Hunter's Rest
-//= and Dunewatch, the Act 2 camp, once the character has beaten the Moonlit Lady. Like Act 1's, every map but the camp
-//= is a clone of an official one (deploy/maps.py), and the camp has every service Hunter's Rest has.
+//= and Dunewatch, the Act 2 camp, once the character has beaten the Moonlit Lady. The camp, which has every
+//= service Hunter's Rest has, and the first five fields are maps of our own. The rest are clones of official ones
+//= (deploy/maps.py).
 //=
 //= Dunewatch > Sunscorch Flats > Chittering Canyon > Windswept Wastes > Valley of Kings > Sun King's Descent F1 to F3 >
 //= Sun King's Sanctum, with side ways: the Whistling Spires between Sunscorch Flats and Chittering Canyon, south of the
@@ -43,9 +44,9 @@ a2_fild07	mapflag	loadevent
 a2_fild08	mapflag	loadevent
 
 //===== Warps ================================================
-// As in Act 1, each warp sits where the original map's own warp was, and exits whose original neighbors aren't part
-// of the act are paired across the act. The crypt and the sanctum, which have no way in on the originals, get portals,
-// and where a map has a second way in, its gate sits at a dead end of the original.
+// As in Act 1, on a clone each warp sits where the original map's own warp was, and exits whose original neighbors
+// aren't part of the act are paired across the act. The crypt and the sanctum, which have no way in on the originals,
+// get portals, and where a map has a second way in, its gate sits at a dead end of the original.
 
 a2_camp,134,82,0	warp	a2_camp_fild01	1,4,a2_fild01,37,246
 a2_fild01,33,246,0	warp	a2_fild01_camp	1,1,a2_camp,129,82
@@ -135,11 +136,11 @@ a2_dun03,240,60,0	warp	a2_dun03_dun04	1,1,a2_dun04,24,27
 a2_dun04,24,22,0	warp	a2_dun04_dun03	1,1,a2_dun03,240,64
 a2_dun04,276,22,0	warp	a2_dun04_dun03b	1,1,a2_dun03,240,64
 
-// The Glassfall: the portal in Sunscorch Flats' north-west pocket and the way back stand on the same spot of the two
-// copies of the map, so walking through feels like stepping into the same desert, glassed. Only characters who have
-// beaten the Valkyrie Queen get through (F_ActLocked in acts.txt). Glassrain Flats' east road leads on to the
-// Glasstorm Wastes, where the Windswept Wastes' south road comes in; the copies' other exits stay closed until the
-// Glassfall spreads further.
+// The Glassfall: the portal in Sunscorch Flats' north-west pocket and the way back have the same coordinates. Glassrain
+// Flats and the Glasstorm Wastes keep the ground Sunscorch Flats and the Windswept Wastes had before their own maps.
+// Only characters who have beaten the Valkyrie Queen get through (F_ActLocked in acts.txt). Glassrain Flats' east road
+// leads on to the Glasstorm Wastes, where the Windswept Wastes' south road comes in; the glassed maps' other exits stay
+// closed until the Glassfall spreads further.
 a2_fild01,50,298,0	script	Glittering Portal	WARPNPC,1,1,{
 OnTouch:
 	if (callfunc("F_ActLocked", 2, inarray($@A2Maps$, "a2_glass01"))) {

@@ -3,6 +3,7 @@ import re
 import unittest
 from pathlib import Path
 
+from stars.build import walk_steps
 from test_skyfall import reachable
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,6 +11,7 @@ SCRIPT = (ROOT / 'npc/custom/wastes.txt').read_text(encoding='utf-8')
 ACT2 = (ROOT / 'npc/custom/act2.txt').read_text(encoding='utf-8')
 GUIDE = re.sub(r'\s+', ' ', (ROOT / 'portal/src/guides/wastes.md').read_text(encoding='utf-8'))
 START = (184, 24)
+LONGEST_WALK = 14  # what a monster walks around a corner (OFFICIAL_WALKPATH, src/map/unit.cpp)
 
 
 def numbers(name):
@@ -33,7 +35,9 @@ class WalkTests(unittest.TestCase):
         found = reachable('a2_fild03', START)
         points = [divmod(point, 1000) for point in numbers('Loop')]
         self.assertEqual([at for at in points if at not in found], [])
-        self.assertLessEqual(max(far(a, b) for a, b in zip(points, points[1:] + points[:1])), 12)
+        legs = list(zip(points, points[1:] + points[:1]))
+        self.assertLessEqual(max(far(a, b) for a, b in legs), 12)
+        self.assertLessEqual(max(walk_steps('a2_fild03', a).get(b, 99) for a, b in legs), LONGEST_WALK)
 
     def test_places_should_be_reachable_when_given_everything_to_click(self):
         found = reachable('a2_fild03', START)

@@ -92,7 +92,7 @@ function	script	F_StarData	{
 	$@StarBosses$[11] = " 31561 ";
 	$@StarQuests$[11] = "91095 91096 91097 91098 91099 91100 91101"; $@StarQuestCount[11] = 7;
 	$@StarChests[11] = 1;
-	setarray $@StarSpotX[88], 55, 246, 236, 173; setarray $@StarSpotY[88], 215, 70, 261, 172; $@StarSpots[22] = 4;
+	setarray $@StarSpotX[88], 54, 219, 258, 174; setarray $@StarSpotY[88], 197, 55, 246, 166; $@StarSpots[22] = 4;
 	$@StarMaps$[12] = "a1_fild08"; $@StarNames$[12] = "Mirefen";
 	$@StarRegion[12] = 1; $@StarHunt[12] = 500; $@StarTier[12] = 1;
 	$@StarMobs$[12] = " 31162 31008 31164 31165 31562 31149 ";
@@ -113,7 +113,7 @@ function	script	F_StarData	{
 	$@StarBosses$[14] = " 31183 ";
 	$@StarQuests$[14] = "92001 92017 92018 92019 92020 92021 92022 92023"; $@StarQuestCount[14] = 8;
 	$@StarChests[14] = 1;
-	setarray $@StarSpotX[112], 349, 34, 140, 283; setarray $@StarSpotY[112], 255, 74, 217, 49; $@StarSpots[28] = 4;
+	setarray $@StarSpotX[112], 360, 59, 145, 267; setarray $@StarSpotY[112], 192, 87, 291, 64; $@StarSpots[28] = 4;
 	$@StarMaps$[15] = "a2_crypt"; $@StarNames$[15] = "Embalmer's Crypt";
 	$@StarRegion[15] = 2; $@StarHunt[15] = 500; $@StarTier[15] = 1;
 	$@StarMobs$[15] = " 31074 31184 31075 31185 31076 31187 31186 ";
@@ -128,7 +128,7 @@ function	script	F_StarData	{
 	$@StarBosses$[16] = " 31200 31199 ";
 	$@StarQuests$[16] = "92003 92032 92033"; $@StarQuestCount[16] = 3;
 	$@StarChests[16] = 1;
-	setarray $@StarSpotX[128], 262, 147, 81, 203; setarray $@StarSpotY[128], 110, 321, 135, 211; $@StarSpots[32] = 4;
+	setarray $@StarSpotX[128], 262, 120, 162, 235; setarray $@StarSpotY[128], 171, 78, 322, 73; $@StarSpots[32] = 4;
 	$@StarMaps$[17] = "a2_hive01"; $@StarNames$[17] = "The Burrow F1";
 	$@StarRegion[17] = 2; $@StarHunt[17] = 500; $@StarTier[17] = 2;
 	$@StarMobs$[17] = " 31201 31202 31204 31203 ";
@@ -150,21 +150,21 @@ function	script	F_StarData	{
 	$@StarBosses$[19] = " 31220 31219 ";
 	$@StarQuests$[19] = "92007 92042 92043 92044 92045 92046 92047"; $@StarQuestCount[19] = 7;
 	$@StarChests[19] = 1;
-	setarray $@StarSpotX[152], 96, 295, 327, 147; setarray $@StarSpotY[152], 327, 92, 289, 164; $@StarSpots[38] = 4;
+	setarray $@StarSpotX[152], 238, 359, 98, 38; setarray $@StarSpotY[152], 361, 91, 166, 301; $@StarSpots[38] = 4;
 	$@StarMaps$[20] = "a2_fild04"; $@StarNames$[20] = "Mirage Oasis";
 	$@StarRegion[20] = 2; $@StarHunt[20] = 500; $@StarTier[20] = 2;
 	$@StarMobs$[20] = " 31223 31225 31224 31222 31228 31227 ";
 	$@StarBosses$[20] = " 31005 31230 ";
 	$@StarQuests$[20] = "90103 92006 92048 92049 92050 92051 92052"; $@StarQuestCount[20] = 7;
 	$@StarChests[20] = 1;
-	setarray $@StarSpotX[160], 246, 39, 355, 182; setarray $@StarSpotY[160], 47, 231, 233, 144; $@StarSpots[40] = 4;
+	setarray $@StarSpotX[160], 231, 86, 369, 32; setarray $@StarSpotY[160], 79, 243, 255, 126; $@StarSpots[40] = 4;
 	$@StarMaps$[21] = "a2_fild05"; $@StarNames$[21] = "Valley of Kings";
 	$@StarRegion[21] = 2; $@StarHunt[21] = 500; $@StarTier[21] = 2;
 	$@StarMobs$[21] = " 31231 31232 31235 31234 31237 31238 ";
 	$@StarBosses$[21] = " 31241 31240 ";
 	$@StarQuests$[21] = "92004 92054 92055 92056 92057 92058 92059"; $@StarQuestCount[21] = 7;
 	$@StarChests[21] = 1;
-	setarray $@StarSpotX[168], 51, 352, 234, 206; setarray $@StarSpotY[168], 193, 381, 70, 274; $@StarSpots[42] = 4;
+	setarray $@StarSpotX[168], 82, 372, 47, 217; setarray $@StarSpotY[168], 48, 310, 350, 167; $@StarSpots[42] = 4;
 	$@StarMaps$[22] = "a2_dun01"; $@StarNames$[22] = "Sun King's Descent F1";
 	$@StarRegion[22] = 2; $@StarHunt[22] = 500; $@StarTier[22] = 2;
 	$@StarMobs$[22] = " 31242 31243 31710 31244 ";
@@ -1092,20 +1092,20 @@ a1_dun04,83,206,0	duplicate(StarChest)	Treasure Chest#a1_dun04_0	1324,8,8
 a1_dun04,30,250,0	duplicate(StarChest)	Treasure Chest#a1_dun04_1	1324,8,8
 a1_fild05,204,19,0	duplicate(StarChest)	Treasure Chest#a1_fild05_0	1324,8,8
 a1_fild06,335,168,0	duplicate(StarChest)	Treasure Chest#a1_fild06_0	1324,8,8
-a1_fild07,55,215,0	duplicate(StarChest)	Treasure Chest#a1_fild07_0	1324,8,8
+a1_fild07,54,197,0	duplicate(StarChest)	Treasure Chest#a1_fild07_0	1324,8,8
 a1_fild08,318,63,0	duplicate(StarChest)	Treasure Chest#a1_fild08_0	1324,8,8
 a1_fild09,180,354,0	duplicate(StarChest)	Treasure Chest#a1_fild09_0	1324,8,8
-a2_fild01,349,255,0	duplicate(StarChest)	Treasure Chest#a2_fild01_0	1324,8,8
+a2_fild01,360,192,0	duplicate(StarChest)	Treasure Chest#a2_fild01_0	1324,8,8
 a2_crypt,168,209,0	duplicate(StarChest)	Treasure Chest#a2_crypt_0	1324,8,8
 a2_crypt,233,218,0	duplicate(StarChest)	Treasure Chest#a2_crypt_1	1324,8,8
-a2_fild02,262,110,0	duplicate(StarChest)	Treasure Chest#a2_fild02_0	1324,8,8
+a2_fild02,262,171,0	duplicate(StarChest)	Treasure Chest#a2_fild02_0	1324,8,8
 a2_hive01,42,48,0	duplicate(StarChest)	Treasure Chest#a2_hive01_0	1324,8,8
 a2_hive01,91,40,0	duplicate(StarChest)	Treasure Chest#a2_hive01_1	1324,8,8
 a2_hive02,216,39,0	duplicate(StarChest)	Treasure Chest#a2_hive02_0	1324,8,8
 a2_hive02,200,159,0	duplicate(StarChest)	Treasure Chest#a2_hive02_1	1324,8,8
-a2_fild03,96,327,0	duplicate(StarChest)	Treasure Chest#a2_fild03_0	1324,8,8
-a2_fild04,246,47,0	duplicate(StarChest)	Treasure Chest#a2_fild04_0	1324,8,8
-a2_fild05,51,193,0	duplicate(StarChest)	Treasure Chest#a2_fild05_0	1324,8,8
+a2_fild03,238,361,0	duplicate(StarChest)	Treasure Chest#a2_fild03_0	1324,8,8
+a2_fild04,231,79,0	duplicate(StarChest)	Treasure Chest#a2_fild04_0	1324,8,8
+a2_fild05,82,48,0	duplicate(StarChest)	Treasure Chest#a2_fild05_0	1324,8,8
 a2_dun01,258,121,0	duplicate(StarChest)	Treasure Chest#a2_dun01_0	1324,8,8
 a2_dun01,194,32,0	duplicate(StarChest)	Treasure Chest#a2_dun01_1	1324,8,8
 a2_dun02,141,144,0	duplicate(StarChest)	Treasure Chest#a2_dun02_0	1324,8,8

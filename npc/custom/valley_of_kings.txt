@@ -1513,5 +1513,5 @@ OnInit:
 		"sandwich in it. It's older than you are.";
 	close;
 }
-a2_fild05,57,198,4	duplicate(ValleyCache)	Old Cache#vk0	4_WOODBOX
+a2_fild05,56,198,4	duplicate(ValleyCache)	Old Cache#vk0	4_WOODBOX
 a2_fild05,107,12,4	duplicate(ValleyCache)	Old Cache#vk1	4_WOODBOX

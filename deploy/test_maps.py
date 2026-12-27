@@ -1,9 +1,12 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
+import struct
+import tempfile
 import unittest
+import zlib
 from pathlib import Path
 
 from database.client import _chunk_main
-from maps import CLONES, with_skies
+from maps import CLONES, gat_cells, with_skies
 
 SKIES = (Path(__file__).parent / 'client/mapskydata.lub').read_bytes()
 SETGLOBAL, SETTABLE, GETTABLE = 7, 9, 6
@@ -31,6 +34,20 @@ class SkiesTests(unittest.TestCase):
 
     def test_with_skies_should_change_nothing_when_no_original_has_a_sky(self):
         self.assertEqual(with_skies(SKIES, [('copy', 'nowhere')]), SKIES)
+
+
+
+class CellsTests(unittest.TestCase):
+    def test_gat_cells_should_mark_water_when_open_ground_lies_below_its_level(self):
+        dry, edge, under = (4, 4, 4, 4), (6, 6, 4, 4), (6, 6, 6, 6)  # the corners' heights, which grow downward
+        cells = [(dry, 0), (edge, 0), (under, 0), (dry, 1), (under, 1)]  # 0 is open, 1 closed
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'pool.gat'
+            path.write_bytes(b'GRAT\1\2' + struct.pack('<2I', 5, 1)
+                             + b''.join(struct.pack('<4fI', *corners, kind) for corners, kind in cells))
+            path.with_suffix('.rsw').write_bytes(b'GRSW\2\1' + bytes(160) + struct.pack('<f', 5))
+            width, height, packed = gat_cells(path)
+        self.assertEqual((width, height, zlib.decompress(packed)), (5, 1, bytes([0, 0, 3, 1, 1])))
 
 
 if __name__ == '__main__':
