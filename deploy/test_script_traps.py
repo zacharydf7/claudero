@@ -174,6 +174,11 @@ class ScriptTrapTests(unittest.TestCase):
             ended = re.findall(r'\bsc_end[ (]+(SC_\w+)', path.read_text(encoding='utf-8'))
             self.assertEqual(lasting & set(ended), set(), path.name)
 
+    def test_a_maps_search_should_lift_the_loop_guard_when_the_map_is_full(self):
+        script = (ROOT / 'npc/custom/haunted_woods.txt').read_text(encoding='utf-8')
+        search = script.split('function\tscript\tF_MapMob\t{')[1].split('\n}')[0]
+        self.assertLess(search.index('\tfreeloop(1);'), search.index('\tfor ('))
+
     def test_guarded_indexes_should_find_only_what_can_go_below_0_when_given_choices(self):
         self.assertEqual(guarded_indexes('mes .@n ? .Name$[.@n - 1] : "Nobody - 1";'), ['.@n - 1'])
         self.assertEqual(guarded_indexes('mes .@n < 7 ? .A$[.@n] : .B$[(.@n - 7) * 3];'), ['(.@n - 7) * 3'])

@@ -34,6 +34,8 @@ function	script	F_MapMob	{
 			return getarg(0);
 	}
 	.@n = getmapunits(BL_MOB, getarg(1), .@gids);
+	// A full map takes more jumps than one script run allows.
+	freeloop(1);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		getunitdata .@gids[.@i], .@unit;
 		if (.@unit[UMOB_MOBID] == getarg(2))
