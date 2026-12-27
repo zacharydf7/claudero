@@ -15,7 +15,7 @@ official ones. It writes:
   the acts, of its race or element, that drop a card and aren't bosses; and the catalyst options' client text,
   "Catalyst: <race> race" or "Catalyst: <element> element"
 
-Rerun it after changing WAYSTONES or the areas' spawns, from anywhere:
+Rerun it after changing WAYSTONES (deploy/maps.py first), the areas' maps or their spawns, from anywhere:
 python deploy/waystones.py
 """
 import importlib.util
@@ -40,6 +40,9 @@ INSTANCE_DB = ROOT / 'db/import/instance_db.yml'
 FIRST_INSTANCE = 110
 # Objectives stay within this many steps of the entrance, so a run's walking stays short on big fields.
 REACH = 70
+# The ground is open for this many cells around the boss, or for as many as the map has, so it doesn't stand in a doorway
+# or on a bridge.
+BOSS_ROOM = 5
 # How far the four Frost Wells are from the boss's cell, in cells and in steps to walk: Pyrehowl is put out within 3
 # cells of one (F_WayHeat), so none may be near where it stands.
 WELL_NEAR, WELL_FAR = 7, 13
@@ -216,20 +219,24 @@ def strength(mob):
 
 def main():
     mobs = bestiary.monsters()
-    cache = read_cache(ROOT / 'db/map_cache.dat') | read_cache(ROOT / 'db/re/map_cache.dat')
+    cache = read_cache(ROOT / 'db/import/map_cache.dat')
     found = spawns(mobs)
     setup, places, instances = [], [], []
     names, shown, bosses, hells = [], [], [], []
-    for index, (name, source, title, area) in enumerate(WAYSTONES, 1):
-        pool, boss = area_monsters(mobs, found[area or source], False)
-        assert len(pool) >= 4, f'{name}: fewer than four regular monsters on {area or source}'
+    for index, (name, source, title, start) in enumerate(WAYSTONES, 1):
+        pool, boss = area_monsters(mobs, found[source], False)
+        assert len(pool) >= 4, f'{name}: fewer than four regular monsters on {source}'
 
-        xs, ys, packed = cache[source]
+        xs, ys, packed = cache[name]
         cells = zlib.decompress(packed)
-        door = entrance(cells, xs, ys)
+        door = start or entrance(cells, xs, ys)
+        assert open_ground(cells, xs, ys, *door), f'{name}: the start {door} is not on open ground'
         reach = steps_from(cells, xs, ys, door)
         near = [c for c, s in reach.items() if 12 <= s <= REACH and open_ground(cells, xs, ys, *c)]
-        boss_at = max(near, key=lambda c: reach[c])
+        for r in range(BOSS_ROOM, 0, -1):
+            if roomy := [c for c in near if open_ground(cells, xs, ys, *c, r)]:
+                break
+        boss_at = max(roomy, key=lambda c: reach[c])
         [ward] = spread([c for c in near if ward_room(cells, xs, ys, c) >= WARD_ROOM], [door, boss_at], 1)
         braziers = spread(near, [door, boss_at, ward], 4)
         relics = spread(near, [door, boss_at, ward, *braziers], 10)

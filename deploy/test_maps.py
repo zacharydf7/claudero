@@ -94,6 +94,15 @@ class CopiesTests(unittest.TestCase):
             self.assertEqual([files[f'{name}.{ext}'] for ext in ('rsw', 'gat', 'gnd')],
                              [f'{source}.{ext}' for ext in ('rsw', 'gat', 'gnd')], name)
 
+    def test_copies_should_be_of_our_own_map_when_an_area_has_one(self):
+        """An instance on the official map an area once copied would no longer look like the area (#306)."""
+        def ours(name):
+            return (REPO / f'client-patch/data/{name}.gat').exists()
+        areas = {source: name for name, source, *_ in CLONES if ours(name)}
+        for name, source, shown, _ in CLONES:
+            if shown and not ours(name):    # a Memory Rift has no name, and is meant to be the official map
+                self.assertNotIn(source, areas, name)
+
 
 if __name__ == '__main__':
     unittest.main()

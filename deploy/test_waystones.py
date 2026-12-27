@@ -10,8 +10,8 @@ sys.path.insert(0, str(ROOT / 'deploy'))
 from maps import WAYSTONES, read_cache  # noqa: E402
 from stars.build import walk_steps  # noqa: E402
 from waystones import (  # noqa: E402
-    CATALYST_LEAST, CATALYSTS, NAME_TABLE, OPTION_DB, REACH, WARD_ROOM, WARD_SIDES, WARD_WALK, WELL_FAR, WELL_NEAR,
-    bestiary, steps_from)
+    BOSS_ROOM, CATALYST_LEAST, CATALYSTS, NAME_TABLE, OPTION_DB, REACH, WARD_ROOM, WARD_SIDES, WARD_WALK, WELL_FAR,
+    WELL_NEAR, bestiary, steps_from, walkable)
 
 SCRIPT = (ROOT / 'npc/custom/waystone_maps.txt').read_text(encoding='utf-8')
 INSTANCES = (ROOT / 'db/import/instance_db.yml').read_text(encoding='utf-8')
@@ -43,6 +43,17 @@ class WaystoneMapsTest(unittest.TestCase):
                 self.assertEqual(len(found), 22)
                 for spot in spots:
                     self.assertLessEqual(reach.get(spot, REACH + 1), REACH, spot)
+
+    def test_bosses_should_stand_on_open_ground_when_given_every_map(self):
+        for index, (name, *_rest) in enumerate(WAYSTONES, 1):
+            with self.subTest(name=name):
+                x, y = (int(re.search(r"'Boss%s = (\d+);" % axis, case(index))[1]) for axis in 'XY')
+                xs, ys, packed = CACHE[name]
+                cells = zlib.decompress(packed)
+                near = range(-BOSS_ROOM, BOSS_ROOM + 1)
+                room = sum(walkable(cells, xs, ys, x + i, y + j) for i in near for j in near)
+                least = 0.7 if name in ('ws_clock', 'ws_ship') else 1    # two cramped official floors
+                self.assertGreaterEqual(room, least * len(near) ** 2)
 
     def test_wards_should_have_room_for_a_pack_on_every_side_when_given_every_ward(self):
         # A pack sent into a wall never comes, and the run waits for it forever (#303). The sides are S_Pack's.

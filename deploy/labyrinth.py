@@ -8,7 +8,7 @@ or the chest). It writes:
   with a last digit of their own
 - db/import/instance_db.yml's Labyrinth entry, between its markers
 
-Rerun it after changing LABYRINTH or the areas' spawns, from anywhere:
+Rerun it after changing LABYRINTH (deploy/maps.py first), the areas' maps or their spawns, from anywhere:
 python deploy/labyrinth.py
 """
 import sys
@@ -45,18 +45,18 @@ def nearest(cells, xs, ys, reach, target, taken):
 
 def main():
     mobs = bestiary.monsters()
-    cache = read_cache(ROOT / 'db/map_cache.dat') | read_cache(ROOT / 'db/re/map_cache.dat')
+    cache = read_cache(ROOT / 'db/import/map_cache.dat')
     found = {}
     for m in spawn_lines(mobs, 'act*.txt'):
         found.setdefault(m[1], []).append((int(m[2]), int(m[3])))
     setup, places = [], []
-    for floor, (name, source, title, area) in enumerate(LABYRINTH, 1):
-        pool, boss = area_monsters(mobs, found[area], True)
+    for floor, (name, source, title) in enumerate(LABYRINTH, 1):
+        pool, boss = area_monsters(mobs, found[source], True)
         if floor == len(LABYRINTH):
             boss = LAST_BOSS
-        assert len(pool) >= 3, f'{name}: fewer than three regular monsters on {area}'
+        assert len(pool) >= 3, f'{name}: fewer than three regular monsters on {source}'
 
-        xs, ys, packed = cache[source]
+        xs, ys, packed = cache[name]
         cells = zlib.decompress(packed)
         start = entrance(cells, xs, ys)
         reach = steps_from(cells, xs, ys, start)
@@ -77,7 +77,7 @@ def main():
         guide = nearest(cells, xs, ys, reach, (start[0] + 3, start[1]), taken)
 
         tag = 300 + floor
-        setup += [f'\tcase {floor}:\t// {title} ({area})',
+        setup += [f'\tcase {floor}:\t// {title} ({source})',
                   f'\t\t\'Map$ = "{name}";',
                   f'\t\tsetarray \'Mobs, {", ".join(map(str, pool))};',
                   f'\t\t\'BossId = {boss};\t// {mobs[boss]["Name"]}',

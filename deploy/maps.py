@@ -204,15 +204,16 @@ CLONES = [
      for i, source in enumerate(sources)]
 
 # The Star Atlas's Waystone maps (npc/custom/waystones.txt, deploy/waystones.py): instance copies of six Act 4 and 5
-# areas, whose monsters they take, and six classic dungeon floors, with their official monsters. They come after the
-# rifts so that adding them keeps every other map's ID.
+# areas and six classic dungeon floors, with the monsters of the map each copies. The last value is the cell a run
+# starts from, or None for the one nearest the map's middle; the four given have twice the ground for objectives within
+# a run's reach, or more. They come after the rifts so that adding them keeps every other map's ID.
 WAYSTONES = [
-    ("ws_heath", "nif_fild02", "Waystone: Gallows Heath", "a4_fild01"),
-    ("ws_abbey", "abbey02", "Waystone: Ashen Cathedral", "a4_abbey02"),
-    ("ws_damned", "gefenia02", "Waystone: Damned City", "a4_dun02"),
-    ("ws_cloud", "hu_fild05", "Waystone: Cloudbreak Ridge", "a5_fild02"),
-    ("ws_rime", "ice_dun02", "Waystone: Rimeholt", "a5_ice02"),
-    ("ws_temple", "odin_tem02", "Waystone: Allfather's Temple", "a5_tem02"),
+    ("ws_heath", "a4_fild01", "Waystone: Gallows Heath", (323, 227)),
+    ("ws_abbey", "a4_abbey02", "Waystone: Ashen Cathedral", None),
+    ("ws_damned", "a4_dun02", "Waystone: Damned City", (115, 211)),
+    ("ws_cloud", "a5_fild02", "Waystone: Cloudbreak Ridge", (227, 313)),
+    ("ws_rime", "a5_ice02", "Waystone: Rimeholt", None),
+    ("ws_temple", "a5_tem02", "Waystone: Allfather's Temple", (260, 115)),
     ("ws_church", "gl_chyard", "Waystone: Glast Heim Churchyard", None),
     ("ws_payon", "pay_dun04", "Waystone: Payon Cave", None),
     ("ws_clock", "c_tower4", "Waystone: Clock Tower", None),
@@ -233,11 +234,11 @@ CLONES += [
 # The Labyrinth's floors (npc/custom/labyrinth.txt, deploy/labyrinth.py): instance copies of three act areas, whose
 # monsters they take, last for the same reason.
 LABYRINTH = [
-    ("lab_f1", "um_dun01", "The Labyrinth F1", "a3_root01"),
-    ("lab_f2", "ve_fild02", "The Labyrinth F2", "a2_fild05"),
-    ("lab_f3", "gefenia04", "The Labyrinth F3", "a4_dun04"),
+    ("lab_f1", "a3_root01", "The Labyrinth F1"),
+    ("lab_f2", "a2_fild05", "The Labyrinth F2"),
+    ("lab_f3", "a4_dun04", "The Labyrinth F3"),
 ]
-CLONES += [(name, source, shown, None) for name, source, shown, _ in LABYRINTH]
+CLONES += [(*floor, None) for floor in LABYRINTH]
 
 # The Dragon's Hoard (npc/custom/ventures.txt), last for the same reason: Nidhoggur's Nest's second floor, its tunnels
 # and the nest above them.
@@ -567,10 +568,10 @@ def main():
         if not (tables / "texture" / MINIMAP.format(name).replace("\\", "/")).exists():
             resources.append(f"{MINIMAP.format(name)}#{known.get(minimap, minimap)}#")
         names.append(f"{name}.rsw#{title}#")
-        if track is not None:
-            songs.append(f"{name}.rsw#bgm\\\\{track}.mp3#")
-        elif f"{source}.rsw" in music:
-            songs.append(f"{name}.rsw#{music[source + '.rsw']}#")
+        song = music.get(f"{source}.rsw") if track is None else f"bgm\\\\{track}.mp3"
+        if song:
+            music[f"{name}.rsw"] = song  # for the copies of this map, which come after it
+            songs.append(f"{name}.rsw#{song}#")
     set_block(tables / "resnametable.txt", resources)
     set_block(tables / "mapnametable.txt", names)
     set_block(tables / "mp3nametable.txt", songs)

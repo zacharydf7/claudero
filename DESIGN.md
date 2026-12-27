@@ -1044,10 +1044,10 @@ to the next, so a new player always knows where to go and never has to look up a
   the calculator picks for it, and most tie a second fourth-class skill to that one, which nothing in Tier 5 or 6 does. A
   skill they cast costs no AP and needs no status or weapon (uniquecast). Twenty of the Unmade's normal monsters carry
   one each, and each of its bosses has one of its own.
-- The camps, every field and dungeon floor from Act 1 to the Unmade and Gloamhaven Manor are maps of our own. The other act
-  maps, the Memory Rifts and the instances, are clones of official maps with their own names, monsters and NPCs, so
-  official content stays where it was. deploy/maps.py builds all of them on the server and in the client. The Waystone
-  maps named after Act 4's and Act 5's areas still stand on the official ground those areas had before their own maps.
+- The camps, every field and dungeon floor from Act 1 to the Unmade and Gloamhaven Manor are maps of our own, and so are the
+  Waystone maps and Labyrinth floors that copy them. The other act maps, the Memory Rifts and the other instances, are
+  clones of official maps with their own names, monsters and NPCs, so official content stays where it was. deploy/maps.py
+  builds all of them on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
 - Gravestones (#180, npc/custom/tombs.txt): a rare monster or field boss leaves a gravestone where it fell until it
   respawns, showing who killed it, when, and how long until it returns. For a cost in its own map's materials (Kafra
@@ -1151,10 +1151,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Empowered, the boss sometimes leaves its chase unique (1% at Tier 1 to 3% at Tier 5): the Poring King's Crown and
   the Mine Tyrant's Pick.
   The third is the Labyrinth (npc/custom/labyrinth.txt, the first endgame Venture), opened by the Labyrinth Warden
-  beside the Star Atlas at a Waystone tier from 1 to 10. Its three floors stand on the official ground that the
-  Rootdeep's first floor, the Valley of Kings and the Pale Throne started on, with those areas' monsters and bosses
-  raised to the tier (deploy/labyrinth.py places the rooms). Each floor has four rooms and its boss; after each, the
-  leader picks the next from two or three doors:
+  beside the Star Atlas at a Waystone tier from 1 to 10. Its three floors are copies of the Rootdeep's
+  first floor, the Valley of Kings and the Pale Throne, with those areas' monsters and bosses raised to the tier
+  (deploy/labyrinth.py places the rooms). Each floor has four rooms and its boss; after each, the leader picks the
+  next from two or three doors:
   Fight (two waves, then a Favor), Elite (a champion and two waves, then a Greater Favor), Treasure (a guarded cache
   of Threads and a find), Rest (a spring with 30 Resolve), Shop (Favors and Resolve for Threads) and Bargain (a big
   Favor, or more Threads, for a curse that lasts the run). Favors (FAVORS.md) last for the run only. Resolve starts at

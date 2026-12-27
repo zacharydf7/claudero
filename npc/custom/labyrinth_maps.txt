@@ -14,12 +14,12 @@ function	script	F_LabFloor	{
 		'BossId = 31270;	// Elder Rootworm
 		'BossHp = 20000;
 		'BossPays = 17;
-		setarray 'RoomX, 151, 274, 276, 165, 171, 40;
-		setarray 'RoomY, 150, 244, 73, 47, 236, 31;
-		setarray 'DoorX, 149, 151, 155, 270, 274, 278, 272, 276, 280, 161, 165, 169, 167, 171, 175, 36, 40, 44;
-		setarray 'DoorY, 155, 155, 154, 248, 249, 248, 77, 78, 77, 51, 52, 51, 240, 240, 240, 35, 36, 35;
-		setarray 'FeatX, 151, 274, 276, 165, 171, 40;
-		setarray 'FeatY, 147, 241, 70, 44, 233, 28;
+		setarray 'RoomX, 150, 245, 276, 32, 143, 65;
+		setarray 'RoomY, 150, 30, 228, 224, 272, 27;
+		setarray 'DoorX, 146, 150, 154, 241, 245, 249, 272, 276, 280, 28, 32, 36, 139, 142, 147, 61, 65, 69;
+		setarray 'DoorY, 154, 155, 154, 34, 35, 34, 232, 233, 232, 228, 229, 228, 276, 277, 276, 31, 32, 31;
+		setarray 'FeatX, 150, 245, 276, 32, 143, 65;
+		setarray 'FeatY, 147, 27, 225, 221, 269, 24;
 		break;
 	case 2:	// The Labyrinth F2 (a2_fild05)
 		'Map$ = "lab_f2";
@@ -27,12 +27,12 @@ function	script	F_LabFloor	{
 		'BossId = 31241;	// Pharaoh's Shade
 		'BossHp = 46000;
 		'BossPays = 17;
-		setarray 'RoomX, 200, 64, 336, 179, 58, 26;
-		setarray 'RoomY, 200, 10, 364, 356, 245, 390;
-		setarray 'DoorX, 196, 200, 204, 60, 64, 68, 332, 336, 340, 175, 179, 183, 54, 58, 62, 22, 26, 30;
-		setarray 'DoorY, 204, 205, 204, 14, 15, 14, 368, 368, 368, 360, 361, 360, 249, 250, 249, 394, 394, 394;
-		setarray 'FeatX, 200, 64, 336, 179, 58, 26;
-		setarray 'FeatY, 197, 7, 361, 353, 242, 387;
+		setarray 'RoomX, 200, 35, 382, 228, 45, 71;
+		setarray 'RoomY, 206, 360, 309, 374, 190, 39;
+		setarray 'DoorX, 196, 200, 204, 31, 35, 39, 378, 382, 386, 224, 228, 232, 41, 45, 49, 67, 71, 75;
+		setarray 'DoorY, 210, 211, 210, 364, 365, 364, 313, 314, 313, 378, 378, 378, 194, 195, 194, 43, 44, 43;
+		setarray 'FeatX, 200, 35, 382, 228, 45, 71;
+		setarray 'FeatY, 203, 357, 306, 371, 187, 36;
 		break;
 	case 3:	// The Labyrinth F3 (a4_dun04)
 		'Map$ = "lab_f3";
@@ -40,37 +40,37 @@ function	script	F_LabFloor	{
 		'BossId = 31440;	// Memory Eater
 		'BossHp = 0;
 		'BossPays = 0;
-		setarray 'RoomX, 152, 282, 156, 134, 57, 15;
-		setarray 'RoomY, 152, 85, 23, 270, 172, 266;
-		setarray 'DoorX, 148, 151, 153, 278, 282, 286, 152, 156, 160, 130, 134, 138, 53, 57, 61, 11, 15, 19;
-		setarray 'DoorY, 156, 156, 154, 89, 90, 89, 27, 28, 27, 274, 274, 274, 176, 177, 176, 270, 271, 270;
-		setarray 'FeatX, 154, 282, 156, 134, 57, 15;
-		setarray 'FeatY, 151, 82, 20, 267, 169, 263;
+		setarray 'RoomX, 150, 25, 288, 140, 49, 113;
+		setarray 'RoomY, 159, 273, 92, 273, 145, 59;
+		setarray 'DoorX, 146, 150, 154, 21, 26, 29, 284, 288, 292, 136, 140, 144, 45, 49, 53, 109, 113, 117;
+		setarray 'DoorY, 163, 164, 163, 277, 278, 277, 96, 97, 96, 277, 277, 277, 149, 150, 149, 63, 64, 63;
+		setarray 'FeatX, 149, 25, 288, 140, 49, 113;
+		setarray 'FeatY, 159, 270, 89, 270, 142, 56;
 		break;
 	}
 	return;
 }
 
-// The Labyrinth F1 (um_dun01)
-lab_f1,154,150,4	duplicate(LabGuide)	Thread Keeper#301	4_M_SAGE_A
-lab_f1,149,155,4	duplicate(LabDoor)	Door#3010	4_ENERGY_WHITE
-lab_f1,151,155,4	duplicate(LabDoor)	Door#3011	4_ENERGY_WHITE
-lab_f1,155,154,4	duplicate(LabDoor)	Door#3012	4_ENERGY_WHITE
-lab_f1,151,147,4	duplicate(LabFeature)	Altar#301	4_ENERGY_BLUE
+// The Labyrinth F1 (a3_root01)
+lab_f1,153,150,4	duplicate(LabGuide)	Thread Keeper#301	4_M_SAGE_A
+lab_f1,146,154,4	duplicate(LabDoor)	Door#3010	4_ENERGY_WHITE
+lab_f1,150,155,4	duplicate(LabDoor)	Door#3011	4_ENERGY_WHITE
+lab_f1,154,154,4	duplicate(LabDoor)	Door#3012	4_ENERGY_WHITE
+lab_f1,150,147,4	duplicate(LabFeature)	Altar#301	4_ENERGY_BLUE
 
-// The Labyrinth F2 (ve_fild02)
-lab_f2,203,200,4	duplicate(LabGuide)	Thread Keeper#302	4_M_SAGE_A
-lab_f2,196,204,4	duplicate(LabDoor)	Door#3020	4_ENERGY_WHITE
-lab_f2,200,205,4	duplicate(LabDoor)	Door#3021	4_ENERGY_WHITE
-lab_f2,204,204,4	duplicate(LabDoor)	Door#3022	4_ENERGY_WHITE
-lab_f2,200,197,4	duplicate(LabFeature)	Altar#302	4_ENERGY_BLUE
+// The Labyrinth F2 (a2_fild05)
+lab_f2,203,206,4	duplicate(LabGuide)	Thread Keeper#302	4_M_SAGE_A
+lab_f2,196,210,4	duplicate(LabDoor)	Door#3020	4_ENERGY_WHITE
+lab_f2,200,211,4	duplicate(LabDoor)	Door#3021	4_ENERGY_WHITE
+lab_f2,204,210,4	duplicate(LabDoor)	Door#3022	4_ENERGY_WHITE
+lab_f2,200,203,4	duplicate(LabFeature)	Altar#302	4_ENERGY_BLUE
 
-// The Labyrinth F3 (gefenia04)
-lab_f3,155,152,4	duplicate(LabGuide)	Thread Keeper#303	4_M_SAGE_A
-lab_f3,148,156,4	duplicate(LabDoor)	Door#3030	4_ENERGY_WHITE
-lab_f3,151,156,4	duplicate(LabDoor)	Door#3031	4_ENERGY_WHITE
-lab_f3,153,154,4	duplicate(LabDoor)	Door#3032	4_ENERGY_WHITE
-lab_f3,154,151,4	duplicate(LabFeature)	Altar#303	4_ENERGY_BLUE
+// The Labyrinth F3 (a4_dun04)
+lab_f3,152,159,4	duplicate(LabGuide)	Thread Keeper#303	4_M_SAGE_A
+lab_f3,146,163,4	duplicate(LabDoor)	Door#3030	4_ENERGY_WHITE
+lab_f3,150,164,4	duplicate(LabDoor)	Door#3031	4_ENERGY_WHITE
+lab_f3,154,163,4	duplicate(LabDoor)	Door#3032	4_ENERGY_WHITE
+lab_f3,149,159,4	duplicate(LabFeature)	Altar#303	4_ENERGY_BLUE
 
 lab_f1	mapflag	noteleport
 lab_f1	mapflag	noreturn

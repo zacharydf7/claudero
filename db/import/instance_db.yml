@@ -91,15 +91,15 @@ Body:
     IdleTimeOut: 300
     Enter:
       Map: ws_heath
-      X: 210
-      Y: 231
+      X: 323
+      Y: 227
   - Id: 111
     Name: "Waystone: Ashen Cathedral"
     TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: ws_abbey
-      X: 150
+      X: 152
       Y: 150
   - Id: 112
     Name: "Waystone: Damned City"
@@ -107,16 +107,16 @@ Body:
     IdleTimeOut: 300
     Enter:
       Map: ws_damned
-      X: 177
-      Y: 148
+      X: 115
+      Y: 211
   - Id: 113
     Name: "Waystone: Cloudbreak Ridge"
     TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: ws_cloud
-      X: 221
-      Y: 116
+      X: 227
+      Y: 313
   - Id: 114
     Name: "Waystone: Rimeholt"
     TimeLimit: 0
@@ -131,8 +131,8 @@ Body:
     IdleTimeOut: 300
     Enter:
       Map: ws_temple
-      X: 205
-      Y: 202
+      X: 260
+      Y: 115
   - Id: 116
     Name: "Waystone: Glast Heim Churchyard"
     TimeLimit: 0
@@ -207,7 +207,7 @@ Body:
     IdleTimeOut: 300
     Enter:
       Map: lab_f1
-      X: 151
+      X: 150
       Y: 150
     AdditionalMaps:
       lab_f2: true
