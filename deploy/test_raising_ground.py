@@ -6,7 +6,7 @@ from pathlib import Path
 import yaml
 
 from test_forge import number, numbers
-from test_loose_roots import CLEAR, places
+from test_loose_roots import CLEAR, SCREEN, nearest, places
 from test_skyfall import reachable
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +15,7 @@ SCRIPT, ACT, HOOKS, ROOTS = ((NPC / f'{name}.txt').read_text(encoding='utf-8')
                              for name in ('raising_ground', 'act6', 'killhook', 'loose_roots'))
 MAP = 'a6_ground'
 ARRIVAL = (37, 208)
+HILL = (284, 291, 342, 318)     # the clock gate's: west, south, east and north
 FOES = range(31776, 31783)
 SITES = SCRIPT.split('//===== Topping Out')[0]
 RACE, REST = SCRIPT.split('//===== Topping Out')[1].split('//===== The Overseer')
@@ -64,6 +65,13 @@ class RaisingGroundTests(unittest.TestCase):
         for who, (x, y) in places(MAP, SCRIPT + ACT).items():
             self.assertEqual([box for box in boxes if abs(x - box[0]) < box[2] + CLEAR
                               and abs(y - box[1]) < box[3] + CLEAR], [], who)
+
+    def test_spawns_should_keep_off_the_hill_and_nailers_apart_when_given_every_box(self):
+        boxes = re.findall(rf'^{MAP},(\d+),(\d+),(\d+),(\d+)\tmonster\t([^\t]+)', ACT, re.M)
+        west, south, east, north = HILL
+        self.assertEqual([box for box in boxes if west < int(box[0]) + int(box[2]) and int(box[0]) - int(box[2]) < east
+                          and south < int(box[1]) + int(box[3]) and int(box[1]) - int(box[3]) < north], [])
+        self.assertGreaterEqual(nearest([(int(x), int(y)) for x, y, _, _, who in boxes if who == 'Nailer']), SCREEN)
 
     def test_monsters_should_soften_when_given_the_ids_first_touch_and_the_screen_use(self):
         mobs = {mob['Id']: mob for mob in

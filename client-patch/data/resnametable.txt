@@ -3831,27 +3831,4 @@ drill_yard.rsw#tra_fild.rsw#
 drill_yard.gat#tra_fild.gat#
 drill_yard.gnd#tra_fild.gnd#
 유저인터페이스\map\drill_yard.bmp#유저인터페이스\map\tra_fild.bmp#
-a6_roots.rsw#jor_root1.rsw#
-a6_roots.gat#jor_root1.gat#
-a6_roots.gnd#jor_root1.gnd#
-유저인터페이스\map\a6_roots.bmp#유저인터페이스\map\jor_root1.bmp#
-a6_vale1.rsw#bl_grass.rsw#
-a6_vale1.gat#bl_grass.gat#
-a6_vale1.gnd#bl_grass.gnd#
-유저인터페이스\map\a6_vale1.bmp#유저인터페이스\map\bl_grass.bmp#
-a6_vale2.gat#bl_grass.gat#
-a6_vale2.gnd#bl_grass.gnd#
-유저인터페이스\map\a6_vale2.bmp#유저인터페이스\map\bl_grass.bmp#
-a6_ground.rsw#rockrdg2.rsw#
-a6_ground.gat#rockrdg2.gat#
-a6_ground.gnd#rockrdg2.gnd#
-유저인터페이스\map\a6_ground.bmp#유저인터페이스\map\rockrdg2.bmp#
-a6_draft.rsw#bl_depth1.rsw#
-a6_draft.gat#bl_depth1.gat#
-a6_draft.gnd#bl_depth1.gnd#
-유저인터페이스\map\a6_draft.bmp#유저인터페이스\map\bl_depth1.bmp#
-a6_gnawed.rsw#jor_sanct.rsw#
-a6_gnawed.gat#jor_sanct.gat#
-a6_gnawed.gnd#jor_sanct.gnd#
-유저인터페이스\map\a6_gnawed.bmp#유저인터페이스\map\jor_sanct.bmp#
 // --- End of custom maps ---

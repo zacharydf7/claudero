@@ -1,5 +1,5 @@
 # The Two Vales
-Updated: 2026-12-26
+Updated: 2026-12-27
 Maps: a6_vale1, a6_vale2
 Also: The Day Vale, The Dusk Vale, The Unmade
 
@@ -47,20 +47,20 @@ So go in circles: clear a stretch near a seam, step through and clear the copies
 
 ## The six ways
 
-The lake cuts the valley in two, with one bridge across it. Six more crossings can be opened. For each, you do something in one vale,
-and the crossing appears in the other. It costs 5 beads **from the vale where the crossing appears**, and it stays open for your whole
-account. Your map marks what you haven't done yet on the side you're on.
+A river cuts the valley in two, and its only bridge is in the east. Six more crossings can be opened: five over the river, and one over the
+lake in the south. For each, you do something in one vale, and the crossing appears in the other. It costs 5 beads **from the vale where the crossing
+appears**, and it stays open for your whole account. Your map marks what you haven't done yet on the side you're on.
 
 | What to do | Where | Cost | What it opens |
 | --- | --- | --- | --- |
-| Push over the Leaning Tree | By day, at 69, 205 | 5 Beads of Dusk | A Fallen Tree at dusk, between 60, 214 and 53, 278 |
-| Light the Cold Lantern | At dusk, at 97, 215 | 5 Beads of Noon | Stepping Stones by day, between 108, 220 and 128, 264 |
-| Roll in the Row of Boulders | By day, at 189, 213 | 5 Beads of Dusk | Mossy Boulders at dusk, between 196, 228 and 151, 263 |
+| Push over the Leaning Tree | By day, at 60, 217 | 5 Beads of Dusk | A Fallen Tree at dusk, between 60, 214 and 53, 278 |
+| Light the Cold Lantern | At dusk, at 97, 221 | 5 Beads of Noon | Stepping Stones by day, between 108, 220 and 128, 264 |
+| Roll in the Row of Boulders | By day, at 183, 221 | 5 Beads of Dusk | Mossy Boulders at dusk, between 196, 228 and 151, 263 |
 | Clear the Blocked Spring | At dusk, at 232, 258 | 5 Beads of Noon | A Dry Strip by day, between 240, 266 and 239, 328 |
 | Throw the Coil of Rope | By day, at 262, 250 | 5 Beads of Dusk | An Old Bridge at dusk, between 267, 255 and 296, 306 |
-| Wake the Sleeping Ferryman | At dusk, at 158, 176 | 5 Beads of Noon | A Ferryman by day, between 168, 168 and 174, 89 |
+| Wake the Sleeping Ferryman | At dusk, at 158, 158 | 5 Beads of Noon | A Ferryman by day, between 166, 158 and 171, 95 |
 
-![The Leaning Tree, at 69, 205.](/img/wiki/vales-tree.webp)
+![The Leaning Tree, at 60, 217.](/img/wiki/vales-tree.webp)
 
 Walk onto either end of a crossing to go over. You never need one, but they save a long walk.
 
@@ -173,11 +173,11 @@ It always drops Half a Shadow, and sometimes the Cloak of Two Evenings, a unique
 Each vale has two chests. Each moves between its spots at midnight, and fills again. They take a Gold Key.
 
 :::spoiler The Day Vale's chests
-- **The first:** At 46, 342, at 284, 181, at 347, 333 or at 352, 68.
-- **The second:** At 145, 274, at 154, 370 or at 113, 325.
+- **The first:** At 25, 334, at 382, 94, at 318, 345 or at 184, 164.
+- **The second:** At 133, 276, at 132, 362 or at 91, 317.
 :::
 
 :::spoiler The Dusk Vale's chests
-- **The first:** At 37, 342, at 362, 233, at 138, 195 or at 245, 354.
-- **The second:** At 149, 321, at 83, 289 or at 78, 370.
+- **The first:** At 26, 384, at 373, 210, at 247, 353 or at 189, 175.
+- **The second:** At 100, 274, at 131, 354 or at 44, 311.
 :::

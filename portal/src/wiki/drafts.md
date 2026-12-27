@@ -1,15 +1,15 @@
 # First Drafts
-Updated: 2026-12-26
+Updated: 2026-12-27
 Maps: a6_draft
 Also: The Unmade, What Nobody Finished
 
-The Unmade's fourth area, for levels 210 to 214: a round hall where everything you defeat comes back a little better. Here's how the
+The Unmade's fourth area, for levels 210 to 214: five giant sheets of paper where everything you defeat comes back a little better. Here's how the
 drafts work, how to get Fair Pages and what they're for, the fifth part of What Nobody Finished, and how to beat the Master Copy. What
 the notes mean and the chests stay hidden until you click.
 
 :::fold The short version
 - Finish [Half a Plan](/wiki/ground) first, then talk to Embla in Selvage for the story.
-- Each fifth of the hall has one kind of creature. Every 12 you defeat, that kind moves to its next draft: tougher, and worth more.
+- Each sheet has one kind of creature. Every 12 you defeat, that kind moves to its next draft: tougher, and worth more.
 - The fifth draft is the fair copies. They give three times the EXP, twice the drops, and sometimes a Fair Page.
 - If a kind gets too strong for you, rub it out at its pile for free, or leave it alone: it slips back a draft every 3 minutes.
 - For the story, get each kind to its third draft and read the note at the bottom of its pile.
@@ -61,7 +61,7 @@ This is the fifth part of the Unmade's story. The [fourth](/wiki/ground) is on t
 
 Take it from Embla in Selvage, at 80, 98, once you've finished Half a Plan. There's a hole in her map.
 
-1. Talk to Margin, at 125, 72, just inside. She stays close to the wall.
+1. Talk to Margin, at 125, 72, just inside. She stays close to the edge of the page.
 2. Read the note at the bottom of each of the five piles. You can only read it while that pile's kind is on its **third draft or later**. Defeat 24 of a kind
    that's on its first, or pay 40 Eraser Crumbs at the pile. The piles you still need have a red mark on your map.
 3. Go back to Margin and tell her what the notes say. All five are in your quest log, and you can try as often as you like.
@@ -155,6 +155,6 @@ For 25 Eraser Crumbs, its gravestone calls it back.
 There are two chests. Each moves between its spots at midnight, and fills again. They take a Gold Key.
 
 :::spoiler First Drafts' chests
-- **The first:** At 229, 288, at 55, 158, at 252, 95 or at 109, 254.
-- **The second:** At 155, 307, at 165, 270 or at 200, 276.
+- **The first:** At 195, 308, at 242, 55, at 45, 192 or at 298, 206.
+- **The second:** At 140, 280, at 224, 273 or at 178, 271.
 :::

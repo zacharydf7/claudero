@@ -2,7 +2,7 @@
 //= The region for fourth classes (levels 200 to 215, #276): what the Allfather started and never finished, beside the
 //= world. The hole in the Forge's Heart (forges_heart.txt) leads to its hub, Selvage. Here are the hub's services, the
 //= warps, waypoints and spawns; the maps' own scripts are in loose_roots.txt, two_vales.txt,
-//= raising_ground.txt, first_drafts.txt and gnawed_heart.txt.
+//= raising_ground.txt, first_drafts.txt and gnawed_heart.txt. They're all maps of our own (deploy/maps.py).
 //============================================================
 a6_camp	mapflag	town
 a6_camp	mapflag	autotrade
@@ -17,158 +17,177 @@ a6_gnawed	mapflag	loadevent
 a6_gnawed	mapflag	nobranch	// its MVP's own room (#294)
 
 //===== The Loose Roots ======================================
-// Levels 200 to 205: three bundles of root over nothing, between the ledge you come in on and the one where Stitchbeak
-// nests. Halfhatches and Overlongs are everywhere; Lonesockets on the northern and middle roots; Wronglegs on the two
-// ledges in the north and east; Cutters on the southern roots; and one Knotter to a screen. Nothing spawns where you
-// arrive, or in the nest.
+// Levels 200 to 205: one torn root over nothing, forking on its way from the ledge you come in on to the one where
+// Stitchbeak nests. Halfhatches and Overlongs are everywhere; Lonesockets in the north and the middle; Wronglegs on the
+// two ledges in the north and east; Cutters in the south; and one Knotter to a screen. Nothing spawns where you arrive,
+// or in the nest.
 a6_roots,40,254,5,5	monster	Halfhatch	31759,3,5000,3000
 a6_roots,69,189,5,5	monster	Halfhatch	31759,3,5000,3000
 a6_roots,86,247,5,5	monster	Halfhatch	31759,3,5000,3000
-a6_roots,133,256,5,5	monster	Halfhatch	31759,3,5000,3000
-a6_roots,227,203,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,133,258,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,227,211,5,5	monster	Halfhatch	31759,3,5000,3000
 a6_roots,227,264,5,5	monster	Halfhatch	31759,3,5000,3000
 a6_roots,156,196,5,5	monster	Halfhatch	31759,3,5000,3000
 a6_roots,195,160,5,5	monster	Halfhatch	31759,3,5000,3000
 a6_roots,60,136,5,5	monster	Halfhatch	31759,3,5000,3000
-a6_roots,128,141,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,128,123,5,5	monster	Halfhatch	31759,3,5000,3000
 a6_roots,211,118,5,5	monster	Halfhatch	31759,3,5000,3000
-a6_roots,142,82,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,148,96,5,5	monster	Halfhatch	31759,3,5000,3000
 a6_roots,227,47,5,5	monster	Halfhatch	31759,3,5000,3000
-a6_roots,80,79,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,76,81,5,5	monster	Halfhatch	31759,3,5000,3000
 a6_roots,81,28,5,5	monster	Halfhatch	31759,3,5000,3000
-a6_roots,76,55,5,5	monster	Halfhatch	31759,3,5000,3000
-a6_roots,28,72,5,5	monster	Halfhatch	31759,3,5000,3000
-a6_roots,44,15,5,5	monster	Halfhatch	31759,3,5000,3000
-a6_roots,230,219,5,5	monster	Halfhatch	31759,3,5000,3000
-a6_roots,236,43,5,5	monster	Halfhatch	31759,3,5000,3000
-a6_roots,228,131,5,5	monster	Halfhatch	31759,3,5000,3000
-a6_roots,57,205,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,62,71,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,28,66,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,44,25,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,214,217,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,212,43,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,228,127,5,5	monster	Halfhatch	31759,3,5000,3000
+a6_roots,53,201,5,5	monster	Overlong	31760,3,5000,3000
 a6_roots,36,260,5,5	monster	Overlong	31760,3,5000,3000
 a6_roots,83,252,5,5	monster	Overlong	31760,3,5000,3000
-a6_roots,224,199,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,220,213,5,5	monster	Overlong	31760,3,5000,3000
 a6_roots,90,220,5,5	monster	Overlong	31760,3,5000,3000
-a6_roots,157,237,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,159,239,5,5	monster	Overlong	31760,3,5000,3000
 a6_roots,65,136,5,5	monster	Overlong	31760,3,5000,3000
-a6_roots,227,176,5,5	monster	Overlong	31760,3,5000,3000
-a6_roots,146,152,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,227,172,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,162,168,5,5	monster	Overlong	31760,3,5000,3000
 a6_roots,178,54,5,5	monster	Overlong	31760,3,5000,3000
-a6_roots,80,79,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,80,87,5,5	monster	Overlong	31760,3,5000,3000
 a6_roots,133,107,5,5	monster	Overlong	31760,3,5000,3000
 a6_roots,81,28,5,5	monster	Overlong	31760,3,5000,3000
 a6_roots,40,62,5,5	monster	Overlong	31760,3,5000,3000
-a6_roots,44,15,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,52,23,5,5	monster	Overlong	31760,3,5000,3000
 a6_roots,239,53,5,5	monster	Overlong	31760,3,5000,3000
 a6_roots,232,265,5,5	monster	Overlong	31760,3,5000,3000
-a6_roots,252,159,5,5	monster	Overlong	31760,3,5000,3000
+a6_roots,262,161,5,5	monster	Overlong	31760,3,5000,3000
 a6_roots,174,248,5,5	monster	Lonesocket	31761,2,5000,3000
 a6_roots,90,220,5,5	monster	Lonesocket	31761,2,5000,3000
-a6_roots,212,180,5,5	monster	Lonesocket	31761,2,5000,3000
-a6_roots,227,233,5,5	monster	Lonesocket	31761,2,5000,3000
+a6_roots,214,164,5,5	monster	Lonesocket	31761,2,5000,3000
+a6_roots,235,211,5,5	monster	Lonesocket	31761,2,5000,3000
 a6_roots,156,196,5,5	monster	Lonesocket	31761,2,5000,3000
 a6_roots,91,265,5,5	monster	Lonesocket	31761,2,5000,3000
-a6_roots,123,128,5,5	monster	Lonesocket	31761,2,5000,3000
-a6_roots,227,176,5,5	monster	Lonesocket	31761,2,5000,3000
+a6_roots,121,124,5,5	monster	Lonesocket	31761,2,5000,3000
+a6_roots,201,162,5,5	monster	Lonesocket	31761,2,5000,3000
 a6_roots,60,136,5,5	monster	Lonesocket	31761,2,5000,3000
 a6_roots,211,118,5,5	monster	Lonesocket	31761,2,5000,3000
 a6_roots,179,166,5,5	monster	Lonesocket	31761,2,5000,3000
-a6_roots,170,121,5,5	monster	Lonesocket	31761,2,5000,3000
+a6_roots,168,129,5,5	monster	Lonesocket	31761,2,5000,3000
 a6_roots,36,219,5,5	monster	Wrongleg	31762,2,5000,3000
 a6_roots,89,221,5,5	monster	Wrongleg	31762,2,5000,3000
 a6_roots,36,260,5,5	monster	Wrongleg	31762,2,5000,3000
 a6_roots,74,259,5,5	monster	Wrongleg	31762,2,5000,3000
-a6_roots,231,135,5,5	monster	Wrongleg	31762,3,5000,3000
+a6_roots,235,125,5,5	monster	Wrongleg	31762,3,5000,3000
 a6_roots,232,265,5,5	monster	Wrongleg	31762,3,5000,3000
-a6_roots,236,43,5,5	monster	Wrongleg	31762,3,5000,3000
-a6_roots,228,200,5,5	monster	Wrongleg	31762,3,5000,3000
+a6_roots,234,47,5,5	monster	Wrongleg	31762,3,5000,3000
+a6_roots,206,214,5,5	monster	Wrongleg	31762,3,5000,3000
 a6_roots,274,217,5,5	monster	Wrongleg	31762,3,5000,3000
-a6_roots,248,86,5,5	monster	Wrongleg	31762,3,5000,3000
-a6_roots,272,163,5,5	monster	Wrongleg	31762,3,5000,3000
-a6_roots,99,66,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,246,86,5,5	monster	Wrongleg	31762,3,5000,3000
+a6_roots,268,157,5,5	monster	Wrongleg	31762,3,5000,3000
+a6_roots,107,76,5,5	monster	Root Cutter	31763,2,15000,8000
 a6_roots,227,47,5,5	monster	Root Cutter	31763,2,15000,8000
-a6_roots,163,81,5,5	monster	Root Cutter	31763,2,15000,8000
-a6_roots,122,107,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,167,85,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,128,113,5,5	monster	Root Cutter	31763,2,15000,8000
 a6_roots,137,43,5,5	monster	Root Cutter	31763,2,15000,8000
 a6_roots,81,28,5,5	monster	Root Cutter	31763,2,15000,8000
-a6_roots,204,84,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,218,100,5,5	monster	Root Cutter	31763,2,15000,8000
 a6_roots,169,49,5,5	monster	Root Cutter	31763,2,15000,8000
 a6_roots,47,67,5,5	monster	Root Cutter	31763,2,15000,8000
-a6_roots,44,15,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,48,31,5,5	monster	Root Cutter	31763,2,15000,8000
 a6_roots,79,31,5,5	monster	Root Cutter	31763,2,15000,8000
-a6_roots,144,126,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,144,124,5,5	monster	Root Cutter	31763,2,15000,8000
 a6_roots,60,136,5,5	monster	Root Cutter	31763,2,15000,8000
-a6_roots,227,176,5,5	monster	Root Cutter	31763,2,15000,8000
-a6_roots,159,224,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,221,168,5,5	monster	Root Cutter	31763,2,15000,8000
+a6_roots,160,246,5,5	monster	Root Knotter	31764,1,15000,8000
 a6_roots,90,220,5,5	monster	Root Knotter	31764,1,15000,8000
-a6_roots,227,203,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,199,213,5,5	monster	Root Knotter	31764,1,15000,8000
 a6_roots,227,264,5,5	monster	Root Knotter	31764,1,15000,8000
-a6_roots,116,111,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,122,117,5,5	monster	Root Knotter	31764,1,15000,8000
 a6_roots,211,118,5,5	monster	Root Knotter	31764,1,15000,8000
 a6_roots,60,136,5,5	monster	Root Knotter	31764,1,15000,8000
 a6_roots,81,28,5,5	monster	Root Knotter	31764,1,15000,8000
 a6_roots,226,47,5,5	monster	Root Knotter	31764,1,15000,8000
 a6_roots,146,46,5,5	monster	Root Knotter	31764,1,15000,8000
 a6_roots,161,91,5,5	monster	Root Knotter	31764,1,15000,8000
-a6_roots,99,70,5,5	monster	Root Knotter	31764,1,15000,8000
-a6_roots,45,82,5,5	monster	Root Knotter	31764,1,15000,8000
-a6_roots,43,18,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,101,79,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,45,76,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,41,32,5,5	monster	Root Knotter	31764,1,15000,8000
 a6_roots,266,146,5,5	monster	Root Knotter	31764,1,15000,8000
 a6_roots,278,249,5,5	monster	Root Knotter	31764,1,15000,8000
-a6_roots,267,209,5,5	monster	Root Knotter	31764,1,15000,8000
+a6_roots,267,211,5,5	monster	Root Knotter	31764,1,15000,8000
 a6_roots,253,186,0,0	boss_monster	Stitchbeak	31765,1,3600000
 
 //===== The Two Vales ========================================
-// Levels 205 to 210: a loop of paths in the south around the ring where Twain waits, and one long bridge to the
-// northern arm. By day Flushlings and Overwounds are everywhere, Wickmouths in the south and Gogglers in the north; at
-// dusk Bruises and Leftovers are everywhere, Afterglows in the south and Errata in the north. Nothing spawns where you
-// arrive, or in the ring.
+// Levels 205 to 210: a loop of paths in the south around the ring where Twain waits, and one bridge over the river
+// to the northern arm. By day Flushlings and Overwounds are everywhere, Wickmouths in the south and Gogglers in the
+// north; at dusk Bruises and Leftovers are everywhere, Afterglows in the south and Errata in the north. Nothing spawns
+// where you arrive, or in the ring.
 a6_vale1,71,78,5,5	monster	Flushling	31766,3,5000,3000
-a6_vale1,371,228,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,370,228,5,5	monster	Flushling	31766,3,5000,3000
 a6_vale1,80,369,5,5	monster	Flushling	31766,3,5000,3000
 a6_vale1,251,60,5,5	monster	Flushling	31766,3,5000,3000
 a6_vale1,221,216,5,5	monster	Flushling	31766,3,5000,3000
-a6_vale1,44,222,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,52,202,5,5	monster	Flushling	31766,3,5000,3000
 a6_vale1,230,354,5,5	monster	Flushling	31766,3,5000,3000
 a6_vale1,347,354,5,5	monster	Flushling	31766,3,5000,3000
-a6_vale1,344,84,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,332,81,5,5	monster	Flushling	31766,3,5000,3000
 a6_vale1,161,57,5,5	monster	Flushling	31766,3,5000,3000
 a6_vale1,131,201,5,5	monster	Flushling	31766,3,5000,3000
 a6_vale1,143,291,5,5	monster	Flushling	31766,3,5000,3000
 a6_vale1,296,210,5,5	monster	Flushling	31766,3,5000,3000
-a6_vale1,152,369,5,5	monster	Flushling	31766,3,5000,3000
-a6_vale1,275,138,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,152,367,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,278,139,5,5	monster	Flushling	31766,3,5000,3000
 a6_vale1,59,300,5,5	monster	Flushling	31766,3,5000,3000
 a6_vale1,68,159,5,5	monster	Flushling	31766,3,5000,3000
 a6_vale1,356,288,5,5	monster	Flushling	31766,3,5000,3000
 a6_vale1,287,318,5,5	monster	Flushling	31766,3,5000,3000
 a6_vale1,29,357,5,5	monster	Flushling	31766,3,5000,3000
-a6_vale1,323,135,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,313,135,5,5	monster	Flushling	31766,3,5000,3000
 a6_vale1,89,30,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,13,269,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,99,267,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,108,152,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,179,155,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,183,315,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,201,27,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,214,258,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,362,188,5,5	monster	Flushling	31766,3,5000,3000
+a6_vale1,380,98,5,5	monster	Flushling	31766,3,5000,3000
 a6_vale1,146,195,5,5	monster	Overwound	31768,2,5000,3000
-a6_vale1,371,228,5,5	monster	Overwound	31768,2,5000,3000
-a6_vale1,152,369,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,370,228,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,152,367,5,5	monster	Overwound	31768,2,5000,3000
 a6_vale1,89,30,5,5	monster	Overwound	31768,2,5000,3000
-a6_vale1,338,66,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,332,68,5,5	monster	Overwound	31768,2,5000,3000
 a6_vale1,347,354,5,5	monster	Overwound	31768,2,5000,3000
 a6_vale1,29,357,5,5	monster	Overwound	31768,2,5000,3000
 a6_vale1,221,72,5,5	monster	Overwound	31768,2,5000,3000
 a6_vale1,263,237,5,5	monster	Overwound	31768,2,5000,3000
-a6_vale1,44,222,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,52,202,5,5	monster	Overwound	31768,2,5000,3000
 a6_vale1,248,342,5,5	monster	Overwound	31768,2,5000,3000
 a6_vale1,44,129,5,5	monster	Overwound	31768,2,5000,3000
 a6_vale1,131,276,5,5	monster	Overwound	31768,2,5000,3000
 a6_vale1,248,153,5,5	monster	Overwound	31768,2,5000,3000
-a6_vale1,119,102,5,5	monster	Overwound	31768,2,5000,3000
-a6_vale1,323,135,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,119,96,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,313,135,5,5	monster	Overwound	31768,2,5000,3000
 a6_vale1,65,288,5,5	monster	Overwound	31768,2,5000,3000
 a6_vale1,356,288,5,5	monster	Overwound	31768,2,5000,3000
 a6_vale1,86,357,5,5	monster	Overwound	31768,2,5000,3000
 a6_vale1,212,228,5,5	monster	Overwound	31768,2,5000,3000
 a6_vale1,170,75,5,5	monster	Overwound	31768,2,5000,3000
-a6_vale1,35,78,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,51,69,5,5	monster	Overwound	31768,2,5000,3000
 a6_vale1,281,87,5,5	monster	Overwound	31768,2,5000,3000
 a6_vale1,299,318,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,173,283,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,195,125,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,231,27,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,308,358,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,281,49,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,334,250,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,35,165,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,209,161,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,213,319,5,5	monster	Overwound	31768,2,5000,3000
+a6_vale1,18,216,5,5	monster	Overwound	31768,2,5000,3000
 a6_vale1,68,159,5,5	monster	Wickmouth	31767,2,15000,8000
-a6_vale1,344,84,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,332,81,5,5	monster	Wickmouth	31767,2,15000,8000
 a6_vale1,206,81,5,5	monster	Wickmouth	31767,2,15000,8000
 a6_vale1,77,36,5,5	monster	Wickmouth	31767,2,15000,8000
 a6_vale1,296,198,5,5	monster	Wickmouth	31767,2,15000,8000
@@ -181,29 +200,43 @@ a6_vale1,287,138,5,5	monster	Wickmouth	31767,2,15000,8000
 a6_vale1,134,186,5,5	monster	Wickmouth	31767,2,15000,8000
 a6_vale1,125,39,5,5	monster	Wickmouth	31767,2,15000,8000
 a6_vale1,89,198,5,5	monster	Wickmouth	31767,2,15000,8000
-a6_vale1,35,111,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,41,111,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,74,128,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,251,91,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,306,168,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,255,35,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,277,169,5,5	monster	Wickmouth	31767,2,15000,8000
+a6_vale1,100,68,5,5	monster	Wickmouth	31767,2,15000,8000
 a6_vale1,65,288,5,5	monster	Goggler	31769,1,15000,8000
-a6_vale1,371,228,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,370,228,5,5	monster	Goggler	31769,1,15000,8000
 a6_vale1,215,363,5,5	monster	Goggler	31769,1,15000,8000
 a6_vale1,212,228,5,5	monster	Goggler	31769,1,15000,8000
 a6_vale1,347,354,5,5	monster	Goggler	31769,1,15000,8000
 a6_vale1,80,369,5,5	monster	Goggler	31769,1,15000,8000
 a6_vale1,284,237,5,5	monster	Goggler	31769,1,15000,8000
 a6_vale1,143,291,5,5	monster	Goggler	31769,1,15000,8000
-a6_vale1,152,369,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,152,367,5,5	monster	Goggler	31769,1,15000,8000
 a6_vale1,278,339,5,5	monster	Goggler	31769,1,15000,8000
 a6_vale1,356,288,5,5	monster	Goggler	31769,1,15000,8000
 a6_vale1,29,357,5,5	monster	Goggler	31769,1,15000,8000
 a6_vale1,308,300,5,5	monster	Goggler	31769,1,15000,8000
 a6_vale1,107,333,5,5	monster	Goggler	31769,1,15000,8000
-a6_vale1,149,327,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,149,323,5,5	monster	Goggler	31769,1,15000,8000
 a6_vale1,251,261,5,5	monster	Goggler	31769,1,15000,8000
 a6_vale1,44,324,5,5	monster	Goggler	31769,1,15000,8000
 a6_vale1,74,318,5,5	monster	Goggler	31769,1,15000,8000
 a6_vale1,248,342,5,5	monster	Goggler	31769,1,15000,8000
-a6_vale1,311,330,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,311,328,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,355,321,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,116,364,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,183,367,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,143,251,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,364,258,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,105,293,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,28,296,5,5	monster	Goggler	31769,1,15000,8000
+a6_vale1,175,341,5,5	monster	Goggler	31769,1,15000,8000
 a6_vale2,29,357,5,5	monster	Bruise	31770,3,5000,3000
-a6_vale2,371,228,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,370,228,5,5	monster	Bruise	31770,3,5000,3000
 a6_vale2,65,48,5,5	monster	Bruise	31770,3,5000,3000
 a6_vale2,251,60,5,5	monster	Bruise	31770,3,5000,3000
 a6_vale2,209,348,5,5	monster	Bruise	31770,3,5000,3000
@@ -211,7 +244,7 @@ a6_vale2,53,198,5,5	monster	Bruise	31770,3,5000,3000
 a6_vale2,221,201,5,5	monster	Bruise	31770,3,5000,3000
 a6_vale2,347,354,5,5	monster	Bruise	31770,3,5000,3000
 a6_vale2,158,75,5,5	monster	Bruise	31770,3,5000,3000
-a6_vale2,344,84,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,332,81,5,5	monster	Bruise	31770,3,5000,3000
 a6_vale2,119,342,5,5	monster	Bruise	31770,3,5000,3000
 a6_vale2,134,186,5,5	monster	Bruise	31770,3,5000,3000
 a6_vale2,296,159,5,5	monster	Bruise	31770,3,5000,3000
@@ -221,36 +254,53 @@ a6_vale2,131,276,5,5	monster	Bruise	31770,3,5000,3000
 a6_vale2,293,222,5,5	monster	Bruise	31770,3,5000,3000
 a6_vale2,356,288,5,5	monster	Bruise	31770,3,5000,3000
 a6_vale2,59,300,5,5	monster	Bruise	31770,3,5000,3000
-a6_vale2,104,108,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,94,108,5,5	monster	Bruise	31770,3,5000,3000
 a6_vale2,248,153,5,5	monster	Bruise	31770,3,5000,3000
 a6_vale2,206,81,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,13,269,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,162,322,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,174,156,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,181,29,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,202,308,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,362,188,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,380,98,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,101,147,5,5	monster	Bruise	31770,3,5000,3000
+a6_vale2,124,22,5,5	monster	Bruise	31770,3,5000,3000
 a6_vale2,308,129,5,5	monster	Leftover	31773,2,15000,8000
 a6_vale2,29,357,5,5	monster	Leftover	31773,2,15000,8000
-a6_vale2,35,78,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,51,69,5,5	monster	Leftover	31773,2,15000,8000
 a6_vale2,257,354,5,5	monster	Leftover	31773,2,15000,8000
 a6_vale2,119,216,5,5	monster	Leftover	31773,2,15000,8000
 a6_vale2,173,63,5,5	monster	Leftover	31773,2,15000,8000
-a6_vale2,368,285,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,366,283,5,5	monster	Leftover	31773,2,15000,8000
 a6_vale2,239,246,5,5	monster	Leftover	31773,2,15000,8000
 a6_vale2,137,357,5,5	monster	Leftover	31773,2,15000,8000
-a6_vale2,44,222,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,52,202,5,5	monster	Leftover	31773,2,15000,8000
 a6_vale2,104,84,5,5	monster	Leftover	31773,2,15000,8000
 a6_vale2,251,60,5,5	monster	Leftover	31773,2,15000,8000
 a6_vale2,239,168,5,5	monster	Leftover	31773,2,15000,8000
 a6_vale2,347,354,5,5	monster	Leftover	31773,2,15000,8000
 a6_vale2,143,291,5,5	monster	Leftover	31773,2,15000,8000
 a6_vale2,65,288,5,5	monster	Leftover	31773,2,15000,8000
-a6_vale2,338,66,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,332,68,5,5	monster	Leftover	31773,2,15000,8000
 a6_vale2,71,144,5,5	monster	Leftover	31773,2,15000,8000
 a6_vale2,359,225,5,5	monster	Leftover	31773,2,15000,8000
 a6_vale2,296,210,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,194,126,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,212,24,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,33,157,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,132,158,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,174,184,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,287,53,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,183,223,5,5	monster	Leftover	31773,2,15000,8000
+a6_vale2,18,216,5,5	monster	Leftover	31773,2,15000,8000
 a6_vale2,74,339,5,5	monster	Erratum	31772,2,5000,3000
-a6_vale2,371,228,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,370,228,5,5	monster	Erratum	31772,2,5000,3000
 a6_vale2,224,234,5,5	monster	Erratum	31772,2,5000,3000
 a6_vale2,215,363,5,5	monster	Erratum	31772,2,5000,3000
 a6_vale2,347,354,5,5	monster	Erratum	31772,2,5000,3000
 a6_vale2,146,276,5,5	monster	Erratum	31772,2,5000,3000
-a6_vale2,152,369,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,152,367,5,5	monster	Erratum	31772,2,5000,3000
 a6_vale2,278,339,5,5	monster	Erratum	31772,2,5000,3000
 a6_vale2,356,288,5,5	monster	Erratum	31772,2,5000,3000
 a6_vale2,284,237,5,5	monster	Erratum	31772,2,5000,3000
@@ -259,13 +309,21 @@ a6_vale2,131,324,5,5	monster	Erratum	31772,2,5000,3000
 a6_vale2,29,357,5,5	monster	Erratum	31772,2,5000,3000
 a6_vale2,308,300,5,5	monster	Erratum	31772,2,5000,3000
 a6_vale2,44,324,5,5	monster	Erratum	31772,2,5000,3000
-a6_vale2,311,330,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,311,328,5,5	monster	Erratum	31772,2,5000,3000
 a6_vale2,248,342,5,5	monster	Erratum	31772,2,5000,3000
 a6_vale2,353,318,5,5	monster	Erratum	31772,2,5000,3000
 a6_vale2,80,369,5,5	monster	Erratum	31772,2,5000,3000
 a6_vale2,251,249,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,101,263,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,98,296,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,331,255,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,308,358,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,181,353,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,174,284,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,279,311,5,5	monster	Erratum	31772,2,5000,3000
+a6_vale2,28,296,5,5	monster	Erratum	31772,2,5000,3000
 a6_vale2,71,96,5,5	monster	Afterglow	31771,1,15000,8000
-a6_vale2,344,84,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,332,81,5,5	monster	Afterglow	31771,1,15000,8000
 a6_vale2,206,81,5,5	monster	Afterglow	31771,1,15000,8000
 a6_vale2,203,195,5,5	monster	Afterglow	31771,1,15000,8000
 a6_vale2,89,198,5,5	monster	Afterglow	31771,1,15000,8000
@@ -274,34 +332,42 @@ a6_vale2,89,30,5,5	monster	Afterglow	31771,1,15000,8000
 a6_vale2,281,87,5,5	monster	Afterglow	31771,1,15000,8000
 a6_vale2,146,195,5,5	monster	Afterglow	31771,1,15000,8000
 a6_vale2,128,90,5,5	monster	Afterglow	31771,1,15000,8000
-a6_vale2,275,138,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,278,139,5,5	monster	Afterglow	31771,1,15000,8000
 a6_vale2,71,144,5,5	monster	Afterglow	31771,1,15000,8000
-a6_vale2,323,135,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,313,135,5,5	monster	Afterglow	31771,1,15000,8000
 a6_vale2,245,180,5,5	monster	Afterglow	31771,1,15000,8000
 a6_vale2,134,51,5,5	monster	Afterglow	31771,1,15000,8000
 a6_vale2,170,75,5,5	monster	Afterglow	31771,1,15000,8000
-a6_vale2,35,90,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,43,98,5,5	monster	Afterglow	31771,1,15000,8000
 a6_vale2,53,198,5,5	monster	Afterglow	31771,1,15000,8000
 a6_vale2,239,66,5,5	monster	Afterglow	31771,1,15000,8000
 a6_vale2,80,63,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,204,156,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,241,31,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,383,195,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,61,171,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,212,54,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,251,93,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,308,96,5,5	monster	Afterglow	31771,1,15000,8000
+a6_vale2,362,120,5,5	monster	Afterglow	31771,1,15000,8000
 a6_vale1,248,204,0,0	boss_monster	Twain	31774,1,3600000
 
 //===== The Raising Ground ===================================
-// Levels 208 to 212: a quarry on two levels, with six sites that Hodmen carry stone to. Hodmen and Sawyers are
+// Levels 208 to 212: a floor laid over nothing, with six sites that Hodmen carry stone to. Hodmen and Sawyers are
 // everywhere, Plasterers in the west, Shutterers in the east and Gaffers in the north, with one Nailer to a screen.
 // Nothing spawns where you arrive, around the bell, at the gate and the hill behind it, or where the Overseer stands.
-a6_ground,191,105,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,191,100,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,95,300,5,5	monster	Hodman	31776,3,5000,3000
-a6_ground,284,300,5,5	monster	Hodman	31776,3,5000,3000
-a6_ground,365,138,5,5	monster	Hodman	31776,3,5000,3000
-a6_ground,32,144,5,5	monster	Hodman	31776,3,5000,3000
-a6_ground,263,204,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,277,304,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,337,142,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,34,146,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,265,204,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,146,204,5,5	monster	Hodman	31776,3,5000,3000
-a6_ground,89,51,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,87,53,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,197,294,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,275,66,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,59,222,5,5	monster	Hodman	31776,3,5000,3000
-a6_ground,353,213,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,335,213,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,113,120,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,206,36,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,296,141,5,5	monster	Hodman	31776,3,5000,3000
@@ -310,85 +376,93 @@ a6_ground,149,51,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,245,132,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,110,252,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,185,249,5,5	monster	Hodman	31776,3,5000,3000
-a6_ground,50,273,5,5	monster	Hodman	31776,3,5000,3000
-a6_ground,44,87,5,5	monster	Hodman	31776,3,5000,3000
-a6_ground,308,240,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,54,273,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,44,95,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,308,241,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,248,249,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,155,297,5,5	monster	Hodman	31776,3,5000,3000
-a6_ground,239,297,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,241,295,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,197,147,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,74,177,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,305,195,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,125,165,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,152,105,5,5	monster	Hodman	31776,3,5000,3000
-a6_ground,68,129,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,70,133,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,110,207,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,311,99,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,139,337,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,179,337,5,5	monster	Hodman	31776,3,5000,3000
+a6_ground,219,335,5,5	monster	Hodman	31776,3,5000,3000
 a6_ground,182,282,5,5	monster	Sawyer	31777,2,5000,3000
-a6_ground,128,30,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,132,26,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,311,99,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,38,174,5,5	monster	Sawyer	31777,2,5000,3000
-a6_ground,314,252,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,312,251,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,164,156,5,5	monster	Sawyer	31777,2,5000,3000
-a6_ground,50,300,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,54,292,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,221,39,5,5	monster	Sawyer	31777,2,5000,3000
-a6_ground,44,87,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,44,95,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,248,177,5,5	monster	Sawyer	31777,2,5000,3000
-a6_ground,347,171,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,345,192,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,104,222,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,248,249,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,236,102,5,5	monster	Sawyer	31777,2,5000,3000
-a6_ground,110,90,5,5	monster	Sawyer	31777,2,5000,3000
-a6_ground,122,285,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,110,93,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,124,285,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,182,222,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,38,240,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,167,99,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,299,156,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,116,138,5,5	monster	Sawyer	31777,2,5000,3000
-a6_ground,239,297,5,5	monster	Sawyer	31777,2,5000,3000
-a6_ground,173,51,5,5	monster	Sawyer	31777,2,5000,3000
-a6_ground,284,300,5,5	monster	Sawyer	31777,2,5000,3000
-a6_ground,68,129,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,241,295,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,175,43,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,277,304,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,70,133,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,290,198,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,263,60,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,209,150,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,122,177,5,5	monster	Sawyer	31777,2,5000,3000
-a6_ground,89,51,5,5	monster	Sawyer	31777,2,5000,3000
-a6_ground,353,213,5,5	monster	Sawyer	31777,2,5000,3000
-a6_ground,251,213,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,87,53,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,335,213,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,251,217,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,74,177,5,5	monster	Sawyer	31777,2,5000,3000
-a6_ground,335,135,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,333,135,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,305,43,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,249,331,5,5	monster	Sawyer	31777,2,5000,3000
+a6_ground,98,326,5,5	monster	Sawyer	31777,2,5000,3000
 a6_ground,167,294,5,5	monster	Plasterer	31778,2,15000,8000
-a6_ground,128,30,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,132,26,5,5	monster	Plasterer	31778,2,15000,8000
 a6_ground,38,228,5,5	monster	Plasterer	31778,2,15000,8000
 a6_ground,185,156,5,5	monster	Plasterer	31778,2,15000,8000
-a6_ground,68,129,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,70,133,5,5	monster	Plasterer	31778,2,15000,8000
 a6_ground,110,207,5,5	monster	Plasterer	31778,2,15000,8000
 a6_ground,95,300,5,5	monster	Plasterer	31778,2,15000,8000
-a6_ground,56,54,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,64,66,5,5	monster	Plasterer	31778,2,15000,8000
 a6_ground,182,222,5,5	monster	Plasterer	31778,2,15000,8000
-a6_ground,188,93,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,187,93,5,5	monster	Plasterer	31778,2,15000,8000
 a6_ground,128,99,5,5	monster	Plasterer	31778,2,15000,8000
 a6_ground,119,153,5,5	monster	Plasterer	31778,2,15000,8000
 a6_ground,176,39,5,5	monster	Plasterer	31778,2,15000,8000
-a6_ground,62,180,5,5	monster	Plasterer	31778,2,15000,8000
-a6_ground,50,285,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,68,186,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,52,285,5,5	monster	Plasterer	31778,2,15000,8000
 a6_ground,110,252,5,5	monster	Plasterer	31778,2,15000,8000
 a6_ground,146,204,5,5	monster	Plasterer	31778,2,15000,8000
 a6_ground,170,258,5,5	monster	Plasterer	31778,2,15000,8000
-a6_ground,32,144,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,34,146,5,5	monster	Plasterer	31778,2,15000,8000
 a6_ground,89,96,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,12,192,5,5	monster	Plasterer	31778,2,15000,8000
+a6_ground,151,131,5,5	monster	Plasterer	31778,2,15000,8000
 a6_ground,245,132,5,5	monster	Shutterer	31780,2,15000,8000
-a6_ground,284,300,5,5	monster	Shutterer	31780,2,15000,8000
-a6_ground,365,150,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,277,304,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,337,146,5,5	monster	Shutterer	31780,2,15000,8000
 a6_ground,206,36,5,5	monster	Shutterer	31780,2,15000,8000
-a6_ground,194,273,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,196,271,5,5	monster	Shutterer	31780,2,15000,8000
 a6_ground,284,222,5,5	monster	Shutterer	31780,2,15000,8000
-a6_ground,197,204,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,199,204,5,5	monster	Shutterer	31780,2,15000,8000
 a6_ground,275,66,5,5	monster	Shutterer	31780,2,15000,8000
-a6_ground,353,213,5,5	monster	Shutterer	31780,2,15000,8000
-a6_ground,308,141,5,5	monster	Shutterer	31780,2,15000,8000
-a6_ground,191,105,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,335,213,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,313,138,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,191,100,5,5	monster	Shutterer	31780,2,15000,8000
 a6_ground,239,273,5,5	monster	Shutterer	31780,2,15000,8000
 a6_ground,248,177,5,5	monster	Shutterer	31780,2,15000,8000
 a6_ground,242,225,5,5	monster	Shutterer	31780,2,15000,8000
@@ -398,79 +472,85 @@ a6_ground,311,99,5,5	monster	Shutterer	31780,2,15000,8000
 a6_ground,296,258,5,5	monster	Shutterer	31780,2,15000,8000
 a6_ground,242,36,5,5	monster	Shutterer	31780,2,15000,8000
 a6_ground,236,102,5,5	monster	Shutterer	31780,2,15000,8000
-a6_ground,152,279,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,281,33,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,306,70,5,5	monster	Shutterer	31780,2,15000,8000
+a6_ground,152,277,5,5	monster	Gaffer	31781,2,5000,3000
 a6_ground,329,222,5,5	monster	Gaffer	31781,2,5000,3000
-a6_ground,38,267,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,44,261,5,5	monster	Gaffer	31781,2,5000,3000
 a6_ground,242,225,5,5	monster	Gaffer	31781,2,5000,3000
-a6_ground,284,300,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,277,304,5,5	monster	Gaffer	31781,2,5000,3000
 a6_ground,158,216,5,5	monster	Gaffer	31781,2,5000,3000
-a6_ground,221,294,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,221,292,5,5	monster	Gaffer	31781,2,5000,3000
 a6_ground,95,300,5,5	monster	Gaffer	31781,2,5000,3000
 a6_ground,104,222,5,5	monster	Gaffer	31781,2,5000,3000
 a6_ground,59,222,5,5	monster	Gaffer	31781,2,5000,3000
 a6_ground,284,237,5,5	monster	Gaffer	31781,2,5000,3000
-a6_ground,92,261,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,86,257,5,5	monster	Gaffer	31781,2,5000,3000
 a6_ground,194,216,5,5	monster	Gaffer	31781,2,5000,3000
-a6_ground,206,252,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,206,257,5,5	monster	Gaffer	31781,2,5000,3000
 a6_ground,245,261,5,5	monster	Gaffer	31781,2,5000,3000
-a6_ground,50,300,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,54,292,5,5	monster	Gaffer	31781,2,5000,3000
 a6_ground,182,282,5,5	monster	Gaffer	31781,2,5000,3000
-a6_ground,314,252,5,5	monster	Gaffer	31781,2,5000,3000
-a6_ground,122,285,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,312,251,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,124,285,5,5	monster	Gaffer	31781,2,5000,3000
 a6_ground,125,258,5,5	monster	Gaffer	31781,2,5000,3000
-a6_ground,281,96,5,5	monster	Nailer	31779,1,15000,8000
-a6_ground,32,156,5,5	monster	Nailer	31779,1,15000,8000
-a6_ground,284,300,5,5	monster	Nailer	31779,1,15000,8000
-a6_ground,50,300,5,5	monster	Nailer	31779,1,15000,8000
-a6_ground,128,30,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,159,325,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,199,333,5,5	monster	Gaffer	31781,2,5000,3000
+a6_ground,281,82,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,34,158,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,277,304,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,54,292,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,132,26,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,164,156,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,167,294,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,290,198,5,5	monster	Nailer	31779,1,15000,8000
-a6_ground,47,69,5,5	monster	Nailer	31779,1,15000,8000
-a6_ground,365,138,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,57,75,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,337,142,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,203,66,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,38,228,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,215,225,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,104,222,5,5	monster	Nailer	31779,1,15000,8000
-a6_ground,353,213,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,331,203,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,95,132,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,230,162,5,5	monster	Nailer	31779,1,15000,8000
-a6_ground,110,297,5,5	monster	Nailer	31779,1,15000,8000
-a6_ground,221,294,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,109,293,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,221,292,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,257,42,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,158,216,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,140,81,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,296,141,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,260,243,5,5	monster	Nailer	31779,1,15000,8000
-a6_ground,308,240,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,308,241,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,239,120,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,74,177,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,182,117,5,5	monster	Nailer	31779,1,15000,8000
-a6_ground,89,51,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,96,64,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,122,177,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,336,94,5,5	monster	Nailer	31779,1,15000,8000
+a6_ground,32,120,5,5	monster	Nailer	31779,1,15000,8000
 a6_ground,164,181,0,0	boss_monster	Overseer	31782,1,3600000
 
 //===== First Drafts =========================================
-// Levels 210 to 214: a round hall in five fifths, each with one kind and its pile: Scribbles in the southeast, Doodles
-// in the east, Dittos in the north, Footnotes in the west and Tangles in the southwest. Crossed Outs are everywhere.
-// Nothing spawns where you arrive, at the piles, or where the bridges cross, which is the Master Copy's.
+// Levels 210 to 214: five giant sheets of paper in a ring, each with one kind and its pile: Scribbles in the southeast,
+// Doodles in the east, Dittos in the north, Footnotes in the west and Tangles in the southwest. Crossed Outs are
+// everywhere. Nothing spawns where you arrive, at the piles, or where the two strips cross, which is the Master Copy's.
 a6_draft,264,82,5,5	monster	Scribble	31785,2,5000,3000
-a6_draft,186,128,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,190,122,5,5	monster	Scribble	31785,2,5000,3000
 a6_draft,248,150,5,5	monster	Scribble	31785,2,5000,3000
-a6_draft,216,78,5,5	monster	Scribble	31785,2,5000,3000
-a6_draft,294,134,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,216,75,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,284,112,5,5	monster	Scribble	31785,2,5000,3000
 a6_draft,258,118,5,5	monster	Scribble	31785,2,5000,3000
 a6_draft,218,108,5,5	monster	Scribble	31785,2,5000,3000
 a6_draft,214,144,5,5	monster	Scribble	31785,2,5000,3000
-a6_draft,190,86,5,5	monster	Scribble	31785,2,5000,3000
-a6_draft,186,150,5,5	monster	Scribble	31785,2,5000,3000
-a6_draft,272,142,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,190,90,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,200,144,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,264,134,5,5	monster	Scribble	31785,2,5000,3000
 a6_draft,242,74,5,5	monster	Scribble	31785,2,5000,3000
-a6_draft,284,114,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,288,98,5,5	monster	Scribble	31785,2,5000,3000
 a6_draft,236,90,5,5	monster	Scribble	31785,2,5000,3000
 a6_draft,232,124,5,5	monster	Scribble	31785,2,5000,3000
-a6_draft,234,142,5,5	monster	Scribble	31785,2,5000,3000
-a6_draft,214,130,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,234,141,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,217,130,5,5	monster	Scribble	31785,2,5000,3000
 a6_draft,244,108,5,5	monster	Scribble	31785,2,5000,3000
 a6_draft,274,102,5,5	monster	Scribble	31785,2,5000,3000
 a6_draft,272,122,5,5	monster	Scribble	31785,2,5000,3000
@@ -479,15 +559,15 @@ a6_draft,236,154,5,5	monster	Scribble	31785,2,5000,3000
 a6_draft,246,124,5,5	monster	Scribble	31785,2,5000,3000
 a6_draft,204,88,5,5	monster	Scribble	31785,2,5000,3000
 a6_draft,186,138,5,5	monster	Scribble	31785,2,5000,3000
-a6_draft,284,126,5,5	monster	Scribble	31785,2,5000,3000
+a6_draft,260,104,5,5	monster	Scribble	31785,2,5000,3000
 a6_draft,284,254,5,5	monster	Doodle	31786,2,5000,3000
-a6_draft,286,150,5,5	monster	Doodle	31786,2,5000,3000
-a6_draft,208,176,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,282,166,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,218,168,5,5	monster	Doodle	31786,2,5000,3000
 a6_draft,224,230,5,5	monster	Doodle	31786,2,5000,3000
 a6_draft,282,202,5,5	monster	Doodle	31786,2,5000,3000
 a6_draft,248,162,5,5	monster	Doodle	31786,2,5000,3000
 a6_draft,248,200,5,5	monster	Doodle	31786,2,5000,3000
-a6_draft,254,262,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,260,248,5,5	monster	Doodle	31786,2,5000,3000
 a6_draft,298,176,5,5	monster	Doodle	31786,2,5000,3000
 a6_draft,218,200,5,5	monster	Doodle	31786,2,5000,3000
 a6_draft,304,198,5,5	monster	Doodle	31786,2,5000,3000
@@ -496,22 +576,22 @@ a6_draft,246,222,5,5	monster	Doodle	31786,2,5000,3000
 a6_draft,268,170,5,5	monster	Doodle	31786,2,5000,3000
 a6_draft,226,180,5,5	monster	Doodle	31786,2,5000,3000
 a6_draft,264,224,5,5	monster	Doodle	31786,2,5000,3000
-a6_draft,244,178,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,246,183,5,5	monster	Doodle	31786,2,5000,3000
 a6_draft,248,240,5,5	monster	Doodle	31786,2,5000,3000
 a6_draft,258,186,5,5	monster	Doodle	31786,2,5000,3000
 a6_draft,232,196,5,5	monster	Doodle	31786,2,5000,3000
-a6_draft,306,162,5,5	monster	Doodle	31786,2,5000,3000
-a6_draft,258,276,5,5	monster	Doodle	31786,2,5000,3000
-a6_draft,300,150,5,5	monster	Doodle	31786,2,5000,3000
-a6_draft,298,210,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,316,182,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,274,244,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,290,188,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,294,210,5,5	monster	Doodle	31786,2,5000,3000
 a6_draft,276,182,5,5	monster	Doodle	31786,2,5000,3000
-a6_draft,274,154,5,5	monster	Doodle	31786,2,5000,3000
+a6_draft,234,163,5,5	monster	Doodle	31786,2,5000,3000
 a6_draft,164,256,5,5	monster	Ditto	31787,2,5000,3000
-a6_draft,246,282,5,5	monster	Ditto	31787,2,5000,3000
-a6_draft,112,286,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,220,284,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,138,278,5,5	monster	Ditto	31787,2,5000,3000
 a6_draft,208,236,5,5	monster	Ditto	31787,2,5000,3000
-a6_draft,150,296,5,5	monster	Ditto	31787,2,5000,3000
-a6_draft,210,274,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,154,296,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,204,271,5,5	monster	Ditto	31787,2,5000,3000
 a6_draft,158,222,5,5	monster	Ditto	31787,2,5000,3000
 a6_draft,220,302,5,5	monster	Ditto	31787,2,5000,3000
 a6_draft,140,262,5,5	monster	Ditto	31787,2,5000,3000
@@ -519,13 +599,13 @@ a6_draft,182,214,5,5	monster	Ditto	31787,2,5000,3000
 a6_draft,184,236,5,5	monster	Ditto	31787,2,5000,3000
 a6_draft,172,276,5,5	monster	Ditto	31787,2,5000,3000
 a6_draft,142,242,5,5	monster	Ditto	31787,2,5000,3000
-a6_draft,202,218,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,200,218,5,5	monster	Ditto	31787,2,5000,3000
 a6_draft,216,258,5,5	monster	Ditto	31787,2,5000,3000
 a6_draft,188,252,5,5	monster	Ditto	31787,2,5000,3000
 a6_draft,194,274,5,5	monster	Ditto	31787,2,5000,3000
-a6_draft,230,282,5,5	monster	Ditto	31787,2,5000,3000
-a6_draft,126,264,5,5	monster	Ditto	31787,2,5000,3000
-a6_draft,234,296,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,208,292,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,158,284,5,5	monster	Ditto	31787,2,5000,3000
+a6_draft,208,310,5,5	monster	Ditto	31787,2,5000,3000
 a6_draft,154,270,5,5	monster	Ditto	31787,2,5000,3000
 a6_draft,158,236,5,5	monster	Ditto	31787,2,5000,3000
 a6_draft,170,224,5,5	monster	Ditto	31787,2,5000,3000
@@ -533,14 +613,14 @@ a6_draft,138,298,5,5	monster	Ditto	31787,2,5000,3000
 a6_draft,152,256,5,5	monster	Ditto	31787,2,5000,3000
 a6_draft,220,246,5,5	monster	Ditto	31787,2,5000,3000
 a6_draft,110,204,5,5	monster	Footnote	31788,2,5000,3000
-a6_draft,98,274,5,5	monster	Footnote	31788,2,5000,3000
-a6_draft,52,176,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,90,254,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,52,178,5,5	monster	Footnote	31788,2,5000,3000
 a6_draft,96,158,5,5	monster	Footnote	31788,2,5000,3000
 a6_draft,60,214,5,5	monster	Footnote	31788,2,5000,3000
-a6_draft,146,176,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,144,176,5,5	monster	Footnote	31788,2,5000,3000
 a6_draft,108,240,5,5	monster	Footnote	31788,2,5000,3000
 a6_draft,146,208,5,5	monster	Footnote	31788,2,5000,3000
-a6_draft,56,148,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,66,172,5,5	monster	Footnote	31788,2,5000,3000
 a6_draft,70,242,5,5	monster	Footnote	31788,2,5000,3000
 a6_draft,76,186,5,5	monster	Footnote	31788,2,5000,3000
 a6_draft,120,166,5,5	monster	Footnote	31788,2,5000,3000
@@ -549,68 +629,68 @@ a6_draft,92,218,5,5	monster	Footnote	31788,2,5000,3000
 a6_draft,94,180,5,5	monster	Footnote	31788,2,5000,3000
 a6_draft,54,194,5,5	monster	Footnote	31788,2,5000,3000
 a6_draft,118,222,5,5	monster	Footnote	31788,2,5000,3000
-a6_draft,74,166,5,5	monster	Footnote	31788,2,5000,3000
-a6_draft,100,256,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,80,166,5,5	monster	Footnote	31788,2,5000,3000
+a6_draft,94,240,5,5	monster	Footnote	31788,2,5000,3000
 a6_draft,76,218,5,5	monster	Footnote	31788,2,5000,3000
 a6_draft,130,180,5,5	monster	Footnote	31788,2,5000,3000
 a6_draft,124,206,5,5	monster	Footnote	31788,2,5000,3000
-a6_draft,64,124,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,90,126,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,174,122,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,118,140,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,112,70,5,5	monster	Tangle	31789,2,5000,3000
-a6_draft,174,78,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,150,66,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,118,106,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,148,150,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,84,94,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,144,114,5,5	monster	Tangle	31789,2,5000,3000
-a6_draft,88,126,5,5	monster	Tangle	31789,2,5000,3000
-a6_draft,136,84,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,100,142,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,132,86,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,172,100,5,5	monster	Tangle	31789,2,5000,3000
-a6_draft,174,142,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,174,140,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,154,90,5,5	monster	Tangle	31789,2,5000,3000
-a6_draft,96,142,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,108,154,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,126,122,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,106,92,5,5	monster	Tangle	31789,2,5000,3000
-a6_draft,74,138,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,70,94,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,142,96,5,5	monster	Tangle	31789,2,5000,3000
-a6_draft,82,114,5,5	monster	Tangle	31789,2,5000,3000
+a6_draft,82,110,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,106,106,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,148,126,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,108,118,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,160,112,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,112,130,5,5	monster	Tangle	31789,2,5000,3000
 a6_draft,140,140,5,5	monster	Tangle	31789,2,5000,3000
-a6_draft,244,178,5,5	monster	Crossed Out	31790,1,15000,8000
-a6_draft,52,176,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,246,183,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,44,184,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,220,302,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,230,66,5,5	monster	Crossed Out	31790,1,15000,8000
-a6_draft,112,286,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,138,308,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,112,70,5,5	monster	Crossed Out	31790,1,15000,8000
-a6_draft,146,176,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,142,166,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,284,254,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,308,176,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,184,236,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,172,100,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,246,124,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,106,228,5,5	monster	Crossed Out	31790,1,15000,8000
-a6_draft,64,124,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,92,112,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,168,286,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,236,228,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,126,122,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,96,170,5,5	monster	Crossed Out	31790,1,15000,8000
-a6_draft,294,134,5,5	monster	Crossed Out	31790,1,15000,8000
-a6_draft,186,150,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,254,136,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,196,134,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,60,214,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,148,232,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,208,108,5,5	monster	Crossed Out	31790,1,15000,8000
-a6_draft,298,210,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,295,208,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,264,82,5,5	monster	Crossed Out	31790,1,15000,8000
-a6_draft,212,188,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,218,188,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,74,252,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,216,258,5,5	monster	Crossed Out	31790,1,15000,8000
-a6_draft,254,262,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,258,238,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,84,94,5,5	monster	Crossed Out	31790,1,15000,8000
-a6_draft,140,288,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,136,292,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,264,224,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,98,132,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,276,182,5,5	monster	Crossed Out	31790,1,15000,8000
@@ -620,13 +700,13 @@ a6_draft,140,262,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,86,198,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,248,150,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,142,96,5,5	monster	Crossed Out	31790,1,15000,8000
-a6_draft,100,256,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,100,250,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,134,208,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,164,124,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,110,204,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,120,166,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,236,90,5,5	monster	Crossed Out	31790,1,15000,8000
-a6_draft,56,148,5,5	monster	Crossed Out	31790,1,15000,8000
+a6_draft,76,176,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,272,122,5,5	monster	Crossed Out	31790,1,15000,8000
 a6_draft,180,178,0,0	boss_monster	Master Copy	31791,1,3600000
 
@@ -637,12 +717,12 @@ a6_draft,180,178,0,0	boss_monster	Master Copy	31791,1,3600000
 a6_gnawed,153,173,5,5	monster	Nibbler	31793,2,5000,3000
 a6_gnawed,138,71,5,5	monster	Nibbler	31793,2,5000,3000
 a6_gnawed,138,123,5,5	monster	Nibbler	31793,2,5000,3000
-a6_gnawed,169,213,5,5	monster	Nibbler	31793,2,5000,3000
-a6_gnawed,131,208,5,5	monster	Nibbler	31793,2,5000,3000
-a6_gnawed,166,83,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,167,213,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,133,210,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,164,83,5,5	monster	Nibbler	31793,2,5000,3000
 a6_gnawed,163,129,5,5	monster	Nibbler	31793,2,5000,3000
 a6_gnawed,135,150,5,5	monster	Nibbler	31793,2,5000,3000
-a6_gnawed,130,185,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,130,189,5,5	monster	Nibbler	31793,2,5000,3000
 a6_gnawed,144,99,5,5	monster	Nibbler	31793,2,5000,3000
 a6_gnawed,150,208,5,5	monster	Nibbler	31793,2,5000,3000
 a6_gnawed,164,148,5,5	monster	Nibbler	31793,2,5000,3000
@@ -659,10 +739,10 @@ a6_gnawed,163,119,5,5	monster	Nibbler	31793,2,5000,3000
 a6_gnawed,162,73,5,5	monster	Nibbler	31793,2,5000,3000
 a6_gnawed,130,195,5,5	monster	Nibbler	31793,2,5000,3000
 a6_gnawed,121,198,5,5	monster	Nibbler	31793,1,5000,3000
-a6_gnawed,93,74,5,5	monster	Nibbler	31793,1,5000,3000
-a6_gnawed,44,154,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,89,84,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,46,152,5,5	monster	Nibbler	31793,1,5000,3000
 a6_gnawed,101,143,5,5	monster	Nibbler	31793,1,5000,3000
-a6_gnawed,38,107,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,42,111,5,5	monster	Nibbler	31793,1,5000,3000
 a6_gnawed,85,186,5,5	monster	Nibbler	31793,1,5000,3000
 a6_gnawed,127,84,5,5	monster	Nibbler	31793,1,5000,3000
 a6_gnawed,93,110,5,5	monster	Nibbler	31793,1,5000,3000
@@ -676,12 +756,24 @@ a6_gnawed,175,127,5,5	monster	Nibbler	31793,1,5000,3000
 a6_gnawed,236,186,5,5	monster	Nibbler	31793,1,5000,3000
 a6_gnawed,211,85,5,5	monster	Nibbler	31793,1,5000,3000
 a6_gnawed,198,160,5,5	monster	Nibbler	31793,1,5000,3000
-a6_gnawed,179,86,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,173,92,5,5	monster	Nibbler	31793,1,5000,3000
 a6_gnawed,212,122,5,5	monster	Nibbler	31793,1,5000,3000
 a6_gnawed,238,158,5,5	monster	Nibbler	31793,1,5000,3000
 a6_gnawed,264,159,5,5	monster	Nibbler	31793,1,5000,3000
 a6_gnawed,175,150,5,5	monster	Nibbler	31793,1,5000,3000
 a6_gnawed,217,152,5,5	monster	Nibbler	31793,1,5000,3000
+a6_gnawed,141,245,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,119,233,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,171,245,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,145,111,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,157,97,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,159,229,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,133,95,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,138,82,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,141,227,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,143,135,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,177,161,5,5	monster	Nibbler	31793,2,5000,3000
+a6_gnawed,180,116,5,5	monster	Nibbler	31793,2,5000,3000
 a6_gnawed,196,105,5,5	monster	Swallow	31794,2,5000,3000
 a6_gnawed,183,197,5,5	monster	Swallow	31794,2,5000,3000
 a6_gnawed,264,159,5,5	monster	Swallow	31794,2,5000,3000
@@ -694,75 +786,99 @@ a6_gnawed,223,125,5,5	monster	Swallow	31794,2,5000,3000
 a6_gnawed,175,127,5,5	monster	Swallow	31794,2,5000,3000
 a6_gnawed,203,179,5,5	monster	Swallow	31794,2,5000,3000
 a6_gnawed,211,85,5,5	monster	Swallow	31794,2,5000,3000
-a6_gnawed,179,86,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,173,92,5,5	monster	Swallow	31794,2,5000,3000
 a6_gnawed,191,124,5,5	monster	Swallow	31794,2,5000,3000
 a6_gnawed,188,153,5,5	monster	Swallow	31794,2,5000,3000
 a6_gnawed,200,192,5,5	monster	Swallow	31794,2,5000,3000
-a6_gnawed,173,185,5,5	monster	Swallow	31794,2,5000,3000
-a6_gnawed,226,145,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,163,185,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,226,147,5,5	monster	Swallow	31794,2,5000,3000
 a6_gnawed,242,127,5,5	monster	Swallow	31794,2,5000,3000
 a6_gnawed,209,167,5,5	monster	Swallow	31794,2,5000,3000
 a6_gnawed,212,122,5,5	monster	Swallow	31794,2,5000,3000
-a6_gnawed,186,96,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,186,100,5,5	monster	Swallow	31794,2,5000,3000
 a6_gnawed,254,155,5,5	monster	Swallow	31794,2,5000,3000
 a6_gnawed,238,158,5,5	monster	Swallow	31794,2,5000,3000
-a6_gnawed,38,107,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,168,234,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,235,201,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,236,172,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,198,88,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,267,147,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,221,163,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,241,113,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,175,103,5,5	monster	Swallow	31794,2,5000,3000
+a6_gnawed,42,111,5,5	monster	Rindback	31795,2,5000,3000
 a6_gnawed,110,201,5,5	monster	Rindback	31795,2,5000,3000
 a6_gnawed,127,84,5,5	monster	Rindback	31795,2,5000,3000
 a6_gnawed,101,143,5,5	monster	Rindback	31795,2,5000,3000
-a6_gnawed,44,154,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,46,152,5,5	monster	Rindback	31795,2,5000,3000
 a6_gnawed,81,86,5,5	monster	Rindback	31795,2,5000,3000
 a6_gnawed,80,175,5,5	monster	Rindback	31795,2,5000,3000
-a6_gnawed,83,114,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,83,112,5,5	monster	Rindback	31795,2,5000,3000
 a6_gnawed,114,119,5,5	monster	Rindback	31795,2,5000,3000
 a6_gnawed,59,75,5,5	monster	Rindback	31795,2,5000,3000
 a6_gnawed,60,114,5,5	monster	Rindback	31795,2,5000,3000
-a6_gnawed,33,128,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,37,128,5,5	monster	Rindback	31795,2,5000,3000
 a6_gnawed,122,151,5,5	monster	Rindback	31795,2,5000,3000
-a6_gnawed,102,76,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,106,82,5,5	monster	Rindback	31795,2,5000,3000
 a6_gnawed,75,155,5,5	monster	Rindback	31795,2,5000,3000
-a6_gnawed,50,137,5,5	monster	Rindback	31795,2,5000,3000
-a6_gnawed,61,166,5,5	monster	Rindback	31795,2,5000,3000
-a6_gnawed,54,100,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,48,139,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,59,164,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,58,108,5,5	monster	Rindback	31795,2,5000,3000
 a6_gnawed,96,194,5,5	monster	Rindback	31795,2,5000,3000
-a6_gnawed,121,188,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,121,192,5,5	monster	Rindback	31795,2,5000,3000
 a6_gnawed,101,111,5,5	monster	Rindback	31795,2,5000,3000
 a6_gnawed,89,152,5,5	monster	Rindback	31795,2,5000,3000
 a6_gnawed,94,132,5,5	monster	Rindback	31795,2,5000,3000
 a6_gnawed,85,186,5,5	monster	Rindback	31795,2,5000,3000
-a6_gnawed,111,151,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,111,149,5,5	monster	Rindback	31795,2,5000,3000
 a6_gnawed,104,121,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,55,191,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,51,53,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,106,224,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,70,190,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,133,111,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,133,233,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,95,97,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,72,72,5,5	monster	Rindback	31795,2,5000,3000
+a6_gnawed,132,138,5,5	monster	Rindback	31795,2,5000,3000
 a6_gnawed,150,224,5,5	monster	Aftertaste	31796,2,5000,3000
 a6_gnawed,27,267,5,5	monster	Aftertaste	31796,2,5000,3000
 a6_gnawed,93,277,5,5	monster	Aftertaste	31796,2,5000,3000
-a6_gnawed,59,262,5,5	monster	Aftertaste	31796,2,5000,3000
-a6_gnawed,179,255,5,5	monster	Aftertaste	31796,2,5000,3000
-a6_gnawed,179,206,5,5	monster	Aftertaste	31796,2,5000,3000
-a6_gnawed,123,207,5,5	monster	Aftertaste	31796,2,5000,3000
-a6_gnawed,125,250,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,61,256,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,167,245,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,179,204,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,123,201,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,131,242,5,5	monster	Aftertaste	31796,2,5000,3000
 a6_gnawed,39,244,5,5	monster	Aftertaste	31796,2,5000,3000
 a6_gnawed,126,225,5,5	monster	Aftertaste	31796,2,5000,3000
 a6_gnawed,168,223,5,5	monster	Aftertaste	31796,2,5000,3000
-a6_gnawed,75,273,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,79,267,5,5	monster	Aftertaste	31796,2,5000,3000
 a6_gnawed,28,255,5,5	monster	Aftertaste	31796,2,5000,3000
 a6_gnawed,140,215,5,5	monster	Aftertaste	31796,2,5000,3000
-a6_gnawed,93,185,5,5	monster	Aftertaste	31796,1,5000,3000
-a6_gnawed,93,74,5,5	monster	Aftertaste	31796,1,5000,3000
-a6_gnawed,33,128,5,5	monster	Aftertaste	31796,1,5000,3000
+a6_gnawed,91,187,5,5	monster	Aftertaste	31796,1,5000,3000
+a6_gnawed,89,84,5,5	monster	Aftertaste	31796,1,5000,3000
+a6_gnawed,37,128,5,5	monster	Aftertaste	31796,1,5000,3000
 a6_gnawed,94,132,5,5	monster	Aftertaste	31796,1,5000,3000
 a6_gnawed,127,84,5,5	monster	Aftertaste	31796,1,5000,3000
 a6_gnawed,59,75,5,5	monster	Aftertaste	31796,1,5000,3000
 a6_gnawed,200,192,5,5	monster	Aftertaste	31796,1,5000,3000
 a6_gnawed,211,85,5,5	monster	Aftertaste	31796,1,5000,3000
 a6_gnawed,264,159,5,5	monster	Aftertaste	31796,1,5000,3000
-a6_gnawed,213,143,5,5	monster	Aftertaste	31796,1,5000,3000
+a6_gnawed,213,147,5,5	monster	Aftertaste	31796,1,5000,3000
 a6_gnawed,253,115,5,5	monster	Aftertaste	31796,1,5000,3000
 a6_gnawed,175,150,5,5	monster	Aftertaste	31796,1,5000,3000
+a6_gnawed,244,196,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,62,202,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,150,242,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,68,178,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,164,174,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,104,212,5,5	monster	Aftertaste	31796,2,5000,3000
+a6_gnawed,135,179,5,5	monster	Aftertaste	31796,2,5000,3000
 a6_gnawed,42,138,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,264,159,5,5	monster	Gap	31797,1,5000,3000
-a6_gnawed,83,278,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,85,274,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,154,134,5,5	monster	Gap	31797,1,5000,3000
-a6_gnawed,179,255,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,167,245,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,110,201,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,59,75,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,138,71,5,5	monster	Gap	31797,1,5000,3000
@@ -770,15 +886,15 @@ a6_gnawed,191,196,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,211,85,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,27,267,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,101,143,5,5	monster	Gap	31797,1,5000,3000
-a6_gnawed,213,143,5,5	monster	Gap	31797,1,5000,3000
-a6_gnawed,125,250,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,213,147,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,131,242,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,150,208,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,253,115,5,5	monster	Gap	31797,1,5000,3000
-a6_gnawed,102,76,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,106,82,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,153,173,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,93,110,5,5	monster	Gap	31797,1,5000,3000
-a6_gnawed,179,86,5,5	monster	Gap	31797,1,5000,3000
-a6_gnawed,46,106,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,173,92,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,46,110,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,80,175,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,183,130,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,236,186,5,5	monster	Gap	31797,1,5000,3000
@@ -787,40 +903,63 @@ a6_gnawed,54,254,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,238,158,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,126,225,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,209,167,5,5	monster	Gap	31797,1,5000,3000
-a6_gnawed,206,113,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,206,121,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,123,126,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,81,86,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,188,153,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,122,151,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,56,158,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,103,277,5,5	monster	Gap	31797,1,5000,3000
-a6_gnawed,130,185,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,130,189,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,233,124,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,75,155,5,5	monster	Gap	31797,1,5000,3000
-a6_gnawed,169,213,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,167,213,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,66,105,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,187,104,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,162,109,5,5	monster	Gap	31797,1,5000,3000
-a6_gnawed,173,185,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,163,185,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,119,80,5,5	monster	Gap	31797,1,5000,3000
-a6_gnawed,131,208,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,133,210,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,162,73,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,161,157,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,150,224,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,75,263,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,138,123,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,39,244,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,47,65,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,69,197,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,73,251,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,82,98,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,48,122,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,209,97,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,247,137,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,28,242,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,58,64,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,70,84,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,86,164,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,143,151,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,254,104,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,90,122,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,168,138,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,90,142,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,90,194,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,141,197,5,5	monster	Gap	31797,1,5000,3000
+a6_gnawed,199,149,5,5	monster	Gap	31797,1,5000,3000
 a6_gnawed,150,224,5,5	monster	Bellyache	31798,1,60000,30000
 a6_gnawed,27,267,5,5	monster	Bellyache	31798,1,60000,30000
 a6_gnawed,93,277,5,5	monster	Bellyache	31798,1,60000,30000
-a6_gnawed,61,166,5,5	monster	Bellyache	31798,1,60000,30000
-a6_gnawed,93,74,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,59,164,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,89,84,5,5	monster	Bellyache	31798,1,60000,30000
 a6_gnawed,122,151,5,5	monster	Bellyache	31798,1,60000,30000
 a6_gnawed,246,147,5,5	monster	Bellyache	31798,1,60000,30000
-a6_gnawed,173,185,5,5	monster	Bellyache	31798,1,60000,30000
-a6_gnawed,179,86,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,163,185,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,173,92,5,5	monster	Bellyache	31798,1,60000,30000
 a6_gnawed,143,160,5,5	monster	Bellyache	31798,1,60000,30000
 a6_gnawed,138,71,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,99,203,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,245,187,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,49,73,5,5	monster	Bellyache	31798,1,60000,30000
+a6_gnawed,213,77,5,5	monster	Bellyache	31798,1,60000,30000
 a6_gnawed,150,274,0,0	boss_monster	Gnawer	31799,1,7200000,600000
 
 //===== Areas ================================================

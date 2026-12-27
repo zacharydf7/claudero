@@ -247,7 +247,7 @@ a1_fild02,60,280,30,70	monster	Hollow Bat	31139,8,10000,5000
 a1_fild02,60,130,30,70	monster	Hollow Bat	31139,9,10000,5000
 a1_fild02,115,165,40,35	monster	Hollow Bat	31139,10,10000,5000
 a1_fild02,100,70,50,30	monster	Hollow Bat	31139,8,10000,5000
-a1_fild02,115,165,30,25	boss_monster	Bloodwing	31141,1,600000
+a1_fild02,130,156,30,25	boss_monster	Bloodwing	31141,1,600000
 a1_fild02,165,260,15,15	boss_monster	Glowfly Queen	31142,1,1350000,450000
 
 // Mossgate Gardens (13-17), southeast of the hollow: a noble's garden in a ring, gone wild. Mosshoppers and Rootworms are
@@ -302,7 +302,7 @@ a1_fild03,125,62,35,25	monster	Cave Bear	31154,18,10000,20000
 a1_fild03,82,125,22,22	monster	Cairn Golem	31159,12,12000,25000
 a1_fild03,140,150,25,15	monster	Cairn Golem	31159,5,12000,25000
 a1_fild03,220,122,8,6	boss_monster	Poacher Chief	31160,1,600000
-a1_fild03,130,50,8,8	boss_monster	Old Greyback	31161,1,900000
+a1_fild03,136,50,8,8	boss_monster	Old Greyback	31161,1,900000
 a1_fild03,230,258,10,10	boss_monster	Pack Leader	31002,1,900000,300000
 
 // Adderstone Gulch (16-21, #211), a frozen canyon off the hills' west. Snow Hares, which bolt when hit, and Scrub
@@ -342,7 +342,7 @@ a1_fild04,252,222,22,20	monster	Lantern Ghost	31109,10,7000,15000
 a1_fild04,152,132,26,20	monster	Night Mare	31110,8,10000,20000
 a1_fild04,258,136,20,20	monster	Night Mare	31110,7,10000,20000
 a1_fild04,316,72,15,20	monster	Wailing Banshee	31112,15,10000,20000
-a1_fild04,72,336,26,14	monster	Weeping Maiden	31106,15,10000,20000
+a1_fild04,72,334,26,14	monster	Weeping Maiden	31106,15,10000,20000
 // A few Withered Willows have followed the woodcutter home. The rest of the dead trees are in the Hangman's Grove.
 a1_fild04,95,130,16,9	monster	Withered Willow	31099,8,5000,10000
 a1_fild04,0,0	boss_monster	Headless Horseman	31113,1,1800000,900000

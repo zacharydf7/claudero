@@ -1,6 +1,7 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import re
 import unittest
+from itertools import combinations
 from pathlib import Path
 
 import yaml
@@ -14,6 +15,7 @@ SCRIPT, ACT, HOOKS = ((NPC / f'{name}.txt').read_text(encoding='utf-8') for name
 MAP = 'a6_roots'
 HUB = 'a6_camp'
 CLEAR = 5   # how far an NPC stands from a spawn box, in cells
+SCREEN = 38     # between the middles of two spawn boxes that never put both their monsters on one screen
 FOES = range(31759, 31766)
 
 
@@ -22,6 +24,11 @@ def places(name, text=SCRIPT + ACT):
     return {who: (int(x), int(y)) for x, y, who in
             re.findall(rf'^{name},(\d+),(\d+),\d\t(?:script|duplicate\([^)]*\))\t([^\t]+)\t', text, re.M)
             if (x, y) != ('1', '1')}
+
+
+def nearest(spots):
+    """The steps between the two closest of the spots."""
+    return min(max(abs(x - to_x), abs(y - to_y)) for (x, y), (to_x, to_y) in combinations(spots, 2))
 
 
 def said(text):
@@ -47,6 +54,10 @@ class LooseRootsTests(unittest.TestCase):
             if who.startswith(('Waypoint', 'Egg')):
                 self.assertEqual([box for box in boxes if abs(x - box[0]) < box[2] + CLEAR
                                   and abs(y - box[1]) < box[3] + CLEAR], [], who)
+
+    def test_root_knotters_should_be_a_screen_apart_when_given_every_box(self):
+        self.assertGreaterEqual(nearest([(int(x), int(y)) for x, y in re.findall(
+            rf'^{MAP},(\d+),(\d+),\d+,\d+\tmonster\tRoot Knotter\t', ACT, re.M)]), SCREEN)
 
     def test_kill_hook_should_run_when_given_the_hook_list(self):
         self.assertIn('"F_LooseKill"', HOOKS)

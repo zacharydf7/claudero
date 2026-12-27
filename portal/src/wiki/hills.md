@@ -1,5 +1,5 @@
 # Wolfrun Hills
-Updated: 2026-12-26
+Updated: 2026-12-27
 Maps: a1_fild03
 
 The hills of wolves and poachers, step by step: the Wolfrun Hunt, every side quest, the Moonrise Hunt, the Poacher Chief, Old
@@ -84,7 +84,7 @@ He always drops a Chief's Hunting Horn. For 10 minutes after he falls, everybody
 
 ## Old Greyback
 
-It's in the bears' bowl in the south, around 130, 50, and comes back 15 minutes after it falls. It's level 24 and Earth, so use Fire.
+It's in the bears' bowl in the south, around 136, 50, and comes back 15 minutes after it falls. It's level 24 and Earth, so use Fire.
 
 1. Every 15 seconds it rears up on its hind legs. Get 4 cells away within 2 seconds, or its roar stuns you.
 2. Below half its HP it calls two Cave Bears.

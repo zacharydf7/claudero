@@ -93,8 +93,8 @@ same paths, but different creatures, and everything attacks on sight.
 - **Seams** take you to the same spot in the other vale. There are eight, always open.
 - **Copies:** what you defeat in one vale leaves a copy in the other, in the same place. It's soft from the start, gives
   20% more EXP like anything soft, and leaves no copy of its own. Up to 40 wait on each side.
-- **Six ways** across the lake can be opened, once for your whole account. Do something in one vale, at a cost of 5 beads
-  from the other, and the crossing appears in that other vale as if it had always been there.
+- **Six ways** across the water can be opened, once for your whole account. Do something in one vale, at a cost of 5
+  beads from the other, and the crossing appears in that other vale as if it had always been there.
 
 Creatures by day drop **Beads of Noon**, and those at dusk **Beads of Dusk**. Besides the ways, [the
 Hatter](/guide/hatter) in Selvage uses both.
@@ -130,7 +130,7 @@ The first tower with 12 stones wins. Your account's first win of the day gives 2
 
 ### The Overseer
 
-He stands in the west, and comes back an hour after he falls. He starts with 150 RES and MRES, and hardens every
+He stands near the middle, and comes back an hour after he falls. He starts with 150 RES and MRES, and hardens every
 15 seconds like Stitchbeak.
 
 - **He builds.** Every 20 seconds he puts up a horn, which calls four Hodmen after 8 seconds, or a kiln, which heals him.
@@ -143,8 +143,8 @@ He always drops a Plumb Bob, which is for the Hatter and for Tally.
 
 ## First Drafts
 
-Levels 210 to 214, through the tunnel in the northeast of the Raising Ground. It's a round hall, split into fifths. Each has one
-kind of creature and a pile of drafts, and everything attacks on sight.
+Levels 210 to 214, through the tunnel in the northeast of the Raising Ground: five giant sheets of paper in a ring.
+Each has one kind of creature and a pile of drafts, and everything attacks on sight.
 
 - **Drafts:** after every 12 of a kind you defeat, that kind moves to its next draft: a level higher, tougher and worth
   more. The fifth draft is the **fair copies**, which give three times the EXP and twice the drops. After 15 of those it

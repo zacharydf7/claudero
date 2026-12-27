@@ -65,6 +65,10 @@ class GnawedHeartTests(unittest.TestCase):
         self.assertEqual(half - reach, south)
         halls = [west <= x <= east and y >= south for x, y in SPOTS]
         self.assertEqual(halls, [k >= HALL_FROM for k in range(len(SPOTS))])
+        # A Root Bulb finds one of them from anywhere in the hall
+        bulb = number('.@best', BITES)
+        self.assertEqual([(x, y) for x, y in reachable(MAP, ARRIVAL) if west <= x <= east and y >= south and not any(
+            max(abs(x - to_x), abs(y - to_y)) < bulb for to_x, to_y in SPOTS[HALL_FROM:])], [])
         # A tile across the line between two quarters would show floor where there's a hole
         ends = numbers('$@HallTo', BITES)
         quarters = [[sum(edge >= end for end in ends) for edge in (x - 2, x + 2)] for x, _ in SPOTS[HALL_FROM:]]

@@ -1,9 +1,9 @@
 # The Raising Ground
-Updated: 2026-12-26
+Updated: 2026-12-27
 Maps: a6_ground
 Also: The Unmade, What Nobody Finished
 
-The Unmade's third area, for levels 208 to 212: a quarry where a crew builds things, takes them down and starts again. Here's how the
+The Unmade's third area, for levels 208 to 212: a floor over nothing, where a crew builds things, takes them down and starts again. Here's how the
 building sites work, how to win the race at the bell, the fourth part of What Nobody Finished, and how to beat the Overseer. What Tally finds out, what each of
 your answers builds and the chests stay hidden until you click.
 
@@ -146,7 +146,7 @@ First touch works here as it does in the Loose Roots, and so does a Handful of G
 
 ## The Overseer
 
-He stands in the west, around 164, 181, and comes back an hour after he falls. He's level 212, with 300,000,000 HP, and he's weak to Fire.
+He stands near the middle, around 164, 181, and comes back an hour after he falls. He's level 212, with 300,000,000 HP, and he's weak to Fire.
 
 ![The Overseer, at 164, 181.](/img/wiki/ground-overseer.webp)
 
@@ -173,6 +173,6 @@ He always drops a Plumb Bob, and sometimes the Overseer's Whistle, a unique acce
 There are two chests. Each moves between its spots at midnight, and fills again. They take a Gold Key.
 
 :::spoiler The Raising Ground's chests
-- **The first:** At 354, 135, at 42, 89, at 145, 267 or at 306, 316.
-- **The second:** At 313, 207, at 312, 91 or at 305, 151.
+- **The first:** At 336, 108, at 148, 336, at 59, 59 or at 166, 149.
+- **The second:** At 303, 282, at 300, 179 or at 299, 49.
 :::

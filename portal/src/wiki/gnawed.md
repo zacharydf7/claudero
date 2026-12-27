@@ -1,5 +1,5 @@
 # The Gnawed Heart
-Updated: 2026-12-26
+Updated: 2026-12-27
 Maps: a6_gnawed
 Also: The Unmade, What Nobody Finished
 
@@ -52,10 +52,10 @@ Take it from Embla in Selvage, at 80, 98, once you've finished The Eraser. Margi
 2. Ask Dan the same. He's in the Dusk Vale, at 148, 40. You can ask them in either order.
 3. Tell Embla. She asks you to choose: one man, or two. She'll only draw it once.
 4. Beat the Gnawer, alone or in a party. This step counts for everybody in the party who has gotten this far.
-5. Something small is left at the back of the hall, at 150, 281. Talk to it. If you pick the wrong thing to say, just talk to it again.
+5. Something small is left at the back of the hall, at 150, 280. Talk to it. If you pick the wrong thing to say, just talk to it again.
 6. Go back to Embla.
 
-![What's left of the Gnawer, at 150, 281.](/img/wiki/gnawed-small.webp)
+![What's left of the Gnawer, at 150, 280.](/img/wiki/gnawed-small.webp)
 
 You get 10 Shard Dust, 5% of a level and your pick of 2 Selvage Tempering Stones, a Gold Key or a Warding Seal, and 500 Legacy XP the
 first time on your account.
@@ -142,6 +142,6 @@ For 40 Root Bulbs, its gravestone calls it back.
 There are two chests. Each moves between its spots at midnight, and fills again. They take a Gold Key.
 
 :::spoiler The Gnawed Heart's chests
-- **The first:** At 28, 263, at 190, 276, at 101, 279 or at 70, 259.
-- **The second:** At 46, 241, at 55, 253 or at 34, 249.
+- **The first:** At 21, 273, at 271, 148, at 49, 70 or at 127, 190.
+- **The second:** At 49, 235, at 33, 252 or at 59, 257.
 :::

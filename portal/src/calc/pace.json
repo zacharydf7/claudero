@@ -1767,9 +1767,9 @@
    "band": "unmade",
    "job": "Dragon_Knight",
    "source": "Crossed Out (L211), 0.04% a kill, farming a6_draft (drop alone: median 14 h, 90th percentile 48 h), or the Cash Shop",
-   "sure": 28.76,
+   "sure": 28.63,
    "median": 14.41,
-   "p90": 28.76
+   "p90": 28.63
   },
   {
    "item": 61700,
@@ -1778,9 +1778,9 @@
    "band": "unmade",
    "job": "Imperial_Guard",
    "source": "Erratum (L209), 0.02% a kill, farming a6_vale2 (drop alone: median 19 h, 90th percentile 64 h), or the Cash Shop",
-   "sure": 28.76,
-   "median": 19.14,
-   "p90": 28.76
+   "sure": 28.63,
+   "median": 19.19,
+   "p90": 28.63
   },
   {
    "item": 61701,
@@ -1789,9 +1789,9 @@
    "band": "unmade",
    "job": "Arch_Mage",
    "source": "Scribble (L210), 0.04% a kill, farming a6_draft (drop alone: median 13 h, 90th percentile 44 h), or the Cash Shop",
-   "sure": 28.76,
+   "sure": 28.63,
    "median": 13.3,
-   "p90": 28.76
+   "p90": 28.63
   },
   {
    "item": 61702,
@@ -1800,9 +1800,9 @@
    "band": "unmade",
    "job": "Elemental_Master",
    "source": "Tangle (L213), 0.04% a kill, farming a6_draft (drop alone: median 13 h, 90th percentile 44 h), or the Cash Shop",
-   "sure": 28.76,
+   "sure": 28.63,
    "median": 13.3,
-   "p90": 28.76
+   "p90": 28.63
   },
   {
    "item": 61703,
@@ -1811,9 +1811,9 @@
    "band": "unmade",
    "job": "Windhawk",
    "source": "Swallow (L213), 0.04% a kill, farming a6_gnawed (drop alone: median 13 h, 90th percentile 42 h), or the Cash Shop",
-   "sure": 28.76,
-   "median": 12.68,
-   "p90": 28.76
+   "sure": 28.63,
+   "median": 12.79,
+   "p90": 28.63
   },
   {
    "item": 61704,
@@ -1822,9 +1822,9 @@
    "band": "unmade",
    "job": "Troubadour",
    "source": "Overwound (L207), 0.02% a kill, farming a6_vale1 (drop alone: median 16 h, 90th percentile 52 h), or the Cash Shop",
-   "sure": 28.76,
-   "median": 15.76,
-   "p90": 28.76
+   "sure": 28.63,
+   "median": 15.67,
+   "p90": 28.63
   },
   {
    "item": 61705,
@@ -1833,9 +1833,9 @@
    "band": "unmade",
    "job": "Troubadour",
    "source": "Lonesocket (L202), 0.04% a kill, farming a6_roots (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 28.76,
+   "sure": 28.63,
    "median": 20.66,
-   "p90": 28.76
+   "p90": 28.63
   },
   {
    "item": 61704,
@@ -1844,9 +1844,9 @@
    "band": "unmade",
    "job": "Trouvere",
    "source": "Overwound (L207), 0.02% a kill, farming a6_vale1 (drop alone: median 16 h, 90th percentile 52 h), or the Cash Shop",
-   "sure": 28.76,
-   "median": 15.76,
-   "p90": 28.76
+   "sure": 28.63,
+   "median": 15.67,
+   "p90": 28.63
   },
   {
    "item": 61705,
@@ -1855,9 +1855,9 @@
    "band": "unmade",
    "job": "Trouvere",
    "source": "Lonesocket (L202), 0.04% a kill, farming a6_roots (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 28.76,
+   "sure": 28.63,
    "median": 20.66,
-   "p90": 28.76
+   "p90": 28.63
   },
   {
    "item": 61706,
@@ -1866,9 +1866,9 @@
    "band": "unmade",
    "job": "Cardinal",
    "source": "Footnote (L212), 0.04% a kill, farming a6_draft (drop alone: median 16 h, 90th percentile 52 h), or the Cash Shop",
-   "sure": 28.76,
+   "sure": 28.63,
    "median": 15.72,
-   "p90": 28.76
+   "p90": 28.63
   },
   {
    "item": 61708,
@@ -1877,9 +1877,9 @@
    "band": "unmade",
    "job": "Meister",
    "source": "Wrongleg (L203), 0.04% a kill, farming a6_roots (drop alone: median 17 h, 90th percentile 57 h), or the Cash Shop",
-   "sure": 28.76,
+   "sure": 28.63,
    "median": 17.1,
-   "p90": 28.76
+   "p90": 28.63
   },
   {
    "item": 61709,
@@ -1888,9 +1888,9 @@
    "band": "unmade",
    "job": "Biolo",
    "source": "Wickmouth (L206), 0.04% a kill, farming a6_vale1 (drop alone: median 13 h, 90th percentile 42 h), or the Cash Shop",
-   "sure": 28.76,
-   "median": 12.61,
-   "p90": 28.76
+   "sure": 28.63,
+   "median": 12.68,
+   "p90": 28.63
   },
   {
    "item": 61710,
@@ -1899,9 +1899,9 @@
    "band": "unmade",
    "job": "Shadow_Cross",
    "source": "Leftover (L210), 0.02% a kill, farming a6_vale2 (drop alone: median 19 h, 90th percentile 64 h), or the Cash Shop",
-   "sure": 28.76,
-   "median": 19.14,
-   "p90": 28.76
+   "sure": 28.63,
+   "median": 19.19,
+   "p90": 28.63
   },
   {
    "item": 61711,
@@ -1910,9 +1910,9 @@
    "band": "unmade",
    "job": "Abyss_Chaser",
    "source": "Plasterer (L209), 0.04% a kill, farming a6_ground (drop alone: median 18 h, 90th percentile 61 h), or the Cash Shop",
-   "sure": 28.76,
-   "median": 18.45,
-   "p90": 28.76
+   "sure": 28.63,
+   "median": 18.29,
+   "p90": 28.63
   },
   {
    "item": 61712,
@@ -1921,9 +1921,9 @@
    "band": "unmade",
    "job": "Shinkiro",
    "source": "Ditto (L211), 0.04% a kill, farming a6_draft (drop alone: median 13 h, 90th percentile 44 h), or the Cash Shop",
-   "sure": 28.76,
+   "sure": 28.63,
    "median": 13.3,
-   "p90": 28.76
+   "p90": 28.63
   },
   {
    "item": 61712,
@@ -1932,9 +1932,9 @@
    "band": "unmade",
    "job": "Shiranui",
    "source": "Ditto (L211), 0.04% a kill, farming a6_draft (drop alone: median 13 h, 90th percentile 44 h), or the Cash Shop",
-   "sure": 28.76,
+   "sure": 28.63,
    "median": 13.3,
-   "p90": 28.76
+   "p90": 28.63
   },
   {
    "item": 61714,
@@ -1942,10 +1942,10 @@
    "kind": "skill unique",
    "band": "unmade",
    "job": "Night_Watch",
-   "source": "Nailer (L210), 0.04% a kill, farming a6_ground (drop alone: median 25 h, 90th percentile 82 h), or the Cash Shop",
-   "sure": 28.76,
-   "median": 24.6,
-   "p90": 28.76
+   "source": "Nailer (L210), 0.04% a kill, farming a6_ground (drop alone: median 25 h, 90th percentile 84 h), or the Cash Shop",
+   "sure": 28.63,
+   "median": 25.15,
+   "p90": 28.63
   },
   {
    "item": 61715,
@@ -1954,9 +1954,9 @@
    "band": "unmade",
    "job": "Sky_Emperor",
    "source": "Afterglow (L208), 0.04% a kill, farming a6_vale2 (drop alone: median 19 h, 90th percentile 64 h), or the Cash Shop",
-   "sure": 28.76,
-   "median": 19.14,
-   "p90": 28.76
+   "sure": 28.63,
+   "median": 19.19,
+   "p90": 28.63
   },
   {
    "item": 61716,
@@ -1964,10 +1964,10 @@
    "kind": "skill unique",
    "band": "unmade",
    "job": "Soul_Ascetic",
-   "source": "Bruise (L206), 0.02% a kill, farming a6_vale2 (drop alone: median 12 h, 90th percentile 39 h), or the Cash Shop",
-   "sure": 28.76,
-   "median": 11.6,
-   "p90": 28.76
+   "source": "Bruise (L206), 0.02% a kill, farming a6_vale2 (drop alone: median 12 h, 90th percentile 38 h), or the Cash Shop",
+   "sure": 28.63,
+   "median": 11.55,
+   "p90": 28.63
   },
   {
    "item": 61717,
@@ -1975,10 +1975,10 @@
    "kind": "skill unique",
    "band": "unmade",
    "job": "Hyper_Novice",
-   "source": "Gap (L214), 0.04% a kill, farming a6_gnawed (drop alone: median 12 h, 90th percentile 39 h), or the Cash Shop",
-   "sure": 28.76,
-   "median": 11.71,
-   "p90": 28.76
+   "source": "Gap (L214), 0.04% a kill, farming a6_gnawed (drop alone: median 12 h, 90th percentile 38 h), or the Cash Shop",
+   "sure": 28.63,
+   "median": 11.53,
+   "p90": 28.63
   },
   {
    "item": 61718,
@@ -1987,9 +1987,9 @@
    "band": "unmade",
    "job": "Spirit_Handler",
    "source": "Overlong (L201), 0.02% a kill, farming a6_roots (drop alone: median 18 h, 90th percentile 61 h), or the Cash Shop",
-   "sure": 28.76,
+   "sure": 28.63,
    "median": 18.36,
-   "p90": 28.76
+   "p90": 28.63
   },
   {
    "item": 61173,
@@ -5888,14 +5888,14 @@
   },
   {
    "band": "unmade",
-   "perHour": 23.47,
+   "perHour": 23.57,
    "chase": {
     "price": 675,
-    "hours": 36.54
+    "hours": 36.34
    },
    "sources": {
     "shards": 5.64,
-    "bestiary": 4.12,
+    "bestiary": 4.22,
     "album": 3.38,
     "collection": 0.87,
     "bounties": 9.47

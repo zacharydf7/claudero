@@ -13,13 +13,13 @@ original's, and the server's cells come from its .gat.
 The camps (a1_camp to a6_camp), the Market Square (market), Gloamhaven Manor (a1_man1l to a1_man3r), every field and dungeon of Acts 1 to 5, from
 Greenwood Road (a1_fild01) to the Hall of the Slain (a5_dun04), Emberfall (a1_ember01 to a1_ember03), the Glassfall
 (a2_glass01, a2_glass02 and a2_sealed), the Tidefall (a3_tide01, a3_tide02 and a3_shrine), Soulfall (a4_soul01 to
-a4_crypt02), Skyfall (a5_isles, a5_coil, a5_rime, a5_vault01 and a5_vault02) and the Forge's Heart (a5_works, a5_beds
-and a5_heart) are maps of our own, built from official tiles and models. Their textures and changed models are in the
-hubs, market, manor, fields, act1dun, act2 to act5dun, ember, glass, tide, soul, sky and forge folders of texture/ and
-model/. All but the manor take only their music, unless they have a track, and their sky, unless SKIES gives them
-another, from the map they're listed as a copy of.
-a6_vale2.rsw is bl_grass.rsw with blue dusk light. The minimap of the official 1@gl_prq, which the client has none for, is
-drawn from its ground's textures.
+a4_crypt02), Skyfall (a5_isles, a5_coil, a5_rime, a5_vault01 and a5_vault02), the Forge's Heart (a5_works, a5_beds and
+a5_heart) and the Unmade (a6_roots, a6_vale1, a6_vale2, a6_ground, a6_draft and a6_gnawed) are maps of our own, built
+from official tiles and models. Their textures and changed models are in the hubs, market, manor, fields, act1dun, act2
+to act5dun, ember, glass, tide, soul, sky, forge and unmade folders of texture/ and model/. All but the manor take only
+their music, unless they have a track, and their sky, unless SKIES gives them another, from the map they're listed as a
+copy of.
+The minimap of the official 1@gl_prq, which the client has none for, is drawn from its ground's textures.
 """
 import struct
 import zlib

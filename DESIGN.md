@@ -1021,10 +1021,10 @@ to the next, so a new player always knows where to go and never has to look up a
   In the Loose Roots (loose_roots.txt) the first hit from a player hardens a creature against weapons or magic, SC_HARD_WEAPON
   or SC_HARD_MAGIC, and anything else, SC_SOFT, leaves it with neither and 20% more EXP: a snare, thrown gravel, a Halfhatch
   that bursts, a trap. Its creatures have high DEF and low MDEF, or classes that hit with magic would fall behind.
-- The Two Vales (#276, two_vales.txt) are one official map cloned twice, a6_vale2 with its own dusk light
-  (client-patch/data/a6_vale2.rsw), so a cell in one is the same cell in the other. A kill leaves a soft copy there
-  (F_ValeKill), which leaves none. What an account does in one vale opens a crossing in the other (#A6Ways). Twain's HP is
-  split between a body in each (TwainFight), and only the day one has EXP and drops.
+- The Two Vales (#276, two_vales.txt) are one valley built twice, by day and at dusk, so a cell in one is the same cell
+  in the other. A kill leaves a soft copy there (F_ValeKill), which leaves none. What an account does in one vale opens a
+  crossing in the other (#A6Ways). Twain's HP is split between a body in each (TwainFight), and only the day one has EXP
+  and drops.
 - Its Memory Instance is the Fall of Glast Heim (glast_fall.txt, INSTANCES.md), which Torhild opens from Selvage, and its
   relics buy the Livery of the Four.
 - The Raising Ground (#276, raising_ground.txt) has six sites ($@SiteIs). Hodmen carry stones to the open ones (SiteWork),
@@ -1043,11 +1043,10 @@ to the next, so a new player always knows where to go and never has to look up a
   the calculator picks for it, and most tie a second fourth-class skill to that one, which nothing in Tier 5 or 6 does. A
   skill they cast costs no AP and needs no status or weapon (uniquecast). Twenty of the Unmade's normal monsters carry
   one each, and each of its bosses has one of its own.
-- Every act map but the camps, the fields and dungeon floors of Acts 1 to 5, Emberfall, the Glassfall, the Tidefall,
-  Soulfall, Skyfall, the Forge's Heart and Gloamhaven Manor is a clone of an official map with its own name, monsters and NPCs, so official content
-  stays where it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
-  The Waystone maps named after Act 4's and Act 5's areas still stand on the official ground those areas had before their
-  own maps.
+- The camps, every field and dungeon floor from Act 1 to the Unmade and Gloamhaven Manor are maps of our own. The other act
+  maps, the Memory Rifts and the instances, are clones of official maps with their own names, monsters and NPCs, so
+  official content stays where it was. deploy/maps.py builds all of them on the server and in the client. The Waystone
+  maps named after Act 4's and Act 5's areas still stand on the official ground those areas had before their own maps.
 - Each area shows its name and recommended power when a player walks in.
 - Gravestones (#180, npc/custom/tombs.txt): a rare monster or field boss leaves a gravestone where it fell until it
   respawns, showing who killed it, when, and how long until it returns. For a cost in its own map's materials (Kafra

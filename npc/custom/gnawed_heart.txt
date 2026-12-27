@@ -300,6 +300,8 @@ a6_gnawed,183,263,0	duplicate(#bite0)	#bite110	HIDDEN_NPC
 a6_gnawed,183,268,0	duplicate(#bite0)	#bite111	HIDDEN_NPC
 a6_gnawed,183,273,0	duplicate(#bite0)	#bite112	HIDDEN_NPC
 a6_gnawed,183,278,0	duplicate(#bite0)	#bite113	HIDDEN_NPC
+a6_gnawed,117,286,0	duplicate(#bite0)	#bite114	HIDDEN_NPC
+a6_gnawed,184,286,0	duplicate(#bite0)	#bite115	HIDDEN_NPC
 
 //===== The Gnawer ===========================================
 // Below three quarters, half, a quarter and a tenth of its HP it eats a quarter of the hall, in any order, and that
@@ -508,7 +510,7 @@ function	script	F_GnawKill	{
 			continue;
 		A6Heart = 5;
 		cloakoffnpcself "Something Small#gh";
-		viewpoint 1, 150, 281, 174, 0xFFCC44;
+		viewpoint 1, 150, 280, 174, 0xFFCC44;
 		questinfo_refresh;
 		dispbottom "Something small is left, at the back of the hall. Go and talk to it.", 0xFFE070;
 	}
@@ -665,7 +667,7 @@ function	script	F_HeartAsk	{
 	close;
 }
 
-a6_gnawed,150,281,4	script	Something Small#gh	21980,{
+a6_gnawed,150,280,4	script	Something Small#gh	21980,{
 	mes "[Something Small]";
 	if (checkquest(90607) != 1 || A6Heart != 5) {
 		mes "^777777It's asleep.^000000";
@@ -697,7 +699,7 @@ a6_gnawed,150,281,4	script	Something Small#gh	21980,{
 	mes "^777777It opens its mouth, and very carefully it puts the bit of hill on the floor in front of you. It's a " +
 		"little wet. There's a crane on it.^000000";
 	A6Heart = 6;
-	viewpoint 2, 150, 281, 174, 0xFFCC44;
+	viewpoint 2, 150, 280, 174, 0xFFCC44;
 	questinfo_refresh;
 	next;
 	mes "[Something Small]";
@@ -721,7 +723,7 @@ OnPCLoadMapEvent:
 		end;
 	}
 	cloakoffnpcself strnpcinfo(3);
-	viewpoint 1, 150, 281, 174, 0xFFCC44;
+	viewpoint 1, 150, 280, 174, 0xFFCC44;
 	end;
 }
 

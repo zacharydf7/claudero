@@ -1,5 +1,5 @@
 # Haunted Woods
-Updated: 2026-12-26
+Updated: 2026-12-27
 Maps: a1_fild04
 
 The dark woods full of the restless dead, step by step: the seven quests, the Witching Hour, the Headless Horseman and the Hollow
@@ -28,7 +28,7 @@ Most people come from [Wolfrun Hills](/wiki/hills), at the west entrance, next t
 | Part of the woods | Where | What lives there |
 | --- | --- | --- |
 | The woodcutter's cabin | The west, around 95, 130 | Withered Willows |
-| The pond | The northwest, around 72, 336 | Weeping Maidens |
+| The pond | The northwest, around 72, 334 | Weeping Maidens |
 | The pumpkin patch | The east, around 323, 326 | Pumpkin Wraiths and Jack-o'-Lurkers |
 | The deep woods | The middle, in a ring around the chapel | Lantern Ghosts and Night Mares |
 | The chapel | The heart of the woods, around 204, 152 | The Hollow King |
@@ -44,7 +44,7 @@ The first six each give 100 Legacy XP too, once for your account.
 
 She's at 222, 170, by the chapel.
 
-1. Defeat Weeping Maidens at the pond, around 72, 336, until you have her child's doll, red shoe and hair ribbon. Each Maiden has a 5%
+1. Defeat Weeping Maidens at the pond, around 72, 334, until you have her child's doll, red shoe and hair ribbon. Each Maiden has a 5%
    chance to drop the next one you're missing.
 2. Lay all three on the Small Grave, at 226, 174, and talk to her again.
 

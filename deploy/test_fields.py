@@ -12,7 +12,8 @@ SCRIPTS = '\n'.join(path.read_text(encoding='utf-8') for path in sorted(CUSTOM.r
 OURS = (r'a1_(?:(?:fild|dun|ember)0\d|den)|a2_(?:fild0[1-8]|crypt|(?:hive|dun|glass)0\d|sealed)|'
         r'a3_(?:(?:fild|root|dun|tide)0\d|cove|isle|lib|nest|shrine|wreck)|'
         r'a4_(?:(?:fild|abbey|dun|fire|soul|crypt)0\d|shore)|'
-        r'a5_(?:(?:fild|wyrm|ice|tem|dun|vault)0\d|forge|isles|coil|rime|works|beds|heart)')
+        r'a5_(?:(?:fild|wyrm|ice|tem|dun|vault)0\d|forge|isles|coil|rime|works|beds|heart)|'
+        r'a6_(?:roots|vale[12]|ground|draft|gnawed)')
 WAYPOINTS = {name: waypoint for name, _, _, waypoint in act_areas() if re.fullmatch(OURS, name)}
 NOWHERE = {(0, 0), (1, 1), (2, 2)}    # anywhere on the map, and where scripts keep the NPCs they move into place
 HANGING = {'a5_heart': {(160, 195)}}    # the Heart itself, over the fire
@@ -58,7 +59,7 @@ class FieldsTests(unittest.TestCase):
     """These fields and dungeons stand on maps of our own, so nothing official vouches for their cells."""
 
     def test_field_spots_should_be_reachable_when_players_start_at_the_waypoint(self):
-        self.assertEqual(len(WAYPOINTS), 91)
+        self.assertEqual(len(WAYPOINTS), 97)
         for name, waypoint in WAYPOINTS.items():
             with self.subTest(name):
                 steps = reached(name, waypoint)
@@ -94,8 +95,10 @@ class FieldsTests(unittest.TestCase):
                     rf'^{name},(\d+),(\d+),(\d+),(\d+)\t(?:boss_)?monster\t[^\t]+\t\d+,(\d+)', SCRIPTS, re.M):
                 x, y, xs, ys = map(int, (x, y, xs, ys))
                 if xs:
-                    room = sum((i, j) in steps for i in range(x - xs, x + xs + 1) for j in range(y - ys, y + ys + 1))
-                    self.assertGreater(room, 5 * int(amount), (name, x, y))
+                    cells = [(i, j) in steps for i in range(x - xs + 1, x + xs) for j in range(y - ys + 1, y + ys)]
+                    self.assertGreaterEqual(sum(cells), 5 * int(amount), (name, x, y))
+                    # mob_spawn tries eight of these cells, then the middle one, and then the whole map
+                    self.assertTrue((x, y) in steps or (1 - sum(cells) / len(cells)) ** 8 < .001, (name, x, y))
 
 
 if __name__ == '__main__':

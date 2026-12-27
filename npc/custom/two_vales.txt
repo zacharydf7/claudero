@@ -105,7 +105,7 @@ OnInit:
 			"water that you can't quite make out.^000000",
 		"^777777A row of boulders at the top of the bank. The first one rocks when you touch it. The water below " +
 			"isn't deep.^000000",
-		"^777777A spring, stopped up with leaves. The lake here has nowhere to go, so it stays.^000000",
+		"^777777A spring, stopped up with leaves. The water here has nowhere to go, so it stays.^000000",
 		"^777777A coil of rope with a hook on it, and a post on the far side. It's a long throw. It'll need years to " +
 			"look like a bridge.^000000",
 		"^777777A man, asleep in a boat. There's a sign by his head: \"FERRY. DAYS ONLY.\"^000000";
@@ -113,7 +113,7 @@ OnInit:
 	setarray .Open$, "The tree goes over. At dusk, it's been lying across the water for years.",
 		"The lantern catches. By day, there are stepping stones just under the water.",
 		"They go in one after the other. At dusk, moss has grown over all of them.",
-		"The water starts to move. By day, there's a dry strip across the lake.",
+		"The water starts to move. By day, there's a dry strip across the river.",
 		"The hook holds. At dusk, somebody has built a bridge around your rope.",
 		"\"Is it morning?\" he says. By day, it is, and he's working.";
 	setarray .Done$, "^777777The stump. It still leans.^000000", "^777777It's burning. It won't go out now.^000000",
@@ -127,12 +127,12 @@ OnPCLoadMapEvent:
 		callfunc "F_WayMarks";
 	end;
 }
-a6_vale1,69,205,4	duplicate(ValeWay)	Leaning Tree#way0	4_CH1_BRANCH
-a6_vale2,97,215,4	duplicate(ValeWay)	Cold Lantern#way1	4_ED_ORB
-a6_vale1,189,213,4	duplicate(ValeWay)	Row of Boulders#way2	4_BRICKPILE
+a6_vale1,60,217,4	duplicate(ValeWay)	Leaning Tree#way0	4_CH1_BRANCH
+a6_vale2,97,221,4	duplicate(ValeWay)	Cold Lantern#way1	4_ED_ORB
+a6_vale1,183,221,4	duplicate(ValeWay)	Row of Boulders#way2	4_BRICKPILE
 a6_vale2,232,258,4	duplicate(ValeWay)	Blocked Spring#way3	4_CREEPER
 a6_vale1,262,250,4	duplicate(ValeWay)	Coil of Rope#way4	4_ROPEPILE
-a6_vale2,158,176,4	duplicate(ValeWay)	Sleeping Ferryman#way5	4_M_SEAMAN
+a6_vale2,158,158,4	duplicate(ValeWay)	Sleeping Ferryman#way5	4_M_SEAMAN
 
 // F_WayMarks: what's still to do in the attached player's vale, on their minimap.
 function	script	F_WayMarks	{
@@ -190,8 +190,8 @@ a6_vale1,240,266,4	duplicate(Crossing)	Dry Strip#cr30	4_SOIL,2,2
 a6_vale1,239,328,4	duplicate(Crossing)	Dry Strip#cr31	4_SOIL,2,2
 a6_vale2,267,255,4	duplicate(Crossing)	Old Bridge#cr40	4_WOODPILE,2,2
 a6_vale2,296,306,4	duplicate(Crossing)	Old Bridge#cr41	4_WOODPILE,2,2
-a6_vale1,168,168,4	duplicate(Crossing)	Ferryman#cr50	4_M_SEAMAN,2,2
-a6_vale1,174,89,4	duplicate(Crossing)	Ferryman#cr51	4_M_SEAMAN,2,2
+a6_vale1,166,158,4	duplicate(Crossing)	Ferryman#cr50	4_M_SEAMAN,2,2
+a6_vale1,171,95,4	duplicate(Crossing)	Ferryman#cr51	4_M_SEAMAN,2,2
 
 //===== Twain ================================================
 // One creature with a body in each vale. The day one fights until .Over percent of its HP, and then the dusk one, which

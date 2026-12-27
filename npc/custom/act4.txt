@@ -298,7 +298,7 @@ a4_dun04,192,72,10,5	boss_monster	Pale King	31033,1,300000,150000
 // southeast. Thrice-Hanged Jack comes out in the hollow every 20 to 25 minutes.
 a4_soul01,0,0	monster	Restless Bones	31567,62
 a4_soul01,0,0	monster	Gallows Warden	31568,60
-a4_soul01,232,220,90,28	monster	Cairn Hound	31569,12,10000,5000
+a4_soul01,228,217,90,28	monster	Cairn Hound	31569,12,10000,5000
 a4_soul01,112,284,40,22	monster	Cairn Hound	31569,10,10000,5000
 a4_soul01,340,193,27,64	monster	Cairn Hound	31569,12,10000,5000
 a4_soul01,120,150,30,50	monster	Cutdown Hulk	31570,14,20000,10000

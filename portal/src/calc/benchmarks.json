@@ -190814,10 +190814,10 @@
   },
   "power": {
    "skill": "DK_STORMSLASH",
-   "damage": 3558474,
+   "damage": 3558505,
    "seconds": 0.62,
-   "dps": 9124292,
-   "ehp": 178273,
+   "dps": 9124371,
+   "ehp": 178297,
    "hitTaken": 4.4,
    "layers": {
     "race": 112,
@@ -191360,10 +191360,10 @@
   },
   "power": {
    "skill": "IG_IMPERIAL_CROSS",
-   "damage": 2921769,
+   "damage": 2919987,
    "seconds": 0.8,
-   "dps": 7304423,
-   "ehp": 641038,
+   "dps": 7299967,
+   "ehp": 641129,
    "hitTaken": 1.2,
    "layers": {
     "race": 112,
@@ -191928,10 +191928,10 @@
   },
   "power": {
    "skill": "AG_ROCK_DOWN",
-   "damage": 5165509,
+   "damage": 5158195,
    "seconds": 4.86,
-   "dps": 1997200,
-   "ehp": 195579,
+   "dps": 1994372,
+   "ehp": 195606,
    "hitTaken": 4,
    "layers": {
     "race": 0,
@@ -192500,10 +192500,10 @@
   },
   "power": {
    "skill": "EM_CONFLAGRATION",
-   "damage": 35648738,
+   "damage": 35623611,
    "seconds": 4.07,
-   "dps": 8763906,
-   "ehp": 201334,
+   "dps": 8757729,
+   "ehp": 201362,
    "hitTaken": 3.9,
    "layers": {
     "race": 0,
@@ -193068,10 +193068,10 @@
   },
   "power": {
    "skill": "WH_HAWKRUSH",
-   "damage": 1055426,
+   "damage": 1055969,
    "seconds": 1.43,
-   "dps": 3639399,
-   "ehp": 140272,
+   "dps": 3641272,
+   "ehp": 140282,
    "hitTaken": 4.4,
    "layers": {
     "race": 112,
@@ -193622,10 +193622,10 @@
   },
   "power": {
    "skill": "TR_RHYTHMSHOOTING",
-   "damage": 3145929,
+   "damage": 3145389,
    "seconds": 0.7,
-   "dps": 8988368,
-   "ehp": 187912,
+   "dps": 8986827,
+   "ehp": 187938,
    "hitTaken": 4.2,
    "layers": {
     "race": 112,
@@ -194194,10 +194194,10 @@
   },
   "power": {
    "skill": "TR_RHYTHMSHOOTING",
-   "damage": 3061446,
+   "damage": 3060929,
    "seconds": 0.78,
-   "dps": 8746989,
-   "ehp": 187847,
+   "dps": 8745511,
+   "ehp": 187873,
    "hitTaken": 4.2,
    "layers": {
     "race": 112,
@@ -194767,10 +194767,10 @@
   },
   "power": {
    "skill": "CD_ARBITRIUM",
-   "damage": 19477921,
-   "seconds": 3.41,
-   "dps": 7096434,
-   "ehp": 223696,
+   "damage": 19522324,
+   "seconds": 3.4,
+   "dps": 7112611,
+   "ehp": 223727,
    "hitTaken": 3.5,
    "layers": {
     "race": 0,
@@ -195331,10 +195331,10 @@
   },
   "power": {
    "skill": "IQ_FIRST_BRAND",
-   "damage": 1180883,
+   "damage": 1180965,
    "seconds": 1.3,
-   "dps": 3936276,
-   "ehp": 155577,
+   "dps": 3936551,
+   "ehp": 155589,
    "hitTaken": 3.9,
    "layers": {
     "race": 112,
@@ -195915,10 +195915,10 @@
   },
   "power": {
    "skill": "MT_RUSH_STRIKE",
-   "damage": 17392813,
+   "damage": 17413393,
    "seconds": 1,
-   "dps": 17392813,
-   "ehp": 168799,
+   "dps": 17413393,
+   "ehp": 168812,
    "hitTaken": 3.6,
    "layers": {
     "race": 168,
@@ -196500,10 +196500,10 @@
   },
   "power": {
    "skill": "BO_DUST_EXPLOSION",
-   "damage": 3157428,
+   "damage": 3156985,
    "seconds": 0.8,
-   "dps": 6314856,
-   "ehp": 147641,
+   "dps": 6313970,
+   "ehp": 147651,
    "hitTaken": 4.1,
    "layers": {
     "race": 112,
@@ -197049,10 +197049,10 @@
   },
   "power": {
    "skill": "SHC_SHADOW_STAB",
-   "damage": 13573332,
+   "damage": 13561857,
    "seconds": 0.35,
-   "dps": 38780950,
-   "ehp": 161502,
+   "dps": 38748162,
+   "ehp": 161514,
    "hitTaken": 3.8,
    "layers": {
     "race": 168,
@@ -197603,10 +197603,10 @@
   },
   "power": {
    "skill": "ABC_DEFT_STAB",
-   "damage": 5784885,
+   "damage": 5785165,
    "seconds": 0.87,
-   "dps": 8264121,
-   "ehp": 159084,
+   "dps": 8264521,
+   "ehp": 159096,
    "hitTaken": 3.8,
    "layers": {
     "race": 112,
@@ -198180,10 +198180,10 @@
   },
   "power": {
    "skill": "SS_KAGEGISSEN",
-   "damage": 3068413,
+   "damage": 3073499,
    "seconds": 1.4,
-   "dps": 6136825,
-   "ehp": 184532,
+   "dps": 6146999,
+   "ehp": 184557,
    "hitTaken": 4.3,
    "layers": {
     "race": 112,
@@ -198756,10 +198756,10 @@
   },
   "power": {
    "skill": "SS_KAGEGISSEN",
-   "damage": 2946018,
+   "damage": 2950933,
    "seconds": 1.52,
-   "dps": 5892036,
-   "ehp": 183234,
+   "dps": 5901866,
+   "ehp": 183259,
    "hitTaken": 4.3,
    "layers": {
     "race": 112,
@@ -199321,10 +199321,10 @@
   },
   "power": {
    "skill": "NW_ONLY_ONE_BULLET",
-   "damage": 9556614,
+   "damage": 9560831,
    "seconds": 1.5,
-   "dps": 6371076,
-   "ehp": 166687,
+   "dps": 6373888,
+   "ehp": 166710,
    "hitTaken": 4.7,
    "layers": {
     "race": 112,
@@ -199883,10 +199883,10 @@
   },
   "power": {
    "skill": "SKE_NOON_BLAST",
-   "damage": 3704830,
+   "damage": 3705078,
    "seconds": 1.04,
-   "dps": 5292614,
-   "ehp": 143290,
+   "dps": 5292968,
+   "ehp": 143301,
    "hitTaken": 4.3,
    "layers": {
     "race": 112,
@@ -200457,10 +200457,10 @@
   },
   "power": {
    "skill": "SOA_TALISMAN_OF_BLUE_DRAGON",
-   "damage": 6116396,
+   "damage": 6126285,
    "seconds": 3.48,
-   "dps": 3026108,
-   "ehp": 162879,
+   "dps": 3031001,
+   "ehp": 162902,
    "hitTaken": 4.8,
    "layers": {
     "race": 0,
@@ -201095,10 +201095,10 @@
   },
   "power": {
    "skill": "HN_MEGA_SONIC_BLOW",
-   "damage": 2464900,
+   "damage": 2465691,
    "seconds": 1.06,
-   "dps": 6320256,
-   "ehp": 167777,
+   "dps": 6322284,
+   "ehp": 167800,
    "hitTaken": 4.7,
    "layers": {
     "race": 112,
@@ -201712,10 +201712,10 @@
   },
   "power": {
    "skill": "SH_CHUL_HO_SONIC_CLAW",
-   "damage": 7820158,
+   "damage": 7824099,
    "seconds": 0.62,
-   "dps": 15640316,
-   "ehp": 261531,
+   "dps": 15648198,
+   "ehp": 261568,
    "hitTaken": 3,
    "layers": {
     "race": 112,
@@ -202424,10 +202424,10 @@
   },
   "power": {
    "skill": "DK_STORMSLASH",
-   "damage": 229449499,
+   "damage": 229450760,
    "seconds": 0.39,
-   "dps": 588332048,
-   "ehp": 1720222,
+   "dps": 588335283,
+   "ehp": 1720231,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -202902,10 +202902,10 @@
   },
   "power": {
    "skill": "LG_HESPERUSLIT",
-   "damage": 19630807,
+   "damage": 19625912,
    "seconds": 0.39,
-   "dps": 50335402,
-   "ehp": 6186657,
+   "dps": 50322852,
+   "ehp": 6186722,
    "hitTaken": 0.1,
    "layers": {
     "race": 250,
@@ -203368,10 +203368,10 @@
   },
   "power": {
    "skill": "WL_SOULEXPANSION",
-   "damage": 11401922,
+   "damage": 11402694,
    "seconds": 0.79,
-   "dps": 14374806,
-   "ehp": 1887255,
+   "dps": 14375779,
+   "ehp": 1887266,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -203850,10 +203850,10 @@
   },
   "power": {
    "skill": "EM_DIAMOND_STORM",
-   "damage": 69002368,
+   "damage": 68972957,
    "seconds": 3.07,
-   "dps": 22493361,
-   "ehp": 1942790,
+   "dps": 22483774,
+   "ehp": 1942801,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -204319,10 +204319,10 @@
   },
   "power": {
    "skill": "WH_HAWKRUSH",
-   "damage": 68049755,
+   "damage": 68053209,
    "seconds": 0.29,
-   "dps": 234654327,
-   "ehp": 1740181,
+   "dps": 234666238,
+   "ehp": 1740193,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -204787,10 +204787,10 @@
   },
   "power": {
    "skill": "TR_RHYTHMSHOOTING",
-   "damage": 215483016,
+   "damage": 215428685,
    "seconds": 0.35,
-   "dps": 615665761,
-   "ehp": 1813297,
+   "dps": 615510529,
+   "ehp": 1813309,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -205267,10 +205267,10 @@
   },
   "power": {
    "skill": "TR_RHYTHMSHOOTING",
-   "damage": 207918322,
+   "damage": 207865979,
    "seconds": 0.35,
-   "dps": 594052349,
-   "ehp": 1812670,
+   "dps": 593902796,
+   "ehp": 1812682,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -205736,10 +205736,10 @@
   },
   "power": {
    "skill": "AB_JUDEX",
-   "damage": 11178001,
+   "damage": 11187397,
    "seconds": 1.25,
-   "dps": 8961227,
-   "ehp": 2158609,
+   "dps": 8968760,
+   "ehp": 2158624,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -206214,10 +206214,10 @@
   },
   "power": {
    "skill": "SR_DRAGONCOMBO",
-   "damage": 2599802,
+   "damage": 2600039,
    "seconds": 0.27,
-   "dps": 21665020,
-   "ehp": 1930075,
+   "dps": 21666991,
+   "ehp": 1930088,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -206710,10 +206710,10 @@
   },
   "power": {
    "skill": "WS_CARTTERMINATION",
-   "damage": 2080591,
+   "damage": 2080780,
    "seconds": 0.6,
-   "dps": 9457231,
-   "ehp": 2094117,
+   "dps": 9458091,
+   "ehp": 2094132,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -207189,10 +207189,10 @@
   },
   "power": {
    "skill": "BO_DUST_EXPLOSION",
-   "damage": 174536856,
+   "damage": 174493369,
    "seconds": 0.5,
-   "dps": 349073713,
-   "ehp": 1831605,
+   "dps": 348986739,
+   "ehp": 1831617,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -207649,10 +207649,10 @@
   },
   "power": {
    "skill": "GC_ROLLINGCUTTER",
-   "damage": 7776004,
+   "damage": 7773871,
    "seconds": 0.26,
-   "dps": 29907709,
-   "ehp": 2003575,
+   "dps": 29899503,
+   "ehp": 2003589,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -208133,10 +208133,10 @@
   },
   "power": {
    "skill": "SC_TRIANGLESHOT",
-   "damage": 6752312,
+   "damage": 6752926,
    "seconds": 0.43,
-   "dps": 19292321,
-   "ehp": 1973589,
+   "dps": 19294076,
+   "ehp": 1973603,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -208609,10 +208609,10 @@
   },
   "power": {
    "skill": "SS_KAGEGARI",
-   "damage": 25401696,
+   "damage": 25412552,
    "seconds": 0.32,
-   "dps": 79380301,
-   "ehp": 1780672,
+   "dps": 79414226,
+   "ehp": 1780683,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -209085,10 +209085,10 @@
   },
   "power": {
    "skill": "SS_KAGEGARI",
-   "damage": 24592880,
+   "damage": 24603395,
    "seconds": 0.32,
-   "dps": 76852749,
-   "ehp": 1768147,
+   "dps": 76885608,
+   "ehp": 1768158,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -209550,10 +209550,10 @@
   },
   "power": {
    "skill": "NW_BASIC_GRENADE",
-   "damage": 32696080,
+   "damage": 32699053,
    "seconds": 1.33,
-   "dps": 24583519,
-   "ehp": 1608478,
+   "dps": 24585754,
+   "ehp": 1608488,
    "hitTaken": 0.4,
    "layers": {
     "race": 250,
@@ -210030,10 +210030,10 @@
   },
   "power": {
    "skill": "SKE_SUNSET_BLAST",
-   "damage": 24940595,
+   "damage": 24942070,
    "seconds": 0.5,
-   "dps": 49881190,
-   "ehp": 1777625,
+   "dps": 49884140,
+   "ehp": 1777637,
    "hitTaken": 0.3,
    "layers": {
     "race": 250,
@@ -210507,10 +210507,10 @@
   },
   "power": {
    "skill": "SP_SPA",
-   "damage": 34048915,
+   "damage": 34049587,
    "seconds": 1.46,
-   "dps": 23391601,
-   "ehp": 1571720,
+   "dps": 23392063,
+   "ehp": 1571730,
    "hitTaken": 0.4,
    "layers": {
     "race": 250,
@@ -211044,10 +211044,10 @@
   },
   "power": {
    "skill": "HN_MEGA_SONIC_BLOW",
-   "damage": 161097990,
+   "damage": 161162472,
    "seconds": 0.39,
-   "dps": 413071770,
-   "ehp": 1619051,
+   "dps": 413237107,
+   "ehp": 1619063,
    "hitTaken": 0.4,
    "layers": {
     "race": 250,
@@ -211500,10 +211500,10 @@
   },
   "power": {
    "skill": "SH_CHUL_HO_SONIC_CLAW",
-   "damage": 320202033,
+   "damage": 320219975,
    "seconds": 0.5,
-   "dps": 640404066,
-   "ehp": 2523706,
+   "dps": 640439951,
+   "ehp": 2523723,
    "hitTaken": 0.2,
    "layers": {
     "race": 250,

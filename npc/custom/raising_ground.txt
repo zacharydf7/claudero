@@ -735,7 +735,7 @@ a6_ground,44,200,4	script	Tally#rg	4_EP21_WORKER_KID_A,{
 			"why, and they said \"tower\".";
 		break;
 	default:
-		mes "The one with the string is the Overseer. He stands in the west, between two sites, and looks at things " +
+		mes "The one with the string is the Overseer. He stands in the middle, between two sites, and looks at things " +
 			"to see if they're straight. They aren't, so he stays.";
 	}
 	if (checkquest(90606) == -1)

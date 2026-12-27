@@ -211,11 +211,11 @@ a3_shrine,26,24,0	warp	a3_shrine_tide01	1,1,a3_tide01,200,196
 // the Green Shadow are in strangler.txt.
 a3_fild01,0,0	monster	Vine Iguana	31254,50
 a3_fild01,0,0	monster	Canopy Beetle	31257,50
-a3_fild01,262,190,62,72	monster	Strangler Vine	31260,27,15000,30000
+a3_fild01,264,188,62,72	monster	Strangler Vine	31260,27,15000,30000
 a3_fild01,144,55,25,50	monster	Mandrake Shrieker	31259,11,20000,40000
 a3_fild01,219,55,26,50	monster	Mandrake Shrieker	31259,10,20000,40000
 a3_fild01,181,65,10,28	monster	Mandrake Shrieker	31259,4,20000,40000
-a3_fild01,93,165,38,95	monster	Leafcat Stalker	31255,25,5000,25000
+a3_fild01,94,163,38,95	monster	Leafcat Stalker	31255,25,5000,25000
 a3_fild01,322,288,48,44	monster	Bramble Bear	31261,16,20000,40000
 a3_fild01,312,327,3,3	boss_monster	Briarhide	31720,1,600000,0,0,2
 
@@ -225,9 +225,9 @@ a3_fild01,312,327,3,3	boss_monster	Briarhide	31720,1,600000,0,0,2
 // that come up on every tenth kill and Briarking Hob's tricks are in briarwood.txt.
 a3_fild06,0,0	monster	Thornrose	31258,40
 a3_fild06,0,0	monster	Quillback	31256,40
-a3_fild06,150,200,85,60	monster	Webwood Centipede	31281,25,10000,30000
+a3_fild06,147,200,85,60	monster	Webwood Centipede	31281,25,10000,30000
 a3_fild06,140,140,100,22	monster	Lichenback Tortoise	31283,20,30000,60000
-a3_fild06,150,200,85,60	monster	Silkfly	31287,25,10000,20000
+a3_fild06,147,200,85,60	monster	Silkfly	31287,25,10000,20000
 a3_fild06,235,75,3,3	boss_monster	Briarking Hob	31723,1,600000
 
 // The Rootdeep F1 (58-61, #260): Root Weevils, which strike with earth, and Rootborers, which pierce and break armor, all
@@ -277,7 +277,7 @@ a3_fild07,0,0	monster	Mudback Bear	31275,45
 a3_fild07,200,160,75,75	monster	Bog Hydra	31276,20,30000,60000
 a3_fild07,65,120,40,55	monster	Pitcher Trap	31292,25,45000,75000
 a3_fild07,310,110,45,70	monster	Bog Fume	31293,25,15000,30000
-a3_fild07,290,320,80,50	monster	Rot Miasma	31269,20,20000,40000
+a3_fild07,275,320,80,50	monster	Rot Miasma	31269,20,20000,40000
 a3_fild07,140,202	boss_monster	Mire Hag	31729,1,600000
 
 // The Webwood (61-64, #257): Silk Moths, which put their prey to sleep and strike with wind, all over, and two Webwood
@@ -403,8 +403,8 @@ a3_wreck,81,93,27,13	monster	Cove Otter	31312,3,1500,3000
 a3_wreck,81,93,27,13	monster	Bilge Squatter	31313,3,1500,3000
 a3_wreck,261,83,16,24	monster	Cove Otter	31312,3,1500,3000
 a3_wreck,261,83,16,24	monster	Bilge Squatter	31313,3,1500,3000
-a3_wreck,74,168,18,20	monster	Cove Otter	31312,3,1500,3000
-a3_wreck,74,168,18,20	monster	Bilge Squatter	31313,3,1500,3000
+a3_wreck,74,167,18,20	monster	Cove Otter	31312,3,1500,3000
+a3_wreck,74,167,18,20	monster	Bilge Squatter	31313,3,1500,3000
 a3_wreck,248,167,17,21	monster	Cove Otter	31312,3,1500,3000
 a3_wreck,248,167,17,21	monster	Bilge Squatter	31313,3,1500,3000
 a3_wreck,152,320,27,14	monster	Cove Otter	31312,3,1500,3000
@@ -486,7 +486,7 @@ a3_tide01,121,133,11,11	monster	Rotscale Naga	31528,3,20000,10000
 a3_tide01,156,175,11,11	monster	Rotscale Naga	31528,3,20000,10000
 a3_tide01,193,194,11,11	monster	Rotscale Naga	31528,3,20000,10000
 a3_tide01,200,322,45,17	monster	Mire Nepenthes	31526,9,15000,10000
-a3_tide01,59,175,39,115	monster	Mire Nepenthes	31526,17,15000,10000
+a3_tide01,59,172,39,115	monster	Mire Nepenthes	31526,17,15000,10000
 a3_tide01,192,90,115,50	monster	Bog Wraith	31530,22,15000,10000
 a3_tide01,338,140,27,80	monster	Mangrove Dryad	31538,12,15000,10000
 // Old Mudjaw, on the south bank, stuns, strikes with water and sheds Mangrove Lice when it's hurt. The Drowned Banyan,

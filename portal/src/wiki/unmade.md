@@ -1,5 +1,5 @@
 # Selvage and the Loose Roots
-Updated: 2026-12-26
+Updated: 2026-12-27
 Maps: a6_roots
 Also: The Unmade
 
@@ -53,7 +53,7 @@ Embla wants to know what the three roots under Selvage are tied to. Go to the en
 | Root's end | Where |
 | --- | --- |
 | Northeast | At 278, 264 |
-| West, in a hollow off the path | At 62, 152 |
+| West, where three paths meet | At 62, 152 |
 | Southwest | At 35, 45 |
 
 ![The end in the west, at 62, 152.](/img/wiki/roots-end.webp)
@@ -140,9 +140,9 @@ Ropemaker Tove in Selvage, at 62, 60, gives you 3 Selvage Tempering Stones for a
 There are two chests. Each moves between its spots at midnight, and fills again. They take a Gold Key.
 
 :::spoiler The first chest
-At 41, 30, at 279, 253, at 253, 49 or at 55, 152.
+At 37, 29, at 270, 265, at 173, 144 or at 256, 45.
 :::
 
 :::spoiler The second chest
-At 80, 68, at 45, 93 or at 278, 70.
+At 131, 58, at 199, 50 or at 95, 31.
 :::

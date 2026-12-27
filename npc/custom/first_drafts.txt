@@ -1,7 +1,7 @@
 //===== EvermoreRO Script ====================================
-//= First Drafts (a6_draft, act6.txt, #276): a round hall where five kinds of creature get another draft.
-//= - Drafts: each kind has its own fifth of the hall. The more of them fall, the better the next ones are, up to the
-//=   fair copies, and then it starts over (DraftWork, F_DraftKill). A pile in each fifth says how far they are.
+//= First Drafts (a6_draft, act6.txt, #276): five giant sheets of paper whose five kinds of creature get another draft.
+//= - Drafts: each kind has its own sheet. The more of them fall, the better the next ones are, up to the
+//=   fair copies, and then it starts over (DraftWork, F_DraftKill). A pile on each sheet says how far they are.
 //= - The Master Copy, the boss, does the same from one fight to the next, for everybody, until Monday (MasterFight).
 //= - The Eraser (90606), part five of What Nobody Finished: a note at each pile, which only reads well once the kind is
 //=   on its third draft. A6Notes has a bit for each one read.
@@ -152,7 +152,7 @@ function	script	F_DraftKill	{
 }
 
 //===== Piles ================================================
-// One in each fifth of the hall. Whoever has Eraser Crumbs can mark the kind up a draft there, and anybody can rub it
+// One on each sheet. Whoever has Eraser Crumbs can mark the kind up a draft there, and anybody can rub it
 // out. At the bottom is one of the five notes of The Eraser.
 -	script	DraftPile	-1,{
 	.@k = atoi(charat(strnpcinfo(2), 2));
@@ -252,7 +252,7 @@ a6_draft,125,72,5	script	Margin#fd	4_EP21_WORKER_KID_B,{
 	mes "[Margin]";
 	switch (checkquest(90606)) {
 	case -1:
-		mes "I'm not in the text. ^777777She stays close to the wall.^000000 I'm only here for the corrections.";
+		mes "I'm not in the text. ^777777She stays close to the edge of the page.^000000 I'm only here for the corrections.";
 		if (checkquest(90605) == 2)
 			mes "^777777(Embla in Selvage has lost something off her map. Talk to her first.)^000000";
 		close;
@@ -301,7 +301,7 @@ S_Meet:
 S_Tell:
 	mes "You've read all five? Then tell me. I've been hearing it chew for years. ^0000FFWhat is it?^000000";
 	next;
-	.@one = select("It made all this:It eats what's been crossed out:It keeps the hall clean");
+	.@one = select("It made all this:It eats what's been crossed out:It keeps the place clean");
 	mes "[Margin]";
 	mes "And why's it eating hills?";
 	next;
@@ -430,7 +430,8 @@ a6_draft,148,78,4	script	Worm in a Jar#fd	21526,{
 	mes "^777777A jar, and a worm in it. He presses himself against the glass when he sees you. There's a label: " +
 		"\"SCRATCH. Do not improve.\"^000000";
 	if (checkquest(90605) != 2) {
-		mes "^777777He looks hopeful, and then he looks at the door. (Come back once you've finished Half a Plan.)^000000";
+		mes "^777777He looks hopeful, and then he looks back the way you came in. (Come back once you've " +
+			"finished Half a Plan.)^000000";
 		close;
 	}
 	next;
@@ -451,7 +452,7 @@ a6_draft,148,78,4	script	Worm in a Jar#fd	21526,{
 	questinfo_refresh;
 	mes "[Scratch]";
 	mes callfunc("F_ScratchNext");
-	mes "^777777(They're in the southeast of the hall. Their pile is marked on your map.)^000000";
+	mes "^777777(They're on the southeast sheet. Their pile is marked on your map.)^000000";
 	close;
 
 S_Done:
@@ -461,7 +462,7 @@ S_Done:
 	callfunc "F_SideDone", 99004, "#UnmadeLegacy", 512, 250, "Room for Improvement";
 	callfunc "F_SkySidePay", 60728;
 	questinfo_refresh;
-	mes "^777777You look at the wall for a while. There's a lot of noise, and then there isn't.^000000";
+	mes "^777777You look the other way for a while. There's a lot of noise, and then there isn't.^000000";
 	mes "[Scratch]";
 	mes "Hello. ^777777He's holding his own hands.^000000 It says not to improve, on the label. ^0000FFI wonder who " +
 		"that was for.^000000";

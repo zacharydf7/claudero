@@ -93,7 +93,7 @@ OnInit:
 	.NestRest = 25;
 	end;
 }
-a6_roots,31,17,0	duplicate(Snare)	Root Snare#sn0	4_ROPEPILE,1,1
+a6_roots,31,18,0	duplicate(Snare)	Root Snare#sn0	4_ROPEPILE,1,1
 a6_roots,32,74,0	duplicate(Snare)	Root Snare#sn1	4_ROPEPILE,1,1
 a6_roots,36,262,0	duplicate(Snare)	Root Snare#sn2	4_ROPEPILE,1,1
 a6_roots,45,208,0	duplicate(Snare)	Root Snare#sn3	4_ROPEPILE,1,1
@@ -436,7 +436,7 @@ S_Edge:
 	A6Ties = 0;
 	questinfo_refresh;
 	mes "[Embla]";
-	mes "One's in the ^0000FFnortheast^000000, one's in the ^0000FFwest^000000, in a hollow off the path, and one's " +
+	mes "One's in the ^0000FFnortheast^000000, one's in the ^0000FFwest^000000, where three paths meet, and one's " +
 		"in the far ^0000FFsouthwest^000000. And tell me exactly what you see. Don't make it nicer.";
 	close;
 
