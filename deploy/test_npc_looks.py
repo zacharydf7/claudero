@@ -64,6 +64,13 @@ class NpcLookTests(unittest.TestCase):
             if re.search(r'^    (Sex|HairStyle|HairColor|ClothColor|Weapon):', entry, re.M):
                 self.assertRegex(entry, r'\n    Sprite: JOB_')
 
+    def test_class_looks_should_be_womens_when_given_every_custom_monster(self):
+        # The client draws a class's look on a monster as a woman, whatever its Sex, and closes with an error if the
+        # class has no women (#298). A man needs the sprite of an official monster in his class's clothes.
+        text = (ROOT / 'db/import/mob_avail.yml').read_text(encoding='utf-8')
+        self.assertNotRegex(text, r'(?m)^    Sex: Male')
+        self.assertNotRegex(text, r'(?m)^    Sprite: JOB_\S*(BARD|CLOWN|MINSTREL|TROUBADOUR|KAGEROU|SHINKIRO)')
+
     def test_monster_pictures_should_be_ones_the_client_knows_when_given_every_custom_monster(self):
         ids = {look.removeprefix('JT_'): number for look, number in server_looks().items()}
         for path in ('db/re/mob_db.yml', 'db/import/mob_db.yml'):
