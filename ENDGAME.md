@@ -401,9 +401,9 @@ without being expensive.
   record. These are the brief's Timed Rifts, as one choice among others rather than a mode that pushes everyone to
   build for speed.
 - **Built (phase 1, tiers 1 to 5).** npc/custom/waystones.txt, with the maps' places and monsters written by
-  deploy/waystones.py. The twelve maps are copies of Act 4's Gallows Heath, Ashen Cathedral and Damned City, Act 5's
-  Cloudbreak Ridge, Rimeholt and Allfather's Temple, and the rifts' Glast Heim Churchyard, Payon Cave, Clock Tower,
-  Pyramid, Sunken Ship and Geffen Dungeon, each with its area's or floor's monsters and its boss (an MVP where the floor
+  deploy/waystones.py. The twelve maps are copies of the official ground that Act 4's Gallows Heath, Ashen Cathedral
+  and Damned City had first, Act 5's Cloudbreak Ridge, Rimeholt and Allfather's Temple, and the rifts' Glast Heim
+  Churchyard, Payon Cave, Clock Tower, Pyramid, Sunken Ship and Geffen Dungeon, each with its area's or floor's monsters and its boss (an MVP where the floor
   has one). Monsters are raised to level 98 + 4 per tier with HIT and FLEE raised in proportion, and HP and attack that
   follow the power curve. The map's boss has between 300,000 and 1.2 million HP at level 99, raised to the tier
   (F_WayBoss): the maps' own bosses go from 40,000 HP to an MVP's 1.2 million at level 68, which made a Tier 2 Osiris's

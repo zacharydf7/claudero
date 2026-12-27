@@ -42,6 +42,8 @@ ARCHIVES = {
     "act2.grf": re.compile(r"data/(a2_(crypt|(fild|hive|dun)\d+)\.(gat|gnd|rsw)|(texture|model)/act2(dun)?/.+)"),
     "act3.grf": re.compile(
         r"data/(a3_(cove|isle|lib|nest|wreck|(fild|root|dun)\d+)\.(gat|gnd|rsw)|(texture|model)/act3(dun)?/.+)"),
+    "act4.grf": re.compile(
+        r"data/(a4_(shore|(fild|abbey|dun|fire)\d+)\.(gat|gnd|rsw)|(texture|model)/act4(dun)?/.+)"),
     "camps.grf": re.compile(r"data/((a\d_camp|a1_man\d[lr])\.(gat|gnd|rsw)|(texture|model)/(hubs|manor)/.+)"),
 }
 GENERATED = {"patch.grf", *ARCHIVES, "iro.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml",

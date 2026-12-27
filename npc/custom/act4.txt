@@ -1,8 +1,8 @@
 //===== Act 4 ================================================
 //= The fourth act, the underworld, for about levels 73 to 86. The Caravan Masters travel to Lanternhold, the Act 4
 //= camp, once the character has beaten the Drowned Tyrant, and the far end of Act 3's Rootdeep opens onto the Weeping
-//= Fields. Every map but the camp is a clone of an official one (deploy/maps.py), and the camp has every service
-//= Hunter's Rest has.
+//= Fields. The camp, which has every service Hunter's Rest has, the three fields and the eight dungeon floors are maps
+//= of our own (deploy/maps.py), and Soulfall's are clones of official ones.
 //=
 //= Lanternhold > Gallows Heath > Weeping Fields > (the ferry) > Nameless Shore > Ashen Cathedral F1 and F2 > Damned
 //= City F1 to F3 > Pale Throne, with side ways: the Burning Deep below the city's first and second floors, the roots
@@ -39,17 +39,15 @@ a4_crypt01	mapflag	loadevent
 a4_crypt02	mapflag	loadevent
 
 //===== Warps ================================================
-// As in the other acts, each warp sits where the original map's own warp was, and exits whose original neighbors
-// aren't part of the act are paired across the act. The Nameless Shore, which has no way in on the original, is
-// reached by the ferry below, and where a map has a second way in, its gate sits at a dead end of the original.
+// The Nameless Shore has no road in: the ferry below reaches it.
 
 a4_camp,15,81,0	warp	a4_camp_fild01	1,4,a4_fild01,376,235
 a4_fild01,379,235,0	warp	a4_fild01_camp	1,1,a4_camp,20,81
 a4_fild01,21,312,0	warp	a4_fild01_fild02	1,1,a4_fild02,343,322
 a4_fild02,345,323,0	warp	a4_fild02_fild01	1,1,a4_fild01,23,312
 
-// The roots at the Weeping Fields' south end climb to the far end of Act 3's Rootdeep, where the original's roots led
-// on to Yggdrasil. From the Rootdeep, the way down opens once the character has beaten the Drowned Tyrant.
+// The roots at the Weeping Fields' south end climb to the far end of Act 3's Rootdeep. From the Rootdeep, the way
+// down opens once the character has beaten the Drowned Tyrant.
 a4_fild02,312,56,0	warp	a4_fild02_root	1,1,a3_root02,125,159
 a3_root02,125,163,0	script	a3_root02_a4	HIDDEN_WARP_NPC,1,1,{
 OnTouch:
@@ -63,10 +61,10 @@ OnTouch:
 	end;
 }
 
-// The Ashen Cathedral, up from the shore, with the first floor's inner door as on the original. The second floor's
-// north door, which led on to the crypt that Act 2's Embalmer's Crypt was cloned from, opens into the Damned City.
-a4_shore,157,184,0	warp	a4_shore_abbey01	1,1,a4_abbey01,51,12
-a4_abbey01,51,9,0	warp	a4_abbey01_shore	1,1,a4_shore,160,184
+// The Ashen Cathedral, up from the shore. A door on the first floor leads from the abbot's rooms to the rest of it, and
+// the second floor's north door opens into the Damned City.
+a4_shore,160,207,0	warp	a4_shore_abbey01	1,1,a4_abbey01,51,12
+a4_abbey01,51,9,0	warp	a4_abbey01_shore	1,1,a4_shore,160,202
 a4_abbey01,87,122,0	warp	a4_abbey01_1	1,1,a4_abbey01,13,201
 a4_abbey01,13,204,0	warp	a4_abbey01_2	1,1,a4_abbey01,88,118
 a4_abbey01,321,102,0	warp	a4_abbey01_abbey02	1,1,a4_abbey02,149,11
@@ -74,7 +72,7 @@ a4_abbey02,149,8,0	warp	a4_abbey02_abbey01	1,1,a4_abbey01,321,99
 a4_abbey02,149,290,0	warp	a4_abbey02_dun01	1,1,a4_dun01,40,103
 a4_dun01,37,103,0	warp	a4_dun01_abbey02	1,1,a4_abbey02,149,287
 
-// The Damned City, down to the Pale Throne, with the original's paired doors between floors.
+// The Damned City, down to the Pale Throne, with two doors between its second and third floors and two to the Throne.
 a4_dun01,199,269,0	warp	a4_dun01_dun02	1,1,a4_dun02,203,34
 a4_dun02,203,31,0	warp	a4_dun02_dun01	1,1,a4_dun01,199,266
 a4_dun02,17,175,0	warp	a4_dun02_dun03	1,1,a4_dun03,266,168
@@ -86,8 +84,8 @@ a4_dun04,33,273,0	warp	a4_dun04_dun03	1,1,a4_dun03,58,29
 a4_dun03,145,27,0	warp	a4_dun03_dun04b	1,1,a4_dun04,130,272
 a4_dun04,130,275,0	warp	a4_dun04_dun03b	1,1,a4_dun03,145,30
 
-// The Burning Deep, below the city. Its mouth is one of the first floor's two doors to the second, and the second
-// floor's matching door leads down to the passage at the Deep's west end, a dead end on the original.
+// The Burning Deep, below the city. The city's first floor has a door down to its mouth, and the second floor has one to
+// the passage at the Deep's west end.
 a4_dun01,220,256,0	warp	a4_dun01_fire01	1,1,a4_fire01,126,68
 a4_fire01,126,66,0	warp	a4_fire01_dun01	1,1,a4_dun01,223,256
 a4_dun02,240,20,0	warp	a4_dun02_fire01	1,1,a4_fire01,12,154
@@ -134,9 +132,9 @@ a4_camp,138,84,4	script	To the Pale Throne#a4	2_BOARD1,{
 a4_fild02,184,53,4	duplicate(Ferryman of the Dead)	Ferryman of the Dead#a4fild	4_M_NFDEADMAN2
 a4_shore,259,213,4	duplicate(Ferryman of the Dead)	Ferryman of the Dead#a4shore	4_M_NFDEADMAN2
 
-// Soulfall: the portal on Gallows Heath and the way back stand on the same spot of the two copies of the map, as the
-// Tidefall's do. Only characters who have beaten the Valkyrie Queen get through (F_ActLocked in acts.txt). The heath's
-// west road leads to the fields as the original's does, and the ferry (soulfall.txt) crosses to the shore.
+// Soulfall: the portal on Gallows Heath and the way back stand on the same spot of their maps, as the
+// Tidefall's do. Only characters who have beaten the Valkyrie Queen get through (F_ActLocked in acts.txt). The Wakeful
+// Heath's west road leads to the Burdened Fields, and the ferry (soulfall.txt) crosses to the shore.
 a4_fild01,362,262,0	script	Soulfall Portal	WARPNPC,1,1,{
 OnTouch:
 	if (callfunc("F_ActLocked", 4, inarray($@A4Maps$, "a4_soul01"))) {
@@ -167,14 +165,14 @@ a4_crypt02,146,15,0	warp	a4_crypt02_crypt01	1,1,a4_crypt01,146,272
 // Headless Knights stun and strike with shadow, Heath Butchers strike twice and make wounds bleed,
 // Grave Robbers poison and stun, Hanged Men curse and drain blood, and Lantern Lads strike with fire and
 // shadow. Gallows Witches cast Soul Strike and curse, and Heath Nightmares put their targets to sleep.
-a4_fild01,0,0	monster	Gallows Tree	31022,20
-a4_fild01,0,0	monster	Heath Butcher	31340,15
-a4_fild01,0,0	monster	Grave Robber	31341,15
-a4_fild01,0,0	monster	Hanged Man	31342,12
-a4_fild01,0,0	monster	Lantern Lad	31343,12
-a4_fild01,0,0	monster	Headless Knight	31023,12
-a4_fild01,0,0	monster	Gallows Witch	31344,3
-a4_fild01,0,0	monster	Heath Nightmare	31345,3
+a4_fild01,0,0	monster	Gallows Tree	31022,31
+a4_fild01,0,0	monster	Heath Butcher	31340,25
+a4_fild01,0,0	monster	Grave Robber	31341,24
+a4_fild01,0,0	monster	Hanged Man	31342,19
+a4_fild01,0,0	monster	Lantern Lad	31343,19
+a4_fild01,0,0	monster	Headless Knight	31023,19
+a4_fild01,0,0	monster	Gallows Witch	31344,4
+a4_fild01,0,0	monster	Heath Nightmare	31345,4
 a4_fild01,0,0	boss_monster	Headless Rider	31030,1,900000
 // Two rare ones respawn slowly: the Gallows Shroud every 10 minutes and the Barrow King every 15.
 a4_fild01,0,0	boss_monster	Gallows Shroud	31399,1,600000
@@ -184,14 +182,14 @@ a4_fild01,0,0	boss_monster	Barrow King	31400,1,900000
 // River Wraiths strike with water and drain blood, Grief Willows hold their prey in place and blind, and
 // Mire Pilgrims poison and stun. Ladies of Sorrows silence and drain blood, and Ferryman's Shades strike
 // twice and vanish when badly hurt.
-a4_fild02,0,0	monster	Veiled Mourner	31024,22
-a4_fild02,0,0	monster	Weeping Widow	31346,15
-a4_fild02,0,0	monster	River Wraith	31347,14
-a4_fild02,0,0	monster	Grief Willow	31348,14
-a4_fild02,0,0	monster	Mire Pilgrim	31349,15
-a4_fild02,0,0	monster	Headless Knight	31023,12
-a4_fild02,0,0	monster	Lady of Sorrows	31350,3
-a4_fild02,0,0	monster	Ferryman's Shade	31351,3
+a4_fild02,0,0	monster	Veiled Mourner	31024,35
+a4_fild02,0,0	monster	Weeping Widow	31346,24
+a4_fild02,0,0	monster	River Wraith	31347,21
+a4_fild02,0,0	monster	Grief Willow	31348,21
+a4_fild02,0,0	monster	Mire Pilgrim	31349,23
+a4_fild02,0,0	monster	Headless Knight	31023,18
+a4_fild02,0,0	monster	Lady of Sorrows	31350,4
+a4_fild02,0,0	monster	Ferryman's Shade	31351,4
 // Two rare ones respawn slowly: the Barghest every 10 minutes and the Will-o'-the-Mire every 15.
 a4_fild02,0,0	boss_monster	Barghest	31401,1,600000
 a4_fild02,0,0	boss_monster	Will-o'-the-Mire	31402,1,900000
@@ -200,14 +198,14 @@ a4_fild02,0,0	boss_monster	Will-o'-the-Mire	31402,1,900000
 // Wailing Wives silence and curse, Shellback Crawlers strike twice and harden when hurt, and Salt Wights
 // strike with water and blind. Tide Revenants strike with shadow and drain blood, and Bell Sirens
 // sing their prey to sleep and cast Water Ball and Frost Diver.
-a4_shore,0,0	monster	Veiled Mourner	31024,10
-a4_shore,0,0	monster	Drowned Dead	31352,18
-a4_shore,0,0	monster	Shore Ghoul	31353,16
-a4_shore,0,0	monster	Wailing Wife	31354,14
-a4_shore,0,0	monster	Shellback Crawler	31355,14
-a4_shore,0,0	monster	Salt Wight	31356,14
-a4_shore,0,0	monster	Tide Revenant	31357,3
-a4_shore,0,0	monster	Bell Siren	31358,3
+a4_shore,0,0	monster	Veiled Mourner	31024,16
+a4_shore,0,0	monster	Drowned Dead	31352,28
+a4_shore,0,0	monster	Shore Ghoul	31353,26
+a4_shore,0,0	monster	Wailing Wife	31354,24
+a4_shore,0,0	monster	Shellback Crawler	31355,24
+a4_shore,0,0	monster	Salt Wight	31356,24
+a4_shore,0,0	monster	Tide Revenant	31357,4
+a4_shore,0,0	monster	Bell Siren	31358,4
 // Two rare ones respawn slowly: the Inkmaw every 10 minutes and the Drowned Bosun every 15.
 a4_shore,0,0	boss_monster	Inkmaw	31403,1,600000
 a4_shore,0,0	boss_monster	Drowned Bosun	31404,1,900000
@@ -217,17 +215,17 @@ a4_shore,0,0	boss_monster	Drowned Bosun	31404,1,900000
 // shoot Double Strafe, and Relic Keepers curse and petrify. Ashen Saints strike with fire,
 // and Censer Bearers strike with shadow, put their prey to sleep and silence it. A few Ash Necromancers walk
 // the second floor, and the Ash Bishop comes every 5 minutes to its southeast hall.
-a4_abbey01,0,0	monster	Ember Skull	31025,20
-a4_abbey01,0,0	monster	Charred Monk	31359,25
-a4_abbey01,0,0	monster	Cinder Nun	31360,20
-a4_abbey01,0,0	monster	Flagellant	31361,22
-a4_abbey01,0,0	monster	Ashen Saint	31365,3
-a4_abbey02,0,0	monster	Ember Skull	31025,20
-a4_abbey02,0,0	monster	Soot Gargoyle	31362,24
-a4_abbey02,0,0	monster	Relic Keeper	31363,22
-a4_abbey02,0,0	monster	Flagellant	31361,15
-a4_abbey02,0,0	monster	Censer Bearer	31364,3
-a4_abbey02,0,0	monster	Ash Necromancer	31080,3
+a4_abbey01,0,0	monster	Ember Skull	31025,33
+a4_abbey01,0,0	monster	Charred Monk	31359,43
+a4_abbey01,0,0	monster	Cinder Nun	31360,33
+a4_abbey01,0,0	monster	Flagellant	31361,37
+a4_abbey01,0,0	monster	Ashen Saint	31365,4
+a4_abbey02,0,0	monster	Ember Skull	31025,29
+a4_abbey02,0,0	monster	Soot Gargoyle	31362,34
+a4_abbey02,0,0	monster	Relic Keeper	31363,32
+a4_abbey02,0,0	monster	Flagellant	31361,22
+a4_abbey02,0,0	monster	Censer Bearer	31364,4
+a4_abbey02,0,0	monster	Ash Necromancer	31080,4
 a4_abbey02,236,78,15,12	boss_monster	Ash Bishop	31031,1,300000
 // Two rare ones respawn slowly: the Pyre Abbot on the first floor every 10 minutes and the Bellwarden on the
 // second every 15.
@@ -239,58 +237,58 @@ a4_abbey02,0,0	boss_monster	Bellwarden	31406,1,900000
 // and provoke, Hell's Jesters make their targets see things and curse them, and Ash Duelists guard
 // against arrows. Blood Countesses on the second floor drain blood, curse and blind, and Hell
 // Wardens on the third strike with fire and stun.
-a4_dun01,0,0	monster	Fallen Seraph	31026,25
-a4_dun01,0,0	monster	Pit Imp	31028,22
-a4_dun01,0,0	monster	Damned Sellsword	31366,22
-a4_dun01,0,0	monster	Gate Hound	31367,18
-a4_dun02,0,0	monster	Pit Imp	31028,25
-a4_dun02,0,0	monster	Fallen Seraph	31026,18
-a4_dun02,0,0	monster	Hell's Jester	31368,22
-a4_dun02,0,0	monster	Damned Sellsword	31366,20
-a4_dun02,0,0	monster	Blood Countess	31370,3
-a4_dun03,0,0	monster	Ash Duelist	31369,25
-a4_dun03,0,0	monster	Damned Sellsword	31366,20
-a4_dun03,0,0	monster	Gate Hound	31367,18
-a4_dun03,0,0	monster	Pit Imp	31028,15
-a4_dun03,0,0	monster	Hell Warden	31371,3
+a4_dun01,0,0	monster	Fallen Seraph	31026,39
+a4_dun01,0,0	monster	Pit Imp	31028,34
+a4_dun01,0,0	monster	Damned Sellsword	31366,34
+a4_dun01,0,0	monster	Gate Hound	31367,28
+a4_dun02,0,0	monster	Pit Imp	31028,36
+a4_dun02,0,0	monster	Fallen Seraph	31026,26
+a4_dun02,0,0	monster	Hell's Jester	31368,31
+a4_dun02,0,0	monster	Damned Sellsword	31366,28
+a4_dun02,0,0	monster	Blood Countess	31370,4
+a4_dun03,0,0	monster	Ash Duelist	31369,41
+a4_dun03,0,0	monster	Damned Sellsword	31366,32
+a4_dun03,0,0	monster	Gate Hound	31367,29
+a4_dun03,0,0	monster	Pit Imp	31028,24
+a4_dun03,0,0	monster	Hell Warden	31371,4
 // A rare one on each floor respawns slowly: the Iron Turnkey on the first and the Painted Duchess on the second every
 // 10 minutes, and the Pyre Executioner on the third every 15.
 a4_dun01,0,0	boss_monster	Iron Turnkey	31407,1,600000
 a4_dun02,0,0	boss_monster	Painted Duchess	31408,1,600000
 a4_dun03,0,0	boss_monster	Pyre Executioner	31409,1,900000
 
-// Burning Deep (79-84), with the Emberlord every 5 minutes in the second floor's wide cave at its west
-// end. Every monster strikes with fire. Hellfire Mules breathe it, Forge Bulls stun and cast Magnum Break,
+// Burning Deep (79-84), with the Emberlord every 5 minutes at the anvil of the second floor's great forge.
+// Every monster strikes with fire. Hellfire Mules breathe it, Forge Bulls stun and cast Magnum Break,
 // Slag Constructs guard against arrows and Magma Sprites cast Fire Bolt. The rarer Pyre Knights haunt
 // the first floor, and Ashbound Ronin, who cast Fire Ball, the second.
-a4_fire01,0,0	monster	Hellhound	31027,25
-a4_fire01,0,0	monster	Hellfire Mule	31372,22
-a4_fire01,0,0	monster	Forge Bull	31373,22
-a4_fire01,0,0	monster	Ember Skull	31025,15
-a4_fire01,0,0	monster	Pyre Knight	31376,3
-a4_fire02,0,0	monster	Cinder Fiend	31029,25
-a4_fire02,0,0	monster	Slag Construct	31374,22
-a4_fire02,0,0	monster	Magma Sprite	31375,20
-a4_fire02,0,0	monster	Hellhound	31027,15
-a4_fire02,0,0	monster	Ashbound Ronin	31377,3
+a4_fire01,0,0	monster	Hellhound	31027,37
+a4_fire01,0,0	monster	Hellfire Mule	31372,33
+a4_fire01,0,0	monster	Forge Bull	31373,33
+a4_fire01,0,0	monster	Ember Skull	31025,23
+a4_fire01,0,0	monster	Pyre Knight	31376,4
+a4_fire02,0,0	monster	Cinder Fiend	31029,38
+a4_fire02,0,0	monster	Slag Construct	31374,34
+a4_fire02,0,0	monster	Magma Sprite	31375,31
+a4_fire02,0,0	monster	Hellhound	31027,23
+a4_fire02,0,0	monster	Ashbound Ronin	31377,4
 // A rare one on each floor respawns slowly: the Slagforged Colossus on the first every 10 minutes and the Magma
 // Matriarch on the second every 15.
 a4_fire01,0,0	boss_monster	Slagforged Colossus	31410,1,600000
 a4_fire02,0,0	boss_monster	Magma Matriarch	31411,1,900000
-a4_fire02,70,80,15,15	boss_monster	Emberlord	31032,1,300000
+a4_fire02,140,202,12,10	boss_monster	Emberlord	31032,1,300000
 
-// The Pale Throne (84-86): the act's boss every 5 to 7.5 minutes, in the hall past the throne room's north stair.
+// The Pale Throne (84-86): the act's boss every 5 to 7.5 minutes, before his throne.
 // Wailing Matrons strike with shadow and silence, Throne Guards strike with undeath and stun, and Grief
 // Shades strike as ghosts and curse. The rarer Despairs strike as ghosts, cast Soul Strike and make their
 // targets see things. A few Bloody Knights stay: elsewhere they spawn only rarely.
-a4_dun04,0,0	monster	Wailing Matron	31378,15
-a4_dun04,0,0	monster	Throne Guard	31379,15
-a4_dun04,0,0	monster	Grief Shade	31380,15
-a4_dun04,0,0	monster	Bloody Knight	1268,5
-a4_dun04,0,0	monster	Despair	31381,3
+a4_dun04,0,0	monster	Wailing Matron	31378,42
+a4_dun04,0,0	monster	Throne Guard	31379,42
+a4_dun04,0,0	monster	Grief Shade	31380,41
+a4_dun04,0,0	monster	Bloody Knight	1268,6
+a4_dun04,0,0	monster	Despair	31381,4
 // A rare one respawns slowly, every 15 minutes.
 a4_dun04,0,0	boss_monster	Pale Chamberlain	31412,1,900000
-a4_dun04,110,165,10,5	boss_monster	Pale King	31033,1,300000,150000
+a4_dun04,192,72,10,5	boss_monster	Pale King	31033,1,300000,150000
 
 // Soulfall. Everything in it attacks on sight, and its maps are crowded.
 

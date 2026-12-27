@@ -791,7 +791,7 @@ adding the next Venture is mostly data.
   - **How it plays.** Brother Anselm, a monk who escaped, stands in the southwest of Skyreach and sends
     players out once the account has reached Rimeholt. The map is a copy of St. Capitolina Abbey's grounds (prt_monk),
     the Monk guild's mountain monastery: a path up from the south gate, a court of pillars, and side courts around the
-    abbey hall. Act 4's Ashen Cathedral already uses the Nameless Island abbey, so this Venture takes St. Capitolina
+    abbey hall. Act 4's Ashen Cathedral stood on the Nameless Island abbey then, so this Venture takes St. Capitolina
     instead. The abbey's masters fell to the Valkyrie Queen's crusade and now guard its relic for her. A run is three
     stages: the cloister, the three masters and the Spirit of the Abbey.
   - **The cloister.** Fallen Monks and Fallen Acolytes, custom monsters in the Monk's and Priest's job sprites, hold

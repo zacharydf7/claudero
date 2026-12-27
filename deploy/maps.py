@@ -22,9 +22,10 @@ a5_vault02.rsw is herosria.rsw with a chair at the summit.
 The camps (a1_camp to a6_camp), Act 1's fields (a1_fild01 to a1_fild09), the Rotwood Den (a1_den), the Moonlit Hollows
 (a1_dun01 to a1_dun04), Act 2's fields (a2_fild01 to a2_fild08), its dungeons (a2_crypt, a2_hive01, a2_hive02 and
 a2_dun01 to a2_dun04), Act 3's fields (a3_fild01 to a3_fild07), its dungeons (a3_root01, a3_root02, a3_nest, a3_cove,
-a3_isle, a3_dun01 to a3_dun03, a3_lib and a3_wreck) and Gloamhaven Manor (a1_man1l to a1_man3r) are maps of our own, built
-from official tiles and models. Their textures and changed models are in the hubs, fields, act1dun, act2, act2dun, act3,
-act3dun and manor folders of texture/ and model/. All but the manor take only their sky, and their music unless they have
+a3_isle, a3_dun01 to a3_dun03, a3_lib and a3_wreck), Act 4's fields (a4_fild01, a4_fild02 and a4_shore), its dungeons
+(a4_abbey01, a4_abbey02, a4_dun01 to a4_dun04, a4_fire01 and a4_fire02) and Gloamhaven Manor (a1_man1l to a1_man3r) are
+maps of our own, built from official tiles and models. Their textures and changed models are in the hubs, fields, act1dun,
+act2, act2dun, act3, act3dun, act4, act4dun and manor folders of texture/ and model/. All but the manor take only their sky, and their music unless they have
 a track, from the map they're listed as a copy of.
 a6_vale2.rsw is bl_grass.rsw with blue dusk light. The minimaps of a5_isles and a5_coil, and of the official 1@gl_prq,
 which the client has none for, are drawn from their ground's textures.

@@ -1,5 +1,6 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import importlib.util
+import re
 import sys
 import tempfile
 import unittest
@@ -193,6 +194,22 @@ class AreaPowerTests(unittest.TestCase):
 
         missing = sorted(name for name in spawned if f'$@MapPower_{name} =' not in written)
         self.assertEqual(missing, [], 'rerun python deploy/power/areas.py')
+
+    def test_area_power_should_fit_its_monsters_level_when_given_each_act_map(self):
+        """A few monsters far above a map's level, once they pass TOP_SHARE of its spawns, set its power by
+        themselves. Most maps have about 20 power a level; the lowest and the highest ones have more by nature."""
+        mobs, _, spawns = areas.monsters()
+        written = areas.OUT.read_text(encoding='utf-8')
+        checked = 0
+        for name, lines in spawns.items():
+            level = sum(mobs[mob]['Level'] * n for mob, n in lines) / sum(n for _, n in lines)
+            if not areas.ACT_MAP.match(name) or not 20 <= level < 200:
+                continue
+            checked += 1
+            with self.subTest(name, level=round(level)):
+                power = int(re.search(rf'\$@MapPower_{name} = (\d+)', written)[1])
+                self.assertLess(power, 30 * level)
+        self.assertGreater(checked, 40)
 
 
 if __name__ == '__main__':
