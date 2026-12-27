@@ -69,10 +69,10 @@ icons, pictures and headgear sprites from an iRO client installed on the PC into
 ships as its own `iro.grf` after `patch.grf`, so players download those pictures only when they change. Run it again
 (`python deploy/iro.py <iRO folder>`) after adding items whose pictures the client lacks.
 
-The maps we made are too large for `patch.grf` too: each act's fields and dungeons go in an archive of
-their own (`act1.grf`, `act2.grf` and so on), and the camps and Gloamhaven Manor in `camps.grf`. `ARCHIVES` in
-[build-patch.py](build-patch.py) says which files each one takes. A new one also needs a line in DATA.INI, which has
-room for ten, 0 to 9.
+The maps we made are too large for `patch.grf` too, so they go in archives of their own: `act1-2.grf`, which also has
+the camps and Gloamhaven Manor, `act3-4.grf` and `act5.grf`. `ARCHIVES` in [build-patch.py](build-patch.py) says which
+files each one takes. A new one also needs a line in DATA.INI. The client reads ten, 0 to 9, and the test client puts up
+to two of its own first, so keep it to eight.
 
 Two kinds of file stand in for ones the client can't find, which it answers with an error box (test_npc_looks.py and
 test_sounds.py look for more). [client-patch/data/wav/](../client-patch/data/wav/) has the client's own sounds under

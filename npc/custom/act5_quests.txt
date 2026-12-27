@@ -106,7 +106,7 @@ a5_camp,80,98,4	script	Skyward Seer#a5	4_F_HUGRANMA,{
 				"Einherjar Forge, and the Hall of the Slain beyond it. The hall's back door comes straight home.";
 			next;
 			mes "[Skyward Seer]";
-			mes "A stone column on the ridge leads down to the Wyrm's Roost, where the dragons sleep. There are " +
+			mes "A hole among the crags on the ridge leads down to the Wyrm's Roost, where the dragons sleep. There are " +
 				"waypoint stones in every area, and any of them can take you to the others you've found up here. Fall " +
 				"out there, or use a Butterfly Wing, and you'll come back to Skyreach.";
 			next;

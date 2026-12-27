@@ -7,6 +7,7 @@ import random
 import struct
 import tempfile
 import zlib
+from pathlib import Path
 
 import grf as grf_module
 from grf import ClientGrf, build_grf
@@ -84,6 +85,13 @@ class GrfTests(unittest.TestCase):
         second = build_grf({"data\\b.txt": b"b", "data\\a.txt": b"a"})
 
         self.assertEqual(first, second)
+
+    def test_build_grf_should_read_the_file_when_given_its_path(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder, "a.txt")
+            path.write_bytes(b"content")
+
+            self.assertEqual(build_grf({"data\\a.txt": path}), build_grf({"data\\a.txt": b"content"}))
 
     def test_build_grf_should_write_classic_header_when_called(self):
         archive = build_grf({"data\\a.txt": b"a"})

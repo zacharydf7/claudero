@@ -88,8 +88,8 @@ function	script	F_WayMap	{
 		break;
 	case 5:	// Waystone: Rimeholt
 		'Map$ = "ws_rime";
-		setarray 'Mobs, 31037, 31038, 31387, 31039;
-		setarray 'WaveMob, 31037, 31038, 31387, 31039, 31038, 31387, 31037, 31387;
+		setarray 'Mobs, 31037, 31387, 31038, 31039;
+		setarray 'WaveMob, 31037, 31387, 31038, 31039, 31387, 31038, 31037, 31387;
 		'BossId = 31416;	// Rimemane Prowler
 		'HellBossId = 1252;	// Hatii
 		'BossX = 147;

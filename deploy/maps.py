@@ -19,14 +19,11 @@ a4_crypt02.rsw is nif_dun02.rsw in cold gray light.
 a5_isles.rsw is gld2_ald.rsw without its 73 bridge models, a5_isles.gnd is gld2_ald.gnd without the nine ground tiles that
 joined islands beside two bridges, and a5_isles.gat is gld2_ald.gat with every cell that has no ground under it closed.
 a5_vault02.rsw is herosria.rsw with a chair at the summit.
-The camps (a1_camp to a6_camp), Act 1's fields (a1_fild01 to a1_fild09), the Rotwood Den (a1_den), the Moonlit Hollows
-(a1_dun01 to a1_dun04), Act 2's fields (a2_fild01 to a2_fild08), its dungeons (a2_crypt, a2_hive01, a2_hive02 and
-a2_dun01 to a2_dun04), Act 3's fields (a3_fild01 to a3_fild07), its dungeons (a3_root01, a3_root02, a3_nest, a3_cove,
-a3_isle, a3_dun01 to a3_dun03, a3_lib and a3_wreck), Act 4's fields (a4_fild01, a4_fild02 and a4_shore), its dungeons
-(a4_abbey01, a4_abbey02, a4_dun01 to a4_dun04, a4_fire01 and a4_fire02) and Gloamhaven Manor (a1_man1l to a1_man3r) are
-maps of our own, built from official tiles and models. Their textures and changed models are in the hubs, fields, act1dun,
-act2, act2dun, act3, act3dun, act4, act4dun and manor folders of texture/ and model/. All but the manor take only their sky, and their music unless they have
-a track, from the map they're listed as a copy of.
+The camps (a1_camp to a6_camp), Gloamhaven Manor (a1_man1l to a1_man3r) and every field and dungeon of Acts 1 to 5, from
+Greenwood Road (a1_fild01) to the Hall of the Slain (a5_dun04), are maps of our own, built from official tiles and
+models. Their textures and changed models are in the hubs, manor, fields, act1dun and act2 to act5dun folders of texture/
+and model/. All but the manor take only their music, unless they have a track, and their sky, unless SKIES gives them
+another, from the map they're listed as a copy of.
 a6_vale2.rsw is bl_grass.rsw with blue dusk light. The minimaps of a5_isles and a5_coil, and of the official 1@gl_prq,
 which the client has none for, are drawn from their ground's textures.
 """
@@ -442,6 +439,9 @@ CLONES += [
     ("a1_man3r", "prt_in", "Gloamhaven Manor: The Ruined Chapel", "113"),
 ]
 
+# Our own maps in open sky whose original has none: the official map each takes its sky from.
+SKIES = dict.fromkeys(("a5_fild01", "a5_fild02", "a5_tem01", "a5_tem02", "a5_tem03"), "yuno")
+
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
 MINIMAP = "유저인터페이스\\map\\{}.bmp"
@@ -582,7 +582,7 @@ def main():
     sky = tables / "luafiles514/lua files/mapskydata/mapskydata.lub"
     sky.parent.mkdir(parents=True, exist_ok=True)
     sky.write_bytes(with_skies((REPO / "deploy/client/mapskydata.lub").read_bytes(),
-                               [(name, source) for name, source, *_ in CLONES]))
+                               [(name, SKIES.get(name, source)) for name, source, *_ in CLONES]))
     print(f"{len(CLONES)} maps")
 
 

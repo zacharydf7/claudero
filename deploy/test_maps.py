@@ -6,9 +6,10 @@ import zlib
 from pathlib import Path
 
 from database.client import _chunk_main
-from maps import CLONES, gat_cells, with_skies
+from maps import CLONES, SKIES as OURS, gat_cells, with_skies
 
 SKIES = (Path(__file__).parent / 'client/mapskydata.lub').read_bytes()
+SHIPPED = Path(__file__).parents[1] / 'client-patch/data/luafiles514/lua files/mapskydata/mapskydata.lub'
 SETGLOBAL, SETTABLE, GETTABLE = 7, 9, 6
 
 
@@ -34,6 +35,11 @@ class SkiesTests(unittest.TestCase):
 
     def test_with_skies_should_change_nothing_when_no_original_has_a_sky(self):
         self.assertEqual(with_skies(SKIES, [('copy', 'nowhere')]), SKIES)
+
+    def test_main_should_give_our_own_maps_their_sky_when_the_original_has_none(self):
+        shipped = copied(SHIPPED.read_bytes())
+        for name, source in OURS.items():
+            self.assertEqual(shipped.get(f'{name}.rsw'), f'{source}.rsw', name)
 
 
 

@@ -1,7 +1,7 @@
 //===== Act 5 ================================================
 //= The fifth act, the climb to the gods, for about levels 87 to 99. The Caravan Masters travel to Skyreach, the Act 5
-//= camp, once the character has beaten the Pale King. Every map but the camp is a clone of an official one
-//= (deploy/maps.py), and the camp has every service Hunter's Rest has.
+//= camp, once the character has beaten the Pale King. The camp, and every map up to the Hall of the Slain, is one of our
+//= own (deploy/maps.py), and the camp has every service Hunter's Rest has.
 //=
 //= After the Valkyrie Queen, Windscar Heights also has the portal to Skyfall, for levels 160 to 185 (#236): Windscar
 //= Adrift (windscar_adrift.txt) and Cloudbreak Coil (cloudbreak_coil.txt), the heights and the ridge broken loose, then
@@ -39,32 +39,27 @@ a5_beds	mapflag	loadevent
 a5_heart	mapflag	loadevent
 
 //===== Warps ================================================
-// As in the other acts, each warp sits where the original map's own warp was, and exits whose original neighbors
-// aren't part of the act are paired across the act. The original reaches the temple by boat and the forge and hall
-// through quests, so warps at dead ends of the maps before the temple and forge lead in instead, and the hall is
-// reached through the forge's door to a quest map.
 
 a5_camp,80,25,0	warp	a5_camp_fild01	4,1,a5_fild01,200,367
 a5_fild01,200,372,0	warp	a5_fild01_camp	1,1,a5_camp,80,30
 a5_fild01,28,119,0	warp	a5_fild01_fild02	1,1,a5_fild02,347,130
 a5_fild02,353,126,0	warp	a5_fild02_fild01	1,1,a5_fild01,34,119
 
-// The Wyrm's Roost, down from the stone column on Cloudbreak Ridge that leads to the original's dragon cave.
+// The Wyrm's Roost, down a hole among the crags in Cloudbreak Ridge's northwest.
 a5_fild02,168,301,0	warp	a5_fild02_wyrm01	1,1,a5_wyrm01,271,270
 a5_wyrm01,277,270,0	warp	a5_wyrm01_fild02	1,1,a5_fild02,172,298
 a5_wyrm01,145,280,0	warp	a5_wyrm01_wyrm02	1,1,a5_wyrm02,115,30
 a5_wyrm02,115,25,0	warp	a5_wyrm02_wyrm01	1,1,a5_wyrm01,145,275
 
-// Rimeholt, up from the ridge's north end, with the original's stairs between floors.
-a5_fild02,284,356,0	warp	a5_fild02_ice01	1,1,a5_ice01,157,15
-a5_ice01,157,10,0	warp	a5_ice01_fild02	1,1,a5_fild02,276,346
+// Rimeholt, up through the ice gate at the ridge's north end.
+a5_fild02,279,338,0	warp	a5_fild02_ice01	1,1,a5_ice01,157,19
+a5_ice01,157,15,0	warp	a5_ice01_fild02	1,1,a5_fild02,279,331
 a5_ice01,146,161,0	warp	a5_ice01_ice02	1,1,a5_ice02,151,139
 a5_ice02,151,145,0	warp	a5_ice02_ice01	1,1,a5_ice01,146,157
 a5_ice02,150,285,0	warp	a5_ice02_ice03	1,1,a5_ice03,149,24
 a5_ice03,149,19,0	warp	a5_ice03_ice02	1,1,a5_ice02,150,280
 
-// The Allfather's Temple, up from the narrow end of Rimeholt's third floor to the original's landing, with its paired
-// doors between floors.
+// The Allfather's Temple, up the rune stair on Rimeholt's third floor, with two ways between its floors.
 a5_ice03,150,137,0	warp	a5_ice03_tem01	1,1,a5_tem01,100,146
 a5_tem01,89,146,0	warp	a5_tem01_ice03	1,1,a5_ice03,149,130
 a5_tem01,378,182,0	warp	a5_tem01_tem02	1,1,a5_tem02,28,180
@@ -76,8 +71,8 @@ a5_tem03,121,49,0	warp	a5_tem03_tem02	1,1,a5_tem02,154,345
 a5_tem02,261,377,0	warp	a5_tem02_tem03b	1,1,a5_tem03,247,40
 a5_tem03,247,34,0	warp	a5_tem03_tem02b	1,1,a5_tem02,263,372
 
-// The Einherjar Forge, from the temple's north end to the middle of the forge, and on through its east door to the
-// Hall of the Slain.
+// The Einherjar Forge, from the temple's northwest corner to the hearth in the middle of the forge, and on through its
+// southeast room to the Hall of the Slain.
 a5_tem03,117,358,0	warp	a5_tem03_forge	1,1,a5_forge,140,133
 a5_forge,139,137,0	warp	a5_forge_tem03	1,1,a5_tem03,117,353
 a5_forge,239,78,0	warp	a5_forge_dun04	1,1,a5_dun04,48,11
@@ -85,7 +80,7 @@ a5_dun04,48,7,0	warp	a5_dun04_forge	1,1,a5_forge,240,75
 a5_dun04,48,73,0	warp	a5_dun04_1	1,1,a5_dun04,48,64
 a5_dun04,48,66,0	warp	a5_dun04_2	1,1,a5_dun04,48,75
 
-// The Hall of the Slain's back door, at the top of the upper room, leads out to the camp's north gate, which opens
+// The Hall of the Slain's back door, at the top of the upper terrace, leads out to the camp's north gate, which opens
 // once the account has reached the hall (F_ActGate in acts.txt).
 a5_dun04,48,86,0	warp	a5_dun04_camp	1,1,a5_camp,97,126
 a5_camp,97,131,0	script	a5_camp_dun04	WARPNPC,4,1,{
@@ -155,19 +150,19 @@ a5_camp,93,127,4	script	To the Hall of the Slain#a5	2_BOARD1,{
 
 // Windscar Heights (87-89). Every monster here and on the Ridge strikes with wind. Storm Harpies silence,
 // Thundergoats stun and Gale Spirits strike twice.
-a5_fild01,0,0	monster	Storm Harpy	31034,35
-a5_fild01,0,0	monster	Thundergoat	31035,30
-a5_fild01,0,0	monster	Gale Spirit	31036,20
+a5_fild01,0,0	monster	Storm Harpy	31034,69
+a5_fild01,0,0	monster	Thundergoat	31035,58
+a5_fild01,0,0	monster	Gale Spirit	31036,43
 // A rare one respawns slowly, every 10 minutes.
 a5_fild01,0,0	boss_monster	Thunderhead Owl	31413,1,600000
 
 // Cloudbreak Ridge (88-90), with Stormwing every 15 minutes. Cliffhoofs cast Jupitel Thunder and Thunderbeaks
 // cast Thunderstorm. The rarer Storm Eyes cast Jupitel Thunder and can turn their targets to stone.
-a5_fild02,0,0	monster	Cliffhoof	31382,25
-a5_fild02,0,0	monster	Thunderbeak	31383,25
-a5_fild02,0,0	monster	Thundergoat	31035,12
-a5_fild02,0,0	monster	Gale Spirit	31036,10
-a5_fild02,0,0	monster	Storm Eye	31384,3
+a5_fild02,0,0	monster	Cliffhoof	31382,46
+a5_fild02,0,0	monster	Thunderbeak	31383,46
+a5_fild02,0,0	monster	Thundergoat	31035,24
+a5_fild02,0,0	monster	Gale Spirit	31036,20
+a5_fild02,0,0	monster	Storm Eye	31384,4
 // A rare one respawns slowly, every 15 minutes.
 a5_fild02,0,0	boss_monster	Squall Strider	31414,1,900000
 a5_fild02,0,0	boss_monster	Stormwing	31052,1,900000
@@ -176,15 +171,15 @@ a5_fild02,0,0	boss_monster	Stormwing	31052,1,900000
 // north end. Roost Drakes breathe fire and Venom Wyrms breathe acid. Roost Wyrmlings pierce armor on the
 // first floor, and Goldscale Drakes stun on the second, where the rarer Roost Tyrants cast Magnum Break and
 // Fire Ball.
-a5_wyrm01,0,0	monster	Roost Drake	31040,30
-a5_wyrm01,0,0	monster	Venom Wyrm	31041,20
-a5_wyrm01,0,0	monster	Roost Wyrmling	31389,25
+a5_wyrm01,0,0	monster	Roost Drake	31040,52
+a5_wyrm01,0,0	monster	Venom Wyrm	31041,34
+a5_wyrm01,0,0	monster	Roost Wyrmling	31389,44
 // A rare one respawns slowly, every 10 minutes.
 a5_wyrm01,0,0	boss_monster	Greenscale Broodmother	31418,1,600000
-a5_wyrm02,0,0	monster	Venom Wyrm	31041,25
-a5_wyrm02,0,0	monster	Roost Drake	31040,15
-a5_wyrm02,0,0	monster	Goldscale Drake	31390,22
-a5_wyrm02,0,0	monster	Roost Tyrant	31391,3
+a5_wyrm02,0,0	monster	Venom Wyrm	31041,38
+a5_wyrm02,0,0	monster	Roost Drake	31040,24
+a5_wyrm02,0,0	monster	Goldscale Drake	31390,34
+a5_wyrm02,0,0	monster	Roost Tyrant	31391,4
 // A rare one respawns slowly, every 15 minutes.
 a5_wyrm02,0,0	boss_monster	Thrice-Crowned Wyrm	31419,1,900000
 a5_wyrm02,100,150,15,10	boss_monster	Elder Wyrm	31054,1,300000
@@ -193,23 +188,23 @@ a5_wyrm02,100,150,15,10	boss_monster	Elder Wyrm	31054,1,300000
 // strikes with water. Frost Trolls cast Hammer Fall, Hoarfrost Wraiths cast Cold Bolt and Rime Giants cast
 // Frost Diver. Frost Hags cast Water Ball and Rime Shards cast Frost Nova on the first floor, and Rime
 // Mammoths stun on the second and third. The rarer Snow Maidens on the third cast Frost Diver and Storm Gust.
-a5_ice01,0,0	monster	Frost Troll	31037,25
-a5_ice01,0,0	monster	Hoarfrost Wraith	31038,15
-a5_ice01,0,0	monster	Frost Hag	31385,20
-a5_ice01,0,0	monster	Rime Shard	31386,12
+a5_ice01,0,0	monster	Frost Troll	31037,45
+a5_ice01,0,0	monster	Hoarfrost Wraith	31038,27
+a5_ice01,0,0	monster	Frost Hag	31385,36
+a5_ice01,0,0	monster	Rime Shard	31386,22
 // A rare one respawns slowly, every 10 minutes.
 a5_ice01,0,0	boss_monster	Frostvein Mineral	31415,1,600000
-a5_ice02,0,0	monster	Frost Troll	31037,25
-a5_ice02,0,0	monster	Hoarfrost Wraith	31038,20
-a5_ice02,0,0	monster	Rime Giant	31039,15
-a5_ice02,0,0	monster	Rime Mammoth	31387,20
+a5_ice02,0,0	monster	Frost Troll	31037,47
+a5_ice02,0,0	monster	Hoarfrost Wraith	31038,37
+a5_ice02,0,0	monster	Rime Giant	31039,28
+a5_ice02,0,0	monster	Rime Mammoth	31387,38
 // A rare one respawns slowly, every 15 minutes.
 a5_ice02,0,0	boss_monster	Rimemane Prowler	31416,1,900000
-a5_ice03,0,0	monster	Rime Giant	31039,35
-a5_ice03,0,0	monster	Hoarfrost Wraith	31038,20
-a5_ice03,0,0	monster	Rime Mammoth	31387,15
-a5_ice03,0,0	monster	Frost Troll	31037,7
-a5_ice03,0,0	monster	Snow Maiden	31388,3
+a5_ice03,0,0	monster	Rime Giant	31039,65
+a5_ice03,0,0	monster	Hoarfrost Wraith	31038,37
+a5_ice03,0,0	monster	Rime Mammoth	31387,28
+a5_ice03,0,0	monster	Frost Troll	31037,16
+a5_ice03,0,0	monster	Snow Maiden	31388,4
 // A rare one respawns slowly, every 15 minutes.
 a5_ice03,0,0	boss_monster	Fimbul Shade	31417,1,900000
 a5_ice03,145,181,15,4	boss_monster	Rimefang	31053,1,300000
@@ -219,24 +214,24 @@ a5_ice03,145,181,15,4	boss_monster	Rimefang	31053,1,300000
 // strike with holy power and cast Holy Cross. Runeblades strike with shadow on the first and second
 // floors, and Temple Heralds cast Holy Light and heal on the second and third. The rarer Greedwolves on the third drain
 // blood and stun.
-a5_tem01,0,0	monster	Einherjar Thrall	31042,25
-a5_tem01,0,0	monster	Shieldmaiden	31043,20
-a5_tem01,0,0	monster	Gale Spirit	31036,10
-a5_tem01,0,0	monster	Runeblade	31392,20
+a5_tem01,0,0	monster	Einherjar Thrall	31042,42
+a5_tem01,0,0	monster	Shieldmaiden	31043,33
+a5_tem01,0,0	monster	Gale Spirit	31036,17
+a5_tem01,0,0	monster	Runeblade	31392,33
 // A rare one respawns slowly, every 10 minutes.
 a5_tem01,0,0	boss_monster	Valhall Warden	31420,1,600000
-a5_tem02,0,0	monster	Einherjar Thrall	31042,20
-a5_tem02,0,0	monster	Shieldmaiden	31043,20
-a5_tem02,0,0	monster	Storm Spirit	31044,15
-a5_tem02,0,0	monster	Runeblade	31392,12
-a5_tem02,0,0	monster	Temple Herald	31393,15
+a5_tem02,0,0	monster	Einherjar Thrall	31042,35
+a5_tem02,0,0	monster	Shieldmaiden	31043,35
+a5_tem02,0,0	monster	Storm Spirit	31044,27
+a5_tem02,0,0	monster	Runeblade	31392,21
+a5_tem02,0,0	monster	Temple Herald	31393,27
 // A rare one respawns slowly, every 15 minutes.
 a5_tem02,0,0	boss_monster	Fallen Valkyrie	31421,1,900000
-a5_tem03,0,0	monster	Shieldmaiden	31043,22
-a5_tem03,0,0	monster	Storm Spirit	31044,20
-a5_tem03,0,0	monster	Valkyrie Sentinel	31045,12
-a5_tem03,0,0	monster	Temple Herald	31393,18
-a5_tem03,0,0	monster	Greedwolf	31394,3
+a5_tem03,0,0	monster	Shieldmaiden	31043,38
+a5_tem03,0,0	monster	Storm Spirit	31044,35
+a5_tem03,0,0	monster	Valkyrie Sentinel	31045,21
+a5_tem03,0,0	monster	Temple Herald	31393,32
+a5_tem03,0,0	monster	Greedwolf	31394,4
 // A rare one respawns slowly, every 15 minutes.
 a5_tem03,0,0	boss_monster	Hlidskjalf Watcher	31422,1,900000
 
@@ -245,18 +240,18 @@ a5_tem03,0,0	boss_monster	Hlidskjalf Watcher	31422,1,900000
 // Adrenaline Rush; Archers strike with wind and cast Double Strafe and Arrow Shower; Priestesses strike with holy
 // power, cast Holy Light and Lex Divina and heal themselves; and the rarer Sorceresses strike with ghost power and
 // cast Jupitel Thunder and Frost Diver.
-a5_forge,0,0	monster	Einherjar Knight	31046,25
-a5_forge,0,0	monster	Einherjar Assassin	31047,20
-a5_forge,0,0	monster	Einherjar Smith	31048,20
-a5_forge,0,0	monster	Einherjar Archer	31050,25
-a5_forge,0,0	monster	Einherjar Priestess	31049,20
-a5_forge,0,0	monster	Einherjar Sorceress	31051,5
+a5_forge,0,0	monster	Einherjar Knight	31046,36
+a5_forge,0,0	monster	Einherjar Assassin	31047,29
+a5_forge,0,0	monster	Einherjar Smith	31048,29
+a5_forge,0,0	monster	Einherjar Archer	31050,36
+a5_forge,0,0	monster	Einherjar Priestess	31049,28
+a5_forge,0,0	monster	Einherjar Sorceress	31051,7
 // A rare one respawns slowly, every 10 minutes.
 a5_forge,0,0	boss_monster	Einherjar Warlord	31423,1,600000
 
-// The Hall of the Slain (98-99): the act's boss every 5 to 7.5 minutes, in the long hall below the upper room.
-a5_dun04,0,0	monster	Valkyrie Sentinel	31045,8
-a5_dun04,0,0	monster	Einherjar Knight	31046,6
+// The Hall of the Slain (98-99): the act's boss every 5 to 7.5 minutes, in the hall below the upper terrace.
+a5_dun04,0,0	monster	Valkyrie Sentinel	31045,14
+a5_dun04,0,0	monster	Einherjar Knight	31046,10
 a5_dun04,48,52,4,8	boss_monster	Valkyrie Queen	31055,1,300000,150000
 
 // Windscar Adrift (160-164): eleven islands with no way across but the flights (windscar_adrift.txt). Cloudmane Cubs
@@ -878,7 +873,7 @@ OnInit:
 		"a5_coil", "a5_rime", "a5_vault01", "a5_vault02", "a5_works", "a5_beds", "a5_heart";
 	setarray $@A5WaypointX, 80, 200, 347, 271, 115, 157, 151, 149, 100, 28, 120, 140, 48, 197, 66, 218, 143, 151, 27,
 		135, 165;
-	setarray $@A5WaypointY, 74, 367, 130, 270, 30, 15, 139, 24, 146, 180, 54, 133, 11, 148, 323, 288, 30, 130, 268, 30,
+	setarray $@A5WaypointY, 74, 367, 130, 270, 30, 19, 139, 24, 146, 180, 54, 133, 11, 148, 323, 288, 30, 130, 268, 30,
 		24;
 	end;
 }

@@ -1043,13 +1043,13 @@ to the next, so a new player always knows where to go and never has to look up a
   the calculator picks for it, and most tie a second fourth-class skill to that one, which nothing in Tier 5 or 6 does. A
   skill they cast costs no AP and needs no status or weapon (uniquecast). Twenty of the Unmade's normal monsters carry
   one each, and each of its bosses has one of its own.
-- Every act map but the camps, the fields and dungeon floors of Acts 1 to 4 and Gloamhaven Manor is a
+- Every act map but the camps, the fields and dungeon floors of Acts 1 to 5 and Gloamhaven Manor is a
   clone of an official map with its own name, monsters and NPCs, so official content stays where it was and can be
   replaced piece by piece. deploy/maps.py builds the clones on the server and in the client. Emberfall Road and Hollow,
   Glassrain Flats, Glasstorm Wastes, Rotmire Mangrove, Stormtide Coast, the Wakeful Heath, the Burdened Fields and the
   Listening Shore still stand on the official ground that Greenwood Road, Spore Hollow, Sunscorch Flats, Windswept
   Wastes, the Deep Jungle, Wreckers' Coast, Gallows Heath, the Weeping Fields and the Nameless Shore had before their own
-  maps, as do the Waystone maps named after Act 4's areas. The Sealed Tomb, the Coral Sanctum and the Pale Crypt are
+  maps, as do the Waystone maps named after Act 4's and Act 5's areas. The Sealed Tomb, the Coral Sanctum and the Pale Crypt are
   clones too.
 - Each area shows its name and recommended power when a player walks in.
 - Gravestones (#180, npc/custom/tombs.txt): a rare monster or field boss leaves a gravestone where it fell until it

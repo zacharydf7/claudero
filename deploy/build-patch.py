@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from grf import build_grf  # noqa: E402
+from grf import write_grf  # noqa: E402
 from translation import add_system_copies, translation_files  # noqa: E402
 
 repo = Path(__file__).resolve().parent.parent
@@ -38,13 +38,15 @@ QUESTS = "SystemEN/OngoingQuests.lub"
 ACHIEVEMENTS = "SystemEN/achievements.lub"
 # What goes in an archive of its own instead of patch.grf, each listed in deploy/client/DATA.INI.
 ARCHIVES = {
-    "act1.grf": re.compile(r"data/(a1_(den|(fild|dun)\d+)\.(gat|gnd|rsw)|(texture|model)/(fields|act1dun)/.+)"),
-    "act2.grf": re.compile(r"data/(a2_(crypt|(fild|hive|dun)\d+)\.(gat|gnd|rsw)|(texture|model)/act2(dun)?/.+)"),
-    "act3.grf": re.compile(
-        r"data/(a3_(cove|isle|lib|nest|wreck|(fild|root|dun)\d+)\.(gat|gnd|rsw)|(texture|model)/act3(dun)?/.+)"),
-    "act4.grf": re.compile(
-        r"data/(a4_(shore|(fild|abbey|dun|fire)\d+)\.(gat|gnd|rsw)|(texture|model)/act4(dun)?/.+)"),
-    "camps.grf": re.compile(r"data/((a\d_camp|a1_man\d[lr])\.(gat|gnd|rsw)|(texture|model)/(hubs|manor)/.+)"),
+    # Acts 1 and 2, every act's camp and Gloamhaven Manor
+    "act1-2.grf": re.compile(
+        r"data/((a\d_camp|a1_(den|man\d[lr]|(fild|dun)\d+)|a2_(crypt|(fild|hive|dun)\d+))\.(gat|gnd|rsw)"
+        r"|(texture|model)/(hubs|manor|fields|act1dun|act2|act2dun)/.+)"),
+    "act3-4.grf": re.compile(
+        r"data/((a3_(cove|isle|lib|nest|wreck|(fild|root|dun)\d+)|a4_(shore|(fild|abbey|dun|fire)\d+))\.(gat|gnd|rsw)"
+        r"|(texture|model)/act[34](dun)?/.+)"),
+    "act5.grf": re.compile(
+        r"data/(a5_(forge|(fild|wyrm|ice|tem|dun)\d+)\.(gat|gnd|rsw)|(texture|model)/act5(dun)?/.+)"),
 }
 GENERATED = {"patch.grf", *ARCHIVES, "iro.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml",
              EXTERNAL_SETTINGS.lower()}
@@ -58,7 +60,16 @@ def render(name: str) -> str:
     return template
 
 
-def wanted_files() -> dict[str, bytes]:
+def pack(archive: str, files: dict[str, bytes | Path]) -> Path:
+    """The archive, in a file of its own until it takes the place of the one players have."""
+    path = output / f"{archive}.tmp"
+    with path.open("wb") as file:
+        write_grf(file, files)
+    return path
+
+
+def wanted_files() -> dict[str, bytes | Path]:
+    """Each file players get: its content, or for an archive, the file it's in."""
     loose, packed = translation_files(repo / "deploy" / "generated" / "translation"), {}
     maps: dict[str, dict[str, Path]] = {archive: {} for archive in ARCHIVES}
     if source.is_dir():
@@ -72,9 +83,9 @@ def wanted_files() -> dict[str, bytes]:
                 name = relative.replace("/", "\\")
                 archive = next((archive for archive, files in ARCHIVES.items() if files.fullmatch(relative)), None)
                 if archive:
-                    maps[archive][name] = path  # read when it's packed, so only one archive's maps are in memory at a time
+                    maps[archive][name] = path
                 else:
-                    packed[name] = path.read_bytes()
+                    packed[name] = path
             else:
                 loose[relative] = path.read_bytes()
 
@@ -88,22 +99,29 @@ def wanted_files() -> dict[str, bytes]:
     loose[QUESTS] = loose[QUESTS] + b"\n" + (client_config / "quests.lua").read_bytes()
     loose[ACHIEVEMENTS] = loose[ACHIEVEMENTS] + b"\n" + (client_config / "achievements.lua").read_bytes()
     add_system_copies(loose)
-    loose["patch.grf"] = build_grf(packed)
+    loose["patch.grf"] = pack("patch.grf", packed)
     for archive, files in maps.items():
-        loose[archive] = build_grf({name: path.read_bytes() for name, path in files.items()})
-    loose["iro.grf"] = build_grf({path.relative_to(iro).as_posix().replace("/", "\\"): path.read_bytes()
-                                  for path in sorted(iro.rglob("*")) if path.is_file()})
+        loose[archive] = pack(archive, files)
+    loose["iro.grf"] = pack("iro.grf", {path.relative_to(iro).as_posix().replace("/", "\\"): path
+                                        for path in sorted(iro.rglob("*")) if path.is_file()})
     loose["DATA.INI"] = (client_config / "DATA.INI").read_bytes()
     return loose
 
 
+def checksum(path: Path) -> str:
+    with path.open("rb") as file:
+        return hashlib.file_digest(file, "sha256").hexdigest()
+
+
 def main() -> None:
-    wanted = wanted_files()
     files_dir.mkdir(parents=True, exist_ok=True)
+    wanted = wanted_files()
 
     for relative, content in wanted.items():
         target = files_dir / relative
-        if not target.is_file() or target.read_bytes() != content:
+        if isinstance(content, Path):
+            os.replace(content, target)
+        elif not target.is_file() or target.read_bytes() != content:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(content)
 
@@ -118,8 +136,8 @@ def main() -> None:
     manifest = {
         "executable": executable,
         "files": [
-            {"path": relative, "size": len(content), "sha256": hashlib.sha256(content).hexdigest()}
-            for relative, content in sorted(wanted.items())
+            {"path": relative, "size": (files_dir / relative).stat().st_size, "sha256": checksum(files_dir / relative)}
+            for relative in sorted(wanted)
         ],
     }
     temporary = output / "manifest.json.tmp"

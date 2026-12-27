@@ -11,9 +11,11 @@ header, 4 more bytes before the table and 64-bit file offsets in it.
 Some official archives (iRO's data.grf, for one) encrypt files with Gravity's one-round DES, which ClientGrf undoes
 as rAthena's src/common/grfio.cpp and des.cpp do. The tables below are des.cpp's.
 """
+import io
 import mmap
 import struct
 import zlib
+from pathlib import Path
 
 SIGNATURE = b"Master of Magic\0"
 HEADER_SIZE = 46
@@ -96,21 +98,32 @@ def _decode(data, mixed, packed):
     return bytes(out)
 
 
-def build_grf(files: dict[str, bytes]) -> bytes:
-    """Builds a GRF from {"data\\\\clientinfo.xml": content, ...}; names use backslashes and are stored as CP949."""
-    body = bytearray()
-    table = bytearray()
+def write_grf(archive, files: dict[str, bytes | Path]) -> None:
+    """Writes a GRF to an open file from {"data\\\\clientinfo.xml": content or the file that has it, ...}; names use
+    backslashes and are stored as CP949. Files are read one at a time, so a large archive is never in memory whole."""
+    archive.write(bytes(HEADER_SIZE))
+    table, end = bytearray(), 0
     for name in sorted(files, key=str.lower):
-        compressed = zlib.compress(files[name], 9)
+        content = files[name].read_bytes() if isinstance(files[name], Path) else files[name]
+        compressed = zlib.compress(content, 9)
         table += name.encode("cp949") + b"\0"
         # compressed size, size aligned to 8 bytes (only used by encrypted entries), real size, flags, offset
-        table += struct.pack("<IIIBI", len(compressed), len(compressed), len(files[name]), FLAG_FILE, len(body))
-        body += compressed
+        table += struct.pack("<IIIBI", len(compressed), len(compressed), len(content), FLAG_FILE, end)
+        archive.write(compressed)
+        end += len(compressed)
 
     packed_table = zlib.compress(bytes(table), 9)
+    archive.write(struct.pack("<II", len(packed_table), len(table)) + packed_table)
+    archive.seek(0)
     # The file count is stored as count + seed + 7, with a seed of 0.
-    header = SIGNATURE + bytes(14) + struct.pack("<IIII", len(body), 0, len(files) + 7, VERSION)
-    return header + bytes(body) + struct.pack("<II", len(packed_table), len(table)) + packed_table
+    archive.write(SIGNATURE + bytes(14) + struct.pack("<IIII", end, 0, len(files) + 7, VERSION))
+
+
+def build_grf(files: dict[str, bytes | Path]) -> bytes:
+    """The same archive as bytes, for a small one."""
+    archive = io.BytesIO()
+    write_grf(archive, files)
+    return archive.getvalue()
 
 
 class ClientGrf:

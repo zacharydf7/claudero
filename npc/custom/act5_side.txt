@@ -139,7 +139,7 @@ OnInit:
 }
 
 a5_fild02,308,200,4	duplicate(Snowdrift)	Snowdrift#0	4_ENERGY_WHITE
-a5_fild02,250,304,4	duplicate(Snowdrift)	Snowdrift#1	4_ENERGY_WHITE
+a5_fild02,250,306,4	duplicate(Snowdrift)	Snowdrift#1	4_ENERGY_WHITE
 a5_fild02,200,112,4	duplicate(Snowdrift)	Snowdrift#2	4_ENERGY_WHITE
 a5_fild02,154,283,4	duplicate(Snowdrift)	Snowdrift#3	4_ENERGY_WHITE
 
