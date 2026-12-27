@@ -48,7 +48,7 @@ OnTimer1000:
 		attachrid .@aids[.@i];
 		if (@BlankEnd)
 			callfunc "F_BlankCarried";
-		if (@ForgeTag)
+		else if (checkquest(95021) == 1)
 			callfunc "F_TagWorn";
 		detachrid;
 	}
@@ -277,7 +277,7 @@ OnInit:
 	if (strnpcinfo(2) == "")
 		end;
 	.@s = atoi(replacestr(strnpcinfo(2), "wk", ""));
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "@ForgeTag == " + (.@s + 1);
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95021) == 1 && A5Stops == " + .@s;
 	end;
 }
 a5_works,136,212,4	duplicate(ForgeStation)	Plate Press#wk0	4_EP20_DEVICE_RED
@@ -935,9 +935,8 @@ function	script	F_HoistPart	{
 a5_works,14,270,4	duplicate(ForgeHoist)	Hoist#wh0	4_ROPEPILE
 a5_works,232,34,4	duplicate(ForgeHoist)	Hoist#wh1	4_ROPEPILE
 
-// Down the Line (95021): with a blank tag on, nothing notices you (the tag's bit of SC_RELIC_RULE), and you walk the
-// line in its order: @ForgeTag is the next station plus 1, and 6 means the hatch. Any blow you strike, a teleport or
-// moving while a Forge Hand looks at you takes the tag off. A5Stamped: the hatch has stamped it.
+// Down the Line (95021): with a blank tag on, nothing notices you, and you walk the line in its order. A5Stops counts
+// the stops you've made, the five stations and then the hatch, and nothing takes one back.
 a5_works,28,282,3	script	Nib#wk	20939,{
 	mes "[Nib]";
 	if (checkquest(95020) != 2) {
@@ -959,19 +958,22 @@ a5_works,28,282,3	script	Nib#wk	20939,{
 		next;
 		if (select("Hang one on me:Not now") == 2)
 			close;
+		mes "[Nib]";
+		if (@BlankEnd) {
+			mes "Put that blank down first. It's glowing. They'll look.";
+			close;
+		}
 		setquest 95021;
-		A5Stamped = 0;
-		callsub S_Tag;
+		A5Stops = 0;
+		questinfo_refresh;
+		mes "There. Now you're nobody. If you hit something, ^0000FFit slips off for a bit^000000. It always comes back. " +
+			"They all come back.";
+		mes "^777777Your map shows the next station.^000000";
+		close;
 	case 1:
-		if (!A5Stamped) {
-			mes @ForgeTag ? "It's still on. Go. Don't talk to me, soldiers don't." : "It fell off? They do that. " +
-				"I've got more. I've got so many.";
-			if (@ForgeTag)
-				close;
-			next;
-			if (select("Hang another one on me:Not now") == 2)
-				close;
-			callsub S_Tag;
+		if (A5Stops < 6) {
+			mes "It's on, or it will be. Go. Don't talk to me, soldiers don't.";
+			close;
 		}
 		mes "Let me see. ^777777She turns the tag over, and reads the stamp, and reads it again.^000000 ^0000FF\"Bed " +
 			"31.\"^000000 That's a room. That's a real room. They've had a bed ready for you down there.";
@@ -988,86 +990,60 @@ a5_works,28,282,3	script	Nib#wk	20939,{
 		"always empty.";
 	close;
 
-S_Tag:
-	if (@BlankEnd) {
-		mes "[Nib]";
-		mes "Put that blank down first. It's glowing. They'll look.";
-		close;
-	}
-	@ForgeTag = 1;
-	@TagBlow = 0;
-	@Stare = 0;
-	getmapxy .@map$, @ForgeTagX, @ForgeTagY, BL_PC;
-	sc_start SC_RELIC_RULE, INFINITE_TICK, 64;
-	questinfo_refresh;
-	mes "[Nib]";
-	mes "There. Now you're nobody. ^0000FFDon't hit anything, and don't teleport^000000, or it comes off. And if a " +
-		"Forge Hand looks at you, ^0000FFstand still^000000 till it's had enough.";
-	mes "^777777Your map shows the next station.^000000";
-	close;
-
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95020) == 2 && checkquest(95021) == -1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95021) == 1 && (A5Stamped || !@ForgeTag)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95021) == 1 && A5Stops == 6";
 	end;
 }
 
-// F_TagWorn: every second for a player with a blank tag on.
+// F_TagWorn: every second for a player with a blank tag. A blow they land takes it off until they've landed none for 10
+// seconds, which @TagOff counts down. The engine notes a blow in @TagBlow while the tag is on, and in @EchoDamage while
+// it's off and SC_RELIC_RULE's 128 is on instead (battle.cpp).
 function	script	F_TagWorn	{
-	.@jumped = callfunc("F_Jumped", "@ForgeTag");
-	.@x = @ForgeTagX;
-	.@y = @ForgeTagY;
-	if (isdead() || .@jumped || @TagBlow || !getstatus(SC_RELIC_RULE))
-		.@off$ = "The tag has come off.";
-	.@n = getareaunits(BL_MOB, "a5_works", .@x - 3, .@y - 3, .@x + 3, .@y + 3, .@gids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		getunitdata .@gids[.@i], .@mob;
-		if (.@mob[UMOB_MOBID] == 31645 && .@mob[UMOB_HP] > 0)
-			.@seen = true;
+	if (isdead())
+		return;
+	if (@TagBlow || @EchoDamage) {
+		if (!@TagOff)
+			dispbottom "Your tag slips off, and they can see you. It's back on 10 seconds after your last hit.", 0xFF8888;
+		@TagBlow = @EchoDamage = 0;
+		@TagOff = 10;
 	}
-	// @Stare counts down: 3 as the Hand looks, then a second to stop, then 2 of standing still. Below 0, it has seen
-	// enough for a while.
-	if (@Stare > 0) {
-		if (@Stare == 3) {
-			@StareX = .@x;
-			@StareY = .@y;
-		} else if (.@x != @StareX || .@y != @StareY)
-			.@off$ = "The Forge Hand reaches out and takes your tag. It wasn't fooled.";
-		if (--@Stare == 0) {
-			@Stare = -6;
-			dispbottom "The Forge Hand looks away.", 0xCCCCCC;
+	if (@TagOff) {
+		if (--@TagOff) {
+			sc_start SC_RELIC_RULE, 2000, 128;
+			return;
 		}
-	} else if (@Stare < 0)
-		@Stare++;
-	else if (.@seen) {
-		@Stare = 3;
-		specialeffect2 EF_LOCKON;
-		dispbottom "A Forge Hand is looking at you. Stand still!", 0xFF8866;
+		sc_end SC_RELIC_RULE;	// a lower value can't replace it
+		dispbottom "Your tag is back on. Nothing notices you.", 0xFFE070;
 	}
-	if (.@off$ != "") {
-		callfunc "F_TagOff";
-		dispbottom .@off$ + " Nib has more.", 0xFF8888;
+	callfunc "F_Unnoticed", 31646;
+	if (A5Stops > 4)
 		return;
-	}
-	if (@ForgeTag > 5)
+	getmapxy .@map$, .@x, .@y, BL_PC;
+	if (distance(.@x, .@y, $@StationX[A5Stops], $@StationY[A5Stops]) > 4)
 		return;
-	.@s = @ForgeTag - 1;
-	if (distance(.@x, .@y, $@StationX[.@s], $@StationY[.@s]) > 4)
-		return;
-	@ForgeTag++;
+	.@station$ = $@Station$[A5Stops];
+	A5Stops++;
 	specialeffect2 EF_BASH;
-	dispbottom "The " + $@Station$[.@s] + " does what it does to everybody, and stops when it finds you're done " +
-		"already. " + (@ForgeTag > 5 ? "Now the hatch, in the southeast." : "Next: the " + $@Station$[.@s + 1] +
-		"."), 0xFFE070;
+	dispbottom "The " + .@station$ + " does what it does to everybody, and stops when it finds you're done already. " +
+		(A5Stops == 5 ? "That's all 5. Now the hatch, in the southeast." : "That's " + A5Stops + " of 5. Next: the " +
+		$@Station$[A5Stops] + "."), 0xFFE070;
 	questinfo_refresh;
 	return;
 }
 
-// F_TagOff: the attached player's blank tag is gone, and things notice them again.
-function	script	F_TagOff	{
-	@ForgeTag = 0;
-	sc_end SC_RELIC_RULE;
-	questinfo_refresh;
+// F_Unnoticed <monster>: nothing notices the attached player for 2 seconds (SC_RELIC_RULE's 64), and the monsters with
+// a lower ID than <monster> that are after them let go.
+function	script	F_Unnoticed	{
+	.@me = getcharid(3);
+	getmapxy .@map$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .@map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@gids);
+	sc_start SC_RELIC_RULE, 2000, 64;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_TARGETID] == .@me && .@mob[UMOB_MOBID] < getarg(0))
+			setunitdata .@gids[.@i], UMOB_TARGETID, 0;
+	}
 	return;
 }
 
@@ -1087,13 +1063,12 @@ a5_works,246,27,4	script	Hatch#wk	4_STEELBOX,{
 			"You need to be ^0000FFlevel " + $@A5EnterLevel[.@area] + "^777777 to go down there.^000000";
 		close;
 	}
-	if (@ForgeTag < 6) {
+	if (checkquest(95021) != 1 || A5Stops != 5) {
 		mes "^777777It's as wide as a cart, and it opens every few seconds and lets something down. It doesn't open " +
 			"for you.^000000";
 		close;
 	}
-	callfunc "F_TagOff";
-	A5Stamped = 1;
+	A5Stops = 6;
 	questinfo_refresh;
 	specialeffect2 EF_BASH;
 	mes "^777777An arm comes down out of the ceiling, takes hold of your tag, and stamps it. The hatch starts to " +
@@ -1102,8 +1077,8 @@ a5_works,246,27,4	script	Hatch#wk	4_STEELBOX,{
 	close;
 
 OnInit:
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "@ForgeTag == 6 || (checkquest(95021) == 2 && checkquest(95023) == -1 && " +
-		"BaseLevel >= 189)";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "(checkquest(95021) == 1 && A5Stops == 5) || (checkquest(95021) == 2 && " +
+		"checkquest(95023) == -1 && BaseLevel >= 189)";
 	end;
 }
 

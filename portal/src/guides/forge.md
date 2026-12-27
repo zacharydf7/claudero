@@ -194,8 +194,9 @@ finished [An Empty Chair](/guide/sky). It has six parts:
 - **A Name on the Board:** read the three order boards on the outer road, then tell Brokka where the hammering comes
   from.
 - **Down the Line:** Nib hangs a blank tag on you, and nothing notices you while you wear it. Walk the line in its
-  order, as your mini-map shows it, and then to the hatch in the southeast. Hitting something or teleporting takes the
-  tag off, and so does moving while a Forge Hand looks at you. Nib has more of them.
+  order, as your mini-map shows it, and then to the hatch in the southeast. If you hit something, the tag slips off, and
+  it's back on 10 seconds after your last hit. The stations you've been to stay done, even if you die, teleport or log
+  out.
 - **The Empty Bed:** on the night the hammering started, somebody in the Restless Hall got up and never lay down again.
   Aslaug knows three things about her. Look at the four empty beds, and find hers.
 - **Who Vouches for the Living:** beat the Third Bench, so the slain will let you go down the pit.

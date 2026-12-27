@@ -2345,7 +2345,7 @@ QuestInfoList[95020] = {
 QuestInfoList[95021] = {
 	Title = "Nobody's Hammer: Down the Line",
 	Description = {
-		"Wear Nib's blank tag and walk the line in its order: Plate Press, Grindstone, Bellows, Rune Bench, Quench Tank, then the hatch in the southeast. Your mini-map marks the next one. Nothing notices you while you wear the tag. It comes off if you hit something, teleport, or move while a Forge Hand is looking at you. If you lose it, Nib has more. Once the hatch has stamped it, show it to Nib."
+		"Wear Nib's blank tag and walk the line in its order: Plate Press, Grindstone, Bellows, Rune Bench, Quench Tank, then the hatch in the southeast. Your mini-map marks the next one, and the ones you've done stay done. Nothing in the Unlit Forge notices you while you wear the tag. If you hit something, it slips off, and it's back on 10 seconds after your last hit. Once the hatch has stamped it, show it to Nib."
 	},
 	Summary = "The Unlit Forge"
 }

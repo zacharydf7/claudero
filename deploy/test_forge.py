@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKS = (ROOT / 'npc/custom/unlit_forge.txt').read_text(encoding='utf-8')
 ACT = (ROOT / 'npc/custom/act5.txt').read_text(encoding='utf-8')
 MOBS = (ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8')
+QUEST_LOG = (ROOT / 'deploy/client/quests.lua').read_text(encoding='utf-8')
 GUIDE = ' '.join((ROOT / 'portal/src/guides/forge.md').read_text(encoding='utf-8').split())
 MAP = 'a5_works'
 ENTRY = (23, 272)
@@ -78,6 +79,15 @@ class UnlitForgeTests(unittest.TestCase):
             text = order.lower()
             found = sorted((text.index(word), digit) for word, digit in words.items() if re.search(rf'\b{word}', text))
             self.assertIn(int(''.join(str(digit) for _, digit in found)), numbers('$@OrderCode'), order)
+
+    def test_down_the_line_should_never_take_a_stop_back_when_the_quest_has_started(self):
+        writes = re.findall(r'--A5Stops|A5Stops\s*(?:\+\+|--|[-+*/%|&^]?=(?!=)[^;]*)|\bset\w*[ (]+"?A5Stops[^;]*', WORKS)
+        self.assertEqual(writes, ['A5Stops = 0', 'A5Stops++', 'A5Stops = 6'])
+        self.assertIn('setquest 95021;\n\t\tA5Stops = 0;', WORKS)
+
+    def test_quest_texts_should_say_when_the_tag_is_back_when_given_its_seconds(self):
+        for text in (GUIDE, QUEST_LOG, WORKS):
+            self.assertRegex(text, f"(?i)it's back on {number('@TagOff')} seconds after your last hit")
 
     def test_guide_should_say_what_the_map_does_when_given_its_numbers(self):
         seconds = number('.Seconds')

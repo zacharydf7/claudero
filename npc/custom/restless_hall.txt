@@ -258,17 +258,8 @@ function	script	F_SlainKill	{
 	}
 	if (.@k < 0 || .@k > 5)
 		return;
-	if (@HallKnow == 5) {
-		.@me = getcharid(3);
-		getmapxy .@map$, .@x, .@y, BL_PC;
-		.@n = getareaunits(BL_MOB, "a5_beds", .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@gids);
-		sc_start SC_RELIC_RULE, 2000, 64;
-		for (.@i = 0; .@i < .@n; .@i++) {
-			getunitdata .@gids[.@i], .@mob;
-			if (.@mob[UMOB_TARGETID] == .@me && .@mob[UMOB_MOBID] < 31655)
-				setunitdata .@gids[.@i], UMOB_TARGETID, 0;
-		}
-	}
+	if (@HallKnow == 5)
+		callfunc "F_Unnoticed", 31655;	// unlit_forge.txt
 	if (!rand(10))
 		callfunc "F_HallLeave", .@k, getarg(1), getarg(2);
 	return;

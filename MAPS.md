@@ -341,6 +341,10 @@ new area).
   the boss, or a monster that always drops what the event drops. The event may still count, or be the faster way. A
   cycle of a few minutes, like the Stormtide Coast's tide, and a boss that players can summon at its gravestone are
   fine.
+- A mistake never takes back a step that's done. Each step is kept in a character variable, through deaths, teleports and
+  logouts, and what a mistake costs is over within seconds, like the Unlit Forge's blank tag, which slips off for 10.
+  Nothing catches a player through a wall or before they've seen it look. Only one short stretch that's a single feat,
+  like a walk past the gallows, starts over.
 - Everything a quest sends players across a map to interact with is marked on the minimap while it's still to do, and
   the mark goes when it's done. An NPC or object gets a `questinfo QTYPE_CLICKME, QMARK_PURPLE` line, whose condition
   can depend on the time or on other players (QuestMarks in acts.txt checks it every two seconds). A bare spot or
@@ -543,6 +547,7 @@ choosing (Vary what the player does). Act 1 shares one row, from its overhaul sk
 - [ ] Loot per hour is within about 10% of the old map or a similar-level neighbor.
 - [ ] NPCs follow the placement rules, placed from the minimap.
 - [ ] Every quest objective on the map is marked on the minimap until it's done.
+- [ ] No mistake, death or logout takes back a quest step that's done.
 - [ ] A minimap of our own has a red dot on every visible warp, as official ones have (deploy/test_camps.py).
 - [ ] A town, a camp or an MVP's own room has the `nobranch` flag with its others (deploy/test_branches.py).
 - [ ] Drops, names and quests pass the audits, and the Wiki has the map's walkthrough.
