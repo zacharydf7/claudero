@@ -306,6 +306,20 @@ Body:
         Price: 675
       - Item: Exclamation_Point
         Price: 675
+      - Item: Spare_Season
+        Price: 675
+      - Item: Draft_from_the_Door
+        Price: 675
+      - Item: Vesper_Bell
+        Price: 675
+      - Item: Slow_Match
+        Price: 675
+      - Item: Two_Minutes_to_Midnight
+        Price: 675
+      - Item: Paper_Huuma
+        Price: 675
+      - Item: Four_Cornered_Brush
+        Price: 675
   # Armor (uniques)
   - Tab: Hot
     Items:
@@ -529,6 +543,22 @@ Body:
         Price: 675
       - Item: Tiger_Eared_Hood
         Price: 675
+      - Item: Bated_Breath
+        Price: 675
+      - Item: Rain_Check
+        Price: 675
+      - Item: Refrain
+        Price: 675
+      - Item: Last_Dance_Slippers
+        Price: 675
+      - Item: Overnight_Creeper
+        Price: 675
+      - Item: Shooting_Star_Cuffs
+        Price: 675
+      - Item: Borrowed_Weather
+        Price: 675
+      - Item: Third_Antler
+        Price: 675
   # Accessories (uniques)
   - Tab: Limited
     Items:
@@ -663,6 +693,16 @@ Body:
       - Item: Second_Fuse
         Price: 675
       - Item: Blank_Nameplate
+        Price: 675
+      - Item: Snow_Globe
+        Price: 675
+      - Item: Needle_in_the_Red
+        Price: 675
+      - Item: Hole_in_a_Pocket
+        Price: 675
+      - Item: Eclipse_Fan
+        Price: 675
+      - Item: Bandolier_of_Duds
         Price: 675
   # Set items
   - Tab: Rental

@@ -1724,6 +1724,7 @@ int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, 
 				pc_setreg(sd, add_str("@skillused"), skill_id);
 				pc_setreg(sd, add_str("@skilllevel"), trigger_lv);
 				pc_setreg(sd, add_str("@skillcast"), first);
+				pc_setreg(sd, add_str("@skillground"), skill_get_casttype(skill_id) == CAST_GROUND);
 				pc_exeautobonus(*sd, &sd->autobonus3, it);
 			}
 		}
@@ -4174,7 +4175,10 @@ bool skill_mirage_cast( block_list& src, block_list* bl, uint16 skill_id, uint16
 		return false;
 	}
 
-	for( const std::shared_ptr<s_skill_unit_group>& sug : ud->skillunits ){
+	// Custom: a copy, since an autobonus3 that a hit sets off can place another unit (Eclipse Fan).
+	const auto groups = ud->skillunits;
+
+	for( const std::shared_ptr<s_skill_unit_group>& sug : groups ){
 		if( sug->skill_id != SS_SHINKIROU ){
 			continue;
 		}

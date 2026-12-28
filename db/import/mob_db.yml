@@ -1262,8 +1262,8 @@ Body:
         Rate: 250
       - Item: Star_Dust_Blade
         Rate: 100
-  # Act 1's side quests (npc/custom/act1_side.txt). The Den Thief, a Smokie that stole the Salvager's tools, hides in
-  # the Rotwood Den with three more Smokies. The Grave Warden, a Wraith scaled down to the Haunted Woods, ends the
+  # Act 1's side quests (npc/custom/act1_side.txt). The Den Thief, a raccoon that stole the Salvager's tools, hides in
+  # the Rotwood Den with three Nutthieves. The Grave Warden, a Wraith scaled down to the Haunted Woods, ends the
   # ward fire's last wave. Both are fights for one player at the quests' levels.
   - Id: 31081
     AegisName: A1_DEN_THIEF
@@ -10267,8 +10267,8 @@ Body:
       - Item: Glowsilk_Robe
         Rate: 150
   # Rotwood Den (npc/custom/act1.txt): its own monsters for levels 15 to 20, an ant brood nesting in a cave of
-  # rotting roots among dead miners and scavengers, with their looks (mob_avail.yml), behaviors (mob_skill_db.txt) and
-  # their own cards.
+  # rotting roots among dead miners and scavengers, with their looks (deploy/sprites, and mob_avail.yml for the Carrion
+  # Fly), behaviors (mob_skill_db.txt) and their own cards.
   # The official monsters they replace live on in Act 1's Memory Rift.
   - Id: 31143
     AegisName: A1_BROOD_WORKER
@@ -28224,6 +28224,8 @@ Body:
     Drops:
       - Item: Still_Water
         Rate: 3000
+      - Item: Rain_Check
+        Rate: 1
       - Item: Whitecap_Card
         Rate: 1
         StealProtected: true
@@ -28262,6 +28264,8 @@ Body:
     Drops:
       - Item: Scrap_Of_Sail
         Rate: 3000
+      - Item: Hole_in_a_Pocket
+        Rate: 2
       - Item: Flotsam_Card
         Rate: 1
         StealProtected: true
@@ -28338,6 +28342,8 @@ Body:
     Drops:
       - Item: Still_Water
         Rate: 5000
+      - Item: Bated_Breath
+        Rate: 2
       - Item: Fathom_Card
         Rate: 1
         StealProtected: true
@@ -28376,6 +28382,8 @@ Body:
     Drops:
       - Item: Scrap_Of_Sail
         Rate: 3000
+      - Item: Borrowed_Weather
+        Rate: 1
       - Item: All_Hands_Card
         Rate: 1
         StealProtected: true
@@ -28421,6 +28429,8 @@ Body:
         Rate: 1500
       - Item: Oridecon
         Rate: 1000
+      - Item: Breakwater
+        Rate: 150
       - Item: Landfall_Card
         Rate: 1
         StealProtected: true
@@ -28459,6 +28469,8 @@ Body:
     Drops:
       - Item: Minute_Dust
         Rate: 3000
+      - Item: Eclipse_Fan
+        Rate: 1
       - Item: Minutemoth_Card
         Rate: 1
         StealProtected: true
@@ -28497,6 +28509,8 @@ Body:
     Drops:
       - Item: Paper_Lantern
         Rate: 3000
+      - Item: Paper_Huuma
+        Rate: 2
       - Item: Fairing_Card
         Rate: 1
         StealProtected: true
@@ -28535,6 +28549,8 @@ Body:
     Drops:
       - Item: Paper_Lantern
         Rate: 3000
+      - Item: Slow_Match
+        Rate: 2
       - Item: Lampion_Card
         Rate: 1
         StealProtected: true
@@ -28573,6 +28589,8 @@ Body:
     Drops:
       - Item: Minute_Dust
         Rate: 5000
+      - Item: Vesper_Bell
+        Rate: 2
       - Item: Shusher_Card
         Rate: 1
         StealProtected: true
@@ -28611,6 +28629,8 @@ Body:
     Drops:
       - Item: Paper_Lantern
         Rate: 3000
+      - Item: Refrain
+        Rate: 2
       - Item: Upright_Card
         Rate: 1
         StealProtected: true
@@ -28658,6 +28678,8 @@ Body:
         Rate: 1500
       - Item: Oridecon
         Rate: 1000
+      - Item: Master_of_Ceremonies
+        Rate: 150
       - Item: The_Grand_Finale_Card
         Rate: 1
         StealProtected: true
@@ -28698,6 +28720,8 @@ Body:
         Rate: 2500
       - Item: Starfall_Glass
         Rate: 200
+      - Item: Overnight_Creeper
+        Rate: 1
       - Item: Burr_Card
         Rate: 1
         StealProtected: true
@@ -28738,6 +28762,8 @@ Body:
         Rate: 3000
       - Item: Starfall_Glass
         Rate: 200
+      - Item: Shooting_Star_Cuffs
+        Rate: 1
       - Item: Stray_Spark_Card
         Rate: 1
         StealProtected: true
@@ -28778,6 +28804,8 @@ Body:
         Rate: 3000
       - Item: Starfall_Glass
         Rate: 200
+      - Item: Bandolier_of_Duds
+        Rate: 1
       - Item: Clodhopper_Card
         Rate: 1
         StealProtected: true
@@ -28819,6 +28847,8 @@ Body:
         Rate: 3000
       - Item: Starfall_Glass
         Rate: 200
+      - Item: Last_Dance_Slippers
+        Rate: 2
       - Item: Haymaker_Card
         Rate: 1
         StealProtected: true
@@ -28859,6 +28889,8 @@ Body:
         Rate: 3000
       - Item: Starfall_Glass
         Rate: 200
+      - Item: Draft_from_the_Door
+        Rate: 2
       - Item: Barnstormer_Card
         Rate: 1
         StealProtected: true
@@ -28906,6 +28938,8 @@ Body:
         Rate: 1500
       - Item: Oridecon
         Rate: 1000
+      - Item: The_Other_Shoe
+        Rate: 150
       - Item: Aftershock_Card
         Rate: 1
         StealProtected: true
@@ -28986,6 +29020,8 @@ Body:
         Rate: 900
       - Item: Gold_Drop
         Rate: 900
+      - Item: Snow_Globe
+        Rate: 2
       - Item: Brook_Card
         Rate: 1
         StealProtected: true
@@ -29104,6 +29140,8 @@ Body:
         Rate: 900
       - Item: Gold_Drop
         Rate: 900
+      - Item: Spare_Season
+        Rate: 2
       - Item: Torch_Card
         Rate: 1
         StealProtected: true
@@ -29222,6 +29260,8 @@ Body:
         Rate: 900
       - Item: Gold_Drop
         Rate: 900
+      - Item: Four_Cornered_Brush
+        Rate: 2
       - Item: Gust_Card
         Rate: 1
         StealProtected: true
@@ -29340,6 +29380,8 @@ Body:
         Rate: 900
       - Item: Gold_Drop
         Rate: 900
+      - Item: Third_Antler
+        Rate: 2
       - Item: Boulder_Card
         Rate: 1
         StealProtected: true
@@ -29425,6 +29467,8 @@ Body:
         Rate: 1500
       - Item: Oridecon
         Rate: 1000
+      - Item: Hand_Me_Down
+        Rate: 150
       - Item: Someday_Card
         Rate: 1
         StealProtected: true
@@ -29557,6 +29601,8 @@ Body:
     Drops:
       - Item: Wound_Spring
         Rate: 2500
+      - Item: Two_Minutes_to_Midnight
+        Rate: 2
       - Item: Winder_Card
         Rate: 1
         StealProtected: true
@@ -29596,6 +29642,8 @@ Body:
     Drops:
       - Item: Wound_Spring
         Rate: 3500
+      - Item: Needle_in_the_Red
+        Rate: 2
       - Item: Mainspring_Card
         Rate: 1
         StealProtected: true
@@ -29653,6 +29701,8 @@ Body:
         Rate: 2000
       - Item: Oridecon
         Rate: 1500
+      - Item: Pallet_Jewel
+        Rate: 150
       - Item: Escapement_Card
         Rate: 1
         StealProtected: true

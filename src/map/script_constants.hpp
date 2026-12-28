@@ -888,6 +888,7 @@
 	export_constant2("bNextRow", SP_NEXT_ROW);
 	export_constant2("bBloodPrice", SP_BLOOD_PRICE);
 	export_constant2("bCrescendo", SP_CRESCENDO);
+	export_constant2("bGoBack", SP_GO_BACK);
 
 	/* equip indices */
 	export_constant(EQI_COMPOUND_ON);

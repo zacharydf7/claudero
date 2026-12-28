@@ -155,7 +155,7 @@ hurts it most. It comes back about an hour after it falls.
 
 If you all leave for a minute, it's a child again, with full HP.
 
-It always drops an Unused Birthday. Give it to Liv for 3 Standstill Tempering Stones, or keep three for the Hatter's Cake Hat.
+It always drops an Unused Birthday, and sometimes the Hand-Me-Down, a unique armor. Give the Unused Birthday to Liv for 3 Standstill Tempering Stones, or keep three for the Hatter's Cake Hat.
 For 25 Drop of Gold, its gravestone calls it back.
 
 ## What's hidden here

@@ -558,6 +558,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | --- | --- |
 | Storm Slash | Struck-Through Blade |
 | Madness Crusher | Struck-Through Blade |
+| Dragonic Breath | Bated Breath |
 
 ## Imperial Guard
 
@@ -565,6 +566,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | --- | --- |
 | Imperial Cross | Full Stop |
 | Grand Judgement | Full Stop |
+| Cross Rain | Rain Check |
 
 ## Arch Mage
 
@@ -574,6 +576,8 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Storm Cannon | Four-Color Quill |
 | Crimson Arrow | Four-Color Quill |
 | Frozen Slash | Four-Color Quill |
+| Crystal Impact | Snow Globe |
+| Destructive Hurricane | Snow Globe |
 
 ## Elemental Master
 
@@ -584,12 +588,15 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Venom Swamp | Halo of Wet Ink |
 | Conflagration | Halo of Wet Ink |
 | Terra Drive | Halo of Wet Ink |
+| Elemental Buster | Spare Season |
 
 ## Windhawk
 
 | Skill | Uniques |
 | --- | --- |
 | Hawk Rush | Cloak of Falling Quills |
+| Crescive Bolt | Draft from the Door |
+| Gale Storm | Draft from the Door |
 
 ## Troubadour and Trouvere
 
@@ -598,6 +605,8 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Rhythm Shooting | Encore Ribbon, Unfinished Sonata |
 | Sound Blend | Unfinished Sonata |
 | Rose Blossom | Encore Ribbon |
+| Rhythmical Wave | Last-Dance Slippers, Refrain |
+| Metallic Fury | Last-Dance Slippers |
 
 ## Cardinal
 
@@ -606,6 +615,8 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Arbitrium | Footnote Slippers |
 | Framen | Footnote Slippers |
 | Dilectio Heal | Footnote Slippers |
+| Petitio | Vesper Bell |
+| Effligo | Vesper Bell |
 
 ## Inquisitor
 
@@ -614,6 +625,8 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Third Punish | Circlet of the First Letter |
 | Third Flame Bomb | Circlet of the First Letter |
 | Third Consecration | Circlet of the First Letter |
+| Explosion Blaster | Slow Match |
+| Oleum Sanctum | Slow Match |
 
 ## Meister
 
@@ -621,6 +634,9 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | --- | --- |
 | Rush Strike | Landing Boots |
 | Axe Stomp | Landing Boots |
+| Spark Blaster | Needle in the Red |
+| Triple Laser | Needle in the Red |
+| Energy Cannonade | Needle in the Red |
 
 ## Biolo
 
@@ -628,6 +644,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | --- | --- |
 | Dust Explosion | Second Fuse |
 | Mystery Powder | Second Fuse |
+| Mayhemic Thorns | Overnight Creeper |
 
 ## Shadow Cross
 
@@ -635,6 +652,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | --- | --- |
 | Shadow Stab | Blank Nameplate |
 | Shadow Exceed | Blank Nameplate |
+| Savage Impact | Two Minutes to Midnight |
 
 ## Abyss Chaser
 
@@ -643,6 +661,8 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Deft Stab | Coat of Cut Corners |
 | Frenzy Shot | Coat of Cut Corners |
 | Chain Reaction Shot | Coat of Cut Corners |
+| Abyss Square | Hole in a Pocket |
+| Abyss Flame | Hole in a Pocket |
 
 ## Shinkiro and Shiranui
 
@@ -655,12 +675,16 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Thundering Cannon | Dragon in the Margin |
 | Golden Dragon Cannon | Dragon in the Margin |
 | Dark Dragon - Nightmare | Dragon in the Margin |
+| Huuma Shuriken - Construct | Paper Huuma |
+| Huuma Shuriken - Grasp | Paper Huuma |
+| Darkening Cannon | Eclipse Fan |
 
 ## Night Watch
 
 | Skill | Uniques |
 | --- | --- |
 | Only One Bullet | Exclamation Point |
+| Basic Grenade | Bandolier of Duds |
 
 ## Sky Emperor
 
@@ -672,6 +696,9 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Dawn Break | Crown of Unnamed Stars |
 | Twinkling Galaxy | Crown of Unnamed Stars |
 | Star Cannon | Crown of Unnamed Stars |
+| Star Light Kick | Shooting-Star Cuffs |
+| Sky Sun | Shooting-Star Cuffs |
+| Sky Moon | Shooting-Star Cuffs |
 
 ## Soul Ascetic
 
@@ -679,6 +706,8 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | --- | --- |
 | Talisman Of Blue Dragon | Inkwash Stole |
 | Talisman Of White Tiger | Inkwash Stole |
+| Talisman Of Four Bearing God | Four-Cornered Brush |
+| Circle Of Directions And Elementals | Four-Cornered Brush |
 
 ## Hyper Novice
 
@@ -688,6 +717,12 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Double Bowling Bash | Cloak of Borrowed Pages |
 | Spiral Pierce Max | Cloak of Borrowed Pages |
 | Shield Chain Rush | Cloak of Borrowed Pages |
+| Meteor Storm Buster | Borrowed Weather |
+| Jupitel Thunderstorm | Borrowed Weather |
+| Jack Frost Nova | Borrowed Weather |
+| Hell's Drive | Borrowed Weather |
+| Ground Gravitation | Borrowed Weather |
+| Napalm Vulcan Strike | Borrowed Weather |
 
 ## Spirit Handler
 
@@ -695,3 +730,4 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | --- | --- |
 | Chulho Sonic Claw | Tiger-Eared Hood |
 | Howling of Chulho | Tiger-Eared Hood |
+| Hyunrok Cannon | Third Antler |

@@ -20568,7 +20568,8 @@ BUILDIN_FUNC(unitslide)
 	block_list* bl;
 	int16 x = static_cast<int16>(script_getnum(st, 3)), y = static_cast<int16>(script_getnum(st, 4));
 
-	if (!script_rid2bl(2, bl) || map_getcell(bl->m, x, y, CELL_CHKNOPASS)) {
+	// A player on the way to another spot through a warp isn't on the map until their client has loaded it.
+	if (!script_rid2bl(2, bl) || bl->prev == nullptr || map_getcell(bl->m, x, y, CELL_CHKNOPASS)) {
 		script_pushint(st, false);
 		return SCRIPT_CMD_SUCCESS;
 	}
@@ -20915,6 +20916,13 @@ BUILDIN_FUNC(uniquecast)
 	sd->skillitem_keep_requirement = false;
 	// The uniques' on-skill effects (npc/custom/uniques.txt) read this to leave their own casts alone.
 	pc_setreg(sd, add_str("@uniquecast"), 1);
+	// This cast sets these again (skill_onskillusage), but the rest of the event that made it, and the events of what
+	// else is worn, are about the skill that set them off.
+	static const char* const registers[] = { "@skilltarget", "@skillx", "@skilly", "@skillused", "@skilllevel",
+		"@skillcast", "@skillground" };
+	int64 values[ARRAYLENGTH(registers)];
+	for (size_t i = 0; i < ARRAYLENGTH(registers); i++)
+		values[i] = pc_readreg(sd, add_str(registers[i]));
 #ifndef RENEWAL
 	skill_toggle_magicpower(sd, skill_id);
 #endif
@@ -20933,6 +20941,8 @@ BUILDIN_FUNC(uniquecast)
 	sd->skillitem = skillitem;
 	sd->skillitemlv = skillitemlv;
 	sd->skillitem_keep_requirement = keep_requirement;
+	for (size_t i = 0; i < ARRAYLENGTH(registers); i++)
+		pc_setreg(sd, add_str(registers[i]), values[i]);
 	pc_setreg(sd, add_str("@uniquecast"), 0);
 	casting = false;
 	return SCRIPT_CMD_SUCCESS;

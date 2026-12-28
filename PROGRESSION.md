@@ -173,7 +173,7 @@ contradicts it, and then the decision rules pick the change.
   second (from level 185). When a tier gets a second wave, its roll doubles from the level that wave starts at, so the
   first keeps dropping as often. Tier 7 (Unwritten, from level 200) starts with one for each fourth and expanded class,
   and two for those with two weapons or two ways to play; most tie two of its fourth-class skills together, some through
-  AP. Every one changes how its skill plays (goal 3). A unique's own damage bonus for a skill
+  AP. The Standstill adds as many again (from level 215), for a second way to play. Every one changes how its skill plays (goal 3). A unique's own damage bonus for a skill
   stays under the band's cap even at +15, where it's 2.25 times as large, so every refine level counts: at most 180% at
   level 185. A weak skill that needs more gets extra strikes or a shorter cooldown.
 - **A unique or set piece fits every class that could use it and can hold it** (#293, which replaces #204's rule). One tied

@@ -162,21 +162,24 @@ bool goback_player(map_session_data &sd, int32 seconds)
 	return true;
 }
 
-/// Puts a player back instead of letting a hit kill them, on maps with MF_GOBACK or with SC_CAMP_SECONDS. Returns whether
-/// it did, or has only just done.
+/// Puts a player back instead of letting a hit kill them: first what the map gives (MF_GOBACK), then what they wear
+/// (bGoBack), then what they ate (SC_CAMP_SECONDS). Returns whether it did, or has only just done.
 bool goback_saves(map_session_data &sd)
 {
 	const int32 rest = sd.sc.hasSCE(SC_WENT_BACK) ? 0 : map_getmapflag(sd.m, MF_GOBACK);
+	const bool worn = sd.bonus.go_back > 0 && pc_readreg2(&sd, "UniqueJewelReady") <= time(nullptr);
 
 	if (sd.went_back != 0 && DIFF_TICK(gettick(), sd.went_back) < GOBACK_SAFE)
 		return true;
-	if ((rest <= 0 && !sd.sc.hasSCE(SC_CAMP_SECONDS)) || !goback_player(sd, GOBACK_SECONDS))
+	if ((rest <= 0 && !worn && !sd.sc.hasSCE(SC_CAMP_SECONDS)) || !goback_player(sd, GOBACK_SECONDS))
 		return false;
 	if (const uint32 least = sd.battle_status.max_hp / 100 * GOBACK_LEAST_HP; sd.battle_status.hp < least)
 		status_set_hp(&sd, least, 0);
 	sd.went_back = gettick();
 	if (rest > 0)
 		sc_start(&sd, &sd, SC_WENT_BACK, 100, 0, rest * 1000);
+	else if (worn)
+		pc_setreg2(&sd, "UniqueJewelReady", time(nullptr) + 3600 / sd.bonus.go_back);
 	else
 		status_change_end(&sd, SC_CAMP_SECONDS);
 	return true;

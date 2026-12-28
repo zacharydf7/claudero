@@ -122,7 +122,7 @@ two hours after it falls.
 
 If you all leave for a minute, it starts over, with full HP.
 
-It always drops a Stray Second. Give it to Liv for 3 Standstill Tempering Stones, or keep three for the Hatter's Time Keeper Hat. For 25
+It always drops a Stray Second, and sometimes the Pallet Jewel, a unique accessory. Give the Stray Second to Liv for 3 Standstill Tempering Stones, or keep three for the Hatter's Time Keeper Hat. For 25
 Wound Spring, its gravestone calls it back.
 
 ## What's hidden here

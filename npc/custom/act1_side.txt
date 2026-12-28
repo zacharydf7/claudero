@@ -438,7 +438,7 @@ a1_den,42,160,4	script	Salvager's Apprentice	4_M_04,{
 	mes "[Salvager's Apprentice]";
 	switch (checkquest(91004)) {
 	case -1:
-		mes "He took everything! The master's whole toolbox, while I dozed on watch. A Smokie, I swear it, a big " +
+		mes "He took everything! The master's whole toolbox, while I dozed on watch. A raccoon, I swear it, a big " +
 			"one with clever little hands.";
 		mes "He keeps stashes around the den. Find the right one and wait for him, please, before the master " +
 			"finds out.";

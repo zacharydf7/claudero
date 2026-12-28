@@ -602,6 +602,7 @@ enum _sp {
 	SP_KEYSTONE, // 2120
 	SP_UNNOTICED, // 2121
 	SP_NEXT_ROW, SP_BLOOD_PRICE, SP_CRESCENDO, // 2122-2124
+	SP_GO_BACK, // 2125
 };
 
 enum _look {

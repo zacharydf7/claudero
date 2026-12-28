@@ -137,7 +137,7 @@ So save at least 5 Spare Seconds for it, and **go around the square backward:** 
 Ringer, one every 10 seconds. That way the next in line has always just gone, and nobody sets anybody off, so it stays open for 50 seconds. If you
 start with the Bell Ringer, all five go within a few seconds. At 66% and 33%, you can have all of them again right away.
 
-It always drops a Last Spark. Give it to Liv for 3 Standstill Tempering Stones, or keep three for the Hatter's Party Hat.
+It always drops a Last Spark, and sometimes the Master of Ceremonies, a unique hat. Give the Last Spark to Liv for 3 Standstill Tempering Stones, or keep three for the Hatter's Party Hat.
 For 25 Minute Dust, its gravestone calls it back, already lit.
 
 ## What's hidden here

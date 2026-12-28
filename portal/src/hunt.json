@@ -51788,6 +51788,1341 @@
    "tier": 7
   },
   {
+   "id": 61739,
+   "name": "Bated Breath",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Fathom",
+     "level": 217,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_sea",
+       "name": "The Standing Sea",
+       "act": 6,
+       "power": 7149
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61740,
+   "name": "Rain Check",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Whitecap",
+     "level": 215,
+     "chance": 0.02,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_sea",
+       "name": "The Standing Sea",
+       "act": 6,
+       "power": 7149
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61741,
+   "name": "Snow Globe",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Brook",
+     "level": 229,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_back",
+       "name": "The Backwater",
+       "act": 6,
+       "power": 8888
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61742,
+   "name": "Spare Season",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Torch",
+     "level": 229,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_back",
+       "name": "The Backwater",
+       "act": 6,
+       "power": 8888
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61743,
+   "name": "Draft from the Door",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Barnstormer",
+     "level": 227,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_splash",
+       "name": "The Splash",
+       "act": 6,
+       "power": 8021
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61744,
+   "name": "Refrain",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Upright",
+     "level": 223,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_tarry",
+       "name": "Tarry",
+       "act": 6,
+       "power": 7445
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61745,
+   "name": "Last-Dance Slippers",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Haymaker",
+     "level": 226,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_splash",
+       "name": "The Splash",
+       "act": 6,
+       "power": 8021
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61746,
+   "name": "Vesper Bell",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Shusher",
+     "level": 222,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_tarry",
+       "name": "Tarry",
+       "act": 6,
+       "power": 7445
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61747,
+   "name": "Slow Match",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Lampion",
+     "level": 221,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_tarry",
+       "name": "Tarry",
+       "act": 6,
+       "power": 7445
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61748,
+   "name": "Needle in the Red",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Mainspring",
+     "level": 234,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_last",
+       "name": "The Last Second",
+       "act": 6,
+       "power": 8337
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61749,
+   "name": "Overnight Creeper",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Burr",
+     "level": 223,
+     "chance": 0.02,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_splash",
+       "name": "The Splash",
+       "act": 6,
+       "power": 8021
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61750,
+   "name": "Two Minutes to Midnight",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Winder",
+     "level": 233,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_last",
+       "name": "The Last Second",
+       "act": 6,
+       "power": 8337
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61751,
+   "name": "Hole in a Pocket",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Flotsam",
+     "level": 216,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_sea",
+       "name": "The Standing Sea",
+       "act": 6,
+       "power": 7149
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61752,
+   "name": "Paper Huuma",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Fairing",
+     "level": 220,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_tarry",
+       "name": "Tarry",
+       "act": 6,
+       "power": 7445
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61753,
+   "name": "Eclipse Fan",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Minutemoth",
+     "level": 219,
+     "chance": 0.02,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_tarry",
+       "name": "Tarry",
+       "act": 6,
+       "power": 7445
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61754,
+   "name": "Bandolier of Duds",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Clodhopper",
+     "level": 225,
+     "chance": 0.02,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_splash",
+       "name": "The Splash",
+       "act": 6,
+       "power": 8021
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61755,
+   "name": "Shooting-Star Cuffs",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Stray Spark",
+     "level": 224,
+     "chance": 0.02,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_splash",
+       "name": "The Splash",
+       "act": 6,
+       "power": 8021
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61756,
+   "name": "Four-Cornered Brush",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Gust",
+     "level": 229,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_back",
+       "name": "The Backwater",
+       "act": 6,
+       "power": 8888
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61757,
+   "name": "Borrowed Weather",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "All Hands",
+     "level": 218,
+     "chance": 0.02,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_sea",
+       "name": "The Standing Sea",
+       "act": 6,
+       "power": 7149
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61758,
+   "name": "Third Antler",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 215,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7149
+     },
+     {
+      "map": "a6_tarry",
+      "name": "Tarry",
+      "act": 6,
+      "power": 7445
+     },
+     {
+      "map": "a6_splash",
+      "name": "The Splash",
+      "act": 6,
+      "power": 8021
+     },
+     {
+      "map": "a6_last",
+      "name": "The Last Second",
+      "act": 6,
+      "power": 8337
+     },
+     {
+      "map": "a6_back",
+      "name": "The Backwater",
+      "act": 6,
+      "power": 8888
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Boulder",
+     "level": 229,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_back",
+       "name": "The Backwater",
+       "act": 6,
+       "power": 8888
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61759,
+   "name": "Breakwater",
+   "kind": "unique",
+   "tier": 7,
+   "monsters": [
+    {
+     "name": "Landfall",
+     "level": 219,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a6_sea",
+       "name": "The Standing Sea",
+       "act": 6,
+       "power": 7149
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61760,
+   "name": "Master of Ceremonies",
+   "kind": "unique",
+   "tier": 7,
+   "monsters": [
+    {
+     "name": "The Grand Finale",
+     "level": 223,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a6_tarry",
+       "name": "Tarry",
+       "act": 6,
+       "power": 7445
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61761,
+   "name": "The Other Shoe",
+   "kind": "unique",
+   "tier": 7,
+   "monsters": [
+    {
+     "name": "Aftershock",
+     "level": 227,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a6_splash",
+       "name": "The Splash",
+       "act": 6,
+       "power": 8021
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61762,
+   "name": "Hand-Me-Down",
+   "kind": "unique",
+   "tier": 7,
+   "monsters": [
+    {
+     "name": "Someday",
+     "level": 231,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a6_back",
+       "name": "The Backwater",
+       "act": 6,
+       "power": 8888
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61763,
+   "name": "Pallet Jewel",
+   "kind": "unique",
+   "tier": 7,
+   "monsters": [
+    {
+     "name": "The Escapement",
+     "level": 235,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a6_last",
+       "name": "The Last Second",
+       "act": 6,
+       "power": 8337
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

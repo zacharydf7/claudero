@@ -1,0 +1,14 @@
+{
+  "sprite": "AMBER_EGG_SAC", "id": 31150, "model": "model.fbx", "texture": "texture_base_color.png", "height": 56,
+  "sounds": {"attack": "monster_shell.wav", "hurt": "monster_shell.wav", "die": "ant_egg_die.wav"},
+  "actions": [
+    {"name": "idle", "delay": 110, "roll": [0, 0, 0, 0, 2.5, -2.5, 1.5, -1]},
+    {"name": "walk", "delay": 90, "roll": [0, 2.8, 4, 2.8, 0, -2.8, -4, -2.8],
+     "lean": [0, 0.0, 0, 0.0, 0, 0.0, 0, 0.0], "stretch": [1.0, 0.986, 0.98, 0.986, 1.0, 0.986, 0.98, 0.986]},
+    {"name": "attack", "delay": 65, "hit": 5, "roll": [0, -5, 5, -6, 6, 0, 0, 0, 0, 0],
+     "lean": [0, 2, 4, 6, 6, -14, -18, -11, -4, 0], "stretch": [1, 0.98, 0.97, 0.95, 0.95, 1.06, 1.05, 1.02, 1, 1]},
+    {"name": "hurt", "delay": 80, "lean": [9, 5, 3, 0], "stretch": [0.92, 0.96, 0.984, 1.0]},
+    {"name": "die", "delay": 90, "roll": [0, -8, 8, -6, 14, 44, 78, 72, 77, 77],
+     "lift": [0, 0, 0, 0, 0.04, 0.15, 0.23, 0.24, 0.23, 0.23]}
+  ]
+}

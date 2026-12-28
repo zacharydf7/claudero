@@ -141,7 +141,7 @@ He won't start over in the first 20 seconds of the fight, or within 20 seconds o
 So the fewer places he has been, the better. Stay close together at one end of the crater while he marks you, and go to the other end when he
 starts over. Save your best for when he sits down. If you all leave for a minute, he goes back to full HP.
 
-He always drops a Double Footprint. Give it to Liv for 3 Standstill Tempering Stones, or keep three for the Hatter's Cow Hat.
+He always drops a Double Footprint, and sometimes The Other Shoe, a unique pair of shoes. Give the Double Footprint to Liv for 3 Standstill Tempering Stones, or keep three for the Hatter's Cow Hat.
 For 25 Star Cinder, his gravestone calls him back.
 
 ## What's hidden here

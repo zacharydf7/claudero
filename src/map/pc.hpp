@@ -719,6 +719,7 @@ public:
 		int32 next_row; // bNextRow: each Hack and Slasher in a row reaches one cell farther, up to this many
 		int32 blood_price; // bBloodPrice: Hack and Slasher takes this % of Max HP instead of SP, and gives 3 AP
 		int32 crescendo; // bCrescendo: Crescive Bolt builds up this many times, and the last bolt goes through everything in line
+		int32 go_back; // bGoBack: this many times an hour, a hit that would kill its wearer puts them back instead (goback.hpp)
 		uint32 keystones; // bKeystone: a bit for each Ascendancy keystone held (e_keystone)
 	} bonus;
 	// zeroed vars end here.

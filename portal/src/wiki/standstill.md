@@ -128,7 +128,7 @@ within 20 seconds of the last time. Once he has done it, he charges twice every 
 If you're alone, all you have to do is stand still when the line shows, hit him, and walk away. In a party, the one who's farthest away gets the
 line. Everybody else can stay close to him, off the line.
 
-He always drops a Piece of Shore. Give it to Halvard for 3 Standstill Tempering Stones, or keep three for the Hatter's Sailor Hat.
+He always drops a Piece of Shore, and sometimes the Breakwater, a unique shield. Give the Piece of Shore to Halvard for 3 Standstill Tempering Stones, or keep three for the Hatter's Sailor Hat.
 For 25 Still Water, his gravestone calls him back.
 
 ## What's hidden here

@@ -1,0 +1,17 @@
+{
+  "sprite": "MOSSHOPPER", "id": 31133, "model": "model.fbx", "texture": "texture_base_color.png", "height": 54,
+  "sounds": {"attack": "metaller_attack.wav", "hurt": "metaller_damage.wav", "die": "metaller_die1.wav",
+             "move": "metaller_step1.wav"},
+  "actions": [
+    {"name": "idle", "delay": 130, "stretch": [1, 0.985, 0.965, 0.95, 0.955, 0.97, 0.985, 1],
+     "lean": [0, 0.5, 1, 1.5, 1.5, 1, 0.5, 0]},
+    {"name": "walk", "delay": 70, "step": 7, "stretch": [0.88, 1, 1.08, 1.04, 1, 0.98, 0.92, 0.84],
+     "lift": [0, 0.12, 0.34, 0.46, 0.42, 0.24, 0.04, 0], "lean": [-2, 10, 12, 4, -3, -9, -7, -3]},
+    {"name": "attack", "delay": 70, "hit": 5, "stretch": [1, 0.92, 0.84, 0.8, 1.02, 1.08, 0.92, 0.95, 0.98, 1],
+     "lift": [0, 0, 0, 0, 0.24, 0.16, 0, 0, 0, 0], "lean": [0, -3, -6, -7, 9, -14, -12, -7, -3, 0],
+     "reach": [0, -0.04, -0.09, -0.12, 0.14, 0.4, 0.36, 0.2, 0.07, 0]},
+    {"name": "hurt", "delay": 80, "lean": [13, 8, 4, 0], "stretch": [0.86, 0.93, 0.98, 1]},
+    {"name": "die", "delay": 85, "roll": [0, 25, 70, 118, 158, 186, 175, 181, 180, 180],
+     "lift": [0.05, 0.4, 0.8, 1.05, 1.1, 1, 0.97, 0.98, 0.98, 0.98]}
+  ]
+}

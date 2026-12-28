@@ -50,6 +50,10 @@ OnRollEquipped:
 		for (.@i = 0; .@i < getarraysize(.@id); .@i++)
 			setrandomoption(.@slots[.@s], .@i, .@id[.@i], .@value[.@i], 0);
 	}
+	if (!@breakwater && isequipped(61759)) {	// Breakwater
+		@breakwater = 1;
+		addtimer 100, "Uniques::OnBreakwater";
+	}
 	// Featherweight Bandana, Choirmaster's Lute, Warlord's Ring and Lich's Phylactery
 	if (!@uniqueaura && (isequipped(61012) || isequipped(61069) || isequipped(61077) || isequipped(61089))) {
 		@uniqueaura = 1;
@@ -1020,6 +1024,16 @@ OnNPCKillEvent:
 			bonus_script "{ " + callfunc("F_Grows", 61738) + "bonus bAtkRate,20; bonus bMatkRate,20; }", 6, 1|8|1024, 1;
 		}
 	}
+	// Master of Ceremonies
+	if (isequipped(61760)) {
+		if (@encore && ++@n61760 >= 25 - 7 * callfunc("F_UniqueStep", 61760)) {
+			@n61760 = 0;
+			getmapxy(.@map$, .@ox, .@oy);
+			callfunc "F_UniqueAreaCast", @encore, @encorelv, .@ox, .@oy, 9, 8, 0;
+			specialeffect2 EF_POKJUK;
+			showscript "The grand finale!", getcharid(3), AREA;
+		}
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -1549,6 +1563,96 @@ OnStitch:
 	specialeffect2 EF_HEAL2;
 	if (--@stitches > 0)
 		addtimer 1000, "Uniques::OnStitch";
+	end;
+
+// Refrain: once more.
+OnRefrain:
+	getmapxy(.@map$, .@x, .@y);
+	if (!isdead() && isequipped(61744) && .@map$ == @refrainmap$)
+		callfunc "F_UniqueAreaCast", "TR_RHYTHMICAL_WAVE", max(1, getskilllv("TR_RHYTHMICAL_WAVE")), @refrainx, @refrainy, 3,
+			1 + callfunc("F_UniqueStep", 61744), 0;
+	end;
+
+// Slow Match: it has burned down.
+OnMatch:
+	getmapxy(.@map$, .@x, .@y);
+	if (!isdead() && isequipped(61747) && .@map$ == @matchmap$)
+		{
+			uniquecast "IQ_EXPOSION_BLASTER", max(3, getskilllv("IQ_EXPOSION_BLASTER")), getcharid(3);
+			if (callfunc("F_UniqueStep", 61747))
+				uniquecast "IQ_EXPOSION_BLASTER", max(3, getskilllv("IQ_EXPOSION_BLASTER")), getcharid(3);
+		}
+	end;
+
+// Overnight Creeper: it has spread.
+OnCreep:
+	getmapxy(.@map$, .@x, .@y);
+	if (!isdead() && isequipped(61749) && .@map$ == @creepmap$)
+		callfunc "F_UniqueAreaCast", "BO_MAYHEMIC_THORNS", 5, @creepx, @creepy, 7,
+			2 + callfunc("F_UniqueStep", 61749), 0;
+	end;
+
+// Paper Huuma: the one it leaves behind.
+OnHuuma:
+	getmapxy(.@map$, .@x, .@y);
+	if (!isdead() && isequipped(61752) && .@map$ == @huumamap$)
+		uniquecastpos "SS_FUUMASHOUAKU", 5 + 5 * callfunc("F_UniqueStep", 61752), @huumax, @huumay;
+	end;
+
+// Breakwater: twice a second, whether its wearer has moved.
+OnBreakwater:
+	@breakwater = 0;
+	if (!isequipped(61759)) {
+		@still = 0;
+		@firm = 0;
+		end;
+	}
+	getmapxy(.@map$, .@x, .@y);
+	.@here$ = .@map$ + "," + .@x + "," + .@y;
+	if (.@here$ == @stillat$ && !isdead()) {
+		@still++;
+		if (!@firm && @still >= 4 - 2 * callfunc("F_UniqueStep", 61759)) {
+			@firm = 1;
+			specialeffect2 EF_GUARD;
+			recalculatestat;
+		}
+	} else {
+		if (@firm) {
+			@firm = 0;
+			recalculatestat;
+			if (gettimetick(2) >= @wave && !isdead()) {
+				@wave = gettimetick(2) + 8;
+				.@n = callfunc("F_UniqueFoes", .@x, .@y, 5, 12, 1, .@gid);
+				for (.@i = 0; .@i < .@n; .@i++)
+					sc_start SC_STUN, 2000, 1, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .@gid[.@i];
+				specialeffect2 EF_WATERBALL2;
+			}
+		}
+		@still = 0;
+		@stillat$ = .@here$;
+	}
+	@breakwater = 1;
+	addtimer 500, "Uniques::OnBreakwater";
+	end;
+
+// The Other Shoe: it drops.
+OnShoe:
+	getmapxy(.@map$, .@x, .@y);
+	if (!isdead() && isequipped(61761) && .@map$ == @shoemap$)
+		{
+			.@gid = callfunc("F_UniqueNearest", @shoex, @shoey, 3, 0, 0);
+			if (@shoeground)
+				uniquecastpos @shoeskill, @shoelv, @shoex, @shoey;
+			else if (.@gid) {
+				// A dash hits from where it lands, but the wearer stays where they are now.
+				uniquecast @shoeskill, @shoelv, .@gid;
+				getmapxy(.@map$, .@dashx, .@dashy);
+				if (.@dashx != .@x || .@dashy != .@y)
+					unitslide getcharid(3), .@x, .@y;
+			}
+			if (--@shoeleft)
+				addtimer 2000, "Uniques::OnShoe";
+		}
 	end;
 
 // Apothecary's Bandolier: drinks the biggest healing potion in the bag.
@@ -2308,6 +2412,26 @@ OnInit:
 	.Marks[61716] = 675;	// Inkwash Stole
 	.Marks[61717] = 675;	// Cloak of Borrowed Pages
 	.Marks[61718] = 675;	// Tiger-Eared Hood
+	.Marks[61739] = 675;	// Bated Breath
+	.Marks[61740] = 675;	// Rain Check
+	.Marks[61741] = 675;	// Snow Globe
+	.Marks[61742] = 675;	// Spare Season
+	.Marks[61743] = 675;	// Draft from the Door
+	.Marks[61744] = 675;	// Refrain
+	.Marks[61745] = 675;	// Last-Dance Slippers
+	.Marks[61746] = 675;	// Vesper Bell
+	.Marks[61747] = 675;	// Slow Match
+	.Marks[61748] = 675;	// Needle in the Red
+	.Marks[61749] = 675;	// Overnight Creeper
+	.Marks[61750] = 675;	// Two Minutes to Midnight
+	.Marks[61751] = 675;	// Hole in a Pocket
+	.Marks[61752] = 675;	// Paper Huuma
+	.Marks[61753] = 675;	// Eclipse Fan
+	.Marks[61754] = 675;	// Bandolier of Duds
+	.Marks[61755] = 675;	// Shooting-Star Cuffs
+	.Marks[61756] = 675;	// Four-Cornered Brush
+	.Marks[61757] = 675;	// Borrowed Weather
+	.Marks[61758] = 675;	// Third Antler
 	.Marks[62047] = 200;	// Warcry Shadow Armor
 	.Marks[62048] = 200;	// Warcry Shadow Shoes
 	.Marks[62049] = 200;	// Warcry Shadow Earring
@@ -4394,6 +4518,286 @@ function	script	F_UniqueEvent	{
 			specialeffect2 EF_CONCENTRATION;
 		@duel = gettimetick(2) + 5;
 		bonus_script "{ " + callfunc("F_Grows", 61737) + "bonus bAtkRate,15; bonus bMatkRate,15; bonus bDelayrate,-15; bonus2 bSubRace,RC_All,20; }", 5, 1|8|1024, 1;
+		break;
+	case 61739:	// Bated Breath
+		if (@uniquecast || !@skillcast)
+			break;
+		.@held = gettimetick(0) - @breath >= 3000 - 1000 * callfunc("F_UniqueStep", 61739);
+		@breath = gettimetick(0);
+		if (.@held) {
+			uniquecast "DK_DRAGONIC_BREATH", max(1, getskilllv("DK_DRAGONIC_BREATH")), @skilltarget;
+			uniquecast "DK_DRAGONIC_BREATH", max(1, getskilllv("DK_DRAGONIC_BREATH")), @skilltarget;
+		}
+		break;
+	case 61740:	// Rain Check
+		if (@uniquecast || !@skillcast)
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		if (@rainmap$ != .@map$) {
+			deletearray @rainx;
+			@rainmap$ = .@map$;
+		}
+		for (.@i = 0; .@i <= callfunc("F_UniqueStep", 61740); .@i++) {
+			if (@rainx[.@i] && distance(@rainx[.@i], @rainy[.@i], @skillx, @skilly) >= 5
+				&& distance(@rainx[.@i], @rainy[.@i], .@x, .@y) <= 14)
+				uniquecastpos "IG_CROSS_RAIN", max(1, getskilllv("IG_CROSS_RAIN")), @rainx[.@i], @rainy[.@i];
+		}
+		@rainx[1] = @rainx[0];
+		@rainy[1] = @rainy[0];
+		@rainx[0] = @skillx;
+		@rainy[0] = @skilly;
+		break;
+	case 61741:	// Snow Globe
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61741);
+		if (++@n61741 >= 3 - .@up) {
+			@n61741 = 0;
+			getmapxy(.@map$, .@x, .@y);
+			specialeffect2 EF_FROSTDIVER2;
+			callfunc "F_StopAround", .@map$, .@x, .@y, 6, 2000;
+		}
+		break;
+	case 61742:	// Spare Season
+		if (@uniquecast || !@skillcast)
+			break;
+		healap 8 + 4 * callfunc("F_UniqueStep", 61742);
+		break;
+	case 61743:	// Draft from the Door
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61743);
+		if (++@n61743 >= 4 - .@up) {
+			@n61743 = 0;
+			uniquecast "WH_GALESTORM", max(3, getskilllv("WH_GALESTORM")), @skilltarget;
+		}
+		break;
+	case 61744:	// Refrain
+		if (@uniquecast || !@skillcast)
+			break;
+		getmapxy(@refrainmap$, .@x, .@y);
+		@refrainx = @skillx;
+		@refrainy = @skilly;
+		deltimer "Uniques::OnRefrain";
+		addtimer 900, "Uniques::OnRefrain";
+		break;
+	case 61745:	// Last-Dance Slippers
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61745);
+		if (++@n61745 >= 5 - .@up) {
+			@n61745 = 0;
+			uniquecast "TR_RHYTHMICAL_WAVE", max(3, getskilllv("TR_RHYTHMICAL_WAVE")), @skilltarget;
+		}
+		break;
+	case 61746:	// Vesper Bell
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61746);
+		if (++@n61746 >= 6 - .@up) {
+			@n61746 = 0;
+			callfunc "F_UniqueAreaCast", "CD_EFFLIGO", 5,
+				@skillx, @skilly, 3, 3, 0;
+		}
+		break;
+	case 61747:	// Slow Match
+		if (@uniquecast || !@skillcast)
+			break;
+		getmapxy(@matchmap$, .@x, .@y);
+		@matchx = @skillx;
+		@matchy = @skilly;
+		deltimer "Uniques::OnMatch";
+		addtimer 1000, "Uniques::OnMatch";
+		break;
+	case 61748:	// Needle in the Red
+		if (@uniquecast || !@skillcast)
+			break;
+		if (@charge61748 < 8) {
+			callfunc "F_UniqueCharge", 61748, 8, 10, "Heat";
+			break;
+		}
+		@charge61748 = 4 * callfunc("F_UniqueStep", 61748);
+		recalculatestat;
+		uniquecast "MT_ENERGY_CANNONADE", max(3, getskilllv("MT_ENERGY_CANNONADE")), @skilltarget;
+		break;
+	case 61749:	// Overnight Creeper
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61749);
+		if (gettimetick(0) >= @creeper) {
+			@creeper = gettimetick(0) + 2000;
+			getmapxy(@creepmap$, .@x, .@y);
+			@creepx = @skillx;
+			@creepy = @skilly;
+			deltimer "Uniques::OnCreep";
+			addtimer 1900, "Uniques::OnCreep";
+		}
+		break;
+	case 61750:	// Two Minutes to Midnight
+		if (@uniquecast || !@skillcast)
+			break;
+		if (@skilltarget == @midnight)
+			break;
+		@midnight = @skilltarget;
+		uniquecast "SHC_SAVAGE_IMPACT", max(1, getskilllv("SHC_SAVAGE_IMPACT")), @skilltarget;
+		if (callfunc("F_UniqueStep", 61750))
+			uniquecast "SHC_SAVAGE_IMPACT", max(1, getskilllv("SHC_SAVAGE_IMPACT")), @skilltarget;
+		break;
+	case 61751:	// Hole in a Pocket
+		if (@uniquecast || !@skillcast)
+			break;
+		if (getarg(1) == 1) {
+			@pocket = gettimetick(0) + 10000;
+			break;
+		}
+		if (gettimetick(0) >= @pocket)
+			break;
+		.@up = callfunc("F_UniqueStep", 61751);
+		if (++@n61751 >= 3 - .@up) {
+			@n61751 = 0;
+			uniquecastpos "ABC_ABYSS_SQUARE", 5, @skillx, @skilly;
+		}
+		break;
+	case 61752:	// Paper Huuma
+		if (@uniquecast || !@skillcast)
+			break;
+		getmapxy(@huumamap$, .@x, .@y);
+		@huumax = @skillx;
+		@huumay = @skilly;
+		deltimer "Uniques::OnHuuma";
+		addtimer 200, "Uniques::OnHuuma";
+		break;
+	case 61753:	// Eclipse Fan
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61753);
+		if (++@n61753 >= 3 - .@up) {
+			@n61753 = 0;
+			getmapxy(.@map$, .@x, .@y);
+			.@n = callfunc("F_UniqueFoes", .@x, .@y, 7, 12, 0, .@gid);
+			if (.@n) {
+				getunitdata .@gid[rand(.@n)], .@foe;
+				uniquecastpos "SS_SHINKIROU", 1, .@foe[UMOB_X], .@foe[UMOB_Y];
+			}
+		}
+		break;
+	case 61754:	// Bandolier of Duds
+		if (@uniquecast || !@skillcast)
+			break;
+		if (@dudmap$ != strcharinfo(3)) {
+			deletearray @dudx;
+			@dudmap$ = strcharinfo(3);
+		}
+		.@up = callfunc("F_UniqueStep", 61754);
+		if (++@n61754 >= 6 - 2 * .@up) {
+			@n61754 = 0;
+			for (.@i = 0; .@i < 5; .@i++) {
+				if (@dudx[.@i])
+					uniquecastpos "NW_BASIC_GRENADE", max(1, getskilllv("NW_BASIC_GRENADE")), @dudx[.@i], @dudy[.@i];
+			}
+		}
+		@dudx[@dud] = @skillx;
+		@dudy[@dud] = @skilly;
+		@dud = (@dud + 1) % 5;
+		break;
+	case 61755:	// Shooting-Star Cuffs
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61755);
+		if (gettimetick(0) >= @cuffs) {
+			@cuffs = gettimetick(0) + 2000 - 1000 * .@up;
+			@cuffmoon = !@cuffmoon;
+			if (@cuffmoon)
+				uniquecast "SKE_SKY_SUN", 5, getcharid(3);
+			else
+				uniquecast "SKE_SKY_MOON", 5, @skilltarget;
+		}
+		break;
+	case 61756:	// Four-Cornered Brush
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61756);
+		if (++@n61756 >= 4 - .@up) {
+			@n61756 = 0;
+			uniquecast "SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS", max(3, getskilllv("SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS")), @skilltarget;
+		}
+		break;
+	case 61757:	// Borrowed Weather
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61757);
+		if (++@n61757 >= 2) {
+			@n61757 = 0;
+			setarray .@sky$, "HN_METEOR_STORM_BUSTER", "HN_JUPITEL_THUNDER_STORM",
+				"HN_JACK_FROST_NOVA", "HN_NAPALM_VULCAN_STRIKE";
+			.@level = 5 + 5 * .@up;
+			if (@weather % 2) {
+				.@gid = callfunc("F_UniqueNearest", @skillx, @skilly, 5, 0, 0);
+				if (.@gid)
+					uniquecast .@sky$[@weather], .@level, .@gid;
+			} else
+				uniquecastpos .@sky$[@weather], .@level, @skillx, @skilly;
+			@weather = (@weather + 1) % 4;
+		}
+		break;
+	case 61758:	// Third Antler
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61758);
+		callfunc "F_UniqueAreaCast", "SH_HYUN_ROK_CANNON", 5,
+			@skillx, @skilly, 7, 2 + .@up, @skilltarget;
+		break;
+	case 61760:	// Master of Ceremonies
+		if (@uniquecast || !@skillcast)
+			break;
+		if (@skilltarget && getunittype(@skilltarget) == BL_MOB) {
+			@encore = @skillused;
+			@encorelv = @skilllevel;
+		}
+		break;
+	case 61761:	// The Other Shoe
+		if (@uniquecast || !@skillcast)
+			break;
+		// Not the ground skills that move their caster (Snap, Shadow Leap, Fallen Angel, Lope, Melt Away), open a menu (Warp
+		// Portal, Magic Decoy) or summon something (Flora, Marine Sphere, Plant Cultivation, Silver Sniper).
+		setarray .@skip, 264, 529, 2564, 5023, 5476, 27, 2282, 232, 233, 491, 2281;
+		if (inarray(.@skip, @skillused) >= 0)
+			break;
+		if (!@skillground && getunittype(@skilltarget) != BL_MOB)	// without a target, that's the wearer's own type
+			break;
+		.@up = callfunc("F_UniqueStep", 61761);
+		if (gettimetick(0) >= @shoe) {
+			@shoe = gettimetick(0) + 8000 - 3000 * .@up;
+			@shoeskill = @skillused;
+			@shoelv = @skilllevel;
+			@shoeground = @skillground;
+			@shoeleft = 2;
+			getmapxy(@shoemap$, .@x, .@y);
+			@shoex = @skillx;
+			@shoey = @skilly;
+			deltimer "Uniques::OnShoe";
+			addtimer 2000, "Uniques::OnShoe";
+		}
+		break;
+	case 61762:	// Hand-Me-Down
+		if (@uniquecast)
+			break;
+		.@now = gettimetick(0);
+		.@wait = 3000 - 1000 * callfunc("F_UniqueStep", 61762);
+		if (.@now >= @chargeend61762) {
+			@grown = @hittarget;
+			@grownext = .@now + .@wait;
+			if (@charge61762) {
+				@charge61762 = 0;
+				recalculatestat;
+			}
+		} else if (@hittarget != @grown)
+			break;
+		@chargeend61762 = .@now + 5000;
+		if (.@now >= @grownext) {
+			@grownext = .@now + .@wait;
+			callfunc "F_UniqueCharge", 61762, 5, 5, "Growing";
+		}
 		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)

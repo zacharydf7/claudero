@@ -195,9 +195,9 @@
 31002,Pack Leader@NPC_GROUNDATTACK,attack,185,3,500,500,5000,no,target,always,0,,,,,,6,
 31002,Pack Leader@NPC_BLEEDING,attack,660,2,2000,0,3000,yes,target,myhpltmaxrate,30,,,,,,,
 
-// Act 1's side quests (db/import/mob_db.yml): the Den Thief brings three Smokies, and the Grave Warden curses and
+// Act 1's side quests (db/import/mob_db.yml): the Den Thief brings three Nutthieves, and the Grave Warden curses and
 // strikes with undead power, like the Wraith.
-31081,Den Thief@NPC_SUMMONSLAVE,idle,196,3,10000,0,0,no,self,onspawn,0,1056,,,,,,
+31081,Den Thief@NPC_SUMMONSLAVE,idle,196,3,10000,0,0,no,self,onspawn,0,31134,,,,,,
 31082,Grave Warden@NPC_CURSEATTACK,attack,181,1,500,800,5000,no,target,always,0,,,,,,,
 31082,Grave Warden@NPC_UNDEADATTACK,attack,347,1,500,500,5000,no,target,always,0,,,,,,,
 // Act 1's instance: the Rootmother (db/import/mob_db.yml) casts Heaven's Drive slowly enough to dodge.

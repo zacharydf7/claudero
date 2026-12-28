@@ -47,15 +47,16 @@ ARCHIVES = {
         r"data/((a3_(cove|isle|lib|nest|wreck|(fild|root|dun)\d+)|a4_(shore|(fild|abbey|dun|fire)\d+)"
         r"|a5_(forge|(fild|wyrm|ice|tem|dun)\d+)|a\d_deep)\.(gat|gnd|rsw)|texture/유저인터페이스/map/a\d_deep\.bmp"
         r"|(texture|model)/(act[345](dun)?|deep)/.+)"),
-    # The lands after Act 5, and the Market Square. Their minimaps are here too, because patch.grf is nearly at its size
+    # The lands after Act 5, and the Market Square. Their minimaps are here too, to keep patch.grf under its size
     # limit.
     "lands.grf": re.compile(
         r"data/((texture/유저인터페이스/map/)?(market|a1_ember\d+|a2_(glass\d+|sealed)|a3_(tide\d+|shrine)"
         r"|a4_(soul|crypt)\d+|a5_(isles|coil|rime|vault\d+|works|beds|heart)|a6_(roots|vale\d|ground|draft|gnawed)|root_(wood|sand|sea|end))\.(gat|gnd|rsw|bmp)"
         r"|(texture|model)/(market|ember|glass|tide|soul|sky|forge|unmade|root)/.+)"),
-    # The Standstill, and Selvage, which has its harbor
+    # The Standstill, and Selvage, which has its harbor. Every other minimap is here too, to keep patch.grf under its
+    # size limit: this is the smallest archive.
     "still.grf": re.compile(
-        r"data/((texture/유저인터페이스/map/)?a6_(camp|sea|tarry|splash|back|last)\.(gat|gnd|rsw|bmp)"
+        r"data/(a6_(camp|sea|tarry|splash|back|last)\.(gat|gnd|rsw)|texture/유저인터페이스/map/.+\.bmp"
         r"|(texture|model)/still/.+)"),
 }
 GENERATED = {"patch.grf", *ARCHIVES, "iro.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml",

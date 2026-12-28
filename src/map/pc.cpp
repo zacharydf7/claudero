@@ -4382,6 +4382,10 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.blood_price += val;
 			break;
+		case SP_GO_BACK: // bonus bGoBack,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.go_back = max(sd->bonus.go_back, val);
+			break;
 		case SP_CRESCENDO: // bonus bCrescendo,n;
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.crescendo += val;

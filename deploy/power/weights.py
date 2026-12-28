@@ -36,6 +36,8 @@ BONUS = {
     'bSplitTrail': 20, 'bTrapEncore': 20, 'bOrderRefused': 10,
     # Out of monsters' sight after this many seconds without an attack (the Silver Cloche): about one mechanic.
     'bUnnoticed': 4,
+    # Going back instead of dying, so many times an hour (the Pallet Jewel): one mechanic at 20.
+    'bGoBack': 1,
     # No combat value: unbreakable or unstrippable gear, weight, healing items, stealing, job changes and respawning.
     'bUnbreakableWeapon': 0, 'bUnbreakableArmor': 0, 'bUnbreakableHelm': 0, 'bUnbreakableGarment': 0,
     'bUnbreakableShield': 0, 'bUnbreakableShoes': 0, 'bUnstripable': 0, 'bUnstripableWeapon': 0,

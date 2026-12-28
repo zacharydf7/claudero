@@ -471,7 +471,7 @@ class ProcFloorTests(unittest.TestCase):
     EXCEPTIONS = {61011, 62025, 62026, 62027}
     # Procs that come from base items' scripts, which every unique keeps as they are.
     BASE_PROCS = {'61169: Eff_Bleeding at 100', '61178: AL_INCAGI Lv 1 at 50', '61601: Eff_Bleeding at 100',
-                  '61645: Eff_Bleeding at 100'}
+                  '61645: Eff_Bleeding at 100', '61752: Eff_Bleeding at 100'}
     # Autospells on arrow attacks fire at half their rate (src/map/skill.cpp), so these weapons need twice the floor.
     ARROW_WEAPONS = {'Bow', 'Revolver', 'Rifle', 'Gatling', 'Shotgun', 'Grenade'}
 
@@ -797,6 +797,22 @@ class CollectorTests(unittest.TestCase):
         sets = sorted(uniques.SETS, key=lambda s: s.pieces[0].id)
         self.assertEqual(names[-len(sets):], [s.name for s in sets])
         self.assertEqual(first[-len(sets) - 1:], [s.pieces[0].id for s in sets] + [sets[-1].pieces[-1].id + 1])
+
+
+class OtherShoeTests(unittest.TestCase):
+    def test_other_shoe_should_skip_a_ground_skill_when_it_moves_its_caster_opens_a_menu_or_summons(self):
+        skills = yaml.safe_load((uniques.ROOT / 'db/re/skill_db.yml').read_text(encoding='utf-8'))['Body']
+        ground = {skill['Name']: skill['Id'] for skill in skills if skill.get('TargetType') == 'Ground'}
+        event = next(u.event for u in uniques.UNIQUES if u.name == 'The Other Shoe')
+        skipped = {int(n) for n in re.search(r'setarray \.@skip, ([^;]+);', event)[1].split(',')}
+        found = set()
+        for path in (uniques.ROOT / 'src/map/skills').rglob('*.cpp'):
+            code = path.read_text(encoding='utf-8')
+            on_ground = re.search(r'::castendPos2\(.*?\n\}', code, re.S)
+            if on_ground and re.search(r'unit_movepos|skill_blown\(src, src|clif_\w*_list|clif_skill_warppoint|'
+                                       r'mob_once_spawn', on_ground[0]):
+                found |= {ground[name] for name in re.findall(r'SkillImpl\w*\((\w+)\)', code) if name in ground}
+        self.assertEqual(found, skipped)
 
 
 class KillDropTests(unittest.TestCase):

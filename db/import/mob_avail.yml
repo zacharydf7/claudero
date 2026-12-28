@@ -129,12 +129,8 @@ Body:
     Sprite: MOONLIGHT
   - Mob: A1_PACK_LEADER
     Sprite: VAGABOND_WOLF
-  - Mob: A1_DEN_THIEF
-    Sprite: SMOKIE
   - Mob: A1_GRAVE_WARDEN
     Sprite: WRAITH
-  - Mob: A1_ROOTMOTHER
-    Sprite: DRYAD
   - Mob: A4_HEAD_JAILER
     Sprite: BLOODY_KNIGHT
   - Mob: A2_TOMB_LORD
@@ -379,37 +375,10 @@ Body:
     Sprite: MIMIC
   - Mob: A1_MOURNING_SPIRIT
     Sprite: DARK_PRIEST
-  # Greenwood Road's monsters (mob_db.yml) all draw their own sprites (deploy/sprites).
-  # Spore Hollow's monsters (mob_db.yml).
-  - Mob: A1_MOSSHOPPER
-    Sprite: ROCKER
-  - Mob: A1_NUTTHIEF
-    Sprite: COCO
-  - Mob: A1_ROOTWORM
-    Sprite: STEM_WORM
-  - Mob: A1_BLOOMTRAP
-    Sprite: FLORA
+  # Greenwood Road's and Spore Hollow's monsters (mob_db.yml) all draw their own sprites (deploy/sprites).
   # Rotwood Den's monsters (mob_db.yml).
-  - Mob: A1_BROOD_WORKER
-    Sprite: ANDRE
-  - Mob: A1_CORPSE_BLOOM
-    Sprite: RAFFLESIA
-  - Mob: A1_BROOD_SOLDIER
-    Sprite: DENIRO
-  - Mob: A1_BROOD_NURSE
-    Sprite: PIERE
-  - Mob: A1_DEAD_DELVER
-    Sprite: SKEL_WORKER
-  - Mob: A1_ROOT_LURKER
-    Sprite: HODE
   - Mob: A1_CARRION_FLY
     Sprite: HUNTER_FLY
-  - Mob: A1_AMBER_EGG_SAC
-    Sprite: ANT_EGG
-  - Mob: A1_DELVER_FOREMAN
-    Sprite: SKELETON_GENERAL
-  - Mob: A1_BROOD_QUEEN
-    Sprite: MAYA_PUPLE
   # Wolfrun Hills' monsters (mob_db.yml).
   - Mob: A1_HILL_WOLF
     Sprite: WOLF
@@ -421,10 +390,6 @@ Body:
     Sprite: SMOKIE
   - Mob: A1_CRAG_CONDOR
     Sprite: CONDOR
-  - Mob: A1_HOARDER
-    Sprite: COCO
-  - Mob: A1_THORNMOTHER
-    Sprite: MUSCIPULAR
   - Mob: A1_ACORN_STASH
     Sprite: TREASURE_BOX1
   - Mob: A1_SNOW_HARE

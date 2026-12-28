@@ -261,8 +261,12 @@ It always drops a Stray Second. Liv gives you 3 Standstill Tempering Stones for 
 - **The Sailor Hat, the Party Hat, the Cow Hat, the Cake Hat and the Time Keeper Hat,** from
   [the Hatter](/guide/hatter) in Selvage, and **foam on toast, rice-paper wrap, burnt-milk pudding, toasted old cheese
   and seconds**, from the [cook](/guide/camp) there.
-
-Its own uniques come with a later part of the Standstill.
+- **Twenty Unwritten uniques,** from level 215: another one for each fourth class, two for Troubadours and Trouveres, and
+  two for Shinkiros and Shiranuis. Each makes another of the class's skills worth building on. Hold off on Dragonic
+  Breath for three seconds, say, and the next one comes out three times. Most of the Standstill's creatures carry one,
+  and the [Uniques page](/uniques) lists them all.
+- **Five more from the bosses,** one each, for any class, except that a Night Watch can't use the shield. They aren't
+  sold anywhere.
 
 ## Quests
 
