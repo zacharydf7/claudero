@@ -483,7 +483,9 @@ to the next, so a new player always knows where to go and never has to look up a
   owner attacks. Something it can't get to or hit, it leaves alone for 5 seconds, and twice as long each time after, up
   to 2 minutes; if that one attacks, never for more than 5 seconds. So it does with what its hits don't hurt, unless
   that one attacks or its owner attacks it. On standby (Alt+T) it only follows. It uses no skills and picks nothing up
-  by itself: that's what the Bondkeeper's Locket and the Forager's Harness are for.
+  by itself: that's what the Bondkeeper's Locket and the Forager's Harness are for. It never leaves over hunger or too
+  much food: its loyalty stops at the lowest (src/map/homunculus.cpp), and once it starves, the chat says what it eats
+  and whether auto-feed is on.
 - The Market Square (#153; `market`, a map of our own, reached from each camp's Market Porter or @market) holds the shops
   no camp has (npc/custom/market.txt). The endgame's NPCs stand on its north side: the Star Atlas, the Labyrinth Warden,
   the Hoard Seeker and the Tournament Herald, whose runs all lead back out to it. They stood in the Guild Hall until it

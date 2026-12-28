@@ -2,6 +2,7 @@
 Needs Lua: python -m pip install lupa
 
 Run with: python -m unittest discover -s deploy -p "test_*.py" """
+import re
 import unittest
 from pathlib import Path
 
@@ -10,7 +11,8 @@ try:
 except ImportError:
     LuaRuntime = None
 
-SCRIPT = Path(__file__).resolve().parent.parent / 'client-patch/AI/AI.lua'
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPT = ROOT / 'client-patch/AI/AI.lua'
 SIZE = 60
 ME, OWNER = 1, 2
 VANILMIRTH, LIF, EIRA = 4, 1, 48
@@ -152,6 +154,20 @@ class World:
 
     def dead(self, *who):
         return [i for i in who if self.things[i].motion == DEAD]
+
+
+class HungerTests(unittest.TestCase):
+    def test_homunculus_should_stay_when_it_starves_or_eats_too_much(self):
+        """The server deletes one that has no loyalty left, for good."""
+        source = (ROOT / 'src/map/homunculus.cpp').read_text(encoding='utf-8')
+        food, hungry, less = (
+            re.search(rf'^(?:int32 |static TIMER_FUNC\(){name}\b[^;]*?\{{.*?^\}}', source, re.M | re.S)[0]
+            for name in ('hom_food', 'hom_hungry', 'hom_decrease_intimacy'))
+
+        self.assertNotIn('hom_delete', food + hungry)
+        self.assertIn('hom_decrease_intimacy', food)
+        self.assertIn('hom_decrease_intimacy', hungry)
+        self.assertEqual(re.findall(r'intimacy (>=?) value|intimacy = (\d+);', less), [('>', ''), ('', '1')])
 
 
 @unittest.skipUnless(LuaRuntime, 'needs Lua: python -m pip install lupa')

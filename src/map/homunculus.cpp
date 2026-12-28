@@ -770,7 +770,8 @@ int32 hom_increase_intimacy(homun_data * hd, uint32 value)
 }
 
 /**
-* Decrease homunculus intimacy
+* Decrease homunculus intimacy. It stops at 1 (custom): one with none left is deleted, and neither hunger nor too much
+* food does that here.
 * @param hd
 * @param value Reduced intimacy
 * @return New intimacy value
@@ -778,10 +779,10 @@ int32 hom_increase_intimacy(homun_data * hd, uint32 value)
 int32 hom_decrease_intimacy(homun_data * hd, uint32 value)
 {
 	nullpo_ret(hd);
-	if (hd->homunculus.intimacy >= value)
+	if (hd->homunculus.intimacy > value)
 		hd->homunculus.intimacy -= value;
 	else
-		hd->homunculus.intimacy = 0;
+		hd->homunculus.intimacy = 1;
 
 	return hd->homunculus.intimacy;
 }
@@ -919,10 +920,6 @@ int32 hom_food(map_session_data *sd, homun_data *hd)
 	clif_send_homdata( *hd, SP_INTIMATE );
 	clif_hom_food( *sd, foodID, 1 );
 
-	// Too much food :/
-	if(hd->homunculus.intimacy == 0)
-		return hom_delete(sd->hd);
-
 	return 0;
 }
 
@@ -956,15 +953,26 @@ static TIMER_FUNC(hom_hungry){
 		clif_emotion( *hd, ET_OK );
 	}
 
+	bool fed = false;
 	if( battle_config.feature_homunculus_autofeed && hd->homunculus.autofeed && hd->homunculus.hunger <= battle_config.feature_homunculus_autofeed_rate ){
-		hom_food( sd, hd );
+		fed = hom_food( sd, hd ) == 0;
+	}
+
+	// Its owner may not know that auto-feed is off, or that a Homunculus S eats something else. Told once, and again when
+	// they log in (custom).
+	if (hd->homunculus.hunger > 10)
+		hd->starving_told = false;
+	else if (!fed && !hd->starving_told) {
+		hd->starving_told = true;
+		std::string food = item_db.find(hd->homunculusDB->foodID)->ename;
+		std::string said = std::string(hd->homunculus.name) + " is starving. " + (hd->homunculus.autofeed
+			? "Auto-feed is on, but it needs " + food + " in your bag." : "Feed it " + food + ", or turn auto-feed on.");
+		clif_displaymessage(sd->fd, said.c_str());
 	}
 
 	if (hd->homunculus.hunger < 0) {
 		hd->homunculus.hunger = 0;
-		// Delete the homunculus if intimacy <= 100
-		if (!hom_decrease_intimacy(hd, 100))
-			return hom_delete(hd);
+		hom_decrease_intimacy(hd, 100);
 		clif_send_homdata( *hd, SP_INTIMATE );
 	}
 
