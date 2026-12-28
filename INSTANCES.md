@@ -194,6 +194,21 @@ got stronger he left a part of himself down here, nine by the end.
 - **Coming back.** A run waits while nobody's in it, and Corbin takes anybody who had to come in again to where it is.
 - **Pay.** The six give no EXP or drops, and wrong candles wake ten Small Aches at most.
 
+**Everyone in Their Places (#308)** is the Standstill's first, opened by Torhild from level 215, once an account knows Tarry's
+people (What Were They Doing?). It's ours (npc/custom/lantern_rise.txt), on a map of its own, a street in Tarry, and it works
+for one player as well as for four.
+
+- **The players place the people.** Ten of them, four at the start and four of the six who come out later, on 17 chalk
+  circles. Each does what they do in Tarry (F_SecondDo) to whatever comes past, and whoever stands close goes right after
+  them. Nothing moves until a player says so, and everything can be moved again before each wave.
+- **Three waves come down one street,** always the same way and past every circle, so the choice is what should happen to
+  them, and in what order. They only fight whoever hits them. Each one that gets to the quay puts out a lantern.
+- **Losing costs a wave, nothing else.** When the ten lanterns are out, that wave starts over with everybody in their places.
+- **The Latecomer** plays musical chairs. He heads for a chair two seconds before the music stops, and if a player's on it,
+  he has none and takes double damage. Being without a chair takes 35% of a player's HP.
+- **Pay.** The creatures have two to three times the HP they have on their own maps, and give as many times the EXP, so a
+  run is worth what the same time in the field is, plus the relics.
+
 **Relics (#193).** Bangungot Hospital was the pilot for PROGRESSION.md's relic exchanges, and phase 6 gave the other
 five theirs, as every one added since has its own: 3 relics for every clear (12 in the Endless Tower, less what its
 brazier skips), 5 more in the last boss's locked chest (20), and a unique the boss drops 2% of the time and the relics
@@ -222,6 +237,7 @@ portal's Relics page:
 | Silver Cloche (Villa of Deception) | 180 Amethyst Fragment | 60 |
 | Livery of the Four (the Fall of Glast Heim) | 180 Supper Invitation | 60 |
 | The Cape He Forgot (the Tomb of Remorse) | 180 Candle End | 60 |
+| Plus One (Everyone in Their Places) | 180 Torn Invitation | 60 |
 | Night Nurse's Lamp | 300 Ancient Grudge | 52 |
 | Bayani Bangungot Boots of Nightmare | 60 Ancient Grudge, 2 Piece of Bangungot's Spirit, the plain boots | 11 |
 | Bangungot Agimat Tattoo | 60 Ancient Grudge, 3 Bangungot Doll | 11 |

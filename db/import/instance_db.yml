@@ -314,6 +314,15 @@ Body:
       Map: a6_quay
       X: 96
       Y: 170
+  - Id: 145
+    # A Memory Instance of the Standstill's (npc/custom/lantern_rise.txt, #308)
+    Name: Everyone in Their Places
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a6_street
+      X: 62
+      Y: 47
   - Id: 63
     # Tomb of Remorse
     TimeLimit: 0

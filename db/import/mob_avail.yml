@@ -1793,3 +1793,5 @@ Body:
     Sprite: EMPATHIZER
   - Mob: TR_THANATOS
     Sprite: MD_THANATOS
+  - Mob: A6_LATECOMER
+    Sprite: OWL_VISCOUNT

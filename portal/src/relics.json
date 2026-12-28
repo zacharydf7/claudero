@@ -668,5 +668,36 @@
    }
   ],
   "hats": []
+ },
+ {
+  "instance": "Everyone in Their Places",
+  "guide": "Torhild in Selvage",
+  "boss": 31907,
+  "bossLevel": 224,
+  "run": "Mem16",
+  "pays": [
+   60801,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 60801,
+    "dust": 5,
+    "perClear": 3
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61764,
+    "price": [
+     [
+      60801,
+      180
+     ]
+    ]
+   }
+  ],
+  "hats": []
  }
 ]

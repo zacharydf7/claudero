@@ -36,6 +36,8 @@ level:
 - **The Fall of Glast Heim:** 3 Supper Invitation. Torhild opens it and the Tomb of Remorse in Selvage, once you've
   finished Outward.
 - **The Tomb of Remorse:** 3 Candle End.
+- **Everyone in Their Places:** 3 Torn Invitation. Torhild opens this one too, from level 215, once you've finished
+  **What Were They Doing?**.
 
 **The locked chest** appears near the last boss after a clear. One Fortune charge (see the
 [Waystones guide](/guide/waystones)) opens your share: 5 more relics, or 20 in the tower, and a cache of the kind you
@@ -128,6 +130,21 @@ same thing turned against you.
 If you die, come back in: Corbin takes you to where the run is. The [walkthrough](/wiki/tomb) has what each of the nine
 does, and how the stones work.
 
+### Musical chairs on Lantern Rise
+
+Creatures come down a street in three waves, and each one that gets to the quay puts out a lantern. **You decide where
+Tarry's people stand,** and they do what they do in town to whatever comes past.
+
+1. **Click somebody to pick them up,** then click a chalk circle to put them there. The free circles are marked on your map.
+2. **Tell Liv to let time go.** Nothing moves before that, so take your time. Somebody on a circle goes when three creatures
+   are near them, or one big one, and the nearest person within 10 cells goes right after them.
+3. **If all ten lanterns go out,** only that wave starts over. Everybody stays where you put them.
+4. **After each of the first two waves,** three more people come out, and you take two of them.
+5. **The Latecomer** comes last, and plays musical chairs with you. Get on the chair he's after before the music stops, and
+   he takes double damage for 8 seconds.
+
+The [walkthrough](/wiki/places) has what everybody does, and a setup that works.
+
 ## Trading relics
 
 Talk to the guide who opens the instance and choose **Memory Instances**, then **Trade relics**. You can also trade on
@@ -171,6 +188,8 @@ Spirit) drops it 2% of the time, less often from 6 levels past the boss and neve
   skills: a heal, a stun around you, a burst of ATK and MATK, or a shield.
 - **The Cape He Forgot**, from the Tomb of Remorse: 180 Candle End. A garment for fights with one monster: when you aim a
   skill at one and no other is near you, you hit harder, act sooner and take less damage for 5 seconds.
+- **Plus One**, from Everyone in Their Places: 180 Torn Invitation. An accessory that brings somebody from Tarry along every
+  12 kills, by turns: a net that pulls monsters to you, a crate that takes 35% of their HP, or a chord that stops them.
 
 The hospital's relics also buy official gear:
 

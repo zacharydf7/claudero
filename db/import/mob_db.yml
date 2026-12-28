@@ -30752,6 +30752,55 @@ Body:
     MvpDrops:
       - Item: Selvage_Tempering_Stone
         Rate: 6000
+  # The guest at the end of Everyone in Their Places (npc/custom/lantern_rise.txt, #308)
+  - Id: 31907
+    AegisName: A6_LATECOMER
+    Name: The Latecomer
+    Level: 224
+    Hp: 420000000
+    BaseExp: 17000000
+    JobExp: 21930000
+    MvpExp: 5000000
+    Attack: 6400
+    Attack2: 2500
+    Defense: 720
+    MagicDefense: 40
+    Resistance: 180
+    MagicResistance: 180
+    Str: 276
+    Agi: 196
+    Vit: 206
+    Int: 196
+    Dex: 264
+    Luk: 120
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Large
+    Race: Demon
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 130
+    AttackDelay: 1100
+    AttackMotion: 824
+    ClientAttackMotion: 780
+    DamageMotion: 440
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    Drops:
+      - Item: Gold_Chest_Key
+        Rate: 5000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 2000
+      - Item: Plus_One
+        Rate: 200
+    MvpDrops:
+      - Item: Standstill_Tempering_Stone
+        Rate: 6000
   # Gloamhaven Manor's monsters (#269), each with a sprite of its own (deploy/sprites). Nothing spawns them yet: their
   # stats are placeholders, and the dungeon will bring their real ones, EXP, drops and skills.
   - Id: 31820

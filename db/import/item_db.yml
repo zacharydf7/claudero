@@ -3678,6 +3678,15 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 240
+  # Everyone in Their Places (npc/custom/lantern_rise.txt, #308)
+  - Id: 60801
+    AegisName: Torn_Invitation
+    Name: Torn Invitation
+    Type: Etc
+    Buy: 10
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -37668,6 +37677,22 @@ Body:
       Both_Accessory: true
     ArmorLevel: 1
     EquipLevelMin: 200
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      bonus bAllStats,5; // Tier bonus
+  - Id: 61764
+    AegisName: Plus_One
+    Name: Plus One
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 215
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -88594,6 +88619,42 @@ Body:
       Both_Accessory: true
     ArmorLevel: 1
     EquipLevelMin: 200
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      bonus bAllStats,5; // Tier bonus
+  - Id: 687641
+    AegisName: Plus_One_S1
+    Original: Plus_One
+    Name: Plus One
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 215
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      bonus bAllStats,5; // Tier bonus
+  - Id: 687642
+    AegisName: Plus_One_S2
+    Original: Plus_One
+    Name: Plus One
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 215
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR

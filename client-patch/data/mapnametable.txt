@@ -1817,4 +1817,5 @@ a6_splash.rsw#The Splash#
 a6_back.rsw#The Backwater#
 a6_last.rsw#The Last Second#
 a6_quay.rsw#Clear the Quay#
+a6_street.rsw#Lantern Rise#
 // --- End of custom maps ---

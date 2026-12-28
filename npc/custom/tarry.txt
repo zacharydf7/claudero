@@ -17,18 +17,22 @@ a6_tarry	mapflag	loadevent
 
 // F_SecondDo <kind>, <map>, <x>, <y>, <cells>, <percent>, <effect>, <marker>{, <to x>, <to y>{, <runner>}}: what a
 // townsperson does with a second more, in the attached player's name, on any map. <percent> is of the Max HP of each
-// monster it hits (F_SecondHit). <marker>: three hidden NPCs, <marker>0 to 2, that show where it goes. Kinds 3 and 8 go
-// from the point to <to>, and <runner> is an NPC that runs along. It takes up to 6 seconds, and ends early if the
-// player leaves the map.
+// monster it hits (F_SecondHit). <marker>: three hidden NPCs, <marker>0 to 2, that show where it goes, those of the
+// calling script's instance if it's in one. Kinds 3 and 8 go from the point to <to>, and <runner> is an NPC that runs
+// along. It takes up to 6 seconds, and ends early if the player leaves the map.
 function	script	F_SecondDo	{
 	.@map$ = getarg(1);
 	.@x = getarg(2);
 	.@y = getarg(3);
 	.@far = getarg(4);
 	.@hurt = getarg(5);
-	.@mark$ = getarg(7);
-	movenpc .@mark$ + 0, .@x, .@y;
-	specialeffect getarg(6), AREA, .@mark$ + 0;
+	for (.@k = 0; .@k < 3; .@k++) {
+		.@mark$[.@k] = getarg(7) + .@k;
+		if (instance_id())
+			.@mark$[.@k] = instance_npcname(.@mark$[.@k]);
+	}
+	movenpc .@mark$[0], .@x, .@y;
+	specialeffect getarg(6), AREA, .@mark$[0];
 	switch (getarg(0)) {
 	case 1:		// everything around comes to that point, and stops there
 		.@n = getareaunits(BL_MOB, .@map$, .@x - .@far, .@y - .@far, .@x + .@far, .@y + .@far, .@gids);
@@ -50,8 +54,8 @@ function	script	F_SecondDo	{
 		for (.@s = 0; .@s <= .@len; .@s += 3) {
 			.@px = .@x + .@dx * .@s / .@len;
 			.@py = .@y + .@dy * .@s / .@len;
-			movenpc .@mark$ + .@s / 3 % 3, .@px, .@py;
-			specialeffect getarg(6), AREA, .@mark$ + .@s / 3 % 3;
+			movenpc .@mark$[.@s / 3 % 3], .@px, .@py;
+			specialeffect getarg(6), AREA, .@mark$[.@s / 3 % 3];
 			if (.@run$ != "")
 				movenpc .@run$, .@px, .@py, 6;
 			.@n = getareaunits(BL_MOB, .@map$, .@px - .@far, .@py - .@far, .@px + .@far, .@py + .@far, .@gids);
@@ -94,8 +98,8 @@ function	script	F_SecondDo	{
 				.@py = .@mob[UMOB_Y];
 				break;
 			}
-			movenpc .@mark$ + .@k % 3, .@px, .@py;
-			specialeffect getarg(6), AREA, .@mark$ + .@k % 3;
+			movenpc .@mark$[.@k % 3], .@px, .@py;
+			specialeffect getarg(6), AREA, .@mark$[.@k % 3];
 			callfunc "F_SecondHits", .@map$, .@px, .@py, 3, .@hurt;
 			sleep2 350;
 			if (strcharinfo(3) != .@map$)
@@ -166,14 +170,14 @@ function	script	F_SecondHits	{
 }
 
 // F_SecondHit <monster>, <percent>: takes that much of a living monster's Max HP in the attached player's name, and
-// half of it from an elite. A boss only loses 1%, and its fight can tell from $@SecondOn and $@SecondAt that something
-// got it. Returns whether it can be moved around, which a boss can't.
+// half of it from an elite. A boss only loses 1%, and the Grand Finale's fight can tell from $@SecondOn and $@SecondAt
+// that something got it. Returns whether it can be moved around, which a boss can't.
 function	script	F_SecondHit	{
 	if (!callfunc("F_Alive", getarg(0)))
 		return false;
 	getunitdata getarg(0), .@mob;
 	.@boss = getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE) & MD_STATUSIMMUNE;
-	if (.@boss) {
+	if (.@mob[UMOB_MOBID] == getvariableofnpc(.Mob, "FinaleFight")) {
 		$@SecondOn = getarg(0);
 		$@SecondAt = gettimetick(2);
 	}

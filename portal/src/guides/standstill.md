@@ -250,6 +250,13 @@ It always drops a Stray Second. Liv gives you 3 Standstill Tempering Stones for 
 
 **Every time it falls, one second passes in Tarry,** for everybody. The slate on Selvage's pier keeps count.
 
+## Everyone in Their Places
+
+A Memory Instance for one player or a party, from level 215, once you've finished **What Were They Doing?**. Torhild opens it,
+in the west of Selvage. Creatures come down a street in Tarry toward the lanterns on the quay, and you decide where the
+townspeople stand to hold them back. Nothing moves before you say so. The [Relics guide](/guide/relics) explains how it works, and
+[the walkthrough](/wiki/places) has a setup you can copy.
+
 ## What it's good for
 
 - **Standstill Tempering Stones** from any of its creatures, for refining past +10 and for [re-forging gear into the
@@ -265,6 +272,7 @@ It always drops a Stray Second. Liv gives you 3 Standstill Tempering Stones for 
   two for Shinkiros and Shiranuis. Each makes another of the class's skills worth building on. Hold off on Dragonic
   Breath for three seconds, say, and the next one comes out three times. Most of the Standstill's creatures carry one,
   and the [Uniques page](/uniques) lists them all.
+- **Plus One,** an accessory for any class, from Everyone in Their Places. Its relics buy it too.
 - **Five more from the bosses,** one each, for any class, except that a Night Watch can't use the shield. They aren't
   sold anywhere.
 

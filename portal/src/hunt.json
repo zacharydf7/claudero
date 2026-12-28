@@ -53123,6 +53123,29 @@
    ]
   },
   {
+   "id": 61764,
+   "name": "Plus One",
+   "kind": "unique",
+   "tier": 7,
+   "monsters": [
+    {
+     "name": "The Latecomer",
+     "level": 224,
+     "chance": 2.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a6_street",
+       "name": "Everyone in Their Places",
+       "act": 6,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

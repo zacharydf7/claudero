@@ -1,0 +1,1016 @@
+//===== Everyone in Their Places =============================
+//= A Memory Instance (memory_instances.txt, #308) for the Standstill, on Lantern Rise (a6_street), the street that
+//= comes down to Tarry's quay. Creatures come down it in three waves, always the same way (.WayX), and each one that
+//= gets to the quay puts out a lantern there. The players put the town's people on chalk circles along the street,
+//= where they do what they do in Tarry (F_SecondDo, tarry.txt) to whatever comes past. Nothing moves until somebody
+//= tells Liv to let time go, and when all the lanterns are out, that wave starts over with everything as it was. Then
+//= comes the Latecomer, who plays musical chairs with them on the green.
+//= 'Part is what's going on: 0 time stands still, 1 a wave, 2 the Latecomer is on his way, 3 the fight, 4 all over.
+//= 'Wave counts the waves that are over. People count from 0 (.Who$): 'Along whether they're in this run, 'Spot the
+//= circle each is on (1 to 17, 0 for none), and 'By the account carrying them. 'On is who's on a circle, their number
+//= plus 1.
+//============================================================
+
+a6_street	mapflag	loadevent
+a6_street	mapflag	noteleport
+a6_street	mapflag	nomemo
+a6_street	mapflag	nosave	SavePoint
+a6_street	mapflag	nobranch
+
+// OnPCLoadMapEvent doesn't run in an instance's own scripts, so this one passes it on.
+-	script	StreetLoad	-1,{
+	end;
+
+OnPCLoadMapEvent:
+	.@run = instance_id(IM_PARTY);
+	if (strcharinfo(3) == instance_mapname("a6_street", .@run))
+		doevent instance_npcname("LanternRise", .@run) + "::OnMarks";
+	end;
+}
+
+a6_street,1,1,0	script	LanternRise	-1,{
+	end;
+
+OnInit:
+	// The people: their names, their numbers in Tarry ($@TownNpc$), how far they reach here, and what they do. The
+	// first four are there from the start. Three more come out after each of the first two waves, for the players to
+	// choose two.
+	setarray .Who$, "Cook#pl0", "Juggler#pl1", "Dog#pl2", "Crane Hand#pl3", "Net-caster#pl4", "The Dancers#pl5",
+		"Painter#pl6", "The Band#pl7", "Laundress#pl8", "Rocket Seller#pl9";
+	setarray .Town, 4, 7, 3, 2, 1, 11, 12, 9, 13, 8;
+	setarray .Far, 3, 9, 4, 5, 8, 7, 6, 9, 3, 12;
+	setarray .Can$, "The soup goes along the line, and takes #% of the HP of everything on it.",
+		"Five torches come down on what's near, and each takes #% of its HP.",
+		"The dog runs along the line, and drags up to 12 creatures back up the street with him.",
+		"The crate comes down, and takes #% of the HP of everything around it.",
+		"The net pulls everything near it to one spot, and holds it there for 4 seconds.",
+		"The ring goes around, throws everything near it out to the edge, and takes #% of its HP.",
+		"Whatever the paint gets on takes #% more damage for 10 seconds.",
+		"They play one chord, and everything near them stops for 5 seconds.",
+		"The sheets blow along the line, and everything on it stops for 4 seconds.",
+		"Eight rockets come down, far around, and each takes #% of the HP of what it hits.";
+	// The chalk circles, and the end of the line for whatever goes along one from there
+	setarray .CircleX[1], 104, 86, 64, 40, 58, 76, 98, 121, 115, 98, 78, 66, 62, 54, 50, 54, 62;
+	setarray .CircleY[1], 105, 112, 107, 91, 77, 83, 79, 73, 62, 55, 47, 50, 57, 57, 50, 43, 43;
+	setarray .LineX[1], 124, 106, 86, 44, 40, 56, 78, 103, 117, 118, 100, 86, 82, 74, 70, 74, 82;
+	setarray .LineY[1], 110, 109, 110, 110, 83, 80, 80, 81, 79, 54, 52, 51, 52, 51, 51, 50, 50;
+	// The way down, from the hill gate to the quay, in legs of 10 steps at most (F_WalkTo). The last three are the way
+	// from the mill gate, which comes into it at .MillJoins.
+	setarray .WayX, 138, 128, 118, 108, 98, 88, 78, 68, 58, 50, 44, 42, 42, 45, 54, 64, 74, 84, 94, 104, 112, 117, 117,
+		116, 112, 102, 92, 82, 72, 64, 54, 44, 138, 128, 119;
+	setarray .WayY, 112, 111, 110, 109, 108, 109, 110, 110, 109, 108, 105, 97, 89, 82, 80, 79, 79, 80, 81, 82, 81, 76,
+		68, 60, 53, 52, 51, 51, 51, 51, 51, 51, 83, 83, 81;
+	.Quay = 31;
+	.Leg = 12;			// a creature can't walk further than this in one go
+	.Lost = 8;			// seconds in one spot before it is put back on the way (nothing stops it for so long)
+	.Mill = 32;
+	.MillJoins = 21;
+	// The waves: who comes, how many of them, how many seconds after the group before, and 1 for the mill gate
+	setarray .Foe0, 31872, 31866, 31873, 31872, 31868, 31866, 31873;
+	setarray .Many0, 5, 4, 4, 6, 3, 5, 4;
+	setarray .After0, 0, 9, 9, 9, 9, 9, 9;
+	setarray .Gate0, 0, 0, 0, 0, 0, 0, 0;
+	setarray .Foe1, 31878, 31879, 31876, 31881, 31875, 31878, 31882, 31879, 31880, 31876;
+	setarray .Many1, 5, 4, 1, 4, 2, 5, 1, 4, 3, 1;
+	setarray .After1, 0, 9, 9, 6, 9, 6, 9, 6, 9, 9;
+	setarray .Gate1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+	setarray .Foe2, 31884, 31890, 31898, 31899, 31885, 31875, 31887, 31886, 31891, 31900, 31898, 31901;
+	setarray .Many2, 5, 4, 4, 2, 3, 2, 5, 1, 3, 2, 4, 1;
+	setarray .After2, 0, 8, 8, 8, 8, 6, 8, 8, 6, 8, 8, 8;
+	setarray .Gate2, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1;
+	setarray .Heavy, 31876, 31882, 31886, 31901;	// one is enough for somebody to go, and puts out two lanterns
+	.Shusher = 31875;
+	.Shush = 6;
+	.Hushed = 5;
+	.Lanterns = 10;
+	.Pace = 220;		// all of them walk at the same speed, in milliseconds a cell: 75 seconds for the whole way
+	setarray .Tough, 200, 250, 300;	// their HP and EXP in each wave, in percent of what they are on their own maps
+	.Enough = 3;		// somebody goes when this many are near them
+	.Rest = 12;			// how long until they go again, and while the Latecomer is there
+	.LateRest = 24;
+	.Near = 10;			// whoever is this close goes right after them, with .Link percent more for each one in a row
+	.Link = 15;
+	.SpareIn = 15;		// percent of what falls leaves a Spare Second, up to .Spares in all
+	.Spares = 10;
+	// The Latecomer
+	.Late = 31907;
+	.GreenX = 58;
+	.GreenY = 50;
+	.From = 23;			// where on the way he comes from
+	setarray .ChairX, 64, 61, 55, 52, 55, 61;
+	setarray .ChairY, 50, 55, 55, 50, 45, 45;
+	.Fight = 8;			// seconds he fights before the music starts
+	.Left = 35;
+	.Out = 8;
+	end;
+
+OnInstanceInit:
+	'Map$ = instance_mapname("a6_street");
+	'Me$ = instance_npcname("LanternRise");
+	for (.@i = 0; .@i < getarraysize(.Who$); .@i++) {
+		'Name$[.@i] = instance_npcname(.Who$[.@i]);
+		'Along[.@i] = .@i < 4;
+	}
+	for (.@i = 4; .@i < 10; .@i++)
+		disablenpc 'Name$[.@i];
+	for (.@i = 0; .@i < 6; .@i++)
+		disablenpc instance_npcname("Chair#plchair" + .@i);
+	disablenpc instance_npcname("The Latecomer#pl");
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!getmapusers('Map$))
+		end;	// It all waits for whoever died to come back.
+	switch ('Part) {
+	case 0: callsub S_Carried; break;
+	case 1: callsub S_Wave; break;
+	case 2: callsub S_Coming; break;
+	case 3: callsub S_Fight; break;
+	}
+	end;
+
+// OnMarks: the attached player has just come onto the map (StreetLoad).
+OnMarks:
+	callsub S_Marks;
+	end;
+
+// S_Marks: the attached player's minimap: while time stands still, the free circles, whoever hasn't got one, and Liv.
+S_Marks:
+	for (.@i = 1; .@i <= 17; .@i++)
+		viewpoint !'Part && !'On[.@i] ? 1 : 2, .CircleX[.@i], .CircleY[.@i], .@i, 0xFFE070;
+	viewpoint !'Part && callsub(S_Waiting) ? 1 : 2, 60, 39, 20, 0x66CCFF;
+	viewpoint !'Part ? 1 : 2, 58, 47, 21, 0x99DD77;
+	viewpoint 2, 0, 0, 22, 0;
+	return;
+
+// S_Waiting: how many of the people in this run stand in the row, without a circle.
+S_Waiting:
+	for (.@i = 0; .@i < 10; .@i++)
+		.@n += 'Along[.@i] && !'Spot[.@i];
+	return .@n;
+
+S_Remark:
+	.@n = getmapunits(BL_PC, 'Map$, .@aids);
+	for (.@k = 0; .@k < .@n; .@k++) {
+		if (attachrid(.@aids[.@k]))
+			callsub S_Marks;
+	}
+	if (.@n)
+		detachrid;
+	return;
+
+// S_Say "<text>"{, <color>}
+S_Say:
+	mapannounce 'Map$, getarg(0), bc_map, getarg(1, 0xFFE070);
+	return;
+
+//----- While time stands still: who stands where -----
+// S_Carried: whoever's carried by somebody who has left goes back to the row.
+S_Carried:
+	for (.@i = 0; .@i < 10; .@i++) {
+		if (!'By[.@i])
+			continue;
+		if (attachrid('By[.@i])) {
+			.@here = strcharinfo(3) == 'Map$ && @plhas == .@i + 1;
+			detachrid;
+			if (.@here)
+				continue;
+		}
+		callsub S_Place, .@i, 0;
+		.@back = true;
+	}
+	if (.@back)
+		callsub S_Remark;
+	return;
+
+// S_Place <who>, <circle>: they stand there now, or back in the row for 0.
+S_Place:
+	.@i = getarg(0);
+	.@c = getarg(1);
+	'By[.@i] = 0;
+	'Spot[.@i] = .@c;
+	if (.@c) {
+		'On[.@c] = .@i + 1;
+		disablenpc instance_npcname("Chalk Circle#pc" + .@c);
+		movenpc 'Name$[.@i], .CircleX[.@c], .CircleY[.@c];
+	} else
+		movenpc 'Name$[.@i], 47 + 3 * .@i, 39;
+	enablenpc 'Name$[.@i];
+	return;
+
+// OnTake: the attached player picks up @plwho, or gives them a Spare Second while something's coming.
+OnTake:
+	.@i = @plwho;
+	.@name$ = strnpcinfo(1, getnpcid(0, 'Name$[.@i]));
+	if ('Part == 4)
+		end;
+	if ('Part) {
+		if (!'Spot[.@i])
+			dispbottom .@name$ + ": not on a circle, so there's nothing to finish. Put them on one before the next " +
+				"wave.", 0xCCCCCC;
+		else if ('Asked[.@i])
+			dispbottom .@name$ + ": they already have one.", 0xCCCCCC;
+		else if (!'Spare)
+			dispbottom "None of you has a Spare Second. The creatures here sometimes leave one.", 0xCCCCCC;
+		else {
+			'Spare--;
+			'Asked[.@i] = 1;
+			dispbottom .@name$ + ": you give them a Spare Second. (" + 'Spare + " left.)", 0xFFE070;
+		}
+		end;
+	}
+	.@has = @plhas;
+	if (.@has) {
+		if ('By[.@has - 1] != getcharid(3))
+			.@has = 0;		// somebody they carried in another run
+	}
+	.@c = 'Spot[.@i];
+	if (.@has && !.@c) {
+		dispbottom "You're already carrying somebody (" + strnpcinfo(1, getnpcid(0, 'Name$[.@has - 1])) +
+			"). Put them on a circle first.", 0xCCCCCC;
+		end;
+	}
+	'Spot[.@i] = 0;
+	'By[.@i] = getcharid(3);
+	@plhas = .@i + 1;
+	disablenpc 'Name$[.@i];
+	if (.@c) {
+		'On[.@c] = 0;
+		if (.@has)
+			callsub S_Place, .@has - 1, .@c;
+		else
+			enablenpc instance_npcname("Chalk Circle#pc" + .@c);
+	}
+	dispbottom .@name$ + ": you pick them up. Click a chalk circle to put them there. ("
+		+ callsub(S_Can, .@i) + ")", 0x66CCFF;
+	detachrid;
+	callsub S_Remark;
+	end;
+
+// OnPut: the attached player puts whoever they carry on circle @plwhere.
+OnPut:
+	.@c = @plwhere;
+	.@i = @plhas - 1;
+	if ('Part || .@i < 0 || 'On[.@c])
+		end;
+	if ('By[.@i] != getcharid(3))
+		end;
+	@plhas = 0;
+	callsub S_Place, .@i, .@c;
+	detachrid;
+	callsub S_Show, .@i;
+	callsub S_Remark;
+	end;
+
+// S_Can <who>: what they do, in words.
+S_Can:
+	return replacestr(.Can$[getarg(0)], "#", "" + $@TownHurt[.Town[getarg(0)]]);
+
+// S_Show <who>: sparkles where what they do goes: along their line, or around the edge of it.
+S_Show:
+	.@i = getarg(0);
+	.@c = 'Spot[.@i];
+	.@kind = $@TownKind[.Town[.@i]];
+	setarray .@dx, 1, 1, 0, -1, -1, -1, 0, 1;
+	setarray .@dy, 0, 1, 1, 1, 0, -1, -1, -1;
+	for (.@k = 0; .@k < 8; .@k++) {
+		if (.@kind == 3 || .@kind == 8) {
+			.@x = .CircleX[.@c] + (.LineX[.@c] - .CircleX[.@c]) * .@k / 7;
+			.@y = .CircleY[.@c] + (.LineY[.@c] - .CircleY[.@c]) * .@k / 7;
+		} else {
+			.@x = .CircleX[.@c] + .@dx[.@k] * .Far[.@i];
+			.@y = .CircleY[.@c] + .@dy[.@k] * .Far[.@i];
+		}
+		movenpc instance_npcname("#plshow" + .@k), .@x, .@y;
+		specialeffect EF_HEALSP, AREA, instance_npcname("#plshow" + .@k);
+	}
+	return;
+
+// OnGo: somebody has told Liv to let time go.
+OnGo:
+	if ('Part)
+		end;
+	for (.@i = 0; .@i < 10; .@i++) {
+		if ('By[.@i])
+			callsub S_Place, .@i, 0;
+		'Ready[.@i] = 'Next[.@i] = 'Asked[.@i] = 0;
+	}
+	for (.@i = 1; .@i <= 17; .@i++)
+		disablenpc instance_npcname("Chalk Circle#pc" + .@i);
+	detachrid;
+	if ('Wave == 3) {
+		'Part = 2;
+		monster 'Map$, .WayX[.From], .WayY[.From], "--ja--", .Late, 1;
+		'Boss = $@mobid[0];
+		callfunc "F_MemBossHp", 'Boss, 'Map$;
+		'Way = .From + 1;
+		callsub S_Stroll;
+		callsub S_Say, "Somebody's coming around the last corner, with his hat on crooked. He's very late.", 0xFFB366;
+		callsub S_Remark;
+		end;
+	}
+	'Part = 1;
+	'Lit = .Lanterns;
+	'Group = 'Foes = 'Clock = 'NextAt = 0;
+	'Players = max(1, min(4, getmapusers('Map$)));
+	'Groups = getarraysize(getd(".Foe" + 'Wave));
+	callsub S_Say, "One... (Wave " + ('Wave + 1) + " of 3. Keep them away from the " + .Lanterns
+		+ " lanterns on the quay!)";
+	callsub S_Remark;
+	end;
+
+//----- A wave -----
+// S_Come: the next group comes through its gate, half as many again for each player after the first.
+S_Come:
+	.@w$ = 'Wave + "[" + 'Group + "]";
+	.@id = getd(".Foe" + .@w$);
+	.@n = (getd(".Many" + .@w$) * (1 + 'Players) + 1) / 2;
+	.@at = getd(".Gate" + .@w$) ? .Mill : 0;
+	'Group++;
+	if ('Group < 'Groups)
+		'NextAt += getd(".After" + 'Wave + "[" + 'Group + "]");
+	areamonster 'Map$, .WayX[.@at] - 3, .WayY[.@at] - 2, .WayX[.@at], .WayY[.@at] + 2, "--ja--", .@id, .@n;
+	copyarray .@gids, $@mobid, .@n;
+	// They only fight whoever hits them.
+	.@mode = getmonsterinfo(.@id, MOB_MODE) & ~(MD_AGGRESSIVE | MD_ASSIST | MD_CASTSENSORIDLE | MD_CASTSENSORCHASE |
+		MD_LOOTER) | MD_NORANDOMWALK;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		setunitdata .@gids[.@i], UMOB_MODE, .@mode;
+		setunitdata .@gids[.@i], UMOB_SPEED, .Pace;
+		setunitdata .@gids[.@i], UMOB_MAXHP, getmonsterinfo(.@id, MOB_MAXHP) / 100 * .Tough['Wave];
+		setunitdata .@gids[.@i], UMOB_HP, getmonsterinfo(.@id, MOB_MAXHP) / 100 * .Tough['Wave];
+		setunitdata .@gids[.@i], UMOB_EXPRATE, .Tough['Wave];
+		'Foe['Foes] = .@gids[.@i];
+		'Kind['Foes] = .@id;
+		'At['Foes] = .@at + 1;
+		'FoeX['Foes] = 'FoeY['Foes] = 0;
+		'Foes++;
+	}
+	return;
+
+S_Wave:
+	freeloop(1);
+	.@now = gettimetick(2);
+	if ('Group < 'Groups && 'Clock >= 'NextAt)
+		callsub S_Come;
+	'Clock++;
+	.@far = -1;
+	for (.@i = 0; .@i < 'Foes; .@i++) {
+		.@g = 'Foe[.@i];
+		if (!.@g)
+			continue;
+		if (!callfunc("F_Alive", .@g)) {
+			'Foe[.@i] = 0;
+			if ('Spare < .Spares && rand(100) < .SpareIn)
+				.@found++;
+			continue;
+		}
+		getunitdata .@g, .@mob;
+		.@x = .@mob[UMOB_X];
+		.@y = .@mob[UMOB_Y];
+		.@big = inarray(.Heavy, 'Kind[.@i]) >= 0;
+		if (distance(.@x, .@y, .WayX[.Quay], .WayY[.Quay]) <= 3) {
+			removemonster .@g;
+			'Foe[.@i] = 0;
+			callsub S_Douse, 1 + .@big;
+			if ('Part != 1)
+				return;
+			continue;
+		}
+		.@fx[.@n] = .@x;
+		.@fy[.@n] = .@y;
+		.@fbig[.@n] = .@big;
+		.@n++;
+		.@along = 'At[.@i] < .Mill ? 'At[.@i] : .MillJoins - 3 + 'At[.@i] - .Mill;
+		if (.@along > .@far) {
+			.@far = .@along;
+			'FarX = .@x;
+			'FarY = .@y;
+		}
+		if ('Kind[.@i] == .Shusher && 'Clock % 4 == 0)
+			callsub S_Hush, .@g, .@x, .@y, .@now;
+		if (.@mob[UMOB_TARGETID])
+			continue;	// somebody has hit it
+		callsub S_Walk, .@i, .@x, .@y;
+	}
+	if (.@found) {
+		'Spare = min(.Spares, 'Spare + .@found);
+		.@n2 = getmapunits(BL_PC, 'Map$, .@aids);
+		for (.@i = 0; .@i < .@n2; .@i++) {
+			attachrid .@aids[.@i];
+			dispbottom "A Spare Second! You have " + 'Spare + " between you. Click somebody on a circle to use one.",
+				0xFFE070;
+			detachrid;
+		}
+	}
+	if (!.@n && 'Group == 'Groups) {
+		callsub S_Held;
+		return;
+	}
+	if ('Clock % 3 == 0)
+		callsub S_Farthest, .@n;
+	for (.@p = 0; .@n && .@p < 10; .@p++) {
+		if ('Spot[.@p])
+			callsub S_Turn, .@p, .@now, .@n, .@fx, .@fy, .@fbig;
+	}
+	return;
+
+// S_Walk <foe>, <x>, <y>: on it goes, once it's near where it was going or stands still.
+S_Walk:
+	.@i = getarg(0);
+	.@at = 'At[.@i];
+	if (getarg(1) != 'FoeX[.@i] || getarg(2) != 'FoeY[.@i])
+		'Stood[.@i] = 0;
+	else
+		'Stood[.@i]++;
+	'FoeX[.@i] = getarg(1);
+	'FoeY[.@i] = getarg(2);
+	.@far = distance(getarg(1), getarg(2), .WayX[.@at], .WayY[.@at]);
+	if (.@far > 3 && !'Stood[.@i])
+		return;
+	if (.@far <= 3)
+		.@at = .@at == getarraysize(.WayX) - 1 ? .MillJoins : .@at + 1;
+	else if (.@far > .Leg) {
+		// The dog, or whoever it was after, has taken it too far away. It goes on from the nearest point of the way.
+		.@far = 1000;
+		for (.@k = 1; .@k < getarraysize(.WayX); .@k++) {
+			if (distance(getarg(1), getarg(2), .WayX[.@k], .WayY[.@k]) < .@far) {
+				.@far = distance(getarg(1), getarg(2), .WayX[.@k], .WayY[.@k]);
+				.@at = .@k;
+			}
+		}
+	}
+	'At[.@i] = .@at;
+	if (.@far > .Leg || 'Stood[.@i] >= .Lost) {
+		unitwarp 'Foe[.@i], 'Map$, .WayX[.@at], .WayY[.@at];
+		return;
+	}
+	callfunc "F_WalkTo", 'Foe[.@i], .WayX[.@at], .WayY[.@at];
+	return;
+
+// S_Hush <monster>, <x>, <y>, <now>: a Shusher keeps everybody near it from going.
+S_Hush:
+	for (.@p = 0; .@p < 10; .@p++) {
+		.@c = 'Spot[.@p];
+		if (!.@c)
+			continue;
+		if (distance(getarg(1), getarg(2), .CircleX[.@c], .CircleY[.@c]) > .Shush)
+			continue;
+		.@until = getarg(3) + .Hushed;
+		if ('Ready[.@p] < .@until)
+			'Ready[.@p] = .@until;
+		.@shh = true;
+	}
+	if (.@shh)
+		unittalk getarg(0), "Shusher : Shhh. (Nobody near it goes.)";
+	return;
+
+// S_Douse <how many>: something has got to the quay.
+S_Douse:
+	for (.@i = 0; .@i < getarg(0) && 'Lit; .@i++) {
+		'Lit--;
+		disablenpc instance_npcname("Lantern#ql" + 'Lit);
+	}
+	if ('Lit) {
+		callsub S_Say, "A lantern goes out on the quay! (" + 'Lit + " of " + .Lanterns + " left)", 0xFFB366;
+		return;
+	}
+	callsub S_Stop;
+	callsub S_Say, "The last lantern goes out. Liv puts the second back. (Wave " + ('Wave + 1)
+		+ " starts over when you're ready. Everybody's where you put them.)", 0xFF7755;
+	return;
+
+// S_Held: nothing's left of the wave.
+S_Held:
+	.@left = 'Lit;
+	'Wave++;
+	callsub S_Stop;
+	if ('Wave < 3) {
+		'Pick += 2;
+		for (.@i = 3 * 'Wave + 1; .@i < 3 * 'Wave + 4; .@i++)
+			enablenpc 'Name$[.@i];
+	}
+	callsub S_Say, "...and stop. That was all of them, with " + .@left + " of " + .Lanterns + " lanterns left. "
+		+ ('Wave < 3 ? "Three more people have come out. You can choose two." :
+		"There's one guest still to come."), 0x99DD77;
+	return;
+
+// S_Stop: time stands still again, with every lantern lit.
+S_Stop:
+	'Part = 0;
+	for (.@i = 0; .@i < 'Foes; .@i++) {
+		if (unitexists('Foe[.@i]))
+			removemonster 'Foe[.@i];
+	}
+	'Foes = 0;
+	for (.@i = 0; .@i < .Lanterns; .@i++)
+		enablenpc instance_npcname("Lantern#ql" + .@i);
+	for (.@i = 1; .@i <= 17; .@i++) {
+		if (!'On[.@i])
+			enablenpc instance_npcname("Chalk Circle#pc" + .@i);
+	}
+	callsub S_Remark;
+	return;
+
+// S_Farthest <how many>: where the one closest to the quay is, on every player's minimap, and how many there are.
+S_Farthest:
+	.@n = getmapunits(BL_PC, 'Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		viewpoint getarg(0) ? 1 : 2, 'FarX, 'FarY, 22, 0xFF5544;
+		showscript "Lanterns: " + 'Lit + ", creatures: " + getarg(0) + ", groups to come: " + ('Groups - 'Group),
+			getcharid(3), SELF;
+		detachrid;
+	}
+	return;
+
+//----- What the people do -----
+// S_Turn <who>, <now>, <how many>, <x array>, <y array>, <big array>: whether it's time for them to go, with that many
+// creatures on the street.
+S_Turn:
+	.@p = getarg(0);
+	.@c = 'Spot[.@p];
+	.@asked = 'Asked[.@p];
+	if (getarg(1) < 'Ready[.@p] && !.@asked)
+		return;
+	copyarray .@fx, getarg(3), getarg(2);
+	copyarray .@fy, getarg(4), getarg(2);
+	copyarray .@fbig, getarg(5), getarg(2);
+	.@kind = $@TownKind[.Town[.@p]];
+	.@line = .@kind == 3 || .@kind == 8;
+	.@ax = .CircleX[.@c];
+	.@ay = .CircleY[.@c];
+	.@bx = .@line ? .LineX[.@c] : .@ax;
+	.@by = .@line ? .LineY[.@c] : .@ay;
+	.@x0 = min(.@ax, .@bx) - .Far[.@p];
+	.@x1 = max(.@ax, .@bx) + .Far[.@p];
+	.@y0 = min(.@ay, .@by) - .Far[.@p];
+	.@y1 = max(.@ay, .@by) + .Far[.@p];
+	for (.@i = 0; .@i < getarg(2); .@i++) {
+		if (.@fx[.@i] >= .@x0 && .@fx[.@i] <= .@x1 && .@fy[.@i] >= .@y0 && .@fy[.@i] <= .@y1)
+			.@near += .@fbig[.@i] ? .Enough : 1;
+	}
+	.@link = 'Next[.@p];
+	'Next[.@p] = 0;
+	if (.@near >= .Enough || (.@near && (.@link || .@asked))) {
+		callsub S_Goes, .@p, .@link, getarg(1);
+		return;
+	}
+	if (.@asked) {
+		'Asked[.@p] = 0;
+		'Spare++;
+		callsub S_Say, strnpcinfo(1, getnpcid(0, 'Name$[.@p])) +
+			": nothing near to use it on, so you get the Spare Second back.", 0xCCCCCC;
+	}
+	return;
+
+// S_Goes <who>, <links before them>, <now>: they go, in the name of somebody on the map, and whoever is nearest goes
+// right after them if they can.
+S_Goes:
+	.@p = getarg(0);
+	.@aid = callfunc("F_Living", 'Map$, 80, 78, 80);
+	if (!.@aid)
+		return;
+	'Ready[.@p] = getarg(2) + ('Part == 1 ? .Rest : .LateRest);
+	'Asked[.@p] = 0;
+	'Chain[.@p] = getarg(1);
+	'For = .@aid;
+	donpcevent 'Name$[.@p] + "::OnGo";
+	.@c = 'Spot[.@p];
+	.@best = .Near + 1;
+	for (.@i = 0; .@i < 10; .@i++) {
+		.@d = 'Spot[.@i];
+		if (!.@d || .@i == .@p || getarg(2) < 'Ready[.@i])
+			continue;
+		.@far = distance(.CircleX[.@c], .CircleY[.@c], .CircleX[.@d], .CircleY[.@d]);
+		if (.@far < .@best) {
+			.@best = .@far;
+			.@next = .@i;
+		}
+	}
+	if (.@best <= .Near)
+		'Next[.@next] = getarg(1) + 1;
+	return;
+
+//----- The Latecomer -----
+// S_Stroll: he walks, and pays no attention to anybody.
+S_Stroll:
+	unitstopattack 'Boss;
+	setunitdata 'Boss, UMOB_MODE, getmonsterinfo(.Late, MOB_MODE) & ~(MD_CANATTACK | MD_AGGRESSIVE | MD_ASSIST |
+		MD_CASTSENSORIDLE | MD_CASTSENSORCHASE);
+	return;
+
+S_Coming:
+	if ('MemDone) {	// F_MemClear: he never got here
+		callsub S_Won;
+		return;
+	}
+	getunitdata 'Boss, .@mob;
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .GreenX, .GreenY) <= 4) {
+		'Part = 3;
+		'Beat = 0;
+		setunitdata 'Boss, UMOB_MODE, getmonsterinfo(.Late, MOB_MODE);
+		callsub S_Say, "The Latecomer : Don't get up. ...Actually, one of you, do.", 0xFFB366;
+		return;
+	}
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .WayX['Way], .WayY['Way]) <= 3)
+		'Way = min('Way + 1, .Quay - 1);
+	else if (.@mob[UMOB_X] != 'BossX || .@mob[UMOB_Y] != 'BossY) {
+		'BossX = .@mob[UMOB_X];
+		'BossY = .@mob[UMOB_Y];
+		return;
+	}
+	callfunc "F_WalkTo", 'Boss, .WayX['Way], .WayY['Way];
+	return;
+
+S_Fight:
+	if ('MemDone) {	// F_MemClear
+		callsub S_Won;
+		return;
+	}
+	freeloop(1);
+	getunitdata 'Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0 || !callfunc("F_Living", 'Map$, 80, 78, 80))
+		return;
+	.@now = gettimetick(2);
+	.@part = .@mob[UMOB_HP] / (.@mob[UMOB_MAXHP] / 100);
+	.@stage = (.@part < 66) + (.@part < 33);
+	setarray .@bx, .@mob[UMOB_X];
+	setarray .@by, .@mob[UMOB_Y];
+	setarray .@big, 1;
+	for (.@p = 0; .@p < 10; .@p++) {
+		if ('Spot[.@p])
+			callsub S_Turn, .@p, .@now, 1, .@bx, .@by, .@big;
+	}
+	if ('MemDone)
+		return;		// one of them got him
+	if ('OutTill) {
+		if (.@now < 'OutTill)
+			return;
+		'OutTill = 0;
+		setunitdata 'Boss, UMOB_DAMAGETAKEN, 100;
+		callsub S_Fights;
+	}
+	'Beat++;
+	if ('Beat < .Fight)
+		return;
+	if ('Beat == .Fight) {
+		callsub S_Stroll;
+		if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .GreenX, .GreenY) > 9)
+			unitwarp 'Boss, 'Map$, .GreenX, .GreenY;
+		callsub S_Chairs, .@stage;
+		'StopAt = .Fight + 5 + rand(3);
+		'Step = rand(6);
+		callsub S_Say, "The band strikes up, and everybody goes around. When it stops, be on a chair! (Chairs: " +
+			'Chairs + ", and he wants one too.)", 0xFFB366;
+		return;
+	}
+	if ('Beat == 'StopAt) {
+		callsub S_MusicStops;
+		return;
+	}
+	soundeffectall "se_ding1.wav", 0, 'Map$;
+	if ('Beat == 'StopAt - 3 && .@stage) {
+		callsub S_Chairs, .@stage;
+		callsub S_Say, "Somebody's moved the chairs!", 0xFFB366;
+	}
+	if ('Beat == 'StopAt - 2) {
+		// The nearest of them that's lit
+		.@best = 100;
+		for (.@k = 0; .@k < 6; .@k++) {
+			.@far = distance(.@mob[UMOB_X], .@mob[UMOB_Y], .ChairX[.@k], .ChairY[.@k]);
+			if ('Chair & 1 << .@k && .@far < .@best) {
+				.@best = .@far;
+				'His = .@k;
+			}
+		}
+		specialeffect EF_LOCKON, AREA, instance_npcname("Chair#plchair" + 'His);
+		callsub S_Say, "The Latecomer wants the chair with the red mark. Be on it when the music stops, and he'll " +
+			"have none!", 0xFFB366;
+	}
+	.@to = 'Beat >= 'StopAt - 2 ? 'His : ('Step + 'Beat) % 6;
+	callfunc "F_WalkTo", 'Boss, .ChairX[.@to], .ChairY[.@to];
+	return;
+
+// S_Fights: he's after somebody again.
+S_Fights:
+	setunitdata 'Boss, UMOB_MODE, getmonsterinfo(.Late, MOB_MODE);
+	.@near = callfunc("F_Living", 'Map$, .GreenX, .GreenY, 20);
+	if (.@near)
+		unitattack 'Boss, .@near;
+	return;
+
+// S_Chairs <stage>: puts out the chairs, on random spots of the six: one more than there are players, and none to spare
+// once he's below a third of his HP.
+S_Chairs:
+	'Chairs = max(1, min(4, getmapusers('Map$))) + (getarg(0) < 2);
+	'Chair = 0;
+	for (.@k = 0; .@k < 'Chairs; .@k++) {
+		do {
+			.@c = rand(6);
+		} while ('Chair & 1 << .@c);
+		'Chair |= 1 << .@c;
+	}
+	callsub S_ShowChairs;
+	return;
+
+S_ShowChairs:
+	for (.@k = 0; .@k < 6; .@k++) {
+		if ('Chair & 1 << .@k)
+			enablenpc instance_npcname("Chair#plchair" + .@k);
+		else
+			disablenpc instance_npcname("Chair#plchair" + .@k);
+	}
+	return;
+
+// S_MusicStops: one player to a chair. Whoever has none loses .Left percent of their HP. When it's the Latecomer, he
+// takes double damage for .Out seconds.
+S_MusicStops:
+	for (.@k = 0; .@k < 6; .@k++) {
+		if (!('Chair & 1 << .@k))
+			continue;
+		.@n = getareaunits(BL_PC, 'Map$, .ChairX[.@k] - 1, .ChairY[.@k] - 1, .ChairX[.@k] + 1, .ChairY[.@k] + 1,
+			.@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (isdead(.@aids[.@i]) || inarray(.@sits, .@aids[.@i]) >= 0)
+				continue;
+			.@sits[.@seated++] = .@aids[.@i];
+			if (.@k == 'His)
+				.@out = true;
+			break;
+		}
+	}
+	'Chair = 0;
+	callsub S_ShowChairs;
+	.@n = getmapunits(BL_PC, 'Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (inarray(.@sits, .@aids[.@i]) < 0)
+			callfunc "F_Struck", .@aids[.@i], .Left,
+				"The music stopped, and you weren't on a chair. (One player to a chair.)";
+	}
+	'Beat = 0;
+	if (!.@out) {
+		callsub S_Say, "The Latecomer sits down, and crosses his legs. He's very pleased with himself.", 0xFFB366;
+		callsub S_Fights;
+		return;
+	}
+	callfunc "F_BossHold", 'Boss;
+	setunitdata 'Boss, UMOB_DAMAGETAKEN, 200;
+	'OutTill = gettimetick(2) + .Out;
+	callsub S_Say, "The Latecomer has no chair! He takes double damage for " + .Out + " seconds.", 0x99DD77;
+	return;
+
+S_Won:
+	'Part = 4;
+	'Chair = 0;
+	callsub S_ShowChairs;
+	enablenpc instance_npcname("The Latecomer#pl");
+	callsub S_Say, "Liv : ...and everyone's in their places. Even him.", 0x99DD77;
+	callsub S_Remark;
+	return;
+}
+
+//----- The people -----
+a6_street,47,39,4	script	Cook#pl0	4_M_CHNCOOK,{
+	.@i = atoi(charat(strnpcinfo(2), 2));
+	if ('Along[.@i]) {
+		@plwho = .@i;
+		doevent 'Me$ + "::OnTake";
+		end;
+	}
+	// One of the three to choose from
+	mes "[" + strnpcinfo(1) + "]";
+	mes "^777777" + $@TownSee$[getvariableofnpc(.Town[.@i], "LanternRise")] + "^000000";
+	mes replacestr(getvariableofnpc(.Can$[.@i], "LanternRise"), "#",
+		"" + $@TownHurt[getvariableofnpc(.Town[.@i], "LanternRise")]);
+	if (!'Pick || 'Part) {
+		mes "^777777(You can't take anybody else along right now.)^000000";
+		close;
+	}
+	next;
+	if (select("Come along (" + 'Pick + " more):Not you") == 2)
+		close;
+	close2;
+	if (!'Pick || 'Part || 'Along[.@i])
+		end;
+	'Pick--;
+	'Along[.@i] = 1;
+	@plwho = .@i;
+	doevent 'Me$ + "::OnTake";
+	end;
+
+// OnGo: they go, in 'For's name (S_Goes). A timer on that player would wait while they talk to somebody.
+OnGo:
+	attachrid 'For;
+	.@i = atoi(charat(strnpcinfo(2), 2));
+	.@c = 'Spot[.@i];
+	.@t = getvariableofnpc(.Town[.@i], "LanternRise");
+	.@far = getvariableofnpc(.Far[.@i], "LanternRise");
+	.@x = getvariableofnpc(.CircleX[.@c], "LanternRise");
+	.@y = getvariableofnpc(.CircleY[.@c], "LanternRise");
+	.@kind = $@TownKind[.@t];
+	.@tox = .@kind == 4 ? $@TownToX[.@t] : getvariableofnpc(.LineX[.@c], "LanternRise");
+	.@toy = getvariableofnpc(.LineY[.@c], "LanternRise");
+	if ('Part == 3 && .@kind == 4)
+		.@tox = 1;	// the Latecomer is all there is to hit
+	.@hurt = $@TownHurt[.@t] * (100 + getvariableofnpc(.Link, "LanternRise") * 'Chain[.@i]) / 100;
+	npctalk $@TownSay$[.@t];
+	if ('Chain[.@i])
+		showscript "Chain: " + ('Chain[.@i] + 1), getnpcid(0);
+	callfunc "F_SecondDo", .@kind, 'Map$, .@x, .@y, .@far, .@hurt, $@TownShow[.@t], "#pl" + .@i + "_", .@tox, .@toy,
+		.@kind == 8 ? 'Name$[.@i] : "";
+	// Those that don't hurt anything still get in his way, and so does the Painter, whose percentage is the paint's.
+	if ('Part == 3 && (.@kind == 7 || !$@TownHurt[.@t]) && strcharinfo(3) == 'Map$)
+		callfunc "F_SecondHit", 'Boss, 1;
+	.@c = 'Spot[.@i];	// he may have been moved while he ran
+	if (.@kind == 8 && .@c)
+		movenpc 'Name$[.@i], getvariableofnpc(.CircleX[.@c], "LanternRise"),
+			getvariableofnpc(.CircleY[.@c], "LanternRise");
+	end;
+}
+a6_street,50,39,4	duplicate(Cook#pl0)	Juggler#pl1	4_M_PIERROT
+a6_street,53,39,4	duplicate(Cook#pl0)	Dog#pl2	4_DOG01
+a6_street,56,39,4	duplicate(Cook#pl0)	Crane Hand#pl3	4_M_EINMINER
+a6_street,59,39,4	duplicate(Cook#pl0)	Net-caster#pl4	4W_SAILOR
+a6_street,62,39,4	duplicate(Cook#pl0)	The Dancers#pl5	1_F_GYPSY
+a6_street,65,39,4	duplicate(Cook#pl0)	Painter#pl6	4_M_EINMAN2
+a6_street,68,39,4	duplicate(Cook#pl0)	The Band#pl7	1_M_BARD
+a6_street,71,39,4	duplicate(Cook#pl0)	Laundress#pl8	4_F_MAID
+a6_street,74,39,4	duplicate(Cook#pl0)	Rocket Seller#pl9	1_F_MERCHANT_02
+
+//----- The circles -----
+a6_street,104,105,0	script	Chalk Circle#pc1	4_ENERGY_YELLOW,{
+	if (!@plhas) {
+		mes "[Chalk Circle]";
+		mes "A circle on the cobbles, with a star in the middle. Whoever drew it did it on her knees, and got chalk " +
+			"on everything.";
+		mes "^777777(Somebody can stand here. Click one of the people to pick them up, then click a circle.)^000000";
+		close;
+	}
+	@plwhere = atoi(replacestr(strnpcinfo(2), "pc", ""));
+	doevent 'Me$ + "::OnPut";
+	end;
+}
+a6_street,86,112,0	duplicate(Chalk Circle#pc1)	Chalk Circle#pc2	4_ENERGY_YELLOW
+a6_street,64,107,0	duplicate(Chalk Circle#pc1)	Chalk Circle#pc3	4_ENERGY_YELLOW
+a6_street,40,91,0	duplicate(Chalk Circle#pc1)	Chalk Circle#pc4	4_ENERGY_YELLOW
+a6_street,58,77,0	duplicate(Chalk Circle#pc1)	Chalk Circle#pc5	4_ENERGY_YELLOW
+a6_street,76,83,0	duplicate(Chalk Circle#pc1)	Chalk Circle#pc6	4_ENERGY_YELLOW
+a6_street,98,79,0	duplicate(Chalk Circle#pc1)	Chalk Circle#pc7	4_ENERGY_YELLOW
+a6_street,121,73,0	duplicate(Chalk Circle#pc1)	Chalk Circle#pc8	4_ENERGY_YELLOW
+a6_street,115,62,0	duplicate(Chalk Circle#pc1)	Chalk Circle#pc9	4_ENERGY_YELLOW
+a6_street,98,55,0	duplicate(Chalk Circle#pc1)	Chalk Circle#pc10	4_ENERGY_YELLOW
+a6_street,78,47,0	duplicate(Chalk Circle#pc1)	Chalk Circle#pc11	4_ENERGY_YELLOW
+a6_street,66,50,0	duplicate(Chalk Circle#pc1)	Chalk Circle#pc12	4_ENERGY_YELLOW
+a6_street,62,57,0	duplicate(Chalk Circle#pc1)	Chalk Circle#pc13	4_ENERGY_YELLOW
+a6_street,54,57,0	duplicate(Chalk Circle#pc1)	Chalk Circle#pc14	4_ENERGY_YELLOW
+a6_street,50,50,0	duplicate(Chalk Circle#pc1)	Chalk Circle#pc15	4_ENERGY_YELLOW
+a6_street,54,43,0	duplicate(Chalk Circle#pc1)	Chalk Circle#pc16	4_ENERGY_YELLOW
+a6_street,62,43,0	duplicate(Chalk Circle#pc1)	Chalk Circle#pc17	4_ENERGY_YELLOW
+
+//----- The lanterns -----
+a6_street,40,38,0	script	Lantern#ql0	4_ENERGY_RED,{
+	mes "[Lantern]";
+	mes "It's warm. Whatever's burning in there, it isn't oil.";
+	close;
+}
+a6_street,40,41,0	duplicate(Lantern#ql0)	Lantern#ql1	4_ENERGY_RED
+a6_street,40,44,0	duplicate(Lantern#ql0)	Lantern#ql2	4_ENERGY_RED
+a6_street,40,47,0	duplicate(Lantern#ql0)	Lantern#ql3	4_ENERGY_RED
+a6_street,40,50,0	duplicate(Lantern#ql0)	Lantern#ql4	4_ENERGY_RED
+a6_street,40,53,0	duplicate(Lantern#ql0)	Lantern#ql5	4_ENERGY_RED
+a6_street,40,56,0	duplicate(Lantern#ql0)	Lantern#ql6	4_ENERGY_RED
+a6_street,40,59,0	duplicate(Lantern#ql0)	Lantern#ql7	4_ENERGY_RED
+a6_street,40,62,0	duplicate(Lantern#ql0)	Lantern#ql8	4_ENERGY_RED
+a6_street,40,65,0	duplicate(Lantern#ql0)	Lantern#ql9	4_ENERGY_RED
+
+//----- The chairs -----
+a6_street,64,50,0	script	Chair#plchair0	4_ENERGY_BLUE,{
+	end;
+}
+a6_street,61,55,0	duplicate(Chair#plchair0)	Chair#plchair1	4_ENERGY_BLUE
+a6_street,55,55,0	duplicate(Chair#plchair0)	Chair#plchair2	4_ENERGY_BLUE
+a6_street,52,50,0	duplicate(Chair#plchair0)	Chair#plchair3	4_ENERGY_BLUE
+a6_street,55,45,0	duplicate(Chair#plchair0)	Chair#plchair4	4_ENERGY_BLUE
+a6_street,61,45,0	duplicate(Chair#plchair0)	Chair#plchair5	4_ENERGY_BLUE
+
+a6_street,1,1,0	script	#plshow0	HIDDEN_NPC,{
+	end;
+}
+a6_street,1,1,0	duplicate(#plshow0)	#plshow1	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#plshow2	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#plshow3	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#plshow4	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#plshow5	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#plshow6	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#plshow7	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl0_0	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl0_1	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl0_2	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl1_0	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl1_1	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl1_2	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl2_0	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl2_1	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl2_2	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl3_0	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl3_1	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl3_2	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl4_0	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl4_1	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl4_2	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl5_0	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl5_1	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl5_2	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl6_0	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl6_1	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl6_2	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl7_0	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl7_1	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl7_2	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl8_0	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl8_1	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl8_2	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl9_0	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl9_1	HIDDEN_NPC
+a6_street,1,1,0	duplicate(#plshow0)	#pl9_2	HIDDEN_NPC
+
+//----- Liv -----
+a6_street,58,47,4	script	Liv#pl	4_F_KID2,{
+	if ('Part == 4) {
+		mes "[Liv]";
+		mes "There was one circle left over. It was mine. I'm never in it, I'm always the one with the chalk.";
+		mes "So now it's his.";
+		next;
+		if (select("Back to Selvage:Stay a bit") == 2)
+			close;
+		MemBack = 0;
+		warp "a6_camp", $@MemBackX[6], $@MemBackY[6];
+		end;
+	}
+	if ('Part) {
+		npctalk 'Part == 1 ? "Don't look at me! Look at the street!" : "He's not on my list!";
+		end;
+	}
+	if (!callfunc("F_MemSeen", "Everyone in Their Places") && !@pltold) {
+		@pltold = true;
+		mes "[Liv]";
+		mes "This one isn't real. I made it up. I've had a lot of time on that pier, and only ever the one second to " +
+			"think about.";
+		next;
+		mes "[Liv]";
+		mes "This is Lantern Rise. It comes down behind the quay. I got everyone out into the street, with lanterns, " +
+			"and I let time go. And something came down the hill and put them all out.";
+		next;
+		mes "[Liv]";
+		mes "It does that ^0000FFevery time^000000. I think it's because nobody's standing in the right place.";
+		next;
+		mes "[Liv]";
+		mes "So I've drawn circles. ^0000FFPick somebody up and put them on one^000000, and when something comes " +
+			"past, they'll do whatever it is they do. You know what they're like.";
+		next;
+		mes "[Liv]";
+		mes "Nothing moves until you say so. Take as long as you want. I did.";
+		next;
+	}
+	mes "[Liv]";
+	if ('Wave == 3) {
+		mes "There's one guest who hasn't come yet. He isn't on my list. He comes ^0000FFevery time^000000, and he " +
+			"takes somebody's place.";
+		mes "^777777(You'll fight him here, on the green. The people on the circles around it can reach him.)^000000";
+	} else {
+		mes "They come from the top of the hill" + ('Wave == 2 ? ", and out of the mill lane, by the second row" : "") +
+			". They go all the way along each row, and then they want the lanterns.";
+		mes "^777777(Wave " + ('Wave + 1) + " of 3. Somebody on a circle goes when three creatures are near, or one " +
+			"big one, and can go again 12 seconds later. The nearest person within 10 cells who's ready goes right " +
+			"after them, even for one creature.)^000000";
+	}
+	.@wait = 0;
+	for (.@i = 0; .@i < 10; .@i++)
+		.@wait += 'Along[.@i] && !'Spot[.@i];
+	if ('Pick)
+		mes "^CC0000You can still choose " + 'Pick + " of the new people behind me.^000000";
+	if (.@wait)
+		mes "^CC0000" + .@wait + " of your people " + (.@wait == 1 ? "has" : "have") + " no circle yet.^000000";
+	next;
+	switch (select("Let time go:Not yet:Back to Selvage")) {
+	case 1:
+		close2;
+		doevent 'Me$ + "::OnGo";
+		end;
+	case 3:
+		MemBack = 0;
+		warp "a6_camp", $@MemBackX[6], $@MemBackY[6];
+		end;
+	}
+	close;
+}
+
+a6_street,58,53,4	script	The Latecomer#pl	OWL_VISCOUNT,{
+	mes "[The Latecomer]";
+	mes "I had an invitation. I've got half of it. It says \"Admit one\", and then it's torn.";
+	mes "I've been to every party there is. You're the first who had room.";
+	close;
+}

@@ -6251,6 +6251,35 @@ for (.@i = 0; .@i < .@n; .@i++)
 specialeffect2 EF_EARTHHIT;
 showscript "It took!", getcharid(3), SELF;
 bonus_script "{ bonus bAtkRate,20; bonus bMatkRate,20; }", 6, 1|8|1024, 1;'''), exclusive=True, look=2976),
+    # Everyone in Their Places', from the Latecomer (npc/custom/lantern_rise.txt).
+    Unique(61764, 'Plus One', 2611, 215, [], 'Bring somebody. They bring somebody.', [
+        ('All stats +13, ATK +13%, MATK +13%', 'bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;'),
+        ('Every 12th kill brings somebody from Tarry along for a second, by turns: the Net-caster pulls up to 12 monsters '
+         'within 8 cells to you and holds them for 3 seconds, the Crane Hand drops a crate that takes 35% of the Max HP of '
+         'every monster within 5 cells, and the Band stops everything within 9 cells for 4 seconds. Bosses only lose 1% to '
+         'the crate, and nothing holds or stops them', None),
+    ], step='every 9th', kill=every(61764, 12, 9, """getmapxy(.@map$, .@x, .@y);
+switch (@plus++ % 3) {
+case 0:
+	.@n = callfunc("F_UniqueFoes", .@x, .@y, 8, 12, 1, .@gid);
+	for (.@i = 0; .@i < .@n; .@i++)
+		unitslide .@gid[.@i], .@x + rand(-1, 1), .@y + rand(-1, 1);
+	callfunc "F_StopAround", .@map$, .@x, .@y, 1, 3000;
+	specialeffect2 EF_BUBBLE;
+	showscript "Net-caster : ...HUP!", getcharid(3), AREA;
+	break;
+case 1:
+	.@at = $@SecondAt;	// only Tarry's own people open the Grand Finale
+	callfunc "F_SecondHits", .@map$, .@x, .@y, 5, 35;
+	$@SecondAt = .@at;
+	specialeffect2 EF_CRASHEARTH;
+	showscript "Crane Hand : ...TCHOO!", getcharid(3), AREA;
+	break;
+case 2:
+	callfunc "F_StopAround", .@map$, .@x, .@y, 9, 4000;
+	specialeffect2 EF_WM_FRIGG_SONG;
+	showscript "The Band plays one chord, all of them.", getcharid(3), AREA;
+}"""), jobs='all', exclusive=True, look=2745),
     # The Standstill's fourth-class uniques (#308): a second way to play for each class.
     Unique(61739, 'Bated Breath', 2503, 215, ['DK_DRAGONIC_BREATH'], 'Held since the evening it stopped.',
            unmade('garment', 'STR', 'VIT', 'POW') + [

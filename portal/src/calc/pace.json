@@ -5701,6 +5701,15 @@
    "p90": 321.3
   },
   {
+   "item": 61764,
+   "name": "Plus One",
+   "kind": "exclusive",
+   "source": "The Latecomer (L224), 2.00% a kill, once a run",
+   "median": 8.46,
+   "p90": 27.55,
+   "sure": 14.5
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",
@@ -5871,6 +5880,13 @@
    "item": 61737,
    "name": "The Cape He Forgot",
    "instance": "Tomb of Remorse",
+   "clears": 60,
+   "hours": 14.5
+  },
+  {
+   "item": 61764,
+   "name": "Plus One",
+   "instance": "Everyone in Their Places",
    "clears": 60,
    "hours": 14.5
   }

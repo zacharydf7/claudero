@@ -1091,6 +1091,9 @@ to the next, so a new player always knows where to go and never has to look up a
   third of its HP, unless a player walks through the image. A hit that would kill a player puts them back 5 seconds
   instead, once in as many seconds as the flag says, and SC_CAMP_SECONDS does that once on any map. The scripts have
   goback and unitgoback. $TarrySeconds counts how often the boss has fallen: that's how far time has gone in Tarry.
+- Everyone in Their Places (#308, lantern_rise.txt) is a Memory Instance, in INSTANCES.md. Its people are NPCs that the
+  players move between circles, and what they do is F_SecondDo from tarry.txt, once a second at most for each (S_Turn). The
+  creatures follow a list of points (.WayX) and fight whoever hits them.
 - The camps, every field and dungeon floor from Act 1 to the Standstill and Gloamhaven Manor are maps of our own, and
   so are the five act instances and the Waystone maps and Labyrinth floors that copy an area. The other act maps, the
   Memory Rifts and the other instances are clones of official maps with their own names, monsters and NPCs, so official
