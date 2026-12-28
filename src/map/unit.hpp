@@ -9,6 +9,7 @@
 
 #include "path.hpp" // struct walkpath_data
 #include "skill.hpp" // struct skill_timerskill, struct skill_unit_group, struct skill_unit_group_tickset
+#include "stopped.hpp" // s_piled
 
 enum sc_type : int16;
 struct block_list;
@@ -68,6 +69,7 @@ struct unit_data {
 
 	std::vector<int32> shadow_scar_timer;
 	std::vector<int16> hatEffects;
+	std::vector<s_piled> pile; // Custom: what has hit it while it was stopped
 
 	// Functions and struct to calculate and store exact position at a certain tick
 	int16 getx(t_tick tick);

@@ -1172,6 +1172,12 @@ OnInit:
 	callsub S_Card, 63396, 121, 1, 2, 3, 4, 5;	// Gnawer Card
 	callsub S_Card, 63420, 14, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Redline Card
 	callsub S_Card, 63421, 123, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// The Other End Card
+	callsub S_Card, 63422, 8, 1, 2, 3, 4, 5, 110, 2, 3, 5, 6, 8, 2, 1, 2, 3, 4, 5;	// Whitecap Card
+	callsub S_Card, 63423, 117, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Flotsam Card
+	callsub S_Card, 63424, 8, 1, 2, 3, 4, 5, 1, 1, 2, 3, 4, 5, 21, 1, 2, 3, 4, 4;	// White Horse Card
+	callsub S_Card, 63425, 15, 3, 6, 9, 12, 15, 25, -1, -2, -3, -4, -5;	// Fathom Card
+	callsub S_Card, 63426, 120, 1, 2, 3, 4, 4;	// All Hands Card
+	callsub S_Card, 63427, 124, 2, 3, 5, 6, 8, 28, 1, 2, 3, 4, 5;	// Landfall Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 146, 150, 300, 450, 600, 750;	// Grave Spore Card

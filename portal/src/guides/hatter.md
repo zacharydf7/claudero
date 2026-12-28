@@ -121,6 +121,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 - **Well-Chewed Pencil:** 60 Root Bulb, 10 Fair Page and 2 Chipped Tooth, plus 550,000 zeny. Bulbs drop in the Gnawed
   Heart, pages in First Drafts and teeth from the Gnawer, and the Hatter offers it once you've finished **What Nobody
   Finished: The Gnawed Heart**. It goes in your mouth, so it leaves room for another hat.
+- **Sailor Hat:** 40 Still Water, 40 Scrap of Sail, 40 Held Foam and 3 Piece of Shore, plus 600,000 zeny. Its materials
+  drop on the Standing Sea, the last one from Landfall, and the Hatter offers it once you've finished **Slack Water**.
 
 ## Costumes
 

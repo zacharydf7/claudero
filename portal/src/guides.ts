@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 export type Guide = { slug: string; title: string; summary: string; html: string };
 
 /** The guides in the order the Guide page lists them, by file name without .md. */
-export const GUIDE_ORDER = ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "flats", "spires", "crypt", "canyon", "burrow", "wastes", "oasis", "wells", "valley", "road", "descent", "sun-coins", "strangler", "briarwood", "webwood", "grotto", "rootdeep", "jungle", "sinkmire", "ruins", "archive", "coast", "shipgraveyard", "cove", "isle", "temple", "throne", "ember", "glass", "tide", "soul", "sky", "forge", "fourth", "unmade", "root", "reckoning", "commands", "camp",
+export const GUIDE_ORDER = ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "flats", "spires", "crypt", "canyon", "burrow", "wastes", "oasis", "wells", "valley", "road", "descent", "sun-coins", "strangler", "briarwood", "webwood", "grotto", "rootdeep", "jungle", "sinkmire", "ruins", "archive", "coast", "shipgraveyard", "cove", "isle", "temple", "throne", "ember", "glass", "tide", "soul", "sky", "forge", "fourth", "unmade", "root", "standstill", "reckoning", "commands", "camp",
   "loot", "garden", "shadow-gear", "training", "masterworks", "stars", "crafting", "hatter", "marks", "album", "legacy", "mastery", "lasting", "armory",
   "ascendancy", "ventures", "waystones", "rifts", "relics", "christmas"];
 
@@ -15,6 +15,7 @@ export const GUIDE_OPENS: Record<string, { key: string } & ({ from: number } | {
   "fourth": { key: "#Reforged", from: 1 },  // Svava, npc/custom/forges_heart.txt
   "unmade": { key: "#A6Reached", from: 1 },  // Nib's hole, npc/custom/forges_heart.txt
   "root": { key: "#UnmadeLegacy", bit: 4096 },  // Which Way Is Down, npc/custom/world_root.txt
+  "standstill": { key: "#UnmadeLegacy", bit: 8192 },  // Slack Water, npc/custom/standstill.txt
   "training": { key: "#Features", bit: 64 },  // The Wooden Guard, npc/custom/training_grounds.txt
 };
 

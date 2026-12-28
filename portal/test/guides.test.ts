@@ -35,7 +35,7 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "flats", "spires", "crypt", "canyon", "burrow", "wastes", "oasis", "wells", "valley", "road", "descent", "sun-coins", "strangler", "briarwood", "webwood", "grotto", "rootdeep", "jungle", "sinkmire", "ruins", "archive", "coast", "shipgraveyard", "cove", "isle", "temple", "throne", "ember", "glass", "tide", "soul", "sky", "forge", "fourth", "unmade", "root", "reckoning", "commands", "camp", "loot", "garden", "shadow-gear", "training", "masterworks",
+    ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "flats", "spires", "crypt", "canyon", "burrow", "wastes", "oasis", "wells", "valley", "road", "descent", "sun-coins", "strangler", "briarwood", "webwood", "grotto", "rootdeep", "jungle", "sinkmire", "ruins", "archive", "coast", "shipgraveyard", "cove", "isle", "temple", "throne", "ember", "glass", "tide", "soul", "sky", "forge", "fourth", "unmade", "root", "standstill", "reckoning", "commands", "camp", "loot", "garden", "shadow-gear", "training", "masterworks",
       "stars", "crafting", "hatter", "marks", "album", "legacy", "mastery", "lasting", "armory", "ascendancy",
       "ventures", "waystones", "rifts", "relics", "christmas"]);
 });
@@ -333,11 +333,11 @@ test("armoryGuide_ShouldMatchTheGamesArmory_WhenGivenItsRanksAndStock", () => {
 });
 
 test("craftingGuide_ShouldMatchTheRefinersPrices_WhenStonesSellForMarks", () => {
-  const { stoneMarks, stoneLevel: [first, second, third, fourth, fifth, sixth, seventh] } = loadCrafting().refine;
+  const { stoneMarks, stoneLevel: [first, second, third, fourth, fifth, sixth, seventh, eighth] } = loadCrafting().refine;
   const text = readFileSync(new URL("../src/guides/crafting.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   assert.ok(text.includes(`for ${stoneMarks} Marks each: Emberfall's from level ${first}, Glassfall's from ${second}, `
-    + `Tidefall's from ${third}, Soulfall's from ${fourth}, Skyfall's from ${fifth}, the Forge's Heart's from ${sixth} and `
-    + `Selvage's from ${seventh}.`));
+    + `Tidefall's from ${third}, Soulfall's from ${fourth}, Skyfall's from ${fifth}, the Forge's Heart's from ${sixth}, `
+    + `Selvage's from ${seventh} and the Standstill's from ${eighth}.`));
 });
 
 test("lootGuide_ShouldGiveTheGamesOverLevelSteps_WhenMaterialsDropLess", () => {
@@ -356,12 +356,12 @@ test("lootGuide_ShouldGiveTheGamesOverLevelSteps_WhenMaterialsDropLess", () => {
 test("lootGuide_ShouldGiveTheAreaStonesDropRate_WhenGivenEveryThirdClassArea", () => {
   const script = readFileSync(new URL("../../npc/custom/loot.txt", import.meta.url), "utf8");
   const loot = readFileSync(new URL("../src/guides/loot.md", import.meta.url), "utf8").replace(/\s+/g, " ");
-  const [kills, forge] = loot.match(/: about one kill in (\d+), or one in (\d+) from the Forge's Heart on, but/)!.slice(1)
+  const [kills, forge] = loot.match(/: about one kill in (\d+), or one in (\d+) at the Forge's Heart and in the Unmade, but/)!.slice(1)
     .map(Number);
   const chance = Number(script.match(/\.BandStoneChance = (\d+);/)![1]);  // out of 10,000
   const rates = script.match(/setarray \.MaterialRate,(.*);/)![1].split(",").map(Number).slice(5);
   for (const [i, rate] of rates.entries()) {
-    const said = i < 5 ? kills : forge;
+    const said = i === 5 || i === 6 ? forge : kills;
     assert.ok(Math.abs(10000 / (chance * rate / 100) / said - 1) < 0.06, `one in ${said} at ${rate}%`);
   }
 });

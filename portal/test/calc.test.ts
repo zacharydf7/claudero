@@ -1254,7 +1254,7 @@ test("materialRows_ShouldKeepEachSupplyWithinTheRule_WhenGivenTheSavedBenchmarks
 
 test("refineTimes_ShouldReachPlus15InAboutTenHoursAndPlus20InAboutThirtyMore_WhenGivenTheSavedBenchmarks", () => {
   const times = refineTimes(game, materialRows(game, readJson("./benchmarks.json")));
-  assert.equal(times.length, 14);
+  assert.equal(times.length, 16);
   for (const { band, to, median } of times) {
     const goal = to === 15 ? 10 : 30;
     assert.ok(median >= goal * 0.8 && median <= goal * 1.2, `${band} to +${to}: ${median} hours`);
@@ -1268,8 +1268,11 @@ test("marksIncome_ShouldBeASteadyStreamThatMakesPurchasesAChoice_WhenGivenTheSav
     // A 20-Mark Battle Manual takes about an hour, give or take a fifth. Skyfall is at the top, with the most cards to
     // find of the third-class bands: a band past it needs lower pay, not a higher limit.
     assert.ok(perHour >= 15 && perHour <= 24, `${band}: ${perHour} Marks an hour`);
-    // About 40 hours, but less in the first acts, which have the lowest prices.
-    assert.ok(chase.hours <= 40 * 1.1, `${band}: ${chase.hours} hours to its dearest unique`);
+    // About 40 hours, but less in the first acts, which have the lowest prices. The Standstill has fewer monsters and
+    // cards to find while the first of its maps is its only one (#308).
+    const firstMapOnly = band === "standstill" &&
+      ![...fieldMaps().keys()].some((map) => /^a6_(tarry|splash|back|last)$/.test(map));
+    assert.ok(chase.hours <= (firstMapOnly ? 50 : 40 * 1.1), `${band}: ${chase.hours} hours to its dearest unique`);
     assert.ok(wantsOverIncome >= 2, `${band}: ${wantsOverIncome} times its income`);
   }
 });

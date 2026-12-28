@@ -13,8 +13,8 @@ from test_skyfall import reachable
 
 ROOT = Path(__file__).resolve().parents[1]
 NPC = ROOT / 'npc/custom'
-SCRIPT, ACT, HOOKS, ROOTS = ((NPC / f'{name}.txt').read_text(encoding='utf-8')
-                             for name in ('first_drafts', 'act6', 'killhook', 'loose_roots'))
+SCRIPT, ACT, HOOKS, ROOTS, STILL = ((NPC / f'{name}.txt').read_text(encoding='utf-8')
+                                    for name in ('first_drafts', 'act6', 'killhook', 'loose_roots', 'standstill'))
 MAP = 'a6_draft'
 ARRIVAL = (132, 65)
 KINDS = range(31785, 31790)
@@ -94,7 +94,9 @@ class FirstDraftsTests(unittest.TestCase):
         [listed] = re.findall(r'setarray \.Cards,(.*?);', STORY, re.S)
         ids = {item.get('AegisName'): item['Id'] for item in
                yaml.safe_load((ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8'))['Body']}
-        spawned = {int(mob) for mob in re.findall(r'^a6_\w+,\d+,\d+,\d+,\d+\tmonster\t[^\t]+\t(\d+)', ACT, re.M)}
+        still = re.search(r'setarray \$@StillMaps\$, (.*?);', STILL, re.S)[1]    # the Standstill has its own cards
+        spawned = {int(mob) for name, mob in re.findall(
+            r'^(a6_\w+),\d+,\d+,\d+,\d+\tmonster\t[^\t]+\t(\d+)', ACT, re.M) if f'"{name}"' not in still}
         cards = {ids[drop['Item']] for mob in spawned for drop in MOBS[mob].get('Drops', [])
                  if drop['Item'].endswith('_Card')}
         self.assertEqual(sorted(map(int, re.findall(r'\d+', listed))), sorted(cards))

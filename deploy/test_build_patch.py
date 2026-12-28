@@ -59,7 +59,7 @@ class BuildPatchTests(unittest.TestCase):
                     self.assertEqual({path.name for path in output.iterdir()}, {"files", "manifest.json"})
                     sums.append({name: files[name] for name in archives})
 
-        self.assertEqual({name for name in archives if sums[0][name] != sums[1][name]}, {"act5.grf"})
+        self.assertEqual({name for name in archives if sums[0][name] != sums[1][name]}, {"act3-5.grf"})
 
     def test_patch_should_hold_every_model_and_texture_of_ours_when_a_map_or_model_names_it(self):
         ours = "|".join({path.name for kind in ("model", "texture") for path in (DATA / kind).iterdir()}).encode()

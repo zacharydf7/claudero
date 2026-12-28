@@ -51,6 +51,7 @@
 #include "pc.hpp"
 #include "pet.hpp"
 #include "quest.hpp"
+#include "stopped.hpp"
 #include "storage.hpp"
 #include "trade.hpp"
 
@@ -4933,6 +4934,7 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 		case MF_SPECIALPOPUP:
 		case MF_INVINCIBLE_TIME:
 		case MF_DROPBONUS:
+		case MF_STANDSTILL:
 			if (status) {
 				nullpo_retr(false, args);
 
@@ -5075,8 +5077,8 @@ void MapServer::finalize(){
 	do_final_npc();
 	do_final_quest();
 	do_final_achievement();
+	do_final_instance();	// Custom: before the scripts, whose memory an instance's array variables are in
 	do_final_script();
-	do_final_instance();
 	do_final_itemdb();
 	do_final_storage();
 	do_final_guild();
@@ -5465,6 +5467,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_mercenary();
 	do_init_elemental();
 	do_init_keystone();
+	do_init_stopped();
 	do_init_quest();
 	do_init_achievement();
 	do_init_battleground();

@@ -1053,10 +1053,17 @@ to the next, so a new player always knows where to go and never has to look up a
   the calculator picks for it, and most tie a second fourth-class skill to that one, which nothing in Tier 5 or 6 does. A
   skill they cast costs no AP and needs no status or weapon (uniquecast). Twenty of the Unmade's normal monsters carry
   one each, and each of its bosses has one of its own.
-- The camps, every field and dungeon floor from Act 1 to the Unmade and Gloamhaven Manor are maps of our own, and so are the
-  five act instances and the Waystone maps and Labyrinth floors that copy an area. The other act maps, the Memory Rifts
-  and the other instances are clones of official maps with their own names, monsters and NPCs, so official content stays
-  where it was. deploy/maps.py builds all of them on the server and in the client.
+- The Standstill (#308, levels 215 to 235) is the second half of act 6 in the scripts' tables, and shares the Unmade's
+  hub. Its idea is in the source: SC_STOPPED (stopped.cpp), under which a unit can't act and what hits it goes into a pile
+  that lands at once when it goes on, past RES and MRES. The standstill mapflag stops what's around a player who stands
+  still. F_StopAround and F_StopPlayer (standstill.txt) do the same from a script, on any map.
+- The Standing Sea (#308, standing_sea.txt): each of its creatures has a trick with a second or two of warning (SeaWork),
+  and stopping it before that's up breaks the trick. Landfall can't be stopped that way. The first player on the line he
+  charges down who has stood still for a second stops him (LandFight).
+- The camps, every field and dungeon floor from Act 1 to the Standstill and Gloamhaven Manor are maps of our own, and
+  so are the five act instances and the Waystone maps and Labyrinth floors that copy an area. The other act maps, the
+  Memory Rifts and the other instances are clones of official maps with their own names, monsters and NPCs, so official
+  content stays where it was. deploy/maps.py builds all of them on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
 - Gravestones (#180, npc/custom/tombs.txt): a rare monster or field boss leaves a gravestone where it fell until it
   respawns, showing who killed it, when, and how long until it returns. For a cost in its own map's materials (Kafra

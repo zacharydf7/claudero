@@ -10851,6 +10851,39 @@
      "counters": []
     },
     {
+     "id": 90608,
+     "title": "Slack Water",
+     "kind": "main",
+     "daily": null,
+     "giver": "Quaymaster Halvard",
+     "place": "Selvage",
+     "area": "The Standing Sea",
+     "description": "There's a sea past Selvage's pier that has stopped. Whoever stands still on it stops what's around them too, and all that hits a stopped creature lands at once when it goes on. Walk out from the end of the pier, stand still until 3 of them are stopped around you at the same time, and let 5 of them fall to what has piled up on them. Your party's kills count too. Then go back to Quaymaster Halvard on the quay.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90609,
+     "title": "One More Second: Out to Sea",
+     "kind": "main",
+     "daily": null,
+     "giver": "Embla",
+     "place": "Selvage",
+     "area": "The Standing Sea",
+     "description": "Three things are hanging over the Standing Sea that weren't part of the storm: a lantern on top of a wave not far out, a sailor just off the front of the ship, and a spark high up on the great wave. Look at each of them. They're marked on your map. Then go around the south end of the great wave and look into the Barrel, the tunnel under it. Tell Embla in Selvage what you saw.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Sea",
+       "count": 4,
+       "label": "sea",
+       "bits": true
+      }
+     ]
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -10961,6 +10994,26 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 99008,
+     "title": "Bottles in the Air",
+     "kind": "side",
+     "daily": null,
+     "giver": "Otter",
+     "place": "Selvage",
+     "area": "The Standing Sea",
+     "description": "The otter on Selvage's quay has a bottle with a letter in it. Five more are hanging over the Standing Sea, one after the other: each letter says where to look for the next. They aren't marked on your map. The letters so far are in your quest log. Take the last one back to the otter.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Bottles",
+       "count": 5,
+       "label": "bottles",
+       "bits": false
+      }
+     ]
     }
    ],
    "respawns": [
@@ -11032,6 +11085,16 @@
      "minutes": [
       120,
       130
+     ]
+    },
+    {
+     "map": "a6_sea",
+     "place": "The Standing Sea",
+     "mob": 31871,
+     "amount": 1,
+     "minutes": [
+      60,
+      70
      ]
     }
    ]

@@ -19528,6 +19528,7 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_DUELIST, md->duelist);
 			getunitdata_sub(UMOB_SIDE, md->side);
 			getunitdata_sub(UMOB_TOUCH, md->sc.hasSCE(SC_SOFT) ? 3 : md->sc.hasSCE(SC_HARD_MAGIC) ? 2 : md->sc.hasSCE(SC_HARD_WEAPON));
+			getunitdata_sub(UMOB_STOPPED, md->pile_landing ? 2 : md->sc.hasSCE(SC_STOPPED));
 			} break;
 
 		case BL_HOM: {
@@ -27421,7 +27422,7 @@ BUILDIN_FUNC(getinstancevar)
 
 	std::shared_ptr<s_instance_data> im = util::umap_find(instances, instance_id);
 
-	if (im->state != INSTANCE_BUSY) {
+	if (!im || im->state != INSTANCE_BUSY) {
 		ShowError("buildin_getinstancevar: Unknown instance ID %d.\n", instance_id);
 		script_pushnil(st);
 		st->state = END;
@@ -27472,7 +27473,7 @@ BUILDIN_FUNC(setinstancevar)
 
 	std::shared_ptr<s_instance_data> im = util::umap_find(instances, instance_id);
 
-	if (im->state != INSTANCE_BUSY) {
+	if (!im || im->state != INSTANCE_BUSY) {
 		ShowError("buildin_%s: Unknown instance ID %d.\n", command, instance_id);
 		script_pushnil(st);
 		st->state = END;

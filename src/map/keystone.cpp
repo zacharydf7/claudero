@@ -59,8 +59,9 @@ void keystone_strike(map_session_data &sd, block_list &target, Damage &d, int32 
 	const int32 fighting = unit_counttargeted(&sd);
 	int32 rate = 0;
 
+	// What has hit a stopped monster is in its pile (stopped.hpp), and hasn't lowered its HP yet.
 	if (keystone_has(sd, KEY_OPENING_BLOW) && target.type == BL_MOB
-		&& status_get_hp(&target) == status_get_max_hp(&target))
+		&& status_get_hp(&target) == status_get_max_hp(&target) && unit_bl2ud(&target)->pile.empty())
 		rate += KEY_OPENING_BLOW_DAMAGE;
 	if (keystone_has(sd, KEY_SINGLE_COMBAT) && fighting <= 1)
 		rate += KEY_SINGLE_COMBAT_DAMAGE;

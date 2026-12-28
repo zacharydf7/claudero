@@ -1811,4 +1811,5 @@ root_wood.rsw#The World Root: Under the Greenwood#
 root_sand.rsw#The World Root: Under the Sands#
 root_sea.rsw#The World Root: Under the Sea#
 root_end.rsw#The World Root: The Other End#
+a6_sea.rsw#The Standing Sea#
 // --- End of custom maps ---

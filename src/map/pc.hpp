@@ -19,6 +19,7 @@
 #include "clif.hpp" //e_wip_block
 #include "itemdb.hpp" // MAX_ITEMGROUP
 #include "keystone.hpp" // s_keystone_state
+#include "stopped.hpp" // s_still
 #include "map.hpp" // RC_ALL
 #include "mob.hpp" //e_size
 #include "pc_groups.hpp" // s_player_group
@@ -635,6 +636,7 @@ public:
 		t_tick until = 0;
 	} reap;
 	s_keystone_state keystone;
+	s_still still; // Custom: for maps with MF_STANDSTILL
 	std::vector<s_add_drop> add_drop;
 	std::vector<s_addele2> subele2;
 	std::vector<s_vanish_bonus> sp_vanish, hp_vanish;

@@ -1,0 +1,232 @@
+//===== EvermoreRO Script ====================================
+//= The Standstill (#308), the Unmade's far side, where one second stopped and never went on. What its maps share is
+//= here:
+//= - Stopped (SC_STOPPED, src/map/stopped.hpp): what hits a stopped creature piles up and lands at once when it goes
+//=   on. F_StopAround stops the monsters around a point, and F_StopPlayer a player. On a map with the standstill
+//=   mapflag, a player who stands still stops what's around them.
+//= - Early (EarlyElites, F_StillKill), the region's elites, which nothing stops. When one falls, everything near it
+//=   stops.
+//= - Slack Water (90608), the quest that opens the region, from Quaymaster Halvard on Selvage's quay. A6Still is 1 once
+//=   three creatures have been stopped at a time, and A6Piled counts those that fell to their own pile.
+//= #UnmadeLegacy has a bit for each of the region's quests that has given its Legacy XP.
+//============================================================
+
+// F_StopAround <map>, <x>, <y>, <range>, <milliseconds>: stops every monster within that many cells of the point, but
+// for bosses and whatever has only just gone on (SC_GOING). Returns how many it was.
+function	script	F_StopAround	{
+	.@n = getareaunits(BL_MOB, getarg(0), getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3),
+		getarg(2) + getarg(3), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_STOPPED] ||
+				getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE) & MD_STATUSIMMUNE)
+			continue;
+		sc_start SC_STOPPED, getarg(4), 0, 10000, SCSTART_NOAVOID, .@gids[.@i];
+		getunitdata .@gids[.@i], .@mob;
+		.@stopped += .@mob[UMOB_STOPPED];
+	}
+	return .@stopped;
+}
+
+// F_StopPlayer <account ID>, <milliseconds>, <text>: stops a living player who can be stopped, and tells them why.
+function	script	F_StopPlayer	{
+	attachrid getarg(0);
+	if (Hp && !getstatus(SC_STOPPED) && !getstatus(SC_GOING)) {
+		sc_start SC_STOPPED, getarg(1), 0, 10000, SCSTART_NOAVOID;
+		dispbottom getarg(2), 0xFFAA66;
+	}
+	detachrid;
+	return;
+}
+
+//===== Early elites =========================================
+-	script	EarlyElites	-1,{
+OnInit:
+	setarray $@StillMaps$, "a6_sea";
+	$@EarlyReach = 9;
+	$@EarlyStop = 5000;
+	initnpctimer;
+	end;
+
+OnTimer2000:
+	initnpctimer;
+	freeloop(1);
+	for (.@m = 0; .@m < getarraysize($@StillMaps$); .@m++) {
+		if (!getmapusers($@StillMaps$[.@m]))
+			continue;
+		.@n = getmapunits(BL_MOB, $@StillMaps$[.@m], .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (.@mob[UMOB_ELITE] != 1 || .@mob[UMOB_HP] <= 0)
+				continue;
+			if (callfunc("F_EliteName", .@gids[.@i], "Early")) {
+				sc_end SC_STOPPED, .@gids[.@i];	// first: a stop that ends starts a short SC_GOING of its own
+				sc_start SC_GOING, INFINITE_TICK, 1, 10000, SCSTART_NOAVOID, .@gids[.@i];
+			}
+		}
+	}
+	end;
+}
+
+// F_StillKill (a kill hook, killhook.txt): an Early elite stops what's around it, and Slack Water counts what its own
+// pile has killed.
+function	script	F_StillKill	{
+	.@map$ = strcharinfo(3);
+	if (inarray($@StillMaps$, .@map$) < 0)
+		return;
+	if (getarg(3) == 1 && getarg(1)) {
+		if (callfunc("F_StopAround", .@map$, getarg(1), getarg(2), $@EarlyReach, $@EarlyStop))
+			specialeffect2 EF_STONECURSE;
+	}
+	getunitdata killedgid, .@mob;
+	if (.@mob[UMOB_STOPPED] != 2)
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (checkquest(90608) != 1 || A6Piled >= $@SlackPiles)
+			continue;
+		A6Piled++;
+		dispbottom "Slack Water: " + A6Piled + " of " + $@SlackPiles + " fallen to their own pile.", 0x99CCFF;
+		callfunc "F_SlackDone";
+	}
+	return;
+}
+
+// F_SlackStops <stopped>: that many creatures are stopped around the attached player.
+function	script	F_SlackStops	{
+	if (checkquest(90608) != 1 || A6Still)
+		return;
+	if (getarg(0) < $@SlackStops) {
+		if (getarg(0) > @slack)
+			dispbottom "Slack Water: " + getarg(0) + " of " + $@SlackStops + " stopped around you.", 0x99CCFF;
+		@slack = getarg(0);
+		return;
+	}
+	A6Still = 1;
+	dispbottom "Slack Water: " + $@SlackStops + " of " + $@SlackStops + " stopped around you, at the same time.",
+		0x99CCFF;
+	callfunc "F_SlackDone";
+	return;
+}
+
+// F_SlackDone: tells the attached player once both halves of Slack Water are done.
+function	script	F_SlackDone	{
+	if (!A6Still || A6Piled < $@SlackPiles)
+		return;
+	dispbottom "Slack Water: that's all of it. Go back to Quaymaster Halvard in Selvage.", 0xFFE070;
+	questinfo_refresh;
+	return;
+}
+
+//===== Slack Water ==========================================
+a6_camp,124,89,4	script	Quaymaster Halvard#a6	4_M_SEAMAN,{
+	mes "[Halvard]";
+	switch (checkquest(90608)) {
+	case -1:
+		if (checkquest(90601) != 2 || BaseLevel < .Level) {
+			mes "That's the sea. It's stopped. I've asked it when it's going on again, and it won't say.";
+			mes "^777777(He has work for you from level " + .Level + ", once you've finished Outward.)^000000";
+			close;
+		}
+		callsub S_Meet;
+	case 1:
+		if (!A6Still)
+			mes "Walk out on it, let a few of them come right up to you, and ^0000FFdon't move^000000. ^0000FF" +
+				$@SlackStops + " at a time^000000, stopped, all around you. That's when you've got the knack.";
+		if (A6Piled < $@SlackPiles)
+			mes "^0000FF" + $@SlackPiles + " of those things^000000 have to fall to their own pile. That's " + A6Piled +
+				" so far. Hit them while they're stopped, and then take a step.";
+		if (!A6Still || A6Piled < $@SlackPiles)
+			close;
+		callsub S_Learned;
+	}
+	switch (rand(3)) {
+	case 0:
+		mes "I put the lamp out at night and light it in the morning. The other way around, I mean. You lose track.";
+		break;
+	case 1:
+		mes "There's a ship out there with all hands at their posts. I've waved. They'd have waved back, if they'd " +
+			"had the time.";
+		break;
+	default:
+		mes "See one that ^0000FFwon't^000000 stop? It's Early. It got out of that second before it shut. Put it " +
+			"down, and everything near it stops for you.";
+	}
+	if (checkquest(90609) == -1)
+		mes "^777777(Embla, by the fire, has been drawing the sea.)^000000";
+	if (!F_Have(60781))
+		close;
+	mes "Is that a bit of ^0000FFshore^000000? I've been a long time without one. I'd give you ^0000FF" + .Stones +
+		" " + getitemname(60782) + "s^000000 for it. ^777777(You have " + F_Have(60781) + ".)^000000";
+	next;
+	if (select("Give Halvard a Piece of Shore:Keep it") == 2)
+		close;
+	mes "[Halvard]";
+	if (!checkweight(60782, .Stones)) {
+		mes "You're loaded to the rail. Put something ashore first.";
+		close;
+	}
+	F_Take(60781, 1);
+	getitem 60782, .Stones;
+	mes "^777777He puts it down next to the others, and lines it up with his boot.^000000 Another foot, and I can " +
+		"sit on it.";
+	close;
+
+S_Meet:
+	mes "Forty years I've kept quays. You know when the tide's all the way in, and hasn't started going out? " +
+		"Nothing moves. It lasts about a minute. We call that ^0000FFslack water^000000.";
+	next;
+	mes "[Halvard]";
+	mes "I came out here to look at the end of the world, and there was a sea on it. So I built a quay. It's a " +
+		"habit. And I sat down to wait for slack water to be over.";
+	mes "^777777He looks at the sea. A drop of it hangs in front of his nose.^000000 That was a while back.";
+	next;
+	select "You can't sail on that";
+	mes "[Halvard]";
+	mes "No. But you can walk on it. I went out as far as the whale, and I turned around, and there was a thing " +
+		"right behind me with its mouth open. I didn't dare to breathe. ^0000FFAnd neither did it.^000000";
+	mes "We stood there. Then my nose itched.";
+	next;
+	mes "[Halvard]";
+	mes "So here's how it goes. ^0000FFStand still, and everything close to you stops too.^000000 About five " +
+		"breaths. You can hit it, and it won't feel a thing. Your hits ^0000FFpile up^000000. Then you take a step, " +
+		"and it goes on, and it gets the lot at once.";
+	mes "It won't fall for that again right away. So when they come on again, ^0000FFmove^000000.";
+	next;
+	mes "[Halvard]";
+	mes "Try it, before you go far. Get ^0000FF" + $@SlackStops + " of them stopped around you at a time^000000, and " +
+		"let ^0000FF" + $@SlackPiles + " fall to their own pile^000000. The end of the pier's as good a place as any.";
+	mes "^777777(" + callfunc("F_PowerLine", 215, 219) + ")^000000";
+	next;
+	if (select("I'll try it:Not now") == 2)
+		close;
+	setquest 90608;
+	A6Still = A6Piled = 0;
+	questinfo_refresh;
+	mes "[Halvard]";
+	mes "Mind the step at the end. It's the only one I didn't get finished. There was nothing to nail it to.";
+	close;
+
+S_Learned:
+	mes "You've got it. I watched you from here. You looked like a post with a sword.";
+	mes "Everybody who goes out there wants to be quick. ^0000FFYou'll go further than they do.^000000";
+	next;
+	if (!callfunc("F_ChairReward", "Halvard", 60782))
+		close;
+	completequest 90608;
+	callfunc "F_AreaLegacy", "#UnmadeLegacy", 8192, 300, "Slack Water";
+	questinfo_refresh;
+	mes "[Halvard]";
+	mes "Embla's out on the pier with her paper, every morning. ^0000FFShe says there's something wrong with this " +
+		"sea.^000000 I said, just the one thing?";
+	close;
+
+OnInit:
+	.Level = 210;
+	.Stones = 3;
+	$@SlackStops = 3;
+	$@SlackPiles = 5;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90601) == 2 && checkquest(90608) == -1 && BaseLevel >= " + .Level;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90608) == 1 && A6Still && A6Piled >= " + $@SlackPiles;
+	end;
+}

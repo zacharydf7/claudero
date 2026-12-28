@@ -543,6 +543,7 @@
 	export_constant(MF_DROPBONUS);
 	export_constant(MF_OVERGROWN);
 	export_constant(MF_SPOREBOUND);
+	export_constant(MF_STANDSTILL);
 
 	/* setcell types */
 	export_constant(CELL_WALKABLE);
@@ -2049,6 +2050,9 @@
 	export_constant(SC_SOFT);
 	export_constant(SC_CAMP_NOODLE);
 	export_constant(SC_CAMP_SHELL);
+	export_constant(SC_STOPPED);
+	export_constant(SC_GOING);
+	export_constant(SC_CAMP_FOAM);
 
 /// Do not modify code below this, until the end of the API hook, since it will be automatically generated again
 /// @APIHOOK_START(EFST_CONST)
@@ -4116,6 +4120,7 @@
 	export_constant(UMOB_HITSDEALT);
 	export_constant(UMOB_TOPDEALT);
 	export_constant(UMOB_TOUCH);
+	export_constant(UMOB_STOPPED);
 
 	/* unit control - homunculus */
 	export_constant(UHOM_SIZE);

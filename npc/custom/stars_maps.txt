@@ -731,6 +731,14 @@ function	script	F_StarData	{
 	$@StarChests[99] = 2;
 	setarray $@StarSpotX[792], 21, 271, 49, 127; setarray $@StarSpotY[792], 273, 148, 70, 190; $@StarSpots[198] = 4;
 	setarray $@StarSpotX[796], 49, 33, 59; setarray $@StarSpotY[796], 235, 252, 257; $@StarSpots[199] = 3;
+	$@StarMaps$[100] = "a6_sea"; $@StarNames$[100] = "The Standing Sea";
+	$@StarRegion[100] = 13; $@StarHunt[100] = 500; $@StarTier[100] = 3;
+	$@StarMobs$[100] = " 31866 31867 31868 31869 31870 ";
+	$@StarBosses$[100] = " 31871 ";
+	$@StarQuests$[100] = "90608 90609 99008"; $@StarQuestCount[100] = 3;
+	$@StarChests[100] = 2;
+	setarray $@StarSpotX[800], 371, 92, 141, 300; setarray $@StarSpotY[800], 185, 339, 57, 379; $@StarSpots[200] = 4;
+	setarray $@StarSpotX[804], 351, 348, 378; setarray $@StarSpotY[804], 297, 114, 247; $@StarSpots[201] = 3;
 	$@StarQuestName$[90001] = "The Road Out";
 	$@StarQuestName$[90002] = "The Rotwood Den";
 	$@StarQuestName$[90003] = "The Pack Leader";
@@ -766,6 +774,8 @@ function	script	F_StarData	{
 	$@StarQuestName$[90605] = "What Nobody Finished: Half a Plan";
 	$@StarQuestName$[90606] = "What Nobody Finished: The Eraser";
 	$@StarQuestName$[90607] = "What Nobody Finished: The Gnawed Heart";
+	$@StarQuestName$[90608] = "Slack Water";
+	$@StarQuestName$[90609] = "One More Second: Out to Sea";
 	$@StarQuestName$[91001] = "Spoiled Rations";
 	$@StarQuestName$[91002] = "The Herbalist's Satchel";
 	$@StarQuestName$[91003] = "The Lost Caravan";
@@ -1073,6 +1083,7 @@ function	script	F_StarData	{
 	$@StarQuestName$[99003] = "The Blank Half";
 	$@StarQuestName$[99004] = "Room for Improvement";
 	$@StarQuestName$[99006] = "Picky Eater";
+	$@StarQuestName$[99008] = "Bottles in the Air";
 	return;
 }
 
@@ -1233,3 +1244,5 @@ a6_draft,195,308,0	duplicate(StarChest)	Treasure Chest#a6_draft_0	1324,8,8
 a6_draft,140,280,0	duplicate(StarChest)	Treasure Chest#a6_draft_1	1324,8,8
 a6_gnawed,21,273,0	duplicate(StarChest)	Treasure Chest#a6_gnawed_0	1324,8,8
 a6_gnawed,49,235,0	duplicate(StarChest)	Treasure Chest#a6_gnawed_1	1324,8,8
+a6_sea,371,185,0	duplicate(StarChest)	Treasure Chest#a6_sea_0	1324,8,8
+a6_sea,351,297,0	duplicate(StarChest)	Treasure Chest#a6_sea_1	1324,8,8

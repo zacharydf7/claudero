@@ -1536,3 +1536,12 @@ Body:
       bonus bMaxHPrate,6;
       bonus bAtkRate,4;
       bonus bMatkRate,4;
+  - Combos:
+      - Combo:
+          - Whitecap_Card
+          - White_Horse_Card
+          - All_Hands_Card
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bAddClass,Class_All,3;
+      bonus2 bMagicAddClass,Class_All,3;

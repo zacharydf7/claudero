@@ -493,6 +493,7 @@ S_Vales:
 			"himself twice.";
 		close;
 	}
+	callfunc "F_SeaEmbla";	// One More Second, in standing_sea.txt
 	if (checkquest(99002) == -1) {
 		mes "I've got two drawings of that valley, and they ought to be the same. They aren't. ^0000FFTwelve things " +
 			"are only in one of the two^000000, and I can't tell which twelve, because I didn't draw them. I drew " +
@@ -605,6 +606,8 @@ OnInit:
 		"(checkquest(90604) == 2 && checkquest(90605) == -1) || " +
 		"(checkquest(90605) == 2 && checkquest(90606) == -1) || (checkquest(90606) == 2 && checkquest(90607) == -1)";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "(A6Heart == 3 || A6Heart == 6) && checkquest(90607) == 1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90607) == 2 && checkquest(90608) == 2 && checkquest(90609) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90609) == 1 && A6Sea == 15";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99002) == 1 && A6Odd == 4095";
 	end;
 }
@@ -933,8 +936,8 @@ OnInit:
 	cloakonnpc;
 	setarray $@Grown$, "Brokka#a6", "Goods#gr0", "Goods#gr1", "Goods#gr2", "#grlight0", "#grlight1", "#grlight2",
 		"#grlight3", "#grlight4", "#grlight5", "Empty Stall#gr", "Gate#gr",
-		"Pot of Ink#gr", "Scratch#gr", "Eraser#gr";
-	setarray $@GrownBit, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 16, 64, 256, 512, 1024;
+		"Pot of Ink#gr", "Scratch#gr", "Eraser#gr", "Pier Lamp#gr";
+	setarray $@GrownBit, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 16, 64, 256, 512, 1024, 16384;
 	end;
 
 OnPCLoadMapEvent:

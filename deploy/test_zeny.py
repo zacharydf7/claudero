@@ -16,10 +16,10 @@ GUIDE = (ROOT / 'portal/src/guides/loot.md').read_text(encoding='utf-8')
 VALUABLES = [int(n) for n in re.findall(r'\d+', re.search(r'\$@LockerValuable, ([^;]+);', LOCKERS)[1])]
 TREASURES = [int(n) for kind in ('Treasures', 'GrandTreasures')
              for n in re.findall(r'\d+', re.search(r'setarray \.%s, ([^;]+);' % kind, LOOT)[1])]
-# Each level band's zeny maps, by the first level of its maps' monsters
+# Each level band's zeny maps, by the first level of its maps' monsters. The Standstill's comes with a later map.
 ZENY_MAPS = {1: ['a1_fild06'], 33: ['a2_fild08'], 57: ['a3_cove'], 73: ['a4_shore'], 87: ['a5_wyrm01', 'a5_wyrm02'],
              105: ['a1_ember03'], 112: ['a2_sealed'], 125: ['a3_shrine'], 140: ['a4_crypt01'], 160: ['a5_vault01'],
-             185: ['a5_beds'], 200: ['a6_gnawed']}
+             185: ['a5_beds'], 200: ['a6_gnawed'], 215: []}
 
 
 class ZenyTests(unittest.TestCase):
@@ -53,6 +53,8 @@ class ZenyTests(unittest.TestCase):
         for low, high in zip(lows, [*lows[1:], 1000]):
             others = {name: zeny for name, (level, zeny) in pays.items()
                       if low <= level < high and name not in zeny_maps}
+            if not ZENY_MAPS[low]:
+                self.assertEqual(list(others), ['a6_sea'], 'one of them has to be the zeny map')
             for name in ZENY_MAPS[low]:
                 with self.subTest(name):
                     self.assertTrue(low <= pays[name][0] < high)

@@ -1097,6 +1097,10 @@ Body:
     Title: "What Nobody Finished: The Eraser"
   - Id: 90607
     Title: "What Nobody Finished: The Gnawed Heart"
+  - Id: 90608
+    Title: Slack Water
+  - Id: 90609
+    Title: "One More Second: Out to Sea"
   - Id: 99001
     Title: Something in Here
   - Id: 99002
@@ -1109,6 +1113,8 @@ Body:
     Title: Picky Eater
   - Id: 99007
     Title: Which Way Is Down
+  - Id: 99008
+    Title: Bottles in the Air
   - Id: 99005
     Title: "Wanted: Elites"
   - Id: 90101
@@ -1343,6 +1349,8 @@ Body:
     Title: "Hat: Octopus Hat"
   - Id: 96065
     Title: "Hat: Valkyrie Feather Band"
+  - Id: 96071
+    Title: "Hat: Sailor Hat"
   - Id: 96070
     Title: "Hat: Well-Chewed Pencil"
   - Id: 96069
@@ -1410,6 +1418,16 @@ Body:
     Title: "Half: Four Things"
   - Id: 97072
     Title: "The Eraser: Five Notes"
+  - Id: 97073
+    Title: "Bottles in the Air: The First Letter"
+  - Id: 97074
+    Title: "Bottles in the Air: The Second Letter"
+  - Id: 97075
+    Title: "Bottles in the Air: The Third Letter"
+  - Id: 97076
+    Title: "Bottles in the Air: The Fourth Letter"
+  - Id: 97077
+    Title: "Bottles in the Air: The Fifth Letter"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

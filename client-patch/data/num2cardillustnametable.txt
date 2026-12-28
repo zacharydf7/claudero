@@ -1644,6 +1644,12 @@
 63419#lord_corvin_vane_card#
 63420#찰스턴카드#
 63421#Beta_Scissore_Ng_Card#
+63422#Calmaring_Card#
+63423#대왕문어카드#
+63424#나이트메어카드#
+63425#Sea_Wind_Card#
+63426#해적스켈카드#
+63427#Hardrock_Titan_Card#
 63786#윌로우카드#
 63787#좀비카드#
 63788#포스포아카드#
@@ -3280,6 +3286,12 @@
 73396#Rgan_Chief_Clean_Card#
 73420#찰스턴카드#
 73421#Beta_Scissore_Ng_Card#
+73422#Calmaring_Card#
+73423#대왕문어카드#
+73424#나이트메어카드#
+73425#Sea_Wind_Card#
+73426#해적스켈카드#
+73427#Hardrock_Titan_Card#
 73786#윌로우카드#
 73787#좀비카드#
 73788#포스포아카드#
@@ -4277,6 +4289,11 @@
 83393#Yoscopus_G_Card#
 83394#Yormi_M_Card#
 83395#Encroached_Tan_Card#
+83422#Calmaring_Card#
+83423#대왕문어카드#
+83424#나이트메어카드#
+83425#Sea_Wind_Card#
+83426#해적스켈카드#
 83786#윌로우카드#
 83787#좀비카드#
 83788#포스포아카드#

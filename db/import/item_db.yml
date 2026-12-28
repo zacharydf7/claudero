@@ -1537,6 +1537,14 @@ Body:
       bonus bAtkRate,3;
       bonus bMatkRate,3;
       bonus bDelayrate,-2;
+  - Id: 18645
+    EquipLevelMin: 215
+    Script: |
+      bonus bAllStats,3;
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
+      bonus bRes,25;
+      bonus bMRes,25;
   # Bangungot Hospital's official rewards, which its relics buy (npc/custom/relics.txt, #193), scaled to its level. The
   # boots officially quicken at +12; here at +9, which a player of their level reaches.
   - Id: 2492
@@ -3430,6 +3438,60 @@ Body:
       Costume_Head_Mid: true
     ArmorLevel: 1
     View: 2378
+  # The Standing Sea (npc/custom/standing_sea.txt, #308)
+  - Id: 60778
+    AegisName: Still_Water
+    Name: Still Water
+    Type: Etc
+    Buy: 3100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60779
+    AegisName: Scrap_Of_Sail
+    Name: Scrap of Sail
+    Type: Etc
+    Buy: 3100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60780
+    AegisName: Held_Foam
+    Name: Held Foam
+    Type: Etc
+    Buy: 3100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60781
+    AegisName: Piece_Of_Shore
+    Name: Piece of Shore
+    Type: Etc
+    Buy: 9500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  # The Standstill's gear step (db/gear_steps.yml)
+  - Id: 60782
+    AegisName: Standstill_Tempering_Stone
+    Name: Standstill Tempering Stone
+    Type: Etc
+    Buy: 1500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Trade:
+      NoSell: true
+  - Id: 60783
+    AegisName: C_Sailor_Hat_Sewn
+    Name: Costume Sailor Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 798
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -11267,6 +11329,89 @@ Body:
     Script: |
       bonus2 bSubClass,Class_All,5+getrefine()/3;
       bonus bMaxHPrate,8;
+  # The Standing Sea's cards (mob_db.yml, standing_sea.txt)
+  - Id: 63422
+    AegisName: Whitecap_Card
+    Name: Whitecap Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bVit,5;
+  - Id: 63423
+    AegisName: Flotsam_Card
+    Name: Flotsam Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubSize,Size_Large,10;
+      bonus bMaxHPrate,5;
+  - Id: 63424
+    AegisName: White_Horse_Card
+    Name: White Horse Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus bAgi,8;
+      bonus bAspdRate,4;
+  - Id: 63425
+    AegisName: Fathom_Card
+    Name: Fathom Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMatk,30;
+      bonus bVariableCastrate,-6;
+  - Id: 63426
+    AegisName: All_Hands_Card
+    Name: All Hands Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtk,30;
+      bonus2 bAddClass,Class_All,4;
+  - Id: 63427
+    AegisName: Landfall_Card
+    Name: Landfall Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubClass,Class_Boss,15;
+      bonus bRes,40;
+      bonus bMRes,40;
+      bonus bNoKnockback;
   - Id: 63339
     AegisName: Briarhide_Card
     Name: Briarhide Card
@@ -113580,6 +113725,100 @@ Body:
     Script: |
       bonus2 bSubClass,Class_All,6+getrefine()/3;
       bonus bMaxHPrate,9;
+  - Id: 73422
+    AegisName: Foil_Whitecap_Card
+    Name: Foil Whitecap Card
+    Original: Whitecap_Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus2 bSubEle,Ele_Water,18;
+      bonus bVit,6;
+  - Id: 73423
+    AegisName: Foil_Flotsam_Card
+    Name: Foil Flotsam Card
+    Original: Flotsam_Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubSize,Size_Large,12;
+      bonus bMaxHPrate,6;
+  - Id: 73424
+    AegisName: Foil_White_Horse_Card
+    Name: Foil White Horse Card
+    Original: White_Horse_Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,7;
+      bonus bAgi,9;
+      bonus bAspdRate,5;
+  - Id: 73425
+    AegisName: Foil_Fathom_Card
+    Name: Foil Fathom Card
+    Original: Fathom_Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMatk,36;
+      bonus bVariableCastrate,-6;
+  - Id: 73426
+    AegisName: Foil_All_Hands_Card
+    Name: Foil All Hands Card
+    Original: All_Hands_Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtk,36;
+      bonus2 bAddClass,Class_All,5;
+  - Id: 73427
+    AegisName: Foil_Landfall_Card
+    Name: Foil Landfall Card
+    Original: Landfall_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubClass,Class_Boss,18;
+      bonus bRes,40;
+      bonus bMRes,40;
+      bonus bNoKnockback;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -129577,6 +129816,83 @@ Body:
     Script: |
       bonus bMaxHPrate,11;
       bonus bVit,11;
+  - Id: 83422
+    AegisName: Elite_Whitecap_Card
+    Name: Elite Whitecap Card
+    Original: Whitecap_Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus2 bSubEle,Ele_Water,21;
+      bonus bVit,7;
+  - Id: 83423
+    AegisName: Elite_Flotsam_Card
+    Name: Elite Flotsam Card
+    Original: Flotsam_Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubSize,Size_Large,14;
+      bonus bMaxHPrate,7;
+  - Id: 83424
+    AegisName: Elite_White_Horse_Card
+    Name: Elite White Horse Card
+    Original: White_Horse_Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bAgi,11;
+      bonus bAspdRate,6;
+  - Id: 83425
+    AegisName: Elite_Fathom_Card
+    Name: Elite Fathom Card
+    Original: Fathom_Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatk,42;
+      bonus bVariableCastrate,-6;
+  - Id: 83426
+    AegisName: Elite_All_Hands_Card
+    Name: Elite All Hands Card
+    Original: All_Hands_Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtk,42;
+      bonus2 bAddClass,Class_All,6;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -133533,6 +133849,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 75;
+  - Id: 62126
+    AegisName: Album_TheStandingSea
+    Name: The Standing Sea Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 76;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).
@@ -184715,6 +185041,27 @@ Body:
          autobonus3 "{ bonus2 bSkillAtk,\"RL_D_TAIL\",25; }",1000,10000,"RL_C_MARKER";
          bonus2 bSkillAtk,"RL_H_MINE",25;
       }
+  - Id: 859372
+    AegisName: Sailor_Hat_S2
+    Original: Sailor_Hat
+    Name: Sailor Hat
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Defense: 2
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    EquipLevelMin: 215
+    Refineable: true
+    View: 798
+    Script: |
+      bonus bAllStats,3;
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
+      bonus bRes,25;
+      bonus bMRes,25;
   # End of socketed gear.
 
 

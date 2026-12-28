@@ -711,6 +711,7 @@ enum e_mapflag : int16 {
 	MF_DROPBONUS, // Monsters drop their items <value>% more often
 	MF_OVERGROWN, // Elites come half as often and are Overgrown (ELITEMOD_OVERGROWN in mob.hpp)
 	MF_SPOREBOUND, // Elites are Sporebound (ELITEMOD_SPOREBOUND in mob.hpp)
+	MF_STANDSTILL, // Monsters within <value> cells of a player who stands still stop, too (stopped.hpp)
 	MF_MAX
 };
 

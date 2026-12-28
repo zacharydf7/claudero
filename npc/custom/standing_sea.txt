@@ -1,0 +1,717 @@
+//===== EvermoreRO Script ====================================
+//= The Standing Sea (a6_sea, act6.txt, #308), the Standstill's first map: a storm that stopped solid, out past
+//= Selvage's pier. Whoever stands still on it stops what's within 9 cells of them, for up to 5 seconds (the standstill
+//= mapflag, src/map/stopped.cpp).
+//= - What lives here has a trick each that takes a second or two (SeaWork), and stopping it in the middle breaks it.
+//= - Landfall, the boss (LandFight), only stops for somebody who stands still in his way.
+//= - Out to Sea (90609), the first part of One More Second. A6Sea has a bit for each of the three things that hang
+//=   where they shouldn't (0 to 2), and one for the lamp in the Barrel (3). Embla's lines are in F_SeaEmbla.
+//= - Bottles in the Air (99008): five letters, each with a hint to the next. A6Bottles is how many have been read after
+//=   the otter's, and the quest log keeps them (97073 to 97077).
+//============================================================
+a6_sea	mapflag	loadevent
+a6_sea	mapflag	standstill	9
+
+//===== What lives here ======================================
+// Every .Every seconds at most, one monster that's after a player does what it does, .Lead seconds after it shows. A
+// Flotsam hauls in the farthest player near it, a White Horse charges along a marked line, and a Fathom stops everyone
+// within .Deep cells of a marked spot. Each slot has three markers, #ss<slot>_0 to 2. .Gid is 0 for a free one. All
+// Hands come five at a time: when one has found somebody, so has its whole watch.
+-	script	SeaWork	-1,{
+OnInit:
+	.Map$ = "a6_sea";
+	.Every = 6;
+	.Lead = 2;
+	.Reach = 12;
+	.Slots = 8;
+	.Run = 14;
+	.Deep = 2;
+	.Trampled = 20;
+	.Hauled = 10;
+	.StopFor = 2000;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!getmapusers(.Map$) && !.Busy)
+		end;
+	freeloop(1);
+	.@now = gettimetick(2);
+	.Busy = 0;
+	for (.@s = 0; .@s < .Slots; .@s++) {
+		if (!.Gid[.@s])
+			continue;
+		if (.@now >= .Due[.@s])
+			callsub S_Do, .@s;
+		else
+			.Busy++;
+	}
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		callsub S_Near, .@aids[.@i], .@now;
+	end;
+
+// S_Near <account ID>, <now>: what's around a player.
+S_Near:
+	.@aid = getarg(0);
+	if (isdead(.@aid))
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+	.@n = getareaunits(BL_MOB, .Map$, .@x - .Reach, .@y - .Reach, .@x + .Reach, .@y + .Reach, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_STOPPED]) {
+			.@stopped += distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) <= getmapflag(.Map$, MF_STANDSTILL);
+			continue;
+		}
+		.@after = .@mob[UMOB_TARGETID] == .@aid;
+		if (.@mob[UMOB_MOBID] == 31870) {
+			.@watch |= .@after;
+			if (!.@mob[UMOB_TARGETID])
+				.@idle[.@idles++] = .@gids[.@i];
+		} else if (.@after && .@mob[UMOB_MOBID] >= 31867 && .@mob[UMOB_MOBID] <= 31869 && inarray(.Gid,
+			.@gids[.@i]) < 0) .@can[.@cans++] = .@gids[.@i];
+	}
+	for (.@i = 0; .@watch && .@i < .@idles; .@i++)
+		unitattack .@idle[.@i], .@aid;
+	if (.@stopped) {
+		attachrid .@aid;
+		callfunc "F_SlackStops", .@stopped;
+		detachrid;
+	}
+	if (.@cans && getarg(1) >= getd(".Rest" + .@aid)) {
+		setd ".Rest" + .@aid, getarg(1) + .Every;
+		callsub S_Start, .@can[rand(.@cans)], .@x, .@y, getarg(1), .@aid;
+	}
+	return;
+
+// S_Start <monster>, <x>, <y>, <now>, <account ID>: it shows what it's about to do to the player there.
+S_Start:
+	for (.@s = 0; .@s < .Slots; .@s++) {
+		if (!.Gid[.@s])
+			break;
+	}
+	if (.@s == .Slots)
+		return;
+	.@mark$ = "#ss" + .@s + "_";
+	getunitdata getarg(0), .@mob;
+	.X[.@s] = getarg(1);
+	.Y[.@s] = getarg(2);
+	.Who[.@s] = getarg(4);
+	switch (.@mob[UMOB_MOBID]) {
+	case 31867:
+		.Who[.@s] = callfunc("F_Farthest", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], .Reach);
+		if (!.Who[.@s])
+			return;
+		getmapxy .@m$, .@x, .@y, BL_PC, .Who[.@s];
+		if (distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) < 3)
+			return;
+		movenpc .@mark$ + 0, .@x, .@y;
+		specialeffect EF_LOCKON, AREA, .@mark$ + 0;
+		break;
+	case 31868:
+		.@end = callfunc("F_LineMark", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], getarg(1) - .@mob[UMOB_X], getarg(2) -
+			.@mob[UMOB_Y], .Run, .@mark$);
+		.X[.@s] = .@end / 1000;
+		.Y[.@s] = .@end % 1000;
+		callfunc "F_BossHold", getarg(0);
+		break;
+	case 31869:
+		movenpc .@mark$ + 0, getarg(1), getarg(2);
+		specialeffect EF_LOCKON, AREA, .@mark$ + 0;
+	}
+	.Gid[.@s] = getarg(0);
+	.Due[.@s] = getarg(3) + .Lead;
+	.Busy++;
+	return;
+
+// S_Do <slot>: it does it, unless it's dead or stopped by now.
+S_Do:
+	.@s = getarg(0);
+	.@gid = .Gid[.@s];
+	.Gid[.@s] = 0;
+	if (!unitexists(.@gid))
+		return;
+	getunitdata .@gid, .@mob;
+	if (.@mob[UMOB_MOBID] == 31868)
+		setunitdata .@gid, UMOB_MODE, getmonsterinfo(31868, MOB_MODE);
+	if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_STOPPED])
+		return;
+	switch (.@mob[UMOB_MOBID]) {
+	case 31867:
+		callsub S_Haul, .Who[.@s], .@mob[UMOB_X], .@mob[UMOB_Y];
+		return;
+	case 31868:
+		callfunc "F_Line", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], .X[.@s], .Y[.@s], .Trampled,
+			"A White Horse rides you down. Get off the line, or stop it before it goes!";
+		unitslide .@gid, .X[.@s], .Y[.@s];
+		if (unitexists(.Who[.@s]))
+			unitattack .@gid, .Who[.@s];
+		return;
+	case 31869:
+		specialeffect EF_STONECURSE, AREA, "#ss" + .@s + "_0";
+		.@n = getareaunits(BL_PC, .Map$, .X[.@s] - .Deep, .Y[.@s] - .Deep, .X[.@s] + .Deep, .Y[.@s] + .Deep, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			callfunc "F_StopPlayer", .@aids[.@i], .StopFor,
+				"The Fathom has stopped you! What hits you now lands when you go on. Step off the spot it marks.";
+	}
+	return;
+
+// S_Haul <account ID>, <x>, <y>: a Flotsam at that point pulls the player in, if they're still in reach.
+S_Haul:
+	if (!unitexists(getarg(0)))
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, getarg(0);
+	.@away = distance(.@x, .@y, getarg(1), getarg(2));
+	if (.@m$ != .Map$ || .@away < 2 || .@away > .Reach || !callfunc("F_InSight", .Map$, .@x, .@y, getarg(1), getarg(2)))
+		return;
+	callfunc "F_Struck", getarg(0), .Hauled, "A Flotsam's arm has you, and in you go. Stop it before it pulls!";
+	attachrid getarg(0);
+	if (Hp)
+		pushpc callfunc("F_Dir", getarg(1) - .@x, getarg(2) - .@y), .@away - 1;
+	detachrid;
+	return;
+}
+
+//===== Landfall =============================================
+// He charges along a marked line at whoever's farthest from him, faster than anybody runs, and shrugs off most of what
+// hits him. The first player on the line who has stood still for the last second stops him: nobody from there on is
+// hurt, and for .StopFor seconds what hits him piles up, and counts .Soft percent. When he goes on he stamps, .Stamp
+// cells around. At each .Mark percent of his HP, where hits stop for at least .StageFor seconds, he calls .Brood
+// Whitecaps, and after the first he charges twice a cycle.
+-	script	LandFight	-1,{
+OnInit:
+	.Map$ = "a6_sea";
+	.Mob = 31871;
+	.X = 362;
+	.Y = 290;
+	.Range = 26;
+	setarray .Mark, 66, 33, 0;
+	.StageFor = 20;
+	.Cycle = 14;
+	.Far = 26;
+	.Ridden = 35;
+	.StopFor = 8;
+	.Hard = 50;
+	.Soft = 150;
+	.Stamp = 4;
+	.Stamped = 30;
+	.Brood = 8;
+	.IdleFor = 60;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	.@now = gettimetick(2);
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X, .Y) > .Range + 2)
+		unitslide .Boss, .X, .Y;
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.At) {
+		if (!.@mob[UMOB_TARGETID])
+			return;
+		.At = .StageAt = .@now;
+		mapannounce .Map$, "Landfall has seen you. You can't outrun him. Stand still in his way!", bc_map, 0xFFB366;
+	}
+	if (!.@near) {
+		if (++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			unitslide .Boss, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (.StoppedTo) {
+		if (.@now < .StoppedTo)
+			return;
+		.StoppedTo = 0;
+		.StampAt = .@now + 2;
+		callfunc "F_BossHold", .Boss;
+		movenpc "#ldstamp", .@mob[UMOB_X], .@mob[UMOB_Y];
+		specialeffect EF_LOCKON, AREA, "#ldstamp";
+		unittalk .Boss, "Landfall : (He shakes himself. A foot comes up.)";
+		return;
+	}
+	if (.StampAt) {
+		if (.@now < .StampAt)
+			return;
+		.StampAt = 0;
+		setunitdata .Boss, UMOB_DAMAGETAKEN, .Hard;
+		specialeffect EF_EARTHSPIKE, AREA, "#ldstamp";
+		callfunc "F_Burst", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], .Stamp, .Stamped,
+			"Landfall comes down with both feet. When he shakes himself, get away from him!";
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	}
+	if (!.EndX && !.@mob[UMOB_TARGETID])
+		unitattack .Boss, .@near;
+	if (.@now >= .StageAt + .StageFor && .Stage < 2 && .@mob[UMOB_HP] <= callsub(S_Mark, .@mob[UMOB_MAXHP])) {
+		.Stage++;
+		.StageAt = .@now;
+		setunitdata .Boss, UMOB_HPMARK, .Stage < 2 ? callsub(S_Mark, .@mob[UMOB_MAXHP]) : 0;
+		callfunc "F_BroodCall", .Boss, .Map$, 31866, .Brood;
+		for (.@i = 0; .@i < .Brood; .@i++)
+			callfunc "F_Lesser", $@mobid[.@i], 40;
+		mapannounce .Map$, "The sea gets up and comes with him!", bc_map, 0xFFE070;
+	}
+	switch (.Beat++ % .Cycle) {
+	case 11:
+		if (!.Stage)
+			break;
+	case 2:
+		callsub S_Aim, .@mob[UMOB_X], .@mob[UMOB_Y];
+		break;
+	case 3:
+	case 12:
+		callsub S_Where;
+		break;
+	case 4:
+	case 13:
+		if (.EndX)
+			callsub S_Charge, .@now;
+	}
+	return;
+
+// S_Mark <max HP>: the HP that this stage's hits stop at.
+S_Mark:
+	return max(1, getarg(0) / 100 * .Mark[.Stage]);
+
+// S_Aim <x>, <y>: he holds still, and marks a line through whoever's farthest away and on.
+S_Aim:
+	.@who = callfunc("F_Farthest", .Map$, .X, .Y, .Range);
+	if (!.@who)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@who;
+	.FromX = getarg(0);
+	.FromY = getarg(1);
+	.@end = callfunc("F_LineMark", .Map$, .FromX, .FromY, .@x - .FromX, .@y - .FromY, .Far, "#ldline");
+	.EndX = .@end / 1000;
+	.EndY = .@end % 1000;
+	callfunc "F_BossHold", .Boss;
+	unittalk .Boss, "Landfall : (He puts his head down. The whole sea leans.)";
+	return;
+
+// S_Where: where everyone is, a second before he goes.
+S_Where:
+	deletearray .Aid;
+	.Aids = getareaunits(BL_PC, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .Aid);
+	for (.@i = 0; .@i < .Aids; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .Aid[.@i];
+		.AidAt[.@i] = .@x * 1000 + .@y;
+	}
+	return;
+
+// S_Charge <now>: he goes. The first one on the line who hasn't moved stops him right there.
+S_Charge:
+	.@dx = .EndX - .FromX;
+	.@dy = .EndY - .FromY;
+	.@len = max(.@dx, -.@dx, .@dy, -.@dy, 1);
+	.@at = .@len;
+	for (.@i = 0; .@i < .Aids; .@i++) {
+		if (!unitexists(.Aid[.@i]) || isdead(.Aid[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC, .Aid[.@i];
+		if (.@m$ != .Map$ || .AidAt[.@i] != .@x * 1000 + .@y)
+			continue;
+		for (.@s = 1; .@s < .@at; .@s++) {
+			if (distance(.@x, .@y, .FromX + .@dx * .@s / .@len, .FromY + .@dy * .@s / .@len) <= 1) {
+				.@at = .@s;
+				.@who = .Aid[.@i];
+				break;
+			}
+		}
+	}
+	if (.@who)
+		.@at = max(0, .@at - 2);
+	.@tox = .FromX + .@dx * .@at / .@len;
+	.@toy = .FromY + .@dy * .@at / .@len;
+	.EndX = 0;
+	if (.@at)	// 0 when whoever stopped him was right in front of him
+		callfunc "F_Line", .Map$, .FromX, .FromY, .@tox, .@toy, .Ridden,
+			"Landfall goes straight over you. He only stops for somebody who won't move!";
+	unitslide .Boss, .@tox, .@toy;
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	if (!.@who)
+		return;
+	.StoppedTo = getarg(0) + .StopFor;
+	setunitdata .Boss, UMOB_DAMAGETAKEN, .Soft;
+	sc_end SC_GOING, .Boss;	// or he can't be stopped twice within 8 seconds
+	sc_start SC_STOPPED, .StopFor * 1000, 0, 10000, SCSTART_NOAVOID, .Boss;
+	mapannounce .Map$, "Landfall runs into " + rid2name(.@who) + ", who doesn't move. Now!", bc_map, 0x99CCFF;
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come.
+S_Rested:
+	.At = .Idle = .Beat = .Stage = .StoppedTo = .StampAt = .EndX = .Aids = 0;
+	if (!.Boss)
+		return;
+	callfunc "F_BroodLeft", .Boss, true;
+	getunitdata .Boss, .@mob;
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	setunitdata .Boss, UMOB_DAMAGETAKEN, .Hard;
+	setunitdata .Boss, UMOB_HPMARK, callsub(S_Mark, .@mob[UMOB_MAXHP]);
+	return;
+}
+
+a6_sea,1,1,0	script	#ldstamp	HIDDEN_NPC,{
+	end;
+}
+a6_sea,1,1,0	duplicate(#ldstamp)	#ldline0	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ldline1	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ldline2	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss0_0	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss0_1	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss0_2	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss1_0	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss1_1	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss1_2	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss2_0	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss2_1	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss2_2	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss3_0	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss3_1	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss3_2	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss4_0	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss4_1	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss4_2	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss5_0	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss5_1	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss5_2	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss6_0	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss6_1	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss6_2	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss7_0	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss7_1	HIDDEN_NPC
+a6_sea,1,1,0	duplicate(#ldstamp)	#ss7_2	HIDDEN_NPC
+
+//===== Out to Sea ===========================================
+// Three things over the sea that weren't part of the storm, and the lamp in the Barrel, under the great wave, that
+// isn't stopped (90609). A6Sea has a bit for each, by the number after #sea.
+-	script	SeaThing	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "sea", ""));
+	mes "[" + strnpcinfo(1) + "]";
+	mes .See$[.@k];
+	if (checkquest(90609) != 1 || A6Sea & 1 << .@k || (.@k == 3 && (A6Sea & 7) != 7))
+		close;
+	next;
+	if (select("Stand still, and look at it properly:Leave it") == 2)
+		close;
+	close2;
+	progressbar "FFE070", 4;
+	if (A6Sea & 1 << .@k || checkquest(90609) != 1)
+		end;
+	A6Sea |= 1 << .@k;
+	callfunc "F_SeaMarks";
+	questinfo_refresh;
+	mes "[" + strnpcinfo(1) + "]";
+	mes .Look$[.@k];
+	close2;
+	if (.@k == 3)
+		dispbottom "Out to Sea: somebody lit that. Go and tell Embla in Selvage.", 0xFFE070;
+	else if ((A6Sea & 7) == 7)
+		dispbottom "Out to Sea: 3 of 3. They all came from behind the great wave. Go around its south end, and look " +
+			"into the Barrel. It's marked on your map.", 0xFFE070;
+	else
+		dispbottom "Out to Sea: " + callfunc("F_BitCount", A6Sea & 7) + " of 3.", 0x99CCFF;
+	end;
+
+OnInit:
+	setarray .See$,
+		"^777777A harbor lantern, hanging in the air as high as your head. There's no post. Six links of chain go up " +
+			"from it, and then there's no more chain.^000000",
+		"^777777A young sailor, between the ship's rail and the water. He's got one boot on. Somebody's thrown him a " +
+			"rope, and it's a foot from his hand.^000000",
+		"^777777A spark as big as an apple, and too bright to look at for long. It's still warm. There's a thin line " +
+			"of light behind it, going up, until you can't see it anymore.^000000",
+		"^777777A lamp, on a hook in the wall of water. Its flame flickers.^000000";
+	setarray .Look$,
+		"^777777It's lit. The flame's leaning right over, the way they do just before they go out. There's a brass " +
+			"plate underneath: ^0000FFTARRY, EAST QUAY^777777.^000000",
+		"^777777He isn't frightened. He isn't looking at the rope, either. He's looking up, and east, at " +
+			"^0000FFsomething a lot more interesting than falling in the sea^777777. There's light on his face. " +
+			"There's nothing over there now but the wave.^000000",
+		"^777777You follow the line of light down past the spark, to where it was going. From up here you can see " +
+			"over the wave. ^0000FFThere are chimneys behind it.^777777 There's smoke standing on every one.^000000",
+		"^777777It's been filled. Somebody's trimmed the wick. You stand very still, and everything else on this sea " +
+			"stops when you do. ^0000FFThe flame doesn't.^777777 Then, a long way down the tunnel, another one " +
+			"lights up.^000000";
+	end;
+
+OnPCLoadMapEvent:
+	if (strnpcinfo(2) == "sea0" && strcharinfo(3) == "a6_sea") {
+		callfunc "F_SeaMarks";
+		callfunc "F_BottleShow";
+	}
+	end;
+}
+a6_sea,118,226,4	duplicate(SeaThing)	Lantern#sea0	4_ED_ORB
+a6_sea,244,214,2	duplicate(SeaThing)	Man Overboard#sea1	4W_SAILOR
+a6_sea,316,120,4	duplicate(SeaThing)	Spark#sea2	4_ENERGY_WHITE
+a6_sea,356,189,4	duplicate(SeaThing)	Lamp#sea3	4_ENERGY_YELLOW
+
+// F_SeaMarks: what Out to Sea still has to look at, on the attached player's minimap.
+function	script	F_SeaMarks	{
+	setarray .@name$, "Lantern#sea0", "Man Overboard#sea1", "Spark#sea2", "Lamp#sea3";
+	.@left = checkquest(90609) != 1 ? 0 : (A6Sea & 7) == 7 ? ~A6Sea & 8 : ~A6Sea & 7;
+	for (.@k = 0; .@k < 4; .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, .@name$[.@k];
+		viewpoint .@left & 1 << .@k ? 1 : 2, .@x, .@y, 101 + .@k, 0xFFCC44;
+	}
+	return;
+}
+
+// The Barrel goes on to Tarry, which isn't open yet.
+a6_sea,363,187,0	script	#barrel	HIDDEN_WARP_NPC,2,1,{
+	end;
+
+OnTouch:
+	dispbottom "The tunnel goes on under the wave, and then the water's shut. You can get an arm through. (The rest " +
+		"of the Standstill isn't open yet.)", 0xCCCCCC;
+	end;
+}
+
+// F_SeaEmbla: what Embla (loose_roots.txt) has for the attached player about the Standing Sea. It returns when that's
+// nothing.
+function	script	F_SeaEmbla	{
+	switch (checkquest(90609)) {
+	case -1:
+		if (checkquest(90607) != 2 || checkquest(90608) != 2)
+			return;
+		mes "Halvard says you can walk on it. Good. I've been drawing it, every morning, from the end of the pier. " +
+			"It ought to be the easiest thing I've ever drawn. It doesn't move.";
+		next;
+		mes "[Embla]";
+		mes "But ^0000FFthree things are hanging in the air^000000 out there, and a storm doesn't hang things up. " +
+			"They were all on their way somewhere. ^0000FFI want to know where from.^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 215, 219) + ")^000000";
+		next;
+		if (select("I'll go and look:Not now") == 2)
+			close;
+		setquest 90609;
+		A6Sea = 0;
+		questinfo_refresh;
+		mes "[Embla]";
+		mes "I've marked them for you. One's on top of a wave, not far out. One's just off the front of the ship. " +
+			"And one's so high up the big wave that I've only ever drawn it as a dot.";
+		close;
+	case 1:
+		if (A6Sea == 15)
+			break;
+		if ((A6Sea & 7) != 7) {
+			mes "That's " + callfunc("F_BitCount", A6Sea & 7) + " of 3. Tell me exactly what you see. ^0000FFAnd " +
+				"which way it was going.^000000";
+		} else {
+			mes "^777777She draws a line back from each of the three. They meet behind the great wave.^000000";
+			mes "There's a way under it, Halvard says. The Barrel. ^0000FFGo around the south end of the wave, and " +
+				"look in.^000000 I've put it on your map.";
+		}
+		if (checkquest(99002) != 1)
+			close;
+		next;	// Spot the Difference is still going, and she has a hint for it.
+		mes "[Embla]";
+		return;
+	default:
+		return;
+	}
+	mes "A lantern with no post, a sailor looking the wrong way, and a spark that hadn't landed. ^777777She draws a " +
+		"line back from each of them. They meet behind the wave.^000000 Tarry. I've never heard of it.";
+	next;
+	select "There's a lamp in the tunnel, and it flickers";
+	mes "[Embla]";
+	mes "Flickers? ^777777She puts her pencil down. You've never seen her do that.^000000";
+	mes "Then somebody fills it. Somebody trims it. A whole sea has stopped, and the town behind it, I expect, and " +
+		"^0000FFone person hasn't^000000.";
+	next;
+	mes "[Embla]";
+	mes "How long do you think they've been in there?";
+	next;
+	if (!callfunc("F_ChairReward", "Embla", 60782))
+		close;
+	completequest 90609;
+	callfunc "F_AreaLegacy", "#UnmadeLegacy", 16384, 300, "One More Second";
+	callfunc "F_SelvageGrows";
+	questinfo_refresh;
+	mes "[Embla]";
+	mes "The water's shut at the far end of the Barrel. Halvard took a crowbar to it, and now he's got half a " +
+		"crowbar. ^0000FFGive me some time.^000000 I'll find us a way through.";
+	mes "Until then, look at the pier. ^777777There's a lamp on the end of it. It's lit.^000000 If they can see out, " +
+		"I want them to know that somebody's in.";
+	close;
+}
+
+// After Out to Sea somebody keeps a lamp lit at the end of Selvage's pier (F_SelvageGrows, loose_roots.txt).
+a6_camp,151,89,4	script	Pier Lamp#gr	4_ENERGY_YELLOW,{
+	mes "^777777A lamp on a hook, at the very end of the pier. The glass is clean. It's turned toward the great wave.^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+//===== Bottles in the Air ===================================
+// An otter on the quay has a bottle with a letter in it (99008). It says where the next one hangs, and so on: five more
+// over the sea, each only there once the one before has been read. A6Bottles is how many of those have been. The
+// letters so far are in the quest log, one in each entry from 97073 up.
+a6_camp,128,85,3	script	Otter#a6	4_SEA_OTTER,{
+	mes "[Otter]";
+	switch (checkquest(99008)) {
+	case -1:
+		if (checkquest(90608) != 2) {
+			mes "^777777An otter with tusks. It's got something under one arm, and it turns around so that you can't " +
+				"see what.^000000";
+			close;
+		}
+		mes "^777777The otter looks at you for a while. Then it takes a bottle out from under its arm, and rolls it " +
+			"over to you. There's a piece of paper inside.^000000";
+		next;
+		callfunc "F_BottleLetter", 0;
+		next;
+		mes "[Otter]";
+		mes "^777777The otter looks out at the sea, and then at you. It holds up five toes.^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 215, 219) + ")^000000";
+		next;
+		if (select("I'll find the others:Not now") == 2)
+			close;
+		setquest 99008;
+		callfunc "F_ClueNotes", 97073, true;
+		A6Bottles = 0;
+		questinfo_refresh;
+		mes "[Otter]";
+		mes "^777777It pats the bottle. It pats your foot. (Each letter says where to look for the next. Your quest " +
+			"log keeps them.)^000000";
+		close;
+	case 1:
+		if (A6Bottles < 5) {
+			mes "^777777The otter has put stones out in a row, one for each bottle. " + (A6Bottles ? "There's a " +
+				"bottle next to " + A6Bottles + " of the five." : "There are five of them, and nothing next to any.") +
+				"^000000";
+			next;
+			mes "^777777This is the last letter you've got:^000000";
+			callfunc "F_BottleLetter", A6Bottles;
+			close;
+		}
+		break;
+	default:
+		mes "^777777Six bottles, in a row, in the sun. The otter's asleep behind them, with one foot on the " +
+			"last.^000000";
+		close;
+	}
+	mes "^777777You put the last one down at the end of the row. The otter smells it, all over. Then it sits up very " +
+		"straight, and looks at the great wave.^000000";
+	next;
+	callfunc "F_SideDone", 99008, "#UnmadeLegacy", 32768, 250, "Bottles in the Air";
+	callfunc "F_SkySidePay", 60782;
+	for (.@k = 0; .@k < 5; .@k++)
+		callfunc "F_ClueNotes", 97073 + .@k, false;
+	questinfo_refresh;
+	mes "[Halvard]";
+	mes "^777777He has come over, and he's read it over your shoulder.^000000 So there's a child in there. Awake.";
+	mes "^777777He doesn't say anything else. But he goes and gets the good rope, and coils it, and puts it at the " +
+		"end of the pier.^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90608) == 2 && checkquest(99008) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99008) == 1 && A6Bottles == 5";
+	end;
+}
+
+-	script	SeaBottle	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "bottle", ""));
+	if (checkquest(99008) != 1 || A6Bottles != .@k)
+		end;
+	mes "[Bottle]";
+	mes "^777777It's stopped halfway through a turn, with the cork toward you. You pull it out of the air.^000000";
+	next;
+	callfunc "F_BottleLetter", .@k + 1;
+	close2;
+	if (checkquest(99008) != 1 || A6Bottles != .@k)
+		end;
+	A6Bottles++;
+	if (.@k < 4)
+		callfunc "F_ClueNotes", 97074 + .@k, true;
+	callfunc "F_BottleShow";
+	questinfo_refresh;
+	specialeffect2 EF_ENDURE;
+	dispbottom "Bottles in the Air: " + A6Bottles + " of 5." + (A6Bottles < 5 ? " The letter's in your quest log." :
+		" Take them back to the otter on Selvage's quay."), A6Bottles < 5 ? 0x99CCFF : 0xFFE070;
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a6_sea,66,252,4	duplicate(SeaBottle)	Bottle#bottle0	4_ENERGY_BLUE
+a6_sea,96,314,4	duplicate(SeaBottle)	Bottle#bottle1	4_ENERGY_BLUE
+a6_sea,150,257,4	duplicate(SeaBottle)	Bottle#bottle2	4_ENERGY_BLUE
+a6_sea,234,231,4	duplicate(SeaBottle)	Bottle#bottle3	4_ENERGY_BLUE
+a6_sea,333,204,4	duplicate(SeaBottle)	Bottle#bottle4	4_ENERGY_BLUE
+
+// F_BottleShow: the attached player only sees the bottle that comes next.
+function	script	F_BottleShow	{
+	for (.@k = 0; .@k < 5; .@k++) {
+		if (checkquest(99008) == 1 && A6Bottles == .@k)
+			cloakoffnpcself "Bottle#bottle" + .@k;
+		else
+			cloakonnpcself "Bottle#bottle" + .@k;
+	}
+	return;
+}
+
+// F_BottleLetter <n>: a letter, in the open dialog. The otter has the first (0).
+function	script	F_BottleLetter	{
+	switch (getarg(0)) {
+	case 0:
+		mes "\"To anybody. The way out is shut. I can get my arm through, so I can throw. When you throw something " +
+			"out there it goes a long way, and then it stops, and I can see it from the window.\"";
+		mes "\"I threw the next one at ^0000FFthe whale^000000. I think I got him behind the ear. Sorry, whale. L.\"";
+		break;
+	case 1:
+		mes "\"To anybody. I've counted everybody in town. It's a hundred and six, and the dog. Nobody's blinked. I " +
+			"know, because I've watched.\"";
+		mes "\"I threw one down ^0000FFthe big hole in the water^000000, to see how deep it is. It didn't get to the " +
+			"bottom. It's on its way. L.\"";
+		break;
+	case 2:
+		mes "\"To anybody. It might be my birthday. I lit every lamp in the street at the same time, and I had a " +
+			"bun. The buns don't run out. That's one good thing.\"";
+		mes "\"I threw one at ^0000FFthe lightning^000000. I thought it might start it off again. It didn't. L.\"";
+		break;
+	case 3:
+		mes "\"To anybody. There's a ship. The captain's looking straight at us. If she'd been a bit quicker, she'd " +
+			"have been home, and there'd be two of us. Or a hundred and eight.\"";
+		mes "\"So I wrote to her. It took eleven tries, but it's on her deck now, ^0000FFright up at the " +
+			"front^000000. L.\"";
+		break;
+	case 4:
+		mes "\"To the captain. I hope you don't mind. There's one bottle left, and I want everybody to see it.\"";
+		mes "\"I've been climbing up inside the wave. There's a crack, ^0000FFat the very top, in the middle, where " +
+			"it's highest^000000. I'm going to push it through. L.\"";
+		break;
+	default:
+		mes "\"To anybody. You can see our quay from here. Mom's on it. She's pointing up, and her mouth's open. She " +
+			"was saying something to me, and I only got the start.\"";
+		mes "\"I think it's 'Run'.\"";
+		mes "\"If you're reading this, you're not stopped either. ^0000FFPlease come.^000000 Liv.\"";
+	}
+	return;
+}

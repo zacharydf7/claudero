@@ -35,6 +35,7 @@
 #include "pc_groups.hpp"
 #include "pet.hpp"
 #include "script.hpp"
+#include "stopped.hpp"
 
 using namespace rathena;
 
@@ -1628,6 +1629,10 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 	if( status == &dummy_status )
 		return 0;
 
+	// Custom: what hits a stopped unit piles up (stopped.hpp), but not what it pays itself (2) or a coma (16).
+	if (hp > 0 && src != target && !(flag & (2 | 16)) && stopped_pile(src, *target, hp, skill_id))
+		return hp;
+
 	if (target->type == BL_MOB && hp > 0) {
 		// Custom: hits can't take a monster's HP below its mark, and two armies' monsters stop at half of each other's.
 		mob_data* md = reinterpret_cast<mob_data*>(target);
@@ -2951,6 +2956,8 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 		md->side = 0;
 		md->footing = 0;
 		md->touches[0] = md->touches[1] = 0;
+		md->ud.pile.clear();
+		md->pile_landing = false;
 		md->dummy = false;
 		md->ud.group_id = md->db->group_id;
 	}
@@ -9231,7 +9238,7 @@ static int16 status_calc_res(block_list *bl, status_change *sc, int32 res)
 	if (sc->getSCE(SC_TOXIN_OF_MANDARA))
 		res -= sc->getSCE(SC_TOXIN_OF_MANDARA)->val2;
 
-	return sc->hasSCE(SC_SOFT) ? 0 : (int16)cap_value(res, 0, SHRT_MAX);
+	return sc->hasSCE(SC_SOFT) || sc->hasSCE(SC_STOPPED) ? 0 : (int16)cap_value(res, 0, SHRT_MAX);
 }
 
 /**
@@ -9255,7 +9262,7 @@ static int16 status_calc_mres(block_list *bl, status_change *sc, int32 mres)
 	if (sc->getSCE(SC_GEF_NOCTURN))
 		mres -= sc->getSCE(SC_GEF_NOCTURN)->val2;
 
-	return sc->hasSCE(SC_SOFT) ? 0 : (int16)cap_value(mres, 0, SHRT_MAX);
+	return sc->hasSCE(SC_SOFT) || sc->hasSCE(SC_STOPPED) ? 0 : (int16)cap_value(mres, 0, SHRT_MAX);
 }
 
 /**
@@ -11253,6 +11260,9 @@ static bool status_change_start_post_delay(block_list* src, block_list* bl, sc_t
 
 	// Check for OPT1 stacking
 	if (sc->opt1 > OPT1_NONE && scdb->opt1 > OPT1_NONE) {
+		// Custom: a stun or freeze doesn't start a stopped unit again (stopped.hpp).
+		if (sc->hasSCE(SC_STOPPED))
+			return false;
 		for (const auto &status_it : status_db) {
 			sc_type opt1_type = status_it.second->type;
 
@@ -11400,6 +11410,11 @@ static bool status_change_start_post_delay(block_list* src, block_list* bl, sc_t
 	if(!(flag&SCSTART_LOADED)) // &4 - Do not parse val settings when loading SCs
 	switch(type)
 	{
+		case SC_STOPPED:	// stopped.hpp
+			unit_stop_walking(bl, USW_FIXPOS);
+			if (sc->hasSCE(SC_CAMP_FOAM))
+				tick = tick * STOPPED_FOAM / 100;
+			break;
 		/* Permanent effects */
 		case SC_AETERNA:
 		case SC_MODECHANGE:
@@ -14109,6 +14124,9 @@ int32 status_change_end( block_list* bl, enum sc_type type, int32 tid ){
 	status_data* status = status_get_status_data(*bl);
 
 	switch(type) {
+		case SC_STOPPED:
+			stopped_end(*bl);
+			break;
 		case SC_KEEPING:
 		case SC_BARRIER:
 			if (unit_data* ud = unit_bl2ud(bl); ud != nullptr) {

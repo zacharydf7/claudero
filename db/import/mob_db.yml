@@ -28184,6 +28184,241 @@ Body:
     MvpDrops:
       - Item: Selvage_Tempering_Stone
         Rate: 6000
+  - Id: 31866
+    AegisName: A6_WHITECAP
+    Name: Whitecap
+    Level: 215
+    Hp: 3600000
+    BaseExp: 205000
+    JobExp: 264450
+    Attack: 4900
+    Attack2: 480
+    Defense: 640
+    MagicDefense: 14
+    Resistance: 120
+    MagicResistance: 120
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 88
+    Dex: 268
+    Luk: 104
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    Drops:
+      - Item: Still_Water
+        Rate: 3000
+      - Item: Whitecap_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31867
+    AegisName: A6_FLOTSAM
+    Name: Flotsam
+    Level: 216
+    Hp: 8300000
+    BaseExp: 370000
+    JobExp: 477300
+    Attack: 5700
+    Attack2: 560
+    Defense: 760
+    MagicDefense: 14
+    Resistance: 300
+    MagicResistance: 60
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 88
+    Dex: 268
+    Luk: 104
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 190
+    AttackDelay: 1500
+    AttackMotion: 1000
+    ClientAttackMotion: 720
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Scrap_Of_Sail
+        Rate: 3000
+      - Item: Flotsam_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31868
+    AegisName: A6_WHITE_HORSE
+    Name: White Horse
+    Level: 217
+    Hp: 5800000
+    BaseExp: 295000
+    JobExp: 380550
+    Attack: 5500
+    Attack2: 520
+    Defense: 680
+    MagicDefense: 18
+    Resistance: 120
+    MagicResistance: 120
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 88
+    Dex: 268
+    Luk: 104
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 130
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Held_Foam
+        Rate: 3000
+      - Item: White_Horse_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31869
+    AegisName: A6_FATHOM
+    Name: Fathom
+    Level: 217
+    Hp: 4600000
+    BaseExp: 275000
+    JobExp: 354750
+    Attack: 4900
+    Attack2: 2150
+    Defense: 560
+    MagicDefense: 34
+    Resistance: 60
+    MagicResistance: 300
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 88
+    Dex: 268
+    Luk: 104
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 170
+    AttackDelay: 1300
+    AttackMotion: 800
+    ClientAttackMotion: 600
+    DamageMotion: 360
+    Ai: 05
+    Drops:
+      - Item: Still_Water
+        Rate: 5000
+      - Item: Fathom_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31870
+    AegisName: A6_ALL_HANDS
+    Name: All Hands
+    Level: 218
+    Hp: 5400000
+    BaseExp: 280000
+    JobExp: 361200
+    Attack: 5350
+    Attack2: 520
+    Defense: 700
+    MagicDefense: 16
+    Resistance: 120
+    MagicResistance: 120
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 88
+    Dex: 268
+    Luk: 104
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Scrap_Of_Sail
+        Rate: 3000
+      - Item: All_Hands_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31871
+    AegisName: A6_LANDFALL
+    Name: Landfall
+    Level: 219
+    Hp: 380000000
+    BaseExp: 2350000
+    JobExp: 3031500
+    Attack: 6300
+    Attack2: 2400
+    Defense: 720
+    MagicDefense: 36
+    Resistance: 180
+    MagicResistance: 180
+    Str: 276
+    Agi: 186
+    Vit: 204
+    Int: 190
+    Dex: 262
+    Luk: 120
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Earth
+    ElementLevel: 4
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Piece_Of_Shore
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Landfall_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31800
     AegisName: A6_CRUMB
     Name: Crumb

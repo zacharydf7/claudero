@@ -73,3 +73,11 @@ Body:
     Stats: 70
     Range: 150
     Bonus: 40
+  - Step: 8
+    Name: Standstill
+    Level: 215
+    Stone: 60782
+    Stones: 6
+    Stats: 80
+    Range: 175
+    Bonus: 45

@@ -7,7 +7,7 @@
 #include "cbasetypes.hpp"
 #include "mmo.hpp"
 
-#define MAX_MAPINDEX 2000
+#define MAX_MAPINDEX 4000
 
 //Some definitions for the major city maps.
 #define MAP_PRONTERA "prontera"

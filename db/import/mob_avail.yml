@@ -1692,6 +1692,18 @@ Body:
     Sprite: EP21_YOR_TAN
   - Mob: A6_GNAWER
     Sprite: EP20_BOSS_CLANER
+  - Mob: A6_WHITECAP
+    Sprite: POURING
+  - Mob: A6_FLOTSAM
+    Sprite: MD_GIANT_OCTOPUS
+  - Mob: A6_WHITE_HORSE
+    Sprite: ILL_NIGHTMARE
+  - Mob: A6_FATHOM
+    Sprite: EP14_MORS_BOSSA
+  - Mob: A6_ALL_HANDS
+    Sprite: EP14_MORS_MOB4
+  - Mob: A6_LANDFALL
+    Sprite: MD_PRI_DRAGON_2
   - Mob: A6_CRUMB
     Sprite: EP19_ICE_GANGU
   - Mob: GF_PAGE

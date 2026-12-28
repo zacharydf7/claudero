@@ -1122,6 +1122,12 @@ The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the a
 | Dreadmare | The Dread guardian (Waystone Tier 5) | Garment | Immune to Sleep; Damage taken from Boss monsters -10%; Max HP +8%; 10% chance to put the attacker to Sleep when hit |
 | Redline | The Revision guardian (Waystone Tier 30) | Headgear | ATK +4%; MATK +4%; ATK +1% and MATK +1% more for every 3 refine levels of the headgear; Max HP +6% |
 | The Other End | The World Root, every 25th floor | Garment | Damage taken -5%; Damage taken -1% more for every 3 refine levels of the garment; Max HP +8% |
+| Whitecap | The Standing Sea | Armor | Max HP +8%; Damage taken from Water attacks -15%; VIT +5 |
+| Flotsam | The Standing Sea | Shield | Damage taken from Large monsters -10%; Max HP +5% |
+| White Horse | The Standing Sea | Footgear | Max HP +6%; AGI +8; ASPD +4% |
+| Fathom | The Standing Sea | Accessory | MATK +30; Variable Cast Time -6% |
+| All Hands | The Standing Sea | Weapon | ATK +30; Physical damage +4% |
+| Landfall | The Standing Sea | Garment | Damage taken from bosses -15%; RES +40; MRES +40; Can't be knocked back |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -1195,6 +1201,7 @@ cards and the bonus.
 | On the Clock | The Raising Ground | Hodman, Plasterer, Shutterer | RES and MRES +40; Max HP +5% |
 | Second Thoughts | First Drafts | Scribble, Doodle, Ditto | All stats +3; after-cast delay -4% |
 | Second Helpings | The Gnawed Heart | Nibbler, Swallow, Aftertaste | Max HP +6%; ATK and MATK +4% |
+| Not Going Anywhere | The Standing Sea | Whitecap, White Horse, All Hands | Max HP +6%; Physical and magic damage +3% |
 
 ## Gloamhaven Manor (#269)
 

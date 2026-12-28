@@ -73,6 +73,12 @@ The cook in [Selvage](/guide/unmade) has Act 5's menu, and two dishes from the L
   Bent Stitch.
 - **Soft-shell soup:** +60 RES and MRES of your own. Takes 5 Soft Shell and 5 Length of Fur.
 
+Once you've finished **Slack Water**, on Selvage's quay, that cook also makes one from [the Standing
+Sea's](/guide/standstill) drops, at 550,000 zeny:
+
+- **Foam on toast:** what you pile up on a stopped creature lands 10% harder, and you're stopped for half as long. Takes 5
+  Held Foam and 5 Scrap of Sail.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.

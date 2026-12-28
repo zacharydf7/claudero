@@ -52,6 +52,9 @@ item on the board.
   Reckoning Ring, whose bursts make them soft. Then a Memory Rift of three maps. Last, the
   World Root, an endless descent where a root only grows on what dies next to it, with three grounds, six things to find
   and carry, a gardener at the other end, and knots that raise a unique's rank without a spare copy.
+- The first part of the Standstill (#308, levels 215 to 235): a harbor in Selvage and the Standing Sea, a storm at sea that
+  stopped solid, where standing still stops everything close and hits pile up until it goes on. Six monsters, a boss who
+  only stops for somebody who won't move, three quests, a hat, a dish and the eighth re-forging step.
 
 ## Next
 

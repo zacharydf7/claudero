@@ -145,6 +145,9 @@ PLACES = {
     'drafts-pile': ('first_drafts', "The Worm's Pile#fd0"), 'drafts-margin': ('first_drafts', 'Margin#fd'),
     'drafts-jar': ('first_drafts', 'Worm in a Jar#fd'),
     'gnawed-small': ('gnawed_heart', 'Something Small#gh'), 'gnawed-picky': ('gnawed_heart', 'Picky Eater#gh'),
+    'sea-halvard': ('standstill', 'Quaymaster Halvard#a6'), 'sea-otter': ('standing_sea', 'Otter#a6'),
+    'sea-lantern': ('standing_sea', 'Lantern#sea0'), 'sea-overboard': ('standing_sea', 'Man Overboard#sea1'),
+    'sea-lamp': ('standing_sea', 'Lamp#sea3'),
     'glast-agneta': ('glast_fall', 'Sister Agneta#gf'), 'glast-stable': ('glast_fall', 'Stable Hand#gf'),
     'glast-knight': ('glast_fall', 'White Knight#gf'), 'glast-captain': ('glast_fall', 'Khalitzburg#gf'),
     'glast-king': ('glast_fall', 'King Schmidt#gf'), 'tomb-corbin': ('tomb_of_remorse', 'Corbin#tra'),
@@ -172,6 +175,7 @@ def pictures():
     all_of['ground-overseer'] = wild('a6_ground', 164, 181, '22363')
     all_of['drafts-master'] = wild('a6_draft', 180, 178, '21532')
     all_of['gnawed-gnawer'] = wild('a6_gnawed', 150, 274, '21980')
+    all_of['sea-landfall'] = wild('a6_sea', 362, 290, '22178')
     return all_of
 
 

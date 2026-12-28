@@ -372,6 +372,37 @@
     "ranged": 40,
     "magicReduction": 40
    }
+  },
+  {
+   "band": "standstill",
+   "name": "The Standstill",
+   "minLevel": 215,
+   "maxLevel": 235,
+   "caps": {
+    "race": 250,
+    "size": 235,
+    "element": 255,
+    "boss": 30,
+    "skill": 430,
+    "atkRate": 40,
+    "range": 175,
+    "critDamage": 60,
+    "patk": 40,
+    "magicRace": 250,
+    "magicSize": 225,
+    "magicElement": 340,
+    "magicBoss": 30,
+    "magicSkillElement": 340,
+    "matkRate": 40,
+    "smatk": 40,
+    "subRace": 40,
+    "subElement": 45,
+    "subSize": 40,
+    "subBoss": 40,
+    "melee": 40,
+    "ranged": 40,
+    "magicReduction": 40
+   }
   }
  ]
 }

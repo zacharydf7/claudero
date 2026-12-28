@@ -3685,6 +3685,8 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 			bonus += (md->level-md->db->lv)*battle_config.mobs_level_up_exp_rate;
 		if (md->sc.hasSCE(SC_SOFT))	// Custom: battle_first_touch
 			bonus += SOFT_EXP;
+		if (md->pile_landing)	// Custom: its own pile killed it (stopped.hpp)
+			bonus += STOPPED_EXP;
 
 		for( i = 0; i < md->dmglog.size(); i++ ){
 			const s_dmglog& entry = md->dmglog[i];

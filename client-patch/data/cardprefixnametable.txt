@@ -1639,6 +1639,12 @@
 63419#Betrothed#
 63420#Revised#
 63421#Tended#
+63422#Cresting#
+63423#Drifting#
+63424#Galloping#
+63425#Fathomless#
+63426#Crewed#
+63427#Landed#
 63786#Barkskin#
 63787#Lost#
 63788#Graveborn#
@@ -3275,6 +3281,12 @@
 73396#Gnawing#
 73420#Revised#
 73421#Tended#
+73422#Cresting#
+73423#Drifting#
+73424#Galloping#
+73425#Fathomless#
+73426#Crewed#
+73427#Landed#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -4272,6 +4284,11 @@
 83393#Bitter#
 83394#Gapped#
 83395#Bloated#
+83422#Cresting#
+83423#Drifting#
+83424#Galloping#
+83425#Fathomless#
+83426#Crewed#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

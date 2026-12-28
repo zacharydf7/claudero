@@ -2463,6 +2463,20 @@ QuestInfoList[90607] = {
 	},
 	Summary = "The Gnawed Heart"
 }
+QuestInfoList[90608] = {
+	Title = "Slack Water",
+	Description = {
+		"There's a sea past Selvage's pier that has stopped. Whoever stands still on it stops what's around them too, and all that hits a stopped creature lands at once when it goes on. Walk out from the end of the pier, stand still until 3 of them are stopped around you at the same time, and let 5 of them fall to what has piled up on them. Your party's kills count too. Then go back to Quaymaster Halvard on the quay."
+	},
+	Summary = "The Standing Sea"
+}
+QuestInfoList[90609] = {
+	Title = "One More Second: Out to Sea",
+	Description = {
+		"Three things are hanging over the Standing Sea that weren't part of the storm: a lantern on top of a wave not far out, a sailor just off the front of the ship, and a spark high up on the great wave. Look at each of them. They're marked on your map. Then go around the south end of the great wave and look into the Barrel, the tunnel under it. Tell Embla in Selvage what you saw."
+	},
+	Summary = "The Standing Sea"
+}
 QuestInfoList[99001] = {
 	Title = "Something in Here",
 	Description = {
@@ -2504,6 +2518,13 @@ QuestInfoList[99007] = {
 		"The tip of a root came up through the floor in Selvage and went back down. Follow it down for three floors, for Wellsinker Dagny. Whatever dies within 7 cells of the tip feeds it, and once it has had enough it grows on, so go with it. Your party has three lanterns, and a death puts one out. If all three go out, start again. After the third floor, go back to Dagny."
 	},
 	Summary = "The World Root"
+}
+QuestInfoList[99008] = {
+	Title = "Bottles in the Air",
+	Description = {
+		"The otter on Selvage's quay has a bottle with a letter in it. Five more are hanging over the Standing Sea, one after the other: each letter says where to look for the next. They aren't marked on your map. The letters so far are in your quest log. Take the last one back to the otter."
+	},
+	Summary = "The Standing Sea"
 }
 QuestInfoList[99005] = {
 	Title = "Wanted: Elites",
@@ -3120,6 +3141,13 @@ QuestInfoList[96066] = {
 	},
 	Summary = "Act 5"
 }
+QuestInfoList[96071] = {
+	Title = "Hat: Sailor Hat",
+	Description = {
+		"The Hatter in Selvage will make you a Sailor Hat for 40 Still Water, 40 Scrap of Sail, 40 Held Foam, 3 Piece of Shore and 600,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Standstill"
+}
 QuestInfoList[96070] = {
 	Title = "Hat: Well-Chewed Pencil",
 	Description = {
@@ -3264,6 +3292,41 @@ QuestInfoList[97072] = {
 		"The notes at the bottom of the piles in First Drafts, in order, counterclockwise from the southeast. Southeast: \"Another bad one. I put it on the floor, and it was gone in the morning. How very handy.\" East: \"It only takes what I've crossed out. I've been leaving a bit extra. It looks hungry.\" North: \"It's bigger. I don't think I'll make one of those again.\" West: \"I've finished! It's all done, and it's good. I've nothing left to throw away. I'd better tell it.\" Southwest: \"I didn't tell it.\" Margin wants to know what is doing the eating, and why."
 	},
 	Summary = "First Drafts"
+}
+QuestInfoList[97073] = {
+	Title = "Bottles in the Air: The First Letter",
+	Description = {
+		"\"To anybody. The way out is shut. I can get my arm through, so I can throw. When you throw something out there it goes a long way, and then it stops, and I can see it from the window.\" \"I threw the next one at the whale. I think I got him behind the ear. Sorry, whale. L.\""
+	},
+	Summary = "The Standing Sea"
+}
+QuestInfoList[97074] = {
+	Title = "Bottles in the Air: The Second Letter",
+	Description = {
+		"\"To anybody. I've counted everybody in town. It's a hundred and six, and the dog. Nobody's blinked. I know, because I've watched.\" \"I threw one down the big hole in the water, to see how deep it is. It didn't get to the bottom. It's on its way. L.\""
+	},
+	Summary = "The Standing Sea"
+}
+QuestInfoList[97075] = {
+	Title = "Bottles in the Air: The Third Letter",
+	Description = {
+		"\"To anybody. It might be my birthday. I lit every lamp in the street at the same time, and I had a bun. The buns don't run out. That's one good thing.\" \"I threw one at the lightning. I thought it might start it off again. It didn't. L.\""
+	},
+	Summary = "The Standing Sea"
+}
+QuestInfoList[97076] = {
+	Title = "Bottles in the Air: The Fourth Letter",
+	Description = {
+		"\"To anybody. There's a ship. The captain's looking straight at us. If she'd been a bit quicker, she'd have been home, and there'd be two of us. Or a hundred and eight.\" \"So I wrote to her. It took eleven tries, but it's on her deck now, right up at the front. L.\""
+	},
+	Summary = "The Standing Sea"
+}
+QuestInfoList[97077] = {
+	Title = "Bottles in the Air: The Fifth Letter",
+	Description = {
+		"\"To the captain. I hope you don't mind. There's one bottle left, and I want everybody to see it.\" \"I've been climbing up inside the wave. There's a crack, at the very top, in the middle, where it's highest. I'm going to push it through. L.\""
+	},
+	Summary = "The Standing Sea"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

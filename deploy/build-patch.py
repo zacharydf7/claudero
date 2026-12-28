@@ -38,23 +38,25 @@ QUESTS = "SystemEN/OngoingQuests.lub"
 ACHIEVEMENTS = "SystemEN/achievements.lub"
 # What goes in an archive of its own instead of patch.grf, each listed in deploy/client/DATA.INI.
 ARCHIVES = {
-    # Acts 1 and 2, every act's camp and Gloamhaven Manor
+    # Acts 1 and 2, the five acts' camps and Gloamhaven Manor
     "act1-2.grf": re.compile(
-        r"data/((a\d_camp|a1_(den|man\d[lr]|(fild|dun)\d+)|a2_(crypt|(fild|hive|dun)\d+))\.(gat|gnd|rsw)"
+        r"data/((a[1-5]_camp|a1_(den|man\d[lr]|(fild|dun)\d+)|a2_(crypt|(fild|hive|dun)\d+))\.(gat|gnd|rsw)"
         r"|(texture|model)/(hubs|manor|fields|act1dun|act2|act2dun)/.+)"),
-    "act3-4.grf": re.compile(
-        r"data/((a3_(cove|isle|lib|nest|wreck|(fild|root|dun)\d+)|a4_(shore|(fild|abbey|dun|fire)\d+))\.(gat|gnd|rsw)"
-        r"|(texture|model)/act[34](dun)?/.+)"),
-    # Act 5, and the acts' instances with their minimaps
-    "act5.grf": re.compile(
-        r"data/((a5_(forge|(fild|wyrm|ice|tem|dun)\d+)|a\d_deep)\.(gat|gnd|rsw)|texture/유저인터페이스/map/a\d_deep\.bmp"
-        r"|(texture|model)/(act5(dun)?|deep)/.+)"),
+    # Acts 3 to 5, and the acts' instances with their minimaps
+    "act3-5.grf": re.compile(
+        r"data/((a3_(cove|isle|lib|nest|wreck|(fild|root|dun)\d+)|a4_(shore|(fild|abbey|dun|fire)\d+)"
+        r"|a5_(forge|(fild|wyrm|ice|tem|dun)\d+)|a\d_deep)\.(gat|gnd|rsw)|texture/유저인터페이스/map/a\d_deep\.bmp"
+        r"|(texture|model)/(act[345](dun)?|deep)/.+)"),
     # The lands after Act 5, and the Market Square. Their minimaps are here too, because patch.grf is nearly at its size
     # limit.
     "lands.grf": re.compile(
         r"data/((texture/유저인터페이스/map/)?(market|a1_ember\d+|a2_(glass\d+|sealed)|a3_(tide\d+|shrine)"
         r"|a4_(soul|crypt)\d+|a5_(isles|coil|rime|vault\d+|works|beds|heart)|a6_(roots|vale\d|ground|draft|gnawed)|root_(wood|sand|sea|end))\.(gat|gnd|rsw|bmp)"
         r"|(texture|model)/(market|ember|glass|tide|soul|sky|forge|unmade|root)/.+)"),
+    # The Standstill, and Selvage, which has its harbor
+    "still.grf": re.compile(
+        r"data/((texture/유저인터페이스/map/)?a6_(camp|sea)\.(gat|gnd|rsw|bmp)"
+        r"|(texture|model)/still/.+)"),
 }
 GENERATED = {"patch.grf", *ARCHIVES, "iro.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml",
              EXTERNAL_SETTINGS.lower()}
