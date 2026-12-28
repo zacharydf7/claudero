@@ -116,7 +116,7 @@ market,121,91,2	script	Homunculus Researcher#mk	4_M_ALCHE_C,{
 		mes "Bring me an evolved homunculus at level 99 or higher, and I'll grow it into a Homunculus S.";
 		close;
 	}
-	if (!countitem(Strange_Embryo)) {
+	if (!countitem("Strange_Embryo")) {
 		.@class = gethominfo(1);
 		if (.@class < 6009 || .@class > 6016 || gethominfo(6) < 99) {
 			mes "Bring me an evolved homunculus at level 99 or higher, and I'll grow it into a Homunculus S.";
@@ -129,7 +129,7 @@ market,121,91,2	script	Homunculus Researcher#mk	4_M_ALCHE_C,{
 			close;
 		morphembryo;
 		mes "[Homunculus Researcher]";
-		if (!countitem(Strange_Embryo)) {
+		if (!countitem("Strange_Embryo")) {
 			mes "It didn't take. Call your homunculus out, make room in your bag and try again.";
 			close;
 		}

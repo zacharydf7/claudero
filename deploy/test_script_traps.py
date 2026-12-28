@@ -210,6 +210,16 @@ def shared_arrays(texts):
     return sorted(name for name in set().union(*filled) if sum(name in names for names in written) > 1)
 
 
+def bare_items(text, names):
+    """The items given to an item command by a name of theirs without quotes."""
+    found = []
+    for line in text.split('\n'):
+        code = re.sub(r'//.*', '', re.sub(r'"(?:[^"\\]|\\.)*"', '""', line))
+        if re.search(r'item|checkweight|F_(?:Have|Take)\b', code):
+            found += [word for word in re.findall(r"(?<![\w.@$#'])[A-Za-z]\w*", code) if word in names]
+    return found
+
+
 class ScriptTrapTests(unittest.TestCase):
     def test_arrays_should_be_filled_by_one_script_when_given_every_server_wide_one(self):
         self.assertEqual(shared_arrays(['setarray $@A$[1], "x";', 'setarray $@A$, "y";', 'setarray $@B, 1;',
@@ -224,6 +234,19 @@ class ScriptTrapTests(unittest.TestCase):
             code = re.sub(r'//.*', '', path.read_text(encoding='utf-8'))
             used = set(re.findall(r'(?<![\w"$@.#])(?:ET|EF|SC|SCSTART|QMARK|QTYPE)_\w+', code))
             self.assertEqual(used - known, set(), path.name)
+
+    def test_bare_items_should_find_only_unquoted_names_when_given_item_commands(self):
+        self.assertEqual(bare_items('\tif (countitem(Some_Item) + .Some_Item)\n\tgetitem "Some_Item", 1; // Some_Item\n'
+                                    '\tdelitem Other_Item, 1;\n\tSome_Item = 1;', {'Some_Item', 'Other_Item'}),
+                         ['Some_Item', 'Other_Item'])
+
+    def test_scripts_should_quote_an_items_name_when_they_use_one(self):
+        # A bare one is read as a variable: 0.
+        names = {name for path in [*(ROOT / 'db/re').glob('item_db*.yml'), ROOT / 'db/import/item_db.yml']
+                 for name in re.findall(r'^    AegisName: "?(\w+)', path.read_text(encoding='utf-8'), re.M)}
+        self.assertIn('Strange_Embryo', names)
+        for path in SCRIPTS:
+            self.assertEqual(bare_items(path.read_text(encoding='utf-8'), names), [], path.name)
 
     def test_scripts_should_not_name_a_monsters_field_when_the_server_has_none_by_that_name(self):
         exported = (ROOT / 'src/map/script_constants.hpp').read_text(encoding='utf-8')
