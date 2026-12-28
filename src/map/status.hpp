@@ -1549,7 +1549,8 @@ enum sc_type : int16 {
 	SC_CAMP_SHELL,
 	SC_STOPPED,	// stopped.hpp
 	SC_GOING,
-	SC_CAMP_FOAM,	// one more meal
+	SC_CAMP_FOAM,	// more meals
+	SC_CAMP_ROLL,
 
 	SC_MAX, //Automatically updated max, used in for's to check we are within bounds.
 };

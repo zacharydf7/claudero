@@ -1101,6 +1101,8 @@ Body:
     Title: Slack Water
   - Id: 90609
     Title: "One More Second: Out to Sea"
+  - Id: 90610
+    Title: "One More Second: What Were They Doing?"
   - Id: 99001
     Title: Something in Here
   - Id: 99002
@@ -1115,6 +1117,8 @@ Body:
     Title: Which Way Is Down
   - Id: 99008
     Title: Bottles in the Air
+  - Id: 99009
+    Title: The Long Run
   - Id: 99005
     Title: "Wanted: Elites"
   - Id: 90101
@@ -1349,6 +1353,8 @@ Body:
     Title: "Hat: Octopus Hat"
   - Id: 96065
     Title: "Hat: Valkyrie Feather Band"
+  - Id: 96072
+    Title: "Hat: Party Hat"
   - Id: 96071
     Title: "Hat: Sailor Hat"
   - Id: 96070

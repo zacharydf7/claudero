@@ -1128,6 +1128,12 @@ The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the a
 | Fathom | The Standing Sea | Accessory | MATK +30; Variable Cast Time -6% |
 | All Hands | The Standing Sea | Weapon | ATK +30; Physical damage +4% |
 | Landfall | The Standing Sea | Garment | Damage taken from bosses -15%; RES +40; MRES +40; Can't be knocked back |
+| Minutemoth | Tarry | Armor | Max HP +6%; Damage taken from Wind attacks -15%; AGI +5 |
+| Fairing | Tarry | Weapon | ATK +25; Physical damage to Medium monsters +6% |
+| Lampion | Tarry | Footgear | Max HP +5%; DEX +8; ASPD +4% |
+| Shusher | Tarry | Garment | Damage taken from Shadow attacks -15%; Damage taken from Neutral attacks -8% |
+| Upright | Tarry | Shield | Damage taken from Formless monsters -10%; Max HP +5% |
+| The Grand Finale | Tarry | Accessory | All stats +8; After Skill Delay -6% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -1202,6 +1208,7 @@ cards and the bonus.
 | Second Thoughts | First Drafts | Scribble, Doodle, Ditto | All stats +3; after-cast delay -4% |
 | Second Helpings | The Gnawed Heart | Nibbler, Swallow, Aftertaste | Max HP +6%; ATK and MATK +4% |
 | Not Going Anywhere | The Standing Sea | Whitecap, White Horse, All Hands | Max HP +6%; Physical and magic damage +3% |
+| Festival Night | Tarry | Minutemoth, Fairing, Lampion | All stats +4; Physical and magic damage +3% |
 
 ## Gloamhaven Manor (#269)
 

@@ -1179,6 +1179,200 @@ a6_sea,352,41,3,3	monster	All Hands	31870,5,15000,8000
 a6_sea,349,120,3,3	monster	All Hands	31870,5,15000,8000
 a6_sea,362,290,0,0	boss_monster	Landfall	31871,1,3600000,600000
 
+//===== Tarry ================================================
+// Minutemoths in fours along the streets, Fairings around the square and on the quay, Lampions under the lanterns,
+// Shushers behind the houses, and Uprights wherever somebody has left one. The Grand Finale stands in the square
+// (FinaleFight, tarry.txt).
+a6_tarry,265,174,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,208,138,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,223,244,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,301,233,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,134,278,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,93,105,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,191,260,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,96,71,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,297,97,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,240,112,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,266,223,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,164,179,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,162,251,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,147,110,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,295,267,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,213,83,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,265,130,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,218,105,2,2	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,216,182,4,4	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,183,180,4,4	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,237,181,4,4	monster	Minutemoth	31872,4,5000,3000
+a6_tarry,27,139,3,3	monster	Minutemoth	31872,3,5000,3000
+a6_tarry,30,56,3,3	monster	Minutemoth	31872,3,5000,3000
+a6_tarry,63,152,3,3	monster	Minutemoth	31872,3,5000,3000
+a6_tarry,37,296,3,3	monster	Minutemoth	31872,3,5000,3000
+a6_tarry,69,65,3,3	monster	Minutemoth	31872,3,5000,3000
+a6_tarry,28,104,3,3	monster	Minutemoth	31872,3,5000,3000
+a6_tarry,218,151,4,4	monster	Fairing	31873,2,5000,3000
+a6_tarry,199,173,4,4	monster	Fairing	31873,2,5000,3000
+a6_tarry,216,191,4,4	monster	Fairing	31873,2,5000,3000
+a6_tarry,185,179,4,4	monster	Fairing	31873,2,5000,3000
+a6_tarry,238,180,4,4	monster	Fairing	31873,2,5000,3000
+a6_tarry,223,177,4,4	monster	Fairing	31873,2,5000,3000
+a6_tarry,202,202,4,4	monster	Fairing	31873,2,5000,3000
+a6_tarry,166,107,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,134,243,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,171,250,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,133,278,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,123,106,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,132,182,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,169,186,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,135,129,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,135,205,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,135,90,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,101,146,3,3	monster	Fairing	31873,2,5000,3000
+a6_tarry,101,87,3,3	monster	Fairing	31873,2,5000,3000
+a6_tarry,101,66,3,3	monster	Fairing	31873,2,5000,3000
+a6_tarry,96,283,3,3	monster	Fairing	31873,2,5000,3000
+a6_tarry,93,112,3,3	monster	Fairing	31873,2,5000,3000
+a6_tarry,96,257,3,3	monster	Fairing	31873,2,5000,3000
+a6_tarry,93,236,3,3	monster	Fairing	31873,2,5000,3000
+a6_tarry,103,128,3,3	monster	Fairing	31873,2,5000,3000
+a6_tarry,261,289,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,267,161,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,263,226,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,297,182,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,264,84,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,302,143,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,305,235,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,271,142,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,266,262,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,263,114,2,2	monster	Fairing	31873,1,5000,3000
+a6_tarry,300,206,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,291,281,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,133,184,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,296,159,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,264,232,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,203,254,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,143,251,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,206,145,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,259,85,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,90,157,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,134,78,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,210,280,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,250,181,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,204,118,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,137,121,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,268,143,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,230,242,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,129,99,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,102,222,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,175,180,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,191,101,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,98,188,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,159,174,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,96,283,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,98,87,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,98,258,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,266,118,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,96,112,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,289,89,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,301,189,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,107,63,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,117,179,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,282,191,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,225,108,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,152,107,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,138,159,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,186,162,3,3	monster	Lampion	31874,1,5000,3000
+a6_tarry,220,169,3,3	monster	Lampion	31874,1,5000,3000
+a6_tarry,203,177,3,3	monster	Lampion	31874,1,5000,3000
+a6_tarry,231,195,3,3	monster	Lampion	31874,1,5000,3000
+a6_tarry,251,59,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,295,128,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,275,210,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,272,66,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,256,196,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,292,251,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,312,86,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,323,178,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,350,204,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,272,285,2,2	monster	Lampion	31874,1,5000,3000
+a6_tarry,161,70,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,243,54,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,185,229,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,233,129,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,161,277,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,188,75,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,175,194,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,187,303,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,187,157,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,239,270,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,243,172,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,155,129,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,184,56,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,177,135,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,161,145,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,177,275,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,160,229,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,110,69,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,163,166,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,149,293,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,48,257,3,3	monster	Shusher	31875,1,5000,3000
+a6_tarry,77,263,3,3	monster	Shusher	31875,1,5000,3000
+a6_tarry,69,192,3,3	monster	Shusher	31875,1,5000,3000
+a6_tarry,63,237,3,3	monster	Shusher	31875,1,5000,3000
+a6_tarry,43,131,3,3	monster	Shusher	31875,1,5000,3000
+a6_tarry,40,223,3,3	monster	Shusher	31875,1,5000,3000
+a6_tarry,70,102,3,3	monster	Shusher	31875,1,5000,3000
+a6_tarry,49,59,3,3	monster	Shusher	31875,1,5000,3000
+a6_tarry,78,139,3,3	monster	Shusher	31875,1,5000,3000
+a6_tarry,72,285,3,3	monster	Shusher	31875,1,5000,3000
+a6_tarry,251,301,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,295,297,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,314,282,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,340,200,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,309,65,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,260,224,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,315,261,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,282,241,2,2	monster	Shusher	31875,1,5000,3000
+a6_tarry,82,126,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,61,195,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,34,63,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,40,201,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,48,172,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,36,234,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,52,129,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,46,295,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,77,82,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,38,151,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,77,227,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,58,65,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,104,107,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,97,86,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,96,284,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,99,160,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,95,190,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,102,242,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,95,262,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,146,246,2,2	monster	Upright	31876,1,15000,8000
+a6_tarry,133,290,2,2	monster	Upright	31876,1,15000,8000
+a6_tarry,137,176,2,2	monster	Upright	31876,1,15000,8000
+a6_tarry,131,103,2,2	monster	Upright	31876,1,15000,8000
+a6_tarry,158,179,2,2	monster	Upright	31876,1,15000,8000
+a6_tarry,135,70,2,2	monster	Upright	31876,1,15000,8000
+a6_tarry,173,109,2,2	monster	Upright	31876,1,15000,8000
+a6_tarry,266,244,2,2	monster	Upright	31876,1,15000,8000
+a6_tarry,272,216,2,2	monster	Upright	31876,1,15000,8000
+a6_tarry,267,114,2,2	monster	Upright	31876,1,15000,8000
+a6_tarry,261,183,2,2	monster	Upright	31876,1,15000,8000
+a6_tarry,295,275,2,2	monster	Upright	31876,1,15000,8000
+a6_tarry,270,139,2,2	monster	Upright	31876,1,15000,8000
+a6_tarry,290,189,2,2	monster	Upright	31876,1,15000,8000
+a6_tarry,295,158,2,2	monster	Upright	31876,1,15000,8000
+a6_tarry,304,255,2,2	monster	Upright	31876,1,15000,8000
+a6_tarry,207,201,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,232,184,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,190,169,3,3	monster	Upright	31876,1,15000,8000
+a6_tarry,211,181,0,0	boss_monster	The Grand Finale	31877,1,3600000,600000
+
 //===== Areas ================================================
 // The Unmade's areas and waypoints, for the area banners and waypoints in acts.txt, where it's act 6.
 -	script	The Unmade	-1,{
@@ -1186,18 +1380,18 @@ a6_sea,362,290,0,0	boss_monster	Landfall	31871,1,3600000,600000
 
 OnInit:
 	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
-		"a6_gnawed", "a6_sea";
+		"a6_gnawed", "a6_sea", "a6_tarry";
 	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale", "The Raising Ground",
-		"First Drafts", "The Gnawed Heart", "The Standing Sea";
-	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215;
-	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219;
-	// The Unmade opens for a character with Outward (forges_heart.txt), and the Standstill with Slack Water
-	// (standstill.txt).
-	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608;
+		"First Drafts", "The Gnawed Heart", "The Standing Sea", "Tarry";
+	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219;
+	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223;
+	// The Unmade opens for a character with Outward (forges_heart.txt), the Standstill with Slack Water
+	// (standstill.txt), and Tarry with the first part of One More Second (standing_sea.txt).
+	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609;
 	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
-		"a6_gnawed", "a6_sea";
-	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24;
-	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200;
+		"a6_gnawed", "a6_sea", "a6_tarry";
+	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94;
+	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168;
 	end;
 }
 
@@ -1211,12 +1405,14 @@ a6_ground,41,213,4	duplicate(Waypoint)	Waypoint#504	1_JOURNEY_STONE_D,3,3
 a6_draft,139,68,4	duplicate(Waypoint)	Waypoint#505	1_JOURNEY_STONE_D,3,3
 a6_gnawed,141,56,4	duplicate(Waypoint)	Waypoint#506	1_JOURNEY_STONE_D,3,3
 a6_sea,30,206,4	duplicate(Waypoint)	Waypoint#507	1_JOURNEY_STONE_D,3,3
+a6_tarry,92,172,4	duplicate(Waypoint)	Waypoint#508	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // South of Selvage, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots, and from
 // their southeast, the Day Vale, which leads on to the Raising Ground in its northwest, and that to First Drafts
 // through the tunnel in its northeast, with the Gnawed Heart under its north. The seams between the vales are in
 // two_vales.txt. From the end of Selvage's pier, in the east, it's the Standing Sea.
+// The way from there to Tarry is the Barrel (tarry.txt).
 a6_camp,80,27,0	warp	a6_camp_heart	3,1,a5_heart,168,21
 a6_camp,80,137,0	warp	a6_camp_roots	3,1,a6_roots,60,286
 a6_roots,60,293,0	warp	a6_roots_camp	2,1,a6_camp,80,131
@@ -1230,6 +1426,7 @@ a6_draft,180,300,0	warp	a6_draft_gnawed	1,1,a6_gnawed,150,54
 a6_gnawed,150,45,0	warp	a6_gnawed_draft	2,1,a6_draft,180,290
 a6_camp,153,87,0	warp	a6_camp_sea	1,1,a6_sea,18,200
 a6_sea,13,200,0	warp	a6_sea_camp	1,1,a6_camp,147,87
+a6_tarry,17,180,0	warp	a6_tarry_sea	1,4,a6_sea,363,180
 
 //===== Selvage ==============================================
 // A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine

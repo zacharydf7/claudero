@@ -65,7 +65,7 @@ Take it once you've finished Slack Water and the [last part](/wiki/gnawed) of Wh
 
 The reward is the same as Slack Water's. After it there's a Pier Lamp in Selvage too, at 151, 89.
 
-The Barrel goes on to the next area, which isn't open yet.
+The story goes on in [Tarry](/wiki/tarry), at the other end of the Barrel. Talk to Embla again first.
 
 ## Bottles in the Air
 

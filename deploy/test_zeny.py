@@ -54,7 +54,7 @@ class ZenyTests(unittest.TestCase):
             others = {name: zeny for name, (level, zeny) in pays.items()
                       if low <= level < high and name not in zeny_maps}
             if not ZENY_MAPS[low]:
-                self.assertEqual(list(others), ['a6_sea'], 'one of them has to be the zeny map')
+                self.assertEqual(set(others), {'a6_sea', 'a6_tarry'}, 'one of them has to be the zeny map')
             for name in ZENY_MAPS[low]:
                 with self.subTest(name):
                     self.assertTrue(low <= pays[name][0] < high)

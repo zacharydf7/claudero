@@ -2053,6 +2053,7 @@
 	export_constant(SC_STOPPED);
 	export_constant(SC_GOING);
 	export_constant(SC_CAMP_FOAM);
+	export_constant(SC_CAMP_ROLL);
 
 /// Do not modify code below this, until the end of the API hook, since it will be automatically generated again
 /// @APIHOOK_START(EFST_CONST)

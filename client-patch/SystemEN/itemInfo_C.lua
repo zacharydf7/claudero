@@ -1800,6 +1800,39 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60784] = {
+		unidentifiedDisplayName = "Minute Dust",
+		unidentifiedResourceName = "나방의날개가루",
+		unidentifiedDescriptionName = { "What comes off a Minutemoth's wings. It takes a minute to fall.", "From Minutemoths and Shushers in Tarry.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Minute Dust",
+		identifiedResourceName = "나방의날개가루",
+		identifiedDescriptionName = { "What comes off a Minutemoth's wings. It takes a minute to fall.", "From Minutemoths and Shushers in Tarry.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60785] = {
+		unidentifiedDisplayName = "Paper Lantern",
+		unidentifiedResourceName = "랜턴",
+		unidentifiedDescriptionName = { "There's a candle in it. It's lit, and it doesn't get any shorter.", "From Fairings, Lampions and Uprights in Tarry.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Paper Lantern",
+		identifiedResourceName = "랜턴",
+		identifiedDescriptionName = { "There's a candle in it. It's lit, and it doesn't get any shorter.", "From Fairings, Lampions and Uprights in Tarry.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60786] = {
+		unidentifiedDisplayName = "Last Spark",
+		unidentifiedResourceName = "불꽃얼음",
+		unidentifiedDescriptionName = { "The one everybody waits for, at the end of the fireworks.", "From the Grand Finale in Tarry.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Last Spark",
+		identifiedResourceName = "불꽃얼음",
+		identifiedDescriptionName = { "The one everybody waits for, at the end of the fireworks.", "From the Grand Finale in Tarry.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60782] = {
 		unidentifiedDisplayName = "Standstill Tempering Stone",
 		unidentifiedResourceName = "터키석",
@@ -19571,6 +19604,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "The crucible of the Unlit Forge made it. It fits you. It would fit anybody.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Middle, Lower^000000", "Weight:^009900 0^000000" },
 		slotCount = 0,
 		ClassNum = 79,
+		costume = true
+	},
+	[60787] = {
+		unidentifiedDisplayName = "Costume Party Hat",
+		unidentifiedResourceName = "꼬깔모자",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Party Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Party Hat",
+		identifiedResourceName = "꼬깔모자",
+		identifiedDescriptionName = { "A costume the Hatter made from a Party Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 144,
 		costume = true
 	},
 	[60783] = {
@@ -56743,6 +56787,73 @@ tbl_custom = {
 		costume = false,
 		EffectID = 1186
 	},
+	[73428] = {
+		unidentifiedDisplayName = "Foil Minutemoth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +7%", "Damage taken from Wind attacks -18%", "AGI +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Minutemoth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +7%", "Damage taken from Wind attacks -18%", "AGI +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73429] = {
+		unidentifiedDisplayName = "Foil Fairing Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +30", "Physical damage to Medium monsters +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Fairing Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +30", "Physical damage to Medium monsters +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73430] = {
+		unidentifiedDisplayName = "Foil Lampion Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "DEX +9", "ASPD +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Lampion Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "DEX +9", "ASPD +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73431] = {
+		unidentifiedDisplayName = "Foil Shusher Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Shadow attacks -18%", "Damage taken from Neutral attacks -9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Shusher Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Shadow attacks -18%", "Damage taken from Neutral attacks -9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73432] = {
+		unidentifiedDisplayName = "Foil Upright Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Formless monsters -12%", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Upright Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Formless monsters -12%", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73433] = {
+		unidentifiedDisplayName = "Foil The Grand Finale Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All stats +9", "After Skill Delay -7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil The Grand Finale Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All stats +9", "After Skill Delay -7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -71557,6 +71668,61 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[83428] = {
+		unidentifiedDisplayName = "Elite Minutemoth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "Damage taken from Wind attacks -21%", "AGI +7", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Minutemoth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "Damage taken from Wind attacks -21%", "AGI +7", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83429] = {
+		unidentifiedDisplayName = "Elite Fairing Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +35", "Physical damage to Medium monsters +8%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Fairing Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +35", "Physical damage to Medium monsters +8%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83430] = {
+		unidentifiedDisplayName = "Elite Lampion Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +7%", "DEX +11", "ASPD +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Lampion Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +7%", "DEX +11", "ASPD +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83431] = {
+		unidentifiedDisplayName = "Elite Shusher Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Shadow attacks -21%", "Damage taken from Neutral attacks -11%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Shusher Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Shadow attacks -21%", "Damage taken from Neutral attacks -11%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83432] = {
+		unidentifiedDisplayName = "Elite Upright Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Formless monsters -14%", "Max HP +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Upright Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Formless monsters -14%", "Max HP +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -74789,6 +74955,17 @@ tbl_custom = {
 		identifiedDisplayName = "The Standing Sea Album",
 		identifiedResourceName = "낡은카드첩",
 		identifiedDescriptionName = { "A card album from The Standing Sea with one card still tucked inside.", "Opens into a random regular card from the Standing Sea set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62127] = {
+		unidentifiedDisplayName = "Tarry Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from Tarry with one card still tucked inside.", "Opens into a random regular card from the Tarry set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Tarry Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from Tarry with one card still tucked inside.", "Opens into a random regular card from the Tarry set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -126282,6 +126459,17 @@ tbl_custom = {
 		ClassNum = 798,
 		costume = false
 	},
+	[859382] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "꼬깔모자",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Party Hat",
+		identifiedResourceName = "꼬깔모자",
+		identifiedDescriptionName = { "For somebody whose birthday is tomorrow. Selvage's Hatter can sew you one.", "All stats +3", "ATK and MATK +4%", "When you attack, a 3% chance of confetti: Movement speed +20% for 5 seconds", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 30^000000", "Required level:^009900 219^000000" },
+		slotCount = 2,
+		ClassNum = 144,
+		costume = false
+	},
 	-- End of socketed gear.
 }
 
@@ -127493,6 +127681,17 @@ tbl_override = {
 		identifiedDescriptionName = { "The cap of the last nurse to leave Bangungot Hospital, or the first to come back. The Act 1 camp's Hatter can sew one.", "INT +2", "Max SP +5%", "ATK +3%, MATK +3%", "Damage taken from Dark attacks -15%", "When hit, 10% chance to cast Heal Lv 5 on yourself", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 1,
 		ClassNum = 64,
+		costume = false
+	},
+	[5060] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "꼬깔모자",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Party Hat",
+		identifiedResourceName = "꼬깔모자",
+		identifiedDescriptionName = { "For somebody whose birthday is tomorrow. Selvage's Hatter can sew you one.", "All stats +3", "ATK and MATK +4%", "When you attack, a 3% chance of confetti: Movement speed +20% for 5 seconds", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 30^000000", "Required level:^009900 219^000000" },
+		slotCount = 1,
+		ClassNum = 144,
 		costume = false
 	},
 	[18645] = {
@@ -130626,6 +130825,73 @@ tbl_override = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[63428] = {
+		unidentifiedDisplayName = "Minutemoth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "Damage taken from Wind attacks -15%", "AGI +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Minutemoth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "Damage taken from Wind attacks -15%", "AGI +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63429] = {
+		unidentifiedDisplayName = "Fairing Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +25", "Physical damage to Medium monsters +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Fairing Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +25", "Physical damage to Medium monsters +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63430] = {
+		unidentifiedDisplayName = "Lampion Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +5%", "DEX +8", "ASPD +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Lampion Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +5%", "DEX +8", "ASPD +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63431] = {
+		unidentifiedDisplayName = "Shusher Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Shadow attacks -15%", "Damage taken from Neutral attacks -8%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Shusher Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Shadow attacks -15%", "Damage taken from Neutral attacks -8%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63432] = {
+		unidentifiedDisplayName = "Upright Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Formless monsters -10%", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Upright Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Formless monsters -10%", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63433] = {
+		unidentifiedDisplayName = "The Grand Finale Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All stats +8", "After Skill Delay -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "The Grand Finale Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All stats +8", "After Skill Delay -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
 	},
 	[63427] = {
 		unidentifiedDisplayName = "Landfall Card",

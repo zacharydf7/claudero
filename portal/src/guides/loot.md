@@ -120,7 +120,7 @@ Materials for class crafting, such as poison herbs, Elder Branches for runes and
 Brewing, Poisons, Runes, Elements, Cooking and Forging. There are three good ways to stock up:
 
 - **Rich spots:** on some maps, every monster can also drop a material from one particular trade. The chance runs from
-  8% in the Rotwood Den to 26% on the Standing Sea, and falls off as it does for other crafting materials
+  8% in the Rotwood Den to 26% in the Standstill, and falls off as it does for other crafting materials
   when you're well above the monster's level. To find a spot, look up the material in the [item database](/database):
   its page names the maps.
 - **The materials crate:** tell the guide who takes you into your act's instance what you craft, or pick it on your

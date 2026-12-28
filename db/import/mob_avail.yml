@@ -1704,6 +1704,18 @@ Body:
     Sprite: EP14_MORS_MOB4
   - Mob: A6_LANDFALL
     Sprite: MD_PRI_DRAGON_2
+  - Mob: A6_MINUTEMOTH
+    Sprite: S_GIANT_HORNET
+  - Mob: A6_FAIRING
+    Sprite: PIERROTZOIST
+  - Mob: A6_LAMPION
+    Sprite: EP14_MORS_MOB6
+  - Mob: A6_SHUSHER
+    Sprite: BLUEMOON_LOLI_RURI
+  - Mob: A6_UPRIGHT
+    Sprite: JITTERBUG1
+  - Mob: A6_GRAND_FINALE
+    Sprite: GROTE
   - Mob: A6_CRUMB
     Sprite: EP19_ICE_GANGU
   - Mob: GF_PAGE

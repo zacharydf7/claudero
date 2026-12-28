@@ -1057,9 +1057,13 @@ to the next, so a new player always knows where to go and never has to look up a
   hub. Its idea is in the source: SC_STOPPED (stopped.cpp), under which a unit can't act and what hits it goes into a pile
   that lands at once when it goes on, past RES and MRES. The standstill mapflag stops what's around a player who stands
   still. F_StopAround and F_StopPlayer (standstill.txt) do the same from a script, on any map.
-- The Standing Sea (#308, standing_sea.txt): each of its creatures has a trick with a second or two of warning (SeaWork),
+- The Standing Sea (#308, standing_sea.txt): each of its creatures has a trick with a second or two of warning (StillWork),
   and stopping it before that's up breaks the trick. Landfall can't be stopped that way. The first player on the line he
   charges down who has stood still for a second stops him (LandFight).
+- Tarry (#308, tarry.txt): fourteen townspeople stopped halfway through something. A Spare Second (A6Spare), a count that
+  creatures drop, lets one finish, and F_SecondDo does what comes of it: eight kinds, each told where, how far and how
+  hard, so it works on any map. Each of them sets off the next ($@TownNext), and a chain is the whole map's, so a party
+  can keep one going. A chain of eight wakes the boss (FinaleFight).
 - The camps, every field and dungeon floor from Act 1 to the Standstill and Gloamhaven Manor are maps of our own, and
   so are the five act instances and the Waystone maps and Labyrinth floors that copy an area. The other act maps, the
   Memory Rifts and the other instances are clones of official maps with their own names, monsters and NPCs, so official

@@ -79,6 +79,11 @@ Sea's](/guide/standstill) drops, at 550,000 zeny:
 - **Foam on toast:** what you pile up on a stopped creature lands 10% harder, and you're stopped for half as long. Takes 5
   Held Foam and 5 Scrap of Sail.
 
+And once you've finished **What Were They Doing?**, one from [Tarry's](/guide/standstill) drops, for the same price:
+
+- **Rice-paper wrap:** you take 25% less damage from attacks that show where they'll land. That covers all of them in the
+  Unmade and the Standstill, and most of them elsewhere. Takes 5 Paper Lantern and 5 Minute Dust.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.

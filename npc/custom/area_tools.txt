@@ -211,6 +211,12 @@ function	script	F_MarkPlayers	{
 	return .@marks;
 }
 
+// F_Marked <percent>: how much of the attached player's Max HP an attack takes that was marked before it landed, after
+// what they've eaten against those (Rice-paper wrap, meals.txt).
+function	script	F_Marked	{
+	return getarg(0) - getarg(0) * getstatus(SC_CAMP_ROLL, 1) / 100;
+}
+
 // F_Line <map>, <x1>, <y1>, <x2>, <y2>, <percent>, <text>{, <lava>{, <array>}}: an attack along a line that hits every
 // living player within a cell of it for <percent> of their Max HP, and tells them why. With <lava>, what they have against
 // the Descent's fire helps (F_Cooled in descent.txt). It returns how many it hit, and fills the array with their account
@@ -233,7 +239,7 @@ function	script	F_Line	{
 		.@hurt = getarg(7, false) ? callfunc("F_Cooled", getarg(5), true) : getarg(5);
 		if (Hp && .@s <= .@len && .@hurt) {
 			specialeffect2 EF_BASH;
-			percentheal -.@hurt, 0;
+			percentheal -F_Marked(.@hurt), 0;
 			dispbottom getarg(6), 0xFFAA66;
 			if (getargcount() > 8)
 				set getelementofarray(getarg(8), .@hit), .@aids[.@i];
@@ -325,7 +331,7 @@ function	script	F_Struck	{
 	attachrid getarg(0);
 	if (Hp) {
 		specialeffect2 EF_BASH;
-		percentheal -getarg(1), 0;
+		percentheal -F_Marked(getarg(1)), 0;
 		dispbottom getarg(2), 0xFFAA66;
 	}
 	detachrid;

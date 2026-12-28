@@ -13,20 +13,20 @@ from test_skyfall import reachable
 
 ROOT = Path(__file__).resolve().parents[1]
 NPC = ROOT / 'npc/custom'
-SEA, STILL, ACT, HOOKS, TOMBS = (
+SEA, TARRY, STILL, ACT, HOOKS, TOMBS = (
     (NPC / f'{name}.txt').read_text(encoding='utf-8')
-    for name in ('standing_sea', 'standstill', 'act6', 'killhook', 'tombs'))
+    for name in ('standing_sea', 'tarry', 'standstill', 'act6', 'killhook', 'tombs'))
 STOPPED = (ROOT / 'src/map/stopped.hpp').read_text(encoding='utf-8')
 MAP = 'a6_sea'
 ARRIVAL = (18, 200)
 FOES = range(31866, 31871)
 LANDFALL = 31871
-LIVES, FIGHT = SEA.split('//===== Landfall')
+LIVES, FIGHT = STILL[STILL.index('//===== What lives here'):], SEA[SEA.index('//===== Landfall'):]
 MOBS = {mob['Id']: mob for mob in
         yaml.safe_load((ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))['Body']}
 BOXES = [tuple(map(int, box)) for box in
          re.findall(rf'^{MAP},(\d+),(\d+),(\d+),(\d+)\tmonster\t[^\t]+\t(\d+)', ACT, re.M)]
-THINGS = places(MAP, SEA + ACT)
+THINGS = places(MAP, SEA + TARRY + ACT)
 
 
 def held(name):
@@ -50,6 +50,11 @@ class StandingSeaTests(unittest.TestCase):
         for who, (x, y) in THINGS.items():
             self.assertEqual([box for box in BOXES if abs(x - box[0]) < box[2] + CLEAR
                               and abs(y - box[1]) < box[3] + CLEAR], [], who)
+
+    def test_marks_should_show_the_storys_four_things_and_the_barrel_when_given_the_script(self):
+        [names] = re.findall(r'setarray \.@name\$, ([^;]+);\n\t\.@left', SEA)
+        self.assertEqual(set(re.findall(r'"([^"]+)"', names)), {who for who in THINGS if re.search(r'#sea\d$', who)} | {'#barrel'})
+        self.assertIn('#barrel', THINGS)
 
     def test_landfall_should_have_his_ground_to_himself_when_given_the_other_spawns(self):
         x, y, reach = (number(name, FIGHT) for name in ('.X', '.Y', '.Range'))

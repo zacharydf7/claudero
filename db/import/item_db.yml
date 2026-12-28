@@ -1545,6 +1545,14 @@ Body:
       bonus bMatkRate,4;
       bonus bRes,25;
       bonus bMRes,25;
+  - Id: 5060
+    Slots: 1
+    EquipLevelMin: 219
+    Script: |
+      bonus bAllStats,3;
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
+      autobonus "{ bonus bSpeedAddRate,20; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_COLORPAPER; }";
   # Bangungot Hospital's official rewards, which its relics buy (npc/custom/relics.txt, #193), scaled to its level. The
   # boots officially quicken at +12; here at +9, which a player of their level reaches.
   - Id: 2492
@@ -3492,6 +3500,40 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 798
+  # Tarry (npc/custom/tarry.txt, #308)
+  - Id: 60784
+    AegisName: Minute_Dust
+    Name: Minute Dust
+    Type: Etc
+    Buy: 3200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60785
+    AegisName: Paper_Lantern
+    Name: Paper Lantern
+    Type: Etc
+    Buy: 3200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60786
+    AegisName: Last_Spark
+    Name: Last Spark
+    Type: Etc
+    Buy: 9800
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60787
+    AegisName: C_Party_Hat_Sewn
+    Name: Costume Party Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 144
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -11412,6 +11454,87 @@ Body:
       bonus bRes,40;
       bonus bMRes,40;
       bonus bNoKnockback;
+  # Tarry's cards (mob_db.yml, tarry.txt)
+  - Id: 63428
+    AegisName: Minutemoth_Card
+    Name: Minutemoth Card
+    Type: Card
+    Buy: 8700
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Wind,15;
+      bonus bAgi,5;
+  - Id: 63429
+    AegisName: Fairing_Card
+    Name: Fairing Card
+    Type: Card
+    Buy: 8700
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtk,25;
+      bonus2 bAddSize,Size_Medium,6;
+  - Id: 63430
+    AegisName: Lampion_Card
+    Name: Lampion Card
+    Type: Card
+    Buy: 8700
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus bDex,8;
+      bonus bAspdRate,4;
+  - Id: 63431
+    AegisName: Shusher_Card
+    Name: Shusher Card
+    Type: Card
+    Buy: 8700
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Dark,15;
+      bonus2 bSubEle,Ele_Neutral,8;
+  - Id: 63432
+    AegisName: Upright_Card
+    Name: Upright Card
+    Type: Card
+    Buy: 8700
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Formless,10;
+      bonus bMaxHPrate,5;
+  - Id: 63433
+    AegisName: The_Grand_Finale_Card
+    Name: The Grand Finale Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAllStats,8;
+      bonus bDelayrate,-6;
   - Id: 63339
     AegisName: Briarhide_Card
     Name: Briarhide Card
@@ -113819,6 +113942,98 @@ Body:
       bonus bRes,40;
       bonus bMRes,40;
       bonus bNoKnockback;
+  - Id: 73428
+    AegisName: Foil_Minutemoth_Card
+    Name: Foil Minutemoth Card
+    Original: Minutemoth_Card
+    Type: Card
+    Buy: 8700
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,7;
+      bonus2 bSubEle,Ele_Wind,18;
+      bonus bAgi,6;
+  - Id: 73429
+    AegisName: Foil_Fairing_Card
+    Name: Foil Fairing Card
+    Original: Fairing_Card
+    Type: Card
+    Buy: 8700
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtk,30;
+      bonus2 bAddSize,Size_Medium,7;
+  - Id: 73430
+    AegisName: Foil_Lampion_Card
+    Name: Foil Lampion Card
+    Original: Lampion_Card
+    Type: Card
+    Buy: 8700
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus bDex,9;
+      bonus bAspdRate,5;
+  - Id: 73431
+    AegisName: Foil_Shusher_Card
+    Name: Foil Shusher Card
+    Original: Shusher_Card
+    Type: Card
+    Buy: 8700
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,18;
+      bonus2 bSubEle,Ele_Neutral,9;
+  - Id: 73432
+    AegisName: Foil_Upright_Card
+    Name: Foil Upright Card
+    Original: Upright_Card
+    Type: Card
+    Buy: 8700
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Formless,12;
+      bonus bMaxHPrate,6;
+  - Id: 73433
+    AegisName: Foil_The_Grand_Finale_Card
+    Name: Foil The Grand Finale Card
+    Original: The_Grand_Finale_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,9;
+      bonus bDelayrate,-7;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -129893,6 +130108,83 @@ Body:
     Script: |
       bonus bAtk,42;
       bonus2 bAddClass,Class_All,6;
+  - Id: 83428
+    AegisName: Elite_Minutemoth_Card
+    Name: Elite Minutemoth Card
+    Original: Minutemoth_Card
+    Type: Card
+    Buy: 8700
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Wind,21;
+      bonus bAgi,7;
+  - Id: 83429
+    AegisName: Elite_Fairing_Card
+    Name: Elite Fairing Card
+    Original: Fairing_Card
+    Type: Card
+    Buy: 8700
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtk,35;
+      bonus2 bAddSize,Size_Medium,8;
+  - Id: 83430
+    AegisName: Elite_Lampion_Card
+    Name: Elite Lampion Card
+    Original: Lampion_Card
+    Type: Card
+    Buy: 8700
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,7;
+      bonus bDex,11;
+      bonus bAspdRate,6;
+  - Id: 83431
+    AegisName: Elite_Shusher_Card
+    Name: Elite Shusher Card
+    Original: Shusher_Card
+    Type: Card
+    Buy: 8700
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,21;
+      bonus2 bSubEle,Ele_Neutral,11;
+  - Id: 83432
+    AegisName: Elite_Upright_Card
+    Name: Elite Upright Card
+    Original: Upright_Card
+    Type: Card
+    Buy: 8700
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Formless,14;
+      bonus bMaxHPrate,7;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -133859,6 +134151,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 76;
+  - Id: 62127
+    AegisName: Album_Tarry
+    Name: Tarry Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 77;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).
@@ -185062,6 +185364,26 @@ Body:
       bonus bMatkRate,4;
       bonus bRes,25;
       bonus bMRes,25;
+  - Id: 859382
+    AegisName: Party_Hat_S2
+    Original: Party_Hat
+    Name: Party Hat
+    Type: Armor
+    Buy: 20
+    Weight: 300
+    Defense: 4
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 144
+    Script: |
+      bonus bAllStats,3;
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
+      autobonus "{ bonus bSpeedAddRate,20; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_COLORPAPER; }";
+    EquipLevelMin: 219
   # End of socketed gear.
 
 

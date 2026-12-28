@@ -2477,6 +2477,13 @@ QuestInfoList[90609] = {
 	},
 	Summary = "The Standing Sea"
 }
+QuestInfoList[90610] = {
+	Title = "One More Second: What Were They Doing?",
+	Description = {
+		"Somebody has opened the Barrel from the inside. Go through it to Tarry, the town behind the great wave, and find Liv on the quay. Six people there are stopped halfway through something, and she can't tell what they're about to do. Look at each of them, and work it out. They're marked on your map, and a wrong guess costs nothing. Then make 4 of the townspeople go in a row. Minutemoths drop Spare Seconds, and somebody who's given one can set off the next. Tell Liv when you're done."
+	},
+	Summary = "Tarry"
+}
 QuestInfoList[99001] = {
 	Title = "Something in Here",
 	Description = {
@@ -2525,6 +2532,13 @@ QuestInfoList[99008] = {
 		"The otter on Selvage's quay has a bottle with a letter in it. Five more are hanging over the Standing Sea, one after the other: each letter says where to look for the next. They aren't marked on your map. The letters so far are in your quest log. Take the last one back to the otter."
 	},
 	Summary = "The Standing Sea"
+}
+QuestInfoList[99009] = {
+	Title = "The Long Run",
+	Description = {
+		"Liv's record is 7 townspeople in a row, and she wants 10. One person given a Spare Second can set off the next, and a chain also goes on if somebody else is given one within 8 seconds. There are two ways into the square, from two sides of town. Liv keeps a list of who sets off who, once you've seen it happen. She's on Tarry's quay."
+	},
+	Summary = "Tarry"
 }
 QuestInfoList[99005] = {
 	Title = "Wanted: Elites",
@@ -3140,6 +3154,13 @@ QuestInfoList[96066] = {
 		"The Hatter in the Act 5 camp will make you a Gossip Raven for 40 Everfrost Splinter, 20 Updraft Feather, 20 Storm Barley, 20 Bronze Nail, 20 Star Ash and 350,000 zeny. Type @hats to see how much of each you have."
 	},
 	Summary = "Act 5"
+}
+QuestInfoList[96072] = {
+	Title = "Hat: Party Hat",
+	Description = {
+		"The Hatter in Selvage will make you a Party Hat for 40 Minute Dust, 40 Paper Lantern, 3 Last Spark and 650,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Standstill"
 }
 QuestInfoList[96071] = {
 	Title = "Hat: Sailor Hat",

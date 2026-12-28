@@ -2,7 +2,8 @@
 //= The Standing Sea (a6_sea, act6.txt, #308), the Standstill's first map: a storm that stopped solid, out past
 //= Selvage's pier. Whoever stands still on it stops what's within 9 cells of them, for up to 5 seconds (the standstill
 //= mapflag, src/map/stopped.cpp).
-//= - What lives here has a trick each that takes a second or two (SeaWork), and stopping it in the middle breaks it.
+//= - What lives here has a trick each that takes a second or two (StillWork, standstill.txt), and
+//=   stopping it in the middle breaks it.
 //= - Landfall, the boss (LandFight), only stops for somebody who stands still in his way.
 //= - Out to Sea (90609), the first part of One More Second. A6Sea has a bit for each of the three things that hang
 //=   where they shouldn't (0 to 2), and one for the lamp in the Barrel (3). Embla's lines are in F_SeaEmbla.
@@ -11,170 +12,6 @@
 //============================================================
 a6_sea	mapflag	loadevent
 a6_sea	mapflag	standstill	9
-
-//===== What lives here ======================================
-// Every .Every seconds at most, one monster that's after a player does what it does, .Lead seconds after it shows. A
-// Flotsam hauls in the farthest player near it, a White Horse charges along a marked line, and a Fathom stops everyone
-// within .Deep cells of a marked spot. Each slot has three markers, #ss<slot>_0 to 2. .Gid is 0 for a free one. All
-// Hands come five at a time: when one has found somebody, so has its whole watch.
--	script	SeaWork	-1,{
-OnInit:
-	.Map$ = "a6_sea";
-	.Every = 6;
-	.Lead = 2;
-	.Reach = 12;
-	.Slots = 8;
-	.Run = 14;
-	.Deep = 2;
-	.Trampled = 20;
-	.Hauled = 10;
-	.StopFor = 2000;
-	initnpctimer;
-	end;
-
-OnTimer1000:
-	initnpctimer;
-	if (!getmapusers(.Map$) && !.Busy)
-		end;
-	freeloop(1);
-	.@now = gettimetick(2);
-	.Busy = 0;
-	for (.@s = 0; .@s < .Slots; .@s++) {
-		if (!.Gid[.@s])
-			continue;
-		if (.@now >= .Due[.@s])
-			callsub S_Do, .@s;
-		else
-			.Busy++;
-	}
-	.@n = getmapunits(BL_PC, .Map$, .@aids);
-	for (.@i = 0; .@i < .@n; .@i++)
-		callsub S_Near, .@aids[.@i], .@now;
-	end;
-
-// S_Near <account ID>, <now>: what's around a player.
-S_Near:
-	.@aid = getarg(0);
-	if (isdead(.@aid))
-		return;
-	getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
-	.@n = getareaunits(BL_MOB, .Map$, .@x - .Reach, .@y - .Reach, .@x + .Reach, .@y + .Reach, .@gids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		getunitdata .@gids[.@i], .@mob;
-		if (.@mob[UMOB_HP] <= 0)
-			continue;
-		if (.@mob[UMOB_STOPPED]) {
-			.@stopped += distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) <= getmapflag(.Map$, MF_STANDSTILL);
-			continue;
-		}
-		.@after = .@mob[UMOB_TARGETID] == .@aid;
-		if (.@mob[UMOB_MOBID] == 31870) {
-			.@watch |= .@after;
-			if (!.@mob[UMOB_TARGETID])
-				.@idle[.@idles++] = .@gids[.@i];
-		} else if (.@after && .@mob[UMOB_MOBID] >= 31867 && .@mob[UMOB_MOBID] <= 31869 && inarray(.Gid,
-			.@gids[.@i]) < 0) .@can[.@cans++] = .@gids[.@i];
-	}
-	for (.@i = 0; .@watch && .@i < .@idles; .@i++)
-		unitattack .@idle[.@i], .@aid;
-	if (.@stopped) {
-		attachrid .@aid;
-		callfunc "F_SlackStops", .@stopped;
-		detachrid;
-	}
-	if (.@cans && getarg(1) >= getd(".Rest" + .@aid)) {
-		setd ".Rest" + .@aid, getarg(1) + .Every;
-		callsub S_Start, .@can[rand(.@cans)], .@x, .@y, getarg(1), .@aid;
-	}
-	return;
-
-// S_Start <monster>, <x>, <y>, <now>, <account ID>: it shows what it's about to do to the player there.
-S_Start:
-	for (.@s = 0; .@s < .Slots; .@s++) {
-		if (!.Gid[.@s])
-			break;
-	}
-	if (.@s == .Slots)
-		return;
-	.@mark$ = "#ss" + .@s + "_";
-	getunitdata getarg(0), .@mob;
-	.X[.@s] = getarg(1);
-	.Y[.@s] = getarg(2);
-	.Who[.@s] = getarg(4);
-	switch (.@mob[UMOB_MOBID]) {
-	case 31867:
-		.Who[.@s] = callfunc("F_Farthest", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], .Reach);
-		if (!.Who[.@s])
-			return;
-		getmapxy .@m$, .@x, .@y, BL_PC, .Who[.@s];
-		if (distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) < 3)
-			return;
-		movenpc .@mark$ + 0, .@x, .@y;
-		specialeffect EF_LOCKON, AREA, .@mark$ + 0;
-		break;
-	case 31868:
-		.@end = callfunc("F_LineMark", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], getarg(1) - .@mob[UMOB_X], getarg(2) -
-			.@mob[UMOB_Y], .Run, .@mark$);
-		.X[.@s] = .@end / 1000;
-		.Y[.@s] = .@end % 1000;
-		callfunc "F_BossHold", getarg(0);
-		break;
-	case 31869:
-		movenpc .@mark$ + 0, getarg(1), getarg(2);
-		specialeffect EF_LOCKON, AREA, .@mark$ + 0;
-	}
-	.Gid[.@s] = getarg(0);
-	.Due[.@s] = getarg(3) + .Lead;
-	.Busy++;
-	return;
-
-// S_Do <slot>: it does it, unless it's dead or stopped by now.
-S_Do:
-	.@s = getarg(0);
-	.@gid = .Gid[.@s];
-	.Gid[.@s] = 0;
-	if (!unitexists(.@gid))
-		return;
-	getunitdata .@gid, .@mob;
-	if (.@mob[UMOB_MOBID] == 31868)
-		setunitdata .@gid, UMOB_MODE, getmonsterinfo(31868, MOB_MODE);
-	if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_STOPPED])
-		return;
-	switch (.@mob[UMOB_MOBID]) {
-	case 31867:
-		callsub S_Haul, .Who[.@s], .@mob[UMOB_X], .@mob[UMOB_Y];
-		return;
-	case 31868:
-		callfunc "F_Line", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], .X[.@s], .Y[.@s], .Trampled,
-			"A White Horse rides you down. Get off the line, or stop it before it goes!";
-		unitslide .@gid, .X[.@s], .Y[.@s];
-		if (unitexists(.Who[.@s]))
-			unitattack .@gid, .Who[.@s];
-		return;
-	case 31869:
-		specialeffect EF_STONECURSE, AREA, "#ss" + .@s + "_0";
-		.@n = getareaunits(BL_PC, .Map$, .X[.@s] - .Deep, .Y[.@s] - .Deep, .X[.@s] + .Deep, .Y[.@s] + .Deep, .@aids);
-		for (.@i = 0; .@i < .@n; .@i++)
-			callfunc "F_StopPlayer", .@aids[.@i], .StopFor,
-				"The Fathom has stopped you! What hits you now lands when you go on. Step off the spot it marks.";
-	}
-	return;
-
-// S_Haul <account ID>, <x>, <y>: a Flotsam at that point pulls the player in, if they're still in reach.
-S_Haul:
-	if (!unitexists(getarg(0)))
-		return;
-	getmapxy .@m$, .@x, .@y, BL_PC, getarg(0);
-	.@away = distance(.@x, .@y, getarg(1), getarg(2));
-	if (.@m$ != .Map$ || .@away < 2 || .@away > .Reach || !callfunc("F_InSight", .Map$, .@x, .@y, getarg(1), getarg(2)))
-		return;
-	callfunc "F_Struck", getarg(0), .Hauled, "A Flotsam's arm has you, and in you go. Stop it before it pulls!";
-	attachrid getarg(0);
-	if (Hp)
-		pushpc callfunc("F_Dir", getarg(1) - .@x, getarg(2) - .@y), .@away - 1;
-	detachrid;
-	return;
-}
 
 //===== Landfall =============================================
 // He charges along a marked line at whoever's farthest from him, faster than anybody runs, and shrugs off most of what
@@ -467,25 +304,18 @@ a6_sea,244,214,2	duplicate(SeaThing)	Man Overboard#sea1	4W_SAILOR
 a6_sea,316,120,4	duplicate(SeaThing)	Spark#sea2	4_ENERGY_WHITE
 a6_sea,356,189,4	duplicate(SeaThing)	Lamp#sea3	4_ENERGY_YELLOW
 
-// F_SeaMarks: what Out to Sea still has to look at, on the attached player's minimap.
+// F_SeaMarks: what Out to Sea still has to look at, on the attached player's minimap, and the Barrel, for whoever's on
+// the way to Tarry for the first time.
 function	script	F_SeaMarks	{
-	setarray .@name$, "Lantern#sea0", "Man Overboard#sea1", "Spark#sea2", "Lamp#sea3";
+	setarray .@name$, "Lantern#sea0", "Man Overboard#sea1", "Spark#sea2", "Lamp#sea3", "#barrel";
 	.@left = checkquest(90609) != 1 ? 0 : (A6Sea & 7) == 7 ? ~A6Sea & 8 : ~A6Sea & 7;
-	for (.@k = 0; .@k < 4; .@k++) {
+	if (checkquest(90610) == 1 && !(A6Tarry & 64))
+		.@left |= 16;
+	for (.@k = 0; .@k < getarraysize(.@name$); .@k++) {
 		getmapxy .@m$, .@x, .@y, BL_NPC, .@name$[.@k];
 		viewpoint .@left & 1 << .@k ? 1 : 2, .@x, .@y, 101 + .@k, 0xFFCC44;
 	}
 	return;
-}
-
-// The Barrel goes on to Tarry, which isn't open yet.
-a6_sea,363,187,0	script	#barrel	HIDDEN_WARP_NPC,2,1,{
-	end;
-
-OnTouch:
-	dispbottom "The tunnel goes on under the wave, and then the water's shut. You can get an arm through. (The rest " +
-		"of the Standstill isn't open yet.)", 0xCCCCCC;
-	end;
 }
 
 // F_SeaEmbla: what Embla (loose_roots.txt) has for the attached player about the Standing Sea. It returns when that's

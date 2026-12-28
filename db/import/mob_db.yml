@@ -28188,7 +28188,7 @@ Body:
     AegisName: A6_WHITECAP
     Name: Whitecap
     Level: 215
-    Hp: 3600000
+    Hp: 3900000
     BaseExp: 205000
     JobExp: 264450
     Attack: 4900
@@ -28226,7 +28226,7 @@ Body:
     AegisName: A6_FLOTSAM
     Name: Flotsam
     Level: 216
-    Hp: 8300000
+    Hp: 9000000
     BaseExp: 370000
     JobExp: 477300
     Attack: 5700
@@ -28264,7 +28264,7 @@ Body:
     AegisName: A6_WHITE_HORSE
     Name: White Horse
     Level: 217
-    Hp: 5800000
+    Hp: 6300000
     BaseExp: 295000
     JobExp: 380550
     Attack: 5500
@@ -28302,7 +28302,7 @@ Body:
     AegisName: A6_FATHOM
     Name: Fathom
     Level: 217
-    Hp: 4600000
+    Hp: 4950000
     BaseExp: 275000
     JobExp: 354750
     Attack: 4900
@@ -28340,7 +28340,7 @@ Body:
     AegisName: A6_ALL_HANDS
     Name: All Hands
     Level: 218
-    Hp: 5400000
+    Hp: 5900000
     BaseExp: 280000
     JobExp: 361200
     Attack: 5350
@@ -28417,6 +28417,243 @@ Body:
       - Item: Oridecon
         Rate: 1000
       - Item: Landfall_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31872
+    AegisName: A6_MINUTEMOTH
+    Name: Minutemoth
+    Level: 219
+    Hp: 2900000
+    BaseExp: 170000
+    JobExp: 219300
+    Attack: 5000
+    Attack2: 490
+    Defense: 620
+    MagicDefense: 16
+    Resistance: 120
+    MagicResistance: 120
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 88
+    Dex: 268
+    Luk: 104
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 950
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    Drops:
+      - Item: Minute_Dust
+        Rate: 3000
+      - Item: Minutemoth_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31873
+    AegisName: A6_FAIRING
+    Name: Fairing
+    Level: 220
+    Hp: 6300000
+    BaseExp: 330000
+    JobExp: 425700
+    Attack: 5700
+    Attack2: 550
+    Defense: 700
+    MagicDefense: 18
+    Resistance: 120
+    MagicResistance: 120
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 88
+    Dex: 268
+    Luk: 104
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 130
+    AttackDelay: 1100
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Paper_Lantern
+        Rate: 3000
+      - Item: Fairing_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31874
+    AegisName: A6_LAMPION
+    Name: Lampion
+    Level: 221
+    Hp: 6000000
+    BaseExp: 325000
+    JobExp: 419250
+    Attack: 5450
+    Attack2: 540
+    Defense: 680
+    MagicDefense: 20
+    Resistance: 60
+    MagicResistance: 200
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 88
+    Dex: 268
+    Luk: 104
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 160
+    AttackDelay: 1200
+    AttackMotion: 800
+    ClientAttackMotion: 600
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Paper_Lantern
+        Rate: 3000
+      - Item: Lampion_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31875
+    AegisName: A6_SHUSHER
+    Name: Shusher
+    Level: 222
+    Hp: 5200000
+    BaseExp: 315000
+    JobExp: 406350
+    Attack: 5100
+    Attack2: 2300
+    Defense: 600
+    MagicDefense: 38
+    Resistance: 60
+    MagicResistance: 300
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 88
+    Dex: 268
+    Luk: 104
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1300
+    AttackMotion: 800
+    ClientAttackMotion: 600
+    DamageMotion: 360
+    Ai: 05
+    Drops:
+      - Item: Minute_Dust
+        Rate: 5000
+      - Item: Shusher_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31876
+    AegisName: A6_UPRIGHT
+    Name: Upright
+    Level: 223
+    Hp: 10200000
+    BaseExp: 470000
+    JobExp: 606300
+    Attack: 6200
+    Attack2: 600
+    Defense: 820
+    MagicDefense: 14
+    Resistance: 300
+    MagicResistance: 60
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 88
+    Dex: 268
+    Luk: 104
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1500
+    AttackMotion: 1000
+    ClientAttackMotion: 720
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Paper_Lantern
+        Rate: 3000
+      - Item: Upright_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31877
+    AegisName: A6_GRAND_FINALE
+    Name: The Grand Finale
+    Level: 223
+    Hp: 430000000
+    BaseExp: 2700000
+    JobExp: 3483000
+    Attack: 6500
+    Attack2: 2600
+    Defense: 740
+    MagicDefense: 40
+    Resistance: 180
+    MagicResistance: 180
+    Str: 276
+    Agi: 186
+    Vit: 204
+    Int: 190
+    Dex: 262
+    Luk: 120
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Plant
+    Element: Fire
+    ElementLevel: 4
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Modes:
+      CanMove: false
+    Drops:
+      - Item: Last_Spark
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: The_Grand_Finale_Card
         Rate: 1
         StealProtected: true
   - Id: 31800

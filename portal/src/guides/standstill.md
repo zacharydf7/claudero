@@ -1,13 +1,16 @@
 # The Standstill
 
 Past the Unmade there's a second that stopped halfway through, and never went on. This is where fourth classes hunt from
-level 215. The first area, the Standing Sea, takes you to level 219. The rest of the Standstill isn't open yet.
+level 215. The first area, the Standing Sea, takes you to level 219, and the second, Tarry, to 223. The rest of the
+Standstill isn't open yet.
 
 You get in from [Selvage](/guide/unmade), off the end of the pier in the east. Quaymaster Halvard is on the quay beside it,
 at 124, 89. Take **Slack Water** from him first, from level 210 and once you've finished Outward: it teaches you
 everything below.
 
 ## Standing still
+
+This works on the Standing Sea. In [Tarry](#tarry) you stop things in other ways.
 
 **Stand still for half a second, and every creature within 9 cells of you stops too,** for up to 5 seconds. Bosses don't.
 
@@ -52,13 +55,61 @@ after he falls. He shrugs off half of everything.
 
 He always drops a Piece of Shore. Halvard gives you 3 Standstill Tempering Stones for one, and the Hatter needs three.
 
+## Tarry
+
+Levels 219 to 223, the harbor town behind the great wave. It's the night of the lantern festival, and everybody in town has
+stopped halfway through something. You get in through the Barrel, the tunnel under the wave, once you've finished Out to
+Sea and talked to Embla again. There's a waypoint at 92, 172.
+
+### Spare Seconds
+
+**Give somebody a Spare Second, and they finish what they were doing.** There are fourteen of them, and each does something
+different: a cook spills his soup down the street, a crane drops a crate, a net pulls in everything around it. None of it can
+hurt you, and what it kills counts as your kill.
+
+- **Creatures drop them:** a Minutemoth one time in four, anything else about one time in twelve. You can hold 10. They're a
+  count, not an item, so there's nothing to carry or lose. Liv, on the quay at 97, 175, also makes one out of 5 Minute Dust.
+- **One thing leads to another.** What somebody does sets off the next person, and it doesn't cost you anything. Seven in a
+  row is easy, if you start at the right end of town.
+- **Keep it going:** if you give somebody else a second within 8 seconds, it's still the same chain. Anybody on the map can.
+- **Everybody drifts back** a minute later, and then they can have another.
+
+Bosses only lose 1% of their HP to each of these, and elites half as much as everything else.
+
+### Who's in the streets
+
+Everything attacks on sight, and all but the Minutemoths show what they're about to do two seconds ahead. You can still
+stop them before then: the Net-caster,
+the Band and the Laundress stop whatever they reach, and so does an Early elite when it falls.
+
+- **Minutemoths** come in fours. They have the least HP.
+- **Fairings** jump. One marks the spot you're on, and lands there.
+- **Lampions** light up, and everything within 7 cells of them gets faster for 8 seconds. Kill them first.
+- **Shushers** hit from up to 9 cells away. When one says "Shhh...", get around a corner, or you're stopped for 2 seconds.
+- **Uprights** have the most HP. When one goes quiet, get 5 cells away from it.
+
+### The Grand Finale
+
+The lantern tree in the middle of the square. It's dark, and nothing hurts it, **until a chain gets to 8.** It never moves.
+
+- **It shrugs off most of what hits it,** except for 10 seconds after a townsperson's trick reaches it. During that time it
+  takes one and a half times normal damage. The five people around the square can all reach it. Give them their seconds in
+  the opposite order from the one they set each other off in, and each of them gets you a separate 10 seconds.
+- **Rockets** land on five marked spots, and one of those is wherever you're standing.
+- **At 66% and 33% HP** everybody in town is ready to go again. After the first time, it sets off a line of lights
+  as well.
+
+It comes back about an hour after it falls. It always drops a Last Spark. Liv gives you 3 Standstill Tempering Stones for
+one, and the Hatter needs three.
+
 ## What it's good for
 
 - **Standstill Tempering Stones** from any of its creatures, for refining past +10 and for [re-forging gear into the
   Standstill](/guide/crafting).
-- **Six cards,** and a set of three of them, Not Going Anywhere: Whitecap, White Horse and All Hands.
-- **The Sailor Hat,** from [the Hatter](/guide/hatter) in Selvage, and **foam on toast**, from the [cook](/guide/camp)
-  there.
+- **Twelve cards,** and two sets of three: Not Going Anywhere (Whitecap, White Horse and All Hands) and Festival Night
+  (Minutemoth, Fairing and Lampion).
+- **The Sailor Hat and the Party Hat,** from [the Hatter](/guide/hatter) in Selvage, and **foam on toast and rice-paper
+  wrap**, from the [cook](/guide/camp) there.
 
 Its own uniques come with a later part of the Standstill.
 
@@ -66,8 +117,10 @@ Its own uniques come with a later part of the Standstill.
 
 1. **Slack Water** (Quaymaster Halvard): learn to stand still.
 2. **One More Second,** the story (Embla in Selvage, once you've finished The Gnawed Heart and Slack Water). Its first part
-   is **Out to Sea**: three things hang over the sea that weren't part of the storm.
+   is **Out to Sea**: three things hang over the sea that weren't part of the storm. The second is **What Were They
+   Doing?**: somebody in Tarry is awake, and she needs your help with six people.
 3. **Bottles in the Air** (an otter on the quay, once you've finished Slack Water): five letters, and each says where the
    next one is.
+4. **The Long Run** (Liv in Tarry, once you've finished What Were They Doing?): a chain of ten.
 
-The [walkthrough of the Standing Sea](/wiki/standstill) takes you through all three.
+The walkthroughs of [the Standing Sea](/wiki/standstill) and [Tarry](/wiki/tarry) take you through all of them.

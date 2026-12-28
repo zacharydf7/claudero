@@ -165,6 +165,8 @@ OnInit:
 	setarray .Cost31799, 60739, 40;	// Gnawer
 	// The Standing Sea (a6_sea): Still Water
 	setarray .Cost31871, 60778, 25;	// Landfall
+	// Tarry (a6_tarry): Minute Dust
+	setarray .Cost31877, 60784, 25;	// The Grand Finale
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

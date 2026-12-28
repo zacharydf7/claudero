@@ -10884,6 +10884,19 @@
      ]
     },
     {
+     "id": 90610,
+     "title": "One More Second: What Were They Doing?",
+     "kind": "main",
+     "daily": null,
+     "giver": "Embla",
+     "place": "Selvage",
+     "area": "Tarry",
+     "description": "Somebody has opened the Barrel from the inside. Go through it to Tarry, the town behind the great wave, and find Liv on the quay. Six people there are stopped halfway through something, and she can't tell what they're about to do. Look at each of them, and work it out. They're marked on your map, and a wrong guess costs nothing. Then make 4 of the townspeople go in a row. Minutemoths drop Spare Seconds, and somebody who's given one can set off the next. Tell Liv when you're done.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -11014,6 +11027,19 @@
        "bits": false
       }
      ]
+    },
+    {
+     "id": 99009,
+     "title": "The Long Run",
+     "kind": "side",
+     "daily": null,
+     "giver": "Liv",
+     "place": "Tarry",
+     "area": "Tarry",
+     "description": "Liv's record is 7 townspeople in a row, and she wants 10. One person given a Spare Second can set off the next, and a chain also goes on if somebody else is given one within 8 seconds. There are two ways into the square, from two sides of town. Liv keeps a list of who sets off who, once you've seen it happen. She's on Tarry's quay.",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -11091,6 +11117,16 @@
      "map": "a6_sea",
      "place": "The Standing Sea",
      "mob": 31871,
+     "amount": 1,
+     "minutes": [
+      60,
+      70
+     ]
+    },
+    {
+     "map": "a6_tarry",
+     "place": "Tarry",
+     "mob": 31877,
      "amount": 1,
      "minutes": [
       60,

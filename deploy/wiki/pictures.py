@@ -147,7 +147,8 @@ PLACES = {
     'gnawed-small': ('gnawed_heart', 'Something Small#gh'), 'gnawed-picky': ('gnawed_heart', 'Picky Eater#gh'),
     'sea-halvard': ('standstill', 'Quaymaster Halvard#a6'), 'sea-otter': ('standing_sea', 'Otter#a6'),
     'sea-lantern': ('standing_sea', 'Lantern#sea0'), 'sea-overboard': ('standing_sea', 'Man Overboard#sea1'),
-    'sea-lamp': ('standing_sea', 'Lamp#sea3'),
+    'sea-lamp': ('standing_sea', 'Lamp#sea3'), 'tarry-liv': ('tarry', 'Liv#a6'),
+    'tarry-painter': ('tarry', 'Painter#t12'), 'tarry-baker': ('tarry', 'Baker#t14'),
     'glast-agneta': ('glast_fall', 'Sister Agneta#gf'), 'glast-stable': ('glast_fall', 'Stable Hand#gf'),
     'glast-knight': ('glast_fall', 'White Knight#gf'), 'glast-captain': ('glast_fall', 'Khalitzburg#gf'),
     'glast-king': ('glast_fall', 'King Schmidt#gf'), 'tomb-corbin': ('tomb_of_remorse', 'Corbin#tra'),
@@ -176,6 +177,7 @@ def pictures():
     all_of['drafts-master'] = wild('a6_draft', 180, 178, '21532')
     all_of['gnawed-gnawer'] = wild('a6_gnawed', 150, 274, '21980')
     all_of['sea-landfall'] = wild('a6_sea', 362, 290, '22178')
+    all_of['tarry-finale'] = wild('a6_tarry', 211, 181, '20941')
     return all_of
 
 

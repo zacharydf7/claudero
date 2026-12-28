@@ -1,0 +1,1089 @@
+//===== EvermoreRO Script ====================================
+//= Tarry (a6_tarry, #308), the Standstill's town, one second before the wave:
+//= - Spare Seconds (A6Spare, at most $@SpareMost): the creatures here drop them (F_SpareDrop), and a townsperson given
+//=   one finishes what they were doing (TownPerson). F_SecondDo is what happens then, for any map: it's told where, how
+//=   far and how hard.
+//= - Chains: what one of them does sets off the next ($@TownNext), and a second given within $@ChainFor seconds keeps
+//=   the chain going (F_ChainStep). A6Long is a character's longest.
+//= - The Grand Finale, the boss (FinaleFight), stands dark in the square until a chain gets to $@ChainWake.
+//= - What Were They Doing? (90610), the second part of One More Second. A6Tarry has a bit for each of the six people
+//=   whose second was guessed ($@TownAsk, 0 to 5), one for having met Liv (6), one for the chain she wants after that (7),
+//=   one for having told Embla (9) and one for having heard that she wants it (10).
+//= - The Long Run (99009), Liv's side quest: a chain of $@LongRun, bit 8 of A6Tarry. A6Links has a bit for each link
+//=   the character has seen, by who it starts with, and A6Met one for each person they've looked at.
+//============================================================
+a6_tarry	mapflag	loadevent
+
+// F_SecondDo <kind>, <map>, <x>, <y>, <cells>, <percent>, <effect>, <marker>{, <to x>, <to y>{, <runner>}}: what a
+// townsperson does with a second more, in the attached player's name, on any map. <percent> is of the Max HP of each
+// monster it hits (F_SecondHit). <marker>: three hidden NPCs, <marker>0 to 2, that show where it goes. Kinds 3 and 8 go
+// from the point to <to>, and <runner> is an NPC that runs along. It takes up to 6 seconds, and ends early if the
+// player leaves the map.
+function	script	F_SecondDo	{
+	.@map$ = getarg(1);
+	.@x = getarg(2);
+	.@y = getarg(3);
+	.@far = getarg(4);
+	.@hurt = getarg(5);
+	.@mark$ = getarg(7);
+	movenpc .@mark$ + 0, .@x, .@y;
+	specialeffect getarg(6), AREA, .@mark$ + 0;
+	switch (getarg(0)) {
+	case 1:		// everything around comes to that point, and stops there
+		.@n = getareaunits(BL_MOB, .@map$, .@x - .@far, .@y - .@far, .@x + .@far, .@y + .@far, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (callfunc("F_SecondHit", .@gids[.@i], .@hurt))
+				unitslide .@gids[.@i], .@x + rand(-1, 1), .@y + rand(-1, 1);
+		}
+		callfunc "F_StopAround", .@map$, .@x, .@y, 3, 4000;
+		return;
+	case 2:		// it hits everything around that point
+		callfunc "F_SecondHits", .@map$, .@x, .@y, .@far, .@hurt;
+		return;
+	case 3:		// it goes along a line, and hits everything on it once, or with 0 percent, stops it
+	case 8:		// something runs along a line, and up to 12 of what's on it get dragged along
+		.@dx = getarg(8) - .@x;
+		.@dy = getarg(9) - .@y;
+		.@len = max(.@dx, -.@dx, .@dy, -.@dy, 1);
+		.@run$ = getarg(10, "");
+		for (.@s = 0; .@s <= .@len; .@s += 3) {
+			.@px = .@x + .@dx * .@s / .@len;
+			.@py = .@y + .@dy * .@s / .@len;
+			movenpc .@mark$ + .@s / 3 % 3, .@px, .@py;
+			specialeffect getarg(6), AREA, .@mark$ + .@s / 3 % 3;
+			if (.@run$ != "")
+				movenpc .@run$, .@px, .@py, 6;
+			.@n = getareaunits(BL_MOB, .@map$, .@px - .@far, .@py - .@far, .@px + .@far, .@py + .@far, .@gids);
+			for (.@i = 0; .@i < .@n; .@i++) {
+				if (inarray(.@been, .@gids[.@i]) >= 0 || (getarg(0) == 8 && .@drags >= 12))
+					continue;
+				.@been[.@beens++] = .@gids[.@i];
+				if (callfunc("F_SecondHit", .@gids[.@i], .@hurt))
+					.@drag[.@drags++] = .@gids[.@i];
+			}
+			if (getarg(0) == 8) {
+				for (.@i = 0; .@i < .@drags; .@i++)
+					if (callfunc("F_Alive", .@drag[.@i]))
+						unitslide .@drag[.@i], .@px + rand(-2, 2), .@py + rand(-2, 2);
+			} else if (!.@hurt)
+				callfunc "F_StopAround", .@map$, .@px, .@py, .@far, 4000;
+			sleep2 150;
+			if (strcharinfo(3) != .@map$)
+				return;
+		}
+		return;
+	case 4:		// <to x> of them come down around that point, one after another, on whatever's there, a boss first
+		.@n = getareaunits(BL_MOB, .@map$, .@x - .@far, .@y - .@far, .@x + .@far, .@y + .@far, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE) & MD_STATUSIMMUNE)
+				.@boss = .@gids[.@i];
+		}
+		for (.@k = 0; .@k < getarg(8); .@k++) {
+			.@px = .@x + rand(-.@far, .@far);
+			.@py = .@y + rand(-.@far, .@far);
+			for (.@try = 0; .@n && .@try < 4; .@try++) {
+				.@g = .@gids[rand(.@n)];
+				if (.@boss && !.@k)
+					.@g = .@boss;
+				if (!callfunc("F_Alive", .@g))
+					continue;
+				getunitdata .@g, .@mob;
+				.@px = .@mob[UMOB_X];
+				.@py = .@mob[UMOB_Y];
+				break;
+			}
+			movenpc .@mark$ + .@k % 3, .@px, .@py;
+			specialeffect getarg(6), AREA, .@mark$ + .@k % 3;
+			callfunc "F_SecondHits", .@map$, .@px, .@py, 3, .@hurt;
+			sleep2 350;
+			if (strcharinfo(3) != .@map$)
+				return;
+		}
+		return;
+	case 5:		// everything around stops
+		callfunc "F_SecondHits", .@map$, .@x, .@y, .@far, 0;
+		callfunc "F_StopAround", .@map$, .@x, .@y, .@far, 5000;
+		return;
+	case 6:		// it throws everything around out to the edge
+		.@n = getareaunits(BL_MOB, .@map$, .@x - .@far, .@y - .@far, .@x + .@far, .@y + .@far, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (!callfunc("F_SecondHit", .@gids[.@i], .@hurt) || !callfunc("F_Alive", .@gids[.@i]))
+				continue;
+			getunitdata .@gids[.@i], .@mob;
+			.@dx = .@mob[UMOB_X] - .@x;
+			.@dy = .@mob[UMOB_Y] - .@y;
+			.@len = max(.@dx, -.@dx, .@dy, -.@dy, 1);
+			.@px = .@x + .@dx * .@far / .@len;
+			.@py = .@y + .@dy * .@far / .@len;
+			if (checkcell(.@map$, .@px, .@py, cell_chkpass))
+				unitslide .@gids[.@i], .@px, .@py;
+		}
+		return;
+	case 7:		// paint: what it gets on takes <percent> more for 10 seconds (WetPaint)
+		.@n = getareaunits(BL_MOB, .@map$, .@x - .@far, .@y - .@far, .@x + .@far, .@y + .@far, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (!callfunc("F_SecondHit", .@gids[.@i], 0) || inarray($@WetGid, .@gids[.@i]) >= 0)
+				continue;
+			getunitdata .@gids[.@i], .@mob;
+			.@k = 0;
+			while ($@WetGid[.@k])
+				.@k++;
+			$@WetGid[.@k] = .@gids[.@i];
+			$@WetWas[.@k] = .@mob[UMOB_DAMAGETAKEN];
+			$@WetTill[.@k] = gettimetick(2) + 10;
+			setunitdata .@gids[.@i], UMOB_DAMAGETAKEN, .@mob[UMOB_DAMAGETAKEN] + .@hurt;
+		}
+	}
+	return;
+}
+
+-	script	WetPaint	-1,{
+OnInit:
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	for (.@i = 0; .@i < getarraysize($@WetGid); .@i++) {
+		if (!$@WetGid[.@i] || gettimetick(2) < $@WetTill[.@i])
+			continue;
+		if (unitexists($@WetGid[.@i]))
+			setunitdata $@WetGid[.@i], UMOB_DAMAGETAKEN, $@WetWas[.@i];
+		$@WetGid[.@i] = 0;
+	}
+	end;
+}
+
+// F_SecondHits <map>, <x>, <y>, <cells>, <percent>: F_SecondHit for every monster within that many cells of the point.
+function	script	F_SecondHits	{
+	.@n = getareaunits(BL_MOB, getarg(0), getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3),
+		getarg(2) + getarg(3), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		callfunc "F_SecondHit", .@gids[.@i], getarg(4);
+	return;
+}
+
+// F_SecondHit <monster>, <percent>: takes that much of a living monster's Max HP in the attached player's name, and
+// half of it from an elite. A boss only loses 1%, and its fight can tell from $@SecondOn and $@SecondAt that something
+// got it. Returns whether it can be moved around, which a boss can't.
+function	script	F_SecondHit	{
+	if (!callfunc("F_Alive", getarg(0)))
+		return false;
+	getunitdata getarg(0), .@mob;
+	.@boss = getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE) & MD_STATUSIMMUNE;
+	if (.@boss) {
+		$@SecondOn = getarg(0);
+		$@SecondAt = gettimetick(2);
+	}
+	.@part = .@boss ? 1 : .@mob[UMOB_ELITE] == 1 ? getarg(1) / 2 : getarg(1);
+	if (getarg(1) && !.@mob[UMOB_DMGIMMUNE])
+		unitdamage getarg(0), max(1, .@mob[UMOB_MAXHP] / 100 * .@part);
+	return !.@boss;
+}
+
+// F_SpareDrop <monster>: what a kill in Tarry gives the attached player toward the town's own trick, called by the
+// region's kill hook (standstill.txt).
+function	script	F_SpareDrop	{
+	if (rand(100) >= (getarg(0) == 31872 ? $@SpareMoth : $@SpareOther) || A6Spare >= $@SpareMost)
+		return;
+	A6Spare++;
+	dispbottom "A Spare Second! You have " + A6Spare + " of " + $@SpareMost + ".", 0xFFE070;
+	return;
+}
+
+//===== The town =============================================
+// Who's in the middle of something, by the number after #t: 1 the Net-caster, 2 the Crane Hand, 3 the dog, 4 the Cook,
+// 5 the Cooper, 6 the Eel Seller, 7 the Juggler, 8 the Rocket Seller, 9 the band, 10 the Bell Ringer, 11 the dancers,
+// 12 the Painter, 13 the Laundress and 14 the Baker. Two long chains meet at the Juggler: 12, 5, 6, 2, 3, 7, 8 and 14,
+// 13, 10, 9, 11, 7, 8. $@TownBack is when somebody who has had a second can have another, 0 for right away.
+-	script	TarryTown	-1,{
+OnInit:
+	$@SpareMost = 10;
+	$@SpareMoth = 25;
+	$@SpareOther = 8;
+	$@ChainFor = 8;
+	$@ChainWake = 8;
+	$@LongRun = 10;
+	$@TownFor = 60;
+	setarray $@TownNpc$[1], "Net-caster#t1", "Crane Hand#t2", "Dog#t3", "Cook#t4", "Cooper#t5", "Eel Seller#t6",
+		"Juggler#t7", "Rocket Seller#t8", "The Band#t9", "Bell Ringer#t10", "The Dancers#t11", "Painter#t12",
+		"Laundress#t13", "Baker#t14";
+	// What they do (F_SecondDo): the kind, where it starts and goes to, how far it reaches and how hard it hits
+	setarray $@TownKind[1], 1, 2, 8, 3, 3, 2, 4, 4, 5, 2, 6, 7, 3, 3;
+	setarray $@TownX[1], 64, 98, 102, 170, 177, 99, 198, 206, 200, 212, 226, 190, 258, 298;
+	setarray $@TownY[1], 134, 150, 180, 184, 103, 118, 172, 160, 196, 214, 178, 103, 194, 188;
+	setarray $@TownToX[1], 0, 0, 184, 134, 104, 0, 5, 8, 0, 0, 0, 0, 216, 250;
+	setarray $@TownToY[1], 0, 0, 181, 180, 107, 0, 0, 0, 0, 0, 0, 0, 212, 184;
+	setarray $@TownFar[1], 10, 5, 4, 3, 3, 6, 16, 26, 22, 38, 17, 5, 3, 3;
+	setarray $@TownHurt[1], 0, 35, 0, 25, 30, 25, 25, 30, 0, 10, 20, 50, 0, 30;
+	setarray $@TownShow[1], EF_BUBBLE, EF_CRASHEARTH, EF_DUST, EF_FIRESPLASHHIT, EF_DUST, EF_LIGHTNING_S,
+		EF_FIREPILLARBOMB, EF_POKJUK, EF_WM_FRIGG_SONG, EF_SHOCKWAVE, EF_FLOWERLEAF, EF_COLORPAPER, EF_WINDHIT, EF_DUST;
+	setarray $@TownNext[1], 2, 3, 7, 3, 6, 2, 8, 0, 11, 9, 7, 5, 10, 13;
+	setarray $@TownAsk[0], 2, 5, 6, 10, 12, 13;
+	setarray $@TownSay$[1], "...HUP!", "...TCHOO!", "...WOOF!", "...oh no no no", "...there we... oh",
+		"...gotcha! Oh.", "...five!", "...and this one's perfectly safe",
+		"(One chord, all of them, as loud as it goes.)", "(BONG.)",
+		"...and AROUND!", "...just this last bi...", "...come BACK!", "...MIND YOUR BACKS!";
+	setarray $@TownDid$[1],
+		"The net goes out, and everything around him comes in. The rope on it goes tight, and the crane jumps.",
+		"He sneezes, and lets go. The crate comes down, and the whole quay hears it. So does a dog.",
+		"The dog's off, with half the lanterns behind him, and whatever he passes gets caught up in them. He goes " +
+			"right between the Juggler's legs.",
+		"The soup goes down the steps, boiling. The dog's off after it. Then he sees the square.",
+		"The wedge goes, and so do the barrels. They're all the way down at the quay when they hit the eel tub.",
+		"The tub tips. They're the electric kind. The Crane Hand gets it in the back of the neck.",
+		"He drops them. All five. One of them rolls under the rockets.",
+		"Everything she has goes up at once, and it all comes down on the square.",
+		"One chord, and everything in the square stops to listen. The dancers were waiting for that.",
+		"He rings it once, with all of him. The band was waiting for that.",
+		"They go around once more, and everything near them goes out the other way. Somebody's elbow finds the " +
+			"Juggler.",
+		"The pot goes one way, and the ladder goes the other. What got painted takes 50% more damage for 10 " +
+			"seconds. The ladder lands on the barrels.",
+		"The last clothespin goes, and so do all the sheets, over the roofs and down into the square. One of them " +
+			"lands on the Bell Ringer.",
+		"The cart goes down the hill by itself, through everything, and takes the end of a clothesline with it.";
+	setarray $@TownSee$[1],
+		"A fisherman on the end of the jetty, leaning back, with a net behind his shoulder. There's a rope on it. It " +
+			"goes all the way up to the quay, and somebody's tied it to the foot of the crane.",
+		"He's got the crane's rope in one hand. There's a crate on the other end, up over the quay, as big as a " +
+			"cart. His eyes are shut, and his nose is all wrinkled up.",
+		"A dog. All four of his feet are off the ground, and there's a string of lanterns in his mouth. He's looking " +
+			"up the street at the square, as if he only needs a reason.",
+		"A cook, at the top of the steps, with a pot of soup that needed two people. One of his feet is on something " +
+			"wet. Down the street a dog has smelled it.",
+		"A cooper, with his mallet up. He's looking at a stack of barrels. He isn't looking at the wedge under the " +
+			"bottom one, which has a finger's width left to go. It's downhill from here to the quay.",
+		"She's bent over a tub, up to her elbows. All the water's on one side of it, and one of its three feet is " +
+			"off the ground. Something in there is looking at her.",
+		"Five torches, all of them in the air, and two hands. He's looking at the fifth one. It's a long way from " +
+			"either hand, and there's a stall behind him with rockets on it.",
+		"She's holding out a rocket to somebody who has stepped back. Every fuse on the stall is the same length, " +
+			"and they all go to the same place, under the table.",
+		"A fiddle, a drum, and something with a lot of buttons. All three of them have breathed in. They're looking " +
+			"at the clock tower.",
+		"He's got wool in both ears, and both hands on a rope that goes up into the tower. His feet have left the " +
+			"ground, and he's got his eyes shut tight.",
+		"A ring of dancers, going around, and nobody's feet are on the ground. The whole ring leans out. There's a " +
+			"juggler a bit too close to it.",
+		"He's up a ladder, painting the last lantern on a wall. The pot's on the step under him, and so is one of " +
+			"his feet. It's in the pot. The ladder's leaning over the cooper's yard.",
+		"She's got a clothespin in her teeth and three more in her hand, and there's one left on the line. The " +
+			"sheets are full of wind, and they're all pointing at the clock tower.",
+		"He's running after a cart of hot buns. He's got both hands out, and they're a foot short of the handle. " +
+			"It's downhill from here, and there's a clothesline across the bottom.";
+	// The six in What Were They Doing? What they're about to do, the right answer first
+	setarray $@TownGuess$[2], "Sneeze, and let go of the rope", "", "", "Knock the wedge out", "Tip the tub over", "",
+		"", "", "Ring the bell", "", "Step back, and take the ladder with him",
+		"Lose all the sheets to the wind";
+	setarray $@TownWrong1$[2], "Pull the crate up a bit higher", "", "", "Open a barrel", "Sell somebody an eel", "",
+		"", "", "Climb up the rope", "", "Finish the lantern, and climb down", "Hang up one more sheet";
+	setarray $@TownWrong2$[2], "Take a nap", "", "", "Climb up on the stack", "Wash her arms", "", "",
+		"", "Hang on until somebody gets him down", "", "Paint the window too", "Put the clothespins back on the line";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.@now = gettimetick(2);
+	for (.@i = 1; .@i < getarraysize($@TownNpc$); .@i++) {
+		if (!$@TownBack[.@i] || .@now < $@TownBack[.@i])
+			continue;
+		$@TownBack[.@i] = 0;
+		if ($@TownKind[.@i] == 8)
+			movenpc $@TownNpc$[.@i], $@TownX[.@i], $@TownY[.@i], 6;
+		specialeffect EF_STONECURSE, AREA, $@TownNpc$[.@i];
+	}
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_tarry")
+		callfunc "F_TarryMarks";
+	end;
+}
+
+-	script	TownPerson	-1,{
+	.@i = atoi(replacestr(strnpcinfo(2), "t", ""));
+	.@ask = inarray($@TownAsk, .@i);
+	.@ask = checkquest(90610) == 1 && A6Tarry & 64 && .@ask >= 0 && !(A6Tarry & 1 << max(.@ask, 0));
+	if (A6Met & 1 << .@i && !.@ask) {
+		callsub S_Give, .@i;
+		end;
+	}
+	mes "[" + strnpcinfo(1) + "]";
+	mes "^777777" + $@TownSee$[.@i] + "^000000";
+	A6Met |= 1 << .@i;
+	next;
+	if (.@ask) {
+		callsub S_Guess, .@i;
+		end;
+	}
+	if (select("Give a Spare Second (you have " + A6Spare + "):Leave it at that") == 2)
+		close;
+	close2;
+	callsub S_Give, .@i;
+	end;
+
+// S_Give <number>: the attached player gives a Spare Second, if they have one, and it's free to be had.
+S_Give:
+	.@i = getarg(0);
+	if ($@TownBack[.@i]) {
+		.@back = max(1, $@TownBack[.@i] - gettimetick(2));
+		dispbottom strnpcinfo(1) + ": that was their second. They drift back in " + .@back + " second" +
+			(.@back == 1 ? "" : "s") + ".", 0xCCCCCC;
+		return;
+	}
+	if (!A6Spare) {
+		dispbottom "You don't have a Spare Second. The creatures here drop them, and Minutemoths drop the most.",
+			0xCCCCCC;
+		return;
+	}
+	A6Spare--;
+	dispbottom "You give a Spare Second. You have " + A6Spare + " left.", 0xFFE070;
+	callsub S_Go, .@i;
+	return;
+
+// S_Go <number>: this one's next, on the attached player's account.
+S_Go:
+	$@TownBack[getarg(0)] = gettimetick(2) + $@TownFor;
+	callfunc "F_ChainJoin";
+	addtimer 1, strnpcinfo(0) + "::OnGo";
+	return;
+
+// S_Guess <number>: Liv's question (90610). A wrong answer costs nothing.
+S_Guess:
+	.@i = getarg(0);
+	mes "[" + strnpcinfo(1) + "]";
+	mes "What happens next?";
+	next;
+	.@first = rand(3);
+	setarray .@say$, $@TownGuess$[.@i], $@TownWrong1$[.@i], $@TownWrong2$[.@i];
+	.@pick = select(.@say$[.@first] + ":" + .@say$[(.@first + 1) % 3] + ":" + .@say$[(.@first + 2) % 3]) - 1;
+	mes "[Liv]";
+	if ((.@first + .@pick) % 3) {
+		mes "^777777You hear her from somewhere behind you.^000000 I don't think so. ^0000FFLook again.^000000 " +
+			"There's always something.";
+		close2;
+		return;
+	}
+	mes "^777777She's right behind you, and she holds out something you can hardly see.^000000 That's what I thought " +
+		"too! ^0000FFHere. Have one of mine.^000000";
+	close2;
+	if (checkquest(90610) != 1)
+		return;
+	A6Tarry |= 1 << inarray($@TownAsk, .@i);
+	.@k = callfunc("F_BitCount", A6Tarry & 63);
+	dispbottom "What Were They Doing?: " + .@k + " of 6." + (.@k == 6 ? " Go back to Liv, on the quay." : ""), 0x99CCFF;
+	callfunc "F_TarryMarks";
+	questinfo_refresh;
+	if (!$@TownBack[.@i])
+		callsub S_Go, .@i;
+	else
+		dispbottom $@TownDid$[.@i], 0xCCCCCC;	// they've only just done it for somebody else
+	return;
+
+// This one goes, and then whoever they set off, and so on. One script for all of them: a timer for each on the player
+// would wait while that player talks to somebody.
+OnGo:
+	freeloop(1);
+	.@i = atoi(replacestr(strnpcinfo(2), "t", ""));
+	while (strcharinfo(3) == "a6_tarry") {
+		callfunc "F_ChainStep", .@i;
+		npctalk $@TownSay$[.@i], $@TownNpc$[.@i];
+		callfunc "F_SecondDo", $@TownKind[.@i], "a6_tarry", $@TownX[.@i], $@TownY[.@i], $@TownFar[.@i], $@TownHurt[.@i],
+			$@TownShow[.@i], "#tw" + .@i + "_", $@TownToX[.@i], $@TownToY[.@i],
+			$@TownKind[.@i] == 8 ? $@TownNpc$[.@i] : "";
+		$@ChainTill = max($@ChainTill, gettimetick(2) + $@ChainFor);
+		.@next = $@TownNext[.@i];
+		if (!.@next || $@TownBack[.@next] || strcharinfo(3) != "a6_tarry")
+			end;
+		A6Links |= 1 << .@i;
+		$@TownBack[.@next] = gettimetick(2) + $@TownFor;
+		.@i = .@next;
+		sleep2 300;
+	}
+	end;
+}
+
+a6_tarry,64,134,1	duplicate(TownPerson)	Net-caster#t1	4W_SAILOR
+a6_tarry,94,146,5	duplicate(TownPerson)	Crane Hand#t2	4_M_EINMINER
+a6_tarry,102,180,6	duplicate(TownPerson)	Dog#t3	4_DOG01
+a6_tarry,170,184,2	duplicate(TownPerson)	Cook#t4	4_M_CHNCOOK
+a6_tarry,177,103,2	duplicate(TownPerson)	Cooper#t5	1_M_SMITH
+a6_tarry,99,118,4	duplicate(TownPerson)	Eel Seller#t6	1_F_MERCHANT_01
+a6_tarry,186,178,4	duplicate(TownPerson)	Juggler#t7	4_M_PIERROT
+a6_tarry,206,158,4	duplicate(TownPerson)	Rocket Seller#t8	1_F_MERCHANT_02
+a6_tarry,200,196,4	duplicate(TownPerson)	The Band#t9	1_M_BARD
+a6_tarry,212,218,4	duplicate(TownPerson)	Bell Ringer#t10	2_M_OLDBLSMITH
+a6_tarry,226,178,4	duplicate(TownPerson)	The Dancers#t11	1_F_GYPSY
+a6_tarry,190,103,2	duplicate(TownPerson)	Painter#t12	4_M_EINMAN2
+a6_tarry,258,194,4	duplicate(TownPerson)	Laundress#t13	4_F_MAID
+a6_tarry,298,188,2	duplicate(TownPerson)	Baker#t14	4_COOK
+
+a6_tarry,1,1,0	script	#twmark	HIDDEN_NPC,{
+	end;
+}
+a6_tarry,1,1,0	duplicate(#twmark)	#tw1_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw1_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw1_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw2_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw2_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw2_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw3_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw3_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw3_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw4_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw4_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw4_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw5_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw5_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw5_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw6_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw6_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw6_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw7_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw7_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw7_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw8_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw8_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw8_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw9_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw9_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw9_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw10_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw10_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw10_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw11_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw11_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw11_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw12_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw12_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw12_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw13_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw13_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw13_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw14_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw14_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#tw14_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss8_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss8_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss8_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss9_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss9_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss9_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss10_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss10_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss10_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss11_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss11_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss11_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss12_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss12_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss12_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss13_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss13_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss13_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss14_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss14_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss14_2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss15_0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss15_1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#ss15_2	HIDDEN_NPC
+
+// F_ChainJoin: the attached player gives somebody a second. That starts a chain, or keeps the one that's going.
+function	script	F_ChainJoin	{
+	.@now = gettimetick(2);
+	if (.@now > $@ChainTill) {
+		$@Chain = 0;
+		deletearray $@ChainWho;
+		$@ChainTill = .@now + 2;
+	}
+	if (inarray($@ChainWho, getcharid(3)) < 0)
+		$@ChainWho[getarraysize($@ChainWho)] = getcharid(3);
+	return;
+}
+
+// F_ChainStep <number>: somebody goes, on the attached player's account. Everyone who has given a second in this chain
+// hears about it.
+function	script	F_ChainStep	{
+	.@aid = getcharid(3);
+	$@Chain++;
+	$@ChainTill = max($@ChainTill, gettimetick(2) + $@ChainFor);
+	specialeffect EF_REFINEOK, AREA, $@TownNpc$[getarg(0)];
+	showscript "Chain: " + $@Chain, getnpcid(0, $@TownNpc$[getarg(0)]);
+	for (.@i = 0; .@i < getarraysize($@ChainWho); .@i++) {
+		if (!attachrid($@ChainWho[.@i]))
+			continue;
+		if (strcharinfo(3) != "a6_tarry")
+			continue;
+		.@tell$ = "Chain: " + $@Chain;
+		if (checkquest(99009) == 1 && !(A6Tarry & 256))
+			.@tell$ = "The Long Run: " + $@Chain + " of " + $@LongRun;
+		dispbottom .@tell$ + ". " + $@TownDid$[getarg(0)], 0x99CCFF;
+		if ($@Chain > A6Long)
+			A6Long = $@Chain;
+		if (checkquest(90610) == 1 && (A6Tarry & 1152) == 1024 && $@Chain >= $@LivChain) {
+			A6Tarry |= 128;
+			dispbottom "What Were They Doing?: " + $@LivChain + " in a row! Go back to Liv, on the quay.", 0xFFE070;
+			callfunc "F_TarryMarks";
+			questinfo_refresh;
+		}
+		if (checkquest(99009) == 1 && !(A6Tarry & 256) && $@Chain >= $@LongRun) {
+			A6Tarry |= 256;
+			dispbottom "The Long Run: " + $@LongRun + "! Liv will have been counting. She's on the quay.", 0xFFE070;
+			questinfo_refresh;
+		}
+	}
+	attachrid .@aid;
+	if ($@Chain >= $@ChainWake)
+		donpcevent "FinaleFight::OnWake";
+	return;
+}
+
+//===== The Grand Finale =====================================
+// The festival's lantern tree, in the middle of the square. It's dark, and nothing hurts it, until a chain gets to
+// $@ChainWake. Then it shrugs off most of what hits it, but for .OpenFor seconds after something a townsperson did gets
+// it ($@SecondOn). It never moves. Every .Cycle seconds it sets off rockets on marked spots, and from .Mark percent of
+// its HP, a line of lights too. At each .Mark, where hits stop for at least .StageFor seconds, everybody in town is
+// back where they were, and can have another second.
+-	script	FinaleFight	-1,{
+OnInit:
+	.Map$ = "a6_tarry";
+	.Mob = 31877;
+	.X = 211;
+	.Y = 181;
+	.Range = 30;
+	setarray .Mark, 66, 33, 0;
+	.StageFor = 20;
+	.Cycle = 12;
+	.Rockets = 5;
+	.Blast = 3;
+	.Blasted = 30;
+	.Far = 26;
+	.Lit = 30;
+	.Hard = 30;
+	.Soft = 150;
+	.OpenFor = 10;
+	.Moths = 3;
+	.Fairings = 6;
+	.IdleFor = 60;
+	initnpctimer;
+	end;
+
+OnWake:
+	if (.Boss && !.Awake)
+		callsub S_Wake;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last) {
+		if (.@last)
+			callfunc "F_BroodLeft", .@last, true;
+		callsub S_Rested;
+	}
+	if (!.Boss)
+		return;
+	if (!.Awake) {
+		if ($@TombSummon[.Mob] != .Boss || !callfunc("F_Living", .Map$, .X, .Y, .Range))
+			return;
+		callsub S_Wake;		// somebody called it at its gravestone, and hasn't left
+	}
+	.@now = gettimetick(2);
+	if ($@SecondOn == .Boss && $@SecondAt >= .@now - 1) {
+		if (!.OpenTill) {
+			setunitdata .Boss, UMOB_DAMAGETAKEN, .Soft;
+			specialeffect EF_POKJUK, AREA, "#fntree";
+			mapannounce .Map$, "The Grand Finale goes off too early! Now!", bc_map, 0x99CCFF;
+		}
+		.OpenTill = .@now + .OpenFor;
+	} else if (.OpenTill && .@now >= .OpenTill) {
+		.OpenTill = 0;
+		setunitdata .Boss, UMOB_DAMAGETAKEN, .Hard;
+	}
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.@near) {
+		if (++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (!.@mob[UMOB_TARGETID])
+		unitattack .Boss, .@near;
+	if (.@now >= .StageAt + .StageFor && .Stage < 2 && .@mob[UMOB_HP] <= callsub(S_Mark, .@mob[UMOB_MAXHP])) {
+		.Stage++;
+		.StageAt = .@now;
+		setunitdata .Boss, UMOB_HPMARK, .Stage < 2 ? callsub(S_Mark, .@mob[UMOB_MAXHP]) : 0;
+		for (.@i = 1; .@i < getarraysize($@TownBack); .@i++)
+			if ($@TownBack[.@i])
+				$@TownBack[.@i] = .@now;
+		callsub S_Brood, 31873, .Fairings;
+		mapannounce .Map$, "\"Again! From the top!\" Everybody in Tarry is back where they were.", bc_map, 0xFFE070;
+	}
+	switch (.Beat++ % .Cycle) {
+	case 1:
+		callsub S_Aim;
+		break;
+	case 3:
+		for (.@i = 0; .@i < .Rockets; .@i++) {
+			specialeffect EF_POKJUK, AREA, "#fnmark" + .@i;
+			callfunc "F_Burst", .Map$, .RocketX[.@i], .RocketY[.@i], .Blast, .Blasted,
+				"A rocket comes down on you. They land where the marks are!";
+		}
+		break;
+	case 6:
+		if (callfunc("F_BroodLeft", .Boss) < .Moths * 2)
+			callsub S_Brood, 31872, .Moths;
+		break;
+	case 7:
+		if (.Stage)
+			callsub S_Line;
+		break;
+	case 9:
+		if (!.EndX)
+			break;
+		callfunc "F_Line", .Map$, .X, .Y, .EndX, .EndY, .Lit,
+			"A whole string of lights goes off along the line. Get off it when it's marked!";
+		.EndX = 0;
+	}
+	return;
+
+// S_Wake: the lights come on.
+S_Wake:
+	.Awake = 1;
+	.StageAt = gettimetick(2);
+	setunitdata .Boss, UMOB_DMGIMMUNE, 0;
+	setunitdata .Boss, UMOB_DAMAGETAKEN, .Hard;
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	specialeffect EF_POKJUK, AREA, "#fntree";
+	mapannounce .Map$, "The lantern tree in the square lights up, from the bottom to the top. The Grand Finale!",
+		bc_map, 0xFFB366;
+	return;
+
+// S_Mark <max HP>: the HP that this stage's hits stop at.
+S_Mark:
+	return max(1, getarg(0) / 100 * .Mark[.Stage]);
+
+// S_Brood <monster>, <count>: it calls some of the town's creatures, small ones.
+S_Brood:
+	callfunc "F_BroodCall", .Boss, .Map$, getarg(0), getarg(1);
+	for (.@i = 0; .@i < getarg(1); .@i++)
+		callfunc "F_Lesser", $@mobid[.@i], 40;
+	return;
+
+// S_Aim: a rocket for each of up to .Rockets players near it, and the rest anywhere in the square.
+S_Aim:
+	.@n = getareaunits(BL_PC, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .@aids);
+	for (.@i = 0; .@i < .Rockets; .@i++) {
+		.RocketX[.@i] = .X + rand(-14, 14);
+		.RocketY[.@i] = .Y + rand(-14, 14);
+		if (.@i < .@n)
+			getmapxy .@m$, .RocketX[.@i], .RocketY[.@i], BL_PC, .@aids[.@i];
+		movenpc "#fnmark" + .@i, .RocketX[.@i], .RocketY[.@i];
+		specialeffect EF_LOCKON, AREA, "#fnmark" + .@i;
+	}
+	return;
+
+// S_Line: marks a line through whoever's farthest away and on.
+S_Line:
+	.@who = callfunc("F_Farthest", .Map$, .X, .Y, .Range);
+	if (!.@who)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@who;
+	.@end = callfunc("F_LineMark", .Map$, .X, .Y, .@x - .X, .@y - .Y, .Far, "#fnline");
+	.EndX = .@end / 1000;
+	.EndY = .@end % 1000;
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come. It goes dark.
+S_Rested:
+	.Awake = .Idle = .Beat = .Stage = .StageAt = .OpenTill = .EndX = 0;
+	if (!.Boss)
+		return;
+	callfunc "F_BroodLeft", .Boss, true;
+	getunitdata .Boss, .@mob;
+	setunitdata .Boss, UMOB_HPMARK, callsub(S_Mark, .@mob[UMOB_MAXHP]);
+	setunitdata .Boss, UMOB_DMGIMMUNE, 1;
+	callfunc "F_BossHold", .Boss;
+	return;
+}
+
+a6_tarry,211,181,0	duplicate(#twmark)	#fntree	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#fnmark0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#fnmark1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#fnmark2	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#fnmark3	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#fnmark4	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#fnline0	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#fnline1	HIDDEN_NPC
+a6_tarry,1,1,0	duplicate(#twmark)	#fnline2	HIDDEN_NPC
+
+//===== What Were They Doing? ================================
+// The Barrel, under the great wave of the Standing Sea, goes on to Tarry once Embla has found somebody who opened it.
+a6_sea,363,187,0	script	#barrel	HIDDEN_WARP_NPC,2,1,{
+	end;
+
+OnTouch:
+	if (checkquest(90610) != -1) {
+		warp "a6_tarry", 24, 180;
+		end;
+	}
+	dispbottom "The tunnel goes on under the wave, and then the water's shut. You can get an arm through." +
+		(checkquest(90609) == 2 ? " Embla was going to find a way." : ""), 0xCCCCCC;
+	end;
+}
+
+a6_tarry,344,199,0	script	#hillroad	HIDDEN_WARP_NPC,2,3,{
+	end;
+
+OnTouch:
+	dispbottom "The road goes on up the hill. Then the hill itself goes straight up, and takes the road with it. (The " +
+		"rest of the Standstill isn't open yet.)", 0xCCCCCC;
+	end;
+}
+
+// F_TarryEmbla: what Embla (loose_roots.txt) has for the attached player about Tarry. It returns when that's nothing.
+function	script	F_TarryEmbla	{
+	switch (checkquest(90610)) {
+	case -1:
+		if (checkquest(90609) != 2)
+			return;
+		mes "It wasn't me. I want you to know that. I had a plan, with a rope and a kettle.";
+		mes "^777777She holds up a lamp wick. It's been trimmed, and it's tied in a bow.^000000 This was on the end " +
+			"of Halvard's crowbar this morning. The water's open. ^0000FFFrom the inside.^000000";
+		next;
+		mes "[Embla]";
+		mes "So they know we're here. ^0000FFGo through the Barrel, and say hello.^000000 Properly. I don't think " +
+			"anybody has said it to them in a long time.";
+		mes "^777777(" + callfunc("F_PowerLine", 219, 223) + ")^000000";
+		next;
+		if (select("I'll go and say hello:Not now") == 2)
+			close;
+		setquest 90610;
+		A6Tarry = 0;
+		questinfo_refresh;
+		mes "[Embla]";
+		mes "Take the wick. Somebody might be missing it.";
+		close;
+	case 1:
+		if (A6Tarry & 64)
+			mes "A girl? By herself? ^777777She draws a very small person at the edge of her map, and then she " +
+				"draws somebody next to her.^000000 That's you. Go and stand there.";
+		else
+			mes "Around the south end of the great wave, and through the Barrel. ^0000FFSay hello first.^000000 " +
+				"Then ask questions.";
+		if (checkquest(99002) != 1)
+			close;
+		next;	// Spot the Difference is still going, and she has a hint for it.
+		mes "[Embla]";
+		return;
+	case 2:
+		if (A6Tarry & 512)
+			return;
+		A6Tarry |= 512;
+		mes "She likes my pier? ^777777She has stopped drawing.^000000 There were paper lanterns on it this morning. " +
+			"They came through the Barrel, one at a time, all on one string.";
+		mes "Four thousand times, she's filled those lamps. ^777777She turns the page, and starts on a new " +
+			"one.^000000 ^0000FFThen we'd better be quick.^000000";
+		next;
+		mes "[Embla]";
+	}
+	return;
+}
+
+// F_TarryMarks: what What Were They Doing? is waiting for, on the attached player's minimap: the people Liv can't work
+// out, or Liv herself.
+function	script	F_TarryMarks	{
+	.@on = checkquest(90610) == 1;
+	.@met = A6Tarry & 64;
+	for (.@k = 0; .@k < 6; .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, $@TownNpc$[$@TownAsk[.@k]];
+		viewpoint .@on && .@met && !(A6Tarry & 1 << .@k) ? 1 : 2, .@x, .@y, 101 + .@k, 0xFFCC44;
+	}
+	getmapxy .@m$, .@x, .@y, BL_NPC, "Liv#a6";
+	viewpoint .@on && (!.@met || (A6Tarry & 1087) == 63 || A6Tarry & 128) ? 1 : 2, .@x, .@y, 107, 0x66CCFF;
+	return;
+}
+
+a6_tarry,97,175,4	script	Liv#a6	4_F_KID2,{
+	mes "[Liv]";
+	switch (checkquest(90610)) {
+	case -1:
+		mes "^777777A girl with a pole twice as long as she is, and a flame on the end of it. She looks at you, and " +
+			"she looks at your feet, and then she looks at the Barrel.^000000";
+		mes "How did you get in?";
+		close;
+	case 1:
+		if (!(A6Tarry & 64))
+			callsub S_Meet;
+		if ((A6Tarry & 63) != 63)
+			callsub S_Six;
+		if (!(A6Tarry & 128))
+			callsub S_Chain;
+		callsub S_Finish;
+	}
+	if (checkquest(99009) == -1)
+		callsub S_Record;
+	if (checkquest(99009) == 1 && A6Tarry & 256)
+		callsub S_Ten;
+	switch (isequipped(5060) || isequipped(60787) ? 3 : rand(3)) {
+	case 3:
+		mes "It's ^0000FFtomorrow!^000000 My birthday's tomorrow! You can't wear that yet! ^777777She looks at your " +
+			"hat for a long time.^000000 All right. You can wear it a bit.";
+		break;
+	case 0:
+		mes "The one at the end of the jetty's called Ott. He's never caught anything. ^0000FFGive him a second when " +
+			"there's lots of them around him,^000000 and he does!";
+		break;
+	case 1:
+		mes "They don't get hurt. I was scared of that. They get one second, and then they come back to where they " +
+			"were, a bit at a time. It's like when you've been asleep on your arm.";
+		break;
+	default:
+		mes "Don't stand on the marks when the tree's lit. I stood on one once. My eyebrows came back.";
+	}
+	if (checkquest(99009) == 1)
+		mes "Your longest is ^0000FF" + A6Long + "^000000. We need ^0000FF" + $@LongRun + "^000000.";
+	next;
+	.@pick = select("Who sets off who?:Can you make a second out of dust?:" +
+		(F_Have(60786) ? "Look, a Last Spark" : "") + ":Bye, Liv");
+	if (.@pick == 4)
+		close;
+	mes "[Liv]";
+	if (.@pick == 2)
+		callsub S_Dust;
+	if (.@pick == 3)
+		callsub S_Spark;
+	if (!A6Links) {
+		mes "I don't want to spoil it! Go and see. I'll write it down when you've seen it.";
+		close;
+	}
+	mes "^777777She has it written on the back of a festival program.^000000";
+	for (.@i = 1; .@i <= 14; .@i++) {
+		if (!(A6Links & 1 << .@i))
+			continue;
+		explode .@one$, $@TownNpc$[.@i], "#";
+		explode .@two$, $@TownNpc$[$@TownNext[.@i]], "#";
+		mes "The " + replacestr(.@one$[0], "The ", "") + ", and then the " + replacestr(.@two$[0], "The ", "") + ".";
+	}
+	close;
+
+// S_Dust: Minute Dust for Spare Seconds.
+S_Dust:
+	mes "The dust's what's left when a moth has eaten one. ^0000FFPut " + .Dust + " together, and there's a whole " +
+		"second in it.^000000 You have to blow on it just right.";
+	.@most = $@SpareMost - A6Spare;
+	if (.@most > F_Have(60784) / .Dust)
+		.@most = F_Have(60784) / .Dust;
+	if (A6Spare >= $@SpareMost) {
+		mes "But you're full! I can hear you ticking.";
+		close;
+	}
+	if (!.@most) {
+		mes "^777777(You have " + F_Have(60784) + " " + getitemname(60784) + ".)^000000";
+		close;
+	}
+	next;
+	switch (select("Make one:" + (.@most > 1 ? "Make " + .@most : "") + ":Not now")) {
+	case 1:
+		.@most = 1;
+		break;
+	case 3:
+		close;
+	}
+	if (A6Spare + .@most > $@SpareMost)	// something dropped one meanwhile
+		.@most = $@SpareMost - A6Spare;
+	if (.@most < 1)
+		close;
+	F_Take(60784, .@most * .Dust);
+	A6Spare += .@most;
+	mes "[Liv]";
+	mes "^777777She cups her hands around the dust, and breathes on it. Something goes tick.^000000 There! " +
+		"^0000FFYou have " + A6Spare + " of " + $@SpareMost + ".^000000";
+	close;
+
+// S_Spark: a Last Spark for stones.
+S_Spark:
+	mes "Is that the ^0000FFlast^000000 one? The one at the very end, when everybody goes quiet? ^777777She holds " +
+		"her hands behind her back, so that she can't touch it.^000000";
+	mes "I've got some stones that fell off the sky. I'd give you ^0000FF" + .Stones + " " + getitemname(60782) +
+		"s^000000 for it. ^777777(You have " + F_Have(60786) + ".)^000000";
+	next;
+	if (select("Give Liv a Last Spark:Keep it") == 2)
+		close;
+	mes "[Liv]";
+	if (!checkweight(60782, .Stones)) {
+		mes "You've got too much in your bag. The stones won't fit!";
+		close;
+	}
+	F_Take(60786, 1);
+	getitem 60782, .Stones;
+	mes "I'm not going to light it. ^0000FFI'm keeping it for when everybody can see.^000000";
+	close;
+
+S_Meet:
+	mes "^777777A girl with a pole twice as long as she is, and a flame on the end of it. She pokes you with the " +
+		"other end. Then she does it again.^000000";
+	mes "You're not stopped.";
+	next;
+	mes "[Liv]";
+	mes "You're really not! Did you get my letters? I didn't know which way they'd float. I wrote to everybody. " +
+		"^777777She says it all at once, like something she's had ready for a while.^000000 I'm Liv. I do the lamps.";
+	next;
+	select "Hello, Liv";
+	mes "[Liv]";
+	mes "Hello. ^777777She looks as if she wants to say it again.^000000 Hello.";
+	next;
+	mes "[Liv]";
+	mes "It was the festival. There was a big light, and I blinked. That's all I did! And when I opened my eyes, " +
+		"everybody had stopped. Even the soup.";
+	mes "I've filled the lamps four thousand times since. My birthday's tomorrow.";
+	next;
+	mes "[Liv]";
+	mes "But look, there are ^0000FFseconds^000000 lying around. The moths eat them. If you give one to somebody, " +
+		"they get to do the next bit of what they were doing, and then they come back. It doesn't hurt. I've done it " +
+		"with nearly everybody.";
+	mes "^0000FFThere are six I never dared.^000000 I can't tell what they're about to do. What if it's something bad?";
+	next;
+	mes "[Liv]";
+	mes "You look at them. You're a grown-up. ^0000FFWork out what happens next,^000000 and if you're right, I'll " +
+		"give them one of mine. I'll be right behind you.";
+	A6Tarry |= 64;
+	callfunc "F_TarryMarks";
+	questinfo_refresh;
+	close;
+
+// S_Six: the ones that are left.
+S_Six:
+	mes "I'll be right behind you. These are the ones I can't work out:";
+	for (.@k = 0; .@k < 6; .@k++) {
+		if (A6Tarry & 1 << .@k)
+			continue;
+		explode .@who$, $@TownNpc$[$@TownAsk[.@k]], "#";
+		.@list$ += (.@list$ == "" ? "" : ", ") + "the " + .@who$[0];
+	}
+	mes "^0000FF" + .@list$ + "^000000. They're on your map.";
+	close;
+
+S_Chain:
+	mes "Did you SEE? The painter fell on the barrels, and the barrels hit the eels, and the eels got the crane man, " +
+		"and he frightened the dog! ^0000FFThey set each other off!^000000 I never knew. I only ever did one at a " +
+		"time.";
+	next;
+	mes "[Liv]";
+	mes "Do it again! All in a row! I'm nearly out of seconds, but ^0000FFthe moths have them,^000000 and some of " +
+		"the others do. Get one, and give it to somebody at the top of the hill. ^0000FF" + $@LivChain + " in a " +
+		"row!^000000";
+	mes "^777777(You have " + A6Spare + " Spare Second" + (A6Spare == 1 ? "" : "s") + ". A chain also goes on if you " +
+		"give somebody else a second within " + $@ChainFor + " seconds.)^000000";
+	A6Tarry |= 1024;
+	callfunc "F_TarryMarks";
+	questinfo_refresh;
+	close;
+
+S_Finish:
+	mes "I counted! " + $@LivChain + "! ^777777She's laughing so much that the flame goes out. She stops, and lights " +
+		"it again from the lamp behind her, and she looks at the woman next to it.^000000";
+	next;
+	mes "[Liv]";
+	mes "That's my mom. ^777777The woman's pointing over the roofs, up at the sky. Her mouth's open.^000000 She was " +
+		"saying something to me. I only got the start. I think it's ^0000FF\"Run\"^000000.";
+	next;
+	select "We could give her a second";
+	mes "[Liv]";
+	mes "^777777She puts her hand over yours, and shuts it.^000000 Not her. She'd say it, and then she'd come back, " +
+		"and I'd know. ^0000FFAnd then there's the wave.^000000";
+	mes "Not yet. All right?";
+	next;
+	if (!callfunc("F_ChairReward", "Liv", 60782))
+		close;
+	completequest 90610;
+	callfunc "F_AreaLegacy", "#UnmadeLegacy", 65536, 300, "One More Second";
+	callfunc "F_SelvageGrows";
+	callfunc "F_TarryMarks";
+	questinfo_refresh;
+	mes "[Liv]";
+	mes "Tell the lady with the pencils that I like her pier. ^0000FFI can see it from the top of the wave.^000000 " +
+		"You hung my lamp up.";
+	mes "And come back! I'm going to see how many I can get, and then you have to try and beat it.";
+	close;
+
+// S_Record: The Long Run (99009).
+S_Record:
+	mes "Seven! That's my record. No, really! You start with the painter, and it goes all the way down to the quay, " +
+		"and all the way back up to the rockets. ^0000FFAnd then nobody's next.^000000";
+	next;
+	mes "[Liv]";
+	mes "But there's another one that comes down from the top of the hill. I can't be in two places. ^0000FFYou've " +
+		"got longer legs.^000000 If somebody else gets a second before everybody has settled down, it still counts!";
+	mes "Let's get ^0000FF" + $@LongRun + "^000000. Nobody's ever gotten ten.";
+	next;
+	if (select("Ten it is:Not now") == 2) {
+		mes "[Liv]";
+		return;
+	}
+	setquest 99009;
+	A6Tarry &= ~256;
+	questinfo_refresh;
+	mes "[Liv]";
+	mes "It doesn't have to be all in one go! I mean, it does. But you can try as often as you want.";
+	close;
+
+S_Ten:
+	mes "TEN! ^777777She has drawn ten lines on the quay, with chalk, and she's standing on the last one.^000000 I " +
+		"counted out loud. I hope somebody heard.";
+	next;
+	callfunc "F_SideDone", 99009, "#UnmadeLegacy", 131072, 250, "The Long Run";
+	callfunc "F_SkySidePay", 60782;
+	questinfo_refresh;
+	mes "[Liv]";
+	mes "Do you know what I liked best? I didn't know what was going to happen. ^0000FFI always know what's going to " +
+		"happen.^000000";
+	close;
+
+OnInit:
+	$@LivChain = 4;
+	.Dust = 5;
+	.Stones = 3;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90610) == 1 && (!(A6Tarry & 64) || (A6Tarry & 1087) == 63 || " +
+		"A6Tarry & 128)";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90610) == 2 && checkquest(99009) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99009) == 1 && A6Tarry & 256";
+	end;
+}
+
+// Once Liv has somebody to send them to, she hangs lanterns along Selvage's pier (F_SelvageGrows, loose_roots.txt).
+a6_camp,139,89,4	script	Paper Lantern#gr0	4_ENERGY_RED,{
+	mes "^777777A paper lantern, on a string that goes all along the pier. The flame in it moves. Somebody has drawn " +
+		"a face on the side that looks at the sea.^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a6_camp,142,89,4	duplicate(Paper Lantern#gr0)	Paper Lantern#gr1	4_ENERGY_YELLOW
+a6_camp,145,89,4	duplicate(Paper Lantern#gr0)	Paper Lantern#gr2	4_ENERGY_BLUE
+a6_camp,148,89,4	duplicate(Paper Lantern#gr0)	Paper Lantern#gr3	4_ENERGY_WHITE
+
+a6_tarry,99,177,3	script	Liv's Mother#a6	4_F_01,{
+	mes "[Liv's Mother]";
+	mes "^777777She's pointing up over the roofs, at the light that's coming down behind the hill, and she's half " +
+		"turned around to somebody. Her mouth's open. Her other hand is where a lamplighter's shoulder would " +
+		"be.^000000";
+	close;
+}

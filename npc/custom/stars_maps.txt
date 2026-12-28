@@ -739,6 +739,14 @@ function	script	F_StarData	{
 	$@StarChests[100] = 2;
 	setarray $@StarSpotX[800], 371, 92, 141, 300; setarray $@StarSpotY[800], 185, 339, 57, 379; $@StarSpots[200] = 4;
 	setarray $@StarSpotX[804], 351, 348, 378; setarray $@StarSpotY[804], 297, 114, 247; $@StarSpots[201] = 3;
+	$@StarMaps$[101] = "a6_tarry"; $@StarNames$[101] = "Tarry";
+	$@StarRegion[101] = 13; $@StarHunt[101] = 500; $@StarTier[101] = 3;
+	$@StarMobs$[101] = " 31872 31873 31874 31875 31876 ";
+	$@StarBosses$[101] = " 31877 ";
+	$@StarQuests$[101] = "90610 99009"; $@StarQuestCount[101] = 2;
+	$@StarChests[101] = 2;
+	setarray $@StarSpotX[808], 306, 20, 275, 47; setarray $@StarSpotY[808], 63, 290, 290, 41; $@StarSpots[202] = 4;
+	setarray $@StarSpotX[812], 350, 313, 320; setarray $@StarSpotY[812], 204, 250, 139; $@StarSpots[203] = 3;
 	$@StarQuestName$[90001] = "The Road Out";
 	$@StarQuestName$[90002] = "The Rotwood Den";
 	$@StarQuestName$[90003] = "The Pack Leader";
@@ -776,6 +784,7 @@ function	script	F_StarData	{
 	$@StarQuestName$[90607] = "What Nobody Finished: The Gnawed Heart";
 	$@StarQuestName$[90608] = "Slack Water";
 	$@StarQuestName$[90609] = "One More Second: Out to Sea";
+	$@StarQuestName$[90610] = "One More Second: What Were They Doing?";
 	$@StarQuestName$[91001] = "Spoiled Rations";
 	$@StarQuestName$[91002] = "The Herbalist's Satchel";
 	$@StarQuestName$[91003] = "The Lost Caravan";
@@ -1084,6 +1093,7 @@ function	script	F_StarData	{
 	$@StarQuestName$[99004] = "Room for Improvement";
 	$@StarQuestName$[99006] = "Picky Eater";
 	$@StarQuestName$[99008] = "Bottles in the Air";
+	$@StarQuestName$[99009] = "The Long Run";
 	return;
 }
 
@@ -1246,3 +1256,5 @@ a6_gnawed,21,273,0	duplicate(StarChest)	Treasure Chest#a6_gnawed_0	1324,8,8
 a6_gnawed,49,235,0	duplicate(StarChest)	Treasure Chest#a6_gnawed_1	1324,8,8
 a6_sea,371,185,0	duplicate(StarChest)	Treasure Chest#a6_sea_0	1324,8,8
 a6_sea,351,297,0	duplicate(StarChest)	Treasure Chest#a6_sea_1	1324,8,8
+a6_tarry,306,63,0	duplicate(StarChest)	Treasure Chest#a6_tarry_0	1324,8,8
+a6_tarry,350,204,0	duplicate(StarChest)	Treasure Chest#a6_tarry_1	1324,8,8

@@ -704,12 +704,13 @@ test("power_ShouldTakeInvestedBuildsOverSixSecondsOnlyInKnownCases_WhenGivenEach
   // The benchmarks wear no uniques. On these maps a monster resists what the class deals, or lives through a Cloud Kill,
   // which a Sorcerer casts every 5.4 seconds. The Unmade's builds are fitted to a Bruise, a Dark monster in the Dusk
   // Vale, so an Arch Mage (6.1 seconds in the Loose Roots, 9.2 in the Day Vale, 7.8 on the Raising Ground, 8.0 in First
-  // Drafts, 7.8 in the Gnawed Heart) and a Soul Ascetic (6.6, 4.7, 8.4, 7.8 and 7.7) are slower on the other maps, but both hit a whole group.
+  // Drafts, 7.8 in the Gnawed Heart) and a Soul Ascetic (6.6, 4.7, 8.4, 7.8 and 7.7) are slower on the other maps, but
+  // both hit a whole group. Two of Tarry's five kinds have a lot of MRES, so an Arch Mage takes 7.2 seconds there.
   assert.deepEqual(slow, ["a1_ember03 Sorcerer", "a2_sealed Sorcerer", "a3_tide01 Sorcerer", "a3_tide01 Arch_Bishop",
     "a4_soul01 Sorcerer", "a4_soul02 Sorcerer", "a4_soul02 Wanderer", "a5_coil Sorcerer", "a5_vault01 Sorcerer",
     "a5_vault02 Sorcerer", "a5_vault02 Arch_Bishop", "a6_roots Arch_Mage", "a6_roots Soul_Ascetic",
     "a6_vale1 Arch_Mage", "a6_ground Arch_Mage", "a6_ground Soul_Ascetic", "a6_draft Arch_Mage",
-    "a6_draft Soul_Ascetic", "a6_gnawed Arch_Mage", "a6_gnawed Soul_Ascetic"]);
+    "a6_draft Soul_Ascetic", "a6_gnawed Arch_Mage", "a6_gnawed Soul_Ascetic", "a6_tarry Arch_Mage"]);
 });
 
 test("secondsToDie_ShouldStayAboveFifteenOrBarelyDrop_WhenFieldMonstersHaveGuidedAttack", () => {
@@ -1268,11 +1269,8 @@ test("marksIncome_ShouldBeASteadyStreamThatMakesPurchasesAChoice_WhenGivenTheSav
     // A 20-Mark Battle Manual takes about an hour, give or take a fifth. Skyfall is at the top, with the most cards to
     // find of the third-class bands: a band past it needs lower pay, not a higher limit.
     assert.ok(perHour >= 15 && perHour <= 24, `${band}: ${perHour} Marks an hour`);
-    // About 40 hours, but less in the first acts, which have the lowest prices. The Standstill has fewer monsters and
-    // cards to find while the first of its maps is its only one (#308).
-    const firstMapOnly = band === "standstill" &&
-      ![...fieldMaps().keys()].some((map) => /^a6_(tarry|splash|back|last)$/.test(map));
-    assert.ok(chase.hours <= (firstMapOnly ? 50 : 40 * 1.1), `${band}: ${chase.hours} hours to its dearest unique`);
+    // About 40 hours, but less in the first acts, which have the lowest prices.
+    assert.ok(chase.hours <= 40 * 1.1, `${band}: ${chase.hours} hours to its dearest unique`);
     assert.ok(wantsOverIncome >= 2, `${band}: ${wantsOverIncome} times its income`);
   }
 });

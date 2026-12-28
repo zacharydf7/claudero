@@ -1645,6 +1645,12 @@
 63425#Fathomless#
 63426#Crewed#
 63427#Landed#
+63428#Fluttering#
+63429#Prized#
+63430#Lantern-Lit#
+63431#Hushed#
+63432#Well-Tuned#
+63433#Festive#
 63786#Barkskin#
 63787#Lost#
 63788#Graveborn#
@@ -3287,6 +3293,12 @@
 73425#Fathomless#
 73426#Crewed#
 73427#Landed#
+73428#Fluttering#
+73429#Prized#
+73430#Lantern-Lit#
+73431#Hushed#
+73432#Well-Tuned#
+73433#Festive#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -4289,6 +4301,11 @@
 83424#Galloping#
 83425#Fathomless#
 83426#Crewed#
+83428#Fluttering#
+83429#Prized#
+83430#Lantern-Lit#
+83431#Hushed#
+83432#Well-Tuned#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

@@ -123,6 +123,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
   Finished: The Gnawed Heart**. It goes in your mouth, so it leaves room for another hat.
 - **Sailor Hat:** 40 Still Water, 40 Scrap of Sail, 40 Held Foam and 3 Piece of Shore, plus 600,000 zeny. Its materials
   drop on the Standing Sea, the last one from Landfall, and the Hatter offers it once you've finished **Slack Water**.
+- **Party Hat:** 40 Minute Dust, 40 Paper Lantern and 3 Last Spark, plus 650,000 zeny. Its materials drop in Tarry, the
+  last one from the Grand Finale, and the Hatter offers it once you've finished **What Were They Doing?**.
 
 ## Costumes
 

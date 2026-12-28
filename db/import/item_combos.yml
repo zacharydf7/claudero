@@ -1545,3 +1545,12 @@ Body:
       bonus bMaxHPrate,6;
       bonus2 bAddClass,Class_All,3;
       bonus2 bMagicAddClass,Class_All,3;
+  - Combos:
+      - Combo:
+          - Minutemoth_Card
+          - Fairing_Card
+          - Lampion_Card
+    Script: |
+      bonus bAllStats,4;
+      bonus2 bAddClass,Class_All,3;
+      bonus2 bMagicAddClass,Class_All,3;
