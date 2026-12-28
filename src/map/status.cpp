@@ -22,6 +22,7 @@
 #include "battle.hpp"
 #include "battleground.hpp"
 #include "clif.hpp"
+#include "echo.hpp"
 #include "elemental.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
@@ -1629,8 +1630,9 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 	if( status == &dummy_status )
 		return 0;
 
-	// Custom: what hits a stopped unit piles up (stopped.hpp), but not what it pays itself (2) or a coma (16).
-	if (hp > 0 && src != target && !(flag & (2 | 16)) && stopped_pile(src, *target, hp, skill_id))
+	// Custom: what hits a stopped unit piles up (stopped.hpp), but not what it pays itself (2), a coma (16) or an echo,
+	// which would echo again with the pile.
+	if (hp > 0 && src != target && !(flag & (2 | 16)) && !echo_is_landing() && stopped_pile(src, *target, hp, skill_id))
 		return hp;
 
 	if (target->type == BL_MOB && hp > 0) {
@@ -2958,6 +2960,7 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 		md->touches[0] = md->touches[1] = 0;
 		md->ud.pile.clear();
 		md->pile_landing = false;
+		md->echo_landing = false;
 		md->dummy = false;
 		md->ud.group_id = md->db->group_id;
 	}

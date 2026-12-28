@@ -2484,6 +2484,13 @@ QuestInfoList[90610] = {
 	},
 	Summary = "Tarry"
 }
+QuestInfoList[90611] = {
+	Title = "One More Second: In What Order?",
+	Description = {
+		"The big light came down behind the hill, in the Splash. Go up the Painter's ladder, at the end of Tarry's road, and look at six things that hang there in the middle of something. They're marked on your map, and what each one tells you goes into your quest log. And everything lands twice up there, 4 seconds apart: let 10 creatures fall to the second hit. When you have it all, Liv meets you at the top of the ladder, and you put the six in order."
+	},
+	Summary = "The Splash"
+}
 QuestInfoList[99001] = {
 	Title = "Something in Here",
 	Description = {
@@ -2539,6 +2546,13 @@ QuestInfoList[99009] = {
 		"Liv's record is 7 townspeople in a row, and she wants 10. One person given a Spare Second can set off the next, and a chain also goes on if somebody else is given one within 8 seconds. There are two ways into the square, from two sides of town. Liv keeps a list of who sets off who, once you've seen it happen. She's on Tarry's quay."
 	},
 	Summary = "Tarry"
+}
+QuestInfoList[99010] = {
+	Title = "The Cow",
+	Description = {
+		"There's a cow forty feet up in the Splash, on the piece of meadow she was standing on. Bring her down. Pick 3 apples out of the air at the orchard, and hang 3 steps around the hole under her. Each step takes 12 Hanging Timber and 8 Star Cinder. They're all marked on your map. Then go back to her."
+	},
+	Summary = "The Splash"
 }
 QuestInfoList[99005] = {
 	Title = "Wanted: Elites",
@@ -3155,6 +3169,13 @@ QuestInfoList[96066] = {
 	},
 	Summary = "Act 5"
 }
+QuestInfoList[96073] = {
+	Title = "Hat: Cow Hat",
+	Description = {
+		"The Hatter in Selvage will make you a Cow Hat for 40 Hanging Timber, 40 Star Cinder, 3 Double Footprint and 700,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Standstill"
+}
 QuestInfoList[96072] = {
 	Title = "Hat: Party Hat",
 	Description = {
@@ -3348,6 +3369,48 @@ QuestInfoList[97077] = {
 		"\"To the captain. I hope you don't mind. There's one bottle left, and I want everybody to see it.\" \"I've been climbing up inside the wave. There's a crack, at the very top, in the middle, where it's highest. I'm going to push it through. L.\""
 	},
 	Summary = "The Standing Sea"
+}
+QuestInfoList[97078] = {
+	Title = "In What Order?: The Hen",
+	Description = {
+		"A hen, on her nest behind the farmhouse. She has just put her head up. One side of her is so bright that you can count the feathers, and the other side's still asleep. Under her, nothing has moved. Every straw lies where she put it."
+	},
+	Summary = "The Splash"
+}
+QuestInfoList[97079] = {
+	Title = "In What Order?: The Bucket",
+	Description = {
+		"A bucket, a foot above the well it stood on, and the water, a foot above the bucket. The ground jumped, and they did too. The light throws the shadow of a scarecrow across the grass, all the way from the field. It has its hat on."
+	},
+	Summary = "The Splash"
+}
+QuestInfoList[97080] = {
+	Title = "In What Order?: The Straw Hat",
+	Description = {
+		"A straw hat, on its side, at the height of your head. The wind has it, and it isn't giving it back. Across the fields you can see the cottage, with the evening in its windows. In all of them."
+	},
+	Summary = "The Splash"
+}
+QuestInfoList[97081] = {
+	Title = "In What Order?: The Window",
+	Description = {
+		"The cottage's back window, on its way into the kitchen, in about ninety pieces. The wind's right behind it. Each piece has a bit of the meadow in it, and one of them has a cow. She's standing in the grass, on all four feet."
+	},
+	Summary = "The Splash"
+}
+QuestInfoList[97082] = {
+	Title = "In What Order?: The Cow",
+	Description = {
+		"A cow, forty feet up, on the piece of meadow she was standing on. She was watching the star when the ground came up, and she still is, so you look where she's looking. There's a streak of light over the crater, and it's going up. It landed, and it bounced."
+	},
+	Summary = "The Splash"
+}
+QuestInfoList[97083] = {
+	Title = "In What Order?: The Two Rings",
+	Description = {
+		"Dust, hanging over the crater in a ring as wide as a field. Inside it there's another ring, half as wide, and the light's still in it. Two stones make two rings. But there's only one hole."
+	},
+	Summary = "The Splash"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

@@ -96,6 +96,7 @@ most maps around it do:
 | Skyfall: Allfather's Vault F1 | 175 to 179 | Vault-Stamped Ingot | 23,000 | 9.9% from every monster but the Halberd Reeves |
 | The Forge's Heart: The Restless Hall | 190 to 194 | Gilded Mead Horn | 26,000 | 9.9% from Slain Templars, Dancers, Pipers and Cutthroats |
 | The Unmade: The Gnawed Heart | 212 to 215 | Half-Swallowed Crown | 30,000 | 12% from every monster |
+| The Standstill: The Splash | 223 to 227 | Starfall Glass | 45,000 | 6% from every monster |
 
 Each of these maps except Forgefall Crater and Pale Crypt F1 also has a mini-boss or boss that always drops its
 valuable. On other maps, some thieves and raiders, such as the Roadside Cutpurses of Fallowfield Farms and the Grave

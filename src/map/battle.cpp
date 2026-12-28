@@ -21,6 +21,7 @@
 #include "battleground.hpp"
 #include "chrif.hpp"
 #include "clif.hpp"
+#include "echo.hpp"
 #include "elemental.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
@@ -324,6 +325,8 @@ int32 battle_damage(block_list *src, block_list *target, int64 damage, int16 div
 	if (isspdamage)
 		return status_zap(target, 0, damage, 0);
 
+	if (src != nullptr && src != target && attack_type != 0 && dmg_lv > ATK_BLOCK)
+		echo_blow(*src, *target, damage, skill_id);
 	// Only an attack's blow that lands is put off, so not one that Devotion, Magic Rod or a reflection took.
 	if (map_session_data* tsd = BL_CAST(BL_PC, target); tsd != nullptr && src != nullptr && src != target
 		&& attack_type != 0 && dmg_lv > ATK_BLOCK)

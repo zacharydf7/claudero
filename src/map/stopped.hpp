@@ -12,8 +12,9 @@
 class map_session_data;
 struct block_list;
 
-/// The Standstill's stopped time: a stopped unit (SC_STOPPED) can't act, and what hits it piles up without looking at its
-/// RES and MRES. It all lands at once when the unit starts again, and then it can't be stopped for a while (SC_GOING).
+/// The Standstill's stopped time: a stopped unit (SC_STOPPED) can't act, and what hits it, but for an echo (echo.hpp),
+/// piles up without looking at its RES and MRES. It all lands at once when the unit starts again, and then it can't be
+/// stopped for a while (SC_GOING).
 
 /// How long a unit can't be stopped again for
 constexpr t_tick STOPPED_GOING = 8000;

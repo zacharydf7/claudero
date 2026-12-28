@@ -76,13 +76,19 @@ The cook in [Selvage](/guide/unmade) has Act 5's menu, and two dishes from the L
 Once you've finished **Slack Water**, on Selvage's quay, that cook also makes one from [the Standing
 Sea's](/guide/standstill) drops, at 550,000 zeny:
 
-- **Foam on toast:** what you pile up on a stopped creature lands 10% harder, and you're stopped for half as long. Takes 5
-  Held Foam and 5 Scrap of Sail.
+- **Foam on toast:** what you pile up on a stopped creature lands 10% harder, and you're stopped for half as long. Takes
+  5 Held Foam and 5 Scrap of Sail.
 
 And once you've finished **What Were They Doing?**, one from [Tarry's](/guide/standstill) drops, for the same price:
 
 - **Rice-paper wrap:** you take 25% less damage from attacks that show where they'll land. That covers all of them in the
   Unmade and the Standstill, and most of them elsewhere. Takes 5 Paper Lantern and 5 Minute Dust.
+
+Once you've finished **In What Order?**, there's one from [the Splash's](/guide/standstill#the-splash), for the same
+price again:
+
+- **Burnt-milk pudding:** each of your hits has a 10% chance to land again on the same spot, 4 seconds later. It hits
+  whoever's standing there by then. Takes 5 Hanging Timber and 5 Star Cinder.
 
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't

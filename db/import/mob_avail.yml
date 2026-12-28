@@ -1716,6 +1716,18 @@ Body:
     Sprite: JITTERBUG1
   - Mob: A6_GRAND_FINALE
     Sprite: GROTE
+  - Mob: A6_BURR
+    Sprite: MD_DRY_RAFFLESIA
+  - Mob: A6_STRAY_SPARK
+    Sprite: CRYSTAL_1
+  - Mob: A6_CLODHOPPER
+    Sprite: ILL_STONE_SHOOTER
+  - Mob: A6_HAYMAKER
+    Sprite: DR_BASILISK3
+  - Mob: A6_BARNSTORMER
+    Sprite: MM_L_GIGAN1
+  - Mob: A6_AFTERSHOCK
+    Sprite: CH1_GLUTTO
   - Mob: A6_CRUMB
     Sprite: EP19_ICE_GANGU
   - Mob: GF_PAGE

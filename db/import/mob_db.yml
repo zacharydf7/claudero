@@ -26512,6 +26512,10 @@ Body:
     AegisName: CH1_IMMORTAL_CORPS3
     Name: Immortal Corps
     Level: 199
+  - Id: 22495
+    AegisName: CH1_GLUTTO
+    Name: Glutto
+    Level: 199
   - Id: 22496
     AegisName: CH1_MD_HEMEL
     Name: Hemel
@@ -28654,6 +28658,254 @@ Body:
       - Item: Oridecon
         Rate: 1000
       - Item: The_Grand_Finale_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31878
+    AegisName: A6_BURR
+    Name: Burr
+    Level: 223
+    Hp: 3100000
+    BaseExp: 195000
+    JobExp: 251550
+    Attack: 4300
+    Attack2: 440
+    Defense: 640
+    MagicDefense: 16
+    Resistance: 120
+    MagicResistance: 120
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 88
+    Dex: 268
+    Luk: 104
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 130
+    AttackDelay: 900
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    Drops:
+      - Item: Hanging_Timber
+        Rate: 2500
+      - Item: Starfall_Glass
+        Rate: 200
+      - Item: Burr_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31879
+    AegisName: A6_STRAY_SPARK
+    Name: Stray Spark
+    Level: 224
+    Hp: 5300000
+    BaseExp: 340000
+    JobExp: 438600
+    Attack: 4700
+    Attack2: 480
+    Defense: 600
+    MagicDefense: 24
+    Resistance: 120
+    MagicResistance: 120
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 88
+    Dex: 268
+    Luk: 104
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    Drops:
+      - Item: Star_Cinder
+        Rate: 3000
+      - Item: Starfall_Glass
+        Rate: 200
+      - Item: Stray_Spark_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31880
+    AegisName: A6_CLODHOPPER
+    Name: Clodhopper
+    Level: 225
+    Hp: 7000000
+    BaseExp: 410000
+    JobExp: 528900
+    Attack: 4600
+    Attack2: 490
+    Defense: 780
+    MagicDefense: 18
+    Resistance: 180
+    MagicResistance: 120
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 88
+    Dex: 268
+    Luk: 104
+    AttackRange: 7
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 190
+    AttackDelay: 1300
+    AttackMotion: 800
+    ClientAttackMotion: 600
+    DamageMotion: 420
+    Ai: 05
+    Drops:
+      - Item: Star_Cinder
+        Rate: 3000
+      - Item: Starfall_Glass
+        Rate: 200
+      - Item: Clodhopper_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31881
+    AegisName: A6_HAYMAKER
+    Name: Haymaker
+    Level: 226
+    Hp: 4600000
+    BaseExp: 470000
+    JobExp: 606300
+    Attack: 5200
+    Attack2: 540
+    Defense: 820
+    MagicDefense: 20
+    Resistance: 200
+    MagicResistance: 120
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 88
+    Dex: 268
+    Luk: 104
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1200
+    AttackMotion: 800
+    ClientAttackMotion: 600
+    DamageMotion: 400
+    Ai: 13
+    DamageTaken: 50
+    Drops:
+      - Item: Hanging_Timber
+        Rate: 3000
+      - Item: Starfall_Glass
+        Rate: 200
+      - Item: Haymaker_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31882
+    AegisName: A6_BARNSTORMER
+    Name: Barnstormer
+    Level: 227
+    Hp: 12600000
+    BaseExp: 620000
+    JobExp: 799800
+    Attack: 6000
+    Attack2: 620
+    Defense: 840
+    MagicDefense: 14
+    Resistance: 300
+    MagicResistance: 60
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 88
+    Dex: 268
+    Luk: 104
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1500
+    AttackMotion: 1000
+    ClientAttackMotion: 720
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Hanging_Timber
+        Rate: 3000
+      - Item: Starfall_Glass
+        Rate: 200
+      - Item: Barnstormer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31883
+    AegisName: A6_AFTERSHOCK
+    Name: Aftershock
+    Level: 227
+    Hp: 900000000
+    BaseExp: 3300000
+    JobExp: 4257000
+    Attack: 6300
+    Attack2: 2600
+    Defense: 760
+    MagicDefense: 36
+    Resistance: 180
+    MagicResistance: 180
+    Str: 276
+    Agi: 186
+    Vit: 204
+    Int: 190
+    Dex: 262
+    Luk: 120
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 4
+    WalkSpeed: 170
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Double_Footprint
+        Rate: 10000
+      - Item: Starfall_Glass
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Aftershock_Card
         Rate: 1
         StealProtected: true
   - Id: 31800

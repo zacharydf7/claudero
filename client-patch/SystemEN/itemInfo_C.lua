@@ -1833,6 +1833,50 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60788] = {
+		unidentifiedDisplayName = "Hanging Timber",
+		unidentifiedResourceName = "통나무",
+		unidentifiedDescriptionName = { "Let go of it, and it stays where it is. It's done all its falling.", "From Burrs, Haymakers and Barnstormers in the Splash.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hanging Timber",
+		identifiedResourceName = "통나무",
+		identifiedDescriptionName = { "Let go of it, and it stays where it is. It's done all its falling.", "From Burrs, Haymakers and Barnstormers in the Splash.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60789] = {
+		unidentifiedDisplayName = "Star Cinder",
+		unidentifiedResourceName = "별의조각",
+		unidentifiedDescriptionName = { "It's still going out.", "From Stray Sparks and Clodhoppers in the Splash.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Star Cinder",
+		identifiedResourceName = "별의조각",
+		identifiedDescriptionName = { "It's still going out.", "From Stray Sparks and Clodhoppers in the Splash.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60790] = {
+		unidentifiedDisplayName = "Starfall Glass",
+		unidentifiedResourceName = "마력석_노랑",
+		unidentifiedDescriptionName = { "Where the big light touched the wheat. There's an ear of it inside, bent over by the wind.", "Sell this to any shop. It has no other use.", "_______________________", "^0000CCType:^000000 Valuable", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Starfall Glass",
+		identifiedResourceName = "마력석_노랑",
+		identifiedDescriptionName = { "Where the big light touched the wheat. There's an ear of it inside, bent over by the wind.", "Sell this to any shop. It has no other use.", "_______________________", "^0000CCType:^000000 Valuable", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60791] = {
+		unidentifiedDisplayName = "Double Footprint",
+		unidentifiedResourceName = "타버린부품조각",
+		unidentifiedDescriptionName = { "Two of them, one inside the other, from the same foot.", "From Aftershock in the Splash.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Double Footprint",
+		identifiedResourceName = "타버린부품조각",
+		identifiedDescriptionName = { "Two of them, one inside the other, from the same foot.", "From Aftershock in the Splash.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60782] = {
 		unidentifiedDisplayName = "Standstill Tempering Stone",
 		unidentifiedResourceName = "터키석",
@@ -19604,6 +19648,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "The crucible of the Unlit Forge made it. It fits you. It would fit anybody.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Middle, Lower^000000", "Weight:^009900 0^000000" },
 		slotCount = 0,
 		ClassNum = 79,
+		costume = true
+	},
+	[60792] = {
+		unidentifiedDisplayName = "Costume Cow Hat",
+		unidentifiedResourceName = "젖소모자",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Cow Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Cow Hat",
+		identifiedResourceName = "젖소모자",
+		identifiedDescriptionName = { "A costume the Hatter made from a Cow Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 799,
 		costume = true
 	},
 	[60787] = {
@@ -56854,6 +56909,73 @@ tbl_custom = {
 		costume = false,
 		EffectID = 1186
 	},
+	[73434] = {
+		unidentifiedDisplayName = "Foil Burr Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Earth attacks -18%", "Damage taken from Small monsters -9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Burr Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Earth attacks -18%", "Damage taken from Small monsters -9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73435] = {
+		unidentifiedDisplayName = "Foil Stray Spark Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +7%", "Damage taken from Fire attacks -18%", "INT +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Stray Spark Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +7%", "Damage taken from Fire attacks -18%", "INT +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73436] = {
+		unidentifiedDisplayName = "Foil Clodhopper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Plant monsters -12%", "Damage taken from ranged attacks -5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Clodhopper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Plant monsters -12%", "Damage taken from ranged attacks -5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73437] = {
+		unidentifiedDisplayName = "Foil Haymaker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +18", "MATK +18", "Physical and magic damage +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Haymaker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +18", "MATK +18", "Physical and magic damage +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73438] = {
+		unidentifiedDisplayName = "Foil Barnstormer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "STR +9", "INT +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Barnstormer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "STR +9", "INT +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73439] = {
+		unidentifiedDisplayName = "Foil Aftershock Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +12%", "Damage taken from Earth attacks -30%", "When you're hit, a 6% chance that you deal 12% more damage for 8 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Aftershock Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +12%", "Damage taken from Earth attacks -30%", "When you're hit, a 6% chance that you deal 12% more damage for 8 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -71723,6 +71845,61 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[83434] = {
+		unidentifiedDisplayName = "Elite Burr Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Earth attacks -21%", "Damage taken from Small monsters -11%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Burr Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Earth attacks -21%", "Damage taken from Small monsters -11%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83435] = {
+		unidentifiedDisplayName = "Elite Stray Spark Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "Damage taken from Fire attacks -21%", "INT +7", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Stray Spark Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "Damage taken from Fire attacks -21%", "INT +7", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83436] = {
+		unidentifiedDisplayName = "Elite Clodhopper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Plant monsters -14%", "Damage taken from ranged attacks -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Clodhopper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Plant monsters -14%", "Damage taken from ranged attacks -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83437] = {
+		unidentifiedDisplayName = "Elite Haymaker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +21", "MATK +21", "Physical and magic damage +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Haymaker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +21", "MATK +21", "Physical and magic damage +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83438] = {
+		unidentifiedDisplayName = "Elite Barnstormer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +7%", "STR +11", "INT +11", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Barnstormer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +7%", "STR +11", "INT +11", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -74966,6 +75143,17 @@ tbl_custom = {
 		identifiedDisplayName = "Tarry Album",
 		identifiedResourceName = "낡은카드첩",
 		identifiedDescriptionName = { "A card album from Tarry with one card still tucked inside.", "Opens into a random regular card from the Tarry set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62128] = {
+		unidentifiedDisplayName = "The Splash Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from The Splash with one card still tucked inside.", "Opens into a random regular card from the Splash set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Splash Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from The Splash with one card still tucked inside.", "Opens into a random regular card from the Splash set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -126470,6 +126658,17 @@ tbl_custom = {
 		ClassNum = 144,
 		costume = false
 	},
+	[859392] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "젖소모자",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Cow Hat",
+		identifiedResourceName = "젖소모자",
+		identifiedDescriptionName = { "It looks the way she looked at you. Selvage's Hatter can sew you one.", "Max HP +8%", "VIT +8", "Damage taken from all monsters -3%", "When you're hit, a 3% chance of warm milk: 3% of Max HP back every second for 5 seconds", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 30^000000", "Required level:^009900 223^000000" },
+		slotCount = 2,
+		ClassNum = 799,
+		costume = false
+	},
 	-- End of socketed gear.
 }
 
@@ -127692,6 +127891,17 @@ tbl_override = {
 		identifiedDescriptionName = { "For somebody whose birthday is tomorrow. Selvage's Hatter can sew you one.", "All stats +3", "ATK and MATK +4%", "When you attack, a 3% chance of confetti: Movement speed +20% for 5 seconds", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 30^000000", "Required level:^009900 219^000000" },
 		slotCount = 1,
 		ClassNum = 144,
+		costume = false
+	},
+	[18646] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "젖소모자",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Cow Hat",
+		identifiedResourceName = "젖소모자",
+		identifiedDescriptionName = { "It looks the way she looked at you. Selvage's Hatter can sew you one.", "Max HP +8%", "VIT +8", "Damage taken from all monsters -3%", "When you're hit, a 3% chance of warm milk: 3% of Max HP back every second for 5 seconds", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 30^000000", "Required level:^009900 223^000000" },
+		slotCount = 1,
+		ClassNum = 799,
 		costume = false
 	},
 	[18645] = {
@@ -130880,6 +131090,73 @@ tbl_override = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[63434] = {
+		unidentifiedDisplayName = "Burr Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Earth attacks -15%", "Damage taken from Small monsters -8%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Burr Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Earth attacks -15%", "Damage taken from Small monsters -8%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63435] = {
+		unidentifiedDisplayName = "Stray Spark Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "Damage taken from Fire attacks -15%", "INT +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Stray Spark Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "Damage taken from Fire attacks -15%", "INT +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63436] = {
+		unidentifiedDisplayName = "Clodhopper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Plant monsters -10%", "Damage taken from ranged attacks -4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Clodhopper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Plant monsters -10%", "Damage taken from ranged attacks -4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63437] = {
+		unidentifiedDisplayName = "Haymaker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +15", "MATK +15", "Physical and magic damage +3%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Haymaker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +15", "MATK +15", "Physical and magic damage +3%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63438] = {
+		unidentifiedDisplayName = "Barnstormer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +5%", "STR +8", "INT +8", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Barnstormer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +5%", "STR +8", "INT +8", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63439] = {
+		unidentifiedDisplayName = "Aftershock Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +10%", "Damage taken from Earth attacks -25%", "When you're hit, a 5% chance that you deal 10% more damage for 8 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Aftershock Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +10%", "Damage taken from Earth attacks -25%", "When you're hit, a 5% chance that you deal 10% more damage for 8 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
 	},
 	[63433] = {
 		unidentifiedDisplayName = "The Grand Finale Card",

@@ -1813,4 +1813,5 @@ root_sea.rsw#The World Root: Under the Sea#
 root_end.rsw#The World Root: The Other End#
 a6_sea.rsw#The Standing Sea#
 a6_tarry.rsw#Tarry#
+a6_splash.rsw#The Splash#
 // --- End of custom maps ---

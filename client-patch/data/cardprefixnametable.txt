@@ -1651,6 +1651,12 @@
 63431#Hushed#
 63432#Well-Tuned#
 63433#Festive#
+63434#Clinging#
+63435#Glowing#
+63436#Muddy#
+63437#Sun-Dried#
+63438#Trampling#
+63439#Resounding#
 63786#Barkskin#
 63787#Lost#
 63788#Graveborn#
@@ -3299,6 +3305,12 @@
 73431#Hushed#
 73432#Well-Tuned#
 73433#Festive#
+73434#Clinging#
+73435#Glowing#
+73436#Muddy#
+73437#Sun-Dried#
+73438#Trampling#
+73439#Resounding#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -4306,6 +4318,11 @@
 83430#Lantern-Lit#
 83431#Hushed#
 83432#Well-Tuned#
+83434#Clinging#
+83435#Glowing#
+83436#Muddy#
+83437#Sun-Dried#
+83438#Trampling#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

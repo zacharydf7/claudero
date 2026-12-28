@@ -1103,6 +1103,8 @@ Body:
     Title: "One More Second: Out to Sea"
   - Id: 90610
     Title: "One More Second: What Were They Doing?"
+  - Id: 90611
+    Title: "One More Second: In What Order?"
   - Id: 99001
     Title: Something in Here
   - Id: 99002
@@ -1119,6 +1121,8 @@ Body:
     Title: Bottles in the Air
   - Id: 99009
     Title: The Long Run
+  - Id: 99010
+    Title: The Cow
   - Id: 99005
     Title: "Wanted: Elites"
   - Id: 90101
@@ -1353,6 +1357,8 @@ Body:
     Title: "Hat: Octopus Hat"
   - Id: 96065
     Title: "Hat: Valkyrie Feather Band"
+  - Id: 96073
+    Title: "Hat: Cow Hat"
   - Id: 96072
     Title: "Hat: Party Hat"
   - Id: 96071
@@ -1434,6 +1440,18 @@ Body:
     Title: "Bottles in the Air: The Fourth Letter"
   - Id: 97077
     Title: "Bottles in the Air: The Fifth Letter"
+  - Id: 97078
+    Title: "In What Order?: The Hen"
+  - Id: 97079
+    Title: "In What Order?: The Bucket"
+  - Id: 97080
+    Title: "In What Order?: The Straw Hat"
+  - Id: 97081
+    Title: "In What Order?: The Window"
+  - Id: 97082
+    Title: "In What Order?: The Cow"
+  - Id: 97083
+    Title: "In What Order?: The Two Rings"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

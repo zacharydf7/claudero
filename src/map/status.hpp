@@ -1551,6 +1551,7 @@ enum sc_type : int16 {
 	SC_GOING,
 	SC_CAMP_FOAM,	// more meals
 	SC_CAMP_ROLL,
+	SC_CAMP_PUDDING,
 
 	SC_MAX, //Automatically updated max, used in for's to check we are within bounds.
 };

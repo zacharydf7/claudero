@@ -9138,6 +9138,7 @@ Parameters (indexes) for monsters are:
 		weapons, 2 against magic, 3 soft)
 	UMOB_STOPPED (read only: 1 while the monster is stopped, SC_STOPPED, and 2 once the pile of what hit it meanwhile lands,
 		also when that kills it)
+	UMOB_ECHOED (read only: 1 while an echo lands on the monster, on a map with MF_ECHO, also when that kills it)
 
 -----
 

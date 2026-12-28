@@ -10897,6 +10897,19 @@
      "counters": []
     },
     {
+     "id": 90611,
+     "title": "One More Second: In What Order?",
+     "kind": "main",
+     "daily": null,
+     "giver": "Liv",
+     "place": "Tarry",
+     "area": "The Splash",
+     "description": "The big light came down behind the hill, in the Splash. Go up the Painter's ladder, at the end of Tarry's road, and look at six things that hang there in the middle of something. They're marked on your map, and what each one tells you goes into your quest log. And everything lands twice up there, 4 seconds apart: let 10 creatures fall to the second hit. When you have it all, Liv meets you at the top of the ladder, and you put the six in order.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -11040,6 +11053,26 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 99010,
+     "title": "The Cow",
+     "kind": "side",
+     "daily": null,
+     "giver": "The Cow",
+     "place": "The Splash",
+     "area": "The Splash",
+     "description": "There's a cow forty feet up in the Splash, on the piece of meadow she was standing on. Bring her down. Pick 3 apples out of the air at the orchard, and hang 3 steps around the hole under her. Each step takes 12 Hanging Timber and 8 Star Cinder. They're all marked on your map. Then go back to her.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Cow",
+       "count": 6,
+       "label": "cow",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [
@@ -11127,6 +11160,16 @@
      "map": "a6_tarry",
      "place": "Tarry",
      "mob": 31877,
+     "amount": 1,
+     "minutes": [
+      60,
+      70
+     ]
+    },
+    {
+     "map": "a6_splash",
+     "place": "The Splash",
+     "mob": 31883,
      "amount": 1,
      "minutes": [
       60,

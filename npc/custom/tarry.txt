@@ -6,6 +6,7 @@
 //= - Chains: what one of them does sets off the next ($@TownNext), and a second given within $@ChainFor seconds keeps
 //=   the chain going (F_ChainStep). A6Long is a character's longest.
 //= - The Grand Finale, the boss (FinaleFight), stands dark in the square until a chain gets to $@ChainWake.
+//= - The road up the hill leads to the Splash (splash.txt), once Liv has found the player a ladder (90611).
 //= - What Were They Doing? (90610), the second part of One More Second. A6Tarry has a bit for each of the six people
 //=   whose second was guessed ($@TownAsk, 0 to 5), one for having met Liv (6), one for the chain she wants after that (7),
 //=   one for having told Embla (9) and one for having heard that she wants it (10).
@@ -298,8 +299,11 @@ OnTimer1000:
 	end;
 
 OnPCLoadMapEvent:
-	if (strcharinfo(3) == "a6_tarry")
-		callfunc "F_TarryMarks";
+	if (strcharinfo(3) != "a6_tarry")
+		end;
+	callfunc "F_TarryMarks";
+	if (checkquest(99010) == 2)
+		cloakoffnpcself "The Cow#a6";	// splash.txt
 	end;
 }
 
@@ -751,8 +755,12 @@ a6_tarry,344,199,0	script	#hillroad	HIDDEN_WARP_NPC,2,3,{
 	end;
 
 OnTouch:
-	dispbottom "The road goes on up the hill. Then the hill itself goes straight up, and takes the road with it. (The " +
-		"rest of the Standstill isn't open yet.)", 0xCCCCCC;
+	if (checkquest(90611) != -1) {
+		warp "a6_splash", 22, 190;
+		end;
+	}
+	dispbottom "The road goes on up the hill. Then the hill itself goes straight up, and takes the road with it. You'd " +
+		"need a ladder, and Liv might know where to find one.", 0xCCCCCC;
 	end;
 }
 
@@ -840,10 +848,15 @@ a6_tarry,97,175,4	script	Liv#a6	4_F_KID2,{
 		callsub S_Record;
 	if (checkquest(99009) == 1 && A6Tarry & 256)
 		callsub S_Ten;
-	switch (isequipped(5060) || isequipped(60787) ? 3 : rand(3)) {
+	callfunc "F_SplashLiv";	// splash.txt
+	switch (checkquest(99010) == 2 && !rand(3) ? 4 : isequipped(5060) || isequipped(60787) ? 3 : rand(3)) {
 	case 3:
 		mes "It's ^0000FFtomorrow!^000000 My birthday's tomorrow! You can't wear that yet! ^777777She looks at your " +
 			"hat for a long time.^000000 All right. You can wear it a bit.";
+		break;
+	case 4:
+		mes "I named her Tuesday. ^777777The cow has her chin on Liv's head.^000000 She was walking when she came down " +
+			"the hill. ^0000FFReally walking!^000000 She goes where she wants, and I go too, up to the last lamp.";
 		break;
 	case 0:
 		mes "The one at the end of the jetty's called Ott. He's never caught anything. ^0000FFGive him a second when " +
@@ -860,14 +873,20 @@ a6_tarry,97,175,4	script	Liv#a6	4_F_KID2,{
 		mes "Your longest is ^0000FF" + A6Long + "^000000. We need ^0000FF" + $@LongRun + "^000000.";
 	next;
 	.@pick = select("Who sets off who?:Can you make a second out of dust?:" +
-		(F_Have(60786) ? "Look, a Last Spark" : "") + ":Bye, Liv");
-	if (.@pick == 4)
+		(F_Have(60786) ? "Look, a Last Spark" : "") + ":" + (F_Have(60791) ? "Look, a footprint" : "") + ":Bye, Liv");
+	if (.@pick == 5)
 		close;
 	mes "[Liv]";
 	if (.@pick == 2)
 		callsub S_Dust;
 	if (.@pick == 3)
-		callsub S_Spark;
+		callsub S_Trade, 60786, "a Last Spark", "Is that the ^0000FFlast^000000 one? The one at the very end, when " +
+			"everybody goes quiet? ^777777She holds her hands behind her back, so that she can't touch it.^000000",
+			"I'm not going to light it. ^0000FFI'm keeping it for when everybody can see.^000000";
+	if (.@pick == 4)
+		callsub S_Trade, 60791, "a Double Footprint", "It's two feet! ^777777She puts her own foot in it, and there's " +
+			"room for her other one.^000000 No. ^0000FFIt's one foot, two times.^000000 He's big.",
+			"I'm going to put it next to the bed. ^0000FFThen it'll look like somebody got up.^000000";
 	if (!A6Links) {
 		mes "I don't want to spoil it! Go and see. I'll write it down when you've seen it.";
 		close;
@@ -916,23 +935,22 @@ S_Dust:
 		"^0000FFYou have " + A6Spare + " of " + $@SpareMost + ".^000000";
 	close;
 
-// S_Spark: a Last Spark for stones.
-S_Spark:
-	mes "Is that the ^0000FFlast^000000 one? The one at the very end, when everybody goes quiet? ^777777She holds " +
-		"her hands behind her back, so that she can't touch it.^000000";
+// S_Trade <item>, <what to call it>, <what she says about it>, <and once she has it>: a boss's drop for stones.
+S_Trade:
+	mes getarg(2);
 	mes "I've got some stones that fell off the sky. I'd give you ^0000FF" + .Stones + " " + getitemname(60782) +
-		"s^000000 for it. ^777777(You have " + F_Have(60786) + ".)^000000";
+		"s^000000 for it. ^777777(You have " + F_Have(getarg(0)) + ".)^000000";
 	next;
-	if (select("Give Liv a Last Spark:Keep it") == 2)
+	if (select("Give Liv " + getarg(1) + ":Keep it") == 2)
 		close;
 	mes "[Liv]";
 	if (!checkweight(60782, .Stones)) {
 		mes "You've got too much in your bag. The stones won't fit!";
 		close;
 	}
-	F_Take(60786, 1);
+	F_Take(getarg(0), 1);
 	getitem 60782, .Stones;
-	mes "I'm not going to light it. ^0000FFI'm keeping it for when everybody can see.^000000";
+	mes getarg(3);
 	close;
 
 S_Meet:
@@ -1063,6 +1081,8 @@ OnInit:
 		"A6Tarry & 128)";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90610) == 2 && checkquest(99009) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99009) == 1 && A6Tarry & 256";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90610) == 2 && checkquest(90611) == -1 && " +
+		"BaseLevel >= $@SplashLevel";
 	end;
 }
 

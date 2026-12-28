@@ -472,6 +472,7 @@ struct mob_data : public block_list {
 	uint8 footing; // Custom: 0 while it stands, 1 once it slips and 2 once it has slid (mob_footing)
 	int64 touches[2]; // Custom: the weapon and magic damage an unfinished boss has taken since it last hardened
 	bool pile_landing; // Custom: what hit it while it was stopped is landing now (stopped.hpp)
+	bool echo_landing; // Custom: an echo is landing on it now (echo.hpp)
 	bool dummy; // Custom: a training dummy (UMOB_DUMMY): no hit lowers its HP or, from it, kills, and it counts both
 	s_hit_count hits_taken, hits_dealt; // Custom: what a training dummy has counted since a script last set UMOB_DUMMY
 

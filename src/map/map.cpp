@@ -34,6 +34,7 @@
 #include "clan.hpp"
 #include "clif.hpp"
 #include "duel.hpp"
+#include "echo.hpp"
 #include "elemental.hpp"
 #include "keystone.hpp"
 #include "guild.hpp"
@@ -4935,6 +4936,7 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 		case MF_INVINCIBLE_TIME:
 		case MF_DROPBONUS:
 		case MF_STANDSTILL:
+		case MF_ECHO:
 			if (status) {
 				nullpo_retr(false, args);
 
@@ -5468,6 +5470,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_elemental();
 	do_init_keystone();
 	do_init_stopped();
+	do_init_echo();
 	do_init_quest();
 	do_init_achievement();
 	do_init_battleground();

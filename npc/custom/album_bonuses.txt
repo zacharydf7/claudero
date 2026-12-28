@@ -1184,6 +1184,12 @@ OnInit:
 	callsub S_Card, 63431, 102, 2, 3, 5, 6, 8, 107, 1, 2, 3, 4, 5;	// Shusher Card
 	callsub S_Card, 63432, 78, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Upright Card
 	callsub S_Card, 63433, 6, 1, 2, 3, 4, 5, 26, -1, -2, -3, -4, -5;	// The Grand Finale Card
+	callsub S_Card, 63434, 103, 2, 3, 5, 6, 8, 119, 1, 2, 3, 4, 5;	// Burr Card
+	callsub S_Card, 63435, 8, 1, 2, 3, 4, 5, 104, 2, 3, 5, 6, 8, 3, 1, 2, 3, 4, 5;	// Stray Spark Card
+	callsub S_Card, 63436, 80, 1, 2, 3, 4, 5, 33, 1, 2, 3, 4, 4;	// Clodhopper Card
+	callsub S_Card, 63437, 15, 2, 3, 5, 6, 8, 120, 1, 2, 3, 3, 3;	// Haymaker Card
+	callsub S_Card, 63438, 8, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 3, 1, 2, 3, 4, 5;	// Barnstormer Card
+	callsub S_Card, 63439, 8, 1, 2, 3, 4, 5, 103, 3, 5, 8, 10, 13;	// Aftershock Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 146, 150, 300, 450, 600, 750;	// Grave Spore Card

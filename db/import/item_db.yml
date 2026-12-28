@@ -1545,6 +1545,14 @@ Body:
       bonus bMatkRate,4;
       bonus bRes,25;
       bonus bMRes,25;
+  - Id: 18646
+    Slots: 1
+    EquipLevelMin: 223
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bVit,8;
+      bonus2 bSubClass,Class_All,3;
+      autobonus2 "{ bonus2 bRegenPercentHP,3,1000; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL2; }";
   - Id: 5060
     Slots: 1
     EquipLevelMin: 219
@@ -3534,6 +3542,48 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 144
+  # The Splash (npc/custom/splash.txt, #308)
+  - Id: 60788
+    AegisName: Hanging_Timber
+    Name: Hanging Timber
+    Type: Etc
+    Buy: 3300
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60789
+    AegisName: Star_Cinder
+    Name: Star Cinder
+    Type: Etc
+    Buy: 3300
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60790
+    AegisName: Starfall_Glass
+    Name: Starfall Glass
+    Type: Etc
+    Buy: 90000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60791
+    AegisName: Double_Footprint
+    Name: Double Footprint
+    Type: Etc
+    Buy: 9900
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60792
+    AegisName: C_Cow_Hat_Sewn
+    Name: Costume Cow Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 799
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -11535,6 +11585,90 @@ Body:
     Script: |
       bonus bAllStats,8;
       bonus bDelayrate,-6;
+  # The Splash's cards (mob_db.yml, splash.txt)
+  - Id: 63434
+    AegisName: Burr_Card
+    Name: Burr Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Earth,15;
+      bonus2 bSubSize,Size_Small,8;
+  - Id: 63435
+    AegisName: Stray_Spark_Card
+    Name: Stray Spark Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bInt,5;
+  - Id: 63436
+    AegisName: Clodhopper_Card
+    Name: Clodhopper Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Plant,10;
+      bonus bLongAtkDef,4;
+  - Id: 63437
+    AegisName: Haymaker_Card
+    Name: Haymaker Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtk,15;
+      bonus bMatk,15;
+      bonus2 bAddClass,Class_All,3;
+      bonus2 bMagicAddClass,Class_All,3;
+  - Id: 63438
+    AegisName: Barnstormer_Card
+    Name: Barnstormer Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus bStr,8;
+      bonus bInt,8;
+  - Id: 63439
+    AegisName: Aftershock_Card
+    Name: Aftershock Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Earth,25;
+      autobonus2 "{ bonus2 bAddClass,Class_All,10; bonus2 bMagicAddClass,Class_All,10; }",50,8000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_CRASHEARTH; }";
   - Id: 63339
     AegisName: Briarhide_Card
     Name: Briarhide Card
@@ -114034,6 +114168,101 @@ Body:
     Script: |
       bonus bAllStats,9;
       bonus bDelayrate,-7;
+  - Id: 73434
+    AegisName: Foil_Burr_Card
+    Name: Foil Burr Card
+    Original: Burr_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Earth,18;
+      bonus2 bSubSize,Size_Small,9;
+  - Id: 73435
+    AegisName: Foil_Stray_Spark_Card
+    Name: Foil Stray Spark Card
+    Original: Stray_Spark_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,7;
+      bonus2 bSubEle,Ele_Fire,18;
+      bonus bInt,6;
+  - Id: 73436
+    AegisName: Foil_Clodhopper_Card
+    Name: Foil Clodhopper Card
+    Original: Clodhopper_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Plant,12;
+      bonus bLongAtkDef,5;
+  - Id: 73437
+    AegisName: Foil_Haymaker_Card
+    Name: Foil Haymaker Card
+    Original: Haymaker_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtk,18;
+      bonus bMatk,18;
+      bonus2 bAddClass,Class_All,4;
+      bonus2 bMagicAddClass,Class_All,4;
+  - Id: 73438
+    AegisName: Foil_Barnstormer_Card
+    Name: Foil Barnstormer Card
+    Original: Barnstormer_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus bStr,9;
+      bonus bInt,9;
+  - Id: 73439
+    AegisName: Foil_Aftershock_Card
+    Name: Foil Aftershock Card
+    Original: Aftershock_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus2 bSubEle,Ele_Earth,30;
+      autobonus2 "{ bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; }",60,8000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_CRASHEARTH; }";
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -130185,6 +130414,85 @@ Body:
     Script: |
       bonus2 bSubRace,RC_Formless,14;
       bonus bMaxHPrate,7;
+  - Id: 83434
+    AegisName: Elite_Burr_Card
+    Name: Elite Burr Card
+    Original: Burr_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Earth,21;
+      bonus2 bSubSize,Size_Small,11;
+  - Id: 83435
+    AegisName: Elite_Stray_Spark_Card
+    Name: Elite Stray Spark Card
+    Original: Stray_Spark_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Fire,21;
+      bonus bInt,7;
+  - Id: 83436
+    AegisName: Elite_Clodhopper_Card
+    Name: Elite Clodhopper Card
+    Original: Clodhopper_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Plant,14;
+      bonus bLongAtkDef,6;
+  - Id: 83437
+    AegisName: Elite_Haymaker_Card
+    Name: Elite Haymaker Card
+    Original: Haymaker_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtk,21;
+      bonus bMatk,21;
+      bonus2 bAddClass,Class_All,5;
+      bonus2 bMagicAddClass,Class_All,5;
+  - Id: 83438
+    AegisName: Elite_Barnstormer_Card
+    Name: Elite Barnstormer Card
+    Original: Barnstormer_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,7;
+      bonus bStr,11;
+      bonus bInt,11;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -134161,6 +134469,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 77;
+  - Id: 62128
+    AegisName: Album_TheSplash
+    Name: The Splash Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 78;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).
@@ -185384,6 +185702,26 @@ Body:
       bonus bMatkRate,4;
       autobonus "{ bonus bSpeedAddRate,20; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_COLORPAPER; }";
     EquipLevelMin: 219
+  - Id: 859392
+    AegisName: Cow_Hat_S2
+    Original: Cow_Hat
+    Name: Cow Hat
+    Type: Armor
+    Buy: 20
+    Weight: 300
+    Defense: 4
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    EquipLevelMin: 223
+    Refineable: true
+    View: 799
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bVit,8;
+      bonus2 bSubClass,Class_All,3;
+      autobonus2 "{ bonus2 bRegenPercentHP,3,1000; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL2; }";
   # End of socketed gear.
 
 

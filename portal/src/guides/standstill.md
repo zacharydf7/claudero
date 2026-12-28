@@ -1,8 +1,8 @@
 # The Standstill
 
 Past the Unmade there's a second that stopped halfway through, and never went on. This is where fourth classes hunt from
-level 215. The first area, the Standing Sea, takes you to level 219, and the second, Tarry, to 223. The rest of the
-Standstill isn't open yet.
+level 215. The first area, the Standing Sea, takes you to level 219, the second, Tarry, to 223, and the third, the
+Splash, to 227. The rest of the Standstill isn't open yet.
 
 You get in from [Selvage](/guide/unmade), off the end of the pier in the east. Quaymaster Halvard is on the quay beside it,
 at 124, 89. Take **Slack Water** from him first, from level 210 and once you've finished Outward: it teaches you
@@ -10,7 +10,8 @@ everything below.
 
 ## Standing still
 
-This works on the Standing Sea. In [Tarry](#tarry) you stop things in other ways.
+This works on the Standing Sea. In [Tarry](#tarry) you stop things in other ways, and in
+[the Splash](#the-splash) hardly anything stops.
 
 **Stand still for half a second, and every creature within 9 cells of you stops too,** for up to 5 seconds. Bosses don't.
 
@@ -79,8 +80,8 @@ Bosses only lose 1% of their HP to each of these, and elites half as much as eve
 ### Who's in the streets
 
 Everything attacks on sight, and all but the Minutemoths show what they're about to do two seconds ahead. You can still
-stop them before then: the Net-caster,
-the Band and the Laundress stop whatever they reach, and so does an Early elite when it falls.
+stop them before then: the Net-caster, the Band and the Laundress stop whatever they reach, and so does an Early elite
+when it falls.
 
 - **Minutemoths** come in fours. They have the least HP.
 - **Fairings** jump. One marks the spot you're on, and lands there.
@@ -102,14 +103,61 @@ The lantern tree in the middle of the square. It's dark, and nothing hurts it, *
 It comes back about an hour after it falls. It always drops a Last Spark. Liv gives you 3 Standstill Tempering Stones for
 one, and the Hatter needs three.
 
+## The Splash
+
+Levels 223 to 227, the farmland behind Tarry. The big light was a star, and this is where it came down. What it threw up
+still hangs there: a barn, an orchard, a pond, a cow. You get in up the Painter's ladder, at the end of Tarry's road, once
+Liv has given you **In What Order?** (from level 221). There's a waypoint at 30, 198.
+
+### Everything lands twice
+
+**Every hit lands again on the same spot, 4 seconds later.** That goes for yours and for theirs.
+
+- **Your second hit** does the same damage as the first, to every enemy within a cell of the spot. It's the spot that
+  counts, not who you hit: something that has walked off gets nothing, and something that has walked in gets all of it.
+- **So fight where they come to you.** Hold a gateway or a corner, and each hit counts twice.
+- **What lands on you lands there again too.** Take a step or two after a big hit, and stay away for 4 seconds.
+- **Several hits at once** come back as one, and a second hit never lands a third time.
+- **A stopped creature** feels a second hit right away. It doesn't go on the pile.
+
+### Who lives there
+
+Everything attacks on sight, and all but the Burrs mark what's coming two seconds ahead, both times.
+
+- **Burrs** roll around in sixes. They have the least HP, but five of them on you slow you down.
+- **Stray Sparks** go off where they fall: twice, on you and on everything else. Drop one in a crowd.
+- **Clodhoppers** throw a piece of the field at you from up to 7 cells away.
+- **Haymakers** hide behind a lid that takes half of every hit. The second hit goes right past it. When one's pitchfork
+  sticks in the ground, he takes one and a half times normal damage for 3 seconds.
+- **Barnstormers** have the most HP, and swing at everything within 4 cells.
+
+### Let it drop
+
+Everything up there hangs on the barn, and the barn hangs on one rope. **Anybody can cut it,** at 86, 281, once an hour.
+For 3 minutes the farm comes down in pieces, some on you and some on what's around you. Each piece takes 30% of your HP, and
+35% of a creature's. Every few pieces one leaves a wreck. Search it for Starfall Glass and materials before it goes back up.
+
+### Aftershock
+
+He sits in the crater, at 212, 186, and comes back about an hour after he falls.
+
+- **He looks up, marks a spot, and lands on it.** Get 4 cells away, and stay away until he has landed there twice.
+- **At 66% and 33% HP** he lands on every spot he has used so far, all over again, in the same order. The second time he
+  does two at once. So make him land in the same few places, and wait somewhere he has never been.
+- **Then he's out of breath.** For 12 seconds he takes twice normal damage. The rest of the time he shrugs off
+  40% of what hits him, but never a second hit.
+
+He always drops a Double Footprint. Liv gives you 3 Standstill Tempering Stones for one, and the Hatter needs three.
+
 ## What it's good for
 
 - **Standstill Tempering Stones** from any of its creatures, for refining past +10 and for [re-forging gear into the
   Standstill](/guide/crafting).
-- **Twelve cards,** and two sets of three: Not Going Anywhere (Whitecap, White Horse and All Hands) and Festival Night
-  (Minutemoth, Fairing and Lampion).
-- **The Sailor Hat and the Party Hat,** from [the Hatter](/guide/hatter) in Selvage, and **foam on toast and rice-paper
-  wrap**, from the [cook](/guide/camp) there.
+- **Eighteen cards,** and three sets of three: Not Going Anywhere (Whitecap, White Horse and All Hands), Festival Night
+  (Minutemoth, Fairing and Lampion) and Harvest Home (Burr, Clodhopper and Haymaker).
+- **Zeny:** everything in the Splash can drop Starfall Glass, which any shop buys for 45,000.
+- **The Sailor Hat, the Party Hat and the Cow Hat,** from [the Hatter](/guide/hatter) in Selvage, and **foam on toast,
+  rice-paper wrap and burnt-milk pudding**, from the [cook](/guide/camp) there.
 
 Its own uniques come with a later part of the Standstill.
 
@@ -118,9 +166,12 @@ Its own uniques come with a later part of the Standstill.
 1. **Slack Water** (Quaymaster Halvard): learn to stand still.
 2. **One More Second,** the story (Embla in Selvage, once you've finished The Gnawed Heart and Slack Water). Its first part
    is **Out to Sea**: three things hang over the sea that weren't part of the storm. The second is **What Were They
-   Doing?**: somebody in Tarry is awake, and she needs your help with six people.
+   Doing?**: somebody in Tarry is awake, and she needs your help with six people. The third is **In What Order?**:
+   work out what the star did, from six things that stopped in the middle of it.
 3. **Bottles in the Air** (an otter on the quay, once you've finished Slack Water): five letters, and each says where the
    next one is.
 4. **The Long Run** (Liv in Tarry, once you've finished What Were They Doing?): a chain of ten.
+5. **The Cow** (the cow herself, once you've finished In What Order?): she's forty feet up.
 
-The walkthroughs of [the Standing Sea](/wiki/standstill) and [Tarry](/wiki/tarry) take you through all of them.
+The walkthroughs of [the Standing Sea](/wiki/standstill), [Tarry](/wiki/tarry) and [the Splash](/wiki/splash) take you
+through all of them.

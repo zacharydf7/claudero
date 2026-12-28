@@ -939,8 +939,9 @@ OnInit:
 	setarray $@Grown$, "Brokka#a6", "Goods#gr0", "Goods#gr1", "Goods#gr2", "#grlight0", "#grlight1", "#grlight2",
 		"#grlight3", "#grlight4", "#grlight5", "Empty Stall#gr", "Gate#gr",
 		"Pot of Ink#gr", "Scratch#gr", "Eraser#gr", "Pier Lamp#gr", "Paper Lantern#gr0", "Paper Lantern#gr1",
-		"Paper Lantern#gr2", "Paper Lantern#gr3";
-	setarray $@GrownBit, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 16, 64, 256, 512, 1024, 16384, 65536, 65536, 65536, 65536;
+		"Paper Lantern#gr2", "Paper Lantern#gr3", "Hen#gr";
+	setarray $@GrownBit, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 16, 64, 256, 512, 1024, 16384, 65536, 65536, 65536, 65536,
+		262144;
 	end;
 
 OnPCLoadMapEvent:

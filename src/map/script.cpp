@@ -19529,6 +19529,7 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_SIDE, md->side);
 			getunitdata_sub(UMOB_TOUCH, md->sc.hasSCE(SC_SOFT) ? 3 : md->sc.hasSCE(SC_HARD_MAGIC) ? 2 : md->sc.hasSCE(SC_HARD_WEAPON));
 			getunitdata_sub(UMOB_STOPPED, md->pile_landing ? 2 : md->sc.hasSCE(SC_STOPPED));
+			getunitdata_sub(UMOB_ECHOED, md->echo_landing);
 			} break;
 
 		case BL_HOM: {

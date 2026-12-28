@@ -712,6 +712,7 @@ enum e_mapflag : int16 {
 	MF_OVERGROWN, // Elites come half as often and are Overgrown (ELITEMOD_OVERGROWN in mob.hpp)
 	MF_SPOREBOUND, // Elites are Sporebound (ELITEMOD_SPOREBOUND in mob.hpp)
 	MF_STANDSTILL, // Monsters within <value> cells of a player who stands still stop, too (stopped.hpp)
+	MF_ECHO, // <value> percent of every blow lands again on the same spot, 4 seconds later (echo.hpp)
 	MF_MAX
 };
 

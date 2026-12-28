@@ -125,6 +125,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
   drop on the Standing Sea, the last one from Landfall, and the Hatter offers it once you've finished **Slack Water**.
 - **Party Hat:** 40 Minute Dust, 40 Paper Lantern and 3 Last Spark, plus 650,000 zeny. Its materials drop in Tarry, the
   last one from the Grand Finale, and the Hatter offers it once you've finished **What Were They Doing?**.
+- **Cow Hat:** 40 Hanging Timber, 40 Star Cinder and 3 Double Footprint, plus 700,000 zeny. Its materials drop in the
+  Splash, the last one from Aftershock, and the Hatter offers it once you've finished **In What Order?**.
 
 ## Costumes
 

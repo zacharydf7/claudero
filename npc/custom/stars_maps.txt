@@ -747,6 +747,14 @@ function	script	F_StarData	{
 	$@StarChests[101] = 2;
 	setarray $@StarSpotX[808], 306, 20, 275, 47; setarray $@StarSpotY[808], 63, 290, 290, 41; $@StarSpots[202] = 4;
 	setarray $@StarSpotX[812], 350, 313, 320; setarray $@StarSpotY[812], 204, 250, 139; $@StarSpots[203] = 3;
+	$@StarMaps$[102] = "a6_splash"; $@StarNames$[102] = "The Splash";
+	$@StarRegion[102] = 13; $@StarHunt[102] = 500; $@StarTier[102] = 3;
+	$@StarMobs$[102] = " 31878 31879 31880 31881 31882 ";
+	$@StarBosses$[102] = " 31883 ";
+	$@StarQuests$[102] = "90611 99010"; $@StarQuestCount[102] = 2;
+	$@StarChests[102] = 2;
+	setarray $@StarSpotX[816], 361, 153, 63, 334; setarray $@StarSpotY[816], 255, 64, 340, 44; $@StarSpots[204] = 4;
+	setarray $@StarSpotX[820], 332, 320, 378; setarray $@StarSpotY[820], 352, 175, 125; $@StarSpots[205] = 3;
 	$@StarQuestName$[90001] = "The Road Out";
 	$@StarQuestName$[90002] = "The Rotwood Den";
 	$@StarQuestName$[90003] = "The Pack Leader";
@@ -785,6 +793,7 @@ function	script	F_StarData	{
 	$@StarQuestName$[90608] = "Slack Water";
 	$@StarQuestName$[90609] = "One More Second: Out to Sea";
 	$@StarQuestName$[90610] = "One More Second: What Were They Doing?";
+	$@StarQuestName$[90611] = "One More Second: In What Order?";
 	$@StarQuestName$[91001] = "Spoiled Rations";
 	$@StarQuestName$[91002] = "The Herbalist's Satchel";
 	$@StarQuestName$[91003] = "The Lost Caravan";
@@ -1094,6 +1103,7 @@ function	script	F_StarData	{
 	$@StarQuestName$[99006] = "Picky Eater";
 	$@StarQuestName$[99008] = "Bottles in the Air";
 	$@StarQuestName$[99009] = "The Long Run";
+	$@StarQuestName$[99010] = "The Cow";
 	return;
 }
 
@@ -1258,3 +1268,5 @@ a6_sea,371,185,0	duplicate(StarChest)	Treasure Chest#a6_sea_0	1324,8,8
 a6_sea,351,297,0	duplicate(StarChest)	Treasure Chest#a6_sea_1	1324,8,8
 a6_tarry,306,63,0	duplicate(StarChest)	Treasure Chest#a6_tarry_0	1324,8,8
 a6_tarry,350,204,0	duplicate(StarChest)	Treasure Chest#a6_tarry_1	1324,8,8
+a6_splash,361,255,0	duplicate(StarChest)	Treasure Chest#a6_splash_0	1324,8,8
+a6_splash,332,352,0	duplicate(StarChest)	Treasure Chest#a6_splash_1	1324,8,8

@@ -24,7 +24,7 @@ Finale. What the six people in the story are about to do, and where the chests a
 4. Cross the harbor to the quay, and touch the Waypoint at 92, 172.
 
 The harbor is dry, because the wave has all of its water. The town goes uphill from the quay: the lower town first, with Lantern Street in the
-middle, then the square, and then three terraces. The road out of the east gate, at 344, 199, isn't open yet.
+middle, then the square, and then three terraces. The road out of the east gate, at 344, 199, goes up to [the Splash](/wiki/splash).
 
 ## Spare Seconds
 

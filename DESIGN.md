@@ -1064,6 +1064,10 @@ to the next, so a new player always knows where to go and never has to look up a
   creatures drop, lets one finish, and F_SecondDo does what comes of it: eight kinds, each told where, how far and how
   hard, so it works on any map. Each of them sets off the next ($@TownNext), and a chain is the whole map's, so a party
   can keep one going. A chain of eight wakes the boss (FinaleFight).
+- The Splash (#308, splash.txt): farmland that a star has thrown up, and it still hangs there. The echo mapflag
+  (echo.cpp) lands every blow again on the same spot 4 seconds later, for players and monsters; UMOB_ECHOED tells a kill
+  hook that one did it. F_Again does the same for what scripts drop, with a mark 2 seconds ahead. SC_CAMP_PUDDING gives
+  a player's hits a chance of an echo on any map.
 - The camps, every field and dungeon floor from Act 1 to the Standstill and Gloamhaven Manor are maps of our own, and
   so are the five act instances and the Waystone maps and Labyrinth floors that copy an area. The other act maps, the
   Memory Rifts and the other instances are clones of official maps with their own names, monsters and NPCs, so official

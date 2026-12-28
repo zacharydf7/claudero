@@ -1554,3 +1554,12 @@ Body:
       bonus bAllStats,4;
       bonus2 bAddClass,Class_All,3;
       bonus2 bMagicAddClass,Class_All,3;
+  - Combos:
+      - Combo:
+          - Burr_Card
+          - Clodhopper_Card
+          - Haymaker_Card
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bAddClass,Class_All,3;
+      bonus2 bMagicAddClass,Class_All,3;

@@ -100,6 +100,7 @@ AREAS = [
     (12, 'The Gnawed Heart', 'Well Fed', ['a6_gnawed'], ('maxhp', None, 5)),
     (12, 'The Standing Sea', 'Slack Water', ['a6_sea'], ('atk', None, 5)),
     (12, 'Tarry', 'Festival Night', ['a6_tarry'], ('matk', None, 5)),
+    (12, 'The Splash', 'Harvest Home', ['a6_splash'], ('maxhp', None, 5)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

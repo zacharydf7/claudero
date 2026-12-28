@@ -1,0 +1,892 @@
+//===== EvermoreRO Script ====================================
+//= The Splash (#308), the Standstill's third map, levels 223 to 227: the farmland behind Tarry, where the star came
+//= down. What the star threw up still hangs there.
+//= - The echo (the echo mapflag, src/map/echo.hpp): every blow lands again on the same spot 4 seconds later, a player's
+//=   and a monster's. What scripts do there lands twice too (F_Again).
+//= - A Stray Spark bursts when it dies (F_SplashKill). What the other creatures do is in standstill.txt (StillWork).
+//= - Let It Drop (LetItDrop): a player cuts the barn's last rope, once an hour at most, and the hanging land comes down
+//=   for three minutes, on monsters and players alike. Its wrecks hold loot.
+//= - Aftershock, the boss (ShockFight): he lands where his mark is, and at two marks of his HP he lands on every one of
+//=   those spots again.
+//= - In What Order? (90611), the third part of One More Second, from Liv in Tarry (F_SplashLiv). A6Splash has a bit for
+//=   each of the six things that hang ($@MomentNpc$, 0 to 5), whose clues are in the quest log (97078 to 97083), and
+//=   one for Liv having come (6). A6Echo counts what fell to an echo.
+//= - The Cow (99010): she's forty feet up. A6Cow has a bit for each apple (0 to 2) and each step (3 to 5).
+//= #UnmadeLegacy has a bit for each of the two quests: 262144 and 524288.
+//============================================================
+a6_splash	mapflag	loadevent
+a6_splash	mapflag	echo	100
+
+//===== What lands twice =====================================
+// F_Again <x>, <y>, <cells>, <percent>, <text>{, <first>{, <blast>}}: something hits everybody within that many cells
+// of that spot in the Splash for <percent> of their Max HP, and tells them why. Without <first> it has just landed, so
+// this is only its echo. With it, it lands in <first> seconds, and then the echo comes. Either is marked 2 seconds
+// ahead. <blast> is the percent of their Max HP that monsters there lose (half for elites, 1 for bosses), and what it
+// kills is the attached player's.
+function	script	F_Again	{
+	for (.@s = 0; .@s < $@Agains; .@s++) {
+		if (!$@AgainAt[.@s])
+			break;
+	}
+	if (.@s == $@Agains)
+		return;
+	.@first = getarg(5, 0);
+	$@AgainAt[.@s] = gettimetick(2) + (.@first ? .@first : $@AgainAfter);
+	$@AgainLeft[.@s] = .@first ? 2 : 1;
+	$@AgainShown[.@s] = 0;
+	$@AgainX[.@s] = getarg(0);
+	$@AgainY[.@s] = getarg(1);
+	$@AgainFar[.@s] = getarg(2);
+	$@AgainHurt[.@s] = getarg(3);
+	$@AgainText$[.@s] = getarg(4);
+	$@AgainBlast[.@s] = getarg(6, 0);
+	$@AgainWho[.@s] = playerattached();
+	return;
+}
+
+-	script	SplashAgain	-1,{
+OnInit:
+	.Map$ = "a6_splash";
+	.Lead = 2;
+	$@Agains = 32;
+	$@AgainAfter = 4;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.@now = gettimetick(2);
+	for (.@s = 0; .@s < $@Agains; .@s++) {
+		if (!$@AgainAt[.@s])
+			continue;
+		if (.@now >= $@AgainAt[.@s])
+			callsub S_Land, .@s;
+		else if (!$@AgainShown[.@s] && .@now >= $@AgainAt[.@s] - .Lead) {
+			$@AgainShown[.@s] = 1;
+			movenpc "#again" + .@s, $@AgainX[.@s], $@AgainY[.@s];
+			specialeffect EF_LOCKON, AREA, "#again" + .@s;
+		}
+	}
+	end;
+
+// S_Land <slot>
+S_Land:
+	.@s = getarg(0);
+	$@AgainLeft[.@s]--;
+	$@AgainShown[.@s] = 0;
+	specialeffect EF_CRASHEARTH, AREA, "#again" + .@s;
+	callfunc "F_Burst", .Map$, $@AgainX[.@s], $@AgainY[.@s], $@AgainFar[.@s], $@AgainHurt[.@s], $@AgainText$[.@s];
+	if ($@AgainBlast[.@s]) {
+		if (attachrid($@AgainWho[.@s])) {
+			if (strcharinfo(3) == .Map$)
+				callfunc "F_MobBlast", $@AgainX[.@s], $@AgainY[.@s], $@AgainFar[.@s], $@AgainBlast[.@s],
+					$@AgainBlast[.@s] / 2, 1, "What came down";
+			detachrid;
+		}
+	}
+	// The slot is free only now: a Spark that the blast kills takes the first free one (F_SplashKill).
+	$@AgainAt[.@s] = $@AgainLeft[.@s] ? gettimetick(2) + $@AgainAfter : 0;
+	return;
+}
+
+// F_SplashKill <monster>, <x>, <y>, <account IDs>, <count>, <echoed>: a kill in the Splash (F_StillKill,
+// standstill.txt). A Stray Spark bursts, and In What Order? counts what an echo killed.
+function	script	F_SplashKill	{
+	if (getarg(0) == 31879 && getarg(1))
+		callfunc "F_Again", getarg(1), getarg(2), 2, 15,
+			"A Stray Spark goes off where it fell. Step off the spot, and stay off it: it goes off twice!", 2, 10;
+	if (!getarg(5))
+		return;
+	for (.@i = 0; .@i < getarg(4); .@i++) {
+		attachrid getelementofarray(getarg(3), .@i);
+		if (checkquest(90611) != 1 || A6Echo >= $@SplashEchoes)
+			continue;
+		A6Echo++;
+		dispbottom "In What Order?: " + A6Echo + " of " + $@SplashEchoes + " fallen to a second hit.", 0x99CCFF;
+		callfunc "F_SplashReady";
+	}
+	return;
+}
+
+//===== Let It Drop ==========================================
+a6_splash,86,281,4	script	The Last Rope#spl	4_ROPEPILE,{
+	mes "^777777Four ropes go up to the barn from here, and three of them are slack. This is the one it hangs on. " +
+		"And everything else up there hangs on the barn, in the end.^000000";
+	if ($@DropTill > gettimetick(2)) {
+		mes "^777777It's in two pieces. ^FF6666Look up.^000000";
+		close;
+	}
+	if ($@DropBack > gettimetick(2)) {
+		mes "^777777It has been cut before, and it's growing back together. (You can cut it again in ^0000FF" +
+			callfunc("F_WaitText", $@DropBack - gettimetick(2)) + "^777777.)^000000";
+		close;
+	}
+	mes "^777777(Everything up there comes down for " + $@DropFor / 60 + " minutes, on you and on whatever lives " +
+		"here. Each piece is marked before it lands, and it lands twice. What's left of the bigger ones is yours to " +
+		"search.)^000000";
+	next;
+	if (select("Cut it:Leave it") == 2 || $@DropBack > gettimetick(2))
+		close;
+	$@DropBack = gettimetick(2) + $@DropRest;
+	$@DropTill = gettimetick(2) + $@DropGrace + $@DropFor;
+	mapannounce "a6_splash", strcharinfo(0) + " has cut the last rope. Look up!", bc_map, 0xFFB366;
+	donpcevent "LetItDrop::OnCut";
+	close;
+}
+
+-	script	LetItDrop	-1,{
+OnInit:
+	.Map$ = "a6_splash";
+	$@DropFor = 180;
+	$@DropRest = 3600;
+	$@DropGrace = 6;
+	.Every = 3;
+	.Players = 4;
+	.Reach = 14;
+	.Cells = 3;
+	.Hurt = 30;
+	.Blast = 35;
+	.WreckEvery = 14;
+	.WreckFor = 120;
+	$@Wrecks = 12;
+	end;
+
+OnCut:
+	.Wreck = 0;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.@now = gettimetick(2);
+	for (.@k = 0; .@k < $@Wrecks; .@k++) {
+		if (.WreckAt[.@k] && .@now >= .WreckAt[.@k]) {
+			.WreckAt[.@k] = 0;
+			$@WreckFull[.@k] = 1;
+			movenpc "Wreck#spl" + .@k, .WreckX[.@k], .WreckY[.@k];
+			enablenpc "Wreck#spl" + .@k;
+		}
+	}
+	if (.@now >= $@DropTill) {
+		if (.Beat) {
+			.Beat = 0;
+			mapannounce .Map$, "It all goes back up, piece by piece. The wrecks go last.", bc_map, 0x99CCFF;
+		}
+		if (.@now < $@DropTill + .WreckFor)
+			end;
+		stopnpctimer;
+		for (.@k = 0; .@k < $@Wrecks; .@k++) {
+			$@WreckFull[.@k] = 0;
+			disablenpc "Wreck#spl" + .@k;
+		}
+		end;
+	}
+	if (.@now < $@DropTill - $@DropFor || .Beat++ % .Every)
+		end;
+	// One piece near each of up to .Players players, and one on something that lives near them.
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	.@from = rand(max(1, .@n));
+	for (.@i = 0; .@i < min(.@n, .Players); .@i++) {
+		.@aid = .@aids[(.@from + .@i) % .@n];
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+		.@mobs = getareaunits(BL_MOB, .Map$, .@x - .Reach, .@y - .Reach, .@x + .Reach, .@y + .Reach, .@gids);
+		attachrid .@aid;
+		if (.@mobs) {
+			getunitdata .@gids[rand(.@mobs)], .@mob;
+			callsub S_Drop, .@mob[UMOB_X], .@mob[UMOB_Y];
+		}
+		.@x += rand(-4, 4);
+		.@y += rand(-4, 4);
+		if (checkcell(.Map$, .@x, .@y, cell_chkpass)) {
+			callsub S_Drop, .@x, .@y;
+			if (.Wreck < $@Wrecks && .@now >= $@DropTill - $@DropFor + .Wreck * .WreckEvery) {
+				.WreckX[.Wreck] = .@x;
+				.WreckY[.Wreck] = .@y;
+				.WreckAt[.Wreck] = .@now + 8;	// once it has landed for the second time
+				.Wreck++;
+			}
+		}
+		detachrid;
+	}
+	end;
+
+// S_Drop <x>, <y>
+S_Drop:
+	callfunc "F_Again", getarg(0), getarg(1), .Cells, .Hurt,
+		"A piece of the farm comes down on you. Step off the marks, and stay off them: it all lands twice!", 2, .Blast;
+	return;
+}
+
+a6_splash,1,1,4	script	Wreck#spl0	4_WOODPILE,{
+	.@k = atoi(replacestr(strnpcinfo(2), "spl", ""));
+	if (!$@WreckFull[.@k])
+		end;
+	if (!checkweight("Starfall_Glass", 1, 60788, .Timber, 60789, .Cinders)) {
+		dispbottom "You're carrying too much to search the wreck.", 0xFFAA66;
+		end;
+	}
+	$@WreckFull[.@k] = 0;
+	disablenpc strnpcinfo(0);
+	specialeffect2 EF_COIN;
+	getitem "Starfall_Glass", 1;
+	getitem 60788, .Timber;
+	getitem 60789, .Cinders;
+	end;
+
+OnInit:
+	.Timber = .Cinders = 3;
+	disablenpc strnpcinfo(0);
+	end;
+}
+a6_splash,1,1,4	duplicate(Wreck#spl0)	Wreck#spl1	4_WOODPILE
+a6_splash,1,1,4	duplicate(Wreck#spl0)	Wreck#spl2	4_WOODPILE
+a6_splash,1,1,4	duplicate(Wreck#spl0)	Wreck#spl3	4_WOODPILE
+a6_splash,1,1,4	duplicate(Wreck#spl0)	Wreck#spl4	4_WOODPILE
+a6_splash,1,1,4	duplicate(Wreck#spl0)	Wreck#spl5	4_WOODPILE
+a6_splash,1,1,4	duplicate(Wreck#spl0)	Wreck#spl6	4_WOODPILE
+a6_splash,1,1,4	duplicate(Wreck#spl0)	Wreck#spl7	4_WOODPILE
+a6_splash,1,1,4	duplicate(Wreck#spl0)	Wreck#spl8	4_WOODPILE
+a6_splash,1,1,4	duplicate(Wreck#spl0)	Wreck#spl9	4_WOODPILE
+a6_splash,1,1,4	duplicate(Wreck#spl0)	Wreck#spl10	4_WOODPILE
+a6_splash,1,1,4	duplicate(Wreck#spl0)	Wreck#spl11	4_WOODPILE
+
+//===== Aftershock ===========================================
+// He sits in the crater. Every few seconds he marks the spot somebody stands on, and jumps there, and .Was keeps it. At
+// two thirds and at one third of his HP he lands on all of those spots again, in the same order, one a second and then
+// two. After that he has to sit down, and takes .Soft percent instead of .Hard. An echo takes all of it at any time
+// (echo.cpp).
+-	script	ShockFight	-1,{
+OnInit:
+	.Map$ = "a6_splash";
+	.Mob = 31883;
+	.X = 212;
+	.Y = 186;
+	.Range = 28;
+	setarray .Mark, 66, 33, 0;
+	.StageFor = 20;
+	.Cycle = 7;
+	.Cells = 3;
+	.Landed = 35;
+	.Most = 30;
+	.Hard = 60;
+	.Soft = 200;
+	.TiredFor = 12;
+	.IdleFor = 60;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	.@now = gettimetick(2);
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X, .Y) > .Range + 2)
+		unitslide .Boss, .X, .Y;
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.At) {
+		if (!.@mob[UMOB_TARGETID])
+			return;
+		.At = .StageAt = .@now;
+		mapannounce .Map$, "Aftershock gets his feet under him. Remember where he lands!", bc_map, 0xFFB366;
+	}
+	if (!.@near) {
+		if (++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			unitslide .Boss, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (.Replay) {
+		callsub S_Replay, .@now;
+		return;
+	}
+	if (.TiredTo) {
+		if (.@now < .TiredTo)
+			return;
+		.TiredTo = .Beat = 0;
+		setunitdata .Boss, UMOB_DAMAGETAKEN, .Hard;
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	}
+	if (!.LandX && !.@mob[UMOB_TARGETID])
+		unitattack .Boss, .@near;
+	if (!.LandX && .@now >= .StageAt + .StageFor && .Stage < 2 &&
+		.@mob[UMOB_HP] <= callsub(S_Mark, .@mob[UMOB_MAXHP])) {
+		.Stage++;
+		.Replay = 1;
+		callfunc "F_BossHold", .Boss;
+		mapannounce .Map$, .Stage < 2 ? "Aftershock does it all again, from the start!" :
+			"Aftershock does it all again, from the start, and twice as fast!", bc_map, 0xFFE070;
+		return;
+	}
+	switch (.Beat++ % .Cycle) {
+	case 2:
+		getmapxy .@m$, .LandX, .LandY, BL_PC, callfunc("F_Farthest", .Map$, .X, .Y, .Range);
+		movenpc "#shock0", .LandX, .LandY;
+		specialeffect EF_LOCKON, AREA, "#shock0";
+		callfunc "F_BossHold", .Boss;
+		unittalk .Boss, "Aftershock : (He looks up.)";
+		break;
+	case 4:
+		if (.Was < .Most) {
+			.WasX[.Was] = .LandX;
+			.WasY[.Was] = .LandY;
+			.Was++;
+		}
+		callsub S_Land, .LandX, .LandY, 0;
+		callfunc "F_Again", .LandX, .LandY, .Cells, .Landed, .Text$;
+		.LandX = 0;
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	}
+	return;
+
+// S_Mark <max HP>: the HP that this stage's hits stop at.
+S_Mark:
+	return max(1, getarg(0) / 100 * .Mark[.Stage]);
+
+// S_Land <x>, <y>, <marker's number>
+S_Land:
+	unitslide .Boss, getarg(0), getarg(1);
+	specialeffect EF_CRASHEARTH, AREA, "#shock" + getarg(2);
+	callfunc "F_Burst", .Map$, getarg(0), getarg(1), .Cells, .Landed, .Text$;
+	return;
+
+// S_Replay <now>: another second of what he has done so far, .Stage of the spots at a time, each marked 2 seconds
+// ahead. These are echoes already, so they don't come back once more.
+S_Replay:
+	.@now = getarg(0);
+	for (.@k = 0; .@k < .Stage; .@k++) {
+		.@i = (.Replay - 3) * .Stage + .@k;
+		if (.@i >= 0 && .@i < .Was)
+			callsub S_Land, .WasX[.@i], .WasY[.@i], .@i % 6;
+	}
+	for (.@k = 0; .@k < .Stage; .@k++) {
+		.@i = (.Replay - 1) * .Stage + .@k;
+		if (.@i < .Was) {
+			movenpc "#shock" + .@i % 6, .WasX[.@i], .WasY[.@i];
+			specialeffect EF_LOCKON, AREA, "#shock" + .@i % 6;
+		}
+	}
+	if ((.Replay++ - 2) * .Stage < .Was)
+		return;
+	.Replay = 0;
+	.StageAt = .@now;
+	.TiredTo = .@now + .TiredFor;
+	getunitdata .Boss, .@mob;
+	setunitdata .Boss, UMOB_HPMARK, .Stage < 2 ? callsub(S_Mark, .@mob[UMOB_MAXHP]) : 0;
+	setunitdata .Boss, UMOB_DAMAGETAKEN, .Soft;
+	unittalk .Boss, "Aftershock : (He sits down. All of him is out of breath.)";
+	mapannounce .Map$, "Aftershock has run out of places to land. Now!", bc_map, 0x99CCFF;
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come.
+S_Rested:
+	.At = .Idle = .Beat = .Stage = .Replay = .TiredTo = .LandX = .Was = 0;
+	.Text$ = "Aftershock comes down on you. Get off the spot he marks, and stay off it: he lands there again!";
+	if (!.Boss)
+		return;
+	getunitdata .Boss, .@mob;
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	setunitdata .Boss, UMOB_DAMAGETAKEN, .Hard;
+	setunitdata .Boss, UMOB_HPMARK, callsub(S_Mark, .@mob[UMOB_MAXHP]);
+	return;
+}
+
+//===== Markers ==============================================
+// What shows where something lands: F_Again's, Aftershock's, and three for each of the Splash's slots in StillWork
+// (standstill.txt).
+-	script	#spmark	HIDDEN_NPC,{
+	end;
+}
+a6_splash,1,1,0	duplicate(#spmark)	#again0	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again1	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again2	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again3	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again4	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again5	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again6	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again7	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again8	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again9	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again10	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again11	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again12	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again13	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again14	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again15	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again16	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again17	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again18	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again19	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again20	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again21	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again22	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again23	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again24	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again25	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again26	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again27	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again28	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again29	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again30	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#again31	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#shock0	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#shock1	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#shock2	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#shock3	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#shock4	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#shock5	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss16_0	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss16_1	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss16_2	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss17_0	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss17_1	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss17_2	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss18_0	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss18_1	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss18_2	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss19_0	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss19_1	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss19_2	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss20_0	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss20_1	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss20_2	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss21_0	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss21_1	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss21_2	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss22_0	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss22_1	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss22_2	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss23_0	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss23_1	HIDDEN_NPC
+a6_splash,1,1,0	duplicate(#spmark)	#ss23_2	HIDDEN_NPC
+
+a6_splash,384,212,0	script	#cistern	HIDDEN_WARP_NPC,2,3,{
+	end;
+
+OnTouch:
+	dispbottom "The star broke something open here. There are steps, and a brick arch, and something dripping a long " +
+		"way down. (The rest of the Standstill isn't open yet.)", 0xCCCCCC;
+	end;
+}
+
+//===== In What Order? =======================================
+// F_SplashLiv: what Liv (tarry.txt) has for the attached player about the Splash, after her name. It returns when
+// that's nothing.
+function	script	F_SplashLiv	{
+	switch (checkquest(90611)) {
+	case -1:
+		if (BaseLevel < $@SplashLevel) {
+			mes "I've got something to show you, up the hill! ^0000FFBut you have to be a bit bigger first.^000000 " +
+				"^777777(She means level " + $@SplashLevel + ".)^000000";
+			next;
+			mes "[Liv]";
+			return;
+		}
+		mes "I've been thinking about the big light. ^777777She's looking up the hill.^000000 Everybody in town " +
+			"thinks something different about it. You can tell. The Baker's looking up, and the Painter's looking " +
+			"the wrong way, and Ott hasn't even turned around.";
+		mes "^0000FFIt came down behind the hill.^000000 I went to see, once. I got as far as the last lamp, and I'm " +
+			"not allowed past the last lamp.";
+		next;
+		mes "[Liv]";
+		mes "It's all still up there. All the things it did, hanging in the air, but it's all mixed up! ^777777She " +
+			"takes a piece of string out of her pocket. It has six knots in it.^000000 ^0000FFFind me six things " +
+			"that stopped in the middle of something,^000000 one for each knot, and then we'll put them in order. " +
+			"And then we'll know.";
+		next;
+		mes "[Liv]";
+		mes "And everything lands twice up there! I threw a stone past the lamp, and it hit the ground, and then " +
+			"^0000FFit hit the ground again.^000000 I counted. ^0000FFCan you count too?^000000 Then we'll see if " +
+			"you get what I got.";
+		mes "^777777(" + callfunc("F_PowerLine", 223, 227) + ")^000000";
+		next;
+		if (select("I'll go up and look:Not now") == 2) {
+			mes "[Liv]";
+			return;
+		}
+		setquest 90611;
+		A6Splash = A6Echo = 0;
+		for (.@k = 0; .@k < 6; .@k++)
+			callfunc "F_ClueNotes", 97078 + .@k, false;
+		questinfo_refresh;
+		mes "[Liv]";
+		mes "The road goes up in the air, so you need a ladder. ^0000FFThe Painter's not using his.^000000 I put it " +
+			"at the end of the road for you.";
+		close;
+	case 1:
+		if ((A6Splash & 63) == 63 && A6Echo >= $@SplashEchoes)
+			mes "You found all of them? ^777777She looks at the string, and up the hill, and at the string.^000000 " +
+				"I'll meet you up there. ^0000FFAt the top of the ladder.^000000 I've had an idea about the lamp.";
+		else {
+			mes "^0000FFUp the hill, and up the ladder.^000000 It's at the end of the road that goes out of the top " +
+				"of the town.";
+			mes "That's ^0000FF" + callfunc("F_BitCount", A6Splash & 63) + "^000000 of six things for my string, and " +
+				"^0000FF" + A6Echo + "^000000 of " + $@SplashEchoes + " that fell down when it landed the second time.";
+		}
+		next;
+		mes "[Liv]";
+	}
+	return;
+}
+
+// F_SplashReady: tells the attached player once In What Order? has all it needs, and then Liv comes up the ladder.
+function	script	F_SplashReady	{
+	if (checkquest(90611) != 1 || (A6Splash & 63) != 63 || A6Echo < $@SplashEchoes)
+		return;
+	if (strcharinfo(3) == "a6_splash")
+		cloakoffnpcself "Liv#spl";
+	if (!(A6Splash & 64)) {
+		A6Splash |= 64;
+		dispbottom "In What Order?: that's all of it. Somebody's waving at you from the top of the ladder.", 0xFFE070;
+	}
+	callfunc "F_SplashMarks";
+	questinfo_refresh;
+	return;
+}
+
+// F_SplashMarks: what In What Order? and The Cow are waiting for, on the attached player's minimap.
+function	script	F_SplashMarks	{
+	.@on = checkquest(90611) == 1;
+	for (.@k = 0; .@k < 6; .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, $@MomentNpc$[.@k];
+		viewpoint .@on && !(A6Splash & 1 << .@k) ? 1 : 2, .@x, .@y, 101 + .@k, 0xFFCC44;
+	}
+	getmapxy .@m$, .@x, .@y, BL_NPC, "Liv#spl";
+	viewpoint .@on && A6Splash & 64 ? 1 : 2, .@x, .@y, 107, 0x66CCFF;
+	.@on = checkquest(99010) == 1;
+	.@left = .@on ? ~A6Cow : 0;
+	callfunc "F_SpotMarks", "Hanging Apple#spl", 3, .@left, 108, 0x99FF66;
+	callfunc "F_SpotMarks", "Step#spl", 3, .@left >> 3, 111, 0x99FF66;
+	getmapxy .@m$, .@x, .@y, BL_NPC, "The Cow#spl4";
+	viewpoint .@on && A6Cow == 63 ? 1 : 2, .@x, .@y, 114, 0x66CCFF;
+	return;
+}
+
+-	script	SplashMap	-1,{
+OnInit:
+	$@SplashLevel = 221;
+	$@SplashEchoes = 10;
+	setarray $@MomentNpc$, "Hen#spl0", "Bucket#spl1", "Straw Hat#spl2", "Window#spl3", "The Cow#spl4", "Two Rings#spl5";
+	setarray $@MomentSay$,
+		"A hen, on her nest behind the farmhouse. She has just put her head up. One side of her is so bright that " +
+			"you can count the feathers, and the other side's still asleep. ^0000FFUnder her, nothing has " +
+			"moved.^000000 Every straw lies where she put it.",
+		"A bucket, a foot above the well it stood on, and the water, a foot above the bucket. The ground jumped, " +
+			"and they did too. The light throws the shadow of a scarecrow across the grass, all the way from the " +
+			"field. ^0000FFIt has its hat on.^000000",
+		"A straw hat, on its side, at the height of your head. The wind has it, and it isn't giving it back. " +
+			"Across the fields you can see the cottage, with the evening in its windows. ^0000FFIn all of " +
+			"them.^000000",
+		"The cottage's back window, on its way into the kitchen, in about ninety pieces. The wind's right behind " +
+			"it. Each piece has a bit of the meadow in it, and one of them has a cow. ^0000FFShe's standing in the " +
+			"grass,^000000 on all four feet.",
+		"A cow, forty feet up, on the piece of meadow she was standing on. She was watching the star when the " +
+			"ground came up, and she still is, so you look where she's looking. ^0000FFThere's a streak of light over " +
+			"the crater, and it's going up.^000000 It landed, and it bounced.",
+		"Dust, hanging over the crater in a ring as wide as a field. Inside it there's another ring, half as " +
+			"wide, and the light's still in it. ^0000FFTwo stones make two rings.^000000 But there's only one hole.";
+	setarray $@MomentKnot$, "The hen wakes up", "The bucket jumps", "The hat blows away", "The window breaks",
+		"The cow goes up", "The second ring";
+	setarray $@MomentNote$, "The light has just come. Under the hen, nothing has moved yet.",
+		"The ground has jumped. The scarecrow still has its hat on.",
+		"The wind has the scarecrow's hat. The cottage still has all its windows.",
+		"The wind has the cottage's window. The cow still stands in the grass.",
+		"The ground has come up, and the cow with it. The star has bounced.", "Two rings of dust, over one hole.";
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != "a6_splash")
+		end;
+	callfunc "F_SplashMarks";
+	callfunc "F_SplashReady";
+	if (checkquest(99010) == 2)
+		cloakonnpcself "The Cow#spl4";
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (A6Cow & 1 << .@k)
+			cloakonnpcself "Hanging Apple#spl" + .@k;
+		if (A6Cow & 8 << .@k && checkquest(99010) == 1)
+			cloakoffnpcself "Stair#spl" + .@k;
+	}
+	end;
+}
+
+// F_Moment <number>: the attached player looks at one of the six things that hang there, and the quest log keeps what
+// it tells them.
+function	script	F_Moment	{
+	.@k = getarg(0);
+	mes "^777777" + replacestr($@MomentSay$[.@k], "^000000", "^777777") + "^000000";
+	if (checkquest(90611) != 1 || A6Splash & 1 << .@k)
+		return;
+	A6Splash |= 1 << .@k;
+	callfunc "F_ClueNotes", 97078 + .@k, true;
+	dispbottom "In What Order?: " + callfunc("F_BitCount", A6Splash & 63) + " of 6. It's in your quest log.", 0x99CCFF;
+	callfunc "F_SplashMarks";
+	callfunc "F_SplashReady";
+	return;
+}
+
+-	script	SplashMoment	-1,{
+	callfunc "F_Moment", atoi(replacestr(strnpcinfo(2), "spl", ""));
+	close;
+}
+a6_splash,66,152,4	duplicate(SplashMoment)	Hen#spl0	4_HEN
+a6_splash,203,321,4	duplicate(SplashMoment)	Bucket#spl1	4_ENERGY_BLUE
+a6_splash,118,206,4	duplicate(SplashMoment)	Straw Hat#spl2	4_ENERGY_YELLOW
+a6_splash,152,331,4	duplicate(SplashMoment)	Window#spl3	4_ENERGY_WHITE
+a6_splash,212,260,4	duplicate(SplashMoment)	Two Rings#spl5	4_ENERGY_RED
+
+a6_splash,30,184,4	script	Liv#spl	4_F_KID2,{
+	mes "[Liv]";
+	if (checkquest(90611) != 1 || !(A6Splash & 64)) {
+		mes "Hello!";
+		close;
+	}
+	if (!(A6Splash & 128)) {
+		A6Splash |= 128;
+		mes "^777777She's standing at the top of the Painter's ladder, with a street lamp over her shoulder, and " +
+			"she's holding on to it with both arms.^000000";
+		mes "I'm not past the last lamp. ^0000FFI brought it.^000000";
+		next;
+		mes "[Liv]";
+	}
+	mes "What did you count? I got ^0000FFfour^000000. ^777777She holds out the string.^000000 You tell me what " +
+		"happened, and I'll tie them on. ^0000FFWhat came first?^000000";
+	next;
+	setarray .@list, 1, 4, 2, 0, 5, 3;	// by name
+	for (.@k = 0; .@k < 6; .@k++) {
+		.@menu$ = "";
+		for (.@i = 0; .@i < 6; .@i++) {
+			.@what = .@list[.@i];
+			.@menu$ += (.@tied & 1 << .@what ? "" : $@MomentKnot$[.@what]) + ":";
+		}
+		.@pick = select(.@menu$ + "Let me look at my notes") - 1;
+		mes "[Liv]";
+		if (.@pick == 6) {
+			for (.@i = 0; .@i < 6; .@i++) {
+				.@what = .@list[.@i];
+				mes "^0000FF" + $@MomentKnot$[.@what] + ".^000000 " + $@MomentNote$[.@what];
+			}
+			.@k--;
+			next;
+			continue;
+		}
+		.@what = .@list[.@pick];
+		.@tied |= 1 << .@what;
+		.@right += .@what == .@k;
+		.@knots$[.@k] = (.@k + 1) + ". " + $@MomentKnot$[.@what];
+		for (.@i = 0; .@i <= .@k; .@i++)
+			mes .@knots$[.@i];
+		if (.@k < 5)
+			mes "^0000FFAnd then?^000000";
+		next;
+	}
+	mes "[Liv]";
+	if (.@right < 6) {
+		mes "^777777She holds the string up against the sky, and shuts one eye.^000000 ^0000FF" + .@right + " of " +
+			"them^000000 " + (.@right == 1 ? "is" : "are") + " in the right place. I think. ^777777She unties them " +
+			"again. She's quick at it.^000000 Look at what each of them ^0000FFhasn't^000000 done yet.";
+		close;
+	}
+	mes "So it got light. And then everything jumped, and then the wind came, and then the window. And then the " +
+		"field went up, with the cow, and the star went up too. ^0000FFAnd then it came down again. In the same " +
+		"place.^000000";
+	next;
+	mes "[Liv]";
+	mes "That's why everything lands twice! ^777777She puts one finger on the fifth knot and one on the " +
+		"sixth.^000000 One, two, three, four. And ^0000FFthen^000000 it stopped.";
+	mes "^777777She keeps her fingers where they are.^000000 That's silly, though. If you could stop it, why would " +
+		"you wait until it had landed ^0000FFtwice?^000000";
+	next;
+	select "Maybe it wasn't about the star";
+	mes "[Liv]";
+	mes "Then what was it about? ^777777The lamp has begun to lean, and she puts it back on her other " +
+		"shoulder.^000000 ^0000FFSomebody was looking at something else.^000000 I do that. Then the soup boils over.";
+	next;
+	if (!callfunc("F_ChairReward", "Liv", 60782))
+		close;
+	completequest 90611;
+	for (.@k = 0; .@k < 6; .@k++)
+		callfunc "F_ClueNotes", 97078 + .@k, false;
+	callfunc "F_AreaLegacy", "#UnmadeLegacy", 262144, 300, "One More Second";
+	callfunc "F_SplashMarks";
+	questinfo_refresh;
+	mes "[Liv]";
+	mes "I'm going to take the lamp back now. ^0000FFIt's heavier than it was on the way up.^000000 You can keep the " +
+		"ladder here. The Painter says it's all right.";
+	mes "And look at that cow! She's not even stopped.";
+	close2;
+	cloakonnpcself "Liv#spl";
+	end;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90611) == 1 && A6Splash & 64";
+	end;
+}
+
+//===== The Cow ==============================================
+a6_splash,92,98,4	script	The Cow#spl4	4_WHITE_COW,{
+	switch (checkquest(99010)) {
+	case -1:
+		callfunc "F_Moment", 4;
+		if (checkquest(90611) != 2)
+			close;
+		next;
+		mes "^777777She's chewing. ^0000FFShe isn't stopped.^777777 You wave, and one of her ears turns. She " +
+			"must have blinked, too.^000000";
+		mes "^777777She looks at you. She looks over your head, at an orchard that hangs in the air. Then she looks " +
+			"at the edge of her piece of meadow, and takes one step back from it.^000000";
+		next;
+		if (select("I'll get you down:Moo") == 2) {
+			mes "^777777She gives you a look, as if you'd said something about her mother.^000000";
+			close;
+		}
+		setquest 99010;
+		A6Cow = 0;
+		callfunc "F_SplashMarks";
+		questinfo_refresh;
+		mes "^777777What you let go of up here stays where it is, if it has hung here before. ^0000FFThree steps " +
+			"would do it,^777777 with something good on each of them. (The steps and three apples are marked on your " +
+			"map. A step takes " + .Timber + " " + getitemname(60788) + " and " + .Cinders + " " + getitemname(60789) +
+			".)^000000";
+		close;
+	case 1:
+		if (A6Cow == 63)
+			callsub S_Down;
+		mes "^777777She's watching you. She's still chewing. You've picked ^0000FF" + callfunc("F_BitCount",
+			A6Cow & 7) + " of 3 apples^777777 and hung ^0000FF" + callfunc("F_BitCount", A6Cow & 56) + " of 3 " +
+			"steps^777777. (A step takes " + .Timber + " " + getitemname(60788) + " and " + .Cinders + " " +
+			getitemname(60789) + ".)^000000";
+	}
+	close;
+
+S_Down:
+	mes "^777777You put an apple on each step, and stand back.^000000";
+	mes "^777777She looks at the first one for a long time. A cow can go up a flight of stairs, they say, but she " +
+		"can't come down one. ^0000FFNobody has ever told her that.^000000";
+	next;
+	callfunc "F_SideDone", 99010, "#UnmadeLegacy", 524288, 250, "The Cow";
+	callfunc "F_SkySidePay", 60782;
+	callfunc "F_SplashMarks";
+	questinfo_refresh;
+	mes "^777777She comes down like a wardrobe. One step, and an apple. Another step, and an apple. The last step, and " +
+		"the last apple. Then the grass, and a long breath in your ear.^000000";
+	mes "^777777And she walks off down the road, over the hill, to Tarry, like somebody who has a birthday to go " +
+		"to.^000000";
+	close2;
+	cloakonnpcself "The Cow#spl4";
+	for (.@k = 0; .@k < 3; .@k++)
+		cloakonnpcself "Stair#spl" + .@k;
+	end;
+
+OnInit:
+	.Timber = $@StepTimber = 12;
+	.Cinders = $@StepCinders = 8;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90611) == 2 && checkquest(99010) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99010) == 1 && A6Cow == 63";
+	end;
+}
+
+a6_splash,286,274,4	script	Hanging Apple#spl0	4_ENERGY_RED,{
+	.@k = atoi(replacestr(strnpcinfo(2), "spl", ""));
+	if (checkquest(99010) != 1) {
+		mes "^777777An apple, on its way from a tree that's over your head to the grass it isn't going to " +
+			"reach.^000000";
+		close;
+	}
+	A6Cow |= 1 << .@k;
+	cloakonnpcself strnpcinfo(0);
+	specialeffect2 EF_POKJUK;
+	dispbottom "The Cow: you pick an apple out of the air. That's " + callfunc("F_BitCount", A6Cow & 7) + " of 3." +
+		(A6Cow == 63 ? " Go back to her." : ""), 0x99CCFF;
+	callfunc "F_SplashMarks";
+	questinfo_refresh;
+	end;
+}
+a6_splash,313,272,4	duplicate(Hanging Apple#spl0)	Hanging Apple#spl1	4_ENERGY_RED
+a6_splash,329,297,4	duplicate(Hanging Apple#spl0)	Hanging Apple#spl2	4_ENERGY_RED
+
+a6_splash,83,86,4	script	Step#spl0	HIDDEN_NPC,{
+	.@k = atoi(replacestr(strnpcinfo(2), "spl", ""));
+	if (checkquest(99010) != 1)
+		end;
+	if (A6Cow & 8 << .@k) {
+		mes "^777777A step. It's " + .How$[.@k] + ", and it isn't resting on anything.^000000";
+		close;
+	}
+	mes "^777777This is where a step should go, " + .How$[.@k] + ". (You need ^0000FF" + $@StepTimber + " " +
+		getitemname(60788) + "^777777 and ^0000FF" + $@StepCinders + " " + getitemname(60789) + "^777777, and you " +
+		"have " + F_Have(60788) + " and " + F_Have(60789) + ".)^000000";
+	if (F_Have(60788) < $@StepTimber || F_Have(60789) < $@StepCinders)
+		close;
+	next;
+	if (select("Hang a step here:Not yet") == 2)
+		close;
+	F_Take(60788, $@StepTimber);
+	F_Take(60789, $@StepCinders);
+	A6Cow |= 8 << .@k;
+	cloakoffnpcself "Stair#spl" + .@k;
+	callfunc "F_SplashMarks";
+	questinfo_refresh;
+	mes "^777777You use the cinders to weld the pieces together, lift the step, and ^0000FFlet go^777777. It stays. " +
+		"You push down on it with both hands, and it still does.^000000";
+	mes "^777777(" + callfunc("F_BitCount", A6Cow & 56) + " of 3 steps." + (A6Cow == 63 ? " Go back to the cow." : "") +
+		")^000000";
+	close;
+
+OnInit:
+	setarray .How$, "as high as your knee", "as high as your hat", "as high as you can throw it";
+	end;
+}
+a6_splash,108,91,4	duplicate(Step#spl0)	Step#spl1	HIDDEN_NPC
+a6_splash,77,104,4	duplicate(Step#spl0)	Step#spl2	HIDDEN_NPC
+
+a6_splash,84,87,4	script	Stair#spl0	4_WOODPILE,{
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a6_splash,107,92,4	duplicate(Stair#spl0)	Stair#spl1	4_WOODPILE
+a6_splash,78,105,4	duplicate(Stair#spl0)	Stair#spl2	4_WOODPILE
+
+// She lives next to Liv now, for whoever got her down (OnPCLoadMapEvent in tarry.txt).
+a6_tarry,92,177,6	script	The Cow#a6	4_WHITE_COW,{
+	mes "^777777Somebody has hung a paper lantern around her neck. She's eating the string.^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+// For whoever has put the last ten seconds in order: on Selvage's pier (F_SelvageGrows, loose_roots.txt).
+a6_camp,136,91,4	script	Hen#gr	4_HEN,{
+	mes "^777777A hen. She wasn't here yesterday, and nobody saw her come. There's a piece of string around one of " +
+		"her legs, with six knots in it.^000000";
+	if (rand(3) == 0)
+		mes "^777777She has laid an egg. It's warm. A moment later, she has laid it again.^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}

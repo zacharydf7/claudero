@@ -1134,6 +1134,12 @@ The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the a
 | Shusher | Tarry | Garment | Damage taken from Shadow attacks -15%; Damage taken from Neutral attacks -8% |
 | Upright | Tarry | Shield | Damage taken from Formless monsters -10%; Max HP +5% |
 | The Grand Finale | Tarry | Accessory | All stats +8; After Skill Delay -6% |
+| Burr | The Splash | Garment | Damage taken from Earth attacks -15%; Damage taken from Small monsters -8% |
+| Stray Spark | The Splash | Armor | Max HP +6%; Damage taken from Fire attacks -15%; INT +5 |
+| Clodhopper | The Splash | Shield | Damage taken from Plant monsters -10%; Damage taken from ranged attacks -4% |
+| Haymaker | The Splash | Weapon | ATK +15; MATK +15; Physical and magic damage +3% |
+| Barnstormer | The Splash | Footgear | Max HP +5%; STR +8; INT +8 |
+| Aftershock | The Splash | Armor | Max HP +10%; Damage taken from Earth attacks -25%; When you're hit, a 5% chance that you deal 10% more damage for 8 seconds |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -1209,6 +1215,7 @@ cards and the bonus.
 | Second Helpings | The Gnawed Heart | Nibbler, Swallow, Aftertaste | Max HP +6%; ATK and MATK +4% |
 | Not Going Anywhere | The Standing Sea | Whitecap, White Horse, All Hands | Max HP +6%; Physical and magic damage +3% |
 | Festival Night | Tarry | Minutemoth, Fairing, Lampion | All stats +4; Physical and magic damage +3% |
+| Harvest Home | The Splash | Burr, Clodhopper, Haymaker | Max HP +8%; Physical and magic damage +3% |
 
 ## Gloamhaven Manor (#269)
 

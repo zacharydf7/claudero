@@ -4,7 +4,8 @@
 //= - Stopped (SC_STOPPED, src/map/stopped.hpp): what hits a stopped creature piles up and lands at once when it goes
 //=   on. F_StopAround stops the monsters around a point, and F_StopPlayer a player. On a map with the standstill
 //=   mapflag, a player who stands still stops what's around them.
-//= - What the creatures of the region do (StillWork), one at a time for each player, and always a moment after it shows.
+//= - What the creatures of the region do (StillWork), one at a time for each player, and always a moment after it
+//=   shows.
 //= - Early (EarlyElites, F_StillKill), the region's elites, which nothing stops. When one falls, everything near it
 //=   stops.
 //= - Slack Water (90608), the quest that opens the region, from Quaymaster Halvard on Selvage's quay. A6Still is 1 once
@@ -43,7 +44,7 @@ function	script	F_StopPlayer	{
 //===== Early elites =========================================
 -	script	EarlyElites	-1,{
 OnInit:
-	setarray $@StillMaps$, "a6_sea", "a6_tarry";
+	setarray $@StillMaps$, "a6_sea", "a6_tarry", "a6_splash";
 	$@EarlyReach = 9;
 	$@EarlyStop = 5000;
 	initnpctimer;
@@ -70,7 +71,8 @@ OnTimer2000:
 }
 
 // F_StillKill (a kill hook, killhook.txt): an Early elite stops what's around it, Slack Water counts what its own pile
-// has killed, and in Tarry a kill can give a Spare Second (tarry.txt).
+// has killed, in Tarry a kill can give a Spare Second (tarry.txt), and in the Splash it can burst or count for the
+// story (splash.txt).
 function	script	F_StillKill	{
 	.@map$ = strcharinfo(3);
 	if (inarray($@StillMaps$, .@map$) < 0)
@@ -82,6 +84,8 @@ function	script	F_StillKill	{
 	if (.@map$ == "a6_tarry")
 		callfunc "F_SpareDrop", getarg(0);
 	getunitdata killedgid, .@mob;
+	if (.@map$ == "a6_splash")
+		callfunc "F_SplashKill", getarg(0), getarg(1), getarg(2), getarg(4), getarg(5), .@mob[UMOB_ECHOED];
 	if (.@mob[UMOB_STOPPED] != 2)
 		return;
 	for (.@i = 0; .@i < getarg(5); .@i++) {
@@ -129,6 +133,10 @@ function	script	F_SlackDone	{
 //   somebody, so has its whole watch.
 // - Tarry: a Fairing jumps onto the spot it marks, a Lampion makes everything within .Glow cells of it faster, a
 //   Shusher stops a player it can still see, and an Upright comes down on all its keys at once, .Chord cells around.
+// - The Splash, where all of it lands twice (F_Again, splash.txt): a Clodhopper throws a piece of the field at the spot
+//   it marks, a Haymaker's pitchfork comes down there and sticks for .StuckFor seconds, without his lid (his
+//   DamageTaken in mob_db.yml, and .Down without it), and a Barnstormer swings around itself, .Barn cells wide. .Burrs
+//   Burrs on one player slow them.
 // Each of $@StillMaps$ has .Slots slots of its own, in its order, each with three markers, #ss<slot>_0 to 2. .Gid is 0
 // for a free one.
 -	script	StillWork	-1,{
@@ -142,12 +150,21 @@ OnInit:
 	.Trampled = 20;
 	.Hauled = 10;
 	.StopFor = 2000;
-	setarray .Does, 31867, 31868, 31869, 31873, 31874, 31875, 31876;
+	setarray .Does, 31867, 31868, 31869, 31873, 31874, 31875, 31876, 31880, 31881, 31882;
+	setarray .Holds, 31868, 31876, 31881, 31882;	// those that stand still for it
 	.Landed = 20;
 	.Glow = 7;
 	.Faster = 8000;
 	.Chord = 4;
 	.Struck = 30;
+	.Clod = 2;
+	.Thrown = 20;
+	.Pitched = 25;
+	.StuckFor = 3;
+	.Down = 150;
+	.Barn = 4;
+	.Swung = 35;
+	.Burrs = 5;
 	initnpctimer;
 	end;
 
@@ -194,6 +211,9 @@ S_Near:
 			.@watch |= .@after;
 			if (!.@mob[UMOB_TARGETID])
 				.@idle[.@idles++] = .@gids[.@i];
+		} else if (.@mob[UMOB_MOBID] == 31878) {
+			if (.@after && distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) < 2)
+				.@burrs++;
 		} else if (.@after && inarray(.Does, .@mob[UMOB_MOBID]) >= 0 && inarray(.Gid, .@gids[.@i]) < 0)
 			.@can[.@cans++] = .@gids[.@i];
 	}
@@ -202,6 +222,14 @@ S_Near:
 	if (.@stopped) {
 		attachrid .@aid;
 		callfunc "F_SlackStops", .@stopped;
+		detachrid;
+	}
+	if (.@burrs >= .Burrs) {
+		attachrid .@aid;
+		sc_start SC_SLOWDOWN, 1500, 60, 10000, SCSTART_NOAVOID;
+		if (@burrs < getarg(1))
+			dispbottom .@burrs + " Burrs have hold of you, and every one of them pulls. Shake some off!", 0xFFAA66;
+		@burrs = getarg(1) + 10;
 		detachrid;
 	}
 	if (.@cans && getarg(1) >= getd(".Rest" + .@aid)) {
@@ -243,17 +271,23 @@ S_Start:
 		.Y[.@s] = .@end % 1000;
 		callfunc "F_BossHold", getarg(0);
 		break;
+	case 31881:
+		callfunc "F_BossHold", getarg(0);
+		unittalk getarg(0), "Haymaker : (The pitchfork goes up. The lid stays where it is.)";
 	case 31869:
 	case 31873:
 	case 31875:
+	case 31880:
 		movenpc .@mark$ + 0, getarg(1), getarg(2);
 		specialeffect EF_LOCKON, AREA, .@mark$ + 0;
 		if (.@mob[UMOB_MOBID] == 31875)
 			unittalk getarg(0), "Shusher : Shhh...";
 		break;
 	case 31876:
+	case 31882:
 		callfunc "F_BossHold", getarg(0);
-		unittalk getarg(0), "Upright : (It goes quiet. Every key is up.)";
+		unittalk getarg(0), .@mob[UMOB_MOBID] == 31876 ? "Upright : (It goes quiet. Every key is up.)" :
+			"Barnstormer : (It swings back, all the way. It takes a while.)";
 	case 31874:
 		movenpc .@mark$ + 0, .@mob[UMOB_X], .@mob[UMOB_Y];
 		specialeffect .@mob[UMOB_MOBID] == 31874 ? EF_TORCH : EF_LOCKON, AREA, .@mark$ + 0;
@@ -268,11 +302,17 @@ S_Do:
 	.@s = getarg(0);
 	.@gid = .Gid[.@s];
 	.Gid[.@s] = 0;
+	.@stuck = .Stuck[.@s];
+	.Stuck[.@s] = 0;
 	if (!unitexists(.@gid))
 		return;
 	getunitdata .@gid, .@mob;
-	if (.@mob[UMOB_MOBID] == 31868 || .@mob[UMOB_MOBID] == 31876)
+	if (inarray(.Holds, .@mob[UMOB_MOBID]) >= 0)
 		setunitdata .@gid, UMOB_MODE, getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE);
+	if (.@stuck) {
+		setunitdata .@gid, UMOB_DAMAGETAKEN, .@stuck;
+		return;
+	}
 	if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_STOPPED])
 		return;
 	switch (.@mob[UMOB_MOBID]) {
@@ -323,7 +363,33 @@ S_Do:
 		specialeffect EF_CRASHEARTH, AREA, "#ss" + .@s + "_0";
 		callfunc "F_Burst", getarg(1), .@mob[UMOB_X], .@mob[UMOB_Y], .Chord, .Struck,
 			"An Upright comes down on all its keys at once. When it goes quiet, get away from it!";
+		return;
+	case 31880:
+		callsub S_Twice, .@s, .X[.@s], .Y[.@s], .Clod, .Thrown,
+			"A Clodhopper's clod lands on you. Step off the spot it marks, and stay off it: it lands twice!";
+		return;
+	case 31881:
+		callsub S_Twice, .@s, .X[.@s], .Y[.@s], 1, .Pitched,
+			"A Haymaker's pitchfork comes down on you. Step off the spot it marks, and stay off it: it lands twice!";
+		callfunc "F_BossHold", .@gid;
+		setunitdata .@gid, UMOB_DAMAGETAKEN, .Down;
+		unittalk .@gid, "Haymaker : (It's stuck. He puts down the lid, and pulls with both hands.)";
+		.Gid[.@s] = .@gid;
+		.Stuck[.@s] = .@mob[UMOB_DAMAGETAKEN];
+		.Due[.@s] = gettimetick(2) + .StuckFor;
+		.Busy[.@s / .Slots]++;
+		return;
+	case 31882:
+		callsub S_Twice, .@s, .@mob[UMOB_X], .@mob[UMOB_Y], .Barn, .Swung,
+			"A Barnstormer's swing catches you. When it swings back, get away, and stay away: it lands twice!";
 	}
+	return;
+
+// S_Twice <slot>, <x>, <y>, <cells>, <percent>, <text>: it lands there now, and again after the Splash's echo.
+S_Twice:
+	specialeffect EF_CRASHEARTH, AREA, "#ss" + getarg(0) + "_0";
+	callfunc "F_Burst", "a6_splash", getarg(1), getarg(2), getarg(3), getarg(4), getarg(5);
+	callfunc "F_Again", getarg(1), getarg(2), getarg(3), getarg(4), getarg(5);
 	return;
 
 // S_Haul <account ID>, <map>, <x>, <y>: a Flotsam at that point pulls the player in, if they're still in reach.
