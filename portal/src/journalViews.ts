@@ -130,15 +130,17 @@ setInterval(tick, 1000);`;
 export const REGION_NAMES = ["", "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie", "Emberfall",
   "Glassfall", "Tidefall", "Soulfall", "Skyfall", "The Forge's Heart", "The Unmade"];
 
-export const JOURNAL_TABS = ["bestiary", "stars", "album", "almanac"] as const;
+export const JOURNAL_TABS = ["bestiary", "stars", "album", "almanac", "root"] as const;
 export type JournalTab = (typeof JOURNAL_TABS)[number];
+/** The tabs that a feature's quest opens. */
+export type FeatureTab = Extract<JournalTab, "almanac" | "root">;
 
 /** What the Journal page shows: its tab, and the act it's narrowed to (0 for monsters outside the acts, or the
  * Christmas set), if any. */
 export interface JournalView {
   tab: JournalTab;
-  /** Whether the account's garden is open (#242), which shows the Almanac's tab. */
-  gardenOpen: boolean;
+  /** The tabs of features the account has opened: the garden's Almanac (#242) and the World Root's. */
+  open: FeatureTab[];
   act: number | null;
   /** On the Bestiary tab: the act area (its map) the monsters are narrowed to, or for act 0 the elsewhereGroups
    * group (its key), if any. */
@@ -1206,14 +1208,15 @@ function albumTab(album: AlbumView, database: Database, view: JournalView) {
 }
 
 /** The Journal around one tab's `body`: the account's hunting streaks as of its characters' last saves, and the tabs,
- * with the Almanac's (almanacTab in gardenViews.ts) once `gardenOpen`. */
+ * with those of the features in `open` (almanacTab in gardenViews.ts, rootTab in rootViews.ts). */
 export function journalFrame(journal: JournalData, database: Database, record: JournalRecord, streaks: Streak[],
-  shown: { tab: JournalTab; gardenOpen: boolean }, nowSeconds: number, body: unknown) {
+  shown: { tab: JournalTab; open: FeatureTab[] }, nowSeconds: number, body: unknown) {
   const tab = (name: JournalTab, label: string) => html`<a href="/journal?tab=${name}"${shown.tab === name
     ? raw(' class="here" aria-current="page"') : ""}>${label}</a>`;
   return html`<style>${raw(JOURNAL_STYLE)}</style>
     <nav class="tabs" aria-label="Journal">${tab("bestiary", "Bestiary")}${tab("stars", "Map Stars")}${
-      tab("album", "Album")}${shown.gardenOpen ? tab("almanac", "Almanac") : ""}</nav>
+      tab("album", "Album")}${shown.open.includes("almanac") ? tab("almanac", "Almanac") : ""}${
+      shown.open.includes("root") ? tab("root", "World Root") : ""}</nav>
     ${body}
     ${streaksCard(journal.stars, streaks, record, database, nowSeconds)}
     <script>${raw(COUNTDOWN_SCRIPT)}</script>`;

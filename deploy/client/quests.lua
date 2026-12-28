@@ -2498,6 +2498,13 @@ QuestInfoList[99006] = {
 	},
 	Summary = "The Gnawed Heart"
 }
+QuestInfoList[99007] = {
+	Title = "Which Way Is Down",
+	Description = {
+		"The tip of a root came up through the floor in Selvage and went back down. Follow it down for three floors, for Wellsinker Dagny. Whatever dies within 7 cells of the tip feeds it, and once it has had enough it grows on, so go with it. Your party has three lanterns, and a death puts one out. If all three go out, start again. After the third floor, go back to Dagny."
+	},
+	Summary = "The World Root"
+}
 QuestInfoList[99005] = {
 	Title = "Wanted: Elites",
 	Description = {

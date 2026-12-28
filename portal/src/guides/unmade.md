@@ -19,6 +19,8 @@ once you've been. Here's what's only in Selvage:
 - **The camp's cook** makes two dishes for fighting out here. The [camp guide](/guide/camp) has them.
 - **Torhild** opens the Unmade's [Memory Rift](/guide/rifts), and [the Fall of Glast Heim](/wiki/glast) and
   [the Tomb of Remorse](/wiki/tomb), two Memory Instances for one player or more. She's in the west.
+- **Wellsinker Dagny** sits by a hole in the southwest. A root came up through it, and once you've finished Outward she'll
+  ask you to follow it down.
 - **Whatever came out of your egg,** once you've finished Something in Here. It gives your account 15 Handfuls of Gravel
   a day.
 
@@ -215,7 +217,8 @@ It always drops a Chipped Tooth, which is for the Hatter and for the stall in Se
    get arms.
 7. **Picky Eater** (a very thin Nibbler in the northwest of the Gnawed Heart, once you've finished The Eraser): find out
    what it likes.
-8. **Wanted: Elites** (Selvage's Bounty Board).
+8. **Which Way Is Down** (Wellsinker Dagny in Selvage, once you've finished Outward): three floors down, with a root.
+9. **Wanted: Elites** (Selvage's Bounty Board).
 
 The walkthroughs of [Selvage and the Loose Roots](/wiki/unmade), [the Two Vales](/wiki/vales), [the Raising
 Ground](/wiki/ground), [First Drafts](/wiki/drafts) and [the Gnawed Heart](/wiki/gnawed) take you through all of them. [The Fall of Glast

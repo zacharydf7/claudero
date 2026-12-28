@@ -51782,6 +51782,12 @@
    ]
   },
   {
+   "id": 61738,
+   "name": "Taproot Lantern",
+   "kind": "unique",
+   "tier": 7
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

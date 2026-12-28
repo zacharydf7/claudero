@@ -6230,6 +6230,24 @@ if (gettimetick(2) >= @duel)
 @duel = gettimetick(2) + 5;
 bonus_script "{ bonus bAtkRate,15; bonus bMatkRate,15; bonus bDelayrate,-15; bonus2 bSubRace,RC_All,20; }", 5, 1|8|1024, 1;''',
         jobs='all', exclusive=True),
+    # The World Root's Other End (npc/custom/world_root.txt).
+    Unique(61738, 'Taproot Lantern', 2611, 200, [], 'Set it down for long enough, and it takes.', [
+        ('All stats +13, ATK +13%, MATK +13%', 'bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;'),
+        ('While you stay within 8 cells of one spot, every 12th kill brings up a root at your feet. It stuns up to 12 monsters '
+         'within 5 cells for 2 seconds, but not bosses, and gives you ATK and MATK +20% for 6 seconds', None),
+    ], step='every 9th', kill='''getmapxy(.@tap$, .@tx, .@ty);
+if (@tapmap$ != .@tap$ || distance(.@tx, .@ty, @tapx, @tapy) > 8) {
+	@tapmap$ = .@tap$;
+	@tapx = .@tx;
+	@tapy = .@ty;
+	@n61738 = 0;
+}
+''' + every(61738, 12, 9, '''.@n = callfunc("F_UniqueFoes", .@tx, .@ty, 5, 12, 1, .@gid);
+for (.@i = 0; .@i < .@n; .@i++)
+	sc_start SC_STUN, 2000, 1, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .@gid[.@i];
+specialeffect2 EF_EARTHHIT;
+showscript "It took!", getcharid(3), SELF;
+bonus_script "{ bonus bAtkRate,20; bonus bMatkRate,20; }", 6, 1|8|1024, 1;'''), exclusive=True, look=2976),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

@@ -4,7 +4,7 @@
 import { html, raw } from "hono/html";
 import { optionText } from "./accountViews.ts";
 import { UNIQUE_RANKS } from "./calc/status.ts";
-import { canRank, type OwnedCopy, spareKey } from "./crafting.ts";
+import { canKnot, canRank, knotKey, type OwnedCopy, spareKey } from "./crafting.ts";
 import { DATABASE_RESULTS, descriptionLine, itemIcon, itemLink, option } from "./databaseViews.ts";
 import type { Database, DbItem } from "./database.ts";
 import type { AccountCharacter } from "./store.ts";
@@ -36,13 +36,14 @@ function shadowSets(sets: (ShadowSet & { pieces: DbItem[] })[], account: Uniques
 }
 
 /** What a signed-in account's Uniques page adds: its Marks, the synergies it has found, an item's rank by ID, the character
- * the game raises ranks with, and every unique and set piece the account has. */
+ * the game raises ranks with and its Deepwood Knots, and every unique and set piece the account has. */
 export interface UniquesAccount {
   marks: number;
   synergies: Synergy[];
   rank: (id: number) => number;
   characters: AccountCharacter[];
   character: AccountCharacter | null;
+  knots: number;
   copies: OwnedCopy[];
 }
 
@@ -60,11 +61,12 @@ const copyBonuses = (db: Database, { stack, unique }: OwnedCopy) => {
 const copiesLink = (character: AccountCharacter, unique: number) =>
   `/uniques/rank?char=${character.charId}&item=${unique}`;
 
-/** The uniques and set pieces an account owns, each once, from A to Z. */
-function ownedItems(db: Database, copies: OwnedCopy[]) {
+/** The uniques and set pieces an account owns, each once, from A to Z, with its `knots` Deepwood Knots counted in. */
+function ownedItems(db: Database, copies: OwnedCopy[], knots: number) {
   const owned = Map.groupBy(copies, ({ unique }) => unique);
   return [...owned].map(([id, of]) => ({ id, item: db.item.get(id), rank: of[0].rank - 1, dust: of[0].dust,
-    copies: of.reduce((sum, copy) => sum + copy.count, 0), ready: of.some(canRank) }))
+    copies: of.reduce((sum, copy) => sum + copy.count, 0), spare: of.some(canRank),
+    ready: of.some(canRank) || canKnot(of[0]) && knots >= of[0].knots }))
     .sort((a, b) => (a.item?.name ?? "").localeCompare(b.item?.name ?? "", "en-US"));
 }
 
@@ -73,29 +75,31 @@ const UNUSABLE = "A copy has to be identified, and one that's worn, marked as a 
   + "rented is never used up.";
 
 /** What the account owns, with how many copies of each: the ones with a copy to use up, then the rest, folded. */
-function rankCard(db: Database, { characters, character, copies }: UniquesAccount) {
-  const owned = ownedItems(db, copies);
+function rankCard(db: Database, { characters, character, copies, knots }: UniquesAccount) {
+  const owned = ownedItems(db, copies, knots);
   const table = (items: typeof owned) => html`<table class="data">
     <thead><tr><th></th><th>Item</th><th>Copies</th><th>Next rank</th><th></th></tr></thead>
-    <tbody>${items.map(({ id, item, rank, dust, copies: n, ready }) => html`<tr>
+    <tbody>${items.map(({ id, item, rank, dust, copies: n, spare, ready }) => html`<tr>
       <td class="pic">${item ? itemIcon(item) : ""}</td>
       <td><strong>${item ? itemLink(item) : `Item ${id}`}</strong>${rankBadge(rank)}</td>
       <td>${count(n)}</td>
       <td>${rank < UNIQUE_RANKS.most ? `Rank ${rank + 1}, ${count(dust)} Shard Dust` : "At its highest rank"}</td>
-      <td><a href="${copiesLink(character!, id)}">${ready ? "Pick a copy" : "See copies"}</a></td></tr>`)}</tbody>
+      <td><a href="${copiesLink(character!, id)}">${spare ? "Pick a copy" : ready ? "Use knots" : "See copies"}</a></td>
+      </tr>`)}</tbody>
     </table>`;
   const [ready, rest] = [owned.filter((item) => item.ready), owned.filter((item) => !item.ready)];
   return html`<div class="card" id="ranks"><h2>Rank up your uniques and sets</h2>
     <p>Every unique and set piece has a rank for your whole account, from 0 to ${UNIQUE_RANKS.most}. A spare copy and
       some Shard Dust raise it by one. Each rank raises the item's own bonuses on any copy your characters wear:
-      by ${UNIQUE_RANKS.bonus}% on uniques and shadow gear, and by ${UNIQUE_RANKS.set}% on other set pieces. The
+      by ${UNIQUE_RANKS.bonus}% on uniques and shadow gear, and by ${UNIQUE_RANKS.set}% on other set pieces.
+      ${knots ? `For a unique, Deepwood Knots can take the copy's place, and you have ${count(knots)}.` : ""} The
       <a href="/guide/loot">Loot guide</a> has the details. Pick the character to do it with: the game raises
       the rank within seconds while they're online, or when they next log in.</p>
     ${characters.length ? html`<nav class="journal-filters" aria-label="Character">${characters.map((ch) =>
       html`<a href="${`/uniques?char=${ch.charId}#ranks`}"${ch.charId === character?.charId
         ? raw(' class="here" aria-current="page"') : ""}>${ch.name}</a>`)}</nav>` : ""}
     ${!character ? html`<p class="muted">Make a character in the game first.</p>`
-      : ready.length ? html`<h3>You have a spare for these</h3>${table(ready)}`
+      : ready.length ? html`<h3>You have a spare or enough knots for these</h3>${table(ready)}`
       : html`<p class="muted">You have no copy that can raise a rank now. ${UNUSABLE} Items at rank ${
         UNIQUE_RANKS.most} can't go any higher.</p>`}
     ${rest.length ? html`<details><summary>${count(rest.length)} you can't rank up now</summary>${
@@ -119,8 +123,8 @@ function synergyCard(db: Database, found: Synergy[]) {
 }
 
 /** The page with every copy of a unique or set piece the account has, to pick the one to use up for its next rank.
- * `copies` are its copies, at least one. */
-export function uniqueCopiesPage(db: Database, character: AccountCharacter, copies: OwnedCopy[]) {
+ * `copies` are its copies, at least one, and `knots` the Deepwood Knots `character` can spend. */
+export function uniqueCopiesPage(db: Database, character: AccountCharacter, copies: OwnedCopy[], knots: number) {
   const [{ unique, rank, dust, bonus }] = copies;
   const item = db.item.get(unique);
   return html`<div class="card"><h2>Your copies of ${item?.name ?? `item ${unique}`}</h2>
@@ -129,6 +133,9 @@ export function uniqueCopiesPage(db: Database, character: AccountCharacter, copi
       : `It's at rank ${rank - 1}. Rank ${rank} uses up one copy and ${count(dust)} Shard Dust, and brings its rank bonus `
         + `to ${bonus}% on every copy your characters wear.${
           copies.some(canRank) ? "" : ` None of these can raise it. ${UNUSABLE}`}`}</p>
+    ${knots && canKnot(copies[0]) ? html`<p>Or it takes ${count(copies[0].knots)} Deepwood Knots in the copy's place, and
+      you have ${count(knots)}.${knots >= copies[0].knots ? html` <a href="${`/uniques/rank?char=${character.charId}&spare=${
+        encodeURIComponent(knotKey(copies[0]))}`}">Use knots</a>` : ""}</p>` : ""}
     <table class="data"><thead><tr><th>Its own bonuses</th><th>Where</th><th></th></tr></thead>
     <tbody>${copies.map((copy) => html`<tr>
       <td>${!copy.stack.identified ? html`<span class="muted">Unknown</span>` : copyBonuses(db, copy).length
@@ -140,20 +147,23 @@ export function uniqueCopiesPage(db: Database, character: AccountCharacter, copi
     <p><a href="${`/uniques?char=${character.charId}#ranks`}">Back to the uniques</a></p></div>`;
 }
 
-/** The page that asks before a spare is used up for a rank. `dust` is the Shard Dust `character` can spend. */
-export function uniqueRankPage(db: Database, character: AccountCharacter, spare: OwnedCopy, dust: number) {
-  const bonuses = copyBonuses(db, spare);
+/** The page that asks before a spare, or Deepwood Knots in its place if `byKnots`, are used up for a rank. `dust` is the
+ * Shard Dust `character` can spend. */
+export function uniqueRankPage(db: Database, character: AccountCharacter, spare: OwnedCopy, byKnots: boolean,
+  dust: number) {
+  const bonuses = byKnots ? [] : copyBonuses(db, spare);
   const item = db.item.get(spare.unique);
   return html`<div class="card"><h2>Raise the ${item?.name ?? `item ${spare.unique}`} to rank ${spare.rank}?</h2>
-    <p>This uses up the spare copy from ${spare.places[0]} for good. It also costs ${count(spare.dust)} Shard Dust, and you
-      have ${count(dust)}. That brings its rank bonus to ${spare.bonus}% on every copy your characters wear.
+    <p>This uses up ${byKnots ? `${count(spare.knots)} Deepwood Knots` : `the spare copy from ${spare.places[0]}`} for good.
+      It also costs ${count(spare.dust)} Shard Dust, and you have ${count(dust)}. That brings its
+      rank bonus to ${spare.bonus}% on every copy your characters wear.
       The game does it within seconds while ${character.name} is online, or when ${character.name} next logs in.</p>
     ${bonuses.length ? html`<p>Its bonuses: ${bonuses.join(", ")}</p>` : ""}
     ${dust < spare.dust ? html`<p class="muted">You need ${count(spare.dust - dust)} more Shard Dust.</p>`
       : html`<form method="post" action="/uniques/rank" class="actions">
         <input type="hidden" name="char" value="${character.charId}">
-        <input type="hidden" name="spare" value="${spareKey(spare)}">
-        <button type="submit">Use it up</button></form>`}
+        <input type="hidden" name="spare" value="${byKnots ? knotKey(spare) : spareKey(spare)}">
+        <button type="submit">Use ${byKnots ? "them" : "it"} up</button></form>`}
     <p><a href="${copiesLink(character, spare.unique)}">Back to your copies</a></p></div>`;
 }
 

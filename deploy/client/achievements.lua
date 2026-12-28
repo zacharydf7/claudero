@@ -172,3 +172,17 @@ achievement_tbl[290011] = {
 	reward = { title = 1110 },
 	score = 20
 }
+achievement_tbl[290012] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Still Going",
+	content = {
+		summary = "Get past floor 75 of the World Root.",
+		details = "Beat the Other End on floor 75 of the World Root, below Selvage."
+	},
+	resource = { [1] = { text = "Get past floor 75 of the World Root" } },
+	reward = { title = 1111 },
+	score = 20
+}

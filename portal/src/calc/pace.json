@@ -19,7 +19,8 @@
     "hours": 30
    }
   ],
-  "wayTier": 1
+  "wayTier": 1,
+  "otherEndMinutes": 15
  },
  "chase": [
   {
@@ -5430,6 +5431,14 @@
    "median": 8.46,
    "p90": 27.55,
    "sure": 14.5
+  },
+  {
+   "item": 61738,
+   "name": "Taproot Lantern",
+   "kind": "exclusive",
+   "source": "The Other End (L99), 8.00% a kill, once a run",
+   "median": 2.25,
+   "p90": 7
   },
   {
    "item": 66001,

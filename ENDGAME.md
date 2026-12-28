@@ -460,22 +460,25 @@ A boss arena instance (a few arena maps from the rifts or WoE castles), opened w
 
 ### The World Root (the endless descent)
 
-The roots of the world tree under the Hall of the Slain, fitting Act 5's Norse climb: a dive downward that never
-ends.
+Built with #276 (npc/custom/world_root.txt), on maps of its own. A root is still growing down past every land, and a
+fourth class who has finished Outward goes down with it from Selvage.
 
-- **Floors.** Each floor is a small map drawn from a pool (official instance maps such as the Endless Tower's and
-  Thanatos Tower's floors are in the client already), with an objective and a monster family. Every fifth floor is a
-  boss, and every 25th a guardian.
-- **It tests strength, not speed.** No timer. A party shares three lanterns, and each death puts one out. When they're
-  all out, the run ends, and the descent keeps the deepest checkpoint reached. That ends tanking forever without
-  turning the mode into a race.
-- **Checkpoints.** Every 10 floors is a checkpoint, and a run can start from any checkpoint reached. The brief's
-  "resume without completing every previous floor".
-- **Pomanders.** In-run items that drop only inside, such as reveal the floor, a shield for one floor or double drops
-  for one floor. They're borrowed from Final Fantasy XIV's deep dungeons and make runs feel different.
-- **Rewards.** First-time depth milestones give Codex awakening materials, Honors and titles. Repeat floors drop
-  loot that grows with depth.
-- **Records.** Depth by class and party size, on the portal.
+- **Floors.** A floor is a stretch of cave with the root's tip in it. What dies within 7 cells of the tip feeds it, and
+  once it's had enough it grows around the next bend, three to a floor. Where to fight is the question. Every fifth
+  floor is a boss from the lands above that the fed root grabs, and every 25th is the Other End, a gardener whose own
+  root grabs the players.
+- **Grounds.** Ten floors each, with one thing that happens there: a knock from below, jars, or a ceiling that washes
+  everything to the tip. From floor 31 on there are two at once, and from 61 all three. A later region adds its ground.
+- **It tests strength, not speed.** No timer. A party shares three lanterns, each death puts one out, and the last one
+  ends the run. That ends tanking forever without turning the mode into a race.
+- **Checkpoints.** A landing after every boss. Every second one is where the account can start from then on, and at the
+  others a player can hang one of the run's lit lanterns to make it one, and go on with one fewer.
+- **Windfalls.** The Pomanders: six things that only work down there, three at most to a player.
+- **Rewards.** Every boss's chest has Deepwood Knots, which take a spare copy's place when a unique's rank goes up. The
+  first time at floors 10, 25, 50 and 75 pays a costume, two Honors and a title.
+- **Strength.** Floor 1 is level 200 and every two floors add one, on the Waystones' curve and at their EXP. After floor
+  100, where the curve ends, HP and attack go on.
+- **Records.** Each character's deepest floor by party size, in the site's Journal once its quest is done.
 
 ### The Proving Hall (the crucible)
 
@@ -702,7 +705,8 @@ their value, and progress should belong to the item's identity rather than one c
   (npc/custom/collections.txt). A rank takes a spare copy and 20 Shard Dust for each of the unique's tier and rank, and
   adds 2% to its own bonuses in pc_refine_scale. It works the same for rolled and fixed uniques, so the rank effects
   above and the Reliquary are left for later.
-- **Paid by the World Root.** Rank 5 needs World Root milestone materials, which gives the descent a lasting purpose.
+- **Paid by the World Root (built).** Its Deepwood Knots take the spare copy's place, 3 for each of a unique's tier and
+  rank. Copies still work for every rank: needing the World Root for the fifth would have taken that away.
 
 ### Ancient uniques
 
@@ -950,7 +954,7 @@ Every run should pay EXP, materials and Waystones, and nothing should need a sec
 
 ### Phase 3: depth and items
 
-- The World Root with checkpoints, lanterns and Pomanders.
+- The World Root with checkpoints, lanterns and Pomanders (built with #276).
 - The Codex and Reliquary.
 - Album duplicate ranks (built early, #60).
 - Ancient uniques.

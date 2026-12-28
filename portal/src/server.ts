@@ -15,6 +15,7 @@ import { loadBonuses } from "./bonuses.ts";
 import { loadBuildGuides } from "./buildGuides.ts";
 import { loadCrafting } from "./crafting.ts";
 import { loadGarden } from "./garden.ts";
+import { loadRoot } from "./root.ts";
 import { loadJournal } from "./journal.ts";
 import { loadLooks } from "./looks.ts";
 import { loadAtlas } from "./atlas.ts";
@@ -58,6 +59,7 @@ const app = createApp({
   paragon: loadParagon(),
   journal,
   garden,
+  root: loadRoot(),
   acts: loadActs(),
   events: loadEvents(),
   obtainable,

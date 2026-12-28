@@ -14,9 +14,9 @@ The camps (a1_camp to a6_camp), the Market Square (market), Gloamhaven Manor (a1
 Greenwood Road (a1_fild01) to the Hall of the Slain (a5_dun04), Emberfall (a1_ember01 to a1_ember03), the Glassfall
 (a2_glass01, a2_glass02 and a2_sealed), the Tidefall (a3_tide01, a3_tide02 and a3_shrine), Soulfall (a4_soul01 to
 a4_crypt02), Skyfall (a5_isles, a5_coil, a5_rime, a5_vault01 and a5_vault02), the Forge's Heart (a5_works, a5_beds and
-a5_heart), the Unmade (a6_roots, a6_vale1, a6_vale2, a6_ground, a6_draft and a6_gnawed) and the acts' instances (a1_deep
-to a5_deep) are maps of our own, built from official tiles and models. Their textures and changed models are in the
-hubs, market, manor, fields, act1dun, act2 to act5dun, ember, glass, tide, soul, sky, forge, unmade and deep folders of
+a5_heart), the Unmade (a6_roots, a6_vale1, a6_vale2, a6_ground, a6_draft and a6_gnawed), the World Root (root_wood, root_sand,
+root_sea and root_end) and the acts' instances (a1_deep to a5_deep) are maps of our own, built from official tiles and models. Their textures and changed models are in the
+hubs, market, manor, fields, act1dun, act2 to act5dun, ember, glass, tide, soul, sky, forge, unmade, root and deep folders of
 texture/ and model/. All but the manor take only their music, unless they have a track, and their sky, unless SKIES
 gives them another, from the map they're listed as a copy of.
 The minimaps of the official 1@gl_prq and 1@spa2, which the client has none for, are drawn from their grounds' textures.
@@ -437,6 +437,15 @@ CLONES += [
 
 # The Unmade's Memory Rift, last for the same reason.
 CLONES += rift_clones(9)
+
+# The World Root (npc/custom/world_root.txt, #276): its three grounds, and the garden at the Other End of the hole. The
+# music stands in for tracks of their own. Last for the same reason.
+CLONES += [
+    ("root_wood", "jor_root1", "The World Root: Under the Greenwood", 156),
+    ("root_sand", "jor_root1", "The World Root: Under the Sands", 156),
+    ("root_sea", "jor_root1", "The World Root: Under the Sea", 156),
+    ("root_end", "jor_root1", "The World Root: The Other End", 121),
+]
 
 # Our own maps in open sky whose original has none, or one that doesn't suit them: the official map each takes its sky
 # from.

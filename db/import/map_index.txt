@@ -462,3 +462,7 @@ a1_man3r
 a6_rift1_00
 a6_rift1_01
 a6_rift1_02
+root_wood
+root_sand
+root_sea
+root_end

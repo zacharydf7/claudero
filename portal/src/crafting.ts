@@ -72,6 +72,9 @@ export interface CraftingData {
   move: { locks: number; dust: number };
   /** The Shard Dust a unique's next rank takes, for each of its tier and rank (F_RankDust). */
   rankDust: number;
+  /** Deepwood Knots, which take a spare unique's place, and how many a rank costs for each of its tier and rank
+   * (F_RankKnots). */
+  rankKnots: [item: number, each: number];
   /** The [first, last] item IDs whose power is set (uniques, set items, mythics and Waystones). */
   fixedPower: [number, number][];
   /** The [first, last] option IDs of the corruptions, which a Corruption Shard writes. */
@@ -186,10 +189,11 @@ export const uniqueRank = (data: CraftingData, ranks: number[], itemId: number) 
 
 /** A unique or set piece an account owns: how many copies are alike, the places they're in, the item they count as
  * (`unique`) and what keeps them from being used up (usedNote). Giving one up takes that item to `rank`, one above its
- * rank now, for `dust` Shard Dust, which brings its rank bonus to `bonus` percent. */
+ * rank now, for `dust` Shard Dust, which brings its rank bonus to `bonus` percent. `knots` Deepwood Knots can take the
+ * copy's place, or none can if it's 0. */
 export interface OwnedCopy {
   stack: ItemStack; count: number; places: string[]; unique: number; note: string;
-  rank: number; dust: number; bonus: number;
+  rank: number; dust: number; bonus: number; knots: number;
 }
 
 /** Items in one place, such as "Kafra storage", in the order F_FindCopies searches the places. */
@@ -197,6 +201,12 @@ export interface ItemPlace { where: string; items: ItemStack[] }
 
 /** Whether a copy can raise its item's rank now. */
 export const canRank = ({ note, rank }: OwnedCopy) => !note && rank <= UNIQUE_RANKS.most;
+
+/** Whether Deepwood Knots can raise a copy's item instead, however the copy is. */
+export const canKnot = ({ knots, rank }: OwnedCopy) => knots > 0 && rank <= UNIQUE_RANKS.most;
+
+/** A rank paid for with Deepwood Knots, as F_WebUniqueRank takes it. */
+export const knotKey = ({ unique, rank }: OwnedCopy) => `${unique},${rank},knots`;
 
 /** The uniques and set pieces in an account's `places` (F_FindCopies), with those alike in item, bonuses and note as
  * one. */
@@ -215,7 +225,7 @@ export function ownedCopies(data: CraftingData, db: Database, { uniques, setTier
       alike.count++;
       if (!alike.places.includes(where)) alike.places.push(where);
     } else copies.set(key, { stack, count: 1, places: [where], unique, note, rank, dust: data.rankDust * tier * rank,
-      bonus: ranked(db, unique, rank) });
+      bonus: ranked(db, unique, rank), knots: within(unique, data.uniques) ? data.rankKnots[1] * tier * rank : 0 });
   }
   return [...copies.values()];
 }

@@ -302,9 +302,9 @@ function	script	F_WayLevel	{
 }
 
 // callfunc("F_WayBand", <tier>): a tier's band: 1 Dread, 2 Hell, 3 Inferno, 4 Havoc, 5 Strife or 6 Revision, five tiers
-// each.
+// each. The World Root goes on past the last tier (world_root.txt), and stays in the last band.
 function	script	F_WayBand	{
-	return (getarg(0) + 4) / 5;
+	return min((getarg(0) + 4) / 5, getarraysize($@WayBandFloor) - 1);
 }
 
 // callfunc("F_WayPower", <tier>): the power the Atlas's menus show for a tier, the higher of the two F_WayRec

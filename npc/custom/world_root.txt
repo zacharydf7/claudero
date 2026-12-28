@@ -1,0 +1,1650 @@
+//===== The World Root =======================================
+//= An endless way down for fourth classes (#276, ENDGAME.md), and a run of its own beside the act instances
+//= (instances.txt), with their entrance (F_DeepOpen reads 'Map$ and 'State). Dagny in Selvage opens it, once
+//= her quest, Which Way Is Down, has shown how it works.
+//= - A floor is a stretch of cave where a root's tip is growing. What dies near the tip feeds it (F_RootFeed, a kill
+//=   hook), and once it's had enough it grows around the next bend. After three it finds a way down, and takes everybody
+//=   along. A kill anywhere else pays as usual.
+//= - Ten floors to a ground, three grounds in turn ('Ground): under the Greenwood, the Sands and the Sea. Each has one
+//=   thing that happens there ('Rules): something knocks and comes up, jars, and a ceiling that bursts and washes
+//=   everything to the tip. From floor 31 on a floor has two of them, and from 61 on all three.
+//= - Every fifth floor is a boss from the lands above in the ground's ring, without its own tricks. Feed the root, and it
+//=   grabs the boss. Every 25th is the Other End (31856), where a pale root is fed the same way, and grabs the players.
+//= - A run has three lanterns for the whole party ('Lit). A death puts one out, and the player wakes beside the tip. Once
+//=   all are out, the run is over. There's no clock.
+//= - After a boss comes a landing. Every second one is where the account can start from then on (#RootBest), and at the
+//=   others a player can hang a lit lantern to make it one (#RootTied), and go on with one fewer.
+//= - Windfalls (60770 to 60775) lie in the side tunnels. A player carries three at most, and only for the run.
+//= - Floor 1's monsters are level 200, and every two floors add one. They're raised as a Waystone's are (F_WayScale), and
+//=   a kill pays at least what one of its tier does (F_WayKill), so 'WayTier is set, and 'Venture keeps the run from
+//=   being taken for a Waystone. The strength table ends at $@RootCap, and past it 'WayHp and 'WayAtk go on.
+//= - Boss floors pay Deepwood Knots (60776), which the Collector takes in place of a spare copy (F_RankKnots,
+//=   collections.txt).
+//= RootBest[<players>] is a character's deepest floor in a party of that size, for the site. #RootLetters has a bit for
+//= each letter found, and #RootFirst is whether the lantern for ten floors is paid.
+//============================================================
+
+-	script	World Root	-1,{
+	end;
+
+OnInit:
+	setarray $@RootMap$, "root_wood", "root_sand", "root_sea", "root_end";
+	setarray $@RootGround$, "Under the Greenwood", "Under the Sands", "Under the Sea", "The Other End";
+	$@RootNear = 7;		// cells from the tip that a kill feeds it within
+	$@RootNeed = 8;	// kills that take it around a bend, for one player
+	$@RootGrab = 8;		// kills that make it grab a boss
+	$@RootHold = 8;		// seconds it holds one
+	$@RootLanterns = 3;
+	$@RootCarry = 3;	// Windfalls a player can carry
+	$@RootCap = 250;	// the last level of $@PowerCurve
+	// What a finished floor pays, as a percent of a Waystone's chest of its tier, and what a boss's floor does. With them
+	// an hour down here gives about the EXP of an hour of Waystones.
+	$@RootPay = 35;
+	$@RootBossPay = 35;
+	// Each ground's monsters, what comes up when something knocks, and its bosses
+	$@RootKinds = 8;
+	setarray $@RootMob, 31125, 31132, 31136, 31143, 31145, 31139, 31153, 31494,
+		31173, 31201, 31206, 31231, 31232, 31074, 31076, 31521,
+		31305, 31316, 31318, 31320, 31332, 31309, 31535, 31533;
+	setarray $@RootKnock, 31263, 31207, 31531;	// Rootborer, Ironclaw Scorpion, Tideborn Kapha
+	$@RootBosses = 4;
+	setarray $@RootBoss, 31002, 31113, 31152, 31502,	// Pack Leader, Headless Horseman, Brood Queen, Kindled Queen
+		31183, 31004, 31517, 31525,	// Dune Wyrm, Hive Regent, Glassmaw, the Sealed King
+		31020, 31542, 31543, 31548;	// Captain Saltbones, Ironclaw, Keelbreaker, the Gorgon Matriarch
+	// The grounds' cells, three caves to a ground: the four spots the tip stops at in each, the ways between them, the
+	// side tunnels' ends, and where jars can stand; then each ground's ring and landing, and the garden's two roots,
+	// with the gardener between them.
+	setarray $@RootTipX, 24, 78, 74, 26, 120, 119, 177, 172, 22, 80, 74, 35, 24, 80, 80, 24, 120, 182, 135, 180, 24,
+		81, 51, 24, 20, 46, 84, 54, 120, 124, 176, 180, 18, 32, 60, 84;
+	setarray $@RootTipY, 176, 172, 126, 124, 123, 174, 174, 126, 25, 26, 78, 54, 178, 178, 125, 125, 180, 178, 141,
+		118, 22, 24, 52, 80, 142, 178, 160, 122, 132, 175, 175, 131, 80, 24, 76, 24;
+	setarray $@RootLeg$, "24,176 38,184 54,182 66,177 78,172", "78,172 86,160 84,147 80,136 74,126",
+		"74,126 62,118 48,116 36,119 26,124", "120,123 113,136 118,149 113,162 119,174",
+		"119,174 132,183 148,180 162,183 177,174", "177,174 186,161 179,149 185,137 172,126",
+		"22,25 38,16 54,22 68,17 80,26", "80,26 88,41 81,54 86,67 74,78", "74,78 59,86 44,80 28,71 35,54",
+		"24,178 80,178", "80,178 80,125", "80,125 24,125", "120,180 182,178", "182,178 180,140 135,141",
+		"135,141 134,114 180,118", "24,22 81,24", "81,24 80,52 51,52", "51,52 50,82 24,80", "20,142 28,162 46,178",
+		"46,178 66,172 84,160", "84,160 74,136 54,122", "120,132 112,152 124,175", "124,175 150,184 176,175",
+		"176,175 188,153 180,131", "18,80 24,52 32,24", "32,24 48,48 60,76", "60,76 74,52 84,24";
+	setarray $@RootNookX, 52, 58, 18, 146, 144, 154, 56, 58, 14, 52, 22, 52, 159, 133, 162, 20, 84, 110, 18, 88, 18,
+		150, 150, 108, 42, 90, 58;
+	setarray $@RootNookY, 156, 140, 150, 158, 124, 141, 42, 62, 48, 154, 152, 105, 161, 89, 89, 53, 77, 20, 180,
+		126, 114, 153, 118, 188, 86, 58, 13;
+	$@RootJars = 12;
+	setarray $@RootJarX, 38, 49, 61, 65, 24, 52, 67, 38, 78, 90, 18, 14, 109, 162, 152, 124, 112, 162, 128, 180,
+		120, 150, 109, 182, 84, 56, 86, 78, 73, 65, 61, 54, 20, 17, 56, 72, 42, 90, 16, 15, 70, 58, 58, 90, 58, 47,
+		46, 77, 144, 190, 127, 168, 154, 112, 190, 130, 170, 177, 126, 137, 83, 77, 16, 70, 115, 90, 42, 16, 60, 53,
+		72, 60, 64, 17, 34, 11, 31, 56, 41, 32, 41, 65, 9, 51, 124, 185, 145, 184, 130, 109, 112, 175, 135, 160,
+		140, 168, 13, 60, 82, 73, 28, 65, 49, 42, 54, 88, 83, 28;
+	setarray $@RootJarY, 122, 186, 133, 144, 152, 167, 169, 177, 117, 160, 135, 173, 172, 123, 169, 163, 154, 175,
+		125, 123, 112, 121, 124, 180, 16, 32, 58, 87, 57, 12, 78, 48, 48, 32, 66, 34, 129, 134, 170, 155, 187, 158,
+		121, 169, 181, 102, 150, 160, 148, 170, 94, 94, 143, 172, 126, 188, 110, 158, 132, 114, 52, 42, 72, 49, 16,
+		32, 44, 14, 23, 82, 14, 60, 155, 129, 137, 155, 153, 184, 186, 115, 146, 113, 142, 134, 166, 170, 150, 182,
+		154, 132, 192, 122, 133, 187, 186, 151, 87, 9, 44, 18, 15, 53, 73, 27, 85, 15, 59, 80;
+	setarray $@RootRingX, 150, 150, 150, 52;
+	setarray $@RootRingY, 60, 50, 60, 32;
+	setarray $@RootLandX, 150, 150, 150;
+	setarray $@RootLandY, 19, 15, 19;
+	setarray $@RootOther, 52, 70;
+	setarray $@RootTop, 69, 55;	// where a run lets you out, in Selvage
+	// The Windfalls, from 60770: how likely each is.
+	setarray $@WindOdds, 18, 18, 18, 18, 18, 10;
+	callsub S_Letters;
+	end;
+
+// The letters that come up on the string, one for each landing from the first.
+S_Letters:
+	setarray $@RootLetter$[1],
+		"Please stop knocking.",
+		"I said please.",
+		"If this is about the noise: that's you. You're the noise.",
+		"There's a root in my kitchen. It came in through the roof. Is it yours?",
+		"I'm sorry about the gardener. The gardener came with the place.",
+		"It says WELCOME on the mat. That isn't an invitation. It's a mat.",
+		"Is it still so bright where you are? You don't have to shout. You can write.",
+		"I couldn't read your answer. It got wet. I kept it anyway.",
+		"I've been counting your knocks. Why is it always seven?",
+		"All right. The kettle's on.",
+		"That's how long it takes to boil down here. Take your time.",
+		"I've put out a second chair.",
+		"The root looks well. You've been feeding it. I can tell, because it's stopped looking at my shoes.",
+		"I tried on the hat you dropped. It's too big. I'm keeping it on.",
+		"I like the one who complains about the stairs. There aren't any stairs. That's what I like about it.",
+		"Do people still sing up there? Don't tell me what. Just whether.",
+		"I've been told I'm hard to reach. I've always thought it was everybody else.",
+		"You knocked nine times yesterday. Is everything all right?",
+		"There's cake. It's from before. It's still good, if you don't look at it.",
+		"I could see your lantern today. Only a little. It was very nice.";
+	return;
+
+// A death in a run: a lantern goes out, unless a Widow's Candle takes its place, and the player wakes beside the tip.
+OnPCDieEvent:
+	.@id = callfunc("F_RootIn");
+	if (!.@id)
+		end;
+	if (getinstancevar('State, .@id) != 1)
+		end;
+	if (RootCandle) {
+		RootCandle = 0;
+		dispbottom "The Widow's Candle goes out instead.", 0xFFCC66;
+	} else {
+		.@lit = max(0, getinstancevar('Lit, .@id) - 1);
+		setinstancevar 'Lit, .@lit, .@id;
+		instance_announce .@id, strcharinfo(0) + " falls, and a lantern goes out. " + callfunc("F_RootLit", .@lit),
+			bc_map, 0xFF9966;
+		if (!.@lit)
+			donpcevent instance_npcname("#rootmind", .@id) + "::OnDark";
+	}
+	addtimer 2000, strnpcinfo(3) + "::OnWake";
+	end;
+
+OnWake:
+	.@id = callfunc("F_RootIn");
+	if (!.@id)
+		end;
+	if (getinstancevar('State, .@id) != 1)
+		end;	// OnDark sends everybody home
+	if (Hp <= 0)
+		recovery 0, getcharid(0);
+	callfunc "F_RootBeside", .@id;
+	end;
+
+// What a Blasting Root's user kills goes off a moment later.
+OnBlast:
+	if (!callfunc("F_RootIn") || !getarraysize(@rootblastx))
+		end;
+	.@x = @rootblastx[0];
+	.@y = @rootblasty[0];
+	deletearray @rootblastx[0], 1;
+	deletearray @rootblasty[0], 1;
+	specialeffect2 EF_BASH;
+	callfunc "F_MobBlast", .@x, .@y, 3, 40, 15, 3, "Blasting Root";
+	end;
+
+// Windfalls are only for the run they were found in.
+OnPCLoginEvent:
+	if (!callfunc("F_RootOpen"))
+		callfunc "F_RootEmpty";
+	end;
+}
+
+// callfunc("F_RootIn"): the instance of the World Root run the attached player is in, or 0.
+function	script	F_RootIn	{
+	.@id = callfunc("F_WayHere");
+	if (!.@id)
+		return 0;
+	return getinstancevar('Root, .@id) ? .@id : 0;
+}
+
+// callfunc("F_RootOpen"): the World Root run that the attached player or their party has open, or 0. One that's over
+// isn't.
+function	script	F_RootOpen	{
+	setarray .@modes, IM_CHAR, IM_PARTY;
+	for (.@i = 0; .@i < 2; .@i++) {
+		.@id = instance_id(.@modes[.@i]);
+		if (.@id > 0) {
+			if (getinstancevar('Root, .@id) && getinstancevar('State, .@id) <= 1)
+				return .@id;
+		}
+	}
+	return 0;
+}
+
+// callfunc("F_RootLit", <lanterns>): how many are still lit, in words.
+function	script	F_RootLit	{
+	switch (getarg(0)) {
+	case 0: return "That was the last one.";
+	case 1: return "One lantern is still lit.";
+	}
+	return getarg(0) + " lanterns are still lit.";
+}
+
+// F_RootBeside <instance>: takes the attached player to the root's tip, or to the landing the party is on.
+function	script	F_RootBeside	{
+	.@map$ = instance_mapname(getinstancevar('Map$, getarg(0)), getarg(0));
+	getfreecell .@map$, .@x, .@y, getinstancevar('TipX, getarg(0)), getinstancevar('TipY, getarg(0)), 3, 3;
+	warp .@map$, .@x, .@y;
+	return;
+}
+
+// F_RootEmpty: the attached player's Windfalls are gone.
+function	script	F_RootEmpty	{
+	RootCandle = 0;
+	@RootBlast = 0;
+	for (.@i = 60770; .@i <= 60775; .@i++) {
+		.@n = countitem(.@i);
+		if (.@n)
+			delitem .@i, .@n;
+	}
+	return;
+}
+
+// callfunc("F_RootBag"): how many Windfalls the attached player carries.
+function	script	F_RootBag	{
+	for (.@i = 60770; .@i <= 60775; .@i++)
+		.@n += countitem(.@i);
+	return .@n;
+}
+
+// F_Windfall <item>: the item script of the Windfalls. One is used up only when it does something.
+function	script	F_Windfall	{
+	.@id = callfunc("F_RootIn");
+	if (!.@id) {
+		callfunc "F_RootEmpty";
+		dispbottom "Windfalls only work in the World Root. You leave yours behind.", 0xE0C080;
+		return;
+	}
+	.@step = getinstancevar('Step, .@id);
+	if (Hp <= 0 || getinstancevar('State, .@id) != 1 || .@step > 3) {
+		dispbottom "Save it. There's nothing here to use it on.", 0xE0C080;
+		return;
+	}
+	.@floor = getinstancevar('Floor, .@id);
+	.@mind$ = instance_npcname("#rootmind", .@id);
+	.@name$ = strcharinfo(0) + " ";
+	switch (getarg(0)) {
+	case 60770:	// Jar of Fireflies
+		if (getinstancevar('Fireflies, .@id) == .@floor) {
+			dispbottom "There are fireflies everywhere already.", 0xE0C080;
+			return;
+		}
+		setinstancevar 'Fireflies, .@floor, .@id;
+		.@what$ = "lets the fireflies out. Kills anywhere on this floor feed the root now!";
+		break;
+	case 60771:	// Buried Bell
+		donpcevent .@mind$ + "::OnBell";
+		.@what$ = "rings a bell under the ground, and everything on the floor comes to it!";
+		break;
+	case 60772:	// Blasting Root
+		if (@RootBlast > gettimetick(2)) {
+			dispbottom "You're holding one already, and it's quite enough.", 0xE0C080;
+			return;
+		}
+		@RootBlast = gettimetick(2) + 30;
+		dispbottom "For 30 seconds, whatever you kill explodes.", 0xFFCC66;
+		break;
+	case 60773:	// Lucky Grub
+		if (getinstancevar('Grub, .@id) == .@floor) {
+			dispbottom "One's hard at work already.", 0xE0C080;
+			return;
+		}
+		setinstancevar 'Grub, .@floor, .@id;
+		donpcevent .@mind$ + "::OnGrub";
+		.@what$ = "sets a grub down, and it gets to work. This floor's monsters drop twice as much!";
+		break;
+	case 60774:	// Widow's Candle
+		if (RootCandle) {
+			dispbottom "Yours is lit already.", 0xE0C080;
+			return;
+		}
+		RootCandle = 1;
+		dispbottom "It burns very straight. Your next death puts it out, and not a lantern.", 0xFFCC66;
+		break;
+	case 60775:	// Lamp Oil
+		.@lit = getinstancevar('Lit, .@id);
+		if (.@lit >= $@RootLanterns) {
+			dispbottom "All of your lanterns are lit.", 0xE0C080;
+			return;
+		}
+		setinstancevar 'Lit, .@lit + 1, .@id;
+		.@what$ = "lights a lantern again. " + (.@lit + 1) + " are lit now.";
+		break;
+	}
+	delitem getarg(0), 1;
+	specialeffect2 EF_BLESSING;
+	if (.@what$ != "")
+		instance_announce .@id, .@name$ + .@what$, bc_map, 0xFFCC66;
+	return;
+}
+
+//===== Floors ===============================================
+// F_RootCount: how many players the floors are made for ('Mult, in tenths) and the records are kept for. Somebody can join
+// later, so it goes up with them. It doesn't go down when they leave.
+function	script	F_RootCount	{
+	'Size = max('Size, getmapunits(BL_PC, instance_mapname('Map$)));
+	'Mult = 10 + 5 * (min('Size, 6) - 1);
+	return;
+}
+
+// F_RootFloor <floor>: everybody goes to that floor. Call it, and what it calls, from an NPC of the run.
+function	script	F_RootFloor	{
+	freeloop(1);	// a party's monsters take more jumps than the server's loop guard allows
+	callfunc "F_RootCount";
+	.@old$ = instance_mapname('Map$);
+	callfunc "F_RootClear";
+	'Step = 0;
+	'Floor = getarg(0);
+	.@g = ('Floor - 1) / 10 % 3;
+	'WayLevel = min($@RootCap, 200 + 'Floor / 2);
+	'WayTier = max(26, ('WayLevel - 98) / 4);
+	.@past = max(0, 'Floor - 2 * ($@RootCap - 200));
+	'WayHp = 4 * .@past;
+	'WayAtk = 2 * .@past;
+	'Rules = 1 << .@g | ('Floor > 30) << (.@g + 1) % 3;
+	if ('Floor > 60)
+		'Rules = 7;
+	'Fed = 0;
+	'Theirs = 0;
+	'At = 0;
+	if ('Floor % 25 == 0)
+		.@g = 3;
+	'Ground = .@g;
+	'Map$ = $@RootMap$[.@g];
+	'Tip$ = instance_npcname("The Root#tip" + .@g);
+	if ('Floor % 5) {
+		// A ground's eight ordinary floors are its three caves, three of them the other way around, and two again.
+		.@k = ('Floor - 1) % 10;
+		if (.@k > 4)
+			.@k--;
+		'Cave = 3 * .@g + .@k % 3;
+		'Back = .@k / 3 % 2;
+		callfunc "F_RootStop", 0;
+		callfunc "F_RootFill";
+	} else {
+		'TipX = $@RootRingX[.@g];
+		'TipY = $@RootRingY[.@g];
+	}
+	'Sign$ = "";
+	donpcevent 'Tip$ + "::OnShow";
+	movenpc 'Tip$, 'TipX, 'TipY;
+	enablenpc 'Tip$;
+	callfunc "F_RootBring", .@old$;
+	return;
+}
+
+// F_RootArrive: the floor or the landing starts. What's sent to a whole map only reaches players whose client has loaded
+// it, so this waits for them ('Arriving).
+function	script	F_RootArrive	{
+	if ('Step == 5) {
+		viewpointmap instance_mapname('Map$), 2, 0, 0, 1, 0;
+		instance_announce 0, "The landing below floor " + 'Floor + ". It's quiet here.", bc_map, 0xFFE070;
+		return;
+	}
+	.@what$ = "Floor " + 'Floor + ": " + $@RootGround$['Ground] + ".";
+	if ('Floor % 5) {
+		'Step = 2;
+		callfunc "F_RootStill";
+		instance_announce 0, .@what$, bc_map, 0xFFE070;
+	} else {
+		'Step = 3;
+		callfunc "F_RootBoss";
+		instance_announce 0, .@what$ + " " + ('Ground == 3 ? "The gardener" : getmonsterinfo('BossId, MOB_NAME)) +
+			" is in the way.", bc_map, 0xFF9966;
+	}
+	return;
+}
+
+// F_RootClear: takes away what's left of the floor.
+function	script	F_RootClear	{
+	killmonster instance_mapname('Map$), "All";
+	disablenpc 'Tip$;
+	if ('Ground == 3) {
+		disablenpc instance_npcname("Another Root#other");
+	} else {
+		for (.@k = 0; .@k < 12; .@k++)
+			disablenpc instance_npcname("#arch" + 'Ground + "_" + .@k);
+		for (.@k = 0; .@k < 7; .@k++)
+			disablenpc instance_npcname("Jar#jar" + 'Ground + "_" + .@k);
+		for (.@k = 0; .@k < 3; .@k++)
+			disablenpc instance_npcname("Windfall#w" + 'Ground + "_" + .@k);
+	}
+	disablenpc instance_npcname("Chest#root" + 'Ground);
+	'Boss = 0;
+	'Champ = 0;
+	'KnockAt = 0;
+	'WashAt = 0;
+	'WashOn = 0;
+	return;
+}
+
+// F_RootBring <map>: everybody on that map comes to the tip, and whoever's down gets up. What's there starts once they've
+// all loaded it, or after five seconds.
+function	script	F_RootBring	{
+	'Arriving = 'Tick + 10;
+	.@n = getmapunits(BL_PC, getarg(0), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (Hp <= 0)
+			recovery 0, getcharid(0);
+		callfunc "F_RootBeside", instance_id();
+		detachrid;
+	}
+	return;
+}
+
+// F_RootStop <stop>: the tip is at that one of the cave's four, 0 to 3. A floor that runs backward has them the other way
+// around.
+function	script	F_RootStop	{
+	'At = getarg(0);
+	.@k = 4 * 'Cave + ('Back ? 3 - 'At : 'At);
+	'TipX = $@RootTipX[.@k];
+	'TipY = $@RootTipY[.@k];
+	return;
+}
+
+// F_RootFill: what's in a cave when the party gets there: monsters at every bend but the last and along the way, Windfalls
+// in two of the three side tunnels with monsters around them, and jars.
+function	script	F_RootFill	{
+	for (.@s = 0; .@s < 3; .@s++) {
+		.@k = 4 * 'Cave + ('Back ? 3 - .@s : .@s);
+		callfunc "F_RootPack", .@s ? 5 : 6, $@RootTipX[.@k], $@RootTipY[.@k], 6;
+		explode(.@leg$, $@RootLeg$[3 * 'Cave + .@s], " ");
+		explode(.@at$, .@leg$[getarraysize(.@leg$) / 2], ",");
+		callfunc "F_RootPack", 3, atoi(.@at$[0]), atoi(.@at$[1]), 3;
+	}
+	.@none = rand(3);
+	for (.@k = 0; .@k < 3; .@k++) {
+		.@x = $@RootNookX[3 * 'Cave + .@k];
+		.@y = $@RootNookY[3 * 'Cave + .@k];
+		callfunc "F_RootPack", 3, .@x, .@y, 3;
+		if (.@k != .@none)
+			callfunc "F_RootWind", .@k, .@x, .@y;
+	}
+	if ('Rules & 2) {
+		.@first = $@RootJars * 'Cave + rand($@RootJars);
+		for (.@k = 0; .@k < 7; .@k++) {
+			.@j = $@RootJars * 'Cave + (.@first + .@k) % $@RootJars;
+			.@npc$ = instance_npcname("Jar#jar" + 'Ground + "_" + .@k);
+			movenpc .@npc$, $@RootJarX[.@j], $@RootJarY[.@j];
+			enablenpc .@npc$;
+		}
+	}
+	return;
+}
+
+// F_RootWind <number>, <x>, <y>: a Windfall lies there.
+function	script	F_RootWind	{
+	'Wind[getarg(0)] = callfunc("F_RootWindRoll");
+	.@npc$ = instance_npcname("Windfall#w" + 'Ground + "_" + getarg(0));
+	movenpc .@npc$, getarg(1), getarg(2);
+	setnpcdisplay .@npc$, getitemname('Wind[getarg(0)]) + "#w" + 'Ground + "_" + getarg(0), 31860 + 'Wind[getarg(0)] - 60770;
+	enablenpc .@npc$;
+	return;
+}
+
+// callfunc("F_RootWindRoll"): a random Windfall.
+function	script	F_RootWindRoll	{
+	.@r = rand(100);
+	for (.@i = 0; .@r >= $@WindOdds[.@i]; .@i++)
+		.@r -= $@WindOdds[.@i];
+	return 60770 + .@i;
+}
+
+// F_RootPack <count>, <x>, <y>, <range>{, <stragglers>}: monsters of the ground around a spot, more for a party.
+// Stragglers, which keep coming so that the root can always be fed, pay half.
+function	script	F_RootPack	{
+	.@map$ = instance_mapname('Map$);
+	.@n = getarg(0) * 'Mult / 10;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@ground = 'Ground == 3 ? rand(3) : 'Ground;
+		areamonster .@map$, getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3), getarg(2) + getarg(3),
+			"--ja--", $@RootMob[$@RootKinds * .@ground + rand($@RootKinds)], 1;
+		callfunc "F_WayScale", 1;
+		callfunc "F_RootWake", $@mobid[0], getarg(4, false) ? 50 : 100;
+	}
+	return;
+}
+
+// F_RootWake <monster>, <pay>: it attacks on sight, and gives that percent of its EXP and drops, or twice as many drops
+// on a floor with a Lucky Grub.
+function	script	F_RootWake	{
+	getunitdata getarg(0), .@mob;
+	setunitdata getarg(0), UMOB_MODE, .@mob[UMOB_MODE] | MD_AGGRESSIVE;
+	setunitdata getarg(0), UMOB_EXPRATE, getarg(1);
+	setunitdata getarg(0), UMOB_DROPRATE, getarg(1) * ('Grub == 'Floor ? 2 : 1);
+	return;
+}
+
+// F_RootStill: the tip has stopped and wants feeding, and things come to see what it is.
+function	script	F_RootStill	{
+	'Fed = 0;
+	'Need = $@RootNeed * 'Mult / 10;
+	if ('At)
+		callfunc "F_RootPack", 4, 'TipX, 'TipY, 6;
+	if ('Rules & 1) {
+		'KnockAt = 'Tick + 6;
+		instance_announce 0, "Something knocks from below.", bc_map, 0xCCAA88;
+		specialeffect EF_EARTHHIT, AREA, 'Tip$;
+	}
+	if ('Rules & 4)
+		'WashAt = 'Tick + 20;
+	callfunc "F_RootShow";
+	return;
+}
+
+// F_RootShow: the tip's sign and its spot on everybody's minimap.
+function	script	F_RootShow	{
+	.@map$ = instance_mapname('Map$);
+	switch ('Step) {
+	case 1:
+		'Sign$ = "";
+		break;
+	case 4:
+		'Sign$ = "This way down";
+		break;
+	default:
+		'Sign$ = 'Held ? "It's holding on!" : "Fed " + min('Fed, 'Need) + " of " + 'Need;
+	}
+	donpcevent 'Tip$ + "::OnShow";
+	viewpointmap .@map$, 1, 'TipX, 'TipY, 1, 0xFFE070;
+	if ('Ground == 3) {
+		'TheirSign$ = 'Step == 4 ? "" : "Fed " + min('Theirs, 'Need) + " of " + 'Need;
+		donpcevent instance_npcname("Another Root#other") + "::OnShow";
+		viewpointmap .@map$, 1, $@RootOther[0], $@RootOther[1], 2, 0xFF6644;
+	}
+	return;
+}
+
+// F_RootFeed (a kill hook, killhook.txt): what falls near the tip feeds it, and near the pale one, that.
+function	script	F_RootFeed	{
+	.@id = callfunc("F_RootIn");
+	if (!.@id)
+		return;
+	.@x = getarg(1);
+	.@y = getarg(2);
+	if (!.@x)
+		getmapxy .@m$, .@x, .@y, BL_PC;	// it's gone already
+	if (@RootBlast > gettimetick(2)) {
+		.@n = getarraysize(@rootblastx);
+		@rootblastx[.@n] = .@x;
+		@rootblasty[.@n] = .@y;
+		addtimer 200 + 50 * .@n, "World Root::OnBlast";
+	}
+	.@step = getinstancevar('Step, .@id);
+	if ((.@step != 2 && .@step != 3) || killedgid == getinstancevar('Boss, .@id))
+		return;
+	.@worth = killedgid == getinstancevar('Champ, .@id) ? 5 : 1;
+	.@need = getinstancevar('Need, .@id);
+	if (getinstancevar('Ground, .@id) == 3) {
+		if (distance(.@x, .@y, $@RootOther[0], $@RootOther[1]) <= $@RootNear) {
+			setinstancevar 'Theirs, getinstancevar('Theirs, .@id) + .@worth, .@id;
+			showscript "That fed the other one!", getcharid(3);
+			donpcevent instance_npcname("#rootmind", .@id) + "::OnFed";
+			return;
+		}
+	}
+	if (getinstancevar('Held, .@id))
+		return;
+	if (distance(.@x, .@y, getinstancevar('TipX, .@id), getinstancevar('TipY, .@id)) > $@RootNear
+		&& getinstancevar('Fireflies, .@id) != getinstancevar('Floor, .@id))
+		return;
+	.@fed = getinstancevar('Fed, .@id) + .@worth;
+	setinstancevar 'Fed, .@fed, .@id;
+	showscript min(.@fed, .@need) + " of " + .@need, getcharid(3);
+	donpcevent instance_npcname("#rootmind", .@id) + "::OnFed";
+	return;
+}
+
+// F_RootTurn: the tip has had enough, and grows around the bend. 'PathX and 'PathY are the cells it takes.
+function	script	F_RootTurn	{
+	'Step = 1;
+	'WashAt = 0;
+	'WashOn = 0;
+	.@k = 3 * 'Cave + ('Back ? 2 - 'At : 'At);
+	explode(.@leg$, $@RootLeg$[.@k], " ");
+	.@n = getarraysize(.@leg$);
+	'PathN = 0;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@k = 'Back ? .@n - 1 - .@i : .@i;
+		explode(.@to$, .@leg$[.@k], ",");
+		.@x = atoi(.@to$[0]);
+		.@y = atoi(.@to$[1]);
+		.@steps = distance(.@x, .@y, .@lx, .@ly);
+		for (.@s = 1; .@i && .@s <= .@steps; .@s++) {
+			'PathX['PathN] = .@lx + (.@x - .@lx) * .@s / .@steps;
+			'PathY['PathN] = .@ly + (.@y - .@ly) * .@s / .@steps;
+			'PathN++;
+		}
+		.@lx = .@x;
+		.@ly = .@y;
+	}
+	'PathI = 0;
+	callfunc "F_RootShow";
+	specialeffect EF_EARTHHIT, AREA, 'Tip$;
+	instance_announce 0, 'At < 2 ? "It's growing. Go with it!" : "It's found a way down. Go with it!", bc_map, 0x99DD77;
+	return;
+}
+
+// F_RootGrow: half a second of growing: three cells further, with an arch left behind every sixth.
+function	script	F_RootGrow	{
+	if ('PathI % 6 == 0) {
+		.@k = 'PathI / 6 % 12;
+		.@npc$ = instance_npcname("#arch" + 'Ground + "_" + .@k);
+		movenpc .@npc$, 'TipX, 'TipY;
+		enablenpc .@npc$;
+	}
+	'PathI += 3;
+	if ('PathI >= 'PathN) {
+		callfunc "F_RootStop", 'At + 1;
+		movenpc 'Tip$, 'TipX, 'TipY;
+		if ('At < 3) {
+			'Step = 2;
+			callfunc "F_RootStill";
+			return;
+		}
+		callfunc "F_RootDone", $@RootPay;
+		callfunc "F_RootFloor", 'Floor + 1;
+		return;
+	}
+	'TipX = 'PathX['PathI];
+	'TipY = 'PathY['PathI];
+	movenpc 'Tip$, 'TipX, 'TipY;
+	if ('PathI % 6 == 0)
+		viewpointmap instance_mapname('Map$), 1, 'TipX, 'TipY, 1, 0xFFE070;
+	return;
+}
+
+// F_RootDone <pay>: the floor is behind everybody on it: its EXP, and their records.
+function	script	F_RootDone	{
+	callfunc "F_RootCount";
+	.@exp = $@WayExp[min('WayTier, 30)] + 30000000 * max(0, 'WayTier - 30);
+	.@exp = .@exp / 100 * getarg(0);
+	.@n = getmapunits(BL_PC, instance_mapname('Map$), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		getexp .@exp, .@exp / 10 * 7;
+		if (#RootBest < 'Floor)
+			#RootBest = 'Floor;
+		if (RootBest['Size] < 'Floor)
+			RootBest['Size] = 'Floor;
+		if (checkquest(99007) == 1 && RootQuest == 1 && 'Floor >= 3) {
+			RootQuest = 2;
+			dispbottom "That's three floors. Dagny will want to hear about it, whenever you come back up.", 0xFFE070;
+		}
+		detachrid;
+	}
+	return;
+}
+
+//===== Bosses ===============================================
+// F_RootBoss: the boss of a fifth floor, or the Other End of a 25th, with its first company.
+function	script	F_RootBoss	{
+	'Need = $@RootGrab * 'Mult / 10;
+	'Held = 0;
+	.@map$ = instance_mapname('Map$);
+	if ('Ground == 3) {
+		'BossId = 31856;
+		.@y = 58;
+		enablenpc instance_npcname("Another Root#other");
+	} else {
+		.@was = 'BossId;
+		while ('BossId == .@was)
+			'BossId = $@RootBoss[$@RootBosses * 'Ground + rand($@RootBosses)];
+		.@y = 'TipY + 11;
+	}
+	monster .@map$, 'TipX, .@y, "--ja--", 'BossId, 1;
+	'Boss = $@mobid[0];
+	callfunc "F_WayScale", 1;
+	callfunc "F_WayBoss", 'Boss;
+	getunitdata 'Boss, .@b;
+	setunitdata 'Boss, UMOB_MAXHP, .@b[UMOB_MAXHP] / 10 * 'Mult;
+	setunitdata 'Boss, UMOB_HP, .@b[UMOB_MAXHP] / 10 * 'Mult;
+	'NextPack = 'Tick + 24;
+	'NextSnip = 'Tick + 12;
+	callfunc "F_RootCompany", 6;
+	if ('Rules & 4)
+		'WashAt = 'Tick + 30;
+	callfunc "F_RootShow";
+	return;
+}
+
+// F_RootCompany <count>: what comes up around a boss. In the garden half of it does beside the pale root, where the
+// gardener snips it unless somebody draws it away.
+function	script	F_RootCompany	{
+	if ('Ground != 3) {
+		callfunc "F_RootPack", getarg(0), 'TipX, 'TipY + 5, 11, true;
+		return;
+	}
+	callfunc "F_RootPack", getarg(0) / 2, 'TipX, 'TipY + 12, 8, true;
+	callfunc "F_RootPack", (getarg(0) + 1) / 2, $@RootOther[0], $@RootOther[1] - 2, 5, true;
+	return;
+}
+
+// F_RootFight: a second of a boss's floor.
+function	script	F_RootFight	{
+	if (!callfunc("F_Alive", 'Boss)) {
+		callfunc "F_RootWon";
+		return;
+	}
+	if ('Held && 'Tick >= 'Held) {
+		'Held = 0;
+		setunitdata 'Boss, UMOB_MODE, getmonsterinfo('BossId, MOB_MODE) | MD_AGGRESSIVE;
+		setunitdata 'Boss, UMOB_DAMAGETAKEN, 100;
+		showscript "...", 'Boss;
+		callfunc "F_RootShow";
+	}
+	if ('Tick >= 'NextPack) {
+		'NextPack = 'Tick + 20;
+		if (mobcount(instance_mapname('Map$), "all") - 1 < 4 * 'Mult / 10)
+			callfunc "F_RootCompany", 5;
+	}
+	if ('Ground == 3 && 'Tick >= 'NextSnip && !'Held) {
+		'NextSnip = 'Tick + 10;
+		callfunc "F_RootSnip";
+	}
+	return;
+}
+
+// F_RootHeld: the root has had enough to grab the boss, wherever it is.
+function	script	F_RootHeld	{
+	'Fed = 0;
+	'Theirs = 0;
+	'Held = 'Tick + 2 * $@RootHold;
+	callfunc "F_BossHold", 'Boss;
+	setunitdata 'Boss, UMOB_DAMAGETAKEN, 150;
+	unitslide 'Boss, 'TipX, 'TipY + 3;
+	specialeffect EF_EARTHHIT, AREA, 'Tip$;
+	instance_announce 0, "The root has " + getmonsterinfo('BossId, MOB_NAME) + "! It can't move, and takes half again as " +
+		"much damage for " + $@RootHold + " seconds.", bc_map, 0x99DD77;
+	callfunc "F_RootShow";
+	return;
+}
+
+// F_RootSnip: the gardener tidies up: something near the pale root feeds it, and nobody gets the credit.
+function	script	F_RootSnip	{
+	setarray .@say$, "Snip.", "Weeds.", "Untidy.", "Who let you in here?", "Not on the beds!", "There. Better.";
+	.@map$ = instance_mapname('Map$);
+	.@n = getareaunits(BL_MOB, .@map$, $@RootOther[0] - $@RootNear, $@RootOther[1] - $@RootNear,
+		$@RootOther[0] + $@RootNear, $@RootOther[1] + $@RootNear, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@gids[.@i] == 'Boss || !callfunc("F_Alive", .@gids[.@i]))
+			continue;
+		unitkill .@gids[.@i];
+		unittalk 'Boss, "The Other End : " + .@say$[rand(getarraysize(.@say$))], bc_area;
+		'Theirs += 2 * 'Mult / 10;
+		callfunc "F_RootFull";
+		return;
+	}
+	return;
+}
+
+// F_RootFull: whether either root has had enough on a boss's floor, and what comes of it.
+function	script	F_RootFull	{
+	if ('Held)
+		return;
+	if ('Fed >= 'Need) {
+		callfunc "F_RootHeld";
+		return;
+	}
+	if ('Theirs >= 'Need) {
+		'Fed = 0;
+		'Theirs = 0;
+		instance_announce 0, "The pale root has you!", bc_map, 0xFF6644;
+		.@n = getmapunits(BL_PC, instance_mapname('Map$), .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			callfunc "F_Struck", .@aids[.@i], 15, "The pale root grabbed you. Feed yours first!";
+			sc_start SC_STUN, 2000, 1, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .@aids[.@i];
+		}
+	}
+	callfunc "F_RootShow";
+	return;
+}
+
+// F_RootWon: the boss is down, and what came with it goes. The chest is open, and the way down too.
+function	script	F_RootWon	{
+	'Step = 4;
+	'Held = 0;
+	'Boss = 0;
+	killmonster instance_mapname('Map$), "All";
+	.@npc$ = instance_npcname("Chest#root" + 'Ground);
+	enablenpc .@npc$;
+	specialeffect EF_POTION_BERSERK, AREA, .@npc$;
+	callfunc "F_RootDone", $@RootBossPay;
+	callfunc "F_RootShow";
+	instance_announce 0, getmonsterinfo('BossId, MOB_NAME) + " is down. Open the chest, then follow the root.", bc_map,
+		0x99DD77;
+	logmes "World Root: floor " + 'Floor + " in " + (gettimetick(2) - 'StartTick) + " s since floor " + 'Start + ", " +
+		getmapunits(BL_PC, instance_mapname('Map$)) + " inside, " + 'Lit + " lit";
+	return;
+}
+
+//===== What happens there ===================================
+// F_RootTend: a second of a floor where the tip is waiting: what comes up after a knock, and stragglers while there's
+// little left near it.
+function	script	F_RootTend	{
+	.@map$ = instance_mapname('Map$);
+	if ('KnockAt && 'Tick >= 'KnockAt) {
+		'KnockAt = 0;
+		areamonster .@map$, 'TipX - 5, 'TipY - 5, 'TipX + 5, 'TipY + 5, "Loud " +
+			getmonsterinfo($@RootKnock['Ground], MOB_NAME), $@RootKnock['Ground], 1;
+		'Champ = $@mobid[0];
+		callfunc "F_WayScale", 1, 133;
+		callfunc "F_RootWake", 'Champ, 300;
+		getunitdata 'Champ, .@c;
+		setunitdata 'Champ, UMOB_MAXHP, .@c[UMOB_MAXHP] / 10 * 4 * 'Mult;
+		setunitdata 'Champ, UMOB_HP, .@c[UMOB_MAXHP] / 10 * 4 * 'Mult;
+		setunitdata 'Champ, UMOB_SIZE, Size_Large;
+		showscript "It's worth five!", 'Champ;
+	}
+	if ('Tick % 8)
+		return;
+	if (!callfunc("F_Living", .@map$, 'TipX, 'TipY, 14))
+		return;
+	.@n = getareaunits(BL_MOB, .@map$, 'TipX - 14, 'TipY - 14, 'TipX + 14, 'TipY + 14);
+	if (.@n < 3 * 'Mult / 10)
+		callfunc "F_RootPack", 3, 'TipX, 'TipY, 9, true;
+	return;
+}
+
+// F_RootWash: under the Sea: the ceiling bursts where somebody's standing, 2.5 seconds after the mark, and washes
+// everything there to the tip.
+function	script	F_RootWash	{
+	.@npc$ = instance_npcname("#wash" + 'Ground);
+	.@map$ = instance_mapname('Map$);
+	if (!'WashOn) {
+		.@n = getmapunits(BL_PC, .@map$, .@aids);
+		if (!.@n)
+			return;
+		getmapxy .@m$, 'WashX, 'WashY, BL_PC, .@aids[rand(.@n)];
+		movenpc .@npc$, 'WashX, 'WashY;
+		specialeffect EF_LOCKON, AREA, .@npc$;
+		'WashOn = 1;
+		'WashAt = 'Tick + 5;
+		return;
+	}
+	'WashOn = 0;
+	'WashAt = 'Tick + 25;
+	specialeffect EF_WATERBALL2, AREA, .@npc$;
+	specialeffect EF_BUBBLE, AREA, .@npc$;
+	.@n = getareaunits(BL_MOB, .@map$, 'WashX - 3, 'WashY - 3, 'WashX + 3, 'WashY + 3, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (.@gids[.@i] != 'Boss)
+			callfunc "F_RootSweep", .@gids[.@i];
+	.@n = getareaunits(BL_PC, .@map$, 'WashX - 3, 'WashY - 3, 'WashX + 3, 'WashY + 3, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (Hp) {
+			dispbottom "The ceiling bursts, and washes you to the root!", 0x88CCFF;
+			callfunc "F_RootBeside", instance_id();
+		}
+		detachrid;
+	}
+	return;
+}
+
+// F_RootSweep <monster>: it lands near the tip.
+function	script	F_RootSweep	{
+	.@map$ = instance_mapname('Map$);
+	getfreecell .@map$, .@x, .@y, 'TipX, 'TipY, 5, 5;
+	unitwarp getarg(0), .@map$, .@x, .@y;
+	return;
+}
+
+//===== The run ==============================================
+// What runs each run, twice a second. It stands on the first ground whatever floor the party is on.
+root_wood,150,19,0	script	#rootmind	HIDDEN_NPC,{
+	end;
+
+OnInstanceInit:
+	'Root = 1;
+	'Way = 1;	// the least HP F_WayScale gives a Waystone's monsters
+	'Venture = 99;	// no Waystone, for the code that tells them apart
+	'State = 0;
+	'Ground = 0;
+	'Map$ = "root_wood";
+	'Start = 1;
+	'TipX = $@RootLandX[0];
+	'TipY = $@RootLandY[0];
+	end;
+
+OnBegin:
+	if ('State)
+		end;
+	.@map$ = instance_mapname('Map$);
+	'State = 1;
+	'Lit = $@RootLanterns;
+	'Tick = 0;
+	'BossId = 0;
+	'StartTick = gettimetick(2);
+	'Tip$ = instance_npcname("The Root#tip" + 'Ground);
+	.@n = getmapunits(BL_PC, .@map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		callfunc "F_RootEmpty";
+		if (checkquest(99007) == 1) {
+			dispbottom "Whatever dies near the root feeds it. Fight beside it, and go with it when it grows.", 0xFFE070;
+			dispbottom "There are three lanterns for all of you. A death puts one out, and there's no clock.", 0xFFE070;
+		}
+		detachrid;
+	}
+	callfunc "F_RootFloor", 'Start;
+	initnpctimer;
+	end;
+
+OnTimer500:
+	if ('State != 1)
+		end;
+	initnpctimer;
+	freeloop(1);
+	'Tick++;
+	if ('Arriving) {
+		.@map$ = instance_mapname('Map$);
+		if (getmapusers(.@map$) < getmapunits(BL_PC, .@map$) && 'Tick < 'Arriving)
+			end;
+		'Arriving = 0;
+		callfunc "F_RootArrive";
+		end;
+	}
+	if ('Step == 1)
+		callfunc "F_RootGrow";
+	else if ('WashAt && 'Tick >= 'WashAt && ('Step == 2 || 'Step == 3))
+		callfunc "F_RootWash";
+	if ('Tick % 2)
+		end;
+	if ('Step == 2)
+		callfunc "F_RootTend";
+	else if ('Step == 3)
+		callfunc "F_RootFight";
+	end;
+
+// OnFed: something fed a root.
+OnFed:
+	if ('State != 1)
+		end;
+	if ('Step == 2) {
+		if ('Fed >= 'Need)
+			callfunc "F_RootTurn";
+		else
+			callfunc "F_RootShow";
+	} else if ('Step == 3)
+		callfunc "F_RootFull";
+	end;
+
+// OnDown: everybody goes down to the landing.
+OnDown:
+	if ('State != 1 || 'Step != 4)
+		end;
+	.@old$ = instance_mapname('Map$);
+	callfunc "F_RootClear";
+	'Ground = ('Floor - 1) / 10 % 3;
+	'Map$ = $@RootMap$['Ground];
+	'TipX = $@RootLandX['Ground];
+	'TipY = $@RootLandY['Ground];
+	'Step = 5;
+	callfunc "F_RootBring", .@old$;
+	.@map$ = instance_mapname('Map$);
+	disablenpc instance_npcname("Your Lantern#hung" + 'Ground);
+	.@n = getmapunits(BL_PC, .@map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		percentheal 100, 100;
+		if (callfunc("F_RootSafe", 'Floor))
+			dispbottom "You can start from this landing now.", 0x99DD77;
+		detachrid;
+	}
+	end;
+
+// OnDark: the last lantern is out.
+OnDark:
+	if ('State != 1)
+		end;
+	'State = 3;
+	stopnpctimer;
+	sleep 3000;
+	.@n = getmapunits(BL_PC, instance_mapname('Map$), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (Hp <= 0)
+			recovery 0, getcharid(0);
+		dispbottom "It's dark. Something takes you by the collar, and sets you down at the top. You got to floor " + 'Floor +
+			"." + (#RootBest ? " The deepest you've finished is floor " + #RootBest + "." : ""), 0xFF9966;
+		callfunc "F_RootHome";
+		detachrid;
+	}
+	end;
+
+// OnBell: everything on the floor comes to the tip.
+OnBell:
+	.@n = getmapunits(BL_MOB, instance_mapname('Map$), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (.@gids[.@i] != 'Boss)
+			callfunc "F_RootSweep", .@gids[.@i];
+	end;
+
+// OnGrub: what's on the floor already drops twice as much, but for the boss.
+OnGrub:
+	.@n = getmapunits(BL_MOB, instance_mapname('Map$), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@gids[.@i] == 'Boss)
+			continue;
+		getunitdata .@gids[.@i], .@mob;
+		setunitdata .@gids[.@i], UMOB_DROPRATE, .@mob[UMOB_DROPRATE] * 2;
+	}
+	end;
+}
+
+// F_RootHome: the attached player is back in Selvage, without their Windfalls.
+function	script	F_RootHome	{
+	callfunc "F_RootEmpty";
+	warp "a6_camp", $@RootTop[0], $@RootTop[1];
+	return;
+}
+
+// callfunc("F_RootSafe", <floor>): whether the attached account can start from the landing below that floor.
+function	script	F_RootSafe	{
+	if (getarg(0) % 10)	// a lantern counts for everybody who was there, however far they'd come
+		return (#RootTied & 1 << getarg(0) / 10) != 0;
+	return #RootBest >= getarg(0);
+}
+
+// callfunc("F_RootLeads"): whether the attached player picks the way: they're alone, they lead the party, or its leader
+// isn't here.
+function	script	F_RootLeads	{
+	if (!getcharid(1) || is_party_leader())
+		return true;
+	.@leader = getpartyleader(getcharid(1), 2);
+	.@n = getmapunits(BL_PC, strcharinfo(3), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (convertpcinfo(.@aids[.@i], CPC_CHAR) == .@leader)
+			return false;
+	return true;
+}
+
+//===== The root and what's around it ========================
+-	script	RootTip	-1,{
+	if ('State != 1 || !'Step)
+		end;
+	mes "[The Root]";
+	if ('Step == 4) {
+		mes "It's found a gap in the floor. It looks down, and then at you.";
+		.@n = getmapunits(BL_PC, instance_mapname('Map$), .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			.@wait += 'Got[convertpcinfo(.@aids[.@i], CPC_CHAR)] != 'Floor;
+		if (.@wait)
+			mes "^FF0000" + (.@n == 1 ? "You haven't" : (.@wait == 1 ? "One of you hasn't" : .@wait + " of you haven't")) +
+				" opened the chest yet. " +
+				"It stays behind.^000000";
+		if (!callfunc("F_RootLeads")) {
+			mes "^777777(Your party's leader says when.)^000000";
+			close;
+		}
+		if (select("Go down with it:Not yet") == 2)
+			close;
+		close2;
+		donpcevent instance_npcname("#rootmind") + "::OnDown";
+		end;
+	}
+	mes "It glows, and it waits. It's hungry.";
+	mes "^0000FFFloor " + 'Floor + "^000000, " + $@RootGround$['Ground] + ". " + callfunc("F_RootLit", 'Lit);
+	mes "Whatever dies within " + $@RootNear + " cells of it feeds it. It's had ^0000FF" + min('Fed, 'Need) + " of the " +
+		'Need + "^000000 it needs to " + ('Step == 3 ? "grab " + getmonsterinfo('BossId, MOB_NAME) : "grow on") + ".";
+	if (select("Leave it be:Climb out (the last one out ends the run)") == 1)
+		close;
+	mes "[The Root]";
+	mes "Climb out? You keep what you've earned. Your Windfalls stay down here.";
+	if (select("Stay:Climb out") == 1)
+		close;
+	close2;
+	callfunc "F_RootLeave";
+	end;
+
+OnShow:
+	delwaitingroom;
+	if ('Sign$ != "")
+		waitingroom 'Sign$, 0;
+	end;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+// F_RootLeave: the attached player goes home. Whoever's last ends the run.
+function	script	F_RootLeave	{
+	if (getmapunits(BL_PC, instance_mapname('Map$)) <= 1)
+		'State = 3;
+	callfunc "F_RootHome";
+	return;
+}
+
+-	script	RootOther	-1,{
+	dispbottom "It's pale, and it's growing up. It leans over to have a look at you.", 0xFF9966;
+	end;
+
+OnShow:
+	delwaitingroom;
+	if ('TheirSign$ != "")
+		waitingroom 'TheirSign$, 0;
+	end;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+// What only shows: the root's arches, and where the ceiling bursts.
+-	script	RootArch	-1,{
+	end;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+-	script	RootWash	-1,{
+	end;
+}
+
+-	script	RootWindfall	-1,{
+	explode(.@part$, strnpcinfo(2), "_");
+	.@k = atoi(.@part$[1]);
+	if (callfunc("F_RootBag") >= $@RootCarry) {
+		dispbottom "You can't carry more than " + $@RootCarry + " Windfalls. Use one first.", 0xFF9966;
+		end;
+	}
+	if (!checkweight('Wind[.@k], 1)) {
+		dispbottom "You're carrying too much to pick it up.", 0xFF9966;
+		end;
+	}
+	disablenpc instance_npcname("Windfall#" + strnpcinfo(2));	// its name shows what it is
+	getitem 'Wind[.@k], 1;
+	end;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+// A jar: a pack, a treasure, a Windfall or a bang.
+-	script	RootJar	-1,{
+	if ('State != 1 || Hp <= 0)
+		end;
+	getmapxy .@m$, .@x, .@y, BL_NPC, instance_npcname(strnpcinfo(0));
+	disablenpc instance_npcname(strnpcinfo(0));
+	specialeffect2 EF_BASH;
+	.@r = rand(100);
+	if (.@r < 40) {
+		showscript "It's occupied!", getcharid(3);
+		callfunc "F_RootPack", 3, .@x, .@y, 2;
+	} else if (.@r < 65) {
+		.@zeny = 1000 * 'WayTier;
+		Zeny += .@zeny;
+		if (checkweight(60001, 'WayTier / 2))
+			getitem 60001, 'WayTier / 2;	// Awakening Shards
+		showscript callfunc("F_InsertComma", .@zeny) + " zeny and some shards!", getcharid(3);
+	} else if (.@r < 80) {
+		.@wind = callfunc("F_RootWindRoll");
+		if (callfunc("F_RootBag") < $@RootCarry && checkweight(.@wind, 1)) {
+			showscript "A Windfall!", getcharid(3);
+			getitem .@wind, 1;
+		} else
+			showscript "A Windfall, and no hand free for it.", getcharid(3);
+	} else {
+		specialeffect2 EF_FIREPILLARBOMB;
+		.@aid = getcharid(3);
+		callfunc "F_Struck", .@aid, 15, "The jar goes off in your hands!";
+		attachrid .@aid;
+		callfunc "F_MobBlast", .@x, .@y, 4, 50, 20, 3, "Jar";
+	}
+	end;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+// The chest a boss leaves, once for each player.
+-	script	RootChest	-1,{
+	mes "[Chest]";
+	if ('Got[getcharid(0)] == 'Floor) {
+		mes "You've had your share.";
+		close;
+	}
+	.@depth = 'Floor / 25;
+	.@finds = 3 + .@depth;
+	.@stones = $@WayStones[min('WayTier, 30)];
+	setarray .@id, 60001, 60002, 60003, 60004, 60005, 60186, 60728, 60776, callfunc("F_SideGear", 0, true);
+	setarray .@amount, .@finds * 'WayTier, .@finds, .@finds, .@finds, .@finds, .@finds, .@stones, 1 + .@depth, 1;
+	.@hat = 'Floor >= 10 && !(#RootFirst & 1);
+	if (.@hat) {
+		.@id[9] = 60777;
+		.@amount[9] = 1;
+	}
+	if (!checkweight2(.@id, .@amount)) {
+		mes "You're carrying too much. Make some room first.";
+		close;
+	}
+	'Got[getcharid(0)] = 'Floor;
+	.@zeny = 60000 + 20000 * 'WayTier;
+	Zeny += .@zeny;
+	getitem 60728, .@stones;	// Selvage's Tempering Stones
+	getitem 60776, 1 + .@depth;	// Deepwood Knots
+	callfunc "F_SideGear", 2 + (.@depth > 0);
+	callfunc "F_WayFinds", .@finds;
+	mes "It's full of what fell down here before you did: " + callfunc("F_InsertComma", .@zeny) + " zeny, " + .@finds +
+		" finds, a piece of gear, and ^0000FF" + (1 + .@depth) + " Deepwood Knot" + (.@depth ? "s" : "") + "^000000.";
+	if (.@hat) {
+		#RootFirst |= 1;
+		getitem 60777, 1;
+		mes "^0000FFTen floors down:^000000 a lantern to wear. It still works.";
+	}
+	if ('Floor >= 75 && !achievementexists(290012))
+		achievementcomplete 290012;	// the title Still Going
+	callfunc "F_HonorCheck";
+	close;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+//===== Landings =============================================
+-	script	RootLanding	-1,{
+	mes "[The Root]";
+	if (!'State) {
+		mes "It's waiting at the edge. It looks at you, then down, then at you again.";
+		.@leads = callfunc("F_RootLeads");
+		if (!.@leads)
+			mes "^777777(Your party's leader says when.)^000000";
+		.@pick = select((.@leads ? "Go down to floor " + 'Start : "") + ":Climb back up:Not yet");
+		if (.@pick == 3)
+			close;
+		close2;
+		if (.@pick == 1)
+			donpcevent instance_npcname("#rootmind") + "::OnBegin";
+		else if (!'State)
+			callfunc "F_RootHome";
+		end;
+	}
+	if ('State != 1 || 'Step != 5)
+		close;
+	.@floor = 'Floor;
+	mes "Floor " + .@floor + " is behind you. " + callfunc("F_RootLit", 'Lit);
+	.@safe = callfunc("F_RootSafe", .@floor);
+	.@hook = !.@safe && .@floor % 10;
+	if (.@safe)
+		mes "^009900You can start from here next time.^000000";
+	else if (!.@hook)
+		mes "You can start from here once you've finished floor " + .@floor + " yourself.";
+	else
+		mes "There's a hook in the wall. ^0000FFHang a lit lantern here^000000, and you can start from this landing next " +
+			"time. You'd go on with one fewer.";
+	.@leads = callfunc("F_RootLeads");
+	if (!.@leads)
+		mes "^777777(Your party's leader says when you go on.)^000000";
+	.@pick = select((.@leads ? "Go on to floor " + (.@floor + 1) : "") + ":" + (.@hook ? "Hang a lantern here" : "") +
+		":Climb out (the last one out ends the run):Stay a while");
+	if (.@pick == 4)
+		close;
+	if ('State != 1 || 'Step != 5 || 'Floor != .@floor)
+		close;	// somebody else was quicker
+	if (.@pick == 3) {
+		close2;
+		callfunc "F_RootLeave";
+		end;
+	}
+	if (.@pick == 1) {
+		close2;
+		callfunc "F_RootFloor", .@floor + 1;
+		end;
+	}
+	mes "[The Root]";
+	if ('Lit < 2) {
+		mes "You need the last one to see by.";
+		close;
+	}
+	mes "Hang one here for good? You'd go on with " + ('Lit - 1) + ". It counts for everybody in your party who's here.";
+	if (select("Hang it:Keep it") == 2)
+		close;
+	close2;
+	if ('Lit < 2 || 'Step != 5 || 'Floor != .@floor || callfunc("F_RootSafe", .@floor))
+		end;	// somebody else was quicker
+	'Lit--;
+	.@n = getmapunits(BL_PC, strcharinfo(3), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		#RootTied |= 1 << .@floor / 10;
+		detachrid;
+	}
+	enablenpc instance_npcname("Your Lantern#hung" + 'Ground);
+	instance_announce 0, "A lantern hangs below floor " + .@floor + " now, and you can start from there. " +
+		callfunc("F_RootLit", 'Lit), bc_map, 0x99DD77;
+	end;
+}
+
+-	script	RootBasket	-1,{
+	mes "[Basket]";
+	mes "It's on a very long rope. If you put something in it and pull twice, Dagny's Kafra friend at the top takes care " +
+		"of it.";
+	if (select("Open your storage:Leave it") == 2)
+		close;
+	close2;
+	openstorage;
+	end;
+}
+
+// The letter that came up at this landing. Reading it keeps it for the site.
+-	script	RootLetter	-1,{
+	.@k = 'State == 1 ? 'Floor / 5 : 0;
+	if (!.@k || .@k >= getarraysize($@RootLetter$)) {
+		dispbottom "There's a string going down into the dark. Nothing's tied to it.", 0xCCCCCC;
+		end;
+	}
+	mes "[A Letter on a String]";
+	mes "^777777It's very neat handwriting, and the paper's damp.^000000";
+	mes "\"" + $@RootLetter$[.@k] + "\"";
+	if (!(#RootLetters & 1 << .@k)) {
+		#RootLetters |= 1 << .@k;
+		mes "^777777(You keep it. Dagny has a tin for them.)^000000";
+	}
+	close;
+}
+
+-	script	RootHung	-1,{
+	dispbottom "Your lantern. You could find your way back here in the dark, which is the idea.", 0xFFCC66;
+	end;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+//===== Which Way Is Down ====================================
+// Dagny, a wellsinker, sits by the hole a root's tip came up through. Her quest (99007) is three floors, for fourth
+// classes with Outward (90601). RootQuest is 1 on the way there and 2 once they're behind the character.
+a6_camp,67,58,6	script	Wellsinker Dagny#a6	4_F_EINOLD,{
+	.@quest = checkquest(99007);
+	mes "[Dagny]";
+	if (.@quest == -1) {
+		if (!callfunc("F_FourthClass", eaclass()) || checkquest(90601) != 2) {
+			mes "I sink wells. You dig until you reach water, and then you stop. That's the whole trade.";
+			mes "^777777She looks at the hole next to her.^000000 I didn't dig this one, and I don't know when it stops.";
+			mes "^777777(Come back as a fourth class who has finished Outward.)^000000";
+			close;
+		}
+		mes "I sink wells. Forty-one of them. You dig until you reach water, and then you stop, and people thank you.";
+		next;
+		mes "[Dagny]";
+		mes "I didn't dig this one. ^0000FFThat did.^000000 ^777777The tip of a root is looking at you over the edge of " +
+			"the hole.^000000 It came up through the floor, had a look at all of us, and went back down. I let a line down " +
+			"after it. I ran out of line.";
+		next;
+		mes "[Dagny]";
+		mes "So I hung my plumb bob in there, to see which way it goes. It doesn't point down. It points ^0000FFat the " +
+			"root^000000. Fifty years I've been doing this, and nobody told me down could move.";
+		next;
+		mes "[Dagny]";
+		mes "Go with it for me? ^0000FFThree floors.^000000 It grows on whatever dies next to it, so stay close, and " +
+			"when it goes around a corner, you go too. Take the lanterns. There are three, for all of you, and when " +
+			"somebody falls, one goes out. There's no hurry.";
+		mes "^777777(" + callfunc("F_PowerLine", 200, 201) + ")^000000";
+		next;
+		if (select("I'll go:Not now") == 2)
+			close;
+		setquest 99007;
+		RootQuest = 1;
+		questinfo_refresh;
+		mes "[Dagny]";
+	} else if (.@quest == 1 && RootQuest == 2) {
+		mes "Three floors, and it was still going? What was down there?";
+		next;
+		mes "[Dagny]";
+		mes "The Greenwood. From underneath. ^777777She writes that down.^000000 So it isn't under Selvage. It's under " +
+			"everything. I'd bet my bucket there's sand after that, and I like my bucket.";
+		next;
+		callfunc "F_SideDone", 99007, "#UnmadeLegacy", 4096, 250, "Which Way Is Down";
+		callfunc "F_SkySidePay", 60728;
+		questinfo_refresh;
+		mes "[Dagny]";
+		mes "My line came back up while you were gone. ^0000FFSomebody's tied a knot in it.^000000 It's a good knot. It " +
+			"wasn't me, and it wasn't you.";
+		mes "I used to want to know what's at the bottom. Now I want to know ^0000FFwho^000000.";
+		next;
+		mes "[Dagny]";
+		mes "Go as deep as you like. There are landings on the way, and you can start again from some of them. If you find " +
+			"anything tied to my line, it's yours. I've got a tin to keep it in.";
+		next;
+		mes "[Dagny]";
+	}
+	.@id = callfunc("F_RootOpen");
+	if (.@id) {
+		.@in = getmapunits(BL_PC, instance_mapname(getinstancevar('Map$, .@id), .@id));
+		if (getinstancevar('State, .@id))
+			mes "You've still got a run going, on ^0000FFfloor " + getinstancevar('Floor, .@id) + "^000000. " +
+				callfunc("F_RootLit", getinstancevar('Lit, .@id));
+		else
+			mes "The root's waiting for you, down on the landing.";
+	} else {
+		mes "Mind the edge.";
+		if (#RootBest)
+			mes "The deepest you've finished is ^0000FFfloor " + #RootBest + "^000000.";
+	}
+	next;
+	switch (select((.@id ? "Go back down" : "Go down") + ":" + (.@id && !.@in ? "Give that run up" : "") +
+		":How does it work?:" + (#RootLetters ? "The tin of letters" : "") + ":Not now")) {
+	case 1:
+		if (!.@id)
+			callsub S_Down;
+		else if (callfunc("F_RootOpen") != .@id) {
+			mes "[Dagny]";
+			mes "It's over. The line's gone slack.";
+			close;
+		} else
+			callfunc "F_RootBeside", .@id;
+		end;
+	case 2:
+		if (callfunc("F_RootOpen") == .@id) {	// not with &&, which would read a run that's gone and crash the server
+			if (!getmapunits(BL_PC, instance_mapname(getinstancevar('Map$, .@id), .@id)))
+				instance_destroy .@id;
+		}
+		callfunc "F_RootEmpty";
+		mes "[Dagny]";
+		mes "I'll pull the lanterns up. What you brought back is still yours.";
+		close;
+	case 3:
+		callsub S_How;
+		close;
+	case 4:
+		callsub S_Tin;
+		close;
+	}
+	close;
+
+// S_Down: a run from the first floor, or from a landing the account can start from.
+S_Down:
+	while (#RootTied >> .@lanterns)
+		.@lanterns++;
+	for (.@f = max(#RootBest / 5 * 5, 10 * .@lanterns - 5); .@f > 0; .@f -= 5) {
+		if (callfunc("F_RootSafe", .@f)) {
+			.@below[.@n] = .@f;
+			.@line$[.@n++] = "Floor " + (.@f + 1);
+		}
+	}
+	if (.@n) {
+		.@line$[.@n++] = "Floor 1";
+		mes "[Dagny]";
+		mes "From where?";
+		next;
+		.@pick = callfunc("F_PickLine", .@line$, .@n);
+		if (.@pick < 0)
+			close;
+	}
+	if (callfunc("F_RootOpen")) {
+		mes "[Dagny]";
+		mes "Somebody in your party was quicker. Ask me again, and I'll send you after them.";
+		close;
+	}
+	.@from = .@n ? .@below[.@pick] : 0;
+	.@id = callfunc("F_DeepOpen", "root_wood", "The World Root", "Dagny");
+	.@g = max(0, .@from - 1) / 10 % 3;
+	setinstancevar 'Start, .@from + 1, .@id;
+	setinstancevar 'Ground, .@g, .@id;
+	setinstancevar 'Map$, $@RootMap$[.@g], .@id;
+	setinstancevar 'TipX, $@RootLandX[.@g], .@id;
+	setinstancevar 'TipY, $@RootLandY[.@g], .@id;
+	callfunc "F_RootEmpty";
+	callfunc "F_RootBeside", .@id;
+	return;
+
+S_How:
+	mes "[Dagny]";
+	mes "There's a tip, and it's hungry. ^0000FFWhatever dies within " + $@RootNear + " cells of it feeds it.^000000 When " +
+		"it's had enough, it grows around the next bend, and after three of those it finds a way down and takes you along. " +
+		"Things keep coming while it waits, and there's no clock.";
+	next;
+	mes "[Dagny]";
+	mes "^0000FFThree lanterns, for all of you.^000000 A death puts one out, and you wake up next to the root. When all three " +
+		"are out, you're back up here with me. You keep what you've earned.";
+	next;
+	mes "[Dagny]";
+	mes "Side tunnels have ^0000FFWindfalls^000000 in them. They fell in, up here somewhere. You can carry " +
+		$@RootCarry + ", and they only work down there.";
+	next;
+	mes "[Dagny]";
+	mes "Every ^0000FFfifth floor^000000 something big is in the way. Feed the root enough, and it grabs the big thing " +
+		"and holds it still. Hit it then, because it takes a lot more damage while it's held. It leaves a chest, and " +
+		"after that there's a landing.";
+	next;
+	mes "[Dagny]";
+	mes "Every ^0000FFsecond landing^000000 you can start from next time. At the others there's a hook. Hang one of your " +
+		"lanterns on it, and you can start from there too. You'd go on with one fewer. I can't tell you when that's a " +
+		"good idea.";
+	next;
+	mes "[Dagny]";
+	mes "And tell me if you see the bottom.";
+	return;
+
+S_Tin:
+	.@n = getarraysize($@RootLetter$);
+	for (.@k = 1; .@k < .@n; .@k++) {
+		if (!(#RootLetters & 1 << .@k))
+			continue;
+		if (.@shown % 5 == 0) {
+			if (.@shown)
+				next;
+			mes "[A Tin of Letters]";
+		}
+		.@shown++;
+		mes "^777777Floor " + .@k * 5 + ":^000000 \"" + $@RootLetter$[.@k] + "\"";
+	}
+	return;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW,
+		"checkquest(99007) == -1 && checkquest(90601) == 2 && callfunc(\"F_FourthClass\", eaclass())";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99007) == 1 && RootQuest == 2";
+	end;
+}
+
+a6_camp,69,57,4	script	The Root#a6	31857,{
+	dispbottom "It looks at you. It looks at the hole. It looks at you again.", 0xFFE070;
+	end;
+}
+
+//===== Where they stand =====================================
+// The ones that move start at their map's ring.
+root_wood,150,60,4	duplicate(RootTip)	The Root#tip0	31857
+root_wood,144,58,4	duplicate(RootChest)	Chest#root0	4_TREASURE_BOX
+root_wood,150,60,0	duplicate(RootWash)	#wash0	HIDDEN_NPC
+root_wood,150,60,4	duplicate(RootArch)	#arch0_0	31858
+root_wood,150,60,4	duplicate(RootArch)	#arch0_1	31858
+root_wood,150,60,4	duplicate(RootArch)	#arch0_2	31858
+root_wood,150,60,4	duplicate(RootArch)	#arch0_3	31858
+root_wood,150,60,4	duplicate(RootArch)	#arch0_4	31858
+root_wood,150,60,4	duplicate(RootArch)	#arch0_5	31858
+root_wood,150,60,4	duplicate(RootArch)	#arch0_6	31858
+root_wood,150,60,4	duplicate(RootArch)	#arch0_7	31858
+root_wood,150,60,4	duplicate(RootArch)	#arch0_8	31858
+root_wood,150,60,4	duplicate(RootArch)	#arch0_9	31858
+root_wood,150,60,4	duplicate(RootArch)	#arch0_10	31858
+root_wood,150,60,4	duplicate(RootArch)	#arch0_11	31858
+root_wood,150,60,4	duplicate(RootWindfall)	Windfall#w0_0	31860
+root_wood,150,60,4	duplicate(RootWindfall)	Windfall#w0_1	31860
+root_wood,150,60,4	duplicate(RootWindfall)	Windfall#w0_2	31860
+root_wood,150,60,4	duplicate(RootJar)	Jar#jar0_0	POT_DOFLE
+root_wood,150,60,4	duplicate(RootJar)	Jar#jar0_1	POT_DOFLE
+root_wood,150,60,4	duplicate(RootJar)	Jar#jar0_2	POT_DOFLE
+root_wood,150,60,4	duplicate(RootJar)	Jar#jar0_3	POT_DOFLE
+root_wood,150,60,4	duplicate(RootJar)	Jar#jar0_4	POT_DOFLE
+root_wood,150,60,4	duplicate(RootJar)	Jar#jar0_5	POT_DOFLE
+root_wood,150,60,4	duplicate(RootJar)	Jar#jar0_6	POT_DOFLE
+root_wood,150,22,4	duplicate(RootLanding)	The Root#land0	31857
+root_wood,146,21,4	duplicate(RootBasket)	Basket#land0	4_WOODBOX
+root_wood,154,21,4	duplicate(RootLetter)	String#land0	4_EP18_PAPERS
+root_wood,157,19,4	duplicate(RootHung)	Your Lantern#hung0	4_NFWISP
+root_wood	mapflag	noteleport
+root_wood	mapflag	noreturn
+root_wood	mapflag	nomemo
+root_wood	mapflag	nosave	SavePoint
+root_wood	mapflag	nobranch
+
+root_sand,150,50,4	duplicate(RootTip)	The Root#tip1	31857
+root_sand,144,48,4	duplicate(RootChest)	Chest#root1	4_TREASURE_BOX
+root_sand,150,50,0	duplicate(RootWash)	#wash1	HIDDEN_NPC
+root_sand,150,50,4	duplicate(RootArch)	#arch1_0	31858
+root_sand,150,50,4	duplicate(RootArch)	#arch1_1	31858
+root_sand,150,50,4	duplicate(RootArch)	#arch1_2	31858
+root_sand,150,50,4	duplicate(RootArch)	#arch1_3	31858
+root_sand,150,50,4	duplicate(RootArch)	#arch1_4	31858
+root_sand,150,50,4	duplicate(RootArch)	#arch1_5	31858
+root_sand,150,50,4	duplicate(RootArch)	#arch1_6	31858
+root_sand,150,50,4	duplicate(RootArch)	#arch1_7	31858
+root_sand,150,50,4	duplicate(RootArch)	#arch1_8	31858
+root_sand,150,50,4	duplicate(RootArch)	#arch1_9	31858
+root_sand,150,50,4	duplicate(RootArch)	#arch1_10	31858
+root_sand,150,50,4	duplicate(RootArch)	#arch1_11	31858
+root_sand,150,50,4	duplicate(RootWindfall)	Windfall#w1_0	31860
+root_sand,150,50,4	duplicate(RootWindfall)	Windfall#w1_1	31860
+root_sand,150,50,4	duplicate(RootWindfall)	Windfall#w1_2	31860
+root_sand,150,50,4	duplicate(RootJar)	Jar#jar1_0	POT_DOFLE
+root_sand,150,50,4	duplicate(RootJar)	Jar#jar1_1	POT_DOFLE
+root_sand,150,50,4	duplicate(RootJar)	Jar#jar1_2	POT_DOFLE
+root_sand,150,50,4	duplicate(RootJar)	Jar#jar1_3	POT_DOFLE
+root_sand,150,50,4	duplicate(RootJar)	Jar#jar1_4	POT_DOFLE
+root_sand,150,50,4	duplicate(RootJar)	Jar#jar1_5	POT_DOFLE
+root_sand,150,50,4	duplicate(RootJar)	Jar#jar1_6	POT_DOFLE
+root_sand,150,18,4	duplicate(RootLanding)	The Root#land1	31857
+root_sand,146,17,4	duplicate(RootBasket)	Basket#land1	4_WOODBOX
+root_sand,154,17,4	duplicate(RootLetter)	String#land1	4_EP18_PAPERS
+root_sand,157,15,4	duplicate(RootHung)	Your Lantern#hung1	4_NFWISP
+root_sand	mapflag	noteleport
+root_sand	mapflag	noreturn
+root_sand	mapflag	nomemo
+root_sand	mapflag	nosave	SavePoint
+root_sand	mapflag	nobranch
+
+root_sea,150,60,4	duplicate(RootTip)	The Root#tip2	31857
+root_sea,144,58,4	duplicate(RootChest)	Chest#root2	4_TREASURE_BOX
+root_sea,150,60,0	duplicate(RootWash)	#wash2	HIDDEN_NPC
+root_sea,150,60,4	duplicate(RootArch)	#arch2_0	31858
+root_sea,150,60,4	duplicate(RootArch)	#arch2_1	31858
+root_sea,150,60,4	duplicate(RootArch)	#arch2_2	31858
+root_sea,150,60,4	duplicate(RootArch)	#arch2_3	31858
+root_sea,150,60,4	duplicate(RootArch)	#arch2_4	31858
+root_sea,150,60,4	duplicate(RootArch)	#arch2_5	31858
+root_sea,150,60,4	duplicate(RootArch)	#arch2_6	31858
+root_sea,150,60,4	duplicate(RootArch)	#arch2_7	31858
+root_sea,150,60,4	duplicate(RootArch)	#arch2_8	31858
+root_sea,150,60,4	duplicate(RootArch)	#arch2_9	31858
+root_sea,150,60,4	duplicate(RootArch)	#arch2_10	31858
+root_sea,150,60,4	duplicate(RootArch)	#arch2_11	31858
+root_sea,150,60,4	duplicate(RootWindfall)	Windfall#w2_0	31860
+root_sea,150,60,4	duplicate(RootWindfall)	Windfall#w2_1	31860
+root_sea,150,60,4	duplicate(RootWindfall)	Windfall#w2_2	31860
+root_sea,150,60,4	duplicate(RootJar)	Jar#jar2_0	POT_DOFLE
+root_sea,150,60,4	duplicate(RootJar)	Jar#jar2_1	POT_DOFLE
+root_sea,150,60,4	duplicate(RootJar)	Jar#jar2_2	POT_DOFLE
+root_sea,150,60,4	duplicate(RootJar)	Jar#jar2_3	POT_DOFLE
+root_sea,150,60,4	duplicate(RootJar)	Jar#jar2_4	POT_DOFLE
+root_sea,150,60,4	duplicate(RootJar)	Jar#jar2_5	POT_DOFLE
+root_sea,150,60,4	duplicate(RootJar)	Jar#jar2_6	POT_DOFLE
+root_sea,150,22,4	duplicate(RootLanding)	The Root#land2	31857
+root_sea,146,21,4	duplicate(RootBasket)	Basket#land2	4_WOODBOX
+root_sea,154,21,4	duplicate(RootLetter)	String#land2	4_EP18_PAPERS
+root_sea,157,19,4	duplicate(RootHung)	Your Lantern#hung2	4_NFWISP
+root_sea	mapflag	noteleport
+root_sea	mapflag	noreturn
+root_sea	mapflag	nomemo
+root_sea	mapflag	nosave	SavePoint
+root_sea	mapflag	nobranch
+
+root_end,52,32,4	duplicate(RootTip)	The Root#tip3	31857
+root_end,46,36,4	duplicate(RootChest)	Chest#root3	4_TREASURE_BOX
+root_end,52,70,4	duplicate(RootOther)	Another Root#other	31859
+root_end,52,32,0	duplicate(RootWash)	#wash3	HIDDEN_NPC
+root_end	mapflag	noteleport
+root_end	mapflag	noreturn
+root_end	mapflag	nomemo
+root_end	mapflag	nosave	SavePoint
+root_end	mapflag	nobranch
+

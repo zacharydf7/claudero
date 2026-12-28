@@ -19,9 +19,9 @@ import { Game } from "./calc/game.ts";
 import { savedAccountLayer } from "./calc/status.ts";
 import { COMMUNITY_PLAYERS, communityPage } from "./communityViews.ts";
 import {
-  canRank, catalystKey, craftChoices, craftOffer, craftTrade, fuseChoices, haveIn, isCrafting, isTrade, materialIds,
-  ownedCopies, POOLS, pullCost, reforgeReview, refineTry, salvageAll, salvageYield, spareKey, type CraftingData,
-  uniqueRank,
+  canKnot, canRank, catalystKey, craftChoices, craftOffer, craftTrade, fuseChoices, haveIn, isCrafting, isTrade,
+  knotKey, materialIds, type OwnedCopy, ownedCopies, POOLS, pullCost, reforgeReview, refineTry, salvageAll,
+  salvageYield, spareKey, type CraftingData, uniqueRank,
 } from "./crafting.ts";
 import {
   corruptConfirmPage, craftingPage, fuseConfirmPage, fuseValue, pullConfirmPage, salvageConfirmPage, type BenchView,
@@ -63,7 +63,7 @@ import { ALMANAC_PAGES, almanacTab, type AlmanacPage, type VisitView } from "./g
 import type { JournalData } from "./journal.ts";
 import {
   bestiaryAreas, binderPanel, CODEX_KINDS, CODEX_SORTS, CODEX_STATES, elsewhereGroups, JOURNAL_SHOWS, JOURNAL_TABS,
-  journalFrame, journalPage, PIN_LIMIT, REGION_NAMES, type AlbumView,
+  journalFrame, journalPage, PIN_LIMIT, REGION_NAMES, type AlbumView, type FeatureTab, type JournalTab,
 } from "./journalViews.ts";
 import { GARDEN_CHEST, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
 import type { LooksData } from "./looks.ts";
@@ -73,6 +73,8 @@ import { ATLAS_KINDS, type AtlasData, atlasKeys, atlasOffer, atlasProgress, tree
 import { atlasPage } from "./atlasViews.ts";
 import { bootsUpgrades, CANDY_CANE, isBoots, isRelicTrade, MAX_RELIC_TRADE, type RelicInstance } from "./relics.ts";
 import { relicsPage } from "./relicsViews.ts";
+import { ROOT_KEYS, type RootData, rootDepths, rootOpen, rootRecord } from "./root.ts";
+import { rootTab } from "./rootViews.ts";
 import { ITEM_DO, loadLootItems, lootFilterName, lootSettingsChange, lootSettingsText, MAX_LOOT_FILTERS,
   parseLootSettings } from "./lootFilter.ts";
 import { lootFilterCard, lootFilterDeletePage, lootFilterPage, lootFiltersPage, lootKeepGroups,
@@ -111,6 +113,8 @@ export interface AppOptions {
   journal: JournalData;
   /** The Gathering Garden's plants and rules, from garden.json. */
   garden: GardenData;
+  /** The World Root's grounds and letters, from root.json. */
+  root: RootData;
   /** Each act's quests, from acts.json. */
   acts: ActsData;
   /** The calendar events' quests, slow spawns and album sets, from events.json. */
@@ -185,7 +189,7 @@ const SAVING_SECONDS = 5;
 
 export function createApp(options: AppOptions): Hono<Env> {
   const {
-    store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, garden, acts,
+    store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, garden, root, acts,
     events, obtainable, crafting, bonuses, skills, looks, relics, atlas, uniques, runs, guides, wiki, builds, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
@@ -506,7 +510,9 @@ export function createApp(options: AppOptions): Hono<Env> {
     const places = !character ? [] : await Promise.all([...carried(character, ["inventory", "cart"]),
       stored("Kafra storage", 0), ...lockers.filter(({ id }) => id !== GARDEN_CHEST).map(({ id, name }) => stored(name, id)),
       ...others.flatMap((ch) => carried(ch, ["inventory"])), ...others.flatMap((ch) => carried(ch, ["cart"]))]);
-    return { characters, character, copies: ownedCopies(crafting, database, uniques, places, ranks),
+    const [knot] = crafting.rankKnots;
+    const knots = character ? haveIn(await store.itemHoldings(accountId, [knot]), character)(knot) : 0;
+    return { characters, character, knots, copies: ownedCopies(crafting, database, uniques, places, ranks),
       rank: (id: number) => uniqueRank(crafting, ranks, id) };
   };
 
@@ -651,6 +657,11 @@ export function createApp(options: AppOptions): Hono<Env> {
   const listedPins = async (accountId: number) => (await store.bestiaryPins(accountId))
     .filter((id) => journal.bestiary.monsters.some((m) => m.id === id));
 
+  const TAB_KEYS = [...GARDEN_KEYS, ...ROOT_KEYS];
+  const isFeature = (tab: JournalTab): tab is FeatureTab => tab === "almanac" || tab === "root";
+  const openTabs = (numbers: Map<string, number[]>): FeatureTab[] =>
+    [...gardenOpen(numbers) ? ["almanac" as const] : [], ...rootOpen(numbers) ? ["root" as const] : []];
+
   // The Journal's tabs, each narrowed to one act if `act` names one of its filters: 0 is the bestiary's monsters
   // outside the acts or the album's Christmas set, 6 to 9 the Map Stars of Lutie, Emberfall, the Glassfall and the
   // Tidefall. `show` picks which Map Stars maps show, and in what order, and `area` one area of the act for the
@@ -660,10 +671,11 @@ export function createApp(options: AppOptions): Hono<Env> {
   const showJournal = async (c: Context<Env>, error: string | null = null,
     card = albumCardId(bonuses.album, c.req.query("card"))) => {
     const { accountId } = me(c);
-    const open = gardenOpen(await store.accountNumbers(accountId, GARDEN_KEYS));
-    const tab = error ? "album"
-      : JOURNAL_TABS.filter((t) => t !== "almanac" || open).find((t) => t === c.req.query("tab")) ?? "bestiary";
+    const open = openTabs(await store.accountNumbers(accountId, TAB_KEYS));
+    const tab = error ? "album" : JOURNAL_TABS.filter((t) => !isFeature(t) || open.includes(t))
+      .find((t) => t === c.req.query("tab")) ?? "bestiary";
     if (tab === "almanac") return showAlmanac(c);
+    if (tab === "root") return showRoot(c);
     const act = Number(c.req.query("act") ?? "-1");
     const acts = tab === "stars" ? REGION_NAMES.map((_, region) => region).slice(1)
       : tab === "album" ? [0, ...bonuses.album.sets.map((set) => set.act)] : [0, 1, 2, 3, 4, 5, 6];
@@ -681,7 +693,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const sort = CODEX_SORTS.find((s) => s.sort === c.req.query("sort"))?.sort ?? "level";
     const search = (c.req.query("q") ?? "").trim();
     const monster = journal.bestiary.monsters.find((m) => String(m.id) === c.req.query("monster"))?.id ?? null;
-    return page(c, "Journal", journalPage(journal, database, record, streaks, { tab, gardenOpen: open, act: chosen, area,
+    return page(c, "Journal", journalPage(journal, database, record, streaks, { tab, open, act: chosen, area,
       show, card, state, kind, search, sort, monster }, now(), { log, pins }, album), error ? 400 : 200, album?.reloadSeconds ?? 0);
   };
 
@@ -711,7 +723,7 @@ export function createApp(options: AppOptions): Hono<Env> {
   const showAlmanac = async (c: Context<Env>, error: string | null = null, from: AlmanacPage = "garden") => {
     const { accountId } = me(c);
     const [numbers, plots, characters, all, record, streaks] = await Promise.all([
-      store.accountNumbers(accountId, GARDEN_KEYS), store.accountGarden(accountId), store.accountCharacters(accountId),
+      store.accountNumbers(accountId, TAB_KEYS), store.accountGarden(accountId), store.accountCharacters(accountId),
       store.webRequests(accountId, REQUESTS_READ), store.accountJournal(accountId), store.accountStreaks(accountId)]);
     if (!gardenOpen(numbers)) return c.redirect("/journal");
     const requests = all.filter((r) => GARDEN_KINDS.includes(r.kind));
@@ -725,8 +737,19 @@ export function createApp(options: AppOptions): Hono<Env> {
       misses: numbers.get("#CrossTries") ?? [], giantChance: giantChance(garden, numbers),
       characters, requests, error, plant: wholeNumber(c.req.query("plant")), item: wholeNumber(c.req.query("item")),
       now: now() }, database);
-    return page(c, "Journal", journalFrame(journal, database, record, streaks, { tab: "almanac", gardenOpen: true }, now(),
+    return page(c, "Journal", journalFrame(journal, database, record, streaks, { tab: "almanac", open: openTabs(numbers) }, now(),
       body), error ? 400 : 200, reload);
+  };
+
+  // The Journal's World Root tab, once the account has finished Which Way Is Down.
+  const showRoot = async (c: Context<Env>) => {
+    const { accountId } = me(c);
+    const [numbers, characters, record, streaks] = await Promise.all([store.accountNumbers(accountId, TAB_KEYS),
+      store.accountCharacters(accountId), store.accountJournal(accountId), store.accountStreaks(accountId)]);
+    const best = await Promise.all(characters.map(async ({ charId }) =>
+      (await store.characterArrays(accountId, charId, ["RootBest"])).get("RootBest") ?? []));
+    return page(c, "Journal", journalFrame(journal, database, record, streaks, { tab: "root", open: openTabs(numbers) },
+      now(), rootTab(root, rootRecord(numbers), rootDepths(characters, best))));
   };
 
   app.get("/journal", (c) => showJournal(c));
@@ -1450,29 +1473,37 @@ export function createApp(options: AppOptions): Hono<Env> {
     return sendCrafting(c, accountId, character.charId, "UniqueBuy", `${item},${price}`, { tab: "marks" });
   });
 
+  /** What the key of a rank-up names: a copy to use up, or one whose item Deepwood Knots raise, with enough of them. */
+  const findSpare = (copies: OwnedCopy[], knots: number, key: unknown) => {
+    const byKnots = copies.find((copy) => canKnot(copy) && knots >= copy.knots && knotKey(copy) === key);
+    const copy = byKnots ?? copies.find((spare) => canRank(spare) && spareKey(spare) === key);
+    return copy && { copy, byKnots: !!byKnots };
+  };
+
   // The account's copies of a unique or set piece (?item=), or the page that asks before one is used up (?spare=), then
   // the rank.
   app.get("/uniques/rank", async (c) => {
     const { accountId } = me(c);
-    const { character, copies } = await loadCopies(c, accountId, wholeNumber(c.req.query("char")));
+    const { character, copies, knots } = await loadCopies(c, accountId, wholeNumber(c.req.query("char")));
     const ofItem = copies.filter(({ unique }) => unique === wholeNumber(c.req.query("item")));
-    if (character && ofItem.length) return page(c, "Uniques", uniqueCopiesPage(database, character, ofItem));
-    const spare = copies.find((copy) => canRank(copy) && spareKey(copy) === c.req.query("spare"));
+    if (character && ofItem.length) return page(c, "Uniques", uniqueCopiesPage(database, character, ofItem, knots));
+    const spare = findSpare(copies, knots, c.req.query("spare"));
     if (!character || !spare) return c.redirect("/uniques");
     const have = haveIn(await store.itemHoldings(accountId, [crafting.materials.dust]), character);
-    return page(c, "Uniques", uniqueRankPage(database, character, spare, have(crafting.materials.dust)));
+    return page(c, "Uniques", uniqueRankPage(database, character, spare.copy, spare.byKnots, have(crafting.materials.dust)));
   });
 
   app.post("/uniques/rank", async (c) => {
     const { accountId } = me(c);
     const form = await c.req.parseBody();
     const charId = wholeNumber(form.char);
-    const { character, copies } = await loadCopies(c, accountId, charId);
-    const spare = copies.find((copy) => canRank(copy) && spareKey(copy) === form.spare);
+    const { character, copies, knots } = await loadCopies(c, accountId, charId);
+    const spare = findSpare(copies, knots, form.spare);
     if (!character || !spare) {
-      return showCrafting(c, charId, "That copy can't raise a rank anymore. Reload the Uniques page and try again.");
+      return showCrafting(c, charId, "That can't raise a rank anymore. Reload the Uniques page and try again.");
     }
-    return sendCrafting(c, accountId, character.charId, "UniqueRank", spareKey(spare), {});
+    return sendCrafting(c, accountId, character.charId, "UniqueRank",
+      spare.byKnots ? knotKey(spare.copy) : spareKey(spare.copy), {});
   });
 
   // A Refine button on a worn item: the game refines it as the Refiner does.

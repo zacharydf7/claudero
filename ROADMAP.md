@@ -49,8 +49,9 @@ item on the board.
   made for one player, where whoever gets saved helps against the king. Then the Tomb of Remorse, a second one, where the
   parts of Thanatos that aren't taken along stand beside him at the end. Then Waystone Tiers 26 to 30, whose packs come
   back a draft better each time one is cleared, with a guardian that gives orders. Then the Unmade's five bosses in the
-  Reckoning Ring, whose bursts make them soft. Then a Memory Rift of three maps. The World Root, an endless descent,
-  comes next.
+  Reckoning Ring, whose bursts make them soft. Then a Memory Rift of three maps. Last, the
+  World Root, an endless descent where a root only grows on what dies next to it, with three grounds, six things to find
+  and carry, a gardener at the other end, and knots that raise a unique's rank without a spare copy.
 
 ## Next
 

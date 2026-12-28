@@ -409,6 +409,9 @@ def render():
                                        script)[1])},
         # Each rank of a unique takes this much Shard Dust for each of its tier and rank.
         'rankDust': int(re.search(r'return (\d+) \* \$@LootGear', function_body('F_RankDust', 'collections.txt'))[1]),
+        # What takes a spare unique's place, and how many for each of its tier and rank
+        'rankKnots': [int(re.search(r'F_Take\((\d+), \.@knots\)', function_body('F_RankUp', 'collections.txt'))[1]),
+                      int(re.search(r'\? (\d+) \* \$@LootGear', function_body('F_RankKnots', 'collections.txt'))[1])],
         'refine': {'chance': array(refiner, 'Chance'), 'stoneTier': array(refiner, 'StoneTier'),
                    'stoneCount': array(refiner, 'StoneCount'), 'bonus': refine_bonuses(),
                    'scales': scales, 'options': scaled_options, 'amounts': scaled_amounts,

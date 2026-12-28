@@ -3308,6 +3308,128 @@ Body:
     ArmorLevel: 1
     Flags:
       DropEffect: PURPLE_PILLAR
+  # The World Root (npc/custom/world_root.txt, #276): the Windfalls, which last for one run, the Deepwood Knots that take a
+  # spare copy's place at the Collector (F_RankKnots, collections.txt), and the lantern for the first ten floors.
+  - Id: 60770
+    AegisName: Jar_Of_Fireflies
+    Name: Jar of Fireflies
+    Type: DelayConsume
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      callfunc "F_Windfall", 60770;
+  - Id: 60771
+    AegisName: Buried_Bell
+    Name: Buried Bell
+    Type: DelayConsume
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      callfunc "F_Windfall", 60771;
+  - Id: 60772
+    AegisName: Blasting_Root
+    Name: Blasting Root
+    Type: DelayConsume
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      callfunc "F_Windfall", 60772;
+  - Id: 60773
+    AegisName: Lucky_Grub
+    Name: Lucky Grub
+    Type: DelayConsume
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      callfunc "F_Windfall", 60773;
+  - Id: 60774
+    AegisName: Widows_Candle
+    Name: "Widow's Candle"
+    Type: DelayConsume
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      callfunc "F_Windfall", 60774;
+  - Id: 60775
+    AegisName: Wind_Lamp_Oil
+    Name: Lamp Oil
+    Type: DelayConsume
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      callfunc "F_Windfall", 60775;
+  - Id: 60776
+    AegisName: Deepwood_Knot
+    Name: Deepwood Knot
+    Type: Etc
+    Buy: 10
+    Weight: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60777
+    AegisName: C_Wellsinkers_Lantern
+    Name: "Costume Wellsinker's Lantern"
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 2378
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -11131,6 +11253,20 @@ Body:
       bonus bAtkRate,4+getrefine()/3;
       bonus bMatkRate,4+getrefine()/3;
       bonus bMaxHPrate,6;
+  # The Other End's card (mob_db.yml, world_root.txt).
+  - Id: 63421
+    AegisName: The_Other_End_Card
+    Name: The Other End Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubClass,Class_All,5+getrefine()/3;
+      bonus bMaxHPrate,8;
   - Id: 63339
     AegisName: Briarhide_Card
     Name: Briarhide Card
@@ -36886,6 +37022,22 @@ Body:
       bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
       autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61737; }";
       bonus bMaxHPrate,10; // Tier bonus
+  - Id: 61738
+    AegisName: Taproot_Lantern
+    Name: Taproot Lantern
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      bonus bAllStats,5; // Tier bonus
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -87145,6 +87297,42 @@ Body:
       bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
       autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61737; }";
       bonus bMaxHPrate,10; // Tier bonus
+  - Id: 687381
+    AegisName: Taproot_Lantern_S1
+    Original: Taproot_Lantern
+    Name: Taproot Lantern
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      bonus bAllStats,5; // Tier bonus
+  - Id: 687382
+    AegisName: Taproot_Lantern_S2
+    Original: Taproot_Lantern
+    Name: Taproot Lantern
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      bonus bAllStats,5; // Tier bonus
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -113377,6 +113565,21 @@ Body:
       bonus bAtkRate,5+getrefine()/3;
       bonus bMatkRate,5+getrefine()/3;
       bonus bMaxHPrate,7;
+  - Id: 73421
+    AegisName: Foil_The_Other_End_Card
+    Name: Foil The Other End Card
+    Original: The_Other_End_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubClass,Class_All,6+getrefine()/3;
+      bonus bMaxHPrate,9;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

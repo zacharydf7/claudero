@@ -113,3 +113,9 @@ Body:
     Rewards:
       TitleId: 1110
     Score: 20
+  # 75 floors down the World Root (npc/custom/world_root.txt)
+  - Id: 290012
+    Name: Still Going
+    Rewards:
+      TitleId: 1111
+    Score: 20

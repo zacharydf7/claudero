@@ -96,7 +96,7 @@ included, and the server's map cache has them too, so any of them can be copied 
 | Hazy Forest | Navigation and finding your way | Partly: mazes are slow in RO's camera, so keep them short |
 | Nidhoggur's Nest | A dragon's lair with stages before the dragon | Yes: live as the Dragon's Hoard, and the official Nest is a Memory Instance |
 | Bakonawa Extermination | A timed boss that surfaces and dives | Yes, as the Sunken Temple's guardian |
-| Sky Fortress, Constellation Tower | Floors that climb | Covered by the World Root (ENDGAME) |
+| Sky Fortress, Constellation Tower | Floors that climb | Yes, as the World Root |
 | EDDA instances | Short themed runs with weekly rewards | Yes: the Venture catalog's pacing and Omens |
 
 What translates best: story in short scenes, stages that change what you do, bosses that summon or split, things to

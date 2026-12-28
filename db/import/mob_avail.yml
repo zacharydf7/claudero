@@ -1097,6 +1097,9 @@ Body:
   # The Revision guardian (mob_db.yml).
   - Mob: WAY_REDLINE
     Sprite: CHARLESTON3
+  # The World Root's guardian, until its own sprite is done
+  - Mob: ROOT_OTHER_END
+    Sprite: MD_BETA_SCISSORE_NG
   # The Poring King's Feast (mob_db.yml).
   - Mob: VEN_GORGING_PORING
     Sprite: PORING

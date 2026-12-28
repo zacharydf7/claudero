@@ -1954,4 +1954,8 @@ a1_man3r.rsw#bgm\\113.mp3#
 a6_rift1_00.rsw#bgm\\184.mp3#
 a6_rift1_01.rsw#bgm\\176.mp3#
 a6_rift1_02.rsw#bgm\\84.mp3#
+root_wood.rsw#bgm\\156.mp3#
+root_sand.rsw#bgm\\156.mp3#
+root_sea.rsw#bgm\\156.mp3#
+root_end.rsw#bgm\\121.mp3#
 // --- End of custom maps ---

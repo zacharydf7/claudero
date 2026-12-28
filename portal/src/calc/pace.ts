@@ -32,6 +32,9 @@ export const PACE = {
   refineStretches: [{ from: 10, to: 15, hours: 10 }, { from: 15, to: 20, hours: 30 }],
   /** The Waystone tier of an Empowered Venture run, whose chase unique drops at (50 + 50 x tier) / 10000. */
   wayTier: 1,
+  /** Minutes to the World Root's Other End from the last landing above it, five floors at two to three each. The server
+   * logs these runs, but has none yet. */
+  otherEndMinutes: 15,
 };
 
 /** The Tournament's final champions (ventures.txt 'FinalId): each run's final is one of them. */
@@ -257,6 +260,8 @@ function equipRate(game: Game, monster: MonsterData): number {
   return monster.class === "Boss" ? battle.item_rate_equip_boss : battle.item_rate_equip;
 }
 
+const OTHER_END = 31856;
+
 /** A Venture boss's runs an hour. One that isn't listed takes as long as Ventures do. */
 const runsPerHour = (game: Game, runs: Runs, mob: number) =>
   60 / runMinutes(runs, game.data.loot.runBosses[String(mob)] ?? "V");
@@ -271,6 +276,7 @@ export function dropperKills(game: Game, benchmarks: Benchmark[], runs: Runs, re
     return { perHour: runsPerHour(game, runs, mob) / TOURNAMENT_FINALS.length,
       how: "a Tournament final, one of eight champions" };
   }
+  if (mob === OTHER_END) return { perHour: 60 / PACE.otherEndMinutes, how: "once a run" };
   const spawns = game.data.spawns.filter((spawn) => spawn.mob === mob);
   const instance = relics.find((relic) => relic.boss === mob);
   if (instance) return { perHour: 60 / runMinutes(runs, instance.run), how: "once a run" };

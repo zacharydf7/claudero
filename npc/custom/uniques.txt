@@ -996,6 +996,26 @@ OnNPCKillEvent:
 	if (isequipped(61721)) {
 		callfunc "F_UniqueCharge", 61721, 5 + 2 * callfunc("F_UniqueStep", 61721), 10, "Overtime";
 	}
+	// Taproot Lantern
+	if (isequipped(61738)) {
+		getmapxy(.@tap$, .@tx, .@ty);
+		if (@tapmap$ != .@tap$ || distance(.@tx, .@ty, @tapx, @tapy) > 8) {
+			@tapmap$ = .@tap$;
+			@tapx = .@tx;
+			@tapy = .@ty;
+			@n61738 = 0;
+		}
+		.@up = callfunc("F_UniqueStep", 61738);
+		if (++@n61738 >= 12 - 3 * .@up) {
+			@n61738 = 0;
+			.@n = callfunc("F_UniqueFoes", .@tx, .@ty, 5, 12, 1, .@gid);
+			for (.@i = 0; .@i < .@n; .@i++)
+				sc_start SC_STUN, 2000, 1, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .@gid[.@i];
+			specialeffect2 EF_EARTHHIT;
+			showscript "It took!", getcharid(3), SELF;
+			bonus_script "{ " + callfunc("F_Grows", 61738) + "bonus bAtkRate,20; bonus bMatkRate,20; }", 6, 1|8|1024, 1;
+		}
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)

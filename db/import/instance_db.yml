@@ -293,6 +293,18 @@ Body:
       Map: 1@gl_prq
       X: 296
       Y: 187
+  - Id: 143
+    Name: The World Root
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: root_wood
+      X: 150
+      Y: 19
+    AdditionalMaps:
+      root_sand: true
+      root_sea: true
+      root_end: true
   - Id: 63
     # Tomb of Remorse
     TimeLimit: 0

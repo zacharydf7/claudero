@@ -17,6 +17,7 @@ import type { ItemUses } from "../src/items.ts";
 import { loadCrafting, type CraftingData } from "../src/crafting.ts";
 import type { HuntData } from "../src/hunt.ts";
 import { loadGarden } from "../src/garden.ts";
+import { loadRoot } from "../src/root.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
 import { FRONT_MONSTERS } from "../src/journalViews.ts";
 import { LOCKER_GEAR, LOCKER_HOLDS, LOCKER_KINDS, stackKind } from "../src/lockers.ts";
@@ -245,6 +246,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     paragon,
     journal: JOURNAL,
     garden: loadGarden(),
+    root: loadRoot(),
     acts: ACTS,
     events: EVENTS,
     obtainable: OBTAINABLE,
@@ -1603,6 +1605,30 @@ test("uniques_ShouldAskWhoGetsItAndSendThePurchase_WhenTheAccountHasTheMarks", a
   assert.match(await (await get("/crafting", cookie)).text(), /Shade&#39;s Mantle for 525 Marks/);
 });
 
+test("uniques_ShouldSpendDeepwoodKnotsInACopysPlace_WhenTheCharacterHasEnough", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 61010, equip: 2 }, { ...STACK, itemId: 62059, equip: 16 }]);
+  const [knot, each] = CRAFTING.rankKnots;
+  store.storages.set(2000000, [{ ...STACK, itemId: knot, amount: each - 1 }]);
+  assert.doesNotMatch(await (await get("/uniques", cookie)).text(), />Use knots</);
+  const refused = await post("/uniques/rank", { char: "150000", spare: "61010,1,knots" }, cookie);
+  assert.equal(refused.status, 400);
+  store.storages.set(2000000, [{ ...STACK, itemId: knot, amount: each }]);
+  const listed = await (await get("/uniques", cookie)).text();
+  // The set piece beside it takes copies only.
+  assert.match(listed, /enough knots for these[^]*Use knots[^]*1 you can't rank up now[^]*See copies/);
+  const copies = await (await get(rankLink(listed, "Use knots"), cookie)).text();
+  assert.match(copies, new RegExp(`Or it takes ${each} Deepwood Knots`));
+  const asked = await (await get(rankLink(copies, "Use knots"), cookie)).text();
+  assert.match(asked, new RegExp(`This uses up ${each} Deepwood Knots for`));
+  assert.equal((await post("/uniques/rank", { char: "150000", spare: "62059,1,knots" }, cookie)).status, 400);
+  await post("/uniques/rank", { char: "150000", spare: "61010,1,knots" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["UniqueRank", "61010,1,knots"]]);
+  assert.match(await (await get("/crafting", cookie)).text(), /Raise the [^<]+ to rank 1 with Deepwood Knots/);
+});
+
 /** The page's first link to a rank-up page with this text. */
 const rankLink = (body: string, text: string) =>
   new RegExp(`href="(/uniques/rank[^"]+)">${text}</a>`).exec(body)![1].replaceAll("&amp;", "&");
@@ -1641,7 +1667,7 @@ test("uniques_ShouldFindSparesInStorageAndOnOtherCharacters_WhenTheChosenOneCarr
   const listed = await (await get("/uniques?char=150000", cookie)).text();
   // The one to rank up now, then the one it can only look at.
   assert.match(listed,
-    /a spare for these[^]*<td>3<\/td>\s*<td>Rank 1, 60 Shard Dust[^]*1 you can't rank up now[^]*<td>3<\/td>/);
+    /enough knots for these[^]*<td>3<\/td>\s*<td>Rank 1, 60 Shard Dust[^]*1 you can't rank up now[^]*<td>3<\/td>/);
   const kept = await (await get(rankLink(listed, "See copies"), cookie)).text();
   assert.match(kept, /None of these can raise it\.[^]*Mule&#39;s bag[^]*>worn<[^]*>refined to \+4</);
   assert.match(kept, />Unknown<[^]*>not identified</);
@@ -3065,6 +3091,26 @@ test("almanac_ShouldShowTheBestiary_WhenTheGardenIsNotOpen", async () => {
   assert.equal((await post("/journal/garden", { do: "water" }, cookie)).status, 404);
 });
 
+test("worldRoot_ShouldShowTheBestiary_WhenItsQuestIsNotDone", async () => {
+  const { get, signIn } = setup();
+  const body = await (await get("/journal?tab=root", await signIn())).text();
+  assert.doesNotMatch(body, /World Root/);
+});
+
+test("worldRoot_ShouldShowDepthsAndLetters_WhenItsQuestIsDone", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.accountNumberVars.set(2000000, new Map([["#UnmadeLegacy", [4096]], ["#RootBest", [17]], ["#RootTied", [1]],
+    ["#RootLetters", [2]]]));
+  store.characterArrayVars.set(150000, new Map([["RootBest", [0, 17, 0, 6]]]));
+  const body = await (await get("/journal?tab=root", cookie)).text();
+  assert.match(body, /class="here" aria-current="page">World Root<\/a>/);
+  assert.match(body, /floor 17<\/strong>[^]*start from floors 1, 6 and 11\./);
+  assert.match(body, /<th>Alone<\/th><th>3 players<\/th>[^]*<td>17<\/td><td>6<\/td>/);
+  assert.match(body, /Floor 5<\/span><br>“Please stop knocking\.”[^]*Floor 10<\/span><br><span class="muted">You haven't read/);
+});
+
 test("almanac_ShouldShowPlantsPlotsAndMaterials_WhenTheGardenIsOpen", async () => {
   const { store, get, signIn } = setup(undefined, undefined, () => DECEMBER);
   const cookie = await signIn();
@@ -3785,7 +3831,7 @@ test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbu
     { ...STACK, itemId: 63804 }, { ...STACK, itemId: 4001, amount: 2 }, { ...STACK, amount: 7 }]);
   const body = await (await get("/journal?tab=album&act=1", await signIn())).text();
   assert.match(body, /<a href="\/journal\?tab=album" class="here" aria-current="page">Album<\/a>/);
-  assert.match(body, /<strong>2 of 1,155<\/strong> cards in your album/);
+  assert.match(body, /<strong>2 of 1,156<\/strong> cards in your album/);
   assert.match(body,
     /Register:<\/strong> 2 cards in your\s+storage and lockers are new to your album: Card 63804, Poring Card\./);
   assert.match(body,
@@ -3894,7 +3940,7 @@ test("journal_ShouldShowTheBinderAndThePickedCardsPanel_WhenGivenACard", async (
   assert.match(body, /<h3>Other cards: [^<]+ to [^<]+<\/h3>/);
   assert.match(body,
     /<a class="sleeve boss"[^]*?<span class="visually-hidden">, missing<\/span><span\s+class="visually-hidden">, boss/);
-  assert.equal(body.match(/<a class="sleeve/g)?.length, 1155);
+  assert.equal(body.match(/<a class="sleeve/g)?.length, 1156);
   // The panel: its rank's bonus marked, and the button that ranks it up with the foil.
   assert.match(body, /<li class="here"><strong>Rank 3:<\/strong>/);
   assert.match(body, /<strong>Rank 4 \(foil\):<\/strong>[^]*?<strong>Rank 5 \(elite card\):<\/strong>/);

@@ -48,6 +48,16 @@ class SkiesTests(unittest.TestCase):
 
 
 
+class ListsTests(unittest.TestCase):
+    def test_main_should_list_every_map_when_the_server_reads_its_map_files(self):
+        names = [name for name, *_ in CLONES]
+        index, *others = (REPO / 'db/import/map_index.txt').read_text(encoding='utf-8').splitlines()[1:]
+        loaded = (REPO / 'conf/maps_custom.conf').read_text(encoding='utf-8').splitlines()[1:]
+        self.assertEqual([index.split('\t')[0], *others], names)
+        self.assertEqual(loaded, [f'map: {name}' for name in names])
+        self.assertEqual(list(read_cache(REPO / 'db/import/map_cache.dat')), names)
+
+
 class CellsTests(unittest.TestCase):
     def test_gat_cells_should_mark_water_when_open_ground_lies_below_its_level(self):
         dry, edge, under = (4, 4, 4, 4), (6, 6, 4, 4), (6, 6, 6, 6)  # the corners' heights, which grow downward

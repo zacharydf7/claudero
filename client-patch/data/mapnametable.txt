@@ -1807,4 +1807,8 @@ a1_man3r.rsw#Gloamhaven Manor: The Ruined Chapel#
 a6_rift1_00.rsw#Memory Rift: Oz Labyrinth F2#
 a6_rift1_01.rsw#Memory Rift: Rudus, Experiment Waste Disposal F4#
 a6_rift1_02.rsw#Memory Rift: Niflheim Dungeon F1#
+root_wood.rsw#The World Root: Under the Greenwood#
+root_sand.rsw#The World Root: Under the Sands#
+root_sea.rsw#The World Root: Under the Sea#
+root_end.rsw#The World Root: The Other End#
 // --- End of custom maps ---

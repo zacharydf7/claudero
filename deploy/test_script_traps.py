@@ -130,6 +130,34 @@ def lost_labels(texts):
     return sorted({f'{name}::{label}' for name, label in named if label not in labels.get(name, {label})})
 
 
+def stuck_dialogs(text):
+    """The scripts that show a dialog, let go of the player with detachrid and end, without a close2 on the way: nothing
+    closes the window, and the player can't do anything else. A block that ends the script leaves what follows as it
+    was."""
+    found = []
+    for name, body in re.findall(r'^\S+\tscript\t([^\t]+)\t[^{\n]*\{(.*?)^\}', text, re.S | re.M):
+        shown, detached, blocks, last = False, False, [], ''
+        for word in re.findall(r'"(?:[^"\\\n]|\\.)*"|//.*|[{}]|^On\w+:|return\b[^;]*|\w+', body, re.M):
+            if word.startswith('//'):
+                continue
+            if word == '{':
+                blocks.append((shown, detached))
+            elif word == '}':
+                before = blocks.pop()
+                if last in ('end', 'close') or last.startswith('return'):
+                    shown, detached = before
+            elif word.endswith(':'):
+                shown = detached = False
+            elif word in ('mes', 'select', 'close2'):
+                shown, detached = word != 'close2', False
+            elif word == 'detachrid':
+                detached = shown
+            elif word == 'end' and detached:
+                found.append(name)
+            last = word
+    return found
+
+
 def unit_fields(text):
     """The names getmonsterinfo(), getunitdata and setunitdata are given. One the server doesn't have reads as 0."""
     return set(re.findall(r'(?:getmonsterinfo\([^,;]*, |\[|setunitdata[ (][^,;]*, )(U?MOB_\w+)', text))
@@ -192,6 +220,15 @@ class ScriptTrapTests(unittest.TestCase):
         script = (ROOT / 'npc/custom/haunted_woods.txt').read_text(encoding='utf-8')
         search = script.split('function\tscript\tF_MapMob\t{')[1].split('\n}')[0]
         self.assertLess(search.index('\tfreeloop(1);'), search.index('\tfor ('))
+
+    def test_stuck_dialogs_should_find_only_those_nothing_closes_when_given_scripts(self):
+        npc = '-\tscript\tSign\t-1,{\n\tif (.@a) {\n\t\tclose2;\n\t\tend;\t// too late:\n\t}\n%s\tdetachrid;\n\tend;\n}\n'
+        self.assertEqual(stuck_dialogs(npc % '\tmes "Go?";\n\tselect("Yes");\n'), ['Sign'])
+        self.assertEqual(stuck_dialogs(npc % '\tmes "Go?";\n\tclose2;\n'), [])
+        self.assertEqual(stuck_dialogs(npc % '\tmes "Go?";\n\tclose;\n\nOnTouch:\n'), [])
+
+    def test_scripts_should_close_a_dialog_when_they_let_go_of_the_player(self):
+        self.assertEqual([name for path in SCRIPTS for name in stuck_dialogs(path.read_text(encoding='utf-8'))], [])
 
     def test_guarded_indexes_should_find_only_what_can_go_below_0_when_given_choices(self):
         self.assertEqual(guarded_indexes('mes .@n ? .Name$[.@n - 1] : "Nobody - 1";'), ['.@n - 1'])

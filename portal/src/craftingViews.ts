@@ -899,7 +899,8 @@ function requestText(data: CraftingData, db: Database, request: WebRequest) {
     return `Re-forge the ${itemName(db, item)} to ${gearStepName(step)}`;
   }
   const [item, amount] = request.arg.split(",").map(Number);
-  if (request.kind === "UniqueRank") return `Raise the ${itemName(db, item)} to rank ${amount} with a spare copy`;
+  if (request.kind === "UniqueRank") return `Raise the ${itemName(db, item)} to rank ${amount} with ${
+    request.arg.endsWith(",knots") ? "Deepwood Knots" : "a spare copy"}`;
   if (request.kind === "UniqueBuy") return `${itemName(db, item)} for ${count(amount)} Marks`;
   const trade = isTrade(request.kind) ? craftTrade(data, request.kind, item, amount) : null;
   if (!trade) return `A trade the Artisan no longer makes (${request.arg})`;
