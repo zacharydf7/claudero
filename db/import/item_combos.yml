@@ -1563,3 +1563,14 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bAddClass,Class_All,3;
       bonus2 bMagicAddClass,Class_All,3;
+  - Combos:
+      - Combo:
+          - Brook_Card
+          - Torch_Card
+          - Gust_Card
+          - Boulder_Card
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bMaxSPrate,8;
+      bonus2 bAddClass,Class_All,4;
+      bonus2 bMagicAddClass,Class_All,4;

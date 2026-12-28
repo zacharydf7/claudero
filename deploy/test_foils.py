@@ -151,6 +151,7 @@ class FoilTests(unittest.TestCase):
         # once for several bonuses.
         for kind, card in [(kind, card) for kind, cards in foils.copies(items, aegis) for card in cards if card > 4999]:
             script, changes = foils.scale_script(items[card].get('Script', ''), kind)
+            self.assertTrue(changes, '%s is no better than its original' % items[card]['Name'])
             entry = re.search(r'\n\t\[%d\] = \{(.*?)\n\t\}' % kind.id(card), info, re.S)[1]
             text = re.search(description, entry, re.S)[1]
             # A number changes in the text no more often than bonuses with that number were raised, so an amount

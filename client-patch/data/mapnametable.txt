@@ -1814,4 +1814,6 @@ root_end.rsw#The World Root: The Other End#
 a6_sea.rsw#The Standing Sea#
 a6_tarry.rsw#Tarry#
 a6_splash.rsw#The Splash#
+a6_back.rsw#The Backwater#
+a6_quay.rsw#Clear the Quay#
 // --- End of custom maps ---

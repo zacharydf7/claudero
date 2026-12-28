@@ -44,7 +44,7 @@ function	script	F_StopPlayer	{
 //===== Early elites =========================================
 -	script	EarlyElites	-1,{
 OnInit:
-	setarray $@StillMaps$, "a6_sea", "a6_tarry", "a6_splash";
+	setarray $@StillMaps$, "a6_sea", "a6_tarry", "a6_splash", "a6_back";
 	$@EarlyReach = 9;
 	$@EarlyStop = 5000;
 	initnpctimer;
@@ -137,6 +137,9 @@ function	script	F_SlackDone	{
 //   it marks, a Haymaker's pitchfork comes down there and sticks for .StuckFor seconds, without his lid (his
 //   DamageTaken in mob_db.yml, and .Down without it), and a Barnstormer swings around itself, .Barn cells wide. .Burrs
 //   Burrs on one player slow them.
+// - The Backwater, once they're grown, and more of it when they're old (backwater.txt): a Brook gives everything near
+//   it HP back, a Torch leaves a fire behind for .BurnFor seconds, a Gust blows everybody away from it, and a Boulder
+//   comes down on the spot it marks.
 // Each of $@StillMaps$ has .Slots slots of its own, in its order, each with three markers, #ss<slot>_0 to 2. .Gid is 0
 // for a free one.
 -	script	StillWork	-1,{
@@ -150,8 +153,9 @@ OnInit:
 	.Trampled = 20;
 	.Hauled = 10;
 	.StopFor = 2000;
-	setarray .Does, 31867, 31868, 31869, 31873, 31874, 31875, 31876, 31880, 31881, 31882;
-	setarray .Holds, 31868, 31876, 31881, 31882;	// those that stand still for it
+	setarray .Does, 31867, 31868, 31869, 31873, 31874, 31875, 31876, 31880, 31881, 31882, 31885, 31886, 31888, 31889,
+		31891, 31892, 31894, 31895;
+	setarray .Holds, 31868, 31876, 31881, 31882, 31891, 31892;	// those that stand still for it
 	.Landed = 20;
 	.Glow = 7;
 	.Faster = 8000;
@@ -165,6 +169,17 @@ OnInit:
 	.Barn = 4;
 	.Swung = 35;
 	.Burrs = 5;
+	// Each of these for a grown one, and for an old one
+	.Spring = 5;
+	setarray .Welled, 8, 15;
+	.BurnFor = 6;
+	setarray .Fire, 1, 2;
+	setarray .Scorched, 8, 10;
+	setarray .Gale, 5, 7;
+	setarray .Blown, 5, 8;
+	setarray .Buffeted, 10, 15;
+	setarray .Quake, 1, 2;
+	setarray .Shaken, 25, 35;
 	initnpctimer;
 	end;
 
@@ -278,6 +293,8 @@ S_Start:
 	case 31873:
 	case 31875:
 	case 31880:
+	case 31894:
+	case 31895:
 		movenpc .@mark$ + 0, getarg(1), getarg(2);
 		specialeffect EF_LOCKON, AREA, .@mark$ + 0;
 		if (.@mob[UMOB_MOBID] == 31875)
@@ -291,6 +308,20 @@ S_Start:
 	case 31874:
 		movenpc .@mark$ + 0, .@mob[UMOB_X], .@mob[UMOB_Y];
 		specialeffect .@mob[UMOB_MOBID] == 31874 ? EF_TORCH : EF_LOCKON, AREA, .@mark$ + 0;
+		break;
+	case 31885:
+	case 31886:
+	case 31888:
+	case 31889:
+		.X[.@s] = .@mob[UMOB_X];
+		.Y[.@s] = .@mob[UMOB_Y];
+		movenpc .@mark$ + 0, .X[.@s], .Y[.@s];
+		specialeffect .@mob[UMOB_MOBID] < 31888 ? EF_BUBBLE : EF_TORCH, AREA, .@mark$ + 0;
+		break;
+	case 31891:
+	case 31892:
+		callfunc "F_BossHold", getarg(0);
+		unittalk getarg(0), getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME) + " : (It breathes in.)";
 	}
 	.Gid[.@s] = getarg(0);
 	.Due[.@s] = getarg(3) + .Lead;
@@ -302,6 +333,10 @@ S_Do:
 	.@s = getarg(0);
 	.@gid = .Gid[.@s];
 	.Gid[.@s] = 0;
+	if (.Burns[.@s]) {
+		callsub S_Burn, .@s, getarg(1);
+		return;
+	}
 	.@stuck = .Stuck[.@s];
 	.Stuck[.@s] = 0;
 	if (!unitexists(.@gid))
@@ -382,6 +417,69 @@ S_Do:
 	case 31882:
 		callsub S_Twice, .@s, .@mob[UMOB_X], .@mob[UMOB_Y], .Barn, .Swung,
 			"A Barnstormer's swing catches you. When it swings back, get away, and stay away: it lands twice!";
+		return;
+	}
+	// What nothing stops (SC_GOING) doesn't stand still when it changes, so it can grow young with its move under way.
+	.@old = (.@mob[UMOB_MOBID] - 31884) % 3 - 1;
+	if (.@old < 0)
+		return;
+	.@name$ = getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME);
+	switch ((.@mob[UMOB_MOBID] - 31884) / 3) {
+	case 0:
+		specialeffect EF_HEAL2, AREA, "#ss" + .@s + "_0";
+		.@n = getareaunits(BL_MOB, getarg(1), .X[.@s] - .Spring, .Y[.@s] - .Spring, .X[.@s] + .Spring,
+			.Y[.@s] + .Spring, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MODE] & MD_STATUSIMMUNE)
+				continue;
+			.@most = .@mob[UMOB_MAXHP];
+			.@healed = .@mob[UMOB_HP] + .@most / 100 * .Welled[.@old];
+			setunitdata .@gids[.@i], UMOB_HP, min(.@most, .@healed);
+		}
+		return;
+	case 1:
+		.Burns[.@s] = .BurnFor;
+		.BurnCells[.@s] = .Fire[.@old];
+		.BurnHurt[.@s] = .Scorched[.@old];
+		callsub S_Burn, .@s, getarg(1);
+		return;
+	case 2:
+		callsub S_Blow, getarg(1), .@mob[UMOB_X], .@mob[UMOB_Y], .@old, .@name$;
+		return;
+	case 3:
+		specialeffect EF_CRASHEARTH, AREA, "#ss" + .@s + "_0";
+		callfunc "F_Burst", getarg(1), .X[.@s], .Y[.@s], .Quake[.@old], .Shaken[.@old], "A " + .@name$ +
+			" comes down on you. Step off the spot it marks!";
+	}
+	return;
+
+// S_Burn <slot>, <map>: another second of a fire that a Torch or a Wildfire has left there.
+S_Burn:
+	.@s = getarg(0);
+	specialeffect EF_FIRESPLASHHIT, AREA, "#ss" + .@s + "_0";
+	callfunc "F_Burst", getarg(1), .X[.@s], .Y[.@s], .BurnCells[.@s], .BurnHurt[.@s],
+		"You're standing in a fire. Get out!";
+	if (!--.Burns[.@s])
+		return;
+	.Gid[.@s] = 1;	// taken, by the fire
+	.Due[.@s] = gettimetick(2) + 1;
+	.Busy[.@s / .Slots]++;
+	return;
+
+// S_Blow <map>, <x>, <y>, <old>, <name>: a Gust or a Headwind at that point blows everybody near it away.
+S_Blow:
+	.@far = .Gale[getarg(3)];
+	.@n = getareaunits(BL_PC, getarg(0), getarg(1) - .@far, getarg(2) - .@far, getarg(1) + .@far,
+		getarg(2) + .@far, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		callfunc "F_Struck", .@aids[.@i], .Buffeted[getarg(3)], "A " + getarg(4) +
+			" blows you away. When it breathes in, get away from it, or keep a wall behind you!";
+		attachrid .@aids[.@i];
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		if (Hp)
+			pushpc callfunc("F_Dir", .@x - getarg(1), .@y - getarg(2)), .Blown[getarg(3)];
+		detachrid;
 	}
 	return;
 

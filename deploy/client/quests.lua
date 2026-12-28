@@ -2491,6 +2491,20 @@ QuestInfoList[90611] = {
 	},
 	Summary = "The Splash"
 }
+QuestInfoList[90612] = {
+	Title = "One More Second: Older Than the Town",
+	Description = {
+		"Somebody in the cistern under Tarry was there when the second stopped, and has forgotten it. Go down the steps in the Splash, past the crater, and find First Rain in the first room. Walk with it to the silver pool in the southeast, and after that to the one in the northwest. It follows you, and it gets younger there and remembers more. Keep it out of the gold. The pools are marked on your map, and what it tells you goes into your quest log. Then tell Liv in Tarry."
+	},
+	Summary = "The Backwater"
+}
+QuestInfoList[90613] = {
+	Title = "One More Second: Clear the Quay",
+	Description = {
+		"When the second is over, the wave comes up the quay as far as Liv's mother. Four people and a dog are still in its way. Give them one second at a time, from 22 in all, until they're all past the lamps, behind her. They walk the way they're looking. A crate or the string of lamps turns them around, and somebody who gets a push turns to go the same way. The dog runs until something stops him. You can take back the last one or start over as often as you like. Liv in Tarry takes you there."
+	},
+	Summary = "Tarry"
+}
 QuestInfoList[99001] = {
 	Title = "Something in Here",
 	Description = {
@@ -2553,6 +2567,13 @@ QuestInfoList[99010] = {
 		"There's a cow forty feet up in the Splash, on the piece of meadow she was standing on. Bring her down. Pick 3 apples out of the air at the orchard, and hang 3 steps around the hole under her. Each step takes 12 Hanging Timber and 8 Star Cinder. They're all marked on your map. Then go back to her."
 	},
 	Summary = "The Splash"
+}
+QuestInfoList[99011] = {
+	Title = "Keepsake",
+	Description = {
+		"Liv has left a flowerpot in the Backwater's nursery, in the south. What's planted in it has to be exactly 47 days old, and she can't wait that long. Take a seed from the bag and carry it into the two waters. The gold makes it older, and the silver makes it younger, each by its own number of days a second. When it's 47 days old, plant it in the pot. The pot's marked on your map."
+	},
+	Summary = "The Backwater"
 }
 QuestInfoList[99005] = {
 	Title = "Wanted: Elites",
@@ -3169,6 +3190,13 @@ QuestInfoList[96066] = {
 	},
 	Summary = "Act 5"
 }
+QuestInfoList[96074] = {
+	Title = "Hat: Cake Hat",
+	Description = {
+		"The Hatter in Selvage will make you a Cake Hat for 40 Drop of Silver, 40 Drop of Gold, 3 Unused Birthday and 750,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Standstill"
+}
 QuestInfoList[96073] = {
 	Title = "Hat: Cow Hat",
 	Description = {
@@ -3411,6 +3439,20 @@ QuestInfoList[97083] = {
 		"Dust, hanging over the crater in a ring as wide as a field. Inside it there's another ring, half as wide, and the light's still in it. Two stones make two rings. But there's only one hole."
 	},
 	Summary = "The Splash"
+}
+QuestInfoList[97084] = {
+	Title = "Older Than the Town: The Man with the Ladder",
+	Description = {
+		"There was a man on the quay. He had a ladder under his arm, and paint on his cuffs, and he wasn't looking at the light. He was looking at a little girl with a lamp. And he said, quite quietly, \"Not yet.\""
+	},
+	Summary = "The Backwater"
+}
+QuestInfoList[97085] = {
+	Title = "Older Than the Town: The Wave",
+	Description = {
+		"The big one stands up, and then it lies down! It goes all the way up the quay, as far as the lady who points, and then it's tired. And then it goes home, and it takes everything with it that isn't holding on."
+	},
+	Summary = "The Backwater"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

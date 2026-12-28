@@ -24,6 +24,7 @@
 #include <common/utils.hpp>
 
 #include "achievement.hpp"
+#include "age.hpp"
 #include "atcommand.hpp"
 #include "battle.hpp"
 #include "battleground.hpp"
@@ -3375,6 +3376,10 @@ int32 map_getcellp(struct map_data* m,int16 x,int16 y,cell_chk cellchk)
 			return (cell.novending);
 		case CELL_CHKNOBUYINGSTORE:
 			return (cell.nobuyingstore);
+		case CELL_CHKGOLD:
+			return (cell.gold);
+		case CELL_CHKSILVER:
+			return (cell.silver);
 		case CELL_CHKNOCHAT:
 			return (cell.nochat);
 		case CELL_CHKMAELSTROM:
@@ -3437,6 +3442,8 @@ void map_setcell(int16 m, int16 x, int16 y, cell_t cell, bool flag)
 		case CELL_MAELSTROM:	 mapdata->cell[j].maelstrom = flag;	  break;
 		case CELL_ICEWALL:		 mapdata->cell[j].icewall = flag;		  break;
 		case CELL_NOBUYINGSTORE: mapdata->cell[j].nobuyingstore = flag; break;
+		case CELL_GOLD:		 mapdata->cell[j].gold = flag;		  break;
+		case CELL_SILVER:	 mapdata->cell[j].silver = flag;	  break;
 		default:
 			ShowWarning("map_setcell: invalid cell type '%d'\n", (int32)cell);
 			break;
@@ -4937,6 +4944,7 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 		case MF_DROPBONUS:
 		case MF_STANDSTILL:
 		case MF_ECHO:
+		case MF_AGING:
 			if (status) {
 				nullpo_retr(false, args);
 
@@ -5471,6 +5479,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_keystone();
 	do_init_stopped();
 	do_init_echo();
+	do_init_age();
 	do_init_quest();
 	do_init_achievement();
 	do_init_battleground();

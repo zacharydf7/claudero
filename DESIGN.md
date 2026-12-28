@@ -1068,6 +1068,11 @@ to the next, so a new player always knows where to go and never has to look up a
   (echo.cpp) lands every blow again on the same spot 4 seconds later, for players and monsters; UMOB_ECHOED tells a kill
   hook that one did it. F_Again does the same for what scripts drop, with a mark 2 seconds ahead. SC_CAMP_PUDDING gives
   a player's hits a chance of an echo on any map.
+- The Backwater (#308, backwater.txt): a cistern with two waters. The aging mapflag (age.cpp) turns what wades in a gold
+  cell into what it grows into (GrowsInto in mob_db.yml), and back in a silver one. A monster without a family gets
+  bigger or smaller, and pays by it, so it works on any map. SC_CAMP_CHEESE does it to what a player is the first to
+  hit, but not to elites or what a script gave its own stats (Waystones). The cells are in backwater_pools.txt, from the
+  drawing of the map.
 - The camps, every field and dungeon floor from Act 1 to the Standstill and Gloamhaven Manor are maps of our own, and
   so are the five act instances and the Waystone maps and Labyrinth floors that copy an area. The other act maps, the
   Memory Rifts and the other instances are clones of official maps with their own names, monsters and NPCs, so official

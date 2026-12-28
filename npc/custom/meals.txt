@@ -25,7 +25,7 @@
 //= SC_CAMP_WARD, Emberfall's dishes SC_CAMP_FORGE and SC_CAMP_ASH, the Glassfall's SC_CAMP_GLASS and SC_CAMP_STORM, the
 //= Tidefall's SC_CAMP_KELP and SC_CAMP_PEARL, Soulfall's SC_CAMP_MARROW and SC_CAMP_LIGHT, Skyfall's SC_CAMP_GALE and
 //= SC_CAMP_CLOUD, the Forge's Heart's SC_CAMP_COAL and SC_CAMP_LOAF, the Unmade's SC_CAMP_NOODLE and SC_CAMP_SHELL, and
-//= the Standstill's SC_CAMP_FOAM, SC_CAMP_ROLL and SC_CAMP_PUDDING.
+//= the Standstill's SC_CAMP_FOAM, SC_CAMP_ROLL, SC_CAMP_PUDDING and SC_CAMP_CHEESE.
 //= All but the resist survive death (some through db/import/status.yml). A meal can be eaten again while its statuses
 //= are active, which starts its hour over (#75), but not while one of them is stronger than the meal's, whatever gave
 //= it: the meal would be wasted, or for ATK and MATK (which ignore levels) would replace the stronger effect with a
@@ -130,8 +130,13 @@ function	script	F_CampMeal	{
 	setarray .@splash, 60788, 60789;
 	.@splashOpen = .@camp == 6 && checkquest(90611) == 2;
 	.@again = 10;
+	// The Backwater's (#308), after Older Than the Town (90612): five Drops of Silver to set the milk with, and five of
+	// Gold to age it. age.cpp is what it does.
+	setarray .@back, 60793, 60794;
+	.@backOpen = .@camp == 6 && checkquest(90612) == 2;
+	.@older = 10;
 	// Every dish and the menu's options after them.
-	.@dishes = 24;
+	.@dishes = 25;
 
 	// Each dish d: its name, its effect short enough for a menu option (they don't wrap) and in full, the act it first
 	// appears in, what it takes (.@na of the first common drop, .@nb of the second, .@nr of the rare one and .@zeny),
@@ -404,13 +409,26 @@ function	script	F_CampMeal	{
 			setarray .@sc[.@s], SC_CAMP_PUDDING;
 			setarray .@val[.@s], .@again;
 			break;
+		case 24:
+			.@name$[.@d] = "Toasted old cheese";
+			.@short$[.@d] = .@older + "% of new targets grow older";
+			.@effect$[.@d] = "a " + .@older + "% chance that a creature you're the first to hit grows an age " +
+				"older (tougher, and worth more; only in fields and dungeons, and not bosses or elites)";
+			.@backDish[.@d] = 1;
+			.@ia[.@d] = .@back[0];
+			.@ib[.@d] = .@back[1];
+			.@zeny[.@d] = .@stillZeny;
+			setarray .@sc[.@s], SC_CAMP_CHEESE;
+			setarray .@val[.@s], .@older;
+			break;
 		}
 		.@here[.@d] = .@act >= .@from[.@d] && (!.@emberDish[.@d] || .@emberOpen) && (!.@glassDish[.@d] || .@glassOpen)
 			&& (!.@tideDish[.@d] || .@tideOpen) && (!.@soulDish[.@d] || .@soulOpen)
 			&& (!.@skyDish[.@d] || .@skyOpen) && (!.@worksDish[.@d] || .@worksOpen)
 			&& (!.@unmadeDish[.@d] || .@unmadeOpen) && (!.@stillDish[.@d] || .@stillOpen)
 			&& (!.@tarryDish[.@d] || .@tarryOpen)
-			&& (!.@splashDish[.@d] || .@splashOpen);
+			&& (!.@splashDish[.@d] || .@splashOpen)
+			&& (!.@backDish[.@d] || .@backOpen);
 		.@count[.@d] = getarraysize(.@sc) - .@s;
 		.@s += .@count[.@d];
 		if (.@from[.@d] < getarraysize(.@price))

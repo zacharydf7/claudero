@@ -10910,6 +10910,32 @@
      "counters": []
     },
     {
+     "id": 90612,
+     "title": "One More Second: Older Than the Town",
+     "kind": "main",
+     "daily": null,
+     "giver": "Liv",
+     "place": "Tarry",
+     "area": "The Backwater",
+     "description": "Somebody in the cistern under Tarry was there when the second stopped, and has forgotten it. Go down the steps in the Splash, past the crater, and find First Rain in the first room. Walk with it to the silver pool in the southeast, and after that to the one in the northwest. It follows you, and it gets younger there and remembers more. Keep it out of the gold. The pools are marked on your map, and what it tells you goes into your quest log. Then tell Liv in Tarry.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90613,
+     "title": "One More Second: Clear the Quay",
+     "kind": "main",
+     "daily": null,
+     "giver": "Liv",
+     "place": "Tarry",
+     "area": "Tarry",
+     "description": "When the second is over, the wave comes up the quay as far as Liv's mother. Four people and a dog are still in its way. Give them one second at a time, from 22 in all, until they're all past the lamps, behind her. They walk the way they're looking. A crate or the string of lamps turns them around, and somebody who gets a push turns to go the same way. The dog runs until something stops him. You can take back the last one or start over as often as you like. Liv in Tarry takes you there.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -11073,6 +11099,19 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 99011,
+     "title": "Keepsake",
+     "kind": "side",
+     "daily": null,
+     "giver": "Flowerpot",
+     "place": "The Backwater",
+     "area": "The Backwater",
+     "description": "Liv has left a flowerpot in the Backwater's nursery, in the south. What's planted in it has to be exactly 47 days old, and she can't wait that long. Take a seed from the bag and carry it into the two waters. The gold makes it older, and the silver makes it younger, each by its own number of days a second. When it's 47 days old, plant it in the pot. The pot's marked on your map.",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -11170,6 +11209,16 @@
      "map": "a6_splash",
      "place": "The Splash",
      "mob": 31883,
+     "amount": 1,
+     "minutes": [
+      60,
+      70
+     ]
+    },
+    {
+     "map": "a6_back",
+     "place": "The Backwater",
+     "mob": 31896,
      "amount": 1,
      "minutes": [
       60,

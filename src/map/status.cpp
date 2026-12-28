@@ -19,6 +19,7 @@
 #include <common/utilities.hpp>
 #include <common/utils.hpp>
 
+#include "age.hpp"
 #include "battle.hpp"
 #include "battleground.hpp"
 #include "clif.hpp"
@@ -2989,6 +2990,9 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 	if (md->elite != MOBELITE_NONE)
 		flag |= 64;
 
+	if (md->age != 0)
+		flag |= 128;
+
 	if (!flag) { // No special status required.
 		// Custom: a player's clone (#237) and a training dummy (#188) keep what setunitdata gave them when a buff or debuff
 		// recalculates everything.
@@ -3293,6 +3297,16 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 			status->ele_lv = 1;
 			status->rhw.ele = element;
 		}
+	}
+
+	if (flag&128) { // Old and young ones (age.hpp)
+		const s_age_rate &rate = md->age > 0 ? AGE_OLD : AGE_YOUNG;
+
+		status->max_hp = (uint32)cap_value((int64)status->max_hp * rate.hp / 100, 1, INT32_MAX);
+		status->hp = status->max_hp;
+		status->batk = (int32)cap_value((int64)status->batk * rate.atk / 100, 0, INT32_MAX);
+		status->rhw.atk = (uint16)cap_value(status->rhw.atk * rate.atk / 100, 0, UINT16_MAX);
+		status->rhw.atk2 = (uint16)cap_value(status->rhw.atk2 * rate.atk / 100, 0, UINT16_MAX);
 	}
 
 	if (opt&SCO_FIRST) // Initial battle status

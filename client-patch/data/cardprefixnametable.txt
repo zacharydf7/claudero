@@ -1657,6 +1657,11 @@
 63437#Sun-Dried#
 63438#Trampling#
 63439#Resounding#
+63440#Babbling#
+63441#Blazing#
+63442#Gusty#
+63443#Weighty#
+63444#Promising#
 63786#Barkskin#
 63787#Lost#
 63788#Graveborn#
@@ -3311,6 +3316,11 @@
 73437#Sun-Dried#
 73438#Trampling#
 73439#Resounding#
+73440#Babbling#
+73441#Blazing#
+73442#Gusty#
+73443#Weighty#
+73444#Promising#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -4323,6 +4333,10 @@
 83436#Muddy#
 83437#Sun-Dried#
 83438#Trampling#
+83440#Babbling#
+83441#Blazing#
+83442#Gusty#
+83443#Weighty#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

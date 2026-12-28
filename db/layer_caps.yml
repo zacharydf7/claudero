@@ -338,20 +338,20 @@ Body:
     AccountToughness: 20
   # The Standstill
   - Level: 215
-    Race: 250
+    Race: 255
     Size: 235
-    Element: 255
-    Class: 30
+    Element: 205
+    Class: 50
     Skill: 430
     AtkRate: 40
-    Range: 175
+    Range: 130
     CritDamage: 60
     Patk: 40
-    MagicRace: 250
+    MagicRace: 340
     MagicSize: 225
-    MagicElement: 340
-    MagicClass: 30
-    MagicSkillElement: 340
+    MagicElement: 215
+    MagicClass: 50
+    MagicSkillElement: 290
     MatkRate: 40
     Smatk: 40
     SubRace: 40

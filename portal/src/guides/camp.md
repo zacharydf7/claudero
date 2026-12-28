@@ -90,6 +90,13 @@ price again:
 - **Burnt-milk pudding:** each of your hits has a 10% chance to land again on the same spot, 4 seconds later. It hits
   whoever's standing there by then. Takes 5 Hanging Timber and 5 Star Cinder.
 
+And once you've finished **Older Than the Town**, one from [the Backwater's](/guide/standstill#the-backwater), also for
+the same price:
+
+- **Toasted old cheese:** when you're the first to hit a creature, there's a 10% chance it grows an age older. It gets
+  tougher, and it's worth more. That works in fields and dungeons, but not on bosses, on elites outside the Backwater, or
+  in act instances, Ventures, the Labyrinth, Waystones and the World Root. Takes 5 Drop of Silver and 5 Drop of Gold.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.

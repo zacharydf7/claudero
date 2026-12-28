@@ -1612,6 +1612,160 @@ a6_splash,209,347,3,3	monster	Barnstormer	31882,1,15000,8000
 a6_splash,82,355,3,3	monster	Barnstormer	31882,1,15000,8000
 a6_splash,212,186,0,0	boss_monster	Aftershock	31883,1,3600000,600000
 
+//===== The Backwater ========================================
+// The young ones in the silver and the nursery, the grown ones along the walks, and the old ones in the gold: where they
+// go from there is up to the waters. Nothing spawns in the playground but Someday (SomedayFight, backwater.txt).
+a6_back,196,91,4,4	monster	Rill	31884,4,5000,3000
+a6_back,234,65,4,4	monster	Rill	31884,4,5000,3000
+a6_back,104,247,4,4	monster	Rill	31884,4,5000,3000
+a6_back,45,205,4,4	monster	Rill	31884,4,5000,3000
+a6_back,235,98,4,4	monster	Rill	31884,4,5000,3000
+a6_back,114,75,2,2	monster	Brook	31885,1,5000,3000
+a6_back,192,186,2,2	monster	Brook	31885,1,5000,3000
+a6_back,90,217,2,2	monster	Brook	31885,1,5000,3000
+a6_back,185,254,2,2	monster	Brook	31885,1,5000,3000
+a6_back,186,203,2,2	monster	Brook	31885,1,5000,3000
+a6_back,254,185,2,2	monster	Brook	31885,1,5000,3000
+a6_back,44,193,2,2	monster	Brook	31885,1,5000,3000
+a6_back,147,241,2,2	monster	Brook	31885,1,5000,3000
+a6_back,35,164,2,2	monster	Brook	31885,1,5000,3000
+a6_back,48,100,2,2	monster	Brook	31885,1,5000,3000
+a6_back,60,145,2,2	monster	Brook	31885,1,5000,3000
+a6_back,259,96,2,2	monster	Brook	31885,1,5000,3000
+a6_back,155,76,2,2	monster	Brook	31885,1,5000,3000
+a6_back,86,264,2,2	monster	Brook	31885,1,5000,3000
+a6_back,72,36,2,2	monster	Brook	31885,1,5000,3000
+a6_back,265,254,2,2	monster	Brook	31885,1,5000,3000
+a6_back,226,80,2,2	monster	Brook	31885,1,5000,3000
+a6_back,172,53,2,2	monster	Brook	31885,1,5000,3000
+a6_back,21,138,3,3	monster	Brook	31885,1,5000,3000
+a6_back,43,143,3,3	monster	Brook	31885,1,5000,3000
+a6_back,55,165,3,3	monster	Brook	31885,1,5000,3000
+a6_back,45,161,3,3	monster	Brook	31885,1,5000,3000
+a6_back,190,226,3,3	monster	Broadwater	31886,1,15000,8000
+a6_back,250,202,3,3	monster	Broadwater	31886,1,15000,8000
+a6_back,93,69,3,3	monster	Broadwater	31886,1,15000,8000
+a6_back,88,87,3,3	monster	Broadwater	31886,1,15000,8000
+a6_back,230,244,3,3	monster	Broadwater	31886,1,15000,8000
+a6_back,190,245,3,3	monster	Broadwater	31886,1,15000,8000
+a6_back,230,195,3,3	monster	Broadwater	31886,1,15000,8000
+a6_back,252,228,3,3	monster	Broadwater	31886,1,15000,8000
+a6_back,46,78,3,3	monster	Broadwater	31886,1,15000,8000
+a6_back,233,78,4,4	monster	Taper	31887,4,5000,3000
+a6_back,207,81,4,4	monster	Taper	31887,4,5000,3000
+a6_back,51,206,4,4	monster	Taper	31887,4,5000,3000
+a6_back,229,105,4,4	monster	Taper	31887,4,5000,3000
+a6_back,93,206,4,4	monster	Taper	31887,4,5000,3000
+a6_back,131,73,3,3	monster	Taper	31887,3,5000,3000
+a6_back,136,58,3,3	monster	Taper	31887,3,5000,3000
+a6_back,156,60,3,3	monster	Taper	31887,3,5000,3000
+a6_back,161,46,3,3	monster	Taper	31887,3,5000,3000
+a6_back,147,193,2,2	monster	Torch	31888,1,5000,3000
+a6_back,84,146,2,2	monster	Torch	31888,1,5000,3000
+a6_back,117,83,2,2	monster	Torch	31888,1,5000,3000
+a6_back,84,112,2,2	monster	Torch	31888,1,5000,3000
+a6_back,264,81,2,2	monster	Torch	31888,1,5000,3000
+a6_back,168,241,2,2	monster	Torch	31888,1,5000,3000
+a6_back,247,261,2,2	monster	Torch	31888,1,5000,3000
+a6_back,40,85,2,2	monster	Torch	31888,1,5000,3000
+a6_back,72,258,2,2	monster	Torch	31888,1,5000,3000
+a6_back,204,48,2,2	monster	Torch	31888,1,5000,3000
+a6_back,223,254,2,2	monster	Torch	31888,1,5000,3000
+a6_back,172,43,2,2	monster	Torch	31888,1,5000,3000
+a6_back,255,184,2,2	monster	Torch	31888,1,5000,3000
+a6_back,223,147,2,2	monster	Torch	31888,1,5000,3000
+a6_back,157,267,2,2	monster	Torch	31888,1,5000,3000
+a6_back,41,53,2,2	monster	Torch	31888,1,5000,3000
+a6_back,54,101,2,2	monster	Torch	31888,1,5000,3000
+a6_back,188,147,2,2	monster	Torch	31888,1,5000,3000
+a6_back,148,241,3,3	monster	Torch	31888,1,5000,3000
+a6_back,154,253,3,3	monster	Torch	31888,1,5000,3000
+a6_back,132,247,3,3	monster	Torch	31888,1,5000,3000
+a6_back,152,225,3,3	monster	Torch	31888,1,5000,3000
+a6_back,46,79,3,3	monster	Wildfire	31889,1,15000,8000
+a6_back,249,202,3,3	monster	Wildfire	31889,1,15000,8000
+a6_back,196,241,3,3	monster	Wildfire	31889,1,15000,8000
+a6_back,194,217,3,3	monster	Wildfire	31889,1,15000,8000
+a6_back,76,82,3,3	monster	Wildfire	31889,1,15000,8000
+a6_back,219,214,3,3	monster	Wildfire	31889,1,15000,8000
+a6_back,44,58,3,3	monster	Wildfire	31889,1,15000,8000
+a6_back,241,231,3,3	monster	Wildfire	31889,1,15000,8000
+a6_back,216,251,3,3	monster	Wildfire	31889,1,15000,8000
+a6_back,228,58,4,4	monster	Puff	31890,4,5000,3000
+a6_back,62,220,4,4	monster	Puff	31890,4,5000,3000
+a6_back,104,225,4,4	monster	Puff	31890,4,5000,3000
+a6_back,191,71,4,4	monster	Puff	31890,4,5000,3000
+a6_back,235,92,4,4	monster	Puff	31890,4,5000,3000
+a6_back,81,196,2,2	monster	Gust	31891,1,5000,3000
+a6_back,198,44,2,2	monster	Gust	31891,1,5000,3000
+a6_back,222,43,2,2	monster	Gust	31891,1,5000,3000
+a6_back,52,115,2,2	monster	Gust	31891,1,5000,3000
+a6_back,36,202,2,2	monster	Gust	31891,1,5000,3000
+a6_back,112,264,2,2	monster	Gust	31891,1,5000,3000
+a6_back,172,67,2,2	monster	Gust	31891,1,5000,3000
+a6_back,198,191,2,2	monster	Gust	31891,1,5000,3000
+a6_back,143,240,2,2	monster	Gust	31891,1,5000,3000
+a6_back,190,264,2,2	monster	Gust	31891,1,5000,3000
+a6_back,125,75,2,2	monster	Gust	31891,1,5000,3000
+a6_back,149,111,2,2	monster	Gust	31891,1,5000,3000
+a6_back,51,262,2,2	monster	Gust	31891,1,5000,3000
+a6_back,183,224,2,2	monster	Gust	31891,1,5000,3000
+a6_back,146,56,2,2	monster	Gust	31891,1,5000,3000
+a6_back,160,241,2,2	monster	Gust	31891,1,5000,3000
+a6_back,60,162,3,3	monster	Gust	31891,1,5000,3000
+a6_back,35,159,3,3	monster	Gust	31891,1,5000,3000
+a6_back,53,144,3,3	monster	Gust	31891,1,5000,3000
+a6_back,48,155,3,3	monster	Gust	31891,1,5000,3000
+a6_back,62,96,3,3	monster	Headwind	31892,1,15000,8000
+a6_back,236,236,3,3	monster	Headwind	31892,1,15000,8000
+a6_back,208,198,3,3	monster	Headwind	31892,1,15000,8000
+a6_back,98,94,3,3	monster	Headwind	31892,1,15000,8000
+a6_back,236,254,3,3	monster	Headwind	31892,1,15000,8000
+a6_back,54,53,3,3	monster	Headwind	31892,1,15000,8000
+a6_back,195,228,3,3	monster	Headwind	31892,1,15000,8000
+a6_back,254,237,3,3	monster	Headwind	31892,1,15000,8000
+a6_back,56,218,4,4	monster	Pebble	31893,3,5000,3000
+a6_back,230,51,4,4	monster	Pebble	31893,3,5000,3000
+a6_back,51,249,4,4	monster	Pebble	31893,3,5000,3000
+a6_back,213,87,4,4	monster	Pebble	31893,3,5000,3000
+a6_back,197,61,4,4	monster	Pebble	31893,3,5000,3000
+a6_back,143,52,3,3	monster	Pebble	31893,3,5000,3000
+a6_back,175,26,3,3	monster	Pebble	31893,3,5000,3000
+a6_back,168,49,3,3	monster	Pebble	31893,3,5000,3000
+a6_back,139,32,3,3	monster	Pebble	31893,3,5000,3000
+a6_back,91,146,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,259,92,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,151,200,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,110,81,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,187,252,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,224,150,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,185,67,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,105,98,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,60,154,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,88,107,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,42,266,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,213,187,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,154,245,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,38,227,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,102,43,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,130,77,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,112,223,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,261,193,2,2	monster	Boulder	31894,1,5000,3000
+a6_back,167,268,3,3	monster	Boulder	31894,1,5000,3000
+a6_back,143,230,3,3	monster	Boulder	31894,1,5000,3000
+a6_back,142,266,3,3	monster	Boulder	31894,1,5000,3000
+a6_back,167,234,3,3	monster	Boulder	31894,1,5000,3000
+a6_back,67,49,3,3	monster	Hillside	31895,1,15000,8000
+a6_back,71,79,3,3	monster	Hillside	31895,1,15000,8000
+a6_back,214,203,3,3	monster	Hillside	31895,1,15000,8000
+a6_back,246,253,3,3	monster	Hillside	31895,1,15000,8000
+a6_back,203,224,3,3	monster	Hillside	31895,1,15000,8000
+a6_back,214,246,3,3	monster	Hillside	31895,1,15000,8000
+a6_back,235,205,3,3	monster	Hillside	31895,1,15000,8000
+a6_back,83,97,3,3	monster	Hillside	31895,1,15000,8000
+a6_back,101,64,3,3	monster	Hillside	31895,1,15000,8000
+a6_back,150,150,0,0	boss_monster	Someday	31896,1,3600000,600000
+
 //===== Areas ================================================
 // The Unmade's areas and waypoints, for the area banners and waypoints in acts.txt, where it's act 6.
 -	script	The Unmade	-1,{
@@ -1619,19 +1773,19 @@ a6_splash,212,186,0,0	boss_monster	Aftershock	31883,1,3600000,600000
 
 OnInit:
 	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
-		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash";
+		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back";
 	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale", "The Raising Ground",
-		"First Drafts", "The Gnawed Heart", "The Standing Sea", "Tarry", "The Splash";
-	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223;
-	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227;
+		"First Drafts", "The Gnawed Heart", "The Standing Sea", "Tarry", "The Splash", "The Backwater";
+	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223, 227;
+	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227, 231;
 	// The Unmade opens for a character with Outward (forges_heart.txt), the Standstill with Slack Water
-	// (standstill.txt), Tarry with the first part of One More Second (standing_sea.txt), and the Splash with the second
-	// (tarry.txt).
-	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609, 90610;
+	// (standstill.txt), Tarry with the first part of One More Second (standing_sea.txt), the Splash with the second
+	// (tarry.txt), and the Backwater with the third (splash.txt).
+	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609, 90610, 90611;
 	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
-		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash";
-	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26;
-	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194;
+		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back";
+	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26, 272;
+	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152;
 	end;
 }
 
@@ -1647,13 +1801,15 @@ a6_gnawed,141,56,4	duplicate(Waypoint)	Waypoint#506	1_JOURNEY_STONE_D,3,3
 a6_sea,30,206,4	duplicate(Waypoint)	Waypoint#507	1_JOURNEY_STONE_D,3,3
 a6_tarry,92,172,4	duplicate(Waypoint)	Waypoint#508	1_JOURNEY_STONE_D,3,3
 a6_splash,30,198,4	duplicate(Waypoint)	Waypoint#509	1_JOURNEY_STONE_D,3,3
+a6_back,268,156,4	duplicate(Waypoint)	Waypoint#510	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // South of Selvage, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots, and from
 // their southeast, the Day Vale, which leads on to the Raising Ground in its northwest, and that to First Drafts
 // through the tunnel in its northeast, with the Gnawed Heart under its north. The seams between the vales are in
 // two_vales.txt. From the end of Selvage's pier, in the east, it's the Standing Sea.
-// The way from there to Tarry is the Barrel, and from Tarry up to the Splash the end of its road (tarry.txt).
+// The way from there to Tarry is the Barrel, from Tarry up to the Splash the end of its road (tarry.txt), and from the
+// Splash down to the Backwater the steps by its crater (splash.txt).
 a6_camp,80,27,0	warp	a6_camp_heart	3,1,a5_heart,168,21
 a6_camp,80,137,0	warp	a6_camp_roots	3,1,a6_roots,60,286
 a6_roots,60,293,0	warp	a6_roots_camp	2,1,a6_camp,80,131
@@ -1669,6 +1825,7 @@ a6_camp,153,87,0	warp	a6_camp_sea	1,1,a6_sea,18,200
 a6_sea,13,200,0	warp	a6_sea_camp	1,1,a6_camp,147,87
 a6_tarry,17,180,0	warp	a6_tarry_sea	1,4,a6_sea,363,180
 a6_splash,14,190,0	warp	a6_splash_tarry	1,4,a6_tarry,338,199
+a6_back,284,150,0	warp	a6_back_splash	1,3,a6_splash,378,212
 
 //===== Selvage ==============================================
 // A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine

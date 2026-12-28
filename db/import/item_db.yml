@@ -1553,6 +1553,15 @@ Body:
       bonus bVit,8;
       bonus2 bSubClass,Class_All,3;
       autobonus2 "{ bonus2 bRegenPercentHP,3,1000; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL2; }";
+  - Id: 5024
+    Slots: 1
+    Defense: 4
+    Weight: 300
+    EquipLevelMin: 227
+    Script: |
+      bonus bMaxSPrate,8;
+      bonus bAllStats,4;
+      autobonus "{ bonus bAllStats,15; }",30,10000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LEVEL99_150; }";
   - Id: 5060
     Slots: 1
     EquipLevelMin: 219
@@ -3584,6 +3593,40 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 799
+  # The Backwater (npc/custom/backwater.txt, #308)
+  - Id: 60793
+    AegisName: Silver_Drop
+    Name: Drop of Silver
+    Type: Etc
+    Buy: 3300
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60794
+    AegisName: Gold_Drop
+    Name: Drop of Gold
+    Type: Etc
+    Buy: 3300
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60795
+    AegisName: Unused_Birthday
+    Name: Unused Birthday
+    Type: Etc
+    Buy: 9900
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60796
+    AegisName: C_Cake_Hat_Sewn
+    Name: Costume Cake Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 109
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -11669,6 +11712,74 @@ Body:
       bonus bMaxHPrate,10;
       bonus2 bSubEle,Ele_Earth,25;
       autobonus2 "{ bonus2 bAddClass,Class_All,10; bonus2 bMagicAddClass,Class_All,10; }",50,8000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_CRASHEARTH; }";
+  # The Backwater's cards (mob_db.yml, backwater.txt)
+  - Id: 63440
+    AegisName: Brook_Card
+    Name: Brook Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,3;
+      bonus bHealPower2,15;
+  - Id: 63441
+    AegisName: Torch_Card
+    Name: Torch Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtk,15;
+      bonus bMatk,15;
+      bonus2 bAddEle,Ele_Earth,10;
+      bonus2 bMagicAddEle,Ele_Earth,10;
+  - Id: 63442
+    AegisName: Gust_Card
+    Name: Gust Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxSPrate,8;
+      bonus bDelayrate,-3;
+  - Id: 63443
+    AegisName: Boulder_Card
+    Name: Boulder Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubSize,Size_Large,10;
+      bonus bDef,60;
+  - Id: 63444
+    AegisName: Someday_Card
+    Name: Someday Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddClass,Class_All,5+BaseLevel / 35;
+      bonus2 bMagicAddClass,Class_All,5+BaseLevel / 35;
   - Id: 63339
     AegisName: Briarhide_Card
     Name: Briarhide Card
@@ -114263,6 +114374,83 @@ Body:
       bonus bMaxHPrate,12;
       bonus2 bSubEle,Ele_Earth,30;
       autobonus2 "{ bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; }",60,8000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_CRASHEARTH; }";
+  - Id: 73440
+    AegisName: Foil_Brook_Card
+    Name: Foil Brook Card
+    Original: Brook_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,4;
+      bonus bHealPower2,18;
+  - Id: 73441
+    AegisName: Foil_Torch_Card
+    Name: Foil Torch Card
+    Original: Torch_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtk,18;
+      bonus bMatk,18;
+      bonus2 bAddEle,Ele_Earth,12;
+      bonus2 bMagicAddEle,Ele_Earth,12;
+  - Id: 73442
+    AegisName: Foil_Gust_Card
+    Name: Foil Gust Card
+    Original: Gust_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxSPrate,9;
+      bonus bDelayrate,-4;
+  - Id: 73443
+    AegisName: Foil_Boulder_Card
+    Name: Foil Boulder Card
+    Original: Boulder_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubSize,Size_Large,12;
+      bonus bDef,72;
+  - Id: 73444
+    AegisName: Foil_Someday_Card
+    Name: Foil Someday Card
+    Original: Someday_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bAddClass,Class_All,6+BaseLevel / 35;
+      bonus2 bMagicAddClass,Class_All,6+BaseLevel / 35;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -130493,6 +130681,68 @@ Body:
       bonus bMaxHPrate,7;
       bonus bStr,11;
       bonus bInt,11;
+  - Id: 83440
+    AegisName: Elite_Brook_Card
+    Name: Elite Brook Card
+    Original: Brook_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus bHealPower2,21;
+  - Id: 83441
+    AegisName: Elite_Torch_Card
+    Name: Elite Torch Card
+    Original: Torch_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtk,21;
+      bonus bMatk,21;
+      bonus2 bAddEle,Ele_Earth,14;
+      bonus2 bMagicAddEle,Ele_Earth,14;
+  - Id: 83442
+    AegisName: Elite_Gust_Card
+    Name: Elite Gust Card
+    Original: Gust_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSPrate,11;
+      bonus bDelayrate,-5;
+  - Id: 83443
+    AegisName: Elite_Boulder_Card
+    Name: Elite Boulder Card
+    Original: Boulder_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubSize,Size_Large,14;
+      bonus bDef,84;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -134479,6 +134729,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 78;
+  - Id: 62129
+    AegisName: Album_TheBackwater
+    Name: The Backwater Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 79;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).
@@ -185722,6 +185982,25 @@ Body:
       bonus bVit,8;
       bonus2 bSubClass,Class_All,3;
       autobonus2 "{ bonus2 bRegenPercentHP,3,1000; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL2; }";
+  - Id: 859402
+    AegisName: Hat_Of_Cake_S2
+    Original: Hat_Of_Cake
+    Name: Cake Hat
+    Type: Armor
+    Buy: 20
+    Weight: 300
+    Defense: 4
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 109
+    EquipLevelMin: 227
+    Script: |
+      bonus bMaxSPrate,8;
+      bonus bAllStats,4;
+      autobonus "{ bonus bAllStats,15; }",30,10000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LEVEL99_150; }";
   # End of socketed gear.
 
 

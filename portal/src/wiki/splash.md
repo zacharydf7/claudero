@@ -26,7 +26,7 @@ Aftershock. The order itself and the places of the chests stay hidden until you 
 The star came down in the middle. A wall of earth stands around its crater, with six gaps in it. Around that are the fields: the farmhouse is in
 the west, the barn in the northwest, the well and the cottage in the north, the orchard in the northeast, the pond in the southeast, and the meadow
 in the south, with the hole the cow came out of. What came out of each hole hangs right over it. The steps in the east, at 384, 212,
-lead on, but not yet.
+lead down to [the Backwater](/wiki/backwater).
 
 ## Everything lands twice
 

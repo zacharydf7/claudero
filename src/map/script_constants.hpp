@@ -545,6 +545,7 @@
 	export_constant(MF_SPOREBOUND);
 	export_constant(MF_STANDSTILL);
 	export_constant(MF_ECHO);
+	export_constant(MF_AGING);
 
 	/* setcell types */
 	export_constant(CELL_WALKABLE);
@@ -558,6 +559,8 @@
 	export_constant(CELL_MAELSTROM);
 	export_constant(CELL_ICEWALL);
 	export_constant(CELL_NOBUYINGSTORE);
+	export_constant(CELL_GOLD);
+	export_constant(CELL_SILVER);
 
 	/* getcell types */
 	export_constant(CELL_CHKWALL);
@@ -577,6 +580,8 @@
 	export_constant(CELL_CHKMAELSTROM);
 	export_constant(CELL_CHKICEWALL);
 	export_constant(CELL_CHKNOBUYINGSTORE);
+	export_constant(CELL_CHKGOLD);
+	export_constant(CELL_CHKSILVER);
 
 	/* parameters */
 	export_parameter("StatusPoint",SP_STATUSPOINT);
@@ -2056,6 +2061,7 @@
 	export_constant(SC_CAMP_FOAM);
 	export_constant(SC_CAMP_ROLL);
 	export_constant(SC_CAMP_PUDDING);
+	export_constant(SC_CAMP_CHEESE);
 
 /// Do not modify code below this, until the end of the API hook, since it will be automatically generated again
 /// @APIHOOK_START(EFST_CONST)

@@ -219,6 +219,7 @@
     <ClInclude Include="intif.hpp" />
     <ClInclude Include="itemdb.hpp" />
     <ClInclude Include="keystone.hpp" />
+    <ClInclude Include="age.hpp" />
     <ClInclude Include="echo.hpp" />
     <ClInclude Include="stopped.hpp" />
     <ClInclude Include="log.hpp" />
@@ -1514,6 +1515,7 @@
     <ClCompile Include="intif.cpp" />
     <ClCompile Include="itemdb.cpp" />
     <ClCompile Include="keystone.cpp" />
+    <ClCompile Include="age.cpp" />
     <ClCompile Include="echo.cpp" />
     <ClCompile Include="stopped.cpp" />
     <ClCompile Include="log.cpp" />

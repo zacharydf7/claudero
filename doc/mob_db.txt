@@ -224,6 +224,11 @@ DamageTaken: Rate at which the monster will receive damage from players.
 
 ---------------------------------------
 
+GrowsInto: The AegisName of the monster it turns into in the gold water of a map with the mapflag 'aging'. In the silver
+water that one turns back into this one.
+
+---------------------------------------
+
 Side: The army the monster fights for, from 1 (custom). Monsters of different sides attack each other on sight and bring
 each other down to half HP at most; monsters of the same side never fight. A player whose character variable ArmyBanner
 is the side's number can't attack its monsters or be attacked by them.

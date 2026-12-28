@@ -17,6 +17,7 @@
 #include <common/timer.hpp>
 #include <common/utils.hpp>
 
+#include "age.hpp"
 #include "atcommand.hpp"
 #include "battleground.hpp"
 #include "chrif.hpp"
@@ -339,6 +340,8 @@ int32 battle_damage(block_list *src, block_list *target, int64 damage, int16 div
 
 	if (src)
 		sd = BL_CAST(BL_PC, src);
+	if (sd != nullptr && target->type == BL_MOB && attack_type != 0 && dmg_lv > ATK_BLOCK)
+		age_cheese(*sd, *reinterpret_cast<mob_data *>(target));
 	FreeBlockLock freeLock;
 	if (sd && battle_check_coma(*sd, *target, (e_battle_flag)attack_type))
 		dmg_change = status_damage(src, target, damage, 0, delay, 16, skill_id); // Coma attack

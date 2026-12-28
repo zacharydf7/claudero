@@ -323,6 +323,8 @@ struct s_mob_db {
 	uint8 side; // Custom: the army it fights for, 0 for none (battle_side)
 	bool footing; // Custom: it loses its footing at half HP (mob_footing)
 	bool unfinished; // Custom: it hardens against what touches it first (battle_first_touch)
+	std::string older; // Custom: the AegisName of what it grows into (age.hpp), empty for nothing
+	uint16 grows_into, grew_from; // Custom: that monster and the one that grows into this, 0 for nothing
 	int32 group_id;
 	std::string title;
 
@@ -473,6 +475,8 @@ struct mob_data : public block_list {
 	int64 touches[2]; // Custom: the weapon and magic damage an unfinished boss has taken since it last hardened
 	bool pile_landing; // Custom: what hit it while it was stopped is landing now (stopped.hpp)
 	bool echo_landing; // Custom: an echo is landing on it now (echo.hpp)
+	int32 wading; // Custom: the milliseconds it has been in gold water, or less than 0 for silver (age.hpp)
+	int8 age; // Custom: 1 if it's old and -1 if it's young, for one that doesn't grow into another (age.hpp)
 	bool dummy; // Custom: a training dummy (UMOB_DUMMY): no hit lowers its HP or, from it, kills, and it counts both
 	s_hit_count hits_taken, hits_dealt; // Custom: what a training dummy has counted since a script last set UMOB_DUMMY
 

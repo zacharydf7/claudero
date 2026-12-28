@@ -713,6 +713,7 @@ enum e_mapflag : int16 {
 	MF_SPOREBOUND, // Elites are Sporebound (ELITEMOD_SPOREBOUND in mob.hpp)
 	MF_STANDSTILL, // Monsters within <value> cells of a player who stands still stop, too (stopped.hpp)
 	MF_ECHO, // <value> percent of every blow lands again on the same spot, 4 seconds later (echo.hpp)
+	MF_AGING, // Monsters age in gold water and get younger in silver, by <value> (e_aging in age.hpp)
 	MF_MAX
 };
 
@@ -776,6 +777,8 @@ enum cell_t{
 	CELL_MAELSTROM,
 	CELL_ICEWALL,
 	CELL_NOBUYINGSTORE,
+	CELL_GOLD,
+	CELL_SILVER,
 };
 
 // used by map_getcell()
@@ -800,6 +803,8 @@ enum cell_chk : uint8 {
 	CELL_CHKMAELSTROM,		// Whether the cell has Maelstrom
 	CELL_CHKICEWALL,		// Whether the cell has Ice Wall
 	CELL_CHKNOBUYINGSTORE,	// Whether the cell denies ALL_BUYING_STORE skill
+	CELL_CHKGOLD,			// Whether the cell is in water that ages monsters (age.hpp)
+	CELL_CHKSILVER,			// Whether the cell is in water that makes them younger
 
 };
 
@@ -809,7 +814,9 @@ struct mapcell
 	unsigned char
 		walkable : 1,
 		shootable : 1,
-		water : 1;
+		water : 1,
+		gold : 1,
+		silver : 1;
 
 	// dynamic flags
 	unsigned char

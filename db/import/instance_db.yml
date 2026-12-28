@@ -305,6 +305,15 @@ Body:
       root_sand: true
       root_sea: true
       root_end: true
+  - Id: 144
+    # The Backwater's (npc/custom/backwater.txt, #308): a player's own quay in Tarry
+    Name: Clear the Quay
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a6_quay
+      X: 96
+      Y: 170
   - Id: 63
     # Tomb of Remorse
     TimeLimit: 0

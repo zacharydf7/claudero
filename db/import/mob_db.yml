@@ -59,6 +59,7 @@
 #   ClientAttackMotion      Client attack speed. (Default: AttackMotion)
 #   DamageMotion            Damage animation speed. (Default: 0)
 #   DamageTaken             Rate at which the monster will receive incoming damage. (Default: 100)
+#   GrowsInto               AegisName of the monster it turns into in gold water (src/map/age.hpp). (Default: none)
 #   GroupId                 Monster group ID. (Default: 0)
 #   Title                   Monster title. (Default: None)
 #   Ai                      Aegis monster type AI behavior. (Default: 06)
@@ -28908,6 +28909,542 @@ Body:
       - Item: Aftershock_Card
         Rate: 1
         StealProtected: true
+  - Id: 31884
+    AegisName: A6_RILL
+    Name: Rill
+    Level: 227
+    Hp: 2900000
+    BaseExp: 97000
+    JobExp: 125130
+    Attack: 4100
+    Attack2: 410
+    Defense: 520
+    MagicDefense: 20
+    Resistance: 120
+    MagicResistance: 120
+    Str: 230
+    Agi: 230
+    Vit: 138
+    Int: 150
+    Dex: 270
+    Luk: 106
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    GrowsInto: A6_BROOK
+    Drops:
+      - Item: Silver_Drop
+        Rate: 2500
+      - Item: Brook_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31885
+    AegisName: A6_BROOK
+    Name: Brook
+    Level: 229
+    Hp: 7600000
+    BaseExp: 352000
+    JobExp: 454080
+    Attack: 5000
+    Attack2: 500
+    Defense: 520
+    MagicDefense: 26
+    Resistance: 120
+    MagicResistance: 160
+    Str: 230
+    Agi: 230
+    Vit: 138
+    Int: 150
+    Dex: 270
+    Luk: 106
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1100
+    AttackMotion: 800
+    ClientAttackMotion: 560
+    DamageMotion: 360
+    Ai: 13
+    GrowsInto: A6_BROADWATER
+    Drops:
+      - Item: Silver_Drop
+        Rate: 900
+      - Item: Gold_Drop
+        Rate: 900
+      - Item: Brook_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31886
+    AegisName: A6_BROADWATER
+    Name: Broadwater
+    Level: 231
+    Hp: 18200000
+    BaseExp: 1063000
+    JobExp: 1371270
+    Attack: 6100
+    Attack2: 610
+    Defense: 520
+    MagicDefense: 30
+    Resistance: 120
+    MagicResistance: 200
+    Str: 230
+    Agi: 230
+    Vit: 138
+    Int: 150
+    Dex: 270
+    Luk: 106
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 190
+    AttackDelay: 1300
+    AttackMotion: 900
+    ClientAttackMotion: 640
+    DamageMotion: 440
+    Ai: 13
+    Drops:
+      - Item: Gold_Drop
+        Rate: 4000
+      - Item: Brook_Card
+        Rate: 2
+        StealProtected: true
+  - Id: 31887
+    AegisName: A6_TAPER
+    Name: Taper
+    Level: 227
+    Hp: 2700000
+    BaseExp: 90000
+    JobExp: 116100
+    Attack: 4400
+    Attack2: 440
+    Defense: 560
+    MagicDefense: 16
+    Resistance: 120
+    MagicResistance: 120
+    Str: 230
+    Agi: 230
+    Vit: 138
+    Int: 150
+    Dex: 270
+    Luk: 106
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    GrowsInto: A6_TORCH
+    Drops:
+      - Item: Silver_Drop
+        Rate: 2500
+      - Item: Torch_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31888
+    AegisName: A6_TORCH
+    Name: Torch
+    Level: 229
+    Hp: 7000000
+    BaseExp: 324000
+    JobExp: 417960
+    Attack: 5400
+    Attack2: 540
+    Defense: 560
+    MagicDefense: 20
+    Resistance: 140
+    MagicResistance: 120
+    Str: 230
+    Agi: 230
+    Vit: 138
+    Int: 150
+    Dex: 270
+    Luk: 106
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1100
+    AttackMotion: 800
+    ClientAttackMotion: 560
+    DamageMotion: 360
+    Ai: 13
+    GrowsInto: A6_WILDFIRE
+    Drops:
+      - Item: Silver_Drop
+        Rate: 900
+      - Item: Gold_Drop
+        Rate: 900
+      - Item: Torch_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31889
+    AegisName: A6_WILDFIRE
+    Name: Wildfire
+    Level: 231
+    Hp: 16800000
+    BaseExp: 981000
+    JobExp: 1265490
+    Attack: 6700
+    Attack2: 670
+    Defense: 560
+    MagicDefense: 24
+    Resistance: 160
+    MagicResistance: 120
+    Str: 230
+    Agi: 230
+    Vit: 138
+    Int: 150
+    Dex: 270
+    Luk: 106
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1300
+    AttackMotion: 900
+    ClientAttackMotion: 640
+    DamageMotion: 440
+    Ai: 13
+    Drops:
+      - Item: Gold_Drop
+        Rate: 4000
+      - Item: Torch_Card
+        Rate: 2
+        StealProtected: true
+  - Id: 31890
+    AegisName: A6_PUFF
+    Name: Puff
+    Level: 227
+    Hp: 2600000
+    BaseExp: 87000
+    JobExp: 112230
+    Attack: 4200
+    Attack2: 420
+    Defense: 500
+    MagicDefense: 16
+    Resistance: 120
+    MagicResistance: 120
+    Str: 230
+    Agi: 230
+    Vit: 138
+    Int: 150
+    Dex: 270
+    Luk: 106
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 120
+    AttackDelay: 1000
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    GrowsInto: A6_GUST
+    Drops:
+      - Item: Silver_Drop
+        Rate: 2500
+      - Item: Gust_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31891
+    AegisName: A6_GUST
+    Name: Gust
+    Level: 229
+    Hp: 6500000
+    BaseExp: 301000
+    JobExp: 388290
+    Attack: 5100
+    Attack2: 510
+    Defense: 500
+    MagicDefense: 20
+    Resistance: 120
+    MagicResistance: 140
+    Str: 230
+    Agi: 230
+    Vit: 138
+    Int: 150
+    Dex: 270
+    Luk: 106
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 130
+    AttackDelay: 1100
+    AttackMotion: 800
+    ClientAttackMotion: 560
+    DamageMotion: 360
+    Ai: 13
+    GrowsInto: A6_HEADWIND
+    Drops:
+      - Item: Silver_Drop
+        Rate: 900
+      - Item: Gold_Drop
+        Rate: 900
+      - Item: Gust_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31892
+    AegisName: A6_HEADWIND
+    Name: Headwind
+    Level: 231
+    Hp: 15500000
+    BaseExp: 905000
+    JobExp: 1167450
+    Attack: 6200
+    Attack2: 620
+    Defense: 500
+    MagicDefense: 24
+    Resistance: 120
+    MagicResistance: 160
+    Str: 230
+    Agi: 230
+    Vit: 138
+    Int: 150
+    Dex: 270
+    Luk: 106
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1300
+    AttackMotion: 900
+    ClientAttackMotion: 640
+    DamageMotion: 440
+    Ai: 13
+    Drops:
+      - Item: Gold_Drop
+        Rate: 4000
+      - Item: Gust_Card
+        Rate: 2
+        StealProtected: true
+  - Id: 31893
+    AegisName: A6_PEBBLE
+    Name: Pebble
+    Level: 227
+    Hp: 3800000
+    BaseExp: 127000
+    JobExp: 163830
+    Attack: 4600
+    Attack2: 460
+    Defense: 700
+    MagicDefense: 12
+    Resistance: 160
+    MagicResistance: 60
+    Str: 230
+    Agi: 230
+    Vit: 138
+    Int: 150
+    Dex: 270
+    Luk: 106
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    GrowsInto: A6_BOULDER
+    Drops:
+      - Item: Silver_Drop
+        Rate: 2500
+      - Item: Boulder_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31894
+    AegisName: A6_BOULDER
+    Name: Boulder
+    Level: 229
+    Hp: 10200000
+    BaseExp: 472000
+    JobExp: 608880
+    Attack: 5700
+    Attack2: 570
+    Defense: 860
+    MagicDefense: 14
+    Resistance: 240
+    MagicResistance: 80
+    Str: 230
+    Agi: 230
+    Vit: 138
+    Int: 150
+    Dex: 270
+    Luk: 106
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 220
+    AttackDelay: 1100
+    AttackMotion: 800
+    ClientAttackMotion: 560
+    DamageMotion: 360
+    Ai: 13
+    GrowsInto: A6_HILLSIDE
+    Drops:
+      - Item: Silver_Drop
+        Rate: 900
+      - Item: Gold_Drop
+        Rate: 900
+      - Item: Boulder_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31895
+    AegisName: A6_HILLSIDE
+    Name: Hillside
+    Level: 231
+    Hp: 24800000
+    BaseExp: 1448000
+    JobExp: 1867920
+    Attack: 7000
+    Attack2: 700
+    Defense: 1000
+    MagicDefense: 16
+    Resistance: 320
+    MagicResistance: 100
+    Str: 230
+    Agi: 230
+    Vit: 138
+    Int: 150
+    Dex: 270
+    Luk: 106
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 1300
+    AttackMotion: 900
+    ClientAttackMotion: 640
+    DamageMotion: 440
+    Ai: 13
+    Drops:
+      - Item: Gold_Drop
+        Rate: 4000
+      - Item: Boulder_Card
+        Rate: 2
+        StealProtected: true
+  - Id: 31896
+    AegisName: A6_SOMEDAY
+    Name: Someday
+    Level: 231
+    Hp: 1000000000
+    BaseExp: 3700000
+    JobExp: 4773000
+    Attack: 6500
+    Attack2: 2700
+    Defense: 760
+    MagicDefense: 40
+    Resistance: 180
+    MagicResistance: 180
+    Str: 270
+    Agi: 196
+    Vit: 206
+    Int: 210
+    Dex: 266
+    Luk: 120
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Holy
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 600
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Unused_Birthday
+        Rate: 10000
+      - Item: Gold_Drop
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Someday_Card
+        Rate: 1
+        StealProtected: true
+  # What follows a player through the Backwater (Older Than the Town, npc/custom/backwater.txt)
+  - Id: 31897
+    AegisName: A6_FIRST_RAIN
+    Name: First Rain
+    Level: 231
+    Hp: 1000000
+    Size: Medium
+    Race: Formless
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 100
+    DamageMotion: 480
+    Modes:
+      CanMove: true
+      NoRandomWalk: true
+      StatusImmune: true
+      KnockBackImmune: true
   - Id: 31800
     AegisName: A6_CRUMB
     Name: Crumb

@@ -158,6 +158,16 @@ def stuck_dialogs(text):
     return found
 
 
+def falls_through(text):
+    """The subroutines that are called right before a case and can return, which runs on into that case."""
+    found = []
+    for block in re.split(r'^\}', text, flags=re.M):
+        for name in re.findall(r'^\t+callsub (S_\w+)[^;]*;\n(?=\t+(?:case .+|default):\n)', block, re.M):
+            body = re.search(r'^%s:\n.*?^\t(?:close|end|return\b[^;]*);' % name, block, re.S | re.M)[0]
+            found += [name] if re.search(r'\breturn\b', body) else []
+    return found
+
+
 def unit_fields(text):
     """The names getmonsterinfo(), getunitdata and setunitdata are given. One the server doesn't have reads as 0."""
     return set(re.findall(r'(?:getmonsterinfo\([^,;]*, |\[|setunitdata[ (][^,;]*, )(U?MOB_\w+)', text))
@@ -229,6 +239,16 @@ class ScriptTrapTests(unittest.TestCase):
 
     def test_scripts_should_close_a_dialog_when_they_let_go_of_the_player(self):
         self.assertEqual([name for path in SCRIPTS for name in stuck_dialogs(path.read_text(encoding='utf-8'))], [])
+
+    def test_falls_through_should_find_only_what_can_return_when_given_calls_before_a_case(self):
+        npc = '\tswitch (.@a) {\n\tcase 1:\n\t\tcallsub S_Ask;\n%s\tcase 2:\n\t\tclose;\n\t}\n\nS_Ask:\n%s}\n'
+        may_return = '\tif (select("Yes:No") == 2) {\n\t\treturn;\n\t}\n\tclose;\n'
+        self.assertEqual(falls_through(npc % ('', may_return)), ['S_Ask'])
+        self.assertEqual(falls_through(npc % ('\t\tbreak;\n', may_return)), [])
+        self.assertEqual(falls_through(npc % ('', '\tmes "No.";\n\tclose;\n')), [])
+
+    def test_scripts_should_not_run_on_into_the_next_case_when_a_subroutine_returns(self):
+        self.assertEqual([name for path in SCRIPTS for name in falls_through(path.read_text(encoding='utf-8'))], [])
 
     def test_guarded_indexes_should_find_only_what_can_go_below_0_when_given_choices(self):
         self.assertEqual(guarded_indexes('mes .@n ? .Name$[.@n - 1] : "Nobody - 1";'), ['.@n - 1'])

@@ -1877,6 +1877,50 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60793] = {
+		unidentifiedDisplayName = "Drop of Silver",
+		unidentifiedResourceName = "월령광휘",
+		unidentifiedDescriptionName = { "It was a bigger drop yesterday.", "From the young and the grown ones in the Backwater.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Drop of Silver",
+		identifiedResourceName = "월령광휘",
+		identifiedDescriptionName = { "It was a bigger drop yesterday.", "From the young and the grown ones in the Backwater.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60794] = {
+		unidentifiedDisplayName = "Drop of Gold",
+		unidentifiedResourceName = "빛나는성수",
+		unidentifiedDescriptionName = { "Hold it to your ear, and somebody's telling you how things used to be.", "From the grown and the old ones in the Backwater.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Drop of Gold",
+		identifiedResourceName = "빛나는성수",
+		identifiedDescriptionName = { "Hold it to your ear, and somebody's telling you how things used to be.", "From the grown and the old ones in the Backwater.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60796] = {
+		unidentifiedDisplayName = "Costume Cake Hat",
+		unidentifiedResourceName = "케이크모자",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Cake Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Cake Hat",
+		identifiedResourceName = "케이크모자",
+		identifiedDescriptionName = { "A costume the Hatter made from a Cake Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 109,
+		costume = true
+	},
+	[60795] = {
+		unidentifiedDisplayName = "Unused Birthday",
+		unidentifiedResourceName = "촛불",
+		unidentifiedDescriptionName = { "The candle has never been lit. Somebody was going to be seven.", "From Someday in the Backwater.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Unused Birthday",
+		identifiedResourceName = "촛불",
+		identifiedDescriptionName = { "The candle has never been lit. Somebody was going to be seven.", "From Someday in the Backwater.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60782] = {
 		unidentifiedDisplayName = "Standstill Tempering Stone",
 		unidentifiedResourceName = "터키석",
@@ -56976,6 +57020,62 @@ tbl_custom = {
 		costume = false,
 		EffectID = 1186
 	},
+	[73440] = {
+		unidentifiedDisplayName = "Foil Brook Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +4%", "Healing received +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Brook Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +4%", "Healing received +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73441] = {
+		unidentifiedDisplayName = "Foil Torch Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +18", "MATK +18", "Physical and magic damage to Earth monsters +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Torch Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +18", "MATK +18", "Physical and magic damage to Earth monsters +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73442] = {
+		unidentifiedDisplayName = "Foil Gust Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max SP +9%", "After Skill Delay -4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gust Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max SP +9%", "After Skill Delay -4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73443] = {
+		unidentifiedDisplayName = "Foil Boulder Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Large monsters -12%", "DEF +72", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Boulder Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Large monsters -12%", "DEF +72", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73444] = {
+		unidentifiedDisplayName = "Foil Someday Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Physical and magic damage +6%, and 1% more for every 35 base levels", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Someday Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Physical and magic damage +6%, and 1% more for every 35 base levels", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -71900,6 +72000,50 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[83440] = {
+		unidentifiedDisplayName = "Elite Brook Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +5%", "Healing received +21%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Brook Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +5%", "Healing received +21%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83441] = {
+		unidentifiedDisplayName = "Elite Torch Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +21", "MATK +21", "Physical and magic damage to Earth monsters +14%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Torch Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +21", "MATK +21", "Physical and magic damage to Earth monsters +14%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83442] = {
+		unidentifiedDisplayName = "Elite Gust Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max SP +11%", "After Skill Delay -5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Gust Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max SP +11%", "After Skill Delay -5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83443] = {
+		unidentifiedDisplayName = "Elite Boulder Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Large monsters -14%", "DEF +84", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Boulder Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Large monsters -14%", "DEF +84", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -75154,6 +75298,17 @@ tbl_custom = {
 		identifiedDisplayName = "The Splash Album",
 		identifiedResourceName = "낡은카드첩",
 		identifiedDescriptionName = { "A card album from The Splash with one card still tucked inside.", "Opens into a random regular card from the Splash set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62129] = {
+		unidentifiedDisplayName = "The Backwater Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from The Backwater with one card still tucked inside.", "Opens into a random regular card from the Backwater set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Backwater Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from The Backwater with one card still tucked inside.", "Opens into a random regular card from the Backwater set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -126669,6 +126824,17 @@ tbl_custom = {
 		ClassNum = 799,
 		costume = false
 	},
+	[859402] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "케이크모자",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Cake Hat",
+		identifiedResourceName = "케이크모자",
+		identifiedDescriptionName = { "Somebody was saving it for later. Selvage's Hatter can bake you one.", "Max SP +8%", "All stats +4", "When you attack, a 3% chance that somebody lights the candles: All stats +15 for 10 seconds", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 30^000000", "Required level:^009900 227^000000" },
+		slotCount = 2,
+		ClassNum = 109,
+		costume = false
+	},
 	-- End of socketed gear.
 }
 
@@ -127880,6 +128046,17 @@ tbl_override = {
 		identifiedDescriptionName = { "The cap of the last nurse to leave Bangungot Hospital, or the first to come back. The Act 1 camp's Hatter can sew one.", "INT +2", "Max SP +5%", "ATK +3%, MATK +3%", "Damage taken from Dark attacks -15%", "When hit, 10% chance to cast Heal Lv 5 on yourself", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 1,
 		ClassNum = 64,
+		costume = false
+	},
+	[5024] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "케이크모자",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Cake Hat",
+		identifiedResourceName = "케이크모자",
+		identifiedDescriptionName = { "Somebody was saving it for later. Selvage's Hatter can bake you one.", "Max SP +8%", "All stats +4", "When you attack, a 3% chance that somebody lights the candles: All stats +15 for 10 seconds", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 30^000000", "Required level:^009900 227^000000" },
+		slotCount = 1,
+		ClassNum = 109,
 		costume = false
 	},
 	[5060] = {
@@ -131145,6 +131322,62 @@ tbl_override = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[63440] = {
+		unidentifiedDisplayName = "Brook Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +3%", "Healing received +15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Brook Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +3%", "Healing received +15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63441] = {
+		unidentifiedDisplayName = "Torch Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +15", "MATK +15", "Physical and magic damage to Earth monsters +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Torch Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +15", "MATK +15", "Physical and magic damage to Earth monsters +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63442] = {
+		unidentifiedDisplayName = "Gust Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max SP +8%", "After Skill Delay -3%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gust Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max SP +8%", "After Skill Delay -3%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63443] = {
+		unidentifiedDisplayName = "Boulder Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Large monsters -10%", "DEF +60", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Boulder Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Large monsters -10%", "DEF +60", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63444] = {
+		unidentifiedDisplayName = "Someday Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Physical and magic damage +5%, and 1% more for every 35 base levels", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Someday Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Physical and magic damage +5%, and 1% more for every 35 base levels", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
 	},
 	[63439] = {
 		unidentifiedDisplayName = "Aftershock Card",

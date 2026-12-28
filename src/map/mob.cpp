@@ -1225,6 +1225,8 @@ static void mob_roll_elite(mob_data& md)
 	md.elite_mods = 0;
 	md.possessed_spirits = 0;
 	md.special_state.size = md.spawn->state.size;
+	md.wading = 0;
+	md.age = 0;
 	memcpy(md.name, md.spawn->name, NAME_LENGTH);
 
 	if (md.spawn->state.boss || md.db->get_bosstype() != BOSSTYPE_NONE || md.db->base_exp == 0)
@@ -1504,6 +1506,7 @@ int32 mob_spawn (mob_data *md)
 	if (md->spawn && md->mob_id != md->spawn->id)
 	{
 		md->mob_id = md->spawn->id;
+		md->level = md->spawn->level;
 		status_set_viewdata(md, md->mob_id);
 		md->db = mob_db.find(md->mob_id);
 		memcpy(md->name,md->spawn->name,NAME_LENGTH);
@@ -5692,6 +5695,8 @@ s_mob_db::s_mob_db()
 	this->side = 0;
 	this->footing = false;
 	this->unfinished = false;
+	this->grows_into = 0;
+	this->grew_from = 0;
 	this->group_id = {};
 	this->title = {};
 }
@@ -6175,6 +6180,9 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 		mob->unfinished = unfinished;
 	}
 
+	if (this->nodeExists(node, "GrowsInto") && !this->asString(node, "GrowsInto", mob->older))
+		return 0;
+
 	if (this->nodeExists(node, "GroupId")) {
 		uint16 group_id;
 
@@ -6291,6 +6299,14 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 void MobDatabase::loadingFinished() {
 	for (auto &mobdata : *this) {
 		std::shared_ptr<s_mob_db> mob = mobdata.second;
+
+		if (!mob->older.empty()) {
+			if (std::shared_ptr<s_mob_db> older = mobdb_search_aegisname(mob->older.c_str()); older != nullptr) {
+				mob->grows_into = static_cast<uint16>(older->id);
+				older->grew_from = static_cast<uint16>(mob->id);
+			} else
+				ShowWarning("Monster %u grows into %s, which doesn't exist.\n", mob->id, mob->older.c_str());
+		}
 
 		switch (mob->status.class_) {
 			case CLASS_BOSS:

@@ -481,8 +481,13 @@ a6_splash,384,212,0	script	#cistern	HIDDEN_WARP_NPC,2,3,{
 	end;
 
 OnTouch:
-	dispbottom "The star broke something open here. There are steps, and a brick arch, and something dripping a long " +
-		"way down. (The rest of the Standstill isn't open yet.)", 0xCCCCCC;
+	if (checkquest(90612) != -1) {
+		warp "a6_back", 276, 150;
+		end;
+	}
+	dispbottom "The star broke something open here. There are steps, and a brick arch. A long way down, somebody's " +
+		"talking in their sleep. You can't make out a word. (Liv knows about it. Ask her, once you've finished In " +
+		"What Order?)", 0xCCCCCC;
 	end;
 }
 
@@ -786,8 +791,8 @@ S_Down:
 	callfunc "F_SkySidePay", 60782;
 	callfunc "F_SplashMarks";
 	questinfo_refresh;
-	mes "^777777She comes down like a wardrobe. One step, and an apple. Another step, and an apple. The last step, and " +
-		"the last apple. Then the grass, and a long breath in your ear.^000000";
+	mes "^777777She comes down like a wardrobe. One step, and an apple. Another step, and an apple. The last step, " +
+		"and the last apple. Then the grass, and a long breath in your ear.^000000";
 	mes "^777777And she walks off down the road, over the hill, to Tarry, like somebody who has a birthday to go " +
 		"to.^000000";
 	close2;

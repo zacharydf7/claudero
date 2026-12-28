@@ -169,6 +169,8 @@ OnInit:
 	setarray .Cost31877, 60784, 25;	// The Grand Finale
 	// The Splash (a6_splash): Star Cinder
 	setarray .Cost31883, 60789, 25;	// Aftershock
+	// The Backwater (a6_back): Drop of Gold
+	setarray .Cost31896, 60794, 25;	// Someday
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

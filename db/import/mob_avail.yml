@@ -1728,6 +1728,34 @@ Body:
     Sprite: MM_L_GIGAN1
   - Mob: A6_AFTERSHOCK
     Sprite: CH1_GLUTTO
+  - Mob: A6_RILL
+    Sprite: SPIRIT_I_WATER_S
+  - Mob: A6_BROOK
+    Sprite: SPIRIT_I_WATER_M
+  - Mob: A6_BROADWATER
+    Sprite: SPIRIT_I_WATER_L
+  - Mob: A6_TAPER
+    Sprite: SPIRIT_R_FLAME_S
+  - Mob: A6_TORCH
+    Sprite: SPIRIT_R_FLAME_M
+  - Mob: A6_WILDFIRE
+    Sprite: SPIRIT_R_FLAME_L
+  - Mob: A6_PUFF
+    Sprite: SPIRIT_S_WIND_S
+  - Mob: A6_GUST
+    Sprite: SPIRIT_S_WIND_M
+  - Mob: A6_HEADWIND
+    Sprite: SPIRIT_S_WIND_L
+  - Mob: A6_PEBBLE
+    Sprite: SPIRIT_F_LAND_S
+  - Mob: A6_BOULDER
+    Sprite: SPIRIT_F_LAND_M
+  - Mob: A6_HILLSIDE
+    Sprite: SPIRIT_F_LAND_L
+  - Mob: A6_SOMEDAY
+    Sprite: POPE_MD_MERC_NORMAL
+  - Mob: A6_FIRST_RAIN
+    Sprite: SPIRIT_I_WATER_L
   - Mob: A6_CRUMB
     Sprite: EP19_ICE_GANGU
   - Mob: GF_PAGE

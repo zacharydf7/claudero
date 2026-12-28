@@ -185,6 +185,9 @@
     <ClInclude Include="itemdb.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="age.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="echo.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -326,6 +329,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="itemdb.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="age.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="echo.cpp">

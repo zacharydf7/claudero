@@ -1,0 +1,1225 @@
+//===== EvermoreRO Script ====================================
+//= The Backwater (#308), the Standstill's fourth map, levels 227 to 231: the cistern under Tarry, where the time that
+//= nobody spent has pooled.
+//= - The two waters (the aging mapflag, src/map/age.hpp): what wades in the gold grows up, and what wades in the silver
+//=   grows younger. Where they are is in backwater_pools.txt. What the creatures do is in standstill.txt (StillWork).
+//= - The Spill (BackSpill): a player turns the wheel, once an hour at most, and for three minutes the gold is
+//=   everywhere.
+//= - Someday, the boss (SomedayFight): a child who plays tag, and grows up twice once it's been caught.
+//= - Older Than the Town (90612), the fourth part of One More Second, from Liv in Tarry (F_BackLiv): First Rain follows
+//=   the player to both silver pools (BackWork). A6Back has a bit for each of them (1 and 4) and for what it has told
+//=   there (2 and 8), which the quest log keeps (97084 and 97085).
+//= - Clear the Quay (90613), the fifth: five people to move in a copy of Tarry of the player's own (a6_quay), a second
+//=   at a time. A6Quay is 1 once they're all out of the way.
+//= - Keepsake (99011): a seed that has to be exactly .Days days old. A6Seed is a carried seed's days, plus one.
+//= #UnmadeLegacy has a bit for each of the three quests: 1048576, 2097152 and 4194304.
+//============================================================
+a6_back	mapflag	loadevent
+a6_back	mapflag	aging	1
+
+//===== The Spill ============================================
+a6_back,214,158,4	script	The Wheel#bk	4_MACHINE_DEVICE,{
+	mes "^777777A wheel as wide as you are tall, on a pump that somebody has painted red. There's a plate on " +
+		"it.^000000";
+	mes "OVERFLOW. IN CASE OF NEED.";
+	mes "^777777Under that, in chalk: WHOSE NEED?^000000";
+	if ($@SpillTill > gettimetick(2)) {
+		mes "^777777It's open, and it won't turn back until it's done. ^FF6666Your feet are wet.^000000";
+		close;
+	}
+	if ($@SpillBack > gettimetick(2)) {
+		mes "^777777The pump's still drinking. (You can turn it again in ^0000FF" + callfunc("F_WaitText",
+			$@SpillBack - gettimetick(2)) + "^777777.)^000000";
+		close;
+	}
+	mes "^777777(For " + $@SpillFor / 60 + " minutes the gold comes up everywhere but in the silver. Everything that " +
+		"lives here grows up in it, heals, and pays more. And it costs you HP, unless you're in the silver.)^000000";
+	next;
+	if (select("Turn it:Leave it") == 2 || $@SpillBack > gettimetick(2))
+		close;
+	$@SpillBack = gettimetick(2) + $@SpillRest;
+	$@SpillTill = gettimetick(2) + $@SpillFor;
+	mapannounce "a6_back", strcharinfo(0) + " has turned the wheel. The gold is coming up!", bc_map, 0xFFD24D;
+	donpcevent "BackSpill::OnTurned";
+	close;
+}
+
+-	script	BackSpill	-1,{
+OnInit:
+	$@SpillFor = 180;
+	$@SpillRest = 3600;
+	end;
+
+OnTurned:
+	setmapflag "a6_back", MF_AGING, 2;
+	soundeffectall "se_water_fall01.wav", 0, "a6_back";
+	initnpctimer;
+	end;
+
+OnTimer150000:
+	mapannounce "a6_back", "The pump has started to drink. Half a minute more.", bc_map, 0xFFD24D;
+	end;
+
+OnTimer180000:
+	stopnpctimer;
+	setmapflag "a6_back", MF_AGING, 1;
+	mapannounce "a6_back", "The gold goes back where it came from. What has grown up stays that way.", bc_map, 0x99CCFF;
+	end;
+}
+
+//===== Someday ==============================================
+// A child in the playground. It can't be hurt, and it doesn't hurt anybody: it runs, and whoever gets next to it has
+// caught it. After .Tags times it's grown (.Stage 1), and at half its HP it's old (2). Its looks are three of the
+// Popes'.
+// - Grown, by turns: parcels on .Parcels spots, and a deep breath that everybody close to it feels.
+// - Old, it does both more often and wider, and every third time it's musical chairs: whoever isn't next to one when
+//   the music stops pays for it.
+// Gold heals it. Silver makes an old one grown again for .YoungFor seconds, once in a fight, and then it takes .Soft
+// percent.
+-	script	SomedayFight	-1,{
+OnInit:
+	.Map$ = "a6_back";
+	.Mob = 31896;
+	.X = 150;
+	.Y = 150;
+	.Range = 29;
+	setarray .Look, 3516, 3528, 3527;
+	.Tags = 3;
+	.Rests = 3;
+	.Half = 50;
+	setarray .Parcels[1], 3, 5;
+	.ParcelCells = 2;
+	.Between = 5;
+	setarray .Dx, 0, -1, -1, -1, 0, 1, 1, 1;
+	setarray .Dy, 1, 1, 0, -1, -1, -1, 0, 1;
+	.ParcelHurt = 30;
+	setarray .Breath[1], 5, 7;
+	.BreathHurt = 40;
+	setarray .Cycle[1], 10, 8;
+	.Music = 5;
+	.ChairHurt = 50;
+	.Chairs = 4;
+	.Heals = 2;
+	.Wades = 3;
+	.YoungFor = 30;
+	.Soft = 150;
+	.IdleFor = 60;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	.@now = gettimetick(2);
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X, .Y) > .Range + 2)
+		unitslide .Boss, .X, .Y;
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.@near) {
+		if (.At && ++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			unitslide .Boss, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (!.At) {
+		.At = .@now;
+		mapannounce .Map$, "Someday wants to play tag! Catch it " + .Tags + " times. (Get right next to it.)", bc_map,
+			0xFFE070;
+		callsub S_Run;
+		return;
+	}
+	if (!.Stage) {
+		callsub S_Tag, .@mob[UMOB_X], .@mob[UMOB_Y];
+		return;
+	}
+	if (.Stage == 1 && !.YoungTo && .@mob[UMOB_HP] <= callsub(S_Half)) {
+		callsub S_Grow, 2, "Someday is old. It has seen this fight before.";
+		return;
+	}
+	if (.YoungTo && .@now >= .YoungTo) {
+		.YoungTo = 0;
+		setunitdata .Boss, UMOB_DAMAGETAKEN, 100;
+		callsub S_Grow, 2, "Someday is old again. The silver has run off it.";
+		return;
+	}
+	callsub S_Waters, .@mob[UMOB_X], .@mob[UMOB_Y], .@now;
+	if (.Beat < 5 && !.Playing && !.@mob[UMOB_TARGETID])
+		unitattack .Boss, .@near;
+	callsub S_Turn, .@near;
+	return;
+
+// S_Half: the HP it grows old at. Nothing takes it below that before it has.
+S_Half:
+	getunitdata .Boss, .@mob;
+	return .@mob[UMOB_MAXHP] / 100 * .Half;
+
+// S_Tag <x>, <y>: somebody who's alive and right next to it has caught it.
+S_Tag:
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - 1, getarg(1) - 1, getarg(0) + 1, getarg(1) + 1, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!isdead(.@aids[.@i]))
+			break;
+	}
+	if (.@i == .@n) {
+		if (++.Beat >= .Rests)
+			callsub S_Run;
+		return;
+	}
+	callfunc "F_BackShow", .Boss, EF_FLOWERLEAF;
+	if (++.Caught < .Tags) {
+		unittalk .Boss, "Someday : " + (.Caught == 1 ? "You got me! That doesn't count, I wasn't ready!" :
+			"Again! Again! Last time!");
+		callsub S_Run;
+		return;
+	}
+	setunitdata .Boss, UMOB_DMGIMMUNE, 0;
+	unittalk .Boss, "Someday : That's not fair. Now I have to be somebody.";
+	setunitdata .Boss, UMOB_HPMARK, callsub(S_Half);
+	callsub S_Grow, 1, "Caught! Someday grows up.";
+	return;
+
+// S_Run: off it goes, to somewhere in the playground that nobody's near.
+S_Run:
+	.Beat = 0;
+	for (.@i = 0; .@i < 40; .@i++) {
+		.@x = .X + rand(-.Range + 6, .Range - 6);
+		.@y = .Y + rand(-.Range + 6, .Range - 6);
+		if (distance(.@x, .@y, .X, .Y) > .Range - 6 || !checkcell(.Map$, .@x, .@y, cell_chkpass))
+			continue;
+		if (.@i > 30 || !getareaunits(BL_PC, .Map$, .@x - 7, .@y - 7, .@x + 7, .@y + 7))
+			break;
+	}
+	unitslide .Boss, .@x, .@y;
+	emotion ET_HUM, .Boss;
+	return;
+
+// S_Grow <stage>, <text>
+S_Grow:
+	.Stage = getarg(0);
+	.Beat = .Round = .Wet = 0;
+	callsub S_Clear;
+	setunitdata .Boss, UMOB_CLASS, .Look[.Stage];
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	if (.Stage == 2)
+		setunitdata .Boss, UMOB_HPMARK, 0;
+	callfunc "F_BackShow", .Boss, EF_GUMGANG;
+	mapannounce .Map$, getarg(1), bc_map, 0xFFB366;
+	return;
+
+// S_Waters <x>, <y>, <now>: gold heals it, and silver takes an age off an old one, once.
+S_Waters:
+	if (checkcell(.Map$, getarg(0), getarg(1), cell_chkgold)) {
+		getunitdata .Boss, .@mob;
+		.@most = .@mob[UMOB_MAXHP];
+		.@healed = .@mob[UMOB_HP] + .@most / 100 * .Heals;
+		setunitdata .Boss, UMOB_HP, min(.@most, .@healed);
+		callfunc "F_BackShow", .Boss, EF_HEAL3;
+		if (!.Warned)
+			mapannounce .Map$, "Someday is standing in the gold, and it heals! Get it out of there!", bc_map, 0xFF6666;
+		.Warned = 1;
+		return;
+	}
+	.Warned = 0;
+	.Wet = checkcell(.Map$, getarg(0), getarg(1), cell_chksilver) ? .Wet + 1 : 0;
+	if (.Stage < 2 || .Turned || .Wet < .Wades)
+		return;
+	.Turned = 1;
+	.YoungTo = getarg(2) + .YoungFor;
+	setunitdata .Boss, UMOB_DAMAGETAKEN, .Soft;
+	callsub S_Grow, 1, "The silver takes thirty years off Someday, and it wasn't ready. Now!";
+	return;
+
+// S_Turn <somebody alive>: another second of its turn.
+S_Turn:
+	.@beat = .Beat++;
+	if (.Playing) {
+		if (.@beat >= .Music)
+			callsub S_MusicStops;
+		return;
+	}
+	switch (.@beat) {
+	case 1:
+		if (.Stage == 2 && .Round % 3 == 2) {
+			callsub S_MusicStarts;
+			return;
+		}
+		callsub S_Parcels;
+		return;
+	case 3:
+		for (.@k = 0; .@k < .Marked; .@k++) {
+			specialeffect EF_POKJUK, AREA, "#sd" + .@k;
+			callfunc "F_Burst", .Map$, .SpotX[.@k], .SpotY[.@k], .ParcelCells, .ParcelHurt,
+				"A parcel goes off. It was for somebody who never came! Get off the spots that are marked.";
+		}
+		.Marked = 0;
+		return;
+	case 5:
+		getunitdata .Boss, .@mob;
+		.BreathX = .@mob[UMOB_X];
+		.BreathY = .@mob[UMOB_Y];
+		callfunc "F_BossHold", .Boss;
+		movenpc "#sd0", .BreathX, .BreathY;
+		specialeffect EF_LOCKON, AREA, "#sd0";
+		unittalk .Boss, "Someday : (It takes a deep breath. There were going to be candles.)";
+		return;
+	case 7:
+		specialeffect EF_STORMKICK1, AREA, "#sd0";
+		callfunc "F_Burst", .Map$, .BreathX, .BreathY, .Breath[.Stage], .BreathHurt,
+			"Someday blows out the candles. When it takes a deep breath, get away from it!";
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	}
+	if (.@beat + 1 >= .Cycle[.Stage]) {
+		.Beat = 0;
+		.Round++;
+	}
+	return;
+
+// S_Parcels: one for whoever's farthest away, and the others .Between cells from it, so that no two of them overlap.
+S_Parcels:
+	getmapxy .@m$, .@x, .@y, BL_PC, callfunc("F_Farthest", .Map$, .X, .Y, .Range);
+	.Marked = .Parcels[.Stage];
+	.@slant = rand(2);
+	.@side = rand(4);
+	for (.@k = 0; .@k < .Marked; .@k++) {
+		.@dir = 2 * (.@side + .@k * (.Marked > 3 ? 1 : 2)) + .@slant;
+		.SpotX[.@k] = .@x + (.@k ? .Dx[.@dir % 8] * .Between : 0);
+		.SpotY[.@k] = .@y + (.@k ? .Dy[.@dir % 8] * .Between : 0);
+		movenpc "#sd" + .@k, .SpotX[.@k], .SpotY[.@k];
+		specialeffect EF_LOCKON, AREA, "#sd" + .@k;
+	}
+	return;
+
+// S_MusicStarts: a chair for each of up to .Chairs players, somewhere that isn't next to them.
+S_MusicStarts:
+	.@n = getareaunits(BL_PC, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .@aids);
+	.Playing = min(max(.@n, 1), .Chairs);
+	callfunc "F_BossHold", .Boss;
+	getunitdata .Boss, .@mob;
+	for (.@k = 0; .@k < .Playing; .@k++) {
+		for (.@i = 0; .@i < 40; .@i++) {
+			.@x = .@mob[UMOB_X] + rand(-11, 11);
+			.@y = .@mob[UMOB_Y] + rand(-11, 11);
+			if (distance(.@x, .@y, .X, .Y) < .Range - 3 && distance(.@x, .@y, .@mob[UMOB_X],
+				.@mob[UMOB_Y]) > 5 && checkcell(.Map$, .@x, .@y, cell_chkpass))
+				break;
+		}
+		.ChairX[.@k] = .@x;
+		.ChairY[.@k] = .@y;
+		movenpc "Chair#sd" + .@k, .@x, .@y;
+	}
+	soundeffectall "se_ding1.wav", 0, .Map$;
+	mapannounce .Map$, "Musical chairs! Be next to a chair in " + .Music + " seconds.", bc_map, 0xFFE070;
+	.Beat = 1;
+	return;
+
+S_MusicStops:
+	.@n = getareaunits(BL_PC, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		for (.@k = 0; .@k < .Playing; .@k++) {
+			if (distance(.@x, .@y, .ChairX[.@k], .ChairY[.@k]) < 2)
+				break;
+		}
+		if (.@k == .Playing)
+			callfunc "F_Struck", .@aids[.@i], .ChairHurt, "The music stops, and you aren't next to a chair.";
+	}
+	callsub S_Clear;
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	.Beat = 0;
+	.Round++;
+	return;
+
+// S_Clear: no chairs, and nothing on its way.
+S_Clear:
+	for (.@k = 0; .@k < .Chairs; .@k++)
+		movenpc "Chair#sd" + .@k, 1, 1;
+	.Playing = .Marked = 0;
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come.
+S_Rested:
+	.At = .Idle = .Beat = .Round = .Stage = .Caught = .Turned = .YoungTo = .Wet = .Warned = 0;
+	callsub S_Clear;
+	if (!.Boss)
+		return;
+	setunitdata .Boss, UMOB_CLASS, .Look[0];
+	setunitdata .Boss, UMOB_DAMAGETAKEN, 100;
+	setunitdata .Boss, UMOB_DMGIMMUNE, 1;
+	setunitdata .Boss, UMOB_HPMARK, 0;
+	callfunc "F_BossHold", .Boss;
+	return;
+}
+
+a6_back,1,1,4	script	Chair#sd0	4_POINT_YELLOW,{
+	end;
+}
+a6_back,1,1,4	duplicate(Chair#sd0)	Chair#sd1	4_POINT_YELLOW
+a6_back,1,1,4	duplicate(Chair#sd0)	Chair#sd2	4_POINT_YELLOW
+a6_back,1,1,4	duplicate(Chair#sd0)	Chair#sd3	4_POINT_YELLOW
+
+//===== Markers ==============================================
+// What shows where something lands: Someday's, and three for each of the Backwater's slots in StillWork
+// (standstill.txt).
+-	script	#bkmark	HIDDEN_NPC,{
+	end;
+}
+a6_back,1,1,0	duplicate(#bkmark)	#bkshow	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#sd0	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#sd1	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#sd2	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#sd3	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#sd4	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss24_0	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss24_1	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss24_2	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss25_0	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss25_1	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss25_2	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss26_0	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss26_1	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss26_2	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss27_0	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss27_1	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss27_2	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss28_0	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss28_1	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss28_2	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss29_0	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss29_1	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss29_2	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss30_0	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss30_1	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss30_2	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss31_0	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss31_1	HIDDEN_NPC
+a6_back,1,1,0	duplicate(#bkmark)	#ss31_2	HIDDEN_NPC
+
+a6_back,20,150,0	script	#ticking	HIDDEN_WARP_NPC,3,4,{
+	end;
+
+OnTouch:
+	dispbottom "A door with a brass ring in it, and the brass is warm. Something behind it ticks. It ticks, and then " +
+		"it doesn't, and then it's the same tick again. (The rest of the Standstill isn't open yet.)", 0xCCCCCC;
+	end;
+}
+
+// F_BackShow <monster>, <effect>: shows it where that monster is. An effect needs an NPC to come from.
+function	script	F_BackShow	{
+	getunitdata getarg(0), .@mob;
+	movenpc "#bkshow", .@mob[UMOB_X], .@mob[UMOB_Y];
+	specialeffect getarg(1), AREA, "#bkshow";
+	return;
+}
+
+//===== First Rain and the seed ==============================
+// F_RainGo: First Rain comes along with the attached player. $@RainWho has who it's with, $@RainGid what follows them,
+// $@RainLook whether it's grown, $@RainHold until when it's coughing, $@RainWet for how many seconds it has stood in
+// the silver, $@RainLost for how many it hasn't found a way to them, and $@RainSays when it says something again, and
+// $@RainLine what.
+function	script	F_RainGo	{
+	.@id = getcharid(3);
+	if (inarray($@RainWho, .@id) >= 0)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	monster .@m$, .@x, .@y, "First Rain", 31897, 1;
+	.@g = $@mobid[0];
+	setunitdata .@g, UMOB_DMGIMMUNE, 1;
+	setunitdata .@g, UMOB_CLASS, A6Back & 1 ? 22205 : 22206;
+	.@k = getarraysize($@RainWho);
+	$@RainWho[.@k] = .@id;
+	$@RainGid[.@k] = .@g;
+	$@RainLook[.@k] = A6Back & 1;
+	$@RainHold[.@k] = $@RainGold[.@k] = $@RainWet[.@k] = $@RainLost[.@k] = $@RainLine[.@k] = 0;
+	$@RainSays[.@k] = gettimetick(2) + 5;
+	callfunc "F_BackMarks";
+	return;
+}
+
+// F_BackMarks: what Older Than the Town and Keepsake are waiting for in the Backwater, on the attached player's
+// minimap, and which First Rain they see there.
+function	script	F_BackMarks	{
+	.@with = inarray($@RainWho, getcharid(3)) >= 0;
+	.@on = checkquest(90612) == 1;
+	.@stage = !(A6Back & 1) ? 0 : !(A6Back & 4) ? 1 : 2;
+	for (.@k = 0; .@k < 3; .@k++) {
+		.@npc$ = "First Rain#bk" + .@k;
+		if (.@on && !.@with && .@stage == .@k)
+			cloakoffnpcself .@npc$;
+		else
+			cloakonnpcself .@npc$;
+		getmapxy .@m$, .@x, .@y, BL_NPC, .@npc$;
+		viewpoint .@on && !(A6Back & 8) && .@stage + .@with == .@k ? 1 : 2, .@x, .@y, 101 + .@k, 0x66CCFF;
+	}
+	getmapxy .@m$, .@x, .@y, BL_NPC, "Flowerpot#bk";
+	viewpoint checkquest(99011) == 1 ? 1 : 2, .@x, .@y, 104, 0x99FF66;
+	return;
+}
+
+-	script	BackWork	-1,{
+OnInit:
+	.Map$ = "a6_back";
+	$@SeedDays = 47;	// what the seed has to be, the days a second in the gold and in the silver counts for, and when
+	.Gold = 5;	// it has flowered and starts again
+	.Silver = 3;
+	.Most = 90;
+	.Wade = 4;
+	.Cough = 4;
+	.Every = 14;
+	.Far = 13;
+	setarray .Old$, "I was here before the town. I'm nearly sure of it. There was a hill, and I came down it.",
+		"There's a word for the bright one. It's warm. You go in, and you come out, and it's your birthday.",
+		"Mind the step. There was a step here. Or there's going to be one.",
+		"A man used to come down and count the bricks. He never got the same number, so he painted them.",
+		"Were we going somewhere? You have a face as if we're going somewhere.";
+	setarray .Grown$, "Look at that! Knees! I'd forgotten about those.",
+		"They keep things down here for later. All those good plates. Later's a big place.",
+		"I used to go right through that wall. Then I was a puddle for a hundred years, and you lose the habit.",
+		"Do you smell bread? That's upstairs. That's been in the oven for quite a while.",
+		"I remember the lamps. There was a boy who did them, before the girl. He whistled.";
+	initnpctimer;
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == .Map$)
+		callfunc "F_BackMarks";
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.@now = gettimetick(2);
+	for (.@i = getarraysize($@RainWho) - 1; .@i >= 0; .@i--)
+		callsub S_Rain, .@i, .@now;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (A6Seed && checkquest(99011) == 1 && !isdead())
+			callsub S_Seed;
+		detachrid;
+	}
+	end;
+
+// S_Rain <number>, <now>: First Rain keeps up with whoever it's with, says something now and then, and looks where it
+// is.
+S_Rain:
+	.@i = getarg(0);
+	.@id = $@RainWho[.@i];
+	.@g = $@RainGid[.@i];
+	if (unitexists(.@id)) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@id;
+		.@dead = isdead(.@id);
+	}
+	if (.@m$ != .Map$ || .@dead || !unitexists(.@g)) {
+		callsub S_RainStays, .@i;
+		return;
+	}
+	getunitdata .@g, .@d;
+	if (getarg(1) < $@RainHold[.@i])
+		return;
+	.@rx = .@d[UMOB_X];
+	.@ry = .@d[UMOB_Y];
+	if (!checkcell(.Map$, .@rx, .@ry, cell_chkgold))
+		$@RainGold[.@i] = 0;
+	else if (!$@RainGold[.@i]) {
+		$@RainGold[.@i] = 1;
+		$@RainHold[.@i] = getarg(1) + .Cough;
+		unitstopwalk .@g, USW_FORCE_STOP;
+		callfunc "F_BackShow", .@g, EF_SMOKE;
+		unittalk .@g, "First Rain : *coughs* That's the wrong one. Give me a moment. Who are you?";
+		return;
+	}
+	if (!checkcell(.Map$, .@rx, .@ry, cell_chksilver))
+		$@RainWet[.@i] = 0;
+	else if (callsub(S_RainWades, .@i, .@rx, .@ry))
+		return;
+	.@away = distance(.@x, .@y, .@rx, .@ry);
+	if (.@away > 2) {
+		unitstopwalk .@g, USW_FORCE_STOP;
+		$@RainLost[.@i] = unitwalk(.@g, .@x, .@y) ? 0 : $@RainLost[.@i] + 1;
+		if (.@away > .Far || $@RainLost[.@i] > 2) {
+			$@RainLost[.@i] = 0;
+			unitwarp .@g, .Map$, .@x, .@y;
+			callfunc "F_BackShow", .@g, EF_BUBBLE;
+			unittalk .@g, "First Rain : (It comes up between the bricks, next to you.) I get in everywhere.";
+		}
+	}
+	if (getarg(1) < $@RainSays[.@i])
+		return;
+	$@RainSays[.@i] = getarg(1) + .Every;
+	.@line = $@RainLine[.@i]++ % 5;
+	unittalk .@g, "First Rain : " + ($@RainLook[.@i] ? .Grown$[.@line] : .Old$[.@line]);
+	return;
+
+// S_RainWades <number>, <x>, <y>: whether it's in the silver that it wants, and stays there. .Wade seconds of it, and
+// it's younger.
+S_RainWades:
+	.@i = getarg(0);
+	.@g = $@RainGid[.@i];
+	.@grown = $@RainLook[.@i];
+	if (.@grown ? getarg(1) > 125 : getarg(1) < 175 || getarg(2) > 125) {
+		if (!$@RainWet[.@i]++)
+			unittalk .@g, "First Rain : " + (.@grown ? "Not this one. The other one's in the northwest." :
+				"Not this one. The round one, in the southeast. It's older.");
+		return false;
+	}
+	unitstopwalk .@g, USW_FORCE_STOP;
+	if (++$@RainWet[.@i] == 1)
+		unittalk .@g, "First Rain : Oh, that's it. That's the one. Stay with me.";
+	if ($@RainWet[.@i] < .Wade)
+		return true;
+	callfunc "F_BackShow", .@g, EF_ENHANCE;
+	attachrid $@RainWho[.@i];
+	A6Back |= .@grown ? 4 : 1;
+	dispbottom "Older Than the Town: First Rain is " + (.@grown ? "as small as a puddle" : "half as old") + ". It " +
+		"gets out, and it has something to tell you.", 0xFFE070;
+	callsub S_RainStays, .@i;	// takes the player off, too
+	return true;
+
+// S_RainStays <number>: it's with nobody any more, and stands where it was last sure of itself.
+S_RainStays:
+	.@id = $@RainWho[getarg(0)];
+	if (unitexists($@RainGid[getarg(0)]))
+		removemonster $@RainGid[getarg(0)];
+	deletearray $@RainWho[getarg(0)], 1;
+	deletearray $@RainGid[getarg(0)], 1;
+	deletearray $@RainHold[getarg(0)], 1;
+	deletearray $@RainGold[getarg(0)], 1;
+	deletearray $@RainWet[getarg(0)], 1;
+	deletearray $@RainLost[getarg(0)], 1;
+	deletearray $@RainLine[getarg(0)], 1;
+	deletearray $@RainSays[getarg(0)], 1;
+	deletearray $@RainLook[getarg(0)], 1;
+	if (!unitexists(.@id))
+		return;
+	attachrid .@id;
+	if (strcharinfo(3) == .Map$)
+		callfunc "F_BackMarks";
+	questinfo_refresh;
+	detachrid;
+	return;
+
+// S_Seed: the seed in the attached player's hand, for another second.
+S_Seed:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (checkcell(.@m$, .@x, .@y, cell_chksilver))
+		.@now = max(1, A6Seed - .Silver);
+	else if (checkcell(.@m$, .@x, .@y, cell_chkgold) || getmapflag(.@m$, MF_AGING) == 2)
+		.@now = A6Seed + .Gold;
+	else
+		return;
+	if (.@now == A6Seed)
+		return;
+	if (.@now > .Most + 1) {
+		A6Seed = 1;
+		dispbottom "Keepsake: it comes up in your hand, flowers, and is over. It leaves you a seed. (0 days)", 0xFFAA66;
+		return;
+	}
+	A6Seed = .@now;
+	dispbottom "Keepsake: the seed is " + callfunc("F_Days", A6Seed - 1) + " old.",
+		A6Seed == $@SeedDays + 1 ? 0xFFE070 : 0x99FF66;
+	return;
+}
+
+// F_Days <number>: "1 day", "2 days".
+function	script	F_Days	{
+	return getarg(0) + " day" + (getarg(0) == 1 ? "" : "s");
+}
+
+// First Rain, where it starts and at each of the two pools.
+a6_back,258,144,5	script	First Rain#bk0	22206,{
+	mes "[First Rain]";
+	mes "^777777The water in the dip in the floor gets up. It's as tall as a door, and there's moss on its " +
+		"shoulders.^000000";
+	mes "Is it morning? I was going to say something. ^777777It thinks about it.^000000 It'll come.";
+	next;
+	select "Do you know who stopped the second?";
+	mes "[First Rain]";
+	mes "Oh, yes. I was there. I ran down the gutters, and I saw all of it. ^777777It waits, with its mouth " +
+		"open.^000000 ^0000FFIt's gone.^000000 I'm very old, you see. I was here before the town was. Things fall out.";
+	next;
+	mes "[First Rain]";
+	mes "It's the bright water that does it. You get older, and older, and then you're in the middle of a word. " +
+		"^0000FFThe other one goes the other way.^000000 Would you walk with me? I don't see the edges any more.";
+	mes "^0000FFThe round pool, in the southeast.^000000 And keep me out of the bright one, would you? It makes me " +
+		"cough.";
+	next;
+	if (select("Walk with me:In a moment") == 2)
+		close;
+	close2;
+	callfunc "F_RainGo";
+	end;
+}
+
+a6_back,195,107,3	script	First Rain#bk1	22205,{
+	mes "[First Rain]";
+	if (!(A6Back & 2)) {
+		mes "^777777It's a head shorter, and it's standing up straight. It looks at its hands, and then at " +
+			"you.^000000 You're new. No. I met you. ^0000FFYou walk on the outside.^000000";
+		mes "I've got it! The quay. There was the light, and everybody looked up at it. ^0000FFExcept one.^000000";
+		next;
+		callfunc "F_ClueNotes", 97084, true;
+		A6Back |= 2;
+		questinfo_refresh;
+		mes "[First Rain]";
+		mes $@RainTold$[0];
+		next;
+		mes "[First Rain]";
+		mes "And then I was a gutter with nothing in it. ^777777It rubs its forehead.^000000 There's more. It's " +
+			"about the wave. ^0000FFIt's from when I was small.^000000 I can't reach it from here.";
+	} else
+		mes "It's about the wave. ^0000FFIt's from when I was small,^000000 and I'm still too tall for it.";
+	mes "There's another one, ^0000FFin the northwest.^000000 Past the playground. Don't stop at the playground.";
+	next;
+	if (select("Walk with me:In a moment") == 2)
+		close;
+	close2;
+	callfunc "F_RainGo";
+	end;
+}
+
+a6_back,79,215,5	script	First Rain#bk2	22204,{
+	mes "[First Rain]";
+	if (A6Back & 8) {
+		mes "Tell the lamp girl! I like her. ^0000FFShe jumps in me.^000000";
+		close;
+	}
+	mes "^777777It comes up to your knee. It runs once around you, and there's a wet ring on the floor.^000000";
+	mes "I know where waves go! I know I know I know! ^0000FFI was one!^000000";
+	next;
+	mes "[First Rain]";
+	mes $@RainTold$[1];
+	next;
+	callfunc "F_ClueNotes", 97085, true;
+	A6Back |= 8;
+	callfunc "F_BackMarks";
+	questinfo_refresh;
+	mes "[First Rain]";
+	mes "I didn't want to when I was one. You just get carried along. ^777777It has found a dry brick, and jumps on " +
+		"it until it isn't.^000000 Go and tell the lamp girl! ^0000FFI'm going to stay this big.^000000";
+	close;
+
+OnInit:
+	setarray $@RainTold$, "There was a man on the quay. ^0000FFHe had a ladder under his arm, and paint on his " +
+			"cuffs, and he wasn't looking at the light.^000000 He was looking at a little girl with a lamp. " +
+			"And he said, quite quietly, ^0000FF\"Not yet.\"^000000",
+		"The big one stands up, and then it lies down! ^0000FFIt goes all the way up the quay, as far as the " +
+			"lady who points, and then it's tired.^000000 And then it goes home, and it takes everything with " +
+			"it that isn't holding on.";
+	end;
+}
+
+//===== Keepsake =============================================
+a6_back,150,40,4	script	Flowerpot#bk	4_SOIL,{
+	switch (checkquest(99011)) {
+	case -1:
+		mes "^777777A row of flowerpots, and in all of them but one the flowers are as dry as paper. The last one " +
+			"has only earth in it, and a label on a string:^000000";
+		mes "FOR MOM. She says a birthday was mostly her work, so it has to flower on mine, and that's tomorrow. A " +
+			"seed takes ^0000FF" + $@SeedDays + " days^000000. I started too late. DON'T WATER IT WITH THE WATER " +
+			"FROM DOWN HERE. (Do NOT.) Liv";
+		next;
+		mes "^777777There's a paper bag of seeds next to it. Somebody has watered the others with the water from " +
+			"down here.^000000";
+		next;
+		if (select("Take a seed:Leave it alone") == 2)
+			close;
+		setquest 99011;
+		callsub S_Take;
+	case 1:
+		if (!A6Seed)
+			callsub S_Take;
+		.@days = A6Seed - 1;
+		if (.@days == $@SeedDays)
+			callsub S_Plant;
+		mes "^777777FOR MOM. ^0000FF" + $@SeedDays + " days^777777. Yours is ^0000FF" + .@days + "^777777.^000000";
+		if (.@days > $@SeedDays)
+			mes "^777777It's " + callfunc("F_Days", .@days - $@SeedDays) + " too old. It would flower too soon, and " +
+				"be over before Liv's up.^000000";
+		else
+			mes "^777777It's " + callfunc("F_Days", $@SeedDays - .@days) + " too young. Liv's birthday would come, " +
+				"and there'd be a leaf.^000000";
+		mes "^777777(Each second in one of the waters changes it. Watch how much. You can start again with a new " +
+			"one.)^000000";
+		next;
+		if (select("I'll keep going:Give me a new seed") == 1)
+			close;
+		callsub S_Take;
+	}
+	mes "^777777FOR MOM. ^000000There's a ring in the dust where the last pot stood.";
+	close;
+
+S_Take:
+	A6Seed = 1;
+	callfunc "F_BackMarks";
+	questinfo_refresh;
+	mes "^777777You take a seed out of the bag, and close your hand around it. It's 0 days old. ^0000FFThe gold " +
+		"makes it older, and the silver makes it younger,^777777 while you stand in them. When it's ^0000FF" +
+		$@SeedDays + " days^777777 old, put it in the pot.^000000";
+	close;
+
+S_Plant:
+	mes "^777777You put it in the earth. It comes up at once, as if it had been waiting for you to look away: one " +
+		"stalk, one leaf, one bud. ^0000FFAnd there it stops. It's exactly on time.^000000";
+	next;
+	callfunc "F_SideDone", 99011, "#UnmadeLegacy", 4194304, 250, "Keepsake";
+	callfunc "F_SkySidePay", 60782;
+	A6Seed = 0;
+	callfunc "F_BackMarks";
+	questinfo_refresh;
+	mes "^777777You carry it up the star's steps, across the fields, down the ladder, and through the town. Liv " +
+		"doesn't say anything. She takes it, and puts it down next to her mother, and turns it until the bud's on " +
+		"the right side.^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(99011) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99011) == 1 && A6Seed == $@SeedDays + 1";
+	end;
+}
+
+// It stands next to Liv's mother now, for whoever brought it (OnPCLoadMapEvent in tarry.txt).
+a6_tarry,101,175,4	script	Flower#a6	4_YELL_FLOWER,{
+	mes "^777777One flower, in a pot that's too big for it. It hasn't opened. It isn't late: Liv's birthday " +
+		"hasn't started yet.^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+// For whoever has cleared the quay: on Selvage's pier (F_SelvageGrows, loose_roots.txt).
+a6_camp,142,91,4	script	Puddle#gr	22204,{
+	mes "[First Rain]";
+	mes "I came up through a crack! There's a lady with a pencil. She walked around me. ^0000FFShe says I'm not on " +
+		"the plan.^000000";
+	mes "^777777It thinks about that, and then it jumps, and lands on your shoes.^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+//===== What was saved for later =============================
+a6_back,150,262,4	script	Good Plates#bk	4_WOODBOX,{
+	mes "^777777Twelve plates, with a blue edge, in straw. FOR WHEN WE HAVE GUESTS. The straw's older than the town " +
+		"hall.^000000";
+	close;
+}
+a6_back,140,250,4	script	Wine#bk	4_EP17_BASKET,{
+	mes "^777777Nine bottles. DON'T OPEN UNTIL ERIK IS BACK. Under it, in another hand: OR UNTIL I'M SURE.^000000";
+	close;
+}
+a6_back,162,248,4	script	Suitcase#bk	4_EP19_SUITCASE,{
+	mes "^777777It's packed. Two shirts, a clean collar, a guidebook to Prontera, and a ferry ticket with no date on " +
+		"it.^000000";
+	close;
+}
+a6_back,144,274,4	script	Letters#bk	4_EP18_PAPERS,{
+	mes "^777777A bundle of letters, tied up with ribbon. None of them has been sent. The one on top starts with " +
+		"^000000You're going to laugh^777777, and stops there.^000000";
+	close;
+}
+a6_back,158,34,4	script	Bear#bk	4_TEDDY_BEAR_B,{
+	mes "^777777It has a label around its neck. FOR THE FIRST ONE. It still has the pin in it that held the " +
+		"ribbon.^000000";
+	close;
+}
+
+//===== Older Than the Town and Clear the Quay ===============
+// F_BackLiv: what Liv (tarry.txt) has for the attached player about the Backwater, after her name. It returns when
+// that's nothing.
+function	script	F_BackLiv	{
+	if (checkquest(90611) != 2 || checkquest(90613) == 2)
+		return;
+	switch (checkquest(90612)) {
+	case -1:
+		if (BaseLevel < $@BackLevel) {
+			mes "I found the steps. Behind the crater, where it broke something open. ^0000FFThere's somebody down " +
+				"there.^000000 ^777777She looks up at you, and then a bit higher.^000000 Come back when you're this " +
+				"tall. ^777777(She means level " + $@BackLevel + ".)^000000";
+			next;
+			mes "[Liv]";
+			return;
+		}
+		mes "You know the steps? Where the star broke something open? I went down three of them. ^0000FFThere's " +
+			"somebody down there, and they talk in their sleep.^000000";
+		mes "It's where the water comes from. Mom says you don't play there. But I do the lamps, so I had to look.";
+		next;
+		mes "[Liv]";
+		mes "It said \"mind the step\". And I said, \"Who are you?\" And it said, \"I was here before the town.\" " +
+			"^777777She has let the pole down until it leans on her shoulder.^000000 So it was here when it stopped. " +
+			"^0000FFMaybe it saw who did it!^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 227, 231) + ")^000000";
+		next;
+		if (select("I'll go down and ask:Not now") == 2) {
+			mes "[Liv]";
+			return;
+		}
+		setquest 90612;
+		A6Back = 0;
+		callfunc "F_ClueNotes", 97084, false;
+		callfunc "F_ClueNotes", 97085, false;
+		questinfo_refresh;
+		mes "[Liv]";
+		mes "It's in the first room, where the floor's lowest. Say I said hello. ^0000FFAnd don't let it get in the " +
+			"yellow water,^000000 it says it forgets.";
+		close;
+	case 1:
+		if (A6Back & 8) {
+			callsub S_Told;
+			return;
+		}
+		mes "Past the crater, on the far side, and down the steps. ^0000FFThe one who talks in its sleep.^000000 " +
+			"Take it wherever it wants to go. It sounded as if nobody had asked it in a while.";
+		next;
+		mes "[Liv]";
+		return;
+	}
+	switch (checkquest(90613)) {
+	case -1:
+		callsub S_Quay;
+		return;
+	case 1:
+		mes "They're all where they were. ^0000FFI've got the seconds.^000000 Shall we?";
+		next;
+		if (select("Let's clear the quay:Not now") == 2) {
+			mes "[Liv]";
+			return;
+		}
+		callsub S_Go;
+	}
+	return;
+
+S_Told:
+	mes "He had a ladder? ^777777She looks up the hill, at the wall the Painter's on.^000000 ^0000FFIt isn't him. He " +
+		"was up his when it stopped.^000000 I had to borrow it out from under him. And I looked at all of them, and " +
+		"nobody else has one.";
+	mes "So he went away again. ^777777She thinks about that.^000000 ^0000FFWith everybody stopped.^000000";
+	mes "\"Not yet.\" ^777777She tries it out.^000000 That's what you say at bedtime.";
+	next;
+	select "And the wave comes as far as the lady who points";
+	mes "[Liv]";
+	mes "^777777She doesn't look around. She doesn't have to.^000000 That's Mom.";
+	next;
+	if (!callfunc("F_ChairReward", "Liv", 60782))
+		close;
+	completequest 90612;
+	callfunc "F_ClueNotes", 97084, false;
+	callfunc "F_ClueNotes", 97085, false;
+	callfunc "F_AreaLegacy", "#UnmadeLegacy", 1048576, 300, "One More Second";
+	questinfo_refresh;
+	mes "[Liv]";
+
+S_Quay:
+	mes "Then everybody on the quay has to be ^0000FFbehind^000000 her. When it goes on, I mean. ^777777She has " +
+		"picked up her pole, and she's counting people with the end of it.^000000 One, two, three, four, dog.";
+	next;
+	mes "[Liv]";
+	mes "I can do it with seconds. They get one, and they take a step. ^0000FFBut I've only got " + $@QuaySeconds +
+		",^000000 and half of them are walking the wrong way, and if you walk into somebody they turn too, and I " +
+		"got all mixed up.";
+	mes "^777777She pulls out a jar. It has silver in it.^000000 And this goes on their shoes. They'll still come back, " +
+		"a bit at a time. ^0000FFBut the first second they get, they'll go right to where we put them.^000000";
+	next;
+	if (select("Let's clear the quay:Not now") == 2) {
+		mes "[Liv]";
+		return;
+	}
+	setquest 90613;
+	A6Quay = 0;
+	questinfo_refresh;
+	mes "[Liv]";
+	mes "It's easier when nobody's looking. ^777777She takes your hand, and she blinks, very hard.^000000";
+	next;
+	callsub S_Go;
+
+S_Go:
+	.@id = $@QuayOf[getcharid(0)];
+	if (instance_live_info(ILI_MODE, .@id) != IM_NONE || instance_live_info(ILI_OWNER, .@id) != getcharid(0))
+		.@id = 0;
+	if (!.@id) {
+		.@id = instance_create("Clear the Quay", IM_NONE, getcharid(0));
+		if (.@id > 0)
+			$@QuayOf[getcharid(0)] = .@id;
+	}
+	if (.@id <= 0 || instance_enter("Clear the Quay", -1, -1, getcharid(0), .@id) != IE_OK) {
+		mes "[Liv]";
+		mes "It didn't work. I blinked too soon. Ask me again?";
+		close;
+	}
+	end;
+}
+
+// The quay is a board of 7 by 5 places, .Step cells apart, with 'X, 'Y and 'Dir (0 east, 1 north, 2 west, 3 south) for
+// each of the five, and 'X[] 7 for those who are out of the way. A second moves one of them one place on. A crate or
+// the string of lanterns around the board turns them back; somebody in their way turns to go where they're going; and
+// the dog runs until something stops it. deploy/test_backwater.py plays it: it takes $@QuayBest seconds at best.
+a6_quay,99,173,1	script	Liv#quay	4_F_KID2,{
+	mes "[Liv]";
+	if (A6Quay)
+		callsub S_Done;
+	if ('Safe == 5) {
+		A6Quay = 1;
+		callsub S_Done;
+	}
+	mes "^0000FFEverybody past Mom.^000000 That's all of it. ^777777(You have ^0000FF" + 'Left + "^777777 of " +
+		$@QuaySeconds + " seconds left, and ^0000FF" + 'Safe + "^777777 of 5 are past the lamps.)^000000";
+	mes "One second, and they take one step the way they're looking. ^0000FFIf there's a crate, or my string, they " +
+		"turn around. If somebody's in the way, that one gets a push, and turns to go the same way.^000000 And the " +
+		"dog doesn't do steps. He goes until he can't.";
+	next;
+	switch (select("I've got it:" + ('Moves ? "Take the last one back" : "") + ":Let's start over:" +
+		"Take me out of here")) {
+	case 2:
+		copyarray 'X, 'OldX, 5;
+		copyarray 'Y, 'OldY, 5;
+		copyarray 'Dir, 'OldDir, 5;
+		'Left = 'OldLeft;
+		'Moves = 0;
+		callfunc "F_QuayStand", false;
+		break;
+	case 3:
+		callfunc "F_QuaySet";
+		mes "[Liv]";
+		mes "^777777She breathes on the jar, and everybody's back where they were.^000000 I put the seconds back in, " +
+			"too.";
+		break;
+	case 4:
+		warp "a6_tarry", 97, 172;
+		end;
+	}
+	close;
+
+S_Done:
+	mes "Everybody! ^777777She counts them again, with the pole. The cooper, the net man, the crane man, the eel " +
+		"lady. The dog sits down behind them, on somebody's foot.^000000";
+	mes "They're going to go back now. A bit at a time. ^0000FFBut there's silver on their shoes.^000000 The first " +
+		"second they get, this is where they'll go.";
+	next;
+	select "And your mother?";
+	mes "[Liv]";
+	mes "^777777She has stopped next to her. She has put her own shoe on the line of the lamps, and then she puts it " +
+		"next to her mother's.^000000";
+	mes "It comes as far as her. ^0000FFI asked if that's up to her, or with her.^000000 It didn't know. It was only " +
+		"little.";
+	next;
+	mes "[Liv]";
+	mes "It's all right. ^0000FFI'm going to be standing right here.^000000";
+	next;
+	if (!callfunc("F_ChairReward", "Liv", 60782))
+		close;
+	completequest 90613;
+	callfunc "F_AreaLegacy", "#UnmadeLegacy", 2097152, 300, "One More Second";
+	callfunc "F_SelvageGrows";
+	questinfo_refresh;
+	mes "[Liv]";
+	mes "Now it just has to go on. ^777777She looks at the lamp, and turns the flame down a bit, and then up " +
+		"again.^000000 The somebody down there says it ticks behind the last door. ^0000FFI didn't know it " +
+		"ticked.^000000";
+	close2;
+	warp "a6_tarry", 97, 172;
+	end;
+
+OnInstanceInit:
+	callfunc "F_QuaySet";
+	end;
+
+OnInit:
+	$@BackLevel = 225;
+	$@QuaySeconds = 22;
+	$@QuayBest = 20;
+	setarray $@QuayWho$, "Eel Seller#quay0", "Net-caster#quay1", "Crane Hand#quay2", "Cooper#quay3", "Dog#quay4";
+	end;
+}
+
+// F_QuaySet: everybody on the instance's quay is back where they started, with all the seconds.
+function	script	F_QuaySet	{
+	setarray 'X, 4, 3, 3, 4, 0;
+	setarray 'Y, 4, 2, 3, 2, 4;
+	setarray 'Dir, 3, 2, 0, 2, 2;
+	'Left = $@QuaySeconds;
+	'Moves = 0;
+	callfunc "F_QuayStand", false;
+	return;
+}
+
+// F_QuayStand <on foot>: puts everybody in the instance where 'X, 'Y and 'Dir say, and counts who's out of the way.
+function	script	F_QuayStand	{
+	setarray .@look, 6, 0, 2, 4;	// the sprites' directions: east, north, west, south
+	setarray .@way$, "east", "north", "west", "south";
+	'Safe = 0;
+	for (.@k = 0; .@k < 5; .@k++) {
+		.@npc$ = instance_npcname($@QuayWho$[.@k]);
+		.@x = 'X[.@k] < 7 ? 63 + 5 * 'X[.@k] : 103 + .@k % 2 * 2;
+		.@y = 167 + 5 * 'Y[.@k];
+		'Safe += 'X[.@k] > 6;
+		if (getarg(0))
+			npcwalkto .@x, .@y, .@npc$;
+		else
+			movenpc .@npc$, .@x, .@y;
+		setunitdata getnpcid(0, .@npc$), UNPC_LOOKDIR, .@look['Dir[.@k]];
+		'Label$[.@k] = 'X[.@k] > 6 ? "" : "Going " + .@way$['Dir[.@k]];
+		donpcevent .@npc$ + "::OnLabel";
+	}
+	return;
+}
+
+// F_QuaySecond <who>{, <only if they walk>}: one second for one of the five. Returns 1 if they walked, 2 if they turned
+// around, 3 if they gave somebody a push, 4 if they're out of the way, and 0 if they'd have done something else than
+// walk, and it was only for that.
+function	script	F_QuaySecond	{
+	.@who = getarg(0);
+	setarray .@dx, 1, 0, -1, 0;
+	setarray .@dy, 0, 1, 0, -1;
+	setarray .@crate, 23, 22, 1, 41, 50;	// places with a crate on them, x * 10 + y
+	.@dir = 'Dir[.@who];
+	.@walk = getarg(1, false);
+	while (true) {
+		.@x = 'X[.@who] + .@dx[.@dir];
+		.@y = 'Y[.@who] + .@dy[.@dir];
+		if (.@x > 6) {
+			'Left -= !.@went;
+			'X[.@who] = 7;
+			return 4;
+		}
+		if (.@x < 0 || .@y < 0 || .@y > 4 || inarray(.@crate, .@x * 10 + .@y) >= 0) {
+			if (.@went || .@walk)
+				return .@went;
+			'Left--;
+			'Dir[.@who] = (.@dir + 2) % 4;
+			return 2;
+		}
+		for (.@k = 0; .@k < 5; .@k++) {
+			if ('X[.@k] == .@x && 'Y[.@k] == .@y) {
+				if (.@went || .@walk)
+					return .@went;
+				'Left--;
+				'Dir[.@k] = .@dir;
+				return 3;
+			}
+		}
+		'Left -= !.@went;
+		'X[.@who] = .@x;
+		'Y[.@who] = .@y;
+		.@went = true;
+		if (.@who != 4)
+			return 1;
+	}
+}
+
+a6_quay,83,187,4	script	Eel Seller#quay0	1_F_MERCHANT_01,{
+	.@who = atoi(charat(strnpcinfo(2), 4));
+	.@name$ = strnpcinfo(1);
+	mes "[" + .@name$ + "]";
+	if ('X[.@who] > 6) {
+		mes "^777777Out of the way, behind Liv's mother, with silver on both shoes.^000000";
+		close;
+	}
+	setarray .@way$, "east, up the quay", "north", "west, to the water", "south";
+	mes "^777777Going ^0000FF" + .@way$['Dir[.@who]] + "^777777. (^0000FF" + 'Left + "^777777 of " + $@QuaySeconds +
+		" seconds left.)^000000";
+	if (!'Left) {
+		mes "^777777That was the last second. Liv can put them all back.^000000";
+		close;
+	}
+	switch (select("Give one second:" + (.@who < 4 ? "Keep going, as long as they can walk" : "") + ":Not now")) {
+	case 3:
+		close;
+	case 1:
+		.@most = 1;
+		break;
+	case 2:
+		.@most = 'Left;
+	}
+	close2;
+	if (!'Left)
+		end;
+	copyarray 'OldX, 'X, 5;
+	copyarray 'OldY, 'Y, 5;
+	copyarray 'OldDir, 'Dir, 5;
+	'OldLeft = 'Left;
+	'Moves = 1;
+	.@how = callfunc("F_QuaySecond", .@who);
+	while (.@how == 1) {
+		if (!--.@most)
+			break;
+		.@next = callfunc("F_QuaySecond", .@who, true);
+		if (!.@next)
+			break;
+		.@how = .@next;
+	}
+	callfunc "F_QuayStand", true;
+	soundeffect "clock_stand.wav", 0;
+	setarray .@did$, "", .@who < 4 ? "takes a step" : "runs until something stops him", "turns around",
+		"gives somebody a push, who turns to go the same way", "is past the lamps";
+	dispbottom "Clear the Quay: the " + .@name$ + " " + .@did$[.@how] + ". " + 'Left + " second" + ('Left == 1 ? "" :
+		"s") + " left.", .@how == 4 ? 0xFFE070 : 0x99CCFF;
+	if ('Safe == 5)
+		dispbottom "Clear the Quay: that's everybody. Talk to Liv.", 0xFFE070;
+	else if (!'Left)
+		dispbottom "Clear the Quay: that was the last second. Liv can put them all back.", 0xFFAA66;
+	end;
+
+OnLabel:
+	delwaitingroom;
+	.@k = atoi(charat(strnpcinfo(2), 4));
+	if ('Label$[.@k] != "")
+		waitingroom 'Label$[.@k], 0;
+	end;
+}
+a6_quay,78,177,2	duplicate(Eel Seller#quay0)	Net-caster#quay1	4W_SAILOR
+a6_quay,78,182,6	duplicate(Eel Seller#quay0)	Crane Hand#quay2	4_M_EINMINER
+a6_quay,83,177,2	duplicate(Eel Seller#quay0)	Cooper#quay3	1_M_SMITH
+a6_quay,63,187,2	duplicate(Eel Seller#quay0)	Dog#quay4	4_DOG01
+
+a6_quay,99,177,3	script	Liv's Mother#quay	4_F_01,{
+	mes "[Liv's Mother]";
+	mes "^777777She's pointing up over the roofs. Behind you, past the end of the quay, the wave's standing up as " +
+		"high as the rooftops. She hasn't seen it.^000000";
+	close;
+}
+
+// The crates in the way, and the string of lanterns around them all.
+-	script	#quaything	4_WOODBOX,{
+	end;
+}
+a6_quay,73,182,4	duplicate(#quaything)	Crate#quay0	4_WOODBOX
+a6_quay,73,177,4	duplicate(#quaything)	Crate#quay1	4_WOODBOX
+a6_quay,63,172,4	duplicate(#quaything)	Crate#quay2	4_WOODBOX
+a6_quay,83,172,4	duplicate(#quaything)	Crate#quay3	4_WOODBOX
+a6_quay,88,167,4	duplicate(#quaything)	Crate#quay4	4_WOODBOX
+a6_quay,60,164,4	duplicate(#quaything)	Paper Lantern#quay0	4_ENERGY_RED
+a6_quay,60,177,4	duplicate(#quaything)	Paper Lantern#quay1	4_ENERGY_YELLOW
+a6_quay,60,190,4	duplicate(#quaything)	Paper Lantern#quay2	4_ENERGY_BLUE
+a6_quay,74,164,4	duplicate(#quaything)	Paper Lantern#quay3	4_ENERGY_WHITE
+a6_quay,74,190,4	duplicate(#quaything)	Paper Lantern#quay4	4_ENERGY_RED
+a6_quay,86,163,4	duplicate(#quaything)	Paper Lantern#quay5	4_ENERGY_YELLOW
+a6_quay,86,190,4	duplicate(#quaything)	Paper Lantern#quay6	4_ENERGY_WHITE
+a6_quay,98,164,4	duplicate(#quaything)	Paper Lantern#quay7	4_ENERGY_BLUE
+a6_quay,98,190,4	duplicate(#quaything)	Paper Lantern#quay8	4_ENERGY_YELLOW
+
+a6_quay	mapflag	noteleport
+a6_quay	mapflag	noreturn
+a6_quay	mapflag	nomemo
+a6_quay	mapflag	nosave	a6_tarry,97,172
+a6_quay	mapflag	nobranch
+a6_quay	mapflag	town

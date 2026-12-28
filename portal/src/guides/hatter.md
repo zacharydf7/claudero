@@ -127,6 +127,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
   last one from the Grand Finale, and the Hatter offers it once you've finished **What Were They Doing?**.
 - **Cow Hat:** 40 Hanging Timber, 40 Star Cinder and 3 Double Footprint, plus 700,000 zeny. Its materials drop in the
   Splash, the last one from Aftershock, and the Hatter offers it once you've finished **In What Order?**.
+- **Cake Hat:** 40 Drop of Silver, 40 Drop of Gold and 3 Unused Birthday, plus 750,000 zeny. Its materials drop in the
+  Backwater, the last one from Someday, and the Hatter offers it once you've finished **Older Than the Town**.
 
 ## Costumes
 

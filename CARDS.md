@@ -1140,6 +1140,11 @@ The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the a
 | Haymaker | The Splash | Weapon | ATK +15; MATK +15; Physical and magic damage +3% |
 | Barnstormer | The Splash | Footgear | Max HP +5%; STR +8; INT +8 |
 | Aftershock | The Splash | Armor | Max HP +10%; Damage taken from Earth attacks -25%; When you're hit, a 5% chance that you deal 10% more damage for 8 seconds |
+| Brook | The Backwater | Accessory | Max HP +3%; Healing received +15% |
+| Torch | The Backwater | Weapon | ATK +15; MATK +15; Physical and magic damage to Earth monsters +10% |
+| Gust | The Backwater | Footgear | Max SP +8%; After Skill Delay -3% |
+| Boulder | The Backwater | Shield | Damage taken from Large monsters -10%; DEF +60 |
+| Someday | The Backwater | Weapon | Physical and magic damage +5%, and 1% more for every 35 base levels |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -1216,6 +1221,7 @@ cards and the bonus.
 | Not Going Anywhere | The Standing Sea | Whitecap, White Horse, All Hands | Max HP +6%; Physical and magic damage +3% |
 | Festival Night | Tarry | Minutemoth, Fairing, Lampion | All stats +4; Physical and magic damage +3% |
 | Harvest Home | The Splash | Burr, Clodhopper, Haymaker | Max HP +8%; Physical and magic damage +3% |
+| All in Good Time | The Backwater | Brook, Torch, Gust, Boulder | Max HP and SP +8%; Physical and magic damage +4% |
 
 ## Gloamhaven Manor (#269)
 

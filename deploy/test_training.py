@@ -69,12 +69,15 @@ class TrainingGroundsTest(unittest.TestCase):
 
     def test_typical_monsters_should_be_like_the_middle_one_of_their_levels_when_the_act_maps_have_some(self):
         mobs, uses, spawns = areas.monsters()
+        # The Backwater's old ones are what its others turn into, and tougher than their levels (GrowsInto).
+        grown = {mob.get('GrowsInto') for mob in mobs.values()}
+        old = {mob_id for mob_id, mob in mobs.items() if mob['AegisName'] in grown and 'GrowsInto' not in mob}
         bands = defaultdict(list)
         for name, lines in spawns.items():
             for mob_id, n in lines if areas.ACT_MAP.match(name) else []:
                 mob = mobs[mob_id]
                 take = areas.needs(mob, uses[mob_id])[1]
-                if take and not mob.get('MvpExp'):
+                if take and mob.get('Class') != 'Boss' and mob_id not in old:
                     bands[(mob['Level'] - 1) // 10] += [(mob['Hp'], take / areas.SURVIVE_SECONDS)] * n
         self.assertEqual(23, len(bands))
         for band, found in bands.items():

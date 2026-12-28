@@ -3823,4 +3823,8 @@ a6_rift1_02.rsw#nif_dun01.rsw#
 a6_rift1_02.gat#nif_dun01.gat#
 a6_rift1_02.gnd#nif_dun01.gnd#
 유저인터페이스\map\a6_rift1_02.bmp#유저인터페이스\map\nif_dun01.bmp#
+a6_quay.rsw#a6_tarry.rsw#
+a6_quay.gat#a6_tarry.gat#
+a6_quay.gnd#a6_tarry.gnd#
+유저인터페이스\map\a6_quay.bmp#유저인터페이스\map\a6_tarry.bmp#
 // --- End of custom maps ---
