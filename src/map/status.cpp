@@ -25,6 +25,7 @@
 #include "clif.hpp"
 #include "echo.hpp"
 #include "elemental.hpp"
+#include "goback.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
 #include "itemdb.hpp"
@@ -1636,11 +1637,14 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 	if (hp > 0 && src != target && !(flag & (2 | 16)) && !echo_is_landing() && stopped_pile(src, *target, hp, skill_id))
 		return hp;
 
-	if (target->type == BL_MOB && hp > 0) {
-		// Custom: hits can't take a monster's HP below its mark, and two armies' monsters stop at half of each other's.
-		mob_data* md = reinterpret_cast<mob_data*>(target);
-		uint32 mark = md->hp_mark;
+	uint32 mark = 0;
 
+	if (target->type == BL_MOB && hp > 0) {
+		// Custom: hits can't take a monster's HP below its mark, or below where it goes back from (goback.hpp), and two
+		// armies' monsters stop at half of each other's.
+		mob_data* md = reinterpret_cast<mob_data*>(target);
+
+		mark = max(md->hp_mark, goback_floor(*md));
 		if (md->army() != 0 && src != nullptr && src->type == BL_MOB && reinterpret_cast<mob_data*>(src)->army() != 0)
 			mark = max(mark, status->max_hp / 2);
 		if (mark > 0)
@@ -1664,7 +1668,7 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 	map_session_data* killer = target->type == BL_MOB ? BL_CAST(BL_PC, src) : nullptr;
 	const int64 overkill = dhp - status->hp;
 
-	if (killer != nullptr && reinterpret_cast<mob_data*>(target)->hp_mark == 0
+	if (killer != nullptr && mark == 0
 		&& keystone_culls(*killer, *reinterpret_cast<mob_data*>(target), hp)) {
 		hp = max(hp, static_cast<int32>(status->hp));
 		dhp = max(dhp, static_cast<int64>(hp));
@@ -1675,9 +1679,13 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 	if ((uint32)hp >= status->hp) {
 		if (flag&2) return 0;
 		hp = status->hp;
-		// Custom: in fun mode (npc/custom/fun_mode.txt), damage that would kill a character fills its HP instead.
-		if (map_session_data* sd = BL_CAST(BL_PC, target); sd != nullptr && hp > 0)
+		// Custom: in fun mode (npc/custom/fun_mode.txt), damage that would kill a character fills its HP instead, and in
+		// the Last Second it puts them back to where they were (goback.hpp).
+		if (map_session_data* sd = BL_CAST(BL_PC, target); sd != nullptr && hp > 0) {
 			refill = pc_readaccountreg(sd, add_str("#FunMode")) != 0;
+			if (!refill && goback_saves(*sd))
+				return 0;
+		}
 	}
 
 	if ((uint32)sp > status->sp) {
@@ -2962,6 +2970,7 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 		md->ud.pile.clear();
 		md->pile_landing = false;
 		md->echo_landing = false;
+		md->goback = GOBACK_UNHURT;
 		md->dummy = false;
 		md->ud.group_id = md->db->group_id;
 	}

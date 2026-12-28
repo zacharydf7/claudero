@@ -341,6 +341,19 @@ Body:
     Flags:
       NoRemoveOnDead: true
       NoDispell: true
+  - Status: Camp_Seconds
+    Icon: EFST_DROCERA_HERB_STEAMED
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
+  # How long until the Last Second can put somebody back again (src/map/goback.hpp)
+  - Status: Went_Back
+    Icon: EFST_OVERLAPEXPUP
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
   # The rules of the Allfather's Vault (npc/custom/allfathers_vault.txt), a bit for each relic. The Spear's (1) are here,
   # and the Hammer's, Ring's and Cloak's in battle_relic_damage: nothing misses, and everyone's armor counts 20% less.
   - Status: Relic_Rule

@@ -1562,6 +1562,23 @@ Body:
       bonus bMaxSPrate,8;
       bonus bAllStats,4;
       autobonus "{ bonus bAllStats,15; }",30,10000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LEVEL99_150; }";
+  - Id: 5544
+    Slots: 1
+    Defense: 4
+    Weight: 300
+    EquipLevelMin: 231
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoCart: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bAspdRate,5;
+      bonus bDelayrate,-3;
+      bonus bVariableCastrate,-5;
+      autobonus "{ bonus bAspdRate,15; bonus bDelayrate,-12; }",30,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HASTEUP; }";
   - Id: 5060
     Slots: 1
     EquipLevelMin: 219
@@ -3627,6 +3644,40 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 109
+  # The Last Second (npc/custom/last_second.txt, #308)
+  - Id: 60797
+    AegisName: Clock_Tooth
+    Name: Clock Tooth
+    Type: Etc
+    Buy: 3400
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60798
+    AegisName: Wound_Spring
+    Name: Wound Spring
+    Type: Etc
+    Buy: 3400
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60799
+    AegisName: Stray_Second
+    Name: Stray Second
+    Type: Etc
+    Buy: 9900
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60800
+    AegisName: C_Time_Keeper_Hat_Sewn
+    Name: Costume Time Keeper Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 240
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -11780,6 +11831,78 @@ Body:
     Script: |
       bonus2 bAddClass,Class_All,5+BaseLevel / 35;
       bonus2 bMagicAddClass,Class_All,5+BaseLevel / 35;
+  # The Last Second's cards (mob_db.yml, last_second.txt)
+  - Id: 63445
+    AegisName: Ticker_Card
+    Name: Ticker Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAspdRate,5;
+      bonus bAgi,5;
+      bonus bLuk,5;
+  - Id: 63446
+    AegisName: Ratchet_Card
+    Name: Ratchet Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Neutral,8;
+      bonus bRes,25;
+      bonus bMRes,25;
+  - Id: 63447
+    AegisName: Winder_Card
+    Name: Winder Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,6;
+      bonus bInt,6;
+      bonus bVariableCastrate,-5;
+  - Id: 63448
+    AegisName: Mainspring_Card
+    Name: Mainspring Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddRace,RC_Formless,10;
+      bonus2 bMagicAddRace,RC_Formless,10;
+      bonus bAtkRate,2;
+      bonus bMatkRate,2;
+  - Id: 63449
+    AegisName: Escapement_Card
+    Name: Escapement Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus2 bSubClass,Class_All,5;
+      autobonus2 "{ bonus2 bRegenPercentHP,4,1000; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL2; }";
   - Id: 63339
     AegisName: Briarhide_Card
     Name: Briarhide Card
@@ -114451,6 +114574,87 @@ Body:
     Script: |
       bonus2 bAddClass,Class_All,6+BaseLevel / 35;
       bonus2 bMagicAddClass,Class_All,6+BaseLevel / 35;
+  - Id: 73445
+    AegisName: Foil_Ticker_Card
+    Name: Foil Ticker Card
+    Original: Ticker_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAspdRate,6;
+      bonus bAgi,6;
+      bonus bLuk,6;
+  - Id: 73446
+    AegisName: Foil_Ratchet_Card
+    Name: Foil Ratchet Card
+    Original: Ratchet_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Neutral,9;
+      bonus bRes,25;
+      bonus bMRes,25;
+  - Id: 73447
+    AegisName: Foil_Winder_Card
+    Name: Foil Winder Card
+    Original: Winder_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,7;
+      bonus bInt,7;
+      bonus bVariableCastrate,-5;
+  - Id: 73448
+    AegisName: Foil_Mainspring_Card
+    Name: Foil Mainspring Card
+    Original: Mainspring_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_Formless,12;
+      bonus2 bMagicAddRace,RC_Formless,12;
+      bonus bAtkRate,3;
+      bonus bMatkRate,3;
+  - Id: 73449
+    AegisName: Foil_Escapement_Card
+    Name: Foil Escapement Card
+    Original: Escapement_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,14;
+      bonus2 bSubClass,Class_All,6;
+      autobonus2 "{ bonus2 bRegenPercentHP,5,1000; }",36,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL2; }";
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -130743,6 +130947,71 @@ Body:
     Script: |
       bonus2 bSubSize,Size_Large,14;
       bonus bDef,84;
+  - Id: 83445
+    AegisName: Elite_Ticker_Card
+    Name: Elite Ticker Card
+    Original: Ticker_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAspdRate,7;
+      bonus bAgi,7;
+      bonus bLuk,7;
+  - Id: 83446
+    AegisName: Elite_Ratchet_Card
+    Name: Elite Ratchet Card
+    Original: Ratchet_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Neutral,11;
+      bonus bRes,25;
+      bonus bMRes,25;
+  - Id: 83447
+    AegisName: Elite_Winder_Card
+    Name: Elite Winder Card
+    Original: Winder_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,8;
+      bonus bInt,8;
+      bonus bVariableCastrate,-5;
+  - Id: 83448
+    AegisName: Elite_Mainspring_Card
+    Name: Elite Mainspring Card
+    Original: Mainspring_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_Formless,14;
+      bonus2 bMagicAddRace,RC_Formless,14;
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -134739,6 +135008,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 79;
+  - Id: 62130
+    AegisName: Album_TheLastSecond
+    Name: The Last Second Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 80;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).
@@ -186001,6 +186280,33 @@ Body:
       bonus bMaxSPrate,8;
       bonus bAllStats,4;
       autobonus "{ bonus bAllStats,15; }",30,10000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LEVEL99_150; }";
+  - Id: 859412
+    AegisName: Time_Keeper_Hat_S2
+    Original: Time_Keeper_Hat
+    Name: Time Keeper Hat
+    Type: Armor
+    Buy: 30000
+    Defense: 4
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    EquipLevelMin: 231
+    Refineable: true
+    View: 240
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoCart: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bAspdRate,5;
+      bonus bDelayrate,-3;
+      bonus bVariableCastrate,-5;
+      autobonus "{ bonus bAspdRate,15; bonus bDelayrate,-12; }",30,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HASTEUP; }";
+    Weight: 300
   # End of socketed gear.
 
 

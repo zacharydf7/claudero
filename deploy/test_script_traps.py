@@ -168,6 +168,19 @@ def falls_through(text):
     return found
 
 
+def stepped_reads(text):
+    """The lines that raise or lower a variable with ++ or -- and read it as well. A variable is only read once the
+    operator around it is worked out, and by then it has changed: .Left && !--.Left is never true."""
+    found = []
+    for line in text.split('\n'):
+        code = re.sub(r'"(?:[^"\\]|\\.)*"|//.*|\bfor ?\(.*', '""', line)
+        for step in re.finditer(r"(?:\+\+|--)([.$@#']*[A-Za-z]\w*)|([.$@#']*[A-Za-z]\w*)(?:\+\+|--)", code):
+            rest = code[:step.start()] + ';' + code[step.end():]
+            if re.search(rf"(?<![\w.$@#']){re.escape(step[1] or step[2])}(?!\w)", rest):
+                found.append(line.strip())
+    return found
+
+
 def unit_fields(text):
     """The names getmonsterinfo(), getunitdata and setunitdata are given. One the server doesn't have reads as 0."""
     return set(re.findall(r'(?:getmonsterinfo\([^,;]*, |\[|setunitdata[ (][^,;]*, )(U?MOB_\w+)', text))
@@ -249,6 +262,15 @@ class ScriptTrapTests(unittest.TestCase):
 
     def test_scripts_should_not_run_on_into_the_next_case_when_a_subroutine_returns(self):
         self.assertEqual([name for path in SCRIPTS for name in falls_through(path.read_text(encoding='utf-8'))], [])
+
+    def test_stepped_reads_should_find_only_what_reads_a_variable_twice_when_given_lines(self):
+        self.assertEqual(stepped_reads('if (.Left && !--.Left)\n\tif (.At && ++.Idle > 9)\nfor (.@i = 0; .@i < 3; .@i++)\n'
+                                       '.@k[.@n++] = .@n;\nmes "" + .@n++; // .@n\n.@i++;'),
+                         ['if (.Left && !--.Left)', '.@k[.@n++] = .@n;'])
+
+    def test_scripts_should_not_read_a_variable_they_step_when_loaded(self):
+        self.assertEqual([(path.name, line) for path in SCRIPTS
+                          for line in stepped_reads(path.read_text(encoding='utf-8'))], [])
 
     def test_guarded_indexes_should_find_only_what_can_go_below_0_when_given_choices(self):
         self.assertEqual(guarded_indexes('mes .@n ? .Name$[.@n - 1] : "Nobody - 1";'), ['.@n - 1'])
@@ -376,6 +398,21 @@ class ScriptTrapTests(unittest.TestCase):
     def test_duplicates_should_not_read_the_sources_arrays_on_init_when_loaded(self):
         for path in SCRIPTS:
             self.assertEqual(late_arrays(path.read_text(encoding='utf-8')), [], path.name)
+
+
+def spot_marks(source):
+    """The names of the NPCs that F_SpotMarks marks."""
+    return [f'{name}{k}' for name, count in re.findall(r'"F_SpotMarks", "([^"]+)", (\d+)', source)
+            for k in range(int(count))]
+
+
+class SpotMarkTests(unittest.TestCase):
+    def test_npc_should_be_there_when_its_place_is_marked(self):
+        sources = [path.read_text(encoding='utf-8') for path in SCRIPTS]
+        # A name is what follows ::, or all of it. An NPC with only a hidden part in its name is found by that.
+        names = {name.split('::')[-1] for source in sources
+                 for name in re.findall(r'^\S+\t(?:script|duplicate\([^)]*\))\t([^\t]+)', source, re.M)}
+        self.assertEqual([name for source in sources for name in spot_marks(source) if name not in names], [])
 
 
 if __name__ == '__main__':

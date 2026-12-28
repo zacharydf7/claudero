@@ -1145,6 +1145,11 @@ The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the a
 | Gust | The Backwater | Footgear | Max SP +8%; After Skill Delay -3% |
 | Boulder | The Backwater | Shield | Damage taken from Large monsters -10%; DEF +60 |
 | Someday | The Backwater | Weapon | Physical and magic damage +5%, and 1% more for every 35 base levels |
+| Ticker | The Last Second | Footgear | ASPD +5%; AGI +5; LUK +5 |
+| Ratchet | The Last Second | Garment | Damage taken from Neutral attacks -8%; RES +25; MRES +25 |
+| Winder | The Last Second | Accessory | DEX +6; INT +6; Variable Cast Time -5% |
+| Mainspring | The Last Second | Weapon | Physical and magic damage to Formless monsters +10%; ATK +2%; MATK +2% |
+| Escapement | The Last Second | Armor | Max HP +12%; Damage taken from all monsters -5%; When you're hit, a 3% chance that you get 4% of your HP back every second for 5 seconds |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -1222,6 +1227,7 @@ cards and the bonus.
 | Festival Night | Tarry | Minutemoth, Fairing, Lampion | All stats +4; Physical and magic damage +3% |
 | Harvest Home | The Splash | Burr, Clodhopper, Haymaker | Max HP +8%; Physical and magic damage +3% |
 | All in Good Time | The Backwater | Brook, Torch, Gust, Boulder | Max HP and SP +8%; Physical and magic damage +4% |
+| Once Around | The Last Second | Ticker, Ratchet, Winder, Mainspring | ASPD +4%; After Skill Delay -4%; Physical and magic damage +4% |
 
 ## Gloamhaven Manor (#269)
 

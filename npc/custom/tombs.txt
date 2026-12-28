@@ -171,6 +171,8 @@ OnInit:
 	setarray .Cost31883, 60789, 25;	// Aftershock
 	// The Backwater (a6_back): Drop of Gold
 	setarray .Cost31896, 60794, 25;	// Someday
+	// The Last Second (a6_last): Wound Spring
+	setarray .Cost31902, 60798, 25;	// The Escapement
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

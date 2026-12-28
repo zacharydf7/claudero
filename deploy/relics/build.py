@@ -46,7 +46,7 @@ def price(text):
 
 
 def drops(bosses, mobs, items, ids, settings):
-    """How many of each item a run's bosses drop on average, by item ID, for a player near their level."""
+    """How many of each item a run's bosses drop on average, by item ID."""
     found = {}
     for mob in mobs:
         if mob['Id'] in bosses:

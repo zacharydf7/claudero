@@ -546,6 +546,7 @@
 	export_constant(MF_STANDSTILL);
 	export_constant(MF_ECHO);
 	export_constant(MF_AGING);
+	export_constant(MF_GOBACK);
 
 	/* setcell types */
 	export_constant(CELL_WALKABLE);
@@ -2062,6 +2063,8 @@
 	export_constant(SC_CAMP_ROLL);
 	export_constant(SC_CAMP_PUDDING);
 	export_constant(SC_CAMP_CHEESE);
+	export_constant(SC_CAMP_SECONDS);
+	export_constant(SC_WENT_BACK);
 
 /// Do not modify code below this, until the end of the API hook, since it will be automatically generated again
 /// @APIHOOK_START(EFST_CONST)
@@ -4131,6 +4134,7 @@
 	export_constant(UMOB_TOUCH);
 	export_constant(UMOB_STOPPED);
 	export_constant(UMOB_ECHOED);
+	export_constant(UMOB_GOBACK);
 
 	/* unit control - homunculus */
 	export_constant(UHOM_SIZE);

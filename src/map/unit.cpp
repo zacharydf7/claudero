@@ -23,6 +23,7 @@
 #include "clif.hpp"
 #include "duel.hpp"
 #include "elemental.hpp"
+#include "goback.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
 #include "intif.hpp"
@@ -3757,6 +3758,7 @@ int32 unit_remove_map_(block_list *bl, clr_type clrtype, const char* file, int32
 
 			md->attacked_id=0;
 			mob_setstate(*md, MSS_IDLE);
+			goback_clear(*md);
 			break;
 		}
 		case BL_PET: {

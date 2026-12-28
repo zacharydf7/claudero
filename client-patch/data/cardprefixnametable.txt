@@ -1662,6 +1662,11 @@
 63442#Gusty#
 63443#Weighty#
 63444#Promising#
+63445#Punctual#
+63446#Geared#
+63447#Wound#
+63448#Tense#
+63449#Timeless#
 63786#Barkskin#
 63787#Lost#
 63788#Graveborn#
@@ -3321,6 +3326,11 @@
 73442#Gusty#
 73443#Weighty#
 73444#Promising#
+73445#Punctual#
+73446#Geared#
+73447#Wound#
+73448#Tense#
+73449#Timeless#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -4337,6 +4347,10 @@
 83441#Blazing#
 83442#Gusty#
 83443#Weighty#
+83445#Punctual#
+83446#Geared#
+83447#Wound#
+83448#Tense#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

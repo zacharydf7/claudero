@@ -318,6 +318,7 @@ a6_camp,80,98,4	script	Embla#a6	4_EP21_MARISTELLA,{
 		callsub S_Knots;
 	}
 	callsub S_Vales;
+	callfunc "F_LastEmbla";	// last_second.txt
 	switch (rand(3)) {
 	case 0:
 		mes "I've used up the ink and most of the soot. If you find anything black out there, and it doesn't mind, " +
@@ -917,6 +918,7 @@ function	script	F_SelvageGrows	{
 		.@day = gettime(DT_HOUR) >= 6 && gettime(DT_HOUR) < 18;
 		cloakoffnpcself #A6Halfdan != 2 ? "Halfdan#gr" : .@day ? "Half#gr" : "Dan#gr";
 	}
+	callfunc "F_LivStands";	// last_second.txt
 	return;
 }
 

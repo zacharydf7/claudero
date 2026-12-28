@@ -2505,6 +2505,13 @@ QuestInfoList[90613] = {
 	},
 	Summary = "Tarry"
 }
+QuestInfoList[90614] = {
+	Title = "One More Second: The Clock",
+	Description = {
+		"The quay's clear, but the second hasn't gone on. Something's holding it. Go through the last door in the Backwater, in the west, and look around the dial inside: at twelve, at one, and at the wheel underneath six. They're marked on your map, and what you find goes into your quest log. Then make the Escapement in the middle let go. The dial's hands are the only way in, from twelve. Liv's waiting for you in Tarry."
+	},
+	Summary = "The Last Second"
+}
 QuestInfoList[99001] = {
 	Title = "Something in Here",
 	Description = {
@@ -3190,6 +3197,13 @@ QuestInfoList[96066] = {
 	},
 	Summary = "Act 5"
 }
+QuestInfoList[96075] = {
+	Title = "Hat: Time Keeper Hat",
+	Description = {
+		"The Hatter in Selvage will make you a Time Keeper Hat for 40 Clock Tooth, 40 Wound Spring, 3 Stray Second and 800,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Standstill"
+}
 QuestInfoList[96074] = {
 	Title = "Hat: Cake Hat",
 	Description = {
@@ -3453,6 +3467,27 @@ QuestInfoList[97085] = {
 		"The big one stands up, and then it lies down! It goes all the way up the quay, as far as the lady who points, and then it's tired. And then it goes home, and it takes everything with it that isn't holding on."
 	},
 	Summary = "The Backwater"
+}
+QuestInfoList[97086] = {
+	Title = "The Clock: The Wet Sky",
+	Description = {
+		"A part of it is still wet. Somebody was painting the night, and he had gotten as far as the star. There's a thumbprint where it comes out."
+	},
+	Summary = "The Last Second"
+}
+QuestInfoList[97087] = {
+	Title = "The Clock: Page Two",
+	Description = {
+		"In the corner it says TARRY. DRAFT 1. PAGE 2. Under that is one line, and it has been rubbed out so many times that the paper has gone thin. \"The wave comes up as far as\""
+	},
+	Summary = "The Last Second"
+}
+QuestInfoList[97088] = {
+	Title = "The Clock: The Pencil",
+	Description = {
+		"He didn't wreck the clock. He put his pencil in it, the way you'd put a finger in a book."
+	},
+	Summary = "The Last Second"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

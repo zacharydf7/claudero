@@ -10936,6 +10936,19 @@
      "counters": []
     },
     {
+     "id": 90614,
+     "title": "One More Second: The Clock",
+     "kind": "main",
+     "daily": null,
+     "giver": "Liv",
+     "place": "Tarry",
+     "area": "The Last Second",
+     "description": "The quay's clear, but the second hasn't gone on. Something's holding it. Go through the last door in the Backwater, in the west, and look around the dial inside: at twelve, at one, and at the wheel underneath six. They're marked on your map, and what you find goes into your quest log. Then make the Escapement in the middle let go. The dial's hands are the only way in, from twelve. Liv's waiting for you in Tarry.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -11223,6 +11236,16 @@
      "minutes": [
       60,
       70
+     ]
+    },
+    {
+     "map": "a6_last",
+     "place": "The Last Second",
+     "mob": 31902,
+     "amount": 1,
+     "minutes": [
+      120,
+      130
      ]
     }
    ]

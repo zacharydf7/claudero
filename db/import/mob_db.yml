@@ -29445,6 +29445,354 @@ Body:
       NoRandomWalk: true
       StatusImmune: true
       KnockBackImmune: true
+  - Id: 31898
+    AegisName: A6_TICKER
+    Name: Ticker
+    Level: 231
+    Hp: 4400000
+    BaseExp: 204000
+    JobExp: 263160
+    Attack: 4700
+    Attack2: 470
+    Defense: 440
+    MagicDefense: 20
+    Resistance: 100
+    MagicResistance: 100
+    Str: 236
+    Agi: 236
+    Vit: 142
+    Int: 154
+    Dex: 278
+    Luk: 108
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 100
+    AttackDelay: 676
+    AttackMotion: 672
+    ClientAttackMotion: 288
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Clock_Tooth
+        Rate: 2000
+      - Item: Ticker_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31899
+    AegisName: A6_RATCHET
+    Name: Ratchet
+    Level: 232
+    Hp: 10800000
+    BaseExp: 500000
+    JobExp: 645000
+    Attack: 5900
+    Attack2: 590
+    Defense: 900
+    MagicDefense: 16
+    Resistance: 280
+    MagicResistance: 80
+    Str: 236
+    Agi: 236
+    Vit: 142
+    Int: 154
+    Dex: 278
+    Luk: 108
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 170
+    AttackDelay: 676
+    AttackMotion: 576
+    ClientAttackMotion: 384
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Clock_Tooth
+        Rate: 5000
+      - Item: Ratchet_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31900
+    AegisName: A6_WINDER
+    Name: Winder
+    Level: 233
+    Hp: 9600000
+    BaseExp: 640000
+    JobExp: 825600
+    Attack: 5300
+    Attack2: 530
+    Defense: 520
+    MagicDefense: 34
+    Resistance: 140
+    MagicResistance: 280
+    Str: 236
+    Agi: 236
+    Vit: 142
+    Int: 154
+    Dex: 278
+    Luk: 108
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Holy
+    ElementLevel: 3
+    WalkSpeed: 165
+    AttackDelay: 1200
+    AttackMotion: 1152
+    ClientAttackMotion: 336
+    DamageMotion: 336
+    Ai: 13
+    GoesBack: true
+    Drops:
+      - Item: Wound_Spring
+        Rate: 2500
+      - Item: Winder_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31901
+    AegisName: A6_MAINSPRING
+    Name: Mainspring
+    Level: 234
+    Hp: 14200000
+    BaseExp: 950000
+    JobExp: 1225500
+    Attack: 6100
+    Attack2: 610
+    Defense: 760
+    MagicDefense: 24
+    Resistance: 220
+    MagicResistance: 160
+    Str: 236
+    Agi: 236
+    Vit: 142
+    Int: 154
+    Dex: 278
+    Luk: 108
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1100
+    AttackMotion: 1004
+    ClientAttackMotion: 960
+    DamageMotion: 240
+    Ai: 13
+    GoesBack: true
+    Drops:
+      - Item: Wound_Spring
+        Rate: 3500
+      - Item: Mainspring_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31902
+    AegisName: A6_ESCAPEMENT
+    Name: The Escapement
+    Level: 235
+    Hp: 1400000000
+    BaseExp: 5200000
+    JobExp: 6708000
+    MvpExp: 2000000
+    Attack: 7000
+    Attack2: 2900
+    Defense: 820
+    MagicDefense: 44
+    Resistance: 200
+    MagicResistance: 200
+    Str: 280
+    Agi: 204
+    Vit: 214
+    Int: 218
+    Dex: 276
+    Luk: 124
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 160
+    AttackDelay: 1000
+    AttackMotion: 960
+    ClientAttackMotion: 780
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Standstill_Tempering_Stone
+        Rate: 6000
+      - Item: Yggdrasilberry
+        Rate: 5000
+    Drops:
+      - Item: Stray_Second
+        Rate: 10000
+      - Item: Wound_Spring
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 4000
+      - Item: Standstill_Tempering_Stone
+        Rate: 5000
+      - Item: Elunium
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 1500
+      - Item: Escapement_Card
+        Rate: 1
+        StealProtected: true
+  # What holds the Escapement up (EscapementFight, npc/custom/last_second.txt)
+  - Id: 31903
+    AegisName: A6_SPRING_PILLAR
+    Name: Spring Pillar
+    Level: 235
+    Hp: 60000000
+    Attack: 1
+    Attack2: 1
+    Defense: 600
+    MagicDefense: 30
+    Resistance: 150
+    MagicResistance: 150
+    Str: 1
+    Agi: 1
+    Vit: 1
+    Int: 1
+    Dex: 1
+    Luk: 1
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 400
+    AttackDelay: 1000
+    AttackMotion: 1000
+    ClientAttackMotion: 500
+    DamageMotion: 480
+    Ai: 06
+    Class: Boss
+    Modes:
+      CanMove: false
+      CanAttack: false
+  - Id: 31904
+    AegisName: A6_SUMMER_PILLAR
+    Name: Summer Pillar
+    Level: 235
+    Hp: 60000000
+    Attack: 1
+    Attack2: 1
+    Defense: 600
+    MagicDefense: 30
+    Resistance: 150
+    MagicResistance: 150
+    Str: 1
+    Agi: 1
+    Vit: 1
+    Int: 1
+    Dex: 1
+    Luk: 1
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 400
+    AttackDelay: 1000
+    AttackMotion: 1000
+    ClientAttackMotion: 500
+    DamageMotion: 480
+    Ai: 06
+    Class: Boss
+    Modes:
+      CanMove: false
+      CanAttack: false
+  - Id: 31905
+    AegisName: A6_FALL_PILLAR
+    Name: Fall Pillar
+    Level: 235
+    Hp: 60000000
+    Attack: 1
+    Attack2: 1
+    Defense: 600
+    MagicDefense: 30
+    Resistance: 150
+    MagicResistance: 150
+    Str: 1
+    Agi: 1
+    Vit: 1
+    Int: 1
+    Dex: 1
+    Luk: 1
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 400
+    AttackDelay: 1000
+    AttackMotion: 1000
+    ClientAttackMotion: 500
+    DamageMotion: 480
+    Ai: 06
+    Class: Boss
+    Modes:
+      CanMove: false
+      CanAttack: false
+  - Id: 31906
+    AegisName: A6_WINTER_PILLAR
+    Name: Winter Pillar
+    Level: 235
+    Hp: 60000000
+    Attack: 1
+    Attack2: 1
+    Defense: 600
+    MagicDefense: 30
+    Resistance: 150
+    MagicResistance: 150
+    Str: 1
+    Agi: 1
+    Vit: 1
+    Int: 1
+    Dex: 1
+    Luk: 1
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 400
+    AttackDelay: 1000
+    AttackMotion: 1000
+    ClientAttackMotion: 500
+    DamageMotion: 480
+    Ai: 06
+    Class: Boss
+    Modes:
+      CanMove: false
+      CanAttack: false
   - Id: 31800
     AegisName: A6_CRUMB
     Name: Crumb

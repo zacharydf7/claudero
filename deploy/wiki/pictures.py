@@ -152,6 +152,9 @@ PLACES = {
     'splash-cow': ('splash', 'The Cow#spl4'), 'splash-rope': ('splash', 'The Last Rope#spl'),
     'backwater-rain': ('backwater', 'First Rain#bk0'), 'backwater-pot': ('backwater', 'Flowerpot#bk'),
     'backwater-wheel': ('backwater', 'The Wheel#bk'), 'backwater-quay': ('backwater', 'Crane Hand#quay2'),
+    'last-second-ladder': ('last_second', 'Stepladder::#ltspot0'),
+    'last-second-page': ('last_second', 'Ruled Page::#ltspot1'),
+    'last-second-wheel': ('last_second', 'Stuck Wheel::#ltspot2'), 'last-second-slate': ('last_second', 'Slate#gr'),
     'glast-agneta': ('glast_fall', 'Sister Agneta#gf'), 'glast-stable': ('glast_fall', 'Stable Hand#gf'),
     'glast-knight': ('glast_fall', 'White Knight#gf'), 'glast-captain': ('glast_fall', 'Khalitzburg#gf'),
     'glast-king': ('glast_fall', 'King Schmidt#gf'), 'tomb-corbin': ('tomb_of_remorse', 'Corbin#tra'),
@@ -183,6 +186,7 @@ def pictures():
     all_of['tarry-finale'] = wild('a6_tarry', 211, 181, '20941')
     all_of['splash-aftershock'] = wild('a6_splash', 212, 186, '22495')
     all_of['backwater-someday'] = wild('a6_back', 150, 150, '3516')
+    all_of['last-second-escapement'] = wild('a6_last', 120, 121, '21887')
     return all_of
 
 

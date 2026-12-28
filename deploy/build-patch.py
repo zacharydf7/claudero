@@ -55,7 +55,7 @@ ARCHIVES = {
         r"|(texture|model)/(market|ember|glass|tide|soul|sky|forge|unmade|root)/.+)"),
     # The Standstill, and Selvage, which has its harbor
     "still.grf": re.compile(
-        r"data/((texture/유저인터페이스/map/)?a6_(camp|sea|tarry|splash|back)\.(gat|gnd|rsw|bmp)"
+        r"data/((texture/유저인터페이스/map/)?a6_(camp|sea|tarry|splash|back|last)\.(gat|gnd|rsw|bmp)"
         r"|(texture|model)/still/.+)"),
 }
 GENERATED = {"patch.grf", *ARCHIVES, "iro.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml",

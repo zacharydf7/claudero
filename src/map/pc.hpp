@@ -18,6 +18,7 @@
 #include "buyingstore.hpp" // struct s_buyingstore
 #include "clif.hpp" //e_wip_block
 #include "itemdb.hpp" // MAX_ITEMGROUP
+#include "goback.hpp" // s_moment
 #include "keystone.hpp" // s_keystone_state
 #include "stopped.hpp" // s_still
 #include "map.hpp" // RC_ALL
@@ -636,6 +637,8 @@ public:
 		t_tick until = 0;
 	} reap;
 	s_keystone_state keystone;
+	std::deque<s_moment> past; // Custom: where they were in the last seconds (goback.hpp)
+	t_tick went_back; // Custom: when a hit that would have killed them last put them back, 0 for never
 	s_still still; // Custom: for maps with MF_STANDSTILL
 	std::vector<s_add_drop> add_drop;
 	std::vector<s_addele2> subele2;
@@ -1524,7 +1527,8 @@ e_additem_result pc_addloot(map_session_data& sd, struct item& loot, bool keep, 
 bool pc_loot_leaves(const map_session_data& sd, const struct item& item);
 bool pc_loot_hidden(const map_session_data& sd, const flooritem_data& fitem);
 void pc_takeitem_area(map_session_data *sd, int16 m, int16 x, int16 y);
-void pc_homforage(map_session_data &sd, int32 range);
+void pc_homforage(map_session_data &sd, int32 range, int16 x, int16 y);
+void pc_homforage_kill(const map_session_data &sd, int32 range, int16 x, int16 y);
 bool pc_is_rare_drop(uint32 drop_rate);
 void pc_rareloot_notice(map_session_data& sd, t_itemid nameid, uint32 drop_rate);
 /// The bestiary's bonuses against a monster (pc_bestiary_bonus)

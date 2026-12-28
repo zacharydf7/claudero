@@ -1766,6 +1766,126 @@ a6_back,83,97,3,3	monster	Hillside	31895,1,15000,8000
 a6_back,101,64,3,3	monster	Hillside	31895,1,15000,8000
 a6_back,150,150,0,0	boss_monster	Someday	31896,1,3600000,600000
 
+//===== The Last Second ======================================
+// Tickers in fours, and Ratchets among them on the rim and in the hours. The Winders and the Mainsprings are thicker on the
+// inner ring and the four wheels. Nothing spawns in the middle but the Escapement (EscapementFight, last_second.txt).
+a6_last,99,211,3,3	monster	Ticker	31898,4,5000,3000
+a6_last,143,203,3,3	monster	Ticker	31898,4,5000,3000
+a6_last,42,158,3,3	monster	Ticker	31898,4,5000,3000
+a6_last,48,73,3,3	monster	Ticker	31898,4,5000,3000
+a6_last,201,66,3,3	monster	Ticker	31898,4,5000,3000
+a6_last,210,133,3,3	monster	Ticker	31898,4,5000,3000
+a6_last,153,40,3,3	monster	Ticker	31898,4,5000,3000
+a6_last,86,43,3,3	monster	Ticker	31898,4,5000,3000
+a6_last,177,187,3,3	monster	Ticker	31898,4,5000,3000
+a6_last,25,118,3,3	monster	Ticker	31898,4,5000,3000
+a6_last,80,77,3,3	monster	Ticker	31898,4,5000,3000
+a6_last,72,136,3,3	monster	Ticker	31898,4,5000,3000
+a6_last,99,170,3,3	monster	Ticker	31898,4,5000,3000
+a6_last,172,128,3,3	monster	Ticker	31898,4,5000,3000
+a6_last,211,167,3,3	monster	Ticker	31898,4,5000,3000
+a6_last,68,210,3,3	monster	Ticker	31898,4,5000,3000
+a6_last,213,99,3,3	monster	Ticker	31898,4,5000,3000
+a6_last,214,119,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,173,204,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,182,187,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,203,162,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,33,128,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,70,196,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,190,71,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,168,45,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,153,199,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,207,98,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,94,29,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,48,173,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,39,150,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,61,42,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,144,37,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,31,85,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,90,209,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,131,218,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,176,106,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,81,82,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,123,177,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,71,148,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,159,86,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,158,160,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,99,172,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,136,69,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,12,127,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,24,169,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,213,72,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,178,26,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,68,217,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,34,67,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,207,181,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,26,105,2,2	monster	Ratchet	31899,1,5000,3000
+a6_last,121,177,2,2	monster	Winder	31900,1,5000,3000
+a6_last,92,70,2,2	monster	Winder	31900,1,5000,3000
+a6_last,111,71,2,2	monster	Winder	31900,1,5000,3000
+a6_last,168,125,2,2	monster	Winder	31900,1,5000,3000
+a6_last,71,129,2,2	monster	Winder	31900,1,5000,3000
+a6_last,149,169,2,2	monster	Winder	31900,1,5000,3000
+a6_last,128,69,2,2	monster	Winder	31900,1,5000,3000
+a6_last,173,108,2,2	monster	Winder	31900,1,5000,3000
+a6_last,159,86,2,2	monster	Winder	31900,1,5000,3000
+a6_last,176,174,2,2	monster	Winder	31900,1,5000,3000
+a6_last,66,172,2,2	monster	Winder	31900,1,5000,3000
+a6_last,123,200,2,2	monster	Winder	31900,1,5000,3000
+a6_last,64,82,2,2	monster	Winder	31900,1,5000,3000
+a6_last,191,63,2,2	monster	Winder	31900,1,5000,3000
+a6_last,205,135,2,2	monster	Winder	31900,1,5000,3000
+a6_last,61,51,2,2	monster	Winder	31900,1,5000,3000
+a6_last,44,163,2,2	monster	Winder	31900,1,5000,3000
+a6_last,34,135,2,2	monster	Winder	31900,1,5000,3000
+a6_last,203,172,2,2	monster	Winder	31900,1,5000,3000
+a6_last,39,99,2,2	monster	Winder	31900,1,5000,3000
+a6_last,147,203,2,2	monster	Winder	31900,1,5000,3000
+a6_last,97,29,2,2	monster	Winder	31900,1,5000,3000
+a6_last,174,201,2,2	monster	Winder	31900,1,5000,3000
+a6_last,39,67,2,2	monster	Winder	31900,1,5000,3000
+a6_last,71,194,2,2	monster	Winder	31900,1,5000,3000
+a6_last,203,104,2,2	monster	Winder	31900,1,5000,3000
+a6_last,75,88,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,149,170,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,70,131,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,115,174,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,144,71,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,69,105,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,170,118,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,86,163,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,131,171,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,155,156,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,169,97,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,155,87,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,180,168,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,74,178,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,161,71,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,68,163,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,119,200,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,163,60,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,169,176,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,175,76,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,101,36,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,151,37,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,79,211,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,60,53,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,208,105,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,197,79,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,180,57,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,37,173,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,37,156,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,45,81,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,97,203,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,82,36,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,205,164,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,114,217,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,73,195,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,26,131,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,165,199,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,37,110,2,2	monster	Mainspring	31901,1,5000,3000
+a6_last,120,121,0,0	boss_monster	The Escapement	31902,1,7200000,600000
+
 //===== Areas ================================================
 // The Unmade's areas and waypoints, for the area banners and waypoints in acts.txt, where it's act 6.
 -	script	The Unmade	-1,{
@@ -1773,19 +1893,23 @@ a6_back,150,150,0,0	boss_monster	Someday	31896,1,3600000,600000
 
 OnInit:
 	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
-		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back";
+		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
+		"a6_last";
 	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale", "The Raising Ground",
-		"First Drafts", "The Gnawed Heart", "The Standing Sea", "Tarry", "The Splash", "The Backwater";
-	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223, 227;
-	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227, 231;
+		"First Drafts", "The Gnawed Heart", "The Standing Sea", "Tarry", "The Splash", "The Backwater",
+		"The Last Second";
+	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223, 227, 231;
+	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227, 231, 235;
 	// The Unmade opens for a character with Outward (forges_heart.txt), the Standstill with Slack Water
 	// (standstill.txt), Tarry with the first part of One More Second (standing_sea.txt), the Splash with the second
-	// (tarry.txt), and the Backwater with the third (splash.txt).
-	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609, 90610, 90611;
+	// (tarry.txt), the Backwater with the third (splash.txt), and the Last
+	// Second with the fifth (backwater.txt).
+	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609, 90610, 90611, 90613;
 	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
-		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back";
-	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26, 272;
-	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152;
+		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
+		"a6_last";
+	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26, 272, 124;
+	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152, 26;
 	end;
 }
 
@@ -1802,6 +1926,7 @@ a6_sea,30,206,4	duplicate(Waypoint)	Waypoint#507	1_JOURNEY_STONE_D,3,3
 a6_tarry,92,172,4	duplicate(Waypoint)	Waypoint#508	1_JOURNEY_STONE_D,3,3
 a6_splash,30,198,4	duplicate(Waypoint)	Waypoint#509	1_JOURNEY_STONE_D,3,3
 a6_back,268,156,4	duplicate(Waypoint)	Waypoint#510	1_JOURNEY_STONE_D,3,3
+a6_last,128,26,4	duplicate(Waypoint)	Waypoint#511	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // South of Selvage, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots, and from
@@ -1826,6 +1951,7 @@ a6_sea,13,200,0	warp	a6_sea_camp	1,1,a6_camp,147,87
 a6_tarry,17,180,0	warp	a6_tarry_sea	1,4,a6_sea,363,180
 a6_splash,14,190,0	warp	a6_splash_tarry	1,4,a6_tarry,338,199
 a6_back,284,150,0	warp	a6_back_splash	1,3,a6_splash,378,212
+a6_last,120,10,0	warp	a6_last_back	3,1,a6_back,27,150
 
 //===== Selvage ==============================================
 // A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine

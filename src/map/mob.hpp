@@ -325,6 +325,7 @@ struct s_mob_db {
 	bool unfinished; // Custom: it hardens against what touches it first (battle_first_touch)
 	std::string older; // Custom: the AegisName of what it grows into (age.hpp), empty for nothing
 	uint16 grows_into, grew_from; // Custom: that monster and the one that grows into this, 0 for nothing
+	bool goes_back; // Custom: it goes back to where it was first hurt, on maps with MF_GOBACK (goback.hpp)
 	int32 group_id;
 	std::string title;
 
@@ -477,6 +478,8 @@ struct mob_data : public block_list {
 	bool echo_landing; // Custom: an echo is landing on it now (echo.hpp)
 	int32 wading; // Custom: the milliseconds it has been in gold water, or less than 0 for silver (age.hpp)
 	int8 age; // Custom: 1 if it's old and -1 if it's young, for one that doesn't grow into another (age.hpp)
+	uint8 goback; // Custom: whether it's still to go back to where it was first hurt (e_goback in goback.hpp)
+	int32 image_nid; // Custom: the NPC that shows where that is
 	bool dummy; // Custom: a training dummy (UMOB_DUMMY): no hit lowers its HP or, from it, kills, and it counts both
 	s_hit_count hits_taken, hits_dealt; // Custom: what a training dummy has counted since a script last set UMOB_DUMMY
 
@@ -672,6 +675,8 @@ void mob_count_drop(map_session_data& sd, const char* name, uint16 mob_id, t_ite
 // MvP Tomb System
 int32 mvptomb_setdelayspawn(npc_data *nd);
 TIMER_FUNC(mvptomb_delayspawn);
+npc_data *mob_npc_create(const mob_data &md, int32 class_, const char *name, npc_subtype subtype);
+void mob_npc_remove(int32 &npc_id);
 void mvptomb_create(mob_data *md, char *killer, time_t time);
 void mvptomb_destroy(mob_data *md);
 

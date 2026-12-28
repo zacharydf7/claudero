@@ -321,6 +321,7 @@ enum npc_subtype : uint8{
 	NPCTYPE_TOMB, /// Monster tomb
 	NPCTYPE_MARKETSHOP, /// Marketshop
 	NPCTYPE_BARTER, /// Barter
+	NPCTYPE_IMAGE, /// Custom: where a monster was first hurt (goback.hpp)
 };
 
 enum e_race : int8{
@@ -714,6 +715,7 @@ enum e_mapflag : int16 {
 	MF_STANDSTILL, // Monsters within <value> cells of a player who stands still stop, too (stopped.hpp)
 	MF_ECHO, // <value> percent of every blow lands again on the same spot, 4 seconds later (echo.hpp)
 	MF_AGING, // Monsters age in gold water and get younger in silver, by <value> (e_aging in age.hpp)
+	MF_GOBACK, // Monsters go back to where they were first hurt, and players every <value> seconds (goback.hpp)
 	MF_MAX
 };
 

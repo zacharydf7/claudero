@@ -97,6 +97,12 @@ the same price:
   tougher, and it's worth more. That works in fields and dungeons, but not on bosses, on elites outside the Backwater, or
   in act instances, Ventures, the Labyrinth, Waystones and the World Root. Takes 5 Drop of Silver and 5 Drop of Gold.
 
+And once you've finished **The Clock**, one from [the Last Second's](/guide/standstill#the-last-second), for the same price
+as well:
+
+- **Seconds:** the first hit that would kill you puts you back where you were 5 seconds ago instead, with the HP you had
+  then. That works on every map, and then it's used up. Takes 5 Clock Tooth and 5 Wound Spring.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.

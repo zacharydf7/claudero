@@ -245,6 +245,10 @@ OnNPCKillEvent:
 			callfunc "F_UniqueSummon", "@sprouts", 4,
 				BaseLevel < 45 ? 1020 : (BaseLevel < 65 ? 1118 : 1368), 30000;
 	}
+	// Forager's Harness
+	if (isequipped(61501)) {
+		homforage 3, .@x, .@y;
+	}
 	// Bondkeeper's Locket
 	if (isequipped(61502)) {
 		if (rand(100) < 10)
@@ -1261,8 +1265,8 @@ OnForage:
 	}
 	end;
 
-// Bondkeeper's Locket: every 2 seconds, the wearer's living homunculus within 9 cells gets the Bond and its kind's
-// signature.
+// Bondkeeper's Locket: every 2 seconds, the wearer's living homunculus gets the Bond and its
+// kind's signature. It goes up to 14 cells away by itself (client-patch/AI/AI.lua).
 OnBond:
 	@bond = 0;
 	if (!isequipped(61502))
@@ -1275,7 +1279,7 @@ OnBond:
 	.@gid = gethominfo(7);
 	getunitdata .@gid, .@unit;
 	getmapxy(.@map$, .@x, .@y);
-	if (distance(.@x, .@y, .@unit[UHOM_X], .@unit[UHOM_Y]) > 9)
+	if (distance(.@x, .@y, .@unit[UHOM_X], .@unit[UHOM_Y]) > 14)
 		end;
 	.@loyal = gethominfo(3) >= 91100;
 	// Refining and the Locket's rank raise the Bond as they do its own bonuses (crafting/build.py's SCRIPT_SCALED lists
@@ -1302,10 +1306,10 @@ OnBond:
 	sc_start SC_INCDEFRATE, 4000, .@def, 10000, SCSTART_NOAVOID, .@gid;
 	if (.@kind == 0) {
 		.@lv = homskilllv("HLIF_HEAL");
-		// Healing Hands always targets the homunculus's master.
+		// Healing Hands always targets the homunculus's master, from as far as the Bond reaches.
 		if (.@lv && Hp * 5 < MaxHp * 2 && gettimetick(2) >= @bondheal) {
 			@bondheal = gettimetick(2) + 10;
-			unitskilluseid .@gid, "HLIF_HEAL", .@lv;
+			unitskilluseid .@gid, "HLIF_HEAL", .@lv, .@gid, 0, false, 0, true;
 		}
 	}
 	if (.@kind < 2 || gettimetick(2) < @bondcast)

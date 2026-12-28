@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { type BuildGuide, type BuildStage, buildMentions, delayCut, dropShare, linkReferences, loadBuildGuides,
+import { type BuildGuide, type BuildStage, buildMentions, delayCut, linkReferences, loadBuildGuides,
   references, resolve, skillSteps, slotsToOpen, stageBuild, stageCaps, stageSkills, statPoints }
   from "../src/buildGuides.ts";
 import { type BuildData, buildPage, itemOrigins } from "../src/buildGuideViews.ts";
@@ -148,17 +148,6 @@ test("delayCut_ShouldCountBothKindsOfDelayBonus_WhenGivenASkillsOwnAndAGeneralOn
   assert.equal(cut(FIRE_DANCE, [558, 20], [171, 50]), 60);
 });
 
-test("dropShare_ShouldMatchTheServersLevelPenalty_WhenGivenEachStep", () => {
-  const file = readFileSync(new URL("../../db/re/level_penalty.yml", import.meta.url), "utf8");
-  const steps = [...file.slice(file.indexOf("- Type: Drop"))
-    .matchAll(/Difference: (-?\d+)\s+Rate: (\d+)/g)].map(([, away, rate]) => [Number(away), Number(rate)]);
-  assert.equal(steps.length, 10);
-  for (const [away, rate] of steps) {
-    assert.equal(dropShare(away), rate);
-    assert.notEqual(dropShare(away - Math.sign(away)), rate);
-  }
-});
-
 test("buildMentions_ShouldLeaveOutWhatAGuideAdvisesAgainst_WhenOnlyItsReasonsNameIt", () => {
   const guide = { slug: "g", skillOrder: [], consumables: ["{item:909}"], stages: [{ farming: [], roadmap:
     [{ where: "{map:a1_fild01}", goal: "", why: "{monster:1002}" }], gear: [{ item: 1201, cap: "Not {item:1204}." }] }] };
@@ -170,13 +159,6 @@ test("caps_ShouldNeverBePassed_WhenGivenEveryGuide", () => {
   everyStage((stage, guide) => [
     ...stageCaps(GAME, guide, stage).filter(({ value, cap }) => value > cap).map(({ layer }) => layer.label),
     ...computeStatus(GAME, stageBuild(GAME, guide, stage)).aspd >= GAME.data.battle.max_aspd ? ["ASPD"] : []]);
-});
-
-test("buildPage_ShouldCountMoreKillsAtTheStagesLevelForCardsOnly_WhenAMonsterAlsoDropsAUnique", () => {
-  const guide = GUIDES.find(({ slug }) => slug === "point-blank-gunslinger")!;
-  const page = String(buildPage(guide, "intermediate", DATA));
-  // The War Totem's unique, then its card
-  assert.match(page, /<div>0\.1%, about 1,000 kills<\/div><div>0\.1%, about 1,000 kills, or 1,250 at level 72<\/div>/);
 });
 
 test("buildPage_ShouldShowNoGapsAndCountTheSlotsToOpen_WhenGivenEveryStage", () => {

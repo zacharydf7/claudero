@@ -1026,6 +1026,8 @@ static int32 npc_cloaked_sub(block_list *bl, va_list ap)
 
 	if (it != sd->cloaked_npc.end())
 		sd->cloaked_npc.erase(it);
+	if (const npc_data *nd = map_id2nd(id); nd != nullptr && !nd->qi_data.empty())
+		pc_show_questinfo(sd);
 
 	return 1;
 }
@@ -1065,6 +1067,8 @@ bool npc_enable_target(npc_data& nd, uint32 char_id, e_npcv_status flag)
 				clif_spawn(&nd);
 		}
 		nd.sc.option = option;
+		if (!nd.qi_data.empty())
+			pc_show_questinfo(sd);
 	}
 	else {
 		if (flag & NPCVIEW_ENABLE) {
@@ -5564,7 +5568,8 @@ static const char* npc_parse_mapflag(char* w1, char* w2, char* w3, char* w4, con
 		case MF_DROPBONUS:
 		case MF_STANDSTILL:
 		case MF_ECHO:
-		case MF_AGING: {
+		case MF_AGING:
+		case MF_GOBACK: {
 				union u_mapflag_args args = {};
 
 				if (sscanf(w4, "%11d", &args.flag_val) < 1)

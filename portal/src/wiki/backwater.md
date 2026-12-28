@@ -25,7 +25,7 @@ clear the quay, and how to beat Someday. The puzzle's answer and the places of t
 
 The gate is in the east, and the playground in the middle. The two big pools of gold are in the northeast and the southwest, and the silver in the
 southeast and the northwest. The town's store room is in the north, the nursery in the south and the clocks in the west. The last door, at 20, 150,
-doesn't open yet.
+leads into [the Last Second](/wiki/last-second).
 
 ## Gold and silver
 
@@ -86,7 +86,8 @@ Liv takes back the last one you gave, or starts over, as often as you like. She'
 10. **Dog,** 1 second, and he's out.
 :::
 
-You get the same as for part 4. After it there's a puddle on Selvage's pier that has something to say.
+You get the same as for part 4. After it there's a puddle on Selvage's pier that has something to say, and Liv has the last part for you: [The
+Clock](/wiki/last-second).
 
 ## Keepsake
 

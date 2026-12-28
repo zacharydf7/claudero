@@ -27,6 +27,7 @@
 #include "battle.hpp"
 #include "clif.hpp"
 #include "elemental.hpp"
+#include "goback.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
 #include "intif.hpp"
@@ -177,6 +178,59 @@ TIMER_FUNC(mvptomb_delayspawn){
 	return 0;
 }
 
+/// Puts an NPC where a monster is, facing the way it does, for whoever comes near from now on (clif_spawn shows it to
+/// those who are). It has no script.
+npc_data *mob_npc_create(const mob_data &md, int32 class_, const char *name, npc_subtype subtype)
+{
+	npc_data *nd;
+
+	CREATE(nd, npc_data, 1);
+	new (nd) npc_data();
+
+	nd->id = npc_get_new_npc_id();
+	nd->m = md.m;
+	nd->x = md.x;
+	nd->y = md.y;
+	nd->type = BL_NPC;
+	safestrncpy(nd->name, name, sizeof(nd->name));
+	nd->class_ = class_;
+	nd->speed = DEFAULT_NPC_WALK_SPEED;
+	nd->subtype = subtype;
+	nd->dynamicnpc.owner_char_id = 0;
+	nd->dynamicnpc.last_interaction = 0;
+	nd->dynamicnpc.removal_tid = INVALID_TIMER;
+
+	map_addnpc(nd->m, nd);
+	if (!map_addblock(nd)) {
+		status_set_viewdata(nd, nd->class_);
+		unit_dataset(nd);
+		nd->ud.dir = md.ud.dir;
+	}
+	return nd;
+}
+
+/// Takes an NPC of mob_npc_create away again, if there is one, and sets its ID to 0.
+void mob_npc_remove(int32 &npc_id)
+{
+	if (npc_data *nd = map_id2nd(npc_id); nd != nullptr) {
+		int32 i;
+		map_data *mapdata = map_getmapdata(nd->m);
+
+		clif_clearunit_area(*nd, CLR_OUTSIGHT);
+		map_delblock(nd);
+
+		ARR_FIND(0, mapdata->npc_num, i, mapdata->npc[i] == nd);
+		if (i < mapdata->npc_num) {
+			mapdata->npc_num--;
+			mapdata->npc[i] = mapdata->npc[mapdata->npc_num];
+			mapdata->npc[mapdata->npc_num] = nullptr;
+		}
+		map_deliddb(nd);
+		aFree(nd);
+	}
+	npc_id = 0;
+}
+
 /**
  * Create and display a tombstone on the map
  * @param md: the mob to create a tombstone for
@@ -186,46 +240,20 @@ TIMER_FUNC(mvptomb_delayspawn){
  */
 void mvptomb_create(mob_data *md, char *killer, time_t time)
 {
-	npc_data *nd;
-
 	if ( md->tomb_nid )
 		mvptomb_destroy(md);
 
-	CREATE(nd, npc_data, 1);
-	new (nd) npc_data();
+	npc_data *nd = mob_npc_create(*md, 565, msg_txt(nullptr,656), NPCTYPE_TOMB);
 
-	nd->id = md->tomb_nid = npc_get_new_npc_id();
-
-	nd->ud.dir = md->ud.dir;
-	nd->m = md->m;
-	nd->x = md->x;
-	nd->y = md->y;
-	nd->type = BL_NPC;
-
-	safestrncpy(nd->name, msg_txt(nullptr,656), sizeof(nd->name));
-
-	nd->class_ = 565;
-	nd->speed = DEFAULT_NPC_WALK_SPEED;
-	nd->subtype = NPCTYPE_TOMB;
-
+	md->tomb_nid = nd->id;
 	nd->u.tomb.md = md;
 	nd->u.tomb.kill_time = time;
 	nd->u.tomb.spawn_timer = INVALID_TIMER;
-
-	nd->dynamicnpc.owner_char_id = 0;
-	nd->dynamicnpc.last_interaction = 0;
-	nd->dynamicnpc.removal_tid = INVALID_TIMER;
 
 	if (killer)
 		safestrncpy(nd->u.tomb.killer_name, killer, NAME_LENGTH);
 	else
 		nd->u.tomb.killer_name[0] = '\0';
-
-	map_addnpc(nd->m, nd);
-	if(map_addblock(nd))
-		return;
-	status_set_viewdata(nd, nd->class_);
-	unit_dataset(nd);
 
 	mvptomb_setdelayspawn(nd);
 }
@@ -235,26 +263,7 @@ void mvptomb_create(mob_data *md, char *killer, time_t time)
  * @param md: Mob data
  */
 void mvptomb_destroy(mob_data *md) {
-	npc_data *nd;
-
-	if ( (nd = map_id2nd(md->tomb_nid)) ) {
-		int32 i;
-		struct map_data *mapdata = map_getmapdata(nd->m);
-
-		clif_clearunit_area( *nd, CLR_OUTSIGHT );
-		map_delblock(nd);
-
-		ARR_FIND( 0, mapdata->npc_num, i, mapdata->npc[i] == nd );
-		if( !(i == mapdata->npc_num) ) {
-			mapdata->npc_num--;
-			mapdata->npc[i] = mapdata->npc[mapdata->npc_num];
-			mapdata->npc[mapdata->npc_num] = nullptr;
-		}
-		map_deliddb(nd);
-		aFree(nd);
-	}
-
-	md->tomb_nid = 0;
+	mob_npc_remove(md->tomb_nid);
 }
 
 /**
@@ -3319,6 +3328,7 @@ void mob_damage(mob_data *md, block_list *src, int32 damage)
 
 	mob_elite_damaged(*md);
 	mob_footing(*md, src);
+	goback_hurt(*md);
 
 	if (battle_config.show_mob_info&3)
 		clif_name_area(md);
@@ -5697,6 +5707,7 @@ s_mob_db::s_mob_db()
 	this->unfinished = false;
 	this->grows_into = 0;
 	this->grew_from = 0;
+	this->goes_back = false;
 	this->group_id = {};
 	this->title = {};
 }
@@ -6181,6 +6192,9 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 	}
 
 	if (this->nodeExists(node, "GrowsInto") && !this->asString(node, "GrowsInto", mob->older))
+		return 0;
+
+	if (this->nodeExists(node, "GoesBack") && !this->asBool(node, "GoesBack", mob->goes_back))
 		return 0;
 
 	if (this->nodeExists(node, "GroupId")) {

@@ -211622,7 +211622,7 @@
      "refine": 10,
      "step": 8,
      "cards": [
-      63444
+      63448
      ],
      "options": [
       {
@@ -211756,27 +211756,27 @@
   },
   "power": {
    "skill": "DK_STORMSLASH",
-   "damage": 7357296,
+   "damage": 7379388,
    "seconds": 0.53,
-   "dps": 20436932,
+   "dps": 20498301,
    "ehp": 250370,
    "hitTaken": 3,
    "layers": {
-    "race": 0,
+    "race": 10,
     "size": 0,
     "element": 0,
-    "boss": 11,
+    "boss": 0,
     "skill": 285,
-    "atkRate": 0,
+    "atkRate": 2,
     "range": 87,
     "critDamage": 0,
     "patk": 0,
-    "magicRace": 0,
+    "magicRace": 10,
     "magicSize": 0,
     "magicElement": 0,
-    "magicBoss": 11,
+    "magicBoss": 0,
     "magicSkillElement": 0,
-    "matkRate": 0,
+    "matkRate": 2,
     "smatk": 0,
     "subRace": 0,
     "subElement": 0,
@@ -217295,7 +217295,7 @@
      "refine": 10,
      "step": 8,
      "cards": [
-      63444
+      63448
      ],
      "options": [
       {
@@ -217442,27 +217442,27 @@
   },
   "power": {
    "skill": "BO_DUST_EXPLOSION",
-   "damage": 5675295,
+   "damage": 5691052,
    "seconds": 1,
-   "dps": 11350590,
+   "dps": 11382104,
    "ehp": 216719,
    "hitTaken": 3.5,
    "layers": {
-    "race": 0,
+    "race": 10,
     "size": 0,
     "element": 0,
-    "boss": 11,
+    "boss": 0,
     "skill": 285,
-    "atkRate": 0,
+    "atkRate": 2,
     "range": 87,
     "critDamage": 0,
     "patk": 0,
-    "magicRace": 0,
+    "magicRace": 10,
     "magicSize": 0,
     "magicElement": 0,
-    "magicBoss": 11,
+    "magicBoss": 0,
     "magicSkillElement": 0,
-    "matkRate": 0,
+    "matkRate": 2,
     "smatk": 0,
     "subRace": 0,
     "subElement": 0,
@@ -220678,7 +220678,7 @@
      "step": 8,
      "cards": [
       63444,
-      63444,
+      63448,
       63444
      ],
      "options": [
@@ -220825,27 +220825,27 @@
   },
   "power": {
    "skill": "SKE_NOON_BLAST",
-   "damage": 5864602,
+   "damage": 5910312,
    "seconds": 1.46,
-   "dps": 8378003,
+   "dps": 8443303,
    "ehp": 191783,
    "hitTaken": 4,
    "layers": {
-    "race": 0,
+    "race": 10,
     "size": 0,
     "element": 0,
-    "boss": 33,
+    "boss": 22,
     "skill": 228,
-    "atkRate": 0,
+    "atkRate": 2,
     "range": 87,
     "critDamage": 0,
     "patk": 0,
-    "magicRace": 0,
+    "magicRace": 10,
     "magicSize": 0,
     "magicElement": 0,
-    "magicBoss": 33,
+    "magicBoss": 22,
     "magicSkillElement": 0,
-    "matkRate": 0,
+    "matkRate": 2,
     "smatk": 0,
     "subRace": 0,
     "subElement": 0,
@@ -221869,7 +221869,7 @@
      "refine": 10,
      "step": 8,
      "cards": [
-      63444,
+      63448,
       63444
      ],
      "options": [
@@ -222037,27 +222037,27 @@
   },
   "power": {
    "skill": "HN_MEGA_SONIC_BLOW",
-   "damage": 3859456,
-   "seconds": 0.97,
-   "dps": 11027016,
+   "damage": 3887614,
+   "seconds": 0.92,
+   "dps": 11107468,
    "ehp": 223991,
    "hitTaken": 3.4,
    "layers": {
-    "race": 0,
+    "race": 10,
     "size": 0,
     "element": 0,
-    "boss": 22,
+    "boss": 11,
     "skill": 285,
-    "atkRate": 0,
+    "atkRate": 2,
     "range": 87,
     "critDamage": 0,
     "patk": 0,
-    "magicRace": 0,
+    "magicRace": 10,
     "magicSize": 0,
     "magicElement": 0,
-    "magicBoss": 22,
+    "magicBoss": 11,
     "magicSkillElement": 0,
-    "matkRate": 0,
+    "matkRate": 2,
     "smatk": 0,
     "subRace": 0,
     "subElement": 0,
@@ -223044,7 +223044,7 @@
      "refine": 10,
      "step": 8,
      "cards": [
-      63444
+      63448
      ],
      "options": [
       {
@@ -223223,7 +223223,7 @@
      "name": "bAddClass",
      "args": [
       "Class_All",
-      39
+      50
      ]
     },
     {
@@ -223238,7 +223238,7 @@
      "command": 1,
      "name": "bAtkRate",
      "args": [
-      40
+      38
      ]
     },
     {
@@ -223291,7 +223291,7 @@
      "name": "bMagicAddClass",
      "args": [
       "Class_All",
-      39
+      50
      ]
     },
     {
@@ -223306,7 +223306,7 @@
      "command": 1,
      "name": "bMatkRate",
      "args": [
-      40
+      38
      ]
     },
     {
@@ -227782,7 +227782,7 @@
      "refine": 10,
      "step": 8,
      "cards": [
-      63444
+      63448
      ],
      "options": [
       {
@@ -227974,7 +227974,7 @@
      "name": "bAddClass",
      "args": [
       "Class_All",
-      39
+      50
      ]
     },
     {
@@ -227989,7 +227989,7 @@
      "command": 1,
      "name": "bAtkRate",
      "args": [
-      40
+      38
      ]
     },
     {
@@ -228042,7 +228042,7 @@
      "name": "bMagicAddClass",
      "args": [
       "Class_All",
-      39
+      50
      ]
     },
     {
@@ -228057,7 +228057,7 @@
      "command": 1,
      "name": "bMatkRate",
      "args": [
-      40
+      38
      ]
     },
     {
@@ -230602,7 +230602,7 @@
      "step": 8,
      "cards": [
       63444,
-      63444,
+      63448,
       63444
      ],
      "options": [
@@ -230794,7 +230794,7 @@
      "name": "bAddClass",
      "args": [
       "Class_All",
-      17
+      28
      ]
     },
     {
@@ -230809,7 +230809,7 @@
      "command": 1,
      "name": "bAtkRate",
      "args": [
-      40
+      38
      ]
     },
     {
@@ -230862,7 +230862,7 @@
      "name": "bMagicAddClass",
      "args": [
       "Class_All",
-      17
+      28
      ]
     },
     {
@@ -230877,7 +230877,7 @@
      "command": 1,
      "name": "bMatkRate",
      "args": [
-      40
+      38
      ]
     },
     {
@@ -231602,7 +231602,7 @@
      "refine": 10,
      "step": 8,
      "cards": [
-      63444,
+      63448,
       63444
      ],
      "options": [
@@ -231815,7 +231815,7 @@
      "name": "bAddClass",
      "args": [
       "Class_All",
-      28
+      39
      ]
     },
     {
@@ -231830,7 +231830,7 @@
      "command": 1,
      "name": "bAtkRate",
      "args": [
-      40
+      38
      ]
     },
     {
@@ -231883,7 +231883,7 @@
      "name": "bMagicAddClass",
      "args": [
       "Class_All",
-      28
+      39
      ]
     },
     {
@@ -231898,7 +231898,7 @@
      "command": 1,
      "name": "bMatkRate",
      "args": [
-      40
+      38
      ]
     },
     {

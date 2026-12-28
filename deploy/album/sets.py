@@ -102,6 +102,7 @@ AREAS = [
     (12, 'Tarry', 'Festival Night', ['a6_tarry'], ('matk', None, 5)),
     (12, 'The Splash', 'Harvest Home', ['a6_splash'], ('maxhp', None, 5)),
     (12, 'The Backwater', 'Saved for Later', ['a6_back'], ('maxsp', None, 5)),
+    (12, 'The Last Second', 'Once Around', ['a6_last'], ('aspd', None, 2)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

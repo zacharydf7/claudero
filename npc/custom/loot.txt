@@ -106,7 +106,8 @@ function	script	F_MemHere	{
 
 // F_OverLevel <levels over>: the percent of their usual chance that rare loot and crafting materials keep (#175, #235)
 // for a character that many levels above the monster, or above an instance's act: renewal's own drop penalty
-// (db/re/level_penalty.yml) up to 16 levels over, then less, but never nothing.
+// (db/re/level_penalty.yml, which db/import turns off for monsters' own drops) up to 16 levels over, then less, but
+// never nothing.
 function	script	F_OverLevel	{
 	setarray .@over, 80, 60, 40, 25, 16, 13, 10, 7, 4;
 	setarray .@keep, 2, 5, 10, 25, 50, 60, 70, 80, 90;

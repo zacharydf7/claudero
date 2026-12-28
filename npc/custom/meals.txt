@@ -25,7 +25,8 @@
 //= SC_CAMP_WARD, Emberfall's dishes SC_CAMP_FORGE and SC_CAMP_ASH, the Glassfall's SC_CAMP_GLASS and SC_CAMP_STORM, the
 //= Tidefall's SC_CAMP_KELP and SC_CAMP_PEARL, Soulfall's SC_CAMP_MARROW and SC_CAMP_LIGHT, Skyfall's SC_CAMP_GALE and
 //= SC_CAMP_CLOUD, the Forge's Heart's SC_CAMP_COAL and SC_CAMP_LOAF, the Unmade's SC_CAMP_NOODLE and SC_CAMP_SHELL, and
-//= the Standstill's SC_CAMP_FOAM, SC_CAMP_ROLL, SC_CAMP_PUDDING and SC_CAMP_CHEESE.
+//= the Standstill's SC_CAMP_FOAM, SC_CAMP_ROLL, SC_CAMP_PUDDING, SC_CAMP_CHEESE and
+// SC_CAMP_SECONDS.
 //= All but the resist survive death (some through db/import/status.yml). A meal can be eaten again while its statuses
 //= are active, which starts its hour over (#75), but not while one of them is stronger than the meal's, whatever gave
 //= it: the meal would be wasted, or for ATK and MATK (which ignore levels) would replace the stronger effect with a
@@ -135,8 +136,12 @@ function	script	F_CampMeal	{
 	setarray .@back, 60793, 60794;
 	.@backOpen = .@camp == 6 && checkquest(90612) == 2;
 	.@older = 10;
+	// The Last Second's (#308), after The Clock (90614): a Clock Tooth to cut it with and a Wound Spring to stir it, five of
+	// each. goback.cpp is what it does.
+	setarray .@last, 60797, 60798;
+	.@lastOpen = .@camp == 6 && checkquest(90614) == 2;
 	// Every dish and the menu's options after them.
-	.@dishes = 25;
+	.@dishes = 26;
 
 	// Each dish d: its name, its effect short enough for a menu option (they don't wrap) and in full, the act it first
 	// appears in, what it takes (.@na of the first common drop, .@nb of the second, .@nr of the rare one and .@zeny),
@@ -421,6 +426,18 @@ function	script	F_CampMeal	{
 			setarray .@sc[.@s], SC_CAMP_CHEESE;
 			setarray .@val[.@s], .@older;
 			break;
+		case 25:
+			.@name$[.@d] = "Seconds";
+			.@short$[.@d] = "Back 5 seconds instead of dying, once";
+			.@effect$[.@d] = "one more chance (the first hit that would kill you puts you back where you were 5 " +
+				"seconds ago instead, on any map)";
+			.@lastDish[.@d] = 1;
+			.@ia[.@d] = .@last[0];
+			.@ib[.@d] = .@last[1];
+			.@zeny[.@d] = .@stillZeny;
+			setarray .@sc[.@s], SC_CAMP_SECONDS;
+			setarray .@val[.@s], 1;
+			break;
 		}
 		.@here[.@d] = .@act >= .@from[.@d] && (!.@emberDish[.@d] || .@emberOpen) && (!.@glassDish[.@d] || .@glassOpen)
 			&& (!.@tideDish[.@d] || .@tideOpen) && (!.@soulDish[.@d] || .@soulOpen)
@@ -428,7 +445,8 @@ function	script	F_CampMeal	{
 			&& (!.@unmadeDish[.@d] || .@unmadeOpen) && (!.@stillDish[.@d] || .@stillOpen)
 			&& (!.@tarryDish[.@d] || .@tarryOpen)
 			&& (!.@splashDish[.@d] || .@splashOpen)
-			&& (!.@backDish[.@d] || .@backOpen);
+			&& (!.@backDish[.@d] || .@backOpen)
+			&& (!.@lastDish[.@d] || .@lastOpen);
 		.@count[.@d] = getarraysize(.@sc) - .@s;
 		.@s += .@count[.@d];
 		if (.@from[.@d] < getarraysize(.@price))
@@ -535,7 +553,7 @@ function	script	F_CampMeal	{
 	}
 	if (.@n == 1)
 		mes "The " + strtolower(.@name$[.@cook[0]]) +
-			(.@cook[0] == 14 || .@cook[0] == 19 ? " give " : " gives ") + .@effect$[.@cook[0]]
+			(.@cook[0] == 14 || .@cook[0] == 19 || .@cook[0] == 25 ? " give " : " gives ") + .@effect$[.@cook[0]]
 			+ " for an hour.";
 	else {
 		mes "Each of these lasts an hour:";

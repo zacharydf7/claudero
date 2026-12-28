@@ -121,11 +121,9 @@ export function relicsPage(data: RelicInstance[], db: Database, runs: Runs, view
         </div>
         <div><label for="dust-amount">How many</label><input id="dust-amount" name="amount" type="number" min="1"
           max="${MAX_RELIC_TRADE}" value="1" required></div>`, "Trade")}` : ""}
-      <p class="muted">In the tables below, what a clear brings is the average for a player alone, within 3 levels of the
-        instance's last boss and without its locked chest. Bosses drop less the further your level is from theirs, down
-        to half from 16 levels away; what the clear itself pays stays the same. The number of clears for each reward
-        comes from those averages. The hours come from how long runs on this server usually take, and appear once an
-        instance has ${MIN_CLEARS} clears here.</p>
+      <p class="muted">In the tables below, what a clear brings is the average for a player alone, without the instance's
+        locked chest. The number of clears for each reward comes from those averages. The hours come from how long runs
+        on this server usually take, and appear once an instance has ${MIN_CLEARS} clears here.</p>
     </div>
     ${data.map(card)}
     ${character && view!.requests.length ? html`<div class="card" id="requests">${requestLog("Relic trades",

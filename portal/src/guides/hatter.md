@@ -129,6 +129,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
   Splash, the last one from Aftershock, and the Hatter offers it once you've finished **In What Order?**.
 - **Cake Hat:** 40 Drop of Silver, 40 Drop of Gold and 3 Unused Birthday, plus 750,000 zeny. Its materials drop in the
   Backwater, the last one from Someday, and the Hatter offers it once you've finished **Older Than the Town**.
+- **Time Keeper Hat:** 40 Clock Tooth, 40 Wound Spring and 3 Stray Second, plus 800,000 zeny. Its materials drop in the
+  Last Second, the last one from the Escapement, and the Hatter offers it once you've finished **The Clock**.
 
 ## Costumes
 

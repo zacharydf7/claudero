@@ -6873,19 +6873,38 @@ static int32 pc_homforage_sub(block_list *bl, va_list ap)
 }
 
 /*==========================================
- * Custom: the player's homunculus picks up the loot within range cells of it that the player may take, for
+ * Custom: the player's homunculus picks up the loot within range cells of (x, y) on its map that the player may take, for
  * the player, like area loot (homforage in script.cpp, for the Forager's Harness). Drops that don't fit in the bag or
  * would bring it to 90% weight stay on the floor, and so does everything for players who turned area loot off with
  * @arealoot. It follows @lootfilter.
  *------------------------------------------*/
-void pc_homforage(map_session_data &sd, int32 range)
+void pc_homforage(map_session_data &sd, int32 range, int16 x, int16 y)
 {
 	homun_data *hd = sd.hd;
 
 	if (!hom_is_active(hd) || range <= 0 || pc_readglobalreg(&sd, add_str("AreaLootOff")) != 0)
 		return;
-	map_foreachinallarea(pc_homforage_sub, hd->m, hd->x - range, hd->y - range, hd->x + range, hd->y + range, BL_ITEM,
-		&sd);
+	map_foreachinallarea(pc_homforage_sub, hd->m, x - range, y - range, x + range, y + range, BL_ITEM, &sd);
+}
+
+/// How long after a kill the homunculus looks for what it dropped: the drops land on the next timer (mob_dead)
+constexpr t_tick HOMFORAGE_KILL_DELAY = 100;
+
+static TIMER_FUNC(pc_homforage_timer)
+{
+	map_session_data *sd = map_id2sd(id);
+	const uint32 cell = static_cast<uint32>(data);
+
+	if (sd != nullptr)
+		pc_homforage(*sd, static_cast<int32>(data >> 32), GetWord(cell, 0), GetWord(cell, 1));
+	return 0;
+}
+
+/// The same, a moment from now: for what a monster that's dying at (x, y) is about to drop.
+void pc_homforage_kill(const map_session_data &sd, int32 range, int16 x, int16 y)
+{
+	add_timer(gettick() + HOMFORAGE_KILL_DELAY, pc_homforage_timer, sd.id,
+		static_cast<intptr_t>(range) << 32 | MakeDWord(x, y));
 }
 
 /*==========================================
@@ -16195,9 +16214,11 @@ void pc_show_questinfo(map_session_data *sd) {
 			continue;
 
 		bool show = false;
+		// Nobody sees who it's from then. npc_enable_target comes back here when that changes.
+		const bool hidden = npc_is_cloaked(nd, sd);
 
 		for (auto &qi : nd->qi_data) {
-			if (!qi->condition || achievement_check_condition(qi->condition, sd)) {
+			if (!hidden && (!qi->condition || achievement_check_condition(qi->condition, sd))) {
 				show = true;
 				// Check if need to be displayed
 				if (!sd->qi_display[i].is_active || qi->icon != sd->qi_display[i].icon || qi->color != sd->qi_display[i].color) {
@@ -16935,6 +16956,7 @@ void do_init_pc(void) {
 
 	add_timer_func_list(pc_invincible_timer, "pc_invincible_timer");
 	add_timer_func_list(pc_eventtimer, "pc_eventtimer");
+	add_timer_func_list(pc_homforage_timer, "pc_homforage_timer");
 	add_timer_func_list(pc_inventory_rental_end, "pc_inventory_rental_end");
 	add_timer_func_list(pc_calc_pvprank_timer, "pc_calc_pvprank_timer");
 	add_timer_func_list(pc_autosave, "pc_autosave");

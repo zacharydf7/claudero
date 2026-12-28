@@ -1754,6 +1754,24 @@ Body:
     Sprite: SPIRIT_F_LAND_L
   - Mob: A6_SOMEDAY
     Sprite: POPE_MD_MERC_NORMAL
+  - Mob: A6_TICKER
+    Sprite: STEP
+  - Mob: A6_RATCHET
+    Sprite: KICK_AND_KICK
+  - Mob: A6_WINDER
+    Sprite: MD_E_EA2S
+  - Mob: A6_MAINSPRING
+    Sprite: MD_EL_A17T
+  - Mob: A6_ESCAPEMENT
+    Sprite: HEROS_OUT_ORB
+  - Mob: A6_SPRING_PILLAR
+    Sprite: HEROS_IN_ORB_1
+  - Mob: A6_SUMMER_PILLAR
+    Sprite: HEROS_IN_ORB_2
+  - Mob: A6_FALL_PILLAR
+    Sprite: HEROS_IN_ORB_3
+  - Mob: A6_WINTER_PILLAR
+    Sprite: HEROS_IN_ORB_4
   - Mob: A6_FIRST_RAIN
     Sprite: SPIRIT_I_WATER_L
   - Mob: A6_CRUMB

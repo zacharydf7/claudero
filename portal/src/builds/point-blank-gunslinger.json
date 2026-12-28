@@ -409,7 +409,7 @@
      "monster": 31331,
      "map": "a3_dun02",
      "items": [63055],
-     "tip": "You want two now and two more at level 99, so get them while the dolls are near your level."
+     "tip": "You want two now and two more at level 99."
     },
     {
      "monster": 31228,
@@ -570,7 +570,7 @@
    "jobLevel": 50,
    "attack": 2561,
    "stats": {"agi": 60, "vit": 60, "dex": 113, "luk": 30},
-   "intro": "{skill:2561} takes over from {skill:516}. It looks the same but counts as a melee attack, so your ranged cards stop working: swap them for melee and element cards the day you change class. Those cards drop in Acts 1 and 2, up to twice as often while you're near the monsters' level, so farm them early: they're in the farming lists under Beginner and Intermediate. This stage covers levels 99 to about 120.",
+   "intro": "{skill:2561} takes over from {skill:516}. It looks the same but counts as a melee attack, so your ranged cards stop working: swap them for melee and element cards the day you change class. Those cards drop in Acts 1 and 2: they're in the farming lists under Beginner and Intermediate. This stage covers levels 99 to about 120.",
    "gear": [
     {
      "slot": "EQI_HAND_R",

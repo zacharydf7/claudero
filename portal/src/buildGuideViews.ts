@@ -1,6 +1,6 @@
 import { html, raw } from "hono/html";
 import { optionText, slotName } from "./accountViews.ts";
-import { type BuildGuide, type BuildPick, type BuildStage, delayCut, dropShare, type FarmRoute, linkReferences,
+import { type BuildGuide, type BuildPick, type BuildStage, delayCut, type FarmRoute, linkReferences,
   skillSteps, slotsToOpen, stageBuild, stageCaps, type StageKey, STAGES, statPoints, STYLES } from "./buildGuides.ts";
 import { BANDS, capsFor } from "./calc/benchmark.ts";
 import { withSelfBuffs } from "./calc/buffs.ts";
@@ -143,20 +143,17 @@ function gearTable(guide: BuildGuide, stage: BuildStage, data: BuildData) {
 /** How many kills a drop takes on average. */
 const expectedKills = (chance: number) => count(Math.max(1, Math.round(100 / chance)));
 
-function farmRow({ monster: id, map, items, tip }: FarmRoute, level: number, data: BuildData) {
+function farmRow({ monster: id, map, items, tip }: FarmRoute, data: BuildData) {
   const monster: DbMonster | undefined = data.database.monster.get(id);
   if (!monster) return html`<tr><td colspan="4">monster ${id} (gone)</td></tr>`;
   const amount = monster.maps.find(([place]) => place === map)?.[1];
-  const share = dropShare(level - monster.level);
   return html`<tr><td>${items.map((item, i) => html`${i ? ", " : ""}${name(item, data)}`)}</td>
     <td>${monsterLink(monster)}<div class="muted">Level ${monster.level}</div></td>
     <td>${mapLink(map, data)}<div class="muted">${amount} at a time</div></td>
     <td>${items.map((item) => {
       const chance = monster.drops.find(([drop]) => drop === item)?.[1];
-      const unique = monster.rolls.some(([drop, , scripted]) => drop === item && scripted);
       return html`<div>${chance === undefined ? "No longer drops"
-        : `${chance}%, about ${expectedKills(chance)} kills${share < 100 && !unique
-          ? `, or ${expectedKills(chance * share / 100)} at level ${level}` : ""}`}</div>`;
+        : `${chance}%, about ${expectedKills(chance)} kills`}</div>`;
     })}<div class="muted">${written(tip, data)}</div></td></tr>`;
 }
 
@@ -188,10 +185,8 @@ function stageSection(guide: BuildGuide, stage: BuildStage, data: BuildData) {
         <td>${upgrade ? written(upgrade, data) : "—"}${spike
           ? html` <span class="pill up">Power spike</span>` : ""}</td></tr>`))}
     ${stage.farming.length ? html`<h3>Farming</h3>
-    <p>Kills are averages before Item Find, map stars and hunting streaks, which bring them down. Except for uniques,
-      drop chances also fall the further a monster's level is from yours: to 90% of normal at 4 levels apart, and down to
-      half at 16 or more.</p>
-    ${table(["For", "Monster", "Where", "Chance"], stage.farming.map((route) => farmRow(route, stage.level, data)))}` : ""}`;
+    <p>Kills are averages before Item Find, map stars and hunting streaks, which bring them down.</p>
+    ${table(["For", "Monster", "Where", "Chance"], stage.farming.map((route) => farmRow(route, data)))}` : ""}`;
 }
 
 /** One build guide, with the gear, roadmap and farming of the stage asked for, or its first. */

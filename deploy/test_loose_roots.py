@@ -79,7 +79,7 @@ class LooseRootsTests(unittest.TestCase):
         grown = re.findall(r'"([^"]+)"', re.search(r'setarray \$@Grown\$, (.*?);', SCRIPT, re.S)[1])
         self.assertEqual(len(grown), len(numbers('$@GrownBit', SCRIPT)))
         there = places(HUB, SCRIPT + ''.join((NPC / f'{name}.txt').read_text(encoding='utf-8')
-                                             for name in ('standing_sea', 'tarry', 'splash', 'backwater')))
+                                             for name in ('standing_sea', 'tarry', 'splash', 'backwater', 'last_second')))
         self.assertEqual([name for name in grown if name not in there], [])
 
     def test_christmas_should_have_its_own_slot_when_given_the_unmades(self):

@@ -414,8 +414,13 @@ a6_back,20,150,0	script	#ticking	HIDDEN_WARP_NPC,3,4,{
 	end;
 
 OnTouch:
+	if (checkquest(90614) != -1) {
+		warp "a6_last", 120, 24;
+		end;
+	}
 	dispbottom "A door with a brass ring in it, and the brass is warm. Something behind it ticks. It ticks, and then " +
-		"it doesn't, and then it's the same tick again. (The rest of the Standstill isn't open yet.)", 0xCCCCCC;
+		"it doesn't, and then it's the same tick again. (Liv has had her ear on it. Ask her, once the quay's clear.)",
+		0xCCCCCC;
 	end;
 }
 
@@ -905,7 +910,7 @@ function	script	F_BackLiv	{
 			mes "[Liv]";
 			return;
 		}
-		callsub S_Go;
+		callfunc "F_QuayGo";
 	}
 	return;
 
@@ -950,9 +955,11 @@ S_Quay:
 	mes "[Liv]";
 	mes "It's easier when nobody's looking. ^777777She takes your hand, and she blinks, very hard.^000000";
 	next;
-	callsub S_Go;
+	callfunc "F_QuayGo";
+}
 
-S_Go:
+// F_QuayGo: takes the attached player to a quay of their own, and ends their dialog.
+function	script	F_QuayGo	{
 	.@id = $@QuayOf[getcharid(0)];
 	if (instance_live_info(ILI_MODE, .@id) != IM_NONE || instance_live_info(ILI_OWNER, .@id) != getcharid(0))
 		.@id = 0;
@@ -975,12 +982,19 @@ S_Go:
 // the dog runs until something stops it. deploy/test_backwater.py plays it: it takes $@QuayBest seconds at best.
 a6_quay,99,173,1	script	Liv#quay	4_F_KID2,{
 	mes "[Liv]";
+	if ('Safe == 5)
+		A6Quay = 1;
+	if ((A6Quay || checkquest(90614) == 1) && !checkweight(60006, 10, 60782, 2, 60024, 1, 60056, 1)) {	// F_ChairReward
+		mes "There's something for you, after. ^777777She tries to lift your bag, and can't.^000000 You haven't got " +
+			"any room! Put some of that away, and come back. ^0000FFThey'll stay where you put them.^000000";
+		close2;
+		warp "a6_tarry", 97, 172;
+		end;
+	}
+	if (checkquest(90614) == 1)
+		callfunc "F_LastSecond";	// last_second.txt
 	if (A6Quay)
 		callsub S_Done;
-	if ('Safe == 5) {
-		A6Quay = 1;
-		callsub S_Done;
-	}
 	mes "^0000FFEverybody past Mom.^000000 That's all of it. ^777777(You have ^0000FF" + 'Left + "^777777 of " +
 		$@QuaySeconds + " seconds left, and ^0000FF" + 'Safe + "^777777 of 5 are past the lamps.)^000000";
 	mes "One second, and they take one step the way they're looking. ^0000FFIf there's a crate, or my string, they " +

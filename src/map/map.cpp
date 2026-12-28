@@ -38,6 +38,7 @@
 #include "echo.hpp"
 #include "elemental.hpp"
 #include "keystone.hpp"
+#include "goback.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
 #include "instance.hpp"
@@ -4945,6 +4946,7 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 		case MF_STANDSTILL:
 		case MF_ECHO:
 		case MF_AGING:
+		case MF_GOBACK:
 			if (status) {
 				nullpo_retr(false, args);
 
@@ -5480,6 +5482,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_stopped();
 	do_init_echo();
 	do_init_age();
+	do_init_goback();
 	do_init_quest();
 	do_init_achievement();
 	do_init_battleground();

@@ -1,0 +1,737 @@
+//===== EvermoreRO Script ====================================
+//= The Last Second (#308), the Standstill's fifth map, levels 231 to 235: inside the clock that holds the second. Its
+//= dial is the way around, and its hands are the only way to the middle.
+//= - Things go back (the goback mapflag, src/map/goback.hpp): a Winder and a Mainspring go back to where they were
+//=   first hit, whole, unless somebody walks through what they left there. A player who'd be killed goes back, too.
+//= - The hours (F_LastKill): every twelfth Ticker a player kills strikes the hour, and stops what's around them, all
+//=   but the Ratchets, which nothing stops (F_StopAround, standstill.txt) and which only get faster. A Winder puts back
+//=   whatever's most hurt near it, and a Mainspring hits harder for as long as it's wound.
+//= - The Escapement, the boss (EscapementFight): it takes everybody back ten seconds, unless that season's pillar is
+//=   broken.
+//= - $TarrySeconds counts how often it has fallen. Each time, one second passes in Tarry, and the Slate in Selvage's
+//=   harbor has what Liv's mother has said so far (F_MotherSays).
+//= - The Clock (90614), the last part of One More Second, from Liv in Tarry (F_LastLiv). A6Last has a bit for each of
+//=   the three things to find (1, 2 and 4, whose clues the quest log keeps in 97086 to 97088) and 8 for the Escapement.
+//=   A6Liv is what Liv chose with the player, for good: 1 to light the lamps in Selvage, 2 to stand beside her mother
+//=   and write. A6Letters counts the letters that have come, or what she has told since.
+//= #UnmadeLegacy has 8388608 for the quest.
+//============================================================
+a6_last	mapflag	loadevent
+a6_last	mapflag	goback	60
+a6_last	mapflag	nobranch	// its MVP is in the middle of it
+
+//===== What lives here ======================================
+-	script	LastWork	-1,{
+OnInit:
+	$@LastLevel = 229;
+	$@Strikes = 12;
+	$@StrikeReach = 9;
+	$@StrikeStop = 4000;
+	$@Ratchet = 31899;
+	setarray $@Hour$[1], "I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII";
+	.Winder = 31900;
+	.Spring = 31901;
+	.Reach = 8;
+	.Every = 5;
+	.Wound = 10;
+	.Tightest = 200;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	if (!getmapusers("a6_last"))
+		end;
+	.@now = gettimetick(2);
+	.@n = getmapunits(BL_MOB, "a6_last", .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_MOBID] == .Spring)
+			callsub S_Wind, .@gids[.@i], .@mob[UMOB_TARGETID], .@mob[UMOB_GOBACK] == 3, .@now;
+		else if (.@mob[UMOB_MOBID] == .Winder && .@mob[UMOB_TARGETID] && !.@mob[UMOB_STOPPED] &&
+				(.@now + .@gids[.@i]) % .Every == 0)
+			callsub S_Back, .@gids[.@i], .@mob[UMOB_X], .@mob[UMOB_Y];
+	}
+	end;
+
+// S_Wind <Mainspring>, <its target>, <its image is gone>, <now>: it's wound a little tighter for every second it
+// fights, until it goes back, somebody walks through its image or it has nobody left (as when it's stopped). One that
+// has been away for longer than the timer takes is a new one.
+S_Wind:
+	.@name$ = ".Turns" + getarg(0);
+	.@turns = getd(.@name$);
+	.@over = getarg(3) - getd(".Seen" + getarg(0)) > 2 || (getarg(2) && !getd(".Gone" + getarg(0)));
+	setd ".Seen" + getarg(0), getarg(3);
+	setd ".Gone" + getarg(0), getarg(2);
+	if (!getarg(1) || .@over) {
+		if (.@turns) {
+			setd .@name$, 0;
+			sc_end SC_INCATKRATE, getarg(0);
+		}
+		return;
+	}
+	if (.@turns * .Wound >= .Tightest)
+		return;
+	setd .@name$, ++.@turns;
+	sc_start SC_INCATKRATE, INFINITE_TICK, .@turns * .Wound, 10000, SCSTART_NOAVOID, getarg(0);
+	if (.@turns * .Wound == .Tightest / 2)
+		unittalk getarg(0), "Mainspring : (It creaks.)";
+	if (.@turns * .Wound == .Tightest)
+		unittalk getarg(0), "Mainspring : (It can't be wound any tighter.)";
+	return;
+
+// S_Back <Winder>, <x>, <y>: whatever's most hurt around it, and has somewhere to go back to, goes back there.
+S_Back:
+	.@n = getareaunits(BL_MOB, "a6_last", getarg(1) - .Reach, getarg(2) - .Reach, getarg(1) + .Reach,
+		getarg(2) + .Reach, .@near);
+	.@least = 80;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@near[.@i] == getarg(0))
+			continue;
+		getunitdata .@near[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_GOBACK] != 1)
+			continue;
+		.@left = .@mob[UMOB_HP] / (.@mob[UMOB_MAXHP] / 100 + 1);
+		if (.@left < .@least) {
+			.@least = .@left;
+			.@worst = .@near[.@i];
+		}
+	}
+	if (!.@worst)
+		return;
+	unittalk getarg(0), "Winder : (Click, click, click.)";
+	unitgoback .@worst;
+	return;
+}
+
+// F_LastKill <monster>, <account IDs of everybody it counts for>, <how many> (F_StillKill, standstill.txt): the
+// attached player's Tickers count up to the hour, and it strikes. When it's the Escapement, one second passes in Tarry.
+function	script	F_LastKill	{
+	if (getarg(0) == 31902)
+		callfunc "F_LastFall", getarg(1), getarg(2);
+	if (getarg(0) != 31898)
+		return;
+	@hour = @hour % $@Strikes + 1;
+	showscript $@Hour$[@hour], getcharid(3), SELF;
+	if (@hour < $@Strikes)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	specialeffect2 EF_ANGELUS;
+	soundeffectall "effect\\ef_angelus.wav", 0, .@m$, .@x - 14, .@y - 14, .@x + 14, .@y + 14;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - $@StrikeReach, .@y - $@StrikeReach, .@x + $@StrikeReach,
+		.@y + $@StrikeReach, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] != $@Ratchet)
+			continue;
+		sc_start SC_INCREASEAGI, $@StrikeStop, 10, 10000, SCSTART_NOAVOID, .@gids[.@i];
+		sc_start SC_ASPDPOTION2, $@StrikeStop, 0, 10000, SCSTART_NOAVOID, .@gids[.@i];
+	}
+	callfunc "F_StopAround", .@m$, .@x, .@y, $@StrikeReach, $@StrikeStop;
+	return;
+}
+
+//===== The Escapement =======================================
+// What lets a second go, and then the next one, and hasn't for a while. It fights in the middle of the dial.
+// - The second hand: every .Step seconds it's on to the next of twelve hours, and hits whoever stands there. Three
+//   marks show where it goes next. Below half of the Escapement's HP a second one goes around across from it.
+// - The hour: once the hand has been all the way around, the bell hits everybody near the middle or everybody near the
+//   edge, by turns.
+// - Going back: no hit takes it below 75, 50 and 25% before it has tried to take the room back .Back seconds, its own
+//   HP and everybody else's with it. It can't once that season's pillar is broken, and a pillar it has used takes
+//   .Cracked percent from then on.
+// - The last pile: at the last of .Half it stops for .Freeze ms, and for .Winter if that pillar is broken.
+-	script	EscapementFight	-1,{
+OnInit:
+	.Map$ = "a6_last";
+	.Mob = 31902;
+	.X = 120;
+	.Y = 121;
+	.Range = 32;
+	setarray .Half, 75, 50, 25, 10;
+	setarray .Season$, "Spring", "Summer", "Fall", "Winter";
+	setarray .PillarX, 138, 138, 102, 102;
+	setarray .PillarY, 139, 103, 103, 139;
+	.Pillar = 31903;
+	.Cracked = 250;
+	.Back = 10;
+	.Freeze = 6000;
+	.Winter = 12000;
+	.Last = 3;
+	// The twelve hours, clockwise from twelve: ten times how far east and north of the middle each lies for a step out
+	setarray .Dx, 0, 5, 9, 10, 9, 5, 0, -5, -9, -10, -9, -5;
+	setarray .Dy, 10, 9, 5, 0, -5, -9, -10, -9, -5, 0, 5, 9;
+	setarray .Out, 9, 17, 25;
+	.Step = 2;
+	.HandHurt = 30;
+	.Bell = 13;
+	.BellHurt = 45;
+	.IdleFor = 60;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X, .Y) > .Range)
+		unitslide .Boss, .X, .Y;
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.@near) {
+		if (.At && ++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			unitslide .Boss, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (!.At) {
+		callsub S_Begin;
+		return;
+	}
+	if (.Frozen) {
+		if (.@mob[UMOB_STOPPED])
+			return;
+		.Frozen = 0;
+		mapannounce .Map$, "The Escapement goes on. All of that lands at once!", bc_map, 0xFFD24D;
+	}
+	for (.@i = .Back; .@i > 0; .@i--)
+		.Past[.@i] = .Past[.@i - 1];
+	.Past[0] = .@mob[UMOB_HP];
+	if (.Season <= .Last && .@mob[UMOB_HP] <= .Mark) {
+		callsub S_Season;
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID])
+		unitattack .Boss, .@near;
+	callsub S_Hand, .@mob[UMOB_HP] < .@mob[UMOB_MAXHP] / 2;
+	return;
+
+// S_Begin: it has seen somebody. The four pillars come up.
+S_Begin:
+	.At = gettimetick(2);
+	getunitdata .Boss, .@mob;
+	for (.@k = 0; .@k <= .Back; .@k++)
+		.Past[.@k] = .@mob[UMOB_HP];
+	for (.@k = 0; .@k < 4; .@k++) {
+		monster .Map$, .PillarX[.@k], .PillarY[.@k], .Season$[.@k], .Pillar + .@k, 1;
+		.Up[.@k] = $@mobid[0];
+	}
+	callsub S_Mark;
+	mapannounce .Map$, "The Escapement lets go of the wheel, and it has seen you. Break its four pillars, one for each " +
+		"season, or it takes back what you do to it.", bc_map, 0xFFE070;
+	return;
+
+// S_Mark: no hit takes it past the next season.
+S_Mark:
+	getunitdata .Boss, .@mob;
+	.Mark = .Season > .Last ? 0 : .@mob[UMOB_MAXHP] / 100 * .Half[.Season];
+	setunitdata .Boss, UMOB_HPMARK, .Mark;
+	return;
+
+// S_Season: it's down to where the season turns.
+S_Season:
+	.@season = .Season;
+	.@standing = callfunc("F_Alive", .Up[.@season]);
+	if (.@season == .Last) {
+		.Season++;
+		callsub S_Mark;
+		.Frozen = 1;
+		sc_end SC_GOING, .Boss;
+		sc_start SC_STOPPED, .@standing ? .Freeze : .Winter, 0, 10000, SCSTART_NOAVOID, .Boss;
+		mapannounce .Map$, "The Escapement has stopped" + (.@standing ? "" : ", and there's no winter left to wake it") +
+			"! Hit it with everything, for " + (.@standing ? .Freeze : .Winter) / 1000 + " seconds.", bc_map, 0x99CCFF;
+		return;
+	}
+	if (!.@standing) {
+		.Season++;
+		callsub S_Mark;
+		mapannounce .Map$, "It reaches for " + .Season$[.@season] + ", and there isn't one. It can't go back.", bc_map,
+			0xFFD24D;
+		return;
+	}
+	mapannounce .Map$, "The Escapement takes back " + .Back + " seconds! Break " + .Season$[.@season] + ", in the " +
+		(.@season % 3 ? "south" : "north") + (.@season < 2 ? "east" : "west") + ". There's a crack in it now.", bc_map,
+		0xFF6666;
+	setunitdata .Up[.@season], UMOB_DAMAGETAKEN, .Cracked;
+	setunitdata .Boss, UMOB_HP, .Past[.Back];
+	for (.@k = 0; .@k < .Back; .@k++)
+		.Past[.@k] = .Past[.Back];
+	getunitdata .Boss, .@mob;
+	movenpc "#esc6", .@mob[UMOB_X], .@mob[UMOB_Y];
+	specialeffect EF_TELEPORTATION2, AREA, "#esc6";
+	.@n = getareaunits(BL_PC, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		goback .Back, .@aids[.@i];
+	return;
+
+// S_Hand <below half>: the hand hits the hour it showed, and shows the next one.
+S_Hand:
+	if (++.Beat < .Step)
+		return;
+	.Beat = 0;
+	.@hands = .Shown;
+	if (.@hands)
+		callsub S_Strike, .Hour, .@hands;
+	.Hour = (.Hour + 1) % 12;
+	if (.Shown && !.Hour) {
+		.Inside = !.Inside;
+		mapannounce .Map$, "It's about to strike. " + (.Inside ? "Get away from the middle!" : "Get to the middle!"), bc_map,
+			0xFFB366;
+		.Ring = 2;
+	} else if (.Ring) {
+		if (!--.Ring)
+			callsub S_Bell;
+	}
+	.Shown = 1 + getarg(0);
+	for (.@k = 0; .@k < 3 * .Shown; .@k++) {
+		.@h = (.Hour + .@k / 3 * 6) % 12;
+		movenpc "#esc" + .@k, .X + .Dx[.@h] * .Out[.@k % 3] / 10, .Y + .Dy[.@h] * .Out[.@k % 3] / 10;
+		specialeffect EF_LOCKON, AREA, "#esc" + .@k;
+	}
+	return;
+
+// S_Strike <hour>, <hands>: whoever stands in that hour, or across from it if there are two.
+S_Strike:
+	.@n = getareaunits(BL_PC, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		.@h = callsub(S_HourAt, .@x - .X, .@y - .Y);
+		if (.@h == getarg(0) || (getarg(1) > 1 && .@h == (getarg(0) + 6) % 12))
+			callfunc "F_Struck", .@aids[.@i], .HandHurt,
+				"The second hand comes past. Don't stand in the hour that's marked.";
+	}
+	for (.@k = 0; .@k < 3 * getarg(1); .@k++)
+		specialeffect EF_EARTHSPIKE, AREA, "#esc" + .@k;
+	return;
+
+// S_HourAt <east>, <north>: which hour a place that far from the middle is in, or -1 right in the middle.
+S_HourAt:
+	if (distance(0, 0, getarg(0), getarg(1)) < 3)
+		return -1;
+	.@most = -10000;
+	for (.@h = 0; .@h < 12; .@h++) {
+		.@along = getarg(0) * .Dx[.@h] + getarg(1) * .Dy[.@h];
+		if (.@along > .@most) {
+			.@most = .@along;
+			.@at = .@h;
+		}
+	}
+	return .@at;
+
+// S_Bell: everybody inside, or everybody outside.
+S_Bell:
+	soundeffectall "effect\\ef_angelus.wav", 0, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range;
+	.@n = getareaunits(BL_PC, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		if (distance(.@x, .@y, .X, .Y) <= .Bell == .Inside)
+			callfunc "F_Struck", .@aids[.@i], .BellHurt, "It strikes. The warning comes 4 seconds ahead, and says " +
+				"which way to go.";
+	}
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come.
+S_Rested:
+	.At = .Idle = .Beat = .Hour = .Shown = .Inside = .Ring = .Frozen = .Season = .Mark = 0;
+	for (.@k = 0; .@k < 4; .@k++) {
+		if (.Up[.@k] && unitexists(.Up[.@k]))
+			removemonster .Up[.@k];
+		.Up[.@k] = 0;
+	}
+	if (.Boss)
+		setunitdata .Boss, UMOB_HPMARK, 0;
+	return;
+}
+
+// The hour marks, and where the Escapement was when it went back.
+-	script	#escmark	HIDDEN_NPC,{
+	end;
+}
+a6_last,1,1,0	duplicate(#escmark)	#esc0	HIDDEN_NPC
+a6_last,1,1,0	duplicate(#escmark)	#esc1	HIDDEN_NPC
+a6_last,1,1,0	duplicate(#escmark)	#esc2	HIDDEN_NPC
+a6_last,1,1,0	duplicate(#escmark)	#esc3	HIDDEN_NPC
+a6_last,1,1,0	duplicate(#escmark)	#esc4	HIDDEN_NPC
+a6_last,1,1,0	duplicate(#escmark)	#esc5	HIDDEN_NPC
+a6_last,1,1,0	duplicate(#escmark)	#esc6	HIDDEN_NPC
+
+// F_LastFall <account IDs>, <how many> (F_LastKill): the Escapement is down, and one second passes in Tarry.
+function	script	F_LastFall	{
+	$TarrySeconds++;
+	announce "Somewhere far down a clock says tick. One second has passed in Tarry: that makes " + $TarrySeconds + ".",
+		bc_all, 0x99CCFF;
+	for (.@i = 0; .@i < getarg(1); .@i++) {
+		attachrid getelementofarray(getarg(0), .@i);
+		if (checkquest(90614) != 1 || (A6Last & 7) != 7 || A6Last & 8)
+			continue;
+		A6Last |= 8;
+		dispbottom "The Clock: a pencil falls out of the wheel, and rolls, and goes over the edge. Tell Liv.", 0xFFE070;
+		callfunc "F_LastMarks";
+		questinfo_refresh;
+	}
+	return;
+}
+
+// F_MotherSays <seconds>: what Liv's mother has said once that many of them have passed, or "" before the first.
+function	script	F_MotherSays	{
+	setarray .@word$, "Look!", "Up there, over", "the mill! Do you", "see it? Your", "father and I saw", "one just like it",
+		"the night you were", "born. Quick, make", "a wish! No, don't", "tell me. Is it a", "good one? Good.", "Now hold on to",
+		"my hand.";
+	.@n = getarraysize(.@word$);
+	for (.@i = 0; .@i < .@n && .@i < getarg(0); .@i++)
+		.@said$ += (.@i ? " " : "") + .@word$[.@i];
+	return .@said$;
+}
+
+//===== The Clock ============================================
+// F_LastMarks: what The Clock is waiting for, on the attached player's minimap: the three things to find, and then the
+// middle of the dial.
+function	script	F_LastMarks	{
+	.@on = checkquest(90614) == 1;
+	callfunc "F_SpotMarks", "#ltspot", 3, .@on ? ~A6Last & 7 : 0, 121, 0xFFCC44;
+	viewpoint .@on && (A6Last & 15) == 7 ? 1 : 2, 120, 121, 124, 0x66CCFF;
+	return;
+}
+
+// F_LastFound <bit>, <clue>: one more of the three things, kept in the quest log.
+function	script	F_LastFound	{
+	if (checkquest(90614) != 1 || A6Last & getarg(0))
+		return;
+	A6Last |= getarg(0);
+	callfunc "F_ClueNotes", getarg(1), true;
+	callfunc "F_LastMarks";
+	.@n = callfunc("F_BitCount", A6Last & 7);
+	dispbottom "The Clock: " + .@n + " of 3 found." + (.@n == 3 ? " The Escapement's in the middle. The hands are the " +
+		"way in, from twelve." : ""), 0xFFE070;
+	return;
+}
+
+-	script	LastMarks	-1,{
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_last")
+		callfunc "F_LastMarks";
+	end;
+}
+
+a6_last,122,228,4	script	Stepladder::#ltspot0	4_CRACK,{
+	mes "^777777A stepladder, with the feet of it on twelve. Two pots of paint are standing next to it, and they're both " +
+		"blue. One's nearly black, and the other's only that dark at the edges.^000000";
+	next;
+	mes "^777777You go up a rung. From here you can see the roofs of Tarry, very small, and the sky over them. A part of it " +
+		"is still wet. ^0000FFSomebody was painting the night, and he had gotten as far as the star.^777777 There's a " +
+		"thumbprint where it comes out.^000000";
+	callfunc "F_LastFound", 1, 97086;
+	close;
+}
+
+a6_last,172,212,4	script	Ruled Page::#ltspot1	4_EP18_PAPERS,{
+	mes "^777777One o'clock. The floor's paper from here on. It has lines on it, for writing, and somebody has sketched " +
+		"Tarry's market in pencil: three stalls, and nobody at them.^000000";
+	next;
+	mes "^777777In the corner it says ^0000FFTARRY. DRAFT 1. PAGE 2.^777777 Under that is one line, and it has been rubbed " +
+		"out so many times that the paper has gone thin.^000000";
+	mes "\"The wave comes up as far as\"";
+	next;
+	mes "^777777That's all. You look on past two o'clock and three, as far as five. It's the same page, all the way " +
+		"around. ^0000FFHe didn't know what came next.^000000";
+	callfunc "F_LastFound", 2, 97087;
+	close;
+}
+
+a6_last,120,62,4	script	Stuck Wheel::#ltspot2	4_CRACK,{
+	mes "^777777You lie down on the edge and look under it. That's the big wheel, the one that everything else hangs on. " +
+		"It isn't broken. It isn't even dusty.^000000";
+	next;
+	if (checkquest(90614) == 2) {
+		mes "^777777It has moved on by one tooth for every second. Somebody has left bits of wood shavings on it.^000000";
+		close;
+	}
+	mes "^777777There's a pencil stuck in it. It has been chewed at one end. ^0000FFHe didn't wreck the clock. He put his " +
+		"pencil in it, the way you'd put a finger in a book.^000000";
+	next;
+	mes "^777777You can nearly reach it. Something big in the middle of the dial leans over, and looks at your " +
+		"hand.^000000";
+	callfunc "F_LastFound", 4, 97088;
+	close;
+}
+
+// F_LastLiv: The Clock, from Liv in Tarry, once the quay's clear.
+function	script	F_LastLiv	{
+	if (checkquest(90613) != 2 || checkquest(90614) == 2)
+		return;
+	if (checkquest(90614) == -1) {
+		if (BaseLevel < $@LastLevel) {
+			mes "The last door in the cistern isn't shut anymore! I put my ear on it. ^0000FFIt's all wheels in " +
+				"there.^000000 ^777777She looks up at you, and holds her hand flat over her head, and then as high as she " +
+				"can get it.^000000 You have to be this tall. ^777777(She means level " + $@LastLevel + ".)^000000";
+			next;
+			mes "[Liv]";
+			return;
+		}
+		mes "It hasn't gone on. ^777777She's sitting on the edge of the quay, and the pole's lying next to her.^000000 " +
+			"I waited. I was standing right there. I even had my shoes tied.";
+		mes "So something's holding it.";
+		next;
+		mes "[Liv]";
+		mes "You know the last door? In the cistern, in the west, with all the clocks? ^0000FFIt's open.^000000 There's a " +
+			"floor in there with numbers on it, and it's as big as Tarry. I got as far as six o'clock.";
+		mes "Then something in the middle turned around. ^777777She pulls her sleeves down over her hands.^000000 I'm not " +
+			"scared of the dark. I do the lamps.";
+		mes "^777777(" + callfunc("F_PowerLine", 231, 235) + ")^000000";
+		next;
+		if (select("I'll go and look:Not now") == 2) {
+			mes "[Liv]";
+			return;
+		}
+		setquest 90614;
+		A6Last = 0;
+		for (.@id = 97086; .@id < 97089; .@id++)
+			callfunc "F_ClueNotes", .@id, false;
+		questinfo_refresh;
+		mes "[Liv]";
+		mes "Find out what's holding it. ^0000FFAnd who.^000000 And then make it let go. Please.";
+		close;
+	}
+	if (!(A6Last & 8)) {
+		if ((A6Last & 7) == 7)
+			mes "A pencil? ^777777She takes yours, and looks at both ends of it.^000000 And that thing in the middle won't " +
+				"let you get it out. ^0000FFThen it has to go first.^000000";
+		else
+			mes "Down in the cistern, the door in the west, with the clocks. ^0000FFLook at twelve, and at one, and " +
+				"underneath at six.^000000 That's where I'd look. That's where I'd put something.";
+		next;
+		mes "[Liv]";
+		return;
+	}
+	if (!A6Liv)
+		callsub S_Choose;
+	mes "I've got my shoes tied. ^0000FFAre you ready?^000000";
+	next;
+	if (select("Let it go on:Not yet") == 2) {
+		mes "[Liv]";
+		return;
+	}
+	callfunc "F_QuayGo";
+	end;
+
+S_Choose:
+	mes "He had a pencil in it? ^777777She turns that over for a while.^000000 Like when you don't want to lose your page.";
+	next;
+	select "He didn't know how to write what came next";
+	mes "[Liv]";
+	mes "The wave. ^777777She looks down the quay. The dog's asleep on somebody's foot, up past the lamps.^000000 He " +
+		"couldn't think what to do about the wave. ^0000FFSo he said \"not yet\", and went to look for somebody who " +
+		"could.^000000";
+	mes "He could have ^0000FFasked.^000000";
+	next;
+	mes "[Liv]";
+	mes "I've been thinking about after. It'll only do one, won't it? One second, and then the wheel's stuck again, until " +
+		"somebody goes and hits it.";
+	mes "I could go with you. There's nobody to do the lamps on that pier, I can see it from here. ^0000FFOr I could stand " +
+		"next to Mom, and get it when she does.^000000 I'd write! I'm good at letters.";
+	next;
+	mes "[Liv]";
+	mes "What would you do? ^777777(This is for good. You get the same either way.)^000000";
+	next;
+	.@pick = select("Come and do the lamps in Selvage:Stand next to your mother:I have to think about it");
+	mes "[Liv]";
+	if (.@pick == 3) {
+		mes "Me too.";
+		close;
+	}
+	A6Liv = .@pick;
+	if (A6Liv == 1)
+		mes "All of them? ^777777She's looking past you, counting.^000000 And every time it goes on, I'll come back and hear " +
+			"what she says. ^0000FFI'll be the only one who hears all of it.^000000";
+	else
+		mes "Yes. ^777777She says it very quickly, as if you might say something else.^000000 ^0000FFI want to be there when " +
+			"she gets to the end of it.^000000";
+	next;
+	mes "[Liv]";
+	return;
+}
+
+// F_LastSecond (Liv#quay, backwater.txt): the second goes on, on the attached player's own quay, and The Clock ends.
+function	script	F_LastSecond	{
+	for (.@k = 0; .@k < 5; .@k++)
+		'X[.@k] = 7;
+	callfunc "F_QuayStand", false;
+	mes "Everybody's past Mom. I looked twice.";
+	mes "You count. ^777777She has gotten hold of your sleeve.^000000 I always go too fast.";
+	next;
+	select "Three. Two. One";
+	soundeffect "clock_stand.wav", 0;
+	mes "^777777Somewhere under the cistern, something goes ^0000FFtick.^000000";
+	next;
+	specialeffect2 EF_LEVEL99_150;
+	mes "^777777The star comes out from behind the mill. It's much bigger than it was a moment ago. It goes over the roofs, " +
+		"and over the painter, and every face in Tarry turns gold, and turns with it.^000000";
+	mes "^777777Up on the square, the clock starts to strike twelve.^000000";
+	next;
+	mes "[Liv's Mother]";
+	mes "Look!";
+	next;
+	mes "[Liv]";
+	mes "Look. ^777777She doesn't let go of your sleeve.^000000 She says ^0000FFlook.^000000";
+	next;
+	mes "^777777And then the wave comes. It stands up over the harbor, all of it, and it lies down. It comes up the quay, " +
+		"past the crates, and past where the eel seller was standing. It gets as far as the last lamp.^000000";
+	mes "^777777It puts some foam on the toes of a woman's shoes, and on two small ones with a double knot in them. And " +
+		"then it's tired, and it goes home.^000000";
+	if (checkquest(99011) == 2)
+		mes "^777777Next to the shoes there's a flowerpot that's too big for its flower. ^0000FFIt opens.^000000";
+	next;
+	mes "[Liv]";
+	mes "It's after twelve. ^777777She's counting on her fingers.^000000 It's ^0000FFtomorrow.^000000 It's TOMORROW!";
+	next;
+	if (A6Liv == 1) {
+		mes "^777777And it's quiet again. Her mother's pointing at a star that has gone on a bit. Liv takes one of her " +
+			"fingers, and holds it, and lets go of it.^000000";
+		mes "[Liv]";
+		mes "I'll be back for the next bit. ^777777She picks up the pole.^000000 How many lamps did you say?";
+	} else {
+		mes "^777777She runs. She gets there with half of the second to spare, and takes her mother's hand, and looks " +
+			"up.^000000";
+		mes "^777777And it's quiet again. She has stopped with her mouth open. She's laughing. The pole's leaning on the last " +
+			"lamp, and there's a note on it: ^0000FFFOR WHOEVER DOES THE LAMPS. HERE'S SOMETHING FOR THE WAY. LIV. " +
+			"SEVEN.^000000";
+	}
+	next;
+	if (!callfunc("F_ChairReward", A6Liv == 1 ? "Liv" : "Liv's note", 60782))
+		close;
+	completequest 90614;
+	A6Since = $TarrySeconds;
+	A6Letters = 0;
+	for (.@id = 97086; .@id < 97089; .@id++)
+		callfunc "F_ClueNotes", .@id, false;
+	callfunc "F_AreaLegacy", "#UnmadeLegacy", 8388608, 500, "One More Second";
+	questinfo_refresh;
+	mes "^777777The man with the ladder left the next page blank. You look at it for a while, on the way out. ^0000FFIt has " +
+		"one line on it now.^000000";
+	mes "\"The wave comes up as far as her shoes.\"";
+	close2;
+	warp "a6_tarry", 97, 172;
+	end;
+}
+
+//===== After the second =====================================
+// F_LivStands: which Liv the attached player sees, on Selvage's pier or in Tarry (OnPCLoadMapEvent in act6.txt and
+// tarry.txt): the one they've always talked to, or the one where they decided she'd be. All three are Liv#a6.
+function	script	F_LivStands	{
+	if (checkquest(90614) != 2)
+		return;
+	if (strcharinfo(3) == "a6_tarry") {
+		cloakonnpcself "Liv#a6";
+		if (A6Liv == 2)
+			cloakoffnpcself "Liv#a6b";
+	} else
+		cloakoffnpcself A6Liv == 1 ? "Liv#gr" : "Letters#gr";
+	return;
+}
+
+// F_LivTells: what Liv has to say since the second went on, one thing for every second that has passed in Tarry since.
+// Returns the text, or "" if there's nothing new.
+function	script	F_LivTells	{
+	setarray .@text$, "It went on again! I was right there. Mom squeezes when she talks. And there's more! I'm going " +
+			"to write it on the slate, on the pier.",
+		"The painter has nearly got it. He's leaning. I think he'll be all right, there are barrels.",
+		"The wave has gone all the way home, and it left us a fish. It's looking at the cooper. He's looking at it.",
+		"I'm not allowed to say what I wished. Mom asked if it's a good one. It's a good one.",
+		"I worked it out. If somebody goes and hits that thing twelve times a day, I'll be eight in seven thousand years. " +
+			"That's all right. I've only just started being seven.";
+	if (A6Letters >= getarraysize(.@text$) || $TarrySeconds - A6Since <= A6Letters)
+		return "";
+	A6Letters++;
+	return .@text$[A6Letters - 1];
+}
+
+// F_LivNow (Liv#a6 and its two copies, tarry.txt): what she says once the second has gone on, before the usual.
+function	script	F_LivNow	{
+	if (checkquest(90614) != 2)
+		return;
+	.@new$ = callfunc("F_LivTells");
+	if (A6Liv == 2)
+		mes "^777777She has one hand in her mother's. She lets go of it, one finger at a time, and steps out of line.^000000";
+	if (.@new$ != "")
+		mes .@new$;
+	else if (A6Liv == 1)
+		mes "They're all lit. ^777777She's sitting on the end of the pier, with her feet over it.^000000 They burn " +
+			"all the way down here! ^0000FFAnd then it's a different day.^000000";
+	else
+		mes "Did it go on? ^777777She looks up at the star, to see how far it has gotten.^000000 Not yet. I'll know.";
+	next;
+	mes "[Liv]";
+	return;
+}
+
+// The other two places where Liv can be (F_LivStands).
+a6_tarry,102,173,4	duplicate(Liv#a6)	Liv#a6b	4_F_KID2
+a6_camp,149,91,4	duplicate(Liv#a6)	Liv#gr	4_F_KID2
+
+// What Liv writes, for those she writes to. It's in Liv's place on the pier.
+a6_camp,149,91,4	script	Letters#gr	4_WOODBOX,{
+	.@new$ = callfunc("F_LivTells");
+	mes "^777777A box with a lid, for whatever comes through the Barrel. ^000000" + (.@new$ != "" ?
+		"^777777There's a letter with your name on it.^000000" :
+		"^777777Nothing today. (Liv writes when a second has passed in Tarry, five letters in all.)^000000");
+	if (.@new$ == "")
+		close;
+	next;
+	mes "[A letter]";
+	mes "^0000FFDEAR YOU.^000000";
+	mes .@new$;
+	mes "^0000FFLIV. SEVEN.^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+// Everybody's: how many times the Escapement has fallen.
+a6_camp,127,91,4	script	Slate#gr	4_BOARD3,{
+	.@said$ = callfunc("F_MotherSays", $TarrySeconds);
+	mes "^777777A slate on a stand, with a piece of chalk on a string.^000000";
+	mes "SECONDS THAT HAVE PASSED IN TARRY: ^0000FF" + $TarrySeconds + "^000000";
+	if (.@said$ == "")
+		close;
+	mes "^777777Under that, in letters that lean over backward:^000000";
+	mes "WHAT THE LADY WHO POINTS HAS SAID SO FAR: ^0000FF\"" + .@said$ + "\"^000000";
+	close;
+}
+
+// F_LastEmbla: what Embla (loose_roots.txt) has to say about the pages, once.
+function	script	F_LastEmbla	{
+	if (checkquest(90614) != 2 || A6Last & 16)
+		return;
+	A6Last |= 16;
+	mes "Page two? ^777777She has turned her own map around, and she's looking at the corner of it. DRAFT 1, it says. It has " +
+		"always said that.^000000 I thought that was me. I number everything.";
+	mes "It isn't my \"1\".";
+	next;
+	mes "[Embla]";
+	mes "So he drew it. All of it, as far as it goes. And then he got to a page he couldn't do, and he put his pencil in it " +
+		"and went out. ^777777She puts hers down, very carefully, a long way from the edge.^000000";
+	mes "^0000FFSomewhere there's a desk with nobody at it.^000000";
+	next;
+	mes "[Embla]";
+	return;
+}

@@ -1081,6 +1081,11 @@ to the next, so a new player always knows where to go and never has to look up a
   bigger or smaller, and pays by it, so it works on any map. SC_CAMP_CHEESE does it to what a player is the first to
   hit, but not to elites or what a script gave its own stats (Waystones). The cells are in backwater_pools.txt, from the
   drawing of the map.
+- The Last Second (#308, last_second.txt): inside the clock. The goback mapflag (goback.cpp) keeps everybody's last 12
+  seconds. A monster with GoesBack in mob_db.yml leaves an image where it's first hurt and goes back to it, whole, at a
+  third of its HP, unless a player walks through the image. A hit that would kill a player puts them back 5 seconds
+  instead, once in as many seconds as the flag says, and SC_CAMP_SECONDS does that once on any map. The scripts have
+  goback and unitgoback. $TarrySeconds counts how often the boss has fallen: that's how far time has gone in Tarry.
 - The camps, every field and dungeon floor from Act 1 to the Standstill and Gloamhaven Manor are maps of our own, and
   so are the five act instances and the Waystone maps and Labyrinth floors that copy an area. The other act maps, the
   Memory Rifts and the other instances are clones of official maps with their own names, monsters and NPCs, so official
@@ -2297,7 +2302,7 @@ in depth; a few starting points:
   Bestiary Keeper in each camp. Each monster is discovered at 1 kill (name, level, race, element, maps) and studied at
   25 (stats, the HIT and FLEE it takes, drops over 1%, +10% to its own drops). Mastery I to IV at 100, 250, 500 and
   1,000 kills show every drop and give +20% to +50% to its own drops, +2% to +5% damage to it, -2% to -5% damage from
-  it, +3% to +10% experience from it, and 1, 1, 2 and 4 Marks. Bosses and rare spawns reach the six tiers at 1, 3, 10,
+  it, +3% to +10% experience from it, and 1, 1, 2 and 2 Marks. Bosses and rare spawns reach the six tiers at 1, 3, 10,
   25, 50 and 100 kills. Each tier replaces the one before, and the map server applies them (pc_bestiary_bonus). Kills
   count for the whole party on the map. A monster counts as mastered from Mastery I. Milestones pay Marks (50, 100 and
   250 discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all monsters. An act

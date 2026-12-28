@@ -61,3 +61,27 @@ Body:
         Rate: 4
       - Difference: -31
         Rate: 2
+  # A monster's own drops, cards included, come as often at any level. Only the rare loot of npc/custom/loot.txt falls
+  # off (F_OverLevel). Each difference renewal lists is listed here too.
+  - Type: Drop
+    LevelDifferences:
+      - Difference: 16
+        Rate: 100
+      - Difference: 13
+        Rate: 100
+      - Difference: 10
+        Rate: 100
+      - Difference: 7
+        Rate: 100
+      - Difference: 4
+        Rate: 100
+      - Difference: -4
+        Rate: 100
+      - Difference: -7
+        Rate: 100
+      - Difference: -10
+        Rate: 100
+      - Difference: -13
+        Rate: 100
+      - Difference: -16
+        Rate: 100

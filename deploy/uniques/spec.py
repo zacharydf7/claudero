@@ -623,14 +623,15 @@ for (.@i = 0; .@i < .@n; .@i++)
     Unique(61501, "Forager's Harness", 2550, 30, ['AM_CALLHOMUN'],
            'Straps, pouches and a little bell, sized for something not quite an animal.', [
         ('Weight limit +500', 'bonus bAddMaxWeight,5000;'),
-        ('Your homunculus forages: every 2 seconds it picks up the monster drops within 3 cells of it that you\'re '
-         'allowed to loot. Turning area loot off with @arealoot stops it too', None),
+        ('Your homunculus forages: it picks up the drops from your kills and its own right away, and every 2 seconds any '
+         'other drops within 3 cells of it. It only takes what you\'re allowed to loot, and turning area loot off with '
+         '@arealoot stops it too', None),
         ('Outside towns, when your bag is 80% full by weight, your homunculus takes a load to storage following your '
          'Quick Stash rules, at most once a minute. It leaves chest keys, and supplies and Restock items no locker '
          'takes', None),
         ('Your homunculus gets hungry half as fast and never starves', None),
         ("Your homunculus's loyalty gains are doubled", None),
-    ], [(5, 7, 14), (9, 7, 14), (22, 15, 30)], jobs='alchemist',
+    ], [(5, 7, 14), (9, 7, 14), (22, 15, 30)], jobs='alchemist', kill='homforage 3, .@x, .@y;',
         labels='''// Forager's Harness: every 2 seconds the wearer's homunculus picks up loot near it and, when the bag gets heavy
 // outside towns, takes it to storage. Its hunger falls half as fast and never to starving, and its loyalty gains
 // count twice.
@@ -677,7 +678,7 @@ OnForage:
     Unique(61502, "Bondkeeper's Locket", 2714, 45, ['AM_CALLHOMUN'], 'Two portraits inside: you, and what you made.', [
         ('INT +3, VIT +3', 'bonus bInt,3; bonus bVit,3;'),
         ('SP recovery +10%', 'bonus bSPrecovRate,10;'),
-        ("Bond: while your homunculus is within 9 cells of you, it gets ATK and MATK +15% and DEF +10% (+25% and "
+        ("Bond: while your homunculus is within 14 cells of you, it gets ATK and MATK +15% and DEF +10% (+25% and "
          "+15% once it's Loyal)", None),
         ('Lif casts Healing Hands on you when your HP falls below 40%, at most once every 10 seconds', None),
         ("Amistr keeps Bulwark up on itself and you, at no SP cost, and doubles the Bond's DEF bonus", None),
@@ -688,8 +689,8 @@ OnForage:
         ("Kills have a 10% chance to restore 25% of your homunculus's HP and SP", None),
     ], [(6, 9, 18), (5, 9, 18), (2, 100, 200)], jobs='alchemist',
         kill='if (rand(100) < 10)\n\thomheal 25, 25;',
-        labels='''// Bondkeeper's Locket: every 2 seconds, the wearer's living homunculus within 9 cells gets the Bond and its kind's
-// signature.
+        labels='''// Bondkeeper's Locket: every 2 seconds, the wearer's living homunculus gets the Bond and its
+// kind's signature. It goes up to 14 cells away by itself (client-patch/AI/AI.lua).
 OnBond:
 	@bond = 0;
 	if (!isequipped(61502))
@@ -702,7 +703,7 @@ OnBond:
 	.@gid = gethominfo(7);
 	getunitdata .@gid, .@unit;
 	getmapxy(.@map$, .@x, .@y);
-	if (distance(.@x, .@y, .@unit[UHOM_X], .@unit[UHOM_Y]) > 9)
+	if (distance(.@x, .@y, .@unit[UHOM_X], .@unit[UHOM_Y]) > 14)
 		end;
 	.@loyal = gethominfo(3) >= 91100;
 	// Refining and the Locket's rank raise the Bond as they do its own bonuses (crafting/build.py's SCRIPT_SCALED lists
@@ -729,10 +730,10 @@ OnBond:
 	sc_start SC_INCDEFRATE, 4000, .@def, 10000, SCSTART_NOAVOID, .@gid;
 	if (.@kind == 0) {
 		.@lv = homskilllv("HLIF_HEAL");
-		// Healing Hands always targets the homunculus's master.
+		// Healing Hands always targets the homunculus's master, from as far as the Bond reaches.
 		if (.@lv && Hp * 5 < MaxHp * 2 && gettimetick(2) >= @bondheal) {
 			@bondheal = gettimetick(2) + 10;
-			unitskilluseid .@gid, "HLIF_HEAL", .@lv;
+			unitskilluseid .@gid, "HLIF_HEAL", .@lv, .@gid, 0, false, 0, true;
 		}
 	}
 	if (.@kind < 2 || gettimetick(2) < @bondcast)

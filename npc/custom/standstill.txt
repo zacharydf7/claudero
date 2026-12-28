@@ -14,13 +14,13 @@
 //============================================================
 
 // F_StopAround <map>, <x>, <y>, <range>, <milliseconds>: stops every monster within that many cells of the point, but
-// for bosses and whatever has only just gone on (SC_GOING). Returns how many it was.
+// for bosses, Ratchets (last_second.txt) and whatever has only just gone on (SC_GOING). Returns how many it was.
 function	script	F_StopAround	{
 	.@n = getareaunits(BL_MOB, getarg(0), getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3),
 		getarg(2) + getarg(3), .@gids);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		getunitdata .@gids[.@i], .@mob;
-		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_STOPPED] ||
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_STOPPED] || .@mob[UMOB_MOBID] == $@Ratchet ||
 				getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE) & MD_STATUSIMMUNE)
 			continue;
 		sc_start SC_STOPPED, getarg(4), 0, 10000, SCSTART_NOAVOID, .@gids[.@i];
@@ -44,7 +44,7 @@ function	script	F_StopPlayer	{
 //===== Early elites =========================================
 -	script	EarlyElites	-1,{
 OnInit:
-	setarray $@StillMaps$, "a6_sea", "a6_tarry", "a6_splash", "a6_back";
+	setarray $@StillMaps$, "a6_sea", "a6_tarry", "a6_splash", "a6_back", "a6_last";
 	$@EarlyReach = 9;
 	$@EarlyStop = 5000;
 	initnpctimer;
@@ -71,8 +71,8 @@ OnTimer2000:
 }
 
 // F_StillKill (a kill hook, killhook.txt): an Early elite stops what's around it, Slack Water counts what its own pile
-// has killed, in Tarry a kill can give a Spare Second (tarry.txt), and in the Splash it can burst or count for the
-// story (splash.txt).
+// has killed, in Tarry a kill can give a Spare Second (tarry.txt), in the Splash it can burst or count for the story
+// (splash.txt), and in the Last Second it can strike the hour or be the Escapement (last_second.txt).
 function	script	F_StillKill	{
 	.@map$ = strcharinfo(3);
 	if (inarray($@StillMaps$, .@map$) < 0)
@@ -86,6 +86,8 @@ function	script	F_StillKill	{
 	getunitdata killedgid, .@mob;
 	if (.@map$ == "a6_splash")
 		callfunc "F_SplashKill", getarg(0), getarg(1), getarg(2), getarg(4), getarg(5), .@mob[UMOB_ECHOED];
+	if (.@map$ == "a6_last")
+		callfunc "F_LastKill", getarg(0), getarg(4), getarg(5);
 	if (.@mob[UMOB_STOPPED] != 2)
 		return;
 	for (.@i = 0; .@i < getarg(5); .@i++) {
@@ -140,8 +142,8 @@ function	script	F_SlackDone	{
 // - The Backwater, once they're grown, and more of it when they're old (backwater.txt): a Brook gives everything near
 //   it HP back, a Torch leaves a fire behind for .BurnFor seconds, a Gust blows everybody away from it, and a Boulder
 //   comes down on the spot it marks.
-// Each of $@StillMaps$ has .Slots slots of its own, in its order, each with three markers, #ss<slot>_0 to 2. .Gid is 0
-// for a free one.
+// Each of $@StillMaps$ has .Slots slots of its own, in its order, each with three markers, #ss<slot>_0 to 2 (but for
+// the Last Second, where none of these live). .Gid is 0 for a free one.
 -	script	StillWork	-1,{
 OnInit:
 	.Every = 6;

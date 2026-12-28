@@ -70,7 +70,7 @@ Knight and Krampus in the [Christmas event](/guide/christmas), only visit for a 
 
 The bestiary pays Marks as it fills:
 
-- **Mastery I to IV:** 1, 1, 2 and 4 Marks for each monster.
+- **Mastery I to IV:** 1, 1, 2 and 2 Marks for each monster.
 - **Monsters discovered:** 5 Marks at 50, 10 at 100 and 25 at 250.
 - **Act areas:** 5 Marks for each one whose monsters are all mastered.
 

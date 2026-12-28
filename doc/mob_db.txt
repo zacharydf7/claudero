@@ -229,6 +229,11 @@ water that one turns back into this one.
 
 ---------------------------------------
 
+GoesBack: Whether the monster goes back to where it was first hurt, with all its HP, once it's down to a third of it, on
+maps with the mapflag 'goback'. (Default: false)
+
+---------------------------------------
+
 Side: The army the monster fights for, from 1 (custom). Monsters of different sides attack each other on sight and bring
 each other down to half HP at most; monsters of the same side never fight. A player whose character variable ArmyBanner
 is the side's number can't attack its monsters or be attacked by them.

@@ -37,8 +37,6 @@ level:
   finished Outward.
 - **The Tomb of Remorse:** 3 Candle End.
 
-Bosses drop fewer relics the further your level is from theirs, down to half from 16 levels away.
-
 **The locked chest** appears near the last boss after a clear. One Fortune charge (see the
 [Waystones guide](/guide/waystones)) opens your share: 5 more relics, or 20 in the tower, and a cache of the kind you
 pick, such as a weapon, a card or shards. It asks before it takes the charge.

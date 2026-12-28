@@ -10,8 +10,7 @@ export type RelicReward = { id: number; price: Cost[]; base?: number };
  * One Memory Instance, as deploy/relics/build.py writes it to relics.json from npc/custom/relics.txt: the guide who
  * opens it and trades its relics, its last boss and that boss's level, its name in the log of clear times (`run`), what
  * each clear pays everyone inside and the chest adds for a Fortune charge, the relics with their Shard Dust and how many
- * a clear brings a player alone near the boss's level, the guide's rewards, the Hatter's hats, and the boots its guide
- * upgrades.
+ * a clear brings a player alone, the guide's rewards, the Hatter's hats, and the boots its guide upgrades.
  */
 export type RelicInstance = {
   instance: string; guide: string; boss: number; bossLevel: number; run: string; pays: Cost; chest: number;

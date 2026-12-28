@@ -44,6 +44,7 @@
 #include "clif.hpp"
 #include "date.hpp" // date type enum, date_get()
 #include "elemental.hpp"
+#include "goback.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
 #include "instance.hpp"
@@ -16303,15 +16304,19 @@ BUILDIN_FUNC(addhomintimacy)
 	return SCRIPT_CMD_SUCCESS;
 }
 
-// Custom: homforage <cells>; the attached player's homunculus picks up the monster drops within that many cells of it
-// that the player may take, for the player (pc_homforage).
+// Custom: homforage <cells>{,<x>,<y>}; the attached player's homunculus picks up the monster drops within that many cells
+// of it that the player may take, for the player (pc_homforage). With a cell, it's those around that cell in a moment: a
+// kill event runs before the monster has dropped anything.
 BUILDIN_FUNC(homforage)
 {
 	map_session_data *sd;
 
 	if (!script_rid2sd(sd))
 		return SCRIPT_CMD_FAILURE;
-	pc_homforage(*sd, script_getnum(st, 2));
+	if (script_hasdata(st, 4))
+		pc_homforage_kill(*sd, script_getnum(st, 2), script_getnum(st, 3), script_getnum(st, 4));
+	else if (sd->hd != nullptr)
+		pc_homforage(*sd, script_getnum(st, 2), sd->hd->x, sd->hd->y);
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -19530,6 +19535,7 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_TOUCH, md->sc.hasSCE(SC_SOFT) ? 3 : md->sc.hasSCE(SC_HARD_MAGIC) ? 2 : md->sc.hasSCE(SC_HARD_WEAPON));
 			getunitdata_sub(UMOB_STOPPED, md->pile_landing ? 2 : md->sc.hasSCE(SC_STOPPED));
 			getunitdata_sub(UMOB_ECHOED, md->echo_landing);
+			getunitdata_sub(UMOB_GOBACK, md->goback);
 			} break;
 
 		case BL_HOM: {
@@ -20474,6 +20480,30 @@ static int32 buildin_removemonster_sub(block_list* bl, va_list ap)
 	if (md->master_id == va_arg(ap, int32) && md->spawn == nullptr)
 		unit_free(md, CLR_TELEPORT);
 	return 0;
+}
+
+/// Puts a player back where they were that many seconds ago, with the HP they had (goback.hpp). Returns whether it did.
+///
+/// goback(<seconds>{,<account_id>}) -> <bool>
+BUILDIN_FUNC(goback)
+{
+	map_session_data *sd;
+
+	if (!script_accid2sd(3, sd))
+		return SCRIPT_CMD_FAILURE;
+	script_pushint(st, goback_player(*sd, script_getnum(st, 2)));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Sends a monster back to its image right away, whole (goback.hpp). Returns whether it had one.
+///
+/// unitgoback(<unit_id>) -> <bool>
+BUILDIN_FUNC(unitgoback)
+{
+	mob_data *md = map_id2md(script_getnum(st, 2));
+
+	script_pushint(st, md != nullptr && goback_send(*md));
+	return SCRIPT_CMD_SUCCESS;
 }
 
 /// Removes a monster with no permanent spawn (script-spawned or summoned), and its slaves, without killing them: no
@@ -29138,7 +29168,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(getpetinfo,"i?"),
 	BUILDIN_DEF(gethominfo,"i?"),
 	BUILDIN_DEF(addhomintimacy,"i?"),
-	BUILDIN_DEF(homforage,"i"),
+	BUILDIN_DEF(homforage,"i??"),
 	BUILDIN_DEF(refreshloot,""),
 	BUILDIN_DEF(homactive,""),
 	BUILDIN_DEF(homheal,"ii"),
@@ -29231,6 +29261,8 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(unitwalk,"iii?"),
 	BUILDIN_DEF2(unitwalk,"unitwalkto","ii?"),
 	BUILDIN_DEF(unitkill,"i"),
+	BUILDIN_DEF(goback,"i?"),
+	BUILDIN_DEF(unitgoback,"i"),
 	BUILDIN_DEF(removemonster,"i"),
 	BUILDIN_DEF(unitwarp,"isii"),
 	BUILDIN_DEF(unitslide,"iii"),

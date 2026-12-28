@@ -8881,6 +8881,21 @@ monsters from permanent spawns.
 
 ---------------------------------------
 
+*goback(<seconds>{,<account id>})
+
+Puts the attached player, or another one, back where they were that many seconds ago, at most
+12, with the HP they had, or to where they came onto the map if that's less long ago
+(src/map/goback.hpp). Returns false if they're dead or have only just come.
+
+---------------------------------------
+
+*unitgoback(<GID>)
+
+Sends a monster with GoesBack back to its image right away, with all its HP. Returns false if
+it has none (UMOB_GOBACK isn't 1).
+
+---------------------------------------
+
 *unitwarp <GID>,"<map name>",<x>,<y>;
 
 This command will warp a <GID> to the specified map and coordinates.
@@ -9139,6 +9154,8 @@ Parameters (indexes) for monsters are:
 	UMOB_STOPPED (read only: 1 while the monster is stopped, SC_STOPPED, and 2 once the pile of what hit it meanwhile lands,
 		also when that kills it)
 	UMOB_ECHOED (read only: 1 while an echo lands on the monster, on a map with MF_ECHO, also when that kills it)
+	UMOB_GOBACK (read only: 1 while a monster with GoesBack has an image to go back to, on a map with MF_GOBACK, 2 when it's
+		about to, 3 once it has or can't anymore)
 
 -----
 

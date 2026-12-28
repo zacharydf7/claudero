@@ -1,8 +1,8 @@
 # The Standstill
 
 Past the Unmade there's a second that stopped halfway through, and never went on. This is where fourth classes hunt from
-level 215. The first area, the Standing Sea, takes you to level 219, the second, Tarry, to 223, the third, the Splash,
-to 227, and the fourth, the Backwater, to 231. The rest of the Standstill isn't open yet.
+level 215. It has five areas: the Standing Sea takes you to level 219, Tarry to 223, the Splash to 227, the Backwater to
+231 and the Last Second to 235.
 
 You get in from [Selvage](/guide/unmade), off the end of the pier in the east. Quaymaster Halvard is on the quay beside it,
 at 124, 89. Take **Slack Water** from him first, from level 210 and once you've finished Outward: it teaches you
@@ -199,16 +199,68 @@ Everything that was going to happen someday, at 150, 150 in the playground. It c
 
 It always drops an Unused Birthday. Liv gives you 3 Standstill Tempering Stones for one, and the Hatter needs three.
 
+## The Last Second
+
+Levels 231 to 235, the inside of the clock. Its dial hangs in the dark over wheels that don't turn anymore, and its hands
+stand at one second before midnight. You get in through the last door in the Backwater, at 20, 150, once Liv has given you
+**The Clock** (from level 229). There's a waypoint at 128, 26.
+
+The dial is a ring, and each of the twelve hours is a round of its own on the outside of it. Four small wheels lead in to a
+second ring. **Only the hands lead to the middle:** the way in is from twelve.
+
+### Going back
+
+**Winders and Mainsprings go back.** Where you first hurt one, it leaves an image of itself.
+
+- **At a third of its HP it goes back to the image,** with all of its HP. It only does that once.
+- **Walk through the image first,** or right past it, and it can't. You have to be on the move: standing in it does nothing.
+
+**You go back, too.** A hit that would kill you puts you where you were 5 seconds ago, with the HP you had then, and at
+least 30%. That works once a minute. The clock in your status icons shows how long until it works again.
+
+### Who lives there
+
+Everything attacks on sight.
+
+- **Ticker:** they come in fours. The hour you're at shows over your head, and it goes up by one with every Ticker you kill.
+  **At twelve it strikes,** and every creature within 9 cells of you stops for 4 seconds. Bosses don't.
+- **Ratchet:** nothing stops it. When the hour strikes near one, it gets faster instead, for 4 seconds.
+- **Winder:** every 5 seconds it winds back whatever's most hurt within 8 cells of it, if that has an image left. Kill it
+  first.
+- **Mainspring:** the longer it fights, the harder it hits, for up to 20 seconds. Stopping it lets it run down, and so does
+  going back or losing its image.
+
+### The Escapement
+
+The MVP of the Standstill, at 120, 121 in the middle of the dial: the part of a clock that lets one second go, and then the next
+one. It comes back about two hours after it falls.
+
+- **The second hand.** Every 2 seconds it hits one of the twelve hours, all the way out. The marks show which one is next.
+  From half of the Escapement's HP on there's another hand, across from the first.
+- **It strikes.** Each time the hand has been around, the bell hits everybody near the middle, or everybody farther out, by
+  turns. It says which, 4 seconds ahead.
+- **It takes it back.** At 75%, 50% and 25% of its HP it puts everything back 10 seconds: its own HP, and all of you.
+  **It keeps doing that until that season's pillar is broken.** Spring stands in the northeast, summer in the southeast,
+  fall in the southwest and winter in the northwest. A pillar it has used is cracked, and takes two and a half times
+  normal damage.
+- **At 10% it stops,** for 6 seconds, and everything you hit it with in that time lands together when it goes on. Break
+  winter first, and it's 12 seconds.
+
+It always drops a Stray Second. Liv gives you 3 Standstill Tempering Stones for one, and the Hatter needs three.
+
+**Every time it falls, one second passes in Tarry,** for everybody. The slate on Selvage's pier keeps count.
+
 ## What it's good for
 
 - **Standstill Tempering Stones** from any of its creatures, for refining past +10 and for [re-forging gear into the
   Standstill](/guide/crafting).
-- **Twenty-three cards,** and four sets: Not Going Anywhere (Whitecap, White Horse and All Hands), Festival Night
-  (Minutemoth, Fairing and Lampion), Harvest Home (Burr, Clodhopper and Haymaker) and All in Good Time (Brook, Torch,
-  Gust and Boulder).
+- **Twenty-eight cards,** and five sets: Not Going Anywhere (Whitecap, White Horse and All Hands), Festival Night
+  (Minutemoth, Fairing and Lampion), Harvest Home (Burr, Clodhopper and Haymaker), All in Good Time (Brook, Torch, Gust
+  and Boulder) and Once Around (Ticker, Ratchet, Winder and Mainspring).
 - **Zeny:** everything in the Splash can drop Starfall Glass, which any shop buys for 45,000.
-- **The Sailor Hat, the Party Hat, the Cow Hat and the Cake Hat,** from [the Hatter](/guide/hatter) in Selvage, and
-  **foam on toast, rice-paper wrap, burnt-milk pudding and toasted old cheese**, from the [cook](/guide/camp) there.
+- **The Sailor Hat, the Party Hat, the Cow Hat, the Cake Hat and the Time Keeper Hat,** from
+  [the Hatter](/guide/hatter) in Selvage, and **foam on toast, rice-paper wrap, burnt-milk pudding, toasted old cheese
+  and seconds**, from the [cook](/guide/camp) there.
 
 Its own uniques come with a later part of the Standstill.
 
@@ -220,12 +272,13 @@ Its own uniques come with a later part of the Standstill.
    Doing?**: somebody in Tarry is awake, and she needs your help with six people. The third is **In What Order?**: work
    out what the star did, from six things that stopped in the middle of it. The fourth is **Older Than the Town**:
    somebody in the Backwater saw who stopped the second, and is too old to remember. The fifth is **Clear the Quay**:
-   four people and a dog are standing where the wave will land.
+   four people and a dog are standing where the wave will land. The last is **The Clock**: something still holds the
+   second, and somebody put it there.
 3. **Bottles in the Air** (an otter on the quay, once you've finished Slack Water): five letters, and each says where the
    next one is.
 4. **The Long Run** (Liv in Tarry, once you've finished What Were They Doing?): a chain of ten.
 5. **The Cow** (the cow herself, once you've finished In What Order?): she's forty feet up.
 6. **Keepsake** (a flowerpot in the Backwater's nursery, at 150, 40): a seed that has to be exactly 47 days old.
 
-The walkthroughs of [the Standing Sea](/wiki/standstill), [Tarry](/wiki/tarry), [the Splash](/wiki/splash) and
-[the Backwater](/wiki/backwater) take you through all of them.
+The walkthroughs of [the Standing Sea](/wiki/standstill), [Tarry](/wiki/tarry), [the Splash](/wiki/splash),
+[the Backwater](/wiki/backwater) and [the Last Second](/wiki/last-second) take you through all of them.

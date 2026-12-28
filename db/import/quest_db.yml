@@ -1109,6 +1109,8 @@ Body:
     Title: "One More Second: Older Than the Town"
   - Id: 90613
     Title: "One More Second: Clear the Quay"
+  - Id: 90614
+    Title: "One More Second: The Clock"
   - Id: 99001
     Title: Something in Here
   - Id: 99002
@@ -1363,6 +1365,8 @@ Body:
     Title: "Hat: Octopus Hat"
   - Id: 96065
     Title: "Hat: Valkyrie Feather Band"
+  - Id: 96075
+    Title: "Hat: Time Keeper Hat"
   - Id: 96074
     Title: "Hat: Cake Hat"
   - Id: 96073
@@ -1464,6 +1468,12 @@ Body:
     Title: "Older Than the Town: The Man with the Ladder"
   - Id: 97085
     Title: "Older Than the Town: The Wave"
+  - Id: 97086
+    Title: "The Clock: The Wet Sky"
+  - Id: 97087
+    Title: "The Clock: Page Two"
+  - Id: 97088
+    Title: "The Clock: The Pencil"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

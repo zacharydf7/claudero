@@ -1962,5 +1962,6 @@ a6_sea.rsw#bgm\\199.mp3#
 a6_tarry.rsw#bgm\\15.mp3#
 a6_splash.rsw#bgm\\12.mp3#
 a6_back.rsw#bgm\\19.mp3#
+a6_last.rsw#bgm\\60.mp3#
 a6_quay.rsw#bgm\\15.mp3#
 // --- End of custom maps ---

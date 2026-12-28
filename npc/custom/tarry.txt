@@ -306,6 +306,7 @@ OnPCLoadMapEvent:
 		cloakoffnpcself "The Cow#a6";	// splash.txt
 	if (checkquest(99011) == 2)
 		cloakoffnpcself "Flower#a6";	// backwater.txt
+	callfunc "F_LivStands";	// last_second.txt
 	end;
 }
 
@@ -852,10 +853,17 @@ a6_tarry,97,175,4	script	Liv#a6	4_F_KID2,{
 		callsub S_Ten;
 	callfunc "F_SplashLiv";	// splash.txt
 	callfunc "F_BackLiv";	// backwater.txt
-	switch (checkquest(99010) == 2 && !rand(3) ? 4 : isequipped(5060) || isequipped(60787) ? 3 : rand(3)) {
+	callfunc "F_LastLiv";	// last_second.txt
+	callfunc "F_LivNow";
+	switch (checkquest(99010) == 2 && checkquest(90614) != 2 && !rand(3) ? 4 :
+			isequipped(5060) || isequipped(60787) ? 3 : rand(3)) {
 	case 3:
-		mes "It's ^0000FFtomorrow!^000000 My birthday's tomorrow! You can't wear that yet! ^777777She looks at your " +
-			"hat for a long time.^000000 All right. You can wear it a bit.";
+		if (checkquest(90614) == 2)
+			mes "You're wearing it! ^777777She stands up very straight.^000000 It's my birthday. It's been my birthday " +
+				"for " + ($TarrySeconds - A6Since + 1) + " second" + ($TarrySeconds == A6Since ? "" : "s") + "!";
+		else
+			mes "It's ^0000FFtomorrow!^000000 My birthday's tomorrow! You can't wear that yet! ^777777She looks at your " +
+				"hat for a long time.^000000 All right. You can wear it a bit.";
 		break;
 	case 4:
 		mes "I named her Tuesday. ^777777The cow has her chin on Liv's head.^000000 She was walking when she came " +
@@ -877,8 +885,8 @@ a6_tarry,97,175,4	script	Liv#a6	4_F_KID2,{
 	next;
 	.@pick = select("Who sets off who?:Can you make a second out of dust?:" +
 		(F_Have(60786) ? "Look, a Last Spark" : "") + ":" + (F_Have(60791) ? "Look, a footprint" : "") + ":" +
-		(F_Have(60795) ? "Look, a birthday" : "") + ":Bye, Liv");
-	if (.@pick == 6)
+		(F_Have(60795) ? "Look, a birthday" : "") + ":" + (F_Have(60799) ? "Look, a second" : "") + ":Bye, Liv");
+	if (.@pick == 7)
 		close;
 	mes "[Liv]";
 	if (.@pick == 2)
@@ -894,7 +902,11 @@ a6_tarry,97,175,4	script	Liv#a6	4_F_KID2,{
 	if (.@pick == 5)
 		callsub S_Trade, 60795, "an Unused Birthday", "Is it anybody's? ^777777She holds it up to her ear, and gives " +
 			"it a little shake.^000000 There's still singing in it.",
-			"Mine's tomorrow. So this one's extra. ^0000FFI'm going to give it to Mom.^000000";
+			"Mine's " + (checkquest(90614) == 2 ? "today" : "tomorrow") + ". So this one's extra. " +
+			"^0000FFI'm going to give it to Mom.^000000";
+	if (.@pick == 6)
+		callsub S_Trade, 60799, "a Stray Second", "Careful! ^777777She puts her other hand under it.^000000 It's just before twelve in there.",
+			"I'm not going to use it. I've got one. ^0000FFI'll keep it for somebody who forgot something.^000000";
 	if (!A6Links) {
 		mes "I don't want to spoil it! Go and see. I'll write it down when you've seen it.";
 		close;
@@ -1082,6 +1094,8 @@ S_Ten:
 	close;
 
 OnInit:
+	if (strnpcinfo(2) != "a6")
+		cloakonnpc;	// the other two places she can be (last_second.txt)
 	$@LivChain = 4;
 	.Dust = 5;
 	.Stones = 3;
@@ -1096,6 +1110,9 @@ OnInit:
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90612) == 1 && A6Back & 8";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90612) == 2 && checkquest(90613) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90613) == 1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90613) == 2 && checkquest(90614) == -1 && " +
+		"BaseLevel >= $@LastLevel";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90614) == 1 && A6Last & 8";
 	end;
 }
 

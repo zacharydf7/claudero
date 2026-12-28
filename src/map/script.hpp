@@ -530,6 +530,7 @@ enum unitdata_mobtypes {
 	UMOB_TOUCH,
 	UMOB_STOPPED,
 	UMOB_ECHOED,
+	UMOB_GOBACK,
 };
 
 enum unitdata_homuntypes {

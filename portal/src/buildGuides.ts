@@ -237,9 +237,5 @@ export function statPoints(stats: BuildStage["stats"]) {
     sum + Array.from({ length: value - 1 }, (_, i) => statCost(i + 1)).reduce((a, b) => a + b, 0), 0);
 }
 
-/** The share of its drops a monster gives by how many levels it's away from the player (db/re/level_penalty.yml). */
-const DROP_STEPS = [[16, 50], [13, 60], [10, 70], [7, 80], [4, 90]];
-export const dropShare = (levelsAway: number) => DROP_STEPS.find(([from]) => Math.abs(levelsAway) >= from)?.[1] ?? 100;
-
 /** How many more card slots than it comes with an item needs for its cards. */
 export const slotsToOpen = (item: DbItem, cards: number[] = []) => Math.max(0, cards.length - (item.slots ?? 0));
