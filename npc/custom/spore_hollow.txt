@@ -117,7 +117,7 @@ OnInit:
 	.BloomLasts = 900;
 	.BloomPatches = 30;	// Glowcaps#sh0 to #sh29 below
 	// The bloom's music, and the hollow's own (deploy/maps.py) to bring back at its end
-	.BloomBGM$ = "128";
+	.BloomBGM$ = "evermore_a1_glow_bloom";
 	.MapBGM$ = "evermore_a1_spore_hollow";
 	// The Glowfly swarms of the map's spawns (act1.txt): a bloom adds half as many again around them.
 	setarray .SwarmX, 230, 206, 211, 240, 186, 170, 192, 200, 230, 163, 170, 162, 160, 178, 164;
@@ -345,6 +345,8 @@ OnPCLoadMapEvent:
 	callfunc "F_HollowLanterns";
 	callfunc "F_PainterCaps";
 	callsub S_Calm;
+	if (.BloomEnd)
+		playBGM .BloomBGM$;
 	// Changing maps shows every NPC again, so hide the patches this player has picked this bloom.
 	if (.BloomEnd && HollowBloom == .BloomEnd) {
 		for (.@i = 0; .@i < .BloomPatches; .@i++) {

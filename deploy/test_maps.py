@@ -1,4 +1,5 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
+import re
 import struct
 import sys
 import tempfile
@@ -102,6 +103,31 @@ class CopiesTests(unittest.TestCase):
         for name, source, shown, _ in CLONES:
             if shown and not ours(name):    # a Memory Rift has no name, and is meant to be the official map
                 self.assertNotIn(source, areas, name)
+
+
+class MusicTests(unittest.TestCase):
+    OURS = {path.stem for path in (REPO / 'client-patch/BGM').glob('*.mp3')}
+    SCRIPTS = {path.stem: path.read_text(encoding='utf-8') for path in (REPO / 'npc/custom').glob('*.txt')}
+    EVENTS = {name: text for name, text in SCRIPTS.items() if 'playBGMall' in text}   # that change a map's music and back
+
+    def test_tracks_of_our_own_should_be_in_the_patch_when_a_map_or_event_plays_them(self):
+        played = {str(track) for *_, track in CLONES} | {track for text in self.EVENTS.values()
+                                                        for track in re.findall(r'BGM\$ = "([^"]+)"', text)}
+        self.assertEqual({track for track in played if track.startswith('evermore_')}, self.OURS)
+
+    def test_client_should_play_each_maps_track_when_the_list_names_one(self):
+        """The client reads the table maps.py writes, so a change to CLONES needs another run of it."""
+        songs = read_table('mp3nametable.txt')
+        for name, _, _, track in CLONES:
+            if track is not None:
+                self.assertEqual(songs[f'{name}.rsw'], f'bgm\\\\{track}.mp3', name)
+
+    def test_events_should_bring_back_their_maps_own_track_when_they_end(self):
+        tracks = {name: track for name, _, _, track in CLONES}
+        self.assertEqual(len(self.EVENTS), 3)
+        for name, text in self.EVENTS.items():
+            back, = re.findall(r'\.MapBGM\$ = "([^"]+)"', text)
+            self.assertIn(back, [tracks[area] for area in re.findall(r'\.Map\$ = "(\w+)"', text)], name)
 
 
 if __name__ == '__main__':

@@ -722,8 +722,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Village is five tasks: listen at three doors, walk Old Toll home from his cage, beat Shrineback and Vashk, and decide
   whether the Reedcutters stay (Toll's Reed Whistle) or go (Mira's Fen Lantern). The side quests are Nell's live eels (a
   capture with a net), Toll's undelivered letters (a delivery over three maps) and the Shell Shrine (a build). Shrine
-  Roof drops only from Shrineback and Vashk's Reach from Vashk. It has the Fenstalker album set (Stun resistance) and
-  keeps the official jungle music.
+  Roof drops only from Shrineback and Vashk's Reach from Vashk. It has the Fenstalker album set (Stun resistance).
 - The Hangman's Grove (levels 18 to 29, #201, npc/custom/hangmans_grove.txt), off the Haunted Woods' north by the pond,
   is a village that hanged people until the trees got used to it. Withered Willows and Shroud Moths are everywhere,
   Grave Spores have the burial ground in the southeast, Hollow Elders the old orchards in the west and south, Forest
@@ -742,7 +741,7 @@ to the next, so a new player always knows where to go and never has to look up a
   verdict on the magistrate, who hanged them all on his own word: the rope (Thale's Chain of Office) or reading out
   every name (The Names, Read Out). The side quests are Tansy's swing, on the one tree of three that nobody was hanged
   from, and the five exhibits of Barnaby Strix, an owl and counsel for the defense. The Black Hood drops only from the
-  Hangman. It has the Gallowsbreaker album set and keeps the misty forest's official music.
+  Hangman. It has the Gallowsbreaker album set.
 - Below it, the Moonlit Hollows' drowned crypt (F2 and F3, levels 28 to 32) holds the dead of an old moon-worshipping
   court and their keepers: Tomb Hoppers that curse; Chained Mourners that curse and knock their prey back with Spear
   Stab; Drowned Prisoners that help their own kind, slow their prey and cast Quagmire; Funeral Puppets that cast Soul
@@ -819,7 +818,7 @@ to the next, so a new player always knows where to go and never has to look up a
   know change, with new monsters, quests and secrets for third classes at levels 105 to 112 (95 to 99 until #171). When
   the Valkyrie Queen falls, a burning piece of her Einherjar Forge comes down in the Greenwood. Emberfall Road (levels
   105 to 107) and Emberfall Hollow (106 to 109) are Greenwood Road and Spore Hollow where it burned, with ember-red
-  light and the volcano's music, and they are Act 1's areas like the rest, with waypoints, Map Stars and the Bestiary's
+  light and music of their own, and they are Act 1's areas like the rest, with waypoints, Map Stars and the Bestiary's
   Devoted and Exalted. A scorched trail in Greenwood Road's north-west corner leads in, and the way back is in the
   same corner of the burned road. Only characters who have beaten the Valkyrie Queen get through or travel there by
   waypoint (F_ActLocked in acts.txt, from $@A1Unlock), and everyone else is turned back by the heat. Scout Ylva, a

@@ -115,8 +115,8 @@ def rift_title(source, shown):
 
 # (map, copy of, name shown in the client, or None for "Memory Rift: " plus the original's name, music: a track in
 # the client's BGM folder, or None for the original's).
-# The client has many tracks that pre-renewal never plays, from later episodes' maps. Act 1's own tracks
-# (evermore_a1_*) ship in client-patch/BGM/.
+# The client has many tracks that pre-renewal never plays, from later episodes' maps. The server's own tracks (evermore_*)
+# ship in client-patch/BGM/.
 CLONES = [
     ("a1_camp", "pay_arche", "Hunter's Rest", "evermore_a1_hunters_rest"),
     ("a1_fild01", "pay_fild08", "Greenwood Road", "evermore_a1_road_ahead"),
@@ -132,19 +132,19 @@ CLONES = [
     # The Lady's guest room (#203): Amatsu castle's top floor, opened by her Moonlit Invitation.
     ("a1_guest", "ama_in02", "The Lady's Guest Room", "evermore_a1_moonlit_lady"),
     # Act 2, in the desert: a frontier town, canyon fields and a buried sun temple reached through volcanic caves.
-    ("a2_camp", "harboro1", "Dunewatch", None),
-    ("a2_fild01", "rockrdg1", "Sunscorch Flats", None),
-    ("a2_crypt", "abbey03", "Embalmer's Crypt", None),
-    ("a2_fild02", "ve_fild04", "Chittering Canyon", None),
-    ("a2_hive01", "dic_dun01", "The Burrow F1", None),
-    ("a2_hive02", "dic_dun02", "The Burrow F2", None),
-    ("a2_fild03", "ve_fild01", "Windswept Wastes", None),
-    ("a2_fild04", "ve_fild07", "Mirage Oasis", None),
-    ("a2_fild05", "ve_fild02", "Valley of Kings", None),
-    ("a2_dun01", "thor_v01", "Sun King's Descent F1", None),
-    ("a2_dun02", "thor_v02", "Sun King's Descent F2", None),
-    ("a2_dun03", "thor_v03", "Sun King's Descent F3", None),
-    ("a2_dun04", "ayo_dun02", "Sun King's Sanctum", None),
+    ("a2_camp", "harboro1", "Dunewatch", "evermore_a2_dunewatch"),
+    ("a2_fild01", "rockrdg1", "Sunscorch Flats", "evermore_a2_sunscorch_flats"),
+    ("a2_crypt", "abbey03", "Embalmer's Crypt", "evermore_a2_embalmers_crypt"),
+    ("a2_fild02", "ve_fild04", "Chittering Canyon", "evermore_a2_chittering_canyon"),
+    ("a2_hive01", "dic_dun01", "The Burrow F1", "evermore_a2_burrow"),
+    ("a2_hive02", "dic_dun02", "The Burrow F2", "evermore_a2_burrow"),
+    ("a2_fild03", "ve_fild01", "Windswept Wastes", "evermore_a2_windswept_wastes"),
+    ("a2_fild04", "ve_fild07", "Mirage Oasis", "evermore_a2_mirage_oasis"),
+    ("a2_fild05", "ve_fild02", "Valley of Kings", "evermore_a2_valley_of_kings"),
+    ("a2_dun01", "thor_v01", "Sun King's Descent F1", "evermore_a2_sun_kings_descent"),
+    ("a2_dun02", "thor_v02", "Sun King's Descent F2", "evermore_a2_sun_kings_descent"),
+    ("a2_dun03", "thor_v03", "Sun King's Descent F3", "evermore_a2_sun_kings_descent"),
+    ("a2_dun04", "ayo_dun02", "Sun King's Sanctum", "evermore_a2_sun_kings_sanctum"),
     # Act 3, on a jungle coast: a treehouse village, jungle fields with caves and roots below, and a turtle temple out
     # at sea.
     ("a3_camp", "umbala", "Vinehaven", None),
@@ -196,12 +196,12 @@ CLONES = [
     ("xm_toy01", "xmas_dun01", "Toy Factory F1", None),
     ("xm_toy02", "xmas_dun02", "Toy Factory F2", None),
     # The Market Square (npc/custom/market.txt): a trading quay of shops and players' stalls (#153).
-    ("market", "mora", "Market Square", None),
+    ("market", "mora", "Market Square", "evermore_hub_market_square"),
     # The acts' repeatable instances (npc/custom/instances.txt), on ground of our own made around their objectives: a
     # ring around a flooded mine's lake, a straight procession with a wing on each side, an open cave of coral stacks, a
     # round prison with four blocks, and a dragon's cave that climbs in three steps.
     ("a1_deep", "bra_dun01", "Rotwood Depths", "evermore_a1_rotwood_den"),  # the Rotwood Den's
-    ("a2_deep", "2@cata", "Sphinx Vaults", None),
+    ("a2_deep", "2@cata", "Sphinx Vaults", "evermore_a2_sphinx_vaults"),
     ("a3_deep", "mal_dun01", "Coral Depths", None),
     ("a4_deep", "gl_in01", "Gallows Jail", None),
     ("a5_deep", "lasa_dun01", "Hoard Hollow", None),
@@ -243,23 +243,23 @@ LABYRINTH = [
     ("lab_f2", "a2_fild05", "The Labyrinth F2"),
     ("lab_f3", "a4_dun04", "The Labyrinth F3"),
 ]
-CLONES += [(*floor, None) for floor in LABYRINTH]
+CLONES += [(*floor, "evermore_hub_labyrinth") for floor in LABYRINTH]
 
 # The Dragon's Hoard (npc/custom/ventures.txt), last for the same reason: Nidhoggur's Nest's second floor, its tunnels
 # and the nest above them.
 CLONES += [
-    ("dra_hoard", "2@nyd", "The Dragon's Hoard", None),
+    ("dra_hoard", "2@nyd", "The Dragon's Hoard", "evermore_hub_dragons_hoard"),
 ]
 
 # The Tournament of Champions (npc/custom/ventures.txt), last for the same reason: the Geffen Magic Tournament's ring.
 CLONES += [
-    ("tou_ring", "1@ge_st", "The Tournament of Champions", None),
+    ("tou_ring", "1@ge_st", "The Tournament of Champions", "evermore_hub_tournament"),
 ]
 
 # The Last Caravan (npc/custom/ventures.txt), last for the same reason: the Sograt Desert's long field, from its south
 # gate to the oasis in the north.
 CLONES += [
-    ("a2_caravan", "moc_fild12", "The Caravan Road", None),
+    ("a2_caravan", "moc_fild12", "The Caravan Road", "evermore_a2_caravan_road"),
 ]
 # The Sunken Temple (npc/custom/ventures.txt), last for the same reason: Bakonawa Lake, a ring of shore and flooded
 # temple steps around the lake.
@@ -274,17 +274,16 @@ CLONES += [
 # Emberfall (npc/custom/act1.txt): Greenwood Road and Spore Hollow burned by a piece of the Einherjar Forge, for
 # characters who have beaten Act 5. They're Act 1's areas, last for the same reason.
 CLONES += [
-    ("a1_ember01", "pay_fild08", "Emberfall Road", 159),  # the volcano theme (moro_vol)
-    ("a1_ember02", "pay_fild01", "Emberfall Hollow", 159),
-    ("a1_ember03", "mag_dun03", "Forgefall Crater", 159),  # where the forge's heart came down
+    ("a1_ember01", "pay_fild08", "Emberfall Road", "evermore_a1_emberfall_road"),
+    ("a1_ember02", "pay_fild01", "Emberfall Hollow", "evermore_a1_emberfall_hollow"),
+    ("a1_ember03", "mag_dun03", "Forgefall Crater", "evermore_a1_forgefall_crater"),  # where the forge's heart came down
 ]
 # Glassfall (npc/custom/act2.txt, #191): Sunscorch Flats and the Windswept Wastes where the forge's fire fused the sand,
-# and the Sealed Tomb under them, for third classes. Act 2's, last for the same reason, with the originals' music for
-# now (the Pyramids' for the tomb, whose original has none of its own).
+# and the Sealed Tomb under them, for third classes. Act 2's, last for the same reason.
 CLONES += [
-    ("a2_glass01", "rockrdg1", "Glassrain Flats", None),
-    ("a2_glass02", "ve_fild01", "Glasstorm Wastes", None),
-    ("a2_sealed", "moc_prydn1", "The Sealed Tomb", 22),
+    ("a2_glass01", "rockrdg1", "Glassrain Flats", "evermore_a2_glassrain_flats"),
+    ("a2_glass02", "ve_fild01", "Glasstorm Wastes", "evermore_a2_glasstorm_wastes"),
+    ("a2_sealed", "moc_prydn1", "The Sealed Tomb", "evermore_a2_sealed_tomb"),
 ]
 # Tidefall (npc/custom/act3.txt, #191): the Deep Jungle and the Wreckers' Coast where the Drowned Tyrant's sea came
 # back, for third classes, with the originals' music for now.
@@ -301,25 +300,22 @@ CLONES += [
 CLONES += [
     ("a1_fild06", "ayo_fild01", "Mossgate Gardens", "evermore_a1_mossgate_gardens"),
 ]
-# Adderstone Gulch (npc/custom/act1.txt, #211): a frozen canyon off Wolfrun Hills, Act 1's, last for the same reason. It
-# keeps the canyon's own music for now.
+# Adderstone Gulch (npc/custom/act1.txt, #211): a frozen canyon off Wolfrun Hills, Act 1's, last for the same reason.
 CLONES += [
-    ("a1_fild07", "dic_fild01", "Adderstone Gulch", None),
+    ("a1_fild07", "dic_fild01", "Adderstone Gulch", "evermore_a1_adderstone_gulch"),
 ]
 # Mirefen (npc/custom/act1.txt, #212): a drowned village in a marsh off Spore Hollow, Act 1's, last for the same reason.
-# It keeps the jungle's own music for now.
 CLONES += [
-    ("a1_fild08", "bra_fild01", "Mirefen", None),
+    ("a1_fild08", "bra_fild01", "Mirefen", "evermore_a1_mirefen"),
 ]
 # The Coral Sanctum (npc/custom/act3.txt, #205): a drowned temple under the Rotmire Mangrove, Tidefall's dungeon, last
 # for the same reason. It keeps the undersea caves' own music for now.
 CLONES += [
     ("a3_shrine", "iz_dun04", "The Coral Sanctum", None),
 ]
-# The Hangman's Grove (npc/custom/act1.txt, #201): a dead wood off the Haunted Woods, Act 1's, last for the same reason. It
-# keeps the misty forest's own music for now.
+# The Hangman's Grove (npc/custom/act1.txt, #201): a dead wood off the Haunted Woods, Act 1's, last for the same reason.
 CLONES += [
-    ("a1_fild09", "nif_fild03", "Hangman's Grove", None),
+    ("a1_fild09", "nif_fild03", "Hangman's Grove", "evermore_a1_hangmans_grove"),
 ]
 # The Tidefall's Memory Rift, last for the same reason.
 CLONES += rift_clones(6)
@@ -334,11 +330,11 @@ CLONES += [
     ("a4_crypt02", "nif_dun02", "Pale Crypt F2", None),
 ]
 # The Reckoning Ring (npc/custom/reckoning.txt, #205): the round ruin an official instance fights its last boss in, for
-# fights with the bosses called back there, with the original's music. Last so that the maps before it keep their IDs.
-CLONES += [("a4_ring", "1@pop3", "The Reckoning Ring", None)]
-# The Gathering Garden (npc/custom/garden.txt, #231): the Geneticists' greenhouse, for growing crafting materials, with
-# the original's music. Last for the same reason.
-CLONES += [("garden", "job3_gen01", "The Gathering Garden", None)]
+# fights with the bosses called back there. Last so that the maps before it keep their IDs.
+CLONES += [("a4_ring", "1@pop3", "The Reckoning Ring", "evermore_hub_reckoning_ring")]
+# The Gathering Garden (npc/custom/garden.txt, #231): the Geneticists' greenhouse, for growing crafting materials.
+# Last for the same reason.
+CLONES += [("garden", "job3_gen01", "The Gathering Garden", "evermore_hub_gathering_garden")]
 # Skyfall (npc/custom/act5.txt, #236), for third classes: the islands torn off Windscar, the winding pass two armies fight
 # over, Rimeholt's caves with the roof gone, and the Vault's halls and courts. The pass plays Cloudbreak Ridge's music. Last
 # so that the maps before them keep their IDs.
@@ -360,21 +356,21 @@ CLONES += [
 ]
 
 # The Whistling Spires (npc/custom/whistling_spires.txt, #217): the country between Sunscorch Flats and Chittering Canyon,
-# Act 2's, last for the same reason. It keeps the windy fields' own music.
+# Act 2's, last for the same reason.
 CLONES += [
-    ("a2_fild06", "ve_fild05", "Whistling Spires", None),
+    ("a2_fild06", "ve_fild05", "Whistling Spires", "evermore_a2_whistling_spires"),
 ]
 
 # The Bitter Wells (npc/custom/bitter_wells.txt, #220): the Mirage Oasis's poisoned twin, Act 2's, last for the same
-# reason. It keeps its own music.
+# reason.
 CLONES += [
-    ("a2_fild07", "ein_fild02", "The Bitter Wells", None),
+    ("a2_fild07", "ein_fild02", "The Bitter Wells", "evermore_a2_bitter_wells"),
 ]
 
 # The Kings' Road (npc/custom/kings_road.txt, #221), between Dunewatch and the Valley of Kings, last for the same
-# reason. It keeps its own music.
+# reason.
 CLONES += [
-    ("a2_fild08", "moc_fild16", "The Kings' Road", None),
+    ("a2_fild08", "moc_fild16", "The Kings' Road", "evermore_a2_kings_road"),
 ]
 
 # Reforged (npc/custom/forges_heart.txt, #237): a copy of the Forge's Heart, whose west chamber each player gets to
@@ -410,9 +406,9 @@ CLONES += [
     ("a3_wreck", "treasure01", "The Shipgraveyard", None),
 ]
 
-# The Training Grounds (npc/custom/training_grounds.txt, #188), last for the same reason. It keeps its own music.
+# The Training Grounds (npc/custom/training_grounds.txt, #188), last for the same reason.
 CLONES += [
-    ("drill_yard", "tra_fild", "Training Grounds", None),
+    ("drill_yard", "tra_fild", "Training Grounds", "evermore_hub_training_grounds"),
 ]
 
 # The Unmade (levels 200 to 215, #276), past the hole in the Forge's Heart: the Loose Roots (npc/custom/loose_roots.txt),

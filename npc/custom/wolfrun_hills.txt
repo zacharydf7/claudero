@@ -121,7 +121,7 @@ OnInit:
 	.MoonCages = 5;	// Moon Cage#wh0 to #wh4 below
 	.MoonSnares = 10;	// Snare Line#wh0 to #wh9 below
 	// The hunt's music, and the hills' own (deploy/maps.py) to bring back at its end
-	.MoonBGM$ = "42";
+	.MoonBGM$ = "evermore_a1_moonrise_hunt";
 	.MapBGM$ = "evermore_a1_territory_of_the_wolf";
 	// The two running packs' loops, the west's and the middle and east's, as walkable waypoints 10 steps apart: a walk
 	// can't be longer than 32 steps.
@@ -537,6 +537,8 @@ OnPCLoadMapEvent:
 		end;
 	if (WolfPackDown && !WolfChoice)
 		cloakoffnpcself "Wounded Matriarch#wh";
+	if (.MoonEnd)
+		playBGM .MoonBGM$;
 	if (!@wolfrun) {
 		@wolfrun = true;
 		addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
