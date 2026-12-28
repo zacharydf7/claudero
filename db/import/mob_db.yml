@@ -9692,8 +9692,9 @@ Body:
         Rate: 1
         StealProtected: true
   # Spore Hollow (npc/custom/act1.txt): its own monsters for levels 12 to 18, with looks that fit a damp,
-  # fungal forest (mob_avail.yml), with behaviors (mob_skill_db.txt, mob_chat_db.yml) and their own cards.
-  # The official monsters they replace live on in Act 1's Memory Rift.
+  # fungal forest (borrowed in mob_avail.yml, or their own sprites in deploy/sprites), with behaviors
+  # (mob_skill_db.txt, mob_chat_db.yml) and their own cards. The official monsters they replace live on in Act 1's
+  # Memory Rift.
   - Id: 31131
     AegisName: A1_CAPSPORE
     Name: Capspore

@@ -1,0 +1,18 @@
+{
+  "sprite": "CAPSPORE", "id": 31131, "model": "model.fbx", "texture": "texture_base_color.png", "height": 48,
+  "saturation": 0.85,
+  "sounds": {"attack": "spore_attack.wav", "hurt": "spore_damage.wav", "die": "spore_die.wav",
+             "move": "spore_move1.wav"},
+  "actions": [
+    {"name": "idle", "delay": 130, "stretch": [1, 0.98, 0.95, 0.93, 0.95, 0.98, 1.01, 1.01],
+     "roll": [0, -1, -2, -2, 0, 1, 2, 1]},
+    {"name": "walk", "delay": 75, "step": 6, "stretch": [0.9, 0.98, 1.08, 1.05, 1, 0.97, 0.88, 0.86],
+     "lift": [0, 0.06, 0.16, 0.2, 0.15, 0.05, 0, 0], "lean": [3, -3, -7, -4, 0, 4, 5, 3]},
+    {"name": "attack", "delay": 75, "hit": 6, "stretch": [1, 0.94, 0.87, 0.82, 0.8, 1.02, 1.14, 1.1, 1.03, 1],
+     "lean": [0, 6, 11, 14, 14, -8, -20, -15, -7, 0],
+     "reach": [0, -0.02, -0.04, -0.05, -0.05, 0.08, 0.14, 0.11, 0.05, 0]},
+    {"name": "hurt", "delay": 80, "lean": [16, 10, 5, 0], "stretch": [0.82, 0.9, 0.97, 1]},
+    {"name": "die", "delay": 90, "stretch": [1, 1.06, 0.95, 0.85, 0.74, 0.64, 0.55, 0.5, 0.48, 0.48],
+     "roll": [0, -4, 6, -5, 3, 0, 0, 0, 0, 0]}
+  ]
+}

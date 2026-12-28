@@ -1,0 +1,15 @@
+{
+  "sprite": "SHRIEKROOT", "id": 31137, "model": "model.fbx", "texture": "texture_base_color.png", "height": 64,
+  "sounds": {"attack": "mandragora_attack.wav", "hurt": "mandragora_damage.wav", "die": "mandragora_die.wav"},
+  "actions": [
+    {"name": "idle", "delay": 130, "stretch": [1, 0.985, 0.965, 0.95, 0.965, 0.985, 1, 1.005],
+     "roll": [0, 1, 2, 1, 0, -1, -2, -1]},
+    {"name": "walk", "delay": 110, "stretch": [1, 0.985, 0.965, 0.95, 0.965, 0.985, 1, 1.005],
+     "roll": [0, 1.5, 3, 1.5, 0, -1.5, -3, -1.5]},
+    {"name": "attack", "delay": 70, "hit": 5, "stretch": [1, 0.92, 0.84, 0.8, 0.95, 1.16, 1.12, 1.15, 1.1, 1.02],
+     "lean": [0, 4, 8, 9, 2, -10, -8, -10, -6, 0], "roll": [0, 0, 0, 0, 0, 2, -2, 2, -1, 0]},
+    {"name": "hurt", "delay": 80, "lean": [12, 7, 3, 0], "stretch": [0.88, 0.94, 0.98, 1]},
+    {"name": "die", "delay": 100, "stretch": [1, 1.05, 0.96, 0.88, 0.79, 0.71, 0.65, 0.6, 0.58, 0.58],
+     "lean": [0, 2, 4, 6, 7, 8, 8, 8, 8, 8], "reach": [0, 0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.1, 0.1, 0.1]}
+  ]
+}
