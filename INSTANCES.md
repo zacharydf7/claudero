@@ -49,7 +49,7 @@ The act instances (instances.txt) and Waystones (waystones.txt) already provide 
   through UMOB_KILLEVENT.
 - **Around the runs:** the power score and recommended power per area, the hunt planner (portal and @hunt), Map Stars,
   the Bestiary, Legacy, Paragon and the mercenaries.
-- **Memory Instances:** fourteen official instances and one of ours on an official map, opened from the camps' instance
+- **Memory Instances:** fourteen official instances and two of ours on official maps, opened from the camps' instance
   guides (section 4).
 
 What was missing has since been built (section 17): runs with more than one stage, scripted scenes, escorts, choices
@@ -178,6 +178,22 @@ of its own at levels 204 to 214, and it's made for one player.
 - **Pay.** The four, the roots and Schmidt's Guards give no EXP or drops, so a run's worth is the pages, guards and guests
   on the way, the king, and the relics.
 
+**The Tomb of Remorse (#276)** is the Unmade's second, opened by Torhild too, from level 200. It's ours
+(npc/custom/tomb_of_remorse.txt), on the official map of the same name, and it's made for one player. Every time Thanatos
+got stronger he left a part of himself down here, nine by the end.
+
+- **Three places, one of three to take along in each.** Each of the nine is a boon for the whole party until the run ends,
+  and the same thing turned against the players in the last crypt if they leave it. So the pick is between what a build
+  wants and what it can't stand to meet, and there are 27 ways to do it.
+- **Each place asks for something else.** The house has six rooms to clear, the hall three oaths to stand on for 15 seconds
+  each while Small Aches come, and the graves five candles to light in the order he lost the people in them, which the
+  stones tell between them and which every run draws anew. A wrong candle costs a fight, never a candle that's lit.
+- **Thanatos** fights with the six that were left: two at the start, two at 70% and two at 40% of his HP. Each has 30
+  million HP, and what it does ends when it falls, so whom to fight first is the other choice. A line on the floor and the
+  dark, which everybody has to spend by a light, come around every 26 seconds.
+- **Coming back.** A run waits while nobody's in it, and Corbin takes anybody who had to come in again to where it is.
+- **Pay.** The six give no EXP or drops, and wrong candles wake ten Small Aches at most.
+
 **Relics (#193).** Bangungot Hospital was the pilot for PROGRESSION.md's relic exchanges, and phase 6 gave the other
 five theirs, as every one added since has its own: 3 relics for every clear (12 in the Endless Tower, less what its
 brazier skips), 5 more in the last boss's locked chest (20), and a unique the boss drops 2% of the time and the relics
@@ -205,6 +221,7 @@ portal's Relics page:
 | Mothlight Brooch (Water Garden) | 180 Pretty Little Candle | 60 |
 | Silver Cloche (Villa of Deception) | 180 Amethyst Fragment | 60 |
 | Livery of the Four (the Fall of Glast Heim) | 180 Supper Invitation | 60 |
+| The Cape He Forgot (the Tomb of Remorse) | 180 Candle End | 60 |
 | Night Nurse's Lamp | 300 Ancient Grudge | 52 |
 | Bayani Bangungot Boots of Nightmare | 60 Ancient Grudge, 2 Piece of Bangungot's Spirit, the plain boots | 11 |
 | Bangungot Agimat Tattoo | 60 Ancient Grudge, 3 Bangungot Doll | 11 |

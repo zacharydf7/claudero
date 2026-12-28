@@ -46,8 +46,8 @@ item on the board.
   fight, two quests and pages that copy a card. Last, the Gnawed Heart, where the floor gets eaten and roots grow it back,
   with six monsters, the region's MVP, the end of its story with two endings, a side quest and a hat. Then Tier 7,
   Unwritten: twenty uniques for the fourth classes and five from the bosses, and the Fall of Glast Heim, a Memory Instance
-  made for one player, where whoever gets saved helps against the king. A second instance and Waystones past Tier 25 come
-  next.
+  made for one player, where whoever gets saved helps against the king. Then the Tomb of Remorse, a second one, where the
+  parts of Thanatos that aren't taken along stand beside him at the end. Waystones past Tier 25 come next.
 
 ## Next
 

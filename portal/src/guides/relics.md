@@ -4,7 +4,7 @@ What each Memory Instance pays at every clear, and what its relics buy.
 
 ## Earning relics
 
-The fifteen Memory Instances open from the camps' instance guides, with no cooldowns (see the
+The sixteen Memory Instances open from the camps' instance guides, with no cooldowns (see the
 [Rifts guide](/guide/rifts)). Every clear pays each player on the last boss's map, even if they've fallen, at any
 level:
 
@@ -33,7 +33,9 @@ level:
 - **Water Garden:** 3 Pretty Little Candle, plus 24 materials for Brewing. Skyreach's guide opens it and the Villa of
   Deception once you've beaten the Valkyrie Queen.
 - **Villa of Deception:** 3 Amethyst Fragment, plus 24 materials for Runes.
-- **The Fall of Glast Heim:** 3 Supper Invitation. Torhild opens it in Selvage, once you've finished Outward.
+- **The Fall of Glast Heim:** 3 Supper Invitation. Torhild opens it and the Tomb of Remorse in Selvage, once you've
+  finished Outward.
+- **The Tomb of Remorse:** 3 Candle End.
 
 Bosses drop fewer relics the further your level is from theirs, down to half from 16 levels away.
 
@@ -110,6 +112,24 @@ the run:** whoever you save helps you in the last fight, and whoever you don't c
 Agneta heals you, Tam's bell stuns the king's guards, the White Knight makes the king take 30% more damage for a while,
 and Khalitzburg blocks every other swing of his sword. The [walkthrough](/wiki/glast) has the details.
 
+### What Thanatos left in the Tomb of Remorse
+
+He left nine parts of himself down here. In each of the first three places, three of them come out and **you take one
+along.** It helps your whole party for the rest of the run. The two you leave fight beside Thanatos at the end, with the
+same thing turned against you.
+
+1. **The house.** Clear its six rooms. They're marked on your map.
+2. **The hall.** Three oaths, marked on your map. Stand within 2 cells of each for 15 seconds in total, while Small Aches
+   come for you.
+3. **The graves.** Light the five candles in the order he lost the people in them. The stones tell you the order, and it's
+   a different one every run. A wrong candle brings Small Aches, but the ones you've lit stay lit.
+4. **Thanatos.** Two of the six you left are with him at the start, two more come at 70% of his HP and the last two at
+   40%. What each of them does ends when it falls. When he draws a line on the floor, step off it. When it gets
+   dark, stand within 3 cells of the light.
+
+If you die, come back in: Corbin takes you to where the run is. The [walkthrough](/wiki/tomb) has what each of the nine
+does, and how the stones work.
+
 ## Trading relics
 
 Talk to the guide who opens the instance and choose **Memory Instances**, then **Trade relics**. You can also trade on
@@ -151,6 +171,8 @@ Spirit) drops it 2% of the time, less often from 6 levels past the boss and neve
   cells away from noticing you until you attack. Bosses notice you anyway.
 - **Livery of the Four**, from the Fall of Glast Heim: 180 Supper Invitation. Armor that calls on one of the four every 8
   skills: a heal, a stun around you, a burst of ATK and MATK, or a shield.
+- **The Cape He Forgot**, from the Tomb of Remorse: 180 Candle End. A garment for fights with one monster: when you aim a
+  skill at one and no other is near you, you hit harder, act sooner and take less damage for 5 seconds.
 
 The hospital's relics also buy official gear:
 

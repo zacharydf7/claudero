@@ -29,9 +29,9 @@
    "band": "act1",
    "job": "Taekwon",
    "source": "Tier 1 roll (drop alone: median 328 h, 90th percentile 1151 h), or the Cash Shop",
-   "sure": 6.9,
-   "median": 6.9,
-   "p90": 6.9
+   "sure": 6.91,
+   "median": 6.91,
+   "p90": 6.91
   },
   {
    "item": 61118,
@@ -2179,7 +2179,7 @@
    "item": 61213,
    "name": "Jack's Grin",
    "kind": "exclusive",
-   "source": "Pumpkin Wraith (L23), 0.06% a kill, farming a1_fild04",
+   "source": "Jack-o'-Lurker (L26), 0.10% a kill, farming a1_fild04",
    "median": 11.19,
    "p90": 37.18
   },
@@ -5423,6 +5423,15 @@
    "p90": 11.26
   },
   {
+   "item": 61737,
+   "name": "The Cape He Forgot",
+   "kind": "exclusive",
+   "source": "Thanatos (L215), 2.00% a kill, once a run",
+   "median": 8.46,
+   "p90": 27.55,
+   "sure": 14.5
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",
@@ -5588,6 +5597,13 @@
    "instance": "The Fall of Glast Heim",
    "clears": 60,
    "hours": 14.5
+  },
+  {
+   "item": 61737,
+   "name": "The Cape He Forgot",
+   "instance": "Tomb of Remorse",
+   "clears": 60,
+   "hours": 14.5
   }
  ],
  "refines": [
@@ -5723,14 +5739,14 @@
  "marks": [
   {
    "band": "act1",
-   "perHour": 18.12,
+   "perHour": 18.1,
    "chase": {
     "price": 225,
-    "hours": 17.15
+    "hours": 17.18
    },
    "sources": {
     "shards": 5.8,
-    "bestiary": 5.85,
+    "bestiary": 5.83,
     "album": 3.38,
     "collection": 1.74,
     "bounties": 1.35

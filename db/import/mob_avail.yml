@@ -1730,3 +1730,33 @@ Body:
     Sprite: MG_M_UNDEAD_KNIGHT
   - Mob: GF_KING
     Sprite: md_gh_king_schmidt
+  - Mob: TR_DIARY
+    Sprite: BOOK_OF_DEATH
+  - Mob: TR_TRUNK
+    Sprite: VOID_MIMIC
+  - Mob: TR_TREE
+    Sprite: ELDEST
+  - Mob: TR_GRUDGE
+    Sprite: THA_ODIUM
+  - Mob: TR_ACHE
+    Sprite: THA_DOLOR
+  - Mob: TR_COMFORT
+    Sprite: SOLACE
+  - Mob: TR_SHELTER
+    Sprite: SHELTER
+  - Mob: TR_PATIENCE
+    Sprite: OBSERVATION
+  - Mob: TR_ANGER
+    Sprite: THA_ANGER
+  - Mob: TR_AMBITION
+    Sprite: THA_RESENT
+  - Mob: TR_RETRIBUTION
+    Sprite: RETRIBUTION
+  - Mob: TR_FEAR
+    Sprite: THA_HORROR
+  - Mob: TR_REGRET
+    Sprite: THA_REGRET
+  - Mob: TR_PITY
+    Sprite: EMPATHIZER
+  - Mob: TR_THANATOS
+    Sprite: MD_THANATOS

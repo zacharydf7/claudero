@@ -92,7 +92,7 @@ Monday it opens next.
 ## Memory Instances
 
 The same NPCs also open **Memory Instances**: a few of the old world's instances, as they were, for a party. The
-Unmade's is the exception: a new story on an old map, made for one player. Choose
+Unmade's two are the exceptions: new stories on old maps, made for one player. Choose
 **Memory Instances**, then pick one. The list shows the power each takes and the party it was built for. Each camp
 opens its own:
 
@@ -109,8 +109,9 @@ opens its own:
   Garden, whose monsters are level 185 to 195, from base level 185; and the Villa of Deception, whose monsters are level
   190 to 197, from base level 190. The last four open once you've beaten the Valkyrie Queen, and the long scenes on the
   way are skipped once your account has cleared them.
-- **Selvage (the Unmade):** the Fall of Glast Heim, whose monsters are level 204 to 214, from base level 200, once you've
-  finished Outward. Torhild opens it, in the west of the camp.
+- **Selvage (the Unmade):** the Fall of Glast Heim, whose monsters are level 204 to 214, and the Tomb of Remorse, whose
+  monsters are level 206 to 215, both from base level 200, once you've finished Outward. Torhild opens them, in the west
+  of the camp.
 
 They only open for a party, so if you're on your own, the NPC offers to make you a party of one. The party leader
 opens the instance, and the rest of the party steps in through the same NPC. No classic quests are needed first.
@@ -123,7 +124,7 @@ relics. Trade them for a unique found nowhere else, among other rewards (see the
 floor. It takes you up for free to the highest floor you or your party has opened in that run. The run closes once everyone
 has been out for 5 minutes, or 4 hours after it opened, and the next one starts from the bottom.
 
-Apart from the relics and uniques, and everything in the Fall of Glast Heim, the monsters and drops are the classic
+Apart from the relics and uniques, and everything in the Unmade's two, the monsters and drops are the classic
 ones, with two changes because you can go in as often as you like. Only the last boss gives a boss's extra loot, and the MVPs and mini-bosses on the way up the
 Endless Tower have a fifth of their usual drop chances. The Sky Fortress, the Temple of the Demon God, the Water
 Garden and the Villa of Deception are also adjusted so one player can clear them. The HP of every boss in the temple

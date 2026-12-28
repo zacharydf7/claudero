@@ -147,7 +147,9 @@ PLACES = {
     'gnawed-small': ('gnawed_heart', 'Something Small#gh'), 'gnawed-picky': ('gnawed_heart', 'Picky Eater#gh'),
     'glast-agneta': ('glast_fall', 'Sister Agneta#gf'), 'glast-stable': ('glast_fall', 'Stable Hand#gf'),
     'glast-knight': ('glast_fall', 'White Knight#gf'), 'glast-captain': ('glast_fall', 'Khalitzburg#gf'),
-    'glast-king': ('glast_fall', 'King Schmidt#gf')}
+    'glast-king': ('glast_fall', 'King Schmidt#gf'), 'tomb-corbin': ('tomb_of_remorse', 'Corbin#tra'),
+    'tomb-comfort': ('tomb_of_remorse', 'Comfort#tra0'), 'tomb-oath': ('tomb_of_remorse', 'Oath#tro2'),
+    'tomb-grave': ('tomb_of_remorse', 'His Horse#trs4'), 'tomb-thanatos': ('tomb_of_remorse', 'Thanatos#tr')}
 
 
 def pictures():

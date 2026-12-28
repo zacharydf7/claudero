@@ -1,0 +1,800 @@
+//===== The Tomb of Remorse ==================================
+//= A Memory Instance (memory_instances.txt, #276) for fourth classes, made for one player, on the official map. Every
+//= time Thanatos got stronger, he left a part of himself here: nine by the end. In each of three places the players
+//= take one of three along, whose boon works for all of them until the end of the run. The two they leave stand in the
+//= last crypt, and join Thanatos there with what the players turned down: one place's two at the start, at 70% and at
+//= 40% of his HP. First come the house, whose six rooms have to go quiet (S_House), the hall, whose three oaths want
+//= somebody standing on them (S_Hall), and the graves, whose candles have to be lit in the order he lost the people in
+//= them (OnCandle). 'Part is where the run is: 0 the house, 2 the hall, 4 the graves, 6 the last crypt, 7 the fight, 8
+//= all over, and the odd ones in between while the players choose. The nine count from 0, three for each place, and
+//= 'Took has a bit for each one taken.
+//============================================================
+
+1@spa2	mapflag	loadevent
+
+// OnPCLoadMapEvent doesn't run in an instance's own scripts, so this one passes it on.
+-	script	TombLoad	-1,{
+	end;
+
+OnPCLoadMapEvent:
+	.@run = instance_id(IM_PARTY);
+	if (strcharinfo(3) == instance_mapname("1@spa2", .@run))
+		doevent instance_npcname("TombOfRemorse", .@run) + "::OnMarks";
+	end;
+}
+
+1@spa2,1,1,0	script	TombOfRemorse	-1,{
+	end;
+
+OnInit:
+	setarray .Name$, "Comfort", "Shelter", "Patience", "Anger", "Ambition", "Retribution", "Fear", "Regret", "Pity";
+	// what each does for the players who take it, and in the last crypt when they don't
+	setarray .Boon$, "2% of your HP and SP back every 3 seconds.",
+		"monsters do 20% less damage to you.",
+		"one second longer to get away from his big attacks.",
+		"every monster in the last crypt takes 25% more damage.",
+		"ASPD +20%, after-cast delay -20%.",
+		"whenever one of his big attacks catches somebody, every monster takes 40% more damage for 8 seconds.",
+		"you move 25% faster.",
+		"the next time you die, you get up again with 50% of your HP. Once for each of you.",
+		"while you're below 40% HP, monsters do 40% less damage to you.";
+	setarray .Left$, "heals him by 1% every 5 seconds.",
+		"makes him take 40% less damage.",
+		"leaves you one second less to get away from his big attacks.",
+		"makes his big attacks take 15% more of your HP.",
+		"makes his big attacks come around faster: every 18 seconds, not every 26.",
+		"watches your hands for 3 seconds each round. Hurt Thanatos then, and everybody loses 20% of their HP.",
+		"screams each round, and nobody can move for 2 seconds.",
+		"gets up again once.",
+		"won't let him fall below 10% HP.";
+	// what each says when it joins him
+	setarray .Joins$, "Comfort : Shh. It's all right. You can stop now.",
+		"Shelter : Nothing gets through me. That's all I'm for.",
+		"Patience : I waited for you, too.",
+		"Anger : MY TURN!",
+		"Ambition : You had your chance with me.",
+		"Retribution : An answer for every blow.",
+		"Fear : It's you! It's you! Oh no, it's you!",
+		"Regret : You stood at the door for a long time. So did he.",
+		"Pity : Look at him. How can you?";
+	// what the players find when a room goes quiet, in the order of 'RoomX
+	setarray .Found$, "Letters, on every shelf. He got them. He didn't open them.",
+		"Somebody cut a child's height into the shelf, up to nine years old, and then a few more lines, guessing.",
+		"The piano's lid is down. Somebody wrote \"not now\" in the dust.",
+		"A portrait of four people. One of the faces has been scratched out, very carefully.",
+		"A wooden sword hangs over the fireplace. The hook above it is for a real one.",
+		"A stone angel. Its hands are worn smooth, as high up as a child can reach.";
+	setarray .Oath$, "\"Nobody will ever take anything from me again.\"", "\"Then I'll need nothing.\"",
+		"\"Then I'll need nobody.\"";
+	end;
+
+OnInstanceInit:
+	'Map$ = instance_mapname("1@spa2");
+	setarray 'RoomX, 30, 74, 30, 74, 30, 74;
+	setarray 'RoomY, 206, 206, 228, 228, 250, 250;
+	setarray 'OathX, 204, 226, 215;
+	setarray 'OathY, 230, 230, 216;
+	setarray 'GraveX, 33, 83, 33, 83, 57;
+	setarray 'GraveY, 29, 29, 57, 57, 54;
+	// Where each of the nine stands in the last crypt, and the four places its light can be
+	setarray 'LeftX, 187, 192, 185, 236, 231, 238, 206, 211, 218;
+	setarray 'LeftY, 66, 60, 57, 66, 60, 57, 82, 81, 82;
+	setarray 'LightX, 204, 216, 204, 216;
+	setarray 'LightY, 65, 65, 56, 56;
+	for (.@i = 0; .@i < 9; .@i++) {
+		disablenpc instance_npcname(.Name$[.@i] + "#tra" + .@i);
+		disablenpc instance_npcname(.Name$[.@i] + "#trg" + .@i);
+	}
+	for (.@i = 0; .@i < 5; .@i++)
+		disablenpc instance_npcname("#trcandle" + .@i);
+	for (.@i = 0; .@i < 4; .@i++)
+		disablenpc instance_npcname("#trlight" + .@i);
+	setarray .@door$, "#trdoor2", "#trdoor4", "#trdoor6", "Corbin#trb";
+	for (.@i = 0; .@i < getarraysize(.@door$); .@i++)
+		disablenpc instance_npcname(.@door$[.@i]);
+	// the house: five in every room
+	for (.@i = 0; .@i < 6; .@i++) {
+		.@x = 'RoomX[.@i];
+		.@y = 'RoomY[.@i];
+		setarray .@who, 31840, 31840, 31841, 31841, 31842;
+		for (.@k = 0; .@k < 5; .@k++) {
+			areamonster 'Map$, .@x - 8, .@y - 6, .@x + 8, .@y + 4, "--ja--", .@who[.@k], 1;
+			'Foe[5 * .@i + .@k] = $@mobid[0];
+		}
+	}
+	areamonster 'Map$, 200, 212, 232, 242, "--ja--", 31843, 8;
+	areamonster 'Map$, 26, 18, 90, 34, "--ja--", 31844, 5;
+	areamonster 'Map$, 26, 46, 90, 62, "--ja--", 31844, 5;
+	// The graves: 'Order is who he lost first, second and so on. Every stone but one names its neighbor in it, before or
+	// after, and that one says which it was, so the five of them always give one order.
+	for (.@i = 0; .@i < 5; .@i++)
+		'Order[.@i] = .@i;
+	for (.@i = 4; .@i > 0; .@i--) {
+		.@k = rand(.@i + 1);
+		.@was = 'Order[.@i];
+		'Order[.@i] = 'Order[.@k];
+		'Order[.@k] = .@was;
+	}
+	.@free = rand(5);
+	for (.@i = 0; .@i < 5; .@i++) {
+		'Told['Order[.@i]] = .@i < .@free ? 1 : .@i > .@free ? 2 : 0;
+		'Place['Order[.@i]] = .@i;
+	}
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!getmapusers('Map$))
+		end;	// It all waits for whoever died to come back.
+	if ('Clock++ % 3 == 0)
+		callsub S_Boons;
+	switch ('Part) {
+	case 0: callsub S_House; break;
+	case 2: callsub S_Hall; break;
+	case 7: callsub S_Fight; break;
+	}
+	end;
+
+// OnMarks: the attached player has just come onto the map (TombLoad).
+OnMarks:
+	callsub S_Marks;
+	end;
+
+// S_Marks: the attached player's minimap shows what's still to do.
+S_Marks:
+	for (.@i = 0; .@i < 6; .@i++)
+		viewpoint 'Part == 0 && !('Quiet & 1 << .@i) ? 1 : 2, 'RoomX[.@i], 'RoomY[.@i], 1 + .@i, 0xFF5544;
+	for (.@i = 0; .@i < 3; .@i++)
+		viewpoint 'Part == 2 && 'Held[.@i] < 15 ? 1 : 2, 'OathX[.@i], 'OathY[.@i], 7 + .@i, 0x66CCFF;
+	for (.@i = 0; .@i < 5; .@i++)
+		viewpoint 'Part == 4 && 'Place[.@i] >= 'Lit ? 1 : 2, 'GraveX[.@i], 'GraveY[.@i], 10 + .@i, 0xFFCC44;
+	// the three to choose from, then the way on
+	viewpoint 'Part == 1 ? 1 : 2, 52, 245, 15, 0x99DD77;
+	viewpoint 'Part == 3 ? 1 : 2, 215, 231, 16, 0x99DD77;
+	viewpoint 'Part == 5 ? 1 : 2, 57, 77, 17, 0x99DD77;
+	viewpoint 'Part > 1 ? 1 : 2, 52, 257, 18, 0xFFFFFF;
+	viewpoint 'Part > 3 ? 1 : 2, 213, 252, 19, 0xFFFFFF;
+	viewpoint 'Part > 5 ? 1 : 2, 57, 84, 20, 0xFFFFFF;
+	return;
+
+S_Remark:
+	.@n = getmapunits(BL_PC, 'Map$, .@aids);
+	for (.@k = 0; .@k < .@n; .@k++) {
+		if (attachrid(.@aids[.@k]))
+			callsub S_Marks;
+	}
+	if (.@n)
+		detachrid;
+	return;
+
+// S_Say "<text>"{, <color>}
+S_Say:
+	mapannounce 'Map$, getarg(0), bc_map, getarg(1, 0xFFCC44);
+	return;
+
+// S_Boons: what the ones they took do for every player, every 3 seconds.
+S_Boons:
+	.@n = 'Took ? getmapunits(BL_PC, 'Map$, .@aids) : 0;
+	for (.@k = 0; .@k < .@n; .@k++) {
+		if (!attachrid(.@aids[.@k]))
+			continue;
+		if ('Took & 1 << 7)
+			callsub S_Regret;
+		if (!Hp) {
+			detachrid;
+			continue;
+		}
+		if ('Took & 1)
+			percentheal 2, 2;
+		if ('Took & 1 << 1)
+			bonus_script "{ bonus2 bSubRace,RC_All,20; }", 5, 1|8|1024, 1;
+		if ('Took & 1 << 4)
+			bonus_script "{ bonus bAspdRate,20; bonus bDelayrate,-20; }", 5, 1|8|1024, 1;
+		if ('Took & 1 << 6)
+			bonus_script "{ bonus bSpeedRate,25; }", 5, 1|8|1024, 1;
+		if ('Took & 1 << 8 && Hp < MaxHp / 5 * 2)
+			bonus_script "{ bonus2 bSubRace,RC_All,40; }", 3, 1|8|1024, 1;
+		detachrid;
+	}
+	return;
+
+// S_Regret: gives the attached player Kaizel for 6 seconds at a time, until it has raised them. It lasts longer than
+// the 3 seconds between two calls, so one that's gone early has been used.
+S_Regret:
+	.@i = inarray('Raise, getcharid(0));
+	if (.@i < 0) {
+		.@i = getarraysize('Raise);
+		'Raise[.@i] = getcharid(0);
+		'RaiseAt[.@i] = 0;
+	}
+	if ('RaiseAt[.@i] == -1)
+		return;
+	if (!Hp) {
+		if ('RaiseAt[.@i])	// it raised them, and they've died again since the last call
+			'RaiseAt[.@i] = -1;
+		return;
+	}
+	if (getstatus(SC_KAIZEL)) {
+		if ('RaiseAt[.@i])
+			callsub S_Raise, .@i;
+		return;
+	}
+	if ('RaiseAt[.@i] && gettimetick(2) < 'RaiseAt[.@i] + 5) {
+		'RaiseAt[.@i] = -1;
+		dispbottom "Regret : There. I've done that for you once. Don't make me sorry.", 0xFFCC44;
+		return;
+	}
+	callsub S_Raise, .@i;
+	return;
+
+S_Raise:
+	sc_start SC_KAIZEL, 6000, 5;
+	'RaiseAt[getarg(0)] = gettimetick(2);
+	return;
+
+//----- 1. The house: its six rooms have to go quiet -----
+S_House:
+	if ('Clock % 2)
+		return;
+	for (.@i = 0; .@i < 6; .@i++) {
+		if ('Quiet & 1 << .@i)
+			continue;
+		for (.@k = 0; .@k < 5; .@k++) {
+			if (callfunc("F_Alive", 'Foe[5 * .@i + .@k]))
+				break;
+		}
+		if (.@k < 5)
+			continue;
+		'Quiet |= 1 << .@i;
+		.@n = callfunc("F_BitCount", 'Quiet);
+		callsub S_Say, .Found$[.@i] + " (Quiet rooms: " + .@n + " of 6)";
+		if (.@n == 6)
+			callsub S_Offer, 0;
+		else
+			callsub S_Remark;
+	}
+	return;
+
+// S_Offer <place>: its three come out to be chosen from.
+S_Offer:
+	'Part = 2 * getarg(0) + 1;
+	for (.@i = 3 * getarg(0); .@i < 3 * getarg(0) + 3; .@i++) {
+		enablenpc instance_npcname(.Name$[.@i] + "#tra" + .@i);
+		specialeffect EF_READYPORTAL2, AREA, instance_npcname(.Name$[.@i] + "#tra" + .@i);
+	}
+	callsub S_Say, "Three of them have come out. You can take one along. They're marked on your map.", 0x99DD77;
+	callsub S_Remark;
+	return;
+
+// OnTake: the attached player takes @tombpick along, for the whole party.
+OnTake:
+	.@place = @tombpick / 3;
+	if ('Part != 2 * .@place + 1)
+		end;
+	'Took |= 1 << @tombpick;
+	'Part++;
+	for (.@i = 3 * .@place; .@i < 3 * .@place + 3; .@i++) {
+		disablenpc instance_npcname(.Name$[.@i] + "#tra" + .@i);
+		if (.@i == @tombpick)
+			continue;
+		enablenpc instance_npcname(.Name$[.@i] + "#trg" + .@i);
+		.@left$ += (.@left$ == "" ? "" : " and ") + .Name$[.@i];
+	}
+	specialeffect2 EF_BLESSING;
+	enablenpc instance_npcname("#trdoor" + 'Part);
+	callsub S_Say, .Name$[@tombpick] + " comes with you. " + .@left$ + " will be waiting downstairs.", 0x99DD77;
+	detachrid;
+	callsub S_Boons;
+	callsub S_Remark;
+	end;
+
+//----- 2. The hall: somebody has to stand on each oath for 15 seconds -----
+S_Hall:
+	for (.@i = 0; .@i < 3; .@i++) {
+		if ('Held[.@i] >= 15)
+			continue;
+		if (!callfunc("F_Living", 'Map$, 'OathX[.@i], 'OathY[.@i], 2))
+			continue;
+		if (!'Held[.@i])
+			callsub S_Aches, 'OathX[.@i], 'OathY[.@i], 3 + min(6, getmapusers('Map$) + 0), 6;
+		'Held[.@i]++;
+		if ('Held[.@i] < 15) {
+			if ('Held[.@i] % 3 == 0)
+				callsub S_Say, "The oath: " + 'Held[.@i] + " of 15 seconds.", 0x66CCFF;
+			continue;
+		}
+		disablenpc instance_npcname("Oath#tro" + .@i);
+		callsub S_Say, .Oath$['Oaths] + " (Oaths: " + ('Oaths + 1) + " of 3)";
+		'Oaths++;
+		if ('Oaths == 3)
+			callsub S_Offer, 1;
+		else
+			callsub S_Remark;
+	}
+	return;
+
+// S_Aches <x>, <y>, <how many>, <cells>: that many Small Aches come up around a spot, after whoever is near it.
+S_Aches:
+	.@near = callfunc("F_Living", 'Map$, getarg(0), getarg(1), getarg(3));
+	areamonster 'Map$, getarg(0) - getarg(3), getarg(1) - getarg(3), getarg(0) + getarg(3), getarg(1) + getarg(3),
+		"--ja--", 31844, getarg(2);
+	copyarray .@gids, $@mobid, getarg(2);
+	for (.@a = 0; .@a < getarg(2) && .@near; .@a++)
+		unitattack .@gids[.@a], .@near;
+	return;
+
+//----- 3. The graves: a candle on each, in the order he lost them -----
+// OnCandle: the attached player lights the candle on grave @tombgrave.
+OnCandle:
+	if ('Part != 4 || 'Place[@tombgrave] < 'Lit)
+		end;
+	.@x = 'GraveX[@tombgrave];
+	.@y = 'GraveY[@tombgrave];
+	if ('Place[@tombgrave] != 'Lit) {
+		dispbottom "It goes out again. This wasn't the next one he lost.", 0xFF7755;
+		.@foes = min(4, 10 - 'Woke);	// no more than ten in a run, so nobody lights them for the EXP
+		if (.@foes) {
+			'Woke += .@foes;
+			callsub S_Aches, .@x, .@y, .@foes, 3;
+		}
+		end;
+	}
+	'Lit++;
+	enablenpc instance_npcname("#trcandle" + @tombgrave);
+	soundeffectall "effect\\ef_firewall.wav", 0, 'Map$;
+	callsub S_Say, "It stays lit. (Candles: " + 'Lit + " of 5)";
+	detachrid;
+	if ('Lit == 5)
+		callsub S_Offer, 2;
+	else
+		callsub S_Remark;
+	end;
+
+//----- 4. The last crypt -----
+OnFight:
+	disablenpc instance_npcname("Thanatos#tr");
+	monster 'Map$, 210, 60, "Thanatos", 31854, 1;
+	'Boss = $@mobid[0];
+	callfunc "F_MemBossHp", 'Boss, 'Map$;
+	unitattack 'Boss, getcharid(3);
+	'Beat = 'At = 'Joined = 'Fury = 'Back = 0;
+	'CutAt = 'DarkAt = -1;
+	'Part = 7;
+	callsub S_Join;
+	callsub S_Remark;
+	end;
+
+// S_Join: the next place's two join him.
+S_Join:
+	for (.@i = 3 * 'Joined; .@i < 3 * 'Joined + 3; .@i++) {
+		if ('Took & 1 << .@i)
+			continue;
+		disablenpc instance_npcname(.Name$[.@i] + "#trg" + .@i);
+		callsub S_Guard, .@i;
+		callsub S_Say, .Joins$[.@i] + " (" + .Name$[.@i] + " " + .Left$[.@i] + ")", 0xFF7755;
+	}
+	'Joined++;
+	return;
+
+S_Guard:
+	.@g = getarg(0);
+	monster 'Map$, 'LeftX[.@g], 'LeftY[.@g], .Name$[.@g], 31845 + .@g, 1;
+	'Guard[.@g] = $@mobid[0];
+	callfunc "F_MemBossHp", 'Guard[.@g], 'Map$;
+	'Stands |= 1 << .@g;
+	if (.@g == 8) {
+		getunitdata 'Boss, .@mob;
+		setunitdata 'Boss, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 10;
+	}
+	return;
+
+S_Fight:
+	if ('MemDone) {	// F_MemClear
+		callsub S_Won;
+		return;
+	}
+	.@near = callfunc("F_Living", 'Map$, 210, 66, 30);
+	if (!.@near)
+		return;
+	getunitdata 'Boss, .@mob;
+	.@max = .@mob[UMOB_MAXHP];
+	if ('Joined < 3 && .@mob[UMOB_HP] < .@max / 100 * ('Joined == 1 ? 70 : 40))
+		callsub S_Join;
+	callsub S_Guards;
+	// Comfort
+	if ('Stands & 1 && 'Clock % 5 == 0) {
+		setunitdata 'Boss, UMOB_HP, min(.@max, .@mob[UMOB_HP] + .@max / 100);
+		emotion ET_THROB, 'Guard[0];
+	}
+	if ('Stands & 1 << 8 && !'Spared && .@mob[UMOB_HP] <= .@max / 10 + 1) {
+		'Spared = true;
+		callsub S_Say, "Pity : Enough! Can't you see it's enough? (Nothing can hurt him now until Pity falls.)", 0xFFB366;
+	}
+	// what everything takes
+	.@takes = ('Took & 1 << 3 ? 125 : 100) * (gettimetick(2) < 'Fury ? 140 : 100) / 100;
+	setunitdata 'Boss, UMOB_DAMAGETAKEN, .@takes * ('Stands & 1 << 1 ? 60 : 100) / 100;
+	for (.@i = 0; .@i < 9; .@i++) {
+		if ('Stands & 1 << .@i)
+			setunitdata 'Guard[.@i], UMOB_DAMAGETAKEN, .@takes;
+	}
+	// how long his big attacks take to land, and how hard they do
+	.@wait = 3 + ('Took >> 2 & 1) - ('Stands >> 2 & 1);
+	.@more = 'Stands & 1 << 3 ? 15 : 0;
+	if ('Beat == 'CutAt)
+		callsub S_Cut, 30 + .@more;
+	if ('Beat == 'DarkAt)
+		callsub S_Dark, 40 + .@more;
+	'Beat++;
+	if (!'At)	// Ambition changes how long a round is, but never the one that's going on.
+		'Half = 'Stands & 1 << 4 ? 9 : 13;
+	.@at = 'At;
+	'At = ('At + 1) % (2 * 'Half);
+	if (.@at == 2) {
+		callfunc "F_BossHold", 'Boss;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@near;
+		'CutX = .@mob[UMOB_X];
+		'CutY = .@mob[UMOB_Y];
+		.@dir = callfunc("F_Dir", .@x - 'CutX, .@y - 'CutY);
+		setarray .@dx, 0, -1, -1, -1, 0, 1, 1, 1;
+		setarray .@dy, 1, 1, 0, -1, -1, -1, 0, 1;
+		'StepX = .@dx[.@dir];
+		'StepY = .@dy[.@dir];
+		for (.@i = 0; .@i < 5; .@i++) {
+			movenpc instance_npcname("#trcut" + .@i), 'CutX + 'StepX * (2 + 3 * .@i), 'CutY + 'StepY * (2 + 3 * .@i);
+			specialeffect EF_LOCKON, AREA, instance_npcname("#trcut" + .@i);
+		}
+		'CutAt = 'Beat - 1 + .@wait;
+		callsub S_Say, "Thanatos draws a line on the floor with his sword. Step off it!", 0xFFB366;
+	} else if (.@at == 'Half + 2) {
+		'Light = rand(4);
+		for (.@i = 0; .@i < 4; .@i++) {
+			// not where they are already
+			if (!getareausers('Map$, 'LightX['Light] - 3, 'LightY['Light] - 3, 'LightX['Light] + 3, 'LightY['Light] + 3))
+				break;
+			'Light = ('Light + 1) % 4;
+		}
+		enablenpc instance_npcname("#trlight" + 'Light);
+		specialeffect EF_READYPORTAL2, AREA, instance_npcname("#trlight" + 'Light);
+		'DarkAt = 'Beat + .@wait;
+		callsub S_Say, "It's getting dark. Stand by the light!", 0xFFB366;
+	}
+	if ('Stands & 1 << 5)
+		callsub S_Hands, .@at, .@mob[UMOB_HP], .@max / 200;
+	if ('Stands & 1 << 6 && .@at == 'Half + 7) {
+		emotion ET_SURPRISE, 'Guard[6];
+		callsub S_Say, "Fear screams, and your legs won't move.", 0xFFB366;
+		.@n = getareaunits(BL_PC, 'Map$, 184, 50, 239, 89, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_FEAR, 2000, 1, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .@aids[.@i];
+	}
+	return;
+
+// S_Guards: who of them still stands. Regret gets up again, once, 6 seconds after it falls.
+S_Guards:
+	for (.@i = 0; .@i < 9; .@i++) {
+		if (!('Stands & 1 << .@i) || callfunc("F_Alive", 'Guard[.@i]))
+			continue;
+		'Stands &= ~(1 << .@i);
+		if (.@i == 8)
+			setunitdata 'Boss, UMOB_HPMARK, 0;
+		if (.@i == 7 && !'Back) {
+			'Back = gettimetick(2) + 6;
+			callsub S_Say, "Regret lies down. It isn't finished with you.", 0xFFB366;
+		} else
+			callsub S_Say, .Name$[.@i] + " lets go of him.", 0x99DD77;
+	}
+	if ('Back > 0 && gettimetick(2) >= 'Back) {
+		'Back = -1;
+		callsub S_Guard, 7;
+		callsub S_Say, "Regret gets up again.", 0xFF7755;
+	}
+	return;
+
+// S_Cut <percent>: his sword comes down along the line, 16 cells long and 3 wide.
+S_Cut:
+	for (.@i = 0; .@i < 5; .@i++)
+		specialeffect EF_BASH3D, AREA, instance_npcname("#trcut" + .@i);
+	if (callfunc("F_Line", 'Map$, 'CutX, 'CutY, 'CutX + 15 * 'StepX, 'CutY + 15 * 'StepY, getarg(0),
+		"His sword came down on the line, and on you."))
+		callsub S_Answer;
+	setunitdata 'Boss, UMOB_MODE, getmonsterinfo(31854, MOB_MODE);
+	.@near = callfunc("F_Living", 'Map$, 210, 66, 30);
+	if (.@near)
+		unitattack 'Boss, .@near;
+	return;
+
+// S_Dark <percent>: the dark takes everybody more than 3 cells from the light.
+S_Dark:
+	disablenpc instance_npcname("#trlight" + 'Light);
+	.@n = getareaunits(BL_PC, 'Map$, 184, 50, 239, 89, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		if (isdead(.@aids[.@i]) || distance(.@x, .@y, 'LightX['Light], 'LightY['Light]) <= 3)
+			continue;
+		callfunc "F_Struck", .@aids[.@i], getarg(0), "The dark got to you. The light was the only safe place.";
+		callsub S_Answer;
+	}
+	return;
+
+// S_Answer: one of his big attacks has caught somebody, which Retribution answers if they took it.
+S_Answer:
+	if ('Took & 1 << 5 && gettimetick(2) >= 'Fury) {
+		'Fury = gettimetick(2) + 8;
+		callsub S_Say, "Retribution : Now you. (Every monster takes 40% more damage for 8 seconds.)", 0x99DD77;
+	}
+	return;
+
+// S_Hands <second of the round>, <his HP>, <what doesn't count>: Retribution warns the players, and from 2 seconds
+// later watches for 3 seconds whether they hurt him.
+S_Hands:
+	if (getarg(0) == 5) {
+		'Warned = true;
+		callsub S_Say, "Retribution looks at your hands. In 2 seconds, stop hurting Thanatos for 3 seconds!", 0xFFB366;
+	}
+	if (!'Warned)	// it joined too late in this round to warn anybody
+		return;
+	if (getarg(0) == 7)
+		'WasHp = getarg(1);
+	else if (getarg(0) == 10 && getarg(1) < 'WasHp - getarg(2)) {
+		callsub S_Say, "Retribution : I saw that.", 0xFF7755;
+		.@n = getareaunits(BL_PC, 'Map$, 184, 50, 239, 89, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			callfunc "F_Struck", .@aids[.@i], 20, "Retribution gave you back what you gave him.";
+	}
+	return;
+
+S_Won:
+	for (.@i = 0; .@i < 9; .@i++) {
+		if ('Stands & 1 << .@i)
+			removemonster 'Guard[.@i];
+	}
+	disablenpc instance_npcname("#trlight" + 'Light);
+	'Stands = 0;
+	'Part = 8;
+	enablenpc instance_npcname("Corbin#trb");
+	callsub S_Say, "Thanatos : Nine. ...That's everybody.", 0x99DD77;
+	callsub S_Remark;
+	return;
+}
+
+1@spa2,1,2,0	script	#trcut0	HIDDEN_NPC,{
+	end;
+}
+1@spa2,1,2,0	duplicate(#trcut0)	#trcut1	HIDDEN_NPC
+1@spa2,1,2,0	duplicate(#trcut0)	#trcut2	HIDDEN_NPC
+1@spa2,1,2,0	duplicate(#trcut0)	#trcut3	HIDDEN_NPC
+1@spa2,1,2,0	duplicate(#trcut0)	#trcut4	HIDDEN_NPC
+1@spa2,204,65,0	duplicate(#trcut0)	#trlight0	4_ENERGY_WHITE
+1@spa2,216,65,0	duplicate(#trcut0)	#trlight1	4_ENERGY_WHITE
+1@spa2,204,56,0	duplicate(#trcut0)	#trlight2	4_ENERGY_WHITE
+1@spa2,216,56,0	duplicate(#trcut0)	#trlight3	4_ENERGY_WHITE
+1@spa2,33,29,0	duplicate(#trcut0)	#trcandle0	4_BONFIRE
+1@spa2,83,29,0	duplicate(#trcut0)	#trcandle1	4_BONFIRE
+1@spa2,33,57,0	duplicate(#trcut0)	#trcandle2	4_BONFIRE
+1@spa2,83,57,0	duplicate(#trcut0)	#trcandle3	4_BONFIRE
+1@spa2,57,54,0	duplicate(#trcut0)	#trcandle4	4_BONFIRE
+
+//----- The doors, and back -----
+1@spa2,52,258,0	warp	#trdoor2	1,1,1@spa2,215,202
+1@spa2,215,198,0	warp	#trback2	1,1,1@spa2,52,253
+1@spa2,213,254,0	warp	#trdoor4	1,1,1@spa2,57,20
+1@spa2,57,16,0	warp	#trback4	1,1,1@spa2,215,240
+1@spa2,57,84,0	warp	#trdoor6	1,1,1@spa2,210,84
+1@spa2,210,89,0	warp	#trback6	1,1,1@spa2,57,79
+
+//----- Corbin, who keeps the house: where players come in, and by the chest at the end -----
+1@spa2,55,202,3	script	Corbin#tra	20783,{
+	.@map$ = instance_mapname("1@spa2");
+	if (!callfunc("F_MemSeen", "Tomb of Remorse") && !@tombtold) {
+		@tombtold = true;
+		mes "[Corbin]";
+		mes "Wipe your feet. I know. Do it anyway.";
+		next;
+		mes "[Corbin]";
+		mes "He grew up in this house. Then somebody took it all away from him in one night, and he decided nobody " +
+			"would ever do that again. So he got strong. You'll have heard how strong.";
+		next;
+		mes "[Corbin]";
+		mes "Being strong takes up room in a person. Every time he needed more, he came down here with one of the things " +
+			"he wasn't using, put it behind a door, and didn't look back. Nine times.";
+		next;
+		mes "[Corbin]";
+		mes "He's in the last crypt now, what there is of him. He came to fetch them, and forgot what they were.";
+		next;
+	}
+	mes "[Corbin]";
+	switch ('Part < 6 && 'Part % 2 ? 5 : 'Part / 2) {
+	case 5:
+		mes "Three of them have come out to look at you. You can only take one. It's no use asking me " +
+			"which.";
+		break;
+	case 0:
+		mes "The rooms first, please. All six. The furniture has been getting ideas.";
+		mes "^777777(They're marked on your map.)^000000";
+		break;
+	case 1:
+		mes "The hall is through the door at the end of the carpet. He swore three things in there. Stand where he " +
+			"stood.";
+		break;
+	case 2:
+		mes "The graves are behind his chair. Five of them, and a candle for each. He lit them in the order he lost the " +
+			"people in them. So must you.";
+		break;
+	case 3:
+		mes "He's in the last crypt. So are the six you didn't take. They've been left behind twice now, so I " +
+			"wouldn't expect a welcome.";
+		break;
+	default:
+		mes "It's very quiet. I've put the kettle on.";
+	}
+	next;
+	// He takes people who had to come in again back to where the run is.
+	.@far = min('Part / 2, 3);
+	setarray .@to$, "", "Take me to the hall:", "Take me to the graves:", "Take me to the last crypt:";
+	.@pick = select(.@to$[.@far] + "Stay here:Back to Selvage") + !.@far;
+	switch (.@pick) {
+	case 1:
+		setarray .@x, 0, 215, 57, 210;
+		setarray .@y, 0, 202, 20, 84;
+		warp .@map$, .@x[.@far], .@y[.@far];
+		end;
+	case 3:
+		MemBack = 0;
+		warp "a6_camp", $@MemBackX[6], $@MemBackY[6];
+		end;
+	}
+	close;
+}
+
+1@spa2,213,56,3	script	Corbin#trb	20783,{
+	mes "[Corbin]";
+	mes "He's asleep. I'll see to him.";
+	mes "They've gone up, all nine of them. I can hear them arguing about the rooms.";
+	next;
+	if (select("Back to Selvage:Stay") == 2)
+		close;
+	MemBack = 0;
+	warp "a6_camp", $@MemBackX[6], $@MemBackY[6];
+	end;
+}
+
+//----- The nine: first the three of each place to choose from -----
+1@spa2,48,244,5	script	Comfort#tra0	1703,{
+	.@i = atoi(charat(strnpcinfo(2), 3));
+	.@who$ = "[" + strnpcinfo(1) + "]";
+	mes .@who$;
+	switch (.@i) {
+	case 0:
+		mes "I used to sit on the end of his bed and play until he fell asleep. Do you sleep all right?";
+		break;
+	case 1:
+		mes "I kept the rain off him. That's all I ever did. One day he said he didn't feel the rain anymore.";
+		break;
+	case 2:
+		mes "There's no hurry. There never was. He couldn't stand that about me.";
+		break;
+	case 3:
+		mes "He said he didn't need me to WIN anymore. So who's been winning, then? Ask him that! ASK HIM!";
+		break;
+	case 4:
+		mes "He got further with me than with all the others put together. Then he got there, and what's the use of " +
+			"me after that?";
+		break;
+	case 5:
+		mes "I'm an answer for every blow. He ran out of people to give me to.";
+		break;
+	case 6:
+		mes "Behind you! ...No. Sorry. Are you going down there? Can I come? Can we both not go?";
+		break;
+	case 7:
+		mes "I was the next to last. He stood at that door for a long time. Then he shut it.";
+		break;
+	case 8:
+		mes "I was the last. He asked me to look away from something. I wouldn't, so here I am.";
+	}
+	.@run$ = instance_npcname("TombOfRemorse");
+	mes "^008800If you take " + strnpcinfo(1) + ":^000000 " + getvariableofnpc(.Boon$[.@i], "TombOfRemorse");
+	mes "^CC0000If you don't:^000000 in the last crypt, " + strnpcinfo(1) + " "
+		+ getvariableofnpc(.Left$[.@i], "TombOfRemorse");
+	next;
+	if (select("Come with me:Let me think") == 2)
+		close;
+	close2;
+	@tombpick = .@i;
+	doevent .@run$ + "::OnTake";
+	end;
+}
+1@spa2,52,247,4	duplicate(Comfort#tra0)	Shelter#tra1	1701
+1@spa2,56,244,3	duplicate(Comfort#tra0)	Patience#tra2	1700
+1@spa2,209,231,5	duplicate(Comfort#tra0)	Anger#tra3	20775
+1@spa2,215,229,4	duplicate(Comfort#tra0)	Ambition#tra4	20777
+1@spa2,221,231,3	duplicate(Comfort#tra0)	Retribution#tra5	1702
+1@spa2,52,76,5	duplicate(Comfort#tra0)	Fear#tra6	20776
+1@spa2,57,78,4	duplicate(Comfort#tra0)	Regret#tra7	20778
+1@spa2,63,76,3	duplicate(Comfort#tra0)	Pity#tra8	20773
+
+// The ones they left, in the last crypt until they join him.
+1@spa2,187,66,5	script	Comfort#trg0	1703,{
+	mes "[" + strnpcinfo(1) + "]";
+	mes "^777777(Looks at you, and then at him, and says nothing.)^000000";
+	close;
+}
+1@spa2,192,60,5	duplicate(Comfort#trg0)	Shelter#trg1	1701
+1@spa2,185,57,5	duplicate(Comfort#trg0)	Patience#trg2	1700
+1@spa2,236,66,3	duplicate(Comfort#trg0)	Anger#trg3	20775
+1@spa2,231,60,3	duplicate(Comfort#trg0)	Ambition#trg4	20777
+1@spa2,238,57,3	duplicate(Comfort#trg0)	Retribution#trg5	1702
+1@spa2,206,82,5	duplicate(Comfort#trg0)	Fear#trg6	20776
+1@spa2,211,81,4	duplicate(Comfort#trg0)	Regret#trg7	20778
+1@spa2,218,82,3	duplicate(Comfort#trg0)	Pity#trg8	20773
+
+//----- The oaths -----
+1@spa2,204,230,4	script	Oath#tro0	4_ENERGY_BLUE,{
+	mes "[Oath]";
+	mes "The stone is worn where somebody stood on it. Whatever was said here, it still wants a witness.";
+	mes "^777777(Stay within 2 cells of it for 15 seconds in total. The seconds you've stood still count if you " +
+		"leave.)^000000";
+	close;
+}
+1@spa2,226,230,4	duplicate(Oath#tro0)	Oath#tro1	4_ENERGY_BLUE
+1@spa2,215,216,4	duplicate(Oath#tro0)	Oath#tro2	4_ENERGY_BLUE
+
+//----- The graves -----
+1@spa2,33,29,5	script	His Mother#trs0	4_ENERGY_BLACK,{
+	setarray .@name$, "his mother", "his sister", "his teacher", "his friend", "his horse";
+	setarray .@place$, "first", "second", "third", "fourth", "last";
+	.@i = atoi(charat(strnpcinfo(2), 3));
+	.@at = 'Place[.@i];
+	mes "[" + strnpcinfo(1) + "]";
+	switch ('Told[.@i]) {
+	case 0:
+		mes "\"This was the " + .@place$[.@at] + " one I dug.\"";
+		break;
+	case 1:
+		mes "\"The next one I dug was for " + .@name$['Order[.@at + 1]] + ".\"";
+		break;
+	case 2:
+		mes "\"I'd only just put the shovel away, after " + .@name$['Order[.@at - 1]] + ".\"";
+	}
+	if ('Part != 4 || .@at < 'Lit)
+		close;
+	mes "^777777(There's a candle on each stone. Light them in the order he lost these five, first to last. " +
+		"Lit so far: " + 'Lit + " of 5.)^000000";
+	next;
+	if (select("Light the candle:Leave it") == 2)
+		close;
+	close2;
+	@tombgrave = .@i;
+	doevent instance_npcname("TombOfRemorse") + "::OnCandle";
+	end;
+}
+1@spa2,83,29,3	duplicate(His Mother#trs0)	His Sister#trs1	4_ENERGY_BLACK
+1@spa2,33,57,5	duplicate(His Mother#trs0)	His Teacher#trs2	4_ENERGY_BLACK
+1@spa2,83,57,3	duplicate(His Mother#trs0)	His Friend#trs3	4_ENERGY_BLACK
+1@spa2,57,54,4	duplicate(His Mother#trs0)	His Horse#trs4	4_ENERGY_BLACK
+
+//----- Thanatos -----
+1@spa2,210,60,4	script	Thanatos#tr	20784,{
+	mes "[Thanatos]";
+	if (!callfunc("F_MemSeen", "Tomb of Remorse")) {
+		mes "Did I send for you?";
+		next;
+		mes "[Thanatos]";
+		mes "I came down here to get something. There were nine. I've counted the coffins, and it isn't those.";
+		next;
+		mes "[Thanatos]";
+	}
+	mes "Somebody's with you. Three of them. I don't... Do I know them?";
+	next;
+	mes "[Thanatos]";
+	mes "Put them down. Whatever they are, they'll only slow you down.";
+	next;
+	if (select("No:Give me a moment") == 2)
+		close;
+	close2;
+	if ('Part != 6)
+		end;
+	doevent instance_npcname("TombOfRemorse") + "::OnFight";
+	end;
+}

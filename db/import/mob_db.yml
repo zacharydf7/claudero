@@ -28445,6 +28445,507 @@ Body:
     ClientAttackMotion: 600
     DamageMotion: 420
     Ai: 13
+  # The Tomb of Remorse's (npc/custom/tomb_of_remorse.txt, #276), level 206 to 215: what's left in his house, the nine he
+  # put down here, and Thanatos.
+  - Id: 31840
+    AegisName: TR_DIARY
+    Name: Shut Diary
+    Level: 206
+    Hp: 3000000
+    BaseExp: 165000
+    JobExp: 212850
+    Attack: 4600
+    Attack2: 460
+    Defense: 540
+    MagicDefense: 20
+    Resistance: 100
+    MagicResistance: 100
+    Str: 168
+    Agi: 222
+    Vit: 116
+    Int: 212
+    Dex: 264
+    Luk: 98
+    AttackRange: 7
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Ghost
+    ElementLevel: 1
+    WalkSpeed: 160
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Ai: 05
+    Drops:
+      - Item: Worn_Out_Page
+        Rate: 1500
+  - Id: 31841
+    AegisName: TR_TRUNK
+    Name: Packed Trunk
+    Level: 207
+    Hp: 4400000
+    BaseExp: 214000
+    JobExp: 276060
+    Attack: 5000
+    Attack2: 460
+    Defense: 620
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 206
+    Agi: 222
+    Vit: 130
+    Int: 95
+    Dex: 264
+    Luk: 95
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Dark
+    ElementLevel: 1
+    WalkSpeed: 170
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Tatters_Clothes
+        Rate: 1500
+  - Id: 31842
+    AegisName: TR_TREE
+    Name: Family Tree
+    Level: 209
+    Hp: 6200000
+    BaseExp: 296000
+    JobExp: 381840
+    Attack: 5500
+    Attack2: 460
+    Defense: 760
+    MagicDefense: 10
+    Resistance: 100
+    MagicResistance: 100
+    Str: 252
+    Agi: 122
+    Vit: 186
+    Int: 68
+    Dex: 264
+    Luk: 72
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Plant
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1500
+    AttackMotion: 1000
+    ClientAttackMotion: 720
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Old_Portrait
+        Rate: 800
+  - Id: 31843
+    AegisName: TR_GRUDGE
+    Name: Old Grudge
+    Level: 211
+    Hp: 5600000
+    BaseExp: 268000
+    JobExp: 345720
+    Attack: 5400
+    Attack2: 460
+    Defense: 680
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 222
+    Agi: 222
+    Vit: 132
+    Int: 84
+    Dex: 264
+    Luk: 102
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    Drops:
+      - Item: Brigan
+        Rate: 1500
+  - Id: 31844
+    AegisName: TR_ACHE
+    Name: Small Ache
+    Level: 210
+    Hp: 2400000
+    BaseExp: 125000
+    JobExp: 161250
+    Attack: 4700
+    Attack2: 460
+    Defense: 520
+    MagicDefense: 14
+    Resistance: 100
+    MagicResistance: 100
+    Str: 206
+    Agi: 222
+    Vit: 130
+    Int: 95
+    Dex: 264
+    Luk: 95
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Ghost
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+  - Id: 31845
+    AegisName: TR_COMFORT
+    Name: Comfort
+    Level: 213
+    Hp: 30000000
+    Attack: 4000
+    Attack2: 900
+    Defense: 680
+    MagicDefense: 28
+    Resistance: 120
+    MagicResistance: 120
+    Str: 256
+    Agi: 176
+    Vit: 190
+    Int: 170
+    Dex: 254
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Angel
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 06
+    Class: Boss
+  - Id: 31846
+    AegisName: TR_SHELTER
+    Name: Shelter
+    Level: 213
+    Hp: 30000000
+    Attack: 4000
+    Attack2: 900
+    Defense: 680
+    MagicDefense: 28
+    Resistance: 120
+    MagicResistance: 120
+    Str: 256
+    Agi: 176
+    Vit: 190
+    Int: 170
+    Dex: 254
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Angel
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 06
+    Class: Boss
+  - Id: 31847
+    AegisName: TR_PATIENCE
+    Name: Patience
+    Level: 213
+    Hp: 30000000
+    Attack: 4000
+    Attack2: 900
+    Defense: 680
+    MagicDefense: 28
+    Resistance: 120
+    MagicResistance: 120
+    Str: 256
+    Agi: 176
+    Vit: 190
+    Int: 170
+    Dex: 254
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Angel
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 06
+    Class: Boss
+  - Id: 31848
+    AegisName: TR_ANGER
+    Name: Anger
+    Level: 213
+    Hp: 30000000
+    Attack: 5900
+    Attack2: 900
+    Defense: 680
+    MagicDefense: 28
+    Resistance: 120
+    MagicResistance: 120
+    Str: 256
+    Agi: 176
+    Vit: 190
+    Int: 170
+    Dex: 254
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+  - Id: 31849
+    AegisName: TR_AMBITION
+    Name: Ambition
+    Level: 213
+    Hp: 30000000
+    Attack: 5400
+    Attack2: 900
+    Defense: 680
+    MagicDefense: 28
+    Resistance: 120
+    MagicResistance: 120
+    Str: 256
+    Agi: 176
+    Vit: 190
+    Int: 170
+    Dex: 254
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Poison
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+  - Id: 31850
+    AegisName: TR_RETRIBUTION
+    Name: Retribution
+    Level: 213
+    Hp: 30000000
+    Attack: 5700
+    Attack2: 900
+    Defense: 680
+    MagicDefense: 28
+    Resistance: 120
+    MagicResistance: 120
+    Str: 256
+    Agi: 176
+    Vit: 190
+    Int: 170
+    Dex: 254
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Angel
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+  - Id: 31851
+    AegisName: TR_FEAR
+    Name: Fear
+    Level: 213
+    Hp: 30000000
+    Attack: 4600
+    Attack2: 900
+    Defense: 680
+    MagicDefense: 28
+    Resistance: 120
+    MagicResistance: 120
+    Str: 256
+    Agi: 176
+    Vit: 190
+    Int: 170
+    Dex: 254
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Ghost
+    ElementLevel: 1
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+  - Id: 31852
+    AegisName: TR_REGRET
+    Name: Regret
+    Level: 213
+    Hp: 30000000
+    Attack: 5500
+    Attack2: 900
+    Defense: 680
+    MagicDefense: 28
+    Resistance: 120
+    MagicResistance: 120
+    Str: 256
+    Agi: 176
+    Vit: 190
+    Int: 170
+    Dex: 254
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+  - Id: 31853
+    AegisName: TR_PITY
+    Name: Pity
+    Level: 213
+    Hp: 30000000
+    Attack: 4000
+    Attack2: 900
+    Defense: 680
+    MagicDefense: 28
+    Resistance: 120
+    MagicResistance: 120
+    Str: 256
+    Agi: 176
+    Vit: 190
+    Int: 170
+    Dex: 254
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Angel
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 06
+    Class: Boss
+  - Id: 31854
+    AegisName: TR_THANATOS
+    Name: Thanatos
+    Level: 215
+    Hp: 260000000
+    BaseExp: 14000000
+    JobExp: 18060000
+    MvpExp: 4000000
+    Attack: 6300
+    Attack2: 1800
+    Defense: 700
+    MagicDefense: 36
+    Resistance: 150
+    MagicResistance: 150
+    Str: 278
+    Agi: 192
+    Vit: 204
+    Int: 190
+    Dex: 260
+    Luk: 120
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Ghost
+    ElementLevel: 1
+    WalkSpeed: 130
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    Drops:
+      - Item: Gold_Chest_Key
+        Rate: 5000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 2000
+      - Item: The_Cape_He_Forgot
+        Rate: 200
+    MvpDrops:
+      - Item: Selvage_Tempering_Stone
+        Rate: 6000
   # Gloamhaven Manor's monsters (#269), each with a sprite of its own (deploy/sprites). Nothing spawns them yet: their
   # stats are placeholders, and the dungeon will bring their real ones, EXP, drops and skills.
   - Id: 31820
@@ -29198,6 +29699,46 @@ Body:
   - Id: 22488
     AegisName: CH1_ABYSS_KNIGHT
     Name: Abyss Knight
+    Level: 200
+  - Id: 20773
+    AegisName: EMPATHIZER
+    Name: Empathizer
+    Level: 200
+  - Id: 20775
+    AegisName: THA_ANGER
+    Name: Anger of Thanatos
+    Level: 200
+  - Id: 20776
+    AegisName: THA_HORROR
+    Name: Horror of Thanatos
+    Level: 200
+  - Id: 20777
+    AegisName: THA_RESENT
+    Name: Resentment of Thanatos
+    Level: 200
+  - Id: 20778
+    AegisName: THA_REGRET
+    Name: Regret of Thanatos
+    Level: 200
+  - Id: 20779
+    AegisName: VOID_MIMIC
+    Name: Void Mimic
+    Level: 200
+  - Id: 20780
+    AegisName: BOOK_OF_DEATH
+    Name: Book of Death
+    Level: 200
+  - Id: 20781
+    AegisName: ELDEST
+    Name: Eldest
+    Level: 200
+  - Id: 20783
+    AegisName: CROW_BARON
+    Name: Crow Baron
+    Level: 200
+  - Id: 20784
+    AegisName: MD_THANATOS
+    Name: Memory of Thanatos
     Level: 200
   - Id: 21526
     AegisName: EP19_RGAN_A

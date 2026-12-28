@@ -1558,6 +1558,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60764] = {
+		unidentifiedDisplayName = "Candle End",
+		unidentifiedResourceName = "±›¥‹¿«∫”¿∫æÁ√ ",
+		unidentifiedDescriptionName = { "He lit one for everybody he put down there. Nine of them went out on the same night. A relic of the Tomb of Remorse, for the guide in Selvage.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Candle End",
+		identifiedResourceName = "±›¥‹¿«∫”¿∫æÁ√ ",
+		identifiedDescriptionName = { "He lit one for everybody he put down there. Nine of them went out on the same night. A relic of the Tomb of Remorse, for the guide in Selvage.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60740] = {
 		unidentifiedDisplayName = "Chipped Tooth",
 		unidentifiedResourceName = "ø¿øÏ∞≈¿«¿Ãª°",
@@ -9640,6 +9651,17 @@ tbl_custom = {
 		identifiedDisplayName = "Livery of the Four",
 		identifiedResourceName = "æÓµÂπÍ√ƒΩ¥√˜",
 		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Everybody who wore it that night was supposed to be serving supper.", "^C47A00All stats +13, ATK +13%, MATK +13%^000000", "^C47A00Every 8th skill you aim at a monster, one of the four helps you, in turn. Sister Agneta heals 15% of your Max HP. Tam's bell stuns up to 8 monsters within 4 cells for 2 seconds, but not bosses. The White Knight gives you ATK and MATK +20% for 5 seconds. Khalitzburg shields you, and you take 25% less damage for 5 seconds^000000", "^2E8B57At +15: every 6th^000000", "^C47A00Tier bonus: Max HP +17%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 187^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 200^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61737] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "»ƒµÂ",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "The Cape He Forgot",
+		identifiedResourceName = "∏¡≈‰",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Everything else he took off on purpose.", "^C47A00All stats +13, ATK +13%, MATK +13%^000000", "^C47A00When you aim a skill at a monster and no other is within 9 cells of you, it becomes a duel for 5 seconds: ATK and MATK +15%, after-cast delay -15%, and damage taken from monsters -20%^000000", "^2E8B57At +15: with up to one other near you^000000", "^C47A00Tier bonus: Max HP +10%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 61^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 200^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -35698,6 +35720,28 @@ tbl_custom = {
 		identifiedResourceName = "æÓµÂπÍ√ƒΩ¥√˜",
 		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Everybody who wore it that night was supposed to be serving supper.", "^C47A00All stats +13, ATK +13%, MATK +13%^000000", "^C47A00Every 8th skill you aim at a monster, one of the four helps you, in turn. Sister Agneta heals 15% of your Max HP. Tam's bell stuns up to 8 monsters within 4 cells for 2 seconds, but not bosses. The White Knight gives you ATK and MATK +20% for 5 seconds. Khalitzburg shields you, and you take 25% less damage for 5 seconds^000000", "^2E8B57At +15: every 6th^000000", "^C47A00Tier bonus: Max HP +17%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 187^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 200^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[687371] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "»ƒµÂ",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "The Cape He Forgot",
+		identifiedResourceName = "∏¡≈‰",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Everything else he took off on purpose.", "^C47A00All stats +13, ATK +13%, MATK +13%^000000", "^C47A00When you aim a skill at a monster and no other is within 9 cells of you, it becomes a duel for 5 seconds: ATK and MATK +15%, after-cast delay -15%, and damage taken from monsters -20%^000000", "^2E8B57At +15: with up to one other near you^000000", "^C47A00Tier bonus: Max HP +10%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 61^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 200^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[687372] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "»ƒµÂ",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "The Cape He Forgot",
+		identifiedResourceName = "∏¡≈‰",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Everything else he took off on purpose.", "^C47A00All stats +13, ATK +13%, MATK +13%^000000", "^C47A00When you aim a skill at a monster and no other is within 9 cells of you, it becomes a duel for 5 seconds: ATK and MATK +15%, after-cast delay -15%, and damage taken from monsters -20%^000000", "^2E8B57At +15: with up to one other near you^000000", "^C47A00Tier bonus: Max HP +10%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 61^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 200^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
 		ClassNum = 0,
 		costume = false
 	},

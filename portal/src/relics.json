@@ -637,5 +637,36 @@
    }
   ],
   "hats": []
+ },
+ {
+  "instance": "Tomb of Remorse",
+  "guide": "Torhild in Selvage",
+  "boss": 31854,
+  "bossLevel": 215,
+  "run": "Mem15",
+  "pays": [
+   60764,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 60764,
+    "dust": 5,
+    "perClear": 3
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61737,
+    "price": [
+     [
+      60764,
+      180
+     ]
+    ]
+   }
+  ],
+  "hats": []
  }
 ]

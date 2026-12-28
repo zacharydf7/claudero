@@ -19,7 +19,7 @@ to a5_deep) are maps of our own, built from official tiles and models. Their tex
 hubs, market, manor, fields, act1dun, act2 to act5dun, ember, glass, tide, soul, sky, forge, unmade and deep folders of
 texture/ and model/. All but the manor take only their music, unless they have a track, and their sky, unless SKIES
 gives them another, from the map they're listed as a copy of.
-The minimap of the official 1@gl_prq, which the client has none for, is drawn from its ground's textures.
+The minimaps of the official 1@gl_prq and 1@spa2, which the client has none for, are drawn from their grounds' textures.
 """
 import struct
 import zlib

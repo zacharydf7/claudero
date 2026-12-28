@@ -3233,6 +3233,15 @@ Body:
     Flags:
       BuyingStore: true
       DropEffect: RED_PILLAR
+  # The Tomb of Remorse (npc/custom/tomb_of_remorse.txt, #276)
+  - Id: 60764
+    AegisName: Candle_End
+    Name: Candle End
+    Type: Etc
+    Buy: 10
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -36776,6 +36785,24 @@ Body:
       bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
       autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61724; }";
       bonus bMaxHPrate,17; // Tier bonus
+  - Id: 61737
+    AegisName: The_Cape_He_Forgot
+    Name: The Cape He Forgot
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 200
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61737; }";
+      bonus bMaxHPrate,10; // Tier bonus
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -86995,6 +87022,46 @@ Body:
       bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
       autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61724; }";
       bonus bMaxHPrate,17; // Tier bonus
+  - Id: 687371
+    AegisName: The_Cape_He_Forgot_S1
+    Original: The_Cape_He_Forgot
+    Name: The Cape He Forgot
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 200
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61737; }";
+      bonus bMaxHPrate,10; // Tier bonus
+  - Id: 687372
+    AegisName: The_Cape_He_Forgot_S2
+    Original: The_Cape_He_Forgot
+    Name: The Cape He Forgot
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 200
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61737; }";
+      bonus bMaxHPrate,10; // Tier bonus
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash

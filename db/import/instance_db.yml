@@ -293,3 +293,7 @@ Body:
       Map: 1@gl_prq
       X: 296
       Y: 187
+  - Id: 63
+    # Tomb of Remorse
+    TimeLimit: 0
+    IdleTimeOut: 300

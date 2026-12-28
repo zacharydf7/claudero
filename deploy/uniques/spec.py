@@ -6215,6 +6215,21 @@ case 3:
 	specialeffect2 EF_GUARD;
 	showscript "Khalitzburg : Behind me.", getcharid(3), SELF;
 }'''), jobs='all', exclusive=True),
+    # The Tomb of Remorse's.
+    Unique(61737, 'The Cape He Forgot', 2505, 200, [], 'Everything else he took off on purpose.', [
+        ('All stats +13, ATK +13%, MATK +13%', 'bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;'),
+        ('When you aim a skill at a monster and no other is within 9 cells of you, it becomes a duel for 5 seconds: ATK and '
+         'MATK +15%, after-cast delay -15%, and damage taken from monsters -20%', 'autobonus3 "{}",1000,1,0,EVENT;'),
+    ], step='with up to one other near you', event='''if (!@skilltarget || getunittype(@skilltarget) != BL_MOB)
+	break;
+getmapxy(.@map$, .@x, .@y);
+if (callfunc("F_UniqueFoes", .@x, .@y, 9, 3, 0, .@gid, @skilltarget) > callfunc("F_UniqueStep", 61737))
+	break;
+if (gettimetick(2) >= @duel)
+	specialeffect2 EF_CONCENTRATION;
+@duel = gettimetick(2) + 5;
+bonus_script "{ bonus bAtkRate,15; bonus bMatkRate,15; bonus bDelayrate,-15; bonus2 bSubRace,RC_All,20; }", 5, 1|8|1024, 1;''',
+        jobs='all', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

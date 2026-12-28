@@ -4358,6 +4358,19 @@ function	script	F_UniqueEvent	{
 			}
 		}
 		break;
+	case 61737:	// The Cape He Forgot
+		if (@uniquecast || !@skillcast)
+			break;
+		if (!@skilltarget || getunittype(@skilltarget) != BL_MOB)
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		if (callfunc("F_UniqueFoes", .@x, .@y, 9, 3, 0, .@gid, @skilltarget) > callfunc("F_UniqueStep", 61737))
+			break;
+		if (gettimetick(2) >= @duel)
+			specialeffect2 EF_CONCENTRATION;
+		@duel = gettimetick(2) + 5;
+		bonus_script "{ " + callfunc("F_Grows", 61737) + "bonus bAtkRate,15; bonus bMatkRate,15; bonus bDelayrate,-15; bonus2 bSubRace,RC_All,20; }", 5, 1|8|1024, 1;
+		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)
 			break;
