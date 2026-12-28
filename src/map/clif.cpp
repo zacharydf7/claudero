@@ -2322,7 +2322,7 @@ void clif_selllist( const map_session_data& sd){
 		if( battle_config.rental_item_novalue && sd.inventory.u.items_inventory[i].expire_time ){
 			price = 0;
 		}else{
-			price = pc_itemsellvalue( sd.inventory.u.items_inventory[i], *sd.inventory_data[i] );
+			price = pc_itemsellvalue( *sd.inventory_data[i] );
 
 			if( price < 0 ){
 				continue;

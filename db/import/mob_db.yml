@@ -2130,6 +2130,8 @@ Body:
         Rate: 270
       - Item: Gilt_Rivet
         Rate: 1550
+      - Item: Looted_Grave_Gold
+        Rate: 200
       - Item: Gilded_Mimic_Card
         Rate: 1
         StealProtected: true
@@ -3394,6 +3396,8 @@ Body:
         Rate: 43
       - Item: Well_Dried_Bone
         Rate: 20
+      - Item: Smuggled_Silks
+        Rate: 500
       - Item: Drowned_Pirate_Card
         Rate: 1
         StealProtected: true
@@ -4590,6 +4594,8 @@ Body:
         Rate: 20
       - Item: Magni_Cap
         Rate: 50
+      - Item: Hoard_Gold
+        Rate: 330
       - Item: Roost_Drake_Card
         Rate: 1
         StealProtected: true
@@ -4640,6 +4646,8 @@ Body:
         Rate: 20
       - Item: Dragonball_Blue
         Rate: 100
+      - Item: Hoard_Gold
+        Rate: 330
       - Item: Venom_Wyrm_Card
         Rate: 1
         StealProtected: true
@@ -5927,6 +5935,8 @@ Body:
         Rate: 40
       - Item: Lacquer_Shard
         Rate: 2000
+      - Item: Stolen_Silverware
+        Rate: 200
       - Item: Masked_Dancer_Card
         Rate: 1
         StealProtected: true
@@ -7337,6 +7347,8 @@ Body:
         Rate: 100
       - Item: Dagger_
         Rate: 40
+      - Item: Stolen_Silverware
+        Rate: 200
       - Item: Roadside_Cutpurse_Card
         Rate: 1
         StealProtected: true
@@ -7842,6 +7854,8 @@ Body:
         Rate: 150
       - Item: Old_Blue_Box
         Rate: 200
+      - Item: Stolen_Silverware
+        Rate: 10000
       - Item: Hoarder_Card
         Rate: 1
         StealProtected: true
@@ -9200,6 +9214,8 @@ Body:
         Rate: 800
       - Item: Choosers_Feather
         Rate: 300
+      - Item: Debtors_Gold_Teeth
+        Rate: 330
       - Item: Burning_Debt_Card
         Rate: 1
         StealProtected: true
@@ -9240,6 +9256,8 @@ Body:
         Rate: 800
       - Item: Choosers_Feather
         Rate: 300
+      - Item: Debtors_Gold_Teeth
+        Rate: 330
       - Item: Grinning_Lackey_Card
         Rate: 1
         StealProtected: true
@@ -9280,6 +9298,8 @@ Body:
         Rate: 800
       - Item: Choosers_Feather
         Rate: 300
+      - Item: Debtors_Gold_Teeth
+        Rate: 330
       - Item: Candle_Reader_Card
         Rate: 1
         StealProtected: true
@@ -9320,6 +9340,8 @@ Body:
         Rate: 800
       - Item: Choosers_Feather
         Rate: 300
+      - Item: Debtors_Gold_Teeth
+        Rate: 330
       - Item: Crypt_Bailiff_Card
         Rate: 1
         StealProtected: true
@@ -9849,6 +9871,8 @@ Body:
         Rate: 500
       - Item: Hood_
         Rate: 20
+      - Item: Stolen_Silverware
+        Rate: 500
       - Item: Nutthief_Card
         Rate: 1
         StealProtected: true
@@ -9941,6 +9965,8 @@ Body:
         Rate: 100
       - Item: Pike_
         Rate: 30
+      - Item: Stolen_Silverware
+        Rate: 500
       - Item: Rootworm_Card
         Rate: 1
         StealProtected: true
@@ -10541,6 +10567,8 @@ Body:
         Rate: 20
       - Item: Town_Sword_
         Rate: 10
+      - Item: Stolen_Silverware
+        Rate: 500
       - Item: Root_Lurker_Card
         Rate: 1
         StealProtected: true
@@ -11032,6 +11060,8 @@ Body:
         Rate: 50
       - Item: Composite_Bow_
         Rate: 4
+      - Item: Stolen_Silverware
+        Rate: 200
       - Item: Poacher_Card
         Rate: 1
         StealProtected: true
@@ -11126,6 +11156,8 @@ Body:
         Rate: 100
       - Item: Main_Gauche_
         Rate: 4
+      - Item: Stolen_Silverware
+        Rate: 200
       - Item: Poacher_Trapper_Card
         Rate: 1
         StealProtected: true
@@ -11721,6 +11753,8 @@ Body:
         Rate: 25
       - Item: Solid_Shell
         Rate: 3500
+      - Item: Looted_Grave_Gold
+        Rate: 200
       - Item: Gilded_Scarab_Card
         Rate: 1
         StealProtected: true
@@ -12909,6 +12943,8 @@ Body:
         Rate: 5
       - Item: Glow_Ichor
         Rate: 1500
+      - Item: Looted_Grave_Gold
+        Rate: 200
       - Item: Chitin_Thief_Card
         Rate: 1
         StealProtected: true
@@ -13237,6 +13273,8 @@ Body:
         Rate: 800
       - Item: Sandals_
         Rate: 10
+      - Item: Looted_Grave_Gold
+        Rate: 500
       - Item: Dune_Runner_Card
         Rate: 1
         StealProtected: true
@@ -13916,6 +13954,8 @@ Body:
         Rate: 30
       - Item: Knife_
         Rate: 20
+      - Item: Looted_Grave_Gold
+        Rate: 200
       - Item: Date_Thief_Card
         Rate: 1
         StealProtected: true
@@ -14216,6 +14256,8 @@ Body:
         Rate: 10000
       - Item: Obelisk_Shard
         Rate: 5000
+      - Item: Looted_Grave_Gold
+        Rate: 10000
       - Item: Last_Vizier_Card
         Rate: 1
         StealProtected: true
@@ -14542,6 +14584,8 @@ Body:
         Rate: 2
       - Item: Puppet_String
         Rate: 3000
+      - Item: Looted_Grave_Gold
+        Rate: 500
       - Item: Burial_Doll_Card
         Rate: 1
         StealProtected: true
@@ -14688,6 +14732,8 @@ Body:
         Rate: 2
       - Item: Puppet_String
         Rate: 1500
+      - Item: Looted_Grave_Gold
+        Rate: 500
       - Item: Tomb_Charger_Card
         Rate: 1
         StealProtected: true
@@ -18462,11 +18508,11 @@ Body:
       - Item: Blue_Herb
         Rate: 3000
       - Item: Crystal_Mirror
-        Rate: 1100
+        Rate: 300
       - Item: Singing_Plant
         Rate: 300
       - Item: Witherless_Rose
-        Rate: 300
+        Rate: 60
       - Item: Illusion_Flower
         Rate: 50
       - Item: Glowmoss
@@ -18840,6 +18886,8 @@ Body:
         Rate: 100
       - Item: Executioner's_Mitten
         Rate: 4
+      - Item: Smuggled_Silks
+        Rate: 200
       - Item: Wrecker_Cutthroat_Card
         Rate: 1
         StealProtected: true
@@ -19328,6 +19376,8 @@ Body:
         Rate: 1000
       - Item: Fused_Keg
         Rate: 5000
+      - Item: Smuggled_Silks
+        Rate: 10000
       - Item: Quartermaster_Rusk_Card
         Rate: 1
         StealProtected: true
@@ -19615,6 +19665,8 @@ Body:
         Rate: 3
       - Item: Lantern_Soot
         Rate: 3000
+      - Item: Smuggled_Silks
+        Rate: 500
       - Item: Smuggler_Lookout_Card
         Rate: 1
         StealProtected: true
@@ -19899,6 +19951,8 @@ Body:
         Rate: 8
       - Item: Lantern_Soot
         Rate: 1500
+      - Item: Smuggled_Silks
+        Rate: 500
       - Item: Drowned_Smuggler_Card
         Rate: 1
         StealProtected: true
@@ -19947,6 +20001,8 @@ Body:
         Rate: 3
       - Item: Blasting_Powder
         Rate: 1500
+      - Item: Smuggled_Silks
+        Rate: 500
       - Item: Cargo_Brute_Card
         Rate: 1
         StealProtected: true
@@ -21106,6 +21162,8 @@ Body:
         Rate: 110
       - Item: Hallowed_Earth
         Rate: 3000
+      - Item: Unclaimed_Dowry
+        Rate: 200
       - Item: Grave_Robber_Card
         Rate: 1
         StealProtected: true
@@ -21625,6 +21683,8 @@ Body:
         Rate: 1500
       - Item: Platinum_Shotel
         Rate: 10
+      - Item: Unclaimed_Dowry
+        Rate: 500
       - Item: Drowned_Dead_Card
         Rate: 1
         StealProtected: true
@@ -21671,6 +21731,8 @@ Body:
         Rate: 110
       - Item: Skul_Ring
         Rate: 60
+      - Item: Unclaimed_Dowry
+        Rate: 500
       - Item: Shore_Ghoul_Card
         Rate: 1
         StealProtected: true
@@ -21717,6 +21779,8 @@ Body:
         Rate: 10
       - Item: Wool_Scarf
         Rate: 10
+      - Item: Unclaimed_Dowry
+        Rate: 500
       - Item: Wailing_Wife_Card
         Rate: 1
         StealProtected: true
@@ -21813,6 +21877,8 @@ Body:
         Rate: 39
       - Item: Grave_Rime
         Rate: 3000
+      - Item: Unclaimed_Dowry
+        Rate: 500
       - Item: Salt_Wight_Card
         Rate: 1
         StealProtected: true
@@ -22147,6 +22213,8 @@ Body:
         Rate: 150
       - Item: Bell_Bronze
         Rate: 1500
+      - Item: Unclaimed_Dowry
+        Rate: 200
       - Item: Relic_Keeper_Card
         Rate: 1
         StealProtected: true
@@ -22290,6 +22358,8 @@ Body:
         Rate: 1
       - Item: Sellsword_Rivet
         Rate: 3000
+      - Item: Unclaimed_Dowry
+        Rate: 200
       - Item: Damned_Sellsword_Card
         Rate: 1
         StealProtected: true
@@ -23402,6 +23472,8 @@ Body:
         Rate: 100
       - Item: Hatchling_Tooth
         Rate: 3000
+      - Item: Hoard_Gold
+        Rate: 330
       - Item: Roost_Wyrmling_Card
         Rate: 1
         StealProtected: true
@@ -23452,6 +23524,8 @@ Body:
         Rate: 1500
       - Item: Goldscale_Pearl
         Rate: 3000
+      - Item: Hoard_Gold
+        Rate: 330
       - Item: Goldscale_Drake_Card
         Rate: 1
         StealProtected: true
@@ -23937,6 +24011,8 @@ Body:
         Rate: 50
       - Item: Grave_Rime
         Rate: 3000
+      - Item: Unclaimed_Dowry
+        Rate: 10000
       - Item: Drowned_Bosun_Card
         Rate: 1
         StealProtected: true
@@ -24601,6 +24677,8 @@ Body:
         Rate: 50
       - Item: Hatchling_Tooth
         Rate: 3000
+      - Item: Hoard_Gold
+        Rate: 10000
       - Item: Greenscale_Broodmother_Card
         Rate: 1
         StealProtected: true
@@ -24647,6 +24725,8 @@ Body:
         Rate: 50
       - Item: Goldscale_Pearl
         Rate: 3000
+      - Item: Hoard_Gold
+        Rate: 10000
       - Item: Thrice_Crowned_Wyrm_Card
         Rate: 1
         StealProtected: true
@@ -25531,6 +25611,8 @@ Body:
     Drops:
       - Item: Mead_Dregs
         Rate: 3000
+      - Item: Gilded_Mead_Horn
+        Rate: 330
       - Item: Slain_Templar_Card
         Rate: 1
         StealProtected: true
@@ -25567,6 +25649,8 @@ Body:
     Drops:
       - Item: Frayed_Banner
         Rate: 3000
+      - Item: Gilded_Mead_Horn
+        Rate: 330
       - Item: Slain_Dancer_Card
         Rate: 1
         StealProtected: true
@@ -25603,6 +25687,8 @@ Body:
     Drops:
       - Item: Mead_Dregs
         Rate: 3000
+      - Item: Gilded_Mead_Horn
+        Rate: 330
       - Item: Slain_Piper_Card
         Rate: 1
         StealProtected: true
@@ -25683,6 +25769,8 @@ Body:
     Drops:
       - Item: Mead_Dregs
         Rate: 3000
+      - Item: Gilded_Mead_Horn
+        Rate: 330
       - Item: Slain_Cutthroat_Card
         Rate: 1
         StealProtected: true
@@ -25764,6 +25852,8 @@ Body:
         Rate: 1000
       - Item: Seat_of_Five
         Rate: 150
+      - Item: Gilded_Mead_Horn
+        Rate: 10000
       - Item: The_Third_Bench_Card
         Rate: 1
         StealProtected: true
@@ -27677,6 +27767,8 @@ Body:
     Drops:
       - Item: Root_Bulb
         Rate: 2000
+      - Item: Half_Swallowed_Crown
+        Rate: 400
       - Item: Nibbler_Card
         Rate: 1
         StealProtected: true
@@ -27718,6 +27810,8 @@ Body:
         Rate: 2000
       - Item: Cloak_of_Falling_Quills
         Rate: 2
+      - Item: Half_Swallowed_Crown
+        Rate: 400
       - Item: Swallow_Card
         Rate: 1
         StealProtected: true
@@ -27757,6 +27851,8 @@ Body:
     Drops:
       - Item: Root_Bulb
         Rate: 2000
+      - Item: Half_Swallowed_Crown
+        Rate: 400
       - Item: Rindback_Card
         Rate: 1
         StealProtected: true
@@ -27796,6 +27892,8 @@ Body:
     Drops:
       - Item: Root_Bulb
         Rate: 2000
+      - Item: Half_Swallowed_Crown
+        Rate: 400
       - Item: Aftertaste_Card
         Rate: 1
         StealProtected: true
@@ -27837,6 +27935,8 @@ Body:
         Rate: 2000
       - Item: Cloak_of_Borrowed_Pages
         Rate: 2
+      - Item: Half_Swallowed_Crown
+        Rate: 400
       - Item: Gap_Card
         Rate: 1
         StealProtected: true
@@ -27876,6 +27976,8 @@ Body:
     Drops:
       - Item: Root_Bulb
         Rate: 5000
+      - Item: Half_Swallowed_Crown
+        Rate: 400
       - Item: Bellyache_Card
         Rate: 1
         StealProtected: true
@@ -27927,6 +28029,8 @@ Body:
         Rate: 2000
       - Item: The_Last_Bite
         Rate: 150
+      - Item: Half_Swallowed_Crown
+        Rate: 10000
       - Item: Gnawer_Card
         Rate: 1
         StealProtected: true
@@ -29502,6 +29606,8 @@ Body:
     Drops:
       - Item: Ogre_Salt
         Rate: 3000
+      - Item: Vault_Stamped_Ingot
+        Rate: 200
       - Item: Skerry_Ogre_Card
         Rate: 1
         StealProtected: true
@@ -29982,6 +30088,8 @@ Body:
     Drops:
       - Item: Bronze_Nail
         Rate: 3000
+      - Item: Vault_Stamped_Ingot
+        Rate: 330
       - Item: Vault_Pilferer_Card
         Rate: 1
         StealProtected: true
@@ -30018,6 +30126,8 @@ Body:
     Drops:
       - Item: Heirloom_Tooth
         Rate: 3000
+      - Item: Vault_Stamped_Ingot
+        Rate: 330
       - Item: Gnashing_Heirloom_Card
         Rate: 1
         StealProtected: true
@@ -30060,6 +30170,8 @@ Body:
         Rate: 5
       - Item: Jack_of_All_Charm
         Rate: 5
+      - Item: Vault_Stamped_Ingot
+        Rate: 330
       - Item: Keyhole_Sentry_Card
         Rate: 1
         StealProtected: true
@@ -30096,6 +30208,8 @@ Body:
     Drops:
       - Item: Heirloom_Tooth
         Rate: 3000
+      - Item: Vault_Stamped_Ingot
+        Rate: 330
       - Item: Gluttonous_Coffer_Card
         Rate: 1
         StealProtected: true
@@ -30187,6 +30301,8 @@ Body:
         Rate: 1000
       - Item: Borrowed_Aegis
         Rate: 150
+      - Item: Vault_Stamped_Ingot
+        Rate: 10000
       - Item: The_Armsbearer_Card
         Rate: 1
         StealProtected: true
@@ -33196,6 +33312,8 @@ Body:
         Rate: 800
       - Item: Slag_Chitin
         Rate: 800
+      - Item: Star_Iron_Nugget
+        Rate: 400
       - Item: Unfinished_Einherjar_Card
         Rate: 1
         StealProtected: true
@@ -33398,6 +33516,8 @@ Body:
         Rate: 800
       - Item: Soulfire_Spore
         Rate: 800
+      - Item: Star_Iron_Nugget
+        Rate: 400
       - Item: Unfinished_Archer_Card
         Rate: 1
         StealProtected: true
@@ -33906,6 +34026,8 @@ Body:
         Rate: 800
       - Item: Glassheart_Ember
         Rate: 300
+      - Item: Obsidian_Death_Mask
+        Rate: 200
       - Item: Shardaxe_Kobold_Card
         Rate: 1
         StealProtected: true
@@ -34524,6 +34646,8 @@ Body:
         Rate: 800
       - Item: Glassheart_Ember
         Rate: 300
+      - Item: Obsidian_Death_Mask
+        Rate: 270
       - Item: Woken_Legionnaire_Card
         Rate: 1
         StealProtected: true
@@ -34563,6 +34687,8 @@ Body:
         Rate: 800
       - Item: Glassheart_Ember
         Rate: 300
+      - Item: Obsidian_Death_Mask
+        Rate: 270
       - Item: Glass_Bound_Mummy_Card
         Rate: 1
         StealProtected: true
@@ -34602,6 +34728,8 @@ Body:
         Rate: 800
       - Item: Glassheart_Ember
         Rate: 300
+      - Item: Obsidian_Death_Mask
+        Rate: 270
       - Item: Tomb_Seer_Card
         Rate: 1
         StealProtected: true
@@ -34641,6 +34769,8 @@ Body:
         Rate: 800
       - Item: Glassheart_Ember
         Rate: 300
+      - Item: Obsidian_Death_Mask
+        Rate: 270
       - Item: Obsidian_Sentinel_Card
         Rate: 1
         StealProtected: true
@@ -34691,6 +34821,8 @@ Body:
         Rate: 2000
       - Item: Sealed_Kings_Blade
         Rate: 150
+      - Item: Obsidian_Death_Mask
+        Rate: 10000
       - Item: The_Sealed_King_Card
         Rate: 1
         StealProtected: true
@@ -35043,6 +35175,8 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
+      - Item: Votive_Pearls
+        Rate: 200
       - Item: Drowned_Bowman_Card
         Rate: 1
         StealProtected: true
@@ -35429,6 +35563,8 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
+      - Item: Votive_Pearls
+        Rate: 270
       - Item: Drowned_Templar_Card
         Rate: 1
         StealProtected: true
@@ -35468,6 +35604,8 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
+      - Item: Votive_Pearls
+        Rate: 270
       - Item: Shrine_Gorgon_Card
         Rate: 1
         StealProtected: true
@@ -35507,6 +35645,8 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
+      - Item: Votive_Pearls
+        Rate: 270
       - Item: Tide_Oracle_Card
         Rate: 1
         StealProtected: true
@@ -35546,6 +35686,8 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
+      - Item: Votive_Pearls
+        Rate: 270
       - Item: Coral_Colossus_Card
         Rate: 1
         StealProtected: true
@@ -35596,6 +35738,8 @@ Body:
         Rate: 2000
       - Item: Gorgons_Gaze
         Rate: 150
+      - Item: Votive_Pearls
+        Rate: 10000
       - Item: The_Gorgon_Matriarch_Card
         Rate: 1
         StealProtected: true

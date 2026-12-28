@@ -75,7 +75,7 @@ class LockerTests(unittest.TestCase):
         return [int(id) for id in re.search(r'setarray %s, ([^;]+);' % re.escape(name), self.SCRIPT)[1].split(',')]
 
     def test_item_lists_should_match_the_portal_when_given_lockers_ts(self):
-        for name, constant in ('$@LockerCraft', 'CRAFT'), ('$@LockerToken', 'TOKENS'):
+        for name, constant in ('$@LockerCraft', 'CRAFT'), ('$@LockerToken', 'TOKENS'), ('$@LockerValuable', 'VALUABLES'):
             with self.subTest(name):
                 portal = re.search(r'const %s = new Set\(\[([^\]]+)\]' % constant, self.PORTAL)[1]
                 self.assertEqual([int(id) for id in portal.split(',')], self.items(name))

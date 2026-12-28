@@ -301,6 +301,8 @@ def main():
                            ('weaponLevel', 'WeaponLevel'), ('level', 'EquipLevelMin')):
             if item.get(field):
                 entry[key] = item[field]
+        if pays := hunt.shop_pays(item, settings):
+            entry['sell'] = pays
         entry['weight'] = item.get('Weight', 0) / 10
         if item.get('Locations'):
             entry['locations'] = [where for where, on in item['Locations'].items() if on]

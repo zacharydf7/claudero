@@ -652,7 +652,7 @@ function lockerCard(view: StorageView, locker: Locker) {
           locker.id === FIRST_LOCKER ? "" : ", except what this locker already holds"})</span>` : ""}</label>`;
       })}
       <p class="muted">Crafting materials are shards, Shard Dust, essences, catalysts, tempering stones, Warding Seals,
-        metals and elemental stones. Monster loot is every other material.</p>
+        metals and elemental stones. Valuables only sell for zeny. Monster loot is every other material.</p>
       <p class="muted">With “Anything it already holds” on, a locker gets more of each item in it, whatever its kind. Put
         one of something in by hand, and the rest follows.</p>
       <p class="muted">Quick Stash keeps as many of each item as your Restock list asks for and puts away the rest.</p>

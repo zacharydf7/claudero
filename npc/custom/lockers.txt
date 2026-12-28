@@ -29,10 +29,10 @@ OnInit:
 	$@LockerMost = 100 * (getarraysize($@LockerGrow) + 1);
 	// F_LockerKind tells an item's kind. The last one isn't a kind of item: a locker with it takes whatever it already
 	// holds, of any kind. Gear is the kinds from $@LockerGear up to it.
-	setarray $@LockerKind$, "Consumables", "Ammo", "Cards", "Crafting materials", "Monster loot",
+	setarray $@LockerKind$, "Consumables", "Ammo", "Cards", "Crafting materials", "Monster loot", "Valuables",
 		"Keys, tokens and relics", "Weapons", "Armor and accessories", "Shadow gear", "Uniques, sets and mythics",
 		"Costumes", "Waystones", "Anything it already holds";
-	$@LockerGear = 6;
+	$@LockerGear = 7;
 	$@LockerHolds = getarraysize($@LockerKind$) - 1;
 	// Crafting materials: the Artificer's shards, Shard Dust, essences and catalysts, the Refiner's stones, Warding Seals
 	// and metals, and the elemental stones and metals that weapons are forged from.
@@ -47,11 +47,14 @@ OnInit:
 	setarray $@LockerToken, 60022, 60023, 60024, 60036, 60353, 60381, 60270, 60534, 60594, 60016, 60021, 60669,
 		60692, 60693, 60709, 968, 6000, 6004, 6091, 6499, 6517, 6524, 6607, 6608, 6518, 6423, 60544, 6684, 6960, 25212,
 		25781, 1000405, 60742;
-	// #263 split the kinds that #LockerKinds kept a bit for (cards, consumables, materials and loot, gear, uniques,
-	// costumes): a locker keeps taking all it took before.
-	query_sql "UPDATE `acc_reg_num` SET `value` = IF(`value` & 1, 4, 0) | IF(`value` & 2, 3, 0) | IF(`value` & 4, 56, 0) " +
-		"| IF(`value` & 8, 2496, 0) | IF(`value` & 16, 512, 0) | IF(`value` & 32, 1024, 0), " +
-		"`key` = REPLACE(`key`, '#LockerKinds', '#LockerTakes') WHERE `key` LIKE '#LockerKinds%'";
+	// Valuables: what only sells for zeny (#309), the level bands' own and the treasures loot.txt drops.
+	setarray $@LockerValuable, 60744, 60745, 60746, 60747, 60748, 60749, 60750, 60751, 60752, 60753, 60754, 60755, 60756,
+		60757, 60758, 60759, 60760, 60761, 60762, 60763;
+	// #309 put Valuables before the keys, so the bits of the kinds after it move up one, once.
+	if (!$LockerValuables) {
+		query_sql "UPDATE `acc_reg_num` SET `value` = (`value` & 31) | ((`value` >> 5) << 6) WHERE `key` LIKE '#LockerTakes%'";
+		$LockerValuables = 1;
+	}
 	// The storages' tables, with the same columns as `storage`.
 	for (.@id = $@LockerFirst; .@id <= $@GardenChest; .@id++)
 		query_sql "CREATE TABLE IF NOT EXISTS `" + callfunc("F_LockerTable", .@id) + "` LIKE `storage`";
@@ -85,20 +88,22 @@ function	script	F_LockerKind	{
 	if (.@type != IT_WEAPON && .@type != IT_ARMOR && .@type != IT_SHADOWGEAR && .@type != IT_PETARMOR) {
 		if (inarray($@LockerCraft, getarg(0)) >= 0)
 			return 3;
-		return inarray($@LockerToken, getarg(0)) >= 0 ? 5 : 4;
+		if (inarray($@LockerValuable, getarg(0)) >= 0)
+			return 5;
+		return inarray($@LockerToken, getarg(0)) >= 0 ? 6 : 4;
 	}
 	if (inarray($@WayItem, getarg(0)) >= 0)
-		return 11;
+		return 12;
 	// Uniques, set items and mythics, as in F_FixedPower (crafting.txt). A socketed copy counts as its original.
 	.@base = originalitem(getarg(0));
 	if ((.@base >= 61000 && .@base < 63000) || (.@base >= 66000 && .@base < 67000))
-		return 9;
+		return 10;
 	if (getiteminfo(getarg(0), ITEMINFO_LOCATIONS) & (EQP_COSTUME_HEAD_TOP | EQP_COSTUME_HEAD_MID
 		| EQP_COSTUME_HEAD_LOW | EQP_COSTUME_GARMENT))
-		return 10;
+		return 11;
 	if (.@type == IT_SHADOWGEAR)
-		return 8;
-	return .@type == IT_WEAPON ? 6 : 7;
+		return 9;
+	return .@type == IT_WEAPON ? 7 : 8;
 }
 
 // F_LockerTable <storage id>: the database table a locker's items are in.
@@ -279,7 +284,7 @@ function	script	F_LockerRules	{
 		mes getarg(0);
 		mes "Pick a kind to switch it on or off for " + getd("#LockerName" + getarg(1) + "$") + ".";
 		mes "Crafting materials are shards, Shard Dust, essences, catalysts, tempering stones, Warding Seals, metals and " +
-			"elemental stones. Monster loot is every other material.";
+			"elemental stones. Valuables only sell for zeny. Monster loot is every other material.";
 		mes "A locker that takes ^0000FF" + $@LockerKind$[$@LockerHolds] + "^000000 gets more of each item it holds, " +
 			"whatever its kind. Put one of something in by hand, and the rest follows.";
 		mes "Quick Stash keeps as many of each item as your Restock list asks for and puts away the rest.";

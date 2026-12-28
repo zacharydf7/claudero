@@ -63,9 +63,10 @@ feature.refineui: off
 // --- Loot ---
 // Picking up an item also picks up the loot within this many cells of it.
 area_loot_range: 2
-// Each bonus on an item adds 50% of its sell value, plus 50 zeny, to what NPCs pay for it.
-option_sell_rate: 50
-option_sell_zeny: 50
+// NPCs pay a quarter of their sell value for weapons, armor and shadow gear, whatever bonuses they have, so gear is worth
+// more as Shard Dust and the zeny comes from materials and valuables (#309). Script commands and crafting costs that go
+// by an item's price still use its full one.
+gear_sell_rate: 25
 
 // --- Elites ---
 // 1.5% of normal monster spawns are elites: giant, 4x HP, 1.5x attack, 5x experience and 4x drop chances (also for

@@ -238,9 +238,9 @@ OnNPCKillEvent:
 // S_Roll <monster>, <level>, <x>, <y>, <elite>, <modifiers>, <exorcised>, <drop rate>, <rare>, <vows>: rolls the kill's
 // loot for the attached player. <drop rate> is the percent of its chances the monster keeps (UMOB_DROPRATE: an Echo's
 // 50, #99), and <rare> the percent its rare loot keeps for an over-leveled party (F_OverLevel): crafting shards,
-// Tempering Stones, Warding Seals, catalysts, a rich spot's materials and Silver and Gold Keys. The materials roll out
-// of 1000000, so what's left of a small chance isn't rounded away. <vows> is the percent of their chances it drops its
-// own uniques at.
+// Tempering Stones, Warding Seals, catalysts, treasures, a rich spot's materials and Silver and Gold Keys. The
+// materials and treasures roll out of 1000000, so what's left of a small chance isn't rounded away. <vows> is the
+// percent of their chances it drops its own uniques at.
 S_Roll:
 	.@mob = getarg(0);
 	.@level = getarg(1);
@@ -344,6 +344,19 @@ S_Roll:
 			.@chance = .SupplyChance[.@i] * .@shardboost / 100 * .@rare;
 		if (.@level >= .SupplyMinLevel[.@i] && .@level <= .SupplyMaxLevel[.@i] && rand(1000000) < .@chance)
 			makeitem .Supplies[.@i], 1, "this", .@x, .@y, true, .@owner, .SupplyChance[.@i];
+	}
+
+	// A treasure (#309), which only sells for zeny. The monster's level picks which.
+	.@g = getarraysize(.TreasureLevel) - 1;
+	while (.@level < .TreasureLevel[.@g])
+		.@g--;
+	for (.@i = 0; .@i < getarraysize(.TreasureChance); .@i++) {
+		if (rand(1000000) >= .TreasureChance[.@i] * .@findboost / 100 * .@rare / 100)
+			continue;
+		.@item = .@i ? .GrandTreasures[.@g] : .Treasures[.@g];
+		makeitem .@item, 1, "this", .@x, .@y, true, .@owner, max(1, .TreasureChance[.@i] / 100);
+		if (.@i)
+			announce strcharinfo(0) + " found a treasure: " + getitemname(.@item) + "!", bc_self, 0xFF6060;
 	}
 
 	// A rich spot's crafting materials (trades.txt, #231)
@@ -572,6 +585,13 @@ OnInit:
 	setarray .SupplyMinLevel,     1,    30,    60,     1,    30,    60,   1,   1,   1,     1,     1,     1,     1,     1,    20,     1;
 	setarray .SupplyMaxLevel,    40,    70,   999,    40,    70,   999, 999, 999, 999,   999,   999,   999,   999,   999,   999,   999;
 	setarray .SupplyChance,    2500,  2000,  1600,  1200,  1000,   800, 300, 100, 600,   100,    40,    15,    30,     5,     3,    25;	// out of 10000
+
+	// Treasures (#309), one for the monsters from each level in .TreasureLevel up: the rare ones, with a yellow pillar, and
+	// the grand ones, with a red pillar, with chances out of 1000000.
+	setarray .TreasureLevel,       1,    57,   100,   160;
+	setarray .Treasures,       60756, 60757, 60758, 60759;
+	setarray .GrandTreasures,  60760, 60761, 60762, 60763;
+	setarray .TreasureChance, 1000, 67;
 
 	// Rough, plain, Fine, Flawless and Divine Tempering Stones (refiner.txt), one for each act from Act 1 to Act 5,
 	// each from the monsters of its level in .MaterialLevel and up, and Warding Seals from any, with chances out of 10000.

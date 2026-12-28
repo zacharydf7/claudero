@@ -45,12 +45,12 @@ Every command the server adds for players, in one place. Type them in the chat b
   storage and shared by all your account's characters. Everyone starts with one, named Gear Locker, that has 600 slots
   and is set to take every kind of gear. You can buy up to five more for 250 Marks each. A bought locker starts with 100
   slots and can grow to 600 for zeny. You can rename any of them and choose what Quick Stash puts in it: consumables,
-  ammo, cards, crafting materials (shards, catalysts, tempering stones and the like), monster loot, keys and tokens,
-  weapons, armor, shadow gear, uniques, costumes or Waystones. A locker can also take anything it already holds: put one
-  of something in by hand, and the rest follows. Quests, recipes and trades count what's in your lockers as well as your
-  Kafra storage, but not refined, carded, broken or random-option copies in a locker. The Album tab on this site takes
-  cards from every locker, but the Album Keeper takes them only from your bag. Lockers won't open during the War of
-  Emperium, on PvP and GvG maps, or while your storage or a shop is open.
+  ammo, cards, crafting materials (shards, catalysts, tempering stones and the like), monster loot, valuables, keys and
+  tokens, weapons, armor, shadow gear, uniques, costumes or Waystones. A locker can also take anything it already holds:
+  put one of something in by hand, and the rest follows. Quests, recipes and trades count what's in your lockers as well
+  as your Kafra storage, but not refined, carded, broken or random-option copies in a locker. The Album tab on this site
+  takes cards from every locker, but the Album Keeper takes them only from your bag. Lockers won't open during the War
+  of Emperium, on PvP and GvG maps, or while your storage or a shop is open.
 - `@stash`: in a town or camp, puts away everything you carry, including potions, wings, ammo and chest keys, except
   equipped gear, favorites and the amounts on your Restock list. Each item goes to a locker you've set to take it:
   one that already holds the same item, if it has room, or else the first with room. The locker you started with is

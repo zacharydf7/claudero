@@ -143,6 +143,15 @@ def item_table():
     return items, {item['AegisName']: item_id for item_id, item in items.items() if 'AegisName' in item}
 
 
+def shop_pays(item, settings):
+    """What shops pay for an item, as itemdb.cpp and pc_itemsellvalue work it out."""
+    if (item.get('Trade') or {}).get('NoSell'):
+        return 0
+    pays = item.get('Sell', item.get('Buy', 0) // 2)
+    gear = item.get('Type', 'Etc').lower() in ('weapon', 'armor', 'shadowgear')
+    return -(-pays * settings['gear_sell_rate'] // 100) if gear else pays
+
+
 def spawn_table(mobs):
     """{map: [(monster ID, amount)]}: the monsters npc/scripts_custom.conf's files spawn on each map."""
     spawns = defaultdict(list)

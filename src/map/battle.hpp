@@ -649,8 +649,7 @@ struct Battle_Config
 	int32 feature_roulette;
 	int32 feature_roulette_bonus_reward;
 	int32 area_loot_range;
-	int32 option_sell_rate;
-	int32 option_sell_zeny;
+	int32 gear_sell_rate;
 	int32 elite_chance;
 	int32 elite_hp_rate;
 	int32 elite_atk_rate;

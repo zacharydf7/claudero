@@ -3067,7 +3067,7 @@ QuestInfoList[96059] = {
 QuestInfoList[96060] = {
 	Title = "Hat: Valkyrie Circlet",
 	Description = {
-		"The Hatter in the Act 5 camp will make you a Valkyrie Circlet for 50 Crystal Mirror, 50 Winter Tear, 50 Fallen Memory, 2 Frozen Rose and 420,000 zeny. Type @hats to see how much of each you have."
+		"The Hatter in the Act 5 camp will make you a Valkyrie Circlet for 15 Crystal Mirror, 50 Winter Tear, 50 Fallen Memory, 2 Frozen Rose and 420,000 zeny. Type @hats to see how much of each you have."
 	},
 	Summary = "Act 5"
 }

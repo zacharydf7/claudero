@@ -118,6 +118,10 @@ A solo player has no healer and no tank, so pressure must be readable and escapa
 - An overhauled map stays within about 10% of its old loot per hour from regular monsters. Bosses and events are new
   rewards on top.
 - A map with a mostly new roster matches a nearby map of similar level instead.
+- One map in each level band is its zeny map (#309), which pays two to three times what most of the band's others do, and
+  no other map in the band pays noticeably more: its monsters drop the band's valuable, an item with no use but its
+  price. Give a new band one, and add it to the table in the Loot guide. Thieves and hoarders elsewhere drop the band's
+  valuable less often. deploy/test_zeny.py checks what the maps pay.
 - Passive filler gets low-value drops. The toughest regular monster on a map gets the best regular drops.
 
 ## Bosses and elites

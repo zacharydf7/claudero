@@ -2332,7 +2332,7 @@ Body:
     AegisName: Updraft_Feather
     Name: Updraft Feather
     Type: Etc
-    Buy: 1000
+    Buy: 2400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2340,7 +2340,7 @@ Body:
     AegisName: Skerry_Wool
     Name: Skerry Wool
     Type: Etc
-    Buy: 1000
+    Buy: 2400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2348,7 +2348,7 @@ Body:
     AegisName: Ogre_Salt
     Name: Ogre Salt
     Type: Etc
-    Buy: 1000
+    Buy: 2400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2356,7 +2356,7 @@ Body:
     AegisName: Storm_Barley
     Name: Storm Barley
     Type: Etc
-    Buy: 1000
+    Buy: 2400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2364,7 +2364,7 @@ Body:
     AegisName: Lily_Ice
     Name: Lily Ice
     Type: Etc
-    Buy: 1000
+    Buy: 2400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2372,7 +2372,7 @@ Body:
     AegisName: Slipshard
     Name: Slipshard
     Type: Etc
-    Buy: 1000
+    Buy: 2400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2380,7 +2380,7 @@ Body:
     AegisName: Bronze_Nail
     Name: Bronze Nail
     Type: Etc
-    Buy: 1000
+    Buy: 2400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2388,7 +2388,7 @@ Body:
     AegisName: Heirloom_Tooth
     Name: Heirloom Tooth
     Type: Etc
-    Buy: 1000
+    Buy: 2400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2396,7 +2396,7 @@ Body:
     AegisName: Star_Ash
     Name: Star Ash
     Type: Etc
-    Buy: 1000
+    Buy: 2400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2404,7 +2404,7 @@ Body:
     AegisName: Torn_Order
     Name: Torn Order
     Type: Etc
-    Buy: 1000
+    Buy: 2400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2412,7 +2412,7 @@ Body:
     AegisName: Everfrost_Splinter
     Name: Everfrost Splinter
     Type: Etc
-    Buy: 1000
+    Buy: 2400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2420,7 +2420,7 @@ Body:
     AegisName: Restless_Petal
     Name: Restless Petal
     Type: Etc
-    Buy: 1000
+    Buy: 2400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2428,7 +2428,7 @@ Body:
     AegisName: Hollow_Antler
     Name: Hollow Antler
     Type: Etc
-    Buy: 1000
+    Buy: 2400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2436,7 +2436,7 @@ Body:
     AegisName: Guests_Rime
     Name: "Guest's Rime"
     Type: Etc
-    Buy: 1000
+    Buy: 2400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2444,7 +2444,7 @@ Body:
     AegisName: Borrowed_Hilt
     Name: Borrowed Hilt
     Type: Etc
-    Buy: 1000
+    Buy: 2400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2452,7 +2452,7 @@ Body:
     AegisName: Chair_Splinter
     Name: Chair Splinter
     Type: Etc
-    Buy: 1000
+    Buy: 2400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2901,7 +2901,7 @@ Body:
     AegisName: Soft_Shell
     Name: Soft Shell
     Type: Etc
-    Buy: 1000
+    Buy: 2900
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2909,7 +2909,7 @@ Body:
     AegisName: Length_Of_Fur
     Name: Length of Fur
     Type: Etc
-    Buy: 1000
+    Buy: 2900
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2917,7 +2917,7 @@ Body:
     AegisName: Loose_Strand
     Name: Loose Strand
     Type: Etc
-    Buy: 1000
+    Buy: 2900
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2925,7 +2925,7 @@ Body:
     AegisName: Bent_Stitch
     Name: Bent Stitch
     Type: Etc
-    Buy: 1000
+    Buy: 2900
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2966,7 +2966,7 @@ Body:
     AegisName: Bead_Of_Noon
     Name: Bead of Noon
     Type: Etc
-    Buy: 1000
+    Buy: 2900
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2974,7 +2974,7 @@ Body:
     AegisName: Bead_Of_Dusk
     Name: Bead of Dusk
     Type: Etc
-    Buy: 1000
+    Buy: 2900
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2991,7 +2991,7 @@ Body:
     AegisName: Cut_Stone
     Name: Cut Stone
     Type: Etc
-    Buy: 1000
+    Buy: 2900
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2999,7 +2999,7 @@ Body:
     AegisName: Loose_Nail
     Name: Loose Nail
     Type: Etc
-    Buy: 1000
+    Buy: 2900
     Weight: 10
     Flags:
       BuyingStore: true
@@ -3016,7 +3016,7 @@ Body:
     AegisName: Eraser_Crumb
     Name: Eraser Crumb
     Type: Etc
-    Buy: 1000
+    Buy: 2900
     Weight: 10
     Flags:
       BuyingStore: true
@@ -3059,6 +3059,180 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Valhalla's Flower sells for a fifth of its official 100,000 zeny, at which the Allfather's Temple paid several times
+  # what any other map did (#309).
+  - Id: 7510
+    Buy: 40000
+  # Valuables (#309): loot that only sells. One for each level band, from its zeny map's monsters, thieves and
+  # hoarders (mob_db.yml), and the treasures that loot.txt drops, rare with a yellow pillar and rarer with a red one.
+  - Id: 60744
+    AegisName: Stolen_Silverware
+    Name: Stolen Silverware
+    Type: Etc
+    Buy: 10000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60745
+    AegisName: Looted_Grave_Gold
+    Name: Looted Grave Gold
+    Type: Etc
+    Buy: 16000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60746
+    AegisName: Smuggled_Silks
+    Name: Smuggled Silks
+    Type: Etc
+    Buy: 22000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60747
+    AegisName: Unclaimed_Dowry
+    Name: Unclaimed Dowry
+    Type: Etc
+    Buy: 32000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60748
+    AegisName: Hoard_Gold
+    Name: Hoard Gold
+    Type: Etc
+    Buy: 34000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60749
+    AegisName: Star_Iron_Nugget
+    Name: Star-Iron Nugget
+    Type: Etc
+    Buy: 36000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60750
+    AegisName: Obsidian_Death_Mask
+    Name: Obsidian Death Mask
+    Type: Etc
+    Buy: 38000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60751
+    AegisName: Votive_Pearls
+    Name: Votive Pearls
+    Type: Etc
+    Buy: 40000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60752
+    AegisName: Debtors_Gold_Teeth
+    Name: "Debtor's Gold Teeth"
+    Type: Etc
+    Buy: 42000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60753
+    AegisName: Vault_Stamped_Ingot
+    Name: Vault-Stamped Ingot
+    Type: Etc
+    Buy: 46000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60754
+    AegisName: Gilded_Mead_Horn
+    Name: Gilded Mead Horn
+    Type: Etc
+    Buy: 52000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60755
+    AegisName: Half_Swallowed_Crown
+    Name: Half-Swallowed Crown
+    Type: Etc
+    Buy: 60000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60756
+    AegisName: Lost_Jewel_Box
+    Name: Lost Jewel Box
+    Type: Etc
+    Buy: 50000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: YELLOW_PILLAR
+  - Id: 60757
+    AegisName: Golden_Idol
+    Name: Golden Idol
+    Type: Etc
+    Buy: 160000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: YELLOW_PILLAR
+  - Id: 60758
+    AegisName: Star_Ruby
+    Name: Star Ruby
+    Type: Etc
+    Buy: 350000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: YELLOW_PILLAR
+  - Id: 60759
+    AegisName: Forgotten_Kings_Crown
+    Name: "Forgotten King's Crown"
+    Type: Etc
+    Buy: 600000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: YELLOW_PILLAR
+  - Id: 60760
+    AegisName: Misers_Fortune
+    Name: "Miser's Fortune"
+    Type: Etc
+    Buy: 700000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+  - Id: 60761
+    AegisName: Thousand_Facet_Diamond
+    Name: Thousand-Facet Diamond
+    Type: Etc
+    Buy: 2000000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+  - Id: 60762
+    AegisName: Heart_of_a_Fallen_Star
+    Name: Heart of a Fallen Star
+    Type: Etc
+    Buy: 5000000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+  - Id: 60763
+    AegisName: Allfathers_Lost_Eye
+    Name: "The Allfather's Lost Eye"
+    Type: Etc
+    Buy: 8000000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -3075,7 +3249,7 @@ Body:
     AegisName: Casting_Sand
     Name: Casting Sand
     Type: Etc
-    Buy: 1000
+    Buy: 2700
     Weight: 10
     Flags:
       BuyingStore: true
@@ -3083,7 +3257,7 @@ Body:
     AegisName: Cold_Rivet
     Name: Cold Rivet
     Type: Etc
-    Buy: 1000
+    Buy: 2700
     Weight: 10
     Flags:
       BuyingStore: true
@@ -3091,7 +3265,7 @@ Body:
     AegisName: Spare_Part
     Name: Spare Part
     Type: Etc
-    Buy: 1000
+    Buy: 2700
     Weight: 10
     Flags:
       BuyingStore: true
@@ -3100,7 +3274,7 @@ Body:
     AegisName: Mead_Dregs
     Name: Mead Dregs
     Type: Etc
-    Buy: 1000
+    Buy: 2700
     Weight: 10
     Flags:
       BuyingStore: true
@@ -3108,7 +3282,7 @@ Body:
     AegisName: Frayed_Banner
     Name: Frayed Banner
     Type: Etc
-    Buy: 1000
+    Buy: 2700
     Weight: 10
     Flags:
       BuyingStore: true
@@ -3116,7 +3290,7 @@ Body:
     AegisName: Shared_Cup
     Name: Shared Cup
     Type: Etc
-    Buy: 1000
+    Buy: 2700
     Weight: 10
     Flags:
       BuyingStore: true
@@ -3125,7 +3299,7 @@ Body:
     AegisName: Hoop_Ash
     Name: Hoop Ash
     Type: Etc
-    Buy: 1000
+    Buy: 2700
     Weight: 10
     Flags:
       BuyingStore: true
@@ -3133,7 +3307,7 @@ Body:
     AegisName: Heart_Slag
     Name: Heart Slag
     Type: Etc
-    Buy: 1000
+    Buy: 2700
     Weight: 10
     Flags:
       BuyingStore: true
@@ -3141,7 +3315,7 @@ Body:
     AegisName: Severed_Link
     Name: Severed Link
     Type: Etc
-    Buy: 1000
+    Buy: 2700
     Weight: 10
     Flags:
       BuyingStore: true
@@ -3773,7 +3947,7 @@ Body:
     AegisName: Burial_Linen
     Name: Burial Linen
     Type: Etc
-    Buy: 1000
+    Buy: 1800
     Weight: 10
     Flags:
       BuyingStore: true
@@ -3781,7 +3955,7 @@ Body:
     AegisName: Restless_Marrow
     Name: Restless Marrow
     Type: Etc
-    Buy: 1000
+    Buy: 1800
     Weight: 10
     Flags:
       BuyingStore: true
@@ -3789,7 +3963,7 @@ Body:
     AegisName: Unshed_Tear
     Name: Unshed Tear
     Type: Etc
-    Buy: 1000
+    Buy: 1800
     Weight: 10
     Flags:
       BuyingStore: true
@@ -4587,7 +4761,7 @@ Body:
     AegisName: Grief_Knot
     Name: Grief Knot
     Type: Etc
-    Buy: 1000
+    Buy: 1800
     Weight: 10
     Flags:
       BuyingStore: true
@@ -4595,7 +4769,7 @@ Body:
     AegisName: Listening_Shell
     Name: Listening Shell
     Type: Etc
-    Buy: 1000
+    Buy: 1800
     Weight: 10
     Flags:
       BuyingStore: true
@@ -4603,7 +4777,7 @@ Body:
     AegisName: Choosers_Feather
     Name: "Chooser's Feather"
     Type: Etc
-    Buy: 1000
+    Buy: 1800
     Weight: 10
     Flags:
       BuyingStore: true
@@ -4622,7 +4796,7 @@ Body:
     AegisName: Oath_Rust
     Name: Oath-Rust
     Type: Etc
-    Buy: 1000
+    Buy: 1800
     Weight: 10
     Flags:
       BuyingStore: true
@@ -4631,7 +4805,7 @@ Body:
     AegisName: Burnt_Promise
     Name: Burnt Promise
     Type: Etc
-    Buy: 1000
+    Buy: 1800
     Weight: 10
     Flags:
       BuyingStore: true
@@ -4639,7 +4813,7 @@ Body:
     AegisName: Wax_Thumbprint
     Name: Wax Thumbprint
     Type: Etc
-    Buy: 1000
+    Buy: 1800
     Weight: 10
     Flags:
       BuyingStore: true
@@ -4647,7 +4821,7 @@ Body:
     AegisName: Light_Heart
     Name: Light Heart
     Type: Etc
-    Buy: 1000
+    Buy: 1800
     Weight: 10
     Flags:
       BuyingStore: true
@@ -4655,7 +4829,7 @@ Body:
     AegisName: Leaden_Heart
     Name: Leaden Heart
     Type: Etc
-    Buy: 1000
+    Buy: 1800
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7470,7 +7644,7 @@ Body:
     AegisName: Smoldering_Hide
     Name: Smoldering Hide
     Type: Etc
-    Buy: 1000
+    Buy: 1300
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7478,7 +7652,7 @@ Body:
     AegisName: Slag_Chitin
     Name: Slag Chitin
     Type: Etc
-    Buy: 1000
+    Buy: 1300
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7486,7 +7660,7 @@ Body:
     AegisName: Soulfire_Spore
     Name: Soulfire Spore
     Type: Etc
-    Buy: 1000
+    Buy: 1300
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7494,7 +7668,7 @@ Body:
     AegisName: Kindled_Wing
     Name: Kindled Wing
     Type: Etc
-    Buy: 1000
+    Buy: 1300
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7502,7 +7676,7 @@ Body:
     AegisName: Blazeroot_Fiber
     Name: Blazeroot Fiber
     Type: Etc
-    Buy: 1000
+    Buy: 1300
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7511,7 +7685,7 @@ Body:
     AegisName: Fused_Glass
     Name: Fused Glass
     Type: Etc
-    Buy: 1000
+    Buy: 1400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7519,7 +7693,7 @@ Body:
     AegisName: Prism_Dust
     Name: Prism Dust
     Type: Etc
-    Buy: 1000
+    Buy: 1400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7527,7 +7701,7 @@ Body:
     AegisName: Storm_Shard
     Name: Storm Shard
     Type: Etc
-    Buy: 1000
+    Buy: 1400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7535,7 +7709,7 @@ Body:
     AegisName: Glass_Studded_Pelt
     Name: Glass-Studded Pelt
     Type: Etc
-    Buy: 1000
+    Buy: 1400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7543,7 +7717,7 @@ Body:
     AegisName: Glassheart_Ember
     Name: Glassheart Ember
     Type: Etc
-    Buy: 1000
+    Buy: 1400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7551,7 +7725,7 @@ Body:
     AegisName: Sealed_Linen
     Name: Sealed Linen
     Type: Etc
-    Buy: 1000
+    Buy: 1400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7559,7 +7733,7 @@ Body:
     AegisName: Obsidian_Sliver
     Name: Obsidian Sliver
     Type: Etc
-    Buy: 1000
+    Buy: 1400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7567,7 +7741,7 @@ Body:
     AegisName: Rotmire_Peat
     Name: Rotmire Peat
     Type: Etc
-    Buy: 1000
+    Buy: 1560
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7575,7 +7749,7 @@ Body:
     AegisName: Bog_Venom
     Name: Bog Venom
     Type: Etc
-    Buy: 1000
+    Buy: 1560
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7583,7 +7757,7 @@ Body:
     AegisName: Stormtide_Pearl
     Name: Stormtide Pearl
     Type: Etc
-    Buy: 1000
+    Buy: 1560
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7591,7 +7765,7 @@ Body:
     AegisName: Stormkelp
     Name: Stormkelp
     Type: Etc
-    Buy: 1000
+    Buy: 1560
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7599,7 +7773,7 @@ Body:
     AegisName: Tidestone
     Name: Tidestone
     Type: Etc
-    Buy: 1000
+    Buy: 1560
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7607,7 +7781,7 @@ Body:
     AegisName: Shrine_Coral
     Name: Shrine Coral
     Type: Etc
-    Buy: 1000
+    Buy: 1560
     Weight: 10
     Flags:
       BuyingStore: true
@@ -7615,7 +7789,7 @@ Body:
     AegisName: Drowned_Prayer_Bead
     Name: Drowned Prayer Bead
     Type: Etc
-    Buy: 1000
+    Buy: 1560
     Weight: 10
     Flags:
       BuyingStore: true

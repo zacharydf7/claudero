@@ -325,7 +325,7 @@ OnInit:
 		"60175,30,60176,30,7345,30",	// Dark Randgris Helm: Runeblade Shard, Herald's Plume, Handcuffs
 		"60176,60,60175,50,60178,50,7510,3",	// Valkyrie Helm: Plume, Runeblade Shard, Heartcoal, Valhalla's Flower
 		"1036,80,60172,60,60173,50,60174,5",	// Helm of Dragon: Dragon Scale, Tooth, Goldscale Pearl, Tyrant Scale
-		"747,50,60170,50,60180,50,749,2",	// Valkyrie Circlet: Crystal Mirror, Winter Tear, Fallen Memory, Frozen Rose
+		"747,15,60170,50,60180,50,749,2",	// Valkyrie Circlet: Crystal Mirror, Winter Tear, Fallen Memory, Frozen Rose
 		"60178,40,60401,30,60404,30",	// Camp Fire Hat (Emberfall): Forge Heartcoal, Smoldering Hide, Kindled Wing
 		"60408,40,60410,30,60412,30",	// Desert Prince (Glassfall): Fused Glass, Storm Shard, Glassheart Ember
 		"6517,8,6499,30,6524,2",	// Nurse Cap (Bangungot Hospital): Bangungot Doll, Ancient Grudge, Bangungot's Spirit

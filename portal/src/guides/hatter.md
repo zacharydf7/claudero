@@ -104,7 +104,7 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 - **Valkyrie Helm:** 60 Herald's Plume, 50 Runeblade Shard, 50 Forge Heartcoal and 3 Valhalla's Flower, plus 380,000
   zeny.
 - **Helm of Dragon:** 80 Dragon Scale, 60 Hatchling Tooth, 50 Goldscale Pearl and 5 Tyrant Scale, plus 400,000 zeny.
-- **Valkyrie Circlet:** 50 Crystal Mirror, 50 Winter Tear, 50 Fallen Memory and 2 Frozen Rose, plus 420,000 zeny.
+- **Valkyrie Circlet:** 15 Crystal Mirror, 50 Winter Tear, 50 Fallen Memory and 2 Frozen Rose, plus 420,000 zeny.
 - **Gossip Raven:** 40 Everfrost Splinter, 20 Updraft Feather, 20 Storm Barley, 20 Bronze Nail and 20 Star Ash, plus
   350,000 zeny. Its materials drop in Skyfall, and the Hatter offers it once you've finished **An Empty Chair**.
 - **Small Loud Heart:** 30 Cold Rivet, 30 Frayed Banner, 40 Heart Slag, 5 Spare Part, 5 Shared Cup and 5 Severed Link,

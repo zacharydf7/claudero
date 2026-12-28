@@ -1,8 +1,9 @@
 """Writes npc/custom/loot_filter.txt, what @lootfilter knows of the loot that isn't gear (#249):
 - $@LootGroup, by item: everything monsters drop that players can come across (obtainable.json) and it can filter, with
   its group. Materials and consumables can be filtered together or one by one. The rest, such as crafting shards,
-  Health Potions, boxes, a boss's trophies and anything worth SPECIAL_PRICE or more, only by name, so nobody loses them
-  to a setting about something else. $@LootItem lists the same items, and $@LootUnsold has the ones shops don't buy.
+  Health Potions, valuables, boxes, a boss's trophies and anything worth SPECIAL_PRICE or more, only by name, so nobody
+  loses them to a setting about something else. $@LootItem lists the same items, and $@LootUnsold has the ones shops
+  don't buy.
 - $@QuestItem, by quest: what each quest asks for, which @lootfilter never hides or sells while the quest is open. A
   quest asks for an item that its quest log entry or its "?" marker names, or that its monsters drop for it.
 Treasure keys aren't in the list, and neither are cards, so nothing filters them.
@@ -63,7 +64,8 @@ def sells(item):
 def extras():
     """The items loot.txt drops on top of the monsters' own."""
     text = (ROOT / 'npc/custom/loot.txt').read_text(encoding='utf-8')
-    listed = [re.search(rf'setarray \.{name},([ \d,]+);', text)[1] for name in ('Supplies', 'RefineStones', 'BandStones')]
+    listed = [re.search(rf'setarray \.{name},([ \d,]+);', text)[1]
+              for name in ('Supplies', 'RefineStones', 'BandStones', 'Treasures', 'GrandTreasures')]
     listed.append(re.search(r'\.SealItem = (\d+);', text)[1])
     album = (ROOT / 'npc/custom/album.txt').read_text(encoding='utf-8')
     listed.append(re.search(r'setarray \$@AlbBook, (\d+)', album)[1])

@@ -587,6 +587,10 @@ def loot(tables):
                                         f'{name} monster, far more from bosses'))
     for item in skill_catalysts():
         tables.sources[item].append(row('Monsters', 'Any map', note='from elites, mini-bosses and MVPs only'))
+    treasure_levels = array(body, 'TreasureLevel')
+    for kind, odds in zip(('Treasures', 'GrandTreasures'), array(body, 'TreasureChance'), strict=True):
+        for item, low, after in zip(array(body, kind), treasure_levels, [*treasure_levels[1:], 1000], strict=True):
+            tables.sources[item].append(row('Monsters', 'Any map', note=f'{odds / 10000:g}% from {levels(low, after - 1)}'))
     exclusive = {int(n) for n in re.findall(r'\.Exclusive\[(\d+)\] = 1;', body)}
     items, _ = hunt.item_table()
     elite, boss, mvp = (chance(odds // 100) for odds in array(body, 'ShadowChance'))

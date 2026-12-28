@@ -2728,9 +2728,9 @@ test("character_ShouldOfferToRepairAllOfIt_WhenGivenBrokenGear", async () => {
 });
 
 test("stackKind_ShouldGiveTheLockersKind_WhenGivenEachKindOfItemThatStacks", () => {
-  // A Red Potion, an Arrow, a Poring Card, a Weapon Shard, a Bronze Key and a Jellopy.
+  // A Red Potion, an Arrow, a Poring Card, an Awakening Shard, Stolen Silverware, a Bronze Key and a Jellopy.
   for (const [id, type, kind] of [[501, "Healing", "Consumables"], [1750, "Ammo", "Ammo"], [4001, "Card", "Cards"],
-    [60001, "Etc", "Crafting materials"], [60022, "Etc", "Keys, tokens and relics"],
+    [60001, "Etc", "Crafting materials"], [60744, "Etc", "Valuables"], [60022, "Etc", "Keys, tokens and relics"],
     [909, "Etc", "Monster loot"]] as const) {
     assert.equal(LOCKER_KINDS[stackKind(id, type)], kind);
   }
@@ -2964,8 +2964,8 @@ test("storage_ShouldFillTheFirstLockerLast_WhenABoughtOneTakesTheSameKind", asyn
   const cookie = await signIn();
   store.lockers.set(2000000, [{ id: 5, name: "Blades", slots: 100, kinds: 1 << LOCKER_GEAR }]);
   assert.match(await (await get("/storage?tab=4", cookie)).text(),
-    /name="kind-6" value="1" checked> Weapons <span class="muted">\(Blades gets them first\)/);
-  assert.match(await (await get("/storage?tab=5", cookie)).text(), /name="kind-6" value="1" checked> Weapons\s*<\/label>/);
+    /name="kind-7" value="1" checked> Weapons <span class="muted">\(Blades gets them first\)/);
+  assert.match(await (await get("/storage?tab=5", cookie)).text(), /name="kind-7" value="1" checked> Weapons\s*<\/label>/);
 });
 
 test("storage_ShouldRenameTheFirstLocker_WhenTheAccountHasBoughtNone", async () => {

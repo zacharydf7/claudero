@@ -369,7 +369,7 @@ export function itemPage(db: Database, uses: ItemUses, item: DbItem, found: Hunt
         ${facts([[item.type === "Card" ? "Goes into" : "Equips on", slotNames(item)],
           ["Attack", item.attack], ["Defense", item.defense], ["Weapon level", item.weaponLevel],
           ["Range", item.type === "Weapon" ? item.range : undefined], ["Required level", item.level],
-          ["Weight", item.weight], ["Price", item.buy ? `${count(item.buy)} zeny` : undefined],
+          ["Weight", item.weight], ["Sells for", item.sell ? `${count(item.sell)} zeny` : undefined],
           ["Refinable", item.locations && item.type !== "Card" ? (item.refineable ? "Yes" : "No") : undefined]])}
         ${holdings ? holdingsLine(holdings) : ""}
       </div>

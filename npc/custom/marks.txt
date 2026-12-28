@@ -264,8 +264,8 @@ OnInit:
 	.MarksPrice = 40;
 
 	// Zeny buys a random base item that monsters drop (.Bases in loot.txt) of the type the player picks, for .ZenyPrice
-	// plus .ZenyPerLevel per base level. Only bases whose shop price is at most that are offered: NPCs pay half the shop
-	// price (62% with Overcharge), so selling plain gear back never makes a profit.
+	// plus .ZenyPerLevel per base level. Only bases whose shop price is at most that are offered: NPCs pay an eighth of
+	// it for gear (gear_sell_rate), so selling plain gear back never makes a profit.
 	.ZenyPrice = 5000;
 	.ZenyPerLevel = 1000;
 	.RareChance = 100;	// out of 10000: a unique or set item of the type instead, if one fits the player's level

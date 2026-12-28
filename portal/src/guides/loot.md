@@ -14,6 +14,8 @@ Morocc do.
   with nothing to pick up. A chat line then tells you how much you found, and kills within 2 seconds share one line.
 - **Supplies:** Health and Mana Potions in three sizes that follow the monster's level, Fly Wings, Butterfly Wings and
   Magnifiers.
+- **Treasures:** about one kill in 1,000 drops something worth a lot of zeny, and one in 15,000 something worth a
+  fortune. See [Earning zeny](#earning-zeny) below.
 - **Crafting shards:** from the Awakening Shard, about one kill in 100, to the Corruption Shard, about one in 3,300 from
   monsters of level 20 and up. See the [Crafting guide](/guide/crafting) for what they do.
 - **Tempering Stones:** for refining, one for each act. Every monster can drop the Rough Tempering Stone, and monsters
@@ -35,11 +37,12 @@ Morocc do.
 Monsters that give no experience, such as plants and eggs, drop nothing extra. Event hunting maps give zeny, chest keys
 and the event's own loot instead.
 
-Crafting materials and the better keys come less often once you're well above a monster's level, even from elites and
-MVPs: every crafting shard, every Tempering Stone, Warding Seals, catalysts, the class materials from rich spots, and
-Silver and Gold Keys. They drop 90% as often from 4 levels above the monster, 80% from 7, 70% from 10, 60% from 13, 50%
-from 16, 25% from 25, 10% from 40, 5% from 60 and 2% from 80. In a party, the highest level among the members sharing
-the kill counts. Everything else drops as usual, including zeny, supplies, gear, uniques, set items and Bronze Keys.
+Treasures, crafting materials and the better keys come less often once you're well above a monster's level, even from
+elites and MVPs: every crafting shard, every Tempering Stone, Warding Seals, catalysts, the class materials from rich
+spots, and Silver and Gold Keys. They drop 90% as often from 4 levels above the monster, 80% from 7, 70% from 10, 60%
+from 13, 50% from 16, 25% from 25, 10% from 40, 5% from 60 and 2% from 80. In a party, the highest level among the
+members sharing the kill counts. Everything else drops as usual, including zeny, supplies, gear, uniques, set items and
+Bronze Keys.
 Instance and Venture chests follow the same steps, counted from the top of the act's level range or, for a Venture, its
 own: their shards from the Ascension Shard up, Warding Seals, Gold Keys and gear come up less often, and Awakening
 Shards fill the gap. Waystone runs and Empowered Ventures keep full chances in their chests, but their monsters follow
@@ -67,6 +70,48 @@ In a party, a kill's drops are rolled once, with the Item Find of the member who
 the members who did the most damage can pick up the monster's own drops, and the killer the extra loot. If the party
 shares item pickup, whatever a member picks up goes to a random member on the map, and the zeny a kill pays is split
 evenly between the members there. Drops stay on the ground for five minutes.
+
+## Earning zeny
+
+Shops pay little for gear, whatever bonuses it has, so salvage what you won't wear. What's worth selling is the
+materials monsters drop, and above all **valuables**. A valuable's description says to sell it to any shop, because
+that's all it's for: no quest, recipe or trade takes one. You can set a locker to take them, so Quick Stash keeps them
+together until your next trip to a shop.
+
+Each act, and each area after Act 5, has one place whose monsters often carry valuables. It pays two to three times what
+most maps around it do:
+
+| Where | Levels | Valuable | Sells for | From |
+| --- | --- | --- | --- | --- |
+| Act 1: Mossgate Gardens | 13 to 19 | Stolen Silverware | 5,000 | 15% from Rootworms, Nutthieves and Root Lurkers |
+| Act 2: The Kings' Road | 42 to 50 | Looted Grave Gold | 8,000 | 15% from Dune Runners, Burial Dolls and Tomb Chargers |
+| Act 3: Smugglers' Cove | 66 to 69 | Smuggled Silks | 11,000 | 15% from Drowned Pirates, Drowned Smugglers, Cargo Brutes and Smuggler Lookouts |
+| Act 4: Nameless Shore | 77 to 80 | Unclaimed Dowry | 16,000 | 15% from Drowned Dead, Shore Ghouls, Wailing Wives and Salt Wights |
+| Act 5: Wyrm's Roost F1 and F2 | 91 to 95 | Hoard Gold | 17,000 | 9.9% from drakes and wyrms |
+| Emberfall: Forgefall Crater | 105 to 108 | Star-Iron Nugget | 18,000 | 12% from Unfinished Einherjar and Unfinished Archers |
+| Glassfall: The Sealed Tomb | 120 to 123 | Obsidian Death Mask | 19,000 | 8.1% from every monster |
+| Tidefall: The Coral Sanctum | 135 to 138 | Votive Pearls | 20,000 | 8.1% from every monster |
+| Soulfall: Pale Crypt F1 | 152 to 155 | Debtor's Gold Teeth | 21,000 | 9.9% from every monster but the Headless Ushers |
+| Skyfall: Allfather's Vault F1 | 175 to 179 | Vault-Stamped Ingot | 23,000 | 9.9% from every monster but the Halberd Reeves |
+| The Forge's Heart: The Restless Hall | 190 to 194 | Gilded Mead Horn | 26,000 | 9.9% from Slain Templars, Dancers, Pipers and Cutthroats |
+| The Unmade: The Gnawed Heart | 212 to 215 | Half-Swallowed Crown | 30,000 | 12% from every monster |
+
+Each of these maps except Forgefall Crater and Pale Crypt F1 also has a mini-boss or boss that always drops its
+valuable. On other maps, some thieves and raiders, such as the Roadside Cutpurses of Fallowfield Farms and the Grave
+Robbers of Gallows Heath, drop their act's or area's valuable 6% of the time. The upper floors of the Allfather's Temple
+pay about as well as Wyrm's Roost, and F3 also drops Valhalla's Flowers, worth 20,000 zeny each.
+
+**Treasures** are valuables that any monster can drop. The monster's level decides which one, and the number after each
+name is the zeny it sells for:
+
+| Monster level | One kill in 1,000, with a yellow pillar | One kill in 15,000, with a red pillar |
+| --- | --- | --- |
+| 1 to 56 | Lost Jewel Box, 25,000 | Miser's Fortune, 350,000 |
+| 57 to 99 | Golden Idol, 80,000 | Thousand-Facet Diamond, 1,000,000 |
+| 100 to 159 | Star Ruby, 175,000 | Heart of a Fallen Star, 2,500,000 |
+| 160 and up | Forgotten King's Crown, 300,000 | The Allfather's Lost Eye, 4,000,000 |
+
+Item Find and elites raise both chances.
 
 ## Crafting materials for your class
 
@@ -98,16 +143,15 @@ bonus. The [Masterworks guide](/guide/masterworks) lists every Masterwork.
 A piece rolls no bonuses 55% of the time, one 28%, two 12%, three 4% and four 1%. An item with no bonuses is **Normal**,
 with one or two **Magic**, and with three or more **Rare**. A Rare item rolls each bonus twice and keeps the better
 value. Gear with bonuses drops with a pillar of light: **blue** for one, **yellow** for two and **purple** for three or
-more. Uniques always show a red pillar, and set items a green one. A card's pillar is yellow from a regular monster,
-purple from a mini-boss and red from an MVP, while foil cards are always green and elite cards red. Some other items,
-such as crafting shards and Waystones, have a color of their own. Anything else that drops less than 1% of the time gets
-a blue pillar.
+more. Uniques always show a red pillar, and set items a green one. A treasure's is yellow or red, as above. A card's
+pillar is yellow from a regular monster, purple from a mini-boss and red from an MVP, while foil cards are always green
+and elite cards red. Some other items, such as crafting shards and Waystones, have a color of their own. Anything else
+that drops less than 1% of the time gets a blue pillar.
 
 Bonuses cover stats, HP and SP, attack and magic attack, hit, critical and attack speed, damage against a race, size or
 element, defenses and resistances, drain, Zeny, Item and Shard Find, experience, and power for one of your class's
 skills. Armor leans defensive, and weapons and accessories offensive. However many bonuses you stack, they take at most
-40% off damage from melee attacks and 40% off damage from ranged attacks. NPCs pay more for gear with bonuses: each
-bonus adds half the item's sell price, plus 50 zeny.
+40% off damage from melee attacks and 40% off damage from ranged attacks. Bonuses don't change what shops pay.
 
 ## Charms
 

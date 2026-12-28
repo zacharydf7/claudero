@@ -153,9 +153,16 @@ and exciting to see.
   much as the regular ones at weight 1, 1 and 2.
 - The server's own materials sell for about as much as the better official materials of the monsters that drop
   them: the 75th percentile of the prices of those monsters' official materials with a listed drop rate of 1% or
-  more, kept between 5 and 20 zeny per monster level, so hunting them pays like any other map. The Christmas event's
-  monsters drop nothing official to price against, so its materials sell for a flat 10 zeny per monster level, and its
-  currency (Candy Canes and Krampus's Horns) doesn't sell.
+  more, kept between 5 and 20 zeny per monster level, so hunting them pays like any other map. Past Act 5, where nothing
+  official drops, a band's materials sell for about 6 zeny per monster level, or 7 from Skyfall on, whose monsters drop
+  one each (#309). The Christmas event's monsters drop nothing official to price against, so its materials sell for a
+  flat 10 zeny per monster level, and its currency (Candy Canes and Krampus's Horns) doesn't sell.
+- Zeny comes from materials and valuables rather than gear (#309). Shops pay a quarter of what a weapon, a piece of
+  armor or shadow gear is worth, whatever bonuses it has (gear_sell_rate), so spare gear is worth more as Shard Dust;
+  before, four fifths of the zeny players got from shops was for gear with bonuses. Valuables have no use but their
+  price, and say so: one for each level band, from the monsters of its zeny map and from thieves and hoarders elsewhere,
+  and eight treasures that any monster can drop (loot.txt), the rare ones with a yellow pillar and the grand ones with a
+  red one. They have their own locker kind, and loot filters touch them only by name.
 
 ## Elites
 

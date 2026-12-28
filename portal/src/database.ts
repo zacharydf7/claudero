@@ -9,6 +9,8 @@ export type DbItem = {
   sub?: string;
   slots?: number;
   buy?: number;
+  /** What shops pay for it. */
+  sell?: number;
   attack?: number;
   matk?: number;
   defense?: number;
