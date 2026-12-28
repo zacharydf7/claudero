@@ -6711,19 +6711,19 @@ OnInit:
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61719$,
 		"Tier 7 Unwritten unique",
-		"Stitchbeak, 1.5%, in The Loose Roots (the Unmade, power 7343).";
+		"Stitchbeak, 1.5%, in The Loose Roots (the Unmade, power 7343), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61720$,
 		"Tier 7 Unwritten unique",
-		"Twain, 1.5%, in The Day Vale (the Unmade, power 7708).";
+		"Twain, 1.5%, in The Day Vale (the Unmade, power 7708), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61721$,
 		"Tier 7 Unwritten unique",
-		"Overseer, 1.5%, in The Raising Ground (the Unmade, power 7981).";
+		"Overseer, 1.5%, in The Raising Ground (the Unmade, power 7981), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61722$,
 		"Tier 7 Unwritten unique",
-		"Master Copy, 1.5%, in First Drafts (the Unmade, power 7523).";
+		"Master Copy, 1.5%, in First Drafts (the Unmade, power 7523), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61723$,
 		"Tier 7 Unwritten unique",
-		"Gnawer, 1.5%, in The Gnawed Heart (the Unmade, power 7721).";
+		"Gnawer, 1.5%, in The Gnawed Heart (the Unmade, power 7721), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61724$,
 		"Tier 7 Unwritten unique",
 		"King Schmidt, 2%, in the Fall of Glast Heim.";
@@ -8135,7 +8135,7 @@ OnInit:
 		"Root Knotter, 0.1%, in The Loose Roots (the Unmade, power 7343).";
 	setarray $@Hunt_63366$,
 		"Card",
-		"Stitchbeak, 0.5%, in The Loose Roots (the Unmade, power 7343).";
+		"Stitchbeak, 0.5%, in The Loose Roots (the Unmade, power 7343), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63367$,
 		"Card",
 		"Flushling, 0.1%, in The Day Vale (the Unmade, power 7708).";
@@ -8162,7 +8162,7 @@ OnInit:
 		"Leftover, 0.1%, in The Dusk Vale (the Unmade, power 7888).";
 	setarray $@Hunt_63375$,
 		"Card",
-		"Twain, 0.5%, in The Day Vale (the Unmade, power 7708).";
+		"Twain, 0.5%, in The Day Vale (the Unmade, power 7708), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63376$,
 		"Card",
 		"Hodman, 0.1%, in The Raising Ground (the Unmade, power 7981).";
@@ -8183,7 +8183,7 @@ OnInit:
 		"Gaffer, 0.1%, in The Raising Ground (the Unmade, power 7981).";
 	setarray $@Hunt_63382$,
 		"Card",
-		"Overseer, 0.5%, in The Raising Ground (the Unmade, power 7981).";
+		"Overseer, 0.5%, in The Raising Ground (the Unmade, power 7981), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63383$,
 		"Card",
 		"Scribble, 0.1%, in First Drafts (the Unmade, power 7523).";
@@ -8204,7 +8204,7 @@ OnInit:
 		"Crossed Out, 0.1%, in First Drafts (the Unmade, power 7523).";
 	setarray $@Hunt_63389$,
 		"Card",
-		"Master Copy, 0.5%, in First Drafts (the Unmade, power 7523).";
+		"Master Copy, 0.5%, in First Drafts (the Unmade, power 7523), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63390$,
 		"Card",
 		"Nibbler, 0.1%, in The Gnawed Heart (the Unmade, power 7721).";
@@ -8225,7 +8225,7 @@ OnInit:
 		"Bellyache, 0.1%, in The Gnawed Heart (the Unmade, power 7721).";
 	setarray $@Hunt_63396$,
 		"Card",
-		"Gnawer, 1%, in The Gnawed Heart (the Unmade, power 7721).";
+		"Gnawer, 1%, in The Gnawed Heart (the Unmade, power 7721), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63786$,
 		"Card",
 		"Withered Willow, 0.1%, in Haunted Woods (Act 1, power 617), Hangman's Grove (Act 1, power 632).";

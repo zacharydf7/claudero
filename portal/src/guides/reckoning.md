@@ -4,15 +4,19 @@ Fight a third-class boss again whenever you like. The Reckoner stands near the T
 and fourth classes, Kagerous, Oboros, Rebellions and Summoners who have beaten the Valkyrie Queen. Go alone or with your
 party.
 
-She can call back any rare monster or field boss of Emberfall, the Glassfall, the Tidefall, Soulfall, Skyfall and the
-Forge's Heart that your account has already killed. It takes **twice the materials its gravestone would**, and she
-counts your Kafra storage and lockers too. There's no limit on fights. The boss gives its usual EXP and drops.
+She can call back any rare monster or field boss of Emberfall, the Glassfall, the Tidefall, Soulfall, Skyfall, the
+Forge's Heart and the Unmade that your account has already killed. It takes **twice the materials its gravestone
+would**, and she counts your Kafra storage and lockers too. There's no limit on fights. The boss gives its usual EXP and
+drops.
 
 ## What the ring does
 
 Bosses leave their own tricks at home, such as Jack getting up again. The ring has one of its own: every 9 seconds it
 marks where each player stands, and 2 seconds later the ground bursts there for 20% of your Max HP. Move when it lights
 up.
+
+Bosses from the Unmade still harden against whatever hurts them most. A burst within 2 cells of one makes it soft for 5
+seconds, with no RES or MRES. So stand next to it when the ring marks your spot, then step away.
 
 ## Vows
 

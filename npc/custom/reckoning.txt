@@ -2,7 +2,8 @@
 //= Bosses on demand (#205, ENDGAME.md's Sanctum): a ruined ring in Lanternhold where a third class who has beaten the
 //= Valkyrie Queen calls back any third-class rare or field boss their account has killed, for twice what its gravestone
 //= asks (tombs.txt). Its home map's tricks stay at home (F_Boss, area_tools.txt), so every fight here has the ring's
-//= own: it remembers where each player stands, and a moment later the ground bursts there.
+//= own: it remembers where each player stands, and a moment later the ground bursts there. A burst beside one of the
+//= Unmade's bosses makes it soft for a while, hardened or not (F_Soften in loose_roots.txt).
 //= Before a fight the player who calls it swears up to 3 of 6 vows, each a rule for everyone inside. The boss's own
 //= uniques drop more often for every vow still kept when it falls (.Odds). A broken vow only stops counting.
 //= With no vows a fight pays half as much for its materials as a gravestone, and with three, half again as much, so the
@@ -16,14 +17,16 @@
 
 OnInit:
 	// The bosses, by band.
-	setarray .Band$, "Emberfall", "The Glassfall", "The Tidefall", "Soulfall", "Skyfall", "The Forge's Heart";
+	setarray .Band$, "Emberfall", "The Glassfall", "The Tidefall", "Soulfall", "Skyfall", "The Forge's Heart",
+		"The Unmade";
 	setarray .Mob, 31501, 31498, 31499, 31502, 31503,	// Ashwing, Slag Tusker, Emberweaver, Kindled Queen, Heartfire
 		31516, 31517, 31519, 31520, 31525,	// Glasshide Mammoth, Glassmaw, Old Stormfang, Glasstorm Serpent, the king
 		31539, 31540, 31542, 31543, 31548,	// Old Mudjaw, Drowned Banyan, Ironclaw, Keelbreaker, Gorgon Matriarch
 		31572, 31578, 31584, 31590, 31596,	// Thrice-Hanged Jack, Toll-Taker, Captain Hark, Broker, Chooser
 		31609, 31616, 31622, 31628, 31634,	// The Unmoored, Hollowhorn, Coldest Guest, Armsbearer, Seat-Taker
-		31646, 31655, 31674;	// Piecework, The Third Bench, The Last Order
-	.PerBand = 5;	// the last band has only 3
+		31646, 31655, 31674, 0, 0,	// Piecework, The Third Bench, The Last Order
+		31765, 31774, 31782, 31791, 31799;	// Stitchbeak, Twain, Overseer, Master Copy, Gnawer
+	.PerBand = 5;	// 0 fills up a band that has fewer
 	.CostMult = 2;	// times the gravestone's cost
 	setarray .Cost31634, 60566, 20;	// The Seat-Taker has no gravestone (tombs.txt), so it costs Torn Orders here.
 	setarray .Vow$, "Thirst", "Frailty", "One Breath", "Haste", "Light", "Motion";
@@ -31,7 +34,7 @@ OnInit:
 		"nobody leaves the lantern's light for 5 seconds", "nobody stands still for 5 seconds";
 	.MaxVows = 3;
 	// The HP each second of the vow of Haste is for, by band. Later bosses have several times as much.
-	setarray .HasteHp, 15000, 15000, 15000, 15000, 75000, 100000;
+	setarray .HasteHp, 15000, 15000, 15000, 15000, 75000, 100000, 2500000;
 	setarray .Odds, 100, 150, 200, 300;	// percent of the uniques' chance, by vows kept
 	end;
 }
@@ -97,10 +100,11 @@ a4_camp,65,57,7	script	Reckoner	4_F_VALKYRIE,{
 function	script	F_ReckonHelp	{
 	mes "[" + getarg(0) + "]";
 	mes "I can call back any rare monster or field boss of Emberfall, the Glassfall, the Tidefall, Soulfall, " +
-		"Skyfall and the Forge's Heart that someone on your account has killed. It takes twice the materials its " +
-		"gravestone would.";
+		"Skyfall, the Forge's Heart and the Unmade that someone on your account has killed. It takes twice the " +
+		"materials its gravestone would.";
 	mes "It leaves its own tricks at home. The ring has one: it remembers where you stand. When the ground lights up " +
-		"under you, move.";
+		"under you, move before it bursts. The Unmade's bosses still harden here, but a burst beside one makes it soft for " +
+		getvariableofnpc(.SoftFor, "Reckoning Lantern") + " seconds.";
 	next;
 	mes "[" + getarg(0) + "]";
 	mes "Before you start, you can swear up to 3 vows. Each is a rule for everyone inside.";
@@ -271,6 +275,8 @@ OnInit:
 	.StepEvery = 9;	// seconds between the ring's bursts
 	.StepWait = 2;	// seconds from the mark to the burst
 	.StepHurt = 20;	// percent of Max HP
+	.SoftFor = 5;	// seconds one of the Unmade's bosses stays soft after a burst
+	.SoftRange = 2;	// cells a burst can be from it for that
 	.Marks = 6;	// the burst's markers, one for each player up to this many
 	end;
 
@@ -323,6 +329,8 @@ OnTimer1000:
 		for (.@k = 0; .@k < 'Marked; .@k++) {
 			specialeffect EF_FIREPILLARBOMB, AREA, instance_npcname("#ringmark" + .@k);
 			callfunc "F_Burst", .@map$, 'MarkX[.@k], 'MarkY[.@k], 1, .StepHurt, "The ring remembered where you stood.";
+			if (callfunc("F_SoftenAt", .@map$, 'MarkX[.@k], 'MarkY[.@k], .SoftRange, .SoftFor))
+				showscript "Soft!", 'Boss;
 		}
 		'Marked = 0;
 	}

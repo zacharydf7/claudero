@@ -51091,9 +51091,15 @@
        "name": "The Loose Roots",
        "act": 6,
        "power": 7343
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -51114,9 +51120,15 @@
        "name": "The Day Vale",
        "act": 6,
        "power": 7708
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -51137,9 +51149,15 @@
        "name": "The Raising Ground",
        "act": 6,
        "power": 7981
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -51160,9 +51178,15 @@
        "name": "First Drafts",
        "act": 6,
        "power": 7523
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -51183,9 +51207,15 @@
        "name": "The Gnawed Heart",
        "act": 6,
        "power": 7721
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -63399,9 +63429,15 @@
        "name": "The Loose Roots",
        "act": 6,
        "power": 7343
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -63597,9 +63633,15 @@
        "name": "The Day Vale",
        "act": 6,
        "power": 7708
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -63751,9 +63793,15 @@
        "name": "The Raising Ground",
        "act": 6,
        "power": 7981
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -63905,9 +63953,15 @@
        "name": "First Drafts",
        "act": 6,
        "power": 7523
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -64059,9 +64113,15 @@
        "name": "The Gnawed Heart",
        "act": 6,
        "power": 7721
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },

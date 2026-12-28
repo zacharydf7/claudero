@@ -501,7 +501,7 @@ a6_gnawed,1,1,0	script	#gnawup	HIDDEN_NPC,{
 
 // F_GnawKill (a kill hook, killhook.txt): the Gnawer's down, and it's time to talk to it (90607).
 function	script	F_GnawKill	{
-	if (getarg(0) != 31799)
+	if (getarg(0) != 31799 || strcharinfo(3) != "a6_gnawed")
 		return;
 	copyarray .@aids, getarg(4), getarg(5);
 	for (.@i = 0; .@i < getarg(5); .@i++) {

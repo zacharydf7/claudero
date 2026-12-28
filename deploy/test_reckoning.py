@@ -20,19 +20,24 @@ def number(name):
     return int(re.search(r'\.%s = (\d+);' % name, SCRIPT)[1])
 
 
+def slots():
+    """The bosses' monster IDs, band by band, with 0 where a band has fewer."""
+    return [int(n) for n in re.findall(r'\b\d+\b(?=[,;])', re.search(r'setarray \.Mob, (.*?;)', SCRIPT, re.S)[1])]
+
+
 class ReckoningTests(unittest.TestCase):
     def test_bosses_should_each_have_a_gravestone_cost_when_called_back(self):
         bosses = hunt.ring_bosses()
-        bands = re.search(r'setarray \.Band\$, (.*?);', SCRIPT)[1].count('"') // 2
+        bands = re.search(r'setarray \.Band\$, (.*?);', SCRIPT, re.S)[1].count('"') // 2
         self.assertEqual(len(set(bosses)), len(bosses))
-        self.assertEqual((len(bosses) - 1) // number('PerBand') + 1, bands)    # the last band may have fewer
+        self.assertEqual(len(slots()), bands * number('PerBand'))
         for boss in bosses:
             self.assertRegex(TOMBS + SCRIPT, r'setarray \.Cost%d, \d+, \d+;' % boss)
 
     def test_haste_should_give_40_seconds_to_four_and_a_half_minutes_when_given_a_bosss_hp(self):
         mobs = {m['Id']: m for m in yaml.safe_load((ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))['Body']}
         rates = [int(n) for n in re.search(r'setarray \.HasteHp, ([\d, ]+);', SCRIPT)[1].split(',')]
-        times = [30 + mobs[boss]['Hp'] // rates[i // number('PerBand')] for i, boss in enumerate(hunt.ring_bosses())]
+        times = [30 + mobs[boss]['Hp'] // rates[i // number('PerBand')] for i, boss in enumerate(slots()) if boss]
 
         self.assertEqual((min(times), max(times)), (40, 270))
         self.assertIn("40 seconds to 4 and a half minutes, by the boss's HP", GUIDE)
@@ -64,7 +69,8 @@ class ReckoningTests(unittest.TestCase):
         for text in ('1.5 times as often', 'Twice as often', '3 times as often',
                      'every %d seconds it marks' % number('StepEvery'), '%d seconds later' % number('StepWait'),
                      '%d%% of your Max HP' % number('StepHurt'), 'more than %d cells' % number('LanternRange'),
-                     'one spot for %d seconds' % number('Patience')):
+                     'one spot for %d seconds' % number('Patience'), 'soft for %d seconds' % number('SoftFor'),
+                     'within %d cells' % number('SoftRange')):
             self.assertIn(text, GUIDE)
 
 

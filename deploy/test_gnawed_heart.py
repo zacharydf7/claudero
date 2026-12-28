@@ -82,6 +82,8 @@ class GnawedHeartTests(unittest.TestCase):
         self.assertEqual([foe for foe in FOES if foe != GNAWER and 'Root_Bulb' not in
                           {drop['Item'] for drop in MOBS[foe]['Drops']}], [])
         self.assertIn('"F_GnawKill"', HOOKS)
+        # The Reckoning Ring calls the Gnawer back too, and a kill there isn't the story's.
+        self.assertIn(f'getarg(0) != {GNAWER} || strcharinfo(3) != "{MAP}")', SCRIPT)
         self.assertEqual(number('.Mob', FIGHT), GNAWER)
         self.assertIn(f'{CRUMB}, .Crumbs', FIGHT)
 
