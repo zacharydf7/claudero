@@ -475,6 +475,14 @@ to the next, so a new player always knows where to go and never has to look up a
   character's opt-in setting buys what's still short from the server's own shops ($@RestockShop$ in stash.txt) and, for
   the ammo the account has unlocked, the Armory (#239). Players set the list in game from what they carry, or item by
   item on their character's portal page (npc/custom/stash.txt).
+- Homunculus: client-patch/AI/AI.lua is our own script for what it does by itself. (The client's own left it standing for
+  good: it asked for each walk only once, attacked NPCs with a monster's look forever, and didn't hunt as a Homunculus
+  S.) While its owner stands, it walks around them and hunts what's within 12 cells of them, about as far as the client
+  sees. While they walk, it follows, and only fights what's near them. Lif and Amistr only defend, and help with what their
+  owner attacks. Something it can't get to or hit, it leaves alone for 5 seconds, and twice as long each time after, up
+  to 2 minutes; if that one attacks, never for more than 5 seconds. So it does with what its hits don't hurt, unless
+  that one attacks or its owner attacks it. On standby (Alt+T) it only follows. It uses no skills and picks nothing up
+  by itself: that's what the Bondkeeper's Locket and the Forager's Harness are for.
 - The Market Square (#153; `market`, a map of our own, reached from each camp's Market Porter or @market) holds the shops
   no camp has (npc/custom/market.txt). The endgame's NPCs stand on its north side: the Star Atlas, the Labyrinth Warden,
   the Hoard Seeker and the Tournament Herald, whose runs all lead back out to it. They stood in the Guild Hall until it
