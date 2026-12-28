@@ -147,20 +147,20 @@ CLONES = [
     ("a2_dun04", "ayo_dun02", "Sun King's Sanctum", "evermore_a2_sun_kings_sanctum"),
     # Act 3, on a jungle coast: a treehouse village, jungle fields with caves and roots below, and a turtle temple out
     # at sea.
-    ("a3_camp", "umbala", "Vinehaven", None),
-    ("a3_fild01", "um_fild04", "Strangler's Path", None),
-    ("a3_root01", "um_dun01", "The Rootdeep F1", None),
-    ("a3_root02", "um_dun02", "The Rootdeep F2", None),
-    ("a3_fild02", "um_fild02", "Deep Jungle", None),
-    ("a3_fild03", "um_fild01", "Webwood", None),
-    ("a3_nest", "beach_dun2", "Spider Grotto", None),
-    ("a3_fild04", "um_fild03", "Overgrown Ruins", None),
-    ("a3_fild05", "cmd_fild01", "Wreckers' Coast", None),
-    ("a3_cove", "beach_dun3", "Smugglers' Cove", None),
-    ("a3_isle", "tur_dun01", "Drowned Isle", None),
-    ("a3_dun01", "tur_dun02", "Drowned Temple F1", None),
-    ("a3_dun02", "tur_dun03", "Drowned Temple F2", None),
-    ("a3_dun03", "tur_dun04", "Tyrant's Throne", None),
+    ("a3_camp", "umbala", "Vinehaven", "evermore_a3_vinehaven"),
+    ("a3_fild01", "um_fild04", "Strangler's Path", "evermore_a3_stranglers_path"),
+    ("a3_root01", "um_dun01", "The Rootdeep F1", "evermore_a3_rootdeep"),
+    ("a3_root02", "um_dun02", "The Rootdeep F2", "evermore_a3_rootdeep_heart"),
+    ("a3_fild02", "um_fild02", "Deep Jungle", "evermore_a3_deep_jungle"),
+    ("a3_fild03", "um_fild01", "Webwood", "evermore_a3_webwood"),
+    ("a3_nest", "beach_dun2", "Spider Grotto", "evermore_a3_spider_grotto"),
+    ("a3_fild04", "um_fild03", "Overgrown Ruins", "evermore_a3_ruins"),
+    ("a3_fild05", "cmd_fild01", "Wreckers' Coast", "evermore_a3_wreckers_coast"),
+    ("a3_cove", "beach_dun3", "Smugglers' Cove", "evermore_a3_cove"),
+    ("a3_isle", "tur_dun01", "Drowned Isle", "evermore_a3_isle"),
+    ("a3_dun01", "tur_dun02", "Drowned Temple F1", "evermore_a3_drowned_temple"),
+    ("a3_dun02", "tur_dun03", "Drowned Temple F2", "evermore_a3_drowned_temple_fonts"),
+    ("a3_dun03", "tur_dun04", "Tyrant's Throne", "evermore_a3_throne"),
     # Act 4, in the underworld: a town of the dead, its fields, a cursed island's abbey, and a sunken demon city with a
     # fire pit to the side.
     ("a4_camp", "niflheim", "Lanternhold", None),
@@ -202,7 +202,7 @@ CLONES = [
     # round prison with four blocks, and a dragon's cave that climbs in three steps.
     ("a1_deep", "bra_dun01", "Rotwood Depths", "evermore_a1_rotwood_den"),  # the Rotwood Den's
     ("a2_deep", "2@cata", "Sphinx Vaults", "evermore_a2_sphinx_vaults"),
-    ("a3_deep", "mal_dun01", "Coral Depths", None),
+    ("a3_deep", "mal_dun01", "Coral Depths", "evermore_a3_coral_depths"),
     ("a4_deep", "gl_in01", "Gallows Jail", None),
     ("a5_deep", "lasa_dun01", "Hoard Hollow", None),
 ] + [(rift_name(act, i), source, None, None) for act, sources in RIFTS.items() if act not in BAND_RIFTS
@@ -264,7 +264,7 @@ CLONES += [
 # The Sunken Temple (npc/custom/ventures.txt), last for the same reason: Bakonawa Lake, a ring of shore and flooded
 # temple steps around the lake.
 CLONES += [
-    ("a3_temple", "1@ma_b", "The Sunken Temple", None),
+    ("a3_temple", "1@ma_b", "The Sunken Temple", "evermore_a3_sunken_temple"),
 ]
 # The Fallen Monastery (npc/custom/ventures.txt), last for the same reason: St. Capitolina Abbey's grounds, the Monk
 # guild's mountain monastery.
@@ -286,10 +286,10 @@ CLONES += [
     ("a2_sealed", "moc_prydn1", "The Sealed Tomb", "evermore_a2_sealed_tomb"),
 ]
 # Tidefall (npc/custom/act3.txt, #191): the Deep Jungle and the Wreckers' Coast where the Drowned Tyrant's sea came
-# back, for third classes, with the originals' music for now.
+# back, for third classes.
 CLONES += [
-    ("a3_tide01", "um_fild02", "Rotmire Mangrove", None),
-    ("a3_tide02", "cmd_fild01", "Stormtide Coast", None),
+    ("a3_tide01", "um_fild02", "Rotmire Mangrove", "evermore_a3_mangrove"),
+    ("a3_tide02", "cmd_fild01", "Stormtide Coast", "evermore_a3_stormtide"),
 ]
 # Fallowfield Farms (npc/custom/act1.txt, #199): a farm off Greenwood Road, Act 1's, last for the same reason.
 CLONES += [
@@ -309,9 +309,9 @@ CLONES += [
     ("a1_fild08", "bra_fild01", "Mirefen", "evermore_a1_mirefen"),
 ]
 # The Coral Sanctum (npc/custom/act3.txt, #205): a drowned temple under the Rotmire Mangrove, Tidefall's dungeon, last
-# for the same reason. It keeps the undersea caves' own music for now.
+# for the same reason.
 CLONES += [
-    ("a3_shrine", "iz_dun04", "The Coral Sanctum", None),
+    ("a3_shrine", "iz_dun04", "The Coral Sanctum", "evermore_a3_sanctum"),
 ]
 # The Hangman's Grove (npc/custom/act1.txt, #201): a dead wood off the Haunted Woods, Act 1's, last for the same reason.
 CLONES += [
@@ -380,30 +380,30 @@ CLONES += [
 ]
 
 # The Briarwood (npc/custom/briarwood.txt, #262): the wood between Strangler's Path and the Webwood, Act 3's, last for the
-# same reason. It keeps its own music.
+# same reason.
 CLONES += [
-    ("a3_fild06", "hero_out1", "The Briarwood", None),
+    ("a3_fild06", "hero_out1", "The Briarwood", "evermore_a3_briarwood"),
 ]
 
 # The Forge's Heart's Memory Rift, last for the same reason.
 CLONES += rift_clones(8)
 
 # The Sinkmire (npc/custom/sinkmire.txt, #262): the bog south of the Deep Jungle's glade, Act 3's, last for the same
-# reason. It keeps its own music.
+# reason.
 CLONES += [
-    ("a3_fild07", "cmd_fild03", "The Sinkmire", None),
+    ("a3_fild07", "cmd_fild03", "The Sinkmire", "evermore_a3_sinkmire"),
 ]
 
 # The Sunken Archive (npc/custom/archive.txt, #262): the library under the Overgrown Ruins, Act 3's, last for the same
-# reason. It keeps its own music.
+# reason.
 CLONES += [
-    ("a3_lib", "ba_lib", "The Sunken Archive", None),
+    ("a3_lib", "ba_lib", "The Sunken Archive", "evermore_a3_archive"),
 ]
 
 # The Shipgraveyard (npc/custom/shipgraveyard.txt, #262): the wrecks off the coast's southwest, Act 3's, last for the same
-# reason. It keeps its own music.
+# reason.
 CLONES += [
-    ("a3_wreck", "treasure01", "The Shipgraveyard", None),
+    ("a3_wreck", "treasure01", "The Shipgraveyard", "evermore_a3_shipgraveyard"),
 ]
 
 # The Training Grounds (npc/custom/training_grounds.txt, #188), last for the same reason.
