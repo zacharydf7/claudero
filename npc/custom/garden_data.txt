@@ -284,7 +284,8 @@ OnInit:
 		7751, 7752, 7753, 7754, 7762, 7798, 7799, 11002, 11003, 25127, 25128, 25129, 25159, 25277, 25280, 25281,
 		25282, 25508, 25622, 25629, 25669, 25723, 25728, 25729, 25730, 25731, 25809, 25810, 25811, 25812, 25813, 25814,
 		25815, 25816, 25817, 60025, 60039, 60041, 60042, 60330, 60331, 60332, 60347, 60348, 60349, 60350, 60352, 60423,
-		60424, 60425, 60426, 60427, 60428, 60429, 60430, 60431, 60432, 60433, 60434, 60435, 60436, 1000225;
+		60424, 60425, 60426, 60427, 60428, 60429, 60430, 60431, 60432, 60433, 60434, 60435, 60436, 1000225, 1001072, 1001073,
+		1001074, 1001075, 1001079, 1001080, 1001081, 1001082;
 	$@CompostKind[701] = 5;	$@CompostPoints[701] = 100;
 	$@CompostKind[702] = 5;	$@CompostPoints[702] = 5;
 	$@CompostKind[703] = 2;	$@CompostPoints[703] = 25;
@@ -676,9 +677,9 @@ OnInit:
 	$@CompostKind[25669] = 5;	$@CompostPoints[25669] = 25;
 	$@CompostKind[25723] = 5;	$@CompostPoints[25723] = 25;
 	$@CompostKind[25728] = 5;	$@CompostPoints[25728] = 5;
-	$@CompostKind[25729] = 5;	$@CompostPoints[25729] = 100;
+	$@CompostKind[25729] = 5;	$@CompostPoints[25729] = 25;
 	$@CompostKind[25730] = 5;	$@CompostPoints[25730] = 5;
-	$@CompostKind[25731] = 5;	$@CompostPoints[25731] = 100;
+	$@CompostKind[25731] = 5;	$@CompostPoints[25731] = 25;
 	$@CompostKind[25809] = 5;	$@CompostPoints[25809] = 5;
 	$@CompostKind[25810] = 5;	$@CompostPoints[25810] = 5;
 	$@CompostKind[25811] = 5;	$@CompostPoints[25811] = 5;
@@ -715,5 +716,13 @@ OnInit:
 	$@CompostKind[60435] = 3;	$@CompostPoints[60435] = 1;
 	$@CompostKind[60436] = 3;	$@CompostPoints[60436] = 1;
 	$@CompostKind[1000225] = 5;	$@CompostPoints[1000225] = 1;
+	$@CompostKind[1001072] = 5;	$@CompostPoints[1001072] = 1;
+	$@CompostKind[1001073] = 5;	$@CompostPoints[1001073] = 1;
+	$@CompostKind[1001074] = 5;	$@CompostPoints[1001074] = 1;
+	$@CompostKind[1001075] = 5;	$@CompostPoints[1001075] = 1;
+	$@CompostKind[1001079] = 5;	$@CompostPoints[1001079] = 1;
+	$@CompostKind[1001080] = 5;	$@CompostPoints[1001080] = 1;
+	$@CompostKind[1001081] = 5;	$@CompostPoints[1001081] = 1;
+	$@CompostKind[1001082] = 5;	$@CompostPoints[1001082] = 1;
 	end;
 }

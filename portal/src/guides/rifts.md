@@ -7,8 +7,9 @@ of the old fields and dungeons, with their usual monsters, MVPs and cards.
 
 In each camp, the NPC who sends you into the act's instance also opens its Memory Rift: the Old Delver in Hunter's Rest,
 the Tomb Digger in Dunewatch, the Pearl Diver in Vinehaven, the Turnkey in Lanternhold and the Wyrm Hunter in Skyreach.
-Choose **Step into the Memory Rift**, then pick a map. Each map in the list shows the power it takes (see the [Getting
-started guide](/guide/getting-started)) and whether an MVP spawns there. A map's exit brings you back beside that NPC.
+In Selvage, Torhild opens the Unmade's. Choose **Step into the Memory Rift**, then pick a map. Each map in the list
+shows the power it takes (see the [Getting started guide](/guide/getting-started)) and whether an MVP spawns there. A
+map's exit brings you back beside that NPC.
 
 ## The maps
 
@@ -22,10 +23,11 @@ Each act's rift holds its own set of classic maps. Their monsters' average level
 - **The Tidefall:** 10 maps, from level 125 to 139 (below).
 - **Skyfall:** 8 maps, from level 161 to 184 (below).
 - **The Forge's Heart:** 5 maps, from level 185 to 193 (below).
+- **The Unmade:** 3 maps, from level 200 to 214 (below).
 
 Each rift opens 10 of its maps at a time and moves on to the next 10 every Monday at 00:00 UTC, working through all
-of them in turn. Act 5's rift has only 7, the Tidefall's only 10, Skyfall's only 8 and the Forge's Heart's
-only 5, so they're always open.
+of them in turn. Act 5's rift has only 7, the Tidefall's only 10, Skyfall's only 8, the Forge's Heart's only 5 and the
+Unmade's only 3, so they're always open.
 
 Each map has its official renewal spawns: the same monsters, counts and MVPs as on an official renewal server. The rare
 ones come back sooner, though: MVPs in 30 to 40 minutes, and other rare monsters within 20. An MVP leaves a
@@ -71,6 +73,20 @@ monsters have several times the HP of those in the Forge's Heart itself, so it's
 - **Einbech Mine F3:** living minerals and poison, with an MVP, Jungoliant.
 - **The Magic Power Plant:** what leaked out of it, and spells that got away.
 
+### The Unmade's rift
+
+Torhild, in the west of Selvage, opens **the Unmade's Memory Rift** to anyone who has reached the camp. These monsters
+were finished long ago, so they don't harden the way the Unmade's own do:
+
+- **Oz Labyrinth F2:** lava monsters of level 181 to 212, with an MVP, the Burning Fang. They have about as much HP as
+  the Unmade's own.
+- **Rudus, Experiment Waste Disposal F4:** the floor below the two in Skyfall's rift, crowded with failed experiments of
+  level 213 to 215. R001-Bestia, an MVP, is here too.
+- **Niflheim Dungeon F1:** the dead of level 213 to 215.
+
+The monsters in Rudus and Niflheim have two to four times the HP of the Unmade's, but give only about half as much base
+EXP for each point of HP. Go there for their cards, the MVP and the bestiary, in the best gear you have.
+
 ## Why go
 
 - **Cards:** most classic monsters live only in the rifts, so this is where their cards drop. Cards found only in
@@ -78,7 +94,7 @@ monsters have several times the HP of those in the Forge's Heart itself, so it's
   [Card album guide](/guide/album)).
 - **Common cards:** the Poring, Fabre and other common cards that fit any equipment come from classic monsters, so
   they're found here too.
-- **MVPs:** 54 rift maps have one, and the first kill of each MVP pays 1,000 Legacy XP (see the
+- **MVPs:** 56 rift maps have one, and the first kill of each MVP pays 1,000 Legacy XP (see the
   [Legacy guide](/guide/legacy)).
 - **Waystones:** any monster in Act 4's and Act 5's rifts, and those of level 105 and up in every rift, can drop a
   Waystone when its killer has reached Ascendancy (see the [Waystones guide](/guide/waystones)).

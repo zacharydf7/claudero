@@ -36828,8 +36828,8 @@ Body:
     DamageTaken: 100
   - Id: 20419  # Rigid Muspellskoll
     DamageTaken: 100
-  # The Forge's Heart's rift has these three (#237). Their official MVP EXP isn't known, and our scripts tell an MVP by
-  # it, so they get half their base EXP, as most MVPs do.
+  # The Forge's Heart's rift has these three (#237), and the Unmade's R001-Bestia and Burning Fang below (#276). Their
+  # official MVP EXP isn't known, and our scripts tell an MVP by it, so they get half their base EXP, as most MVPs do.
   - Id: 20421  # Corrupted Spider Queen
     DamageTaken: 100
     MvpExp: 7462347
@@ -36846,7 +36846,9 @@ Body:
     DamageTaken: 100
   - Id: 20934  # R001-Bestia
     DamageTaken: 100
+    MvpExp: 3289070
   - Id: 20943  # Death Witch
     DamageTaken: 100
   - Id: 21301  # Burning Fang
     DamageTaken: 100
+    MvpExp: 3290663

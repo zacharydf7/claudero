@@ -1804,4 +1804,7 @@ a1_man2l.rsw#Gloamhaven Manor: The Living Wings#
 a1_man2r.rsw#Gloamhaven Manor: The Ruined Wings#
 a1_man3l.rsw#Gloamhaven Manor: The Living Chapel#
 a1_man3r.rsw#Gloamhaven Manor: The Ruined Chapel#
+a6_rift1_00.rsw#Memory Rift: Oz Labyrinth F2#
+a6_rift1_01.rsw#Memory Rift: Rudus, Experiment Waste Disposal F4#
+a6_rift1_02.rsw#Memory Rift: Niflheim Dungeon F1#
 // --- End of custom maps ---

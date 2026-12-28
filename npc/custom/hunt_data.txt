@@ -145,7 +145,8 @@ OnInit:
 		63982, 63983, 63984, 63985, 63986, 63987, 63988, 63989, 63990, 63991, 63992, 63993, 63994, 63995,
 		63996, 63997, 63998, 63999, 300001, 300002, 300003, 300004, 300005, 300006, 300007, 300076, 300077, 300101,
 		300104, 300105, 300106, 300107, 300114, 300115, 300116, 300117, 300118, 300119, 300120, 300121, 300122, 300123,
-		300124, 300125, 300218, 300219, 300220, 300221, 300222, 300223;
+		300124, 300125, 300213, 300214, 300215, 300216, 300217, 300218, 300219, 300220, 300221, 300222, 300223, 300240,
+		300241, 300242, 300243, 300249, 300250, 300251, 300252, 300253, 300281;
 	setarray $@HuntName$,
 		"Poring Card",
 		"Fabre Card",
@@ -2067,12 +2068,27 @@ OnInit:
 		"Purple Pitaya Card",
 		"Blue Pitaya Card",
 		"Green Pitaya Card",
+		"Spark Card",
+		"Hot Molar Card",
+		"Volcaring Card",
+		"Lava Toad Card",
+		"Burning Fang Card",
 		"Ashhopper Card",
 		"Ashring Card",
 		"Grey Wolf Card",
 		"Tumblering Card",
 		"Firewind Kite Card",
-		"Phantom Wolf Card";
+		"Phantom Wolf Card",
+		"Gan Ceann Card",
+		"Brutal Murderer Card",
+		"Ghost Cube Card",
+		"Lude Gal Card",
+		"Giant Caput Card",
+		"Dolorian Card",
+		"Plagarion Card",
+		"Deadre Card",
+		"Venedi Card",
+		"R001-Bestia Card";
 	setarray $@Hunt_4001$,
 		"Card",
 		"Poring Ringleader, 10%, in Memory Rift: Prontera Field 8 (Act 1, power 218), Memory Rift: Lighthalzen Field 1 (Act 1, power 1475).",
@@ -6592,121 +6608,121 @@ OnInit:
 	setarray $@Hunt_61699$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Crossed Out, 0.04%, in First Drafts (the Unmade, power 7523).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61700$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Erratum, 0.02%, in The Dusk Vale (the Unmade, power 7888).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61701$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Scribble, 0.04%, in First Drafts (the Unmade, power 7523).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61702$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Tangle, 0.04%, in First Drafts (the Unmade, power 7523).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61703$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Swallow, 0.04%, in The Gnawed Heart (the Unmade, power 7721).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61704$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Overwound, 0.02%, in The Day Vale (the Unmade, power 7708).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61705$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Lonesocket, 0.04%, in The Loose Roots (the Unmade, power 7343).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61706$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Footnote, 0.04%, in First Drafts (the Unmade, power 7523).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61707$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Halfhatch, 0.04%, in The Loose Roots (the Unmade, power 7343).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61708$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Wrongleg, 0.04%, in The Loose Roots (the Unmade, power 7343).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61709$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Wickmouth, 0.04%, in The Day Vale (the Unmade, power 7708).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61710$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Leftover, 0.02%, in The Dusk Vale (the Unmade, power 7888).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61711$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Plasterer, 0.04%, in The Raising Ground (the Unmade, power 7981).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61712$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Ditto, 0.04%, in First Drafts (the Unmade, power 7523).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61713$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Doodle, 0.04%, in First Drafts (the Unmade, power 7523).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61714$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Nailer, 0.04%, in The Raising Ground (the Unmade, power 7981).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61715$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Afterglow, 0.04%, in The Dusk Vale (the Unmade, power 7888).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61716$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Bruise, 0.02%, in The Dusk Vale (the Unmade, power 7888).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61717$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Gap, 0.04%, in The Gnawed Heart (the Unmade, power 7721).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61718$,
 		"Tier 7 Unwritten unique",
 		"Any monster of level 200 and up.",
-		"Easiest: The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523), The Day Vale (the Unmade, power 7708).",
+		"Easiest: Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145), The Loose Roots (the Unmade, power 7343), First Drafts (the Unmade, power 7523).",
 		"Overlong, 0.02%, in The Loose Roots (the Unmade, power 7343).",
 		"Also in the Cash Shop for 675 Marks.";
 	setarray $@Hunt_61719$,
@@ -8949,6 +8965,21 @@ OnInit:
 	setarray $@Hunt_300125$,
 		"Card",
 		"Green Pitaya, 0.1%, in Memory Rift: Lost Farm (Act 5, power 3359).";
+	setarray $@Hunt_300213$,
+		"Card",
+		"Spark, 0.1%, in Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145).";
+	setarray $@Hunt_300214$,
+		"Card",
+		"Hot Molar, 0.1%, in Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145).";
+	setarray $@Hunt_300215$,
+		"Card",
+		"Volcaring, 0.1%, in Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145).";
+	setarray $@Hunt_300216$,
+		"Card",
+		"Lava Toad, 0.1%, in Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145).";
+	setarray $@Hunt_300217$,
+		"Card",
+		"Burning Fang, 1%, in Memory Rift: Oz Labyrinth F2 (the Unmade, power 7145).";
 	setarray $@Hunt_300218$,
 		"Card",
 		"Ashhopper, 0.1%, in Memory Rift: Gray Wolf Forest 1 (Act 5, power 6679).";
@@ -8967,5 +8998,35 @@ OnInit:
 	setarray $@Hunt_300223$,
 		"Card",
 		"Phantom Wolf, 0.1%, in Memory Rift: Gray Wolf Forest 2 (Act 5, power 6679).";
+	setarray $@Hunt_300240$,
+		"Card",
+		"Gan Ceann, 0.1%, in Memory Rift: Niflheim Dungeon F1 (the Unmade, power 10765).";
+	setarray $@Hunt_300241$,
+		"Card",
+		"Brutal Murderer, 0.1%, in Memory Rift: Niflheim Dungeon F1 (the Unmade, power 10765).";
+	setarray $@Hunt_300242$,
+		"Card",
+		"Ghost Cube, 0.1%, in Memory Rift: Niflheim Dungeon F1 (the Unmade, power 10765).";
+	setarray $@Hunt_300243$,
+		"Card",
+		"Lude Gal, 0.1%, in Memory Rift: Niflheim Dungeon F1 (the Unmade, power 10765).";
+	setarray $@Hunt_300249$,
+		"Card",
+		"Giant Caput, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F4 (the Unmade, power 10534).";
+	setarray $@Hunt_300250$,
+		"Card",
+		"Dolorian, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F4 (the Unmade, power 10534).";
+	setarray $@Hunt_300251$,
+		"Card",
+		"Plagarion, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F4 (the Unmade, power 10534).";
+	setarray $@Hunt_300252$,
+		"Card",
+		"Deadre, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F4 (the Unmade, power 10534).";
+	setarray $@Hunt_300253$,
+		"Card",
+		"Venedi, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F4 (the Unmade, power 10534).";
+	setarray $@Hunt_300281$,
+		"Card",
+		"R001-Bestia, 1%, in Memory Rift: Rudus, Experiment Waste Disposal F4 (the Unmade, power 10534).";
 	end;
 }

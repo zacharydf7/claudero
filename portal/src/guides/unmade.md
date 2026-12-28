@@ -17,8 +17,8 @@ once you've been. Here's what's only in Selvage:
 - **Ropemaker Tove** sells 30 Handfuls of Gravel for 60,000 zeny, and trades a Stitched Feather for 3 Selvage Tempering
   Stones. She's in the southwest.
 - **The camp's cook** makes two dishes for fighting out here. The [camp guide](/guide/camp) has them.
-- **Torhild** opens [the Fall of Glast Heim](/wiki/glast) and [the Tomb of Remorse](/wiki/tomb), two Memory Instances for
-  one player or more. She's in the west.
+- **Torhild** opens the Unmade's [Memory Rift](/guide/rifts), and [the Fall of Glast Heim](/wiki/glast) and
+  [the Tomb of Remorse](/wiki/tomb), two Memory Instances for one player or more. She's in the west.
 - **Whatever came out of your egg,** once you've finished Something in Here. It gives your account 15 Handfuls of Gravel
   a day.
 

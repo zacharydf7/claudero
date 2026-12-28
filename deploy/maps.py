@@ -76,14 +76,18 @@ RIFTS = {
         """.split(),
     8: """gw_fild01 gl_cas01_ gw_fild02 ein_dun03 ba_pw03
         """.split(),
+    9: """oz_dun02 sp_rudus4 nif_dun01
+        """.split(),
 }
 # Each band's rift: the act whose camp guide opens it, and the band's name.
-BAND_RIFTS = {6: (3, "The Tidefall"), 7: (5, "Skyfall"), 8: (5, "The Forge's Heart")}
+BAND_RIFTS = {6: (3, "The Tidefall"), 7: (5, "Skyfall"), 8: (5, "The Forge's Heart"), 9: (6, "The Unmade")}
 # The names of rift maps that the client's own table leaves out.
 RIFT_TITLES = {"ba_maison": "Varmundt's Mansion Garden", "ba_bath": "Varmundt's Great Bath",
                "ba_lost": "Lost Farm", "ba_2whs01": "Second Warehouse F1", "ba_2whs02": "Second Warehouse F2",
                "gw_fild01": "Gray Wolf Forest 1", "gw_fild02": "Gray Wolf Forest 2", "gl_cas01_": "Glast Heim Abyss",
-               "ein_dun03": "Einbech Mine F3", "ba_pw03": "Magic Power Plant"}
+               "ein_dun03": "Einbech Mine F3", "ba_pw03": "Magic Power Plant",
+               "oz_dun02": "Oz Labyrinth F2", "sp_rudus4": "Rudus, Experiment Waste Disposal F4",
+               "nif_dun01": "Niflheim Dungeon F1"}
 # Rift maps that keep their pre-renewal monsters and warps (deploy/rifts.py): renewal leaves them without spawns, or, for
 # ra_fild10 and ra_fild11, fills them with monsters far too strong for Act 1's rift.
 CLASSIC = ['cmd_fild05', 'ein_fild01', 'ein_fild10', 'gef_fild12', 'gef_fild13', 'gef_fild14', 'hu_fild03', 'hu_fild07',
@@ -94,7 +98,8 @@ CLASSIC = ['cmd_fild05', 'ein_fild01', 'ein_fild10', 'gef_fild12', 'gef_fild13',
 def rift_name(act, i):
     if act in BAND_RIFTS:
         home = BAND_RIFTS[act][0]
-        nth = 1 + sum(BAND_RIFTS[band][0] == home for band in range(6, act + 1))    # the act's own rift is the first
+        # An act's own rift is the first. Act 6 has none, since 6 is the Tidefall's rift.
+        nth = (home not in BAND_RIFTS) + sum(BAND_RIFTS[band][0] == home for band in range(6, act + 1))
         return f"a{home}_rift{nth}_{i:02d}"
     return "a1_rift" if (act, i) == (1, 0) else f"a{act}_rift{i:03d}"
 
@@ -433,6 +438,9 @@ CLONES += [
     ("a1_man3l", "prt_in", "Gloamhaven Manor: The Living Chapel", "10"),
     ("a1_man3r", "prt_in", "Gloamhaven Manor: The Ruined Chapel", "113"),
 ]
+
+# The Unmade's Memory Rift, last for the same reason.
+CLONES += rift_clones(9)
 
 # Our own maps in open sky whose original has none, or one that doesn't suit them: the official map each takes its sky
 # from.

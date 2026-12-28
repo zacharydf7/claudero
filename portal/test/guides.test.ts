@@ -127,7 +127,7 @@ test("legacyGuide_ShouldMatchTheGamesLegacy_WhenGivenItsLegacyData", () => {
 test("riftsGuide_ShouldMatchTheGamesRifts_WhenGivenItsDatabase", () => {
   const db = loadDatabase();
   const { bandRifts, riftWeekly } = db;
-  const acts = db.acts.filter(({ rifts }) => rifts.length);     // the Unmade has none yet
+  const acts = db.acts.filter(({ rifts }) => rifts.length);     // the Unmade's is among bandRifts
   const text = readFileSync(new URL("../src/guides/rifts.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   for (const { act, rifts } of acts) assert.ok(text.includes(`**Act ${act}:** ${rifts.length} maps,`), `Act ${act}`);
   for (const { name, rifts } of bandRifts) assert.ok(text.includes(`**${name}:** ${rifts.length} maps,`), name);
@@ -380,7 +380,7 @@ test("waystonesGuide_ShouldGiveTheGamesDropsAndTiers_WhenGivenTheKillHookAndEach
   const { monsters } = loadDatabase();
   const areas = [
     /^a1_ember/, /^a2_(glass|sealed)/, /^a3_(tide|shrine)/, /^a4_(soul|crypt)/, /^a5_(isles|coil|rime|vault)/,
-    /^a5_(works|beds|heart)/, /^a6_/,
+    /^a5_(works|beds|heart)/, /^a6_(?!rift)/,
   ].map((maps) => {
     const found = monsters.filter((mob) => mob.maps.some(([map]) => maps.test(map)));
     assert.ok(found.some((mob) => mob.kind === "boss"), `a boss on ${maps}`);

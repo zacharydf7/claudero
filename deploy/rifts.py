@@ -33,14 +33,16 @@ bestiary = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bestiary)
 
 OUT = ROOT / 'npc/custom/rift_maps.txt'
-# Where each act's exits land: beside the camp's instance guide (instances.txt), who opens its Memory Rift and
-# stands on the same cell in every camp.
-CAMP_X, CAMP_Y = 62, 66
+# Where each act's exits land: beside the camp's instance guide (instances.txt), who opens its Memory Rift. Theirs stand
+# on the same cell in every act's camp, and Torhild has Selvage's.
+CAMP = {6: (60, 80)}
+CAMP_CELL = (62, 66)
 # Maps an official NPC sends players into, or a warp this script can't use: where they land, and the exit beside it
 # with its reach.
 NPC_DOORS = {'dic_dun02': ((101, 142), (102, 148, 1, 1)), 'dic_dun03': ((101, 142), (101, 148, 1, 1)),
              'gl_cas01_': ((200, 26), (200, 20, 1, 1)), 'ein_dun03': ((268, 279), (268, 283, 1, 1)),
-             'gw_fild02': ((119, 384), (122, 391, 1, 1))}    # the official warp lands in a stream
+             'gw_fild02': ((119, 384), (122, 391, 1, 1)),    # the official warp lands in a stream
+             'sp_rudus4': ((370, 156), (380, 156, 2, 2)), 'nif_dun01': ((145, 85), (145, 82, 1, 1))}
 WARP = re.compile(r'^([\w@-]+),(\d+),(\d+),\d+\twarp2?\t[^\t]+\t(\d+),(\d+),([\w@-]+),(\d+),(\d+)')
 SPAWN_MAP = re.compile(r'^([\w@-]+)(,.*)$')
 # The rift's menu cuts off entries longer than this ("<name>, level <n>, MVP"), so these long official names are
@@ -59,6 +61,8 @@ SHORT = [("Thanatos Tower Upper Level - ", "Thanatos "), ("Thanatos Tower Lower 
 
 MINUTE = 60000
 NO_PLACE = re.compile(r'^([\w@-]+)(\t(?:boss_)?monster\t)')  # a spawn line that leaves out where, for the whole map
+# A spawn line that gives its monster by AegisName.
+MOB_NAME = re.compile(r'^([^\t]*\t(?:boss_)?monster\t[^\t]*\t)([A-Z]\w*)(,)')
 RESPAWN = re.compile(r'^([^\t]*\t)(?:boss_)?monster(\t[^\t]*\t(\d+),\d+),(\d+)(?:,(\d+))?(.*)$')
 PLANTS = range(1078, 1086)  # the plants and mushrooms that only stand there, which leave no gravestone
 
@@ -102,6 +106,7 @@ def near(cells, xs, ys, x, y, away):
 
 def main():
     mobs = bestiary.monsters()
+    ids = {mob['AegisName']: mob_id for mob_id, mob in mobs.items()}
     cache = read_cache(ROOT / 'db/map_cache.dat') | read_cache(ROOT / 'db/re/map_cache.dat')
     # Renewal's official spawns and warps (#189), and pre-renewal's for the maps in CLASSIC.
     found = {}
@@ -112,6 +117,7 @@ def main():
                 continue
             for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
                 line = NO_PLACE.sub(r'\1,0,0\2', line)
+                line = MOB_NAME.sub(lambda m: f'{m[1]}{ids[m[2]]}{m[3]}', line)
                 if m := bestiary.SPAWN.match(line):
                     spawns.setdefault(m[1], []).append((line.split('//')[0].rstrip(), int(m[2]), int(m[3])))
                 elif m := WARP.match(line):
@@ -154,10 +160,11 @@ def main():
             rifts.append((act, name, source, arrive, level, boss))
             lines += ['', f'// {name}: {source}']
             home = BAND_RIFTS[act][0] if act in BAND_RIFTS else act
+            camp_x, camp_y = CAMP.get(home, CAMP_CELL)
             lines.append(f'{name}\tmapflag\tnomemo')
-            lines.append(f'{name}\tmapflag\tnosave\ta{home}_camp,{CAMP_X},{CAMP_Y}')
+            lines.append(f'{name}\tmapflag\tnosave\ta{home}_camp,{camp_x},{camp_y}')
             lines.append(f'{name},{leave[0]},{leave[1]},0\twarp\t{name}_camp\t{leave[2]},{leave[3]},'
-                         f'a{home}_camp,{CAMP_X},{CAMP_Y}')
+                         f'a{home}_camp,{camp_x},{camp_y}')
             inside = [w for w in warps if w[0] == source and w[5] == source]
             lines += [f'{name},{x},{y},0\twarp\t{name}_w{n}\t{sx},{sy},{name},{dx},{dy}'
                       for n, (_, x, y, sx, sy, _, dx, dy) in enumerate(inside)]

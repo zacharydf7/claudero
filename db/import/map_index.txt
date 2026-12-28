@@ -459,3 +459,6 @@ a1_man2l
 a1_man2r
 a1_man3l
 a1_man3r
+a6_rift1_00
+a6_rift1_01
+a6_rift1_02

@@ -10952,6 +10952,26 @@
    ],
    "respawns": [
     {
+     "map": "a6_rift1_00",
+     "place": "Memory Rift: Oz Labyrinth F2",
+     "mob": 21301,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
+     "map": "a6_rift1_01",
+     "place": "Memory Rift: Rudus, Experiment Waste Disposal F4",
+     "mob": 20934,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
      "map": "a6_roots",
      "place": "The Loose Roots",
      "mob": 31765,

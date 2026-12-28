@@ -3,6 +3,7 @@ import re
 import unittest
 from collections import Counter
 
+import maps
 import rifts
 
 MOBS = {1618: {}, 1080: {}, 1619: {}, 1147: {'MvpExp': 100}}
@@ -46,6 +47,17 @@ class QuickenTests(unittest.TestCase):
                  for m in re.finditer(spawn, rifts.OUT.read_text(encoding='utf-8'), re.M)]
         self.assertGreater(len(waits), 1000)
         self.assertLessEqual(max(waits), 40 * rifts.MINUTE)
+
+    def test_rift_maps_should_all_be_copied_when_given_the_pools(self):
+        copied = {name for name, *_ in maps.CLONES}
+        self.assertEqual([maps.rift_name(pool, i) for pool, sources in maps.RIFTS.items() for i in range(len(sources))
+                          if maps.rift_name(pool, i) not in copied], [])
+
+    def test_band_rifts_should_have_a_name_in_the_bestiary_when_given_the_maps(self):
+        bestiary = (rifts.ROOT / 'npc/custom/bestiary.txt').read_text(encoding='utf-8')
+        for band, (_, name) in maps.BAND_RIFTS.items():
+            prefix = maps.rift_name(band, 0)[:-2]
+            self.assertIn(f'"{prefix}"))\n\t\treturn "Memory Rift ({name.removeprefix("The ")})";', bestiary)
 
 
 if __name__ == '__main__':

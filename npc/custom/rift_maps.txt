@@ -12,9 +12,9 @@ OnInit:
 	// a third-class band's after the acts'. $@RiftPool$: whose rift it is.
 	// $@RiftNames$: its name in the menu. $@RiftLevel: its monsters' average level. $@RiftBoss: 1 if an
 	// MVP spawns there.
-	setarray $@RiftPool$[1], "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "The Tidefall", "Skyfall", "The Forge's Heart";
-	setarray $@RiftStart[1], 0, 140, 221, 265, 284, 291, 301, 309;
-	setarray $@RiftCount[1], 140, 81, 44, 19, 7, 10, 8, 5;
+	setarray $@RiftPool$[1], "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "The Tidefall", "Skyfall", "The Forge's Heart", "The Unmade";
+	setarray $@RiftStart[1], 0, 140, 221, 265, 284, 291, 301, 309, 314;
+	setarray $@RiftCount[1], 140, 81, 44, 19, 7, 10, 8, 5, 3;
 	$@RiftMaps$[0] = "a1_rift133"; $@RiftNames$[0] = "Oz Gorge (ra_fild07)"; $@RiftX[0] = 215; $@RiftY[0] = 32; $@RiftLevel[0] = 96;
 	$@RiftMaps$[1] = "a1_rift076"; $@RiftNames$[1] = "Mjolnir North (mjolnir_02)"; $@RiftX[1] = 79; $@RiftY[1] = 363; $@RiftLevel[1] = 29;
 	$@RiftMaps$[2] = "a1_rift068"; $@RiftNames$[2] = "Payon Forest F9"; $@RiftX[2] = 19; $@RiftY[2] = 91; $@RiftLevel[2] = 32;
@@ -329,6 +329,9 @@ OnInit:
 	$@RiftMaps$[311] = "a5_rift3_04"; $@RiftNames$[311] = "Magic Power Plant"; $@RiftX[311] = 13; $@RiftY[311] = 115; $@RiftLevel[311] = 193;
 	$@RiftMaps$[312] = "a5_rift3_02"; $@RiftNames$[312] = "Gray Wolf Forest 2"; $@RiftX[312] = 119; $@RiftY[312] = 384; $@RiftLevel[312] = 186;
 	$@RiftMaps$[313] = "a5_rift3_01"; $@RiftNames$[313] = "Glast Heim Abyss"; $@RiftX[313] = 200; $@RiftY[313] = 26; $@RiftLevel[313] = 186; $@RiftBoss[313] = 1;
+	$@RiftMaps$[314] = "a6_rift1_00"; $@RiftNames$[314] = "Oz Labyrinth F2"; $@RiftX[314] = 142; $@RiftY[314] = 279; $@RiftLevel[314] = 200; $@RiftBoss[314] = 1;
+	$@RiftMaps$[315] = "a6_rift1_02"; $@RiftNames$[315] = "Niflheim Dungeon F1"; $@RiftX[315] = 145; $@RiftY[315] = 85; $@RiftLevel[315] = 214;
+	$@RiftMaps$[316] = "a6_rift1_01"; $@RiftNames$[316] = "Rudus Waste Disposal F4"; $@RiftX[316] = 370; $@RiftY[316] = 156; $@RiftLevel[316] = 214; $@RiftBoss[316] = 1;
 	end;
 }
 
@@ -4885,3 +4888,33 @@ a5_rift3_04,0,0	monster	Spell Addicted Plaga	20691,80,5000
 a5_rift3_04,0,0	monster	Spell Addicted Sanare	20692,80,5000
 a5_rift3_04,0,0	monster	Powerful Spell	20693,70,5000
 a5_rift3_04,0,0	monster	Sharp Spell	20694,70,5000
+
+// a6_rift1_00: oz_dun02
+a6_rift1_00	mapflag	nomemo
+a6_rift1_00	mapflag	nosave	a6_camp,60,80
+a6_rift1_00,142,284,0	warp	a6_rift1_00_camp	1,1,a6_camp,60,80
+a6_rift1_00,0,0	monster	Spark	21297,25
+a6_rift1_00,0,0	monster	Volcaring	21299,35
+a6_rift1_00,0,0	monster	Lava Toad	21300,25
+a6_rift1_00,0,0	monster	Hot Molar	21298,60
+a6_rift1_00,0,0	boss_monster	Burning Fang	21301,1,1800000,600000,0
+
+// a6_rift1_01: sp_rudus4
+a6_rift1_01	mapflag	nomemo
+a6_rift1_01	mapflag	nosave	a6_camp,60,80
+a6_rift1_01,380,156,0	warp	a6_rift1_01_camp	2,2,a6_camp,60,80
+a6_rift1_01,0,0	monster	Giant Caput	20929,75
+a6_rift1_01,0,0	monster	Dolorian	20930,75
+a6_rift1_01,0,0	monster	Deadre	20932,75
+a6_rift1_01,0,0	monster	Venedi	20933,75
+a6_rift1_01,0,0	monster	Plagarion	20931,75
+a6_rift1_01,0,0	boss_monster	R001-Bestia	20934,1,1800000,600000,0
+
+// a6_rift1_02: nif_dun01
+a6_rift1_02	mapflag	nomemo
+a6_rift1_02	mapflag	nosave	a6_camp,60,80
+a6_rift1_02,145,82,0	warp	a6_rift1_02_camp	1,1,a6_camp,60,80
+a6_rift1_02,0,0	monster	Gan Ceann	20935,60
+a6_rift1_02,0,0	monster	Brutal Murderer	20937,60
+a6_rift1_02,0,0	monster	Ghost Cube	20938,60
+a6_rift1_02,0,0	monster	Lude Gal	20939,60

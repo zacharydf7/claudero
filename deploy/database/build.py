@@ -106,7 +106,7 @@ def band_rifts():
 def acts():
     """Each act's areas ([map, name], in the order of their bits in #A<act>Reached) and waypoint maps (in the order of
     their bits in #A<act>Waypoints), from the $@A<act> arrays its script (npc/custom/act<act>.txt) sets, and its Memory
-    Rift's maps, and which of those keep pre-renewal's monsters (deploy/maps.py's CLASSIC). Act 6 has no rift: the pools
+    Rift's maps, and which of those keep pre-renewal's monsters (deploy/maps.py's CLASSIC). Act 6 has none here: the pools
     from 6 on are the bands'."""
     rifts = rift_pools()
     classic = {rift_name(act, i) for act, sources in RIFTS.items() for i, source in enumerate(sources)
