@@ -1114,6 +1114,9 @@ Body:
   # The Strife guardian (mob_db.yml).
   - Mob: WAY_IRONMAUL
     Sprite: ECO_MAJORUROS
+  # The Revision guardian (mob_db.yml).
+  - Mob: WAY_REDLINE
+    Sprite: CHARLESTON3
   # The Poring King's Feast (mob_db.yml).
   - Mob: VEN_GORGING_PORING
     Sprite: PORING

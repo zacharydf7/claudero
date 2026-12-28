@@ -117,7 +117,9 @@ only once it reaches Ascendancy (see the [Ascendancy guide](/guide/ascendancy)).
   Waystone run (the Star Atlas offers the fight once you've cleared Tier 20). Killing it also opens Waystone Tiers 21
   to 25.
 - **Strife's Rhythm:** After-cast delay -4%. Kill the Strife guardian, Ironmaul, in a Tier 25 Waystone run (the Star
-  Atlas offers the fight once you've cleared Tier 25).
+  Atlas offers the fight once you've cleared Tier 25). Killing it also opens Waystone Tiers 26 to 30.
+- **Revision's Eye:** P.ATK and S.MATK +3. Kill the Revision guardian, Redline, in a Tier 30 Waystone run (the Star
+  Atlas offers the fight once you've cleared Tier 30).
 
 Once you're signed in, the site's [Bonuses](/bonuses) page shows the full training, quest rewards and Honors your
 characters have, along with everything else that adds to them.

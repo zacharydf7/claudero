@@ -1637,6 +1637,7 @@
 63417#Impeccable#
 63418#Slavering#
 63419#Betrothed#
+63420#Revised#
 63786#Barkskin#
 63787#Lost#
 63788#Graveborn#
@@ -3271,6 +3272,7 @@
 73394#Gapped#
 73395#Bloated#
 73396#Gnawing#
+73420#Revised#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#

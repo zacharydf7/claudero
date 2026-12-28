@@ -47,7 +47,8 @@ item on the board.
   with six monsters, the region's MVP, the end of its story with two endings, a side quest and a hat. Then Tier 7,
   Unwritten: twenty uniques for the fourth classes and five from the bosses, and the Fall of Glast Heim, a Memory Instance
   made for one player, where whoever gets saved helps against the king. Then the Tomb of Remorse, a second one, where the
-  parts of Thanatos that aren't taken along stand beside him at the end. Waystones past Tier 25 come next.
+  parts of Thanatos that aren't taken along stand beside him at the end. Then Waystone Tiers 26 to 30, whose packs come
+  back a draft better each time one is cleared, with a guardian that gives orders. The Reckoning's band comes next.
 
 ## Next
 

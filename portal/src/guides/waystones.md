@@ -1,6 +1,6 @@
 # Waystones
 
-The first endgame mode: runs through memories of twelve maps at twenty-five tiers, all stronger than anything in the
+The first endgame mode: runs through memories of twelve maps at thirty tiers, all stronger than anything in the
 acts, with modifiers that make a run harder and pay more.
 
 ## Opening Waystones
@@ -12,8 +12,9 @@ characters can use them without beating Act 5.
 The Atlas always opens a plain Tier 1 Waystone for free. It also sells plain Waystones for 10 Marks per tier, up to one
 tier past your account's best clear. Beating each band's guardian opens the next band for your account: the Dread
 guardian opens Tiers 6 to 10 (Hell), the Hell guardian Tiers 11 to 15 (Inferno), the Inferno guardian Tiers 16 to 20
-(Havoc), and the Havoc guardian Tiers 21 to 25 (Strife). A Waystone is used up when its run opens. The run belongs to
-your party: the others go in by talking to the Atlas and choosing **Go back in**.
+(Havoc), the Havoc guardian Tiers 21 to 25 (Strife), and the Strife guardian Tiers 26 to 30 (Revision). A Waystone is
+used up when its run opens. The run belongs to your party: the others go in by talking to the Atlas and choosing **Go
+back in**.
 
 Monsters sometimes drop a Waystone when the player who kills them has reached Ascendancy: an ordinary monster 1 time in
 1,000, an elite 1 time in 40, a mini-boss 1 time in 10 and an MVP 1 time in 4. It's for a random map, with up to one
@@ -21,8 +22,8 @@ modifier (the [Loot guide](/guide/loot) says which monsters count as mini-bosses
 
 - **Level 105 and up, anywhere outside an instance:** the tier follows the monster's level, up to the highest your
   account can open. That's Tier 1 to 5 in Emberfall, 3 to 8 in the Glassfall, 6 to 12 in the Tidefall, 10 to 17 in
-  Soulfall, 15 to 23 in Skyfall, 21 to 25 at the Forge's Heart and 25 in the Unmade. High-level monsters in the Memory
-  Rifts count too.
+  Soulfall, 15 to 23 in Skyfall, 21 to 27 at the Forge's Heart and 25 to 30 in the Unmade. High-level monsters in the
+  Memory Rifts count too.
 - **Below level 105, on Act 5's maps and in Act 4's and Act 5's Memory Rifts:** Tier 1, 2 or 3.
 
 The Reckoning Ring is an instance, so bosses you call back there don't drop Waystones.
@@ -30,10 +31,11 @@ The Reckoning Ring is an instance, so bosses you call back there don't drop Ways
 ## Tiers and maps
 
 A run's monsters are raised to level 102 at Tier 1, and 4 levels more for each tier after it, up to 118 at Tier 5, 138
-at Tier 10, 158 at Tier 15, 178 at Tier 20 and 198 at Tier 25. Their attack, HIT, FLEE and HP rise in proportion, toward
-a typical monster of that level. From Tier 11 up, ordinary monsters get even more HP and attack, to keep up with
-third-class gear. The Atlas shows each tier's power, and with a Waystone in hand it shows the attack and defense power
-it recommends next to yours. That's advice only: nothing stops you from going in under it.
+at Tier 10, 158 at Tier 15, 178 at Tier 20, 198 at Tier 25 and 218 at Tier 30. Their attack, HIT, FLEE and HP rise in
+proportion, toward a typical monster of that level. From Tier 11 up, ordinary monsters get even more HP and attack, to
+keep up with third-class gear, and from Tier 26 up far more HP, for fourth classes. The Atlas shows each tier's power,
+and with a Waystone in hand it shows the attack and defense power it recommends next to yours. That's advice only:
+nothing stops you from going in under it.
 
 The twelve maps are Gallows Heath, Ashen Cathedral, Damned City, Cloudbreak Ridge, Rimeholt, Allfather's Temple, Glast
 Heim Churchyard, Payon Cave, Clock Tower, Pyramid, Sunken Ship and Geffen Dungeon. Each run picks one of five
@@ -257,6 +259,49 @@ time if you were standing next to it. So back off as the 16 seconds run out, let
 Below 50% of its HP the hammer comes down twice before Ironmaul fetches it, the second time at a new mark. Below 25% it
 throws every 10 seconds. At 75% and 25% it calls the run's monsters, and they're yoked too. The first time your account
 beats it each day, its chest gives twice the EXP. The chest always gives a Tier 25 Waystone back and leaves your
-account a **Heartspark**, as the [Last Order](/guide/forge) does. Beating Ironmaul earns your account an Honor.
+account a **Heartspark**, as the [Last Order](/guide/forge) does. Beating Ironmaul earns your account an Honor and
+opens the Revision band.
+
+## The Revision band
+
+Tiers 26 to 30 are for fourth classes in gear from the Unmade. A run keeps every Hell trait and the tougher dungeons,
+but nothing is yoked. Revision is about drafts:
+
+- **Packs are drafts:** ordinary monsters come in packs of three, all of the same draft. It's in their names, and it
+  shows over them now and then. Clear one pack of the newest draft, and every pack you haven't hurt yet moves up to the
+  next one. Packs that come in later start at that draft too.
+- **Better pays more:** Draft 2 has 15% more HP and 10% more attack than the first, and gives 50% more EXP and drops.
+  Every draft after it adds the same again, so the fifth, the **Fair Copy**, has 60% more HP and 40% more attack, and
+  pays three times as much.
+- **Fair copies count:** the first pack of them you clear adds one more find to the run's chest, and the packs you
+  haven't hurt start over at Draft 1. Work up to the fifth draft again for another, up to three a run. In the Labyrinth,
+  they're in the last floor's chest.
+
+A pack you've already hurt stays the draft it is. So finish one pack at a time and leave the others alone: they're worth
+more later. If a draft gets too tough, hit several packs before you clear the first. Elites and bosses are never part of
+a draft, and neither is a monster that comes in without two others near it.
+
+EXP from kills is topped up to about what a monster in the Unmade gives, and the chest's EXP is worth about ten minutes
+of hunting there. A full run also gives 5 Selvage Tempering Stones at Tier 26, up to 7 at Tier 30, and the map's own
+uniques drop five times as often. Empowered Ventures and the Labyrinth run at these tiers too.
+
+## The Revision guardian
+
+Once your account has cleared Tier 30, you can use a Tier 30 Waystone to face Redline, the Revision guardian: choose
+**Face the Revision guardian with it** when the Atlas opens it. Redline has notes for you. Every 16 seconds it stands
+still and gives everybody within 18 cells one of four orders, and 4 seconds later it checks whether you've done it:
+
+- **COME HERE!** Be within 3 cells of it.
+- **GET BACK!** Be at least 7 cells away from it.
+- **DON'T MOVE!** Stop within 2 seconds, and stand still until it checks.
+- **SOMEWHERE ELSE!** Be at least 5 cells from where you stood when it said so.
+
+Whoever hasn't done it loses 35% of their HP. If everybody has, Redline takes 50% more damage for 6 seconds, so save
+your best skills for then.
+
+Below 50% of its HP it changes its mind: 2 seconds after an order it gives another, and only the second one counts. You
+get 4 seconds for that one too. Below 25% it gives orders every 12 seconds. At 75% and 25% it calls the run's monsters,
+and they come as drafts too. The first time your account beats it each day, its chest gives twice the EXP. The chest
+always gives a Tier 30 Waystone back. Beating Redline earns your account an Honor.
 
 Once you're signed in, the [Ranking](/records) page lists the best Waystone clears.

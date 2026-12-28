@@ -974,8 +974,9 @@ S_Bargain:
 	return;
 
 // S_Chest: the floor's share: EXP like a Waystone of the tier (F_WayStart's), zeny, gear, shards and Threads. The
-// last floor's adds a better find, keeps the Venture's records (F_VenRecord: on the account's first clear, its gift
-// and a unique), gives the player's materials crate (trades.txt) and sends the player back to the Market Square.
+// last floor's adds a better find and one for each fair copy cleared (F_WayDrafted in waystones.txt), keeps the
+// Venture's records (F_VenRecord: on the account's first clear, its gift and a unique), gives the player's materials
+// crate (trades.txt) and sends the player back to the Market Square.
 S_Chest:
 	.@last = 'Floor == 3;
 	.@first = .@last && !#Ven3Clears;
@@ -990,8 +991,15 @@ S_Chest:
 		setarray .@id[getarraysize(.@id)], callfunc("F_QuestRoom", true), 'FirstGift;
 		setarray .@amount[getarraysize(.@amount)], 1, 1;
 	}
-	if (.@last)
+	if (.@last) {
+		if ('FairCopies) {
+			.@amount[0] += 'FairCopies * 'WayTier;
+			.@amount[1] += 'FairCopies;
+			setarray .@id[getarraysize(.@id)], 60003, 60004, 60005, 60186;
+			setarray .@amount[getarraysize(.@amount)], 'FairCopies, 'FairCopies, 'FairCopies, 'FairCopies;
+		}
 		callfunc "F_CrateRoom", 100, .@id, .@amount;
+	}
 	if (!checkweight2(.@id, .@amount)) {
 		mes "You're carrying too much. Make some room first.";
 		close;
@@ -1010,6 +1018,10 @@ S_Chest:
 		+ "in a Shop, or with the Warden.";
 	if (!.@last)
 		return;
+	if ('FairCopies) {
+		mes "^0000FFFair copies:^000000 " + 'FairCopies + " more find" + ('FairCopies == 1 ? "" : "s") + ".";
+		callfunc "F_WayFinds", 'FairCopies;
+	}
 	callfunc "F_VenRecord", .@first, false;
 	callfunc "F_CrateGive";
 	mes "^0000FFYou've beaten the Labyrinth. You'll be back in the Market Square in a moment.^000000";

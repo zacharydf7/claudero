@@ -1642,6 +1642,7 @@
 63417#butler_graves_card#
 63418#gnasher_card#
 63419#lord_corvin_vane_card#
+63420#찰스턴카드#
 63786#윌로우카드#
 63787#좀비카드#
 63788#포스포아카드#
@@ -3276,6 +3277,7 @@
 73394#Yormi_M_Card#
 73395#Encroached_Tan_Card#
 73396#Rgan_Chief_Clean_Card#
+73420#찰스턴카드#
 73786#윌로우카드#
 73787#좀비카드#
 73788#포스포아카드#

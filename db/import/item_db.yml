@@ -2052,9 +2052,9 @@ Body:
       }
       bonus bAddMaxWeight,3000;
   # Waystones (npc/custom/waystones.txt), one for each tier (Tier 6 to 10, the Hell band, from 60474, Tier 11 to 15,
-  # the Inferno band, from 60546, Tier 16 to 20, the Havoc band, from 60551, and Tier 21 to 25, the Strife band, from
-  # 60676): the Star Atlas opens a run from one, on the map and with the modifiers its random options hold. They're armor
-  # only so the client shows those options: no job can wear them.
+  # the Inferno band, from 60546, Tier 16 to 20, the Havoc band, from 60551, Tier 21 to 25, the Strife band, from 60676,
+  # and Tier 26 to 30, the Revision band, from 60765): the Star Atlas opens a run from one, on the map and with the
+  # modifiers its random options hold. They're armor only so the client shows those options: no job can wear them.
   - Id: 60209
     AegisName: Waystone_1
     Name: Waystone (Tier 1)
@@ -3242,6 +3242,72 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Revision band's Waystones, Tier 26 to 30 (#276).
+  - Id: 60765
+    AegisName: Waystone_26
+    Name: Waystone (Tier 26)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60766
+    AegisName: Waystone_27
+    Name: Waystone (Tier 27)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60767
+    AegisName: Waystone_28
+    Name: Waystone (Tier 28)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60768
+    AegisName: Waystone_29
+    Name: Waystone (Tier 29)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60769
+    AegisName: Waystone_30
+    Name: Waystone (Tier 30)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -11048,6 +11114,23 @@ Body:
       bonus bAtkRate,5;
       bonus bMatkRate,5;
       autobonus "{ bonus bDelayrate,-10; }",50,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FIREHIT; }";
+  # The Revision guardian's card (mob_db.yml, waystones.txt).
+  - Id: 63420
+    AegisName: Redline_Card
+    Name: Redline Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtkRate,4+getrefine()/3;
+      bonus bMatkRate,4+getrefine()/3;
+      bonus bMaxHPrate,6;
   - Id: 63339
     AegisName: Briarhide_Card
     Name: Briarhide Card
@@ -113276,6 +113359,24 @@ Body:
       bonus2 bIgnoreMResRaceRate,RC_All,12;
       bonus2 bAddClass,Class_Boss,7;
       bonus2 bMagicAddClass,Class_Boss,7;
+  - Id: 73420
+    AegisName: Foil_Redline_Card
+    Name: Foil Redline Card
+    Original: Redline_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,5+getrefine()/3;
+      bonus bMatkRate,5+getrefine()/3;
+      bonus bMaxHPrate,7;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

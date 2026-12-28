@@ -1120,6 +1120,7 @@ The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the a
 | Card | Source | Slot | Bonuses |
 |---|---|---|---|
 | Dreadmare | The Dread guardian (Waystone Tier 5) | Garment | Immune to Sleep; Damage taken from Boss monsters -10%; Max HP +8%; 10% chance to put the attacker to Sleep when hit |
+| Redline | The Revision guardian (Waystone Tier 30) | Headgear | ATK +4%; MATK +4%; ATK +1% and MATK +1% more for every 3 refine levels of the headgear; Max HP +6% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two

@@ -2195,7 +2195,7 @@ in depth; a few starting points:
 - Waystones (npc/custom/waystones.txt, ENDGAME.md section 7): the Star Atlas in the Market Square opens a Waystone as a
   run of the act instances' kind on one of twelve maps (Act 4's and Act 5's fields and dungeons, and six classic
   dungeons from the Memory Rifts), for a character with Paragon who has beaten Act 5. A Waystone is one item per tier (1
-  to 25, each band of five opened by the guardian of the one before) whose random options hold its map and up to four
+  to 30, each band of five opened by the guardian of the one before) whose random options hold its map and up to four
   modifiers (more monsters, or monsters with more HP, attack, speed, FLEE, DEF or HIT, or a clock that pays for a fast
   clear). Monsters are raised to level 98 + 4 per tier. A fifth objective, the Rift, fills a kill bar that calls the
   map's boss. The chest is Act 5's with EXP and finds that grow with the tier and the modifiers, and usually a Waystone
@@ -2241,7 +2241,13 @@ in depth; a few starting points:
   each other are yoked in pairs (F_WayYoke). When one dies the other breaks loose, faster and stronger, and pays three
   times its EXP and drops if it dies within 8 seconds (F_WayLoose). Its guardian, Ironmaul, throws its hammer and has to
   walk over and fetch it, unarmed and taking half again as much damage (F_WayHammer), and earns the fifth Honor,
-  Strife's Rhythm, which fills the last slot.
+  Strife's Rhythm.
+- The Revision band (npc/custom/waystones.txt, #276): Waystone Tiers 26 to 30 (items 60765-60769, monsters at level 202
+  to 218), opened by killing the Strife guardian. It keeps the Hell traits, and its packs are drafts: three monsters
+  that come in near each other are one pack (F_WayDraft). When a pack of the run's newest draft falls, every pack nobody
+  has hurt gets the next one, with more HP and attack and better pay (F_WayDrafted, F_WayRedraft), and clearing a fair
+  copy adds a find to the chest. Its guardian, Redline, gives orders to follow within 4 seconds (F_WayOrder), and earns
+  the sixth Honor, Revision's Eye.
 - The Atlas tree (npc/custom/atlas.txt, #236): 30 nodes in six branches that change what an account's Waystone runs
   hold, taken at the Star Atlas or on the portal's Atlas tree page with up to 20 points from Map Stars, Waystone tiers
   and guardians. #AtlasTree holds a bit per node, and the scripts ask for one by name (F_AtlasHas). A run copies its

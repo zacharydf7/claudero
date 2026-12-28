@@ -154,14 +154,14 @@ function	script	F_DeepSpawn	{
 
 // F_RunHalf <count>: the <count> monsters just spawned ($@mobid) give half their EXP (UMOB_EXPRATE) and drops
 // (UMOB_DROPRATE). Runs send their packs twice as big as before renewal ('PackMult), so a run's kills pay about what
-// they did and the chest stays the main reward (#176). Bosses, key monsters and the monsters that go after an
-// objective keep their counts ('Mult) and full rewards. A Strife run yokes its packs here (F_WayYoke in waystones.txt),
-// so it comes after F_WayScale, which gives them their kill rewards.
+// they did and the chest stays the main reward (#176). Bosses, key monsters and the monsters that go after an objective
+// keep their counts ('Mult) and full rewards. From Strife up a run's packs belong together (F_WayPacked in
+// waystones.txt), so it comes after F_WayScale, which gives them their kill rewards.
 function	script	F_RunHalf	{
 	for (.@i = 0; .@i < getarg(0); .@i++) {
 		setunitdata $@mobid[.@i], UMOB_EXPRATE, 50;
 		setunitdata $@mobid[.@i], UMOB_DROPRATE, 50;
-		callfunc "F_WayYoke", $@mobid[.@i];
+		callfunc "F_WayPacked", $@mobid[.@i];
 	}
 	return;
 }

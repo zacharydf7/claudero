@@ -25243,6 +25243,61 @@ Body:
     AegisName: IRONMAUL_HAMMER
     Name: Ironmaul's Hammer
     Level: 99
+  # The Revision guardian (npc/custom/waystones.txt, F_WayGuardian and F_WayOrder): the boss at the end of the Waystones'
+  # Revision band, faced at the Star Atlas with a Tier 30 Waystone. The run raises it to the tier's level (F_WayScale).
+  # The lines it draws through the ground are a cast to step out of (mob_skill_db.txt); the run's script makes it give
+  # orders, calls its servants and enrages it.
+  - Id: 31855
+    AegisName: WAY_REDLINE
+    Name: Redline
+    Level: 99
+    Hp: 36000000
+    BaseExp: 2400000
+    JobExp: 1680000
+    MvpExp: 1100000
+    Attack: 2800
+    Attack2: 1200
+    Defense: 180
+    MagicDefense: 120
+    Str: 180
+    Agi: 120
+    Vit: 160
+    Int: 130
+    Dex: 190
+    Luk: 100
+    AttackRange: 2
+    SkillRange: 12
+    ChaseRange: 14
+    Size: Large
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1100
+    AttackMotion: 960
+    ClientAttackMotion: 780
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Selvage_Tempering_Stone
+        Rate: 6000
+      - Item: Yggdrasilberry
+        Rate: 5000
+    Drops:
+      - Item: Elunium
+        Rate: 5000
+      - Item: Oridecon
+        Rate: 5000
+      - Item: Selvage_Tempering_Stone
+        Rate: 5000
+      - Item: Old_Card_Album
+        Rate: 300
+      - Item: Redline_Card
+        Rate: 1
+        StealProtected: true
   # The Unlit Forge's (unlit_forge.txt), level 185 to 189: six castings and hands, Piecework, and the porter and the
   # stations, which only their script brings out.
   - Id: 31640

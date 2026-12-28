@@ -17,11 +17,11 @@ from dataclasses import dataclass
 
 # How many Honors a character slots. Slots come with the second Honor's phase (ENDGAME.md, section 19); until then
 # every earned Honor applies, so there must be no more Honors than this.
-SLOTS = 5
+SLOTS = 6
 # The most slots a character can reach, and the power (deploy/power/build.py) the strongest Honors that fill them may
 # add: about half of a full Paragon board as it scored before #184 (360); a third class's 50 points now score about
 # 438 (deploy/test_paragon.py).
-MAX_SLOTS = 5
+MAX_SLOTS = 6
 BUDGET = 180
 
 # Each feat: the condition, on the attached account's variables, that says it's done, and how the player earns it.
@@ -36,6 +36,8 @@ FEATS = {
                        "(the Star Atlas offers the fight once you've cleared Tier 20)"),
     'strife_guardian': ('#WayStrifeGuardian > 0', 'Kill the Strife guardian, Ironmaul, in a Tier 25 Waystone run '
                         "(the Star Atlas offers the fight once you've cleared Tier 25)"),
+    'revision_guardian': ('#WayRevisionGuardian > 0', 'Kill the Revision guardian, Redline, in a Tier 30 Waystone run '
+                          "(the Star Atlas offers the fight once you've cleared Tier 30)"),
 }
 
 
@@ -56,4 +58,5 @@ HONORS = [
     Honor(3, "Inferno's Heart", 'Max HP and Max SP +5%', 'inferno_guardian', 'bonus bMaxHPrate,5; bonus bMaxSPrate,5;'),
     Honor(4, "Havoc's Stride", "Movement speed +5%, on top of your gear's", 'havoc_guardian', 'bonus bSpeedAddRate,5;'),
     Honor(5, "Strife's Rhythm", 'After-cast delay -4%', 'strife_guardian', 'bonus bDelayrate,-4;'),
+    Honor(6, "Revision's Eye", 'P.ATK and S.MATK +3', 'revision_guardian', 'bonus bPAtk,3; bonus bSMatk,3;'),
 ]

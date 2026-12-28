@@ -166,7 +166,7 @@ class WaystoneTiersTest(unittest.TestCase):
         items = (ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8')
         info = (ROOT / 'client-patch/SystemEN/itemInfo_C.lua').read_bytes().decode('latin-1')
         ids = [int(i) for i in re.search(r'setarray \$@WayItem\[1\], ([\d,\s]+);', stones).group(1).split(',')]
-        self.assertEqual(len(ids), 25)
+        self.assertEqual(len(ids), 30)
         for tier, item in enumerate(ids, 1):
             with self.subTest(tier=tier):
                 self.assertRegex(items, r'- Id: %d\s+AegisName: Waystone_%d\s+Name: Waystone \(Tier %d\)'
@@ -177,7 +177,8 @@ class WaystoneTiersTest(unittest.TestCase):
                 self.assertEqual('Hell Waystone' in entry, 5 < tier <= 10)
                 self.assertEqual('Inferno Waystone' in entry, 10 < tier <= 15)
                 self.assertEqual('Havoc Waystone' in entry, 15 < tier <= 20)
-                self.assertEqual('Strife Waystone' in entry, tier > 20)
+                self.assertEqual('Strife Waystone' in entry, 20 < tier <= 25)
+                self.assertEqual('Revision Waystone' in entry, tier > 25)
 
     def test_bag_waystones_should_check_the_hell_gate_when_they_open_a_run(self):
         for name in ('waystones.txt', 'ventures.txt'):
@@ -266,6 +267,34 @@ class WaystoneTiersTest(unittest.TestCase):
         self.assertIn(f'{percent}% of the HP of everyone within {cells} cells of the mark', guide)
         self.assertIn(f'takes {taken}% more damage', guide)
         self.assertIn(f'throws every {fast} seconds', guide)
+
+    def test_fair_copies_should_be_paid_when_a_script_has_runs_and_chests_of_its_own(self):
+        runs = [path.name for path in (ROOT / 'npc/custom').glob('*.txt')
+                if 'callfunc "F_WayStart"' in (text := path.read_text(encoding='utf-8'))
+                and 'callfunc "F_WayChest"' not in text and 'callfunc "F_WayFinds", \'FairCopies;' not in text]
+        self.assertEqual(runs, [])
+
+    def test_revision_guide_should_give_the_scripts_numbers_when_read(self):
+        stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
+        guide = ' '.join((ROOT / 'portal/src/guides/waystones.md').read_text(encoding='utf-8').split())
+        hp, attack, pay = ([int(n) for n in re.search(r'setarray \$@WayDraft%s\[1\], ([\d, ]+);' % table, stones)[1]
+                            .split(', ')] for table in ('Hp', 'Atk', 'Pay'))
+        for table, step in ((hp, 15), (attack, 10), (pay, 50)):
+            self.assertEqual(table, [100 + step * draft for draft in range(5)])
+        self.assertIn(f'has {hp[1] - 100}% more HP and {attack[1] - 100}% more attack than the first', guide)
+        self.assertIn(f'has {hp[4] - 100}% more HP and {attack[4] - 100}% more attack, and pays three times', guide)
+        order = stones[stones.index('function\tscript\tF_WayOrder'):stones.index("// Ironmaul's hammer, where it lies")]
+        fast, slow = (2 * int(ticks) for ticks in re.search(r"'Phase == 3 \? (\d+) : (\d+)", order).groups())
+        near, far, moved = re.search(r"\.@far <= (\d+), \.@far >= (\d+), !\.@moved, \.@moved >= (\d+);", order).groups()
+        self.assertIn(f'Every {slow} seconds it stands still', guide)
+        self.assertIn(f'gives orders every {fast} seconds', guide)
+        self.assertIn(f'Be within {near} cells of it. ', guide)
+        self.assertIn(f'Be at least {far} cells away from it.', guide)
+        self.assertIn(f'Be at least {moved} cells from where you stood', guide)
+        self.assertIn(f'loses {re.search(r"F_Struck., .@aid, (\d+),", order)[1]}% of their HP', guide)
+        self.assertIn(f'takes {int(re.search(r"UMOB_DAMAGETAKEN, (1[1-9]\d)", order)[1]) - 100}% more damage', guide)
+        for told in (f'(Within {near} cells', f'(At least {far} cells', f'(At least {moved} cells'):
+            self.assertIn(told, stones)
 
 
 if __name__ == '__main__':
