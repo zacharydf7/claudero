@@ -200,7 +200,7 @@ Marks give players agency over rare finds: a lucky shard can be traded toward so
 
 - Marks are the Cash Shop's currency, shared by an account's characters. The Artisan in each camp pays them for crafting
   shards, one way, by rarity.
-- They're the pity system, so they come as a steady stream: about 17 to 21 an hour in every band, against a dearest
+- They're the pity system, so they come as a steady stream: about 17 to 25 an hour in every band, against a dearest
   unique of 225 to 675. portal/src/calc/marks.ts adds up what hunting pays, paceReport.ts writes the result for the
   Crafting page's Marks tab, and calc.test.ts checks it against PROGRESSION.md's rule. The weekly kill bounties name
   monsters near the character's level, so they pay a band's players about the same each week.
@@ -2357,15 +2357,17 @@ in depth; a few starting points:
   25 (stats, the HIT and FLEE it takes, drops over 1%, +10% to its own drops). Mastery I to IV at 100, 250, 500 and
   1,000 kills show every drop and give +20% to +50% to its own drops, +2% to +5% damage to it, -2% to -5% damage from
   it, +3% to +10% experience from it, and 1, 1, 2 and 2 Marks. Bosses and rare spawns reach the six tiers at 1, 3, 10,
-  25, 50 and 100 kills. Each tier replaces the one before, and the map server applies them (pc_bestiary_bonus). Kills
-  count for the whole party on the map. A monster counts as mastered from Mastery I. Milestones pay Marks (50, 100 and
-  250 discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all monsters. An act
-  area is Devoted for the account once every monster there but its bosses and rare spawns is at Mastery IV, and Exalted
-  once its bosses and rare spawns are too, on areas that have any (#99). A Devoted area's hunting streak goes up to 25%.
-  While a character of the account is on its map, its elites come twice as often (three times, with at least two
-  modifiers, where it's Exalted) and its rare spawns return in half the time. On an Exalted area, 1 elite kill in 100
-  calls up an Echo of one of its bosses (its rare spawns where it has none): the monster itself, keeping half its drop
-  chances (UMOB_DROPRATE).
+  25, 50 and 100 kills, and so does a monster that's under 2.5% of every map it spawns on; under 5% they take about a
+  quarter of the usual kills and under 10% half (#327, SCARCE in deploy/bestiary/build.py), out of at least 120
+  monsters. Each tier replaces the one before, and the map server applies them (pc_bestiary_bonus). Kills count for
+  the whole party on the map. A monster counts as mastered from Mastery I. Milestones pay Marks (50, 100 and 250
+  discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all monsters. An act
+  area is Devoted for the account once every monster there but its bosses and rare spawns is at Mastery IV, and
+  Exalted once its bosses and rare spawns are too, on areas that have any (#99). A Devoted area's hunting streak goes
+  up to 25%. While a character of the account is on its map, its elites come twice as often (three times, with at
+  least two modifiers, where it's Exalted) and its rare spawns return in half the time. On an Exalted area, 1 elite
+  kill in 100 calls up an Echo of one of its bosses (its rare spawns where it has none): the monster itself, keeping
+  half its drop chances (UMOB_DROPRATE).
 - Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The Album
   Keeper in each camp registers each card once per account and keeps it. Each field and named area of the five acts has
   a set of the cards its monsters drop, a dungeon's floors sharing one (37 sets, #97; npc/custom/album_sets.txt, written

@@ -1673,6 +1673,64 @@
 63453#Inky#
 63454#Weighted#
 63455#Papery#
+63463#Ringleader's#
+63464#Ringleader's#
+63465#Ringleader's#
+63466#Ringleader's#
+63467#Ringleader's#
+63468#Ringleader's#
+63469#Ringleader's#
+63470#Ringleader's#
+63471#Ringleader's#
+63472#Ringleader's#
+63473#Ringleader's#
+63474#Ringleader's#
+63475#Ringleader's#
+63476#Ringleader's#
+63477#Ringleader's#
+63478#Ringleader's#
+63479#Ringleader's#
+63480#Ringleader's#
+63481#Ringleader's#
+63482#Ringleader's#
+63483#Ringleader's#
+63484#Ringleader's#
+63485#Ringleader's#
+63486#Ringleader's#
+63487#Ringleader's#
+63488#Ringleader's#
+63489#Ringleader's#
+63490#Ringleader's#
+63491#Ringleader's#
+63492#Ringleader's#
+63493#Ringleader's#
+63494#Ringleader's#
+63495#Ringleader's#
+63496#Ringleader's#
+63497#Ringleader's#
+63498#Ringleader's#
+63499#Ringleader's#
+63500#Ringleader's#
+63501#Ringleader's#
+63502#Ringleader's#
+63503#Ringleader's#
+63504#Ringleader's#
+63505#Ringleader's#
+63506#Ringleader's#
+63507#Ringleader's#
+63508#Ringleader's#
+63509#Ringleader's#
+63510#Ringleader's#
+63511#Ringleader's#
+63512#Ringleader's#
+63513#Ringleader's#
+63514#Ringleader's#
+63515#Ringleader's#
+63516#Ringleader's#
+63517#Ringleader's#
+63518#Ringleader's#
+63519#Ringleader's#
+63520#Ringleader's#
 63456#Leading#
 63786#Barkskin#
 63787#Lost#
@@ -2289,6 +2347,9 @@
 83182#Slagtusk#
 83058#Belfry#
 83059#Devouring#
+84237#of God's Wrath#
+84392#of Dexterity Switching#
+84440#Ignore#
 74001#Lucky#
 74002#Vital#
 74003#Hard#
@@ -3345,6 +3406,64 @@
 73454#Weighted#
 73455#Papery#
 73456#Leading#
+73463#Ringleader's#
+73464#Ringleader's#
+73465#Ringleader's#
+73466#Ringleader's#
+73467#Ringleader's#
+73468#Ringleader's#
+73469#Ringleader's#
+73470#Ringleader's#
+73471#Ringleader's#
+73472#Ringleader's#
+73473#Ringleader's#
+73474#Ringleader's#
+73475#Ringleader's#
+73476#Ringleader's#
+73477#Ringleader's#
+73478#Ringleader's#
+73479#Ringleader's#
+73480#Ringleader's#
+73481#Ringleader's#
+73482#Ringleader's#
+73483#Ringleader's#
+73484#Ringleader's#
+73485#Ringleader's#
+73486#Ringleader's#
+73487#Ringleader's#
+73488#Ringleader's#
+73489#Ringleader's#
+73490#Ringleader's#
+73491#Ringleader's#
+73492#Ringleader's#
+73493#Ringleader's#
+73494#Ringleader's#
+73495#Ringleader's#
+73496#Ringleader's#
+73497#Ringleader's#
+73498#Ringleader's#
+73499#Ringleader's#
+73500#Ringleader's#
+73501#Ringleader's#
+73502#Ringleader's#
+73503#Ringleader's#
+73504#Ringleader's#
+73505#Ringleader's#
+73506#Ringleader's#
+73507#Ringleader's#
+73508#Ringleader's#
+73509#Ringleader's#
+73510#Ringleader's#
+73511#Ringleader's#
+73512#Ringleader's#
+73513#Ringleader's#
+73514#Ringleader's#
+73515#Ringleader's#
+73516#Ringleader's#
+73517#Ringleader's#
+73518#Ringleader's#
+73519#Ringleader's#
+73520#Ringleader's#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -3763,7 +3882,6 @@
 84233#Petit Luck#
 84234#of Stainless Mirror#
 84235#Fallen Angel's#
-84237#of God's Wrath#
 84240#of Resist Spell Power#
 84242#High Level#
 84244#of Seeker#
@@ -3887,7 +4005,6 @@
 84389#Elemental#
 84390#Bleeding#
 84391#Snack#
-84392#of Dexterity Switching#
 84393#of Intelligence Switching#
 84394#Divine Cross#
 84400#of Temptation#
@@ -3920,7 +4037,6 @@
 84437#Rabid#
 84438#Mental#
 84439#of Anathema#
-84440#Ignore#
 84442#of Basis#
 84443#of Saharic#
 84444#of Underneath#
@@ -4370,6 +4486,64 @@
 83453#Inky#
 83454#Weighted#
 83455#Papery#
+83463#Ringleader's#
+83464#Ringleader's#
+83465#Ringleader's#
+83466#Ringleader's#
+83467#Ringleader's#
+83468#Ringleader's#
+83469#Ringleader's#
+83470#Ringleader's#
+83471#Ringleader's#
+83472#Ringleader's#
+83473#Ringleader's#
+83474#Ringleader's#
+83475#Ringleader's#
+83476#Ringleader's#
+83477#Ringleader's#
+83478#Ringleader's#
+83479#Ringleader's#
+83480#Ringleader's#
+83481#Ringleader's#
+83482#Ringleader's#
+83483#Ringleader's#
+83484#Ringleader's#
+83485#Ringleader's#
+83486#Ringleader's#
+83487#Ringleader's#
+83488#Ringleader's#
+83489#Ringleader's#
+83490#Ringleader's#
+83491#Ringleader's#
+83492#Ringleader's#
+83493#Ringleader's#
+83494#Ringleader's#
+83495#Ringleader's#
+83496#Ringleader's#
+83497#Ringleader's#
+83498#Ringleader's#
+83499#Ringleader's#
+83500#Ringleader's#
+83501#Ringleader's#
+83502#Ringleader's#
+83503#Ringleader's#
+83504#Ringleader's#
+83505#Ringleader's#
+83506#Ringleader's#
+83507#Ringleader's#
+83508#Ringleader's#
+83509#Ringleader's#
+83510#Ringleader's#
+83511#Ringleader's#
+83512#Ringleader's#
+83513#Ringleader's#
+83514#Ringleader's#
+83515#Ringleader's#
+83516#Ringleader's#
+83517#Ringleader's#
+83518#Ringleader's#
+83519#Ringleader's#
+83520#Ringleader's#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

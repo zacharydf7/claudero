@@ -12,11 +12,15 @@ python deploy/calc/build.py
 import importlib.util
 import json
 import re
+import sys
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'deploy'))
+from mobs import DROPS, merged_drops  # noqa: E402
+
 OUT = ROOT / 'portal/src/calc/game.json'
 Loader = getattr(yaml, 'CSafeLoader', yaml.SafeLoader)
 
@@ -76,6 +80,8 @@ def merged(files, key='Id'):
             for field, value in entry.items():
                 if field in MERGED_FIELDS and isinstance(value, dict) and isinstance(old.get(field), dict):
                     old[field] = {**old[field], **value}
+                elif field in DROPS:
+                    old[field] = merged_drops(old.get(field), value)
                 else:
                     old[field] = value
     return entries
@@ -491,7 +497,7 @@ def marks():
     monsters = dict(zip(pairs[::2], pairs[1::2]))
     return {
         'bestiary': {name: server_array('npc/custom/bestiary.txt', variable) for name, variable in (
-            ('tiers', 'BestTier'), ('marks', 'BestMarks'), ('foundAt', 'BestFoundAt'), ('foundMarks', 'BestFoundMarks'),
+            ('marks', 'BestMarks'), ('foundAt', 'BestFoundAt'), ('foundMarks', 'BestFoundMarks'),
             ('area', 'BestAreaMarks'))},
         'album': {name: server_array('npc/custom/album.txt', variable) for name, variable in (
             ('card', 'AlbCardMarks'), ('stage', 'AlbStageMarks'), ('tiers', 'AlbMarks'), ('act', 'AlbActMarks'),

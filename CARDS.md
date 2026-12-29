@@ -26,7 +26,9 @@ when in doubt a card takes the stronger version.
 ## Drop rates
 
 Every card drops at 0.1% from normal monsters, 0.5% from minibosses and 1% from MVPs (`item_rate_card*` in
-[conf/import/battle_conf.txt](conf/import/battle_conf.txt); official rates are 0.01%).
+[conf/import/battle_conf.txt](conf/import/battle_conf.txt); official rates are 0.01%). Swift, Solid, Furious and Elusive
+monsters and Ringleaders count as minibosses here. Renewal's data has higher rates for some low-level monsters;
+[db/import/mob_db.yml](db/import/mob_db.yml) sets those back (#328).
 
 A card on the ground shows a pillar of light colored by the strongest monster that drops it (#56,
 `mob_set_card_drop_effect` in [src/map/mob.cpp](src/map/mob.cpp)): yellow if that's a normal monster, purple if it's a
@@ -1236,6 +1238,72 @@ cards and the bonus.
 | All in Good Time | The Backwater | Brook, Torch, Gust, Boulder | Max HP and SP +8%; Physical and magic damage +4% |
 | Once Around | The Last Second | Ticker, Ratchet, Winder, Mainspring | ASPD +4%; After Skill Delay -4%; Physical and magic damage +4% |
 | Congregation | The Long Desk | Elevenses, Blotter, Paper Tiger | Physical and magic damage +3% for each follower near the small god you hit, up to 5 |
+
+## Ringleaders' cards (#329)
+
+The Ringleaders in the Memory Rifts drop cards of their own, at 0.5%. Each does what its kind's card does, about half
+as much again, and often something more. They're written by hand in [db/import/item_db.yml](db/import/item_db.yml).
+
+| Card | Level | Slot | Bonus |
+|---|---|---|---|
+| Poring Ringleader | 1 | Any equipment | LUK +9; Perfect Dodge +9; Potions and food heal 10% more |
+| Drops Ringleader | 2 | Any equipment | DEX +6; HIT +18; Ranged damage +3% |
+| Lunatic Ringleader | 3 | Any equipment | LUK +6; Critical +9; Perfect Dodge +5; Critical damage +5% |
+| Fabre Ringleader | 6 | Any equipment | VIT +6; Max HP +600; DEF +5 |
+| Willow Ringleader | 8 | Any equipment | Max SP +300; Natural SP recovery +50%; INT +3 |
+| Roda Frog Ringleader | 13 | Any equipment | Max HP +1500; Max SP +225; AGI +3 |
+| Baby Desert Wolf Ringleader | 14 | Any equipment | INT +8; MATK +12% |
+| Wormtail Ringleader | 17 | Accessory | DEX +8; HIT +15; Ranged damage +5% |
+| Boa Ringleader | 18 | Weapon | ATK +25; 25% chance to Poison the target on attack; 15% chance to cast Envenom level 10 on attack |
+| Thief Bug Ringleader | 21 | Any equipment | AGI +9; FLEE +18; ASPD +3% |
+| Tarou Ringleader | 22 | Accessory | STR +8; ATK +20; Max HP +500 |
+| Muka Ringleader | 23 | Accessory | Natural HP recovery +75%; Max HP +600; VIT +4 |
+| Bigfoot Ringleader | 29 | Shield | Damage taken from Insect monsters -45%; Max HP +1000; STR +4 |
+| Poporing Ringleader | 30 | Accessory | Enables Detoxify; Immune to Poison; Damage taken from Poison attacks -40%; LUK +5 |
+| Soldier Skeleton Ringleader | 34 | Weapon | Critical +30; Critical damage +30% |
+| Cookie Ringleader | 35 | Accessory | LUK +8; Holy Light damage +45%; Max SP +5% |
+| Sea Otter Ringleader | 48 | Accessory | VIT +5; Damage taken from Water attacks -15%; Potions and food heal 20% more |
+| Savage Ringleader | 59 | Armor | VIT +10; Max HP +8%; STR +4 |
+| Dumpling Child Ringleader | 60 | Accessory | Potions and food heal 40% more; VIT +4 |
+| Leaf Cat Ringleader | 64 | Headgear | Damage taken from Water attacks -30%; AGI +5; FLEE +10 |
+| Side Winder Ringleader | 70 | Weapon | 15% chance to attack twice, with any weapon; ATK +20; ASPD +3% |
+| Grand Peco Ringleader | 75 | Headgear | When hit, 15% chance to cast Gloria level 5 on yourself; LUK +6; Max HP +5% |
+| Goat Ringleader | 80 | Armor | DEF +8; MDEF +9; Max HP +5% |
+| Clock Ringleader | 81 | Armor | When hit, 15% chance to cast Auto Guard level 10 on yourself; Max HP +8%; DEF +5 |
+| Metaling Ringleader | 81 | Weapon | ATK +25; 15% chance to cast Strip Armor level 5 on attack |
+| Harpy Ringleader | 83 | Garment | Damage taken from Neutral attacks -30%; FLEE +22 |
+| Miyabi Doll Ringleader | 85 | Footgear | Max SP +22%; Frost Diver damage +40%; Cast time -8% |
+| Penomena Ringleader | 85 | Shield | Damage taken from Formless monsters -45%; Max HP +800 |
+| Venomous Ringleader | 87 | Armor | When hit, 30% chance to Poison the attacker; Immune to Poison; Max HP +5% |
+| Yao Jun Ringleader | 87 | Garment | FLEE +38; Critical +10 |
+| Marionette Ringleader | 90 | Garment | Damage taken from Ghost attacks -60%; FLEE +22 |
+| Novus Ringleader | 90 | Armor | Max HP +15%; Damage taken from Fire attacks -22%; Damage taken from Dragon monsters -22% |
+| Breeze Ringleader | 92 | Weapon | ATK +40; 22% chance to make the target Bleed on attack |
+| Owl Duke Ringleader | 92 | Accessory | 8% chance on attack to cast Impositio Manus level 5 on yourself; STR +6 |
+| Freezer Ringleader | 94 | Footgear | Max HP +1500; Bash damage +45%; STR +4 |
+| Ungoliant Ringleader | 94 | Headgear | Immune to Bleeding; Natural HP recovery +60%; VIT +6; Max HP +4% |
+| Stapo Ringleader | 95 | Accessory | Enables Find Stone and Stone Fling; VIT +5; Max HP +1000; Your armor can't be broken |
+| Assaulter Ringleader | 100 | Weapon | Critical damage +38%; Critical +14 |
+| Gargoyle Ringleader | 100 | Accessory | DEX +6; AGI +5; Ranged damage +5% |
+| Pinguicula Ringleader | 105 | Weapon | Magic damage against Insect monsters +20%; MATK +5% |
+| Arclouze Ringleader | 107 | Shield | DEF +7; MDEF +8; Max HP +8% |
+| Aliza Ringleader | 112 | Armor | When hit, 15% chance to cast Charming Wink on the attacker; LUK +6; Max HP +5% |
+| Ancient Mimic Ringleader | 112 | Armor | AGI +1 for every 7 base LUK; LUK +6 |
+| Death Word Ringleader | 114 | Weapon | Napalm Beat, Soul Strike and Napalm Vulcan damage +38% |
+| Plasma Ringleader | 119 | Accessory | MATK +8%; 12% chance to cast Soul Strike level 5 on attack |
+| Zombie Master Ringleader | 119 | Weapon | ATK +35; Gain 150 HP for each monster you kill |
+| Giant Hornet Ringleader | 120 | Headgear | Damage taken from Wind attacks -30%; AGI +6; FLEE +10 |
+| Remover Ringleader | 121 | Armor | Max HP +2800; Natural HP recovery +50% |
+| Hodremlin Ringleader | 122 | Shield | Damage taken from monsters of every size -20%; When hit, 5% chance to gain Perfect Dodge +45 for 10 seconds |
+| Isilla Ringleader | 124 | Headgear | INT +6; 15% chance on magic attacks to gain cast time -50% and FLEE +45 for 5 seconds |
+| Echio Ringleader | 126 | Armor | ATK +60; Max HP +1000 |
+| Knocker Ringleader | 126 | Headgear | Damage against Formless monsters +22%; DEF +5; STR +4 |
+| Dame of Sentinel Ringleader | 127 | Armor | DEX +1 for every 7 base VIT; VIT +6 |
+| Acidus Ringleader | 130 | Headgear | Max SP +18%; Natural SP recovery +45%; INT +4 |
+| Dolomedes Ringleader | 132 | Headgear | DEX +5; Ranged damage +1% for every 2 refine levels of the headgear; Archer classes: DEX +1 for every 3 |
+| Laurell Weinder Ringleader | 133 | Weapon | Frost Nova and Storm Gust damage +38% |
+| Necromancer Ringleader | 133 | Weapon | INT +8; Magic ignores 28% of the MDEF of every monster and player |
+| Miming Ringleader | 140 | Weapon | 6% chance to cast Deep Sleep Lullaby on attack; ATK +25; MATK +25 |
 
 ## Gloamhaven Manor (#269)
 

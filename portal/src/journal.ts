@@ -11,15 +11,19 @@ export interface BestiaryMonster {
   group?: string;
   /** A calendar event's boss, which takes the event's counts for each tier. */
   event?: boolean;
+  /** How few of its best map's monsters it is, 1 to 3, if that's few: the counts for its tiers follow. */
+  scarce?: 1 | 2 | 3;
   /** The branches that can call it up: Dead and Elite Dead Branches, or Bloody ones (npc/custom/branches.txt). */
   branch?: "normal" | "mvp";
 }
 
 /** The bestiary's monsters, with its tiers, bonuses and milestones from npc/custom/bestiary.txt. */
 export interface Bestiary {
-  /** The kills for each tier, Discovered to Mastery IV, and the same for bosses and rare spawns, and for a calendar
-   * event's bosses. */
+  /** The kills for each tier, Discovered to Mastery IV, and the same for scarce monsters, for bosses, rare spawns and the
+   * scarcest, and for a calendar event's bosses. */
   tiers: number[];
+  halfTiers: number[];
+  quarterTiers: number[];
   bossTiers: number[];
   eventTiers: number[];
   /** Each tier's name, Undiscovered first. */
@@ -103,12 +107,16 @@ export function loadJournal(): JournalData {
 export const MASTERED_TIER = 3;
 export const MASTERED_STEP = 50;
 
+/** What the kills a monster's tiers take depend on. */
+type Counted = Pick<BestiaryMonster, "kind" | "event" | "scarce">;
+
 /** The kills each of a monster's tiers takes, Discovered to Mastery IV. */
-export const bestiarySteps = (bestiary: Bestiary, monster: Pick<BestiaryMonster, "kind" | "event">) =>
-  monster.event ? bestiary.eventTiers : monster.kind === "normal" ? bestiary.tiers : bestiary.bossTiers;
+export const bestiarySteps = (bestiary: Bestiary, monster: Counted) =>
+  monster.event ? bestiary.eventTiers : monster.kind !== "normal" ? bestiary.bossTiers :
+    [bestiary.tiers, bestiary.halfTiers, bestiary.quarterTiers, bestiary.bossTiers][monster.scarce ?? 0];
 
 /** The tier a monster's kills reach (0 undiscovered to Mastery IV), and the kills the next tier takes, if any. */
-export function bestiaryTier(bestiary: Bestiary, monster: Pick<BestiaryMonster, "kind" | "event">, kills: number) {
+export function bestiaryTier(bestiary: Bestiary, monster: Counted, kills: number) {
   const steps = bestiarySteps(bestiary, monster);
   const tier = steps.filter((needed) => kills >= needed).length;
   return { tier, next: steps[tier] ?? null };

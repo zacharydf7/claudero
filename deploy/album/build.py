@@ -8,10 +8,14 @@ Rerun it after deploy/bestiary/build.py or a change to a card's script, from any
 python deploy/album/build.py
 """
 import re
+import sys
 
 from bonuses import ROOT, load, write as write_bonuses
 from books import write as write_books
 from sets import AREAS, write as write_sets
+
+sys.path.insert(0, str(ROOT / 'deploy'))
+from mobs import update  # noqa: E402
 
 OUT = ROOT / 'npc/custom/album_cards.txt'
 ELEMENTS = ['Neutral', 'Water', 'Earth', 'Fire', 'Wind', 'Poison', 'Holy', 'Dark', 'Ghost', 'Undead']
@@ -22,7 +26,7 @@ def main():
     mobs = {}
     for db in ('db/re/mob_db.yml', 'db/import/mob_db.yml'):
         for mob in load(db):
-            mobs.setdefault(mob['Id'], {}).update(mob)   # an import entry may change only a few fields
+            update(mobs.setdefault(mob['Id'], {}), mob)
     cards = {item['AegisName']: item['Id'] for db in ('db/re/item_db_etc.yml', 'db/import/item_db.yml')
              for item in load(db) if item.get('Type') == 'Card' and 'AegisName' in item}
     spawns = (ROOT / 'npc/custom/bestiary_spawns.txt').read_text(encoding='utf-8')

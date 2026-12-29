@@ -16,11 +16,15 @@ python deploy/loot_filter.py
 import importlib.util
 import json
 import re
+import sys
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'deploy'))
+from mobs import update  # noqa: E402
+
 OUT = ROOT / 'npc/custom/loot_filter.txt'
 JSON_OUT = ROOT / 'portal/src/lootFilter.json'
 
@@ -47,7 +51,7 @@ def load(name):
     found = {}
     for path in (*sorted((ROOT / 'db/re').glob(f'{name}*.yml')), ROOT / 'db/import' / f'{name}.yml'):
         for entry in yaml.load(path.read_text(encoding='utf-8'), Loader=yaml.CSafeLoader).get('Body') or []:
-            found.setdefault(entry['Id'], {}).update(entry)
+            update(found.setdefault(entry['Id'], {}), entry)
     return found
 
 

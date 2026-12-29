@@ -175,7 +175,11 @@ test("starsGuide_ShouldMatchTheGamesStarsAndBestiary_WhenGivenItsJournalData", (
   assert.ok(text.includes(`each for an hour after`) && stars.streakHold === 3600);
   assert.ok(text.includes(`**Studied** (${kills(bestiary.tiers[1])} kills)`));
   assert.ok(text.includes(`**Mastery I to IV** (${list(bestiary.tiers.slice(2).map(kills))} kills)`));
-  assert.ok(text.includes(`same tiers: ${list(bestiary.bossTiers)}.`));
+  assert.ok(text.includes(`**From 5% up to 10%:** ${list(bestiary.halfTiers)}.`));
+  assert.ok(text.includes(`**From 2.5% up to 5%:** ${list(bestiary.quarterTiers)}.`));
+  assert.ok(text.includes(`all bosses and rare spawns: ${list(bestiary.bossTiers)}.`));
+  const crowd = readFileSync(new URL("../../deploy/bestiary/build.py", import.meta.url), "utf8").match(/^CROWD = (\d+)$/m)![1];
+  assert.ok(text.includes(`fewer than ${crowd} monsters counts as having ${crowd}.`));
   assert.ok(text.includes(`need fewer still: ${list(bestiary.eventTiers)}.`));
   const { drop, damage, defense, exp, elite } = bestiary.bonuses;
   assert.ok(text.includes(`and +${drop[2]}% to its drops`));

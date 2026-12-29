@@ -16,30 +16,9 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Poring Ringleader",
-     "level": 1,
-     "chance": 10.0,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift",
-       "name": "Memory Rift: Prontera Field 8",
-       "act": 1,
-       "power": 231
-      },
-      {
-       "map": "a1_rift088",
-       "name": "Memory Rift: Lighthalzen Field 1",
-       "act": 1,
-       "power": 1438
-      }
-     ],
-     "total": 2
-    },
-    {
      "name": "Furious Poring",
      "level": 1,
-     "chance": 10.0,
+     "chance": 0.5,
      "boss": false,
      "places": [
       {
@@ -60,7 +39,7 @@
     {
      "name": "Elusive Poring",
      "level": 1,
-     "chance": 10.0,
+     "chance": 0.5,
      "boss": false,
      "places": [
       {
@@ -81,7 +60,7 @@
     {
      "name": "Swift Poring",
      "level": 1,
-     "chance": 10.0,
+     "chance": 0.5,
      "boss": false,
      "places": [
       {
@@ -102,7 +81,7 @@
     {
      "name": "Poring",
      "level": 1,
-     "chance": 2.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -166,7 +145,7 @@
     {
      "name": "Solid Fabre",
      "level": 6,
-     "chance": 10.0,
+     "chance": 0.5,
      "boss": false,
      "places": [
       {
@@ -179,24 +158,9 @@
      "total": 1
     },
     {
-     "name": "Fabre Ringleader",
-     "level": 6,
-     "chance": 10.0,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift003",
-       "name": "Memory Rift: Payon Forest F3",
-       "act": 1,
-       "power": 268
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Fabre",
      "level": 6,
-     "chance": 2.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -298,24 +262,9 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Drops Ringleader",
-     "level": 2,
-     "chance": 10.0,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift008",
-       "name": "Memory Rift: Sograt Desert F7",
-       "act": 1,
-       "power": 318
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Drops",
      "level": 2,
-     "chance": 2.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -373,7 +322,7 @@
     {
      "name": "Solid Lunatic",
      "level": 3,
-     "chance": 10.0,
+     "chance": 0.5,
      "boss": false,
      "places": [
       {
@@ -386,24 +335,9 @@
      "total": 1
     },
     {
-     "name": "Lunatic Ringleader",
-     "level": 3,
-     "chance": 10.0,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift010",
-       "name": "Memory Rift: Prontera Field 1",
-       "act": 1,
-       "power": 231
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Lunatic",
      "level": 3,
-     "chance": 2.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -495,7 +429,7 @@
     {
      "name": "Picky",
      "level": 9,
-     "chance": 2.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -523,7 +457,7 @@
     {
      "name": "Elusive Chonchon",
      "level": 5,
-     "chance": 10.0,
+     "chance": 0.5,
      "boss": false,
      "places": [
       {
@@ -538,7 +472,7 @@
     {
      "name": "Chonchon",
      "level": 5,
-     "chance": 2.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -582,24 +516,9 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Willow Ringleader",
-     "level": 8,
-     "chance": 5.0,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift034",
-       "name": "Memory Rift: Payon Forest F1",
-       "act": 1,
-       "power": 268
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Willow",
      "level": 8,
-     "chance": 1.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -633,7 +552,7 @@
     {
      "name": "Furious Picky",
      "level": 10,
-     "chance": 10.0,
+     "chance": 0.5,
      "boss": false,
      "places": [
       {
@@ -648,7 +567,7 @@
     {
      "name": "Picky",
      "level": 10,
-     "chance": 2.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -766,21 +685,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Roda Frog Ringleader",
-     "level": 13,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift012",
-       "name": "Memory Rift: Prontera Field 0",
-       "act": 1,
-       "power": 347
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Furious Roda Frog",
      "level": 13,
      "chance": 0.5,
@@ -872,7 +776,7 @@
     {
      "name": "Solid Thief Bug",
      "level": 21,
-     "chance": 10.0,
+     "chance": 0.5,
      "boss": false,
      "places": [
       {
@@ -885,24 +789,9 @@
      "total": 1
     },
     {
-     "name": "Thief Bug Ringleader",
-     "level": 21,
-     "chance": 10.0,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift036",
-       "name": "Memory Rift: Prontera Culvert F3",
-       "act": 1,
-       "power": 481
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Furious Thief Bug",
      "level": 21,
-     "chance": 10.0,
+     "chance": 0.5,
      "boss": false,
      "places": [
       {
@@ -917,7 +806,7 @@
     {
      "name": "Thief Bug",
      "level": 21,
-     "chance": 2.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -1030,7 +919,7 @@
     {
      "name": "Elusive Hornet",
      "level": 11,
-     "chance": 10.0,
+     "chance": 0.5,
      "boss": false,
      "places": [
       {
@@ -1045,7 +934,7 @@
     {
      "name": "Hornet",
      "level": 11,
-     "chance": 2.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -1195,7 +1084,7 @@
     {
      "name": "Spore",
      "level": 18,
-     "chance": 1.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -1232,21 +1121,6 @@
    "name": "Baby Desert Wolf Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Baby Desert Wolf Ringlea",
-     "level": 14,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift075",
-       "name": "Memory Rift: Audumra Grass Land",
-       "act": 2,
-       "power": 1662
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Furious Baby Desert Wolf",
      "level": 14,
@@ -1360,7 +1234,7 @@
     {
      "name": "Skeleton",
      "level": 27,
-     "chance": 1.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -1453,21 +1327,6 @@
    "name": "Tarou Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Tarou Ringleader",
-     "level": 22,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift031",
-       "name": "Memory Rift: Mjolnir Dead Pit F1",
-       "act": 1,
-       "power": 674
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Tarou",
      "level": 22,
@@ -1705,24 +1564,9 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Poporing Ringleader",
-     "level": 30,
-     "chance": 5.0,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift119",
-       "name": "Memory Rift: Labyrinth Forest F3",
-       "act": 1,
-       "power": 1294
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Furious Poporing",
      "level": 30,
-     "chance": 5.0,
+     "chance": 0.5,
      "boss": false,
      "places": [
       {
@@ -1737,7 +1581,7 @@
     {
      "name": "Elusive Poporing",
      "level": 30,
-     "chance": 5.0,
+     "chance": 0.5,
      "boss": false,
      "places": [
       {
@@ -1752,7 +1596,7 @@
     {
      "name": "Poporing",
      "level": 30,
-     "chance": 1.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -1813,21 +1657,6 @@
    "name": "Wormtail Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Wormtail Ringleader",
-     "level": 17,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift035",
-       "name": "Memory Rift: Payon Forest F6",
-       "act": 1,
-       "power": 369
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Wormtail",
      "level": 17,
@@ -1927,21 +1756,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Muka Ringleader",
-     "level": 23,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift011",
-       "name": "Memory Rift: Sograt Desert F1",
-       "act": 1,
-       "power": 492
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Muka",
      "level": 23,
      "chance": 0.1,
@@ -1970,24 +1784,9 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Boa Ringleader",
-     "level": 18,
-     "chance": 5.0,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift066",
-       "name": "Memory Rift: Payon Forest F2",
-       "act": 1,
-       "power": 369
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Boa",
      "level": 18,
-     "chance": 1.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -2027,7 +1826,7 @@
     {
      "name": "Furious Zombie",
      "level": 17,
-     "chance": 5.0,
+     "chance": 0.5,
      "boss": false,
      "places": [
       {
@@ -2042,7 +1841,7 @@
     {
      "name": "Zombie",
      "level": 17,
-     "chance": 1.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -3893,21 +3692,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Bigfoot Ringleader",
-     "level": 29,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift060",
-       "name": "Memory Rift: Payon Forest F7",
-       "act": 1,
-       "power": 576
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Bigfoot",
      "level": 29,
      "chance": 0.1,
@@ -4103,21 +3887,6 @@
       {
        "map": "a1_rift044",
        "name": "Memory Rift: Labyrinth Forest F1",
-       "act": 1,
-       "power": 986
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Savage Ringleader",
-     "level": 59,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift043",
-       "name": "Memory Rift: Mt.Mjolnir South Area",
        "act": 1,
        "power": 986
       }
@@ -4504,21 +4273,6 @@
    "name": "Soldier Skeleton Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Soldier Skeleton Ringlea",
-     "level": 34,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift092",
-       "name": "Memory Rift: Payon Cave F3",
-       "act": 1,
-       "power": 788
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Furious Soldier Skeleton",
      "level": 34,
@@ -5642,21 +5396,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Marionette Ringleader",
-     "level": 90,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift050",
-       "name": "Memory Rift: Inside Glastheim",
-       "act": 2,
-       "power": 1432
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Marionette",
      "level": 90,
      "chance": 0.1,
@@ -5893,21 +5632,6 @@
        "name": "Memory Rift: Okrestnosti Of Moscovia",
        "act": 1,
        "power": 998
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Side Winder Ringleader",
-     "level": 70,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift123",
-       "name": "Memory Rift: Mt.Mjolnir North Area",
-       "act": 1,
-       "power": 1096
       }
      ],
      "total": 1
@@ -6884,6 +6608,21 @@
       }
      ],
      "total": 2
+    },
+    {
+     "name": "Unsealed Baphomet",
+     "level": 98,
+     "chance": 0.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "2@cata",
+       "name": "the Sealed Shrine",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
     }
    ]
   },
@@ -6914,21 +6653,6 @@
    "name": "Gargoyle Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Gargoyle Ringleader",
-     "level": 100,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift111",
-       "name": "Memory Rift: Glastheim",
-       "act": 1,
-       "power": 1718
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Furious Gargoyle",
      "level": 100,
@@ -7007,21 +6731,6 @@
        "name": "Memory Rift: Yuno Field",
        "act": 2,
        "power": 1222
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Goat Ringleader",
-     "level": 80,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift046",
-       "name": "Memory Rift: El Mes Gorge (Valley of Abyss)",
-       "act": 2,
-       "power": 1440
       }
      ],
      "total": 1
@@ -7140,21 +6849,6 @@
    "name": "Dumpling Child Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Dumpling Child Ringleade",
-     "level": 60,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift104",
-       "name": "Memory Rift: Gonryun Field",
-       "act": 1,
-       "power": 1225
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Dumpling Child",
      "level": 60,
@@ -7356,21 +7050,6 @@
        "name": "Memory Rift: Schwartzvald Guards Camp",
        "act": 1,
        "power": 1142
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Grand Peco Ringleader",
-     "level": 75,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift022",
-       "name": "Memory Rift: Kiel Hyre's Academy",
-       "act": 2,
-       "power": 1222
       }
      ],
      "total": 1
@@ -8531,21 +8210,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Leaf Cat Ringleader",
-     "level": 64,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift009",
-       "name": "Memory Rift: Ancient Shrine Maze",
-       "act": 2,
-       "power": 904
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Leaf Cat",
      "level": 64,
      "chance": 0.1,
@@ -9040,21 +8704,6 @@
    "name": "Miyabi Doll Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Miyabi Doll Ringleader",
-     "level": 85,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift008",
-       "name": "Memory Rift: Tatami Maze",
-       "act": 2,
-       "power": 1113
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Miyabi Doll",
      "level": 85,
@@ -10132,21 +9781,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Owl Duke Ringleader",
-     "level": 92,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift029",
-       "name": "Memory Rift: Thanatos Tower Upper Level",
-       "act": 3,
-       "power": 2164
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Owl Duke",
      "level": 92,
      "chance": 0.1,
@@ -10243,21 +9877,6 @@
        "name": "Memory Rift: The Lowest Cave in Glastheim B1",
        "act": 3,
        "power": 2249
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Arclouze Ringleader",
-     "level": 107,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift023",
-       "name": "Memory Rift: Clock Tower B1",
-       "act": 2,
-       "power": 1819
       }
      ],
      "total": 1
@@ -10438,21 +10057,6 @@
    "name": "Assaulter Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Assaulter Ringleader",
-     "level": 100,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift039",
-       "name": "Memory Rift: Turtle Palace",
-       "act": 3,
-       "power": 1608
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Assaulter",
      "level": 100,
@@ -11433,21 +11037,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Giant Hornet Ringleader",
-     "level": 120,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift006",
-       "name": "Memory Rift: Luina Guild Dungeon",
-       "act": 3,
-       "power": 1798
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Giant Hornet",
      "level": 120,
      "chance": 0.1,
@@ -11567,21 +11156,6 @@
    "name": "Zombie Master Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Zombie Master Ringleader",
-     "level": 119,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift034",
-       "name": "Memory Rift: Britoniah Guild Dungeon",
-       "act": 3,
-       "power": 2063
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Zombie Master",
      "level": 119,
@@ -12213,21 +11787,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Cookie Ringleader",
-     "level": 35,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift073",
-       "name": "Memory Rift: Toy Factory Warehouse",
-       "act": 1,
-       "power": 746
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Cookie",
      "level": 35,
      "chance": 0.1,
@@ -12407,21 +11966,6 @@
    "name": "Clock Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Clock Ringleader",
-     "level": 81,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift014",
-       "name": "Memory Rift: Clock Tower F4",
-       "act": 3,
-       "power": 1543
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Furious Clock",
      "level": 81,
@@ -12906,21 +12450,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Penomena Ringleader",
-     "level": 85,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift000",
-       "name": "Memory Rift: Sunken Ship B2",
-       "act": 2,
-       "power": 745
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Furious Penomena",
      "level": 85,
      "chance": 0.5,
@@ -13102,21 +12631,6 @@
    "name": "Freezer Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Freezer Ringleader",
-     "level": 94,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift038",
-       "name": "Memory Rift: Turtle Village",
-       "act": 3,
-       "power": 1608
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Freezer",
      "level": 94,
@@ -13325,21 +12839,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Harpy Ringleader",
-     "level": 83,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift006",
-       "name": "Memory Rift: El Mes Plateau",
-       "act": 1,
-       "power": 1440
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Furious Harpy",
      "level": 83,
      "chance": 0.5,
@@ -13400,21 +12899,6 @@
    "name": "Sea-Otter Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Sea Otter Ringleader",
-     "level": 48,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift116",
-       "name": "Memory Rift: Kokomo Beach",
-       "act": 1,
-       "power": 892
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Sea Otter",
      "level": 48,
@@ -13480,21 +12964,6 @@
    "name": "Yao Jun Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Yao Jun Ringleader",
-     "level": 87,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift045",
-       "name": "Memory Rift: Inside the Royal Tomb",
-       "act": 2,
-       "power": 1172
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Yao Jun",
      "level": 87,
@@ -13623,21 +13092,6 @@
    "name": "Venomous Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Venomous Ringleader",
-     "level": 87,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift001",
-       "name": "Memory Rift: Einbroch Field 4",
-       "act": 2,
-       "power": 1494
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Venomous",
      "level": 87,
@@ -13788,21 +13242,6 @@
    "name": "Ungoliant Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Ungoliant Ringleader",
-     "level": 94,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift067",
-       "name": "Memory Rift: Einbroch Field 2",
-       "act": 2,
-       "power": 2972
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Ungoliant",
      "level": 94,
@@ -14015,21 +13454,6 @@
       {
        "map": "a1_rift021",
        "name": "Memory Rift: Einbroch Field 8",
-       "act": 1,
-       "power": 1539
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Metaling Ringleader",
-     "level": 81,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift062",
-       "name": "Memory Rift: Einbroch Field 7",
        "act": 1,
        "power": 1539
       }
@@ -14412,21 +13836,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Laurell Weinder Ringlead",
-     "level": 133,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift016",
-       "name": "Memory Rift: Somatology Laboratory F2",
-       "act": 3,
-       "power": 3926
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Laurell Weinder",
      "level": 133,
      "chance": 0.1,
@@ -14504,21 +13913,6 @@
    "name": "Remover Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Remover Ringleader",
-     "level": 121,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift027",
-       "name": "Memory Rift: Somatology Laboratory F1",
-       "act": 2,
-       "power": 3321
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Remover",
      "level": 121,
@@ -15257,21 +14651,6 @@
      "total": 1
     },
     {
-     "name": "Acidus Ringleader",
-     "level": 130,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift033",
-       "name": "Memory Rift: Abyss Lakes Underground Cave F2",
-       "act": 3,
-       "power": 3003
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Acidus",
      "level": 130,
      "chance": 0.1,
@@ -15480,21 +14859,6 @@
      "total": 1
     },
     {
-     "name": "Novus Ringleader",
-     "level": 90,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift068",
-       "name": "Memory Rift: Hugel Field 1",
-       "act": 2,
-       "power": 2235
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Novus",
      "level": 90,
      "chance": 0.1,
@@ -15661,21 +15025,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Ancient Mimic Ringleader",
-     "level": 112,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift005",
-       "name": "Memory Rift: Thanatos Tower Lower Level - Museum",
-       "act": 3,
-       "power": 2384
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Ancient Mimic",
      "level": 112,
      "chance": 0.1,
@@ -15770,21 +15119,6 @@
      "total": 1
     },
     {
-     "name": "Death Word Ringleader",
-     "level": 114,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift019",
-       "name": "Memory Rift: Thanatos Tower Lower Level - Abandoned Place",
-       "act": 3,
-       "power": 2029
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Death Word",
      "level": 114,
      "chance": 0.1,
@@ -15842,21 +15176,6 @@
    "name": "Plasma Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Plasma Ringleader",
-     "level": 119,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift061",
-       "name": "Memory Rift: Odin Shrine F3",
-       "act": 2,
-       "power": 2875
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Plasma",
      "level": 119,
@@ -16048,21 +15367,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Breeze Ringleader",
-     "level": 92,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift020",
-       "name": "Memory Rift: Odin Shrine F1",
-       "act": 2,
-       "power": 2653
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Furious Breeze",
      "level": 92,
      "chance": 0.5,
@@ -16220,21 +15524,6 @@
    "name": "Dame of Sentinel Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Dame of Sentinel Ringlea",
-     "level": 127,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift011",
-       "name": "Memory Rift: Thanatos Tower Upper Level - Room of Hatred",
-       "act": 4,
-       "power": 3531
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Dame of Sentinel",
      "level": 127,
@@ -16545,21 +15834,6 @@
    "name": "Aliza Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Aliza Ringleader",
-     "level": 112,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift028",
-       "name": "Memory Rift: Robot Factory F1",
-       "act": 3,
-       "power": 1636
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Aliza",
      "level": 112,
@@ -16919,21 +16193,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Echio Ringleader",
-     "level": 126,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift035",
-       "name": "Memory Rift: Freya's Sacred Precinct F4",
-       "act": 3,
-       "power": 2853
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Echio",
      "level": 126,
      "chance": 0.1,
@@ -17005,21 +16264,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Isilla Ringleader",
-     "level": 124,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift011",
-       "name": "Memory Rift: Freya's Sacred Precinct F2",
-       "act": 3,
-       "power": 2756
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Isilla",
      "level": 124,
      "chance": 0.1,
@@ -17053,21 +16297,6 @@
    "name": "Hodremlin Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Hodremlin Ringleader",
-     "level": 122,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift023",
-       "name": "Memory Rift: Freya's Sacred Precinct F3",
-       "act": 3,
-       "power": 2652
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Hodremlin",
      "level": 122,
@@ -17622,21 +16851,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Stapo Ringleader",
-     "level": 95,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift120",
-       "name": "Memory Rift: Veins Field 7",
-       "act": 1,
-       "power": 2183
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Stapo",
      "level": 95,
      "chance": 0.1,
@@ -18022,21 +17236,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Knocker Ringleader",
-     "level": 126,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift071",
-       "name": "Memory Rift: Thor Volcano Dungeon",
-       "act": 2,
-       "power": 2702
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Knocker",
      "level": 126,
      "chance": 0.1,
@@ -18258,21 +17457,6 @@
    "name": "Necromancer Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Necromancer Ringleader",
-     "level": 133,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift015",
-       "name": "Memory Rift: Cursed Abbey Dungeon F3",
-       "act": 4,
-       "power": 2955
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Necromancer",
      "level": 133,
@@ -18709,6 +17893,28 @@
    ]
   },
   {
+   "id": 4456,
+   "name": "Nidhoggur Shadow Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Nidhoggur's Shadow",
+     "level": 117,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "2@nyd",
+       "name": "Nidhogg's Nest",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 4458,
    "name": "Duneyrr Card",
    "kind": "card",
@@ -19122,21 +18328,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Pinguicula Ringleader",
-     "level": 105,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift018",
-       "name": "Memory Rift: Splendide Field 2",
-       "act": 4,
-       "power": 2431
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Pinguicula",
      "level": 105,
      "chance": 0.1,
@@ -19293,21 +18484,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Dolomedes Ringleader",
-     "level": 132,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift2_04",
-       "name": "Memory Rift: Outskirts of Kamidal Mountain F2",
-       "act": 3,
-       "power": 3783
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Dolomedes",
      "level": 132,
      "chance": 0.1,
@@ -19447,21 +18623,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Miming Ringleader",
-     "level": 140,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift2_05",
-       "name": "Memory Rift: Bifrost Bridge",
-       "act": 3,
-       "power": 3032
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Miming",
      "level": 140,
      "chance": 0.1,
@@ -19584,6 +18745,50 @@
    ]
   },
   {
+   "id": 4528,
+   "name": "Mutant Coelacanth Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Mutant Coelacanth",
+     "level": 155,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "2@pump",
+       "name": "Malangdo Culvert",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4529,
+   "name": "Violent Coelacanth Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Violent Coelacanth",
+     "level": 155,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "2@pump",
+       "name": "Malangdo Culvert",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 4545,
    "name": "Novice Poring Card",
    "kind": "card",
@@ -19591,7 +18796,7 @@
     {
      "name": "Little Poring",
      "level": 1,
-     "chance": 10.0,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -19599,6 +18804,72 @@
        "name": "Memory Rift: Prontera Field 8",
        "act": 1,
        "power": 231
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4590,
+   "name": "Bangungot Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Bangungot",
+     "level": 115,
+     "chance": 0.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "1@ma_h",
+       "name": "Bangungot Hospital",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4592,
+   "name": "Buwaya Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Buwaya",
+     "level": 151,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "1@ma_c",
+       "name": "Buwaya Cave",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4601,
+   "name": "Amdarais Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Amdarais",
+     "level": 150,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "2@gl_k",
+       "name": "Old Glast Heim",
+       "act": null,
+       "power": null
       }
      ],
      "total": 1
@@ -20275,6 +19546,50 @@
    ]
   },
   {
+   "id": 27321,
+   "name": "Despair God Morocc Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Despair God Morroc",
+     "level": 175,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "1@eom",
+       "name": "the Temple of the Demon God",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27327,
+   "name": "Grim Reaper Ankou Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Reaper Yanku",
+     "level": 159,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "1@dth3",
+       "name": "the Isle of Bios",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 27354,
    "name": "Polluted Raydric Card",
    "kind": "card",
@@ -20488,6 +19803,50 @@
        "name": "Memory Rift: Glast Heim Abyss",
        "act": 5,
        "power": 5031
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 31023,
+   "name": "Celine Kimi Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Celine Kimi",
+     "level": 160,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "1@xm_d",
+       "name": "the Horror Toy Factory",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 31026,
+   "name": "Stephane Jack Earnest Wolf Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Stefan.J.E.Wolf",
+     "level": 170,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "1@sthd",
+       "name": "the Sky Fortress",
+       "act": null,
+       "power": null
       }
      ],
      "total": 1
@@ -66525,21 +65884,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Broadwater",
-     "level": 231,
-     "chance": 0.2,
-     "boss": false,
-     "places": [
-      {
-       "map": "a6_back",
-       "name": "The Backwater",
-       "act": 6,
-       "power": 8463
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Rill",
      "level": 227,
      "chance": 0.1,
@@ -66568,18 +65912,11 @@
       }
      ],
      "total": 1
-    }
-   ]
-  },
-  {
-   "id": 63441,
-   "name": "Torch Card",
-   "kind": "card",
-   "monsters": [
+    },
     {
-     "name": "Wildfire",
+     "name": "Broadwater",
      "level": 231,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -66590,7 +65927,14 @@
       }
      ],
      "total": 1
-    },
+    }
+   ]
+  },
+  {
+   "id": 63441,
+   "name": "Torch Card",
+   "kind": "card",
+   "monsters": [
     {
      "name": "Taper",
      "level": 227,
@@ -66620,18 +65964,11 @@
       }
      ],
      "total": 1
-    }
-   ]
-  },
-  {
-   "id": 63442,
-   "name": "Gust Card",
-   "kind": "card",
-   "monsters": [
+    },
     {
-     "name": "Headwind",
+     "name": "Wildfire",
      "level": 231,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -66642,7 +65979,14 @@
       }
      ],
      "total": 1
-    },
+    }
+   ]
+  },
+  {
+   "id": 63442,
+   "name": "Gust Card",
+   "kind": "card",
+   "monsters": [
     {
      "name": "Puff",
      "level": 227,
@@ -66672,18 +66016,11 @@
       }
      ],
      "total": 1
-    }
-   ]
-  },
-  {
-   "id": 63443,
-   "name": "Boulder Card",
-   "kind": "card",
-   "monsters": [
+    },
     {
-     "name": "Hillside",
+     "name": "Headwind",
      "level": 231,
-     "chance": 0.2,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -66694,7 +66031,14 @@
       }
      ],
      "total": 1
-    },
+    }
+   ]
+  },
+  {
+   "id": 63443,
+   "name": "Boulder Card",
+   "kind": "card",
+   "monsters": [
     {
      "name": "Pebble",
      "level": 227,
@@ -66713,6 +66057,21 @@
     {
      "name": "Boulder",
      "level": 229,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_back",
+       "name": "The Backwater",
+       "act": 6,
+       "power": 8463
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Hillside",
+     "level": 231,
      "chance": 0.1,
      "boss": false,
      "places": [
@@ -66985,6 +66344,1288 @@
        "name": "The Long Desk",
        "act": 6,
        "power": 8544
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63463,
+   "name": "Poring Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Poring Ringleader",
+     "level": 1,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift",
+       "name": "Memory Rift: Prontera Field 8",
+       "act": 1,
+       "power": 231
+      },
+      {
+       "map": "a1_rift088",
+       "name": "Memory Rift: Lighthalzen Field 1",
+       "act": 1,
+       "power": 1438
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "id": 63464,
+   "name": "Drops Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Drops Ringleader",
+     "level": 2,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift008",
+       "name": "Memory Rift: Sograt Desert F7",
+       "act": 1,
+       "power": 318
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63465,
+   "name": "Lunatic Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Lunatic Ringleader",
+     "level": 3,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift010",
+       "name": "Memory Rift: Prontera Field 1",
+       "act": 1,
+       "power": 231
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63466,
+   "name": "Fabre Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Fabre Ringleader",
+     "level": 6,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift003",
+       "name": "Memory Rift: Payon Forest F3",
+       "act": 1,
+       "power": 268
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63467,
+   "name": "Willow Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Willow Ringleader",
+     "level": 8,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift034",
+       "name": "Memory Rift: Payon Forest F1",
+       "act": 1,
+       "power": 268
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63468,
+   "name": "Roda Frog Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Roda Frog Ringleader",
+     "level": 13,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift012",
+       "name": "Memory Rift: Prontera Field 0",
+       "act": 1,
+       "power": 347
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63469,
+   "name": "Baby Desert Wolf Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Baby Desert Wolf Ringlea",
+     "level": 14,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift075",
+       "name": "Memory Rift: Audumra Grass Land",
+       "act": 2,
+       "power": 1662
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63470,
+   "name": "Wormtail Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Wormtail Ringleader",
+     "level": 17,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift035",
+       "name": "Memory Rift: Payon Forest F6",
+       "act": 1,
+       "power": 369
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63471,
+   "name": "Boa Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Boa Ringleader",
+     "level": 18,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift066",
+       "name": "Memory Rift: Payon Forest F2",
+       "act": 1,
+       "power": 369
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63472,
+   "name": "Thief Bug Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Thief Bug Ringleader",
+     "level": 21,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift036",
+       "name": "Memory Rift: Prontera Culvert F3",
+       "act": 1,
+       "power": 481
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63473,
+   "name": "Tarou Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Tarou Ringleader",
+     "level": 22,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift031",
+       "name": "Memory Rift: Mjolnir Dead Pit F1",
+       "act": 1,
+       "power": 674
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63474,
+   "name": "Muka Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Muka Ringleader",
+     "level": 23,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift011",
+       "name": "Memory Rift: Sograt Desert F1",
+       "act": 1,
+       "power": 492
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63475,
+   "name": "Bigfoot Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Bigfoot Ringleader",
+     "level": 29,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift060",
+       "name": "Memory Rift: Payon Forest F7",
+       "act": 1,
+       "power": 576
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63476,
+   "name": "Poporing Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Poporing Ringleader",
+     "level": 30,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift119",
+       "name": "Memory Rift: Labyrinth Forest F3",
+       "act": 1,
+       "power": 1294
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63477,
+   "name": "Soldier Skeleton Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Soldier Skeleton Ringlea",
+     "level": 34,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift092",
+       "name": "Memory Rift: Payon Cave F3",
+       "act": 1,
+       "power": 788
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63478,
+   "name": "Cookie Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Cookie Ringleader",
+     "level": 35,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift073",
+       "name": "Memory Rift: Toy Factory Warehouse",
+       "act": 1,
+       "power": 746
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63479,
+   "name": "Sea Otter Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Sea Otter Ringleader",
+     "level": 48,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift116",
+       "name": "Memory Rift: Kokomo Beach",
+       "act": 1,
+       "power": 892
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63480,
+   "name": "Savage Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Savage Ringleader",
+     "level": 59,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift043",
+       "name": "Memory Rift: Mt.Mjolnir South Area",
+       "act": 1,
+       "power": 986
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63481,
+   "name": "Dumpling Child Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Dumpling Child Ringleade",
+     "level": 60,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift104",
+       "name": "Memory Rift: Gonryun Field",
+       "act": 1,
+       "power": 1225
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63482,
+   "name": "Leaf Cat Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Leaf Cat Ringleader",
+     "level": 64,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift009",
+       "name": "Memory Rift: Ancient Shrine Maze",
+       "act": 2,
+       "power": 904
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63483,
+   "name": "Side Winder Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Side Winder Ringleader",
+     "level": 70,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift123",
+       "name": "Memory Rift: Mt.Mjolnir North Area",
+       "act": 1,
+       "power": 1096
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63484,
+   "name": "Grand Peco Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Grand Peco Ringleader",
+     "level": 75,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift022",
+       "name": "Memory Rift: Kiel Hyre's Academy",
+       "act": 2,
+       "power": 1222
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63485,
+   "name": "Goat Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Goat Ringleader",
+     "level": 80,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift046",
+       "name": "Memory Rift: El Mes Gorge (Valley of Abyss)",
+       "act": 2,
+       "power": 1440
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63486,
+   "name": "Metaling Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Metaling Ringleader",
+     "level": 81,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift062",
+       "name": "Memory Rift: Einbroch Field 7",
+       "act": 1,
+       "power": 1539
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63487,
+   "name": "Clock Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Clock Ringleader",
+     "level": 81,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift014",
+       "name": "Memory Rift: Clock Tower F4",
+       "act": 3,
+       "power": 1543
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63488,
+   "name": "Harpy Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Harpy Ringleader",
+     "level": 83,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift006",
+       "name": "Memory Rift: El Mes Plateau",
+       "act": 1,
+       "power": 1440
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63489,
+   "name": "Penomena Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Penomena Ringleader",
+     "level": 85,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift000",
+       "name": "Memory Rift: Sunken Ship B2",
+       "act": 2,
+       "power": 745
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63490,
+   "name": "Miyabi Doll Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Miyabi Doll Ringleader",
+     "level": 85,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift008",
+       "name": "Memory Rift: Tatami Maze",
+       "act": 2,
+       "power": 1113
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63491,
+   "name": "Venomous Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Venomous Ringleader",
+     "level": 87,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift001",
+       "name": "Memory Rift: Einbroch Field 4",
+       "act": 2,
+       "power": 1494
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63492,
+   "name": "Yao Jun Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Yao Jun Ringleader",
+     "level": 87,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift045",
+       "name": "Memory Rift: Inside the Royal Tomb",
+       "act": 2,
+       "power": 1172
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63493,
+   "name": "Marionette Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Marionette Ringleader",
+     "level": 90,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift050",
+       "name": "Memory Rift: Inside Glastheim",
+       "act": 2,
+       "power": 1432
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63494,
+   "name": "Novus Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Novus Ringleader",
+     "level": 90,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift068",
+       "name": "Memory Rift: Hugel Field 1",
+       "act": 2,
+       "power": 2235
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63495,
+   "name": "Breeze Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Breeze Ringleader",
+     "level": 92,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift020",
+       "name": "Memory Rift: Odin Shrine F1",
+       "act": 2,
+       "power": 2653
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63496,
+   "name": "Owl Duke Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Owl Duke Ringleader",
+     "level": 92,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift029",
+       "name": "Memory Rift: Thanatos Tower Upper Level",
+       "act": 3,
+       "power": 2164
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63497,
+   "name": "Ungoliant Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Ungoliant Ringleader",
+     "level": 94,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift067",
+       "name": "Memory Rift: Einbroch Field 2",
+       "act": 2,
+       "power": 2972
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63498,
+   "name": "Freezer Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Freezer Ringleader",
+     "level": 94,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift038",
+       "name": "Memory Rift: Turtle Village",
+       "act": 3,
+       "power": 1608
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63499,
+   "name": "Stapo Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Stapo Ringleader",
+     "level": 95,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift120",
+       "name": "Memory Rift: Veins Field 7",
+       "act": 1,
+       "power": 2183
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63500,
+   "name": "Gargoyle Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Gargoyle Ringleader",
+     "level": 100,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift111",
+       "name": "Memory Rift: Glastheim",
+       "act": 1,
+       "power": 1718
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63501,
+   "name": "Assaulter Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Assaulter Ringleader",
+     "level": 100,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift039",
+       "name": "Memory Rift: Turtle Palace",
+       "act": 3,
+       "power": 1608
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63502,
+   "name": "Pinguicula Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Pinguicula Ringleader",
+     "level": 105,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift018",
+       "name": "Memory Rift: Splendide Field 2",
+       "act": 4,
+       "power": 2431
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63503,
+   "name": "Arclouze Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Arclouze Ringleader",
+     "level": 107,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift023",
+       "name": "Memory Rift: Clock Tower B1",
+       "act": 2,
+       "power": 1819
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63504,
+   "name": "Ancient Mimic Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Ancient Mimic Ringleader",
+     "level": 112,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift005",
+       "name": "Memory Rift: Thanatos Tower Lower Level - Museum",
+       "act": 3,
+       "power": 2384
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63505,
+   "name": "Aliza Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Aliza Ringleader",
+     "level": 112,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift028",
+       "name": "Memory Rift: Robot Factory F1",
+       "act": 3,
+       "power": 1636
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63506,
+   "name": "Death Word Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Death Word Ringleader",
+     "level": 114,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift019",
+       "name": "Memory Rift: Thanatos Tower Lower Level - Abandoned Place",
+       "act": 3,
+       "power": 2029
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63507,
+   "name": "Plasma Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Plasma Ringleader",
+     "level": 119,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift061",
+       "name": "Memory Rift: Odin Shrine F3",
+       "act": 2,
+       "power": 2875
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63508,
+   "name": "Zombie Master Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Zombie Master Ringleader",
+     "level": 119,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift034",
+       "name": "Memory Rift: Britoniah Guild Dungeon",
+       "act": 3,
+       "power": 2063
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63509,
+   "name": "Giant Hornet Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Giant Hornet Ringleader",
+     "level": 120,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift006",
+       "name": "Memory Rift: Luina Guild Dungeon",
+       "act": 3,
+       "power": 1798
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63510,
+   "name": "Remover Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Remover Ringleader",
+     "level": 121,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift027",
+       "name": "Memory Rift: Somatology Laboratory F1",
+       "act": 2,
+       "power": 3321
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63511,
+   "name": "Hodremlin Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Hodremlin Ringleader",
+     "level": 122,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift023",
+       "name": "Memory Rift: Freya's Sacred Precinct F3",
+       "act": 3,
+       "power": 2652
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63512,
+   "name": "Isilla Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Isilla Ringleader",
+     "level": 124,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift011",
+       "name": "Memory Rift: Freya's Sacred Precinct F2",
+       "act": 3,
+       "power": 2756
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63513,
+   "name": "Knocker Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Knocker Ringleader",
+     "level": 126,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift071",
+       "name": "Memory Rift: Thor Volcano Dungeon",
+       "act": 2,
+       "power": 2702
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63514,
+   "name": "Echio Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Echio Ringleader",
+     "level": 126,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift035",
+       "name": "Memory Rift: Freya's Sacred Precinct F4",
+       "act": 3,
+       "power": 2853
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63515,
+   "name": "Dame of Sentinel Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Dame of Sentinel Ringlea",
+     "level": 127,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift011",
+       "name": "Memory Rift: Thanatos Tower Upper Level - Room of Hatred",
+       "act": 4,
+       "power": 3531
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63516,
+   "name": "Acidus Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Acidus Ringleader",
+     "level": 130,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift033",
+       "name": "Memory Rift: Abyss Lakes Underground Cave F2",
+       "act": 3,
+       "power": 3003
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63517,
+   "name": "Dolomedes Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Dolomedes Ringleader",
+     "level": 132,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_04",
+       "name": "Memory Rift: Outskirts of Kamidal Mountain F2",
+       "act": 3,
+       "power": 3783
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63518,
+   "name": "Laurell Weinder Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Laurell Weinder Ringlead",
+     "level": 133,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift016",
+       "name": "Memory Rift: Somatology Laboratory F2",
+       "act": 3,
+       "power": 3926
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63519,
+   "name": "Necromancer Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Necromancer Ringleader",
+     "level": 133,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift015",
+       "name": "Memory Rift: Cursed Abbey Dungeon F3",
+       "act": 4,
+       "power": 2955
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63520,
+   "name": "Miming Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Miming Ringleader",
+     "level": 140,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_05",
+       "name": "Memory Rift: Bifrost Bridge",
+       "act": 3,
+       "power": 3032
       }
      ],
      "total": 1
@@ -72015,6 +72656,28 @@
    ]
   },
   {
+   "id": 300100,
+   "name": "Gran Papilia Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Gran Papilia",
+     "level": 195,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "1@ghg",
+       "name": "the Water Garden",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 300101,
    "name": "Broken Cleaner Card",
    "kind": "card",
@@ -72651,6 +73314,28 @@
        "name": "Memory Rift: Gray Wolf Forest 2",
        "act": 5,
        "power": 5928
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300228,
+   "name": "Twisted God Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Twisted God Freyja",
+     "level": 197,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "1@advs",
+       "name": "the Villa of Deception",
+       "act": null,
+       "power": null
       }
      ],
      "total": 1

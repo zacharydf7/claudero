@@ -5,6 +5,7 @@
 // bestiary's area rewards, which need 10 kills of each of an area's rares and bosses.
 
 import { loadCrafting } from "../crafting.ts";
+import { bestiaryTier, loadJournal } from "../journal.ts";
 import { LOCKER_MARKS } from "../lockers.ts";
 import { BANDS, type Band, type Benchmark, RARE_DELAY_MS, readJson } from "./benchmark.ts";
 import type { Game } from "./game.ts";
@@ -100,6 +101,8 @@ export function marksIncome(game: Game, benchmarks: Benchmark[]): MarksRow[] {
   const pays = new Map((broker.Shards as number[]).map((shard, i) =>
     [shard, (broker.Marks as number[])[i] / (broker.Count as number[])[i]]));
   const crafting = loadCrafting();
+  const journal = loadJournal().bestiary;
+  const listed = new Map(journal.monsters.map((monster) => [monster.id, monster]));
   const dustPays = Math.max(...crafting.dustPrices.map(([shard, dust]) => (pays.get(shard) ?? 0) / dust));
   const materials = materialRows(game, benchmarks);
   return BANDS.map((band) => {
@@ -118,8 +121,9 @@ export function marksIncome(game: Game, benchmarks: Benchmark[]): MarksRow[] {
     }, 0);
 
     const found = bestiary.foundMarks.reduce((sum, marks) => sum + marks, 0) / bestiary.foundAt.at(-1)!;
-    const mastery = each((count) => found + bestiary.tiers.reduce((sum, need, i) =>
-      sum + (count >= need ? bestiary.marks[i + 1] : 0), 0));
+    const mastery = each((count, mob) => found + bestiary.marks
+      .slice(1, bestiaryTier(journal, listed.get(mob) ?? { kind: "normal" }, count).tier + 1)
+      .reduce((sum, marks) => sum + marks, 0));
 
     // Each card's expected copies, and the chance of having at least one.
     const copies = new Map<number, number>();

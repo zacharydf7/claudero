@@ -70,9 +70,17 @@ map. Talk to the Bestiary Keeper in any act's camp, or type `@bestiary` from any
   with each tier: +20% to +50% to its drops, +2% to +5% damage to it, -2% to -5% damage from it and +3% to +10% EXP
   from it. Mastery IV also makes it spawn as an elite 50% more often while you're on its map.
 
-Bosses and rare spawns need fewer kills for the same tiers: 1, 3, 10, 25, 50 and 100. Event bosses, such as the Blizzard
-Knight and Krampus in the [Christmas event](/guide/christmas), only visit for a few weeks and need fewer still: 1, 2,
-5, 10, 15 and 25.
+Those counts are for monsters that make up at least 10% of a map's spawns. Scarcer ones need fewer kills, depending on
+their share of the spawns on the map where they're most common:
+
+- **From 5% up to 10%:** 1, 15, 50, 125, 250 and 500.
+- **From 2.5% up to 5%:** 1, 10, 25, 60, 125 and 250.
+- **Under 2.5%,** such as Ringleaders, and all bosses and rare spawns: 1, 3, 10, 25, 50 and 100.
+
+A map with fewer than 120 monsters counts as having 120.
+
+Event bosses, such as the Blizzard Knight and Krampus in the [Christmas event](/guide/christmas), only visit for a few
+weeks and need fewer still: 1, 2, 5, 10, 15 and 25.
 
 The bestiary pays Marks as it fills:
 

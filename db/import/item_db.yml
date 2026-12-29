@@ -11735,6 +11735,891 @@ Body:
     Script: |
       bonus2 bSubClass,Class_All,4+getrefine()/4;
       bonus bMaxHPrate,6;
+  # The cards of the Ringleaders in the Memory Rifts (mob_db.yml, #329): what their kind's card does, about half as much
+  # again, and often something more
+  - Id: 63463
+    AegisName: Poring_Leader_Card
+    Name: Poring Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLuk,9;
+      bonus bFlee2,9;
+      bonus bAddItemHealRate,10;
+      bonus bAddItemSPHealRate,10;
+  - Id: 63464
+    AegisName: Drops_Leader_Card
+    Name: Drops Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,6;
+      bonus bHit,18;
+      bonus bLongAtkRate,3;
+  - Id: 63465
+    AegisName: Lunatic_Leader_Card
+    Name: Lunatic Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLuk,6;
+      bonus bCritical,9;
+      bonus bFlee2,5;
+      bonus bCritAtkRate,5;
+  - Id: 63466
+    AegisName: Fabre_Leader_Card
+    Name: Fabre Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,6;
+      bonus bMaxHP,600;
+      bonus bDef,5;
+  - Id: 63467
+    AegisName: Wilow_Leader_Card
+    Name: Willow Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxSP,300;
+      bonus bSPrecovRate,50;
+      bonus bInt,3;
+  - Id: 63468
+    AegisName: Roda_Frog_Leader_Card
+    Name: Roda Frog Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHP,1500;
+      bonus bMaxSP,225;
+      bonus bAgi,3;
+  - Id: 63469
+    AegisName: Desert_Wolf_Babe_Leader_Card
+    Name: Baby Desert Wolf Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,8;
+      bonus bMatkRate,12;
+  - Id: 63470
+    AegisName: Worm_Tail_Leader_Card
+    Name: Wormtail Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,8;
+      bonus bHit,15;
+      bonus bLongAtkRate,5;
+  - Id: 63471
+    AegisName: Snake_Leader_Card
+    Name: Boa Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,25;
+      bonus2 bAddEff,Eff_Poison,2500;
+      bonus3 bAutoSpell,"TF_POISON",10,150;
+  - Id: 63472
+    AegisName: Thief_Bug_Leader_Card
+    Name: Thief Bug Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,9;
+      bonus bFlee,18;
+      bonus bAspdRate,3;
+  - Id: 63473
+    AegisName: Tarou_Leader_Card
+    Name: Tarou Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,8;
+      bonus bBaseAtk,20;
+      bonus bMaxHP,500;
+  - Id: 63474
+    AegisName: Muka_Leader_Card
+    Name: Muka Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bHPrecovRate,75;
+      bonus bMaxHP,600;
+      bonus bVit,4;
+  - Id: 63475
+    AegisName: BigFoot_Leader_Card
+    Name: Bigfoot Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Insect,45;
+      bonus bMaxHP,1000;
+      bonus bStr,4;
+  - Id: 63476
+    AegisName: Poporing_Leader_Card
+    Name: Poporing Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      skill "TF_DETOXIFY",1;
+      bonus2 bResEff,Eff_Poison,10000;
+      bonus2 bSubEle,Ele_Poison,40;
+      bonus bLuk,5;
+  - Id: 63477
+    AegisName: Soldier_Skeleton_Leader_Card
+    Name: Soldier Skeleton Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bCritical,30;
+      bonus bCritAtkRate,30;
+  - Id: 63478
+    AegisName: Cookie_Leader_Card
+    Name: Cookie Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLuk,8;
+      bonus2 bSkillAtk,"AL_HOLYLIGHT",45;
+      bonus bMaxSPrate,5;
+  - Id: 63479
+    AegisName: See_Otter_Leader_Card
+    Name: Sea Otter Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,5;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bAddItemHealRate,20;
+      bonus bAddItemSPHealRate,20;
+  - Id: 63480
+    AegisName: Savage_Leader_Card
+    Name: Savage Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,10;
+      bonus bMaxHPrate,8;
+      bonus bStr,4;
+  - Id: 63481
+    AegisName: Rice_Cake_Boy_Leader_Card
+    Name: Dumpling Child Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAddItemHealRate,40;
+      bonus bAddItemSPHealRate,40;
+      bonus bVit,4;
+  - Id: 63482
+    AegisName: Leaf_Cat_Leader_Card
+    Name: Leaf Cat Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Water,30;
+      bonus bAgi,5;
+      bonus bFlee,10;
+  - Id: 63483
+    AegisName: Side_Winder_Leader_Card
+    Name: Side Winder Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDoubleRate,15;
+      bonus bBaseAtk,20;
+      bonus bAspdRate,3;
+  - Id: 63484
+    AegisName: Grand_Peco_Leader_Card
+    Name: Grand Peco Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus4 bAutoSpellWhenHit,"PR_GLORIA",5,150,0;
+      bonus bLuk,6;
+      bonus bMaxHPrate,5;
+  - Id: 63485
+    AegisName: Goat_Leader_Card
+    Name: Goat Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,8;
+      bonus bMdef,9;
+      bonus bMaxHPrate,5;
+  - Id: 63486
+    AegisName: Metaling_Leader_Card
+    Name: Metaling Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,25;
+      bonus3 bAutoSpell,"RG_STRIPARMOR",5,150;
+  - Id: 63487
+    AegisName: Clock_Leader_Card
+    Name: Clock Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus4 bAutoSpellWhenHit,"CR_AUTOGUARD",10,150,0;
+      bonus bMaxHPrate,8;
+      bonus bDef,5;
+  - Id: 63488
+    AegisName: Harpy_Leader_Card
+    Name: Harpy Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Neutral,30;
+      bonus bFlee,22;
+  - Id: 63489
+    AegisName: Penomena_Leader_Card
+    Name: Penomena Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Formless,45;
+      bonus bMaxHP,800;
+  - Id: 63490
+    AegisName: Miyabi_Ningyo_Leader_Card
+    Name: Miyabi Doll Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxSPrate,22;
+      bonus2 bSkillAtk,"MG_FROSTDIVER",40;
+      bonus bCastrate,-8;
+  - Id: 63491
+    AegisName: Venomous_Leader_Card
+    Name: Venomous Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddEffWhenHit,Eff_Poison,3000;
+      bonus2 bResEff,Eff_Poison,10000;
+      bonus bMaxHPrate,5;
+  - Id: 63492
+    AegisName: Hyegun_Leader_Card
+    Name: Yao Jun Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFlee,38;
+      bonus bCritical,10;
+  - Id: 63493
+    AegisName: Marionette_Leader_Card
+    Name: Marionette Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,60;
+      bonus bFlee,22;
+  - Id: 63494
+    AegisName: Novus_Leader_Card
+    Name: Novus Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,15;
+      bonus2 bSubEle,Ele_Fire,22;
+      bonus2 bSubRace,RC_Dragon,22;
+  - Id: 63495
+    AegisName: Breeze_Leader_Card
+    Name: Breeze Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,40;
+      bonus2 bAddEff,Eff_Bleeding,2200;
+  - Id: 63496
+    AegisName: Owl_Duke_Leader_Card
+    Name: Owl Duke Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus4 bAutoSpell,"PR_IMPOSITIO",5,80,0;
+      bonus bStr,6;
+  - Id: 63497
+    AegisName: Ungoliant_Leader_Card
+    Name: Ungoliant Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Bleeding,10000;
+      bonus bHPrecovRate,60;
+      bonus bVit,6;
+      bonus bMaxHPrate,4;
+  - Id: 63498
+    AegisName: Freezer_Leader_Card
+    Name: Freezer Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"SM_BASH",45;
+      bonus bStr,4;
+  - Id: 63499
+    AegisName: Stapo_Leader_Card
+    Name: Stapo Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      skill "TF_PICKSTONE",1;
+      skill "TF_THROWSTONE",1;
+      bonus bVit,5;
+      bonus bMaxHP,1000;
+      bonus bUnbreakableArmor;
+  - Id: 63500
+    AegisName: Gargoyle_Leader_Card
+    Name: Gargoyle Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,6;
+      bonus bAgi,5;
+      bonus bLongAtkRate,5;
+  - Id: 63501
+    AegisName: Assulter_Leader_Card
+    Name: Assaulter Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bCritAtkRate,38;
+      bonus bCritical,14;
+  - Id: 63502
+    AegisName: Pinguicula_Leader_Card
+    Name: Pinguicula Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bMagicAddRace,RC_Insect,20;
+      bonus bMatkRate,5;
+  - Id: 63503
+    AegisName: Arclouse_Leader_Card
+    Name: Arclouze Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,7;
+      bonus bMdef,8;
+      bonus bMaxHPrate,8;
+  - Id: 63504
+    AegisName: Ancient_Mimic_Leader_Card
+    Name: Ancient Mimic Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,readparam(bLuk)/7;
+      bonus bLuk,6;
+  - Id: 63505
+    AegisName: Aliza_Leader_Card
+    Name: Aliza Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus4 bAutoSpellWhenHit,"DC_WINKCHARM",1,150,1;
+      bonus bLuk,6;
+      bonus bMaxHPrate,5;
+  - Id: 63506
+    AegisName: Deathword_Leader_Card
+    Name: Death Word Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSkillAtk,"MG_NAPALMBEAT",38;
+      bonus2 bSkillAtk,"MG_SOULSTRIKE",38;
+      bonus2 bSkillAtk,"HW_NAPALMVULCAN",38;
+  - Id: 63507
+    AegisName: Plasma_Leader_Card
+    Name: Plasma Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMatkRate,8;
+      bonus3 bAutoSpell,"MG_SOULSTRIKE",5,120;
+  - Id: 63508
+    AegisName: Zombie_Master_Leader_Card
+    Name: Zombie Master Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,35;
+      bonus bHPGainValue,150;
+      bonus bLongHPGainValue,150;
+      bonus bMagicHPGainValue,150;
+  - Id: 63509
+    AegisName: Giant_Honet_Leader_Card
+    Name: Giant Hornet Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Wind,30;
+      bonus bAgi,6;
+      bonus bFlee,10;
+  - Id: 63510
+    AegisName: Removal_Leader_Card
+    Name: Remover Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHP,2800;
+      bonus bHPrecovRate,50;
+  - Id: 63511
+    AegisName: Hodremlin_Leader_Card
+    Name: Hodremlin Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubSize,Size_All,20;
+      autobonus2 "{ bonus bFlee2,45; }",50,10000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_WIND; }";
+  - Id: 63512
+    AegisName: Isilla_Leader_Card
+    Name: Isilla Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,6;
+      autobonus "{ bonus bCastrate,-50; bonus bFlee,45; }",150,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
+  - Id: 63513
+    AegisName: Knocker_Leader_Card
+    Name: Knocker Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddRace,RC_Formless,22;
+      bonus bDef,5;
+      bonus bStr,4;
+  - Id: 63514
+    AegisName: Echio_Leader_Card
+    Name: Echio Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,60;
+      bonus bMaxHP,1000;
+  - Id: 63515
+    AegisName: Observation_Leader_Card
+    Name: Dame of Sentinel Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,readparam(bVit)/7;
+      bonus bVit,6;
+  - Id: 63516
+    AegisName: Acidus__Leader_Card
+    Name: Acidus Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxSPrate,18;
+      bonus bSPrecovRate,45;
+      bonus bInt,4;
+  - Id: 63517
+    AegisName: Dolomedes_Leader_Card
+    Name: Dolomedes Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,5;
+      bonus bLongAtkRate,getrefine()/2;
+      if (BaseClass == Job_Archer) {
+        bonus bDex,getrefine()/3;
+      }
+  - Id: 63518
+    AegisName: Rawrel_Leader_Card
+    Name: Laurell Weinder Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSkillAtk,"WZ_FROSTNOVA",38;
+      bonus2 bSkillAtk,"WZ_STORMGUST",38;
+  - Id: 63519
+    AegisName: Necromancer_Leader_Card
+    Name: Necromancer Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,8;
+      bonus2 bIgnoreMdefClassRate,Class_Normal,28;
+      bonus2 bIgnoreMdefClassRate,Class_Boss,28;
+  - Id: 63520
+    AegisName: Miming_Leader_Card
+    Name: Miming Ringleader Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus3 bAutoSpell,"WM_LULLABY_DEEPSLEEP",1,60;
+      bonus bBaseAtk,25;
+      bonus bMatk,25;
   # The Long Desk's cards (mob_db.yml, long_desk.txt)
   - Id: 63451
     AegisName: Elevenses_Card
@@ -25273,9 +26158,18 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
       Mage: true
+      Merchant: true
+      Rogue: true
       Sage: true
       SuperNovice: true
+      Swordman: true
+      Thief: true
       Wizard: true
     Locations:
       Both_Accessory: true
@@ -33788,7 +34682,16 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
       SuperNovice: true
+      Swordman: true
+      Thief: true
       Wizard: true
     Locations:
       Both_Accessory: true
@@ -60757,9 +61660,18 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
       Mage: true
+      Merchant: true
+      Rogue: true
       Sage: true
       SuperNovice: true
+      Swordman: true
+      Thief: true
       Wizard: true
     Slots: 1
     Locations:
@@ -60785,9 +61697,18 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
       Mage: true
+      Merchant: true
+      Rogue: true
       Sage: true
       SuperNovice: true
+      Swordman: true
+      Thief: true
       Wizard: true
     Slots: 2
     Locations:
@@ -79609,7 +80530,16 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
       SuperNovice: true
+      Swordman: true
+      Thief: true
       Wizard: true
     Slots: 1
     Locations:
@@ -79637,7 +80567,16 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
       SuperNovice: true
+      Swordman: true
+      Thief: true
       Wizard: true
     Slots: 2
     Locations:
@@ -117700,6 +118639,1005 @@ Body:
       bonus bSpeedAddRate,18;
       bonus2 bAddClass,Class_Boss,7;
       bonus2 bMagicAddClass,Class_Boss,7;
+  - Id: 73463
+    AegisName: Foil_Poring_Leader_Card
+    Name: Foil Poring Ringleader Card
+    Original: Poring_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLuk,10;
+      bonus bFlee2,10;
+      bonus bAddItemHealRate,12;
+      bonus bAddItemSPHealRate,12;
+  - Id: 73464
+    AegisName: Foil_Drops_Leader_Card
+    Name: Foil Drops Ringleader Card
+    Original: Drops_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,7;
+      bonus bHit,21;
+      bonus bLongAtkRate,4;
+  - Id: 73465
+    AegisName: Foil_Lunatic_Leader_Card
+    Name: Foil Lunatic Ringleader Card
+    Original: Lunatic_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLuk,7;
+      bonus bCritical,10;
+      bonus bFlee2,6;
+      bonus bCritAtkRate,6;
+  - Id: 73466
+    AegisName: Foil_Fabre_Leader_Card
+    Name: Foil Fabre Ringleader Card
+    Original: Fabre_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,7;
+      bonus bMaxHP,720;
+      bonus bDef,6;
+  - Id: 73467
+    AegisName: Foil_Wilow_Leader_Card
+    Name: Foil Willow Ringleader Card
+    Original: Wilow_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxSP,360;
+      bonus bSPrecovRate,60;
+      bonus bInt,4;
+  - Id: 73468
+    AegisName: Foil_Roda_Frog_Leader_Card
+    Name: Foil Roda Frog Ringleader Card
+    Original: Roda_Frog_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHP,1800;
+      bonus bMaxSP,270;
+      bonus bAgi,4;
+  - Id: 73469
+    AegisName: Foil_Desert_Wolf_Babe_Leader_Card
+    Name: Foil Baby Desert Wolf Ringleader Card
+    Original: Desert_Wolf_Babe_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,9;
+      bonus bMatkRate,14;
+  - Id: 73470
+    AegisName: Foil_Worm_Tail_Leader_Card
+    Name: Foil Wormtail Ringleader Card
+    Original: Worm_Tail_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,9;
+      bonus bHit,18;
+      bonus bLongAtkRate,6;
+  - Id: 73471
+    AegisName: Foil_Snake_Leader_Card
+    Name: Foil Boa Ringleader Card
+    Original: Snake_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,30;
+      bonus2 bAddEff,Eff_Poison,3000;
+      bonus3 bAutoSpell,"TF_POISON",10,180;
+  - Id: 73472
+    AegisName: Foil_Thief_Bug_Leader_Card
+    Name: Foil Thief Bug Ringleader Card
+    Original: Thief_Bug_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,10;
+      bonus bFlee,21;
+      bonus bAspdRate,4;
+  - Id: 73473
+    AegisName: Foil_Tarou_Leader_Card
+    Name: Foil Tarou Ringleader Card
+    Original: Tarou_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,9;
+      bonus bBaseAtk,24;
+      bonus bMaxHP,600;
+  - Id: 73474
+    AegisName: Foil_Muka_Leader_Card
+    Name: Foil Muka Ringleader Card
+    Original: Muka_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bHPrecovRate,90;
+      bonus bMaxHP,720;
+      bonus bVit,5;
+  - Id: 73475
+    AegisName: Foil_BigFoot_Leader_Card
+    Name: Foil Bigfoot Ringleader Card
+    Original: BigFoot_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Insect,54;
+      bonus bMaxHP,1200;
+      bonus bStr,5;
+  - Id: 73476
+    AegisName: Foil_Poporing_Leader_Card
+    Name: Foil Poporing Ringleader Card
+    Original: Poporing_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      skill "TF_DETOXIFY",1;
+      bonus2 bResEff,Eff_Poison,10000;
+      bonus2 bSubEle,Ele_Poison,48;
+      bonus bLuk,6;
+  - Id: 73477
+    AegisName: Foil_Soldier_Skeleton_Leader_Card
+    Name: Foil Soldier Skeleton Ringleader Card
+    Original: Soldier_Skeleton_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bCritical,36;
+      bonus bCritAtkRate,36;
+  - Id: 73478
+    AegisName: Foil_Cookie_Leader_Card
+    Name: Foil Cookie Ringleader Card
+    Original: Cookie_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLuk,9;
+      bonus2 bSkillAtk,"AL_HOLYLIGHT",54;
+      bonus bMaxSPrate,6;
+  - Id: 73479
+    AegisName: Foil_See_Otter_Leader_Card
+    Name: Foil Sea Otter Ringleader Card
+    Original: See_Otter_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,6;
+      bonus2 bSubEle,Ele_Water,18;
+      bonus bAddItemHealRate,24;
+      bonus bAddItemSPHealRate,24;
+  - Id: 73480
+    AegisName: Foil_Savage_Leader_Card
+    Name: Foil Savage Ringleader Card
+    Original: Savage_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,12;
+      bonus bMaxHPrate,9;
+      bonus bStr,5;
+  - Id: 73481
+    AegisName: Foil_Rice_Cake_Boy_Leader_Card
+    Name: Foil Dumpling Child Ringleader Card
+    Original: Rice_Cake_Boy_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAddItemHealRate,48;
+      bonus bAddItemSPHealRate,48;
+      bonus bVit,5;
+  - Id: 73482
+    AegisName: Foil_Leaf_Cat_Leader_Card
+    Name: Foil Leaf Cat Ringleader Card
+    Original: Leaf_Cat_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,36;
+      bonus bAgi,6;
+      bonus bFlee,12;
+  - Id: 73483
+    AegisName: Foil_Side_Winder_Leader_Card
+    Name: Foil Side Winder Ringleader Card
+    Original: Side_Winder_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDoubleRate,18;
+      bonus bBaseAtk,24;
+      bonus bAspdRate,4;
+  - Id: 73484
+    AegisName: Foil_Grand_Peco_Leader_Card
+    Name: Foil Grand Peco Ringleader Card
+    Original: Grand_Peco_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus4 bAutoSpellWhenHit,"PR_GLORIA",5,180,0;
+      bonus bLuk,7;
+      bonus bMaxHPrate,6;
+  - Id: 73485
+    AegisName: Foil_Goat_Leader_Card
+    Name: Foil Goat Ringleader Card
+    Original: Goat_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,9;
+      bonus bMdef,10;
+      bonus bMaxHPrate,6;
+  - Id: 73486
+    AegisName: Foil_Metaling_Leader_Card
+    Name: Foil Metaling Ringleader Card
+    Original: Metaling_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,30;
+      bonus3 bAutoSpell,"RG_STRIPARMOR",5,180;
+  - Id: 73487
+    AegisName: Foil_Clock_Leader_Card
+    Name: Foil Clock Ringleader Card
+    Original: Clock_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus4 bAutoSpellWhenHit,"CR_AUTOGUARD",10,180,0;
+      bonus bMaxHPrate,9;
+      bonus bDef,6;
+  - Id: 73488
+    AegisName: Foil_Harpy_Leader_Card
+    Name: Foil Harpy Ringleader Card
+    Original: Harpy_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Neutral,36;
+      bonus bFlee,26;
+  - Id: 73489
+    AegisName: Foil_Penomena_Leader_Card
+    Name: Foil Penomena Ringleader Card
+    Original: Penomena_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Formless,54;
+      bonus bMaxHP,960;
+  - Id: 73490
+    AegisName: Foil_Miyabi_Ningyo_Leader_Card
+    Name: Foil Miyabi Doll Ringleader Card
+    Original: Miyabi_Ningyo_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxSPrate,26;
+      bonus2 bSkillAtk,"MG_FROSTDIVER",48;
+      bonus bCastrate,-9;
+  - Id: 73491
+    AegisName: Foil_Venomous_Leader_Card
+    Name: Foil Venomous Ringleader Card
+    Original: Venomous_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bAddEffWhenHit,Eff_Poison,3600;
+      bonus2 bResEff,Eff_Poison,10000;
+      bonus bMaxHPrate,6;
+  - Id: 73492
+    AegisName: Foil_Hyegun_Leader_Card
+    Name: Foil Yao Jun Ringleader Card
+    Original: Hyegun_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFlee,45;
+      bonus bCritical,12;
+  - Id: 73493
+    AegisName: Foil_Marionette_Leader_Card
+    Name: Foil Marionette Ringleader Card
+    Original: Marionette_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,72;
+      bonus bFlee,26;
+  - Id: 73494
+    AegisName: Foil_Novus_Leader_Card
+    Name: Foil Novus Ringleader Card
+    Original: Novus_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,18;
+      bonus2 bSubEle,Ele_Fire,26;
+      bonus2 bSubRace,RC_Dragon,26;
+  - Id: 73495
+    AegisName: Foil_Breeze_Leader_Card
+    Name: Foil Breeze Ringleader Card
+    Original: Breeze_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,48;
+      bonus2 bAddEff,Eff_Bleeding,2640;
+  - Id: 73496
+    AegisName: Foil_Owl_Duke_Leader_Card
+    Name: Foil Owl Duke Ringleader Card
+    Original: Owl_Duke_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus4 bAutoSpell,"PR_IMPOSITIO",5,96,0;
+      bonus bStr,7;
+  - Id: 73497
+    AegisName: Foil_Ungoliant_Leader_Card
+    Name: Foil Ungoliant Ringleader Card
+    Original: Ungoliant_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bResEff,Eff_Bleeding,10000;
+      bonus bHPrecovRate,72;
+      bonus bVit,7;
+      bonus bMaxHPrate,5;
+  - Id: 73498
+    AegisName: Foil_Freezer_Leader_Card
+    Name: Foil Freezer Ringleader Card
+    Original: Freezer_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHP,1800;
+      bonus2 bSkillAtk,"SM_BASH",54;
+      bonus bStr,5;
+  - Id: 73499
+    AegisName: Foil_Stapo_Leader_Card
+    Name: Foil Stapo Ringleader Card
+    Original: Stapo_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      skill "TF_PICKSTONE",1;
+      skill "TF_THROWSTONE",1;
+      bonus bVit,6;
+      bonus bMaxHP,1200;
+      bonus bUnbreakableArmor;
+  - Id: 73500
+    AegisName: Foil_Gargoyle_Leader_Card
+    Name: Foil Gargoyle Ringleader Card
+    Original: Gargoyle_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,7;
+      bonus bAgi,6;
+      bonus bLongAtkRate,6;
+  - Id: 73501
+    AegisName: Foil_Assulter_Leader_Card
+    Name: Foil Assaulter Ringleader Card
+    Original: Assulter_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bCritAtkRate,45;
+      bonus bCritical,16;
+  - Id: 73502
+    AegisName: Foil_Pinguicula_Leader_Card
+    Name: Foil Pinguicula Ringleader Card
+    Original: Pinguicula_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bMagicAddRace,RC_Insect,24;
+      bonus bMatkRate,6;
+  - Id: 73503
+    AegisName: Foil_Arclouse_Leader_Card
+    Name: Foil Arclouze Ringleader Card
+    Original: Arclouse_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,8;
+      bonus bMdef,9;
+      bonus bMaxHPrate,9;
+  - Id: 73504
+    AegisName: Foil_Ancient_Mimic_Leader_Card
+    Name: Foil Ancient Mimic Ringleader Card
+    Original: Ancient_Mimic_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,readparam(bLuk)/7;
+      bonus bLuk,7;
+  - Id: 73505
+    AegisName: Foil_Aliza_Leader_Card
+    Name: Foil Aliza Ringleader Card
+    Original: Aliza_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus4 bAutoSpellWhenHit,"DC_WINKCHARM",1,180,1;
+      bonus bLuk,7;
+      bonus bMaxHPrate,6;
+  - Id: 73506
+    AegisName: Foil_Deathword_Leader_Card
+    Name: Foil Death Word Ringleader Card
+    Original: Deathword_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSkillAtk,"MG_NAPALMBEAT",45;
+      bonus2 bSkillAtk,"MG_SOULSTRIKE",45;
+      bonus2 bSkillAtk,"HW_NAPALMVULCAN",45;
+  - Id: 73507
+    AegisName: Foil_Plasma_Leader_Card
+    Name: Foil Plasma Ringleader Card
+    Original: Plasma_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMatkRate,9;
+      bonus3 bAutoSpell,"MG_SOULSTRIKE",5,144;
+  - Id: 73508
+    AegisName: Foil_Zombie_Master_Leader_Card
+    Name: Foil Zombie Master Ringleader Card
+    Original: Zombie_Master_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,42;
+      bonus bHPGainValue,180;
+      bonus bLongHPGainValue,180;
+      bonus bMagicHPGainValue,180;
+  - Id: 73509
+    AegisName: Foil_Giant_Honet_Leader_Card
+    Name: Foil Giant Hornet Ringleader Card
+    Original: Giant_Honet_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Wind,36;
+      bonus bAgi,7;
+      bonus bFlee,12;
+  - Id: 73510
+    AegisName: Foil_Removal_Leader_Card
+    Name: Foil Remover Ringleader Card
+    Original: Removal_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHP,3360;
+      bonus bHPrecovRate,60;
+  - Id: 73511
+    AegisName: Foil_Hodremlin_Leader_Card
+    Name: Foil Hodremlin Ringleader Card
+    Original: Hodremlin_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubSize,Size_All,24;
+      autobonus2 "{ bonus bFlee2,54; }",60,10000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_WIND; }";
+  - Id: 73512
+    AegisName: Foil_Isilla_Leader_Card
+    Name: Foil Isilla Ringleader Card
+    Original: Isilla_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,7;
+      autobonus "{ bonus bCastrate,-60; bonus bFlee,54; }",180,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
+  - Id: 73513
+    AegisName: Foil_Knocker_Leader_Card
+    Name: Foil Knocker Ringleader Card
+    Original: Knocker_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_Formless,26;
+      bonus bDef,6;
+      bonus bStr,5;
+  - Id: 73514
+    AegisName: Foil_Echio_Leader_Card
+    Name: Foil Echio Ringleader Card
+    Original: Echio_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,72;
+      bonus bMaxHP,1200;
+  - Id: 73515
+    AegisName: Foil_Observation_Leader_Card
+    Name: Foil Dame of Sentinel Ringleader Card
+    Original: Observation_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,readparam(bVit)/7;
+      bonus bVit,7;
+  - Id: 73516
+    AegisName: Foil_Acidus__Leader_Card
+    Name: Foil Acidus Ringleader Card
+    Original: Acidus__Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxSPrate,21;
+      bonus bSPrecovRate,54;
+      bonus bInt,5;
+  - Id: 73517
+    AegisName: Foil_Dolomedes_Leader_Card
+    Name: Foil Dolomedes Ringleader Card
+    Original: Dolomedes_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,6;
+      bonus bLongAtkRate,getrefine()/2;
+      if (BaseClass == Job_Archer) {
+        bonus bDex,getrefine()/3;
+      }
+  - Id: 73518
+    AegisName: Foil_Rawrel_Leader_Card
+    Name: Foil Laurell Weinder Ringleader Card
+    Original: Rawrel_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSkillAtk,"WZ_FROSTNOVA",45;
+      bonus2 bSkillAtk,"WZ_STORMGUST",45;
+  - Id: 73519
+    AegisName: Foil_Necromancer_Leader_Card
+    Name: Foil Necromancer Ringleader Card
+    Original: Necromancer_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,9;
+      bonus2 bIgnoreMdefClassRate,Class_Normal,33;
+      bonus2 bIgnoreMdefClassRate,Class_Boss,33;
+  - Id: 73520
+    AegisName: Foil_Miming_Leader_Card
+    Name: Foil Miming Ringleader Card
+    Original: Miming_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus3 bAutoSpell,"WM_LULLABY_DEEPSLEEP",1,72;
+      bonus bBaseAtk,30;
+      bonus bMatk,30;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -124414,21 +126352,6 @@ Body:
     Script: |
       bonus bMaxHP,700;
       bonus bMaxSP,140;
-  - Id: 84237
-    AegisName: Elite_Owl_Duke_Card
-    Name: Elite Owl Duke Card
-    Original: Owl_Duke_Card
-    Type: Card
-    Buy: 20
-    Weight: 10
-    Locations:
-      Both_Accessory: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus4 bAutoSpell,"PR_IMPOSITIO",5,70,0;
-      bonus bStr,5;
   - Id: 84240
     AegisName: Elite_Arclouse_Card
     Name: Elite Arclouze Card
@@ -126357,21 +128280,6 @@ Body:
     Script: |
       bonus bAtkRate,7;
       bonus bMatkRate,7;
-  - Id: 84392
-    AegisName: Elite_Observation_Card
-    Name: Elite Dame of Sentinel Card
-    Original: Observation_Card
-    Type: Card
-    Buy: 20
-    Weight: 10
-    Locations:
-      Armor: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bDex,readparam(bVit)/10;
-      bonus bVit,5;
   - Id: 84393
     AegisName: Elite_Shelter_Card
     Name: Elite Mistress of Shelter Card
@@ -126878,22 +128786,6 @@ Body:
       bonus2 bResEff,Eff_Curse,8400;
       bonus2 bResEff,Eff_Stone,8400;
       bonus2 bSubEle,Ele_Fire,21;
-  - Id: 84440
-    AegisName: Elite_Necromancer_Card
-    Name: Elite Necromancer Card
-    Original: Necromancer_Card
-    Type: Card
-    Buy: 20
-    Weight: 10
-    Locations:
-      Right_Hand: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bInt,7;
-      bonus2 bIgnoreMdefClassRate,Class_Normal,28;
-      bonus2 bIgnoreMdefClassRate,Class_Boss,28;
   - Id: 84442
     AegisName: Elite_Tatacho_Card
     Name: Elite Tatacho Card
@@ -134136,6 +136028,1005 @@ Body:
       bonus2 bAddClass,Class_All,11;
       bonus2 bMagicAddClass,Class_All,11;
       bonus bMaxHPrate,-8;
+  - Id: 83463
+    AegisName: Elite_Poring_Leader_Card
+    Name: Elite Poring Ringleader Card
+    Original: Poring_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,12;
+      bonus bFlee2,12;
+      bonus bAddItemHealRate,14;
+      bonus bAddItemSPHealRate,14;
+  - Id: 83464
+    AegisName: Elite_Drops_Leader_Card
+    Name: Elite Drops Ringleader Card
+    Original: Drops_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,8;
+      bonus bHit,25;
+      bonus bLongAtkRate,5;
+  - Id: 83465
+    AegisName: Elite_Lunatic_Leader_Card
+    Name: Elite Lunatic Ringleader Card
+    Original: Lunatic_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,8;
+      bonus bCritical,12;
+      bonus bFlee2,7;
+      bonus bCritAtkRate,7;
+  - Id: 83466
+    AegisName: Elite_Fabre_Leader_Card
+    Name: Elite Fabre Ringleader Card
+    Original: Fabre_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,8;
+      bonus bMaxHP,840;
+      bonus bDef,7;
+  - Id: 83467
+    AegisName: Elite_Wilow_Leader_Card
+    Name: Elite Willow Ringleader Card
+    Original: Wilow_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,420;
+      bonus bSPrecovRate,70;
+      bonus bInt,5;
+  - Id: 83468
+    AegisName: Elite_Roda_Frog_Leader_Card
+    Name: Elite Roda Frog Ringleader Card
+    Original: Roda_Frog_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHP,2100;
+      bonus bMaxSP,315;
+      bonus bAgi,5;
+  - Id: 83469
+    AegisName: Elite_Desert_Wolf_Babe_Leader_Card
+    Name: Elite Baby Desert Wolf Ringleader Card
+    Original: Desert_Wolf_Babe_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,11;
+      bonus bMatkRate,16;
+  - Id: 83470
+    AegisName: Elite_Worm_Tail_Leader_Card
+    Name: Elite Wormtail Ringleader Card
+    Original: Worm_Tail_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,11;
+      bonus bHit,21;
+      bonus bLongAtkRate,7;
+  - Id: 83471
+    AegisName: Elite_Snake_Leader_Card
+    Name: Elite Boa Ringleader Card
+    Original: Snake_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,35;
+      bonus2 bAddEff,Eff_Poison,3500;
+      bonus3 bAutoSpell,"TF_POISON",10,210;
+  - Id: 83472
+    AegisName: Elite_Thief_Bug_Leader_Card
+    Name: Elite Thief Bug Ringleader Card
+    Original: Thief_Bug_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Left_Hand: true
+      Right_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,12;
+      bonus bFlee,25;
+      bonus bAspdRate,5;
+  - Id: 83473
+    AegisName: Elite_Tarou_Leader_Card
+    Name: Elite Tarou Ringleader Card
+    Original: Tarou_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,11;
+      bonus bBaseAtk,28;
+      bonus bMaxHP,700;
+  - Id: 83474
+    AegisName: Elite_Muka_Leader_Card
+    Name: Elite Muka Ringleader Card
+    Original: Muka_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bHPrecovRate,105;
+      bonus bMaxHP,840;
+      bonus bVit,6;
+  - Id: 83475
+    AegisName: Elite_BigFoot_Leader_Card
+    Name: Elite Bigfoot Ringleader Card
+    Original: BigFoot_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Insect,63;
+      bonus bMaxHP,1400;
+      bonus bStr,6;
+  - Id: 83476
+    AegisName: Elite_Poporing_Leader_Card
+    Name: Elite Poporing Ringleader Card
+    Original: Poporing_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "TF_DETOXIFY",1;
+      bonus2 bResEff,Eff_Poison,10000;
+      bonus2 bSubEle,Ele_Poison,56;
+      bonus bLuk,7;
+  - Id: 83477
+    AegisName: Elite_Soldier_Skeleton_Leader_Card
+    Name: Elite Soldier Skeleton Ringleader Card
+    Original: Soldier_Skeleton_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bCritical,42;
+      bonus bCritAtkRate,42;
+  - Id: 83478
+    AegisName: Elite_Cookie_Leader_Card
+    Name: Elite Cookie Ringleader Card
+    Original: Cookie_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,11;
+      bonus2 bSkillAtk,"AL_HOLYLIGHT",63;
+      bonus bMaxSPrate,7;
+  - Id: 83479
+    AegisName: Elite_See_Otter_Leader_Card
+    Name: Elite Sea Otter Ringleader Card
+    Original: See_Otter_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,7;
+      bonus2 bSubEle,Ele_Water,21;
+      bonus bAddItemHealRate,28;
+      bonus bAddItemSPHealRate,28;
+  - Id: 83480
+    AegisName: Elite_Savage_Leader_Card
+    Name: Elite Savage Ringleader Card
+    Original: Savage_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,14;
+      bonus bMaxHPrate,11;
+      bonus bStr,6;
+  - Id: 83481
+    AegisName: Elite_Rice_Cake_Boy_Leader_Card
+    Name: Elite Dumpling Child Ringleader Card
+    Original: Rice_Cake_Boy_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAddItemHealRate,56;
+      bonus bAddItemSPHealRate,56;
+      bonus bVit,6;
+  - Id: 83482
+    AegisName: Elite_Leaf_Cat_Leader_Card
+    Name: Elite Leaf Cat Ringleader Card
+    Original: Leaf_Cat_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,42;
+      bonus bAgi,7;
+      bonus bFlee,14;
+  - Id: 83483
+    AegisName: Elite_Side_Winder_Leader_Card
+    Name: Elite Side Winder Ringleader Card
+    Original: Side_Winder_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDoubleRate,21;
+      bonus bBaseAtk,28;
+      bonus bAspdRate,5;
+  - Id: 83484
+    AegisName: Elite_Grand_Peco_Leader_Card
+    Name: Elite Grand Peco Ringleader Card
+    Original: Grand_Peco_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus4 bAutoSpellWhenHit,"PR_GLORIA",5,210,0;
+      bonus bLuk,8;
+      bonus bMaxHPrate,7;
+  - Id: 83485
+    AegisName: Elite_Goat_Leader_Card
+    Name: Elite Goat Ringleader Card
+    Original: Goat_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,11;
+      bonus bMdef,12;
+      bonus bMaxHPrate,7;
+  - Id: 83486
+    AegisName: Elite_Metaling_Leader_Card
+    Name: Elite Metaling Ringleader Card
+    Original: Metaling_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,35;
+      bonus3 bAutoSpell,"RG_STRIPARMOR",5,210;
+  - Id: 83487
+    AegisName: Elite_Clock_Leader_Card
+    Name: Elite Clock Ringleader Card
+    Original: Clock_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus4 bAutoSpellWhenHit,"CR_AUTOGUARD",10,210,0;
+      bonus bMaxHPrate,11;
+      bonus bDef,7;
+  - Id: 83488
+    AegisName: Elite_Harpy_Leader_Card
+    Name: Elite Harpy Ringleader Card
+    Original: Harpy_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Neutral,42;
+      bonus bFlee,30;
+  - Id: 83489
+    AegisName: Elite_Penomena_Leader_Card
+    Name: Elite Penomena Ringleader Card
+    Original: Penomena_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Formless,63;
+      bonus bMaxHP,1120;
+  - Id: 83490
+    AegisName: Elite_Miyabi_Ningyo_Leader_Card
+    Name: Elite Miyabi Doll Ringleader Card
+    Original: Miyabi_Ningyo_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSPrate,30;
+      bonus2 bSkillAtk,"MG_FROSTDIVER",56;
+      bonus bCastrate,-11;
+  - Id: 83491
+    AegisName: Elite_Venomous_Leader_Card
+    Name: Elite Venomous Ringleader Card
+    Original: Venomous_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddEffWhenHit,Eff_Poison,4200;
+      bonus2 bResEff,Eff_Poison,10000;
+      bonus bMaxHPrate,7;
+  - Id: 83492
+    AegisName: Elite_Hyegun_Leader_Card
+    Name: Elite Yao Jun Ringleader Card
+    Original: Hyegun_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bFlee,53;
+      bonus bCritical,14;
+  - Id: 83493
+    AegisName: Elite_Marionette_Leader_Card
+    Name: Elite Marionette Ringleader Card
+    Original: Marionette_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,84;
+      bonus bFlee,30;
+  - Id: 83494
+    AegisName: Elite_Novus_Leader_Card
+    Name: Elite Novus Ringleader Card
+    Original: Novus_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,21;
+      bonus2 bSubEle,Ele_Fire,30;
+      bonus2 bSubRace,RC_Dragon,30;
+  - Id: 83495
+    AegisName: Elite_Breeze_Leader_Card
+    Name: Elite Breeze Ringleader Card
+    Original: Breeze_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,56;
+      bonus2 bAddEff,Eff_Bleeding,3080;
+  - Id: 83496
+    AegisName: Elite_Owl_Duke_Leader_Card
+    Name: Elite Owl Duke Ringleader Card
+    Original: Owl_Duke_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus4 bAutoSpell,"PR_IMPOSITIO",5,112,0;
+      bonus bStr,8;
+  - Id: 83497
+    AegisName: Elite_Ungoliant_Leader_Card
+    Name: Elite Ungoliant Ringleader Card
+    Original: Ungoliant_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bResEff,Eff_Bleeding,10000;
+      bonus bHPrecovRate,84;
+      bonus bVit,8;
+      bonus bMaxHPrate,6;
+  - Id: 83498
+    AegisName: Elite_Freezer_Leader_Card
+    Name: Elite Freezer Ringleader Card
+    Original: Freezer_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHP,2100;
+      bonus2 bSkillAtk,"SM_BASH",63;
+      bonus bStr,6;
+  - Id: 83499
+    AegisName: Elite_Stapo_Leader_Card
+    Name: Elite Stapo Ringleader Card
+    Original: Stapo_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "TF_PICKSTONE",1;
+      skill "TF_THROWSTONE",1;
+      bonus bVit,7;
+      bonus bMaxHP,1400;
+      bonus bUnbreakableArmor;
+  - Id: 83500
+    AegisName: Elite_Gargoyle_Leader_Card
+    Name: Elite Gargoyle Ringleader Card
+    Original: Gargoyle_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,8;
+      bonus bAgi,7;
+      bonus bLongAtkRate,7;
+  - Id: 83501
+    AegisName: Elite_Assulter_Leader_Card
+    Name: Elite Assaulter Ringleader Card
+    Original: Assulter_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bCritAtkRate,53;
+      bonus bCritical,19;
+  - Id: 83502
+    AegisName: Elite_Pinguicula_Leader_Card
+    Name: Elite Pinguicula Ringleader Card
+    Original: Pinguicula_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bMagicAddRace,RC_Insect,28;
+      bonus bMatkRate,7;
+  - Id: 83503
+    AegisName: Elite_Arclouse_Leader_Card
+    Name: Elite Arclouze Ringleader Card
+    Original: Arclouse_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,9;
+      bonus bMdef,11;
+      bonus bMaxHPrate,11;
+  - Id: 83504
+    AegisName: Elite_Ancient_Mimic_Leader_Card
+    Name: Elite Ancient Mimic Ringleader Card
+    Original: Ancient_Mimic_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,readparam(bLuk)/7;
+      bonus bLuk,8;
+  - Id: 83505
+    AegisName: Elite_Aliza_Leader_Card
+    Name: Elite Aliza Ringleader Card
+    Original: Aliza_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus4 bAutoSpellWhenHit,"DC_WINKCHARM",1,210,1;
+      bonus bLuk,8;
+      bonus bMaxHPrate,7;
+  - Id: 83506
+    AegisName: Elite_Deathword_Leader_Card
+    Name: Elite Death Word Ringleader Card
+    Original: Deathword_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSkillAtk,"MG_NAPALMBEAT",53;
+      bonus2 bSkillAtk,"MG_SOULSTRIKE",53;
+      bonus2 bSkillAtk,"HW_NAPALMVULCAN",53;
+  - Id: 83507
+    AegisName: Elite_Plasma_Leader_Card
+    Name: Elite Plasma Ringleader Card
+    Original: Plasma_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatkRate,11;
+      bonus3 bAutoSpell,"MG_SOULSTRIKE",5,168;
+  - Id: 83508
+    AegisName: Elite_Zombie_Master_Leader_Card
+    Name: Elite Zombie Master Ringleader Card
+    Original: Zombie_Master_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,49;
+      bonus bHPGainValue,210;
+      bonus bLongHPGainValue,210;
+      bonus bMagicHPGainValue,210;
+  - Id: 83509
+    AegisName: Elite_Giant_Honet_Leader_Card
+    Name: Elite Giant Hornet Ringleader Card
+    Original: Giant_Honet_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Wind,42;
+      bonus bAgi,8;
+      bonus bFlee,14;
+  - Id: 83510
+    AegisName: Elite_Removal_Leader_Card
+    Name: Elite Remover Ringleader Card
+    Original: Removal_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHP,3920;
+      bonus bHPrecovRate,70;
+  - Id: 83511
+    AegisName: Elite_Hodremlin_Leader_Card
+    Name: Elite Hodremlin Ringleader Card
+    Original: Hodremlin_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubSize,Size_All,28;
+      autobonus2 "{ bonus bFlee2,63; }",70,10000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_WIND; }";
+  - Id: 83512
+    AegisName: Elite_Isilla_Leader_Card
+    Name: Elite Isilla Ringleader Card
+    Original: Isilla_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,8;
+      autobonus "{ bonus bCastrate,-70; bonus bFlee,63; }",210,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
+  - Id: 83513
+    AegisName: Elite_Knocker_Leader_Card
+    Name: Elite Knocker Ringleader Card
+    Original: Knocker_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_Formless,30;
+      bonus bDef,7;
+      bonus bStr,6;
+  - Id: 83514
+    AegisName: Elite_Echio_Leader_Card
+    Name: Elite Echio Ringleader Card
+    Original: Echio_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,84;
+      bonus bMaxHP,1400;
+  - Id: 83515
+    AegisName: Elite_Observation_Leader_Card
+    Name: Elite Dame of Sentinel Ringleader Card
+    Original: Observation_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,readparam(bVit)/7;
+      bonus bVit,8;
+  - Id: 83516
+    AegisName: Elite_Acidus__Leader_Card
+    Name: Elite Acidus Ringleader Card
+    Original: Acidus__Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSPrate,25;
+      bonus bSPrecovRate,63;
+      bonus bInt,6;
+  - Id: 83517
+    AegisName: Elite_Dolomedes_Leader_Card
+    Name: Elite Dolomedes Ringleader Card
+    Original: Dolomedes_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,7;
+      bonus bLongAtkRate,getrefine()/2;
+      if (BaseClass == Job_Archer) {
+        bonus bDex,getrefine()/3;
+      }
+  - Id: 83518
+    AegisName: Elite_Rawrel_Leader_Card
+    Name: Elite Laurell Weinder Ringleader Card
+    Original: Rawrel_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSkillAtk,"WZ_FROSTNOVA",53;
+      bonus2 bSkillAtk,"WZ_STORMGUST",53;
+  - Id: 83519
+    AegisName: Elite_Necromancer_Leader_Card
+    Name: Elite Necromancer Ringleader Card
+    Original: Necromancer_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,11;
+      bonus2 bIgnoreMdefClassRate,Class_Normal,39;
+      bonus2 bIgnoreMdefClassRate,Class_Boss,39;
+  - Id: 83520
+    AegisName: Elite_Miming_Leader_Card
+    Name: Elite Miming Ringleader Card
+    Original: Miming_Leader_Card
+    Type: Card
+    Buy: 40
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus3 bAutoSpell,"WM_LULLABY_DEEPSLEEP",1,84;
+      bonus bBaseAtk,35;
+      bonus bMatk,35;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -189460,6 +192351,407 @@ Body:
       bonus bMaxSPrate,6;
       autobonus "{ bonus bAtkRate,10; bonus bMatkRate,10; }",30,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEALSP; }";
     EquipLevelMin: 235
+  - Id: 859433
+    AegisName: Tae_Goo_Lyeon_S3
+    Original: Tae_Goo_Lyeon
+    Name: Tae Goo Lyeon
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 20
+    Weight: 2000
+    Attack: 250
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Classes:
+      Upper: true
+      All_Third: true
+      Fourth: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 90
+    Refineable: true
+    Script: |
+      bonus bFlee2,10;
+      if (JobLevel>=70 || (eaclass()&EAJL_THIRD && JobLevel>=50))
+         autobonus "{ bonus bBaseAtk,50; }",10,10000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
+      if (getrefine()>8) {
+         bonus bDelayrate,-20;
+         bonus bUseSPrate,-20;
+      }
+  - Id: 859434
+    AegisName: Tae_Goo_Lyeon_S4
+    Original: Tae_Goo_Lyeon
+    Name: Tae Goo Lyeon
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 20
+    Weight: 2000
+    Attack: 250
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Classes:
+      Upper: true
+      All_Third: true
+      Fourth: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 90
+    Refineable: true
+    Script: |
+      bonus bFlee2,10;
+      if (JobLevel>=70 || (eaclass()&EAJL_THIRD && JobLevel>=50))
+         autobonus "{ bonus bBaseAtk,50; }",10,10000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
+      if (getrefine()>8) {
+         bonus bDelayrate,-20;
+         bonus bUseSPrate,-20;
+      }
+  - Id: 859442
+    AegisName: Flame_Manteau_S2
+    Original: Flame_Manteau
+    Name: Flame Manteau of Naght Sieger
+    Type: Armor
+    Buy: 20
+    Weight: 500
+    Defense: 16
+    Jobs:
+      Swordman: true
+      Mage: true
+      Archer: true
+      Acolyte: true
+      Merchant: true
+      Thief: true
+      Crusader: true
+      Knight: true
+      Wizard: true
+      Sage: true
+      Hunter: true
+      BardDancer: true
+      Priest: true
+      Monk: true
+      Alchemist: true
+      Blacksmith: true
+      Assassin: true
+      Rogue: true
+    Classes:
+      Upper: true
+      All_Third: true
+      Fourth: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 70
+    Refineable: true
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus bMdef,2;
+      bonus bMatkRate,1;
+      bonus2 bAddEle,Ele_Fire,2;
+  - Id: 859452
+    AegisName: Piece_Of_Angent_Skin_S2
+    Original: Piece_Of_Angent_Skin
+    Name: Nydhorgg's Shadow Garb
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 25
+    Jobs:
+      Swordman: true
+      Mage: true
+      Archer: true
+      Acolyte: true
+      Merchant: true
+      Thief: true
+      Crusader: true
+      Knight: true
+      Wizard: true
+      Sage: true
+      Hunter: true
+      BardDancer: true
+      Priest: true
+      Monk: true
+      Alchemist: true
+      Blacksmith: true
+      Assassin: true
+      Rogue: true
+    Classes:
+      Upper: true
+      All_Third: true
+      Fourth: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 90
+    Refineable: true
+    Script: |
+      bonus2 bSubEle,Ele_All,7;
+      bonus bMaxSP,(BaseLevel/3)+(getrefine()*10);
+      bonus2 bSPDrainRate,10,1;
+      bonus bMdef,3;
+  - Id: 859461
+    AegisName: Buwaya_Cloth_S1
+    Original: Buwaya_Cloth
+    Name: Buwaya Sack Cloth
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Defense: 8
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 1
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bHealPower2,.@r/3;
+      bonus bAddItemHealRate,.@r/3;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus2 bSubEle,Ele_Fire,10;
+  - Id: 859462
+    AegisName: Buwaya_Cloth_S2
+    Original: Buwaya_Cloth
+    Name: Buwaya Sack Cloth
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Defense: 8
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 1
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bHealPower2,.@r/3;
+      bonus bAddItemHealRate,.@r/3;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus2 bSubEle,Ele_Fire,10;
+  - Id: 859471
+    AegisName: Bloody_Iron_Ball_S1
+    Original: Bloody_Iron_Ball
+    Name: Bloodied Shackle Ball
+    Type: Armor
+    Buy: 50000
+    Weight: 4000
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+  - Id: 859472
+    AegisName: Bloody_Iron_Ball_S2
+    Original: Bloody_Iron_Ball
+    Name: Bloodied Shackle Ball
+    Type: Armor
+    Buy: 50000
+    Weight: 4000
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+  - Id: 859482
+    AegisName: Hurt_Mind_S2
+    Original: Hurt_Mind
+    Name: Hurt Mind
+    Type: Armor
+    Buy: 10
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 110
+    Script: |
+      bonus bMaxSP,200;
+      skill "DC_SCREAM",3;
+  - Id: 859492
+    AegisName: KindHeart_S2
+    Original: KindHeart
+    Name: Kind Heart
+    Type: Armor
+    Buy: 10
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 110
+    Script: |
+      bonus bMaxHP,500;
+      bonus2 bHPRegenRate,300,10000;
+  - Id: 859504
+    AegisName: Twin_Edge_B_S4
+    Original: Twin_Edge_B
+    Name: Twin Edge of Naght Sieger
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 20
+    Weight: 1500
+    Attack: 150
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Classes:
+      Upper: true
+      All_Third: true
+      Fourth: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 75
+    Refineable: true
+    Script: |
+      bonus bAtkEle,Ele_Water;
+      skill "MG_FROSTDIVER",5;
+      autobonus "{ bonus bIgnoreDefClass,Class_Normal; }",50,5000,BF_NORMAL,"{ specialeffect2 EF_ENHANCE; }";
+  - Id: 859514
+    AegisName: Twin_Edge_R_S4
+    Original: Twin_Edge_R
+    Name: Twin Edge of Naght Sieger
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 20
+    Weight: 1500
+    Attack: 160
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Classes:
+      Upper: true
+      All_Third: true
+      Fourth: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 75
+    Refineable: true
+    Script: |
+      bonus bAtkEle,Ele_Fire;
+      skill "WZ_METEOR",3;
+      autobonus "{ bonus bIgnoreDefClass,Class_Normal; }",50,5000,BF_NORMAL,"{ specialeffect2 EF_ENHANCE; }";
+  - Id: 859524
+    AegisName: Old_Parasol_S4
+    Original: Old_Parasol
+    Name: Old Parasol
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 10
+    Weight: 500
+    Attack: 120
+    MagicAttack: 80
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 80
+    Refineable: true
+    Script: |
+      bonus bMatk,getrefine()*10;
+      skill "MG_SOULSTRIKE",10;
+  - Id: 859533
+    AegisName: Katar_170_S3
+    Original: Katar_170
+    Name: Juliette D. Rachel
+    Type: Weapon
+    SubType: Katar
+    Buy: 20
+    Weight: 2500
+    Attack: 300
+    Range: 1
+    Jobs:
+      Assassin: true
+    Classes:
+      All_Third: true
+      Fourth: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 170
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bAddClass,Class_All,(.@r/2);
+      bonus bAspdRate,.@r;
+      bonus bUnbreakableWeapon;
+  - Id: 859534
+    AegisName: Katar_170_S4
+    Original: Katar_170
+    Name: Juliette D. Rachel
+    Type: Weapon
+    SubType: Katar
+    Buy: 20
+    Weight: 2500
+    Attack: 300
+    Range: 1
+    Jobs:
+      Assassin: true
+    Classes:
+      All_Third: true
+      Fourth: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 170
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bAddClass,Class_All,(.@r/2);
+      bonus bAspdRate,.@r;
+      bonus bUnbreakableWeapon;
   # End of socketed gear.
 
 

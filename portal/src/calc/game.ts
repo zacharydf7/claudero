@@ -166,7 +166,7 @@ export type LootData = {
   /** What else pays Marks, each value as a list, and the album's area sets as their regular cards, each with
    * the monster its bounty hunts. */
   marks: {
-    bestiary: Record<"tiers" | "marks" | "foundAt" | "foundMarks" | "area", number[]>;
+    bestiary: Record<"marks" | "foundAt" | "foundMarks" | "area", number[]>;
     album: Record<"card" | "stage" | "tiers" | "act" | "spares", number[]>;
     collection: Record<"each" | "set", number[]>;
     bounties: Record<"levels" | "marks" | "killBounties" | "near", number[]>;

@@ -77,7 +77,7 @@ test("alsoFound_ShouldListTheExtraLootMostFirst_WhenGivenARecord", () => {
 
 // Greenwood Road has stars, and the account earned its Hunter star. Suyin keeps a 100-kill streak on the rift map.
 const GAME = loadJournal();
-const JOURNAL: JournalData = { bestiary: { ...GAME.bestiary, monsters: [] },
+const JOURNAL: JournalData = { bestiary: { ...GAME.bestiary, monsters: [{ id: 1002, kind: "normal", maps: [] }] },
   stars: { ...GAME.stars, maps: [{ map: "a1_fild01", name: "Greenwood Road", region: 1, hunt: 500, chests: 1,
     monsters: [], bosses: [], quests: [] }] } };
 const NOW = Date.UTC(2026, 11, 15, 12) / 1000;

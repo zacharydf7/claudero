@@ -66,10 +66,15 @@ export function characterStreak(journal: JournalData, record: JournalRecord, str
     ? { percent, kills: streak.kills, left, paused: streak.loggedOut !== null && !streak.online } : null;
 }
 
-/** The account's bestiary tier of a monster, with its drop bonus. */
+/**
+ * The account's bestiary tier of a monster, with its drop bonus. There's none for one that the bestiary doesn't list
+ * (#330), unless the account has kills of it: the last bosses of the Memory Instances count without being listed.
+ */
 export function bestiaryDrop(journal: JournalData, record: JournalRecord, monster: DbMonster) {
-  const listed = journal.bestiary.monsters.find((m) => m.id === monster.id) ?? { kind: "normal" };
-  const { tier } = bestiaryTier(journal.bestiary, listed, record.kills.get(monster.id) ?? 0);
+  const kills = record.kills.get(monster.id) ?? 0;
+  const listed = journal.bestiary.monsters.find((m) => m.id === monster.id);
+  if (!listed && !kills) return { bonus: 0, tier: null };
+  const { tier } = bestiaryTier(journal.bestiary, listed ?? { kind: "normal" }, kills);
   return { bonus: journal.bestiary.bonuses.drop[tier] ?? 0, tier: journal.bestiary.tierNames[tier] || "Undiscovered" };
 }
 
@@ -126,7 +131,7 @@ export interface MonsterYou {
   record: MonsterRecord;
   /** Every kill counted, or the bestiary's count before the first one, and the account's bestiary tier of it. */
   slain: number;
-  tier: string;
+  tier: string | null;
   /** The most vows kept while beating it in the Reckoning Ring, or null when it hasn't fallen there. */
   vows: number | null;
   characters: AccountCharacter[];

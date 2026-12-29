@@ -29121,7 +29121,7 @@ Body:
       - Item: Gold_Drop
         Rate: 4000
       - Item: Brook_Card
-        Rate: 2
+        Rate: 1
         StealProtected: true
   - Id: 31887
     AegisName: A6_TAPER
@@ -29241,7 +29241,7 @@ Body:
       - Item: Gold_Drop
         Rate: 4000
       - Item: Torch_Card
-        Rate: 2
+        Rate: 1
         StealProtected: true
   - Id: 31890
     AegisName: A6_PUFF
@@ -29361,7 +29361,7 @@ Body:
       - Item: Gold_Drop
         Rate: 4000
       - Item: Gust_Card
-        Rate: 2
+        Rate: 1
         StealProtected: true
   - Id: 31893
     AegisName: A6_PEBBLE
@@ -29481,7 +29481,7 @@ Body:
       - Item: Gold_Drop
         Rate: 4000
       - Item: Boulder_Card
-        Rate: 2
+        Rate: 1
         StealProtected: true
   - Id: 31896
     AegisName: A6_SOMEDAY
@@ -39652,3 +39652,778 @@ Body:
   - Id: 21301  # Burning Fang
     DamageTaken: 100
     MvpExp: 3290663
+  # Cards drop at the same rate from every ordinary monster (CARDS.md): 1, and 5 from those with a gang (Swift, Solid,
+  # Furious, Elusive and Ringleaders), who are as rare as minibosses. The official rates of low-level monsters are higher.
+  # A Ringleader drops its own card (#328, #329).
+  - Id: 1002  # Poring
+    Drops:
+      - Index: 7
+        Item: Poring_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 1004  # Hornet
+    Drops:
+      - Index: 7
+        Item: Hornet_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 1007  # Fabre
+    Drops:
+      - Index: 7
+        Item: Fabre_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 1010  # Willow
+    Drops:
+      - Index: 7
+        Item: Wilow_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 1011  # Chonchon
+    Drops:
+      - Index: 7
+        Item: Chonchon_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 1014  # Spore
+    Drops:
+      - Index: 7
+        Item: Spore_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 1015  # Zombie
+    Drops:
+      - Index: 6
+        Item: Zombie_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 1025  # Boa
+    Drops:
+      - Index: 7
+        Item: Snake_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 1031  # Poporing
+    Drops:
+      - Index: 7
+        Item: Poporing_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 1049  # Picky
+    Drops:
+      - Index: 7
+        Item: Picky_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 1050  # Picky
+    Drops:
+      - Index: 7
+        Item: Picky__Card
+        Rate: 1
+        StealProtected: true
+  - Id: 1051  # Thief Bug
+    Drops:
+      - Index: 7
+        Item: Thief_Bug_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 1063  # Lunatic
+    Drops:
+      - Index: 7
+        Item: Lunatic_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 1076  # Skeleton
+    Drops:
+      - Index: 7
+        Item: Skeleton_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 1113  # Drops
+    Drops:
+      - Index: 7
+        Item: Drops_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 1240  # Picky
+    Drops:
+      - Index: 6
+        Item: Picky_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 1241  # Picky
+    Drops:
+      - Index: 6
+        Item: Picky__Card
+        Rate: 1
+        StealProtected: true
+  - Id: 2398  # Little Poring
+    Drops:
+      - Index: 7
+        Item: Novice_Poring_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 2605  # Zombie Master Ringleader
+    Drops:
+      - Index: 7
+        Item: Zombie_Master_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2606  # Furious Zombie
+    Drops:
+      - Index: 6
+        Item: Zombie_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2610  # Wormtail Ringleader
+    Drops:
+      - Index: 7
+        Item: Worm_Tail_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2615  # Willow Ringleader
+    Drops:
+      - Index: 7
+        Item: Wilow_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2624  # Venomous Ringleader
+    Drops:
+      - Index: 7
+        Item: Venomous_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2629  # Ungoliant Ringleader
+    Drops:
+      - Index: 7
+        Item: Ungoliant_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2632  # Solid Thief Bug
+    Drops:
+      - Index: 7
+        Item: Thief_Bug_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2633  # Thief Bug Ringleader
+    Drops:
+      - Index: 7
+        Item: Thief_Bug_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2634  # Furious Thief Bug
+    Drops:
+      - Index: 7
+        Item: Thief_Bug_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2638  # Tarou Ringleader
+    Drops:
+      - Index: 6
+        Item: Tarou_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2643  # Stapo Ringleader
+    Drops:
+      - Index: 7
+        Item: Stapo_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2646  # Swift Spore
+    Drops:
+      - Index: 7
+        Item: Spore_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2648  # Soldier Skeleton Ringlea
+    Drops:
+      - Index: 7
+        Item: Soldier_Skeleton_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2653  # Boa Ringleader
+    Drops:
+      - Index: 7
+        Item: Snake_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2663  # Side Winder Ringleader
+    Drops:
+      - Index: 7
+        Item: Side_Winder_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2668  # Sea Otter Ringleader
+    Drops:
+      - Index: 7
+        Item: See_Otter_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2673  # Savage Ringleader
+    Drops:
+      - Index: 7
+        Item: Savage_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2678  # Roda Frog Ringleader
+    Drops:
+      - Index: 5
+        Item: Roda_Frog_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2683  # Dumpling Child Ringleade
+    Drops:
+      - Index: 6
+        Item: Rice_Cake_Boy_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2688  # Remover Ringleader
+    Drops:
+      - Index: 6
+        Item: Removal_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2692  # Laurell Weinder Ringlead
+    Drops:
+      - Index: 7
+        Item: Rawrel_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2696  # Poring Ringleader
+    Drops:
+      - Index: 7
+        Item: Poring_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2697  # Furious Poring
+    Drops:
+      - Index: 7
+        Item: Poring_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2698  # Elusive Poring
+    Drops:
+      - Index: 7
+        Item: Poring_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2699  # Swift Poring
+    Drops:
+      - Index: 7
+        Item: Poring_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2701  # Poporing Ringleader
+    Drops:
+      - Index: 7
+        Item: Poporing_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2702  # Furious Poporing
+    Drops:
+      - Index: 7
+        Item: Poporing_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2703  # Elusive Poporing
+    Drops:
+      - Index: 7
+        Item: Poporing_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2706  # Plasma Ringleader
+    Drops:
+      - Index: 6
+        Item: Plasma_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2711  # Pinguicula Ringleader
+    Drops:
+      - Index: 7
+        Item: Pinguicula_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2712  # Furious Picky
+    Drops:
+      - Index: 7
+        Item: Picky__Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2716  # Penomena Ringleader
+    Drops:
+      - Index: 7
+        Item: Penomena_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2721  # Owl Duke Ringleader
+    Drops:
+      - Index: 7
+        Item: Owl_Duke_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2726  # Dame of Sentinel Ringlea
+    Drops:
+      - Index: 7
+        Item: Observation_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2731  # Novus Ringleader
+    Drops:
+      - Index: 3
+        Item: Novus_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2736  # Necromancer Ringleader
+    Drops:
+      - Index: 6
+        Item: Necromancer_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2741  # Muka Ringleader
+    Drops:
+      - Index: 7
+        Item: Muka_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2746  # Miyabi Doll Ringleader
+    Drops:
+      - Index: 7
+        Item: Miyabi_Ningyo_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2751  # Miming Ringleader
+    Drops:
+      - Index: 4
+        Item: Miming_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2756  # Metaling Ringleader
+    Drops:
+      - Index: 7
+        Item: Metaling_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2761  # Marionette Ringleader
+    Drops:
+      - Index: 7
+        Item: Marionette_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2770  # Solid Lunatic
+    Drops:
+      - Index: 7
+        Item: Lunatic_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2771  # Lunatic Ringleader
+    Drops:
+      - Index: 7
+        Item: Lunatic_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2776  # Baby Poring Ringleader
+    Drops:
+      - Index: 7
+        Item: Novice_Poring_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2781  # Leaf Cat Ringleader
+    Drops:
+      - Index: 7
+        Item: Leaf_Cat_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2786  # Knocker Ringleader
+    Drops:
+      - Index: 7
+        Item: Knocker_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2791  # Isilla Ringleader
+    Drops:
+      - Index: 7
+        Item: Isilla_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2796  # Yao Jun Ringleader
+    Drops:
+      - Index: 6
+        Item: Hyegun_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2798  # Elusive Hornet
+    Drops:
+      - Index: 7
+        Item: Hornet_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2801  # Hodremlin Ringleader
+    Drops:
+      - Index: 7
+        Item: Hodremlin_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2806  # Harpy Ringleader
+    Drops:
+      - Index: 6
+        Item: Harpy_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2811  # Grand Peco Ringleader
+    Drops:
+      - Index: 5
+        Item: Grand_Peco_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2816  # Goat Ringleader
+    Drops:
+      - Index: 6
+        Item: Goat_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2821  # Giant Hornet Ringleader
+    Drops:
+      - Index: 7
+        Item: Giant_Honet_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2826  # Gargoyle Ringleader
+    Drops:
+      - Index: 6
+        Item: Gargoyle_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2831  # Freezer Ringleader
+    Drops:
+      - Index: 7
+        Item: Freezer_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2835  # Solid Fabre
+    Drops:
+      - Index: 7
+        Item: Fabre_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2836  # Fabre Ringleader
+    Drops:
+      - Index: 7
+        Item: Fabre_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2841  # Echio Ringleader
+    Drops:
+      - Index: 7
+        Item: Echio_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2845  # Drops Ringleader
+    Drops:
+      - Index: 7
+        Item: Drops_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2850  # Dolomedes Ringleader
+    Drops:
+      - Index: 7
+        Item: Dolomedes_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2855  # Baby Desert Wolf Ringlea
+    Drops:
+      - Index: 7
+        Item: Desert_Wolf_Babe_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2860  # Death Word Ringleader
+    Drops:
+      - Index: 7
+        Item: Deathword_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2865  # Cookie Ringleader
+    Drops:
+      - Index: 7
+        Item: Cookie_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2870  # Clock Ringleader
+    Drops:
+      - Index: 7
+        Item: Clock_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2872  # Elusive Chonchon
+    Drops:
+      - Index: 7
+        Item: Chonchon_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2880  # Breeze Ringleader
+    Drops:
+      - Index: 7
+        Item: Breeze_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2884  # Bigfoot Ringleader
+    Drops:
+      - Index: 7
+        Item: BigFoot_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2889  # Assaulter Ringleader
+    Drops:
+      - Index: 7
+        Item: Assulter_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2894  # Arclouze Ringleader
+    Drops:
+      - Index: 7
+        Item: Arclouse_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2903  # Ancient Mimic Ringleader
+    Drops:
+      - Index: 7
+        Item: Ancient_Mimic_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2908  # Aliza Ringleader
+    Drops:
+      - Index: 7
+        Item: Aliza_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2913  # Acidus Ringleader
+    Drops:
+      - Index: 7
+        Item: Acidus__Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 3075  # Treasure
+    Drops:
+      - Index: 0
+        Item: MaxHP_Stone
+        Rate: 1
+  - Id: 3075  # Treasure
+    Drops:
+      - Index: 2
+        Item: MaxSP_Stone
+        Rate: 1
+  - Id: 3075  # Treasure
+    Drops:
+      - Index: 7
+        Item: Cri_Stone
+        Rate: 1
+        StealProtected: true
+  - Id: 3384  # Poring
+    Drops:
+      - Index: 7
+        Item: Poring_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3385  # Lunatic
+    Drops:
+      - Index: 7
+        Item: Lunatic_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3386  # Fabre
+    Drops:
+      - Index: 7
+        Item: Fabre_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3387  # Picky
+    Drops:
+      - Index: 7
+        Item: Picky_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3389  # Willow
+    Drops:
+      - Index: 7
+        Item: Wilow_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3390  # Spore
+    Drops:
+      - Index: 7
+        Item: Spore_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3391  # Poporing
+    Drops:
+      - Index: 7
+        Item: Poporing_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3397  # Boa
+    Drops:
+      - Index: 7
+        Item: Snake_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3407  # Chonchon
+    Drops:
+      - Index: 7
+        Item: Chonchon_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3451  # Immotal Corps
+    Drops:
+      - Index: 7
+        Item: Immotal_Corps_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3495  # Eggring
+    Drops:
+      - Index: 7
+        Item: Eggring_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3496  # Leaf Lunatic
+    Drops:
+      - Index: 7
+        Item: Leaf_Lunatic_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3497  # Grass Fabre
+    Drops:
+      - Index: 6
+        Item: Grass_Fabre_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3498  # Wild Hornet
+    Drops:
+      - Index: 7
+        Item: Wild_Honet_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3499  # Sweet Roda Frog
+    Drops:
+      - Index: 7
+        Item: Sw_Roda_Frog_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3500  # Hunter Desert Wolf
+    Drops:
+      - Index: 5
+        Item: Hunter_Wolf_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3501  # Trans Spore
+    Drops:
+      - Index: 7
+        Item: Trance_Spore_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3502  # Scout Basilisk
+    Drops:
+      - Index: 6
+        Item: Basilisk1_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3506  # Jungle Madragora
+    Drops:
+      - Index: 7
+        Item: Ju_Mandragora_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3507  # Fruits Pom Spider
+    Drops:
+      - Index: 7
+        Item: Fru_Pom_Spider_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3637  # Skeleton
+    Drops:
+      - Index: 7
+        Item: Skeleton_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3638  # Skeleton
+    Drops:
+      - Index: 7
+        Item: Skeleton_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3639  # Skeleton
+    Drops:
+      - Index: 7
+        Item: Skeleton_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3640  # Skeleton
+    Drops:
+      - Index: 7
+        Item: Skeleton_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3641  # Skeleton
+    Drops:
+      - Index: 7
+        Item: Skeleton_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3642  # Skeleton
+    Drops:
+      - Index: 7
+        Item: Skeleton_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3649  # Zombie
+    Drops:
+      - Index: 7
+        Item: Zombie_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3650  # Zombie
+    Drops:
+      - Index: 7
+        Item: Zombie_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3651  # Zombie
+    Drops:
+      - Index: 7
+        Item: Zombie_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3652  # Zombie
+    Drops:
+      - Index: 7
+        Item: Zombie_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3653  # Zombie
+    Drops:
+      - Index: 7
+        Item: Zombie_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3654  # Zombie
+    Drops:
+      - Index: 7
+        Item: Zombie_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3813  # Enriched Drops
+    Drops:
+      - Index: 7
+        Item: Drops_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3814  # Enriched Poporing
+    Drops:
+      - Index: 7
+        Item: Poporing_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3815  # Enriched Poring
+    Drops:
+      - Index: 7
+        Item: Poring_Card
+        Rate: 1
+        StealProtected: true

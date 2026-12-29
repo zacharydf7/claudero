@@ -1,22 +1,29 @@
 """Writes npc/custom/bestiary_spawns.txt, the bestiary's list of monsters (npc/custom/bestiary.txt): every monster that
 spawns in the NPC files the map server loads, plus our own (db/import/mob_db.yml), that gives experience, ordered by
 level, with the maps each spawns on, whether it's a boss or a rare spawn (one that only spawns on a respawn
-delay of RARE_DELAY or more on the maps players can reach, or is listed in RARE_ANYWAY), and whether it's a calendar
-event's boss (EVENTS), which takes fewer kills for each tier. A script can't list spawns itself, since monsters on maps
-nobody is on aren't spawned (dynamic_mobs). The branches' pools (branches.txt) come from the same list. The list goes to
-portal/src/bestiary.json too, for the portal's Journal, with the tiers, bonuses and milestones from bestiary.txt, each
-monster's group for the Journal's filters of the monsters outside the acts (GROUPS), and which pool it's in.
+delay of RARE_DELAY or more on the maps players can reach, or is listed in RARE_ANYWAY), whether it's a calendar
+event's boss (EVENTS), and how scarce it is (SCARCE); all of these take fewer kills for each tier. A script can't list
+spawns itself, since monsters on maps nobody is on aren't spawned (dynamic_mobs). The branches' pools (branches.txt)
+come from the same list. The list goes to portal/src/bestiary.json too, for the portal's Journal, with the tiers,
+bonuses and milestones from bestiary.txt, each monster's group for the Journal's filters of the monsters outside the
+acts (GROUPS), and which pool it's in.
 
-Rerun it after adding spawns or monsters, from anywhere:
-python deploy/bestiary/build.py
+Rerun it after adding spawns or monsters, from anywhere: python deploy/bestiary/build.py
+A monster keeps how scarce it is once it's on one of our maps (keep). Give the IDs of those to work out again, for one that isn't
+live yet or with a catch-up for the accounts that have killed it, as #BestEvV 3's in bestiary.txt.
 """
 import json
 import re
+import sys
+from collections import Counter
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'deploy'))
+from mobs import update  # noqa: E402
+
 OUT = ROOT / 'npc/custom/bestiary_spawns.txt'
 JSON_OUT = ROOT / 'portal/src/bestiary.json'
 SCRIPT = ROOT / 'npc/custom/bestiary.txt'
@@ -28,6 +35,12 @@ SPAWN = re.compile(r'^([\w@-]+),\d+,\d+(?:,\d+,\d+)?\t(?:boss_|miniboss_)?monste
 RARE_DELAY = 600000
 # Rare spawns that come back sooner: the Christmas event's Wicked Snowman and Patchwork Bear (christmas.txt).
 RARE_ANYWAY = {31166, 31167}
+# How scarce a monster is ($@BestScarce, #327), from 0 to 3, is how many of these it stays below with its share of the
+# monsters on the map that has the largest part of it. Each step about halves the kills its tiers take, so mastering it
+# takes some 5,000 to 10,000 kills of whatever that map has; the last has the boss counts. A map with fewer than CROWD
+# monsters counts as having that many, since they fall faster than they come back.
+SCARCE = (.1, .05, .025)
+CROWD = 120
 # Bosses that a script brings up, with no spawn line, by map.
 # The Thornmother (mossgate.txt), the Hangman (hangmans_grove.txt), Spirewing (whistling_spires.txt), the Tomb Guardian
 # and the Embalmer (embalmers_crypt.txt), the Chirring Elder (canyon.txt),
@@ -82,13 +95,35 @@ def monsters():
     mobs = {}
     for db in ('db/re/mob_db.yml', 'db/import/mob_db.yml'):
         for mob in yaml.safe_load((ROOT / db).read_text(encoding='utf-8'))['Body']:
-            mobs.setdefault(mob['Id'], {}).update(mob)   # an import entry may change only a few fields
+            update(mobs.setdefault(mob['Id'], {}), mob)
     return mobs
 
 
 def is_rare(spawn):
     """Whether a SPAWN match waits RARE_DELAY or more to respawn, or is one of RARE_ANYWAY."""
     return int(spawn[4] or 0) >= RARE_DELAY or int(spawn[2]) in RARE_ANYWAY
+
+
+def scarce(shares):
+    """How scarce a monster is, by its share of each of its maps' monsters. One that only scripts bring up isn't."""
+    return sum(max(shares) < step for step in SCARCE) if shares else 0
+
+
+def known_steps(text):
+    """How scarce each monster is in bestiary_spawns.txt's `text`, of those that are on our own maps already."""
+    placed = re.findall(r'\$@BestMaps\$\[(\d+)\] = "[^"]* a\d_', text)
+    return dict.fromkeys(map(int, placed), 0) | {
+        int(mob): int(step) for mob, step in re.findall(r'\$@BestScarce\[(\d+)\] = (\d);', text)}
+
+
+def keep(steps, known, again):
+    """`steps`, how scarce each monster is, but with the step a monster already has (`known`) unless it's in `again`.
+    Players have tiers from the counts it came out with, so a change to its maps mustn't move it to others."""
+    kept = {i: known[i] if i in known and i not in again else step for i, step in steps.items()}
+    for i in kept:
+        if kept[i] != steps[i]:
+            print('%d keeps its step, %d, though its maps say %d now' % (i, kept[i], steps[i]))
+    return kept
 
 
 def branch(mob, kind, maps):
@@ -120,6 +155,7 @@ def main():
     maps, spawned_by = {}, {}
     # Whether each spawn of a monster is rare, in our scripts and in the official ones, whose maps nobody can reach.
     rare, official = {}, {}
+    amounts, totals = {}, Counter()   # the monsters on our maps that come back at the usual pace
     scripts = {}
     for path in loaded_files('npc/re/scripts_main.conf', set()):
         text = scripts[Path(path).stem] = (ROOT / path).read_text(encoding='utf-8', errors='replace')
@@ -129,6 +165,9 @@ def main():
                 maps.setdefault(int(m[2]), []).append(m[1])
                 (rare if path.startswith('npc/custom/') else official).setdefault(int(m[2]), set()).add(is_rare(m))
                 spawned_by.setdefault(int(m[2]), set()).add(Path(path).stem)
+                if path.startswith('npc/custom/') and not is_rare(m):
+                    amounts.setdefault(int(m[2]), Counter())[m[1]] += int(m[3])
+                    totals[m[1]] += int(m[3])
     for map_name, bosses in SCRIPT_BOSSES.items():
         for mob_id in bosses:
             maps.setdefault(mob_id, []).append(map_name)
@@ -149,6 +188,9 @@ def main():
     kind = lambda i: ('boss' if is_boss(mobs[i]) else
                       'rare' if rare.get(i, official.get(i)) == {True} else 'normal')
     branches = {i: branch(mobs[i], kind(i), maps.get(i, [])) for i in listed}
+    shares = lambda i: [n / max(totals[name], CROWD) for name, n in amounts.get(i, {}).items()]
+    steps = {i: scarce(shares(i)) for i in listed if kind(i) == 'normal'}
+    few = keep(steps, known_steps(OUT.read_text(encoding='utf-8')), set(map(int, sys.argv[1:])))
     setarray('BestMobs', listed)
     setarray('BranchMobs', [i for i in listed if branches[i] == 'normal'])
     setarray('BranchMvps', [i for i in listed if branches[i] == 'mvp'])
@@ -165,11 +207,15 @@ def main():
             lines.append('\t$@Best%s[%d] = 1;' % (kind(i).capitalize(), i))
         if event(i):
             lines.append('\t$@BestEvent[%d] = 1;' % i)
+        if few.get(i):
+            lines.append('\t$@BestScarce[%d] = %d;' % (i, few[i]))
     lines += ['\tend;', '}', '']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
     script, branch_script = SCRIPT.read_text(encoding='utf-8'), BRANCHES.read_text(encoding='utf-8')
     data = {
         'tiers': table(script, 'BestTier'),
+        'halfTiers': table(script, 'BestHalfTier'),
+        'quarterTiers': table(script, 'BestQuarterTier'),
         'bossTiers': table(script, 'BestBossTier'),
         'eventTiers': table(script, 'BestEventTier'),
         # The script's name for tier 0 is empty.
@@ -184,6 +230,7 @@ def main():
                      zip(*(table(branch_script, 'Branch' + key) for key in ('Item', 'Chance', 'Levels')))],
         'monsters': [dict({'id': i, 'kind': kind(i), 'maps': list(dict.fromkeys(maps.get(i, [])))},
                           **({'group': groups[i]} if groups[i] else {}), **({'event': True} if event(i) else {}),
+                          **({'scarce': few[i]} if few.get(i) else {}),
                           **({'branch': branches[i]} if branches[i] else {}))
                      for i in listed],
     }

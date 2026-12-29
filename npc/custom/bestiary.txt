@@ -1,8 +1,9 @@
 //===== Bestiary =============================================
 //= An account-wide record of the monsters killed, which fills in as they're hunted, like an Adventure Guide's monster
-//= tab. Each monster has six tiers, by kills (1, 25, 100, 250, 500 and 1000; 1, 3, 10, 25, 50 and 100 for bosses and
-//= rare spawns; 1, 2, 5, 10, 15 and 25 for a calendar event's bosses, $@BestEvent, which come back slowly and only for a
-//= few weeks), counted for everyone in the killer's party on the same map:
+//= tab. Each monster has six tiers, by kills (1, 25, 100, 250, 500 and 1000; about half or a quarter of that for one that
+//= few of a map's monsters are, $@BestScarce; 1, 3, 10, 25, 50 and 100 for bosses, rare spawns and the scarcest; 1, 2, 5,
+//= 10, 15 and 25 for a calendar event's bosses, $@BestEvent, which come back slowly and only for a few weeks), counted
+//= for everyone in the killer's party on the same map:
 //= - Discovered: name, level, race, size, element and the maps it spawns on
 //= - Studied: HP, DEF and MDEF, the HIT that always lands and the FLEE that dodges 95%, its drops over 1%, and +10% to
 //=   its own drops
@@ -36,6 +37,8 @@ OnInit:
 	bindatcmd "bestiary", strnpcinfo(3) + "::OnCommand";
 	// The kills for each tier: Discovered, Studied, then Mastery I to IV.
 	setarray $@BestTier, 1, 25, 100, 250, 500, 1000;
+	setarray $@BestHalfTier, 1, 15, 50, 125, 250, 500;
+	setarray $@BestQuarterTier, 1, 10, 25, 60, 125, 250;
 	setarray $@BestBossTier, 1, 3, 10, 25, 50, 100;
 	setarray $@BestEventTier, 1, 2, 5, 10, 15, 25;
 	setarray $@BestTierName$, "", "Discovered", "Studied", "Mastery I", "Mastery II", "Mastery III", "Mastery IV";
@@ -55,7 +58,7 @@ OnInit:
 	// Foil and elite cards that stay away (#287, F_SureRoll): the kills by which a monster's foil card comes for sure,
 	// in percent of Mastery IV's, and its elites by which its elite card does. Each twentieth of the way there raises
 	// the odds of the roll by three tenths ($@SureRise, in percent), so on average the card comes about 41% of the way
-	// there: after some 4,100 kills of a regular monster, 410 of a boss or 120 elites.
+	// there: after some 4,100 kills of a regular monster, 410 of a boss or of the scarcest kind, or 120 elites.
 	$@SureFoil = 1000;
 	$@SureElite = 300;
 	$@SureRise[0] = 100;
@@ -109,6 +112,31 @@ OnPCLoginEvent:
 			callfunc "F_BestReach", .@mob, .@had, callfunc("F_BestTier", .@mob, .@kills);
 		}
 		#BestEvV = 2;
+	}
+	// And for every monster that takes fewer kills since #327, with one line for all of them.
+	if (#BestEvV < 3) {
+		freeloop(1);
+		for (.@i = 0; .@i < getarraysize($@BestMobs); .@i++) {
+			.@mob = $@BestMobs[.@i];
+			.@kills = #BestKill[.@mob];
+			if (!$@BestScarce[.@mob] || !.@kills)
+				continue;
+			for (.@had = 0; .@had < getarraysize($@BestTier); .@had++)
+				if (.@kills < $@BestTier[.@had])
+					break;
+			.@now = callfunc("F_BestTier", .@mob, .@kills);
+			if (.@now == .@had)
+				continue;
+			for (.@t = .@had + 1; .@t <= .@now; .@t++)
+				.@marks += $@BestMarks[.@t];
+			.@grown++;
+			callfunc "F_BestReach", .@mob, .@had, .@now, true;
+		}
+		if (.@grown)
+			dispbottom "Bestiary: scarce monsters need fewer kills now. " + callfunc("F_InsertPlural", .@grown, "monster") +
+				" reached a higher tier" + (.@marks ? ", for " + callfunc("F_InsertPlural", .@marks, "Mark") : "") +
+				". (@bestiary)", 0x66CCFF;
+		#BestEvV = 3;
 	}
 	end;
 
@@ -216,8 +244,8 @@ function	script	F_SureElite	{
 }
 
 // F_SureRoll <monster>, <elite>, <count>, <needed>, <x>, <y>: a roll of its own for the monster's foil card, or its
-// elite one, on top of the usual odds. It starts at 1 in twice <needed>, so 1 in 20,000 for a regular monster's foil,
-// and rises with <count> ($@SureRise) until <needed> gives the card for sure. The card drops where the monster fell, or
+// elite one, on top of the usual odds. It starts at 1 in twice <needed>, so 1 in 20,000 for a regular monster's foil
+// that isn't scarce, and rises with <count> ($@SureRise) until <needed> gives the card for sure. The card drops where the monster fell, or
 // at the player's feet when <x> is 0, and is announced as any other (mob_copy_announce in src/map/mob.cpp). Returns
 // whether it did.
 function	script	F_SureRoll	{
@@ -271,13 +299,15 @@ function	script	F_BestCount	{
 	return;
 }
 
-// F_BestReach <monster>, <from>, <to>: gives the attached player's account every tier of the monster after <from> up
-// to <to>, and reports each.
+// F_BestReach <monster>, <from>, <to>{, <quiet>}: gives the attached player's account every tier of the monster after
+// <from> up to <to>, and reports each unless <quiet> is true.
 function	script	F_BestReach	{
 	.@mob = getarg(0);
 	.@name$ = getmonsterinfo(.@mob, MOB_NAME);
+	.@quiet = getarg(3, false);
 	for (.@new = getarg(1) + 1; .@new <= getarg(2); .@new++) {
-		callfunc "F_BestLog", .@mob, .@new, "";
+		if (!.@quiet)
+			callfunc "F_BestLog", .@mob, .@new, "";
 		if (.@new == 1) {
 			if (getmonsterinfo(.@mob, MOB_MVPEXP) > 0)
 				callfunc "F_LegacyAddXP", $@LegacyMvp, "first kill of " + .@name$;
@@ -293,14 +323,18 @@ function	script	F_BestReach	{
 			continue;
 		}
 		if (.@new == 2) {
-			dispbottom "Bestiary: " + .@name$ + " studied: its stats and common drops are in your bestiary, and "
-				+ callfunc("F_BestPerks", 2) + ".";
+			if (!.@quiet)
+				dispbottom "Bestiary: " + .@name$ + " studied: its stats and common drops are in your bestiary, and "
+					+ callfunc("F_BestPerks", 2) + ".";
 			continue;
 		}
 		#CASHPOINTS += $@BestMarks[.@new];
-		dispbottom "Bestiary: " + .@name$ + " reached " + $@BestTierName$[.@new] + ": "
-			+ callfunc("F_BestPerks", .@new) + ", and +" + $@BestMarks[.@new] + " Mark" + ($@BestMarks[.@new] == 1 ? "." : "s.");
-		specialeffect2 EF_ANGEL2;
+		if (!.@quiet) {
+			dispbottom "Bestiary: " + .@name$ + " reached " + $@BestTierName$[.@new] + ": "
+				+ callfunc("F_BestPerks", .@new) + ", and +" + $@BestMarks[.@new] + " Mark"
+				+ ($@BestMarks[.@new] == 1 ? "." : "s.");
+			specialeffect2 EF_ANGEL2;
+		}
 		if (.@new == getarraysize($@BestTier))
 			callfunc "F_BestDevotion", .@mob;
 		if (.@new > 3)
@@ -346,7 +380,10 @@ function	script	F_BestTier	{
 function	script	F_BestLadder	{
 	if ($@BestEvent[getarg(0)])
 		return "$@BestEventTier";
-	return $@BestBoss[getarg(0)] || $@BestRare[getarg(0)] ? "$@BestBossTier" : "$@BestTier";
+	if ($@BestBoss[getarg(0)] || $@BestRare[getarg(0)])
+		return "$@BestBossTier";
+	setarray .@ladders$, "$@BestTier", "$@BestHalfTier", "$@BestQuarterTier", "$@BestBossTier";
+	return .@ladders$[$@BestScarce[getarg(0)]];
 }
 
 // F_BestPerks <tier>: what a tier gives against its monster, as text.

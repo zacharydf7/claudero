@@ -153,6 +153,16 @@ class ItemDbTests(unittest.TestCase):
                 wrong[item] = unable
         self.assertEqual(wrong, {})
 
+    def test_client_should_show_every_card_as_a_card_when_its_in_a_bag(self):
+        # A card's own picture (num2cardillustnametable.txt) isn't an icon: the bag shows a pink box for it.
+        entries = (self.ROOT / 'client-patch/SystemEN/itemInfo_C.lua').read_text(encoding='cp949')
+        cards = [entry for entry in entries.split('\n\t},\n') if 'Class:^6666CC Card^000000' in entry]
+        icon = '\uc774\ub984\uc5c6\ub294\uce74\ub4dc'
+
+        self.assertGreater(len(cards), 3000)
+        self.assertEqual([entry for entry in cards
+                          if set(re.findall(r'dentifiedResourceName = "(.*?)"', entry)) != {icon}], [])
+
     def test_import_item_db_should_define_each_id_once_when_given_the_import_item_db(self):
         # A second entry with the same ID replaces the first one.
         text = (self.ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8')

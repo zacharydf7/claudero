@@ -5,7 +5,7 @@ import {
 } from "../src/journal.ts";
 
 const BESTIARY: Bestiary = { tiers: [1, 25, 100, 250, 500, 1000], bossTiers: [1, 3, 10, 25, 50, 100],
-  eventTiers: [1, 2, 5, 10, 15, 25],
+  halfTiers: [1, 15, 50, 125, 250, 500], quarterTiers: [1, 10, 25, 60, 125, 250], eventTiers: [1, 2, 5, 10, 15, 25],
   tierNames: ["Undiscovered", "Discovered", "Studied", "Mastery I", "Mastery II", "Mastery III", "Mastery IV"],
   bonuses: { drop: [], damage: [], defense: [], exp: [], elite: [] }, foundAt: [], foundMarks: [], echoChance: 100,
   branches: [], monsters: [] };
@@ -27,6 +27,12 @@ test("bestiaryTier_ShouldReachEachTierAtItsKills_WhenGivenARegularMonster", () =
 test("bestiaryTier_ShouldUseTheShorterSteps_WhenGivenABossOrRareSpawn", () => {
   assert.deepEqual(bestiaryTier(BESTIARY, { kind: "boss" }, 10), { tier: 3, next: 25 });
   assert.deepEqual(bestiaryTier(BESTIARY, { kind: "rare" }, 100), { tier: 6, next: null });
+});
+
+test("bestiaryTier_ShouldTakeFewerKills_WhenGivenAScarcerMonster", () => {
+  const last = (scarce?: 1 | 2 | 3) => bestiaryTier(BESTIARY, { kind: "normal", scarce }, 100);
+  assert.deepEqual([last(), last(1), last(2), last(3)],
+    [{ tier: 3, next: 250 }, { tier: 3, next: 125 }, { tier: 4, next: 125 }, { tier: 6, next: null }]);
 });
 
 test("bestiaryTier_ShouldUseTheEventSteps_WhenGivenAnEventBoss", () => {

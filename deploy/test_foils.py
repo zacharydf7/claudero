@@ -16,7 +16,7 @@ class HiddenRollTests(unittest.TestCase):
         number = lambda name: int(re.search(r'\$@%s = (\d+);' % name, script)[1])
         last = lambda name: int(re.search(r'setarray \$@%s, ([\d, ]+);' % name, script)[1].split(', ')[-1])
         self.needed = {name: last(name) * number('SureFoil') // 100
-                       for name in ('BestTier', 'BestBossTier', 'BestEventTier')} | {'elite': number('SureElite')}
+                       for name in ('BestTier', 'BestHalfTier', 'BestQuarterTier', 'BestBossTier', 'BestEventTier')} | {'elite': number('SureElite')}
         steps, up, down = map(int, re.search(
             r'\.@i < (\d+); \.@i\+\+\)\n\t\t\$@SureRise\[\.@i\] = \$@SureRise\[\.@i - 1\] \* (\d+) / (\d+);',
             script).groups())

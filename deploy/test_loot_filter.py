@@ -30,6 +30,8 @@ class LootFilterTests(unittest.TestCase):
         named = {self.ITEMS[item]['Name']: group for item, group in self.GROUPS.items()}
         self.assertEqual(named['Jellopy'], loot_filter.MATERIAL)
         self.assertEqual(named['Fresh Fish'], loot_filter.CONSUMABLE)
+        # Willow's, whose card our mob_db changes
+        self.assertEqual(named['Solid Trunk'], loot_filter.MATERIAL)
         for name in ('Health Potion', 'Fly Wing', 'Oridecon', 'Elunium', 'Old Blue Box'):
             self.assertEqual(named[name], loot_filter.BY_NAME, name)
         # Keys and zeny, and a Poring Card

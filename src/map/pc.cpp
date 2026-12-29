@@ -9039,7 +9039,7 @@ int32 pc_checkjoblevelup(map_session_data *sd)
 /**
  * A bonus the bestiary (npc/custom/bestiary.txt) gives a player against a monster. The account's kills of it
  * (#BestKill) reach a tier on its ladder ($@BestEventTier for a calendar event's bosses, $@BestBossTier for other
- * bosses and rare spawns, $@BestTier for the others), and the bonus's array holds its value at each tier.
+ * bosses and rare spawns, and one by $@BestScarce for the others), and the bonus's array holds its value at each tier.
  * @param sd: Player
  * @param mob_id: Monster
  * @param bonus: Which bonus
@@ -9049,6 +9049,8 @@ int32 pc_bestiary_bonus(const map_session_data& sd, uint32 mob_id, e_bestiary_bo
 {
 	// The script's array for each bonus, by e_bestiary_bonus
 	static const char* arrays[] = { "$@BestDrop", "$@BestDamage", "$@BestDefense", "$@BestExp", "$@BestElite" };
+	// The ladders by how scarce the monster is, as in F_BestLadder
+	static const char* ladders[] = { "$@BestTier", "$@BestHalfTier", "$@BestQuarterTier", "$@BestBossTier" };
 
 	int64 kills = pc_readaccountreg(&sd, reference_uid(add_str("#BestKill"), mob_id));
 
@@ -9058,7 +9060,8 @@ int32 pc_bestiary_bonus(const map_session_data& sd, uint32 mob_id, e_bestiary_bo
 	bool boss = mapreg_readreg(reference_uid(add_str("$@BestBoss"), mob_id)) != 0
 		|| mapreg_readreg(reference_uid(add_str("$@BestRare"), mob_id)) != 0;
 	bool event = mapreg_readreg(reference_uid(add_str("$@BestEvent"), mob_id)) != 0;
-	int32 ladder = add_str(event ? "$@BestEventTier" : boss ? "$@BestBossTier" : "$@BestTier");
+	size_t scarce = boss ? 3 : std::min<size_t>(mapreg_readreg(reference_uid(add_str("$@BestScarce"), mob_id)), 3);
+	int32 ladder = add_str(event ? "$@BestEventTier" : ladders[scarce]);
 	int32 tier = 0;
 
 	// The ladder ends at its first unset (0) entry.

@@ -1264,8 +1264,10 @@ test("refineTimes_ShouldReachPlus15InAboutTenHoursAndPlus20InAboutThirtyMore_Whe
   }
 });
 
-test("savedMarks_ShouldHaveEveryBand_WhenThePaceReportIsUpToDate", () => {
-  assert.deepEqual(savedMarks().map(({ band }) => band), BANDS.map(({ key }) => key));
+test("savedMarks_ShouldHaveEveryBandsIncome_WhenThePaceReportIsUpToDate", () => {
+  const income = (rows: { band: string; perHour: number }[]) => rows.map(({ band, perHour }) => [band, perHour.toFixed(2)]);
+
+  assert.deepEqual(income(savedMarks()), income(marksIncome(game, readJson("./benchmarks.json"))));
 });
 
 test("marksIncome_ShouldBeASteadyStreamThatMakesPurchasesAChoice_WhenGivenTheSavedBenchmarks", () => {
@@ -1274,9 +1276,9 @@ test("marksIncome_ShouldBeASteadyStreamThatMakesPurchasesAChoice_WhenGivenTheSav
   const vacancy = readFileSync(new URL("../../npc/custom/vacancy.txt", import.meta.url), "utf8");
   const vacantMaps = vacancy.match(/setarray \$@VacantMaps\$, (.*);/)![1].split(",").length;
   for (const { band, perHour, chase, wantsOverIncome } of rows) {
-    // A 20-Mark Battle Manual takes about an hour, give or take a fifth. Skyfall is at the top, with the most cards to
-    // find of the third-class bands: a band past it needs lower pay, not a higher limit.
-    assert.ok(perHour >= 15 && perHour <= 24, `${band}: ${perHour} Marks an hour`);
+    // A 20-Mark Battle Manual takes about an hour, and no less than a fifth under it. The Standstill is at the top, with
+    // the most cards to find and many scarce monsters (#327): a band past 25 needs lower pay, not a higher limit.
+    assert.ok(perHour >= 15 && perHour <= 25, `${band}: ${perHour} Marks an hour`);
     // About 40 hours, but less in the first acts, which have the lowest prices. The Vacancy has fewer cards to find
     // while the first of its maps is its only one (#312).
     const firstMapOnly = band === "vacancy" && vacantMaps === 1;

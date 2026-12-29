@@ -1791,6 +1791,21 @@ test("databaseMonster_ShouldShowTheAccountsKillsChancesAndDrops_WhenSignedIn", a
   assert.match(body, /<h2>Also found<\/h2>[^]*?Knife<\/a><\/td>\s*<td>2<\/td>/);
 });
 
+test("databaseMonster_ShouldLeaveOutTheBestiary_WhenTheMonsterIsNotInIt", async () => {
+  const { get, signIn } = setup(undefined, undefined, undefined, { database: loadDatabase(), acts: loadActs() });
+  const body = await (await get("/database/monsters/1085", await signIn())).text();   // a Red Mushroom
+  assert.match(body, /<h2>Your hunting<\/h2>/);
+  assert.doesNotMatch(body, /You haven't defeated one yet|Bestiary[: ]|Undiscovered/);
+});
+
+test("databaseMonster_ShouldKeepTheKillsAndTheirBonus_WhenTheBestiaryDoesNotListAMonsterTheAccountHasKilled", async () => {
+  const { get, signIn, store } = setup(undefined, undefined, undefined, { database: loadDatabase(), acts: loadActs() });
+  // Buwaya, a Memory Instance's last boss
+  store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[2319, 30]]) });
+  const body = await (await get("/database/monsters/2319", await signIn())).text();
+  assert.match(body, /You've defeated <strong>30<\/strong>\.[^]*Bestiary: Studied\./);
+});
+
 test("databaseMonster_ShouldLeaveOutTheAccountsPart_WhenSignedOut", async () => {
   const body = await (await setup().get("/database/monsters/1002")).text();
   assert.doesNotMatch(body, /Your hunting|Your chance|Dropped for you|Also found/);
@@ -3987,7 +4002,7 @@ test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbu
     { ...STACK, itemId: 63804 }, { ...STACK, itemId: 4001, amount: 2 }, { ...STACK, amount: 7 }]);
   const body = await (await get("/journal?tab=album&act=1", await signIn())).text();
   assert.match(body, /<a href="\/journal\?tab=album" class="here" aria-current="page">Album<\/a>/);
-  assert.match(body, /<strong>2 of 1,191<\/strong> cards in your album/);
+  assert.match(body, /<strong>2 of 1,249<\/strong> cards in your album/);
   assert.match(body,
     /Register:<\/strong> 2 cards in your\s+storage and lockers are new to your album: Card 63804, Poring Card\./);
   assert.match(body,
@@ -4096,7 +4111,7 @@ test("journal_ShouldShowTheBinderAndThePickedCardsPanel_WhenGivenACard", async (
   assert.match(body, /<h3>Other cards: [^<]+ to [^<]+<\/h3>/);
   assert.match(body,
     /<a class="sleeve boss"[^]*?<span class="visually-hidden">, missing<\/span><span\s+class="visually-hidden">, boss/);
-  assert.equal(body.match(/<a class="sleeve/g)?.length, 1191);
+  assert.equal(body.match(/<a class="sleeve/g)?.length, 1249);
   // The panel: its rank's bonus marked, and the button that ranks it up with the foil.
   assert.match(body, /<li class="here"><strong>Rank 3:<\/strong>/);
   assert.match(body, /<strong>Rank 4 \(foil\):<\/strong>[^]*?<strong>Rank 5 \(elite card\):<\/strong>/);
