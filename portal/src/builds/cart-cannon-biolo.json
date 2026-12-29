@@ -1,0 +1,2103 @@
+{
+ "name": "Cart Cannon Biolo",
+ "status": "draft",
+ "checked": "2026-12-27",
+ "classes": [5, 18, 4019, 4078, 4259],
+ "reborn": 4019,
+ "styles": ["melee", "ranged"],
+ "given": {
+  "1126": "The Job Master, when you change to Alchemist. Monsters of level 65 and up, or elites of level 45 and up, can drop another, with random bonuses",
+  "1381": "The Job Master, when you change to Merchant"
+ },
+ "focus": "Cart Revolution, then Cart Cannon",
+ "purpose": "Leveling, farming and every boss up to level 215",
+ "mode": "Solo",
+ "budget": "Starter to min-max",
+ "play": "Easy",
+ "gearing": "Cheap: mostly plain gear, improved as you go",
+ "pitch": "Load your cart, point it at a pack and fire. {skill:2477} hits everything within 3 cells of its target from up to 11 cells away, and it never misses. Until you learn it at level 99, {skill:153} swings the same cart at whatever stands next to you, and you have that from your first day as a Merchant.",
+ "audience": "A first character. You don't need to know the class or own anything: all the gear drops from monsters you fight anyway, comes with a class change, or has its source listed here.",
+ "strengths": [
+  "Both of its attacks hit a whole group, and {skill:153} costs only 12 SP.",
+  "{skill:2477} ignores Flee, so you never need HIT once you have it.",
+  "Your shield, armor, glasses and beard are plain pieces you keep from Act 2 to level 215. You improve them instead of replacing them.",
+  "Merchants buy cheaper and sell for more, which pays for potions, refining and crafting."
+ ],
+ "weaknesses": [
+  "Until level 99 you fight at arm's length, and {skill:153} pushes monsters 2 cells away, so you keep stepping after them.",
+  "The first four act bosses take from half a minute to four and a half minutes each, with potions the whole way. That ends when you become a Genetic.",
+  "The change to Genetic turns the build around: new main attack, new stats and new bonuses to look for. You reset your stats once.",
+  "It has no heal of its own."
+ ],
+ "statsWhy": {
+  "str": "ATK. It gets the points you have left once the other stats are where they should be.",
+  "agi": "Attack speed. {skill:153} has no delay of its own, so attack speed is how fast you swing. A new Genetic doesn't need it, and it only comes back late, once your gear has cut most of the After Skill Delay.",
+  "vit": "Max HP. From Act 4 on, bosses have one attack that takes 12,000 HP or more at once, so you need enough to live through it.",
+  "int": "Shortens {skill:2477}'s cast and pays for its SP. {skill:2475} also turns a little of it into damage.",
+  "dex": "33 is enough for {skill:153} to hit in the early acts. For {skill:2477}, each point of DEX shortens the cast as much as two of INT, and the DEX [Masterworks](/guide/masterworks), special gear that drops from level 45 on, get stronger at 50, 70 and 90.",
+  "pow": "The fourth class's own ATK stat. Every trait point goes here."
+ },
+ "breakpoints": [
+  "**A full cart.** {skill:153} does 150% damage with an empty cart and 250% with a full one. Loot counts, so at first just fill it with what you pick up. Once you have 60,000 zeny to spare, 400 {item:612}s from the Catalyst Supplier in the Market Square fill it. {skill:2477} doesn't care how full the cart is.",
+  "**530 for no cast time.** Double your DEX and add your INT, gear included. At 530, {skill:2477} fires at once instead of after 3 seconds. The gear and stats here get you there as a new Genetic. More than 530 does nothing.",
+  "**After Skill Delay.** {skill:2477} makes you wait half a second after each shot. Gear cuts that, but only until your attack speed is what holds you back. The most you can use is 50% at ASPD 175, 60% at 180, 70% at 185 and 80% at 190.",
+  "**40% ATK.** ATK % from gear stops at 40%, and the {item:61429} reaches that by itself at +9. From then on, plain ATK % on anything else is wasted. ATK % against a size or a race has its own limit, so it still counts.",
+  "**Points you put in yourself.** Masterworks check your DEX without gear: 50, 70 and 90 each unlock a bonus. That's why DEX goes to 90 as soon as you're a Genetic."
+ ],
+ "skillOrder": [
+  {"job": 5, "skill": 36, "to": 5, "why": "Opens {skill:39}. Learn both before anything else: without a cart you have no main attack."},
+  {"job": 5, "skill": 39, "to": 10, "why": "At its first level you can rent a cart from the Kafra for 800 zeny, so do that right away. More levels let you walk at full speed with it."},
+  {"job": 5, "skill": 42, "to": 10, "why": "A strong hit on one monster that costs zeny each time. Use it when something won't die, until {skill:153} is stronger."},
+  {"job": 5, "skill": 37, "to": 3, "why": "Potions get cheaper, and {skill:38} needs it."},
+  {"job": 5, "skill": 38, "to": 10, "why": "24% more for everything you sell to a shop."},
+  {"job": 5, "skill": 37, "to": 10, "why": "24% off potions, for the rest of the game."},
+  {"job": 5, "skill": 40, "to": 1, "why": "Identifies what you find, so you don't need Magnifiers."},
+  {"job": 5, "skill": 36, "to": 8, "why": "The last points: carry more loot."},
+  {"job": 18, "skill": 226, "to": 10, "why": "A little ATK if you hold an axe or a sword."},
+  {"job": 18, "skill": 227, "to": 10, "why": "Potions heal you more, and it opens {skill:228}."},
+  {"job": 18, "skill": 228, "to": 10, "why": "Lets you brew your own potions later. It opens {skill:229}."},
+  {"job": 18, "skill": 229, "to": 5, "why": "Opens {skill:230}."},
+  {"job": 18, "skill": 230, "to": 5, "why": "A ranged attack for monsters you can't reach. It takes bottles you have to brew."},
+  {"job": 18, "skill": 231, "to": 5, "why": "Throws potions at friends."},
+  {"job": 18, "skill": 232, "to": 4, "why": "The last points: plants that fight beside you."},
+  {"job": 4019, "skill": 226, "to": 10, "why": "Reborn, you learn the class again from nothing. Start with what helps {skill:153}."},
+  {"job": 4019, "skill": 227, "to": 10, "why": "Potions heal you more."},
+  {"job": 4019, "skill": 228, "to": 10, "why": "Opens {skill:229}."},
+  {"job": 4019, "skill": 229, "to": 5, "why": "Opens {skill:230}."},
+  {"job": 4019, "skill": 230, "to": 5, "why": "Opens {skill:490}."},
+  {"job": 4019, "skill": 490, "to": 9, "why": "The best use for what's left. It takes brewed bottles, so you'll rarely cast it."},
+  {"job": 4078, "skill": 2475, "to": 2, "why": "Opens {skill:2477}. Two points."},
+  {"job": 4078, "skill": 2477, "to": 5, "why": "The build starts here. With your first 7 points as a Genetic, you have it at its highest level."},
+  {"job": 4078, "skill": 2475, "to": 5, "why": "More damage for {skill:2477}, from its level and from your INT."},
+  {"job": 4078, "skill": 2478, "to": 5, "why": "ATK for 90 seconds. Keep it up."},
+  {"job": 4078, "skill": 2474, "to": 5, "why": "ATK with a sword in your hand, which is what you carry."},
+  {"job": 4078, "skill": 5014, "to": 5, "why": "All stats and speed for 30 seconds, for the hardest fights."},
+  {"job": 4078, "skill": 2497, "to": 10, "why": "The plant skills below need it, and so does the fourth class's brewing."},
+  {"job": 4078, "skill": 2476, "to": 10, "why": "The cart swung around you, for when something gets too close."},
+  {"job": 4078, "skill": 2479, "to": 3, "why": "Opens {skill:2482}. The plant skills all take seeds or bottles, so you'll rarely use them."},
+  {"job": 4078, "skill": 2482, "to": 5, "why": "A ring of thorns that keeps monsters away."},
+  {"job": 4078, "skill": 2480, "to": 3, "why": "Opens {skill:2490}."},
+  {"job": 4078, "skill": 2490, "to": 5, "why": "A ring of plants that hurts whatever touches you."},
+  {"job": 4078, "skill": 2492, "to": 3, "why": "Makes monsters around you cast slower."},
+  {"job": 4078, "skill": 2479, "to": 5, "why": "Spare points: there's nothing better left to spend them on."},
+  {"job": 4078, "skill": 2495, "to": 2, "why": "The same."},
+  {"job": 4078, "skill": 2494, "to": 1, "why": "The same."},
+  {"job": 4259, "skill": 5337, "to": 5, "why": "Opens most of the tree. By itself it only makes the plants you summon tougher."},
+  {"job": 4259, "skill": 5346, "to": 3, "why": "Opens {skill:5344}."},
+  {"job": 4259, "skill": 5344, "to": 5, "why": "Makes {skill:2477} hit twice while it's out. Each use takes two High Plant Bottles, and most of the ingredients for those come only from Memory Rifts, so save it for bosses. This build doesn't count on it."},
+  {"job": 4259, "skill": 5336, "to": 5, "why": "Brews the bottles that {skill:5344} uses. It also opens {skill:5338} and {skill:5339}."},
+  {"job": 4259, "skill": 5337, "to": 10, "why": "A tougher {skill:5344}, for when you do use one."},
+  {"job": 4259, "skill": 6005, "to": 5, "why": "A blast around you that takes no bottles, for when something stands on top of you."},
+  {"job": 4259, "skill": 6509, "to": 5, "why": "Another blast, and it lets you cast {skill:6510} for a minute."},
+  {"job": 4259, "skill": 6510, "to": 5, "why": "The third blast. It only works while {skill:6509} is active."},
+  {"job": 4259, "skill": 5346, "to": 5, "why": "Spare points: there's nothing better left to spend them on."},
+  {"job": 4259, "skill": 5345, "to": 5, "why": "The same."},
+  {"job": 4259, "skill": 5348, "to": 5, "why": "The same."},
+  {"job": 4259, "skill": 5338, "to": 5, "why": "Protects your party's gear."},
+  {"job": 4259, "skill": 5339, "to": 4, "why": "The last points."}
+ ],
+ "skipped": "The homunculus skills. A homunculus is a companion that fights beside you, but it costs skill points and supplies, and it levels separately. This build does fine without it.",
+ "rotation": [
+  "Cast {skill:155} every 5 minutes for ATK. Every Merchant has it, so it takes no skill points.",
+  "**Until level 99:** walk into a group so it gathers around you, then hold {skill:153}. It pushes them back 2 cells, so step in and swing again. Fighting with your back to them against a wall keeps them close.",
+  "**As a Genetic:** equip cannonballs, because each shot uses one, and cast {skill:2478} every 90 seconds. Then aim {skill:2477} at the middle of a group and hold it. Stay at the edge of its range.",
+  "**On a boss:** keep your HP above 80%. Put the potion on its own key and press it after every hit you take. With the Max HP this guide asks for, the big attacks only kill you when you're already hurt.",
+  "Save {skill:5014} for a boss that worries you: it lasts 30 seconds and comes back after 50 minutes.",
+  "**About the times in this guide:** the test characters were played by a simple script, with exactly the gear listed. Unless it says otherwise, they fought each boss alone, on open ground outside its own map. On its own map a boss has helpers and tricks, and most can't lose too much HP at once, so expect to take longer. The guides to [the Hollows](/guide/hollows), [the Descent](/guide/descent), [the Throne](/guide/throne), [Emberfall](/guide/ember), [the Glassfall](/guide/glass), [the Tidefall](/guide/tide), [Soulfall](/guide/soul), [Skyfall](/guide/sky), [the Forge's Heart](/guide/forge) and [the Unmade](/guide/unmade) say what each one does."
+ ],
+ "granted": [
+  "{item:61537}: every third {skill:2477} also fires at one more monster within 5 cells of your target. From +15, every second one does.",
+  "{item:61608}: a chance of one of four 10-second buffs when you attack.",
+  "{item:61724}: every 8th skill does one of four things, such as healing you or stunning what's nearby."
+ ],
+ "consumables": [
+  "**{item:612}s:** cheap weight for the cart. See the full cart above.",
+  "**Elemental Converters** give your weapon an element for 20 minutes, and {skill:153} hits with that element. They all have the same name, so read the description: here are the ones for [Water](/database/items/12115) and [Wind](/database/items/12117). The Trail Warden in {map:a1_fild01} gives you two of each element for his third lesson. Save the Water ones for the {monster:31001} and the {monster:31006}, and the Wind ones for the {monster:31021}. Trademistress Ayla in the {map:a2_fild04} trades 3 more for 2 Sun Coins.",
+  "**Cannonballs:** one for each {skill:2477}, from the Catalyst Supplier in the Market Square. {item:18004}s (80 zeny) are the best nearly everywhere. Take {item:18001}s (50 zeny) where most monsters are Undead or Dark: against {monster:31525}, and in {map:a4_soul01}, {map:a4_soul02} and {map:a5_beds}. Take {item:18002}s (50 zeny) against the Holy bosses: the {monster:31055}, {monster:31596} and {monster:31774}.",
+  "**Potions:** the Tool Dealer in every camp has them. {item:60011}s and {item:60013}s are enough in Act 1, {item:60012}s and {item:60014}s from Act 2, and {item:60015}s from Act 4.",
+  "**{item:645} and {item:656}:** attack speed for 30 minutes. Until level 99 that means more swings, and in the late game it lets you use more of your After Skill Delay. The {item:656} needs level 40."
+ ],
+ "progress": [
+  "**Full training:** stay a Merchant until job level 50, around base level 55. You keep STR +5, DEX +5, VIT +4 and ATK +3% for good. Do it again after rebirth for another ATK +3%.",
+  "**Rebirth:** the fourth class needs it, and it can't be done once you're a third class. It's one trip from level 1 to 99 at double EXP, about 800 kills with the gear you already own.",
+  "**One side quest in each act** pays for good: the Herbalist's Satchel in {map:a1_fild02} (2 stat points), the Silted Well in {map:a2_fild01} (Max HP +3%), the Drowned Hymns on the Drowned Isle (5 stat points), the Lantern Road in Lanternhold (Max SP +3%) and the Allfather's Questions in {map:a5_tem01} (all stats +1). The [Lasting bonuses](/guide/lasting) guide has the rest.",
+  "**[Card album](/guide/album):** the Album Keeper trades three spare cards of one set for any other card of that set. That's how you get the cards of monsters that are hard to find. Keep your spares.",
+  "**[Ascendancy](/guide/ascendancy):** one point for every two levels from 101 on. Put 10 in Precision for Far Sight (up to 8% more damage from a distance), then 10 in Might for Opening Blow (25% more on a monster at full HP). The rest go to Might, then Precision.",
+  "**[Zeny](/guide/loot#earning-zeny):** shops pay little for gear, so salvage what you won't wear. Sell the materials monsters drop, and the valuables that a few places in each act are known for, such as the {map:a4_shore}. {skill:38} gets you 24% more for both.",
+  "**[Class mastery](/guide/mastery):** kills as an Alchemist make healing items stronger."
+ ],
+ "duo": "Everything here was tested alone. In a pair, let a tank or a healer hold the pack: {skill:153} works best on monsters that stand still, and {skill:2477} hits all of them around your partner without hurting anyone.",
+ "stages": [
+  {
+   "stage": "beginner",
+   "covers": "Act 1",
+   "level": 36,
+   "job": 5,
+   "jobLevel": 36,
+   "attack": 153,
+   "stats": {"str": 22, "vit": 35, "dex": 33},
+   "intro": "You wear the kit you start with, a mace, a shield and whatever drops. The bonuses below are what one test character ended up with after about 1,000 kills. Yours will have others, and that's fine: any ATK, HP or stat will do. With this gear and a Water converter, the {monster:31001} takes one and a half to three minutes, up to 40 {item:60011}s and 65 {item:60013}s. With the free axe and no shield, bring 75 and 85.",
+   "gear": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1513,
+     "refine": 4,
+     "budget": 1381,
+     "best": {
+      "cards": [63835, 63835, 63837, 63837],
+      "refine": 10,
+      "rolls": [[202, 25], [3, 12], [158, 25], [17, 37]]
+     },
+     "why": "Your free {item:1381} is fine until level 27. After that, a one-handed weapon is better because it leaves room for a shield. {skill:153} only uses its ATK, so the type doesn't matter."
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2103,
+     "rolls": [[5, 9]],
+     "best": {
+      "cards": [63870, 63803, 63803],
+      "refine": 10,
+      "rolls": [[202, 25], [17, 37], [219, 12], [16, 7]]
+     },
+     "why": "HP, DEF and one more bonus. The axe takes both hands, so you can't carry a shield with it."
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2393,
+     "rolls": [[7, 9]],
+     "best": {
+      "item": 2309,
+      "cards": [63822, 63813, 63813],
+      "refine": 10,
+      "rolls": [[202, 25], [17, 37], [16, 7], [3, 12]]
+     },
+     "why": "Four pieces of your starting kit give 10% more EXP, and this one has more HP than anything you'll find in Act 1."
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2512,
+     "rolls": [[1, 278]],
+     "best": {
+      "item": 61729,
+      "cards": [63220, 63220],
+      "refine": 10,
+      "rolls": []
+     },
+     "why": "Nearly everything in Act 1 hits with Neutral, and this cuts that by up to 20%."
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2416,
+     "rolls": [[20, 30]],
+     "best": {
+      "item": 2405,
+      "cards": [63881, 63881],
+      "refine": 10,
+      "rolls": [[202, 25], [16, 7], [17, 37], [219, 12]]
+     },
+     "why": "More HP, and you walk faster."
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5119,
+     "rolls": [[9, 9]],
+     "best": {
+      "item": 2226,
+      "cards": [63815, 63815],
+      "refine": 10,
+      "rolls": [[202, 25], [16, 7], [3, 12], [17, 37]]
+     },
+     "why": "4 points in every stat by level 26. Nothing in Act 1 beats that."
+    },
+    {
+     "slot": "EQI_HEAD_MID",
+     "item": 2203,
+     "rolls": [[7, 7]],
+     "best": {
+      "cards": [63815, 63815],
+      "rolls": [[202, 25], [16, 7], [219, 12], [17, 37]]
+     },
+     "why": "Any glasses do. You wear them for the bonus."
+    },
+    {
+     "slot": "EQI_HEAD_LOW",
+     "item": 2218,
+     "rolls": [[7, 7]],
+     "best": {
+      "cards": [63815, 63815],
+      "rolls": [[202, 25], [16, 7], [219, 12], [17, 37]]
+     },
+     "why": "The same: wear the first mask that drops with something useful on it."
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2628,
+     "best": {
+      "item": 2607,
+      "cards": [63234, 63234],
+      "rolls": [[202, 25], [16, 7], [17, 37], [237, 5]]
+     },
+     "why": "The kit's accessory, with HP and SP."
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "best": {
+      "cards": [63234, 63234],
+      "rolls": [[202, 25], [16, 7], [17, 37], [3, 12]]
+     },
+     "why": "A plain clip has room for a card, and a bonus if you're lucky."
+    },
+    {
+     "slot": "EQI_SHADOW_WEAPON",
+     "item": 64101,
+     "rolls": [[17, 29]],
+     "best": {
+      "rolls": [[17, 37]]
+     },
+     "why": "Charms go in the shadow slots. Any monster can drop one, and higher-level monsters drop better ones. Wear the first of each kind you find. This kind rolls damage."
+    },
+    {
+     "slot": "EQI_SHADOW_SHIELD",
+     "item": 64102,
+     "rolls": [[1, 256]],
+     "best": {
+      "rolls": [[1, 375], [20, 43], [25, 22]]
+     },
+     "why": "This kind rolls HP and defense."
+    },
+    {
+     "slot": "EQI_SHADOW_ARMOR",
+     "item": 64103,
+     "rolls": [[237, 3]],
+     "best": {
+      "rolls": [[3, 12], [9, 12], [1, 375]]
+     },
+     "why": "This kind rolls stats."
+    },
+    {
+     "slot": "EQI_SHADOW_SHOES",
+     "item": 64104,
+     "best": {
+      "rolls": [[16, 7], [3, 12], [5, 12]]
+     },
+     "why": "This kind rolls stats and speed."
+    },
+    {
+     "slot": "EQI_SHADOW_ACC_R",
+     "item": 64105,
+     "why": "Take any that drops. Its best bonuses, such as less After Skill Delay, only matter once you have {skill:2477}."
+    },
+    {
+     "slot": "EQI_SHADOW_ACC_L",
+     "item": 64106,
+     "best": {
+      "rolls": [[3, 12], [5, 12], [4, 12]]
+     },
+     "why": "Take any that drops."
+    }
+   ],
+   "effects": [
+    "Cart Revolution damage. It's rare and by far the best, so wear any piece that has it, and keep it",
+    "ATK",
+    "All Stats and STR",
+    "Max HP",
+    "Attack speed",
+    "DEX, while {skill:153} still misses"
+   ],
+   "upgrades": [
+    "**Bonuses.** The maxed set has four on every piece: an Awakening Shard adds the first, a Growth Shard the second, Ascension Shards the last two. With Cart Revolution damage on everything that can have it, you do about 40 times the damage. It stops helping at level 99, though, so do this for a few pieces at most, and save the rest of your shards for Genetic.",
+    "**Slots and cards.** Socket Shards open them. {item:63835}s and {item:63837}s go in the weapon and {item:63813}s in the armor. Together with the other cards they triple your damage and give you eight times the staying power.",
+    "**Refining to +10.** It adds 13% damage and nearly 50% more staying power. Your free gear can be refined too, but you'll replace most of it, so refine what you'll keep.",
+    "**{item:61729}** from the {monster:31160}, last. It adds very little until the rest is done."
+   ],
+   "roadmap": [
+    {
+     "levels": [1, 10],
+     "where": "{map:a1_fild01}",
+     "goal": "Do the Trail Warden's First Steps, and start the Camp Elder's quests in Hunter's Rest. Keep doing those all the way through Act 1. Put your status points into VIT and DEX until DEX is 33. Reach job level 10 and change to Merchant at the Job Master. Learn {skill:36} and {skill:39}, rent a cart and fill it.",
+     "why": "The change gives you {skill:153} at once, and the weapon to go with it. The Warden's third lesson gives you the converters for the first bosses.",
+     "upgrade": "{skill:153}, {item:1381}, Elemental Converters",
+     "spike": true
+    },
+    {
+     "levels": [10, 19],
+     "where": "{map:a1_fild02}",
+     "goal": "Level in {map:a1_fild02}, and do the Herbalist's Satchel for its 2 stat points.",
+     "why": "Everything here dies in one or two swings, and half of it stands in groups."
+    },
+    {
+     "levels": [19, 27],
+     "where": "{map:a1_fild03}",
+     "goal": "Hunt in {map:a1_fild03}. DEX should reach 33 here.",
+     "why": "You miss a lot before that, and most of your deaths come from too little HP."
+    },
+    {
+     "levels": [27, 33],
+     "where": "{map:a1_dun02}",
+     "goal": "Put on a one-handed weapon and a shield, then start down the Moonlit Hollows. The Camp Elder's last quest sends you to Sister Avel there: do her Moonlit Vigil from floor to floor. STR gets your points now.",
+     "why": "The Vigil's seventh task, the Shrine Seal, opens the door to the last floor. Monsters from level 25 on also drop better gear.",
+     "upgrade": "{item:1513}, {item:2103}"
+    },
+    {
+     "levels": [33, 36],
+     "where": "{map:a1_dun04}",
+     "goal": "Hunt on the last floor until you've made about 1,000 kills in all. Then use a Water converter and beat the {monster:31001}. At 60% HP she steps out of reach and lights four lanterns: break them all within a minute, or she heals.",
+     "why": "Leveling alone only takes you about 200 kills, which isn't enough to find the gear. She opens Act 2.",
+     "upgrade": "Act 2"
+    }
+   ],
+   "farming": [
+    {
+     "monster": 31153,
+     "map": "a1_fild03",
+     "items": [63837],
+     "tip": "They come in packs. The card is for the maxed weapon, and it helps on every animal in the first two acts."
+    },
+    {
+     "monster": 31131,
+     "map": "a1_fild02",
+     "items": [63815],
+     "tip": "HP for your hats. They hardly fight back."
+    },
+    {
+     "monster": 31551,
+     "map": "a1_fild03",
+     "items": [63234],
+     "tip": "The best accessory card until you change to Genetic, so keep all of them."
+    },
+    {
+     "monster": 31160,
+     "map": "a1_fild03",
+     "items": [61729],
+     "tip": "One boss with bodyguards. Kill it when you pass by."
+    },
+    {
+     "monster": 31119,
+     "map": "a1_fild01",
+     "items": [63803],
+     "tip": "For the shield, against animals. Hit one and the rest of the herd comes to you."
+    },
+    {
+     "monster": 31151,
+     "map": "a1_den",
+     "items": [63835],
+     "tip": "You want four of these in the end, for every maxed sword. There's only one Foreman, back 10 minutes after each kill, so trading spare cards at the Album Keeper is usually faster."
+    }
+   ]
+  },
+  {
+   "stage": "intermediate",
+   "covers": "Acts 2 and 3",
+   "level": 72,
+   "job": 18,
+   "jobLevel": 26,
+   "attack": 153,
+   "stats": {"str": 50, "agi": 60, "vit": 48, "dex": 33},
+   "intro": "The Job Master gives you a {item:1126} when you become an Alchemist, and you hold it until level 99. Everything else is still plain gear, now with two bonuses on each piece. Our test character got this from about 2,000 kills in Acts 2 and 3. With a Wind converter, the {monster:31021} took 78 seconds, 26 mana potions and 47 {item:60012}s. You meet the {monster:31006} around level 57, long before you have all of this. Three test characters with ordinary finds beat him at that level in about two and a half minutes on open ground, with 20 health and 65 mana potions. In his own hall he takes up to two minutes more.",
+   "gear": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1126,
+     "refine": 4,
+     "rolls": [[17, 76], [219, 14]],
+     "best": {
+      "item": 61368,
+      "cards": [63835, 63835, 63835, 63837],
+      "refine": 10,
+      "rolls": []
+     },
+     "why": "It's free, and it has two slots for later. Melee damage and ATK are what to look for on it."
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2103,
+     "rolls": [[237, 5], [4, 11]],
+     "best": {
+      "cards": [63870, 63803, 63803],
+      "refine": 10,
+      "rolls": [[17, 62], [5, 17], [3, 17], [9, 17]]
+     },
+     "why": "A shield can have the same bonuses as armor, so any shield with two good ones is right."
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2314,
+     "refine": 4,
+     "rolls": [[16, 8], [17, 40]],
+     "budget": 2393,
+     "best": {
+      "cards": [63813, 63813, 63822],
+      "refine": 10,
+      "rolls": [[202, 45], [17, 100], [237, 10], [219, 25]]
+     },
+     "why": "It has more DEF than your starting clothes. Change when you find one with two good bonuses."
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2512,
+     "rolls": [[3, 10], [5, 10]],
+     "best": {
+      "item": 61335,
+      "cards": [63220, 63220],
+      "refine": 10,
+      "rolls": []
+     },
+     "why": "Still the best against Neutral hits. Act 2 and 3 monsters have plenty of those."
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2416,
+     "rolls": [[7, 10], [5, 7]],
+     "best": {
+      "item": 67101,
+      "cards": [63881, 63868],
+      "refine": 10,
+      "rolls": [[202, 45], [3, 22], [219, 25], [17, 100]]
+     },
+     "why": "HP and walking speed. Keep them until your first Masterwork boots."
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5119,
+     "refine": 4,
+     "rolls": [[5, 7], [16, 5]],
+     "best": {
+      "item": 2230,
+      "cards": [63029, 63029],
+      "refine": 10,
+      "rolls": [[202, 45], [3, 22], [158, 45], [17, 100]]
+     },
+     "why": "5 points in every stat from level 39 on. Refine it: hats hold up longest of all the starting gear."
+    },
+    {
+     "slot": "EQI_HEAD_MID",
+     "item": 2242,
+     "rolls": [[9, 11], [1, 550]],
+     "best": {
+      "cards": [63029, 63029],
+      "rolls": [[202, 45], [237, 10], [17, 100], [1, 1375]]
+     },
+     "why": "Worn for its bonuses. Max HP is easiest to find."
+    },
+    {
+     "slot": "EQI_HEAD_LOW",
+     "item": 2241,
+     "rolls": [[1, 476], [20, 38]],
+     "best": {
+      "cards": [63029, 63029],
+      "rolls": [[17, 62], [3, 17], [9, 17], [202, 35]]
+     },
+     "why": "The same as the glasses."
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "rolls": [[237, 7], [17, 64]],
+     "best": {
+      "item": 67119,
+      "cards": [63234, 63234],
+      "rolls": [[202, 45], [17, 100], [3, 22], [1, 1375]]
+     },
+     "why": "A plain clip, for its bonuses."
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2628,
+     "rolls": [[5, 10], [17, 20]],
+     "best": {
+      "item": 67119,
+      "cards": [63234, 63234],
+      "rolls": [[17, 100], [3, 22], [237, 10], [5, 22]]
+     },
+     "why": "HP and SP until you find a second clip with better bonuses."
+    },
+    {
+     "slot": "EQI_SHADOW_WEAPON",
+     "item": 64121,
+     "rolls": [[17, 42]],
+     "best": {
+      "rolls": [[17, 100]]
+     },
+     "why": "From level 45 on you can wear Bright charms, whose bonuses are twice as big."
+    },
+    {
+     "slot": "EQI_SHADOW_SHIELD",
+     "item": 64122,
+     "rolls": [[20, 53], [1, 671]],
+     "best": {
+      "rolls": [[20, 75], [1, 1375], [25, 37]]
+     },
+     "why": "HP and DEF."
+    },
+    {
+     "slot": "EQI_SHADOW_ARMOR",
+     "item": 64123,
+     "rolls": [[237, 6], [3, 17]],
+     "best": {
+      "rolls": [[5, 22], [3, 22], [9, 22]]
+     },
+     "why": "All Stats is the best thing it can have."
+    },
+    {
+     "slot": "EQI_SHADOW_SHOES",
+     "item": 64124,
+     "rolls": [[4, 16], [5, 15]],
+     "best": {
+      "rolls": [[3, 22], [5, 22], [4, 22]]
+     },
+     "why": "AGI for speed, VIT for HP."
+    },
+    {
+     "slot": "EQI_SHADOW_ACC_R",
+     "item": 64125,
+     "why": "Any."
+    },
+    {
+     "slot": "EQI_SHADOW_ACC_L",
+     "item": 64126,
+     "rolls": [[4, 12]],
+     "best": {
+      "rolls": [[3, 22], [5, 22], [4, 22]]
+     },
+     "why": "Any will do. These are the bonuses ours had."
+    }
+   ],
+   "effects": [
+    "Cart Revolution damage: rare, so keep every piece that has it",
+    "ATK, and melee damage",
+    "Attack speed and AGI",
+    "All Stats and STR",
+    "Max HP and VIT"
+   ],
+   "upgrades": [
+    "**Bonuses.** The third and fourth on each piece take Ascension Shards. With four good ones everywhere, you do about 40 times the damage. Bonuses roll higher once you reach level 41, and again at 71. Save most of your Ascension Shards for Genetic all the same: these bonuses stop helping at level 99.",
+    "**Slots and cards.** They triple your damage and double what you can take: the weapon first, then the accessories.",
+    "**{item:61368}.** It has ATK +19%. Then the Masterwork boots and rings.",
+    "**Refining to +10.** Only 5% more damage here, but a quarter more staying power."
+   ],
+   "roadmap": [
+    {
+     "levels": [36, 45],
+     "where": "{map:a2_fild01}",
+     "goal": "Cross {map:a2_fild01} and {map:a2_fild03}. Do the side quest called the Silted Well in the first one.",
+     "why": "Max HP +3% for good, on a map you have to cross anyway."
+    },
+    {
+     "levels": [45, 55],
+     "where": "{map:a2_dun02}",
+     "goal": "Go through {map:a2_fild04} and down the Sun King's Descent. Stay a Merchant until job level 50.",
+     "why": "You keep the Merchant's stat bonuses for good, and Bright charms drop from here on.",
+     "upgrade": "Full training"
+    },
+    {
+     "levels": [55, 57],
+     "where": "{map:a2_dun04}",
+     "goal": "Change to Alchemist. Then use your second Water converter and beat the {monster:31006}. When his light goes out, turn the four dark mirrors around the throne: that saves you up to two minutes.",
+     "why": "He opens Act 3.",
+     "upgrade": "{item:1126}, Act 3",
+     "spike": true
+    },
+    {
+     "levels": [57, 66],
+     "where": "{map:a3_fild02}",
+     "goal": "Put on your Saber and shield and level through {map:a3_fild01} and {map:a3_fild02}. AGI gets most of your points until it's 60.",
+     "why": "Each point of attack speed is another swing, and monsters here have a lot more HP.",
+     "upgrade": "{item:67000}"
+    },
+    {
+     "levels": [66, 72],
+     "where": "{map:a3_fild04}",
+     "goal": "Hunt in {map:a3_fild04} until about 2,000 kills since the {monster:31001}. Then take a Wind converter to the {monster:31021}.",
+     "why": "It's a long fight, and the Wind converter cuts it by a quarter. When he levels his trident, step off its line, and when a whirlpool opens under you, get at least 6 cells away. Gear from here on is a tier better, so check what drops.",
+     "upgrade": "Act 4"
+    }
+   ],
+   "farming": [
+    {
+     "monster": 31280,
+     "map": "a3_fild03",
+     "items": [61335],
+     "tip": "HP for the maxed set. They hang around the webs in the middle."
+    },
+    {
+     "monster": 31316,
+     "map": "a3_cove",
+     "items": [61368],
+     "tip": "The best weapon you can wear before the {item:61429}. You need level 69 for it."
+    },
+    {
+     "monster": 31307,
+     "map": "a3_fild05",
+     "items": [63029],
+     "tip": "Six for the hats in the maxed set."
+    },
+    {
+     "monster": 31067,
+     "map": "a1_dun02",
+     "items": [63868],
+     "tip": "Shoes. You'll use two of these until level 185."
+    },
+    {
+     "monster": 31069,
+     "map": "a1_dun03",
+     "items": [63870],
+     "tip": "For the shield, against arrows and spells from a distance."
+    }
+   ]
+  },
+  {
+   "stage": "advanced",
+   "covers": "Acts 4 and 5",
+   "level": 99,
+   "job": 18,
+   "jobLevel": 50,
+   "attack": 153,
+   "stats": {"str": 78, "agi": 78, "vit": 60, "dex": 48},
+   "intro": "The same Saber, shield and mail, refined to +4 or +5, with better bonuses on them. Masterworks start to replace the starting kit. Our test character got this from about 3,000 kills. The {monster:31033} took 26 to 41 seconds, up to 34 {item:60012}s and 10 {item:60015}s, with this gear or the easier pieces. Below half HP he casts Grand Darkness, which does about 12,000 damage at once. At level 88 it killed a test character with 12,700 Max HP. The ones with about 14,000 and full health lived, but some of them only just. Get at least 14,000 Max HP before you go in, and step away from him when he starts to cast.",
+   "gear": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1126,
+     "refine": 5,
+     "rolls": [[219, 21], [17, 95]],
+     "best": {
+      "item": 61429,
+      "cards": [63835, 63835, 63835, 63837],
+      "refine": 12,
+      "rolls": []
+     },
+     "why": "Nothing you'll easily find is better before level 99. Look for melee damage, ATK and Cart Revolution damage, but save your shards for Genetic."
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2103,
+     "refine": 4,
+     "rolls": [[237, 6], [4, 13]],
+     "best": {
+      "item": 67134,
+      "cards": [63803, 63803, 63870],
+      "refine": 12,
+      "rolls": [[202, 62], [20, 100], [5, 30], [17, 150]]
+     },
+     "why": "All Stats and AGI, or anything else that's good. It stays with you to the end."
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2314,
+     "refine": 5,
+     "rolls": [[202, 25], [219, 18]],
+     "best": {
+      "cards": [63813, 63813, 63813],
+      "refine": 12,
+      "rolls": [[202, 62], [237, 12], [219, 32], [17, 150]]
+     },
+     "why": "You keep the mail to the end, but not these bonuses: Cart Revolution and melee damage stop helping at level 99. Wear what drops, and craft on it later."
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 67006,
+     "refine": 4,
+     "rolls": [[7, 13], [220, 13]],
+     "budget": 2512,
+     "best": {
+      "item": 61439,
+      "cards": [63220, 63220],
+      "refine": 12,
+      "rolls": []
+     },
+     "why": "Max HP +10% by itself. It takes over from the {item:2512} as soon as you find one."
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 67000,
+     "refine": 4,
+     "rolls": [[9, 12], [20, 40]],
+     "budget": 2416,
+     "best": {
+      "item": 67101,
+      "cards": [63868, 63868],
+      "refine": 12,
+      "rolls": [[158, 45], [17, 100], [20, 75], [5, 22]]
+     },
+     "why": "They get stronger with the STR you put in: ATK +20 at 50 and again at 70."
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5119,
+     "refine": 5,
+     "rolls": [[4, 7], [220, 7]],
+     "best": {
+      "item": 67132,
+      "cards": [63164, 63164],
+      "refine": 12,
+      "rolls": [[202, 62], [219, 32], [17, 150], [3, 30]]
+     },
+     "why": "Still 5 points in every stat."
+    },
+    {
+     "slot": "EQI_HEAD_MID",
+     "item": 2242,
+     "rolls": [[5, 13], [1, 550]],
+     "best": {
+      "cards": [63164, 63164],
+      "rolls": [[17, 100], [20, 75], [5, 22], [237, 10]]
+     },
+     "why": "HP and VIT."
+    },
+    {
+     "slot": "EQI_HEAD_LOW",
+     "item": 2241,
+     "rolls": [[1, 526], [237, 4]],
+     "best": {
+      "cards": [63164, 63164],
+      "rolls": [[202, 35], [17, 62], [5, 17], [3, 17]]
+     },
+     "why": "HP and All Stats."
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 67009,
+     "rolls": [[219, 19], [4, 21]],
+     "budget": 2607,
+     "best": {
+      "item": 67119,
+      "cards": [63234, 63234],
+      "rolls": [[202, 62], [17, 150], [20, 100], [5, 30]]
+     },
+     "why": "The same idea as the boots: ATK +80 with 70 STR of your own."
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "rolls": [[17, 74]],
+     "best": {
+      "item": 67119,
+      "cards": [63234, 63234],
+      "rolls": [[17, 150], [20, 100], [5, 30], [237, 12]]
+     },
+     "why": "ATK, or a second Masterwork ring if one drops."
+    },
+    {
+     "slot": "EQI_SHADOW_WEAPON",
+     "item": 64131,
+     "rolls": [[17, 79]],
+     "best": {
+      "rolls": [[17, 150]]
+     },
+     "why": "From level 65 on, Blazing charms."
+    },
+    {
+     "slot": "EQI_SHADOW_SHIELD",
+     "item": 64132,
+     "rolls": [[25, 31], [220, 16]],
+     "best": {
+      "rolls": [[20, 100], [1, 2250]]
+     },
+     "why": "Less damage from Neutral and from melee, which is what bosses hit you with most."
+    },
+    {
+     "slot": "EQI_SHADOW_ARMOR",
+     "item": 64133,
+     "rolls": [[237, 7], [4, 15]],
+     "best": {
+      "rolls": [[5, 30], [237, 12], [3, 30]]
+     },
+     "why": "All Stats."
+    },
+    {
+     "slot": "EQI_SHADOW_SHOES",
+     "item": 64134,
+     "rolls": [[7, 18], [4, 16]],
+     "best": {
+      "rolls": [[5, 30], [3, 30], [4, 30]]
+     },
+     "why": "AGI and DEX."
+    },
+    {
+     "slot": "EQI_SHADOW_ACC_R",
+     "item": 64135,
+     "why": "Start keeping any that cut After Skill Delay. You'll want them at level 99."
+    },
+    {
+     "slot": "EQI_SHADOW_ACC_L",
+     "item": 64136,
+     "rolls": [[7, 20], [4, 12]],
+     "best": {
+      "rolls": [[3, 30], [5, 30], [4, 30]]
+     },
+     "why": "Any will do. These are the bonuses ours had."
+    }
+   ],
+   "effects": [
+    "Cart Revolution damage",
+    "Melee damage",
+    "ATK",
+    "Max HP",
+    "Attack speed and AGI",
+    "All Stats and STR",
+    "Save for level 99: After Skill Delay, DEX, ranged damage and Cart Cannon damage"
+   ],
+   "upgrades": [
+    "**Don't max this set unless you mean to stay here.** You leave {skill:153} behind at level 99, and its bonuses go with it. Only refines and Max HP cards stay useful. Save your shards for Genetic.",
+    "**If you max it anyway,** get the {item:61429} first: it's your weapon for the next 100 levels.",
+    "**Bonuses,** then cards, then refining to +12, in the same order as before."
+   ],
+   "roadmap": [
+    {
+     "levels": [72, 80],
+     "where": "{map:a4_shore}",
+     "goal": "Level on the {map:a4_shore}. Do the side quest called the Lantern Road in Lanternhold on the way.",
+     "why": "Max SP +3% for good."
+    },
+    {
+     "levels": [80, 86],
+     "where": "{map:a4_dun02}",
+     "goal": "Hunt on the second and third floors of the Damned City. Bring VIT to 60.",
+     "why": "You need the HP for the next boss.",
+     "upgrade": "{item:67006}"
+    },
+    {
+     "levels": [86, 90],
+     "where": "{map:a4_dun04}",
+     "goal": "Clear the {map:a4_dun04}, then beat the {monster:31033} with 14,000 Max HP and full health.",
+     "why": "He opens Act 5. The gear above has just under 14,000 Max HP even at level 99, so swap in pieces with more Max HP just for him.",
+     "upgrade": "Act 5",
+     "spike": true
+    },
+    {
+     "levels": [90, 99],
+     "where": "{map:a5_ice02}",
+     "goal": "Level through {map:a5_fild02}, {map:a5_ice02} and {map:a5_tem01}. Do the Allfather's Questions there.",
+     "why": "This is the slowest part of the build: we managed 4 to 12 kills a minute alone. Don't fight the {monster:31055} yet. She beat the test Alchemist every time, and as a Genetic you win in seconds."
+    },
+    {
+     "levels": [99, 99],
+     "where": "The Job Master",
+     "goal": "At base level 99 and job level 50, spend your skill points, put your cart away and be reborn. Put all your gear in storage.",
+     "why": "The fourth class needs it, and you get 100 more status points and 25% more HP. Once you take the third class, it's too late.",
+     "upgrade": "Rebirth",
+     "spike": true
+    }
+   ],
+   "farming": [
+    {
+     "monster": 31379,
+     "map": "a4_dun04",
+     "items": [61429],
+     "tip": "The one unique worth hunting for. It carries you from level 99 to 185 and beyond. Expect it to take a while, and don't wait for it: you'll be much faster at this as a Genetic."
+    },
+    {
+     "monster": 31038,
+     "map": "a5_ice02",
+     "items": [61439],
+     "tip": "HP for the maxed set."
+    }
+   ]
+  },
+  {
+   "stage": "third",
+   "covers": "rebirth and the end of Act 5",
+   "level": 99,
+   "job": 4078,
+   "jobLevel": 15,
+   "attack": 2477,
+   "stats": {"str": 48, "vit": 92, "int": 33, "dex": 90},
+   "reset": true,
+   "intro": "The turning point. Level back from 1 to 99 with the gear in your storage, change to Creator and then Genetic, and spend your first 7 skill points on {skill:2475} 2 and {skill:2477} 5. You now want ranged damage, DEX and After Skill Delay instead of melee damage and attack speed, so reset your stats and go through everything you've kept. In this set, DEX counted twice plus INT comes to well over 530, so your cast is gone. It killed the {monster:31033} in about 7 seconds. The {monster:31055} has a single attack that does up to 18,000 damage, and at level 99 it killed the test character about half the time. At level 104 with 100 VIT, the character won all four fights in about 6 seconds each, and four more in about 8 with the easier pieces. One of them was very close, so start at full HP.",
+   "gear": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1126,
+     "refine": 5,
+     "rolls": [[17, 101], [3, 16]],
+     "best": {
+      "item": 61429,
+      "cards": [63837, 63837, 63835, 63835],
+      "refine": 12,
+      "rolls": []
+     },
+     "why": "Your old Saber again. Melee damage does nothing for {skill:2477}: you want ATK here."
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2103,
+     "refine": 4,
+     "rolls": [[237, 6], [9, 12]],
+     "best": {
+      "item": 67134,
+      "cards": [63130, 63130, 63130],
+      "refine": 12,
+      "rolls": [[466, 62], [20, 100], [17, 150], [237, 12]]
+     },
+     "why": "All Stats and Max HP."
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2314,
+     "refine": 5,
+     "rolls": [[7, 15], [171, 14]],
+     "best": {
+      "cards": [63813, 63813, 63813],
+      "refine": 12,
+      "rolls": [[466, 62], [237, 12], [171, 26], [17, 150]]
+     },
+     "why": "DEX and After Skill Delay on one piece is just what you need now."
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 67007,
+     "refine": 4,
+     "rolls": [[220, 13], [20, 50]],
+     "budget": 2512,
+     "best": {
+      "item": 67114,
+      "cards": [63013, 63013],
+      "refine": 12,
+      "rolls": [[466, 62], [237, 12], [158, 62], [17, 150]]
+     },
+     "why": "DEX +6 and ranged damage +6%, and more as you refine it. This is the Masterwork to keep an eye out for."
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 67004,
+     "refine": 4,
+     "rolls": [[5, 14], [1, 896]],
+     "budget": 2416,
+     "best": {
+      "item": 67108,
+      "cards": [63868, 63868],
+      "refine": 12,
+      "rolls": [[237, 10], [171, 21], [17, 100], [20, 75]]
+     },
+     "why": "DEX +6 and ranged damage +8%, because you have 90 DEX of your own."
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5119,
+     "refine": 5,
+     "rolls": [[4, 10], [237, 3]],
+     "best": {
+      "item": 67132,
+      "cards": [63914, 63914],
+      "refine": 12,
+      "rolls": [[466, 62], [17, 150], [237, 12], [5, 30]]
+     },
+     "why": "5 points in every stat, and that includes DEX and INT."
+    },
+    {
+     "slot": "EQI_HEAD_MID",
+     "item": 2242,
+     "rolls": [[1, 896], [237, 5]],
+     "best": {
+      "cards": [63914, 63914],
+      "rolls": [[237, 10], [171, 21], [20, 75], [5, 22]]
+     },
+     "why": "HP and All Stats."
+    },
+    {
+     "slot": "EQI_HEAD_LOW",
+     "item": 2241,
+     "rolls": [[220, 9], [1, 390]],
+     "best": {
+      "cards": [63119, 63119],
+      "rolls": [[466, 35], [20, 56], [5, 17], [237, 7]]
+     },
+     "why": "HP."
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 67013,
+     "rolls": [[7, 22]],
+     "budget": 2607,
+     "best": {
+      "item": 67126,
+      "cards": [63984, 63984],
+      "rolls": [[17, 150], [3, 30], [20, 100], [237, 12]]
+     },
+     "why": "DEX +6 and ranged damage +12% with 90 DEX of your own. A second one is better than the clip."
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "rolls": [[7, 12]],
+     "best": {
+      "item": 67126,
+      "cards": [63984, 63842],
+      "rolls": [[17, 150], [3, 30], [20, 100], [237, 12]]
+     },
+     "why": "DEX, until you find a second glove."
+    },
+    {
+     "slot": "EQI_SHADOW_WEAPON",
+     "item": 64131,
+     "best": {
+      "rolls": [[17, 150]]
+     },
+     "why": "Any with ATK, if you find one."
+    },
+    {
+     "slot": "EQI_SHADOW_SHIELD",
+     "item": 64132,
+     "rolls": [[25, 31], [220, 17]],
+     "best": {
+      "rolls": [[20, 100], [1, 2250]]
+     },
+     "why": "Neutral and melee resistance, for the {monster:31055}."
+    },
+    {
+     "slot": "EQI_SHADOW_ARMOR",
+     "item": 64133,
+     "rolls": [[237, 7], [6, 22]],
+     "best": {
+      "rolls": [[3, 30], [5, 30], [237, 12]]
+     },
+     "why": "All Stats and INT."
+    },
+    {
+     "slot": "EQI_SHADOW_SHOES",
+     "item": 64134,
+     "rolls": [[7, 16], [6, 18]],
+     "best": {
+      "rolls": [[5, 30], [3, 30], [4, 30]]
+     },
+     "why": "DEX and INT, for the cast time."
+    },
+    {
+     "slot": "EQI_SHADOW_ACC_R",
+     "item": 64135,
+     "rolls": [[171, 18]],
+     "best": {
+      "rolls": [[171, 26]]
+     },
+     "why": "After Skill Delay, if you kept one."
+    },
+    {
+     "slot": "EQI_SHADOW_ACC_L",
+     "item": 64136,
+     "rolls": [[7, 21], [6, 17]],
+     "best": {
+      "rolls": [[5, 30], [4, 30], [3, 30]]
+     },
+     "why": "DEX and INT again."
+    }
+   ],
+   "effects": [
+    "Cart Cannon damage: rare, so keep every piece that has it",
+    "DEX and INT until the cast is gone (530)",
+    "After Skill Delay",
+    "ATK",
+    "Ranged damage",
+    "Max HP",
+    "Not melee damage, HIT or Cart Revolution damage: they do nothing for you now"
+   ],
+   "upgrades": [
+    "**Cart Cannon damage.** Use the Awakening, Growth and Ascension Shards you've saved now, not earlier. A plain shard gives it less than 1 time in 100. Add a Force catalyst, which elites, mini-bosses and MVPs drop, and it's about 1 in 30. With two of them, it's about 1 in 15. Four crafted bonuses on every piece give you about 100 times the damage, more than everything else together.",
+    "**After Skill Delay to about 80%** along with it. That's all your attack speed can use in this set.",
+    "**Slots and cards.** 55% more damage and three times the staying power. Fill the sword first: two {item:63837}s and two {item:63835}s. Two {item:63119}s and one {item:63842} take your ranged damage to its limit, so all the other cards give HP.",
+    "**Refining to +12.** 12% more damage and a fifth more staying power.",
+    "**{item:67132} and {item:67134}** from the Fallen Monastery, a [Venture](/guide/ventures) for levels 90 to 99 that starts at Brother Anselm in Skyreach. One chest in three holds a Masterwork, picked from four, so count on about 12 runs for each. Go before level 105: after that the chest gives less, and from level 120 nothing."
+   ],
+   "roadmap": [
+    {
+     "levels": [1, 55],
+     "where": "Acts 1 and 2",
+     "goal": "Reborn, you start with no stats and no skills. Raise both as you did the first time, and wear your old gear as soon as your level allows it. Go from map to map at double EXP. Stay a High Merchant, the reborn Merchant, until job level 50.",
+     "why": "ATK +3% for good on top of the first. Your first kill of each act boss after rebirth completes your current base and job level.",
+     "upgrade": "Full training"
+    },
+    {
+     "levels": [55, 99],
+     "where": "Acts 3 to 5",
+     "goal": "Change to Creator and go straight back up.",
+     "why": "About 700 kills. You've been here before, and now you're overgeared."
+    },
+    {
+     "levels": [99, 99],
+     "where": "The Job Master",
+     "goal": "Change to Genetic at job level 50. Reset your stats, put them in as the Stats table shows for level 99 after a stat reset, swap your gear and buy cannonballs.",
+     "why": "The reset costs 49,500 zeny.",
+     "upgrade": "{skill:2477}",
+     "spike": true
+    },
+    {
+     "levels": [99, 104],
+     "where": "{map:a5_dun04}",
+     "goal": "Clear the {map:a5_dun04}'s guards from a distance until level 104. All of your points go into VIT, up to 100.",
+     "why": "We made 60 kills a minute here, so this takes minutes. It's what lets you live through the {monster:31055}'s big hit."
+    },
+    {
+     "levels": [104, 105],
+     "where": "{map:a5_dun04}",
+     "goal": "Do the Skyward Seer's four quests in Skyreach, one after another: {monster:31052}, {monster:31053}, the {monster:31054} and the {monster:31055}. Take each quest before the fight, and go back to her after it. Load {item:18002}s for the Queen.",
+     "why": "Handing in the last one opens Emberfall and every area after it.",
+     "upgrade": "Emberfall, re-forging",
+     "spike": true
+    }
+   ],
+   "farming": [
+    {
+     "monster": 31379,
+     "map": "a4_dun04",
+     "items": [61429],
+     "tip": "Come back for it now that they die in one or two shots. Count on a few hours."
+    },
+    {
+     "monster": 31268,
+     "map": "a3_root02",
+     "items": [63984],
+     "tip": "HP for the accessories. You need three."
+    },
+    {
+     "monster": 31384,
+     "map": "a5_fild02",
+     "items": [63119],
+     "tip": "Two for the beard. You keep using them until level 185."
+    },
+    {
+     "monster": 31291,
+     "map": "a3_nest",
+     "items": [63013],
+     "tip": "Two for the garment. They sit still."
+    },
+    {
+     "monster": 31390,
+     "map": "a5_wyrm02",
+     "items": [63130],
+     "tip": "Three for the maxed shield."
+    }
+   ]
+  },
+  {
+   "stage": "emberfall",
+   "through": "tidefall",
+   "covers": "levels 105 to 140",
+   "level": 125,
+   "job": 4078,
+   "jobLevel": 35,
+   "attack": 2477,
+   "stats": {"str": 88, "vit": 100, "int": 65, "dex": 90},
+   "intro": "The areas after the story. Two or three bonuses on most pieces now, and the Artisan re-forges your old gear so it can hold bigger ones. Our test character got this from about 6,000 kills. It beat the {monster:31503} in under 5 seconds, and {monster:31525} and {monster:31548} in 6 to 7. With the easier pieces, the {monster:31503} took 8 seconds and the other two about 17. At level 110, still in the previous stage's gear, the {monster:31503} took 21 seconds and 17 {item:60012}s.",
+   "gear": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 61429,
+     "refine": 6,
+     "budget": 1126,
+     "best": {
+      "cards": [63835, 63835, 63835, 63940],
+      "refine": 15
+     },
+     "why": "ATK +21%, ATK +12% against Undead and Demons, and more with every refine. It drops from the {monster:31379}s in the {map:a4_dun04}.",
+     "cap": "At +9 this sword alone reaches the 40% limit. Take it to +10 and beyond for the maxed set, where its other bonuses still count, but not for the ATK %."
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2103,
+     "refine": 6,
+     "step": 2,
+     "rolls": [[466, 56], [237, 12], [7, 26]],
+     "best": {
+      "item": 61511,
+      "cards": [63202, 63202, 63202],
+      "refine": 15,
+      "step": 3,
+      "rolls": [[158, 65]]
+     },
+     "why": "Any shield with three good bonuses. Cart Cannon damage is the best one it can have, then ATK, All Stats and DEX."
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2314,
+     "refine": 6,
+     "step": 2,
+     "rolls": [[7, 26], [171, 20], [9, 30]],
+     "best": {
+      "item": 61188,
+      "cards": [63199, 63199, 63199],
+      "refine": 15,
+      "step": 0,
+      "rolls": []
+     },
+     "why": "The same mail as before, re-forged. Look for After Skill Delay, then DEX and Max HP."
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 67114,
+     "refine": 6,
+     "step": 2,
+     "rolls": [[220, 22], [20, 134], [5, 26]],
+     "budget": 2503,
+     "best": {
+      "cards": [63013, 63013],
+      "refine": 15,
+      "step": 3,
+      "rolls": [[466, 81], [237, 16], [171, 30], [17, 300]]
+     },
+     "why": "The same cloak, attuned to Precision by the Artisan for 3% more ranged damage. That costs an Ascension Shard and 100 Shard Dust, which you get by salvaging gear."
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 67108,
+     "refine": 6,
+     "step": 2,
+     "rolls": [[1, 2657], [4, 22]],
+     "budget": 2405,
+     "best": {
+      "cards": [63868, 63868],
+      "refine": 15,
+      "step": 3,
+      "rolls": [[466, 81], [17, 300], [20, 200], [171, 30]]
+     },
+     "why": "The same, for the boots."
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 2230,
+     "refine": 6,
+     "step": 2,
+     "rolls": [[237, 8], [20, 107]],
+     "budget": 5119,
+     "best": {
+      "item": 67132,
+      "cards": [63164, 63164],
+      "refine": 15,
+      "step": 3,
+      "rolls": [[466, 81], [17, 300], [4, 41], [237, 16]]
+     },
+     "why": "At +6 with good bonuses, it's finally better than your starting hat."
+    },
+    {
+     "slot": "EQI_HEAD_MID",
+     "item": 2242,
+     "step": 2,
+     "rolls": [[20, 107], [9, 19]],
+     "best": {
+      "cards": [63164, 63164],
+      "step": 3,
+      "rolls": [[17, 300], [237, 16], [20, 200], [5, 41]]
+     },
+     "why": "Max HP and DEF."
+    },
+    {
+     "slot": "EQI_HEAD_LOW",
+     "item": 2241,
+     "step": 2,
+     "rolls": [[7, 20], [4, 20]],
+     "best": {
+      "cards": [63119, 63119],
+      "step": 3,
+      "rolls": [[17, 300], [20, 200], [5, 41], [237, 16]]
+     },
+     "why": "DEX and AGI."
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 67126,
+     "cards": [63195],
+     "step": 2,
+     "rolls": [[17, 196], [7, 25], [171, 22]],
+     "budget": 2607,
+     "best": {
+      "cards": [63976, 63195],
+      "step": 3,
+      "rolls": [[17, 300], [20, 200], [466, 81], [237, 16]]
+     },
+     "why": "The {item:63195} gives ranged damage +12%, DEX and HIT. It's worth hunting for one."
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 67126,
+     "step": 2,
+     "rolls": [[166, 32], [7, 20]],
+     "budget": 2607,
+     "best": {
+      "item": 61537,
+      "cards": [63976, 63195],
+      "refine": 15,
+      "step": 3,
+      "rolls": [[17, 240]]
+     },
+     "why": "Your second glove."
+    },
+    {
+     "slot": "EQI_SHADOW_WEAPON",
+     "item": 64141,
+     "best": {
+      "rolls": [[17, 150]]
+     },
+     "why": "Searing charms from level 100 on. Damage against Medium monsters is the bonus to look for, since most things are Medium, but one without bonuses does for now."
+    },
+    {
+     "slot": "EQI_SHADOW_SHIELD",
+     "item": 64142,
+     "rolls": [[25, 35], [220, 17]],
+     "best": {
+      "rolls": [[20, 100], [1, 2250]]
+     },
+     "why": "Neutral and melee resistance."
+    },
+    {
+     "slot": "EQI_SHADOW_ARMOR",
+     "item": 64143,
+     "rolls": [[237, 9], [9, 20]],
+     "best": {
+      "rolls": [[4, 30], [237, 12], [5, 30]]
+     },
+     "why": "All Stats and Max HP."
+    },
+    {
+     "slot": "EQI_SHADOW_SHOES",
+     "item": 64144,
+     "rolls": [[6, 23], [5, 19]],
+     "best": {
+      "rolls": [[5, 30], [3, 30], [6, 30]]
+     },
+     "why": "INT and VIT."
+    },
+    {
+     "slot": "EQI_SHADOW_ACC_R",
+     "item": 64145,
+     "best": {
+      "rolls": [[171, 26]]
+     },
+     "why": "Look for After Skill Delay. One without bonuses does for now."
+    },
+    {
+     "slot": "EQI_SHADOW_ACC_L",
+     "item": 64146,
+     "rolls": [[5, 21], [7, 20]],
+     "best": {
+      "rolls": [[5, 30], [3, 30], [6, 30]]
+     },
+     "why": "VIT and DEX."
+    }
+   ],
+   "effects": [
+    "Cart Cannon damage",
+    "After Skill Delay to about 60%",
+    "ATK",
+    "Damage against Medium monsters: most things are Medium",
+    "Ranged damage, up to its limit of 110%",
+    "All Stats and STR",
+    "Max HP",
+    "DEX and INT only until 530"
+   ],
+   "upgrades": [
+    "**Four bonuses on every piece,** with Cart Cannon damage on the garment, boots, hat and glove. That's about 100 times the damage by itself.",
+    "**Re-forging.** Bonuses grow with the piece, crafted ones too, so you can craft first or re-forge first. A piece goes through every area in order, Emberfall first, and each step takes 6 of that area's Tempering Stones. It's 3 once you've taken a piece for the same slot that far.",
+    "**Slots and cards.** Nearly 50% more damage and about two and a half times the staying power: {item:63835}s in the sword, {item:63199}s in the armor, {item:63164}s in the hat and glasses, and a {item:63195} in each accessory.",
+    "**Refining to +15.** A fifth more damage and staying power. At +15 the {item:61537} fires its extra shot every second time.",
+    "**{item:61537}.** 525 [Marks](/guide/marks), the Cash Shop's currency, or a lucky drop. An hour of hunting pays about 20 Marks. You need it in the next stage anyway.",
+    "**[Ranks](/guide/loot#unique-and-set-ranks).** Give spare copies of a unique to the Collector in any camp to raise its rank. All five ranks add about 4%."
+   ],
+   "roadmap": [
+    {
+     "levels": [105, 112],
+     "where": "{map:a1_ember01}",
+     "goal": "Level in {map:a1_ember01} and {map:a1_ember02}. Do Scout Ylva's two quests on the {map:a1_fild01}: the second, Where the Fire Fell, opens the way to the {monster:31503}. Wake the {monster:31503} with 10 Forge Heartcoal in each furnace, and beat it.",
+     "why": "The first stones for re-forging drop here. Have the Artisan re-forge whatever has your best bonuses.",
+     "upgrade": "Re-forging to Emberfall",
+     "spike": true
+    },
+    {
+     "levels": [112, 125],
+     "where": "{map:a2_glass01}",
+     "goal": "Hunt in {map:a2_glass01}, then {map:a2_glass02}. Get the {item:61429} if you still don't have it.",
+     "why": "The best glove card of this stage drops in the {map:a2_glass02}. Re-forge your gear with Glassfall's stones before you move on: the next area's step needs it.",
+     "upgrade": "Re-forging to Glassfall, {item:63195}"
+    },
+    {
+     "levels": [120, 125],
+     "where": "{map:a2_sealed}",
+     "goal": "Do Stormwatcher Samira's two quests in the {map:a2_glass02}: the second, The Sealed Door, opens the tomb. Take {item:18001}s to {monster:31525}. Stand behind a slab of black glass so he walks over it, and do that at all three before you fire.",
+     "why": "His wards stop 90% of your damage until he does."
+    },
+    {
+     "levels": [125, 135],
+     "where": "{map:a3_tide01}",
+     "goal": "Move to the Tidefall and re-forge your gear again. {map:a3_tide01} is much faster than {map:a3_tide02}.",
+     "why": "We made 30 to 50 kills a minute in the first and 12 at most in the second.",
+     "upgrade": "Re-forging to Tidefall",
+     "spike": true
+    },
+    {
+     "levels": [135, 140],
+     "where": "{map:a3_shrine}",
+     "goal": "Do Tidewatcher Aldous's two quests on the {map:a3_tide02}: the second, The Sanctum Bells, opens the way down. Then beat {monster:31548}. Stay more than 9 cells away when her gaze is due, every 20 seconds.",
+     "why": "{skill:2477} reaches 11 cells, so you can."
+    }
+   ],
+   "farming": [
+    {
+     "monster": 31379,
+     "map": "a4_dun04",
+     "items": [61429],
+     "tip": "It does 10 to 30% more damage than a good Saber, and you use it until level 215. You don't need it to go on, so go back for it whenever you like."
+    },
+    {
+     "monster": 31512,
+     "map": "a2_glass02",
+     "items": [63195],
+     "tip": "Two if you can: one for each accessory."
+    },
+    {
+     "monster": 31497,
+     "map": "a1_ember01",
+     "items": [61537],
+     "tip": "A long hunt. The same item costs 525 Marks, so take whichever comes first."
+    },
+    {
+     "monster": 31516,
+     "map": "a2_glass01",
+     "items": [61511, 63199],
+     "tip": "The shield and the armor card of the maxed set."
+    },
+    {
+     "monster": 31053,
+     "map": "a5_ice03",
+     "items": [61188],
+     "tip": "Armor for the maxed set."
+    },
+    {
+     "monster": 31106,
+     "map": "a1_fild04",
+     "items": [63793],
+     "tip": "One of these in the {item:61537} pays for all your SP."
+    },
+    {
+     "monster": 31228,
+     "map": "a2_fild04",
+     "items": [63940],
+     "tip": "The fourth card in the maxed sword, against Fire."
+    }
+   ]
+  },
+  {
+   "stage": "soulfall",
+   "through": "forge",
+   "covers": "levels 140 to 200",
+   "level": 185,
+   "job": 4078,
+   "jobLevel": 70,
+   "attack": 2477,
+   "stats": {"str": 130, "agi": 40, "vit": 107, "int": 110, "dex": 90},
+   "intro": "The same gear, re-forged three more times and with a card in every piece but the sword, plus the {item:61537}. Our test character got this from about 20,000 kills between levels 125 and 185, which is about what the levels take. On open ground, {monster:31596} fell in 1 to 2 seconds, and {monster:31634} and {monster:31646} in 2 to 3. With the easier pieces, the three took 1 to 5 seconds each. In the previous stage's gear at level 160, {monster:31596} took 4 to 5. On its own map, {monster:31646} can't fall that fast: it took about 70 seconds.",
+   "gear": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 61429,
+     "refine": 9,
+     "budget": 1126,
+     "best": {
+      "item": 61407,
+      "cards": [63835, 63835, 63835, 63835],
+      "refine": 20
+     },
+     "why": "The same sword as in the previous stage, now at +9. Stop there for now: past +9 its ATK % goes over the limit, so +10 adds little, and a failed try takes it back to +8.",
+     "cap": "In the maxed set, the shield and armor bring their own ATK %, so a sword with other strengths takes over."
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2103,
+     "cards": [63303],
+     "refine": 8,
+     "step": 5,
+     "rolls": [[466, 70], [171, 22], [17, 227]],
+     "best": {
+      "item": 61608,
+      "cards": [63303, 63303, 63303],
+      "refine": 20,
+      "step": 6,
+      "rolls": [[25, 47], [171, 25]]
+     },
+     "why": "By now two pieces should have Cart Cannon damage. Here it's the shield and a glove, but any piece that can have it will do."
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2314,
+     "cards": [63265],
+     "refine": 9,
+     "step": 5,
+     "rolls": [[166, 33], [237, 15], [220, 24]],
+     "best": {
+      "item": 61583,
+      "cards": [63199, 63199, 63199],
+      "refine": 20,
+      "step": 6,
+      "rolls": [[17, 312], [466, 72]]
+     },
+     "why": "DEF and HP from the card. Ranged damage, All Stats and melee resistance from the bonuses."
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 67114,
+     "cards": [63098],
+     "refine": 9,
+     "step": 5,
+     "rolls": [[3, 33], [20, 190], [9, 34]],
+     "best": {
+      "cards": [63877, 63098],
+      "refine": 20,
+      "step": 6,
+      "rolls": [[466, 90], [17, 390], [158, 90], [220, 30]]
+     },
+     "why": "The card takes 10% off melee damage."
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 67108,
+     "cards": [63306],
+     "refine": 8,
+     "step": 5,
+     "rolls": [[20, 190], [6, 36], [5, 35]],
+     "best": {
+      "cards": [63306, 63306],
+      "refine": 20,
+      "step": 6,
+      "rolls": [[466, 90], [17, 390], [158, 90], [237, 18]]
+     },
+     "why": "The card adds HP, DEX and ranged damage +8%, everything you want from boots."
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 2230,
+     "cards": [63305],
+     "refine": 8,
+     "step": 5,
+     "rolls": [[1, 4028], [3, 23]],
+     "best": {
+      "item": 67132,
+      "cards": [63305, 63305],
+      "refine": 20,
+      "step": 6,
+      "rolls": [[466, 90], [17, 390], [3, 46], [20, 256]]
+     },
+     "why": "The {item:63305} gives 3 points in every stat and 5% HP. It only fits the upper slot."
+    },
+    {
+     "slot": "EQI_HEAD_MID",
+     "item": 2242,
+     "cards": [63914],
+     "step": 5,
+     "rolls": [[1, 4028], [9, 22]],
+     "best": {
+      "cards": [63164, 63164],
+      "step": 6,
+      "rolls": [[17, 390], [3, 46], [237, 18], [20, 256]]
+     },
+     "why": "Max HP +5% from the card, which drops from the {monster:31203}s in {map:a2_hive01}."
+    },
+    {
+     "slot": "EQI_HEAD_LOW",
+     "item": 2241,
+     "cards": [63914],
+     "step": 5,
+     "rolls": [[9, 22], [20, 141]],
+     "best": {
+      "cards": [63164, 63164],
+      "step": 6,
+      "rolls": [[17, 390], [3, 46], [237, 18], [9, 43]]
+     },
+     "why": "The same card."
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 67126,
+     "cards": [63195],
+     "step": 5,
+     "rolls": [[17, 267], [466, 68], [171, 23]],
+     "best": {
+      "cards": [63996, 63996],
+      "step": 6,
+      "rolls": [[17, 390], [3, 46], [237, 18], [20, 256]]
+     },
+     "why": "The better of your two gloves."
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 61537,
+     "cards": [63195],
+     "refine": 7,
+     "step": 5,
+     "rolls": [[158, 70]],
+     "budget": 67126,
+     "best": {
+      "cards": [63996, 63996],
+      "refine": 20,
+      "step": 6,
+      "rolls": [[17, 312], [166, 37]]
+     },
+     "why": "STR +25, INT +20, {skill:2477} +20%, and every third shot also fires at one more monster. The Artisan can move one bonus onto it from another piece for 300,000 zeny, which destroys the other piece."
+    },
+    {
+     "slot": "EQI_SHADOW_WEAPON",
+     "item": 64151,
+     "rolls": [[17, 175], [158, 47]],
+     "best": {
+      "rolls": [[17, 360]]
+     },
+     "why": "Stellar charms from level 170 on. ATK, and damage against Medium monsters."
+    },
+    {
+     "slot": "EQI_SHADOW_SHIELD",
+     "item": 64152,
+     "rolls": [[25, 37], [20, 130]],
+     "best": {
+      "rolls": [[20, 237], [1, 5400]]
+     },
+     "why": "Neutral resistance and DEF."
+    },
+    {
+     "slot": "EQI_SHADOW_ARMOR",
+     "item": 64153,
+     "rolls": [[7, 36], [237, 10]],
+     "best": {
+      "item": 62050,
+      "refine": 20,
+      "rolls": []
+     },
+     "why": "DEX and All Stats."
+    },
+    {
+     "slot": "EQI_SHADOW_SHOES",
+     "item": 64154,
+     "rolls": [[3, 25], [5, 28]],
+     "best": {
+      "item": 62051,
+      "refine": 20,
+      "rolls": []
+     },
+     "why": "STR and VIT."
+    },
+    {
+     "slot": "EQI_SHADOW_ACC_R",
+     "item": 64155,
+     "rolls": [[171, 23]],
+     "best": {
+      "item": 62052,
+      "refine": 20,
+      "rolls": []
+     },
+     "why": "After Skill Delay."
+    },
+    {
+     "slot": "EQI_SHADOW_ACC_L",
+     "item": 64156,
+     "rolls": [[3, 29], [6, 36]],
+     "best": {
+      "rolls": [[3, 45], [5, 45], [6, 45]]
+     },
+     "why": "STR and INT."
+    }
+   ],
+   "effects": [
+    "Cart Cannon damage, on as many pieces as you can",
+    "ATK",
+    "After Skill Delay to about 50%. Past that, attack speed is what holds you back here",
+    "Damage against Medium monsters",
+    "AGI, now that your delay is low",
+    "All Stats and STR",
+    "Ranged damage, only if you're below its limit of 110%",
+    "Max HP"
+   ],
+   "upgrades": [
+    "**Four crafted bonuses on every piece.** Still the biggest step by far: more than 30 times the damage.",
+    "**Slots and cards.** 55% more damage and nearly 50% more staying power. {item:63835}s in every slot of the sword, {item:63996}s in the accessories, {item:63164}s in the glasses and beard.",
+    "**Refining to +20.** Nearly a quarter more damage and staying power. Failing costs you a level but never the item, and a Warding Seal saves you the level.",
+    "**{item:61583}, {item:61608} and {item:61407}** together: the first two bring the ATK %, and the cutlass adds damage of its own. One of them alone is a step back.",
+    "**The {item:62050}, {item:62051} and {item:62052}** at +20 replace three charms. Each refine cuts 1% After Skill Delay, which frees bonuses for damage.",
+    "**Ranks.** About 4% for all five on each unique."
+   ],
+   "roadmap": [
+    {
+     "levels": [140, 152],
+     "where": "{map:a4_soul01}",
+     "goal": "Load {item:18001}s and hunt in {map:a4_soul01}, then {map:a4_soul02}.",
+     "why": "Most monsters here are Undead or Dark, so {item:18001}s do a third to a half more damage to them. We made 35 to 95 kills a minute.",
+     "upgrade": "Re-forging to Soulfall"
+    },
+    {
+     "levels": [152, 160],
+     "where": "{map:a4_crypt01}",
+     "goal": "Go down the Pale Crypt. For {monster:31596}, load {item:18002}s. She only comes when both pans of the scale on the second floor hold at least 40 and are level.",
+     "why": "The next areas give more EXP than anything before."
+    },
+    {
+     "levels": [160, 175],
+     "where": "{map:a5_isles}",
+     "goal": "At level 160 the Skyward Seer has a new story, An Empty Chair. Follow it while you level in {map:a5_isles}, {map:a5_coil} and {map:a5_rime}.",
+     "why": "The Seer's next story needs this one, and you need that one to become a Biolo. Re-forge again when you have the stones.",
+     "upgrade": "Re-forging to Skyfall"
+    },
+    {
+     "levels": [175, 185],
+     "where": "{map:a5_vault01}",
+     "goal": "Hunt in {map:a5_vault01} and {map:a5_vault02}, and finish An Empty Chair. One part of it is {monster:31628}. He takes a relic at 75%, 50% and 25% of his HP, and the story needs him to take at least two, so don't pull the levers by the doors. Bring 100 {item:60012}s, and step back when he draws his blade all the way back. For the last part, sit in the empty chair for 5 seconds to call {monster:31634}, and beat it. Do what it orders until it's at half HP. After that, only obey orders that start with \"The Allfather says\".",
+     "why": "Three of your cards drop here.",
+     "upgrade": "{item:63303}, {item:63305}, {item:63306}",
+     "spike": true
+    },
+    {
+     "levels": [185, 194],
+     "where": "{map:a5_works}",
+     "goal": "Ask the Skyward Seer about Nobody's Hammer. It takes you down through three maps, and you need it to become a Biolo. Hunt in {map:a5_works}, then in {map:a5_beds}, which opens at level 189 once you've finished the story's second part, Down the Line. {monster:31646} walks the middle of {map:a5_works}: break two of the five stations around it before you fight it, by hitting the barriers in front of them, and stop the porters who bring it parts. If you run into it while you're hunting, leave with a Fly Wing.",
+     "why": "By far the longest climb: about 35,000 kills to level 200. We made about 50 a minute, so count on 12 hours. Use it to find bonuses and to refine.",
+     "upgrade": "Re-forging to Forgeheart"
+    },
+    {
+     "levels": [194, 200],
+     "where": "{map:a5_heart}",
+     "goal": "The story's fourth task is {monster:31655}, five fighters in the north of {map:a5_beds}. Take it from Aslaug before you fight them, and bring 30 {item:60012}s. Shoot the healer, Hallbera, first, and step off the spots that Ulfar marks. Then go back to Aslaug: that opens {map:a5_heart}, where you hunt until level 200. The last two tasks come from the Smith in its west chamber, and the very last one is {monster:31674}. Stand right beside its anvil, get behind it when it draws back, and step off the spots it marks. Our test character did, and needed at most 6 health and 12 mana potions.",
+     "why": "Only one of the five can fall every 14 seconds, so that fight takes over a minute. {monster:31674} takes about 100 seconds. You need both to become a Biolo.",
+     "upgrade": "Nobody's Hammer",
+     "spike": true
+    }
+   ],
+   "farming": [
+    {
+     "monster": 31497,
+     "map": "a1_ember01",
+     "items": [61537],
+     "tip": "If you haven't bought it with Marks. They die by the dozen now."
+    },
+    {
+     "monster": 31629,
+     "map": "a5_vault02",
+     "items": [63305],
+     "tip": "One for your hat, and a second for the maxed set."
+    },
+    {
+     "monster": 31203,
+     "map": "a2_hive01",
+     "items": [63914],
+     "tip": "Two, for the glasses and the beard. They're helpless by now."
+    },
+    {
+     "monster": 31630,
+     "map": "a5_vault02",
+     "items": [63306],
+     "tip": "On the same floor as the {monster:31629}s."
+    },
+    {
+     "monster": 31627,
+     "map": "a5_vault01",
+     "items": [63303],
+     "tip": "On the first floor of the same vault."
+    },
+    {
+     "monster": 31583,
+     "map": "a4_soul03",
+     "items": [63265],
+     "tip": "For the mail."
+    },
+    {
+     "monster": 31369,
+     "map": "a4_dun03",
+     "items": [63098],
+     "tip": "An old map, and very quick now."
+    },
+    {
+     "monster": 31277,
+     "map": "a3_fild02",
+     "items": [63996],
+     "tip": "For the maxed accessories. Album trades are faster: the whole act dies in one shot."
+    },
+    {
+     "monster": 31404,
+     "map": "a4_shore",
+     "items": [61407],
+     "tip": "The sword of the maxed set."
+    },
+    {
+     "monster": 31628,
+     "map": "a5_vault01",
+     "items": [61608],
+     "tip": "The shield of the maxed set, and a long hunt. He takes about a minute each time. Step back when he draws his blade all the way back: our test character stood still and drank 88 potions."
+    }
+   ]
+  },
+  {
+   "stage": "endgame",
+   "covers": "the Unmade, levels 200 to 215",
+   "level": 210,
+   "job": 4259,
+   "jobLevel": 38,
+   "attack": 2477,
+   "stats": {"str": 130, "agi": 70, "vit": 110, "int": 118, "dex": 95, "pow": 45},
+   "intro": "The Biolo. {skill:2477} is still your attack, and your gear is still the same gear, re-forged twice more. 45 trait points all go into POW. Our test character got this from about 40,000 kills, most of them on the way from 185 to 200. On open ground, {monster:31774} took 11 to 17 seconds, or 7 with {item:18002}s. With the easier pieces, it took 17 seconds, or 11 with {item:18002}s. On its own maps, where you follow it to the dusk and back, it took 14. In {map:a6_draft} and {map:a6_gnawed} our character made 25 to 140 kills a minute without dying. The previous stage's gear is enough for the maps up to level 205.",
+   "gear": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 61429,
+     "cards": [63835, 63835],
+     "refine": 9,
+     "budget": 1126,
+     "best": {
+      "item": 61407,
+      "cards": [63835, 63835, 63835, 63835],
+      "refine": 20
+     },
+     "why": "Two {item:63835}s now: ATK +25% each against Medium monsters.",
+     "cap": "The two sets work differently: here the sword alone fills the 40% limit. In the maxed set the shield and armor do that, and the cutlass takes its place."
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2103,
+     "cards": [63303],
+     "refine": 9,
+     "step": 7,
+     "rolls": [[466, 75], [171, 24], [17, 311]],
+     "best": {
+      "item": 61608,
+      "cards": [63303, 63303, 63303],
+      "refine": 20,
+      "rolls": [[171, 26], [17, 336]]
+     },
+     "why": "Cart Cannon damage, After Skill Delay and ATK. This is what a finished shield looks like."
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2314,
+     "cards": [63364],
+     "refine": 10,
+     "step": 7,
+     "rolls": [[166, 31], [237, 16], [4, 39]],
+     "best": {
+      "item": 61724,
+      "cards": [63392, 63392, 63392],
+      "refine": 20,
+      "step": 0,
+      "rolls": [[17, 288], [158, 70]]
+     },
+     "why": "The card gives RES and MRES, which lower the damage you take, and 6% Max HP."
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 67114,
+     "cards": [63098],
+     "refine": 10,
+     "step": 7,
+     "rolls": [[220, 25], [3, 38], [20, 217]],
+     "best": {
+      "cards": [63877, 63098],
+      "refine": 20,
+      "rolls": [[466, 93], [17, 420], [158, 93], [237, 20]]
+     },
+     "why": "Melee resistance, STR and DEF. The card takes another 10% off melee damage."
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 67108,
+     "cards": [63306],
+     "refine": 9,
+     "step": 7,
+     "rolls": [[9, 35], [20, 217], [6, 39]],
+     "best": {
+      "cards": [63306, 63306],
+      "refine": 20,
+      "rolls": [[466, 93], [17, 420], [3, 48], [9, 45]]
+     },
+     "why": "Max HP, DEF and INT."
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 2230,
+     "cards": [63305],
+     "refine": 9,
+     "step": 7,
+     "rolls": [[5, 32], [1, 4508], [7, 36]],
+     "best": {
+      "item": 67132,
+      "cards": [63305, 63305],
+      "refine": 20,
+      "rolls": [[466, 93], [17, 420], [3, 48], [237, 20]]
+     },
+     "why": "VIT, Max HP and DEX."
+    },
+    {
+     "slot": "EQI_HEAD_MID",
+     "item": 2242,
+     "cards": [63914],
+     "step": 7,
+     "rolls": [[1, 4508], [7, 36]],
+     "best": {
+      "cards": [63164, 63164],
+      "rolls": [[17, 420], [3, 48], [987, 7], [237, 20]]
+     },
+     "why": "DEX and HP."
+    },
+    {
+     "slot": "EQI_HEAD_LOW",
+     "item": 2241,
+     "cards": [63914],
+     "step": 7,
+     "rolls": [[17, 218], [3, 25]],
+     "best": {
+      "cards": [63164, 63164],
+      "rolls": [[17, 420], [237, 20], [987, 7], [166, 47]]
+     },
+     "why": "ATK and STR."
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 67126,
+     "cards": [63195],
+     "step": 7,
+     "rolls": [[17, 325], [466, 75], [171, 24]],
+     "best": {
+      "cards": [63996, 63996],
+      "rolls": [[17, 420], [237, 20], [3, 48], [987, 7]]
+     },
+     "why": "The second piece with Cart Cannon damage."
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 61537,
+     "cards": [63195],
+     "refine": 9,
+     "step": 7,
+     "rolls": [[7, 36]],
+     "budget": 67126,
+     "best": {
+      "cards": [63996, 63996],
+      "refine": 20,
+      "rolls": [[17, 336], [466, 75]]
+     },
+     "why": "Two more refines than before. At +15 it fires its extra shot every second time."
+    },
+    {
+     "slot": "EQI_SHADOW_WEAPON",
+     "item": 64151,
+     "rolls": [[17, 224], [158, 59]],
+     "best": {
+      "rolls": [[17, 360]]
+     },
+     "why": "ATK, and damage against Medium monsters."
+    },
+    {
+     "slot": "EQI_SHADOW_SHIELD",
+     "item": 64152,
+     "rolls": [[25, 35], [20, 124]],
+     "best": {
+      "rolls": [[220, 30], [20, 237], [25, 57]]
+     },
+     "why": "Neutral resistance and DEF."
+    },
+    {
+     "slot": "EQI_SHADOW_ARMOR",
+     "item": 62050,
+     "refine": 7,
+     "budget": 64153,
+     "best": {
+      "refine": 20
+     },
+     "why": "Three of these make a set: all stats +10. Each refine cuts After Skill Delay by 1%."
+    },
+    {
+     "slot": "EQI_SHADOW_SHOES",
+     "item": 62051,
+     "refine": 7,
+     "budget": 64154,
+     "best": {
+      "refine": 20
+     },
+     "why": "200 Marks, or a drop from elites, mini-bosses and MVPs from level 125 up."
+    },
+    {
+     "slot": "EQI_SHADOW_ACC_R",
+     "item": 62052,
+     "refine": 7,
+     "budget": 64155,
+     "best": {
+      "refine": 20
+     },
+     "why": "The third piece of the set."
+    },
+    {
+     "slot": "EQI_SHADOW_ACC_L",
+     "item": 64156,
+     "rolls": [[4, 30], [3, 24]],
+     "best": {
+      "rolls": [[3, 45], [5, 45], [6, 45]]
+     },
+     "why": "AGI and STR are best, but any stats help."
+    }
+   ],
+   "effects": [
+    "Cart Cannon damage, on as many pieces as you can",
+    "ATK",
+    "After Skill Delay to 70 or 80%, along with attack speed",
+    "P.ATK: each point adds 1% to your damage, and only a fourth class can use it",
+    "Damage against Medium monsters",
+    "All Stats and STR",
+    "Ranged damage, only if you're below its limit of 110%",
+    "Max HP"
+   ],
+   "upgrades": [
+    "**Four crafted bonuses on every piece.** About 15 times the damage. P.ATK joins the list.",
+    "**Refining to +20.** It nearly doubles your damage here, because the {item:61537}, the shadow set and your sword all gain from it.",
+    "**Slots and cards.** Nearly 50% more damage, and nearly twice the staying power.",
+    "**{item:61724}, {item:61608} and {item:61407}** together, as in the previous stage. The livery is a Relic: 180 of its tokens at Torhild in Selvage, or a 2% drop in the Fall of Glast Heim.",
+    "**Ranks.** About 4% for all five on each unique."
+   ],
+   "roadmap": [
+    {
+     "levels": [200, 200],
+     "where": "{map:a5_heart}",
+     "goal": "Do Svava's quest Reforged at the anvil in the west chamber. She asks you once you've finished Nobody's Hammer and have base level 200 and job level 70, and it makes you a Biolo. Reset your skills if you like, but not your stats.",
+     "why": "Only a reborn character can make this change.",
+     "upgrade": "45 trait points by level 210",
+     "spike": true
+    },
+    {
+     "levels": [200, 205],
+     "where": "{map:a6_roots}",
+     "goal": "Take the quest Outward from Nib, then level in {map:a6_roots}. The first trait points go into POW.",
+     "why": "About 1,700 kills. We made about 70 a minute.",
+     "upgrade": "{item:63364}"
+    },
+    {
+     "levels": [205, 210],
+     "where": "{map:a6_vale1}",
+     "goal": "Hunt in {map:a6_vale1} and {map:a6_ground}. Re-forge your best pieces for the last time.",
+     "why": "Selvage's stones only drop out here.",
+     "upgrade": "Re-forging to Selvage",
+     "spike": true
+    },
+    {
+     "levels": [210, 215],
+     "where": "{map:a6_gnawed}",
+     "goal": "Level in {map:a6_draft} and {map:a6_gnawed}. Then go back to {map:a6_vale1} and beat {monster:31774}. Fire fast: it hardens every 15 seconds.",
+     "why": "It has two bodies. Load {item:18002}s for the first, {item:18001}s when it crosses into {map:a6_vale2} at two thirds of its HP, and {item:18002}s again for the last third."
+    }
+   ],
+   "farming": [
+    {
+     "monster": 31763,
+     "map": "a6_roots",
+     "items": [63364],
+     "tip": "You level here anyway."
+    },
+    {
+     "monster": 31795,
+     "map": "a6_gnawed",
+     "items": [63392],
+     "tip": "Three for the maxed armor."
+    },
+    {
+     "monster": 31628,
+     "map": "a5_vault01",
+     "items": [61608],
+     "tip": "The maxed shield."
+    },
+    {
+     "monster": 31404,
+     "map": "a4_shore",
+     "items": [61407],
+     "tip": "The maxed sword."
+    }
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@ their helpers use, the bonus families shards roll and their weights in each gear
 and element each skill bonus is for, the offering of zeny, the bonus lock's price, what moving a bonus costs, the refining table, the items whose power is set,
 the corruptions, the top of each unique's rolled bonuses, the items a Socket Shard takes, the original of each copied
 item, the shards the Artisan trades for dust or trades up, with the most one portal trade asks for, the Card Remover's
-fee and chances, and the items the Salvager takes.
+fee and chances, the items the Salvager takes, and the gear and charms monsters drop at random.
 It reads:
 - npc/custom/bonuses.txt: the Affixes NPC's S_Family, S_Skill and S_Charm calls (the families, their weights in the
   eleven pools of F_AffixPool and their value range at each tier), the class lines of S_Skill, S_ClassSkill and S_Trait,
@@ -23,7 +23,8 @@ It reads:
 - npc/custom/pull_cards.txt: the Card Remover's fee and chances;
 - npc/custom/uniques.txt: each unique's rolled bonuses (.Rolls$), whose tops a Radiant Shard can't reroll past;
 - npc/custom/sockets.txt: the items the Socket Shard gives another slot;
-- npc/custom/loot.txt: the loot's gear bases, charms and Masterworks, which the Salvager takes (F_SalvageYield);
+- npc/custom/loot.txt: the loot's gear bases, charms and Masterworks, which the Salvager takes (F_SalvageYield), and
+  the levels of the monsters that drop them;
 - the item databases (deploy/hunt/build.py's item_table): each copy's Original, as the game's originalitem() follows it.
 A catalyst's group is built in a loop in crafting.txt's OnInit, which catalyst_groups() follows: it stops with an
 error when the loop changes. The Skill Catalysts' groups are bonuses.txt's skill options (.SkillGroup$).
@@ -236,6 +237,31 @@ def salvage():
     return {'bases': array(loot, 'Bases') + charms, 'masterworks': array(loot, 'Masterworks') + array(loot, 'MwForms')}
 
 
+def random_gear():
+    """What monsters drop at random, a row for each tier of gear and of charms: the levels of the monsters that drop
+    it and of the elites, which drop a tier higher (F_LootGear), and the items."""
+    loot = (CUSTOM / 'loot.txt').read_text(encoding='utf-8')
+    items, _ = hunt_build.item_table()
+    bases, chest = salvage()['bases'], array(loot, 'MwMonastery')
+    gear = array(loot, 'Bases')
+    charms = bases[len(gear):]
+    gear += [item_id for item_id in array(loot, 'Masterworks') if item_id not in chest]
+
+    def tier(item_id):
+        level, buy = (items[item_id].get(key, 0) for key in ('EquipLevelMin', 'Buy'))
+        by_level = sum(level >= start for start in tier_levels())
+        return 4 + by_level if by_level else 1 + sum(buy >= price for price in tier_prices())
+
+    rows = []
+    for ids, starts in ((gear, array(loot, 'TierMinLevel')), (charms, array(loot, 'CharmMinLevel'))):
+        for i, low in enumerate(starts):
+            last = i == len(starts) - 1
+            rows.append({'low': low, 'high': None if last else starts[i + 1] - 1,
+                         'elites': [starts[i - 1], None if last else low - 1] if i else None,
+                         'items': [item_id for item_id in ids if tier(item_id) == i + 1]})
+    return rows
+
+
 def unique_rolls():
     """Each unique's rolled bonuses as [option, top of its range], in its option slots' order (uniques.txt's
     .Rolls$, "<option> <min> <max> ...")."""
@@ -435,6 +461,7 @@ def render():
         'tradeMost': int(re.search(r'F_WebTradeMost\t\{\s*return (\d+);', script)[1]),
         'pull': pull(),
         'salvage': salvage(),
+        'randomGear': random_gear(),
         'originals': originals(),
     }
     return json.dumps(data, separators=(',', ':')) + '\n'

@@ -1,6 +1,7 @@
 import { html, raw } from "hono/html";
 import { actName } from "./acts.ts";
 import { type Database, type DbItem, type DbMap, type DbMonster, effectPattern, raceName } from "./database.ts";
+import type { RandomGear } from "./crafting.ts";
 import {
   type DatabaseFound, type DatabaseKind, type DatabasePick, FILTERS, isFiltered, pickAddress, picksAny,
 } from "./databaseSearch.ts";
@@ -346,12 +347,19 @@ function whereToFind({ roll, event, crafted, monsters: hunted }: HuntItem, dropp
   </div>`;
 }
 
+/** The monsters that drop random gear, such as "Monsters of level 25 to 44, or elites of level 1 to 24". */
+export function randomDroppers({ low, high, elites }: RandomGear) {
+  const levels = (from: number, to: number | null) => `level ${from} ${to === null ? "and up" : `to ${to}`}`;
+  return `Monsters of ${levels(low, high)}${elites ? `, or elites of ${levels(...elites)}` : ""}`;
+}
+
 /**
  * An item's page, with what uses it and where it comes from (`uses`), and where to find it when hunt.json knows it
- * (`found`); `holdings` says where the signed-in account keeps it, and is null for a visitor.
+ * (`found`) or monsters drop it at random (`random`); `holdings` says where the signed-in account keeps it, and is null
+ * for a visitor. `attuned` is the Masterwork it was attuned from.
  */
 export function itemPage(db: Database, uses: ItemUses, item: DbItem, found: HuntItem | undefined,
-  holdings: ItemHolding[] | null, seen: Seen = SHOWN) {
+  holdings: ItemHolding[] | null, seen: Seen = SHOWN, random?: RandomGear, attuned?: DbItem) {
   const drops: [number, number, string | null][] = [
     ...(item.drops ?? []).map(([id, chance]): [number, number, null] => [id, chance, null]), ...item.questDrops ?? []];
   const droppers = drops.flatMap(([id, chance, quest]) => {
@@ -385,7 +393,11 @@ export function itemPage(db: Database, uses: ItemUses, item: DbItem, found: Hunt
           <td>${monsterLink(monster)}${monsterRiftPill(db, monster)}</td><td>${monster.level}</td><td>${chance}%${quest
             ? html` <span class="muted">only while on the quest <em>${quest}</em></span>` : ""}</td></tr>`)}
         </tbody></table>`
-      : html`<p class="muted">No monster on the server's maps has it on its drop list.</p>`}
+      : random || attuned ? "" : html`<p class="muted">No monster on the server's maps has it on its drop list.</p>`}
+    ${random ? html`<p>${randomDroppers(random)}${random.elites ? "," : ""} can ${droppers.length ? "also " : ""}drop it,
+      often with random bonuses.</p>` : ""}
+    ${attuned ? html`<p>You make it by <a href="/guide/crafting#attuning-a-masterwork">attuning</a> the
+      ${itemLink(attuned)}.</p>` : ""}
   </div>
   ${found ? whereToFind(found, droppers.length > 0) : ""}
   ${sources.length ? obtainedFrom(db, sources) : ""}

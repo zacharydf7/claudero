@@ -811,7 +811,10 @@ test("databaseItem_ShouldShowStatsDescriptionAndDroppers_WhenGivenAnId", async (
   assert.match(knife, /<h1>Knife \[3\]<\/h1>/);
   assert.match(knife, /Dagger \(weapon\)/);
   assert.match(knife, /<dt>Attack<\/dt><dd>17<\/dd>/);
-  assert.match(knife, /No monster on the server's maps has it on its drop list\./);
+  assert.match(knife, /Monsters of level 1 to 24 can drop it,\s+often with random bonuses/);
+  assert.doesNotMatch(knife, /drop list/);
+  assert.match(await (await get("/database/items/60052")).text(),
+    /No monster on the server's maps has it on its drop list\./);
 });
 
 test("databaseItem_ShouldListMonstersThatDropItOnAQuest_WhenGivenAQuestDrop", async () => {
@@ -3379,21 +3382,32 @@ test("builds_ShouldListOnlyTheGuidesThatFit_WhenGivenAClassStageStyleOrSearch", 
   const { get } = setup();
   const shown = async (query: string) => (await (await get(`/guide/builds${query}`)).text())
     .includes('href="/guide/builds/point-blank-gunslinger"');
-  for (const query of ["", "?class=24&stage=endgame&style=ranged", "?q=desperado", "?stage=nonsense"]) {
+  for (const query of ["", "?class=24&stage=glassfall&style=ranged", "?q=desperado", "?stage=nonsense"]) {
     assert.ok(await shown(query), query);
   }
-  for (const query of ["?class=7", "?style=caster", "?q=storm+gust"]) assert.ok(!await shown(query), query);
+  for (const query of ["?class=7", "?stage=endgame", "?style=caster", "?q=storm+gust"]) {
+    assert.ok(!await shown(query), query);
+  }
 });
 
 /** The portal with the whole database, which the guides' gear, monsters and maps come from. */
 const withBuildPages = () =>
   setup(undefined, undefined, undefined, { database: loadDatabase(), acts: loadActs() });
 
+test("databaseItem_ShouldNameTheMasterworkItIsAttunedFrom_WhenGivenAnAttunedOne", async () => {
+  const body = await (await withBuildPages().get("/database/items/67114")).text();
+  assert.match(body, /attuning<\/a> the\s+<a href="\/database\/items\/67007">Hawkfeather Cloak<\/a>/);
+  assert.doesNotMatch(body, /drop list/);
+});
+
 test("build_ShouldShowTheStageAskedForOrTheFirst_WhenGivenAStage", async () => {
   const { get } = withBuildPages();
   const text = async (query: string) => (await get(`/guide/builds/point-blank-gunslinger${query}`)).text();
   assert.match(await text(""), /<h2 id="stage">Beginner: Act 1<\/h2>/);
-  assert.match(await text("?stage=endgame"), /<h2 id="stage">Endgame: Emberfall and later<\/h2>/);
+  // Its Emberfall stage goes on to the Glassfall.
+  for (const stage of ["emberfall", "glassfall"]) {
+    assert.match(await text(`?stage=${stage}`), /<h2 id="stage">Emberfall to Glassfall: levels 99 to 120<\/h2>/, stage);
+  }
 });
 
 test("build_ShouldReturnNotFound_WhenGivenAnUnknownName", async () => {

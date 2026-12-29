@@ -86,6 +86,18 @@ class CraftingTests(unittest.TestCase):
         self.assertEqual(charms[-6:], [64151, 64152, 64153, 64154, 64155, 64156])
         self.assertEqual(salvage['masterworks'], list(range(67000, 67019)) + list(range(67100, 67138)))
 
+    def test_render_should_give_each_random_drop_its_monsters_levels_when_given_loot_txt(self):
+        rows = self.DATA['randomGear']
+        drops = {item: (row['low'], row['high'], row['elites']) for row in rows for item in row['items']}
+        self.assertEqual(sum(len(row['items']) for row in rows), len(drops))
+        self.assertEqual(drops[1201], (1, 24, None))	# Knife
+        self.assertEqual(drops[5114], (25, 44, [1, 24]))	# Bucket Hat
+        self.assertEqual(drops[67000], (45, 64, [25, 44]))	# Ironstride Boots, a Masterwork
+        self.assertEqual(drops[64156], (170, None, [100, None]))	# the last charm
+        # Everything the Salvager takes but the Monastery's Masterworks and the attuned ones.
+        salvage = self.DATA['salvage']
+        self.assertEqual(set(drops), set(salvage['bases']) | set(range(67000, 67015)))
+
     def test_render_should_read_the_artisans_item_rules_when_given_the_crafting_and_socket_scripts(self):
         self.assertEqual(self.DATA['fixedPower'], [[61000, 62999], [66000, 66999], [60209, 60213], [60474, 60478],
                                                    [60546, 60555], [60676, 60680], [60765, 60769]])

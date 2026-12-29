@@ -25,7 +25,7 @@ export function nextLevelAt(data: ParagonData, level: number): number {
 }
 
 /** The first fourth class's id (jobs.ts). Fourth classes level to 275; every other class stops at base level 200. */
-const FIRST_FOURTH_CLASS = 4252;
+export const FIRST_FOURTH_CLASS = 4252;
 
 /** The highest Paragon level the class reaches (F_Paragon in paragon.txt). */
 export function topLevel(data: ParagonData, classId: number): number {

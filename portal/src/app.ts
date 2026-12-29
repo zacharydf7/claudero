@@ -19,8 +19,8 @@ import { Game } from "./calc/game.ts";
 import { savedAccountLayer } from "./calc/status.ts";
 import { COMMUNITY_PLAYERS, communityPage } from "./communityViews.ts";
 import {
-  canKnot, canRank, catalystKey, craftChoices, craftOffer, craftTrade, fuseChoices, haveIn, isCrafting, isTrade,
-  knotKey, materialIds, type OwnedCopy, ownedCopies, POOLS, pullCost, reforgeReview, refineTry, salvageAll,
+  attunedFrom, canKnot, canRank, catalystKey, craftChoices, craftOffer, craftTrade, fuseChoices, haveIn, isCrafting,
+  isTrade, knotKey, materialIds, type OwnedCopy, ownedCopies, POOLS, pullCost, reforgeReview, refineTry, salvageAll,
   salvageYield, spareKey, type CraftingData, uniqueRank,
 } from "./crafting.ts";
 import {
@@ -305,7 +305,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     const found = hunt.items.find((entry) => entry.id === item.id);
     const href = `/database/items/${item.id}`;
     return page(c, item.name, withBuilds(withMentions(itemPage(database, itemUses, item, found, holdings,
-      obtainable.seen("items", item.id, now())), wikiIndex, href), builtWith.get(href)));
+      obtainable.seen("items", item.id, now()), crafting.randomGear.find(({ items }) => items.includes(item.id)),
+      database.item.get(attunedFrom(crafting, item.id) ?? 0)), wikiIndex, href), builtWith.get(href)));
   });
 
   const wholeNumber = (value: unknown) => (typeof value === "string" && /^\d+$/.test(value) ? Number(value) : null);

@@ -87,6 +87,7 @@
  "stages": [
   {
    "stage": "beginner",
+   "covers": "Act 1",
    "level": 36,
    "job": 24,
    "jobLevel": 40,
@@ -252,6 +253,7 @@
   },
   {
    "stage": "intermediate",
+   "covers": "Acts 2 and 3",
    "level": 72,
    "job": 24,
    "jobLevel": 65,
@@ -421,6 +423,7 @@
   },
   {
    "stage": "advanced",
+   "covers": "Acts 4 and 5",
    "level": 99,
    "job": 24,
    "jobLevel": 70,
@@ -564,13 +567,15 @@
    ]
   },
   {
-   "stage": "endgame",
+   "stage": "emberfall",
+   "through": "glassfall",
+   "covers": "levels 99 to 120",
    "level": 110,
    "job": 4215,
    "jobLevel": 50,
    "attack": 2561,
    "stats": {"agi": 60, "vit": 60, "dex": 113, "luk": 30},
-   "intro": "{skill:2561} takes over from {skill:516}. It looks the same but counts as a melee attack, so your ranged cards stop working: swap them for melee and element cards the day you change class. Those cards drop in Acts 1 and 2: they're in the farming lists under Beginner and Intermediate. This stage covers levels 99 to about 120.",
+   "intro": "{skill:2561} takes over from {skill:516}. It looks the same but counts as a melee attack, so your ranged cards stop working: swap them for melee and element cards the day you change class. Those cards drop in Acts 1 and 2: they're in the farming lists under Beginner and Intermediate.",
    "gear": [
     {
      "slot": "EQI_HAND_R",

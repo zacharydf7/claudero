@@ -7,13 +7,10 @@ import { type Build, computeStatus, type Slot, type Stat, STATS, type Status } f
 import type { Database, DbItem } from "./database.ts";
 import { type SkillData, statCost } from "./skills.ts";
 
-/** The stages every guide is written in, each tied to the acts it covers. */
-export const STAGES = {
-  beginner: { name: "Beginner", about: "Act 1" },
-  intermediate: { name: "Intermediate", about: "Acts 2 and 3" },
-  advanced: { name: "Advanced", about: "Acts 4 and 5" },
-  endgame: { name: "Endgame", about: "Emberfall and later" },
-};
+/** The stages a guide can have, in order: the story, each area after it, and the furthest areas, from level 200 on. */
+export const STAGES = { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced", third: "Third class",
+  emberfall: "Emberfall", glassfall: "Glassfall", tidefall: "Tidefall", soulfall: "Soulfall", skyfall: "Skyfall",
+  forge: "Forge's Heart", endgame: "Endgame" };
 export type StageKey = keyof typeof STAGES;
 
 export const STYLES = { melee: "Melee", ranged: "Ranged", caster: "Caster", summoner: "Summoner", support: "Support",
@@ -26,17 +23,25 @@ export type Style = keyof typeof STYLES;
  */
 type Text = string;
 
-/** What to wear in one slot, and why. */
-export type GearRow = {
-  slot: Slot;
+/** A piece of gear with its cards, refine, re-forge step and random bonuses. */
+export type Piece = {
   item: number;
-  /** An easier item that still works. */
-  budget?: number;
   /** A card for each slot the item should have. Slots it lacks take Socket Shards. */
   cards?: number[];
   refine?: number;
+  /** The gear step to re-forge it to: 1 for Emberfall, 2 for Glassfall and so on (db/gear_steps.yml). */
+  step?: number;
   /** The random bonuses to look for, best first: each option and the least of it worth keeping. */
   rolls?: [option: number, least: number][];
+};
+
+/** What to wear in one slot, and why. */
+export type GearRow = Piece & {
+  slot: Slot;
+  /** An easier item that still works. */
+  budget?: number;
+  /** What changes in the slot once everything is maxed. */
+  best?: Partial<Piece>;
   why: Text;
   /** What a cap changed about this choice. */
   cap?: Text;
@@ -51,6 +56,10 @@ export type FarmRoute = { monster: number; map: string; items: number[]; tip: Te
 
 export type BuildStage = {
   stage: StageKey;
+  /** The last stage it covers, when the same gear lasts for more than one. */
+  through?: StageKey;
+  /** What it covers, such as "Act 1". */
+  covers: string;
   /** The character its gear is planned for. */
   level: number;
   jobLevel: number;
@@ -59,9 +68,13 @@ export type BuildStage = {
   attack: number;
   /** The stats to have put points into by then. */
   stats: Partial<Record<Stat, number>>;
+  /** Whether to reset the stats when the stage starts, so they may be lower than the last stage's. */
+  reset?: true;
   intro: Text;
   gear: GearRow[];
   effects: Text[];
+  /** What to upgrade next on the way to the maxed gear, best first. */
+  upgrades?: Text[];
   roadmap: RoadStep[];
   farming: FarmRoute[];
 };
@@ -75,6 +88,8 @@ export type BuildGuide = {
   checked: string;
   /** The classes it goes through, first to last. */
   classes: number[];
+  /** The class it's reborn as, if it is. It learns the skills of the class before it again, from nothing. */
+  reborn?: number;
   /** Where its items come from that the game's data doesn't say, by item ID. */
   given: Record<string, Text>;
   styles: Style[];
@@ -101,6 +116,15 @@ export type BuildGuide = {
   stages: BuildStage[];
 };
 
+/** A stage's name, such as "Emberfall to Tidefall" for one that covers several. */
+export const stageName = ({ stage, through }: Pick<BuildStage, "stage" | "through">) =>
+  STAGES[stage] + (through ? ` to ${STAGES[through]}` : "");
+
+const STAGE_KEYS = Object.keys(STAGES) as StageKey[];
+/** Every stage that one stage of a guide covers, in order. */
+export const stagesCovered = ({ stage, through = stage }: Pick<BuildStage, "stage" | "through">) =>
+  STAGE_KEYS.slice(STAGE_KEYS.indexOf(stage), STAGE_KEYS.indexOf(through) + 1);
+
 export function loadBuildGuides(): BuildGuide[] {
   const folder = new URL("./builds/", import.meta.url);
   return readdirSync(folder).filter((file) => file.endsWith(".json"))
@@ -125,7 +149,9 @@ export function references(guide: BuildGuide, written: unknown = guide): Referen
   }
   for (const { skill } of guide.skillOrder) add("skill", skill);
   for (const { gear, farming } of guide.stages) {
-    for (const { item, budget, cards = [] } of gear) [item, budget, ...cards].forEach((id) => id && add("item", id));
+    for (const { item, budget, cards = [], best } of gear) {
+      for (const id of [item, budget, ...cards, best?.item, ...best?.cards ?? []]) if (id) add("item", id);
+    }
     for (const { monster, map, items } of farming) {
       add("monster", monster);
       add("map", map);
@@ -160,7 +186,7 @@ export type BuildPick = { classId: number | null; stage: StageKey | null; style:
 export function pickBuilds(guides: BuildGuide[], pick: BuildPick, database: Database, skills: SkillData) {
   const wanted = pick.search.toLowerCase();
   return guides.filter((guide) => (pick.classId === null || guide.classes.includes(pick.classId))
-    && (!pick.stage || guide.stages.some(({ stage }) => stage === pick.stage))
+    && (!pick.stage || guide.stages.some((stage) => stagesCovered(stage).includes(pick.stage!)))
     && (!pick.style || guide.styles.includes(pick.style))
     && (!wanted || [guide.name, guide.focus, ...references(guide).map((r) => resolve(r, database, skills)?.name ?? "")]
       .some((name) => name.toLowerCase().includes(wanted))));
@@ -178,10 +204,20 @@ export function buildMentions(guides: BuildGuide[], database: Database, skills: 
   return mentions;
 }
 
+/** The classes whose skills a character of the guide has as `job`: the ones so far, less the one rebirth takes back. */
+export function learnedClasses({ classes, reborn }: BuildGuide, job: number) {
+  const soFar = classes.slice(0, classes.indexOf(job) + 1);
+  return reborn && soFar.includes(reborn) ? soFar.filter((_, i) => classes[i + 1] !== reborn) : soFar;
+}
+
 /** The skill order with the skill points each step takes, and the job level it's done by at a point a level. */
-export function skillSteps({ skillOrder }: BuildGuide) {
+export function skillSteps(guide: BuildGuide) {
   const levels = new Map<number, number>(), spent = new Map<number, number>();
-  return skillOrder.map((step) => {
+  return guide.skillOrder.map((step) => {
+    if (step.job === guide.reborn && !spent.has(step.job)) {
+      const kept = learnedClasses(guide, step.job);
+      for (const { job, skill } of guide.skillOrder) if (!kept.includes(job)) levels.delete(skill);
+    }
     const from = levels.get(step.skill) ?? 0;
     levels.set(step.skill, step.to);
     spent.set(step.job, (spent.get(step.job) ?? 0) + step.to - from);
@@ -191,7 +227,7 @@ export function skillSteps({ skillOrder }: BuildGuide) {
 
 /** The level each skill has at a stage, by skill ID: the skill order as far as its job level goes. */
 export function stageSkills(guide: BuildGuide, { job, jobLevel }: BuildStage) {
-  const learned = guide.classes.slice(0, guide.classes.indexOf(job) + 1);
+  const learned = learnedClasses(guide, job);
   const skills = new Map<number, number>();
   for (const step of skillSteps(guide)) {
     if (!learned.includes(step.job)) continue;
@@ -201,20 +237,24 @@ export function stageSkills(guide: BuildGuide, { job, jobLevel }: BuildStage) {
   return skills;
 }
 
+/** A stage with every slot's gear maxed. */
+export const maxed = (stage: BuildStage): BuildStage =>
+  ({ ...stage, gear: stage.gear.map(({ best, ...row }) => ({ ...row, ...best })) });
+
 /** A stage's character for the calculator, with the least of each random bonus the guide asks for. */
 export function stageBuild(game: Game, guide: BuildGuide, stage: BuildStage): Build {
   const { job, level, jobLevel, stats, gear } = stage;
   return { job, baseLevel: level, jobLevel,
     stats: Object.fromEntries(STATS.map((stat, i) => [stat, stats[stat] ?? (i < 6 ? 1 : 0)])) as Build["stats"],
     skills: Object.fromEntries([...stageSkills(guide, stage)].map(([id, lv]) => [game.skills.get(id)!.name, lv])),
-    equipment: gear.map(({ slot, item, cards = [], refine = 0, rolls = [] }) =>
-      ({ slot, item, cards, refine, options: rolls.map(([id, value]) => ({ id, value })) })) };
+    equipment: gear.map(({ slot, item, cards = [], refine = 0, step, rolls = [] }) =>
+      ({ slot, item, cards, refine, step, options: rolls.map(([id, value]) => ({ id, value })) })) };
 }
 
-/** How much of its main attack's After Skill Delay a stage's character cuts, in %. */
+/** How much of its main attack's After Skill Delay a stage's character cuts, in %. Nothing for an attack without one. */
 export function delayCut(game: Game, { attack }: BuildStage, status: Status) {
-  const data = game.skills.get(attack)!;
-  return 100 - 100 * skillDelay(data, 10, status) / atLevel(data.delay, 10, 0);
+  const data = game.skills.get(attack)!, full = atLevel(data.delay, 10, 0);
+  return full ? 100 - 100 * skillDelay(data, 10, status) / full : undefined;
 }
 
 export type CapRow = { layer: Layer; value: number; cap: number };
@@ -231,11 +271,18 @@ export function stageCaps(game: Game, guide: BuildGuide, stage: BuildStage): Cap
     .filter(({ value }) => value > 0);
 }
 
-/** The status points a stage's stats cost. */
+/** The status points a stage's stats cost. Traits have points of their own. */
 export function statPoints(stats: BuildStage["stats"]) {
-  return Object.values(stats).reduce((sum, value) =>
-    sum + Array.from({ length: value - 1 }, (_, i) => statCost(i + 1)).reduce((a, b) => a + b, 0), 0);
+  return STATS.slice(0, 6).reduce((sum, stat) =>
+    sum + Array.from({ length: (stats[stat] ?? 1) - 1 }, (_, i) => statCost(i + 1)).reduce((a, b) => a + b, 0), 0);
 }
+
+/** The status points rebirth gives (npc/custom/rebirth.txt). */
+const REBORN_POINTS = 100;
+
+/** The status points a stage's character has to spend. */
+export const pointsAt = (game: Game, { classes, reborn }: BuildGuide, { level, job }: BuildStage) =>
+  game.data.statPoints[level - 1] + (reborn && classes.indexOf(job) >= classes.indexOf(reborn) ? REBORN_POINTS : 0);
 
 /** How many more card slots than it comes with an item needs for its cards. */
 export const slotsToOpen = (item: DbItem, cards: number[] = []) => Math.max(0, cards.length - (item.slots ?? 0));

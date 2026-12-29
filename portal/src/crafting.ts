@@ -97,13 +97,25 @@ export interface CraftingData {
   pull: { extractRate: number; safeFactor: number; crumble: number };
   /** The items the Salvager takes: the loot's gear bases and charms, and its Masterworks, which give twice the dust. */
   salvage: { bases: number[]; masterworks: number[] };
+  /** The gear, Masterworks and charms that monsters drop at random. */
+  randomGear: RandomGear[];
 }
+
+/** What monsters from level `low` to `high` drop at random, and elites of the levels in `elites`: a null `high` or
+ * second level means there's no end, and null `elites` that no elite does (F_LootGear in loot.txt). */
+export type RandomGear = { low: number; high: number | null; elites: [number, number | null] | null; items: number[] };
 
 export function loadCrafting(): CraftingData {
   return JSON.parse(readFileSync(new URL("./crafting.json", import.meta.url), "utf8"));
 }
 
 let steps: GearStep[] | undefined;
+
+/** The Masterwork an attuned one was made from, if the item is one: .MwForms has two for each of .Masterworks. */
+export function attunedFrom({ salvage: { masterworks } }: CraftingData, id: number): number | undefined {
+  const pieces = masterworks.length / 3, form = masterworks.indexOf(id) - pieces;
+  return form < 0 ? undefined : masterworks[Math.floor(form / 2)];
+}
 
 /** The band a gear step stands for, such as "Emberfall" for 1 (F_StepName). */
 export const gearStepName = (step: number) => (steps ??= loadCrafting().steps)[step - 1].name;
@@ -143,7 +155,7 @@ const isFixed = (data: CraftingData, original: number) => data.fixedPower.some((
 
 /** An item's tier at a gear step (F_ItemTier): 5 or 6 from the level it needs, 5 once it's re-forged, else 1 to 4 from
  * its shop price. */
-const itemTier = (data: CraftingData, db: Database, id: number, step: number) => {
+export const itemTier = (data: CraftingData, db: Database, id: number, step: number) => {
   const item = db.item.get(id);
   const byLevel = data.tierLevels.filter((level) => (item?.level ?? 0) >= level).length || (step ? 1 : 0);
   return byLevel ? 4 + byLevel : 1 + data.tierPrices.filter((price) => (item?.buy ?? 0) >= price).length;

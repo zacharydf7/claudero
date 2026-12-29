@@ -1,16 +1,17 @@
 import { html, raw } from "hono/html";
 import { optionText, slotName } from "./accountViews.ts";
-import { type BuildGuide, type BuildPick, type BuildStage, delayCut, type FarmRoute, linkReferences,
-  skillSteps, slotsToOpen, stageBuild, stageCaps, type StageKey, STAGES, statPoints, STYLES } from "./buildGuides.ts";
+import { type BuildGuide, type BuildPick, type BuildStage, delayCut, type FarmRoute, linkReferences, maxed, type Piece,
+  pointsAt, skillSteps, slotsToOpen, stageBuild, stageCaps, type StageKey, stageName, STAGES, stagesCovered, statPoints,
+  STYLES } from "./buildGuides.ts";
 import { BANDS, capsFor } from "./calc/benchmark.ts";
 import { withSelfBuffs } from "./calc/buffs.ts";
 import { EQUIP_BITS } from "./calc/character.ts";
 import type { Game } from "./calc/game.ts";
 import { LAYERS } from "./calc/layers.ts";
 import { ACCOUNT_CAP, computeStatus, STATS } from "./calc/status.ts";
-import type { CraftingData } from "./crafting.ts";
+import { attunedFrom, type CraftingData, gearStepName } from "./crafting.ts";
 import type { Database, DbItem, DbMonster } from "./database.ts";
-import { facts, itemIcon, itemLink, monsterLink, option } from "./databaseViews.ts";
+import { facts, itemIcon, itemLink, monsterLink, option, randomDroppers } from "./databaseViews.ts";
 import { inline } from "./guides.ts";
 import type { ItemRow, ItemUses } from "./items.ts";
 import { jobName } from "./jobs.ts";
@@ -25,8 +26,8 @@ export type BuildData = { game: Game; database: Database; skills: SkillData; cra
 
 /** What every character starts with that a guide may still wear (npc/custom/starter_camp.txt). */
 const STARTING_KIT = [2393, 2416, 2512, 2628, 5119];
-/** The Masterworks no monster drops, then their attuned forms (.MwMonastery and .MwForms in npc/custom/loot.txt). */
-const MONASTERY = [67015, 67016, 67017, 67018, 67130, 67131, 67132, 67133, 67134, 67135, 67136, 67137];
+/** The Masterworks no monster drops (.MwMonastery in npc/custom/loot.txt). */
+const MONASTERY = [67015, 67016, 67017, 67018];
 
 const BUILD_STYLE = `
   .build-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0; }
@@ -54,7 +55,7 @@ const mapLink = (map: string, { database }: BuildData) => {
 
 const draftPill = (guide: BuildGuide) => guide.status === "draft" ? html` <span class="pill muted">Draft</span>` : "";
 const tags = (guide: BuildGuide) => html`<div class="build-tags">${[...guide.styles.map((style) => STYLES[style]),
-  guide.mode, ...guide.stages.map(({ stage }) => STAGES[stage].name)].map((tag) =>
+  guide.mode, ...guide.stages.map(stageName)].map((tag) =>
   html`<span class="pill">${tag}</span>`)}</div>`;
 
 /** The Builds page: the guides a pick keeps, out of `all`. */
@@ -65,12 +66,12 @@ export function buildsPage(all: BuildGuide[], pick: BuildPick, found: BuildGuide
     <h1>Builds</h1>
     <p>Complete plans for one way to play a class, from the first level on: stats, skills, gear, cards, where to level and
       what to farm. They give away what you'd otherwise find out yourself. Most damage and defense bonuses have a limit,
-      and the builds stay within them: <a href="/guide/caps">see the limits</a>.</p>
+      and each build shows how close its gear gets: <a href="/guide/caps">see the limits</a>.</p>
     <form method="get" class="row">
       <select name="class" aria-label="Class" style="width: auto;">${option("", "Any class", false)}${classes.map((id) =>
         option(String(id), jobName(id), pick.classId === id))}</select>
       <select name="stage" aria-label="Stage" style="width: auto;">${option("", "Any stage", false)}${
-        Object.entries(STAGES).map(([key, stage]) => option(key, stage.name, pick.stage === key))}</select>
+        Object.entries(STAGES).map(([key, label]) => option(key, label, pick.stage === key))}</select>
       <select name="style" aria-label="Playstyle" style="width: auto;">${option("", "Any playstyle", false)}${
         Object.entries(STYLES).map(([key, label]) => option(key, label, pick.style === key))}</select>
       <input name="q" value="${pick.search}" placeholder="A build, item, card or skill" aria-label="Search for"
@@ -106,35 +107,73 @@ export function itemOrigins(id: number, guide: BuildGuide, data: BuildData): unk
   if (!item) return [];
   if (guide.given[id]) return [written(guide.given[id], data)];
   if (STARTING_KIT.includes(id)) return ["The kit you start with"];
-  if (data.crafting.salvage.bases.includes(id)) return ["Any monster, with random bonuses"];
-  if (MONASTERY.includes(id)) return [html`The chest in the Fallen Monastery (<a href="/guide/ventures">Ventures</a>)`];
-  if (data.crafting.salvage.masterworks.includes(id)) {
-    return [html`Monsters of level 45 to 64 (boots) or 65 and up (the rest): one piece of gear in ten is a <a
-      href="/guide/masterworks">Masterwork</a> instead`];
+  const piece = attunedFrom(data.crafting, id) ?? id;
+  const attune = piece === id ? "" : html`. <a href="/guide/crafting#attuning-a-masterwork">Attune</a> the
+    ${data.database.item.get(piece)!.name} to get this one`;
+  if (MONASTERY.includes(piece)) {
+    return [html`The chest in the Fallen Monastery (<a href="/guide/ventures">Ventures</a>)${attune}`];
   }
+  const random = data.crafting.randomGear.find(({ items }) => items.includes(piece));
+  if (random && data.crafting.salvage.masterworks.includes(id)) {
+    return [html`${randomDroppers(random)}: one piece of gear in ten is a <a
+      href="/guide/masterworks">Masterwork</a> instead${attune}`];
+  }
+  if (random) return [`${randomDroppers(random)}, with random bonuses`];
   const best = bestDropper(item, data);
   return [...best ? [html`${monsterLink(best.monster)} (${best.chance}%), ${mapLink(best.map, data)}`] : [],
     ...(data.itemUses.sources[id] ?? []).slice(0, 2).map(sourceText)];
 }
 
+/** A piece's cards, with the slots to open for them. */
+function cardsCell({ item, cards = [] }: Piece, data: BuildData) {
+  const toOpen = slotsToOpen(data.database.item.get(item)!, cards);
+  const amounts = [...new Set(cards)].map((card) => [card, cards.filter((other) => other === card).length]);
+  return html`${amounts.length ? html`<ul>${amounts.map(([card, n]) =>
+    html`<li>${n > 1 ? `${n} × ` : ""}${name(card, data)}</li>`)}</ul>` : "—"}${toOpen
+    ? html`<div class="muted">Open ${toOpen} ${toOpen > 1 ? "slots" : "slot"} with Socket Shards</div>` : ""}`;
+}
+
+/** A piece's refine, re-forge step and random bonuses, each with `after` its value. */
+function bonusCell({ refine, step, rolls = [] }: Piece, after: string, { database }: BuildData) {
+  const work = [refine && `+${refine}`, step && `re-forged for ${gearStepName(step)}`].filter(Boolean).join(", ");
+  return html`${work}${rolls.length ? html`<ul>${rolls.map(([id, value]) =>
+    html`<li>${optionText(database, id, value)}${after}</li>`)}</ul>` : work ? "" : "—"}`;
+}
+
+const GEAR_HEADS = ["Slot", "Item", "Cards", "Refine and bonuses", "Where to get it"];
+
+const originsCell = (id: number, guide: BuildGuide, data: BuildData) =>
+  itemOrigins(id, guide, data).map((origin, n) => html`${n ? "; " : ""}${origin}`);
+
+/** The slots that change once everything is maxed, or nothing if the guide doesn't say. */
+function maxedTable(guide: BuildGuide, stage: BuildStage, data: BuildData) {
+  const rows = maxed(stage).gear.filter((_, i) => stage.gear[i].best);
+  if (!rows.length) return "";
+  return html`<h3>Maxed out at level ${stage.level}</h3>
+    <p>The same build with every system taken as far as it goes. You don't need it for anything in this stage. The bonuses
+      are the highest that crafting can give, and slots that aren't listed stay as they are above.</p>
+    ${table(GEAR_HEADS, rows.map((row) => {
+      const worn = data.database.item.get(row.item)!;
+      return html`<tr><td>${slotName(EQUIP_BITS[row.slot])}</td><td>${itemIcon(worn)} <strong>${itemLink(worn)}</strong></td>
+        <td>${cardsCell(row, data)}</td><td>${bonusCell(row, "", data)}</td>
+        <td>${originsCell(row.item, guide, data)}</td></tr>`;
+    }))}
+    ${stage.upgrades?.length ? html`<p>What to upgrade first on the way there. Staying power is Max HP and damage reduction together.</p>
+    <ol>${items(stage.upgrades, data)}</ol>` : ""}`;
+}
+
 function gearTable(guide: BuildGuide, stage: BuildStage, data: BuildData) {
   const { database } = data;
-  const heads = ["Slot", "Item", "Cards", "Refine and bonuses", "Where to get it"];
-  return table(heads, stage.gear.map(({ slot, item, budget, cards = [], refine, rolls = [], why, cap }) => {
+  return table(GEAR_HEADS, stage.gear.map((row) => {
+      const { slot, item, budget, why, cap } = row;
       const worn = database.item.get(item)!;
-      const toOpen = slotsToOpen(worn, cards);
-      const amounts = [...new Set(cards)].map((card) => [card, cards.filter((other) => other === card).length]);
       return html`<tr><td>${slotName(EQUIP_BITS[slot])}</td>
         <td>${itemIcon(worn)} <strong>${itemLink(worn)}</strong>${budget
           ? html`<div class="muted">Until then: ${name(budget, data)}</div>` : ""}</td>
-        <td>${amounts.length ? html`<ul>${amounts.map(([card, n]) =>
-          html`<li>${n > 1 ? `${n} × ` : ""}${name(card, data)}</li>`)}</ul>` : "—"}${toOpen
-          ? html`<div class="muted">Open ${toOpen} ${toOpen > 1 ? "slots" : "slot"} with Socket Shards</div>` : ""}</td>
-        <td>${refine ? html`+${refine}` : ""}${rolls.length ? html`<ul>${rolls.map(([id, least]) =>
-          html`<li>${optionText(database, id, least)} or better</li>`)}</ul>` : refine ? "" : "—"}</td>
+        <td>${cardsCell(row, data)}</td>
+        <td>${bonusCell(row, " or better", data)}</td>
         <td>${[item, ...budget ? [budget] : []].map((id, i) => html`<div${i ? raw(' class="muted"') : ""}>${
-          i ? html`${database.item.get(id)?.name}: ` : ""}${itemOrigins(id, guide, data).map((origin, n) =>
-            html`${n ? "; " : ""}${origin}`)}</div>`)}</td></tr>
+          i ? html`${database.item.get(id)?.name}: ` : ""}${originsCell(id, guide, data)}</div>`)}</td></tr>
         <tr class="why"><td colspan="5"><div>${written(why, data)}${cap
           ? html` <strong>Limit:</strong> ${written(cap, data)}` : ""}</div></td></tr>`;
     }), "build-gear");
@@ -160,26 +199,36 @@ function farmRow({ monster: id, map, items, tip }: FarmRoute, data: BuildData) {
 function stageSection(guide: BuildGuide, stage: BuildStage, data: BuildData) {
   const { game } = data;
   const status = computeStatus(game, withSelfBuffs(game, stageBuild(game, guide, stage)));
-  const { name: title, about } = STAGES[stage.stage];
-  return html`<h2 id="stage">${title}: ${about}</h2>
+  const cut = delayCut(game, stage, status);
+  const hasMaxed = stage.gear.some(({ best }) => best);
+  const sets = [stage, ...hasMaxed ? [maxed(stage)] : []].map((worn) =>
+    new Map(stageCaps(game, guide, worn).map((row) => [row.layer, row])));
+  const caps = capsFor(stage.level);
+  return html`<h2 id="stage">${stageName(stage)}: ${stage.covers}</h2>
     <p>${written(stage.intro, data)}</p>
     <h3>Gear at level ${stage.level}</h3>
+    <p>"Until then" names an easier piece to wear while you look for the real one. The Artisan in every camp refines gear,
+      adds bonuses with shards and opens card slots: see the <a href="/guide/crafting">Crafting guide</a>.</p>
     ${gearTable(guide, stage, data)}
+    ${maxedTable(guide, stage, data)}
     <p>Bonuses to look for on anything you find, best first:</p>
     <ol>${items(stage.effects, data)}</ol>
     <h3>What it adds up to</h3>
     <p>This counts the gear above with its cards and refines, each random bonus at the lowest value listed, and your own
-      buffs.</p>
+      buffs.${hasMaxed ? " \"Maxed out\" counts the second gear table. Anything past a limit is wasted." : ""}</p>
     ${facts([["Max HP", count(status.maxHp)], ["Max SP", count(status.maxSp)], ["ASPD", Math.floor(status.aspd)],
       ["Flee", count(status.flee)],
-      ["After Skill Delay", `−${Math.round(delayCut(game, stage, status))}% on ${data.skills.skills[stage.attack]}`]])}
-    ${table(["Bonus", "This gear", `Limit at level ${stage.level}`],
-      stageCaps(game, guide, stage).map(({ layer, value, cap }) => html`<tr><td>${layer.label}</td>
-        <td>${Math.round(value)}%${value >= cap ? html` <strong>(at the limit)</strong>` : ""}</td>
-        <td>${cap}%</td></tr>`))}
+      ...cut === undefined ? [] : [["After Skill Delay", `−${Math.round(cut)}% on ${data.skills.skills[stage.attack]}`] as
+        [string, unknown]]])}
+    ${table(["Bonus", "This gear", ...hasMaxed ? ["Maxed out"] : [], `Limit at level ${stage.level}`],
+      LAYERS.filter((layer) => sets.some((set) => set.has(layer))).map((layer) => html`<tr><td>${layer.label}</td>${
+        sets.map((set) => {
+          const value = set.get(layer)?.value ?? 0;
+          return html`<td>${Math.round(value)}%${value >= caps[layer.key] ? html` <strong>(at the limit)</strong>` : ""}</td>`;
+        })}<td>${caps[layer.key]}%</td></tr>`))}
     <h3>Where to level and what for</h3>
     ${table(["Level", "Where", "Goal", "You get"],
-      stage.roadmap.map(({ levels: [from, to], where, goal, why, upgrade, spike }) => html`<tr><td>${from}–${to}</td>
+      stage.roadmap.map(({ levels: [from, to], where, goal, why, upgrade, spike }) => html`<tr><td>${from === to ? from : `${from}–${to}`}</td>
         <td>${written(where, data)}</td>
         <td>${written(goal, data)}<div class="muted">${written(why, data)}</div></td>
         <td>${upgrade ? written(upgrade, data) : "—"}${spike
@@ -191,7 +240,7 @@ function stageSection(guide: BuildGuide, stage: BuildStage, data: BuildData) {
 
 /** One build guide, with the gear, roadmap and farming of the stage asked for, or its first. */
 export function buildPage(guide: BuildGuide, asked: StageKey | null, data: BuildData) {
-  const stage = guide.stages.find((s) => s.stage === asked) ?? guide.stages[0];
+  const stage = guide.stages.find((s) => asked && stagesCovered(s).includes(asked)) ?? guide.stages[0];
   const stats = STATS.filter((stat) => guide.statsWhy[stat]);
   return html`<style>${raw(BUILD_STYLE)}</style><div class="card guide">
     <p class="muted"><a href="/guide">Guide</a> › <a href="/guide/builds">Builds</a></p>
@@ -212,8 +261,9 @@ export function buildPage(guide: BuildGuide, asked: StageKey | null, data: Build
 
     <h2>Stats</h2>
     ${table(["Level", ...stats.map((stat) => stat.toUpperCase()), "Points"], guide.stages.map((s) => html`<tr>
-      <td>${s.level}</td>${stats.map((stat) => html`<td>${s.stats[stat] ?? 1}</td>`)}
-      <td>${count(statPoints(s.stats))} of ${count(data.game.data.statPoints[s.level - 1])}</td></tr>`))}
+      <td>${s.level}${s.reset ? html`<div class="muted">After a stat reset</div>` : ""}</td>${stats.map((stat) =>
+        html`<td>${s.stats[stat] ?? (STATS.indexOf(stat) < 6 ? 1 : 0)}</td>`)}
+      <td>${count(statPoints(s.stats))} of ${count(pointsAt(data.game, guide, s))}</td></tr>`))}
     ${list(stats.map((stat) => `**${stat.toUpperCase()}:** ${guide.statsWhy[stat]}`), data)}
     ${list(guide.breakpoints, data)}
 
@@ -227,9 +277,9 @@ export function buildPage(guide: BuildGuide, asked: StageKey | null, data: Build
     <h3>Skills from gear</h3>${list(guide.granted, data)}
   </div>
   <div class="card guide">
-    <nav class="tabs" aria-label="Stage">${guide.stages.map(({ stage: key }) => html`<a
-      href="/guide/builds/${guide.slug}?stage=${key}#stage"${key === stage.stage
-        ? raw(' class="here" aria-current="page"') : ""}>${STAGES[key].name}</a>`)}</nav>
+    <nav class="tabs" aria-label="Stage">${guide.stages.map((s) => html`<a
+      href="/guide/builds/${guide.slug}?stage=${s.stage}#stage"${s === stage
+        ? raw(' class="here" aria-current="page"') : ""}>${stageName(s)}</a>`)}</nav>
     ${stageSection(guide, stage, data)}
   </div>
   <div class="card guide">
