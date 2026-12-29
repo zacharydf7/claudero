@@ -1,5 +1,7 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import importlib.util
+import json
+import re
 import struct
 import sys
 import tempfile
@@ -10,6 +12,9 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'database'))
 from client import act_standing, sprite_frames, table_entries  # noqa: E402
+
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def _load(name):
@@ -229,6 +234,29 @@ class TablesTests(unittest.TestCase):
                  (b'JT_EMBER_IMP', 3991, b'EMBER_IMP')]
 
         self.assertEqual(tables.taken(added, official), ['NEW_PORING', 'NEW_WOLF'])
+
+    def test_reskinned_should_give_the_official_archer_our_sprite_when_a_monster_shoots_as_it(self):
+        names = [(b'JT_KOBOLD_ARCHER', b'Kobold_Archer'), (b'JT_G_KOBOLD_ARCHER', b'KOBOLD_ARCHER')]
+
+        self.assertEqual(tables.reskinned(names, {b'JT_G_KOBOLD_ARCHER': b'POACHER'}),
+                         [(b'JT_KOBOLD_ARCHER', b'Kobold_Archer'), (b'JT_G_KOBOLD_ARCHER', b'POACHER')])
+
+    def test_reskinned_should_stop_when_the_client_has_no_such_monster(self):
+        with self.assertRaises(SystemExit):
+            tables.reskinned([(b'JT_PORING', b'PORING')], {b'JT_NO_SUCH_ARCHER': b'POACHER'})
+
+    def test_shooters_should_show_as_the_monster_they_shoot_as_when_given_every_sprite(self):
+        mobs = dict(re.findall(r'^  - Id: (\d+)\n    AegisName: (\S+)$',
+                               (ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'), re.M))
+        borrowed = dict(re.findall(r'^  - Mob: (\S+)\n    Sprite: (\S+)',
+                                   (ROOT / 'db/import/mob_avail.yml').read_text(encoding='utf-8'), re.M))
+        monsters = [json.loads(path.read_text(encoding='utf-8')) for path in (ROOT / 'deploy/sprites').glob('*.json')]
+        shooters = [monster for monster in monsters if 'shoots_as' in monster]
+
+        for monster in shooters:
+            self.assertEqual(borrowed.get(mobs[str(monster['id'])]), monster['shoots_as'], monster['sprite'])
+        spares = [monster['shoots_as'] for monster in shooters]
+        self.assertEqual(len(spares), len(set(spares)))
 
 
 class OutlineTests(unittest.TestCase):

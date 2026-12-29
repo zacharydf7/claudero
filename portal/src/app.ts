@@ -62,8 +62,8 @@ import {
 import { ALMANAC_PAGES, almanacTab, type AlmanacPage, type VisitView } from "./gardenViews.ts";
 import type { JournalData } from "./journal.ts";
 import {
-  bestiaryAreas, binderPanel, CODEX_KINDS, CODEX_SORTS, CODEX_STATES, elsewhereGroups, JOURNAL_SHOWS, JOURNAL_TABS,
-  journalFrame, journalPage, PIN_LIMIT, REGION_NAMES, type AlbumView, type FeatureTab, type JournalTab,
+  bestiaryAreas, binderPanel, CODEX_KINDS, CODEX_SORTS, CODEX_STATES, elsewhereKeys, JOURNAL_SHOWS, JOURNAL_TABS,
+  journalFrame, journalPage, PIN_LIMIT, type AlbumView, type FeatureTab, type JournalTab,
 } from "./journalViews.ts";
 import { GARDEN_CHEST, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
 import type { LooksData } from "./looks.ts";
@@ -663,9 +663,9 @@ export function createApp(options: AppOptions): Hono<Env> {
     [...gardenOpen(numbers) ? ["almanac" as const] : [], ...rootOpen(numbers) ? ["root" as const] : []];
 
   // The Journal's tabs, each narrowed to one act if `act` names one of its filters: 0 is the bestiary's monsters
-  // outside the acts or the album's Christmas set, 6 to 9 the Map Stars of Lutie, Emberfall, the Glassfall and the
-  // Tidefall. `show` picks which Map Stars maps show, and in what order, and `area` one area of the act for the
-  // Bestiary, or one group of the monsters outside the acts.
+  // outside the acts or the album's Christmas set, and from 6 on the Map Stars' other regions. `show`
+  // picks which Map Stars maps show, and in what order, and `area` one area of the act for the Bestiary, or one group,
+  // Memory Rift or rift map of the monsters outside the acts.
   // `card` (by default the address's) is the album card the binder opens on (#137). A refused album request shows the
   // Album tab with its `error`.
   const showJournal = async (c: Context<Env>, error: string | null = null,
@@ -677,7 +677,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (tab === "almanac") return showAlmanac(c);
     if (tab === "root") return showRoot(c);
     const act = Number(c.req.query("act") ?? "-1");
-    const acts = tab === "stars" ? REGION_NAMES.map((_, region) => region).slice(1)
+    const acts = tab === "stars" ? Object.keys(journal.stars.regions).map(Number)
       : tab === "album" ? [0, ...bonuses.album.sets.map((set) => set.act)] : [0, 1, 2, 3, 4, 5, 6];
     const [record, streaks, album, log, pins] = await Promise.all([store.accountJournal(accountId),
       store.accountStreaks(accountId), tab === "album" ? loadAlbum(accountId, error) : undefined,
@@ -685,7 +685,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const show = JOURNAL_SHOWS.find((s) => s.show === c.req.query("show"))?.show ?? "all";
     const chosen = acts.includes(act) ? act : null;
     const area = chosen === null ? null : (chosen === 0
-      ? elsewhereGroups(journal.bestiary, database).map((g) => g.key)
+      ? elsewhereKeys(journal, database)
       : bestiaryAreas(journal.bestiary, database, chosen).map((a) => a.map)).find((key) => key === c.req.query("area"))
       ?? null;
     const state = CODEX_STATES.find((s) => s.state === c.req.query("state"))?.state ?? "all";

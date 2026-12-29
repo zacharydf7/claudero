@@ -8,7 +8,7 @@ import {
 import {
   bestiaryTier, devotedCounts, mapStars, streakBonus, streakLeft, type JournalData, type JournalRecord,
 } from "./journal.ts";
-import { meter, REGION_NAMES } from "./journalViews.ts";
+import { meter } from "./journalViews.ts";
 import { keystonesHeld, type ParagonData, topLevel } from "./paragon.ts";
 import type { AccountCharacter, OwnParagonCharacter, Streak } from "./store.ts";
 import { count, REACHING_PARAGON } from "./views.ts";
@@ -294,8 +294,8 @@ function bestiaryCard(journal: JournalData, record: JournalRecord) {
 /** Map Stars: in each region, the maps mastered, the stars earned and the drops they add on its maps. */
 function starsCard(journal: JournalData, record: JournalRecord) {
   const { stars } = journal;
-  const regions = REGION_NAMES.map((name, region) => {
-    const maps = stars.maps.filter((map) => map.region === region).map((map) => mapStars(stars, map, record));
+  const regions = Object.entries(stars.regions).map(([region, name]) => {
+    const maps = stars.maps.filter((map) => map.region === Number(region)).map((map) => mapStars(stars, map, record));
     const drops = maps.map((map) => map.drops);
     return { name, maps, earned: maps.reduce((sum, map) => sum + map.stars.filter((s) => s.earned).length, 0),
       total: maps.reduce((sum, map) => sum + map.stars.length, 0), mastered: maps.filter((map) => map.mastered).length,

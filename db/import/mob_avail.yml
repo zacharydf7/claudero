@@ -127,8 +127,6 @@ Header:
 Body:
   - Mob: A1_MOONLIT_LADY
     Sprite: MOONLIGHT
-  - Mob: A1_PACK_LEADER
-    Sprite: VAGABOND_WOLF
   - Mob: A1_GRAVE_WARDEN
     Sprite: WRAITH
   - Mob: A4_HEAD_JAILER
@@ -380,16 +378,10 @@ Body:
   - Mob: A1_CARRION_FLY
     Sprite: HUNTER_FLY
   # Wolfrun Hills' monsters (mob_db.yml).
-  - Mob: A1_HILL_WOLF
-    Sprite: WOLF
-  - Mob: A1_CAVE_BEAR
-    Sprite: BIGFOOT
   - Mob: A1_ROCK_ADDER
     Sprite: SIDE_WINDER
   - Mob: A1_SCRUB_RACCOON
     Sprite: SMOKIE
-  - Mob: A1_CRAG_CONDOR
-    Sprite: CONDOR
   - Mob: A1_ACORN_STASH
     Sprite: TREASURE_BOX1
   - Mob: A1_SNOW_HARE
@@ -413,15 +405,7 @@ Body:
   - Mob: A1_HANGMAN
     Sprite: BLOODY_MURDERER
   - Mob: A1_POACHER
-    Sprite: GOBLIN_ARCHER
-  - Mob: A1_CAIRN_GOLEM
-    Sprite: GOLEM
-  - Mob: A1_POACHER_TRAPPER
-    Sprite: GOBLIN_1
-  - Mob: A1_POACHER_CHIEF
-    Sprite: GOBLIN_LEADER
-  - Mob: A1_OLD_GREYBACK
-    Sprite: GRIZZLY
+    Sprite: G_KOBOLD_ARCHER
   # Sunscorch Flats' monsters (mob_db.yml).
   - Mob: A2_DUNE_CRAWLER
     Sprite: SAND_MAN

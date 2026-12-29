@@ -9,17 +9,14 @@
 //= only renewal fills, opened by Vinehaven's guide, Skyreach's for the next two, and Torhild in Selvage.
 //============================================================
 
-// F_MemoryRift <act>: the rift in an act's camp, or a band's, 6 for the Tidefall's, 7 for Skyfall's, 8 for the Forge's
-// Heart's and 9 for the Unmade's (BAND_RIFTS in deploy/maps.py). It has no portal of its own: the camp's instance guide
-// (instances.txt, #92) opens it, and its exits in rift_maps.txt land beside the guide.
-function	script	F_MemoryRift	{
-	.@act = getarg(0);
+// F_RiftOpen <act>, <maps>: fills <maps> with the maps the act's rift opens onto this week, as indexes into $@RiftMaps$
+// ordered by level, and returns how many there are.
+function	script	F_RiftOpen	{
 	.@weekly = 10;	// maps open each week
-	.@start = $@RiftStart[.@act];
-	.@count = $@RiftCount[.@act];
+	.@start = $@RiftStart[getarg(0)];
+	.@count = $@RiftCount[getarg(0)];
 	.@shown = min(.@weekly, .@count);
 	.@week = (gettimetick(2) + 3 * 86400) / 604800;	// as in F_CardBountyWeek: 1 January 1970 was a Thursday
-	// This week's maps, sorted by level.
 	for (.@k = 0; .@k < .@shown; .@k++) {
 		.@r = .@start + (.@week * .@weekly + .@k) % .@count;
 		for (.@j = .@k; .@j > 0; .@j--) {
@@ -29,6 +26,16 @@ function	script	F_MemoryRift	{
 		}
 		.@open[.@j] = .@r;
 	}
+	copyarray getarg(1), .@open, .@shown;
+	return .@shown;
+}
+
+// F_MemoryRift <act>: the rift in an act's camp, or a band's, 6 for the Tidefall's, 7 for Skyfall's, 8 for the Forge's
+// Heart's and 9 for the Unmade's (BAND_RIFTS in deploy/maps.py). It has no portal of its own: the camp's instance guide
+// (instances.txt, #92) opens it, and its exits in rift_maps.txt land beside the guide.
+function	script	F_MemoryRift	{
+	.@count = $@RiftCount[getarg(0)];
+	.@shown = callfunc("F_RiftOpen", getarg(0), .@open);
 	.@power = callfunc("F_Power", 0);
 	// Menu options don't wrap, so each stays short: the map's name, its power and whether it has an MVP.
 	for (.@k = 0; .@k < .@shown; .@k++) {

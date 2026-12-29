@@ -528,7 +528,7 @@ to the next, so a new player always knows where to go and never has to look up a
 - Greenwood Road, the act's first field (levels 1 to 12), is a sunny forest road where new characters find their feet
   (#199). Its seven monsters live in bands that get harder the farther they are from the camp's gate: Dew Slimes, Hedge
   Piglets, Dust Moths, Nettle Wasps around the hives up the west side, Grove Monkeys, and Briar Spiders in the thorns,
-  with Lucky Hares in the meadows. About 195 of them spawn. Each teaches one thing: slimes sometimes split into two Dew
+  with Lucky Hares in the meadows. About 205 of them spawn. Each teaches one thing: slimes sometimes split into two Dew
   Droplets; wasps, piglets and monkeys come to the aid of their own kind; a moth's dust makes its prey sneeze, a short
   Blind; wasps poison, but leave you alone until you hit one; monkeys pick up loot; hares never fight and bolt
   when hit; and spiders web the ground. Only the mini-boss and the boss are rare. The Old Tusker, a great boar in the
@@ -2352,14 +2352,15 @@ in depth; a few starting points:
   Drawbacks don't carry over. These add up by kind, and EXP and Item Find from them stop at +25% each. The Album
   Keeper's Card bonuses page lists them (#53). The titles show only in the album and its announcements for now: showing
   them over characters needs a client patch.
-- Map Stars (npc/custom/stars.txt): every act area, and Lutie's maps while Christmas runs, has stars to earn for the
-  account: Hunter (500 kills there, fewer on maps with few monsters), Elite Slayer (10 elites), Explorer (open each of
+- Map Stars (npc/custom/stars.txt): every act area and Memory Rift map (#320), and Lutie's maps while Christmas runs,
+  has stars to earn for the account: Hunter (500 kills there, fewer on maps with few monsters), Elite Slayer (10 elites), Explorer (open each of
   its chests once), Bestiary (50 bestiary kills of each of its monsters), Conqueror (each of its bosses once, where one
   spawns) and Chronicler (every one-time quest of the map on one character, #248, listed by deploy/stars/build.py; it
   also adds 5% EXP there). Each star raises every drop on its map by 4%, cards included (Conqueror 8%), and mastering
   the map adds 10% more. A map mastered before it had one of its stars stays mastered. Mastering a map gives 1,000
   Legacy XP (2,000 with a boss), and mastering every map of an act gives 5,000 and another 2% on all of them
-  (Emberfall's maps are a region of their own, not Act 1's). A hunting streak adds 1% to a map's drops for every 50
+  (Emberfall's maps are a region of their own, not Act 1's, and so is each rift). The rifts' maps have no chests or
+  quests, and their Bestiary star skips what spawns too slowly to kill 50 of in half an hour. A hunting streak adds 1% to a map's drops for every 50
   kills there, up to 15% (25% where the account is Devoted). A character keeps a streak on up to five maps at once, each
   for an hour after its last kill there (#102), so hunting elsewhere while a boss respawns doesn't lose it; the hour
   doesn't run while the character is logged out (#109). Each field hides one treasure chest and each dungeon floor two,

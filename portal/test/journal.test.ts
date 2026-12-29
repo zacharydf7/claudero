@@ -12,7 +12,7 @@ const BESTIARY: Bestiary = { tiers: [1, 25, 100, 250, 500, 1000], bossTiers: [1,
 // Each number different, so a mix-up shows.
 const STARS: Stars = { elites: 10, bestiary: 50, drop: 4, conquerorDrop: 5, masteredDrop: 10, regionDrop: 2,
   streakStep: 50, streakMax: 15, streakMaxDevoted: 25, streakHold: 3600, cardLuckMax: 200, shrineDrop: 10,
-  dropCap: 9000, exp: 6, quests: { 91001: "Ashes", 91002: "Embers" }, maps: [] };
+  dropCap: 9000, exp: 6, quests: { 91001: "Ashes", 91002: "Embers" }, regions: { 1: "Act 1" }, rifts: [], maps: [] };
 const ROAD: StarMap = { map: "a1_fild01", name: "Greenwood Road", region: 1, hunt: 500, chests: 2,
   monsters: [1002, 1007], bosses: [1063], quests: [91001, 91002] };
 
@@ -69,6 +69,11 @@ test("mapStars_ShouldAddTheMasteryAndRegionBonuses_WhenTheMapAndRegionAreMastere
   assert.equal(drops, 4 * 4 + 10 + 2);
   assert.equal(exp, 6);
   assert.deepEqual(questsLeft, []);
+});
+
+test("mapStars_ShouldSkipTheEliteSlayerStar_WhenTheMapHasNoMonstersForTheBestiaryStar", () => {
+  const { stars } = mapStars(STARS, { ...ROAD, monsters: [], quests: [] }, journalRecord([]));
+  assert.deepEqual(stars.map((star) => star.name), ["Hunter", "Explorer", "Conqueror"]);
 });
 
 test("mapStars_ShouldStayMastered_WhenTheMapGotItsChroniclerStarLater", () => {

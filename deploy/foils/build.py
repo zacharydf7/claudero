@@ -3,7 +3,7 @@
   scripts that hand out cards, has a 2% chance to be its foil instead (src/map/mob.cpp's mob_foil_card and the
   foilcard script command).
 - An elite card, about two fifths stronger, for each regular card: one a monster in the bestiary that isn't a boss or
-  an MVP drops. An elite's kill drops it 1% of the time (mob.cpp's mob_dead, with mob_card_copy).
+  an MVP drops. An elite's or a rare spawn's kill drops it 1% of the time (mob.cpp's mob_dead, with mob_card_copy).
 
 A copy's ID is its card's plus its kind's offset, by the card's ID range, so the engine and scripts can work one out
 from the other. Each copy names its card as its Original, so it counts as the card in card sets (pc_checkcombo) and in
@@ -268,8 +268,7 @@ def obtainable(items, aegis):
 
 
 def regular(items, aegis):
-    """The regular cards: those a monster in the bestiary that isn't a boss or an MVP drops, as monsters that can spawn
-    as elites (mob.cpp's mob_roll_elite)."""
+    """The regular cards: those a monster in the bestiary that isn't a boss or an MVP drops."""
     mobs = bestiary_build.monsters()
     cards = set()
     for mob_id in bestiary_build.table(BESTIARY.read_text(encoding='utf-8'), 'BestMobs'):

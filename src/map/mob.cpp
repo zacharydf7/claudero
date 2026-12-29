@@ -1141,6 +1141,12 @@ static int32 mob_elite_rate(const mob_data& md)
 	return static_cast<int32>(rate);
 }
 
+/// Whether the monster is a rare spawn, by the bestiary's $@BestRare (deploy/bestiary/build.py).
+static bool mob_is_rare(int32 mob_id)
+{
+	return mapreg_readreg(reference_uid(add_str("$@BestRare"), mob_id)) != 0;
+}
+
 /*==========================================
  * spawn timing calculation
  *------------------------------------------*/
@@ -1172,9 +1178,9 @@ int32 mob_setdelayspawn(mob_data *md)
 		spawntime = spawntime/100*battle_config.mob_spawn_delay;
 	}
 
-	// A rare spawn (the bestiary's $@BestRare) comes back sooner while a Devoted account is on its map (#99)
-	if (battle_config.devoted_rare_respawn_rate != 100
-		&& mapreg_readreg(reference_uid(add_str("$@BestRare"), md->spawn->id)) != 0 && mob_map_devotion(md->spawn->m) > 0)
+	// A rare spawn comes back sooner while a Devoted account is on its map (#99)
+	if (battle_config.devoted_rare_respawn_rate != 100 && mob_is_rare(md->spawn->id)
+		&& mob_map_devotion(md->spawn->m) > 0)
 		spawntime = spawntime / 100 * battle_config.devoted_rare_respawn_rate;
 
 	spawntime = u32max(1000, spawntime); //Monsters should never respawn faster than 1 second
@@ -1238,7 +1244,7 @@ static void mob_roll_elite(mob_data& md)
 	md.age = 0;
 	memcpy(md.name, md.spawn->name, NAME_LENGTH);
 
-	if (md.spawn->state.boss || md.db->get_bosstype() != BOSSTYPE_NONE || md.db->base_exp == 0)
+	if (md.spawn->state.boss || md.db->get_bosstype() != BOSSTYPE_NONE || md.db->base_exp == 0 || mob_is_rare(md.mob_id))
 		return;
 
 	// More elites while boosted accounts are on the map (#99, #162), and Exalted ones with more modifiers
@@ -3424,8 +3430,8 @@ int32 mob_getdroprate(block_list *src, std::shared_ptr<s_mob_db> mob, int32 base
 			drop_rate_bonus += pc_bestiary_bonus(*sd, mob->id, BESTIARY_DROP);
 
 			// The map's stars and the hunting streak there (npc/custom/stars.txt), which the script keeps in @DropBonus
-			// for the map in @DropBonusMap$. Rifts and instances raise no event when they're entered, so the map is
-			// checked to keep the bonus from following the player into them.
+			// for the map in @DropBonusMap$. Instances raise no event when they're entered, so the map is checked to
+			// keep the bonus from following the player into them.
 			static const int32 drop_bonus = add_str("@DropBonus"), drop_bonus_map = add_str("@DropBonusMap$");
 			if (const char* bonus_map = pc_readregstr(sd, drop_bonus_map);
 				bonus_map != nullptr && strcmp(bonus_map, map_getmapdata(sd->m)->name) == 0)
@@ -4036,9 +4042,9 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 			}
 
 			// Elite cards (board #158): an elite drops its card's elite version 1% of the time, apart from the card's
-			// own roll.
+			// own roll. So does a rare spawn, which mob_roll_elite never makes an elite (#321).
 			static constexpr int32 elite_card_chance = 100;	// in 10000ths
-			if (md->elite == MOBELITE_LEADER) {
+			if (md->elite == MOBELITE_LEADER || mob_is_rare(md->mob_id)) {
 				for (const std::shared_ptr<s_mob_drop>& entry : md->db->dropitem) {
 					t_itemid elite = mob_card_copy(entry->nameid, true);
 

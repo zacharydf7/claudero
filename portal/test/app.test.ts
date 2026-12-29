@@ -24,6 +24,7 @@ import { LOCKER_GEAR, LOCKER_HOLDS, LOCKER_KINDS, stackKind } from "../src/locke
 import { loadLooks } from "../src/looks.ts";
 import { loadAtlas } from "../src/atlas.ts";
 import type { RelicInstance } from "../src/relics.ts";
+import { riftState } from "../src/rifts.ts";
 import { DATABASE_RESULTS } from "../src/databaseViews.ts";
 import type { UniqueData } from "../src/uniques.ts";
 import { Obtainable } from "../src/obtainable.ts";
@@ -163,8 +164,8 @@ const ADVENTURES: AdventureData = {
 };
 
 // The game's tiers and star goals, with a regular monster of Greenwood Road, a rare one outside the acts, and the
-// stars of the road, of Spore Hollow and of Lutie's Toy Factory, the last two with only a Hunter and an Elite Slayer
-// star.
+// stars of the road, of a map in Act 1's rift, of Spore Hollow and of Lutie's Toy Factory, the last two with only a
+// Hunter star.
 const GAME_JOURNAL = loadJournal();
 const JOURNAL: JournalData = {
   bestiary: { ...GAME_JOURNAL.bestiary, monsters: [{ id: 1002, kind: "normal", maps: ["a1_rift3", "a1_fild01"] },
@@ -177,7 +178,8 @@ const JOURNAL: JournalData = {
     monsters: [], bosses: [], quests: [] }, { map: "a2_glass01", name: "Glassrain Flats", region: 8, hunt: 500, chests: 0,
     monsters: [], bosses: [], quests: [] }, { map: "a3_tide01", name: "Rotmire Mangrove", region: 9, hunt: 500, chests: 0,
     monsters: [], bosses: [], quests: [] }, { map: "a4_soul01", name: "Wakeful Heath", region: 10, hunt: 500, chests: 0,
-    monsters: [], bosses: [], quests: [] }] },
+    monsters: [], bosses: [], quests: [] }, { map: "a1_rift3", name: "El Mes Plateau", region: 14, hunt: 500, chests: 0,
+    monsters: [1002], bosses: [], quests: [] }] },
 };
 
 // The real bonus families and refining table, with Jellopy as the only shard, Poring Cards as dust and Knives as the
@@ -3527,6 +3529,51 @@ test("journal_ShouldNarrowTheMonstersOutsideTheActsToAGroup_WhenGivenOne", async
   assert.deepEqual((await monsters("christmas")).sort(), [1004, 1031, 1063]);
 });
 
+// Act 1's rift with 25 maps, of which any week opens 10: their names say which place each has in the rotation. Each
+// holds the Poring, and map 7 a Lunatic too, which is on no other map.
+const RIFT_MAPS = Array.from({ length: 25 }, (_, i) => `a1_rift${i}`);
+const RIFTS_DATABASE = indexDatabase({ ...DATABASE,
+  maps: RIFT_MAPS.map((map, i) => ({ map, name: `Memory Rift: Memory ${i}`, act: 1, power: 100,
+    monsters: i === 7 ? [[1002, 10], [1063, 30]] : [[1002, 10]] })),
+  mapNames: Object.fromEntries(RIFT_MAPS.map((map, i) => [map, `Memory Rift: Memory ${i}`])),
+  acts: DATABASE.acts.map((act) => ({ ...act, rifts: RIFT_MAPS })) });
+const RIFTS_JOURNAL: JournalData = {
+  bestiary: { ...JOURNAL.bestiary, monsters: [{ id: 1002, kind: "normal", maps: ["a1_fild01", ...RIFT_MAPS] },
+    { id: 1063, kind: "normal", maps: ["a1_rift7"] }, { id: 1004, kind: "normal", maps: ["a1_den"] }] },
+  stars: { ...JOURNAL.stars, maps: [JOURNAL.stars.maps[0], ...RIFT_MAPS.map((map, i) => ({ map, name: `Memory ${i}`,
+    region: 14, hunt: 500, chests: 0, monsters: [1002], bosses: [], quests: [], level: 60 + i }))] },
+};
+const setupRifts = () => setup(undefined, undefined, undefined, { database: RIFTS_DATABASE, journal: RIFTS_JOURNAL });
+const isLater = (map: string) => riftState(RIFTS_DATABASE, map)?.open === "later";
+
+test("journal_ShouldListOneRiftsMapsWithTheOpenOnesFirst_WhenGivenARift", async () => {
+  const { get, signIn, store } = setupRifts();
+  const cookie = await signIn();
+  store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1063, 300]]) });
+  const picker = await (await get("/journal?act=0&area=rifts", cookie)).text();
+  assert.match(picker, /<a\s+href="\/journal\?tab=bestiary&amp;act=0&amp;area=rift14">\s*Act 1&#39;s rift<\/a>/);
+  const body = await (await get("/journal?act=0&area=rift14", cookie)).text();
+  assert.match(body, /area=rifts"\s+class="here" aria-current="page">Memory Rifts</);
+  assert.match(body, /<summary>15 maps closed this\s+week<\/summary>/);
+  const [open, closed] = body.split("<h2>Monsters</h2>")[0].split("<summary>15 maps");
+  const maps = (part: string) => [...part.matchAll(/area=(a1_rift\d+)"/g)].map((m) => m[1]).sort();
+  assert.deepEqual(maps(open), RIFT_MAPS.filter((map) => !isLater(map)).sort());
+  assert.deepEqual(maps(closed), RIFT_MAPS.filter(isLater).sort());
+  assert.match(body, />Memory 7<\/a>[^]*?1 of 2 discovered, 1 mastered/);
+  assert.deepEqual(codexTiles(body).sort(), [1002, 1063]);
+});
+
+test("journal_ShouldShowOnlyThatMapsMonsters_WhenGivenARiftsMap", async () => {
+  const { get, signIn } = setupRifts();
+  const cookie = await signIn();
+  const body = await (await get("/journal?act=0&area=a1_rift3", cookie)).text();
+  assert.match(body, /<h2>Memory 3<\/h2>\s*<span class="muted">Level 63<[^]*0 of 1 discovered, 0 mastered/);
+  assert.match(body, /area=rift14"\s+class="here" aria-current="page">/);
+  assert.match(body, /href="\/database\/maps\/a1_rift3"/);
+  assert.deepEqual(codexTiles(body), [1002]);
+  assert.deepEqual(codexTiles(await (await get("/journal?act=0&area=a1_rift7", cookie)).text()), [1063, 1002]);
+});
+
 /** The monsters the Bestiary page's Monsters card shows, in order. */
 const codexTiles = (body: string) => [...body.split("<h2>Monsters</h2>")[1].matchAll(/monster=(\d+)#monster"/g)]
   .map((m) => Number(m[1]));
@@ -3570,7 +3617,8 @@ test("journal_ShouldShowTheMonstersTiersAndWhereItSpawns_WhenGivenAMonster", asy
   assert.match(body, /<li class="here"><strong>Studied<\/strong>/);
   assert.match(body, /<a\s+href="\/journal\?tab=bestiary&amp;act=1&amp;area=a1_fild01">Act 1: Greenwood Road<\/a>/);
   assert.match(body, /<a href="\/journal\?tab=bestiary&amp;act=1">Close<\/a>/);
-  assert.match(body, /<li>a1_rift3<\/li>/);
+  assert.match(body,
+    /<li><a href="\/journal\?tab=bestiary&amp;act=0&amp;area=a1_rift3">a1_rift3<\/a> <span[^>]*>Always open<\/span><\/li>/);
   // A monster the bestiary doesn't list opens no panel.
   assert.doesNotMatch(await (await get("/journal?monster=9999", cookie)).text(), /id="monster"/);
 });
@@ -3786,6 +3834,47 @@ test("journal_ShouldListTheMapsNearestAStarFirstAcrossTheActs_WhenGivenClosestTo
   const mastered = await (await get("/journal?tab=stars&show=closest", await signIn())).text();
   assert.match(mastered, /Greenwood Road<\/h3>/);
   assert.doesNotMatch(mastered, /Toy Factory F1<\/h3>/);
+});
+
+test("journal_ShouldSumUpEachRift_WhenGivenEveryActsStars", async () => {
+  const { get, signIn, store } = setupRifts();
+  store.journals.set(2000000, { ...journalRecord([]),
+    stars: new Map([["a1_rift3", { kills: 500, elites: 10, chests: 0, got: 0b101011 }]]) });
+  const body = await (await get("/journal?tab=stars", await signIn())).text();
+  assert.match(body, /<h2>Memory Rifts<\/h2>[^]*href="\/journal\?tab=stars&amp;act=14">Act 1&#39;s rift<\/a>/);
+  assert.match(body, /3 of 75 stars, 1 of 25 maps mastered/);
+  assert.doesNotMatch(body, /Memory 3</);
+});
+
+test("journal_ShouldShowTheRiftsMapsWithTheOpenOnesFirst_WhenGivenARiftsRegion", async () => {
+  const { get, signIn } = setupRifts();
+  const body = await (await get("/journal?tab=stars&act=14", await signIn())).text();
+  assert.match(body, /<h2>Act 1&#39;s rift<\/h2>\s*<span class="muted">0 of 25 maps mastered/);
+  assert.match(body, /Memory 3<\/h3>[^]*?Level \d+ <span class="pill[^>]*>(Open this week|Opens [^<]+)<\/span>/);
+  const later = [...body.matchAll(/<h3[^>]*>Memory (\d+)<\/h3>/g)].map((m) => isLater(`a1_rift${m[1]}`));
+  assert.equal(later.length, 25);
+  assert.deepEqual(later, [...later].sort());
+});
+
+test("journal_ShouldLeaveOutRiftsClosedThisWeekAndUntouchedOnes_WhenGivenClosestToAStar", async () => {
+  const { get, signIn, store } = setupRifts();
+  const [open, closed] = [RIFT_MAPS.find((map) => !isLater(map))!, RIFT_MAPS.find(isLater)!];
+  const progress = { kills: 400, elites: 0, chests: 0, got: 0 };
+  store.journals.set(2000000, { ...journalRecord([]), stars: new Map([[open, progress], [closed, progress]]) });
+  const body = await (await get("/journal?tab=stars&show=closest", await signIn())).text();
+  assert.deepEqual([...body.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g)].map((m) => m[1]),
+    [open.replace("a1_rift", "Memory "), "Greenwood Road"]);
+});
+
+test("journal_ShouldTellAFinishedRiftFromOneNotStarted_WhenNothingIsCloseToAStar", async () => {
+  const { get, signIn, store } = setupRifts();
+  const cookie = await signIn();
+  const closest = async () => (await get("/journal?tab=stars&act=14&show=closest", cookie)).text();
+  store.journals.set(2000000, journalRecord([]));
+  assert.match(await closest(), /No stars are in progress on this rift&#39;s open maps\./);
+  store.journals.set(2000000, { ...journalRecord([]),
+    stars: new Map(RIFT_MAPS.map((map) => [map, { kills: 500, elites: 10, chests: 0, got: 0b101011 }])) });
+  assert.match(await closest(), /Every star here is earned\./);
 });
 
 test("journal_ShouldCountDownOnlyTheStreaksStillRunning_WhenGivenStreaks", async () => {

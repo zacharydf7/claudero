@@ -194,8 +194,8 @@ a1_fild01,150,236,50,24	monster	Grove Monkey	31126,12,5000,5000
 a1_fild01,112,272,58,24	monster	Grove Monkey	31126,13,5000,5000
 a1_fild01,250,266,32,30	monster	Briar Spider	31127,15,10000,5000
 a1_fild01,246,214,14,36	monster	Briar Spider	31127,10,10000,5000
-a1_fild01,170,76,85,30	monster	Lucky Hare	31128,5,5000,5000
-a1_fild01,152,150,46,36	monster	Lucky Hare	31128,5,5000,5000
+a1_fild01,170,76,85,30	monster	Lucky Hare	31128,10,5000,5000
+a1_fild01,152,150,46,36	monster	Lucky Hare	31128,10,5000,5000
 a1_fild01,244,68,30,22	boss_monster	Old Tusker	31129,1,600000
 a1_fild01,256,274,10,9	boss_monster	Briar Matron	31130,1,1350000,450000
 

@@ -2,7 +2,8 @@
 //= Weekly card bounties (#158), at every camp's Bounty Board beside the daily elite bounty (BountyBoard in
 //= act1_side.txt). Each week, from Monday 00:00 UTC, an account gets three bounties to kill a number of one
 //= monster and one bounty to kill 10 elites of another. The monsters are those of regular cards in the album's sets
-//= the account has started (album_sets.txt's $@AlbMobOf), each card it hasn't registered three times as likely. The
+//= the account has started (album_sets.txt's $@AlbMobOf), but for the rare spawns, which come back too slowly to kill
+//= hundreds of and are never elites (#321). Each card it hasn't registered is three times as likely. The
 //= three kill bounties name ones within $@CBNear levels of the character at the board when there are any. A finished
 //= bounty pays at the board: its monster's card, a foil 10% of the time, or the elite card for the elite
 //= bounty, and Marks. One bounty a week can be swapped for a new one. Kills count from every character on the
@@ -59,6 +60,14 @@ function	script	F_CardBounties	{
 		#CBPaid = 0;
 		#CBSwap = 0;
 	}
+	// A bounty posted before the board left out rare spawns (#321). This can go once the week of 2026-12-28 is over.
+	for (.@b = 0; .@b <= $@CBElite; .@b++) {
+		if ($@BestRare[#CBMob[.@b]] && !(#CBPaid & 1 << .@b) && #CBKills[.@b] < #CBNeed[.@b]) {
+			dispbottom "Card bounty: " + getmonsterinfo(#CBMob[.@b], MOB_NAME) + " is too rare to hunt for a bounty, so the "
+				+ "board has a new one for you. It doesn't use up this week's swap.";
+			callfunc "F_CardBountyPick", .@b;
+		}
+	}
 	while (1) {
 		mes "[Bounty Board]";
 		mes "This week's card bounties:";
@@ -107,8 +116,8 @@ function	script	F_CardBounties	{
 }
 
 // F_CardBountyPick(<bounty>): picks a new target for one bounty, or for all of them with -1, from the regular cards
-// of the album's started sets, a kill bounty's near the attached character's level, and resets its kills. Returns 0 when
-// the album has started no set.
+// of the album's started sets, but for the rare spawns', a kill bounty's near the attached character's level, and resets
+// its kills. Returns 0 when the album has started no set.
 function	script	F_CardBountyPick	{
 	freeloop(1);	// the cards of every started set take more loop jumps than one script run allows
 	for (.@s = 1; .@s < $@AlbSets; .@s++) {
@@ -116,6 +125,8 @@ function	script	F_CardBountyPick	{
 			continue;
 		for (.@i = $@AlbFirst[.@s]; .@i < $@AlbFirst[.@s] + $@AlbRegular[.@s]; .@i++) {
 			.@card = $@AlbCards[.@i];
+			if ($@BestRare[$@AlbMobOf[.@card]])
+				continue;
 			.@off = getmonsterinfo($@AlbMobOf[.@card], MOB_LV) - BaseLevel;
 			for (.@w = callfunc("F_AlbHas", .@card) ? 1 : 3; .@w > 0; .@w--) {
 				.@pool[.@n++] = .@card;

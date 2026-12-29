@@ -30,9 +30,9 @@
    "band": "act1",
    "job": "Taekwon",
    "source": "Tier 1 roll (drop alone: median 328 h, 90th percentile 1151 h), or the Cash Shop",
-   "sure": 6.97,
-   "median": 6.97,
-   "p90": 6.97
+   "sure": 6.96,
+   "median": 6.96,
+   "p90": 6.96
   },
   {
    "item": 61118,
@@ -2473,16 +2473,16 @@
    "name": "Greenwood Bow",
    "kind": "exclusive",
    "source": "Grove Monkey (L10), 0.10% a kill, farming a1_fild01",
-   "median": 4.71,
-   "p90": 15.65
+   "median": 5.01,
+   "p90": 16.63
   },
   {
    "item": 61223,
    "name": "Lucky Hare's Foot",
    "kind": "exclusive",
    "source": "Lucky Hare (L10), 0.10% a kill, farming a1_fild01",
-   "median": 11.78,
-   "p90": 39.13
+   "median": 6.26,
+   "p90": 20.79
   },
   {
    "item": 61224,
@@ -6038,14 +6038,14 @@
  "marks": [
   {
    "band": "act1",
-   "perHour": 17.95,
+   "perHour": 17.97,
    "chase": {
     "price": 225,
-    "hours": 17.38
+    "hours": 17.35
    },
    "sources": {
     "shards": 5.8,
-    "bestiary": 5.68,
+    "bestiary": 5.7,
     "album": 3.38,
     "collection": 1.74,
     "bounties": 1.35

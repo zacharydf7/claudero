@@ -1,15 +1,15 @@
 # Map stars and the bestiary
 
-Two records your whole account fills in as it hunts: the stars earned on each act map, and the bestiary of every
-monster killed. Both raise drops, and the bestiary makes you stronger against the monsters you know best.
+Two records your whole account fills in as it hunts: the stars earned on each map, and the bestiary of every monster
+killed. Both raise drops, and the bestiary makes you stronger against the monsters you know best.
 
 ## Map stars
 
-Every act area has stars to earn, counted for the whole account:
+Every act area and every [Memory Rift](/guide/rifts) map has stars to earn, counted for the whole account:
 
 - **Hunter:** kill 500 of the map's monsters, or 10 times its spawns if that's fewer.
 - **Elite Slayer:** kill 10 elites on the map.
-- **Explorer:** open each of the map's treasure chests once.
+- **Explorer:** open each of the map's treasure chests once, on maps that have any.
 - **Bestiary:** reach 50 bestiary kills of every normal monster that spawns on the map. Kills on any map count.
 - **Conqueror:** kill each of the map's bosses once, on maps that have one.
 - **Chronicler:** finish every story and side quest of the map on one character, on maps that have any. A dungeon's
@@ -21,11 +21,17 @@ map's monsters. Earning every star on a map masters it, for 10% more drops there
 XP (2,000 on a map with a Conqueror star). Mastering every map of an act adds 2% on all of them and 5,000 Legacy XP.
 Lutie's maps have stars too while Christmas runs, and count as a region of their own.
 
+Each Memory Rift counts as a region of its own too. Its maps have no treasure chests or quests, so most have three
+stars, and those with a boss have four. The Bestiary star there skips any monster too scarce for 50 kills in half an
+hour, such as the single "Swift" or "Solid" champion on many of the maps. Six maps have almost nothing but champions or
+bosses, so they have no Bestiary or Elite Slayer star. Your progress on a map is kept while it's closed.
+
 A map you mastered before it had a Chronicler star stays mastered, and its quests still earn you that star.
 
 `@stars` shows the stars of the map you're on and up to five quests your character has yet to finish there. The Star
-Atlas in the Market Square shows every map's stars. So does the [Journal](/journal?tab=stars), which also lists every
-quest left on each map, going by whichever of your characters has finished the most there. `@drops` lists everything
+Atlas in the Market Square shows every act map's stars, and those of the rift maps open this week. The
+[Journal](/journal?tab=stars) shows every map's, and lists every quest left on each, going by whichever of your
+characters has finished the most there. `@drops` lists everything
 that raises your drops where you stand.
 
 ## Hunting streaks

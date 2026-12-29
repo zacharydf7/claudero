@@ -157,6 +157,22 @@ class BookTests(unittest.TestCase):
         self.assertIn('getd("$@AlbMap_" + $@StarMaps$[.@i])',
                       (books.ROOT / 'npc/custom/stars.txt').read_text(encoding='utf-8'))
 
+    def test_album_sets_should_leave_four_cards_for_bounties_when_given_the_rare_spawns(self):
+        # F_CardBountyPick names four different cards, and may have only one started set to pick from.
+        script = (books.ROOT / 'npc/custom/album_sets.txt').read_text(encoding='utf-8')
+        spawns = (books.ROOT / 'npc/custom/bestiary_spawns.txt').read_text(encoding='utf-8')
+        rare = set(re.findall(r'\$@BestRare\[(\d+)\] = 1', spawns))
+        mobs = re.search(r'setarray \.@mob,([^;]+);', script)[1].replace(',', ' ').split()
+        mob_of = dict(zip(mobs[::2], mobs[1::2]))
+        short = {}
+        for name, count, cards in re.findall(r'"F_AlbSet", \d+, "([^"]+)", "[^"]+", (\d+), \d+, \d+,([^;]+);', script):
+            regular = cards.replace(',', ' ').split()[:int(count)]
+            common = [card for card in regular if mob_of[card] not in rare]
+            if len(common) < 4:
+                short[name] = common
+
+        self.assertEqual(short, {})
+
 
 if __name__ == '__main__':
     unittest.main()

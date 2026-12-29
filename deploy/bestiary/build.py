@@ -1,8 +1,8 @@
 """Writes npc/custom/bestiary_spawns.txt, the bestiary's list of monsters (npc/custom/bestiary.txt): every monster that
 spawns in the NPC files the map server loads, plus our own (db/import/mob_db.yml), that gives experience, ordered by
 level, with the maps each spawns on, whether it's a boss or a rare spawn (one that only spawns on a respawn
-delay of RARE_DELAY or more, or is listed in RARE_ANYWAY), and whether it's a calendar event's boss (EVENTS), which
-takes fewer kills for each tier. A script can't list spawns itself, since monsters on maps
+delay of RARE_DELAY or more on the maps players can reach, or is listed in RARE_ANYWAY), and whether it's a calendar
+event's boss (EVENTS), which takes fewer kills for each tier. A script can't list spawns itself, since monsters on maps
 nobody is on aren't spawned (dynamic_mobs). The branches' pools (branches.txt) come from the same list. The list goes to
 portal/src/bestiary.json too, for the portal's Journal, with the tiers, bonuses and milestones from bestiary.txt, each
 monster's group for the Journal's filters of the monsters outside the acts (GROUPS), and which pool it's in.
@@ -117,7 +117,9 @@ def main():
     mobs = monsters()
     ours = {mob['Id'] for mob in yaml.safe_load((ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))['Body']
             if 'AegisName' in mob}   # new monsters, not changes to official ones
-    maps, rare, spawned_by = {}, {}, {}
+    maps, spawned_by = {}, {}
+    # Whether each spawn of a monster is rare, in our scripts and in the official ones, whose maps nobody can reach.
+    rare, official = {}, {}
     scripts = {}
     for path in loaded_files('npc/re/scripts_main.conf', set()):
         text = scripts[Path(path).stem] = (ROOT / path).read_text(encoding='utf-8', errors='replace')
@@ -125,7 +127,7 @@ def main():
             m = SPAWN.match(line)
             if m and int(m[2]) in mobs:
                 maps.setdefault(int(m[2]), []).append(m[1])
-                rare.setdefault(int(m[2]), set()).add(is_rare(m))
+                (rare if path.startswith('npc/custom/') else official).setdefault(int(m[2]), set()).add(is_rare(m))
                 spawned_by.setdefault(int(m[2]), set()).add(Path(path).stem)
     for map_name, bosses in SCRIPT_BOSSES.items():
         for mob_id in bosses:
@@ -144,7 +146,8 @@ def main():
         rows = [', '.join(map(str, ids[i:i + 14])) for i in range(0, len(ids), 14)]
         lines.append('\tsetarray $@%s, ' % name + ',\n\t\t'.join(rows) + ';')
 
-    kind = lambda i: 'boss' if is_boss(mobs[i]) else 'rare' if rare.get(i) == {True} else 'normal'
+    kind = lambda i: ('boss' if is_boss(mobs[i]) else
+                      'rare' if rare.get(i, official.get(i)) == {True} else 'normal')
     branches = {i: branch(mobs[i], kind(i), maps.get(i, [])) for i in listed}
     setarray('BestMobs', listed)
     setarray('BranchMobs', [i for i in listed if branches[i] == 'normal'])

@@ -171,6 +171,26 @@ class FoilTests(unittest.TestCase):
             for chance in re.findall(r'(\d+(?:\.\d+)?)% chance', text):
                 self.assertIn(chance, numbers, items[card]['Name'])
 
+    def test_every_elite_card_should_have_a_monster_to_drop_it_when_given_the_spawns(self):
+        # A monster that can be an elite, or a rare spawn, which drops its elite card itself (mob_dead in mob.cpp).
+        build = foils.bestiary_build
+        items, aegis = foils.hunt_build.item_table()
+        mobs = build.monsters()
+        script = foils.BESTIARY.read_text(encoding='utf-8')
+        listed = set(build.table(script, 'BestMobs'))
+        rare = {int(mob) for mob in re.findall(r'\$@BestRare\[(\d+)\]', script)}
+        # Only our scripts' spawns: nobody can reach the official ones.
+        spawns = [(int(spawn[2]), '\tmonster\t' in line)
+                  for path in build.loaded_files('npc/re/scripts_main.conf', set()) if path.startswith('npc/custom/')
+                  for line in (build.ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines()
+                  if (spawn := build.SPAWN.match(line))]
+        cards = lambda monsters: {aegis.get(drop['Item']) for mob in listed & monsters if not build.is_boss(mobs[mob])
+                                  for drop in mobs[mob].get('Drops', [])} & set(foils.regular(items, aegis))
+        without = cards({mob for mob, _ in spawns}) - cards({mob for mob, can_be_elite in spawns if can_be_elite} | rare)
+        self.assertEqual([items[card]['Name'] for card in without], [])
+        self.assertRegex((foils.ROOT / 'src/map/mob.cpp').read_text(encoding='utf-8'),
+                         r'md->elite == MOBELITE_LEADER \|\| mob_is_rare\(md->mob_id\)')
+
     def test_written_files_should_match_the_cards_when_called(self):
         items, aegis = foils.hunt_build.item_table()
         stale = 'the foil and elite cards are stale: run python deploy/foils/build.py'

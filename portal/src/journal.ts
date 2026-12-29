@@ -53,6 +53,8 @@ export interface StarMap {
   monsters: number[];
   bosses: number[];
   quests: number[];
+  /** A Memory Rift map's level: its monsters' average, which the game's rift menu is ordered by. */
+  level?: number;
 }
 
 /** The maps with stars, with the stars' goals, drop bonuses and hunting streaks from npc/custom/stars.txt. */
@@ -80,6 +82,9 @@ export interface Stars {
   dropCap: number;
   /** The titles of the maps' quests, by ID. */
   quests: Record<number, string>;
+  /** The regions' names, by number, and the numbers of those that are Memory Rifts: each rift is a region of its own. */
+  regions: Record<number, string>;
+  rifts: number[];
   maps: StarMap[];
 }
 
@@ -191,7 +196,8 @@ export function mapStars(data: Stars, map: StarMap, record: JournalRecord) {
     .reduce((least, quests) => (quests.length < least.length ? quests : least), map.quests);
   const counts = [
     [progress?.kills ?? 0, map.hunt],
-    [progress?.elites ?? 0, data.elites],
+    // As in F_StarCount: little on a map without monsters for the Bestiary star can be an elite.
+    [progress?.elites ?? 0, map.monsters.length ? data.elites : 0],
     [bitCount(progress?.chests ?? 0), map.chests],
     [map.monsters.filter((id) => (kills.get(id) ?? 0) >= data.bestiary).length, map.monsters.length],
     [map.bosses.filter((id) => (kills.get(id) ?? 0) > 0).length, map.bosses.length],

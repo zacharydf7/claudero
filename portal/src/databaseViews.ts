@@ -81,7 +81,7 @@ const hiddenNote = (seen: Seen, why: string) =>
   seen.hidden ? html`<p class="muted">${why}, so search leaves it out.</p>` : "";
 
 // A Memory Rift map's pill: whether its act's rift opens onto it this week, or from when.
-function riftPill(db: Database, map: string) {
+export function riftPill(db: Database, map: string) {
   const state = riftState(db, map);
   if (!state) return "";
   return state.open === "later" ? html` <span class="pill muted">Opens ${riftDate(state.from)}</span>`

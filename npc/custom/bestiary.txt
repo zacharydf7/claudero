@@ -99,6 +99,17 @@ OnPCLoginEvent:
 		}
 		#BestEvV = 1;
 	}
+	// The same for the Whisper and the Giant Whisper, which moved from the normal counts to the rare spawns' (#321).
+	if (#BestEvV < 2) {
+		for (.@mob = 1185; .@mob <= 1186; .@mob++) {
+			.@kills = #BestKill[.@mob];
+			for (.@had = 0; .@had < getarraysize($@BestTier); .@had++)
+				if (.@kills < $@BestTier[.@had])
+					break;
+			callfunc "F_BestReach", .@mob, .@had, callfunc("F_BestTier", .@mob, .@kills);
+		}
+		#BestEvV = 2;
+	}
 	end;
 
 // Like an item script: +1% damage against all monsters for every 50 mastered.
@@ -185,17 +196,21 @@ function	script	F_SureFoil	{
 }
 
 // F_SureElite (a kill hook, killhook.txt): counts an elite in #EliteSlain, by monster, and rolls for its elite card
-// with those since the last one this gave (F_SureRoll), for the killer and each party member on the map.
+// with those since the last one this gave (F_SureRoll), for the killer and each party member on the map. A rare spawn
+// drops its elite card itself (mob_dead in mob.cpp), so all of its kills count, in #BestSlain (#321).
 function	script	F_SureElite	{
-	if (getarg(3) != 1)
-		return;
 	.@mob = getarg(0);
+	if (getarg(3) != 1 && !$@BestRare[.@mob])
+		return;
 	for (.@i = 0; .@i < getarg(5); .@i++) {
 		attachrid getelementofarray(getarg(4), .@i);
-		#EliteSlain[.@mob]++;
-		if (callfunc("F_SureRoll", .@mob, 1, #EliteSlain[.@mob] - #EliteFrom[.@mob], $@SureElite,
+		if ($@BestRare[.@mob])
+			.@slain = #BestSlain[.@mob];
+		else
+			.@slain = ++#EliteSlain[.@mob];
+		if (callfunc("F_SureRoll", .@mob, 1, .@slain - #EliteFrom[.@mob], $@SureElite,
 			.@i ? 0 : getarg(1), .@i ? 0 : getarg(2)))	// at a party member's own feet, as in F_BestKill
-			#EliteFrom[.@mob] = #EliteSlain[.@mob];
+			#EliteFrom[.@mob] = .@slain;
 	}
 	return;
 }

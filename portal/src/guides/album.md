@@ -92,7 +92,8 @@ with a foil or elite card** takes one foil copy of it to reach rank 4.
 
 Each elite you kill has a small chance to drop the elite version of its card, a copy with even stronger numbers. Once
 a card is at rank 4, the same choice takes one elite copy of it to reach rank 5, the highest. Boss and MVP cards have no
-elite copy, so they stop at rank 4.
+elite copy, so they stop at rank 4. Rare spawns, the monsters that take 10 minutes or more to come back, are never
+elites, so each one you kill has that same small chance to drop its elite card.
 
 Ranks 4 and 5 take their bonuses from the card's own numbers, not the copy's, and each copy pays the card's Marks
 again. She never takes a foil or elite card from your inventory's Favorites tab.
@@ -119,7 +120,7 @@ Every camp's Bounty Board also posts your account's card bounties, picked each M
 your album has started, favoring monsters whose cards it doesn't hold yet. Three bounties each ask for kills of one
 monster: 300 for a monster up to level 40, 500 up to level 70 and 750 above that. When your album's sets have monsters
 within 15 levels of the first character to visit a board that week, these three name only those. The fourth asks for 10
-elites of another monster, which can be any level. Kills count from every character on your account, and a party
+elites of another monster, which can be any level. Rare spawns are never picked. Kills count from every character on your account, and a party
 member's kill counts for you too when you're on the same map.
 
 Each finished bounty pays at any Bounty Board: its monster's card, a foil 10% of the time, or the elite card for the

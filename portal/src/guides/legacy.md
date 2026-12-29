@@ -22,7 +22,7 @@ characters.
 - **The first clear of each Memory Instance:** 1,000 (see the [Memory Rifts guide](/guide/rifts)).
 - **Waypoints:** 50 for each one you discover.
 - **Map stars:** 1,000 for mastering a map (every star it has), or 2,000 on a map with a Conqueror star, and 5,000
-  for mastering every map of an act (or of Lutie, while Christmas runs).
+  for mastering every map of an act or a Memory Rift (or of Lutie, while Christmas runs).
 - **Card album sets:** 250 for each set at half, 1,000 when full and 2,000 with its boss cards (see the
   [Card album guide](/guide/album)).
 - **Venture stars:** 300 for each, once per account (see the [Ventures guide](/guide/ventures)).

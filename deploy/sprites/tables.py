@@ -5,9 +5,11 @@ sprite file each ID draws).
 python deploy/sprites/tables.py [client folder, default c:/Games/ClaudeRO]
 
 Each deploy/sprites/<monster>.json with an "id" adds JT_<sprite> = <id>, drawn from data/sprite/몬스터/<sprite>.spr,
-which deploy/sprites/build.py writes. The client's own entries are copied from its archives, never from
-client-patch, so running this again replaces the added entries instead of keeping old ones. The files are Lua source,
-which the client reads as it reads its compiled tables.
+which deploy/sprites/build.py writes. The client draws arrows and other projectiles only for certain official
+monsters, so a monster that shoots also has "shoots_as": the name of one that never appears in the game. That one gets
+our sprite here, and db/import/mob_avail.yml shows our monster as it. The client's own entries are copied from its
+archives, never from client-patch, so running this again replaces the added entries instead of keeping old ones. The
+files are Lua source, which the client reads as it reads its compiled tables.
 """
 import json
 import sys
@@ -50,6 +52,14 @@ def taken(added, official):
             if any(key == other_key or mob_id == other_id for other_key, other_id in official)]
 
 
+def reskinned(names, shooters):
+    """The client's own (name, sprite) entries, with our sprite for each official monster that one of ours shoots as."""
+    keys = {key for key, _sprite in names}
+    if missing := sorted(shooters.keys() - keys):
+        sys.exit(f"The client has no {', '.join(key.decode() for key in missing)} to shoot as.")
+    return [(key, shooters.get(key, sprite)) for key, sprite in names]
+
+
 def main(folder='c:/Games/ClaudeRO'):
     client = Client(folder)
     monsters = [json.loads(path.read_text(encoding='utf-8')) for path in sorted(Path(__file__).parent.glob('*.json'))]
@@ -60,7 +70,10 @@ def main(folder='c:/Games/ClaudeRO'):
         # The client would draw the official monster with the new sprite, or the new one with the official sprite.
         sys.exit(f"The client already has the name or ID of {', '.join(clashes)}; give it another.")
     identity = official + [(key, mob_id) for key, mob_id, _sprite in added]
-    names = table_entries(archived(client, JOB_NAMES)) + [(key, sprite) for key, _mob_id, sprite in added]
+    shooters = {b'JT_' + monster['shoots_as'].encode(): monster['sprite'].encode()
+                for monster in monsters if 'shoots_as' in monster}
+    names = reskinned(table_entries(archived(client, JOB_NAMES)), shooters)
+    names += [(key, sprite) for key, _mob_id, sprite in added]
     for name, source in ((NPC_IDENTITY, npc_identity(identity)), (JOB_NAMES, job_names(names))):
         path = OUT / name.replace('\\', '/')
         path.parent.mkdir(parents=True, exist_ok=True)

@@ -1,11 +1,11 @@
 """Writes npc/custom/stars_maps.txt, the maps that Map Stars (npc/custom/stars.txt) covers: every act area but the
-camps, and Lutie's event maps. For each map it lists the monsters the Bestiary star counts, the bosses the Conqueror
+camps, Lutie's event maps and every Memory Rift map (npc/custom/rift_maps.txt). For each map it lists the monsters the Bestiary star counts, the bosses the Conqueror
 star needs, the Chronicler star's quests, the Hunter star's goal, the chests' tier and their hiding spots, and it places
 the chests.
 
 A chest's spots are picked from the map's open ground (the map cache) reachable from the waypoint, or for Lutie's maps
 from where the warps from town land: spread apart, away from the entrance and from other NPCs and warps. A dungeon's
-second chest hides in the farthest parts of the floor.
+second chest hides in the farthest parts of the floor. The rifts' maps have no chests.
 The picks are seeded by the map's name, so rerunning gives the same spots until the map or its NPCs change.
 
 The maps and what their stars need go to portal/src/stars.json too, for the portal's Journal, with the stars' goals,
@@ -13,7 +13,7 @@ drop bonuses and hunting streaks' numbers from stars.txt. For the monster pages'
 most card luck gives (stars.txt), the Shrine of Plenty's drop blessing (shrine.txt) and the cap on a drop's chance
 (the battle settings).
 
-Rerun it after adding spawns or act areas, from anywhere:
+Rerun it after adding spawns, act areas or rift maps, from anywhere:
 python deploy/stars/build.py
 """
 import importlib.util
@@ -46,6 +46,7 @@ _spec.loader.exec_module(acts_build)
 OUT = ROOT / 'npc/custom/stars_maps.txt'
 JSON_OUT = ROOT / 'portal/src/stars.json'
 SCRIPT = ROOT / 'npc/custom/stars.txt'
+RIFT_MAPS = ROOT / 'npc/custom/rift_maps.txt'
 PLACED = re.compile(r'^([\w@-]+),(\d+),(\d+)(?:,\d+)?\t(?:script|warp|warp2|duplicate\([^)]*\)|shop|cashshop)\t')
 # Lutie's maps (npc/custom/christmas.txt), with where its warps from town land as each map's starting point.
 EVENT_MAPS = [('xm_fild01', 'Lutie Snowfield', (80, 248)), ('xm_toy01', 'Toy Factory F1', (205, 16)),
@@ -57,10 +58,19 @@ EVENT_MAPS = [('xm_fild01', 'Lutie Snowfield', (80, 248)), ('xm_toy01', 'Toy Fac
 THIRD_CLASS = 100
 UNLOCKED_REGIONS = {1: 7, 2: 8, 3: 9, 4: 10, 5: 11, 6: 13}
 FORGE = 185
+# The regions' names in the game and on the site, by number. The rifts' regions follow them.
+REGIONS = dict(enumerate(('Act 1', 'Act 2', 'Act 3', 'Act 4', 'Act 5', 'Lutie', 'Emberfall', 'Glassfall', 'Tidefall',
+                          'Soulfall', 'Skyfall', "The Forge's Heart", 'The Unmade'), 1))
+# Each Memory Rift's region, by its number in $@RiftPool$ (rift_maps.txt). A new rift takes the next free region, since
+# #StarRegions has a bit for each.
+RIFT_REGIONS = {1: 14, 2: 15, 3: 16, 4: 17, 5: 18, 6: 19, 7: 20, 8: 21, 9: 22}
 # Every other area is a dungeon floor, with two chests.
 FIELDS = ('fild', 'shore', 'isle', 'ember', 'glass', 'tide', 'soul', 'coil')
 SPOTS = (4, 3)            # hiding spots for a map's first and second chest
 MIN_SPOTS = 3
+# On a rift map the Bestiary star skips a monster whose spawns there take longer than this many minutes to give its 50
+# kills: renewal's champions, such as the Swift Minorous, of which most of the maps have a single one.
+SLOWEST = 30
 GAP = 12                  # the fewest cells between two hiding spots, where the map has room
 FAR = (0.3, 0.8)          # how far out from the waypoint each chest's spots start, as a share of the farthest cell
 # The Chronicler star's quests are the acts' one-time ones (#248): not the dailies, the ones that open a feature or
@@ -129,6 +139,29 @@ def act_areas():
                 else:
                     areas.append((m, n, act, waypoints[m]))
     return areas + [(m, n, 6, at) for m, n, at in EVENT_MAPS] + unlocked
+
+
+def rift_areas():
+    """([(map, name, region)] for every Memory Rift map, {region: the rift's name}, {map: its monsters' average level}).
+    They follow every map with a chest."""
+    text = RIFT_MAPS.read_text(encoding='utf-8')
+
+    def array(name):
+        return re.search(r'setarray \$@Rift%s\[1\], (.*);' % re.escape(name), text)[1].split(', ')
+    maps = re.findall(r'\$@RiftMaps\$\[\d+\] = "([^"]+)"; \$@RiftNames\$\[\d+\] = "([^"]+)";', text)
+    levels = re.findall(r'\$@RiftLevel\[\d+\] = (\d+);', text)
+    areas, names = [], {}
+    for pool, (start, count, name) in enumerate(zip(array('Start'), array('Count'), array('Pool$')), 1):
+        region = RIFT_REGIONS[pool]
+        name = name.strip('"')
+        names[region] = name + (" rift" if "'s " in name else "'s rift")    # The Forge's Heart rift
+        areas += [(*row, region) for row in maps[int(start):int(start) + int(count)]]
+    return areas, names, {name: int(level) for (name, _), level in zip(maps, levels, strict=True)}
+
+
+def quick(spawns, kills):
+    """Whether a monster's spawns on a map, [(count, minutes to respawn)], can give this many kills in SLOWEST minutes."""
+    return sum(count * SLOWEST / max(minutes, 1 / 60) for count, minutes in spawns) >= kills
 
 
 def chronicle(maps):
@@ -200,7 +233,9 @@ def pick_spots(grid, start, avoid, count, far, gap, rng, taken, over={}):
 
 def main():
     mobs = bestiary.monsters()
-    spawns, placed = {}, {}
+    spawns, waits, placed = {}, {}, {}
+    script = SCRIPT.read_text(encoding='utf-8')
+    kills = bestiary.number(script, 'StarBestiary')
     for path in bestiary.loaded_files('npc/re/scripts_main.conf', set()):
         if ROOT / path == OUT:
             continue
@@ -208,12 +243,15 @@ def main():
             if m := bestiary.SPAWN.match(line):
                 # The Bestiary star doesn't count rare spawns.
                 spawns.setdefault(m[1], []).append((int(m[2]), int(m[3]), bestiary.is_rare(m)))
+                waits.setdefault((m[1], int(m[2])), []).append(
+                    (int(m[3]), (int(m[4] or 0) + int(m[5] or 0) / 2) / 60000))
             elif m := PLACED.match(line):
                 placed.setdefault(m[1], []).append((int(m[2]), int(m[3])))
     is_boss = lambda i: bestiary.is_boss(mobs[i])
 
     rows, chests = [], []
-    for name, title, region, waypoint in act_areas():
+    rifts, rift_names, rift_levels = rift_areas()
+    for name, title, region, waypoint in act_areas() + [(*rift, None) for rift in rifts]:
         here = [(i, n) for i, n, _ in spawns.get(name, []) if i in mobs and mobs[i].get('BaseExp', 0) > 0]
         rare = {i for i, _, t in spawns.get(name, []) if t} - {i for i, _, t in spawns.get(name, []) if not t}
         normal = list(dict.fromkeys(i for i, _ in here if not is_boss(i) and i not in rare))
@@ -222,10 +260,14 @@ def main():
         weights = [(mobs[i].get('Level', 1), n) for i, n in here if not is_boss(i)]
         level = sum(lv * n for lv, n in weights) / max(1, sum(n for _, n in weights))
         tier = 1 + sum(level >= t for t in TIER_LEVELS)
+        spot_sets = []
+        if region in rift_names:
+            rows.append((name, title, region, hunt, tier, [i for i in normal if quick(waits[name, i], kills)], bosses,
+                         spot_sets))
+            continue
         rng = random.Random(name)
         grid = map_cells(name)
         avoid = placed.get(name, []) + [waypoint]
-        spot_sets = []
         for c in range(1 if name.split('_', 1)[1].startswith(FIELDS) else 2):
             # On a small or narrow floor, move in, then closer together, until enough spots fit.
             far, gap = FAR[c], GAP
@@ -244,7 +286,7 @@ def main():
             chests.append('%s,%d,%d,0\tduplicate(StarChest)\tTreasure Chest#%s_%d\t1324,8,8'
                           % (name, spots[0][0], spots[0][1], name, c))
 
-    quests, titles = chronicle([row[:2] for row in rows])
+    quests, titles = chronicle([row[:2] for row in rows if row[2] not in rift_names])
     lines = ['//===== Map Stars: the maps ===================================',
              '//= Written by deploy/stars/build.py: the maps Map Stars (stars.txt) covers, with what each star',
              "//= needs, and their chests. Don't edit it; rerun the script after adding spawns or act areas.",
@@ -254,6 +296,9 @@ def main():
               'function\tscript\tF_StarData\t{',
               '\t$@StarSpotStride = %d;\t// a chest\'s spots start at $@StarSpotX[(<map index> * 2 + <chest>) * this]'
               % max(SPOTS)]
+    regions = REGIONS | rift_names
+    lines += ['\t$@StarRegionName$[%d] = "%s";' % (region, name) for region, name in regions.items()]
+    lines += ['\t$@StarRift[%d] = %d;' % (region, pool) for pool, region in RIFT_REGIONS.items()]
     for i, (name, title, region, hunt, tier, normal, bosses, spot_sets) in enumerate(rows):
         lines.append('\t$@StarMaps$[%d] = "%s"; $@StarNames$[%d] = "%s";' % (i, name, i, title.replace('"', '\\"')))
         lines.append('\t$@StarRegion[%d] = %d; $@StarHunt[%d] = %d; $@StarTier[%d] = %d;'
@@ -262,10 +307,11 @@ def main():
         lines.append('\t$@StarMobs$[%d] = " %s ";' % (i, ' '.join(map(str, normal))))
         if bosses:
             lines.append('\t$@StarBosses$[%d] = " %s ";' % (i, ' '.join(map(str, bosses))))
-        if quests[name]:
+        if quests.get(name):
             lines.append('\t$@StarQuests$[%d] = "%s"; $@StarQuestCount[%d] = %d;'
                          % (i, ' '.join(map(str, quests[name])), i, len(quests[name])))
-        lines.append('\t$@StarChests[%d] = %d;' % (i, len(spot_sets)))
+        if spot_sets:
+            lines.append('\t$@StarChests[%d] = %d;' % (i, len(spot_sets)))
         for c, spots in enumerate(spot_sets):
             at = (i * 2 + c) * max(SPOTS)
             lines.append('\tsetarray $@StarSpotX[%d], %s; setarray $@StarSpotY[%d], %s; $@StarSpots[%d] = %d;'
@@ -274,7 +320,6 @@ def main():
     lines += ['\t$@StarQuestName$[%d] = "%s";' % (quest, title) for quest, title in sorted(titles.items())]
     lines += ['\treturn;', '}', ''] + chests + ['']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
-    script = SCRIPT.read_text(encoding='utf-8')
     data = {key: bestiary.number(script, name) for key, name in (
         ('elites', 'StarElites'), ('bestiary', 'StarBestiary'), ('drop', 'StarDrop'),
         ('conquerorDrop', 'StarConquerorDrop'), ('masteredDrop', 'StarMasteredDrop'), ('regionDrop', 'StarRegionDrop'),
@@ -285,8 +330,11 @@ def main():
     data['shrineDrop'] = int(re.search(r'\t\.Bonus = (\d+);', shrine)[1])
     data['dropCap'] = hunt_build.battle_settings()['drop_rate_cap']
     data['quests'] = titles
+    data['regions'] = regions
+    data['rifts'] = list(rift_names)
     data['maps'] = [{'map': name, 'name': title, 'region': region, 'hunt': hunt, 'chests': len(spot_sets),
-                     'monsters': normal, 'bosses': bosses, 'quests': quests[name]}
+                     'monsters': normal, 'bosses': bosses, 'quests': quests.get(name, [])}
+                    | ({'level': rift_levels[name]} if name in rift_levels else {})
                     for name, title, region, hunt, tier, normal, bosses, spot_sets in rows]
     JSON_OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8',
                         newline='\n')

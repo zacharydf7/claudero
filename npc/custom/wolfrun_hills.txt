@@ -738,7 +738,7 @@ a1_fild03,242,272,4	duplicate(Standing Stone#wh0)	Standing Stone#wh1	4_RUNESTONE
 a1_fild03,216,250,4	duplicate(Standing Stone#wh0)	Standing Stone#wh2	4_RUNESTONE
 a1_fild03,244,250,4	duplicate(Standing Stone#wh0)	Standing Stone#wh3	4_RUNESTONE
 
-a1_fild03,232,262,4	script	Wounded Matriarch#wh	1092,{
+a1_fild03,232,262,4	script	Wounded Matriarch#wh	31002,{
 	if (!WolfPackDown || WolfChoice)
 		end;
 	mes "[Wounded Matriarch]";

@@ -14,6 +14,9 @@ const weekStart = (week: number) => new Date((week * WEEK - SHIFT) * 1000);
 export type RiftState = { owner: string }
   & ({ open: "always" } | { open: "now"; until: Date } | { open: "later"; from: Date });
 
+/** Whether a map is a rift's that isn't open this week. */
+export const riftClosed = (db: Database, map: string) => riftState(db, map)?.open === "later";
+
 /** The rift state of a map at `now`, or null if no Memory Rift leads there. */
 export function riftState(db: Database, map: string, now = Date.now()): RiftState | null {
   const pools = [...db.acts.map(({ act, rifts }) => ({ owner: actName(act), rifts })),

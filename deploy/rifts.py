@@ -13,7 +13,8 @@ It also lists each act's maps for the rift, in the order the weekly rotation wor
 the act, so a week's maps come from all over the act's levels. The third-class bands' rifts (BAND_RIFTS) come after the
 acts', each with its exits in the camp that opens it.
 
-Rerun it after changing RIFTS or official spawns, then rerun deploy/bestiary/build.py, from anywhere:
+Rerun it after changing RIFTS or official spawns, then rerun deploy/bestiary/build.py and deploy/stars/build.py, from
+anywhere:
 python deploy/rifts.py
 """
 import importlib.util
@@ -162,6 +163,7 @@ def main():
             home = BAND_RIFTS[act][0] if act in BAND_RIFTS else act
             camp_x, camp_y = CAMP.get(home, CAMP_CELL)
             lines.append(f'{name}\tmapflag\tnomemo')
+            lines.append(f'{name}\tmapflag\tloadevent')    # shows the map's stars (npc/custom/stars.txt)
             lines.append(f'{name}\tmapflag\tnosave\ta{home}_camp,{camp_x},{camp_y}')
             lines.append(f'{name},{leave[0]},{leave[1]},0\twarp\t{name}_camp\t{leave[2]},{leave[3]},'
                          f'a{home}_camp,{camp_x},{camp_y}')

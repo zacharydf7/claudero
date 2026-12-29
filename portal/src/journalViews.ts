@@ -5,14 +5,14 @@ import {
   tradeOffer, type AlbumData,
 } from "./album.ts";
 import type { Database } from "./database.ts";
-import { itemLink, monsterLink } from "./databaseViews.ts";
+import { itemLink, monsterLink, riftPill } from "./databaseViews.ts";
 import {
   bestiarySteps, bestiaryTier, devotedCounts, MASTERED_STEP, MASTERED_TIER, mapStars, streakBonus, streakLeft,
   type Bestiary, type BestiaryMonster, type JournalData, type JournalRecord, type StarMap, type Stars,
 } from "./journal.ts";
 import type { BestiaryEvent, Streak, WebRequest } from "./store.ts";
 import { CALENDAR } from "./events.ts";
-import { riftState } from "./rifts.ts";
+import { riftClosed, riftState } from "./rifts.ts";
 import { count, requestLog, switchInput, switchRules, time } from "./views.ts";
 
 /** The Journal's styles, which other pages share. */
@@ -127,9 +127,6 @@ const tick = () => countdowns.forEach(el => {
 tick();
 setInterval(tick, 1000);`;
 
-export const REGION_NAMES = ["", "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie", "Emberfall",
-  "Glassfall", "Tidefall", "Soulfall", "Skyfall", "The Forge's Heart", "The Unmade"];
-
 export const JOURNAL_TABS = ["bestiary", "stars", "album", "almanac", "root"] as const;
 export type JournalTab = (typeof JOURNAL_TABS)[number];
 /** The tabs that a feature's quest opens. */
@@ -142,8 +139,8 @@ export interface JournalView {
   /** The tabs of features the account has opened: the garden's Almanac (#242) and the World Root's. */
   open: FeatureTab[];
   act: number | null;
-  /** On the Bestiary tab: the act area (its map) the monsters are narrowed to, or for act 0 the elsewhereGroups
-   * group (its key), if any. */
+  /** On the Bestiary tab: the act area (its map) the monsters are narrowed to, or for act 0 one of the elsewhereKeys,
+   * if any. */
   area: string | null;
   /** On the Map Stars tab: every map, the maps not mastered yet, or the maps with a star left to earn in one list
    * across the acts, ordered by the star closest to earned. */
@@ -198,6 +195,19 @@ export function elsewhereGroups(bestiary: Bestiary, database: Database) {
     { key: "instances", name: "Instances" }, { key: "labyrinth", name: "Labyrinth" },
     { key: "side", name: "Side quests" }, { key: "other", name: "Other" }];
   return groups.filter(({ key }) => bestiary.monsters.some((monster) => inGroup(monster, database, key)));
+}
+
+/** Each Memory Rift with its Map Stars region, its name and its maps. */
+function rifts(stars: Stars) {
+  return stars.rifts.map((region) => ({ key: `rift${region}`, region, name: stars.regions[region],
+    maps: stars.maps.filter((map) => map.region === region) }));
+}
+
+/** What the monsters outside the acts can be narrowed to: a group of elsewhereGroups, one Memory Rift, or one of the
+ * rifts' maps. */
+export function elsewhereKeys({ bestiary, stars }: JournalData, database: Database) {
+  return [...elsewhereGroups(bestiary, database).map((group) => group.key),
+    ...rifts(stars).flatMap((rift) => [rift.key, ...rift.maps.map((map) => map.map)])];
 }
 
 /** Whether a monster is in an elsewhereGroups group. */
@@ -420,10 +430,14 @@ const STATE_TIERS: Record<CodexState, (tier: number) => boolean> = { all: () => 
  * names hold the search, in the order picked. Closest to the next tier goes by how far each monster is through its
  * current step, then by the kills it still needs; monsters at the top tier come last.
  */
-function codexMonsters(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView) {
+function codexMonsters({ bestiary, stars }: JournalData, database: Database, record: JournalRecord,
+  view: JournalView) {
   const wanted = view.search.toLowerCase();
-  const shown = bestiary.monsters.filter((monster) => view.area
-    ? view.act === 0 ? inGroup(monster, database, view.area) : monster.maps.includes(view.area)
+  const { area } = view;
+  const group = view.act === 0 && elsewhereGroups(bestiary, database).some(({ key }) => key === area);
+  const maps = rifts(stars).find((rift) => rift.key === area)?.maps.map((map) => map.map) ?? [area];
+  const shown = bestiary.monsters.filter((monster) => area
+    ? group ? inGroup(monster, database, area) : monster.maps.some((map) => maps.includes(map))
     : view.act === null || inAct(monster, database, view.act))
     .filter((monster) => view.kind === "all" || monster.kind === view.kind)
     .map((monster) => {
@@ -479,8 +493,10 @@ function monsterPanel(bestiary: Bestiary, database: Database, record: JournalRec
   const { tier, next } = bestiaryTier(bestiary, monster, kills);
   const areas = database.acts.flatMap((a) => a.areas.filter(([map]) => monster.maps.includes(map))
     .map(([map, name]) => ({ act: a.act, map, name })));
+  // The rifts open this week come first.
+  const later = (map: string) => Number(riftClosed(database, map));
   const elsewhere = monster.maps.filter((map) => !areas.some((area) => area.map === map))
-    .map((map) => database.mapNames[map] ?? map);
+    .sort((a, b) => later(a) - later(b));
   const neighbors = bestiary.monsters.filter((other) => other.id !== monster.id
     && areas.some((area) => other.maps.includes(area.map)))
     .sort((a, b) => (database.monster.get(a.id)?.level ?? 0) - (database.monster.get(b.id)?.level ?? 0));
@@ -506,7 +522,11 @@ function monsterPanel(bestiary: Bestiary, database: Database, record: JournalRec
     <h3>Where it spawns</h3>
     ${areas.length || elsewhere.length ? html`<ul class="binder-drops">${areas.map((area) => html`<li><a
       href="${journalHref({ ...close, act: area.act, area: area.map })}">${actName(area.act)}: ${area.name}</a></li>`)}${
-      elsewhere.slice(0, PANEL_MAPS).map((name) => html`<li>${name}</li>`)}${elsewhere.length > PANEL_MAPS
+      elsewhere.slice(0, PANEL_MAPS).map((map) => {
+        const name = database.mapNames[map] ?? map;
+        return html`<li>${riftState(database, map) ? html`<a href="${journalHref({ ...close, act: 0, area: map })}">${
+          name}</a>${riftPill(database, map)}` : name}</li>`;
+      })}${elsewhere.length > PANEL_MAPS
         ? html`<li class="muted">and ${elsewhere.length - PANEL_MAPS} more ${elsewhere.length - PANEL_MAPS === 1 ? "map"
           : "maps"}</li>` : ""}</ul>`
       : html`<p class="muted">It doesn't spawn naturally on any map: it comes from an event, a quest or an
@@ -580,8 +600,9 @@ function pinsCard(bestiary: Bestiary, database: Database, record: JournalRecord,
 }
 
 /** The discovered monsters closest to their next tier. */
-function closestCard(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView) {
-  const close = codexMonsters(bestiary, database, record, { ...view, sort: "closest" }).filter((monster) => {
+function closestCard(journal: JournalData, database: Database, record: JournalRecord, view: JournalView) {
+  const { bestiary } = journal;
+  const close = codexMonsters(journal, database, record, { ...view, sort: "closest" }).filter((monster) => {
     const { tier, next } = bestiaryTier(bestiary, monster, record.kills.get(monster.id) ?? 0);
     return tier > 0 && next !== null;
   }).slice(0, CLOSEST_SHOWN);
@@ -610,9 +631,58 @@ function recentCard(bestiary: Bestiary, database: Database, view: JournalView, h
   </details>`;
 }
 
-function bestiaryTab(bestiary: Bestiary, stars: Stars, database: Database, record: JournalRecord, view: JournalView,
+/** A Memory Rift's maps with their levels: the ones it opens onto this week first, then by level. */
+function riftMaps(database: Database, maps: StarMap[]) {
+  return maps.map((map) => ({ map, level: map.level ?? 0, later: Number(riftClosed(database, map.map)) }))
+    .sort((a, b) => a.later - b.later || a.level - b.level || a.map.name.localeCompare(b.map.name));
+}
+
+/** The Memory Rifts' part of the Bestiary (#319): the rifts to pick from, then the picked one's maps, each with how
+ * many of its monsters the account has discovered and mastered. */
+function riftsCard({ bestiary, stars }: JournalData, database: Database, record: JournalRecord, view: JournalView) {
+  const all = rifts(stars);
+  const rift = all.find(({ key, maps }) => key === view.area || maps.some((map) => map.map === view.area));
+  if (!rift && view.area !== "rifts") return "";
+  const monsters = (map: string) => {
+    const here = bestiary.monsters.filter((monster) => monster.maps.includes(map));
+    const tiers = here.map((monster) => bestiaryTier(bestiary, monster, record.kills.get(monster.id) ?? 0).tier);
+    return { total: here.length, found: tiers.filter((tier) => tier > 0).length,
+      mastered: tiers.filter((tier) => tier >= MASTERED_TIER).length };
+  };
+  const progress = (map: string) => {
+    const { total, found, mastered } = monsters(map);
+    return html`${meter(found, total, `${found} of ${total} discovered`, mastered === total)}
+      <div class="muted">${found} of ${total} discovered, ${mastered} mastered${riftPill(database, map)}</div>`;
+  };
+  const item = ({ map, level }: ReturnType<typeof riftMaps>[number]) => html`<li>
+    <div class="row"><a href="${journalHref({ ...view, area: map.map })}">${map.name}</a>
+      <span class="muted">Level ${level}</span></div>
+    ${progress(map.map)}</li>`;
+  const maps = rift ? riftMaps(database, rift.maps) : [];
+  const open = maps.filter((map) => !map.later);
+  const closed = maps.filter((map) => map.later);
+  const picked = maps.find(({ map }) => map.map === view.area);
+  return html`<nav class="journal-filters" aria-label="Memory Rift">${all.map(({ key, name }) => html`<a
+      href="${journalHref({ ...view, area: key })}"${key === rift?.key ? raw(' class="here" aria-current="page"') : ""}>${
+      name}</a>`)}</nav>
+    ${!rift ? "" : picked ? html`<section class="card">
+      <div class="row"><h2>${picked.map.name}</h2> <span class="muted">Level ${picked.level}</span></div>
+      ${progress(picked.map.map)}
+      <p class="muted"><a href="${journalHref({ ...view, area: rift.key })}">${rift.name}: every map</a> · <a
+        href="/database/maps/${picked.map.map}">The map in the Database</a></p>
+    </section>` : html`<section class="card">
+      <h2>${rift.name}</h2>
+      <p class="muted">Pick a map to see only its monsters. The whole rift's are listed below the maps.</p>
+      <ul class="areas">${open.map(item)}</ul>
+      ${closed.length ? html`<details><summary>${count(closed.length)} ${closed.length === 1 ? "map" : "maps"} closed this
+        week</summary><ul class="areas">${closed.map(item)}</ul></details>` : ""}
+    </section>`}`;
+}
+
+function bestiaryTab(journal: JournalData, database: Database, record: JournalRecord, view: JournalView,
   home: BestiaryHome) {
-  const shown = codexMonsters(bestiary, database, record, view);
+  const { bestiary, stars } = journal;
+  const shown = codexMonsters(journal, database, record, view);
   const picked = bestiary.monsters.find((monster) => monster.id === view.monster);
   const area = view.act ? bestiaryAreas(bestiary, database, view.act).find((a) => a.map === view.area) : undefined;
   // With no act, tier, kind or search picked, the tab opens on the account's goals, pins and progress.
@@ -625,13 +695,16 @@ function bestiaryTab(bestiary: Bestiary, stars: Stars, database: Database, recor
   const narrow = view.act === 0 ? [{ key: null, name: "Everything" }, ...elsewhereGroups(bestiary, database)]
     : view.act ? [{ key: null, name: "Whole act" }, ...bestiaryAreas(bestiary, database, view.act)
       .map(({ map, name }) => ({ key: map, name }))] : [];
+  // One rift, or one of its maps, is inside the Memory Rifts' group.
+  const group = view.act === 0 && view.area && !narrow.some(({ key }) => key === view.area) ? "rifts" : view.area;
   return html`${bestiarySummary(bestiary, record)}
     ${filters(view, [6, actName(6)], [0, "Elsewhere"])}
     ${narrow.length ? html`<nav class="journal-filters" aria-label="${view.act ? "Area" : "Group"}">${narrow.map(({ key,
-      name }) => html`<a href="${journalHref({ ...view, area: key })}"${key === view.area
+      name }) => html`<a href="${journalHref({ ...view, area: key })}"${key === group
         ? raw(' class="here" aria-current="page"') : ""}>${name}</a>`)}</nav>` : ""}
+    ${view.act === 0 ? riftsCard(journal, database, record, view) : ""}
     ${front ? html`${goalsCard(bestiary, database, record, view)}${pinsCard(bestiary, database, record, view, home)}${
-      closestCard(bestiary, database, record, view)}` : ""}
+      closestCard(journal, database, record, view)}` : ""}
     ${view.act === 0 ? "" : area ? areaGuide(bestiary, stars, database, record, view, area)
       : areasCard(bestiary, database, record, view)}
     ${picked ? monsterPanel(bestiary, database, record, view, picked, home) : ""}
@@ -649,14 +722,15 @@ function bestiaryTab(bestiary: Bestiary, stars: Stars, database: Database, recor
 }
 
 /** A map's card: its stars lit or dark, the progress toward each, and the drops they add there; `region` labels it
- * outside its region's section. */
-function mapCard(data: Stars, map: StarMap, record: JournalRecord, region = "") {
+ * outside its region's section. A rift's map says its level and whether it's open too. */
+function mapCard(data: Stars, database: Database, map: StarMap, record: JournalRecord, region = "") {
   const { stars, mastered, drops, exp, questsLeft } = mapStars(data, map, record);
   const earned = stars.filter((star) => star.earned).length;
   return html`<section class="card">
     <div class="row" style="justify-content: space-between"><h3 style="margin: 0">${map.name}</h3>
       ${mastered ? html`<span class="badge">Mastered</span>` : ""}</div>
     ${region ? html`<div class="muted">${region}</div>` : ""}
+    ${data.rifts.includes(map.region) ? html`<div class="muted">Level ${map.level}${riftPill(database, map.map)}</div>` : ""}
     <div class="lit" role="img" aria-label="${earned} of ${stars.length} stars">${stars.map((star) =>
       html`<span${star.earned ? raw(' class="on"') : ""} aria-hidden="true">★</span>`)}</div>
     <ul class="star-goals">${stars.map((star) => html`<li>
@@ -677,37 +751,64 @@ function closeness(stars: ReturnType<typeof mapStars>["stars"]) {
   return Math.max(0, ...stars.filter((star) => !star.earned).map((star) => star.done / star.needed));
 }
 
-function starsTab(data: Stars, record: JournalRecord, view: JournalView) {
-  const regions = REGION_NAMES.map((_, region) => region).slice(1)
-    .filter((region) => view.act === null || region === view.act);
-  const entries = data.maps.filter((map) => regions.includes(map.region))
+/** Each Memory Rift's stars at a glance, since their maps are too many to list with the acts'. */
+function riftStarsCard(data: Stars, entries: ({ map: StarMap } & ReturnType<typeof mapStars>)[], view: JournalView) {
+  return html`<section class="card">
+    <h2>Memory Rifts</h2>
+    <p class="muted">Rift maps have stars too, and each rift counts as a region of its own.</p>
+    <ul class="areas">${rifts(data).filter((rift) => rift.maps.length).map(({ region, name, maps }) => {
+      const all = entries.filter(({ map }) => map.region === region);
+      const total = all.reduce((sum, { stars }) => sum + stars.length, 0);
+      const earned = all.reduce((sum, { stars }) => sum + stars.filter((star) => star.earned).length, 0);
+      return html`<li><div class="row"><a href="${journalHref({ ...view, act: region })}">${name}</a></div>
+        ${meter(earned, total, `${earned} of ${total} stars`)}
+        <div class="muted">${count(earned)} of ${count(total)} stars, ${all.filter(({ mastered }) => mastered).length} of ${
+          maps.length} maps mastered</div></li>`;
+    })}</ul>
+  </section>`;
+}
+
+function starsTab(data: Stars, database: Database, record: JournalRecord, view: JournalView) {
+  const isRift = (region: number | null) => region !== null && data.rifts.includes(region);
+  const names = Object.entries(data.regions).map(([region, name]): [number, string] => [Number(region), name]);
+  const link = ([region, name]: [number, string]) => html`<a href="${journalHref({ ...view, act: region })}"${
+    region === view.act ? raw(' class="here" aria-current="page"') : ""}>${name}</a>`;
+  const entries = data.maps.filter((map) => view.act === null || map.region === view.act)
     .map((map) => ({ map, ...mapStars(data, map, record) }));
-  const nav = html`${filters(view, ...REGION_NAMES.slice(6).map((name, i): [number, string] => [i + 6, name]))}
+  const nav = html`${filters(view, ...names.filter(([region]) => region > 5 && !isRift(region)))}
+    <nav class="journal-filters" aria-label="Memory Rift">${names.filter(([region]) => isRift(region)).map(link)}</nav>
     <nav class="journal-filters" aria-label="Show">${JOURNAL_SHOWS.map(({ show, label }) => html`<a
       href="${journalHref({ ...view, show })}"${show === view.show ? raw(' class="here" aria-current="page"') : ""}>${
       label}</a>`)}</nav>`;
   if (view.show === "closest") {
-    // One list across the acts, so the map nearest a star comes first wherever it is.
-    const open = entries.filter((entry) => entry.stars.some((star) => !star.earned))
+    // One list across the acts, so the map nearest a star comes first wherever it is. A rift's map joins it while the
+    // rift opens onto it, once something there counts toward a star.
+    const unearned = entries.filter((entry) => entry.stars.some((star) => !star.earned));
+    const open = unearned.filter((entry) => !isRift(entry.map.region)
+      || (closeness(entry.stars) > 0 && !riftClosed(database, entry.map.map)))
       .sort((a, b) => closeness(b.stars) - closeness(a.stars));
     return html`${nav}
       ${open.length ? html`<div class="stars-grid">${open.map(({ map }) =>
-        mapCard(data, map, record, view.act === null ? REGION_NAMES[map.region] : ""))}</div>`
-        : html`<p class="muted">Every star here is earned.</p>`}`;
+        mapCard(data, database, map, record, view.act === null ? data.regions[map.region] : ""))}</div>`
+        : html`<p class="muted">${isRift(view.act) && unearned.length
+          ? "No stars are in progress on this rift's open maps."
+          : "Every star here is earned."}</p>`}`;
   }
   return html`${nav}
-    ${regions.map((region) => {
+    ${view.act === null ? riftStarsCard(data, entries, view) : ""}
+    ${names.map(([region, name]) => {
       const all = entries.filter((entry) => entry.map.region === region);
-      if (!all.length) return "";
+      if (!all.length || (view.act === null && isRift(region))) return "";
       const mastered = all.filter((entry) => entry.mastered);
-      const maps = (view.show === "all" ? all : all.filter((entry) => !entry.mastered)).map((entry) => entry.map);
+      const left = (view.show === "all" ? all : all.filter((entry) => !entry.mastered)).map((entry) => entry.map);
+      const maps = isRift(region) ? riftMaps(database, left).map(({ map }) => map) : left;
       return html`<section>
-        <div class="row"><h2>${REGION_NAMES[region]}</h2>
+        <div class="row"><h2>${name}</h2>
           <span class="muted">${mastered.length} of ${all.length} maps mastered</span>
           ${(record.regions >> region & 1) === 1
             ? html`<span class="badge">Region mastered: +${data.regionDrop}% drops</span>` : ""}
         </div>
-        ${maps.length ? html`<div class="stars-grid">${maps.map((map) => mapCard(data, map, record))}</div>`
+        ${maps.length ? html`<div class="stars-grid">${maps.map((map) => mapCard(data, database, map, record))}</div>`
           : html`<p class="muted">Every map here is mastered.</p>`}
       </section>`;
     })}`;
@@ -1229,6 +1330,6 @@ export function journalFrame(journal: JournalData, database: Database, record: J
 export function journalPage(journal: JournalData, database: Database, record: JournalRecord, streaks: Streak[],
   view: JournalView, nowSeconds: number, home: BestiaryHome, album?: AlbumView) {
   return journalFrame(journal, database, record, streaks, view, nowSeconds, view.tab === "bestiary"
-    ? bestiaryTab(journal.bestiary, journal.stars, database, record, view, home)
-    : view.tab === "album" ? albumTab(album!, database, view) : starsTab(journal.stars, record, view));
+    ? bestiaryTab(journal, database, record, view, home)
+    : view.tab === "album" ? albumTab(album!, database, view) : starsTab(journal.stars, database, record, view));
 }

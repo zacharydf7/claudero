@@ -94,6 +94,8 @@ EXP for each point of HP. Go there for their cards, the MVP and the bestiary, in
   [Card album guide](/guide/album)).
 - **Common cards:** the Poring, Fabre and other common cards that fit any equipment come from classic monsters, so
   they're found here too.
+- **Map stars:** every rift map has stars to earn, which raise its drops, and hunting streaks count there too (see the
+  [Map stars guide](/guide/stars)).
 - **MVPs:** 56 rift maps have one, and the first kill of each MVP pays 1,000 Legacy XP (see the
   [Legacy guide](/guide/legacy)).
 - **Waystones:** any monster in Act 4's and Act 5's rifts, and those of level 105 and up in every rift, can drop a
@@ -102,6 +104,8 @@ EXP for each point of HP. Go there for their cards, the MVP and the bestiary, in
 ## Finding a map
 
 The bestiary's **Memory Rifts I've entered** lists the rift maps you've visited and their monsters. On the site's
+[Journal](/journal?act=0&area=rifts), pick a rift to see its maps, open ones first, with how many of each map's monsters
+you've discovered and mastered. Then pick a map to see only its monsters. On the site's
 [Database](/database), a rift map or a monster that lives only in rifts shows whether it's open this week, or the
 Monday it opens next.
 
