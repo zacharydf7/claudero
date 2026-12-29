@@ -575,6 +575,7 @@ choosing (Vary what the player does). Act 1 shares one row, from its overhaul sk
 - [ ] Every quest objective on the map is marked on the minimap until it's done.
 - [ ] No mistake, death or logout takes back a quest step that's done.
 - [ ] A minimap of our own has a red dot on every visible warp, as official ones have (deploy/test_camps.py).
+- [ ] The way never leads through something that looks solid, such as a ship's side: a plank goes over it (#325).
 - [ ] A town, a camp or an MVP's own room has the `nobranch` flag with its others (deploy/test_branches.py).
 - [ ] Drops, names and quests pass the audits, and the Wiki has the map's walkthrough.
 - [ ] The Variety and Format registries have a new row for this map, and its one-time quests count for its Chronicler

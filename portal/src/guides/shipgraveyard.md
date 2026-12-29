@@ -12,8 +12,9 @@ Five small ones lie farther out, each at the end of a single plank, and they don
 - **12 kills aboard, by anybody,** and she starts to go. The count is over your head after each one.
 - **Then you've got 20 seconds.** Four crates and a trunk come loose. The trunk is for Skipper Nance's quest. A crate takes 2
   seconds to open and has 1 or 2 of the act's materials. The last one to be opened has a 10% chance of a Silver Key too.
-- **What you take is yours once you're off her.** Go by the plank, or use a Fly Wing. If you're still aboard at zero, or you
-  die there, it's gone. Going down with her costs 25% of your Max HP, but can't kill you, and you wash up on the next deck.
+- **What you take is yours once you're off her.** Go by the plank: Fly Wings and Teleport don't work anywhere on this map. If
+  you're still aboard at zero, or you die there, it's gone. Going down with her costs 25% of your Max HP, but can't kill you,
+  and you wash up on the next deck.
 - **She's under for 3 minutes,** and nobody can reach her until she comes up.
 
 On your minimap, a wreck that's going down is red, and one that's under is blue. The big hulls never sink, so the way through

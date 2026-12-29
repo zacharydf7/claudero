@@ -7,8 +7,8 @@ from test_skyfall import reachable
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = (ROOT / 'npc/custom/shipgraveyard.txt').read_text(encoding='utf-8')
-WARPS = re.findall(r'^a3_wreck,(\d+),(\d+),0\twarp\t(\w+)\t\d+,\d+,a3_wreck,(\d+),(\d+)$',
-                   (ROOT / 'npc/custom/act3.txt').read_text(encoding='utf-8'), re.M)
+ACT = (ROOT / 'npc/custom/act3.txt').read_text(encoding='utf-8')
+WARPS = re.findall(r'^a3_wreck,(\d+),(\d+),0\twarp\t(\w+)\t\d+,\d+,a3_wreck,(\d+),(\d+)$', ACT, re.M)
 GUIDE = re.sub(r'\s+', ' ', (ROOT / 'portal/src/guides/shipgraveyard.md').read_text(encoding='utf-8'))
 
 
@@ -49,12 +49,27 @@ class PlaceTests(unittest.TestCase):
     def test_planks_should_lead_on_and_off_the_wreck_they_are_named_after_when_called(self):
         planks = {name: (int(x), int(y), int(tx), int(ty)) for x, y, name, tx, ty in WARPS if 'wreck_o' in name}
         self.assertEqual(len(planks), 10)
+        landing = reachable('a3_wreck', (164, 36))
+        self.assertEqual({wreck_at(*at) for at in landing}, {-1})
         for wreck in range(5):
             on, off = planks[f'a3_wreck_on{wreck}'], planks[f'a3_wreck_off{wreck}']
             self.assertEqual((wreck_at(*on[:2]), wreck_at(*on[2:])), (-1, wreck))
             self.assertEqual((wreck_at(*off[:2]), wreck_at(*off[2:])), (wreck, -1))
+            self.assertEqual({wreck_at(*at) for at in reachable('a3_wreck', on[2:])}, {wreck})
+            self.assertIn(off[2:], landing)
             # Whoever goes down with her comes out where the plank would have taken them
             self.assertEqual((numbers('.OutX')[wreck], numbers('.OutY')[wreck]), off[2:])
+
+    def test_script_should_move_players_with_warp_when_the_map_forbids_teleports(self):
+        self.assertRegex(ACT, r'(?m)^a3_wreck\tmapflag\tnoteleport\b')
+        self.assertNotRegex(SCRIPT, r'unitwarp (?:\.@aids?\b|getcharid)')    # it does nothing to players there
+
+    def test_warp_should_end_the_progress_bar_when_a_player_goes_down_with_a_crate_half_open(self):
+        engine = (ROOT / 'src/map/pc.cpp').read_text(encoding='utf-8')
+        engine = engine[engine.index('enum e_setpos pc_setpos('):]
+        engine = engine[:engine.index('\n}')]
+        self.assertIn('sd->progressbar.npc_id = 0;', engine)
+        self.assertIn('sd->progressbar.timeout = 0;', engine)
 
     def test_quest_log_should_give_the_skippers_spot_when_called(self):
         x, y = re.search(r'^a3_wreck,(\d+),(\d+),4\tscript\tSkipper Nance#', SCRIPT, re.M).groups()

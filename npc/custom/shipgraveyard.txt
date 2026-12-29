@@ -16,11 +16,11 @@ OnInit:
 	setarray .Name$, "The Patient Margaret", "The Second Chance", "The Little Goose", "The Good Doctor",
 		"The Long Way Home";
 	setarray $@WreckX1, 55, 245, 56, 231, 126;
-	setarray $@WreckY1, 80, 59, 148, 147, 306;
-	setarray $@WreckX2, 108, 277, 92, 265, 179;
+	setarray $@WreckY1, 72, 59, 148, 147, 306;
+	setarray $@WreckX2, 96, 277, 92, 265, 179;
 	setarray $@WreckY2, 106, 107, 188, 188, 334;
-	setarray .OutX, 146, 196, 167, 176, 168;
-	setarray .OutY, 91, 92, 166, 164, 246;
+	setarray .OutX, 168, 177, 167, 176, 160;
+	setarray .OutY, 91, 91, 166, 164, 241;
 	.Wrecks = 5;
 	$@WreckHolds = 12;	// kills before she goes
 	// $@WreckDown[] is 0 while she floats, 1 while she goes down and 2 while she's under, until .Till[].
@@ -112,7 +112,8 @@ S_Under:
 			dispbottom .Name$[.@w] + " goes down, and you with her. When she starts to go, be off her in " +
 				.GoesFor + " seconds.", 0xFF6644;
 			// Before the Lifeline gives anything: what doesn't fit in the bag lands on the next deck.
-			unitwarp .@aids[.@i], .Map$, .OutX[.@w], .OutY[.@w];
+			// Not unitwarp: the map is noteleport
+			warp .Map$, .OutX[.@w], .OutY[.@w];
 			// Nance's Lifeline, once a day
 			if (@holdat && isequipped(61694) && A3Lifeline != gettime(DT_YYYYMMDD)) {
 				A3Lifeline = gettime(DT_YYYYMMDD);
@@ -171,7 +172,7 @@ S_Players:
 				dispbottom "There's no ship here right now, just water.", 0xE0C080;
 				if (A3Trunk == .@w + 1)
 					callfunc "F_TrunkLost";
-				unitwarp .@aid, .Map$, .OutX[.@w], .OutY[.@w];
+				warp .Map$, .OutX[.@w], .OutY[.@w];
 				detachrid;
 				continue;
 			}

@@ -32,6 +32,7 @@ a3_nest	mapflag	loadevent
 a3_fild04	mapflag	loadevent
 a3_lib	mapflag	loadevent
 a3_wreck	mapflag	loadevent
+a3_wreck	mapflag	noteleport	// a Fly Wing would land on the loose wrecks at any time (#325)
 a3_fild05	mapflag	loadevent
 a3_cove	mapflag	loadevent
 a3_isle	mapflag	loadevent
@@ -109,16 +110,16 @@ a3_cove,17,265,0	warp	a3_cove_fild05b	1,1,a3_fild05,359,260
 // (shipgraveyard.txt).
 a3_fild05,60,60,0	warp	a3_fild05_wreck	1,1,a3_wreck,164,36
 a3_wreck,163,26,0	warp	a3_wreck_fild05	3,1,a3_fild05,65,66
-a3_wreck,127,91,0	warp	a3_wreck_on0	1,2,a3_wreck,86,98
-a3_wreck,106,103,0	warp	a3_wreck_off0	1,2,a3_wreck,146,91
-a3_wreck,219,92,0	warp	a3_wreck_on1	1,2,a3_wreck,265,81
-a3_wreck,248,87,0	warp	a3_wreck_off1	1,2,a3_wreck,196,92
-a3_wreck,152,169,0	warp	a3_wreck_on2	1,2,a3_wreck,73,174
+a3_wreck,153,72,0	warp	a3_wreck_on0	2,2,a3_wreck,78,97
+a3_wreck,87,77,0	warp	a3_wreck_off0	2,1,a3_wreck,168,91
+a3_wreck,190,72,0	warp	a3_wreck_on1	2,2,a3_wreck,270,80
+a3_wreck,248,87,0	warp	a3_wreck_off1	1,2,a3_wreck,177,91
+a3_wreck,152,169,0	warp	a3_wreck_on2	1,2,a3_wreck,67,168
 a3_wreck,90,166,0	warp	a3_wreck_off2	1,2,a3_wreck,167,166
-a3_wreck,193,165,0	warp	a3_wreck_on3	1,2,a3_wreck,251,163
-a3_wreck,234,157,0	warp	a3_wreck_off3	1,2,a3_wreck,176,164
-a3_wreck,168,266,0	warp	a3_wreck_on4	2,1,a3_wreck,150,327
-a3_wreck,153,308,0	warp	a3_wreck_off4	2,1,a3_wreck,168,246
+a3_wreck,193,165,0	warp	a3_wreck_on3	1,2,a3_wreck,252,172
+a3_wreck,234,158,0	warp	a3_wreck_off3	1,2,a3_wreck,176,164
+a3_wreck,160,266,0	warp	a3_wreck_on4	2,1,a3_wreck,148,329
+a3_wreck,153,308,0	warp	a3_wreck_off4	2,1,a3_wreck,160,241
 
 // The coast's east road leads to the camp's southwest gate, which opens once the account has reached the coast
 // (F_ActGate in acts.txt).
@@ -403,12 +404,12 @@ a3_wreck,81,93,27,13	monster	Cove Otter	31312,3,1500,3000
 a3_wreck,81,93,27,13	monster	Bilge Squatter	31313,3,1500,3000
 a3_wreck,261,83,16,24	monster	Cove Otter	31312,3,1500,3000
 a3_wreck,261,83,16,24	monster	Bilge Squatter	31313,3,1500,3000
-a3_wreck,74,167,18,20	monster	Cove Otter	31312,3,1500,3000
-a3_wreck,74,167,18,20	monster	Bilge Squatter	31313,3,1500,3000
-a3_wreck,248,167,17,21	monster	Cove Otter	31312,3,1500,3000
-a3_wreck,248,167,17,21	monster	Bilge Squatter	31313,3,1500,3000
-a3_wreck,152,320,27,14	monster	Cove Otter	31312,3,1500,3000
-a3_wreck,152,320,27,14	monster	Bilge Squatter	31313,3,1500,3000
+a3_wreck,71,167,18,20	monster	Cove Otter	31312,3,1500,3000
+a3_wreck,71,167,18,20	monster	Bilge Squatter	31313,3,1500,3000
+a3_wreck,245,167,17,21	monster	Cove Otter	31312,3,1500,3000
+a3_wreck,245,167,17,21	monster	Bilge Squatter	31313,3,1500,3000
+a3_wreck,149,320,27,14	monster	Cove Otter	31312,3,1500,3000
+a3_wreck,149,320,27,14	monster	Bilge Squatter	31313,3,1500,3000
 a3_wreck,172,166,10,34	monster	Brine Whelp	31322,12,10000,30000
 a3_wreck,162,241,43,13	monster	Brine Whelp	31322,20,10000,30000
 a3_wreck,331,263,18,36	monster	Tidewrack Lurker	31306,12,20000,40000

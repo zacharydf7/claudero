@@ -7599,6 +7599,10 @@ enum e_setpos pc_setpos(map_session_data* sd, uint16 mapindex, int32 x, int32 y,
 	sd->state.changemap = (sd->mapindex != mapindex);
 	sd->state.warping = 1;
 	sd->state.workinprogress = WIP_DISABLE_NONE;
+	// Custom: the client drops a running progress bar when it loads a map, and never reports it, so nothing else would end
+	// it. Until then, every step only answers with another abort (#325).
+	sd->progressbar.npc_id = 0;
+	sd->progressbar.timeout = 0;
 	sd->state.mail_writing = false;
 	sd->state.refineui_open = false;
 	sd->state.stylist_open = false;

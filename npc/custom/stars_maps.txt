@@ -371,8 +371,8 @@ function	script	F_StarData	{
 	$@StarBosses$[45] = " 31748 ";
 	$@StarQuests$[45] = "93066"; $@StarQuestCount[45] = 1;
 	$@StarChests[45] = 2;
-	setarray $@StarSpotX[360], 324, 127, 284, 327; setarray $@StarSpotY[360], 123, 235, 256, 213; $@StarSpots[90] = 4;
-	setarray $@StarSpotX[364], 346, 323, 341; setarray $@StarSpotY[364], 166, 178, 137; $@StarSpots[91] = 3;
+	setarray $@StarSpotX[360], 324, 128, 336, 262; setarray $@StarSpotY[360], 134, 246, 296, 240; $@StarSpots[90] = 4;
+	setarray $@StarSpotX[364], 338, 346, 320; setarray $@StarSpotY[364], 185, 153, 166; $@StarSpots[91] = 3;
 	$@StarMaps$[46] = "a4_fild01"; $@StarNames$[46] = "Gallows Heath";
 	$@StarRegion[46] = 4; $@StarHunt[46] = 500; $@StarTier[46] = 3;
 	$@StarMobs$[46] = " 31022 31340 31341 31342 31343 31023 31344 31345 ";
@@ -2276,8 +2276,8 @@ a3_fild06,153,272,0	duplicate(StarChest)	Treasure Chest#a3_fild06_0	1324,8,8
 a3_fild07,362,171,0	duplicate(StarChest)	Treasure Chest#a3_fild07_0	1324,8,8
 a3_lib,180,275,0	duplicate(StarChest)	Treasure Chest#a3_lib_0	1324,8,8
 a3_lib,258,236,0	duplicate(StarChest)	Treasure Chest#a3_lib_1	1324,8,8
-a3_wreck,324,123,0	duplicate(StarChest)	Treasure Chest#a3_wreck_0	1324,8,8
-a3_wreck,346,166,0	duplicate(StarChest)	Treasure Chest#a3_wreck_1	1324,8,8
+a3_wreck,324,134,0	duplicate(StarChest)	Treasure Chest#a3_wreck_0	1324,8,8
+a3_wreck,338,185,0	duplicate(StarChest)	Treasure Chest#a3_wreck_1	1324,8,8
 a4_fild01,148,61,0	duplicate(StarChest)	Treasure Chest#a4_fild01_0	1324,8,8
 a4_fild02,50,76,0	duplicate(StarChest)	Treasure Chest#a4_fild02_0	1324,8,8
 a4_shore,52,113,0	duplicate(StarChest)	Treasure Chest#a4_shore_0	1324,8,8
