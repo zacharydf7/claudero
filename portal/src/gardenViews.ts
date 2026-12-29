@@ -4,15 +4,15 @@ import { itemIcon, itemLink } from "./databaseViews.ts";
 import {
   barrowFull, bellReady, bookTiers, compostLots, crossChance, gardenLevel, giantTimes, growHours, grownBy, hasShow,
   likesMet, nextPlot, nextRound, parentsOf, perfectHarvest, plantTier, potTaken, restHours, RESTS, showOn, type Barrow,
-  type EastHouse, type GardenData, type GardenGate, type GardenPlant, type GardenRecord, type PlantRecord, type Plot,
-  type ShowBench, type Showpiece, type SlateLine,
+  type EastHouse, type GardenData, type GardenGate, type GardenPlant, type GardenRecord, type OwnHat, type PlantRecord,
+  type Plot, type ShowBench, type Showpiece, type SlateLine,
 } from "./garden.ts";
 import { meter } from "./journalViews.ts";
 import type { AccountCharacter, WebRequest } from "./store.ts";
 import { count, requestLog } from "./views.ts";
 
 /** The Almanac's pages. */
-export const ALMANAC_PAGES = ["plants", "garden", "tree", "bench", "friends", "need"] as const;
+export const ALMANAC_PAGES = ["plants", "garden", "tree", "bench", "friends", "hats", "need"] as const;
 export type AlmanacPage = (typeof ALMANAC_PAGES)[number];
 
 /** What the visiting page shows: the account's own door, pot and slate, the gardens it may visit and the one picked. */
@@ -45,6 +45,8 @@ export interface AlmanacView {
   /** Whether the visiting page shows in the tabs, and what's on it when it's open. */
   visitsKnown: boolean;
   visit: VisitView | null;
+  /** The account's gathering hats. Their page shows in the tabs once it has had one. */
+  hats: OwnHat[];
   characters: AccountCharacter[];
   /** The changes sent to the game, newest first. */
   requests: WebRequest[];
@@ -390,6 +392,7 @@ function requestText(data: GardenData, database: Database, request: WebRequest) 
   if (what === "empty") return "Empty your guest pot";
   if (what === "door") return `Set who may visit: ${data.rules.doors[Number(plot)]?.toLowerCase()}`;
   if (what === "coal") return "Fill the Wheelbarrow's tank";
+  if (what === "track") return `Look for ${database.item.get(Number(more[0]))?.name}`;
   if (what === "ring") return `Ring the Bell Tulip for ${where}`;
   if (what === "tend") return more[0] === "0" ? `Take ${where} off the Wheelbarrow` : `Give ${where} to the Wheelbarrow`;
   if (what === "plant") return `Plant ${data.plants[Number(more[0]) - 1]?.name} in ${where}`;
@@ -530,6 +533,29 @@ function friendsPage(view: AlmanacView, { own, slate, open, garden }: VisitView,
     </section>` : ""}`;
 }
 
+/** The gathering hats: what each looks for, with a menu to change it, and its next deposit. */
+function hatsPage(view: AlmanacView, database: Database) {
+  const item = (id: number) => database.item.get(id)!;
+  return html`${changes(view, database)}${view.hats.map((hat) => {
+    const made = hat.finds.find(([id]) => id === hat.tracked)![2];
+    return html`<section class="card">
+      <h2>${itemIcon(item(hat.hat))} ${itemLink(item(hat.hat))}</h2>
+      <p>It looks for ${itemLink(item(hat.tracked))}.${made ? html` At +7, a quarter of them come as ${
+        itemLink(item(made))}.` : ""}</p>
+      ${form({ do: "track", trade: hat.trade }, html`<select name="item" aria-label="What it looks for">${hat.finds.map(
+        ([id, many]) => html`<option value="${id}"${id === hat.tracked ? raw(" selected") : ""}>${item(id).name}, ${many
+        } at a time</option>`)}</select>
+        <button type="submit">Look for this</button>`)}
+      <h3>Next ${hat.deposit}</h3>
+      ${meter(hat.kills, hat.sure, `${hat.kills} of ${hat.sure} kills`)}
+      <p>${hat.kills < hat.sure ? `${hat.kills} of ${hat.sure} kills so far, and it can turn up sooner.`
+        : "The next one is due, away from any boss."} Only kills on these maps count, with the hat on: ${
+        new Intl.ListFormat("en").format(hat.spots.map((spot) => database.mapNames[spot] ?? spot))}.</p>
+      <p class="muted">The <a href="/guide/gathering">Gathering guide</a> has the rest.</p>
+    </section>`;
+  })}`;
+}
+
 /** "I need this": a material, the plant that grows it and what to do to get it. */
 function needPage(view: AlmanacView, database: Database) {
   const { data } = view;
@@ -566,9 +592,11 @@ export function almanacTab(view: AlmanacView, database: Database) {
   return html`<style>${raw(STYLE)}</style>
     <nav class="journal-filters" aria-label="Almanac">${link("plants", "Plants")}${link("garden", "My garden")}${
       link("tree", "Family tree")}${link("bench", "Show bench")}${
-      view.visitsKnown ? link("friends", "Friends") : ""}${link("need", "I need this")}</nav>
+      view.visitsKnown ? link("friends", "Friends") : ""}${view.hats.length ? link("hats", "Gathering") : ""}${
+      link("need", "I need this")}</nav>
     <p class="muted">Stuck? The <a href="/wiki/garden">wiki page</a> has every answer, hidden until you click it.</p>
     ${view.page === "garden" ? gardenPage(view, database) : view.page === "tree" ? treePage(view, database)
       : view.page === "bench" ? benchPage(view) : view.visit ? friendsPage(view, view.visit, database)
+      : view.page === "hats" ? hatsPage(view, database)
       : view.page === "need" ? needPage(view, database) : plantsPage(view, database)}`;
 }

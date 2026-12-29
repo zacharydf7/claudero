@@ -14,6 +14,7 @@ Each Unique has:
 - rolls: (random option, min, max) for its rolled bonuses (db/import/item_randomopt_db.yml). An endgame unique (level
   100 and up) has none: its bonuses are fixed (fixed()), and it takes fused affixes instead (F_Fuse in crafting.txt);
 - step: what an endgame unique's effect becomes at +15, for the description. Its code asks F_UniqueStep;
+- top: what it gains at +20 besides its second fused bonus, if anything. Its code asks F_UniqueStep for level 20;
 - event: the body of its case in F_UniqueEvent (npc/custom/uniques.txt). An on-skill trigger (autobonus3) sets
   @skilltarget, @skillx and @skilly to where the skill landed: for a cast's first hit, the monster it was cast on or a
   ground skill's cell, and after that each monster hit. An endgame unique's runs once a cast, on that first hit; an
@@ -46,6 +47,7 @@ class Unique:
     effects: list
     rolls: list = field(default_factory=list)
     step: str = ''
+    top: str = ''
     event: str = ''
     kill: str = ''
     labels: str = ''
@@ -171,6 +173,7 @@ for (.@i = 0; .@i < .@n; .@i++)
 
 BARD_SONGS = ['BA_WHISTLE', 'BA_ASSASSINCROSS', 'BA_POEMBRAGI', 'BA_APPLEIDUN', 'BA_DISSONANCE']
 DANCER_DANCES = ['DC_HUMMING', 'DC_DONTFORGETME', 'DC_FORTUNEKISS', 'DC_SERVICEFORYOU', 'DC_UGLYDANCE']
+ACID_ZONES = ['BO_ACIDIFIED_ZONE_WATER', 'BO_ACIDIFIED_ZONE_GROUND', 'BO_ACIDIFIED_ZONE_WIND', 'BO_ACIDIFIED_ZONE_FIRE']
 # Ensembles a Bard and a Dancer perform together.
 ENSEMBLES = ['BD_LULLABY', 'BD_RICHMANKIM', 'BD_ETERNALCHAOS', 'BD_DRUMBATTLEFIELD', 'BD_RINGNIBELUNGEN',
              'BD_ROKISWEIL', 'BD_INTOABYSS', 'BD_SIEGFRIED']
@@ -191,9 +194,9 @@ FORECAST = ['HN_METEOR_STORM_BUSTER', 'HN_JUPITEL_THUNDER_STORM', 'HN_JACK_FROST
             'HN_GROUND_GRAVITATION', 'HN_NAPALM_VULCAN_STRIKE']
 
 
-def on_skills(skills):
-    """Item script lines calling the unique's event whenever one of the skills is used."""
-    return '\n'.join('autobonus3 "{}",1000,1,"%s",EVENT;' % skill for skill in skills)
+def on_skills(skills, which=None):
+    """Item script lines calling the unique's event whenever one of the skills is used, with <which> as its argument."""
+    return '\n'.join('autobonus3 "{}",1000,1,"%s",EVENT%s;' % (skill, ':%d' % which if which else '') for skill in skills)
 
 
 def performance(label, item, flag, comment, body):
@@ -6036,6 +6039,59 @@ else if (@roses) {
          on_skills(['BO_DUST_EXPLOSION'])),
     ], step='every 4th', event=every(61709, 5, 4, 'uniquecast "BO_MYSTERY_POWDER", %s, @skilltarget;'
                                      % lv('BO_MYSTERY_POWDER', 3)), look=2602),
+    # The crafting classes' uniques (#322), each around what its class makes. Its carrier lives on one of its trade's rich
+    # spots (trades.txt).
+    Unique(61765, 'Walking Hothouse', 2611, 200, [*ACID_ZONES, 'GN_CART_TORNADO', 'GN_CARTCANNON'],
+           'Close the lid. They sulk in a draft.', unmade('accessory', 'STR', 'DEX', 'POW') + [
+        ('Acidified Zone, Cart Tornado and Cart Cannon damage +60%',
+         stronger(60, *ACID_ZONES, 'GN_CART_TORNADO', 'GN_CARTCANNON')),
+        ('While Wooden Warrior is out, Cart Tornado and Cart Cannon also have it fire a Cart Cannon at your level at a '
+         'monster near you, once every 3 seconds', on_skills(['GN_CART_TORNADO', 'GN_CARTCANNON'], 1)),
+        ('While Wooden Fairy is out, Acidified Zones also set off Spore Explosion at your level, once every 5 seconds',
+         on_skills(ACID_ZONES, 2)),
+        ('While Creeper is out, Acidified Zones also drag in up to 5 monsters within 4 cells, once every 8 seconds. Bosses '
+         'hold their ground',
+         'if (getrefine() >= 15) { bonus2 bSkillTime,"BO_WOODENWARRIOR",100; bonus2 bSkillTime,"BO_WOODEN_FAIRY",100; '
+         'bonus2 bSkillTime,"BO_CREEPER",100; }'),
+        (None, on_skills(['BO_HELLTREE'], 3)),
+    ], step='all three happen a second sooner, and the plants last twice as long',
+       top="Full Bloom. Hell Tree also grows any of the other three plants you've learned, at no cost. For the next 60 "
+           'seconds, all three effects can happen every second, and Creeper drags in twice as many',
+       event='''.@now = gettimetick(0);
+if (getarg(1) == 3) {
+	if (!callfunc("F_UniqueStep", 61765, 20))
+		break;
+	callfunc "F_UniquePlant", "BO_WOODENWARRIOR", SC_BIONIC_WOODENWARRIOR;
+	callfunc "F_UniquePlant", "BO_WOODEN_FAIRY", SC_BIONIC_WOODEN_FAIRY;
+	callfunc "F_UniquePlant", "BO_CREEPER", SC_BIONIC_CREEPER;
+	@bloom = .@now + 60000;
+	@hotwarrior = 0;
+	@hotfairy = 0;
+	@hotcreeper = 0;
+	showscript "Full Bloom!", getcharid(3);
+	break;
+}
+.@bloom = @bloom > .@now;
+.@sooner = 1000 * callfunc("F_UniqueStep", 61765);
+if (getarg(1) == 1) {
+	if (!getstatus(SC_BIONIC_WOODENWARRIOR) || .@now < @hotwarrior)
+		break;
+	getmapxy(.@map$, .@x, .@y);
+	.@foe = callfunc("F_UniqueNearest", .@x, .@y, 9, 0, 0);
+	if (!.@foe)
+		break;
+	@hotwarrior = .@now + (.@bloom ? 1000 : 3000 - .@sooner);
+	uniquecast "GN_CARTCANNON", %s, .@foe;
+	break;
+}
+if (getstatus(SC_BIONIC_CREEPER) && .@now >= @hotcreeper) {
+	@hotcreeper = .@now + (.@bloom ? 1000 : 8000 - .@sooner);
+	callfunc "F_UniquePull", @skillx, @skilly, 4, .@bloom ? 10 : 5, @skillx, @skilly;
+}
+if (getstatus(SC_BIONIC_WOODEN_FAIRY) && .@now >= @hotfairy) {
+	@hotfairy = .@now + (.@bloom ? 1000 : 5000 - .@sooner);
+	uniquecast "GN_SPORE_EXPLOSION", %s, @skilltarget;
+}''' % (lv('GN_CARTCANNON'), lv('GN_SPORE_EXPLOSION')), look=28380),
     Unique(61710, 'Blank Nameplate', 2611, 200, ['SHC_SHADOW_STAB', 'SHC_SHADOW_EXCEED'],
            'Nobody has written you down yet.', unmade('accessory', 'STR', 'AGI', 'POW') + [
         ('Shadow Stab damage +40%', stronger(40, 'SHC_SHADOW_STAB')),
@@ -6946,7 +7002,7 @@ TARGETS = {
     'Cardinal': ['CD_ARBITRIUM', 'CD_FRAMEN', 'CD_DILECTIO_HEAL', 'CD_PETITIO', 'CD_EFFLIGO'],
     'Inquisitor': [*BRANDED, 'IQ_EXPOSION_BLASTER', 'IQ_OLEUM_SANCTUM'],
     'Meister': ['MT_RUSH_STRIKE', 'MT_AXE_STOMP', 'MT_SPARK_BLASTER', 'MT_TRIPLE_LASER', 'MT_ENERGY_CANNONADE'],
-    'Biolo': ['BO_DUST_EXPLOSION', 'BO_MYSTERY_POWDER', 'BO_MAYHEMIC_THORNS'],
+    'Biolo': ['BO_DUST_EXPLOSION', 'BO_MYSTERY_POWDER', 'BO_MAYHEMIC_THORNS', *ACID_ZONES],
     'Shadow_Cross': ['SHC_SHADOW_STAB', 'SHC_SHADOW_EXCEED', 'SHC_SAVAGE_IMPACT'],
     'Abyss_Chaser': ['ABC_DEFT_STAB', 'ABC_FRENZY_SHOT', 'ABC_CHAIN_REACTION_SHOT', 'ABC_ABYSS_SQUARE',
                      'ABC_ABYSS_FLAME'],

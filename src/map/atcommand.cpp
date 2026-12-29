@@ -217,6 +217,12 @@ struct atcmd_binding_data* get_atcommandbind_byname(const char* name) {
 	return ( i < atcmd_binding_count ) ? atcmd_binding[i] : nullptr;
 }
 
+/// Custom: whether the player knows a script-bound command (bindatcmd's account variable). For anybody else it's as if
+/// it didn't exist.
+static bool atcmd_binding_known(const atcmd_binding_data& binding, const map_session_data& sd) {
+	return binding.known[0] == '\0' || pc_readaccountreg(&sd, add_str(binding.known)) != 0;
+}
+
 /**
  * retrieves the help string associated with a given command.
  *
@@ -10083,7 +10089,8 @@ static void atcommand_commands_sub(map_session_data* sd, const int32 fd, AtComma
 	if ( atcmd_binding_count ) {
 		int32 i, count_bind, gm_lvl = pc_get_group_level(sd);
 		for( i = count_bind = 0; i < atcmd_binding_count; i++ ) {
-			if ( gm_lvl >= ( (type - 1) ? atcmd_binding[i]->level2 : atcmd_binding[i]->level ) ) {
+			if ( gm_lvl >= ( (type - 1) ? atcmd_binding[i]->level2 : atcmd_binding[i]->level )
+				&& atcmd_binding_known(*atcmd_binding[i], *sd) ) {
 				size_t slen = strlen( atcmd_binding[i]->command );
 
 				if ( count_bind == 0 ) {
@@ -12048,7 +12055,7 @@ bool is_atcommand(const int32 fd, map_session_data* sd, const char* message, int
 		struct atcmd_binding_data *binding = get_atcommandbind_byname(command);
 
 		// Check if the binding isn't nullptr and there is a NPC event, level of usage met, et cetera
-		if( binding != nullptr && binding->npc_event[0] &&
+		if( binding != nullptr && binding->npc_event[0] && atcmd_binding_known(*binding, *sd) &&
 			((is_atcommand && pc_get_group_level(sd) >= binding->level) ||
 			 (!is_atcommand && pc_get_group_level(sd) >= binding->level2)))
 		{

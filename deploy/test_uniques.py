@@ -338,7 +338,7 @@ class ThirdClassUniqueTests(unittest.TestCase):
                 wearable = [u for u in own if {'All', job} & {name for name, on in
                                                               db[u.id].get('Jobs', {'All': True}).items() if on}]
                 prices = [sold.get(uniques.aegis(u.name)) for u in wearable]
-                expected = [{5: '525', 6: '600'}[uniques.tier(u.level)] for u in wearable]
+                expected = [{5: '525', 6: '600', 7: '675'}[uniques.tier(u.level)] for u in wearable]
 
                 self.assertEqual({skill for u in wearable for skill in u.skills} & set(uniques.TARGETS[group]),
                                  set(uniques.TARGETS[group]))
@@ -353,7 +353,8 @@ class ThirdClassUniqueTests(unittest.TestCase):
                 own = [u for u in uniques.UNIQUES if uniques.tier(u.level) == 7
                        and set(u.skills) & set(uniques.TARGETS[group])]
 
-                self.assertEqual({skill for u in own for skill in u.skills}, set(uniques.TARGETS[group]))
+                self.assertEqual({skill for u in own for skill in u.skills} & set(uniques.TARGETS[group]),
+                                 set(uniques.TARGETS[group]))
                 self.assertEqual({sold.get(uniques.aegis(u.name)) for u in own}, {'675'})
                 self.assertEqual({job for u in own if job not in db[u.id]['Jobs']}, set())
 

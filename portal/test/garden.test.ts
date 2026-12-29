@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  barrowRounds, bookTiers, compostLots, crossChance, gardenLevel, gardenOpen, gardenRequest, gardenState, giantChance, growHours,
-  grownBy, likesMet, loadGarden, nextPlot, parentsOf, perfectHarvest, plantTier, visitRequest, type GardenRecord,
-  type PlantRecord, type Plot,
+  barrowRounds, bookTiers, compostLots, crossChance, gardenLevel, gardenOpen, gardenRequest, gardenState, gatheringHats,
+  giantChance, growHours, grownBy, likesMet, loadGarden, nextPlot, parentsOf, perfectHarvest, plantTier, trackRequest,
+  visitRequest, type GardenRecord, type PlantRecord, type Plot,
 } from "../src/garden.ts";
 
 const DATA = loadGarden();
@@ -200,6 +200,23 @@ test("gardenOpen_ShouldReadTheGardensBit_WhenGivenTheAccountsFeatures", () => {
   assert.equal(gardenOpen(new Map()), false);
   assert.equal(gardenOpen(new Map([["#Features", [2]]])), false);
   assert.equal(gardenOpen(new Map([["#Features", [3]]])), true);
+});
+
+test("gatheringHats_ShouldGiveWhatEachLooksForAndItsKills_WhenTheAccountHasHadOne", () => {
+  const hats = (numbers: Record<string, number[]>) => gatheringHats(DATA, new Map(Object.entries(numbers)))
+    .map(({ hat, tracked, kills }) => [hat, tracked, kills]);
+  assert.deepEqual(hats({ "#GatherTrack": [0, 1033] }), []);
+  // The first of its list until the account chooses.
+  assert.deepEqual(hats({ "#GatherHats": [1] }), [[60802, 509, 0]]);
+  assert.deepEqual(hats({ "#GatherHats": [1], "#GatherTrack": [0, 1033], "#GatherKills": [0, 40] }), [[60802, 1033, 40]]);
+});
+
+test("trackRequest_ShouldTakeOnlyWhatTheHatLooksFor_WhenGivenAForm", () => {
+  const hats = gatheringHats(DATA, new Map([["#GatherHats", [1]]]));
+  assert.deepEqual(trackRequest(hats, { trade: "1", item: "1033" }), { kind: "Garden", arg: "track,1,1033" });
+  // A rare find, a hat the account hasn't had, and an empty form.
+  for (const form of [{ trade: "1", item: "7140" }, { trade: "2", item: "1033" }, {}])
+    assert.match(trackRequest(hats, form) as string, /isn't valid/);
 });
 
 test("grownBy_ShouldFindItsPlant_WhenGivenAMaterial", () => {

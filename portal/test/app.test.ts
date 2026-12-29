@@ -3223,6 +3223,36 @@ test("almanac_ShouldKeepVisitingOutOfSight_WhenTheAccountHasNoCompany", async ()
   assert.equal((await post("/journal/garden", { do: "door", door: "1" }, cookie)).status, 404);
 });
 
+test("almanac_ShouldKeepTheGatheringHatsOutOfSight_WhenTheAccountHasNotHadOne", async () => {
+  const { store, get, post, signIn } = setup();
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, new Map([["#Features", [1]]]));
+  const body = await (await get("/journal?tab=almanac&view=hats", cookie)).text();
+  assert.match(body, /<h2>Plants<\/h2>/);
+  assert.doesNotMatch(body, /view=hats/);
+  assert.equal((await post("/journal/garden", { do: "track", trade: "1", item: "1033" }, cookie)).status, 404);
+});
+
+test("almanac_ShouldChangeWhatAHatLooksFor_WhenTheAccountHasOne", async () => {
+  const { store, get, post, signIn } = setup(undefined, undefined, undefined,
+    { database: loadDatabase(), acts: loadActs() });
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, new Map([["#Features", [1]], ["#GatherHats", [1]], ["#GatherTrack", [0, 1033]],
+    ["#GatherKills", [0, 40]]]));
+  const page = async () => (await get("/journal?tab=almanac&view=hats", cookie)).text();
+  const body = await page();
+  assert.match(body, /It looks for [^]*Maneater Root<\/a>\. At \+7, a quarter of them come as [^]*Bloodsuck Plant Seed<\/a>/);
+  assert.match(body, /<option value="1033" selected>Maneater Root, 3 at a time<\/option>/);
+  assert.match(body, /40 of 150 kills so far, and it can turn up sooner\.[^]*: Mirage Oasis, [^]* and Tarry\./);
+
+  await post("/journal/garden", { do: "track", trade: "1", item: "510" }, cookie);
+  assert.equal((await post("/journal/garden", { do: "track", trade: "1", item: "909" }, cookie)).status, 400);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["Garden", "track,1,510"]]);
+  assert.match(await page(), /Look for Blue Herb/);
+  store.accountNumberVars.get(2000000)!.set("#GatherKills", [0, 150]);
+  assert.match(await page(), /The next one is due, away from any boss\./);
+});
+
 test("almanac_ShouldShowAFriendsGardenAndSendAPlantToItsPot_WhenTheyMayVisit", async () => {
   const { store, get, post, signIn } = setup(undefined, undefined, () => DECEMBER);
   const cookie = await signIn();

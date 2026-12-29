@@ -260,7 +260,7 @@ random, so gear keeps improving between drops and there's a reason to keep every
   carded.
 - Crafting trades (npc/custom/trades.txt, #231): the materials the classes craft with, as six trades (Brewing, Poisons,
   Runes, Elements, Cooking and Forging), each a weighted list. Rich spots are maps whose monsters also drop one of a
-  trade's materials, from 8% in the Rotwood Den to 20% in Soulfall, less for over-leveled characters like the other
+  trade's materials, from 8% in the Rotwood Den to 33% in the Standstill, less for over-leveled characters like the other
   crafting materials (F_OverLevel). A character can also ask for a materials crate, at a camp guide or on the portal,
   which every act instance, Venture and Waystone chest then holds for them on top of its share. Before, Elder Branches,
   which nearly every rune takes, and five of the six poison herbs came only from a few monsters in the Memory Rifts. The
@@ -268,12 +268,19 @@ random, so gear keeps improving between drops and there's a reason to keep every
   take can be found. Traps are sold only: nobody crafts them.
 - The Gathering Garden (npc/custom/garden.txt, #242, which replaced #231's free runs) is a farm without combat that the
   whole account shares: plants take 8 hours, wait forever once they're ripe and never die. Fennel's Almanac has 38 plants
-  (deploy/garden/plants.yml), and every trade's material grows on exactly one. Each plant likes a trade beside it, a
-  compost and a way of picking, which players work out by trying. A plant's tiers give more of its materials everywhere
-  (F_GardenExtra) and save some when crafting (GARDEN_SAVE_VAR in skill_produce_mix). Neither perk is combat power, so
-  both stay outside the limit on account bonuses. Harvests go into the Garden Chest, storage 10, which only the garden
-  fills. Compost gives ordinary drops a use: a drop's points follow from its drop rate, and what an NPC shop sells makes
-  none.
+  (deploy/garden/plants.yml), and every trade's material grows on exactly one, except for what a Genetic's bottles take:
+  Prickly Fruit, Maneater Root, Maneater Blossom, Mushroom Spore and Fabric, which joined Brewing with #322 and only
+  come from kills and crates. Each plant likes a trade beside it, a compost and a way of picking, which players work out
+  by trying. A plant's tiers give more of its materials everywhere (F_GardenExtra) and save some when crafting
+  (GARDEN_SAVE_VAR in skill_produce_mix). Neither perk is combat power, so both stay outside the limit on account
+  bonuses. Harvests go into the Garden Chest, storage 10, which only the garden fills. Compost gives ordinary drops a
+  use: a drop's points follow from its drop rate, and what an NPC shop sells makes none.
+- Gathering hats (npc/custom/gathering.txt, #322) are for an hour spent on what a class crafts with, since nobody here
+  sells it: on a trade's rich spots, the material the wearer tracks drops often enough that an hour covers about three
+  of normal play. About 40% of it comes from deposits, which only their finder sees and which need no damage to open, so
+  the hour doesn't depend on the class. Deposits are safe unless they turn out to be motherlodes. What the hats find
+  weighs next to nothing and sells for so little that no haul comes near a zeny map (deploy/test_gathering.py). Fennel
+  sells the hats to those they're for, and nothing announces them: the guide and the Almanac's page open with the first.
 - Fennel gives an account 12 of the plants. Twelve more grow wild on 12 act maps (npc/custom/garden_finds.txt), each in an
   out-of-the-way spot that the Almanac has a clue for, and the last 14 are crosses. A cross comes up between two studied
   plants of its trade that grow side by side and have each had the neighbor they like: one try each time the two grow

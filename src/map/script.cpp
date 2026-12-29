@@ -23618,6 +23618,7 @@ BUILDIN_FUNC(freeloop) {
 BUILDIN_FUNC(bindatcmd) {
 	const char* atcmd;
 	const char* eventName;
+	const char* known = "";
 	int32 i, level = 0, level2 = 100;
 	bool create = false;
 
@@ -23629,6 +23630,7 @@ BUILDIN_FUNC(bindatcmd) {
 
 	if( script_hasdata(st,4) ) level = script_getnum(st,4);
 	if( script_hasdata(st,5) ) level2 = script_getnum(st,5);
+	if( script_hasdata(st,6) ) known = script_getstr(st,6);
 
 	if( atcmd_binding_count == 0 ) {
 		CREATE(atcmd_binding,struct atcmd_binding_data*,1);
@@ -23640,6 +23642,7 @@ BUILDIN_FUNC(bindatcmd) {
 			safestrncpy(atcmd_binding[i]->npc_event, eventName, EVENT_NAME_LENGTH);
 			atcmd_binding[i]->level = level;
 			atcmd_binding[i]->level2 = level2;
+			safestrncpy(atcmd_binding[i]->known, known, sizeof(atcmd_binding[i]->known));
 		} else
 			create = true;
 	}
@@ -23656,6 +23659,7 @@ BUILDIN_FUNC(bindatcmd) {
 		safestrncpy(atcmd_binding[i]->npc_event, eventName, EVENT_NAME_LENGTH);
 		atcmd_binding[i]->level = level;
 		atcmd_binding[i]->level2 = level2;
+		safestrncpy(atcmd_binding[i]->known, known, sizeof(atcmd_binding[i]->known));
 	}
 	return SCRIPT_CMD_SUCCESS;
 }
@@ -29411,7 +29415,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(sit,"?"),
 	BUILDIN_DEF(stand,"?"),
 	//@commands (script based)
-	BUILDIN_DEF(bindatcmd, "ss??"),
+	BUILDIN_DEF(bindatcmd, "ss???"),
 	BUILDIN_DEF(unbindatcmd, "s"),
 	BUILDIN_DEF(useatcmd, "s"),
 

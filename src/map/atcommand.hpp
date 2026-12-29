@@ -38,6 +38,7 @@ struct atcmd_binding_data {
 	char npc_event[EVENT_NAME_LENGTH];
 	int32 level;
 	int32 level2;
+	char known[32];	// Custom: an account variable that is 0 for players who don't know the command yet
 };
 extern struct atcmd_binding_data** atcmd_binding;
 struct atcmd_binding_data* get_atcommandbind_byname(const char* name);

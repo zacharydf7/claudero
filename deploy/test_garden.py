@@ -94,12 +94,16 @@ class GardenTests(unittest.TestCase):
                            (garden.JSON_OUT, garden.render_json(listed, shows, drops))):
             self.assertEqual(path.read_text(encoding='utf-8'), text, 'rerun deploy/garden/build.py')
 
+    # What Acid Demonstration and the plant bottles take grows only in the wild (#322).
+    WILD = {'Brewing': {576, 921, 1032, 1033, 1059}}
+
     def test_plants_should_grow_every_trades_material_once_when_called(self):
         script = items.bodies('trades.txt')['Trades']
         for trade, name in enumerate(garden.trades(), start=1):
             grown = [row['Item'] for plant in PLANTS.values() if plant['Trade'] == name for row in plant['Harvest']]
             with self.subTest(trade=name):
-                self.assertEqual(sorted(grown), sorted(items.array(script, f'$@TradeItem_{trade}')))
+                self.assertEqual(sorted([*grown, *self.WILD.get(name, ())]),
+                                 sorted(items.array(script, f'$@TradeItem_{trade}')))
 
     def test_plants_should_differ_in_their_likes_when_they_share_a_trade(self):
         likes = [(plant['Trade'], *plant['Likes'].values()) for plant in PLANTS.values()]

@@ -98,11 +98,13 @@ def early_calls(text):
 
 
 def guarded_indexes(text):
-    """The indexes with something taken off them in a ?: that seems to keep them from going below 0: both sides are
-    always worked out, and an index below 0 ends the script."""
+    """The indexes in a ?: that seems to keep them from going below 0, because something is taken off them or the
+    choice asks whether they're below 0: both sides are always worked out, and an index below 0 ends the script."""
     code = re.sub(r'"(?:[^"\\\n]|\\.)*"|//.*', '""', text)
-    return [index[1] for choice in re.finditer(r'\?[^;{}]*:[^;{}]*', code)
-            for index in re.finditer(r'[$@.\'\w]\[([^\[\]]* - \d[^\[\]]*)\]', choice[0])]
+    found = [index[1] for choice in re.finditer(r'\?[^;{}]*:[^;{}]*', code)
+             for index in re.finditer(r'[$@.\'\w]\[([^\[\]]* - \d[^\[\]]*)\]', choice[0])]
+    return found + [asked[1] for asked in re.finditer(r'([$@.\'\w]+) (?:<|>=) 0 \?([^;{}]*:[^;{}]*)', code)
+                    if f'[{asked[1]}]' in asked[2]]
 
 
 def stale_bonuses(text):
@@ -298,6 +300,8 @@ class ScriptTrapTests(unittest.TestCase):
     def test_guarded_indexes_should_find_only_what_can_go_below_0_when_given_choices(self):
         self.assertEqual(guarded_indexes('mes .@n ? .Name$[.@n - 1] : "Nobody - 1";'), ['.@n - 1'])
         self.assertEqual(guarded_indexes('mes .@n < 7 ? .A$[.@n] : .B$[(.@n - 7) * 3];'), ['(.@n - 7) * 3'])
+        self.assertEqual(guarded_indexes('.@a = .@n < 0 ? 0 : .A[.@n];\n.@b = .@n >= 0 ? .B[.@n] : 0;'), ['.@n', '.@n'])
+        self.assertEqual(guarded_indexes('return .@n < 0 ? 0 : .A[max(.@n, 0)];'), [])
         self.assertEqual(guarded_indexes('if (.@n)\n\tmes .Name$[.@n - 1];\nmes .@n ? .A$[.@n + 1] : "";'), [])
 
     def test_scripts_should_not_guard_an_index_with_a_choice_when_loaded(self):

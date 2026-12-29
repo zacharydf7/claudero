@@ -112,6 +112,11 @@ cashshop_show_points: yes
 // Teleport Lv 1 teleports at once, like a Fly Wing, instead of asking "Random Area" or "Cancel".
 skip_teleport_lv1_menu: yes
 
+// --- Gathering hats ---
+// How long a deposit (npc/custom/gathering.txt) waits for its finder, in milliseconds. Nothing else uses NPCs that only
+// one player sees.
+feature.dynamicnpc_timeout: 300000
+
 // --- Homunculi ---
 // A homunculus also gets 25% of the base experience for its owner's own share of a kill's damage, counted before
 // party sharing, on top of the full experience for its own share (src/map/mob.cpp; official pre-renewal gives it none

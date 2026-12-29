@@ -465,8 +465,8 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 
 | Skill | Uniques |
 | --- | --- |
-| Cart Tornado | Glasshide Bulwark |
-| Cart Cannon | Powderkeg Satchel |
+| Cart Tornado | Glasshide Bulwark, Walking Hothouse |
+| Cart Cannon | Powderkeg Satchel, Walking Hothouse |
 | Crazy Weed | Briarmother's Wreath |
 | Spore Explosion | Puffball Satchel |
 | Wall of Thorns | Gardener's Gate |
@@ -645,6 +645,10 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Dust Explosion | Second Fuse |
 | Mystery Powder | Second Fuse |
 | Mayhemic Thorns | Overnight Creeper |
+| Acidified Zone Water | Walking Hothouse |
+| Acidified Zone Ground | Walking Hothouse |
+| Acidified Zone Wind | Walking Hothouse |
+| Acidified Zone Fire | Walking Hothouse |
 
 ## Shadow Cross
 

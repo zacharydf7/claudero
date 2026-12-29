@@ -2,14 +2,15 @@
 monster drop is worth as compost.
 
 npc/custom/garden_data.txt has it for the scripts, and portal/src/garden.json for the site, with the garden's rules from
-npc/custom/garden.txt.
+npc/custom/garden.txt and the gathering hats (#322) from npc/custom/gathering.txt.
 
 Compost: an etc item that a monster on our own maps (deploy/maps.py's copies) drops, that no NPC shop sells and that no
 plant grows. Its points come from its best drop rate on those monsters, before the server's drop rates: 1 point at 10%
 or more, 5 from 1%, 25 from 0.1%, and 100 below that or when only bosses drop it. KINDS sorts the drops, and the rest
 are scraps.
 
-Rerun it after changing plants.yml, showpieces.yml, garden.txt's rules, spawns, monsters' drops or KINDS, from anywhere:
+Rerun it after changing plants.yml, showpieces.yml, garden.txt's rules, gathering.txt, trades.txt, spawns, monsters'
+drops or KINDS, from anywhere:
 python deploy/garden/build.py
 """
 import importlib.util
@@ -198,6 +199,24 @@ def spots():
             re.findall(r'^(\w+),(\d+),(\d+),\d+\tduplicate\(Wild Plant\)\t.+?#wild(\d+)\t', script, re.M)}
 
 
+def gathering():
+    """The gathering hats, by trade: each one's deposit, the rich spots it grows on, the kills one takes at most, and what
+    the hat looks for, as (item, how many at a time, what it becomes at +7 or 0)."""
+    script, richness = ((ROOT / f'npc/custom/{name}.txt').read_text(encoding='utf-8')
+                        for name in ('gathering', 'trades'))
+
+    def array(name, text=script):
+        found = re.search(r'setarray \$@%s(?:\[\d+\])?,\s*(.+?);' % re.escape(name), text, re.S)
+        return json.loads(f'[{found[1]}]')
+
+    spots, of = array('RichMap$', richness), array('RichTrade', richness)
+    return [{'trade': trade, 'hat': hat, 'deposit': deposit,
+             'sure': int(re.search(r'\$@GatherSure = (\d+);', script)[1]),
+             'spots': [spot for spot, its in zip(spots, of) if its == trade],
+             'finds': list(zip(*(array(f'Gather{name}_{trade}') for name in ('Item', 'Many', 'Made'))))}
+            for trade, (hat, deposit) in enumerate(zip(array('GatherHat'), array('GatherSpot$')), 1)]
+
+
 def render_json(listed, shows, drops):
     """garden.json's text."""
     where = spots()
@@ -214,7 +233,7 @@ def render_json(listed, shows, drops):
         'shows': [{'id': key, 'name': show['Name'], 'trades': [names.index(trade) + 1 for trade in show['Trades']],
                    'aura': show['Aura'], 'line': show['Line']} for key, show in shows.items()],
         'feeds': [[item, kind + 1, worth] for item, (kind, worth) in drops.items()],
-        'rules': rules()}
+        'gathering': gathering(), 'rules': rules()}
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n'
 
 

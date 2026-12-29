@@ -57,7 +57,7 @@ import { withMentions, wikiIndexPage, wikiPage } from "./wikiViews.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
 import {
   barrowRounds, compostLots, GARDEN_KEYS, type GardenData, gardenLevel, gardenOpen, type GardenRecord, gardenRequest,
-  gardenState, giantChance, visitRequest, visitsKnown,
+  gardenState, gatheringHats, giantChance, trackRequest, visitRequest, visitsKnown,
 } from "./garden.ts";
 import { ALMANAC_PAGES, almanacTab, type AlmanacPage, type VisitView } from "./gardenViews.ts";
 import type { JournalData } from "./journal.ts";
@@ -730,9 +730,11 @@ export function createApp(options: AppOptions): Hono<Env> {
     const requests = all.filter((r) => GARDEN_KINDS.includes(r.kind));
     const reload = !error && characters.some((ch) => ch.online) && requests.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     const visits = visitsKnown(numbers);
-    const shown = error ? from : ALMANAC_PAGES.filter((p) => p !== "friends" || visits)
+    const hats = gatheringHats(garden, numbers);
+    const shown = error ? from : ALMANAC_PAGES
+      .filter((p) => (p !== "friends" || visits) && (p !== "hats" || hats.length))
       .find((p) => p === c.req.query("view")) ?? "plants";
-    const body = almanacTab({ page: shown, visitsKnown: visits,
+    const body = almanacTab({ page: shown, visitsKnown: visits, hats,
       visit: shown === "friends" ? await visitView(accountId, wholeNumber(c.req.query("garden"))) : null,
       data: garden, ...gardenNow(numbers, plots, characters), given: numbers.get("#GardenGiven")?.[0] ?? 0,
       misses: numbers.get("#CrossTries") ?? [], giantChance: giantChance(garden, numbers),
@@ -756,7 +758,8 @@ export function createApp(options: AppOptions): Hono<Env> {
   app.get("/journal", (c) => showJournal(c));
 
   // A button on the garden page: the game plants, waters, picks, lets a plant rest or changes the Wheelbarrow's work, or
-  // on the visiting page: it plants in a friend's guest pot, empties the account's own or changes who may visit.
+  // on the visiting page: it plants in a friend's guest pot, empties the account's own or changes who may visit, or on the
+  // gathering page: it changes what a hat looks for.
   app.post("/journal/garden", async (c) => {
     const { accountId } = me(c);
     const [form, numbers, saved, characters, all] = await Promise.all([c.req.parseBody(),
@@ -765,10 +768,13 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (!gardenOpen(numbers)) return notFound(c);
     const { record, points, bench } = gardenNow(numbers, saved, characters);
     const lots = compostLots(garden, points);
-    const from = ["pot", "empty", "door"].includes(String(form.do)) ? "friends" : "garden";
-    if (from === "friends" && !visitsKnown(numbers)) return notFound(c);
-    const request = from === "garden" ? gardenRequest(garden, record, bench, lots, form, now()) : visitRequest(garden, record,
-      (await store.gardenGates(accountId)).filter((gate) => gate.account !== accountId), lots, form, now());
+    const from = ["pot", "empty", "door"].includes(String(form.do)) ? "friends" : form.do === "track" ? "hats" : "garden";
+    const hats = gatheringHats(garden, numbers);
+    if (from === "friends" && !visitsKnown(numbers) || from === "hats" && !hats.length) return notFound(c);
+    const request = from === "hats" ? trackRequest(hats, form)
+      : from === "garden" ? gardenRequest(garden, record, bench, lots, form, now())
+      : visitRequest(garden, record, (await store.gardenGates(accountId)).filter((gate) => gate.account !== accountId),
+        lots, form, now());
     if (typeof request === "string") return showAlmanac(c, request, from);
     const pending = all.filter((r) => r.kind === "Garden" && r.state === "pending");
     if (pending.length >= MAX_PENDING) {

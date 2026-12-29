@@ -34,6 +34,20 @@ export interface Showpiece {
   line: string;
 }
 
+/** A trade's gathering hat (npc/custom/gathering.txt). */
+export interface GatheringHat {
+  trade: number;
+  /** The hat's item ID. */
+  hat: number;
+  /** What its deposits are called, the maps they grow on, and the kills one takes at most. */
+  deposit: string;
+  spots: string[];
+  sure: number;
+  /** What it can look for: the item's ID, how many it finds at a time and what a quarter of them become at +7, or 0. The
+   * first is what it looks for until the account chooses. */
+  finds: [number, number, number][];
+}
+
 /** garden.json. The lists that start at 1 have a null first. */
 export interface GardenData {
   trades: string[];
@@ -42,6 +56,7 @@ export interface GardenData {
   shows: Showpiece[];
   /** Every drop that makes compost: its item ID, its kind and how many points it's worth. */
   feeds: [number, number, number][];
+  gathering: GatheringHat[];
   rules: { grow: number; cross: number; crossFirst: number; crossMore: number; giantFirst: number;
     giantMore: number; giantSure: number; giantTimes: number; sprinklerTiers: number; barrowEvery: number;
     barrowTank: number; barrowPlants: number; base: number; water: number; like: number; plotTiers: number;
@@ -156,10 +171,12 @@ export interface GardenRecord {
 
 /** The account variables the Almanac reads: whether it's open, the compost in points, the harvests given for the next
  * plot, the misses of each cross, the perfect harvests since the last giant, the Wheelbarrow, Box's plot, the show bench,
- * the last visit Fennel has told it about and the plants seen while visiting. */
+ * the last visit Fennel has told it about, the plants seen while visiting, and the gathering hats: which ones it has had,
+ * and by trade, what each looks for and the kills since its last deposit. */
 export const GARDEN_KEYS = ["#Features", "#Compost", "#GardenGiven", "#CrossTries", "#GiantMisses",
   "#BarrowPlots", "#BarrowCoal", "#BarrowRound", "#BoxAt",
-  "#Showpieces", "#LanternTurn", "#BellDay", "#CompanyAt", "#PlantsSeen"];
+  "#Showpieces", "#LanternTurn", "#BellDay", "#CompanyAt", "#PlantsSeen",
+  "#GatherHats", "#GatherTrack", "#GatherKills"];
 /** The bits of #Features for the garden, which The Under-Gardener sets, for the account's first giant, for the east house,
  * which The Lodgers opens, and for the account's first plant in a friend's guest pot. */
 const [GARDEN_FEATURE, GIANT_FEATURE, EAST_FEATURE, VISIT_FEATURE] = [1, 4, 8, 32];
@@ -169,6 +186,23 @@ export const gardenOpen = (numbers: Map<string, number[]>) => hasFeature(numbers
  * alone sees the visiting page. */
 export const visitsKnown = (numbers: Map<string, number[]>) =>
   hasFeature(numbers, VISIT_FEATURE) || (numbers.get("#CompanyAt")?.[0] ?? 0) > 0;
+
+/** The gathering hats the account has had, each with what it looks for and the kills since its last deposit. */
+export const gatheringHats = (data: GardenData, numbers: Map<string, number[]>) => data.gathering
+  .filter(({ trade }) => (numbers.get("#GatherHats")?.[0] ?? 0) >> trade - 1 & 1)
+  .map((hat) => ({ ...hat, kills: numbers.get("#GatherKills")?.[hat.trade] ?? 0,
+    tracked: hat.finds.find(([item]) => item === numbers.get("#GatherTrack")?.[hat.trade])?.[0] ?? hat.finds[0][0] }));
+export type OwnHat = ReturnType<typeof gatheringHats>[number];
+
+/** The web request a form of the gathering page asks for, or why the site refuses it: the hat of `form.trade` looks for
+ * `form.item`. The game checks it again. */
+export function trackRequest(hats: OwnHat[], form: Record<string, unknown>):
+  { kind: WebRequest["kind"]; arg: string } | string {
+  const hat = hats.find(({ trade }) => String(trade) === form.trade);
+  const find = hat?.finds.find(([item]) => String(item) === form.item);
+  return hat && find ? { kind: "Garden", arg: `track,${hat.trade},${find[0]}` }
+    : "That change isn't valid. Reload the page and try again.";
+}
 
 /** Coal's item ID, which the Wheelbarrow burns. */
 const COAL = 1003;

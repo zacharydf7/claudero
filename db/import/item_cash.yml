@@ -692,6 +692,8 @@ Body:
         Price: 600
       - Item: Second_Fuse
         Price: 675
+      - Item: Walking_Hothouse
+        Price: 675
       - Item: Blank_Nameplate
         Price: 675
       - Item: Snow_Globe

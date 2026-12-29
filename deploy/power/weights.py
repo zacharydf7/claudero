@@ -57,6 +57,8 @@ BONUS2 = {
     'bIgnoreMdefClassRate': {'*': 1.5}, 'bCriticalAddRace': {'*': 1},
     # One skill's damage, healing or cast time: a bonus of the median size (50%) counts as much as one mechanic.
     'bSkillAtk': {'*': 0.4}, 'bSkillHeal': {'*': 0.4}, 'bCastrate': {'*': -0.4},
+    # How much longer one skill's effect or summon lasts: doubled, it saves a cast every few minutes.
+    'bSkillTime': {'*': 0.05},
     # bonus2 bHPDrainRate,<chance>,<percent>: the chance reads as the target, so only the percent is scored.
     'bHPDrainRate': {'*': 0.3},
     'bSPDrainRate': {'*': 0.3},

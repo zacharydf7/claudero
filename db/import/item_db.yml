@@ -3687,6 +3687,36 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Gathering hats (npc/custom/gathering.txt, #322), bound to the account that Fennel gives one to
+  - Id: 60802
+    AegisName: Herbalists_Sunhat
+    Name: Herbalist's Sunhat
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Defense: 10
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    EquipLevelMin: 40
+    Refineable: true
+    View: 146
+    Trade:
+      NoSell: true
+    Script: |
+      bonus bMdef,5;
+      bonus bAddItemHealRate,10;
+      if (getrefine() >= 9) {
+        bonus2 bSkillAtk,"GN_CRAZYWEED",15;
+        bonus2 bSkillAtk,"GN_SPORE_EXPLOSION",15;
+        bonus2 bSkillAtk,"CR_ACIDDEMONSTRATION",15;
+        bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_WATER",30;
+        bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_GROUND",30;
+        bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_WIND",30;
+        bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_FIRE",30;
+        bonus2 bSkillAtk,"BO_MAYHEMIC_THORNS",30;
+      }
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -9194,6 +9224,31 @@ Body:
     Sell: 150
   - Id: 972
     Sell: 100
+  # What the Herbalist's Sunhat finds by the hundred (npc/custom/gathering.txt, #322) sells for next to nothing, and the
+  # herbs and the Prickly Fruit weigh 1.
+  - Id: 509
+    Weight: 10
+  - Id: 510
+    Weight: 10
+  - Id: 576
+    Sell: 25
+    Weight: 10
+  - Id: 704
+    Sell: 25
+  - Id: 708
+    Sell: 25
+  - Id: 929
+    Sell: 25
+  - Id: 1032
+    Sell: 25
+  - Id: 1033
+    Sell: 25
+  - Id: 1044
+    Sell: 25
+  - Id: 1059
+    Sell: 25
+  - Id: 7126
+    Sell: 25
   # Every HP potion heals half again as much as the official one (DESIGN.md). The ones Alchemists brew (Red, Yellow,
   # White and Blue Potions and the Slim ones) heal more again and weigh less, so brewing is worth it (#140). Their
   # client descriptions are in tbl_override in client-patch/SystemEN/itemInfo_C.lua. Red, Yellow, White and Blue
@@ -37320,6 +37375,34 @@ Body:
       bonus bPow,10;
       bonus2 bSkillAtk,"BO_DUST_EXPLOSION",120;
       autobonus3 "{}",1000,1,"BO_DUST_EXPLOSION","{ callfunc \"F_UniqueEvent\",61709; }";
+  - Id: 61765
+    AegisName: Walking_Hothouse
+    Name: Walking Hothouse
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Jobs:
+      Alchemist: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bDex,31;
+      bonus bMaxHP,2400;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_WATER",60; bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_GROUND",60; bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_WIND",60; bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_FIRE",60; bonus2 bSkillAtk,"GN_CART_TORNADO",60; bonus2 bSkillAtk,"GN_CARTCANNON",60;
+      autobonus3 "{}",1000,1,"GN_CART_TORNADO","{ callfunc \"F_UniqueEvent\",61765,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"GN_CARTCANNON","{ callfunc \"F_UniqueEvent\",61765,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"BO_ACIDIFIED_ZONE_WATER","{ callfunc \"F_UniqueEvent\",61765,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"BO_ACIDIFIED_ZONE_GROUND","{ callfunc \"F_UniqueEvent\",61765,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"BO_ACIDIFIED_ZONE_WIND","{ callfunc \"F_UniqueEvent\",61765,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"BO_ACIDIFIED_ZONE_FIRE","{ callfunc \"F_UniqueEvent\",61765,2; }"; // Effect 6
+      if (getrefine() >= 15) { bonus2 bSkillTime,"BO_WOODENWARRIOR",100; bonus2 bSkillTime,"BO_WOODEN_FAIRY",100; bonus2 bSkillTime,"BO_CREEPER",100; }
+      autobonus3 "{}",1000,1,"BO_HELLTREE","{ callfunc \"F_UniqueEvent\",61765,3; }";
   - Id: 61710
     AegisName: Blank_Nameplate
     Name: Blank Nameplate
@@ -87818,6 +87901,66 @@ Body:
       bonus bPow,10;
       bonus2 bSkillAtk,"BO_DUST_EXPLOSION",120;
       autobonus3 "{}",1000,1,"BO_DUST_EXPLOSION","{ callfunc \"F_UniqueEvent\",61709; }";
+  - Id: 687651
+    AegisName: Walking_Hothouse_S1
+    Original: Walking_Hothouse
+    Name: Walking Hothouse
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Jobs:
+      Alchemist: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bDex,31;
+      bonus bMaxHP,2400;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_WATER",60; bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_GROUND",60; bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_WIND",60; bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_FIRE",60; bonus2 bSkillAtk,"GN_CART_TORNADO",60; bonus2 bSkillAtk,"GN_CARTCANNON",60;
+      autobonus3 "{}",1000,1,"GN_CART_TORNADO","{ callfunc \"F_UniqueEvent\",61765,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"GN_CARTCANNON","{ callfunc \"F_UniqueEvent\",61765,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"BO_ACIDIFIED_ZONE_WATER","{ callfunc \"F_UniqueEvent\",61765,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"BO_ACIDIFIED_ZONE_GROUND","{ callfunc \"F_UniqueEvent\",61765,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"BO_ACIDIFIED_ZONE_WIND","{ callfunc \"F_UniqueEvent\",61765,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"BO_ACIDIFIED_ZONE_FIRE","{ callfunc \"F_UniqueEvent\",61765,2; }"; // Effect 6
+      if (getrefine() >= 15) { bonus2 bSkillTime,"BO_WOODENWARRIOR",100; bonus2 bSkillTime,"BO_WOODEN_FAIRY",100; bonus2 bSkillTime,"BO_CREEPER",100; }
+      autobonus3 "{}",1000,1,"BO_HELLTREE","{ callfunc \"F_UniqueEvent\",61765,3; }";
+  - Id: 687652
+    AegisName: Walking_Hothouse_S2
+    Original: Walking_Hothouse
+    Name: Walking Hothouse
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Jobs:
+      Alchemist: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bDex,31;
+      bonus bMaxHP,2400;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_WATER",60; bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_GROUND",60; bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_WIND",60; bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_FIRE",60; bonus2 bSkillAtk,"GN_CART_TORNADO",60; bonus2 bSkillAtk,"GN_CARTCANNON",60;
+      autobonus3 "{}",1000,1,"GN_CART_TORNADO","{ callfunc \"F_UniqueEvent\",61765,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"GN_CARTCANNON","{ callfunc \"F_UniqueEvent\",61765,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"BO_ACIDIFIED_ZONE_WATER","{ callfunc \"F_UniqueEvent\",61765,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"BO_ACIDIFIED_ZONE_GROUND","{ callfunc \"F_UniqueEvent\",61765,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"BO_ACIDIFIED_ZONE_WIND","{ callfunc \"F_UniqueEvent\",61765,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"BO_ACIDIFIED_ZONE_FIRE","{ callfunc \"F_UniqueEvent\",61765,2; }"; // Effect 6
+      if (getrefine() >= 15) { bonus2 bSkillTime,"BO_WOODENWARRIOR",100; bonus2 bSkillTime,"BO_WOODEN_FAIRY",100; bonus2 bSkillTime,"BO_CREEPER",100; }
+      autobonus3 "{}",1000,1,"BO_HELLTREE","{ callfunc \"F_UniqueEvent\",61765,3; }";
   - Id: 687101
     AegisName: Blank_Nameplate_S1
     Original: Blank_Nameplate

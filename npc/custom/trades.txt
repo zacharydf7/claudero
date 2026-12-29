@@ -2,11 +2,12 @@
 //= Crafting trades
 //===== Description: =========================================
 //= The materials the classes craft with, by trade (#231), so players can farm what their class needs instead of
-//= buying it. Three things give them:
+//= buying it. Four things give them:
 //= - Rich spots: on some maps every monster has a chance to drop one of a trade's materials as extra loot (loot.txt),
 //=   higher in later acts. A character well above the monster finds them less often (F_OverLevel).
 //= - The materials crate: a character picks a trade at a camp guide or on the portal, and from then on the chest of
 //=   every act instance, Venture and Waystone run also holds a crate of it for them (DeepChest in instances.txt).
+//= - Gathering hats, worn while farming one of a trade's materials (gathering.txt).
 //= - The Gathering Garden: plants that grow them, whose perks give more of them everywhere (F_GardenExtra in garden.txt).
 //= deploy/items/build.py lists them on the item pages, and deploy/test_trades.py checks that nothing a trade's recipes
 //= take is out of reach.
@@ -24,10 +25,12 @@ OnInit:
 		"Weapons, elemental stones and Meister devices";
 
 	// Each trade's materials and their weights in a pick (F_TradePick)
-	// Brewing: herbs, and what Prepare Potion and Special Pharmacy need that few monsters drop. The Embryo's Seed of
-	// Life, Morning Dew of Yggdrasil and Glass Tube are the rarest.
-	setarray $@TradeItem_1[0],  509, 510, 708, 704, 1044, 7126, 929, 11621, 11622, 11623, 11624, 656, 6217, 7140, 7141, 7143;
-	setarray $@TradeOdds_1[0],   20,  20,   8,   8,   10,    8,   8,     8,     6,     6,     6,   4,    3,    2,    2,    2;
+	// Brewing: herbs, and what Prepare Potion and Special Pharmacy need that few monsters drop, the plant seeds' and the
+	// bottles' materials among it. The Embryo's Seed of Life, Morning Dew of Yggdrasil and Glass Tube are the rarest.
+	setarray $@TradeItem_1[0],  509, 510, 708, 704, 1044, 7126, 929, 576, 1033, 921, 1032, 1059, 11621, 11622, 11623, 11624,
+		656, 6217, 7140, 7141, 7143;
+	setarray $@TradeOdds_1[0],   20,  20,   8,   8,   10,    8,   8,   8,    6,   6,    6,    8,     8,     6,     6,     6,
+		4, 3, 2, 2, 2;
 	// Poisons: Poison Kits, the six poison herbs, and what a Poison Bottle takes
 	setarray $@TradeItem_2[0], 7931, 7932, 7933, 7934, 7935, 7936, 7937, 709, 657, 937, 939, 952, 972;
 	setarray $@TradeOdds_2[0],   16,   10,    7,    7,    7,    7,    7,   6,  10,   8,   8,   8,   8;
@@ -45,7 +48,8 @@ OnInit:
 	setarray $@TradeItem_6[0], 998, 999, 1003, 1001, 994, 995, 996, 997, 984, 1000, 718, 726, 922, 923, 968, 615;
 	setarray $@TradeOdds_6[0],  20,  14,   14,    8,   4,   4,   4,   4,   8,    2,   2,   1,   2,   2,   1,   3;
 
-	// Rich spots: the map, its trade, and the chance out of 100 that a kill there drops one of the trade's materials
+	// Rich spots: the map, its trade, and the chance out of 100 that a kill there drops one of the trade's materials.
+	// Brewing's is about 28% higher than the others', which keeps its finds as common as they were before #322 added five.
 	setarray $@RichMap$,
 		"a1_den", "a2_fild04", "a2_fild05", "a3_nest", "a3_fild02", "a4_shore", "a4_abbey01", "a5_forge", "a5_tem01",
 		"a1_ember01", "a1_ember02", "a1_ember03", "a2_glass01", "a2_glass02", "a2_sealed", "a3_tide01", "a3_tide02",
@@ -60,11 +64,11 @@ OnInit:
 		5, 4, 6, 3, 6, 5, 4,
 		2, 1, 6, 3, 5, 2, 4, 1, 3, 6, 5;
 	setarray $@RichChance,
-		8, 9, 9, 10, 10, 11, 11, 12, 12,
+		8, 12, 9, 10, 10, 14, 11, 12, 12,
 		14, 14, 14, 16, 16, 16, 18, 18,
-		18, 20, 20, 20, 20, 20, 22,
+		23, 20, 20, 26, 20, 20, 28,
 		22, 22, 22, 22, 22, 22, 22,
-		24, 24, 24, 24, 24, 24, 26, 26, 26, 26, 28;
+		24, 31, 24, 24, 24, 24, 26, 33, 26, 26, 28;
 
 	// A crate holds this many materials, and this many more for each act or each Waystone tier.
 	$@CrateSize = 12;

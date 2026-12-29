@@ -145,8 +145,8 @@ contradicts it, and then the decision rules pick the change.
 - **Uniques and mythics:** +10% of their own lines per level up to +10, as today, then +5% per level from +11 to +20,
   or 2.5 times at +20. The random rolls on Act uniques scale only up to +10.
 - **Milestones:** at +15 an endgame unique's effect improves one step, as its template defines. At +20 it opens a
-  second fusion slot. Every item glows at +20. Phase 3 ships the glow; the +15 and +20 unique steps come with the
-  templates in phase 4.
+  second fusion slot, and the crafting classes' uniques (#322) also gain an effect of their own. Every item glows at
+  +20. Phase 3 ships the glow; the +15 and +20 unique steps come with the templates in phase 4.
 - **Other gear** gets Renewal's own per-level refine bonuses. Rolled affixes never scale with refining.
 
 ### Uniques and mythics

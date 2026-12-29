@@ -155,6 +155,7 @@ MAGIC = re.compile(r'\bbonus\s+b(?:MatkRate|Matk|Castrate|VariableCastrate|HealP
 TIER_BONUS_TEXT = 'Tier bonus: '
 # An endgame unique's lines about refining: the step its effect takes, and its fusion slots (F_Fuse in crafting.txt).
 STEP_TEXT = G + 'At +15: %s' + E
+TOP_TEXT = G + 'At +20: %s' + E
 FUSION_TEXT = GRAY + 'Holds 1 fused bonus, and a second at +20' + E
 
 
@@ -737,6 +738,7 @@ def item_info_block(official):
         lines += [(G if script and 'isequipped(' in script else U) + text + E for text, script in u.effects if text]
         lines += [U + OPTIONS[option] % ('%d~%d' % (low, high)) + E for option, low, high in u.rolls]
         lines += [STEP_TEXT % u.step] if u.step else []
+        lines += [TOP_TEXT % u.top] if u.top else []
         bonus = unique_tier_bonus(u, equip_db()[u.base])
         lines += [tier_bonus_text(bonus)] if bonus else []
         lines += [FUSION_TEXT] if u.step else []

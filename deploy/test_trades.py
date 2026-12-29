@@ -68,9 +68,10 @@ class TradesTest(unittest.TestCase):
         maps, trades, chances = (items.array(self.script, f'$@Rich{name}') for name in ('Map$', 'Trade', 'Chance'))
         self.assertEqual(len(maps), len(trades))
         self.assertEqual(len(maps), len(chances))
-        self.assertEqual(chances, sorted(chances))  # the maps are in the order players reach them
         for trade in self.trades:
-            self.assertGreaterEqual(trades.count(trade), 2, trade)
+            own = [chance for of, chance in zip(trades, chances) if of == trade]  # in the order players reach the maps
+            self.assertGreaterEqual(len(own), 2, trade)
+            self.assertEqual(own, sorted(own), trade)
         spawned = set(re.findall(r'^(\w+),[^\t]*\t(?:boss_)?monster\t', '\n'.join(
             path.read_text(encoding='utf-8') for path in (ROOT / 'npc/custom').glob('*.txt')), re.M))
         self.assertEqual([name for name in maps if name not in spawned], [])

@@ -53146,6 +53146,85 @@
    ]
   },
   {
+   "id": 61765,
+   "name": "Walking Hothouse",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 200,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_rift1_00",
+      "name": "Memory Rift: Oz Labyrinth F2",
+      "act": 6,
+      "power": 5735
+     },
+     {
+      "map": "a6_roots",
+      "name": "The Loose Roots",
+      "act": 6,
+      "power": 5890
+     },
+     {
+      "map": "a6_draft",
+      "name": "First Drafts",
+      "act": 6,
+      "power": 6017
+     },
+     {
+      "map": "a6_vale1",
+      "name": "The Day Vale",
+      "act": 6,
+      "power": 6158
+     },
+     {
+      "map": "a6_gnawed",
+      "name": "The Gnawed Heart",
+      "act": 6,
+      "power": 6161
+     },
+     {
+      "map": "a6_vale2",
+      "name": "The Dusk Vale",
+      "act": 6,
+      "power": 6288
+     },
+     {
+      "map": "a6_ground",
+      "name": "The Raising Ground",
+      "act": 6,
+      "power": 6355
+     },
+     {
+      "map": "a6_sea",
+      "name": "The Standing Sea",
+      "act": 6,
+      "power": 7132
+     }
+    ],
+    "total": 14
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Flushling",
+     "level": 205,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_vale1",
+       "name": "The Day Vale",
+       "act": 6,
+       "power": 6158
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

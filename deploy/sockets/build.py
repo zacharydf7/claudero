@@ -65,8 +65,9 @@ MAX_SLOTS = {'Armor': 3, 'Left_Hand': 3, 'Head_Top': 2, 'Head_Mid': 2, 'Head_Low
              'Both_Accessory': 2, 'Left_Accessory': 2, 'Right_Accessory': 2}
 MAX_WEAPON_SLOTS = 4
 # Gear the Socket Shard leaves alone: Temporal Boots have a ladder of their own, which opens their slot and knows them
-# by their IDs (npc/custom/temporal_boots.txt), and a Master's Quiver is bound to its character (npc/custom/armory.txt).
-UNSOCKETED = {2499, *range(22000, 22012), 60208}
+# by their IDs (npc/custom/temporal_boots.txt), a Master's Quiver is bound to its character (npc/custom/armory.txt), and a
+# gathering hat is known by its ID (npc/custom/gathering.txt).
+UNSOCKETED = {2499, *range(22000, 22012), 60208, 60802}
 
 
 def loot_bases():

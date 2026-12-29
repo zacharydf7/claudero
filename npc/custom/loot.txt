@@ -188,7 +188,8 @@ OnNPCKillEvent:
 	// Monsters that give no experience, such as plants and eggs, drop nothing extra.
 	if (getmonsterinfo(killedrid, MOB_BASEEXP) <= 0)
 		end;
-	.@mob = killedrid;	// the killer's, so read it before attaching anyone else
+	.@mob = killedrid;	// the killer's, so read both before attaching anyone else
+	.@gid = killedgid;
 	.@level = getmonsterinfo(.@mob, MOB_LV);
 	// The Reckoning Ring's vows change how often its bosses drop their own uniques (reckoning.txt).
 	.@vows = $@ReckonOdds[killedgid] ? $@ReckonOdds[killedgid] : 100;
@@ -230,15 +231,15 @@ OnNPCKillEvent:
 		// pages (#119).
 		@DropMob = .@mob;
 		callsub S_Roll, .@mob, .@level, .@x, .@y, .@unit[UMOB_ELITE], .@unit[UMOB_ELITEMODS],
-			.@unit[UMOB_EXORCISED], .@unit[UMOB_DROPRATE], .@rare, .@vows;
+			.@unit[UMOB_EXORCISED], .@unit[UMOB_DROPRATE], .@rare, .@vows, .@gid;
 		@DropMob = 0;
 	}
 	attachrid .@aids[0];
 	end;
 
-// S_Roll <monster>, <level>, <x>, <y>, <elite>, <modifiers>, <exorcised>, <drop rate>, <rare>, <vows>: rolls the kill's
-// loot for the attached player. <drop rate> is the percent of its chances the monster keeps (UMOB_DROPRATE: an Echo's
-// 50, #99), and <rare> the percent its rare loot keeps for an over-leveled party (F_OverLevel): crafting shards,
+// S_Roll <monster>, <level>, <x>, <y>, <elite>, <modifiers>, <exorcised>, <drop rate>, <rare>, <vows>, <game ID>: rolls
+// the kill's loot for the attached player. <drop rate> is the percent of its chances the monster keeps (UMOB_DROPRATE: an
+// Echo's 50, #99), and <rare> the percent its rare loot keeps for an over-leveled party (F_OverLevel): crafting shards,
 // Tempering Stones, Warding Seals, catalysts, treasures, a rich spot's materials and Silver and Gold Keys. The
 // materials and treasures roll out of 1000000, so what's left of a small chance isn't rounded away. <vows> is the
 // percent of their chances it drops its own uniques at.
@@ -252,6 +253,7 @@ S_Roll:
 	.@exorcised = getarg(6);
 	.@rare = getarg(8);
 	.@vows = getarg(9);
+	.@gid = getarg(10);
 	.@owner = getcharid(0);
 
 	// @setdroprate (npc/custom/commands.txt) and an elite's or minion's drop rate (percent) multiply every chance below,
@@ -369,6 +371,7 @@ S_Roll:
 			makeitem .@item, callfunc("F_GardenExtra", .@item, 1), "this", .@x, .@y, true, .@owner, .@chance;
 		}
 	}
+	callfunc "F_Gather", .@mob, .@gid, .@x, .@y, .@rare;	// gathering hats (gathering.txt)
 
 	// Album Pages (album.txt, #158), from custom monsters only (IDs 31000 and up: the acts' monsters).
 	if (.@mob >= 31000 && rand(10000) < .AlbumPageChance * .@boost / 100)
@@ -692,12 +695,12 @@ OnInit:
 		61599, 61600, 61601, 61602, 61603, 61604, 61605, 61606, 61607, 61608, 61609, 61610, 61611, 61631, 61632,
 		61633, 61634, 61635, 61636, 61637, 61638, 61639, 61640, 61641, 61642, 61643, 61644, 61645, 61646, 61647,
 		61648, 61649, 61650, 61651, 61652, 61653, 61654, 61655, 61699, 61700, 61701, 61702, 61703, 61704, 61705,
-		61706, 61707, 61708, 61709, 61710, 61711, 61712, 61713, 61714, 61715, 61716, 61717, 61718, 61719, 61720,
-		61721, 61722, 61723, 61724, 61737, 61738, 61764, 61739, 61740, 61741, 61742, 61743, 61744, 61745, 61746,
-		61747, 61748, 61749, 61750, 61751, 61752, 61753, 61754, 61755, 61756, 61757, 61758, 61759, 61760, 61761,
-		61762, 61763, 61192, 61193, 61194, 61195, 61196, 61197, 61198, 61199, 61200, 61201, 61202, 61203, 61204,
-		61205, 61206, 61207, 61208, 61725, 61726, 61727, 61728, 61729, 61730, 61731, 61732, 61733, 61734, 61735,
-		61736;
+		61706, 61707, 61708, 61709, 61765, 61710, 61711, 61712, 61713, 61714, 61715, 61716, 61717, 61718, 61719,
+		61720, 61721, 61722, 61723, 61724, 61737, 61738, 61764, 61739, 61740, 61741, 61742, 61743, 61744, 61745,
+		61746, 61747, 61748, 61749, 61750, 61751, 61752, 61753, 61754, 61755, 61756, 61757, 61758, 61759, 61760,
+		61761, 61762, 61763, 61192, 61193, 61194, 61195, 61196, 61197, 61198, 61199, 61200, 61201, 61202, 61203,
+		61204, 61205, 61206, 61207, 61208, 61725, 61726, 61727, 61728, 61729, 61730, 61731, 61732, 61733, 61734,
+		61735, 61736;
 	setarray .UniqueMinLevel,     1,     1,     1,     1,     1,     1,     1,    60,     1,     1,     1,     1,     1,
 		    1,     1,     1,     1,    45,     1,     1,     1,    20,     1,    20,    50,    30,     1,     1,
 		   20,     1,     1,    20,    50,    30,    40,    50,    30,    45,    30,    20,    40,    20,     1,
@@ -745,11 +748,11 @@ OnInit:
 		  185,   185,   185,   185,   185,   185,   185,   185,   185,   185,   185,   185,   185,   185,   185,
 		  185,   185,   185,   185,   185,   185,   185,   185,   200,   200,   200,   200,   200,   200,   200,
 		  200,   200,   200,   200,   200,   200,   200,   200,   200,   200,   200,   200,   200,   200,   200,
-		  200,   200,   200,   200,   200,   200,   215,   215,   215,   215,   215,   215,   215,   215,   215,
+		  200,   200,   200,   200,   200,   200,   200,   215,   215,   215,   215,   215,   215,   215,   215,
 		  215,   215,   215,   215,   215,   215,   215,   215,   215,   215,   215,   215,   215,   215,   215,
-		  215,   215,     8,    12,    22,    28,    35,    42,    48,    55,    60,    65,    68,    72,    76,
-		   80,    85,    90,    95,    24,    17,    23,    27,    23,    29,    11,    14,    40,    44,    46,
-		   43;
+		  215,   215,   215,     8,    12,    22,    28,    35,    42,    48,    55,    60,    65,    68,    72,
+		   76,    80,    85,    90,    95,    24,    17,    23,    27,    23,    29,    11,    14,    40,    44,
+		   46,    43;
 
 	// Uniques that drop only from their own monsters, never in the tier rolls, from the Gambler or as quest rewards.
 	// Exclusive uniques, written by deploy/uniques/build.py.

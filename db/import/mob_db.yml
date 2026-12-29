@@ -26857,6 +26857,8 @@ Body:
     Drops:
       - Item: Bead_Of_Noon
         Rate: 3000
+      - Item: Walking_Hothouse
+        Rate: 2
       - Item: Flushling_Card
         Rate: 1
         StealProtected: true

@@ -647,6 +647,16 @@ def garden(tables):
                                                  'Under-Gardener'))
 
 
+def gathering_hats(tables):
+    """What Fennel wants for each trade's gathering hat (gathering.txt). The herbs' own pages leave it out: nothing
+    announces the hats."""
+    body = bodies('gathering.txt')['Gathering']
+    for trade, (hat, level) in enumerate(zip(array(body, '$@GatherHat')[1:], array(body, '$@GatherLevel')[1:]), start=1):
+        cost = array(body, f'$@GatherCost_{trade}')
+        tables.sources[hat].append(row('Fennel', 'Market Square', cost=list(zip(cost[::2], cost[1::2])),
+                                       note=f'for an Alchemist with a garden, from level {level}'))
+
+
 def cash_shop(tables):
     _, ids = hunt.item_table()
     shop = yaml.safe_load((ROOT / 'db/import/item_cash.yml').read_text(encoding='utf-8'))
@@ -686,6 +696,7 @@ def render():
     branches(tables)
     crates = trades(tables, names)
     garden(tables)
+    gathering_hats(tables)
     cash_shop(tables)
     data = {'uses': {str(k): v for k, v in sorted(tables.uses.items())},
             'sources': {str(k): v for k, v in sorted(tables.sources.items())}, 'trades': crates}
