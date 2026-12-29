@@ -38,9 +38,11 @@
 #include "echo.hpp"
 #include "elemental.hpp"
 #include "keystone.hpp"
+#include "followed.hpp"
 #include "goback.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
+#include "ink.hpp"
 #include "instance.hpp"
 #include "intif.hpp"
 #include "log.hpp"
@@ -5483,6 +5485,8 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_echo();
 	do_init_age();
 	do_init_goback();
+	do_init_followed();
+	do_init_ink();
 	do_init_quest();
 	do_init_achievement();
 	do_init_battleground();

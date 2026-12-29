@@ -131,6 +131,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
   Backwater, the last one from Someday, and the Hatter offers it once you've finished **Older Than the Town**.
 - **Time Keeper Hat:** 40 Clock Tooth, 40 Wound Spring and 3 Stray Second, plus 800,000 zeny. Its materials drop in the
   Last Second, the last one from the Escapement, and the Hatter offers it once you've finished **The Clock**.
+- **Teacup Hat:** 60 Biscuit Crumb, 60 Dried Ink and 5 Rosette, plus 850,000 zeny. Its materials drop on the Long Desk,
+  the last one from the Front-Runner, and the Hatter offers it once you've finished **Position Vacant**.
 
 ## Costumes
 

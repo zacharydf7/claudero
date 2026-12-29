@@ -1108,6 +1108,15 @@ to the next, so a new player always knows where to go and never has to look up a
   third of its HP, unless a player walks through the image. A hit that would kill a player puts them back 5 seconds
   instead, once in as many seconds as the flag says, and SC_CAMP_SECONDS does that once on any map. The scripts have
   goback and unitgoback. $TarrySeconds counts how often the boss has fallen: that's how far time has gone in Tarry.
+- The Vacancy (#312, levels 235 to 255) is the third part of act 6 in the scripts' tables, and shares the same hub. Its
+  idea is in the source: a monster with Followers in mob_db.yml is a small god (followed.cpp) that calls whatever is free
+  around it. Those within 7 cells shield and heal it, and trail whoever beats it, but if an elite stands by, it becomes
+  the god. bFollowedRate and bCrowdRate count followers and crowds for a player's gear on any map.
+- Ink (#312, ink.cpp): inkboots has a player draw a line, and one that comes back to its start gives what's inside
+  SC_CUT_OFF, with the ring's number. ink_apart says whether two monsters are kept from helping each other. Ink in
+  mob_db.yml is a monster's habit: one kind drinks lines, and another keeps ink from holding.
+- The Long Desk (#312, long_desk.txt): the tricks of what lives there are in vacancy.txt (VacantWork), as they work on any
+  map. The Front-Runner (RunnerFight) walks a closed list of points and starts his fight wherever he's attacked.
 - Everyone in Their Places (#308, lantern_rise.txt) is a Memory Instance, in INSTANCES.md. Its people are NPCs that the
   players move between circles, and what they do is F_SecondDo from tarry.txt, once a second at most for each (S_Turn). The
   creatures follow a list of points (.WayX) and fight whoever hits them.
@@ -1124,7 +1133,7 @@ to the next, so a new player always knows where to go and never has to look up a
   top. A trial is one function that S_Trial calls four times a second. It returns 1 when it's won and 2 when it's lost by its
   own rule, and 'Slips keeps the feat. The run sits in LabRun and LabFav, as the Labyrinth's does, so F_FavIn finds it and
   every Favor works in both.
-- The camps, every field and dungeon floor from Act 1 to the Standstill and Gloamhaven Manor are maps of our own, and
+- The camps, every field and dungeon floor from Act 1 to the Vacancy and Gloamhaven Manor are maps of our own, and
   so are the five act instances and the Waystone maps and Labyrinth floors that copy an area. The other act maps, the
   Memory Rifts and the other instances are clones of official maps with their own names, monsters and NPCs, so official
   content stays where it was. deploy/maps.py builds all of them on the server and in the client.

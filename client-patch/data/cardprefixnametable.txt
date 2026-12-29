@@ -1668,6 +1668,12 @@
 63448#Tense#
 63449#Timeless#
 63450#Unmoved#
+63451#Peckish#
+63452#Blotting#
+63453#Inky#
+63454#Weighted#
+63455#Papery#
+63456#Leading#
 63786#Barkskin#
 63787#Lost#
 63788#Graveborn#
@@ -3333,6 +3339,12 @@
 73448#Tense#
 73449#Timeless#
 73450#Unmoved#
+73451#Peckish#
+73452#Blotting#
+73453#Inky#
+73454#Weighted#
+73455#Papery#
+73456#Leading#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -4353,6 +4365,11 @@
 83446#Geared#
 83447#Wound#
 83448#Tense#
+83451#Peckish#
+83452#Blotting#
+83453#Inky#
+83454#Weighted#
+83455#Papery#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

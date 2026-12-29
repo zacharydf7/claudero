@@ -38,6 +38,9 @@ BONUS = {
     'bUnnoticed': 4,
     # Going back instead of dying, so many times an hour (the Pallet Jewel): one mechanic at 20.
     'bGoBack': 1,
+    # Percent more damage for each of up to five followers a small god has, and for each of up to ten monsters around
+    # (the Platform Shoes): one mechanic at 3.
+    'bFollowedRate': 5, 'bCrowdRate': 7,
     # No combat value: unbreakable or unstrippable gear, weight, healing items, stealing, job changes and respawning.
     'bUnbreakableWeapon': 0, 'bUnbreakableArmor': 0, 'bUnbreakableHelm': 0, 'bUnbreakableGarment': 0,
     'bUnbreakableShield': 0, 'bUnbreakableShoes': 0, 'bUnstripable': 0, 'bUnstripableWeapon': 0,

@@ -10949,6 +10949,46 @@
      "counters": []
     },
     {
+     "id": 90615,
+     "title": "Position Vacant",
+     "kind": "main",
+     "daily": null,
+     "giver": "Toggle",
+     "place": "Selvage",
+     "area": "The Long Desk",
+     "description": "Under the corner of paper in the west of Selvage is the Allfather's desk, where hundreds of small gods want his job. Toggle, small god of lost buttons, wants to see how you do. Step in one of the puddles of ink and run a ring around 3 creatures, back to where your line starts. Beat a small god that has nobody left beside it, and one that still has at least 3 followers there. Your party's kills count too. Then go back to Toggle.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Vacant",
+       "count": 3,
+       "label": "vacant",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 90616,
+     "title": "Who Gets the Pen: Three Signatures",
+     "kind": "main",
+     "daily": null,
+     "giver": "Toggle",
+     "place": "Selvage",
+     "area": "The Long Desk",
+     "description": "To stand for the pen, Toggle needs three gods to sign for her: Nodd, Ajar and Tally, in the camp in front of the blank page. They won't say what they want for it, but their followers do, and what they've told you is in your quest log. Seven things lie around the desk, all marked on your map. You can carry one at a time. A god tells you if it's the wrong one, and you keep it. When all three have signed, go back to Toggle in Selvage.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Signed",
+       "count": 3,
+       "label": "signed",
+       "bits": true
+      }
+     ]
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -11138,6 +11178,19 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 99013,
+     "title": "The Last Biscuit",
+     "kind": "side",
+     "daily": null,
+     "giver": "Manners",
+     "place": "The Long Desk",
+     "area": "The Long Desk",
+     "description": "Manners, in the camp in front of the blank page, wants somebody to eat the last piece of biscuit. It's next to the big cup in the northwest, right where the bite is. Take it to the two at the game board in the northeast, on foot. Everything that sees it comes along, and whatever gets next to you has a bite. It won't hurt you unless you hurt it first. If it's gone, there's another piece where you found it.",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -11259,6 +11312,16 @@
      "minutes": [
       120,
       130
+     ]
+    },
+    {
+     "map": "a6_desk",
+     "place": "The Long Desk",
+     "mob": 31921,
+     "amount": 1,
+     "minutes": [
+      60,
+      70
      ]
     }
    ]

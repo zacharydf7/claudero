@@ -103,6 +103,12 @@ as well:
 - **Seconds:** the first hit that would kill you puts you back where you were 5 seconds ago instead, with the HP you had
   then. That works on every map, and then it's used up. Takes 5 Clock Tooth and 5 Wound Spring.
 
+Once you've finished **Position Vacant**, in Selvage's west corner, there's one from the Long Desk's drops, at 600,000
+zeny:
+
+- **Squid-ink crumble:** every monster within 14 cells of you heals half as much, whatever heals it. That works on every
+  map. Takes 5 Biscuit Crumb and 5 Dried Ink.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.

@@ -1201,6 +1201,12 @@ OnInit:
 	callsub S_Card, 63448, 54, 1, 2, 3, 4, 5, 66, 1, 2, 3, 4, 5, 14, 1, 2, 2, 2, 2, 16, 1, 2, 2, 2, 2;	// Mainspring Card
 	callsub S_Card, 63449, 8, 2, 3, 4, 5, 6, 123, 1, 2, 3, 4, 5;	// Escapement Card
 	callsub S_Card, 63450, 123, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Stalemate Card
+	callsub S_Card, 63451, 8, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5;	// Elevenses Card
+	callsub S_Card, 63452, 33, 1, 2, 3, 4, 5, 107, 1, 2, 3, 4, 5;	// Blotter Card
+	callsub S_Card, 63453, 15, 4, 8, 12, 16, 20, 25, -1, -2, -3, -4, -5;	// Inkcap Card
+	callsub S_Card, 63454, 28, 1, 2, 3, 4, 5, 117, 1, 2, 3, 4, 5;	// Paperweight Card
+	callsub S_Card, 63455, 120, 1, 2, 3, 4, 5;	// Paper Tiger Card
+	callsub S_Card, 63456, 8, 1, 2, 3, 4, 5, 37, 2, 3, 5, 6, 8, 121, 1, 2, 3, 4, 5;	// Front-Runner Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 146, 150, 300, 450, 600, 750;	// Grave Spore Card

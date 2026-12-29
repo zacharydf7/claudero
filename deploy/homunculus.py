@@ -137,6 +137,8 @@ def rates():
         weapon = next(piece['item'] for piece in build['equipment'] if piece['slot'] == 'EQI_HAND_R')
         attack = int(re.search(rf'- Id: {weapon}\n(?:(?!  - Id: ).*\n)*?    Attack: (\d+)', items)[1])
         for level, which in ((band['minLevel'], 'entry'), (monsters[band['reference']]['Level'], 'reference')):
+            if level == rows[-1][0]:		# the area's first monster is also its usual one
+                continue
             monster = monsters[band[which]]
             hits = monster['Hp'] / SECONDS / SWINGS / hit(classes, level, owner_attack(build, attack), monster) * 100
             skills = monster['Hp'] / CASTS / cast(classes, level, monster) * 100 if level >= SKILLS_FROM else 100

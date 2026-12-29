@@ -1555,6 +1555,10 @@ enum sc_type : int16 {
 	SC_CAMP_CHEESE,
 	SC_CAMP_SECONDS,
 	SC_WENT_BACK,	// goback.hpp
+	SC_FOLLOWING,	// followed.hpp
+	SC_CUT_OFF,	// ink.hpp
+	SC_WET_INK,
+	SC_CAMP_CRUMB,	// another meal (followed.hpp)
 
 	SC_MAX, //Automatically updated max, used in for's to check we are within bounds.
 };

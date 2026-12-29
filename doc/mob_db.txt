@@ -229,6 +229,11 @@ water that one turns back into this one.
 
 ---------------------------------------
 
+Ink: What the monster does to a line of ink ('inkboots', custom): 'Drinks' for one that drinks it up to where it stands,
+once in 30 seconds, and 'Sheds' for one that no ink holds within 3 cells of.
+
+---------------------------------------
+
 GoesBack: Whether the monster goes back to where it was first hurt, with all its HP, once it's down to a third of it, on
 maps with the mapflag 'goback'. (Default: false)
 
@@ -249,6 +254,15 @@ Unfinished: Whether the first thing that touches the monster decides what it har
 after a player's weapon, 200 more MRES after their magic. Anything else, or SC_SOFT from a script, leaves it without
 either, and it gives 20% more EXP. A boss hardens every 15 seconds, against whichever has hurt it more since the last
 time.
+
+---------------------------------------
+
+Followers: How many monsters a small god gathers around it (custom). While it isn't fighting, the nearest free monster
+starts to follow it every second (a boss's every 12 seconds). It counts as fighting for 10 seconds after the last hit.
+Each follower within 7 cells, five at most, takes 10% off what hits the god, heals it by 1% of its HP a second (but not
+a boss) and adds 4% to its EXP. When the god dies, those five trail the player who killed it for 30 seconds or until
+they're hit, and the player does 3% more damage for each. If one of them is an elite, it becomes the god instead, unless
+the god was a boss.
 
 ---------------------------------------
 

@@ -42,8 +42,9 @@ GUIDED_ATTACK = 172
 SKILL_BOOST = 4
 SKILL_MOST = 2
 TOP_SHARE = 0.1
-CURVE_LEVELS = 250
-REF_LEVELS = CURVE_LEVELS  # past every Waystone's and garden's level (F_WayScale): one not in the table reads 0
+# Past every level a player, a map or a Waystone can have (F_WayScale): one not in the tables reads 0.
+CURVE_LEVELS = 500
+REF_LEVELS = CURVE_LEVELS
 NEAR = 3
 ACT_MAP = re.compile(r'^a\d_(?!rift)')
 SPAWN = re.compile(r'^([\w@-]+),\d+,\d+(?:,\d+,\d+)?\t(?:boss_)?monster\t[^\t]*\t(\d+),(\d+)', re.M)
@@ -221,7 +222,7 @@ def main():
              '\t// The raw strength of a typical area of each level from 1 to %d (curve: %.4f * level ^ %.3f). Power'
              % (CURVE_LEVELS, math.exp(log_c), p),
              '\t// shows 20 times the level whose strength a character or map matches.']
-    lines += wrapped('setarray $@PowerCurve[1], ', curve[1:])
+    lines += wrapped('setarray $@PowerCurve[1], ', curve[1:]) + ['\t$@PowerLast = %d;' % CURVE_LEVELS]
     lines += ['\t// A typical act-map monster of each level from 1 to %d: its HIT, FLEE, DEF, MDEF and middle ATK, and'
               % REF_LEVELS,
               '\t// the square root of the damage to take to outlast it over the damage a second to kill it, in',

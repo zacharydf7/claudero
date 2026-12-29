@@ -155,6 +155,8 @@ PLACES = {
     'last-second-ladder': ('last_second', 'Stepladder::#ltspot0'),
     'last-second-page': ('last_second', 'Ruled Page::#ltspot1'),
     'last-second-wheel': ('last_second', 'Stuck Wheel::#ltspot2'), 'last-second-slate': ('last_second', 'Slate#gr'),
+    'desk-toggle': ('vacancy', 'Toggle#a6'), 'desk-ajar': ('long_desk', 'Ajar#dg1'),
+    'desk-biscuit': ('long_desk', 'The Last Biscuit#lb'), 'desk-board': ('long_desk', 'Red Piece#lb'),
     'places-liv': ('lantern_rise', 'Liv#pl'), 'places-crane': ('lantern_rise', 'Crane Hand#pl3'),
     'five-oddny': ('five_of_you', 'Oddny#fv'), 'five-gate': ('five_of_you', 'Gate#fvg1'),
     'tower-observation': ('thanatos_tower', 'Observation#tta'), 'tower-statue': ('thanatos_tower', 'Statue of Hatred#tta0'),
@@ -191,6 +193,7 @@ def pictures():
     all_of['splash-aftershock'] = wild('a6_splash', 212, 186, '22495')
     all_of['backwater-someday'] = wild('a6_back', 150, 150, '3516')
     all_of['last-second-escapement'] = wild('a6_last', 120, 121, '21887')
+    all_of['desk-front-runner'] = wild('a6_desk', 108, 116, '3181')
     all_of['places-latecomer'] = wild('a6_street', 58, 53, '2921')
     all_of['five-overtime'] = wild('a6_wind', 56, 84, '31908')
     return all_of

@@ -324,6 +324,20 @@ Body:
     Flags:
       NoRemoveOnDead: true
       NoDispell: true
+  # The ink on a player's boots (src/map/ink.cpp)
+  - Status: Wet_Ink
+    Icon: EFST_MYSTERIOUS_POWDER
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+  # Read by src/map/followed.cpp
+  - Status: Camp_Crumb
+    Icon: EFST_ACARAJE
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
   # Read by npc/custom/area_tools.txt (F_Marked)
   - Status: Camp_Roll
     Icon: EFST_MAGIC_CANDY
@@ -354,6 +368,23 @@ Body:
       NoDispell: true
       NoClearance: true
       NoBanishingBuster: true
+  # What a ring of ink keeps from the others' healing and help, with the ring's number (src/map/ink.hpp)
+  - Status: Cut_Off
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+      OverlapIgnoreLevel: true
+  # How many of a fallen god's followers trail a player, who hits harder for each (src/map/followed.hpp)
+  - Status: Following
+    Icon: EFST_PLUSATTACKPOWER
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+      OverlapIgnoreLevel: true
   # The rules of the Allfather's Vault (npc/custom/allfathers_vault.txt), a bit for each relic. The Spear's (1) are here,
   # and the Hammer's, Ring's and Cloak's in battle_relic_damage: nothing misses, and everyone's armor counts 20% less.
   - Status: Relic_Rule

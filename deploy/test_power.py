@@ -211,6 +211,12 @@ class AreaPowerTests(unittest.TestCase):
                 self.assertLess(power, 30 * level)
         self.assertGreater(checked, 40)
 
+    def test_area_power_should_reach_every_players_and_monsters_level_when_one_is_looked_up(self):
+        most = int(re.search(r'#define MAX_LEVEL (\d+)', (areas.ROOT / 'src/map/map.hpp').read_text(encoding='utf-8'))[1])
+        mobs, _, _ = areas.monsters()
+
+        self.assertGreaterEqual(areas.CURVE_LEVELS, max(most, *(mob.get('Level', 1) for mob in mobs.values())))
+
 
 if __name__ == '__main__':
     unittest.main()

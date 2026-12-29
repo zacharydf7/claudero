@@ -54,6 +54,11 @@ item on the board.
   and carry, a gardener at the other end, and knots that raise a unique's rank without a spare copy.
 - Homunculi that keep up after level 99 (#324): more damage to monsters, set by their owner's level, fixes for what the
   switch to renewal broke, a stronger Dieter, and a Homunculus S that can become another one for zeny.
+- The Vacancy (#312, levels 235 to 255), on maps of its own: the desk the Allfather left, and the small gods who want
+  his job. First its groundwork, gods whose followers shield and heal them and a ring of ink that cuts them off, with
+  Selvage's west corner and the Long Desk: six monsters, a boss who gathers a crowd until somebody stops him, three
+  quests, a hat, a dish and the ninth re-forging step. Then Folio, Underfoot, the Bottom Drawer and the Inkwell with
+  its MVP, uniques for the fourth classes, two instances, Waystone Tiers 36 to 40 and a Memory Rift.
 - Under the Standstill (#308): the World Root's fourth ground, where the second somebody stands in sticks and stops the
   monsters around them, and blue candles for its hundredth floor. And a fourth map for the Unmade's Memory Rift, Amicitia
   General Lab, for levels 227 to 230.

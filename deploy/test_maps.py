@@ -44,7 +44,7 @@ class SkiesTests(unittest.TestCase):
     def test_main_should_give_our_own_maps_their_sky_when_they_take_another_maps(self):
         shipped = copied(SHIPPED.read_bytes())
         for name, source in OURS.items():
-            self.assertEqual(shipped.get(f'{name}.rsw'), f'{source}.rsw', name)
+            self.assertEqual(shipped.get(f'{name}.rsw'), f'{source}.rsw' if source else None, name)
 
 
 

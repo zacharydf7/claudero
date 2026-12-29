@@ -1,0 +1,478 @@
+//===== EvermoreRO Script ====================================
+//= The Vacancy (#312): the Allfather's desk, where hundreds of small gods want his job. What its maps share is here:
+//= - Followed (mob_db.yml's Followers, src/map/followed.hpp): what believes in a small god stands by it, and trails
+//=   whoever beats it.
+//= - Ink (src/map/ink.hpp): F_InkStep puts it on a player's boots. A line that comes back to its start cuts off
+//=   what's inside.
+//= - What the creatures of the region do (VacantWork), one at a time for each player, and always a moment after it
+//=   shows.
+//= - Devout (DevoutElites), the region's elites. When a god falls, one that still stands by it takes its place.
+//= - Position Vacant (90615), the quest that opens the region, from Toggle in Selvage's west corner. A6Vacant has a bit
+//=   for each thing it asks for: a full ring (1), a god beaten alone (2) and one beaten with followers around it (4).
+//= #VacancyLegacy has a bit for each of the region's quests that has given its Legacy XP.
+//============================================================
+
+//===== Ink ==================================================
+// F_InkStep: the attached player steps in ink. Their boots leave a line for $@InkWet milliseconds, and what they draw a
+// ring around is cut off for $@InkCut.
+function	script	F_InkStep	{
+	if (!inkboots($@InkWet, $@InkCut) || @inkTold)
+		return;
+	@inkTold = true;
+	dispbottom "You've stepped in ink. Your boots leave a line for " + $@InkWet / 1000 + " seconds. Run around " +
+		"whatever you like and back to where the line starts: what's inside is cut off for " +
+		$@InkCut / 1000 + ".", 0x99CCFF;
+	return;
+}
+
+//===== Devout elites, and a ring for Position Vacant ========
+-	script	DevoutElites	-1,{
+OnInit:
+	setarray $@VacantMaps$, "a6_desk";
+	setarray $@SmallGods, 31916;
+	$@InkWet = 12000;
+	$@InkCut = 8000;
+	initnpctimer;
+	end;
+
+// Somebody's ring has closed (ink.hpp): Position Vacant counts it for everybody in their party who's there.
+OnPCInkRingEvent:
+	if (@InkCaught < $@VacantRing || inarray($@VacantMaps$, strcharinfo(3)) < 0)
+		end;
+	.@n = callfunc("F_PartyHere", .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		callfunc "F_VacantDone", 1;
+	}
+	end;
+
+OnTimer2000:
+	initnpctimer;
+	freeloop(1);
+	for (.@m = 0; .@m < getarraysize($@VacantMaps$); .@m++) {
+		if (!getmapusers($@VacantMaps$[.@m]))
+			continue;
+		.@n = getmapunits(BL_MOB, $@VacantMaps$[.@m], .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (.@mob[UMOB_HP] > 0 && .@mob[UMOB_ELITE] == 1)
+				callfunc "F_EliteName", .@gids[.@i], "Devout";
+		}
+	}
+	end;
+}
+
+// F_VacantKill (a kill hook, killhook.txt): what Position Vacant wants to see, and what the Front-Runner's crowd was
+// worth (long_desk.txt). A god that has just fallen still has the followers it was last counted with.
+function	script	F_VacantKill	{
+	if (inarray($@VacantMaps$, strcharinfo(3)) < 0)
+		return;
+	if (getarg(0) == 31921) {
+		callfunc "F_RunnerPay", killedgid, getarg(4), getarg(5);
+		return;
+	}
+	if (inarray($@SmallGods, getarg(0)) < 0)
+		return;
+	getunitdata killedgid, .@mob;
+	.@bit = !.@mob[UMOB_FOLLOWERS] ? 2 : .@mob[UMOB_FOLLOWERS] >= $@VacantCrowd ? 4 : 0;
+	for (.@i = 0; .@bit && .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		callfunc "F_VacantDone", .@bit;
+	}
+	return;
+}
+
+// F_VacantDone <bit>: the attached player has shown Toggle one of the things she asked for.
+function	script	F_VacantDone	{
+	if (checkquest(90615) != 1 || A6Vacant & getarg(0))
+		return;
+	A6Vacant |= getarg(0);
+	setarray .@what$[1], "a ring with " + $@VacantRing + " in it", "a small god, all on its own", "",
+		"a small god, with its followers looking on";
+	dispbottom "Position Vacant: " + .@what$[getarg(0)] + ". " + (A6Vacant == 7 ? "That's all three. Go back to " +
+		"Toggle, in the west corner of Selvage." : "That's " + callfunc("F_BitCount", A6Vacant) + " of 3."),
+		A6Vacant == 7 ? 0xFFE070 : 0x99CCFF;
+	questinfo_refresh;
+	return;
+}
+
+//===== What lives here ======================================
+// Every .Every seconds at most, one monster that's after a player does what it does, .Lead seconds after it shows:
+// - The Long Desk: Elevenses gives its followers HP back, but for those across a line of ink from it. An Inkcap's blot
+//   blinds whoever stands on the spot it marks, and leaves ink there for .WetFor seconds. A Paperweight comes down as
+//   hard as it can, .Slam cells around itself. And a Paper Tiger roars, and nothing within .Roar cells believes in
+//   anything anymore. A roar is all there is to it.
+// Each of $@VacantMaps$ has .Slots slots of its own, in its order, each with a marker, #vw<slot>. .Gid is 0 for a free
+// one.
+-	script	VacantWork	-1,{
+OnInit:
+	.Every = 6;
+	.Lead = 2;
+	.Reach = 12;
+	.Slots = 10;
+	setarray .Does, 31916, 31918, 31919, 31920;
+	setarray .Holds, 31919;	// those that stand still for it
+	.Fed = 15;
+	.Table = 7;
+	.Blot = 2;
+	.Blotted = 15;
+	.BlindFor = 3000;
+	.WetFor = 8;
+	.Slam = 3;
+	.Slammed = 25;
+	.Roar = 5;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.@now = gettimetick(2);
+	.@maps = getarraysize($@VacantMaps$);
+	for (.@m = 0; .@m < .@maps; .@m++) {
+		if (!getmapusers($@VacantMaps$[.@m]) && !.Busy[.@m])
+			continue;
+		.Busy[.@m] = 0;
+		for (.@s = .@m * .Slots; .@s < (.@m + 1) * .Slots; .@s++) {
+			if (!.Gid[.@s])
+				continue;
+			if (.@now >= .Due[.@s])
+				callsub S_Do, .@s, $@VacantMaps$[.@m];
+			.Busy[.@m] += .Gid[.@s] != 0;
+		}
+		.@n = getmapunits(BL_PC, $@VacantMaps$[.@m], .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			callsub S_Near, .@aids[.@i], .@now, .@m;
+	}
+	end;
+
+// S_Near <account ID>, <now>, <map's number>: what's around a player.
+S_Near:
+	.@aid = getarg(0);
+	if (isdead(.@aid))
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - .Reach, .@y - .Reach, .@x + .Reach, .@y + .Reach, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_TARGETID] == .@aid && inarray(.Does, .@mob[UMOB_MOBID]) >= 0 && inarray(.Gid, .@gids[.@i]) < 0)
+			.@can[.@cans++] = .@gids[.@i];
+	}
+	if (.@cans && getarg(1) >= getd(".Rest" + .@aid)) {
+		setd ".Rest" + .@aid, getarg(1) + .Every;
+		callsub S_Start, .@can[rand(.@cans)], .@x, .@y, getarg(1), getarg(2);
+	}
+	return;
+
+// S_Start <monster>, <x>, <y>, <now>, <map's number>: it shows what it's about to do to the player there.
+S_Start:
+	.@end = (getarg(4) + 1) * .Slots;
+	for (.@s = .@end - .Slots; .@s < .@end; .@s++) {
+		if (!.Gid[.@s])
+			break;
+	}
+	if (.@s == .@end)
+		return;
+	.@mark$ = "#vw" + .@s;
+	getunitdata getarg(0), .@mob;
+	.X[.@s] = .@mob[UMOB_X];
+	.Y[.@s] = .@mob[UMOB_Y];
+	switch (.@mob[UMOB_MOBID]) {
+	case 31916:
+		if (!.@mob[UMOB_FOLLOWERS])
+			return;
+		unittalk getarg(0), "Elevenses : (It puts the kettle on.)";
+		break;
+	case 31918:
+		.X[.@s] = getarg(1);
+		.Y[.@s] = getarg(2);
+		movenpc .@mark$, .X[.@s], .Y[.@s];
+		specialeffect EF_LOCKON, AREA, .@mark$;
+		break;
+	case 31919:
+		callfunc "F_BossHold", getarg(0);
+		movenpc .@mark$, .X[.@s], .Y[.@s];
+		specialeffect EF_LOCKON, AREA, .@mark$;
+		unittalk getarg(0), "Paperweight : (It lifts itself up. All of itself.)";
+		break;
+	case 31920:
+		unittalk getarg(0), "Paper Tiger : (It breathes in. It's terrifying. It's about as thick as a page.)";
+	}
+	.Gid[.@s] = getarg(0);
+	.Due[.@s] = getarg(3) + .Lead;
+	.Busy[getarg(4)]++;
+	return;
+
+// S_Do <slot>, <map>: it does it, unless it's dead by now.
+S_Do:
+	.@s = getarg(0);
+	.@gid = .Gid[.@s];
+	.Gid[.@s] = 0;
+	if (.Wet[.@s]) {
+		callsub S_Wet, .@s, getarg(1);
+		return;
+	}
+	if (!unitexists(.@gid))
+		return;
+	getunitdata .@gid, .@mob;
+	if (inarray(.Holds, .@mob[UMOB_MOBID]) >= 0)
+		setunitdata .@gid, UMOB_MODE, getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE);
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	switch (.@mob[UMOB_MOBID]) {
+	case 31916:
+		callsub S_Feed, .@gid, getarg(1), .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_CUT_OFF];
+		return;
+	case 31918:
+		specialeffect EF_BOTTOM_MANHOLE, AREA, "#vw" + .@s;
+		.@n = getareaunits(BL_PC, getarg(1), .X[.@s] - .Blot, .Y[.@s] - .Blot, .X[.@s] + .Blot, .Y[.@s] + .Blot,
+			.@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			callfunc "F_Struck", .@aids[.@i], .Blotted,
+				"An Inkcap's blot lands on you, and you can't see a thing. Step off the spot it marks!";
+			sc_start SC_BLIND, .BlindFor, 1, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@aids[.@i];
+		}
+		.Wet[.@s] = .WetFor;
+		callsub S_Wet, .@s, getarg(1);
+		return;
+	case 31919:
+		specialeffect EF_CRASHEARTH, AREA, "#vw" + .@s;
+		callfunc "F_Burst", getarg(1), .X[.@s], .Y[.@s], .Slam, .Slammed,
+			"A Paperweight comes down on you. When it lifts itself up, get away from it!";
+		return;
+	case 31920:
+		unittalk .@gid, "Paper Tiger : ROAR!";
+		.@n = getareaunits(BL_MOB, getarg(1), .@mob[UMOB_X] - .Roar, .@mob[UMOB_Y] - .Roar, .@mob[UMOB_X] + .Roar,
+			.@mob[UMOB_Y] + .Roar, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@near;
+			if (.@near[UMOB_GOD])
+				setunitdata .@gids[.@i], UMOB_GOD, 0;
+		}
+	}
+	return;
+
+// S_Feed <god>, <map>, <x>, <y>, <ring>: what believes in it eats, unless a line of ink is in the way.
+S_Feed:
+	.@n = getareaunits(BL_MOB, getarg(1), getarg(2) - .Table, getarg(3) - .Table, getarg(2) + .Table,
+		getarg(3) + .Table, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_GOD] != getarg(0) || .@mob[UMOB_CUT_OFF] != getarg(4))
+			continue;
+		unitheal .@gids[.@i], .@mob[UMOB_MAXHP] / 100 * .Fed;
+	}
+	return;
+
+// S_Wet <slot>, <map>: another second of an Inkcap's blot. Whoever walks through it has ink on their boots.
+S_Wet:
+	.@s = getarg(0);
+	.@n = getareaunits(BL_PC, getarg(1), .X[.@s] - 1, .Y[.@s] - 1, .X[.@s] + 1, .Y[.@s] + 1, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (Hp)
+			callfunc "F_InkStep";
+		detachrid;
+	}
+	if (!--.Wet[.@s])
+		return;
+	specialeffect EF_BOTTOM_MANHOLE, AREA, "#vw" + .@s;
+	.Gid[.@s] = 1;	// taken, by the ink
+	.Due[.@s] = gettimetick(2) + 1;
+	return;
+}
+
+//===== Position Vacant, and what comes of it ================
+a6_camp,23,99,5	script	Toggle#a6	4_F_FAIRYKID4,{
+	mes "[Toggle]";
+	switch (checkquest(90615)) {
+	case -1:
+		if (checkquest(90608) != 2 || BaseLevel < .Level) {
+			mes "Mind the edge. It's only paper. ^777777She's holding down one corner of it with her foot.^000000 " +
+				"Did you lose a button? You look like you've lost a button.";
+			mes "^777777(She has something to ask you from level " + .Level + ", once you've finished Slack " +
+				"Water.)^000000";
+			close;
+		}
+		callsub S_Meet;
+	case 1:
+		if (A6Vacant == 7)
+			callsub S_Shown;
+		mes "How's it going? I can't look. I've been looking.";
+		if (!(A6Vacant & 1))
+			mes "- ^0000FF" + $@VacantRing + " of them in one ring of ink^000000. Step in a puddle, and don't dawdle.";
+		if (!(A6Vacant & 2))
+			mes "- A small god beaten with ^0000FFnobody left beside it^000000.";
+		if (!(A6Vacant & 4))
+			mes "- And one with ^0000FFat least " + $@VacantCrowd + " still there^000000.";
+		close;
+	}
+	switch (checkquest(90616)) {
+	case -1:
+		callsub S_Form;
+	case 1:
+		if (A6Signed == 7)
+			callsub S_Signed;
+		mes "That's " + callfunc("F_BitCount", A6Signed) + " of 3. They won't tell you what they want, so ^0000FFask " +
+			"the ones who stand next to them^000000. What you've heard is in your quest log.";
+		mes "And the things they might want are lying all over that desk. I've put them on your map. ^0000FFYou can " +
+			"carry one at a time.^000000";
+		close;
+	}
+	switch (rand(3)) {
+	case 0:
+		mes "I looked down the ribbon again. There's a light on at the other end. ^777777She waves at it. She's been " +
+			"waving at it every day.^000000";
+		break;
+	case 1:
+		mes "Do you know how many buttons there are in the world? I do. It's awful. I know where every one of them " +
+			"is, and nobody asks.";
+		break;
+	default:
+		mes "See one that says ^0000FFDevout^000000? It means it. When its god falls, it gets up and does the job " +
+			"itself. So put that one down first, or draw a line around it.";
+	}
+	if (!F_Have(60814))
+		close;
+	mes "Is that a ^0000FFrosette^000000? A real one? For winning something? I'd give you ^0000FF" + .Stones + " " +
+		getitemname(60815) + "s^000000 for it. ^777777(You have " + F_Have(60814) + ".)^000000";
+	next;
+	if (select("Give Toggle a Rosette:Keep it") == 2)
+		close;
+	mes "[Toggle]";
+	if (!checkweight(60815, .Stones)) {
+		mes "You couldn't carry them. Put something down first. I'll find it again, if it's a button.";
+		close;
+	}
+	F_Take(60814, 1);
+	getitem 60815, .Stones;
+	mes "^777777She pins it on, and looks down at it, and pins it on a bit higher.^000000 I haven't won anything. I " +
+		"know that. It's just nice.";
+	close;
+
+S_Meet:
+	mes "You're not here about the job, are you? ^777777She looks at your weapon, and at your shoes.^000000 No. You'd " +
+		"have brought a chair.";
+	next;
+	mes "[Toggle]";
+	mes "Sorry. Toggle. Small god of ^0000FFlost buttons^000000. The ones that come off, and roll under something. " +
+		"I've got one follower.";
+	mes "^777777She looks at you. She goes on looking at you.^000000 You looked for one once. A shirt, left cuff. I " +
+		"was there. ^0000FFThat counts.^000000";
+	next;
+	select "What job?";
+	mes "[Toggle]";
+	mes "Under here's the Allfather's desk. Your friend with the pencil found the corner, and lifted it up. The " +
+		"Allfather put down his pen in the middle of a page, he went out, and ^0000FFhe never came back^000000. The " +
+		"page is still there. So's the pen.";
+	mes "And every small god there is has come to sit down and finish it. The god of the meal between meals. The god " +
+		"of doors left open. They've been waiting in line for six hundred years.";
+	next;
+	mes "[Toggle]";
+	mes "They've all got more followers than me. That matters, in there. ^0000FFWhoever follows a god stands in " +
+		"front of it, and patches it up^000000. With five of them around it you'd be hitting it until supper.";
+	mes "You can beat the followers first, and then it's nobody. Or you beat it with all of them looking on. " +
+		"^0000FFThat's worth more, and afterward they follow you^000000, for a bit. They're very easily impressed.";
+	next;
+	mes "[Toggle]";
+	mes "Or you spill something. There's ^0000FFink^000000 all over that desk. Step in it, run around whoever you " +
+		"like, and get back to where your line starts before your boots dry. ^0000FFWhat's inside the ring is on its " +
+		"own.^000000";
+	next;
+	mes "[Toggle]";
+	mes "I'm not asking you to believe in me. Well, I am. But show me something first. ^0000FFGet " +
+		$@VacantRing + " of them into one ring. Beat a small god that's got nobody left, and one that's still " +
+		"got " + $@VacantCrowd + ".^000000";
+	mes "^777777(" + callfunc("F_PowerLine", 235, 239) + ")^000000";
+	next;
+	if (select("I'll show you:Not now") == 2)
+		close;
+	setquest 90615;
+	A6Vacant = 0;
+	questinfo_refresh;
+	mes "[Toggle]";
+	mes "Under the corner, then. It's right there. And if you find a button, any button, it's mine.";
+	close;
+
+S_Shown:
+	mes "I watched from under the paper. You ran around them! In a circle! ^777777She runs in a small circle.^000000 " +
+		"I've had people pray to me for an hour, and get less done.";
+	next;
+	if (!callfunc("F_ChairReward", "Toggle", 60815))
+		close;
+	completequest 90615;
+	callfunc "F_AreaLegacy", "#VacancyLegacy", 1, 300, "Position Vacant";
+	questinfo_refresh;
+	mes "[Toggle]";
+	mes "All right. ^777777She breathes in.^000000 ^0000FFI'm going to apply.^000000 Don't laugh. Go on, laugh, and " +
+		"then come back.";
+	close;
+
+S_Form:
+	mes "There's a form. ^777777She's folded it up very small.^000000 If you want to stand for the pen, you need " +
+		"^0000FFthree gods to sign for you^000000. And everybody who could is standing for it too.";
+	next;
+	mes "[Toggle]";
+	mes "I asked. ^0000FFNodd, Ajar and Tally^000000, in the camp in front of the page. \"We want for nothing,\" " +
+		"they said, and then they looked at my pockets. They want something. Everybody does. They're just too proud " +
+		"to say it to somebody with one follower.";
+	mes "But ^0000FFtheir followers know^000000. Nobody ever tells a follower to keep quiet. I'd never tell you to.";
+	mes "^777777(" + callfunc("F_PowerLine", 235, 239) + ")^000000";
+	next;
+	if (select("I'll get you three:Not now") == 2)
+		close;
+	setquest 90616;
+	A6Signed = A6Carried = 0;
+	questinfo_refresh;
+	mes "[Toggle]";
+	mes "There are seven things lying around on that desk that somebody might want. I'm good at that, it's all I do. " +
+		"I've put them on your map. ^0000FFThey're big, so you can only carry one.^000000 If it's the wrong one, " +
+		"they'll tell you. They'll enjoy it.";
+	close;
+
+S_Signed:
+	mes "Three! You've got three! ^777777She unfolds the form, all the way, and counts them with her finger.^000000 " +
+		"One goes off the edge. One's got a lock drawn on it. And... four? ^0000FFTally signed it twice.^000000";
+	next;
+	if (!callfunc("F_ChairReward", "Toggle", 60815))
+		close;
+	completequest 90616;
+	callfunc "F_AreaLegacy", "#VacancyLegacy", 2, 300, "Who Gets the Pen";
+	for (.@k = 0; .@k < 6; .@k++)
+		callfunc "F_ClueNotes", 97089 + .@k, false;
+	callfunc "F_SelvageGrows";
+	questinfo_refresh;
+	mes "[Toggle]";
+	mes "So I'm a candidate. ^777777She says it again, without any sound.^000000 The form has to go to the " +
+		"^0000FFRegistrar^000000 now, in Folio, down on the shelves. You go over the west side of the desk, on the " +
+		"ribbon.";
+	next;
+	mes "[Toggle]";
+	mes "Only there's a rope across it, and a sign. \"Back in five minutes.\" ^0000FFThe sign's got dust on " +
+		"it.^000000 I'll keep an eye on it. I don't mind waiting. I'm on a list now!";
+	close;
+
+OnInit:
+	.Level = 230;
+	.Stones = 3;
+	$@VacantRing = 3;
+	$@VacantCrowd = 3;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90608) == 2 && checkquest(90615) == -1 && BaseLevel >= " + .Level;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90615) == 1 && A6Vacant == 7";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90615) == 2 && checkquest(90616) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90616) == 1 && A6Signed == 7";
+	end;
+}
+
+// What the story brings to the corner (F_SelvageGrows, loose_roots.txt, by #VacancyLegacy)
+a6_camp,30,89,4	script	Form#gr	4_EP18_PAPERS,{
+	mes "^777777\"APPLICATION FOR THE POST OF ALLFATHER. Name: Toggle. Followers: 1. Previous experience: finds " +
+		"things. Signed for by...\" Somebody has put a frame around it, and a candle in front of that.^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}

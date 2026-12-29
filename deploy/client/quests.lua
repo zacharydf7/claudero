@@ -2512,6 +2512,20 @@ QuestInfoList[90614] = {
 	},
 	Summary = "The Last Second"
 }
+QuestInfoList[90615] = {
+	Title = "Position Vacant",
+	Description = {
+		"Under the corner of paper in the west of Selvage is the Allfather's desk, where hundreds of small gods want his job. Toggle, small god of lost buttons, wants to see how you do. Step in one of the puddles of ink and run a ring around 3 creatures, back to where your line starts. Beat a small god that has nobody left beside it, and one that still has at least 3 followers there. Your party's kills count too. Then go back to Toggle."
+	},
+	Summary = "The Long Desk"
+}
+QuestInfoList[90616] = {
+	Title = "Who Gets the Pen: Three Signatures",
+	Description = {
+		"To stand for the pen, Toggle needs three gods to sign for her: Nodd, Ajar and Tally, in the camp in front of the blank page. They won't say what they want for it, but their followers do, and what they've told you is in your quest log. Seven things lie around the desk, all marked on your map. You can carry one at a time. A god tells you if it's the wrong one, and you keep it. When all three have signed, go back to Toggle in Selvage."
+	},
+	Summary = "The Long Desk"
+}
 QuestInfoList[99001] = {
 	Title = "Something in Here",
 	Description = {
@@ -2588,6 +2602,13 @@ QuestInfoList[99012] = {
 		"Drillmaster Goll, in the west of Selvage, has kept the Einherjar's practice hall ready since the last battle was put off. Everything in there weighs what you weigh, whatever you're wearing. Have her let you in, stand on the scales, and win one trial. Then tell Goll."
 	},
 	Summary = "The Proving Hall"
+}
+QuestInfoList[99013] = {
+	Title = "The Last Biscuit",
+	Description = {
+		"Manners, in the camp in front of the blank page, wants somebody to eat the last piece of biscuit. It's next to the big cup in the northwest, right where the bite is. Take it to the two at the game board in the northeast, on foot. Everything that sees it comes along, and whatever gets next to you has a bite. It won't hurt you unless you hurt it first. If it's gone, there's another piece where you found it."
+	},
+	Summary = "The Long Desk"
 }
 QuestInfoList[99005] = {
 	Title = "Wanted: Elites",
@@ -3211,6 +3232,13 @@ QuestInfoList[96075] = {
 	},
 	Summary = "The Standstill"
 }
+QuestInfoList[96076] = {
+	Title = "Hat: Teacup Hat",
+	Description = {
+		"The Hatter in Selvage will make you a Teacup Hat for 60 Biscuit Crumb, 60 Dried Ink, 5 Rosette and 850,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Vacancy"
+}
 QuestInfoList[96074] = {
 	Title = "Hat: Cake Hat",
 	Description = {
@@ -3495,6 +3523,48 @@ QuestInfoList[97088] = {
 		"He didn't wreck the clock. He put his pencil in it, the way you'd put a finger in a book."
 	},
 	Summary = "The Last Second"
+}
+QuestInfoList[97089] = {
+	Title = "Three Signatures: Nodd's Candle",
+	Description = {
+		"A follower who can't stop yawning: Nodd hasn't slept since he got here, and falling asleep is all he does. He sits down, his head goes, and then there's that candle."
+	},
+	Summary = "The Long Desk"
+}
+QuestInfoList[97090] = {
+	Title = "Three Signatures: Nodd's Shade",
+	Description = {
+		"A follower with sore arms: they stand on one side of Nodd till noon and on the other after that, to keep the light off his face."
+	},
+	Summary = "The Long Desk"
+}
+QuestInfoList[97091] = {
+	Title = "Three Signatures: Ajar's Visitors",
+	Description = {
+		"A follower in a scarf: in all his life, Ajar has never been alone in a room."
+	},
+	Summary = "The Long Desk"
+}
+QuestInfoList[97092] = {
+	Title = "Three Signatures: Ajar's Evening",
+	Description = {
+		"A follower with a latch: they found Ajar holding a door shut one night, with both hands. It wouldn't stay, he said."
+	},
+	Summary = "The Long Desk"
+}
+QuestInfoList[97093] = {
+	Title = "Three Signatures: Tally's Sewing",
+	Description = {
+		"A follower with one glove: Tally has something shiny on her left thumb. When she sewed, she pricked the right one, and she looked at it for the rest of the day."
+	},
+	Summary = "The Long Desk"
+}
+QuestInfoList[97094] = {
+	Title = "Three Signatures: Tally's Question",
+	Description = {
+		"A follower with one boot: Tally asks if they've seen the other one. The other what? She puts her hand behind her back."
+	},
+	Summary = "The Long Desk"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

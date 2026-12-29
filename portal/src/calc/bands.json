@@ -12,6 +12,7 @@
     { "key": "skyfall", "name": "Skyfall", "minLevel": 160, "maxLevel": 185, "classes": "third", "entry": 31604, "reference": 31617, "boss": 31634 },
     { "key": "forge", "name": "The Forge's Heart", "minLevel": 185, "maxLevel": 200, "classes": "third", "entry": 31640, "reference": 31641, "boss": 31646 },
     { "key": "unmade", "name": "The Unmade", "minLevel": 200, "maxLevel": 215, "classes": "fourth", "entry": 31759, "reference": 31770, "boss": 31774 },
-    { "key": "standstill", "name": "The Standstill", "minLevel": 215, "maxLevel": 235, "classes": "fourth", "entry": 31866, "reference": 31894, "boss": 31902 }
+    { "key": "standstill", "name": "The Standstill", "minLevel": 215, "maxLevel": 235, "classes": "fourth", "entry": 31866, "reference": 31894, "boss": 31902 },
+    { "key": "vacancy", "name": "The Vacancy", "minLevel": 235, "maxLevel": 255, "classes": "fourth", "entry": 31917, "reference": 31917, "boss": 31921 }
   ]
 }

@@ -16,12 +16,12 @@ a1_ember03), the Glassfall (a2_glass01, a2_glass02 and a2_sealed), the Tidefall 
 Soulfall (a4_soul01 to a4_crypt02), Skyfall (a5_isles, a5_coil, a5_rime, a5_vault01 and a5_vault02), the Forge's Heart
 (a5_works, a5_beds and a5_heart), the Unmade (a6_roots, a6_vale1, a6_vale2, a6_ground, a6_draft and a6_gnawed), the
 World Root (root_wood, root_sand, root_sea, root_still and root_end), the Standstill (a6_sea, a6_tarry, a6_splash,
-a6_back and a6_last), the Proving Hall (a6_prove), the Long Game (ws_board) and the acts' instances (a1_deep to a5_deep)
-are maps of our own, built from official tiles and models. Their textures and changed models are in the hubs, market,
-manor, fields, act1dun, act2 to act5dun, ember, glass, tide, soul, sky, forge, unmade, root, still and deep folders of
-texture/ and model/. All but the manor take only their music, unless they have a track, and their sky, unless SKIES
-gives them another, from the map they're listed as a copy of. The minimaps of the official 1@gl_prq, 1@spa2 and 1@thts
-to 8@thts, which the client has none for, are drawn from their grounds' textures.
+a6_back and a6_last), the Vacancy (a6_desk), the Proving Hall (a6_prove), the Long Game (ws_board) and the acts'
+instances (a1_deep to a5_deep) are maps of our own, built from official tiles and models. Their textures and changed
+models are in the hubs, market, manor, fields, act1dun, act2 to act5dun, ember, glass, tide, soul, sky, forge, unmade,
+root, still, vacant and deep folders of texture/ and model/. All but the manor take only their music, unless they have a
+track, and their sky, unless SKIES gives them another, from the map they're listed as a copy of. The minimaps of the
+official 1@gl_prq, 1@spa2 and 1@thts to 8@thts, which the client has none for, are drawn from their grounds' textures.
 """
 import struct
 import zlib
@@ -481,9 +481,15 @@ CLONES += rift_clones(9)[3:]
 # The World Root's fourth ground (#308), last for the same reason.
 CLONES += [("root_still", "jor_root1", "The World Root: Under the Standstill", 156)]
 
+# The Vacancy (#312), last for the same reason. The music stands in for tracks of their own.
+CLONES += [
+    ("a6_desk", "bif_fild01", "The Long Desk", None),
+]
+
 # Our own maps in open sky whose original has none, or one that doesn't suit them: the official map each takes its sky
-# from.
-SKIES = dict.fromkeys(("a5_fild01", "a5_fild02", "a5_tem01", "a5_tem02", "a5_tem03"), "yuno") | {"a5_vault02": "gonryun"}
+# from, or none for the dark.
+SKIES = dict.fromkeys(("a5_fild01", "a5_fild02", "a5_tem01", "a5_tem02", "a5_tem03"), "yuno") | {
+    "a5_vault02": "gonryun", "a6_desk": ""}
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"

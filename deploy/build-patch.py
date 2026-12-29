@@ -53,11 +53,11 @@ ARCHIVES = {
         r"data/((texture/유저인터페이스/map/)?(market|a1_ember\d+|a2_(glass\d+|sealed)|a3_(tide\d+|shrine)"
         r"|a4_(soul|crypt)\d+|a5_(isles|coil|rime|vault\d+|works|beds|heart)|a6_(roots|vale\d|ground|draft|gnawed)|root_(wood|sand|sea|still|end))\.(gat|gnd|rsw|bmp)"
         r"|(texture|model)/(market|ember|glass|tide|soul|sky|forge|unmade|root)/.+)"),
-    # The Standstill, and Selvage, which has its harbor. Every other minimap is here too, to keep patch.grf under its
-    # size limit: this is the smallest archive.
+    # The Standstill, the Vacancy, and Selvage, which leads to both. Every other minimap is here too, to keep patch.grf
+    # under its size limit: this is the smallest archive.
     "still.grf": re.compile(
-        r"data/(a6_(camp|sea|tarry|splash|back|last|street|wind)\.(gat|gnd|rsw)|texture/유저인터페이스/map/.+\.bmp"
-        r"|(texture|model)/still/.+)"),
+        r"data/(a6_(camp|sea|tarry|splash|back|last|street|wind|desk)\.(gat|gnd|rsw)|texture/유저인터페이스/map/.+\.bmp"
+        r"|(texture|model)/(still|vacant)/.+)"),
 }
 GENERATED = {"patch.grf", *ARCHIVES, "iro.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml",
              EXTERNAL_SETTINGS.lower()}

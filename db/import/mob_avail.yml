@@ -1791,3 +1791,16 @@ Body:
     Sprite: S_DUMMY_100_GROUND
   - Mob: A6_STRAW_TARGET
     Sprite: S_DUMMY_100_GROUND
+  # The Long Desk (#312). The Paper Tiger's stands in until its own is done.
+  - Mob: A6_ELEVENSES
+    Sprite: DR_BIG_EGGRING
+  - Mob: A6_BLOTTER
+    Sprite: EP16_2_BROKEN_GUN
+  - Mob: A6_INKCAP
+    Sprite: DR_SPORE
+  - Mob: A6_PAPERWEIGHT
+    Sprite: MONEMUS
+  - Mob: A6_PAPER_TIGER
+    Sprite: MD_MIGUEL
+  - Mob: A6_FRONT_RUNNER
+    Sprite: E1_FELOCK

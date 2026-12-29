@@ -81,3 +81,11 @@ Body:
     Stats: 80
     Range: 175
     Bonus: 45
+  - Step: 9
+    Name: Vacancy
+    Level: 235
+    Stone: 60815
+    Stones: 6
+    Stats: 90
+    Range: 200
+    Bonus: 50

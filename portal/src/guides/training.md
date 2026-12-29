@@ -27,7 +27,7 @@ The dummy counts everybody's hits, your party's and your summons' too. To compar
 
 **Change the dummy** sets its:
 
-- **Level**, from 1 to 250. HP, DEF, MDEF and FLEE match a typical monster of that level
+- **Level**, from 1 to 500. HP, DEF, MDEF and FLEE match a typical monster of that level
 - **Element** and element level
 - **Race** and **size**
 - **Normal or boss**, for cards and skills that care

@@ -188,6 +188,12 @@
     <ClInclude Include="age.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="followed.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ink.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="goback.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -335,6 +341,12 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="age.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="followed.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ink.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="goback.cpp">

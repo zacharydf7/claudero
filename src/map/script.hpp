@@ -163,6 +163,7 @@ struct Script_Config {
 	const char *kill_pc_event_name;
 	const char *kill_mob_event_name;
 	const char *slide_mob_event_name;
+	const char *ink_ring_event_name;
 	const char *login_event_name;
 	const char *logout_event_name;
 	const char *loadmap_event_name;
@@ -526,6 +527,10 @@ enum unitdata_mobtypes {
 	UMOB_HITSTAKEN,
 	UMOB_TOPTAKEN,
 	UMOB_PLAYERHITS,
+	UMOB_FOLLOWERS,
+	UMOB_GOD,
+	UMOB_TRAILS,
+	UMOB_CUT_OFF,
 	UMOB_HITSDEALT,
 	UMOB_TOPDEALT,
 	UMOB_TOUCH,

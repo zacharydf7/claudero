@@ -2222,7 +2222,7 @@ OnInit:
 	.Item[5424] = 5;
 	.Item[5425] = 5;
 	.Item[5426] = 8;
-	.Item[5427] = 10;
+	.Item[5427] = 61;
 	.Item[5428] = 14;
 	.Item[5429] = 9;
 	.Item[5430] = 34;
@@ -6768,6 +6768,7 @@ OnInit:
 	.Item[61766] = 804;
 	.Item[61767] = 795;
 	.Item[61768] = 642;
+	.Item[61769] = 823;
 	.Item[62001] = 71;
 	.Item[62002] = 80;
 	.Item[62003] = 75;
@@ -10824,6 +10825,7 @@ OnInit:
 	.Scale[61766] = 706;
 	.Scale[61767] = 709;
 	.Scale[61768] = 642;
+	.Scale[61769] = 737;
 	.Scale[62001] = 5;
 	.Scale[62002] = 4;
 	.Scale[62003] = 2;
@@ -13055,6 +13057,12 @@ OnInit:
 	.Card[63448] = 50;
 	.Card[63449] = 88;
 	.Card[63450] = 44;
+	.Card[63451] = 58;
+	.Card[63452] = 54;
+	.Card[63453] = 61;
+	.Card[63454] = 52;
+	.Card[63455] = 24;
+	.Card[63456] = 97;
 	.Card[63786] = 58;
 	.Card[63787] = 57;
 	.Card[63788] = 35;
@@ -13696,6 +13704,12 @@ OnInit:
 	.Card[73448] = 66;
 	.Card[73449] = 100;
 	.Card[73450] = 48;
+	.Card[73451] = 66;
+	.Card[73452] = 59;
+	.Card[73453] = 69;
+	.Card[73454] = 54;
+	.Card[73455] = 31;
+	.Card[73456] = 116;
 	.Card[73786] = 71;
 	.Card[73787] = 68;
 	.Card[73788] = 42;
@@ -14887,6 +14901,11 @@ OnInit:
 	.Card[83446] = 83;
 	.Card[83447] = 95;
 	.Card[83448] = 82;
+	.Card[83451] = 80;
+	.Card[83452] = 66;
+	.Card[83453] = 77;
+	.Card[83454] = 56;
+	.Card[83455] = 45;
 	.Card[83786] = 84;
 	.Card[83787] = 80;
 	.Card[83788] = 49;
@@ -19785,7 +19804,7 @@ OnInit:
 
 OnPower:
 	.@total = callfunc("F_Power", 1);
-	.@lv = min(BaseLevel, 250);
+	.@lv = BaseLevel;
 	dispbottom "Power: " + .@total + ", a match for areas of about that power. It's the average of your attack ("
 		+ @power_attack + ") and defense (" + @power_defense + ").";
 	dispbottom "Against a typical level " + .@lv + " monster you deal about " + @power_dps + " damage a second and can "
@@ -19828,7 +19847,7 @@ S_Skill:
 // gear score.
 function	script	F_Power	{
 	getpermanentstats;
-	.@lv = min(BaseLevel, 250);
+	.@lv = BaseLevel;
 	// Physical: a swing's ATK, cut by the monster's DEF, when it lands, or 1.4 times as much on a critical, which
 	// always lands, times attacks a second. Crit and perfect dodge are in tenths.
 	.@crit = min(@perm_cri / 10, 100);
@@ -19879,7 +19898,7 @@ function	script	F_Power	{
 // PowerNextDef, with the skill attack came from (empty for plain swings) in PowerNextSkill$, until it's checked
 // against players' characters.
 function	script	F_PowerNext	{
-	.@lv = min(BaseLevel, 250);
+	.@lv = BaseLevel;
 	.@best = getarg(0);
 	.@land = cap_value(@perm_hit - $@RefFlee[.@lv], 5, 100) * callfunc("F_DefLeft", $@RefDef[.@lv]);
 	.@mdef = (1000 + $@RefMdef[.@lv]) * 100 / (1000 + 10 * $@RefMdef[.@lv]);
@@ -19932,7 +19951,7 @@ function	script	F_PowerNext	{
 	.@taken = (getvariableofnpc(.Share[0], "Power") * .@melee + getvariableofnpc(.Share[1], "Power") * .@ranged)
 		* .@landed / 100000 + getvariableofnpc(.Share[2], "Power") * max(.@spell, 1);
 	.@takes = @perm_maxhp * .@mobatk * 100 / max(.@taken, 1) * getvariableofnpc(.SustainBoost, "Power") / 10;
-	.@top = 20 * (getarraysize($@PowerCurve) - 1);
+	.@top = 20 * $@PowerLast;
 	PowerNextAtk = min(callfunc("F_PowerOnCurve", .@best * $@RefSplit[.@lv] / 100), .@top);
 	PowerNextDef = min(callfunc("F_PowerOnCurve", .@takes * 100 / $@RefSplit[.@lv]), .@top);
 	PowerNext = (PowerNextAtk + PowerNextDef) / 2;
@@ -19953,9 +19972,9 @@ function	script	F_DefLeft	{
 function	script	F_PowerOnCurve	{
 	.@raw = getarg(0);
 	.@lo = 1;
-	.@hi = 250;
-	if ($@PowerCurve[250] <= .@raw)
-		.@lo = 249;
+	.@hi = $@PowerLast;
+	if ($@PowerCurve[.@hi] <= .@raw)
+		.@lo = .@hi - 1;
 	while (.@hi - .@lo > 1) {
 		.@mid = (.@lo + .@hi) / 2;
 		if ($@PowerCurve[.@mid] <= .@raw)

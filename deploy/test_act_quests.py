@@ -28,8 +28,9 @@ class ActQuestTests(unittest.TestCase):
 
     def test_quest_variables_should_belong_to_one_script_when_given_custom_scripts(self):
         # A1Pilgrim, A4Open, A3Buyer and A3Done carry a character from one script's part of a quest to the other's, and
-        # A2Vex counts what Vex Calloway owes a character all over Act 2.
-        shared = {'A1Pilgrim', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex'}
+        # A2Vex counts what Vex Calloway owes a character all over Act 2. A6Signed and A6Carried go with Toggle's form,
+        # which she hands out in Selvage, to the gods and things on the Long Desk.
+        shared = {'A1Pilgrim', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A6Signed', 'A6Carried'}
         scripts = {}
         for path in (ROOT / 'npc/custom').glob('*.txt'):
             code = re.sub(r'//.*', '', path.read_text(encoding='utf-8'))

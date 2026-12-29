@@ -1537,6 +1537,14 @@ Body:
       bonus bAtkRate,3;
       bonus bMatkRate,3;
       bonus bDelayrate,-2;
+  - Id: 5427
+    Name: Teacup Hat
+    Slots: 1
+    EquipLevelMin: 235
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus bMaxSPrate,6;
+      autobonus "{ bonus bAtkRate,10; bonus bMatkRate,10; }",30,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEALSP; }";
   - Id: 18645
     EquipLevelMin: 215
     Script: |
@@ -3556,6 +3564,52 @@ Body:
       Costume_Head_Mid: true
     ArmorLevel: 1
     View: 2301
+  # The Long Desk (npc/custom/long_desk.txt, #312)
+  - Id: 60812
+    AegisName: Biscuit_Crumb
+    Name: Biscuit Crumb
+    Type: Etc
+    Buy: 3500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60813
+    AegisName: Dried_Ink
+    Name: Dried Ink
+    Type: Etc
+    Buy: 3500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60814
+    AegisName: Rosette
+    Name: Rosette
+    Type: Etc
+    Buy: 10500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  # The Vacancy's gear step (db/gear_steps.yml)
+  - Id: 60815
+    AegisName: Vacancy_Tempering_Stone
+    Name: Vacancy Tempering Stone
+    Type: Etc
+    Buy: 1500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Trade:
+      NoSell: true
+  - Id: 60816
+    AegisName: C_Teacup_Hat
+    Name: Costume Teacup Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 428
   # The Standing Sea (npc/custom/standing_sea.txt, #308)
   - Id: 60778
     AegisName: Still_Water
@@ -11681,6 +11735,91 @@ Body:
     Script: |
       bonus2 bSubClass,Class_All,4+getrefine()/4;
       bonus bMaxHPrate,6;
+  # The Long Desk's cards (mob_db.yml, long_desk.txt)
+  - Id: 63451
+    AegisName: Elevenses_Card
+    Name: Elevenses Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bMaxSPrate,8;
+      bonus bHealPower2,10;
+  - Id: 63452
+    AegisName: Blotter_Card
+    Name: Blotter Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLongAtkDef,8;
+      bonus2 bSubEle,Ele_Neutral,6;
+      bonus bMRes,20;
+  - Id: 63453
+    AegisName: Inkcap_Card
+    Name: Inkcap Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMatk,40;
+      bonus bVariableCastrate,-7;
+  - Id: 63454
+    AegisName: Paperweight_Card
+    Name: Paperweight Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bNoKnockback;
+      bonus bRes,30;
+      bonus2 bSubSize,Size_Large,8;
+  - Id: 63455
+    AegisName: Paper_Tiger_Card
+    Name: Paper Tiger Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddClass,Class_All,8;
+      bonus2 bMagicAddClass,Class_All,8;
+      bonus bMaxHPrate,-8;
+  - Id: 63456
+    AegisName: Front_Runner_Card
+    Name: Front-Runner Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus bSpeedAddRate,15;
+      bonus2 bAddClass,Class_Boss,6;
+      bonus2 bMagicAddClass,Class_Boss,6;
   # The Other End's card (mob_db.yml, world_root.txt).
   - Id: 63421
     AegisName: The_Other_End_Card
@@ -38582,6 +38721,24 @@ Body:
       bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
       bonus bGoBack,20 + 10 * (getrefine() >= 15);
       bonus bAllStats,5; // Tier bonus
+  - Id: 61769
+    AegisName: Platform_Shoes
+    Name: Platform Shoes
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 54
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
+      bonus bCrowdRate,3 + (getrefine() >= 15);
+      bonus bMaxHP,3300; bonus bSpeedRate,10;
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -90706,6 +90863,46 @@ Body:
       bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
       bonus bGoBack,20 + 10 * (getrefine() >= 15);
       bonus bAllStats,5; // Tier bonus
+  - Id: 687691
+    AegisName: Platform_Shoes_S1
+    Original: Platform_Shoes
+    Name: Platform Shoes
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 54
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
+      bonus bCrowdRate,3 + (getrefine() >= 15);
+      bonus bMaxHP,3300; bonus bSpeedRate,10;
+  - Id: 687692
+    AegisName: Platform_Shoes_S2
+    Original: Platform_Shoes
+    Name: Platform Shoes
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 54
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
+      bonus bCrowdRate,3 + (getrefine() >= 15);
+      bonus bMaxHP,3300; bonus bSpeedRate,10;
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -117407,6 +117604,102 @@ Body:
     Script: |
       bonus2 bSubClass,Class_All,5+getrefine()/4;
       bonus bMaxHPrate,7;
+  - Id: 73451
+    AegisName: Foil_Elevenses_Card
+    Name: Foil Elevenses Card
+    Original: Elevenses_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus bMaxSPrate,9;
+      bonus bHealPower2,12;
+  - Id: 73452
+    AegisName: Foil_Blotter_Card
+    Name: Foil Blotter Card
+    Original: Blotter_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLongAtkDef,9;
+      bonus2 bSubEle,Ele_Neutral,7;
+      bonus bMRes,20;
+  - Id: 73453
+    AegisName: Foil_Inkcap_Card
+    Name: Foil Inkcap Card
+    Original: Inkcap_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMatk,48;
+      bonus bVariableCastrate,-7;
+  - Id: 73454
+    AegisName: Foil_Paperweight_Card
+    Name: Foil Paperweight Card
+    Original: Paperweight_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bNoKnockback;
+      bonus bRes,30;
+      bonus2 bSubSize,Size_Large,9;
+  - Id: 73455
+    AegisName: Foil_Paper_Tiger_Card
+    Name: Foil Paper Tiger Card
+    Original: Paper_Tiger_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bAddClass,Class_All,9;
+      bonus2 bMagicAddClass,Class_All,9;
+      bonus bMaxHPrate,-8;
+  - Id: 73456
+    AegisName: Foil_Front_Runner_Card
+    Name: Foil Front-Runner Card
+    Original: Front_Runner_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus bSpeedAddRate,18;
+      bonus2 bAddClass,Class_Boss,7;
+      bonus2 bMagicAddClass,Class_Boss,7;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -133764,6 +134057,85 @@ Body:
       bonus2 bMagicAddRace,RC_Formless,14;
       bonus bAtkRate,4;
       bonus bMatkRate,4;
+  - Id: 83451
+    AegisName: Elite_Elevenses_Card
+    Name: Elite Elevenses Card
+    Original: Elevenses_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus bMaxSPrate,11;
+      bonus bHealPower2,14;
+  - Id: 83452
+    AegisName: Elite_Blotter_Card
+    Name: Elite Blotter Card
+    Original: Blotter_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLongAtkDef,11;
+      bonus2 bSubEle,Ele_Neutral,8;
+      bonus bMRes,20;
+  - Id: 83453
+    AegisName: Elite_Inkcap_Card
+    Name: Elite Inkcap Card
+    Original: Inkcap_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatk,56;
+      bonus bVariableCastrate,-7;
+  - Id: 83454
+    AegisName: Elite_Paperweight_Card
+    Name: Elite Paperweight Card
+    Original: Paperweight_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bNoKnockback;
+      bonus bRes,30;
+      bonus2 bSubSize,Size_Large,11;
+  - Id: 83455
+    AegisName: Elite_Paper_Tiger_Card
+    Name: Elite Paper Tiger Card
+    Original: Paper_Tiger_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddClass,Class_All,11;
+      bonus2 bMagicAddClass,Class_All,11;
+      bonus bMaxHPrate,-8;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -137770,6 +138142,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 80;
+  - Id: 62131
+    AegisName: Album_TheLongDesk
+    Name: The Long Desk Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 81;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).
@@ -189059,6 +189441,25 @@ Body:
       bonus bVariableCastrate,-5;
       autobonus "{ bonus bAspdRate,15; bonus bDelayrate,-12; }",30,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HASTEUP; }";
     Weight: 300
+  - Id: 859422
+    AegisName: Royal_Milk_Tea_Hat_S2
+    Original: Royal_Milk_Tea_Hat
+    Name: Teacup Hat
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Defense: 3
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 428
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus bMaxSPrate,6;
+      autobonus "{ bonus bAtkRate,10; bonus bMatkRate,10; }",30,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEALSP; }";
+    EquipLevelMin: 235
   # End of socketed gear.
 
 

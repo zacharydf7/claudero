@@ -26,6 +26,7 @@
 #include "goback.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
+#include "ink.hpp"
 #include "intif.hpp"
 #include "map.hpp"
 #include "mercenary.hpp"
@@ -690,6 +691,7 @@ static TIMER_FUNC(unit_walktoxy_timer)
 			} else
 				sd->areanpc.clear();
 			pc_cell_basilica(sd);
+			ink_step(*sd);
 			break;
 		case BL_MOB:
 			//Movement was successful, reset walktoxy_fail_count
@@ -3311,7 +3313,7 @@ static int32 unit_attack_timer_sub(block_list* src, int32 tid, t_tick tick)
 			if (status_has_mode(sstatus,MD_ASSIST) && DIFF_TICK(tick, md->last_linktime) >= MIN_MOBLINKTIME) { 
 				// Link monsters nearby [Skotlex]
 				md->last_linktime = tick;
-				map_foreachinshootrange(mob_linksearch, src, battle_config.assist_range, BL_MOB, md->mob_id, target->id, tick);
+				map_foreachinshootrange(mob_linksearch, src, battle_config.assist_range, BL_MOB, md->mob_id, target->id, tick, src);
 			}
 		}
 
@@ -4079,6 +4081,7 @@ int32 unit_free(block_list *bl, clr_type clrtype)
 			mob_data *md = (mob_data*)bl;
 
 			mob_free_dynamic_viewdata( md );
+			followed_free(*md);
 
 			if( md->spawn_timer != INVALID_TIMER ) {
 				delete_timer(md->spawn_timer,mob_delayspawn);

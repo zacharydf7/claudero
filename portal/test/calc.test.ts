@@ -14,7 +14,7 @@ import { capsYaml } from "../src/calc/capsFile.ts";
 import { buildCheck, characterBand, characterBuild } from "../src/calc/check.ts";
 import { slotOf } from "../src/calc/character.ts";
 import { Game } from "../src/calc/game.ts";
-import { marksIncome } from "../src/calc/marks.ts";
+import { marksIncome, savedMarks } from "../src/calc/marks.ts";
 import { SKILLS } from "../src/calc/skills.ts";
 import { LAYERS, layerValues } from "../src/calc/layers.ts";
 import { runScript, type BonusCall, type ScriptContext } from "../src/calc/script.ts";
@@ -1257,22 +1257,30 @@ test("materialRows_ShouldKeepEachSupplyWithinTheRule_WhenGivenTheSavedBenchmarks
 
 test("refineTimes_ShouldReachPlus15InAboutTenHoursAndPlus20InAboutThirtyMore_WhenGivenTheSavedBenchmarks", () => {
   const times = refineTimes(game, materialRows(game, readJson("./benchmarks.json")));
-  assert.equal(times.length, 16);
+  assert.equal(times.length, 18);
   for (const { band, to, median } of times) {
     const goal = to === 15 ? 10 : 30;
     assert.ok(median >= goal * 0.8 && median <= goal * 1.2, `${band} to +${to}: ${median} hours`);
   }
 });
 
+test("savedMarks_ShouldHaveEveryBand_WhenThePaceReportIsUpToDate", () => {
+  assert.deepEqual(savedMarks().map(({ band }) => band), BANDS.map(({ key }) => key));
+});
+
 test("marksIncome_ShouldBeASteadyStreamThatMakesPurchasesAChoice_WhenGivenTheSavedBenchmarks", () => {
   const rows = marksIncome(game, readJson("./benchmarks.json"));
   assert.equal(rows.length, BANDS.length);
+  const vacancy = readFileSync(new URL("../../npc/custom/vacancy.txt", import.meta.url), "utf8");
+  const vacantMaps = vacancy.match(/setarray \$@VacantMaps\$, (.*);/)![1].split(",").length;
   for (const { band, perHour, chase, wantsOverIncome } of rows) {
     // A 20-Mark Battle Manual takes about an hour, give or take a fifth. Skyfall is at the top, with the most cards to
     // find of the third-class bands: a band past it needs lower pay, not a higher limit.
     assert.ok(perHour >= 15 && perHour <= 24, `${band}: ${perHour} Marks an hour`);
-    // About 40 hours, but less in the first acts, which have the lowest prices.
-    assert.ok(chase.hours <= 40 * 1.1, `${band}: ${chase.hours} hours to its dearest unique`);
+    // About 40 hours, but less in the first acts, which have the lowest prices. The Vacancy has fewer cards to find
+    // while the first of its maps is its only one (#312).
+    const firstMapOnly = band === "vacancy" && vacantMaps === 1;
+    assert.ok(chase.hours <= (firstMapOnly ? 50 : 40 * 1.1), `${band}: ${chase.hours} hours to its dearest unique`);
     assert.ok(wantsOverIncome >= 2, `${band}: ${wantsOverIncome} times its income`);
   }
 });

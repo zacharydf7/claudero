@@ -1016,6 +1016,11 @@ This special label triggers for the player who sent a monster with Footing (doc/
 the monster's GID, '@SlideCells' how many cells it slid, and '@SlideInto' what stopped it: 0 for nothing, -1 for a wall,
 or another monster's GID. It runs even while the player has a dialog open, so it must not pause.
 
+OnPCInkRingEvent:
+
+This special label triggers for the player whose line of ink ('inkboots') has closed a ring. '@InkCaught' is how many
+monsters are inside. It runs even while the player has a dialog open, so it must not pause.
+
 OnPCLoadMapEvent:
 
 This special label triggers when a player steps in a map marked with the
@@ -8890,6 +8895,15 @@ Puts the attached player, or another one, back where they were that many seconds
 
 ---------------------------------------
 
+*inkboots(<wet>,<cut off>{,<account id>})
+
+Puts ink on the attached player's boots, or on another one's, for <wet> milliseconds. They
+leave a line, and walking it back to within two cells of its start closes a ring: the monsters
+inside are cut off from the others' healing and help for <cut off> milliseconds
+(src/map/ink.hpp). Returns false if their boots already have some.
+
+---------------------------------------
+
 *unitgoback(<GID>)
 
 Sends a monster with GoesBack back to its image right away, with all its HP. Returns false if
@@ -8935,6 +8949,13 @@ when it's the unit itself), and with <skill id>, it looks like that skill.
 
 This function returns the damage the attached player has done to a monster so far, with what their homunculus and pet
 did.
+
+---------------------------------------
+
+*unitheal <GID>,<HP>;
+
+This command gives a unit that much HP back. Unlike setting it with setunitdata, somebody close by who has eaten
+a Squid-ink crumble (SC_CAMP_CRUMB) halves it for a monster. Critical Wounds doesn't count.
 
 ---------------------------------------
 
@@ -9164,6 +9185,10 @@ Parameters (indexes) for monsters are:
 		level, starts the counts below over. 0 makes it a normal monster again)
 	UMOB_HITSTAKEN, UMOB_TOPTAKEN (read only: the damage a training dummy has taken and the biggest single hit)
 	UMOB_PLAYERHITS (read only: the damage players have done to a training dummy themselves, without their allies)
+	UMOB_FOLLOWERS (read only: how many followers stand by a small god)
+	UMOB_GOD (the GID of the small god it follows: setting it makes it a follower, and 0 frees it)
+	UMOB_TRAILS (the account ID of the player it trails since its god fell: setting it has it trail one for 30 seconds)
+	UMOB_CUT_OFF (read only: the number of the ring of ink that cuts the monster off, SC_CUT_OFF, or 0)
 	UMOB_HITSDEALT, UMOB_TOPDEALT (read only: the damage a training dummy has dealt and its biggest single hit, before
 		they stop at the target's last HP)
 	UMOB_TOUCH (read only: what an unfinished monster, mob_db.yml's Unfinished, is: 0 untouched, 1 hardened against

@@ -4382,6 +4382,14 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.blood_price += val;
 			break;
+		case SP_FOLLOWED_RATE: // bonus bFollowedRate,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.followed_rate += val;
+			break;
+		case SP_CROWD_RATE: // bonus bCrowdRate,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.crowd_rate += val;
+			break;
 		case SP_GO_BACK: // bonus bGoBack,n;
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.go_back = max(sd->bonus.go_back, val);
@@ -7472,7 +7480,8 @@ bool pc_steal_item(map_session_data *sd,block_list *bl, uint16 skill_lv)
 	status_data* sd_status = status_get_status_data(*sd);
 	status_data* md_status = status_get_status_data(*bl);
 
-	if (md->master_id || status_has_mode(md_status, MD_STATUSIMMUNE) || util::vector_exists(status_get_race2(md), RC2_TREASURE) ||
+	// Custom: a small god's follower is nobody's slave (followed.hpp).
+	if ((md->master_id && !md->faith.believes) || status_has_mode(md_status, MD_STATUSIMMUNE) || util::vector_exists(status_get_race2(md), RC2_TREASURE) ||
 		map_getmapflag(bl->m, MF_NOMOBLOOT) || // check noloot map flag [Lorky]
 		(battle_config.skill_steal_max_tries && //Reached limit of steal attempts. [Lupus]
 			md->state.steal_flag++ >= battle_config.skill_steal_max_tries)

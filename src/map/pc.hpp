@@ -19,6 +19,8 @@
 #include "clif.hpp" //e_wip_block
 #include "itemdb.hpp" // MAX_ITEMGROUP
 #include "goback.hpp" // s_moment
+#include "followed.hpp" // s_crowd
+#include "ink.hpp" // s_ink
 #include "keystone.hpp" // s_keystone_state
 #include "stopped.hpp" // s_still
 #include "map.hpp" // RC_ALL
@@ -641,6 +643,8 @@ public:
 	std::deque<s_moment> past; // Custom: where they were in the last seconds (goback.hpp)
 	t_tick went_back; // Custom: when a hit that would have killed them last put them back, 0 for never
 	s_still still; // Custom: for maps with MF_STANDSTILL
+	s_ink ink; // Custom: the line their boots are drawing (ink.hpp)
+	s_crowd crowd; // Custom: how many monsters are around them (followed.hpp)
 	std::vector<s_add_drop> add_drop;
 	std::vector<s_addele2> subele2;
 	std::vector<s_vanish_bonus> sp_vanish, hp_vanish;
@@ -720,6 +724,7 @@ public:
 		int32 next_row; // bNextRow: each Hack and Slasher in a row reaches one cell farther, up to this many
 		int32 blood_price; // bBloodPrice: Hack and Slasher takes this % of Max HP instead of SP, and gives 3 AP
 		int32 crescendo; // bCrescendo: Crescive Bolt builds up this many times, and the last bolt goes through everything in line
+		int32 followed_rate, crowd_rate; // bFollowedRate, bCrowdRate: percent more damage for each of the target's followers, and for each monster around (followed.hpp)
 		int32 go_back; // bGoBack: this many times an hour, a hit that would kill its wearer puts them back instead (goback.hpp)
 		uint32 keystones; // bKeystone: a bit for each Ascendancy keystone held (e_keystone)
 	} bonus;

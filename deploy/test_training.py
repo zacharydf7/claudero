@@ -65,7 +65,7 @@ class TrainingGroundsTest(unittest.TestCase):
 
     def test_typical_monsters_should_have_every_number_the_dummies_copy_when_the_script_reads_them(self):
         for name in set(re.findall(r'\$@Typical(\w+)\[', SCRIPT)) | {'Def', 'Mdef'}:
-            self.assertEqual(250, len(typical(name)), name)
+            self.assertEqual(areas.CURVE_LEVELS, len(typical(name)), name)
 
     def test_typical_monsters_should_be_like_the_middle_one_of_their_levels_when_the_act_maps_have_some(self):
         mobs, uses, spawns = areas.monsters()

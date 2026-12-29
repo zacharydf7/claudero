@@ -31559,6 +31559,252 @@ Body:
     Ai: 06
     Modes:
       KnockBackImmune: true
+  # The Long Desk (npc/custom/long_desk.txt, #312). Elevenses is a small god (Followers, src/map/followed.hpp).
+  - Id: 31916
+    AegisName: A6_ELEVENSES
+    Name: Elevenses
+    Level: 237
+    Hp: 13000000
+    BaseExp: 1220000
+    JobExp: 1573800
+    Attack: 5500
+    Attack2: 550
+    Defense: 640
+    MagicDefense: 28
+    Resistance: 160
+    MagicResistance: 160
+    Str: 238
+    Agi: 238
+    Vit: 144
+    Int: 156
+    Dex: 280
+    Luk: 110
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Angel
+    Element: Holy
+    ElementLevel: 2
+    WalkSpeed: 190
+    AttackDelay: 1200
+    AttackMotion: 672
+    ClientAttackMotion: 480
+    DamageMotion: 480
+    Ai: 13
+    Followers: 5
+    Drops:
+      - Item: Biscuit_Crumb
+        Rate: 4000
+      - Item: Elevenses_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31917
+    AegisName: A6_BLOTTER
+    Name: Blotter
+    Level: 235
+    Hp: 6200000
+    BaseExp: 440000
+    JobExp: 567600
+    Attack: 5000
+    Attack2: 500
+    Defense: 560
+    MagicDefense: 20
+    Resistance: 120
+    MagicResistance: 120
+    Str: 238
+    Agi: 238
+    Vit: 144
+    Int: 156
+    Dex: 280
+    Luk: 110
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 720
+    ClientAttackMotion: 720
+    DamageMotion: 432
+    Ai: 13
+    Ink: Drinks
+    Drops:
+      - Item: Dried_Ink
+        Rate: 2500
+      - Item: Blotter_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31918
+    AegisName: A6_INKCAP
+    Name: Inkcap
+    Level: 236
+    Hp: 8600000
+    BaseExp: 760000
+    JobExp: 980400
+    Attack: 5200
+    Attack2: 2350
+    Defense: 600
+    MagicDefense: 38
+    Resistance: 80
+    MagicResistance: 320
+    Str: 238
+    Agi: 238
+    Vit: 144
+    Int: 156
+    Dex: 280
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 175
+    AttackDelay: 1300
+    AttackMotion: 672
+    ClientAttackMotion: 576
+    DamageMotion: 288
+    Ai: 05
+    Drops:
+      - Item: Dried_Ink
+        Rate: 5000
+      - Item: Inkcap_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31919
+    AegisName: A6_PAPERWEIGHT
+    Name: Paperweight
+    Level: 238
+    Hp: 17500000
+    BaseExp: 1280000
+    JobExp: 1651200
+    Attack: 6500
+    Attack2: 640
+    Defense: 880
+    MagicDefense: 16
+    Resistance: 360
+    MagicResistance: 80
+    Str: 238
+    Agi: 238
+    Vit: 144
+    Int: 156
+    Dex: 280
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 230
+    AttackDelay: 1500
+    AttackMotion: 1344
+    ClientAttackMotion: 480
+    DamageMotion: 432
+    Ai: 13
+    Modes:
+      KnockBackImmune: true
+    Ink: Sheds
+    Drops:
+      - Item: Biscuit_Crumb
+        Rate: 4500
+      - Item: Paperweight_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31920
+    AegisName: A6_PAPER_TIGER
+    Name: Paper Tiger
+    Level: 236
+    Hp: 3200000
+    BaseExp: 305000
+    JobExp: 393450
+    Attack: 5800
+    Attack2: 580
+    Defense: 420
+    MagicDefense: 12
+    Resistance: 40
+    MagicResistance: 40
+    Str: 238
+    Agi: 238
+    Vit: 144
+    Int: 156
+    Dex: 280
+    Luk: 110
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 110
+    AttackDelay: 900
+    AttackMotion: 1044
+    ClientAttackMotion: 540
+    DamageMotion: 432
+    Ai: 13
+    Drops:
+      - Item: Biscuit_Crumb
+        Rate: 2000
+      - Item: Paper_Tiger_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31921
+    AegisName: A6_FRONT_RUNNER
+    Name: The Front-Runner
+    Level: 239
+    Hp: 1500000000
+    BaseExp: 5600000
+    JobExp: 7224000
+    Attack: 7200
+    Attack2: 3000
+    Defense: 840
+    MagicDefense: 44
+    Resistance: 210
+    MagicResistance: 210
+    Str: 284
+    Agi: 208
+    Vit: 218
+    Int: 222
+    Dex: 280
+    Luk: 126
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Angel
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 240
+    AttackDelay: 1000
+    AttackMotion: 1008
+    ClientAttackMotion: 864
+    DamageMotion: 300
+    Ai: 21
+    Class: Boss
+    Followers: 20
+    Drops:
+      - Item: Rosette
+        Rate: 10000
+      - Item: Vacancy_Tempering_Stone
+        Rate: 5000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 1500
+      - Item: Platform_Shoes
+        Rate: 150
+      - Item: Front_Runner_Card
+        Rate: 1
+        StealProtected: true
   # Gloamhaven Manor's monsters (#269), each with a sprite of its own (deploy/sprites). Nothing spawns them yet: their
   # stats are placeholders, and the dungeon will bring their real ones, EXP, drops and skills.
   - Id: 31820

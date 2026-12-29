@@ -360,7 +360,7 @@ OnScales:
 		end;
 	callsub S_Reset;
 	'Strength = @hallstart;
-	'Mine = 'Lv = min(BaseLevel, 250);
+	'Mine = 'Lv = BaseLevel;
 	'Part = 1;
 	callsub S_Heap, 1;
 	callsub S_Say, "One straw man. Hit it for 12 seconds, as hard as you can. The clock starts with your first hit.";
@@ -415,7 +415,7 @@ S_Scales:
 	'W1 = max('W1 + 0, @power_dps * 3 / 10, 1);
 	'WN = max('WN + 0, 'W1 + 0);
 	// What hits them is as strong as an area their defense is made for.
-	'Lv = cap_value(@power_defense / 20, 150, 250);
+	'Lv = cap_value(@power_defense / 20, 150, $@PowerLast);
 	'WayLevel = 'Lv;		// for the allies their Favors call (F_LabAlly)
 	'Tier = cap_value(((@power_attack + @power_defense) / 40 - 96) / 4, 1, min(35, #WayBest + 1));
 	callsub S_Say, "Goll : You weigh " + callfunc("F_InsertComma", 'W1) + " a second against one, and " +

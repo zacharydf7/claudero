@@ -220,6 +220,8 @@
     <ClInclude Include="itemdb.hpp" />
     <ClInclude Include="keystone.hpp" />
     <ClInclude Include="age.hpp" />
+    <ClInclude Include="followed.hpp" />
+    <ClInclude Include="ink.hpp" />
     <ClInclude Include="goback.hpp" />
     <ClInclude Include="echo.hpp" />
     <ClInclude Include="stopped.hpp" />
@@ -271,6 +273,8 @@
     <ClCompile Include="itemdb.cpp" />
     <ClCompile Include="keystone.cpp" />
     <ClCompile Include="age.cpp" />
+    <ClCompile Include="followed.cpp" />
+    <ClCompile Include="ink.cpp" />
     <ClCompile Include="goback.cpp" />
     <ClCompile Include="echo.cpp" />
     <ClCompile Include="stopped.cpp" />

@@ -1574,6 +1574,14 @@ Body:
       bonus bMaxSPrate,8;
       bonus2 bAddClass,Class_All,4;
       bonus2 bMagicAddClass,Class_All,4;
+  # Each follower that stands by what it hits adds to it (bFollowedRate, src/map/followed.hpp).
+  - Combos:
+      - Combo:
+          - Elevenses_Card
+          - Blotter_Card
+          - Paper_Tiger_Card
+    Script: |
+      bonus bFollowedRate,3;
   - Combos:
       - Combo:
           - Ticker_Card

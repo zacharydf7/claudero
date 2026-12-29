@@ -889,6 +889,8 @@
 	export_constant2("bBloodPrice", SP_BLOOD_PRICE);
 	export_constant2("bCrescendo", SP_CRESCENDO);
 	export_constant2("bGoBack", SP_GO_BACK);
+	export_constant2("bFollowedRate", SP_FOLLOWED_RATE);
+	export_constant2("bCrowdRate", SP_CROWD_RATE);
 	export_constant2("bSkillTime", SP_SKILL_TIME);
 
 	/* equip indices */
@@ -2062,11 +2064,15 @@
 	export_constant(SC_STOPPED);
 	export_constant(SC_GOING);
 	export_constant(SC_CAMP_FOAM);
+	export_constant(SC_CAMP_CRUMB);
 	export_constant(SC_CAMP_ROLL);
 	export_constant(SC_CAMP_PUDDING);
 	export_constant(SC_CAMP_CHEESE);
 	export_constant(SC_CAMP_SECONDS);
 	export_constant(SC_WENT_BACK);
+	export_constant(SC_FOLLOWING);
+	export_constant(SC_CUT_OFF);
+	export_constant(SC_WET_INK);
 
 /// Do not modify code below this, until the end of the API hook, since it will be automatically generated again
 /// @APIHOOK_START(EFST_CONST)
@@ -4132,6 +4138,10 @@
 	export_constant(UMOB_HITSTAKEN);
 	export_constant(UMOB_TOPTAKEN);
 	export_constant(UMOB_PLAYERHITS);
+	export_constant(UMOB_FOLLOWERS);
+	export_constant(UMOB_GOD);
+	export_constant(UMOB_TRAILS);
+	export_constant(UMOB_CUT_OFF);
 	export_constant(UMOB_HITSDEALT);
 	export_constant(UMOB_TOPDEALT);
 	export_constant(UMOB_TOUCH);

@@ -1886,6 +1886,316 @@ a6_last,165,199,2,2	monster	Mainspring	31901,1,5000,3000
 a6_last,37,110,2,2	monster	Mainspring	31901,1,5000,3000
 a6_last,120,121,0,0	boss_monster	The Escapement	31902,1,7200000,600000
 
+//===== The Long Desk =======================================
+// Elevenses each have a crowd to call within 14 cells of them, and the others fill the leather in between. The
+// Front-Runner walks around all of it (RunnerFight, long_desk.txt).
+a6_desk,341,168,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,137,39,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,286,349,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,199,34,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,143,293,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,80,376,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,69,40,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,332,18,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,360,318,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,326,265,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,29,145,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,153,87,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,96,221,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,347,85,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,180,354,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,269,208,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,166,245,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,338,370,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,37,275,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,271,259,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,202,105,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,17,56,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,137,161,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,290,104,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,18,364,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,261,158,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,383,258,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,233,377,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,277,13,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,88,324,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,81,167,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,20,204,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,229,325,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,100,90,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,129,373,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,218,274,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,325,217,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,188,153,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,88,275,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,387,377,3,3	monster	Elevenses	31916,1,5000,3000
+a6_desk,352,164,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,344,158,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,144,35,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,127,50,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,275,344,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,295,344,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,207,28,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,195,43,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,136,292,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,138,302,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,71,367,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,88,373,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,72,51,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,68,34,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,339,14,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,322,29,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,355,312,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,352,324,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,325,275,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,317,268,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,34,139,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,22,144,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,159,80,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,142,88,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,95,227,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,93,213,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,352,84,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,348,91,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,170,345,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,185,355,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,268,219,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,266,214,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,160,245,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,171,249,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,329,365,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,330,376,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,43,286,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,26,283,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,268,249,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,260,261,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,203,94,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,208,94,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,27,66,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,13,64,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,127,164,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,143,167,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,290,115,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,282,111,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,21,356,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,29,354,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,267,157,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,261,152,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,377,247,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,383,247,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,244,378,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,240,371,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,288,14,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,280,22,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,99,323,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,92,329,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,87,174,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,74,171,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,14,195,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,21,198,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,229,320,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,222,328,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,89,79,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,109,101,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,127,378,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,129,365,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,211,271,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,228,279,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,326,206,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,336,223,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,182,162,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,190,144,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,97,275,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,99,264,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,378,375,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,382,367,2,2	monster	Blotter	31917,2,5000,3000
+a6_desk,287,54,3,3	monster	Blotter	31917,2,5000,3000
+a6_desk,282,342,3,3	monster	Blotter	31917,2,5000,3000
+a6_desk,36,245,3,3	monster	Blotter	31917,2,5000,3000
+a6_desk,226,12,3,3	monster	Blotter	31917,2,5000,3000
+a6_desk,119,175,3,3	monster	Blotter	31917,2,5000,3000
+a6_desk,106,364,3,3	monster	Blotter	31917,2,5000,3000
+a6_desk,16,329,3,3	monster	Blotter	31917,2,5000,3000
+a6_desk,179,22,3,3	monster	Blotter	31917,2,5000,3000
+a6_desk,224,86,3,3	monster	Blotter	31917,2,5000,3000
+a6_desk,119,44,3,3	monster	Blotter	31917,2,5000,3000
+a6_desk,336,294,3,3	monster	Blotter	31917,2,5000,3000
+a6_desk,359,64,3,3	monster	Blotter	31917,2,5000,3000
+a6_desk,375,237,3,3	monster	Blotter	31917,2,5000,3000
+a6_desk,274,165,3,3	monster	Blotter	31917,2,5000,3000
+a6_desk,345,366,3,3	monster	Blotter	31917,2,5000,3000
+a6_desk,293,350,2,2	monster	Inkcap	31918,1,5000,3000
+a6_desk,154,286,2,2	monster	Inkcap	31918,1,5000,3000
+a6_desk,175,348,2,2	monster	Inkcap	31918,1,5000,3000
+a6_desk,266,200,2,2	monster	Inkcap	31918,1,5000,3000
+a6_desk,176,251,2,2	monster	Inkcap	31918,1,5000,3000
+a6_desk,278,267,2,2	monster	Inkcap	31918,1,5000,3000
+a6_desk,292,95,2,2	monster	Inkcap	31918,1,5000,3000
+a6_desk,267,152,2,2	monster	Inkcap	31918,1,5000,3000
+a6_desk,238,377,2,2	monster	Inkcap	31918,1,5000,3000
+a6_desk,240,330,2,2	monster	Inkcap	31918,1,5000,3000
+a6_desk,139,371,2,2	monster	Inkcap	31918,1,5000,3000
+a6_desk,221,269,2,2	monster	Inkcap	31918,1,5000,3000
+a6_desk,182,325,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,277,365,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,291,335,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,129,301,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,102,198,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,283,280,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,350,117,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,256,333,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,250,365,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,118,357,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,154,161,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,286,187,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,291,81,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,247,98,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,306,247,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,134,258,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,211,284,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,349,147,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,271,133,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,317,276,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,309,105,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,177,375,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,305,130,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,316,157,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,157,310,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,107,234,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,282,234,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,224,378,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,324,77,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,155,217,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,184,174,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,184,263,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,143,353,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,334,211,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,115,168,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,238,276,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,277,306,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,131,204,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,240,303,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,334,247,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,310,191,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,185,298,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,159,267,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,312,304,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,245,123,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,290,163,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,156,187,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,218,335,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,119,333,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,179,233,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,267,73,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,307,221,3,3	monster	Inkcap	31918,1,5000,3000
+a6_desk,91,378,2,2	monster	Paperweight	31919,1,5000,3000
+a6_desk,21,139,2,2	monster	Paperweight	31919,1,5000,3000
+a6_desk,101,215,2,2	monster	Paperweight	31919,1,5000,3000
+a6_desk,28,275,2,2	monster	Paperweight	31919,1,5000,3000
+a6_desk,12,57,2,2	monster	Paperweight	31919,1,5000,3000
+a6_desk,132,166,2,2	monster	Paperweight	31919,1,5000,3000
+a6_desk,12,375,2,2	monster	Paperweight	31919,1,5000,3000
+a6_desk,85,334,2,2	monster	Paperweight	31919,1,5000,3000
+a6_desk,71,166,2,2	monster	Paperweight	31919,1,5000,3000
+a6_desk,27,196,2,2	monster	Paperweight	31919,1,5000,3000
+a6_desk,177,163,2,2	monster	Paperweight	31919,1,5000,3000
+a6_desk,85,284,2,2	monster	Paperweight	31919,1,5000,3000
+a6_desk,116,30,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,25,80,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,183,122,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,149,337,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,138,189,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,119,235,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,77,194,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,47,358,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,44,243,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,385,180,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,90,358,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,18,159,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,180,183,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,143,284,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,304,158,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,26,293,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,75,19,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,60,139,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,360,131,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,124,108,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,37,33,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,253,143,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,162,51,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,68,82,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,64,301,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,169,232,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,101,312,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,155,12,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,162,378,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,308,121,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,117,71,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,34,204,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,9,357,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,82,240,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,23,118,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,348,171,3,3	monster	Paperweight	31919,1,5000,3000
+a6_desk,335,165,2,2	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,127,41,2,2	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,188,27,2,2	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,62,35,2,2	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,333,29,2,2	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,364,312,2,2	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,327,258,2,2	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,148,88,2,2	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,340,87,2,2	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,330,371,2,2	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,201,100,2,2	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,376,254,2,2	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,272,16,2,2	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,108,86,2,2	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,316,223,2,2	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,377,369,2,2	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,210,20,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,376,195,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,287,40,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,191,68,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,324,41,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,310,319,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,360,249,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,86,22,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,226,78,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,362,157,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,85,56,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,355,372,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,10,45,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,171,125,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,10,90,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,371,65,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,379,111,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,307,270,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,308,79,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,137,60,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,123,26,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,355,303,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,288,194,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,268,99,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,47,46,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,74,133,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,244,21,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,137,133,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,306,376,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,50,11,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,293,155,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,328,169,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,15,129,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,207,134,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,315,119,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,102,99,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,175,12,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,56,99,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,250,134,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,316,236,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,363,337,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,359,18,3,3	monster	Paper Tiger	31920,1,5000,3000
+a6_desk,108,58,0,0	boss_monster	The Front-Runner	31921,1,3600000,600000
+
 //===== Areas ================================================
 // The Unmade's areas and waypoints, for the area banners and waypoints in acts.txt, where it's act 6.
 -	script	The Unmade	-1,{
@@ -1894,22 +2204,22 @@ a6_last,120,121,0,0	boss_monster	The Escapement	31902,1,7200000,600000
 OnInit:
 	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
-		"a6_last";
+		"a6_last", "a6_desk";
 	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale", "The Raising Ground",
 		"First Drafts", "The Gnawed Heart", "The Standing Sea", "Tarry", "The Splash", "The Backwater",
-		"The Last Second";
-	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223, 227, 231;
-	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227, 231, 235;
+		"The Last Second", "The Long Desk";
+	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223, 227, 231, 235;
+	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227, 231, 235, 239;
 	// The Unmade opens for a character with Outward (forges_heart.txt), the Standstill with Slack Water
 	// (standstill.txt), Tarry with the first part of One More Second (standing_sea.txt), the Splash with the second
-	// (tarry.txt), the Backwater with the third (splash.txt), and the Last
-	// Second with the fifth (backwater.txt).
-	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609, 90610, 90611, 90613;
+	// (tarry.txt), the Backwater with the third (splash.txt), and the Last Second with the fifth (backwater.txt). The
+	// Vacancy opens with Position Vacant (vacancy.txt).
+	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609, 90610, 90611, 90613, 90615;
 	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
-		"a6_last";
-	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26, 272, 124;
-	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152, 26;
+		"a6_last", "a6_desk";
+	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26, 272, 124, 222;
+	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152, 26, 166;
 	end;
 }
 
@@ -1927,6 +2237,7 @@ a6_tarry,92,172,4	duplicate(Waypoint)	Waypoint#508	1_JOURNEY_STONE_D,3,3
 a6_splash,30,198,4	duplicate(Waypoint)	Waypoint#509	1_JOURNEY_STONE_D,3,3
 a6_back,268,156,4	duplicate(Waypoint)	Waypoint#510	1_JOURNEY_STONE_D,3,3
 a6_last,128,26,4	duplicate(Waypoint)	Waypoint#511	1_JOURNEY_STONE_D,3,3
+a6_desk,222,170,4	duplicate(Waypoint)	Waypoint#512	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // South of Selvage, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots, and from
@@ -1934,7 +2245,8 @@ a6_last,128,26,4	duplicate(Waypoint)	Waypoint#511	1_JOURNEY_STONE_D,3,3
 // through the tunnel in its northeast, with the Gnawed Heart under its north. The seams between the vales are in
 // two_vales.txt. From the end of Selvage's pier, in the east, it's the Standing Sea.
 // The way from there to Tarry is the Barrel, from Tarry up to the Splash the end of its road (tarry.txt), and from the
-// Splash down to the Backwater the steps by its crater (splash.txt).
+// Splash down to the Backwater the steps by its crater (splash.txt). Under the paper's lifted corner, in the west of
+// Selvage, it's the Long Desk. The ribbon in that one's west, down to Folio, isn't open yet.
 a6_camp,80,27,0	warp	a6_camp_heart	3,1,a5_heart,168,21
 a6_camp,80,137,0	warp	a6_camp_roots	3,1,a6_roots,60,286
 a6_roots,60,293,0	warp	a6_roots_camp	2,1,a6_camp,80,131
@@ -1952,6 +2264,8 @@ a6_tarry,17,180,0	warp	a6_tarry_sea	1,4,a6_sea,363,180
 a6_splash,14,190,0	warp	a6_splash_tarry	1,4,a6_tarry,338,199
 a6_back,284,150,0	warp	a6_back_splash	1,3,a6_splash,378,212
 a6_last,120,10,0	warp	a6_last_back	3,1,a6_back,27,150
+a6_camp,17,94,0	warp	a6_camp_desk	1,1,a6_desk,366,36
+a6_desk,374,30,0	warp	a6_desk_camp	1,1,a6_camp,24,90
 
 //===== Selvage ==============================================
 // A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine

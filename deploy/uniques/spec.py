@@ -6713,6 +6713,13 @@ if (.@now >= @grownext) {
         ('A hit that would kill you puts you back where you were 5 seconds ago instead, with the HP you had then, once '
          'every 3 minutes', 'bonus bGoBack,20 + 10 * (getrefine() >= 15);'),
     ], step='every 2 minutes', exclusive=True, look=32262),
+    # And so do the Vacancy's (#312).
+    Unique(61769, 'Platform Shoes', 2405, 235, [], 'Everything he promised is in there.', [
+        ('All stats +14, ATK +14%, MATK +14%', 'bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;'),
+        ('You do 3% more damage for each monster within 5 cells of you, up to 10 of them',
+         'bonus bCrowdRate,3 + (getrefine() >= 15);'),
+        ('Max HP +3300, movement speed +10%', 'bonus bMaxHP,3300; bonus bSpeedRate,10;'),
+    ], step='4%', jobs='all', exclusive=True, look=2445),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

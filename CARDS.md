@@ -1151,6 +1151,12 @@ The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the a
 | Winder | The Last Second | Accessory | DEX +6; INT +6; Variable Cast Time -5% |
 | Mainspring | The Last Second | Weapon | Physical and magic damage to Formless monsters +10%; ATK +2%; MATK +2% |
 | Escapement | The Last Second | Armor | Max HP +12%; Damage taken from all monsters -5%; When you're hit, a 3% chance that you get 4% of your HP back every second for 5 seconds |
+| Elevenses | The Long Desk | Armor | Max HP and SP +8%; Healing received +10% |
+| Blotter | The Long Desk | Shield | Ranged damage taken -8%; Damage taken from Neutral attacks -6%; MRES +20 |
+| Inkcap | The Long Desk | Accessory | MATK +40; Variable Cast Time -7% |
+| Paperweight | The Long Desk | Garment | Can't be knocked back; RES +30; Damage taken from Large monsters -8% |
+| Paper Tiger | The Long Desk | Weapon | Physical and magic damage +8%; Max HP -8% |
+| Front-Runner | The Long Desk | Footgear | Max HP +10%; Movement speed +15%; Physical and magic damage to bosses +6% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -1229,6 +1235,7 @@ cards and the bonus.
 | Harvest Home | The Splash | Burr, Clodhopper, Haymaker | Max HP +8%; Physical and magic damage +3% |
 | All in Good Time | The Backwater | Brook, Torch, Gust, Boulder | Max HP and SP +8%; Physical and magic damage +4% |
 | Once Around | The Last Second | Ticker, Ratchet, Winder, Mainspring | ASPD +4%; After Skill Delay -4%; Physical and magic damage +4% |
+| Congregation | The Long Desk | Elevenses, Blotter, Paper Tiger | Physical and magic damage +3% for each follower near the small god you hit, up to 5 |
 
 ## Gloamhaven Manor (#269)
 

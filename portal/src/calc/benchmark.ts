@@ -624,14 +624,23 @@ export function addAffixes(build: Build, slot: Slot, candidates: Affix[], object
 }
 
 /**
+ * Bands from this level on search every strong skill. The older ones keep the narrower search that their caps were
+ * measured with: this one would change caps that players already have (#312).
+ */
+const WIDE_SEARCH = 235;
+
+/**
  * Gear for the build, for the action that kills soonest once geared. Gear helps some skills far more than others, so it
- * gears the build for its three quickest skills and its three with the most DPS, and for plain attacks if they lead.
+ * gears the build for its three quickest skills and its three with the most DPS, or for all with a quarter of the best
+ * one's DPS from WIDE_SEARCH on, and for plain attacks if they lead.
  */
 export function outfit(game: Game, build: Build, kit: Kit, band: Band, mix: Mix): Build {
   const ranked = rankSkills(game, build, mix);
   const quickest = ranked.toSorted((a, b) => a.seconds - b.seconds);
+  const strongest = band.minLevel >= WIDE_SEARCH ? ranked.filter(({ dps }) => dps >= ranked[0].dps / 4)
+    : ranked.slice(0, 3);
   const mains = new Set([power(game, build, mix).skill,
-    ...[...quickest.slice(0, 3), ...ranked.slice(0, 3)].map((entry) => entry.skill)]);
+    ...[...quickest.slice(0, 3), ...strongest].map((entry) => entry.skill)]);
   return [...mains].map((main) => outfitFor(game, build, kit, band, mix, main))
     .map((geared) => ({ geared, power: power(game, geared, mix, ASSUMPTIONS.accountLayer.invested) }))
     .reduce((best, next) => quicker(next.power, best.power) ? next : best).geared;

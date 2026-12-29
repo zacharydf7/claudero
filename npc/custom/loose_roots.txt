@@ -918,6 +918,8 @@ function	script	F_SelvageGrows	{
 		.@day = gettime(DT_HOUR) >= 6 && gettime(DT_HOUR) < 18;
 		cloakoffnpcself #A6Halfdan != 2 ? "Halfdan#gr" : .@day ? "Half#gr" : "Dan#gr";
 	}
+	if (#VacancyLegacy & 2)
+		cloakoffnpcself "Form#gr";	// vacancy.txt
 	callfunc "F_LivStands";	// last_second.txt
 	return;
 }

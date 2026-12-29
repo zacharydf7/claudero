@@ -1,0 +1,661 @@
+//===== EvermoreRO Script ====================================
+//= The Long Desk (a6_desk, act6.txt, #312), the Vacancy's first map: the Allfather's desk, by the light of one candle.
+//= - Ink: 16 puddles of it (InkPuddle). Whoever steps in one draws a line, and a line that comes back to its start cuts
+//=   off what's inside (vacancy.txt).
+//= - The Front-Runner, the boss (RunnerFight), walks around the whole desk and gathers followers until somebody stops
+//=   him.
+//= - Three Signatures (90616), the first part of Who Gets the Pen. A6Signed has a bit for each of the three gods in the
+//=   candidates' camp who has signed (0 to 2), and A6Carried is what the player is carrying: 1 plus its number among
+//=   the seven things in DeskThing, or 0. What the gods' followers say goes in the quest log (97089 to 97094).
+//= - The Last Biscuit (99013): carry it to the game board while everything that sees it comes along.
+//============================================================
+a6_desk	mapflag	loadevent
+a6_desk	mapflag	nobranch	// its boss walks all over it
+
+//===== Ink ==================================================
+-	script	InkPuddle	-1,{
+	end;
+
+OnTouch:
+	callfunc "F_InkStep";
+	end;
+}
+a6_desk,46,186,0	duplicate(InkPuddle)	#ink0	HIDDEN_NPC,2,2
+a6_desk,52,350,0	duplicate(InkPuddle)	#ink1	HIDDEN_NPC,2,2
+a6_desk,92,243,0	duplicate(InkPuddle)	#ink2	HIDDEN_NPC,2,2
+a6_desk,112,121,0	duplicate(InkPuddle)	#ink3	HIDDEN_NPC,2,2
+a6_desk,126,47,0	duplicate(InkPuddle)	#ink4	HIDDEN_NPC,2,2
+a6_desk,157,258,0	duplicate(InkPuddle)	#ink5	HIDDEN_NPC,2,2
+a6_desk,182,168,0	duplicate(InkPuddle)	#ink6	HIDDEN_NPC,2,2
+a6_desk,214,70,0	duplicate(InkPuddle)	#ink7	HIDDEN_NPC,2,2
+a6_desk,255,123,0	duplicate(InkPuddle)	#ink8	HIDDEN_NPC,2,2
+a6_desk,285,189,0	duplicate(InkPuddle)	#ink9	HIDDEN_NPC,2,2
+a6_desk,285,346,0	duplicate(InkPuddle)	#ink10	HIDDEN_NPC,2,2
+a6_desk,286,280,0	duplicate(InkPuddle)	#ink11	HIDDEN_NPC,2,2
+a6_desk,297,52,0	duplicate(InkPuddle)	#ink12	HIDDEN_NPC,2,2
+a6_desk,350,256,0	duplicate(InkPuddle)	#ink13	HIDDEN_NPC,2,2
+a6_desk,356,161,0	duplicate(InkPuddle)	#ink14	HIDDEN_NPC,2,2
+a6_desk,357,84,0	duplicate(InkPuddle)	#ink15	HIDDEN_NPC,2,2
+
+//===== The Front-Runner =====================================
+// He walks his round (.X[], .Y[]) and calls whatever's free to him, up to 20 (Followers, mob_db.yml), until somebody
+// attacks him. Then he stands and fights where he is. While .Backed or more of his followers are close he takes .Firm
+// percent damage, and with nobody left .Alone percent. Every .Cycle seconds he waits for applause, which hurts everyone
+// within .Hall cells by .Clapped percent and .PerClap more for each follower, at most .Loudest, and his followers rush
+// to whoever's farthest from him along a marked line, which works the same way with .Rushed and .PerRush. With nobody
+// left there's no applause, and he runs the line himself, for .Ran. At each .Mark percent of his HP, where hits stop
+// for at least .StageFor seconds, he promises something, and .Brood volunteers join him. Whoever beats him gets a
+// Rosette more for every .PerRosette followers he had when the fight started (F_RunnerPay).
+-	script	RunnerFight	-1,{
+OnInit:
+	.Map$ = "a6_desk";
+	.Mob = 31921;
+	.Range = 26;
+	setarray .Mark, 66, 33, 0;
+	.StageFor = 20;
+	.Cycle = 14;
+	.Backed = 10;
+	.Firm = 50;
+	.Alone = 150;
+	.Hall = 5;
+	.Clapped = 10;
+	.PerClap = 3;
+	.Loudest = 60;
+	.Far = 18;
+	.Rushed = 10;
+	.PerRush = 2;
+	.Ran = 25;
+	.Brood = 8;
+	.PerRosette = 5;
+	.IdleFor = 60;
+	setarray .Promise$, "A Paper Tiger in every house! And a house for every Paper Tiger!",
+		"Longer weekends! Shorter weeks! The rest of it on Thursdays!";
+	setarray .X, 108, 108, 108, 108, 108, 116, 127, 139, 150, 162, 174, 185, 190, 190, 190, 190, 183, 172, 160, 148,
+		137, 125, 114, 109, 102, 90, 79, 67, 55, 46, 44, 35, 32, 31, 28, 28, 28, 28, 28, 29, 36, 43, 54, 66, 77, 89,
+		101, 112, 124, 135, 139, 137, 132, 139, 139, 139, 139, 145, 148, 149, 150, 162, 173, 185, 196, 208, 220, 231,
+		243, 254, 266, 277, 289, 296, 299, 304, 315, 327, 329, 329, 331, 343, 354, 364, 370, 373, 373, 375, 368, 363,
+		355, 344, 332, 320, 309, 297, 286, 277, 266, 262, 261, 258, 258, 263, 266, 265, 255, 246, 234, 223, 211, 199,
+		189, 177, 166, 154, 143, 131, 120;
+	setarray .Y, 58, 70, 81, 93, 104, 116, 127, 129, 129, 127, 127, 120, 129, 140, 152, 163, 168, 168, 166, 165,
+		165, 170, 180, 191, 199, 201, 204, 201, 203, 214, 226, 237, 249, 260, 272, 283, 295, 307, 318, 330, 341, 350,
+		350, 351, 356, 363, 364, 364, 364, 364, 357, 346, 334, 325, 316, 304, 293, 282, 271, 259, 252, 252, 252, 252,
+		252, 252, 252, 252, 253, 253, 260, 271, 283, 294, 306, 318, 307, 300, 290, 278, 267, 262, 254, 243, 234, 223,
+		211, 200, 188, 177, 165, 156, 151, 152, 155, 154, 154, 158, 152, 142, 131, 119, 107, 96, 84, 73, 66, 69, 69, 69,
+		69, 63, 54, 49, 52, 52, 50, 50, 51;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	.@now = gettimetick(2);
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	.@crowd = .@mob[UMOB_FOLLOWERS];
+	if (!.At) {
+		if (!.@mob[UMOB_TARGETID] && .@mob[UMOB_HP] == .@mob[UMOB_MAXHP]) {
+			callsub S_Walk, .@x, .@y;
+			return;
+		}
+		.At = .StageAt = .@now;
+		.Crowd = .@crowd;
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+		mapannounce .Map$, "The Front-Runner has stopped to take a question. " + (.Crowd ? "He has " +
+			callfunc("F_InsertPlural", .Crowd, "follower") + " with him." : "There's nobody with him."), bc_map, 0xFFB366;
+	}
+	.@near = callfunc("F_Living", .Map$, .@x, .@y, .Range);
+	if (!.@near) {
+		if (++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	setunitdata .Boss, UMOB_DAMAGETAKEN, .@crowd >= .Backed ? .Firm : .@crowd ? 100 : .Alone;
+	if (!.@mob[UMOB_TARGETID] && !.EndX && !.ClapAt)
+		unitattack .Boss, .@near;
+	if (.@now >= .StageAt + .StageFor && .Stage < 2 && .@mob[UMOB_HP] <= callsub(S_Mark, .@mob[UMOB_MAXHP]))
+		callsub S_Promise, .@now, .@mob[UMOB_MAXHP];
+	switch (.Beat++ % .Cycle) {
+	case 3:
+		callfunc "F_BossHold", .Boss;
+		movenpc "#frclap", .@x, .@y;
+		specialeffect EF_LOCKON, AREA, "#frclap";
+		unittalk .Boss, "The Front-Runner : (He raises both hands, and waits for the applause.)";
+		.ClapAt = 1;
+		break;
+	case 5:
+		if (.ClapAt)
+			callsub S_Applause, .@x, .@y, .@crowd;
+		break;
+	case 9:
+		callsub S_Aim, .@x, .@y;
+		break;
+	case 11:
+		if (.EndX)
+			callsub S_Rush, .@crowd;
+	}
+	return;
+
+// S_Mark <max HP>: the HP that this stage's hits stop at.
+S_Mark:
+	return max(1, getarg(0) / 100 * .Mark[.Stage]);
+
+// S_Walk <x>, <y>: on to the next point of his round. He's only sent when he's standing still, or he'd never arrive.
+S_Walk:
+	if (distance(getarg(0), getarg(1), .X[.Leg], .Y[.Leg]) <= 2)
+		.Leg = (.Leg + 1) % getarraysize(.X);
+	else if (getarg(0) != .WasX || getarg(1) != .WasY) {
+		.WasX = getarg(0);
+		.WasY = getarg(1);
+		return;
+	}
+	callfunc "F_WalkTo", .Boss, .X[.Leg], .Y[.Leg];
+	return;
+
+// S_Promise <now>, <max HP>: he promises something, and .Brood volunteers believe it.
+S_Promise:
+	unittalk .Boss, "The Front-Runner : " + .Promise$[.Stage];
+	.Stage++;
+	.StageAt = getarg(0);
+	setunitdata .Boss, UMOB_HPMARK, .Stage < 2 ? callsub(S_Mark, getarg(1)) : 0;
+	callfunc "F_BroodCall", .Boss, .Map$, .Stage == 1 ? 31920 : 31917, .Brood;
+	for (.@i = 0; .@i < .Brood; .@i++) {
+		callfunc "F_Lesser", $@mobid[.@i], 50;
+		setunitdata $@mobid[.@i], UMOB_GOD, .Boss;
+	}
+	mapannounce .Map$, .Brood + " volunteers believe every word of it!", bc_map, 0xFFE070;
+	return;
+
+// S_Applause <x>, <y>, <followers>: it comes, as loud as there are followers, or it doesn't.
+S_Applause:
+	.ClapAt = 0;
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	if (!getarg(2)) {
+		unittalk .Boss, "The Front-Runner : (Nobody claps.)";
+		return;
+	}
+	specialeffect EF_CRASHEARTH, AREA, "#frclap";
+	callfunc "F_Burst", .Map$, getarg(0), getarg(1), .Hall, min(.Loudest, .Clapped + .PerClap * getarg(2)),
+		"The applause is deafening. When he raises his hands, get away from him, or see to it that nobody's left to " +
+			"clap!";
+	return;
+
+// S_Aim <x>, <y>: he marks a line through whoever's farthest away and on.
+S_Aim:
+	.@who = callfunc("F_Farthest", .Map$, getarg(0), getarg(1), .Range);
+	if (!.@who)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@who;
+	.FromX = getarg(0);
+	.FromY = getarg(1);
+	.@end = callfunc("F_LineMark", .Map$, .FromX, .FromY, .@x - .FromX, .@y - .FromY, .Far, "#frline");
+	.EndX = .@end / 1000;
+	.EndY = .@end % 1000;
+	callfunc "F_BossHold", .Boss;
+	unittalk .Boss, "The Front-Runner : (He points at somebody. Everybody looks.)";
+	return;
+
+// S_Rush <followers>: they all go at once. Or he does.
+S_Rush:
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	.@endx = .EndX;
+	.EndX = 0;
+	callfunc "F_Line", .Map$, .FromX, .FromY, .@endx, .EndY,
+		getarg(0) ? min(.Loudest, .Rushed + .PerRush * getarg(0)) : .Ran,
+		"You're in the way. Get off the line when he points at somebody!";
+	if (!getarg(0))
+		unitslide .Boss, .@endx, .EndY;
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come. He goes on from the nearest point of his round, and is put
+// there, since it can be farther than he can be sent.
+S_Rested:
+	.At = .Idle = .Beat = .Stage = .ClapAt = .EndX = 0;
+	if (!.Boss)
+		return;
+	callfunc "F_BroodLeft", .Boss, true;
+	getunitdata .Boss, .@mob;
+	.@best = 1000;
+	for (.@i = 0; .@i < getarraysize(.X); .@i++) {
+		.@far = distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X[.@i], .Y[.@i]);
+		if (.@far < .@best) {
+			.@best = .@far;
+			.Leg = .@i;
+		}
+	}
+	unitwarp .Boss, .Map$, .X[.Leg], .Y[.Leg];
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE) | MD_NORANDOMWALK;
+	setunitdata .Boss, UMOB_DAMAGETAKEN, 100;
+	setunitdata .Boss, UMOB_HPMARK, callsub(S_Mark, .@mob[UMOB_MAXHP]);
+	return;
+}
+
+// F_RunnerPay <boss>, <account ids>, <count>: the Rosettes his crowd was worth, for everybody who helped to beat him
+// where it walked. A summoned one that never fought by the script has no crowd.
+function	script	F_RunnerPay	{
+	if (getarg(0) != getvariableofnpc(.Boss, "RunnerFight"))
+		return;
+	.@more = getvariableofnpc(.Crowd, "RunnerFight") / getvariableofnpc(.PerRosette, "RunnerFight");
+	for (.@i = 0; .@more && .@i < getarg(2); .@i++) {
+		attachrid getelementofarray(getarg(1), .@i);
+		callfunc "F_GiveOrDrop", 60814, .@more;
+		dispbottom "He had " + getvariableofnpc(.Crowd, "RunnerFight") + " followers when the fight started. That's " +
+			.@more + " more " + getitemname(60814) + (.@more == 1 ? "" : "s") + " for you.", 0xFFE070;
+	}
+	return;
+}
+
+a6_desk,1,1,0	script	#frclap	HIDDEN_NPC,{
+	end;
+}
+a6_desk,1,1,0	duplicate(#frclap)	#frline0	HIDDEN_NPC
+a6_desk,1,1,0	duplicate(#frclap)	#frline1	HIDDEN_NPC
+a6_desk,1,1,0	duplicate(#frclap)	#frline2	HIDDEN_NPC
+a6_desk,1,1,0	duplicate(#frclap)	#vw0	HIDDEN_NPC
+a6_desk,1,1,0	duplicate(#frclap)	#vw1	HIDDEN_NPC
+a6_desk,1,1,0	duplicate(#frclap)	#vw2	HIDDEN_NPC
+a6_desk,1,1,0	duplicate(#frclap)	#vw3	HIDDEN_NPC
+a6_desk,1,1,0	duplicate(#frclap)	#vw4	HIDDEN_NPC
+a6_desk,1,1,0	duplicate(#frclap)	#vw5	HIDDEN_NPC
+a6_desk,1,1,0	duplicate(#frclap)	#vw6	HIDDEN_NPC
+a6_desk,1,1,0	duplicate(#frclap)	#vw7	HIDDEN_NPC
+a6_desk,1,1,0	duplicate(#frclap)	#vw8	HIDDEN_NPC
+a6_desk,1,1,0	duplicate(#frclap)	#vw9	HIDDEN_NPC
+
+//===== Three Signatures =====================================
+// Three proud gods in the candidates' camp want something each and won't say what: Nodd the smoked lens (0), Ajar the
+// key (1) and Tally a second thimble (2). Two followers of each have half a clue (DeskFollower), and the seven things
+// lie around the desk (DeskThing). A god who's given the wrong one says so, and the player keeps it.
+-	script	DeskGod	-1,{
+	.@g = atoi(replacestr(strnpcinfo(2), "dg", ""));
+	.@name$ = strnpcinfo(1);
+	mes "[" + .@name$ + "]";
+	if (checkquest(90616) == 2 || (checkquest(90616) == 1 && A6Signed & 1 << .@g)) {
+		mes .After$[.@g];
+		close;
+	}
+	mes .Hello$[.@g];
+	if (checkquest(90616) != 1 || !A6Carried)
+		close;
+	next;
+	.@thing$ = $@DeskThing$[A6Carried - 1];
+	if (select("Give " + .@name$ + " the " + .@thing$ + ":Keep it") == 2)
+		close;
+	mes "[" + .@name$ + "]";
+	if (A6Carried - 1 != .@g) {
+		mes .No$[.@g * $@DeskThings + A6Carried - 1];
+		close;
+	}
+	A6Carried = 0;
+	A6Signed |= 1 << .@g;
+	mes .Yes$[.@g];
+	callfunc "F_DeskShow";
+	questinfo_refresh;
+	close2;
+	.@n = callfunc("F_BitCount", A6Signed);
+	dispbottom "Three Signatures: " + .@n + " of 3." + (.@n == 3 ? " Take them back to Toggle, in the west corner of " +
+		"Selvage." : ""), .@n == 3 ? 0xFFE070 : 0x99CCFF;
+	end;
+
+OnInit:
+	setarray $@DeskThing$, "Smoked Lens", "Key", "Thimble", "Feather", "Pin", "Match", "Sugar Lump";
+	$@DeskThings = getarraysize($@DeskThing$);
+	setarray .Hello$,
+		"Hm? No. I'm awake. ^777777His head goes down. The candle shines on his eyelids. His head comes up.^000000 " +
+			"Nodd. Small god of ^0000FFfalling asleep by accident^000000. I want for nothing, thank you.",
+		"Come in! Come in. Everybody does. I'm Ajar. ^0000FFDoors left open^000000, that's me. Barns, mostly. Cages. " +
+			"One bank. I've got all I want. I couldn't have stopped anybody from bringing it in.",
+		"Tally. ^0000FFThings you were sure you had two of.^000000 Gloves. Candles. Eggs. I don't want anything. " +
+			"^777777She counts her fingers, and frowns.^000000";
+	setarray .Yes$,
+		"^777777He looks at the candle through it. It's a small brown dot. His shoulders come down about a " +
+			"foot.^000000 Give me your paper. I'll sign it, before I...",
+		"^777777He takes the key in both hands. He looks past you, at something he's wanted to shut for a thousand " +
+			"years.^000000 Where do I sign? Quickly. I'm going in.",
+		"^777777She puts it on her other thumb, and taps the two together. It's a very small sound. She does it " +
+			"again.^000000 Two. ^0000FFTwo!^000000 I was sure! Give me that paper.";
+	setarray .After$,
+		"^777777He's asleep behind the lens, sitting up. He has signed. The line goes off the edge of the " +
+			"paper.^000000",
+		"^777777He's turning the key in the air, one way and the other. Every time it clicks, he smiles.^000000",
+		"^777777Tap, tap.^000000 I've signed it, haven't I? I was sure I hadn't. So I signed it again.";
+	setarray .No$,
+		"",
+		"Somebody gave me the key to a bedroom once. It had windows.",
+		"I could drink out of that. I'd only be more awake.",
+		"A pillow won't do it. I've got nine. ^777777He's sitting on them.^000000",
+		"^777777You both look at the pin for a while.^000000 No. That's the opposite of what I do.",
+		"You've brought me ^0000FFmore light^000000.",
+		"Sugar. For somebody who can't sleep. Who sent you?",
+		"It's dark on the other side of that. Is there a door? There's no door. Take it away.",
+		"",
+		"A hat? I like that it's shut at the top. It isn't enough, though.",
+		"It'd only blow away. Everything does, around me.",
+		"I could pin a door shut. ^777777He thinks about it.^000000 They'd take out the pin. They always do.",
+		"Burn a door down, and it's open for good. No, thank you.",
+		"I put one of those in front of the door once, to hold it. A horse came in.",
+		"There are always two of those in a frame. Where's the other one? ^0000FFWhere's the other one?^000000 Take " +
+			"it away.",
+		"There was a spare. I was sure there was a spare. Take it away.",
+		"",
+		"The bird had more of those. I'm not getting into it.",
+		"One pin. There's never just the one pin. Somebody's going to sit down, and then we'll know.",
+		"The last one in the box, and you were sure there was another. ^777777She shivers.^000000 I do that.",
+		"One lump? I said two. I'm sure I said two.";
+	end;
+}
+a6_desk,208,186,5	duplicate(DeskGod)	Nodd#dg0	4_M_FAIRYSCHOLAR_DIRTY
+a6_desk,222,198,4	duplicate(DeskGod)	Ajar#dg1	4_M_FAIRYAVANT
+a6_desk,236,186,3	duplicate(DeskGod)	Tally#dg2	4_F_FAIRY1
+
+// The followers, two for each god in that order. What one says is in the quest log's entry 97089 plus its number.
+-	script	DeskFollower	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "df", ""));
+	mes "[" + strnpcinfo(1) + "]";
+	mes .Says$[.@k];
+	if (checkquest(90616) == 1 && !(A6Signed & 1 << .@k / 2))
+		callfunc "F_ClueNotes", 97089 + .@k, true;
+	close;
+
+OnInit:
+	setarray .Says$,
+		"He hasn't slept since he got here. Him! It's all he does! He sits down, and his head goes, and then " +
+			"^0000FFthere's that candle^000000.",
+		"I stand on this side of him till noon, and on that side after, ^0000FFto keep it off his face^000000. Only " +
+			"there isn't a noon here. My arms are tired.",
+		"You get used to the draft. You don't get used to the visitors. In all his life ^0000FFhe's never been alone " +
+			"in a room^000000.",
+		"I found him at my door the other night. He'd shut it. He was holding it shut, with both hands. ^0000FF\"It " +
+			"won't stay,\"^000000 he said.",
+		"She was sewing my tent. She's got ^0000FFsomething shiny on her left thumb^000000. Then she pricked the " +
+			"right one, and she looked at it for the rest of the day.",
+		"She asks me if I've seen the other one. ^0000FFThe other what?^000000 I say. And she puts her hand behind " +
+			"her back.";
+	end;
+}
+a6_desk,205,189,5	duplicate(DeskFollower)	Yawning Follower#df0	4_M_FAIRYKID2
+a6_desk,205,183,7	duplicate(DeskFollower)	Follower with Sore Arms#df1	4_M_FAIRYKID4
+a6_desk,218,200,5	duplicate(DeskFollower)	Follower in a Scarf#df2	4_F_FAIRYKID2
+a6_desk,226,200,3	duplicate(DeskFollower)	Follower with a Latch#df3	4_M_FAIRYKID3
+a6_desk,239,189,3	duplicate(DeskFollower)	Follower with One Glove#df4	4_F_FAIRYKID3
+a6_desk,239,183,1	duplicate(DeskFollower)	Follower with One Boot#df5	4_M_FAIRYKID5
+
+-	script	DeskThing	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "dt", ""));
+	mes "[" + strnpcinfo(1) + "]";
+	mes .See$[.@k];
+	if (checkquest(90616) != 1 || A6Signed == 7)
+		close;
+	if (A6Carried)
+		mes "^777777(You can only carry one of these. If you take it, the " + $@DeskThing$[A6Carried - 1] + " goes " +
+			"back to where you found it.)^000000";
+	next;
+	if (select("Take it with you:Leave it") == 2)
+		close;
+	A6Carried = .@k + 1;
+	callfunc "F_DeskShow";
+	close2;
+	dispbottom "Three Signatures: you're carrying the " + $@DeskThing$[.@k] + ". Who in the candidates' camp wants it?",
+		0x99CCFF;
+	end;
+
+OnInit:
+	setarray .See$,
+		"^777777A lens out of a pair of spectacles, smoked brown, as wide as a cartwheel. Through it, the candle's " +
+			"only a dull spot.^000000",
+		"^777777On the ring of the big key hangs a small one, only as long as a rake. There's a tag on it that says " +
+			"\"DO NOT\", and then it's torn.^000000",
+		"^777777A silver thimble. It'd make a good helmet. Somebody has used it as a bucket.^000000",
+		"^777777A feather out of a pillow, as long as you are. It weighs nothing at all.^000000",
+		"^777777A pin with a glass head, as long as a spear. You find the sharp end first.^000000",
+		"^777777A match. It has never been struck.^000000",
+		"^777777A lump of sugar. There are tooth marks on one corner, and a note: \"Sorry.\"^000000";
+	end;
+
+OnPCLoadMapEvent:
+	if (strnpcinfo(2) == "dt0" && strcharinfo(3) == "a6_desk") {
+		callfunc "F_DeskShow";
+		callfunc "F_BiscuitMarks";
+	}
+	end;
+}
+a6_desk,152,64,4	duplicate(DeskThing)	Smoked Lens#dt0	4_ENERGY_YELLOW
+a6_desk,247,52,4	duplicate(DeskThing)	Key#dt1	4_ENERGY_YELLOW
+a6_desk,300,108,4	duplicate(DeskThing)	Thimble#dt2	4_ENERGY_YELLOW
+a6_desk,200,335,4	duplicate(DeskThing)	Feather#dt3	4_ENERGY_YELLOW
+a6_desk,68,96,4	duplicate(DeskThing)	Pin#dt4	4_ENERGY_YELLOW
+a6_desk,148,196,4	duplicate(DeskThing)	Match#dt5	4_ENERGY_YELLOW
+a6_desk,58,262,4	duplicate(DeskThing)	Sugar Lump#dt6	4_ENERGY_YELLOW
+
+// F_DeskShow: the attached player sees the things that are still lying there, but for the one they're carrying and
+// those they've given away, and while Three Signatures needs them their marks on the minimap.
+function	script	F_DeskShow	{
+	for (.@k = 0; .@k < $@DeskThings; .@k++) {
+		.@there = A6Carried != .@k + 1 && (.@k > 2 || !(A6Signed & 1 << .@k));
+		if (.@there)
+			cloakoffnpcself $@DeskThing$[.@k] + "#dt" + .@k;
+		else
+			cloakonnpcself $@DeskThing$[.@k] + "#dt" + .@k;
+		getmapxy .@m$, .@x, .@y, BL_NPC, $@DeskThing$[.@k] + "#dt" + .@k;
+		viewpoint .@there && checkquest(90616) == 1 && A6Signed != 7 ? 1 : 2, .@x, .@y, 101 + .@k, 0xFFCC44;
+	}
+	return;
+}
+
+// Everybody in the camp who isn't part of it
+a6_desk,233,174,3	script	Mislaid#a6	4_M_FAIRYFREAK,{
+	mes "[Mislaid]";
+	if (checkquest(90616) == 1 && A6Signed != 7) {
+		mes "I'll sign it! Lost luggage, that's me. Give it here. ^777777He pats his pockets.^000000 I had a pen. I " +
+			"had your paper, too. No, you've got it. ^0000FFKeep it away from me.^000000";
+		mes "What do they want? Well, they won't say. ^0000FFTheir followers will.^000000 Nobody tells a follower to " +
+			"keep quiet. Nobody remembers that they're there.";
+		close;
+	}
+	mes "Lost luggage. I'm the small god of it. ^777777He's sitting on a suitcase. It isn't his.^000000 I came here " +
+		"with forty followers. They're around somewhere.";
+	close;
+}
+a6_desk,222,205,4	script	Usher#a6	4_M_FAIRYSOLDIER,{
+	mes "[Usher]";
+	mes "Behind the rope, please. Nobody goes on the page. It's blank, and it's staying blank, ^0000FFuntil one of " +
+		"them has the pen^000000.";
+	mes "^777777There's a very small footprint on the corner of it. You both look at it, and nobody says " +
+		"anything.^000000";
+	close;
+}
+
+// The ribbon down to Folio, which isn't open yet
+a6_desk,18,214,5	script	Sign#a6d	2_BULLETIN_BOARD,{
+	mes "^777777\"BACK IN FIVE MINUTES.\" There's dust on it, as thick as your thumb. Behind it a red ribbon goes over " +
+		"the edge of the desk, a long way down, to where there's a light.^000000";
+	close;
+}
+
+//===== The Last Biscuit =====================================
+// The small god of the last one on the plate has had enough of it. Whoever takes the last piece of biscuit (99013) has
+// .Bites bites of it left (@bite). Once a second everything within .Sees cells that isn't hurt comes along
+// (UMOB_TRAILS), and up to .Mouths of those within 2 cells take a bite each. Ink keeps them off. It doesn't survive a
+// warp, but there's always another piece. The two at the game board are waiting for it.
+a6_desk,211,174,5	script	Manners#a6	4_M_FAIRYKID6,{
+	mes "[Manners]";
+	switch (checkquest(99013)) {
+	case -1:
+		if (checkquest(90615) != 2) {
+			mes "After you. No, after you. ^777777This goes on for a while.^000000";
+			close;
+		}
+		mes "After you. No, after you. ^777777This goes on for a while.^000000 I'm Manners. Small god of ^0000FFthe " +
+			"last one on the plate^000000. The one that nobody takes, because it'd be rude.";
+		next;
+		mes "[Manners]";
+		mes "There's a biscuit down by the big cup. Somebody had a bite of it, and left the piece lying there. It's " +
+			"been the last piece for six hundred years. Everybody on this desk has looked at it. ^0000FFI'd like " +
+			"somebody to eat it.^000000 I know what that does to me. I'm just so tired of holding my breath.";
+		mes "The rest of it? That isn't a biscuit anymore. That's a building.";
+		next;
+		mes "[Manners]";
+		mes "There are two at the ^0000FFgame board^000000, up in the northeast, who've been waiting for each other " +
+			"to move since before anybody believed in me. They must be starving.";
+		mes "^0000FFEverything that sees it will come along.^000000 They're no trouble, as long as you don't start " +
+			"any. They only want a bite. So don't let them get next to you.";
+		mes "^777777(" + callfunc("F_PowerLine", 235, 239) + ")^000000";
+		next;
+		if (select("I'll take it to them:Not now") == 2)
+			close;
+		setquest 99013;
+		callfunc "F_BiscuitMarks";
+		questinfo_refresh;
+		mes "[Manners]";
+		mes "It's in the northwest, right where the bite is. ^777777They close their eyes.^000000 I won't look.";
+		close;
+	case 1:
+		mes "Is it gone? ^777777They've got both hands over their eyes.^000000 No. I'd have felt it.";
+		mes "If somebody else gets the last bite, that's all right. ^0000FFThere'll be another piece.^000000 There " +
+			"always is.";
+		close;
+	}
+	mes "^777777They hold out a plate. There's one biscuit on it.^000000 I felt it go. And I shut my eyes, and I " +
+		"thought, well, that's that. And then somebody baked.";
+	mes "^0000FFThere's always a last one.^000000 I'd forgotten. That's how it works. After you!";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90615) == 2 && checkquest(99013) == -1";
+	end;
+}
+
+a6_desk,128,268,4	script	The Last Biscuit#lb	4_EP16_FOOD,{
+	mes "[The Last Biscuit]";
+	mes "^777777One piece of biscuit, right where the bite is. Everything around you is looking somewhere else, very " +
+		"carefully.^000000";
+	if (checkquest(99013) != 1 || @bite > 0)
+		close;
+	next;
+	if (select("Take it:Leave it. It'd be rude") == 2)
+		close;
+	close2;
+	if (@bite > 0 || checkquest(99013) != 1)
+		end;
+	@bite = .Bites;
+	getmapxy .@m$, @biteX, @biteY, BL_PC;
+	callfunc "F_BiscuitMarks";
+	mapannounce "a6_desk", strcharinfo(0) + " has taken the last biscuit!", bc_map, 0xFFE070;
+	dispbottom "The Last Biscuit: take it to the two at the game board, in the northeast. It's marked on your map. " +
+		"Don't let anything get next to you.", 0x99CCFF;
+	addtimer 1000, strnpcinfo(3) + "::OnBite";
+	end;
+
+OnBite:
+	if (@bite <= 0)
+		end;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (!Hp || .@m$ != "a6_desk" || distance(.@x, .@y, @biteX, @biteY) > .Far) {
+		callsub S_Gone, "The biscuit's in crumbs. Biscuits don't travel well, except on foot.";
+		end;
+	}
+	@biteX = .@x;
+	@biteY = .@y;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - .Sees, .@y - .Sees, .@x + .Sees, .@y + .Sees, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] < .@mob[UMOB_MAXHP] || .@mob[UMOB_MODE] & MD_STATUSIMMUNE)
+			continue;
+		if (.@mob[UMOB_CUT_OFF]) {
+			if (.@mob[UMOB_TRAILS] == getcharid(3))
+				setunitdata .@gids[.@i], UMOB_TRAILS, 0;
+			continue;
+		}
+		if (!.@mob[UMOB_TRAILS])
+			setunitdata .@gids[.@i], UMOB_TRAILS, getcharid(3);
+		else if (.@mob[UMOB_TRAILS] == getcharid(3) && distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) <= 2)
+			.@mouths++;
+	}
+	if (.@mouths) {
+		@bite -= min(.Mouths, .@mouths);
+		specialeffect2 EF_STEAL;
+		if (@bite <= 0) {
+			callsub S_Gone, "Somebody had the last bite.";
+			end;
+		}
+		showscript "Biscuit: " + @bite + " of " + .Bites + " bites left", getcharid(3), SELF;
+	}
+	addtimer 1000, strnpcinfo(3) + "::OnBite";
+	end;
+
+// S_Gone <text>: no more biscuit.
+S_Gone:
+	@bite = 0;
+	callfunc "F_BiscuitMarks";
+	dispbottom getarg(0) + " There's another piece where you found it.", 0xFFAA66;
+	return;
+
+OnInit:
+	.Bites = 15;
+	.Mouths = 3;
+	.Sees = 8;
+	.Far = 25;
+	end;
+}
+
+// F_BiscuitMarks: where the attached player's biscuit is, or where it goes.
+function	script	F_BiscuitMarks	{
+	getmapxy .@m$, .@x, .@y, BL_NPC, "The Last Biscuit#lb";
+	viewpoint checkquest(99013) == 1 && !@bite ? 1 : 2, .@x, .@y, 111, 0xFFCC44;
+	getmapxy .@m$, .@x, .@y, BL_NPC, "Red Piece#lb";
+	viewpoint checkquest(99013) == 1 && @bite ? 1 : 2, .@x, .@y, 112, 0xFFCC44;
+	return;
+}
+
+-	script	GamePiece	-1,{
+	mes "[" + strnpcinfo(1) + "]";
+	if (checkquest(99013) != 1 || @bite <= 0) {
+		if (checkquest(99013) == 2)
+			mes "^777777Crumbs. Only a few. They're both looking at the board, and they've both got their mouths " +
+				"full.^000000";
+		else
+			mes "It's " + (strnpcinfo(1) == "Red Piece" ? "her" : "his") + " turn.";
+		close;
+	}
+	mes "It's " + (strnpcinfo(1) == "Red Piece" ? "her" : "his") + " turn. ^777777A long silence.^000000 Is that a " +
+		"biscuit?";
+	next;
+	mes "[Red Piece]";
+	mes "You have it.";
+	mes "[White Piece]";
+	mes "No, you have it.";
+	next;
+	mes "^777777It breaks by itself, right down the middle. For a moment you'd swear that somebody very small was " +
+		"standing between them, and that they breathed out.^000000";
+	next;
+	if (@bite <= 0 || checkquest(99013) != 1)
+		close;
+	callfunc "F_SideDone", 99013, "#VacancyLegacy", 4, 250, "The Last Biscuit";
+	@bite = 0;
+	callfunc "F_SkySidePay", 60815;
+	callfunc "F_BiscuitMarks";
+	questinfo_refresh;
+	mes "[White Piece]";
+	mes "^777777With her mouth full.^000000 Is it a game, if nobody moves?";
+	mes "[Red Piece]";
+	mes "It's the best one I've ever played.";
+	close;
+}
+a6_desk,334,316,5	duplicate(GamePiece)	Red Piece#lb	4_M_KNIGHT_GOLD
+a6_desk,338,316,3	duplicate(GamePiece)	White Piece#lb	4_F_JOB_KNIGHT

@@ -45,8 +45,10 @@
 #include "date.hpp" // date type enum, date_get()
 #include "elemental.hpp"
 #include "goback.hpp"
+#include "followed.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
+#include "ink.hpp"
 #include "instance.hpp"
 #include "intif.hpp"
 #include "itemdb.hpp"
@@ -266,6 +268,7 @@ struct Script_Config script_config = {
 	"OnPCKillEvent", //kill_pc_event_name
 	"OnNPCKillEvent", //kill_mob_event_name
 	"OnNPCSlideEvent", //slide_mob_event_name (Custom)
+	"OnPCInkRingEvent", //ink_ring_event_name (Custom)
 	"OnPCLoginEvent", //login_event_name
 	"OnPCLogoutEvent", //logout_event_name
 	"OnPCLoadMapEvent", //loadmap_event_name
@@ -19542,6 +19545,10 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_HITSTAKEN, md->hits_taken.total);
 			getunitdata_sub(UMOB_TOPTAKEN, md->hits_taken.top);
 			getunitdata_sub(UMOB_PLAYERHITS, md->hits_by_players.total);
+			getunitdata_sub(UMOB_FOLLOWERS, md->faith.followers);
+			getunitdata_sub(UMOB_GOD, md->faith.believes ? md->master_id : 0);
+			getunitdata_sub(UMOB_TRAILS, md->faith.trails);
+			getunitdata_sub(UMOB_CUT_OFF, md->sc.hasSCE(SC_CUT_OFF) ? md->sc.getSCE(SC_CUT_OFF)->val1 : 0);
 			getunitdata_sub(UMOB_HITSDEALT, md->hits_dealt.total);
 			getunitdata_sub(UMOB_TOPDEALT, md->hits_dealt.top);
 			getunitdata_sub(UMOB_DUELIST, md->duelist);
@@ -19926,6 +19933,8 @@ BUILDIN_FUNC(setunitdata)
 			case UMOB_RES: md->base_status->res = (int16)value; calc_status = true; break;
 			case UMOB_MRES: md->base_status->mres = (int16)value; calc_status = true; break;
 			case UMOB_DAMAGETAKEN: md->damagetaken = (uint16)value; break;
+			case UMOB_GOD: followed_join(*md, value); break;
+			case UMOB_TRAILS: followed_behind(*md, value); break;
 			case UMOB_BRANCH: md->state.branch = value > 0; break;
 			case UMOB_KILLEVENT: md->state.killevent = value > 0; break;
 			case UMOB_DROPRATE: md->droprate = (uint16)value; break;
@@ -20510,6 +20519,20 @@ BUILDIN_FUNC(goback)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/// Puts ink on a player's boots for that many milliseconds. What they draw a ring around is cut off for that many
+/// (ink.hpp). Returns false if they already have some.
+///
+/// inkboots(<wet>,<cut off>{,<account_id>}) -> <bool>
+BUILDIN_FUNC(inkboots)
+{
+	map_session_data *sd;
+
+	if (!script_accid2sd(4, sd))
+		return SCRIPT_CMD_FAILURE;
+	script_pushint(st, ink_boots(*sd, script_getnum(st, 2), script_getnum(st, 3)));
+	return SCRIPT_CMD_SUCCESS;
+}
+
 /// Sends a monster back to its image right away, whole (goback.hpp). Returns whether it had one.
 ///
 /// unitgoback(<unit_id>) -> <bool>
@@ -20652,6 +20675,20 @@ BUILDIN_FUNC(unitdamagedby)
 			damage += entry.dmg;
 	}
 	script_pushint64(st, damage);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Gives a unit HP back. A Squid-ink crumble close to a monster takes its part (followed_crumbs), which setting its HP
+/// doesn't let it do.
+///
+/// unitheal <unit_id>,<hp>;
+BUILDIN_FUNC(unitheal)
+{
+	block_list *bl;
+
+	if (!script_rid2bl(2, bl) || status_isdead(*bl))
+		return SCRIPT_CMD_FAILURE;
+	status_heal(bl, std::max(0, script_getnum(st, 3)), 0, 0);
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -29342,12 +29379,14 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF2(unitwalk,"unitwalkto","ii?"),
 	BUILDIN_DEF(unitkill,"i"),
 	BUILDIN_DEF(goback,"i?"),
+	BUILDIN_DEF(inkboots,"ii?"),
 	BUILDIN_DEF(unitgoback,"i"),
 	BUILDIN_DEF(removemonster,"i"),
 	BUILDIN_DEF(unitwarp,"isii"),
 	BUILDIN_DEF(unitslide,"iii"),
 	BUILDIN_DEF(unitdamage,"ii??"),
 	BUILDIN_DEF(unitdamagedby,"i"),
+	BUILDIN_DEF(unitheal,"ii"),
 	BUILDIN_DEF(lasthitskill,""),
 	BUILDIN_DEF(unitattack,"iv?"),
 	BUILDIN_DEF(unitstopattack,"i"),

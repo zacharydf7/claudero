@@ -2005,6 +2005,9 @@ int32 status_heal(block_list *bl,int64 hhp,int64 hsp, int64 hap, int32 flag)
 		if (!(flag&8) && bl->type == BL_MOB && reinterpret_cast<mob_data*>(bl)->special_state.clone)
 			hp = 0;
 
+		if (!(flag&8) && bl->type == BL_MOB && hp > 0)
+			hp = static_cast<int32>(followed_crumbs(*bl, hp));
+
 		if((uint32)hp > status->max_hp - status->hp)
 			hp = status->max_hp - status->hp;
 	}
@@ -2989,13 +2992,14 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 	if (md->mob_id == MOBID_EMPERIUM)
 		flag|=4;
 
-	if (battle_config.slaves_inherit_speed && md->master_id)
+	// Custom: a small god's follower stays what it is (followed.hpp).
+	if (battle_config.slaves_inherit_speed && md->master_id && !md->faith.believes)
 		flag|=8;
 
 	if (md->master_id && md->special_state.ai>AI_ATTACK)
 		flag|=16;
 
-	if (md->master_id && battle_config.slaves_inherit_mode)
+	if (md->master_id && battle_config.slaves_inherit_mode && !md->faith.believes)
 		flag |= 32;
 
 	if (md->elite != MOBELITE_NONE)
@@ -9964,7 +9968,9 @@ bool status_isendure(const block_list& bl, t_tick tick, bool visible)
 	// Endure is forbidden on some maps, but the bonus is still set to true on such maps.
 	// That's why we need to check it here and disable the bonus to correctly mimic official behavior.
 	if (bl.m >= 0 && bl.type == BL_PC && !status_change_isDisabledOnMap(SC_ENDURE, map_getmapdata(bl.m))) {
-		if (static_cast<const map_session_data&>(bl).special_state.no_walk_delay)
+		// Custom: hits don't slow somebody down while their boots are drawing a line (ink.hpp).
+		if (static_cast<const map_session_data&>(bl).special_state.no_walk_delay
+			|| static_cast<const map_session_data&>(bl).ink.timer != INVALID_TIMER)
 			return true;
 	}
 

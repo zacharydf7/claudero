@@ -23,12 +23,12 @@ Morocc do.
   Divine, so an act's monsters drop its own stone and every earlier one. An hour of fighting gives a few of each. Once
   you've beaten the Valkyrie Queen at the end of Act 5, any monster can drop all five. The Refiners trade Shard Dust for
   any of them too. The monsters of Emberfall and every area after it also drop their area's own stone, for re-forging
-  gear and refining past +10: about one kill in 140, or one in 130 at the Forge's Heart and in the Unmade, but 10% from
-  mini-bosses and 40% from MVPs. The [Crafting page](/crafting?tab=refining) shows how many to expect in each act and
-  area.
+  gear and refining past +10: about one kill in 140, or one in 130 at the Forge's Heart and in the Unmade and one in 160
+  in the Vacancy, but 10% from mini-bosses and 40% from MVPs. The [Crafting page](/crafting?tab=refining) shows how many
+  to expect in each act and area.
 - **Warding Seals:** about one kill in 1,600 in Acts 1 to 3, one in 800 in Act 4 and one in 450 in Act 5, rising to one
-  in 280 in the third-class areas, the Unmade and the Standstill and one in 250 at the Forge's Heart, but 2% from
-  elites, 10% from mini-bosses and 40% from MVPs.
+  in 280 in the third-class areas, the Unmade and the Standstill, one in 300 in the Vacancy and one in 250 at the
+  Forge's Heart, but 2% from elites, 10% from mini-bosses and 40% from MVPs.
 - **Catalysts:** one for the monster's race and one for its element, each about one kill in 330. Elites drop each one 4%
   of the time, mini-bosses 15%, and MVPs drop both. Elites, mini-bosses and MVPs also drop a Skill Catalyst, Force or
   Flow, as often as their race catalyst.
@@ -177,7 +177,8 @@ Uniques come in seven tiers. Each tier rolls once per kill, but only on monsters
   where twice as many uniques share the tier. You need base level 170 to wear one, or 185 for those from the Forge's
   Heart.
 - **Tier 7, Unwritten** (gold): monsters of level 200 and up, about one kill in 50,000, or one in 25,000 from level 215,
-  where twice as many uniques share the tier. You need base level 200 to wear one, or 215 for those from the Standstill.
+  where twice as many uniques share the tier. You need base level 200 to wear one, 215 for those from the Standstill, and
+  235 for those from the Vacancy.
 
 Each unique also has a lowest monster level, so a monster drops only uniques it's high enough level for. Elites roll
 0.5% for each of the first three tiers, 0.1% for Tier 4 and 0.2% for Tiers 5 to 7. Mini-bosses roll 1.5% for Tier 2, 1%

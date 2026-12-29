@@ -27,9 +27,11 @@
 #include "battle.hpp"
 #include "clif.hpp"
 #include "elemental.hpp"
+#include "followed.hpp"
 #include "goback.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
+#include "ink.hpp"
 #include "intif.hpp"
 #include "itemdb.hpp"
 #include "log.hpp"
@@ -1033,6 +1035,9 @@ int32 mob_linksearch(block_list *bl,va_list ap)
 	target_id = va_arg(ap, int32);
 	tick=va_arg(ap, t_tick);
 
+	if (ink_apart(*bl, *va_arg(ap, block_list *)))
+		return 0;
+
 	// Check if mob qualifies for assistance
 	// Line of sight to the ally is already checked at this point
 	// No valid path to the target is required
@@ -1568,6 +1573,7 @@ int32 mob_spawn (mob_data *md)
 	if (md->spawn)
 		mob_roll_elite(*md);
 	status_calc_mob(md, SCO_FIRST);
+	followed_spawn(*md);
 	md->attacked_id = 0;
 	md->norm_attacked_id = 0;
 	md->target_id = 0;
@@ -1947,6 +1953,10 @@ static int32 mob_ai_sub_hard_slavemob(mob_data *md,t_tick tick)
 	bl=map_id2bl(md->master_id);
 
 	if (!bl || status_isdead(*bl)) {
+		if (md->faith.believes) {	// Custom: it lives on without its god
+			followed_free(*md);
+			return 0;
+		}
 		status_kill(md);
 		return 1;
 	}
@@ -2000,7 +2010,8 @@ static int32 mob_ai_sub_hard_slavemob(mob_data *md,t_tick tick)
 	}
 
 	//Avoid attempting to lock the master's target too often to avoid unnecessary overload. [Skotlex]
-	if (DIFF_TICK(tick, md->last_linktime) >= MIN_MOBLINKTIME && !md->target_id)
+	// Custom: a line of ink between them keeps it out of its master's fights (ink.hpp).
+	if (DIFF_TICK(tick, md->last_linktime) >= MIN_MOBLINKTIME && !md->target_id && !ink_apart(*md, *bl))
   	{
 		struct unit_data *ud = unit_bl2ud(bl);
 
@@ -2276,6 +2287,12 @@ static bool mob_ai_sub_hard(mob_data *md, t_tick tick)
 
 	if (md->ud.skilltimer != INVALID_TIMER)
 		return false;
+
+	// Custom: it trails whoever beat its god
+	if (md->faith.trails != 0) {
+		followed_trail(*md);
+		return true;
+	}
 
 	// Abnormalities
 	if(( md->sc.opt1 && md->sc.opt1 != OPT1_STONEWAIT && md->sc.opt1 != OPT1_BURNING ) || status_db.hasSCF(&md->sc, SCF_MOBLOSETARGET)) {//Should reset targets.
@@ -3126,8 +3143,8 @@ int32 mob_deleteslave_sub(block_list *bl,va_list ap)
 
 	id=va_arg(ap,int32);
 	if (md->master_id > 0 && md->master_id == id) {
-		// An elite's minions stay and keep their rewards.
-		if (md->elite == MOBELITE_MINION)
+		// An elite's minions stay and keep their rewards, as does what believed in it (followed.hpp).
+		if (md->elite == MOBELITE_MINION || md->faith.believes)
 			md->master_id = 0;
 		else
 			status_kill(bl);
@@ -3335,6 +3352,8 @@ void mob_damage(mob_data *md, block_list *src, int32 damage)
 	mob_elite_damaged(*md);
 	mob_footing(*md, src);
 	goback_hurt(*md);
+	if (src != nullptr)
+		followed_hurt(*md);
 
 	if (battle_config.show_mob_info&3)
 		clif_name_area(md);
@@ -3706,6 +3725,7 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 			bonus += SOFT_EXP;
 		if (md->pile_landing)	// Custom: its own pile killed it (stopped.hpp)
 			bonus += STOPPED_EXP;
+		bonus += followed_exp(*md);	// Custom: what still stood by it (followed.hpp)
 
 		for( i = 0; i < md->dmglog.size(); i++ ){
 			const s_dmglog& entry = md->dmglog[i];
@@ -4360,6 +4380,9 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 		delete_timer(md->deletetimer,mob_timer_delete);
 		md->deletetimer = INVALID_TIMER;
 	}
+	followed_free(*md);
+	followed_fallen(*md, src);
+
 	/**
 	 * Only loops if necessary (e.g. a poring would never need to loop)
 	 **/
@@ -4852,7 +4875,7 @@ int32 mob_getfriendhprate_sub(block_list *bl,va_list ap)
 	if ((*fr) != nullptr) //A friend was already found.
 		return 0;
 
-	if (battle_check_target(md,bl,BCT_ENEMY)>0)
+	if (battle_check_target(md,bl,BCT_ENEMY)>0 || ink_apart(*md, *bl))
 		return 0;
 
 	rate = get_percentage(status_get_hp(bl), status_get_max_hp(bl));
@@ -4929,7 +4952,7 @@ int32 mob_getfriendstatus_sub( block_list *bl, va_list ap ){
 	if( mmd->id == bl->id && !(battle_config.mob_ai&0x10) )
 		return 0;
 
-	if (battle_check_target(mmd,bl,BCT_ENEMY)>0)
+	if (battle_check_target(mmd,bl,BCT_ENEMY)>0 || ink_apart(*mmd, *bl))
 		return 0;
 
 	int64 cond1 = va_arg( ap, int64 );
@@ -5730,7 +5753,9 @@ s_mob_db::s_mob_db()
 	this->unfinished = false;
 	this->grows_into = 0;
 	this->grew_from = 0;
+	this->followers = 0;
 	this->goes_back = false;
+	this->ink = INK_NOTHING;
 	this->group_id = {};
 	this->title = {};
 }
@@ -6216,6 +6241,21 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 
 	if (this->nodeExists(node, "GrowsInto") && !this->asString(node, "GrowsInto", mob->older))
 		return 0;
+
+	if (this->nodeExists(node, "Followers") && !this->asUInt16(node, "Followers", mob->followers))
+		return 0;
+
+	if (this->nodeExists(node, "Ink")) {
+		std::string habit;
+
+		if (!this->asString(node, "Ink", habit))
+			return 0;
+		if (habit != "Drinks" && habit != "Sheds") {
+			this->invalidWarning(node["Ink"], "Unknown ink habit %s.\n", habit.c_str());
+			return 0;
+		}
+		mob->ink = habit == "Drinks" ? INK_DRINKS : INK_SHEDS;
+	}
 
 	if (this->nodeExists(node, "GoesBack") && !this->asBool(node, "GoesBack", mob->goes_back))
 		return 0;

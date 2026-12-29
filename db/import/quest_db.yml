@@ -1111,6 +1111,10 @@ Body:
     Title: "One More Second: Clear the Quay"
   - Id: 90614
     Title: "One More Second: The Clock"
+  - Id: 90615
+    Title: Position Vacant
+  - Id: 90616
+    Title: "Who Gets the Pen: Three Signatures"
   - Id: 99001
     Title: Something in Here
   - Id: 99002
@@ -1133,6 +1137,8 @@ Body:
     Title: Keepsake
   - Id: 99012
     Title: Roll Call
+  - Id: 99013
+    Title: The Last Biscuit
   - Id: 99005
     Title: "Wanted: Elites"
   - Id: 90101
@@ -1367,6 +1373,8 @@ Body:
     Title: "Hat: Octopus Hat"
   - Id: 96065
     Title: "Hat: Valkyrie Feather Band"
+  - Id: 96076
+    Title: "Hat: Teacup Hat"
   - Id: 96075
     Title: "Hat: Time Keeper Hat"
   - Id: 96074
@@ -1476,6 +1484,18 @@ Body:
     Title: "The Clock: Page Two"
   - Id: 97088
     Title: "The Clock: The Pencil"
+  - Id: 97089
+    Title: "Three Signatures: Nodd's Candle"
+  - Id: 97090
+    Title: "Three Signatures: Nodd's Shade"
+  - Id: 97091
+    Title: "Three Signatures: Ajar's Visitors"
+  - Id: 97092
+    Title: "Three Signatures: Ajar's Evening"
+  - Id: 97093
+    Title: "Three Signatures: Tally's Sewing"
+  - Id: 97094
+    Title: "Three Signatures: Tally's Question"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

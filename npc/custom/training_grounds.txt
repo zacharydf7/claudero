@@ -22,7 +22,7 @@ function	script	F_DrillEnter	{
 		.@id = instance_create("Training Grounds", IM_NONE, .@who);
 		if (.@id > 0) {
 			$@DrillYard[.@who] = .@id;
-			setinstancevar 'Start, cap_value(BaseLevel, 1, 250), .@id;
+			setinstancevar 'Start, BaseLevel, .@id;
 			for (.@p = 0; .@p < 4; .@p++)
 				donpcevent instance_npcname("Training Post#tg" + .@p, .@id) + "::OnSetUp";
 		}
@@ -250,7 +250,7 @@ drill_yard,80,55,4	script	Training Post#tg0	2_BOARD1,{
 			callsub S_Change, .@p;
 			break;
 		case 3:
-			'Start = cap_value(BaseLevel, 1, 250);
+			'Start = BaseLevel;
 			callsub S_Reset, .@p;
 			break;
 		default:
@@ -420,9 +420,9 @@ S_Change:
 		switch (.@pick) {
 		case 1:
 			mes "[Training Post]";
-			mes "Its level, from 1 to 250. Its stats match a typical monster of that level, except a DEF or MDEF you've set " +
+			mes "Its level, from 1 to " + $@PowerLast + ". Its stats match a typical monster of that level, except a DEF or MDEF you've set " +
 				"yourself.";
-			input .@v, 1, 250;
+			input .@v, 1, $@PowerLast;
 			next;
 			'Level[.@p] = .@v;
 			break;

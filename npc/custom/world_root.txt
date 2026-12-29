@@ -18,7 +18,7 @@
 //= - Windfalls (60770 to 60775) lie in the side tunnels. A player carries three at most, and only for the run.
 //= - Floor 1's monsters are level 200, and every two floors add one. They're raised as a Waystone's are (F_WayScale), and
 //=   a kill pays at least what one of its tier does (F_WayKill), so 'WayTier is set, and 'Venture keeps the run from
-//=   being taken for a Waystone. The strength table ends at $@RootCap, and past it 'WayHp and 'WayAtk go on.
+//=   being taken for a Waystone. Floors gain levels up to $@RootCap, and past it 'WayHp and 'WayAtk go on.
 //= - Boss floors pay Deepwood Knots (60776), which the Collector takes in place of a spare copy (F_RankKnots,
 //=   collections.txt).
 //= RootBest[<players>] is a character's deepest floor in a party of that size, for the site. #RootLetters has a bit for
@@ -43,7 +43,7 @@ OnInit:
 	$@RootStuckNear = 4;	// how far it reaches
 	$@RootLanterns = 3;
 	$@RootCarry = 3;	// Windfalls a player can carry
-	$@RootCap = 250;	// the last level of $@PowerCurve
+	$@RootCap = 250;	// the last level a floor can have
 	// What a finished floor pays, as a percent of a Waystone's chest of its tier, and what a boss's floor does. With them
 	// an hour down here gives about the EXP of an hour of Waystones.
 	$@RootPay = 35;
