@@ -8,7 +8,8 @@ import { type BuildData, buildPage, itemOrigins } from "../src/buildGuideViews.t
 import { canWear } from "../src/calc/benchmark.ts";
 import { Game } from "../src/calc/game.ts";
 import { computeStatus, STATS } from "../src/calc/status.ts";
-import { affixPool, craftedRange, dropRange, isEndgame, itemTier, loadCrafting, reviewGear } from "../src/crafting.ts";
+import { type AffixFamily, affixPool, craftedRange, dropRange, isEndgame, itemTier, loadCrafting, reviewGear, stepValue }
+  from "../src/crafting.ts";
 import { loadDatabase } from "../src/database.ts";
 import { loadItemUses } from "../src/items.ts";
 import { loadObtainable } from "../src/obtainable.ts";
@@ -87,6 +88,14 @@ test("cards_ShouldFitTheirSlots_WhenGivenEveryGuide", () => {
     .map((id) => `${GAME.item(id).name} in ${slot}`)));
 });
 
+/** The most a dropped piece's bonus reaches on an endgame unique at a step: the best that Tier 4 gear drops with, since
+ * nothing above it that isn't a charm or a unique does, moved in before the first re-forge. */
+function movedMost(family: AffixFamily, option: number, step: number) {
+  let value = dropRange(family, 4)[1];
+  for (let from = 0; from < step; from++) value = stepValue(CRAFTING, 5, from, from + 1, option, value);
+  return value;
+}
+
 /** Which of a piece's bonuses it can't have at a level: from a monster or, once maxed, the most a shard gives. A bonus
  * moved into an endgame unique can be small, but it never beats a monster's best. Bonuses past the most a piece holds
  * can't be there either: 4, or for an endgame unique 1, and 2 from +20. */
@@ -98,7 +107,8 @@ function impossibleRolls({ item, step = 0, refine = 0, rolls = [] }: Piece, leve
   return rolls.filter(([id, value], i) => {
     const family = CRAFTING.families.find(({ options }) => options.includes(id));
     const [low, high] = family && tier ? (crafted && !moved ? craftedRange : dropRange)(family, tier, share) : [0, 0];
-    return i >= held || !family?.weights[affixPool(DATABASE, item)] || value > high
+    return i >= held || !family?.weights[affixPool(DATABASE, item)]
+      || value > (moved && !crafted ? movedMost(family, id, step) : high)
       || value < (crafted ? high : moved ? 1 : low);
   }).map(([id]) => `${GAME.item(item).name} with bonus ${id}`);
 }
@@ -107,6 +117,16 @@ test("gear_ShouldAskOnlyForBonusesItCanRollAtThatLevel_WhenGivenEveryGuide", () 
   everyStage((stage) => [...stage.gear.flatMap((row) => impossibleRolls(row, stage.level, false)),
     ...maxed(stage).gear.filter((_, i) => stage.gear[i].best)
       .flatMap((row) => impossibleRolls(row, stage.level, true))]);
+});
+
+// movedMost needs the bonus to have been there since before the first re-forge.
+test("gear_ShouldKeepAnEndgameUniquesMovedBonus_WhenAStageLeavesItInItsSlot", () => {
+  everyStage((stage, guide) => {
+    const before = guide.stages[guide.stages.indexOf(stage) - 1]?.gear ?? [];
+    return stage.gear.filter(({ slot, item, rolls }) => isEndgame(CRAFTING, DATABASE, item)
+      && before.some((row) => row.slot === slot && row.item === item && row.rolls?.[0]?.[0] !== rolls?.[0]?.[0]))
+      .map(({ item }) => GAME.item(item).name);
+  });
 });
 
 test("gear_ShouldBeReforgedNoFurtherThanTheLevelAllows_WhenGivenEveryGuide", () => {

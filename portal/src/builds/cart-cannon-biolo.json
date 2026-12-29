@@ -103,7 +103,7 @@
   "**As a Genetic:** equip cannonballs, because each shot uses one, and cast {skill:2478} every 90 seconds. Then aim {skill:2477} at the middle of a group and hold it. Stay at the edge of its range.",
   "**On a boss:** keep your HP above 80%. Put the potion on its own key and press it after every hit you take. With the Max HP this guide asks for, the big attacks only kill you when you're already hurt.",
   "Save {skill:5014} for a boss that worries you: it lasts 30 seconds and comes back after 50 minutes.",
-  "**About the times in this guide:** the test characters were played by a simple script, with exactly the gear listed. Unless it says otherwise, they fought each boss alone, on open ground outside its own map. On its own map a boss has helpers and tricks, and most can't lose too much HP at once, so expect to take longer. The guides to [the Hollows](/guide/hollows), [the Descent](/guide/descent), [the Throne](/guide/throne), [Emberfall](/guide/ember), [the Glassfall](/guide/glass), [the Tidefall](/guide/tide), [Soulfall](/guide/soul), [Skyfall](/guide/sky), [the Forge's Heart](/guide/forge) and [the Unmade](/guide/unmade) say what each one does."
+  "**About the times in this guide:** the test characters were played by a simple script, with exactly the gear listed. Unless it says otherwise, they fought each boss alone, on open ground outside its own map. On its own map a boss has helpers and tricks, and most can't lose too much HP at once, so expect to take longer. The guides to [the Hollows](/guide/hollows), [the Descent](/guide/descent), [the Throne](/guide/throne), [Emberfall](/guide/ember), [the Glassfall](/guide/glass), [the Tidefall](/guide/tide), [Soulfall](/guide/soul), [Skyfall](/guide/sky) and [the Forge's Heart](/guide/forge) say what each one does."
  ],
  "granted": [
   "{item:61537}: every third {skill:2477} also fires at one more monster within 5 cells of your target. From +15, every second one does.",
@@ -1096,7 +1096,7 @@
     "**After Skill Delay to about 80%** along with it. That's all your attack speed can use in this set.",
     "**Slots and cards.** 55% more damage and three times the staying power. Fill the sword first: two {item:63837}s and two {item:63835}s. Two {item:63119}s and one {item:63842} take your ranged damage to its limit, so all the other cards give HP.",
     "**Refining to +12.** 12% more damage and a fifth more staying power.",
-    "**{item:67132} and {item:67134}** from the Fallen Monastery, a [Venture](/guide/ventures) for levels 90 to 99 that starts at Brother Anselm in Skyreach. One chest in three holds a Masterwork, picked from four, so count on about 12 runs for each. Go before level 105: after that the chest gives less, and from level 120 nothing."
+    "**{item:67132} and {item:67134}** from the Fallen Monastery, a [Venture](/guide/ventures) for levels 90 to 99 that starts at Brother Anselm in Skyreach. Only your first chest each day can hold a Masterwork: one in three does, picked from four, so count on about 12 days for each. Go before level 105: after that the chest gives less, and from level 120 nothing."
    ],
    "roadmap": [
     {
@@ -1620,7 +1620,7 @@
      "cards": [63195],
      "refine": 7,
      "step": 5,
-     "rolls": [[158, 70]],
+     "rolls": [[158, 55]],
      "budget": 67126,
      "best": {
       "cards": [63996, 63996],
@@ -1628,7 +1628,7 @@
       "step": 6,
       "rolls": [[17, 312], [166, 37]]
      },
-     "why": "STR +25, INT +20, {skill:2477} +20%, and every third shot also fires at one more monster. The Artisan can move one bonus onto it from another piece for 300,000 zeny, which destroys the other piece."
+     "why": "STR +25, INT +20, {skill:2477} +20%, and every third shot also fires at one more monster. The Artisan can move one bonus onto it from another accessory for 300,000 zeny, which destroys the other accessory. Do that before you re-forge it, because re-forging makes the bonus bigger. To reach the 55% listed here, it has to start at 46% or more, so take it from a Tier 4 accessory such as the {item:67013}."
     },
     {
      "slot": "EQI_SHADOW_WEAPON",
@@ -1957,7 +1957,7 @@
      "cards": [63195],
      "refine": 9,
      "step": 7,
-     "rolls": [[7, 36]],
+     "rolls": [[158, 59]],
      "budget": 67126,
      "best": {
       "cards": [63996, 63996],

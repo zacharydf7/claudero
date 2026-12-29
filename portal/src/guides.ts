@@ -22,8 +22,23 @@ export const GUIDE_OPENS: Record<string, { key: string } & ({ from: number } | {
 };
 
 export function loadGuides(): Guide[] {
-  return GUIDE_ORDER.map((slug) =>
-    parseGuide(slug, readFileSync(new URL(`./guides/${slug}.md`, import.meta.url), "utf8")));
+  return GUIDE_ORDER.map((slug) => {
+    const guide = parseGuide(slug, readFileSync(new URL(`./guides/${slug}.md`, import.meta.url), "utf8"));
+    const ids: string[] = [];
+    return { ...guide, html: guide.html.replace(HEADING, (_, level, title) => {
+      ids.push(headingId(title, ids));
+      return `<h${level} id="${ids.at(-1)}">${title}</h${level}>`;
+    }) };
+  });
+}
+
+const HEADING = /<h([23])>(.+?)<\/h\1>/g;
+
+/** The ID a link reaches a heading by, such as "the-splash", numbered if one before it on the page has the same. */
+export function headingId(title: string, taken: string[]) {
+  const name = title.toLowerCase().replace(/<[^>]+>|&#?\w+;/g, "").replace(/[^a-z0-9]+/g, "-");
+  const same = taken.filter((id) => id === name || new RegExp(`^${name}-\\d+$`).test(id)).length;
+  return same ? `${name}-${same + 1}` : name;
 }
 
 /** A guide from its Markdown: a "# Title" line, then the text renderMarkdown takes. */

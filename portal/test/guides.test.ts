@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { loadActs } from "../src/acts.ts";
 import { loadAdventures } from "../src/adventures.ts";
@@ -38,6 +38,19 @@ test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
     ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "flats", "spires", "crypt", "canyon", "burrow", "wastes", "oasis", "wells", "valley", "road", "descent", "sun-coins", "strangler", "briarwood", "webwood", "grotto", "rootdeep", "jungle", "sinkmire", "ruins", "archive", "coast", "shipgraveyard", "cove", "isle", "temple", "throne", "ember", "glass", "tide", "soul", "sky", "forge", "fourth", "unmade", "root", "standstill", "hall", "reckoning", "commands", "camp", "loot", "garden", "gathering", "shadow-gear", "training", "masterworks",
       "stars", "crafting", "hatter", "marks", "album", "legacy", "mastery", "lasting", "armory", "ascendancy",
       "ventures", "waystones", "rifts", "relics", "christmas"]);
+});
+
+test("loadGuides_ShouldGiveTheHeadingItsId_WhenAPageLinksToIt", () => {
+  const guides = new Map(loadGuides().map(({ slug, html }) => [slug, html]));
+  const links = [...guides].flatMap(([slug, html]) => [...html.matchAll(/href="#([^"]+)"/g)].map(([, id]) => [slug, id]));
+  for (const folder of ["../src/", "../src/guides/", "../src/builds/"]) {
+    for (const file of readdirSync(new URL(folder, import.meta.url)).filter((name) => /\.(ts|md|json)$/.test(name))) {
+      const text = readFileSync(new URL(folder + file, import.meta.url), "utf8");
+      links.push(...[...text.matchAll(/\/guide\/([\w-]+)#([\w-]+)/g)].map(([, slug, id]) => [slug, id]));
+    }
+  }
+  assert.ok(links.length > 10);
+  assert.deepEqual(links.filter(([slug, id]) => !guides.get(slug)?.includes(` id="${id}">`)), []);
 });
 
 // The Guide page shows each summary inside its guide's link, so a link in one would nest.

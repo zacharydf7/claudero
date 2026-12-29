@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { type Database, plainLine } from "./database.ts";
 import { type GardenData, type GardenPlant, nextPlot, parentsOf, RESTS } from "./garden.ts";
-import { type Guide, parseGuide } from "./guides.ts";
+import { type Guide, headingId, parseGuide } from "./guides.ts";
 import type { Bestiary, BestiaryMonster } from "./journal.ts";
 import type { Obtainable } from "./obtainable.ts";
 import { canWear, UNIQUE_TIERS, type UniqueData } from "./uniques.ts";
@@ -101,9 +101,7 @@ function findSections(html: string) {
       parts.push(whole);
       continue;
     }
-    const name = title.toLowerCase().replace(/<[^>]+>|&#?\w+;/g, "").replace(/[^a-z0-9]+/g, "-");
-    const same = sections.filter(({ id }) => id === name || new RegExp(`^${name}-\\d+$`).test(id)).length;
-    const id = same ? `${name}-${same + 1}` : name;
+    const id = headingId(title, sections.map((section) => section.id));
     sections.push({ id, title, level: Number(level), open: "", hidden: "", links: [] });
     parts.push(`<h${level} id="${id}">${title}</h${level}>`);
   }

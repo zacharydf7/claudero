@@ -3438,7 +3438,7 @@ test("builds_ShouldListOnlyTheGuidesThatFit_WhenGivenAClassStageStyleOrSearch", 
   for (const query of ["", "?class=24&stage=glassfall&style=ranged", "?q=desperado", "?stage=nonsense"]) {
     assert.ok(await shown(query), query);
   }
-  for (const query of ["?class=7", "?stage=endgame", "?style=caster", "?q=storm+gust"]) {
+  for (const query of ["?class=7", "?stage=third", "?style=caster", "?q=storm+gust"]) {
     assert.ok(!await shown(query), query);
   }
 });
@@ -3455,11 +3455,11 @@ test("databaseItem_ShouldNameTheMasterworkItIsAttunedFrom_WhenGivenAnAttunedOne"
 
 test("build_ShouldShowTheStageAskedForOrTheFirst_WhenGivenAStage", async () => {
   const { get } = withBuildPages();
-  const text = async (query: string) => (await get(`/guide/builds/point-blank-gunslinger${query}`)).text();
+  const text = async (query: string) => (await get(`/guide/builds/cart-cannon-biolo${query}`)).text();
   assert.match(await text(""), /<h2 id="stage">Beginner: Act 1<\/h2>/);
-  // Its Emberfall stage goes on to the Glassfall.
-  for (const stage of ["emberfall", "glassfall"]) {
-    assert.match(await text(`?stage=${stage}`), /<h2 id="stage">Emberfall to Glassfall: levels 99 to 120<\/h2>/, stage);
+  // Its Emberfall stage goes on to the Tidefall.
+  for (const stage of ["emberfall", "glassfall", "tidefall"]) {
+    assert.match(await text(`?stage=${stage}`), /<h2 id="stage">Emberfall to Tidefall: levels 105 to 140<\/h2>/, stage);
   }
 });
 
