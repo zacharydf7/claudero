@@ -16357,6 +16357,18 @@ BUILDIN_FUNC(homheal)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+// Custom: homswap(<class>); turns the attached player's Homunculus S into another one while it's out and alive (hom_swap).
+// 1 if it changed.
+BUILDIN_FUNC(homswap)
+{
+	map_session_data *sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+	script_pushint(st, sd->hd != nullptr && hom_swap(*sd->hd, script_getnum(st, 2)));
+	return SCRIPT_CMD_SUCCESS;
+}
+
 // Custom: homskilllv("<skill name>"); the level the attached player's homunculus has learned a skill at, 0 for none.
 BUILDIN_FUNC(homskilllv)
 {
@@ -29183,6 +29195,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(homactive,""),
 	BUILDIN_DEF(homheal,"ii"),
 	BUILDIN_DEF(homskilllv,"s"),
+	BUILDIN_DEF(homswap,"i"),
 	BUILDIN_DEF(getmercinfo,"i?"),
 	BUILDIN_DEF(checkequipedcard,"i"),
 	BUILDIN_DEF(jump_zero,"il"), //for future jA script compatibility

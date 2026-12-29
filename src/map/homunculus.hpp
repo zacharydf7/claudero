@@ -198,6 +198,28 @@ public:
 
 extern HomunculusDatabase homunculus_db;
 
+/// Custom: how much of its damage to monsters a homunculus does, in %, from a base level of its owner's up
+struct s_homunculus_rate {
+	uint16 level;
+	int32 hits;		///< Its own hits
+	int32 skills;	///< Its attack skills
+};
+
+class HomunculusRateDatabase : public TypesafeYamlDatabase<uint16, s_homunculus_rate> {
+public:
+	HomunculusRateDatabase() : TypesafeYamlDatabase("HOMUNCULUS_RATE_DB", 1) {
+
+	}
+
+	const std::string getDefaultLocation() override;
+	uint64 parseBodyNode(const ryml::NodeRef& node) override;
+
+	// Additional
+	s_homunculus_rate findForLevel(uint16 level);
+};
+
+extern HomunculusRateDatabase homunculus_rate_db;
+
 /// Check Homunculus Class ID
 #define homdb_checkid(id) ((id) >=  HM_CLASS_BASE && (id) <= HM_CLASS_MAX)
 
@@ -222,6 +244,7 @@ int32 hom_ressurect(map_session_data *sd, unsigned char per, int16 x, int16 y);
 void hom_revive(homun_data *hd, uint32 hp, uint32 sp);
 void hom_reset_stats(homun_data *hd);
 int32 hom_shuffle(homun_data *hd); // [Zephyrus]
+bool hom_swap(homun_data &hd, int32 class_);
 void hom_save(homun_data *hd);
 bool hom_call(map_session_data *sd);
 bool hom_create_request(map_session_data *sd, int32 class_);

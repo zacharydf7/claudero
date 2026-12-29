@@ -5682,6 +5682,21 @@ int32 status_calc_homunculus_(homun_data *hd, uint8 opt)
 	if((skill_lv = hom_checkskill(hd, HLIF_BRAIN)) > 0)
 		status->max_sp += skill_lv * status->max_sp / 100;
 
+	if (opt&SCO_FIRST) {
+		hd->battle_status.hp = hom.hp;
+		hd->battle_status.sp = hom.sp;
+		if(hom.class_ == 6052) // Eleanor
+			sc_start(hd, hd, SC_STYLE_CHANGE, 100, MH_MD_FIGHTING, INFINITE_TICK);
+	}
+
+#ifndef RENEWAL
+	status->rhw.atk = status->dex;
+	status->rhw.atk2 = status->str + hom.level;
+#endif
+
+	status_calc_misc(hd, status, hom.level);
+
+	// Custom: after status_calc_misc, which sets base ATK and MATK, or these skills do nothing.
 	if((skill_lv = hom_checkskill(hd, MH_CLASSY_FLUTTER)) > 0) {
 		status->matk_min += 100 + 60* skill_lv;
 		status->matk_max += 100 + 60* skill_lv;
@@ -5707,32 +5722,23 @@ int32 status_calc_homunculus_(homun_data *hd, uint8 opt)
 		status->batk += 100 + 60* skill_lv;
 	}
 
-	if (opt&SCO_FIRST) {
-		hd->battle_status.hp = hom.hp;
-		hd->battle_status.sp = hom.sp;
-		if(hom.class_ == 6052) // Eleanor
-			sc_start(hd, hd, SC_STYLE_CHANGE, 100, MH_MD_FIGHTING, INFINITE_TICK);
-	}
-
-#ifndef RENEWAL
-	status->rhw.atk = status->dex;
-	status->rhw.atk2 = status->str + hom.level;
-#endif
-
-	status_calc_misc(hd, status, hom.level);
-
 	// A share of its owner's base status (stats, gear, passive skills, Paragon and scripted bonuses; status changes that
 	// raise stats directly, such as Blessing, don't count), so it keeps up as its owner grows (homunculus_owner_share).
 	// Its MATK share is added in status_calc_bl_main, which works pre-renewal MATK out again from INT.
 	if (hd->master && battle_config.homunculus_owner_share > 0) {
 		const status_data &owner = hd->master->base_status;
 		const int32 share = battle_config.homunculus_owner_share;
+#ifdef RENEWAL
+		const int32 most = SHRT_MAX;	// In renewal, 99 is no limit: a homunculus passes it by itself.
+#else
+		const int32 most = 99;
+#endif
 
 		status->max_hp += owner.max_hp * share / 100;
 		status->batk += (owner.batk + owner.rhw.atk + owner.rhw.atk2 + owner.lhw.atk + owner.lhw.atk2) * share / 100;
-		status->def = cap_value(status->def + owner.def * share / 100, 0, 99);
+		status->def = cap_value(status->def + owner.def * share / 100, 0, most);
 		status->def2 += owner.def2 * share / 100;
-		status->mdef = cap_value(status->mdef + owner.mdef * share / 100, 0, 99);
+		status->mdef = cap_value(status->mdef + owner.mdef * share / 100, 0, most);
 		status->mdef2 += owner.mdef2 * share / 100;
 		status->hit += owner.hit * share / 100;
 		status->flee += owner.flee * share / 100;
@@ -6408,6 +6414,30 @@ void status_calc_state( block_list& bl, status_change& sc, std::shared_ptr<s_sta
 }
 
 /**
+ * Custom: adds a homunculus's share of its owner's MATK (homunculus_owner_share, see status_calc_homunculus_), and
+ * SC_INCMATKRATE, which players get through matk_rate (Bondkeeper's Locket).
+ */
+static void status_hom_matk(const homun_data& hd, status_change* sc, int32& matk_min, int32& matk_max)
+{
+	if (const map_session_data* master = hd.master; master != nullptr) {
+		const status_data& owner = master->base_status;
+		// Flat MATK bonuses (bMatk) aren't in the owner's base MATK: add them as its own battle MATK does.
+		int32 flat = master->bonus.ematk + master->bonus.ematk_hidden;
+
+#ifdef RENEWAL
+		flat += owner.rhw.matk + owner.lhw.matk;	// Nor is a weapon's MATK.
+#endif
+		flat = flat * master->matk_rate / 100;
+		matk_min += (owner.matk_min + flat) * battle_config.homunculus_owner_share / 100;
+		matk_max += (owner.matk_max + flat) * battle_config.homunculus_owner_share / 100;
+	}
+	if (sc != nullptr && sc->getSCE(SC_INCMATKRATE)) {
+		matk_min += matk_min * sc->getSCE(SC_INCMATKRATE)->val1 / 100;
+		matk_max += matk_max * sc->getSCE(SC_INCMATKRATE)->val1 / 100;
+	}
+}
+
+/**
  * Recalculates parts of an objects status according to specified flags
  * See [set_sc] [add_sc]
  * @param bl: Object whose status has changed [PC|MOB|HOM|MER|ELEM]
@@ -6840,23 +6870,8 @@ void status_calc_bl_main(block_list& bl, std::bitset<SCB_MAX> flag)
 			}
 		}
 
-		// A homunculus's share of its owner's base MATK (homunculus_owner_share, see status_calc_homunculus_).
-		if (bl.type == BL_HOM) {
-			const map_session_data* master = reinterpret_cast<homun_data&>(bl).master;
-
-			if (master != nullptr) {
-				// Flat MATK bonuses (bMatk) aren't in the owner's base status: add them as its own battle MATK does.
-				const int32 flat = (master->bonus.ematk + master->bonus.ematk_hidden) * master->matk_rate / 100;
-
-				matk_min += (master->base_status.matk_min + flat) * battle_config.homunculus_owner_share / 100;
-				matk_max += (master->base_status.matk_max + flat) * battle_config.homunculus_owner_share / 100;
-			}
-			// Custom: players get SC_INCMATKRATE through matk_rate; a homunculus gets it here (Bondkeeper's Locket).
-			if (sc && sc->getSCE(SC_INCMATKRATE)) {
-				matk_min += matk_min * sc->getSCE(SC_INCMATKRATE)->val1 / 100;
-				matk_max += matk_max * sc->getSCE(SC_INCMATKRATE)->val1 / 100;
-			}
-		}
+		if (bl.type == BL_HOM)
+			status_hom_matk(reinterpret_cast<const homun_data&>(bl), sc, matk_min, matk_max);
 
 		// Apply Recognized Spell buff - custom support (renewal status change)
 		// Also update homunculus MATK, hom Min Matk is always the same as Max Matk
@@ -6892,11 +6907,14 @@ void status_calc_bl_main(block_list& bl, std::bitset<SCB_MAX> flag)
 		int32 matk_max = status_base_matk_max(&bl, status, lv);
 
 		// Custom: a monster keeps its base status's MATK plus what its live INT changes, as BATK does above, so
-		// setunitdata UMOB_MATKMIN and UMOB_MATKMAX reach battle.
-		if (bl.type == BL_MOB) {
+		// setunitdata UMOB_MATKMIN and UMOB_MATKMAX reach battle. So does a homunculus, for what its skills add.
+		if (bl.type == BL_MOB || bl.type == BL_HOM) {
 			matk_min += b_status->matk_min - status_base_matk_min(&bl, b_status, lv);
 			matk_max += b_status->matk_max - status_base_matk_max(&bl, b_status, lv);
 		}
+
+		if (bl.type == BL_HOM)
+			status_hom_matk(reinterpret_cast<const homun_data&>(bl), sc, matk_min, matk_max);
 
 		if (sd != nullptr) {
 			// Soul energy spheres increase MATK (not displayed in status window).

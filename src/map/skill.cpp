@@ -2937,7 +2937,8 @@ int64 skill_attack (int32 attack_type, block_list* src, block_list *dsrc, block_
 
 	if ((dmg.flag & BF_MAGIC) && tsc && tsc->getSCE(SC_MAXPAIN)) {
 		auto * sce = tsc->getSCE(SC_MAXPAIN);
-		sce->val3 = (int32)damage;
+		// Custom: without a homunculus's raise, as battle_do_reflect does for weapon damage, or it could kill its owner.
+		sce->val3 = (int32)(damage * 100 / battle_homunculus_rate(*src, *bl, skill_id));
 		sce->val2 = 0;
 		if (!tsc->getSCE(SC_KYOMU)) //SC_KYOMU invalidates reflecting ability.
 			skill_castend_damage_id(bl, src, NPC_MAXPAIN_ATK, sce->val1, tick, flag);

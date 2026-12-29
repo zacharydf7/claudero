@@ -3,6 +3,8 @@
 
 #include "homunculus_lavaslide.hpp"
 
+#include "map/status.hpp"
+
 SkillLavaSlide::SkillLavaSlide() : SkillImpl(MH_LAVA_SLIDE) {
 }
 
@@ -14,5 +16,9 @@ void SkillLavaSlide::castendPos2(block_list* src, int32 x, int32 y, uint16 skill
 }
 
 void SkillLavaSlide::calculateSkillRatio(const Damage* wd, const block_list* src, const block_list* target, uint16 skill_lv, int32& base_skillratio, int32 mflag) const {
-	base_skillratio += -100 + 50 * skill_lv;
+	const status_data* sstatus = status_get_status_data(*src);
+
+	// Custom: a tick does about half of another form's cast to a fourth-class area's monsters, and more to earlier ones
+	// (official: 50 * skill_lv, #324).
+	base_skillratio += -100 + 450 * skill_lv * status_get_lv(src) / 100 + sstatus->str;
 }

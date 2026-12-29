@@ -80,6 +80,9 @@ DAMAGE = {
     'SS_RAIDENPOU': [(600, 1100)],
     'MH_STAHL_HORN': [(1000, 300)],
     'MH_XENO_SLASHER': [(0, 450)],
+    'MH_LAVA_SLIDE': [(0, 450)],
+    'MH_MAGMA_FLOW': [(0, 800)],
+    'MH_BLAST_FORGE': [(0, 450)],
 }
 
 # skill: what each level adds to the "x5" in "ATK 1500+(Mastery Lv x5)%", in order.
@@ -104,6 +107,7 @@ HITS = {
     'GN_CRAZYWEED': (2, 0),
     'GN_SPORE_EXPLOSION': (2, 0),
     'SJ_PROMINENCEKICK': (2, 0),
+    'SU_CN_METEOR': (2, 1),
     'IQ_SECOND_JUDGEMENT': (3, 0),
     'IG_RADIANT_SPEAR': (2, 0),
     'CD_ARBITRIUM': (2, 0),
@@ -131,6 +135,7 @@ WORDING = {
         (r'(\s*)"\^CC6600Movement', '\\1"Your ^CC6600Job Level^777777 and your weapon\'s ^CC6600Weight^777777",'
                                     r'\1"and level add more.",\1"^CC6600Movement')],
     'HN_SPIRAL_PIERCE_MAX': [(r'(",\s*"\(.*?\)) xDamage Factor\)%', r'\1)% xDamage Factor')],
+    'MH_BLAST_FORGE': [(r"twice every second that ignores the target's physical defense on the ground", 'every second')],
     'RL_SLUGSHOT': [
         (r'(\s*)"Knock back', '\\1"The damage factor depends on the target\'s size.",'
                                r'\1"(Small: x2 / Medium: x3 / Large: x4)",\1"Knock back'),

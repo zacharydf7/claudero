@@ -18,5 +18,6 @@ void SkillBlastForge::castendPos2(block_list* src, int32 x, int32 y, uint16 skil
 void SkillBlastForge::calculateSkillRatio(const Damage* wd, const block_list* src, const block_list* target, uint16 skill_lv, int32& base_skillratio, int32 mflag) const {
 	const status_data* sstatus = status_get_status_data(*src);
 
-	base_skillratio += -100 + 70 * skill_lv * status_get_lv(src) / 100 + sstatus->str;
+	// Custom: a tick does about half of another form's cast (official: 70 * skill_lv, #324).
+	base_skillratio += -100 + 450 * skill_lv * status_get_lv(src) / 100 + sstatus->str;
 }

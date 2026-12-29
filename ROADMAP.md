@@ -52,6 +52,8 @@ item on the board.
   Reckoning Ring, whose bursts make them soft. Then a Memory Rift of three maps. Last, the
   World Root, an endless descent where a root only grows on what dies next to it, with three grounds, six things to find
   and carry, a gardener at the other end, and knots that raise a unique's rank without a spare copy.
+- Homunculi that keep up after level 99 (#324): more damage to monsters, set by their owner's level, fixes for what the
+  switch to renewal broke, a stronger Dieter, and a Homunculus S that can become another one for zeny.
 - Everyone in Their Places, the Standstill's first instance (#308): a street in Tarry, where the players put ten
   townspeople in the way of three waves, and then play musical chairs with somebody who comes late to everything. With an
   accessory that brings three of the townspeople along.

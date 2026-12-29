@@ -111,6 +111,7 @@ struct Damage {
 struct Damage battle_calc_attack(int32 attack_type,block_list *bl,block_list *target,uint16 skill_id,uint16 skill_lv,int32 flag);
 
 int64 battle_calc_return_damage(block_list *bl, block_list *src, int64 *, int32 flag, uint16 skill_id, bool status_reflect);
+int32 battle_homunculus_rate(const block_list& src, const block_list& target, uint16 skill_id);
 
 void battle_drain(map_session_data *sd, block_list *tbl, int64 rdamage, int64 ldamage, int32 race, int32 class_);
 void battle_hp_leech(map_session_data *sd, int64 damage);

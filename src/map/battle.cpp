@@ -838,6 +838,21 @@ static int32 battle_account_toughness(const map_session_data& tsd, const status_
 	return std::min(rate, account.toughness_cap - account.hp);
 }
 
+/** Custom: the % of its damage a homunculus does to a monster, by its owner's base level (homunculus_rates.yml, #324). */
+int32 battle_homunculus_rate(const block_list& src, const block_list& target, uint16 skill_id) {
+	if (src.type != BL_HOM || target.type != BL_MOB)
+		return 100;
+
+	const map_session_data* master = static_cast<const homun_data&>(src).master;
+
+	if (master == nullptr)
+		return 100;
+
+	const s_homunculus_rate rate = homunculus_rate_db.findForLevel(static_cast<uint16>(master->status.base_level));
+
+	return skill_id == 0 ? rate.hits : rate.skills;
+}
+
 /**
  * Calculates card bonuses damage adjustments.
  * @param attack_type @see enum e_battle_flag
@@ -5580,6 +5595,10 @@ void battle_do_reflect(int32 attack_type, struct Damage *wd, block_list* src, bl
 		if (!tsc)
 			return;
 
+		// Custom: a homunculus gets back a share of what it would do without its raise, or it would kill itself.
+		if (attack_type == BF_WEAPON)
+			damage = damage * 100 / battle_homunculus_rate(*src, *target, skill_id);
+
 		auto * sce = tsc->getSCE(SC_MAXPAIN);
 		if (sce) {
 			sce->val2 = (int32)damage;
@@ -6007,6 +6026,8 @@ static struct Damage battle_calc_weapon_attack(block_list *src, block_list *targ
 		battle_calc_attack_plant(&wd, src, target, skill_id, skill_lv);
 		return wd;
 	}
+
+	wd.damage = wd.damage * battle_homunculus_rate(*src, *target, skill_id) / 100;
 
 	//Apply DAMAGE_DIV_FIX and check for min damage
 	battle_apply_div_fix(&wd, skill_id);
@@ -6509,6 +6530,8 @@ struct Damage battle_calc_magic_attack(block_list *src,block_list *target,uint16
 					ad.damage = battle_attr_fix(src, target, ad.damage, s_ele, tstatus->def_ele, tstatus->ele_lv);
 				break;
 		}
+
+		ad.damage = ad.damage * battle_homunculus_rate(*src, *target, skill_id) / 100;
 
 	} //Hint: Against plants damage will still be 1 at this point
 

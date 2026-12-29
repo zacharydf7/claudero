@@ -6,6 +6,8 @@ import re
 import unittest
 from pathlib import Path
 
+import homunculus
+
 try:
     from lupa.lua51 import LuaRuntime
 except ImportError:
@@ -168,6 +170,98 @@ class HungerTests(unittest.TestCase):
         self.assertIn('hom_decrease_intimacy', food)
         self.assertIn('hom_decrease_intimacy', hungry)
         self.assertEqual(re.findall(r'intimacy (>=?) value|intimacy = (\d+);', less), [('>', ''), ('', '1')])
+
+
+def renewal(source):
+    """What the renewal server compiles of a source file."""
+    kept, inside = [], []
+    for line in source.splitlines():
+        directive = line.replace(' ', '').split('//')[0].rstrip()
+        if directive.startswith('#if'):
+            inside.append({'#ifdefRENEWAL': True, '#ifndefRENEWAL': False}.get(directive))
+        elif directive == '#else':
+            inside[-1] = None if inside[-1] is None else not inside[-1]
+        elif directive == '#endif':
+            inside.pop()
+        elif False not in inside:
+            kept.append(line)
+    return '\n'.join(kept)
+
+
+class OwnerShareTests(unittest.TestCase):
+    def setUp(self):
+        self.source = renewal((ROOT / 'src/map/status.cpp').read_text(encoding='utf-8'))
+
+    def test_matk_should_count_the_owners_and_the_lockets_when_the_server_is_renewal(self):
+        """Both sat in the part only a pre-renewal server compiles, so they stopped counting with the switch."""
+        matk = re.search(r'^\tif\(flag\[SCB_MATK\]\) \{.*?^\t\}', self.source, re.M | re.S)[0]
+
+        self.assertIn('status_hom_matk(', matk)
+
+    def test_def_should_pass_99_when_the_server_is_renewal(self):
+        share = re.search(r'^int32 status_calc_homunculus_\(.*?^\}', self.source, re.M | re.S)[0]
+
+        self.assertIn('most = SHRT_MAX;', share)
+        self.assertNotRegex(share, r'\b99\)')
+
+
+    def test_status_should_keep_what_the_skills_of_a_homunculus_s_add_when_it_is_worked_out(self):
+        """status_calc_misc sets ATK and MATK anew, so what was added before it was lost."""
+        share = re.search(r'^int32 status_calc_homunculus_\(.*?^\}', self.source, re.M | re.S)[0]
+        before, after = share.split('status_calc_misc(', 1)
+
+        self.assertNotRegex(before, r'(batk|matk_min) \+=')
+        self.assertEqual(len(re.findall(r'hom_checkskill\(hd, MH_', after)), 5)
+        self.assertRegex(self.source, r'if \(bl\.type == BL_MOB \|\| bl\.type == BL_HOM\)')
+
+
+class RateTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = homunculus.rates()
+
+    def test_rates_should_be_the_ones_the_areas_need_when_monsters_or_homunculi_change(self):
+        self.assertEqual(homunculus.OUT.read_text(encoding='utf-8'), homunculus.text(self.rows),
+                         'run python deploy/homunculus.py')
+
+    def test_rates_should_never_fall_when_an_owner_levels(self):
+        levels, hits, skills = zip(*self.rows)
+
+        self.assertEqual(list(levels), sorted(set(levels)))
+        self.assertEqual(list(hits), sorted(hits))
+        self.assertEqual(list(skills), sorted(skills))
+
+    def test_rates_should_raise_hits_and_magic_but_not_what_comes_back_when_a_homunculus_attacks(self):
+        """A Thorned elite returns a fifth of each hit: with the raise in it, a homunculus would kill itself."""
+        source = (ROOT / 'src/map/battle.cpp').read_text(encoding='utf-8')
+        weapon, magic, back = (
+            re.search(rf'^[^\n;]*\b{name}\([^;]*?\n?\{{.*?^\}}', source, re.M | re.S)[0]
+            for name in ('battle_calc_weapon_attack', 'battle_calc_magic_attack', 'battle_do_reflect'))
+
+        self.assertIn('wd.damage = wd.damage * battle_homunculus_rate(*src, *target, skill_id) / 100;', weapon)
+        self.assertIn('ad.damage = ad.damage * battle_homunculus_rate(*src, *target, skill_id) / 100;', magic)
+        self.assertIn('damage = damage * 100 / battle_homunculus_rate(*src, *target, skill_id);', back)
+        self.assertIn('sce->val3 = (int32)(damage * 100 / battle_homunculus_rate(*src, *bl, skill_id));',
+                      (ROOT / 'src/map/skill.cpp').read_text(encoding='utf-8'))
+
+
+class ResearcherTests(unittest.TestCase):
+    def test_researcher_should_name_each_kind_and_its_food_when_it_grows_one(self):
+        """Its lists are in the order of the classes, from 6048 on."""
+        script = (ROOT / 'npc/custom/market.txt').read_text(encoding='utf-8')
+        names, kinds, food = (re.search(rf'setarray \.{name}, (.*?);', script, re.S)[1]
+                              for name in (r'Name\$', r'Kind\$', 'Food'))
+        ids = {name: int(number) for number, name in re.findall(
+            r'- Id: (\d+)\s+AegisName: (\S+)', (ROOT / 'db/re/item_db_etc.yml').read_text(encoding='utf-8'))}
+        grown = re.findall(r'- Class: (Eira|Bayeri|Sera|Dieter|Eleanor)\s.*?Food: (\S+)',
+                           (ROOT / 'db/re/homunculus_db.yml').read_text(encoding='utf-8'), re.S)
+        header = (ROOT / 'src/map/homunculus.hpp').read_text(encoding='utf-8')
+        classes = re.search(r'MER_EIRA = 6048,(.*?)\};', header, re.S)[1]
+
+        self.assertEqual(['EIRA', *re.findall(r'MER_(\w+)', classes)], [name.upper() for name, _ in grown])
+        self.assertEqual(re.findall(r'"an? (\w+)"', names), [name for name, _ in grown])
+        self.assertEqual(re.findall(r'"(\w+) \(', kinds), [name for name, _ in grown])
+        self.assertEqual([int(item) for item in food.split(',')], [ids[item] for _, item in grown])
 
 
 @unittest.skipUnless(LuaRuntime, 'needs Lua: python -m pip install lupa')

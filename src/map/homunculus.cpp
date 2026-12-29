@@ -477,51 +477,26 @@ void hom_skillup(homun_data *hd, uint16 skill_id)
 }
 
 /**
-* Homunculus leveled up
-* @param hd
+* Custom: adds one level's growth to a homunculus's saved stats
+* @param hd: The homunculus, at the level it grows from
+* @return False if the class it grows as isn't in the database
 */
-int32 hom_levelup(homun_data *hd)
+static bool hom_grow(homun_data &hd)
 {
-	int32 m_class;
-
-	if ((m_class = hom_class2mapid(hd->homunculus.class_)) == -1) {
-		ShowError("hom_levelup: Invalid class %d.\n", hd->homunculus.class_);
-		return 0;
-	}
-
-	struct s_hom_stats *min = nullptr, *max = nullptr;
+	s_homunculus &hom = hd.homunculus;
+	std::shared_ptr<s_homunculus_db> homun = hd.homunculusDB;
 
 	/// When homunculus is homunculus S, we check to see if we need to apply previous class stats
-	if(m_class&HOM_S && hd->homunculus.level < battle_config.hom_S_growth_level) {
-		std::shared_ptr<s_homunculus_db> homun_s_db = homunculus_db.homun_search(hd->homunculus.prev_class);
+	if (hom_class2mapid(hom.class_)&HOM_S && hom.level < battle_config.hom_S_growth_level) {
+		homun = homunculus_db.homun_search(hom.prev_class);
 
-		if (homun_s_db == nullptr) {
-			ShowError("hom_levelup: Failed to find database entry for %d.\n", hd->homunculus.prev_class);
-			return 0;
+		if (homun == nullptr) {
+			ShowError("hom_grow: Failed to find database entry for %d.\n", hom.prev_class);
+			return false;
 		}
-
-		max = &homun_s_db->gmax;
-		min = &homun_s_db->gmin;
 	}
 
-	if (((m_class&HOM_REG) && hd->homunculus.level >= battle_config.hom_max_level)
-		|| ((m_class&HOM_S) && hd->homunculus.level >= battle_config.hom_S_max_level)
-		|| !hd->exp_next || hd->homunculus.exp < hd->exp_next)
-		return 0;
-
-	s_homunculus &hom = hd->homunculus;
-
-	hom.level++;
-	if (!(hom.level % 3))
-		hom.skillpts++;	//1 skillpoint each 3 base level
-
-	hom.exp -= hd->exp_next;
-	hd->exp_next = homun_exp_db.get_nextexp(hom.level);
-
-	if (!max) {
-		max  = &hd->homunculusDB->gmax;
-		min  = &hd->homunculusDB->gmin;
-	}
+	const s_hom_stats *max = &homun->gmax, *min = &homun->gmin;
 
 	int32 growth_max_hp = rnd_value(min->HP, max->HP);
 	int32 growth_max_sp = rnd_value(min->SP, max->SP);
@@ -540,9 +515,6 @@ int32 hom_levelup(homun_data *hd)
 	growth_int-=growth_int%10;
 	growth_luk-=growth_luk%10;
 
-	// The growth message shows what the level-up changes in its status, as homunculus_growth_rate counts the gains.
-	const status_data before = hd->base_status;
-
 	hom.max_hp += growth_max_hp;
 	hom.max_sp += growth_max_sp;
 	hom.str += growth_str;
@@ -551,6 +523,60 @@ int32 hom_levelup(homun_data *hd)
 	hom.dex += growth_dex;
 	hom.int_+= growth_int;
 	hom.luk += growth_luk;
+
+	return true;
+}
+
+/**
+* Custom: adds the bonus an evolution gives to a homunculus's saved stats
+* @param homun: The class that evolved
+*/
+static void hom_add_evolution(s_homunculus &hom, const s_homunculus_db &homun)
+{
+	const s_hom_stats *max = &homun.emax, *min = &homun.emin;
+
+	hom.max_hp += rnd_value(min->HP, max->HP);
+	hom.max_sp += rnd_value(min->SP, max->SP);
+	hom.str += 10*rnd_value(min->str, max->str);
+	hom.agi += 10*rnd_value(min->agi, max->agi);
+	hom.vit += 10*rnd_value(min->vit, max->vit);
+	hom.int_+= 10*rnd_value(min->int_,max->int_);
+	hom.dex += 10*rnd_value(min->dex, max->dex);
+	hom.luk += 10*rnd_value(min->luk, max->luk);
+}
+
+/**
+* Homunculus leveled up
+* @param hd
+*/
+int32 hom_levelup(homun_data *hd)
+{
+	int32 m_class;
+
+	if ((m_class = hom_class2mapid(hd->homunculus.class_)) == -1) {
+		ShowError("hom_levelup: Invalid class %d.\n", hd->homunculus.class_);
+		return 0;
+	}
+
+	if (((m_class&HOM_REG) && hd->homunculus.level >= battle_config.hom_max_level)
+		|| ((m_class&HOM_S) && hd->homunculus.level >= battle_config.hom_S_max_level)
+		|| !hd->exp_next || hd->homunculus.exp < hd->exp_next)
+		return 0;
+
+	if (!hom_grow(*hd))
+		return 0;
+
+	s_homunculus &hom = hd->homunculus;
+
+	hom.level++;
+	if (!(hom.level % 3))
+		hom.skillpts++;	//1 skillpoint each 3 base level
+
+	hom.exp -= hd->exp_next;
+	hd->exp_next = homun_exp_db.get_nextexp(hom.level);
+
+	// The growth message shows what the level-up changes in its status, as homunculus_growth_rate counts the gains.
+	const status_data before = hd->base_status;
 
 	APPLY_HOMUN_LEVEL_STATWEIGHT();
 
@@ -617,17 +643,8 @@ int32 hom_evolution(homun_data *hd)
 
 	// Apply evolution bonuses
 	s_homunculus *hom = &hd->homunculus;
-	s_hom_stats *max = &hd->homunculusDB->emax;
-	s_hom_stats *min = &hd->homunculusDB->emin;
 
-	hom->max_hp += rnd_value(min->HP, max->HP);
-	hom->max_sp += rnd_value(min->SP, max->SP);
-	hom->str += 10*rnd_value(min->str, max->str);
-	hom->agi += 10*rnd_value(min->agi, max->agi);
-	hom->vit += 10*rnd_value(min->vit, max->vit);
-	hom->int_+= 10*rnd_value(min->int_,max->int_);
-	hom->dex += 10*rnd_value(min->dex, max->dex);
-	hom->luk += 10*rnd_value(min->luk, max->luk);
+	hom_add_evolution(*hom, *hd->homunculusDB);
 	hom->intimacy = battle_config.homunculus_evo_intimacy_reset;
 
 	clif_class_change( *hd, hd->homunculusDB->evo_class );
@@ -1426,17 +1443,7 @@ int32 hom_shuffle(homun_data *hd)
 
 	if(hd->homunculus.class_ == hd->homunculusDB->evo_class) {
 		//Evolved bonuses
-		struct s_homunculus *hom = &hd->homunculus;
-		struct s_hom_stats *max = &hd->homunculusDB->emax, *min = &hd->homunculusDB->emin;
-
-		hom->max_hp += rnd_value(min->HP, max->HP);
-		hom->max_sp += rnd_value(min->SP, max->SP);
-		hom->str += 10*rnd_value(min->str, max->str);
-		hom->agi += 10*rnd_value(min->agi, max->agi);
-		hom->vit += 10*rnd_value(min->vit, max->vit);
-		hom->int_+= 10*rnd_value(min->int_,max->int_);
-		hom->dex += 10*rnd_value(min->dex, max->dex);
-		hom->luk += 10*rnd_value(min->luk, max->luk);
+		hom_add_evolution(hd->homunculus, *hd->homunculusDB);
 	}
 
 	hd->homunculus.exp = exp;
@@ -1448,6 +1455,56 @@ int32 hom_shuffle(homun_data *hd)
 	clif_specialeffect(hd,EF_HO_UP,AREA);
 
 	return 1;
+}
+
+/**
+ * Custom: turns a Homunculus S into another one, as if it had become that one when it mutated: its growth is rolled
+ * again. It keeps its level, EXP, name, loyalty and what it learned before it mutated, and gets back the skill points
+ * it spent since.
+ * @return True if it changed
+ */
+bool hom_swap(homun_data &hd, int32 class_)
+{
+	s_homunculus &hom = hd.homunculus;
+	const int32 prev_class = hom.prev_class;
+
+	if (hd.master == nullptr || !hom_is_active(&hd) || class_ == hom.class_
+		|| hom.class_ < MER_EIRA || hom.class_ > MER_ELEANOR || class_ < MER_EIRA || class_ > MER_ELEANOR
+		|| homunculus_db.homun_search(class_) == nullptr || homunculus_db.homun_search(prev_class) == nullptr)
+		return false;
+
+	for (const auto &learned : hd.homunculusDB->skill_tree) {
+		if (int16 idx = hom_skill_get_index(learned.id); idx != -1) {
+			hom.skillpts += hom.hskill[idx].lv;
+			hom.hskill[idx] = {};
+		}
+	}
+
+	// An Eleanor's fighting style and its spheres don't end by themselves.
+	status_change_end(&hd, SC_STYLE_CHANGE);
+	hom_delspiritball(&hd, MAX_SPIRITBALL, 0);
+
+	const s_homunculus kept = hom;
+
+	hom_change_class(&hd, prev_class);
+	hom_reset_stats(&hd);
+	hom_change_class(&hd, class_);
+	for (; hom.level < kept.level; hom.level++)
+		hom_grow(hd);
+	hom_add_evolution(hom, *homunculus_db.homun_search(prev_class));
+
+	hom.exp = kept.exp;
+	hd.exp_next = homun_exp_db.get_nextexp(hom.level);
+	memcpy(hom.hskill, kept.hskill, sizeof(hom.hskill));
+	hom.skillpts = kept.skillpts;
+
+	clif_class_change(hd, class_);
+	status_calc_homunculus(&hd, SCO_FIRST);
+	status_percent_heal(&hd, 100, 100);
+	clif_hominfo(hd.master, &hd, 0);
+	hom_calc_skilltree(&hd);
+	hom_save(&hd);
+	return true;
 }
 
 /**
@@ -2053,9 +2110,54 @@ std::shared_ptr<s_homunculus_db> HomunculusDatabase::homun_search(int32 class_) 
 
 HomunculusDatabase homunculus_db;
 
+const std::string HomunculusRateDatabase::getDefaultLocation() {
+	return std::string(db_path) + "/homunculus_rates.yml";
+}
+
+/**
+ * Reads and parses an entry from homunculus_rates.
+ * @param node: YAML node containing the entry.
+ * @return count of successfully parsed rows
+ */
+uint64 HomunculusRateDatabase::parseBodyNode(const ryml::NodeRef& node) {
+	std::shared_ptr<s_homunculus_rate> row = std::make_shared<s_homunculus_rate>();
+
+	if (!this->asUInt16(node, "Level", row->level) || !this->asInt32(node, "Hits", row->hits)
+		|| !this->asInt32(node, "Skills", row->skills))
+		return 0;
+	this->put(row->level, row);
+
+	return 1;
+}
+
+/** Finds the rates for an owner's base level: what lies between the rows around it, or the last row's after that. */
+s_homunculus_rate HomunculusRateDatabase::findForLevel(uint16 level) {
+	std::shared_ptr<s_homunculus_rate> from = nullptr, to = nullptr;
+
+	for (const auto& [at, row] : *this) {
+		if (at <= level && (from == nullptr || at > from->level))
+			from = row;
+		else if (at > level && (to == nullptr || at < to->level))
+			to = row;
+	}
+	if (from == nullptr)
+		return { level, 100, 100 };
+	if (to == nullptr)
+		return *from;
+
+	const auto between = [&](int32 low, int32 high) {
+		return low + (high - low) * (level - from->level) / (to->level - from->level);
+	};
+
+	return { level, between(from->hits, to->hits), between(from->skills, to->skills) };
+}
+
+HomunculusRateDatabase homunculus_rate_db;
+
 void hom_reload(void){
 	homunculus_db.load();
 	homun_exp_db.reload();
+	homunculus_rate_db.reload();
 }
 
 void do_init_homunculus(void){
@@ -2063,6 +2165,7 @@ void do_init_homunculus(void){
 
 	homunculus_db.load();
 	homun_exp_db.load();
+	homunculus_rate_db.load();
 
 	// Add homunc timer function to timer func list [Toms]
 	add_timer_func_list(hom_hungry, "hom_hungry");

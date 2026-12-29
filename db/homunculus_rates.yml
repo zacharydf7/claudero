@@ -1,0 +1,85 @@
+# How much of its damage to monsters a homunculus does, in %, by its owner's base level
+# (HomunculusRateDatabase in src/map/homunculus.cpp). Written by deploy/homunculus.py from each area's monsters: don't
+# edit it.
+#
+# - Level     The owner's. Levels between two rows get what lies between them, and levels past the last row what it has.
+#   Hits      Its own hits: they kill an ordinary monster of the area in about 10 seconds.
+#   Skills    Its attack skills: from level 200, about 10 casts kill one.
+
+Header:
+  Type: HOMUNCULUS_RATE_DB
+  Version: 1
+
+Body:
+  - Level: 99
+    Hits: 100
+    Skills: 100
+  - Level: 105
+    Hits: 250
+    Skills: 100
+  - Level: 106
+    Hits: 320
+    Skills: 100
+  - Level: 111
+    Hits: 320
+    Skills: 100
+  - Level: 112
+    Hits: 360
+    Skills: 100
+  - Level: 116
+    Hits: 410
+    Skills: 100
+  - Level: 124
+    Hits: 410
+    Skills: 100
+  - Level: 125
+    Hits: 410
+    Skills: 100
+  - Level: 130
+    Hits: 410
+    Skills: 100
+  - Level: 139
+    Hits: 410
+    Skills: 100
+  - Level: 140
+    Hits: 410
+    Skills: 100
+  - Level: 149
+    Hits: 430
+    Skills: 100
+  - Level: 159
+    Hits: 430
+    Skills: 100
+  - Level: 160
+    Hits: 540
+    Skills: 100
+  - Level: 170
+    Hits: 540
+    Skills: 100
+  - Level: 184
+    Hits: 540
+    Skills: 100
+  - Level: 185
+    Hits: 540
+    Skills: 100
+  - Level: 186
+    Hits: 540
+    Skills: 100
+  - Level: 199
+    Hits: 540
+    Skills: 100
+  - Level: 200
+    Hits: 4990
+    Skills: 190
+  - Level: 206
+    Hits: 6160
+    Skills: 220
+  - Level: 214
+    Hits: 6160
+    Skills: 220
+  - Level: 215
+    Hits: 6160
+    Skills: 220
+  - Level: 229
+    Hits: 21750
+    Skills: 420

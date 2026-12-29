@@ -485,7 +485,14 @@ to the next, so a new player always knows where to go and never has to look up a
   that one attacks or its owner attacks it. On standby (Alt+T) it only follows. It uses no skills and picks nothing up
   by itself: that's what the Bondkeeper's Locket and the Forager's Harness are for. It never leaves over hunger or too
   much food: its loyalty stops at the lowest (src/map/homunculus.cpp), and once it starves, the chat says what it eats
-  and whether auto-feed is on.
+  and whether auto-feed is on. From level 99, monsters' HP grows much faster than its stats, so its damage to monsters is
+  raised by its owner's level (#324, db/homunculus_rates.yml): its own hits kill an ordinary monster of the owner's area
+  in about 10 seconds, and from level 200 about ten casts of an attack skill do. deploy/homunculus.py works the table out
+  from each area's monsters, and its test fails until a new area is in it. The raise never falls as the owner levels, and
+  what a monster reflects is worked out without it, except by Magic Mirror. In the fourth-class areas, Dieter's Lava
+  Slide, Magma Flow and Blast Forge do about half of another form's cast each time they hit; the rest is how it
+  strengthens its owner. Magma Flow rolls its chance once for each hit it takes, not again for each monster around it as
+  rAthena does.
 - The Market Square (#153; `market`, a map of our own, reached from each camp's Market Porter or @market) holds the shops
   no camp has (npc/custom/market.txt). The endgame's NPCs stand on its north side: the Star Atlas, the Labyrinth Warden,
   the Hoard Seeker and the Tournament Herald, whose runs all lead back out to it. They stood in the Guild Hall until it
@@ -501,7 +508,9 @@ to the next, so a new player always knows where to go and never has to look up a
   parts, Special Alloy Traps, paints, the ninja and Rebellion catalysts and more), plus the elemental points, the
   Warlock's spell books, the fourth classes' catalysts and the others nothing on our maps drops. Its Homunculus
   Researcher grows a Geneticist's evolved homunculus at level 99 into the Homunculus S they pick for 50,000 zeny, or a
-  random one for free, as the official quest does. Players sell their own items there through the Consignment Clerk
+  random one for free, as the official quest does. For 1,000,000 zeny it grows a Homunculus S into another one, which
+  keeps its level, EXP, name and loyalty, has its stats worked out again as if it had been that one from the start, and
+  gets its skill points back (homswap). Players sell their own items there through the Consignment Clerk
   (npc/custom/consign.txt): any class, up to 10 listings per character, each on sale for 7 days for a fee of 2% of its
   price, whether the seller is online or not. Twelve stalls go to the sellers with something on sale, first come first
   served, each taking on its seller's name, looks and chosen sign; the clerk and the portal's Market page show every
