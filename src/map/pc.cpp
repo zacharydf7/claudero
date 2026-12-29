@@ -43,6 +43,7 @@
 #include "duel.hpp"
 #include "elemental.hpp"
 #include "guild.hpp"
+#include "hats.hpp"
 #include "homunculus.hpp"
 #include "instance.hpp"
 #include "intif.hpp"
@@ -4390,6 +4391,10 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.crowd_rate += val;
 			break;
+		case SP_HATS: // bonus bHats,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				hats_gear(*sd, static_cast<uint8>(val));
+			break;
 		case SP_GO_BACK: // bonus bGoBack,n;
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.go_back = max(sd->bonus.go_back, val);
@@ -6741,6 +6746,10 @@ bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance, 
 
 	if (sd->sc.cant.pickup)
 		return false;
+
+	// Custom: a hat goes on right away, so nothing picks one up for a player along with something else.
+	if (hats_of(fitem->item.nameid) != HAT_NONE)
+		return !any_distance && hats_pick_up(*sd, *fitem);
 
 	party_data* p = party_search(sd->status.party_id);
 	bool share = (p != nullptr && (p->party.item&1));

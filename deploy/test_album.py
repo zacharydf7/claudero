@@ -157,6 +157,16 @@ class BookTests(unittest.TestCase):
         self.assertIn('getd("$@AlbMap_" + $@StarMaps$[.@i])',
                       (books.ROOT / 'npc/custom/stars.txt').read_text(encoding='utf-8'))
 
+    def test_card_texts_should_name_their_set_when_this_servers_cards_share_a_combo(self):
+        cards = {item['AegisName']: item['Id'] for item in bonuses.load('db/import/item_db.yml')
+                 if item.get('Type') == 'Card' and 'AegisName' in item and 60000 <= item['Id'] < 70000}
+        info = (books.ROOT / 'client-patch/SystemEN/itemInfo_C.lua').read_bytes().decode('cp949')
+        texts = {int(entry[1]): entry[2] for entry in re.finditer(r'\n\t\[(\d+)\] = \{(.*?)\n\t\}', info, re.S)}
+        combined = {cards[name] for entry in bonuses.load('db/import/item_combos.yml') for combo in entry['Combos']
+                    if set(combo['Combo']) <= set(cards) for name in combo['Combo']}
+        self.assertGreater(len(combined), 100)
+        self.assertEqual([], sorted(card for card in combined if '"^2E8B57' not in texts.get(card, '')))
+
     def test_album_sets_should_leave_four_cards_for_bounties_when_given_the_rare_spawns(self):
         # F_CardBountyPick names four different cards, and may have only one started set to pick from.
         script = (books.ROOT / 'npc/custom/album_sets.txt').read_text(encoding='utf-8')

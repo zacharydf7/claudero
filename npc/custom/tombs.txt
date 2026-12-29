@@ -175,6 +175,8 @@ OnInit:
 	setarray .Cost31902, 60798, 25;	// The Escapement
 	// The Long Desk (a6_desk): Biscuit Crumb
 	setarray .Cost31921, 60812, 40;	// The Front-Runner
+	// Folio (a6_folio): Index Card
+	setarray .Cost31927, 60821, 40;	// The Registrar
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

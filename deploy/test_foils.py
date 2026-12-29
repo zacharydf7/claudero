@@ -168,7 +168,8 @@ class FoilTests(unittest.TestCase):
             self.assertEqual(unshown, [], items[card]['Name'])
             numbers = {foils.shown(int(n), divisor) for n in re.findall(r'(?<![\w.])\d+', script)
                        for divisor in (1, 10, 100)}
-            for chance in re.findall(r'(\d+(?:\.\d+)?)% chance', text):
+            # The bonus of the card's set isn't in its script, and is the same for every copy.
+            for chance in re.findall(r'(\d+(?:\.\d+)?)% chance', re.sub(r'"\^2E8B57.*?"', '', text)):
                 self.assertIn(chance, numbers, items[card]['Name'])
 
     def test_every_elite_card_should_have_a_monster_to_drop_it_when_given_the_spawns(self):

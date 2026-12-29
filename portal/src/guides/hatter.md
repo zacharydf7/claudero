@@ -133,6 +133,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
   Last Second, the last one from the Escapement, and the Hatter offers it once you've finished **The Clock**.
 - **Teacup Hat:** 60 Biscuit Crumb, 60 Dried Ink and 5 Rosette, plus 850,000 zeny. Its materials drop on the Long Desk,
   the last one from the Front-Runner, and the Hatter offers it once you've finished **Position Vacant**.
+- **Linguistic Book Hat:** 120 Index Card and 5 Red Tape, plus 900,000 zeny. Both drop in Folio, the second one from the
+  Registrar, and the Hatter offers it once you've finished **Proof of Existence**.
 
 ## Costumes
 

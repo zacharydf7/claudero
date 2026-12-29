@@ -12,6 +12,7 @@
 #include <common/timer.hpp>
 
 #include "followed.hpp" // struct s_faith
+#include "hats.hpp" // struct s_hats
 #include "status.hpp" // struct status data, struct status_change
 #include "unit.hpp" // unit_stop_walking(), unit_stop_attack()
 
@@ -328,6 +329,7 @@ struct s_mob_db {
 	uint16 grows_into, grew_from; // Custom: that monster and the one that grows into this, 0 for nothing
 	uint16 followers; // Custom: how many followers it gathers, for a small god (followed.hpp), 0 for the others
 	uint8 ink; // Custom: what it does to a line of ink (e_ink_habit in ink.hpp)
+	uint8 hat; // Custom: what it wears, and so what it does for the others (e_hat in hats.hpp)
 	bool goes_back; // Custom: it goes back to where it was first hurt, on maps with MF_GOBACK (goback.hpp)
 	int32 group_id;
 	std::string title;
@@ -484,6 +486,7 @@ struct mob_data : public block_list {
 	uint8 goback; // Custom: whether it's still to go back to where it was first hurt (e_goback in goback.hpp)
 	int32 image_nid; // Custom: the NPC that shows where that is
 	t_tick ink_full; // Custom: until when it has had enough ink to drink
+	s_hats hats; // Custom: what it wears, and whom it works for (hats.hpp)
 	s_faith faith; // Custom: the god it believes in, or how many believe in it (followed.hpp)
 	bool dummy; // Custom: a training dummy (UMOB_DUMMY): no hit lowers its HP or, from it, kills, and it counts both
 	s_hit_count hits_taken, hits_dealt; // Custom: what a training dummy has counted since a script last set UMOB_DUMMY

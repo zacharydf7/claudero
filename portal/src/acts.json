@@ -10989,6 +10989,19 @@
      ]
     },
     {
+     "id": 90617,
+     "title": "Who Gets the Pen: Proof of Existence",
+     "kind": "main",
+     "daily": null,
+     "giver": "Toggle",
+     "place": "Folio",
+     "area": "Folio",
+     "description": "The Registrar's office in Folio wants proof that anybody ever believed in Toggle. Her favorite button had four keepers, and she was there each time somebody came looking for it. Get it in writing from all four, starting with Hem, the tailor, in the west of the top shelf. Your map always marks the next one. Most of them need somebody in a certain hat first: wear it yourself, or use Toggle's Job Offer on a monster and bring it along. Second Hand, in the square, knows about hats. What the keepers tell you is in your quest log. Then have all four stamped at window 1, on the bottom shelf, and take them back to Toggle in the square.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -11191,6 +11204,19 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 99014,
+     "title": "Long Overdue",
+     "kind": "side",
+     "daily": null,
+     "giver": "Shush",
+     "place": "Folio",
+     "area": "Folio",
+     "description": "Shush, the librarian on the middle shelf, says you've had a book out for six hundred years. You can pay the fine of 219,000 zeny. Or you can argue with the help of Fine Print, in the square: he'll need three answers, and they're on the notices there. Or you can put the book on the pile of returns in the far east, when no Filing Clerk is near enough to see it, unless that one works for you. It's the same thanks for all three.",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -11318,6 +11344,16 @@
      "map": "a6_desk",
      "place": "The Long Desk",
      "mob": 31921,
+     "amount": 1,
+     "minutes": [
+      60,
+      70
+     ]
+    },
+    {
+     "map": "a6_folio",
+     "place": "Folio",
+     "mob": 31927,
      "amount": 1,
      "minutes": [
       60,

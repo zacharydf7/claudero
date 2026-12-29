@@ -305,10 +305,10 @@ void followed_fallen(mob_data &god, block_list *src)
 	}
 }
 
-/// Walks a monster that trails a player behind them.
-void followed_trail(mob_data &md)
+/// Walks a monster behind a player it trails, or works for (hats.hpp).
+void followed_trail(mob_data &md, int32 player_id)
 {
-	map_session_data *sd = map_id2sd(md.faith.trails);
+	map_session_data *sd = map_id2sd(player_id);
 
 	md.target_id = md.attacked_id = md.norm_attacked_id = 0;
 	if (sd != nullptr && sd->m == md.m && !check_distance_bl(&md, sd, MOB_SLAVEDISTANCE + 1) && unit_can_move(&md))

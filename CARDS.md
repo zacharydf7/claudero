@@ -1159,6 +1159,12 @@ The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the a
 | Paperweight | The Long Desk | Garment | Can't be knocked back; RES +30; Damage taken from Large monsters -8% |
 | Paper Tiger | The Long Desk | Weapon | Physical and magic damage +8%; Max HP -8% |
 | Front-Runner | The Long Desk | Footgear | Max HP +10%; Movement speed +15%; Physical and magic damage to bosses +6% |
+| Filing Clerk | Folio | Headgear | All stats +8; Max SP +8% |
+| Overdue | Folio | Armor | Max HP +8%; RES +20; MRES +20 |
+| Dog-Ear | Folio | Weapon | Critical +12; Critical damage +12% |
+| Spinebiter | Folio | Accessory | ATK +40; After Skill Delay -5% |
+| Bookend | Folio | Shield | Melee damage taken -8%; Damage taken from Small monsters -8%; RES +20 |
+| Registrar | Folio | Headgear | All stats +10; Variable Cast Time -12%; After Skill Delay -8% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -1238,6 +1244,7 @@ cards and the bonus.
 | All in Good Time | The Backwater | Brook, Torch, Gust, Boulder | Max HP and SP +8%; Physical and magic damage +4% |
 | Once Around | The Last Second | Ticker, Ratchet, Winder, Mainspring | ASPD +4%; After Skill Delay -4%; Physical and magic damage +4% |
 | Congregation | The Long Desk | Elevenses, Blotter, Paper Tiger | Physical and magic damage +3% for each follower near the small god you hit, up to 5 |
+| Shelf Mark | Folio | Filing Clerk, Dog-Ear, Bookend | Physical and magic damage +4%; Damage taken from all monsters -4% |
 
 ## Ringleaders' cards (#329)
 

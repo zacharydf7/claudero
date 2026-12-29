@@ -39,6 +39,7 @@
 #include "elemental.hpp"
 #include "keystone.hpp"
 #include "followed.hpp"
+#include "hats.hpp"
 #include "goback.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
@@ -5486,6 +5487,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_age();
 	do_init_goback();
 	do_init_followed();
+	do_init_hats();
 	do_init_ink();
 	do_init_quest();
 	do_init_achievement();

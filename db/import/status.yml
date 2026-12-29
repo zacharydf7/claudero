@@ -338,6 +338,12 @@ Body:
     Flags:
       NoRemoveOnDead: true
       NoDispell: true
+  # Read by src/map/hats.cpp
+  - Status: Camp_Soup
+    Icon: EFST_PORK_RIB_STEW
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
   # Read by npc/custom/area_tools.txt (F_Marked)
   - Status: Camp_Roll
     Icon: EFST_MAGIC_CANDY
@@ -376,6 +382,16 @@ Body:
       NoClearance: true
       NoBanishingBuster: true
       OverlapIgnoreLevel: true
+  # The hat a player wears, and so what they do (src/map/hats.hpp)
+  - Status: Hat
+    Icon: EFST_PROTECT_DEF
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+      OverlapIgnoreLevel: true
+      RemoveOnMapWarp: true
   # How many of a fallen god's followers trail a player, who hits harder for each (src/map/followed.hpp)
   - Status: Following
     Icon: EFST_PLUSATTACKPOWER

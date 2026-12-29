@@ -10122,7 +10122,10 @@ void clif_name( const block_list* src, const block_list* bl, send_target target 
 
 				if (ud != nullptr) {
 					memcpy(packet.title, ud->title, NAME_LENGTH);
-					if (md->faith.followers > 0)	// Custom: a small god's (followed.hpp)
+					// Custom: a hat (hats.hpp), or how many follow a small god (followed.hpp)
+					if (md->hats.on != HAT_NONE)
+						safestrncpy(packet.title, hats_title(md->hats.on), NAME_LENGTH);
+					else if (md->faith.followers > 0)
 						safesnprintf(packet.title, NAME_LENGTH, "%d follower%s", md->faith.followers, md->faith.followers == 1 ? "" : "s");
 					packet.groupId = ud->group_id;
 				}

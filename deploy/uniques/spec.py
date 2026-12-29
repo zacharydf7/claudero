@@ -6720,6 +6720,14 @@ if (.@now >= @grownext) {
          'bonus bCrowdRate,3 + (getrefine() >= 15);'),
         ('Max HP +3300, movement speed +10%', 'bonus bMaxHP,3300; bonus bSpeedRate,10;'),
     ], step='4%', jobs='all', exclusive=True, look=2445),
+    Unique(61770, "Registrar's Three Hats", 5108, 235, [], 'One on top of another. They still have her initials '
+           'in them.', [
+        ('All stats +14, ATK +14%, MATK +14%', 'bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;'),
+        ('You have all three jobs. Every 3 seconds you get back 3% of your Max HP, you take 10% less damage, and every '
+         "5 seconds you call over a monster that isn't busy: it takes 20% more damage for 5 seconds",
+         'bonus bHats,HAT_ALL;'),
+        ('Max HP +3300, after-cast delay -8%', 'bonus bMaxHP,3300; bonus bDelayrate,(getrefine() >= 15 ? -14 : -8);'),
+    ], step='after-cast delay -14%', jobs='all', exclusive=True, look=5371),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

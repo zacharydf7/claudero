@@ -27,6 +27,7 @@
 #include "elemental.hpp"
 #include "goback.hpp"
 #include "guild.hpp"
+#include "hats.hpp"
 #include "homunculus.hpp"
 #include "itemdb.hpp"
 #include "map.hpp"
@@ -13819,6 +13820,10 @@ static bool status_change_start_post_delay(block_list* src, block_list* bl, sc_t
 			if ((val1&0xFFFF) == CG_MOONLIT)
 				sc->opt3 |= OPT3_MOONLIT;
 			break;
+		case SC_CAMP_SOUP:	// Custom
+			if (sd != nullptr)
+				hats_gear(*sd, HAT_NONE);
+			break;
 	}
 
 	// On Aegis, when turning on a status change, first goes the option packet, then the sc packet.
@@ -14374,6 +14379,10 @@ int32 status_change_end( block_list* bl, enum sc_type type, int32 tid ){
 			}
 			break;
 
+		case SC_HAT:	// Custom
+			if (sd != nullptr)
+				hats_take_off(*sd);
+			break;
 		case SC_CONCENTRATION:
 			if (sc->getSCE(SC_ENDURE) && !sc->getSCE(SC_ENDURE)->val4)
 				status_change_end(bl, SC_ENDURE);

@@ -1207,6 +1207,12 @@ OnInit:
 	callsub S_Card, 63454, 28, 1, 2, 3, 4, 5, 117, 1, 2, 3, 4, 5;	// Paperweight Card
 	callsub S_Card, 63455, 120, 1, 2, 3, 4, 5;	// Paper Tiger Card
 	callsub S_Card, 63456, 8, 1, 2, 3, 4, 5, 37, 2, 3, 5, 6, 8, 121, 1, 2, 3, 4, 5;	// Front-Runner Card
+	callsub S_Card, 63457, 6, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5;	// Filing Clerk Card
+	callsub S_Card, 63458, 8, 1, 2, 3, 4, 5;	// Overdue Card
+	callsub S_Card, 63459, 18, 2, 3, 4, 5, 6, 20, 2, 3, 4, 5, 6;	// Dog-Ear Card
+	callsub S_Card, 63460, 13, 4, 8, 12, 16, 20, 26, -1, -2, -3, -4, -5;	// Spinebiter Card
+	callsub S_Card, 63461, 32, 1, 2, 3, 4, 5, 119, 1, 2, 3, 4, 5;	// Bookend Card
+	callsub S_Card, 63462, 6, 1, 2, 3, 4, 5, 25, -2, -3, -4, -5, -6, 26, -1, -2, -3, -4, -5;	// Registrar Card
 	callsub S_Card, 63463, 5, 1, 2, 3, 4, 5, 31, 1, 2, 3, 4, 5, 40, 1, 2, 3, 4, 5, 41, 1, 2, 3, 4, 5;	// Poring Ringleader Card
 	callsub S_Card, 63464, 4, 1, 2, 3, 4, 5, 17, 2, 4, 6, 8, 9, 24, 1, 2, 3, 3, 3;	// Drops Ringleader Card
 	callsub S_Card, 63465, 5, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5, 31, 1, 2, 3, 4, 5, 20, 1, 2, 3, 4, 5;	// Lunatic Ringleader Card

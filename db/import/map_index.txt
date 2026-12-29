@@ -484,3 +484,4 @@ ws_board
 a6_rift1_03
 root_still
 a6_desk
+a6_folio

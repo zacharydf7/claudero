@@ -4,6 +4,7 @@
 //=   whoever beats it.
 //= - Ink (src/map/ink.hpp): F_InkStep puts it on a player's boots. A line that comes back to its start cuts off
 //=   what's inside.
+//= - Hats (src/map/hats.hpp): what a monster wears is its job, and players can wear it or hand it on (F_JobOffer).
 //= - What the creatures of the region do (VacantWork), one at a time for each player, and always a moment after it
 //=   shows.
 //= - Devout (DevoutElites), the region's elites. When a god falls, one that still stands by it takes its place.
@@ -25,11 +26,30 @@ function	script	F_InkStep	{
 	return;
 }
 
+//===== Hats =================================================
+// F_HatOn <what it does>: the attached player has just picked up a hat, and has it on (hats.hpp). Its item's script
+// runs this.
+function	script	F_HatOn	{
+	dispbottom getarg(0) + " The hat lasts a minute." + (countitem(60820) ? " Or use the Job Offer on a monster, and " +
+		"it has the job." : ""), 0x99CCFF;
+	return;
+}
+
+// F_JobOffer: the attached player throws the hat they're wearing. What it hits works for them.
+function	script	F_JobOffer	{
+	if (!getstatus(SC_HAT)) {
+		dispbottom "Put on a hat first. They come off a monster when it's half beaten, or when it falls.", 0xFFAA66;
+		return;
+	}
+	itemskill "TF_THROWSTONE", 1;
+	return;
+}
+
 //===== Devout elites, and a ring for Position Vacant ========
 -	script	DevoutElites	-1,{
 OnInit:
-	setarray $@VacantMaps$, "a6_desk";
-	setarray $@SmallGods, 31916;
+	setarray $@VacantMaps$, "a6_desk", "a6_folio";
+	setarray $@SmallGods, 31916, 31923;
 	$@InkWet = 12000;
 	$@InkCut = 8000;
 	initnpctimer;
@@ -62,13 +82,18 @@ OnTimer2000:
 	end;
 }
 
-// F_VacantKill (a kill hook, killhook.txt): what Position Vacant wants to see, and what the Front-Runner's crowd was
-// worth (long_desk.txt). A god that has just fallen still has the followers it was last counted with.
+// F_VacantKill (a kill hook, killhook.txt): what Position Vacant wants to see, and what the Front-Runner's crowd
+// (long_desk.txt) and the hats the Registrar was missing (folio.txt) were worth. A god that has just fallen still has
+// the followers it was last counted with.
 function	script	F_VacantKill	{
 	if (inarray($@VacantMaps$, strcharinfo(3)) < 0)
 		return;
 	if (getarg(0) == 31921) {
 		callfunc "F_RunnerPay", killedgid, getarg(4), getarg(5);
+		return;
+	}
+	if (getarg(0) == 31927) {
+		callfunc "F_RegistrarPay", killedgid, getarg(4), getarg(5);
 		return;
 	}
 	if (inarray($@SmallGods, getarg(0)) < 0)
@@ -102,6 +127,10 @@ function	script	F_VacantDone	{
 //   blinds whoever stands on the spot it marks, and leaves ink there for .WetFor seconds. A Paperweight comes down as
 //   hard as it can, .Slam cells around itself. And a Paper Tiger roars, and nothing within .Roar cells believes in
 //   anything anymore. A roar is all there is to it.
+// - Folio: an Overdue reads out how late somebody is, and its followers hit .Late percent harder for .LateFor
+//   milliseconds, but for those across a line of ink from it.
+// And whatever stands between two Bookends within .Pair cells of each other takes .Between percent of
+// the damage, players included.
 // Each of $@VacantMaps$ has .Slots slots of its own, in its order, each with a marker, #vw<slot>. .Gid is 0 for a free
 // one.
 -	script	VacantWork	-1,{
@@ -110,7 +139,7 @@ OnInit:
 	.Lead = 2;
 	.Reach = 12;
 	.Slots = 10;
-	setarray .Does, 31916, 31918, 31919, 31920;
+	setarray .Does, 31916, 31918, 31919, 31920, 31923;
 	setarray .Holds, 31919;	// those that stand still for it
 	.Fed = 15;
 	.Table = 7;
@@ -121,6 +150,10 @@ OnInit:
 	.Slam = 3;
 	.Slammed = 25;
 	.Roar = 5;
+	.Late = 25;
+	.LateFor = 12000;
+	.Pair = 12;
+	.Between = 50;
 	initnpctimer;
 	end;
 
@@ -128,6 +161,7 @@ OnTimer1000:
 	initnpctimer;
 	freeloop(1);
 	.@now = gettimetick(2);
+	callsub S_NotKept, .@now;
 	.@maps = getarraysize($@VacantMaps$);
 	for (.@m = 0; .@m < .@maps; .@m++) {
 		if (!getmapusers($@VacantMaps$[.@m]) && !.Busy[.@m])
@@ -157,12 +191,85 @@ S_Near:
 		getunitdata .@gids[.@i], .@mob;
 		if (.@mob[UMOB_HP] <= 0)
 			continue;
+		if (.@mob[UMOB_MOBID] == 31926)
+			.@ends[.@pair++] = .@gids[.@i];
 		if (.@mob[UMOB_TARGETID] == .@aid && inarray(.Does, .@mob[UMOB_MOBID]) >= 0 && inarray(.Gid, .@gids[.@i]) < 0)
 			.@can[.@cans++] = .@gids[.@i];
 	}
 	if (.@cans && getarg(1) >= getd(".Rest" + .@aid)) {
 		setd ".Rest" + .@aid, getarg(1) + .Every;
 		callsub S_Start, .@can[rand(.@cans)], .@x, .@y, getarg(1), getarg(2);
+	}
+	for (.@i = 1; .@i < .@pair; .@i++)
+		for (.@j = 0; .@j < .@i; .@j++)
+			callsub S_Between, .@ends[.@j], .@ends[.@i], getarg(1), .@m$;
+	return;
+
+// S_Between <Bookend>, <Bookend>, <now>, <map>: they keep what's between them, within a cell and a half of the line,
+// for two seconds at a time.
+S_Between:
+	getunitdata getarg(0), .@a;
+	getunitdata getarg(1), .@b;
+	.@x = .@a[UMOB_X];
+	.@y = .@a[UMOB_Y];
+	.@dx = .@b[UMOB_X] - .@x;
+	.@dy = .@b[UMOB_Y] - .@y;
+	.@long = .@dx * .@dx + .@dy * .@dy;
+	if (.@long < 4 || .@long > .Pair * .Pair)
+		return;
+	.@x1 = min(.@x, .@x + .@dx) - 1;
+	.@y1 = min(.@y, .@y + .@dy) - 1;
+	.@x2 = max(.@x, .@x + .@dx) + 1;
+	.@y2 = max(.@y, .@y + .@dy) + 1;
+	.@n = getareaunits(BL_MOB, getarg(3), .@x1, .@y1, .@x2, .@y2, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] == 31926 ||
+			!callsub(S_OnLine, .@mob[UMOB_X] - .@x, .@mob[UMOB_Y] - .@y, .@dx, .@dy, .@long))
+			continue;
+		.@k = inarray(.Kept, .@gids[.@i]);
+		if (.@k < 0) {
+			.@k = getarraysize(.Kept);
+			.Was[.@k] = .@mob[UMOB_DAMAGETAKEN];
+			setunitdata .@gids[.@i], UMOB_DAMAGETAKEN, .Between;
+			unittalk getarg(0), "Bookend : (Whatever's between them is a lot harder to knock over.)";
+		}
+		.Kept[.@k] = .@gids[.@i];
+		.KeptTo[.@k] = getarg(2) + 2;
+	}
+	.@n = getareaunits(BL_PC, getarg(3), .@x1, .@y1, .@x2, .@y2, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@px, .@py, BL_PC, .@aids[.@i];
+		if (!callsub(S_OnLine, .@px - .@x, .@py - .@y, .@dx, .@dy, .@long))
+			continue;
+		attachrid .@aids[.@i];
+		if (Hp) {
+			bonus_script "{ bonus2 bSubRace,RC_All," + (100 - .Between) + "; }", 2;
+			if (!@bookended)
+				dispbottom "You're between two Bookends, and everything hits you half as hard. It's the same for " +
+					"anything else in there.", 0x99CCFF;
+			@bookended = true;
+		}
+		detachrid;
+	}
+	return;
+
+// S_OnLine <x>, <y>, <x of the other end>, <y>, <length, squared>: whether the point is between the ends.
+S_OnLine:
+	.@along = getarg(0) * getarg(2) + getarg(1) * getarg(3);
+	.@off = getarg(0) * getarg(3) - getarg(1) * getarg(2);
+	return .@along > 0 && .@along < getarg(4) && 4 * .@off * .@off <= 9 * getarg(4);
+
+// S_NotKept <now>: what isn't between two Bookends anymore takes what it did before.
+S_NotKept:
+	for (.@k = getarraysize(.Kept) - 1; .@k >= 0; .@k--) {
+		if (getarg(0) <= .KeptTo[.@k])
+			continue;
+		if (unitexists(.Kept[.@k]))
+			setunitdata .Kept[.@k], UMOB_DAMAGETAKEN, .Was[.@k];
+		deletearray .Kept[.@k], 1;
+		deletearray .KeptTo[.@k], 1;
+		deletearray .Was[.@k], 1;
 	}
 	return;
 
@@ -199,6 +306,11 @@ S_Start:
 		break;
 	case 31920:
 		unittalk getarg(0), "Paper Tiger : (It breathes in. It's terrifying. It's about as thick as a page.)";
+		break;
+	case 31923:
+		if (!.@mob[UMOB_FOLLOWERS])
+			return;
+		unittalk getarg(0), "Overdue : (It unrolls a list. It clears its throat. It looks at you.)";
 	}
 	.Gid[.@s] = getarg(0);
 	.Due[.@s] = getarg(3) + .Lead;
@@ -222,8 +334,10 @@ S_Do:
 	if (.@mob[UMOB_HP] <= 0)
 		return;
 	switch (.@mob[UMOB_MOBID]) {
+	case 31923:
+		unittalk .@gid, "Overdue : " + callfunc("F_InsertComma", rand(200, 999999)) + " days late!";
 	case 31916:
-		callsub S_Feed, .@gid, getarg(1), .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_CUT_OFF];
+		callsub S_Crowd, .@gid, getarg(1), .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_CUT_OFF], .@mob[UMOB_MOBID];
 		return;
 	case 31918:
 		specialeffect EF_BOTTOM_MANHOLE, AREA, "#vw" + .@s;
@@ -254,15 +368,19 @@ S_Do:
 	}
 	return;
 
-// S_Feed <god>, <map>, <x>, <y>, <ring>: what believes in it eats, unless a line of ink is in the way.
-S_Feed:
+// S_Crowd <god>, <map>, <x>, <y>, <ring>, <its kind>: what believes in it eats, or hits harder, unless a line of ink is
+// in the way.
+S_Crowd:
 	.@n = getareaunits(BL_MOB, getarg(1), getarg(2) - .Table, getarg(3) - .Table, getarg(2) + .Table,
 		getarg(3) + .Table, .@gids);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		getunitdata .@gids[.@i], .@mob;
 		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_GOD] != getarg(0) || .@mob[UMOB_CUT_OFF] != getarg(4))
 			continue;
-		unitheal .@gids[.@i], .@mob[UMOB_MAXHP] / 100 * .Fed;
+		if (getarg(5) == 31916)
+			unitheal .@gids[.@i], .@mob[UMOB_MAXHP] / 100 * .Fed;
+		else
+			sc_start SC_INCATKRATE, .LateFor, .Late, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@gids[.@i];
 	}
 	return;
 
@@ -285,6 +403,43 @@ S_Wet:
 }
 
 //===== Position Vacant, and what comes of it ================
+// F_ToggleTrade: Toggle gives Vacancy Tempering Stones for what the Vacancy's bosses leave, if the attached player has
+// any of it.
+function	script	F_ToggleTrade	{
+	.@stones = 3;
+	setarray .@item, 60814, 60822;
+	setarray .@give$, "Give Toggle a Rosette", "Give Toggle a piece of Red Tape";
+	setarray .@asks$, "Is that a ^0000FFrosette^000000? A real one? For winning something?",
+		"That's ^0000FFred tape^000000! They tie everything up with that. And you've got a bit of it.";
+	setarray .@thanks$,
+		"^777777She pins it on, and looks down at it, and pins it on a bit higher.^000000 I haven't won anything. I " +
+			"know that. It's just nice.",
+		"^777777She ties a bow in it, and undoes it again, and ties it, and undoes it.^000000 There. That's all there is " +
+			"to it. Why does it take them so long?";
+	for (.@k = 0; .@k < 2; .@k++) {
+		if (F_Have(.@item[.@k]))
+			.@asked$ = .@asks$[.@k];
+		else
+			.@give$[.@k] = "";
+	}
+	if (.@asked$ == "")
+		return;
+	mes .@asked$ + " I'd give you ^0000FF" + .@stones + " " + getitemname(60815) + "s^000000 for it.";
+	next;
+	.@k = select(.@give$[0], .@give$[1], "Keep it") - 1;
+	if (.@k == 2)
+		return;
+	mes "[Toggle]";
+	if (!checkweight(60815, .@stones)) {
+		mes "You couldn't carry them. Put something down first. I'll find it again, if it's a button.";
+		return;
+	}
+	F_Take(.@item[.@k], 1);
+	getitem 60815, .@stones;
+	mes .@thanks$[.@k];
+	return;
+}
+
 a6_camp,23,99,5	script	Toggle#a6	4_F_FAIRYKID4,{
 	mes "[Toggle]";
 	switch (checkquest(90615)) {
@@ -334,22 +489,7 @@ a6_camp,23,99,5	script	Toggle#a6	4_F_FAIRYKID4,{
 		mes "See one that says ^0000FFDevout^000000? It means it. When its god falls, it gets up and does the job " +
 			"itself. So put that one down first, or draw a line around it.";
 	}
-	if (!F_Have(60814))
-		close;
-	mes "Is that a ^0000FFrosette^000000? A real one? For winning something? I'd give you ^0000FF" + .Stones + " " +
-		getitemname(60815) + "s^000000 for it. ^777777(You have " + F_Have(60814) + ".)^000000";
-	next;
-	if (select("Give Toggle a Rosette:Keep it") == 2)
-		close;
-	mes "[Toggle]";
-	if (!checkweight(60815, .Stones)) {
-		mes "You couldn't carry them. Put something down first. I'll find it again, if it's a button.";
-		close;
-	}
-	F_Take(60814, 1);
-	getitem 60815, .Stones;
-	mes "^777777She pins it on, and looks down at it, and pins it on a bit higher.^000000 I haven't won anything. I " +
-		"know that. It's just nice.";
+	callfunc "F_ToggleTrade";
 	close;
 
 S_Meet:
@@ -450,13 +590,12 @@ S_Signed:
 		"ribbon.";
 	next;
 	mes "[Toggle]";
-	mes "Only there's a rope across it, and a sign. \"Back in five minutes.\" ^0000FFThe sign's got dust on " +
-		"it.^000000 I'll keep an eye on it. I don't mind waiting. I'm on a list now!";
+	mes "There's always been a sign. \"Back in five minutes.\" It had dust on it. ^0000FFAnd now they're back!^000000 " +
+		"I'll go on ahead and get us a place in line. I can do that and be here. I'm on a list now!";
 	close;
 
 OnInit:
 	.Level = 230;
-	.Stones = 3;
 	$@VacantRing = 3;
 	$@VacantCrowd = 3;
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90608) == 2 && checkquest(90615) == -1 && BaseLevel >= " + .Level;

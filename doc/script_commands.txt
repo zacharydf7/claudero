@@ -9188,6 +9188,9 @@ Parameters (indexes) for monsters are:
 	UMOB_FOLLOWERS (read only: how many followers stand by a small god)
 	UMOB_GOD (the GID of the small god it follows: setting it makes it a follower, and 0 frees it)
 	UMOB_TRAILS (the account ID of the player it trails since its god fell: setting it has it trail one for 30 seconds)
+	UMOB_HAT (the hats the monster wears, HAT_NURSE, HAT_BAILIFF and HAT_CRIER added up, or 0. Setting it puts them on
+		it, as if it had come with them)
+	UMOB_HIRED_BY (read only: the GID of the player it works for since they gave it a hat, or 0)
 	UMOB_CUT_OFF (read only: the number of the ring of ink that cuts the monster off, SC_CUT_OFF, or 0)
 	UMOB_HITSDEALT, UMOB_TOPDEALT (read only: the damage a training dummy has dealt and its biggest single hit, before
 		they stop at the target's last HP)

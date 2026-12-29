@@ -28,6 +28,7 @@
 #include "clif.hpp"
 #include "elemental.hpp"
 #include "followed.hpp"
+#include "hats.hpp"
 #include "goback.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
@@ -1574,6 +1575,7 @@ int32 mob_spawn (mob_data *md)
 		mob_roll_elite(*md);
 	status_calc_mob(md, SCO_FIRST);
 	followed_spawn(*md);
+	hats_spawn(*md);
 	md->attacked_id = 0;
 	md->norm_attacked_id = 0;
 	md->target_id = 0;
@@ -1840,6 +1842,10 @@ static int32 mob_ai_sub_hard_lootsearch(block_list *bl,va_list ap)
 
 	md = va_arg(ap,mob_data *);
 	target = va_arg(ap,block_list**);
+
+	// Custom: what has a hat on leaves the others lying (hats.hpp).
+	if (md->hats.on != HAT_NONE && hats_of(reinterpret_cast<flooritem_data *>(bl)->item.nameid) != HAT_NONE)
+		return 0;
 
 	dist = distance_bl(md, bl);
 	if (mob_can_reach(md, bl, battle_config.loot_range) && (
@@ -2290,7 +2296,12 @@ static bool mob_ai_sub_hard(mob_data *md, t_tick tick)
 
 	// Custom: it trails whoever beat its god
 	if (md->faith.trails != 0) {
-		followed_trail(*md);
+		followed_trail(*md, md->faith.trails);
+		return true;
+	}
+	// Custom: it works for somebody
+	if (md->hats.boss != 0) {
+		followed_trail(*md, md->hats.boss);
 		return true;
 	}
 
@@ -2542,6 +2553,13 @@ static bool mob_ai_sub_hard(mob_data *md, t_tick tick)
 			return true; //Busy attacking?
 
 		fitem = (flooritem_data *)tbl;
+		// Custom: whoever gets to a hat first has the job.
+		if (const e_hat hat = hats_of(fitem->item.nameid); hat != HAT_NONE) {
+			map_clearflooritem(tbl);
+			mob_unlocktarget(md, tick);
+			hats_put_on(*md, hat, 0);
+			return true;
+		}
 		//Logs items, taken by (L)ooter Mobs [Lupus]
 		log_pick_mob(md, LOG_TYPE_LOOT, fitem->item.amount, &fitem->item);
 
@@ -3354,6 +3372,7 @@ void mob_damage(mob_data *md, block_list *src, int32 damage)
 	goback_hurt(*md);
 	if (src != nullptr)
 		followed_hurt(*md);
+	hats_hurt(*md);
 
 	if (battle_config.show_mob_info&3)
 		clif_name_area(md);
@@ -4382,6 +4401,7 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 	}
 	followed_free(*md);
 	followed_fallen(*md, src);
+	hats_fallen(*md);
 
 	/**
 	 * Only loops if necessary (e.g. a poring would never need to loop)
@@ -5754,6 +5774,7 @@ s_mob_db::s_mob_db()
 	this->grows_into = 0;
 	this->grew_from = 0;
 	this->followers = 0;
+	this->hat = HAT_NONE;
 	this->goes_back = false;
 	this->ink = INK_NOTHING;
 	this->group_id = {};
@@ -6255,6 +6276,22 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 			return 0;
 		}
 		mob->ink = habit == "Drinks" ? INK_DRINKS : INK_SHEDS;
+	}
+
+	if (this->nodeExists(node, "Hat")) {
+		std::string hat;
+
+		if (!this->asString(node, "Hat", hat))
+			return 0;
+
+		int64 constant;
+
+		if (std::transform(hat.begin(), hat.end(), hat.begin(), ::toupper);
+			!script_get_constant(("HAT_" + hat).c_str(), &constant)) {
+			this->invalidWarning(node["Hat"], "Unknown hat %s.\n", hat.c_str());
+			return 0;
+		}
+		mob->hat = static_cast<uint8>(constant);
 	}
 
 	if (this->nodeExists(node, "GoesBack") && !this->asBool(node, "GoesBack", mob->goes_back))

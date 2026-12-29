@@ -46,6 +46,7 @@
 #include "elemental.hpp"
 #include "goback.hpp"
 #include "followed.hpp"
+#include "hats.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
 #include "ink.hpp"
@@ -19546,6 +19547,8 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_TOPTAKEN, md->hits_taken.top);
 			getunitdata_sub(UMOB_PLAYERHITS, md->hits_by_players.total);
 			getunitdata_sub(UMOB_FOLLOWERS, md->faith.followers);
+			getunitdata_sub(UMOB_HAT, md->hats.on);
+			getunitdata_sub(UMOB_HIRED_BY, md->hats.boss);
 			getunitdata_sub(UMOB_GOD, md->faith.believes ? md->master_id : 0);
 			getunitdata_sub(UMOB_TRAILS, md->faith.trails);
 			getunitdata_sub(UMOB_CUT_OFF, md->sc.hasSCE(SC_CUT_OFF) ? md->sc.getSCE(SC_CUT_OFF)->val1 : 0);
@@ -19933,6 +19936,7 @@ BUILDIN_FUNC(setunitdata)
 			case UMOB_RES: md->base_status->res = (int16)value; calc_status = true; break;
 			case UMOB_MRES: md->base_status->mres = (int16)value; calc_status = true; break;
 			case UMOB_DAMAGETAKEN: md->damagetaken = (uint16)value; break;
+			case UMOB_HAT: hats_dress(*md, static_cast<uint8>(value & HAT_ALL)); break;
 			case UMOB_GOD: followed_join(*md, value); break;
 			case UMOB_TRAILS: followed_behind(*md, value); break;
 			case UMOB_BRANCH: md->state.branch = value > 0; break;

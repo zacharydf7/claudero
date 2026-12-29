@@ -63,7 +63,7 @@ int32 followed_exp(const mob_data &md);
 int64 followed_crumbs(const block_list &bl, int64 heal);
 int64 followed_damage(const block_list &src, const block_list &bl, int64 damage);
 void followed_fallen(mob_data &god, block_list *src);
-void followed_trail(mob_data &md);
+void followed_trail(mob_data &md, int32 player_id);
 void followed_free(mob_data &md);
 void followed_join(mob_data &md, int32 god_id);
 void followed_behind(mob_data &md, int32 player_id);

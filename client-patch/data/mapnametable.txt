@@ -1829,4 +1829,5 @@ ws_board.rsw#Waystone: The Long Game#
 a6_rift1_03.rsw#Memory Rift: Amicitia General Lab#
 root_still.rsw#The World Root: Under the Standstill#
 a6_desk.rsw#The Long Desk#
+a6_folio.rsw#Folio#
 // --- End of custom maps ---

@@ -83,6 +83,9 @@
     <ClInclude Include="followed.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="hats.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="ink.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -236,6 +239,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="followed.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="hats.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="ink.cpp">

@@ -1117,6 +1117,11 @@ to the next, so a new player always knows where to go and never has to look up a
   mob_db.yml is a monster's habit: one kind drinks lines, and another keeps ink from holding.
 - The Long Desk (#312, long_desk.txt): the tricks of what lives there are in vacancy.txt (VacantWork), as they work on any
   map. The Front-Runner (RunnerFight) walks a closed list of points and starts his fight wherever he's attacked.
+- Folio (#312, folio.txt) has hats (hats.cpp): a monster with a Hat in mob_db.yml does that hat's job for its own kind,
+  loses it at half its HP or when it dies, and whoever picks it up wears it for a minute (SC_HAT), as an item that
+  never reaches a bag. TF_THROWSTONE with one on, which the Job Offer casts, hands it to a monster that then works for the
+  player (UMOB_HIRED_BY). bHats gives a player's gear those jobs on any map, and SC_CAMP_SOUP the crier's. SpineBooks
+  keeps a hidden Spinebiter in each open book. The Auction's gods bid by habits that S_Bid holds, on what a lot's worth.
 - Everyone in Their Places (#308, lantern_rise.txt) is a Memory Instance, in INSTANCES.md. Its people are NPCs that the
   players move between circles, and what they do is F_SecondDo from tarry.txt, once a second at most for each (S_Turn). The
   creatures follow a list of points (.WayX) and fight whoever hits them.

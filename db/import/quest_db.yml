@@ -1115,6 +1115,8 @@ Body:
     Title: Position Vacant
   - Id: 90616
     Title: "Who Gets the Pen: Three Signatures"
+  - Id: 90617
+    Title: "Who Gets the Pen: Proof of Existence"
   - Id: 99001
     Title: Something in Here
   - Id: 99002
@@ -1139,6 +1141,8 @@ Body:
     Title: Roll Call
   - Id: 99013
     Title: The Last Biscuit
+  - Id: 99014
+    Title: Long Overdue
   - Id: 99005
     Title: "Wanted: Elites"
   - Id: 90101
@@ -1375,6 +1379,8 @@ Body:
     Title: "Hat: Valkyrie Feather Band"
   - Id: 96076
     Title: "Hat: Teacup Hat"
+  - Id: 96077
+    Title: "Hat: Linguistic Book Hat"
   - Id: 96075
     Title: "Hat: Time Keeper Hat"
   - Id: 96074
@@ -1496,6 +1502,14 @@ Body:
     Title: "Three Signatures: Tally's Sewing"
   - Id: 97094
     Title: "Three Signatures: Tally's Question"
+  - Id: 97095
+    Title: "Proof of Existence: The Tailor"
+  - Id: 97096
+    Title: "Proof of Existence: The School"
+  - Id: 97097
+    Title: "Proof of Existence: The Lost and Found"
+  - Id: 97098
+    Title: "Proof of Existence: The Lullaby"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

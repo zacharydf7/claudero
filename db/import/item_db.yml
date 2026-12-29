@@ -1545,6 +1545,14 @@ Body:
       bonus bMaxHPrate,6;
       bonus bMaxSPrate,6;
       autobonus "{ bonus bAtkRate,10; bonus bMatkRate,10; }",30,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEALSP; }";
+  - Id: 5422
+    Slots: 1
+    Defense: 4
+    EquipLevelMin: 239
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      autobonus2 "{ bonus2 bSubClass,Class_All,20; }",50,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STONESKIN; }";
   - Id: 18645
     EquipLevelMin: 215
     Script: |
@@ -3610,6 +3618,104 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 428
+  - Id: 60825
+    AegisName: C_Linguistic_Book_Cap
+    Name: Costume Linguistic Book Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 423
+  # Folio's hats (src/map/hats.hpp): they only ever lie on the floor. The script says what one does when it goes on.
+  - Id: 60817
+    AegisName: Hat_Nurse
+    Name: Nurse's Cap
+    Type: Etc
+    Weight: 10
+    View: 64
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+    Script: |
+      callfunc "F_HatOn", "You get 3% of your Max HP back every 3 seconds.";
+  - Id: 60818
+    AegisName: Hat_Bailiff
+    Name: Bailiff's Helmet
+    Type: Etc
+    Weight: 10
+    View: 40
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+    Script: |
+      callfunc "F_HatOn", "You take 10% less damage.";
+  - Id: 60819
+    AegisName: Hat_Crier
+    Name: Crier's Hat
+    Type: Etc
+    Weight: 10
+    View: 236
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+    Script: |
+      callfunc "F_HatOn", "Every 5 seconds you call a monster over, and it takes 20% more damage while it catches its breath.";
+  # Throws the hat its user wears (F_JobOffer, folio.txt).
+  - Id: 60820
+    AegisName: Job_Offer
+    Name: Job Offer
+    Type: Usable
+    Weight: 10
+    Flags:
+      NoConsume: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+    Script: |
+      callfunc "F_JobOffer";
+  # Folio (npc/custom/folio.txt, #312)
+  - Id: 60821
+    AegisName: Index_Card
+    Name: Index Card
+    Type: Etc
+    Buy: 3700
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60822
+    AegisName: Red_Tape
+    Name: Red Tape
+    Type: Etc
+    Buy: 11000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  # Two of the Auction's lots, and both only work in the Vacancy (F_Thunderbolt and F_Permanent, folio.txt).
+  - Id: 60823
+    AegisName: Used_Thunderbolt
+    Name: Used Thunderbolt
+    Type: Usable
+    Buy: 20
+    Weight: 10
+    Flags:
+      NoConsume: true
+    Script: |
+      callfunc "F_Thunderbolt";
+  - Id: 60824
+    AegisName: Permanent_Position
+    Name: Permanent Position
+    Type: Usable
+    Buy: 20
+    Weight: 10
+    Flags:
+      NoConsume: true
+    Script: |
+      callfunc "F_Permanent";
   # The Standing Sea (npc/custom/standing_sea.txt, #308)
   - Id: 60778
     AegisName: Still_Water
@@ -12705,6 +12811,92 @@ Body:
       bonus bSpeedAddRate,15;
       bonus2 bAddClass,Class_Boss,6;
       bonus2 bMagicAddClass,Class_Boss,6;
+  # Folio's cards (mob_db.yml, folio.txt)
+  - Id: 63457
+    AegisName: Filing_Clerk_Card
+    Name: Filing Clerk Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAllStats,8;
+      bonus bMaxSPrate,8;
+  - Id: 63458
+    AegisName: Overdue_Card
+    Name: Overdue Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bRes,20;
+      bonus bMRes,20;
+  - Id: 63459
+    AegisName: Dog_Ear_Card
+    Name: Dog-Ear Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bCritical,12;
+      bonus bCritAtkRate,12;
+  - Id: 63460
+    AegisName: Spinebiter_Card
+    Name: Spinebiter Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,40;
+      bonus bDelayrate,-5;
+  - Id: 63461
+    AegisName: Bookend_Card
+    Name: Bookend Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bNearAtkDef,8;
+      bonus2 bSubSize,Size_Small,8;
+      bonus bRes,20;
+  - Id: 63462
+    AegisName: Registrar_Card
+    Name: Registrar Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAllStats,10;
+      bonus bVariableCastrate,-12;
+      bonus bDelayrate,-8;
   # The Other End's card (mob_db.yml, world_root.txt).
   - Id: 63421
     AegisName: The_Other_End_Card
@@ -39642,6 +39834,26 @@ Body:
       bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
       bonus bCrowdRate,3 + (getrefine() >= 15);
       bonus bMaxHP,3300; bonus bSpeedRate,10;
+  - Id: 61770
+    AegisName: Registrars_Three_Hats
+    Name: Registrar's Three Hats
+    Type: Armor
+    Buy: 20
+    Weight: 350
+    Defense: 30
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 377
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
+      bonus bHats,HAT_ALL;
+      bonus bMaxHP,3300; bonus bDelayrate,(getrefine() >= 15 ? -14 : -8);
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -91842,6 +92054,27 @@ Body:
       bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
       bonus bCrowdRate,3 + (getrefine() >= 15);
       bonus bMaxHP,3300; bonus bSpeedRate,10;
+  - Id: 687702
+    AegisName: Registrars_Three_Hats_S2
+    Original: Registrars_Three_Hats
+    Name: Registrar's Three Hats
+    Type: Armor
+    Buy: 20
+    Weight: 350
+    Defense: 30
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 377
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
+      bonus bHats,HAT_ALL;
+      bonus bMaxHP,3300; bonus bDelayrate,(getrefine() >= 15 ? -14 : -8);
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -118639,6 +118872,103 @@ Body:
       bonus bSpeedAddRate,18;
       bonus2 bAddClass,Class_Boss,7;
       bonus2 bMagicAddClass,Class_Boss,7;
+  - Id: 73457
+    AegisName: Foil_Filing_Clerk_Card
+    Name: Foil Filing Clerk Card
+    Original: Filing_Clerk_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,9;
+      bonus bMaxSPrate,9;
+  - Id: 73458
+    AegisName: Foil_Overdue_Card
+    Name: Foil Overdue Card
+    Original: Overdue_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus bRes,20;
+      bonus bMRes,20;
+  - Id: 73459
+    AegisName: Foil_Dog_Ear_Card
+    Name: Foil Dog-Ear Card
+    Original: Dog_Ear_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bCritical,14;
+      bonus bCritAtkRate,14;
+  - Id: 73460
+    AegisName: Foil_Spinebiter_Card
+    Name: Foil Spinebiter Card
+    Original: Spinebiter_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,48;
+      bonus bDelayrate,-6;
+  - Id: 73461
+    AegisName: Foil_Bookend_Card
+    Name: Foil Bookend Card
+    Original: Bookend_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bNearAtkDef,9;
+      bonus2 bSubSize,Size_Small,9;
+      bonus bRes,20;
+  - Id: 73462
+    AegisName: Foil_Registrar_Card
+    Name: Foil Registrar Card
+    Original: Registrar_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,12;
+      bonus bVariableCastrate,-12;
+      bonus bDelayrate,-9;
   - Id: 73463
     AegisName: Foil_Poring_Leader_Card
     Name: Foil Poring Ringleader Card
@@ -136028,6 +136358,85 @@ Body:
       bonus2 bAddClass,Class_All,11;
       bonus2 bMagicAddClass,Class_All,11;
       bonus bMaxHPrate,-8;
+  - Id: 83457
+    AegisName: Elite_Filing_Clerk_Card
+    Name: Elite Filing Clerk Card
+    Original: Filing_Clerk_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,11;
+      bonus bMaxSPrate,11;
+  - Id: 83458
+    AegisName: Elite_Overdue_Card
+    Name: Elite Overdue Card
+    Original: Overdue_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus bRes,20;
+      bonus bMRes,20;
+  - Id: 83459
+    AegisName: Elite_Dog_Ear_Card
+    Name: Elite Dog-Ear Card
+    Original: Dog_Ear_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bCritical,16;
+      bonus bCritAtkRate,16;
+  - Id: 83460
+    AegisName: Elite_Spinebiter_Card
+    Name: Elite Spinebiter Card
+    Original: Spinebiter_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,56;
+      bonus bDelayrate,-7;
+  - Id: 83461
+    AegisName: Elite_Bookend_Card
+    Name: Elite Bookend Card
+    Original: Bookend_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bNearAtkDef,11;
+      bonus2 bSubSize,Size_Small,11;
+      bonus bRes,20;
   - Id: 83463
     AegisName: Elite_Poring_Leader_Card
     Name: Elite Poring Ringleader Card
@@ -141043,6 +141452,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 81;
+  - Id: 62132
+    AegisName: Album_Folio
+    Name: Folio Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 82;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).
@@ -192752,6 +193171,25 @@ Body:
       bonus2 bAddClass,Class_All,(.@r/2);
       bonus bAspdRate,.@r;
       bonus bUnbreakableWeapon;
+  - Id: 859542
+    AegisName: Linguistic_Book_Cap_S2
+    Original: Linguistic_Book_Cap
+    Name: Linguistic Book Hat
+    Type: Armor
+    Buy: 20
+    Weight: 70
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 423
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      autobonus2 "{ bonus2 bSubClass,Class_All,20; }",50,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STONESKIN; }";
+    Defense: 4
+    EquipLevelMin: 239
   # End of socketed gear.
 
 

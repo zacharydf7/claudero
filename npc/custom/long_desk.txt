@@ -481,10 +481,11 @@ a6_desk,222,205,4	script	Usher#a6	4_M_FAIRYSOLDIER,{
 	close;
 }
 
-// The ribbon down to Folio, which isn't open yet
-a6_desk,18,214,5	script	Sign#a6d	2_BULLETIN_BOARD,{
-	mes "^777777\"BACK IN FIVE MINUTES.\" There's dust on it, as thick as your thumb. Behind it a red ribbon goes over " +
-		"the edge of the desk, a long way down, to where there's a light.^000000";
+// By the ribbon down to Folio
+a6_desk,18,219,5	script	Sign#a6d	2_BULLETIN_BOARD,{
+	mes "^777777\"BACK IN FIVE MINUTES.\" Somebody has crossed out everything but the first word, and it was today: " +
+		"the ink's wet. Beside it a red ribbon goes over the edge of the desk, a long way down, to where there's a " +
+		"light.^000000";
 	close;
 }
 

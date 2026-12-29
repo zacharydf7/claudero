@@ -1584,6 +1584,15 @@ Body:
       bonus bFollowedRate,3;
   - Combos:
       - Combo:
+          - Filing_Clerk_Card
+          - Dog_Ear_Card
+          - Bookend_Card
+    Script: |
+      bonus2 bAddClass,Class_All,4;
+      bonus2 bMagicAddClass,Class_All,4;
+      bonus2 bSubClass,Class_All,4;
+  - Combos:
+      - Combo:
           - Ticker_Card
           - Ratchet_Card
           - Winder_Card

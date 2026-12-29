@@ -25,6 +25,7 @@
 #include "echo.hpp"
 #include "elemental.hpp"
 #include "followed.hpp"
+#include "hats.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
 #include "log.hpp"
@@ -2288,6 +2289,7 @@ int64 battle_calc_damage(block_list *src,block_list *bl,struct Damage *d,int64 d
 	damage = battle_relic_damage(*src, *bl, damage);
 	damage = battle_forge_damage(*src, *bl, damage);
 	damage = followed_damage(*src, *bl, damage);
+	damage = hats_damage(*bl, damage);
 
 	if (tsc != nullptr && !tsc->empty()) {
 		if (!battle_status_block_damage(src, bl, tsc, d, damage, skill_id, skill_lv)) // Statuses that reduce damage to 0.
@@ -8300,7 +8302,11 @@ int32 battle_check_target( const block_list* src, const block_list* target, int3
 				return 1;
 		}
 		if (s_bl->type == BL_PC || t_bl->type == BL_PC) {
-			const uint32 duelist = reinterpret_cast<const mob_data*>(s_bl->type == BL_MOB ? s_bl : t_bl)->duelist;
+			const mob_data &md = static_cast<const mob_data&>(s_bl->type == BL_MOB ? *s_bl : *t_bl);
+			const uint32 duelist = md.duelist;
+
+			if (hats_hired(md, s_bl->type == BL_PC ? *s_bl : *t_bl))
+				return -1;
 
 			if (duelist != 0 && duelist != static_cast<uint32>(s_bl->type == BL_PC ? s_bl->id : t_bl->id))
 				return -1;

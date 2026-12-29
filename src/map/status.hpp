@@ -1559,6 +1559,8 @@ enum sc_type : int16 {
 	SC_CUT_OFF,	// ink.hpp
 	SC_WET_INK,
 	SC_CAMP_CRUMB,	// another meal (followed.hpp)
+	SC_HAT,	// hats.hpp
+	SC_CAMP_SOUP,	// another meal (hats.hpp)
 
 	SC_MAX, //Automatically updated max, used in for's to check we are within bounds.
 };

@@ -71,7 +71,7 @@ account. After it the Hatter has the Teacup Hat for you, the cook has squid-ink 
 
 ## Who Gets the Pen
 
-The Vacancy's story starts with Toggle, once you've finished Position Vacant. Its first part is out.
+The Vacancy's story starts with Toggle, once you've finished Position Vacant. Its first part is here, and its second is in [Folio](/wiki/folio).
 
 ### Part 1: Three Signatures
 
@@ -155,6 +155,6 @@ Stones for one, and a Teacup Hat takes five.
 There are two chests. Each moves between its spots at midnight, and fills again. They take a Gold Key.
 
 :::spoiler The Long Desk's chests
-- **The first:** At 11, 364, at 387, 47, at 360, 361 or at 102, 86.
+- **The first:** At 10, 372, at 387, 47, at 360, 361 or at 102, 86.
 - **The second:** At 14, 15, at 183, 378 or at 9, 117.
 :::

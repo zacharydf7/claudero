@@ -1732,6 +1732,12 @@
 63519#Ringleader's#
 63520#Ringleader's#
 63456#Leading#
+63457#Filed#
+63458#Overdue#
+63459#Dog-Eared#
+63460#Biting#
+63461#Bookended#
+63462#Official#
 63786#Barkskin#
 63787#Lost#
 63788#Graveborn#
@@ -3406,6 +3412,12 @@
 73454#Weighted#
 73455#Papery#
 73456#Leading#
+73457#Filed#
+73458#Overdue#
+73459#Dog-Eared#
+73460#Biting#
+73461#Bookended#
+73462#Official#
 73463#Ringleader's#
 73464#Ringleader's#
 73465#Ringleader's#
@@ -4486,6 +4498,11 @@
 83453#Inky#
 83454#Weighted#
 83455#Papery#
+83457#Filed#
+83458#Overdue#
+83459#Dog-Eared#
+83460#Biting#
+83461#Bookended#
 83463#Ringleader's#
 83464#Ringleader's#
 83465#Ringleader's#

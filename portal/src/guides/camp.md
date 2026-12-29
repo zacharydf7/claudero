@@ -109,6 +109,11 @@ zeny:
 - **Squid-ink crumble:** every monster within 14 cells of you heals half as much, whatever heals it. That works on every
   map. Takes 5 Biscuit Crumb and 5 Dried Ink.
 
+And once you've finished **Proof of Existence**, in Folio, there's one more at the same price:
+
+- **Alphabet soup:** every 5 seconds a monster that isn't busy comes over to you, out of breath, and takes 20% more damage for
+  5 seconds. That works on every map, too. Takes 5 Index Card and 5 Dried Ink.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.

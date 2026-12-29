@@ -1804,3 +1804,20 @@ Body:
     Sprite: MD_MIGUEL
   - Mob: A6_FRONT_RUNNER
     Sprite: E1_FELOCK
+  # Folio (#312). A Filing Clerk looks like a player, so its hat shows. The Bookend's stands in until its own is done.
+  - Mob: A6_FILING_CLERK
+    Sprite: JOB_PROFESSOR
+    Sex: Female
+    HairStyle: 4
+    HairColor: 7
+    ClothColor: 1
+  - Mob: A6_OVERDUE
+    Sprite: DANDELION
+  - Mob: A6_DOG_EAR
+    Sprite: DR_DESERT_WOLF_B
+  - Mob: A6_SPINEBITER
+    Sprite: FACEWORM_DARK
+  - Mob: A6_BOOKEND
+    Sprite: MONEMUS
+  - Mob: A6_REGISTRAR
+    Sprite: SYS_MSG

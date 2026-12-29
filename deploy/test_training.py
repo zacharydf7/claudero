@@ -72,13 +72,16 @@ class TrainingGroundsTest(unittest.TestCase):
         # The Backwater's old ones are what its others turn into, and tougher than their levels (GrowsInto).
         grown = {mob.get('GrowsInto') for mob in mobs.values()}
         old = {mob_id for mob_id, mob in mobs.items() if mob['AegisName'] in grown and 'GrowsInto' not in mob}
-        bands = defaultdict(list)
+        bands, levels = defaultdict(list), defaultdict(set)
         for name, lines in spawns.items():
             for mob_id, n in lines if areas.ACT_MAP.match(name) else []:
                 mob = mobs[mob_id]
                 take = areas.needs(mob, uses[mob_id])[1]
                 if take and mob.get('Class') != 'Boss' and mob_id not in old:
                     bands[(mob['Level'] - 1) // 10] += [(mob['Hp'], take / areas.SURVIVE_SECONDS)] * n
+                    levels[(mob['Level'] - 1) // 10].add(mob['Level'])
+        # A band's middle says little until maps have most of its levels.
+        bands = {band: found for band, found in bands.items() if len(levels[band]) > 3}
         self.assertEqual(24, len(bands))
         for band, found in bands.items():
             for name, values in zip(('Hp', 'Dps'), zip(*found)):

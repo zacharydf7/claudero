@@ -108,7 +108,7 @@ AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_h
                 6: ('act6.txt', 'loose_roots.txt', 'two_vales.txt', 'raising_ground.txt',
                     'first_drafts.txt', 'gnawed_heart.txt', 'world_root.txt', 'proving_hall.txt',
                     'standstill.txt', 'standing_sea.txt', 'tarry.txt', 'splash.txt', 'backwater.txt',
-               'last_second.txt', 'vacancy.txt', 'long_desk.txt',
+               'last_second.txt', 'vacancy.txt', 'long_desk.txt', 'folio.txt',
                     'forges_heart.txt')}
 
 

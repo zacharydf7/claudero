@@ -266,6 +266,14 @@ the god was a boss.
 
 ---------------------------------------
 
+Hat: The monster's hat, which is its job (custom, src/map/hats.hpp): 'Nurse' heals whatever is hurt worst near it,
+'Bailiff' takes part of what hits the others, 'Crier' calls more of them over. 'Any' is one of the three at random, and
+'All', for a boss, is all of them. A hat falls off when half of its wearer's HP is gone, one of a boss's at each
+quarter, and whoever picks it up has the job. Only a monster that looks like a player shows it; the others have it after
+their name.
+
+---------------------------------------
+
 GroupId: Group ID applied on the monster. It will only work on mobs if battle_config.show_mob_info is not enabled.
 
 ---------------------------------------

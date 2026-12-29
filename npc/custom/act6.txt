@@ -2196,6 +2196,303 @@ a6_desk,363,337,3,3	monster	Paper Tiger	31920,1,5000,3000
 a6_desk,359,18,3,3	monster	Paper Tiger	31920,1,5000,3000
 a6_desk,108,58,0,0	boss_monster	The Front-Runner	31921,1,3600000,600000
 
+//===== Folio ================================================
+// Overdues each have a crowd to call, Bookends stand in pairs with others between them, and a Spinebiter lives in each
+// open book (SpineBooks, folio.txt). The Registrar is behind her windows (RegistrarFight, folio.txt).
+a6_folio,18,61,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,284,56,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,166,325,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,35,192,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,232,287,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,317,21,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,306,176,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,219,61,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,32,325,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,94,209,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,93,62,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,141,280,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,190,264,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,246,330,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,127,28,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,106,329,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,57,21,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,227,179,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,118,149,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,97,260,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,326,310,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,154,94,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,201,98,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,170,44,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,32,284,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,333,262,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,285,264,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,30,142,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,254,143,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,71,151,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,137,186,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,241,23,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,177,139,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,72,302,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,235,226,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,294,337,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,134,227,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,292,216,3,3	monster	Overdue	31923,1,5000,3000
+a6_folio,11,56,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,277,58,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,174,319,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,38,188,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,234,295,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,318,17,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,315,178,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,226,66,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,26,323,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,87,216,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,90,71,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,145,283,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,181,265,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,238,337,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,119,22,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,97,335,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,53,17,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,220,179,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,119,154,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,90,265,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,322,310,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,151,97,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,193,100,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,172,36,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,23,284,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,334,258,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,285,269,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,29,135,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,262,147,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,72,158,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,138,191,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,244,31,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,183,135,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,67,294,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,234,216,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,290,342,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,142,227,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,300,216,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,306,271,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,23,317,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,122,297,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,51,47,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,138,164,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,57,295,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,39,221,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,303,188,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,232,267,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,263,314,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,91,328,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,183,65,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,177,281,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,60,172,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,83,273,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,173,29,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,267,41,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,126,261,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,49,86,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,300,77,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,272,263,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,341,296,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,94,84,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,199,148,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,326,139,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,188,325,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,341,175,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,318,36,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,140,103,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,309,336,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,23,270,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,181,211,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,116,190,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,327,225,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,104,137,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,17,133,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,232,75,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,138,19,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,140,337,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,77,25,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,237,203,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,240,165,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,149,230,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,231,302,3,3	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,324,204,1,1	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,323,214,1,1	monster	Filing Clerk	31922,1,5000,3000
+a6_folio,22,60,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,12,65,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,293,56,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,287,48,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,159,327,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,165,320,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,37,185,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,30,185,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,229,291,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,225,291,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,313,21,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,313,19,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,309,174,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,310,171,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,211,57,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,211,64,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,24,324,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,33,320,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,97,216,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,90,216,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,93,65,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,93,71,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,134,279,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,135,277,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,190,270,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,183,259,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,239,331,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,248,326,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,132,28,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,128,22,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,106,326,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,99,332,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,53,29,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,56,28,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,235,180,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,223,184,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,125,153,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,123,148,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,103,264,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,106,260,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,323,312,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,329,309,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,153,101,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,149,90,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,196,102,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,195,102,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,170,51,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,172,36,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,36,286,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,35,282,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,340,263,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,336,258,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,279,260,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,288,257,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,37,142,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,22,140,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,258,148,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,260,139,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,72,157,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,71,146,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,140,188,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,132,181,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,244,20,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,242,19,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,188,144,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,187,140,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,80,301,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,67,305,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,234,220,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,237,219,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,286,341,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,287,333,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,138,227,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,137,229,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,299,219,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,291,212,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,256,97,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,257,257,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,122,101,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,207,73,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,90,25,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,19,204,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,104,273,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,213,267,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,323,276,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,209,313,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,97,153,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,153,149,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,302,56,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,259,28,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,46,61,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,331,339,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,231,139,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,51,151,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,87,193,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,261,301,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,73,96,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,172,82,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,89,340,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,49,285,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,83,230,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,186,41,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,277,146,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,14,170,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,282,197,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,350,42,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,317,154,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,10,323,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,54,330,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,140,206,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,224,27,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,301,100,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,133,308,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,325,191,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,38,27,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,230,193,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,10,287,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,195,215,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,231,340,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,142,259,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,300,302,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,345,133,2,2	monster	Dog-Ear	31924,1,5000,3000
+a6_folio,339,47,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,74,274,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,192,45,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,341,182,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,117,313,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,164,275,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,313,284,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,195,339,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,120,205,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,70,43,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,259,19,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,226,213,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,295,68,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,50,323,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,122,99,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,73,210,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,141,156,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,33,228,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,264,261,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,125,259,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,348,311,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,69,103,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,272,153,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,311,340,2,2	monster	Bookend	31926,2,5000,3000
+a6_folio,35,85,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,44,22,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,83,21,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,109,95,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,166,32,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,229,31,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,281,71,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,331,30,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,20,187,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,86,140,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,124,211,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,153,155,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,217,145,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,230,195,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,307,179,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,331,141,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,41,336,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,32,264,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,96,319,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,171,275,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,221,320,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,265,277,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,318,326,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,326,280,0,0	monster	Spinebiter	31925,1,15000,5000
+a6_folio,120,56,0,0	boss_monster	The Registrar	31927,1,3600000,600000
+
 //===== Areas ================================================
 // The Unmade's areas and waypoints, for the area banners and waypoints in acts.txt, where it's act 6.
 -	script	The Unmade	-1,{
@@ -2204,22 +2501,22 @@ a6_desk,108,58,0,0	boss_monster	The Front-Runner	31921,1,3600000,600000
 OnInit:
 	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
-		"a6_last", "a6_desk";
+		"a6_last", "a6_desk", "a6_folio";
 	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale", "The Raising Ground",
 		"First Drafts", "The Gnawed Heart", "The Standing Sea", "Tarry", "The Splash", "The Backwater",
-		"The Last Second", "The Long Desk";
-	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223, 227, 231, 235;
-	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227, 231, 235, 239;
+		"The Last Second", "The Long Desk", "Folio";
+	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223, 227, 231, 235, 239;
+	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227, 231, 235, 239, 243;
 	// The Unmade opens for a character with Outward (forges_heart.txt), the Standstill with Slack Water
 	// (standstill.txt), Tarry with the first part of One More Second (standing_sea.txt), the Splash with the second
 	// (tarry.txt), the Backwater with the third (splash.txt), and the Last Second with the fifth (backwater.txt). The
-	// Vacancy opens with Position Vacant (vacancy.txt).
-	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609, 90610, 90611, 90613, 90615;
+	// Vacancy opens with Position Vacant (vacancy.txt), and Folio with Three Signatures (long_desk.txt).
+	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609, 90610, 90611, 90613, 90615, 90616;
 	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
-		"a6_last", "a6_desk";
-	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26, 272, 124, 222;
-	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152, 26, 166;
+		"a6_last", "a6_desk", "a6_folio";
+	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26, 272, 124, 222, 180;
+	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152, 26, 166, 160;
 	end;
 }
 
@@ -2238,6 +2535,7 @@ a6_splash,30,198,4	duplicate(Waypoint)	Waypoint#509	1_JOURNEY_STONE_D,3,3
 a6_back,268,156,4	duplicate(Waypoint)	Waypoint#510	1_JOURNEY_STONE_D,3,3
 a6_last,128,26,4	duplicate(Waypoint)	Waypoint#511	1_JOURNEY_STONE_D,3,3
 a6_desk,222,170,4	duplicate(Waypoint)	Waypoint#512	1_JOURNEY_STONE_D,3,3
+a6_folio,180,164,4	duplicate(Waypoint)	Waypoint#513	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // South of Selvage, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots, and from
@@ -2246,7 +2544,7 @@ a6_desk,222,170,4	duplicate(Waypoint)	Waypoint#512	1_JOURNEY_STONE_D,3,3
 // two_vales.txt. From the end of Selvage's pier, in the east, it's the Standing Sea.
 // The way from there to Tarry is the Barrel, from Tarry up to the Splash the end of its road (tarry.txt), and from the
 // Splash down to the Backwater the steps by its crater (splash.txt). Under the paper's lifted corner, in the west of
-// Selvage, it's the Long Desk. The ribbon in that one's west, down to Folio, isn't open yet.
+// Selvage, it's the Long Desk, and the ribbon in that one's west goes down to Folio.
 a6_camp,80,27,0	warp	a6_camp_heart	3,1,a5_heart,168,21
 a6_camp,80,137,0	warp	a6_camp_roots	3,1,a6_roots,60,286
 a6_roots,60,293,0	warp	a6_roots_camp	2,1,a6_camp,80,131
@@ -2266,6 +2564,8 @@ a6_back,284,150,0	warp	a6_back_splash	1,3,a6_splash,378,212
 a6_last,120,10,0	warp	a6_last_back	3,1,a6_back,27,150
 a6_camp,17,94,0	warp	a6_camp_desk	1,1,a6_desk,366,36
 a6_desk,374,30,0	warp	a6_desk_camp	1,1,a6_camp,24,90
+a6_desk,14,214,0	warp	a6_desk_folio	1,1,a6_folio,32,300
+a6_folio,22,300,0	warp	a6_folio_desk	1,1,a6_desk,24,214
 
 //===== Selvage ==============================================
 // A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine

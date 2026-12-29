@@ -2526,6 +2526,13 @@ QuestInfoList[90616] = {
 	},
 	Summary = "The Long Desk"
 }
+QuestInfoList[90617] = {
+	Title = "Who Gets the Pen: Proof of Existence",
+	Description = {
+		"The Registrar's office in Folio wants proof that anybody ever believed in Toggle. Her favorite button had four keepers, and she was there each time somebody came looking for it. Get it in writing from all four, starting with Hem, the tailor, in the west of the top shelf. Your map always marks the next one. Most of them need somebody in a certain hat first: wear it yourself, or use Toggle's Job Offer on a monster and bring it along. Second Hand, in the square, knows about hats. What the keepers tell you is in your quest log. Then have all four stamped at window 1, on the bottom shelf, and take them back to Toggle in the square."
+	},
+	Summary = "Folio"
+}
 QuestInfoList[99001] = {
 	Title = "Something in Here",
 	Description = {
@@ -2609,6 +2616,13 @@ QuestInfoList[99013] = {
 		"Manners, in the camp in front of the blank page, wants somebody to eat the last piece of biscuit. It's next to the big cup in the northwest, right where the bite is. Take it to the two at the game board in the northeast, on foot. Everything that sees it comes along, and whatever gets next to you has a bite. It won't hurt you unless you hurt it first. If it's gone, there's another piece where you found it."
 	},
 	Summary = "The Long Desk"
+}
+QuestInfoList[99014] = {
+	Title = "Long Overdue",
+	Description = {
+		"Shush, the librarian on the middle shelf, says you've had a book out for six hundred years. You can pay the fine of 219,000 zeny. Or you can argue with the help of Fine Print, in the square: he'll need three answers, and they're on the notices there. Or you can put the book on the pile of returns in the far east, when no Filing Clerk is near enough to see it, unless that one works for you. It's the same thanks for all three."
+	},
+	Summary = "Folio"
 }
 QuestInfoList[99005] = {
 	Title = "Wanted: Elites",
@@ -3239,6 +3253,13 @@ QuestInfoList[96076] = {
 	},
 	Summary = "The Vacancy"
 }
+QuestInfoList[96077] = {
+	Title = "Hat: Linguistic Book Hat",
+	Description = {
+		"The Hatter in Selvage will make you a Linguistic Book Hat for 120 Index Card, 5 Red Tape and 900,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Vacancy"
+}
 QuestInfoList[96074] = {
 	Title = "Hat: Cake Hat",
 	Description = {
@@ -3565,6 +3586,34 @@ QuestInfoList[97094] = {
 		"A follower with one boot: Tally asks if they've seen the other one. The other what? She puts her hand behind her back."
 	},
 	Summary = "The Long Desk"
+}
+QuestInfoList[97095] = {
+	Title = "Proof of Existence: The Tailor",
+	Description = {
+		"Hem, the tailor: she cut that button for a red winter coat, for a girl. A week later the girl was back without it. She'd been crying since the schoolhouse. Hem cut a second one out of the same piece, for a big gentleman. He lost his, too, and he came back eleven times to ask if it had turned up."
+	},
+	Summary = "Folio"
+}
+QuestInfoList[97096] = {
+	Title = "Proof of Existence: The School",
+	Description = {
+		"Quarter To, at the school: the button was gone in the middle of sums. The girl put up her hand, and then all thirty-one of them were on their knees, looking for it and saying \"please.\" The sweeper found it that night."
+	},
+	Summary = "Folio"
+}
+QuestInfoList[97097] = {
+	Title = "Proof of Existence: The Lost and Found",
+	Description = {
+		"Ticket, at the lost and found: the girl with the red coat came in every week to ask for it, for fifty-one years. It was on shelf nine. She said it looked like a button."
+	},
+	Summary = "Folio"
+}
+QuestInfoList[97098] = {
+	Title = "Proof of Existence: The Lullaby",
+	Description = {
+		"Hush, at the night light: it's a cloth rabbit's eye now. The girl with the red coat had gone gray by then, and she made up a song about it for her granddaughter, with a second verse. \"Button, button, who looked for you?\" And the child says, \"Me!\""
+	},
+	Summary = "Folio"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

@@ -1,0 +1,1282 @@
+//===== EvermoreRO Script ====================================
+//= Folio (a6_folio, act6.txt, #312), the second map of the Vacancy, levels 239 to 243: a town on the bookshelves,
+//= where every book is somebody's house and a hat is a job (src/map/hats.hpp).
+//= - The Registrar, the boss (RegistrarFight), wears all three hats and calls the windows.
+//= - Spinebiters (SpineBooks) live in 24 books. Shut the book behind one, and it can't go back in.
+//= - Proof of Existence (90617), part two of Who Gets the Pen: A6Proof has a bit for each of the button's four keepers
+//=   that has put it in writing, and A6Stamped is 1 once the Registrar's window has stamped that. Each keeper needs
+//=   somebody in a certain hat first, on the player's own head or a monster's that they've hired. What they say is in
+//=   the clue notes 97095 to 97098.
+//= - Long Overdue (99014): a fine for a book, with three ways out of it.
+//= - The Auction: ring the bell, and three lots go to whoever bids the most. Four small gods bid, too.
+//============================================================
+a6_folio	mapflag	loadevent
+
+//===== The square ===========================================
+a6_folio,154,177,5	script	Old News#a6	4_M_FAIRYKID2,{
+	mes "[Old News]";
+	switch (rand(4)) {
+	case 0:
+		mes "Paper! \"^0000FFDESK STILL EMPTY.^000000\" It's the same one. I've only got the one. It keeps being true.";
+		break;
+	case 1:
+		mes "Two kinds of trouble on these shelves. There's the kind that's got a ^0000FFhat^000000 on, and then " +
+			"it's a matter for the office. And there's the kind that's got ^0000FFteeth^000000. If a book says " +
+			"\"borrow me,\" don't. If something's come out of its book, ^0000FFshut the book^000000.";
+		break;
+	case 2:
+		mes "If you've got to stand somewhere, stand ^0000FFbetween two Bookends^000000. Everything hits you half as " +
+			"hard in there. That's what they're for. It's only a nuisance when it's somebody else who's in there.";
+		break;
+	default:
+		mes "When you hear an Overdue read out how late somebody is, all the others hit harder. Nobody likes to be " +
+			"reminded. ^777777He folds up his paper.^000000 It's from last winter.";
+	}
+	close;
+}
+
+// Everything there is to know about hats, and another Job Offer for whoever has lost theirs
+a6_folio,207,188,3	script	Second Hand#a6	4_F_FAIRYKID5,{
+	mes "[Second Hand]";
+	mes "Hats! They've all been somebody. ^777777She turns one around on her fist.^000000 Down here it's the hat " +
+		"that's got the job. Whoever's under it just comes along.";
+	next;
+	switch (select("What do they do?:How do I get one?" + (F_Have(60820) ? "" : ":I've lost my Job " +
+		"Offer") + ":Leave")) {
+	case 1:
+		mes "[Second Hand]";
+		mes "- ^0000FFA Nurse's Cap:^000000 whatever's hurt worst near it gets better.";
+		mes "- ^0000FFA Bailiff's Helmet:^000000 it takes part of what hits the others.";
+		mes "- ^0000FFA Crier's Hat:^000000 it shouts, and more of them come.";
+		mes "On your own head, they do it for you. A bit. The heads aren't used to it.";
+		break;
+	case 2:
+		mes "[Second Hand]";
+		mes "It falls off when somebody's ^0000FFhalf beaten^000000. If it doesn't, then it falls off when they " +
+			"fall over. ^0000FFPick it up, and it's on your head^000000, for a minute.";
+		mes "Or give it to somebody else, with a ^0000FFJob Offer^000000. They work for you then. And they do it a " +
+			"lot better than you would. No offense.";
+		break;
+	case 3:
+		if (!F_Have(60820)) {
+			mes "[Second Hand]";
+			mes "They print them in the back. ^0000FF" + callfunc("F_InsertComma", .Offer) + " zeny^000000, for the " +
+				"ink.";
+			next;
+			if (select("Buy one:Leave") == 1) {
+				mes "[Second Hand]";
+				if (Zeny < .Offer || !checkweight(60820, 1)) {
+					mes "You'll need the zeny, and a hand free.";
+					break;
+				}
+				Zeny -= .Offer;
+				getitem 60820, 1;
+				mes "It's signed already. They all are.";
+			}
+		}
+	}
+	close;
+
+OnInit:
+	.Offer = 25000;
+	end;
+}
+
+// The two open ink pads by the Registrar's office. Whoever steps in one can draw a ring (long_desk.txt).
+a6_folio,152,44,0	duplicate(InkPuddle)	#inkf0	HIDDEN_NPC,3,3
+a6_folio,164,74,0	duplicate(InkPuddle)	#inkf1	HIDDEN_NPC,3,3
+
+//===== The books that bite ==================================
+// A Spinebiter lives in each book (.X[], .Y[]: the cell in front of it), and can't be seen or hurt in there. Once
+// somebody's within .Smells cells it comes out for .Out seconds, and then goes back in for .In. Shutting the book
+// while it's out leaves it outside for good, where it takes .Homeless percent damage. A new one opens the book again.
+-	script	SpineBooks	-1,{
+OnInit:
+	.Map$ = "a6_folio";
+	.Mob = 31925;
+	.Smells = 5;
+	.Out = 7;
+	.In = 4;
+	.Homeless = 130;
+	setarray .X, 35, 44, 83, 109, 166, 229, 281, 331, 20, 86, 124, 153, 217, 230, 307, 331, 41, 32, 96, 171,
+		221, 265, 318, 326;
+	setarray .Y, 85, 22, 21, 95, 32, 31, 71, 30, 187, 140, 211, 155, 145, 195, 179, 141, 336, 264, 319, 275,
+		320, 277, 326, 280;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!getmapusers(.Map$))
+		end;
+	freeloop(1);
+	.@now = gettimetick(2);
+	for (.@k = 0; .@k < getarraysize(.X); .@k++)
+		callsub S_Book, .@k, .@now;
+	end;
+
+// S_Book <book>, <now>: what the one that lives there does next.
+S_Book:
+	.@k = getarg(0);
+	if (!unitexists(.Gid[.@k])) {
+		.Gid[.@k] = .Shut[.@k] = 0;
+		.@n = getareaunits(BL_MOB, .Map$, .X[.@k] - 3, .Y[.@k] - 3, .X[.@k] + 3, .Y[.@k] + 3, .@gids);
+		for (.@i = 0; .@i < .@n && !.Gid[.@k]; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (.@mob[UMOB_MOBID] == .Mob)
+				.Gid[.@k] = .@gids[.@i];
+		}
+		if (!.Gid[.@k])
+			return;
+	}
+	getunitdata .Gid[.@k], .@mob;
+	if (.@mob[UMOB_HP] <= 0) {
+		.Until[.@k] = .Shut[.@k] = 0;
+		return;
+	}
+	if (.Shut[.@k] || .@mob[UMOB_HIRED_BY] || getarg(1) < .Until[.@k])	// one that works for a player stays out
+		return;
+	.@inside = .@mob[UMOB_SCOPTION] & OPTION_HIDE;
+	if (!.@inside) {
+		callfunc "F_MobHide", .Gid[.@k];
+		unitwarp .Gid[.@k], .Map$, .X[.@k], .Y[.@k];
+		.Until[.@k] = getarg(1) + .In;
+		return;
+	}
+	.@who = callfunc("F_Living", .Map$, .X[.@k], .Y[.@k], .Smells);
+	if (!.@who)
+		return;
+	callfunc "F_BossShow", .Gid[.@k], .Map$, .X[.@k], .Y[.@k];
+	unittalk .Gid[.@k], getunitname(.Gid[.@k]) + " : (SNAP!)";
+	unitattack .Gid[.@k], .@who;
+	.Until[.@k] = getarg(1) + .Out;
+	return;
+
+// S_Shut <book>: the attached player has shut it.
+OnShut:
+	.@k = @bookShut;
+	if (unitexists(.Gid[.@k]))
+		getunitdata .Gid[.@k], .@mob;
+	if (.@mob[UMOB_HP] <= 0) {
+		dispbottom "Nobody's in. Something else will move in soon enough.", 0x99CCFF;
+		end;
+	}
+	if (.Shut[.@k])
+		end;
+	if (.@mob[UMOB_SCOPTION] & OPTION_HIDE) {
+		dispbottom "It's in there. You can hear it breathing. Wait until it comes out, and then shut the " +
+			"book.", 0xFFAA66;
+		end;
+	}
+	.Shut[.@k] = true;
+	.@kept = inarray(getvariableofnpc(.Kept, "VacantWork"), .Gid[.@k]);
+	if (.@kept >= 0)	// It's between two Bookends, and takes this much once it no longer is.
+		set getvariableofnpc(.Was[.@kept], "VacantWork"), .Homeless;
+	else
+		setunitdata .Gid[.@k], UMOB_DAMAGETAKEN, .Homeless;
+	specialeffect EF_STEAL, AREA, "Open Book#sb" + .@k;
+	unittalk .Gid[.@k], getunitname(.Gid[.@k]) + " : (It looks at the shut book. It looks at you.)";
+	end;
+}
+
+-	script	OpenBook	-1,{
+	@bookShut = atoi(replacestr(strnpcinfo(2), "sb", ""));
+	doevent "SpineBooks::OnShut";
+	end;
+}
+a6_folio,35,88,4	duplicate(OpenBook)	Open Book#sb0	CLEAR_NPC
+a6_folio,44,25,4	duplicate(OpenBook)	Open Book#sb1	CLEAR_NPC
+a6_folio,83,24,4	duplicate(OpenBook)	Open Book#sb2	CLEAR_NPC
+a6_folio,109,98,4	duplicate(OpenBook)	Open Book#sb3	CLEAR_NPC
+a6_folio,166,35,4	duplicate(OpenBook)	Open Book#sb4	CLEAR_NPC
+a6_folio,229,34,4	duplicate(OpenBook)	Open Book#sb5	CLEAR_NPC
+a6_folio,281,74,4	duplicate(OpenBook)	Open Book#sb6	CLEAR_NPC
+a6_folio,331,33,4	duplicate(OpenBook)	Open Book#sb7	CLEAR_NPC
+a6_folio,20,190,4	duplicate(OpenBook)	Open Book#sb8	CLEAR_NPC
+a6_folio,86,143,4	duplicate(OpenBook)	Open Book#sb9	CLEAR_NPC
+a6_folio,124,214,4	duplicate(OpenBook)	Open Book#sb10	CLEAR_NPC
+a6_folio,153,158,4	duplicate(OpenBook)	Open Book#sb11	CLEAR_NPC
+a6_folio,217,148,4	duplicate(OpenBook)	Open Book#sb12	CLEAR_NPC
+a6_folio,230,198,4	duplicate(OpenBook)	Open Book#sb13	CLEAR_NPC
+a6_folio,307,182,4	duplicate(OpenBook)	Open Book#sb14	CLEAR_NPC
+a6_folio,331,144,4	duplicate(OpenBook)	Open Book#sb15	CLEAR_NPC
+a6_folio,41,339,4	duplicate(OpenBook)	Open Book#sb16	CLEAR_NPC
+a6_folio,32,267,4	duplicate(OpenBook)	Open Book#sb17	CLEAR_NPC
+a6_folio,96,322,4	duplicate(OpenBook)	Open Book#sb18	CLEAR_NPC
+a6_folio,171,278,4	duplicate(OpenBook)	Open Book#sb19	CLEAR_NPC
+a6_folio,221,323,4	duplicate(OpenBook)	Open Book#sb20	CLEAR_NPC
+a6_folio,265,280,4	duplicate(OpenBook)	Open Book#sb21	CLEAR_NPC
+a6_folio,318,329,4	duplicate(OpenBook)	Open Book#sb22	CLEAR_NPC
+a6_folio,326,283,4	duplicate(OpenBook)	Open Book#sb23	CLEAR_NPC
+
+//===== The Registrar ========================================
+// She has all three hats (mob_db.yml), and one comes off at each quarter of her HP, where hits stop for at least
+// .StageFor seconds. She has it back six seconds later (HAT_BACK), unless somebody else puts it on (hats.hpp). Every
+// .Cycle seconds she serves one of the four windows (.WinX[], .WinY): seven seconds later whoever isn't within a cell
+// or two of it is hit for .Wrong percent, and whoever is gets .Served percent of their HP back. Above half of her HP
+// she says which one, and it's marked. Below that she only says where it is from the last one, so they've got to know
+// which that was. In between, her stamps come down where up to three players stand, for .Stamped percent. She drops one
+// Red Tape more for each hat that she doesn't have on when she falls (F_RegistrarPay).
+-	script	RegistrarFight	-1,{
+OnInit:
+	.Map$ = "a6_folio";
+	.Mob = 31927;
+	.Range = 30;
+	.X = 120;
+	.Y = 56;
+	setarray .WinX, 104, 115, 125, 136;
+	.WinY = 74;
+	setarray .Mark, 75, 50, 25, 0;
+	.StageFor = 12;
+	.Cycle = 16;
+	.At = 2;
+	.Wrong = 35;
+	.Served = 15;
+	.Stamped = 25;
+	.Stamp = 2;
+	.IdleFor = 60;
+	setarray .Hat$[1], "Nurse's Cap", "Bailiff's Helmet", "", "Crier's Hat";
+	setarray .Next$, "Same again!", "The next one along, please.", "Two along! No, the other way. No, that's right.",
+		"Three along!";
+	setarray .Before$[1], "The one before that!", "Two back!", "Three back! All the way!";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.Fighting) {
+		if (!.@mob[UMOB_TARGETID] && .@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+			return;
+		.Fighting = true;
+		.StageAt = gettimetick(2);
+		mapannounce .Map$, "The Registrar has opened another window. It isn't yours.", bc_map, 0xFFB366;
+	}
+	if (!.@near) {
+		if (++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			setunitdata .Boss, UMOB_HAT, HAT_ALL;
+			unitwarp .Boss, .Map$, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	callsub S_Hats, .@mob[UMOB_HAT];
+	if (!.@mob[UMOB_TARGETID])
+		unitattack .Boss, .@near;
+	if (gettimetick(2) >= .StageAt + .StageFor && .Stage < 3 &&
+		.@mob[UMOB_HP] <= callsub(S_Mark, .@mob[UMOB_MAXHP])) {
+		.Stage++;
+		.StageAt = gettimetick(2);
+		setunitdata .Boss, UMOB_HPMARK, .Stage < 3 ? callsub(S_Mark, .@mob[UMOB_MAXHP]) : 0;
+	}
+	switch (.Beat++ % .Cycle) {
+	case 2:
+		callsub S_Call;
+		break;
+	case 9:	// seven seconds after the call
+		callsub S_Served;
+		break;
+	case 12:
+		.Stamps = callfunc("F_MarkPlayers", .Map$, .X, .Y, .Range, "#rgstamp", .StampX, .StampY);
+		if (.Stamps)
+			unittalk .Boss, "The Registrar : (She breathes on a stamp.)";
+		break;
+	case 14:
+		for (.@i = 0; .@i < .Stamps; .@i++) {
+			specialeffect EF_CRASHEARTH, AREA, "#rgstamp" + .@i;
+			callfunc "F_Burst", .Map$, .StampX[.@i], .StampY[.@i], .Stamp, .Stamped,
+				"DENIED. When a spot's marked under you, get off it before the stamp comes down!";
+		}
+		.Stamps = 0;
+	}
+	return;
+
+// S_Mark <max HP>: the HP that this stage's hits stop at.
+S_Mark:
+	return max(1, getarg(0) / 100 * .Mark[.Stage]);
+
+// S_Hats <hats>: what she has on, and what has changed about it.
+S_Hats:
+	for (.@bit = 1; .@bit <= HAT_CRIER; .@bit <<= 1) {
+		if (.Hats & .@bit && !(getarg(0) & .@bit))
+			mapannounce .Map$, "The Registrar has dropped her " + .Hat$[.@bit] + "! Pick it up before she " +
+				"does.", bc_map,
+				0xFFE070;
+		else if (!(.Hats & .@bit) && getarg(0) & .@bit)
+			unittalk .Boss, "The Registrar : (She puts the " + .Hat$[.@bit] + " on again.) As I was saying.";
+	}
+	.Hats = getarg(0);
+	return;
+
+// S_Call: the next window. She only names it in the first half of the fight.
+S_Call:
+	.@from = .Window;
+	.@named = .Stage < 2 || !.Called;
+	.Called = true;
+	.Window = rand(4);
+	if (.@named) {
+		.@say$ = "Now serving at window " + (.Window + 1) + "!";
+		callsub S_Mark4, true;
+	} else if (.Window < .@from)
+		.@say$ = .Before$[.@from - .Window];
+	else
+		.@say$ = .Next$[.Window - .@from];
+	unittalk .Boss, "The Registrar : " + .@say$;
+	mapannounce .Map$, "The Registrar: \"" + .@say$ + "\"", bc_map, 0xFFB366;
+	.Calling = true;
+	return;
+
+// S_Mark4 <show>: marks the window she's named, on the floor and on everybody's minimap, or takes the mark away.
+S_Mark4:
+	if (getarg(0)) {
+		movenpc "#rgwindow", .WinX[.Window], .WinY;
+		specialeffect EF_LOCKON, AREA, "#rgwindow";
+	}
+	viewpointmap .Map$, getarg(0) ? 1 : 2, .WinX[.Window], .WinY, 127, 0xFF6644;
+	return;
+
+// S_Served: whoever stands at the window has been served. The others haven't.
+S_Served:
+	if (!.Calling)
+		return;
+	.Calling = false;
+	callsub S_Mark4, false;
+	movenpc "#rgwindow", .WinX[.Window], .WinY;
+	specialeffect EF_HITLINE2, AREA, "#rgwindow";
+	.@n = getareaunits(BL_PC, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		if (distance(.@x, .@y, .WinX[.Window], .WinY) > .At) {
+			callfunc "F_Struck", .@aids[.@i], .Wrong,
+				"You weren't at the right window. She called window " + (.Window + 1) + ". Run to the one she calls!";
+			continue;
+		}
+		attachrid .@aids[.@i];
+		if (Hp) {
+			specialeffect2 EF_HEAL2;
+			percentheal .Served, 0;
+			dispbottom "You've been served.", 0x99CCFF;
+		}
+		detachrid;
+	}
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come.
+S_Rested:
+	if (.Calling)
+		callsub S_Mark4, false;
+	.Fighting = .Idle = .Beat = .Stage = .Stamps = .Calling = .Called = false;
+	if (!.Boss)
+		return;
+	getunitdata .Boss, .@mob;
+	.Hats = HAT_ALL;
+	setunitdata .Boss, UMOB_HPMARK, callsub(S_Mark, .@mob[UMOB_MAXHP]);
+	return;
+}
+
+// F_RegistrarPay <boss>, <account ids>, <count>: a Red Tape more for each hat she didn't have on when she fell, for
+// everybody who helped to beat her.
+function	script	F_RegistrarPay	{
+	getunitdata getarg(0), .@mob;
+	.@more = 3 - callfunc("F_BitCount", .@mob[UMOB_HAT]);
+	for (.@i = 0; .@more && .@i < getarg(2); .@i++) {
+		attachrid getelementofarray(getarg(1), .@i);
+		callfunc "F_GiveOrDrop", 60822, .@more;
+		dispbottom "She was " + callfunc("F_InsertPlural", .@more, "hat") + " short. That's " + .@more + " more " +
+			getitemname(60822) + " for you.", 0xFFE070;
+	}
+	return;
+}
+a6_folio,1,1,0	script	#rgwindow	HIDDEN_NPC,{
+	end;
+}
+a6_folio,1,1,0	duplicate(#rgwindow)	#rgstamp0	HIDDEN_NPC
+a6_folio,1,1,0	duplicate(#rgwindow)	#rgstamp1	HIDDEN_NPC
+a6_folio,1,1,0	duplicate(#rgwindow)	#rgstamp2	HIDDEN_NPC
+// Where the spots of what lives here are marked (VacantWork, vacancy.txt)
+a6_folio,1,1,0	duplicate(#rgwindow)	#vw10	HIDDEN_NPC
+a6_folio,1,1,0	duplicate(#rgwindow)	#vw11	HIDDEN_NPC
+a6_folio,1,1,0	duplicate(#rgwindow)	#vw12	HIDDEN_NPC
+a6_folio,1,1,0	duplicate(#rgwindow)	#vw13	HIDDEN_NPC
+a6_folio,1,1,0	duplicate(#rgwindow)	#vw14	HIDDEN_NPC
+a6_folio,1,1,0	duplicate(#rgwindow)	#vw15	HIDDEN_NPC
+a6_folio,1,1,0	duplicate(#rgwindow)	#vw16	HIDDEN_NPC
+a6_folio,1,1,0	duplicate(#rgwindow)	#vw17	HIDDEN_NPC
+a6_folio,1,1,0	duplicate(#rgwindow)	#vw18	HIDDEN_NPC
+a6_folio,1,1,0	duplicate(#rgwindow)	#vw19	HIDDEN_NPC
+
+//===== Proof of Existence ===================================
+// F_HatHere <hat>: whether the attached player wears it (SC_HAT), or something they've hired does and is close by.
+function	script	F_HatHere	{
+	if (getstatus(SC_HAT, 1) == getarg(0))
+		return true;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 8, .@y - 8, .@x + 8, .@y + 8, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HIRED_BY] == getcharid(3) && .@mob[UMOB_HAT] == getarg(0))
+			return true;
+	}
+	return false;
+}
+
+a6_folio,208,164,3	script	Toggle#a6f	4_F_FAIRYKID4,{
+	mes "[Toggle]";
+	switch (checkquest(90617)) {
+	case -1:
+		callsub S_Start;
+	case 1:
+		if (A6Stamped)
+			callsub S_Stamped;
+		.@n = callfunc("F_BitCount", A6Proof);
+		if (.@n == 4) {
+			mes "All four? In writing? ^777777She doesn't take them. She puts her hands behind her back, so she " +
+				"won't crease them.^000000 Take them to the ^0000FFwindow^000000! Down on the bottom shelf. It's " +
+				"the one with the light on.";
+			close;
+		}
+		mes "They're on 11. ^777777She holds up her slip. It says 604.^000000 It's all right. I've got ^0000FF" + .@n +
+			" of 4^000000, and it's been going faster since you came.";
+		mes "Remember about the hats. ^0000FFWhoever wears it, that's who they are^000000, as far as anybody down " +
+			"here can tell.";
+		close;
+	}
+	switch (rand(3)) {
+	case 0:
+		mes "I had it framed. ^777777She didn't. She's holding it up between two books.^000000 EXISTED. With a stamp.";
+		break;
+	case 1:
+		mes "They're on 12! I was here for it. Everybody clapped.";
+		break;
+	default:
+		mes "Do you think he found his, in the end? The big gentleman? ^777777She looks at her slip.^000000 Eleven " +
+			"times. I'd have liked to tell him that it was all right to stop.";
+	}
+	callfunc "F_ToggleTrade";
+	close;
+
+S_Start:
+	if (checkquest(90616) != 2) {
+		mes "I'm only keeping my place. ^777777She hasn't got a number yet.^000000 They won't give me one until I've " +
+			"got my ^0000FFthree signatures^000000. I'm in ^0000FFSelvage^000000, too. Come and find me there.";
+		close;
+	}
+	mes "You came! I've got a number! ^777777She holds up a slip of paper with both hands.^000000 It's 604. They're " +
+		"on 11.";
+	next;
+	select "Aren't you in Selvage?";
+	mes "[Toggle]";
+	mes "I'm there, too. I can wait in two lines at once. I'm a god. ^777777She thinks about it.^000000 Two's about " +
+		"my limit.";
+	next;
+	mes "[Toggle]";
+	mes "They've read my form, down at the window. All of it. And then they gave it back. ^0000FF\"Evidence that " +
+		"anybody ever believed in the applicant,\"^000000 it says, and there's a line, and I hadn't put anything on " +
+		"it.";
+	mes "I said that I've got you. She said that ^0000FFone's an anecdote^000000.";
+	next;
+	mes "[Toggle]";
+	mes "But there was this button. Brown, made of horn, four holes. My favorite. It's had ^0000FFfour " +
+		"keepers^000000, and somebody came looking for it every time, and I was there. When you're down on your " +
+		"knees looking for something, and you say \"please,\" who do you think you're talking to?";
+	mes "So I want it in writing. ^0000FFThe first one was a tailor.^000000 Top shelf, in the west. There's a shirt " +
+		"front over the door.";
+	next;
+	mes "[Toggle]";
+	mes "And everybody down here is their hat. Take a nurse's cap off a nurse, and she isn't one. ^0000FFPut it on, " +
+		"and you are.^000000 Or hand it on: this is what they use for it.";
+	mes "^777777(" + callfunc("F_PowerLine", 239, 243) + ")^000000";
+	next;
+	if (select("I'll get it in writing:Not now") == 2)
+		close;
+	if (!checkweight(60820, 1)) {
+		mes "[Toggle]";
+		mes "You couldn't carry another sheet of paper. Put something down first.";
+		close;
+	}
+	setquest 90617;
+	A6Proof = A6Stamped = 0;
+	if (!F_Have(60820))
+		getitem 60820, 1;
+	callfunc "F_ProofMarks";
+	questinfo_refresh;
+	mes "[Toggle]";
+	mes "It's a ^0000FFJob Offer^000000. It's already signed. They all are. Put on a hat, and then use the " +
+		"offer on whatever you like. It's got the hat then, and the job. ^0000FFIt works for you, for a " +
+		"minute.^000000 Nobody ever reads what it says.";
+	close;
+
+S_Stamped:
+	mes "It's stamped! \"EXISTED.\" ^777777She holds it up against the lamp, and looks through it.^000000 That's " +
+		"the past, isn't it? That's all right. I think that's just how they do it.";
+	next;
+	mes "[Toggle]";
+	mes "And the button? What's it doing now?";
+	next;
+	select "It's a rabbit's eye.";
+	mes "[Toggle]";
+	mes "A rabbit's. ^777777She's quiet for a bit.^000000 So it isn't lost. Then it isn't mine anymore, is it?";
+	mes "^777777She blows her nose.^000000 Good. No, ^0000FFgood!^000000 That's what's supposed to happen to them.";
+	next;
+	if (!callfunc("F_ChairReward", "Toggle", 60815))
+		close;
+	completequest 90617;
+	callfunc "F_AreaLegacy", "#VacancyLegacy", 4, 300, "Who Gets the Pen";
+	for (.@k = 0; .@k < 4; .@k++)
+		callfunc "F_ClueNotes", 97095 + .@k, false;
+	callfunc "F_SelvageGrows";
+	questinfo_refresh;
+	mes "[Toggle]";
+	mes "But what gentleman? The tailor's? ^0000FFEleven times?^000000 I'd remember somebody who asked eleven " +
+		"times. ^777777She counts on her fingers.^000000 I was only just new. There was a light. It was very big, " +
+		"and a long way up. I thought it was the moon.";
+	next;
+	mes "[Toggle]";
+	mes "There's a gap behind the ^0000FFlast book on the bottom shelf^000000. It goes all the way down. Everything " +
+		"that anybody ever dropped is under there. That's my neighborhood! There's a plank in front of it. I'll ask " +
+		"them about the plank.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90616) == 2 && checkquest(90617) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90617) == 1 && A6Stamped";
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_folio") {
+		callfunc "F_ProofMarks";
+		callfunc "F_OverdueMarks";
+	}
+	end;
+}
+
+// The button's four keepers, in the order it had them. Each has a hat it needs first (.Needs, 0 for none at all), what
+// it says without it, with it, and afterward.
+-	script	ButtonOwner	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "bo", ""));
+	mes "[" + strnpcinfo(1) + "]";
+	if (checkquest(90617) != 1 || callfunc("F_BitCount", A6Proof) < .@k) {
+		mes .Hello$[.@k];
+		close;
+	}
+	if (A6Proof & 1 << .@k) {
+		mes .After$[.@k];
+		close;
+	}
+	if (.Needs[.@k] ? !callfunc("F_HatHere", .Needs[.@k]) : callsub(S_Noisy)) {
+		mes .Wants$[.@k];
+		close;
+	}
+	mes .Has$[.@k];
+	next;
+	mes "[" + strnpcinfo(1) + "]";
+	mes .Says$[.@k];
+	next;
+	mes "[" + strnpcinfo(1) + "]";
+	mes .Then$[.@k];
+	A6Proof |= 1 << .@k;
+	callfunc "F_ClueNotes", 97095 + .@k, true;
+	callfunc "F_ProofMarks";
+	questinfo_refresh;
+	close2;
+	.@n = callfunc("F_BitCount", A6Proof);
+	dispbottom "Proof of Existence: " + .@n + " of 4 in writing." + (.@n == 4 ? " Take them to the Registrar's " +
+		"window, on the bottom shelf." : ""), .@n == 4 ? 0xFFE070 : 0x99CCFF;
+	end;
+
+// Whether the attached player has a hat on, or anything with them.
+S_Noisy:
+	if (getstatus(SC_HAT) || getstatus(SC_FOLLOWING))
+		return true;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 8, .@y - 8, .@x + 8, .@y + 8, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HIRED_BY] == getcharid(3) || .@mob[UMOB_TARGETID] == getcharid(3))
+			return true;
+	}
+	return false;
+
+OnInit:
+	setarray .Needs, 1, 4, 2, 0;	// a nurse, a crier, a bailiff (e_hat in hats.hpp)
+	setarray .Hello$,
+		"Hem. Small god of ^0000FFthings that'll do for another winter^000000. Turn around. ^777777She looks at " +
+			"your elbows.^000000 They'll do.",
+		"Quarter To. Small god of ^0000FFthe last five minutes of a lesson^000000. They're long, aren't they? I do " +
+			"that.",
+		"Ticket. Small god of ^0000FFthings you're sure you handed in^000000. If you haven't got your half, then I " +
+			"can't help you. If you have, then I can't either, but we can both look at it.",
+		"Hush. ^777777It isn't a name. Then it turns out that it is.^000000 Small god of ^0000FFthe second " +
+			"verse^000000. The one everybody hums.";
+	setarray .Wants$,
+		"Don't come any closer. It's silk. ^777777She's holding her thumb up in the air, wrapped in a " +
+			"sleeve.^000000 I've pricked it. It hasn't stopped since the coat with the lion on it, and I can't " +
+			"write like this. ^0000FFIs there a nurse on this shelf?^000000 There's always one. You'd know her by " +
+			"the cap.",
+		"^777777She opens her mouth, and nothing comes out but a sort of creak. She points at her throat, and at " +
+			"the forty children running around a book.^000000 Recess. Since the spring. They can't " +
+			"^0000FFhear^000000 me. I need somebody who can ^0000FFshout^000000.",
+		"I'd have to go in the back to look, and I can't. As soon as I do, somebody says \"that's mine,\" and it's " +
+			"gone. It's always theirs! ^777777There's a line at the back door. It's looking at your boots.^000000 " +
+			"^0000FFGet me a bailiff^000000 for five minutes.",
+		"^0000FFShh!^000000 She's only just dropped off. No hats. No company. And not with anybody after you. " +
+			"^777777She points at the way you came.^000000 Come back when it's ^0000FFjust you^000000.";
+	setarray .Has$,
+		"^777777The cap leans over the thumb, looks at it, and ties a knot in the sleeve.^000000 That's all? You " +
+			"just tie it? I've been standing like this since the coat with the lion.",
+		"^777777\"INSIDE!\" It rattles the glass in the windows. Forty children stop, look at the hat, and go in, " +
+			"in twos.^000000 Oh, that's lovely. Could it stay?",
+		"^777777The helmet looks at the line. The line remembers that it's got somewhere to be.^000000 Right. Shelf " +
+			"nine. Don't let anybody be the owner of anything.",
+		"^777777She listens. There's nothing to hear but the lamp.^000000 There. Now come and look. Don't touch.";
+	setarray .Says$,
+		"Horn, brown, four holes? I cut that one. ^0000FFIt went on a red winter coat^000000, for a girl, with room " +
+			"to grow in it. She was back in a week without the button. She'd been crying since the schoolhouse. " +
+			"She'd looked under every bench there was.",
+		"The red coat! Second bench, next to the stove. She was doing sums, and she looked down, and it wasn't " +
+			"there. She put up her hand and asked if she could look for it. And then they were all looking. " +
+			"^0000FFThirty-one of them, on their knees, saying \"please.\"^000000",
+		"One button, horn. Handed in by a sweeper. And then there's this girl, every week. \"Has it turned " +
+			"up?\" What does it look like, I say, because you've got to ask. ^0000FF\"Like a button,\"^000000 she " +
+			"says. Well, that's no good to me! Then it's a young lady who asks. Then it's one with gray hair.",
+		"^777777There's a cloth rabbit on the pillow. It has one eye made of glass, and one made of horn, brown, " +
+			"with four holes.^000000 The little one wouldn't sleep. So her grandmother made up a song about it. " +
+			"^0000FF\"Button, button, where have you been? Under the bench, where I couldn't be seen. Button, " +
+			"button, who looked for you?\"^000000";
+	setarray .Then$,
+		"I cut two out of the same piece. The other went on a gentleman's coat. A big gentleman. ^0000FFHe lost " +
+			"his, too.^000000 He's the only customer I ever had who came back to ask if it had turned up. Eleven " +
+			"times. Here, I've written it all down. ^777777(It's on the back of a pattern.)^000000 Go to the " +
+			"^0000FFschool^000000, at the other end of this shelf.",
+		"They didn't find it. I've never had a class so quiet. ^777777She gives you a page with thirty-one names on " +
+			"it, in crayon.^000000 The sweeper did, that night. He takes everything to the ^0000FFlost and " +
+			"found^000000. One shelf down, all the way west.",
+		"^0000FFFifty-one years.^000000 Every week. And then I go and look on shelf nine, and there's a button " +
+			"there. It looked like a button! She'd been right the whole time. She cried on my counter. I've put " +
+			"down the dates for you, all of them. It's for her granddaughter, she said. ^0000FFBottom shelf, in the " +
+			"east^000000, where the night light is.",
+		"And then the child says, ^0000FF\"Me!\"^000000 Every night. She's got children of her own now, and they " +
+			"all say it. ^777777She's written it down for you, both verses.^000000 Nobody remembers a second verse. " +
+			"But that's the only one they ever ask for.";
+	setarray .After$,
+		"It's stopped. ^777777She holds up the thumb, with some pride.^000000 I can do buttonholes again.",
+		"Four minutes. ^777777It has been four minutes for a while.^000000",
+		"It wasn't lost. That's what gets me. It was on shelf nine. It was only that nobody ^0000FFlooked^000000.",
+		"^777777She has a finger on her lips. Behind her, very quietly, somebody says \"Me.\"^000000";
+	end;
+}
+a6_folio,74,321,4	duplicate(ButtonOwner)	Hem#bo0	4_F_FAIRY
+a6_folio,276,323,4	duplicate(ButtonOwner)	Quarter To#bo1	4_F_FAIRYKID3
+a6_folio,46,206,4	duplicate(ButtonOwner)	Ticket#bo2	4_M_FAIRYKID4
+a6_folio,246,85,4	duplicate(ButtonOwner)	Hush#bo3	4_F_FAIRYKID2
+
+// F_ProofMarks: where Proof of Existence goes next, on the attached player's minimap.
+function	script	F_ProofMarks	{
+	.@n = callfunc("F_BitCount", A6Proof);
+	setarray .@at$, "Hem#bo0", "Quarter To#bo1", "Ticket#bo2", "Hush#bo3", "Window 1#a6f";
+	for (.@k = 0; .@k < 5; .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, .@at$[.@k];
+		viewpoint checkquest(90617) == 1 && !A6Stamped && .@k == .@n ? 1 : 2, .@x, .@y, 121 + .@k, 0xFFCC44;
+	}
+	return;
+}
+
+a6_folio,104,76,4	script	Window 1#a6f	4_F_EDEN_OFFICER,{
+	mes "[Window 1]";
+	if (checkquest(90617) != 1 || A6Stamped || callfunc("F_BitCount", A6Proof) < 4) {
+		mes checkquest(90617) == 2 ? "^777777She doesn't look up. She's humming something. It's a second " +
+			"verse.^000000" :
+			"Number? ^777777She doesn't look up.^000000 That isn't a number. The ones in the hats will tell you " +
+				"where the line is. If they don't, then ^0000FFyou're standing in it^000000.";
+		close;
+	}
+	mes "Number? ^777777She doesn't look up.^000000 604. That's not for a while. \"Evidence.\" Well, put it there.";
+	next;
+	mes "[Window 1]";
+	mes "One tailor. One school, thirty-one signatures, in crayon. One lost and found: every week, for " +
+		"fifty-one years. ^777777She turns that one over, and back again.^000000 And one... what's this?";
+	next;
+	select "It's a song.";
+	mes "[Window 1]";
+	mes "^777777She reads it. She reads it again, and her lips move. Behind her, all the way down the counter, the " +
+		"stamping stops.^000000";
+	next;
+	mes "[Window 1]";
+	specialeffect2 EF_HITLINE2;
+	mes "^0000FFEXISTED.^000000 ^777777It's a very big stamp. She pushes the paper over to you.^000000 Next! And " +
+		"don't tell anybody how long that took me.";
+	A6Stamped = true;
+	callfunc "F_ProofMarks";
+	questinfo_refresh;
+	close2;
+	dispbottom "Proof of Existence: it's stamped. Take it to Toggle, in the square on the middle shelf.", 0xFFE070;
+	end;
+}
+
+//===== Long Overdue =========================================
+// A book comes back through the slot six hundred years late, and the card in it says that the player has it out.
+// Three ways out of that (99014), all for the same thanks: pay for it, argue it down with Fine Print, whose three
+// questions the notices in the square answer, or put it back where nobody looks, on the pile, without a Filing Clerk
+// seeing it.
+a6_folio,166,203,4	script	Shush#a6	1_F_LIBRARYGIRL,{
+	mes "[Shush]";
+	switch (checkquest(99014)) {
+	case -1:
+		if (checkquest(90617) == -1) {
+			mes "Quiet, please. ^777777You haven't said anything.^000000 You were about to.";
+			close;
+		}
+		mes "There you are. ^0000FFYou've got a book out.^000000";
+		next;
+		select "I've never been here before.";
+		mes "[Shush]";
+		mes "That's what they all say. ^777777She turns a card around for you. It's gone brown. At the bottom, " +
+			"under a lot of names that have been crossed out, it says \"" + strcharinfo(0) + "\", and the ink's " +
+			"still wet.^000000";
+		mes "It came back through the slot last night. \"^0000FFHow to Finish Things.^000000\" Nobody had it out " +
+			"for six hundred years. Then somebody did, and it was you.";
+		next;
+		mes "[Shush]";
+		mes "The one before you is a big scribble. He never finished that, either. ^777777She taps a loop as wide " +
+			"as her hand.^000000 So he put it down for the next one to come along. ^0000FFThat's how it's done, I'm " +
+			"afraid.^000000";
+		mes "One zeny a day. That's ^0000FF" + callfunc("F_InsertComma", .Fine) + " zeny^000000.";
+		next;
+		if (select("There must be another way:Not now") == 2)
+			close;
+		setquest 99014;
+		callfunc "F_OverdueMarks";
+		questinfo_refresh;
+		mes "[Shush]";
+		mes "There's ^0000FFFine Print^000000, in the square, just south of the wheel in the floor. He's argued his " +
+			"way out of being dead. And if the book were just to turn up ^0000FFon the pile, by the slot^000000, " +
+			"then it was never out. But I never said that. ^0000FFAnd don't let one of the clerks see you.^000000";
+		mes "Or you pay me. I like it when they pay me.";
+		close;
+	case 1:
+		mes "^777777She holds out her hand. It's got a stamp in it.^000000 " +
+			callfunc("F_InsertComma", .Fine) + " zeny. Or it was never out. Or somebody comes and tells me why " +
+			"not.";
+		next;
+		switch (select("Pay " + callfunc("F_InsertComma", .Fine) + " zeny:What were the other ways?:Not now")) {
+		case 1:
+			mes "[Shush]";
+			if (Zeny < .Fine) {
+				mes "That isn't enough. ^0000FFIt's one more tomorrow.^000000";
+				close;
+			}
+			mes "^777777She counts it. All of it. It takes a while, and you stand there.^000000 I've never had one " +
+				"paid. I don't know where it goes. ^777777She puts it in a drawer, with a biscuit.^000000";
+			next;
+			callfunc "F_OverdueDone", "Shush", .Fine;
+			break;
+		case 2:
+			mes "[Shush]";
+			mes "^0000FFFine Print^000000, in the square, if you want to argue. ^0000FFThe pile^000000, up by the " +
+				"slot, if you'd like it never to have happened.";
+			close;
+		}
+		close;
+	case 2:
+		mes "\"How to Finish Things.\" It's in again. ^777777She's reading it. The last page is blank.^000000 Well. " +
+			"That's not very helpful.";
+		close;
+	}
+
+OnInit:
+	.Fine = 219000;	// 600 years, at 365 days
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90617) != -1 && checkquest(99014) == -1";
+	end;
+}
+
+a6_folio,180,150,4	script	Fine Print#a6	4_M_FAIRYSCHOLAR,{
+	mes "[Fine Print]";
+	if (checkquest(99014) != 1) {
+		mes "Small god of ^0000FFwhat it says at the bottom^000000. You've agreed to that, by the way. Just now, " +
+			"when you stopped walking.";
+		close;
+	}
+	mes "How to Finish Things. I know the case. ^777777He moves over to make room, though he's standing up.^000000 " +
+		"I can get you off. But she'll ask me three things, and I'll need to have the answers. ^0000FFIt's all up " +
+		"on the notices^000000 around the square. Nobody reads them. That's what they're for.";
+	next;
+	if (select("Ask me:I'll read them first") == 2)
+		close;
+	for (.@q = 0; .@q < 3; .@q++) {
+		mes "[Fine Print]";
+		mes .Asks$[.@q];
+		next;
+		if (select(.Offers$[.@q]) != .Right[.@q]) {
+			mes "[Fine Print]";
+			mes "No. ^777777He writes it down anyway, and crosses it out.^000000 It's on one of the notices. Go and " +
+				"look. ^0000FFI'll be here.^000000";
+			close;
+		}
+		mes "[Fine Print]";
+		mes .Good$[.@q];
+		next;
+	}
+	mes "[Fine Print]";
+	mes "Then she owes ^0000FFyou^000000 money. ^777777He looks very happy.^000000 I'll tell her we're calling it " +
+		"even. ^777777He gets up, he goes over there, and he comes back. It's quick. There's a lot of nodding.^000000";
+	next;
+	callfunc "F_OverdueDone", "Fine Print";
+	close;
+
+OnInit:
+	setarray .Asks$,
+		"When does a loan start? ^777777He licks his pencil.^000000",
+		"When's the library shut? A day when it's shut isn't a day.",
+		"And who pays, if the book's no good?";
+	setarray .Offers$,
+		"When you take the book:When you open the book:When you sign the card",
+		"On Sundays:Whenever it rains:Whenever anybody's looking",
+		"Whoever wrote it:Whoever had it last:Whoever says so first";
+	setarray .Right, 2, 3, 1;
+	setarray .Good$,
+		"When you open it! And have you? No. It's been shut in a slot. So that's six hundred years gone.",
+		"\"Closed while under observation.\" And there's always one of them looking. So there haven't been any days.",
+		"Whoever wrote it. And the last page is blank! ^0000FFIt isn't finished!^000000 It's about finishing!";
+	end;
+}
+
+// F_OverdueDone "<who thanks them>"{, <the fine>}: the card's clear, whichever way it was. The caller has just said
+// why. The fine is only taken once they have the reward, so nobody pays it twice.
+function	script	F_OverdueDone	{
+	if (Zeny < getarg(1, 0))
+		return;
+	if (!callfunc("F_ChairReward", getarg(0), 60815))
+		return;
+	Zeny -= getarg(1, 0);
+	completequest 99014;
+	callfunc "F_AreaLegacy", "#VacancyLegacy", 8, 200, "Long Overdue";
+	callfunc "F_OverdueMarks";
+	questinfo_refresh;
+	mes "[" + getarg(0) + "]";
+	mes getarg(0) == "Shush" ? "You're clear. ^777777She crosses you out. She looks at the scribble above it for a " +
+		"moment, and leaves that one.^000000 He might still come in." : "You're clear. She's crossed you out. She's " +
+		"left the scribble above it, though. ^777777He shrugs.^000000 She says that he might still come in.";
+	return;
+}
+
+// F_OverdueMarks: the ways out of the fine, on the attached player's minimap: Fine Print, the notices and the pile.
+function	script	F_OverdueMarks	{
+	setarray .@at$, "Fine Print#a6", "Notice#on0", "Notice#on1", "Notice#on2", "Pile of Returns#a6";
+	for (.@k = 0; .@k < 5; .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, .@at$[.@k];
+		viewpoint checkquest(99014) == 1 ? 1 : 2, .@x, .@y, 131 + .@k, .@k ? 0x99CCFF : 0xFFCC44;
+	}
+	return;
+}
+
+// The notices in the square, which have the answers to Fine Print's three questions
+-	script	LibraryNotice	-1,{
+	mes .Says$[atoi(replacestr(strnpcinfo(2), "on", ""))];
+	close;
+
+OnInit:
+	setarray .Says$,
+		"^777777\"TO ALL BORROWERS. A loan starts when you ^0000FFopen^777777 the book. If you never open it, then " +
+			"we'd like to know why you took it.\"^000000",
+		"^777777\"OPENING HOURS. This library is closed while under ^0000FFobservation^777777. Somebody is always " +
+			"looking. We're sorry for any inconvenience since the beginning.\"^000000",
+		"^777777\"FAULTY BOOKS. If a book has no end, don't bring it to us. The fine is paid by ^0000FFwhoever wrote " +
+			"it^777777.\" Somebody has written \"HA\" under it in pencil.^000000";
+	end;
+}
+a6_folio,194,200,4	duplicate(LibraryNotice)	Notice#on0	2_BULLETIN_BOARD
+a6_folio,150,196,5	duplicate(LibraryNotice)	Notice#on1	2_BULLETIN_BOARD
+a6_folio,206,176,3	duplicate(LibraryNotice)	Notice#on2	2_BULLETIN_BOARD
+
+// The pile by the slot. Nobody who wears the hat may see it: a Filing Clerk within .Sees cells is one too many,
+// unless it works for the player.
+a6_folio,331,212,3	script	Pile of Returns#a6	CLEAR_NPC,{
+	if (checkquest(99014) != 1) {
+		mes "^777777Everything that anybody ever brought back. A slip of paper on top says \"to be put away\", and " +
+			"there's a pile of those as well.^000000";
+		close;
+	}
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - .Sees, .@y - .Sees, .@x + .Sees, .@y + .Sees, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31922 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_HIRED_BY] == getcharid(3))
+			continue;
+		mes "^777777You get the book halfway out from under your arm. ^0000FFThere's a clerk looking at you.^777777 " +
+			"You put it back, and whistle. They'd have to be gone, or in your pay.^000000";
+		close;
+	}
+	mes "^777777Nobody's looking. You push it in, about a third of the way down, and put something duller on top of " +
+		"it. When you turn around, Shush is standing there with the card. She doesn't ask what you're doing.^000000";
+	next;
+	callfunc "F_OverdueDone", "Shush";
+	close;
+
+OnInit:
+	.Sees = 9;
+	end;
+}
+
+//===== The Auction ==========================================
+// Whoever rings the bell starts it, at most once every .Every minutes: .Lots lots, one after another, for whatever
+// anybody bids in zeny. Four gods bid as well, most up to a part of what a lot's worth (.Upto[]), and each has a
+// habit that it tells anybody who asks, and that a player can use:
+// - Dibs (0) calls .Dibs percent at once, and never bids again.
+// - Someday (1) only wants what's been used (.Used[]), and then goes far above its worth.
+// - Round Figure (2) bids the next multiple of .Round. A price that isn't one of .Even is the end of it: the others
+//   only bid those, so that takes a player.
+// - Second Thoughts (3) bids just before the hammer falls, and drops out as soon as anybody bids again.
+// A lot is sold .Sold seconds after its last bid. The winner pays then, and if they can't, whoever bid before them
+// gets it.
+a6_folio,270,191,4	script	Going Once#au	4_M_FAIRYANG,{
+	mes "[Going Once]";
+	if (!.On) {
+		.@wait = .Next - gettimetick(2);
+		mes "Small god of ^0000FFthe moment before you'd have said something^000000. ^777777He's got a hammer. It's " +
+			"a button on a match.^000000 " + (.@wait > 0 ? "The next lots are in the van. Give it " +
+			callfunc("F_InsertPlural", (.@wait + 59) / 60, "minute") + "." : "^0000FFRing the bell^000000 over " +
+				"there, and we'll start. I can't start it. I'm not allowed to be interested.");
+		next;
+		.@pick = select("What do you sell?:Who else is bidding?:Leave");
+		mes "[Going Once]";
+		if (.@pick == 1)
+			mes "Three lots, whatever's in the van. It's zeny, and ^0000FFit's gone when it's gone^000000. If you " +
+				"can't pay for it, or you can't carry it, then the one before you has it.";
+		else if (.@pick == 2) {
+			mes "The four on the seats. They're here every time. ^0000FFThey always do the same thing.^000000 I " +
+				"can't tell you what. I've got a hammer. But you could ask them.";
+		}
+		close;
+	}
+	if (.Lot < 0) {
+		mes "One moment. ^777777Something heavy is being pushed up the steps.^000000";
+		close;
+	}
+	mes "Lot " + .Sales + ": " + .Lot$[.Lot] + ".";
+	if (.Leader == getcharid(3)) {
+		mes "It's with you, at ^0000FF" + callfunc("F_InsertComma", .Price) + "^000000. Don't bid against yourself. " +
+			"They all do it once.";
+		close;
+	}
+	.@least = .Leader ? callsub(S_Raised, .Step) : .Price;
+	if (.Leader)
+		mes "It's with " + callsub(S_Who, .Leader) + ", at ^0000FF" + callfunc("F_InsertComma", .Price) + "^000000. " +
+			"I'll take ^0000FF" + callfunc("F_InsertComma", .@least) + "^000000 or more.";
+	else
+		mes "I'm starting at ^0000FF" + callfunc("F_InsertComma", .@least) + "^000000.";
+	mes "^777777(You have " + callfunc("F_InsertComma", Zeny) + " zeny.)^000000";
+	.@lot = .Sales;
+	.@pick = select("Bid " + callfunc("F_InsertComma", .@least) + " zeny:Bid something else:Leave it");
+	if (.@pick == 3)
+		close;
+	.@bid = .@least;
+	if (.@pick == 2)
+		input .@bid, 0, 2000000000;
+	mes "[Going Once]";
+	if (!.On || .Lot < 0 || .Sales != .@lot) {
+		mes "It's gone! It went while you were thinking. ^777777He's very moved.^000000";
+		close;
+	}
+	.@least = .Leader ? callsub(S_Raised, .Step) : .Price;	// somebody may have been faster
+	if (.@bid < .@least || .Leader == getcharid(3)) {
+		mes "That's not enough. It'd have to be ^0000FF" + callfunc("F_InsertComma", .@least) + "^000000 or more now.";
+		close;
+	}
+	if (.@bid > Zeny) {
+		mes "I can hear your purse from here. That's not in it.";
+		close;
+	}
+	callsub S_Leads, getcharid(3), .@bid;
+	npctalk "I have " + callfunc("F_InsertComma", .@bid) + ", from " + strcharinfo(0) + "!", "Going Once#au";
+	close;
+
+// S_Raised <percent>: the price, raised by that and up to the next even number
+S_Raised:
+	return (.Price + .Price / 100 * getarg(0) + .Even - 1) / .Even * .Even;
+
+// S_Who <who>: their name
+S_Who:
+	if (getarg(0) > 0)
+		return rid2name(getarg(0));
+	return .God$[-1 - getarg(0)];
+
+OnInit:
+	.Map$ = "a6_folio";
+	.Every = 60;
+	.Lots = 3;
+	.Gather = 20;
+	.Dibs = 40;
+	.Round = 100000;
+	.Even = 10000;
+	setarray .God$, "Dibs", "Someday", "Round Figure", "Second Thoughts";
+	setarray .Upto[1], 50, 90, 105;
+	.Wanted = 130;	// what Someday goes to for something used
+	.Raise = 8;
+	.Step = 2;	// the percent more that a player has to bid
+	.Sold = 11;
+	setarray .Item, 60823, 60815, 121056, 60824, 60821, 60814;
+	setarray .Count, 3, 6, 2, 1, 80, 3;
+	setarray .Worth, 1200000, 1800000, 1500000, 1600000, 600000, 1400000;
+	setarray .Used, 1, 0, 0, 1, 1, 0;
+	setarray .Lot$,
+		"three thunderbolts. Slightly used. There's a bit of oak on one of them",
+		"six tempering stones, found in a drawer, with nobody's name on them",
+		"two gold keys. They're for something. Everything's for something",
+		"one permanent position. The last holder was in it for ten minutes",
+		"eighty index cards. They're all about the same person. We don't know who",
+		"three rosettes, for first place. It doesn't say in what";
+	end;
+
+// The bell
+OnRing:
+	.@now = gettimetick(2);
+	if (.On) {
+		dispbottom "It's on! Talk to Going Once.", 0xFFE070;
+		end;
+	}
+	if (.@now < .Next) {
+		dispbottom "Nobody comes. The next lots are in the van. Ring again in " +
+			callfunc("F_InsertPlural", (.Next - .@now + 59) / 60, "minute") + ".", 0xFFAA66;
+		end;
+	}
+	.On = true;
+	.Next = .@now + .Every * 60;
+	soundeffectall "effect\\ef_angelus.wav", 0, .Map$;
+	mapannounce .Map$, "Somebody rang the bell! There's an auction in " + .Gather + " seconds, at the open catalog " +
+		"on the middle shelf.", bc_map, 0xFFE070;
+	callsub S_Show, 1;
+	for (.@i = 0; .@i < getarraysize(.Item); .@i++)
+		.Deck[.@i] = .@i;
+	.Left = getarraysize(.Item);
+	.Sales = .Leader = .Price = 0;
+	.Wait = .Gather;
+	.Lot = -1;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (.Wait) {
+		if (!--.Wait)
+			callsub S_Next;
+		end;
+	}
+	callsub S_Bid, ++.Still;
+	end;
+
+// S_Next: the next lot, or that's all of them.
+S_Next:
+	if (.Sales++ == .Lots) {
+		callsub S_Show, 2;
+		npctalk "That's everything! Mind the van on the way out.", "Going Once#au";
+		.On = false;
+		.Lot = -1;
+		stopnpctimer;
+		return;
+	}
+	.@k = rand(.Left);
+	.Lot = .Deck[.@k];
+	.Deck[.@k] = .Deck[--.Left];
+	.Price = .Worth[.Lot] / 100 * 20;
+	.Leader = .Under = .UnderPrice = .Still = 0;
+	setarray .In, true, true, true, true;
+	npctalk "Lot " + .Sales + ": " + .Lot$[.Lot] + ". Who'll start me at " + callfunc("F_InsertComma", .Price) + "?",
+		"Going Once#au";
+	return;
+
+// S_Bid <seconds since the last bid>: the hammer comes closer, and then whichever god bids by its habit.
+S_Bid:
+	if (getarg(0) == .Sold) {
+		callsub S_Hammer;
+		return;
+	}
+	if (.Leader && getarg(0) == .Sold - 6)
+		npctalk "Going once...", "Going Once#au";
+	if (.Leader && getarg(0) == .Sold - 3)
+		npctalk "Going twice...", "Going Once#au";
+	if (getarg(0) == 1 && .In[0]) {
+		.In[0] = false;
+		callsub S_GodBids, 0, .Worth[.Lot] / 100 * .Dibs, "Dibs! I said it first!";
+	} else if (getarg(0) == 3 && .In[1] && .Leader != -2) {
+		.@to = callsub(S_Raised, .Raise);
+		if (.@to > .Worth[.Lot] / 100 * (.Used[.Lot] ? .Wanted : .Upto[1]))
+			callsub S_GodOut, 1, "No. I'd only put it in the shed.";
+		else
+			callsub S_GodBids, 1, .@to, "You never know when you'll need one.";
+	} else if (getarg(0) == 4 && .In[2] && .Leader != -3) {
+		.@to = (.Price / .Round + 1) * .Round;
+		if (.Price % .Even)
+			callsub S_GodOut, 2, "That isn't a number. I can't put anything on top of that.";
+		else if (.@to > .Worth[.Lot] / 100 * .Upto[2])
+			callsub S_GodOut, 2, "I'll stop there. It's a good place to stop.";
+		else
+			callsub S_GodBids, 2, .@to, "Let's make it a nice one.";
+	} else if (getarg(0) == .Sold - 1 && .In[3] && .Leader != -4) {
+		.@to = callsub(S_Raised, .Raise);
+		if (.@to <= .Worth[.Lot] / 100 * .Upto[3])
+			callsub S_GodBids, 3, .@to, "Wait! Wait. Me. I think. Is that a lot?";
+	}
+	return;
+
+// S_GodBids <god>, <price>, "<what it says>"
+S_GodBids:
+	if (getarg(1) <= .Price && .Leader) {
+		callsub S_GodOut, getarg(0), "Oh. That's gone up.";
+		return;
+	}
+	callsub S_Leads, -1 - getarg(0), getarg(1);
+	npctalk getarg(2) + " (" + callfunc("F_InsertComma", getarg(1)) + ")", .God$[getarg(0)] + "#ag" + getarg(0);
+	return;
+
+S_GodOut:
+	.In[getarg(0)] = false;
+	npctalk getarg(1), .God$[getarg(0)] + "#ag" + getarg(0);
+	return;
+
+// S_Leads <who>, <price>: a new bid. Second Thoughts has them as soon as it's outbid.
+S_Leads:
+	if (.Leader == -4)
+		callsub S_GodOut, 3, "No, you have it. I don't know what I was thinking.";
+	.Under = .Leader;
+	.UnderPrice = .Price;
+	.Leader = getarg(0);
+	.Price = getarg(1);
+	.Still = 0;
+	return;
+
+// S_Hammer: it's sold, to whoever bid last, or to the one before them if they can't pay for it or carry it.
+S_Hammer:
+	.@who = .Leader;
+	.@price = .Price;
+	if (.@who > 0 && !callsub(S_Pays, .@who, .@price)) {
+		npctalk "The last bidder has left us, or their purse has. The one before that, then.", "Going Once#au";
+		.@who = .Under;
+		.@price = .UnderPrice;
+		if (.@who > 0 && !callsub(S_Pays, .@who, .@price))
+			.@who = 0;
+	}
+	if (.@who < 0)
+		.Buyer$ = .God$[-1 - .@who];
+	if (.@who)
+		npctalk "Gone! To " + .Buyer$ + ", for " + callfunc("F_InsertComma", .@price) + ".", "Going Once#au";
+	else
+		npctalk "Nobody? Back in the van with it.", "Going Once#au";
+	.Lot = -1;
+	.Wait = 6;
+	return;
+
+// S_Pays <account ID>, <price>: whether they're here, and have paid for the lot. Then they have it.
+S_Pays:
+	if (!attachrid(getarg(0)))
+		return false;
+	.Buyer$ = strcharinfo(0);
+	.@paid = strcharinfo(3) == .Map$ && Zeny >= getarg(1) && checkweight(.Item[.Lot], .Count[.Lot]);
+	if (.@paid) {
+		Zeny -= getarg(1);
+		getitem .Item[.Lot], .Count[.Lot];
+		specialeffect2 EF_CONE;
+		dispbottom "It's yours: " + .Count[.Lot] + " " + getitemname(.Item[.Lot]) + ", for " +
+			callfunc("F_InsertComma", getarg(1)) + " zeny.", 0xFFE070;
+	}
+	detachrid;
+	return .@paid;
+
+// S_Show <1 to mark it, 2 to take the mark away>: where it is, for everybody on the map.
+S_Show:
+	getmapxy .@m$, .@x, .@y, BL_NPC, "Going Once#au";
+	viewpointmap .Map$, getarg(0), .@x, .@y, 126, 0xFFE070;
+	return;
+}
+
+a6_folio,248,185,4	script	Bell#au	CLEAR_NPC,{
+	doevent "Going Once#au::OnRing";
+	end;
+}
+
+// The four on the seats
+-	script	AuctionGod	-1,{
+	mes "[" + strnpcinfo(1) + "]";
+	mes .Says$[atoi(replacestr(strnpcinfo(2), "ag", ""))];
+	close;
+
+OnInit:
+	setarray .Says$,
+		"Dibs! ^777777He looks around to see if there was anything.^000000 I call it, and then it's mine. ^0000FFI " +
+			"only ever call it once^000000, mind. If you've got to say it twice, then it isn't dibs.",
+		"I don't want anything ^0000FFnew^000000. What would I do with something new? But if somebody's already had " +
+			"some use out of it, then there's bound to be a bit left. ^0000FFI'd pay anything for that.^000000",
+		"A hundred thousand. Two hundred thousand. Those are nice. ^777777She shivers.^000000 Somebody bid four " +
+			"hundred thousand ^0000FFand one^000000 last week. I had to go home.",
+		"I'm not bidding. I might be. ^0000FFI'll know when it's nearly too late.^000000 And then somebody else " +
+			"bids, and I think, well, what do they know that I don't?";
+	end;
+}
+a6_folio,254,168,7	duplicate(AuctionGod)	Dibs#ag0	4_M_FAIRYKID3
+a6_folio,262,163,7	duplicate(AuctionGod)	Someday#ag1	4_M_FAIRYFREAK
+a6_folio,271,163,1	duplicate(AuctionGod)	Round Figure#ag2	4_F_FAIRYKID6
+a6_folio,279,168,1	duplicate(AuctionGod)	Second Thoughts#ag3	4_M_FAIRYKID5
+
+// F_Thunderbolt: one of the Auction's lots. Whatever isn't a boss within 8 cells of the attached player loses half of
+// the HP it has left, and stands there for six seconds.
+function	script	F_Thunderbolt	{
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (inarray($@VacantMaps$, .@m$) < 0) {
+		dispbottom "It fizzes. There isn't any weather here that it knows. Try it in the Vacancy.", 0xFFAA66;
+		return;
+	}
+	delitem 60823, 1;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 8, .@y - 8, .@x + 8, .@y + 8, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 1 || .@mob[UMOB_HIRED_BY] || .@mob[UMOB_SCOPTION] & OPTION_HIDE ||
+				getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE) & MD_STATUSIMMUNE)
+			continue;
+		setunitdata .@gids[.@i], UMOB_HP, .@mob[UMOB_HP] - .@mob[UMOB_HP] / 2;
+		.@hit++;
+	}
+	callfunc "F_StopAround", .@m$, .@x, .@y, 8, 6000;
+	specialeffect2 EF_LORD;
+	dispbottom "It still works. " + callfunc("F_InsertPlural", .@hit, "monster") + " can tell you how.", 0x99CCFF;
+	return;
+}
+
+// F_Permanent: another one. The hat that the attached player has on stays on for ten minutes, instead of the one it
+// comes with (hats.hpp).
+function	script	F_Permanent	{
+	.@hat = getstatus(SC_HAT, 1);
+	if (!.@hat) {
+		dispbottom "It says \"for as long as the hat fits.\" Put on a hat first.", 0xFFAA66;
+		return;
+	}
+	delitem 60824, 1;
+	sc_start SC_HAT, 600000, .@hat;
+	specialeffect2 EF_CONE;
+	dispbottom "You're permanent. That's ten minutes, unless you die, leave the shelves or put on another hat.",
+		0x99CCFF;
+	return;
+}
+
+//===== The bottom shelf =====================================
+// The gap down to what's under the desk, which isn't open yet
+a6_folio,339,61,3	script	Plank#a6f	2_BULLETIN_BOARD,{
+	mes "^777777\"NOT YET.\" It's in crayon, on a plank, and the plank is nailed up from the other side. Behind " +
+		"it, a long way down, something small falls. It rolls for quite a while.^000000";
+	close;
+}

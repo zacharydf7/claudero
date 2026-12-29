@@ -891,6 +891,7 @@
 	export_constant2("bGoBack", SP_GO_BACK);
 	export_constant2("bFollowedRate", SP_FOLLOWED_RATE);
 	export_constant2("bCrowdRate", SP_CROWD_RATE);
+	export_constant2("bHats", SP_HATS);
 	export_constant2("bSkillTime", SP_SKILL_TIME);
 
 	/* equip indices */
@@ -2065,6 +2066,8 @@
 	export_constant(SC_GOING);
 	export_constant(SC_CAMP_FOAM);
 	export_constant(SC_CAMP_CRUMB);
+	export_constant(SC_HAT);
+	export_constant(SC_CAMP_SOUP);
 	export_constant(SC_CAMP_ROLL);
 	export_constant(SC_CAMP_PUDDING);
 	export_constant(SC_CAMP_CHEESE);
@@ -4142,6 +4145,14 @@
 	export_constant(UMOB_GOD);
 	export_constant(UMOB_TRAILS);
 	export_constant(UMOB_CUT_OFF);
+	export_constant(UMOB_HAT);
+	export_constant(UMOB_HIRED_BY);
+	export_constant(HAT_NONE);
+	export_constant(HAT_NURSE);
+	export_constant(HAT_BAILIFF);
+	export_constant(HAT_CRIER);
+	export_constant(HAT_ALL);
+	export_constant(HAT_ANY);
 	export_constant(UMOB_HITSDEALT);
 	export_constant(UMOB_TOPDEALT);
 	export_constant(UMOB_TOUCH);
