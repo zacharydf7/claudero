@@ -889,6 +889,7 @@
 	export_constant2("bBloodPrice", SP_BLOOD_PRICE);
 	export_constant2("bCrescendo", SP_CRESCENDO);
 	export_constant2("bGoBack", SP_GO_BACK);
+	export_constant2("bSkillTime", SP_SKILL_TIME);
 
 	/* equip indices */
 	export_constant(EQI_COMPOUND_ON);

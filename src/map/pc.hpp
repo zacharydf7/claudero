@@ -630,7 +630,7 @@ public:
 	std::vector<s_addeffectonskill> addeff_onskill;
 	std::vector<s_item_bonus> skillatk, skillusesprate, skillusesp, skillheal, skillheal2, skillblown, skillcastrate, skillfixcastrate, subskill, skillcooldown, skillfixcast,
 		skillvarcast, skilldelay, itemhealrate, add_def, add_mdef, add_mdmg, reseff, itemgrouphealrate, itemsphealrate, itemgroupsphealrate,
-		skillecho, skillreap;
+		skillecho, skillreap, skilltime;
 	// A reaping charge (bSkillReap): until when the next cast of the skill is instant, free and without delay.
 	struct s_reap {
 		uint16 skill_id = 0;
@@ -1624,6 +1624,7 @@ int32 pc_useitem(map_session_data*,int32);
 
 int32 pc_skillatk_bonus(map_session_data *sd, uint16 skill_id);
 int32 pc_skill_bonus(const std::vector<s_item_bonus> &bonuses, uint16 skill_id);
+t_tick pc_skill_time(const block_list &src, uint16 skill_id, uint16 skill_lv);
 bool pc_reaping(const map_session_data &sd, uint16 skill_id);
 void pc_spend_reaping(map_session_data &sd, uint16 skill_id);
 int32 pc_sub_skillatk_bonus(map_session_data *sd, uint16 skill_id);

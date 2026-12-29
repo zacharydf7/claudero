@@ -5,14 +5,17 @@
 
 #include "map/clif.hpp"
 #include "map/mob.hpp"
+#include "map/pc.hpp"
 #include "map/status.hpp"
 
 SkillWoodenFairy::SkillWoodenFairy() : SkillImpl(BO_WOODEN_FAIRY) {
 }
 
 void SkillWoodenFairy::castendNoDamageId(block_list *src, block_list *target, uint16 skill_lv, t_tick tick, int32& flag) const {
+	const t_tick time = pc_skill_time(*src, getSkillId(), skill_lv);
+
 	clif_skill_nodamage(src, *target, getSkillId(), skill_lv);
-	sc_start(src, target, skill_get_sc(getSkillId()), 100, skill_lv, skill_get_time(getSkillId(), skill_lv));
+	sc_start(src, target, skill_get_sc(getSkillId()), 100, skill_lv, time);
 
 	mob_data *md = mob_once_spawn_sub(src, src->m, src->x, src->y, "--ja--", MOBID_BIONIC_WOODEN_FAIRY, "", SZ_SMALL, AI_BIONIC);
 
@@ -22,7 +25,7 @@ void SkillWoodenFairy::castendNoDamageId(block_list *src, block_list *target, ui
 
 		if (md->deletetimer != INVALID_TIMER)
 			delete_timer(md->deletetimer, mob_timer_delete);
-		md->deletetimer = add_timer(gettick() + skill_get_time(getSkillId(), skill_lv), mob_timer_delete, md->id, 0);
+		md->deletetimer = add_timer(gettick() + time, mob_timer_delete, md->id, 0);
 		mob_spawn(md);
 	}
 }

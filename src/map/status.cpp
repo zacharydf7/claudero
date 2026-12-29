@@ -4260,6 +4260,7 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 	sd->subrace3.clear();
 	sd->skilldelay.clear();
 	sd->skillecho.clear();
+	sd->skilltime.clear();
 	sd->skillreap.clear();
 	sd->sp_vanish.clear();
 	sd->hp_vanish.clear();

@@ -5086,6 +5086,16 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 
 		pc_bonus_itembonus(sd->skillecho, type2, val, false);
 		break;
+	case SP_SKILL_TIME: // bonus2 bSkillTime,sk,n;
+		if (sd->state.lr_flag == LR_FLAG_ARROW)
+			break;
+		if (sd->skilltime.size() == MAX_PC_BONUS) {
+			ShowWarning("pc_bonus2: SP_SKILL_TIME: Reached max (%d) number of skills per character, bonus skill %d (%d) lost.\n", MAX_PC_BONUS, type2, val);
+			break;
+		}
+
+		pc_bonus_itembonus(sd->skilltime, type2, val, false);
+		break;
 	case SP_SKILL_REAP: // bonus2 bSkillReap,sk,t;
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
@@ -10295,6 +10305,15 @@ int32 pc_skillatk_bonus(map_session_data *sd, uint16 skill_id)
 	}
 
 	return bonus;
+}
+
+/// How long the effect or summon of a skill lasts in milliseconds, with its caster's bSkillTime (n% longer).
+t_tick pc_skill_time(const block_list &src, uint16 skill_id, uint16 skill_lv)
+{
+	const t_tick time = skill_get_time(skill_id, skill_lv);
+	const map_session_data *sd = BL_CAST(BL_PC, &src);
+
+	return sd == nullptr ? time : time + time * pc_skill_bonus(sd->skilltime, skill_id) / 100;
 }
 
 /// The value a list such as bSkillEcho's or bSkillReap's gives the skill, or 0 when it doesn't name the skill.
