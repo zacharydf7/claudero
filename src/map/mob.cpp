@@ -4315,19 +4315,32 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 				mercenary_kills(sd->md);
 		}
 
+		// Custom: a kill made by another kill's labels (npc_script_event_now) runs its own at once, and then puts that one's
+		// variables back.
+		map_session_data* told = md->npc_event[0] && sd != nullptr && battle_config.mob_npc_event_type ? sd : first_sd;
+		bool inside = told != nullptr && npc_script_event_running();
+		int32 outer_id = inside ? told->killedrid : 0;
+		int32 outer_gid = inside ? told->killedgid : 0;
+
 		if( md->npc_event[0] && !md->state.npc_killmonster ) {
 			if( sd && battle_config.mob_npc_event_type ) {
 				pc_setparam(sd, SP_KILLEDGID, md->id);
 				pc_setparam(sd, SP_KILLEDRID, md->mob_id);
 				pc_setparam(sd, SP_KILLERRID, sd->id);
-				npc_event(sd,md->npc_event,0);
+				if( inside )
+					npc_event_now( *sd, md->npc_event );
+				else
+					npc_event(sd,md->npc_event,0);
 				if( md->state.killevent )
 					npc_script_event_now( *sd, NPCE_KILLNPC ); // Custom
 			} else if( first_sd != nullptr ) {
 				pc_setparam(first_sd, SP_KILLEDGID, md->id);
 				pc_setparam(first_sd, SP_KILLEDRID, md->mob_id);
 				pc_setparam(first_sd, SP_KILLERRID, sd?sd->id:0);
-				npc_event(first_sd,md->npc_event,0);
+				if( inside )
+					npc_event_now( *first_sd, md->npc_event );
+				else
+					npc_event(first_sd,md->npc_event,0);
 				if( md->state.killevent )
 					npc_script_event_now( *first_sd, NPCE_KILLNPC ); // Custom
 			} else
@@ -4336,6 +4349,10 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 			pc_setparam(first_sd, SP_KILLEDGID, md->id);
 			pc_setparam(first_sd, SP_KILLEDRID, md->mob_id);
 			npc_script_event_now( *first_sd, NPCE_KILLNPC ); // Custom: at once, not queued
+		}
+		if( inside ){
+			told->killedrid = outer_id;
+			told->killedgid = outer_gid;
 		}
 	}
 

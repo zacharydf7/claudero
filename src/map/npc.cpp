@@ -5885,22 +5885,50 @@ void npc_script_statcalc( map_session_data& sd, enum npce_event type ){
 	}
 }
 
+static int32 events_running = 0;
+
+/** Whether a label that npc_label_now ran is still running, and so made what's happening now. Custom */
+bool npc_script_event_running(){
+	return events_running > 0;
+}
+
 /**
- * Runs the event's labels at once, even while sd has a script open. It's for OnNPCKillEvent, with the kill in sd's
- * KILLEDRID and KILLEDGID, and OnNPCSlideEvent (mob_slide). Queued like other events, those past the queue's slots would
- * be dropped, and the queued ones would read the last one's variables when they ran. Custom. The labels must not pause.
+ * Runs a label at once, even while sd has a script open. The label may sleep, but not open a dialog: that would free the
+ * script it runs inside. Custom
  */
-void npc_script_event_now( map_session_data& sd, enum npce_event type ){
+static void npc_label_now( map_session_data& sd, const struct event_data& ev ){
+	if( ev.nd->is_invisible )
+		return;
+
 	// Running a label resets these for sd's open dialog, so they're put back after.
 	int32 item_flag = sd.npc_item_flag;
 	bool no_commands = sd.state.disable_atcommand_on_npc;
 
-	for( struct script_event_s& evt : script_event[type] ){
-		if( !evt.event->nd->is_invisible )
-			run_script( evt.event->nd->u.scr.script, evt.event->pos, sd.id, evt.event->nd->id );
-	}
+	events_running++;
+	run_script( ev.nd->u.scr.script, ev.pos, sd.id, ev.nd->id );
+	events_running--;
 	sd.npc_item_flag = item_flag;
 	sd.state.disable_atcommand_on_npc = no_commands;
+}
+
+/**
+ * Runs the event's labels at once, even while sd has a script open. It's for OnNPCKillEvent, with the kill in sd's
+ * KILLEDRID and KILLEDGID, and OnNPCSlideEvent (mob_slide). Queued like other events, those past the queue's slots would
+ * be dropped, and the queued ones would read the last one's variables when they ran. Custom.
+ */
+void npc_script_event_now( map_session_data& sd, enum npce_event type ){
+	for( struct script_event_s& evt : script_event[type] )
+		npc_label_now( sd, *evt.event );
+}
+
+/** npc_event for a monster that another kill's labels killed: its own label runs at once too. Custom */
+void npc_event_now( map_session_data& sd, const char* eventname ){
+	struct event_data* ev = (struct event_data*)strdb_get( ev_db, eventname );
+
+	if( ev == nullptr || ev->nd == nullptr )
+		ShowError( "npc_event_now: event not found [%s]\n", eventname );
+	else
+		npc_label_now( sd, *ev );
 }
 
 /**
