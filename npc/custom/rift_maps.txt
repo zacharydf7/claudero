@@ -14,7 +14,7 @@ OnInit:
 	// MVP spawns there.
 	setarray $@RiftPool$[1], "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "The Tidefall", "Skyfall", "The Forge's Heart", "The Unmade";
 	setarray $@RiftStart[1], 0, 140, 221, 265, 284, 291, 301, 309, 314;
-	setarray $@RiftCount[1], 140, 81, 44, 19, 7, 10, 8, 5, 3;
+	setarray $@RiftCount[1], 140, 81, 44, 19, 7, 10, 8, 5, 4;
 	$@RiftMaps$[0] = "a1_rift133"; $@RiftNames$[0] = "Oz Gorge (ra_fild07)"; $@RiftX[0] = 215; $@RiftY[0] = 32; $@RiftLevel[0] = 96;
 	$@RiftMaps$[1] = "a1_rift076"; $@RiftNames$[1] = "Mjolnir North (mjolnir_02)"; $@RiftX[1] = 79; $@RiftY[1] = 363; $@RiftLevel[1] = 29;
 	$@RiftMaps$[2] = "a1_rift068"; $@RiftNames$[2] = "Payon Forest F9"; $@RiftX[2] = 19; $@RiftY[2] = 91; $@RiftLevel[2] = 32;
@@ -330,8 +330,9 @@ OnInit:
 	$@RiftMaps$[312] = "a5_rift3_02"; $@RiftNames$[312] = "Gray Wolf Forest 2"; $@RiftX[312] = 119; $@RiftY[312] = 384; $@RiftLevel[312] = 186;
 	$@RiftMaps$[313] = "a5_rift3_01"; $@RiftNames$[313] = "Glast Heim Abyss"; $@RiftX[313] = 200; $@RiftY[313] = 26; $@RiftLevel[313] = 186; $@RiftBoss[313] = 1;
 	$@RiftMaps$[314] = "a6_rift1_00"; $@RiftNames$[314] = "Oz Labyrinth F2"; $@RiftX[314] = 142; $@RiftY[314] = 279; $@RiftLevel[314] = 200; $@RiftBoss[314] = 1;
-	$@RiftMaps$[315] = "a6_rift1_02"; $@RiftNames$[315] = "Niflheim Dungeon F1"; $@RiftX[315] = 145; $@RiftY[315] = 85; $@RiftLevel[315] = 214;
-	$@RiftMaps$[316] = "a6_rift1_01"; $@RiftNames$[316] = "Rudus Waste Disposal F4"; $@RiftX[316] = 370; $@RiftY[316] = 156; $@RiftLevel[316] = 214; $@RiftBoss[316] = 1;
+	$@RiftMaps$[315] = "a6_rift1_01"; $@RiftNames$[315] = "Rudus Waste Disposal F4"; $@RiftX[315] = 370; $@RiftY[315] = 156; $@RiftLevel[315] = 214; $@RiftBoss[315] = 1;
+	$@RiftMaps$[316] = "a6_rift1_02"; $@RiftNames$[316] = "Niflheim Dungeon F1"; $@RiftX[316] = 145; $@RiftY[316] = 85; $@RiftLevel[316] = 214;
+	$@RiftMaps$[317] = "a6_rift1_03"; $@RiftNames$[317] = "Amicitia General Lab"; $@RiftX[317] = 242; $@RiftY[317] = 244; $@RiftLevel[317] = 228;
 	end;
 }
 
@@ -5235,3 +5236,13 @@ a6_rift1_02,0,0	monster	Gan Ceann	20935,60
 a6_rift1_02,0,0	monster	Brutal Murderer	20937,60
 a6_rift1_02,0,0	monster	Ghost Cube	20938,60
 a6_rift1_02,0,0	monster	Lude Gal	20939,60
+
+// a6_rift1_03: amicitia1
+a6_rift1_03	mapflag	nomemo
+a6_rift1_03	mapflag	loadevent
+a6_rift1_03	mapflag	nosave	a6_camp,60,80
+a6_rift1_03,248,244,0	warp	a6_rift1_03_camp	2,2,a6_camp,60,80
+a6_rift1_03,0,0	monster	Amitera	20924,55
+a6_rift1_03,0,0	monster	Litus	20925,55
+a6_rift1_03,0,0	monster	Fillia	20926,55
+a6_rift1_03,0,0	monster	Vanilaqus	20927,55

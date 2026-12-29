@@ -25,7 +25,7 @@ joins later counts from the next floor on, and still counts after they leave.
 
 ## The grounds
 
-Each is ten floors, then the next one starts. After the third, it's the first again.
+Each is ten floors, then the next one starts. After the fourth, it's the first again.
 
 - **Under the Greenwood:** at every bend, something knocks from below. Then it comes up. It's tough, and feeding it to
   the root counts as five.
@@ -33,8 +33,12 @@ Each is ten floors, then the next one starts. After the third, it's the first ag
   bang.
 - **Under the Sea:** the ceiling bursts, two and a half seconds after it marks a spot. It washes everything there to the
   tip, monsters too, so it's worth standing in the right place.
+- **Under the Standstill:** a second marks the spot where somebody's standing, and sticks there two and a half seconds
+  later. Monsters within 4 cells stop for 7 seconds. Your hits on them pile up, and all land at once when they go on. So
+  bring a crowd to the tip, then get more than 4 cells from the mark before it sticks. If you don't, you stop too, for 3
+  seconds. Bosses never do.
 
-From floor 31, each floor has two of these at once, and from floor 61 it has all three.
+From floor 31, each floor has two of these at once. From floor 61 it has three, and from floor 101 all four.
 
 Floor 1 is level 200, and every two floors add a level up to 250. After floor 100 the levels stop, and every floor adds 4%
 HP and 2% attack instead.
@@ -87,5 +91,6 @@ of a Tier 7 unique takes 21, and you still need the Shard Dust. They don't work 
 - **Floor 25:** the Honor Root's Comfort, 10% more HP from skills and healing items.
 - **Floor 50:** the Honor Lantern's Company, 5% less damage from normal monsters.
 - **Floor 75:** the title Still Going.
+- **Floor 100:** blue candles to wear.
 
 Honors count for your whole account, on characters at [Ascendancy](/guide/ascendancy).

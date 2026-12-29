@@ -3847,4 +3847,8 @@ ws_last.rsw#a6_last.rsw#
 ws_last.gat#a6_last.gat#
 ws_last.gnd#a6_last.gnd#
 유저인터페이스\map\ws_last.bmp#유저인터페이스\map\a6_last.bmp#
+a6_rift1_03.rsw#amicitia1.rsw#
+a6_rift1_03.gat#amicitia1.gat#
+a6_rift1_03.gnd#amicitia1.gnd#
+유저인터페이스\map\a6_rift1_03.bmp#유저인터페이스\map\amicitia1.bmp#
 // --- End of custom maps ---

@@ -688,7 +688,8 @@ to the next, so a new player always knows where to go and never has to look up a
   that only renewal fills, all of them open, which Vinehaven's guide opens for anyone who can enter the Tidefall.
   Skyfall has one too (#236): eight maps at levels 161 to 184, opened by Skyreach's guide once Windscar Adrift is open.
   So does the Forge's Heart (#237): five maps at levels 185 to 193, opened by the same guide with the Unlit Forge.
-  And the Unmade (#276): three at levels 200 to 214, opened by Torhild in Selvage.
+  And the Unmade (#276): three at levels 200 to 214, opened by Torhild in Selvage. The Standstill's one, at level 228, is
+  in it too (#308), since no other official map has monsters between levels 216 and 241.
   A later band's goes in BAND_RIFTS (deploy/maps.py), and also needs an option in its camp's guide (F_GuideMenu) and a
   name in F_BestArea.
 - The Haunted Woods is the act's darkest field: dim, blue-green light, fog and a haunting track of its own, with about

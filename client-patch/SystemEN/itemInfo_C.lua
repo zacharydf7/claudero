@@ -1866,6 +1866,17 @@ tbl_custom = {
 		ClassNum = 2378,
 		costume = true
 	},
+	[60811] = {
+		unidentifiedDisplayName = "Costume Table Candles",
+		unidentifiedResourceName = "C_Midnight_Candle",
+		unidentifiedDescriptionName = { "Somebody lit them for you, a hundred floors down. They never burn any lower.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Middle^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Table Candles",
+		identifiedResourceName = "C_Midnight_Candle",
+		identifiedDescriptionName = { "Somebody lit them for you, a hundred floors down. They never burn any lower.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Middle^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 2301,
+		costume = true
+	},
 	[60778] = {
 		unidentifiedDisplayName = "Still Water",
 		unidentifiedResourceName = "티어드롭",

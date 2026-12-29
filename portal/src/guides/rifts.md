@@ -23,11 +23,11 @@ Each act's rift holds its own set of classic maps. Their monsters' average level
 - **The Tidefall:** 10 maps, from level 125 to 139 (below).
 - **Skyfall:** 8 maps, from level 161 to 184 (below).
 - **The Forge's Heart:** 5 maps, from level 185 to 193 (below).
-- **The Unmade:** 3 maps, from level 200 to 214 (below).
+- **The Unmade:** 4 maps, from level 200 to 228 (below).
 
 Each rift opens 10 of its maps at a time and moves on to the next 10 every Monday at 00:00 UTC, working through all
 of them in turn. Act 5's rift has only 7, the Tidefall's only 10, Skyfall's only 8, the Forge's Heart's only 5 and the
-Unmade's only 3, so they're always open.
+Unmade's only 4, so they're always open.
 
 Each map has its official renewal spawns: the same monsters, counts and MVPs as on an official renewal server. The rare
 ones come back sooner, though: MVPs in 30 to 40 minutes, and other rare monsters within 20. An MVP leaves a
@@ -83,9 +83,12 @@ were finished long ago, so they don't harden the way the Unmade's own do:
 - **Rudus, Experiment Waste Disposal F4:** the floor below the two in Skyfall's rift, crowded with failed experiments of
   level 213 to 215. R001-Bestia, an MVP, is here too.
 - **Niflheim Dungeon F1:** the dead of level 213 to 215.
+- **Amicitia General Lab:** what's left of an abandoned laboratory's experiments, level 227 to 230, for when you're in the
+  Standstill. They have two to ten times the HP of most monsters there.
 
 The monsters in Rudus and Niflheim have two to four times the HP of the Unmade's, but give only about half as much base
-EXP for each point of HP. Go there for their cards, the MVP and the bestiary, in the best gear you have.
+EXP for each point of HP. The lab's give only about a third as much as the Standstill's. Go to all three for their cards,
+the bestiary and the MVP in Rudus, in the best gear you have.
 
 ## Why go
 

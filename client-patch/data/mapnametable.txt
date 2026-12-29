@@ -1826,4 +1826,6 @@ ws_splash.rsw#Waystone: The Splash#
 ws_back.rsw#Waystone: The Backwater#
 ws_last.rsw#Waystone: The Last Second#
 ws_board.rsw#Waystone: The Long Game#
+a6_rift1_03.rsw#Memory Rift: Amicitia General Lab#
+root_still.rsw#The World Root: Under the Standstill#
 // --- End of custom maps ---

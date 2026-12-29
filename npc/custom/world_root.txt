@@ -5,9 +5,10 @@
 //= - A floor is a stretch of cave where a root's tip is growing. What dies near the tip feeds it (F_RootFeed, a kill
 //=   hook), and once it's had enough it grows around the next bend. After three it finds a way down, and takes everybody
 //=   along. A kill anywhere else pays as usual.
-//= - Ten floors to a ground, three grounds in turn ('Ground): under the Greenwood, the Sands and the Sea. Each has one
-//=   thing that happens there ('Rules): something knocks and comes up, jars, and a ceiling that bursts and washes
-//=   everything to the tip. From floor 31 on a floor has two of them, and from 61 on all three.
+//= - Ten floors to a ground, four grounds in turn ('Ground): under the Greenwood, the Sands, the Sea and the Standstill
+//=   (#308). Each has one thing that happens there ('Rules): something knocks and comes up, jars, a ceiling that bursts
+//=   and washes everything to the tip, and a second that sticks to a spot. From floor 31 on a floor has two of them, from
+//=   61 on three, and from 101 on all four.
 //= - Every fifth floor is a boss from the lands above in the ground's ring, without its own tricks. Feed the root, and it
 //=   grabs the boss. Every 25th is the Other End (31856), where a pale root is fed the same way, and grabs the players.
 //= - A run has three lanterns for the whole party ('Lit). A death puts one out, and the player wakes beside the tip. Once
@@ -21,19 +22,25 @@
 //= - Boss floors pay Deepwood Knots (60776), which the Collector takes in place of a spare copy (F_RankKnots,
 //=   collections.txt).
 //= RootBest[<players>] is a character's deepest floor in a party of that size, for the site. #RootLetters has a bit for
-//= each letter found, and #RootFirst is whether the lantern for ten floors is paid.
+//= each letter found, and #RootFirst one for each first time that's paid: the lantern for ten floors (1), and the candles
+//= for a hundred (2).
 //============================================================
 
 -	script	World Root	-1,{
 	end;
 
 OnInit:
-	setarray $@RootMap$, "root_wood", "root_sand", "root_sea", "root_end";
-	setarray $@RootGround$, "Under the Greenwood", "Under the Sands", "Under the Sea", "The Other End";
+	$@RootGrounds = 4;	// in turn. The Other End comes after them in the next two, and is 'Ground 4
+	setarray $@RootMap$, "root_wood", "root_sand", "root_sea", "root_still", "root_end";
+	setarray $@RootGround$, "Under the Greenwood", "Under the Sands", "Under the Sea", "Under the Standstill",
+		"The Other End";
 	$@RootNear = 7;		// cells from the tip that a kill feeds it within
 	$@RootNeed = 8;	// kills that take it around a bend, for one player
 	$@RootGrab = 8;		// kills that make it grab a boss
 	$@RootHold = 8;		// seconds it holds one
+	$@RootStuck = 7;	// seconds a stuck second keeps monsters
+	$@RootStuckSelf = 3;	// and a player
+	$@RootStuckNear = 4;	// how far it reaches
 	$@RootLanterns = 3;
 	$@RootCarry = 3;	// Windfalls a player can carry
 	$@RootCap = 250;	// the last level of $@PowerCurve
@@ -45,19 +52,23 @@ OnInit:
 	$@RootKinds = 8;
 	setarray $@RootMob, 31125, 31132, 31136, 31143, 31145, 31139, 31153, 31494,
 		31173, 31201, 31206, 31231, 31232, 31074, 31076, 31521,
-		31305, 31316, 31318, 31320, 31332, 31309, 31535, 31533;
-	setarray $@RootKnock, 31263, 31207, 31531;	// Rootborer, Ironclaw Scorpion, Tideborn Kapha
+		31305, 31316, 31318, 31320, 31332, 31309, 31535, 31533,
+		31867, 31869, 31872, 31873, 31879, 31880, 31898, 31901;
+	setarray $@RootKnock, 31263, 31207, 31531, 31882;	// Rootborer, Ironclaw Scorpion, Tideborn Kapha, Barnstormer
 	$@RootBosses = 4;
 	setarray $@RootBoss, 31002, 31113, 31152, 31502,	// Pack Leader, Headless Horseman, Brood Queen, Kindled Queen
 		31183, 31004, 31517, 31525,	// Dune Wyrm, Hive Regent, Glassmaw, the Sealed King
-		31020, 31542, 31543, 31548;	// Captain Saltbones, Ironclaw, Keelbreaker, the Gorgon Matriarch
+		31020, 31542, 31543, 31548,	// Captain Saltbones, Ironclaw, Keelbreaker, the Gorgon Matriarch
+		31871, 31877, 31883, 31896;	// Landfall, the Grand Finale, Aftershock, Someday
 	// The grounds' cells, three caves to a ground: the four spots the tip stops at in each, the ways between them, the
 	// side tunnels' ends, and where jars can stand; then each ground's ring and landing, and the garden's two roots,
 	// with the gardener between them.
 	setarray $@RootTipX, 24, 78, 74, 26, 120, 119, 177, 172, 22, 80, 74, 35, 24, 80, 80, 24, 120, 182, 135, 180, 24,
-		81, 51, 24, 20, 46, 84, 54, 120, 124, 176, 180, 18, 32, 60, 84;
+		81, 51, 24, 20, 46, 84, 54, 120, 124, 176, 180, 18, 32, 60, 84, 30, 70, 70, 30, 122, 167, 184, 141, 18, 31,
+		72, 85;
 	setarray $@RootTipY, 176, 172, 126, 124, 123, 174, 174, 126, 25, 26, 78, 54, 178, 178, 125, 125, 180, 178, 141,
-		118, 22, 24, 52, 80, 142, 178, 160, 122, 132, 175, 175, 131, 80, 24, 76, 24;
+		118, 22, 24, 52, 80, 142, 178, 160, 122, 132, 175, 175, 131, 80, 24, 76, 24, 182, 182, 118, 118, 178, 181,
+		141, 131, 76, 25, 25, 76;
 	setarray $@RootLeg$, "24,176 38,184 54,182 66,177 78,172", "78,172 86,160 84,147 80,136 74,126",
 		"74,126 62,118 48,116 36,119 26,124", "120,123 113,136 118,149 113,162 119,174",
 		"119,174 132,183 148,180 162,183 177,174", "177,174 186,161 179,149 185,137 172,126",
@@ -65,26 +76,31 @@ OnInit:
 		"24,178 80,178", "80,178 80,125", "80,125 24,125", "120,180 182,178", "182,178 180,140 135,141",
 		"135,141 134,114 180,118", "24,22 81,24", "81,24 80,52 51,52", "51,52 50,82 24,80", "20,142 28,162 46,178",
 		"46,178 66,172 84,160", "84,160 74,136 54,122", "120,132 112,152 124,175", "124,175 150,184 176,175",
-		"176,175 188,153 180,131", "18,80 24,52 32,24", "32,24 48,48 60,76", "60,76 74,52 84,24";
+		"176,175 188,153 180,131", "18,80 24,52 32,24", "32,24 48,48 60,76", "60,76 74,52 84,24",
+		"30,182 70,182", "70,182 50,161 50,139 70,118", "70,118 30,118", "122,178 167,181", "167,181 184,141",
+		"184,141 141,131", "18,76 20,48 31,25", "31,25 51,20 72,25", "72,25 83,48 85,76";
 	setarray $@RootNookX, 52, 58, 18, 146, 144, 154, 56, 58, 14, 52, 22, 52, 159, 133, 162, 20, 84, 110, 18, 88, 18,
-		150, 150, 108, 42, 90, 58;
+		150, 150, 108, 42, 90, 58, 14, 86, 95, 150, 112, 187, 51, 51, 62;
 	setarray $@RootNookY, 156, 140, 150, 158, 124, 141, 42, 62, 48, 154, 152, 105, 161, 89, 89, 53, 77, 20, 180,
-		126, 114, 153, 118, 188, 86, 58, 13;
+		126, 114, 153, 118, 188, 86, 58, 13, 150, 150, 184, 156, 143, 109, 64, 7, 90;
 	$@RootJars = 12;
 	setarray $@RootJarX, 38, 49, 61, 65, 24, 52, 67, 38, 78, 90, 18, 14, 109, 162, 152, 124, 112, 162, 128, 180,
 		120, 150, 109, 182, 84, 56, 86, 78, 73, 65, 61, 54, 20, 17, 56, 72, 42, 90, 16, 15, 70, 58, 58, 90, 58, 47,
 		46, 77, 144, 190, 127, 168, 154, 112, 190, 130, 170, 177, 126, 137, 83, 77, 16, 70, 115, 90, 42, 16, 60, 53,
 		72, 60, 64, 17, 34, 11, 31, 56, 41, 32, 41, 65, 9, 51, 124, 185, 145, 184, 130, 109, 112, 175, 135, 160,
-		140, 168, 13, 60, 82, 73, 28, 65, 49, 42, 54, 88, 83, 28;
+		140, 168, 13, 60, 82, 73, 28, 65, 49, 42, 54, 88, 83, 28, 24, 82, 61, 49, 11, 33, 86, 61, 87, 59, 19, 31, 144,
+		154, 111, 188, 160, 188, 178, 108, 134, 164, 180, 133, 13, 76, 28, 52, 90, 82, 60, 24, 80, 50, 45, 11;
 	setarray $@RootJarY, 122, 186, 133, 144, 152, 167, 169, 177, 117, 160, 135, 173, 172, 123, 169, 163, 154, 175,
 		125, 123, 112, 121, 124, 180, 16, 32, 58, 87, 57, 12, 78, 48, 48, 32, 66, 34, 129, 134, 170, 155, 187, 158,
 		121, 169, 181, 102, 150, 160, 148, 170, 94, 94, 143, 172, 126, 188, 110, 158, 132, 114, 52, 42, 72, 49, 16,
 		32, 44, 14, 23, 82, 14, 60, 155, 129, 137, 155, 153, 184, 186, 115, 146, 113, 142, 134, 166, 170, 150, 182,
-		154, 132, 192, 122, 133, 187, 186, 151, 87, 9, 44, 18, 15, 53, 73, 27, 85, 15, 59, 80;
-	setarray $@RootRingX, 150, 150, 150, 52;
-	setarray $@RootRingY, 60, 50, 60, 32;
-	setarray $@RootLandX, 150, 150, 150;
-	setarray $@RootLandY, 19, 15, 19;
+		154, 132, 192, 122, 133, 187, 186, 151, 87, 9, 44, 18, 15, 53, 73, 27, 85, 15, 59, 80, 107, 191, 137, 190,
+		158, 170, 106, 113, 143, 161, 191, 131, 120, 161, 171, 130, 192, 105, 154, 142, 181, 134, 178, 142, 84, 47,
+		48, 27, 64, 21, 94, 19, 84, 57, 6, 62;
+	setarray $@RootRingX, 150, 150, 150, 150, 52;
+	setarray $@RootRingY, 60, 50, 60, 60, 32;
+	setarray $@RootLandX, 150, 150, 150, 150;
+	setarray $@RootLandY, 19, 15, 19, 19;
 	setarray $@RootOther, 52, 70;
 	setarray $@RootTop, 69, 55;	// where a run lets you out, in Selvage
 	// The Windfalls, from 60770: how likely each is.
@@ -314,20 +330,19 @@ function	script	F_RootFloor	{
 	callfunc "F_RootClear";
 	'Step = 0;
 	'Floor = getarg(0);
-	.@g = ('Floor - 1) / 10 % 3;
+	.@g = ('Floor - 1) / 10 % $@RootGrounds;
 	'WayLevel = min($@RootCap, 200 + 'Floor / 2);
 	'WayTier = max(26, ('WayLevel - 98) / 4);
 	.@past = max(0, 'Floor - 2 * ($@RootCap - 200));
 	'WayHp = 4 * .@past;
 	'WayAtk = 2 * .@past;
-	'Rules = 1 << .@g | ('Floor > 30) << (.@g + 1) % 3;
-	if ('Floor > 60)
-		'Rules = 7;
+	'Rules = 1 << .@g | ('Floor > 30) << (.@g + 1) % $@RootGrounds | ('Floor > 60) << (.@g + 2) % $@RootGrounds |
+		('Floor > 100) << (.@g + 3) % $@RootGrounds;
 	'Fed = 0;
 	'Theirs = 0;
 	'At = 0;
 	if ('Floor % 25 == 0)
-		.@g = 3;
+		.@g = $@RootGrounds;
 	'Ground = .@g;
 	'Map$ = $@RootMap$[.@g];
 	'Tip$ = instance_npcname("The Root#tip" + .@g);
@@ -368,7 +383,7 @@ function	script	F_RootArrive	{
 	} else {
 		'Step = 3;
 		callfunc "F_RootBoss";
-		instance_announce 0, .@what$ + " " + ('Ground == 3 ? "The gardener" : getmonsterinfo('BossId, MOB_NAME)) +
+		instance_announce 0, .@what$ + " " + ('Ground == $@RootGrounds ? "The gardener" : getmonsterinfo('BossId, MOB_NAME)) +
 			" is in the way.", bc_map, 0xFF9966;
 	}
 	return;
@@ -378,7 +393,7 @@ function	script	F_RootArrive	{
 function	script	F_RootClear	{
 	killmonster instance_mapname('Map$), "All";
 	disablenpc 'Tip$;
-	if ('Ground == 3) {
+	if ('Ground == $@RootGrounds) {
 		disablenpc instance_npcname("Another Root#other");
 	} else {
 		for (.@k = 0; .@k < 12; .@k++)
@@ -394,6 +409,8 @@ function	script	F_RootClear	{
 	'KnockAt = 0;
 	'WashAt = 0;
 	'WashOn = 0;
+	'StuckAt = 0;
+	'StuckOn = 0;
 	return;
 }
 
@@ -476,7 +493,7 @@ function	script	F_RootPack	{
 	.@map$ = instance_mapname('Map$);
 	.@n = getarg(0) * 'Mult / 10;
 	for (.@i = 0; .@i < .@n; .@i++) {
-		.@ground = 'Ground == 3 ? rand(3) : 'Ground;
+		.@ground = 'Ground == $@RootGrounds ? rand($@RootGrounds) : 'Ground;
 		areamonster .@map$, getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3), getarg(2) + getarg(3),
 			"--ja--", $@RootMob[$@RootKinds * .@ground + rand($@RootKinds)], 1;
 		callfunc "F_WayScale", 1;
@@ -485,11 +502,12 @@ function	script	F_RootPack	{
 	return;
 }
 
-// F_RootWake <monster>, <pay>: it attacks on sight, and gives that percent of its EXP and drops, or twice as many drops
-// on a floor with a Lucky Grub.
+// F_RootWake <monster>, <pay>: it attacks on sight, is no higher than the floor's level, and gives that percent of its
+// EXP and drops, or twice as many drops on a floor with a Lucky Grub.
 function	script	F_RootWake	{
 	getunitdata getarg(0), .@mob;
 	setunitdata getarg(0), UMOB_MODE, .@mob[UMOB_MODE] | MD_AGGRESSIVE;
+	setunitdata getarg(0), UMOB_LEVEL, cap_value(.@mob[UMOB_LEVEL], 1, 'WayLevel);
 	setunitdata getarg(0), UMOB_EXPRATE, getarg(1);
 	setunitdata getarg(0), UMOB_DROPRATE, getarg(1) * ('Grub == 'Floor ? 2 : 1);
 	return;
@@ -508,6 +526,8 @@ function	script	F_RootStill	{
 	}
 	if ('Rules & 4)
 		'WashAt = 'Tick + 20;
+	if ('Rules & 8)
+		'StuckAt = 'Tick + 12;
 	callfunc "F_RootShow";
 	return;
 }
@@ -527,7 +547,7 @@ function	script	F_RootShow	{
 	}
 	donpcevent 'Tip$ + "::OnShow";
 	viewpointmap .@map$, 1, 'TipX, 'TipY, 1, 0xFFE070;
-	if ('Ground == 3) {
+	if ('Ground == $@RootGrounds) {
 		'TheirSign$ = 'Step == 4 ? "" : "Fed " + min('Theirs, 'Need) + " of " + 'Need;
 		donpcevent instance_npcname("Another Root#other") + "::OnShow";
 		viewpointmap .@map$, 1, $@RootOther[0], $@RootOther[1], 2, 0xFF6644;
@@ -555,7 +575,7 @@ function	script	F_RootFeed	{
 		return;
 	.@worth = killedgid == getinstancevar('Champ, .@id) ? 5 : 1;
 	.@need = getinstancevar('Need, .@id);
-	if (getinstancevar('Ground, .@id) == 3) {
+	if (getinstancevar('Ground, .@id) == $@RootGrounds) {
 		if (distance(.@x, .@y, $@RootOther[0], $@RootOther[1]) <= $@RootNear) {
 			setinstancevar 'Theirs, getinstancevar('Theirs, .@id) + .@worth, .@id;
 			showscript "That fed the other one!", getcharid(3);
@@ -580,6 +600,8 @@ function	script	F_RootTurn	{
 	'Step = 1;
 	'WashAt = 0;
 	'WashOn = 0;
+	'StuckAt = 0;
+	'StuckOn = 0;
 	.@k = 3 * 'Cave + ('Back ? 2 - 'At : 'At);
 	explode(.@leg$, $@RootLeg$[.@k], " ");
 	.@n = getarraysize(.@leg$);
@@ -662,7 +684,7 @@ function	script	F_RootBoss	{
 	'Need = $@RootGrab * 'Mult / 10;
 	'Held = 0;
 	.@map$ = instance_mapname('Map$);
-	if ('Ground == 3) {
+	if ('Ground == $@RootGrounds) {
 		'BossId = 31856;
 		.@y = 58;
 		enablenpc instance_npcname("Another Root#other");
@@ -684,6 +706,8 @@ function	script	F_RootBoss	{
 	callfunc "F_RootCompany", 6;
 	if ('Rules & 4)
 		'WashAt = 'Tick + 30;
+	if ('Rules & 8)
+		'StuckAt = 'Tick + 20;
 	callfunc "F_RootShow";
 	return;
 }
@@ -691,7 +715,7 @@ function	script	F_RootBoss	{
 // F_RootCompany <count>: what comes up around a boss. In the garden half of it does beside the pale root, where the
 // gardener snips it unless somebody draws it away.
 function	script	F_RootCompany	{
-	if ('Ground != 3) {
+	if ('Ground != $@RootGrounds) {
 		callfunc "F_RootPack", getarg(0), 'TipX, 'TipY + 5, 11, true;
 		return;
 	}
@@ -718,7 +742,7 @@ function	script	F_RootFight	{
 		if (mobcount(instance_mapname('Map$), "all") - 1 < 4 * 'Mult / 10)
 			callfunc "F_RootCompany", 5;
 	}
-	if ('Ground == 3 && 'Tick >= 'NextSnip && !'Held) {
+	if ('Ground == $@RootGrounds && 'Tick >= 'NextSnip && !'Held) {
 		'NextSnip = 'Tick + 10;
 		callfunc "F_RootSnip";
 	}
@@ -749,6 +773,7 @@ function	script	F_RootSnip	{
 	for (.@i = 0; .@i < .@n; .@i++) {
 		if (.@gids[.@i] == 'Boss || !callfunc("F_Alive", .@gids[.@i]))
 			continue;
+		sc_end SC_STOPPED, .@gids[.@i];	// a stopped one would only die later
 		unitkill .@gids[.@i];
 		unittalk 'Boss, "The Other End : " + .@say$[rand(getarraysize(.@say$))], bc_area;
 		'Theirs += 2 * 'Mult / 10;
@@ -862,6 +887,36 @@ function	script	F_RootWash	{
 	return;
 }
 
+// F_RootStuck: under the Standstill: the second a player is standing in sticks, 2.5 seconds after the mark. Everything
+// there stops for $@RootStuck seconds, but for a boss, and what hits it in the meantime lands all at once. A player who's
+// still there stops for less.
+function	script	F_RootStuck	{
+	.@npc$ = instance_npcname("#stuck" + 'Ground);
+	.@map$ = instance_mapname('Map$);
+	if (!'StuckOn) {
+		.@n = getmapunits(BL_PC, .@map$, .@aids);
+		if (!.@n)
+			return;
+		getmapxy .@m$, 'StuckX, 'StuckY, BL_PC, .@aids[rand(.@n)];
+		movenpc .@npc$, 'StuckX, 'StuckY;
+		specialeffect EF_HASTEUP, AREA, .@npc$;
+		'StuckOn = 1;
+		'StuckAt = 'Tick + 5;
+		return;
+	}
+	'StuckOn = 0;
+	'StuckAt = 'Tick + 25;
+	specialeffect EF_STONECURSE, AREA, .@npc$;
+	callfunc "F_StopAround", .@map$, 'StuckX, 'StuckY, $@RootStuckNear, 1000 * $@RootStuck;
+	if ('Boss)
+		sc_end SC_STOPPED, 'Boss;	// Ironclaw isn't immune by himself
+	.@n = getareaunits(BL_PC, .@map$, 'StuckX - $@RootStuckNear, 'StuckY - $@RootStuckNear, 'StuckX + $@RootStuckNear,
+		'StuckY + $@RootStuckNear, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		callfunc "F_StopPlayer", .@aids[.@i], 1000 * $@RootStuckSelf, "This second is stuck, and you're in it!";
+	return;
+}
+
 // F_RootSweep <monster>: it lands near the tip.
 function	script	F_RootSweep	{
 	.@map$ = instance_mapname('Map$);
@@ -929,6 +984,8 @@ OnTimer500:
 		callfunc "F_RootGrow";
 	else if ('WashAt && 'Tick >= 'WashAt && ('Step == 2 || 'Step == 3))
 		callfunc "F_RootWash";
+	if ('StuckAt && 'Tick >= 'StuckAt && ('Step == 2 || 'Step == 3))
+		callfunc "F_RootStuck";
 	if ('Tick % 2)
 		end;
 	if ('Step == 2)
@@ -956,7 +1013,7 @@ OnDown:
 		end;
 	.@old$ = instance_mapname('Map$);
 	callfunc "F_RootClear";
-	'Ground = ('Floor - 1) / 10 % 3;
+	'Ground = ('Floor - 1) / 10 % $@RootGrounds;
 	'Map$ = $@RootMap$['Ground];
 	'TipX = $@RootLandX['Ground];
 	'TipY = $@RootLandY['Ground];
@@ -1112,7 +1169,7 @@ OnInstanceInit:
 	end;
 }
 
-// What only shows: the root's arches, and where the ceiling bursts.
+// What only shows: the root's arches, where the ceiling bursts and where a second sticks.
 -	script	RootArch	-1,{
 	end;
 
@@ -1196,9 +1253,15 @@ OnInstanceInit:
 	setarray .@id, 60001, 60002, 60003, 60004, 60005, 60186, 60728, 60776, callfunc("F_SideGear", 0, true);
 	setarray .@amount, .@finds * 'WayTier, .@finds, .@finds, .@finds, .@finds, .@finds, .@stones, 1 + .@depth, 1;
 	.@hat = 'Floor >= 10 && !(#RootFirst & 1);
+	.@candles = 'Floor >= 100 && !(#RootFirst & 2);
 	if (.@hat) {
 		.@id[9] = 60777;
 		.@amount[9] = 1;
+	}
+	if (.@candles) {
+		.@k = getarraysize(.@id);
+		.@id[.@k] = 60811;
+		.@amount[.@k] = 1;
 	}
 	if (!checkweight2(.@id, .@amount)) {
 		mes "You're carrying too much. Make some room first.";
@@ -1217,6 +1280,11 @@ OnInstanceInit:
 		#RootFirst |= 1;
 		getitem 60777, 1;
 		mes "^0000FFTen floors down:^000000 a lantern to wear. It still works.";
+	}
+	if (.@candles) {
+		#RootFirst |= 2;
+		getitem 60811, 1;
+		mes "^0000FFA hundred floors down:^000000 candles, already lit. There's a note: \"So you can see the table.\"";
 	}
 	if ('Floor >= 75 && !achievementexists(290012))
 		achievementcomplete 290012;	// the title Still Going
@@ -1466,7 +1534,7 @@ S_Down:
 	}
 	.@from = .@n ? .@below[.@pick] : 0;
 	.@id = callfunc("F_DeepOpen", "root_wood", "The World Root", "Dagny");
-	.@g = max(0, .@from - 1) / 10 % 3;
+	.@g = max(0, .@from - 1) / 10 % $@RootGrounds;
 	setinstancevar 'Start, .@from + 1, .@id;
 	setinstancevar 'Ground, .@g, .@id;
 	setinstancevar 'Map$, $@RootMap$[.@g], .@id;
@@ -1536,6 +1604,7 @@ a6_camp,69,57,4	script	The Root#a6	31857,{
 root_wood,150,60,4	duplicate(RootTip)	The Root#tip0	31857
 root_wood,144,58,4	duplicate(RootChest)	Chest#root0	4_TREASURE_BOX
 root_wood,150,60,0	duplicate(RootWash)	#wash0	HIDDEN_NPC
+root_wood,150,60,0	duplicate(RootWash)	#stuck0	HIDDEN_NPC
 root_wood,150,60,4	duplicate(RootArch)	#arch0_0	31858
 root_wood,150,60,4	duplicate(RootArch)	#arch0_1	31858
 root_wood,150,60,4	duplicate(RootArch)	#arch0_2	31858
@@ -1571,6 +1640,7 @@ root_wood	mapflag	nobranch
 root_sand,150,50,4	duplicate(RootTip)	The Root#tip1	31857
 root_sand,144,48,4	duplicate(RootChest)	Chest#root1	4_TREASURE_BOX
 root_sand,150,50,0	duplicate(RootWash)	#wash1	HIDDEN_NPC
+root_sand,150,50,0	duplicate(RootWash)	#stuck1	HIDDEN_NPC
 root_sand,150,50,4	duplicate(RootArch)	#arch1_0	31858
 root_sand,150,50,4	duplicate(RootArch)	#arch1_1	31858
 root_sand,150,50,4	duplicate(RootArch)	#arch1_2	31858
@@ -1606,6 +1676,7 @@ root_sand	mapflag	nobranch
 root_sea,150,60,4	duplicate(RootTip)	The Root#tip2	31857
 root_sea,144,58,4	duplicate(RootChest)	Chest#root2	4_TREASURE_BOX
 root_sea,150,60,0	duplicate(RootWash)	#wash2	HIDDEN_NPC
+root_sea,150,60,0	duplicate(RootWash)	#stuck2	HIDDEN_NPC
 root_sea,150,60,4	duplicate(RootArch)	#arch2_0	31858
 root_sea,150,60,4	duplicate(RootArch)	#arch2_1	31858
 root_sea,150,60,4	duplicate(RootArch)	#arch2_2	31858
@@ -1638,10 +1709,47 @@ root_sea	mapflag	nomemo
 root_sea	mapflag	nosave	SavePoint
 root_sea	mapflag	nobranch
 
-root_end,52,32,4	duplicate(RootTip)	The Root#tip3	31857
-root_end,46,36,4	duplicate(RootChest)	Chest#root3	4_TREASURE_BOX
+root_still,150,60,4	duplicate(RootTip)	The Root#tip3	31857
+root_still,144,58,4	duplicate(RootChest)	Chest#root3	4_TREASURE_BOX
+root_still,150,60,0	duplicate(RootWash)	#wash3	HIDDEN_NPC
+root_still,150,60,0	duplicate(RootWash)	#stuck3	HIDDEN_NPC
+root_still,150,60,4	duplicate(RootArch)	#arch3_0	31858
+root_still,150,60,4	duplicate(RootArch)	#arch3_1	31858
+root_still,150,60,4	duplicate(RootArch)	#arch3_2	31858
+root_still,150,60,4	duplicate(RootArch)	#arch3_3	31858
+root_still,150,60,4	duplicate(RootArch)	#arch3_4	31858
+root_still,150,60,4	duplicate(RootArch)	#arch3_5	31858
+root_still,150,60,4	duplicate(RootArch)	#arch3_6	31858
+root_still,150,60,4	duplicate(RootArch)	#arch3_7	31858
+root_still,150,60,4	duplicate(RootArch)	#arch3_8	31858
+root_still,150,60,4	duplicate(RootArch)	#arch3_9	31858
+root_still,150,60,4	duplicate(RootArch)	#arch3_10	31858
+root_still,150,60,4	duplicate(RootArch)	#arch3_11	31858
+root_still,150,60,4	duplicate(RootWindfall)	Windfall#w3_0	31860
+root_still,150,60,4	duplicate(RootWindfall)	Windfall#w3_1	31860
+root_still,150,60,4	duplicate(RootWindfall)	Windfall#w3_2	31860
+root_still,150,60,4	duplicate(RootJar)	Jar#jar3_0	POT_DOFLE
+root_still,150,60,4	duplicate(RootJar)	Jar#jar3_1	POT_DOFLE
+root_still,150,60,4	duplicate(RootJar)	Jar#jar3_2	POT_DOFLE
+root_still,150,60,4	duplicate(RootJar)	Jar#jar3_3	POT_DOFLE
+root_still,150,60,4	duplicate(RootJar)	Jar#jar3_4	POT_DOFLE
+root_still,150,60,4	duplicate(RootJar)	Jar#jar3_5	POT_DOFLE
+root_still,150,60,4	duplicate(RootJar)	Jar#jar3_6	POT_DOFLE
+root_still,150,22,4	duplicate(RootLanding)	The Root#land3	31857
+root_still,146,21,4	duplicate(RootBasket)	Basket#land3	4_WOODBOX
+root_still,154,21,4	duplicate(RootLetter)	String#land3	4_EP18_PAPERS
+root_still,157,19,4	duplicate(RootHung)	Your Lantern#hung3	4_NFWISP
+root_still	mapflag	noteleport
+root_still	mapflag	noreturn
+root_still	mapflag	nomemo
+root_still	mapflag	nosave	SavePoint
+root_still	mapflag	nobranch
+
+root_end,52,32,4	duplicate(RootTip)	The Root#tip4	31857
+root_end,46,36,4	duplicate(RootChest)	Chest#root4	4_TREASURE_BOX
 root_end,52,70,4	duplicate(RootOther)	Another Root#other	31859
-root_end,52,32,0	duplicate(RootWash)	#wash3	HIDDEN_NPC
+root_end,52,32,0	duplicate(RootWash)	#wash4	HIDDEN_NPC
+root_end,52,32,0	duplicate(RootWash)	#stuck4	HIDDEN_NPC
 root_end	mapflag	noteleport
 root_end	mapflag	noreturn
 root_end	mapflag	nomemo

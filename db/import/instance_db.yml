@@ -361,6 +361,7 @@ Body:
     AdditionalMaps:
       root_sand: true
       root_sea: true
+      root_still: true
       root_end: true
   - Id: 144
     # The Backwater's (npc/custom/backwater.txt, #308): a player's own quay in Tarry

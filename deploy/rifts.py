@@ -43,7 +43,8 @@ CAMP_CELL = (62, 66)
 NPC_DOORS = {'dic_dun02': ((101, 142), (102, 148, 1, 1)), 'dic_dun03': ((101, 142), (101, 148, 1, 1)),
              'gl_cas01_': ((200, 26), (200, 20, 1, 1)), 'ein_dun03': ((268, 279), (268, 283, 1, 1)),
              'gw_fild02': ((119, 384), (122, 391, 1, 1)),    # the official warp lands in a stream
-             'sp_rudus4': ((370, 156), (380, 156, 2, 2)), 'nif_dun01': ((145, 85), (145, 82, 1, 1))}
+             'sp_rudus4': ((370, 156), (380, 156, 2, 2)), 'nif_dun01': ((145, 85), (145, 82, 1, 1)),
+             'amicitia1': ((242, 244), (248, 244, 2, 2))}
 WARP = re.compile(r'^([\w@-]+),(\d+),(\d+),\d+\twarp2?\t[^\t]+\t(\d+),(\d+),([\w@-]+),(\d+),(\d+)')
 SPAWN_MAP = re.compile(r'^([\w@-]+)(,.*)$')
 # The rift's menu cuts off entries longer than this ("<name>, level <n>, MVP"), so these long official names are

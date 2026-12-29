@@ -15,13 +15,13 @@ dungeon of Acts 1 to 5, from Greenwood Road (a1_fild01) to the Hall of the Slain
 a1_ember03), the Glassfall (a2_glass01, a2_glass02 and a2_sealed), the Tidefall (a3_tide01, a3_tide02 and a3_shrine),
 Soulfall (a4_soul01 to a4_crypt02), Skyfall (a5_isles, a5_coil, a5_rime, a5_vault01 and a5_vault02), the Forge's Heart
 (a5_works, a5_beds and a5_heart), the Unmade (a6_roots, a6_vale1, a6_vale2, a6_ground, a6_draft and a6_gnawed), the
-World Root (root_wood, root_sand, root_sea and root_end), the Standstill (a6_sea, a6_tarry, a6_splash, a6_back and
-a6_last), the Proving Hall (a6_prove), the Long Game (ws_board) and the acts' instances (a1_deep to a5_deep) are maps of
-our own, built from official tiles and models. Their textures and changed models are in the hubs, market, manor, fields,
-act1dun, act2 to act5dun, ember, glass, tide, soul, sky, forge, unmade, root, still and deep folders of texture/ and
-model/. All but the manor take only their music, unless they have a track, and their sky, unless SKIES gives them
-another, from the map they're listed as a copy of. The minimaps of the official 1@gl_prq, 1@spa2 and 1@thts to 8@thts,
-which the client has none for, are drawn from their grounds' textures.
+World Root (root_wood, root_sand, root_sea, root_still and root_end), the Standstill (a6_sea, a6_tarry, a6_splash,
+a6_back and a6_last), the Proving Hall (a6_prove), the Long Game (ws_board) and the acts' instances (a1_deep to a5_deep)
+are maps of our own, built from official tiles and models. Their textures and changed models are in the hubs, market,
+manor, fields, act1dun, act2 to act5dun, ember, glass, tide, soul, sky, forge, unmade, root, still and deep folders of
+texture/ and model/. All but the manor take only their music, unless they have a track, and their sky, unless SKIES
+gives them another, from the map they're listed as a copy of. The minimaps of the official 1@gl_prq, 1@spa2 and 1@thts
+to 8@thts, which the client has none for, are drawn from their grounds' textures.
 """
 import struct
 import zlib
@@ -78,7 +78,7 @@ RIFTS = {
         """.split(),
     8: """gw_fild01 gl_cas01_ gw_fild02 ein_dun03 ba_pw03
         """.split(),
-    9: """oz_dun02 sp_rudus4 nif_dun01
+    9: """oz_dun02 sp_rudus4 nif_dun01 amicitia1
         """.split(),
 }
 # Each band's rift: the act whose camp guide opens it, and the band's name.
@@ -89,7 +89,7 @@ RIFT_TITLES = {"ba_maison": "Varmundt's Mansion Garden", "ba_bath": "Varmundt's 
                "gw_fild01": "Gray Wolf Forest 1", "gw_fild02": "Gray Wolf Forest 2", "gl_cas01_": "Glast Heim Abyss",
                "ein_dun03": "Einbech Mine F3", "ba_pw03": "Magic Power Plant",
                "oz_dun02": "Oz Labyrinth F2", "sp_rudus4": "Rudus, Experiment Waste Disposal F4",
-               "nif_dun01": "Niflheim Dungeon F1"}
+               "nif_dun01": "Niflheim Dungeon F1", "amicitia1": "Amicitia General Lab"}
 # Rift maps that keep their pre-renewal monsters and warps (deploy/rifts.py): renewal leaves them without spawns, or, for
 # ra_fild10 and ra_fild11, fills them with monsters far too strong for Act 1's rift.
 CLASSIC = ['cmd_fild05', 'ein_fild01', 'ein_fild10', 'gef_fild12', 'gef_fild13', 'gef_fild14', 'hu_fild03', 'hu_fild07',
@@ -447,8 +447,8 @@ CLONES += [
     ("a1_man3r", "prt_in", "Gloamhaven Manor: The Ruined Chapel", "113"),
 ]
 
-# The Unmade's Memory Rift, last for the same reason.
-CLONES += rift_clones(9)
+# The Unmade's Memory Rift, last for the same reason. Its fourth map came later (#308), so it's at the end of CLONES.
+CLONES += rift_clones(9)[:3]
 
 # The World Root (npc/custom/world_root.txt, #276): its three grounds, and the garden at the Other End of the hole. The
 # music stands in for tracks of their own. Last for the same reason.
@@ -474,6 +474,12 @@ CLONES += [
 
 # The Limbo band's Waystone maps and its guardian's board, last for the same reason.
 CLONES += [(name, source, shown, None) for name, source, shown, _ in [*LIMBO, BOARD]]
+
+# The Unmade's Memory Rift's fourth map, last for the same reason.
+CLONES += rift_clones(9)[3:]
+
+# The World Root's fourth ground (#308), last for the same reason.
+CLONES += [("root_still", "jor_root1", "The World Root: Under the Standstill", 156)]
 
 # Our own maps in open sky whose original has none, or one that doesn't suit them: the official map each takes its sky
 # from.

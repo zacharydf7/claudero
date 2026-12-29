@@ -150,7 +150,8 @@ OnInit:
 		63993, 63994, 63995, 63996, 63997, 63998, 63999, 300001, 300002, 300003, 300004, 300005, 300006, 300007,
 		300076, 300077, 300101, 300104, 300105, 300106, 300107, 300114, 300115, 300116, 300117, 300118, 300119, 300120,
 		300121, 300122, 300123, 300124, 300125, 300213, 300214, 300215, 300216, 300217, 300218, 300219, 300220, 300221,
-		300222, 300223, 300240, 300241, 300242, 300243, 300249, 300250, 300251, 300252, 300253, 300281;
+		300222, 300223, 300240, 300241, 300242, 300243, 300249, 300250, 300251, 300252, 300253, 300254, 300255, 300256,
+		300257, 300281;
 	setarray $@HuntName$,
 		"Poring Card",
 		"Fabre Card",
@@ -2151,6 +2152,10 @@ OnInit:
 		"Plagarion Card",
 		"Deadre Card",
 		"Venedi Card",
+		"Amitera Card",
+		"Litus Card",
+		"Fillia Card",
+		"Vanilaqus Card",
 		"R001-Bestia Card";
 	setarray $@Hunt_4001$,
 		"Card",
@@ -9334,6 +9339,18 @@ OnInit:
 	setarray $@Hunt_300253$,
 		"Card",
 		"Venedi, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F4 (the Unmade, power 8211).";
+	setarray $@Hunt_300254$,
+		"Card",
+		"Amitera, 0.1%, in Memory Rift: Amicitia General Lab (the Unmade, power 10718).";
+	setarray $@Hunt_300255$,
+		"Card",
+		"Litus, 0.1%, in Memory Rift: Amicitia General Lab (the Unmade, power 10718).";
+	setarray $@Hunt_300256$,
+		"Card",
+		"Fillia, 0.1%, in Memory Rift: Amicitia General Lab (the Unmade, power 10718).";
+	setarray $@Hunt_300257$,
+		"Card",
+		"Vanilaqus, 0.1%, in Memory Rift: Amicitia General Lab (the Unmade, power 10718).";
 	setarray $@Hunt_300281$,
 		"Card",
 		"R001-Bestia, 1%, in Memory Rift: Rudus, Experiment Waste Disposal F4 (the Unmade, power 8211).";

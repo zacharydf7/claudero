@@ -1973,4 +1973,6 @@ ws_splash.rsw#bgm\\12.mp3#
 ws_back.rsw#bgm\\19.mp3#
 ws_last.rsw#bgm\\60.mp3#
 ws_board.rsw#bgm\\15.mp3#
+a6_rift1_03.rsw#bgm\\124.mp3#
+root_still.rsw#bgm\\156.mp3#
 // --- End of custom maps ---

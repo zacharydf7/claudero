@@ -17,7 +17,7 @@ export const ROOT_STYLE = `
 `;
 
 /** A floor's height in the drawing, the drawing's width, and each ground's color. */
-const FLOOR = 12, WIDTH = 240, TINTS = ["#5d8f3f", "#c99a45", "#3f8fb0"];
+const FLOOR = 12, WIDTH = 240, TINTS = ["#5d8f3f", "#c99a45", "#3f8fb0", "#7d74c4"];
 /** Where the root is at a floor's end. */
 const at = (floor: number): [number, number] =>
   [96 + 30 * Math.sin(floor * 0.55) + 14 * Math.sin(floor * 1.35 + 1), 14 + floor * FLOOR];
@@ -35,8 +35,8 @@ function drawing(record: RootRecord, starts: number[], { grounds }: RootData) {
   const landings = Array.from({ length: Math.floor(reached / LANDING_FLOORS) }, (_, i) => (i + 1) * LANDING_FLOORS);
   return html`<svg viewBox="0 0 ${WIDTH} ${height}" role="img" aria-label="${`Your root, ${count(reached)} floors deep`}">
     ${Array.from({ length: Math.ceil(deepest / 10) }, (_, i) => html`<rect x="0" y="${14 + i * 10 * FLOOR}" width="${WIDTH}"
-      height="${Math.min(10 * FLOOR, height - 14 - i * 10 * FLOOR)}" fill="${TINTS[i % 3]}" opacity="0.16"/>
-      <text class="ground" x="6" y="${28 + i * 10 * FLOOR}">${grounds[i % 3]}</text>`)}
+      height="${Math.min(10 * FLOOR, height - 14 - i * 10 * FLOOR)}" fill="${TINTS[i % TINTS.length]}" opacity="0.16"/>
+      <text class="ground" x="6" y="${28 + i * 10 * FLOOR}">${grounds[i % grounds.length]}</text>`)}
     ${Array.from({ length: Math.floor(reached / 3) }, (_, i) => {
       const [rx, ry] = at(i * 3 + 2);
       const side = i % 2 ? 1 : -1;

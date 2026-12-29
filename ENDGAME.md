@@ -37,7 +37,7 @@ character did. Phase 1 began tying them together.
 | Existing system | What it already does | Endgame role |
 |---|---|---|
 | Act instances (instances.txt) | Five private instances, nine objectives, party scaling, a chest, daily bonus rolls, mini-map marks | The base of the instance framework: its objectives, chest and party scaling are reused, made general |
-| Memory Rifts (rifts.txt) | Copies of 317 official maps with their spawns and MVPs; weekly rotation | A ready pool of map layouts and MVPs for Waystones and the Sanctum, and the daily Hot Zone |
+| Memory Rifts (rifts.txt) | Copies of 318 official maps with their spawns and MVPs; weekly rotation | A ready pool of map layouts and MVPs for Waystones and the Sanctum, and the daily Hot Zone |
 | Act maps | About 60 custom maps already in the client patch, each with its own uniques, cards and rare monster | Waystone maps whose own uniques come with them, which gives target farming from the start |
 | Map Stars (stars.txt) and the Star Atlas | Account stars per map, drop bonuses, chests and keys, hunting streaks | The map device, and the start of the farming specialization tree (the Atlas tree) |
 | Power (#45, #69), area_power.txt, @power | Attack and defense power for each character, a recommended power for each area | Recommendations for Waystone tiers, bosses and depths, used for advice and never as gates |
@@ -468,15 +468,16 @@ fourth class who has finished Outward goes down with it from Selvage.
   once it's had enough it grows around the next bend, three to a floor. Where to fight is the question. Every fifth
   floor is a boss from the lands above that the fed root grabs, and every 25th is the Other End, a gardener whose own
   root grabs the players.
-- **Grounds.** Ten floors each, with one thing that happens there: a knock from below, jars, or a ceiling that washes
-  everything to the tip. From floor 31 on there are two at once, and from 61 all three. A later region adds its ground.
+- **Grounds.** Ten floors each, four in turn, with one thing that happens there: a knock from below, jars, a ceiling that
+  washes everything to the tip, or a second that sticks to a spot and stops what's in it. From floor 31 on there are two
+  at once, from 61 three, and from 101 all four. A later region adds its ground, as the Standstill did (#308).
 - **It tests strength, not speed.** No timer. A party shares three lanterns, each death puts one out, and the last one
   ends the run. That ends tanking forever without turning the mode into a race.
 - **Checkpoints.** A landing after every boss. Every second one is where the account can start from then on, and at the
   others a player can hang one of the run's lit lanterns to make it one, and go on with one fewer.
 - **Windfalls.** The Pomanders: six things that only work down there, three at most to a player.
 - **Rewards.** Every boss's chest has Deepwood Knots, which take a spare copy's place when a unique's rank goes up. The
-  first time at floors 10, 25, 50 and 75 pays a costume, two Honors and a title.
+  first time at floors 10, 25, 50, 75 and 100 pays a costume, two Honors, a title and another costume.
 - **Strength.** Floor 1 is level 200 and every two floors add one, on the Waystones' curve and at their EXP. After floor
   100, where the curve ends, HP and attack go on.
 - **Records.** Each character's deepest floor by party size, in the site's Journal once its quest is done.
@@ -519,7 +520,7 @@ level 215 or higher. Drillmaster Goll lets them in from Selvage.
 
 ### How much variety this gives
 
-There are about 60 act maps and 317 rift maps, ten objectives so far, a dozen modifier families, catalyst and Lure
+There are about 60 act maps and 318 rift maps, ten objectives so far, a dozen modifier families, catalyst and Lure
 steering, seven bands and thirty-five tiers. That's thousands of different runs from one framework, and no new map file or
 sprite. Variety comes from mixing parts, not from building each mode by hand.
 

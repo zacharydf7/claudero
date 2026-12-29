@@ -1844,6 +1844,10 @@ OnInit:
 	$@MapAttack_a6_rift1_02 = 8380;
 	$@MapDefense_a6_rift1_02 = 7552;
 	$@MapHit_a6_rift1_02 = 12645;
+	$@MapPower_a6_rift1_03 = 10718;
+	$@MapAttack_a6_rift1_03 = 10718;
+	$@MapDefense_a6_rift1_03 = 6090;
+	$@MapHit_a6_rift1_03 = 13527;
 	$@MapPower_a6_roots = 5890;
 	$@MapAttack_a6_roots = 5890;
 	$@MapDefense_a6_roots = 3868;
