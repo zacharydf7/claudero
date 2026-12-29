@@ -11,7 +11,9 @@
 //= - Favors (FAVORS.md) last for the run and work only inside it: OnPCRunCalcEvent gives the stat ones and F_LabKill
 //=   (a kill hook, killhook.txt) the ones that act on kills. A pick adds 2 points to a Favor, a Greater pick 3, up to
 //=   9; each Favor's value grows with its points. Characters keep their run in LabRun and their Favors in LabFav.
-//=   The Warden trades Threads for five more Favors and two more pacts, for the whole account (#LabUnlock).
+//=   The Warden trades Threads for five more Favors and two more pacts, for the whole account (#LabUnlock). The last
+//=   eight come from the gods, for a feat in the Proving Hall (proving_hall.txt), where Favors work too (F_FavIn). It
+//=   keeps its run in LabRun and LabFav as well, and its 'Floor counts trials.
 //= - Resolve (LabRes, in tenths): 100 at the start. A player loses 5 for each tenth of their Max HP they lose, and
 //=   healing doesn't give it back. At 0, or on death, they fall out of the run (F_LabFall), keeping what the floors'
 //=   bosses paid them. The run goes on while anyone is still in, and if the party's leader is out, anyone left picks
@@ -32,10 +34,15 @@ OnInit:
 	// The Favors, by number (LabFav): their names, and their families for the altar's text.
 	setarray .FavName$, "Firebrand", "Pyre", "Cinder Skin", "Keen Eye", "Lethal Edge", "Bloodied", "Pack Call",
 		"Spirit Ward", "Frenzy", "Feast", "Quickening", "Stoneskin", "Vigor", "Steadfast", "Second Wind", "Phoenix",
-		"Sharpened Instinct", "Pack Leader", "Rampage", "Thornhide";
+		"Sharpened Instinct", "Pack Leader", "Rampage", "Thornhide", "Word Gets Around", "Goat for Breakfast",
+		"The Anvil", "Both Cats", "Something for Something", "Bound", "Brisingamen", "One Hand";
 	setarray .FavFamily$, "Fire", "Fire", "Fire", "Crits", "Crits", "Crits", "Summons", "Summons", "Kill chains",
 		"Kill chains", "Kill chains", "Defense", "Defense", "Defense", "Defense", "Fire", "Crits", "Summons",
-		"Kill chains", "Defense";
+		"Kill chains", "Defense", "Odin", "Thor", "Thor", "Freyja", "Loki", "Tyr", "Freyja", "Tyr";
+	// The gods' Favors start here: #HallFav has a bit for each the account has earned, from this one on.
+	.Gods = 20;
+	// Those about Resolve do nothing in the Proving Hall, which has none.
+	setarray .Resolve, 13, 14, 15;
 	// The curses a bargain brings (LabCurse), and the pacts (S_Bargain).
 	setarray .CurseName$, "Brittle", "Fraying", "Exposed", "Dulled";
 	setarray .CurseText$, "Max HP -15%", "Resolve drains 50% faster", "Damage taken +15%",
@@ -53,7 +60,7 @@ OnInit:
 
 // The Favors' stat bonuses, inside the run only. F_LabFall recalculates when a player leaves it.
 OnPCRunCalcEvent:
-	if (!callfunc("F_LabIn"))
+	if (!callfunc("F_FavIn"))
 		end;
 	if (LabFav[0])
 		bonus3 bAutoSpell, "MG_FIREBOLT", 5, 50 * LabFav[0];
@@ -86,6 +93,15 @@ OnPCRunCalcEvent:
 		bonus bAspdRate, @charge9118 * LabFav[18] / 2;
 	if (LabFav[19])
 		bonus bShortWeaponDamageReturn, 5 * LabFav[19];
+	if (LabFav[23])
+		bonus bSpeedAddRate, 5 * LabFav[23];
+	.@more = 5 * LabFav[24] + 3 * LabFav[27] * @favhurt / 2;
+	if (.@more) {
+		bonus2 bAddRace, RC_All, .@more;
+		bonus2 bMagicAddRace, RC_All, .@more;
+	}
+	if (LabFav[24])
+		bonus2 bSubRace, RC_All, -3 * LabFav[24];
 	// The curses, each as many times as it was taken. Fraying is in F_LabResolve.
 	if (LabCurse[0])
 		bonus bMaxHPrate, -15 * LabCurse[0];
@@ -100,12 +116,24 @@ OnPCRunCalcEvent:
 // A death inside the run: the player is out of it at once, and sent back once they've hit the ground.
 OnPCDieEvent:
 	if (callfunc("F_LabIn")) {
+		if (callfunc("F_FavGoat"))
+			end;
 		LabOut = 1;
 		// Marked now: the boss may fall, or the player log out, before OnLabDied.
 		if (getinstancevar('State, LabRun) == 1)
 			setinstancevar 'Fell, 1, LabRun;
 		addtimer 2000, strnpcinfo(3) + "::OnLabDied";
 	}
+	end;
+
+// Goat for Breakfast (F_FavGoat)
+OnGoat:
+	if (Hp > 0 || !callfunc("F_FavIn"))
+		end;
+	recovery 0, getcharid(0);
+	percentheal -(100 - 10 * LabFav[21]), 0;
+	specialeffect2 EF_RESURRECTION;
+	dispbottom "Goat for Breakfast: Thor's goats get up every morning, and so do you.", 0xFFD700;
 	end;
 
 OnLabDied:
@@ -125,6 +153,44 @@ function	script	F_LabIn	{
 	return false;
 }
 
+// callfunc("F_FavIn"): true if the attached player is where Favors work: in their Labyrinth run, or in the Proving Hall.
+function	script	F_FavIn	{
+	if (callfunc("F_LabIn"))
+		return true;
+	return callfunc("F_HallIn");
+}
+
+// callfunc("F_FavGoat"): true if the attached player, who has just died where Favors work, will get up again: Goat for
+// Breakfast does it once a floor.
+function	script	F_FavGoat	{
+	.@floor = getinstancevar('Floor, LabRun);
+	if (!LabFav[21] || @favgoat == .@floor)
+		return false;
+	@favgoat = .@floor;
+	addtimer 1500, "Labyrinth::OnGoat";
+	return true;
+}
+
+// F_FavTick: each second, for the attached player where Favors work: One Hand goes by how many tenths of their HP are
+// missing.
+function	script	F_FavTick	{
+	.@hurt = LabFav[27] ? 10 - (Hp * 10 + MaxHp - 1) / MaxHp : 0;
+	if (.@hurt == @favhurt)
+		return;
+	@favhurt = .@hurt;
+	recalculatestat;
+	return;
+}
+
+// F_FavFight: a fight begins for the attached player: Both Cats.
+function	script	F_FavFight	{
+	if (!LabFav[23])
+		return;
+	for (.@i = 0; .@i < 2; .@i++)
+		callfunc "F_LabAlly", 1261, 10000 * LabFav[23];	// a Wild Rose
+	return;
+}
+
 // F_LabJoin <instance>: makes the run the attached player's, with full Resolve and no Favors, unless it already is.
 function	script	F_LabJoin	{
 	if (LabRun != getarg(0) || LabStamp != getinstancevar('StartTick, getarg(0))) {
@@ -139,6 +205,7 @@ function	script	F_LabJoin	{
 		LabDealAt = 0;
 		LabGold = 0;
 		LabPhoenix = 0;
+		@favgoat = @favhurt = 0;
 		deletearray LabFav;
 		deletearray LabCurse;
 	}
@@ -151,6 +218,7 @@ function	script	F_LabJoin	{
 function	script	F_LabResolve	{
 	if (!callfunc("F_LabIn"))
 		return;
+	callfunc "F_FavTick";
 	.@hp = Hp;
 	// A lower Max HP (Brittle) cuts HP to it, and that isn't a wound.
 	if (LabHp > MaxHp)
@@ -253,13 +321,27 @@ function	script	F_LabFavText	{
 	case 18: return "ASPD +" + callfunc("F_LabTenths", 5 * .@p) + "% for 15 seconds on each kill, stacking up to 10 "
 		+ "times.";
 	case 19: return "Reflects " + (5 * .@p) + "% of the melee damage you take.";
+	case 20: return "Each kill takes " + (5 * .@p) + "% of the Max HP of the monster nearest to it, within 5 cells ("
+		+ .@p + "% from a boss).";
+	case 21: return "Once a floor, or once a trial in the Proving Hall, you get back up with " + (10 * .@p) + "% of your "
+		+ "HP when you die.";
+	case 22: return "Every 5th kill calls down lightning, which takes " + (5 * .@p) + "% of the Max HP of every monster "
+		+ "within 4 cells (" + .@p + "% from a boss).";
+	case 23: return "Two cats fight beside you for the first " + (10 * .@p) + " seconds of every fight. Movement speed +"
+		+ (5 * .@p) + "%.";
+	case 24: return "You deal " + (5 * .@p) + "% more damage, and take " + (3 * .@p) + "% more.";
+	case 25: return "Kills have a " + (10 * .@p) + "% chance to stop every monster within 3 cells for 2 seconds. Hits on "
+		+ "them pile up, and all land at once when they go on.";
+	case 26: return "Every 10th kill pulls the monsters within " + (3 + .@p) + " cells to you. Bosses hold their ground.";
+	case 27: return "You deal " + callfunc("F_LabTenths", 15 * .@p) + "% more damage for each tenth of your HP that's "
+		+ "missing.";
 	}
 	return "";
 }
 
-// F_LabKill (kill hook, killhook.txt): the Favors that act on the attached killer's kills, inside their run.
+// F_LabKill (kill hook, killhook.txt): the Favors that act on the attached killer's kills, where Favors work.
 function	script	F_LabKill	{
-	if (!callfunc("F_LabIn"))
+	if (!callfunc("F_FavIn"))
 		return;
 	LabKills++;
 	if (LabFav[1] && getarg(1) && rand(100) < 10 * LabFav[1])
@@ -280,6 +362,27 @@ function	script	F_LabKill	{
 		LabRes = min(1000, LabRes + 5 * LabFav[14]);
 	if (LabFav[18])
 		callfunc "F_UniqueCharge", 9118, 10, 15, "Rampage";
+	if (!getarg(1))
+		return;
+	if (LabFav[25] && rand(100) < 10 * LabFav[25])
+		callfunc "F_StopAround", strcharinfo(3), getarg(1), getarg(2), 3, 2000;
+	if (LabFav[26] && LabKills % 10 == 0) {
+		getmapxy .@m$, .@x, .@y;
+		callfunc "F_UniquePull", .@x, .@y, 3 + LabFav[26], 50, .@x, .@y;
+	}
+	// What these two kill counts as a kill too, and can set them off again.
+	if (LabFav[22] && LabKills % 5 == 0) {
+		specialeffect2 EF_THUNDERSTORM;
+		callfunc "F_MobBlast", getarg(1), getarg(2), 4, 5 * LabFav[22], 3 * LabFav[22], LabFav[22], "The Anvil";
+	}
+	if (LabFav[20]) {
+		.@gid = callfunc("F_UniqueNearest", getarg(1), getarg(2), 5, 0, 0);
+		if (.@gid) {
+			getunitdata .@gid, .@near;
+			.@boss = (getmonsterinfo(.@near[UMOB_MOBID], MOB_MODE) & $@BossModes) == $@BossModes;
+			unitdamage .@gid, max(1, .@near[UMOB_MAXHP] / 100 * LabFav[20] * (.@boss ? 1 : 5));
+		}
+	}
 	return;
 }
 
@@ -356,10 +459,13 @@ function	script	F_LabFeature	{
 }
 
 // callfunc("F_LabPool", <array>): fills the array with the Favors the attached player can still be offered: under
-// the cap, and unlocked for the account if the Warden trades them. Returns how many.
+// the cap, and unlocked for the account if the Warden trades them or a god gives them. Returns how many.
 function	script	F_LabPool	{
 	.@n = 0;
 	.@bits = getvariableofnpc(.Unlocks, "Labyrinth");
+	.@gods = getvariableofnpc(.Gods, "Labyrinth");
+	if (callfunc("F_HallIn"))
+		copyarray .@not, getvariableofnpc(.Resolve, "Labyrinth"), getarraysize(getvariableofnpc(.Resolve, "Labyrinth"));
 	for (.@i = 0; .@i < getvariableofnpc(.Favors, "Labyrinth"); .@i++) {
 		if (LabFav[.@i] >= 9)
 			continue;
@@ -367,6 +473,10 @@ function	script	F_LabPool	{
 		for (.@b = 0; .@b < .@bits; .@b++)
 			if (getelementofarray(getvariableofnpc(.UnlockFavor, "Labyrinth"), .@b) == .@i)
 				.@locked = !(#LabUnlock & (1 << .@b));
+		if (.@i >= .@gods)
+			.@locked = !(#HallFav & 1 << .@i - .@gods);
+		else if (inarray(.@not, .@i) >= 0)
+			.@locked = true;
 		if (.@locked)
 			continue;
 		set getelementofarray(getarg(0), .@n), .@i;
@@ -375,21 +485,56 @@ function	script	F_LabPool	{
 	return .@n;
 }
 
-// F_LabOffers: draws three different Favors for the attached player at this place (LabOffer, each stored 1 more, so 0
-// means none), unless they already have this place's ('Serial, LabOfferAt).
+// F_LabOffers {<Favor>}: draws three different Favors for the attached player at this place (LabOffer, each stored 1
+// more, so 0 means none), unless they already have this place's ('Serial, LabOfferAt). The one given is among them if
+// they can be offered it.
 function	script	F_LabOffers	{
 	if (LabOfferAt == 'Serial)
 		return;
 	deletearray LabOffer;
 	.@n = callfunc("F_LabPool", .@pool);
 	for (.@k = 0; .@k < 3 && .@n; .@k++) {
-		.@r = rand(.@n);
+		.@r = .@k ? -1 : inarray(.@pool, getarg(0, -1));
+		if (.@r < 0)
+			.@r = rand(.@n);
 		LabOffer[.@k] = .@pool[.@r] + 1;
 		deletearray .@pool[.@r], 1;
 		.@n--;
 	}
 	LabOfferAt = 'Serial;
 	return;
+}
+
+// callfunc("F_LabAltar", <points>{, <Favor>}): offers the attached player three Favors to pick from (F_LabOffers), the
+// same each time they look until they pick, and adds the points to the one they take. Returns whether they took one.
+function	script	F_LabAltar	{
+	.@add = getarg(0);
+	callfunc "F_LabOffers", getarg(1, -1);
+	mes "Choose " + (.@add == 3 ? "a Greater Favor" : "a Favor") + " for the rest of the run:";
+	.@menu$ = "";
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (!LabOffer[.@k])
+			continue;
+		.@f = LabOffer[.@k] - 1;
+		.@name$ = getelementofarray(getvariableofnpc(.FavName$, "Labyrinth"), .@f);
+		mes "^0000FF" + .@name$ + "^000000 (" + getelementofarray(getvariableofnpc(.FavFamily$, "Labyrinth"), .@f)
+			+ (LabFav[.@f] ? ", stronger" : "") + "): " + callfunc("F_LabFavText", .@f, min(9, LabFav[.@f] + .@add));
+		.@menu$ += .@name$;
+		.@menu$ += ":";
+	}
+	next;
+	.@k = select(.@menu$ + "Not yet") - 1;
+	if (.@k >= 3 || !LabOffer[.@k])
+		return false;
+	if (LabClaim == 'Serial || LabOfferAt != 'Serial)
+		return false;
+	.@f = LabOffer[.@k] - 1;
+	LabClaim = 'Serial;
+	LabFav[.@f] = min(9, LabFav[.@f] + .@add);
+	recalculatestat;
+	mes "[" + strnpcinfo(1) + "]";
+	mes getelementofarray(getvariableofnpc(.FavName$, "Labyrinth"), .@f) + " is yours.";
+	return true;
 }
 
 // F_LabPack <count>, <champion>: spawns twice <count> of the floor's monsters around the current room (more for a
@@ -549,9 +694,9 @@ function	script	F_LabStars	{
 	return;
 }
 
-// callfunc("F_LabFamilies"): how many Favor families the attached player holds a Favor of.
+// callfunc("F_LabFamilies"): how many Favor families the attached player holds a Favor of. The gods' aren't one.
 function	script	F_LabFamilies	{
-	.@n = getvariableofnpc(.Favors, "Labyrinth");
+	.@n = getvariableofnpc(.Gods, "Labyrinth");
 	for (.@i = 0; .@i < .@n; .@i++) {
 		if (!LabFav[.@i])
 			continue;
@@ -664,6 +809,12 @@ OnTimer1000:
 // one player, more for a party).
 OnRoomStart:
 	sleep 1500;
+	.@n = getmapunits(BL_PC, instance_mapname('Map$), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		callfunc "F_FavFight";
+		detachrid;
+	}
 	switch ('Kind) {
 	case 1:
 		callfunc "F_LabPack", 12, false;
@@ -781,7 +932,7 @@ OnInstanceInit:
 	}
 	switch ('Feature) {
 	case 1:
-		callsub S_Altar;
+		callfunc "F_LabAltar", 'Kind == 2 ? 3 : 2;	// Greater after an Elite room
 		break;
 	case 2:
 		LabClaim = 'Serial;
@@ -818,37 +969,6 @@ OnInstanceInit:
 		break;
 	}
 	close;
-
-// S_Altar: three Favors to pick from, the same each time this player looks until they pick. After an Elite room,
-// each is Greater.
-S_Altar:
-	.@add = 'Kind == 2 ? 3 : 2;
-	callfunc "F_LabOffers";
-	mes "Choose " + (.@add == 3 ? "a Greater Favor" : "a Favor") + " for the rest of the run:";
-	.@menu$ = "";
-	for (.@k = 0; .@k < 3; .@k++) {
-		if (!LabOffer[.@k])
-			continue;
-		.@f = LabOffer[.@k] - 1;
-		.@name$ = getelementofarray(getvariableofnpc(.FavName$, "Labyrinth"), .@f);
-		mes "^0000FF" + .@name$ + "^000000 (" + getelementofarray(getvariableofnpc(.FavFamily$, "Labyrinth"), .@f)
-			+ (LabFav[.@f] ? ", stronger" : "") + "): " + callfunc("F_LabFavText", .@f, min(9, LabFav[.@f] + .@add));
-		.@menu$ += .@name$;
-		.@menu$ += ":";
-	}
-	next;
-	.@k = select(.@menu$ + "Not yet") - 1;
-	if (.@k >= 3 || !LabOffer[.@k])
-		return;
-	if (LabClaim == 'Serial || LabOfferAt != 'Serial)
-		return;
-	.@f = LabOffer[.@k] - 1;
-	LabClaim = 'Serial;
-	LabFav[.@f] = min(9, LabFav[.@f] + .@add);
-	recalculatestat;
-	mes "[" + strnpcinfo(1) + "]";
-	mes getelementofarray(getvariableofnpc(.FavName$, "Labyrinth"), .@f) + " is yours.";
-	return;
 
 // S_Shop: the merchant sells each player any of three Favors (a rank each, 20 Threads) and a draught of 30 Resolve
 // (10 Threads), each once (LabBought, bits 0 to 3).

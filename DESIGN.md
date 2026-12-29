@@ -1118,6 +1118,11 @@ to the next, so a new player always knows where to go and never has to look up a
 - Thanatos Tower (#308, thanatos_tower.txt) is a Memory Instance, in INSTANCES.md. A memory's number is its bit in 'Frags,
   'Holds and 'Broken, its floor's map less three, and its place in every list. Its hazard is one function (S_Sorrow,
   S_Despair) for its own floor and for the last room.
+- The Proving Hall (#308, proving_hall.txt) is in ENDGAME.md, section 7. 'W1 and 'WN are the player's damage a second
+  against one and against eight, S_Weight says what a trial with that many at once goes by, and 'Strength is the percent on
+  top. A trial is one function that S_Trial calls four times a second. It returns 1 when it's won and 2 when it's lost by its
+  own rule, and 'Slips keeps the feat. The run sits in LabRun and LabFav, as the Labyrinth's does, so F_FavIn finds it and
+  every Favor works in both.
 - The camps, every field and dungeon floor from Act 1 to the Standstill and Gloamhaven Manor are maps of our own, and
   so are the five act instances and the Waystone maps and Labyrinth floors that copy an area. The other act maps, the
   Memory Rifts and the other instances are clones of official maps with their own names, monsters and NPCs, so official

@@ -126,6 +126,8 @@ only once it reaches Ascendancy (see the [Ascendancy guide](/guide/ascendancy)).
   Selvage shows you the way down).
 - **Lantern's Company:** Damage taken from normal monsters -5%. Finish floor 50 of the World Root (Dagny in Selvage
   shows you the way down).
+- **Goll's Good Word:** Damage and magic damage against normal monsters +4%. Win ten trials in one run of the Proving
+  Hall (Goll in Selvage lets you in).
 
 Once you're signed in, the site's [Bonuses](/bonuses) page shows the full training, quest rewards and Honors your
 characters have, along with everything else that adds to them.

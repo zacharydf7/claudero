@@ -54,6 +54,9 @@ item on the board.
   and carry, a gardener at the other end, and knots that raise a unique's rank without a spare copy.
 - Homunculi that keep up after level 99 (#324): more damage to monsters, set by their owner's level, fixes for what the
   switch to renewal broke, a stronger Dieter, and a Homunculus S that can become another one for zeny.
+- The Proving Hall (#308): the Einherjar's practice hall, where one player is weighed and everything weighs what they weigh.
+  Eight kinds of trials, each heavier than the last, three candles to lose, and eight more Favors from the gods for whoever
+  shows them something. They turn up in the Labyrinth, too.
 - Waystone Tiers 31 to 35 (#308), on the Standstill's five maps with everything that happens there, where one monster of
   each three is Early and the others stop when it dies, and a guardian who plays chess.
 - Thanatos Tower, the Standstill's third instance (#308): the official map of his last day, seven floors for whoever wants to

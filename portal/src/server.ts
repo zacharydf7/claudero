@@ -15,6 +15,7 @@ import { loadBonuses } from "./bonuses.ts";
 import { loadBuildGuides } from "./buildGuides.ts";
 import { loadCrafting } from "./crafting.ts";
 import { loadGarden } from "./garden.ts";
+import { loadHall } from "./hall.ts";
 import { loadRoot } from "./root.ts";
 import { loadJournal } from "./journal.ts";
 import { loadLooks } from "./looks.ts";
@@ -60,6 +61,7 @@ const app = createApp({
   journal,
   garden,
   root: loadRoot(),
+  hall: loadHall(),
   acts: loadActs(),
   events: loadEvents(),
   obtainable,

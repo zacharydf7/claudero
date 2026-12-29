@@ -1,0 +1,1268 @@
+//===== The Proving Hall =====================================
+//= A training hall for one player (#308, ENDGAME.md's crucible), on a6_prove: the Einherjar's, whose battle was put off.
+//= Drillmaster Goll weighs whoever comes in, and every trial is then as heavy as they are, so gear decides nothing here.
+//= - The scales: the player's damage a second against one straw man ('W1) and against eight in a heap ('WN), 12 seconds
+//=   each. What the straw men do comes from the player's defense (F_Power).
+//= - A run is one trial after the other. Two doors open each time, onto two of the four floors, and walking onto a floor
+//=   shuts them and starts its trial. A trial won brings a Favor (labyrinth.txt) and makes the next 10% heavier
+//=   ('Strength, percent). A trial lost, by time or by dying, puts out one of three candles, and takes nothing back.
+//= - Ten trials are the course, which pays its chest (F_HallChest). After it the run goes on while a candle's lit.
+//= - Each trial belongs to a god, and has a feat. A feat makes the trial's Favor a Greater one, and the first one adds
+//=   that god's own Favor to what the account can be offered (#HallFav), here and in the Labyrinth.
+//= A run is kept in LabRun, LabStamp and LabFav, as the Labyrinth's is, so F_FavIn finds it and its Favors work.
+//= 'Part is what's going on: 0 nothing, 1 the scales, 2 two doors open, 3 a trial, 4 a Favor to take, 5 it's over.
+//= Roll Call (99012) opens the hall to a character, and its page on the site to the account. #HallBest is the account's
+//= heaviest trial won and HallBest the character's, both in 'Strength's percent, and #HallCourses counts courses.
+//============================================================
+
+a6_prove	mapflag	nosave	a6_camp,60,66
+a6_prove	mapflag	nomemo
+a6_prove	mapflag	noteleport
+a6_prove	mapflag	noreturn
+a6_prove	mapflag	nobranch
+a6_prove	mapflag	nopenalty
+
+// callfunc("F_HallIn"): true if the attached player is in their Proving Hall.
+function	script	F_HallIn	{
+	if (!LabRun)
+		return false;
+	if (strcharinfo(3) != instance_mapname("a6_prove", LabRun))
+		return false;
+	return LabStamp == getinstancevar('StartTick, LabRun);
+}
+
+// F_HallEnter: takes the attached player into the hall they have open, or a new one. A run in the Labyrinth would lose its
+// Favors, so it has to end first.
+function	script	F_HallEnter	{
+	if (LabRun) {
+		// Reading a variable of an instance that's gone would crash the server, so each check waits for the one before.
+		.@name$ = instance_live_info(ILI_NAME, LabRun);
+		if (.@name$ == "The Proving Hall" || .@name$ == "The Labyrinth") {
+			if (getinstancevar('StartTick, LabRun) == LabStamp) {
+				if (.@name$ == "The Proving Hall")
+					.@id = LabRun;
+				else if (!LabOut && getinstancevar('State, LabRun) == 1) {
+					mes "[Goll]";
+					mes "You've got a run going in the ^0000FFLabyrinth^000000. If you come in here, you lose its Favors. " +
+						"Finish it first, or let it close.";
+					close;
+				}
+			}
+		}
+	}
+	if (!.@id) {
+		.@id = instance_create("The Proving Hall", IM_NONE, getcharid(0));
+		if (.@id > 0) {
+			setinstancevar 'StartTick, gettimetick(2), .@id;
+			setinstancevar 'Aid, getcharid(3), .@id;
+			callfunc "F_LabJoin", .@id;
+		}
+	}
+	if (.@id <= 0 || instance_enter("The Proving Hall", -1, -1, getcharid(0), .@id) != IE_OK) {
+		mes "[Goll]";
+		mes "The door's stuck. Try again in a moment.";
+		close;
+	}
+	return;
+}
+
+// F_HallQuest: Roll Call, for the Goll the attached player is talking to.
+function	script	F_HallQuest	{
+	if (checkquest(99012) != 1)
+		return;
+	if (!HallQuest) {
+		mes "[Goll]";
+		mes "I still haven't got a mark by your name. ^0000FFStand on the scales, and win one trial.^000000";
+		next;
+		return;
+	}
+	mes "[Goll]";
+	mes "One. ^777777She makes a mark. It's the only mark on the page.^000000 That's more than the others have done this " +
+		"century.";
+	next;
+	callfunc "F_SideDone", 99012, "#UnmadeLegacy", 16777216, 250, "Roll Call";
+	callfunc "F_SkySidePay", 60782;
+	HallQuest = 0;
+	questinfo_refresh;
+	mes "[Goll]";
+	mes "^0000FFTen trials are a course.^000000 There's a chest at the end of it. After that you can go on for as long as " +
+		"you've got a candle. I'll write down how far you get.";
+	mes "The gods come and watch now, too. There's never anything else on. ^0000FFShow them something and they'll remember " +
+		"you.^000000";
+	next;
+	return;
+}
+
+// F_HallHow: how the hall works.
+function	script	F_HallHow	{
+	mes "[Goll]";
+	mes "First the ^0000FFscales^000000. Hit one straw man for 12 seconds, then eight of them for 12 seconds. Give it all " +
+		"you've got. Everything in here will weigh what you weighed.";
+	mes "If you hold back, I'll notice in the first trial, and I'll write in what you showed me there.";
+	next;
+	mes "[Goll]";
+	mes "Then two doors open. ^0000FFWalk through one^000000, and its trial starts when you're on the floor. The board by " +
+		"the door says what it is.";
+	mes "Win it, and you take a ^0000FFFavor^000000, which lasts until you leave class. And the next trial is 10% heavier.";
+	next;
+	mes "[Goll]";
+	mes "You've got ^0000FFthree candles^000000. Run out of time, or die, and one goes out. You keep what you won.";
+	mes "Each trial has a ^0000FFfeat^000000, too. Manage it, and your Favor is a Greater one. The first time, the god " +
+		"who's watching puts in one of their own, for good: from then on it can turn up here and in the ^0000FFLabyrinth" +
+		"^000000.";
+	next;
+	mes "[Goll]";
+	mes "You can ask me to make it lighter or heavier before we start. ^0000FFWhat goes on your record is how heavy a trial " +
+		"you've won.^000000 100% is your own weight.";
+	mes "And pick up your ^0000FFstraw^000000. I trade for it.";
+	next;
+	return;
+}
+
+// F_HallShop: what Goll gives for straw.
+function	script	F_HallShop	{
+	copyarray .@item, getvariableofnpc(.ShopItem, "ProvingHall"), getarraysize(getvariableofnpc(.ShopItem, "ProvingHall"));
+	copyarray .@cost, getvariableofnpc(.ShopCost, "ProvingHall"), getarraysize(.@item);
+	.@n = getarraysize(.@item);
+	while (true) {
+		.@have = callfunc("F_Have", 60810);
+		mes "[Goll]";
+		mes "Somebody has to put them back together. You've got ^0000FF" + .@have + "^000000 straw.";
+		next;
+		.@menu$ = "";
+		for (.@i = 0; .@i < .@n; .@i++)
+			.@menu$ += getitemname(.@item[.@i]) + " - " + .@cost[.@i] + ":";
+		.@i = select(.@menu$ + "That's all") - 1;
+		if (.@i >= .@n)
+			return;
+		mes "[Goll]";
+		mes "<ITEM>" + getitemname(.@item[.@i]) + "<INFO>" + .@item[.@i] + "</INFO></ITEM> for " + .@cost[.@i] + ".";
+		if (.@have < .@cost[.@i]) {
+			mes "You haven't got enough straw.";
+			next;
+			continue;
+		}
+		next;
+		if (select("Trade:Never mind") == 2)
+			continue;
+		if (!checkweight(.@item[.@i], 1)) {
+			mes "[Goll]";
+			mes "And where would you put it? Make some room.";
+			close;
+		}
+		if (callfunc("F_Have", 60810) < .@cost[.@i])
+			close;
+		F_Take(60810, .@cost[.@i]);
+		getitem .@item[.@i], 1;
+		logmes "Proving Hall trade: " + .@cost[.@i] + " straw for " + getitemname(.@item[.@i]);
+	}
+}
+
+// What runs outside the instance: a death in the hall. The player gets up at its middle, unless Goat for Breakfast has them
+// on their feet before that.
+-	script	HallLoad	-1,{
+	end;
+
+OnPCDieEvent:
+	if (!callfunc("F_HallIn"))
+		end;
+	if (callfunc("F_FavGoat")) {
+		setinstancevar 'Goat, 1, LabRun;	// until they're up
+		end;
+	}
+	setinstancevar 'Dead, gettimetick(0), LabRun;
+	addtimer 2500, strnpcinfo(3) + "::OnWake";
+	end;
+
+OnWake:
+	if (Hp <= 0 && callfunc("F_HallIn")) {
+		recovery 0, getcharid(0);
+		warp strcharinfo(3), 64, 58;
+	}
+	end;
+}
+
+//===== In Selvage ===========================================
+a6_camp,57,66,6	script	Drillmaster Goll#a6	4_F_VALKYRIE2,{
+	if (checkquest(99012) == -1) {
+		mes "[Goll]";
+		if (!callfunc("F_FourthClass", eaclass()) || BaseLevel < 215) {
+			mes "Class hasn't started. The bell hasn't rung. ^777777She looks you over.^000000 And you're not on this page " +
+				"of the list.";
+			mes "^777777(Come back as a fourth class of level 215.)^000000";
+			close;
+		}
+		mes "Name. ^777777She doesn't look up from the list.^000000 Never mind, I'll find it. There are nine thousand on " +
+			"here, and eight thousand nine hundred and ninety-nine of them are late.";
+		next;
+		mes "[Goll]";
+		mes "This is the Einherjar's practice hall. They were all called to the last battle, and then it was put off, when " +
+			"the clock stopped. ^0000FFNobody told me what to do with the hall.^000000 So I kept it ready.";
+		next;
+		mes "[Goll]";
+		mes "I've drilled the straw men every morning since. They've had all the lessons. They're very good now.";
+		next;
+		mes "[Goll]";
+		mes "I don't care what you're wearing. ^0000FFI weigh you first, and then everything in there weighs what you " +
+			"do.^000000 What's left after that is you.";
+		mes "Go in, stand on the scales, and ^0000FFwin one trial^000000. Then I'll put a mark by your name.";
+		next;
+		if (select("I'm here for class:Not today") == 2)
+			close;
+		setquest 99012;
+		questinfo_refresh;
+	} else
+		callfunc "F_HallQuest";
+	while (true) {
+		mes "[Goll]";
+		mes "Class is whenever you're here.";
+		if (#HallBest)
+			mes "The heaviest trial you've won was ^0000FF" + #HallBest + "%^000000 of your own weight.";
+		next;
+		switch (select("Go in:How it works:Trade straw:Not now")) {
+		case 1:
+			callfunc "F_HallEnter";
+			end;
+		case 2:
+			callfunc "F_HallHow";
+			break;
+		case 3:
+			callfunc "F_HallShop";
+			break;
+		default:
+			close;
+		}
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW,
+		"checkquest(99012) == -1 && BaseLevel >= 215 && callfunc(\"F_FourthClass\", eaclass())";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99012) == 1 && HallQuest";
+	end;
+}
+
+//===== The hall =============================================
+a6_prove,1,1,0	script	ProvingHall	-1,{
+	end;
+
+OnInit:
+	// The trials: their floor (0 the ring in the north, 1 the yard in the south, 2 the lane in the east, 3 the cross in the
+	// west), the god who watches, the seconds they may take and how many of those each trial won takes away. .Built is how
+	// many seconds of the player's weight a trial takes at the least, where that's all it is: The Crowd's is for hitting all
+	// thirty at once. Only those can come first.
+	setarray .Name$, "The Crowd", "The Straw Boss", "The March", "Against the Stream", "Four Corners", "Hold the Flag",
+		"Water Carrying", "One After Another";
+	setarray .Floor, 0, 0, 2, 2, 3, 3, 1, 1;
+	setarray .God$, "Odin", "Thor", "Thor", "Freyja", "Loki", "Tyr", "Freyja", "Tyr";
+	setarray .Limit, 60, 80, 90, 75, 90, 90, 80, 90;
+	setarray .Faster, 0, 0, 0, 0, 0, 0, 3, 4;
+	setarray .Built, 8, 35, 0, 18, 16, 0, 0, 0;
+	setarray .Rule$,
+		"Thirty of them, all at once. Knock them all down.",
+		"There's only one, and it's big. Every 10 seconds it lands on the quarter of the ring you're in, which is marked first.",
+		"They walk to the door at your end, and they don't stop for you. If three get there, it's over.",
+		"They run at you in rows, and each row has a gap in it. Get through, and knock down the drummer at the far end.",
+		"One at the end of each arm. When the first goes down, you've got 30 seconds for the others, or they all get up.",
+		"They come down all four arms for the flag in the middle. If five get to it, it's over.",
+		"Six buckets, one at a time. Walk up to the well to fill one, to the trough to empty it. A hit on the way spills it.",
+		"Five posts. They light up in an order. Hit them in that order: three of them, then four, then five.";
+	setarray .Feat$, "all down in 30 seconds", "it never lands on you", "nobody gets to the door", "no row hits you",
+		"the last goes down within 20 seconds of the first", "nobody gets to the flag", "you never spill", "no mistakes";
+	setarray .Where$, "north, in the ring", "south, in the yard", "east, on the lane", "west, on the cross";
+	// Where each way in can be shut: a wall of 8 cells.
+	setarray .DoorX, 60, 60, 82, 46;
+	setarray .DoorY, 81, 44, 60, 60;
+	.RingX = 64;
+	.RingY = 105;
+	.FlagX = 24;
+	.FlagY = 64;
+	setarray .ArmX, 24, 42, 24, 6;
+	setarray .ArmY, 80, 64, 46, 64;
+	.WellX = 52;
+	.WellY = 13;
+	.TroughX = 76;
+	.TroughY = 31;
+	setarray .PostX, 50, 64, 80, 70, 58;
+	setarray .PostY, 32, 35, 24, 8, 18;
+	// The Straw Boss's marks, for the east quarter
+	setarray .MarkX, 5, 9, 9, 13, 13, 13;
+	setarray .MarkY, 0, -5, 5, -8, 0, 8;
+	setarray .Count$, "One", "Two", "Three", "Four", "Five";
+	.Man = 31912;
+	.Big = 31913;
+	.Walker = 31914;
+	.Target = 31915;
+	.Weigh = 12000;
+	.Course = 10;
+	setarray .ShopItem, 61768, 60782, 60005, 60008, 60007;
+	setarray .ShopCost, 300, 8, 15, 20, 20;
+	end;
+
+OnInstanceInit:
+	'Map$ = instance_mapname("a6_prove");
+	'Me$ = instance_npcname("ProvingHall");
+	callsub S_Reset;
+	end;
+
+OnInstanceDestroy:
+	for (.@d = 0; .@d < 4; .@d++)
+		callsub S_Open, .@d;
+	end;
+
+// S_Say "<text>"{, <color>}
+S_Say:
+	mapannounce 'Map$, getarg(0), bc_map, getarg(1, 0xFFE070);
+	return;
+
+// S_Shut <door>, S_Open <door>: 'Shut has a bit for each door that's shut.
+S_Shut:
+	if ('Shut & 1 << getarg(0))
+		return;
+	'Shut |= 1 << getarg(0);
+	setwall 'Map$, .DoorX[getarg(0)], .DoorY[getarg(0)], 8, getarg(0) > 1 ? DIR_NORTH : DIR_EAST, false,
+		"hall" + getarg(0) + "_" + instance_id();
+	for (.@i = 0; .@i < 3; .@i++)
+		enablenpc instance_npcname("Fence#ph" + getarg(0) + .@i);
+	disablenpc instance_npcname("Board#ph" + getarg(0));
+	return;
+
+S_Open:
+	if (!('Shut & 1 << getarg(0)))
+		return;
+	'Shut &= ~(1 << getarg(0));
+	delwall "hall" + getarg(0) + "_" + instance_id();
+	for (.@i = 0; .@i < 3; .@i++)
+		disablenpc instance_npcname("Fence#ph" + getarg(0) + .@i);
+	return;
+
+// S_Reset: a run starts over, and the hall is as it was. There's no player yet when the instance opens.
+S_Reset:
+	stopnpctimer;
+	callsub S_Clean;
+	for (.@d = 0; .@d < 4; .@d++)
+		callsub S_Shut, .@d;
+	'Part = 'Won = 'Did = 'Chest = 0;
+	'Candles = 3;
+	for (.@i = 0; .@i < 3; .@i++)
+		enablenpc instance_npcname("Candle#ph" + .@i);
+	disablenpc instance_npcname("Altar of Favors#ph");
+	disablenpc instance_npcname("Course Chest#ph");
+	if (playerattached()) {
+		deletearray LabFav;
+		recalculatestat;
+	}
+	return;
+
+//----- The scales -----
+// OnScales: the attached player has told Goll how heavy it should be (@hallstart), and steps on the scales.
+OnScales:
+	if ('Part && 'Part != 5)
+		end;
+	callsub S_Reset;
+	'Strength = @hallstart;
+	'Mine = 'Lv = min(BaseLevel, 250);
+	'Part = 1;
+	callsub S_Heap, 1;
+	callsub S_Say, "One straw man. Hit it for 12 seconds, as hard as you can. The clock starts with your first hit.";
+	initnpctimer;
+	end;
+
+// S_Heap <count>: that many straw men who only stand there and count what hits them.
+S_Heap:
+	callsub S_Clean;
+	setarray .@x, 0, -1, 1, 0, 0, -1, 1, -1;
+	setarray .@y, 0, 0, 0, 1, -1, 1, 1, -1;
+	for (.@i = 0; .@i < getarg(0); .@i++) {
+		monster 'Map$, 64 + .@x[.@i], 66 + .@y[.@i], "--ja--", .Target, 1;
+		'Foe[.@i] = $@mobid[0];
+		callsub S_Raise, 'Foe[.@i], 1;
+		setunitdata 'Foe[.@i], UMOB_DUMMY, 'Lv;	// its level already, or its defenses would be reset
+	}
+	'From = 0;
+	'Since = gettimetick(0);
+	return;
+
+S_Scales:
+	for (.@i = 0; .@i < getarraysize('Foe); .@i++) {
+		getunitdata 'Foe[.@i], .@mob;
+		.@total += .@mob[UMOB_HITSTAKEN];
+	}
+	.@now = gettimetick(0);
+	if (!'From) {
+		if (.@total)
+			'From = .@now;
+		else if (.@now - 'Since > 60000) {
+			callsub S_Reset;
+			callsub S_Say, "Nobody's on the scales. Talk to Goll when you're ready.";
+		}
+		return;
+	}
+	.@past = .@now - 'From;
+	callsub S_Show, max(0, .Weigh - .@past) / 1000 + "", callfunc("F_InsertComma", .@total);
+	if (.@past < .Weigh)
+		return;
+	.@each = .@total * 1000 / .@past;
+	if (getarraysize('Foe) == 1) {
+		'W1 = .@each;
+		callsub S_Heap, 8;
+		callsub S_Say, "Now eight of them. Hit them all, if you can. 12 seconds.";
+		return;
+	}
+	'WN = .@each;
+	callsub S_Clean;
+	// Nobody weighs less than three tenths of what their gear says.
+	callfunc "F_Power", 1;
+	'W1 = max('W1 + 0, @power_dps * 3 / 10, 1);
+	'WN = max('WN + 0, 'W1 + 0);
+	// What hits them is as strong as an area their defense is made for.
+	'Lv = cap_value(@power_defense / 20, 150, 250);
+	'WayLevel = 'Lv;		// for the allies their Favors call (F_LabAlly)
+	'Tier = cap_value(((@power_attack + @power_defense) / 40 - 96) / 4, 1, min(35, #WayBest + 1));
+	callsub S_Say, "Goll : You weigh " + callfunc("F_InsertComma", 'W1) + " a second against one, and " +
+		callfunc("F_InsertComma", 'WN) + " against eight. So does everything in here now.";
+	callsub S_Doors;
+	return;
+
+// S_Weight <count>: the player's weight against that many at once.
+S_Weight:
+	return max('W1 + 0, 'WN * min(getarg(0) + 0, 8) / 8);
+
+// S_Raise <straw man>, <HP before 'Strength>: makes it as heavy as the trial. It has the defenses of a typical monster of
+// the player's level, and hits like one of 'Lv's. It gives nothing, but counts as a kill.
+S_Raise:
+	.@gid = getarg(0);
+	.@hp = max(1, getarg(1) * 'Strength / 100);
+	if (.@hp > 4000000000) {		// all the HP a monster can have
+		setunitdata .@gid, UMOB_DAMAGETAKEN, max(1, 400000000000 / .@hp);
+		.@hp = 4000000000;
+	}
+	// Their attacks grow half as fast as their weight.
+	callfunc "F_AllyPower", .@gid, 'Lv, .@hp, $@RefAtk['Lv] * (100 + 'Strength) / 200;
+	setunitdata .@gid, UMOB_HIT, $@RefHit['Lv];
+	setunitdata .@gid, UMOB_FLEE, $@TypicalFlee['Mine];
+	setunitdata .@gid, UMOB_DEF, $@TypicalDef['Mine];
+	setunitdata .@gid, UMOB_MDEF, $@TypicalMdef['Mine];
+	setunitdata .@gid, UMOB_EXPRATE, 0;
+	setunitdata .@gid, UMOB_DROPRATE, 0;
+	return;
+
+// S_Straw <kind>, <x>, <y>, <HP before 'Strength>: another straw man for the trial. Returns its number in 'Foe.
+S_Straw:
+	monster 'Map$, getarg(1), getarg(2), "--ja--", getarg(0), 1;
+	.@n = getarraysize('Foe);
+	'Foe[.@n] = $@mobid[0];
+	'At[.@n] = 0;
+	'Looks[.@n] = 3;
+	callsub S_Raise, 'Foe[.@n], getarg(3);
+	return .@n;
+
+// S_Left: how many of the trial's straw men are up.
+S_Left:
+	for (.@i = 0; .@i < getarraysize('Foe); .@i++)
+		.@left += callfunc("F_Alive", 'Foe[.@i]);
+	return .@left;
+
+// S_Clean: the straw men go. The ones that count what hits them can't be killed.
+S_Clean:
+	for (.@i = 0; .@i < getarraysize('Foe); .@i++)
+		removemonster 'Foe[.@i];
+	for (.@i = 'RowsOn * 8; .@i < getarraysize('Row); .@i++)
+		removemonster 'Row[.@i];
+	deletearray 'Row;
+	deletearray 'Foe;
+	deletearray 'At;
+	deletearray 'Looks;
+	return;
+
+// S_Show "<a>"{, "<b>"}: shows it over the attached player's head, once for each change.
+S_Show:
+	.@text$ = getarg(0) + (getarg(1, "") == "" ? "" : "  " + getarg(1));
+	if (.@text$ == 'Shown$)
+		return;
+	'Shown$ = .@text$;
+	showscript .@text$, getcharid(3);
+	return;
+
+//----- Between two trials -----
+// S_Doors: two doors open, onto two floors, for trials the run hasn't had yet if there are any.
+S_Doors:
+	'Part = 2;
+	for (.@k = 0; .@k < 2; .@k++) {
+		deletearray .@can;
+		for (.@again = 0; .@again < 2 && !getarraysize(.@can); .@again++) {
+			for (.@t = 0; .@t < getarraysize(.Name$); .@t++) {
+				if (!.@again && 'Did & 1 << .@t)
+					continue;
+				if (.@k && .Floor[.@t] == .Floor['Door[0]])
+					continue;
+				if (!'Won && !.Built[.@t])
+					continue;
+				.@can[getarraysize(.@can)] = .@t + 1;	// an array doesn't grow for a 0
+			}
+		}
+		'Door[.@k] = .@can[rand(getarraysize(.@can))] - 1;
+	}
+	for (.@k = 0; .@k < 2; .@k++) {
+		.@d = .Floor['Door[.@k]];
+		callsub S_Open, .@d;
+		.@board$ = instance_npcname("Board#ph" + .@d);
+		enablenpc .@board$;
+		npctalk .Name$['Door[.@k]] + "!", .@board$;
+		viewpoint 1, .DoorX[.@d] + (.@d > 1 ? 0 : 4), .DoorY[.@d] + (.@d > 1 ? 4 : 0), .@k + 1, 0xFFE070;
+		.@text$ += (.@k ? ", or " : "") + .Name$['Door[.@k]] + " (" + .Where$[.@d] + ")";
+	}
+	callsub S_Say, "Trial " + ('Won + 1) + ", " + 'Strength + "% of your weight: " + .@text$ + ".";
+	return;
+
+// S_On <floor>, <x>, <y>: whether the cell is on that floor, past its door.
+S_On:
+	switch (getarg(0)) {
+	case 0: return getarg(2) >= 90;
+	case 1: return getarg(2) <= 36;
+	case 2: return getarg(1) >= 90;
+	}
+	return getarg(1) <= 40;
+
+// OnOver: the attached player starts class over.
+OnOver:
+	callsub S_Reset;
+	callsub S_Say, "Goll : From the top, then.";
+	end;
+
+// OnTaken: the attached player has taken their Favor.
+OnTaken:
+	if ('Part != 4)
+		end;
+	disablenpc instance_npcname("Altar of Favors#ph");
+	callsub S_Doors;
+	initnpctimer;
+	end;
+
+//----- A trial -----
+// Four times a second, while the player's here. They're attached all the way through.
+OnTimer250:
+	initnpctimer;
+	freeloop(1);
+	if (attachrid('Aid)) {
+		if (strcharinfo(3) == 'Map$) {
+			'Gone = 0;
+			switch ('Part) {
+			case 1:
+				callsub S_Scales;
+				break;
+			case 2:
+				getmapxy .@m$, .@x, .@y;
+				for (.@k = 0; .@k < 2; .@k++) {
+					if (callsub(S_On, .Floor['Door[.@k]], .@x, .@y)) {
+						callsub S_Begin, 'Door[.@k];
+						break;
+					}
+				}
+				break;
+			case 3:
+				callsub S_Trial;
+				break;
+			}
+			end;
+		}
+		detachrid;
+	}
+	// They're gone. A trial doesn't go on without them, and costs nothing, unless they died in it.
+	'Gone++;
+	if ('Gone < 40)
+		end;
+	if ('Part == 3) {
+		callsub S_Clean;
+		callsub S_Hide;
+		if ('Goat)
+			'Dead = 1;	// they went home before it got them up
+		if ('Dead)
+			callsub S_Candle;
+		'Part = 'Candles ? 4 : 5;
+		'Again = 'Candles > 0;	// Goll opens two doors for them when they're back
+	} else if ('Part == 1) {
+		callsub S_Clean;
+		'Part = 0;
+	}
+	if ('Part != 2)
+		stopnpctimer;
+	end;
+
+// OnAgain: the attached player is back after leaving in the middle of a trial.
+OnAgain:
+	if (!'Again)
+		end;
+	'Again = 0;
+	callsub S_Doors;
+	initnpctimer;
+	end;
+
+// S_Begin <trial>
+S_Begin:
+	'Trial = getarg(0);
+	for (.@k = 0; .@k < 2; .@k++) {
+		callsub S_Shut, .Floor['Door[.@k]];
+		viewpoint 2, 1, 1, .@k + 1, 0xFFE070;
+	}
+	'Part = 3;
+	'Floor++;	// for Favors that work once a floor
+	'From = gettimetick(0) + 1500;
+	'Limit = max(45, .Limit['Trial] - .Faster['Trial] * 'Won);
+	'Shown$ = "";
+	'Next = 'Sent = 'Slips = 'Fell = 'Dead = 'Goat = 'Marked = 'Water = 'Done = 'Showing = 0;
+	switch ('Trial) {
+	case 0:		// The Crowd
+		for (.@i = 0; .@i < 30; .@i++)
+			callsub S_Straw, .Man, .RingX + rand(-9, 9), .RingY + rand(-6, 10), callsub(S_Weight, 8);
+		break;
+	case 1:		// The Straw Boss
+		callsub S_Straw, .Big, .RingX, .RingY + 4, 'W1 * .Built['Trial];
+		'Next = 7000;
+		break;
+	case 3:		// Against the Stream
+		callsub S_Straw, .Target, 120, 64, 'W1 * .Built['Trial];
+		setunitname 'Foe[0], "Straw Drummer";
+		deletearray 'RowAt;
+		deletearray 'RowX;
+		'RowsOn = 'RowsFar = 'RowsHit = 0;
+		getmapxy .@m$, 'WasX, .@y;
+		break;
+	case 4:
+		callsub S_Corners;
+		break;
+	case 6:		// Water Carrying
+		for (.@i = 0; .@i < 8; .@i++)
+			callsub S_Guard;
+		'WasHp = Hp;
+		viewpoint 1, .WellX, .WellY, 3, 0x66CCFF;
+		viewpoint 1, .TroughX, .TroughY, 4, 0x99FF66;
+		break;
+	case 7:		// One After Another
+		for (.@i = 0; .@i < 5; .@i++) {
+			callsub S_Straw, .Target, .PostX[.@i], .PostY[.@i], 1;
+			setunitdata 'Foe[.@i], UMOB_DUMMY, 'Lv;
+			setunitname 'Foe[.@i], "Straw Man " + (.@i + 1);
+			movenpc instance_npcname("#phm" + .@i), .PostX[.@i], .PostY[.@i];
+		}
+		callsub S_Order;
+		break;
+	}
+	callsub S_Say, .Name$['Trial] + "! " + .Rule$['Trial];
+	callfunc "F_FavFight";
+	return;
+
+// S_Trial: a moment of it, for the attached player.
+S_Trial:
+	callfunc "F_FavTick";
+	.@ms = gettimetick(0) - 'From;
+	if (Hp > 0)
+		'Goat = 0;
+	if ('Dead) {
+		if (gettimetick(0) - 'Dead > 1500)	// once they've hit the ground
+			callsub S_Lost, "You're down.";
+		return;
+	}
+	if (.@ms < 0)
+		return;
+	getmapxy .@m$, .@px, .@py;
+	switch ('Trial) {
+	case 0: .@done = callsub(S_Crowd, .@ms); break;
+	case 1: .@done = callsub(S_Boss, .@ms, .@px, .@py); break;
+	case 2: .@done = callsub(S_March, .@ms); break;
+	case 3: .@done = callsub(S_Stream, .@ms, .@px, .@py); break;
+	case 4: .@done = callsub(S_Four, .@ms); break;
+	case 5: .@done = callsub(S_Flag, .@ms); break;
+	case 6: .@done = callsub(S_Carry, .@ms, .@px, .@py); break;
+	case 7: .@done = callsub(S_Posts, .@ms); break;
+	}
+	if (.@done == 1)
+		callsub S_Won, .@ms;
+	else if (.@done == 2)
+		callsub S_Lost, 'Trial == 2 ? "Three of them got to the door." : "They've got the flag.";
+	else if (.@ms >= 'Limit * 1000)
+		callsub S_Lost, "Time!";
+	return;
+
+// S_Clock <ms>, "<text>": how long is left, and how it's going.
+S_Clock:
+	.@left = max(0, 'Limit - getarg(0) / 1000);
+	callsub S_Show, .@left / 60 + ":" + (.@left % 60 < 10 ? "0" : "") + .@left % 60, getarg(1);
+	return;
+
+// Each of these gets the milliseconds so far and the player's cell, and returns 1 when the trial is won and 2 when it's
+// lost by its rule.
+S_Crowd:
+	.@left = callsub(S_Left);
+	callsub S_Clock, getarg(0), .@left + " left";
+	return !.@left;
+
+S_Boss:
+	if (!callfunc("F_Alive", 'Foe[0]))
+		return 1;
+	callsub S_Clock, getarg(0), "";
+	if (getarg(0) < 'Next)
+		return 0;
+	.@dx = getarg(1) - .RingX;
+	.@dy = getarg(2) - .RingY;
+	.@side = max(.@dx, -.@dx) > max(.@dy, -.@dy) ? (.@dx > 0 ? 1 : 3) : .@dy > 0 ? 0 : 2;	// north, east, south, west
+	if (!'Marked) {
+		'Marked = .@side + 1;
+		'Next += 3000;
+		for (.@i = 0; .@i < 6; .@i++) {
+			.@npc$ = instance_npcname("#phm" + .@i);
+			movenpc .@npc$, .RingX + callsub(S_Turn, .@side, .MarkX[.@i], .MarkY[.@i], 0),
+				.RingY + callsub(S_Turn, .@side, .MarkX[.@i], .MarkY[.@i], 1);
+			specialeffect EF_LOCKON, AREA, .@npc$;
+		}
+		unittalk 'Foe[0], "The Straw Boss : Timber.";
+		return 0;
+	}
+	.@at = 'Marked - 1;
+	'Marked = 0;
+	'Next += 7000;
+	unitwarp 'Foe[0], 'Map$, .RingX + callsub(S_Turn, .@at, 9, 0, 0), .RingY + callsub(S_Turn, .@at, 9, 0, 1);
+	for (.@i = 0; .@i < 6; .@i++)
+		specialeffect EF_HEAVENSDRIVE, AREA, instance_npcname("#phm" + .@i);
+	soundeffect "earth_quake.wav", 0;
+	if (.@side == .@at && Hp > 0) {
+		'Slips++;
+		callsub S_Hurt, 40, "The Straw Boss lands on you. (It always lands on the quarter that's marked.)";
+	}
+	return 0;
+
+// S_Turn <side>, <x>, <y>, <which>: the x (0) or y (1) of a cell in the east quarter, turned to that side.
+S_Turn:
+	switch (getarg(0)) {
+	case 0: return getarg(3) ? getarg(1) : getarg(2);
+	case 1: return getarg(3) ? getarg(2) : getarg(1);
+	case 2: return getarg(3) ? -getarg(1) : getarg(2);
+	}
+	return getarg(3) ? getarg(2) : -getarg(1);
+
+// S_Hurt <percent>, "<text>": an attack takes that much of the attached player's Max HP, and tells them why.
+S_Hurt:
+	specialeffect2 EF_BASH;
+	percentheal -F_Marked(getarg(0)), 0;
+	dispbottom getarg(1), 0xFFAA66;
+	return;
+
+S_March:
+	if ('Sent < 24 && getarg(0) >= 'Next) {
+		'Next += 4500;
+		for (.@i = 0; .@i < 3; .@i++)
+			callsub S_Straw, .Walker, 122, 58 + 'Sent * 5 % 4 + .@i * 4, callsub(S_Weight, 3) * 12 / 10;
+		'Sent += 3;
+	}
+	for (.@i = 0; .@i < getarraysize('Foe); .@i++) {
+		if (callsub(S_Walk, .@i, 89, -1, 1)) {
+			'Slips++;
+			callsub S_Say, 'Slips + " of them " + ('Slips == 1 ? "has" : "have") + " got to the door.", 0xFFB366;
+		}
+	}
+	if ('Slips >= 3)
+		return 2;
+	.@left = 24 - 'Sent + callsub(S_Left);
+	callsub S_Clock, getarg(0), .@left + " to come" + ('Slips ? ", " + 'Slips + " through" : "");
+	return !.@left;
+
+// S_Walk <number in 'Foe>, <x>, <y>, <near>: a walker goes on to the cell (y -1 for the row it's in). True once it's that
+// near, and then it's gone.
+S_Walk:
+	.@gid = 'Foe[getarg(0)];
+	if (!callfunc("F_Alive", .@gid))
+		return false;
+	getunitdata .@gid, .@mob;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	.@tx = getarg(1);
+	.@ty = getarg(2) < 0 ? .@y : getarg(2);
+	if (distance(.@x, .@y, .@tx, .@ty) <= getarg(3)) {
+		removemonster .@gid;
+		return true;
+	}
+	// It can only be sent 14 cells at a time, so it's told again every 2 seconds, and when a hit has stopped it. Being told
+	// starts its step over, and a step takes longer than one look, so it's never told twice within three.
+	.@same = 'At[getarg(0)] == .@x * 1000 + .@y;
+	'At[getarg(0)] = .@x * 1000 + .@y;
+	if (++'Looks[getarg(0)] >= (.@same ? 3 : 8)) {
+		'Looks[getarg(0)] = 0;
+		callfunc "F_WalkTo", .@gid, .@x + cap_value(.@tx - .@x, -14, 14), .@y + cap_value(.@ty - .@y, -14, 14);
+	}
+	return false;
+
+// A row of eight walkers leaves every 3.2 seconds, with a gap of three cells, and is 250 ms in each cell. Where it is
+// follows from the clock, so the walkers are only for show, and nothing can hurt them. The lane's northernmost cells are
+// between pillars, where they'd get stuck, so whoever stands there counts as one cell further south.
+S_Stream:
+	if (!callfunc("F_Alive", 'Foe[0]))
+		return 1;
+	if (getarg(0) >= 'Next) {
+		.@r = getarraysize('RowAt);
+		'RowAt[.@r] = max(1, getarg(0) + 0);	// an array doesn't grow for a 0
+		'RowGap[.@r] = rand(58, 66);
+		'Next += 3200;
+		.@n = 0;
+		for (.@y = 58; .@y < 69; .@y++) {
+			if (.@y >= 'RowGap[.@r] && .@y < 'RowGap[.@r] + 3)
+				continue;
+			monster 'Map$, 117, .@y, "--ja--", .Walker, 1;
+			'Row[.@r * 8 + .@n] = $@mobid[0];
+			.@n++;
+			setunitdata $@mobid[0], UMOB_DMGIMMUNE, 1;
+			setunitdata $@mobid[0], UMOB_SPEED, 250;
+			callfunc "F_WalkTo", $@mobid[0], 103, .@y;
+		}
+	}
+	for (.@r = 'RowsOn; .@r < getarraysize('RowAt); .@r++) {
+		.@age = getarg(0) - 'RowAt[.@r];
+		if (.@age >= 7000) {
+			for (.@n = 0; .@n < 8; .@n++)
+				removemonster 'Row[.@r * 8 + .@n];
+			'RowsOn = .@r + 1;
+			continue;
+		}
+		// They can only be sent 14 cells at a time. The second time they're still walking, which F_WalkTo would stop.
+		if (.@age >= 3400 && !('RowsFar & 1 << .@r)) {
+			'RowsFar |= 1 << .@r;
+			for (.@n = 0; .@n < 8; .@n++) {
+				getunitdata 'Row[.@r * 8 + .@n], .@mob;
+				unitwalk 'Row[.@r * 8 + .@n], .@mob[UMOB_Y] == 59 ? 92 : 89, .@mob[UMOB_Y];	// there's a pillar in 59
+			}
+		}
+		// It has gone past the player since the last time.
+		.@x = 117 - .@age / 250;
+		.@was = 'RowX[.@r] ? 'RowX[.@r] : 118;
+		'RowX[.@r] = .@x;
+		if (.@was <= 'WasX || .@x > getarg(1) || 'RowsHit & 1 << .@r)
+			continue;
+		.@py = min(getarg(2) + 0, 68);
+		if (.@py < 'RowGap[.@r] || .@py > 'RowGap[.@r] + 2) {
+			'RowsHit |= 1 << .@r;
+			'Slips++;
+			callsub S_Hurt, 25, "The row takes you along. (There's a gap of three cells in each.)";
+			pushpc DIR_WEST, 5;
+		}
+	}
+	'WasX = getarg(1);
+	callsub S_Clock, getarg(0), "";
+	return 0;
+
+// S_Corners: one at the end of each arm.
+S_Corners:
+	callsub S_Clean;
+	'Fell = 0;
+	for (.@i = 0; .@i < 4; .@i++)
+		callsub S_Straw, .Target, .ArmX[.@i], .ArmY[.@i], 'W1 * .Built['Trial] / 4;
+	return;
+
+S_Four:
+	.@left = callsub(S_Left);
+	if (.@left < 4 && !'Fell)
+		'Fell = getarg(0);
+	if (!.@left) {
+		'Slips = getarg(0) - 'Fell > 20000;
+		return 1;
+	}
+	.@all = 'Fell ? 30 - (getarg(0) - 'Fell) / 1000 : 30;
+	if (.@all <= 0) {
+		callsub S_Corners;
+		callsub S_Say, "Too slow. They're all up again.", 0xFFB366;
+		return 0;
+	}
+	callsub S_Clock, getarg(0), 4 - .@left + " of 4" + ('Fell ? ", " + .@all + " s" : "");
+	return 0;
+
+S_Flag:
+	if ('Sent < 32 && getarg(0) >= 'Next) {
+		'Next += 2800;
+		'Sent += 2;
+		.@a = rand(4);
+		callsub S_Straw, .Walker, .ArmX[.@a], .ArmY[.@a], callsub(S_Weight, 2) * 11 / 10;
+		.@a = (.@a + rand(1, 3)) % 4;
+		callsub S_Straw, .Walker, .ArmX[.@a], .ArmY[.@a], callsub(S_Weight, 2) * 11 / 10;
+	}
+	for (.@i = 0; .@i < getarraysize('Foe); .@i++) {
+		if (callsub(S_Walk, .@i, .FlagX, .FlagY, 1)) {
+			'Slips++;
+			specialeffect EF_HIT2, AREA, instance_npcname("Flag#ph");
+			callsub S_Say, 'Slips + " of them " + ('Slips == 1 ? "has" : "have") + " got to the flag.", 0xFFB366;
+		}
+	}
+	if ('Slips >= 5)
+		return 2;
+	.@left = 32 - 'Sent + callsub(S_Left);
+	callsub S_Clock, getarg(0), .@left + " to come" + ('Slips ? ", " + 'Slips + " through" : "");
+	return !.@left;
+
+// S_Guard: one more straw man in the yard, between the well and the trough.
+S_Guard:
+	do {
+		.@x = rand(56, 72);
+		.@y = rand(13, 30);
+	} while (!checkcell('Map$, .@x, .@y, cell_chkpass));
+	callsub S_Straw, .Man, .@x, .@y, 'W1 * 5 / 2;
+	return;
+
+S_Carry:
+	// Anything that takes a hundredth of their HP at once spills it.
+	if ('Water && 'WasHp - Hp > MaxHp / 100) {
+		'Water = 0;
+		'Slips++;
+		specialeffect2 EF_WATERBALL2;
+		dispbottom "You spill it. Back to the well.", 0xFFAA66;
+	}
+	'WasHp = Hp;
+	if (!'Water && distance(getarg(1), getarg(2), .WellX, .WellY) <= 3) {
+		'Water = 1;
+		specialeffect2 EF_WATERBALL2;
+		dispbottom "A full bucket. Take it to the trough.", 0x99DDFF;
+	} else if ('Water && distance(getarg(1), getarg(2), .TroughX, .TroughY) <= 3) {
+		'Water = 0;
+		'Done++;
+		specialeffect2 EF_HEAL;
+		if ('Done == 6)
+			return 1;
+		for (.@i = 0; .@i < 2; .@i++)
+			callsub S_Guard;
+	}
+	callsub S_Clock, getarg(0), 'Done + " of 6" + ('Water ? ", full" : "");
+	return 0;
+
+// S_Order: the posts' next order, one longer than the last, never the same one twice in a row. Its length is 3 + 'Done, not
+// the array's, which doesn't grow for a post 0 at the end.
+S_Order:
+	deletearray 'Order;
+	'Order[0] = rand(5);
+	for (.@i = 1; .@i < 3 + 'Done; .@i++)
+		'Order[.@i] = ('Order[.@i - 1] + rand(1, 4)) % 5;
+	'Showing = 1;
+	'Hit = 0;
+	'Last = -1;
+	return;
+
+S_Posts:
+	callsub S_Clock, getarg(0), "round " + ('Done + 1) + ", " + 'Hit + " of " + (3 + 'Done);
+	if ('Showing) {
+		if (getarg(0) < 'Next)
+			return 0;
+		.@k = 'Showing - 1;
+		if (.@k < 3 + 'Done) {
+			specialeffect EF_LOCKON, AREA, instance_npcname("#phm" + 'Order[.@k]);
+			unittalk 'Foe['Order[.@k]], .Count$[.@k] + "!";
+			'Showing++;
+			'Next = getarg(0) + 800;
+			return 0;
+		}
+		'Showing = 0;
+		callsub S_Say, "Now you.";
+		for (.@i = 0; .@i < 5; .@i++)
+			'At[.@i] = callsub(S_Taken, .@i);
+		return 0;
+	}
+	for (.@i = 0; .@i < 5; .@i++) {
+		.@taken = callsub(S_Taken, .@i);
+		if (.@taken == 'At[.@i])
+			continue;
+		'At[.@i] = .@taken;
+		if (.@i == 'Last)
+			continue;		// still being hit
+		if (.@i == 'Order['Hit]) {
+			'Last = .@i;
+			'Hit++;
+			specialeffect EF_COIN, AREA, instance_npcname("#phm" + .@i);
+			if ('Hit < 3 + 'Done)
+				continue;
+			'Done++;
+			if ('Done == 3)
+				return 1;
+			callsub S_Order;
+			'Next = getarg(0) + 1500;
+			callsub S_Say, "Good. One more, this time.";
+			return 0;
+		}
+		'Slips++;
+		'Showing = 1;
+		'Hit = 0;
+		'Last = -1;
+		'Next = getarg(0) + 1500;
+		callsub S_Say, "That's not the one. Watch again.", 0xFFB366;
+		return 0;
+	}
+	return 0;
+
+// S_Taken <post>: the damage they've done to it themselves. What their allies hit doesn't count.
+S_Taken:
+	getunitdata 'Foe[getarg(0)], .@mob;
+	return .@mob[UMOB_PLAYERHITS];
+
+//----- After it -----
+// S_Hide: what a trial put out goes.
+S_Hide:
+	for (.@i = 0; .@i < 6; .@i++)
+		movenpc instance_npcname("#phm" + .@i), 1, 1;
+	return;
+
+// S_Back: the attached player is back in the middle of the hall, and whole.
+S_Back:
+	callsub S_Clean;
+	callsub S_Hide;
+	viewpoint 2, 1, 1, 3, 0x66CCFF;
+	viewpoint 2, 1, 1, 4, 0x99FF66;
+	recovery 0, getcharid(0);
+	warp 'Map$, 64, 58;
+	return;
+
+S_Candle:
+	'Candles--;
+	disablenpc instance_npcname("Candle#ph" + 'Candles);
+	return;
+
+// S_Lost "<why>": a candle goes out.
+S_Lost:
+	callsub S_Candle;
+	callsub S_Back;
+	if ('Candles) {
+		callsub S_Say, getarg(0) + " A candle goes out. (" + 'Candles + " left)", 0xFFB366;
+		callsub S_Doors;
+		return;
+	}
+	stopnpctimer;
+	'Part = 5;
+	callsub S_Say, getarg(0) + " That was the last candle. Class is over. You won " + 'Won +
+		('Won == 1 ? " trial." : " trials."), 0xFFB366;
+	return;
+
+// S_Won <ms>
+S_Won:
+	.@t = 'Trial;
+	.@feat = .@t ? !'Slips : getarg(0) <= 30000;
+	// The first one shows whether they held back on the scales: they have no Favors yet.
+	if (!'Won) {
+		.@shown = .Built[.@t] * 1000 * 'Strength / (getarg(0) + 1500);		// they could start before the clock did
+		if (.@shown > 200) {
+			'W1 = 'W1 * .@shown / 200;
+			'WN = 'WN * .@shown / 200;
+			.@heavier = true;
+		}
+	}
+	'Won++;
+	'Did |= 1 << .@t;
+	if ('Did == (1 << getarraysize(.Name$)) - 1)
+		'Did = 0;
+	callsub S_Back;
+	// Ten trials from 100% up pay about what a Waystone's chest does, at the tier the player's power is made for.
+	.@exp = $@WayExp['Tier] / 1500 * min('Strength + 0, 200);
+	getexp .@exp, .@exp * 7 / 10;
+	getitem 60810, 1 + 'Strength / 100 + .@feat;
+	if ('Strength > #HallBest)
+		#HallBest = 'Strength;
+	if ('Strength > HallBest)
+		HallBest = 'Strength;
+	callsub S_Say, .Name$[.@t] + " is won, at " + 'Strength + "% of your weight" + (.@feat ? ", feat and all! " + .God$[.@t] +
+		" makes your Favor a Greater one." : "."), 0x99DD77;
+	if (.@feat && !(#HallFav & 1 << .@t)) {
+		#HallFav |= 1 << .@t;
+		dispbottom .God$[.@t] + " was watching. From now on you can be offered " + getelementofarray(
+			getvariableofnpc(.FavName$, "Labyrinth"), getvariableofnpc(.Gods, "Labyrinth") + .@t) + ", here and in the " +
+			"Labyrinth.", 0xFFD700;
+	}
+	if (.@heavier)
+		dispbottom "Goll : That was quick. You've been holding out on me. I've written in what you really weigh.", 0xFFD070;
+	if (checkquest(99012) == 1 && !HallQuest) {
+		HallQuest = 1;
+		questinfo_refresh;
+		dispbottom "Roll Call: that's one trial. Tell Goll.", 0xFFD070;
+	}
+	'Strength = 'Strength * 11 / 10;
+	if ('Won == .Course) {
+		'Chest = 1;
+		enablenpc instance_npcname("Course Chest#ph");
+		callsub S_Say, "Goll : That's the course. There's a chest for you. You can go on, if you like.", 0x99DD77;
+	}
+	'Serial++;
+	'Points = .@feat ? 3 : 2;
+	if (callfunc("F_LabPool", .@pool)) {
+		stopnpctimer;
+		'Part = 4;
+		enablenpc instance_npcname("Altar of Favors#ph");
+	} else
+		callsub S_Doors;
+	return;
+}
+
+//----- Who and what is in it -----
+a6_prove,57,58,6	script	Goll#ph	4_F_VALKYRIE2,{
+	if ('Part == 1 || 'Part == 3)
+		end;
+	callfunc "F_HallQuest";
+	if ('Again) {
+		mes "[Goll]";
+		mes "Back? I kept your place. " + ('Dead ? "Dying in there still cost you a candle." : "That one didn't count.");
+		close2;
+		doevent 'Me$ + "::OnAgain";
+		end;
+	}
+	while (true) {
+		mes "[Goll]";
+		if ('Part == 5)
+			mes "That's class. You won ^0000FF" + 'Won + "^000000 " + ('Won == 1 ? "trial" : "trials") +
+				". The straw men would like to go again. They always would.";
+		else if ('Part)
+			mes "You've won ^0000FF" + 'Won + "^000000, and ^0000FF" + 'Candles + "^000000 " + ('Candles == 1 ? "candle is" :
+				"candles are") + " still lit. " + ('Part == 4 ? "Take your Favor." : "Pick a door.");
+		else
+			mes "When you're ready, stand by the mat.";
+		.@open = 'Part && 'Part != 5;
+		next;
+		.@pick = select((.@open ? "" : "Put me on the scales") + ":How it works:Trade straw:" +
+			(.@open ? "Start class over" : "") + ":Back to Selvage:Never mind");
+		if ('Chest && (.@pick == 1 || .@pick == 4)) {
+			mes "[Goll]";
+			mes "Your chest's still standing there. Open it first. It took me all morning to pack.";
+			next;
+			continue;
+		}
+		switch (.@pick) {
+		case 1:
+			callsub S_Start;
+			break;
+		case 2:
+			callfunc "F_HallHow";
+			break;
+		case 3:
+			callfunc "F_HallShop";
+			break;
+		case 4:
+			mes "[Goll]";
+			mes "You'd lose your Favors, and we'd start again at the scales.";
+			next;
+			if (select("Never mind:Start over") == 2) {
+				close2;
+				doevent 'Me$ + "::OnOver";
+				end;
+			}
+			break;
+		case 5:
+			warp "a6_camp", 60, 66;
+			end;
+		default:
+			close;
+		}
+	}
+
+S_Start:
+	setarray .@start, 100, 60, 130, 170;
+	mes "[Goll]";
+	mes "How heavy do you want it? A trial of ^0000FF100%^000000 is as heavy as you are. Each one you win makes the next 10% " +
+		"heavier. Lighter ones are easier, and they pay less.";
+	next;
+	.@pick = select("Standard, 100%:Relaxed, 60%:Hard, 130%:Extreme, 170%:Never mind") - 1;
+	if (.@pick > 3)
+		return;
+	@hallstart = .@start[.@pick];
+	close2;
+	doevent 'Me$ + "::OnScales";
+	end;
+}
+
+a6_prove,64,66,4	script	Altar of Favors#ph	4_ENERGY_YELLOW,{
+	if ('Part != 4)
+		end;
+	if (LabClaim == 'Serial) {	// they took it, and were gone before the doors opened
+		doevent 'Me$ + "::OnTaken";
+		end;
+	}
+	mes "[Altar of Favors]";
+	if (callfunc("F_LabAltar", 'Points, getvariableofnpc(.Gods, "Labyrinth") + 'Trial)) {
+		close2;
+		doevent 'Me$ + "::OnTaken";
+		end;
+	}
+	close;
+}
+
+a6_prove,71,58,3	script	Course Chest#ph	4_TREASURE_BOX,{
+	if (!'Chest)
+		end;
+	mes "[Course Chest]";
+	setarray .@id, callfunc("F_QuestRoom", true), 60782, 60810, 60003, 60005, 60007, 60008;
+	setarray .@amount, 1, 5, 10, 3, 3, 3, 3;
+	if (!checkweight2(.@id, .@amount)) {
+		mes "You're carrying too much to take it. Make some room and come back.";
+		close;
+	}
+	'Chest = 0;
+	getexp $@WayExp['Tier], $@WayExp['Tier] * 7 / 10;
+	getitem 60782, 5;
+	getitem 60810, 10;
+	for (.@i = 0; .@i < 3; .@i++)
+		getitem .@id[rand(3, 6)], 1;
+	mes "^777777Somebody has packed it neatly. There's straw between everything.^000000";
+	if (!#HallCourses) {
+		callfunc "F_LegacyAddXP", 1000, "The Proving Hall";
+		mes "At the bottom is a note: ^0000FFFinally.^000000 It's signed by nine gods and a goat.";
+	}
+	#HallCourses++;
+	if (rand(50) == 0) {
+		getitem 61768, 1;
+		specialeffect2 EF_ANGEL;
+		mes "And there's something else. It has your name on it, spelled wrong.";
+	}
+	disablenpc strnpcinfo(3);
+	close;
+}
+
+//----- The doors -----
+a6_prove,61,81,4	script	Fence#ph00	4_ED_FENCE,{
+	dispbottom "It's shut. Nobody has class in there right now.", 0xFFE070;
+	end;
+}
+a6_prove,64,81,4	duplicate(Fence#ph00)	Fence#ph01	4_ED_FENCE
+a6_prove,67,81,4	duplicate(Fence#ph00)	Fence#ph02	4_ED_FENCE
+a6_prove,61,44,4	duplicate(Fence#ph00)	Fence#ph10	4_ED_FENCE
+a6_prove,64,44,4	duplicate(Fence#ph00)	Fence#ph11	4_ED_FENCE
+a6_prove,67,44,4	duplicate(Fence#ph00)	Fence#ph12	4_ED_FENCE
+a6_prove,82,61,4	duplicate(Fence#ph00)	Fence#ph20	4_ED_FENCE
+a6_prove,82,64,4	duplicate(Fence#ph00)	Fence#ph21	4_ED_FENCE
+a6_prove,82,67,4	duplicate(Fence#ph00)	Fence#ph22	4_ED_FENCE
+a6_prove,46,61,4	duplicate(Fence#ph00)	Fence#ph30	4_ED_FENCE
+a6_prove,46,64,4	duplicate(Fence#ph00)	Fence#ph31	4_ED_FENCE
+a6_prove,46,67,4	duplicate(Fence#ph00)	Fence#ph32	4_ED_FENCE
+
+a6_prove,60,75,4	script	Board#ph0	2_BOARD1,{
+	if ('Part != 2)
+		end;
+	.@d = atoi(charat(strnpcinfo(2), 2));
+	.@t = 'Door[getvariableofnpc(.Floor['Door[1]], "ProvingHall") == .@d];
+	mes "[" + getvariableofnpc(.Name$[.@t], "ProvingHall") + "]";
+	mes getvariableofnpc(.Rule$[.@t], "ProvingHall");
+	.@limit = getvariableofnpc(.Limit[.@t], "ProvingHall") - getvariableofnpc(.Faster[.@t], "ProvingHall") * 'Won;
+	mes "^0000FFTime:^000000 " + max(45, .@limit + 0) + " seconds.";
+	mes "^0000FFFeat:^000000 " + getvariableofnpc(.Feat$[.@t], "ProvingHall") + ".";
+	.@f = getvariableofnpc(.Gods, "Labyrinth") + .@t;
+	mes "^0000FFWatching:^000000 " + getvariableofnpc(.God$[.@t], "ProvingHall") + (#HallFav & 1 << .@t ? "" :
+		", with a Favor you haven't earned yet: " + getelementofarray(getvariableofnpc(.FavName$, "Labyrinth"), .@f)) + ".";
+	close;
+}
+a6_prove,60,53,4	duplicate(Board#ph0)	Board#ph1	2_BOARD1
+a6_prove,75,68,4	duplicate(Board#ph0)	Board#ph2	2_BOARD1
+a6_prove,53,68,4	duplicate(Board#ph0)	Board#ph3	2_BOARD1
+
+a6_prove,59,60,4	script	Candle#ph0	4_ENERGY_YELLOW,{
+	end;
+}
+a6_prove,58,61,4	duplicate(Candle#ph0)	Candle#ph1	4_ENERGY_YELLOW
+a6_prove,57,62,4	duplicate(Candle#ph0)	Candle#ph2	4_ENERGY_YELLOW
+
+a6_prove,24,64,4	script	Flag#ph	1_FLAG_LION,{
+	end;
+}
+
+a6_prove,1,1,0	script	#phm0	HIDDEN_NPC,{
+	end;
+}
+a6_prove,1,1,0	duplicate(#phm0)	#phm1	HIDDEN_NPC
+a6_prove,1,1,0	duplicate(#phm0)	#phm2	HIDDEN_NPC
+a6_prove,1,1,0	duplicate(#phm0)	#phm3	HIDDEN_NPC
+a6_prove,1,1,0	duplicate(#phm0)	#phm4	HIDDEN_NPC
+a6_prove,1,1,0	duplicate(#phm0)	#phm5	HIDDEN_NPC

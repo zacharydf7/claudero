@@ -6372,6 +6372,23 @@ if (inarray(@stairkind, killedrid) < 0 && getarraysize(@stairkind) < 5) {
 	callfunc "F_UniqueCharge", 61767, 5, .@keep, "Kinds";
 } else
 	@chargeend61767 = gettimetick(0) + .@keep * 1000;''', jobs='all', exclusive=True, look=2418),
+    # The Proving Hall's (npc/custom/proving_hall.txt), from the course's chest or Goll, for straw.
+    Unique(61768, "Somebody's Favor", 2611, 215, [], "It isn't signed. They never sign them.", [
+        ('All stats +13, ATK +13%, MATK +13%', 'bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;'),
+        ('Every 20th kill, one of the gods does you a favor for 15 seconds. Odin: you do 25% more damage. Thor: each kill also '
+         'takes 10% of the Max HP of every monster within 3 cells, or 1% from a boss. Freyja: you get back 4% of your Max HP '
+         'every second. Tyr: you take 30% less damage. Loki: after-cast delay -30%, variable cast time -50%', None),
+        (None, 'if (@charge61768) { if (@somegod == 0) { bonus2 bAddClass,Class_All,25; bonus2 bMagicAddClass,Class_All,25; } '
+               'if (@somegod == 2) { bonus2 bRegenPercentHP,4,1000; } if (@somegod == 3) { bonus2 bSubClass,Class_All,30; } '
+               'if (@somegod == 4) { bonus bDelayrate,-30; bonus bVariableCastrate,-50; } }'),
+    ], step='for 25 seconds', kill='''if (@charge61768 && @somegod == 1)
+	callfunc "F_MobBlast", .@unit[UMOB_X], .@unit[UMOB_Y], 3, 10, 5, 1, "Somebody's Favor";
+''' + every(61768, 20, 20, '''@somegod = rand(5);
+@charge61768 = 0;
+callfunc "F_UniqueCharge", 61768, 1, 15 + 10 * callfunc("F_UniqueStep", 61768), "";
+setarray .@god$, "Odin", "Thor", "Freyja", "Tyr", "Loki";
+specialeffect2 EF_ANGEL;
+showscript .@god$[@somegod] + " owes you one.", getcharid(3), AREA;'''), jobs='all', exclusive=True, look=2744),
     # The Standstill's fourth-class uniques (#308): a second way to play for each class.
     Unique(61739, 'Bated Breath', 2503, 215, ['DK_DRAGONIC_BREATH'], 'Held since the evening it stopped.',
            unmade('garment', 'STR', 'VIT', 'POW') + [

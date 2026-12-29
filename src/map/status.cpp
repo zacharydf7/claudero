@@ -1657,9 +1657,11 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 	if (dummy != nullptr && !dummy->dummy)
 		dummy = nullptr;
 	if (hp > 0) {
-		if (dummy != nullptr)
+		if (dummy != nullptr) {
 			dummy->hits_taken.add(hp);
-		else if (mob_data* trainer = BL_CAST(BL_MOB, src); trainer != nullptr && trainer->dummy) {
+			if (src != nullptr && src->type == BL_PC)
+				dummy->hits_by_players.add(hp);
+		} else if (mob_data* trainer = BL_CAST(BL_MOB, src); trainer != nullptr && trainer->dummy) {
 			trainer->hits_dealt.add(hp);
 			hp = min(static_cast<uint32>(hp), max(status->hp, 1u) - 1);
 		}

@@ -19541,6 +19541,7 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_DUMMY, md->dummy);
 			getunitdata_sub(UMOB_HITSTAKEN, md->hits_taken.total);
 			getunitdata_sub(UMOB_TOPTAKEN, md->hits_taken.top);
+			getunitdata_sub(UMOB_PLAYERHITS, md->hits_by_players.total);
 			getunitdata_sub(UMOB_HITSDEALT, md->hits_dealt.total);
 			getunitdata_sub(UMOB_TOPDEALT, md->hits_dealt.top);
 			getunitdata_sub(UMOB_DUELIST, md->duelist);
@@ -19937,7 +19938,7 @@ BUILDIN_FUNC(setunitdata)
 			case UMOB_SIDE: md->side = static_cast<uint8>(cap_value(value, 0, UINT8_MAX)); break;
 			case UMOB_DUMMY:
 				md->dummy = value > 0;
-				md->hits_taken = md->hits_dealt = {};
+				md->hits_taken = md->hits_dealt = md->hits_by_players = {};
 				if (value > 0 && value != md->level) {
 					// Its ATK, HIT, FLEE and soft defenses become those of a monster of the level it's set to.
 					md->level = static_cast<uint16>(cap_value(value, 1, MAX_LEVEL));

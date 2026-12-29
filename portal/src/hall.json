@@ -1,0 +1,84 @@
+{
+ "trials": [
+  {
+   "name": "The Crowd",
+   "god": "Odin",
+   "rule": "Thirty of them, all at once. Knock them all down.",
+   "feat": "all down in 30 seconds",
+   "favor": {
+    "name": "Word Gets Around",
+    "text": "Each kill takes 10% of the Max HP of the monster nearest to it, within 5 cells (2% from a boss)."
+   }
+  },
+  {
+   "name": "The Straw Boss",
+   "god": "Thor",
+   "rule": "There's only one, and it's big. Every 10 seconds it lands on the quarter of the ring you're in, which is marked first.",
+   "feat": "it never lands on you",
+   "favor": {
+    "name": "Goat for Breakfast",
+    "text": "Once a floor, or once a trial in the Proving Hall, you get back up with 20% of your HP when you die."
+   }
+  },
+  {
+   "name": "The March",
+   "god": "Thor",
+   "rule": "They walk to the door at your end, and they don't stop for you. If three get there, it's over.",
+   "feat": "nobody gets to the door",
+   "favor": {
+    "name": "The Anvil",
+    "text": "Every 5th kill calls down lightning, which takes 10% of the Max HP of every monster within 4 cells (2% from a boss)."
+   }
+  },
+  {
+   "name": "Against the Stream",
+   "god": "Freyja",
+   "rule": "They run at you in rows, and each row has a gap in it. Get through, and knock down the drummer at the far end.",
+   "feat": "no row hits you",
+   "favor": {
+    "name": "Both Cats",
+    "text": "Two cats fight beside you for the first 20 seconds of every fight. Movement speed +10%."
+   }
+  },
+  {
+   "name": "Four Corners",
+   "god": "Loki",
+   "rule": "One at the end of each arm. When the first goes down, you've got 30 seconds for the others, or they all get up.",
+   "feat": "the last goes down within 20 seconds of the first",
+   "favor": {
+    "name": "Something for Something",
+    "text": "You deal 10% more damage, and take 6% more."
+   }
+  },
+  {
+   "name": "Hold the Flag",
+   "god": "Tyr",
+   "rule": "They come down all four arms for the flag in the middle. If five get to it, it's over.",
+   "feat": "nobody gets to the flag",
+   "favor": {
+    "name": "Bound",
+    "text": "Kills have a 20% chance to stop every monster within 3 cells for 2 seconds. Hits on them pile up, and all land at once when they go on."
+   }
+  },
+  {
+   "name": "Water Carrying",
+   "god": "Freyja",
+   "rule": "Six buckets, one at a time. Walk up to the well to fill one, to the trough to empty it. A hit on the way spills it.",
+   "feat": "you never spill",
+   "favor": {
+    "name": "Brisingamen",
+    "text": "Every 10th kill pulls the monsters within 5 cells to you. Bosses hold their ground."
+   }
+  },
+  {
+   "name": "One After Another",
+   "god": "Tyr",
+   "rule": "Five posts. They light up in an order. Hit them in that order: three of them, then four, then five.",
+   "feat": "no mistakes",
+   "favor": {
+    "name": "One Hand",
+    "text": "You deal 3% more damage for each tenth of your HP that's missing."
+   }
+  }
+ ]
+}

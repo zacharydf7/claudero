@@ -341,6 +341,15 @@ Body:
       Map: 1@gl_prq
       X: 296
       Y: 187
+  - Id: 153
+    # One player's own hall (npc/custom/proving_hall.txt, #308)
+    Name: The Proving Hall
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a6_prove
+      X: 64
+      Y: 58
   - Id: 143
     Name: The World Root
     TimeLimit: 0

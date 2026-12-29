@@ -29,6 +29,13 @@ class DatabaseKeysTest(unittest.TestCase):
                 node = yaml.compose(path.read_text(encoding='utf-8'), Loader=yaml.CSafeLoader)
                 self.assertEqual([], duplicates(node) if node else [])
 
+    def test_monsters_ShouldEachHaveTheirOwnAegisName_WhenMobAvailFindsThemByIt(self):
+        ids = {}
+        for mob in yaml.load((ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'), Loader=yaml.CSafeLoader)['Body']:
+            ids.setdefault(mob.get('AegisName'), set()).add(mob['Id'])
+        ids.pop(None, None)  # an entry that changes an official monster can leave its name out
+        self.assertEqual({}, {name: found for name, found in ids.items() if len(found) > 1})
+
 
 if __name__ == '__main__':
     unittest.main()

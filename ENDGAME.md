@@ -225,7 +225,7 @@ stay as they are. New account combat power, though, should all go to the gated l
 An Honor is a named account-wide bonus earned by an endgame feat. It works only on a character at Paragon (section 4).
 
 - **Sources.** Each guardian killed; each pinnacle boss; Waystone tier 5, 10 and 15 cleared; World Root depths 25, 50,
-  100 and 150; the Proving Hall's 20th and 40th waves; every MVP slain in the Sanctum; 50 and 100 Codex entries at rank
+  100 and 150; the Proving Hall's first course; every MVP slain in the Sanctum; 50 and 100 Codex entries at rank
   5; three and six characters at Paragon 50; and class Honors for the first guardian killed with each transcendent
   class. The class Honors are the brief's "endgame content on different classes", and they make a new 99 exciting in a
   concrete way.
@@ -483,20 +483,23 @@ fourth class who has finished Outward goes down with it from Selvage.
 
 ### The Proving Hall (the crucible)
 
-Valhalla's training hall, where the Einherjar fight forever. It's a wave arena on one map.
+Built with #308 (npc/custom/proving_hall.txt), on a map of its own: the Einherjar's practice hall, for one fourth class of
+level 215 or higher. Drillmaster Goll lets them in from Selvage.
 
-- **Waves.** Twenty waves to a cycle. After every fifth wave the player picks one of three **Favors** from the gods
-  (Odin, Thor, Freyja, Tyr, and Loki's cursed bargains) and decides whether to cash out or keep going. Rewards grow
-  each cycle and are lost on death, apart from what was cashed out.
-- **Favors stack** for the run only, so they can be far stronger than permanent bonuses: kills explode, skills
-  repeat, crits grant ASPD, summons grow, a class skill gains a new effect. rAthena's bonus_script gives temporary
-  item bonuses with no engine change, and the mythic signature bonuses (bSkillEcho, bSkillReap) can appear here at
-  full strength.
-- **Rulesets.** Each week brings a ruleset, and some are made for a class, such as spheres only.
-- **A test bed.** Favors that play well become candidates for runes, keystones and unique mechanics. Favors that
-  break something cost nothing to remove.
-- **Rewards.** The Proving Hall's reward identity is build customization: runes and class keystone respecs, plus the
-  usual drops.
+- **Everything weighs what the player weighs.** A run starts on the scales: 12 seconds against one straw man and 12 against
+  eight. Every trial is built from those two numbers, and what the straw men do from the player's defense. So gear decides
+  nothing, and the hall tests the player and the build.
+- **Trials.** Eight of them on four floors, each with its own rule: a crowd, one that throws itself down, walkers to stop,
+  rows to get through, four at once, a flag, buckets and an order to remember. Two doors open at a time, and the player
+  takes one.
+- **Heavier each time.** The player picks where to start, at 60, 100, 130 or 170% of their weight, and each trial won makes
+  the next one 10% heavier. Three candles, one for each trial lost. Nothing won is taken back.
+- **Favors** after every trial, the Labyrinth's (FAVORS.md). Each trial has a feat, which makes its Favor a Greater one, and
+  the first time adds a god's own Favor to the account's pool, there and in the Labyrinth.
+- **Records.** One measure for every class: the heaviest trial won, in percent of the player's own weight.
+- **Rewards.** Straw from every trial, which Goll trades for the band's stones and shards, and a chest after the tenth. A
+  unique for every class, and an Honor for the first course. Runes and class keystones can move in later.
+- **No weekly rulesets.** Nothing in it waits for a clock, and picking doors already makes every run different.
 
 ### Later modes
 
@@ -511,7 +514,7 @@ Valhalla's training hall, where the Einherjar fight forever. It's a wave arena o
   the player fights their own echo would scale to their gear with no tuning. It needs testing, since clones can be
   odd.
 - **Class trials.** As separate instances, these are too costly for 18 classes and their builds. Instead, they become
-  Proving Hall rulesets made for a class, and the trials' rewards (titles, cosmetics, a class keystone respec) go
+  trials in the Proving Hall if a class needs one, and their rewards (titles, cosmetics, a class keystone respec) go
   there.
 
 ### How much variety this gives
@@ -673,7 +676,7 @@ Every activity has a reward identity. No important reward comes only from one pl
 | Sanctum | A chosen MVP's card and uniques | Ancient uniques, Uber trophies |
 | Uber pairs and pinnacles | Chase uniques, mythics, legendary charms | Honors, cosmetics |
 | World Root | Codex awakening materials, Radiant Shards, depth Honors | Gear that grows with depth |
-| Proving Hall | Runes, class keystone respecs, weekly-ruleset cosmetics | EXP, caches |
+| Proving Hall | The gods' Favors, a unique for every class, later runes and class keystone respecs | EXP, shards |
 | Fortune and the Ledger | Targeted caches, fragments, Vault Waystones | EXP |
 | Paragon | Character power, then caches and titles | Legacy XP |
 
@@ -771,7 +774,7 @@ Each kind of build has content it does best, and the Ledger takes points from al
 - **Area and clear builds** (Storm Gust, Meteor Storm, Magnus Exorcismus, Arrow Vulcan) do best in Timed Waystones
   and the Hot Zone.
 - **Sturdy and sustain builds** (Paladin, Battle Priest, Berserk) do best in the World Root and Sieges.
-- **Burst and combo builds** (Champion combos, Sonic Blow) do best in the Proving Hall's waves.
+- **Burst and combo builds** (Champion combos, Sonic Blow) do best in the Proving Hall.
 - **Support builds** do best in parties and with companions (section 13). Their Honors and keystones make support a
   solo option too.
 
@@ -876,7 +879,7 @@ depth, records, more classes and rare drops.
 | Timed Rifts as a mode | Merge into Waystones | A Timed Rift objective is enough; a separate mode would push everyone toward speed builds |
 | Treasure Vaults as a system | Merge into Waystones | Vault Waystones |
 | Boss Gauntlets as a system | Merge into the Sanctum | Gauntlet Sigils |
-| Class trials as instances | Replace with Proving Hall rulesets | 18 classes of one-use content |
+| Class trials as instances | Replace with trials in the Proving Hall | 18 classes of one-use content |
 | Ascendancies | Fold into Paragon class keystones | Overlaps mastery, training, uniques and runes |
 | Skill mastery | Drop (cosmetic titles at most) | Grind for its own sake; overlaps the Armory and the Bestiary |
 | Legendary relics | Merge into the Reliquary and unique charms | Both already do it |
@@ -972,7 +975,7 @@ Every run should pay EXP, materials and Waystones, and nothing should need a sec
 
 ### Phase 4: builds
 
-- The Proving Hall with Favors and weekly rulesets.
+- The Proving Hall with Favors (built with #308).
 - Class keystones.
 - A use for EXP past the last Paragon level, if it's still wanted.
 - The first runes.

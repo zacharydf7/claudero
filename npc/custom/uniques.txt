@@ -1064,6 +1064,21 @@ OnNPCKillEvent:
 		} else
 			@chargeend61767 = gettimetick(0) + .@keep * 1000;
 	}
+	// Somebody's Favor
+	if (isequipped(61768)) {
+		if (@charge61768 && @somegod == 1)
+			callfunc "F_MobBlast", .@unit[UMOB_X], .@unit[UMOB_Y], 3, 10, 5, 1, "Somebody's Favor";
+		.@up = callfunc("F_UniqueStep", 61768);
+		if (++@n61768 >= 20) {
+			@n61768 = 0;
+			@somegod = rand(5);
+			@charge61768 = 0;
+			callfunc "F_UniqueCharge", 61768, 1, 15 + 10 * callfunc("F_UniqueStep", 61768), "";
+			setarray .@god$, "Odin", "Thor", "Freyja", "Tyr", "Loki";
+			specialeffect2 EF_ANGEL;
+			showscript .@god$[@somegod] + " owes you one.", getcharid(3), AREA;
+		}
+	}
 	// Master of Ceremonies
 	if (isequipped(61760)) {
 		if (@encore && ++@n61760 >= 25 - 7 * callfunc("F_UniqueStep", 61760)) {

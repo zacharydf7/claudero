@@ -3793,6 +3793,14 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Proving Hall (npc/custom/proving_hall.txt, #308): what the straw men leave, which Goll trades for
+  - Id: 60810
+    AegisName: Handful_Of_Straw
+    Name: Handful of Straw
+    Type: Etc
+    Buy: 10
+    Flags:
+      BuyingStore: true
   # Thanatos Tower (npc/custom/thanatos_tower.txt, #308)
   - Id: 60804
     AegisName: Worn_Stair
@@ -37917,6 +37925,23 @@ Body:
       bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
       if (@charge61767) { bonus2 bAddClass,Class_All,5*@charge61767; bonus2 bMagicAddClass,Class_All,5*@charge61767; }
       bonus bMaxHP,3100; bonus bSpeedRate,10;
+  - Id: 61768
+    AegisName: Somebodys_Favor
+    Name: Somebody's Favor
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 215
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      if (@charge61768) { if (@somegod == 0) { bonus2 bAddClass,Class_All,25; bonus2 bMagicAddClass,Class_All,25; } if (@somegod == 2) { bonus2 bRegenPercentHP,4,1000; } if (@somegod == 3) { bonus2 bSubClass,Class_All,30; } if (@somegod == 4) { bonus bDelayrate,-30; bonus bVariableCastrate,-50; } }
+      bonus bAllStats,1; // Tier bonus
   - Id: 61739
     AegisName: Bated_Breath
     Name: Bated Breath
@@ -89019,6 +89044,44 @@ Body:
       bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
       if (@charge61767) { bonus2 bAddClass,Class_All,5*@charge61767; bonus2 bMagicAddClass,Class_All,5*@charge61767; }
       bonus bMaxHP,3100; bonus bSpeedRate,10;
+  - Id: 687681
+    AegisName: Somebodys_Favor_S1
+    Original: Somebodys_Favor
+    Name: Somebody's Favor
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 215
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      if (@charge61768) { if (@somegod == 0) { bonus2 bAddClass,Class_All,25; bonus2 bMagicAddClass,Class_All,25; } if (@somegod == 2) { bonus2 bRegenPercentHP,4,1000; } if (@somegod == 3) { bonus2 bSubClass,Class_All,30; } if (@somegod == 4) { bonus bDelayrate,-30; bonus bVariableCastrate,-50; } }
+      bonus bAllStats,1; // Tier bonus
+  - Id: 687682
+    AegisName: Somebodys_Favor_S2
+    Original: Somebodys_Favor
+    Name: Somebody's Favor
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 215
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      if (@charge61768) { if (@somegod == 0) { bonus2 bAddClass,Class_All,25; bonus2 bMagicAddClass,Class_All,25; } if (@somegod == 2) { bonus2 bRegenPercentHP,4,1000; } if (@somegod == 3) { bonus2 bSubClass,Class_All,30; } if (@somegod == 4) { bonus bDelayrate,-30; bonus bVariableCastrate,-50; } }
+      bonus bAllStats,1; // Tier bonus
   - Id: 687391
     AegisName: Bated_Breath_S1
     Original: Bated_Breath

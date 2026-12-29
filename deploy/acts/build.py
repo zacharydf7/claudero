@@ -106,7 +106,7 @@ AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_h
                     'forges_heart.txt'),
                 # Nib, in the Forge's Heart, starts the Unmade's first quest.
                 6: ('act6.txt', 'loose_roots.txt', 'two_vales.txt', 'raising_ground.txt',
-                    'first_drafts.txt', 'gnawed_heart.txt', 'world_root.txt',
+                    'first_drafts.txt', 'gnawed_heart.txt', 'world_root.txt', 'proving_hall.txt',
                     'standstill.txt', 'standing_sea.txt', 'tarry.txt', 'splash.txt', 'backwater.txt',
                'last_second.txt',
                     'forges_heart.txt')}

@@ -482,6 +482,7 @@ struct mob_data : public block_list {
 	int32 image_nid; // Custom: the NPC that shows where that is
 	bool dummy; // Custom: a training dummy (UMOB_DUMMY): no hit lowers its HP or, from it, kills, and it counts both
 	s_hit_count hits_taken, hits_dealt; // Custom: what a training dummy has counted since a script last set UMOB_DUMMY
+	s_hit_count hits_by_players; // Custom: hits_taken without those of allies, such as a homunculus
 
 	uint8 army() const { return side != 0 ? side : db->side; }
 	e_mob_bosstype get_bosstype() const;

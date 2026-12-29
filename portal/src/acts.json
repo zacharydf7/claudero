@@ -11125,6 +11125,19 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 99012,
+     "title": "Roll Call",
+     "kind": "side",
+     "daily": null,
+     "giver": "Drillmaster Goll",
+     "place": "Selvage",
+     "area": "The Proving Hall",
+     "description": "Drillmaster Goll, in the west of Selvage, has kept the Einherjar's practice hall ready since the last battle was put off. Everything in there weighs what you weigh, whatever you're wearing. Have her let you in, stand on the scales, and win one trial. Then tell Goll.",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [

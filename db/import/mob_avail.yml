@@ -1782,3 +1782,12 @@ Body:
     Sprite: MD_THANATOS
   - Mob: A6_LATECOMER
     Sprite: OWL_VISCOUNT
+  # The Proving Hall's straw men, until their own sprites are done
+  - Mob: A6_STRAW_MAN
+    Sprite: S_DUMMY_100_GROUND
+  - Mob: A6_STRAW_BOSS
+    Sprite: WOODEN_GOLEM
+  - Mob: A6_STRAW_WALKER
+    Sprite: S_DUMMY_100_GROUND
+  - Mob: A6_STRAW_TARGET
+    Sprite: S_DUMMY_100_GROUND

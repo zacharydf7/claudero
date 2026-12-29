@@ -31468,6 +31468,97 @@ Body:
     Modes:
       CanMove: false
       CanAttack: false
+  # The Proving Hall's straw men (npc/custom/proving_hall.txt, #308): one that fights, the big one, one that only walks and
+  # one that only stands there. The script makes them as heavy as the player.
+  - Id: 31912
+    AegisName: A6_STRAW_MAN
+    Name: Straw Man
+    Level: 215
+    Attack: 1
+    Attack2: 1
+    Str: 1
+    Agi: 100
+    Dex: 100
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 30
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 170
+    AttackDelay: 1100
+    AttackMotion: 672
+    ClientAttackMotion: 480
+    DamageMotion: 288
+    Ai: 04
+  - Id: 31913
+    AegisName: A6_STRAW_BOSS
+    Name: The Straw Boss
+    Level: 215
+    Attack: 1
+    Attack2: 1
+    Str: 1
+    Agi: 100
+    Dex: 100
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 30
+    Size: Large
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1300
+    AttackMotion: 672
+    ClientAttackMotion: 480
+    DamageMotion: 288
+    Ai: 04
+    Modes:
+      KnockBackImmune: true
+  - Id: 31914
+    AegisName: A6_STRAW_WALKER
+    Name: Straw Walker
+    Level: 215
+    Attack: 1
+    Attack2: 1
+    Str: 1
+    Agi: 100
+    Dex: 100
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 30
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 300
+    DamageMotion: 1
+    Ai: 01
+    Modes:
+      CanAttack: false
+      NoRandomWalk: true
+  - Id: 31915
+    AegisName: A6_STRAW_TARGET
+    Name: Straw Man
+    Level: 215
+    Attack: 1
+    Attack2: 1
+    Str: 1
+    Agi: 100
+    Dex: 100
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 30
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 1000
+    DamageMotion: 288
+    Ai: 06
+    Modes:
+      KnockBackImmune: true
   # Gloamhaven Manor's monsters (#269), each with a sprite of its own (deploy/sprites). Nothing spawns them yet: their
   # stats are placeholders, and the dungeon will bring their real ones, EXP, drops and skills.
   - Id: 31820

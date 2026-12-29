@@ -2582,6 +2582,13 @@ QuestInfoList[99011] = {
 	},
 	Summary = "The Backwater"
 }
+QuestInfoList[99012] = {
+	Title = "Roll Call",
+	Description = {
+		"Drillmaster Goll, in the west of Selvage, has kept the Einherjar's practice hall ready since the last battle was put off. Everything in there weighs what you weigh, whatever you're wearing. Have her let you in, stand on the scales, and win one trial. Then tell Goll."
+	},
+	Summary = "The Proving Hall"
+}
 QuestInfoList[99005] = {
 	Title = "Wanted: Elites",
 	Description = {

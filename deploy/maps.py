@@ -16,12 +16,12 @@ a1_ember03), the Glassfall (a2_glass01, a2_glass02 and a2_sealed), the Tidefall 
 Soulfall (a4_soul01 to a4_crypt02), Skyfall (a5_isles, a5_coil, a5_rime, a5_vault01 and a5_vault02), the Forge's Heart
 (a5_works, a5_beds and a5_heart), the Unmade (a6_roots, a6_vale1, a6_vale2, a6_ground, a6_draft and a6_gnawed), the
 World Root (root_wood, root_sand, root_sea and root_end), the Standstill (a6_sea, a6_tarry, a6_splash, a6_back and
-a6_last), the Long Game (ws_board) and the acts' instances (a1_deep to a5_deep) are maps of our own, built from official
-tiles and models. Their textures and changed models are in the hubs, market, manor, fields, act1dun, act2 to act5dun,
-ember, glass, tide, soul, sky, forge, unmade, root, still and deep folders of texture/ and model/. All but the manor
-take only their music, unless they have a track, and their sky, unless SKIES gives them another, from the map they're
-listed as a copy of. The minimaps of the official 1@gl_prq, 1@spa2 and 1@thts to 8@thts, which the client has none for,
-are drawn from their grounds' textures.
+a6_last), the Proving Hall (a6_prove), the Long Game (ws_board) and the acts' instances (a1_deep to a5_deep) are maps of
+our own, built from official tiles and models. Their textures and changed models are in the hubs, market, manor, fields,
+act1dun, act2 to act5dun, ember, glass, tide, soul, sky, forge, unmade, root, still and deep folders of texture/ and
+model/. All but the manor take only their music, unless they have a track, and their sky, unless SKIES gives them
+another, from the map they're listed as a copy of. The minimaps of the official 1@gl_prq, 1@spa2 and 1@thts to 8@thts,
+which the client has none for, are drawn from their grounds' textures.
 """
 import struct
 import zlib
@@ -469,6 +469,7 @@ CLONES += [
     ("a6_quay", "a6_tarry", "Clear the Quay", None),
     ("a6_street", "alberta", "Lantern Rise", None),
     ("a6_wind", "aldebaran", "The Winding Room", None),
+    ("a6_prove", "valkyrie", "The Proving Hall", None),
 ]
 
 # The Limbo band's Waystone maps and its guardian's board, last for the same reason.

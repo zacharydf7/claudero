@@ -17,6 +17,7 @@ import type { ItemUses } from "../src/items.ts";
 import { loadCrafting, type CraftingData } from "../src/crafting.ts";
 import type { HuntData } from "../src/hunt.ts";
 import { loadGarden } from "../src/garden.ts";
+import { loadHall } from "../src/hall.ts";
 import { loadRoot } from "../src/root.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
 import { FRONT_MONSTERS } from "../src/journalViews.ts";
@@ -249,6 +250,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     journal: JOURNAL,
     garden: loadGarden(),
     root: loadRoot(),
+    hall: loadHall(),
     acts: ACTS,
     events: EVENTS,
     obtainable: OBTAINABLE,
@@ -3114,6 +3116,27 @@ test("worldRoot_ShouldShowDepthsAndLetters_WhenItsQuestIsDone", async () => {
   assert.match(body, /floor 17<\/strong>[^]*start from floors 1, 6 and 11\./);
   assert.match(body, /<th>Alone<\/th><th>3 players<\/th>[^]*<td>17<\/td><td>6<\/td>/);
   assert.match(body, /Floor 5<\/span><br>“Please stop knocking\.”[^]*Floor 10<\/span><br><span class="muted">You haven't read/);
+});
+
+test("provingHall_ShouldShowTheBestiary_WhenItsQuestIsNotDone", async () => {
+  const { get, signIn } = setup();
+  const body = await (await get("/journal?tab=hall", await signIn())).text();
+  assert.doesNotMatch(body, /Proving Hall/);
+});
+
+test("provingHall_ShouldShowWeightAndEarnedFavors_WhenItsQuestIsDone", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.accountNumberVars.set(2000000, new Map([["#UnmadeLegacy", [16777216]], ["#HallBest", [235]], ["#HallFav", [0b100]],
+    ["#HallCourses", [1]]]));
+  store.characterArrayVars.set(150000, new Map([["HallBest", [194]]]));
+  const body = await (await get("/journal?tab=hall", cookie)).text();
+  assert.match(body, /class="here" aria-current="page">Proving Hall<\/a>/);
+  assert.match(body, /<strong>235%<\/strong>[^]*You've finished\s+one course\.[^]*<td>194%<\/td>/);
+  assert.match(body, /You have 1 of their 8 Favors/);
+  assert.match(body, /<strong>The Anvil:<\/strong> Every 5th kill[^<]*<\/p>/);
+  assert.match(body, /<strong>Both Cats:<\/strong>[^<]*<span class="muted">You haven't earned this one yet/);
 });
 
 test("almanac_ShouldShowPlantsPlotsAndMaterials_WhenTheGardenIsOpen", async () => {

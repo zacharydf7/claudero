@@ -1819,6 +1819,7 @@ a6_last.rsw#The Last Second#
 a6_quay.rsw#Clear the Quay#
 a6_street.rsw#Lantern Rise#
 a6_wind.rsw#The Winding Room#
+a6_prove.rsw#The Proving Hall#
 ws_sea.rsw#Waystone: The Standing Sea#
 ws_tarry.rsw#Waystone: Tarry#
 ws_splash.rsw#Waystone: The Splash#

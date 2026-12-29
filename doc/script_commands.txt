@@ -9161,8 +9161,9 @@ Parameters (indexes) for monsters are:
 		each other. 0 for its monster's own)
 	UMOB_DUMMY (a level above 0 makes the monster a training dummy of that level, with that level's HIT, FLEE and soft
 		defenses: no hit lowers its HP, and none of its own takes a target below 1 HP. Setting it, also to the same
-		level, starts the four counts below over. 0 makes it a normal monster again)
+		level, starts the counts below over. 0 makes it a normal monster again)
 	UMOB_HITSTAKEN, UMOB_TOPTAKEN (read only: the damage a training dummy has taken and the biggest single hit)
+	UMOB_PLAYERHITS (read only: the damage players have done to a training dummy themselves, without their allies)
 	UMOB_HITSDEALT, UMOB_TOPDEALT (read only: the damage a training dummy has dealt and its biggest single hit, before
 		they stop at the target's last HP)
 	UMOB_TOUCH (read only: what an unfinished monster, mob_db.yml's Unfinished, is: 0 untouched, 1 hardened against

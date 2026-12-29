@@ -73,6 +73,8 @@ import { ATLAS_KINDS, type AtlasData, atlasKeys, atlasOffer, atlasProgress, tree
 import { atlasPage } from "./atlasViews.ts";
 import { bootsUpgrades, CANDY_CANE, isBoots, isRelicTrade, MAX_RELIC_TRADE, type RelicInstance } from "./relics.ts";
 import { relicsPage } from "./relicsViews.ts";
+import { HALL_KEYS, type HallData, hallBests, hallOpen, hallRecord } from "./hall.ts";
+import { hallTab } from "./hallViews.ts";
 import { ROOT_KEYS, type RootData, rootDepths, rootOpen, rootRecord } from "./root.ts";
 import { rootTab } from "./rootViews.ts";
 import { ITEM_DO, loadLootItems, lootFilterName, lootSettingsChange, lootSettingsText, MAX_LOOT_FILTERS,
@@ -115,6 +117,8 @@ export interface AppOptions {
   garden: GardenData;
   /** The World Root's grounds and letters, from root.json. */
   root: RootData;
+  /** The Proving Hall's trials, from hall.json. */
+  hall: HallData;
   /** Each act's quests, from acts.json. */
   acts: ActsData;
   /** The calendar events' quests, slow spawns and album sets, from events.json. */
@@ -189,7 +193,7 @@ const SAVING_SECONDS = 5;
 
 export function createApp(options: AppOptions): Hono<Env> {
   const {
-    store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, garden, root, acts,
+    store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, garden, root, hall, acts,
     events, obtainable, crafting, bonuses, skills, looks, relics, atlas, uniques, runs, guides, wiki, builds, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
@@ -658,10 +662,12 @@ export function createApp(options: AppOptions): Hono<Env> {
   const listedPins = async (accountId: number) => (await store.bestiaryPins(accountId))
     .filter((id) => journal.bestiary.monsters.some((m) => m.id === id));
 
-  const TAB_KEYS = [...GARDEN_KEYS, ...ROOT_KEYS];
-  const isFeature = (tab: JournalTab): tab is FeatureTab => tab === "almanac" || tab === "root";
+  const TAB_KEYS = [...GARDEN_KEYS, ...ROOT_KEYS, ...HALL_KEYS];
+  const isFeature = (tab: JournalTab): tab is FeatureTab =>
+    tab === "almanac" || tab === "root" || tab === "hall";
   const openTabs = (numbers: Map<string, number[]>): FeatureTab[] =>
-    [...gardenOpen(numbers) ? ["almanac" as const] : [], ...rootOpen(numbers) ? ["root" as const] : []];
+    [...gardenOpen(numbers) ? ["almanac" as const] : [], ...rootOpen(numbers) ? ["root" as const] : [],
+      ...hallOpen(numbers) ? ["hall" as const] : []];
 
   // The Journal's tabs, each narrowed to one act if `act` names one of its filters: 0 is the bestiary's monsters
   // outside the acts or the album's Christmas set, and from 6 on the Map Stars' other regions. `show`
@@ -677,6 +683,7 @@ export function createApp(options: AppOptions): Hono<Env> {
       .find((t) => t === c.req.query("tab")) ?? "bestiary";
     if (tab === "almanac") return showAlmanac(c);
     if (tab === "root") return showRoot(c);
+    if (tab === "hall") return showHall(c);
     const act = Number(c.req.query("act") ?? "-1");
     const acts = tab === "stars" ? Object.keys(journal.stars.regions).map(Number)
       : tab === "album" ? [0, ...bonuses.album.sets.map((set) => set.act)] : [0, 1, 2, 3, 4, 5, 6];
@@ -753,6 +760,17 @@ export function createApp(options: AppOptions): Hono<Env> {
       (await store.characterArrays(accountId, charId, ["RootBest"])).get("RootBest") ?? []));
     return page(c, "Journal", journalFrame(journal, database, record, streaks, { tab: "root", open: openTabs(numbers) },
       now(), rootTab(root, rootRecord(numbers), rootDepths(characters, best))));
+  };
+
+  // The Journal's Proving Hall tab, once the account has finished Roll Call.
+  const showHall = async (c: Context<Env>) => {
+    const { accountId } = me(c);
+    const [numbers, characters, record, streaks] = await Promise.all([store.accountNumbers(accountId, TAB_KEYS),
+      store.accountCharacters(accountId), store.accountJournal(accountId), store.accountStreaks(accountId)]);
+    const best = await Promise.all(characters.map(async ({ charId }) =>
+      (await store.characterArrays(accountId, charId, ["HallBest"])).get("HallBest")?.[0] ?? 0));
+    return page(c, "Journal", journalFrame(journal, database, record, streaks, { tab: "hall", open: openTabs(numbers) },
+      now(), hallTab(hall, hallRecord(hall, numbers), hallBests(characters, best))));
   };
 
   app.get("/journal", (c) => showJournal(c));

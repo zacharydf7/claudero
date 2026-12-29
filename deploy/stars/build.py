@@ -76,7 +76,7 @@ FAR = (0.3, 0.8)          # how far out from the waypoint each chest's spots sta
 # The Chronicler star's quests are the acts' one-time ones (#248): not the dailies, the ones that open a feature or
 # Reforged, which makes a fourth class. A quest counts on the map its area names, or on every floor of that dungeon.
 # These span several areas, so each counts on one: where it ends, or for one that ends in a camp, one of its maps.
-NOT_CHRONICLED = {95030, 99007}
+NOT_CHRONICLED = {95030, 99007, 99012}
 SPANNING_QUESTS = {91003: 'Greenwood Road', 91021: 'Emberfall Hollow', 92007: 'Windswept Wastes',
                    92011: 'Glasstorm Wastes', 93011: 'Stormtide Coast', 93012: 'Rotmire Mangrove',
                    94007: 'Weeping Fields', 95007: "Wyrm's Roost", 99002: 'The Dusk Vale'}

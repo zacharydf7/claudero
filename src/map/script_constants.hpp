@@ -4131,6 +4131,7 @@
 	export_constant(UMOB_DUMMY);
 	export_constant(UMOB_HITSTAKEN);
 	export_constant(UMOB_TOPTAKEN);
+	export_constant(UMOB_PLAYERHITS);
 	export_constant(UMOB_HITSDEALT);
 	export_constant(UMOB_TOPDEALT);
 	export_constant(UMOB_TOUCH);

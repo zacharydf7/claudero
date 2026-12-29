@@ -4,7 +4,7 @@ The Labyrinth's run-only bonuses, and ideas for more (#93, INSTANCES.md phase B)
 one of three Favors; an elite room offers Greater ones, at half again the value. A Favor lasts until the player leaves
 the run and works only inside it, so Favors can be far stronger than gear. Picking a Favor the player already has
 raises it again, by a rank or a Greater rank, up to three Greater ranks (four and a half ranks). The Proving Hall
-(ENDGAME.md, section 11) reuses this list later.
+(ENDGAME.md, section 7) offers the same ones after each trial, all but the three about Resolve, which it doesn't have.
 
 Favors come in five families, so a run can lean into one. The first list is in the pool from the start; the second
 unlocks with Threads, the Labyrinth's account currency, at the Labyrinth Warden. The owners' ideas go at the bottom.
@@ -41,6 +41,22 @@ of every run on the account.
 | Summons | Pack Leader | Allies you call have 50% more HP and 15% more ATK, and one more can fight at once | 60 |
 | Kill chains | Rampage | ASPD +1% for 15 seconds on each kill, stacking up to 10 times | 60 |
 | Defense | Thornhide | Reflects 10% of the melee damage you take | 60 |
+
+## From the gods
+
+Each trial in the Proving Hall belongs to a god. The first time an account manages a trial's feat, that god's Favor joins the
+pool, there and in the Labyrinth. They aren't a family.
+
+| God | Favor | Rank 1 (Greater: half again) | Trial |
+|---|---|---|---|
+| Odin | Word Gets Around | Each kill takes 10% of the Max HP of the monster nearest to it, within 5 cells (2% from a boss) | The Crowd |
+| Thor | Goat for Breakfast | Once a floor, or once a trial, the player gets back up with 20% of their HP when they die | The Straw Boss |
+| Thor | The Anvil | Every 5th kill takes 10% of the Max HP of every monster within 4 cells (2% from a boss) | The March |
+| Freyja | Both Cats | Two cats fight beside the player for the first 20 seconds of every fight; movement speed +10% | Against the Stream |
+| Loki | Something for Something | Damage dealt +10%, damage taken +6% | Four Corners |
+| Tyr | Bound | Kills have a 20% chance to stop every monster within 3 cells for 2 seconds, and hits on them pile up | Hold the Flag |
+| Freyja | Brisingamen | Every 10th kill pulls the monsters within 5 cells to the player; bosses hold their ground | Water Carrying |
+| Tyr | One Hand | Damage dealt +3% for each tenth of the player's HP that's missing | One After Another |
 
 ## Shops and Bargains
 
