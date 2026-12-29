@@ -2103,8 +2103,9 @@ Body:
       bonus bAddMaxWeight,3000;
   # Waystones (npc/custom/waystones.txt), one for each tier (Tier 6 to 10, the Hell band, from 60474, Tier 11 to 15,
   # the Inferno band, from 60546, Tier 16 to 20, the Havoc band, from 60551, Tier 21 to 25, the Strife band, from 60676,
-  # and Tier 26 to 30, the Revision band, from 60765): the Star Atlas opens a run from one, on the map and with the
-  # modifiers its random options hold. They're armor only so the client shows those options: no job can wear them.
+  # Tier 26 to 30, the Revision band, from 60765, and Tier 31 to 35, the Limbo band, from 60805): the Star Atlas opens a
+  # run from one, on the map and with the modifiers its random options hold. They're armor only so the client shows those
+  # options: no job can wear them.
   - Id: 60209
     AegisName: Waystone_1
     Name: Waystone (Tier 1)
@@ -3348,6 +3349,72 @@ Body:
   - Id: 60769
     AegisName: Waystone_30
     Name: Waystone (Tier 30)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  # The Limbo band's Waystones, Tier 31 to 35 (#308).
+  - Id: 60805
+    AegisName: Waystone_31
+    Name: Waystone (Tier 31)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60806
+    AegisName: Waystone_32
+    Name: Waystone (Tier 32)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60807
+    AegisName: Waystone_33
+    Name: Waystone (Tier 33)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60808
+    AegisName: Waystone_34
+    Name: Waystone (Tier 34)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60809
+    AegisName: Waystone_35
+    Name: Waystone (Tier 35)
     Type: Armor
     Buy: 2
     Weight: 10
@@ -11582,6 +11649,20 @@ Body:
     Script: |
       bonus bAtkRate,4+getrefine()/3;
       bonus bMatkRate,4+getrefine()/3;
+      bonus bMaxHPrate,6;
+  # The Limbo guardian's card (mob_db.yml, waystones.txt).
+  - Id: 63450
+    AegisName: Stalemate_Card
+    Name: Stalemate Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubClass,Class_All,4+getrefine()/4;
       bonus bMaxHPrate,6;
   # The Other End's card (mob_db.yml, world_root.txt).
   - Id: 63421
@@ -117239,6 +117320,21 @@ Body:
       bonus bMaxHPrate,14;
       bonus2 bSubClass,Class_All,6;
       autobonus2 "{ bonus2 bRegenPercentHP,5,1000; }",36,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEAL2; }";
+  - Id: 73450
+    AegisName: Foil_Stalemate_Card
+    Name: Foil Stalemate Card
+    Original: Stalemate_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubClass,Class_All,5+getrefine()/4;
+      bonus bMaxHPrate,7;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

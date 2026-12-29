@@ -3985,5 +3985,25 @@ Body:
     Option: VAR_TRAIT_MRES
     Script: |
       bonus bMRes,getrandomoptinfo(ROA_VALUE);
+  - Id: 991
+    Option: VAR_WAYMAP_SEA
+    Script: |
+      end;
+  - Id: 992
+    Option: VAR_WAYMAP_TARRY
+    Script: |
+      end;
+  - Id: 993
+    Option: VAR_WAYMAP_SPLASH
+    Script: |
+      end;
+  - Id: 994
+    Option: VAR_WAYMAP_BACK
+    Script: |
+      end;
+  - Id: 995
+    Option: VAR_WAYMAP_LAST
+    Script: |
+      end;
 
   # End of the generated skill bonuses

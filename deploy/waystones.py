@@ -1,15 +1,17 @@
-"""Writes npc/custom/waystone_maps.txt: the Star Atlas's Waystone maps (deploy/maps.py's WAYSTONES), for the run
-framework in npc/custom/instances.txt. For each map it picks the entrance and spreads the objectives over the ground
-players can walk to from it, and it takes the monsters: an Act 4 or 5 area's own spawns, or a classic floor's
-official ones. It writes:
+"""Writes npc/custom/waystone_maps.txt: the Star Atlas's Waystone maps (deploy/maps.py's WAYSTONES, then LIMBO), for the
+run framework in npc/custom/instances.txt. For each map it picks the entrance and spreads the objectives over the ground
+players can walk to from it, and it takes the monsters: an Act 4, 5 or 6 area's own spawns, or a classic floor's
+official ones. The last map is BOARD, where the Limbo band's guardian is faced and nothing else is. It writes:
 - F_WayMap <map>, which sets the map's run variables (its map, monsters, waves, boss and Hell boss, Frost Wells
   and roaming box), and $@WayMap$ and $@WayName$, the maps and their names, in the Atlas's order
 - $@WayBoss and $@WayHellBoss, each map's boss and Hell boss, for the Atlas tree's Two Thrones (atlas.txt)
+- $@WayMapOpt, each map's option, and $@WayLimbo, the first of the Limbo band's maps
 - each map's duplicates of DeepGuide, DeepWard, DeepRelic, DeepBrazier and DeepChest, and of the Atlas tree's
   AtlasChest and AtlasVein, which it moves into place, named <name>#<100 + map> so the framework's number after # still
   ends in the relic's or brazier's digit
 - db/import/instance_db.yml's Waystone entries, between their markers
-- the client's text for the map options (127 to 138, in addrandomoptionnametable.lub), "Map: <name>"
+- the client's text for the first twelve maps' options (127 to 138, in addrandomoptionnametable.lub), "Map: <name>"; the
+  Limbo band's have options of their own, written by deploy/skill_affixes/build.py
 - $@WayCatOpt, the catalysts' options in the catalyst items' order (60186 to 60205), and $@WayCatMob1 to
   $@WayCatMob20, the monsters each catalyst brings into a run: the strongest that spawn regularly in the world and
   the acts, of its race or element, that drop a card and aren't bosses; and the catalyst options' client text,
@@ -29,7 +31,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'deploy'))
-from maps import WAYSTONES, read_cache  # noqa: E402
+from maps import BOARD, LIMBO, WAYSTONES, read_cache  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location('bestiary_build', ROOT / 'deploy/bestiary/build.py')
 bestiary = importlib.util.module_from_spec(_spec)
@@ -37,7 +39,7 @@ _spec.loader.exec_module(bestiary)
 
 OUT = ROOT / 'npc/custom/waystone_maps.txt'
 INSTANCE_DB = ROOT / 'db/import/instance_db.yml'
-FIRST_INSTANCE = 110
+FIRST_INSTANCE, FIRST_LIMBO = 110, 147
 # Objectives stay within this many steps of the entrance, so a run's walking stays short on big fields.
 REACH = 70
 # The ground is open for this many cells around the boss, or for as many as the map has, so it doesn't stand in a doorway
@@ -54,6 +56,7 @@ NAME_TABLE = ROOT / 'client-patch/data/luafiles514/lua files/datainfo/addrandomo
 MAP_OPTIONS = ['RACE_IGNORE_DEF_PERCENT_' + race for race in
                ('NOTHING', 'UNDEAD', 'ANIMAL', 'PLANT', 'INSECT', 'FISHS', 'DEVIL', 'HUMAN', 'ANGEL', 'DRAGON')]
 MAP_OPTIONS += ['RACE_IGNORE_MDEF_PERCENT_NOTHING', 'RACE_IGNORE_MDEF_PERCENT_UNDEAD']
+LIMBO_OPTIONS = ['VAR_WAYMAP_' + name.removeprefix('ws_').upper() for name, *_ in LIMBO]
 # The catalysts, in their items' order: the client entry each one's option reuses (its ID in
 # db/import/item_randomopt_db.yml), the mob_db field and value it picks monsters by, and its name in the client's text.
 CATALYSTS = [(option, 'Race', race, shown) for option, race, shown in (
@@ -82,6 +85,10 @@ WARD_WALK = 12
 # level and HP of the maps' own MVPs (68 to 98, up to about 1.3 million), which F_WayScale raises alike.
 HELL_BOSSES = {'ws_heath': 1373, 'ws_abbey': 1039, 'ws_damned': 1630, 'ws_cloud': 1059, 'ws_rime': 1252,
                'ws_temple': 1251, 'ws_clock': 1046}
+# The Limbo band's guardian (npc/custom/waystones.txt, F_WayBoard), where it starts, and the cells of its board
+GUARDIAN = 31911
+BOARD_BOSS = (63, 65)
+BOARD_CELLS = (36, 38, 83, 85)
 INSTANCE_BEGIN = '  # --- Waystone maps, written by deploy/waystones.py ---'
 INSTANCE_END = '  # --- End of Waystone maps ---'
 
@@ -104,15 +111,15 @@ def ward_room(cells, xs, ys, ward):
                for i, j in WARD_SIDES)
 
 
-def area_monsters(mobs, here, plants):
+def area_monsters(mobs, here, everything):
     """An area's pack monsters and its boss, from its spawns <here> ((monster, count) pairs). The pack monsters are
-    its regular ones (not bosses, spawned in groups, at least REGULAR in all), plants only when <plants> is true, most
-    common first and at most six. The boss is an MVP, else the area's own boss (a monster that spawns alone), else
-    the strongest monster there."""
+    its regular ones (not bosses, spawned in groups, at least REGULAR in all, no plants), most common first and at most
+    six. With <everything> (the Limbo band and the Labyrinth), plants and those that spawn one by one count too. The
+    boss is an MVP, else the area's own boss (a monster that spawns alone), else the strongest monster there."""
     regular, total = {}, {}
     for mob, count in here:
         total[mob] = total.get(mob, 0) + count
-        if count > 1 and not strength(mobs[mob])[0] and (plants or mobs[mob].get('Race') != 'Plant'):
+        if not strength(mobs[mob])[0] and (everything or count > 1 and mobs[mob].get('Race') != 'Plant'):
             regular[mob] = regular.get(mob, 0) + count
     pool = sorted((m for m in regular if regular[m] >= REGULAR), key=lambda m: -regular[m])[:6]
     boss = max(total, key=lambda m: (strength(mobs[m])[0], total[m] == 1, *strength(mobs[m])[1:]))
@@ -183,9 +190,9 @@ def spawn_lines(mobs, acts):
 
 
 def spawns(mobs):
-    """{map: [(monster, count)]} from the official spawn files and Act 4's and Act 5's scripts."""
+    """{map: [(monster, count)]} from the official spawn files and the scripts of Acts 4, 5 and 6."""
     found = {}
-    for m in spawn_lines(mobs, 'act[45]*.txt'):
+    for m in spawn_lines(mobs, 'act[456]*.txt'):
         found.setdefault(m[1], []).append((int(m[2]), int(m[3])))
     return found
 
@@ -217,14 +224,64 @@ def strength(mob):
     return mob.get('MvpExp', 0) > 0, mob.get('Class') == 'Boss', mob.get('Level', 1)
 
 
+def case(index, name, title, pool, mobs, boss, hell, boss_at, wells, roam):
+    """F_WayMap's lines for a map."""
+    # Waves: two kinds each, from the four commonest monsters, and the strongest regular one in the last.
+    a, b, c, d = pool[:4]
+    last = max(pool, key=lambda m: mobs[m].get('Level', 1))
+    return [f'\tcase {index}:\t// {title}',
+            f'\t\t\'Map$ = "{name}";',
+            f'\t\tsetarray \'Mobs, {", ".join(map(str, pool))};',
+            f'\t\tsetarray \'WaveMob, {a}, {b}, {c}, {d}, {b}, {c}, {a}, {last};',
+            f'\t\t\'BossId = {boss};\t// {mobs[boss]["Name"]}',
+            f'\t\t\'HellBossId = {hell};\t// {mobs[hell]["Name"]}',
+            f'\t\t\'BossX = {boss_at[0]};',
+            f'\t\t\'BossY = {boss_at[1]};',
+            f'\t\tsetarray \'WellX, {", ".join(str(x) for x, _ in wells)};',
+            f'\t\tsetarray \'WellY, {", ".join(str(y) for _, y in wells)};',
+            f'\t\tsetarray \'Roam, {roam[0]}, {roam[1]}, {roam[2]}, {roam[3]};',
+            '\t\tbreak;']
+
+
+def npcs(name, index, title, source, guide, ward, relics, braziers, door):
+    """A map's copies of the run framework's NPCs."""
+    tag = 100 + index
+    places = ['', f'// {title} ({source})',
+              f'{name},{guide[0]},{guide[1]},4\tduplicate(DeepGuide)\tWaykeeper#{tag}\t4_M_SAGE_A',
+              f'{name},{ward[0]},{ward[1]},4\tduplicate(DeepWard)\tWaystone Ward#{tag}\t4_ENERGY_BLUE']
+    places += [f'{name},{x},{y},4\tduplicate(DeepRelic)\tStar Shard#{tag}{i}\t4_ENERGY_YELLOW'
+               for i, (x, y) in enumerate(relics)]
+    places += [f'{name},{x},{y},4\tduplicate(DeepBrazier)\tBeacon#{tag}{i}\t4_ENERGY_WHITE'
+               for i, (x, y) in enumerate(braziers)]
+    places.append(f'{name},{door[0]},{door[1]},4\tduplicate(DeepChest)\tWaystone Chest#{tag}\t4_TREASURE_BOX')
+    places += [f'{name},{door[0]},{door[1]},4\tduplicate(AtlasChest)\t{chest}#{tag}{i}\t4_TREASURE_BOX'
+               for i, chest in enumerate(('Buried Chest', "Couriers' Chest"))]
+    places += [f'{name},{door[0]},{door[1]},4\tduplicate(AtlasVein)\tStarmetal Vein#{tag}{i}\t4_RUNESTONE'
+               for i in range(3)]
+    return places
+
+
+def instance(number, name, title, door):
+    """A map's entry in instance_db.yml."""
+    return [f'  - Id: {number}',
+            f'    Name: "{title}"',
+            '    TimeLimit: 0',
+            '    IdleTimeOut: 300',
+            '    Enter:',
+            f'      Map: {name}',
+            f'      X: {door[0]}',
+            f'      Y: {door[1]}']
+
+
 def main():
     mobs = bestiary.monsters()
     cache = read_cache(ROOT / 'db/import/map_cache.dat')
     found = spawns(mobs)
     setup, places, instances = [], [], []
     names, shown, bosses, hells = [], [], [], []
-    for index, (name, source, title, start) in enumerate(WAYSTONES, 1):
-        pool, boss = area_monsters(mobs, found[source], False)
+    limbo = len(WAYSTONES) + 1
+    for index, (name, source, title, start) in enumerate([*WAYSTONES, *LIMBO], 1):
+        pool, boss = area_monsters(mobs, found[source], index >= limbo)
         assert len(pool) >= 4, f'{name}: fewer than four regular monsters on {source}'
 
         xs, ys, packed = cache[name]
@@ -248,47 +305,26 @@ def main():
         guide = next(c for c in sorted(reach, key=lambda c: (abs(c[0] - door[0] - 2) + abs(c[1] - door[1])))
                      if c != door)
 
-        hell = boss if mobs[boss].get('MvpExp', 0) else HELL_BOSSES[name]
-        # Waves: two kinds each, from the four commonest monsters, and the strongest regular one in the last.
-        a, b, c, d = pool[:4]
-        last = max(pool, key=lambda m: mobs[m].get('Level', 1))
-        tag = 100 + index
+        hell = boss if index >= limbo or mobs[boss].get('MvpExp', 0) else HELL_BOSSES[name]
         names.append(name)
         shown.append(title.split(': ', 1)[1])
         bosses.append(boss)
         hells.append(hell)
-        setup += [f'\tcase {index}:\t// {title}',
-                  f'\t\t\'Map$ = "{name}";',
-                  f'\t\tsetarray \'Mobs, {", ".join(map(str, pool))};',
-                  f'\t\tsetarray \'WaveMob, {a}, {b}, {c}, {d}, {b}, {c}, {a}, {last};',
-                  f'\t\t\'BossId = {boss};\t// {mobs[boss]["Name"]}',
-                  f'\t\t\'HellBossId = {hell};\t// {mobs[hell]["Name"]}',
-                  f'\t\t\'BossX = {boss_at[0]};',
-                  f'\t\t\'BossY = {boss_at[1]};',
-                  f'\t\tsetarray \'WellX, {", ".join(str(x) for x, _ in wells)};',
-                  f'\t\tsetarray \'WellY, {", ".join(str(y) for _, y in wells)};',
-                  f'\t\tsetarray \'Roam, {roam[0]}, {roam[1]}, {roam[2]}, {roam[3]};',
-                  '\t\tbreak;']
-        places += ['', f'// {title} ({source})',
-                   f'{name},{guide[0]},{guide[1]},4\tduplicate(DeepGuide)\tWaykeeper#{tag}\t4_M_SAGE_A',
-                   f'{name},{ward[0]},{ward[1]},4\tduplicate(DeepWard)\tWaystone Ward#{tag}\t4_ENERGY_BLUE']
-        places += [f'{name},{x},{y},4\tduplicate(DeepRelic)\tStar Shard#{tag}{i}\t4_ENERGY_YELLOW'
-                   for i, (x, y) in enumerate(relics)]
-        places += [f'{name},{x},{y},4\tduplicate(DeepBrazier)\tBeacon#{tag}{i}\t4_ENERGY_WHITE'
-                   for i, (x, y) in enumerate(braziers)]
-        places.append(f'{name},{door[0]},{door[1]},4\tduplicate(DeepChest)\tWaystone Chest#{tag}\t4_TREASURE_BOX')
-        places += [f'{name},{door[0]},{door[1]},4\tduplicate(AtlasChest)\t{chest}#{tag}{i}\t4_TREASURE_BOX'
-                   for i, chest in enumerate(('Buried Chest', "Couriers' Chest"))]
-        places += [f'{name},{door[0]},{door[1]},4\tduplicate(AtlasVein)\tStarmetal Vein#{tag}{i}\t4_RUNESTONE'
-                   for i in range(3)]
-        instances += [f'  - Id: {FIRST_INSTANCE + index - 1}',
-                      f'    Name: "{title}"',
-                      '    TimeLimit: 0',
-                      '    IdleTimeOut: 300',
-                      '    Enter:',
-                      f'      Map: {name}',
-                      f'      X: {door[0]}',
-                      f'      Y: {door[1]}']
+        setup += case(index, name, title, pool, mobs, boss, hell, boss_at, wells, roam)
+        places += npcs(name, index, title, source, guide, ward, relics, braziers, door)
+        instances += instance(FIRST_INSTANCE + index - 1 if index < limbo else FIRST_LIMBO + index - limbo, name, title,
+                              door)
+    # The guardian's board has one spot of each kind, out of the way: only the guide and the chest are ever shown there.
+    # The monsters it calls are Tarry's.
+    name, source, title, door = BOARD
+    index += 1
+    pool, _boss = area_monsters(mobs, found['a6_tarry'], True)
+    away = (10, 10)
+    setup += case(index, name, title, pool, mobs, GUARDIAN, GUARDIAN, BOARD_BOSS, [BOARD_BOSS] * 4, BOARD_CELLS)
+    places += npcs(name, index, title, source, (door[0] + 4, door[1] + 2), away, [away] * 10, [away] * 4, door)
+    instances += instance(FIRST_LIMBO + index - limbo, name, title, door)
+    names.append(name)
+    shown.append(title.split(': ', 1)[1])
 
     pools = catalyst_pools(mobs)
     options = {name: int(i) for i, name in re.findall(r'- Id: (\d+)\s+Option: (\w+)',
@@ -306,6 +342,9 @@ def main():
         'OnInit:',
         f'\tsetarray $@WayMap$[1], {", ".join(f"{chr(34)}{n}{chr(34)}" for n in names)};',
         f'\tsetarray $@WayName$[1], {", ".join(f"{chr(34)}{n}{chr(34)}" for n in shown)};',
+        f'\tsetarray $@WayMapOpt[1], {", ".join(str(options[option]) for option in MAP_OPTIONS + LIMBO_OPTIONS)};',
+        f'\t$@WayLimbo = {limbo};\t// the first of the maps for Tiers 31 to 35',
+        f'\t$@WayBoard = {index};\t// the board their guardian is faced on',
         f'\tsetarray $@WayBoss[1], {", ".join(map(str, bosses))};',
         f'\tsetarray $@WayHellBoss[1], {", ".join(map(str, hells))};',
         f'\tsetarray $@WayCatOpt[1], {", ".join(str(catalyst_ids[option]) for option, *_ in CATALYSTS)};',
@@ -325,7 +364,7 @@ def main():
 
     write_block(INSTANCE_DB, INSTANCE_BEGIN, INSTANCE_END, instances)
 
-    assert len(WAYSTONES) <= len(MAP_OPTIONS), 'more Waystone maps than map options'
+    assert len(WAYSTONES) == len(MAP_OPTIONS), 'each of the first Waystone maps needs a map option'
     table = NAME_TABLE.read_bytes()
     for option, name in zip(MAP_OPTIONS, shown):
         table, count = re.subn(rb'(\[EnumVAR\.' + option.encode() + rb'\[1\]\] = ")[^"]*"',
@@ -336,7 +375,7 @@ def main():
                                lambda m: m[1] + f'Catalyst: {name} {field.lower()}"'.encode(), table)
         assert count == 1, option
     NAME_TABLE.write_bytes(table)
-    print(f'{len(WAYSTONES)} Waystone maps')
+    print(f'{len(names)} Waystone maps')
 
 
 if __name__ == '__main__':

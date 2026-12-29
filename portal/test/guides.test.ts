@@ -371,7 +371,7 @@ test("waystonesGuide_ShouldGiveTheGamesDropsAndTiers_WhenGivenTheKillHookAndEach
     .split("function\tscript\tF_WayKill")[1];
   const guide = readFileSync(new URL("../src/guides/waystones.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   const chances = script.match(/\.@chance = \.@mvp \? (\d+) : \(\.@boss \? (\d+) : \(.*? \? (\d+) : (\d+)\)\);/)!;
-  const TIERS = 30;
+  const TIERS = 35;
   const [mvp, boss, elite, ordinary] = chances.slice(1).map((n) => (1000 / Number(n)).toLocaleString("en-US"));
   assert.ok(guide.includes(`an ordinary monster 1 time in ${ordinary}, an elite 1 time in ${elite}, a mini-boss 1 time `
     + `in ${boss} and an MVP 1 time in ${mvp}.`));
@@ -380,7 +380,7 @@ test("waystonesGuide_ShouldGiveTheGamesDropsAndTiers_WhenGivenTheKillHookAndEach
   const { monsters } = loadDatabase();
   const areas = [
     /^a1_ember/, /^a2_(glass|sealed)/, /^a3_(tide|shrine)/, /^a4_(soul|crypt)/, /^a5_(isles|coil|rime|vault)/,
-    /^a5_(works|beds|heart)/, /^a6_(?!rift)/,
+    /^a5_(works|beds|heart)/, /^a6_(roots|vale|ground|draft|gnawed)/, /^a6_(sea|tarry|splash|back|last)/,
   ].map((maps) => {
     const found = monsters.filter((mob) => mob.maps.some(([map]) => maps.test(map)));
     assert.ok(found.some((mob) => mob.kind === "boss"), `a boss on ${maps}`);
@@ -390,8 +390,8 @@ test("waystonesGuide_ShouldGiveTheGamesDropsAndTiers_WhenGivenTheKillHookAndEach
     return low === high ? `${low}` : `${low} to ${high}`;
   });
   assert.ok(guide.includes(`That's Tier ${areas[0]} in Emberfall, ${areas[1]} in the Glassfall, ${areas[2]} in the `
-    + `Tidefall, ${areas[3]} in Soulfall, ${areas[4]} in Skyfall, ${areas[5]} at the Forge's Heart and ${areas[6]} in the `
-    + `Unmade.`), areas.join("; "));
+    + `Tidefall, ${areas[3]} in Soulfall, ${areas[4]} in Skyfall, ${areas[5]} at the Forge's Heart, ${areas[6]} in the `
+    + `Unmade and ${areas[7]} in the Standstill.`), areas.join("; "));
 });
 
 test("ascendancyGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {

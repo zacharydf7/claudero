@@ -284,10 +284,10 @@ The act maps, rifts and fields stay at their own levels forever. Coming back to 
 it at a run is a reward in itself, and the brief asks to keep it. Difficulty is something a player chooses to enter.
 It's never a setting that follows them around.
 
-### Six bands, numbered tiers
+### Seven bands, numbered tiers
 
 Five named difficulties (Normal, Dread, Hell, Inferno, Ascendant) would mean five versions of everything to balance.
-Instead, difficulty is a Waystone tier from 1 to 30, grouped in six named bands, with the World Root's depths and the
+Instead, difficulty is a Waystone tier from 1 to 35, grouped in seven named bands, with the World Root's depths and the
 pinnacle bosses' Torment levels as open-ended difficulty above them:
 
 | Band | Tiers | Unlocked by | What changes beyond bigger numbers |
@@ -298,6 +298,7 @@ pinnacle bosses' Torment levels as open-ended difficulty above them:
 | Havoc | 16-20 | Killing the Inferno guardian | Gusts that push everyone; elites whose death pulls the pack together (#236) |
 | Strife | 21-25 | Killing the Havoc guardian | Monsters yoked in pairs: kill one and the other breaks loose, kill both in time and they pay twice (#237) |
 | Revision | 26-30 | Killing the Strife guardian | Packs that are drafts: clear one and those nobody has touched come back tougher and worth more, up to a fair copy (#276) |
+| Limbo | 31-35 | Killing the Revision guardian | The Standstill's five areas, each with its own trick; one of each three monsters is Early, and those around it stop when it dies, take their pile of hits at once and pay twice (#308) |
 
 The unlocks are account-wide, so an alt with Paragon can start at the account's highest band. Each band raises
 monster level, HP, attack and defense by fixed steps per tier (written to each spawned monster with setunitdata, as
@@ -516,7 +517,7 @@ Valhalla's training hall, where the Einherjar fight forever. It's a wave arena o
 ### How much variety this gives
 
 There are about 60 act maps and 317 rift maps, ten objectives so far, a dozen modifier families, catalyst and Lure
-steering, six bands and thirty tiers. That's thousands of different runs from one framework, and no new map file or
+steering, seven bands and thirty-five tiers. That's thousands of different runs from one framework, and no new map file or
 sprite. Variety comes from mixing parts, not from building each mode by hand.
 
 ## 8. Bosses: the pinnacle ladder
@@ -586,6 +587,13 @@ it stands still and gives an order: come close, get back, don't move, or go some
 it looks. Failing costs 35% of a player's HP, and if everybody obeyed it takes 50% more damage for 6 seconds, so the
 fight is about dropping what you're doing. From half its HP it changes its mind after 2 seconds. Kills are counted in
 #WayRevisionGuardian and earn the sixth Honor, Revision's Eye. It drops its own card.
+
+**Built (#308): the Limbo guardian.** Stalemate (on the Golem's sprite) answers a Tier 35 Waystone, on a map of its own,
+the Long Game, whose middle is a chessboard of 64 squares. Every 16 seconds it stands still and becomes a rook, a bishop
+or a knight, and the squares that piece can take from its own are marked (F_WayBoard). 4 seconds later whoever is on one
+loses 35% of their HP, and it lands on one of them and stops: for 3 seconds, or for 6 if it took nobody. What hits it
+then lands all at once afterward. From half its HP it can be a queen, and below a quarter it moves every 12 seconds. Kills
+are counted in #WayLimboGuardian and earn the ninth Honor, Limbo's Tempo. It drops its own card.
 
 **What to avoid,** as the brief says: unavoidable instant kills, long invulnerable phases, permanent crowd control,
 and anything only a party can do. A fight should be doable solo with the right build and the recommended power.

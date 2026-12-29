@@ -34,7 +34,7 @@ THINGS = places(MAP, BACK + ACT)
 
 def pool(kind):
     return {(x, y) for x0, y0, x1, y1 in re.findall(
-        rf'setcell "{MAP}", (\d+), (\d+), (\d+), (\d+), cell_{kind}, true;', POOLS)
+        rf'setcell \.@maps\$\[\.@i\], (\d+), (\d+), (\d+), (\d+), cell_{kind}, true;', POOLS)
         for x in range(int(x0), int(x1) + 1) for y in range(int(y0), int(y1) + 1)}
 
 

@@ -1200,6 +1200,7 @@ OnInit:
 	callsub S_Card, 63447, 4, 1, 2, 3, 4, 5, 3, 1, 2, 3, 4, 5, 25, -1, -2, -3, -4, -5;	// Winder Card
 	callsub S_Card, 63448, 54, 1, 2, 3, 4, 5, 66, 1, 2, 3, 4, 5, 14, 1, 2, 2, 2, 2, 16, 1, 2, 2, 2, 2;	// Mainspring Card
 	callsub S_Card, 63449, 8, 2, 3, 4, 5, 6, 123, 1, 2, 3, 4, 5;	// Escapement Card
+	callsub S_Card, 63450, 123, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Stalemate Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 146, 150, 300, 450, 600, 750;	// Grave Spore Card

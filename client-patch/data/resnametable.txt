@@ -3827,4 +3827,24 @@ a6_quay.rsw#a6_tarry.rsw#
 a6_quay.gat#a6_tarry.gat#
 a6_quay.gnd#a6_tarry.gnd#
 유저인터페이스\map\a6_quay.bmp#유저인터페이스\map\a6_tarry.bmp#
+ws_sea.rsw#a6_sea.rsw#
+ws_sea.gat#a6_sea.gat#
+ws_sea.gnd#a6_sea.gnd#
+유저인터페이스\map\ws_sea.bmp#유저인터페이스\map\a6_sea.bmp#
+ws_tarry.rsw#a6_tarry.rsw#
+ws_tarry.gat#a6_tarry.gat#
+ws_tarry.gnd#a6_tarry.gnd#
+유저인터페이스\map\ws_tarry.bmp#유저인터페이스\map\a6_tarry.bmp#
+ws_splash.rsw#a6_splash.rsw#
+ws_splash.gat#a6_splash.gat#
+ws_splash.gnd#a6_splash.gnd#
+유저인터페이스\map\ws_splash.bmp#유저인터페이스\map\a6_splash.bmp#
+ws_back.rsw#a6_back.rsw#
+ws_back.gat#a6_back.gat#
+ws_back.gnd#a6_back.gnd#
+유저인터페이스\map\ws_back.bmp#유저인터페이스\map\a6_back.bmp#
+ws_last.rsw#a6_last.rsw#
+ws_last.gat#a6_last.gat#
+ws_last.gnd#a6_last.gnd#
+유저인터페이스\map\ws_last.bmp#유저인터페이스\map\a6_last.bmp#
 // --- End of custom maps ---

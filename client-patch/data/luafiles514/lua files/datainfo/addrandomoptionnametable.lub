@@ -994,6 +994,11 @@ NameTable_VAR = {
 	[EnumVAR.VAR_TRAIT_SMATK[1]] = "S.MATK +%d",
 	[EnumVAR.VAR_TRAIT_RES[1]] = "RES +%d",
 	[EnumVAR.VAR_TRAIT_MRES[1]] = "MRES +%d",
+	[EnumVAR.VAR_WAYMAP_SEA[1]] = "Map: The Standing Sea",
+	[EnumVAR.VAR_WAYMAP_TARRY[1]] = "Map: Tarry",
+	[EnumVAR.VAR_WAYMAP_SPLASH[1]] = "Map: The Splash",
+	[EnumVAR.VAR_WAYMAP_BACK[1]] = "Map: The Backwater",
+	[EnumVAR.VAR_WAYMAP_LAST[1]] = "Map: The Last Second",
 
 	-- End of the generated skill bonuses
 	[EnumVAR.EnumVAR_LAST[1]] = "END"

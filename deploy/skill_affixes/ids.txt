@@ -733,3 +733,8 @@
 988 TRAIT smatk
 989 TRAIT res
 990 TRAIT mres
+991 WAYMAP sea
+992 WAYMAP tarry
+993 WAYMAP splash
+994 WAYMAP back
+995 WAYMAP last

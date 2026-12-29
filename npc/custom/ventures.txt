@@ -12,7 +12,7 @@
 //=   best Empowered tier ("#Ven<venture>Emp"), a gift and one of the Venture's uniques on its first clear, and another
 //=   unique on its first full Empowered clear.
 //= - Empowered: a character who could open Waystones can run a Venture at a Waystone tier
-//=   ('WayTier, 1 to 30, up to one past the account's best Waystone clear). Its monsters are raised to the tier
+//=   ('WayTier, 1 to 35, up to one past the account's best Waystone clear). Its monsters are raised to the tier
 //=   (F_WayScale in waystones.txt), its chest is Act 5's with a Waystone's extras, and each Venture adds a twist of its
 //=   own.
 //= - Stars ("#Ven<venture>Stars", a bit each): five per Venture, each earned once for 300 Legacy XP. The first is the
@@ -1092,8 +1092,8 @@ function	script	F_MineShake	{
 
 // F_MinePack <x>, <y>: sends a pack of the mine's monsters ('MineMob) at the drill from one of the four tunnels around
 // it: two for one player, more for a party ('Mult) and one more for every 30% on the collapse meter, whose percent they
-// also add to their HP. From Tier 26 up it's at least three, enough for a draft. The first level brings the first two
-// kinds, and each level deeper one more.
+// also add to their HP. From Tier 26 up it's at least three, enough for a draft or for one to be Early. The first level
+// brings the first two kinds, and each level deeper one more.
 function	script	F_MinePack	{
 	.@map$ = instance_mapname('Map$);
 	setarray .@dx, 0, 8, 0, -8;

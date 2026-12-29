@@ -1,7 +1,7 @@
 # Waystones
 
-The first endgame mode: runs through memories of twelve maps at thirty tiers, all stronger than anything in the
-acts, with modifiers that make a run harder and pay more.
+The first endgame mode: runs through memories of seventeen maps at thirty-five tiers, all stronger than anything in
+the acts, with modifiers that make a run harder and pay more.
 
 ## Opening Waystones
 
@@ -12,9 +12,9 @@ characters can use them without beating Act 5.
 The Atlas always opens a plain Tier 1 Waystone for free. It also sells plain Waystones for 10 Marks per tier, up to one
 tier past your account's best clear. Beating each band's guardian opens the next band for your account: the Dread
 guardian opens Tiers 6 to 10 (Hell), the Hell guardian Tiers 11 to 15 (Inferno), the Inferno guardian Tiers 16 to 20
-(Havoc), the Havoc guardian Tiers 21 to 25 (Strife), and the Strife guardian Tiers 26 to 30 (Revision). A Waystone is
-used up when its run opens. The run belongs to your party: the others go in by talking to the Atlas and choosing **Go
-back in**.
+(Havoc), the Havoc guardian Tiers 21 to 25 (Strife), the Strife guardian Tiers 26 to 30 (Revision), and the Revision
+guardian Tiers 31 to 35 (Limbo). A Waystone is used up when its run opens. The run belongs to your party: the others go
+in by talking to the Atlas and choosing **Go back in**.
 
 Monsters sometimes drop a Waystone when the player who kills them has reached Ascendancy: an ordinary monster 1 time in
 1,000, an elite 1 time in 40, a mini-boss 1 time in 10 and an MVP 1 time in 4. It's for a random map, with up to one
@@ -22,8 +22,8 @@ modifier (the [Loot guide](/guide/loot) says which monsters count as mini-bosses
 
 - **Level 105 and up, anywhere outside an instance:** the tier follows the monster's level, up to the highest your
   account can open. That's Tier 1 to 5 in Emberfall, 3 to 8 in the Glassfall, 6 to 12 in the Tidefall, 10 to 17 in
-  Soulfall, 15 to 23 in Skyfall, 21 to 27 at the Forge's Heart and 25 to 30 in the Unmade. High-level monsters in the
-  Memory Rifts count too.
+  Soulfall, 15 to 23 in Skyfall, 21 to 27 at the Forge's Heart, 25 to 30 in the Unmade and 28 to 35 in the Standstill.
+  High-level monsters in the Memory Rifts count too.
 - **Below level 105, on Act 5's maps and in Act 4's and Act 5's Memory Rifts:** Tier 1, 2 or 3.
 
 The Reckoning Ring is an instance, so bosses you call back there don't drop Waystones.
@@ -31,15 +31,17 @@ The Reckoning Ring is an instance, so bosses you call back there don't drop Ways
 ## Tiers and maps
 
 A run's monsters are raised to level 102 at Tier 1, and 4 levels more for each tier after it, up to 118 at Tier 5, 138
-at Tier 10, 158 at Tier 15, 178 at Tier 20, 198 at Tier 25 and 218 at Tier 30. Their attack, HIT, FLEE and HP rise in
-proportion, toward a typical monster of that level. From Tier 11 up, ordinary monsters get even more HP and attack, to
-keep up with third-class gear, and from Tier 26 up far more HP, for fourth classes. The Atlas shows each tier's power,
-and with a Waystone in hand it shows the attack and defense power it recommends next to yours. That's advice only:
-nothing stops you from going in under it.
+at Tier 10, 158 at Tier 15, 178 at Tier 20, 198 at Tier 25, 218 at Tier 30 and 238 at Tier 35. Their attack, HIT, FLEE
+and HP rise in proportion, toward a typical monster of that level. From Tier 11 up, ordinary monsters get even more HP
+and attack, to keep up with third-class gear, and from Tier 26 up far more HP, for fourth classes. The Atlas shows each
+tier's power, and with a Waystone in hand it shows the attack and defense power it recommends next to yours. That's
+advice only: nothing stops you from going in under it.
 
-The twelve maps are Gallows Heath, Ashen Cathedral, Damned City, Cloudbreak Ridge, Rimeholt, Allfather's Temple, Glast
-Heim Churchyard, Payon Cave, Clock Tower, Pyramid, Sunken Ship and Geffen Dungeon. Each run picks one of five
-objectives:
+From Tier 1 to 30, the twelve maps are Gallows Heath, Ashen Cathedral, Damned City, Cloudbreak Ridge, Rimeholt,
+Allfather's Temple, Glast Heim Churchyard, Payon Cave, Clock Tower, Pyramid, Sunken Ship and Geffen Dungeon. Tiers 31
+to 35 have five maps of their own: the Standing Sea, Tarry, the Splash, the Backwater and the Last Second. If
+corruption moves a Waystone from Tier 30 to 31, or from 31 to 30, it leads to a random map from its new tier's list.
+Each run picks one of five objectives:
 
 - **Hold the ward** against waves of monsters.
 - **Bring back five star shards** scattered across the map.
@@ -254,7 +256,8 @@ you, and 2 seconds later its hammer lands there. It takes 45% of the HP of every
 
 Then Ironmaul has to go and fetch the hammer, and it's slow. Until it does, it can't attack, and it takes 50% more
 damage. The farther the hammer lands from it, the longer that lasts: about 6 seconds from 12 cells away, and hardly any
-time if you were standing next to it. So back off as the 16 seconds run out, let it mark you there, and step off the mark.
+time if you were standing next to it. So back off as the 16 seconds run out, let it mark you there, and step off the
+mark.
 
 Below 50% of its HP the hammer comes down twice before Ironmaul fetches it, the second time at a new mark. Below 25% it
 throws every 10 seconds. At 75% and 25% it calls the run's monsters, and they're yoked too. The first time your account
@@ -302,6 +305,58 @@ your best skills for then.
 Below 50% of its HP it changes its mind: 2 seconds after an order it gives another, and only the second one counts. You
 get 4 seconds for that one too. Below 25% it gives orders every 12 seconds. At 75% and 25% it calls the run's monsters,
 and they come as drafts too. The first time your account beats it each day, its chest gives twice the EXP. The chest
-always gives a Tier 30 Waystone back. Beating Redline earns your account an Honor.
+always gives a Tier 30 Waystone back. Beating Redline earns your account an Honor and opens the Limbo band.
+
+## The Limbo band
+
+Tiers 31 to 35 are for fourth classes in gear from the Standstill, and lead through memories of its five areas. A run
+keeps the other Hell traits, but each map's boss is the area's own. There are no drafts. Limbo is about who goes first:
+
+- **Somebody's Early:** one in every three monsters in a pack is Early. The word is in its name, and shows over its head
+  now and then. It's 50% faster, hits 30% harder, and nothing can stop it.
+- **Kill it first:** when an Early monster dies, every monster within 9 cells of it stops for 5 seconds, except bosses
+  and the Last Second's Ratchets. A stopped monster can't move or attack. What hits it piles up, and lands all at once
+  when the 5 seconds are over.
+- **Then unload:** hit the stopped ones with everything you have. A monster that falls to its own pile gives twice the
+  EXP and drops.
+
+So pull a pack together before you kill the Early one, and save your best skills for the ones that stop.
+
+Each map also does what it does in the Standstill:
+
+- **The Standing Sea:** stand still, and what's around you stops too.
+- **Tarry:** every 8th kill gives somebody in town the second they were missing, and whatever they were doing happens
+  right where you are: a net, a crate, a shower of rockets. It only hurts monsters.
+- **The Splash:** every blow lands again on the same spot 4 seconds later, yours and theirs.
+- **The Backwater:** what wades in the gold grows up, and what wades in the silver grows young again.
+- **The Last Second:** some monsters leave an image where you first hurt them, and go back to it with all their HP, once.
+  Walk through the image and they can't. A blow that would kill you puts you back 5 seconds instead, once a minute.
+
+Monsters that are already above the tier's level stay at their own, so the Last Second's are the toughest at first. EXP
+from kills is topped up to about what a monster in the Standstill gives, and the chest's EXP is worth about ten minutes
+of hunting there. A full run also gives 5 Standstill Tempering Stones at Tier 31, up to 7 at Tier 35, and the map's own
+uniques drop five times as often. Empowered Ventures and the Labyrinth run at these tiers too, with Early monsters in
+their packs.
+
+## The Limbo guardian
+
+Once your account has cleared Tier 35, you can use a Tier 35 Waystone to face Stalemate, the Limbo guardian: choose
+**Face the Limbo guardian with it** when the Atlas opens it. The fight is on a chessboard, whatever map the Waystone
+leads to, and Stalemate plays by the rules. Every 16 seconds it stands still and becomes a piece, and every square that
+piece can take from there is marked, and so is the one it's on:
+
+- **Rook:** its row and its column.
+- **Bishop:** its diagonals.
+- **Knight:** the squares two steps one way and one the other. The squares right next to its own are safe, but
+  its own isn't.
+- **Queen,** from half its HP on: its row, its column and its diagonals.
+
+4 seconds later, everybody on a marked square or off the board loses 35% of their HP, and Stalemate moves to one of the
+marked squares. Then it's your move: it stands still for 3 seconds, or for 6 if it took nobody. What hits it then piles
+up and lands when it goes on.
+
+Below 25% of its HP it does that every 12 seconds. At 75% and 25% it calls monsters from Tarry, with Early ones among
+them. The first time your account beats it each day, its chest gives twice the EXP. The chest always gives a Tier 35
+Waystone back. Beating Stalemate earns your account an Honor.
 
 Once you're signed in, the [Ranking](/records) page lists the best Waystone clears.

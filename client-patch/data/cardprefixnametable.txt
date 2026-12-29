@@ -1667,6 +1667,7 @@
 63447#Wound#
 63448#Tense#
 63449#Timeless#
+63450#Unmoved#
 63786#Barkskin#
 63787#Lost#
 63788#Graveborn#
@@ -3331,6 +3332,7 @@
 73447#Wound#
 73448#Tense#
 73449#Timeless#
+73450#Unmoved#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#

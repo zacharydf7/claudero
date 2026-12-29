@@ -54,6 +54,8 @@ item on the board.
   and carry, a gardener at the other end, and knots that raise a unique's rank without a spare copy.
 - Homunculi that keep up after level 99 (#324): more damage to monsters, set by their owner's level, fixes for what the
   switch to renewal broke, a stronger Dieter, and a Homunculus S that can become another one for zeny.
+- Waystone Tiers 31 to 35 (#308), on the Standstill's five maps with everything that happens there, where one monster of
+  each three is Early and the others stop when it dies, and a guardian who plays chess.
 - Thanatos Tower, the Standstill's third instance (#308): the official map of his last day, seven floors for whoever wants to
   fight, and Thanatos at the top with everything the players climbed past. With shoes that hit harder with each new kind of
   monster.

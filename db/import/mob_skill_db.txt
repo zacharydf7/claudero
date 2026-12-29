@@ -1735,6 +1735,8 @@
 // The Revision guardian (npc/custom/waystones.txt). Its Heaven's Drive takes a second to cast.
 31855,Redline@NPC_CRITICALSLASH,attack,170,1,1000,500,5000,no,target,always,0,,,,,,6,
 31855,Redline@WZ_HEAVENDRIVE,attack,91,5,1200,1000,9000,no,target,always,0,,,,,,,
+// The Limbo guardian (npc/custom/waystones.txt). Its moves are its big attacks, so it only hits hard in between.
+31911,Stalemate@NPC_CRITICALSLASH,attack,170,1,1000,500,5000,no,target,always,0,,,,,,6,
 // The World Root's guardian (npc/custom/world_root.txt). Its Earth Spike takes a second to cast.
 31856,The Other End@NPC_CRITICALSLASH,attack,170,1,1000,500,5000,no,target,always,0,,,,,,6,
 31856,The Other End@WZ_EARTHSPIKE,attack,90,5,1200,1000,7000,no,target,always,0,,,,,,,

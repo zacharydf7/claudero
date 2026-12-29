@@ -51,6 +51,14 @@ class WorldRootTests(unittest.TestCase):
             cave, leg = divmod(i, 3)
             self.assertEqual((way[0], way[-1]), (stops[cave * 4 + leg], stops[cave * 4 + leg + 1]))
 
+    def test_a_bosss_chest_should_never_give_fewer_stones_when_the_floor_is_deeper(self):
+        top = int(re.search(r"\$@WayStones\[min\('WayTier, (\d+)\)\]", SCRIPT)[1])
+        least = int(re.search(r"'WayTier = max\((\d+),", SCRIPT)[1])
+        stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
+        given = re.search(r'setarray \$@WayStones\[11\], ([\d, ]+);', stones)[1].split(', ')
+        chest = [int(given[tier - 11]) for tier in range(least, top + 1)]
+        self.assertEqual(chest, sorted(chest))
+
     def test_every_ground_should_have_its_npcs_when_a_floor_moves_them(self):
         named = re.findall(r'^(root_\w+),\d+,\d+,\d\t(?:duplicate\(\w+\)|script)\t([^\t]+)', SCRIPT, re.M)
         per_map = {name: [npc for place, npc in named if place == name] for name in MAPS}

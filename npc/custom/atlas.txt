@@ -550,9 +550,9 @@ function	script	F_AtlasBoss	{
 		}
 	if (!callfunc("F_AtlasHas", 'Atlas, "Two Thrones") || rand(4))
 		return;
-	.@way = 1 + rand(getarraysize($@WayBoss) - 1);
-	if (.@way == 'Way)
-		.@way = .@way % (getarraysize($@WayBoss) - 1) + 1;
+	do {
+		.@way = callfunc("F_WayAnyMap", 'WayTier);
+	} while (.@way == 'Way);
 	.@mob = 'WayTier > 5 ? $@WayHellBoss[.@way] : $@WayBoss[.@way];
 	'Twin = callfunc("F_DeepBossUp", .@mob, .@b[UMOB_X], .@b[UMOB_Y], "OnTwinDead");
 	instance_announce 0, getmonsterinfo(.@mob, MOB_NAME) + " has come from another memory. Both of them have to fall!",

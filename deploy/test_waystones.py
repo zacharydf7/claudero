@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'deploy'))
-from maps import WAYSTONES, read_cache  # noqa: E402
+from maps import BOARD, LIMBO, WAYSTONES, read_cache  # noqa: E402
 from stars.build import walk_steps  # noqa: E402
 from waystones import (  # noqa: E402
     BOSS_ROOM, CATALYST_LEAST, CATALYSTS, NAME_TABLE, OPTION_DB, REACH, WARD_ROOM, WARD_SIDES, WARD_WALK, WELL_FAR,
@@ -16,6 +16,7 @@ from waystones import (  # noqa: E402
 SCRIPT = (ROOT / 'npc/custom/waystone_maps.txt').read_text(encoding='utf-8')
 INSTANCES = (ROOT / 'db/import/instance_db.yml').read_text(encoding='utf-8')
 CACHE = read_cache(ROOT / 'db/import/map_cache.dat')
+MAPS = [*WAYSTONES, *LIMBO]
 
 
 def places(name):
@@ -31,7 +32,7 @@ def case(index):
 
 class WaystoneMapsTest(unittest.TestCase):
     def test_maps_should_place_every_npc_within_reach_of_the_entrance_when_called(self):
-        for index, (name, *_rest) in enumerate(WAYSTONES, 1):
+        for index, (name, *_rest) in enumerate(MAPS, 1):
             with self.subTest(name=name):
                 enter = re.search(r'Map: %s\n\s+X: (\d+)\n\s+Y: (\d+)' % name, INSTANCES)
                 xs, ys, packed = CACHE[name]
@@ -45,7 +46,7 @@ class WaystoneMapsTest(unittest.TestCase):
                     self.assertLessEqual(reach.get(spot, REACH + 1), REACH, spot)
 
     def test_bosses_should_stand_on_open_ground_when_given_every_map(self):
-        for index, (name, *_rest) in enumerate(WAYSTONES, 1):
+        for index, (name, *_rest) in enumerate(MAPS, 1):
             with self.subTest(name=name):
                 x, y = (int(re.search(r"'Boss%s = (\d+);" % axis, case(index))[1]) for axis in 'XY')
                 xs, ys, packed = CACHE[name]
@@ -55,6 +56,19 @@ class WaystoneMapsTest(unittest.TestCase):
                 least = 0.7 if name in ('ws_clock', 'ws_ship') else 1    # two cramped official floors
                 self.assertGreaterEqual(room, least * len(near) ** 2)
 
+    def test_board_should_have_ground_past_it_on_one_side_only_when_given_its_corner_and_size(self):
+        # Stalemate lands on any square, and F_WayBoard only looks south for players who have left the board.
+        script = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
+        west, south, size = (int(re.search(r'\$@Way%s = (\d+);' % name, script)[1])
+                             for name in ('BoardX', 'BoardY', 'Square'))
+        xs, ys, packed = CACHE[BOARD[0]]
+        cells = zlib.decompress(packed)
+        ground = {(x, y) for x in range(xs) for y in range(ys) if walkable(cells, xs, ys, x, y)}
+        middles = {(west + i * size + size // 2, south + j * size + size // 2) for i in range(8) for j in range(8)}
+        self.assertEqual(middles - ground, set())
+        self.assertEqual({(x, y) for x, y in ground if y >= south
+                          and not (west <= x < west + 8 * size and y < south + 8 * size)}, set())
+
     def test_wards_should_have_room_for_a_pack_on_every_side_when_given_every_ward(self):
         # A pack sent into a wall never comes, and the run waits for it forever (#303). The sides are S_Pack's.
         script = (ROOT / 'npc/custom/instances.txt').read_text(encoding='utf-8')
@@ -63,8 +77,10 @@ class WaystoneMapsTest(unittest.TestCase):
                            for axis in 'xy')))
         self.assertEqual(sorted(sides), sorted(WARD_SIDES))
         wards = re.findall(r'^(\w+),(\d+),(\d+),\d+\tduplicate\(DeepWard\)', script + SCRIPT, re.M)
-        self.assertEqual(len(wards), 5 + len(WAYSTONES))
+        self.assertEqual(len(wards), 5 + len(MAPS) + 1)
         for name, x, y in wards:
+            if name == BOARD[0]:
+                continue    # only its guardian is ever faced there
             with self.subTest(name=name):
                 steps = walk_steps(name, (int(x), int(y)))
                 for dx, dy in sides:
@@ -73,7 +89,7 @@ class WaystoneMapsTest(unittest.TestCase):
                     self.assertGreaterEqual(sum(room), WARD_ROOM, (dx, dy))
 
     def test_maps_should_put_four_wells_a_short_walk_from_the_boss_when_called(self):
-        for index, (name, *_rest) in enumerate(WAYSTONES, 1):
+        for index, (name, *_rest) in enumerate(MAPS, 1):
             with self.subTest(name=name):
                 body = case(index)
                 boss = tuple(int(re.search(r"'Boss%s = (\d+);" % axis, body)[1]) for axis in 'XY')
@@ -89,7 +105,7 @@ class WaystoneMapsTest(unittest.TestCase):
                         self.assertGreater(max(abs(well[0] - other[0]), abs(well[1] - other[1])), 3)
 
     def test_maps_should_give_every_map_four_regular_monsters_and_a_boss_apart_when_called(self):
-        for index, (name, *_rest) in enumerate(WAYSTONES, 1):
+        for index, (name, *_rest) in enumerate(MAPS, 1):
             with self.subTest(name=name):
                 body = case(index)
                 mobs = [int(n) for n in re.search(r"setarray 'Mobs, ([\d, ]+);", body).group(1).split(', ')]
@@ -102,19 +118,20 @@ class WaystoneMapsTest(unittest.TestCase):
 
     def test_maps_should_give_every_map_an_mvp_for_hell_when_called(self):
         mobs = bestiary.monsters()
-        for index, (name, *_rest) in enumerate(WAYSTONES, 1):
+        for index, (name, *_rest) in enumerate(MAPS, 1):
             with self.subTest(name=name):
                 body = case(index)
                 boss = int(re.search(r"'BossId = (\d+);", body).group(1))
                 hell = int(re.search(r"'HellBossId = (\d+);", body).group(1))
-                self.assertGreater(mobs[hell].get('MvpExp', 0), 0)
-                if mobs[boss].get('MvpExp', 0):
+                if index <= len(WAYSTONES):
+                    self.assertGreater(mobs[hell].get('MvpExp', 0), 0)
+                if mobs[boss].get('MvpExp', 0) or index > len(WAYSTONES):
                     self.assertEqual(hell, boss)
 
     def test_name_table_should_name_each_map_option_after_its_map_when_called(self):
         table = NAME_TABLE.read_text(encoding='utf-8', errors='replace')
         names = re.findall(r'\] = "Map: ([^"]*)"', table)
-        self.assertEqual(names, [shown.split(': ', 1)[1] for _, _, shown, _ in WAYSTONES])
+        self.assertEqual(names, [shown.split(': ', 1)[1] for _, _, shown, _ in MAPS])
 
     def test_catalysts_should_bring_monsters_of_their_race_or_element_when_called(self):
         mobs = bestiary.monsters()
@@ -166,19 +183,21 @@ class WaystoneTiersTest(unittest.TestCase):
         items = (ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8')
         info = (ROOT / 'client-patch/SystemEN/itemInfo_C.lua').read_bytes().decode('latin-1')
         ids = [int(i) for i in re.search(r'setarray \$@WayItem\[1\], ([\d,\s]+);', stones).group(1).split(',')]
-        self.assertEqual(len(ids), 30)
+        self.assertEqual(len(ids), 35)
         for tier, item in enumerate(ids, 1):
             with self.subTest(tier=tier):
                 self.assertRegex(items, r'- Id: %d\s+AegisName: Waystone_%d\s+Name: Waystone \(Tier %d\)'
                                  % (item, tier, tier))
                 entry = re.search(r'\[%d\] = \{.*?\n\t\},' % item, info, re.S).group(0)
                 self.assertIn('"Waystone (Tier %d)"' % tier, entry)
-                self.assertIn('level %d.' % (98 + 4 * tier), entry)
+                # The Last Second's monsters go up to level 235, and a run lowers nobody.
+                self.assertIn('level %d%s.' % (98 + 4 * tier, ' or higher' if 30 < tier < 35 else ''), entry)
                 self.assertEqual('Hell Waystone' in entry, 5 < tier <= 10)
                 self.assertEqual('Inferno Waystone' in entry, 10 < tier <= 15)
                 self.assertEqual('Havoc Waystone' in entry, 15 < tier <= 20)
                 self.assertEqual('Strife Waystone' in entry, 20 < tier <= 25)
-                self.assertEqual('Revision Waystone' in entry, tier > 25)
+                self.assertEqual('Revision Waystone' in entry, 25 < tier <= 30)
+                self.assertEqual('Limbo Waystone' in entry, tier > 30)
 
     def test_bag_waystones_should_check_the_hell_gate_when_they_open_a_run(self):
         for name in ('waystones.txt', 'ventures.txt'):
@@ -295,6 +314,48 @@ class WaystoneTiersTest(unittest.TestCase):
         self.assertIn(f'takes {int(re.search(r"UMOB_DAMAGETAKEN, (1[1-9]\d)", order)[1]) - 100}% more damage', guide)
         for told in (f'(Within {near} cells', f'(At least {far} cells', f'(At least {moved} cells'):
             self.assertIn(told, stones)
+
+    def test_limbo_guide_should_give_the_scripts_numbers_when_read(self):
+        stones, still = ((ROOT / f'npc/custom/{name}.txt').read_text(encoding='utf-8')
+                         for name in ('waystones', 'standstill'))
+        guide = ' '.join((ROOT / 'portal/src/guides/waystones.md').read_text(encoding='utf-8').split())
+        reach, stop = (int(re.search(rf'\$@Early{name} = (\d+);', still)[1]) for name in ('Reach', 'Stop'))
+        self.assertIn(f'every monster within {reach} cells of it stops for {stop // 1000} seconds', guide)
+        self.assertRegex(stones, r"'Packed\+\+ % 3 == 0")
+        faster = stones[stones.index('function\tscript\tF_WayFaster'):]
+        times, over = re.search(r'UMOB_SPEED\] \* (\d) / (\d)', faster).groups()
+        harder, out_of = re.search(r'"F_WayFaster", getarg\(0\), (\d+), (\d+);', stones).groups()
+        self.assertIn(f"It's {100 * int(over) // int(times) - 100}% faster, "
+                      f'hits {100 * int(harder) // int(out_of) - 100}% harder', guide)
+        self.assertRegex(stones, r'"F_WayPays", \.@run, \.@gids\[\.@i\], 2,')
+        # Stopped again by a second Early one, a monster pays twice for that stop too: its time starts over each time.
+        pays = stones[stones.index('function\tscript\tF_WayPays\t'):stones.index('// F_WayPaysEnd <times>')]
+        self.assertIn("\n\tsetinstancevar 'PaysTill[getarg(1)], gettimetick(2) + getarg(3), .@run;", pays.replace('\r', ''))
+        each = re.search(r'\$@WayTownEach = (\d+);', stones)[1]
+        for text in (f'every {each}th kill gives somebody in town', f'"Every {each}th kill, somebody in town'):
+            self.assertIn(text, guide + stones)
+
+    def test_limbo_guardian_guide_should_give_the_scripts_numbers_when_read(self):
+        stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
+        guide = ' '.join((ROOT / 'portal/src/guides/waystones.md').read_text(encoding='utf-8').split())
+        board = stones[stones.index('function\tscript\tF_WayBoard'):stones.index('// S_Clear: no square is marked')]
+        fast, slow = (2 * int(ticks) for ticks in re.search(r"'Phase == 3 \? (\d+) : (\d+)", board).groups())
+        warned = 2 * int(re.search(r"\tif \('BoardTick < (\d+)\)", board)[1])
+        self.assertIn(f'Every {slow + warned} seconds it stands still', guide)
+        self.assertIn(f'it does that every {fast + warned} seconds', guide)
+        lost = re.search(r'"F_Struck", \.@aid\[\.@i\], (\d+),', board)[1]
+        self.assertIn(f'{warned} seconds later, everybody on a marked square or off the board loses {lost}% of their '
+                      'HP', guide)
+        took, nobody = (int(ms) // 1000 for ms in re.search(r'\.@took \? (\d+) : (\d+)', board).groups())
+        self.assertIn(f'it stands still for {took} seconds, or for {nobody} if it took nobody', guide)
+        # What has gone on can't be stopped for 8 seconds (STOPPED_GOING), and at the end it moves more often than that.
+        self.assertRegex(board, r"sc_end SC_GOING, 'Boss;[^\n]*\n\tsc_start SC_STOPPED")
+
+    def test_second_boss_should_come_from_the_runs_own_maps_when_two_thrones_brings_one(self):
+        atlas = (ROOT / 'npc/custom/atlas.txt').read_text(encoding='utf-8')
+        second = atlas[atlas.index('function\tscript\tF_AtlasBoss\t'):atlas.index('// callfunc("F_AtlasBossDead"')]
+        self.assertIn('.@way = callfunc("F_WayAnyMap", \'WayTier);', second)
+        self.assertEqual(second.count('.@way = '), 1)
 
 
 if __name__ == '__main__':

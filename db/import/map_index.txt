@@ -474,3 +474,9 @@ a6_last
 a6_quay
 a6_street
 a6_wind
+ws_sea
+ws_tarry
+ws_splash
+ws_back
+ws_last
+ws_board

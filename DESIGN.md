@@ -2259,16 +2259,17 @@ in depth; a few starting points:
   script command spends a skill point only where the skill tree allows) and resets them at the Job Master's price.
 - Waystones (npc/custom/waystones.txt, ENDGAME.md section 7): the Star Atlas in the Market Square opens a Waystone as a
   run of the act instances' kind on one of twelve maps (Act 4's and Act 5's fields and dungeons, and six classic
-  dungeons from the Memory Rifts), for a character with Paragon who has beaten Act 5. A Waystone is one item per tier (1
-  to 30, each band of five opened by the guardian of the one before) whose random options hold its map and up to four
-  modifiers (more monsters, or monsters with more HP, attack, speed, FLEE, DEF or HIT, or a clock that pays for a fast
-  clear). Monsters are raised to level 98 + 4 per tier. A fifth objective, the Rift, fills a kill bar that calls the
-  map's boss. The chest is Act 5's with EXP and finds that grow with the tier and the modifiers, and usually a Waystone
-  back; the map's own uniques drop three times as often. The Atlas opens a plain Tier 1 for free and sells plain
-  Waystones up to one tier past the account's best clear for Marks. Monsters on Act 5's maps and in the later Memory
-  Rifts drop Tier 1 to 3 Waystones, and those of level 105 and up anywhere ones of about their own level, elites and
-  bosses far more often than the rest. The Atlas also works Waystones with the shards, and with catalysts that bring
-  monsters of a race or element with cards; a Corruption Shard is final and may change the tier. The Atlas and the run's
+  dungeons from the Memory Rifts), or of the Standstill's five from Tier 31 up, for a character with Paragon who has
+  beaten Act 5. A Waystone is one item per tier (1 to 35, each band of five opened by the guardian of the one before)
+  whose random options hold its map and up to four modifiers (more monsters, or monsters with more HP, attack, speed,
+  FLEE, DEF or HIT, or a clock that pays for a fast clear). Monsters are raised to level 98 + 4 per tier. A fifth
+  objective, the Rift, fills a kill bar that calls the map's boss. The chest is Act 5's with EXP and finds that grow
+  with the tier and the modifiers, and usually a Waystone back; the map's own uniques drop three times as often. The
+  Atlas opens a plain Tier 1 for free and sells plain Waystones up to one tier past the account's best clear for Marks.
+  Monsters on Act 5's maps and in the later Memory Rifts drop Tier 1 to 3 Waystones, and those of level 105 and up
+  anywhere ones of about their own level, elites and bosses far more often than the rest. The Atlas also works Waystones
+  with the shards, and with catalysts that bring monsters of a race or element with cards; a Corruption Shard is final
+  and may change the tier. The Atlas and the run's
   brief show each Waystone's recommended attack and defense power (F_WayRec), from its tier and its Hardened, Armored,
   Savage and Hasty modifiers; advice only.
 - Fortune (npc/custom/fortune.txt, ENDGAME.md section 9): the account gains six charges a day and banks up to 42.
@@ -2313,6 +2314,12 @@ in depth; a few starting points:
   has hurt gets the next one, with more HP and attack and better pay (F_WayDrafted, F_WayRedraft), and clearing a fair
   copy adds a find to the chest. Its guardian, Redline, gives orders to follow within 4 seconds (F_WayOrder), and earns
   the sixth Honor, Revision's Eye.
+- The Limbo band (npc/custom/waystones.txt, #308): Waystone Tiers 31 to 35 (items 60805-60809, monsters at level 222 to
+  238), opened by killing the Revision guardian, on copies of the Standstill's five maps, each with its map's own trick
+  (standstill, echo, aging and goback, and Tarry's town in #waytown). The maps' monsters already have fourth-class HP
+  and ATK, so those of level 200 and up skip the band's raise ($@WayBandOwn). One of every three pack monsters is Early
+  (F_WayEarly): when it dies, what's around it stops for 5 seconds and pays twice (F_WayStops).
+  Its guardian, Stalemate, plays chess on a board of its own (F_WayBoard), and earns the ninth Honor, Limbo's Tempo.
 - The Atlas tree (npc/custom/atlas.txt, #236): 30 nodes in six branches that change what an account's Waystone runs
   hold, taken at the Star Atlas or on the portal's Atlas tree page with up to 20 points from Map Stars, Waystone tiers
   and guardians. #AtlasTree holds a bit per node, and the scripts ask for one by name (F_AtlasHas). A run copies its

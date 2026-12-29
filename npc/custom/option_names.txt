@@ -987,6 +987,11 @@ OnInit:
 	.Text$[988] = "S.MATK +%d";
 	.Text$[989] = "RES +%d";
 	.Text$[990] = "MRES +%d";
+	.Text$[991] = "Map: The Standing Sea";
+	.Text$[992] = "Map: Tarry";
+	.Text$[993] = "Map: The Splash";
+	.Text$[994] = "Map: The Backwater";
+	.Text$[995] = "Map: The Last Second";
 	.Family$[0] = "STR, AGI, VIT, INT, DEX, LUK";
 	.Family$[1] = "All Stats";
 	.Family$[2] = "Max HP";

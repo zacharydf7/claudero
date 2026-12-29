@@ -10,7 +10,8 @@
   "#WayInfernoGuardian",
   "#WayHavocGuardian",
   "#WayStrifeGuardian",
-  "#WayRevisionGuardian"
+  "#WayRevisionGuardian",
+  "#WayLimboGuardian"
  ],
  "branches": [
   "Monsters",

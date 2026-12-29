@@ -181,6 +181,54 @@ Body:
       Map: ws_geffen
       X: 153
       Y: 151
+  - Id: 147
+    Name: "Waystone: The Standing Sea"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_sea
+      X: 200
+      Y: 200
+  - Id: 148
+    Name: "Waystone: Tarry"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_tarry
+      X: 180
+      Y: 180
+  - Id: 149
+    Name: "Waystone: The Splash"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_splash
+      X: 200
+      Y: 200
+  - Id: 150
+    Name: "Waystone: The Backwater"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_back
+      X: 150
+      Y: 150
+  - Id: 151
+    Name: "Waystone: The Last Second"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_last
+      X: 120
+      Y: 120
+  - Id: 152
+    Name: "Waystone: The Long Game"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_board
+      X: 60
+      Y: 26
   # --- End of Waystone maps ---
   # The Ventures (npc/custom/ventures.txt), like the acts' instances: no time limit, emptied after five minutes with
   # nobody inside.
