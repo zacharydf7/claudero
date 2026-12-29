@@ -265,6 +265,13 @@ did in that minute, another you does again in every minute after it. So you hold
 stop Overtime while the rest of you work. The [Relics guide](/guide/relics) explains how it works, and [the walkthrough](/wiki/five) has
 a plan that works alone.
 
+## Thanatos Tower
+
+The third Memory Instance, for one player or a party, from level 229, once you've finished **The Clock**. Torhild opens it. In the tower
+it's still the last day of Thanatos' war, and somebody has to go up and tell him it's over. It's the one to pick when you just want to
+fight: six floors of angels and pieces of Thanatos, and at the top the man himself, who uses everything you climbed past against you.
+The [Relics guide](/guide/relics) explains how it works, and [the walkthrough](/wiki/tower) has what each floor does.
+
 ## What it's good for
 
 - **Standstill Tempering Stones** from any of its creatures, for refining past +10 and for [re-forging gear into the
@@ -282,6 +289,7 @@ a plan that works alone.
   and the [Uniques page](/uniques) lists them all.
 - **Plus One,** an accessory for any class, from Everyone in Their Places. Its relics buy it too.
 - **Crew of One,** a garment for any class, from Five of You. Its relics buy it too.
+- **All Those Stairs,** shoes for any class, from Thanatos Tower. Its relics buy them too.
 - **Five more from the bosses,** one each, for any class, except that a Night Watch can't use the shield. They aren't
   sold anywhere.
 

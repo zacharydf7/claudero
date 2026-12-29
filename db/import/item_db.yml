@@ -3726,6 +3726,15 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Thanatos Tower (npc/custom/thanatos_tower.txt, #308)
+  - Id: 60804
+    AegisName: Worn_Stair
+    Name: Worn Stair
+    Type: Etc
+    Buy: 10
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -37809,6 +37818,24 @@ Body:
       bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
       autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61766; }";
       bonus bMaxHP,2400; bonus bFlee,48;
+  - Id: 61767
+    AegisName: All_Those_Stairs
+    Name: All Those Stairs
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 54
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 215
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      if (@charge61767) { bonus2 bAddClass,Class_All,5*@charge61767; bonus2 bMagicAddClass,Class_All,5*@charge61767; }
+      bonus bMaxHP,3100; bonus bSpeedRate,10;
   - Id: 61739
     AegisName: Bated_Breath
     Name: Bated Breath
@@ -88871,6 +88898,46 @@ Body:
       bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
       autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61766; }";
       bonus bMaxHP,2400; bonus bFlee,48;
+  - Id: 687671
+    AegisName: All_Those_Stairs_S1
+    Original: All_Those_Stairs
+    Name: All Those Stairs
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 54
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 215
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      if (@charge61767) { bonus2 bAddClass,Class_All,5*@charge61767; bonus2 bMagicAddClass,Class_All,5*@charge61767; }
+      bonus bMaxHP,3100; bonus bSpeedRate,10;
+  - Id: 687672
+    AegisName: All_Those_Stairs_S2
+    Original: All_Those_Stairs
+    Name: All Those Stairs
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 54
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 215
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      if (@charge61767) { bonus2 bAddClass,Class_All,5*@charge61767; bonus2 bMagicAddClass,Class_All,5*@charge61767; }
+      bonus bMaxHP,3100; bonus bSpeedRate,10;
   - Id: 687391
     AegisName: Bated_Breath_S1
     Original: Bated_Breath

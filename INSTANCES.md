@@ -225,6 +225,21 @@ Quay. It's ours too (npc/custom/five_of_you.txt), in the Winding Room, a map of 
   he takes 20% more for each body around him after the first, so it pays to have been there before.
 - **Pay.** The creatures give twice their EXP the first time a minute is played, and nothing when it's played again.
 
+**Thanatos Tower (#308)** is the Standstill's third, opened by Torhild from level 229, once a character has finished The Clock.
+The maps are the official Memory of Thanatos', whose monsters came without stats or a script, so both are ours
+(npc/custom/thanatos_tower.txt). The other two are puzzles, so this one is for whoever wants to fight.
+
+- **Every floor is the same job.** Everything on it has to die, then a piece of Thanatos comes and the way up opens. What
+  changes is how a floor hurts: pairs that call each other back, fire, healers, quakes under the players' feet.
+- **The four memories' order is drawn for each run,** and it's the order in which Thanatos takes them up in the last room, so
+  every hazard is learned on its own floor before it comes with him.
+- **On Anger's floor the players set the pace.** Four statues wake a boss each, one by one or all at once.
+- **Statues instead of a wait.** Officially one of five statues has to be broken and he has to be left alone for a minute at
+  the end. Here the one that counts is marked, breaking it brings him there for 20 seconds of double damage, and at 30% only
+  what nobody broke comes back. A fast build can ignore them all.
+- **HP.** A piece takes the middle fourth class about 20 seconds in the calculator, and Thanatos, with the official 442 million,
+  a little over three minutes.
+
 **Relics (#193).** Bangungot Hospital was the pilot for PROGRESSION.md's relic exchanges, and phase 6 gave the other
 five theirs, as every one added since has its own: 3 relics for every clear (12 in the Endless Tower, less what its
 brazier skips), 5 more in the last boss's locked chest (20), and a unique the boss drops 2% of the time and the relics
@@ -255,6 +270,7 @@ portal's Relics page:
 | The Cape He Forgot (the Tomb of Remorse) | 180 Candle End | 60 |
 | Plus One (Everyone in Their Places) | 180 Torn Invitation | 60 |
 | Crew of One (Five of You) | 180 Punched Time Card | 60 |
+| All Those Stairs (Thanatos Tower) | 180 Worn Stair | 60 |
 | Night Nurse's Lamp | 300 Ancient Grudge | 52 |
 | Bayani Bangungot Boots of Nightmare | 60 Ancient Grudge, 2 Piece of Bangungot's Spirit, the plain boots | 11 |
 | Bangungot Agimat Tattoo | 60 Ancient Grudge, 3 Bangungot Doll | 11 |

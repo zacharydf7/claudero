@@ -332,6 +332,10 @@ Body:
       Map: a6_wind
       X: 57
       Y: 24
+  - Id: 66
+    # The official Memory of Thanatos, with a run of ours (npc/custom/thanatos_tower.txt, #308). Its maps are the official ones.
+    TimeLimit: 0
+    IdleTimeOut: 300
   - Id: 63
     # Tomb of Remorse
     TimeLimit: 0

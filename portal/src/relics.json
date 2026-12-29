@@ -730,5 +730,36 @@
    }
   ],
   "hats": []
+ },
+ {
+  "instance": "Thanatos Tower",
+  "guide": "Torhild in Selvage",
+  "boss": 20785,
+  "bossLevel": 233,
+  "run": "Mem18",
+  "pays": [
+   60804,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 60804,
+    "dust": 5,
+    "perClear": 3
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61767,
+    "price": [
+     [
+      60804,
+      180
+     ]
+    ]
+   }
+  ],
+  "hats": []
  }
 ]

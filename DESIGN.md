@@ -1115,6 +1115,9 @@ to the next, so a new player always knows where to go and never has to look up a
   killed. A self is an NPC dressed as the player that does the same in every later minute. unitdamagedby and lasthitskill
   read what a player did, and unitdamage can show another unit as the attacker. Numbers of its own (.Beats, .FoeAt) are all
   in beats.
+- Thanatos Tower (#308, thanatos_tower.txt) is a Memory Instance, in INSTANCES.md. A memory's number is its bit in 'Frags,
+  'Holds and 'Broken, its floor's map less three, and its place in every list. Its hazard is one function (S_Sorrow,
+  S_Despair) for its own floor and for the last room.
 - The camps, every field and dungeon floor from Act 1 to the Standstill and Gloamhaven Manor are maps of our own, and
   so are the five act instances and the Waystone maps and Labyrinth floors that copy an area. The other act maps, the
   Memory Rifts and the other instances are clones of official maps with their own names, monsters and NPCs, so official

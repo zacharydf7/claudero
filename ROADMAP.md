@@ -54,6 +54,9 @@ item on the board.
   and carry, a gardener at the other end, and knots that raise a unique's rank without a spare copy.
 - Homunculi that keep up after level 99 (#324): more damage to monsters, set by their owner's level, fixes for what the
   switch to renewal broke, a stronger Dieter, and a Homunculus S that can become another one for zeny.
+- Thanatos Tower, the Standstill's third instance (#308): the official map of his last day, seven floors for whoever wants to
+  fight, and Thanatos at the top with everything the players climbed past. With shoes that hit harder with each new kind of
+  monster.
 - Five of You, the Standstill's second instance (#308): a clock that takes a crew of five to wind inside a minute, and one
   player who does each of the five jobs in turn, next to all the ones who did the others. With a garment that makes five
   of its wearer.

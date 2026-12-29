@@ -6356,6 +6356,22 @@ if (.@now >= @crewend)
 	break;
 for (.@n = callfunc("F_UniqueAreaCast", @skillused, @skilllevel, @skillx, @skilly, 7, 4, @skilltarget); .@n < 4; .@n++)
 	uniquecast @skillused, @skilllevel, @skilltarget;''', jobs='all', exclusive=True, look=2527),
+    # Thanatos Tower's, from the Broken Memory of Thanatos (npc/custom/thanatos_tower.txt).
+    Unique(61767, 'All Those Stairs', 2405, 215, [], 'He carried them all down. You only have to go up.', [
+        ('All stats +13, ATK +13%, MATK +13%', 'bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;'),
+        ('Each new kind of monster you kill makes you do 5% more damage, up to five kinds. You forget them all after 20 '
+         'seconds without a kill', None),
+        (None, 'if (@charge61767) { bonus2 bAddClass,Class_All,5*@charge61767; '
+               'bonus2 bMagicAddClass,Class_All,5*@charge61767; }'),
+        ('Max HP +3100, movement speed +10%', 'bonus bMaxHP,3100; bonus bSpeedRate,10;'),
+    ], step='after 45 seconds', kill='''.@keep = 20 + 25 * callfunc("F_UniqueStep", 61767);
+if (!@charge61767)
+	deletearray @stairkind;
+if (inarray(@stairkind, killedrid) < 0 && getarraysize(@stairkind) < 5) {
+	@stairkind[getarraysize(@stairkind)] = killedrid;
+	callfunc "F_UniqueCharge", 61767, 5, .@keep, "Kinds";
+} else
+	@chargeend61767 = gettimetick(0) + .@keep * 1000;''', jobs='all', exclusive=True, look=2418),
     # The Standstill's fourth-class uniques (#308): a second way to play for each class.
     Unique(61739, 'Bated Breath', 2503, 215, ['DK_DRAGONIC_BREATH'], 'Held since the evening it stopped.',
            unmade('garment', 'STR', 'VIT', 'POW') + [

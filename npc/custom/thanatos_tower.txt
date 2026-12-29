@@ -1,0 +1,775 @@
+//===== Thanatos Tower =======================================
+//= A Memory Instance (memory_instances.txt, #308) for the Standstill, on the official maps of the Memory of Thanatos,
+//= which came to rAthena without a script. In the tower it's still the last day of his war. It's the band's run for whoever
+//= wants to fight: seven floors, and nothing to work out but whom to hit first.
+//= - The first floor: Observations, who want nobody to go up.
+//= - Four memories, in an order drawn for each run ('Order): Hatred, Agony, Sorrow and Despair. Each has its own angels
+//=   and its own way to hurt (S_Hatred to S_Despair), and when the angels are gone, a piece of him comes (S_Piece), who
+//=   carries its fragment ('Frags).
+//= - Anger: four statues take the fragments, and each wakes one more of his.
+//= - Thanatos (S_Fight): he takes up the memories in the order the players climbed them, and Anger last. What each does on
+//=   its own floor is back for as long as he holds it, until somebody breaks its statue, out on one of the five arms.
+//=   At .Breaks percent of his HP he breaks, and every memory whose statue still stands comes back at once.
+//= 'Floor is where the run is: 0 the first floor, 1 to 4 the memories, 5 Anger, 6 the last room, 7 the fight, 8 all over.
+//= A memory's number is its bit in 'Frags, 'Holds and 'Broken: 0 Hatred, 1 Agony, 2 Sorrow, 3 Despair, 4 Anger.
+//============================================================
+
+1@thts	mapflag	loadevent
+2@thts	mapflag	loadevent
+3@thts	mapflag	loadevent
+4@thts	mapflag	loadevent
+5@thts	mapflag	loadevent
+6@thts	mapflag	loadevent
+7@thts	mapflag	loadevent
+8@thts	mapflag	loadevent
+// Thanatos comes to a statue that breaks
+8@thts	mapflag	monster_noteleport	off
+
+// OnPCLoadMapEvent doesn't run in an instance's own scripts, so this one passes it on.
+-	script	TowerLoad	-1,{
+	end;
+
+OnPCLoadMapEvent:
+	.@run = instance_id(IM_PARTY);
+	for (.@i = 1; .@i <= 8; .@i++) {
+		if (strcharinfo(3) == instance_mapname(.@i + "@thts", .@run))
+			doevent instance_npcname("ThanatosTower", .@run) + "::OnMarks";
+	}
+	end;
+}
+
+1@thts,1,1,0	script	ThanatosTower	-1,{
+	end;
+
+OnInit:
+	setarray .Memory$, "Hatred", "Agony", "Sorrow", "Despair", "Anger";
+	setarray .Color, 0x5577FF, 0x55CC55, 0xBB66EE, 0xFF5544, 0x999999;	// of the fragments, and so of the marks
+	// Who's on each floor, from the first to Anger's
+	.Watch = 20800;			// Observation
+	setarray .Pair, 20788, 20787;		// Happy Giver and Empathizer
+	setarray .Angel, 0, 20790, 20791, 20789;	// Shelter, Solace, Retribution
+	setarray .Piece, 20796, 20799, 20798, 20797;	// Odium, Dolor, Maero, Despero
+	setarray .Woken, 20792, 20794, 20795, 20793;	// Anger, Resentment, Regret, Horror
+	setarray .PieceX, 70, 55, 132, 62;
+	setarray .PieceY, 173, 140, 124, 45;
+	setarray .OutX, 114, 92, 170, 92;	// the way out of each memory
+	setarray .OutY, 43, 146, 138, 36;
+	setarray .UpX, 173, 174, 32, 182, 15, 181;	// where each flight of stairs goes up
+	setarray .UpY, 372, 288, 166, 166, 15, 15;
+	setarray .PairX, 32, 40, 32, 56, 40, 100, 108, 100, 80, 108;
+	setarray .PairY, 70, 98, 145, 178, 120, 150, 120, 98, 60, 70;
+	setarray .StatueX, 103, 154, 161, 96;	// Anger's: Hatred, Agony, Sorrow, Despair
+	setarray .StatueY, 17, 17, 57, 57;
+	setarray .ArmX, 141, 206, 195, 88, 70;
+	setarray .ArmY, 213, 160, 86, 85, 167;
+	setarray .Takes, 100, 86, 72, 58, 44;	// the percent of his HP at which he takes up the next memory
+	.Breaks = 30;
+	.Boss = 20784;
+	.Broken = 20785;
+	.CX = 136;
+	.CY = 138;
+	end;
+
+OnInstanceInit:
+	'Me$ = instance_npcname("ThanatosTower");
+	for (.@i = 1; .@i <= 8; .@i++)
+		'Map$[.@i] = instance_mapname(.@i + "@thts");
+	for (.@i = 0; .@i < 4; .@i++)
+		'Order[.@i] = .@i;
+	for (.@i = 3; .@i > 0; .@i--) {
+		.@k = rand(.@i + 1);
+		.@was = 'Order[.@i];
+		'Order[.@i] = 'Order[.@k];
+		'Order[.@k] = .@was;
+	}
+	'Order[4] = 4;
+	for (.@i = 0; .@i < 5; .@i++)
+		'Arm[.@i] = .@i;
+	for (.@i = 4; .@i > 0; .@i--) {
+		.@k = rand(.@i + 1);
+		.@was = 'Arm[.@i];
+		'Arm[.@i] = 'Arm[.@k];
+		'Arm[.@k] = .@was;
+	}
+	for (.@i = 0; .@i < 6; .@i++)
+		disablenpc instance_npcname("#ttout" + .@i);
+	for (.@i = 0; .@i < 5; .@i++) {
+		movenpc instance_npcname(.Memory$[.@i] + "#tts" + .@i), .ArmX['Arm[.@i]], .ArmY['Arm[.@i]];
+		disablenpc instance_npcname(.Memory$[.@i] + "#tts" + .@i);
+	}
+	disablenpc instance_npcname("Observation#ttb");
+	// a few on the stairs, too
+	setarray .@x1, 100, 40, 190, 20, 190;
+	setarray .@x2, 160, 77, 227, 61, 227;
+	setarray .@y1, 280, 162, 162, 12, 12;
+	setarray .@y2, 295, 227, 227, 77, 77;
+	for (.@i = 0; .@i < 5; .@i++)
+		areamonster 'Map$[1], .@x1[.@i], .@y1[.@i], .@x2[.@i], .@y2[.@i], "--ja--", .Watch, 4;
+	callsub S_Fill;
+	initnpctimer;
+	end;
+
+// S_Foes <map>, <x1>, <y1>, <x2>, <y2>, <monster>, <count>
+S_Foes:
+	areamonster 'Map$[getarg(0)], getarg(1), getarg(2), getarg(3), getarg(4), "--ja--", getarg(5), getarg(6),
+		'Me$ + "::OnFoe";
+	for (.@f = 0; .@f < getarg(6); .@f++)
+		setunitdata $@mobid[.@f], UMOB_KILLEVENT, 1;	// loot, the Bestiary and the rest count them (mob.cpp)
+	return;
+
+// S_At: the number of the map the run's fighting is on.
+S_At:
+	if (!'Floor)
+		return 2;
+	if ('Floor < 5)
+		return 3 + 'Order['Floor - 1];
+	return 'Floor == 5 ? 7 : 8;
+
+// S_Fill: the angels of the floor the run has come to.
+S_Fill:
+	.@at = callsub(S_At);
+	'Tick = 'Came = 0;
+	switch (.@at) {
+	case 2:
+		callsub S_Foes, 2, 26, 110, 64, 154, .Watch, 7;
+		callsub S_Foes, 2, 26, 26, 64, 100, .Watch, 7;
+		callsub S_Foes, 2, 76, 26, 112, 100, .Watch, 7;
+		callsub S_Foes, 2, 76, 110, 112, 154, .Watch, 7;
+		break;
+	case 3:
+		for (.@i = 0; .@i < getarraysize(.PairX); .@i++) {
+			for (.@k = 0; .@k < 2; .@k++) {
+				callsub S_Twin, .@i, .@k, .PairX[.@i] + .@k, .PairY[.@i];
+			}
+		}
+		break;
+	case 4: callsub S_Foes, 4, 12, 92, 88, 164, .Angel[1], 16; break;
+	case 5: callsub S_Foes, 5, 91, 92, 166, 164, .Angel[2], 14; break;
+	case 6: callsub S_Foes, 6, 13, 14, 88, 86, .Angel[3], 16; break;
+	}
+	return;
+
+// S_Twin <pair>, <which>, <x>, <y>
+S_Twin:
+	monster 'Map$[3], getarg(2), getarg(3), "--ja--", .Pair[getarg(1)], 1, 'Me$ + "::OnFoe";
+	'Twin[getarg(0) * 2 + getarg(1)] = $@mobid[0];
+	setunitdata $@mobid[0], UMOB_KILLEVENT, 1;
+	return;
+
+// OnFoe: one of a floor's angels has fallen. Its killer may be gone by now.
+OnFoe:
+	if ('Floor > 4)
+		end;
+	.@left = mobcount('Map$[callsub(S_At)], 'Me$ + "::OnFoe");
+	if (playerattached() && (.@left < 4 || .@left % 5 == 0))
+		showscript .@left + " left", getcharid(3), AREA;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.@at = callsub(S_At);
+	if (!getmapusers('Map$[.@at]))
+		end;
+	'Tick++;
+	if ('Floor == 7) {
+		callsub S_Fight;
+		end;
+	}
+	if ('Floor == 5) {
+		callsub S_Statues;
+		end;
+	}
+	if ('Floor > 5)
+		end;
+	if ('Came) {
+		if (!callfunc("F_Alive", 'Boss)) {
+			callsub S_Last, .@at;
+			callsub S_Climbed;
+			end;
+		}
+	}
+	if ('Floor) {
+		switch ('Order['Floor - 1]) {
+		case 0: callsub S_Hatred; break;
+		case 2: callsub S_Sorrow, 5; break;
+		case 3: callsub S_Despair, 6; break;
+		}
+	}
+	.@left = mobcount('Map$[.@at], 'Me$ + "::OnFoe");
+	if (.@left < 4 && 'Tick % 3 == 0)
+		callsub S_Last, .@at;
+	if (!'Came && !.@left)
+		callsub S_Piece;
+	end;
+
+// S_Last <map>: a floor's last three show on everybody's minimap.
+S_Last:
+	freeloop(1);
+	.@n = getmapunits(BL_MOB, 'Map$[getarg(0)], .@gids);
+	for (.@i = 0; .@i < .@n && .@left < 3; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		// not a player's own: the angels are the IDs between these two
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] < .Pair[1] || .@mob[UMOB_MOBID] > .Watch)
+			continue;
+		.@x[.@left] = .@mob[UMOB_X];
+		.@y[.@left] = .@mob[UMOB_Y];
+		.@left++;
+	}
+	.@n = getmapunits(BL_PC, 'Map$[getarg(0)], .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		for (.@k = 0; .@k < 3; .@k++)
+			viewpoint .@k < .@left ? 1 : 2, .@x[.@k], .@y[.@k], 10 + .@k, 0xFFFFFF;
+	}
+	if (.@n)
+		detachrid;
+	return;
+
+// S_Piece: the floor's angels are gone. On the first floor that's all, and on the others a piece of him comes.
+S_Piece:
+	callsub S_Last, callsub(S_At);
+	if (!'Floor) {
+		callsub S_Climbed;
+		return;
+	}
+	.@m = 'Order['Floor - 1];
+	'Came = true;
+	monster 'Map$[3 + .@m], .PieceX[.@m], .PieceY[.@m], "--ja--", .Piece[.@m], 1;
+	'Boss = $@mobid[0];
+	callfunc "F_MemBossHp", 'Boss, 'Map$[3 + .@m];
+	callsub S_Say, 3 + .@m, .Memory$[.@m] + " has nobody left to send. It comes itself. (It's marked on your map.)",
+		0xFFB366;
+	callsub S_Remark, 3 + .@m;
+	return;
+
+// S_Climbed: a floor is done, and the way up opens.
+S_Climbed:
+	.@at = callsub(S_At);
+	if (!'Floor)
+		callsub S_Say, 2, "Nobody is left to watch this floor. The way up is marked on your map.";
+	else {
+		.@m = 'Order['Floor - 1];
+		.@out = .@m + 1;
+		'Frags |= 1 << .@m;
+		callsub S_Say, .@at, "You have the Fragment of " + .Memory$[.@m] + ". The way up is marked on your map.", 0x99DD77;
+	}
+	enablenpc instance_npcname("#ttout" + .@out);
+	'Floor++;
+	callsub S_Remark, .@at;
+	if ('Floor < 5)
+		callsub S_Fill;
+	return;
+
+// S_Say <map>, "<text>"{, <color>}
+S_Say:
+	mapannounce 'Map$[getarg(0)], getarg(1), bc_map, getarg(2, 0xFFCC44);
+	return;
+
+// OnMarks: the attached player has just come onto one of the maps (TowerLoad).
+OnMarks:
+	callsub S_Marks, inarray('Map$, strcharinfo(3));
+	end;
+
+// S_Marks <map>: the attached player's minimap shows the way up once it's open, a piece of him, the statues that wait for
+// a fragment, and in the last room, him, the statues of what he holds, and the way out.
+S_Marks:
+	.@at = getarg(0);
+	if (.@at == 1) {
+		.@f = min('Floor, 5);
+		viewpoint 1, .UpX[.@f], .UpY[.@f], 1, 0x99DD77;
+	} else if (.@at == 2)
+		viewpoint 'Floor ? 1 : 2, 114, 166, 1, 0x99DD77;
+	else if (.@at < 7) {
+		.@m = .@at - 3;
+		viewpoint 'Frags & 1 << .@m ? 1 : 2, .OutX[.@m], .OutY[.@m], 1, 0x99DD77;
+		viewpoint 'Came && !('Frags & 1 << .@m) ? 1 : 2, .PieceX[.@m], .PieceY[.@m], 2, 0xFF5544;
+	} else if (.@at == 7) {
+		for (.@i = 0; .@i < 4; .@i++)
+			viewpoint 'Laid & 1 << .@i ? 2 : 1, .StatueX[.@i], .StatueY[.@i], 2 + .@i, .Color[.@i];
+		viewpoint 'Floor > 5 ? 1 : 2, 129, 52, 1, 0x99DD77;
+	} else {
+		for (.@i = 0; .@i < 5; .@i++)
+			viewpoint 'Floor == 7 && 'Holds & 1 << .@i ? 1 : 2, .ArmX['Arm[.@i]], .ArmY['Arm[.@i]], 1 + .@i, .Color[.@i];
+		viewpoint 'Floor == 6 ? 1 : 2, .CX, .CY, 6, 0xFF5544;
+		viewpoint 'Floor == 8 ? 1 : 2, 131, 150, 7, 0x99DD77;	// Observation, who takes them back
+	}
+	return;
+
+// S_Remark <map>
+S_Remark:
+	.@n = getmapunits(BL_PC, 'Map$[getarg(0)], .@aids);
+	for (.@k = 0; .@k < .@n; .@k++) {
+		if (attachrid(.@aids[.@k]))
+			callsub S_Marks, getarg(0);
+	}
+	if (.@n)
+		detachrid;
+	return;
+
+//----- The memories -----
+// Hatred: whoever is left of a pair calls the other back after 6 seconds, twice at most.
+S_Hatred:
+	for (.@i = 0; .@i < getarraysize(.PairX); .@i++) {
+		.@one = callfunc("F_Alive", 'Twin[2 * .@i]);
+		.@two = callfunc("F_Alive", 'Twin[2 * .@i + 1]);
+		if (.@one == .@two || 'Calls[.@i] == 2) {
+			'PairAt[.@i] = 0;
+			continue;
+		}
+		if (!'PairAt[.@i]) {
+			'PairAt[.@i] = 'Tick + 6;
+			emotion ET_CRY, 'Twin[2 * .@i + !.@one];
+			continue;
+		}
+		if ('Tick < 'PairAt[.@i])
+			continue;
+		'PairAt[.@i] = 0;
+		'Calls[.@i]++;
+		getunitdata 'Twin[2 * .@i + !.@one], .@mob;
+		callsub S_Twin, .@i, .@one, .@mob[UMOB_X], .@mob[UMOB_Y];
+	}
+	return;
+
+// S_Sorrow <map>: every 2 seconds, each Solace gives everything within 4 cells of her 4% of its HP back, and Thanatos 1%,
+// three of them at most. The ones who do have a heart over their heads.
+S_Sorrow:
+	if ('Tick % 2)
+		return;
+	.@n = getmapunits(BL_MOB, 'Map$[getarg(0)], .@gids);
+	freeloop(1);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_MOBID] == .Angel[2]) {
+			.@who[.@s] = .@gids[.@i];
+			.@sx[.@s] = .@mob[UMOB_X];
+			.@sy[.@s] = .@mob[UMOB_Y];
+			.@s++;
+		}
+		if (.@mob[UMOB_HP] < .@mob[UMOB_MAXHP]) {
+			.@gid[.@h] = .@gids[.@i];
+			.@hx[.@h] = .@mob[UMOB_X];
+			.@hy[.@h] = .@mob[UMOB_Y];
+			.@hp[.@h] = .@mob[UMOB_HP];
+			.@most[.@h] = .@mob[UMOB_MAXHP];
+			.@h++;
+		}
+	}
+	for (.@i = 0; .@i < .@h; .@i++) {
+		.@heal = 0;
+		for (.@k = 0; .@k < .@s; .@k++) {
+			.@away = distance(.@hx[.@i], .@hy[.@i], .@sx[.@k], .@sy[.@k]);
+			if (.@away && .@away <= 4) {
+				.@heal += 4;
+				.@gave[.@k] = true;
+			}
+		}
+		if (!.@heal)
+			continue;
+		.@heal = min(12, .@heal + 0);
+		if (.@gid[.@i] == 'Boss)
+			.@heal /= 4;
+		.@now = .@hp[.@i];
+		.@max = .@most[.@i];
+		setunitdata .@gid[.@i], UMOB_HP, min(.@max, .@now + .@max / 100 * .@heal);
+	}
+	for (.@k = 0; .@k < .@s; .@k++) {
+		if (.@gave[.@k])
+			emotion ET_THROB, .@who[.@k];
+	}
+	return;
+
+// S_Despair <map>: every 6 seconds, the floor shakes where up to three of the players stand, 2 seconds after it's marked.
+S_Despair:
+	.@map$ = 'Map$[getarg(0)];
+	if ('Tick % 6 == 0) {
+		.@n = getmapunits(BL_PC, .@map$, .@aids);
+		for ('Quakes = 0; .@n && 'Quakes < 3; 'Quakes++) {
+			.@k = rand(.@n);
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@k];
+			deletearray .@aids[.@k], 1;
+			.@n--;
+			'QuakeX['Quakes] = .@x;
+			'QuakeY['Quakes] = .@y;
+			.@mark$ = instance_npcname("#ttq" + getarg(0) + 'Quakes);
+			movenpc .@mark$, .@x, .@y;
+			specialeffect EF_LOCKON, AREA, .@mark$;
+		}
+	} else if ('Tick % 6 == 2) {
+		for (.@i = 0; .@i < 'Quakes; .@i++) {
+			specialeffect EF_CRASHEARTH, AREA, instance_npcname("#ttq" + getarg(0) + .@i);
+			callfunc "F_Burst", .@map$, 'QuakeX[.@i], 'QuakeY[.@i], 2, 25,
+				"The floor fell away under you. It was marked.";
+		}
+		'Quakes = 0;
+	}
+	return;
+
+//----- Anger's floor -----
+// OnLay: the attached player lays the fragment at statue @ttstatue.
+OnLay:
+	if ('Floor != 5 || 'Laid & 1 << @ttstatue)
+		end;
+	.@i = @ttstatue;
+	'Laid |= 1 << .@i;
+	monster 'Map$[7], .StatueX[.@i] + (.@i % 3 ? -3 : 3), .StatueY[.@i] + (.@i < 2 ? 3 : -3), "--ja--", .Woken[.@i], 1;
+	'Woke[.@i] = $@mobid[0];
+	callfunc "F_MemBossHp", 'Woke[.@i], 'Map$[7];
+	unitattack 'Woke[.@i], getcharid(3);
+	soundeffectall "effect\\ef_firewall.wav", 0, 'Map$[7];
+	callsub S_Say, 7, getmonsterinfo(.Woken[.@i], MOB_NAME) + " wakes up beside the statue.", 0xFFB366;
+	callsub S_Remark, 7;
+	end;
+
+S_Statues:
+	if ('Laid != 15)
+		return;
+	for (.@i = 0; .@i < 4; .@i++) {
+		if (callfunc("F_Alive", 'Woke[.@i]))
+			return;
+	}
+	'Floor = 6;
+	enablenpc instance_npcname("#ttout5");
+	callsub S_Say, 7, "The way up opens in the middle of the floor. There's somebody up there.";
+	callsub S_Remark, 7;
+	return;
+
+//----- Thanatos -----
+OnFight:
+	if ('Floor != 6)
+		end;
+	'Floor = 7;
+	disablenpc instance_npcname("Thanatos#tt");
+	callsub S_Come, .Boss, .CX, .CY, 100;
+	getunitdata 'Boss, .@mob;
+	setunitdata 'Boss, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .Breaks;	// so no blow can take him past S_Shatter
+	unitattack 'Boss, getcharid(3);
+	'Tick = 'Next = 'Holds = 'Broken = 'Weak = 0;
+	for (.@i = 0; .@i < 5; .@i++)
+		enablenpc instance_npcname(.Memory$[.@i] + "#tts" + .@i);
+	callsub S_Remark, 8;
+	end;
+
+// S_Come <monster>, <x>, <y>, <percent of HP>
+S_Come:
+	monster 'Map$[8], getarg(1), getarg(2), "--ja--", getarg(0), 1;
+	'Boss = $@mobid[0];
+	.@hp = callfunc("F_MemBossHp", 'Boss, 'Map$[8]);
+	setunitdata 'Boss, UMOB_HP, .@hp / 100 * getarg(3);
+	return;
+
+S_Fight:
+	if ('MemDone) {		// F_MemClear
+		callsub S_Won;
+		return;
+	}
+	.@near = callfunc("F_Living", 'Map$[8], .CX, .CY, 100);
+	if (!.@near)
+		return;
+	getunitdata 'Boss, .@mob;
+	.@share = .@mob[UMOB_HP] / (.@mob[UMOB_MAXHP] / 100);
+	if ('Weak && 'Tick >= 'Weak) {
+		'Weak = 0;
+		setunitdata 'Boss, UMOB_DAMAGETAKEN, 100;
+	}
+	if (!'Shattered && .@share <= .Breaks) {
+		callsub S_Shatter, .@mob[UMOB_X], .@mob[UMOB_Y];
+		return;
+	}
+	if ('Next < 5 && !'Shattered) {
+		if (.@share <= .Takes['Next])
+			callsub S_Take;
+	}
+	// Hatred: two of its own come to him.
+	if ('Holds & 1 && 'Tick % 15 == 3 && mobcount('Map$[8], 'Me$ + "::OnFoe") < 6) {
+		callsub S_ByHim, .Pair[0], 1;
+		callsub S_ByHim, .Pair[1], 1;
+	}
+	// Agony: fire around one of the players.
+	if ('Holds & 2 && 'Tick % 8 == 1) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@near;
+		setarray .@dx, -4, 4, 0, 0;
+		setarray .@dy, 0, 0, -4, 4;
+		.@skip = rand(4);	// one side stays open
+		for (.@k = 0; .@k < 4; .@k++) {
+			if (.@k != .@skip)
+				unitskillusepos 'Boss, "MG_FIREWALL", 10, .@x + .@dx[.@k], .@y + .@dy[.@k], -30, 0, 0, 1;
+		}
+	}
+	// Sorrow: two Solaces, who keep him well.
+	if ('Holds & 4)
+		callsub S_Sorrow, 8;
+	if ('Holds & 8)
+		callsub S_Despair, 8;
+	// Anger: the ground around him.
+	if ('Holds & 16) {
+		if ('Tick % 10 == 4) {
+			'DriveX = .@mob[UMOB_X];
+			'DriveY = .@mob[UMOB_Y];
+			callfunc "F_BossHold", 'Boss;
+			movenpc instance_npcname("#ttsword"), 'DriveX, 'DriveY;
+			specialeffect EF_LOCKON, AREA, instance_npcname("#ttsword");
+			callsub S_Say, 8, "Thanatos lifts his sword over his head. Get 6 cells away from him!", 0xFFB366;
+		} else if ('Tick % 10 == 7) {
+			specialeffect EF_CRASHEARTH, AREA, instance_npcname("#ttsword");
+			callfunc "F_Burst", 'Map$[8], 'DriveX, 'DriveY, 5, 35, "His sword came down, and the ground with it.";
+			setunitdata 'Boss, UMOB_MODE, getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE);
+			unitattack 'Boss, .@near;
+		}
+	}
+	return;
+
+// S_Take: he takes up the next memory, and lets go of the last.
+S_Take:
+	.@m = 'Order['Next];
+	'Next++;
+	'Holds = 1 << .@m;
+	if ('Weak)
+		'Weak -= 'Tick;
+	'Tick = 0;
+	setarray .@says$, "Thanatos : They hated it, and then they hated me for standing near it.",
+		"Thanatos : Every one of these still hurts. I counted them on the stairs.",
+		"Thanatos : I carried them down myself. All of them. There were a lot of stairs.",
+		"Thanatos : There was an hour when I knew I'd lose. It's still that hour.",
+		"Thanatos : And this is what I won with.";
+	callsub S_Say, 8, .@says$[.@m] + " (" + .Memory$[.@m] + ". Its statue is marked on your map.)", .Color[.@m];
+	if (.@m == 2)
+		callsub S_ByHim, .Angel[2], 2;
+	callsub S_Remark, 8;
+	return;
+
+// S_ByHim <monster>, <count>
+S_ByHim:
+	getunitdata 'Boss, .@mob;
+	callsub S_Foes, 8, .@mob[UMOB_X] - 3, .@mob[UMOB_Y] - 3, .@mob[UMOB_X] + 3, .@mob[UMOB_Y] + 3, getarg(0), getarg(1);
+	return;
+
+// OnBreak: the attached player lays a fragment at the statue of memory @ttstatue, which he holds. The arms are 10 seconds'
+// walk from the middle, so he comes to where it stood.
+OnBreak:
+	.@m = @ttstatue;
+	if ('Floor != 7 || !('Holds & 1 << .@m))
+		end;
+	'Holds &= ~(1 << .@m);
+	'Broken |= 1 << .@m;
+	disablenpc instance_npcname(.Memory$[.@m] + "#tts" + .@m);
+	'Weak = 'Tick + 20;
+	setunitdata 'Boss, UMOB_DAMAGETAKEN, 200;
+	setunitdata 'Boss, UMOB_MODE, getmonsterinfo('Shattered ? .Broken : .Boss, MOB_MODE);
+	unitwarp 'Boss, 'Map$[8], .ArmX['Arm[.@m]], .ArmY['Arm[.@m]];
+	unitattack 'Boss, getcharid(3);
+	soundeffectall "effect\\ef_glasswall.wav", 0, 'Map$[8];
+	callsub S_Say, 8, .Memory$[.@m] + " breaks, and he's there to pick up the pieces. (He takes double damage for 20 "
+		+ "seconds.)", 0x99DD77;
+	callsub S_Remark, 8;
+	end;
+
+// S_Shatter <x>, <y>: he breaks, and everything that hasn't been broken comes back.
+S_Shatter:
+	'Shattered = true;
+	removemonster 'Boss;
+	callsub S_Come, .Broken, getarg(0), getarg(1), .Breaks;
+	'Holds = 31 & ~'Broken;
+	if ('Weak) {
+		'Weak -= 'Tick;
+		setunitdata 'Boss, UMOB_DAMAGETAKEN, 200;
+	}
+	'Tick = 'Quakes = 0;
+	if ('Holds & 4)
+		callsub S_ByHim, .Angel[2], 2;
+	callsub S_Say, 8, 'Holds ? "Thanatos breaks. Everything he was holding comes back at once. (The statues that still "
+		+ "stand are marked on your map.)" : "Thanatos breaks. There's nothing left for him to hold on to.", 0xFF7755;
+	callsub S_Remark, 8;
+	return;
+
+S_Won:
+	'Floor = 8;
+	stopnpctimer;
+	killmonster 'Map$[8], 'Me$ + "::OnFoe";
+	for (.@i = 0; .@i < 5; .@i++)
+		disablenpc instance_npcname(.Memory$[.@i] + "#tts" + .@i);
+	enablenpc instance_npcname("Observation#ttb");
+	callsub S_Say, 8, "Thanatos : Is it over? ...Has it been over for long?", 0x99DD77;
+	callsub S_Remark, 8;
+	return;
+}
+
+//----- Doors -----
+// F_TowerStairs <flight>: takes the attached player to the start of the flight after the first floor (1) or a memory.
+function	script	F_TowerStairs	{
+	setarray .@x, 0, 69, 30, 180, 14, 180;
+	setarray .@y, 0, 287, 223, 223, 73, 73;
+	warp instance_mapname("1@thts"), .@x[getarg(0)], .@y[getarg(0)];
+	return;
+}
+
+// Up from the stairs. The kth flight leads to the kth memory of this run.
+1@thts,173,372,0	script	#ttup0	WARPNPC,1,1,{
+	end;
+
+OnTouch:
+	.@k = atoi(charat(strnpcinfo(2), 4));
+	if (!.@k)
+		.@to = 2;
+	else if (.@k == 5)
+		.@to = 7;
+	else
+		.@to = 3 + 'Order[.@k - 1];
+	setarray .@x, 0, 0, 30, 28, 20, 155, 50, 115;
+	setarray .@y, 0, 0, 166, 43, 96, 100, 17, 16;
+	warp instance_mapname(.@to + "@thts"), .@x[.@to], .@y[.@to];
+	end;
+}
+1@thts,174,288,0	duplicate(#ttup0)	#ttup1	WARPNPC,1,1
+1@thts,32,166,0	duplicate(#ttup0)	#ttup2	WARPNPC,1,1
+1@thts,182,166,0	duplicate(#ttup0)	#ttup3	WARPNPC,1,1
+1@thts,15,15,0	duplicate(#ttup0)	#ttup4	WARPNPC,1,1
+1@thts,181,15,0	duplicate(#ttup0)	#ttup5	WARPNPC,1,1
+// And out of each floor, once it's done: to the flight after it.
+2@thts,114,166,0	script	#ttout0	WARPNPC,1,1,{
+	end;
+
+OnTouch:
+	.@m = atoi(charat(strnpcinfo(2), 5));
+	if (.@m == 5) {
+		warp instance_mapname("8@thts"), 136, 116;
+		end;
+	}
+	callfunc "F_TowerStairs", !.@m ? 1 : 2 + inarray('Order, .@m - 1);
+	end;
+}
+3@thts,114,43,0	duplicate(#ttout0)	#ttout1	WARPNPC,1,1
+4@thts,92,146,0	duplicate(#ttout0)	#ttout2	WARPNPC,1,1
+5@thts,170,138,0	duplicate(#ttout0)	#ttout3	WARPNPC,1,1
+6@thts,92,36,0	duplicate(#ttout0)	#ttout4	WARPNPC,1,1
+7@thts,129,52,0	duplicate(#ttout0)	#ttout5	WARPNPC,1,1
+
+//----- Markers: the quakes on both maps, and where his sword comes down -----
+6@thts,1,1,0	script	#ttq60	HIDDEN_NPC,{
+	end;
+}
+6@thts,1,1,0	duplicate(#ttq60)	#ttq61	HIDDEN_NPC
+6@thts,1,1,0	duplicate(#ttq60)	#ttq62	HIDDEN_NPC
+8@thts,1,1,0	duplicate(#ttq60)	#ttq80	HIDDEN_NPC
+8@thts,1,1,0	duplicate(#ttq60)	#ttq81	HIDDEN_NPC
+8@thts,1,1,0	duplicate(#ttq60)	#ttq82	HIDDEN_NPC
+8@thts,1,1,0	duplicate(#ttq60)	#ttsword	HIDDEN_NPC
+
+//----- Observation, who watches the stairs: where players come in, and at the end -----
+1@thts,79,371,3	script	Observation#tta	20800,{
+	if (!callfunc("F_MemSeen", "Thanatos Tower") && !@towertold) {
+		@towertold = true;
+		mes "[Observation]";
+		mes "You're on the stairs. Nobody's on the stairs. I'd have written it down.";
+		next;
+		mes "[Observation]";
+		mes "I heard the clock start. Down there it's tomorrow, isn't it? It's not tomorrow in here. In here it's the " +
+			"last day of his war, and it has been for a thousand years.";
+		next;
+		mes "[Observation]";
+		mes "He picked up whatever would help him win. ^5577FFHatred,^000000 ^339933agony,^000000 " +
+			"^9944CCsorrow,^000000 ^CC4433despair.^000000 He's still holding them. He won, you know. Nobody could get " +
+			"up there to tell him.";
+		next;
+		mes "[Observation]";
+		mes "I have to try and stop you. We all do. Please don't take it to heart.";
+		next;
+	}
+	mes "[Observation]";
+	setarray .@where$, "the first floor", "the first memory", "the second memory", "the third memory", "the last memory",
+		"Anger", "the top floor", "the top floor", "the top floor";
+	if ('Floor == 8)
+		mes "It's quiet up there. I keep thinking I should write something down.";
+	else
+		mes "You're up to ^0000FF" + .@where$['Floor] + "^000000. There are seven floors. I counted.";
+	next;
+	switch (select(('Floor ? "Take me up to where we were" : "") + ":Back to Selvage:Stay here")) {
+	case 1:
+		if ('Floor > 5)
+			warp instance_mapname("8@thts"), 136, 116;
+		else
+			callfunc "F_TowerStairs", 'Floor;
+		end;
+	case 2:
+		MemBack = 0;
+		warp "a6_camp", $@MemBackX[6], $@MemBackY[6];
+		end;
+	}
+	close;
+}
+
+8@thts,131,150,5	script	Observation#ttb	20800,{
+	mes "[Observation]";
+	mes "I told him what day it is. He asked me to say it again.";
+	mes "^777777She has a pen, and a page with nothing on it. She looks very pleased.^000000";
+	next;
+	if (select("Back to Selvage:Stay") == 2)
+		close;
+	MemBack = 0;
+	warp "a6_camp", $@MemBackX[6], $@MemBackY[6];
+	end;
+}
+
+//----- Anger's four statues -----
+7@thts,103,17,4	script	Statue of Hatred#tta0	4_ENERGY_BLUE,{
+	.@i = atoi(charat(strnpcinfo(2), 3));
+	mes "[" + strnpcinfo(1) + "]";
+	if ('Laid & 1 << .@i) {
+		mes "Its hands are empty now.";
+		close;
+	}
+	setarray .@says$, "Its hands are shut tight around nothing.", "It's bent over, with one hand pressed to its side.",
+		"It carries somebody who isn't there anymore.", "It's looking at the way out.";
+	mes .@says$[.@i];
+	mes "^777777(You have its fragment. Give it back, and whatever is in the statue wakes up. You can wake them one by " +
+		"one, or all at once. When all four are gone, the way up opens in the middle of the floor.)^000000";
+	next;
+	if (select("Lay the fragment in its hands:Not yet") == 2)
+		close;
+	close2;
+	@ttstatue = .@i;
+	doevent instance_npcname("ThanatosTower") + "::OnLay";
+	end;
+}
+7@thts,154,17,4	duplicate(Statue of Hatred#tta0)	Statue of Agony#tta1	4_ENERGY_WHITE
+7@thts,161,57,4	duplicate(Statue of Hatred#tta0)	Statue of Sorrow#tta2	4_ENERGY_YELLOW
+7@thts,96,57,4	duplicate(Statue of Hatred#tta0)	Statue of Despair#tta3	4_ENERGY_RED
+
+//----- The last room: Thanatos, and the five statues of what he holds, which OnInstanceInit puts on the arms -----
+8@thts,136,138,4	script	Thanatos#tt	20784,{
+	mes "[Thanatos]";
+	mes "Stand back. It isn't dead yet.";
+	mes "^777777There's nothing in front of him. There hasn't been for a long time.^000000";
+	next;
+	mes "[Thanatos]";
+	mes "^777777(When he fights, he takes up the memories you've climbed past, one after another. Each has a statue on " +
+		"one of the room's five arms, marked on your map while he holds that memory. Click the statue and it breaks: " +
+		"he loses the memory for good, comes to where the statue stood, and takes double damage for 20 seconds. At " +
+		"30% of his HP, every memory whose statue still stands comes back at once.)^000000";
+	next;
+	if (select("Tell him it's over:Leave him for now") == 2)
+		close;
+	mes "[Thanatos]";
+	mes "That's what it said, too.";
+	close2;
+	doevent instance_npcname("ThanatosTower") + "::OnFight";
+	end;
+}
+
+8@thts,141,213,4	script	Hatred#tts0	20796,{
+	.@m = atoi(charat(strnpcinfo(2), 3));
+	if ('Floor == 7 && 'Holds & 1 << .@m) {
+		@ttstatue = .@m;
+		doevent instance_npcname("ThanatosTower") + "::OnBreak";
+		end;
+	}
+	mes "[" + strnpcinfo(1) + "]";
+	mes 'Floor == 7 ? "It's cold. He isn't holding this one now." : "A statue of somebody he used to be.";
+	close;
+}
+8@thts,206,160,4	duplicate(Hatred#tts0)	Agony#tts1	20799
+8@thts,195,86,4	duplicate(Hatred#tts0)	Sorrow#tts2	20798
+8@thts,88,85,4	duplicate(Hatred#tts0)	Despair#tts3	20797
+8@thts,70,167,4	duplicate(Hatred#tts0)	Anger#tts4	20792

@@ -1053,6 +1053,17 @@ OnNPCKillEvent:
 			}
 		}
 	}
+	// All Those Stairs
+	if (isequipped(61767)) {
+		.@keep = 20 + 25 * callfunc("F_UniqueStep", 61767);
+		if (!@charge61767)
+			deletearray @stairkind;
+		if (inarray(@stairkind, killedrid) < 0 && getarraysize(@stairkind) < 5) {
+			@stairkind[getarraysize(@stairkind)] = killedrid;
+			callfunc "F_UniqueCharge", 61767, 5, .@keep, "Kinds";
+		} else
+			@chargeend61767 = gettimetick(0) + .@keep * 1000;
+	}
 	// Master of Ceremonies
 	if (isequipped(61760)) {
 		if (@encore && ++@n61760 >= 25 - 7 * callfunc("F_UniqueStep", 61760)) {

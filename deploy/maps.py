@@ -20,7 +20,7 @@ the acts' instances (a1_deep to a5_deep) are maps of our own, built from officia
 changed models are in the hubs, market, manor, fields, act1dun, act2 to act5dun, ember, glass, tide, soul, sky, forge,
 unmade, root, still and deep folders of texture/ and model/. All but the manor take only their music, unless they have
 a track, and their sky, unless SKIES gives them another, from the map they're listed as a copy of. The minimaps of the
-official 1@gl_prq and 1@spa2, which the client has none for, are drawn from their grounds' textures.
+official 1@gl_prq, 1@spa2 and 1@thts to 8@thts, which the client has none for, are drawn from their grounds' textures.
 """
 import struct
 import zlib

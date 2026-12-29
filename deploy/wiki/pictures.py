@@ -157,6 +157,8 @@ PLACES = {
     'last-second-wheel': ('last_second', 'Stuck Wheel::#ltspot2'), 'last-second-slate': ('last_second', 'Slate#gr'),
     'places-liv': ('lantern_rise', 'Liv#pl'), 'places-crane': ('lantern_rise', 'Crane Hand#pl3'),
     'five-oddny': ('five_of_you', 'Oddny#fv'), 'five-gate': ('five_of_you', 'Gate#fvg1'),
+    'tower-observation': ('thanatos_tower', 'Observation#tta'), 'tower-statue': ('thanatos_tower', 'Statue of Hatred#tta0'),
+    'tower-thanatos': ('thanatos_tower', 'Thanatos#tt'),
     'glast-agneta': ('glast_fall', 'Sister Agneta#gf'), 'glast-stable': ('glast_fall', 'Stable Hand#gf'),
     'glast-knight': ('glast_fall', 'White Knight#gf'), 'glast-captain': ('glast_fall', 'Khalitzburg#gf'),
     'glast-king': ('glast_fall', 'King Schmidt#gf'), 'tomb-corbin': ('tomb_of_remorse', 'Corbin#tra'),

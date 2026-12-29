@@ -4,7 +4,7 @@ What each Memory Instance pays at every clear, and what its relics buy.
 
 ## Earning relics
 
-The sixteen Memory Instances open from the camps' instance guides, with no cooldowns (see the
+The Memory Instances open from the camps' instance guides, with no cooldowns (see the
 [Rifts guide](/guide/rifts)). Every clear pays each player on the last boss's map, even if they've fallen, at any
 level:
 
@@ -39,14 +39,15 @@ level:
 - **Everyone in Their Places:** 3 Torn Invitation. Torhild opens this one too, from level 215, once you've finished
   **What Were They Doing?**.
 - **Five of You:** 3 Punched Time Card. Torhild opens it too, from level 225, once you've finished **Clear the Quay**.
+- **Thanatos Tower:** 3 Worn Stair. Torhild again, from level 229, once you've finished **The Clock**.
 
 **The locked chest** appears near the last boss after a clear. One Fortune charge (see the
-[Waystones guide](/guide/waystones)) opens your share: 5 more relics, or 20 in the tower, and a cache of the kind you
+[Waystones guide](/guide/waystones)) opens your share: 5 more relics, or 20 in the Endless Tower, and a cache of the kind you
 pick, such as a weapon, a card or shards. It asks before it takes the charge.
 
-### Skipping floors in the tower
+### Skipping floors in the Endless Tower
 
-The Immortal Brazier on the tower's first floor still burns Ashes of Darkness to take you straight to the 26th, 51st or
+The Immortal Brazier on the Endless Tower's first floor still burns Ashes of Darkness to take you straight to the 26th, 51st or
 76th floor, for 1, 2 or 3 of them. Every 25 floors your party leaves uncleared takes a quarter off what the clear
 and the chest pay. If you fall or leave, the brazier takes you back up for free to the highest floor opened in that
 run, or to the one you burned Ashes for if that's higher.
@@ -160,6 +161,21 @@ minute after it,** beside you. Alone, you get five minutes.
 
 The [walkthrough](/wiki/five) has where everything is, and a plan that works alone.
 
+### Thanatos Tower, floor by floor
+
+In the tower it's still the last day of Thanatos' war. **There's nothing to work out here but what to hit first.**
+
+1. **Clear a floor and go up.** The way is marked on your map. The first floor has only Observations.
+2. **Four memories come next,** in a different order every run: Hatred, Agony, Sorrow and Despair. Each has its own angels and
+   its own way to hurt you, and then a piece of Thanatos.
+3. **On Anger's floor,** lay the four fragments in the statues' hands. Each wakes something up. One at a time or all at once is
+   up to you.
+4. **Thanatos takes up the memories,** in the order you climbed them. **Break the statue that's marked on your map:** he loses
+   that memory for good, comes to where the statue stood, and takes double damage for 20 seconds.
+5. **At 30% of his HP,** every memory whose statue still stands comes back at once.
+
+The [walkthrough](/wiki/tower) has what each memory does, and a plan that works alone.
+
 ## Trading relics
 
 Talk to the guide who opens the instance and choose **Memory Instances**, then **Trade relics**. You can also trade on
@@ -207,6 +223,8 @@ Spirit) drops it 2% of the time, less often from 6 levels past the boss and neve
   12 kills, by turns: a net that pulls monsters to you, a crate that takes 35% of their HP, or a chord that stops them.
 - **Crew of One**, from Five of You: 180 Punched Time Card. A garment that makes five of you for 5 seconds of every minute:
   each skill you aim at a monster goes off four more times, on the monsters around it.
+- **All Those Stairs**, from Thanatos Tower: 180 Worn Stair. Shoes for clearing whole floors: each new kind of monster you
+  kill makes you do 5% more damage, up to five kinds, until you go 20 seconds without a kill.
 
 The hospital's relics also buy official gear:
 
