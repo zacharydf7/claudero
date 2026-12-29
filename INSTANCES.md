@@ -209,6 +209,22 @@ for one player as well as for four.
 - **Pay.** The creatures have two to three times the HP they have on their own maps, and give as many times the EXP, so a
   run is worth what the same time in the field is, plus the relics.
 
+**Five of You (#308)** is the Standstill's second, opened by Torhild from level 225, once an account has finished Clear the
+Quay. It's ours too (npc/custom/five_of_you.txt), in the Winding Room, a map of its own, for one player as well as for a party.
+
+- **One minute, five times over.** Everything in the room goes back at the bell. Whoever was there does what they did again
+  in every later minute: where they walked, what they hit and how hard, and what they killed.
+- **Five jobs, all in sight from the start.** A brake that keeps a gate open, a heap with more HP than one minute takes
+  alone, two keys to hold at the same time, and Overtime, whom nothing hurts before the keys have turned. Players choose
+  the order, and one good minute can do two jobs.
+- **Room for five.** A run has room for five people alone, six for two or three players and two for each player up to
+  six. Seven or more are a crew already, so their first minute is the last. The minute that would go over isn't kept, and it's the one that has to win.
+- **Losing costs that minute, nothing else.** It can be played again as often as it takes, and Overtime and the heap lose 10%
+  of their HP each time, down to half. A minute can be stopped, and the last one taken back.
+- **Every class counts the same time.** Whoever keeps hitting one of the two does at least 1,000,000 damage in a beat, and
+  he takes 20% more for each body around him after the first, so it pays to have been there before.
+- **Pay.** The creatures give twice their EXP the first time a minute is played, and nothing when it's played again.
+
 **Relics (#193).** Bangungot Hospital was the pilot for PROGRESSION.md's relic exchanges, and phase 6 gave the other
 five theirs, as every one added since has its own: 3 relics for every clear (12 in the Endless Tower, less what its
 brazier skips), 5 more in the last boss's locked chest (20), and a unique the boss drops 2% of the time and the relics
@@ -238,6 +254,7 @@ portal's Relics page:
 | Livery of the Four (the Fall of Glast Heim) | 180 Supper Invitation | 60 |
 | The Cape He Forgot (the Tomb of Remorse) | 180 Candle End | 60 |
 | Plus One (Everyone in Their Places) | 180 Torn Invitation | 60 |
+| Crew of One (Five of You) | 180 Punched Time Card | 60 |
 | Night Nurse's Lamp | 300 Ancient Grudge | 52 |
 | Bayani Bangungot Boots of Nightmare | 60 Ancient Grudge, 2 Piece of Bangungot's Spirit, the plain boots | 11 |
 | Bangungot Agimat Tattoo | 60 Ancient Grudge, 3 Bangungot Doll | 11 |

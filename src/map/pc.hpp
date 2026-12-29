@@ -546,6 +546,7 @@ public:
 	uint16 skill_id_old,skill_lv_old;
 	t_tick order_refused_tick;	// when bOrderRefused is ready again
 	t_tick last_hit_tick;	// when they last hit a monster, for bUnnoticed
+	uint16 last_hit_skill;	// the skill of their last attack that hit a monster, 0 for a plain one, for lasthitskill()
 	t_tick row_tick;	// when they last used Hack and Slasher, for bNextRow
 	int16 row;	// how many cells farther it reaches now
 	uint16 skill_cast_new;	// the skill just cast, until skill_onskillusage sees its first trigger

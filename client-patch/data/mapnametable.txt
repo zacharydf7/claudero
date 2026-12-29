@@ -1818,4 +1818,5 @@ a6_back.rsw#The Backwater#
 a6_last.rsw#The Last Second#
 a6_quay.rsw#Clear the Quay#
 a6_street.rsw#Lantern Rise#
+a6_wind.rsw#The Winding Room#
 // --- End of custom maps ---

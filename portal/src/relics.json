@@ -699,5 +699,36 @@
    }
   ],
   "hats": []
+ },
+ {
+  "instance": "Five of You",
+  "guide": "Torhild in Selvage",
+  "boss": 31908,
+  "bossLevel": 233,
+  "run": "Mem17",
+  "pays": [
+   60803,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 60803,
+    "dust": 5,
+    "perClear": 3
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61766,
+    "price": [
+     [
+      60803,
+      180
+     ]
+    ]
+   }
+  ],
+  "hats": []
  }
 ]

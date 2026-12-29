@@ -323,6 +323,15 @@ Body:
       Map: a6_street
       X: 62
       Y: 47
+  - Id: 146
+    # A Memory Instance of the Standstill's (npc/custom/five_of_you.txt, #308)
+    Name: Five of You
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a6_wind
+      X: 57
+      Y: 24
   - Id: 63
     # Tomb of Remorse
     TimeLimit: 0

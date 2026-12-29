@@ -156,6 +156,7 @@ PLACES = {
     'last-second-page': ('last_second', 'Ruled Page::#ltspot1'),
     'last-second-wheel': ('last_second', 'Stuck Wheel::#ltspot2'), 'last-second-slate': ('last_second', 'Slate#gr'),
     'places-liv': ('lantern_rise', 'Liv#pl'), 'places-crane': ('lantern_rise', 'Crane Hand#pl3'),
+    'five-oddny': ('five_of_you', 'Oddny#fv'), 'five-gate': ('five_of_you', 'Gate#fvg1'),
     'glast-agneta': ('glast_fall', 'Sister Agneta#gf'), 'glast-stable': ('glast_fall', 'Stable Hand#gf'),
     'glast-knight': ('glast_fall', 'White Knight#gf'), 'glast-captain': ('glast_fall', 'Khalitzburg#gf'),
     'glast-king': ('glast_fall', 'King Schmidt#gf'), 'tomb-corbin': ('tomb_of_remorse', 'Corbin#tra'),
@@ -189,6 +190,7 @@ def pictures():
     all_of['backwater-someday'] = wild('a6_back', 150, 150, '3516')
     all_of['last-second-escapement'] = wild('a6_last', 120, 121, '21887')
     all_of['places-latecomer'] = wild('a6_street', 58, 53, '2921')
+    all_of['five-overtime'] = wild('a6_wind', 56, 84, '31908')
     return all_of
 
 

@@ -4597,6 +4597,23 @@ function	script	F_UniqueEvent	{
 		@duel = gettimetick(2) + 5;
 		bonus_script "{ " + callfunc("F_Grows", 61737) + "bonus bAtkRate,15; bonus bMatkRate,15; bonus bDelayrate,-15; bonus2 bSubRace,RC_All,20; }", 5, 1|8|1024, 1;
 		break;
+	case 61766:	// Crew of One
+		if (@uniquecast || !@skillcast)
+			break;
+		if (getunittype(@skilltarget) != BL_MOB)
+			break;
+		.@now = gettimetick(0);
+		if (.@now >= @crewnext) {
+			@crewnext = .@now + 60000;
+			@crewend = .@now + 5000 + 3000 * callfunc("F_UniqueStep", 61766);
+			specialeffect2 EF_BUNSINJYUTSU2;
+			showscript "There are five of you.", getcharid(3), AREA;
+		}
+		if (.@now >= @crewend)
+			break;
+		for (.@n = callfunc("F_UniqueAreaCast", @skillused, @skilllevel, @skillx, @skilly, 7, 4, @skilltarget); .@n < 4; .@n++)
+			uniquecast @skillused, @skilllevel, @skilltarget;
+		break;
 	case 61739:	// Bated Breath
 		if (@uniquecast || !@skillcast)
 			break;

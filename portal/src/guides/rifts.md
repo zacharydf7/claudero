@@ -131,8 +131,9 @@ opens its own:
   way are skipped once your account has cleared them.
 - **Selvage (the Unmade):** the Fall of Glast Heim, whose monsters are level 204 to 214, and the Tomb of Remorse, whose
   monsters are level 206 to 215, both from base level 200, once you've finished Outward. Then Everyone in Their Places,
-  whose monsters are level 215 to 234, from base level 215, once you've finished **What Were They Doing?**.
-  Torhild opens them, in the west of the camp.
+  whose monsters are level 215 to 234, from base level 215, once you've finished **What Were They Doing?**, and Five of
+  You, whose monsters are level 231 to 233, from base level 225, once you've finished **Clear the Quay**. Torhild opens
+  them, in the west of the camp.
 
 They only open for a party, so if you're on your own, the NPC offers to make you a party of one. The party leader
 opens the instance, and the rest of the party steps in through the same NPC. No classic quests are needed first.

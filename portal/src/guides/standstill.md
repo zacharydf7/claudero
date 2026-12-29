@@ -257,6 +257,14 @@ in the west of Selvage. Creatures come down a street in Tarry toward the lantern
 townspeople stand to hold them back. Nothing moves before you say so. The [Relics guide](/guide/relics) explains how it works, and
 [the walkthrough](/wiki/places) has a setup you can copy.
 
+## Five of You
+
+The second Memory Instance, for one player or a party, from level 225, once you've finished **Clear the Quay**. Torhild opens it too.
+The clock needs a crew of five to wind it, inside a minute, and only you came. At every bell everything goes back but you: whatever you
+did in that minute, another you does again in every minute after it. So you hold the gate for yourself, clear the way for yourself, and
+stop Overtime while the rest of you work. The [Relics guide](/guide/relics) explains how it works, and [the walkthrough](/wiki/five) has
+a plan that works alone.
+
 ## What it's good for
 
 - **Standstill Tempering Stones** from any of its creatures, for refining past +10 and for [re-forging gear into the
@@ -273,6 +281,7 @@ townspeople stand to hold them back. Nothing moves before you say so. The [Relic
   Breath for three seconds, say, and the next one comes out three times. Most of the Standstill's creatures carry one,
   and the [Uniques page](/uniques) lists them all.
 - **Plus One,** an accessory for any class, from Everyone in Their Places. Its relics buy it too.
+- **Crew of One,** a garment for any class, from Five of You. Its relics buy it too.
 - **Five more from the bosses,** one each, for any class, except that a Night Watch can't use the shield. They aren't
   sold anywhere.
 

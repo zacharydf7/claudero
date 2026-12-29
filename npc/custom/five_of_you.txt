@@ -1,0 +1,826 @@
+//===== Five of You ==========================================
+//= A Memory Instance (memory_instances.txt, #308) for the Standstill, in the Winding Room (a6_wind), where the town's
+//= clock is wound. It takes a crew of five, and only Oddny has come. So a player winds it alone, one minute at a time:
+//= everything goes back at the bell, but whoever was there does what they did again in every minute after, beside them.
+//= - The brake: the gate is open while somebody stands on it, and Tickers come for whoever does.
+//= - The Backlog: a heap in the way behind the gate, with too much HP for one character's minute.
+//= - The two keys: held at the same time, they stop Overtime's spring. Each has Ratchets around it.
+//= - Overtime: nothing hurts him until the keys have been turned. He has to fall before the bell.
+//= A run has room for 5 to 12 people ('Budget), and its last minute isn't kept: it's played again until he falls,
+//= and each time, he and the Backlog have less HP ('Tired).
+//= 'Part is what's going on: 0 between two minutes, 1 counting down, 2 a minute, 3 he has fallen. A minute has .Beats
+//= beats of .Beat milliseconds. A self's number, times .Beats, plus the beat is where 'X, 'Y (the cell, 0 once they're
+//= dead), 'Heap and 'Boss (the damage they did to each) and 'Skill (what with) keep what they did, and 'Kill has the beat in
+//= which they killed each creature. The players of the minute that's going on come right after the selves ('Selves).
+//============================================================
+
+a6_wind	mapflag	loadevent
+a6_wind	mapflag	noteleport
+a6_wind	mapflag	nomemo
+a6_wind	mapflag	nosave	SavePoint
+a6_wind	mapflag	nobranch
+
+// OnPCLoadMapEvent doesn't run in an instance's own scripts, so this one passes it on.
+-	script	WindLoad	-1,{
+	end;
+
+OnPCLoadMapEvent:
+	.@run = instance_id(IM_PARTY);
+	if (strcharinfo(3) == instance_mapname("a6_wind", .@run))
+		doevent instance_npcname("FiveOfYou", .@run) + "::OnMarks";
+	end;
+}
+
+a6_wind,1,1,0	script	FiveOfYou	-1,{
+	end;
+
+OnInit:
+	.Beat = 600;
+	.Beats = 100;
+	.Most = 12;			// selves there's an NPC for
+	.StartX = 56;
+	.StartY = 25;
+	.BrakeX = 33;
+	.BrakeY = 32;
+	setarray .KeyX, 31, 81;
+	.KeyY = 84;
+	.Plate = 2;			// how far from the middle of a plate still counts as on it
+	.GateY = 49;
+	.HeapX = 56;
+	.HeapY = 57;
+	.NeckX = 51;
+	.Wide = 11;
+	.BossX = 56;
+	.BossY = 84;
+	.Turn = 3;			// beats both keys have to be held for
+	// The creatures: what, in which beat, and around where. The Tickers come for whoever is on the brake.
+	.Ticker = 31898;
+	.Ratchet = 31899;
+	setarray .FoeAt, 1, 1, 1, 1, 1, 1, 10, 10, 10, 37, 37, 37, 63, 63, 63;
+	setarray .FoeX, 34, 29, 32, 79, 84, 81, 40, 40, 41, 40, 40, 41, 40, 40, 41;
+	setarray .FoeY, 87, 87, 80, 87, 87, 80, 31, 33, 32, 31, 33, 32, 31, 33, 32;
+	.Pays = 200;			// their EXP, in percent of what they give inside the clock, the first time a minute is played
+	// What stands in the way, for a run of five: its HP is what the middle class does alone in 30 seconds, and Overtime's
+	// what it does in 40.
+	.Heap = 31909;
+	.Over = 31908;
+	// The clock counts everybody's time the same: whoever keeps hitting one of the two does at least this much in a beat.
+	.Floor = 1000000;
+	.Keeps = 5;			// beats after a hit that still count as hitting
+	.Near = 7;			// each body this close to Overtime, after the first, adds .With percent to what he takes
+	.With = 20;
+	.WithMost = 100;
+	.Easier = 10;			// percent of their HP that the two lose each time a last minute has failed, up to .EasierMost
+	.EasierMost = 50;
+	// The wrench: it's marked .Warn beats before it lands, every .Swing beats, on his left and his right in turn. The cells
+	// right above and below him are in both.
+	.Swing = 8;
+	.Warn = 3;
+	.Arm = 10;
+	.Hurt = 30;
+	setarray .MarkX, 0, 0, 4, 4, 8, 8, 5;
+	setarray .MarkY, 6, -6, 5, -5, 3, -3, 0;
+	// The break room's five chairs, and where the others stand
+	setarray .SeatX, 80, 77, 78, 81, 82, 75, 84, 75, 84, 79, 79, 74;
+	setarray .SeatY, 34, 32, 29, 29, 32, 35, 35, 28, 28, 36, 27, 32;
+	setarray .HandX, 56, 61, 65, 67, 65, 61, 56, 50, 46, 44, 46, 50;
+	setarray .HandY, 43, 41, 37, 32, 26, 22, 21, 22, 26, 32, 37, 41;
+	setarray .Nth$, "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th";
+	setarray .Hello$, "Me again.", "Don't mind me.", "You were taller in my head.", "I know how this goes.",
+		"Is that what I look like from behind?", "One of us left the stove on.";
+	end;
+
+OnInstanceInit:
+	'Map$ = instance_mapname("a6_wind");
+	'Me$ = instance_npcname("FiveOfYou");
+	for (.@s = 0; .@s < .Most; .@s++) {
+		'Self$[.@s] = instance_npcname("Self#fvs" + .@s);
+		disablenpc 'Self$[.@s];
+	}
+	disablenpc instance_npcname("Overtime#fv");
+	callsub S_Gate, false;
+	end;
+
+OnInstanceDestroy:
+	if (!'Open)
+		delwall "fvgate" + instance_id();
+	if ('Blocked)
+		delwall "fvheap" + instance_id();
+	end;
+
+// OnMarks: the attached player has just come onto the map (WindLoad).
+OnMarks:
+	viewpoint 1, .BrakeX, .BrakeY, 1, 0xFF6644;
+	viewpoint 1, .HeapX, .HeapY, 2, 0xFFE070;
+	viewpoint 1, .KeyX[0], .KeyY, 3, 0x66CCFF;
+	viewpoint 1, .KeyX[1], .KeyY, 4, 0x66CCFF;
+	viewpoint 1, .BossX, .BossY, 5, 0xFF4444;
+	end;
+
+// S_Say "<text>"{, <color>}
+S_Say:
+	mapannounce 'Map$, getarg(0), bc_map, getarg(1, 0xFFE070);
+	return;
+
+// S_Gate <open>
+S_Gate:
+	'Open = getarg(0);
+	if ('Open)
+		delwall "fvgate" + instance_id();
+	else
+		setwall 'Map$, .NeckX, .GateY, .Wide, 6, false, "fvgate" + instance_id();
+	for (.@i = 0; .@i < 3; .@i++) {
+		if ('Open)
+			disablenpc instance_npcname("Gate#fvg" + .@i);
+		else
+			enablenpc instance_npcname("Gate#fvg" + .@i);
+	}
+	return;
+
+//----- Between two minutes -----
+// S_Last <players>: whether the next minute is the run's last, the one that isn't kept: with another after it, there would
+// be more people than the run has room for.
+S_Last:
+	return 'Selves + 2 * getarg(0) > 'Budget;
+
+// OnGo: somebody has told Oddny to start the minute.
+OnGo:
+	if ('Part)
+		end;
+	'Part = 1;
+	.@n = getmapunits(BL_PC, 'Map$, .@aids);
+	if (!'Budget)
+		'Budget = .@n == 1 ? 5 : .@n > .Most / 2 ? .@n : max(6, 2 * .@n);
+	'Final = callsub(S_Last, .@n);
+	detachrid;
+	deletearray 'P;
+	for (.@i = 0; .@i < .@n && 'Selves + .@i < .Most; .@i++) {
+		'P[.@i] = .@aids[.@i];
+		attachrid .@aids[.@i];
+		recovery 0;
+		detachrid;
+	}
+	'People = .@i;
+	'Fresh = 'Rounds + 1 > 'Played;
+	'Played = max('Played, 'Rounds + 1);
+	for (.@s = 'Selves; .@s < 'Selves + 'People; .@s++) {
+		'Heaped[.@s] = 'Bossed[.@s] = 'Held[.@s] = 0;
+		for (.@k = 0; .@k < getarraysize(.FoeAt); .@k++)
+			'Kill[.@s * 20 + .@k] = 0;
+	}
+	for (.@i = 0; .@i < 'People; .@i++)
+		'SeenHeap[.@i] = 'SeenBoss[.@i] = 'Busy[.@i] = 'Due[.@i] = 'Paid[.@i] = 'Last[.@i] = 0;
+	// The two of them, before the clock starts
+	.@share = 100 - .Easier * 'Tired;
+	.@people = max('Budget, 'Selves + 'People);
+	monster 'Map$, .HeapX, .HeapY, "--ja--", .Heap, 1, 'Me$ + "::OnHeap";
+	'HeapGid = $@mobid[0];
+	'HeapHp = getmonsterinfo(.Heap, MOB_MAXHP) / 500 * .@people * .@share;
+	setunitdata 'HeapGid, UMOB_MAXHP, 'HeapHp;
+	setunitdata 'HeapGid, UMOB_HP, 'HeapHp;
+	monster 'Map$, .BossX, .BossY, "--ja--", .Over, 1;
+	'BossGid = $@mobid[0];
+	'BossHp = getmonsterinfo(.Over, MOB_MAXHP) / 500 * .@people * .@share;
+	setunitdata 'BossGid, UMOB_MAXHP, 'BossHp;
+	setunitdata 'BossGid, UMOB_HP, 'BossHp;
+	setunitdata 'BossGid, UMOB_DMGIMMUNE, 1;
+	callfunc "F_BossHold", 'BossGid;
+	setwall 'Map$, .NeckX, .HeapY, .Wide, 6, true, "fvheap" + instance_id();
+	'Blocked = true;
+	deletearray 'Foe;
+	'Beat = 'Free = 'Turns = 'SwingAt = 'Empty = 0;
+	'Boost = 100;
+	for (.@i = 3; .@i; .@i--) {
+		npctalk .@i == 3 ? "Hands off the glass. Three." : .@i == 2 ? "Two." : "One.", instance_npcname("Oddny#fv");
+		if (.@i == 1) {			// so that they've loaded it when the minute starts
+			for (.@p = 0; .@p < 'People; .@p++)
+				callsub S_Start, .@p;
+		}
+		soundeffectall "se_ding1.wav", 0, 'Map$;
+		sleep 1000;
+	}
+	for (.@s = 0; .@s < 'Selves; .@s++) {
+		movenpc 'Self$[.@s], 'X[.@s * .Beats], 'Y[.@s * .Beats];
+		callsub S_Pose, .@s, 0;
+	}
+	'Part = 2;
+	'From = gettimetick(0);
+	callsub S_Say, "Minute " + ('Rounds + 1) + ('Final ? ", and this one counts! Overtime has to stop before " +
+		"the bell." : ". Go!");
+	initnpctimer;
+	end;
+
+// S_Start <player>: they stand on the dial, if they're still here.
+S_Start:
+	if (!attachrid('P[getarg(0)]))
+		return;
+	if (strcharinfo(3) == 'Map$)
+		warp 'Map$, .StartX - 3 + 2 * (getarg(0) % 4), .StartY - getarg(0) / 4;
+	detachrid;
+	return;
+
+// S_Pose <self>, <sitting>
+S_Pose:
+	setunitdata getnpcid(0, 'Self$[getarg(0)]), UNPC_DEADSIT, getarg(1) ? 2 : 0;
+	disablenpc 'Self$[getarg(0)];
+	enablenpc 'Self$[getarg(0)];
+	return;
+
+// OnBack: somebody has told Oddny to take the last minute back.
+OnBack:
+	if ('Part || !'Rounds)
+		end;
+	'Rounds--;
+	for (.@i = 0; .@i < 'Row['Rounds]; .@i++) {
+		'Selves--;
+		disablenpc 'Self$['Selves];
+	}
+	callsub S_Say, "That minute never happened. (" + 'Selves + (callsub(S_Last, getmapusers('Map$)) ?
+		" of you, and the next one counts.)" : " of you so far.)");
+	end;
+
+// OnStop: somebody wants this minute to end, and not to count.
+OnStop:
+	if ('Part == 2)
+		callsub S_End, 0;
+	end;
+
+//----- A minute -----
+OnTimer600:
+	if ('Part != 2) {
+		stopnpctimer;
+		end;
+	}
+	'Beat++;
+	// The beats are counted from the start, so a late one doesn't make the minute longer.
+	initnpctimer;
+	setnpctimer max(0, min(.Beat - 100, gettimetick(0) - 'From - 'Beat * .Beat));
+	freeloop(1);
+	// Somebody whose client is still loading isn't on the map yet.
+	'Empty = getmapusers('Map$) ? 0 : 'Empty + 1;
+	if ('Empty > 10) {
+		callsub S_End, 0;
+		end;
+	}
+	callsub S_Come;
+	callsub S_Bodies;
+	callsub S_Again;
+	callsub S_Now;
+	callsub S_Works;
+	if ('MemDone) {		// F_MemClear
+		callsub S_Won;
+		end;
+	}
+	callsub S_Overtime;
+	callsub S_Clock;
+	if ('Beat >= .Beats)
+		callsub S_End, 1;
+	else if (!'Alive)
+		callsub S_End, 0;
+	end;
+
+// S_Come: the creatures of this beat.
+S_Come:
+	for (.@k = 0; .@k < getarraysize(.FoeAt); .@k++) {
+		if (.FoeAt[.@k] != 'Beat)
+			continue;
+		.@id = .@k < 6 ? .Ratchet : .Ticker;
+		monster 'Map$, .FoeX[.@k], .FoeY[.@k], "--ja--", .@id, 1, 'Me$ + "::OnFoe";
+		'Foe[.@k] = $@mobid[0];
+		setunitdata 'Foe[.@k], UMOB_KILLEVENT, 1;
+		// Only the first time: a minute can be taken back and played again as often as they want.
+		setunitdata 'Foe[.@k], UMOB_EXPRATE, 'Fresh ? .Pays : 0;
+		if (!'Fresh)
+			setunitdata 'Foe[.@k], UMOB_DROPRATE, 0;
+	}
+	return;
+
+// OnFoe: one of the creatures has died. A self that kills it ('Again) has it down already.
+OnFoe:
+	if ('Again || !playerattached())
+		end;
+	.@p = inarray('P, getcharid(3));
+	.@k = inarray('Foe, killedgid);
+	if ('Part == 2 && .@p >= 0) {
+		if (.@k >= 0)
+			'Kill[('Selves + .@p) * 20 + .@k] = 'Beat + 1;
+	}
+	end;
+
+// OnHeap: the Backlog is down. Whoever finished it gets what it had left at the last beat, so that their self can do it
+// again without the others.
+OnHeap:
+	if ('Again || !playerattached())
+		end;
+	.@p = inarray('P, getcharid(3));
+	if (.@p >= 0 && killedgid == 'HeapGid)	// not an earlier minute's, whose event waited for a dialog to close
+		'Last[.@p] = 'HeapHp;
+	end;
+
+// S_Bodies: how many bodies are on the brake, on each key and near Overtime, the selves by what they did in this beat and
+// the players by where they are, and how many of the players are alive.
+S_Bodies:
+	'OnBrake = 'OnKey[0] = 'OnKey[1] = 'Around = 'Alive = 0;
+	for (.@s = 0; .@s < 'Selves + 'People; .@s++) {
+		.@i = .@s * .Beats + 'Beat - 1;
+		if (.@s >= 'Selves) {
+			.@aid = 'P[.@s - 'Selves];
+			'X[.@i] = 'Y[.@i] = 'Heap[.@i] = 'Boss[.@i] = 'Skill[.@i] = 0;
+			if (!isloggedin(.@aid))
+				continue;
+			if (isdead(.@aid))
+				continue;
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+			if (.@m$ != 'Map$)
+				continue;
+			'X[.@i] = .@x;
+			'Y[.@i] = .@y;
+			'Alive++;
+		}
+		.@x = 'X[.@i];
+		.@y = 'Y[.@i];
+		if (!.@x)
+			continue;
+		if (distance(.@x, .@y, .BrakeX, .BrakeY) <= .Plate) {
+			'OnBrake++;
+			.@on = 1;
+		} else if (distance(.@x, .@y, .KeyX[0], .KeyY) <= .Plate) {
+			'OnKey[0]++;
+			.@on = 2;
+		} else if (distance(.@x, .@y, .KeyX[1], .KeyY) <= .Plate) {
+			'OnKey[1]++;
+			.@on = 3;
+		} else
+			.@on = 0;
+		if (distance(.@x, .@y, .BossX, .BossY) <= .Near)
+			'Around++;
+		if (.@on && !('Held[.@s] & 1 << .@on)) {
+			'Held[.@s] |= 1 << .@on;
+			if (.@s >= 'Selves)
+				callsub S_Tell, .@aid, .@on == 1 ? "You're on the brake: the gate stays open while you stand here."
+					: "You've got a key. It only turns while somebody holds the other one, too.";
+		}
+	}
+	return;
+
+// S_Tell <account ID>, "<text>"
+S_Tell:
+	if (attachrid(getarg(0))) {
+		dispbottom getarg(1), 0xFFE070;
+		detachrid;
+	}
+	return;
+
+// S_Again: the selves do what they did in this beat. Their damage counts as a living player's, so S_Done has to have seen
+// it already. What they kill dies once nobody is attached: its event would wait for the player otherwise.
+S_Again:
+	.@for = callfunc("F_Living", 'Map$, 56, 56, 60);
+	if (.@for) {
+		attachrid .@for;
+		.@p = inarray('P, .@for);
+		.@heap = callsub(S_Dealt, 'HeapGid);
+		.@boss = callsub(S_Dealt, 'BossGid);
+	}
+	for (.@s = 0; .@s < 'Selves; .@s++) {
+		.@i = .@s * .Beats + 'Beat - 1;
+		if (!'X[.@i]) {
+			if ('Beat > 1) {
+				if ('X[.@i - 1])
+					disablenpc 'Self$[.@s];
+			}
+			continue;
+		}
+		callsub S_Step, 'Self$[.@s], 'X[.@i], 'Y[.@i];
+		if ('Beat == 3 + 4 * .@s)
+			npctalk .Hello$[(.@s + 'Rounds) % getarraysize(.Hello$)], 'Self$[.@s];
+		if (!.@for)
+			continue;
+		.@gid = getnpcid(0, 'Self$[.@s]);
+		if ('Heap[.@i]) {
+			if (callsub(S_Hit, 'HeapGid, 'Heap[.@i], .@gid, 'Skill[.@i])) {
+				.@dead[getarraysize(.@dead)] = 'HeapGid;
+				'HeapHp = 0;
+			}
+		}
+		if ('Boss[.@i] && 'Free) {
+			if (callfunc("F_Alive", 'BossGid))
+				unitdamage 'BossGid, 'Boss[.@i] * 'Boost / 100, .@gid, 'Skill[.@i];
+		}
+		for (.@k = 0; .@k < getarraysize('Foe); .@k++) {
+			if ('Kill[.@s * 20 + .@k] != 'Beat)
+				continue;
+			if (callsub(S_Hit, 'Foe[.@k], 1000000000, .@gid, 'Skill[.@i]))
+				.@dead[getarraysize(.@dead)] = 'Foe[.@k];
+		}
+	}
+	if (!.@for)
+		return;
+	if (.@p >= 0) {
+		'SeenHeap[.@p] += callsub(S_Dealt, 'HeapGid) - .@heap;
+		'SeenBoss[.@p] += callsub(S_Dealt, 'BossGid) - .@boss;
+	}
+	detachrid;
+	'Again = true;
+	for (.@k = 0; .@k < getarraysize(.@dead); .@k++) {
+		if (callfunc("F_Alive", .@dead[.@k]))
+			unitkill .@dead[.@k];
+	}
+	'Again = false;
+	return;
+
+// S_Hit <monster>, <damage>, <self's unit>, <skill>: a self hits it, but leaves it 1 HP. Returns whether that's its end.
+S_Hit:
+	if (!callfunc("F_Alive", getarg(0)))
+		return false;
+	getunitdata getarg(0), .@mob;
+	.@hp = .@mob[UMOB_HP];
+	.@hurt = getarg(1);
+	if (.@hp > 1)
+		unitdamage getarg(0), min(.@hurt + 0, .@hp - 1), getarg(2), getarg(3);
+	return .@hurt >= .@hp;
+
+// S_Dealt <monster>: the damage the attached player has done to it, 0 once it's gone.
+S_Dealt:
+	if (!callfunc("F_Alive", getarg(0)))
+		return 0;
+	return unitdamagedby(getarg(0));
+
+// S_Step "<NPC>", <x>, <y>: it walks there, as fast as it takes to get there within the beat, and appears there if it's
+// too far behind.
+S_Step:
+	getmapxy .@m$, .@x, .@y, BL_NPC, getarg(0);
+	.@dx = max(getarg(1) - .@x, .@x - getarg(1));
+	.@dy = max(getarg(2) - .@y, .@y - getarg(2));
+	if (!.@dx && !.@dy)
+		return;
+	if (max(.@dx + 0, .@dy + 0) > 9) {
+		movenpc getarg(0), getarg(1), getarg(2);
+		return;
+	}
+	npcspeed max(50, min(200, .Beat * 10 / (10 * max(.@dx + 0, .@dy + 0) + 4 * min(.@dx + 0, .@dy + 0)))), getarg(0);
+	npcwalkto getarg(1), getarg(2), getarg(0);
+	return;
+
+// S_Now: what the players have done since the last beat.
+S_Now:
+	for (.@p = 0; .@p < 'People; .@p++) {
+		.@i = ('Selves + .@p) * .Beats + 'Beat - 1;
+		if (!'X[.@i] && !'Last[.@p])
+			continue;
+		if (!attachrid('P[.@p]))
+			continue;
+		'Heap[.@i] = callsub(S_Done, .@p, 'HeapGid, "'SeenHeap") + 'Last[.@p];
+		'Last[.@p] = 0;
+		if ('Free)
+			'Boss[.@i] = callsub(S_Done, .@p, 'BossGid, "'SeenBoss") * 100 / 'Boost;
+		'Skill[.@i] = lasthitskill();
+		'Heaped['Selves + .@p] += 'Heap[.@i];
+		'Bossed['Selves + .@p] += 'Boss[.@i];
+		detachrid;
+	}
+	return;
+
+// S_Done <player>, <monster>, "<variable>": the damage the attached player has done to it since the last beat, which the
+// variable remembers. While they keep hitting it, they catch up with .Floor for every beat.
+S_Done:
+	if (!callfunc("F_Alive", getarg(1)))
+		return 0;
+	.@p = getarg(0);
+	.@seen$ = getarg(2) + "[" + .@p + "]";
+	.@hit = unitdamagedby(getarg(1)) - getd(.@seen$);
+	if (.@hit > 0)
+		'Busy[.@p] = .Keeps;
+	else if (!'Busy[.@p] || !getd(.@seen$))
+		return 0;
+	'Busy[.@p]--;
+	'Due[.@p] += .Floor;
+	'Paid[.@p] += .@hit;
+	.@more = 'Due[.@p] - 'Paid[.@p];
+	if (.@more > 0) {
+		'Paid[.@p] = 'Due[.@p];
+		unitdamage getarg(1), .@more, getarg(1);
+		if (getarg(1) == 'HeapGid && !callfunc("F_Alive", 'HeapGid))
+			'HeapHp = 0;		// it's counted here
+	} else
+		.@more = 0;
+	setd .@seen$, getd(.@seen$) + .@hit + .@more;
+	return .@hit + .@more;
+
+// S_Works: the gate follows the brake, and the keys turn.
+S_Works:
+	if ('OnBrake && !'Open) {
+		callsub S_Gate, true;
+		soundeffectall "se_door01.wav", 0, 'Map$;
+	} else if (!'OnBrake && 'Open)
+		callsub S_Gate, false;
+	if (callfunc("F_Alive", 'HeapGid)) {
+		getunitdata 'HeapGid, .@heap;
+		'HeapHp = .@heap[UMOB_HP];
+	} else if ('Blocked) {
+		'Blocked = false;
+		delwall "fvheap" + instance_id();
+		callsub S_Say, "The Backlog is cleared! The way to Overtime's room is open.", 0x99DD77;
+	}
+	if ('Free)
+		return;
+	if (!'OnKey[0] || !'OnKey[1]) {
+		'Turns = 0;
+		return;
+	}
+	if (++'Turns < .Turn)
+		return;
+	'Free = 'Beat;
+	'SwingAt = 'Beat + .Swing;
+	setunitdata 'BossGid, UMOB_DMGIMMUNE, 0;
+	setunitdata 'BossGid, UMOB_MODE, getmonsterinfo(.Over, MOB_MODE) & ~MD_CANMOVE;
+	soundeffectall "clock_stand.wav", 0, 'Map$;
+	callsub S_Say, "Both keys turn, and Overtime's spring stops. He can be hurt now!", 0x99DD77;
+	return;
+
+// S_Overtime: he takes more for every body around him, and swings his wrench.
+S_Overtime:
+	if (!'Free)
+		return;
+	'Boost = 100 + min(.WithMost, .With * max(0, 'Around - 1));
+	setunitdata 'BossGid, UMOB_DAMAGETAKEN, 'Boost;
+	.@side = ('Beat - 'Free) / .Swing % 2 ? 1 : -1;
+	if ('Beat == 'SwingAt - .Warn) {
+		for (.@i = 0; .@i < getarraysize(.MarkX); .@i++) {
+			movenpc instance_npcname("#fvm" + .@i), .BossX + .@side * .MarkX[.@i], .BossY + .MarkY[.@i];
+			specialeffect EF_LOCKON, AREA, instance_npcname("#fvm" + .@i);
+		}
+		npctalk .@side > 0 ? "East side, next." : "West side, next.", instance_npcname("#fvm0");
+		return;
+	}
+	if ('Beat != 'SwingAt)
+		return;
+	'SwingAt += .Swing;
+	.@side = -.@side;	// the beat it lands in is the first of the next swing
+	.@n = getareaunits(BL_PC, 'Map$, .BossX - .Arm, .BossY - .Arm, .BossX + .Arm, .BossY + .Arm, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		if ((.@x - .BossX) * .@side >= 0)
+			callfunc "F_Struck", .@aids[.@i], .Hurt, "Overtime's wrench. (He swings at the marked side of the room.)";
+	}
+	return;
+
+// S_Clock: the hand goes around the dial, and everybody sees how much is left.
+S_Clock:
+	.@left = (.Beats - 'Beat) * .Beat / 1000;
+	if ('Beat * 12 / .Beats != ('Beat - 1) * 12 / .Beats)
+		movenpc instance_npcname("#fvhand"), .HandX['Beat * 12 / .Beats % 12], .HandY['Beat * 12 / .Beats % 12];
+	if ('Shown == .@left || (.@left > 10 && .@left % 5))
+		return;
+	'Shown = .@left;
+	.@n = getmapunits(BL_PC, 'Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		showscript .@left ? "0:" + (.@left < 10 ? "0" : "") + .@left : "Ding!", .@aids[.@i];
+	if (.@left <= 5)
+		soundeffectall "se_ding1.wav", 0, 'Map$;
+	return;
+
+// S_End <kept>: the minute is over, and everything goes back. With <kept>, whoever was in it comes back in the next one,
+// unless it was the last.
+S_End:
+	stopnpctimer;
+	.@left = callfunc("F_Alive", 'BossGid);
+	if (.@left) {
+		getunitdata 'BossGid, .@boss;
+		.@left = .@boss[UMOB_HP] / (.@boss[UMOB_MAXHP] / 100);
+	}
+	callsub S_Clear;
+	'Part = 0;
+	for (.@i = 0; .@i < 'People; .@i++) {
+		if (!isloggedin('P[.@i]))
+			continue;
+		attachrid 'P[.@i];
+		if (strcharinfo(3) == 'Map$) {
+			.@here++;
+			recovery 0;		// up again, and whole
+		}
+		if (getarg(0) && !'Final)
+			callsub S_Dress, 'Selves + .@i;
+		detachrid;
+		callsub S_Start, .@i;
+	}
+	for (.@s = 0; .@s < 'Selves; .@s++)
+		callsub S_Sit, .@s;
+	if (!getarg(0)) {
+		callsub S_Say, 'Alive ? "That minute doesn't count." : "Nobody's left standing, so that minute doesn't count.";
+		return;
+	}
+	soundeffectall "se_prtchbell_02.wav", 0, 'Map$;
+	if ('Final) {
+		'Tired = min('Tired + 1, .EasierMost / .Easier);
+		callsub S_Say, "The bell! " + ('Free ? "Overtime had " + .@left + "% of his HP left." : "The keys weren't turned in " +
+			"time.") + " You're all getting the hang of it: he and the Backlog have " + .Easier * 'Tired +
+			"% less HP from now on.", 0xFFB366;
+		return;
+	}
+	'Row['Rounds] = 'People;
+	'Rounds++;
+	for (.@i = 0; .@i < 'People; .@i++) {
+		callsub S_Sit, 'Selves;
+		'Selves++;
+	}
+	callsub S_Say, "The bell! Whoever was here will do it all again. (" + 'Selves + " of you so far" +
+		(callsub(S_Last, .@here) ? ", and the next minute is the one that counts.)" : ".)");
+	return;
+
+// S_Clear: whatever the minute brought goes.
+S_Clear:
+	'Foe[getarraysize('Foe)] = 'HeapGid;
+	'Foe[getarraysize('Foe)] = 'BossGid;
+	for (.@k = 0; .@k < getarraysize('Foe); .@k++) {
+		if (callfunc("F_Alive", 'Foe[.@k]))
+			removemonster 'Foe[.@k];
+	}
+	if ('Blocked)
+		delwall "fvheap" + instance_id();
+	'Blocked = false;
+	if ('Open)
+		callsub S_Gate, false;
+	movenpc instance_npcname("#fvhand"), .HandX[0], .HandY[0];
+	return;
+
+// S_Dress <self>: the self looks like the attached player. It's out of sight until it does, as in consign.txt.
+S_Dress:
+	.@name$ = 'Self$[getarg(0)];
+	disablenpc .@name$;
+	setnpcdisplay .@name$, .Nth$[getarg(0)] + " " + strcharinfo(0) + "#fvs" + getarg(0), Class;
+	.@gid = getnpcid(0, .@name$);
+	setunitdata .@gid, UNPC_SEX, Sex;
+	setunitdata .@gid, UNPC_HAIRSTYLE, getlook(LOOK_HAIR);
+	setunitdata .@gid, UNPC_HAIRCOLOR, getlook(LOOK_HAIR_COLOR);
+	setunitdata .@gid, UNPC_CLOTHCOLOR, getlook(LOOK_CLOTHES_COLOR);
+	setunitdata .@gid, UNPC_HEADTOP, getlook(LOOK_HEAD_TOP);
+	setunitdata .@gid, UNPC_HEADMIDDLE, getlook(LOOK_HEAD_MID);
+	setunitdata .@gid, UNPC_HEADBOTTOM, getlook(LOOK_HEAD_BOTTOM);
+	setunitdata .@gid, UNPC_ROBE, getlook(LOOK_ROBE);
+	.@weapon = getequipid(EQI_HAND_R);
+	.@other = getequipid(EQI_HAND_L);
+	setunitdata .@gid, UNPC_WEAPON, max(0, .@weapon + 0);
+	setunitdata .@gid, UNPC_SHIELD, .@other == .@weapon ? 0 : max(0, .@other + 0);	// a two-handed weapon is in both
+	return;
+
+// S_Sit <self>: they wait in the break room.
+S_Sit:
+	npcstop 'Self$[getarg(0)];
+	movenpc 'Self$[getarg(0)], .SeatX[getarg(0)], .SeatY[getarg(0)];
+	callsub S_Pose, getarg(0), 1;
+	return;
+
+S_Won:
+	stopnpctimer;
+	'Part = 3;
+	callsub S_Clear;
+	callsub S_Gate, true;
+	setarray .@bye$, "That's it for me.", "Same time tomorrow?", "I'm never doing that again. Four times.", "Who's buying?",
+		"After you. No, after you.";
+	for (.@s = 0; .@s < 'Selves; .@s++) {
+		if ('X[.@s * .Beats + 'Beat - 1])
+			npctalk .@bye$[.@s % getarraysize(.@bye$)], 'Self$[.@s];
+	}
+	enablenpc instance_npcname("Overtime#fv");
+	callsub S_Say, "Oddny : He's off the clock. Go home, all of you.", 0x99DD77;
+	return;
+}
+
+//----- The crew -----
+a6_wind,80,34,4	script	Self#fvs0	4_M_MIDDLE1,{
+	if ('Part)
+		end;
+	.@s = atoi(replacestr(strnpcinfo(2), "fvs", ""));
+	mes "[" + strnpcinfo(1) + "]";
+	if ('Heaped[.@s])
+		mes "The Backlog. I took " + callfunc("F_InsertComma", 'Heaped[.@s]) + " HP off it.";
+	if ('Held[.@s] & 2)
+		mes "The brake. The gate was open while I stood there.";
+	if ('Held[.@s] & 4)
+		mes "The west key.";
+	if ('Held[.@s] & 8)
+		mes "The east key.";
+	if ('Bossed[.@s])
+		mes "Overtime. I took " + callfunc("F_InsertComma", 'Bossed[.@s]) + " HP off him.";
+	for (.@k = 0; .@k < 20; .@k++)
+		.@kills += 'Kill[.@s * 20 + .@k] > 0;
+	if (.@kills)
+		mes "And I killed " + .@kills + " of the things that came.";
+	if (!'Heaped[.@s] && !'Bossed[.@s] && !'Held[.@s] && !.@kills)
+		mes "I went for a walk, I think. It was a nice walk.";
+	mes "^777777(They'll do all of that again, in the same second of every minute.)^000000";
+	close;
+}
+a6_wind,77,32,4	duplicate(Self#fvs0)	Self#fvs1	4_M_MIDDLE1
+a6_wind,78,29,4	duplicate(Self#fvs0)	Self#fvs2	4_M_MIDDLE1
+a6_wind,81,29,4	duplicate(Self#fvs0)	Self#fvs3	4_M_MIDDLE1
+a6_wind,82,32,4	duplicate(Self#fvs0)	Self#fvs4	4_M_MIDDLE1
+a6_wind,75,35,4	duplicate(Self#fvs0)	Self#fvs5	4_M_MIDDLE1
+a6_wind,84,35,4	duplicate(Self#fvs0)	Self#fvs6	4_M_MIDDLE1
+a6_wind,75,28,4	duplicate(Self#fvs0)	Self#fvs7	4_M_MIDDLE1
+a6_wind,84,28,4	duplicate(Self#fvs0)	Self#fvs8	4_M_MIDDLE1
+a6_wind,79,36,4	duplicate(Self#fvs0)	Self#fvs9	4_M_MIDDLE1
+a6_wind,79,27,4	duplicate(Self#fvs0)	Self#fvs10	4_M_MIDDLE1
+a6_wind,74,32,4	duplicate(Self#fvs0)	Self#fvs11	4_M_MIDDLE1
+
+//----- The gate, the hand and the marks -----
+a6_wind,53,49,4	script	Gate#fvg0	31910,{
+	mes "[Gate]";
+	mes "A round door, the kind a clock has in front of its works. A plate on it says: ^0000FFOPEN WHILE THE BRAKE IS HELD.^000000 The brake is on the west side of " +
+		"the dial.";
+	close;
+}
+a6_wind,56,49,4	duplicate(Gate#fvg0)	Gate#fvg1	31910
+a6_wind,59,49,4	duplicate(Gate#fvg0)	Gate#fvg2	31910
+
+a6_wind,56,43,0	script	#fvhand	4_ENERGY_YELLOW,{
+	end;
+}
+
+a6_wind,1,1,0	script	#fvm0	HIDDEN_NPC,{
+	end;
+}
+a6_wind,1,1,0	duplicate(#fvm0)	#fvm1	HIDDEN_NPC
+a6_wind,1,1,0	duplicate(#fvm0)	#fvm2	HIDDEN_NPC
+a6_wind,1,1,0	duplicate(#fvm0)	#fvm3	HIDDEN_NPC
+a6_wind,1,1,0	duplicate(#fvm0)	#fvm4	HIDDEN_NPC
+a6_wind,1,1,0	duplicate(#fvm0)	#fvm5	HIDDEN_NPC
+a6_wind,1,1,0	duplicate(#fvm0)	#fvm6	HIDDEN_NPC
+
+//----- Oddny -----
+a6_wind,60,26,3	script	Oddny#fv	4_F_EINOLD,{
+	if ('Part == 3) {
+		mes "[Oddny]";
+		mes "Fully wound. ^777777She writes it down.^000000 First time this century.";
+		mes "I put you down for five shifts. They'll never check.";
+		next;
+		if (select("Back to Selvage:Stay a bit") == 2)
+			close;
+		MemBack = 0;
+		warp "a6_camp", $@MemBackX[6], $@MemBackY[6];
+		end;
+	}
+	if ('Part == 1)
+		end;
+	if ('Part == 2) {
+		mes "[Oddny]";
+		mes "What? It's running!";
+		if (select("Never mind:Stop, this one doesn't count") == 1)
+			close;
+		close2;
+		doevent 'Me$ + "::OnStop";
+		end;
+	}
+	if (!callfunc("F_MemSeen", "Five of You") && !@fvtold) {
+		@fvtold = true;
+		mes "[Oddny]";
+		mes "You're the crew? ^777777She looks behind you.^000000 I asked for five.";
+		next;
+		mes "[Oddny]";
+		mes "It takes five to wind this. One on the ^FF6644brake^000000, or the gate shuts. One to clear the " +
+			"^CC9900Backlog^000000, that's everything nobody has done since it was last wound. One on each ^3399FFkey^000000, both at once. " +
+			"And somebody has to tell ^CC0000Overtime^000000 he can stop.";
+		next;
+		mes "[Oddny]";
+		mes "And it has to be done inside a minute, because at the bell, it all goes back.";
+		next;
+		mes "[Oddny]";
+		mes "All of it but you. The clock counts who's here, and it never crosses anybody out. ^0000FFWhatever you do in " +
+			"this minute, you'll do again in the next one^000000, while you do something else.";
+		mes "So one will do. If you do it five times.";
+		next;
+	}
+	.@last = 'Budget && 'Selves + 2 * getmapusers(strcharinfo(3)) > 'Budget;
+	mes "[Oddny]";
+	if (!'Selves)
+		mes "Nobody's here yet but you. Pick a job, and do it for a minute. The marks on your map are all there is.";
+	else
+		mes "That's ^0000FF" + 'Selves + "^000000 of you in the break room. Ask them what they're doing." +
+			(.@last ? " ^CC0000The next minute is the last one. It has to stop Overtime, and you can try it as " +
+			"often as you want.^000000" : "");
+	mes "^777777(One minute. The gate is open while somebody's on the brake. Overtime can't be hurt until both keys have been " +
+		"held together for two seconds, and he takes 20% more damage for each of you around him after the first.)^000000";
+	next;
+	switch (select("Start the minute:" + ('Rounds ? "Take the last minute back" : "") + ":Back to Selvage:Not yet")) {
+	case 1:
+		close2;
+		doevent 'Me$ + "::OnGo";
+		end;
+	case 2:
+		close2;
+		doevent 'Me$ + "::OnBack";
+		end;
+	case 3:
+		MemBack = 0;
+		warp "a6_camp", $@MemBackX[6], $@MemBackY[6];
+		end;
+	}
+	close;
+}
+
+a6_wind,56,87,4	script	Overtime#fv	31908,{
+	mes "[Overtime]";
+	mes "I was only going to finish this one thing.";
+	mes "^777777He puts the wrench down. He looks at his hand for a while, as if it had come with the wrench.^000000";
+	close;
+}

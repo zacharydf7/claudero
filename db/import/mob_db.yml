@@ -14295,6 +14295,10 @@ Body:
     AegisName: EMPTY_PLINTH
     Name: Empty Plinth
     Level: 50
+  - Id: 31910
+    AegisName: A6_CLOCK_GATE
+    Name: Clock Gate
+    Level: 225
   # The dead who still haul ore through the Sun King's Descent (npc/custom/act2.txt).
   - Id: 31710
     AegisName: A2_FORGE_DRUDGE
@@ -30803,6 +30807,77 @@ Body:
     MvpDrops:
       - Item: Standstill_Tempering_Stone
         Rate: 6000
+  # Five of You (npc/custom/five_of_you.txt, #308), whose HP is for a run of five
+  - Id: 31908
+    AegisName: A6_OVERTIME
+    Name: Overtime
+    Level: 233
+    Hp: 100000000
+    BaseExp: 17000000
+    JobExp: 21930000
+    MvpExp: 5000000
+    Attack: 6900
+    Attack2: 2500
+    Defense: 720
+    MagicDefense: 40
+    Resistance: 180
+    MagicResistance: 180
+    Str: 276
+    Agi: 196
+    Vit: 206
+    Int: 196
+    Dex: 264
+    Luk: 120
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Large
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 130
+    AttackDelay: 1100
+    AttackMotion: 824
+    ClientAttackMotion: 780
+    DamageMotion: 440
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    Drops:
+      - Item: Gold_Chest_Key
+        Rate: 5000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 2000
+      - Item: Crew_of_One
+        Rate: 200
+    MvpDrops:
+      - Item: Standstill_Tempering_Stone
+        Rate: 6000
+  - Id: 31909
+    AegisName: A6_BACKLOG
+    Name: The Backlog
+    Level: 233
+    Hp: 75000000
+    Defense: 720
+    MagicDefense: 40
+    Resistance: 180
+    MagicResistance: 180
+    Vit: 206
+    Int: 196
+    Size: Large
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 1000
+    DamageMotion: 1
+    Ai: 06
+    Class: Boss
+    Modes:
+      CanMove: false
+      CanAttack: false
   # Gloamhaven Manor's monsters (#269), each with a sprite of its own (deploy/sprites). Nothing spawns them yet: their
   # stats are placeholders, and the dungeon will bring their real ones, EXP, drops and skills.
   - Id: 31820

@@ -6336,6 +6336,26 @@ case 2:
 	specialeffect2 EF_WM_FRIGG_SONG;
 	showscript "The Band plays one chord, all of them.", getcharid(3), AREA;
 }"""), jobs='all', exclusive=True, look=2745),
+    # Five of You's, from Overtime (npc/custom/five_of_you.txt).
+    Unique(61766, 'Crew of One', 2505, 215, [], 'Five signatures on the shift sheet. One handwriting.', [
+        ('All stats +13, ATK +13%, MATK +13%', 'bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;'),
+        ('For 5 seconds of every minute, there are five of you: each skill you aim at a monster also goes off on up to 4 more '
+         'monsters within 7 cells of it, for no SP or AP. With fewer around, the casts left over hit the one you aimed at',
+         'autobonus3 "{}",1000,1,0,EVENT;'),
+        ('Max HP +2400, FLEE +48', 'bonus bMaxHP,2400; bonus bFlee,48;'),
+    ], step='for 8 seconds', event='''if (getunittype(@skilltarget) != BL_MOB)
+	break;
+.@now = gettimetick(0);
+if (.@now >= @crewnext) {
+	@crewnext = .@now + 60000;
+	@crewend = .@now + 5000 + 3000 * callfunc("F_UniqueStep", 61766);
+	specialeffect2 EF_BUNSINJYUTSU2;
+	showscript "There are five of you.", getcharid(3), AREA;
+}
+if (.@now >= @crewend)
+	break;
+for (.@n = callfunc("F_UniqueAreaCast", @skillused, @skilllevel, @skillx, @skilly, 7, 4, @skilltarget); .@n < 4; .@n++)
+	uniquecast @skillused, @skilllevel, @skilltarget;''', jobs='all', exclusive=True, look=2527),
     # The Standstill's fourth-class uniques (#308): a second way to play for each class.
     Unique(61739, 'Bated Breath', 2503, 215, ['DK_DRAGONIC_BREATH'], 'Held since the evening it stopped.',
            unmade('garment', 'STR', 'VIT', 'POW') + [

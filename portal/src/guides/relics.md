@@ -38,6 +38,7 @@ level:
 - **The Tomb of Remorse:** 3 Candle End.
 - **Everyone in Their Places:** 3 Torn Invitation. Torhild opens this one too, from level 215, once you've finished
   **What Were They Doing?**.
+- **Five of You:** 3 Punched Time Card. Torhild opens it too, from level 225, once you've finished **Clear the Quay**.
 
 **The locked chest** appears near the last boss after a clear. One Fortune charge (see the
 [Waystones guide](/guide/waystones)) opens your share: 5 more relics, or 20 in the tower, and a cache of the kind you
@@ -145,6 +146,20 @@ Tarry's people stand,** and they do what they do in town to whatever comes past.
 
 The [walkthrough](/wiki/places) has what everybody does, and a setup that works.
 
+### Five of you in the Winding Room
+
+The clock takes a crew of five to wind, and only you came. **Whatever you do in a minute, another you does again in every
+minute after it,** beside you. Alone, you get five minutes.
+
+1. **Tell Oddny to start,** then pick a job. They're all marked on your map from the beginning.
+2. **The brake** opens the gate while somebody stands on it. Behind the gate, **the Backlog** blocks the way until it's gone.
+3. **The two keys** only turn when both are held at once. Until then nothing hurts **Overtime**.
+4. **He has to fall in your last minute.** That one isn't kept, so you can play it again as often as you need to. Each try
+   takes 10% off his HP and the Backlog's, down to half.
+5. **Stand near each other.** Overtime takes 20% more damage for each of you around him after the first.
+
+The [walkthrough](/wiki/five) has where everything is, and a plan that works alone.
+
 ## Trading relics
 
 Talk to the guide who opens the instance and choose **Memory Instances**, then **Trade relics**. You can also trade on
@@ -190,6 +205,8 @@ Spirit) drops it 2% of the time, less often from 6 levels past the boss and neve
   skill at one and no other is near you, you hit harder, act sooner and take less damage for 5 seconds.
 - **Plus One**, from Everyone in Their Places: 180 Torn Invitation. An accessory that brings somebody from Tarry along every
   12 kills, by turns: a net that pulls monsters to you, a crate that takes 35% of their HP, or a chord that stops them.
+- **Crew of One**, from Five of You: 180 Punched Time Card. A garment that makes five of you for 5 seconds of every minute:
+  each skill you aim at a monster goes off four more times, on the monsters around it.
 
 The hospital's relics also buy official gear:
 

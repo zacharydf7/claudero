@@ -3717,6 +3717,15 @@ Body:
         bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_FIRE",30;
         bonus2 bSkillAtk,"BO_MAYHEMIC_THORNS",30;
       }
+  # Five of You (npc/custom/five_of_you.txt, #308)
+  - Id: 60803
+    AegisName: Punched_Time_Card
+    Name: Punched Time Card
+    Type: Etc
+    Buy: 10
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Forge's Heart: its Tempering Stone and materials (#237)
   - Id: 60578
     AegisName: Forgeheart_Tempering_Stone
@@ -37782,6 +37791,24 @@ Body:
     Script: |
       bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
       bonus bAllStats,5; // Tier bonus
+  - Id: 61766
+    AegisName: Crew_of_One
+    Name: Crew of One
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 215
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61766; }";
+      bonus bMaxHP,2400; bonus bFlee,48;
   - Id: 61739
     AegisName: Bated_Breath
     Name: Bated Breath
@@ -88804,6 +88831,46 @@ Body:
     Script: |
       bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
       bonus bAllStats,5; // Tier bonus
+  - Id: 687661
+    AegisName: Crew_of_One_S1
+    Original: Crew_of_One
+    Name: Crew of One
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 215
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61766; }";
+      bonus bMaxHP,2400; bonus bFlee,48;
+  - Id: 687662
+    AegisName: Crew_of_One_S2
+    Original: Crew_of_One
+    Name: Crew of One
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 215
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61766; }";
+      bonus bMaxHP,2400; bonus bFlee,48;
   - Id: 687391
     AegisName: Bated_Breath_S1
     Original: Bated_Breath

@@ -457,6 +457,7 @@ CLONES += [
     ("a6_last", "c_tower3", "The Last Second", None),
     ("a6_quay", "a6_tarry", "Clear the Quay", None),
     ("a6_street", "alberta", "Lantern Rise", None),
+    ("a6_wind", "aldebaran", "The Winding Room", None),
 ]
 
 # Our own maps in open sky whose original has none, or one that doesn't suit them: the official map each takes its sky

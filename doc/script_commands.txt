@@ -8923,10 +8923,25 @@ Use it after a script changes the filter's settings (npc/custom/commands.txt).
 
 ---------------------------------------
 
-*unitdamage <GID>,<damage>;
+*unitdamage <GID>,<damage>{,<from GID>{,<skill id>}};
 
 This command deals the damage to a unit in the attached player's name, so the kill, its EXP and its loot are theirs.
-Defense, element and damage bonuses don't count.
+Defense, element and damage bonuses don't count. With <from GID>, that unit is the one everybody sees attack (nobody,
+when it's the unit itself), and with <skill id>, it looks like that skill.
+
+---------------------------------------
+
+*unitdamagedby(<GID>)
+
+This function returns the damage the attached player has done to a monster so far, with what their homunculus and pet
+did.
+
+---------------------------------------
+
+*lasthitskill()
+
+This function returns the ID of the skill of the attached player's last attack that hit a monster, or 0 for a plain
+one.
 
 ---------------------------------------
 

@@ -20258,8 +20258,9 @@ BUILDIN_FUNC(setunitdata)
 			case UNPC_HEADMIDDLE: clif_changelook(bl, LOOK_HEAD_MID, (uint16)value); break;
 			case UNPC_HEADTOP: clif_changelook(bl, LOOK_HEAD_TOP, (uint16)value); break;
 			case UNPC_CLOTHCOLOR: clif_changelook(bl, LOOK_CLOTHES_COLOR, (uint16)value); break;
-			case UNPC_SHIELD: clif_changelook(bl, LOOK_SHIELD, (uint16)value); break;
-			case UNPC_WEAPON: clif_changelook(bl, LOOK_WEAPON, (uint16)value); break;
+			// The client wants the item for these two on whatever isn't a player, as mob_avail.yml gives a monster
+			case UNPC_SHIELD: clif_changelook(bl, LOOK_SHIELD, value); break;
+			case UNPC_WEAPON: clif_changelook(bl, LOOK_WEAPON, value); break;
 			case UNPC_ROBE: clif_changelook(bl, LOOK_ROBE, (uint16)value); break;
 			case UNPC_BODY2: clif_changelook(bl, LOOK_BODY2, (uint16)value); break;
 			case UNPC_DEADSIT: nd->vd.dead_sit = (char)value; unit_refresh(bl); break;
@@ -20600,11 +20601,12 @@ BUILDIN_FUNC(unitslide)
 
 /// Custom: deals the damage to the unit in the attached player's name, so the kill, EXP and loot are theirs.
 ///
-/// unitdamage <unit_id>,<damage>;
+/// unitdamage <unit_id>,<damage>{,<from unit_id>{,<skill_id>}};
 BUILDIN_FUNC(unitdamage)
 {
 	map_session_data* sd;
 	block_list* bl;
+	block_list* from;
 
 	if (!script_rid2sd(sd))
 		return SCRIPT_CMD_FAILURE;
@@ -20612,9 +20614,58 @@ BUILDIN_FUNC(unitdamage)
 		return SCRIPT_CMD_SUCCESS;
 
 	const int64 damage = script_getnum64(st, 3);
+	const int32 motion = script_hasdata(st, 4) ? 400 : 0; // long enough to see another unit's swing
+	const uint16 skill_id = script_hasdata(st, 5) ? static_cast<uint16>(script_getnum(st, 5)) : 0;
 
-	clif_damage(*sd, *bl, gettick(), 0, 0, damage, 1, DMG_NORMAL, 0, false);
+	if (!script_hasdata(st, 4))
+		from = sd;
+	else if (!script_rid2bl(4, from))
+		return SCRIPT_CMD_FAILURE;
+	if (skill_id != 0)
+		clif_skill_damage(*from, *bl, gettick(), motion, 0, damage, max(1, abs(skill_get_num(skill_id, 1))), skill_id, 1,
+			skill_get_hit(skill_id));
+	else
+		// From the unit itself, it's only the number
+		clif_damage(*from, *bl, gettick(), motion, 0, damage, 1, from == bl ? DMG_ENDURE : DMG_NORMAL, 0, false);
 	status_fix_damage(sd, bl, damage, 0, 0);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// The damage the attached player has done to a monster so far, with what their homunculus and pet did.
+///
+/// unitdamagedby(<unit_id>) -> <damage>
+BUILDIN_FUNC(unitdamagedby)
+{
+	map_session_data* sd;
+	block_list* bl;
+
+	if (!script_rid2sd(sd) || !script_rid2bl(2, bl) || bl->type != BL_MOB) {
+		script_pushint(st, 0);
+		return SCRIPT_CMD_FAILURE;
+	}
+
+	int64 damage = 0;
+
+	for (const s_dmglog& entry : reinterpret_cast<mob_data*>(bl)->dmglog) {
+		if (entry.id == static_cast<int32>(sd->status.char_id))
+			damage += entry.dmg;
+	}
+	script_pushint64(st, damage);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// The skill of the attached player's last attack that hit a monster, or 0 for a plain one.
+///
+/// lasthitskill() -> <skill_id>
+BUILDIN_FUNC(lasthitskill)
+{
+	map_session_data* sd;
+
+	if (!script_rid2sd(sd)) {
+		script_pushint(st, 0);
+		return SCRIPT_CMD_FAILURE;
+	}
+	script_pushint(st, sd->last_hit_skill);
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -29294,7 +29345,9 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(removemonster,"i"),
 	BUILDIN_DEF(unitwarp,"isii"),
 	BUILDIN_DEF(unitslide,"iii"),
-	BUILDIN_DEF(unitdamage,"ii"),
+	BUILDIN_DEF(unitdamage,"ii??"),
+	BUILDIN_DEF(unitdamagedby,"i"),
+	BUILDIN_DEF(lasthitskill,""),
 	BUILDIN_DEF(unitattack,"iv?"),
 	BUILDIN_DEF(unitstopattack,"i"),
 	BUILDIN_DEF(unitstopwalk,"i?"),

@@ -54,6 +54,9 @@ item on the board.
   and carry, a gardener at the other end, and knots that raise a unique's rank without a spare copy.
 - Homunculi that keep up after level 99 (#324): more damage to monsters, set by their owner's level, fixes for what the
   switch to renewal broke, a stronger Dieter, and a Homunculus S that can become another one for zeny.
+- Five of You, the Standstill's second instance (#308): a clock that takes a crew of five to wind inside a minute, and one
+  player who does each of the five jobs in turn, next to all the ones who did the others. With a garment that makes five
+  of its wearer.
 - Everyone in Their Places, the Standstill's first instance (#308): a street in Tarry, where the players put ten
   townspeople in the way of three waves, and then play musical chairs with somebody who comes late to everything. With an
   accessory that brings three of the townspeople along.
