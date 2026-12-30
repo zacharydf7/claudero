@@ -2582,8 +2582,9 @@ struct script_code* parse_script_( const char *src, const char *file, int32 line
 		if(*tmpp==':' && !(!strncasecmp(p,"default:",8) && p + 7 == tmpp)){
 			i=add_word(p);
 			set_label(i,script_pos,p);
+			// As written: get_str gives the first spelling any script used, and doevent and addtimer match case.
 			if( parse_options&SCRIPT_USE_LABEL_DB )
-				strdb_iput(scriptlabel_db, get_str(i), script_pos);
+				strdb_iput(scriptlabel_db, std::string(p, skip_word(p) - p).c_str(), script_pos);
 			p=tmpp+1;
 			p=skip_space(p);
 			continue;
